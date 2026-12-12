@@ -6,41 +6,11 @@
 
 **Merges 1 source lesson:** C8 L29 *Learn From The Line That Failed*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A failed line is information. Ask what it lacked, not only that it failed. `[C8 L29]`
-2. The missing ingredient is often one piece on one square, or one piece left unprotected. `[C8 L29]`
-3. Change the move order and the placement: what if the queen checked from another square? `[C8 L29]`
-4. Work backwards from the mating picture, not forwards from the first move. `[C8 L29]`
-5. "If only" is a clue. It names the missing ingredient. `[C8 L29]`
-6. A line that fails today can work after one small change in the position. `[C8 L29]`
+## The failed line is information (course 8, lecture 29)
 
-## Process: how to apply it
-
-1. Play the line and find where it fails. `[C8 L29]`
-2. Name the one thing that the line lacks. `[C8 L29]`
-3. Ask which move would supply that thing. `[C8 L29]`
-4. Try another move order or another square for the same piece. `[C8 L29]`
-5. Calculate again from the start with the change. `[C8 L29]`
-6. If the change works, keep it; if not, keep the information. `[C8 L29]`
-
-## Tips
-
-1. "If only" is the name of the missing ingredient. `[C8 L29]`
-2. A line can fail because one piece is unprotected. `[C8 L29]`
-3. The same piece on another square is a new candidate. `[C8 L29]`
-4. A failed line can become a plan after the opponent moves. `[C8 L29]`
-
-## When to use it
-
-1. The sacrifice nearly works: name the missing piece. `[C8 L29]`
-2. You need one more attacker: work back from the mate. `[C8 L29]`
-3. The check fails because the queen is loose: protect it first. `[C8 L29]`
-4. The position has changed: try the old line again. `[C8 L29]`
-
-## Limits, exceptions and contrary cases
-
-1. Not every failed line has a hidden win. Some positions are simply bad, and a player who keeps looking for the missing ingredient spends the clock on a hope. The transcript says the failed line teaches you the downsides of the position, and that is its value, even when no win exists. `[C8 L29]`
+1. A failed line is information: ask what it lacked, not only that it failed. The missing ingredient is often one piece on one square, or one piece left unprotected; "if only" is a clue, since it names the missing ingredient. Change the move order and the placement (what if the queen checked from another square?); work backwards from the mating picture, not forwards from the first move; a line that fails today can work after one small change in the position (a failed line can become a plan after the opponent moves). Procedure: play the line and find where it fails, name the one thing the line lacks, ask which move would supply it, try another move order or another square for the same piece (the same piece on another square is a new candidate), calculate again from the start with the change, and if the change works keep it, if not keep the information. A line can fail because one piece is unprotected. Use it when the sacrifice nearly works (name the missing piece), you need one more attacker (work back from the mate), the check fails because the queen is loose (protect it first), the position has changed (try the old line again). Limit: not every failed line has a hidden win; some positions are simply bad and a player who keeps looking for the missing ingredient spends the clock on a hope; the transcript says the failed line teaches you the downsides of the position, and that is its value, even when no win exists. `[C8 L29]`
 
 ## Examples
 

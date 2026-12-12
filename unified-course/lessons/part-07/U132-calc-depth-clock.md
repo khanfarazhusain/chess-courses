@@ -6,90 +6,13 @@
 
 **Merges 3 source lessons:** C5 L254 *Precision In A Won Position*; C8 L47 *Take The Shortest Mate*; C8 L64 *Take The Most Accurate Win*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Some positions are like a penalty. `[C5 L254]`
-- Several downsides exist at once. `[C5 L254]`
-- There are checks and checks. `[C5 L254]`
-- The pieces watch from afar. `[C5 L254]`
-- The combination is evident. `[C5 L254]`
-- Calculate, do not guess. `[C5 L254]`
-- The reward is the game. `[C5 L254]`
+## Precision in a won position
 
-## The concept, point by point
-
-1. SOME POSITIONS ARE LIKE A PENALTY. The lecture says you must score cleanly. `[C5 L254]`
-2. SEVERAL DOWNSIDES EXIST AT ONCE. A pin, a king away from his pieces, and an open line. `[C5 L254]`
-3. THERE ARE CHECKS AND CHECKS. Only one is best; find it. `[C5 L254]`
-4. THE PIECES WATCH FROM AFAR. The lecture notes the spectators. `[C5 L254]`
-5. THE COMBINATION IS EVIDENT. He calls it an open goal. `[C5 L254]`
-6. CALCULATE, DO NOT GUESS. Precision is the whole lesson. `[C5 L254]`
-7. THE REWARD IS THE GAME. One exact move ends the resistance. `[C5 L254]`
-8. When the mate is two moves away, play it and stop looking. `[C8 L47]`
-9. A short mate is easier to check and harder to get wrong. `[C8 L47]`
-10. The shortest line also saves clock time, and time is part of the game. `[C8 L47]`
-11. In the transcript the first move was a queen sacrifice and the mate followed at once. `[C8 L47]`
-12. A composed position shows it best: one quiet move, one reply, mate. `[C8 L47]`
-13. Do not look for a more beautiful win when a win is on the board. `[C8 L47]`
-14. Two checks exist. The first one wins material and the game, and the second one wins faster. `[C8 L64]`
-15. In the transcript the queen capture on f7 was good enough to win, and it was dropped for the rook capture on f8. `[C8 L64]`
-16. The rook capture forced the king to take, and that opened a diagonal. `[C8 L64]`
-17. The opened diagonal carried the next check, and the mate came from the shared square near the king. `[C8 L64]`
-18. A winning move is not the same as the best move. Look for the line that ends the game. `[C8 L64]`
-19. A capture with check limits the replies, so it is cheap to calculate. `[C8 L64]`
-
-## Process: how to apply it
-
-1. List his downsides. `[C5 L254]`
-2. List your checks. `[C5 L254]`
-3. Pick the one with the clearest mate. `[C5 L254]`
-4. Verify every reply. `[C5 L254]`
-5. Find the shortest forced mate. `[C8 L47]`
-6. Check that every reply is covered. `[C8 L47]`
-7. Play the move that makes the threat. `[C8 L47]`
-8. Meet the forced reply. `[C8 L47]`
-9. Mate. `[C8 L47, C8 L64]`
-10. Stop. `[C8 L47]`
-11. List the checks, including the captures with check. `[C8 L64]`
-12. Find the move that wins by force. `[C8 L64]`
-13. Play the reply and look at the lines it opens. `[C8 L64]`
-14. Use the shared square near the king. `[C8 L64]`
-15. Keep the material win only as a fallback. `[C8 L64]`
-
-## Tips
-
-1. List every check before you choose. `[C5 L254]`
-2. Look for the pin on his defender. `[C5 L254]`
-3. Check that the king has no return square. `[C5 L254]`
-4. A win is a win. Take the short one. `[C8 L47]`
-5. A quiet move can make a mate threat. `[C8 L47]`
-6. Check the replies before you play it. `[C8 L47]`
-7. Do not look for beauty in a won position. `[C8 L47]`
-8. A capture with check is the cheapest move to calculate. `[C8 L64]`
-9. A win in material is a fallback, not the goal. `[C8 L64]`
-10. Look at the diagonal a capture opens. `[C8 L64]`
-11. Pieces near the king make shared squares. `[C8 L64]`
-
-## When to use it
-
-1. When the attack is already winning. `[C5 L254]`
-2. When several checks look good. `[C5 L254]`
-3. When his pieces are far from the king. `[C5 L254]`
-4. When you have the clock to calculate. `[C5 L254]`
-5. You see a mate in two: play it. `[C8 L47]`
-6. The clock is short: take the shortest line. `[C8 L47]`
-7. Your attack is winning: do not add risk. `[C8 L47]`
-8. A quiet move makes the threat: play it. `[C8 L47]`
-9. Several checks: find the one that ends the game. `[C8 L64]`
-10. You are already winning: look for the fastest finish. `[C8 L64]`
-11. A capture with check: calculate it first. `[C8 L64]`
-12. The king must take: look at the new diagonal. `[C8 L64]`
-
-## Limits, exceptions and contrary cases
-
-1. In a winning position a wrong check can let him escape. Precision is not optional. `[C5 L254]`
-2. The shortest mate is not always the best move. A longer line can win more material or avoid a trap, and "shortest" can mean "least checked". The transcript's examples are forced mates. In a position with a choice, the safer win can be the longer one. `[C8 L47]`
-3. Chasing the fastest win costs time and can lose the game. The transcript keeps the safe win as a real option. When the sharp line is not forced, take the material and the simpler position. `[C8 L64]`
+1. Some positions are like a penalty: you must score cleanly. Several downsides exist at once (a pin, a king away from his pieces, an open line), and there are checks and checks: only one is best, so find it; the pieces watch from afar (the lecture notes the spectators); the combination is evident (he calls it an open goal), but calculate, do not guess: precision is the whole lesson, and the reward is the game, one exact move ending the resistance. List every check before you choose, look for the pin on his defender, check that the king has no return square. Procedure: list his downsides, list your checks, pick the one with the clearest mate, verify every reply. Use it when the attack is already winning, several checks look good, his pieces are far from the king, you have the clock to calculate. Limit: in a winning position a wrong check can let him escape; precision is not optional. `[C5 L254]`
+2. When the mate is two moves away, play it and stop looking: a short mate is easier to check and harder to get wrong, and the shortest line also saves clock time, which is part of the game. In the transcript the first move was a queen sacrifice and the mate followed at once; a composed position shows it best: one quiet move, one reply, mate. Do not look for a more beautiful win when a win is on the board (a win is a win, take the short one; do not look for beauty in a won position). Procedure: find the shortest forced mate, check that every reply is covered, play the move that makes the threat, meet the forced reply, mate, stop. A quiet move can make a mate threat; check the replies before you play it. Use it when you see a mate in two (play it), the clock is short (take the shortest line), your attack is winning (do not add risk), a quiet move makes the threat (play it). Limit: the shortest mate is not always the best move: a longer line can win more material or avoid a trap, and "shortest" can mean "least checked"; the transcript's examples are forced mates; in a position with a choice the safer win can be the longer one. `[C8 L47]`
+3. Two checks exist: the first wins material and the game, and the second wins faster. In the transcript the queen capture on f7 was good enough to win and it was dropped for the rook capture on f8: the rook capture forced the king to take and that opened a diagonal; the opened diagonal carried the next check and the mate came from the shared square near the king. A winning move is not the same as the best move: look for the line that ends the game. A capture with check limits the replies, so it is the cheapest move to calculate; look at the diagonal a capture opens; pieces near the king make shared squares. Procedure: list the checks, including the captures with check, find the move that wins by force, play the reply and look at the lines it opens, use the shared square near the king, keep the material win only as a fallback (a win in material is a fallback, not the goal). Use it with several checks (find the one that ends the game), when you are already winning (look for the fastest finish), a capture with check (calculate it first), the king must take (look at the new diagonal). Limit: chasing the fastest win costs time and can lose the game; the transcript keeps the safe win as a real option; when the sharp line is not forced, take the material and the simpler position. `[C8 L64]`
 
 ## Examples
 

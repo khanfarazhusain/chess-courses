@@ -8,58 +8,15 @@
 
 **Merges 2 source lessons:** C2 L26 *Positional Calculation: The Agenda Rejects The Move*; C8 L28 *Calculate In Service Of The Plan*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Count the agenda first. `[C2 L26]`
-- Keep the majority. `[C2 L26]`
-- One move, two jobs. `[C2 L26]`
+## The agenda rejects moves (course 2, lecture 26)
 
-## The concept, point by point
+1. Positional calculation means the agenda rejects moves, not the engine. Count the agenda first: which squares and files do I need? Keep the majority (b5 keeps three pawns against two); a four-to-three majority makes a passer, so push it with pieces behind; a self-pin can be correct when the bishop has no better square; one move, two jobs (Qd6 defends and prepares Rd8). Write the agenda down before calculating (majority, structure, king safety, piece activity) and then reject every line that breaks it, however tempting; accept a self-pin when the alternative is a dead piece (calculate the pin, do not admire it); prefer the move that clears an obstacle and attacks something (Ng6 hit e6 and unpinned the h-file); count pawns last when the opponent has no king, count squares first. Limit: the agenda can be wrong. In the Pavlovic game 21...Bxd5 was only good because the follow-up ...Qd6 and ...Rad8 was seen to the end, and in the Popov game 13...Nd5 was already an inaccuracy that 15.e5 punished (L14 p.12). An agenda without calculation is a slogan, and calculation without an agenda is a computer's guess (L7 p.11). `[C2 L26]`
 
-1. POSITIONAL CALCULATION MEANS THE AGENDA REJECTS MOVES, not the engine. `[C2 L26]`
-2. COUNT THE AGENDA FIRST: which squares and files do I need? `[C2 L26]`
-3. KEEP THE MAJORITY: b5 keeps three pawns against two. `[C2 L26]`
-4. A SELF-PIN CAN BE CORRECT when the bishop has no better square. `[C2 L26]`
-5. ONE MOVE, TWO JOBS: Qd6 defends and prepares Rd8. `[C2 L26]`
-6. A FOUR-TO-THREE MAJORITY MAKES A PASSER; push it with pieces behind. `[C2 L26]`
-7. Calculation serves the plan. Its job is to keep the plan safe, not to replace it. `[C8 L28]`
-8. While you improve the position, check the opponent's threats and parry them. `[C8 L28]`
-9. A defensive move can improve a piece. The knight that stops a threat can attack later. `[C8 L28]`
-10. Prevention may delay the plan. A delayed plan is better than a lost position. `[C8 L28]`
-11. A quiet prophylactic move can be the strongest move on the board. `[C8 L28]`
-12. Do not create a new weakness to stop an old threat. `[C8 L28]`
+## Calculation serves the plan (course 8, lecture 28)
 
-## Process: how to apply it
-
-1. Name the plan: the pawn break, the file, the piece. `[C8 L28]`
-2. Name the opponent's threats to it, one by one. `[C8 L28]`
-3. Find the move that stops the threat and helps the plan. `[C8 L28]`
-4. If no such move exists, delay the plan and defend. `[C8 L28]`
-5. Check that the defensive move creates no new weakness. `[C8 L28]`
-6. When the threats are gone, play the plan. `[C8 L28]`
-
-## Tips
-
-1. A threat you have not counted can end the plan. `[C8 L28]`
-2. A defensive move that improves a piece costs nothing. `[C8 L28]`
-3. Do not stop a threat with a pawn move unless you must. `[C8 L28]`
-4. A plan that waits is still a plan. `[C8 L28]`
-
-## When to use it
-
-1. Write the agenda down before calculating: majority, structure, king safety, piece activity. Then reject every line that breaks it, however tempting. `[C2 L26]`
-2. Accept a self-pin when the alternative is a dead piece; calculate the pin, do not admire it. `[C2 L26]`
-3. Prefer the move that clears an obstacle and attacks something: Ng6 hit e6 and unpinned the h-file. `[C2 L26]`
-4. Count pawns last when the opponent has no king; count squares first. `[C2 L26]`
-5. You are ready to push the pawn break: check the checks first. `[C8 L28]`
-6. The opponent repeats one threat: stop it for good. `[C8 L28]`
-7. Your piece is passive: defend with it. `[C8 L28]`
-8. The position is quiet: improve a piece, do not force. `[C8 L28]`
-
-## Limits, exceptions and contrary cases
-
-1. The agenda can be wrong. In the Pavlovic game 21...Bxd5 was only good because the follow-up ...Qd6 and ...Rad8 was seen to the end, and in the Popov game 13...Nd5 was already an inaccuracy that 15.e5 punished (L14 [→U187] p.12). An agenda without calculation is a slogan, and calculation without an agenda is a computer's guess (L7 [→U155] p.11). `[C2 L26]`
-2. Defence can become the whole game. A player who answers every threat drifts into passivity and never plays the plan. The transcript shows the other side too: the plan went forward as soon as the threats were handled. Prevention is a step, not a destination. `[C8 L28]`
+2. Calculation serves the plan: its job is to keep the plan safe, not to replace it. While you improve the position, check the opponent's threats and parry them; a defensive move can improve a piece (the knight that stops a threat can attack later); prevention may delay the plan, and a delayed plan is better than a lost position; a quiet prophylactic move can be the strongest move on the board; do not create a new weakness to stop an old threat. Procedure: name the plan (the pawn break, the file, the piece), name the opponent's threats to it one by one, find the move that stops the threat and helps the plan, if none exists delay the plan and defend, check that the defensive move creates no new weakness, and when the threats are gone play the plan. Tips: a threat you have not counted can end the plan; a defensive move that improves a piece costs nothing; do not stop a threat with a pawn move unless you must; a plan that waits is still a plan. Use it when you are ready to push the pawn break (check the checks first), the opponent repeats one threat (stop it for good), your piece is passive (defend with it), the position is quiet (improve a piece, do not force). Limit: defence can become the whole game; a player who answers every threat drifts into passivity and never plays the plan; the transcript shows the other side too: the plan went forward as soon as the threats were handled; prevention is a step, not a destination. `[C8 L28]`
 
 ## Examples
 
