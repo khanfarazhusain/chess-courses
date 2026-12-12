@@ -6,32 +6,11 @@
 
 **Merges 1 source lesson:** C1 L7 *How The Queen Moves And Captures*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The most mobile man. `[C1 L7]`
-- She cannot jump. `[C1 L7]`
-- She captures the way she moves. `[C1 L7]`
-- The practical rule of the examples. `[C1 L7]`
+## The queen
 
-## The concept, point by point
-
-1. THE MOST MOBILE MAN. She moves any number of squares along the ranks, the files and the diagonals - the same eight directions as the king, with no one-square limit. That is why she is the strongest piece on the board. `[C1 L7]`
-2. SHE CANNOT JUMP. Not over her own men, not over the enemy's: her line stops at the first man it meets and nothing beyond that man is attacked. She cannot pass through to capture either - the blocker must be taken legally, one move at a time. `[C1 L7]`
-3. HOW MANY SQUARES SHE COVERS, by where she stands: 27 from one of the four central squares, 25 from the large centre, 23 on b3, 21 on a3, 17 in the corner a1 with a man on e1 cutting two of her lines, 21 in a corner with those lines free, and 4 in a crowded pawn position. From her starting square: 0, exactly like the king. `[C1 L7]`
-4. CENTRALISE HER. Those numbers are the whole argument - the middle of the board is worth more to her than to any other man, and the corner is her worst square. Already: (Q27 [→U103]) - in the opening she waits at home anyway, because pieces still chase her; the centralising comes once they are gone. `[C1 L7]`
-5. SHE CAPTURES THE WAY SHE MOVES - any distance along a line, and the taken man leaves the board. What she cannot do is take a defended man: a queen given for a pawn loses the game on the spot. Already: (Q27 [→U103]) - "any exchange involving the queen is bad for her owner" is that same fact, stated as a principle. `[C1 L7]`
-6. THE PRACTICAL RULE OF THE EXAMPLES: hunt what is loose, never what is defended. A defended pawn is not a target, it is bait. `[C1 L7]`
-
-## When to use it
-
-1. Count her squares before you place her: from a central square she covers about three times what she covers from a corner, and that difference is a tempo on every single move. `[C1 L7]`
-2. Ask "is it defended?" before every queen capture. Undefended, take it. Defended, add an attacker first or leave it alone. `[C1 L7]`
-3. A blocked queen is a passive queen. When her lines are cut by her own pawns, either move the pawn or admit she is not working. `[C1 L7]`
-4. She needs open lines and she needs a way out. Put her where she can both attack and retreat. `[C1 L7]`
-
-## Limits, exceptions and contrary cases
-
-1. None. Q27 [→U103] and Q28 [→U184] decide WHEN she enters the game; nothing here contradicts them. `[C1 L7]`
+1. The queen is the most mobile man and the strongest piece: any number of squares along ranks, files and diagonals, the king's eight directions without the one-square limit. She cannot jump over her own or enemy men: her line stops at the first man, nothing beyond is attacked, and a blocker must be taken legally one move at a time. Squares covered by where she stands: 27 from a small-centre square, 25 from the large centre, 23 on b3, 21 on a3, 17 in the a1 corner with a man on e1 cutting two lines, 21 in a corner with lines free, 4 in a crowded pawn position, and 0 from her starting square, like the king. Centralise her: the middle is worth more to her than to any other man (about three times a corner's squares, a tempo on every move, so count her squares before you place her) and the corner is her worst square; in the opening she waits at home anyway because pieces still chase her, and centralises once they are gone (Q27). A blocked queen is passive: when her own pawns cut her lines, move the pawn or admit she is not working; she needs open lines and a way out, so place her where she can both attack and retreat. She captures as she moves, but never a defended man: a queen given for a pawn loses on the spot ("any exchange involving the queen is bad for her owner", Q27). The practical rule: hunt what is loose, never what is defended, because a defended pawn is bait; ask "is it defended?" before every queen capture, and if it is, add an attacker first or leave it. Limit: Q27 and Q28 decide when she enters the game; nothing here contradicts them. `[C1 L7]`
 
 ## Examples
 

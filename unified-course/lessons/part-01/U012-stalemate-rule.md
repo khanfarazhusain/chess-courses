@@ -6,31 +6,11 @@
 
 **Merges 1 source lesson:** C1 L11 *Stalemate - And How Not To Throw Away A Win*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pawn that cannot move does not help. `[C1 L11]`
-- The strong side's duty. `[C1 L11]`
-- The weak side's duty. `[C1 L11]`
+## Stalemate
 
-## The concept, point by point
-
-1. STALEMATE is the position where the player to move has no legal move at all and his king is NOT in check. There is nothing to play, so the game is a draw. `[C1 L11]`
-2. NO LEGAL MOVE means no legal move by anything: not the king, not a piece, not a pawn. A single pawn that can still step is enough to end the stalemate - the lecture shows the same position twice, once without a pawn (draw) and once with a pawn on a2 (not a draw, and mate follows). `[C1 L11]`
-3. A PAWN THAT CANNOT MOVE DOES NOT HELP. Pawn on a3 with a4 covered by the enemy king is still zero moves; the stalemate stands. `[C1 L11]`
-4. MATE AND STALEMATE, the two halves of one test: - in check + no defence = checkmate, the game is won - not in check + no legal move = stalemate, the game is drawn Everything else is just a check or a position. `[C1 L11]`
-5. THE STRONG SIDE'S DUTY: leave the enemy king one square. With a queen and king against a bare king the win is a formality, and the only way to lose it is to take the last square away while giving no check. `[C1 L11]`
-6. THE WEAK SIDE'S DUTY: play on. A lone king can still draw by stalemate, so resigning with only a king left throws away a real result. The lecture says this mistake is common even among good players, especially short of time. `[C1 L11]`
-
-## When to use it
-
-1. Before the final squeeze, count the enemy king's squares and count the enemy's other legal moves - not just one of the two. If the answer is zero and he is not in check, you have just drawn a won game. `[C1 L11]`
-2. Keep a spare tempo in hand. A pawn you have not pushed, or a queen move that does not take a square away, is what converts "almost mate" into mate instead of stalemate. `[C1 L11]`
-3. When you are the one holding the lone king: stay in the corner, take every square you are given, and never resign before the mate is on the board. Stalemate is a legitimate defence, not luck. `[C1 L11]`
-4. Watch the mirror trap: a promotion that looks like mate but is not - the lecture's Qb7?? is captured, and the "won" position turns into a long queen-versus-king lesson. `[C1 L11]`
-
-## Limits, exceptions and contrary cases
-
-1. None. L9 [→U010] defines mate; this lesson is the other half of the same test. `[C1 L11]`
+1. Stalemate is the position where the player to move has no legal move at all, by king, piece or pawn, and is not in check: a draw. A single pawn that can still step ends it (the lecture shows the same position without a pawn, a draw, and with a pawn on a2, where mate follows), but a pawn that cannot move does not help (a pawn on a3 with a4 covered by the enemy king is still zero moves). Mate and stalemate are two halves of one test (L9 defines mate): in check with no defence is checkmate, a win; not in check with no legal move is stalemate, a draw; everything else is just a check or a position. The strong side's duty is to leave the enemy king one square: with king and queen against a bare king the win is a formality and the only way to lose it is to take the last square without giving check, so before the final squeeze count both the king's squares and the enemy's other legal moves, and keep a spare tempo (an unpushed pawn, or a queen move that takes no square) to turn "almost mate" into mate. Watch the mirror trap: a promotion that looks like mate but is not, as the lecture's Qb7?? is captured and the "won" position becomes a long queen-against-king lesson. The weak side's duty is to play on: a lone king can still draw by stalemate, so resigning with only a king throws away a result, a mistake common even among good players short of time; holding the lone king, stay in the corner, take every square given and never resign before mate is on the board, because stalemate is a legitimate defence, not luck. `[C1 L11]`
 
 ## Examples
 

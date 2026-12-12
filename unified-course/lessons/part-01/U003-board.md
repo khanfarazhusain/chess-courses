@@ -6,34 +6,15 @@
 
 **Merges 1 source lesson:** C1 L1 *Board, Pieces And The Starting Position*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- One square, one man. `[C1 L1]`
-- Your half and his. `[C1 L1]`
+## The board and its names
 
-## The concept, point by point
+1. The board is 8x8 with light and dark squares, and on a real board the light square sits at your bottom right. Files are the eight columns a to h and ranks the eight rows 1 to 8; a square's name is file letter plus rank number (e1, f2, g6). Diagonals run at 45 degrees and never change colour; the two long ones are eight squares, the shortest two. The wings are the kingside (files e-h, where you castle) and the queenside (files a-d), the same for both colours. Up to the middle line is your defensive area and past it the attack area, the line that "space" is measured against (G35). The centre has two sizes: the small centre d4, e4, d5, e5, where the pawns belong (P1), and the large centre, the twelve squares around it from c3 to f6. Use this lesson as the reading grid for every other one: when a principle names a square (d5, f7, h2), find it without counting from the corner. `[C1 L1]`
 
-1. THE BOARD is 8x8, light squares and dark squares. On a real board the light square must sit at your bottom right. `[C1 L1]`
-2. FILES are the eight columns, a to h. RANKS are the eight rows, 1 to 8. A square's name is its file letter plus its rank number: e1, f2, g6. `[C1 L1]`
-3. DIAGONALS run at 45 degrees and never change colour. The two long ones are eight squares; the shortest are two. `[C1 L1]`
-4. THE ARMY: 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, 8 pawns. The queen and the two rooks are the MAJOR pieces, the bishops and knights are the MINOR pieces, and the pawns are pawns - not pieces. `[C1 L1]`
-5. THE BANK: pawn 1, bishop or knight 3, rook 5, queen 9. Already: (G33 [→U021]) - the arithmetic is the start of the judgement, not the answer. `[C1 L1]`
-6. SETUP ORDER: light square bottom right; white queen on a white square (black queen on black); king beside the queen; a bishop as each one's advisor; rooks in the four corners; knights on the squares left over; then the eight pawns in front of the pieces. `[C1 L1]`
-7. ONE SQUARE, ONE MAN. Two pieces never stand on the same square. `[C1 L1]`
-8. THE WINGS: the king's side (files e-h, where you castle) and the queen's side (files a-d). The same division for both colours. `[C1 L1]`
-9. YOUR HALF AND HIS: up to the middle of the board is your defensive area, past the middle is the attack area. Already: (G35 [→U152]) - that middle line is what "space" is measured against. `[C1 L1]`
-10. THE CENTRE has two sizes. The SMALL CENTRE is the four squares d4, e4, d5, e5. The LARGE CENTRE is the twelve squares around them, from c3 to f6. Already: (P1 [→U100]) - the four squares are where the pawns belong. `[C1 L1]`
-11. WHITE MOVES FIRST; then players alternate one move each, and a turn can never be passed. Already: (G32 [→U104]) - one turn is one move, which is why a second move with the same piece is a move some other piece did not get. `[C1 L1]`
+## The army, its values and the setup
 
-## When to use it
-
-1. Use this lesson as the reading grid for every other one. When a principle names a square (d5, f7, h2), this is how you find it without counting from the corner of the board. `[C1 L1]`
-2. The setup order matters only on a real board. Online and against the computer the position is always right, which is why a wrong physical setup is the one beginner error that practice never corrects. `[C1 L1]`
-3. When a lesson says "the major pieces are off" (K30 [→U206]) or "the pawns in front of your king" (P5 [→U162]), this is the vocabulary it means. `[C1 L1]`
-
-## Limits, exceptions and contrary cases
-
-1. None. Nothing in these three lectures contradicts a notes id. `[C1 L1]`
+2. Each side has 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights and 8 pawns; the queen and rooks are the major pieces, bishops and knights the minor pieces, and pawns are pawns, not pieces (the vocabulary meant by "the major pieces are off", K30, or "the pawns in front of your king", P5). The bank: pawn 1, bishop or knight 3, rook 5, queen 9, and the arithmetic is the start of the judgement, not the answer (G33). Setup order: light square bottom right; white queen on a light square, black queen on a dark one; king beside the queen; a bishop beside each as advisor; rooks in the corners; knights on the squares left; the eight pawns in front. Two pieces never stand on one square. White moves first, then the players alternate one move each and a turn can never be passed, so one turn is one move and a second move with the same piece is a move another piece did not get (G32). The setup order matters only on a real board: online the position is always right, which is why a wrong physical setup is the one beginner error practice never corrects. Limit: nothing in these lectures contradicts a notes id. `[C1 L1]`
 
 ## Examples
 

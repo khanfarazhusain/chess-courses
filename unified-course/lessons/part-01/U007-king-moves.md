@@ -6,37 +6,15 @@
 
 **Merges 1 source lesson:** C1 L5 *How The King Moves, Attacks And Captures*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Most important, not most powerful. `[C1 L5]`
-- One square, any direction. `[C1 L5]`
-- He shrinks towards the edge. `[C1 L5]`
-- Safe first, active later. `[C1 L5]`
-- He may never move into check. `[C1 L5]`
-- He captures the way he moves. `[C1 L5]`
+## The king: rules of movement and capture
 
-## The concept, point by point
+1. The king stands for the player: he is the only man that can never be captured, so he stays on the board from first move to last, even when checkmated. He is the most important man, not the most powerful (trap his king and you win; have yours trapped and you lose; the queen is still the strongest). He moves one square in any direction and is the slowest piece; the one exception is castling, which the notes hold as a timing rule (K29). In the starting position he cannot move at all, boxed by his own pawns and the two pieces beside him. He may never move into check: a square attacked by an enemy man is not available, and a check he stands in must be answered. He captures as he moves, taking anything undefended, never a defended man (the square is attacked, so the move does not exist) and never the enemy king. Two kings alone is a draw, since one king cannot force mate on another. Count his moves in a fixed order, as the lecture's exercises do quickly: cross out squares his own men occupy, then squares an enemy man attacks, then defended enemy men; what is left is his move list. `[C1 L5]`
 
-1. HE IS YOU. The king stands for the player. He is the only man who can never be captured, so he stays on the board from the first move to the last - even checkmated, he is not removed. `[C1 L5]`
-2. MOST IMPORTANT, NOT MOST POWERFUL. Trap his king and you have won; have yours trapped and you have lost. The strongest man is still the queen. `[C1 L5]`
-3. ONE SQUARE, ANY DIRECTION. Sideways, forward, backward, diagonally - one square and no more. He is the slowest piece on the board. Already: (K29 [→U102]) - the one exception is castling, which the lecture only names; the notes hold it as a timing rule, the how of it is still to come. `[C1 L5]`
-4. HE SHRINKS TOWARDS THE EDGE: eight squares from the middle, five on an edge, three in a corner. That number is the whole argument for walking him central once the pieces are gone (K30 [→U206]). `[C1 L5]`
-5. SAFE FIRST, ACTIVE LATER. In the opening and middlegame he belongs on his first rank behind pawns and pieces; in the endgame he belongs where the action is (K29 [→U102], K30 [→U206]). `[C1 L5]`
-6. IN THE STARTING POSITION he cannot move at all - his own pawns and the two pieces beside him leave him no square. `[C1 L5]`
-7. HE MAY NEVER MOVE INTO CHECK. A square attacked by an enemy man is not available to him, and a check he is already standing in must be answered; he cannot stay in it. `[C1 L5]`
-8. HE CAPTURES THE WAY HE MOVES - one square, any direction - and the taken man leaves the board. He may take anything that is undefended. He may never take a defended man (the square is attacked, so the move does not exist) and never the enemy king. `[C1 L5]`
-9. TWO KINGS ALONE is a draw: one king cannot force mate on another. `[C1 L5]`
+## Safe first, active later
 
-## When to use it
-
-1. Count his moves in a fixed order: cross out every square his own men occupy, then every square an enemy man attacks, then every defended enemy man; what is left is his move list. The lecture's exercises are exactly this count done quickly. `[C1 L5]`
-2. A king on the edge has half the moves of a king in the middle. In an ending that is a material difference, not a detail (K30 [→U206]). `[C1 L5]`
-3. Use him as a piece once the queens are off: he attacks, defends, blockades and escorts (K30 [→U206]). Before that every step forward is a square his pawns no longer cover (K29 [→U102]). `[C1 L5]`
-4. When you are winning, cut the enemy king off rather than checking him - checks push him where he wants to go. `[C1 L5]`
-
-## Limits, exceptions and contrary cases
-
-1. None. K29 [→U102] and K30 [→U206] are the principles these mechanics serve. `[C1 L5]`
+2. He shrinks toward the edge: eight squares in the middle, five on an edge, three in a corner, so a king on the edge has half the moves of a central one, a material difference in an ending, which is the whole argument for walking him central once the pieces are gone (K30). In the opening and middlegame he belongs on his first rank behind pawns and pieces, where every step forward is a square his pawns no longer cover (K29); in the endgame, once the queens are off, he belongs where the action is and works as a piece that attacks, defends, blockades and escorts (K29, K30). When you are winning, cut the enemy king off rather than checking him, because checks push him where he wants to go. Limit: K29 and K30 are the principles these mechanics serve. `[C1 L5]`
 
 ## Examples
 
