@@ -1,0 +1,5579 @@
+# Every move, in every phase: the complete rule set
+
+*Covers the rules of play, material and safety, tactics, mating patterns, calculation, the whole-game method, collisions and the clock.*
+
+Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
+
+
+## [U003](../../unified-course/lessons/part-01/U003-board.md) The board, the pieces and the starting position
+
+- THE BOARD is 8x8, light squares and dark squares. On a real board the light square must sit at your bottom right. `[C1 L1]`
+- FILES are the eight columns, a to h. RANKS are the eight rows, 1 to 8. `[C1 L1]`
+- DIAGONALS run at 45 degrees and never change colour. The two long ones are eight squares; the shortest are two. `[C1 L1]`
+- THE ARMY: 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, 8 pawns. `[C1 L1]`
+- THE BANK: pawn 1, bishop or knight 3, rook 5, queen 9. Already: (G33) - the arithmetic is the start of the judgement, not the answer. `[C1 L1]`
+- SETUP ORDER: light square bottom right; white queen on a white square (black queen on black); king beside the queen; a bishop as each one's advisor; rooks in the four corners; knights on the squares left over; then the eight pawns in front of the pieces. `[C1 L1]`
+- ONE SQUARE, ONE MAN. Two pieces never stand on the same square. `[C1 L1]`
+- THE WINGS: the king's side (files e-h, where you castle) and the queen's side (files a-d). `[C1 L1]`
+- YOUR HALF AND HIS: up to the middle of the board is your defensive area, past the middle is the attack area. `[C1 L1]`
+- THE CENTRE has two sizes. The SMALL CENTRE is the four squares d4, e4, d5, e5. `[C1 L1]`
+- WHITE MOVES FIRST; then players alternate one move each, and a turn can never be passed. `[C1 L1]`
+
+## [U004](../../unified-course/lessons/part-01/U004-pawn-moves.md) How the pawn moves and captures
+
+- PERSPECTIVE. Our king stands on the 1st rank and our pawns on the 2nd, whether we are white or black; ranks are counted from our own side. `[C1 L2]`
+- FORWARD ONLY. The pawn is the one man that can never go back. `[C1 L2]`
+- TWO SQUARES, ONCE. From its starting rank a pawn may go one square or two. `[C1 L2]`
+- A MAN IN FRONT STOPS IT. A pawn cannot pass through anything: with a piece or pawn squarely in front of it, it has no move at all - not one square, not two, and no capture either. `[C1 L2]`
+- IN THE STARTING POSITION every pawn is free. After 1.e4 e5 those two pawns block each other and neither side can push them again. `[C1 L2]`
+- IT MOVES ONE WAY AND CAPTURES ANOTHER. Straight forward to move, one square diagonally forward to capture. `[C1 L2]`
+- CAPTURING IS A CHOICE. A pawn attacks the two diagonal squares in front of it; a man standing there may be taken, and may just as well be left while something else is played. `[C1 L2]`
+- ON A REAL BOARD the captured man leaves the board first, then your pawn is lifted and set down on the empty square. `[C1 L2]`
+- Every pawn push is permanent: before pushing, check what it weakens. `[P37 P10]`
+- Pawns cannot retreat, so each push either weakens squares or does not - and there is no undo. `[P37 P10]`
+- ...f5 in the position where White can later plant a knight on e5 is a mistake: e5 becomes permanently White's, and Black can never kick anything off it because the f-pawn is gone. `[P37 P10]`
+- The same move played in a position where the pawn really belongs there (the Dutch structure ...f5 with ...Nf6 and ...d6 to follow, when f6 is not available to White as an outpost) weakens nothing permanently: e5 can still be challenged, and if a piece goes to g5/h4 you chase it with h6/g6. `[P37 P10]`
+
+## [U006](../../unified-course/lessons/part-01/U006-en-passant.md) En passant
+
+- THE NAME means "in passing", and the move exists only between pawns - no other pair of pieces has anything like it. `[C1 L4]`
+- THE SITUATION. One of your pawns is on your FIFTH rank (counting 1-8 from your own side, as in L2). `[C1 L4]`
+- YOU MAY TAKE IT ANYWAY. Your pawn captures as if the enemy pawn had moved only ONE square: your pawn goes to the square the enemy pawn passed over, and the enemy pawn is lifted off the board - even though it was never on that square. `[C1 L4]`
+- IT IS OPTIONAL, AND IT EXPIRES. You do not have to take it; and you can only take it on the move immediately after his double step. `[C1 L4]`
+- NOT AVAILABLE WHEN: his pawn moved only one square; his pawn did not come from its starting square; or your pawn is not on the fifth rank (a pawn on the sixth cannot capture en passant at all). `[C1 L4]`
+- TWO PAWNS, TWO CHANCES. If two of your pawns stand on the fifth rank beside the double-stepping pawn, either of them may make the capture. `[C1 L4]`
+- At move 23 (Karpov-Kolosowski), after 22...a5, White chose 23.bxa6, taking en passant, instead of 23.Bf1, declining. `[C4 L77]`
+- EN PASSANT REMOVES THE a5 PAWN. 22...a5 23.bxa6 takes the pawn as if it stood on a6; White's pawn lands on a6 and Black's a-pawn is gone. `[C4 L77]`
+- THE a6 PAWN REACHES a7. 27.a7 forces the a8 rook to stay on a8 and gives White a pawn on the seventh rank. `[C4 L77]`
+- THE ROOK ON a4 SUPPORTS a6. The rook on a4 covers a6 and escorts the pawn to a7; 28.Ra6 then ties the rook to the defence. `[C4 L77]`
+- THE KNIGHT DEFLECTS THE BLOCKADER. 23...Bc6 24.Ng5 Nxg5 25.hxg5, and 26.Bxc6 removes the bishop that guards a8. `[C4 L77]`
+- DECLINING LOSES THE b5 PAWN. 23.Bf1 Bc6 attacks b5, which has no defender; White loses time and the a5 pawn stays on a5. `[C4 L77]`
+- COUNT THE DEFENDERS OF a8. The bishop on c6 and the knight on e4 cover the entry squares; Ng5 trades the knight and Bxc6 trades the bishop. `[C4 L77]`
+
+## [U007](../../unified-course/lessons/part-01/U007-king-moves.md) How the king moves, attacks and captures
+
+- HE IS YOU. The king stands for the player. He is the only man who can never be captured, so he stays on the board from the first move to the last - even checkmated, he is not removed. `[C1 L5]`
+- MOST IMPORTANT, NOT MOST POWERFUL. Trap his king and you have won; have yours trapped and you have lost. `[C1 L5]`
+- ONE SQUARE, ANY DIRECTION. Sideways, forward, backward, diagonally - one square and no more. `[C1 L5]`
+- HE SHRINKS TOWARDS THE EDGE: eight squares from the middle, five on an edge, three in a corner. `[C1 L5]`
+- SAFE FIRST, ACTIVE LATER. In the opening and middlegame he belongs on his first rank behind pawns and pieces; in the endgame he belongs where the action is (K29, K30). `[C1 L5]`
+- IN THE STARTING POSITION he cannot move at all - his own pawns and the two pieces beside him leave him no square. `[C1 L5]`
+- HE MAY NEVER MOVE INTO CHECK. A square attacked by an enemy man is not available to him, and a check he is already standing in must be answered; he cannot stay in it. `[C1 L5]`
+- HE CAPTURES THE WAY HE MOVES - one square, any direction - and the taken man leaves the board. `[C1 L5]`
+- TWO KINGS ALONE is a draw: one king cannot force mate on another. `[C1 L5]`
+
+## [U008](../../unified-course/lessons/part-01/U008-queen-moves.md) How the queen, rook and bishop move
+
+- THE MOST MOBILE MAN. She moves any number of squares along the ranks, the files and the diagonals - the same eight directions as the king, with no one-square limit. `[C1 L7]`
+- SHE CANNOT JUMP. Not over her own men, not over the enemy's: her line stops at the first man it meets and nothing beyond that man is attacked. `[C1 L7]`
+- HOW MANY SQUARES SHE COVERS, by where she stands: 27 from one of the four central squares, 25 from the large centre, 23 on b3, 21 on a3, 17 in the corner a1 with a man on e1 cutting two of her lines, 21 in a corner with those lines free, and 4 in a crowded pawn position. `[C1 L7]`
+- CENTRALISE HER. Those numbers are the whole argument - the middle of the board is worth more to her than to any other man, and the corner is her worst square. `[C1 L7]`
+- SHE CAPTURES THE WAY SHE MOVES - any distance along a line, and the taken man leaves the board. `[C1 L7]`
+- THE PRACTICAL RULE OF THE EXAMPLES: hunt what is loose, never what is defended. `[C1 L7]`
+
+## [U009](../../unified-course/lessons/part-01/U009-knight-moves.md) How the knight moves and captures
+
+- WHY A MINOR PIECE. Knight and king cannot force mate; and even TWO knights cannot force mate against a lone king - the lecture calls it mathematically impossible in normal play. `[C1 L8]`
+- THE MOVE, in the lecture's words: two squares straight forward, then turn the corner one square. `[C1 L8]`
+- IT CHANGES COLOUR EVERY MOVE. From a dark square every knight move lands on a light one and from light to dark. `[C1 L8]`
+- ITS MOBILITY IS THE WHOLE STORY: eight squares from the middle, six near the edge, four on the edge, two in the corner, three on g1. `[C1 L8]`
+- IT JUMPS. The knight is the only man that leaps over pieces, its own or the opponent's; nothing in the way blocks it and nothing is captured in passing. `[C1 L8]`
+- CAPTURE = LANDING SQUARE ONLY. It takes what stands on the last square of the L and nothing it flew over. `[C1 L8]`
+- A KNIGHT CHECK CANNOT BE BLOCKED. There is no square between a knight and the king, so only two of the three defences exist against it: capture the knight or move the king (L9). `[C1 L8]`
+- SMOTHERED MATE. When the enemy king is boxed in by his own men, the knight is the perfect piece to finish him - it jumps in, checks, cannot be blocked, and the king has no square. `[C1 L8]`
+
+## [U010](../../unified-course/lessons/part-01/U010-check-mate.md) Check, the three defences, and checkmate
+
+- THE TARGET IS THE KING. The whole game points at him: attack the king and leave him no defence and the game is over. `[C1 L9]`
+- THREE ENDINGS: checkmate, draw, resignation. Resignation ends the game at once, and the player who resigns loses. `[C1 L9]`
+- CHECK. Every time an enemy man attacks the square the king stands on, the king is in check. `[C1 L9]`
+- THE THREE DEFENCES, and there are only three: a. CAPTURE the attacker - with the king himself or with any other man. `[C1 L9]`
+- NO BLOCK AGAINST A KNIGHT. A knight's check can never be blocked, because a knight does not travel along a line - there is no square between it and the king. `[C1 L9]`
+- HOW MANY ARE AVAILABLE VARIES. Sometimes all three exist, sometimes two, sometimes one. `[C1 L9]`
+- CHECKMATE = CHECK WITH NO DEFENCE. No mate without a check; "check" says the king is attacked, "mate" says nothing can be done about it. `[C1 L9]`
+- THE TEST, in this order: can I capture the attacker? can I block it? can the king step somewhere safe? `[C1 L9]`
+
+## [U019](../../unified-course/lessons/part-03/U019-piece-values.md) Piece values and the point system
+
+- WHERE THE NUMBERS COME FROM: roughly, a piece is worth what it controls from the centre of the board. `[C1 L18]`
+- THE ROOK IS THE ONLY PIECE THAT DOES NOT CARE WHERE IT STANDS: 14 squares from the centre, 14 on the edge, 14 in the corner. `[C1 L18]`
+- THE BISHOP HALVES at the edge: 13 in the centre, 7 on the rim. `[C1 L18]`
+- HOW TO COUNT A POSITION: ignore the kings, cancel equal pieces, add what is left. `[C1 L18]`
+- THE NUMBERS ARE A REFERENCE, NOT A VERDICT. A pawn one square from promotion is not worth 1; three pawns for a bishop is equal on paper and usually not equal on the board; king and knight against a bare king is a DRAW despite +3 (L12); a piece given away for mate is worth nothing at all. `[C1 L18]`
+- WHEN YOU TRADE, TRADE UP: give a smaller piece for a bigger one - bishop for rook, rook for queen. `[C1 L18]`
+- THE LEAF SCORE PUTS SMALL EXACT NUMBERS ON THE 1-3-5-9 ARITHMETIC, and that is what a real evaluation is made of: a bishop is 3.25, the bishop pair adds +0.5, and a structure damaged in front of a castled king costs -0.25 to -0.5 (L54, L32, L94). `[C1 L18]`
+- THE STANDARD TABLE IS 1, 3, 3, 5, 9. A pawn is 1, a knight 3, a bishop 3, a rook 5 and a queen 9. `[C5 L2]`
+- THE TABLE MEASURES MOBILITY FROM THE CENTRE. A central knight attacks eight squares; a bishop reaches far but on one colour only; a rook works on both colours; the queen does both jobs. `[C5 L2]`
+- THE KING HAS NO NUMBER. Mate ends the game, so a player who mates with few pieces left has won. `[C5 L2]`
+- A PAWN GAINS VALUE AS IT ADVANCES. On the seventh rank it is worth more than one point, and at the eighth it becomes a queen, rook, bishop or knight; it cannot become a king or a pawn. `[C5 L2]`
+- AN EXCHANGE IS COUNTED AS A DIFFERENCE. A rook for a bishop is plus two for the side with the rook; a queen for a rook is plus four. `[C5 L2]`
+- SOURCES DISAGREE ABOUT THE QUEEN (9 OR 10). Use one table for the whole game so your count stays comparable. `[C5 L2]`
+- EVERY SQUARE LIES ON FOUR LINES: one file, one rank and two diagonals. `[C3 L1]`
+- A LINE RUNS ONLY AS FAR AS ITS FIRST BLOCKER. Measure a bishop by the squares it reaches before a pawn, not by the length of the diagonal it stands on. `[C3 L1]`
+- A PIECE IS WORTH THE SUM OF ITS USABLE LINES. A rook on an open file reaches eight squares; the same rook behind its own pawn reaches none. `[C3 L1]`
+- CENTRALISE BY INTERSECTION, NOT BY HABIT. A central square is good when the piece's lines cross enemy targets; a central square facing two closed files is a posting with no work. `[C3 L1]`
+- A PAWN MOVE OPENS ONE LINE AND CLOSES ANOTHER, for both sides. `[C3 L1]`
+- TWO LINES THROUGH ONE SQUARE MAKE A DOUBLE ATTACK. A fork, a skewer and a discovered attack all need the piece to stand where two of its lines meet two targets. `[C3 L1]`
+
+## [U020](../../unified-course/lessons/part-03/U020-values-fail.md) Where the point system fails: the value of a piece is its squares
+
+- THE TABLE COMES FROM GENERAL MOBILITY, SO IT IS AN ESTIMATE. `[C5 L3]`
+- A PAWN NEAR PROMOTION IS WORTH MORE THAN ONE POINT. The nearer the eighth rank, the higher its value, and connected passed pawns are worth more than two separate ones. `[C5 L3]`
+- A KNIGHT BEATS A BISHOP IN A CLOSED POSITION FULL OF PAWNS. The knight jumps; the bishop is stopped by its own pawns. `[C5 L3]`
+- A BISHOP BEATS A KNIGHT WHEN THE CENTRE IS OPEN. Fewer pawns means more diagonals for the bishop. `[C5 L3]`
+- THE BISHOP PAIR IS WORTH MORE THAN SIX POINTS. The two bishops cover both colours and help each other. `[C5 L3]`
+- A GOOD PAWN STRUCTURE RAISES THE VALUE OF EVERY PIECE YOU OWN. `[C5 L3]`
+- THE TABLE PRICES TRADES, NOT POSITIONS. One, three, three, five and nine compare pieces while the game continues; none of those numbers prices the king. `[C3 L4]`
+- MATE ENDS THE COUNT. Every piece left on the board after mate is worth nothing, so material spent on a forced mate buys the only thing that cannot be recaptured. `[C3 L4]`
+- COUNT THE KING'S SQUARES, NOT THE POINTS. The cost of a mate is the number of squares the king can reach, and each sacrifice must remove one of those squares or one of their guards. `[C3 L4]`
+- A SACRIFICE BUYS A SQUARE. Name the square the piece removes before you give it; if you cannot name it, nothing has been bought. `[C3 L4]`
+- A FORCED MATE IN THREE OUTWEIGHS ANY MATERIAL. With the mate counted, the pieces on the board are not part of the decision, only the moves that reach the mate are. `[C3 L4]`
+- WITHOUT A MATE, THE SACRIFICE IS A DEBT. If the attack stops short, the piece has to be repaid in material, and a position that cannot repay it is lost by the arithmetic the sacrifice ignored. `[C3 L4]`
+- Neural engines judge a position by patterns they learned, and humans judge it by a plan they can explain. `[C6 L7]`
+- Older engines calculated millions of variations against an evaluation written by hand; the newer ones learned the evaluation from games. `[C6 L7]`
+- A piece is worth three points only while it can do something. `[C6 L7]`
+- A strength he cannot use is hidden, so it is safe to spend material to work on the squares you do own. `[C6 L7]`
+- A king in the centre is not a weakness when no enemy line reaches it. `[C6 L7]`
+- Playing on the squares you own, and not on the material count, is a plan that humans and neural engines share. `[C6 L7]`
+
+## [U021](../../unified-course/lessons/part-03/U021-imbalances.md) Material imbalances: minor pieces against rook, queen and more
+
+- Do not do the arithmetic. 3+3=6 and 5+1=6, but two minor pieces are much better than a rook and a pawn in the vast majority of positions. `[P37 G33]`
+- COORDINATION. Two minor pieces can attack the same pawn or the same square from two directions, and a rook cannot answer two attackers: it defends one, the other takes. `[P37 G33]`
+- Queen = 9 and three minor pieces = 9 does not mean they are equal. `[P37 G34]`
+- COORDINATION again. A queen and a pawn have separate lives: the pawn cannot help the queen, and the queen cannot simultaneously attack and defend the pawn. `[P37 G34]`
+- The bishop pair in an open position is worth close to 6.5-7, not 6 (B18) - so "queen for three pieces" is really 9 for 10 in a position where your pieces coordinate. `[P37 G34]`
+- 3.Qf3 is unusual, and the lecture says the normal moves are 3.Nf3 and 3.Bc4. `[C10 L62]`
+- 5.d4 and 6.e5 give White the centre, and 6...Ne4 and 7...g5 hit back on the kingside. `[C10 L62]`
+- 9.Nd2 looks like a blunder: 9...Bg4 wins the queen. The lecture asks if Capablanca has just lost his queen. `[C10 L62]`
+- 10.Nxe4 Bxf3 11.Nf6+ is the point. The queen is gone, but White gets two pieces and an attack on the king, which is on e7. `[C10 L62]`
+- 13.Nxg5 and 15.0-0 are the confident moves: White castles with one piece for the queen and the rook on f1 hits f7. `[C10 L62]`
+- 25.Bc6+ and 28.Rxf8# end the game. Black's king is on d8 and the rook on f8 is overloaded. `[C10 L62]`
+- At move 24 White chose between 24.Nxd5, giving a knight and a rook for two rooks and a pawn, and 24.a4 or 24.Na4, which keep the material level and squeeze. `[C4 L24]`
+- COUNT THE EXCHANGE AS A WHOLE SEQUENCE, NOT ONE MOVE. 24.Nxd5 Rxd5 25.Rxd5 Rxd5 26.Bxd5 took a pawn, a rook and a rook for a knight and a rook: 34 points against 33 became 26 against 22. `[C4 L24]`
+- THE PAWN COUNT IS THE RECEIPT. After 26.Bxd5 White had a queen, a rook and a bishop against a queen and two bishops with six pawns against seven, and the extra point came from the d5 pawn. `[C4 L24]`
+- THE FIXED PAWNS ARE WHY. Black's c4 pawn could not move to c3 without being taken, so the bishop on c4 had a free hand on the a2-g8 diagonal and the knight on b5 could not be driven off. `[C4 L24]`
+- THE PAWN HE TAKES BACK IS NOT THE ONE THAT MATTERS. 26...Qxb5 took the knight and left 23 against 22: the exchange was two points for the two pieces, and White's advantage was the b-pawn and the a-pawn. `[C4 L24]`
+- THE MAJORITY IS THE PLAN. 27.a4 Qb6 28.Qe4 Nd8 29.Bxb7 Nxb7 30.b4 and 33.Qc4 34.Rd5 35.b5: the b-pawn went from b2 to b5 in three moves because the bishop that could stop it had been exchanged. `[C4 L24]`
+- THE COUNT AT THE END. 45.b6 Qd6 46.Qb5+ Ke7 47.b7 Bc7 48.b8=Q: the pawn that started on b2 became a queen while Black's pieces watched. `[C4 L24]`
+- 27.Bc2 and 28.Qg4 keep the bishops, and the lecture says the doubled pawns are the price for them. `[C6 L81]`
+- 28...b4 and 29...Kg7 stop the checks and put the king on a safe square. `[C6 L81]`
+- 30...Qd5 centralises the queen and holds c6. `[C6 L81]`
+- 31.Qa8 was the mistake; the lecture says the e4 break had to be met at once. `[C6 L81]`
+- 33...e4 and 34...Nxe4 win the pawn and open the e-file. `[C6 L81]`
+- 36...Ng5 and 38...Qd1+ bring the queen and both knights to the attack. `[C6 L81]`
+- 41...Kh5 is the key: neither bishop gives check, and 42...Ng3+ 43...Qh1# is mate. `[C6 L81]`
+- AN IMBALANCE IS NOT A SCORE SHEET; ask which side has the shorter plan. `[C2 L51]`
+- KEEP THE BISHOP WITHOUT A COUNTERPART and the easier position follows. `[C2 L51]`
+- COUNT PAWNS, NOT PIECES, when the queens come off. `[C2 L51]`
+- PREFER THE QUIET MOVE THAT KEEPS THE IMBALANCE. `[C2 L51]`
+- THE KING IN THE CORNER WITH QUEEN AND DARK BISHOP is usually lost. `[C2 L51]`
+- CHOOSE THE IMBALANCE YOUR PIECES LIKE, not the biggest one. `[C2 L51]`
+
+## [U022](../../unified-course/lessons/part-03/U022-exchange-count.md) Judging an exchange: attackers, defenders and the last recapture
+
+- THE METHOD, in three steps: list YOUR attackers of the target from the lowest value to the highest; list HIS defenders the same way; then play the whole sequence in your head, lowest piece first each time, and add up what each side wins and loses. `[C1 L19]`
+- THE CLASSIC COUNT: bishop takes a pawn (+1), his bishop recaptures (-3), your knight takes his bishop (+3) -> +1 overall. `[C1 L19]`
+- YOU ARE NOT OBLIGED TO TAKE EVERY EXCHANGE IN THE CHAIN. When the count turns negative halfway, take the first exchange and stop: the lecture's knight for two pawns (-1) is refused by simply not playing the second capture. `[C1 L19]`
+- ORDER DECIDES THE COUNT. The side whose most valuable piece recaptures LAST wins the arithmetic: rook takes pawn, queen takes rook, rook takes queen = +3. `[C1 L19]`
+- THE COUNT IS NOT THE POSITION. Your opponent is not forced to recapture: in the lecture's big sequence he plays ...Qb7 instead of taking the rook, and the "winning" count disappears. `[C1 L19]`
+- THE NUMBERS SERVE THE PLAN, NOT THE REVERSE. Sacrifices exist: a rook given for a forced mate is the best move on the board (L12-L16), and a pawn given to open a line is an investment (P8). `[C1 L19]`
+- THE EXCHANGE SACRIFICE IS JUDGED BY HIS FILES AND YOUR COLOUR, not by the table: if his rooks have no file, the two points are not really there (L95). `[C1 L19]`
+- BEFORE YOU BANK THE COUNT, CHECK THE LAST RECAPTURE: the piece that ends the sequence may itself be pinned or overloaded, and then the number you just added is wrong. `[C1 L19]`
+- COUNT THE DEFENDERS BEFORE THE ATTACKERS. A target is loose when more pieces attack it than can recapture on it, and the count is of pieces that can actually arrive, not of pieces that merely see the square. `[C3 L3]`
+- A TARGET GUARDED ONLY BY THE KING IS LOOSE. The king is the one defender whose recapture you want, because a line piece taking there arrives with check and the king must step onto the square you chose. `[C3 L3]`
+- A PINNED DEFENDER COUNTS AS NONE. If the recapture would expose the king, the defender is not a defender, and the piece it guards can be taken for nothing. `[C3 L3]`
+- A DEFENDER THAT RECAPTURES ONTO A LINE THROUGH A BIGGER PIECE COUNTS AS NONE EITHER. `[C3 L3]`
+- AN OVERLOADED DEFENDER COUNTS ONCE, NOT TWICE. If one piece guards two targets, then one of them is loose by definition, and the other is the move that wins it. `[C3 L3]`
+- ONE EXTRA ATTACKER IS ENOUGH. Two against one wins a piece and three against two wins a piece; no combination is needed, only the count. `[C3 L3]`
+- THE EXCHANGE IS FIVE FOR THREE, WHICH IS MINUS TWO. A rook given for a bishop or a knight loses two points on the table, and that debit is the price of whatever the position gives back. `[C3 L7]`
+- THE DEBIT IS PAID IN SQUARES, NOT IN POINTS. The exchange is sound when the rook it removes had squares to use and the piece it leaves has none; nothing else repays it. `[C3 L7]`
+- A PAWN CHANGES THE SUM. Five for four is a different trade from five for three, and the extra pawn is usually what makes an exchange sacrifice respectable rather than reckless. `[C3 L7]`
+- THE EXCHANGE-UP SIDE MUST BE ASKED WHAT ITS ROOK CAN DO. Material that has no squares is not an advantage, and the exchange is the commonest place on the board where that shows. `[C3 L7]`
+- THE PIECE THAT STAYS MUST HAVE WORK: a bishop with a diagonal, a knight with a square it can hold. `[C3 L7]`
+- THE ENDGAME IS WHERE THE COUNT IS CHECKED AGAIN. An exchange that survives into a simple position has to survive the arithmetic there, and rook against minor with pawns on both wings usually does not. `[C3 L7]`
+- OVERPROTECTION MEANS MORE DEFENDERS THAN THE SQUARE HAS ATTACKERS, and the guards are pieces placed on squares they would not otherwise reach. `[C3 L20]`
+- THE COUNT IS THE POINT: count the attacks on a central square, count the defences, and add a defender only when it has no better square. `[C3 L20]`
+- A CENTRE PAWN THAT CAN BE DEFENDED TWICE IS NOT A TARGET, and a pawn chain that can be defended is a pawn chain that cannot be undermined. `[C3 L20]`
+- THE SQUARE IS WORTH MORE THAN THE PAWN. If the pawn goes and the square stays guarded, the exchange has been a profit and not a loss. `[C3 L20]`
+- THE DEFENDERS TAKE THE OPPONENT'S PLAN AWAY. Overprotection works by removing the moves the other side wanted, not by attacking anything. `[C3 L20]`
+- THE GUARDS MUST HAVE NOWHERE BETTER TO GO, because a piece that is only piling up on a square it cannot reach is a piece doing nothing. `[C3 L20]`
+
+## [U023](../../unified-course/lessons/part-03/U023-loose-pieces.md) Loose pieces drop off: the unprotected-piece scan
+
+- THE SCAN. Every time the opponent moves, ask two questions, in this order: can I take the piece that just moved? and what did that move stop defending? `[C1 L17]`
+- THE SECOND QUESTION IS THE ONE PEOPLE MISS. A piece that leaves a square takes its defence with it: the knight goes to d5 and the pawn behind it is loose; the pawn steps forward and the pawn beside it is no longer defended by it (L2); the knight leaves e5 and the bishop it was guarding is hanging. `[C1 L17]`
+- THE THIRD SHAPE: a piece that moves away was also BLOCKING something. `[C1 L17]`
+- LOOSE means undefended, and undefended means free: no recapture exists, so the capture is material, not an exchange. `[C1 L17]`
+- TAKE THE WHOLE MOVE, NOT JUST THE PIECE. In one example the rook takes the loose bishop and at the same time defends White's own bishop, so the "free" capture also fixes a weakness. `[C1 L17]`
+- SCAN BEFORE YOU PLAY, NOT AFTER. The lecture's closing instruction: take your time and look over the whole board for what his last move left behind before you decide your own move. `[C1 L17]`
+- THE CHECK BEFORE YOU TAKE: is the square really undefended, and does the capture leave something of yours hanging? `[C1 L17]`
+- LPDO: a loose piece is a magnet. His loose pieces are your tactics, yours are his (L37). `[C1 L17]`
+- RECOUNT AFTER THE TRADE: the piece that defended him can be the piece that hangs next (L19). `[C1 L17]`
+- COUNTER-ATTACK ONLY IF HIGHER: leaving a piece hanging works only when your threat is bigger and no check intervenes (L22). `[C1 L17]`
+- TYPE 1 AND TYPE 2 TARGETS, the manual's two labels for a loose piece: Type 1 has no defender at all, Type 2 has attackers at least equal to defenders. `[C1 L17]`
+- A LOOSE PIECE IS A LIABILITY. It guards nothing and nothing guards it, so it is always a target. `[C5 L51]`
+- THE PIECE NEED NOT FALL AT ONCE. The threat against it is often enough to win because it costs him time. `[C5 L51]`
+- A KING THAT MUST GUARD A PIECE IS A BAD KING. It stays in the centre and your attack finds it there. `[C5 L51]`
+- TWO OF HIS PIECES CAN BE LOOSE AT ONCE. Take the one that costs him the most to defend. `[C5 L51]`
+- A BISHOP WITHOUT A COUNTERPART IS ITSELF A DOWNSIDE. You are stronger on that colour, so look for squares of that colour near his king. `[C5 L51]`
+- USE IT BOTH WAYS. Hunt his loose pieces, and keep your own pieces protected. `[C5 L51]`
+- EXPECT A FORK OR A PIN. When a piece is loose, those are the usual ways to win it. `[C5 L51]`
+- A HANGING PIECE CAN BE TAKEN FOR FREE. It is not only unprotected; it is also safe for you to take. `[C5 L89]`
+- MOST BLUNDERS GIVE A HANGING PIECE. A piece or a pawn is left where you can take it with no penalty. `[C5 L89]`
+- FAST GAMES GIVE MORE OF THEM. Rapid and blitz show them at every level, grandmasters included. `[C5 L89]`
+- THE FIRST REPUTATION IS WRONG. Blunders and drama are part of why people watch and play. `[C5 L89]`
+- A DISCOVERY AFTER THE CAPTURE DOES NOT ALWAYS WORK. Check his reply before you assume the loss. `[C5 L89]`
+- YOUR OWN HANGING PIECES ARE THE DANGER. Look at your pieces before you look at his attack. `[C5 L89]`
+- THE EASY CAPTURE IS OFTEN CORRECT. When the piece is free, take it. `[C5 L89]`
+- LOOSE PIECES DROP OFF. An unprotected piece is a target, even when it looks safe. `[C5 L124]`
+- AN UNPROTECTED PIECE IS NOT YET HANGING. A hanging piece can be taken at once; a loose piece is taken after one move. `[C5 L124]`
+- THE CHAMPION CAN LEAVE THEM TOO. Great players lose loose pieces, so the habit matters at every level. `[C5 L124]`
+- LOOK FOR THE DOUBLE ATTACK. Two loose pieces are the perfect targets for one move. `[C5 L124]`
+- PROTECT ALL YOUR PIECES. That is prophylaxis, and it removes his chances. `[C5 L124]`
+- A PIN ON A LOOSE PIECE IS STRONGER. The pinned piece cannot run, and it stays loose. `[C5 L124]`
+- THE ATTACK NEEDS NO BRILLIANCE. A simple hit on a loose piece is enough to win. `[C5 L124]`
+- A PROTECTED PIECE IS A NUISANCE. The same piece becomes a target when its guard goes. `[C5 L125]`
+- CHANGE THE STATUS, NOT THE PIECE. One move turns a defended piece into a hanging one. `[C5 L125]`
+- THE MOVE OFTEN ATTACKS THE GUARD. Take the defender, and the job is done. `[C5 L125]`
+- DO NOT RECAPTURE BY HABIT. Look for the capture that hits something else first. `[C5 L125]`
+- THE HIGHEST CLARITY MOVE IS THE BEST. Choose the check that needs no calculation. `[C5 L125]`
+- THE WEAKNESS OF HIS LAST MOVE HELPS. The guard arrives and leaves the old square. `[C5 L125]`
+- THE BACK RANK IS THE LAST TEST. Check your own back rank before you take. `[C5 L125]`
+- A LOOSE PIECE IS A WARNING. It tends to fall in ways you do not expect. `[C5 L126]`
+- THE PINNED PIECE IS OFTEN LOOSE TOO. Then one move attacks it and the square behind it. `[C5 L126]`
+- LOOK AT THE PIECE THAT GUARDS THE PIN. It is the piece that carries the load. `[C5 L126]`
+- A DOUBLE ATTACK ON TWO LOOSE PIECES WINS ONE OF THEM. `[C5 L126]`
+- THE DECLINED SACRIFICE IS OFTEN WORSE. Taking can be the losing reply. `[C5 L126]`
+- THE PROPHYLAXIS IS THE SAME ADVICE. Protect the pieces before you attack. `[C5 L126]`
+- CHECK EVERY FORCING MOVE, EVEN THE ONE THAT ONLY BLOCKS. This is how the loose piece is found. `[C5 L126]`
+- A LOOSE PIECE HAS NO GUARD. Nothing defends it. `[C5 L247]`
+- A HANGING PIECE CAN BE TAKEN AT ONCE. That is the stronger case. `[C5 L247]`
+- EVERY MOVE CAN CREATE A LOOSE PIECE. The last move is the usual suspect. `[C5 L247]`
+- ONE MOVE CAN HIT THREE PIECES. The lecture's game has a rook that attacks the queen, a rook and a pawn. `[C5 L247]`
+- COUNT THE GUARDS ON THE BACK RANK. A weakened first rank is another loose point. `[C5 L247]`
+- THE OPPONENT MAY RESIGN AT ONCE. Loose pieces lose games fast. `[C5 L247]`
+- LOOK FOR THE DOUBLE ATTACK. It is the usual tool against loose pieces. `[C5 L247]`
+- A GUARDED PIECE CAN STILL BE WEAK. One defender is often not enough. `[C5 L248]`
+- THE DEFENDER CAN BE REMOVED. Undermining is the standard method. `[C5 L248]`
+- FORCING MOVES COME FIRST. Checks, captures and threats show the way. `[C5 L248]`
+- A CHECK CAN LOOSEN THE GUARD. The lecture's knight check does this. `[C5 L248]`
+- MOST SACRIFICES HERE ARE SAFE. They are calculated, not risky. `[C5 L248]`
+- THIS WINS GAMES AT CLUB LEVEL. Loose and weak pieces decide many games. `[C5 L248]`
+- THE INSTINCT IS TO COUNT DEFENDERS. Then look for the removal. `[C5 L248]`
+- HE MAY HAVE NO LOOSE PIECE YET. You must make one. `[C5 L256]`
+- A FORCING MOVE CAN CREATE ONE. That is the lecture's method. `[C5 L256]`
+- THE DOUBLE ATTACK THEN PICKS IT UP. Two targets, one move. `[C5 L256]`
+- OLD MOVES BECOME STRONG. A quiet move turns deadly after the new weakness. `[C5 L256]`
+- LOOK AT BOTH SIDES OF THE POSITION. His downsides and your upsides. `[C5 L256]`
+- A LOOSE ROOK IS THE USUAL TARGET. It cannot defend and attack at the same time. `[C5 L256]`
+- THE THREAT OF MATE COMES FIRST. Then the loose piece falls. `[C5 L256]`
+- KEEP AN INVENTORY OF THE LOOSE PIECES, yours first, after every move. `[C7 L8]`
+- THE TACTICS COME FROM THEM. A fork, a skewer, a discovered attack and a pin all need a target that nobody guards. `[C7 L8]`
+- A PIECE GUARDED BY A PINNED PIECE IS NOT GUARDED. Count only real defenders; a piece tied to the king counts as no defender at all. `[C7 L8]`
+- WHEN A PIECE MOVES, THE SQUARES IT COVERED LOSE THEIR GUARD. `[C7 L8]`
+- AN UNDEFENDED QUEEN ON THE SAME LINE AS AN ENEMY ROOK, BISHOP OR KNIGHT IS A TACTIC WAITING TO HAPPEN. `[C7 L8]`
+- YOU DO NOT HAVE TO DEFEND EVERY LOOSE PIECE. You have to know which ones are loose. `[C7 L8]`
+- A BISHOP TWO SQUARES FROM A KNIGHT CONTROLS IT. From that distance the knight cannot jump on the bishop, so the bishop is safe and the knight is watched for the rest of the game. `[C7 L8]`
+- THE LAST POINT OF THE COURSE IS THE FIRST ONE: THE LOOSE PIECES. `[C7 L16]`
+- A PIECE THAT DEFENDS A LOOSE PIECE CAN BECOME LOOSE ITSELF. Look at the defender and at the line it now stands on, not only at the piece it guards. `[C7 L16]`
+- IMPROVE PIECES QUIETLY AND THE ATTACK ARRIVES BY ITSELF. The last attack began as piece improvement, not as a decision to mate. `[C7 L16]`
+- THE COLOR RULE FINDS THE TACTIC: every enemy piece on the color of your bishop or of your knight's landing square is a target. `[C7 L16]`
+- NEAR A GOAL, SLOW DOWN. The rating came in 2 hours 41 minutes and the losses came from speed. `[C7 L16]`
+- THE METHOD IS THE SAME AT 2200 AS AT 100. The objectives do not change; only the accuracy and the speed of the opponent change. `[C7 L16]`
+- KEEP A LIST: unprotected pieces, weak squares, a king without air. `[C2 L27]`
+- THE UNPROTECTED PIECE IS THE FIRST ENTRY. `[C2 L27]`
+- THE BISHOP IS NOT THE WEAKNESS; the square behind it is. `[C2 L27]`
+- A CHAIN OF SMALL MOVES BEATS ONE BIG ONE. `[C2 L27]`
+- THE LAST MOVE OFTEN CREATES THE SKEWER. `[C2 L27]`
+- ORDER OF OPERATIONS: pawn first, then the piece. `[C2 L27]`
+- Before the checks, the position had a downside: a rook with no defender. `[C8 L111]`
+- The checks on c6 and c7 did little. The downside was the goal, not the checks. `[C8 L111]`
+- The check on b8 was the move. It put the king in front of the unprotected rook, so the king was skewered. `[C8 L111]`
+- The knight took, the rook took back with check, and the rook then took the unprotected piece on h8. `[C8 L111]`
+- So an unprotected piece is a spice of its own. It is a goal for the calculation. `[C8 L111]`
+- List the downsides before the checks: loose pieces, pins, pieces on a line. `[C8 L111]`
+- Two checks were listed: the queen capture on e7 and the rook capture on e8. `[C8 L179]`
+- The enemy queen was an unprotected piece. That is a downside of the position, and it points the checks at it. `[C8 L179]`
+- The queen check on f6 did not win the queen, because the queen could be protected. `[C8 L179]`
+- The rook capture on e8 was the check, and after the king took, the check that hit the queen won it. `[C8 L179]`
+- Another plan was also strong: the knight move to c7 made a mate in one, so the enemy king was in a cage and had to answer that. `[C8 L179]`
+- So two moves won, and the simpler one was the check that took the loose piece. `[C8 L179]`
+- The enemy had two downsides: an unprotected bishop on d2 and an unprotected knight. `[C8 L185]`
+- The queen check on b8 was dropped. Black brought the rook back and took the rook, so the check did not work. `[C8 L185]`
+- The queen check on e8 was the move. It kept the attack, and the loose pieces were the targets. `[C8 L185]`
+- If the rook came to g8, White took on h5 and won material. The queen guarded f3, so the rook could take back. `[C8 L185]`
+- If the king moved, the check that followed took the bishop on d2. `[C8 L185]`
+- The enemy checks were examined at the end, and they were not dangerous. `[C8 L185]`
+
+## [U024](../../unified-course/lessons/part-03/U024-safety-check.md) Safety first: read his move and check yours before you let go
+
+- BEFORE YOUR OWN PLAN, ANSWER HIS. Take the time to work out what his last move was FOR - the threat, the preparation, the square it took. `[C1 L35]`
+- A MOVE CHANGES FIVE THINGS. Ask all five, every move: a) what is it attacking now? b) what did it stop defending, or stop controlling? `[C1 L35]`
+- STRUCTURE SHIFTS TOO: a blocked diagonal is a plan that no longer works, and an opened file is a new target for both sides (R22). `[C1 L35]`
+- A QUIET MOVE IS STILL A MOVE: the most dangerous moves often attack nothing - they prepare, connect, overprotect a square, or set up the threat that comes next move. `[C1 L35]`
+- Defend against the IDEA, not against the piece: if his knight on f5 is really aiming at d4, fighting the knight is the wrong fight (L31). `[C1 L35]`
+- THREATS COME IN TWO SIZES. A direct threat is easy to meet. `[C1 L35]`
+- THE MAP HAS THREE LAYERS: his long-range pieces along every open rank, file and diagonal; his pawns and knights square by square; and what YOUR move stops defending (L17). `[C1 L35]`
+- TRACE HIS SLIDERS BACKWARDS: the eye follows forward threats, so force it back along the diagonals his bishop and queen already own (L76). `[C1 L35]`
+- A SQUARE HIS PAWN ATTACKS IS CLOSED to every piece worth more than a pawn. `[C1 L35]`
+- NEVER IGNORE A PIECE AIMED AT AN EMPTY SQUARE: it is the fork, the check or the mate square one move later (L83). `[C1 L35]`
+- ONE DEFENDER, TWO SQUARES: if a single piece of yours guards two squares he attacks, treat both as undefended (L37). `[C1 L35]`
+- RE-SCAN AFTER EVERY PAWN MOVE AND EVERY TRADE: the whole map changes when a pawn moves (L33). `[C1 L35]`
+- COUNT THE KING RING. Take the eight squares round your king and every enemy piece that aims at one of them. `[C1 L35]`
+- THE THREE-SECOND COUNT BEFORE YOU RELEASE THE PIECE: count every enemy piece attacking the square and every friendly piece defending it, leaving out the piece you are moving. `[C1 L35]`
+- A MOVE THAT WINS AT ONCE IS A CRITICAL MOMENT. Stop and look at it again, two or three times, before you play it. `[C12 L59]`
+- THE OPPONENT HAS TACTICS TOO. Look for his checks, his captures and his threats, not only for your own. `[C12 L59]`
+- A CHECK YOU CAN IGNORE IS NOT A COUNTER. When your mate is faster than his check, his check changes nothing. `[C12 L59]`
+- THE TEMPTING CAPTURE IS OFTEN THE BLUNDER. The move that traps a queen can leave a piece overloaded, and the opponent uses that. `[C12 L59]`
+- AN INTERMEDIATE MOVE SAVES THE IDEA. A tactic that fails now often works after one more forcing move. `[C12 L59]`
+- KEEP THE IDEA, CHANGE THE MOVE. When the first version fails, the same target usually has a second road. `[C12 L59]`
+- THE BACK RANK IS BOTH A WEAPON AND A DANGER. Check your own back rank before you start the attack. `[C12 L59]`
+- PUT YOURSELF OUT OF REACH BEFORE YOU ATTACK. Finish development and make the king safe first; an attacker with an unsafe king loses to the counter. `[C5 L4]`
+- A KING IN THE CENTRE IS A TARGET. Do not start operations while your king still stands on e1 or e8. `[C5 L4]`
+- EVERY UNPROTECTED PIECE IS A TARGET FOR HIM. Cover the piece that hangs before you work on your own plan. `[C5 L4]`
+- GREED IN THE OPENING IS THE COMMONEST ROUTE TO A LOST GAME. A pawn held at the cost of development hands him a combination. `[C5 L4]`
+- NAME YOUR WEAKEST POINT AND HIS BEFORE YOU CALCULATE. A player who knows both sees which weakness his strong point can hit. `[C5 L4]`
+- ONE MOVE THAT REMOVES HIS THREAT COSTS LESS THAN ANSWERING IT LATER. `[C5 L4]`
+- VERIFICATION IS THE LAST STEP OF THE PROTOCOL. After you have decided the move, look at the opponent's forcing moves before you release the piece. `[C7 L6]`
+- THE ORDER IS FIXED: his checks first, then his captures, then his threats. `[C7 L6]`
+- DO IT BEFORE YOU TOUCH THE PIECE. Over the board the hand that touches a piece must move it, so the check comes first and the touch comes second. `[C7 L6]`
+- THE STEP MATTERS MOST WHEN YOU ARE AHEAD, TIRED OR SHORT OF TIME. `[C7 L6]`
+- THE FIRST MISTAKE RARELY LOSES THE GAME. The hurry that follows it does. `[C7 L6]`
+- A MOVE THAT SURVIVES VERIFICATION IS GOOD ENOUGH even when it is not the best move. `[C7 L6]`
+- BEFORE EVERY MOVE, LOOK AT THE OPPONENT'S CHECKS FIRST. A check is the most forcing move on the board and it comes before his captures and his threats. `[C7 L12]`
+- A CHECK CAN SAVE A LOST POSITION. When your attack fails, the check that comes with a tempo buys the move you need to defend. `[C7 L12]`
+- WHEN YOU ATTACK, COUNT THE ESCAPE SQUARES OF HIS KING FIRST AND YOUR OWN SECOND. `[C7 L12]`
+- A CHECK THAT FORCES YOUR KING TO MOVE BREAKS YOUR ATTACK, not the position of your pieces. `[C7 L12]`
+- CHECKS ALONG THE BACK RANK COME FROM THE ROOK THAT LEFT IT. Give the king air before your last rook goes forward. `[C7 L12]`
+- IF YOU CANNOT FIND A CHECK FOR HIM, SAY SO. The sentence "he has no checks" is the point of the scan, not the scan itself. `[C7 L12]`
+- Before every move, look at the opponent's checks, captures and major threats. `[C8 L3]`
+- The check protects you from yourself: from complacency, overconfidence and distraction. `[C8 L3]`
+- You can no longer write the move down first and cross it out. `[C8 L3]`
+- A piece held over a square is still a piece on that square. In the So-Niemann game the knight hung above g4, and the reply Rxf5 would have won at once. `[C8 L3]`
+- The check has three questions in a fixed order: what checks does the opponent have, what captures, what major threats. `[C8 L3]`
+- The same check also saves lost positions: it stops a bad position from becoming a hopeless one. `[C8 L3]`
+- Intuition is not a reason to skip the list. Check the forcing moves even when the position looks calm. `[C8 L32]`
+- The order does not change: checks, then captures, then major threats such as mate in one or two. `[C8 L32]`
+- A check that is also a capture does two jobs in one move, and it is the first candidate to test. `[C8 L32]`
+- After every forcing move, look at what the opponent's reply stopped guarding. `[C8 L32]`
+- Look for the other spices too: the square that two of your pieces cover, and the piece that your move has freed. `[C8 L32]`
+- If the opponent refuses the material, count the material and the attack before you move on. `[C8 L32]`
+- One check existed: the knight capture on f3. It was followed to the end. `[C8 L98]`
+- The reply was forced, and the rook check on e1 was forced too. `[C8 L98]`
+- Then a capture gave a weakness of the last move, and the weakness was on our own side: a8 became weak. `[C8 L98]`
+- That weakness had to be calculated. The opponent's queen check on a8 was a real resource, and a rook move gained nothing. `[C8 L98]`
+- The back rank was the danger. The queen on f8 covered it, and that made the line work. `[C8 L98]`
+- So a check can create a weakness for you as well. Count both sides before you take. `[C8 L98]`
+- Black had a big passed pawn on d8, close to the eighth rank. `[C8 L213]`
+- Do not panic: calculate. Even in a defensive posture, check all your checks first. `[C8 L213]`
+- Two checks were on the board: the queen capture on h3 and the check on f1. `[C8 L213]`
+- The check on f1 was different. It pulled the bishop away from its diagonal for a moment. `[C8 L213]`
+- So the whole attack ran with check: the bishop block, the capture on g2, the king to g1, then the queen checks on e3 and f3. `[C8 L213]`
+- The passed pawn never got its move, because white never had a free move. `[C8 L213]`
+
+## [U025](../../unified-course/lessons/part-03/U025-forcing-moves.md) Forcing moves: checks, captures and threats
+
+- A CHECK IS THE STRONGEST MOVE BECAUSE HE MUST ANSWER IT. Nothing else cuts his replies as much, so look at every check. `[C5 L14]`
+- A DOUBLE CHECK IS STRONGER STILL. He cannot block it or take the checking piece, so the king must move. `[C5 L14]`
+- A CAPTURE COMES SECOND. It wins material if he ignores it, and it also changes the squares his pieces control. `[C5 L14]`
+- A MATE THREAT COMES WITH THE CAPTURES. A move that threatens mate limits him more than a fork does. `[C5 L14]`
+- A PLAIN FORK IN A QUIET POSITION IS OFTEN A WASTE OF TIME. It gives him many answers, so it ranks below the forcing moves. `[C5 L14]`
+- LOOKING AT OUTRAGEOUS CHECKS TRAINS YOUR EYE. The lines you reject now are the lines you see at once in a later game. `[C5 L14]`
+- PUT MATE THREATS BEFORE CAPTURES (HEISMAN). Dan Heisman's order in Novice Nook is checks, threats of mate, captures, then other threats. `[C5 L14]`
+- THE LIST IS SHORTER THAN THE POSITION. Checks, attacks on the queen and captures cover most of the winning moves. `[C5 L42]`
+- THE SURVEY COMES FIRST AND THE LIST SECOND. The faults tell you which forcing moves are worth the time. `[C5 L42]`
+- AN ATTACK ON THE QUEEN IS A FORCING MOVE. She must move, and the move often costs her a square or a tempo. `[C5 L42]`
+- THE PAWN STRUCTURE TELLS YOU WHERE THE ATTACK GOES. Split pawns leave more squares to attack than a solid chain. `[C5 L42]`
+- YOUR OWN PIN IS A DOWNSIDE TOO. Check what your move unguards before you play it. `[C5 L42]`
+- A DEFLECTION THEN A FORK IS ONE COMBINATION. The deflection removes the guard, and the fork collects. `[C5 L42]`
+- THE DEFENDER MUST HAVE NO TIME TO REPAIR. Count his checks and his defensive moves before you commit. `[C5 L42]`
+- FORCING MOVES AND SACRIFICES ARE THE COMMON PAIR. Most combinations use one or both of them. `[C5 L56]`
+- A SACRIFICE THAT ALSO FORCES COSTS HIM A MOVE. He must answer, and your other pieces go to work. `[C5 L56]`
+- THE PAWN IS OFTEN ENOUGH. A pawn sacrifice can open a file or a diagonal for the heavy pieces. `[C5 L56]`
+- THE SACRIFICE MUST HAVE A JOB. Open a line, remove a guard or take a square. `[C5 L56]`
+- WITHOUT THE SACRIFICE THE ATTACK IS SLOW. Normal moves let him bring a defender to the key square. `[C5 L56]`
+- THE PAY-OFF COMES IN CHECKS. When the sacrifice works, every following move is a check. `[C5 L56]`
+- THE LAST MOVE IS OFTEN THE QUIET ONE. The mate arrives after the checks have taken every square. `[C5 L56]`
+- A FORCING MOVE HAS A COST. It releases the tension, and it can help him finish his development. `[C5 L64]`
+- AWARENESS IS NOT THE SAME AS A MOVE. You calculate the forcing moves to know the position, but you need not play them. `[C5 L64]`
+- A TRADE CAN GIVE HIM THE BISHOP PAIR. Two bishops without a counterpart are strong in the long game. `[C5 L64]`
+- KEEP THE TENSION WHEN HE HAS NO WEAKNESS. A waiting move improves your position and keeps his problems alive. `[C5 L64]`
+- FORCING MOVES ARE FOR THE MOMENT OF HIS MISTAKE. They take the chances he gives you. `[C5 L64]`
+- A SERIES OF SMALL TRADES USUALLY ENDS IN A DRAW. Nothing is left on the board to play with. `[C5 L64]`
+- PATIENCE NEEDS A PLAN. Say what you will do while you wait, or the wait is only a waste of time. `[C5 L64]`
+- A MOVE IS FORCING WHEN THE OPPONENT MUST ANSWER IT BEFORE ANYTHING ELSE. `[C3 L2]`
+- LOOK FOR THE THREE IN THAT ORDER, THEN CHOOSE. A check you never listed is a move you never considered, and the list costs under a minute. `[C3 L2]`
+- A CHECK IS FORCING BY LAW: the king moves, a piece blocks, or the checking piece is taken. `[C3 L2]`
+- A CAPTURE IS FORCING ONLY WHEN THE RECAPTURE IS BAD. Count the material left after the recapture, not the material the capture wins. `[C3 L2]`
+- A THREAT IS FORCING WHEN EVERY REPLY LOSES THE SAME AMOUNT. Count the replies and the loss in each; a threat with one good answer is a question, not a forcing move. `[C3 L2]`
+- TWO CHECKS ONE SQUARE APART ARE NOT EQUAL. Prefer the one that leaves the opponent fewer legal replies, and count them rather than trusting the one that looks more violent. `[C3 L2]`
+- LEGALITY IS THE FLOOR. A move is a candidate because the rules allow it and for no other reason; whether it is sound is a separate question with a separate test. `[C3 L5]`
+- FORCING IS NOT SOUND. A check, a capture or a threat narrows the opponent's replies without making any of them bad, so the forcing nature of a move says nothing about its result. `[C3 L5]`
+- EVERY CANDIDATE HAS ONE REPLY THAT MATTERS, the opponent's most forcing answer, and that is the reply to check first, before the likely one. `[C3 L5]`
+- A TACTIC THAT WORKS HAS A COUNT: material at the end of the sequence or mate at the end of it. `[C3 L5]`
+- THE QUIET MOVE IS ALSO A CANDIDATE. A move that neither checks nor captures can be the tactic, because it takes away a defender or a square, and forcing and strong are different measures. `[C3 L5]`
+- WHEN THE COUNT COMES OUT LEVEL the move is a trade, and it should be judged as a trade, by the position it leaves, not by how it looked while it was being played. `[C3 L5]`
+- 9.Nxe4 was a mistake, and the lecture says 9.Qb3 left White a small edge. `[C6 L126]`
+- 9...dxe4 10.Rxc7 10...Bc8 11.Bb5 puts pressure on d7, and the lecture says the position is uncomfortable for Black. `[C6 L126]`
+- 11...exf3 was an inaccuracy; 11...Qd8 got rid of the pin and attacked the rook, with Black the exchange up. `[C6 L126]`
+- 12.Qxf3 hits the rook, and 12...Qd6 was the big mistake: 12...Qd8 kept the balance. `[C6 L126]`
+- 13.Qc6 is the forcing move: 13...Qb4 14.Qxa8 14...Ba6 hits the queen and the bishop. `[C6 L126]`
+- 15.Qxf8+ 15...Nxf8 gives two rooks for the queen and a solid structure. `[C6 L126]`
+- Bxa6 Rxa7 Bc4 and h4 leave White winning, and the lecture says Black resigned after the passed pawn reached e6. `[C6 L126]`
+- A forcing move limits the opponent's replies. A quiet move leaves the opponent free to be resourceful, and that freedom is the risk. `[C8 L10]`
+- Use one order: checks, then captures, then major threats. "Major threats" is wider than "attacks": it includes mate in one or two and an attack on the queen. `[C8 L10]`
+- A quiet move is often the missing ingredient. It can cage the king or prepare the check that wins, so the search does not stop at forcing moves. `[C8 L10]`
+- Match the opening to your state. When you are tired, play solid pawn-based systems; when you are sharp, play open tactical positions. `[C8 L10]`
+- Calculation is a tool, not the whole game. Build the position first, and let the combination be the last step. `[C8 L10]`
+- When you are winning, keep the game simple. When you are losing, make it complex and force the opponent to calculate. `[C8 L10]`
+- Three checks were on the list, and two were dropped at once, because nothing followed. `[C8 L75]`
+- The queen check on c2 was kept. It forced the king to a1, a square with few exits. `[C8 L75]`
+- From a1 the rook capture on a3 became a check. The pawn had to take, and the pawn move opened the a-file. `[C8 L75]`
+- The queen then mated on a2. The first check was the step that made the sacrifice possible. `[C8 L75]`
+- So a check can be a preparation. Its value is the square the king goes to. `[C8 L75]`
+- Name the king's square after the first check, then look for the next forcing move from there. `[C8 L75]`
+
+## [U026](../../unified-course/lessons/part-04/U026-what-tactic.md) What a tactic is, and why tactics decide games
+
+- PAUSE ON EVERY POSITION AND NAME A CANDIDATE MOVE BEFORE YOU CONTINUE. `[C12 L1]`
+- STUDY WHEN YOU ARE FRESH. A tired reader lists fewer candidate moves, so a tired session finds fewer tactics than a short fresh one. `[C12 L1]`
+- TAKE ONE SECTION A DAY. The brain needs time between sessions to store a new pattern, so a doubled session adds little. `[C12 L1]`
+- A MISSED DAY IS NOT A DEBT. Do not take two or three sections the next day to make up for it; the cost of that is the next session, not this one. `[C12 L1]`
+- REMOVE DISTRACTIONS BEFORE THE SESSION STARTS. One quiet 30-minute session beats a longer one that a phone keeps breaking. `[C12 L1]`
+- LEARN THE MOTIFS BEFORE YOU HUNT FOR THEM. You cannot find a shape you cannot name, so pattern recognition comes before the search. `[C12 L2]`
+- STEP ONE IS AWARENESS. Meet every tactical motif once, in order, one section at a time, until each name brings its picture. `[C12 L2]`
+- STEP TWO IS THE SHARP EYE. Only after the motifs are known, learn the method for noticing a chance in a position. `[C12 L2]`
+- ONE POSITION CAN NEED TWO MOTIFS. Name both before you calculate them together. `[C12 L2]`
+- RANDOM PUZZLES COME LATE, NOT FIRST. A puzzle solved without a name leaves no hook for the next one. `[C12 L2]`
+- THE PUZZLES GET HARDER. An easy first section is the floor of the course, not its level. `[C12 L2]`
+- TRAINING IS SWEEPING. One pass through a course does not keep your tactics sharp for ever. `[C12 L64]`
+- DO A FAST SECOND PASS. Go through the course again, quickly. `[C12 L64]`
+- REPEAT THREE OR FOUR TIMES. You can come back after months and go straight to the sections that are weak. `[C12 L64]`
+- SOLVE SETS OF PUZZLES, NOT SINGLE ONES. A quiz set per motif shows you which motif you really know. `[C12 L64]`
+- A FLIPPED BOARD IS A NEW PUZZLE. The same idea from the other side tests your pattern, not your memory. `[C12 L64]`
+- LEARN THE MATING PATTERNS. The course says there are about 37 of them. `[C12 L64]`
+- A PATTERN IS FASTER THAN A CALCULATION. When the shape is on the board, the sacrifice comes to your mind at once. `[C12 L64]`
+- A TACTIC IS A MOVE OR A SEQUENCE THAT CUTS THE OPPONENT'S REPLIES. `[C5 L1]`
+- A SOUND TACTIC RETURNS A GAIN. The gain is material, a safer king or a mate; a sequence that gains nothing has failed. `[C5 L1]`
+- STRATEGY IS THE LONG GAME AND A TACTIC IS THE SHORT ONE. A strategy leaves him many options over many moves; a tactic takes most of them away at once. `[C5 L1]`
+- THE COMMON BLOCKS ARE FEW. They are the pin, the fork (a double attack by a knight or a pawn), the plain double attack, the deflection, the decoy and the discovered check. `[C5 L1]`
+- BLOCKS ARE JOINED INTO COMBINATIONS. Two or more blocks in one forced sequence make a combination. `[C5 L1]`
+- A SACRIFICE IS A TACTIC ONLY WHEN EVERY REPLY IS CALCULATED. `[C5 L1]`
+- A FINISH REMOVES EVERY LATER RISK. A mate or a resignation ends the game; a won pawn does not. `[C5 L5]`
+- WHEN YOU HAVE AN ADVANTAGE, PRESS IT NOW. The longer the game lasts, the more chances he has to escape. `[C5 L5]`
+- THE CLOCK IS PART OF THE POSITION. A forcing line that ends the game saves time, so it is worth more than a slow win. `[C5 L5]`
+- A LEAD IN DEVELOPMENT IS WHAT MAKES THE QUICK FINISH POSSIBLE. `[C5 L5]`
+- TWO PIECES THAT MEET ON A SQUARE NEXT TO HIS KING MAKE A KILLER SQUARE. `[C5 L5]`
+- A BATTERY ON ONE LINE MAKES THAT SQUARE. Queen and bishop on the b1-h7 diagonal both hit f7, so the threat cannot be met by one piece. `[C5 L5]`
+- MATE ENDS THE GAME AND MATERIAL DOES NOT. When both are on the board, calculate the mate first. `[C5 L6]`
+- A PAWN IS THE SMALLEST GAIN AND THE MOST DANGEROUS TO TAKE. A pawn grab can open lines for his pieces, and the lecture's name for such a pawn is a poisoned pawn. `[C5 L6]`
+- A MATERIAL WIN MUST SURVIVE HIS COUNTERPLAY. Look at his next checks and captures before you take anything. `[C5 L6]`
+- MATE IS MADE BY CONTROL OF THE ESCAPE SQUARES. Count the king's flight squares and cover every one of them. `[C5 L6]`
+- A CHECK THAT TAKES THE LAST SQUARE IS THE FINISH. When every square is covered, any check that cannot be answered mates. `[C5 L6]`
+- AT THE TOP LEVEL A MATE IS USUALLY A RESIGNATION. Aim at the position he must resign in, not at the final move. `[C5 L6]`
+- LOOK AT FORCING MOVES IN A FIXED ORDER: CHECKS, THEN CAPTURES, THEN THREATS. `[C5 L7]`
+- A THREAT IS THE LAST OF THE THREE BUT IT STILL LIMITS HIM. When there is no check and no good capture, a move that threatens to win a piece is the next candidate. `[C5 L7]`
+- A THREAT TO WIN A PIECE CAN BEAT A FREE CAPTURE. The capture restores equality; the threat wins more. `[C5 L7]`
+- A PIN MAKES A CAPTURE SAFE. A pinned piece cannot recapture, so count the captures the pin allows. `[C5 L7]`
+- A CAPTURE THAT HE ANSWERS WITH MATE IS NOT A CAPTURE. Check his mating reply before you take. `[C5 L7]`
+- A MATERIAL WIN IS ENOUGH WHEN THE POSITION STAYS SAFE. A stable extra piece with no counterplay wins without a mate. `[C5 L7]`
+- A PUZZLE TELLS YOU A COMBINATION EXISTS. A game does not. `[C5 L260]`
+- YOU MUST DETECT THE DOWNSIDES YOURSELF. That is the real skill. `[C5 L260]`
+- CALCULATE THE FORCING MOVES. Then compare your strength with his weakness. `[C5 L260]`
+- HERE A BISHOP COMES TO B5. It hits the knight and starts a trap. `[C5 L260]`
+- A FORCING MOVE NEEDS AN ANSWER. His queen must take, or lose the piece. `[C5 L260]`
+- THE QUEEN THEN HAS ONE SQUARE. The rook closes the last one. `[C5 L260]`
+- TRAIN WITH AND WITHOUT CLUES. Puzzles help; real games teach detection. `[C5 L260]`
+- NOT EVERY PUZZLE ENDS IN MATE. Some only win a piece or a queen. `[C5 L262]`
+- WORK OUT THE WHOLE THING. Do not take the first move that looks good. `[C5 L262]`
+- THE FORCING MOVES COME FIRST. Checks and captures lead the way. `[C5 L262]`
+- A QUEEN CHECK CAN WIN THE QUEEN. The lecture's move does this. `[C5 L262]`
+- A PAWN CAN BECOME A QUEEN WITH CHECK. That is the same idea. `[C5 L262]`
+- COUNT THE MATERIAL AT THE END. Make sure the line is worth it. `[C5 L262]`
+- DO NOT GUESS. The whole line must be clear before you move. `[C5 L262]`
+- THE PUZZLE SAYS CHECKMATE. Find it, do not guess it. `[C5 L263]`
+- SEE THE WHOLE SOLUTION. Every move and every reply. `[C5 L263]`
+- A ROOK CHECK COMES FIRST. It leaves him one answer. `[C5 L263]`
+- THE SECOND MOVE IS FORCED. He has no choice. `[C5 L263]`
+- THE MATE IS CLEAR. There is nothing to argue about. `[C5 L263]`
+- TRAIN VISUALIZATION. This is how you learn to see ahead. `[C5 L263]`
+- THE MATE NEED NOT BE LONG. Two or three moves are enough to teach. `[C5 L263]`
+- ASK WHAT THE PUZZLE REPRESENTS. Do not stop at the moves. `[C5 L264]`
+- WRITE FIVE KEY POINTS. Overloaded pieces, forcing moves, a broken pawn cover. `[C5 L264]`
+- THE ABSTRACT POINT TRAVELS. It helps you in other positions. `[C5 L264]`
+- DO NOT RUSH TO THE NEXT PUZZLE. You lose the lesson. `[C5 L264]`
+- USE TWO SENSES. Writing as well as reading makes it stick. `[C5 L264]`
+- TREAT A LOSS AS A CASE STUDY. Pain hides the lesson. `[C5 L264]`
+- BE PERSISTENT. The key points come back in later games. `[C5 L264]`
+
+## [U027](../../unified-course/lessons/part-04/U027-double-attack.md) The double attack: one move, two targets
+
+- A DOUBLE ATTACK is one move that attacks two things at once, so he can only save one. `[C1 L77]`
+- THE BEST FORM CHECKS AND ATTACKS: a check that also hits a piece cannot be ignored, so the piece is lost anyway (L9, L22). `[C1 L77]`
+- THE SECOND FORM IS A PAWN PUSH: a pawn move that attacks two pieces is free - the pawn is cheap and it cannot be taken by either target (L33). `[C1 L77]`
+- THE THIRD FORM COMES FROM A CAPTURE: taking something with one piece can uncover an attack by another - the discovered version of the same idea (L30, L38). `[C1 L77]`
+- THE REQUIREMENTS: both threats must be REAL, and the attacking piece must be safe from both targets. `[C1 L77]`
+- THE BEST TARGETS are undefended pieces, king plus piece, and piece plus mate threat - and the commonest is a loose piece plus a check (L19, L37). `[C1 L77]`
+- A PAWN FORK WORKS ONLY IF HE CANNOT TAKE EN PASSANT or with a third piece (L4). `[C1 L77]`
+- THE GEOMETRY IS THE SQUARE, NOT THE PIECE: two targets one move apart from your piece, whatever they are (L31). `[C1 L77]`
+- A DOUBLE THREAT is one move that creates two threats for the NEXT move - normally a mate threat and a threat to win material (L77 for the version where both attacks already exist). `[C1 L83]`
+- THE MATE THREAT IS THE SENIOR ONE. He must stop mate, so the material is lost; the whole tactic is built on the fact that he has no choice about which to answer (L16, L22). `[C1 L83]`
+- THE CLASSIC SHAPE: a rook goes to a square where it threatens mate on the back rank and attacks a bishop - one square, two jobs (L84, L51). `[C1 L83]`
+- THE DISCOVERED VERSION: a move that opens a mate threat on a line and, at the same time, attacks a piece with the piece that moved - the same arithmetic with two different pieces (L80, L81). `[C1 L83]`
+- IT ALSO WORKS AS DEFENCE: a threat of mate buys the tempo you need to deal with his attack (P8, L63). `[C1 L83]`
+- THE REQUIREMENT: the mate threat must be REAL. If he can stop mate with one move that also saves the piece, you have gained nothing (L34). `[C1 L83]`
+- A DOUBLE ATTACK IS ONE MOVE WITH TWO THREATS. Both threats must be real at the same time, not one after the other. `[C12 L33]`
+- ONE PIECE, TWO TARGETS IS A FORK. The transcript uses both names and says either is fine. `[C12 L33]`
+- TWO PIECES, TWO TARGETS IS THE OTHER KIND. A discovered attack, where the front piece moves and the piece behind it attacks. `[C12 L33]`
+- THE STRONGEST FORM JOINS A MATE THREAT TO A PIECE THREAT. The enemy cannot defend both. `[C12 L33]`
+- THE MATE THREAT CAN BE THE ONLY THREAT. Then the enemy must defend the king and the loose piece falls. `[C12 L33]`
+- THE TRANSCRIPT ALSO SHOWS DOUBLE THREATS WITHOUT MATE, using a pawn push or a rook lift as the second threat. `[C12 L33]`
+- ONE MOVE, TWO TARGETS. A fork is a double attack: the same piece hits two things at once. `[C12 L41]`
+- THE SECOND TARGET IS OFTEN THE KING, but it need not be. Two loose pieces are enough. `[C12 L41]`
+- THE PAWN IS THE CHEAPEST FORKER. A pawn push costs one tempo and attacks both squares beside it. `[C12 L41]`
+- DEFEND THE FORKER. A pawn fork only works if the enemy cannot take the pawn. `[C12 L41]`
+- THE KNIGHT FORKS ON SQUARES WHERE ITS EIGHT ARMS MEET TWO PIECES. c7, d5 and e6 are the common ones. `[C12 L41]`
+- A PIN IS A FREE SECOND TARGET. A pinned piece cannot run, so the other piece is the one that goes. `[C12 L41]`
+- A PIN AND A DOUBLE ATTACK TOGETHER WIN A PIECE. The pin stops the defence, and the fork takes two targets. `[C5 L28]`
+- THE FORK IS STRONGEST WHEN ONE TARGET IS THE KING. He must answer the check and has no time for the other piece. `[C5 L28]`
+- A KNIGHT FORK NEEDS ONE SAFE SQUARE. Count the squares the knight can jump to before you aim it. `[C5 L28]`
+- AN OVERWORKED PIECE CANNOT DEFEND BOTH TARGETS. Take one and the other falls. `[C5 L28]`
+- THE ORDER IS CAPTURE, CHECK, THEN TAKE. Each step keeps the initiative. `[C5 L28]`
+- A PIN CAN BE USED TWICE. The first move sets it, the second wins with it. `[C5 L28]`
+- A THREAT HE CANNOT ANSWER IS THE AIM. He has one move, and you give him two problems at once. `[C5 L53]`
+- THE DAMAGE SHOULD BE IRREVERSIBLE. Take the line he cannot repair, not the one that repeats move after move. `[C5 L53]`
+- LOOK FOR AN EVEN STRONGER MOVE. When a move looks strong, ask if a stronger one exists. `[C5 L53]`
+- A DISCOVERY MAKES TWO ATTACKS WITH ONE MOVE. The piece that moves hits one square and the piece behind it hits another. `[C5 L53]`
+- A CAT AND MOUSE GAME WASTES TIME. Small repeated threats let him defend each one in turn. `[C5 L53]`
+- OVERWHELMING THREATS END GAMES EARLY. Strong players resign rather than defend a lost position for many moves. `[C5 L53]`
+- THE STRONGEST MOVE OFTEN COSTS A PIECE. Do not refuse it for that reason. `[C5 L53]`
+- THE DOUBLE ATTACK IS THE SIMPLE CASE. One piece attacks two targets, so he can save only one. `[C5 L54]`
+- A THREAT IS ANY MOVE THAT WINS IF HE DOES NOTHING. It does not have to be a check. `[C5 L54]`
+- THE THREAT MUST BE WORTH MORE THAN THE MOVE COSTS. Count the material before you make it. `[C5 L54]`
+- TWO THREATS BEAT ONE PIECE. He has one move, and each threat needs a separate answer. `[C5 L54]`
+- AN OVERWORKED PIECE IS A THREAT IN WAITING. One defender cannot guard two targets on the same turn. `[C5 L54]`
+- THE MOVE IS OFTEN QUIET. A queen or a rook move to a safe square can make two threats at once. `[C5 L54]`
+- THE HARDEST PART IS SEEING IT. When you find one threat, ask what else the move attacks. `[C5 L54]`
+- A DOUBLE ATTACK HITS TWO THINGS AT ONCE. The name describes the effect, not the piece. `[C5 L82]`
+- THE FORK IS A DOUBLE ATTACK BY A KNIGHT. The two words overlap, and that is all right. `[C5 L82]`
+- THE TERM ALSO COVERS A DISCOVERY. One move makes two threats, so the effect is the same. `[C5 L82]`
+- TWO TARGETS NEED TWO MOVES TO SAVE. He has one move, so one target falls. `[C5 L82]`
+- THE FIRST MOVE IS OFTEN A SACRIFICE. The checks pull his king or his queen to the square you need. `[C5 L82]`
+- THE SECOND TARGET IS OFTEN THE QUEEN. Her value pays for the sacrifice. `[C5 L82]`
+- UNPROTECTED PIECES ARE THE RAW MATERIAL. Guard your own pieces and the double attack cannot start. `[C5 L82]`
+- SOME DOUBLE ATTACKS ARE BETTER THAN OTHERS. The first one you see is not always the one that wins. `[C5 L83]`
+- A DOUBLE ATTACK CAN GIVE HIM A RESOURCE. If his two pieces share a square, he may use it to defend both targets. `[C5 L83]`
+- COUNT HIS SHARED SQUARES FIRST. Those squares are his defences, so avoid the double attack that allows them. `[C5 L83]`
+- THE BEST ONE OFTEN COMES WITH A CHECK. The king must move, and the second threat stays. `[C5 L83]`
+- THE THREAT OF MATE IS AS GOOD AS A CHECK. He cannot ignore it either. `[C5 L83]`
+- LOOK FOR THE MOVE THAT BYPASSES HIS DEFENCE. A different square for your piece can beat the shared square. `[C5 L83]`
+- THE GRANDMASTER MOVES OFTEN MAKE SMALL THREATS. Most of them are double attacks that are easy to miss. `[C5 L83]`
+- OPENINGS ARE FULL OF DOUBLE ATTACKS. A pawn move or a knight move often hits two pieces. `[C5 L84]`
+- THE KING IN THE CENTRE IS THE FIRST TARGET. A check is the easiest second target. `[C5 L84]`
+- AN EARLY PAWN GRAB IS THE USUAL CAUSE. He takes a pawn and loses the squares his pieces guarded. `[C5 L84]`
+- THE REMOVAL OF THE GUARD AND THE FORK ARE OFTEN THE SAME MOVE. `[C5 L84]`
+- THE SACRIFICE ON THE PAWN WALL IS THE STANDARD TOOL. A rook or a bishop goes first, and the knight forks after it. `[C5 L84]`
+- THE TRAP RELIES ON HIS NATURAL MOVE. The capture looks right, and it is wrong. `[C5 L84]`
+- YOU NEED THE LINE, NOT ONLY THE IDEA. Calculate to the mate before you play the trap. `[C5 L84]`
+- ONE MOVE CAN MAKE TWO THREATS. He has one move to answer them. `[C5 L93]`
+- THE FIRST THREAT IS OFTEN A CHECK. The second is the capture you want. `[C5 L93]`
+- THE PAWN CAN BE THE SECOND THREAT. A pawn near the queueing square is a permanent problem. `[C5 L93]`
+- THE INTERFERENCE MAKES BOTH WORK. The cut line is the reason neither can be answered. `[C5 L93]`
+- THE DEFENDER MUST CHOOSE. Whichever threat he stops, the other one wins. `[C5 L93]`
+- THE END GAME SHOWS THE SAME IDEA. Two passed pawns beat one piece. `[C5 L93]`
+- COUNT THE QUEENS, NOT THE PIECES. A promotion changes the count at once. `[C5 L93]`
+- A DOUBLE ATTACK IS TWO TARGETS AND ONE MOVE. The opponent answers one of them, so the gain is the difference between the two targets and not their sum. `[C3 L9]`
+- TWO EQUAL PIECES ARE ONE PIECE. A move that attacks two knights wins one knight, and it wins it only if the attacking piece cannot be taken and the opponent cannot answer both. `[C3 L9]`
+- A DOUBLE ATTACK ON A PIECE AND A SQUARE WINS NOTHING, unless the square is the king's, because squares do not have to be saved. `[C3 L9]`
+- THE DEFENDER HAS A COUNT TOO. A double attack can be answered by a bigger threat, and then the attacking piece is the one that has to be rescued or lost. `[C3 L9]`
+- A CHECK THAT FORKS TWO PIECES IS TWO MOVES IN ONE, because the check must be answered first and the fork collects afterwards. `[C3 L9]`
+- LOOSE PIECES MAKE DOUBLE ATTACKS. A piece that nothing defends is a target, and the back rank and the undefended queen are the same kind of target as a knight on a bad square. `[C3 L9]`
+
+## [U028](../../unified-course/lessons/part-04/U028-fork.md) The fork: knight forks, check forks and triple forks
+
+- lecture treats it as a module of its own because the knight's jump is the hardest move in chess to see. `[C1 L78]`
+- THE FORK IS A DOUBLE ATTACK BY THE KNIGHT, and its strength is that the knight can attack squares no other piece can attack together (L8, L77). `[C1 L78]`
+- THE CHECKING FORK IS THE ONE THAT WINS. When one target is the king he must answer the check, and the other target falls next move (L9). `[C1 L78]`
+- THE ROYAL FORK is king and queen: the fork square must simply be a knight's move from both (L77). `[C1 L78]`
+- THE FORK SQUARE MUST BE SAFE. Before the jump, count what attacks that square - and if his pieces control it, REMOVE THEM: deflect the defender, sacrifice to lure it away, or pin the piece that guards the square (L37, L79, L75). `[C1 L78]`
+- THE CHAIN: after he recaptures, the recapturing knight can fork again - one fork buys another, and the second one is the one that wins material (L38). `[C1 L78]`
+- A PINNED PAWN CANNOT TAKE YOUR KNIGHT. Forks against pinned pawns are free, which is why the pin work of L75 comes first in this module (L75, L33). `[C1 L78]`
+- THE LURE: a sacrifice that forces his king or queen onto a square where the fork exists wins a queen for a rook or a bishop (L41, L28 point 7). `[C1 L78]`
+- SAME COLOUR ONLY: a knight forks two pieces standing on the same colour square. `[C1 L78]`
+- BROKEN FORK: when forked, look for a check with one of the two pieces before you give one up (L27). `[C1 L78]`
+- A FORK IS ONE PIECE ATTACKING TWO OR MORE PIECES AT ONCE. That is the whole definition, and it is the simplest tactic in the book. `[C12 L21]`
+- THE SECOND PIECE IS THE PROFIT. You need no line and no pin: the enemy can save one piece and must lose the other. `[C12 L21]`
+- A FORK THAT STARTS WITH A CHECK IS ABSOLUTE. The check must be answered, so the second piece is lost without a reply. `[C12 L21]`
+- A FORK WITHOUT A CHECK IS RELATIVE. It still wins, because two attacked pieces cannot both move in one turn. `[C12 L21]`
+- THE KNIGHT IS THE USUAL FORKER. Its move is easy to miss, and it can hit two pieces that stand far apart. `[C12 L21]`
+- THE FANCY NAMES ARE OPTIONAL. A fork on a queen and a rook is called a family fork, one on a king and a queen a royal fork. `[C12 L21]`
+- AN ABSOLUTE FORK IS STRONGER THAN A RELATIVE ONE. The check forces a king move, so the second piece cannot be saved. `[C12 L22]`
+- A RELATIVE FORK GIVES THE ENEMY A FREE MOVE. He may move one attacked piece with a threat of his own, and the fork then wins nothing. `[C12 L22]`
+- THE SAME PIECE OFTEN HAS TWO FORKS. Compare them before you move, and play the one that gives check. `[C12 L22]`
+- A FORK CAN LEAVE YOUR OWN KING OPEN. The knight e3 was holding the e-file; moving it to d5 let the rook e7 in for mate. `[C12 L22]`
+- A MOVE WITH TEMPO CAN SAVE THE PIECE. In the second board the queen leaves the fork and attacks the white queen in the same move. `[C12 L22]`
+- COUNT THE WHOLE TRADE. Taking the rook looks good until the enemy takes your queen with the move he gained. `[C12 L22]`
+- A TRIPLE FORK ATTACKS THREE PIECES WITH ONE MOVE. It is the same tactic as the fork, with a longer list of targets. `[C12 L23]`
+- IT DOES NOT NEED A CHECK. With three pieces attacked, one free move is not enough for the enemy to save them all. `[C12 L23]`
+- COUNT THE SQUARES YOUR KNIGHT REACHES. Three enemy pieces on those eight squares is the sign to look for. `[C12 L23]`
+- ANY THREE PIECES WILL DO. Two rooks and a queen in the first board, two rooks and a bishop in the second: the fork wins one of them. `[C12 L23]`
+- ONE MOVE CAN SAVE ONE PIECE. The enemy saves the dearest and loses the next one, so the fork almost always wins material. `[C12 L23]`
+- THE FORKING SQUARE MUST BE SAFE. An attacked square turns the triple fork into a lost knight. `[C12 L23]`
+- AN UNSTOPPABLE FORK IS A THREAT, NOT A MOVE. You play a quiet move that threatens the fork, and the enemy cannot prevent it. `[C12 L24]`
+- TO STOP IT, THE ENEMY MUST CONTROL THE FORKING SQUARE. When no piece can reach that square, the fork will happen. `[C12 L24]`
+- THREE PIECES MAKE IT UNSTOPPABLE. One move cannot save three pieces, and the same move would have to cover the square as well. `[C12 L24]`
+- THE QUIET MOVE MUST BE SAFE. In the first board the knight f4 is guarded by the queen f3, so taking it costs black a queen. `[C12 L24]`
+- THE ROUTE CAN TAKE TWO MOVES. A knight on d1 or on h2 reaches the forking square only through e3 or f3. `[C12 L24]`
+- COUNT THE DEFENDERS BY THEIR REACH, NOT THEIR VALUE. The queen, the rooks and the knight in the first board all fail to reach e6. `[C12 L24]`
+- MOST FORKS ARE NOT THERE YET. You have to bring the knight to the forking square, and the best route is through a check. `[C12 L25]`
+- A CHECK BUYS THE TEMPO. The enemy must answer the check with his king, so the knight makes its forking move on the next turn. `[C12 L25]`
+- THE KING'S ANSWER DOES NOT MATTER. Whichever square the king takes, the fork still comes with the next move. `[C12 L25]`
+- THE FORKING SQUARE MUST BE FREE OF GUARDS. In the second board no black piece covers e4, so the knight is safe when it lands there. `[C12 L25]`
+- A DEFENCE SAVES ONLY PART. When the rooks defend each other, the fork still wins the exchange. `[C12 L25]`
+- A FREE PAWN IS NOT ALWAYS THE BEST MOVE. Taking the pawn e5 wins a pawn; the fork wins a rook. `[C12 L25]`
+- THE LESSON HIDES THE PIECE ON PURPOSE. Nobody will tell you in a game that the fork is with a knight; you must find the piece yourself. `[C12 L28]`
+- START FROM THE LOOSE PIECES. Two enemy pieces that nothing defends are the first thing to look for, then ask which of your pieces can hit both. `[C12 L28]`
+- A PIECE BEHIND A PAWN IS HALF A FORK. A rook, a bishop or a knight on the right line needs one move to reach the forking square. `[C12 L28]`
+- A CHECK IS THE EASIEST TEMPO. A fork with check cannot be parried by moving one of the two pieces. `[C12 L28]`
+- A SACRIFICE CAN DRAG A PIECE TO THE FORKING SQUARE. The transcript calls this a decoy: the enemy king or queen is invited to the square you need. `[C12 L28]`
+- THE FIRST IDEA IS OFTEN NOT THE BEST. In the transcript a rook check first spoils the fork, and the pawn push first wins. `[C12 L28]`
+- A FORK ATTACKS TWO OR MORE TARGETS WITH ONE PIECE. He can save only one. `[C5 L81]`
+- THE KNIGHT IS THE BEST FORKER. Its move cannot be blocked and it hits squares no other piece reaches. `[C5 L81]`
+- A CHECK IS A FREE TARGET. The king must answer, so the fork always wins the second piece. `[C5 L81]`
+- THE FORK OFTEN NEEDS A PREPARING MOVE. Something must first go to a bad square or leave the line. `[C5 L81]`
+- THE SQUARES ARE WHAT MATTER. Count the squares the forking piece attacks before the move. `[C5 L81]`
+- THE OPPONENT HAS ONE MOVE. That is the whole reason the fork works. `[C5 L81]`
+- A FORK ON TWO LOOSE PIECES IS FREE MONEY. Loose pieces give forks. `[C5 L81]`
+- At move 20 (Kasparov-Gueye), after 19...Qb6, White chose 20.Nd7, forking the queen on b6 and the rook on a8, instead of 20.Nc4, keeping the knight central. `[C4 L73]`
+- THE KNIGHT ON d7 HITS b6 AND b8. 20.Nd7 attacks the queen on b6 and the rook on b8; the rook on a8 is won after the queen falls. `[C4 L73]`
+- THE ESCAPE SQUARES ARE COVERED. The knight covers b6, b8, c5, e5, f6 and f8; the queen cannot go to c5. `[C4 L73]`
+- b4 DOES NOT WIN THE KNIGHT. 20...b4 attacks the queen on a3, but 21.Nxb6 wins the queen first. `[C4 L73]`
+- THE KNIGHT TAKES THE ROOK. 21...bxa3 22.Nxa8 wins the rook on a8 and leaves Black a rook down. `[C4 L73]`
+- THE QUEEN IS TRADED. 21...bxa3 takes the queen on a3, but 22.Nxa8 wins the rook; White is a rook up. `[C4 L73]`
+- IF THE QUEEN HAS c5, KEEP THE KNIGHT. 20.Nc4 Qc5 keeps the queen on the board and the knight active on c4; White has no forced win. `[C4 L73]`
+- The queen check on h7 failed at once: the king went to e7, and the queen was chased away. `[C8 L121]`
+- The knight check on d7 was the move. It forked the king and the queen, so the reply was forced. `[C8 L121]`
+- The knight move also freed the rook's file to e8, so the rook had access to the eighth rank. `[C8 L121]`
+- It locked the king out of e7 at the same time. Two of the letters worked in one move. `[C8 L121]`
+- The queen check on h8 was then mate. `[C8 L121]`
+- So look at what a fork frees, not only at the piece it wins. `[C8 L121]`
+- One check was on the list, and later a second one was found. `[C8 L142]`
+- The knight check on e6 was the one. It attacked the king and the queen at the same time. `[C8 L142]`
+- The king moved, and the queen was taken. That is the weakness of the last move used up in one line. `[C8 L142]`
+- The rook capture on h7 was the other check. It opened a file, but the defender had h8 and g8, and the queen guarded h7. `[C8 L142]`
+- Two checks can look alike and only one can be used. Order them by the spice you can use. `[C8 L142]`
+- A check that is also a fork beats a check that only opens a file. `[C8 L142]`
+
+## [U029](../../unified-course/lessons/part-04/U029-pawn-fork.md) The pawn fork
+
+- AFTER THE KNIGHT, THE PAWN IS THE USUAL FORKER. Most forks in a game are made by one of these two. `[C12 L26]`
+- A PAWN FORKS DIAGONALLY FORWARD. It attacks two squares, one on each side of it, so two enemy pieces on those squares are both hit. `[C12 L26]`
+- A PAWN FORK THAT CHECKS IS ABSOLUTE. The king must move, and the second piece is lost without a reply. `[C12 L26]`
+- A PAWN FORK WITHOUT A CHECK IS RELATIVE. The enemy may move one piece with a threat of his own and save the other. `[C12 L26]`
+- THE PAWN MUST BE SUPPORTED. In the first board the rook d1 guards d5, so the king c6 may not take the pawn. `[C12 L26]`
+- THE ESCAPE CAN COME WITH TEMPO. In the third board the knight leaves and attacks the rook in the same move. `[C12 L26]`
+- A PAWN FORK OFTEN COMES WITH A TEMPO. The push attacks a piece or gives check, so the enemy has no quiet move with which to stop the fork. `[C12 L27]`
+- THE PAWN'S TWO SQUARES ARE THE WHOLE MAP. Put the two enemy pieces on them and count the gain before the push. `[C12 L27]`
+- THE TWO TARGETS MUST NOT DEFEND EACH OTHER. One piece between them is enough to cut that line, and then neither can help the other. `[C12 L27]`
+- THE FORKING SQUARE MUST BE GUARDED. A rook behind the pawn is the usual guard, and it stops the king or a piece from taking the pawn. `[C12 L27]`
+- A CHECK IS THE STRONGEST TEMPO. A push that checks cannot be parried by moving the piece you are about to take. `[C12 L27]`
+- ONE OF THE TWO PIECES IS ALWAYS LOST. The enemy saves the dearer one and you take the other. `[C12 L27]`
+
+## [U030](../../unified-course/lessons/part-04/U030-pin.md) The pin: absolute and relative
+
+- A PINNED PIECE CANNOT MOVE. Along a line it is the shield for something more valuable behind it, so it has no squares: restricted, and always a candidate for the next attack. `[C1 L30]`
+- ATTACK A PINNED PIECE WITH A PAWN AND IT USUALLY COSTS MATERIAL. `[C1 L30]`
+- SO REMOVE YOUR OWN PINS QUICKLY. A pin is not a nuisance, it is a piece that is half out of the game: break the alignment and the piece comes back to life. `[C1 L30]`
+- UNPROTECTED PIECES ARE THE OTHER HALF OF THE SAME LESSON: every loose piece on your side is a combination waiting to happen (L17 seen from the other side of the board). `[C1 L30]`
+- PROTECT WITH PAWNS BY PREFERENCE. A pawn defender cannot be deflected; a PIECE defender can be attacked or decoyed away, and then the piece it was guarding is loose - one attack on the defender is an attack on both. `[C1 L30]`
+- Conclusion: the safety of your pieces is a job you do every move, not a detail you fix when something is already attacked. `[C1 L30]`
+- THE PINNED DEFENDER IS WORTH NOTHING: what a piece pinned to its king defends is hanging (L19). `[C1 L30]`
+- A RELATIVE PIN CAN BE FAKE: if the pinned piece can move with mate or a queen win, the pin is not a pin (L35). `[C1 L30]`
+- UNPIN BEFORE CASTLING into a pawn storm: with the f3 knight pinned, break the pin first (L23). `[C1 L30]`
+- CROSS-PIN: he can pin your pinner. Check it before you commit to the line (L35). `[C1 L30]`
+- A PIN IS A LINE ATTACK ON A PIECE THAT STANDS IN FRONT OF A PIECE WORTH MORE. `[C12 L3]`
+- ONLY LINE PIECES PIN: bishop, rook and queen. A king, a knight and a pawn give no line to hold a piece on. `[C12 L3]`
+- A PINNED PIECE MAY NOT LEAVE THE LINE. It may still move along the line, and it may still capture the piece that pins it. `[C12 L3]`
+- A PIN AGAINST THE KING IS ABSOLUTE. That piece may not move off the line at all, because the king would be left in check. `[C12 L3]`
+- A PIN AGAINST A QUEEN OR A ROOK IS RELATIVE. That piece may move, but then the piece behind it falls, so the move must be worth more than the loss. `[C12 L3]`
+- A PINNED PIECE CANNOT RUN, SO ATTACK IT WITH A CHEAPER PIECE. `[C12 L3]`
+- A PINNED PIECE THAT IS ATTACKED CANNOT RUN. It can only be defended, so the attacker wins it unless a defender reaches it in time. `[C12 L4]`
+- DEFENCE MUST COME FROM A PIECE THAT CAN ACTUALLY REACH THE PINNED PIECE. `[C12 L4]`
+- WHEN NOTHING DEFENDS THE PINNED PIECE, THE ATTACK WINS IT WHOLE. `[C12 L4]`
+- WHEN THE PINNED PIECE IS DEFENDED, THE GAIN IS AN EXCHANGE. You take the rook with the bishop and the bishop goes back, so a rook is traded for a bishop. `[C12 L4]`
+- THE NAMES ARE SHORT. The attacked piece that may not move is the pin piece; the piece that holds it is the pinning piece; the act is pinning. `[C12 L4]`
+- THE QUEEN PINS ON ANY LINE: RANK, FILE AND DIAGONAL. A bishop pins only on a diagonal, and a rook only along a rank or a file. `[C12 L7]`
+- A PINNING QUEEN USUALLY ATTACKS THE PIECE AS WELL. The queen on d3 attacks the knight on e4 and pins it to the king at the same time. `[C12 L7]`
+- A PINNED PIECE IS WON BY ATTACKING IT, NOT BY TAKING IT AT ONCE. `[C12 L7]`
+- THE PAWN IS THE CHEAPEST ATTACKER. A pawn move that attacks the pinned piece wins it for the price of a pawn. `[C12 L7]`
+- THE PIN SQUARE MATTERS. Pick the square that leaves your next move free; a square further back can let the defence interfere. `[C12 L7]`
+- COUNT THE ENEMY DEFENCES, INCLUDING ONE THAT ATTACKS BACK. A defence that also hits your queen takes the move you needed. `[C12 L7]`
+- THE POWER OF A PINNED PIECE IS ILLUSORY. It guards squares that it cannot reach, and you may treat those squares as free. `[C5 L48]`
+- PINS ARE A MEAT AND POTATOES TACTIC. They appear in almost every game and they are easy to find. `[C5 L48]`
+- AN ABSOLUTE PIN IS THE STRONGEST. The pinned piece may not move at all, so every square it watched is open. `[C5 L48]`
+- PINS CAN LAST FOR MANY MOVES. A pin is not only a tactic that wins at once; it can work as a plan for a long time. `[C5 L48]`
+- A PIN OFTEN COMES WITH A DEFLECTION. The pinned piece is also the guard of an important square, and it cannot help. `[C5 L48]`
+- TWO ROOKS ON THE SEVENTH WIN PAWNS AND GAMES. The old name for them is two pigs, because they eat everything. `[C5 L48]`
+- GIVE YOURSELF CONFIDENCE. A short phrase that names the win helps you to look for it. `[C5 L48]`
+- AN ABSOLUTE PIN IS A PIN ON THE KING. The piece in front may not move at all. `[C5 L104]`
+- THE KING IS ON g8 IN MOST GAMES. Castling short makes these pins common, so look for them there. `[C5 L104]`
+- THE PINNED PIECE CANNOT DEFEND. Its square and the squares it watched are free for you. `[C5 L104]`
+- THE DIAGONAL OF DEATH IS THE TOOL. A bishop or a queen on the long diagonal pins the piece in front of the castled king. `[C5 L104]`
+- THE PIN IS OFTEN MADE BY A TEMPO MOVE. One rook move or one queen move creates it. `[C5 L104]`
+- THE PINNED PIECE IS THEN A TARGET. Attack it with a pawn or a piece, and it cannot run. `[C5 L104]`
+- AN ABSOLUTE PIN WINS MATERIAL BY FORCE. Count the pieces, and the win is clear. `[C5 L104]`
+- THE PHRASE HELPS YOU LOOK. Pin and win, celebrate the pin, and the power of a pinned piece is illusory. `[C5 L105]`
+- A PIN CAN LAST MANY MOVES. It is a plan, not only a tactic that wins at once. `[C5 L105]`
+- THE PIN DOES THE WORK WHILE YOU IMPROVE. Bring another piece, and the pinned piece stays still. `[C5 L105]`
+- THE PIN ALSO DISABLES THE DEFENCE. His piece cannot come to the help of the king. `[C5 L105]`
+- THE PIN OFTEN COMES WITH THE PAWN WALL. A pawn near his king holds a square while your piece is pinned. `[C5 L105]`
+- CONFIDENCE IS PART OF THE TECHNIQUE. A phrase that names the win helps you find it. `[C5 L105]`
+- THE PIN IS A MEAT AND POTATOES TACTIC. It appears in almost every game, so look for it in every position. `[C5 L105]`
+- EXPLOITING IT AT ONCE IS OFTEN WEAK. You simplify the position and you lose the gain. `[C5 L110]`
+- THE PIN GIVES YOU TIME. Make the quiet move that removes your own problem first. `[C5 L110]`
+- THE QUIET MOVE IS THE STRONGEST MOVE. Look for the move with the most damage, not only a good move. `[C5 L110]`
+- THE PIN IS ALSO A STRATEGY. It works like a blockade and it can last for many moves. `[C5 L110]`
+- HIS WHOLE PIECE IS FROZEN. Count what a frozen rook or queen is worth. `[C5 L110]`
+- THE TACTIC COMES LATER. When the position is ready, the combination wins at once. `[C5 L110]`
+- A PIN IS A RESOURCE, NOT A TACTIC; collect them. `[C2 L21]`
+- AN ABSOLUTE PIN COLLECTS ITSELF when the king is behind. `[C2 L21]`
+- HIT THE CENTRE BEFORE HIS SLOW SET-UP IS FINISHED. `[C2 L21]`
+- TWO UNPROTECTED PIECES: the second move wins one of them. `[C2 L21]`
+- THE KING MOVE BEFORE THE KNIGHT MOVE. `[C2 L21]`
+- KEEP THE PAWN STRUCTURE WHILE THE PIN DOES THE WORK. `[C2 L21]`
+- The knight checks were dropped, because the enemy queen did not have to be given up. `[C8 L159]`
+- The captures were dropped. Taking the queen let a knight take back, and taking on c2 led to nothing. `[C8 L159]`
+- So the major threats were left, and a threat on the enemy queen counts. `[C8 L159]`
+- The rook move to b1 attacked the queen and pinned the piece in front of the king. `[C8 L159]`
+- If the queen was taken, the rook took the checking piece with a check, the king had no escape square, and the knight mate came. `[C8 L159]`
+- So the pin made every enemy reply bad, and the position was winning. `[C8 L159]`
+
+## [U031](../../unified-course/lessons/part-04/U031-pin-exploit.md) Exploiting a pin: add attackers, hit it with a pawn, torture it
+
+- move. This is what you do with it. `[C1 L75]`
+- THE PIN IS A PROMISE, NOT A PRIZE. The pinned piece is not yet lost; it is lost when you attack it with something it cannot capture back - and the cheapest attacker is always a PAWN (L30, L2). `[C1 L75]`
+- ADD ATTACKERS, DO NOT TRADE THEM. Two attackers on a pinned piece force it to fall; a trade removes one of yours for nothing (L19, L37). `[C1 L75]`
+- TAKE THE SQUARES, THEN THE PIECE: every defender you trade off or drive away flips the count faster (L40, L28 point 7). `[C1 L75]`
+- PIN THE DEFENDER, NOT THE TARGET. The commonest winning pattern in these exercises: his knight defends his queen, you PIN the knight to the king, and the queen is suddenly defended by nothing (L37, Q28). `[C1 L75]`
+- A PINNED PAWN CANNOT DEFEND. A pawn pinned against the king is not guarding the square it seems to guard, so that square is open to you (L32, L33). `[C1 L75]`
+- PINS MAKE MATES: a pawn pinned in front of the king cannot capture, so Qh5 or Qg6 arrives with threats nothing can answer (L12, L13). `[C1 L75]`
+- DISCOVERED CHECK IS THE CONVERSION TOOL: a check that moves a piece out of the way wins what it uncovers, and the same pin motif then repeats on the new file (L9). `[C1 L75]`
+- A KILLER PIN IS A PIN THE OPPONENT CANNOT ANSWER. The pinned piece may not move, cannot be defended again, and cannot be unpinned in time. `[C12 L5]`
+- ONE ATTACKER AGAINST ONE DEFENDER WINS ONLY AN EXCHANGE. Taking at once trades your bishop for the pinned rook. `[C12 L5]`
+- TWO ATTACKERS AGAINST ONE DEFENDER WIN THE WHOLE PIECE. Add an attacker, and the pinned piece falls with its defender still in place. `[C12 L5]`
+- THE SECOND ATTACKER CAN BE THE KING. A king walks to the square beside the pinned piece and adds its weight there. `[C12 L5]`
+- DO NOT BREAK YOUR OWN PIN TO GRAB A PAWN. When the bishop leaves the line, the pinned piece is free to run, and the exchange goes the other way. `[C12 L5]`
+- THE ENDING AFTER THE TRADE CAN BE WORSE THAN THE EXCHANGE. Count the pawns that remain before you accept the rook for the bishop. `[C12 L5]`
+- ANY LINE PIECE PINS: BISHOP, ROOK OR QUEEN. The earlier examples used a bishop; a rook on the same file does the same work. `[C12 L6]`
+- A PIN THE DEFENDER CAN ANSWER IS NOT A KILLER PIN. It still wins when the pinned piece has one defender and cannot leave the line. `[C12 L6]`
+- THE PIN ALONE WINS NOTHING; ADD A SECOND ATTACKER. One attacker against one defender only offers an exchange. `[C12 L6]`
+- USE THE CHEAPEST ATTACKER. A pawn that attacks the pinned piece wins it at the price of a pawn. `[C12 L6]`
+- COUNT EVERY MOVE THAT ADDS AN ATTACKER. Three different moves attack the same piece, so a defence that stops one still leaves two. `[C12 L6]`
+- A FREE PAWN IS NOT ALWAYS THE BEST MOVE. Taking the pawn wins a pawn; pinning the piece wins a piece. `[C12 L6]`
+- A PIN NEEDS ONE GUARD. When one piece guards f7, a pin on that piece wins the square. `[C5 L153]`
+- THE BISHOP TAKES THE PAWN. The bishop goes to f7 or h6 and the king must answer. `[C5 L153]`
+- THE KNIGHT COMES TO G5. The knight check takes squares from the king and keeps the attack going. `[C5 L153]`
+- THE PAWN IS THE TARGET. The pawn on f7 is worth less than the attack it allows. `[C5 L153]`
+- A MISTAKE COSTS THE GAME. One loose rook move and the pin decides the game at once. `[C5 L153]`
+- LOOK AT G7 TOO. When the f7 pawn falls, the mate often comes on g7. `[C5 L153]`
+- PRACTISE THE PATTERN. The same pin wins games at every level. `[C5 L153]`
+- A PIN IS THREE PIECES ON ONE LINE: the piece that attacks, the piece in the middle, and whatever stands behind it. `[C3 L10]`
+- WHAT STANDS BEHIND DECIDES EVERYTHING. If it is the king, the middle piece may not move at all; if it is anything else, every move is still legal and only carries a price. `[C3 L10]`
+- AN ABSOLUTE PIN IS A LIST OF FORBIDDEN MOVES AND NOT A WIN. The middle piece can still be defended, and the pin collects only when a second attacker arrives. `[C3 L10]`
+- A PINNED PIECE STILL GUARDS ITS SQUARES. Freezing a piece is not the same as removing it, so attacking a square that the pinned piece covers changes nothing. `[C3 L10]`
+- A RELATIVE PIN IS A PRICE TO PAY. The piece may move whenever the move is worth more than what stands behind it, and the count decides which. `[C3 L10]`
+- THE PIN ENDS WHEN THE LINE BREAKS: by moving the king off it, by putting a piece in between, or by taking the attacking piece. `[C3 L10]`
+- The pin on f7 is the base of the plan; the lecture calls a pin a slow, strategic feature. `[C6 L94]`
+- 11.d5 11...Nd8 12.Ne5 makes the pin work, and 12...dxe5 13.Bxe7 13...Rf7 keeps White on top. `[C6 L94]`
+- 15.Nxd5 keeps the long diagonal open; the lecture says 15.cxd5 let 15...f4 give Black play. `[C6 L94]`
+- 20.Bc5 eyes f8, so a rook cannot sit on d8; 21.b4 and 22.b5 start the second plan. `[C6 L94]`
+- 21...a6 was the key mistake; the lecture says 21...h6 gave the king air. `[C6 L94]`
+- 24.Qe6 24...Ra8 and 25.Rd7 put the rook on the seventh, and 27.Rxc7 wins the pawn. `[C6 L94]`
+- 28.Bb4 29.Bxa5 30.b6 make a passed pawn, and 33.Rxf7 34.b7 win the endgame. `[C6 L94]`
+- A RELATIVE PIN CAN BE UNPINNED: the work is the pressure, not the pin. `[C2 L22]`
+- CREATE THE PIN WITH A PAWN before you exploit it. `[C2 L22]`
+- THE PREPARATORY MOVE FIRST: a5 before Ne5. `[C2 L22]`
+- THE KING MOVE BEFORE THE KNIGHT GOES. `[C2 L22]`
+- A PIN PLUS A PASSED PAWN wins the ending. `[C2 L22]`
+- DARE THE PIN when you have counted the defenders. `[C2 L22]`
+- PINS ARE NOT ONE-WAY: answer his pin with one of your own. `[C2 L23]`
+- TAKE WITH THE PIECE, NOT THE PAWN, when the structure matters. `[C2 L23]`
+- THE QUEEN CROSSES TO THE FILE THAT MATTERS. `[C2 L23]`
+- THE OPEN FILE IS A PINNING MACHINE. `[C2 L23]`
+- THE THORN PAWN ARRIVES WHEN THE PIN BREAKS. `[C2 L23]`
+- NOT EVERY MISTAKE IS FATAL; keep the structure sound. `[C2 L23]`
+- PRESSURE IS NOT AN ATTACK: small demands he cannot answer. `[C2 L25]`
+- TRADE HIS BEST PIECE and take the square it defended. `[C2 L25]`
+- ONE MOVE, TWO DEMANDS: a pin plus an x-ray. `[C2 L25]`
+- UNDERMINE THE CHAIN WITH A PAWN. `[C2 L25]`
+- FINISH IN ORDER: pressure, pins, material. `[C2 L25]`
+- THE SEMI-OPEN FILE IS THE WHOLE PLAN. `[C2 L25]`
+- In the transcript one check existed: the queen took on h7, and the king took it. `[C8 L63]`
+- The bishop on h6 was pinned to the king. A pinned piece cannot move, so the square h6 was not defended. `[C8 L63]`
+- A pin is a weakness. The defender cannot use the pinned piece. `[C8 L63]`
+- The rook check on h3 used that: there was no bishop on h6 to block. `[C8 L63]`
+- The queen mate on h4 finished the game, and the bishop covered the escape square. `[C8 L63]`
+- The capture of the pawn on h7 also opened the h-file for the heavy pieces. `[C8 L63]`
+- The checks were dropped, and most captures did little. One capture won an exchange and left work to do. `[C8 L126]`
+- The rook capture on e7 was the move. It made an absolute pin on the knight. `[C8 L126]`
+- A pinned piece cannot move, so the squares it guarded are free. `[C8 L126]`
+- The knight check on f5 was then available, and it won material at once. `[C8 L126]`
+- So a pin is a weakness you can make on purpose, not only one you find. `[C8 L126]`
+- Look at the squares the pinned piece used to guard. `[C8 L126]`
+- There were no checks. The captures were listed, and most were dropped: there was no follow-up. `[C8 L128]`
+- The rook capture on d6 had a reply that took the rook, and the position was still unclear. `[C8 L128]`
+- The knight capture on d6 was better. It took the defender and left a knight on d6. `[C8 L128]`
+- The quiet queen move to a3 then pinned that knight, and the material was won. `[C8 L128]`
+- So a capture can set up a pin, and the pin does the winning. `[C8 L128]`
+- You do not have to invest the rook. Take the piece that keeps the pin. `[C8 L128]`
+- Three checks existed: the rook on b2, the queen on c2 and the rook on h1. `[C8 L140]`
+- The first two were dropped. There was no follow-up, and the opponent had a dangerous check of their own. `[C8 L140]`
+- The rook check on h1 was the move. The king had to take, and that made two weaknesses at once: the king left its square, and our rook pinned a piece. `[C8 L140]`
+- The pinned piece could not guard g3, so the knight check on g3 won the queen. `[C8 L140]`
+- If the king went to g2 instead, the capture won the queen directly and the position was winning. `[C8 L140]`
+- So a pin adds a second weakness to the one the check creates. `[C8 L140]`
+- The checks were listed and dropped. The queen checks on g7 and g8 and the bishop check on e5 did not reach an exploitable weakness. `[C8 L158]`
+- One check was a mistake, because the knight was pinned and could not move. `[C8 L158]`
+- So the checks and the captures gave nothing, and only the major threats were left. `[C8 L158]`
+- The bishop check on e5 threatened mate in one on g7. The pin also made f8 weak, so the queen check on f8 was a mate threat too. `[C8 L158]`
+- When the bishop on e5 was taken, the square it left was weak. `[C8 L158]`
+- So one quiet mate threat wins, even when a piece of yours is pinned. `[C8 L158]`
+- Three checks were listed: the rook check on d8, the knight check on d6 and the knight check on f6. `[C8 L191]`
+- The rook check on d8 failed. The bishop or the king could take, and the weakness of the last move was not there to use. `[C8 L191]`
+- The knight check on d6 failed in the same way. The pawn or the bishop could take it, and the square d7 was covered. `[C8 L191]`
+- The knight check on f6 was different. It forced the king to f8, and that put the bishop on e7 in an absolute pin. `[C8 L191]`
+- That pin is a weakness of the last move, and the rook check on d8 used it at once. `[C8 L191]`
+- So the rook took the knight with check, and white won material. `[C8 L191]`
+- Two checks were listed: the queen check on d1 and the rook check on h1. `[C8 L194]`
+- The rook check on h1 looked crazy. But it was the right move: the king had to take the rook, and so it went to h1. `[C8 L194]`
+- That made a pin. The bishop on c6 already looked at g2, and now the king stood behind the pawn on g2. `[C8 L194]`
+- A pinned pawn looks strong but is weak. It cannot move to either side, so a queen can stand next to it in safety. `[C8 L194]`
+- So the queen check on h3 was played. The pawn could not take, and the king had only one square: g1. `[C8 L194]`
+- Then the queen took on g2 for mate. The killer square g2, scanned by the bishop, was the reason. `[C8 L194]`
+- Two checks were there: the bishop capture on g2 and the queen capture on g2. `[C8 L208]`
+- The bishop capture was dropped. The queen takes the bishop, and there is no follow-up. `[C8 L208]`
+- The queen capture was also checked against the enemy replies. `[C8 L208]`
+- The real gain was the pin. The queen capture made an absolute pin, and a pinned piece is heavily restricted: it can only move on the pin line. `[C8 L208]`
+- That restriction made other squares weak. The weakness of the last move was there, and the answer was a capture, not a check. `[C8 L208]`
+- The lesson: do not stop at the check. A pin created by a check can be the start of the win. `[C8 L208]`
+- Only one check was on the board: the rook capture on h2. The transcript calls it a very high priority move. `[C8 L236]`
+- The capture made an absolute pin. The transcript calls the pin the weakness of the last move. `[C8 L236]`
+- The pinned pawn cannot move, so it cannot guard its king any more. `[C8 L236]`
+- The queen check on h3 then came with that pawn out of the game. `[C8 L236]`
+- If the king walked to g1, the square g2 was a killer common square, and the queen mate on g2 finished the game. `[C8 L236]`
+- The transcript calls the line clear cut, because every reply was forced. `[C8 L236]`
+- Two checks were on the board: the knight check on f6 and the rook check on h8. `[C8 L251]`
+- The knight check on f6 was dropped. It blocked White's own diagonal, so it was anti-liberation. `[C8 L251]`
+- The rook check on h8 was kept. The king had to take, and that capture made an absolute pin on the g-pawn. `[C8 L251]`
+- The transcript calls the pin the weakness of the last move, and it says to look for a new check at once. `[C8 L251]`
+- The new check was the queen check on h6. The pawn on g7 could not take, because it was pinned to the king. `[C8 L251]`
+- The king went back to g8, and the queen capture on g7 was mate. `[C8 L251]`
+- Queen takes g2 check dragged the queen away from e1, creating a weakness of the last move. `[C8 L266]`
+- Rook takes e1 followed, and the queen on g1 was pinned, not defending g2. `[C8 L266]`
+- Bishop takes f3 check then mated on g2. `[C8 L266]`
+- If the queen had gone to f1 instead, rook takes f1 was mate at once. `[C8 L266]`
+- The spice trail ran from the check to the pin to the mate. `[C8 L266]`
+- Every move followed from the weakness the check created. `[C8 L266]`
+- Checks and other captures have no spice. `[C8 L294]`
+- Rxf7 taps a downside: the queen is pinned to the rook. `[C8 L294]`
+- After Qxf7, Bb3 pins the queen to the king. `[C8 L294]`
+- The opponent is just in a dreadful situation. `[C8 L294]`
+- A major threat can be stronger than a check. `[C8 L294]`
+- The downside (pin) drives the calculation. `[C8 L294]`
+- Qf6+ creates an absolute pin (weakness of the last move). `[C8 L319]`
+- Qg6 Bxg5+ Kh5 g4+ mates. `[C8 L319]`
+- An absolute pin is synonymous with a weakness of the last move. `[C8 L319]`
+- The king is in a cage; the checks are forced. `[C8 L319]`
+- Keep pieces protecting each other (don't create downsides). `[C8 L319]`
+- The pin piece's power is illusionary. `[C8 L319]`
+- Rxf6+ Bxf6 Ng6# mates. `[C8 L323]`
+- If Qf7, Ng6# (or Qg8#) also mates. `[C8 L323]`
+- Rxf6+ fixes the issue (king can't hide on f7). `[C8 L323]`
+- A check that removes an escape square is very strong. `[C8 L323]`
+- The opponent resigned. `[C8 L323]`
+- Qxf7+ Rxf7 Re8+ mates. `[C8 L331]`
+- Qxf7+ creates an absolute pin on f8. `[C8 L331]`
+- The rook on e8 is the follow up. `[C8 L331]`
+- A check that creates an absolute pin is very strong. `[C8 L331]`
+- Qxf7+ creates a weakness of the last move (f8). `[C8 L332]`
+- Re8+ is the final blow. `[C8 L332]`
+- A check that creates a weakness of the last move is very strong. `[C8 L332]`
+- Re8 Qxe8 Nf6+ Kh8 Nxe8 Rxe8 Bxc6 wins. `[C8 L381]`
+- Re8 is a major threat (not a check). `[C8 L381]`
+- Nf6+ is the follow up. `[C8 L381]`
+- The king is in a cage; the threat is forced. `[C8 L381]`
+- Rxf6 gxf6 Qh7+ Kf8 Nxe6+ Rxe6 Rxe6 fxe6 Qxc7 wins. `[C8 L382]`
+- Rxf6 is a capture that creates a weakness (f6). `[C8 L382]`
+- Qxc7 is the final blow. `[C8 L382]`
+- A capture that creates a weakness is very strong. `[C8 L382]`
+- Re1 Qxe1 Qc8++ mates. `[C8 L388]`
+- Re1 is a major threat (not a check). `[C8 L388]`
+- Qc8++ is the final blow. `[C8 L388]`
+- Bg1 (black to play). `[C8 L400]`
+- Bg1 is a major threat (mate in one). `[C8 L400]`
+- The threat is forced. `[C8 L400]`
+- Qg7+ Rxg7 Rxe8+ Qf8 Rxf8+ Kxf8 Ne6+ wins material. `[C8 L415]`
+- Qg7+ is a check that creates a weakness. `[C8 L415]`
+- Ne6+ is the final blow. `[C8 L415]`
+- A check that creates a weakness is very strong. `[C8 L415]`
+
+## [U032](../../unified-course/lessons/part-04/U032-pin-defence.md) Defending against pins: the pinned piece defends nothing, illusory and self-pins
+
+- ONLY THREE PIECES PIN: QUEEN, BISHOP AND ROOK. A knight never pins; its own weapon is the fork. `[C12 L8]`
+- BEFORE YOU CALL A PIN COMPLETE, LIST EVERY ENEMY PIECE. A pin wins only when no enemy piece can reach the pinned piece in one move. `[C12 L8]`
+- THE KING DEFENDS ONLY THE SQUARES NEXT TO IT. A king three squares away defends nothing. `[C12 L8]`
+- A PAWN DEFENDS ONLY ITS TWO FORWARD DIAGONALS. A pawn beside the pinned piece on the same rank defends nothing. `[C12 L8]`
+- A DEFENDER THAT CANNOT REACH THE SQUARE IS NO DEFENDER. Check the squares a piece reaches, not the distance it sits from. `[C12 L8]`
+- WHEN NO PIECE CAN DEFEND, TAKE THE PINNED PIECE AT ONCE. Waiting gives the enemy the move that puts a defender in place. `[C12 L8]`
+- AN ABSOLUTE PIN TAKES A PIECE OUT OF THE DEFENCE. It cannot move, so the squares it guarded are open. `[C5 L23]`
+- THE POWER OF A PINNED PIECE IS ILLUSORY, the lecture's phrase for it. `[C5 L23]`
+- A SACRIFICE ON THE PINNED LINE WORKS. The piece that should recapture may not do it. `[C5 L23]`
+- A SECOND PIN MAKES THE MATE. Pin the defender, then mate with the piece it was guarding against. `[C5 L23]`
+- THE PIN NEED NOT BE USED AT ONCE. The paralysis lasts while the pin stands. `[C5 L23]`
+- CHECK THE PIN BEFORE THE COUNT. A piece that cannot move is worth less than the table says. `[C5 L23]`
+- A PREPARATORY MOVE CAN BE WORTH MORE THAN THE COMBINATION. Stop the check on your own back rank before you attack. `[C5 L33]`
+- A PIN CAN BE MADE HARMLESS BY MOVING THE KING. The pinned piece no longer hangs on the line. `[C5 L33]`
+- A QUIET MOVE THAT ATTACKS A PIECE WINS IT. A threat is a forcing move when the piece cannot be saved. `[C5 L33]`
+- THE ATTACK STARTS WHEN THE COUNTERPLAY IS GONE. Count his checks before you commit. `[C5 L33]`
+- A THREAT ON TWO PIECES NEEDS ONE MOVE THAT SAVES BOTH. He usually cannot find it. `[C5 L33]`
+- THE LAST MOVE OF THE PREPARATION IS OFTEN A ROOK LIFT OR A KING STEP. `[C5 L33]`
+- A PINNED PIECE DOES NOT REALLY GUARD ANYTHING. If it moves, the piece behind it falls. `[C5 L103]`
+- THE POWER OF A PINNED PIECE IS ILLUSORY. Use the phrase when you calculate, and the squares become free. `[C5 L103]`
+- AN ABSOLUTE PIN IS THE STRONGEST FORM. The piece may not move at all. `[C5 L103]`
+- THE SQUARES THE PINNED PIECE STOOD ON ARE ATTACK SQUARES. Count them as undefended. `[C5 L103]`
+- A PIN IS OFTEN A DOUBLE ATTACK. The pinned piece is a target, and the squares behind it are targets too. `[C5 L103]`
+- THE PIN CAN BE CREATED. A check or a queen move can make the pin before you use it. `[C5 L103]`
+- THE PINNED PIECE IS THE LAST TO MOVE. Build the attack on the squares it cannot reach. `[C5 L103]`
+- A RELATIVE PIN IS NOT A LAW. If your king is not on the line, the pinned piece may move. `[C5 L106]`
+- YOU MAY GIVE THAT PIECE UP. A queen that seems lost can be a sacrifice with a win. `[C5 L106]`
+- THE PIN COSTS HIM A MOVE. His piece stands still and guards nothing while you act. `[C5 L106]`
+- TACTICS NEED AN OPEN MIND. Do not recapture by habit; look for the other move. `[C5 L106]`
+- THE KING MUST BE SAFE FIRST. A relative pin is a chance only when your own king is not exposed. `[C5 L106]`
+- CHECK THE WEAKNESS OF HIS LAST MOVE. The pinning move can leave squares behind it. `[C5 L106]`
+- THE REBEL MOVE MUST BE CALCULATED. A wrong rebel loses the piece for nothing. `[C5 L106]`
+- THE POWER OF A PINNED PIECE IS ILLUSORY. It looks like a guard and it is not one. `[C5 L107]`
+- THE SQUARES AROUND IT ARE FREE. Count them as undefended when you look for the mate. `[C5 L107]`
+- A PIN IS A KIND OF DISABLING. His piece stays on the board and it cannot work. `[C5 L107]`
+- THE KING IS THE BEST TOOL FOR THIS. A pin on the king is absolute, and the effect is complete. `[C5 L107]`
+- THE PIN CAN BE MADE BY A TEMPO MOVE. One rook move or one queen move creates it. `[C5 L107]`
+- THE OTHER DEFENDER CAN THEN BE REMOVED. Two guards become one, and one is not enough. `[C5 L107]`
+- THE MATE OFTEN FOLLOWS AT ONCE. Do not stop at the win of material. `[C5 L107]`
+- A TRAP CAN BE BUILT ON HIS BELIEF. He trusts the pin and he takes the pawn. `[C5 L108]`
+- HIS CAPTURE BREACHES A PRINCIPLE. He attacks before his king is safe. `[C5 L108]`
+- THE PIN NOT TRUSTED IS THE POINT. If the pin can break, he cannot rely on it. `[C5 L108]`
+- THE ANSWER IS A CHECK. A forcing move shows the trap at once. `[C5 L108]`
+- HIS OWN QUEEN BECOMES THE LIABILITY. She stands in the line of the refutation. `[C5 L108]`
+- THE POSITIONS ARE NOTED ONES. These traps have been played for more than a century. `[C5 L108]`
+- TRAPS NEED A SAFE KING. Never set one with your own king in the centre. `[C5 L108]`
+- THE PIN IS ONLY A THREAT WHEN THE PINNING PIECE HAS A HOME, and 14...Bb4 pins a bishop that is defended twice and has no square after the capture. `[C3 L61]`
+- THE INTERMEDIATE CHECK COMES FIRST, since 13.exd7+ wins the knight on d7 before Black can enjoy the knight he took on c3. `[C3 L61]`
+- THE PIN IS MET BY A CAPTURE, and 14.Bxc3 takes the pawn that blocks the file, after which the b4 bishop has to move again. `[C3 L61]`
+- A CASHED PAWN NEEDS A MOVE THAT KEEPS IT, and 12...dxc3 is the trigger because the c3 pawn has no defender once the d7 knight is gone. `[C3 L61]`
+- THE QUEEN CHECK ON G5 BUYS NOTHING, since 17...Qg5+ 18.Kh1 leaves the black queen with no second check and no target on the h file. `[C3 L61]`
+- THE PAWN PUSH LOSES THE PAWN, and 18...b5 19.Qa5 Qf6 20.Bd5 O-O 21.Qxb5 wins b5 outright, after which Black resigned. `[C3 L61]`
+- 1.Bg5 is a provocation: it takes f3 from the pawn, so White cannot break the pressure on the diagonal to g2. `[C6 L125]`
+- The lecture prefers 1...Be7 and calls Black's position comfortable; 1...Nxe5 let the pawns open the g-file. `[C6 L125]`
+- 4.Qf4 was a big mistake, and 4...Bb7 then threatens Qf2 mate in one. `[C6 L125]`
+- 5...Ne3 deflects the queen from g2, and 6...Nxg2+ wins the pawn that guards the king. `[C6 L125]`
+- 7.Be4 blocks the queen from the knight, and 8.Qxg2 is forced; the lecture calls it a counter tactic. `[C6 L125]`
+- 8...Rc2 unpins the pawn on e3 and offers the rook, and 9.Qxc2 9...e3 takes the escape square e2. `[C6 L125]`
+- 10.Kf1 10...Qh1+ 11.Ke2 11...Qf3+ 12.Kd3 12...Be4 mates, and the lecture says White resigned. `[C6 L125]`
+- The opponent pinned the queen, so the queen could not give a check. `[C8 L92]`
+- That did not end the attack. The bishop check on h5 was still available. `[C8 L92]`
+- The pawn had to block, and the block took the king's squares. `[C8 L92]`
+- The block also took the pawn off h4, so the queen could take on h4 with mate. `[C8 L92]`
+- A pinned queen is not a lost attack. Look at the other pieces. `[C8 L92]`
+- A block that moves a pawn opens the square behind it. `[C8 L92]`
+- White was in an absolute pin: the rook on e2 looked along the second rank, and the white pawn on g2 had the king on h2 behind it. `[C8 L197]`
+- So the pawn could not move at all, and the move to g3 was not possible. `[C8 L197]`
+- Two checks were listed: the queen check on d8 and the queen check on e1. `[C8 L197]`
+- The queen check on d8 did not work. The enemy blocked or pushed a pawn, the pawn stayed pinned, and there was no follow-up. `[C8 L197]`
+- The queen check on e1 worked. It checks the king on h4, and it attacks the rook on e2 at the same time. `[C8 L197]`
+- If the rook takes the queen, the pawn on g2 is free, and g3 is mate. `[C8 L197]`
+- The queen could not go to d8. The transcript calls the queen pinned, so the move that everyone wants is not legal. `[C8 L245]`
+- The transcript gives the method a name: debug the line. Ask why the move fails, and then look for a way to repair it. `[C8 L245]`
+- The rook check on f8 was tested and dropped. The queen stayed pinned and the king stepped back, so nothing changed. `[C8 L245]`
+- The bishop check on b5 was tested and dropped for the same reason. `[C8 L245]`
+- The bishop check on h5 was kept. Black had to block with the pawn on g6, and that pawn move took the defender of the queen. `[C8 L245]`
+- The bishop took the pawn, the rook checked on f7, and the queen mate on d8 arrived. `[C8 L245]`
+
+## [U033](../../unified-course/lessons/part-04/U033-double-cross-pin.md) Double pins, cross pins and situational pins
+
+- A DOUBLE PIN IS TWO ENEMY PIECES PINNED AT ONCE, each on its own line. `[C12 L10]`
+- A PINNED PAWN CANNOT TAKE THE PIECE THAT LANDS ON ITS SQUARE while the piece behind it is worth more. `[C12 L10]`
+- THE MOVE THAT USES BOTH PINS ATTACKS TWO OF THE PINNED PIECES AT ONCE. `[C12 L10]`
+- THE QUEEN MUST MOVE, AND HER DEFENCE OF THE OTHER PIECE IS TRAPPED. `[C12 L10]`
+- CHECK THE SQUARE WHERE THE DEFENDER WOULD LAND. That square decides whether the fork wins a piece or only trades one. `[C12 L10]`
+- ONE PIN IN PLACE OF TWO WINS NOTHING. Without the second pin the same fork is an even trade. `[C12 L10]`
+- A CROSS PIN PINS THE SAME PIECE ALONG TWO LINES. One line holds it to the king, the other to the queen. `[C12 L11]`
+- A PIECE PINNED IN BOTH DIRECTIONS CANNOT MOVE AT ALL. Every square it could reach breaks one of the two lines. `[C12 L11]`
+- THE CROSS PIN IS MADE BY ADDING A LINE, NOT BY TAKING. The queen lands on a square that opens the second line, and the first pin is already there. `[C12 L11]`
+- TWO ATTACKERS AGAINST ONE DEFENDER WIN THE PIECE. The pinned piece cannot run, so the count of attackers decides. `[C12 L11]`
+- SEVERAL SQUARES CAN GIVE THE SAME PIN. Both d6 and d3 close the file, and both win the rook. `[C12 L11]`
+- CHECK THE ENEMY'S CAPTURE ON YOUR PINNER. Taking it usually opens a line to the piece behind, and the exchange then loses. `[C12 L11]`
+- A SITUATIONAL PIN IS NOT A PIN BY THE RULES. The piece may move legally; the move only loses more elsewhere. `[C12 L12]`
+- THE LOSS COMES FROM A CHECK OR A MATE THAT OPENS WHEN THE PIECE LEAVES. `[C12 L12]`
+- THE THREAT MUST BE WORTH MORE THAN THE PIECE YOU ATTACK. Count the follow-up before you call the piece held. `[C12 L12]`
+- THE FOLLOW-UP LINE MUST BE OPEN. One pawn that blocks it makes the whole idea empty. `[C12 L12]`
+- THE PIN CAN REST ON MATE RATHER THAN MATERIAL. A piece of equal value may sit in front of a mating line and be held all the same. `[C12 L12]`
+- THE DEFENCE MUST ANSWER BOTH PARTS. A defender that only covers the piece still loses to the check. `[C12 L12]`
+- SOLVE A PIN POSITION BY FINDING THE CLOSED LINE FIRST. Name the piece that may not move before you look for a capture. `[C12 L13]`
+- THE PIN IS WORTH WHAT THE PINNED PIECE NO LONGER DOES. A pawn that may not take no longer guards the two squares it used to guard. `[C12 L13]`
+- TAKE THE PIECE THE PINNED PAWN HAS STOPPED DEFENDING. It is usually the one that stands beside the pawn. `[C12 L13]`
+- WHEN YOUR ATTACKERS EQUAL THE DEFENDERS, ADD ONE MORE. Rooks come to the file of the pinned piece one at a time. `[C12 L13]`
+- A SECOND LINE TO THE SAME PIECE GIVES THE CROSS PIN. Look for the file after you have found the rank. `[C12 L13]`
+- WHEN THE HELD PIECE CANNOT MOVE, PLAN THE FORK IT CANNOT STOP. `[C12 L13]`
+
+## [U034](../../unified-course/lessons/part-04/U034-skewer.md) The skewer
+
+- A SKEWER ATTACKS THE MORE VALUABLE PIECE FIRST. It must move, and the less valuable piece behind it on the same line is lost. `[C1 L76]`
+- THE CHECK IS THE STANDARD FORM: you check the king, the king must move, and the rook or queen that stood behind it on the file, rank or diagonal falls on the next move (L9). `[C1 L76]`
+- THE CONDITIONS ARE STRICT: both pieces on one line, the front one forced to move, and no way for him to interpose or block between them (L19). `[C1 L76]`
+- THE USUAL DELIVERY IS A LURE: the defender ends up on the line because something forced him there - a check, a capture, a sacrifice that had to be taken (L38, L41). `[C1 L76]`
+- THE DEFENDER'S ANSWERS: block the line, move the front piece WITH a threat, counter-check, or give the back piece away for something better (L63, L34). `[C1 L76]`
+- THE MATERIAL IS THE POINT: a skewer is the cleanest way to win a rook for a check, and it appears most often in the endgame, when the king is the only piece that can be checked (L60, L61). `[C1 L76]`
+- KING AND ROOK ON ONE LINE is a skewer waiting to happen: keep them apart in the endgame (L60). `[C1 L76]`
+- LOOK ALONG a1-h8 AND h1-a8 when your queen and rook share a diagonal with his bishop (L57). `[C1 L76]`
+- FORCE THE ALIGNMENT: a check or a sacrifice can push his king onto the line (L73). `[C1 L76]`
+- X-RAY: the piece behind the front piece is the target. Count through, not up to (L80). `[C1 L76]`
+- A SKEWER AND A PIN ARE THE SAME LINE, SEEN FROM THE OTHER END. `[C12 L14]`
+- THE ORDER OF VALUE DECIDES THE NAME. In a pin the cheap piece stands in front. `[C12 L14]`
+- IN A PIN THE PIECE IN FRONT MAY NOT MOVE. It is held because the piece behind it is worth more. `[C12 L14]`
+- IN A SKEWER THE PIECE IN FRONT MUST MOVE. The queen in front cannot stay on the line, and her move leaves the rook behind her to be taken. `[C12 L14]`
+- THE GAIN IS THE PIECE BEHIND. The queen is not won; she runs. `[C12 L14]`
+- TWO PIECES ON ONE DIAGONAL ARE ENOUGH. You need no second attacker and no count of defenders, because the front piece has to leave. `[C12 L14]`
+- A SKEWER CAN BEGIN WITH A CHECK. Then the piece in front is the enemy king, and the line runs through the king. `[C12 L15]`
+- THAT ONE IS CALLED ABSOLUTE. The check must be answered, the king leaves the line, and the piece behind it is taken. `[C12 L15]`
+- A SKEWER WITHOUT A CHECK IS CALLED RELATIVE. The piece in front is a queen, a rook or a bishop; it moves because it is attacked. `[C12 L15]`
+- THE TWO NAMES DO NOT CHANGE THE MOVE. Both are one line with the more valuable piece in front and a piece to win behind it. `[C12 L15]`
+- THE NAME IS NOT WORTH MEMORISING. The transcript says so itself: a skewer is a skewer. `[C12 L15]`
+- THE CHECK VERSION IS THE STRONGER ONE. The king has to answer, so the enemy cannot block the line or defend the piece behind in comfort. `[C12 L15]`
+- LOOK FOR THE CHECK FIRST. A check drives the enemy king off the line, and what stood behind the king is left to be taken. `[C12 L16]`
+- A SKEWER DOES NOT NEED A CHECK. A bishop that attacks a queen attacks the piece behind her as well, because one line carries both. `[C12 L16]`
+- THE FRONT PIECE MUST HAVE NO GOOD MOVE. If the piece in front can step aside, only the piece behind is won, and that must be worth more. `[C12 L16]`
+- FIND THE DEFENCE AND THE SQUARE THAT STOPS IT. In the third board the rook would defend the bishop from f4, and the pawn g3 guards f4. `[C12 L16]`
+- ROOKS SKEWER TOO. A rook check on an open file wins the piece behind the king, and a rook on a file wins the piece behind a queen. `[C12 L16]`
+- THE QUEEN SKEWERS ON EVERY LINE. A bishop needs a diagonal and a rook a file or rank; the queen takes any of them. `[C12 L16]`
+- TAKE THE BIGGER PRIZE ON THE SAME LINE. In the last board two moves win a bishop, and the check on f7 wins the queen behind the king instead. `[C12 L16]`
+- A SKEWER OFTEN NEEDS A PIN TO WORK. Your attacker must stand on a square the enemy cannot use, and a pinned guard cannot use that square. `[C12 L17]`
+- A PINNED PIECE STILL LOOKS LIKE A GUARD. The knight e7 covers d5 on the board, but it may not move, so d5 is free for the bishop. `[C12 L17]`
+- THE PIN MAY HOLD A PIECE AGAINST A ROOK, NOT A KING. A knight pinned to a rook is as unable to move as one pinned to a king. `[C12 L17]`
+- THE PIN CAN COVER THE SQUARE YOUR ROOK NEEDS. The bishop f4 would take on c1; it is pinned on the f-file, so c1 is safe for the rook. `[C12 L17]`
+- NAME THE SQUARE, THEN THE GUARDS. Find the square your attacker needs and list the pieces that guard it; then look for the pin that removes one. `[C12 L17]`
+- ONE PIN CAN WIN TWO PIECES. A queen on the file of a queen attacks her and the bishop behind her, and the pinned bishop cannot answer. `[C12 L17]`
+- SOMETIMES THE SKEWER LINE IS NOT READY. The square your bishop needs is covered by an enemy piece, so the first task is to open the line. `[C12 L18]`
+- GIVE MATERIAL TO OPEN THE LINE. In the first board white hands over a rook for a bishop; the skewer that follows wins the rook back. `[C12 L18]`
+- A CAPTURE OPENS THE LINE TOO. The rook takes the knight d6, the king takes the rook, and the bishop reaches f8 with a check. `[C12 L18]`
+- THE FIRST MOVE MAY LOOK BAD ON ITS OWN. Count the whole line, not the first move. `[C12 L18]`
+- THE DEFENDER OF THE PIECE BEHIND MUST GO. The rook d2 guards the queen d7, so the check from h7 wins nothing until that guard is gone. `[C12 L18]`
+- LURE THE PIECE TO THE SQUARE YOU WANT. That is a decoy: the rook on c7 makes the queen go to c7, and the check on h7 then wins her. `[C12 L18]`
+- A SKEWER CAN BE THE WHOLE PLAN. One rook move, 1. `[C12 L19]`
+- THE PIECE THAT CHECKS IS THE PIECE THAT SKEWERS. The bishop on f3 checks the king c6 and looks through it at the queen behind. `[C12 L19]`
+- TAKE THE QUEEN'S SQUARES ONE BY ONE. You do not need to see the whole net at once; name each square and the move that wins her there. `[C12 L19]`
+- A SMALL PAWN GUARDS A BIG SQUARE. The pawn c2 takes b3 from the queen, and the pawn g2 guards the bishop f3 that pins her. `[C12 L19]`
+- WHEN THE QUEEN HAS NO SQUARE, THE SKEWER FINISHES THE JOB. Her last move puts her in front of her own king. `[C12 L19]`
+- A TRAPPED PIECE IS AS GOOD AS A WON PIECE. The bishop on g6 leaves the queen h7 with nothing, and she has to give herself up. `[C12 L19]`
+- TWO MOVES CAN TAKE THE SAME PAWN AND ONLY ONE IS SAFE. The one that steps onto a line with your own bishop behind it is the blunder. `[C12 L20]`
+- A PAWN IS NOT SAFE WHEN THE KING MUST TAKE IT BACK. The king lands in front of its own rook or bishop, and the skewer collects it. `[C12 L20]`
+- PROMOTE WITH A CHECK. A pawn that promotes with tempo takes the move the enemy needs for his own pawn. `[C12 L20]`
+- A FORK CAN SET UP THE SKEWER. A pawn attacks two pieces, and the queen that takes it becomes the piece in front of your bishop. `[C12 L20]`
+- YOUR OWN PIECE CAN BLOCK YOUR LINE. The queen on c2 stood in front of the bishop b1; she leaves with a check, and the bishop is free. `[C12 L20]`
+- YOUR OWN ROOK CAN BLOCK YOUR PAWN. Move it along the rank it still controls, and the pawn has its square. `[C12 L20]`
+- A SMALL BISHOP MOVE CAN TAKE THE LAST SQUARE. On a2 or on g6, the bishop either skewers two knights or traps a queen. `[C12 L20]`
+- A SKEWER IS A PIN IN REVERSE. The valuable piece is in front and it must move. `[C5 L111]`
+- THE KING MAKES IT ABSOLUTE. When the king is in front, it has to go. `[C5 L111]`
+- IT IS A WAY OF EATING MATERIAL. Think of a barbecue skewer and take the piece behind. `[C5 L111]`
+- THE LINE MUST BE CLEAR. One piece in the way stops the idea. `[C5 L111]`
+- THE CHECK COMES FIRST. A skewer with check cannot be answered by a defence. `[C5 L111]`
+- THE PIECE BEHIND IS THE PRIZE. Count it before you start. `[C5 L111]`
+- LOOK FOR THE PATTERN IN YOUR LINES. If only I could skewer here, and the move often exists. `[C5 L111]`
+- THE KING IN FRONT MAKES IT ABSOLUTE. The king must move, and the piece behind cannot be saved. `[C5 L112]`
+- A HARMELESS CHECK BECOMES A DECISIVE ONE. One small move turns it into a skewer. `[C5 L112]`
+- THE MOVE NEEDS NO SACRIFICE. Often a quiet bishop move makes the check work. `[C5 L112]`
+- CHECK EVERY CAPTURE AS WELL AS EVERY CHECK. The capture on the queen is the move that starts it. `[C5 L112]`
+- TWO SKEWERS IN ONE POSITION ARE POSSIBLE. When the first one wins, look for the second. `[C5 L112]`
+- THE KING MUST HAVE NO ESCAPE. A flight square in the line kills the idea. `[C5 L112]`
+- THIS IS A VISUAL PATTERN. Train your eye to see the line before you calculate. `[C5 L112]`
+- A PIECE IN FRONT NEED NOT MOVE. With a queen in front, the skewer is only relative. `[C5 L113]`
+- THE PIECE BEHIND IS STILL A PRIZE. She cannot save it without a move of her own. `[C5 L113]`
+- HE MAY IGNORE THE SKEWER. Then the piece behind falls. `[C5 L113]`
+- THE WEAKNESS OF HIS LAST MOVE IS THE TOOL. The square he left behind is the square you use. `[C5 L113]`
+- THE SKEWER CAN BE SECURED BY A MOVE FIRST. A small move makes it absolute. `[C5 L113]`
+- THE PIN AND THE SKEWER MEET HERE. A pinned piece is disabled, and a skewered piece must give something up. `[C5 L113]`
+- THE LINE MUST STAY OPEN. One move of your own piece can close it. `[C5 L113]`
+- Bxg5 fxg5 Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8 wins material. `[C8 L356]`
+- Bxg5 creates a weakness of the last move. `[C8 L356]`
+- Qe5 is the follow up. `[C8 L356]`
+- A capture that creates a weakness is very strong. `[C8 L356]`
+- The king is in a cage; the checks are forced. `[C8 L356]`
+- The opponent resigned. `[C8 L356]`
+
+## [U035](../../unified-course/lessons/part-04/U035-xray.md) The X-ray
+
+- AN X-RAY IS AN ATTACK THROUGH A PIECE. Your line piece works on a square behind another piece, its own or the enemy's. `[C12 L35]`
+- THE PIECE IN FRONT IS TRANSPARENT. When it moves away, the attack behind it arrives at once. `[C12 L35]`
+- THE COMMONEST USE IS THE BACK RANK. A rook defends or attacks a square on the first or eighth rank through a piece in the way. `[C12 L35]`
+- THE DEFENDER CANNOT TAKE. If it does, it opens the line for the piece behind and the mate arrives. `[C12 L35]`
+- THE SAME IDEA WORKS FOR DEFENCE. A rook behind another rook keeps the back rank safe, and the transcript shows games where this was missed. `[C12 L35]`
+- THE TRANSCRIPT SAYS THIS PATTERN IS OFTEN MISSED, even by strong players, so look for it on every back rank. `[C12 L35]`
+- ADD THE OBSTRUCTED CHECK TO THE LIST. A check that a piece blocks still counts as a forcing move. `[C5 L44]`
+- A THREAT OF MATE IN ONE IS A FORCING MOVE. He must answer it, so the replies stay few. `[C5 L44]`
+- THE THREE CHECKS ARE THE SAME ONES, WIDENED. Weakness of the last move, a shared square and the effect on the whole position. `[C5 L44]`
+- A SHARED SQUARE IS THE END OF THE COMBINATION. Two of your pieces meet there, and the mate follows. `[C5 L44]`
+- THE EFFECT ON THE POSITION CAN BE DAMAGE TO YOU. A piece that leaves f5 may open a queen that was shut in. `[C5 L44]`
+- A PAWN MOVE LIBERATES HIS ROOK, BISHOP AND QUEEN. Count what it opens before you push. `[C5 L44]`
+- KEEP THE LIST SHORT AND WIDEN IT ONLY WHEN IT FAILS. That is how the method stays usable in a game. `[C5 L44]`
+- AN X-RAY IS A LINE THROUGH A PIECE. Your piece sees the square behind his piece. `[C5 L60]`
+- THE X-RAY MAKES A COMMON SQUARE WITHOUT A SECOND PIECE ON IT. `[C5 L60]`
+- ADD A PIECE TO THE SQUARE AND IT IS YOURS. The x-ray holds it while the new piece arrives. `[C5 L60]`
+- HIS PIECE ON THE LINE IS PINNED IN EFFECT. It cannot move without losing what stands behind it. `[C5 L60]`
+- SACRIFICES ON THE FILE ARE THE USUAL TOOL. Each one brings another piece into the attack. `[C5 L60]`
+- THE MATING SQUARE IS NEAR HIS KING. Look at the squares his own pieces block. `[C5 L60]`
+- THE DEFENCE IS USUALLY ONE MOVE SHORT. He cannot cover the last square in time. `[C5 L60]`
+- AN X-RAY IS AN ATTACK THROUGH A PIECE. Your line piece hits the piece that stands behind his piece. `[C5 L169]`
+- THE FRONT PIECE IS STUCK. If it moves, the attack lands on the piece behind it, so it often cannot move at all. `[C5 L169]`
+- THE KING CAN BE THE FRONT PIECE. When he stands on the line, everything behind him is under attack. `[C5 L169]`
+- THE TARGET IS BEHIND. You do not take the front piece; you take the piece that it hides. `[C5 L169]`
+- IT NEEDS ONE CLEAR LINE. The file or the diagonal must be open between your piece and his. `[C5 L169]`
+- A CHECK OFTEN STARTS IT. A check makes him move, and the line then opens by itself. `[C5 L169]`
+- IT IS OFTEN QUIET. The x-ray move is not always a check or a capture. `[C5 L169]`
+- BUILD THE LINE FIRST. An x-ray does not appear by itself; you put your pieces on one line. `[C5 L170]`
+- CLEAR THE SQUARES BETWEEN. Any piece in the middle stops the attack. `[C5 L170]`
+- PUT YOUR PIECE BEHIND HIS. From there it hits the piece in front and the piece behind. `[C5 L170]`
+- USE HIS OWN PIECE AS THE BLOCK. He cannot move it without losing what stands behind. `[C5 L170]`
+- A CHECK DOES THE WORK. The check forces his reply, and his reply often leaves the line open. `[C5 L170]`
+- ONE MOVE CAN SET IT UP. A rook or a bishop moves to the line and the threat is there. `[C5 L170]`
+- THEN TAKE THE RIGHT PIECE. Count both pieces before you capture. `[C5 L170]`
+- COUNT THE PIECES ON THE LINE. An x-ray passes one piece only, and a second piece stops it. `[C5 L171]`
+- COUNT THE SQUARES TOO. The line must be open all the way to the piece you want. `[C5 L171]`
+- TWO OBSTACLES MEAN NO X-RAY. If two pieces stand between, the attack stops at the first. `[C5 L171]`
+- HIS PIECE CAN BE THE STOPPER. Then your attack hits that piece, not the one behind. `[C5 L171]`
+- A PAWN IS AN OBSTACLE. Pawns block diagonals more often than pieces do. `[C5 L171]`
+- THE ORDER MATTERS. Take the front piece first when the second one is guarded. `[C5 L171]`
+- THE COUNT DECIDES THE MOVE. Do this count before you play the tactic. `[C5 L171]`
+- THE LINE CAN PASS YOUR OWN PIECE. Two of your pieces on one line are a battery, and the front one shields the back one. `[C5 L172]`
+- YOUR PIECE IN FRONT IS SAFE. He cannot take it, because your piece behind then hits him. `[C5 L172]`
+- THE BACK PIECE IS THE ATTACKER. The queen, the rook or the bishop works through the piece in front. `[C5 L172]`
+- IT IS ALSO A DISCOVERY. When the front piece moves, the back one opens the line at once. `[C5 L172]`
+- THE FRONT PIECE IS THE SACRIFICE. Give it away and the line is open. `[C5 L172]`
+- ONE MOVE CAN CLEAR IT. A check that moves your own blocker away clears the road at once. `[C5 L172]`
+- KEEP THE PIECES IN ORDER. The stronger piece usually stands behind. `[C5 L172]`
+- THE PAWN ON H7 IS THE FRONT PIECE. Your bishop or queen attacks it, and the square behind it is also a target. `[C5 L173]`
+- THE KING IS BEHIND IT. When he stands on h7 or g8, the pawn hides nothing and the king is on the line himself. `[C5 L173]`
+- THE BISHOP USES THE LONG DIAGONAL. From b1 or c4 the bishop looks at the pawn and the king. `[C5 L173]`
+- THE X-RAY MAKES THE PAWN WEAK. He cannot defend it with the piece that is pinned in front of him. `[C5 L173]`
+- THE PAWN IS THE KEY TO THE MATE. Take it, and the h file and the g file both open. `[C5 L173]`
+- ONE SACRIFICE OPENS IT. A bishop or a rook given on h7 is often the price. `[C5 L173]`
+- THE ATTACK IS OFTEN BY FORCE. Every check takes a square from him. `[C5 L173]`
+- White keeps the dark bishop and a better structure. Black's plan is to make the bishop passive and to use the c2 pawn. `[C6 L43]`
+- 15...Bxa4 looks like a self-pin, but the lecture says the pin is not exploitable, and the pawn on c2 is the real target. `[C6 L43]`
+- 16...Qb5 threatens ...Bxc2, so White must spend moves on defence. `[C6 L43]`
+- 17.Kd1 and 20.Kd2 show the cost: the king walks because the bishop hits c2 with check. `[C6 L43]`
+- An x-ray is a downside. 28...Kg8 leaves the queen on g6 in line with the a6 rook, and the lecture says to count that line. `[C6 L43]`
+- 29...e5 opens the bishop and traps the queen. The lecture says 29...Qc7 was even stronger. `[C6 L43]`
+- The queen on a5 has no square on d8, and the bishop on g3 x-rays c7 along the long diagonal. `[C6 L96]`
+- 17.f4 aims at f7, and 18.f5 18...exf5 was the tactical disaster. `[C6 L96]`
+- 19.Bxf7+ works because 20.Nc4 traps the queen; the lecture calls the x-ray real. `[C6 L96]`
+- 20...b6 21.Nxa5 bxa5 wins the queen for a knight. `[C6 L96]`
+- 22.exf5 22...Rxd4 23.Be5 23...Rd3 24.Rad1 simplifies, and the lecture says simplification is the plan. `[C6 L96]`
+- 29...c5 30.Bxc5 30...Rc7 31.Bxf8 31...Rxc1 32.Rxc1 keeps the exchange up. `[C6 L96]`
+- 33.Bd6 33...Be4 34.Bc7 wins the a5 pawn, and Black resigned. `[C6 L96]`
+- AN X-RAY AND A PIN ARE THE SAME GEOMETRY; count the obstacles. `[C2 L29]`
+- THE ROOK BELONGS BEHIND THE KNIGHT, not beside it. `[C2 L29]`
+- MAKE f7 THE TARGET when the king stands on d7. `[C2 L29]`
+- IGNORE THE LOOSE ROOK when your own attack is faster. `[C2 L29]`
+- THE PAWN PINNED TO THE ROOK is the x-ray that wins. `[C2 L29]`
+- THE BISHOP ARRIVES ON THE KING'S DIAGONAL; that is the whole plan. `[C2 L29]`
+
+## [U036](../../unified-course/lessons/part-04/U036-discovered.md) The discovered attack
+
+- A DISCOVERED ATTACK moves one piece out of the way and lets another piece's line open onto a target. `[C1 L80]`
+- IF THE MOVING PIECE GIVES CHECK, the tactic is at its strongest: he must answer the check, and the uncovered piece takes its target for nothing (L9, L22). `[C1 L80]`
+- THE LECTURE DRAWS THE LINE CAREFULLY: in a DISCOVERED ATTACK the check comes from the piece that MOVED; when the check comes from the piece whose line was OPENED, that is a discovered CHECK and it gets its own lesson (L75). `[C1 L80]`
+- THE MECHANICS ARE TWO PIECES ON ONE LINE: the back piece aims at the target, the front piece is the curtain, and the curtain must be able to move with a threat (L35). `[C1 L80]`
+- THE MOVING PIECE CHOOSES ITS SQUARE, which is why discovered attacks win material even when the target simply moves away: the front piece takes something on its way out (L19). `[C1 L80]`
+- THE DEFENCE IS THE SAME AS AGAINST ANY LINE ATTACK: block the line, move the target, or trade the back piece (L63, L40). `[C1 L80]`
+- THE WITH-CHECK VERSION IS THE STRONGEST, and the lecture closes on it: it forces the defence of the check first, so in most positions the other half of the tactic costs him material (L22). `[C1 L80]`
+- AND THE CURE FOR THE WHOLE FAMILY IS ONE QUESTION: does my moving piece gain something on its way out? `[C1 L80]`
+- A DISCOVERED ATTACK UNBLOCKS A PIECE. Moving one piece reveals the attack of the piece behind it, on a piece that is not the king. `[C12 L32]`
+- WITH THE KING, IT IS A DISCOVERED CHECK. The transcript keeps the two names apart, and many books do not. `[C12 L32]`
+- TWO TYPES ARE NAMED. An absolute discovered attack comes with a check; a relative one comes without. `[C12 L32]`
+- THE MOVING PIECE MUST DO A JOB. Move it to a square where it attacks something, or gives check, so the enemy has no free move. `[C12 L32]`
+- THE CHOICE OF SQUARE DECIDES THE GAIN. One square wins a pawn, another wins a rook, and a third wins the queen. `[C12 L32]`
+- THE DISCOVERED ATTACK CAN BE SET UP. A check or a sacrifice can put the enemy on the square you need before the attack starts. `[C12 L32]`
+- ONE MOVE CAN MAKE TWO ATTACKS. The piece that moves hits one square and the piece behind it hits another. `[C5 L77]`
+- THE PIECE BEHIND DOES THE DAMAGE. Your moving piece may be worth nothing; the piece it uncovers wins the game. `[C5 L77]`
+- THE DISCOVERY IS THE IN-EFFECT CLAUSE AT WORK. Pieces block pieces, and a move frees them. `[C5 L77]`
+- TWO THREATS BEAT ONE DEFENCE. He has one move, so he cannot answer both. `[C5 L77]`
+- THE MOVING PIECE CAN GIVE A CHECK AND A THREAT. That is the strongest form, because the check must be answered. `[C5 L77]`
+- A LOOSE PIECE BEHIND THE LINE IS THE TARGET. The discovery usually hits something that nothing protects. `[C5 L77]`
+- YOU MUST LOOK FOR IT ON EVERY MOVE. The move that wins is often not the move you wanted to play. `[C5 L77]`
+- A DISCOVERY CAN COME WITH A THREAT. The moving piece attacks something, and the piece behind it attacks something else. `[C5 L79]`
+- AN ABSOLUTE TEMPO IS A CHECK. He must answer it, and he has no choice. `[C5 L79]`
+- A RELATIVE TEMPO IS A THREAT. He has options, so look at them all. `[C5 L79]`
+- THE TEMPO BUYS YOU THE SQUARE. You need the free move to finish the plan. `[C5 L79]`
+- A PERPETUAL CHECK IS A DRAW, NOT A WIN. Count the material before you take it. `[C5 L79]`
+- THE DISCOVERY IS OFTEN A RETREAT. The piece steps back and the line opens. `[C5 L79]`
+- THE OPPONENT'S OPTIONS DECIDE THE VALUE. Fewer options make the move stronger. `[C5 L79]`
+
+## [U037](../../unified-course/lessons/part-04/U037-discovered-check.md) Discovered check and double check
+
+- THE DEFINITION THAT SEPARATES IT FROM L80: here the check comes from the piece whose line has been OPENED. `[C1 L81]`
+- THAT IS WHY IT IS THE STRONGEST TACTIC IN THE MODULE: he must deal with the check with his king, and your moving piece can do anything at all - take a queen, take a rook, block his check, give mate (L9, L22). `[C1 L81]`
+- THE MOVING PIECE IS FREE. Choose its square by what it WINS, not by whether it attacks: a discovered check that comes with a capture is a piece for nothing (L19). `[C1 L81]`
+- IT IS ALSO A DEFENSIVE MOVE: when you are in check, a piece that steps between the check can open your own line at the same time - answer and counter in one move (L38, L63). `[C1 L81]`
+- THE MATES COME FREE WITH IT: discovered check plus an escape square taken away is mate, and the patterns of L12-L16 supply the finishers (L16, L12). `[C1 L81]`
+- IT NEEDS PREPARATION LIKE EVERYTHING ELSE: the king must be ON the line, the line must be clear behind your piece, and the moving piece must have a square that wins something. `[C1 L81]`
+- AND DO NOT SPEND IT FOR NOTHING. A discovered check that gains a tempo and nothing else can be worse than a quiet developing move - the lecture makes the point explicitly with an unnecessary check (L27, G37). `[C1 L81]`
+- IN A DOUBLE CHECK two of your pieces check the king at the same time. `[C1 L82]`
+- HE CANNOT DEFEND. Blocking stops one check, capturing one checker still leaves the other, and taking the piece that moved changes nothing - so the ONLY legal move is a king move (L9). `[C1 L82]`
+- SO THE WHOLE TACTIC IS ABOUT HIS EXIT SQUARES. Count them before you play the double check: if there are none, it is mate (L13, L16). `[C1 L82]`
+- THE MOVING PIECE OFTEN TAKES THE ESCAPE SQUARE ITSELF: a knight that checks and covers the flight square at once is the commonest mate in this module (L8, L16). `[C1 L82]`
+- THE PREPARATION IS A LURE: sacrifice or check to drag the king onto the square where the double check mates - Qd8+ Rxd8, then the discovered double check arrives (L41, L38). `[C1 L82]`
+- IT IS THE SAFEST CHECK IN CHESS because there is no reply to calculate except the king's: no interposition, no capture, no counter-check. `[C1 L82]`
+- THE SEQUENCE IS FIVE MOVES AND EVERY ONE IS FORCED: Nf7+ Kg8, Nh6+ (double check) Kh8, Qg8+ Rxg8, Nf7 mate. `[C1 L111]`
+- THE PRE-CONDITIONS ARE EXACT: he has castled, the squares beside the king (g7, h7) are occupied by his own pieces, the rook can reach g8, and f7 is EMPTY - no pawn, no piece (L62, L35). `[C1 L111]`
+- YOUR QUEEN MUST STAND ON THE LONG DIAGONAL with a clear path to g8. `[C1 L111]`
+- THE DOUBLE CHECK IS THE ENGINE: on h6 the knight checks and the queen checks, so the king must go to the corner - the one square where the sacrifice works (L82, L13). `[C1 L111]`
+- THE KNIGHT ON h6 GUARDS g8, which is what makes the queen sacrifice legal: the rook cannot refuse, and the knight returns to f7 (L31, L19). `[C1 L111]`
+- THE QUEENSIDE MIRROR IS THE SAME FIVE MOVES: Nc7+ Kb8, Na6+ (double check) Kb8, Qb8+ Nxb8 or Rxb8, Nc7 mate (L49, L43). `[C1 L111]`
+- AND IT IS A WINNING MOVE IN A LOST POSITION: the lecture plays it while his own mate is one move away, because the whole line is forced (L86, L34). `[C1 L111]`
+- TWO PIECES CHECK AT ONCE. One piece moves and checks; it also opens the line of a second piece that checks. `[C12 L43]`
+- THE KING MUST MOVE. A double check cannot be blocked, because one block stops only one of the two lines. `[C12 L43]`
+- ONLY KING MOVES ARE LEGAL. This makes the double check the most forcing check in chess. `[C12 L43]`
+- THE MOVING PIECE IS SAFE. It often stands next to the enemy king and cannot be taken. `[C12 L43]`
+- A DOUBLE CHECK IS OFTEN THE FIRST MOVE OF A MATE. The king runs to a square where the second wave hits. `[C12 L43]`
+- EVEN A PROMOTION CAN GIVE IT. A new queen checks along a line and the rook behind it checks along the rank. `[C12 L43]`
+- A DISCOVERED CHECK IS TWO ATTACKS IN ONE MOVE. The moving piece and the piece behind it both hit the king. `[C5 L80]`
+- A DOUBLE CHECK IS THE STRONGEST FORM. Both pieces give check, so he can only answer with a king move. `[C5 L80]`
+- NO BLOCK AND NO CAPTURE CAN HELP HIM. One move cannot stop two checks. `[C5 L80]`
+- THE MOVING PIECE CAN BE GIVEN AWAY. In a double check its own safety does not matter. `[C5 L80]`
+- THE KING IS DRIVEN TO A WORSE SQUARE. Each double check costs him a square. `[C5 L80]`
+- THE SACRIFICE OFTEN COMES FIRST. You give material to put the second piece on the line. `[C5 L80]`
+- THE SAME MOVE CAN ALSO COVER A SQUARE. Then the mate follows on the next move. `[C5 L80]`
+- IN A DOUBLE CHECK THE KING MUST MOVE. Only a king move can answer two checks, so no other reply is legal. `[C5 L86]`
+- THAT GIVES YOU A FREE HAND. You may give the checking piece away, since its safety does not matter. `[C5 L86]`
+- THE DOUBLE CHECK USUALLY COMES FROM A DISCOVERY. One piece moves and the other is uncovered. `[C5 L86]`
+- THE PAWN WALL IS THE USUAL TARGET. Take a pawn in front of the king with a check. `[C5 L86]`
+- THE MATING SQUARE IS THE ONE THE KING LEFT. Note it before you check. `[C5 L86]`
+- THE ORDER MATTERS. If you play the double check too early, the king walks back. `[C5 L86]`
+- A DOUBLE CHECK CAN SAVE A LOST POSITION. If your pieces hang, look at it before you give up. `[C5 L86]`
+- THE DOUBLE CHECK IS THE TOP OF THE LIST. It is the most forcing move on the board. `[C5 L87]`
+- IT OFTEN COMES AFTER A SACRIFICE. The sacrifice opens the line, and the double check follows. `[C5 L87]`
+- THE KING DRIVES INTO ITS OWN PIECES. Its own pieces block the squares it needs. `[C5 L87]`
+- THE DEFENDER'S PIECE ON THE FILE CANNOT HELP. It is pinned or blocked by the check. `[C5 L87]`
+- THE LAST MOVE IS USUALLY A QUIET MATE. The checks have done their work. `[C5 L87]`
+- THE PATTERN REPEATS. The same net appears in many games under different names. `[C5 L87]`
+- CALCULATE IT TO THE END. A double check that fails leaves you a piece down. `[C5 L87]`
+- A DOUBLE CHECK LETS YOUR PIECES HANG. He cannot take them while his king is in check from two pieces. `[C5 L88]`
+- THE KING IS THE ONLY PIECE THAT MUST MOVE. That is the rule that buys you the free hand. `[C5 L88]`
+- THE CHECK CAN ALSO PROTECT YOUR OWN PIECE. The checking piece guards the one that looks loose. `[C5 L88]`
+- THE KING IS DRAGGED ALONG THE BOARD. Each check takes one more square. `[C5 L88]`
+- THE ROOK AND THE OTHER ROOK WORK AS A PAIR. One drives, and the other mates. `[C5 L88]`
+- THE MATE IS OFTEN ON THE SQUARE THE KING JUST LEFT. Note it as you chase. `[C5 L88]`
+- THE POSITION IS NOT LOST WHILE THE CHECKS LAST. Keep calculating instead of resigning. `[C5 L88]`
+- TWO PIECES CHECK AT ONCE. The king must move, and nothing else answers a double check. `[C5 L189]`
+- THE KING CANNOT BLOCK. There is no square that stops both checks. `[C5 L189]`
+- IT IS THE STRONGEST CHECK. He has one answer only: the king moves. `[C5 L189]`
+- YOUR QUEEN CAN STAND IN FRONT. The queen can be attacked and still be safe, because the check comes first. `[C5 L189]`
+- IT OFTEN COMES FROM A DISCOVERY. One piece moves and the one behind checks too. `[C5 L189]`
+- USE IT TO GAIN A TEMPO. A double check and a threat together win material. `[C5 L189]`
+- IT LEADS TO THE MATE. Count the king's squares after the double check. `[C5 L189]`
+- Several checks existed, and one was a double check. `[C8 L93]`
+- A double check forces the king to move, because a block or a capture cannot stop two checks. `[C8 L93]`
+- The queen check on g1 was wild, and it worked: it took the f2 square from the defender. `[C8 L93]`
+- The knight then jumped to f2 and mated. The king was smothered by its own pieces. `[C8 L93]`
+- The smothered mate is a known pattern, and the calculation finds it without knowing the name. `[C8 L93]`
+- Put the double checks first, then the checks that take a square. `[C8 L93]`
+- Three queen checks existed, and all were dropped: they gave the defender options, or they freed the defender's rook. `[C8 L151]`
+- The queen capture on h7 was the move. The king had to take, and that made a double check. `[C8 L151]`
+- A double check cannot be blocked or taken, so the king had to move. `[C8 L151]`
+- The capture also freed our rook on the h-file, and the rook and the bishop shared h8. `[C8 L151]`
+- So a capture with a double check gives the king one move and frees a line. `[C8 L151]`
+- The spice is logic: open the rook's line and it mates. `[C8 L151]`
+- The knight check on g3 made liberation spice, because the bishop was set free. `[C8 L168]`
+- The enemy could take the knight, so both knight checks looked weak. `[C8 L168]`
+- Then the captures were listed. The capture on h3 opened the diagonal to h1, so it carried liberation spice. `[C8 L168]`
+- After the pawn took on h3, the knight check on f2 was a double check, and the knight could not be taken. `[C8 L168]`
+- From there the knight capture on h3 was mate: a small, quiet mate. `[C8 L168]`
+- So the capture came first, and the right check had to be chosen to use the opened line. `[C8 L168]`
+
+## [U038](../../unified-course/lessons/part-04/U038-windmill.md) The windmill
+
+- IT NEEDS A BATTERY AIMED AT HIS KING and a front piece that can move with check on every single turn (L81). `[C1 L91]`
+- THE FRONT PIECE SWEEPS: the rook takes everything it can reach while the bishop behind gives check each time it steps aside (L76). `[C1 L91]`
+- EVERY MOVE IS A CHECK, so he never gets the free move that would save his material: the tempo is the whole mechanism (L22). `[C1 L91]`
+- DOUBLE CHECK IS THE HARDER VERSION where the front piece also gives check, and then there is nothing to block (L82). `[C1 L91]`
+- STOP WHILE IT STILL PAYS: the last move of the sweep must be mate or a retreat to a safe square, or the windmill turns into a lost piece (L83). `[C1 L91]`
+- THE DEFENCE IS PREVENTION: never allow rook (or queen) and bishop aimed at your king with a loose piece near the line (L35). `[C1 L91]`
+- THE SAME GEOMETRY WINS IN THE ENDGAME, where the sweep collects rooks instead of kings (L76). `[C1 L91]`
+- A WINDMILL IS A DISCOVERED CHECK THAT KEEPS COMING BACK. The rook checks, the king steps into the corner, and the rook swings along the seventh rank. `[C12 L31]`
+- THE BISHOP BEHIND THE ROOK GIVES THE NEXT CHECK. The rook stood on the bishop's diagonal, so every step of the rook opens the bishop's line. `[C12 L31]`
+- THE KING BOUNCES BETWEEN TWO SQUARES. One square is blocked by the king's own piece, so it can only go back and forth. `[C12 L31]`
+- THE ROOK TAKES ONE PIECE FOR EACH CHECK. Every check buys one capture, and the mill goes on until the seventh rank is empty. `[C12 L31]`
+- ROOK AND BISHOP ARE THE USUAL PAIR. The transcript names rook with bishop, and also rook with knight and bishop with knight. `[C12 L31]`
+- A QUEEN IS RARE IN A WINDMILL. With a queen on the board you would usually mate instead of milling. `[C12 L31]`
+- THE WINDMILL IS A SERIES OF CHECKS. Each check wins material, and the same position comes back. `[C5 L130]`
+- THE PINNED PIECE CAN BE LEFT ALONE. Do not take it while the checks keep coming. `[C5 L130]`
+- TAKE WITH CHECK, NOT FOR FREE. One capture with check is worth more than two without. `[C5 L130]`
+- THE KING MUST HAVE ONLY ONE SQUARE. That is what turns the series into a seesaw. `[C5 L130]`
+- THE PIECE BEHIND THE KING IS THE MILL. Every move of the king uncovers it again. `[C5 L130]`
+- VERSION ONE IS THE CAPTURE. Version two is the capture with check, and you still move again. `[C5 L130]`
+- THE END IS A QUEEN OR A MATE. Stop the mill when the material is enough. `[C5 L130]`
+
+## [U039](../../unified-course/lessons/part-04/U039-remove-guard.md) Removing the defender (removing the guard)
+
+- EVERY KING HAS A BODYGUARD: one piece doing most of the defensive work. `[C1 L73]`
+- FIND IT AND KILL IT, even at a high price. Trading a ROOK for that knight with Rxf6 is standard: the rook is worth 5, and the squares the knight was guarding are worth the game (L28 point 7). `[C1 L73]`
+- THE SACRIFICE IS ONLY THE FIRST MOVE: after Rxf6 gxf6 the h-file is half open, h5 is available to the queen, and the pawn that recaptured is now a target as well (L72, L41). `[C1 L73]`
+- COUNT THE DEFENDERS OF THE TARGET SQUARE before and after the removal: the attack works when the count flips (L19, L37). `[C1 L73]`
+- THE SAME LOGIC FOR OTHER GUARDS: the fianchetto bishop (L50), the rook on f8, a knight on e7 covering g6. `[C1 L73]`
+- AND DO NOT REPLACE IT FOR HIM: every defender you allow to be traded for one of your attackers is his defender refreshed (L74). `[C1 L73]`
+- IT HAS TWO NEIGHBOURS AND THE DIFFERENCE IS SIMPLE: in a DISTRACTION the guard is shooed away with another job (L79); in an OVERLOAD it is asked to do two jobs (L37); in a REMOVAL you take the guard, and after that it is not on the board at all. `[C1 L73]`
+- TAKE IT WITH A CHECK IF YOU CAN: a defender removed with check cannot be replaced, and the target falls at once (L22). `[C1 L73]`
+- A GUARD IS A PIECE THAT DEFENDS THE MATING SQUARE. Take it off and the mate needs no more calculation. `[C5 L24]`
+- THE GUARD IS REMOVED BY A CAPTURE OR A SACRIFICE ON ITS SQUARE. `[C5 L24]`
+- COUNT THE GUARDS FIRST. One guard means one sacrifice; two guards mean no mate yet. `[C5 L24]`
+- A SECOND THREAT MAKES THE FIRST ONE WORK. He cannot meet two mates at once. `[C5 L24]`
+- THE MATING PIECE IS OFTEN THE KNIGHT. It reaches squares no other piece can cover. `[C5 L24]`
+- REMOVING THE GUARD GAINS A TEMPO, so the attack stays forcing. `[C5 L24]`
+- REMOVING THE GUARD MEANS TAKING A DEFENDER AWAY. The square it guarded is then weak. `[C5 L116]`
+- THE GUARD IS OFTEN A QUEEN. She stands on f7 or on another key square. `[C5 L116]`
+- THE REMOVAL CAN BE A SACRIFICE. One piece goes and the mate follows. `[C5 L116]`
+- THE MOVE MUST ALSO THREATEN. A threat of mate limits his replies. `[C5 L116]`
+- DOUBLE THE THREAT. Take his queen and remove the guard with the same move. `[C5 L116]`
+- A GUARD ON TWO SQUARES IS EASY TO REMOVE. It can only answer one of them. `[C5 L116]`
+- THE MATE COMES FIRST. Look at the mate before you count the material. `[C5 L116]`
+- THE DEFENDER IS THE WHOLE PROBLEM. Take it away, and the piece it guarded falls. `[C5 L118]`
+- TWO GUARDS BECOME ONE, AND ONE BECOMES NONE. Count them before and after your move. `[C5 L118]`
+- THE REMOVAL IS OFTEN A SACRIFICE. One piece goes and the rook behind it is won. `[C5 L118]`
+- HIS LAST MOVE LEFT A SQUARE WEAK. The defender arrives there and no longer guards the old square. `[C5 L118]`
+- THE KING TAKES THE ROAD AWAY FROM HIS GUARD. A check on the king is also a removal tool. `[C5 L118]`
+- THE SYNONYMS HELP. Removing the guard and undermining are the same idea here. `[C5 L118]`
+- THE TARGET MUST BE COUNTED. The win is the exchange or the piece, and you must see which. `[C5 L118]`
+- DEFLECTION MEANS GIVING SOMETHING UP SO THAT A DEFENDER MUST LEAVE ITS SQUARE, and the price of the gift is the value of the square it clears. `[C3 L17]`
+- THE DEFENDER IS FOUND BY ASKING WHAT THE GUARD DOES, not by asking what the piece is worth: a knight worth three points can be the whole defence of a square the king needs. `[C3 L17]`
+- THE GIFT IS PLACED ON A SQUARE THE DEFENDER MUST OCCUPY, not merely on a square it attacks, because a defender that may decline has not moved. `[C3 L17]`
+- A DEFLECTION FAILS IF THE DEFENDER CAN REFUSE AND STAY, so the gift must be big enough that taking it is the lesser loss. `[C3 L17]`
+- THE COUNT COMES BEFORE THE SACRIFICE: the king's escape squares first, the defenders second, the size of the gift last. `[C3 L17]`
+- THE LAST MOVES ARE THE SMALLEST ONES. After the deflection the finish is usually a quiet rook move to a square that is now undefended. `[C3 L17]`
+- Three checks existed. The knight check on b6 was dropped, because the square it reached was well guarded. `[C8 L78]`
+- The knight check on e7 was interesting. The knight is pinned, but the follow-up was not clear yet. `[C8 L78]`
+- Then came the rule: when you see a strong move, look for a stronger one. `[C8 L78]`
+- The rook capture on c6 was a check and a capture. It took a piece that guarded e7, so it weakened two things at once. `[C8 L78]`
+- The knight then reached e7 with check and won the queen. `[C8 L78]`
+- That was a material win, not a mate. Two reasons for one move: the check and the defender removed. `[C8 L78]`
+- Four checks existed. The knight checks on f7 and g6 were dropped: there was no firepower on the mating square, and the queen was pinned. `[C8 L104]`
+- The rook check on h8 was better, because it could take a defender off f7. `[C8 L104]`
+- The rook check on g8 was the move. It pulled the defender off the file, and the mate came on the square that was now free. `[C8 L104]`
+- So the value of a check can be the defender it removes, not the check itself. `[C8 L104]`
+- The king's cage decided the rest: one escape square was covered, so the mate was short. `[C8 L104]`
+- Count the defenders of the mating square before you give the piece. `[C8 L104]`
+- Many checks existed, and most were dropped: the king could tuck itself away, and the pressure was released. `[C8 L135]`
+- The checks on d7 and f3 even freed the opponent's queen. So the checks came second on this occasion. `[C8 L135]`
+- The captures were listed next. The knight capture on e5 was refused, because the piece was well guarded. `[C8 L135]`
+- The rook capture on d7 removed the guard, and e5 became weak. `[C8 L135]`
+- The knight and the queen shared a square, so the queen was taken. `[C8 L135]`
+- A capture often works because it removes a guard. Look for the guard first. `[C8 L135]`
+- The rook check on f8 was dropped, because the follow-up was not clear. `[C8 L163]`
+- The rook capture on g7 was the check. It removed the defender and made the squares h6 and f6 weak. `[C8 L163]`
+- The king had to take, and the king had few escape squares. That locking is part of the spice. `[C8 L163]`
+- The bishop move to h6 then made two mate threats: the queen on g7 and the bishop on g7. `[C8 L163]`
+- A rook on g8 did not save Black, because the queen check on f6 came first and the mate followed. `[C8 L163]`
+- So removing the defender with a check is a forcible weakness, and the bishop mate was the win. `[C8 L163]`
+- Three checks were listed: the rook check on h2, the pawn check and the queen check on g3. `[C8 L184]`
+- The rook check on h2 lost the lock on the king, so it was anti-spice: it removed a spice instead of adding one. `[C8 L184]`
+- The pawn check looked dangerous, but the enemy had a reply with the pawn on g4, and the queen was attacked. `[C8 L184]`
+- The queen capture on g3 was the move. It took a pawn with check, and the pawn captures are usually the most interesting checks. `[C8 L184]`
+- It locked the king in more, and it took away the defence the enemy needed. `[C8 L184]`
+- So the check that removes the defence wins, and the check that removes your own spice loses. `[C8 L184]`
+
+## [U040](../../unified-course/lessons/part-04/U040-deflection.md) Deflection: force the defender off its duty
+
+- A DEFENDER THAT IS BUSY IS NOT DEFENDING. Distraction (deflection) means forcing the piece that guards something to do another job - and then taking the thing it left behind (L37, L17). `[C1 L79]`
+- THE DISTRACTION MUST BE FORCING. A check, a mate threat, or a capture he has to answer; an invitation can simply be declined (L22, L27). `[C1 L79]`
+- THE CLASSIC PATTERN: his rook defends his queen, but his king is exposed to a check - the check moves the defender, and the queen falls (Q28, L75). `[C1 L79]`
+- THE SECOND FORM: attack the KING that is itself defending a piece. `[C1 L79]`
+- THE THIRD FORM: sacrifice on the defended piece so that the recapture pulls the defender onto a line where the real attack is waiting (L38, L41). `[C1 L79]`
+- THE DIFFERENCE FROM OVERLOAD: in an overload the piece cannot do two jobs; here you MAKE it do the other job. `[C1 L79]`
+- INTERFERENCE IS THE CHEAPER COUSIN: when the defender is a queen on a line, block the line instead of luring the queen away (L73). `[C1 L79]`
+- A DEFLECTION MOVES A PIECE OFF A DUTY. The transcript puts it this way: a piece is forced away from the important duty it performs. `[C12 L30]`
+- IT IS THE COUSIN OF ANNIHILATION. In annihilation you destroy the piece; here you cannot destroy it, so you make it leave. `[C12 L30]`
+- ONE PIECE OFTEN HAS TWO JOBS. In the transcript's position the rook guards the e8 square and the bishop c4 at the same time. `[C12 L30]`
+- TAKE THE JOB IT CANNOT KEEP. Attack one of the two jobs, and the piece must drop the other one. `[C12 L30]`
+- THE DEFLECTION MUST BE FORCED. A move that only offers a trade can be refused; a check, or a capture that must be answered, cannot. `[C12 L30]`
+- THE MATE ARRIVES ON THE SQUARE THE PIECE LEFT. The deflected piece walks away and the square it guarded is open. `[C12 L30]`
+- THE DEFLECTION TAKES A GUARD AWAY. You do not care where the piece goes, only that it leaves the square it defended. `[C5 L74]`
+- START WITH A DREAM. Name the mate you would have if one piece were not on its square. `[C5 L74]`
+- THE DEFLECTION IS OFTEN A SACRIFICE. You give material to move the guard. `[C5 L74]`
+- A CHECK ON THE QUEEN CAN DEFLECT HER. She must answer, and she leaves the square. `[C5 L74]`
+- THE DEFLECTION IS A WEAKNESS OF THE LAST MOVE MADE BY FORCE. `[C5 L74]`
+- THE MATED KING IS THE PRIZE. Do not collect the deflected piece if the mate is there. `[C5 L74]`
+- DECOY AND DEFLECTION DIFFER IN ONE WORD. The decoy wants the new square, and the deflection wants the old one empty. `[C5 L74]`
+- DEFLECTION BY FORCE IS THE BEST KIND. You do not wait for his mistake; you make him move the guard. `[C5 L75]`
+- A CHECK IS THE CLEANEST FORM. The king must leave the square, and the weakness appears at once. `[C5 L75]`
+- PUT YOUR BEST PIECE NEAR HIS KING. The queen and the rooks do the work, and the king cannot defend alone. `[C5 L75]`
+- THE COMMON SQUARE FOLLOWS THE DEFLECTION. Once the guard is gone, two of your pieces meet on the square. `[C5 L75]`
+- THE PAWN IN FRONT OF THE KING IS A GUARD TOO. A push with a threat can deflect it from the square behind. `[C5 L75]`
+- COUNT HIS REPLIES FIRST. If he has a second defender, the deflection does not work. `[C5 L75]`
+- THE WEAKNESS IS THE POINT, NOT THE MATERIAL. You give a pawn or a piece to make the square weak. `[C5 L75]`
+- DEFLECTION AND REMOVAL ARE THE SAME IDEA. A defender is taken or drawn away from a key square. `[C5 L117]`
+- THE DEFENDER IS OFTEN A QUEEN. She holds a square that the mate needs. `[C5 L117]`
+- THE DEFLECTING MOVE MUST BE FORCING. A capture that hits her works best. `[C5 L117]`
+- HIS CAPTURE LEAVES A HOLE. The square he left is the weakness of his last move. `[C5 L117]`
+- THE DEFLECTED PIECE MUST NOT COME BACK. Check that the square is no longer guarded. `[C5 L117]`
+- THE TERMS ARE DIFFERENT ROADS TO ONE MATE. Use the one that helps you find it. `[C5 L117]`
+- THE PLAN IS ONE MOVE. The whole combination often starts with a single deflection. `[C5 L117]`
+- A GUARD IS ALSO A PIECE WITH WORK OF ITS OWN, and the two pull in opposite directions: the square it holds and the move it wants to make. `[C3 L12]`
+- THE JOBS CAN BE COUNTED: name every square and piece a guard holds, and count the moves it wants for itself before you attack any of them. `[C3 L12]`
+- DEFLECTION IS THE SAME COUNT ON A LARGER PIECE: a sacrifice that pulls a defender off the square it has to hold. `[C3 L12]`
+- THE DEFLECTING MOVE MUST BE TAKEN OR ANSWERED, otherwise it is only a threat and the defender keeps both jobs. `[C3 L12]`
+- THE SECOND ATTACKER MUST ALREADY BE THERE. The deflection wins nothing unless a piece stands ready on the square the defender has to leave. `[C3 L12]`
+- WHEN TWO OF YOUR PIECES SHARE A JOB, GIVE ONE OF THEM ANOTHER, or the opponent decides which job breaks and when. `[C3 L12]`
+- Interference blocks the line between an opponent's piece and the square it guards. `[C8 L19]`
+- It is the other side of liberation: you take away the opponent's use of a line instead of freeing your own. `[C8 L19]`
+- The best target is the guard of a square next to the king. Block that guard and the check lands. `[C8 L19]`
+- A sacrifice is often the tool. You put a piece on the line and let it be taken, because the taking costs the guard. `[C8 L19]`
+- An absolute pin is a form of interference. The pinned piece cannot move, so its guard is already fixed. `[C8 L19]`
+- Blockading a pawn can block the piece behind it, and that removes a whole defence. `[C8 L19]`
+- Batteries on two lines made killer square candidates, so the checks were listed first. `[C8 L161]`
+- The knight capture on g5 opened the long diagonal and gave access to g7 and h8. `[C8 L161]`
+- The other checks were dropped: the queen checks on c4 and f6 lost the queen. `[C8 L161]`
+- The rook check on e7 was better than the queen check on g7, because it dragged the bishop off g7. `[C8 L161]`
+- With the bishop on e7, the double check forced the king to move, and the mate came on h8. `[C8 L161]`
+- So a check that pulls a defender away makes the killer square. `[C8 L161]`
+- Three checks were on the board: the rook capture on e8, the queen check on g8 and the knight check on d7. `[C8 L202]`
+- The rook capture on e8 was anti-spice. It took a rook, but it set the king free and the lock on the escape squares was gone. `[C8 L202]`
+- The queen check on g8 was anti-spice too. The knight on f6 took the queen, and the square g7 became free for the king. `[C8 L202]`
+- The knight check on d7 was the move. It is a weakness of the last move: the knight on f6 is the only guard of g8, and the check makes it take on d7. `[C8 L202]`
+- So the guard left its square, and the queen came to g8 for mate. `[C8 L202]`
+- So the check that removes the defender is the check to play. `[C8 L202]`
+- King h7 and king f8 both win. The lecture prefers king h7, because the king there controls the short diagonal. `[C11 L86]`
+- King h8 is simpler still: from h8 the bishop can be driven off without any trick. `[C11 L86]`
+- With the king on f8 there are more tricks, because his bishop can reach the short diagonal that stops the pawn. `[C11 L86]`
+- Then the win is a deflection: bishop g6, and if he takes, the pawn queens. `[C11 L86]`
+- If he avoids the deflection, bishop b1 deflects him anyway: on bishop takes the pawn queens. `[C11 L86]`
+- Keep your tactical hat on. Some of these positions are won only by a small tactic. `[C11 L86]`
+
+## [U041](../../unified-course/lessons/part-04/U041-decoy.md) Decoy and attraction: bring him to the square you chose
+
+- ATTRACTION MEANS YOU CHOOSE HIS SQUARE: a sacrifice or a check forces a piece - usually the king - to step onto the square where your next move hits it (L41, L38). `[C1 L87]`
+- IT IS THE OPPOSITE HALF OF DISTRACTION: there you push a defender AWAY from what he guards (L79); here you pull a piece TOWARD a square that is worse for him. `[C1 L87]`
+- THE COMMONEST FORM IS THE KING: a rook or queen is given on a square next to the king, the king must take, and he is now on the square your knight forks or your other piece checks (L78, L82). `[C1 L87]`
+- THE SECOND FORM IS A DEFENDED PIECE: you take something he must recapture, and the recapturing piece lands where you wanted it - the capture itself is the bait (L19). `[C1 L87]`
+- IT ONLY WORKS IF THE CAPTURE IS FORCED. If he can decline - interpose, move the king elsewhere, ignore the offer - then the sacrifice has bought nothing (L22, L34). `[C1 L87]`
+- SO THE FOLLOW-UP MUST ALREADY BE THERE: a fork, a double attack or a discovered check waiting on that square, counted before you sac (L77, L81). `[C1 L87]`
+- A DECOY LURES AN ENEMY PIECE TO A SQUARE WHERE A TACTIC HITS IT. `[C12 L34]`
+- THE KING IS THE BEST TARGET. Lure it forward and it leaves its own defences behind. `[C12 L34]`
+- THE DECOY NEEDS A FORCED MOVE. A check or a capture leaves the enemy no choice. `[C12 L34]`
+- THE DECOY SETS UP A FORK. The Petrosian idea: queen or rook to h8, the king takes, and the knight forks king and queen. `[C12 L34]`
+- THE DECOY SETS UP A DISCOVERED CHECK OR A DOUBLE CHECK. `[C12 L34]`
+- THE DECOY CAN WIN MATERIAL WITHOUT ANY CHECK ON THE KING: a piece is drawn onto a line where a skewer or a fork waits. `[C12 L34]`
+- A DECOY CAN REMOVE A DEFENDER. The guard is offered something it must take, and the square it held is left empty. `[C12 L42]`
+- THE GUARD MUST HAVE NO CHOICE. A check or a capture is the tool; a quiet offer can be refused. `[C12 L42]`
+- THE LURE USUALLY ENDS IN MATE. The square the guard left is the square the mating move needs. `[C12 L42]`
+- A SECOND GUARD CAN BE LURED THE SAME WAY, on the same square, one move later. `[C12 L42]`
+- A PAWN IS A GUARD TOO. Pull the pawn forward and the file behind it opens. `[C12 L42]`
+- COUNT THE MATERIAL AFTER THE GUARD MOVES, not before it. `[C12 L42]`
+- A CHECK IS THE ROPE. The king must answer it, so a check is the cheapest way to move him. `[C12 L47]`
+- THE NEW SQUARE IS THE POINT. You do not want the king to move; you want him on one exact square. `[C12 L47]`
+- THE PRIZE IS BEHIND THE KING. Once he steps aside, the piece he was guarding or blocking falls. `[C12 L47]`
+- THE FORK COMES SECOND. A knight or a queen waits for the square the king has just left. `[C12 L47]`
+- A SACRIFICE IS OFTEN THE ROPE. Give a rook or a bishop, take the king, then take the queen. `[C12 L47]`
+- THE KING CAN BE DRAGGED TOWARDS YOUR ARMY, not away from it. `[C12 L47]`
+- A DECOY PULLS HIS PIECE TO A SQUARE YOU WANT. A deflection takes a piece off a square he needs; the two are not the same. `[C5 L30]`
+- NAME THE SQUARE BEFORE THE SACRIFICE. If you cannot say where his piece lands, the decoy is not ready. `[C5 L30]`
+- HIS KING IN THE CENTRE MAKES THE DECOY EASIER. More lines reach a king that has not castled. `[C5 L30]`
+- THE SECOND MOVE IS THE ONE THAT WINS. The decoy is only the invitation. `[C5 L30]`
+- A LOOSE PIECE MAKES A GOOD DECOY TARGET. It is worth taking once it moves. `[C5 L30]`
+- CHECK THE DEFENDER'S RESOURCE. He may give the queen back for a perpetual check. `[C5 L30]`
+- THE DECOY CARES ABOUT THE DESTINATION. You want his piece on a certain square, not away from one. `[C5 L72]`
+- THE NEAREST SQUARE IS USUALLY THE BAD ONE. A piece on a bad square cannot defend the square that matters. `[C5 L72]`
+- THE DECOY IS A FORCING MOVE. A check or a capture brings the piece where you want it. `[C5 L72]`
+- THE DECOY OFTEN COMES WITH A PIN. The piece arrives, and it is then pinned on that square. `[C5 L72]`
+- DECOY AND DEFLECTION ARE OPPOSITE. The decoy wants the new square, and the deflection wants the old one free. `[C5 L72]`
+- START FROM A DREAM. Say what would win if his piece stood somewhere else, then find the move that puts it there. `[C5 L72]`
+- A CHECK ON THE QUEEN IS ON THE LIST. It limits his replies like a check on the king. `[C5 L72]`
+- THE DECOY CAN PUT A PIECE WHERE IT IS PINNED. The square it must go to is on a line to its own king. `[C5 L73]`
+- THE PIN MAKES THE PIECE ILLUSORY. It still looks like a guard, and it guards nothing. `[C5 L73]`
+- THE KING IS THE USUAL TARGET OF THE DECOY. A check drags it to a square where it blocks its own pieces. `[C5 L73]`
+- EACH DEFENCE HAS ITS OWN MATE. A composed position shows the pattern in its purest form. `[C5 L73]`
+- THE DECOY IS A CALCULATION TOOL. You try the checks and see where each one puts the piece. `[C5 L73]`
+- THE EFFECT CAN BE A TOTAL FREEZE. A pinned piece cannot move, so the attack has a free hand. `[C5 L73]`
+- THE SAME POSITION CAN CARRY SEVERAL NAMES. Decoy, pin and removal of the guard can all describe one move. `[C5 L73]`
+
+## [U042](../../unified-course/lessons/part-04/U042-overload.md) The overloaded defender
+
+- AN OVERLOADED PIECE has two jobs: it defends two things (or defends one and attacks with the other, or guards two entry squares). `[C1 L37]`
+- IT CAN ONLY DO ONE. Attack one of its jobs and it must give up the other: the piece that moves leaves something loose or a square unguarded. `[C1 L37]`
+- THAT IS A TACTICAL TARGET, not a small inconvenience. Overload is the engine inside most double attacks and most "how did I lose a piece" positions (L19, L17). `[C1 L37]`
+- SO KEEP YOUR OWN PIECES UNDER-LOADED: one defender per job, and ideally a pawn as the defender, because a pawn cannot be decoyed away (L30). `[C1 L37]`
+- The test is simple: pick any of your pieces and ask what it is defending. `[C1 L37]`
+- ONE PIECE, TWO JOBS. A defender that guards two things guards neither of them well. `[C12 L44]`
+- ATTACK THE JOB IT CANNOT DROP. Take the thing it must save, and the other thing falls. `[C12 L44]`
+- COUNT THE DEFENDERS, NOT THE ATTACKERS. A square with no defender costs one move; a square with two defenders costs a forcing line. `[C12 L44]`
+- A CHECK IS THE CLEANEST TOOL. It makes the defender answer first, and the second job waits. `[C12 L44]`
+- THE OVERLOADED PIECE IS OFTEN A QUEEN OR A ROOK. They have the most jobs on the board. `[C12 L44]`
+- THE PRIZE IS OFTEN BEHIND THE FIRST PIECE. Take a piece, and the pawns or the rook behind it fall in the same line. `[C12 L44]`
+- AN OVERLOADED PIECE HAS TOO MANY JOBS. It guards two things, and it can save only one. `[C5 L95]`
+- FIND THE PIECE WITH THE MOST WORK. The queen and the rook are the usual ones, because they defend from far away. `[C5 L95]`
+- GIVE IT ONE MORE JOB. A new attack makes the old duties impossible. `[C5 L95]`
+- THE ATTACK ON THE DEFENDER IS OFTEN A CHECK. He must answer, and the square behind him falls. `[C5 L95]`
+- THE SECOND JOB IS OFTEN THE QUEEN. Attack her, and the piece she guarded is free. `[C5 L95]`
+- THE DEFENCE LOOKS SOLID AND IS NOT. A protected position can still have one piece that does too much. `[C5 L95]`
+- THE TACTIC WORKS ON THE ATTACK TOO. Do not give one of your pieces two jobs in a sharp position. `[C5 L95]`
+- A PAWN CAN BE THE HERO. The sacrifice aims at the queening square, not at material. `[C5 L115]`
+- THE ROOK ON THE EIGHTH IS THE TOOL. It supports the queening square. `[C5 L115]`
+- HIS PIECES ARE OVERLOADED. He must answer the pawn and the attack on the king at the same time. `[C5 L115]`
+- THE QUEEN ARRIVES AS THE STRONGEST MOVE. The quiet queen move often wins faster than the capture. `[C5 L115]`
+- EVERY MOVE MUST ADD A THREAT. The queen goes to a square with a new threat. `[C5 L115]`
+- THE BACK RANK IS THE SECOND ISSUE. His weakness there supports the pawn. `[C5 L115]`
+- THE FIRST MOVE MUST BE FORCING. Start with the move he must answer. `[C5 L115]`
+- ONE PIECE CANNOT DO TWO JOBS. The defender that guards two squares fails on one of them. `[C5 L185]`
+- ATTACK BOTH SQUARES. The first attack makes the choice for him. `[C5 L185]`
+- THE MATE SQUARE IS THE SECOND JOB. Take his defender away and it is open. `[C5 L185]`
+- A CHECK SHOWS HIM THE PROBLEM. He must answer, so one square falls. `[C5 L185]`
+- COUNT HIS DEFENDERS. Two defenders mean the tactic does not work. `[C5 L185]`
+- THE PAWNS HELP YOU. A pawn cannot leave the square it guards. `[C5 L185]`
+- TAKE THE PROFIT. When he gives the piece, take it and mate later. `[C5 L185]`
+- At move 42 Black chose between 42...Bxe3, giving a bishop for two pawns to empty d2, and 42...Rdxg2, taking the pawn straight away and keeping the bishop. `[C4 L3]`
+- A FORK NEEDS A LANDING SQUARE, NOT ONLY TWO TARGETS. From d2 a knight hits b3 and f1 at once, so the fork is worth a queen. `[C4 L3]`
+- A CLEARING MOVE MUST CARRY A THREAT OF ITS OWN. 42...Bxe3 took the e3 pawn, so White had to answer it. `[C4 L3]`
+- THE SQUARE IS PAID FOR IN POINTS, AND THE PRICE IS LOWER THAN IT LOOKS. 42...Bxe3 43.fxe3 Rdxg2 left 18 points a side: one bishop bought the pawns on e3 and g2, and the position was level. `[C4 L3]`
+- COUNT THE PAWNS STILL IN FRONT OF THE KING. After 43...Rdxg2 White held three pawns, a4, e3 and h3, against Black's five, and the second rank in front of the king was bare. `[C4 L3]`
+- AN UNPLAYED THREAT STILL COSTS HIM A MOVE. 44...Nd2+ could not be played while the queen stood on b3, so the threat by itself drove her to c3, off the b-file and off the diagonal. `[C4 L3]`
+- THE LAST TWO PIECES MUST COVER THE ESCAPE SQUARES. 52...Rc1 is mate because the rook on b2 holds the second rank and the knight on f3 holds e1 and g1: the king on f1 has three squares and all three are covered. `[C4 L3]`
+- 17.Bf4 answers the attack on the queen with an attack on the queen, and it still hits the bishop on c5. `[C6 L127]`
+- 17...Qe7 18.Qc3 18...Bd6 19.Bxd6 19...Rxd6 20.c5 20...bxc5 21.bxc5 puts the rook on d6 under fire. `[C6 L127]`
+- 21...Rd7 22.Be4 22...Rb8 leaves the rook with no escape square. `[C6 L127]`
+- 23.Ne5 wins material if the rook moves, because the bishop on e4 covers b7 and d5. `[C6 L127]`
+- 23...Qf6 relies on the pin on the e5 knight, and 24.Qg3 unpins it at once. `[C6 L127]`
+- 24...Rc7 25.Ng4 25...Qe7 and 26.Nf6+ 26...Kh8 27.Ne8 win the exchange. `[C6 L127]`
+- 28.Qxc7 29.Rad1 30.Rd8 and 31.Qxd8 take the back rank, and Black resigned. `[C6 L127]`
+- 21.Nxh7 was the mistake, and the lecture says 21.Rc5 first was much better, with pressure on f7. `[C6 L128]`
+- 21...Qxd4+ is not the answer; the lecture says that line is only equal, so the tactic needs another move. `[C6 L128]`
+- 21...Qd5 threatens Qxg2 mate and forces 22.Qh3, which leaves the queen on the edge. `[C6 L128]`
+- 22...Qxd4+ 23.Kh1 23...Qf2 overloads the queen: it must guard g2 and watch the rook on c1. `[C6 L128]`
+- 24.Rc1 24...Bxg2+ 25.Qxg2 25...Qxg2+ 26.Kxg2 26...Nxh7 wins a piece. `[C6 L128]`
+- 27.Bxh7+ 27...Kxh7 leaves an endgame that the lecture calls miserable for White. `[C6 L128]`
+- 28...Rad8 31...Rxe1 32...Rc1 34...c4 and 37...cxb2 win pawns, and White resigned. `[C6 L128]`
+
+## [U043](../../unified-course/lessons/part-04/U043-interference.md) Interference: put a piece in the way
+
+- INTERFERENCE WORKS WHEN TWO OF HIS DEFENSIVE LINES CROSS ON ONE SQUARE. `[C1 L89]`
+- THE BEST TARGET IS A QUEEN DEFENDING ALONG A LINE: the interposer costs a tempo, not the piece, and the defended square is suddenly naked (L37). `[C1 L89]`
+- CHECK BOTH CAPTURES BEFORE YOU PLAY IT: whichever defender takes, the other one's line is broken. `[C1 L89]`
+- THE KNIGHT IS THE NATURAL INTERPOSER: it lands between the two lines and forks whatever is behind them (L78, L80). `[C1 L89]`
+- A PAWN CAN INTERFERE TOO, especially against the bishop or rook that is stopping your passed pawn: the block is worth more than the pawn (L44). `[C1 L89]`
+- AN UNDEFENDED INTERPOSER STILL WORKS when taking it allows mate or promotion: the piece is a threat, not a defender (L83, L85). `[C1 L89]`
+- COMBINE IT WITH CHECK and he has one answer, not two: the check removes his choice of which defender takes (L82). `[C1 L89]`
+- AGAINST A LONE GUARD OF A MATING SQUARE, INTERFERENCE IS OFTEN CHEAPER THAN DEFLECTION: you spend a piece instead of a queen (L79). `[C1 L89]`
+- THE NAME MEANS DESTRUCTION. Annihilation is the crushing or the destroying of an enemy piece, and the transcript uses the plain word for it before it uses the chess word. `[C12 L29]`
+- IT IS BIGGER THAN ONE THING. The same idea removes the piece that stops mate, the piece that guards another piece, the piece that guards a square, and the enemy attacker. `[C12 L29]`
+- ASK WHAT THE PIECE IS DOING. Find the one enemy piece that stops your idea, then find your cheapest move that destroys it. `[C12 L29]`
+- THE DESTRUCTION COMES FIRST. You do not play the tactic and then hope; you take the guard away and then play the tactic it allowed. `[C12 L29]`
+- A TRADE IS ENOUGH. The transcript says it plainly: a piece can be removed by an exchange, not only by a sacrifice. `[C12 L29]`
+- COUNT THE RECAPTURE. After the destruction, see who stands where, and check that the enemy cannot use his reply to spoil the tactic. `[C12 L29]`
+- INTERFERENCE PUTS ONE OF YOUR PIECES BETWEEN TWO ENEMY PIECES. `[C12 L38]`
+- THE BLOCKING PIECE USUALLY SACRIFICES ITSELF. It is worth less than the piece it wins. `[C12 L38]`
+- THE BLOCKING SQUARE MUST BE ON A LINE, not next to the pieces. `[C12 L38]`
+- THE MOVE MUST COME WITH A THREAT OR A CHECK. Otherwise the enemy takes the blocking piece and the defence is back. `[C12 L38]`
+- A SINGLE SQUARE CAN CUT TWO LINES. The problem books call this a Novotny; example 4 shows it. `[C12 L38]`
+- THE POINT IS OFTEN THE EXCHANGE, not a whole piece. `[C12 L38]`
+- A DEFENDER THAT GUARDS TWO THINGS IS HALF A DEFENDER. Attack both jobs and it must fail one. `[C5 L32]`
+- INTERFERENCE PUTS YOUR PIECE BETWEEN HIS TWO PIECES. The line of defence is cut where your piece stands. `[C5 L32]`
+- THE INTERFERING PIECE USUALLY COSTS A PAWN OR A TEMPO. That price is small beside the mate. `[C5 L32]`
+- THE ATTACK MUST STAY FORCING AFTER THE CUT. Otherwise he repairs the connection. `[C5 L32]`
+- NAME THE CONNECTION FIRST: WHICH PIECE GUARDS WHICH SQUARE. Then find the square between them. `[C5 L32]`
+- ONE DEFENDER CANNOT MEET TWO MATES. Create the second threat and the first one works. `[C5 L32]`
+- INTERFERENCE CUTS A LINE BETWEEN TWO OF HIS PIECES. A guard cannot reach the square it defended. `[C5 L90]`
+- THE OTHER NAME IS DISCONNECTION. Use the word that helps you see it. `[C5 L90]`
+- A SACRIFICE ON THE LINE IS THE USUAL FORM. The piece goes between the guard and its square and cannot be taken. `[C5 L90]`
+- THE INTERFERING PIECE IS OFTEN IMMUNE. Taking it opens the line again or gives up something bigger. `[C5 L90]`
+- THE MOVE ALSO WEAKENS HIM. His piece must move, and the square behind it falls. `[C5 L90]`
+- THE LINE MUST BE LONG ENOUGH TO CUT. A bishop or a rook needs open squares between the guard and the square. `[C5 L90]`
+- THE TACTIC OFTEN COMES WITH A CHECK. That is why it cannot be answered. `[C5 L90]`
+- THE INTERFERENCE CAN BE THE WHOLE COMBINATION. One move ends the game. `[C5 L91]`
+- YOU CAN CUT TWO CONNECTIONS WITH ONE MOVE. The piece sits on two lines at the same time. `[C5 L91]`
+- THE QUEEN ON THE LINE IS THE USUAL TARGET. She cannot reach the defence. `[C5 L91]`
+- THE INTERFERING PIECE OFTEN MAKES A THREAT OF ITS OWN. That is why he has no time to take it. `[C5 L91]`
+- THE TACTIC ALSO MAKES A COMMON SQUARE. Two of your pieces meet where the guard used to be. `[C5 L91]`
+- HIS BEST REPLY IS USUALLY A WAITING MOVE. If he has nothing, the game is over. `[C5 L91]`
+- A PAWN WALL HELPS. A pawn near his king takes a square before you cut. `[C5 L91]`
+- A PASSED PAWN CAN WIN THE GAME. A blockading piece is the only thing that stops it. `[C5 L92]`
+- INTERFERENCE REMOVES THE BLOCKADER. Cut its line, and the pawn runs. `[C5 L92]`
+- THE POSITION CAN LOOK LOST. A pawn on the seventh covers many faults. `[C5 L92]`
+- THE FIRST MOVE OFTEN LIFTS THE BLOCKADE. Take the piece that sits in front of the pawn. `[C5 L92]`
+- THE ENEMY PIECE MUST NOT REACH THE QUEENING SQUARE. That is the whole point of the cut. `[C5 L92]`
+- THE TACTIC CAN ALSO BE A CHECK. The king must answer, and the pawn moves. `[C5 L92]`
+- THE PAWN COSTS HIM A PIECE. A piece tied to the pawn is a piece out of the game. `[C5 L92]`
+- A DISCOVERED ATTACK IS TWO PIECES ON ONE MOVE: one steps aside and the line of the other opens onto something. `[C3 L11]`
+- NAME THREE THINGS BEFORE MOVING: the piece that opens the line, the piece behind it, and the target at the far end of the line. `[C3 L11]`
+- THE MOVING PIECE MUST ALSO GAIN, or the opening of the line was a tempo handed back to the opponent. `[C3 L11]`
+- A CHECK IS THE BEST MOVING PIECE, because it must be answered first and the opened line collects on the next move. `[C3 L11]`
+- REMOVING A DEFENDER USES THE SAME MECHANISM with the roles swapped: take the guard and the guarded piece is loose, and the line was only the excuse for the capture. `[C3 L11]`
+- THE LINE IS FRAGILE. One piece put back on it ends the attack, which is why the first move is usually a check or a capture and not a quiet manoeuvre. `[C3 L11]`
+- The queen check on f8 lost at once. Black took on a1, and White was mated. `[C8 L72]`
+- The queen capture on f7 was the other check. It took a piece that blocked the heavy pieces from g8. `[C8 L72]`
+- The bishop that was moved had also blocked a line. Once it was gone, the square g8 was open. `[C8 L72]`
+- The king was already locked by the knights, so the mate was near. `[C8 L72]`
+- The last check used the square that the removed piece had held. `[C8 L72]`
+- A piece in the way is an obstruction. Take it and the line opens. `[C8 L72]`
+- Four checks were on the list, and three were dropped fast: nothing followed, or a capture removed the piece. `[C8 L118]`
+- The rook check on g8 was the move. It interfered with the queen's control of f8 and g8. `[C8 L118]`
+- The interference is a weakness of the last move: the queen was cut off from the squares she had to guard. `[C8 L118]`
+- The queen capture on f6 then mated, and the queen check on g8 mated too. `[C8 L118]`
+- So a check can cut a defender off, and that is a spice of its own. `[C8 L118]`
+- Name the squares the defender loses, then use them. `[C8 L118]`
+- Five checks were on the board: the bishop check on g2, the queen checks on g1 and g2, the queen capture on f3, and the rook check on e1. `[C8 L218]`
+- The bishop check on g2 was dropped: the rook took the bishop and could come back, so no spice was left. `[C8 L218]`
+- The queen capture on f3 created a weakness, but the square was guarded, so that spice could not be used. `[C8 L218]`
+- The king was in a cage, and the check that won was the bishop capture on e1. `[C8 L218]`
+- The enemy had to take the bishop back, and that cost a move. `[C8 L218]`
+- The move had multi spice: it took a piece, it interrupted a defender, and it made the killer square work. `[C8 L218]`
+
+## [U044](../../unified-course/lessons/part-04/U044-clearance.md) Clearance and square vacation
+
+- TWO KINDS: clearing a SQUARE (the knight needs f5, your pawn stands on it) and clearing a LINE (the battery needs the g-file, your own rook blocks it) (L96). `[C1 L90]`
+- CLEAR WITH TEMPO. If the clearing move is quiet, he uses the free move to plug the line or guard the square, and the combination dies (L22). `[C1 L90]`
+- SACRIFICE THE BLOCKER: when your own piece stands in the mating line, give it away with check and the lane opens by force (L73). `[C1 L90]`
+- PAWN CLEARANCE IS A REAL WEAPON: a central pawn push that opens the long diagonal for the fianchettoed bishop buys the attack a whole piece's worth of scope (L50). `[C1 L90]`
+- VERIFY THE ARRIVAL SQUARE AFTER THE CLEARANCE: the piece that comes in must not be capturable on the square your own piece just left (L35). `[C1 L90]`
+- THE COMMONEST VERSION IS FOR THE KNIGHT: clear the f-pawn off f5 so the knight lands there with a fork (L78). `[C1 L90]`
+- DO NOT CLEAR A LINE YOU DO NOT NEED: the file you open for yourself is also a file for his rook (L51). `[C1 L90]`
+- YOUR OWN PIECE CAN BLOCK YOUR OWN LINE. Before you look at the enemy, look at the squares between your pieces. `[C12 L45]`
+- THE BLOCKER MUST LEAVE WITH A TEMPO. A check, a capture or a threat is what pays for the move. `[C12 L45]`
+- THE PIECE IN FRONT IS OFTEN A KNIGHT. A knight has the most squares to jump to, and most of them give check. `[C12 L45]`
+- A PAWN WORKS TOO. One pawn push can open a whole diagonal or file. `[C12 L45]`
+- THE POINT IS THE PIECE BEHIND. The blocker is not the attacker; the rook, queen or bishop behind it is. `[C12 L45]`
+- WITHOUT THE TEMPO, THE ENEMY MOVES FIRST. A quiet clearance gives the enemy one move, and that is usually enough to defend. `[C12 L45]`
+- THE SQUARE IN FRONT IS THE WHOLE STORY. Find the piece between your heavy piece and the enemy line. `[C12 L46]`
+- THE BEST CLEARANCE TAKES SOMETHING. A capture with check opens the line and wins a piece at the same time. `[C12 L46]`
+- THE ROOK ENTERS ON THE SEVENTH. Once the file opens, the rook goes to the seventh rank and eats the pawns. `[C12 L46]`
+- THE KNIGHT IS THE USUAL BLOCKER. It stands in the middle of the board, exactly where your rook wants to look. `[C12 L46]`
+- THE BISHOP BLOCKS ITS OWN QUEEN. A bishop on e5 with a queen on e2 hides the whole e-file. `[C12 L46]`
+- THE PAWN IS THE CHEAPEST BLOCKER TO MOVE. One push and a diagonal opens for the bishop behind it. `[C12 L46]`
+- A CLEARANCE ALSO OPENS OR CLOSES A LINE. The move that frees your own line can also shut the enemy's: a piece that steps onto his bishop's diagonal closes it for good. `[C12 L46]`
+- ASK WHAT THE POSITION WOULD BE WITHOUT ONE PIECE. Say the move you would play then. `[C12 L53]`
+- THE PIECE IN THE WAY IS YOUR OWN. The clearance piece is usually your own bishop, rook, knight or queen, and it often dies. `[C12 L53]`
+- USE A CHECK IF YOU CAN. A check forces the reply, so the road is clear with a tempo and the enemy has no time to defend. `[C12 L53]`
+- IF NO CHECK, HIT THE MOST VALUABLE PIECE. Attack the queen first, then the rook, and the enemy must answer. `[C12 L53]`
+- THE MOVE ORDER CAN DECIDE THE GAME. Give up the piece that must go first: the one that keeps a check in reserve. `[C12 L53]`
+- A PAWN CAN DO IT TOO. A pawn that steps aside opens a file, a rank or a diagonal for a big piece. `[C12 L53]`
+- CLEAR THE LINE, NOT ONLY THE SQUARE. A diagonal, a file and a rank are all roads. `[C12 L53]`
+- EVERY MOVE ALSO VACATES A SQUARE. That square becomes free for another piece. `[C5 L59]`
+- SQUARE VACATION IS THE STRENGTH OF YOUR LAST MOVE. It is the other side of the same coin as weakness of the last move. `[C5 L59]`
+- THE FREE SQUARE IS A NEW RESOURCE. A bishop or a rook can use it on the next move. `[C5 L59]`
+- A MOVE THAT VACATES WITH A THREAT GAINS A TEMPO. He must answer, and your next piece reaches the square for free. `[C5 L59]`
+- THE VACATED SQUARE CAN OPEN A LINE. A pawn that steps aside frees the diagonal behind it. `[C5 L59]`
+- THE PIECE THAT ARRIVES IS OFTEN THE WINNER. It was far from the attack before, and now it joins. `[C5 L59]`
+- THE IDEA IS EASY TO FORGET. Name the square your move gives you before you play it. `[C5 L59]`
+- A PIECE IS IN THE WAY. Your own piece blocks the road to his king, and the road is the tactic. `[C5 L135]`
+- CLEARANCE MEANS YOU MOVE IT. The piece goes away, often as a sacrifice. `[C5 L135]`
+- THEN THE LINE OPENS. The queen or the rook behind it now works on the square that was covered. `[C5 L135]`
+- THE SACRIFICE MUST BE FORCED. He must take, or the piece you gave stays on the board and you are a piece down. `[C5 L135]`
+- THINK OF THE MATE FIRST. Picture the mate you want, then find the piece that stands in the way. `[C5 L135]`
+- LOOK AT THE WHOLE BOARD. Pieces and pawns block each other everywhere. `[C5 L135]`
+- CLEARANCE AND DISCOVERY ARE BROTHERS. Both use one piece to open a line for another. `[C5 L135]`
+- TEMPO IS THE BONUS. The clearance also gives a check, or it attacks a piece, so you lose no time. `[C5 L136]`
+- THE MOVE MUST BE FORCING. He has no time to use the square you left, so the clearance is safe. `[C5 L136]`
+- TWO THINGS AT ONCE. The move clears your road and hits something of his. `[C5 L136]`
+- THE STRONGEST MOVE IS BETTER. When he gives you a weakness, look for the strongest move, not the first good one. `[C5 L136]`
+- THE SACRIFICE MUST BE CALCULATED. Check that he must answer your check. `[C5 L136]`
+- A SECOND ATTACK HELPS. A move that hits the queen and threatens mate wins at once. `[C5 L136]`
+- THE ROAD MUST LEAD TO HIS KING. Clear the line that the queen or the rook needs. `[C5 L136]`
+- THE ROAD IS THE FILE OR DIAGONAL. A rook or a queen needs a clear line to the king. `[C5 L137]`
+- THE CLEARANCE REMOVES THE LAST BLOCK. One piece or pawn goes, and the road is open. `[C5 L137]`
+- THE FIRST SACRIFICE OPENS IT. The piece you give away is the roadblock. `[C5 L137]`
+- THE SECOND MOVE USES IT. The check comes on the open line, and his king must move. `[C5 L137]`
+- CHECKS LIMIT HIS REPLIES. Every check takes squares and time from him. `[C5 L137]`
+- THE ROAD TO HIS KING IS SHORT. Look at his king first, then at the pieces around it. `[C5 L137]`
+- THE MATERIAL COMES AFTER. Win the piece when the checks have done their work. `[C5 L137]`
+- White's 15.f4 puts pawns on dark squares, and the light squares c4 and e4 become the targets. `[C6 L53]`
+- 16...Bf5 is the logical plan: trade the light bishop, because White has no light bishop to answer it. `[C6 L53]`
+- Do not take at once. 17...Bxd3 releases the tension and helps White. 17...Be4 and 17...Ne4 keep it. `[C6 L53]`
+- 18...Bxd3 and 19...Na5 are the right moment, and 20...Qxh3 is the zwischenzug that wins. `[C6 L53]`
+- 22...Bf8 and 25...Bd6 switch the pressure from the light squares to the dark ones. `[C6 L53]`
+- The finish clears d5: 40...Rxh3+ 41.gxh3 d4 and 43...Qg2#. `[C6 L53]`
+- Two checks were on the board: the bishop capture on d7 and the queen capture on e6. `[C8 L207]`
+- The queen capture on e6 was dropped. The pawn takes the queen, and white only runs out of material. `[C8 L207]`
+- The bishop capture on d7 was the move. It also liberated the queen: the bishop left the b-file, so the square b8 became free for the white queen. `[C8 L207]`
+- The knight had to take on d7. The other knight move lost to the queen check on e8, and the knight was pinned. `[C8 L207]`
+- Then the queen check on b8 came, and the knight had to take the queen on b8. `[C8 L207]`
+- Then the rook took the empty square d8, and it was mate. So the bishop capture was the start of a crushing sequence, not a small trade. `[C8 L207]`
+
+## [U045](../../unified-course/lessons/part-04/U045-intermediate.md) The intermediate move (zwischenzug)
+
+- BEFORE YOU RECAPTURE, LOOK FOR ONE MORE MOVE. The recapture is an obligation you can postpone: if you have a check, a capture or a big threat available, play it first, and recapture afterwards - you get both. `[C1 L38]`
+- IT MUST BE FORCING. A check, a mate threat or a capture of something bigger forces the answer; anything else and he simply takes again (L22). `[C1 L38]`
+- THE VALUE IS THE SURPRISE. Almost everybody recaptures at once, so the inserted move is the one he has not calculated, and the position he analysed is now a position he has never seen (G37). `[C1 L38]`
+- CHECKS ARE THE MOST COMMON FORM, which is exactly why KING SAFETY is the price of not looking: an unexpected check is the foundation of most combinations (L9, K29). `[C1 L38]`
+- So the habit runs both ways: always look for YOUR intermediate move, and always ask whether his last capture hides one. `[C1 L38]`
+- DESPERADO: a doomed piece takes the most valuable thing it can on its way out (L19). `[C1 L38]`
+- ATTACK THE ATTACKER: when your queen is hit, look for a bigger threat instead of retreating (L22). `[C1 L38]`
+- AN INTERMEDIATE MOVE COMES BETWEEN THE CAPTURE AND THE RECAPTURE. `[C12 L36]`
+- A CHECK IS THE STRONGEST FORM. The enemy must answer it and has no time to do his own plan. `[C12 L36]`
+- THE TRANSCRIPT CALLS IT ZWISCHENZUG, the German name. Both names mean the same. `[C12 L36]`
+- A DESPERADO IS THE SAME IDEA WITH A DOOMED PIECE. The piece is lost anyway, so it takes as much as it can before it goes. `[C12 L36]`
+- THE PATTERN OFTEN WINS THE QUEEN. A rook gives itself on the back rank, the enemy takes, and only then the queen is taken. `[C12 L36]`
+- THE ORDER IS THE WHOLE TACTIC. The same moves in another order win nothing. `[C12 L36]`
+- AN AUTOMATIC RECAPTURE IS OFTEN THE SECOND-BEST MOVE. Look at the forcing alternatives before you take back. `[C5 L21]`
+- THE RECAPTURE RESTORES THE COUNT AND NOTHING ELSE. It gives him the move and takes no square. `[C5 L21]`
+- A CHECK CAN BE WORTH MORE THAN THE PIECE. Time matters more than material while his king is open. `[C5 L21]`
+- A SACRIFICE MUST BE FOLLOWED BY CHECKS. Once the piece is gone, only forcing moves keep the attack alive. `[C5 L21]`
+- COUNT THE MATERIAL AT THE END OF THE LINE. A mid-line count is provisional. `[C5 L21]`
+- ASK WHAT THE CAPTURED PIECE WAS GUARDING. Its square was doing a job. `[C5 L21]`
+- THE IN-BETWEEN MOVE INTERRUPTS A TRADE. Your opponent captures and expects the recapture. `[C5 L131]`
+- THE RECAPTURE IS NOT A LAW. You may do something stronger first. `[C5 L131]`
+- THE MOVE IS USUALLY A CHECK OR A THREAT. It must be forcing, or he takes again. `[C5 L131]`
+- THE TRADE IS STILL THERE AFTERWARDS. You keep the capture and you gain a tempo. `[C5 L131]`
+- IT OFTEN COMES WITH A SACRIFICE. One piece goes and the checks do the rest. `[C5 L131]`
+- THE OLD BOOKS CALLED IT A FINESSE. The name is new and the idea is old. `[C5 L131]`
+- LOOK FOR IT WHEN YOUR KING IS SAFE. The move works when his king is the open one. `[C5 L131]`
+
+## [U046](../../unified-course/lessons/part-04/U046-desperado.md) The desperado
+
+- A DESPERADO IS A PIECE THAT IS LOST ANYWAY. Before it goes, it takes as much as it can. `[C12 L40]`
+- TAKE WITH CHECK IF YOU CAN. The check buys the tempo for the recapture. `[C12 L40]`
+- THE PRICE MUST BE RIGHT. A rook for a rook is fine; a rook for a pawn is not. `[C12 L40]`
+- THE ATTACKED PIECE IS OFTEN THE ONE THAT TAKES. If the enemy rook attacks your rook, your rook takes first. `[C12 L40]`
+- THE PATTERN ALSO WORKS WITH MINOR PIECES: the bishop or knight takes a defender before it is caught. `[C12 L40]`
+- IT IS THE SAME IDEA AS THE IN-BETWEEN MOVE, but the piece is doomed and the capture comes first. `[C12 L40]`
+- A DESPERADO IS A PIECE THAT IS LOST ANYWAY. It gives itself up first and takes something with it. `[C5 L76]`
+- THE PIECE IS ALREADY ATTACKED. You do not choose the loss; you choose the price. `[C5 L76]`
+- THE SACRIFICE MUST COST HIM SOMETHING. A pawn, a tempo or the safety of his king. `[C5 L76]`
+- THE DESPERADO OFTEN OPENS A FILE. The piece moves away, and the file behind it is free. `[C5 L76]`
+- IT CAN ALSO WIN A TEMPO. He must answer the new threat before he takes the piece. `[C5 L76]`
+- THE OTHER SIDE OF THE COIN IS PROPHYLAXIS. Do not leave pieces where a desperado move helps him. `[C5 L76]`
+- A FRAGMENTED PAWN STRUCTURE GIVES HIM MORE DESPERADO CHANCES. `[C5 L76]`
+
+## [U047](../../unified-course/lessons/part-04/U047-counter-threat.md) The counter-threat: answer with a bigger threat
+
+- A COUNTER THREAT ANSWERS AN ATTACK WITH A LARGER ATTACK. You do not move the attacked piece. `[C12 L39]`
+- THE LIFELINE IS THE SPECIAL CASE WITH TWO HANGING PIECES. Each one protects the other, so both are saved. `[C12 L39]`
+- A CHECK IS THE STRONGEST COUNTER THREAT. The enemy must answer it. `[C12 L39]`
+- THE COUNTER THREAT MUST BE BIGGER. Taking your rook means nothing if you mate first. `[C12 L39]`
+- LOOK AT THE ENEMY KING AND THE UNDEFENDED PIECES, not at your own attacked piece. `[C12 L39]`
+- THE IDEA ALSO SAVES DRAWN GAMES: one sacrifice can lock the position into a draw. `[C12 L39]`
+- HIS MOVE LOOKS STRONG. It threatens your queen. `[C5 L252]`
+- ASK IF YOU CAN DO MORE. The lecture says: laugh at it, or parry it. `[C5 L252]`
+- THE KING IN THE CENTRE IS THE BIGGER ISSUE. That is the downside to use. `[C5 L252]`
+- CALCULATE BEFORE YOU DECIDE. A counter-attack needs exact lines. `[C5 L252]`
+- A QUEEN CHECK STARTS THE PUNISHMENT. The lecture's move is Qd7+. `[C5 L252]`
+- HIS KING IS THE REAL TARGET. Your queen can be given. `[C5 L252]`
+- FORCING MOVES SETTLE THE QUESTION. If the checks work, ignore the threat. `[C5 L252]`
+- WHEN A ROOK ATTACKS YOUR QUEEN, LOOK FOR A PIECE THAT ATTACKS HIS, since a queen move loses a tempo and a piece move can gain one. `[C3 L55]`
+- THE POINT IS THE CHECK THAT COMES AFTER, and 23...Bg4 24.Nxg4 Nxg4+ means the recapture on g4 arrives with check, so his queen has to take it. `[C3 L55]`
+- SO THE QUEEN ON b3 WAS SAFE, because two queens were attacked and only one side could answer with a check, which is the whole difference. `[C3 L55]`
+- THE KNIGHT FALLS ON THE SAME MOVE, and 25...Qxc2 wins a piece because the knight on c2 was defended only by the queen that had to leave e2. `[C3 L55]`
+- THE EXCHANGE COMES FROM THE SAME PATTERN, and 26...Nxf2 is met by 27.Rxf2 Qxf2, which wins a rook for a knight while the white king sits on h2. `[C3 L55]`
+- THE ROOKS THEN COME TO THE FILE, with ...Rh6, ...Rg6 and ...Rd8 turning the material into a won ending. `[C3 L55]`
+
+## [U048](../../unified-course/lessons/part-04/U048-trapped-piece.md) Trapping a piece
+
+- A PIECE WITH NO RETREAT SQUARE IS LOST WITHOUT A CAPTURE. Count its escape squares before you call it won. `[C5 L26]`
+- A PAWN MOVE CAN TAKE THE LAST SQUARE. The pawn is the cheapest piece to spend on a trap. `[C5 L26]`
+- A FORM PAWN NEAR HIS KING IS WORTH A PIECE. It supports the attack and cannot be taken without opening the king. `[C5 L26]`
+- THE TRAP IS QUIET. It works by taking squares over two or three moves, not by force. `[C5 L26]`
+- THE DEFENDER MUST HAVE NO COUNTERPLAY. A trap that allows checks against you is not a trap. `[C5 L26]`
+- COUNT THE MATERIAL AT THE END. The trapped piece is worth more than the pawns spent on it. `[C5 L26]`
+- A PIECE CAN BE MATED. Take its squares away and it has no move, just like a king. `[C5 L143]`
+- TAKE THE EXITS FIRST. Each move closes one square that the piece needs. `[C5 L143]`
+- CHECKS DO THE WORK. A check or a double attack pushes his pieces to the squares you want. `[C5 L143]`
+- GREED IS THE CAUSE. A piece that went hunting for a pawn often has no way back. `[C5 L143]`
+- THE TRAP NEEDS A GUARD. Your piece that closes the last square must be safe. `[C5 L143]`
+- HE CAN GIVE THE PIECE UP. If he drops the piece for something, count the material first. `[C5 L143]`
+- THEN TAKE IT. A trapped piece is a won piece, so collect it at the right moment. `[C5 L143]`
+- BUILD A NET, NOT A TRICK. Square by square you close the roads of one piece. `[C5 L144]`
+- THE THREAT COMES FIRST. Make the trap a threat, so he must answer it. `[C5 L144]`
+- HE MAY MOVE THE PIECE AWAY. Then count the material you win there instead. `[C5 L144]`
+- THE ESCAPE SQUARE IS THE KEY. Look for the one square that saves it. `[C5 L144]`
+- A CHECK CAN CLOSE IT. The check forces the piece to stay where you want. `[C5 L144]`
+- THE NET IS LIKE A MATE. Same process, other target: take the squares, then strike. `[C5 L144]`
+- DO NOT LOSE TIME. A trap that needs three quiet moves usually fails. `[C5 L144]`
+- A QUEEN CAN BE MATED LIKE A KING. Take away every square and she is lost. `[C5 L249]`
+- FIND HER COMMON SQUARES. The lecture calls them common squares. `[C5 L249]`
+- REMOVE THE SQUARE FIRST. A bishop sacrifice takes one escape. `[C5 L249]`
+- THEN CLOSE THE OTHERS. A rook cuts the remaining line. `[C5 L249]`
+- THE NET NEEDS A LAST MOVE. One more check wins the trapped piece. `[C5 L249]`
+- THE OPPONENT OFTEN RESIGNS. A trapped queen ends the game. `[C5 L249]`
+- THIS IS THE SAME SKILL AS MATE. Squares, not pieces, are the target. `[C5 L249]`
+- A PIECE IS TRAPPED WHEN ITS SQUARES ARE COVERED, not when it is attacked: a knight with eight jumps and no safe one has no moves at all. `[C3 L27]`
+- THE COUNT IS EVERY SQUARE THE PIECE CAN REACH, with the pawn or piece that covers each one, and the count is the whole plan. `[C3 L27]`
+- THE ROOK LIFT ALONG THE RANK THE PIECE NEEDS is the routine finish, and it is usually made by the rook that has no file. `[C3 L27]`
+- THE FILE IS NOT ALWAYS THE POINT. The win comes from the rank behind the trapped piece, where a rook cuts it off from the rest of the board. `[C3 L27]`
+- THE PAWNS ARE THE CAGE. A pawn move that removes one square is worth more than a piece that attacks the trapped piece directly. `[C3 L27]`
+- A TRAPPED PIECE STILL COSTS ITS OWNER MOVES, and those moves are the real profit even before anything is taken. `[C3 L27]`
+- 6...Qb6 was the mistake; the lecture says 6...e6 or 6...Be6 equalised. `[C6 L98]`
+- 7.cxd5 7...Qxb2 8.Rc1 makes it worse: the queen has no safe square. `[C6 L98]`
+- 8...Nb4 9.Na4 is the trap, and the lecture calls it home preparation. `[C6 L98]`
+- 9...Qxa2 10.Bc4 and 11.Nf3 cut off the queen's retreat. `[C6 L98]`
+- 11...Bxf3 12.gxf3 keeps her on a3 with no way home. `[C6 L98]`
+- 13.Rc3 13...Nd3+ 14.Qxd3 14...Qd6 15.Nc5 wins the queen, and Black resigned. `[C6 L98]`
+- The lecture says the idea came from Paczynski's column after the 1933 match, so it was prepared. `[C6 L98]`
+- 4.Qb3 5.dxc5 6.Bg5 repeat the bind, and the lecture says 6...g5 was the energetic reply. `[C6 L114]`
+- 7...g5 8.Bg3 8...Ne4 9.e3 9...Bxc3+ 10.bxc3 leave White with doubled c-pawns and the bishop pair. `[C6 L114]`
+- 12...e5 13...d6 14...Bf5 and 15...Bg6 hold the centre. `[C6 L114]`
+- 16.f3 16...h5 17...h4 18...Ne6 and 19...g4 open the kingside. `[C6 L114]`
+- 20...gxf3 21.Nd5 21...Qg5 22.gxf3 and 22...Qg2 start the attack. `[C6 L114]`
+- 23...Qxh2 was greedy, and 26.Qd1 27.Be3 cut the queen off. `[C6 L114]`
+- 28.Nf2 28...Qe6 29.Bxg5+ 29...f6 30.Bxh4 and 31.Bg3 shut the queen in, and Black resigned. `[C6 L114]`
+- A TRAPPED PIECE HAS NO SQUARES; count them, do not feel the mate. `[C2 L46]`
+- THE QUEEN "RETREAT" THAT UNPINS IS A TRAP. `[C2 L46]`
+- THE ROOK ON THE SIXTH TAKES THE ESCAPE SQUARE AWAY. `[C2 L46]`
+- A WHOLE QUEEN FOR A ROOK AND A RUNNING PAWN IS A FAIR TRADE. `[C2 L46]`
+- THE a-PAWN IS NOT WORTH TAKING when it opens the b-file. `[C2 L46]`
+- THE GEOMETRY DECIDES: which piece has no square, which pawn no defender. `[C2 L46]`
+- A BAD BISHOP IS ONE WITH NO SQUARES, not one with pawns on its colour. `[C2 L54]`
+- SHUT IT IN WITH A PAWN MOVE THAT ALSO GAINS SPACE. `[C2 L54]`
+- THE BISHOP NEEDS A FUTURE SQUARE or it must be traded. `[C2 L54]`
+- DO NOT WIN A PAWN WITH A TRAPPED PIECE; the capture frees him. `[C2 L54]`
+- ATTACK ON THE SIDE WHERE THE PRISONER CANNOT HELP. `[C2 L54]`
+- A FIXED PAWN THAT SHUTS A BISHOP IN IS NOT A WEAKNESS. `[C2 L54]`
+- The opponent's last move, the bishop to e1, took a square away from their own queen. `[C8 L138]`
+- There were no checks and almost no captures. The capture on a5 lost the queen, so it was dropped. `[C8 L138]`
+- So the list went to the major threats, which include an attack on the queen. `[C8 L138]`
+- The bishop move to f6 attacked the queen. The queen had no square, because the bishop move had taken e1 from her, and our knight protected the attacking bishop. `[C8 L138]`
+- The queen was trapped and the material was won. `[C8 L138]`
+- So look at the square the opponent's last move took from their own piece. `[C8 L138]`
+
+## [U049](../../unified-course/lessons/part-04/U049-undermining.md) Undermining
+
+- UNDERMINING TAKES THE SUPPORT AWAY FROM BELOW. The piece on top then has nothing. `[C5 L119]`
+- A PAWN CHAIN FALLS FROM ITS BASE. Take the base and the rest follows. `[C5 L119]`
+- A CHAIN OF PIECES FALLS THE SAME WAY. Take the piece that holds the others. `[C5 L119]`
+- THE MOVE IS OFTEN QUIET. It does not check and it does not capture, but it takes the support. `[C5 L119]`
+- THE DEFENDER MUST BE THE REAL ONE. Check that no other piece guards the target. `[C5 L119]`
+- THE TERM IS THE SAME AS REMOVING THE GUARD. Use the picture that helps you see it: pull the weed out by the root. `[C5 L119]`
+- THE TARGET IS ONE MOVE AWAY. After the undermining move, the capture works. `[C5 L119]`
+- 4.d4 provokes 4...e4. The lecture says a pawn on e4 is easier to undermine than a pawn on e5. `[C6 L69]`
+- 6.e3 fixes the e4 pawn and prepares f3. The lecture says f3 undermines it and f4 gives a half-open f-file. `[C6 L69]`
+- 8...Bxc3 gives White the bishop pair, and the dark-square bishop has no counterpart. `[C6 L69]`
+- 10...exf3 is the inaccuracy. The lecture says 10...Bf5, overprotecting e4, was safer for Black. `[C6 L69]`
+- 11.Bxf3 Rxe3 is the pawn sacrifice. The lecture calls it the price of entry for the bishop to reach g5. `[C6 L69]`
+- 13.Bg5 and 16.Bxf6 damage the structure, and 20.Rxf6 puts the rook on the open f-file. `[C6 L69]`
+- 33.Rxd7+ Kxd7 34.Nc5+ wins the queen and ends the game. `[C6 L69]`
+- Two checks existed: the queen capture on f6 and the rook capture on e7. `[C8 L120]`
+- The queen capture had no follow-up, so it was dropped. `[C8 L120]`
+- The rook capture on e7 took the defender of f6. That made f6 weak, and that weakness was the whole point. `[C8 L120]`
+- The queen capture on f6 was then a check and a crushing move. `[C8 L120]`
+- The shared square on e7 appeared, and the knight check mated after king g8, while the queen check mated after king e8. `[C8 L120]`
+- So a capture that removes a defender can make the other check work. `[C8 L120]`
+- Several checks existed. The queen checks were dropped, and so was the bishop check, because none of them could be used. `[C8 L146]`
+- The rook capture on f2 was the move. It took a defender and weakened g3, and we already had pressure on g3. `[C8 L146]`
+- The king had to go back, and the queen capture on h3 was then a check that won at once. `[C8 L146]`
+- The queen check on g3 also mated after the king went back. `[C8 L146]`
+- So the sacrifice undermined g3, and the weakness was already in our sights. `[C8 L146]`
+- Look for the square you already attack, then take its defender. `[C8 L146]`
+- The knight check on f6 was dropped. The bishop took the knight, the rook was freed, and the line was not good. `[C8 L243]`
+- The queen capture on f7 was kept. It took a pawn and it weakened e6, because the pawn on e6 lost one defender. `[C8 L243]`
+- When the king stayed on h8, the queen check on g7 was mate. When the king took on f7, the pawn on e6 was loose. `[C8 L243]`
+- The bishop capture on e6 was then mate, because the square e6 was undefended and the king had no answer. `[C8 L243]`
+- The transcript calls this very straightforward: a capture that weakens one square, then a mate on that square. `[C8 L243]`
+- The lesson is the 'weakness of the last move' idea, used on a pawn structure and not on a piece. `[C8 L243]`
+
+## [U050](../../unified-course/lessons/part-04/U050-annihilation.md) Annihilation and throwing a bomb
+
+- THE BOMB IS A SELF-BLOCKING SACRIFICE. Your piece stands on the square that both enemy pieces need, and it is usually lost. `[C12 L52]`
+- THE ENEMY HAS TWO GUARDS. One piece guards the mating square, the other guards a key square or a piece. `[C12 L52]`
+- ANY CAPTURE HELPS YOU. If guard one takes, it closes its own line. `[C12 L52]`
+- THE PIECE THAT TAKES BECOMES A WALL. A rook or a bishop that steps onto the bomb square cannot guard its old square any more. `[C12 L52]`
+- THE BOMB IS OFTEN A BISHOP OR A QUEEN. These pieces work on long lines, so they land on the crossing point without losing time. `[C12 L52]`
+- THE THREAT IS THE MATE, NOT THE PIECE. Count the mate first, then find the square that both guards cover. `[C12 L52]`
+- THE ENEMY OFTEN RESIGNS. When every capture loses, the bomb ends the game. `[C12 L52]`
+
+## [U051](../../unified-course/lessons/part-04/U051-back-rank.md) The back rank
+
+- THE PATTERN: his king is on the eighth rank (first for you), trapped by his own pawns or pieces, and a rook or queen arrives on that rank with check - mate, because the king has nowhere to go (L62, L16). `[C1 L84]`
+- THE DEFENDER IS THE PROBLEM: usually one piece guards the entry square. `[C1 L84]`
+- THE STANDARD SEQUENCE: Qd8+ Rxd8 (forced), Rxd8 mate - the queen sacrifice pulls the defender onto the square where the rook wins (L41, L38). `[C1 L84]`
+- THE SECOND FORM: the rook checks first, the defender blocks with a piece, you take it, and the third piece delivers mate on the same rank (L16). `[C1 L84]`
+- THE THIRD FORM: two rooks and a lifted rook - the rank is entered by the piece he cannot take (R26, L51). `[C1 L84]`
+- THE DEFENCE IS ONE MOVE, MADE EARLY: luft (h3/g3) or a rook kept on the back rank (L62, R23). `[C1 L84]`
+- THE BOX COMES IN THREE FORMS, and the lecture shows all three: three of his own pawns; a pawn, a rook and a queen; or two pawns plus a square that one of your pieces already controls. `[C1 L84]`
+- THE DEFENDER OF THE RANK IS DEALT WITH IN FOUR WAYS, all of them already in the toolkit: PIN it (a bishop on the diagonal makes his rook unable to take on the eighth), DEFLECT it with a sacrifice, CUT it by interference, or DRAG the king away from it with a check. `[C1 L84]`
+- IF ONE ROOK GUARDS, DEFLECT IT: a sacrifice that drags it off the rank is cheaper than a mate you cannot find (L79). `[C1 L84]`
+- TWO ROOKS ON THE RANK is not mate but permanent paralysis: his heavy pieces never leave the back (L51). `[C1 L84]`
+- COUNT THE LUFT SQUARES BEFORE THE ATTACK, not after it has started (L35). `[C1 L84]`
+- A BACK RANK WITH NO AIR IS A MATE WAITING. Count the king's escape squares and the pieces that guard the rank. `[C5 L25]`
+- THE QUEEN SACRIFICE ON THE RANK DRAWS THE KING INTO THE OPEN. `[C5 L25]`
+- A PAWN CAN BE THE MATING PIECE. A back-rank mate does not need a queen. `[C5 L25]`
+- THE ATTACK NEEDS ONE DEFENDER TAKEN OFF THE RANK. That defender is the target of the sacrifice. `[C5 L25]`
+- AN ABSOLUTE PIN ON THE RANK IS ENOUGH. The pinned piece cannot come back to defend. `[C5 L25]`
+- THE PATTERN IS COMMON BECAUSE THE KING TRUSTS ITS PAWNS. Look for it in every game with a castled king. `[C5 L25]`
+- THE KING IS OFTEN ON THE BACK RANK. That is the default square after castling. `[C5 L179]`
+- HIS OWN PAWNS BLOCK HIM. Three pawns in front of the king are a cage, not a shelter. `[C5 L179]`
+- ONE PIECE ON THE FILE IS ENOUGH. A rook or a queen checks on the first rank and he cannot leave. `[C5 L179]`
+- THE LAST SQUARE IS THE WORK. Take the escape square and the mate is ready. `[C5 L179]`
+- WEAKNESSES OF THE LAST MOVE. His last move often opens the file or moves the piece that guarded the mate. `[C5 L179]`
+- IT COMES IN EVERY OPENING. The pattern does not need special pieces. `[C5 L179]`
+- WATCH YOUR OWN BACK RANK. You have the same weakness. `[C5 L179]`
+- THE BACK RANK IS WEAK EARLY TOO. It does not wait for the endgame. `[C5 L181]`
+- HIS ROOK MUST GUARD IT. When his rook leaves, the rank is open. `[C5 L181]`
+- THE KING HAS NO AIR. Pawns in front of him keep him there. `[C5 L181]`
+- ONE CHECK ENDS IT. A queen or a rook on the first rank mates. `[C5 L181]`
+- LOOK AT HIS LAST MOVE. The move that left the rank is the weakness. `[C5 L181]`
+- GIVE MATERIAL TO GET THERE. A rook for a mate is always good. `[C5 L181]`
+- COUNT HIS BLOCKS. If he has one, look for another way in. `[C5 L181]`
+- THE AIR SQUARE IS NOT ALWAYS SAFE. The square he made for his king can be attacked too. `[C5 L182]`
+- CHECK THE SQUARE, NOT ONLY THE RANK. One piece on the air square and the back rank mate works again. `[C5 L182]`
+- HIS PAWNS MUST STAY. The pawns in front of the king keep the cage. `[C5 L182]`
+- A CHECK CAN TAKE THE AIR. The first check covers the square and the second one mates. `[C5 L182]`
+- THE AIR SQUARE IS OFTEN WEAK. It is the square a pawn left. `[C5 L182]`
+- COUNT HIS DEFENDERS ON IT. One defender is enough to stop you. `[C5 L182]`
+- THE MATE IS STILL THERE. An air square only delays it by one move. `[C5 L182]`
+- HIS LAST MOVE OFTEN LEAVES THE RANK. That move is the weakness you use. `[C5 L183]`
+- THE QUEEN CAN BE THE ATTACKER. She mates on the first rank like a rook. `[C5 L183]`
+- HIS OWN PIECE BLOCKS HIM. The pawn on h4 or the knight on f6 holds him in. `[C5 L183]`
+- ONE ESCAPE SQUARE IS THE TARGET. Take it and the mate is ready. `[C5 L183]`
+- THE TRAP IS QUIET. The first move often only threatens the mate. `[C5 L183]`
+- IT IS NOT A CHECK. Look for the threat before the check. `[C5 L183]`
+- COUNT HIS DEFENCES. If one piece can block, look again. `[C5 L183]`
+- THE NET AND THE RANK WORK TOGETHER. The net takes the squares, the rank gives the mate. `[C5 L184]`
+- TAKE THE EXITS FIRST. Two or three squares closed and the mate is ready. `[C5 L184]`
+- THE PIECE THAT GUARDS IS THE TARGET. Hit it and the net opens. `[C5 L184]`
+- A DISCOVERY HELPS. Move one piece and the one behind attacks the rank. `[C5 L184]`
+- THE MATE IS ONE MOVE AWAY. If it needs three checks, it is not a net. `[C5 L184]`
+- HIS KING MUST NOT BE ABLE TO RUN. A king in the middle is not a net. `[C5 L184]`
+- THE ORDER IS FIXED. Squares first, the rank last. `[C5 L184]`
+- A CORRIDOR IS A LINE WITH LOCKED DOORS. The king is caught on a rank, a file or a diagonal. `[C5 L211]`
+- THE BACK RANK IS ONE CORRIDOR. It is the most common form of the same idea. `[C5 L211]`
+- THE SAME IDEA WORKS ON A FILE. A king on an open file has the same problem. `[C5 L211]`
+- IT WORKS ON A DIAGONAL TOO. The lecture's game mates along a diagonal corridor. `[C5 L211]`
+- THE CONCEPT GAINS INDEPENDENCE. A rule that covers ranks, files and diagonals is stronger than a rule for one rank. `[C5 L211]`
+- THE WALL CAN BE MADE OF PIECES. Pawns are not needed if the attacker's pieces cover the squares. `[C5 L211]`
+- NAME IT AND YOU SEE IT. The word corridor reminds you to look at every line. `[C5 L211]`
+- MOST PLAYERS CASTLE SHORT. That is the default the lecture describes. `[C5 L246]`
+- THE BACK RANK STAYS WEAK. The king needs one square, and often has none. `[C5 L246]`
+- F7 IS A DEFAULT TARGET. The lecture links it to the same idea. `[C5 L246]`
+- THE LONG DIAGONAL IS A DEFAULT. He calls it the diagonal of death. `[C5 L246]`
+- MANY GAMES END ON DEFAULTS. These are the downsides players accept without thinking. `[C5 L246]`
+- A CENTRAL QUEEN MOVE CAN SET IT UP. Here the queen comes to d5. `[C5 L246]`
+- CHECK THE BACK RANK FIRST. It is the cheapest weakness to test. `[C5 L246]`
+- A PAWN LEAVES A HOLE. The lecture's king has an escape square only while a pawn stays. `[C5 L253]`
+- THE ROOK CAN USE THE HOLE. When the pawn moves, the rook enters. `[C5 L253]`
+- TAKING ON THE FAR SIDE IS THE TEST. The lecture asks: take or not take? `[C5 L253]`
+- A DISCOVERED ATTACK OFTEN FOLLOWS. The capture opens a line to your queen. `[C5 L253]`
+- THE BACK RANK IS STILL THE TARGET. The missing pawn does not fix it. `[C5 L253]`
+- DEFENDING THE FIRST RANK IS AWKWARD. The lecture shows no easy way. `[C5 L253]`
+- CHECK THE BACK RANK EVERY MOVE. It is a default downside. `[C5 L253]`
+- AN OPEN CENTRE IS A TACTICAL SIGN. Lines are open in both directions. `[C5 L258]`
+- LOOSE PIECES APPEAR IN OPEN POSITIONS. Nothing guards them. `[C5 L258]`
+- THE BACK RANK STAYS WEAK. The lecture links the two downsides. `[C5 L258]`
+- THE FIRST RANK IS THE ENTRY. Count the guards there. `[C5 L258]`
+- A CAPTURE CAN REMOVE THE LAST GUARD. Then the rook enters. `[C5 L258]`
+- THE STRONGER THE MOVE, THE MORE DAMAGE. The lecture measures moves by how little he can repair. `[C5 L258]`
+- DETECT THE MOMENT. Then spend your clock time on the calculation. `[C5 L258]`
+
+## [U052](../../unified-course/lessons/part-04/U052-promotion-tactics.md) Promotion tactics: help the pawn home
+
+- A PASSED PAWN ON THE SEVENTH IS A THREAT THAT WINS MATERIAL WITHOUT MOVING. `[C1 L85]`
+- THE TACTICS ARE ALL ABOUT THE LAST OBSTACLE: one pawn, one piece, one square stands between you and a queen - so the whole lesson is how to remove it (L72). `[C1 L85]`
+- REMOVE THE GUARD BY SACRIFICE: a bishop given for the pawn that controls the promotion square is a straight trade of 3 for a queen (L19, L41). `[C1 L85]`
+- PIN OR DEFLECT THE BLOCKADER: a bishop pinned in front of the pawn cannot take it, and the pawn simply walks past (L75, L37). `[C1 L85]`
+- CLEAR THE FILE BY GIVING A PAWN: sacrifice the neighbouring pawn to open the path, and the promotion becomes unstoppable (L33, L46). `[C1 L85]`
+- PROMOTE WITH CHECK WHENEVER POSSIBLE, and choose the RIGHT piece: a queen that stalemates is a draw, a rook or a knight that wins is a win (L59, L11). `[C1 L85]`
+- ONE GUARD, ONE PROBLEM. Find the piece that stops the pawn, and the tactic writes itself. `[C12 L54]`
+- REMOVE THE GUARD. Take it, or take the piece that defends it, and the pawn runs. `[C12 L54]`
+- DEFLECT THE GUARD. A check or an attack on a big piece drives the guard off the square that it must hold. `[C12 L54]`
+- CLEAR THE ROAD WITH A CHECK. A sacrifice on the promotion square or beside it wins the tempo you need. `[C12 L54]`
+- THE ROOK IS THE WORST GUARD. A rook on the file stops the pawn from in front; drive it away with a pin or a deflection. `[C12 L54]`
+- PROMOTE WITH CHECK OR MATE. The new queen is strongest when it arrives with a check. `[C12 L54]`
+- TWO PASSED PAWNS BEAT ONE GUARD. One guard cannot stop both threats. `[C12 L54]`
+- THE PAWN GIVES A SACRIFICE A PURPOSE. Material comes back when the pawn queens. `[C5 L99]`
+- THE SACRIFICE IS USUALLY A ROOK FOR A PAWN. The pawn in front of the king is worth more than the rook. `[C5 L99]`
+- THE PAWN ON THE SEVENTH IS THE ENGINE. The mate often comes from the squares it takes. `[C5 L99]`
+- THE DEFENDER MUST TAKE. If he does not, the pawn queens. `[C5 L99]`
+- THE PAWN'S FRIEND IS THE POINT. The other rook, the bishop or the knight gives the mate. `[C5 L99]`
+- THE PAWN IS ALSO A MATING UNIT. A pawn on f6 covers the g7 square. `[C5 L99]`
+- THE SACRIFICE MUST BE CALCULATED. The pawn is not always enough. `[C5 L99]`
+- The position was a race: both sides pushed a pawn to queen. The side that queens first wins, and one tempo decides it. `[C8 L110]`
+- The pawn move to a6 was the key. It put the pawn one move from the promotion square, and it also stopped the opponent's pawn. `[C8 L110]`
+- The line had to be counted to the end: the pawn on h3, the white pawn on a7, the black pawn on h2, and then a new queen to stop the last pawn. `[C8 L110]`
+- So one move did two jobs: it queened and it stopped the other queen. `[C8 L110]`
+- That is a multi-purpose move in an endgame, and it is the reason the ending was won. `[C8 L110]`
+- Count the opponent's pawn as carefully as your own. `[C8 L110]`
+- White had a far advanced pawn on f7 and a check was available. `[C8 L196]`
+- The queen promotion was tried: the king took, and the rook came to f7 for mate. `[C8 L196]`
+- But a promotion to a bishop also worked, and it was stronger. `[C8 L196]`
+- That made a double check: the new bishop on f8 and the rook on b7 check together. `[C8 L196]`
+- If the king went to h8, the bishop mated on g7. If the king took on f8, the square f7 was free, and the rook mated on f7. `[C8 L196]`
+- So giving the pawn away was the point. The pawn opened a line and left a square for the rook. `[C8 L196]`
+- The pawn check on e7 was tested first. The bishop took the pawn, and the weakness on e5 could not be used. `[C8 L255]`
+- The queen capture on f6 was kept. It took the defender of e7 and gave the queen for a rook. `[C8 L255]`
+- Black had one good answer, the rook capture on f6, so the replies were limited. `[C8 L255]`
+- The pawn check on e7 then came with a threat to queen on e8, and the pawn was a dangerous passed pawn. `[C8 L255]`
+- The king could not go to e8, because a white bishop looked at that square. `[C8 L255]`
+- The pawn queened on e8 with mate. The transcript calls the line very neat. `[C8 L255]`
+- A check can be a sacrifice that promotes a pawn. `[C8 L283]`
+- Qh1+ forces Kxh1, the only move. `[C8 L283]`
+- c1=Q+ is check and promotes the pawn. `[C8 L283]`
+- The new queen on c6 (or h1) keeps checking. `[C8 L283]`
+- The killer common square (h1) is the key. `[C8 L283]`
+- Rook b1+ is a follow-up if the king goes to g1. `[C8 L283]`
+- Kd5 Ne7+ Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q wins (black to play). `[C8 L367]`
+- Kd5 is a king move that avoids panic. `[C8 L367]`
+- f1=Q is the final blow. `[C8 L367]`
+- A king move can be stronger than a check. `[C8 L367]`
+- The king is in a cage; the threat is forced. `[C8 L367]`
+- The opponent resigned. `[C8 L367]`
+- Qg4+ Kh7 Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates. `[C8 L394]`
+- Qg4+ is a check that creates a weakness. `[C8 L394]`
+- g8=Q+ is the final blow. `[C8 L394]`
+- A check that creates a weakness is very strong. `[C8 L394]`
+- The king is in a cage; the checks are forced. `[C8 L394]`
+- f3+ Qxf3 Qe6+ Kh5 Qf5++ mates. `[C8 L405]`
+- f3+ is a check that creates a weakness. `[C8 L405]`
+- Qf5++ is the final blow. `[C8 L405]`
+- Rf2 c2 Ba3 c1=Q Rxb2 wins. `[C8 L412]`
+- Rf2 is a major threat (not a check). `[C8 L412]`
+- Rxb2 is the final blow. `[C8 L412]`
+- A major threat can be stronger than a check. `[C8 L412]`
+- e5 Qc5 Qf6+ Kd7 e6+ wins. `[C8 L418]`
+- e5 is a major threat (not a check). `[C8 L418]`
+- e6+ is the final blow. `[C8 L418]`
+
+## [U053](../../unified-course/lessons/part-04/U053-underpromotion.md) Under-promotion: which piece to make
+
+- PROMOTION IS A CHOICE, NOT A REFLEX. A queen is right almost always - and the "almost" is where games are thrown away (L3). `[C1 L59]`
+- THE TRAP IS STALEMATE: a new queen can take away every square around his king without giving check, and the game is a DRAW with a queen on the board (L11). `[C1 L59]`
+- SO CHECK THE KING'S SQUARES BEFORE YOU CHOOSE. If the queen stalemates him, promote to a ROOK: it controls the same lines, still wins K+R by the methods of L14, and gives him a square to move to. `[C1 L59]`
+- SOMETIMES THE ANSWER IS A KNIGHT: a knight arriving with CHECK can fork the king and the last defender, winning outright where a queen would be captured or would only draw (L9). `[C1 L59]`
+- A BISHOP is almost never the answer - it cannot win on its own and it cannot mate a bare king - but it can be the piece that avoids stalemate when a rook would leave a fortress (L12, L18). `[C1 L59]`
+- THE RULE: promote to the piece that WINS, not to the piece that is biggest. `[C1 L59]`
+- DO NOT HURRY: improve everything before the irreversible pawn push (L63). `[C1 L59]`
+- THE RULE ABOVE HAS A NAME, SHERESHEVSKY'S LAW, and a condition: it applies when he has no counterplay. `[C1 L59]`
+- THE SAME PRECISION WINS 0.00 ENDINGS: stalemate nets and zugzwang construction are weapons, not accidents. `[C1 L59]`
+- THE KNIGHT IS THE COMMON ONE. A knight promotion gives a check that a queen cannot give on that square. `[C12 L55]`
+- THE CHECK IS THE POINT. A quiet queen often loses a tempo; a knight check wins one. `[C12 L55]`
+- THE ROOK AND THE BISHOP ARE FOR STALEMATE. A queen covers more squares, and that can be too much: the enemy king has no legal move and the game is a draw. `[C12 L55]`
+- A ROOK DOES NOT COVER THE DIAGONALS. When the enemy king needs one square to move to, the weaker piece is the winner. `[C12 L55]`
+- THE MATE COMES FIRST. A knight that mates in two is better than a queen that needs five moves. `[C12 L55]`
+- THE PAWN IS STILL A PAWN. Promote late, when the checks and the threats are ready. `[C12 L55]`
+- THE SECOND PAWN SAVES THE FIRST. Two threats beat one guard. `[C12 L55]`
+- FIRST, FIND THE PROMOTION SQUARE. Then look at the piece that stops the pawn. `[C12 L56]`
+- COUNT THE CHECKS. A promotion with a check is worth more than one without. `[C12 L56]`
+- ASK WHAT THE NEW PIECE MUST COVER. If a queen covers too much and stalemate follows, take the weaker piece. `[C12 L56]`
+- LOOK AT THE BACK RANK. A new queen can leave your own king open. `[C12 L56]`
+- A SACRIFICE BEFORE THE PROMOTION IS NORMAL. The pawn is the real attacker. `[C12 L56]`
+- FIND THE MATE FIRST. The promotion is only the road to it. `[C12 L56]`
+- TAKE YOUR TIME. The wrong piece type loses a won game. `[C12 L56]`
+- A PAWN CAN BECOME ANY PIECE. It does not have to be a queen, and a knight is sometimes stronger. `[C5 L167]`
+- THE KNIGHT GIVES CHECKS A QUEEN CANNOT. Some squares need a knight, so the knight is the right choice. `[C5 L167]`
+- IT AVOIDS STALEMATE. A queen often leaves him no move and the game is a draw; a rook or a knight keeps the game going. `[C5 L167]`
+- PROMOTION IS FORCING. A pawn that queens gives a check, so his reply is fixed and your attack continues. `[C5 L167]`
+- CHECK ALL THE CHECKS. Look at each promotion square and ask which piece helps the next check. `[C5 L167]`
+- THE INTERFACE DEFAULTS TO A QUEEN. On fast sites you must choose the other piece on purpose. `[C5 L167]`
+- THE MATERIAL IS STILL WON. Under-promotion gives you a piece and the attack, so you lose nothing. `[C5 L167]`
+- PROMOTE TO FORCE THE ISSUE. The new piece gives a check, so he must answer and you keep the move. `[C5 L168]`
+- IT STOPS HIS CHECKS. A queen of yours would let him check your king; the knight does not. `[C5 L168]`
+- THE KNIGHT COVERS THE EXIT. The new knight takes the square his king would use. `[C5 L168]`
+- LOSSES DO NOT COUNT. You give a rook to keep the attack, because the mate comes first. `[C5 L168]`
+- COUNT THE REPLIES. A promotion with check leaves him one answer, and your next move is then ready. `[C5 L168]`
+- THE ATTACK MUST BE BY FORCE. If he has a quiet defence, the promotion is too slow. `[C5 L168]`
+- THE MATE IS THE GOAL. Every check must take a square from his king. `[C5 L168]`
+- THE KNIGHT MAY BE MISSING. You can create one by promotion. `[C5 L223]`
+- PROMOTE TO A KNIGHT. Not a queen, not a rook, not a bishop. `[C5 L223]`
+- THE CHECK DRIVES HIM TO THE BACK RANK. That is the first step. `[C5 L223]`
+- THE DISCOVERED CHECK COMES NEXT. The knight moves and opens a line. `[C5 L223]`
+- THE ROOK MATES ON THE EDGE. It mates on f8 or h8, and the knight guards it. `[C5 L223]`
+- A QUEEN WOULD ONLY CHECK. The lecture says a queen gives checks and no more. `[C5 L223]`
+- VISUALIZE THE SHAPE. The hook must be in your mind before the game. `[C5 L223]`
+
+## [U054](../../unified-course/lessons/part-04/U054-quiet-move.md) The quiet move: no check, no capture, no mercy
+
+- THE QUIET MOVE IS THE ONE YOU SKIP. The eye looks for checks and captures, so the strong quiet move stays hidden. `[C12 L49]`
+- IT MAKES TWO THREATS, OR ONE THAT CANNOT BE MET. That is the whole of it: a threat the enemy cannot answer. `[C12 L49]`
+- THE KING IS OFTEN THE TARGET. A quiet queen or rook move takes squares from the king before any check is given. `[C12 L49]`
+- IT IS USUALLY A SMALL MOVE. One square, one file, one rank. `[C12 L49]`
+- IT IS OFTEN A RETREAT. The piece steps back to a square where it is safe and where it sees more. `[C12 L49]`
+- THE CHECK COMES NEXT. The quiet move prepares the mate; the mate itself is easy. `[C12 L49]`
+- A QUIET MOVE CAN WIN WHEN EVERY CHECK FAILS. The forcing list is a way to start, not a law. `[C5 L43]`
+- A BLOCKADE IS A QUIET PIN. The blocked pawn cannot advance and the piece in front of it cannot be pushed away. `[C5 L43]`
+- A CHECK THAT RUNS INTO A DEFENSIVE RESOURCE IS A LOST TEMPO. `[C5 L43]`
+- A MOVE THAT TAKES AN ESCAPE SQUARE CAN BE BETTER THAN A CHECK. `[C5 L43]`
+- THE QUIET MOVE USUALLY DEFENDS OR BLOCKS, AND IT STILL THREATENS. `[C5 L43]`
+- THE PATTERN IS COMMON IN ENDGAMES AND IN ATTACKS ON THE PAWN FENCE. `[C5 L43]`
+- IF THE FORCING MOVES DO NOT WIN, STOP AND THINK QUIETLY. The board is telling you the line is closed. `[C5 L43]`
+- THE HUNT STARTS WITH A CHECK. Drive the king first, so that it has no way back. `[C5 L69]`
+- THEN A QUIET MOVE CAN WIN. With the king short of squares, one calm move ends the game. `[C5 L69]`
+- A QUIET MOVE CAN BE THE ONLY WIN. Sometimes no check works at all. `[C5 L69]`
+- THE MOVE OFTEN TAKES A SQUARE, NOT A PIECE. It is small, and it is worth more than the checks. `[C5 L69]`
+- A THREAT OF MATE IS ENOUGH. A quiet move that makes a mate threat forces him as much as a check does. `[C5 L69]`
+- THE POSITION MUST BE CHECKED BY ENGINE OR BY HAND. Quiet moves are easy to doubt, so prove them. `[C5 L69]`
+- THE MOMENT FEELS SLOW. In a sharp game, a slow move is often the best move. `[C5 L69]`
+- THE LAST MOVE OF A COMBINATION IS OFTEN QUIET. It is not a check, but it wins. `[C5 L162]`
+- A QUIET MOVE TAKES A SQUARE. It removes the one square his king needs and leaves him without an answer. `[C5 L162]`
+- YOUR OWN KING CAN DO IT. A king move can give a discovered check or close a square. `[C5 L162]`
+- IT NEEDS A CALM POSITION. A quiet move works when he has no check and no good move. `[C5 L162]`
+- IT TAKES THE ESCAPE SQUARE. If his king can step back, remove that square first. `[C5 L162]`
+- LOOK FOR IT BEFORE THE CHECK. A check that lets the king out is worse than a quiet move that keeps him in. `[C5 L162]`
+- IT IS PART OF THE CALCULATION. Add the quiet move to your list of candidate moves. `[C5 L162]`
+- THE KILLER MOVE IS NOT A CHECK. A quiet move that takes the last square mates. `[C5 L178]`
+- A CHECK CAN BE THE MISTAKE. A check lets his king step out of the net. `[C5 L178]`
+- TAKE THE ESCAPE SQUARE FIRST. Then the check mates on the next move. `[C5 L178]`
+- YOUR OWN KING CAN DO IT. A king move can give a discovered check. `[C5 L178]`
+- THE POSITION MUST BE QUIET FOR HIM. If he has a check of his own, the quiet move fails. `[C5 L178]`
+- LOOK FOR THE THREAT OF MATE. A move that threatens mate is a forcing move. `[C5 L178]`
+- CALCULATE THE QUIET MOVE TOO. Put it on your list with the checks and the captures. `[C5 L178]`
+- A QUIET MOVE ADDS A THREAT WITHOUT MAKING ONE, and it wins when every reply leaves the opponent worse than he was. `[C3 L30]`
+- THE COUNT COMES FIRST: his checks, his captures, and then the number of his moves that do not lose something. `[C3 L30]`
+- QUIET MOVES ARE JUDGED BY HIS REPLIES, not by what your move attacks. `[C3 L30]`
+- A QUIET MOVE IS WORTH NOTHING IF HE HAS A FORCING REPLY, so the checks and captures are counted before the move is played and not after. `[C3 L30]`
+- THE POSITION FOR IT IS THE ONE WHERE HIS PIECES ARE PINNED OR TIED, since a piece that cannot move cannot answer a threat it does not see. `[C3 L30]`
+- THE FINAL POSITION IS USUALLY HIS ZUGZWANG and not your combination: the game ends because he has to move, not because you took something. `[C3 L30]`
+- The rook check on f3 was dropped at once, because nothing followed. `[C8 L169]`
+- The rook capture on g7 was kept. It exposed the king and opened access to squares like h7. `[C8 L169]`
+- The queen check on f7 was next, and after the king went to h6, the rook check on f6 won the queen. `[C8 L169]`
+- When the king went to h8 instead, the quiet queen move to h5 made a mate threat on h7, and the rook was on the file that carried it. `[C8 L169]`
+- When a pawn blocked with h6, the quiet queen move to f7 was a killer move: the mate threat on h7 could not be met. `[C8 L169]`
+- When the king went to g5, the rook check on f5 made a killer square on h5, and the queen mate on h5 came at once. `[C8 L169]`
+- Black to play. The checks were few, and the only queen check on g2 gave nothing. `[C8 L172]`
+- The captures were few too. One lost the queen and the other led to a lost position. `[C8 L172]`
+- So the major threats were the only source of ideas. A major threat is a mate threat or an attack on the enemy queen. `[C8 L172]`
+- The rook move to e2 was the major threat. It also meant that the h2 square would be free when the queen moved away. `[C8 L172]`
+- The queen had to move, and the queen check on f3 came. `[C8 L172]`
+- The rook check on h2 was then mate. The quiet threat did the work. `[C8 L172]`
+- The checks were listed: the queen check on g7 and the queen captures on f8 and h7. `[C8 L182]`
+- The queen capture on h7 opened the h-file, but the rook was taken and Black had time to defend. `[C8 L182]`
+- The major threats were next. The rook move to h3 made a mate threat, but the bishop could take on h3. `[C8 L182]`
+- So the flaw was fixed from the start. The knight move to g4 interfered, but it was short lived, because the bishop took on g4. `[C8 L182]`
+- The knight move to f5 was the answer. It locked the bishop in and took the h3 square away from it. `[C8 L182]`
+- Then the rook move to h3 worked, and the queen capture on h7 and the queen check on g7 were both mate threats. `[C8 L182]`
+- Three checks were on the board: the rook check on a7 and the knight checks on g5 and e5. `[C8 L224]`
+- The rook check on a7 was dropped at once. There were not enough pieces to follow it up, so there was no follow-up at all. `[C8 L224]`
+- The knight check on g5 was played even though the knight was attacked. `[C8 L224]`
+- The check made a killer square at once, and that gave a mate. `[C8 L224]`
+- If the king went to f8, another killer square appeared, and the rook took it with mate. `[C8 L224]`
+- So no long calculation was needed. The right move came first, and the win followed from the killer squares. `[C8 L224]`
+- The king was in a cage before any move was played. The transcript calls the cage a spice that is already on the board. `[C8 L242]`
+- Four checks were there, and each of them gave the king an escape square. `[C8 L242]`
+- The captures were tested and dropped. The rook capture on d6 lost the rook and opened the cage. `[C8 L242]`
+- The rook capture on c4 lost the rook and gave the king the square g5. `[C8 L242]`
+- The win was a quiet move that took the last escape square and threatened a mate in one. `[C8 L242]`
+- The transcript calls this a major threat made by a quiet move, and it says that taking an escape square often makes a mate in one threat. `[C8 L242]`
+- Two checks were on the board, and the transcript calls one of them a sacrifice with a point. `[C8 L249]`
+- The queen capture on h2 was kept. The king had to take, so the check cost the queen and pulled the king to h2. `[C8 L249]`
+- The rook check on h4 was played next, and the king had to go to g1. `[C8 L249]`
+- Two more checks were there, and both were dropped. Each one freed the king from the cage, and no follow up existed. `[C8 L249]`
+- The win was a quiet knight move to g3. It held the square g1 and threatened the rook mate on h1. `[C8 L249]`
+- White had no defence. Every white move lost to the rook mate on h1, as the transcript says. `[C8 L249]`
+
+## [U055](../../unified-course/lessons/part-04/U055-zugzwang.md) Zugzwang
+
+- ZUGZWANG means the side to move would rather not move at all: every legal move makes his position worse, and the rules do not let him pass. `[C1 L56]`
+- IT REQUIRES TWO THINGS: he has no useful waiting move, and you have one (or he must move and you do not). `[C1 L56]`
+- THE CLASSIC CASE IS THE OPPOSITION: two kings face to face, and the one who must move steps aside and loses the square war (L6). `[C1 L56]`
+- IN BISHOP VERSUS KNIGHT IT IS DECISIVE, and for a structural reason: the bishop loses a tempo by sliding along its diagonal while still controlling almost the same squares, while the KNIGHT loses the squares it was covering every time it moves (N14, B19). `[C1 L56]`
+- So the bishop side can shuffle for ever, and the knight side must keep giving ground - which is why B-vs-N endings are often won by zugzwang rather than by material (L53). `[C1 L56]`
+- HOW TO USE IT: take away his waiting moves (fix his pawns, control the squares his pieces could shuffle on), and keep one pawn move of your own in reserve for the moment you need the last tempo (L40, P10). `[C1 L56]`
+- IT ALSO WINS MATERIAL: put a piece where the only move that answers your threat is a move that abandons a defence - a rook on c8 and the bishop it was guarding falls, because he has no free move to keep it (L37). `[C1 L56]`
+- AND IT MATES: remove his last escape square with a pawn move, and every move he has left walks into mate. `[C1 L56]`
+- EXHAUST HIS PAWN TEMPOS FIRST: fix or trade the harmless a6 and h6 moves before you squeeze (L33). `[C1 L56]`
+- RESTRICT HIM TO ONE SQUARE, then play the waiting move (L31). `[C1 L56]`
+- A ROOK SHUFFLE ALONG A SAFE RANK is the cheapest waiting move in the game (L51). `[C1 L56]`
+- CHECK FOR STALEMATE before the last piece is taken: it is the standard way to throw a won zugzwang (L86). `[C1 L56]`
+- KNIGHT AGAINST BAD BISHOP: the zugzwang picture. Put the knight on a square the bishop cannot reach and leave the bishop on a colour its own pawns occupy; every bishop move then loses a square, and every waiting move you have wins one (L49, L52). `[C1 L56]`
+- ZUGZWANG MEANS THE MOVE IS THE PROBLEM. A side that must move must give something up. `[C12 L50]`
+- IT LIVES IN THE ENDGAME. With few pieces, one square decides the game. `[C12 L50]`
+- THE WAITING MOVE IS THE TOOL. Play the move that changes nothing for you, and let the enemy move first. `[C12 L50]`
+- THE KING IS THE USUAL VICTIM. A king must step aside and leave a square or a pawn. `[C12 L50]`
+- THE OPPOSITION IS ZUGZWANG IN ITS SIMPLEST FORM. Two kings face each other, and the side to move must give way. `[C12 L50]`
+- THE SQUEEZE ALSO WORKS WITH PIECES. A knight that takes squares from the king leaves him with moves that all lose. `[C12 L50]`
+- COUNT THE ENEMY'S MOVES. If every one of them loses, the zugzwang is already there. `[C12 L50]`
+- ZUGZWANG MEANS HE MUST MOVE AND EVERY MOVE IS WORSE. The turn is the weakness. `[C5 L132]`
+- A QUIET MOVE CAN MAKE IT. One move takes his last good square away. `[C5 L132]`
+- HE HAS TO MOVE SOMEWHERE. A rook move or a king move then loses at once. `[C5 L132]`
+- THE LAST MOVE WEAKNESS FOLLOWS. Every move he makes leaves something behind. `[C5 L132]`
+- IT DECIDES ENDGAMES. A king move that wins the race is a zugzwang in practice. `[C5 L132]`
+- TRIANGULATION IS THE TOOL. The king walks in a triangle and gives the move back to him. `[C5 L132]`
+- THE MOVE IS OFTEN SMALL. The winning move takes one square and does nothing else. `[C5 L132]`
+- 3.g3 4.Bg2 5.O-O is the Catalan, and the bishop on g2 is the piece the plans serve. `[C6 L120]`
+- 6.d4 6...Nbd7 7...dxc4 and 8...c6 signal b5, so White plays 9.a4 9...a5 to stop it. `[C6 L120]`
+- 10.Qe2 and 11.Rd1 put the queen and the rook on the files that matter. `[C6 L120]`
+- 12.Ne5 12...Qe7 13.Be3 and 13...Bd7 hold the knight and wait. `[C6 L120]`
+- 14.Nxc4 14...Nxc4 15.Qxc4 and 15...b5 was the mistake; 15...e5 held. `[C6 L120]`
+- 17.axb5 17...cxb5 18.e5 18...Ne8 and 19.d5 give White the passed pawn and the open lines. `[C6 L120]`
+- 19...exd5 20.Nxd5 20...Qxe5 21.Nxb4 21...axb4 and 22.Rxd7 win a piece, and Black resigned. `[C6 L120]`
+- Sometimes you want the opponent to move. The side to move must give ground, so a move that passes the turn can win the game. `[C11 L11]`
+- A waiting move must not change the job of the piece. The rook stays on the same rank and still cuts the king off. `[C11 L11]`
+- A waiting move does not waste a move. It is often the fastest route, because the opponent then has to leave the square he wanted. `[C11 L11]`
+- When the enemy king has no good move, every waiting move wins something. `[C11 L11]`
+- Triangulation is the other tool: a king takes three moves to reach a square it could reach in one, and the extra move is the gift. `[C11 L11]`
+- Keep the check for the last move. A check early in the ending sends the king to a square you did not choose. `[C11 L11]`
+
+## [U056](../../unified-course/lessons/part-04/U056-blockade-tactic.md) Blocking and blockade as a tactic
+
+- BLOCKING IS NOT INTERFERENCE. Interference cuts the line of a piece. `[C12 L51]`
+- A PAWN PUSH IS A KEY. The push often opens a bishop, defends a square, or makes a check. `[C12 L51]`
+- ANY PIECE CAN BLOCK. A bishop, a knight, a rook, a queen, and even the king can stand in front of a pawn. `[C12 L51]`
+- THE BLOCKING PIECE ALSO ATTACKS. The best blocking move does two jobs: it stops the pawn and it hits something. `[C12 L51]`
+- THE FLIGHT SQUARE IS A TARGET. When the king has one square, cover it or take it, and the mate follows. `[C12 L51]`
+- THE PAWN BECOMES A WALL. A blocked pawn also blocks the piece behind it, so the enemy defence stays shut. `[C12 L51]`
+- THE BLOCK IS OFTEN QUIET. It gives no check and takes nothing, so few players see it. `[C12 L51]`
+- HIS OWN PIECES CAN BLOCK HIM. A piece on the square the king needs is a blockade made by him. `[C5 L134]`
+- THE CHECK PUTS THE PIECE THERE. You give check and the only reply leaves the piece on the wrong square. `[C5 L134]`
+- THE BLOCKADE IS OFTEN A SQUARE. It is not always a pawn; a square his king needs can be closed the same way. `[C5 L134]`
+- HE MUST TAKE OR BLOCK. A check gives him two answers, and both of them help your next move. `[C5 L134]`
+- TEMPO MAKES IT STRONGER. The blockade comes with a check, so you lose no time. `[C5 L134]`
+- THE DEFENDER IS THE PROBLEM. Take the piece that guards his king, not the king itself. `[C5 L134]`
+- THE MATE IS THE PROOF. When his king has one square, count the checks. `[C5 L134]`
+- The position had a strategic goal: a passed pawn, blocked by a piece. `[C8 L115]`
+- The checks did nothing. The captures did not help the pawn either. `[C8 L115]`
+- The list went to the major threats, and an attack on the queen counts as one, because the queen costs the most. `[C8 L115]`
+- The bishop move to g5 attacked the queen and won material. After the queen took, the recapture queened the pawn. `[C8 L115]`
+- The same idea worked with the queen capture first. The bishop threat came next, and the blockade was gone. `[C8 L115]`
+- So a tactic can serve a plan. Name the plan before you list the moves. `[C8 L115]`
+- The lecture had one check to look at, and the transcript looked at the perks of the position with it: weaknesses of the last move, killer squares and liberation. `[C8 L239]`
+- The pawn on f7 was blockaded. A blockaded passer is a pawn that cannot move, so it is not a check source yet. `[C8 L239]`
+- The bishop capture on g7 was played, and the king had to take. `[C8 L239]`
+- The free pawn gave a new check on f8. The transcript calls this a special kind of liberation, easy to overlook. `[C8 L239]`
+- The pawn check pulled the rook away, so h7 became a weakness of the last move, and the queen mate on h7 was there. `[C8 L239]`
+- The transcript also showed that the queen checks alone did not work, because Black had the knight block on g6. `[C8 L239]`
+- One white pawn stood on the seventh rank, and the transcript calls its liberation a spice to look at before any calculation. `[C8 L254]`
+- The queen check on f6 was dropped. Black had the queen check on g5 as an answer, and Black was looking at g2. `[C8 L254]`
+- The queen check on h4 was dropped for the same reason. The queen check on g5 was still there, and White lost time and a bishop. `[C8 L254]`
+- The rook moves were tested and dropped. They did not lift the blockade and gave White nothing. `[C8 L254]`
+- The queen capture on f8 was kept. It took the defender, the pawn could queen, and a second pawn on e6 was ready behind it. `[C8 L254]`
+- The pawn queened on f8, the queen gave herself on f8, and the e-pawn queened on e8 for mate. `[C8 L254]`
+- Two checks were on the board: the rook capture on g3 and the rook check on f8. `[C8 L258]`
+- The rook capture on g3 was dropped. It gave a rook for nothing and did nothing for the blocked pawn. `[C8 L258]`
+- The rook check on f8 was kept. The bishop had to take, and the check lifted the blockade on the d-pawn. `[C8 L258]`
+- The pawn check on d6 came at once. Black had only two legal moves, and both were blocks. `[C8 L258]`
+- The queen block on d5 was taken by the bishop, and the second block on e6 was taken too. `[C8 L258]`
+- The bishop mate on e6 ended the game. The transcript calls the rook check absolutely crushing. `[C8 L258]`
+- Black had a blockaded pawn that was begging to be liberated, so spice potential was high before any calculation. `[C8 L263]`
+- Queen g2 check looked tempting: it seemed to force open the file and amplify the rook on f1. `[C8 L263]`
+- Rook f1 was tested and dropped. The queen could take on f1 and save the day, and the endgame was not winning. `[C8 L263]`
+- Bishop takes g2 check was kept. It liberated the pawn on f2, and that pawn became the mating piece. `[C8 L263]`
+- After the bishop took, the king had to move, the pawn advanced, and the mate followed. `[C8 L263]`
+- The seemingly crushing move was not the best; the move that liberated the pawn won. `[C8 L263]`
+
+## [U057](../../unified-course/lessons/part-04/U057-drawing-tactics.md) Saving lost games: stalemate tricks and perpetual check
+
+- A LOST POSITION IS NOT A LOST GAME: stalemate, perpetual check and the fortress are real resources, and finding one is a skill like any other (L63, L11). `[C1 L86]`
+- THE STALEMATE TRAP ("draw by drowning"): give a piece so that his king takes it and is left with no legal move. `[C1 L86]`
+- THE REQUIREMENT IS HIS LAST MOVABLE PIECE. Stalemate needs him to have no legal move at all, so the trap works when his other pieces and pawns are already frozen or gone (L56). `[C1 L86]`
+- PERPETUAL CHECK is the other half: a repeating check he cannot escape, usually with a queen or a knight near his king. `[C1 L86]`
+- THE SETUP FOR PERPETUAL: his king exposed, your checking piece safe, and two squares to alternate between. `[C1 L86]`
+- AND THE SAME IDEA SAVES YOU FROM BLUNDERS: before promoting, check stalemate; before taking the last piece, check that he still has a move (L59, L11). `[C1 L86]`
+- A RUN OF CHECKS THAT COMES BACK TO THE SAME FILE WINS MATERIAL. `[C5 L27]`
+- THE DISCOVERED CHECK IS THE ENGINE OF THE SEESAW. One piece moves and another gives check. `[C5 L27]`
+- EVERY CHECK MUST COME WITH A CAPTURE OR A THREAT. A check that gains nothing only repeats the position. `[C5 L27]`
+- COUNT THE MATERIAL AS THE SEESAW TURNS. Take the piece, check, take the next piece. `[C5 L27]`
+- END THE SEESAW WITH A MATE OR A SAFE POSITION. Do not run out of checks with your own king open. `[C5 L27]`
+- THE DEFENDER CANNOT ANSWER TWO LINES AT ONCE. That is why the same two moves repeat. `[C5 L27]`
+- ENDLESS CHECKS ARE A DRAW. If he cannot stop the checks, the game is drawn whatever the material. `[C5 L101]`
+- THIS IS THE DEFENDER'S BEST TOOL. When you are a piece down, look for the checks before you resign. `[C5 L101]`
+- THE SQUARES ARE FEW. A queen and a bishop can cover the whole escape area round a king. `[C5 L101]`
+- HIS PIECES CANNOT HELP. Extra material does not block a check on the king. `[C5 L101]`
+- THE DRAW IS A RESULT. Half a point is better than none. `[C5 L101]`
+- SOME PLAYERS CALL IT UNFAIR. It is part of the rules, and you use it. `[C5 L101]`
+- LOOK FOR IT WHEN YOUR KING IS OPEN. A weak king can be a drawing weapon. `[C5 L101]`
+- A COMBINATION CAN SAVE A LOST GAME. The aim is the draw, not the win. `[C5 L102]`
+- THE FIRST MOVE IS OFTEN A SACRIFICE. Material goes, and the checks begin. `[C5 L102]`
+- EACH CHECK MUST BE SAFE. If he can take the checking piece with check, the line ends. `[C5 L102]`
+- THE CHECKS MUST REPEAT. One check is not enough; the same squares come back. `[C5 L102]`
+- THE KING HAS NO SHELTER. An open king gives the drawing chances. `[C5 L102]`
+- THE DEFENDER MUST NOT TAKE. A capture that ends the checks loses. `[C5 L102]`
+- TAKE THE DRAW WHEN IT IS THERE. Do not look for a win that is not on the board. `[C5 L102]`
+- STALEMATE IS A DRAW. He has no legal move and he is not in check, so the game is drawn. `[C5 L165]`
+- REMOVE YOUR OWN MOVES. You must give up pieces until nothing can move. `[C5 L165]`
+- THE KING NEEDS NO SQUARES. When your king has no square, the draw is close. `[C5 L165]`
+- GIVE THE BIG PIECE. A rook or a queen given to make the stalemate is a good trade for half a point. `[C5 L165]`
+- IT NEEDS NO CHECK. Be careful: a check is not stalemate, it is only a check. `[C5 L165]`
+- IT HAPPENS IN ENDINGS. Few pieces are left, so your king can be trapped. `[C5 L165]`
+- LOOK FOR IT WHEN YOU ARE LOST. When you are a piece down, the stalemate is your best chance. `[C5 L165]`
+- THE ART IS RUNNING OUT OF MOVES. You must lose every piece that can move. `[C5 L166]`
+- THE LAST PIECE IS THE QUEEN. She usually has the moves, so she goes last. `[C5 L166]`
+- THE SACRIFICE MUST BE TAKEN. Give the piece on a square where he must take it. `[C5 L166]`
+- THE PAWNS ARE A PROBLEM. One pawn move of yours and the draw is gone. `[C5 L166]`
+- IT IS A DRAWING TACTIC. It saves half a point from a lost position. `[C5 L166]`
+- CHECK THE KING FIRST. Your king must not be in check after your move. `[C5 L166]`
+- IT IS COMMON IN COMPOSITIONS. Studies use it often, so the pattern is worth knowing. `[C5 L166]`
+- The pawn move f6 looked winning. It had to be calculated against the strongest reply, and the strongest reply was the stalemate trick. `[C8 L114]`
+- King g8 made the position a draw: the pawn check on f7, the king on f8, and the king on g7 with no legal move were stalemate. `[C8 L114]`
+- So the pawn had to go one square, not two. King d7 was the move: it limited the replies and kept the win. `[C8 L114]`
+- After f6, the pawn check on f7 won, and the king had to take. `[C8 L114]`
+- Then the king took the pawn and the pawn on g7 queened. The win was exact. `[C8 L114]`
+- In an ending, count the opponent's legal moves, not only your own. `[C8 L114]`
+
+## [U058](../../unified-course/lessons/part-05/U058-combination.md) Combinations: chains of motifs, and the sacrifice that forces
+
+- A REAL COMBINATION IS TWO TO FOUR MOTIFS IN A ROW, not one. The lecture takes a single queen move and finds three in it: a sacrifice, a distraction and an attraction - and the knight's fork is the fourth (L79, L87, L78). `[C1 L88]`
+- THE NAMES ARE LABELS, NOT THE SKILL. The professor says it plainly: nobody needs to memorise the list, what matters is seeing the geometry and the order (L34, L43). `[C1 L88]`
+- WHAT MAKES A CHAIN WORK IS FORCE: every move is a check, a capture or a threat he must answer, so you never give him a free move to reorganise (L22, L38). `[C1 L88]`
+- THE TYPICAL CHAIN RUNS LIKE THIS: remove the defender, check, attract a piece onto a bad square, fork it. `[C1 L88]`
+- THE SAME CHAIN APPEARS AT EVERY SIZE: a mate in three and a won pawn both come from the same sequence of forcing moves (L19, L16). `[C1 L88]`
+- THEREFORE THE PRACTICE METHOD IS: name the motif you see, play the forcing move, and after his forced reply name the motif again (L35). `[C1 L88]`
+- THE MATE NEEDS THE PAWNS GONE. With f7 and h7 removed, the queen on g6 or h5 mates. `[C12 L58]`
+- TWO ROOKS ARE NOT TOO MUCH FOR ONE MATE. Give the first rook on h7, then the second on f7, and the king stands in the open. `[C12 L58]`
+- THE ORDER OF THE SACRIFICES DECIDES. Take on h7 first. `[C12 L58]`
+- ALWAYS COUNT THE ACCEPTANCE FIRST. After every sacrifice, ask what happens when the enemy takes. `[C12 L58]`
+- THE LAST PIECE DOES THE WORK. A bishop on b2 or d1 joins once the pawn in front of it is gone, and the queen and the bishop mate together. `[C12 L58]`
+- A KING IN THE CENTRE HAS ONE MORE WEAKNESS: THE OPEN FILE. Open the e-file or the d-file and the rooks come in with checks. `[C12 L58]`
+- MATERIAL IS ONLY A NUMBER. Two pawns or a whole rook down means nothing when the mate arrives first. `[C12 L58]`
+- THE TECHNIQUE IS A REMOVAL TEST. Ask: if this enemy piece were not there, what would work? `[C12 L62]`
+- TWO QUESTIONS ARE ENOUGH. The king may be safe and the pieces may look healthy. `[C12 L62]`
+- AN UNDEFENDED PIECE IS A HIDDEN RESOURCE. Look at every enemy piece and ask who defends it. `[C12 L62]`
+- A DEFENDER WITH TWO JOBS IS A HIDDEN RESOURCE. When one piece guards two squares, take one of the things it guards. `[C12 L62]`
+- A BLOCKED LINE IS A HIDDEN RESOURCE. A bishop on d8 between two rooks, a knight in front of a pawn: remove it and the line works. `[C12 L62]`
+- THE MOVE THAT REMOVES THE PIECE OFTEN SACRIFICES. The removal move can be a capture with check, a quiet attack, or a piece given away, as long as the obstruction goes. `[C12 L62]`
+- HIDDEN TACTICS ARE NOT FOUND BY SPEED. They are found by naming the small facts of the position before you look for moves. `[C12 L62]`
+- A COMBINATION IS A CHAIN. The first move removes one defender, the second move removes the next, and the mate comes at the end. `[C12 L63]`
+- EACH MOTIF PREPARES THE NEXT ONE. Deflection makes the pin work; the pin makes the fork work; the fork opens the file. `[C12 L63]`
+- LOOK FOR THE MOVE THAT REMOVES A DEFENDER. Most chains start with a piece that guards two squares, or a piece that blocks a file. `[C12 L63]`
+- A SACRIFICE IS THE USUAL PRICE. The first piece given away buys the file, the square or the tempo for the rest. `[C12 L63]`
+- NAME THE MOTIFS AS YOU CALCULATE. Naming keeps you from stopping too early, because a named motif shows what comes next. `[C12 L63]`
+- THE END OF THE CHAIN MUST BE FORCED. If the last move is a check or a mate, the chain is sound. `[C12 L63]`
+- USE EVERY PIECE YOU HAVE. In a long combination the last piece is often the one you did not count, like the bishop on h6 or the pawn on f6. `[C12 L63]`
+- A COMBINATION IS A FORCED SEQUENCE THAT USES A PECULIARITY OF THE POSITION TO REACH A GOAL. `[C5 L8]`
+- A SACRIFICE IS OPTIONAL IN A COMBINATION. Some writers ask for one; a forced sequence that wins without a gift is still a combination. `[C5 L8]`
+- A SACRIFICE ADDS RISK BECAUSE IT CANNOT BE TAKEN BACK. The line must be calculated to the end before the piece goes. `[C5 L8]`
+- THE PECULIARITY IS WHAT YOU NAME FIRST. It is a relative pin, an undefended piece or a king with no square. `[C5 L8]`
+- A RELATIVE PIN INVITES THE SACRIFICE ON THE PINNED PIECE. The pinned piece looks like a defender but cannot recapture; a relative pin points at the queen, an absolute pin at the king. `[C5 L8]`
+- A LINE THAT ONE REPLY REFUTES IS NOT A COMBINATION. Check every answer before you call the sequence forced. `[C5 L8]`
+- A COMBINATION CAN WIN WITHOUT A SACRIFICE. A forced sequence that takes an advantage from a loose piece is a combination, and nothing is given away. `[C5 L9]`
+- THE LOOSE PIECE IS THE START. An undefended queen, rook or bishop is a target he cannot protect in time. `[C5 L9]`
+- A KING IN THE CENTRE MULTIPLIES THE LOOSE PIECE. Two liabilities at once give a forcing sequence enough to work on. `[C5 L9]`
+- A SACRIFICE ADDS RISK, SO ASK FOR IT ONLY WHEN IT PAYS. The same win without a gift is the better practical choice. `[C5 L9]`
+- A THREAT AGAINST THE QUEEN COUNTS AS A FORCING MOVE. Even a move that is not a check limits his replies when it hits his queen. `[C5 L9]`
+- A SMALL GAIN IS ENOUGH. The lecture's micro downsides are one square, one tempo or one improved piece, and a combination can aim at that. `[C5 L9]`
+- A COMBINATION NEEDS NO SACRIFICE (PURDY). C.J.S. Purdy wrote in Chess World in 1955 that combinations are marked by violent moves, not by gifts of material. `[C5 L9]`
+- A BATTERY IS TWO PIECES ON ONE LINE. The queen behind a bishop or a rook is the usual form. `[C5 L52]`
+- THE VISUAL ARRANGEMENT IS NOT THE POINT. The point is the common square the two pieces can use. `[C5 L52]`
+- A BATTERY OFTEN NEEDS A PREPARING MOVE. The pieces must first be free to meet on that square. `[C5 L52]`
+- AN INTERFERENCE CUTS THE CONNECTION BETWEEN HIS PIECES. The guard can no longer reach the square it defended. `[C5 L52]`
+- THE INTERFERENCE USUALLY COMES WITH A MATING THREAT. That is why it cannot be answered. `[C5 L52]`
+- COMBINE AND WIN IS A PHRASE TO BUILD CONFIDENCE. You look for the team move, not the single move. `[C5 L52]`
+- THE TEAM MOVE IS THE MEAT AND POTATOES. Pins, batteries and loose pieces cover most of the tactics you will meet. `[C5 L52]`
+- TO WIN BY FORCE MEANS EVERY MOVE IS FORCED. He has one legal or one good reply at each step. `[C5 L55]`
+- FORCING MOVES ARE THE INGREDIENTS OF COMBINATIONS. Checks, captures and threats limit his choices. `[C5 L55]`
+- YOU DO NOT NEED THE NAMES. A good calculator finds these combinations without knowing the tactical terms. `[C5 L55]`
+- THE MATERIAL COUNT MATTERS AT THE END, NOT AT THE START. You can be a piece down and still win by force. `[C5 L55]`
+- A PAWN CAN BE THE WINNING UNIT. A pawn on the seventh ties his pieces to defence. `[C5 L55]`
+- A KING CUT OFF FROM THE MIDDLE IS WEAK. Each check drives it to a worse square. `[C5 L55]`
+- FORCE IS BETTER THAN HOPE. A line you can calculate to the end beats a line you only like. `[C5 L55]`
+- THE VALUE OF THE PIECE DOES NOT MATTER. If the move forces, look at it, even when it gives away a rook. `[C5 L57]`
+- AWARENESS COMES FIRST. You must see the move before you can decide not to play it. `[C5 L57]`
+- A QUEEN SACRIFICE IS OFTEN THE FIRST MOVE. It pulls a defender or a king to a square you can use. `[C5 L57]`
+- THE FOLLOW-UP IS A CHECK. With the heavy piece gone, the remaining pieces keep checking. `[C5 L57]`
+- THE MATE SQUARES ARE COUNTED, NOT GUESSED. Take the escape squares one by one. `[C5 L57]`
+- THE ROOK ON THE BACK RANK IS THE USUAL FINISH. One rook left is enough when the king has no square. `[C5 L57]`
+- FORCING MOVES HIDE IN PLAIN SIGHT. They are the plain tactics that win games, and they rarely have a special name. `[C5 L57]`
+- NOT EVERY COMBINATION NEEDS A SACRIFICE. Purdy said so, and he was right. `[C5 L61]`
+- WHEN YOU DO SACRIFICE, GIVE IT A JOB. Open a line, remove a guard or take an escape square. `[C5 L61]`
+- A SACRIFICE FOR SHOW WINS NOTHING. If the same position can be won quietly, the sacrifice is wrong. `[C5 L61]`
+- THE SACRIFICE IS OFTEN THE ONLY WAY. Some positions have no quiet win at all. `[C5 L61]`
+- A GOOD SACRIFICE MAKES THE TARGET WEAKER. The king or the pawn in front of it loses its protection. `[C5 L61]`
+- THE MATERIAL DEBT IS PAID IN CHECKS. The attack must give checks at once, or he will consolidate. `[C5 L61]`
+- THE SAME IDEA WORKS FOR THE DEFENDER. Do not let him sacrifice on your king for free. `[C5 L61]`
+- THE SACRIFICE IS MEAT AND POTATOES. It appears in most combinations, and it is not classed as a tactic of its own. `[C5 L120]`
+- GIVE MATERIAL FOR THE POSITION. You must be willing to pay to improve your chances. `[C5 L120]`
+- CALCULATED SACRIFICES ARE SAFE. If you see the line to the end, the risk is very small. `[C5 L120]`
+- A SACRIFICE IS OFTEN A FORCING MOVE. It leaves him one legal reply, and that reply is the line you want. `[C5 L120]`
+- THE LONGER SACRIFICES NEED JUDGEMENT. An exchange sacrifice is a judgement of the position, not a calculation. `[C5 L120]`
+- DO NOT GIVE MATERIAL BY ACCIDENT. An unsound sacrifice is only a loss. `[C5 L120]`
+- ONE PIECE FOR ONE SQUARE IS ENOUGH. The sacrifice is worth it when the square gives the mate. `[C5 L120]`
+- Not every check is cheap to calculate. Some have many replies. `[C8 L68]`
+- In the transcript the bishop check on e4 had three replies, and the queen check on e4 had more. `[C8 L68]`
+- The rook capture on h6 had one. That check was clearer than the others, and it opened the h-file. `[C8 L68]`
+- The mate came on h8, and the whole line was short. `[C8 L68]`
+- Count the replies. A check with one reply is a better candidate than a check with three. `[C8 L68]`
+- A check that takes a pawn has two gains: the pawn and the opened line. `[C8 L68]`
+
+## [U059](../../unified-course/lessons/part-05/U059-mating-net.md) Building the mating net: take the escape squares
+
+- A SUPPORT MATE NEEDS TWO PIECES ON ONE SQUARE. One piece checks, the other covers the escape squares. `[C5 L20]`
+- THE QUEEN SACRIFICE IS THE COMMONEST WAY TO CLEAR THE SQUARE. `[C5 L20]`
+- COUNT THE KING'S SQUARES, NOT THE MATERIAL. The mate is ready when every flight square is covered. `[C5 L20]`
+- A KNIGHT ON THE RIM COVERS FEWER SQUARES. Check what each piece guards before the sacrifice. `[C5 L20]`
+- THE LAST MOVE OF THE COMBINATION IS A QUIET MATE. It needs no sacrifice of its own. `[C5 L20]`
+- THE PATTERN HAS A NAME, SO YOU CAN REUSE IT. Learn the picture and look for it in your own games. `[C5 L20]`
+- A SACRIFICE THAT FORCES ONE REPLY IS A CALCULATION, NOT A GUESS. `[C5 L31]`
+- THE SACRIFICE USUALLY TAKES A PAWN THAT GUARDED A SQUARE. The square, not the pawn, is the prize. `[C5 L31]`
+- A DOUBLE CHECK CANNOT BE BLOCKED OR TAKEN. Only the king moves, so the line is short. `[C5 L31]`
+- THE MATE PATTERN COMES AFTER THE FORCING MOVES. Recognise the picture, then find the order. `[C5 L31]`
+- THE MATING PIECE IS OFTEN THE BISHOP OR THE KNIGHT. It covers squares the queen cannot. `[C5 L31]`
+- THE WIN IS CLEAR WHEN ONLY ONE MOVE IS LEGAL. Then the combination needs no evaluation. `[C5 L31]`
+- CHECKMATING IS THE ART OF TAKING SQUARES. The mate is the last step of that work. `[C5 L67]`
+- THE NET IS BUILT WITH CHECKS. Each one drives the king to a square it cannot leave. `[C5 L67]`
+- THE KING IS DRIVEN DOWN THE BOARD. The edge of the board is a defender that cannot be taken away. `[C5 L67]`
+- THE QUEEN SACRIFICE OFTEN OPENS THE NET. It pulls one defender, and the rest of the pieces arrive. `[C5 L67]`
+- NO SQUARE IS GIVEN BACK. Make sure the king cannot return to its own half. `[C5 L67]`
+- THE BISHOP HOLDS THE DIAGONALS. It cuts the retreat before the king tries to use it. `[C5 L67]`
+- THE MATE IS USUALLY SIMPLE AT THE END. A rook or a queen on one square is enough. `[C5 L67]`
+- THE KING'S SQUARES ARE THE REAL TARGET. Take them, and the mate follows without effort. `[C5 L68]`
+- A CHECK CAN GIVE HIM A SQUARE. Before you check, ask if the king gains a flight square. `[C5 L68]`
+- THE COMMON SQUARE IS NOT ENOUGH. A square that looks strong can give the king an escape; compare it with the better move. `[C5 L68]`
+- THE SACRIFICE MUST KEEP THE KING IN PLACE. If the king walks out, the sacrifice was wasted. `[C5 L68]`
+- THE EDGE OF THE BOARD IS A DEFENDER. A king on the edge has fewer squares by rule. `[C5 L68]`
+- THE PAWNS AROUND THE KING ARE PART OF THE NET. His own pawns block his squares. `[C5 L68]`
+- PLAY THE MOVE THAT LEAVES NO SQUARE. Do not settle for the first idea if it gives the king air. `[C5 L68]`
+- A MATE NEEDS A CONTAINED KING. Take his squares away and the mate comes. `[C5 L175]`
+- HIS OWN PIECES HELP YOU. A rook on f8 or a pawn on h7 blocks his road. `[C5 L175]`
+- ONE FREE SQUARE IS ENOUGH FOR HIM. Close the last one before you attack. `[C5 L175]`
+- THE PATTERN IS NOT THE POINT. The contained king is the point, whatever the name of the mate. `[C5 L175]`
+- COUNT THE HOLES. Every square his king can use is a hole in the net. `[C5 L175]`
+- CHECKS CLOSE THEM. A check that also covers a square does two jobs. `[C5 L175]`
+- THE MATE IS THE LAST CHECK. The net is finished before the killer move. `[C5 L175]`
+- EVERY MOVE IS A CHECK. A forced mate has no quiet move in it. `[C5 L176]`
+- THE KING GETS PUSHED. Each check sends him to the square you chose. `[C5 L176]`
+- THE CHECKS TAKE THE SQUARES. A check that also covers a square is the best kind. `[C5 L176]`
+- COUNT THE REPLIES. A check leaves him one or two answers, never more. `[C5 L176]`
+- THE PAWN CAN GIVE THE BIG CHECK. A small piece checked next to the king is often the winning move. `[C5 L176]`
+- THE MATE IS SHORT. If the checks stop working, the attack is not forced. `[C5 L176]`
+- WORK IT OUT TO THE END. A forcing line must be calculated, not guessed. `[C5 L176]`
+- THE NET IS BUILT FIRST. The mat is the last move, not the first. `[C5 L177]`
+- EVERY MOVE TAKES A SQUARE. One square per move, and the net closes. `[C5 L177]`
+- HIS OWN PIECES ARE THE WALLS. A rook on g8 or a pawn on h6 helps you. `[C5 L177]`
+- THE CHECKS DO NOT STOP. A quiet move inside the net lets him out. `[C5 L177]`
+- THE LAST SQUARE IS THE MATE. When the king has none, any check mates. `[C5 L177]`
+- THE SAME NET WORKS ON OTHER PIECES. A trapped rook is a king in a net. `[C5 L177]`
+- KEEP THE ORDER. Squares first, the mate last. `[C5 L177]`
+- ONE MOVE IGNITES THE MATE. A forcing move makes the mating square possible. `[C5 L195]`
+- THE FIRST MOVE IS OFTEN QUIET. A rook lift or a pawn move is better than a check. `[C5 L195]`
+- THE DEFENDER MUST DEFLECT. His queen guards the square, so pull her away first. `[C5 L195]`
+- THE KNIGHT AND QUEEN WORK TOGETHER. The knight takes the squares and the queen mates next to his king. `[C5 L195]`
+- COUNT THE SQUARES, NOT THE PATTERNS. Look at the squares around his king and see which two pieces can take one. `[C5 L195]`
+- THE LINE IS SHORT. Three moves and the game is over. `[C5 L195]`
+- HIS BEST ANSWER STILL LOSES. If every reply loses, the mate is forced. `[C5 L195]`
+- COUNT HIS SQUARES FIRST. A king with few squares invites a mating combination. `[C5 L196]`
+- A CHECK THAT DRAGS HIM OUT. A sacrifice on the edge pulls the king onto a square your pieces can reach. `[C5 L196]`
+- FEELING IS NOT ENOUGH. When the alarm rings, stop and check every check to the end. `[C5 L196]`
+- HIS OWN PIECES ARE WALLS. Look at the squares his rooks and pawns block. `[C5 L196]`
+- THE ROOK IS THE KILLER. A rook on the open file mates a king that has walked forward. `[C5 L196]`
+- THE QUEEN MATES ON THE EDGE. After the king leaves his corner, the queen mates next to him. `[C5 L196]`
+- RESIGNATION IS THE PROOF. In the lecture the opponent resigned because every reply loses. `[C5 L196]`
+- START WITH EVERY CHECK. The checks are few, so you can list them all. `[C5 L201]`
+- THE FIRST CHECK OPENS THE KING. It pulls him away from the pawn that guards the mating square. `[C5 L201]`
+- THE PIN IS OFTEN NOT REAL. A pinned pawn still guards nothing; count what it can take. `[C5 L201]`
+- THE QUEEN GOES TO H7 WITH CHECK. That is the move the checks point to. `[C5 L201]`
+- THE ROOK COMES TO THE FILE. It drives the king into the corner. `[C5 L201]`
+- THE BISHOP SUPPORTS THE ROOK. The rook mates only because the bishop guards her square. `[C5 L201]`
+- HIS BEST REPLY STILL LOSES. If each answer ends in mate, the combination is sound. `[C5 L201]`
+- THE KING HAS FEW SQUARES. The lecture calls it a king without air. `[C5 L250]`
+- CONTROL IS NOT ENOUGH. You also need the killer check. `[C5 L250]`
+- THE PAWNS CAN DO IT. A humble pawn move can deliver the mate. `[C5 L250]`
+- HERE THE BISHOP DOES IT. A quiet bishop move mates. `[C5 L250]`
+- THE ESCAPE COUNT IS THE TEST. Count his squares before you attack. `[C5 L250]`
+- A SACRIFICE MAY OPEN THE LAST LINE. Then the mate arrives. `[C5 L250]`
+- THE KING IN A CORNER IS THE BEST TARGET. That is the lecture's example. `[C5 L250]`
+- White's small inaccuracies accumulate: 15.Nf5, 20.Rc1 and 21.g4 each weaken a square. `[C6 L52]`
+- 21.g4 puts more pawns on light squares, so the dark squares round the king are weak. `[C6 L52]`
+- 23...Bd6 is the plan: trade the dark bishop, because White has no dark bishop to answer it. `[C6 L52]`
+- 24...Bg5 takes the g2 escape square. The lecture says one piece on that square is enough for a tactic. `[C6 L52]`
+- 27...Nxd4 wins a pawn and opens the d file. 28...Nf3+ is the check that starts the mate. `[C6 L52]`
+- 29...Ned2 is mate because the king has no escape square. `[C6 L52]`
+- THE JOB IS COUNTING SQUARES, NOT ATTACKING. `[C2 L15]`
+- HAMMER FIRST, RECAPTURE LATER. `[C2 L15]`
+- A QUEEN MOVE THAT USES THE KNIGHT beats a capture. `[C2 L15]`
+- READ THE ATTACKING SIGNALS: missing h-pawn, open file, pinned defender. `[C2 L15]`
+- JUDGE THE DEFENCE, NOT THE ATTACK. `[C2 L15]`
+- KNOW THE PATTERNS BY NAME: Anastasia, smothered, back rank. `[C2 L15]`
+- A long forced line is a tour, not a commitment. You can look at it and then not play it. `[C8 L40]`
+- Check the checks first, even when the first move gives up the queen. `[C8 L40]`
+- If the opponent refuses the sacrifice, the attack is stronger, so assume they take it and calculate from there. `[C8 L40]`
+- After the sacrifice, look at the three spices: the square the reply weakened, the shared square, and the freed line. `[C8 L40]`
+- In a mating attack, count the king's escape squares. Every square you take away is part of the mate. `[C8 L40]`
+- Do not give up when the material is gone. Play to mate or to a quiet position, then judge. `[C8 L40]`
+- Two checks looked strong. Both were calculated. `[C8 L86]`
+- The first path started with the queen check on c2. The king had to go to a1, and the knight check on d2 then mated. `[C8 L86]`
+- The second path started with the same queen check, and the reply gave a rook check on c1. `[C8 L86]`
+- Both paths ended in the same mate on c2. `[C8 L86]`
+- When two checks lead to the same mate, take the shorter one and stop calculating. `[C8 L86]`
+- Do not stop at the first winning line. Find the shortest. `[C8 L86]`
+- Many checks were on the board: the knight check on h4, the rook check on c3, and several queen checks. `[C8 L230]`
+- One check left the enemy with a resource and the game became equal. `[C8 L230]`
+- The knight check on h4 was dangerous for the king. But it was complex, and black had an amazing defence with the rook capture on e2. `[C8 L230]`
+- The rook check on c3 was clearer. It took away an escape square, and if the king went backwards the knight capture on f4 won the queen. `[C8 L230]`
+- If the king came forwards, the king walked into our pieces. That is usually a bad idea for the defender, and here the killer square h4 and the queen checks finished the job. `[C8 L230]`
+- So the clearest check won, not the prettiest one. The general rule: bring the enemy king towards your pieces. `[C8 L230]`
+- The king had no escape square. The transcript calls this the spicy part, before any line is calculated. `[C8 L235]`
+- Three checks were on the board: the queen capture on h7, the knight capture on f7 and the knight capture on g6. `[C8 L235]`
+- The knight capture on g6 was dropped. It closed the way to h7 by itself, and Black had answers like h6, so nothing was clear. `[C8 L235]`
+- The queen capture on h7 was kept. It took the pawn that guarded g6, so g6 became weak. `[C8 L235]`
+- The knight capture on f7 did the same work. Two captures took the guard of g6, and the knight mate on g6 followed. `[C8 L235]`
+- Both captures won, so the order of the two was free. `[C8 L235]`
+
+## [U060](../../unified-course/lessons/part-05/U060-mate-patterns.md) Mating patterns: why named mates save time
+
+- A PATTERN IS A STORED MATE. See the shape, play the moves. `[C12 L48]`
+- THE BACK-RANK MATE IS THE COMMONEST. A king behind three pawns is mated by a rook or a queen on the last rank. `[C12 L48]`
+- THE ROOK ON h7, THE KNIGHT ON f6, THE MATE ON g8 is the Anastasia shape. `[C12 L48]`
+- THE KNIGHT MATE IS THE QUIETEST. A knight gives mate where a rook or a queen cannot follow. `[C12 L48]`
+- THE QUEEN SACRIFICE ON h7 IS THE DOOR. Give the queen, bring the rook, and the king has no square. `[C12 L48]`
+- EVERY PATTERN HAS A GUARD. Learn which square must be covered, and you can build the same net yourself. `[C12 L48]`
+- A known mating pattern gives you the target position before you calculate anything. `[C8 L41]`
+- When two bishops cross the king's squares, the mate is often already there. `[C8 L41]`
+- The pattern does not replace the line. It tells you where to look. `[C8 L41]`
+- A position can hide a pattern behind one extra move. Remove that move and the picture appears. `[C8 L41]`
+- Recognition is faster than calculation. That is why the patterns are worth learning. `[C8 L41]`
+- Calculation alone finds the same mate, but it takes longer. `[C8 L41]`
+
+## [U061](../../unified-course/lessons/part-05/U061-mate-smothered.md) Smothered mate
+
+- THE NAME IS THE DEFINITION: his king is completely surrounded by HIS OWN PIECES and has no square - and the mate is delivered by YOUR KNIGHT, which no blocked piece can touch (L8, L16). `[C1 L110]`
+- ONLY THE KNIGHT CAN DO IT: it is the one piece that attacks through his own wall. `[C1 L110]`
+- THE PIECES NEXT TO HIM MUST BE UNABLE TO TAKE: his rook, his knight, his pawns - fine. `[C1 L110]`
+- IN MOST POSITIONS HE IS ALMOST SMOTHERED, one or two squares short - and the QUEEN SACRIFICE is what closes the gap by putting one of HIS pieces on the missing square (L41, L87). `[C1 L110]`
+- THE SACRIFICE IS ON THE SQUARE NEXT TO THE CORNER: Qg8+ forces Rxg8 (or Nxg8), his own piece plugs the hole, and Nf7 is mate. `[C1 L110]`
+- SOMETIMES THE FIRST JOB IS TO REMOVE A DEFENDER of the knight's square - a bishop on g6, a queen on b6 - and the queen does that with a capture that also happens to be a sacrifice (L73, L19). `[C1 L110]`
+- AND THE DOUBLE-CAPTURE VERSION: the queen sacrifice leaves him a CHOICE of which piece takes, and both choices smother him (L83, L37). `[C1 L110]`
+- HIS OWN PIECES SMOTHER HIM. The king is boxed in by the pieces that should defend him. `[C5 L188]`
+- THE KNIGHT IS THE MATE PIECE. Only a knight can mate a king that is fully surrounded. `[C5 L188]`
+- THE QUEEN IS THE DECOY. She gives a check that pulls one piece onto the king's square. `[C5 L188]`
+- THE DOUBLE CHECK STARTS IT. A knight check with the queen also checking forces the king into the corner. `[C5 L188]`
+- THE PATTERN NEEDS A CORNER. His king must have no square at all. `[C5 L188]`
+- ONE PIECE MUST MOVE. The sacrifice makes his own piece block the last square. `[C5 L188]`
+- IT IS A DEFAULT WEAKNESS. A king without air is always in danger of it. `[C5 L188]`
+- ASK WHICH PIECE CANNOT MOVE. The king is mated when his own pieces hold every square. `[C5 L191]`
+- A QUEEN CHECK CAN DRAG A PIECE. The check pulls one piece onto the square that blocks the king. `[C5 L191]`
+- THE KNIGHT DOES THE REST. Only the knight can mate through the crowd. `[C5 L191]`
+- THE DOUBLE CHECK COMES FIRST. It pushes the king into the corner without giving him a choice. `[C5 L191]`
+- ONE MOVE MUST BE A SACRIFICE. The piece you give is the one that closes the last square. `[C5 L191]`
+- COUNT THE SQUARES ONCE MORE. If his king can take the knight, it is not a mate. `[C5 L191]`
+- LOOK FOR IT AFTER HIS LAST MOVE. A loose move next to his king is the signal. `[C5 L191]`
+- IT HAPPENS IN STRONG GAMES TOO. The pattern is rare, but grandmasters miss it on the board. `[C5 L192]`
+- A BATTERY MAKES THE THREAT. Bishop and queen on one line threaten a mate on a square next to his king. `[C5 L192]`
+- HIS ANSWER IS OFTEN THE WRONG ONE. He takes a piece and leaves the mate ready. `[C5 L192]`
+- A PIECE TAKES THE BISHOP AND OPENS THE WAY. The capture gives you the square you need. `[C5 L192]`
+- THE QUEEN GOES LAST. She gives herself up so his own piece blocks the king. `[C5 L192]`
+- ONE SQUARE IS ENOUGH. The king needs air on only one square to survive. `[C5 L192]`
+- THE MATE IS FORCED. Every move of his has one answer only. `[C5 L192]`
+- THE BISHOP TAKES THE SQUARES. It cuts the king's flight. `[C5 L239]`
+- THE KNIGHT GIVES THE CHECK. That is the mating move. `[C5 L239]`
+- A DEFLECTION COMES FIRST. The queen sacrifice pulls his knight away from f6. `[C5 L239]`
+- THE KNIGHT IS LOST, THE MATE IS FOUND. The last check is the point. `[C5 L239]`
+- IT IS NOT THE SMOTHERED MATE. There the knight does all the work; here a bishop helps. `[C5 L239]`
+- FEW ESCAPES IS THE SIGNAL. A king with few squares is a red flag. `[C5 L239]`
+- LEARN THE TERM. The name is common in chess writing. `[C5 L239]`
+
+## [U062](../../unified-course/lessons/part-05/U062-mate-arabian.md) Arabian mate
+
+- THE PATTERN IS VERY OLD. It comes from the Arabic manuscripts and from the older Persian form of the game. `[C5 L197]`
+- THE ROOK CHECKS FROM THE EDGE. It mates on the h-file or on the eighth rank. `[C5 L197]`
+- THE KNIGHT DOES TWO JOBS. It guards the rook and it takes away one escape square. `[C5 L197]`
+- THE KNIGHT SITS TWO STEPS AWAY. From that square it covers the king's corner. `[C5 L197]`
+- FORCE THE MATE IN ONE. A threat of mate in one limits his replies and points to the first move. `[C5 L197]`
+- IT APPEARS IN REAL GAMES. The lecture shows Karpov using it, so it is not only a study. `[C5 L197]`
+- TRAIN IT AND YOU SEE IT. The pattern must be in your memory before the game, not found in the game. `[C5 L197]`
+
+## [U063](../../unified-course/lessons/part-05/U063-mate-anastasia.md) Anastasia's mate
+
+- THE NAME COMES FROM A NOVEL. Anastasia and the game of chess, 1803, gives the pattern its name. `[C5 L198]`
+- THE KNIGHT TAKES THE TWO SQUARES. From e7 it covers g8 and g6, so the king on the h-file has no step. `[C5 L198]`
+- THE QUEEN IS SACRIFICED ON H7. The sacrifice pulls the king onto the file and opens it for the rook. `[C5 L198]`
+- THE ROOK COMES TO THE FILE. One check on h3 or h1 is the mate. `[C5 L198]`
+- BE EXCITED WHEN HIS SQUARES GO. A king with no steps is a mating signal, not a small gain. `[C5 L198]`
+- CALCULATION AND PATTERN WORK TOGETHER. The pattern shows the aim; the checks prove it. `[C5 L198]`
+- IF THE KING STAYS, WIN SLOWLY. When he refuses the sacrifice, the attack continues with normal moves. `[C5 L198]`
+- YOUNG PLAYERS FIND IT. The lecture's game is from a junior event, so the pattern is not only for masters. `[C5 L199]`
+- A QUIET ROOK MOVE COMES FIRST. Rook to e1 prepares the attack on the king. `[C5 L199]`
+- THE CHECK ON H5 IS THE START. It forces the g-pawn to take and opens the h-file. `[C5 L199]`
+- THE ROOK ARRIVES WITH CHECK. On h1 or h3 it mates a king with no steps. `[C5 L199]`
+- THE KNIGHT COVERS THE RETREAT. From f5 or e7 it takes g7 and g8. `[C5 L199]`
+- THE OPPONENT RESIGNED. The lecture says White resigned because the mate was clear. `[C5 L199]`
+- PATTERN FIRST, THEN CHECKS. The pattern tells you where to look; the checks give the proof. `[C5 L199]`
+- Two checks existed: the knight check on g3 and the queen capture on h2. `[C8 L102]`
+- The knight check was dropped. It gave the king an escape square, so it was an anti-lock move. `[C8 L102]`
+- The queen capture on h2 kept the cage. The knight still covered the escape squares, so the king had to take. `[C8 L102]`
+- The capture also opened the h-file for the rooks. `[C8 L102]`
+- The rook check on h4 was mate. The pattern has a name, Anastasia's mate, and the calculation finds it anyway. `[C8 L102]`
+- Use the pattern as a hint. Use the calculation as the proof. `[C8 L102]`
+
+## [U064](../../unified-course/lessons/part-05/U064-mate-anson.md) Anson's mate
+
+- A ROOK OR QUEEN ON THE EIGHTH. The heavy piece mates on the eighth rank. `[C5 L200]`
+- A BISHOP OR PAWN SUPPORTS HER. Any diagonal piece will do, and a pawn can do it too. `[C5 L200]`
+- IT IS A FAMILY, NOT ONE MATE. The exact piece does not matter; the support does. `[C5 L200]`
+- THE KING IS IN THE CORNER. That is what makes the mate work. `[C5 L200]`
+- LONG-RANGE DREAMS PAY. The lecture says he sees this mate from far away and plays towards it. `[C5 L200]`
+- THE PIN IS PART OF IT. A pinned piece cannot block or take. `[C5 L200]`
+- PRACTICE MAKES THE DREAM REAL. The pattern turns a distant hope into a plan. `[C5 L200]`
+- HE PLAYS FOR IT ON PURPOSE. The opening is chosen to put a bishop on the long diagonal. `[C5 L202]`
+- THE BISHOP TAKES THE KING'S SQUARES. From the diagonal it guards the mating square and cuts the flight. `[C5 L202]`
+- THE QUEEN COMES TO H3 OR H5. She looks at the king from the side. `[C5 L202]`
+- ONE SACRIFICE OPENS THE DIAGONAL. The bishop then strikes across the king's field. `[C5 L202]`
+- THE MATE IS OFTEN QUIET FIRST. A queen move without check sets the trap. `[C5 L202]`
+- HIS RESIGNATION IS COMMON. The pattern ends games before move thirty. `[C5 L202]`
+- CHOOSE OPENINGS FOR PATTERNS. A pattern you know is worth more than a line you half remember. `[C5 L202]`
+
+## [U065](../../unified-course/lessons/part-05/U065-mate-bannister.md) Bannister's mate
+
+- THE QUEEN TAKES THE SQUARES. She controls every escape except one. `[C5 L205]`
+- THE BISHOP TAKES THE LAST ONE. It mates on that square with check. `[C5 L205]`
+- HIS OWN PIECES DO NOT HELP HIM. The mate often needs no help from them, and sometimes their own pieces block. `[C5 L205]`
+- THE KING IS DRIVEN TO THE EDGE FIRST. A check or a sacrifice puts him there. `[C5 L205]`
+- THE PATTERN IS SIMPLE TO USE. Queen and bishop are enough. `[C5 L205]`
+- THE MATE IS CONCISE. Two or three moves finish the game. `[C5 L205]`
+- ADD IT TO THE TOOLKIT. The lecture calls these patterns dreams you can reverse engineer. `[C5 L205]`
+
+## [U066](../../unified-course/lessons/part-05/U066-mate-blackburne.md) Blackburne's mate
+
+- THE KNIGHT AND THE BISHOP SHARE THE WORK. One takes the escape squares, the other mates. `[C5 L206]`
+- THE OTHER BISHOP HELPS. A second bishop covers the square the first one needs. `[C5 L206]`
+- A QUEEN SACRIFICE OPENS THE DIAGONAL. The queen goes to h3 or h5 and the bishop strikes through. `[C5 L206]`
+- THE ROOK OFFER GAINS THE TEMPO. Attacking his queen while offering the rook buys the move you need. `[C5 L206]`
+- THE MATE IS SHORT AND BRUTAL. Two or three checks finish the game. `[C5 L206]`
+- THE JEROME GAMBIT IS UNSOUND. The lecture calls it one of the worst openings and shows the punishment. `[C5 L206]`
+- KNOW THE PATTERN, NOT THE OPENING. You do not need the gambit to use the mate. `[C5 L206]`
+- HE BUILDS THE POSITION ON PURPOSE. The opening is chosen for this mate. `[C5 L207]`
+- THE BISHOPS CONTROL THE DARK SQUARES. One bishop guards the escapes. `[C5 L207]`
+- THE KNIGHT COMES TO G5. It attacks the squares the bishops need. `[C5 L207]`
+- THE QUEEN COMES TO H5. From there she looks at the king's corner. `[C5 L207]`
+- A SACRIFICE ON H5 OR H2 OPENS THE FILE. His own pawn must take and opens the way. `[C5 L207]`
+- HIS OWN PAWNS BLOCK HIM. The mate often works because he cannot move them back. `[C5 L207]`
+- IT SCORES POINTS IN PRACTICE. The lecture says he wins many fast games with this plan. `[C5 L207]`
+
+## [U067](../../unified-course/lessons/part-05/U067-mate-blindswine.md) Blind swine mate (pigs on the seventh)
+
+- TWO ROOKS ON THE SEVENTH. The pair is called pigs on the seventh, because they eat the pawns. `[C5 L208]`
+- THE NAME COMES FROM JANOWSKI. He called a pair that could not mate blind swine. `[C5 L208]`
+- THE MATE IS THE POINT. The pawns are only the food on the way. `[C5 L208]`
+- FISCHER WON MANY GAMES WITH IT. A rook on the seventh is often enough. `[C5 L208]`
+- THE KING IS DRIVEN TO THE EDGE. The rooks check until he has no square. `[C5 L208]`
+- THE PAWNS HELP. His own pawns block his escape. `[C5 L208]`
+- TAKE THE SEVENTH WHEN YOU CAN. The instinct wins material and games. `[C5 L208]`
+
+## [U068](../../unified-course/lessons/part-05/U068-mate-boden.md) Boden's mate
+
+- TWO BISHOPS CROSS. One cuts the escape squares, the other mates. `[C5 L209]`
+- THE ALARM RINGS EARLY. A bishop cutting escapes is a signal for this mate. `[C5 L209]`
+- THE QUEEN CAN DO THE SAME JOB. She is a rook and a bishop in one. `[C5 L209]`
+- THE FIRST MOVE IS OFTEN QUIET. A small threat or a sacrifice comes before the checks. `[C5 L209]`
+- THE PAWN IS DRAGGED AWAY. That opens the diagonal for the second bishop. `[C5 L209]`
+- BISHOPS ARE VALUABLE. The lecture cites Steinitz on keeping the bishop. `[C5 L209]`
+- LEARN THE SHAPE. Two diagonals and a trapped king are enough. `[C5 L209]`
+
+## [U069](../../unified-course/lessons/part-05/U069-mate-corner.md) The corner mate and the knight that mates
+
+- THE KNIGHT IS THE KILLER. The final check comes from the knight, not from the heavy piece. `[C5 L204]`
+- THE HEAVY PIECE TAKES THE SQUARES. The rook or queen removes the escapes. `[C5 L204]`
+- THE MATE CAN COME FROM FAR AWAY. The lecture says he sees the pattern long before the combination starts. `[C5 L204]`
+- A SACRIFICE CLEARS THE PATH. The queen or rook goes to open the square. `[C5 L204]`
+- THE PIN IS ILLUSORY. A pawn that looks pinned still guards its squares. `[C5 L204]`
+- FORCE THE CHECKS FIRST. Each check limits his replies and shows the next move. `[C5 L204]`
+- TRAIN THE PATTERN, THEN DREAM. Recognition turns a distant idea into a plan you can play. `[C5 L204]`
+- THE KING IS IN THE CORNER. That is the first condition. `[C5 L210]`
+- THE ROOK TAKES ONE SQUARE. It guards the file or the rank beside him. `[C5 L210]`
+- A PAWN TAKES ANOTHER. Even a small pawn can close an escape. `[C5 L210]`
+- A MINOR PIECE MATES. The knight or bishop gives the final check. `[C5 L210]`
+- HIS QUEEN CAN BE IGNORED. The lecture asks whether the threat on your queen matters when mate is available. `[C5 L210]`
+- BE AGGRESSIVE BY DEFAULT. Treat his threats as ordinary moves, not as orders. `[C5 L210]`
+- THE MATE IS OFTEN ONE MOVE. He expects the queen to move; the mate comes instead. `[C5 L210]`
+
+## [U070](../../unified-course/lessons/part-05/U070-mate-cozio.md) Cozio's mate
+
+- THE QUEEN MATES ALONE. One queen is enough for the final check. `[C5 L212]`
+- HIS PIECES TAKE THE SQUARES. The enemy pieces block their own king. `[C5 L212]`
+- HIS PAWNS ARE WALLS. A pawn that cannot move back is a wall. `[C5 L212]`
+- THE QUEEN COVERS THE REST. She takes every square his pieces leave. `[C5 L212]`
+- THE CHECK IS OFTEN ON THE EDGE. The queen mates beside the corner. `[C5 L212]`
+- THE PATTERN HAS A SHAPE. The lecture calls it the dovetail, like two boards joined. `[C5 L212]`
+- USE HIS PIECES AS YOURS. What blocks him helps you. `[C5 L212]`
+- ONE CHECK LIMITS HIM. The rook check on f1 leaves only one square. `[C5 L213]`
+- THE QUEEN DOES THE REST. After the king is fixed, the queen mates alone. `[C5 L213]`
+- CALCULATION FINDS IT. Checking every check is enough, even without the pattern's name. `[C5 L213]`
+- THE PATTERN SAVES TIME. If you know it, you see the mate at once. `[C5 L213]`
+- HIS SQUARES ARE TAKEN BY HIMSELF. Two squares are blocked by his own pieces. `[C5 L213]`
+- THE QUEEN COVERS FOUR. The rest are walls. `[C5 L213]`
+- FORCING MOVES MAKE IT EASY. The more you limit him, the shorter the calculation. `[C5 L213]`
+
+## [U071](../../unified-course/lessons/part-05/U071-mate-damiano.md) Damiano's mate
+
+- THE FORMULA IS THREE THINGS: your QUEEN checks on an open or semi-open file next to his king, YOUR PAWN IS ON THE SIXTH RANK (it covers two escape squares), and the square a KNIGHT'S MOVE from the mating square is occupied by HIS OWN PIECE (L12, L8). `[C1 L104]`
+- THAT LAST PIECE CAN BE A ROOK, A BISHOP OR EVEN HIS QUEEN - never a knight, because a knight there would take your queen (L19). `[C1 L104]`
+- THE QUEEN'S JOB IS THE CHASE ALONG THE FILE: check, he steps, check again, and the mate lands on the same file two or three moves later (L22, L13). `[C1 L104]`
+- THE PAWN IS THE CHEAPEST HELPER IN CHESS: it never moves again, it covers two squares, and it is the reason this mate is 500 years old and still winning (L3, L33). `[C1 L104]`
+- THE WORK IS THE FILE: a rook sacrifice on the back rank drags his king onto the file, or clears the square the queen needs (L41, L38). `[C1 L104]`
+- AND THE NET IS HIS: his own piece on the knight-square and his own pawns around the king do half the work (L62, L37). `[C1 L104]`
+- ONLY TWO PIECES: the QUEEN is the hunter and the guard, the BISHOP is the helper on the same colour diagonal. `[C1 L105]`
+- THE KING IS ALWAYS ON THE EDGE - the pattern is an edge mate, and the queen takes the square next to him along the edge (L12, L13). `[C1 L105]`
+- THE TWO PIECES CONNECT ON A DIAGONAL and cover between them every square around him; the queen also blocks his escape herself (L31, L53). `[C1 L105]`
+- THE MATING SQUARE IS OFTEN GUARDED BY HIM, so the work is REMOVAL: take the knight that defends the pawn, then the queen takes on the edge (L73, L37). `[C1 L105]`
+- THE SECOND TECHNIQUE IS INTERFERENCE: a bishop or rook placed between his queen and the mating square cuts the defence without capturing anything (L38, L72). `[C1 L105]`
+- THE THIRD IS THE OVERLOAD: his queen defends the mate square and also the back rank; give her a second job with a rook on the eighth and the mate square falls (L37, L83). `[C1 L105]`
+- AND PINS DO THE REST: the pawn that guards the mating square is pinned, so it cannot move, and the queen simply takes it (L75, L30). `[C1 L105]`
+- THE PAWN GUARDS THE QUEEN. A pawn on g6 supports her on h7. `[C5 L214]`
+- A ROOK TAKES THE SQUARE. His rook on the first rank cuts one escape. `[C5 L214]`
+- THE PAWN IS THE HERO. A pawn near his king is an attacking piece. `[C5 L214]`
+- PUSH THE PAWNS AT HIS KING. The lecture says this wins many fast games. `[C5 L214]`
+- DO NOT STOP AT MATERIAL. A queen for a rook is nothing if the mate follows. `[C5 L214]`
+- LOOK FOR A STRONGER MOVE. The lecture quotes Damiano: when you see a strong move, look for a stronger one. `[C5 L214]`
+- THE MATE IS SHORT. Two or three moves finish it. `[C5 L214]`
+
+## [U072](../../unified-course/lessons/part-05/U072-mate-david.md) David and Goliath mate, and pawn mates
+
+- A PAWN CAN MATE. The smallest piece delivers the final check. `[C5 L216]`
+- THE PAWN IS AN ATTACKING PIECE. Near his king it is as dangerous as a piece. `[C5 L216]`
+- HIS KING IS SURROUNDED. The other pieces take the escape squares. `[C5 L216]`
+- THE PAWN NEEDS ONE SQUARE. One push with check is enough. `[C5 L216]`
+- KASPAROV SAID IT. A pawn near the enemy king acts like an attacker. `[C5 L216]`
+- THE LITTLE PIECE WINS. The lecture calls the pawn the David of the board. `[C5 L216]`
+- COUNT PAWN MOVES IN THE ATTACK. A pawn push can be the strongest move. `[C5 L216]`
+- THE HUMBLE PAWN MATES. The last check can come from the smallest piece. `[C5 L217]`
+- THE QUEEN IS SACRIFICED ON G7. It pulls his knight or king onto the square and clears the file. `[C5 L217]`
+- ONE PAWN GUARDS THE OTHER. The second pawn supports the one that mates. `[C5 L217]`
+- HIS KING IS IN A BOX. His own pieces take the other squares. `[C5 L217]`
+- THE PAWNS ROUND HIS KING ARE WEAPONS. Do not look only at the pieces. `[C5 L217]`
+- THE MATE IS SHORT. Two or three moves after the sacrifice. `[C5 L217]`
+- NEVER UNDERESTIMATE A PAWN. The lecture repeats this warning. `[C5 L217]`
+- THE F-PAWN STAYS A WEAPON. Even a blocked pawn can mate. `[C5 L218]`
+- THE QUEEN GOES TO G7 WITH CHECK. The sacrifice pulls his king or knight to the square. `[C5 L218]`
+- THE MOVE VACATES A SQUARE. The queen leaves f6, and the knight uses that square. `[C5 L218]`
+- THE KNIGHT CHECKS ON F6. It drives the king back to the corner. `[C5 L218]`
+- THE PAWN TAKES ON G7. That is mate, because the knight guards the square. `[C5 L218]`
+- PIECES CAN VACATE SQUARES FOR EACH OTHER. The lecture adds this to the three golden checks. `[C5 L218]`
+- THE OLD GAMES STILL TEACH. Bird's game of 1850 shows the pattern. `[C5 L218]`
+- Two checks were on the board: the queen capture on a7 and the queen check on g7. `[C8 L212]`
+- The capture on a7 did nothing. There was no follow-up, so it had no spice. `[C8 L212]`
+- The check on g7 was the crushing move. The square g7 is a killer common square between the white knight and the white pawn. `[C8 L212]`
+- The rook had to take the queen on g7. That was the only legal reply. `[C8 L212]`
+- Then the pawn on h6 took on g7, and that was mate. The pawn did the work, not the pieces. `[C8 L212]`
+- Pawns that stand far forward near the enemy king are very dangerous. `[C8 L212]`
+
+## [U073](../../unified-course/lessons/part-05/U073-mate-epaulet.md) Epaulette mate
+
+- THE ROOKS SIT ON HIS SHOULDERS. His own pieces flank the king. `[C5 L219]`
+- THE EPAULETS ARE A LIABILITY. They take the squares he needs. `[C5 L219]`
+- THE QUEEN MATES BETWEEN THEM. She gives check on the square the rooks cannot reach. `[C5 L219]`
+- THE DEFLECTION COMES FIRST. A check pulls his queen away from the mating square. `[C5 L219]`
+- THE KING WALKS INTO IT. The checks drive him to the square where the mate is. `[C5 L219]`
+- CARLSEN SAW IT FROM AFAR. The lecture says he played towards the pattern for many moves. `[C5 L219]`
+- HIS PIECES ARE YOUR WALLS. Count what his rooks block. `[C5 L219]`
+
+## [U074](../../unified-course/lessons/part-05/U074-mate-fool-scholar.md) Fool's mate and Scholar's mate
+
+- IT IS A SHAPE, NOT A MOVE ORDER. The pattern is a queen and a boxed king, not the two-move mate. `[C5 L220]`
+- THE QUEEN NEEDS NO HELP. His own pieces take the escape squares. `[C5 L220]`
+- THE DIAGONAL IS THE REAL TARGET. Any pawn move can open it. `[C5 L220]`
+- THE KING IN THE CENTRE IS THE VICTIM. He cannot castle out of it. `[C5 L220]`
+- PAWN MOVES CREATE WEAKNESSES. The lecture calls it a triangle of death. `[C5 L220]`
+- THE DUTCH DEFENCE CAN ALLOW IT. A weakened diagonal is enough. `[C5 L220]`
+- TAKE THE PATTERN APART. Independence lets you use it in many games. `[C5 L220]`
+- THE MATE IS ON F7. The queen takes the pawn with check. `[C5 L238]`
+- F7 IS THE SOFT SPOT. It is guarded by the king alone. `[C5 L238]`
+- THE BISHOP ON C4 SUPPORTS HER. Two pieces attack the square. `[C5 L238]`
+- THE NAME MEANS A NOVICE. The old word meant a schoolchild. `[C5 L238]`
+- OTHER LANGUAGES HAVE OTHER NAMES. Shepherd's mate and shoemaker's mate are common. `[C5 L238]`
+- COMBINE AND WIN. The lecture says teaming the pieces wins games. `[C5 L238]`
+- IT DOES NOT SCALE UP. Strong players punish it, so do not play it as an opening. `[C5 L238]`
+
+## [U075](../../unified-course/lessons/part-05/U075-mate-greco.md) Greco's mate and the Greco pattern
+
+- THE PATTERN IS A CHECK NEXT TO THE KING. A bishop gives check on h7 and the king must take it. `[C5 L174]`
+- THEN THE KNIGHT CHECKS. The knight goes to g5 and the king is forced out of the corner. `[C5 L174]`
+- THE QUEEN GIVES THE MATE. She mates on h7 or h5, and the pawns hold the squares. `[C5 L174]`
+- THE QUEEN CAN REPLACE THE BISHOP. She works as a bishop and a rook at the same time, so the pattern is the same. `[C5 L174]`
+- THE NAME DOES NOT MATTER. The pattern is what wins the game. `[C5 L174]`
+- COUNT HIS ESCAPE SQUARES. The mate comes when the king has none left. `[C5 L174]`
+- LOOK FOR IT IN EVERY ATTACK. Two pieces near his king are enough to start it. `[C5 L174]`
+- THE BISHOP TAKES AN ESCAPE. It cuts one square beside his king. `[C5 L221]`
+- THE QUEEN TAKES THE REST. She mates on the square the bishop leaves free. `[C5 L221]`
+- TWO PIECES ARE ENOUGH. The pattern needs no more. `[C5 L221]`
+- THE DEFAULT DIAGONAL HELPS. The lecture calls it the diagonal of death. `[C5 L221]`
+- A SACRIFICE CAN OPEN IT. Ripping the pawn away is often enough. `[C5 L221]`
+- IT IS COMMON IN ORDINARY GAMES. The pattern appears often. `[C5 L221]`
+- TRAIN THE SHAPE. Recognize the bishop and queen working together. `[C5 L221]`
+
+## [U076](../../unified-course/lessons/part-05/U076-mate-hook.md) The hook mate
+
+- THE SHAPE IS A HOOK: the ROOK sits at the start of it and checks the king along the rank or file, covering THREE escape squares at once (L51, L13). `[C1 L112]`
+- THE KNIGHT IS THE SECOND ELEMENT: it covers one more square and cannot be taken because a THIRD piece defends it - a pawn, a bishop or the king. `[C1 L112]`
+- THE COUNT IS SIX: two escape squares (call them E1 and E2), the knight's guard, the knight, his king, your rook. `[C1 L112]`
+- THE BLOCKERS CAN BE HIS: his own pawn, rook, bishop or queen on E1 or E2 does your work for you. `[C1 L112]`
+- THE METHOD: force his king onto the square of the hook, then bring the rook to the start of the hook. `[C1 L112]`
+- AND THE HOOK OFTEN COMES IN PAIRS: one knight move creates the same shape on two neighbouring squares, so whichever way he runs the rook mates on the other (L83, L13). `[C1 L112]`
+- WHAT THE SACRIFICES ARE FOR: to clear the file for the rook or to pull the king onto the hook's square - a bishop given on b8, a queen given on a5, a knight given to the bishop that blocks the mate (L41, L38). `[C1 L112]`
+- THE ROOK DELIVERS THE CHECK. It mates beside his king. `[C5 L222]`
+- THE KNIGHT GUARDS THE ROOK. That is why the king cannot take it. `[C5 L222]`
+- A PAWN GUARDS THE KNIGHT. The chain makes the mate solid. `[C5 L222]`
+- ONE OF HIS PIECES BLOCKS HIM. The hook needs that wall. `[C5 L222]`
+- THE SHAPE LOOKS LIKE A HOOK. Rook, knight and pawn form it. `[C5 L222]`
+- IT COMES FROM PAWN PUSHES. The lecture says the h-pawn often makes the hook. `[C5 L222]`
+- LEARN IT AND YOU SEE IT. The pattern is common in practice. `[C5 L222]`
+
+## [U077](../../unified-course/lessons/part-05/U077-mate-killbox.md) Kill box mate
+
+- THERE IS A BOX ROUND HIS KING. Four squares form it. `[C5 L224]`
+- THE QUEEN GUARDS THE ROOK. That is the key of the box. `[C5 L224]`
+- THE ROOK GIVES THE MATE. It checks on the edge of the box. `[C5 L224]`
+- NO CLEVER MOVE IS NEEDED. One check can be enough. `[C5 L224]`
+- THE SHAPE CAN BE BUILT. Play towards the box before the end. `[C5 L224]`
+- IT IS THE RAILROAD PATTERN. The lecture links the two names. `[C5 L224]`
+- RECOGNIZE AND REVERSE ENGINEER. The pattern shows you the aim. `[C5 L224]`
+
+## [U078](../../unified-course/lessons/part-05/U078-mate-legal.md) Legal's trap and Legal's mate
+
+- THE TRAP IS OLD. Legal played it in 1750, and it still works. `[C5 L109]`
+- HIS PIN IS RELATIVE. The knight may move, and the pin does not hold it. `[C5 L109]`
+- THE ANSWER IS A QUEEN SACRIFICE. The queen goes and the mate follows. `[C5 L109]`
+- HIS CAPTURE OPENS YOUR LINES. The queen leaves the diagonal, and the bishop then sees f7. `[C5 L109]`
+- THE MATE IS PURE. Each attacking piece covers one square, and none covers two. `[C5 L109]`
+- ONE IN A HUNDRED. The move rarely works, and you must check it every time. `[C5 L109]`
+- THE LESSON IS AWARENESS. Keep the option open, and calculate it. `[C5 L109]`
+- THE KNIGHT IS PINNED, SO IT IS NOT DEAD. A relative pin does not stop the knight from moving. `[C5 L228]`
+- EXAMINE THE PINNED PIECE. A pin that is only relative is only relative. `[C5 L228]`
+- THE KNIGHT GOES TO E5. It takes a pawn and offers the queen. `[C5 L228]`
+- THE QUEEN IS GIVEN FOR TWO CHECKS. The gift buys the mating attack. `[C5 L228]`
+- THE BISHOP COMES TO F7. That check drives the king to e7. `[C5 L228]`
+- THE KNIGHT MATES ON D5. The second knight and the bishop take the escape squares. `[C5 L228]`
+- BE REBELLIOUS AGAINST A PIN. The lecture urges you to look at the pinned piece's moves. `[C5 L228]`
+
+## [U079](../../unified-course/lessons/part-05/U079-mate-lolli.md) Lolli's mate
+
+- THE QUEEN MATES ON G7. She gives the final check beside the king. `[C5 L229]`
+- A PAWN ON F6 GUARDS HER. The pawn does the supporting work. `[C5 L229]`
+- THE PAWN IS A REAL WEAPON. The lecture says the f-pawn is dangerous near his king. `[C5 L229]`
+- KEEP THE PAWN LURKING. A pawn that waits can mate later. `[C5 L229]`
+- IT IS NAMED AFTER LOLLI. Giambattista Lolli, 1698 to 1769, wrote on the game. `[C5 L229]`
+- THE SHAPE IS SIMPLE. Queen and one pawn are enough. `[C5 L229]`
+- DO NOT PUSH THE PAWN TOO EARLY. The lecture prefers to keep it for the attack or the endgame. `[C5 L229]`
+
+## [U080](../../unified-course/lessons/part-05/U080-mate-maxlange.md) Max Lange's mate
+
+- THE BISHOP AND QUEEN COOPERATE. The bishop takes the escape squares and the queen gives the mate. `[C5 L230]`
+- THE BISHOP ALSO SUPPORTS HER. It guards the queen's square. `[C5 L230]`
+- A DEFLECTION COMES FIRST. A knight check pulls his queen away from the mating square. `[C5 L230]`
+- THE QUEEN MUST NOT BE ATTACKED. His queen must not reach her. `[C5 L230]`
+- THE MATE IS OFTEN ON THE EDGE. The queen mates beside the corner. `[C5 L230]`
+- IT COMES FROM FORCING MOVES. Checks and captures lead to it. `[C5 L230]`
+- PRACTICE THE SHAPE. Bishop and queen together are a team. `[C5 L230]`
+
+## [U081](../../unified-course/lessons/part-05/U081-mate-mayet.md) Mayet's mate
+
+- THE ROOK CHECKS AND THE BISHOP GUARDS. That is the pattern. `[C5 L231]`
+- HIS KING IS SHORT OF SQUARES. That is the engine of the mate. `[C5 L231]`
+- A QUEEN SACRIFICE COMES FIRST. It deflects his queen or rook. `[C5 L231]`
+- THE KILLER SQUARE IS BESIDE HIM. Name it and aim at it. `[C5 L231]`
+- IT IS A SUPPORT MATE TOO. One piece checks, one piece guards. `[C5 L231]`
+- NO POSITIONAL PLAY IS NEEDED. When the mate is there, take it. `[C5 L231]`
+- LOOK FOR IT WHEN HE IS BOXED. A king with few squares is the sign. `[C5 L231]`
+- THE BISHOP HITS HIS QUEEN. That threat asks him a question. `[C5 L232]`
+- THE BISHOP GOES TO F6. It breaks the pawns round his king. `[C5 L232]`
+- THE ROOK COMES TO THE H-FILE. It checks the king from the side. `[C5 L232]`
+- THE PAWN IN FRONT IS A WALL. His own pawn blocks his escape. `[C5 L232]`
+- THE PIN IS NOT REAL. A relative pin does not hold the piece. `[C5 L232]`
+- THE ROOKS DOUBLE UP. Two rooks beat one defender. `[C5 L232]`
+- THE MATE NEEDS NO EXTRA PIECE. Rook and bishop are enough. `[C5 L232]`
+
+## [U082](../../unified-course/lessons/part-05/U082-mate-morphy.md) Morphy's mate
+
+- THE PICTURE: his king in the CORNER, one square beside it occupied by HIS OWN PAWN (h7 for a king on h8), a guard piece of yours on the file, and your BISHOP delivering the mate on the diagonal (L12, L16). `[C1 L106]`
+- THE GUARD IS USUALLY A ROOK, and the queen can be the hunter instead of the bishop: the guard's job never changes - it takes the square the bishop does not cover (L31, L51). `[C1 L106]`
+- THE METHOD IS TWO MOVES: the guard checks on the file or the g-file, forcing the king into the corner, and the hunter takes the square on the diagonal (L41, L22). `[C1 L106]`
+- IT SURVIVES WITHOUT HIS PAWN: a knight or a rook of yours on that square plays the same role, and his own rook blocking it works too (L37, L62). `[C1 L106]`
+- THE VARIANT OUT OF THE CORNER: he can be trapped between two of his own pieces - the lecture mates a king on h7 between his pawn and his rook (L13, L19). `[C1 L106]`
+- THE REAL WORK IS AGAIN THE LINE: a pawn or a piece on your bishop's diagonal must go first, and the lecture does it by sacrifice or by INTERFERENCE (L38, L72). `[C1 L106]`
+- AND THE QUEEN'S DEFENCE OF THE MATE SQUARE IS THE OTHER PROBLEM: cut it with a piece, not by trading queens (L37, L75). `[C1 L106]`
+- THE BISHOP GIVES THE CHECK. That is the mark of this pattern. `[C5 L233]`
+- THE ROOK TAKES THE SQUARES. It controls the escapes beside the king. `[C5 L233]`
+- HIS OWN PAWN CONTAINS HIM. One of his pawns blocks a square. `[C5 L233]`
+- THE OPERA MATE IS DIFFERENT. There the rook checks and the bishop guards. `[C5 L233]`
+- THE TWO NAMES ARE OFTEN CONFUSED. The lecture tells them apart. `[C5 L233]`
+- THE PATTERN IS OLD AND FAMOUS. It comes from Morphy's games. `[C5 L233]`
+- KNOW THE DIFFERENCE AND YOU SEE BOTH. The checking piece is the key. `[C5 L233]`
+
+## [U083](../../unified-course/lessons/part-05/U083-mate-opera.md) The Opera mate
+
+- THE ROOK GIVES THE CHECK. The bishop guards the rook's square. `[C5 L234]`
+- THE BISHOP TAKES AN ESCAPE. That is its job in this pattern. `[C5 L234]`
+- THE KILLER SQUARE IS ON THE EIGHTH. The rook mates there. `[C5 L234]`
+- A SACRIFICE OPENS THE LINE. The queen or a piece is given. `[C5 L234]`
+- MORPHY'S GAME SHOWS IT. The opera game finished with this mate. `[C5 L234]`
+- TAKE THE PATTERN APART. The pieces and squares matter, not the name. `[C5 L234]`
+- LOOK FOR TWO PIECES ON ONE SQUARE. That is the common square idea. `[C5 L234]`
+
+## [U084](../../unified-course/lessons/part-05/U084-mate-pillsbury.md) Pillsbury's mate
+
+- TWO PIECES, TWO JOBS: the ROOK is the hunter, the BISHOP guards the two escape squares. `[C1 L107]`
+- THE PRE-CONDITIONS ARE THREE: HIS PAWN ON g7 (b7) IS GONE, the file is open for your rook, and the king is shut in by his own two pawns and his own rook (L62, L35). `[C1 L107]`
+- THE FINISH IS A SHORT SEQUENCE: rook to the open file with check, he blocks with a queen or bishop, you take the blocker, and the same rook mates (L22, L75). `[C1 L107]`
+- THE BISHOP'S SQUARE IS THE WHOLE PATTERN: c6 (or the mirror) is where it guards both squares. `[C1 L107]`
+- IF HIS ROOK SITS IN THE CORNER the bishop takes the shorter diagonal (h6-f8, guarding g7 and g8; or a6-c8). `[C1 L107]`
+- AND THE FILE OFTEN HAS TO BE OPENED BY SACRIFICE - a queen given on c6 to remove the guard, then the rook arrives (L41, L38). `[C1 L107]`
+- THE ROOK COMES TO G1. It deflected the queen away first. `[C5 L235]`
+- THE BISHOP MATES ON G7. The rook supports her from the first rank. `[C5 L235]`
+- A DEFLECTION COMES FIRST. His queen must leave the mating square. `[C5 L235]`
+- THE BISHOP ALSO TAKES SQUARES. It cuts the king's flight. `[C5 L235]`
+- THE PATTERN CAME FROM ANALYSIS. Pillsbury did not play it in the game; it was found after. `[C5 L235]`
+- HE PLAYED BLINDFOLD. The game was one of many at the same time. `[C5 L235]`
+- CHECK THE QUEEN'S CHECKS. A queen check is a high priority move. `[C5 L235]`
+
+## [U085](../../unified-course/lessons/part-05/U085-mate-railroad.md) The train (railroad) mate
+
+- THE PICTURE: your QUEEN on one file and your ROOK on the next one are the two TRACKS; his king stands on the file between them - the train car - and he can only move along it (L16, L12). `[C1 L113]`
+- THE MARCH IS FORCED: the rook checks from its track, he steps one square along his file, the queen checks from hers, he steps again. `[C1 L113]`
+- THE MATE SQUARE IS ON THE EDGE, and the last move is the queen arriving beside the king while the rook guards her - the lecture calls the rook her guard, not her partner (L51, L31). `[C1 L113]`
+- OFF THE EDGE IT NEEDS A THIRD PIECE to cover the square outside the track - the same rule as the coffin mate (L109, L37). `[C1 L113]`
+- IT ALSO RUNS ALONG A RANK: the tracks can be two ranks, the king walks sideways, and he is mated on the file instead (L43, L35). `[C1 L113]`
+- AND THE KING MAY TRY TO HIDE behind a pawn or a piece standing on his track: then the queen simply takes it, and that capture IS the mate (L73, L19). `[C1 L113]`
+- THE FIRST MOVE IS OFTEN A SACRIFICE to get him onto the track at all - a bishop given on b7, a rook given to remove the pawn on g7 (L41, L38). `[C1 L113]`
+- IT IS A PROCESS, NOT A SHAPE. The lecture calls it a way of mating. `[C5 L236]`
+- TWO PARALLEL TRACKS. The rook and queen cut the board like rails. `[C5 L236]`
+- THE KING IS DRAGGED UP THE BOARD. Each check takes one rank. `[C5 L236]`
+- FORCE HIM WITH EVERY CHECK. He has no time to defend. `[C5 L236]`
+- IT IS FAST AND SAFE. Good when the clock is short. `[C5 L236]`
+- THE KING CANNOT CROSS THE TRACKS. The second piece covers the file. `[C5 L236]`
+- LEARN THE ORDER OF THE CHECKS. The sequence is the pattern. `[C5 L236]`
+
+## [U086](../../unified-course/lessons/part-05/U086-mate-reti.md) Reti's mate
+
+- THE QUEEN IS GIVEN ON D8. The sacrifice pulls the king out. `[C5 L237]`
+- THE BISHOP CHECKS WITH DISCOVERY. The rook behind it gives the second check. `[C5 L237]`
+- DOUBLE CHECK FORCES THE KING TO MOVE. He cannot block both lines. `[C5 L237]`
+- THE BISHOP MATES ON D8. It mates with the rook's support. `[C5 L237]`
+- IT CAME FROM A REAL GAME. Reti beat Tartakower with it in Vienna. `[C5 L237]`
+- THE GAME MADE THE PATTERN. Some games create the names. `[C5 L237]`
+- CHECK EVERY CHECK. The forcing moves show the way. `[C5 L237]`
+
+## [U087](../../unified-course/lessons/part-05/U087-mate-swallow.md) Swallow's tail mate
+
+- TWO DIAGONALS FORM A TRIANGLE. The king is between them. `[C5 L240]`
+- THE KING HAS TWO WALLS. His own pieces make one, your piece the other. `[C5 L240]`
+- THE QUEEN MATES INSIDE. She checks on the square the walls leave. `[C5 L240]`
+- IT LOOKS LIKE A TABLE. The French gridiron has a round top and two columns. `[C5 L240]`
+- IT IS CLOSE TO THE EPAULET. If the king stood one square back, the same pieces would be epaulettes. `[C5 L240]`
+- THE NAME COMES FROM REAL LIFE. The lecture likes these pictures. `[C5 L240]`
+- COUNT THE WALLS, NOT THE NAME. Two walls and one check are enough. `[C5 L240]`
+
+## [U088](../../unified-course/lessons/part-05/U088-mate-triangle.md) The triangle mate
+
+- THE TRIANGLE HAS THREE VERTICES: your QUEEN, your ROOK and his KING. `[C1 L115]`
+- THE FOURTH ELEMENT IS THE ESCAPE SQUARE F, always a KNIGHT'S MOVE from the queen or the rook. `[C1 L115]`
+- IF HIS PIECE IS NOT THERE, YOUR PIECE MUST GUARD THAT SQUARE. `[C1 L115]`
+- THE ROLES: the ROOK sits at vertex T and is the queen's helper, guarding two squares; his KING is vertex R; the QUEEN mates from the third vertex D and guards as she mates (L51, L12). `[C1 L115]`
+- THE ORDER MATTERS AND THE LECTURE INSISTS ON IT: F first, then the rook to T forcing the king onto R, and the queen to D last. `[C1 L115]`
+- THE QUEEN'S SQUARE IS READ FROM THE ROOK'S: once the rook is on T and the king on R, there is exactly one queen square that covers the rest (L43, L35). `[C1 L115]`
+- THE SACRIFICES ARE ALL THE SAME KIND: a rook given on f8 to pull the king to g7, a knight given on c5 to open b6, a queen given on e8 - each one only moves a piece onto a vertex (L41, L87). `[C1 L115]`
+- THREE SQUARES FORM A TRIANGLE. The king is inside it. `[C5 L241]`
+- THE QUEEN CHECKS ON ONE CORNER. She mates on the square his pieces leave. `[C5 L241]`
+- HIS OWN PAWN TAKES A SQUARE. That is the third side of the triangle. `[C5 L241]`
+- THE RAILROAD BUILDS IT. The checks drive him into the shape. `[C5 L241]`
+- THE KILL BOX USES THE SAME IDEA. Two corners and a wall. `[C5 L241]`
+- DO NOT COLLECT NAMES. Use the squares, not the label. `[C5 L241]`
+- TRAIN IT OFF THE CLOCK. Learn it away from real games. `[C5 L241]`
+
+## [U089](../../unified-course/lessons/part-05/U089-mate-vukovic.md) Vukovic's mate
+
+- THE LINE IS THREE PIECES IN A ROW: his KING (R), your ROOK (T), your KNIGHT (C) - always read in that order, always on ONE line, a file or a rank (L16, L13). `[C1 L114]`
+- THE ROOK IS THE HUNTER and also guards the squares along the line; the KNIGHT takes the squares beside the king that the rook cannot (L31, L8). `[C1 L114]`
+- THE ROOK NEEDS A HELPER OR IT IS TAKEN: the king is the usual one, but a pawn, a bishop or any piece works. `[C1 L114]`
+- THE PATTERN IS FLEXIBLE: it works with his king on the edge, in the corner, and even in the middle of the board - in the middle you also need the two squares a knight's jump from your rook occupied or guarded (L43, L35). `[C1 L114]`
+- THE ORDER OF ARRIVAL IS FIXED: first the king onto R, then the knight onto C (often with a check), and the ROOK LAST - it is the piece that finishes the line and delivers the mate (L22, L40). `[C1 L114]`
+- SACRIFICES ARE THE DOOR: a queen given on h6 to drag the king onto the line, a knight given to open the diagonal, and the discovered double check is the commonest way to the C square (L41, L82). `[C1 L114]`
+- AND ONE SQUARE OF THE LINE can be a PIN or an interference: the knight on C sometimes also cuts the defender's line to the mating square (L75, L38). `[C1 L114]`
+- NO ENEMY PIECE IS USED. The mate works without his help. `[C5 L242]`
+- THE KNIGHT COVERS THE ESCAPES. It takes two key squares. `[C5 L242]`
+- THE ROOK CHECKS ON THE EDGE. It mates beside the king. `[C5 L242]`
+- THE ROOK IS GUARDED. A pawn or the king can hold it. `[C5 L242]`
+- IT IS NAMED AFTER VUKOVIC. His book The Art of Attack in Chess explains such mates. `[C5 L242]`
+- THE NAME HONOURS A WRITER. Some patterns honour players, this one honours a teacher. `[C5 L242]`
+- THE FUNCTION COMES FIRST. The pieces and squares matter most. `[C5 L242]`
+- THE KNIGHT AND ROOK DO IT ALONE. No block from his own pieces is needed. `[C5 L243]`
+- THE KNIGHT TAKES TWO SQUARES. That is why the king has no step. `[C5 L243]`
+- THE ROOK IS HELD BY A PIECE. The bishop or a pawn guards it. `[C5 L243]`
+- THE PIN IS NOT REAL. A relative pin does not stop the guard. `[C5 L243]`
+- HIS KING IS SWEPT ACROSS THE BOARD. The attack drives him first. `[C5 L243]`
+- THE MATE ENDS THE GAME. No counterplay is left. `[C5 L243]`
+- THINK IN SQUARES. The name only helps you remember the shape. `[C5 L243]`
+- FISCHER USED IT. The Game of the Century, Byrne 1956, ends with this shape. `[C5 L244]`
+- THE KNIGHT TAKES TWO SQUARES. The king has no step. `[C5 L244]`
+- THE ROOK IS HELD IN PLACE. The bishop guards it. `[C5 L244]`
+- NO ENEMY PIECE HELPS. The mate needs none of his pieces. `[C5 L244]`
+- HIS KING WAS SWEPT ACROSS THE BOARD. The attack began much earlier. `[C5 L244]`
+- THE GAME IS A LESSON. The lecture says every player should know it. `[C5 L244]`
+- THE PATTERN HONOURS A WRITER. Vukovic's book explains the attack. `[C5 L244]`
+
+## [U090](../../unified-course/lessons/part-05/U090-mate-fitted.md) The fitted mate
+
+- THE SHAPE, IN THREE PARTS: the enemy king sits on the SEAT; two squares next to it are blocked, and they are blocked by HIS OWN PIECES - the two REAR WHEELS; your queen takes the FRONT WHEEL, on a diagonal facing the king, with one helper piece covering the last escape squares (L12). `[C1 L100]`
+- THE QUEEN MUST SIT ON THE DIAGONAL WITH THE KING, and the helper is what makes her safe there: a pawn, a rook, a knight - any piece that covers the square the king would step to (L31). `[C1 L100]`
+- ONE EXCEPTION MATTERS: the rear wheels cannot be a knight, because a knight on that square could capture your queen. `[C1 L100]`
+- THE METHOD IS TWO MOVES: force his king onto the seat, then bring the queen to the front wheel. `[C1 L100]`
+- THE WORK IS OFTEN DONE BY A SACRIFICE: a rook given on b6 to clear a7, a queen given on g7 to pull the king onto the seat, a pawn pushed to force the capture. `[C1 L100]`
+- AND THE SHAPE IS COMMON BECAUSE HE BUILDS IT HIMSELF: pawns around his king and pieces defending each other are exactly the two rear wheels (L62, L35). `[C1 L100]`
+- THE SAME TRICYCLE, ONE SUBSTITUTION: instead of his own pieces blocking the two squares beside the king, YOUR BISHOP controls both of them. `[C1 L101]`
+- OFTEN THE BISHOP CONTROLS ONLY ONE and a knight is the helper on the other. `[C1 L101]`
+- THE MIDDLE OF THE BOARD WORKS TOO: with two such shapes available the king must choose a seat, and both choices are mate - the point of the exercise where a queen on g5 decides (L13, L16). `[C1 L101]`
+- THE FORCING MOVES ARE THE SAME AS IN L100: checks and sacrifices that bring the king onto the square the bishop already covers - a bishop given on c7, a pawn pushed to g4 (L41, L22). `[C1 L101]`
+- THE BISHOP MUST BE FREE: a rook or pawn standing on his diagonal blocks the whole mate, so clearing that line is often the first move of the combination - even at the price of a rook (L38, L72). `[C1 L101]`
+- AND THE QUEEN STILL NEEDS HER HELPER: with the bishop holding two squares, the helper covers the ones the queen does not (L19, L12). `[C1 L101]`
+
+## [U091](../../unified-course/lessons/part-05/U091-mate-staircase.md) The staircase mate
+
+- A DIAGONAL IS A STAIRCASE. The king can climb one step or go down one step, and several staircases cross the board, so at every moment he is choosing which ladder to be on (L16 for the rook version on ranks). `[C1 L102]`
+- THE QUEEN ALWAYS WALKS BESIDE THE LADDER, never on it: she takes the square that pushes him one step up or down, and follows him rung by rung (L12, L22). `[C1 L102]`
+- THE ESCORT IS A BISHOP, and it stands on the OTHER colour from the ladder: a light-square staircase means queen and bishop work the dark squares (L49, L53). `[C1 L102]`
+- THE HOLE IN THE NET IS THE KNIGHT'S JUMP. The queen does not control the squares a knight's move from her, so the last-rung mate needs those squares occupied by HIS OWN pieces - the lecture insists on this twice (L8, L19). `[C1 L102]`
+- THE TECHNIQUE IS A CHASE, NOT A COMBINATION: check, he steps, check again, until the last rung where the bishop and his own pieces complete the box (L13, L16). `[C1 L102]`
+- AND THE BISHOP CAN DELIVER THE MATE ITSELF: when the diagonal is clear and the king is on the right square, the bishop is the hunter, and the queen's last check is only the door (L49, L19). `[C1 L102]`
+- WHEN A PIECE BLOCKS THE QUEEN'S CONNECTION WITH THE BISHOP, the first move is a SACRIFICE to clear the diagonal - a knight or a rook given so the two pieces finally meet (L38, L73). `[C1 L102]`
+
+## [U092](../../unified-course/lessons/part-05/U092-mate-crossbow.md) The crossbow mate
+
+- THE SHAPE IS A CROSSBOW: his king sits at one tip of the bow and your queen at the other, a KNIGHT'S MOVE away from the king (L100, L102). `[C1 L103]`
+- THE QUEEN THEN CONTROLS FOUR ESCAPE SQUARES - and four is all she can do, because one square is a knight's jump from her and she does not cover it (L8, L19). `[C1 L103]`
+- THE BISHOP AT THE BASE CLOSES THAT ONE SQUARE. It can be near the bow or far along the same diagonal; if it is far, the last square needs one more helper - a second piece or his own (L49, L31). `[C1 L103]`
+- IN THE MIDDLE OF THE BOARD IT STILL WORKS, with more pieces: the king himself, a rook, a pawn can each close one square of the net (L13, L16). `[C1 L103]`
+- THE METHOD: put the queen on one tip (forcing check), he must move to the other tip, and the bishop takes the base. `[C1 L103]`
+- CLEARING THE BASE IS OFTEN THE REAL WORK: a rook is given on the bishop's diagonal, and only then does the bishop arrive (L38, L73). `[C1 L103]`
+- AND THE KING CAN BE HERDED: a check that takes the last square away, then the queen moves to the tip while the bishop takes the base - the lecture's exercises are all this one rhythm (L13, L87). `[C1 L103]`
+
+## [U093](../../unified-course/lessons/part-05/U093-mate-coffin.md) The coffin mate
+
+- THE BOX IS THREE BY THREE, with his king inside it and your QUEEN and ROOK inside it too. `[C1 L108]`
+- THE RULE THAT MAKES IT WORK: queen and rook must be CONNECTED BY A DIAGONAL. `[C1 L108]`
+- THE ROLES: the ROOK mates and guards one escape square; the QUEEN guards three and is the helper standing a knight's move from the mating square (L31, L19). `[C1 L108]`
+- THE MATING SQUARE IS A KNIGHT'S MOVE FROM THE QUEEN. That single fact tells you where both pieces go: put the queen, then read the square (L43, L100). `[C1 L108]`
+- OFF THE EDGE IT NEEDS ONE MORE THING: the square just outside the box must be controlled by a third piece of yours, or occupied by one of HIS pieces. `[C1 L108]`
+- AND ONE EXCEPTION: the blocker may not be HIS BISHOP OR QUEEN, because those two can capture your hunting rook. `[C1 L108]`
+- THE METHOD: get the queen inside the box, drive the king onto the mating square, and bring the rook in on the diagonal (L22, L41). `[C1 L108]`
+- WHAT THE SACRIFICES ARE FOR: the box is often right and the lines are not. `[C1 L108]`
+- SAME BOX, DIFFERENT ADDRESS: the mating square is inside the board, so the square just outside the box is always the deciding detail (L108, L13). `[C1 L109]`
+- THAT SQUARE IS CLOSED IN ONLY TWO WAYS: one of YOUR pieces controls it, or one of HIS pieces stands on it. `[C1 L109]`
+- THE QUEEN DOES THE SUMMONING: her check leaves exactly one square, and that square is the mating square a knight's move from her (L22, L87). `[C1 L109]`
+- SOMETIMES THE FIRST JOB IS TO PUSH HIS ROOK OUT of the box and onto the escape square: a check on h6 forces the rook to block there, and the box is closed with his own piece (L41, L73). `[C1 L109]`
+- THEN THE KING IS SUMMONED AND THE ROOK ENTERS ON THE DIAGONAL - the same two-move rhythm as L108, only played in the middle of the board (L100). `[C1 L109]`
+- AND THE PATTERN IS FLEXIBLE: the lecture mates a king on d4, on g5, on e5, on b6 - the box moves with the king, the geometry does not (L43, L35). `[C1 L109]`
+
+## [U094](../../unified-course/lessons/part-05/U094-mate-box.md) The box mate
+
+- THE KING MAKES THE BOX. Your king takes the squares and the rook gives the check. `[C5 L186]`
+- IT IS A KING AND ROOK MATE. The pattern is the same as the basic ending, only it comes in the middlegame. `[C5 L186]`
+- THE OPPOSITION HELPS. When the kings face each other, his king must give way. `[C5 L186]`
+- THE ROOK CUTS THE BOARD. A rook on the fifth rank holds him in the box. `[C5 L186]`
+- ONE SQUARE AT A TIME. The box gets smaller, and the mate comes at the end. `[C5 L186]`
+- THE KING IS NOT ONLY A TARGET. Your king is a fighting piece here. `[C5 L186]`
+- COUNT THE SQUARES. When his king has two squares, the box is ready. `[C5 L186]`
+
+## [U095](../../unified-course/lessons/part-05/U095-mate-support.md) The support mate and the common-square mate
+
+- TWO PIECES MAKE THE MATE. One gives the check and the other guards the piece that gives it. `[C5 L187]`
+- THE QUEEN IS THE BEST SCORER. A queen next to his king with one guard is the most common mate in the middlegame. `[C5 L187]`
+- LOOK AT THE SQUARES AROUND HIS KING. Every square there is a possible mating square. `[C5 L187]`
+- KEEP THE QUEENS ON. A queen trade takes your best attacking piece away. `[C5 L187]`
+- IT IS THE MOST COMMON MATE. Most fast games end with this pattern. `[C5 L187]`
+- THE GUARD CAN BE A PAWN. A pawn next to the queen is often enough. `[C5 L187]`
+- IT IS SIMPLE, SO DO NOT IGNORE IT. Look for it in every attack. `[C5 L187]`
+- ONE PIECE MATES, ONE GUARDS. Two pieces on the same square are enough. `[C5 L215]`
+- THE QUEEN IS USUALLY THE ONE. She mates; the bishop or knight guards. `[C5 L215]`
+- HIS OWN PIECES CAN BE THE GUARD. Take his squares and add yours. `[C5 L215]`
+- THE FIRST MOVE IS A CHECK. It drives the king and brings the guard closer. `[C5 L215]`
+- THE COMMON SQUARE IS THE KEY. Name the square and put two pieces on it. `[C5 L215]`
+- THIS IS THE MOST COMMON MATE. Most games end here, not with a rare pattern. `[C5 L215]`
+- DO NOT CHASE NAMES. The squares matter more than the label. `[C5 L215]`
+
+## [U096](../../unified-course/lessons/part-05/U096-mate-xray.md) The X-ray that becomes a mate
+
+- SEE THE X-RAY FIRST. The bishop looks through a piece to the square behind it. `[C5 L203]`
+- IMAGINE THE ROOK AND QUEEN ON THE FILE. If they were there, the mate would be real. `[C5 L203]`
+- MOVE TOWARDS THE DREAM. Each move should bring one piece closer. `[C5 L203]`
+- THE FIRST MOVE OFTEN ATTACKS. A small threat gains the tempo for the big idea. `[C5 L203]`
+- THE X-RAY BECOMES REAL ON H8. When the file opens, the mate appears. `[C5 L203]`
+- HIS EXPECTATION IS YOUR WEAPON. He prepares for a normal move and misses the pattern. `[C5 L203]`
+- PATTERNS LET YOU DREAM. Practice turns a hope into a calculation. `[C5 L203]`
+
+## [U116](../../unified-course/lessons/part-07/U116-calc-eval-one.md) Calculation and evaluation are one skill
+
+- CALCULATION IS THE AWARENESS YOU BUILD MOVE BY MOVE. You start with a guess about his weakness and the lines test it. `[C5 L12]`
+- THE FORCING MOVES GIVE THE MOST AWARENESS FOR THE LEAST WORK. `[C5 L12]`
+- A QUIET MOVE GIVES THE LEAST. It leaves him many answers, so it costs the most time for the least information. `[C5 L12]`
+- EACH HALF MOVE CAN OPEN A NEW SQUARE. When a piece leaves a square or a pawn moves, look at what it now allows. `[C5 L12]`
+- A DOWNSIDE CAN TURN OUT TO BE PROTECTED. Calculation is how you find that out before you commit a piece. `[C5 L12]`
+- AN UNPROVEN DOWNSIDE IS ONLY A CANDIDATE. Keep it on your list and let the lines decide whether it is real. `[C5 L12]`
+- AN EVALUATION IS A SHORTCUT THAT SAVES CALCULATION. It tells you when a line is good enough to stop looking at it. `[C5 L13]`
+- AN EVALUATION YOU DID NOT TEST CAN BE WRONG. A king that looks safe and a queen that looks stranded are guesses until a line is checked. `[C5 L13]`
+- WHO IS TO MOVE CHANGES THE EVALUATION. The same position is good or bad depending on the side that starts. `[C5 L13]`
+- COUNT MATERIAL FIRST, THEN KING SAFETY. Those two decide most positions; piece activity and pawn structure come after them. `[C5 L13]`
+- WHEN HE HAS NO COUNTERPLAY, YOUR CALCULATION CAN STOP. No checks and no threats is a full stop, not a guess. `[C5 L13]`
+- PROVE IT WITH TACTICS WHEN YOU CAN. Calculation gives the truer answer than an opinion about the structure. `[C5 L13]`
+- STOP WHEN THE POSITION IS CLEAR (KRASENKOW). Michal Krasenkow advises you to calculate in sharp positions and to stop when the position can be judged or when more lines cannot change your move. `[C5 L13]`
+- A VARIATION IS A LINE THAT COULD HAVE HAPPENED. It answers a why about the game: why this move, why he resigned. `[C5 L15]`
+- THE MAIN LINE IS WHAT WAS PLAYED AND THE VARIATIONS ARE THE REST. `[C5 L15]`
+- A RESIGNATION IS EXPLAINED BY A VARIATION. Show the line he saw: the material loss or the mate. `[C5 L15]`
+- A PAWN MOVE IS THE MOMENT TO ASK WHY. A pawn cannot go back, so the move needs a reason and the variation gives it. `[C5 L15]`
+- TWO LINES ARE ENOUGH TO TEST A MOVE. One shows his best answer, one shows the alternative; more lines add little. `[C5 L15]`
+- CHECK THE LINE WITH AN ENGINE, NOT FROM MEMORY. The point is the truth about the position, not the story about it. `[C5 L15]`
+- A HUMAN CANNOT CHECK EVERY MOVE, SO THE LIST MUST BE SHORT. Five to seven items is the most you can carry in a game. `[C5 L34]`
+- THE LIST IS CHECKS, THEN ATTACKS ON THE QUEEN, THEN CAPTURES. `[C5 L34]`
+- EVERY ITEM MUST PAY FOR ITSELF. A move that costs a minute and gives no information is a waste of mental energy. `[C5 L34]`
+- A FORCING SEQUENCE IS EASIER TO COUNT BECAUSE HIS REPLIES ARE FEW. `[C5 L34]`
+- A DEFLECTION LEAVES HIS GUARD SQUARE EMPTY. The rook that leaves the back rank is the weakness you then use. `[C5 L34]`
+- THE BACK RANK IS THE SQUARE THAT WEAKENS MOST OFTEN. Count the rank before you give material. `[C5 L34]`
+- MENTAL ENERGY IS PART OF THE GAME. A tired player stops after the second check and misses the one that wins. `[C5 L34]`
+- Calculation and evaluation are one job. Count each line to its end, then judge the last position: material, king safety, activity, pawns. `[C8 L1]`
+- Every move has a strength and a weakness at the same time. The weakness is the square or the line that the move stopped covering. `[C8 L1]`
+- When the opponent's last move leaves a weakness, the punishing move is forcing: a check, a capture or a mate threat. `[C8 L1]`
+- A sacrifice is an exchange, not a gift. Count what the line buys: an open file, a pawn break, a home for a piece, a safer king. `[C8 L1]`
+- A pawn given for a square is paid back when the piece on that square becomes active. `[C8 L1]`
+- Your own last move has the same kind of weakness as the opponent's. `[C8 L1]`
+- Kotov's candidate moves give discipline, but not accuracy. Humans tire and miss, and a list of candidates does not fix that. `[C8 L9]`
+- Do not try to calculate like an engine. Look for forcing moves that keep the line short and the error small. `[C8 L9]`
+- Chess is not only calculation. Positional play, prevention and small advantages win many games. `[C8 L9]`
+- Use the variations you calculated as information. When a line fails, name the missing ingredient and look for the move that supplies it. `[C8 L9]`
+- Spend calculation where the return is high: a critical position, a forced line, an opponent's error. `[C8 L9]`
+- Tactics flow from a better position. Calculation from a bad position is mostly hope. `[C8 L9]`
+
+## [U117](../../unified-course/lessons/part-07/U117-calc-calm.md) Do not panic: calculate
+
+- A threat is a reason to calculate, not a reason to retreat. List the forcing moves before you choose the passive one. `[C8 L2]`
+- A defender who is losing calculates before resigning. The position is lost only when every line loses. `[C8 L2]`
+- Do not recapture on reflex. The recapture is one line among several, and it is the line the opponent has prepared. `[C8 L2]`
+- A line that wins material is not a good line if it leaves the opponent enough counterplay to hold. `[C8 L2]`
+- Deep calculation costs clock time. Save the long lines for long time limits; in a fast game check the forcing moves and play the safe move. `[C8 L2]`
+- Calculation in the opening is a shield: check the opponent's checks and captures before you take a pawn. `[C8 L2]`
+- Intuition can frighten you. A pin or an attack on your queen feels worse than the position really is. `[C8 L34]`
+- Do not resign. A resignation cannot be taken back, and a calculation costs a minute. `[C8 L34]`
+- Count the captures first. In the transcript they lose material, and a capture that only loses a piece is not a resource. `[C8 L34]`
+- With few resources left, the checks come first. There was only one check on the board. `[C8 L34]`
+- One check can change everything. It forced a choice, and every choice lost material. `[C8 L34]`
+- After the reply, look at what the reply stopped guarding. The queen that took a piece stopped guarding d4. `[C8 L34]`
+- The position looked lost. The rook had to be taken, and the attack looked finished. `[C8 L113]`
+- The opponent's knight check on h6 also hit the rook on f8, so two things were under attack at once. `[C8 L113]`
+- The only legal move was the queen capture on h6. It was calculated with care, because it lost the queen. `[C8 L113]`
+- The opponent did not take the queen with the bishop, because the recapture won material. `[C8 L113]`
+- The reply check created a weakness: f1 was unprotected. The rook capture on f1 was mate. `[C8 L113]`
+- So do not resign. Take the forced capture, then check all the checks. `[C8 L113]`
+- The position looked bad. The checks were calculated before any panic. `[C8 L136]`
+- Only one check existed: the rook on f1. It took the h2 square from the king, so the king had few options. `[C8 L136]`
+- If the king took the rook, the queen check won the queen. The two passed pawns decided the game after that. `[C8 L136]`
+- If the king went to g2 instead, the rook stayed and the queen check still won the queen. `[C8 L136]`
+- So one check won in both lines, and the material was enough. `[C8 L136]`
+- The king's squares were counted first, and that is what made the check strong. `[C8 L136]`
+- The checks were listed and dropped, because the file that opened did not lead to a weakness that could be reached. `[C8 L156]`
+- The captures were listed. The rook capture on d3 stayed, because the queen reply weakens the rank and the checks reach the king. `[C8 L156]`
+- A queen check on e1 was blocked by the defensive squares, and the check on f1 was mate. `[C8 L156]`
+- The major threats were listed, and they include an attack on the enemy queen. `[C8 L156]`
+- The move was the pawn to e2. It made a killer square on e1, and if the queen was taken, the pawn took back and mated. `[C8 L156]`
+- So the threat was bigger than the loss of the queen, and the position was winning. `[C8 L156]`
+- Black was up material and under attack at the same time. The right answer was still to start with the checks. `[C8 L203]`
+- Two checks were there: the queen check on c1 and the queen capture on b1. `[C8 L203]`
+- The queen capture on b1 had spice: it made the whole back rank weak. `[C8 L203]`
+- After that check there were no checks left, and the only capture lost the bishop. `[C8 L203]`
+- The bishop move to a6 was the best of the three. It attacked the queen and kept the position under control. `[C8 L203]`
+- The result was a simplified position with the exchange and a pawn for black. `[C8 L203]`
+
+## [U118](../../unified-course/lessons/part-07/U118-calc-stakes.md) Lower the stakes of your errors; know when the position is critical
+
+- A MOVE THAT CANNOT BE TAKEN BACK NEEDS A GOOD REASON. A queen sent away from the king cannot return to defend him. `[C5 L39]`
+- A MOVE THAT KEEPS YOUR PIECES HEALTHY IS OFTEN THE BEST MOVE. `[C5 L39]`
+- A RELATIVE PIN KEEPS AN OPTION OPEN. It lets you trade queens and end the attack when you want to. `[C5 L39]`
+- A LONG THINK ON A POISONED PAWN IS OFTEN A BAD INVESTMENT. If he spent half an hour there, he did not plan to take it. `[C5 L39]`
+- A CENTRAL MOVE CAN CARRY HIDDEN TACTICS. Pieces with power create threats that are not visible at first. `[C5 L39]`
+- THE BASIC FORK IS EASIER TO MISS THAN THE BRILLIANT MOVE. Check the simple captures before you admire your plan. `[C5 L39]`
+- TIME ON THE CLOCK IS PART OF THE CALCULATION. A move you refuse in principle saves half an hour. `[C5 L39]`
+- A KEY MOMENT IS A MOMENT THAT DESERVES TIME. The triggers are: you do not know what to play, there are several captures, a piece is aligned with another, a threat against you exists, the opponent played something unexpected, the position just changed, or you are about to give material. `[C7 L9]`
+- INTUITION GOES FIRST. Say the move your eye likes, look at it for a moment, and if it holds, play it fast. `[C7 L9]`
+- THE QUICK INVENTORY COMES NEXT: loose pieces, alignments, the exposed king, your most active piece, your weakest pawn. `[C7 L9]`
+- CANDIDATE MOVES COME IN A FIXED ORDER: checks, then captures, then threats, then one safe move. `[C7 L9]`
+- CALCULATE THE MOST FORCING CANDIDATE FIRST and go one move past the end of the line. `[C7 L9]`
+- VERIFY BEFORE YOU LET GO. If the line fails or the clock runs low, play the safe move. `[C7 L9]`
+- A TRANSITION IS A CHANGE OF ROOM OR OF MATERIAL: the castle, the queen trade, the first sacrifice, the king that starts to walk. `[C7 L11]`
+- AT A TRANSITION THE OLD PLAN IS VOID AND THE OBJECTIVES CHANGE. `[C7 L11]`
+- THE MOST COMMON TRANSITION IS THE QUEEN TRADE. The moment the queens leave, the king becomes a fighting piece and room three rules apply. `[C7 L11]`
+- THE SECOND IS THE CASTLE OF THE OPPONENT. Once his king is safe, the attacks on the center stop working and room two work starts. `[C7 L11]`
+- THE THIRD IS A CHANGE OF MATERIAL: a sacrifice, a two-for-one, a passed pawn created. `[C7 L11]`
+- A TRANSITION ALSO CHANGES HIS PLAN, so his threats must be read again. `[C7 L11]`
+- Humans calculate badly. Players below 2000 often lose by leaving a piece undefended, not by missing a deep combination. `[C8 L4]`
+- An undefended piece is a concrete downside. It gives the opponent a target and turns an ordinary position into a critical one. `[C8 L4]`
+- Prevention lowers the stakes. If every piece and pawn is defended, the opponent has nothing to take. `[C8 L4]`
+- Prophylaxis works before the threat exists. A blockaded pawn never has to be calculated again. `[C8 L4]`
+- Overprotection keeps a piece defended after its defender moves, so the defender is free to work elsewhere. `[C8 L4]`
+- Solid openings and positional play cut the risk. John Nunn's rule says it plainly: do not analyse unnecessary tactics. `[C8 L4]`
+- A critical position is a high-stakes point. The result, or the whole course of the game, is decided by the move you play there. `[C8 L5]`
+- Criticality is not always tactical. A permanent weakness, a bad pawn structure or a bishop blocked in for the rest of the game can decide everything. `[C8 L5]`
+- Ask three questions: is there a tactical threat, is a change irreversible, are the risks high. `[C8 L5]`
+- Then choose the depth: a long forced line, a wider search, or plain positional judgement. `[C8 L5]`
+- Do not resign and do not panic. Fear and overconfidence change your judgement, not the board. `[C8 L5]`
+- Endgame transitions are critical positions: the same passed pawn wins in one endgame and draws in another. `[C8 L5]`
+
+## [U119](../../unified-course/lessons/part-07/U119-calc-visualise.md) See the whole line in your head
+
+- A CHECK BUYS A MOVE. The enemy must answer it and cannot start his own plan. `[C12 L37]`
+- A CHAIN OF CHECKS WINS MATERIAL. Each check pushes the king to a worse square. `[C12 L37]`
+- THE BEST CHECK IS OFTEN THE ONE THAT ALSO ATTACKS SOMETHING. `[C12 L37]`
+- A MATE IN THREE IS A CHECK THAT CANNOT BE STOPPED. `[C12 L37]`
+- SOMETIMES THE RIGHT MOVE IS NOT A CHECK. Example 8 wins by taking a pawn, because no check helps. `[C12 L37]`
+- COUNT THE MATERIAL AFTER EVERY CHECK. A check that wins nothing only wastes time. `[C12 L37]`
+- DO NOT GUESS THE FIRST MOVE. See the whole solution before you move. `[C5 L261]`
+- THAT BUILDS VISUALIZATION. You learn to hold the position in your head. `[C5 L261]`
+- CHECK THE VARIATIONS. The lecture asks for every branch. `[C5 L261]`
+- TAKE YOUR TIME. Speed is not the aim of training. `[C5 L261]`
+- ONE EXAMPLE CAN TEACH MANY LESSONS. That is the point of the next lecture. `[C5 L261]`
+- ABSTRACT AFTER YOU SOLVE. Ask what the position represents. `[C5 L261]`
+- A WRONG FIRST MOVE WASTES THE EXAMPLE. Slow work pays. `[C5 L261]`
+- AFTER YOUR LAST CALCULATED MOVE, PLAY ONE MORE MOVE OF THE OPPONENT IN YOUR HEAD. `[C7 L14]`
+- LOOK AT THE FINAL POSITION AND DESCRIBE IT IN WORDS: material, loose pieces, lines to both kings, which pieces are active. `[C7 L14]`
+- SEARCH FOR THE IN-BETWEEN MOVE. A check, a capture with check or a threat in the middle of the sequence can change the order and ruin the line. `[C7 L14]`
+- THE REPLY YOU DID NOT CONSIDER IS THE ONE THAT COSTS THE GAME. `[C7 L14]`
+- WHEN THE FINAL POSITION IS UNCLEAR, PLAY THE SAFE MOVE. A line that you cannot see to the end is not a plan. `[C7 L14]`
+- THIS STEP IS CHEAP AND IT CAUGHT THE BLUNDERS IN THE STREAM. `[C7 L14]`
+- Visualization is a separate skill. It holds the board in your head while calculation chooses the moves. `[C8 L6]`
+- Train it apart and use it here. This course shows the calculation mechanics step by step on purpose. `[C8 L6]`
+- Do not accept a long line you cannot see. A line you cannot follow is a guess, not a calculation. `[C8 L6]`
+- Say the line in coordinates: piece, square, capture. Each move gets a name and stays in the head. `[C8 L6]`
+- The move you forget is usually the quiet one in the middle, not the check. `[C8 L6]`
+- Blindfold play is the far end of the same ladder. It starts with one move ahead. `[C8 L6]`
+- A forced line has few replies. That makes it cheap to calculate, even when it is long. `[C8 L56]`
+- In the transcript the rook took on h5 and the pawn recaptured, and that opened the h-file. `[C8 L56]`
+- Winning material was not the end. The checks continued. `[C8 L56]`
+- The rook reached h8, and the king had to take it. `[C8 L56]`
+- Then the queen check used the pawn on g7 and mated. `[C8 L56]`
+- A material win is a battle, not the war. Play the checks to the end. `[C8 L56]`
+- White to move, FEN 2b4k/2p2rbp/1pP3p1/p1n1q3/3N3P/PP4P1/1Q4BK/B2R4 Key: 1.Nf5. `[C9 P7]`
+- White to move, FEN r3k2r/pp1b1pp1/1q2p3/n1ppP1Bp/3P3P/2PB2P1/PP4P1/R2Q1RK1 Key: 1.Rxf7. `[C9 P7]`
+- Black to move, FEN r3r1k1/1pp2p1b/7p/2Q5/2PP2p1/2P1NpPq/P2R1P1P/6RK Key: 1...Rxe3, and the far pawn on f3 decides the game. `[C9 P7]`
+- White to move, FEN 2b2r2/2N1Qpk1/1q4pp/3pR3/2p2R2/4PP2/2n3PP/r4BK1 Key: 1.Ne8+. White has no time, because Black threatens Rf1 and Qb1 mate. `[C9 P7]`
+- White to move, FEN 1r2r1k1/n1p2ppp/3p4/q1P2N2/p1BPn2R/R1P3P1/5P1P/2Q2K2 Key: 1.Rxe4. `[C9 P7]`
+- 1.Nf5 Qxb2 2.Rd8+ Rf8 3.Rxf8+ Bxf8 4.Bxb2+ Kg8 5.Bd5+ Be6 6.Bxe6+ Nxe6. `[C9 P7]`
+- 1.Rxf7 Kxf7 2.Qf3+ Kg8 3.Rf1, and Black has no answer to Qf7. `[C9 P7]`
+- 1...Rxe3 2.fxe3 Be4 3.Rf2 Rxa2 4.Rgf1 Qxf1+ 5.Rxf1 f2#. `[C9 P7]`
+- 1.Ne8+ Kg8 2.Nf6+ Kg7 3.Qxf8+ Kxf8 4.Re8+ Kg7 5.Rg8#. `[C9 P7]`
+- 1.Rxe4 Rxe4 2.Qg5 g6 3.Qf6 gxf5 4.Qxf7+ Kh8 5.Qf6#. `[C9 P7]`
+- White to move, FEN r3r2k/7p/2Q2np1/p1N1Nn2/7q/P6P/6PK/4RR2 Key: 1.Rxf5. `[C9 P8]`
+- White to move, FEN 8/5pk1/3P2p1/p7/P7/Q2p1pP1/2r1qP1P/5RK1 Key: 1.d7. `[C9 P8]`
+- White to move, FEN 8/p4k2/P4p2/2b1p3/4b1N1/1P3qPQ/2r2B1P/5RK1 Key: 1.Nxe5+. The most forcing check, then Bxc5. `[C9 P8]`
+- White to move, FEN 2bq1rk1/rp1n1nbp/1Np2pp1/p1P1p3/4P3/5N2/PPQ1BPPP/R1BR2K1 Key: 1.Ng5. `[C9 P8]`
+- White to move, FEN r2q1rk1/3nbp1p/p1bp2pB/1p2p2N/6Q1/P7/BPP3PP/R4RK1 Key: 1.Qe6. `[C9 P8]`
+- 1.Rxf5 gxf5 2.g3 Rac8 3.Qd6 Rcd8 4.Nf7+ Kg7 5.Nxd8 Ng4+ 6.Kg2 Qxd8 7.Qxd8 Rxd8 8.hxg4. `[C9 P8]`
+- 1.d7 Qxf1+ 2.Kxf1 d2 3.Qxf3 Rc1+ 4.Qd1 Rxd1+ 5.Ke2 Rb1 6.d8=Q d1=Q+ 7.Qxd1 Rxd1 8.Kxd1. `[C9 P8]`
+- 1.Nxe5+ fxe5 2.Bxc5 Rc1 3.Qh5+ Ke6 4.Qxf3 Bxf3 5.Rxc1. `[C9 P8]`
+- 1.Ng5 Nxg5 2.Bxg5 fxg5 3.Bc4+ Kh8 4.Be6. `[C9 P8]`
+- 1.Qe6 fxe6 2.Bxe6+ Rf7 3.Bxf7+ Kh8 4.Bg7#. `[C9 P8]`
+
+## [U120](../../unified-course/lessons/part-07/U120-calc-patterns.md) Use patterns you already know
+
+- A PATTERN IS A POSITION YOU HAVE SEEN BEFORE AND RECOGNISE AT ONCE. `[C5 L16]`
+- A GRANDMASTER STORES MANY MORE, FROM TEN THOUSAND UP. The count grows with strength, which is why strong players see the move in seconds. `[C5 L16]`
+- THERE ARE THREE KINDS TO LEARN: TACTIC MOTIFS, MATING PATTERNS AND DOWNSIDE PATTERNS. `[C5 L16]`
+- A MATING PATTERN IS THE EASIEST TO REUSE. You learn the picture once and play it in your own games. `[C5 L16]`
+- A DOWNSIDE PATTERN IS A PICTURE OF A FAULT. King in the centre, loose piece, overloaded piece: each one is a pattern you can name. `[C5 L16]`
+- RECOGNITION SPEEDS THE SEARCH BUT DOES NOT REPLACE IT. The pattern tells you where to look; the line still has to be calculated. `[C5 L16]`
+- A pattern gives you the destination. Calculation then finds the moves that reach it. `[C8 L7]`
+- Learn the common mates first: back rank and smothered mate happen every day. `[C8 L7]`
+- The name of the pattern does not matter. The picture of the mating net matters. `[C8 L7]`
+- A pattern also names the missing ingredient: one rook on h4, one knight on f2, nothing else. `[C8 L7]`
+- Patterns work in defence too: make air for your king and clear the back rank. `[C8 L7]`
+- Calculation alone can find the same mate, but a known pattern finds it faster. `[C8 L7]`
+- A puzzle gives you the advantage already. The work is to finish it, and that is a different skill from building it. `[C8 L23]`
+- There is no clock and no rating on the line, so you can look for the best move for both sides. `[C8 L23]`
+- The difficulty can be levelled, so the training grows with you, and the feedback comes at once. `[C8 L23]`
+- You can chase precision: the best move for White and the best defence for Black, all the way to the end. `[C8 L23]`
+- Timed solving is not the method here. Take as long as you need. `[C8 L23]`
+- The limit is this: in a real game nothing tells you that a combination exists, and the advantage is not there yet. `[C8 L23]`
+
+## [U121](../../unified-course/lessons/part-07/U121-calc-when-eval.md) Evaluate at the right moment: quiet positions and the horizon
+
+- Evaluate at the end of the line, and only when the forcing moves are finished. `[C8 L8]`
+- Do not stop at the gain. Count what the line did to your pawns, your king and the opponent's activity. `[C8 L8]`
+- This is the horizon effect: a capture looks good now and loses a few moves later. `[C8 L8]`
+- Over-forcing releases the opponent's pieces. A forcing line can be anti-positional even when it wins material. `[C8 L8]`
+- Compare lines by their final judgement, not by the material inside them. `[C8 L8]`
+- A judgement is only as good as the moment it is made. One check can change everything. `[C8 L8]`
+- The judgement of your move must include the positions the opponent can force. `[C8 L14]`
+- A strongly related position is one you reach by force from your move. `[C8 L14]`
+- In Capablanca-Alekhine, game 1, rook f1 looked natural, but the forcing replies ...Nb4 and ...Qf5 changed the judgement of the whole position. `[C8 L14]`
+- Prophylaxis is the answer: stop the opponent's forcing move before it exists. `[C8 L14]`
+- Time control decides the depth. In blitz you accept the risk; with more time you calculate the opponent's forcing replies. `[C8 L14]`
+- Keep the judgement simple so that you can judge more positions: material, king safety, piece activity and pawn structure. `[C8 L14]`
+- The horizon is the end of your calculation. You cannot see past it, and an engine sees further. `[C8 L21]`
+- The horizon lies to you when a line looks won at its edge and is lost a few moves later. `[C8 L21]`
+- Some things cannot be taken back. A pawn move weakens a square for the rest of the game, and counterplay is hard to stop once it starts. `[C8 L21]`
+- Calculate until the position is quiet. A position with a check or a mate threat left is not a place to judge. `[C8 L21]`
+- A spice is a signal to go deeper. A caged king or a live mate threat means the line is not finished. `[C8 L21]`
+- Time control sets the depth. In blitz you stop at "good enough"; in a long game you go on to the quiet position. `[C8 L21]`
+- Calculation has a cost. A line that wins a pawn but opens your king is not a good line. `[C8 L30]`
+- Common sense checks the calculation: the centre, king safety, the pawn structure. `[C8 L30]`
+- If your line looks like a greedy computer from the 1980s, stop. `[C8 L30]`
+- A quiet positional move can be stronger than the deepest line. `[C8 L30]`
+- Find the moment to cash out: take the small safe advantage and stop. `[C8 L30]`
+- Time is part of the decision. A long line that leaves no clock is a loss. `[C8 L30]`
+- One check existed: the rook capture on f7. It was calculated to the end. `[C8 L119]`
+- The capture left d6 weak. The knight check on d6 won the queen, whatever the king did. `[C8 L119]`
+- King e6 was worse: the knight check on g5 was mate, because the bishop covered d5. `[C8 L119]`
+- The best defence was king d8, and the knight still took on d6 for a lot of material. `[C8 L119]`
+- There was no mate, and the position was simply winning. The transcript evaluated it and stopped looking. `[C8 L119]`
+- So calculate the material, then evaluate. A win does not have to be a mate. `[C8 L119]`
+- Three checks were on the board: the bishop check on h6, the queen check on f8 and the queen capture on f6. `[C8 L241]`
+- The queen capture on f6 was dropped. The piece was well protected and no follow up was there. `[C8 L241]`
+- The bishop check on h6 was tested and dropped. It made no exploitable weakness, and every line reached a dead end. `[C8 L241]`
+- The queen check on f8 was kept. It drove the king to g8 and took the square e8 away from the king. `[C8 L241]`
+- The bishop check on h6 then came with the king on g8, and e8 was a killer square, because the king had left it. `[C8 L241]`
+- The transcript calls this super cute: the same bishop check wins only after the queen check. `[C8 L241]`
+
+## [U122](../../unified-course/lessons/part-07/U122-candidate-order.md) The candidate order: checks, then captures, then threats
+
+- ASK WHAT THE LAST MOVE LEFT UNGUARDED. Every move takes energy from one square and gives it to another, so one square is weaker. `[C5 L17]`
+- ASK WHERE TWO OF YOUR PIECES MEET. A shared square next to his king is the killer common square, the place a combination ends. `[C5 L17]`
+- ASK WHAT THE POSITION NOW FREES. A pawn move or a capture can open a file for a rook or a diagonal for a bishop; the lecture calls this the in-effect clause. `[C5 L17]`
+- LOOK PAST THE SQUARE THE MOVE TOUCHED. The effect on the whole board matters more than the square in front of you. `[C5 L17]`
+- A DEFLECTION IMPOSES THE WEAKNESS ON HIM. When you pull a defender away, his next position has a square that nobody guards. `[C5 L17]`
+- THE THREE CHECKS WORK TOGETHER ON ONE MOVE. A capture can weaken a square, free a piece and create a common square at the same time. `[C5 L17]`
+- LIST THE CANDIDATES BEFORE YOU ANALYSE ONE (KOTOV). In Think Like a Grandmaster Kotov says to fix the candidate moves first, then examine each branch once and only once. `[C5 L17]`
+- CHECK EVERY CHECK BEFORE ANYTHING ELSE. A check is the only move he must answer, so it cuts his replies the most. `[C5 L19]`
+- A SACRIFICE IS A CHECK WHEN IT FORCES THE REPLY. If he must take, you have chosen his next move for him. `[C5 L19]`
+- EVERY CHECK MAKES A NEW POSITION. Calculate the board after the check, not the board you hoped for. `[C5 L19]`
+- A CHAIN OF CHECKS ENDS IN MATE WHEN EACH ONE TAKES A SQUARE. `[C5 L19]`
+- AN OUTRAGEOUS CHECK COSTS ONE LINE OF WORK. Look at it, and drop it if the answer holds. `[C5 L19]`
+- THE BEST MOVE IS FOUND BY CHECKING ALL OF THEM. Do not stop at the first check that looks strong. `[C5 L19]`
+- COUNT THE CHECKS BEFORE YOU CALCULATE. Two checks take two lines; ten checks take ten. `[C5 L29]`
+- THE SACRIFICE THAT LEAVES ONE REPLY IS THE CHEAPEST WIN. His forced answer is part of your plan. `[C5 L29]`
+- A FORK AFTER THE SACRIFICE COLLECTS THE PIECES. The check brings the knight to the square that hits both. `[C5 L29]`
+- A KING HUNT NEEDS A SECOND ATTACKER. One piece cannot chase a king alone. `[C5 L29]`
+- THE ATTACK ENDS WHEN THE MATERIAL IS ENOUGH. A whole piece up wins without a mate. `[C5 L29]`
+- THE FINAL MATE OFTEN COMES FROM A PIECE YOU DID NOT MOVE. Leave the covering pieces in place. `[C5 L29]`
+- CHECKS AND CAPTURES ARE THE BASE, AND THE THREAT OF MATE IS THE TOP OF THE LIST. `[C5 L50]`
+- THE ORDER IS CHECKS, CAPTURES AND THREATS. Use it when there are no checks. `[C5 L50]`
+- A LAZY SHORTCUT FINDS THE MATE. Imagine that he cannot answer, then ask how you would mate him in two moves. `[C5 L50]`
+- THEN RETURN TO THE REAL GAME. Take the same path and check that he has no defence against it. `[C5 L50]`
+- THE SURVEY COMES BEFORE THE LIST. Look at his king and his loose pieces first, then build the list. `[C5 L50]`
+- A SMOTHERED MATE IS COMMON WHEN THE KING IS SHUT IN. The knight is the piece that delivers it. `[C5 L50]`
+- MATE ENDS THE WAR, AND MATERIAL ONLY WINS A BATTLE. Choose the line that ends the game. `[C5 L50]`
+- A CHECK GIVES HIM NO CHOICE. The rules force a reply, so his list of moves becomes short. `[C5 L65]`
+- MANY COMBINATIONS ARE CHECKS FROM THE FIRST MOVE TO THE LAST. `[C5 L65]`
+- TAKE THE HIGHEST QUALITY CHECK. One check drives the king to a bad square and the other does not. `[C5 L65]`
+- IRREVERSIBLE DAMAGE COMES FROM CHECKS. Each one removes a square he can never regain. `[C5 L65]`
+- CHECKS CAN ALSO HELP HIM. A check sometimes gives his king the escape square it needed. `[C5 L65]`
+- THE ADVICE NEEDS THE POSITION. Check every position with your own eyes before you take the rule. `[C5 L65]`
+- A CHECK WITH A SACRIFICE IS STRONGER STILL. It takes the material and it keeps the move. `[C5 L65]`
+- THE WHOLE COMBINATION CAN BE CHECKS. Then he has one reply at each step, and the win is easy to see. `[C5 L66]`
+- THE FIRST CHECK TELLS YOU WHERE HIS KING GOES. Every following move uses that square. `[C5 L66]`
+- A CHECK THAT ALSO GAINS A TEMPO IS THE BEST KIND. It drives the king and it frees your piece. `[C5 L66]`
+- THE ESCAPE SQUARES COME FIRST. Take them while the checks last. `[C5 L66]`
+- THE QUEEN IS OFTEN GIVEN LAST. When the net is tight, one more sacrifice ends it. `[C5 L66]`
+- THE PAWN IN FRONT OF THE KING IS A DEFENDER. Take it with a check when you can. `[C5 L66]`
+- COUNT TO THE END BEFORE THE FIRST CHECK. If one check frees the king, the chain is broken. `[C5 L66]`
+- A CAPTURE IS A FORCING MOVE OF THE SECOND RANK. He usually must recapture, so his reply is nearly forced. `[C5 L71]`
+- THE RECAPTURE LEAVES A WEAKNESS. The piece that takes has left the square it guarded. `[C5 L71]`
+- A SEMI-PROTECTED PIECE IS A TARGET. If his queen is guarded once and attacked once, a capture can undo the guard. `[C5 L71]`
+- THE CAPTURE CAN DRAG A PIECE OUT. The piece comes to a square where it is less useful. `[C5 L71]`
+- LOOK AT THE EFFECT OF THE CAPTURE. The square you open matters more than the material you take. `[C5 L71]`
+- THE RECAPTURE SQUARE IS A NEW OPPORTUNITY. Check what your pieces can do once his pawn or piece has moved there. `[C5 L71]`
+- THE CAPTURE ALSO WEAKENS HIM. A pawn that takes leaves holes behind it. `[C5 L71]`
+- Black gives the bishop pair for the c3 knight again, and this time the plan is to let the bishop come to a3 and then take it. `[C6 L42]`
+- 12.Nd2 is an inaccuracy. The lecture says 12.Bd3 was better, because ...Bxa4 then leaves the bishop loose. `[C6 L42]`
+- 12...Bxa4 wins a pawn and takes the bishop White wanted to use. `[C6 L42]`
+- White's c4 breaks open the position for the bishops, and the game becomes chaotic. `[C6 L42]`
+- 29...Ra1 ties the white pieces to the back rank, and 30.Nf6+ does not help White. `[C6 L42]`
+- The best move is the one that threatens mate. 35...Qg1 threatens Qh2 mate, and every check after it drives the king into the net. `[C6 L42]`
+- A check is the strongest forcing move, because the rules oblige the opponent to answer it. `[C8 L11]`
+- Write every check on the board, including the ones that look silly. `[C8 L11]`
+- Rank the checks. The most forcing one leaves the fewest replies, and the best one also does something useful to the position. `[C8 L11]`
+- A double check is the strongest kind: the king must move, and no piece can block or take the checker. `[C8 L11]`
+- A quiet move can be stronger than a check. Judge the move by its result, not by how loud it sounds. `[C8 L11]`
+- Looking for checks trains your eye. You learn where the king's squares are, and you see the attack before it exists. `[C8 L11]`
+- Captures are the second priority. They do not force a reply, so the opponent keeps several answers and can be resourceful. `[C8 L12]`
+- Look first at the captures that gain most, and calculate only those deeper. `[C8 L12]`
+- A capture can open a line. It can make a new check possible or take away the defender of a square, and that is worth more than the piece taken. `[C8 L12]`
+- Do not recapture on reflex. The recapture is the move the opponent has prepared, and sometimes a check is stronger. `[C8 L12]`
+- Do not capture only to relieve tension. Tension makes the opponent calculate, and that is pressure. `[C8 L12]`
+- Judge the position after the capture, not the material gained. `[C8 L12]`
+- "Major threats" is wider than "attacks". It covers mate in one or two, a new passed pawn, and an attack on the queen. `[C8 L13]`
+- A major threat is urgent. If the opponent ignores it, the loss is a piece or the game, and that urgency is what makes the move forcing. `[C8 L13]`
+- A threat is weaker than a check. The opponent has several answers, so one threat often becomes a chase: you attack, they defend, you attack again. `[C8 L13]`
+- Two threats at once are much stronger. The opponent cannot answer both with one move, and the position is usually decided. `[C8 L13]`
+- A quiet move can make the threat, and a pin or an interference can supply the missing piece. `[C8 L13]`
+- Prefer the threat that the opponent's pieces cannot reach, and the one whose defence costs the most. `[C8 L13]`
+- A sting in the tail is a move near the end of the opponent's line that they did not see. `[C8 L27]`
+- The opponent's combination is not sound just because it exists. `[C8 L27]`
+- The sting is often quiet: a freeing move or a caging move, not a check. `[C8 L27]`
+- A material bias stops the search. A bishop with no counterpart can be worth more than a rook. `[C8 L27]`
+- If their line wins a pawn but gives you counterplay, the tail may be yours. `[C8 L27]`
+- Be skeptical. Check the end of their line, not only the start. `[C8 L27]`
+- Before any plan, list the captures. A free rook is the first move to check, not the last. `[C8 L33]`
+- In this game a grandmaster played Rd5 and missed Rxc7, which wins a whole rook. `[C8 L33]`
+- The calculation must not end too early. It has to reach the last simple capture, not only the first clever idea. `[C8 L33]`
+- Know what is legal. A move that looks possible may be forbidden, and a wrong belief about legality ruins the whole line. `[C8 L33]`
+- A pin saves work. The bishop on e7 cannot move at all, so no line with a bishop move exists. `[C8 L33]`
+- Strong players are human too. The check is the same at every level, and the cost of missing it is the same. `[C8 L33]`
+- Write every check, even the ones that look absurd. `[C8 L44]`
+- Test each one and drop it with a reason, not with a feeling. `[C8 L44]`
+- A check that fails can still show you where the real one is. `[C8 L44]`
+- In the transcript three checks were listed, and the third won at once. `[C8 L44]`
+- A check that leaves your own piece pinned is not a resource. `[C8 L44]`
+- The list is cheap. Missing the winning check is expensive. `[C8 L44]`
+- If there are no checks, the captures are the next list. That is the order. `[C8 L50]`
+- Look at the capture that gains most and calculate it first. `[C8 L50]`
+- Some captures look absurd. The queen capture on a6 looked absurd and it won. `[C8 L50]`
+- A capture that wins material is a result too. Not every game ends in mate. `[C8 L50]`
+- The follow-up matters. After the recapture, look for the check that wins the piece back. `[C8 L50]`
+- Drop the captures that lose material for nothing, and give a reason. `[C8 L50]`
+- List every check, then test each one. Four checks were on the list. `[C8 L58]`
+- The queen checks on b1 and a1 were easy to drop, because nothing new appeared after them. `[C8 L58]`
+- The rook capture on b2 freed the b1 square, but there was no follow-up from it. `[C8 L58]`
+- The rook check on a3 was a sacrifice, and it won. The pawn move freed the rook to b1, and queen b1 was mate. `[C8 L58]`
+- The king that takes on a3 has left b2 and a1. That is the weakness of the last move, and it gives the next check its point. `[C8 L58]`
+- A check that looks outrageous can be the best move. Test it before you drop it. `[C8 L58]`
+- Three checks existed: queen f2, queen f1 and the bishop capture on f3. `[C8 L89]`
+- The queen check on f2 was dropped. The piece that took it was safe, and nothing followed. `[C8 L89]`
+- The queen check on f1 was dropped for the same reason: the piece was guarded. `[C8 L89]`
+- The bishop capture on f3 was the one. It took a defender and forced the rook to take, which left f1 weak. `[C8 L89]`
+- Then the queen check on f1 mated. The weak square came from the capture. `[C8 L89]`
+- So a weak check can become the winning check after the right capture. `[C8 L89]`
+- The checks did nothing, and the captures did nothing. That is unusual, and it is possible. `[C8 L103]`
+- So the list moved to the major threats. The threat of a mate in one is the biggest threat, because it forces a reply. `[C8 L103]`
+- A pawn on a6 was already in the position, and it made b7 a shared square. `[C8 L103]`
+- The opponent had no check, so they had to answer the threat. `[C8 L103]`
+- If they took the pawn, a8 became weak, and the check on a8 was mate. `[C8 L103]`
+- So a threat can be stronger than a check. It keeps your pieces and forces the reply. `[C8 L103]`
+- Only one check existed. It looked like it lost the queen. `[C8 L105]`
+- The check was calculated anyway. Black had to take or block, and the block lost the queen at once. `[C8 L105]`
+- The capture created two spices: a weakness of the last move and an open diagonal. `[C8 L105]`
+- The position already had a lock on the king, so the mate was near. `[C8 L105]`
+- The bishop check on g6 then mated. `[C8 L105]`
+- So do not reject a check because it looks bad. Follow it one move. `[C8 L105]`
+- No checks existed, and the captures did nothing. Each one left a weakness that could not be used. `[C8 L133]`
+- The list went to the major threats, and an attack on the queen counts, because the queen is the most expensive piece. `[C8 L133]`
+- The queen move to g5 attacked the knight and looked through to d8. `[C8 L133]`
+- If the knight took, the queen took on d8 and mated. So the move limited the replies after all. `[C8 L133]`
+- Then the rook check on c7 attacked the queen, and the shared square on g7 was promoted from a candidate to a mating square. `[C8 L133]`
+- From the start the bishop looked at g7 and f8. That was a candidate. `[C8 L133]`
+- The queen check on g8 was dropped, because the king took and nothing followed. `[C8 L171]`
+- The bishop check on g7 was dangerous. Even if it only gave a perpetual check, it was a check to keep in hand, and the black king was very exposed. `[C8 L171]`
+- The queen check on g7 did not work, because the king went to g8. `[C8 L171]`
+- The pawn capture on g7 was the winner. The pawn took the piece and the file opened, so a new check was ready on f8. `[C8 L171]`
+- The pawn capture on f8 was mate, and the pawn acted like a new queen. `[C8 L171]`
+- So the outrageous check was worth the look, and the capture on the file was the answer. `[C8 L171]`
+- The one check and the captures were listed: the rook capture on f8, the knight capture on f5 and one more. `[C8 L177]`
+- The major threats were next, and there was a mate in one ready: the rook move to a1 threatened the rook capture on a4. `[C8 L177]`
+- So the quiet rook move was the best move, and it did not give a check. `[C8 L177]`
+- Black had no good answer. If the rook moved, White played the check and then took more material. `[C8 L177]`
+- Even a careless move kept a winning position, because the pin was still there and a rook could double on the file. `[C8 L177]`
+- So a mate in one is a major threat, and it wins even without a check. `[C8 L177]`
+- The queen check on e8 was dropped, because it made no weakness that could be used. `[C8 L183]`
+- The captures were dropped too. One let the opponent take the knight and answer with a check, so White would have given counterplay. `[C8 L183]`
+- Counterplay is the reason to keep to forcing moves. You do not want the enemy to get a check of their own. `[C8 L183]`
+- The major threat was a mate in one, which also attacked the rook. `[C8 L183]`
+- The enemy had to answer the mate, so their counterplay never came. `[C8 L183]`
+- So a strong threat takes the initiative, and the enemy has no time. `[C8 L183]`
+- The checks were short: the queen check on h7 and the queen capture on g8. `[C8 L188]`
+- The captures were short too. Queen takes f6, queen takes e5 and queen takes g5 all lost the queen for small gain, so they were dropped. `[C8 L188]`
+- The position still had a piece that scanned the squares around the enemy king. `[C8 L188]`
+- So a major threat was tried: an attack on the enemy queen, or a mate in one. `[C8 L188]`
+- The move also opened the d8 file. If the rook takes on d2, the mate on h7 ends the game. `[C8 L188]`
+- So this time the same capture won material by force. The threat was the first move of the line. `[C8 L188]`
+- Several checks were on the board: the rook check on d8, the queen checks on g7 and f8, the queen check on f6, and the queen capture on h7. `[C8 L205]`
+- None of them won. But one of them told a truth of the position: the queen check on f8 would be mate, if the black queen on e7 did not guard f8. `[C8 L205]`
+- That is the value of checking all the checks. A check that looks silly can show the real weakness of the position. `[C8 L205]`
+- So the checks were put aside, and a major threat was played: the rook move to d7, which attacks the black queen. `[C8 L205]`
+- If the queen takes on d7, the square f8 is free and the queen mates there. `[C8 L205]`
+- So the threat against the queen won the game, and the failed checks gave the idea. `[C8 L205]`
+- Only one check was on the board: the queen capture on e1. It was the only one, so it was tested first, before the captures. `[C8 L221]`
+- That order was right. The check made a position where the enemy had no good answer. `[C8 L221]`
+- After the check there were no more checks, so the captures were listed. `[C8 L221]`
+- That capture was overwhelming. If the enemy queen moved away, the rook capture on e1 was mate. `[C8 L221]`
+- The enemy had to give a knight to guard the square e1. White took the queen and was a piece up, with the exchange in hand. `[C8 L221]`
+- The capture on f5 first was not as clear. The enemy had a check that solved the problem of the e1 square. `[C8 L221]`
+- The checks on the board (queen takes g6, queen g7, queen h8) were dropped. `[C8 L262]`
+- The captures on d8 and a6 were dropped too. They did not create an exploitable weakness. `[C8 L262]`
+- The knight on d4 was the real move. Knight f5 threatened mate in one with queen g7, and knight e6 was the other candidate. `[C8 L262]`
+- Knight f5 was chosen because it promised liberation: if the pawn took, the g-file opened and queen g5 became a new check. `[C8 L262]`
+- After the pawn took, the queen checked on g5, the king went to f8, and the rook on h6 threatened mate on h8. `[C8 L262]`
+- The opponent's queen check on c6 delayed the mate, but the reply took the queen and the position stayed winning. `[C8 L262]`
+- A downside (weak back row) can be the basis of a major threat. `[C8 L285]`
+- Rc5 is not a check but a major threat to the rook on c7. `[C8 L285]`
+- If dxc5, Qd1# mates (weak back row). `[C8 L285]`
+- If Rxd7, Rc1# mates. `[C8 L285]`
+- The opponent's downsides, not your own ideas, drive the calculation. `[C8 L285]`
+- A major threat can be stronger than a check. `[C8 L285]`
+- A major threat is a mate in one or two, or an attack on the queen. `[C8 L287]`
+- Rc8 is not a check but a major threat that taps a subtle downside. `[C8 L287]`
+- The queen is pinned to the rook on c8; Rc8 exploits it. `[C8 L287]`
+- If Qxc8, Ne7+ Rxe7 Qxc8 wins material. `[C8 L287]`
+- The opponent's downside, not your own idea, drives the calculation. `[C8 L287]`
+- An outside passed pawn plus material makes the evaluation favorable. `[C8 L287]`
+- Qh6 is not a check but a major threat (mate in one on h7). `[C8 L297]`
+- If Qxb1+, Kh2 Rg8 Qxh7+ Kxh7 Rh4# mates. `[C8 L297]`
+- The king is in a cage; the opponent has no good defence. `[C8 L297]`
+- Losing a rook can be worth it to keep the threat. `[C8 L297]`
+- The downside (cage) makes the threat work. `[C8 L297]`
+- Bh6 Kxh6 Qh8+ mates. `[C8 L337]`
+- Bh6 is a major threat (mate in one). `[C8 L337]`
+- Qh8+ is the final blow. `[C8 L337]`
+- The king is in a cage; the checks are forced. `[C8 L337]`
+- The opponent resigned. `[C8 L337]`
+- Ng5 Kg8 (Rd8 Rxd6) Ne4 wins material. `[C8 L348]`
+- Ng5 is a major threat (sets up Ne4 and Rxd6). `[C8 L348]`
+- The king is in a cage; the threat is forced. `[C8 L348]`
+- A knight can set up two threats at once. `[C8 L348]`
+
+## [U123](../../unified-course/lessons/part-07/U123-best-check.md) Choosing the best check, and drill bank A: positions opened by a check
+
+- THERE ARE CHECKS AND THERE ARE CHECKS. All of them force, but only some of them win. `[C5 L49]`
+- SOME CHECKS GIVE HIM A CHOICE. If his king is not forced to move, the check is weaker than it looks. `[C5 L49]`
+- THE CLEAREST CHECK IS THE ONE WITH NO DEFENCE. Prefer the line where he has no resource at all. `[C5 L49]`
+- RESISTANCE COSTS YOU TIME. A line that leaves him a rook to run with is bad in a fast game. `[C5 L49]`
+- DO NOT TAKE FOR GRANTED THAT HE RECAPTURES. He has his own list of moves, and a retreat may be the best of them. `[C5 L49]`
+- THE SECOND-BEST CHECK CAN BE THE BEST MOVE. When his defence is thin, take the simple line that wins. `[C5 L49]`
+- GO THROUGH EVERY CHECK. The list is short, and each one costs you seconds. `[C5 L49]`
+- NOT ALL CHECKS ARE EQUAL. One check mates, another only chases the king. `[C5 L180]`
+- THE BEST CHECK TAKES A SQUARE. It closes a road while it gives check. `[C5 L180]`
+- THE KING MUST HAVE NO ANSWER. A check he can meet with a block is weak. `[C5 L180]`
+- LOOK AT EVERY CHECK. Write them down before you choose. `[C5 L180]`
+- A CHECK ON THE EDGE IS OFTEN BEST. The king has fewer squares there. `[C5 L180]`
+- THE MATE IS THE MEASURE. Choose the check that leads to the mate. `[C5 L180]`
+- THE OBVIOUS CHECK IS OFTEN WRONG. The quiet or odd check wins. `[C5 L180]`
+- A check is the highest priority forcing move, because the rules oblige the opponent to answer it. `[C8 L35]`
+- When there are two checks, compare the replies. The one with fewer replies is the better candidate. `[C8 L35]`
+- Reject a check that gives the opponent choices and helps their pieces. `[C8 L35]`
+- The good check removes the choice. The knight on f7 is taken, and that is almost all. `[C8 L35]`
+- The reply leaves a square weak. After the knight is taken, e5 is free for the queen. `[C8 L35]`
+- The most forcing move is also the fastest. A slow win costs clock time, and the forcing win does not. `[C8 L35]`
+- Check every check, and check again after the reply. A new check can appear. `[C8 L36]`
+- In the transcript the only check was a rook capture, and it looked simple. `[C8 L36]`
+- The reply took with a pawn, and that pawn left g6 unguarded. `[C8 L36]`
+- With the square open, the bishop move to g6 is not only a check. `[C8 L36]`
+- The first check buys information. It forces the reply, and the reply creates the weakness. `[C8 L36]`
+- If the opponent refuses the capture, the first move still wins material, so the line is safe either way. `[C8 L36]`
+- Not every check is a candidate. Some checks give the opponent a better position. `[C8 L39]`
+- In the transcript a knight check on f3 let the opponent take it and freed their rook to defend h2. `[C8 L39]`
+- A knight check on e2 gave the king a flight square on f2. A check that opens a square for the king is a gift. `[C8 L39]`
+- Rule out the checks that give the opponent an upside, and keep looking. `[C8 L39]`
+- The check that remains gave up the queen, and the reply was forced. `[C8 L39]`
+- The follow-up used the common square, and the rook mated. `[C8 L39]`
+- When there is one check, take it seriously. It can be the whole game. `[C8 L43]`
+- A single check is easy to dismiss, because it looks forced and simple. `[C8 L43]`
+- Play it and look at the reply. The reply decides whether the check is strong. `[C8 L43]`
+- In the transcript the one check was a capture with check, and the mate followed. `[C8 L43]`
+- Having one check does not mean having one idea. The follow-up is the idea. `[C8 L43]`
+- If the check wins, play it at once. There is nothing else to compare. `[C8 L43]`
+- The first check you see is a candidate, not the answer. `[C8 L55]`
+- In the transcript queen f7 was the obvious check, and it gained nothing. `[C8 L55]`
+- The second check, queen f8, forced a capture and left the king caged. `[C8 L55]`
+- Then the rook check on h1 was mate. `[C8 L55]`
+- A check that costs a piece can be cheap to calculate, because the replies are few. `[C8 L55]`
+- Cheap to calculate does not mean cheap in material. It means few lines. `[C8 L55]`
+- Two checks are available. One looks natural and leads nowhere. `[C8 L57]`
+- In the transcript the rook check on f5 let the king move to the light square away from the bishop, and there was no follow-up. `[C8 L57]`
+- The other check drove the king towards the bishop's diagonal, and the follow-up won material. `[C8 L57]`
+- The difference was liberation. The second check freed the bishop against the rook. `[C8 L57]`
+- Name what each check does before you calculate it. `[C8 L57]`
+- A check that wins material is a good result. The game goes on. `[C8 L57]`
+- Sometimes only one check exists. Play it and see. `[C8 L59]`
+- In the transcript the rook check on h1 forced the king to take. `[C8 L59]`
+- One piece looked at g2, so g2 was a shared square. The queen mate on g2 came next. `[C8 L59]`
+- The check was not the win. It was the fast way to reach the shared square. `[C8 L59]`
+- Any piece or pawn that looks at a square near the king is a danger. `[C8 L59]`
+- The quiet move queen h3 looked strong and was not. White answered queen takes f3, and the attack was gone. `[C8 L59]`
+- Two checks existed. The capture on g6 was dropped, because nothing followed it. `[C8 L77]`
+- The check on a8 was kept. It pinned the king on h7 and joined the bishop to a shared square. `[C8 L77]`
+- The king had one reply, from the pin. That made the line cheap. `[C8 L77]`
+- Then an outrageous check worked, and it freed a rook. The freed rook made the last check possible. `[C8 L77]`
+- A check can join a piece to a square without moving that piece. `[C8 L77]`
+- Watch for the piece that steps out of the way. It frees the piece behind it. `[C8 L77]`
+- The checks come first, before material. A quiet move that takes a piece gives the opponent a free move. `[C8 L82]`
+- In the transcript the quiet option allowed a check on e3 and a rook on c1. `[C8 L82]`
+- The rook check on f8 was the right move. It forced the rook to take, and it opened a diagonal for the queen. `[C8 L82]`
+- The queen check on e5 came next, and black resigned. The mate was on g7 or f8 after any reply. `[C8 L82]`
+- So a check that opens a diagonal is worth more than a piece taken quietly. `[C8 L82]`
+- Do not be tempted by material when a forcing move exists. `[C8 L82]`
+- Several checks existed and most had no spice. They were dropped. `[C8 L88]`
+- The knight check on g4 was different: it freed the bishop. `[C8 L88]`
+- The follow-ups all came with check. Quiet moves would have given the opponent a check on our king, and the attack would have stopped. `[C8 L88]`
+- The lock on the king was kept at every move. A check that opens a square for the king is a step back. `[C8 L88]`
+- The mate came from one square the king could not use. `[C8 L88]`
+- When your own king is open, every move must be a check. `[C8 L88]`
+- The queen checks on g3, g2 and g1 were dropped at once. The queen was taken or the king was safe. `[C8 L90]`
+- The rook capture on h3 took a pawn, and the pawn had been guarding the king's squares. `[C8 L90]`
+- The first check on h6 failed: the defender had one reply on h4. `[C8 L90]`
+- The second check drove the king away from h4, so the defender could no longer use h4. `[C8 L90]`
+- Then the check on h5 mated, because the defence on h4 was gone. `[C8 L90]`
+- So a check can take a piece, open a file, and take the defence of a square at the same time. `[C8 L90]`
+- Two checks existed: the knight capture on f7 and the rook check on g8. `[C8 L101]`
+- The knight capture left a weakness, but g8 could not be used in that position, so the check was dropped. `[C8 L101]`
+- The rook check on g8 forced the rook to take. That rook had been guarding f7. `[C8 L101]`
+- The knight capture on f7 was then mate. `[C8 L101]`
+- So the same square can be useless after one check and decisive after another. `[C8 L101]`
+- Name the square the defender must leave, then check it. `[C8 L101]`
+- Four checks existed. Three were dropped at once: the queen was lost, or only a rook was left. `[C8 L106]`
+- The rook capture on b6 was the move. If the king moved, the queen capture on b7 was mate. `[C8 L106]`
+- If the rook took the rook, the capture opened the a-file and freed the queen's square on a8. `[C8 L106]`
+- That made a new check possible, and it was mate. `[C8 L106]`
+- So one capture can give two mating squares. Both depend on the defender's reply. `[C8 L106]`
+- Check the reply before you choose the mating square. `[C8 L106]`
+- One check existed: the queen on d8. `[C8 L108]`
+- The bishop had to take it. That capture was forced, so the line was cheap. `[C8 L108]`
+- The capture freed the rook, and the rook's file became a shared square on e8. `[C8 L108]`
+- The rook check on e8 then mated. `[C8 L108]`
+- So a queen offer can free a rook and open a file at the same time. `[C8 L108]`
+- Two spices on one square is the strongest signal in the position. `[C8 L108]`
+- The queen checks on g7 were dropped at once. Black had two ways to take, and nothing followed. `[C8 L116]`
+- The bishop capture on f7 was a check with spice: it weakened h7. `[C8 L116]`
+- Then a new check appeared from the rook: the rook check on c7. `[C8 L116]`
+- The queen had to take, and that made the queen an unprotected piece. `[C8 L116]`
+- The queen check on h7 then won the queen: the king moved, and the rook took on c7. `[C8 L116]`
+- So the material result decides the move, not the beauty of the check. `[C8 L116]`
+- One check existed: the queen on f1. The king had to take it. `[C8 L117]`
+- Then three checks were available. Two were dropped, because the pieces were gone and nothing followed. `[C8 L117]`
+- The bishop check on b5 was the move. It forced the king to g1, and that made a weakness of the last move. `[C8 L117]`
+- The rook check on e1 was then mate. The bishop also cut the king's squares. `[C8 L117]`
+- A block on d3 only delayed the mate. The result was the same. `[C8 L117]`
+- So the first check is a way to get the king to a bad square, and the last check mates there. `[C8 L117]`
+- Many checks existed, and one was much stronger than the rest. `[C8 L129]`
+- The check took a pawn and attacked the queen at the same time. `[C8 L129]`
+- The king had no dark square to go to, so it had to leave the queen. `[C8 L129]`
+- So the move was a check and a major threat in one. That is two reasons for one move. `[C8 L129]`
+- The king was almost caged already, so the queen could not be defended. `[C8 L129]`
+- Look for the check that also attacks the queen. That is the top of the list. `[C8 L129]`
+- The queen checks were dropped. One lost the queen, and the other ran out of pieces. `[C8 L139]`
+- The bishop capture on c7 was the move. If the king did not take, the rook capture on c7 weakened the squares, and the queen check on d8 mated. `[C8 L139]`
+- If the king took on c7, two knight checks appeared, and they did not look the same. `[C8 L139]`
+- The knight check on b5 was the move, because the knight then looked at a7. `[C8 L139]`
+- The king was forced to b8, and the queen check on a7 mated. `[C8 L139]`
+- So two checks can differ by one square. Choose the one that shares the mating square. `[C8 L139]`
+- The knight check on g6 was anti-spice. The pawn took the knight and the g-file was blocked by White's own pawn. `[C8 L167]`
+- The knight check on f7 made a weakness on the last move, but White had no spare queen to use it. `[C8 L167]`
+- The rook check on g8 made the weakness on f7, and this one was exploitable: the knight mate on f7 was ready. `[C8 L167]`
+- The enemy had to take the rook, and then the knight mate came. `[C8 L167]`
+- So the checks must be ordered by how well their spice can be used, not by how pretty they look. `[C8 L167]`
+- The faster you find the winning check, the more games you win. `[C8 L167]`
+- The queen check on f1 made a weakness, but it was too small to use. `[C8 L170]`
+- The queen capture on h2 made liberation spice on the h-file, but White had no rook to bring to h8. `[C8 L170]`
+- The knight check on g3 made liberation on the h-file too, and the pawn had only one move to make. `[C8 L170]`
+- After the pawn moved, a new check was ready: the queen check on h5. `[C8 L170]`
+- So the same spice gives different results, and only one check can use it. `[C8 L170]`
+- The knight check was the one, because the queen was already near the file. `[C8 L170]`
+- Several checks were listed: the bishop check on b7 and the queen checks on c6 and b7. `[C8 L175]`
+- The queen capture on a7 was also a check, and it took a pawn. `[C8 L175]`
+- The pawn capture was put first, because a winning first move makes the other checks unnecessary. `[C8 L175]`
+- None of the other checks kept the king out of b7. One check did: the move that locked the king out of b7. `[C8 L175]`
+- The enemy had to take the rook, and the queen and rook finished with a mate. `[C8 L175]`
+- So the check with the most spice came first, and the rest were not needed. `[C8 L175]`
+- Four checks were listed: the bishop check on e6, the bishop check on h7, the queen capture on g7 and the rook check on h8. `[C8 L190]`
+- The bishop check on e6 and the queen capture on g7 had no follow-up. `[C8 L190]`
+- The queen move to g6 made a mate threat, but it opened counterplay: the enemy got checks of its own. `[C8 L190]`
+- So the rook check on h8 was played. If the king takes, the queen check on h5 follows. `[C8 L190]`
+- The queen was put on h5, not h4. From h5 it controls f7, the escape square, and that lock is worth more than anything the h4 check gives. `[C8 L190]`
+- So the bishop check on e6 came next, and the queen mate on f7 ended the game. `[C8 L190]`
+- White was under pressure: the enemy had checks and the white queen was attacked. `[C8 L195]`
+- The checks were listed: the queen check on d4, the queen check on e5, the bishop check on f6, the queen capture on h7 and the rook check on f8. `[C8 L195]`
+- The queen checks on d4 and e5 were dropped. The enemy bishop takes the queen and keeps e5 covered, so the follow-up was only a dream. `[C8 L195]`
+- The rook check on f8 made a weakness with nothing to take. The queen capture on h7 looked good, but the white bishop on g5 blocked the h-file. `[C8 L195]`
+- So the bishop checked on f6. That move did two jobs: it locked the king in place, and it cleared the h-file for the rook. `[C8 L195]`
+- Then the queen took on h7 with check, the king took, and the rook came to h1. `[C8 L195]`
+- Only one check was there: the queen capture on h7. It made no spice. `[C8 L199]`
+- So the captures were listed. The bishop capture on g6 was the interesting one: it opened the h-file, and the queen check on h8 became a real threat. `[C8 L199]`
+- The pawn capture on g6 was also tested, and the queen check on e6 came from it. `[C8 L199]`
+- So one move did two jobs: it took a pawn, and it opened the way to h8 for the queen. `[C8 L199]`
+- Black could give the king air with the bishop to g7. Even then the checks worked: the queen took on h7, the king went to f8, the bishop took on g7 with check, the knight took, and the queen mated on h8. `[C8 L199]`
+- So the queen check on h7 only worked after the pawn on g6 was gone. `[C8 L199]`
+- Two checks were on the board: the knight check on f7 and the rook check on g8. `[C8 L228]`
+- The knight check made a weakness on the back rank, but there was no piece to use it. `[C8 L228]`
+- The rook check on g8 made the square f7 weak. That is the weakness of the last move, and it could be used at once. `[C8 L228]`
+- The king was already in a cage: the square g7 was covered. So the rook on g8 took everything the king needed. `[C8 L228]`
+- The enemy rook had to take on g8, and then the knight check on f7 was mate. `[C8 L228]`
+- So the second check was the killer, because the first one had no follow-up. `[C8 L228]`
+- Several checks were on the board: the queen checks on g4, g5 and g6, and the rook check on f8. `[C8 L233]`
+- The queen check on g4 lost the queen for almost nothing, so it was dropped at once. `[C8 L233]`
+- The rook check on f8 looked promising until the answer was counted. `[C8 L233]`
+- The queen check on g6 looked crazy, but it made f8 weak. If the queen was taken, the rook went to f8 and it was mate. `[C8 L233]`
+- If the king went to h8, the queen on g6 was an unprotected piece, and white simply took it. `[C8 L233]`
+- The queen check on g5 was also winning. The enemy king went to f7, and the killer square f8 was there for the taking. `[C8 L233]`
+- The transcript started with all the checks: the queen check on h7, and the knight checks on f6 from two squares. `[C8 L237]`
+- The queen check on h7 was dropped. No follow up was there, and the transcript looked for a mate instead. `[C8 L237]`
+- The knight check on f6 was kept. It took a piece, and the transcript counted the material before the mate. `[C8 L237]`
+- When the king stayed on h8, the queen check on g8 was mate, because g8 was a killer common square. `[C8 L237]`
+- When the king went to g7, two queen checks were on the board. `[C8 L237]`
+- The check on g5 was chosen, because it kept f6 protected and it left Black very few moves. `[C8 L237]`
+- Two checks were on the board: the rook check on c1 and the knight check on f3. `[C8 L244]`
+- The rook check on c1 was dropped. It made a weakness of the last move, but the weakness was not exploitable. `[C8 L244]`
+- The knight check on f3 was kept. The pawn had to take, and that move opened the g-file for the rook. `[C8 L244]`
+- The rook check on g6 then came. The king was pushed into a cage on the back rank. `[C8 L244]`
+- The knight mate on f2 followed, because the knight took the square g1 away from the king. `[C8 L244]`
+- The transcript calls this a liberation from a pawn move, and it shows that a pawn move can also take a square away. `[C8 L244]`
+- Many checks were on the board, and most of them were queen checks. `[C8 L247]`
+- The queen capture on f6 was dropped. It opened the e-file for Black and let a black piece in as a shield. `[C8 L247]`
+- The queen check on e6 was dropped. It locked White's own bishop and cut the line of White's own rook. `[C8 L247]`
+- The queen check on d6 was dropped. The rook took the queen, and the king walked away to d6. `[C8 L247]`
+- The rook check on e8 was kept. It forced the king to take, and that move made the weakness the transcript wanted. `[C8 L247]`
+- The knight check on f6 came next, then the rook took the queen on e5, and the queen mate on d7 finished the line. `[C8 L247]`
+- Rook g8 check forced the queen to take, and the queen check on g8 followed at once. `[C8 L264]`
+- Rook d8 was then mate, because the pawn on f6 supported the rook. `[C8 L264]`
+- A clever rook d8 earlier was only a James Bond escape: if the opponent flung in bishop g4, the win was not clear. `[C8 L264]`
+- The checks were the real high-priority forcing moves; the clever move gave the opponent resources. `[C8 L264]`
+- Following the checks to the end was clearer than any clever try. `[C8 L264]`
+- The mate arrived because no escape was offered. `[C8 L264]`
+- The king was a crucial defender of the queen, and the king is usually a bad defender. `[C8 L267]`
+- Bishop f7 check dragged the king away from the queen, creating a weakness of the last move. `[C8 L267]`
+- Queen takes h6 followed, and the bishop took on e8. `[C8 L267]`
+- The pawn on d7 then queened, and black could not stop it. `[C8 L267]`
+- The capture on h6 was the move that the drag made available. `[C8 L267]`
+- Self-priming the evaluation (key defender) saved time. `[C8 L267]`
+- A pawn on the sixth rank (h6) can be a mating resource. `[C8 L279]`
+- R e8+ is the plain check; it wins but slowly. `[C8 L279]`
+- Qh8+ is the outrageous check that mates faster. `[C8 L279]`
+- After Kf7, Qg7# mates. `[C8 L279]`
+- Some checks are much better than others; test the outrageous one. `[C8 L279]`
+- The king's escape squares are removed by the pawn and the queen. `[C8 L279]`
+- A bishop check on f7 can win the queen. `[C8 L284]`
+- If the king takes on f7, e6+ wins the queen. `[C8 L284]`
+- If the king moves to f8 or d8, Bxg6 wins a piece. `[C8 L284]`
+- The bishop on f7 is protected, so the check costs nothing. `[C8 L284]`
+- Count the king's replies before you commit. `[C8 L284]`
+- Judge the final position, not just the material gained. `[C8 L284]`
+- Check all checks; R e8+ has spice because it wins the queen if taken. `[C8 L286]`
+- If the king runs to g7, the knight can fork king and queen. `[C8 L286]`
+- Ne6+ interrupts the pawn and lifts the blockade on the seventh rank. `[C8 L286]`
+- After the pawn moves, R e7+ wins the queen. `[C8 L286]`
+- A check that interrupts a pawn can be stronger than a check that only attacks. `[C8 L286]`
+- When ahead, take the pawn simply rather than complicate. `[C8 L286]`
+- Qh1+ forces the knight to g1. `[C8 L291]`
+- Qxg1+ takes the knight and drags the king to g1. `[C8 L291]`
+- The killer common square h1 is the mating square. `[C8 L291]`
+- Rh1# mates because the king is on g1. `[C8 L291]`
+- A check that drags the king to a square is very strong. `[C8 L291]`
+- Queen h1 check is crushing: no escape for the king. `[C8 L291]`
+- Nf1+ is a double check that forces the king to move. `[C8 L292]`
+- Double checks make calculation easier (king must move). `[C8 L292]`
+- After Kh1 Qh2+, the knight on h2 must take. `[C8 L292]`
+- Ng3# is a smothered mate. `[C8 L292]`
+- A killer common square (h2) guides the calculation. `[C8 L292]`
+- The knight sacrifice on h2 is the key. `[C8 L292]`
+- Qxh6+ sacrifices the queen but opens the h-file. `[C8 L296]`
+- Bxh6+ is forced; Rxh6+ drives the king to g7. `[C8 L296]`
+- Rh7+ Kxf6 Rxf8# mates. `[C8 L296]`
+- A queen sacrifice can open a file for a rook. `[C8 L296]`
+- The king is in a cage; the checks are forced. `[C8 L296]`
+- Judge the final position: mate, not material. `[C8 L296]`
+- Rh8+ is more effective than Rd8+ (faster mate). `[C8 L302]`
+- After Bxh8 Rd8+ Qxd8 Qh7+ Kf8 Qf7# mates. `[C8 L302]`
+- If Kg7, Qxh8# is even faster. `[C8 L302]`
+- A check that distracts a defender can create a weakness of the last move. `[C8 L302]`
+- Switching move order can make a win faster. `[C8 L302]`
+- Qh7+ forces Kf8 (or Kxh7 loses to Rxg7+ Rxg7 Rxg7). `[C8 L303]`
+- Qxh8+ Bxh8 Rg8# mates. `[C8 L303]`
+- A check that takes away an escape square is very strong. `[C8 L303]`
+- A killer common square (g8) is visible (doubled rooks). `[C8 L303]`
+- Rxg7+ fails: the king escapes to f8. `[C8 L303]`
+- Qxb8+ Nxb8 Nb6# mates in two. `[C8 L304]`
+- Other checks (Nb6+, Nd6+) win material but take longer. `[C8 L304]`
+- Some checks are much more efficient than others. `[C8 L304]`
+- A check that mates immediately is best. `[C8 L304]`
+- Rh6+ Kxh6 Qh8+ Kg6 Qh5# mates. `[C8 L308]`
+- If gxh6, Qg8 wins. `[C8 L308]`
+- A check that forces the king to take is very strong. `[C8 L308]`
+- The killer common square h5 is provided by the pawn. `[C8 L308]`
+- The opponent resigned. `[C8 L308]`
+- Rh1+ forces Kxh1; Qxh3+ forces Nh2. `[C8 L312]`
+- Ng3+ wins the queen. `[C8 L312]`
+- A check that creates a weakness of the last move is very strong. `[C8 L312]`
+- Nd6+ Kd8 Qe8+ Nxe8 Nf7+ mates. `[C8 L318]`
+- Nd6+ is a double check (king must move). `[C8 L318]`
+- A double check takes priority. `[C8 L318]`
+- Nf7+ is the final blow. `[C8 L318]`
+- Qd7+ Bxd7 Nxf7# mates. `[C8 L322]`
+- Qd7+ is a weakness of the last move (b7 pawn). `[C8 L322]`
+- Nxf7# is the final blow. `[C8 L322]`
+- Alternate: Nc6+ Ke8 Na5+ Kd8 Nb7# also mates. `[C8 L322]`
+- A check that wins material in all variations is very strong. `[C8 L322]`
+- The king is in a cage. `[C8 L322]`
+- Qh5+ gxh5 Rh4# mates (black to play). `[C8 L326]`
+- Qh5+ is a weakness of the last move (g4 pawn). `[C8 L326]`
+- Rh4# is the final blow. `[C8 L326]`
+- White has no good move (1.---). `[C8 L326]`
+- Qe7+ Bxe7 Nf7+ mates. `[C8 L333]`
+- Qe7+ closes the king (no escape squares). `[C8 L333]`
+- Nf7+ is the smothered mate. `[C8 L333]`
+- A check that closes the king is very strong. `[C8 L333]`
+- g5+ hxg5 Ng4+ mates. `[C8 L339]`
+- g5+ is a square clearance (liberates g4 for the knight). `[C8 L339]`
+- Ng4+ is the final blow. `[C8 L339]`
+- A check that clears a square is very strong. `[C8 L339]`
+- Qa8+ Rd8 d7+ Ke7 Qa3+ b4 Qxb4+ Qd6 Qxd6+ wins the queen. `[C8 L346]`
+- Qa8+ is a bouncy road of attack (A3-F8 diagonal). `[C8 L346]`
+- A check can use a bouncy road of attack. `[C8 L346]`
+- Queen A8 is counterintuitive. `[C8 L346]`
+- Qa5+ Qc3 Qxe5 Nf3+ wins the queen (white to move, no good move). `[C8 L349]`
+- Qa5+ is a weakness of the last move. `[C8 L349]`
+- Nf3+ is the final blow. `[C8 L349]`
+- A check that exploits a weakness is very strong. `[C8 L349]`
+- White has no good move (1...). `[C8 L349]`
+- Bc4+ Kf8 Rxe8+ Kxe8 Bb5+ wins material. `[C8 L362]`
+- Bc4+ is a check that creates a weakness. `[C8 L362]`
+- Bb5+ is the follow up. `[C8 L362]`
+- A check that creates a weakness is very strong. `[C8 L362]`
+- g4+ fxg4+ Nxg4+ g5 Qe8+ Qg6 Nf6# mates. `[C8 L368]`
+- g4+ is a pawn check that creates a weakness. `[C8 L368]`
+- Nf6# is the final blow. `[C8 L368]`
+- A pawn check can be stronger than a queen check. `[C8 L368]`
+- Rh8+ Kxh8 Rh1+ Kg8 Rh8+ Kxh8 Qh1+ Kg8 Qh7++ mates. `[C8 L370]`
+- Rh8+ liberates the h file. `[C8 L370]`
+- Qh7++ is the final blow. `[C8 L370]`
+- A check that liberates a file is very strong. `[C8 L370]`
+- Re7 Qxe7 Qd5+ Qf7 Qxf7# mates. `[C8 L373]`
+- Re7 is a check that creates a weakness. `[C8 L373]`
+- Qxf7# is the final blow. `[C8 L373]`
+- Bg5+ Kxg5 Nxf7+ wins the queen. `[C8 L376]`
+- Bg5+ is a check that creates a weakness. `[C8 L376]`
+- Nxf7+ is the follow up. `[C8 L376]`
+- Rh4+ Nxh4 Qh5+ wins (2...Qh6 Qxf7+ mates). `[C8 L378]`
+- Rh4+ is a check that liberates a diagonal. `[C8 L378]`
+- Qh5+ is the follow up. `[C8 L378]`
+- A check that liberates a diagonal is very strong. `[C8 L378]`
+- Qe6+ Kf8 Nh6 gxh6 Bxh6++ mates. `[C8 L380]`
+- Qe6+ is a check that creates a weakness (f6). `[C8 L380]`
+- Bxh6++ is the final blow (liberation). `[C8 L380]`
+- Rg8+ Rxg8 Bxf6+ Rg7 Bxg7++ mates. `[C8 L385]`
+- Rg8+ is a check that creates a weakness (f6). `[C8 L385]`
+- Bxg7++ is the final blow. `[C8 L385]`
+- Nf6+ gxf6 Rxe5 f5 Qg5+ Kh8 Qf6+ Kg8 Rxf5 wins. `[C8 L414]`
+- Nf6+ is a check that creates a weakness. `[C8 L414]`
+- Rxf5 is the final blow. `[C8 L414]`
+- Bb5+ Qxb5 Rc7 wins (or mates). `[C8 L422]`
+- Bb5+ is a check that creates a weakness. `[C8 L422]`
+- Rc7 is the final blow. `[C8 L422]`
+- Qg2+ Rxg2 fxg2++ mates (black to play). `[C8 L428]`
+- Qg2+ is a check that creates a weakness. `[C8 L428]`
+- fxg2++ is the final blow. `[C8 L428]`
+- Bc3+ Qxc3 a5+ wins the queen (black to play). `[C8 L437]`
+- Bc3+ is a check that creates a weakness. `[C8 L437]`
+- a5+ is the follow up. `[C8 L437]`
+- Rg3+ Kxg3 Qe3+ Kh2 Qxf2+ Bg2 Qxg2++ mates (black to play). `[C8 L444]`
+- Rg3+ is a check that creates a weakness. `[C8 L444]`
+- Qxg2++ is the final blow. `[C8 L444]`
+- Bxg3+ Kxg3 Qg5+ Kh2 Qf4+ Kg1 Qxc1+ mates shortly (black to play). `[C8 L456]`
+- Bxg3+ is a check that creates a weakness. `[C8 L456]`
+- Qxc1+ is the final blow. `[C8 L456]`
+- Bd5+ cxd5 Qxd5+ Ke8 Qe6+ Qe7 Qxe7 mates (white to play). `[C8 L457]`
+- Bd5+ is a check that creates a weakness. `[C8 L457]`
+- Qxe7 is the final blow. `[C8 L457]`
+- Rg8+ Kh7 2.Qg6+ fxg6 3.fxg6+ Kxg8 4.f7++ mates (white to play). `[C8 L465]`
+- f7++ is the final blow. `[C8 L465]`
+
+## [U124](../../unified-course/lessons/part-07/U124-spices.md) The spices of a forcing move: what a forcing move must also gain
+
+- White gives up the bishop pair and takes structural damage: 6...Bxc3+ 7.bxc3 Qa5 8.Bd2 Ne4 9.Qc2 Nxd2 10.Nxd2. `[C6 L38]`
+- 9...e5 was an inaccuracy. The lecture says ...Nc6 was more accurate. `[C6 L38]`
+- 10.dxe5 dxe5 isolates the doubled pawns again, and d5 is the target that pays. `[C6 L38]`
+- 14...Nd7 was an inaccuracy. The lecture says 14...exf4 held the game. `[C6 L38]`
+- 15.f5 does two jobs: it stops ...f6 and it stops ...Be6, and both moves defend d5. `[C6 L38]`
+- A move with two jobs is worth more than a strong move with one job, because it takes two plans away from him at once. `[C6 L38]`
+- A spice is the tactical plus that a forcing move carries: not only that it is a check, but what the check does to the position. `[C8 L15]`
+- There are five spices: the weakness of the last move, common squares, liberation, interference, and locking the king. `[C8 L15]`
+- A spice counts only when it can be exploited. A technical weakness with no follow-up is not a spice, and the move can be dropped at once. `[C8 L15]`
+- One move can carry more than one spice, and that is the strongest kind. `[C8 L15]`
+- Quiet moves carry spices too: a quiet move can lock the king or take its squares away. `[C8 L15]`
+- The list is there to sort the candidates quickly. It is a way to save time, not a test that a move must pass. `[C8 L15]`
+- You get one move per turn, and so does the opponent. A move with two effects is stronger than a move with one. `[C8 L22]`
+- A move can carry two spices at once: it can free your piece and block the opponent's piece in the same turn. `[C8 L22]`
+- A move can make two major threats, and the opponent cannot answer both with one move. `[C8 L22]`
+- Do not play cat and mouse. One threat is parried, the next is parried, and nothing changes. `[C8 L22]`
+- A double check is the rarest form. The king must move, and no piece can block or take the checker. `[C8 L22]`
+- When you see a strong move, look for a stronger one. Multiplicity is a way to find it. `[C8 L22]`
+- A forcing move is not free. Every capture and every pawn move changes the position for good. `[C8 L31]`
+- Ask what the move gives the opponent: an open line, a good square, a freed defender. `[C8 L31]`
+- In the opening, forcing moves can help the opponent develop. `[C8 L31]`
+- A capture that takes pressure off the opponent is anti-positional. `[C8 L31]`
+- Calculation has an opportunity cost. Time spent on forcing moves is not spent on the position. `[C8 L31]`
+- Awareness is not the same as playing. See the forcing move, then decide. `[C8 L31]`
+- Four checks existed, and three were dropped fast: the king had a square and nothing followed. `[C8 L84]`
+- The knight check on f5 did two jobs at once. It freed the bishop's diagonal, and it joined the queen to f7. `[C8 L84]`
+- After the pawn took the knight, the bishop check on e6 arrived with a shared square already waiting on f7. `[C8 L84]`
+- A check that also locks the king is worth more than a check that only gives check. `[C8 L84]`
+- A move with two reasons is the first candidate. A move with one reason waits on the list. `[C8 L84]`
+- The spice shows the follow-up: weakness, shared square, liberation. `[C8 L84]`
+- The queen capture on g7 was outrageous, and it was still the best move. `[C8 L85]`
+- The capture took a pawn away from h8, so the eighth rank was open. `[C8 L85]`
+- It also made a shared square on g8, where two heavy pieces could meet. `[C8 L85]`
+- The rook check on g8 was mate at once. `[C8 L85]`
+- So a capture can give a square and a line at the same time. `[C8 L85]`
+- Look at the square behind the piece you take, not only at the piece. `[C8 L85]`
+- Three checks existed. Two were dropped, and the third led to a knight check that won only an exchange. `[C8 L109]`
+- That was decent, and the transcript was not content with it. `[C8 L109]`
+- The captures were next. Most had no spice. `[C8 L109]`
+- The queen capture on f3 was different. It won a whole rook and it weakened f2. `[C8 L109]`
+- The knight check on f2 then won the queen back, so the material was a rook. `[C8 L109]`
+- So a capture can beat a check. Judge both by the end position, not by the move type. `[C8 L109]`
+- The rook capture on h7 was the check to test, and it carried two spices. `[C8 L122]`
+- If the queen took on h7, the capture took a defender away, and a new check on a8 appeared. `[C8 L122]`
+- If the king took on h7, the capture opened the h-file. That is a liberation. `[C8 L122]`
+- The rook check on h3 was mate in the second line, and the queen check on g8 won in the first. `[C8 L122]`
+- So one move can carry two spices, and each reply needs its own mate. `[C8 L122]`
+- Calculate both replies before you give the piece. `[C8 L122]`
+- The checks all lost the queen, so they were dropped. `[C8 L127]`
+- The captures gave the opponent time and options, so they were dropped too. `[C8 L127]`
+- The quiet rook move to f8 attacked the queen and pinned her at the same time. `[C8 L127]`
+- The pin took the queen's squares away, so a check on h4 won the queen. `[C8 L127]`
+- A computer checks every check. You follow the squares that were weakened. `[C8 L127]`
+- So the spice trail is a guide, not a rule. Look at the check that matches the weakness you made. `[C8 L127]`
+- Many checks existed. Ordering them all would take too long, so the list was ordered by the spice that could be used. `[C8 L132]`
+- One weakness looked real and was not: the square could not be reached. `[C8 L132]`
+- The capture on g8 was the move. It forced the recapture, and f6 became a weakness that could be reached. `[C8 L132]`
+- The capture on f6 then opened the diagonal, and two mates appeared: the bishop on g7 and the queen on d8. `[C8 L132]`
+- A slow check let the opponent answer and dragged the game out. `[C8 L132]`
+- So order the checks by the spice you can use, not by the order they come to you. `[C8 L132]`
+- Two checks were on the board: the queen capture on b2 and the queen check on d2. `[C8 L215]`
+- The capture on b2 was not the best order. It works, but the enemy had resources to delay, so the line needed a lot of work. `[C8 L215]`
+- The check on d2 had double spice. It closed the escape square d2, and it also freed our own bishop on that diagonal. `[C8 L215]`
+- Because the bishop was free, it cut off two more escape squares. `[C8 L215]`
+- The king had to go to b1, and the queen capture on b2 was then mate. `[C8 L215]`
+- So a quick look at the spice of each check can save a lot of work. `[C8 L215]`
+- Many checks were on the board: the queen checks on e7, d8 and e5, the queen capture on e6, and the rook capture on g6. `[C8 L216]`
+- Each one was prototyped for its spice. The checks on e7 and d8 led to a weakness that could not be used. `[C8 L216]`
+- The queen capture on e6 also failed: too much material was traded, the position became simplified, and white stood worse with no follow-up. `[C8 L216]`
+- The rook capture on g6 looked promising at once. It took a defender and it hit the square next to the king. `[C8 L216]`
+- The black knight on f7 could not help and could not run away. `[C8 L216]`
+- Then the queen capture on e6 was a check, the black queen had to take it, and the rook took on e6. `[C8 L216]`
+- Four checks were on the board: the queen checks on g7 and h7, the queen capture on f8, and the knight check on e7. `[C8 L217]`
+- The capture on f8 only traded pieces: the king took, and nothing followed. `[C8 L217]`
+- The check on h7 was anti-spice. It only traded queens and gave the enemy king the square h8. `[C8 L217]`
+- The king was already in a cage. The knight check on e7 was the move, and it was also a liberating move: the knight left f5, so the bishop on d3 could see g6 and h7. `[C8 L217]`
+- The only reply was the knight takes on e7, and that knight left g6, so the diagonal was open. `[C8 L217]`
+- Then the bishop took on h7, starting with the cheap piece. The black queen had to take, and the white queen took on h7. `[C8 L217]`
+- Three checks were listed: the knight check on h4, the queen check on h3, and the knight check on e1. `[C8 L222]`
+- The knight check on e1 was dropped. The enemy took the knight, no spice was created, and the small weakness on d3 could not be used. `[C8 L222]`
+- The queen check on h3 was dropped too. The king took the knight, the rook took on f1, and white lost material with nothing in return. `[C8 L222]`
+- The knight check on h4 was different. It pushed the king to h1, and that move made f1 weak: a weakness of the last move. `[C8 L222]`
+- That spice drew the eye to the rook capture on f1, and that was mate. `[C8 L222]`
+- Another capture had liberation spice: it opened the g-file. But the square g2 was covered, so that spice could not be used. `[C8 L222]`
+- There were no checks at first, so the captures came first: the queen capture on g6, the bishop capture on c4, and the rook capture on c4. `[C8 L225]`
+- The queen capture on g6 was dropped. It freed the enemy rook and created no spice, so it was anti-positional. `[C8 L225]`
+- The bishop capture on c4 freed a diagonal that could not be used at once. `[C8 L225]`
+- The rook capture on c4 had two spices in one move. It took a defender and it made a4 weak. `[C8 L225]`
+- The capture also moved a pawn, and that opened the diagonal. `[C8 L225]`
+- After that the queen had to go to d7, and white simply took it. `[C8 L225]`
+- The knight check on f2 was dropped. Black had the rook capture on f2, and the follow up did not exist. `[C8 L240]`
+- The queen capture on b3 was dropped too. It lost the queen and gave Black free answers. `[C8 L240]`
+- The queen capture on e4 was kept. It took a pawn that guarded f2, so it made a weakness of the last move. `[C8 L240]`
+- The queen also left f3, so f1 became weak. One capture made two weak squares. `[C8 L240]`
+- The knight check on f2 then won the queen, and if the rook took, the rook check on d1 came and the blockaded pawn on h1 mated. `[C8 L240]`
+- The transcript calls the capture with a weakness a capture with spice. `[C8 L240]`
+
+## [U125](../../unified-course/lessons/part-07/U125-last-move.md) The weakness of the last move
+
+- EVERY MOVE LEAVES A WEAKNESS. The piece that moved is no longer on the square it guarded. `[C5 L45]`
+- THE WEAKNESS IS A FORM OF DEFLECTION. He deflected his own guard away, and you hit the square he left. `[C5 L45]`
+- WEAKNESS OF THE LAST MOVE IS A TOOL FOR VARIATIONS. You use it while you calculate, one half move at a time. `[C5 L45]`
+- THE FIRST CHECK IS NOT ALWAYS THE BEST. Look for the check that drags his piece off the square that matters. `[C5 L45]`
+- KEEP THE STRONG PIECE ON THE BOARD. A queen that stays wins more games than a queen that goes for one mate that fails. `[C5 L45]`
+- A DEFLECTION THAT COSTS HIM THE GUARD IS THE ONE TO TAKE. Compare each check and see which guard it removes. `[C5 L45]`
+- THE WEAKNESS EXPIRES. He repairs it with his next move, so the follow-up must be ready. `[C5 L45]`
+- A pawn on b5 that leaves c5 weak gives the plan at once: take on d5, trade the dark bishop, put the knight on c5. `[C6 L16]`
+- Trade the bishop that defends the square you want. `[C6 L16]`
+- A rook that leaves the back rank for an attack leaves two weaknesses: the back rank and the rook itself. `[C6 L16]`
+- The weakness of the last move is the fastest plan. When his rook goes to h4, hit it. `[C6 L16]`
+- One move can answer both of his weaknesses: a queen that hits d8 and h4 at the same time. `[C6 L16]`
+- Check the checks. Qe7+ beats Qd8+ because it takes e8 from the king. `[C6 L16]`
+- THE HAT IS OBSERVATION, NOT PLANNING: ask what his last move stopped covering. `[C2 L13]`
+- THERE ARE TWO KINDS OF WEAKNESS: a neglected square and a loosened pawn. `[C2 L13]`
+- THE KILLER SQUARE USUALLY APPEARS ONE MOVE LATER. `[C2 L13]`
+- THE SECOND WEAKNESS ARRIVES FOR FREE. `[C2 L13]`
+- THE KING HUNT IS A TECHNIQUE: Ng4+, h4+ and the bishop collects. `[C2 L13]`
+- CHECK YOUR OWN LAST MOVE for the square it emptied. `[C2 L13]`
+- Every move takes new squares and gives up the squares it covered before. `[C8 L16]`
+- The weakness is a fact about square control, not a feeling. Say which square the move stopped covering. `[C8 L16]`
+- It matters only when it can be exploited. A weakness with no follow-up is worth nothing, and the next check is the better candidate. `[C8 L16]`
+- A forcing move that uses the weakness is best, because the opponent has no time to repair it. `[C8 L16]`
+- The same idea explains everyday losses: a rook lifts to attack and leaves the back rank, and mate follows. `[C8 L16]`
+- Ask the same question about your own last move before you play it. `[C8 L16]`
+- One check exists, so it goes first on the list. Do not skip it because it looks weak on the surface. `[C8 L61]`
+- In the transcript the first check forced a block, and the block gave the king less space. `[C8 L61]`
+- The check that followed gave up a bishop, and that was the point: the queen had to leave e8. `[C8 L61]`
+- A piece that leaves a square is a weakness of the last move. `[C8 L61]`
+- The last check mated on that square. `[C8 L61]`
+- Step through the line move by move when you cannot see it in your head. `[C8 L61]`
+- Two checks existed: the bishop capture on f6 and the rook capture on f8. `[C8 L94]`
+- The bishop capture on f6 was dropped. It gave the opponent time, and then the knight could block on g8. `[C8 L94]`
+- The rook capture on f8 was the move. The bishop had to take, and the capture made f6 weak. `[C8 L94]`
+- The weakness arrived one move late, and that made it easy to miss. `[C8 L94]`
+- So a weakness can appear after the recapture, not before it. `[C8 L94]`
+- Calculate the recapture before you judge a capture. `[C8 L94]`
+- The enemy check on g7 looked dangerous, and the knight on e6 covered it. `[C8 L178]`
+- Many checks were listed. The king was in a cage, so the checks were attractive, but most of them led nowhere. `[C8 L178]`
+- The bishop check on h3 was the useful one. It forced the queen move, and that made a downside of the last move: the queen was an unprotected piece. `[C8 L178]`
+- A loose piece tends to be lost. So the checks were filtered by that one downside. `[C8 L178]`
+- The rook check on a1 was the check that went for the loose queen, and the material came. `[C8 L178]`
+- So name the downside, and let it order your checks. `[C8 L178]`
+- The checks were listed first: the queen checks on g8, h8, g7 and f5. `[C8 L211]`
+- One check only gave away the line, one lost the queen, and one restricted the king with no piece to use it. `[C8 L211]`
+- So the major threats were listed. A mate in one was not there. `[C8 L211]`
+- Black does not want to lose the queen, so the queen takes the rook on d8. `[C8 L211]`
+- The capture created a new weakness: the black queen is now an unprotected piece. `[C8 L211]`
+- So the checks were read again, and the queen check on h8 became great. `[C8 L211]`
+- A move that safeguards a piece can still create a weakness of the last move. `[C8 L277]`
+- Bishop f5 locks the rook out of the f-file. `[C8 L277]`
+- The bishop on f5 cannot defend f6, so Qf6+ is a check. `[C8 L277]`
+- The king must step back to g8. `[C8 L277]`
+- Rh8# is mate because the queen covers h8. `[C8 L277]`
+- A weakness of the last move can turn a slow win into a swift one. `[C8 L277]`
+- A check can create a weakness of the last move. `[C8 L288]`
+- Qxe1+ forces the king to take or move. `[C8 L288]`
+- After Nxe1 Rxe1+, the king on f2 loses to Rf1+ and Ng3+. `[C8 L288]`
+- The weakness of the last move (g3) becomes the mating square. `[C8 L288]`
+- If the king hides on h2, Bishop takes f4 wins; if on f2, Knight g3 wins. `[C8 L288]`
+- Queen takes e1 is crushing because it creates the weakness and wins the rook. `[C8 L288]`
+- The queen is the only defender of g7; g7 is vulnerable. `[C8 L298]`
+- Re8+ creates a weakness of the last move (Qxe8 loses to Qg7#). `[C8 L298]`
+- After Kf7, Qg7+ Kxe8 Qf8# mates. `[C8 L298]`
+- A check that forces the opponent to take a defender is very strong. `[C8 L298]`
+- Bishop h6 cuts across and provides the killer square f8. `[C8 L298]`
+- The king is in a cage; the checks are forced. `[C8 L298]`
+- Na2+ creates a weakness of the last move (e4). `[C8 L300]`
+- After Kd1 Nxc3+ bxc3 Qxd2+ Kxd2 Rxe4 wins the exchange. `[C8 L300]`
+- The king is a bad protector; e4 and d2 are subtle downsides. `[C8 L300]`
+- A check that weakens a square can win material. `[C8 L300]`
+- The opponent's pieces are only protected by one piece. `[C8 L300]`
+- Check all checks when subtle downsides exist. `[C8 L300]`
+- Re1+ forces Rxe1; Qxe1+ forces Rxe1. `[C8 L301]`
+- Rxe1+ drives the king; Bf1 Bxf2+ Kh1 Rxf1# mates. `[C8 L301]`
+- The weakness of the last move (f2) becomes the mating square. `[C8 L301]`
+- A check that creates a weakness of the last move is very strong. `[C8 L301]`
+- The queen is unprotected; hitting it is a major threat. `[C8 L301]`
+- Nxf7 wins at least the exchange. `[C8 L310]`
+- After Kxf7, Bg6+ loses the queen. `[C8 L310]`
+- The weakness of the last move (d8) is an unprotected piece. `[C8 L310]`
+- A check that wins material in all variations is very strong. `[C8 L310]`
+- The opponent's queen is unprotected. `[C8 L310]`
+- Check all checks when the queen is vulnerable. `[C8 L310]`
+- Rxe6+ Kxe6 Qf7+ mates (or Qf7+ Bxf7 Ne8). `[C8 L324]`
+- Rxe6+ creates a weakness of the last move (f7 undefended). `[C8 L324]`
+- Qf7+ is the follow-up. `[C8 L324]`
+- The king is in a cage. `[C8 L324]`
+- Two winning lines exist. `[C8 L324]`
+- Nxb7+ Bxb7 Qxd7+ mates. `[C8 L334]`
+- Nxb7+ creates a weakness of the last move. `[C8 L334]`
+- Qxd7+ is the final blow. `[C8 L334]`
+- The opponent resigned. `[C8 L334]`
+- Rb8+ exploits a downside of the last move (unprotected queen). `[C8 L341]`
+- The queen on a8 is unprotected. `[C8 L341]`
+- Qh8+ then wins the queen. `[C8 L341]`
+- A check that exploits a downside is very strong. `[C8 L341]`
+- Ne5 exploits a weakness of the last move (g6). `[C8 L344]`
+- Ne5 threatens mate in one. `[C8 L344]`
+- Rook g6 is the follow up. `[C8 L344]`
+- A knight move can be stronger than a check. `[C8 L344]`
+- The king is in a cage; the threat is forced. `[C8 L344]`
+- Bxe3 fxe3 Nc2 Rf1 Nxe3+ wins material (black to play). `[C8 L363]`
+- Bxe3 creates a weakness of the last move. `[C8 L363]`
+- Nxe3+ is the final blow. `[C8 L363]`
+- A capture that creates a weakness is very strong. `[C8 L363]`
+- Rc8 wins (1...Rxc8 Rxc8 or 1...Bxc8 Qxd8++) (white to play). `[C8 L375]`
+- Rc8 is a major threat (not a check). `[C8 L375]`
+- Qxd8++ is the final blow. `[C8 L375]`
+- A major threat can be stronger than a check. `[C8 L375]`
+
+## [U126](../../unified-course/lessons/part-07/U126-common-squares.md) Common squares: the squares your pieces share
+
+- TWO OF YOUR PIECES ON ONE SQUARE MAKE A LICENSE TO KILL. That square is supported twice, and he cannot take it. `[C5 L46]`
+- THE SQUARE IS USUALLY NEAR HIS KING. Bishops and rooks that meet on the same diagonal or file are the common case. `[C5 L46]`
+- THE FENCE PAWN HELPS. A pawn near the king takes one escape square, and the rook takes another. `[C5 L46]`
+- EACH MOVE SHOULD ADD A VIEW TO THE SQUARE. The first piece looks at it, and the second piece joins in. `[C5 L46]`
+- A CHECK THAT ALSO MAKES A COMMON SQUARE IS THE BEST KIND. It forces him and it builds the battery at the same time. `[C5 L46]`
+- THE MATING NET NEEDS EVERY SQUARE COVERED. When the escape squares are gone, the mate follows. `[C5 L46]`
+- THE SQUARE IS EASY TO MISS. Say the name of the square you are building on before you play. `[C5 L46]`
+- A BATTERY IS TWO PIECES ON ONE LINE. The queen behind a bishop or a rook is the usual form. `[C5 L70]`
+- A BATTERY MAKES A COMMON SQUARE BY ITSELF. The two pieces already aim at the same square, and you only add the force. `[C5 L70]`
+- THE VISUAL LINE IS NOT THE POINT. The common square is the point, and it breaks through the defence. `[C5 L70]`
+- HIS BATTERY IS ALSO A WARNING. Note what it hits before you add yours. `[C5 L70]`
+- A BATTERY AGAINST A KING IS THE STRONGEST. The check comes with the second piece behind it. `[C5 L70]`
+- THE BATTERY MUST HAVE A TARGET SQUARE. Say the name of the square before you put the second piece on the line. `[C5 L70]`
+- A SECOND BATTERY ON ANOTHER LINE IS BETTER THAN A STRONGER ONE. `[C5 L70]`
+- ONE SQUARE NEXT TO HIS KING. Find the square and put two pieces on it: one attacks, one guards. `[C5 L194]`
+- A PIECE ALREADY NEAR HIS KING IS THE START. Your bishop or pawn there is the base of the mate. `[C5 L194]`
+- THE OTHER PIECE MUST COME QUICKLY. Use forcing moves to bring it, because he will defend. `[C5 L194]`
+- A SACRIFICE BUYS THE TEMPO. A rook given up for one move is cheap when the mate follows. `[C5 L194]`
+- THE CHECK ON THE FILE IS THE KEY. The queen comes to the first or second rank and supports the piece. `[C5 L194]`
+- IT IS THE MOST COMMON MATE. Most games end with a square like this, not with a rare pattern. `[C5 L194]`
+- DO NOT LIST PATTERNS. Look for the squares around his king and bring your pieces to them. `[C5 L194]`
+- A common square is a square that two or more of your pieces cover. `[C8 L17]`
+- Look for common squares near the opponent's king. That is where the mating net is built. `[C8 L17]`
+- A common square starts more checks. One check on such a square often makes the next check possible. `[C8 L17]`
+- You can plan a common square before it exists: take one piece to the square and bring the second one to support it. `[C8 L17]`
+- One piece near the king is not an attack. Ask how the other pieces can join it. `[C8 L17]`
+- Teamwork is the point. A queen alone runs out of checks; a queen with support mates. `[C8 L17]`
+- A common square is a square that two of your pieces cover. Look for it near the king. `[C8 L37]`
+- The mating move often lands on the square that two of your pieces already cover. `[C8 L37]`
+- In the transcript the rook took on f8 with check, and the reply left b1 free for the rook. `[C8 L37]`
+- A piece that moves into the attack also leaves its post. Notice the square it gives up. `[C8 L37]`
+- Liberation and common squares work together: a freed rook joins a pawn to make the shared square. `[C8 L37]`
+- The result is a quiet-looking rook move that mates. `[C8 L37]`
+- Two pieces on one line already share every square beyond them. `[C8 L38]`
+- A battery sets up common squares before you move, so the target square is already covered twice. `[C8 L38]`
+- The transcript's check on d8 looked like a rook given for nothing, and it was the only check. `[C8 L38]`
+- The reply must take, and the second wave uses the same square. `[C8 L38]`
+- When the opponent blocks on the shared square, the block is the weakness: the blocking piece stands where your piece wants to be. `[C8 L38]`
+- The last move mates because the square is covered more than once. `[C8 L38]`
+- A capture that clears a line frees a piece, and the freed piece often joins another one on a square. `[C8 L42]`
+- Liberation and common squares are one mechanism. Free the piece, and it shares the mating square. `[C8 L42]`
+- In the transcript the rook check forced a capture, and the freed rook reached the eighth rank. `[C8 L42]`
+- The opponent's own piece can fill the square you need, and then you take it. `[C8 L42]`
+- Look at the square behind the piece you take, not only at the piece. `[C8 L42]`
+- The mate is often one move after the sacrifice. `[C8 L42]`
+- When several checks exist, order them by what they do. The shared square is the best guide. `[C8 L51]`
+- In the transcript three white pieces looked at d8, so the checks on that square came first. `[C8 L51]`
+- Three checks existed: queen d8, queen d7 and knight d6. Only one was forced. `[C8 L51]`
+- The knight check won material and let the game go on. The queen check forced one reply and mated. `[C8 L51]`
+- A check with one reply is cheaper to calculate than a check with three. `[C8 L51]`
+- Play the check that ends the game, not the one that wins a piece. `[C8 L51]`
+- One square was already shared. The bishop on b2 looked at b2 and at a1, so a common square existed before any check. `[C8 L70]`
+- The queen checks on b1 and a1 were dropped, and so was the capture on b2. `[C8 L70]`
+- The rook check on a3 worked. The pawn on b4 had to take, and the pawn move freed b2 for the bishop. `[C8 L70]`
+- When the king took on a3 instead, the king left a1, and the queen mated on a1. `[C8 L70]`
+- So the sacrifice did two jobs: it freed the diagonal and it took a defender. `[C8 L70]`
+- When a common square already exists, look for the move that makes it stronger. `[C8 L70]`
+- Two checks existed: the queen on g5 and the rook on g5. `[C8 L99]`
+- The queen check was dropped. It gave the king a square, and there was no follow-up. `[C8 L99]`
+- The rook check on g5 worked. The rook was the right piece for the square. `[C8 L99]`
+- The king had to go to h7, and the check that drove it to h8 then made h6 weak. `[C8 L99]`
+- Every reply lost: the queen took on h6 or the queen mated on g7. `[C8 L99]`
+- So the same square can need the right piece. Check which piece can stand there. `[C8 L99]`
+- Three checks existed, and all three were dropped. Each one weakened a square that could not be reached, and the pieces ran out. `[C8 L143]`
+- The captures came next. One capture gave the opponent a shared square near our king, so it was dropped. `[C8 L143]`
+- The queen capture on c5 lost the queen, so it was dropped too. `[C8 L143]`
+- The knight capture on c5 was the move. It went to c5 and freed the queen's line to e7, where the queen check mated. `[C8 L143]`
+- If the queen took the knight, the check on e7 was also a capture, and the queen was won for a rook. `[C8 L143]`
+- So a capture can free a line and take a defender at the same time. `[C8 L143]`
+- At first the enemy passed pawn looked dangerous. The habit is to think that the game is lost. `[C8 L209]`
+- Only one check was on the board: the rook capture on e8. Black takes back and the position is still bad, so the check was dropped. `[C8 L209]`
+- Then the captures were listed, and the knight capture on e6 was tested. `[C8 L209]`
+- So black cannot take on e6. The knight on e6 is the resource, and that capture is the move to play. `[C8 L209]`
+- Later the pawns are an attacking resource too. The pawn on g5 covers h6, so h6 is a killer square candidate. `[C8 L209]`
+- Then the line is short: the rook goes to h8 with check, the king must take the knight, and the rook goes to h6. `[C8 L209]`
+- One check stood out: the knight check on f7. It had liberation spice, because it opened the queen's way to g6. `[C8 L234]`
+- If the rook took on f7, the queen capture on g6 followed. The pawn and the queen both covered g6, so that was a killer square. `[C8 L234]`
+- If the king went to h7, the knight had taken an escape square and the king was in a cage. `[C8 L234]`
+- If the king took on h5, the position had to be worked out again. `[C8 L234]`
+- Most of them were dropped. The queen check on f3 let the queen be taken and threatened little. `[C8 L234]`
+- The queen check on h3 was better than the check on h2, and the reason was small: after the check on h3, the square f5 was covered by the rook and the queen together. `[C8 L234]`
+- A capture can create a killer common square. Bxc6+ opens the d-file and d8 becomes the square. `[C8 L269]`
+- The opponent's queen can try to stop the mate, but the square stays. `[C8 L269]`
+- If the opponent chooses a move that prevents mate, evaluate the final position. `[C8 L269]`
+- A major threat to the opponent's queen is also a forcing move. `[C8 L269]`
+- Count the replies before you commit. The opponent may have one move that changes the picture, and you must see it. `[C8 L269]`
+- Judge the last position, not the material gained. A mate threat that fails can still win material. `[C8 L269]`
+- A sacrifice can create a killer common square. Rf8+ Kxf8 opens e8 for the queen. `[C8 L272]`
+- The opponent's best reply may be the one that takes the sacrifice. `[C8 L272]`
+- A second check then drives the king to the square where the killer common square mates. `[C8 L272]`
+- The final check is the mate. Qe8 mates on the square the rook sacrifice opened. `[C8 L272]`
+- Filter your checks by spice potential. A killer common square candidate should be tested first. `[C8 L272]`
+- When the position is sharp, calculate the forcing moves and move on. `[C8 L272]`
+- A position can have too many checks. Checking all of them costs time and energy. `[C8 L273]`
+- Priming helps. Evaluate spice potential before you calculate: a pawn that supports a square makes that square special. `[C8 L273]`
+- A killer common square candidate should be tested first. The pawn on h4 supports g5, so g5 is special. `[C8 L273]`
+- A check that forces the king toward the killer common square is the right one. `[C8 L273]`
+- If the opponent takes the checking piece, the same killer common square mates. `[C8 L273]`
+- Strong players prime themselves on the position; weak players check every move. `[C8 L273]`
+- A position can have many checks, and most of them are discovered checks that do not change the picture. `[C8 L275]`
+- A candidate killer common square (here d7) gives a filter: prefer the check that reinforces it. `[C8 L275]`
+- Bishop e6 check creates the killer square d7; bishop d5 check does not. `[C8 L275]`
+- When the king is locked, getting one more piece into the attack is decisive. `[C8 L275]`
+- The opponent's last move can leave a square (f7) undefended; test it. `[C8 L275]`
+- Priming yourself with the candidate square before listing checks saves time. `[C8 L275]`
+- A capture can be both a weakness-of-the-last-move spice and a liberation spice. `[C8 L276]`
+- Rxc5+ either exposes the king or opens a killer square. `[C8 L276]`
+- The king may run along a diagonal; interference on that diagonal is a resource. `[C8 L276]`
+- After the king runs, the square (c7 or e5) becomes the killer. `[C8 L276]`
+- Check all checks in the final position; a bishop check can mate. `[C8 L276]`
+- A capture that looks like it helps the opponent can still be crushing. `[C8 L276]`
+- Many single checks can be ruled out; none creates exploitable spice. `[C8 L289]`
+- Qxe7+ is a double check, so the king must move (simplifies calculation). `[C8 L289]`
+- Double checks take priority over single checks. `[C8 L289]`
+- The double check creates a killer common square on e7. `[C8 L289]`
+- After Kxe7, Bxc5+ drives the king to f7. `[C8 L289]`
+- Re7# mates on the killer common square. `[C8 L289]`
+- Prioritize checks that seem logical with spices. `[C8 L290]`
+- Rc3+ creates a killer common square on h3 (rook and bishop point there). `[C8 L290]`
+- Qf2+ fails because G3 is a defensive shield (mate). `[C8 L290]`
+- After Rc3+ Kh4, Rh3+ forces gxh3. `[C8 L290]`
+- Qf2# mates because the shield on g3 is gone. `[C8 L290]`
+- Destroying the defensive shield makes the mate work. `[C8 L290]`
+- Some checks keep the king locked; others let it escape. `[C8 L293]`
+- Rag1+ forces Kh7; Bf8+ forces Bxh1. `[C8 L293]`
+- Rxh1+ drives the king to g6. `[C8 L293]`
+- Rh6# mates on the killer common square (rook + bishop). `[C8 L293]`
+- A check that lets the king escape is not the best. `[C8 L293]`
+- Bishop f8 provides the killer common square h6. `[C8 L293]`
+- Nf6 is a major threat (mate in one on h7). `[C8 L295]`
+- The downside: h7 is only protected by the king. `[C8 L295]`
+- If gxf6, Qxf6+ crashes through. `[C8 L295]`
+- If h6, Qxh6+ gxh6 Rg8# mates. `[C8 L295]`
+- A major threat can be stronger than a check. `[C8 L295]`
+- The killer common square (knight + rook) guides the mate. `[C8 L295]`
+- Ra2+ forces Kxa2; Qxc2+ forces Ka1. `[C8 L305]`
+- Ra8+ Qa4 Rxa4+ bxa4 Qa2# mates. `[C8 L305]`
+- Rc2 weakens c2; the killer common square a2 is created. `[C8 L305]`
+- A check that liberates a bishop can be crushing. `[C8 L305]`
+- The king is in a cage; the checks are forced. `[C8 L305]`
+- The opponent's downside (cage) makes the threat work. `[C8 L305]`
+- Qh4+ Kxg6 Qg4+ Kf7 (or Kh6 Bg7#) Qg7+ mates. `[C8 L314]`
+- Qh4+ locks out king escape squares (king must take). `[C8 L314]`
+- A candidate killer common square (g7) is visible (bishop scans g7). `[C8 L314]`
+- Qg4+ liberates the g-file (access to g7). `[C8 L314]`
+- Bishop g7 or Queen g7 mates. `[C8 L314]`
+- Liberation and killer common squares work together. `[C8 L314]`
+- Bg6+ Kxg6 Qxg5+ Kf7 Qe7+ mates. `[C8 L316]`
+- Bg6+ is a double check (king must move). `[C8 L316]`
+- A candidate killer common square (g5) is visible. `[C8 L316]`
+- Qxg5+ liberates the g-file. `[C8 L316]`
+- Qe7+ is the final blow. `[C8 L316]`
+- Double checks take priority. `[C8 L316]`
+- Rh6+ Kxh6 Qxf6+ Kh7 Rh3+ Kg8 Qe6+ Rf7 Qe8+ Kg7 Qh8+ Kg6 Qh6++ mates. `[C8 L406]`
+- Rh6+ is a check that creates a weakness. `[C8 L406]`
+- Qh6++ is the final blow. `[C8 L406]`
+- A check that creates a weakness is very strong. `[C8 L406]`
+- The opponent resigned. `[C8 L406]`
+
+## [U127](../../unified-course/lessons/part-07/U127-liberation.md) Liberation: free the blocked piece
+
+- A BACKWARD PAWN IS A TARGET ONLY WHILE IT CANNOT ADVANCE. `[C2 L31]`
+- CLAMP IT WITH PAWNS. `[C2 L31]`
+- PUT THE ROOK ON THE FILE OF THE PAWN and the other rook behind it. `[C2 L31]`
+- REROUTE THE WORST PIECE to the blockading square. `[C2 L31]`
+- PROPHYLAXIS AGAINST THE LIBERATION: Kh1 first, then take. `[C2 L31]`
+- RESPECT THE LIBERATION: ...d5 frees him and must be met at once. `[C2 L31]`
+- Pawns constrain the pieces, and other pieces constrain them too. `[C8 L18]`
+- A liberation move frees a piece or a line: a pawn leaves, a piece steps aside, a blockader goes. `[C8 L18]`
+- A forcing move that liberates is worth more than its material. `[C8 L18]`
+- Removing the opponent's pawn in front of the king opens a whole file. `[C8 L18]`
+- Clearance counts. A piece that leaves a square frees the square for another piece. `[C8 L18]`
+- Blockaded pawns and boxed-in bishops are the usual targets. Ask what would free them. `[C8 L18]`
+- The list has three steps: checks, captures, major threats. Two more letters are worth adding: liberations and locks. `[C8 L49]`
+- A liberation is a move that frees a piece or a line. A pawn break or a pawn move usually does it. `[C8 L49]`
+- A lock is a move that takes an escape square away from the king. `[C8 L49]`
+- In the transcript the passed pawn could not advance at once, because the opponent had checks. `[C8 L49]`
+- A quiet freeing move can be the most accurate move on the board, even when it is not a check. `[C8 L49]`
+- Use the two letters as extra candidates, not as replacements for the first three. `[C8 L49]`
+- The list of checks was long: queen f7, queen g8, queen f6, queen g6, rook f7 and knight f5. `[C8 L60]`
+- Most of them changed nothing, and they were dropped fast. `[C8 L60]`
+- The knight check on f5 was also a liberation. The pawn move opened the g file for the rooks. `[C8 L60]`
+- A move that ticks two boxes is a better candidate than a move that ticks one. `[C8 L60]`
+- In the transcript the rook check on g3 came next, and the mate followed on g6 or g8. `[C8 L60]`
+- A pawn is a shield in front of the king. A check that removes the shield opens the file. `[C8 L60]`
+- One check was on the list: the bishop check on g2. `[C8 L65]`
+- The bishop gave itself on g2, and the rook had to take it. `[C8 L65]`
+- That rook was guarding e1 and d1. When it took on g2, those squares were open. `[C8 L65]`
+- The new check on e1 was not available before. The weakness of the last move made it. `[C8 L65]`
+- The rook had to block on g1, and the rook capture on g1 was mate. `[C8 L65]`
+- So the value of a check can be the square it empties, not the square it attacks. `[C8 L65]`
+- The queen check on g2 led to mass trades and an endgame. That was not wanted. `[C8 L71]`
+- The queen capture on h2 was different. It removed a piece that stood in the way of the rooks. `[C8 L71]`
+- The rooks then had the second rank, and three pieces shared g1. `[C8 L71]`
+- When the king took on h2 instead, the king was locked, and the mate was still there. `[C8 L71]`
+- A piece in the way is a block, just like a pawn. Taking it frees the heavy pieces. `[C8 L71]`
+- Keep the lock while you open the line. `[C8 L71]`
+- There were no checks at all, so the captures came next. `[C8 L76]`
+- One capture was clearly best: the queen took on f6. It won a rook and it opened the diagonal to h8 for the bishop. `[C8 L76]`
+- The other captures were dropped. The bishop capture developed the opponent's piece, and the knight capture gave the queen a way out. `[C8 L76]`
+- After the queen capture the bishop took on f6 and mated. `[C8 L76]`
+- The defender could have played on and given more material. That was still lost for him. `[C8 L76]`
+- So a capture can win material and open a line at the same time. `[C8 L76]`
+- Two checks existed: bishop g8 and rook h8. `[C8 L81]`
+- The bishop check was dropped. It drove the king to h6 and blocked the rook. `[C8 L81]`
+- The rook check on h8 gave the queen access to g8. It was a liberation, and the reply was forced. `[C8 L81]`
+- The queen check on g8 then took the squares, and the queen capture on h8 was mate. `[C8 L81]`
+- So a check can be bad because it blocks your own piece. Name what each check frees or blocks. `[C8 L81]`
+- The forced reply made the line short. `[C8 L81]`
+- Only one check was available. It was still worth the time. `[C8 L83]`
+- The queen went to g6 and the pawn took it. The recapture freed two small squares: h4 for the rook and g5 for the knight. `[C8 L83]`
+- The rook check on h8 then forced the king to f7. `[C8 L83]`
+- The knight reached g5, and the mate came from the square the pawn had opened. `[C8 L83]`
+- A capture that frees a square near the king is a liberation. `[C8 L83]`
+- Count the squares a capture frees before you give the piece. `[C8 L83]`
+- Only one check existed, and it was the first move to calculate. `[C8 L123]`
+- If the king moved, the queen was taken at once. `[C8 L123]`
+- So a knight had to take. That knight had been standing in front of the bishop, and the capture freed the bishop's diagonal. `[C8 L123]`
+- The bishop check on d5 was then available, and it won the queen. `[C8 L123]`
+- So the check did two jobs: it took a square from the king and it liberated the bishop. `[C8 L123]`
+- Look at the piece behind the piece that must take. `[C8 L123]`
+- The rook capture on g1 was the first check. The king had to take it. `[C8 L125]`
+- That did not make a square weak, because the squares around the king were already off the board. `[C8 L125]`
+- Two new checks appeared: the queen check on e3 and the rook check on c1. `[C8 L125]`
+- The queen check was dropped. The rook check on c1 was kept, because it also weakened e3. `[C8 L125]`
+- The queen check on f3 then won a piece, and the checks continued. `[C8 L125]`
+- So a capture can clear a line. That is a liberation, and it makes new checks possible. `[C8 L125]`
+- The check on f7 was the first move to test. `[C8 L130]`
+- If the bishop took on f7, the bishop left its square, and the rank was no longer blocked. `[C8 L130]`
+- A new check appeared on a8, which did not exist before. `[C8 L130]`
+- If the king took on f7 instead, the rook check on f1 came with a shared square near the king, and the rook check on f8 mated. `[C8 L130]`
+- So the first move was the bishop stepping aside, and every reply had its own mate. `[C8 L130]`
+- A piece that leaves a line makes new checks. `[C8 L130]`
+- Four checks were on the list. The queen checks and the capture on f1 were dropped, because nothing followed and the pieces ran out. `[C8 L134]`
+- The knight check on f3 was the move. It left the opponent very few replies, so the line was cheap. `[C8 L134]`
+- The knight was taken, and that took the piece off the king's rank. `[C8 L134]`
+- The queen check on h1 was then mate. `[C8 L134]`
+- If the king went to h1 instead, the knight took something else and the mate was the same. `[C8 L134]`
+- So a knight check can free a rook's rank and set up a queen mate. `[C8 L134]`
+- Three checks existed, and the rook check on g8 was dropped: it weakened f7, and nothing could reach it. `[C8 L147]`
+- The rook capture on h7 was kept. It opened the queen's diagonal and made a shared square on g7, which we already looked at with several pieces. `[C8 L147]`
+- If the king ignored it, the rook check on h8 mated. The king had to take. `[C8 L147]`
+- The queen check on g7 then forced the rook to take, and that freed our rook on the eighth rank. `[C8 L147]`
+- So a check can force the liberation you need, not only win material. `[C8 L147]`
+- Name the line you need, then find the check that opens it. `[C8 L147]`
+- Five checks existed, and four were dropped: no spice, or the pieces ran out, or the defender had two good replies. `[C8 L150]`
+- The rook check on g2 was the move. It opened two lines at once: the rook looked at g1 without the bishop in the way, and it also reached d1. `[C8 L150]`
+- That is a double liberation. Two of our pieces gained a line from one move. `[C8 L150]`
+- If the king went to h1, the weakness of the last move was used, and the capture on f1 mated. `[C8 L150]`
+- If the bishop took on g2, the rook check on d1 forced a block, and the capture mated with either the queen or the rook. `[C8 L150]`
+- So count the lines a move opens for several pieces, not only one. `[C8 L150]`
+- The rook capture on b2 was a check, and it freed the square b6 for the other rook. `[C8 L162]`
+- The rook was attacked, so the only follow-up was the rook move to b6. `[C8 L162]`
+- If the knight moved, the rook took on b2 with check and won the queen, so the position was winning. `[C8 L162]`
+- If the enemy took on b6, the queen check on b6 made a killer square, and the bishop check on a4 brought more pieces in. `[C8 L162]`
+- So there was more than one win, and the checks were the right priority. `[C8 L162]`
+- The bishop capture on b2 was also strong, so the capture move was a good second choice. `[C8 L162]`
+- The bishop check on g5 was tried first. It had no follow-up and the enemy queen could take the bishop, so it was dropped. `[C8 L189]`
+- That check did show a weak square: e7. White wanted a piece that could reach it. `[C8 L189]`
+- Then the rook took the bishop on d6 with check. This freed the rook on a7, so the seventh rank and e7 were open to it. `[C8 L189]`
+- That is liberation: one piece moves, and a second piece gets a new line. `[C8 L189]`
+- So the same check wins a piece when the king moves, and it mates when the king runs to the corner. `[C8 L189]`
+- A slower plan also won: the bishop move to c5, with a threat on g6. `[C8 L189]`
+- Two checks were on the board: the rook check on h8 and the queen capture on g6. `[C8 L204]`
+- The rook check on h8 was dropped. The king took the rook, and the follow-up gave nothing: the enemy bishop covered h3. `[C8 L204]`
+- The queen capture on g6 was the move. The king could not take the queen, and both answers lost. `[C8 L204]`
+- The enemy pawn took the queen on g6. That pawn has moved, so the white pawn on f6 could go to f7 with check. `[C8 L204]`
+- That move was also liberation: the pawn left the diagonal, so the bishop on e5 looked at h8. `[C8 L204]`
+- Black had one reply, the queen took the pawn on f7, and the rook came to h8 for mate. `[C8 L204]`
+- There were no checks and no good captures apart from the rook capture on g7, which gave no spice. `[C8 L229]`
+- The queen check on h6 was a threat of mate in one. But it had a flaw: the enemy had a liberating move, the pawn move to f5. `[C8 L229]`
+- The pawn move to f5 opened the enemy's lines and helped the defence. `[C8 L229]`
+- So a better first move was the bishop move to f6. It made the same threat of mate in one, and it also fixed the f-pawn, so the liberating move was gone. `[C8 L229]`
+- Then the enemy rook had to defend g7 with the rook move to g8. `[C8 L229]`
+- So the order of the moves mattered: shut down the liberating move first, then threaten the mate. `[C8 L229]`
+- One check was on the board: the bishop check on g7 by the bishop on h6. `[C8 L252]`
+- The bishop check on g7 nearly worked. The king took the bishop, the rook took on f5, and no clear follow up was there. `[C8 L252]`
+- The bishop capture on e8 was dropped, because no follow up was there either. `[C8 L252]`
+- The rook capture on f5 was kept. It gave a rook and the pawn on g6 had to take, so the g-file opened. `[C8 L252]`
+- With the file open, the bishop check on g7 worked. If the bishop took, h4 became weak: queen check on h4, block on h6, and mate on h6. `[C8 L252]`
+- If the king went to h7 instead, the square g6 was free and the queen mate on g6 came at once. `[C8 L252]`
+- Knight takes f7 check liberated the queen, giving access to h6, and created a killer common square on h6. `[C8 L265]`
+- Queen takes f7 was another candidate with liberation potential, but it was less clear. `[C8 L265]`
+- After knight takes f7, the queen checked on h6, the pawn advanced to f7, and the bishop joined in. `[C8 L265]`
+- Black could delay with rook g7, but the position was crushing. `[C8 L265]`
+- The pawn covered g8, so even a rook mate worked. `[C8 L265]`
+- The liberation of the pawn and the bishop along the diagonal was the key. `[C8 L265]`
+- A threat on your queen is a reason to calculate, not a reason to retreat. `[C8 L268]`
+- A capture can liberate a piece. Rxb2 opens the b-file and the rook on b1 becomes active. `[C8 L268]`
+- A check can liberate a piece too. Qa2+ forces the rook to take on a2, and Rb1 mates. `[C8 L268]`
+- The opponent's best defence may avoid the mate but still leave a winning position. `[C8 L268]`
+- Take the opponent's checks seriously. A check that gains nothing still belongs on your list, because it may change the picture. `[C8 L268]`
+- Even when you are material up, calculate. The queen is attacked, but the attack on the king is stronger. `[C8 L268]`
+- Not every check is worth a line. Rule out the checks that create no exploitable weakness. `[C8 L270]`
+- A check that drags the king away can liberate a diagonal. Rh1+ forces Kxh1, and the h-file opens. `[C8 L270]`
+- The forced reply can be the move that liberates your piece. Rook takes h4 forces gxh4, and the diagonal opens for the bishop. `[C8 L270]`
+- The last check is the mate. Bf4 mates on the diagonal that the pawn move opened. `[C8 L270]`
+- A drag fails when the defender can stay and still cover the square. `[C8 L270]`
+- Count the opponent's best defence. The king may have one square that keeps the mate off. `[C8 L270]`
+- When the king is caged, a check that liberates a piece is stronger than a check that only attacks. `[C8 L278]`
+- Nd2+ checks the king and liberates the rook on e1. `[C8 L278]`
+- The rook on e1 was blocked; after Nd2+ it takes on e1 with mate. `[C8 L278]`
+- Qxe1+ is also mate, so the defender cannot choose. `[C8 L278]`
+- The weakness of the last move crept in: e1 was left undefended. `[C8 L278]`
+- Covering the escape square (e2) is part of the mate. `[C8 L278]`
+- Priming: imagine the knight gone; the bishop would pin the piece on h6. `[C8 L280]`
+- A knight move can liberate a bishop across a whole diagonal. `[C8 L280]`
+- Nf7+ fails because the rook takes; the pin is not enough. `[C8 L280]`
+- Nxg6+ is the move that actually liberates the h-file. `[C8 L280]`
+- After hxg6, Qh6+ forces Bh7. `[C8 L280]`
+- Qxg7# mates because the bishop on g7 is pinned. `[C8 L280]`
+- Ng3+ liberates access down the h-file to h1. `[C8 L299]`
+- The knight is pinned, so taking it loses the queen. `[C8 L299]`
+- Qh3+ is prioritized because it is near the king and cuts escape squares. `[C8 L299]`
+- After Qxg3+, Kh1, Rh4+ Nxh4 Qxe3 wins material. `[C8 L299]`
+- A check that liberates a file is stronger than a check that only attacks. `[C8 L299]`
+- The opponent's queen is unprotected; hitting it is a major threat. `[C8 L299]`
+- Qxf7+ liberates the e-file. `[C8 L307]`
+- Rxf7+ Kh8 Ng6+ is crushing. `[C8 L307]`
+- After Kh8, Ng6+ wins. `[C8 L307]`
+- A check that liberates a file is very strong. `[C8 L307]`
+- The king is in a cage; the checks are forced. `[C8 L307]`
+- The opponent resigned. `[C8 L307]`
+- Qxh2+ liberates access along the h-file. `[C8 L313]`
+- A candidate killer common square (h4) is visible (bishop + queen). `[C8 L313]`
+- After Kxh2 Rh6+ Kg3 Bh4+ Kh3 Bxf2++ mates. `[C8 L313]`
+- Bishop f2 mate is the final blow (double check). `[C8 L313]`
+- The pawns control the escape square g2. `[C8 L313]`
+- Liberation and killer common squares work together. `[C8 L313]`
+- Qxg7+ Rxg7 Rf8+ Rg8 Rfxg8+ mates. `[C8 L317]`
+- Qxg7+ liberates the f-file (access to f8). `[C8 L317]`
+- Rf8+ is the follow-up. `[C8 L317]`
+- Qb8+ Rc8 Qd6+ Bxd6 Rd7# mates. `[C8 L321]`
+- Qb8+ liberates the diagonal (rook access to d7). `[C8 L321]`
+- A check that liberates a piece is very strong. `[C8 L321]`
+- Rd7# is the final blow. `[C8 L321]`
+- Rg8+ Nxg8 (or Kxg8 2.Qxe8#) Qg7# mates. `[C8 L327]`
+- Rg8+ liberates the g-file. `[C8 L327]`
+- Kxg8 loses to Qxe8#. `[C8 L327]`
+- Qxh7+ Kxh7 Rh2# mates. `[C8 L328]`
+- Qxh7+ liberates the h-file. `[C8 L328]`
+- Rh2# is the final blow. `[C8 L328]`
+- Ng3+ hxg3 Rh5+ mates (black to play). `[C8 L335]`
+- Ng3+ liberates the h file. `[C8 L335]`
+- Rh5+ is the final blow. `[C8 L335]`
+- White has no good move (1.---). `[C8 L335]`
+- g3 is a quiet move (liberates the bishop). `[C8 L343]`
+- g3 threatens a mate in one. `[C8 L343]`
+- A quiet move can be stronger than a check. `[C8 L343]`
+- The king is in a cage; the threat is forced. `[C8 L343]`
+- A liberation can be silent. `[C8 L343]`
+- Kf2+ Qxb3 Ng5+ hxg5 Qh8# mates (black to play). `[C8 L345]`
+- Kf2+ liberates the h file. `[C8 L345]`
+- Ng5+ is the follow up. `[C8 L345]`
+- White has no good move (1...). `[C8 L345]`
+- f4 Bxf4 Nxf4 Qxf4 Qxf4 exf4 Bf8 (white to move, no good move). `[C8 L353]`
+- f4 liberates the f8 square. `[C8 L353]`
+- Bxf4 is the follow up. `[C8 L353]`
+- A pawn move can be stronger than a check. `[C8 L353]`
+- Rf1 Nc7 (e3 Rxf6 Qa1+ Rf1+ Qf6 Qxf6+ Ke8 Qf8+) Rxf6 Qc1+ Rf1+ Qg5 Qxg5+ Ke8 Qe7+ wins. `[C8 L354]`
+- Rf1 is a major threat. `[C8 L354]`
+- Qe7+ is the final blow. `[C8 L354]`
+- A major threat can be stronger than a check. `[C8 L354]`
+- Nf5 (1...exf5 or Nxd7 Qh2+) wins. `[C8 L391]`
+- Nf5 is a major threat (mate in two). `[C8 L391]`
+- Qh2+ is the follow up. `[C8 L391]`
+- Rf2 Rg2 Rf1+ Rg1 Qe4++ mates (black to play). `[C8 L407]`
+- Rf2 is a major threat (not a check). `[C8 L407]`
+- Qe4++ is the final blow. `[C8 L407]`
+- Qg7+ Kxg7 Rfxf7+ Kh8 Rh7+ Kg8 Rbg7++ mates. `[C8 L410]`
+- Qg7+ is a check that creates a weakness. `[C8 L410]`
+- Rbg7++ is the final blow. `[C8 L410]`
+- A check that creates a weakness is very strong. `[C8 L410]`
+- Rd7+ Bxd7 Qe7+ Kg8 Qf7+ Kh8 Qxh7 mates. `[C8 L423]`
+- Rd7+ is a check that creates a weakness. `[C8 L423]`
+- Qxh7 is the final blow. `[C8 L423]`
+
+## [U128](../../unified-course/lessons/part-07/U128-lock-king.md) Lock the king: cages and locking moves
+
+- A mate needs two things: a check and no escape square. Locking the king means taking the escape squares first. `[C8 L20]`
+- The escape squares are the target. Count them before you calculate the checks. `[C8 L20]`
+- A quiet move can lock the king. It takes or guards a square, and the threat of mate follows. `[C8 L20]`
+- You can over-lock a square: guard it twice, so one of your pieces is free to attack. `[C8 L20]`
+- Do not unlock the king. A forcing move that gives the king a square can throw away the mate. `[C8 L20]`
+- The same idea traps pieces. Take their squares first, then take the piece. `[C8 L20]`
+- A sacrifice can open a line and cage the king at the same time. `[C8 L45]`
+- The first move takes a defender, and the second one takes the squares. `[C8 L45]`
+- A king with no escape square loses to a check that cannot be blocked. `[C8 L45]`
+- In the transcript the rook sacrifice on g6 opened the line, and the queen mated on g7. `[C8 L45]`
+- Count the king's squares before the last check. `[C8 L45]`
+- If the last check can be blocked, the cage is not finished. `[C8 L45]`
+- In a mating attack the escape squares matter as much as the checks. `[C8 L48]`
+- A check that lets the king out can be worse than a quiet move that keeps it in. `[C8 L48]`
+- Filter the candidate checks and keep the ones that cover a square. `[C8 L48]`
+- In the transcript many checks existed, and one kept the flight square covered and mated. `[C8 L48]`
+- The last check must cover the square the king would use. `[C8 L48]`
+- A cage plus one check is a mate. `[C8 L48]`
+- Two checks are not equal. One keeps the king in its cage, and the other lets it out. `[C8 L52]`
+- In the transcript the rook capture on g8 let the king escape, and the rook was then lost. `[C8 L52]`
+- The other check, rook h7, kept the escape square under control. `[C8 L52]`
+- A check that frees the king can be worse than a quiet move. `[C8 L52]`
+- After the first check, look again: the knight check on f6 and the rook mate on g8. `[C8 L52]`
+- Order the checks by the king's squares. `[C8 L52]`
+- One of the two L's is lock. A check that takes the king's squares is a lock. `[C8 L54]`
+- In the transcript the checks were queen takes g7 and queen g6. `[C8 L54]`
+- The bishop could take, and the pawn recapture left the king with no escape. `[C8 L54]`
+- With the king locked, the next check mates. `[C8 L54]`
+- The lock is a spice. Look for it before you look at material. `[C8 L54]`
+- A sacrifice that locks the king is often the best move on the board. `[C8 L54]`
+- The pawns limit the pieces. A pawn on the h-file stops every heavy piece from using that file. `[C8 L66]`
+- In the transcript the queen check on f7 gained nothing, because black just took it. `[C8 L66]`
+- The capture on a7 took a pawn, and it opened the h-file. That was the liberation effect. `[C8 L66]`
+- With the file open, the rook check on h6 came next, and h8 became a shared square for the mate. `[C8 L66]`
+- The pawn had blocked h8 from the start. One capture opened the whole line. `[C8 L66]`
+- Look at the pawns in front of your heavy pieces before you look at the checks. `[C8 L66]`
+- The queen check on f7 lost at once: black took it and mated on a1. `[C8 L69]`
+- The capture on f8 was a check and a capture. The rook on guard duty left the back rank, and the king had to take. `[C8 L69]`
+- That was the weakness of the last move. The king left e7 and e8 open. `[C8 L69]`
+- Two checks existed after that. One allowed the king to go back, so it was dropped. `[C8 L69]`
+- The other check kept the lock on the back rank, and it was mate. `[C8 L69]`
+- Keep the lock. A check that opens the king's squares is a waste. `[C8 L69]`
+- Three checks existed: rook takes h2, knight f2 and rook g1. `[C8 L73]`
+- The knight check on f2 created a weakness, but the square g1 could not be used, so it was dropped. `[C8 L73]`
+- Rook takes h2 would have opened the h-file on another day. Here there was no way in. `[C8 L73]`
+- The rook check on g1 kept the lock on the king. The knight on h3 had left f2 open, and the knight check on f2 was mate. `[C8 L73]`
+- The two knight checks looked almost the same. One kept the lock, and the other did not. `[C8 L73]`
+- Order equal-looking checks by the square they keep or give. `[C8 L73]`
+- Three checks were on the list. Two were dropped, because the king escaped and there was no follow-up. `[C8 L74]`
+- The capture on h7 left the king locked. A check that takes escape squares away is a lock, and the lock came first. `[C8 L74]`
+- The queen check on f7 was refused, because the king walked to g7. `[C8 L74]`
+- A different square mattered more: the king could not use h6 when the bishop on g7 was pinned. `[C8 L74]`
+- In the hard line the king walked to g5, and a pawn move opened the h5 square for the queen on the diagonal. `[C8 L74]`
+- Watch the spices at every move of the line, not only at the start. `[C8 L74]`
+- Three checks existed. Two were dropped, because the king had a square to go to and nothing followed. `[C8 L80]`
+- The queen capture on d2 was kept. It won material and the rook had to take, so the reply was forced. `[C8 L80]`
+- The capture also kept the king locked. The escape squares f2 and e2 were gone, so the lock was worth more than the material. `[C8 L80]`
+- Two other checks won material and let the king go. They were dropped for that reason. `[C8 L80]`
+- The rook check on a1 was mate. It was found after the lock, not before. `[C8 L80]`
+- When you see a strong move, look for a stronger one. `[C8 L80]`
+- One check existed, and it was dropped. It opened the king's cage, and the king had squares after it. `[C8 L95]`
+- The captures came next. Most lost the queen or gained nothing. `[C8 L95]`
+- One capture moved a pawn in front of the king, and that opened the long diagonal. `[C8 L95]`
+- A new check appeared on that diagonal, and it was mate. The check did not exist before the capture. `[C8 L95]`
+- So a capture can be a liberation: it moves a pawn and opens a line. `[C8 L95]`
+- A position with the king already caged is worth more than a check that opens the cage. `[C8 L95]`
+- Most checks were dropped at once: the queen was lost, or there was no follow-up. `[C8 L96]`
+- One check gave a weakness of the last move, and it was worth a draw by perpetual check. `[C8 L96]`
+- The position was material down, so a draw looked acceptable. `[C8 L96]`
+- The knight check on g6 forced the pawn to move. That pawn was the block in front of h8. `[C8 L96]`
+- With the pawn gone, a new check appeared, and it was mate. The queen and the knight were enough. `[C8 L96]`
+- A draw is a result, not the end of the search. Look at the pawns around the king first. `[C8 L96]`
+- Three checks existed. Two of them were knight checks that took a piece. `[C8 L100]`
+- Both knight checks were anti-lock moves. They gave the king the squares e8 and g8 back, and the attack stopped. `[C8 L100]`
+- A check that unlocks the cage is a loss, even when it wins material. `[C8 L100]`
+- The queen check on h6 was the move. The knight still held e8 and g8, so the king had one reply. `[C8 L100]`
+- The bishop took on h6 and mated. `[C8 L100]`
+- So keep the lock. Count the king's squares before you count the material. `[C8 L100]`
+- Many checks were on the list, and the transcript walked around them all. `[C8 L107]`
+- The captures did little as well. The knight was pinned, and taking on f7 won a pawn and nothing more. `[C8 L107]`
+- So the list went to the major threats: a mate in one or a mate in two. `[C8 L107]`
+- The quiet rook move to c7 locked the king out of c8 and made the threat. `[C8 L107]`
+- The reply forced the king to the corner, and the rook check on a7 mated. `[C8 L107]`
+- So a quiet locking move can be the strongest move on the board. `[C8 L107]`
+- One check existed: the rook on d2. The reply was king c1. `[C8 L112]`
+- There was no weakness of the last move to use, and no shared square. `[C8 L112]`
+- The check had done something else: the rook on d2 had blocked the other rook's line to e1. `[C8 L112]`
+- So the bishop could take on e1, and the material was won. `[C8 L112]`
+- A check is not only a check. It can block a defender's line. `[C8 L112]`
+- Look at the lines the check cuts, not only the king's squares. `[C8 L112]`
+- Three checks existed, and two were dropped: no spice, and the pieces ran out. `[C8 L144]`
+- The queen check on f8 was kept. The rook had to take, so one reply. `[C8 L144]`
+- Then a new check appeared on e7, and it forced the king to g8. `[C8 L144]`
+- The king was then caged by the bishop, and the last check mated. `[C8 L144]`
+- So a check can be the first step of a cage, and the cage gives the mate. `[C8 L144]`
+- Assume the defender's best move on every check, not the move that helps you. `[C8 L144]`
+- The rook checks were anti-lock moves. They opened the king's cage, and we were a knight down. `[C8 L152]`
+- There were no captures, so the list went to the major threats. `[C8 L152]`
+- Two moves threatened a mate in one. The first was stopped by a defence. `[C8 L152]`
+- The second move put our rook on the g-file as a roadblock. The defender's rook could no longer reach g3, so the mate in one could not be stopped. `[C8 L152]`
+- That is interference against the defender: the opposite of a liberation for them. `[C8 L152]`
+- So make the mate threat, and block the only defence to the square. `[C8 L152]`
+- One check existed: the rook capture on h7. It opened the h-file, and it also opened the rank. `[C8 L153]`
+- The king took, and two checks appeared: the rook on d7 and a new queen check on h5. `[C8 L153]`
+- The rook check was dropped, because the defender had a rook block and the king could reach g8. `[C8 L153]`
+- The queen check on h5 was kept. The king had to go to g7, and the rook check on d7 followed. `[C8 L153]`
+- The king went to f8, and the queen check on f7 mated. `[C8 L153]`
+- So a capture can create a new check that did not exist before. `[C8 L153]`
+- Two checks existed: the rook on f8 and the rook capture on g7. `[C8 L154]`
+- The rook check on f8 was dropped. The reply lost a knight and the line ran out of material. `[C8 L154]`
+- The rook capture on g7 opened the queen's line to f7, which the rook had blocked. `[C8 L154]`
+- The king had to take. Then the checks were counted: one of them let the king out and lost the queen, so it was dropped. `[C8 L154]`
+- The rook capture on f8 was mate, because the king was already in a cage and the knight held the escape squares. `[C8 L154]`
+- So a check on a caged king is often mate. `[C8 L154]`
+- The opponent played a careless knight move and left the king with no air. `[C8 L157]`
+- There were no checks and no captures. Only the major threats were left. `[C8 L157]`
+- The move was the knight to g4. It made two major threats at the same time: the queen takes on h2, and the knight mates on f2. `[C8 L157]`
+- So the rook check on d8 lost the queen, because White simply took it. `[C8 L157]`
+- When the pawn went to g3, the diagonal opened. White gave checks first, so the rook check never came. `[C8 L157]`
+- The queen check on c6 forced the replies, and then the knight check on f2 won more material. `[C8 L157]`
+- Many checks were listed. The queen checks on d8, c8 and b8 and the rook check on d8 led to nothing, so they were dropped. `[C8 L164]`
+- The rook capture on e7 was the check. It removed the defender of c8, and that made c8 weak. `[C8 L164]`
+- The queen check on c8 was logical, but the bishop block on d8 won the queen, so the queen was not the right piece for c8. `[C8 L164]`
+- The queen check on d7 came first, and it forced the king to f8. `[C8 L164]`
+- The bishop block on d8 was forced, and the queen took it with mate. `[C8 L164]`
+- So the weak square was used by the cheaper piece, and the pawn locked the king in. `[C8 L164]`
+- The checks were listed. The queen capture on h2 and the queen check on g3 had no follow-up, so they were dropped. `[C8 L165]`
+- The bishop check on e4 gave only a perpetual check, so it was dropped too. `[C8 L165]`
+- The rook check on g3 was the move. If the pawn took, the file opened, and that is liberation spice. `[C8 L165]`
+- The king went to the light square, where the bishop reached it. `[C8 L165]`
+- The killer square f2 was also ready, so the mate was a choice. `[C8 L165]`
+- The rook check also locked the king in place, and that locking is part of the strength of the move. `[C8 L165]`
+- The knight check on f7 looked dangerous, but the rook check on h5 and the bishop on g6 stopped it: the rook could not reach h8. `[C8 L174]`
+- The queen check on h5 was the move. The king had to take. `[C8 L174]`
+- Then the knight check on f7 locked the king and took the square h8 from it. `[C8 L174]`
+- If the king went forward, the knight check on h6 was mate. `[C8 L174]`
+- If the king went to g7, the queen check on h7 forced it to f8, and the queen capture on g6 was crushing. `[C8 L174]`
+- So the queen check was the move that put the king in the cage. `[C8 L174]`
+- The checks were listed: the rook capture on h7, the knight capture on d6, the knight capture on f7 and the knight check on f3. `[C8 L180]`
+- The captures were listed too. The knight on d6 lost the queen, and the knight on f7 lost to the rook. `[C8 L180]`
+- The major threats were next. The bishops looked through the queen, so many knight moves attacked the queen. `[C8 L180]`
+- The knight move to e7 was the move. It attacked the queen with two pieces and it also locked the king in more. `[C8 L180]`
+- The queen capture on g4 then freed the bishop and made a killer square, and the lock made that square work. `[C8 L180]`
+- The rook capture on h7 was mate, and no black reply helped. `[C8 L180]`
+- The first checks were listed: the rook capture on g8 and the knight check on f6. `[C8 L187]`
+- The rook capture on g8 was the problem. The rook was the piece that locked the king in place, so taking on g8 was anti-spice: it removed a spice. `[C8 L187]`
+- After the king went to f8, the checks only repeated, and the knight could be taken. `[C8 L187]`
+- So the check on g8 was dropped, and a wilder check was tried: the queen check on h7. `[C8 L187]`
+- That check kept the rook in place, so the lock stayed. The king had to take, and then the knight check on f6 made g8 a killer square. `[C8 L187]`
+- The rook capture on g8 was then mate. So keep the piece that does the work. `[C8 L187]`
+- Three checks were listed: the queen capture on h3, the queen capture on g3 and the rook capture on f2. `[C8 L200]`
+- The queen checks were dropped. The capture on h3 gave the white queen counterplay on d4, and the capture on g3 had no follow-up because the bishop protected the rook. `[C8 L200]`
+- The rook capture on f2 made a weakness, but the pieces were not there to use it, so the line was not convincing. `[C8 L200]`
+- So the captures were listed, and the rook capture on f1 was the move. `[C8 L200]`
+- If the bishop takes the queen on g4, the rook checks on f2, the king goes to h3, and the other rook mates on h1. `[C8 L200]`
+- If the king steps to g2, the queen checks on e4, and the queen mates on h1. `[C8 L200]`
+- Five checks were there: the queen checks on f1, g2, h5 and g4, and the queen capture on h2. `[C8 L214]`
+- The capture on h2 did nothing and left white a rook down. The check on g2 was taken by the enemy and created no weakness. `[C8 L214]`
+- The check on h5 was good but slow: the rook could block on h4. `[C8 L214]`
+- The check on g4 was the move. The rook covered the escape squares, so the king was already in a cage. `[C8 L214]`
+- The rook had to take the queen on g4, and the pawn took it there. `[C8 L214]`
+- So the fast win was found from the checks, and the slower line taught the same thing. `[C8 L214]`
+- Black threatened the rook capture on b2, which won the queen. `[C8 L219]`
+- The checks were listed: the pawn capture on f8 with promotion, the bishop check on e6, and the bishop check on h7. `[C8 L219]`
+- The promotion was dropped. Black takes the new piece, there is no follow-up, and black's knight still gave trouble there. `[C8 L219]`
+- The bishop check on e6 was dropped as well. The knight took it, and the blockade of the pawn was lifted: too much for too little. `[C8 L219]`
+- The bishop check on h7 was different. The knight had to take it, then the queen took on h7 and the king had to take. `[C8 L219]`
+- If the king goes to f7 instead, the pawn promotes on g8 with check and white has two queens. `[C8 L219]`
+- Two checks were on the board, the rook check on g2 and the rook check on f1. `[C8 L220]`
+- The tempting check won the enemy queen, but that line still had work to do. `[C8 L220]`
+- The rook check on f1 was swift. It took away the escape squares of the king: that is a lock. `[C8 L220]`
+- The enemy had two answers, the king to h2 or the king to g2. `[C8 L220]`
+- The queen check on f2 kept the lock. The rook then took on f2 and it was mate. `[C8 L220]`
+- So when you have a lock on the king, do not lift it for a bigger capture. `[C8 L220]`
+- Six checks were on the board, and the transcript orders them by the spice they give. `[C8 L246]`
+- The queen check on g7 was dropped. The king took the queen, no follow up was there, and the cage was gone. `[C8 L246]`
+- The queen check on h8 and the queen capture on f7 were dropped for the same reason: the king left the cage. `[C8 L246]`
+- The queen check on h4 was dropped too. The king had g8 or g7, and the attack was not clear. `[C8 L246]`
+- The rook check on h5 was kept. It looked at the square h8, so a second piece joined the killer square. `[C8 L246]`
+- When the pawn took the rook, the g-file opened. The rook checked on g7, the king went to h8, and the queen mate on h6 ended the game. `[C8 L246]`
+- A queen check can cage the king. Qh1+ drives the king to f2 and takes away escape squares. `[C8 L274]`
+- Do not waste the cage. A second check that keeps the queen in place is stronger than one that moves it. `[C8 L274]`
+- A capture can liberate a diagonal. Nxe4+ takes the roadblock on e4 and opens the diagonal to h4. `[C8 L274]`
+- The next check uses the liberated diagonal. Bh4+ forces g3, and Bxg3 mates. `[C8 L274]`
+- Evaluate the cage before you calculate. A king with few squares is a tactical liability. `[C8 L274]`
+- When your queen is attacked, calculate your own checks. The attack on the king may be stronger. `[C8 L274]`
+- Nf6+ gxf6 Bxf7+ mates. `[C8 L325]`
+- Nf6+ is a weakness of the last move (g7 pawn). `[C8 L325]`
+- Bxf7+ is the final blow. `[C8 L325]`
+- A check that creates a weakness of the last move is very strong. `[C8 L325]`
+- The king is in a cage; the checks are forced. `[C8 L325]`
+- The opponent resigned. `[C8 L325]`
+- Rxg7+ Rxg7 Nf6# mates. `[C8 L329]`
+- Rxg7+ creates a weakness of the last move (g8). `[C8 L329]`
+- Nf6# is the final blow. `[C8 L329]`
+- f5+ Kf6 (Kh6 Bf8#) Bd4+ mates. `[C8 L336]`
+- f5+ preserves the cage (king stays on the dark squares). `[C8 L336]`
+- Bd4+ is the final blow. `[C8 L336]`
+- A check that preserves the cage is very strong. `[C8 L336]`
+- Rxg6+ fxg6 Bxe6+ mates. `[C8 L338]`
+- Rxg6+ creates a weakness of the last move (g6). `[C8 L338]`
+- Bxe6+ is the final blow. `[C8 L338]`
+- Bxf4 Nxf4 Rd7 mates (after the knight takes). `[C8 L340]`
+- Bxf4 removes the defender of d7. `[C8 L340]`
+- Rd7 is the follow up. `[C8 L340]`
+- A capture that removes a defender is very strong. `[C8 L340]`
+- Bg6 Ne5 Rxe5 wins material. `[C8 L342]`
+- Bg6 threatens mate in one. `[C8 L342]`
+- Ne5 is the only reply; Rxe5 wins material. `[C8 L342]`
+- A major threat can be stronger than a check. `[C8 L342]`
+- Rb1 Nxc4 Rb7 Qxb7 Qe6+ mates. `[C8 L347]`
+- Rb1 is a major threat (not a check). `[C8 L347]`
+- Qe6+ is the final blow. `[C8 L347]`
+- The king is in a cage; the threat is forced. `[C8 L347]`
+- e6 fxe6 Bxe6+ Kh8 Bxd7 wins material. `[C8 L355]`
+- e6 is a pawn move that creates a weakness. `[C8 L355]`
+- Bxe6+ is the follow up. `[C8 L355]`
+- A pawn move can be stronger than a check. `[C8 L355]`
+- Rxf7+ Kxf7 Rf1+ Ke7 Qg7+ Ke8 Qxh8+ wins material. `[C8 L357]`
+- Rxf7+ creates a weakness of the last move (f7). `[C8 L357]`
+- Rf1+ is the follow up. `[C8 L357]`
+- A capture that creates a weakness is very strong. `[C8 L357]`
+- Rb1 Ba8 Rd6 Qxe7 Rb8 mate. `[C8 L359]`
+- Rb8 mate is the final blow. `[C8 L359]`
+- Rc4+ Kd2 Rxc5 bxc5 f2 wins (black to play). `[C8 L365]`
+- Rc4+ is a check that creates a weakness. `[C8 L365]`
+- f2 is the final blow (promotion). `[C8 L365]`
+- A check that creates a weakness is very strong. `[C8 L365]`
+- Rxa2 draws at least (black to play). `[C8 L371]`
+- Rxa2 is a capture that avoids loss. `[C8 L371]`
+- A capture can save the game. `[C8 L371]`
+- A rook can save the game. `[C8 L371]`
+- Rxh2 Kxh2 Qh7+ Bh3 Ng4+ Kg1 Qxh3 wins (black to play). `[C8 L379]`
+- Rxh2 is a capture that liberates a file. `[C8 L379]`
+- Qxh3 is the final blow. `[C8 L379]`
+- A capture that liberates a file is very strong. `[C8 L379]`
+
+## [U129](../../unified-course/lessons/part-07/U129-downsides.md) Downsides and the differential: match his faults to your strengths
+
+- A COMBINATION EXISTS WHEN HIS WEAKNESS MEETS YOUR STRENGTH. One weakness alone is not enough; the sum is what makes the line work. `[C5 L10]`
+- CALL HIS WEAKNESSES DOWNSIDES. The name covers a loose piece, a weak king, a pinned piece and a badly placed piece. `[C5 L10]`
+- THE DIFFERENTIAL IS THE SUM OF BOTH SIDES. Add your active pieces and subtract his liabilities; the gap is the space a combination needs. `[C5 L10]`
+- A LOOSE PIECE IS THE COMMONEST DOWNSIDE IN CLUB PLAY. An undefended bishop or rook is the fault most games are decided on. `[C5 L10]`
+- A WEAKNESS YOU DO NOT CALCULATE IS ONLY A GUESS. The line proves whether the downside is real or protected after all. `[C5 L10]`
+- USE THE WORD THAT KEEPS YOU PRACTICAL. Downside is easier to see in a game than motive, so use it and look for it on every move. `[C5 L10]`
+- A COMBINATION RESTS ON LEVERAGE: HIS DOWNSIDE OR YOUR UPSIDE. `[C5 L11]`
+- A PASSED PAWN IS AN UPSIDE OF YOUR POSITION. It is not a fault of his; it is a strength of yours, and it can be the whole basis of a line. `[C5 L11]`
+- A PASSED PAWN NEAR THE EIGHTH RANK OUTWEIGHS MATERIAL. Give material to reach that rank when the pawn cannot be stopped. `[C5 L11]`
+- TWO UPSIDES AT ONCE MAKE THE LINE STRONGER. Passed pawn potential plus a tempo gain on his queen is more than either one alone. `[C5 L11]`
+- THE MOMENT YOU TRADE THE PASSED PAWN AWAY, THE UPSIDE GOES. A capture that removes your runner needs another reason. `[C5 L11]`
+- A PAWN BREAK IS AN UPSIDE YOU CAN CREATE. Two connected pawns that can advance give a combination a target on a full board. `[C5 L11]`
+- SURVEY HIS POSITION BEFORE YOU CALCULATE ONE LINE. The survey costs no moves and it tells you where to look. `[C5 L35]`
+- A DOWNSIDE IS ANY FAULT, INCLUDING A SLIGHT ONE. Bad coordination, a slow piece and a weak square all count. `[C5 L35]`
+- THE SURVEY IS THE PLAN AND THE LINES ARE THE BRICKS. You choose the house before you choose the bricks. `[C5 L35]`
+- NAME EACH DOWNSIDE IN YOUR OWN WORDS. A named fault is easier to aim at than a feeling. `[C5 L35]`
+- A SURVEY POINTS AT THE FORCING MOVES TO CALCULATE. It narrows the short list without costing a line. `[C5 L35]`
+- LOOK AT THE WHOLE POSITION, NOT THE LAST MOVE. A rook lined up with the king is a downside even if the last move was quiet. `[C5 L35]`
+- THE SURVEY IS CHEAP, SO DO IT EVERY MOVE. It takes seconds and it saves minutes. `[C5 L35]`
+- A POSITION HAS MORE THAN ONE SIDE, SO DO NOT DECIDE TOO EARLY. `[C5 L38]`
+- LIST THE SIDES IN BOTH DIRECTIONS. His pinned knight and your pinned pawn can stand on the board together. `[C5 L38]`
+- A RELATIVE PIN CAN WORK AGAINST YOU. The pawn you push may unguard the square his bishop needs. `[C5 L38]`
+- THE OBVIOUS CAPTURE OFTEN LEAVES HIM A RESOURCE. Take it only when the resource is gone. `[C5 L38]`
+- A SACRIFICE WORKS WHEN IT ALSO MAKES A NEW THREAT. One move, two jobs. `[C5 L38]`
+- BE OPEN, NOT PROUD. The player who assumes his attack must work misses the defence. `[C5 L38]`
+- THE TRUTH IS ON THE BOARD. A line that only looks good in your head is not evidence. `[C5 L38]`
+- A COMBINATION MATCHES YOUR STRENGTH TO HIS FAULT. When the two meet, the line works; when they do not, nothing does. `[C5 L40]`
+- A KING MOVE IS A LIABILITY, NOT ONLY A SQUARE WEAKNESS. It also hands you a tempo, because a check on the king forces an answer. `[C5 L40]`
+- A KING ON d2 OR d7 IS A TARGET IN THE MIDDLEGAME. The queen can reach it from more squares than it can reach the castled king. `[C5 L40]`
+- A CHECK THAT WAS HARMLESS A MOVE AGO CAN WIN NOW. One small change in the position can turn a rejected move into the best one. `[C5 L40]`
+- ANALYSIS OF REJECTED MOVES TEACHES YOU THE POWER OF YOUR PIECES. `[C5 L40]`
+- TWO FAULTS AT ONCE ARE A COMBINATION. One fault is often defended; two together usually are not. `[C5 L40]`
+- THE MATCHING IS NOT AUTOMATIC. You must calculate the strongest version of his defence. `[C5 L40]`
+- A SMALL FAULT CAN BE ENOUGH WHEN THE POSITION IS SHARP. One overloaded piece can decide the game. `[C5 L41]`
+- A KING THAT GUARDS A PIECE HAS TWO JOBS. The second job makes it a target and a tempo loss at once. `[C5 L41]`
+- THE EXPENSIVE PIECE MUST NOT GUARD THE CHEAP ONE. Every move that attacks the cheap piece pulls the king out of shelter. `[C5 L41]`
+- THE LITTLE FAULTS POINT YOUR CALCULATION. You do not need to list the 40 tactical motifs; you need the one fault on the board. `[C5 L41]`
+- THINKING ABOUT SMALL FAULTS IS ALLOWED TO TAKE TIME. Time spent there reduces the calculation later. `[C5 L41]`
+- A KING THAT GUARDS A ROOK OR QUEEN IS OVERLOADED. Take the guarded piece and the king must answer. `[C5 L41]`
+- THE URGENCY OF THE POSITION DECIDES THE PRICE. When you are under attack, a small fault is the only thing you have time for. `[C5 L41]`
+- THE SOFT SPOTS ARE F7 AND F2. They are the squares in front of the king and his rook. `[C5 L142]`
+- THE KING IS THEIR ONLY GUARD. He defends f7 himself, so a check there pulls him off his square. `[C5 L142]`
+- THE DIAGONAL IS THE ROAD. The bishop on the long diagonal points at f7 all game long. `[C5 L142]`
+- CASTLING DOES NOT CURE IT. The spots stay soft after the king goes to the corner. `[C5 L142]`
+- DRAG THE KING OUT. One check on the spot brings him forward, and then the pieces follow. `[C5 L142]`
+- IT IS A WEAKNESS YOU CAN USE. Every game has these squares, so look at them first. `[C5 L142]`
+- GUARD YOUR OWN. Move the pawn only when it is safe, or you make your own soft spot. `[C5 L142]`
+- SOLVING BUILDS INTUITION. Many puzzles teach you to feel the weak points. `[C5 L245]`
+- FIND THE DOWNSIDES. A back-rank weakness, a boxed king, a loose piece are all negatives. `[C5 L245]`
+- HIT THE NEGATIVES WITH STRENGTHS. That is the differential the lecture speaks of. `[C5 L245]`
+- A WEAKNESS WITHOUT PRESSURE IS NOTHING. You must have the force to use it. `[C5 L245]`
+- TWO SKILLS MATTER. See the small downsides, and calculate the forcing moves. `[C5 L245]`
+- SMALL DOWNSIDES ADD UP. Ten small points can equal one big one. `[C5 L245]`
+- COMBINATIONS EXPLOIT THE DIFFERENCE. That is the heart of the lecture. `[C5 L245]`
+- 19...Qd7 offers the queen trade, and 20.Qxd7 20...Rxd7 leaves Black with the better structure. `[C6 L95]`
+- 12...Ne4 13...Nb4 and 14...f6 provoke 15.Nd3 15...Nxd3 16.Bxd3, which takes the knight off f3. `[C6 L95]`
+- 16...Rfd8 puts a rook on the d-file and covers f5. `[C6 L95]`
+- 17...g6 18...Rac8 and 19...Qd7 keep the rooks on the c- and d-files. `[C6 L95]`
+- 23...Rf8 24...Rd5 and 25...Rfd8 pile both rooks on the d-file. `[C6 L95]`
+- 26...g5 wins material: 27.g3 27...gxh4 shuts the bishop out of the game. `[C6 L95]`
+- The lecture counts two downsides, the bishop on a6 and the break g5, and both win material. `[C6 L95]`
+- PASSIVE DEFENCE HAS A PRICE; the side that only defends loses the initiative. `[C2 L20]`
+- TWO DOWNSIDES IN ONE MOVE means he cannot fix both. `[C2 L20]`
+- THE PIVOT MOVE CLAMPS ONE SQUARE AND EMPTIES ANOTHER. `[C2 L20]`
+- KEEP THE TENSION: do not grab the outpost before it is ready. `[C2 L20]`
+- THE OUTPOST SHOULD ALSO ATTACK. `[C2 L20]`
+- EARN THE ADVANCE: drive his knight away before pushing h4-h5. `[C2 L20]`
+
+## [U130](../../unified-course/lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first
+
+- A COMBINATION IS EASIER TO FIND FROM THE END. Picture the mate, then find the moves that reach it. `[C5 L37]`
+- THE DREAM NEED NOT BE LEGAL. You may imagine pieces off the board to see what the mate would need. `[C5 L37]`
+- THE DREAM GIVES YOUR CALCULATION A TARGET. Without a target the lines wander. `[C5 L37]`
+- NAME THE SQUARE THE DREAM NEEDS. If the mate needs f7, the plan is to clear f7. `[C5 L37]`
+- A CLEARING MOVE IS OFTEN A SACRIFICE. Removing the guard is the price of the dream. `[C5 L37]`
+- THE DREAM MUST SURVIVE HIS BEST ANSWER. Test it before you play the first move. `[C5 L37]`
+- THE DREAM IS A TOOL, NOT A PREDICTION. If the picture cannot be reached, go back to the survey. `[C5 L37]`
+- A combination needs a good position under it. Fischer said it in one line: tactics flow from superior positions. `[C8 L24]`
+- Build the advantage first: better pieces, a weak square, a good bishop against a bad one, a pawn majority. `[C8 L24]`
+- The signal to calculate is a downside in the opponent's position: a loose piece, a king that must defend, a weak square. `[C8 L24]`
+- When your pieces are already placed well, calculation pays. Before that, it costs time. `[C8 L24]`
+- A quiet positional move can be better than a forcing line, because it keeps the advantage. `[C8 L24]`
+- The Petrosian game shows the order: a solid opening, small gains, and only then a forced mate. `[C8 L24]`
+- START FROM THE TARGET, NOT FROM THE MOVE. A combination needs a target that already exists on the board, so name the target before you name a move. `[C13 L1]`
+- THREE KINDS OF TARGET EXIST. A piece with no attackers and no defenders, a piece with the same number of attackers and defenders, and an open line to the king. `[C13 L1]`
+- EQUAL COUNTS ARE ENOUGH. One attacker and one defender, or two and two, leave the piece one move away from hanging, because one added attacker or one removed defender wins it. `[C13 L1]`
+- ASK WHAT MUST BE TRUE. Before you calculate, ask what has to be true for material to be won in this position. `[C13 L1]`
+- TIP THE BALANCE ONE OF TWO WAYS. Add an attacker, or remove a defender. `[C13 L1]`
+- A TARGET LIST FINDS QUIET MOVES. A search that starts with checks, captures and threats never reaches a quiet retreat, while a search that starts with two loose pieces reaches it at once. `[C13 L1]`
+
+## [U131](../../unified-course/lessons/part-07/U131-opp-best.md) Assume the opponent's best reply; play the opponent and his counterplay
+
+- LOOK AT THE EFFECT, NOT THE SQUARE. A move changes the whole position, not only the square the piece lands on. `[C5 L47]`
+- PAWNS CONSTRAIN THE PIECES. A pawn move can free a bishop, a rook or a queen that was shut in. `[C5 L47]`
+- PIECES FREE OTHER PIECES. A discovered attack is the clear case, but a quiet retreat can do the same work. `[C5 L47]`
+- THE INTERFACE FOOLS YOU. The arrow points at your move, and your eye stays there instead of looking at the lines it opened. `[C5 L47]`
+- THE HIGHEST PRIORITY IS STILL THE CHECK. A check limits his replies, and a capture does not. `[C5 L47]`
+- A MOVE THAT OPENS A LINE AND ATTACKS THE QUEEN IS DOUBLY STRONG. `[C5 L47]`
+- THE NEW LINE IS A NEW OPPORTUNITY. After every move, ask what your other pieces can do now that they could not do before. `[C5 L47]`
+- LOOK AT THE WHOLE BOARD. A move changes the position far from the square it lands on. `[C5 L78]`
+- PAWNS BLOCK PIECES AND PIECES BLOCK PIECES. Every move frees something. `[C5 L78]`
+- THE FREE PIECE IS THE REAL MOVE. The capture is often only the reason the line opens. `[C5 L78]`
+- YOUR EYE STAYS ON THE SQUARE YOU TOUCHED. Look away from it and find the piece that is now free. `[C5 L78]`
+- THE EFFECT CAN BE DEFENSIVE TOO. A move can free his piece as well as yours. `[C5 L78]`
+- A QUIET MOVE CAN HAVE THE SAME EFFECT AS A CAPTURE. The line opens all the same. `[C5 L78]`
+- SAY THE EFFECT OUT LOUD IN YOUR HEAD. The habit is what makes it fast. `[C5 L78]`
+- Chess is a fight between two people, not a search for the perfect move. `[C8 L26]`
+- The initiative decides who carries the risk. With the initiative, your mistakes cost less and the opponent's mistakes cost more. `[C8 L26]`
+- A position that is easy to play is worth more than a slightly better one that needs ten exact moves. `[C8 L26]`
+- A series of threats wears the opponent down. Ten checks in a row usually produce one mistake. `[C8 L26]`
+- Tension is a weapon. If you keep the position unclear, the opponent has more to calculate and more chances to go wrong. `[C8 L26]`
+- Do not set traps that damage your own position. A trap is only good when your position stays sound. `[C8 L26]`
+- Black had many checks, and most were dropped at once: the queen was lost, or the queens came off the board. `[C8 L79]`
+- The queen check on h2 had a weakness behind it, but nothing to use it. `[C8 L79]`
+- The knight check on g5 was the one. It had one reply, and it also moved a pawn in spirit: it opened the h-file. `[C8 L79]`
+- The new check on h8 came from that opened file, and it was mate. `[C8 L79]`
+- A check with one reply is the cheapest line to calculate. Look there first. `[C8 L79]`
+- The king's own squares decide which check is worth the time. `[C8 L79]`
+- Three checks existed. The capture on f1 was dropped, because the queen recapture defended h3. `[C8 L91]`
+- The queen capture on h3 was dropped, because the king had squares and nothing followed. `[C8 L91]`
+- The rook capture on h3 was kept. The defender had one reply, on h2. `[C8 L91]`
+- That reply left f1 weak. The rook capture on f1 was then a check, and the rook took back with mate. `[C8 L91]`
+- So the forced reply names the next square. Read it before you calculate. `[C8 L91]`
+- A check that takes a pawn also opens the file for the rooks. `[C8 L91]`
+- Three checks existed. The queen check on f7 looked best, because the rook reply won an exchange. `[C8 L148]`
+- The defender does not have to play that. The queen could take on f7, and the position was a knight down. `[C8 L148]`
+- The queen checks on f8 and h8 were also unconvincing. `[C8 L148]`
+- The rook check on g7 forced the reply. It opened the file for our rook, and the rook reached e8 with check. `[C8 L148]`
+- One reply, a queen block, allowed the capture on f8, and the rook was won. `[C8 L148]`
+- So calculate the defender's best move, not the move that suits you. `[C8 L148]`
+- The position was already good: the enemy king was in a cage and many escape squares were covered. `[C8 L192]`
+- Four checks were listed: the queen check on b7, the queen check on c6, the bishop check on c6 and the queen check on b8. `[C8 L192]`
+- The queen check on b8 had no follow-up. The queen check on b7 could be taken by the bishop or the knight, and the queen check on c6 lost material, so both were dropped. `[C8 L192]`
+- The bishop check on c6 was the move. It opened the d-file for the rook, so the rook on d1 could join the attack. `[C8 L192]`
+- Every answer then lost. The knight takes, and the queen mates on b7. `[C8 L192]`
+- So the bishop check worked in all three lines. Follow the spices: a lock, a killer square, and a liberation. `[C8 L192]`
+
+## [U132](../../unified-course/lessons/part-07/U132-calc-depth-clock.md) Choose the depth by the clock; know when to stop
+
+- SOME POSITIONS ARE LIKE A PENALTY. The lecture says you must score cleanly. `[C5 L254]`
+- SEVERAL DOWNSIDES EXIST AT ONCE. A pin, a king away from his pieces, and an open line. `[C5 L254]`
+- THERE ARE CHECKS AND CHECKS. Only one is best; find it. `[C5 L254]`
+- THE PIECES WATCH FROM AFAR. The lecture notes the spectators. `[C5 L254]`
+- THE COMBINATION IS EVIDENT. He calls it an open goal. `[C5 L254]`
+- CALCULATE, DO NOT GUESS. Precision is the whole lesson. `[C5 L254]`
+- THE REWARD IS THE GAME. One exact move ends the resistance. `[C5 L254]`
+- When the mate is two moves away, play it and stop looking. `[C8 L47]`
+- A short mate is easier to check and harder to get wrong. `[C8 L47]`
+- The shortest line also saves clock time, and time is part of the game. `[C8 L47]`
+- In the transcript the first move was a queen sacrifice and the mate followed at once. `[C8 L47]`
+- A composed position shows it best: one quiet move, one reply, mate. `[C8 L47]`
+- Do not look for a more beautiful win when a win is on the board. `[C8 L47]`
+- Two checks exist. The first one wins material and the game, and the second one wins faster. `[C8 L64]`
+- In the transcript the queen capture on f7 was good enough to win, and it was dropped for the rook capture on f8. `[C8 L64]`
+- The rook capture forced the king to take, and that opened a diagonal. `[C8 L64]`
+- The opened diagonal carried the next check, and the mate came from the shared square near the king. `[C8 L64]`
+- A winning move is not the same as the best move. Look for the line that ends the game. `[C8 L64]`
+- A capture with check limits the replies, so it is cheap to calculate. `[C8 L64]`
+
+## [U133](../../unified-course/lessons/part-07/U133-calc-plan.md) Calculate in service of the plan; positional calculation
+
+- POSITIONAL CALCULATION MEANS THE AGENDA REJECTS MOVES, not the engine. `[C2 L26]`
+- COUNT THE AGENDA FIRST: which squares and files do I need? `[C2 L26]`
+- KEEP THE MAJORITY: b5 keeps three pawns against two. `[C2 L26]`
+- A SELF-PIN CAN BE CORRECT when the bishop has no better square. `[C2 L26]`
+- ONE MOVE, TWO JOBS: Qd6 defends and prepares Rd8. `[C2 L26]`
+- A FOUR-TO-THREE MAJORITY MAKES A PASSER; push it with pieces behind. `[C2 L26]`
+- Calculation serves the plan. Its job is to keep the plan safe, not to replace it. `[C8 L28]`
+- While you improve the position, check the opponent's threats and parry them. `[C8 L28]`
+- A defensive move can improve a piece. The knight that stops a threat can attack later. `[C8 L28]`
+- Prevention may delay the plan. A delayed plan is better than a lost position. `[C8 L28]`
+- A quiet prophylactic move can be the strongest move on the board. `[C8 L28]`
+- Do not create a new weakness to stop an old threat. `[C8 L28]`
+
+## [U134](../../unified-course/lessons/part-07/U134-calc-learn.md) Learn from the line that failed; debug the variation
+
+- A failed line is information. Ask what it lacked, not only that it failed. `[C8 L29]`
+- The missing ingredient is often one piece on one square, or one piece left unprotected. `[C8 L29]`
+- Change the move order and the placement: what if the queen checked from another square? `[C8 L29]`
+- Work backwards from the mating picture, not forwards from the first move. `[C8 L29]`
+- "If only" is a clue. It names the missing ingredient. `[C8 L29]`
+- A line that fails today can work after one small change in the position. `[C8 L29]`
+
+## [U135](../../unified-course/lessons/part-07/U135-strong-better.md) When you see a good move, look for a better one
+
+- When you find a strong move, pause and search for a stronger one before you play it. `[P37 G37]`
+- A good move ends the search - which is exactly its danger. The lecture's reasoning about what the game is for: the goal is to win the KING, and checkmate is only the rule that stops you from doing it by force. `[P37 G37]`
+- The checks revealed little, so the captures came next. `[C8 L97]`
+- Most captures gained nothing. The knight capture on e6 was different: it took a pawn and opened a diagonal. `[C8 L97]`
+- The capture also made a shared square on f8, and the bishop mate on g6 followed. `[C8 L97]`
+- Then the rule applied again: look for a stronger move. The knight capture on g7 was mate at once. `[C8 L97]`
+- So the strong capture was not the best move, and only a second look found the mate. `[C8 L97]`
+- A capture that wins a queen is good. A mate is better, and the checks tell you which is which. `[C8 L97]`
+
+## [U136](../../unified-course/lessons/part-07/U136-calc-loop.md) The calculation loop: few candidates, then try to break them
+
+- DO NOT CALCULATE FOR SIXTEEN PIECES. The active set is small: the two kings, everything that can give check, every loose or overloaded piece, every pawn in contact, and every slider aimed at his king. `[C1 L45]`
+- THE ORDER IS KINGS FIRST, THEN LOOSE PIECES, THEN THE PAWNS IN CONTACT, THEN THE ALIGNED SLIDERS, then your own worst piece - and in the endgame the kings and the passers come back to the front (L17, L31). `[C1 L45]`
+- TWO TO FOUR CANDIDATES, NOT SIXTEEN. Write them down before you calculate: six or more means you have not yet decided what the position is about (L34, L43). `[C1 L45]`
+- ORDER THEM MOST FORCING FIRST - checks, captures, threats. A forcing line answers back with something concrete and gives a baseline to judge the quiet moves against (L19). `[C1 L45]`
+- THE FIRST CANDIDATE IS YOUR BASELINE: calculate it to a quiet position, remember the score, and hold it. `[C1 L45]`
+- SPEND 60 PER CENT OF THE TIME TRYING TO BREAK YOUR OWN MOVE. `[C1 L45]`
+- STOP ONLY AT A QUIET POSITION: while a capture, a check or a pawn one square from promotion is pending, the evaluation is worthless (L38, L85). `[C1 L45]`
+- AT EVERY PLY ASK TWO QUESTIONS: what did the piece stop defending on the square it left, and what does it attack or block on the square it reaches (L35, L80). `[C1 L45]`
+- LOCK AN EVALUATION ONCE. If two lines arrive at the same position, judge it once and reuse the verdict instead of recalculating it (L34). `[C1 L45]`
+- ONCE QUEENS ARE OFF THE KING JOINS THE FRONT RANK of the calculation: the king and the passed pawns are then the forcing pieces (L59, L61). `[C1 L45]`
+- FREEZE THE BACKGROUND. Hold still, in your head, every piece that cannot move - locked pawns, rooks behind closed files, the wing you are not playing on - and track only the three to five pieces that do move. `[C1 L45]`
+- MATCH THE DEPTH TO THE LEVEL, because depth is a budget: 400-1000 priorities 1-2, to 1-2 ply 1000-1400 priorities 1-3, to 2-3 ply 1400-2000 priorities 1-5, to 3-5 ply 2000-3000 priorities 1-6, to 5-8 ply at critical nodes only Below the band you blunder; far above it you burn the clock on a position you had already judged (L43). `[C1 L45]`
+- PROBLEM DENSITY: between two equal moves, play the one that forces the most consecutive only-moves from him. `[C1 L45]`
+- TWO MODES, ONE CLOCK. Fast intuition below a threshold - one look, a safe move, no calculation - and deep search only at the crossroads: the three or four moves a game where the position changes shape. `[C1 L45]`
+- PRIORITY 1 IS THE KING RING: the eight squares round either king, every piece aimed at one of them, and the back-rank guards and luft squares behind the king. `[C1 L45]`
+- THE ROUTER IS ONE PAGE, RUN EVERY TURN: safety first, then tactics, then the clock, then the evaluation state, then the phase default. `[C1 L45]`
+- EVERY HALF MOVE CREATES A NEW OPPORTUNITY. Track them while you calculate: the board after your move is a different board. `[C5 L18]`
+- A SQUARE YOU VACATE CAN BE THE POINT. A piece that leaves a square hands that square to the next piece. `[C5 L18]`
+- A PAWN ADVANCE CAN SUPPORT ONE YOU DID NOT HAVE. One push can make a second push possible and open a new file. `[C5 L18]`
+- A TRADE CAN GIVE YOUR KING A SAFE HOME. Castling with check is the clearest case: the exchange puts his king on a worse square. `[C5 L18]`
+- AN OPPORTUNITY THAT APPEARS IS NOT ALWAYS THE ONE YOU WANT. Keep the old plan in view while you check the new one. `[C5 L18]`
+- A NEW OPPORTUNITY IS A CANDIDATE, NOT A MOVE. Calculate it before it goes on the board. `[C5 L18]`
+- ASK THREE QUESTIONS BEFORE THE LINE (AAGAARD). Jacob Aagaard's three questions are: where are the weaknesses, which piece is worst placed, and what is his idea? `[C5 L18]`
+- A KEY MOMENT IS A MOMENT THAT DESERVES TIME. The triggers: you do not know what to play; several captures exist; a piece is aligned with another; a threat exists against you; the opponent played something unexpected; the position just changed; you are about to give material. `[C7 RE]`
+- INTUITION FIRST. Say the move your eye likes and test it. If it holds, play it fast. `[C7 RE]`
+- QUICK INVENTORY. Loose pieces, alignments, the exposed king, your most active piece, your weakest pawn. `[C7 RE]`
+- CANDIDATE MOVES IN A FIXED ORDER. Checks, then captures, then threats, then one safe move. `[C7 RE]`
+- CALCULATE THE MOST FORCING CANDIDATE FIRST and compare it with the safe move. `[C7 RE]`
+- VISUALIZE ONE MORE MOVE. See his best reply and describe the position after it before you play. `[C7 RE]`
+- VERIFY BEFORE YOU LET GO. His checks, then his captures, then his threats, before you touch the piece. `[C7 RE]`
+- IF THE LINE FAILS OR THE CLOCK IS LOW, PLAY THE SAFE MOVE. A safe move is a decision, not a defeat. `[C7 RE]`
+- Think about the position in general first, then calculate. You are not a computer, so you cannot calculate every legal move. `[C9 L4]`
+- Calculate only the logical moves: the attacking moves first, then the moves that follow the base principles of the game. `[C9 L4]`
+- If a candidate does not force the opponent back, stop the line. `[C9 L4]`
+- When a candidate move has several answers, list all of them before you calculate any of them. `[C9 L4]`
+- Calculate the forcing lines first, because their replies are nearly fixed: checks, then captures, then attacks. `[C9 L4]`
+- Judge the final position of every forcing line and keep the judgement. `[C9 L4]`
+- Sulejmanova - Smirnov, Geller Memorial 2007, round 5: 0-1. `[C9 P2]`
+- Nimzowitsch - Capablanca, 1914: 0-1. `[C9 P2]`
+- Smirnov - Stolarczyk, Gdansk 2008, round 8: 1-0. `[C9 P2]`
+- Capablanca - Hodges, 1916: 1-0. `[C9 P2]`
+- Golovlev - Smirnov, Geller Memorial 2007: 0-1. The printed answer for game 5 stops at 26...Rc3. `[C9 P2]`
+- Sulejmanova Ava (RUS) - Smirnov Igor, 2007: 0-1. 1.e4 d5 2.exd5 Nf6 3.c4 c6 4.d4 cxd5 5.Nc3 g6 6.Nf3 Bg7 7.cxd5 O-O 8.Bc4 Nbd7 9.O-O Nb6 10.Qb3 Bf5 11.Bg5 Ne4 12.Rfe1 Nxg5 13.Nxg5 Rc8 14.Bf1 e5 15.Nxf7 Rxf7 16.dxe5 Rxc3 17.bxc3 Qxd5 18.Qb4 Bf8 19.Qh4 Be7 20.Qg3 Be6 21.Kh1 Qd2 22.f3 Qxc3 23.Rac1 Qd2 24.Bb5 Qb4 25.Rb1 Qf4 26.a4 Qxg3 27.hxg3 Bc5 28.Kh2 a6 29.Rec1 Be3 30.Rc3 Bd4 31.Rd3 Bf5 32.Rxd4 Bxb1 33.e6 Re7 34.Bd7 Bf5 35.Rb4 Nxd7 `[C9 P2]`
+- Nimzowitsch Aaron - Capablanca Jose Raul (CUB), 1914: 0-1. 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 d6 5.d4 Bd7 6.Bxc6 Bxc6 7.Qd3 exd4 8.Nxd4 g6 9.Nxc6 bxc6 10.Qa6 Qd7 11.Qb7 Rc8 12.Qxa7 Bg7 13.O-O O-O 14.Qa6 Rfe8 15.Qd3 Qe6 16.f3 Nd7 17.Bd2 Ne5 18.Qe2 Nc4 19.Rab1 Ra8 20.a4 Nxd2 21.Qxd2 Qc4 22.Rfd1 Reb8 23.Qe3 Rb4 24.Qg5 Bd4+ 25.Kh1 Rab8 26.Rxd4 Qxd4 27.Rd1 Qc4 28.h4 Rxb2 29.Qd2 Qc5 30.Re1 Qh5 31.Ra1 Qxh4+ 32.Kg1 Qh5 33.a5 Ra8 34.a6 Qc5+ 35.Kh1 Qc4 36.a7 Qc5 37.e5 Qxe5 38.Ra4 Qh5+ 39.Kg1 Qc5+ 40.Kh2 d5 41.Rh4 Rxa7 `[C9 P2]`
+- Smirnov Igor - Stolarczyk Adam (POL), 2008: 1-0. 1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 c5 6.Bb5+ Bd7 7.Bxd7+ Nfxd7 8.d5 Qa5 9.O-O b5 10.e5 O-O 11.e6 fxe6 12.Qe2 e5 13.Nxb5 Na6 14.Bd2 Qb6 15.c4 Nb4 16.fxe5 Rxf3 17.Qxf3 Nxe5 18.Qe4 Nbd3 19.b3 a6 20.Nc3 Qb7 21.Rad1 a5 22.Nb5 a4 23.Bc3 Nb4 24.a3 Na6 25.bxa4 Nc7 26.Rb1 Qc8 27.Nxc7 Qxc7 28.a5 Qc8 29.h3 Qa6 30.Rb5 Re8 31.Bxe5 Bxe5 32.Qg4 Qa8 33.Qd7 Bd4+ 34.Kh1 Rf8 35.Qe6+ Kh8 36.Rxf8+ Qxf8 37.Rb1 Be5 38.a6 Qf4 39.Rb8+ Kg7 40.Qxe7+ `[C9 P2]`
+- Capablanca Jose Raul (CUB) - Hodges Albert, 1916: 1-0. 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6 9.c3 Be7 10.Nbd2 Nc5 11.Bc2 d4 12.Ne4 dxc3 13.Nxc5 Bxc5 14.Be4 Qd7 15.bxc3 Rd8 16.Qxd7+ Bxd7 17.Rd1 Nb8 18.Nd4 Be7 19.Be3 O-O 20.Rd2 c5 21.Nb3 Rc8 22.Rad1 Bg4 23.f3 Be6 24.f4 g6 25.h3 c4 26.Nd4 Bc5 27.Kf2 Bd7 28.Nc2 Bxe3+ 29.Kxe3 Bc6 30.Rd6 Rc7 31.Nb4 Bxe4 32.Kxe4 a5 33.Nd5 Ra7 34.a3 Na6 35.Rc6 Rb8 36.Nf6+ Kg7 37.Rdd6 b4 38.axb4 axb4 39.Rxa6 Rc7 40.Rab6 `[C9 P2]`
+- Golovlev Nikolaj (UKR) - Smirnov Igor, 2007: 0-1. 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.a3 Bxc3+ 7.bxc3 dxc4 8.Bxc4 c5 9.Nf3 Qc7 10.Qc2 b6 11.Bd3 cxd4 12.cxd4 Qxc2 13.Bxc2 Ba6 14.Bb2 Nc6 15.Rc1 Rac8 16.h3 Na5 17.Ne5 Nd5 18.Kd1 f6 19.Nd3 Nc4 20.e4 Nxb2+ 21.Nxb2 Nc3+ 22.Kd2 Ne2 23.Bd3 Nxc1 24.Bxa6 Nb3+ 25.Ke3 Rc3+ 26.Nd3 Rd8 27.d5 exd5 28.exd5 Rxd5 `[C9 P2]`
+- Sulejmanova - Smirnov: 35...Nxd7. The bishop on d7 falls, and with it the game. `[C9 P2]`
+- Nimzowitsch - Capablanca: 41...Rxa7. The a-pawn falls, and the white rook on h4 comes too late. `[C9 P2]`
+- Smirnov - Stolarczyk: 40.Qxe7+. The check wins the bishop on e5, and Black resigned. `[C9 P2]`
+- Capablanca - Hodges: 40.Rab6. The second rook joins the attack and Black resigned. `[C9 P2]`
+- Golovlev - Smirnov: 28...Rxe2. The exchange opens the d4 pawn, and 29.Rxe2 Nxd4 wins it. `[C9 P2]`
+- Stopkin - Smirnov, 2007: 0-1. `[C9 P4]`
+- Smirnov - Kislinsky, 2007: 1-0. `[C9 P4]`
+- Smirnov - Alqasem, 2006: 1-0. `[C9 P4]`
+- Frhat - Smirnov, 2006: 0-1. `[C9 P4]`
+- Smirnov - Computer, 2008: 1-0. The fifth game starts from a position, not from move one. `[C9 P4]`
+- Stopkin Vladimir (UKR) - Smirnov Igor, 2007: 0-1. 1.Nf3 Nf6 2.g3 d5 3.Bg2 e6 4.O-O Be7 5.d3 c5 6.Nbd2 Nc6 7.e4 b6 8.Re1 Bb7 9.e5 Nd7 10.Nf1 g5 11.h3 h5 12.N1h2 Rg8 13.g4 hxg4 14.Nxg4 Qc7 15.c3 O-O-O 16.a3 f5 17.exf6 Nxf6 18.Rxe6 Nxg4 19.hxg4 Qd7 20.Qe2 Rde8 21.Nh2 Bd6 22.Rxe8+ Rxe8 23.Qd1 Rh8 24.Nf1 Ne5 25.Bxg5 Nxg4 26.f4 Nh6 27.Qf3 Nf7 28.Re1 Kb8 29.Re2 Qf5 30.Ng3 Qg6 31.Qg4 Nxg5 32.fxg5 Bc8 33.Qf3 Qxg5 `[C9 P4]`
+- Smirnov Igor - Kislinsky Alexey, 2007: 1-0. 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.Nc3 Bg7 6.Be3 Nf6 7.Bc4 O-O 8.Bb3 d6 9.f3 Bd7 10.h4 h5 11.Qd2 Rc8 12.O-O-O Ne5 13.Bg5 Rc5 14.f4 Neg4 15.e5 dxe5 16.fxe5 Rxe5 17.Nf3 Rc5 18.Rhe1 Rc8 19.Bxf6 Nxf6 20.Ne5 Kh7 21.Nxd7 Bh6 22.Nxf6+ exf6 23.Qxh6+ Kxh6 24.Rxd8 Rcxd8 25.Re7 Rd4 26.g3 Rfd8 27.Bxf7 b5 28.Re1 b4 29.Nd1 Rg4 30.Re3 Rgd4 31.Nf2 a5 32.Re2 a4 33.c3 R4d7 34.Be8 Rc7 35.Bxa4 bxc3 36.Kc2 cxb2+ 37.Kxb2 f5 38.Bc2 Rb7+ 39.Kc1 Ra7 40.a4 Rc8 41.Kd2 Rac7 42.Bd3 Rc1 43.Re1 R1c5 44.Re6 Rd8 45.Nh3 Rc4 46.Nf4 Rxa4 47.Rxg6+ Kh7 48.Rg5 Re8 49.Rxh5+ Kg7 50.Rg5+ Kh6 51.Rh5+ Kg7 52.Rxf5 Ra2+ 53.Kc3 Ra3+ 54.Kb4 Rea8 55.Rd5 Kf6 56.Kc5 Ke7 57.Re5+ Kf6 58.Rf5+ Kg7 59.Kd4 `[C9 P4]`
+- Smirnov Igor - Mohannad Alqasem (JOR), 2006: 1-0. 1.e4 e5 2.Nf3 Nf6 3.d4 Nxe4 4.Bd3 d5 5.Nxe5 Nd7 6.Nxd7 Bxd7 7.O-O Bd6 8.Nc3 Nxc3 9.bxc3 O-O 10.Qh5 f5 11.Re1 Qf6 12.Qf3 f4 13.Qxd5+ Kh8 14.Qxb7 Qh4 15.Bd2 Rab8 16.Qd5 Rf6 17.g3 Qh3 18.Qg2 Qh5 19.gxf4 Bg4 20.Rab1 Rbf8 21.Rb5 c5 22.dxc5 Bxf4 23.Bxf4 Rxf4 24.Rb4 Bf3 25.Qg3 g5 26.Re7 h6 27.Bf1 Bc6 28.Rxf4 Rxf4 29.h3 Be4 30.Qe3 Qh4 31.Qd4+ `[C9 P4]`
+- Frhat (EGY) - Smirnov Igor, 2006: 0-1. 1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 a6 5.Nc3 Qc7 6.Bd3 Nc6 7.Be3 Nf6 8.O-O Bd6 9.h3 b5 10.a3 Bb7 11.Qd2 O-O 12.Nde2 Be7 13.f4 d5 14.e5 Ne4 15.Bxe4 dxe4 16.Ng3 Na5 17.Ncxe4 Rfd8 18.Qf2 Nc4 19.Bd4 Bh4 20.Nd6 Nxd6 21.exd6 Qxd6 22.c3 Qc6 23.Kh2 Rd6 24.Qf3 Bxg3+ 25.Kxg3 Qd7 26.Qg4 f5 27.Qe2 e5 28.Bxe5 Rg6+ 29.Kh2 Rxg2+ 30.Qxg2 Bxg2 31.Kxg2 Rd8 32.Bd4 Qd5+ 33.Kg3 Qb3 34.Rad1 Qxb2 35.Be5 Rxd1 36.Rxd1 Qxa3 37.Rd7 b4 38.Rxg7+ Kf8 39.Kh4 b3 40.Rb7 Qa2 41.Rb8+ Ke7 42.c4 a5 43.Rb7+ Kd8 44.Rb8+ Kd7 45.Rb7+ Kc8 46.Rb8+ Kd7 47.Rb7+ Kc6 48.Rc7+ Kb6 49.c5+ Kb5 50.c6 Qf2+ 51.Kg5 Qg3+ 52.Kf6 Qg8 53.Ke7 a4 54.Kd7 Qf7+ 55.Kd8 Qd5+ 56.Ke7 a3 57.Rc8 Qxc6 `[C9 P4]`
+- Smirnov Igor - Computer, 2008: 1-0. 1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Ba5 6.b4 cxd4 7.Qg4 Kf8 8.bxa5 dxc3 9.Nf3 Ne7 10.Bd3 Nd7 11.O-O Nc6 12.Re1 h5 13.Qf4 Kg8 14.a4 Nc5 15.Bb5 Qc7 16.Ba3 Ne4 17.Bd3 f5 18.Bxe4 dxe4 19.Bd6 Qd7 20.Ng5 Ne7 21.Rad1 Rh6 22.Bxe7 Qxe7 23.Rd6 Bd7 24.h4 Bxa4 25.Qe3 Bxc2 26.Rc1 Bb3 27.Rxc3 Bd5 28.Qc1 Bc6 29.a6 Qe8 30.axb7 Bxb7 31.Rc7 Rc8 32.Rxc8 Bxc8 33.Qc7 `[C9 P4]`
+- Stopkin - Smirnov: 33...Qxg5. The knight on g3 is attacked and lost, so White resigned. `[C9 P4]`
+- Smirnov - Kislinsky: 59.Kd4. The king goes to the c-pawn and Black resigned. `[C9 P4]`
+- Smirnov - Alqasem: 31.Qd4. The queen takes the center and Black resigned. `[C9 P4]`
+- Frhat - Smirnov: 57...Qxc6. The rook falls, and the a-pawn promotes. `[C9 P4]`
+- Smirnov - Computer: 33.Qc7. The queen on the seventh rank ends the game. `[C9 P4]`
+- White to move, FEN r3rn1k/3q2b1/4p2p/1Q1pn1p1/1N1N2P1/1R4BP/PP6/5RK1 Candidates: Rxf8+, Be5, Qd7. `[C9 P5]`
+- White to move, FEN 5rk1/R6p/3pp3/2p1n2r/2q5/2B5/1PQ2PPP/5RK1 Candidates: Rg7+, Qxh7+, Bxe5. `[C9 P5]`
+- White to move, FEN 4r2k/R6p/1p4pq/1N1Q1b2/PP1p4/5P2/5PRb/7K Candidates: Rxh7+, Qxd4+. `[C9 P5]`
+- Black to move, FEN 4q1k1/R1Nr2p1/1pb1r2p/2b5/4PpP1/5P2/1B5P/4RQ1K Candidates: Rxe4, Bxe4, Rc7. `[C9 P5]`
+- White to move, FEN 3r3k/5pp1/p3n2p/1p1Bq3/1P5P/P4QP1/5PK1/3R4 Candidates: Qxf7, Bxe6. `[C9 P5]`
+- The forcing check Rxf8+ is not the best. Be5 wins: 1.Be5 Qxb5 2.Bxg7+ Kxg7 3.Nxb5, and White is a piece up. `[C9 P5]`
+- 1.Rg7+ Kxg7 2.Bxe5+ Rxe5 3.Qxc4 wins the queen. `[C9 P5]`
+- 1.Rxh7+ Qxh7 2.Rxh2 Bh3 3.Qxd4+. `[C9 P5]`
+- 1...Rxe4 2.Nxe8 Rxe1 3.Qxe1 Bxf3 is mate. `[C9 P5]`
+- 1.Bxe6 Rxd1 2.Qa8+ Kh7 3.Bxf7 wins. Cover this block until your own calculation is written down. `[C9 P5]`
+- White to move, FEN 4q3/2R1p1k1/3p1bpr/1p1P4/4Q3/5RP1/1P3P2/rB4K1 Key: 1.Rxf6. `[C9 P6]`
+- White to move, FEN 8/1p1r1pk1/6p1/P1R1P1qp/3N3n/7P/P4QPK/8 Key: 1.e6. `[C9 P6]`
+- Black to move, FEN 2r4k/pp1P4/7b/4p2B/8/2Q1p1P1/PP3q2/3K3R Key: 1...e2+. The pawn on the seventh rank is stronger than the queen. `[C9 P6]`
+- White to move, FEN 1n1q1r1k/r3p1bp/1pp1b1p1/p3Np2/2pP4/1P4P1/PB1QPPBP/2RR2K1 Key: 1.d5. `[C9 P6]`
+- Black to move, FEN r1bQ1nk1/bp3ppp/p7/P2B4/1P6/4P1P1/2P4P/q1B2RK1 Key: 1...Bxe3+. White must take, and 2...Qxf1+ follows. `[C9 P6]`
+- 1.Rxf6 Kxf6 2.Qe6+ Kg7 3.Rxe7+ Qxe7 4.Qxe7+. `[C9 P6]`
+- 1.e6 Qxc5 2.Nf5+ Qxf5 3.Qxf5 Nxf5 4.exd7. `[C9 P6]`
+- 1...e2+ 2.Bxe2 Qd4+ 3.Ke1 Rxc3 4.Rxh6+ Kg7 5.bxc3. `[C9 P6]`
+- 1.d5 Bxd5 2.Nxg6+ hxg6 3.Qh6+ Kg8 4.Qxg7#. Another answer for Black is 1...Bxe5 2.Bxe5+ Kg8 3.dxe6. `[C9 P6]`
+- 1...Bxe3+ 2.Bxe3 Qxf1+ 3.Kxf1 Bh3+ 4.Kf2 Rxd8. The other checks of Black are 1...Be6 and 1...Bh3. `[C9 P6]`
+
+## [U137](../../unified-course/lessons/part-07/U137-calc-capture-spices.md) Captures that make weaknesses and open lines, and drill bank B: positions opened by a capture
+
+- A pawn in front of the king is a wall. Take it, and the wall is gone. `[C8 L46]`
+- The capture can be a sacrifice, and the file it opens is the payment. `[C8 L46]`
+- In the transcript the rook took the pawn with check, and the file opened. `[C8 L46]`
+- A pawn move by the defender can also open the line you need. `[C8 L46]`
+- Look at the squares the capture opens, not only at the material it wins. `[C8 L46]`
+- The mate often needs one more move after the pawn goes. `[C8 L46]`
+- A check can open a line for another piece. The check is the tool, and the mate is the point. `[C8 L53]`
+- In the transcript the rook took on h6, and the pawn that recaptured opened a diagonal. `[C8 L53]`
+- After the recapture, the queen check on e5 was mate. `[C8 L53]`
+- So the first check is not the win. It is the move that makes the win. `[C8 L53]`
+- Check the checks again after the recapture, and look at the new lines. `[C8 L53]`
+- A pawn that takes always changes the diagonals. `[C8 L53]`
+- The queen checks did nothing. The queen capture on g8 did not make a weakness that could be used. `[C8 L131]`
+- The rook capture on g8 was the move. It forced the recapture and left f6 weak. `[C8 L131]`
+- The queen check on f6 then used that weakness, and the pawn move with it opened the long diagonal. `[C8 L131]`
+- The bishop check on g7 was mate. `[C8 L131]`
+- So one capture gave a weakness and a liberation at the same time. `[C8 L131]`
+- Follow the spices: the weakness names the check, and the check names the mate. `[C8 L131]`
+- Several checks were on the list. Most were dropped, because the weakness they made could not be reached, and the position looked lost. `[C8 L155]`
+- The queen capture on c3 was the move. It took the defender of e4, so e4 became weak. `[C8 L155]`
+- The king had to take, and the knight check on e4 was mate. The capture had also taken the escape square d2. `[C8 L155]`
+- So one capture removed a defender and an escape square at the same time. `[C8 L155]`
+- When the king went to c1 instead, the queen check on a3 won more material, and the position was winning anyway. `[C8 L155]`
+- So a winning move is not the end. Look for the stronger follow-up. `[C8 L155]`
+- The queen was attacked. The rule is: do not panic, calculate. `[C8 L160]`
+- The bishop was already looking at the squares near the enemy king, so the checks came first, even the wild ones. `[C8 L160]`
+- The queen capture on h7 was a check, and it took the pawn in front of the king. `[C8 L160]`
+- The king had to take. Then the rook check on h3 came, and the rook check on h8 was mate. `[C8 L160]`
+- So the capture made a killer square on h8, and the bishop and the rook used it. `[C8 L160]`
+- This kind of move is worth remembering for your own games. `[C8 L160]`
+- The checks were few. The bishop capture on g2 and the queen capture on g2 were dropped, because nothing followed. `[C8 L166]`
+- The queen capture on h2 stayed. It took the pawn in front of the king and opened the h-file, so the square h1 became free. `[C8 L166]`
+- The king had to take, and the rook check on h4 was mate at once. `[C8 L166]`
+- So the only work was to see the liberation and to play the capture with confidence. `[C8 L166]`
+- The lesson is short but it is worth a lot: a capture in front of the king is a check and a door opener in one. `[C8 L166]`
+- The clearer the crack, the faster the move. `[C8 L166]`
+- There were few checks, so the one check was easy to pick: the rook capture on b8. `[C8 L173]`
+- The bishop was won, and the enemy king was left in a cage. A king in a cage is locking spice that you can use. `[C8 L173]`
+- When the king took back, a new check was ready: the queen capture on e5. `[C8 L173]`
+- That capture broke the f-file open, so the rook check on f8 came. `[C8 L173]`
+- The enemy could only delay with the queen on e8, and the rook took it. `[C8 L173]`
+- So the first capture made the cage, and the second capture opened the file for the rook. `[C8 L173]`
+- Black had no check in the position. So the captures were listed: the knight capture on d1, the queen capture on c5 and the queen capture on d7. `[C8 L193]`
+- The queen capture on c5 did nothing. The queen was lost for no gain, so it was dropped. `[C8 L193]`
+- The queen capture on d7 was different. It took a rook and made a weakness of the last move: the first rank was weak. `[C8 L193]`
+- The enemy king was already in a cage. That spice was in the position before the move, and the capture made it deadly. `[C8 L193]`
+- So the rook check on b1 followed, the enemy blocked on d1, and the rook took on d1 for mate. `[C8 L193]`
+- The enemy could refuse the trade, but then it lost the rook and the game on material. `[C8 L193]`
+- White already had a lock on the enemy king: the bishops and the queen took escape squares away. `[C8 L198]`
+- The captures also failed. The queen capture lost the lock, because the enemy bishop or queen took back, so the attack was gone. `[C8 L198]`
+- So a major threat was tried: an attack on the enemy queen. The pawn move to g4 and the queen move to g4 weakened the white king, so they were dropped. `[C8 L198]`
+- The bishop move to g6 was different. The bishop attacked the enemy queen on h5, and it left the square d3, so the d-file was open for the rook. `[C8 L198]`
+- That is liberation: the road block on the d-file was taken away. `[C8 L198]`
+- The bishop blocked on d7, and the white queen took it for mate. `[C8 L198]`
+- Two checks were on the board: the knight check on f2 and the knight check on g3. `[C8 L226]`
+- The knight check on f2 had little spice. The enemy bishop took the knight, and the enemy had a defensive square of its own. `[C8 L226]`
+- That move also made a weakness on the back rank, but the weakness could not be used: the squares d1 and f1 were covered. `[C8 L226]`
+- The knight check on g3 was different. The knight left g3, so a pawn moved, and that freed the h-file. `[C8 L226]`
+- With the h-file open, the rook check on h5 was a simple mate. `[C8 L226]`
+- So the second check was the crushing one, and the spice was liberation: the pawn's move opened the file. `[C8 L226]`
+- Only one check was on the board: the knight capture on g6. It had to be tested, and the capture of a pawn was the start. `[C8 L232]`
+- The enemy could move the king to g7 and stay a pawn down, but that loses slowly. `[C8 L232]`
+- That capture had liberation spice: it opened access to h8. That gave a new check, the queen check on h6. `[C8 L232]`
+- If the king went to g8, the queen took on g6 with check and white picked up the knight and more material. `[C8 L232]`
+- If the knight went to h7 instead, the bishop took on h7. The enemy had to take back, and that made f8 weak: the queen went to f8 and the game was over. `[C8 L232]`
+- So the sacrifice worked. The knight on h7 could not defend enough, even though it gave a double attack. `[C8 L232]`
+- The queen check on h6 was dropped at once. It made no exploitable weakness. `[C8 L238]`
+- The rook capture on d6 was dropped too. It won a pawn, but it left Black many answers and the line became hard to calculate. `[C8 L238]`
+- The queen capture on g5 was kept, because it forced an answer. `[C8 L238]`
+- After the capture, the king was still in a cage, and a new check appeared. `[C8 L238]`
+- The win came from a quiet move: the rooks were doubled, and the mate on h8 could not be stopped. `[C8 L238]`
+- The lesson: check every capture, because one of them can be winning, while another is only a pawn. `[C8 L238]`
+- Three checks were on the board: the rook check on g1, the knight capture on h4 and one more. `[C8 L256]`
+- The rook check on g1 was dropped. The weakness on f3 was not exploitable, and Black could calm the position with a rook move. `[C8 L256]`
+- The knight capture on h4 was kept. It gave the knight and pulled the g-pawn away from g3. `[C8 L256]`
+- The pawn had to take, and that move opened the g-file for the black queen. `[C8 L256]`
+- The queen check on g4 came next, and the queen walked the king to g3 with checks. `[C8 L256]`
+- The rook mate on g1 ended the game. If the king went to h2 instead, the queen check on h3 or the rook check on h1 also mated. `[C8 L256]`
+- White was a piece down, so the transcript counts the material before the moves. `[C8 L259]`
+- The knight check on f5 was dropped. Black had calm answers like a knight to d3, and White had no time to build a threat. `[C8 L259]`
+- The queen capture on g5 was kept. It gave the queen and opened the f-file for the rook. `[C8 L259]`
+- The pawn had to take, and the rook check on f7 was the point of the capture. `[C8 L259]`
+- The king had to take the knight on h6, and that put it on the h-file next to the rook. `[C8 L259]`
+- The rook mate on h7 finished the game. The transcript calls the capture an opening move for the rook. `[C8 L259]`
+- Two checks were on the board, and the transcript dropped both. `[C8 L260]`
+- The captures were next, and the knight capture on e5 won a piece for nothing. `[C8 L260]`
+- The transcript counts the material: even if the knight is lost later, White stays the exchange up. `[C8 L260]`
+- Black's best try was the queen check on a5. The bishop block on d2 answered the check and attacked the queen at the same time. `[C8 L260]`
+- The black bishop took the queen on d1, and the bishop took the queen on a5. `[C8 L260]`
+- The bishop check on b5 was mate, because the king had no square on the eighth rank. `[C8 L260]`
+- No checks were on the board, so the transcript went straight to the captures. `[C8 L261]`
+- The queen capture was dropped. It lost the queen for nothing and no follow up was there. `[C8 L261]`
+- The knight capture on d6 was tested. It weakened b6, but that square was protected, so nothing was won. `[C8 L261]`
+- The bishop capture on b6 was kept. It made a weakness on the king's squares and it opened the queen's diagonal. `[C8 L261]`
+- The knight then took on d6 and attacked the queen, so the replies were limited. `[C8 L261]`
+- The knight check on e8 forked the king and the queen, and the transcript calls this the crusher of the position. `[C8 L261]`
+- A forced sequence starts with a capture that the opponent cannot refuse. `[C8 L282]`
+- Rxg7+ forces Kxg7 (the king has no better). `[C8 L282]`
+- Bh6+ drags the king out of the cage. `[C8 L282]`
+- After Kxh6, Qh4+ and Qh7# mate. `[C8 L282]`
+- After Kg8 or Kh8, Qxf8# mates on the killer common square f8. `[C8 L282]`
+- A check that drags the king out can open a mating net. `[C8 L282]`
+- Bxf7+ is really forcing; Kxf7 loses to Ng5+ Kf6 Nd5#. `[C8 L306]`
+- If Kf8, Ne6 wins the queen (weakness of the last move). `[C8 L306]`
+- If Ke8 or Kf8, the e6 square is used to win the queen. `[C8 L306]`
+- At minimum, white has a big advantage (pawn plus shattered king). `[C8 L306]`
+- f7 is always a vulnerable square. `[C8 L306]`
+- A check that wins material in all variations is very strong. `[C8 L306]`
+- Rxh7+ Kxh7 Qh4+ mates. `[C8 L330]`
+- Rxh7+ liberates the h file. `[C8 L330]`
+- A check that liberates a file is very strong. `[C8 L330]`
+- The king is in a cage; the checks are forced. `[C8 L330]`
+- Qh4+ is the final blow. `[C8 L330]`
+- The opponent resigned. `[C8 L330]`
+- Qxd8 Qxd8 Rf8+ Kg7 R1f7+ mates next move. `[C8 L350]`
+- Qxd8 creates a weakness of the last move (d8). `[C8 L350]`
+- Rf8+ is the follow up. `[C8 L350]`
+- A capture that creates a weakness is very strong. `[C8 L350]`
+- Qxe5 Qc8 Qxf6 wins material. `[C8 L351]`
+- Qxe5 is a capture that creates a weakness. `[C8 L351]`
+- Qxf6 is the follow up. `[C8 L351]`
+- Rxa4 Bxa4 Qf5 wins material. `[C8 L352]`
+- Rxa4 removes the defender of a4. `[C8 L352]`
+- Qf5 is the follow up. `[C8 L352]`
+- A capture that removes a defender is very strong. `[C8 L352]`
+- Rxg7+ Nxg7 Qf7+ Kh8 Qf8+ Rxf8 Rxf8++ mates. `[C8 L366]`
+- Rxg7+ creates a weakness of the last move (g7). `[C8 L366]`
+- Rxf8++ is the final blow. `[C8 L366]`
+- Rxe3 wins (2.fxe3 Qxg5 or 2.Qxe3 Bf4) (black to play). `[C8 L369]`
+- Rxe3 exploits a downside of the last move (loose rook). `[C8 L369]`
+- Bf4 is the follow up. `[C8 L369]`
+- A capture that exploits a downside is very strong. `[C8 L369]`
+- The king is in a cage; the threat is forced. `[C8 L369]`
+- Qxd7+ Rxd7 Nc7+ Rxc7 Rd8++ mates. `[C8 L377]`
+- Qxd7+ creates a weakness of the last move (d7). `[C8 L377]`
+- Rd8++ is the final blow. `[C8 L377]`
+- Nxf7 Kxf7 Bxg6+ Kg8 Bf7+ Kxf7 Qh5+ Kg8 Qg6+ Bg7 Qxg7++ mates. `[C8 L383]`
+- Nxf7 is a capture that creates a weakness. `[C8 L383]`
+- Qxg7++ is the final blow. `[C8 L383]`
+- Qxd5 exd5 exd6+ (any) dxc7 wins material. `[C8 L384]`
+- Qxd5 is a capture that creates a weakness. `[C8 L384]`
+- dxc7 is the final blow. `[C8 L384]`
+- Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ (black to play). `[C8 L386]`
+- Nxd5 is a capture that creates a weakness. `[C8 L386]`
+- Bxd2+ is the final blow. `[C8 L386]`
+- Nxh6+ gxh6 Qxh6 Rxf1+ Rxf1 Nf8 Bf7++ mates. `[C8 L387]`
+- Nxh6+ is a check that liberates a file. `[C8 L387]`
+- Bf7++ is the final blow. `[C8 L387]`
+- Qxf7+ Rxf7 Rxc8+ Bd8 Rxd8++ mates. `[C8 L389]`
+- Qxf7+ is a check that creates a weakness. `[C8 L389]`
+- Rxd8++ is the final blow. `[C8 L389]`
+- A check that creates a weakness is very strong. `[C8 L389]`
+- Bxf2 Qxd7 Ne3+ Kxf2 Nxd1+ Qxd1 Rxd1 (black to play). `[C8 L390]`
+- Bxf2 is a capture that creates a weakness. `[C8 L390]`
+- Rxd1 is the final blow. `[C8 L390]`
+- Rxe7 Nd5 Rxe6+ Nxb4 Bd6+ Kf7 (3...Kg8 Re8+ Kf7 Re7+ Kg8 Bxb4) 4.Re7+ Kg8 5.Bxb4 wins. `[C8 L392]`
+- Rxe7 is a capture that creates a weakness. `[C8 L392]`
+- Bxb4 is the final blow. `[C8 L392]`
+- Rxg3+ Kxg3 Rg6+ Kf2 Qc2+ (black to play). `[C8 L395]`
+- Rxg3+ is a check that creates a weakness. `[C8 L395]`
+- Qc2+ is the final blow. `[C8 L395]`
+- Bxh3 Qxh3 Ng4+ Kg2 Ne3+ Kh2 Nxf1+ Qxf1 Rf8 Qe1 Rf2+ Qxf2 Bxf2 wins (black to play). `[C8 L396]`
+- Bxh3 is a capture that creates a weakness. `[C8 L396]`
+- Bxf2 is the final blow. `[C8 L396]`
+- Bxf5 exf5 Rxe8 (or 1...Qxf5 Qxh6+ Kf7 Rf3) wins. `[C8 L397]`
+- Bxf5 is a capture that creates a weakness. `[C8 L397]`
+- Rxe8 is the final blow. `[C8 L397]`
+- Rxg6 Qxg6 Rg3 Qb1+ Kh2 Rg8 Qh5+ Rg6 Qxh7+ Kf8 Qe7+ Kg8 Qe8+ Kh7 Qh8++ mates. `[C8 L398]`
+- Rxg6 is a capture that creates a weakness. `[C8 L398]`
+- Qh8++ is the final blow. `[C8 L398]`
+- Rxa3 Qxa1+ Rb1 Re1+ mates (black to play). `[C8 L402]`
+- Rxa3 is a capture that creates a weakness. `[C8 L402]`
+- Re1+ is the final blow. `[C8 L402]`
+- Qxf7+ Kxf7 Bd5+ Kg6 Bf7++ mates. `[C8 L404]`
+- Rxc1 Qxc1 Bxe6+ Kh8 Bxg7+ Kxg7 Qf7+ Kh8 Qf6++ mates. `[C8 L408]`
+- Rxc1 is a capture that creates a weakness. `[C8 L408]`
+- Qf6++ is the final blow. `[C8 L408]`
+- Qxf4 Bxf4 Rxh5 gxh5 Rxh5 (white soon mates on h8). `[C8 L409]`
+- Qxf4 is a capture that creates a weakness. `[C8 L409]`
+- Rxh5 is the final blow. `[C8 L409]`
+- Bxc3 bxc3 g5 Nh3 Rxe2 wins a piece (black to play). `[C8 L411]`
+- Bxc3 is a capture that creates a weakness. `[C8 L411]`
+- Rxe2 is the final blow. `[C8 L411]`
+- Qxf3+ gxf3 Rh1+ Kg2 R8h2+ Kg3 Rh3+ Kg2 R1h2+ (black to play). `[C8 L413]`
+- Qxf3+ is a check that creates a weakness. `[C8 L413]`
+- R1h2+ is the final blow. `[C8 L413]`
+- Qxg2+ Qxg2 Ng3+ hxg3 Rh8++ mates (black to play). `[C8 L416]`
+- Qxg2+ is a check that creates a weakness. `[C8 L416]`
+- Rh8++ is the final blow. `[C8 L416]`
+- Rxg7 Bxg7 Rxh6+ Bxh6 Qxh6++ mates. `[C8 L417]`
+- Rxg7 is a capture that creates a weakness. `[C8 L417]`
+- Qxh6++ is the final blow. `[C8 L417]`
+- Rxd6 Bxd6 Qg7++ mates. `[C8 L420]`
+- Rxd6 is a capture that creates a weakness. `[C8 L420]`
+- Qg7++ is the final blow. `[C8 L420]`
+- Rxe4+ fxe4 Bg4++ mates (black to play). `[C8 L421]`
+- Rxe4+ is a check that creates a weakness. `[C8 L421]`
+- Bg4++ is the final blow. `[C8 L421]`
+- Qxf1+ Kxf1 Ra1+ Qc1 b2 wins material (black to play). `[C8 L425]`
+- Qxf1+ is a check that creates a weakness. `[C8 L425]`
+- Ra1+ is the follow up. `[C8 L425]`
+- Qxg7 Kxg7 Nxd7 Kg8 Nf6+ Kf7 Nd5+ Kg8 Nxc7 wins (white to play). `[C8 L426]`
+- Qxg7 is a capture that creates a weakness. `[C8 L426]`
+- Nxd7 is the follow up. `[C8 L426]`
+- Rxe7 Kxe7 Re1 wins (white to play). `[C8 L430]`
+- Re1 is the follow up. `[C8 L430]`
+- Nxf6+ Nxf6 Rxf6 Qxf6 Re8+ Rxe8 Qxe8+ Bf8 Qxd7 wins (white to play). `[C8 L431]`
+- Nxf6+ is a check that creates a weakness. `[C8 L431]`
+- Rxf6 is the follow up. `[C8 L431]`
+- Bxh6 gxh6 Qxh6+ Bxh6 Rg7+ Kh8 Rxh6++ mates (white to play). `[C8 L434]`
+- Bxh6 is a capture that creates a weakness. `[C8 L434]`
+- Rxh6++ is the final blow. `[C8 L434]`
+- Bxd7 Bxd7 Rxd7 Qxd7 Nf6+ gxf6 Rg1+ wins (white to play). `[C8 L435]`
+- Bxd7 is a capture that creates a weakness. `[C8 L435]`
+- Rg1+ is the follow up. `[C8 L435]`
+- Qxd4 Qxd4 Nf5 wins (white to play). `[C8 L436]`
+- Qxd4 is a capture that creates a weakness. `[C8 L436]`
+- Nf5 is the follow up. `[C8 L436]`
+- Rxa4 bxa4 Nxf3+ wins material (black to play). `[C8 L439]`
+- Rxa4 is a capture that creates a weakness. `[C8 L439]`
+- Nxf3+ is the follow up. `[C8 L439]`
+- Qxd7 Rxd7 Re8+ Kh7 Rcc8 Rd8 Rexd8 wins (white to play). `[C8 L441]`
+- Qxd7 is a capture that creates a weakness. `[C8 L441]`
+- Rexd8 is the follow up. `[C8 L441]`
+- Rxg5+ hxg5 h6+ Kxh6 Qh8+ Rh7 Qxh7++ mates (white to play). `[C8 L452]`
+- Rxg5+ is a check that creates a weakness. `[C8 L452]`
+- Qxh7++ is the final blow. `[C8 L452]`
+- Qxb7+ Kxb7 Bxd7+ Ka8 Rxb8+ Kxb8 Rb1+ Ka8 Bc6 mates (white to play). `[C8 L454]`
+- Qxb7+ is a check that creates a weakness. `[C8 L454]`
+- Bc6 is the final blow. `[C8 L454]`
+- Qxf4 wins a piece (2.exf4 Rh1 mate) (black to play). `[C8 L458]`
+- Rh1 is the follow up. `[C8 L458]`
+- Qxe4 Rxe4 Bxe4 Qe2 Rd1+ Qxd1 Nf2+ wins (black to play). `[C8 L460]`
+- Qxe4 is a capture that creates a weakness. `[C8 L460]`
+- Nf2+ is the final blow. `[C8 L460]`
+- Qxd5 Bxd5 (2.Qf3 Qxf3 3.Bxf3 Bxf3) Bxd5 and mates on h1 (black to play). `[C8 L463]`
+- Bxd5 is the follow up. `[C8 L463]`
+- Qxh7+ Kxh7 2.hxg7+ Bh5 3.g8=Q+ Rxg8 4.Rxh5++ mates (white to play). `[C8 L464]`
+- Qxh7+ is a check that creates a weakness. `[C8 L464]`
+- Rxh5++ is the final blow. `[C8 L464]`
+- Bxh2 wins (2.Kxh2 Rh6+ 3.gxh6 Rh5++) (black to play). `[C8 L466]`
+- Bxh2 is a capture that creates a weakness. `[C8 L466]`
+- Rh5++ is the final blow. `[C8 L466]`
+- The king is in a cage; the replies are forced. `[C8 L466]`
+- Rxg7 Kxg7 2.Qg4+ (2...Kh8 3.Bxf6+ Bxf6 4.Qh5) wins (white to play). `[C8 L468]`
+- Qg4+ is the follow up. `[C8 L468]`
+- Rxg5+ Nxg5 2.Ng3+ Ke5 3.f4++ mates (white to play). `[C8 L469]`
+- f4++ is the final blow. `[C8 L469]`
+- Qxf7+ Bxf7 2.Rfxf7+ Kxg6 3.Rg7+ Kh5 4.Rxh7+ Kg6 5.Rcg7++ mates (white to play). `[C8 L471]`
+- Rcg7++ is the final blow. `[C8 L471]`
+
+## [U138](../../unified-course/lessons/part-07/U138-calc-sacrifice-lock.md) Sacrifices that lock, drag and open: the queen and rook offers
+
+- Several checks existed. Two were dropped fast, because they gained nothing. `[C8 L67]`
+- The queen offer on d8 looked wild, and it created real weaknesses. `[C8 L67]`
+- The king was already in a cage, so a piece offer was cheap: the replies were few. `[C8 L67]`
+- The check that followed mated on the square the rook had left. `[C8 L67]`
+- The weakness of the last move is the strongest of the spices. `[C8 L67]`
+- A piece offer with check is easy to calculate, because the opponent has no time to plan. `[C8 L67]`
+- The rook capture on f7 was played, and the king had to take. `[C8 L124]`
+- That gave several checks. The rook check on f1 and the bishop check on g6 both looked dangerous, and both left the queen far from the king. `[C8 L124]`
+- The queen check on g6 was the best. The queen stood next to the king, so more escape squares were locked. `[C8 L124]`
+- The estimates were compared by the lock, not by the material. `[C8 L124]`
+- After the queen check, the checks ran to a mate in a few moves. `[C8 L124]`
+- So compare two winning lines by how close the queen is to the king. `[C8 L124]`
+- The checks were listed: the pawn check on e6, the queen check on g6 and the rook capture on g7. `[C8 L176]`
+- The rook capture on g7 was put first, because it takes a pawn with check. `[C8 L176]`
+- After the king took, two checks were ready: the knight check on h5 and the queen check on h5. `[C8 L176]`
+- The queen check was better. A queen near the king takes squares away and keeps the king in a cage. `[C8 L176]`
+- The queen check on h5 forced the king to f8, and the queen check on g8 was mate. `[C8 L176]`
+- So put your resources near the enemy king, and the winning move comes first. `[C8 L176]`
+- There were no checks. The one capture, the queen capture on d6, gave no spice that could be used. `[C8 L181]`
+- No queen attack and no mate in one were ready, so the next targets were the pieces of lower value in the enemy camp. `[C8 L181]`
+- The knight on d7 looked trapped, but the move was worth the calculation. `[C8 L181]`
+- The capture on e5 was the point. It attacked the queen and the rook at the same time, and if the pawn took, the d8 square opened. `[C8 L181]`
+- That opening gave a new capture: the queen capture on d8. The rook could not take back, so White won a pawn. `[C8 L181]`
+- So it is not only about mate. A small gain from a good tactic is enough. `[C8 L181]`
+- There were six checks, and one more that looked crazy: the rook check on h6. `[C8 L186]`
+- The pawn check on g6 was dropped. After the king went to h6, the pawn on h5 was taken, and nothing came of it. `[C8 L186]`
+- The rook check on h6 was kept. The pawn had to take on h6, and that put the pawn in front of the king, so the king was locked in the cage. `[C8 L186]`
+- The pawn check on g7 came, and the king had to go to h7. `[C8 L186]`
+- Then the pawn went to g8 and became a queen, and that was mate. `[C8 L186]`
+- So the crazy check was the only winning move, and it came from a simple endgame. `[C8 L186]`
+- Two checks were listed: the queen capture on h7 and the queen check on g7. `[C8 L227]`
+- The king had to take the queen, and then the knight check on f6 followed. `[C8 L227]`
+- But black had resources. Black could take the knight on d3 and remove the attacker, and that was enough to hold. `[C8 L227]`
+- Engines even found the queen capture on c2 as a counter. It freed several lines for black. `[C8 L227]`
+- So the queen sacrifice was not clear. In a real game with the enemy already pressing, an unclear sacrifice is a way to lose. `[C8 L227]`
+- The lesson: give the queen only when the line is clear. If the enemy still has a resource, keep the queen and look at the captures and threats. `[C8 L227]`
+- Several checks were on the board: the bishop capture on f7, the queen check on h8, the rook check on f8, and the queen check on g7. `[C8 L231]`
+- The bishop capture on f7 relieved the attack and created nothing. `[C8 L231]`
+- The queen check on h8 was taken by the king, and the square f8 was guarded by the rook. `[C8 L231]`
+- The rook check on f8 was different. The enemy rook could not take it, so the king had to leave. `[C8 L231]`
+- The queen then went to h8, and the bishop covered the square e7, so the king had no escape. `[C8 L231]`
+- So the rook check was crushing, and no long calculation was needed. `[C8 L231]`
+- Two checks were on the board: the rook capture on h7 and the rook check on g8. `[C8 L248]`
+- The rook capture on h7 was dropped. The bishop could take it, and the weakness on f7 was not exploitable. `[C8 L248]`
+- The rook check on g8 was kept. Only the rook could take, so the reply was forced. `[C8 L248]`
+- That capture put the black rook on g8, and the bishop check on f6 came at once. `[C8 L248]`
+- The only answer was the block on g7, and the bishop took it with check. `[C8 L248]`
+- The second bishop check was mate. The transcript calls the first move the maker of the weakness. `[C8 L248]`
+- The queen was also looking at the square g2, so the order of the checks mattered. `[C8 L250]`
+- The queen check on d8 was kept. The bishop had to take, so the queen bought the back rank with her life. `[C8 L250]`
+- The rook took on d8 with check, and the king walked to g7, then to h6. `[C8 L250]`
+- The transcript notes that the cage around the king was a spice that should not be thrown away, so the checks kept the king near the corner. `[C8 L250]`
+- The pawn check on f5 freed the bishop on e3, and the pawn block on g5 made the last square. `[C8 L250]`
+- The bishop mate on g5 finished the game. The queen was the first sacrifice and the bishop was the mate. `[C8 L250]`
+- Three checks were on the board: the queen check on b7, the queen check on a8 and the queen capture on c7. `[C8 L257]`
+- The queen capture on c7 was dropped. It gave the black rook the square c6, and no follow up was there. `[C8 L257]`
+- The queen check on a8 was dropped too. The king took the queen and nothing followed. `[C8 L257]`
+- The queen check on b7 was kept. The knight had to take, and that took the knight off the square c5. `[C8 L257]`
+- The knight check on c6 then came, the king went to a8, and the pawn capture on b7 opened the a-file. `[C8 L257]`
+- The rook mate on a7 ended the game. The transcript calls the first check the one that unlocks the rest. `[C8 L257]`
+- A piece can restrain your queen's access to a square. The bishop on g7 was blocking the queen from h7. `[C8 L271]`
+- A check that takes that piece liberates the queen. Bg7+ Kxg7 opens the h7 diagonal. `[C8 L271]`
+- The queen then checks on h7, and the king has no cover. Qxh7+ Kf8. `[C8 L271]`
+- A new check follows when the king moves. Qg8+ drives the king to e7. `[C8 L271]`
+- A loose pawn becomes a tactical liability. The pawn on d5 was hanging, and Nd5 mates. `[C8 L271]`
+- Visualization pressure is real: the line has several moves. See the complete guide to chess visualization. `[C8 L271]`
+- When many queen checks exist, test the one that liberates a piece. `[C8 L281]`
+- Qh1+ sacrifices the queen but opens the bishop's diagonal. `[C8 L281]`
+- The double check (after Kxh1 Nf2+) forces the king to move. `[C8 L281]`
+- Nh3# mates because the bishop covers the escape. `[C8 L281]`
+- An alternate (Nf2) also wins by liberating the bishop and queen. `[C8 L281]`
+- A check that is also a liberation is worth more than a check that is only a check. `[C8 L281]`
+- Qxh7+ Kxh7 Rh3+ Nh4 Rxh4+ Kg6 Rh6+ Kg5 f4+ Kxg4 Ne3++ mates (white to play). `[C8 L432]`
+- Qxh7+ is a check that creates a weakness. `[C8 L432]`
+- Ne3++ is the final blow. `[C8 L432]`
+- A check that creates a weakness is very strong. `[C8 L432]`
+- The king is in a cage; the checks are forced. `[C8 L432]`
+- The opponent resigned. `[C8 L432]`
+
+## [U139](../../unified-course/lessons/part-07/U139-calc-moves.md) Drill bank C: positions opened by a quiet piece move
+
+- Qb8+ forces Kxb8 or Kd8. `[C8 L309]`
+- Kxb8 loses to c7#. `[C8 L309]`
+- Kd8 loses to Qxd6+ (more material). `[C8 L309]`
+- A major threat can be stronger than a check. `[C8 L309]`
+- The king is in a cage; the opponent resigned. `[C8 L309]`
+- Judge the final position, not just the material. `[C8 L309]`
+- Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate. `[C8 L311]`
+- The queen is a vulnerable piece; attacking it is a major threat. `[C8 L311]`
+- A check that wins material in all variations is very strong. `[C8 L311]`
+- The opponent's king is in a cage. `[C8 L311]`
+- A knight can attack the queen and threaten mate. `[C8 L311]`
+- Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins. `[C8 L315]`
+- Rh6+ clears the h-file (clearance spice). `[C8 L315]`
+- A check that clears a line is very strong. `[C8 L315]`
+- The king is in a cage; the checks are forced. `[C8 L315]`
+- Qg5+ is the final blow. `[C8 L315]`
+- Clearance can turn a slow win into a swift one. `[C8 L315]`
+- Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates. `[C8 L320]`
+- Rh8+ vacates the h8 square (square vacation spice). `[C8 L320]`
+- A check that vacates a square is very strong. `[C8 L320]`
+- Qd8+ uses the vacated square. `[C8 L320]`
+- Our own pieces can get in the way of key squares. `[C8 L320]`
+- Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins. `[C8 L358]`
+- Qf2 uses a semi-open file. `[C8 L358]`
+- Re3 is the follow up. `[C8 L358]`
+- A queen move can be stronger than a check. `[C8 L358]`
+- The king is in a cage; the threat is forced. `[C8 L358]`
+- The opponent resigned. `[C8 L358]`
+- Qe2 Nf6 Nc6+ wins the queen. `[C8 L360]`
+- Qe2 is a quiet move (not a check). `[C8 L360]`
+- Nc6+ is the follow up. `[C8 L360]`
+- A quiet move can be stronger than a check. `[C8 L360]`
+- b6 axb6 c6 bxc6 a6 creates a pass pawn. `[C8 L361]`
+- b6 is a pawn move that creates a pass pawn. `[C8 L361]`
+- a6 is the final blow. `[C8 L361]`
+- A pawn move can be stronger than a check. `[C8 L361]`
+- The king is too slow to catch the pawn. `[C8 L361]`
+- g5 Be3 g4 wins a piece (black to play). `[C8 L364]`
+- g5 is a pawn move that attacks the bishop. `[C8 L364]`
+- g4 is the follow up. `[C8 L364]`
+- Qxd8+ Kxd8 O-O-O+ wins material. `[C8 L372]`
+- Qxd8+ is a check that creates a weakness. `[C8 L372]`
+- O-O-O+ is the follow up (castling). `[C8 L372]`
+- A check that creates a weakness is very strong. `[C8 L372]`
+- Nc3 saves the knight (black to play). `[C8 L374]`
+- Nc3 is a knight move that saves the knight. `[C8 L374]`
+- Rb1++ is the follow up. `[C8 L374]`
+- A knight move can be stronger than a check. `[C8 L374]`
+- Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates (black to play). `[C8 L393]`
+- Rd1+ is a check that creates a weakness. `[C8 L393]`
+- Rh1+ is the final blow. `[C8 L393]`
+- f5 traps the bishop (2.Rg3). `[C8 L399]`
+- f5 is a major threat (not a check). `[C8 L399]`
+- Rg3 is the follow up. `[C8 L399]`
+- Re8 Qxe8 Qxf6+ Kg8 Bh6 wins. `[C8 L401]`
+- Re8 is a major threat (not a check). `[C8 L401]`
+- Bh6 is the final blow. `[C8 L401]`
+- Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins. `[C8 L403]`
+- Rc7 is a major threat (not a check). `[C8 L403]`
+- Qxe7+ is the final blow. `[C8 L403]`
+- Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates. `[C8 L419]`
+- Bh6 is a major threat (mate in one). `[C8 L419]`
+- Rxg5++ is the final blow. `[C8 L419]`
+- d6 Bxd6 Nf5 wins (white to play). `[C8 L424]`
+- d6 is a major threat, not a check. `[C8 L424]`
+- d6 creates a weakness of the last move (d6). `[C8 L424]`
+- Qf6 Qxf6 Re8++ mates (white to play). `[C8 L427]`
+- Qf6 is a major threat (mate in one). `[C8 L427]`
+- Re8++ is the final blow. `[C8 L427]`
+- Be7 Qxh8 Bh4++ mates (black to play). `[C8 L429]`
+- Be7 is a major threat (mate in one). `[C8 L429]`
+- Bh4++ is the final blow. `[C8 L429]`
+- Be4 Qxb3 cxb3 e3 b2 wins material (black to play). `[C8 L433]`
+- Be4 is a major threat (not a check). `[C8 L433]`
+- b2 is the final blow. `[C8 L433]`
+- Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates (white to play). `[C8 L438]`
+- Qa8+ is a check that creates a weakness. `[C8 L438]`
+- Nf6 is the final blow. `[C8 L438]`
+- Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material (black to play). `[C8 L440]`
+- Nf4 is a major threat (not a check). `[C8 L440]`
+- Nxd4 is the final blow. `[C8 L440]`
+- Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate) (white to play). `[C8 L442]`
+- Rd8+ is a check that creates a weakness. `[C8 L442]`
+- Qxg8 is the final blow. `[C8 L442]`
+- Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate) (black to play). `[C8 L443]`
+- Qd2 is a major threat (mate in one). `[C8 L443]`
+- Rxf1+ is the follow up. `[C8 L443]`
+- Qg7+ Nxg7 Nh6++ mates (white to play). `[C8 L445]`
+- Qg7+ is a check that creates a weakness. `[C8 L445]`
+- Nh6++ is the final blow. `[C8 L445]`
+- Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates (white to play). `[C8 L446]`
+- Ng5 is a major threat (mate in two). `[C8 L446]`
+- Nxf7++ is the final blow. `[C8 L446]`
+- Rd8 Rxd8 Rxc7 wins a piece (white to play). `[C8 L447]`
+- Rd8 is a major threat (not a check). `[C8 L447]`
+- Rxc7 is the follow up. `[C8 L447]`
+- Qf6 Bg3 e4 wins a piece (black to play). `[C8 L448]`
+- Qf6 is a major threat (not a check). `[C8 L448]`
+- e4 is the follow up. `[C8 L448]`
+- Be1 wins more material (black to play). `[C8 L449]`
+- Be1 is a major threat (not a check). `[C8 L449]`
+- Be1 is the follow up. `[C8 L449]`
+- Qe8+ Rxe8 Bd5+ wins (a pawn queens) (white to play). `[C8 L450]`
+- Qe8+ is a check that creates a weakness. `[C8 L450]`
+- Bd5+ is the follow up. `[C8 L450]`
+- Bd5 wins the queen or mates (1...Rxf2 2.Qg8++) (white to play). `[C8 L451]`
+- Bd5 is a major threat (not a check). `[C8 L451]`
+- Bd5 is the follow up. `[C8 L451]`
+- Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate) (white to play). `[C8 L453]`
+- Nf5+ is a check that creates a weakness. `[C8 L453]`
+- Qg8+ is the follow up. `[C8 L453]`
+- Bg8 wins (threatening Qh7 mate and Rxd8) (white to play). `[C8 L455]`
+- Bg8 is a major threat (not a check). `[C8 L455]`
+- Bg8 is the follow up. `[C8 L455]`
+- Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates (white to play). `[C8 L459]`
+- Re8+ is a check that creates a weakness. `[C8 L459]`
+- Qd8 is the final blow. `[C8 L459]`
+- e6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates (white to play). `[C8 L461]`
+- e6 is a major threat (not a check). `[C8 L461]`
+- Qxe8# is the final blow. `[C8 L461]`
+- Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates (white to play). `[C8 L462]`
+- Rd7+ is a check that creates a weakness. `[C8 L462]`
+- Qg7++ is the final blow. `[C8 L462]`
+- Qf6 wins (threatening Qf8 mate) (white to play). `[C8 L467]`
+- Qf6 is the follow up. `[C8 L467]`
+- Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins (white to play). `[C8 L470]`
+- Ra8 is a major threat (not a check). `[C8 L470]`
+- Ra8 is the follow up. `[C8 L470]`
+
+## [U228](../../unified-course/lessons/part-13/U228-three-rooms.md) The three rooms method: a whole-game frame from 100 to 2200
+
+- THE GAME HAS THREE ROOMS AND ONE TOOL. Room one is the opening, room two the middle game, room three the end game. `[C7 L1, C7 RA]`
+- ROOM ONE HAS FOUR OBJECTIVES: win the development race, mine the center, secure the king, connect the rooks. `[C7 L1]`
+- ROOM TWO HAS SIX OBJECTIVES: create focal squares, mine unprotected pieces, mind the pawn structure, drive away intruders, infiltrate with the rooks, and identify key moments. `[C7 L1]`
+- A FOCAL SQUARE IS A SQUARE THAT MORE THAN ONE OF YOUR PIECES ATTACKS. `[C7 L1]`
+- ROOM THREE HAS FOUR OBJECTIVES: activate the king with the 10-point rule, activate pieces by value, restrict the enemy king, simplify with purpose. `[C7 L1]`
+- EVERY MOVE OF THE COURSE FALLS INSIDE ONE OF THESE OBJECTIVES. `[C7 L1]`
+- THE TRACKER IS A LIST OF THE OBJECTIVES OF EACH ROOM, one line each, and one mark per line: automatic, or not yet. `[C7 L7]`
+- THE OBJECTIVE YOU CANNOT DO WITHOUT THINKING IS THE ONE THAT COSTS YOUR GAMES. `[C7 L7]`
+- THE BEST EVIDENCE IS YOUR OWN LOSSES. Open the game you lost and name the objective you skipped. `[C7 L7]`
+- EVERY LOSS GETS ONE RULE FOR NEXT TIME, written before the next game. `[C7 L7]`
+- AUTOMATIC DOES NOT MEAN PERFECT. A line becomes automatic after you have done it in several games without a reminder, not after you have read it. `[C7 L7]`
+- THE TRACKER MARKS THE METHOD, NOT THE RATING. The rating follows when the short list of objectives is done without thinking. `[C7 L7]`
+- NO OPENING MEMORIZATION IS NEEDED FOR NOW. Any first move is allowed if it mines the center and does not block your development. `[C7 RA]`
+- NAME THE OBJECTIVE, NOT THE MOVE. Every move must serve one objective of the room you are in. `[C7 RA]`
+- CHANGE ROOM BY CONDITION, NOT BY MOVE NUMBER. The condition for room two is a lead in development and a safe king. `[C7 RA]`
+- BE FLEXIBLE. When the enemy king stays in the center, attack now and finish room one afterwards. `[C7 RA]`
+- Opening, before every move: `[C7 RF]`
+- Bring out a new piece. `[C7 RF]`
+- Count both sides. `[C7 RF]`
+- Never move a pawn without a reason. `[C7 RF]`
+- Castle as soon as the path is clear. `[C7 RF]`
+- Never attack from behind in development. `[C7 RF]`
+- Check whether your capture develops his piece. `[C7 RF]`
+- Ask "which piece can I improve" when you do not know what to play. `[C7 RF]`
+- Middle game, before every move: `[C7 RF]`
+- Name the focal square. `[C7 RF]`
+- Count attackers and defenders. `[C7 RF]`
+- List the loose pieces of both sides. `[C7 RF]`
+- Check for an intruder in your camp. `[C7 RF]`
+- Put the idle rook on an open file. `[C7 RF]`
+- Look at his checks before your quiet move. `[C7 RF]`
+- Never trade while you are the attacker. `[C7 RF]`
+- Verify before you capture. `[C7 RF]`
+- End game, before every move: `[C7 RF]`
+- Count his attacking points against 10. `[C7 RF]`
+- Activate the rook, then the king, then the minor piece. `[C7 RF]`
+- Cut his king off before you push. `[C7 RF]`
+- Put the rook behind the passed pawn. `[C7 RF]`
+- Keep your king on the other color from his bishop. `[C7 RF]`
+- Check for stalemate. `[C7 RF]`
+- Trade only into endings you can win. `[C7 RF]`
+- TWO PIECES SEPARATED BY ONE FILE ARE A PAWN FORK CUE. Look at the square in the middle and at the pawn that can reach it. `[C7 RG]`
+- A BISHOP TWO SQUARES AWAY FROM A KNIGHT CONTROLS IT. From that distance the knight cannot jump on the bishop and the bishop can watch it. `[C7 RG]`
+- THE BISHOP'S GRAVEYARD. When an enemy bishop can be buried behind a pawn chain on b3 or b6, it stops working for the rest of the game. `[C7 RG]`
+- THE BISHOP PAIR IS AN ASSET IN AN OPEN POSITION. Keep both bishops when the center is open, and never give one for a knight without a reason. `[C7 RG]`
+- THE GREEK GIFT (Bxh7+) NEEDS FOUR CONDITIONS: a bishop on the b1-h7 diagonal, a queen ready to follow, a knight that can join, and no defender of h7 that can recapture safely. `[C7 RG]`
+- A DEFLECTION TAKES THE DEFENDER AWAY. When one piece stops you from taking something, look for the move that makes that piece leave. `[C7 RG]`
+- AN OVERLOADED DEFENDER GUARDS TWO THINGS AT ONCE. Attack the second thing, and the first one falls. `[C7 RG]`
+- A DISCOVERED ATTACK IS TWO PIECES MADE BY ONE MOVE. When two of your pieces stand on one line, the front one moves and the back one attacks. `[C7 RG]`
+- ATTACKING IS EASIER THAN DEFENDING. When the position is unclear, choose the side that gives the checks. `[C7 RG]`
+- DO NOT PLAY MECHANICALLY. Before every capture, ask what the capture gives the opponent: a developing move, an open file or a tempo. `[C7 RG]`
+- WEAK PAWNS ARE A PLAN. An isolated, doubled or backward pawn is a target for a focal square, and a passed pawn is a plan of its own. `[C7 RG]`
+- A DOUBLED PAWN IS NOT ALWAYS BAD. It opens a file for a rook and controls two squares. `[C7 RG]`
+- AN ISOLATED PAWN IN THE CENTER MAKES BOTH SIDES ATTACK. The owner attacks with pieces; the defender blockades the square in front of the pawn. `[C7 RG]`
+- SPACE IS A WEAPON IN THE MIDDLE GAME. Pawns that reach the fifth rank push the enemy pieces back, and cramped pieces lose material. `[C7 RG]`
+- OPPOSITE-COLOR BISHOPS ATTACK IN THE MIDDLE GAME AND DRAW IN THE ENDGAME. `[C7 RG]`
+- A KNIGHT REROUTES THROUGH THE CENTER. It travels in zigzags, so give it a central square on the road to the target. `[C7 RG]`
+- ACTIVITY CAN PAY FOR MATERIAL. A pawn given for open lines and three active pieces is a plan, not a blunder. `[C7 RG]`
+- BOTH KINGS EXPOSED MEANS THE BETTER DEVELOPED SIDE WINS. Count the active pieces before you open your own king. `[C7 RG]`
+- PATIENCE IS A MOVE. You do not have to win in twenty moves. `[C7 RG]`
+- PSYCHOLOGY DECIDES THE LAST TEN MINUTES. When you are winning, slow down, breathe, and do not look for the beautiful move. `[C7 RG]`
+- THE TACTICS WORKBOOK PATTERNS ARE WORTH DRILLING. Forks, pins, skewers and discovered attacks are seen, not calculated, after enough repetitions. `[C7 RG]`
+
+## [U229](../../unified-course/lessons/part-13/U229-thinking-system.md) The thinking system: one order for every move
+
+- NEVER PLAY FOR HIS MISTAKE. A move that only works if he misses the best reply is not a good move, it is a bet. `[C1 L34]`
+- THE SAME FOR TRAPS: a trap is a good move that happens to have a trap in it, never a bad move justified by the trap. `[C1 L34]`
+- A WEAKNESS IS ONLY A WEAKNESS IF HE CAN USE IT. A pawn is weak if he can actually take it; a square is weak if he can actually occupy it with a piece that does something there. `[C1 L34]`
+- AND NO PRINCIPLE APPLIES 100% OF THE TIME. Every rule in this course carries an unspoken "unless": avoid advancing the king's pawns UNLESS you have a reason; put rooks on open files UNLESS the file is not where the game is. `[C1 L34]`
+- THE SKILL IS NOT KNOWING THE RULES, IT IS KNOWING WHEN THE POSITION OVERRIDES THEM - and being able to say the concrete reason: a line, a tactic, a target, a tempo. `[C1 L34]`
+- FLEXIBILITY IS PART OF THE TECHNIQUE. A player who follows rules blindly stops seeing the position; a player who ignores them plays without a plan. `[C1 L34]`
+- LOCK AN EVALUATION AND REUSE IT: recalculating the same position twice is how a clock disappears (L43). `[C1 L34]`
+- A RULE IS A SHORTCUT, NOT A LAW: know its exception before you follow it blindly (L43). `[C1 L34]`
+- ASYMMETRICAL MOBILISATION: against a prepared opponent, accept a small static concession - a slightly worse structure, one tempo, an unusual pawn move - to step out of his lines. `[C1 L34]`
+- USE THREE QUESTIONS ON EVERY MOVE. Question one: can I target the enemy king? `[C12 L60]`
+- ALL TACTICS COME FROM THE FIRST TWO QUESTIONS. A weak king or a badly placed piece is the ground where every combination grows. `[C12 L60]`
+- THE THIRD QUESTION GIVES YOU THE MOVE. Count your own checks, captures, pins, discoveries and undefended pieces, and match one of them to the weakness you found. `[C12 L60]`
+- NOBODY FINDS EVERY TACTIC. Even the top players miss them. `[C12 L60]`
+- A KING WITHOUT A GUARD IS QUESTION ONE ANSWERED. Count the squares around it and the pieces that can reach them. `[C12 L60]`
+- A PIECE THAT DOES TWO JOBS IS QUESTION TWO ANSWERED. A defender that must hold two squares or two pieces can be overloaded, deflected or pinned. `[C12 L60]`
+- WHEN THE FIRST TWO ANSWERS ARE WEAK, QUESTION THREE STILL WORKS. `[C12 L60]`
+- THE THIRD QUESTION DOES THE HARD WORK. On a hard position the king may be safe and the pieces may look fine; then the win is in your own resources. `[C12 L61]`
+- LIST YOUR RESOURCES BEFORE YOUR MOVES. Name the checks, the captures, the pins, the discoveries and the pieces that stand badly. `[C12 L61]`
+- ONE RESOURCE IS RARELY ENOUGH. The best move uses two of them at once, for example a piece that is pinned and also undefended. `[C12 L61]`
+- YOU DO NOT NEED EVERY RESOURCE. Six ideas may appear; three of them make the combination, and the other three can wait. `[C12 L61]`
+- A PIECE THAT DOES TWO JOBS IS A RESOURCE FOR YOU. A queen or rook that guards two squares can be overloaded or deflected. `[C12 L61]`
+- WHEN THE FIRST TWO ANSWERS ARE NO, STILL LOOK. A safe king can become unsafe after one sacrifice on its pawn cover. `[C12 L61]`
+- A HARD PUZZLE HAS ONE CLEAN START. When the first move works, the rest is usually forced. `[C12 L61]`
+- Two parts make a player: knowledge and the thinking process. `[C9 L1]`
+- A book counts as good only when your play gets better after it. `[C9 L1]`
+- The thinking process must be concrete steps for every phase of the game: first step, second step. `[C9 L1]`
+- Read a few books deeply, not many quickly. One book understood fully is worth more than twenty books read once, and fast reading adds no understanding. `[C9 L1]`
+- Basic knowledge comes before advanced knowledge, in a fixed order, like numerals before multiplication. `[C9 L1]`
+- Results come late. Judge your games by their quality now, and treat the results as a consequence, not as the aim. `[C9 L1]`
+- The eight lessons give the parts of one method. This section puts them in the order you use them: before the game, during the game, after the game. `[C9 S1]`
+- Body and nerves (L7). Sleep, food, light exercise, rest in the last days. `[C9 S1]`
+- The opponent (L6). His newest games, his lost games, the six-point portrait, the opening he dislikes, and one novelty. `[C9 S1]`
+- The opening (L8, L2). Take a line that follows the three tasks from move one. `[C9 S1]`
+- After every opponent move (L5, L6), ask one question: what is the idea of this move, and what does he threaten next? `[C9 S1]`
+- Think in general before you calculate (L4). Which of the three principles points to a move: attack, least active piece, maximum activity? `[C9 S1]`
+- Check your plan (L2, L3). Are the three opening tasks done? `[C9 S1]`
+- List the candidates (L4, L5). Attacking moves first, then the scan of every piece: king, queen, rooks, bishops, knights, pawns. `[C9 S1]`
+- Calculate (L4). Checks, then captures, then attacks. List every answer of the opponent before you calculate one of them. `[C9 S1]`
+- Judge the end of each line in one word: winning, better, equal, worse. `[C9 S1]`
+- Ask which aggressive answer the opponent has to your chosen move (L5). `[C9 S1]`
+- Play it. After the game `[C9 S1]`
+- Analyze the game without an engine, then with it (L8, P10). Write one conclusion: the step of this system you skipped. `[C9 S1]`
+- Change one step only, and hold the new step for about 23 days (L8). `[C9 S1]`
+- His idea and his threat. `[C9 S1]`
+- The principle: attack, least active piece, maximum activity. `[C9 S1]`
+- The candidates: attacking moves, then every piece. `[C9 S1]`
+- The forcing line: check, capture, attack. `[C9 S1]`
+- The end of the line and its word. `[C9 S1]`
+- His best answer to my move. Ten seconds of this order is worth ten minutes of random looking. `[C9 S1]`
+- After every opponent move, and again before you move, ask: what is the idea of his last move, and what will he do next? `[C9 P9]`
+- Think about your own move in this order. 2.1 The base principles: the attack, the least active piece, the maximum activity. 2.2 The calculation. a. `[C9 P9]`
+- Compare the evaluations and play the best move. `[C9 P9]`
+
+## [U230](../../unified-course/lessons/part-13/U230-principle-collide.md) When two principles collide: which one wins
+
+- RULES ARE SHORTCUTS, NOT LAWS, and they have an order: tactics first, then king safety and his attack map, then the clock, then the initiative, then the endgame verdict, and only then the static principles (L34, L35). `[C1 L121]`
+- TACTICS OVERRIDE EVERYTHING. A mate in two or a hanging piece ends the discussion about development, structure and space (L15, L83). `[C1 L121]`
+- KING SAFETY OVERRIDES MATERIAL PREFERENCES: a pawn or an exchange given for the attack is the rule working, not breaking (L71). `[C1 L121]`
+- THE TWELVE REAL EXCEPTIONS, one list: bishop before knight when it pins; the same piece twice when it is attacked; the queen out early when it takes something free; castling later when the queens are off; a pawn push in front of your king for luft; doubled pawns for a file or the bishop pair; no trade into a drawn ending; the rook not behind the passer in the Vancura and Philidor defences; no prophylaxis when your own threat is faster; no worst-piece move when a break must be played now; no deep calculation in time trouble; not the objectively best move when two moves are equal and one asks harder questions (L20, L33, L62, L92). `[C1 L121]`
+- THE COLLISIONS THAT ACTUALLY HAPPEN: develop against win material; castle against keep the king in the centre; trade when ahead against avoid the drawn ending; structure against activity; prophylaxis against your own attack; worst piece against the urgent break; the pawn shield against luft; the rook behind the passer against the Vancura; deep search against the clock (L23, L28, L74, L92). `[C1 L121]`
+- MATCH THE MODE TO THE SCORE. Clearly better: convert, strip his counterplay, no adventures. `[C1 L121]`
+- WHEN TWO MOVES ARE EQUAL, CHOOSE THE ONE THAT ASKS MORE. Keep queens and knights on, keep the tension, pose the threat on both wings; do not liquidate into a dead draw by reflex (L92). `[C1 L121]`
+- DO NOT BREAK A RULE BY FEELING. Early on the rules are followed; later they are broken only with a concrete line or a concrete compensation you can name (L34). `[C1 L121]`
+- THE PHASE-5 BREAKS, THE ONES THAT NEED A LINE: an early g4/h4 storm against a fianchettoed king, and rook development delayed to keep the tension. `[C1 L121]`
+- THE ELO GATE ON BREAKING RULES: 400-1200 follow them strictly; 1200-1800 break one only with a two-to-four-ply tactical win; 1800-2400 with concrete dynamic or static compensation; 2400-3000 may bend the objective move inside -0.2 to +0.3 for practical value (L34, L45). `[C1 L121]`
+
+## [U231](../../unified-course/lessons/part-13/U231-clock.md) The clock: practical decisions and time trouble
+
+- AT FAST TIME CONTROLS THE CLOCK IS A RESOURCE. `[C2 L50]`
+- PLAY THE MOVE THAT NEEDS A PRECISE REPLY, not the prettiest evaluation. `[C2 L50]`
+- THE QUIET MOVE IS OFTEN THE ONLY MOVE. `[C2 L50]`
+- KEEP THE EXCHANGE SACRIFICE IN RESERVE until the targets remain. `[C2 L50]`
+- CREATE A SECOND WEAKNESS instead of repeating the first threat. `[C2 L50]`
+- LEARN THE PATTERN so the practical move is also the natural one. `[C2 L50]`
+- Slow games allow depth: more moves, more patterns, better quality. `[C8 L25]`
+- The danger in a long game is the opposite: too many possibilities, too much time on one move, and a blunder later in time pressure. `[C8 L25]`
+- When you are winning, keep it simple. When you are losing, make it complicated. `[C8 L25]`
+- In blitz, the initiative and an exposed enemy king raise the chance of an opponent's mistake. `[C8 L25]`
+- Time management is part of calculation. A perfect line that loses on the clock is not perfect. `[C8 L25]`
+- Slow chess can be abused online, but the training value stays with you. `[C8 L25]`
+- Two checks existed, and the first one already won: the knight check on f2 left the rook pinned and the position won. `[C8 L149]`
+- The second check was tested anyway, because a faster mate is worth the time. `[C8 L149]`
+- The rook check on h8 then forced the knight to take, and the rook took back with mate. `[C8 L149]`
+- So a winning move is not the end. Look for the faster one when the clock allows. `[C8 L149]`
+- If the clock is short, take the first win. A mate is not worth a loss on time. `[C8 L149]`
+- The discipline of looking is worth keeping, like an indicator in a car. `[C8 L149]`
