@@ -8,313 +8,56 @@
 
 **Merges 12 source lessons:** C1 L88 *Combinations Are Chains Of Motifs*; C12 L58 *Multiple Sacrifices: Give Two, Then Mate*; C12 L62 *Hidden Resources: Ask What Changes If A Piece Is Not There*; C12 L63 *Combinations: Many Motifs In One Line*; C5 L8 *What A Combination Is*; C5 L9 *No Sacrifice Needed*; C5 L52 *Combine And Win*; C5 L55 *Win By Force*; C5 L57 *Sacrifice Anything That Forces*; C5 L61 *The Sacrifice Must Have A Job*; C5 L120 *The Sacrifice*; C8 L68 *Count The Replies Before You Give*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The names are labels, not the skill. `[C1 L88]`
-- What makes a chain work is force. `[C1 L88]`
-- The typical chain runs like this. `[C1 L88]`
-- The same chain appears at every size. `[C1 L88]`
-- Therefore the practice method is. `[C1 L88]`
-- The mate needs the pawns gone. `[C12 L58]`
-- Two rooks are not too much for one mate. `[C12 L58]`
-- The order of the sacrifices decides. `[C12 L58]`
-- Always count the acceptance first. `[C12 L58]`
-- The last piece does the work. `[C12 L58]`
-- A king in the centre has one more weakness. `[C12 L58]`
-- Material is only a number. `[C12 L58]`
-- The technique is a removal test. `[C12 L62]`
-- Two questions are enough. `[C12 L62]`
-- An undefended piece is a hidden resource. `[C12 L62]`
-- A defender with two jobs is a hidden resource. `[C12 L62]`
-- A blocked line is a hidden resource. `[C12 L62]`
-- The move that removes the piece often sacrifices. `[C12 L62]`
-- Hidden tactics are not found by speed. `[C12 L62]`
-- A combination is a chain. `[C12 L63]`
-- Each motif prepares the next one. `[C12 L63]`
-- Look for the move that removes a defender. `[C12 L63]`
-- A sacrifice is the usual price. `[C12 L63]`
-- Name the motifs as you calculate. `[C12 L63]`
-- The end of the chain must be forced. `[C12 L63]`
-- Use every piece you have. `[C12 L63]`
-- A combination is a forced sequence that uses a peculiarity of the position to reach a goal. `[C5 L8]`
-- A sacrifice is optional in a combination. `[C5 L8]`
-- A sacrifice adds risk because it cannot be taken back. `[C5 L8]`
-- The peculiarity is what you name first. `[C5 L8]`
-- A relative pin invites the sacrifice on the pinned piece. `[C5 L8]`
-- A line that one reply refutes is not a combination. `[C5 L8]`
-- A combination can win without a sacrifice. `[C5 L9]`
-- The loose piece is the start. `[C5 L9]`
-- A king in the centre multiplies the loose piece. `[C5 L9]`
-- A sacrifice adds risk, so ask for it only when it pays. `[C5 L9]`
-- A threat against the queen counts as a forcing move. `[C5 L9]`
-- A small gain is enough. `[C5 L9]`
-- A combination needs no sacrifice (purdy). `[C5 L9]`
-- A battery is two pieces on one line. `[C5 L52]`
-- The visual arrangement is not the point. `[C5 L52]`
-- A battery often needs a preparing move. `[C5 L52]`
-- An interference cuts the connection between his pieces. `[C5 L52]`
-- The interference usually comes with a mating threat. `[C5 L52]`
-- Combine and win is a phrase to build confidence. `[C5 L52]`
-- The team move is the meat and potatoes. `[C5 L52]`
-- To win by force means every move is forced. `[C5 L55]`
-- Forcing moves are the ingredients of combinations. `[C5 L55]`
-- You do not need the names. `[C5 L55]`
-- The material count matters at the end, not at the start. `[C5 L55]`
-- A pawn can be the winning unit. `[C5 L55]`
-- A king cut off from the middle is weak. `[C5 L55]`
-- Force is better than hope. `[C5 L55]`
-- The value of the piece does not matter. `[C5 L57]`
-- Awareness comes first. `[C5 L57]`
-- A queen sacrifice is often the first move. `[C5 L57]`
-- The follow-up is a check. `[C5 L57]`
-- The mate squares are counted, not guessed. `[C5 L57]`
-- The rook on the back rank is the usual finish. `[C5 L57]`
-- Forcing moves hide in plain sight. `[C5 L57]`
-- Not every combination needs a sacrifice. `[C5 L61]`
-- When you do sacrifice, give it a job. `[C5 L61]`
-- A sacrifice for show wins nothing. `[C5 L61]`
-- The sacrifice is often the only way. `[C5 L61]`
-- A good sacrifice makes the target weaker. `[C5 L61]`
-- The material debt is paid in checks. `[C5 L61]`
-- The same idea works for the defender. `[C5 L61]`
-- The sacrifice is meat and potatoes. `[C5 L120]`
-- Give material for the position. `[C5 L120]`
-- Calculated sacrifices are safe. `[C5 L120]`
-- A sacrifice is often a forcing move. `[C5 L120]`
-- The longer sacrifices need judgement. `[C5 L120]`
-- Do not give material by accident. `[C5 L120]`
-- One piece for one square is enough. `[C5 L120]`
+## What a combination is
 
-## The concept, point by point
+1. A combination is a forced sequence that uses a peculiarity of the position to reach a goal: mate, a won piece or a won pawn; a small gain is enough (the micro downsides: one square, one tempo or one improved piece). To win by force means every move is forced, with one legal or one good reply at each step: forcing moves (checks, captures and threats, including a threat against the queen even if not a check) are its ingredients, so you never give him a free move to reorganise [L22, L38]. Force is better than hope: a line you can calculate to the end beats a line you only like. The material count matters at the end, not the start: you can be a piece down (two pawns or a whole rook) and still win by force, since material is only a number when the mate arrives first. `[C5 L8, C5 L9, C5 L55, C1 L88, C12 L58]`
+2. A real combination is a chain of two to four motifs, not one: the lecture takes a single queen move and finds three in it (a sacrifice, a distraction and an attraction), with the knight fork as the fourth [L79, L87, L78]. Each motif prepares the next (deflection makes the pin work, the pin makes the fork work, the fork opens the file); the first move removes one defender, the next removes another, and the mate comes at the end. The typical chain: remove the defender, check, attract a piece onto a bad square, fork it, each link one of L73-L87 [L73, L81]; the same chain appears at every size, a mate in three and a won pawn coming from the same forcing sequence [L19, L16]. Most chains start with a piece that guards two squares or blocks a file; use every piece, since the last one is often the one you did not count (the bishop on h6, the pawn on f6), and the end of the chain must be forced: a final check or mate is sound, a final quiet move must be checked twice. `[C1 L88, C12 L63]`
+3. The names are labels, not the skill: nobody needs to memorise the list, what matters is seeing the geometry and the order [L34, L43], and a good calculator finds these without knowing the terms; forcing moves hide in plain sight as plain tactics that rarely have a special name. Still, name the motifs as you calculate: naming keeps you from stopping too early, because a named motif shows what comes next. The practice method: name the motif you see, play the forcing move, and after his forced reply name the motif again [L35]. `[C1 L88, C5 L55, C5 L57, C12 L63]`
 
-1. A REAL COMBINATION IS TWO TO FOUR MOTIFS IN A ROW, not one. The lecture takes a single queen move and finds three in it: a sacrifice, a distraction and an attraction - and the knight's fork is the fourth (L79 [→U040], L87 [→U041], L78 [→U028]). `[C1 L88]`
-2. THE NAMES ARE LABELS, NOT THE SKILL. The professor says it plainly: nobody needs to memorise the list, what matters is seeing the geometry and the order (L34 [→U229], L43 [→U199]). `[C1 L88]`
-3. WHAT MAKES A CHAIN WORK IS FORCE: every move is a check, a capture or a threat he must answer, so you never give him a free move to reorganise (L22 [→U101], L38 [→U045]). `[C1 L88]`
-4. THE TYPICAL CHAIN RUNS LIKE THIS: remove the defender, check, attract a piece onto a bad square, fork it. Each link is one of L73 [→U039]-L87 [→U041] (L73 [→U039], L81 [→U037]). `[C1 L88]`
-5. THE SAME CHAIN APPEARS AT EVERY SIZE: a mate in three and a won pawn both come from the same sequence of forcing moves (L19 [→U022], L16 [→U015]). `[C1 L88]`
-6. THEREFORE THE PRACTICE METHOD IS: name the motif you see, play the forcing move, and after his forced reply name the motif again (L35 [→U024]). `[C1 L88]`
-7. THE MATE NEEDS THE PAWNS GONE. With f7 and h7 removed, the queen on g6 or h5 mates. The sacrifices are only the road to that picture. `[C12 L58]`
-8. TWO ROOKS ARE NOT TOO MUCH FOR ONE MATE. Give the first rook on h7, then the second on f7, and the king stands in the open. `[C12 L58]`
-9. THE ORDER OF THE SACRIFICES DECIDES. Take on h7 first. When the rook on f7 goes first, the king takes it and runs through e8. `[C12 L58]`
-10. ALWAYS COUNT THE ACCEPTANCE FIRST. After every sacrifice, ask what happens when the enemy takes. If the mate is there, the sacrifice is sound. `[C12 L58]`
-11. THE LAST PIECE DOES THE WORK. A bishop on b2 or d1 joins once the pawn in front of it is gone, and the queen and the bishop mate together. `[C12 L58]`
-12. A KING IN THE CENTRE HAS ONE MORE WEAKNESS: THE OPEN FILE. Open the e-file or the d-file and the rooks come in with checks. `[C12 L58]`
-13. MATERIAL IS ONLY A NUMBER. Two pawns or a whole rook down means nothing when the mate arrives first. `[C12 L58]`
-14. THE TECHNIQUE IS A REMOVAL TEST. Ask: if this enemy piece were not there, what would work? Then find the move that removes it. `[C12 L62]`
-15. TWO QUESTIONS ARE ENOUGH. The king may be safe and the pieces may look healthy. The hidden resource lives in the details: an undefended piece, a blocked line, a defender with two jobs. `[C12 L62]`
-16. AN UNDEFENDED PIECE IS A HIDDEN RESOURCE. Look at every enemy piece and ask who defends it. A piece with no defender is a target, not a detail. `[C12 L62]`
-17. A DEFENDER WITH TWO JOBS IS A HIDDEN RESOURCE. When one piece guards two squares, take one of the things it guards. `[C12 L62]`
-18. A BLOCKED LINE IS A HIDDEN RESOURCE. A bishop on d8 between two rooks, a knight in front of a pawn: remove it and the line works. `[C12 L62]`
-19. THE MOVE THAT REMOVES THE PIECE OFTEN SACRIFICES. The removal move can be a capture with check, a quiet attack, or a piece given away, as long as the obstruction goes. `[C12 L62]`
-20. HIDDEN TACTICS ARE NOT FOUND BY SPEED. They are found by naming the small facts of the position before you look for moves. `[C12 L62]`
-21. A COMBINATION IS A CHAIN. The first move removes one defender, the second move removes the next, and the mate comes at the end. `[C12 L63]`
-22. EACH MOTIF PREPARES THE NEXT ONE. Deflection makes the pin work; the pin makes the fork work; the fork opens the file. `[C12 L63]`
-23. LOOK FOR THE MOVE THAT REMOVES A DEFENDER. Most chains start with a piece that guards two squares, or a piece that blocks a file. `[C12 L63]`
-24. A SACRIFICE IS THE USUAL PRICE. The first piece given away buys the file, the square or the tempo for the rest. `[C12 L63]`
-25. NAME THE MOTIFS AS YOU CALCULATE. Naming keeps you from stopping too early, because a named motif shows what comes next. `[C12 L63]`
-26. THE END OF THE CHAIN MUST BE FORCED. If the last move is a check or a mate, the chain is sound. If the last move is quiet, check it twice. `[C12 L63]`
-27. USE EVERY PIECE YOU HAVE. In a long combination the last piece is often the one you did not count, like the bishop on h6 or the pawn on f6. `[C12 L63]`
-28. A COMBINATION IS A FORCED SEQUENCE THAT USES A PECULIARITY OF THE POSITION TO REACH A GOAL. The goal is mate, a won piece or a won pawn. `[C5 L8]`
-29. A SACRIFICE IS OPTIONAL IN A COMBINATION. Some writers ask for one; a forced sequence that wins without a gift is still a combination. `[C5 L8]`
-30. A SACRIFICE ADDS RISK BECAUSE IT CANNOT BE TAKEN BACK. The line must be calculated to the end before the piece goes. `[C5 L8]`
-31. THE PECULIARITY IS WHAT YOU NAME FIRST. It is a relative pin, an undefended piece or a king with no square. `[C5 L8]`
-32. A RELATIVE PIN INVITES THE SACRIFICE ON THE PINNED PIECE. The pinned piece looks like a defender but cannot recapture; a relative pin points at the queen, an absolute pin at the king. `[C5 L8]`
-33. A LINE THAT ONE REPLY REFUTES IS NOT A COMBINATION. Check every answer before you call the sequence forced. `[C5 L8]`
-34. A COMBINATION CAN WIN WITHOUT A SACRIFICE. A forced sequence that takes an advantage from a loose piece is a combination, and nothing is given away. `[C5 L9]`
-35. THE LOOSE PIECE IS THE START. An undefended queen, rook or bishop is a target he cannot protect in time. `[C5 L9]`
-36. A KING IN THE CENTRE MULTIPLIES THE LOOSE PIECE. Two liabilities at once give a forcing sequence enough to work on. `[C5 L9]`
-37. A SACRIFICE ADDS RISK, SO ASK FOR IT ONLY WHEN IT PAYS. The same win without a gift is the better practical choice. `[C5 L9]`
-38. A THREAT AGAINST THE QUEEN COUNTS AS A FORCING MOVE. Even a move that is not a check limits his replies when it hits his queen. `[C5 L9]`
-39. A SMALL GAIN IS ENOUGH. The lecture's micro downsides are one square, one tempo or one improved piece, and a combination can aim at that. `[C5 L9]`
-40. A COMBINATION NEEDS NO SACRIFICE (PURDY). C.J.S. Purdy wrote in Chess World in 1955 that combinations are marked by violent moves, not by gifts of material. `[C5 L9]`
-41. A BATTERY IS TWO PIECES ON ONE LINE. The queen behind a bishop or a rook is the usual form. `[C5 L52]`
-42. THE VISUAL ARRANGEMENT IS NOT THE POINT. The point is the common square the two pieces can use. `[C5 L52]`
-43. A BATTERY OFTEN NEEDS A PREPARING MOVE. The pieces must first be free to meet on that square. `[C5 L52]`
-44. AN INTERFERENCE CUTS THE CONNECTION BETWEEN HIS PIECES. The guard can no longer reach the square it defended. `[C5 L52]`
-45. THE INTERFERENCE USUALLY COMES WITH A MATING THREAT. That is why it cannot be answered. `[C5 L52]`
-46. COMBINE AND WIN IS A PHRASE TO BUILD CONFIDENCE. You look for the team move, not the single move. `[C5 L52]`
-47. THE TEAM MOVE IS THE MEAT AND POTATOES. Pins, batteries and loose pieces cover most of the tactics you will meet. `[C5 L52]`
-48. TO WIN BY FORCE MEANS EVERY MOVE IS FORCED. He has one legal or one good reply at each step. `[C5 L55]`
-49. FORCING MOVES ARE THE INGREDIENTS OF COMBINATIONS. Checks, captures and threats limit his choices. `[C5 L55]`
-50. YOU DO NOT NEED THE NAMES. A good calculator finds these combinations without knowing the tactical terms. `[C5 L55]`
-51. THE MATERIAL COUNT MATTERS AT THE END, NOT AT THE START. You can be a piece down and still win by force. `[C5 L55]`
-52. A PAWN CAN BE THE WINNING UNIT. A pawn on the seventh ties his pieces to defence. `[C5 L55]`
-53. A KING CUT OFF FROM THE MIDDLE IS WEAK. Each check drives it to a worse square. `[C5 L55]`
-54. FORCE IS BETTER THAN HOPE. A line you can calculate to the end beats a line you only like. `[C5 L55]`
-55. THE VALUE OF THE PIECE DOES NOT MATTER. If the move forces, look at it, even when it gives away a rook. `[C5 L57]`
-56. AWARENESS COMES FIRST. You must see the move before you can decide not to play it. `[C5 L57]`
-57. A QUEEN SACRIFICE IS OFTEN THE FIRST MOVE. It pulls a defender or a king to a square you can use. `[C5 L57]`
-58. THE FOLLOW-UP IS A CHECK. With the heavy piece gone, the remaining pieces keep checking. `[C5 L57]`
-59. THE MATE SQUARES ARE COUNTED, NOT GUESSED. Take the escape squares one by one. `[C5 L57]`
-60. THE ROOK ON THE BACK RANK IS THE USUAL FINISH. One rook left is enough when the king has no square. `[C5 L57]`
-61. FORCING MOVES HIDE IN PLAIN SIGHT. They are the plain tactics that win games, and they rarely have a special name. `[C5 L57]`
-62. NOT EVERY COMBINATION NEEDS A SACRIFICE. Purdy said so, and he was right. `[C5 L61]`
-63. WHEN YOU DO SACRIFICE, GIVE IT A JOB. Open a line, remove a guard or take an escape square. `[C5 L61]`
-64. A SACRIFICE FOR SHOW WINS NOTHING. If the same position can be won quietly, the sacrifice is wrong. `[C5 L61]`
-65. THE SACRIFICE IS OFTEN THE ONLY WAY. Some positions have no quiet win at all. `[C5 L61]`
-66. A GOOD SACRIFICE MAKES THE TARGET WEAKER. The king or the pawn in front of it loses its protection. `[C5 L61]`
-67. THE MATERIAL DEBT IS PAID IN CHECKS. The attack must give checks at once, or he will consolidate. `[C5 L61]`
-68. THE SAME IDEA WORKS FOR THE DEFENDER. Do not let him sacrifice on your king for free. `[C5 L61]`
-69. THE SACRIFICE IS MEAT AND POTATOES. It appears in most combinations, and it is not classed as a tactic of its own. `[C5 L120]`
-70. GIVE MATERIAL FOR THE POSITION. You must be willing to pay to improve your chances. `[C5 L120]`
-71. CALCULATED SACRIFICES ARE SAFE. If you see the line to the end, the risk is very small. `[C5 L120]`
-72. A SACRIFICE IS OFTEN A FORCING MOVE. It leaves him one legal reply, and that reply is the line you want. `[C5 L120]`
-73. THE LONGER SACRIFICES NEED JUDGEMENT. An exchange sacrifice is a judgement of the position, not a calculation. `[C5 L120]`
-74. DO NOT GIVE MATERIAL BY ACCIDENT. An unsound sacrifice is only a loss. `[C5 L120]`
-75. ONE PIECE FOR ONE SQUARE IS ENOUGH. The sacrifice is worth it when the square gives the mate. `[C5 L120]`
-76. Not every check is cheap to calculate. Some have many replies. `[C8 L68]`
-77. In the transcript the bishop check on e4 had three replies, and the queen check on e4 had more. `[C8 L68]`
-78. The rook capture on h6 had one. That check was clearer than the others, and it opened the h-file. `[C8 L68]`
-79. The mate came on h8, and the whole line was short. `[C8 L68]`
-80. Count the replies. A check with one reply is a better candidate than a check with three. `[C8 L68]`
-81. A check that takes a pawn has two gains: the pawn and the opened line. `[C8 L68]`
+## The peculiarity and the hidden resource
 
-## Process: how to apply it
+4. The peculiarity is what you name first: a relative pin, an undefended piece or a king with no square. A relative pin (pointing at the queen; an absolute pin points at the king) invites the sacrifice on the pinned piece, which looks like a defender but cannot recapture. The loose piece is the start: an undefended queen, rook or bishop is a target he cannot protect in time, and a king in the centre multiplies it, two liabilities at once giving the forcing sequence enough to work on. A pawn on the seventh can be the winning unit, tying his pieces to defence; a king cut off from the middle is weak, each check driving it to a worse square. `[C5 L8, C5 L9, C5 L55]`
+5. The removal test: ask "if this enemy piece were not there, what would work?" and find the move that removes it. Two questions (king safety and the health of his pieces) may say no; the hidden resource lives in the details: an undefended piece (look at every enemy piece and ask who defends it; one with no defender is a target, not a detail), a defender with two jobs (take one of the things it guards), or a blocked line (a bishop on d8 between two rooks, a knight in front of a pawn: remove it and the line works). The removal move often sacrifices: a capture with check, a quiet attack, or a piece given away, as long as the obstruction goes. Hidden tactics are not found by speed but by naming the small facts before looking for moves. `[C12 L62]`
+6. A battery is two pieces on one line, usually the queen behind a bishop or rook; the arrangement is not the point, the common square the two can use is, and the battery often needs a preparing move so the pieces can meet there. An interference cuts the connection between his pieces so the guard cannot reach the square it defended, and it usually comes with a mating threat, which is why it cannot be answered. "Combine and win" builds confidence: look for the team move, not the single move; pins, batteries and loose pieces, the meat and potatoes, cover most tactics you will meet. `[C5 L52]`
 
-1. Name the pawns that cover the enemy king. `[C12 L58]`
-2. Find the piece that can take each pawn, cheapest first. `[C12 L58]`
-3. Count the mate before you give the first piece. `[C12 L58]`
-4. Take the pawn that opens the file the queen needs. `[C12 L58]`
-5. Bring the last piece with a check, never with a quiet move. `[C12 L58]`
-6. Check that the enemy king has no square in the centre. `[C12 L58]`
-7. Look at each enemy piece and say who defends it. `[C12 L62]`
-8. Look at each enemy piece and say what it defends. `[C12 L62]`
-9. Find the piece that does two jobs, or the piece that nobody defends. `[C12 L62]`
-10. Ask: if that piece were gone, what would be a mate or a win? `[C12 L62]`
-11. Find your move that removes it, and check the reply. `[C12 L62]`
-12. If the removal costs a piece, count the mate before you play it. `[C12 L62]`
-13. Find the piece that holds the enemy position together. `[C12 L63]`
-14. Find the move that removes it, even at a high price. `[C12 L63]`
-15. Calculate the enemy's best answer, not the weakest one. `[C12 L63]`
-16. Look for the follow-up motif: pin, fork, deflection or clearance. `[C12 L63]`
-17. Bring the last piece in with a check. `[C12 L63]`
-18. Stop only when the mate is forced or the material is safe. `[C12 L63]`
-19. Find the square where two of your pieces could meet. `[C5 L52]`
-20. Find the preparing move that lets them meet there. `[C5 L52]`
-21. If his guard stops you, cut the line of that guard. `[C5 L52]`
-22. Make the mate threat that he cannot answer. `[C5 L52]`
-23. List your forcing moves and take the one with the fewest replies. `[C5 L55]`
-24. Continue with a forcing move at each step. `[C5 L55]`
-25. Write his best reply at every point. `[C5 L55]`
-26. Stop when the win is clear, and play the line. `[C5 L55]`
-27. List the captures that also check or threaten mate. `[C5 L57]`
-28. For each, name his forced reply. `[C5 L57]`
-29. Continue with checks and count the king's squares. `[C5 L57]`
-30. Stop at the mate, and check it once more. `[C5 L57]`
-31. Try the quiet moves first and see if one wins. `[C5 L61]`
-32. If none wins, name the square that must be opened. `[C5 L61]`
-33. Give the piece that opens it, with a check if possible. `[C5 L61]`
-34. Calculate the checks to the mate, and check his best defence. `[C5 L61]`
-35. Name the square or the line you want. `[C5 L120]`
-36. Find the sacrifice that opens it. `[C5 L120]`
-37. Calculate his one reply and your next move. `[C5 L120]`
-38. Take the material back, or mate. `[C5 L120]`
-39. List the checks. `[C8 L68]`
-40. Count the legal replies to each one. `[C8 L68]`
-41. Put the checks with one reply at the top. `[C8 L68]`
-42. Calculate them first. `[C8 L68]`
-43. Drop the rest if they gain nothing. `[C8 L68]`
-44. Mate. `[C8 L68]`
+## The sacrifice
 
-## Tips
+7. The sacrifice is meat and potatoes: it appears in most combinations and is not a tactic of its own; you must be willing to give material for the position. It is optional: a forced sequence that wins without a gift (taking an advantage from a loose piece) is still a combination; C.J.S. Purdy wrote in Chess World in 1955 that combinations are marked by violent moves, not gifts of material, and he was right. A sacrifice adds risk because it cannot be taken back, so ask for it only when it pays: the same win without a gift is the better practical choice, and a sacrifice for show wins nothing if the position can be won quietly; but sometimes it is the only way, since some positions have no quiet win. `[C5 L120, C5 L8, C5 L9, C5 L61]`
+8. Give it a job: open a line, remove a guard, take an escape square, or buy the file, square or tempo for the rest; a sacrifice is the usual price in a chain, and one piece for one square is enough when the square gives the mate. A good sacrifice makes the target weaker (the king or the pawn in front of it loses its protection); it is often forcing, leaving him one legal reply, the line you want, and a queen sacrifice is often the first move, pulling a defender or king to a square you can use. The value of the piece does not matter: if the move forces, look at it even when it gives a rook (awareness first, you must see the move before deciding not to play it). The material debt is paid in checks: the follow-up is a check, the remaining pieces keep checking, or he consolidates; the mate squares are counted, not guessed, and the rook on the back rank is the usual finish, one rook enough when the king has no square. `[C5 L61, C12 L63, C5 L120, C5 L57]`
+9. Calculated sacrifices are safe: if you see the line to the end the risk is very small; longer ones like the exchange sacrifice are a judgement of the position, not a calculation. Do not give material by accident: an unsound sacrifice is only a loss. The same idea works for the defender: do not let him sacrifice on your king for free. `[C5 L120, C5 L61]`
+10. The double rook sacrifice on the king: the mate needs the pawns gone, with f7 and h7 removed the queen on g6 or h5 mates, and the sacrifices are only the road to that picture. Two rooks are not too much for one mate: give the first on h7, then the second on f7, and the king stands in the open; the order decides: take on h7 first, because if the rook on f7 goes first the king takes it and runs through e8. Always count the acceptance first: after every sacrifice ask what happens when he takes; if the mate is there, it is sound. The last piece does the work: a bishop on b2 or d1 joins once the pawn in front of it is gone, and queen and bishop mate together. A king in the centre has one more weakness, the open file: open the e- or d-file and the rooks come in with checks. `[C12 L58]`
 
-1. Give the piece that opens the file first, not the one that wins a pawn. `[C12 L58]`
-2. A queen sacrifice on h7 opens the h-file for the rook behind it. `[C12 L58]`
-3. When the king is in the centre, the e-file and the d-file are the roads. `[C12 L58]`
-4. Keep one piece back: it gives the final check. `[C12 L58]`
-5. If the enemy declines the sacrifice, the pawn is gone and the attack goes on. `[C12 L58]`
-6. Say the word "if": if this pawn were not here, the knight would come to b5. `[C12 L62]`
-7. A rook that cannot be defended, because its own bishop blocks the file, is a target. `[C12 L62]`
-8. A defender that must also stop a mate has no time for its other job. `[C12 L62]`
-9. The removal move is often a check, so the enemy has no free move. `[C12 L62]`
-10. Write the two lists of facts down; the tactic appears in the overlap. `[C12 L62]`
-11. Count the defenders around the enemy king before the first sacrifice. `[C12 L63]`
-12. A queen sacrifice is often the cheapest way to clear a square. `[C12 L63]`
-13. When one rook is left, look for the back rank. `[C12 L63]`
-14. A promotion can be the first move of a combination, not the last. `[C12 L63]`
-15. The king that must recapture is a king that cannot run. `[C12 L63]`
-16. Put two pieces on one line before you attack. `[C5 L52]`
-17. Ask which of his pieces guard the key square, then cut it. `[C5 L52]`
-18. A quiet move that threatens mate is a strong move. `[C5 L52]`
-19. Check whether each of his replies is forced. `[C5 L55]`
-20. Count the material only at the end. `[C5 L55]`
-21. A pawn on the seventh is a piece. `[C5 L55]`
-22. Look at every capture, even a rook for a pawn. `[C5 L57]`
-23. Check the king's escape squares first. `[C5 L57]`
-24. The last move of the combination is often quiet. `[C5 L57]`
-25. Say what the sacrifice opens or removes. `[C5 L61]`
-26. If a quiet move wins, do not sacrifice. `[C5 L61]`
-27. The checks must start at once. `[C5 L61]`
-28. Ask what the sacrifice buys: a square, a file or a tempo. `[C5 L120]`
-29. If you can see the end of the line, give the piece. `[C5 L120]`
-30. Never sacrifice what you cannot calculate. `[C5 L120]`
-31. Count the replies before you calculate. `[C8 L68]`
-32. A check with three replies costs three times the work. `[C8 L68]`
-33. A check that takes a pawn often opens a line. `[C8 L68]`
-34. The clearest check is usually the best. `[C8 L68]`
+## Procedure
 
-## When to use it
+11. Name the goal before the first move; name the pawns covering his king and the square or line you want; find the piece that holds his position together: look at each enemy piece, say who defends it and what it defends, and find the one doing two jobs or defended by nobody (write the two lists down; the tactic appears in the overlap); ask "if" (if this pawn were not here, the knight would come to b5): if that piece were gone, what would be a mate or a win? `[C5 L8, C12 L58, C5 L120, C12 L63, C12 L62]`
+12. Try the quiet moves first and see if one wins; if none does, name the square that must be opened. List your forcing moves (the captures that also check or threaten mate) and take the one with the fewest replies. `[C5 L61, C5 L55, C5 L57]`
+13. Find the move that removes the key piece or opens the line, even at a high price: the piece that can take each covering pawn, cheapest first, the pawn that opens the file the queen needs, with check if possible; count the mate before you give the first piece (if the removal costs a piece, count the mate before playing it). `[C12 L63, C12 L62, C5 L120, C12 L58, C5 L61]`
+14. Calculate his best answer, not the weakest; for each move name his forced reply and write it down at every point, then your next move; continue with a forcing move each step, looking for the follow-up motif (pin, fork, deflection or clearance), and continue with checks while counting the king's squares. `[C12 L63, C5 L57, C5 L55, C5 L120]`
+15. Bring the last piece with a check, never with a quiet move; check his king has no square in the centre; calculate the checks to the mate and his best defence. `[C12 L58, C12 L63, C5 L61]`
+16. Stop only when the mate is forced or the material is safe (take it back, or mate); check the mate once more, and when the win is clear, play the line. `[C12 L63, C5 L120, C5 L57, C5 L55]`
 
-1. When you find one motif, do not stop: ask what his forced answer creates. Motifs are found in pairs far more often than alone (L41 [→U155], L43 [→U199]). `[C1 L88]`
-2. Build from the end: imagine the final fork or mate, then work backwards through the lures and removals needed to reach it (L87 [→U041], L73 [→U039]). `[C1 L88]`
-3. Keep a short list in your head, not twelve: check, capture, remove, attract, fork, discover. Six words cover the module (L22 [→U101], L80 [→U036]). `[C1 L88]`
-4. When you are being combined against, the answer is the same in reverse: find the forcing move he has, not the one you would like to play (L63 [→U196]). `[C1 L88]`
-5. When two or more of your pieces can take the pawns near the enemy king. `[C12 L58]`
-6. When the enemy king has no defender that can reach the h-file. `[C12 L58]`
-7. When the queen and a bishop or a rook can mate on the open file. `[C12 L58]`
-8. When the position looks quiet and the first two questions say no. `[C12 L62]`
-9. When one enemy piece seems to hold the whole position together. `[C12 L62]`
-10. When your pieces are aimed at a square that one enemy piece covers. `[C12 L62]`
-11. When one enemy piece guards two key squares. `[C12 L63]`
-12. When your queen, rook and a minor piece all aim at the enemy king. `[C12 L63]`
-13. When a pawn on the seventh rank can be used as a weapon. `[C12 L63]`
-14. When a piece is pinned to the queen, calculate the capture and the sacrifice on it. `[C5 L8]`
-15. When you plan a sacrifice, name the goal before the first move. `[C5 L8]`
-16. When the same idea works without a gift, use the version without. `[C5 L8]`
-17. When one reply refutes your line, look for another first move. `[C5 L8]`
-18. Before you look for a sacrifice, list the loose pieces; the free win is usually there. `[C5 L9]`
-19. When his queen stands undefended, count the moves that attack it with tempo. `[C5 L9]`
-20. When a queen trade wins a piece, take the trade. `[C5 L9]`
-21. When the win needs no gift, play the version without the gift. `[C5 L9]`
-22. When your queen and bishop aim at one square, look for the mate. `[C5 L52]`
-23. When his knight guards the mate square, deflect or block it. `[C5 L52]`
-24. When two pieces guard each other, they can be cut apart. `[C5 L52]`
-25. When the position is quiet, build the battery first. `[C5 L52]`
-26. When his king is in the open, drive it with checks. `[C5 L55]`
-27. When a pawn reaches the seventh, use it as a target. `[C5 L55]`
-28. When the queen can be given for two rooks, calculate it. `[C5 L55]`
-29. When the defence has one move, look for the second forcing move. `[C5 L55]`
-30. When the king is on g8, look at the rook on the eighth rank. `[C5 L57]`
-31. When his queen guards nothing, give material to pull it away. `[C5 L57]`
-32. When the checks run out, use the pawn or the bishop. `[C5 L57]`
-33. When the sacrifice clears the back rank, the mate is near. `[C5 L57]`
-34. When the diagonal to his king is blocked, give a piece to open it. `[C5 L61]`
-35. When the h-file is shut, sacrifice on h6 or h7. `[C5 L61]`
-36. When the quiet move is slow, calculate the sacrifice. `[C5 L61]`
-37. When the sacrifice needs two moves to work, it usually fails. `[C5 L61]`
-38. When one defender stops the mate, give a piece for it. `[C5 L120]`
-39. When the line is forced, the sacrifice is safe. `[C5 L120]`
-40. When you are winning, do not sacrifice by habit. `[C5 L120]`
-41. When the sacrifice fails, keep the material. `[C5 L120]`
-42. Many checks: count the replies. `[C8 L68]`
-43. One reply: calculate it now. `[C8 L68]`
-44. Many replies: keep it last. `[C8 L68]`
-45. The clear check mates: stop looking. `[C8 L68]`
+## Tips and when to use it
 
-## Limits, exceptions and contrary cases
+17. When you find one motif do not stop: ask what his forced answer creates; motifs come in pairs far more often than alone [L41, L43]. Build from the end: imagine the final fork or mate and work backwards through the lures and removals [L87, L73]. Keep six words in your head, not twelve: check, capture, remove, attract, fork, discover [L22, L80]. When combined against, find the forcing move he has, not the one you would like to play [L63]. `[C1 L88]`
+18. Before looking for a sacrifice, list the loose pieces: the free win is usually there; when his queen stands undefended, count the moves that attack it with tempo; when a queen trade wins a piece take it; when the same idea works without a gift, play that version, and if a quiet move wins do not sacrifice (when you are winning, do not sacrifice by habit). `[C5 L9, C5 L8, C5 L61, C5 L120]`
+19. Say what the sacrifice opens or removes, what it buys (a square, a file or a tempo); give the piece that opens the file first, not the one that wins a pawn; if you can see the end of the line give the piece (a forced line makes it safe), never sacrifice what you cannot calculate, and when it fails keep the material. The checks must start at once. `[C5 L61, C5 L120, C12 L58]`
+20. Count the defenders around his king before the first sacrifice and check his king's escape squares first. A queen sacrifice is often the cheapest way to clear a square, and on h7 it opens the h-file for the rook behind; with the king in the centre the e- and d-files are the roads; keep one piece back for the final check; when one rook is left look for the back rank; a promotion can be the first move of a combination, not the last; the king that must recapture cannot run; if he declines the sacrifice, the pawn is gone and the attack goes on. The last move is often quiet. `[C12 L63, C5 L57, C12 L58]`
+21. A rook that cannot be defended because its own bishop blocks the file is a target; a defender that must also stop a mate has no time for its other job; the removal move is often a check, so he has no free move. Use the removal test when the position looks quiet and the first two questions say no, when one enemy piece seems to hold the whole position together, and when your pieces aim at a square one enemy piece covers; a chain fits when one piece guards two key squares, when queen, rook and a minor piece all aim at his king, and when a pawn on the seventh can be a weapon. `[C12 L62, C12 L63]`
+22. Sacrifice triggers: two or more of your pieces can take the pawns near his king; his king has no defender that can reach the h-file; queen and bishop or rook can mate on the open file; one defender stops the mate (give a piece for it); the diagonal to his king is blocked (give a piece to open it); the h-file is shut (sacrifice on h6 or h7); the quiet move is slow (calculate the sacrifice); a piece is pinned to the queen (calculate the capture and the sacrifice on it); when one reply refutes your line, look for another first move. A sacrifice needing two moves to work usually fails. `[C12 L58, C5 L120, C5 L61, C5 L8]`
+23. Look at every capture, even a rook for a pawn; with his king on g8 look at the rook on the eighth; when his queen guards nothing give material to pull it away; when the checks run out use the pawn or bishop; when the sacrifice clears the back rank the mate is near. Check whether each of his replies is forced and count material only at the end; a pawn on the seventh is a piece and a target; drive a king in the open with checks; when the queen can be given for two rooks, calculate it; when the defence has one move, look for the second forcing move. `[C5 L57, C5 L55]`
+24. Batteries: put two pieces on one line before you attack; find the square where two of your pieces could meet and the preparing move that lets them; ask which of his pieces guard the key square and cut its line; make the mate threat he cannot answer (a quiet move threatening mate is strong). When queen and bishop aim at one square look for the mate; when his knight guards the mate square deflect or block it; two pieces guarding each other can be cut apart; when the position is quiet, build the battery first. `[C5 L52]`
 
-1. A chain of motifs that is not forced is a plan, not a combination: he simply plays a quiet move and the whole line evaporates (L34 [→U229]). And one bad link spoils the rest - a single non-forcing move in the middle ends the sequence (L38 [→U045]). `[C1 L88]`
-2. Two sacrifices cost about ten points, so the mate must be certain, not likely. Count the enemy's defensive moves before the first sacrifice: one piece that can come back to the h-file or to g7 can turn the attack into a lost game. If the count is not clear, give one piece only and keep the attack going with checks. `[C12 L58]`
-3. The removal test gives ideas quickly and falsely. Many pieces look overloaded and are not; many look undefended and are defended by a pawn you did not see. Every candidate from the test still needs a full calculation, and a removal that costs a rook needs a mate at the end. Do not play a sacrifice because a piece "looks overloaded". `[C12 L62]`
-4. A long chain is also a long chance to be wrong. One defensive resource in the middle, such as a quiet block or a counter-check, kills the whole combination. Before you play the first move, check the enemy's forcing replies on every step, not only on the first. A combination is not a guess; it is a counted line. `[C12 L63]`
-5. The word does not make the move safe. A sacrifice with no clear goal is a gift, and the lecture warns that one missed reply is enough to lose. A combination is a calculation first and a work of art second. `[C5 L8]`
-6. The rule is not a ban on sacrifices. A sacrifice is correct when the forcing line is calculated to the end and returns more than it costs; the lecture's own position has a bishop sacrifice that mates. The warning is against the uncalculated gift. `[C5 L9]`
-7. A battery that never fires costs you a tempo. Build it only when the common square is one you can really use. `[C5 L52]`
-8. Force can fail at the last move. Check the final position before you start the combination. `[C5 L55]`
-9. A big sacrifice in a quiet position is usually wrong. It must start a line that you can calculate to the end. `[C5 L57]`
-10. A sacrifice that leaves you with no attack loses the game. Count the checks before you give the piece. `[C5 L61]`
-11. A sacrifice that needs him to choose the wrong reply is not a combination. Count his best defence first. `[C5 L120]`
-12. A check with one reply can still be wrong, and a check with three replies can be the only win. The transcript drops the checks on e4 for a reason: they gave no follow-up. Counting replies saves time; it does not replace calculation. `[C8 L68]`
+## Counting replies (course 8, lecture 68)
+
+25. Not every check is cheap to calculate: in the transcript Be4+ had three replies and Qe4+ more, while Rxh6+ had one; it was clearer, opened the h-file, and the mate came on h8 in a short line. Count the replies: a check with one reply is a better candidate than one with three, which costs three times the work; a check that takes a pawn gains twice, the pawn and the opened line. Procedure: list the checks, count legal replies to each, put one-reply checks at the top and calculate them first, drop the rest if they gain nothing, mate. The clearest check is usually best: with many checks count the replies, calculate one-reply checks now, keep many-reply ones last, and stop looking when the clear check mates. Limit: a one-reply check can still be wrong and a three-reply check can be the only win; the e4 checks were dropped because they gave no follow-up; counting replies saves time but does not replace calculation. `[C8 L68]`
+
+## Limits
+
+26. A chain of motifs that is not forced is a plan, not a combination: he plays a quiet move and the line evaporates [L34]; one bad link spoils the rest, a single non-forcing move in the middle ends it [L38]. A long chain is a long chance to be wrong: one defensive resource in the middle (a quiet block, a counter-check) kills it, so check his forcing replies at every step, not only the first; force can fail at the last move, so check the final position before you start. A line one reply refutes, or that needs him to choose the wrong reply, is not a combination: check every answer and count his best defence. A combination is not a guess but a counted line, a calculation first and a work of art second. `[C1 L88, C12 L63, C5 L55, C5 L8, C5 L120]`
+27. The word does not make the move safe: a sacrifice with no clear goal is a gift, and one missed reply is enough to lose. The rule is not a ban on sacrifices: a sacrifice is correct when the forcing line is calculated to the end and returns more than it costs (the lecture's own position has a bishop sacrifice that mates); the warning is against the uncalculated gift. A big sacrifice in a quiet position is usually wrong, and one that leaves you no attack loses: count the checks before giving the piece. Two sacrifices cost about ten points, so the mate must be certain, not likely: count his defensive moves first, since one piece that can come back to the h-file or g7 can turn it into a lost game; if the count is not clear, give one piece only and keep the attack going with checks. `[C5 L8, C5 L9, C5 L57, C5 L61, C12 L58]`
+28. The removal test gives ideas quickly and falsely: many pieces look overloaded and are not, many look undefended and are defended by a pawn you did not see; every candidate needs full calculation, a removal costing a rook needs a mate at the end, and do not sacrifice because a piece "looks overloaded". A battery that never fires costs a tempo: build it only when the common square is one you can really use. `[C12 L62, C5 L52]`
 
 ## Examples
 

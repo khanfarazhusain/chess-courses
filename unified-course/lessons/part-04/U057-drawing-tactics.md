@@ -8,179 +8,28 @@
 
 **Merges 7 source lessons:** C1 L86 *Saving A Lost Game: Stalemate Traps And Perpetual Check*; C5 L27 *The Seesaw Of Checks*; C5 L101 *Perpetual Check*; C5 L102 *The Drawing Combination*; C5 L165 *Stalemate*; C5 L166 *Stalemate As A Tool*; C8 L114 *Watch The Stalemate Square*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A lost position is not a lost game. `[C1 L86]`
-- The requirement is his last movable piece. `[C1 L86]`
-- The setup for perpetual. `[C1 L86]`
-- And the same idea saves you from blunders. `[C1 L86]`
-- A run of checks that comes back to the same file wins material. `[C5 L27]`
-- The discovered check is the engine of the seesaw. `[C5 L27]`
-- Every check must come with a capture or a threat. `[C5 L27]`
-- Count the material as the seesaw turns. `[C5 L27]`
-- End the seesaw with a mate or a safe position. `[C5 L27]`
-- The defender cannot answer two lines at once. `[C5 L27]`
-- Endless checks are a draw. `[C5 L101]`
-- This is the defender's best tool. `[C5 L101]`
-- The squares are few. `[C5 L101]`
-- His pieces cannot help. `[C5 L101]`
-- The draw is a result. `[C5 L101]`
-- Some players call it unfair. `[C5 L101]`
-- Look for it when your king is open. `[C5 L101]`
-- A combination can save a lost game. `[C5 L102]`
-- The first move is often a sacrifice. `[C5 L102]`
-- Each check must be safe. `[C5 L102]`
-- The checks must repeat. `[C5 L102]`
-- The king has no shelter. `[C5 L102]`
-- The defender must not take. `[C5 L102]`
-- Take the draw when it is there. `[C5 L102]`
-- Stalemate is a draw. `[C5 L165]`
-- Remove your own moves. `[C5 L165]`
-- The king needs no squares. `[C5 L165]`
-- Give the big piece. `[C5 L165]`
-- It needs no check. `[C5 L165]`
-- It happens in endings. `[C5 L165]`
-- Look for it when you are lost. `[C5 L165]`
-- The art is running out of moves. `[C5 L166]`
-- The last piece is the queen. `[C5 L166]`
-- The sacrifice must be taken. `[C5 L166]`
-- The pawns are a problem. `[C5 L166]`
-- It is a drawing tactic. `[C5 L166]`
-- Check the king first. `[C5 L166]`
-- It is common in compositions. `[C5 L166]`
+## Saving a lost game
 
-## The concept, point by point
+1. A lost position is not a lost game: stalemate, perpetual check and the fortress are real resources, and finding one is a skill like any other [L63, L11]; a combination can save a lost game, the aim being the draw, not the win. The draw is a result: half a point is better than none, so take it when it is there and do not look for a win that is not on the board. When you are losing, list the resources in this order: perpetual check, stalemate trick, fortress, then counterplay with a passer [L58, P9]; list the checks first, and look for them before resigning, especially a piece down. `[C1 L86, C5 L102, C5 L101]`
 
-1. A LOST POSITION IS NOT A LOST GAME: stalemate, perpetual check and the fortress are real resources, and finding one is a skill like any other (L63 [→U196], L11 [→U012]). `[C1 L86]`
-2. THE STALEMATE TRAP ("draw by drowning"): give a piece so that his king takes it and is left with no legal move. Rd3+ Kxd3 is the textbook version - a rook for half a point (L11 [→U012]). `[C1 L86]`
-3. THE REQUIREMENT IS HIS LAST MOVABLE PIECE. Stalemate needs him to have no legal move at all, so the trap works when his other pieces and pawns are already frozen or gone (L56 [→U055]). `[C1 L86]`
-4. PERPETUAL CHECK is the other half: a repeating check he cannot escape, usually with a queen or a knight near his king. Threefold repetition then ends the game as a draw (L19 [→U022], L56 [→U055]). `[C1 L86]`
-5. THE SETUP FOR PERPETUAL: his king exposed, your checking piece safe, and two squares to alternate between. You need no material at all (Q28 [→U184], L29 [→U107]). `[C1 L86]`
-6. AND THE SAME IDEA SAVES YOU FROM BLUNDERS: before promoting, check stalemate; before taking the last piece, check that he still has a move (L59 [→U053], L11 [→U012]). `[C1 L86]`
-7. A RUN OF CHECKS THAT COMES BACK TO THE SAME FILE WINS MATERIAL. The lecture calls it a seesaw, or windmill. `[C5 L27]`
-8. THE DISCOVERED CHECK IS THE ENGINE OF THE SEESAW. One piece moves and another gives check. `[C5 L27]`
-9. EVERY CHECK MUST COME WITH A CAPTURE OR A THREAT. A check that gains nothing only repeats the position. `[C5 L27]`
-10. COUNT THE MATERIAL AS THE SEESAW TURNS. Take the piece, check, take the next piece. `[C5 L27]`
-11. END THE SEESAW WITH A MATE OR A SAFE POSITION. Do not run out of checks with your own king open. `[C5 L27]`
-12. THE DEFENDER CANNOT ANSWER TWO LINES AT ONCE. That is why the same two moves repeat. `[C5 L27]`
-13. ENDLESS CHECKS ARE A DRAW. If he cannot stop the checks, the game is drawn whatever the material. `[C5 L101]`
-14. THIS IS THE DEFENDER'S BEST TOOL. When you are a piece down, look for the checks before you resign. `[C5 L101]`
-15. THE SQUARES ARE FEW. A queen and a bishop can cover the whole escape area round a king. `[C5 L101]`
-16. HIS PIECES CANNOT HELP. Extra material does not block a check on the king. `[C5 L101]`
-17. THE DRAW IS A RESULT. Half a point is better than none. `[C5 L101]`
-18. SOME PLAYERS CALL IT UNFAIR. It is part of the rules, and you use it. `[C5 L101]`
-19. LOOK FOR IT WHEN YOUR KING IS OPEN. A weak king can be a drawing weapon. `[C5 L101]`
-20. A COMBINATION CAN SAVE A LOST GAME. The aim is the draw, not the win. `[C5 L102]`
-21. THE FIRST MOVE IS OFTEN A SACRIFICE. Material goes, and the checks begin. `[C5 L102]`
-22. EACH CHECK MUST BE SAFE. If he can take the checking piece with check, the line ends. `[C5 L102]`
-23. THE CHECKS MUST REPEAT. One check is not enough; the same squares come back. `[C5 L102]`
-24. THE KING HAS NO SHELTER. An open king gives the drawing chances. `[C5 L102]`
-25. THE DEFENDER MUST NOT TAKE. A capture that ends the checks loses. `[C5 L102]`
-26. TAKE THE DRAW WHEN IT IS THERE. Do not look for a win that is not on the board. `[C5 L102]`
-27. STALEMATE IS A DRAW. He has no legal move and he is not in check, so the game is drawn. `[C5 L165]`
-28. REMOVE YOUR OWN MOVES. You must give up pieces until nothing can move. `[C5 L165]`
-29. THE KING NEEDS NO SQUARES. When your king has no square, the draw is close. `[C5 L165]`
-30. GIVE THE BIG PIECE. A rook or a queen given to make the stalemate is a good trade for half a point. `[C5 L165]`
-31. IT NEEDS NO CHECK. Be careful: a check is not stalemate, it is only a check. `[C5 L165]`
-32. IT HAPPENS IN ENDINGS. Few pieces are left, so your king can be trapped. `[C5 L165]`
-33. LOOK FOR IT WHEN YOU ARE LOST. When you are a piece down, the stalemate is your best chance. `[C5 L165]`
-34. THE ART IS RUNNING OUT OF MOVES. You must lose every piece that can move. `[C5 L166]`
-35. THE LAST PIECE IS THE QUEEN. She usually has the moves, so she goes last. `[C5 L166]`
-36. THE SACRIFICE MUST BE TAKEN. Give the piece on a square where he must take it. `[C5 L166]`
-37. THE PAWNS ARE A PROBLEM. One pawn move of yours and the draw is gone. `[C5 L166]`
-38. IT IS A DRAWING TACTIC. It saves half a point from a lost position. `[C5 L166]`
-39. CHECK THE KING FIRST. Your king must not be in check after your move. `[C5 L166]`
-40. IT IS COMMON IN COMPOSITIONS. Studies use it often, so the pattern is worth knowing. `[C5 L166]`
-41. The pawn move f6 looked winning. It had to be calculated against the strongest reply, and the strongest reply was the stalemate trick. `[C8 L114]`
-42. King g8 made the position a draw: the pawn check on f7, the king on f8, and the king on g7 with no legal move were stalemate. `[C8 L114]`
-43. So the pawn had to go one square, not two. King d7 was the move: it limited the replies and kept the win. `[C8 L114]`
-44. After f6, the pawn check on f7 won, and the king had to take. `[C8 L114]`
-45. Then the king took the pawn and the pawn on g7 queened. The win was exact. `[C8 L114]`
-46. In an ending, count the opponent's legal moves, not only your own. `[C8 L114]`
+## Perpetual check
 
-## Process: how to apply it
+2. Endless checks are a draw: if he cannot stop them, the game is drawn whatever the material (threefold repetition ends it [L19, L56]); his extra pieces cannot block a check on the king, and some players call it unfair, but it is part of the rules and you use it. It is a repeating check he cannot escape, usually by a queen or knight near his king; the squares are few, and a queen and a bishop can cover the whole escape area. The setup: his king exposed with no shelter (an open king, even your own weak king, gives the drawing chances), your checking piece safe, and two squares to alternate between; you need no material at all [Q28, L29]. The first move is often a sacrifice, then the checks begin; each must be safe (if he can take the checker with check, the line ends) and they must repeat, the same squares coming back; the defender must not take, because a capture that ends the checks loses. `[C1 L86, C5 L101, C5 L102]`
+3. Procedure: set the perpetual up before you need it, keeping the checking piece where it cannot be taken and two checking squares available [Q28]; find the checks that hit the king from a safe square, chosen where his pieces cannot reach, and check that he cannot interpose or take (count his captures before each check); note the squares the king must use; repeat the checks until he accepts the draw (when they repeat, offer it); if a capture breaks the chain, find another check; if a check wins (material), take the win. Count the squares you can cover round his king; when his king has no defender or is open, the queen is enough; when the checks stop, look at the material. `[C1 L86, C5 L101, C5 L102]`
+4. The seesaw (windmill) is the winning cousin: a run of checks coming back to the same file wins material; the discovered check is its engine (one piece moves, another checks), and the defender cannot answer two lines at once, which is why the same two moves repeat. Every check must come with a capture or threat (a check that gains nothing only repeats), so count the material as it turns (take, check, take the next piece), and end it with mate or a safe position, never running out of checks with your own king open. Use it when a discovered check is available (find the capture that keeps it), count what each repeated check wins, check the discovered line stays open when the king steps back, and finish with the mate once the material is enough. `[C5 L27]`
 
-1. Find the checks that hit the king from a safe square. `[C5 L101]`
-2. Check that he cannot interpose or take. `[C5 L101]`
-3. Repeat the checks until he accepts the draw. `[C5 L101]`
-4. If a check wins, take the win. `[C5 L101]`
-5. Find the checks that are safe from capture. `[C5 L102]`
-6. Note the squares the king must use. `[C5 L102]`
-7. Repeat the checks until the draw is agreed. `[C5 L102]`
-8. If a capture breaks the chain, find another check. `[C5 L102]`
-9. See how many moves you still have. `[C5 L165]`
-10. Give a piece to remove one move. `[C5 L165]`
-11. Give the last piece that can move. `[C5 L165]`
-12. Check that your king is not in check. `[C5 L165]`
-13. Count your legal moves. `[C5 L166]`
-14. Give the pieces that can move. `[C5 L166]`
-15. Leave your king with no square. `[C5 L166]`
-16. Confirm that you are not in check. `[C5 L166]`
-17. Calculate the natural pawn move and the opponent's best reply. `[C8 L114]`
-18. Count the opponent's legal moves in the final position. `[C8 L114]`
-19. If the count is zero, look for the stalemate. `[C8 L114]`
-20. Find the king move that takes a square and keeps the win. `[C8 L114]`
-21. Play the pawn move one square at a time. `[C8 L114]`
-22. Queen with the king out of the way. `[C8 L114]`
+## Stalemate
 
-## Tips
+5. Stalemate is a draw: he (or you) has no legal move and is not in check; it needs no check, and a check is not stalemate, only a check. The stalemate trap ("draw by drowning"): give a piece so his king takes it and is left with no legal move; Rd3+ Kxd3 is the textbook version, a rook for half a point [L11]; giving the big piece, rook or queen, is a good trade. It requires the last movable piece: no legal move at all, so the trap works when his other pieces and pawns are frozen or gone [L56]. For yourself, the art is running out of moves: lose every piece that can move, your pawns being the problem (one pawn move and the draw is gone), the queen usually going last because she has the moves; the sacrifice must be on a square where he must take it, and your king must have no square and not be in check after your move. It happens in endings, where few pieces are left and your king can be trapped; it is your best chance when a piece down and lost, and it is common in compositions, so the pattern is worth knowing. `[C5 L165, C1 L86, C5 L166]`
+6. Procedure: count your legal moves first and see how many you still have; give a piece to remove one move (giving it where he must take), then the last piece that can move, counting your moves after each sacrifice; leave your king with no square; confirm you are not in check. Look for the sacrifice that removes his last free piece: his king must be forced to take, and the piece you give must be the only thing he can capture [L11]. Use it when lost (three pawns down) and only one piece (perhaps the queen) can move, when your king has no square or is boxed in, when his king must take your piece, when his extra piece cannot guard everything, and when the game is nearly over. `[C5 L165, C5 L166, C1 L86]`
+7. The same idea saves the winner from blunders: before promoting check stalemate, before taking the last piece check he still has a move [L59, L11]; if you are winning, make luft and keep one piece able to move, the two things that make these draws impossible [L62, L56]. `[C1 L86]`
+8. Worked example (course 8, lecture 114): f6 looked winning but had to be calculated against the strongest reply, the stalemate trick: Kg8 drew, since f7+, Kf8 and the king on g7 with no legal move was stalemate. So the pawn had to go one square, not two: Kd7 was the move, limiting the replies and keeping the win; after f6, f7+ won, the king had to take, then the king took the pawn and the g7 pawn queened, an exact win. In an ending count the opponent's legal moves, not only your own. Procedure: calculate the natural pawn move and his best reply, count his legal moves in the final position, if zero look for the stalemate, find the king move that takes a square and keeps the win, push the pawn one square at a time, queen with the king out of the way. Tips: zero legal moves is a draw, not a win; a king move can force the win; push one square and check; in endings the exact move matters, not the plan; with a pawn close to queening count the defender's moves; when the defender has one piece look for stalemate; when the pawn check wins play it; when the natural move draws find another. Limit: a king move that limits replies can also take the opposition from you, and the pawn may be lost; the win here is exact, but outside a short ending the count is harder and a plan beats counting. `[C8 L114]`
 
-1. When you are losing, list the checks first. `[C5 L101]`
-2. Count the squares you can cover round his king. `[C5 L101]`
-3. A draw is a result; take it. `[C5 L101]`
-4. Take the draw when the checks repeat. `[C5 L102]`
-5. Choose the checking square his pieces cannot reach. `[C5 L102]`
-6. Count his captures before each check. `[C5 L102]`
-7. Count your legal moves first. `[C5 L165]`
-8. Give your last pieces away. `[C5 L165]`
-9. Make sure you are not in check. `[C5 L165]`
-10. Give the piece where he must take. `[C5 L166]`
-11. Keep your king out of check. `[C5 L166]`
-12. Count your moves after each sacrifice. `[C5 L166]`
-13. Zero legal moves is a draw, not a win. `[C8 L114]`
-14. A king move can force the win. `[C8 L114]`
-15. Push the pawn one square and check. `[C8 L114]`
-16. In endings the exact move matters, not the plan. `[C8 L114]`
+## Limits
 
-## When to use it
-
-1. When you are losing, list the resources in this order: perpetual check, stalemate trick, fortress, then counterplay with a passer (L58 [→U147], P9 [→U168]). `[C1 L86]`
-2. Look for the sacrifice that REMOVES his last free piece: his king must be forced to take, and the piece you give must be the only thing he can capture (L11 [→U012]). `[C1 L86]`
-3. Set the perpetual up before you need it: keep the checking piece where it cannot be taken, and keep two checking squares available (Q28 [→U184]). `[C1 L86]`
-4. If you are winning, make luft and keep one piece able to move: the two things that make these draws impossible (L62 [→U197], L56 [→U055]). `[C1 L86]`
-5. When a discovered check is available, look for the capture that keeps it. `[C5 L27]`
-6. When your checks repeat, count what each one wins. `[C5 L27]`
-7. When the king steps back, check that the discovered line is still open. `[C5 L27]`
-8. When the material is enough, finish with the mate. `[C5 L27]`
-9. When you are a piece down, look for the checks. `[C5 L101]`
-10. When his king has no defender, use the queen. `[C5 L101]`
-11. When the checks repeat, offer the draw. `[C5 L101, C5 L102]`
-12. When one check wins material, play it. `[C5 L101]`
-13. When you are material down, look for the checks. `[C5 L102]`
-14. When his king is open, the queen is enough. `[C5 L102]`
-15. When the checks stop, look at the material. `[C5 L102]`
-16. When you are lost and only one piece can move. `[C5 L165]`
-17. When your king has no square. `[C5 L165]`
-18. When his extra piece cannot guard everything. `[C5 L165]`
-19. When the game is nearly over. `[C5 L165]`
-20. When you are three pawns down and lost. `[C5 L166]`
-21. When only your queen can move. `[C5 L166]`
-22. When his king must take your piece. `[C5 L166]`
-23. When your king is already boxed in. `[C5 L166]`
-24. A pawn is close to queening: count the defender's moves. `[C8 L114]`
-25. The defender has one piece: look for stalemate. `[C8 L114]`
-26. The pawn check wins: play it. `[C8 L114]`
-27. The natural move draws: find another. `[C8 L114]`
-
-## Limits, exceptions and contrary cases
-
-1. Perpetual check needs a king that cannot hide: with pawns around him and a defender free to interpose, the checks run out (L63 [→U196]). And a stalemate trap needs his pieces frozen - against a king with a free pawn it is just a piece given away (L34 [→U229]). `[C1 L86]`
-2. Without a capture on each turn the seesaw is a repetition draw. The pattern needs material on the board to be worth playing. `[C5 L27]`
-3. Perpetual check is only a draw. If a real win exists, keep looking for it. `[C5 L101]`
-4. A drawing combination that needs a blunder is not a draw. Check his best capture before you start it. `[C5 L102]`
-5. Stalemate needs every one of your moves gone. One pawn that can move saves him from the draw and loses the game. `[C5 L165]`
-6. A stalemate idea fails when your own pawn can move. Clear your pawns first or choose another plan. `[C5 L166]`
-7. A king move that limits the replies can also take the opposition from you, and the pawn may be lost. The transcript's win is exact. Outside a short ending, the count is harder and a plan beats counting. `[C8 L114]`
+9. Perpetual check needs a king that cannot hide: with pawns around him and a defender free to interpose, the checks run out [L63]; and it is only a draw, so if a real win exists keep looking for it. A drawing combination that needs a blunder is not a draw: check his best capture before you start. A stalemate trap needs his pieces frozen: against a king with a free pawn it is a piece given away [L34]; stalemate needs every one of your moves gone, and one pawn that can move saves him from the draw and loses the game, so clear your pawns first or choose another plan. Without a capture on each turn the seesaw is a repetition draw; it needs material on the board to be worth playing. `[C1 L86, C5 L101, C5 L102, C5 L165, C5 L166, C5 L27]`
 
 ## Examples
 
