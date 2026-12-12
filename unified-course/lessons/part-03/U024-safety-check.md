@@ -8,232 +8,27 @@
 
 **Merges 9 source lessons:** C1 L35 *Safety First: Read What His Move Did*; C12 L59 *Opponent'S Counter Tactics: Check The Winning Move Twice*; C5 L4 *Safety Before Action*; C7 L6 *Verify Before You Let Go*; C7 L12 *Always Look At Their Checks*; C8 L3 *Check The Move Before You Play It*; C8 L32 *Run The Checklist Even When Nothing Looks Wrong*; C8 L98 *Check Your Own Weakness Before You Take*; C8 L213 *Check All Checks, Even In Defence*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Before your own plan, answer his. `[C1 L35]`
-- A move changes five things. `[C1 L35]`
-- Structure shifts too. `[C1 L35]`
-- A quiet move is still a move. `[C1 L35]`
-- Threats come in two sizes. `[C1 L35]`
-- The map has three layers. `[C1 L35]`
-- Trace his sliders backwards. `[C1 L35]`
-- Never ignore a piece aimed at an empty square. `[C1 L35]`
-- One defender, two squares. `[C1 L35]`
-- Re-scan after every pawn move and every trade. `[C1 L35]`
-- Count the king ring. `[C1 L35]`
-- The three-second count before you release the piece. `[C1 L35]`
-- A move that wins at once is a critical moment. `[C12 L59]`
-- The opponent has tactics too. `[C12 L59]`
-- A check you can ignore is not a counter. `[C12 L59]`
-- The tempting capture is often the blunder. `[C12 L59]`
-- An intermediate move saves the idea. `[C12 L59]`
-- Keep the idea, change the move. `[C12 L59]`
-- The back rank is both a weapon and a danger. `[C12 L59]`
-- Put yourself out of reach before you attack. `[C5 L4]`
-- A king in the centre is a target. `[C5 L4]`
-- Every unprotected piece is a target for him. `[C5 L4]`
-- Greed in the opening is the commonest route to a lost game. `[C5 L4]`
-- Name your weakest point and his before you calculate. `[C5 L4]`
-- One move that removes his threat costs less than answering it later. `[C5 L4]`
-- Verification is the last step of the protocol. `[C7 L6]`
-- The order is fixed. `[C7 L6]`
-- Do it before you touch the piece. `[C7 L6]`
-- The step matters most when you are ahead, tired or short of time. `[C7 L6]`
-- The first mistake rarely loses the game. `[C7 L6]`
-- Before every move, look at the opponent's checks first. `[C7 L12]`
-- A check can save a lost position. `[C7 L12]`
-- When you attack, count the escape squares of his king first and your own second. `[C7 L12]`
-- Checks along the back rank come from the rook that left it. `[C7 L12]`
-- If you cannot find a check for him, say so. `[C7 L12]`
+## Before your plan, answer his: what his move changed
 
-## The concept, point by point
+1. Before your own plan, work out what his last move was for (the threat, the preparation, the square it took): defence first is not timidity but how you stay in control (L17, P6); run it as a fixed habit after every opponent move, before you look at your own pieces, ten seconds that buy most of the game. A move changes five things, so ask all five: what it attacks now; what it stopped defending or controlling (L17); which diagonal, file or rank it opened and which it closed (a blocked diagonal is a plan that no longer works, an opened file a new target for both sides, R22); which new squares the moved piece reaches; and what it enables for his other pieces (a battery, a discovered line, support for a pawn break, an escape square). A quiet move is still a move: the most dangerous moves often attack nothing but prepare, connect, overprotect a square or set up next move's threat; when nothing is attacked, assume preparation and ask what he would play if it were his move again, which is his plan (P8). Defend against the idea, not the piece: if his f5 knight is really aiming at d4, fighting the knight is the wrong fight (L31). Threats come in two sizes: a direct threat is easy to meet, but a remote one landing in three or four moves must be seen now, because it arrives together with a direct threat and you must answer both at once (L22, L37); scan for it by asking which of his pieces has no job yet and where it would go with three free moves, since that piece is his plan and you can usually stop it for one move now (L26, L40). The map has three layers: his long-range pieces along every open line, his pawns and knights square by square, and what your move stops defending (L17). Trace his sliders backwards, since the eye follows forward threats, along the diagonals his bishop and queen already own (L76). A square his pawn attacks is closed to every piece worth more than a pawn: mark pawn control first and half the blunders disappear (L33). Never ignore a piece aimed at an empty square: it is the fork, check or mate square next move (L83). If one of your pieces guards two squares he attacks, treat both as undefended (L37). Re-scan after every pawn move and every trade, since the whole map changes (L33). Count the king ring: the eight squares round your king and every enemy piece aiming at one; one or two attackers is a plan you can meet, three or more is the sacrifice warning, because a sacrifice buys exactly the tempo that opens the ring, so count on his move before your quiet one, not after the sacrifice (L29, L71, L72). Before you release the piece, the three-second count: every enemy piece attacking the square and every friendly piece defending it, leaving out the piece you move, and never put a bigger piece on a square a smaller one attacks unless the move is mate (L19, L33). Use the five questions on your own moves too: if your move opens a line toward your own king, that is the answer, not the attack (P6, K29). If his move took a square your plan needed, change the plan, not the square; fighting for one square three times is how plans die. Limit: defence first does not mean passive: when his move creates a weakness you can hit in one move, hitting it is the defence (L22, P8), and a threat met by a bigger threat is answered, not ignored. `[C1 L35]`
 
-1. BEFORE YOUR OWN PLAN, ANSWER HIS. Take the time to work out what his last move was FOR - the threat, the preparation, the square it took. Defence first is not timidity, it is how you stay in control (L17 [→U023], P6 [→U105]). `[C1 L35]`
-2. A MOVE CHANGES FIVE THINGS. Ask all five, every move: a) what is it attacking now? b) what did it stop defending, or stop controlling? (L17 [→U023]) c) which diagonal, file or rank did it open - and which did it close? d) which new squares does the moved piece itself reach from there? e) what does it now enable for his OTHER pieces - a battery, a discovered line, support for a pawn break, an escape square? `[C1 L35]`
-3. STRUCTURE SHIFTS TOO: a blocked diagonal is a plan that no longer works, and an opened file is a new target for both sides (R22 [→U148]). `[C1 L35]`
-4. A QUIET MOVE IS STILL A MOVE: the most dangerous moves often attack nothing - they prepare, connect, overprotect a square, or set up the threat that comes next move. `[C1 L35]`
-5. Defend against the IDEA, not against the piece: if his knight on f5 is really aiming at d4, fighting the knight is the wrong fight (L31 [→U140]). `[C1 L35]`
-6. THREATS COME IN TWO SIZES. A direct threat is easy to meet. A REMOTE threat - the one that lands in three or four moves - has to be seen now, because it arrives together with a second, direct threat and then you must answer both at once (L22 [→U101], L37 [→U042]). `[C1 L35]`
-7. THE MAP HAS THREE LAYERS: his long-range pieces along every open rank, file and diagonal; his pawns and knights square by square; and what YOUR move stops defending (L17 [→U023]). `[C1 L35]`
-8. TRACE HIS SLIDERS BACKWARDS: the eye follows forward threats, so force it back along the diagonals his bishop and queen already own (L76 [→U034]). `[C1 L35]`
-9. A SQUARE HIS PAWN ATTACKS IS CLOSED to every piece worth more than a pawn. Mark pawn control first and half the blunders disappear (L33 [→U162]). `[C1 L35]`
-10. NEVER IGNORE A PIECE AIMED AT AN EMPTY SQUARE: it is the fork, the check or the mate square one move later (L83 [→U027]). `[C1 L35]`
-11. ONE DEFENDER, TWO SQUARES: if a single piece of yours guards two squares he attacks, treat both as undefended (L37 [→U042]). `[C1 L35]`
-12. RE-SCAN AFTER EVERY PAWN MOVE AND EVERY TRADE: the whole map changes when a pawn moves (L33 [→U162]). `[C1 L35]`
-13. COUNT THE KING RING. Take the eight squares round your king and every enemy piece that aims at one of them. One or two attackers is a plan you can meet; THREE OR MORE is the sacrifice warning, because a sacrifice buys exactly the tempo that opens the ring. Count on his move, before your quiet one - after the sacrifice is too late (L29 [→U107], L71 [→U181], L72 [→U181]). `[C1 L35]`
-14. THE THREE-SECOND COUNT BEFORE YOU RELEASE THE PIECE: count every enemy piece attacking the square and every friendly piece defending it, leaving out the piece you are moving. Never put a bigger piece on a square attacked by a smaller one, unless the move is mate (L19 [→U022], L33 [→U162]). `[C1 L35]`
-15. A MOVE THAT WINS AT ONCE IS A CRITICAL MOMENT. Stop and look at it again, two or three times, before you play it. `[C12 L59]`
-16. THE OPPONENT HAS TACTICS TOO. Look for his checks, his captures and his threats, not only for your own. `[C12 L59]`
-17. A CHECK YOU CAN IGNORE IS NOT A COUNTER. When your mate is faster than his check, his check changes nothing. `[C12 L59]`
-18. THE TEMPTING CAPTURE IS OFTEN THE BLUNDER. The move that traps a queen can leave a piece overloaded, and the opponent uses that. `[C12 L59]`
-19. AN INTERMEDIATE MOVE SAVES THE IDEA. A tactic that fails now often works after one more forcing move. `[C12 L59]`
-20. KEEP THE IDEA, CHANGE THE MOVE. When the first version fails, the same target usually has a second road. `[C12 L59]`
-21. THE BACK RANK IS BOTH A WEAPON AND A DANGER. Check your own back rank before you start the attack. `[C12 L59]`
-22. PUT YOURSELF OUT OF REACH BEFORE YOU ATTACK. Finish development and make the king safe first; an attacker with an unsafe king loses to the counter. `[C5 L4]`
-23. A KING IN THE CENTRE IS A TARGET. Do not start operations while your king still stands on e1 or e8. `[C5 L4]`
-24. EVERY UNPROTECTED PIECE IS A TARGET FOR HIM. Cover the piece that hangs before you work on your own plan. `[C5 L4]`
-25. GREED IN THE OPENING IS THE COMMONEST ROUTE TO A LOST GAME. A pawn held at the cost of development hands him a combination. `[C5 L4]`
-26. NAME YOUR WEAKEST POINT AND HIS BEFORE YOU CALCULATE. A player who knows both sees which weakness his strong point can hit. `[C5 L4]`
-27. ONE MOVE THAT REMOVES HIS THREAT COSTS LESS THAN ANSWERING IT LATER. That is prophylaxis, and it takes the tactics away from him. `[C5 L4]`
-28. VERIFICATION IS THE LAST STEP OF THE PROTOCOL. After you have decided the move, look at the opponent's forcing moves before you release the piece. `[C7 L6]`
-29. THE ORDER IS FIXED: his checks first, then his captures, then his threats. A check ends the list, because it must be answered at once. `[C7 L6]`
-30. DO IT BEFORE YOU TOUCH THE PIECE. Over the board the hand that touches a piece must move it, so the check comes first and the touch comes second. `[C7 L6]`
-31. THE STEP MATTERS MOST WHEN YOU ARE AHEAD, TIRED OR SHORT OF TIME. In the stream both lost games came from this step skipped late in a long session. `[C7 L6]`
-32. THE FIRST MISTAKE RARELY LOSES THE GAME. The hurry that follows it does. After any mistake, stop, breathe, and play the next move slowly. `[C7 L6]`
-33. A MOVE THAT SURVIVES VERIFICATION IS GOOD ENOUGH even when it is not the best move. The aim is a game without a blunder, not a perfect game. `[C7 L6]`
-34. BEFORE EVERY MOVE, LOOK AT THE OPPONENT'S CHECKS FIRST. A check is the most forcing move on the board and it comes before his captures and his threats. `[C7 L12]`
-35. A CHECK CAN SAVE A LOST POSITION. When your attack fails, the check that comes with a tempo buys the move you need to defend. `[C7 L12]`
-36. WHEN YOU ATTACK, COUNT THE ESCAPE SQUARES OF HIS KING FIRST AND YOUR OWN SECOND. An attack that leaves your king with no square is a lost attack. `[C7 L12]`
-37. A CHECK THAT FORCES YOUR KING TO MOVE BREAKS YOUR ATTACK, not the position of your pieces. Keep one square for the king before you commit. `[C7 L12]`
-38. CHECKS ALONG THE BACK RANK COME FROM THE ROOK THAT LEFT IT. Give the king air before your last rook goes forward. `[C7 L12]`
-39. IF YOU CANNOT FIND A CHECK FOR HIM, SAY SO. The sentence "he has no checks" is the point of the scan, not the scan itself. `[C7 L12]`
-40. Before every move, look at the opponent's checks, captures and major threats. This is the safety check. It is the plain work of calculation, not a brilliant combination. `[C8 L3]`
-41. The check protects you from yourself: from complacency, overconfidence and distraction. A winning position is exactly where players stop checking. `[C8 L3]`
-42. You can no longer write the move down first and cross it out. The rule forbids it, so the check must happen in your head before you touch a piece. `[C8 L3]`
-43. A piece held over a square is still a piece on that square. In the So-Niemann game the knight hung above g4, and the reply Rxf5 would have won at once. `[C8 L3]`
-44. The check has three questions in a fixed order: what checks does the opponent have, what captures, what major threats. All three, every move. `[C8 L3]`
-45. The same check also saves lost positions: it stops a bad position from becoming a hopeless one. `[C8 L3]`
-46. Intuition is not a reason to skip the list. Check the forcing moves even when the position looks calm. `[C8 L32]`
-47. The order does not change: checks, then captures, then major threats such as mate in one or two. `[C8 L32]`
-48. A check that is also a capture does two jobs in one move, and it is the first candidate to test. `[C8 L32]`
-49. After every forcing move, look at what the opponent's reply stopped guarding. That square is the new opportunity. `[C8 L32]`
-50. Look for the other spices too: the square that two of your pieces cover, and the piece that your move has freed. `[C8 L32]`
-51. If the opponent refuses the material, count the material and the attack before you move on. `[C8 L32]`
-52. One check existed: the knight capture on f3. It was followed to the end. `[C8 L98]`
-53. The reply was forced, and the rook check on e1 was forced too. `[C8 L98]`
-54. Then a capture gave a weakness of the last move, and the weakness was on our own side: a8 became weak. `[C8 L98]`
-55. That weakness had to be calculated. The opponent's queen check on a8 was a real resource, and a rook move gained nothing. `[C8 L98]`
-56. The back rank was the danger. The queen on f8 covered it, and that made the line work. `[C8 L98]`
-57. So a check can create a weakness for you as well. Count both sides before you take. `[C8 L98]`
-58. Black had a big passed pawn on d8, close to the eighth rank. Taking on f6 left white a piece down, so the position looked bad. `[C8 L213]`
-59. Do not panic: calculate. Even in a defensive posture, check all your checks first. Stay positive. `[C8 L213]`
-60. Two checks were on the board: the queen capture on h3 and the check on f1. The capture on h3 was dropped: the bishop took the queen, no real weakness followed, and the pawn on d8 was still coming. `[C8 L213]`
-61. The check on f1 was different. It pulled the bishop away from its diagonal for a moment. That neglect gave a new check: the queen check on e4 was crushing. `[C8 L213]`
-62. So the whole attack ran with check: the bishop block, the capture on g2, the king to g1, then the queen checks on e3 and f3. The killer squares f2 and h2 were there, and it was mate. `[C8 L213]`
-63. The passed pawn never got its move, because white never had a free move. That is how a passed pawn is beaten: keep the checks coming. `[C8 L213]`
+## Safety before the attack (course 5, lecture 4)
 
-## Process: how to apply it
+2. Put yourself out of reach before you attack: finish development and make the king safe first, because an attacker with an unsafe king loses to the counter; a king in the centre is a target, so do not start operations with it still on e1 or e8, and with the king uncastled and the centre able to open, castle before you attack. Every unprotected piece is a target for him: cover it before you look for tactics or work on your plan. Greed in the opening is the commonest route to a lost game, a pawn held at the cost of development handing him a combination: when you win an opening pawn, count the moves you still need to develop before you keep it. Name your weakest point and his before you calculate, so you see which weakness your strong point can hit (with your pieces developed and his king central, look for a check on an open line). One move that removes his threat costs less than answering it later: that is prophylaxis, and it takes the tactics away from him. Limit: safety first is not a licence to drift: a quiet move loses when his attack is already faster, and if his king is the one in the centre, the attack is the safe choice; the lecture's Queen's Gambit trap is lost because Black took the pawn, not because he attacked. `[C5 L4]`
 
-1. Write down your move and its threat. `[C12 L59]`
-2. List every check, capture and threat the opponent has in reply. `[C12 L59]`
-3. Ask which of them is faster than your idea. `[C12 L59]`
-4. When one reply is enough to stop you, look for a move that removes it. `[C12 L59]`
-5. Play the move only after the count is clean. `[C12 L59]`
-6. When the count is not clean, take the safe win, not the beautiful one. `[C12 L59]`
-7. Decide the move you want to play. `[C7 L6]`
-8. Scan every enemy piece: does it give check on your king? `[C7 L6]`
-9. Scan again: does a capture win one of your pieces that is not defended? `[C7 L6]`
-10. Scan again: does a quiet move create a mate, a fork or a pin against you? `[C7 L6]`
-11. Only then release the move. If one of the three lists is not empty, answer it first. `[C7 L6]`
-12. Before your move, list every enemy piece that could reach your king. `[C7 L12]`
-13. List the checks they give, including the ones that lose material to give. `[C7 L12]`
-14. Answer the cheapest of them or remove the piece that gives it. `[C7 L12]`
-15. Only then play your own move. `[C7 L12]`
-16. After you play, look at his checks again. Your move may have opened a line to your king. `[C7 L12]`
-17. Stop before you touch a piece. `[C8 L3]`
-18. List the opponent's checks, then the captures, then the mate threats. `[C8 L3]`
-19. Take the most dangerous reply and play it one move deep. `[C8 L3]`
-20. If the reply wins material or mates, change your move. `[C8 L3]`
-21. If nothing works, play your move and start the check again. `[C8 L3]`
-22. Say the position is quiet, then check every check anyway. `[C8 L32]`
-23. Test the check that is also a capture first. `[C8 L32]`
-24. Play each reply and name the square the reply has left unguarded. `[C8 L32]`
-25. Look for the common square and the freed piece. `[C8 L32]`
-26. Play the line to mate or to a quiet position. `[C8 L32]`
-27. If every reply loses, the first move is the move. `[C8 L32]`
-28. Follow the one check to the forced replies. `[C8 L98]`
-29. Name the square your capture weakens. `[C8 L98]`
-30. Ask which check the opponent can give on that square. `[C8 L98]`
-31. Check your back rank and your own king. `[C8 L98]`
-32. Keep the line only if the defence holds. `[C8 L98]`
-33. Take the material. `[C8 L98]`
-34. A passed pawn is a warning, not a defeat. `[C8 L213]`
-35. List your checks first, even when you defend. `[C8 L213]`
-36. Drop the check that the enemy answers with a capture and gains. `[C8 L213]`
-37. Find the check that pulls a defender off its line. `[C8 L213]`
-38. Use the line the defender left with a new check. `[C8 L213]`
-39. Keep every move a check, so the pawn never moves. `[C8 L213]`
+## The safety check: his checks, captures and threats before you touch the piece
 
-## Tips
+3. Before every move, after you have decided it, look at the opponent's forcing moves: his checks first, then his captures, then his major threats (mate in one or two, forks, pins), in a fixed order, all three every move; a check ends the list because it must be answered at once and is the one move that cannot be ignored, so count checks first, list every enemy piece that could reach your king and every check it gives, including ones that lose material to give. This is verification, the last step of the protocol: the plain work of calculation, not a brilliant combination, and it protects you from yourself, from complacency, overconfidence and distraction. Do it before you touch a piece: over the board the touched piece must move and you may no longer write the move down first and cross it out, so the check happens in your head; a piece held over a square is still a piece on that square (in So-Niemann the knight hung above g4 and the reply Rxf5 would have won at once). Method: stop before you touch, scan every enemy piece for a check on your king, then for a capture winning an undefended piece, then for a quiet move that creates a mate, fork or pin; take the most dangerous reply and play it one move deep; if it wins material or mates, answer it (the cheapest one, or remove the piece that gives it) or change your move; only then release the move, and if nothing works, play it and start the check again. Say it as a sentence ("it takes on d5 and nothing recaptures"; "checks, captures" before every move, two seconds), and if you find no check for him, say "he has no checks", which is the point of the scan; after you play, look at his checks again, because your move may have opened a line to your king (a pawn moved in front of your king opens the square behind it). A check on the diagonal of a queen and bishop is easy to miss: look at the long diagonals toward your king every move, and when your king stands on the same file or diagonal as his queen, treat a check as certain and prepare an answer; when your queen stands on an open line with an enemy rook or bishop, verify before you move her. The step matters most when you are ahead, tired or short of time: a winning position is exactly where players stop checking, and both lost games in the stream came from skipping it late in a long session; when you win material his checks become more dangerous, not less, so when you have just won a piece, when two pawns up and about to attack, when about to take a free pawn, or when the next move looks easy, list every check first; when your king is short of squares, list them all; with a plan, ask what he does meanwhile. Verify again after the position changes, since a tactic seen ten moves ago may be gone; in time trouble keep this step and drop the calculation; in a long session take a short break before the game where you are close to a goal. When you attack, count his king's escape squares first and your own second: an attack that leaves your king no square is lost, and a check that forces your king to move breaks your attack, so keep one square for the king before you commit, and give the king air before your last rook goes forward, because back-rank checks come from the rook that left it. A check can also save a lost position: when your attack fails, a check with tempo buys the defensive move, his check that wins nothing may save his game, and the same safety check stops a bad position becoming hopeless; when you cannot find a plan, a check asks the opponent a question. The first mistake rarely loses the game, the hurry after it does: after any mistake stop, breathe and play the next move slowly. A move that survives verification is good enough even when not best: the aim is a game without a blunder, not a perfect one; a safety check costs seconds, a blunder the game, and the most dangerous move is often the one you did not consider. Limits: verification is one move deep, not a full calculation, and can be overdone: in mutual time trouble checking everything loses on the clock, when in check or forced there is nothing to verify, and in a quiet position with no check or capture it finds nothing and the time belongs to the plan; it fails against a non-forcing quiet threat unless the threat list includes mate threats and forks, and it fails when done for show (in So-Niemann a piece was held over a square while the real point, the rook on f5, was missed); and a check is not always good: one that hangs a piece or drives his king to a better square is worse than a quiet move, low-level players give too many, so use the scan to answer checks, not to give them. `[C7 L6, C7 L12, C8 L3]`
 
-1. Spend your time on the move that wins, not on the easy moves. `[C12 L59]`
-2. A queen that must guard two squares can be overloaded. `[C12 L59]`
-3. Give the check that helps you, not the check you have. `[C12 L59]`
-4. When the enemy can answer with a check, count your own king first. `[C12 L59]`
-5. A quiet move that threatens mate is harder to see than a check. `[C12 L59]`
-6. Say the words "checks, captures" to yourself before every move. It costs two seconds. `[C7 L6]`
-7. Verify again after the position changes. A tactic you saw ten moves ago may be gone. `[C7 L6]`
-8. When you win material, the checking moves of the opponent become more dangerous, not less. `[C7 L6]`
-9. In a long session, take a short break before the game where you are close to a goal. `[C7 L6]`
-10. A check on the diagonal of a queen and a bishop is easy to miss. Look at the long diagonals toward your king every move. `[C7 L12]`
-11. When you move a pawn in front of your king, the square behind it opens. `[C7 L12]`
-12. His check that wins nothing may still be the move that saves the game by gaining a tempo. `[C7 L12]`
-13. In time trouble, the scan for checks is the one step to keep. `[C7 L12]`
-14. Count the checks first. A check is the only move that cannot be ignored. `[C8 L3]`
-15. Say the move as a sentence: "it takes on d5 and nothing recaptures". The sentence is the safety check. `[C8 L3]`
-16. The most dangerous move is often the one you did not consider. `[C8 L3]`
-17. A safety check costs seconds. A blunder costs the game. `[C8 L3]`
-18. A quiet position can hide one check that wins. `[C8 L32]`
-19. The reply that takes your piece also gives up a square. `[C8 L32]`
-20. A rook on the third rank guards squares the queen may need. `[C8 L32]`
-21. If every reply loses, the first move is correct. `[C8 L32]`
-22. A capture can weaken your own square. `[C8 L98]`
-23. The back rank is your weakness too. `[C8 L98]`
-24. A defensive queen can save the whole line. `[C8 L98]`
-25. Calculate the opponent's check, not only your own. `[C8 L98]`
-26. A passed pawn wins only if it gets a free move. `[C8 L213]`
-27. A check that distracts a defender is worth more than one that attacks. `[C8 L213]`
-28. The new check after the distraction is the point. `[C8 L213]`
-29. Count the enemy's free moves: often there are none. `[C8 L213]`
+## The critical moment: the move that wins at once (course 12, lecture 59)
 
-## When to use it
+4. A move that wins at once is a critical moment: stop and look at it again two or three times, spending your time on the move that wins, not the easy moves, because the opponent has tactics too: write down your move and its threat, list every check, capture and threat he has in reply and ask which is faster than your idea. A check you can ignore is not a counter: when your mate is faster, his check changes nothing, but when he can answer with a check, count your own king first. The tempting capture is often the blunder: the move that traps a queen can leave a piece overloaded (a queen guarding two squares can be overloaded), so beware when a capture looks free and the game looks over, or when your queen is about to enter the attack. An intermediate move saves the idea: a tactic failing now often works after one more forcing move; keep the idea and change the move, since the same target usually has a second road, and when one reply is enough to stop you, look for a move that removes it. The back rank is weapon and danger: check your own before you start, especially when an enemy piece can reach it. Give the check that helps you, not the check you have; a quiet move threatening mate is harder to see than a check. Play only after the count is clean, and when it is not, take the safe win, not the beautiful one. Limit: the rule is not "never take": with a clean count the capture is best and a slow safe move can throw away the win; the time spent at that moment is cheap, because if the move works you have already won. `[C12 L59]`
 
-1. Run the five questions as a fixed habit after every opponent move, before you look at your own pieces. Ten seconds buys most of the game. `[C1 L35]`
-2. When nothing is attacked, assume preparation: what would he play if it were his move again? That is his plan (P8 [→U195]). `[C1 L35]`
-3. Use the same five questions on your OWN moves before you play them: if your move opens a line towards your own king, that is the answer, not the attack (P6 [→U105], K29 [→U102]). `[C1 L35]`
-4. If his move took a square that your plan needed, change the plan - not the square. Fighting for the same square three times is how plans die. `[C1 L35]`
-5. Scan for the remote threat on his side: which of his pieces has no job yet, and where would it go if you gave him three free moves? That piece is his plan, and you can usually stop it for one move now (L26 [→U152], L40 [→U153]). `[C1 L35]`
-6. When a capture looks free and the game looks over. `[C12 L59]`
-7. When your queen is about to enter the attack. `[C12 L59]`
-8. When the enemy has a piece that can reach your back rank. `[C12 L59]`
-9. When your king is uncastled and the centre can open, castle before you attack. `[C5 L4]`
-10. When you win a pawn in the opening, count the moves you still need to develop before you keep it. `[C5 L4]`
-11. When your pieces are developed and his king is in the centre, look for a check on an open line. `[C5 L4]`
-12. When one of your pieces is unprotected, cover it before you look for tactics. `[C5 L4]`
-13. When your queen stands on an open file or diagonal with an enemy rook or bishop, verify before you move her. `[C7 L6]`
-14. When you have just won a piece, look at every check before you collect the next pawn. `[C7 L6]`
-15. When your clock is low, keep the step and drop the calculation instead. `[C7 L6]`
-16. When you are two pawns up and about to attack, list his checks first. `[C7 L12]`
-17. When your king stands on the same file or diagonal as his queen, treat a check as certain and prepare an answer. `[C7 L12]`
-18. When you cannot find a plan, look for a check: it is the move that asks the opponent a question. `[C7 L12]`
-19. You are winning and the next move looks easy: check the opponent's replies anyway. `[C8 L3]`
-20. You are about to take a free pawn: count the checks first. `[C8 L3]`
-21. Your king is short of squares: list every check the opponent has. `[C8 L3]`
-22. You have a plan: ask what the opponent does while you carry it out. `[C8 L3]`
-23. Your candidate list is empty: run the checks again. `[C8 L32]`
-24. A check is also a capture: test it first. `[C8 L32]`
-25. The opponent's defender must move: look behind it. `[C8 L32]`
-26. Two pieces cover one square: look for the entry. `[C8 L32]`
-27. A forcing line wins material: count your own weak squares. `[C8 L98]`
-28. The opponent has a queen check: find your defence. `[C8 L98]`
-29. Your back rank is open: keep one piece on it. `[C8 L98]`
-30. The defence holds: take the piece. `[C8 L98]`
-31. The enemy pawn is one square from promotion: look for checks. `[C8 L213]`
-32. A check the bishop answers: look at the diagonal it leaves. `[C8 L213]`
-33. The defender steps away: check on the open line. `[C8 L213]`
-34. Every move is a check: the pawn waits. `[C8 L213]`
+## Forcing lines in practice: the quiet position, your own weakness, and defence by checks (course 8, lectures 32, 98, 213)
 
-## Limits, exceptions and contrary cases
-
-1. Defence first does not mean passive: when his move creates a weakness you can hit in one move, hitting it IS the defence (L22 [→U101], P8 [→U195]). And a threat you can meet by answering with a bigger threat is answered, not ignored. `[C1 L35]`
-2. The rule is not "never take". When the count is clean, the capture is the best move, and a slow safe move can throw away the win. The rule is only about the moment when the move looks winning: the time you spend there is cheap, because you have already won the game if the move works. `[C12 L59]`
-3. Safety first is not a licence to drift. A quiet move can lose when his attack is already faster; if his king is the one in the centre, the attack is the safe choice. The lecture's Queen's Gambit trap is lost for Black because he took the pawn, not because he attacked. `[C5 L4]`
-4. Verification is not a full calculation and it can be overdone. In mutual time trouble a player who checks everything loses on the clock, and when you are in check or the move is forced there is nothing to verify. It also fails against a move that is not forcing at all: a quiet threat can sit outside the three lists, so the list of threats must include mate threats and forks. `[C7 L6]`
-5. A check is not always good. A check that hangs a piece or drives the enemy king to a better square is worse than a quiet move, and players at a low level give too many checks. Use the scan to answer checks, not to give them. `[C7 L12]`
-6. The safety check is not a full calculation. It looks one move deep at the opponent's forcing moves. When the position is quiet and no check or capture exists, the check finds nothing and the time is better spent on the plan. The check also fails when it is done for show: in the So-Niemann game a piece was held over a square while the real point, the rook on f5, was missed. `[C8 L3]`
-7. The checklist is not a substitute for judgement. In a quiet position the checks often do nothing, and running the full list on every move costs clock time; the transcript admits that in a fast game the list has to be short. The value is the habit, not a promise that something is always there. `[C8 L32]`
-8. Counting your own weakness on every move costs time, and the defender often has no check at all. The transcript's line wins a knight because the queen covered f8. Without that cover, the same line loses by a back-rank mate. `[C8 L98]`
-9. The board image could not be matched to the spoken line: the checks the transcript names did not fit the squares of the image, and the colour of two pieces stayed open. So no example is taken from that position. The method above is what the lecture teaches. `[C8 L213]`
+5. Intuition is no reason to skip the list: say the position is quiet, then check every check anyway, since a quiet position can hide one winning check, and when your candidate list is empty run the checks again; the order does not change (checks, captures, major threats such as mate in one or two), and a check that is also a capture does two jobs and is the first candidate to test. After every forcing move, play each reply and name the square it stopped guarding, the new opportunity (the reply that takes your piece also gives up a square; when his defender must move, look behind it), and look for the other spices: the square two of your pieces cover (look for the entry) and the piece your move freed; a rook on the third rank guards squares the queen may need. Play the line to mate or a quiet position; if every reply loses, the first move is the move, and if he refuses the material, count material and attack before moving on. A check can create a weakness for you as well, so count both sides before you take: in the example the one check was the knight capture on f3, followed to the end; the reply was forced and so was the rook check on e1, then a capture gave a weakness of the last move on our own side, a8; the opponent's queen check on a8 was a real resource and a rook move gained nothing, and the line worked only because the queen on f8 covered the back rank. Method: follow the one check through the forced replies, name the square your capture weakens and the check he can give there, check your back rank and king (keep one piece on an open back rank; a defensive queen can save the whole line), keep the line only if the defence holds, then take the material. Defending against a big passed pawn (Black's pawn on d8, close to the eighth, with White a piece down after taking on f6, so the position looked bad): do not panic, calculate, stay positive, and list your checks first even in defence, a passed pawn being a warning, not a defeat. Of the two checks, the queen capture on h3 was dropped (the bishop took the queen, no weakness followed and the pawn still came: drop a check the enemy answers by a gaining capture); the check on f1 pulled the bishop off its diagonal for a moment, a distraction worth more than an attack, and that neglect gave a new check, the crushing queen check on e4 (look at the diagonal the answering bishop leaves and check on the open line). The whole attack ran with check, the bishop block, the capture on g2, the king to g1, then queen checks on e3 and f3, with the killer squares f2 and h2, and it was mate. The pawn never got its move because White never had a free move: a passed pawn wins only with a free move, so count the enemy's free moves (often none) and keep every move a check while the pawn waits. Limits: the checklist does not replace judgement: in a quiet position the checks often do nothing and running the full list every move costs clock time (in a fast game the list must be short), the value being the habit, not a promise; counting your own weakness every move costs time and the defender often has no check, but the knight-winning line works only because the queen covered f8, and without that cover it loses to back-rank mate; and in the passed-pawn example the board image could not be matched to the spoken line (the named checks did not fit the image's squares and two pieces' colours stayed open), so no example is taken from it and only the method is taught. `[C8 L32, C8 L98, C8 L213]`
 
 ## Examples
 
