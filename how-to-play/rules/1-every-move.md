@@ -449,201 +449,67 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U051](../../unified-course/lessons/part-04/U051-back-rank.md) The back rank
 
-- THE PATTERN: his king is on the eighth rank (first for you), trapped by his own pawns or pieces, and a rook or queen arrives on that rank with check - mate, because the king has nowhere to go (L62, L16). `[C1 L84]`
-- THE DEFENDER IS THE PROBLEM: usually one piece guards the entry square. `[C1 L84]`
-- THE STANDARD SEQUENCE: Qd8+ Rxd8 (forced), Rxd8 mate - the queen sacrifice pulls the defender onto the square where the rook wins (L41, L38). `[C1 L84]`
-- THE SECOND FORM: the rook checks first, the defender blocks with a piece, you take it, and the third piece delivers mate on the same rank (L16). `[C1 L84]`
-- THE THIRD FORM: two rooks and a lifted rook - the rank is entered by the piece he cannot take (R26, L51). `[C1 L84]`
-- THE DEFENCE IS ONE MOVE, MADE EARLY: luft (h3/g3) or a rook kept on the back rank (L62, R23). `[C1 L84]`
-- THE BOX COMES IN THREE FORMS, and the lecture shows all three: three of his own pawns; a pawn, a rook and a queen; or two pawns plus a square that one of your pieces already controls. `[C1 L84]`
-- THE DEFENDER OF THE RANK IS DEALT WITH IN FOUR WAYS, all of them already in the toolkit: PIN it (a bishop on the diagonal makes his rook unable to take on the eighth), DEFLECT it with a sacrifice, CUT it by interference, or DRAG the king away from it with a check. `[C1 L84]`
-- IF ONE ROOK GUARDS, DEFLECT IT: a sacrifice that drags it off the rank is cheaper than a mate you cannot find (L79). `[C1 L84]`
-- TWO ROOKS ON THE RANK is not mate but permanent paralysis: his heavy pieces never leave the back (L51). `[C1 L84]`
-- COUNT THE LUFT SQUARES BEFORE THE ATTACK, not after it has started (L35). `[C1 L84]`
-- A BACK RANK WITH NO AIR IS A MATE WAITING. Count the king's escape squares and the pieces that guard the rank. `[C5 L25]`
-- THE QUEEN SACRIFICE ON THE RANK DRAWS THE KING INTO THE OPEN. `[C5 L25]`
-- A PAWN CAN BE THE MATING PIECE. A back-rank mate does not need a queen. `[C5 L25]`
-- THE ATTACK NEEDS ONE DEFENDER TAKEN OFF THE RANK. That defender is the target of the sacrifice. `[C5 L25]`
-- AN ABSOLUTE PIN ON THE RANK IS ENOUGH. The pinned piece cannot come back to defend. `[C5 L25]`
-- THE PATTERN IS COMMON BECAUSE THE KING TRUSTS ITS PAWNS. Look for it in every game with a castled king. `[C5 L25]`
-- THE KING IS OFTEN ON THE BACK RANK. That is the default square after castling. `[C5 L179]`
-- HIS OWN PAWNS BLOCK HIM. Three pawns in front of the king are a cage, not a shelter. `[C5 L179]`
-- ONE PIECE ON THE FILE IS ENOUGH. A rook or a queen checks on the first rank and he cannot leave. `[C5 L179]`
-- THE LAST SQUARE IS THE WORK. Take the escape square and the mate is ready. `[C5 L179]`
-- WEAKNESSES OF THE LAST MOVE. His last move often opens the file or moves the piece that guarded the mate. `[C5 L179]`
-- IT COMES IN EVERY OPENING. The pattern does not need special pieces. `[C5 L179]`
-- WATCH YOUR OWN BACK RANK. You have the same weakness. `[C5 L179]`
-- THE BACK RANK IS WEAK EARLY TOO. It does not wait for the endgame. `[C5 L181]`
-- HIS ROOK MUST GUARD IT. When his rook leaves, the rank is open. `[C5 L181]`
-- THE KING HAS NO AIR. Pawns in front of him keep him there. `[C5 L181]`
-- ONE CHECK ENDS IT. A queen or a rook on the first rank mates. `[C5 L181]`
-- LOOK AT HIS LAST MOVE. The move that left the rank is the weakness. `[C5 L181]`
-- GIVE MATERIAL TO GET THERE. A rook for a mate is always good. `[C5 L181]`
-- COUNT HIS BLOCKS. If he has one, look for another way in. `[C5 L181]`
-- THE AIR SQUARE IS NOT ALWAYS SAFE. The square he made for his king can be attacked too. `[C5 L182]`
-- CHECK THE SQUARE, NOT ONLY THE RANK. One piece on the air square and the back rank mate works again. `[C5 L182]`
-- HIS PAWNS MUST STAY. The pawns in front of the king keep the cage. `[C5 L182]`
-- A CHECK CAN TAKE THE AIR. The first check covers the square and the second one mates. `[C5 L182]`
-- THE AIR SQUARE IS OFTEN WEAK. It is the square a pawn left. `[C5 L182]`
-- COUNT HIS DEFENDERS ON IT. One defender is enough to stop you. `[C5 L182]`
-- THE MATE IS STILL THERE. An air square only delays it by one move. `[C5 L182]`
-- HIS LAST MOVE OFTEN LEAVES THE RANK. That move is the weakness you use. `[C5 L183]`
-- THE QUEEN CAN BE THE ATTACKER. She mates on the first rank like a rook. `[C5 L183]`
-- HIS OWN PIECE BLOCKS HIM. The pawn on h4 or the knight on f6 holds him in. `[C5 L183]`
-- ONE ESCAPE SQUARE IS THE TARGET. Take it and the mate is ready. `[C5 L183]`
-- THE TRAP IS QUIET. The first move often only threatens the mate. `[C5 L183]`
-- IT IS NOT A CHECK. Look for the threat before the check. `[C5 L183]`
-- COUNT HIS DEFENCES. If one piece can block, look again. `[C5 L183]`
-- THE NET AND THE RANK WORK TOGETHER. The net takes the squares, the rank gives the mate. `[C5 L184]`
-- TAKE THE EXITS FIRST. Two or three squares closed and the mate is ready. `[C5 L184]`
-- THE PIECE THAT GUARDS IS THE TARGET. Hit it and the net opens. `[C5 L184]`
-- A DISCOVERY HELPS. Move one piece and the one behind attacks the rank. `[C5 L184]`
-- THE MATE IS ONE MOVE AWAY. If it needs three checks, it is not a net. `[C5 L184]`
-- HIS KING MUST NOT BE ABLE TO RUN. A king in the middle is not a net. `[C5 L184]`
-- THE ORDER IS FIXED. Squares first, the rank last. `[C5 L184]`
-- A CORRIDOR IS A LINE WITH LOCKED DOORS. The king is caught on a rank, a file or a diagonal. `[C5 L211]`
-- THE BACK RANK IS ONE CORRIDOR. It is the most common form of the same idea. `[C5 L211]`
-- THE SAME IDEA WORKS ON A FILE. A king on an open file has the same problem. `[C5 L211]`
-- IT WORKS ON A DIAGONAL TOO. The lecture's game mates along a diagonal corridor. `[C5 L211]`
-- THE CONCEPT GAINS INDEPENDENCE. A rule that covers ranks, files and diagonals is stronger than a rule for one rank. `[C5 L211]`
-- THE WALL CAN BE MADE OF PIECES. Pawns are not needed if the attacker's pieces cover the squares. `[C5 L211]`
-- NAME IT AND YOU SEE IT. The word corridor reminds you to look at every line. `[C5 L211]`
-- MOST PLAYERS CASTLE SHORT. That is the default the lecture describes. `[C5 L246]`
-- THE BACK RANK STAYS WEAK. The king needs one square, and often has none. `[C5 L246]`
-- F7 IS A DEFAULT TARGET. The lecture links it to the same idea. `[C5 L246]`
-- THE LONG DIAGONAL IS A DEFAULT. He calls it the diagonal of death. `[C5 L246]`
-- MANY GAMES END ON DEFAULTS. These are the downsides players accept without thinking. `[C5 L246]`
-- A CENTRAL QUEEN MOVE CAN SET IT UP. Here the queen comes to d5. `[C5 L246]`
-- CHECK THE BACK RANK FIRST. It is the cheapest weakness to test. `[C5 L246]`
-- A PAWN LEAVES A HOLE. The lecture's king has an escape square only while a pawn stays. `[C5 L253]`
-- THE ROOK CAN USE THE HOLE. When the pawn moves, the rook enters. `[C5 L253]`
-- TAKING ON THE FAR SIDE IS THE TEST. The lecture asks: take or not take? `[C5 L253]`
-- A DISCOVERED ATTACK OFTEN FOLLOWS. The capture opens a line to your queen. `[C5 L253]`
-- THE BACK RANK IS STILL THE TARGET. The missing pawn does not fix it. `[C5 L253]`
-- DEFENDING THE FIRST RANK IS AWKWARD. The lecture shows no easy way. `[C5 L253]`
-- CHECK THE BACK RANK EVERY MOVE. It is a default downside. `[C5 L253]`
-- AN OPEN CENTRE IS A TACTICAL SIGN. Lines are open in both directions. `[C5 L258]`
-- LOOSE PIECES APPEAR IN OPEN POSITIONS. Nothing guards them. `[C5 L258]`
-- THE BACK RANK STAYS WEAK. The lecture links the two downsides. `[C5 L258]`
-- THE FIRST RANK IS THE ENTRY. Count the guards there. `[C5 L258]`
-- A CAPTURE CAN REMOVE THE LAST GUARD. Then the rook enters. `[C5 L258]`
-- THE STRONGER THE MOVE, THE MORE DAMAGE. The lecture measures moves by how little he can repair. `[C5 L258]`
-- DETECT THE MOMENT. Then spend your clock time on the calculation. `[C5 L258]`
+- The back-rank mate: his king sits on the eighth rank (your first), the default square after castling, since most players castle short; his own pawns or pieces box it in, and a rook or queen (she mates on the rank like a rook) arrives on that rank with check: mate, because the king has nowhere to go [L62, L16]. Three pawns in front of the king are a cage, not a shelter, and the pattern is common exactly because the king trusts its pawns. The box comes in three forms, all shown: three of his own pawns; a pawn, a rook and a queen; or two pawns plus a square one of your pieces already controls; any of them counts as boxed in [L62, L35]; his own piece can be the wall, such as a pawn on h4 or a knight on f6. One piece on the file is enough, a pawn can be the mating piece, so the mate needs no queen and no special pieces; a back rank with no air is a mate waiting (count the escape squares and the pieces guarding the rank); it comes in every opening and is weak early too, it does not wait for the endgame. A missing pawn does not fix it: the back rank stays the target, and in open positions it goes together with loose pieces. `[C1 L84, C5 L25, C5 L179, C5 L181, C5 L183, C5 L246, C5 L253, C5 L258]`
+- The corridor generalises it: a corridor is a line with locked doors, the king caught on a rank, a file or a diagonal. The back rank is just the most common corridor; a king on an open file has the same problem, and the lecture's game mates along a diagonal corridor. The wall can be made of the attacker's pieces, no pawns needed. A rule that covers ranks, files and diagonals is stronger than one for one rank, and naming it (corridor) reminds you to look at every line. `[C5 L211]`
+- Back rank, f7 and the long diagonal (the diagonal of death) are defaults: downsides players accept without thinking, and many games end on them. A central queen move can set it up (here the queen comes to d5). The back rank is the cheapest weakness to test, so check it first and every move; defending the first rank is awkward and the lecture shows no easy way. Watch your own back rank: you have the same weakness. `[C5 L179, C5 L246, C5 L253]`
+- Usually one piece guards the entry square, so the tactic is really a removal: sacrifice, deflect or overload that guard, then the check lands [L73, L37]; the piece that guards is the target, hit it and the net opens. The guard is dealt with in four ways, all already in the toolkit: pin it (a bishop on the diagonal makes his rook unable to take on the eighth; an absolute pin on the rank is enough, the pinned piece cannot come back), deflect it with a sacrifice (cheaper than a mate you cannot find), cut it by interference, or drag the king away with a check [L75, L79, L38, L87]. His rook must guard the rank, and when it leaves the rank is open; a capture can remove the last guard, then the rook enters; the first rank is the entry, so count the guards there. Give material to get there: a rook for a mate is always good. `[C1 L84, C5 L25, C5 L181, C5 L184, C5 L258]`
+- The three forms. First, the standard queen sacrifice: Qd8+ Rxd8 (forced), Rxd8 mate, pulling the defender onto the square where the rook wins [L41, L38]; the queen sacrifice on the rank draws the king or guard into the open and the rook or pawn finishes. Second, the rook checks first, the defender blocks with a piece, you take it, and the third piece mates on the same rank [L16]. Third, two rooks and a lifted rook: the rank is entered by the piece he cannot take [R26, L51]. Even when not mate, two rooks on the rank mean permanent paralysis: his heavy pieces never leave the back [L51]. `[C1 L84, C5 L25]`
+- The defence is one move, made early: luft (h3/g3) or a rook kept on the back rank [L62, R23]; so count the luft squares before the attack, not after it has started [L35], and count his blocks (if he has one, look for another way in). The air square is not always safe: it is the square a pawn left, often weak, and can be attacked; check the square, not only the rank. One piece on the air square and the mate works again; one defender on it is enough to stop you; a check can take the air, the first check covering the square and the second mating. His pawns must stay to keep the cage; an air square only delays the mate by one move. A pawn leaves a hole: the king has an escape square only while a pawn stays, and when the pawn moves the rook can use the hole. The last square is the work: one escape square is the target, take it and the mate is ready. `[C1 L84, C5 L179, C5 L181, C5 L182, C5 L183, C5 L253]`
+- Look at his last move: it often leaves the rank, opens the file or moves the piece that guarded the mate, and that move is the weakness you use. Taking on the far side is the test (take or not take?), and a discovered attack often follows, the capture opening a line to your queen. `[C5 L179, C5 L181, C5 L183, C5 L253]`
+- The trap is often quiet: the first move only threatens mate and is not a check, so look for the threat before the check. The net and the rank work together: the net takes the squares, the rank gives the mate; take the exits first (two or three squares closed and the mate is ready), the order is fixed, squares first, the rank last. A discovery helps: move one piece and the one behind attacks the rank. The mate must be one move away (if it needs three checks it is not a net), and his king must not be able to run: a king in the middle is not a net. `[C5 L183, C5 L184]`
+- An open centre is a tactical sign: lines are open in both directions and loose pieces appear because nothing guards them. Measure a move by how little he can repair (the stronger the move, the more damage); detect the moment, then spend your clock time on the calculation. `[C5 L258]`
+- Step 1: Note the open files and diagonals and where his king stands; find the line (rank, file or diagonal) where it must stand, and his loose pieces and weak squares. `[C5 L179, C5 L211, C5 L246, C5 L258]`
+- Step 2: Find the squares his king needs or would use, his air square, and the square his last pawn move left. `[C5 L182, C5 L183, C5 L184, C5 L253]`
+- Step 3: See whether his back rank is guarded: count his back-rank guards and the defenders of the air square. `[C5 L181, C5 L182, C5 L246]`
+- Step 4: Take or cover the squares his king can use, one move each, with a quiet move or a check, until every square on the line is covered. `[C5 L179, C5 L182, C5 L183, C5 L184, C5 L211]`
+- Step 5: Find the forcing move that removes a guard, see if a rook can use the hole, calculate the discovered line, and find the check that lands on the back rank. `[C5 L181, C5 L184, C5 L246, C5 L253, C5 L258]`
+- Step 6: Check his blocks and escape squares, drive him onto the line with check, and give the check on the back rank. `[C5 L179, C5 L181, C5 L211]`
+- Step 7: Mate along the line when he has no square and no block, or take the material behind it. `[C5 L179, C5 L181, C5 L182, C5 L184, C5 L211, C5 L246, C5 L253, C5 L258]`
+- Look at his first rank after every move, and at your own at the same time: when both kings are exposed, whoever moves first usually wins [L62]; every time his king castles, note its rank and the squares his own pawns took away, a permanent mate net waiting for one check [L35, L29]. Do not trade your last back-rank defender. `[C1 L84, C5 L179, C5 L183, C5 L246]`
+- The triggers: his king has castled and sits on the first rank behind three unmoved pawns that cannot move, with no air (look at the back rank first); his rook has left the first rank (watch for it, then count the sacrifices there); his h- or g-pawn or another pawn has moved and opened his king (look at the square that pawn left and ask what it weakened). `[C5 L25, C5 L179, C5 L181, C5 L182, C5 L184, C5 L211, C5 L246, C5 L253]`
+- Count before you start: the king's escape squares, the defenders of the air square and of his first rank, his blocks, and the guards of the entry square; the sacrifice only works if the guard is forced to take [L19, L22]. `[C1 L84, C5 L182, C5 L184, C5 L246, C5 L258]`
+- Prefer the queen-sacrifice version: Qd8+ is the most common winning move in club chess and a simple count of defenders [L75, L37]; when you can give the queen (or win the rank with a sacrifice) for the mate, check that the pawn or piece that follows gives check. If his rook on the eighth is pinned by your bishop, take the pinned guard: the sacrifice wins without counting, the mate is one move away [L75, L30]. `[C1 L84, C5 L25, C5 L179, C5 L181]`
+- Close the exits, then use the rank: take his escape square (a bishop can cut it, a knight or bishop can reach it, your queen can check from a distance), then check or mate on the rank. `[C5 L179, C5 L182, C5 L183, C5 L184]`
+- Attack or capture the piece that guards the mate; look for it when his pieces are overloaded or his queen must defend the rank. Find a rook or queen that can reach the first rank through a clear entry square (your rook reaching the back rank, your bishop controlling the diagonal for a diagonal corridor). `[C5 L181, C5 L182, C5 L184, C5 L211, C5 L246, C5 L253, C5 L258]`
+- For corridors: look for a king with one line of escape, count the squares on it, and use the piece that covers all of them. `[C5 L211]`
+- Look for discoveries: when a discovered attack is ready or a capture opens a line, check his queen's line after the capture. `[C5 L184, C5 L253]`
+- A mate threat is a forcing move and often wins a piece (win a piece and the game); do not take a pawn when the mate is there. It works best when his pieces are far away and the centre is open, so look at the open files and diagonals first. `[C5 L181, C5 L183, C5 L184, C5 L258]`
+- One free square is enough: a king with luft or one safe air square is not mated, and the sacrifice is a queen or piece for nothing [L62, L34]; the weakness is a target only when every escape is covered and the air square is not properly guarded, so make the air square safe for you first (otherwise look for another weakness), and a corridor with one open door is no corridor. If his rook can stay on the rank your check is met by a capture [R23]; a missing pawn is no weakness while his rook still guards the rank (look at the guards, not the hole); if he can block the check or make air, or his pawns and pieces cover the file in the middlegame, the check is only a check, so count his blocks first; a net that leaves the first rank guarded is only a threat (count his guards on the mate square), and a threat he can meet lets him defend. An open centre helps the side with more active pieces: check who has the initiative before you attack. `[C1 L84, C5 L25, C5 L179, C5 L181, C5 L182, C5 L183, C5 L184, C5 L211, C5 L246, C5 L253, C5 L258]`
 
 ## [U052](../../unified-course/lessons/part-04/U052-promotion-tactics.md) Promotion tactics: help the pawn home
 
-- A PASSED PAWN ON THE SEVENTH IS A THREAT THAT WINS MATERIAL WITHOUT MOVING. `[C1 L85]`
-- THE TACTICS ARE ALL ABOUT THE LAST OBSTACLE: one pawn, one piece, one square stands between you and a queen - so the whole lesson is how to remove it (L72). `[C1 L85]`
-- REMOVE THE GUARD BY SACRIFICE: a bishop given for the pawn that controls the promotion square is a straight trade of 3 for a queen (L19, L41). `[C1 L85]`
-- PIN OR DEFLECT THE BLOCKADER: a bishop pinned in front of the pawn cannot take it, and the pawn simply walks past (L75, L37). `[C1 L85]`
-- CLEAR THE FILE BY GIVING A PAWN: sacrifice the neighbouring pawn to open the path, and the promotion becomes unstoppable (L33, L46). `[C1 L85]`
-- PROMOTE WITH CHECK WHENEVER POSSIBLE, and choose the RIGHT piece: a queen that stalemates is a draw, a rook or a knight that wins is a win (L59, L11). `[C1 L85]`
-- ONE GUARD, ONE PROBLEM. Find the piece that stops the pawn, and the tactic writes itself. `[C12 L54]`
-- REMOVE THE GUARD. Take it, or take the piece that defends it, and the pawn runs. `[C12 L54]`
-- DEFLECT THE GUARD. A check or an attack on a big piece drives the guard off the square that it must hold. `[C12 L54]`
-- CLEAR THE ROAD WITH A CHECK. A sacrifice on the promotion square or beside it wins the tempo you need. `[C12 L54]`
-- THE ROOK IS THE WORST GUARD. A rook on the file stops the pawn from in front; drive it away with a pin or a deflection. `[C12 L54]`
-- PROMOTE WITH CHECK OR MATE. The new queen is strongest when it arrives with a check. `[C12 L54]`
-- TWO PASSED PAWNS BEAT ONE GUARD. One guard cannot stop both threats. `[C12 L54]`
-- THE PAWN GIVES A SACRIFICE A PURPOSE. Material comes back when the pawn queens. `[C5 L99]`
-- THE SACRIFICE IS USUALLY A ROOK FOR A PAWN. The pawn in front of the king is worth more than the rook. `[C5 L99]`
-- THE PAWN ON THE SEVENTH IS THE ENGINE. The mate often comes from the squares it takes. `[C5 L99]`
-- THE DEFENDER MUST TAKE. If he does not, the pawn queens. `[C5 L99]`
-- THE PAWN'S FRIEND IS THE POINT. The other rook, the bishop or the knight gives the mate. `[C5 L99]`
-- THE PAWN IS ALSO A MATING UNIT. A pawn on f6 covers the g7 square. `[C5 L99]`
-- THE SACRIFICE MUST BE CALCULATED. The pawn is not always enough. `[C5 L99]`
-- The position was a race: both sides pushed a pawn to queen. The side that queens first wins, and one tempo decides it. `[C8 L110]`
-- The pawn move to a6 was the key. It put the pawn one move from the promotion square, and it also stopped the opponent's pawn. `[C8 L110]`
-- The line had to be counted to the end: the pawn on h3, the white pawn on a7, the black pawn on h2, and then a new queen to stop the last pawn. `[C8 L110]`
-- So one move did two jobs: it queened and it stopped the other queen. `[C8 L110]`
-- That is a multi-purpose move in an endgame, and it is the reason the ending was won. `[C8 L110]`
-- Count the opponent's pawn as carefully as your own. `[C8 L110]`
-- White had a far advanced pawn on f7 and a check was available. `[C8 L196]`
-- The queen promotion was tried: the king took, and the rook came to f7 for mate. `[C8 L196]`
-- But a promotion to a bishop also worked, and it was stronger. `[C8 L196]`
-- That made a double check: the new bishop on f8 and the rook on b7 check together. `[C8 L196]`
-- If the king went to h8, the bishop mated on g7. If the king took on f8, the square f7 was free, and the rook mated on f7. `[C8 L196]`
-- So giving the pawn away was the point. The pawn opened a line and left a square for the rook. `[C8 L196]`
-- The pawn check on e7 was tested first. The bishop took the pawn, and the weakness on e5 could not be used. `[C8 L255]`
-- The queen capture on f6 was kept. It took the defender of e7 and gave the queen for a rook. `[C8 L255]`
-- Black had one good answer, the rook capture on f6, so the replies were limited. `[C8 L255]`
-- The pawn check on e7 then came with a threat to queen on e8, and the pawn was a dangerous passed pawn. `[C8 L255]`
-- The king could not go to e8, because a white bishop looked at that square. `[C8 L255]`
-- The pawn queened on e8 with mate. The transcript calls the line very neat. `[C8 L255]`
-- A check can be a sacrifice that promotes a pawn. `[C8 L283]`
-- Qh1+ forces Kxh1, the only move. `[C8 L283]`
-- c1=Q+ is check and promotes the pawn. `[C8 L283]`
-- The new queen on c6 (or h1) keeps checking. `[C8 L283]`
-- The killer common square (h1) is the key. `[C8 L283]`
-- Rook b1+ is a follow-up if the king goes to g1. `[C8 L283]`
-- Kd5 Ne7+ Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q wins (black to play). `[C8 L367]`
-- Kd5 is a king move that avoids panic. `[C8 L367]`
-- f1=Q is the final blow. `[C8 L367]`
-- A king move can be stronger than a check. `[C8 L367]`
-- The king is in a cage; the threat is forced. `[C8 L367]`
-- The opponent resigned. `[C8 L367]`
-- Qg4+ Kh7 Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates. `[C8 L394]`
-- Qg4+ is a check that creates a weakness. `[C8 L394]`
-- g8=Q+ is the final blow. `[C8 L394]`
-- A check that creates a weakness is very strong. `[C8 L394]`
-- The king is in a cage; the checks are forced. `[C8 L394]`
-- f3+ Qxf3 Qe6+ Kh5 Qf5++ mates. `[C8 L405]`
-- f3+ is a check that creates a weakness. `[C8 L405]`
-- Qf5++ is the final blow. `[C8 L405]`
-- Rf2 c2 Ba3 c1=Q Rxb2 wins. `[C8 L412]`
-- Rf2 is a major threat (not a check). `[C8 L412]`
-- Rxb2 is the final blow. `[C8 L412]`
-- A major threat can be stronger than a check. `[C8 L412]`
-- e5 Qc5 Qf6+ Kd7 e6+ wins. `[C8 L418]`
-- e5 is a major threat (not a check). `[C8 L418]`
-- e6+ is the final blow. `[C8 L418]`
+- A passed pawn on the seventh is a threat that wins material without moving: pieces must stop it, and the squares they leave are the real profit [L44, P9]; a pawn on the seventh is worth a rook, so spend a rook to help it. The pawn gives a sacrifice a purpose: material comes back when it queens, and the usual sacrifice is a rook for a pawn, because the pawn in front of the king is worth more than the rook. The pawn on the seventh is the engine: the mate often comes from the squares it takes, it is itself a mating unit (a pawn on f6 covers g7), the defender must take or it queens, and its friend (the other rook, the bishop or the knight) gives the mate. The sacrifice must still be calculated; the pawn is not always enough. `[C1 L85, C12 L54, C5 L99]`
+- The tactics are all about the last obstacle: one pawn, one piece or one square stands between you and a queen [L72]; one guard, one problem, find the piece that stops the pawn and the tactic writes itself. Remove it: take the guard or the piece that defends it (a bishop given for the pawn that controls the promotion square is a straight trade of 3 for a queen) [L19, L41]. Deflect it: a check or an attack on a big piece drives it off the square it must hold; pin it (a bishop pinned in front of the pawn cannot take it, and the pawn walks past) [L75, L37]; the rook on the file in front of the pawn is the worst guard, drive it away with a pin or deflection. Clear the road: give the neighbouring pawn to open the path [L33, L46], or sacrifice with check on or beside the promotion square to win the tempo; a queen sacrifice on the eighth often clears the file. Two passed pawns beat one guard, which cannot stop both threats. `[C1 L85, C12 L54]`
+- Promote with check or mate whenever possible (the new queen is strongest arriving with check; after promotion look for the mate at once, the queen is new on the board), and choose the right piece: a queen that stalemates is a draw, a rook or knight that wins is a win [L59, L11]; underpromotion wins some games, a knight giving check, a rook avoiding a stalemate trick. Keep your king near the pawn so the checks must end. `[C1 L85, C12 L54]`
+- Note the pawn near his king; name the square where it promotes and the piece that guards it (before pushing to the seventh ask what stops the last step: a pawn, a piece on the promotion square, or a piece controlling it, and attack that one thing [L35, L40]). `[C1 L85, C12 L54, C5 L99]`
+- Ask which tactic moves that piece (take it, deflect it, or block it) and find the sacrifice that takes the defender; give up material if the pawn then runs, but give the rook, not the pawn. `[C12 L54, C5 L99]`
+- Calculate the checks that follow, check the promotion comes with check or mate, count the squares the pawn covers near his king and find which piece gives the mate; mate with the piece the pawn has freed. If the guard stays, use the second pawn. `[C12 L54, C5 L99]`
+- Use the promotion threat as a decoy: the pawn need not promote, the piece that must stop it is not defending his king [L37, L71]. Count the promotion as material: a pawn on the seventh with a clear path is a queen, and a piece sacrificed to stop it is a piece lost [L18, L34]. Check the choice of piece every time the promotion square is next to his king or his last piece [L59]. `[C1 L85]`
+- Look for it when he has one piece in front of the pawn, when your rook or queen can reach the eighth with check, when two pawns on the seventh give two threats, when a pawn stands on f6 (mate on g7), when his king is boxed in (give the rook), and when the pawn is attacked (use it first); when the checks fail, keep the pawn. `[C12 L54, C5 L99]`
+- A pawn on the seventh blockaded by a knight and covered twice is worth a pawn, not a queen: the obstacle must be removable [L44, L34]; a sacrifice that leaves the pawn blockaded is only material lost, so check the blocking square first. Do not push to the seventh if the queue behind is blocked: three pawns on one file promote once [P2]. A promotion that costs too much is a loss: if the guard is safe and your sacrifice does not force mate, the pawn dies and the game with it; and a new queen that gives check to your own king is no queen at all, so count the checks after the promotion before you give the piece. `[C1 L85, C12 L54, C5 L99]`
+- Pawn race (lecture 110): both sides pushed a pawn to queen; the side that queens first wins and one tempo decides it. The key was the pawn move to a6, one move from promotion and also stopping the opponent's pawn; the line had to be counted to the end (the pawn on h3, the white pawn on a7, the black pawn on h2, then a new queen to stop the last pawn), so one move queened and stopped the other queen, a multi-purpose endgame move that won. Procedure: count the moves each pawn needs, find the move that gains a tempo for you and loses one for him, play the line to the end move by move, check the new queen can stop the other pawn, do not stop at the first promotion, write down the result. Tips: count the opponent's pawn as carefully as your own; count moves, not material; pushing your pawn can take a square from his; a new queen must stop the pawn, not only appear; count the king too; when the line is short, calculate it to the end; when one pawn move helps you and hurts him, play it. Limit: such a move can also take a square from your own king, the count can be wrong by one move (the transcript's line is a simple win), and when both sides queen the piece on the board decides, not the count. `[C8 L110]`
+- Underpromotion with double check (lecture 196): White had a pawn on f7 and a check was available; the easy f8=Q worked (the king took, and the rook came to f7 for mate), but promoting to a bishop was stronger: the pawn left f7, so the rook on b7 checked the king on g7 together with the new bishop on f8, a double check no piece can block. If Kh8, the bishop mated on g7; if Kxf8, f7 was free and the rook mated there. Giving the pawn away opened a line and left a square for the rook. Procedure: list the checks (promotions are checks), look at the square the pawn leaves and which piece it frees, choose the most forcing check, check every king reply, mate with the freed piece or on the freed square. Tips: a moving pawn can free a line behind it; two checks cannot be blocked by one move; the queen is not always the best promotion; a promoted piece can be given away if mate follows; one step from promotion, list all four pieces; with a rook behind the pawn look at the line; with two king squares find a mate for each. Limit: the bishop is strong only because the double check forces the king; elsewhere the new bishop can be taken and the queen is better. `[C8 L196]`
+- Removing the guard of the promotion square (lecture 255): the pawn check e7 tested first failed, the bishop took and e5 could not be used; so Qxf6 took the defender of e7, the queen for a rook; Black's one good answer was Rxf6, then e7+ came with the threat of e8, the king could not go to e8 (a white bishop saw it) and had to go to d7, and the pawn queened on e8 with mate, a very neat line. Procedure: test the pawn check, find the guard of the square you need, take it with a sacrifice, walk the pawn forward with check, queen with mate. Tips: a pawn on the sixth wants e7 or f7; the guard of the promotion square is the target; take the king's square with a bishop; a queen for a pawn is a good trade when the pawn queens; if the pawn check fails remove the guard first, if a knight blocks the promotion square give the queen, if the king has no square queen with mate. Note: the bank's record for puzzle id 760 holds a different board; its FEN sits one record back, in puzzle 741, where the line mates; example 1 uses that position. `[C8 L255]`
+- Sacrifice that opens the promotion (lecture 283): Qh1+ forces Kxh1, the only move, then c1=Q+ promotes with check (the pawn on c2 was one step from queening; the check made it happen), and the new queen keeps checking from c6 or h1; the killer common square h1 is the key, covered by the queen after promotion. If Kg1, Rb1+ and Qh1; if Kf1, Qh1. Use it when a pawn is one step from queening and the king blocks it, a check can force the king to take and open the square, his king has few safe squares, and a rook can support the new queen. Limit: it only works if the new queen really checks; if the king can block or take the pawn the sacrifice loses, and the second example shows a promotion that looked winning but the opponent covered the square. `[C8 L283]`
+- A quiet king move (lecture 367, Black to play): after listing checks and captures (none convincing) and major threats, Kd5, a king move that avoids panic, then Ne7+ (forced) Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q, the final blow, wins; the opponent resigned. The king moved to safety, his king is in a cage with no escape, the threat is forced, a queen is ready to promote: a king move can be stronger than a check. Verify the gain. Limit: it only works if the threat is real; if he can block or move the king it only spends time, and the second example shows a king move that looked winning but the opponent escaped. `[C8 L367]`
+- Checks that create a weakness (lectures 394 and 405): Qg4+ Kh7 (forced) Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates: Qg4+ creates a weakness of the last move (g4), a queen can create one, the king is in a cage, the checks are forced and a queen is ready for the final square; prefer the check that creates the weakness, check every reply is forced, judge the final position and verify the mate. Likewise f3+ Qxf3 (forced) Qe6+ Kh5 Qf5++ mates: the pawn check f3+ creates the weakness. Limit: the weakness must be exploitable; if he can cover the square or check first, the check only spends time (the second example shows one that looked like it created a weakness but the opponent escaped). `[C8 L394, C8 L405]`
+- Major threats stronger than a check (lectures 412 and 418): Rf2 (a threat, not a check, the rook creating a weakness) c2 (forced) Ba3 c1=Q Rxb2 wins, with a bishop ready for the final square; e5 (a threat, not a check, creating a weakness) Qc5 (forced) Qf6+ Kd7 e6+ wins. List major threats, play the one that creates a weakness and follow the line. Limit: a major threat only works if he cannot defend; if he can block or move the king it only spends time, and the second example shows a threat that looked winning but the opponent escaped. `[C8 L412, C8 L418]`
 
 ## [U053](../../unified-course/lessons/part-04/U053-underpromotion.md) Under-promotion: which piece to make
 
-- PROMOTION IS A CHOICE, NOT A REFLEX. A queen is right almost always - and the "almost" is where games are thrown away (L3). `[C1 L59]`
-- THE TRAP IS STALEMATE: a new queen can take away every square around his king without giving check, and the game is a DRAW with a queen on the board (L11). `[C1 L59]`
-- SO CHECK THE KING'S SQUARES BEFORE YOU CHOOSE. If the queen stalemates him, promote to a ROOK: it controls the same lines, still wins K+R by the methods of L14, and gives him a square to move to. `[C1 L59]`
-- SOMETIMES THE ANSWER IS A KNIGHT: a knight arriving with CHECK can fork the king and the last defender, winning outright where a queen would be captured or would only draw (L9). `[C1 L59]`
-- A BISHOP is almost never the answer - it cannot win on its own and it cannot mate a bare king - but it can be the piece that avoids stalemate when a rook would leave a fortress (L12, L18). `[C1 L59]`
-- THE RULE: promote to the piece that WINS, not to the piece that is biggest. `[C1 L59]`
-- DO NOT HURRY: improve everything before the irreversible pawn push (L63). `[C1 L59]`
-- THE RULE ABOVE HAS A NAME, SHERESHEVSKY'S LAW, and a condition: it applies when he has no counterplay. `[C1 L59]`
-- THE SAME PRECISION WINS 0.00 ENDINGS: stalemate nets and zugzwang construction are weapons, not accidents. `[C1 L59]`
-- THE KNIGHT IS THE COMMON ONE. A knight promotion gives a check that a queen cannot give on that square. `[C12 L55]`
-- THE CHECK IS THE POINT. A quiet queen often loses a tempo; a knight check wins one. `[C12 L55]`
-- THE ROOK AND THE BISHOP ARE FOR STALEMATE. A queen covers more squares, and that can be too much: the enemy king has no legal move and the game is a draw. `[C12 L55]`
-- A ROOK DOES NOT COVER THE DIAGONALS. When the enemy king needs one square to move to, the weaker piece is the winner. `[C12 L55]`
-- THE MATE COMES FIRST. A knight that mates in two is better than a queen that needs five moves. `[C12 L55]`
-- THE PAWN IS STILL A PAWN. Promote late, when the checks and the threats are ready. `[C12 L55]`
-- THE SECOND PAWN SAVES THE FIRST. Two threats beat one guard. `[C12 L55]`
-- FIRST, FIND THE PROMOTION SQUARE. Then look at the piece that stops the pawn. `[C12 L56]`
-- COUNT THE CHECKS. A promotion with a check is worth more than one without. `[C12 L56]`
-- ASK WHAT THE NEW PIECE MUST COVER. If a queen covers too much and stalemate follows, take the weaker piece. `[C12 L56]`
-- LOOK AT THE BACK RANK. A new queen can leave your own king open. `[C12 L56]`
-- A SACRIFICE BEFORE THE PROMOTION IS NORMAL. The pawn is the real attacker. `[C12 L56]`
-- FIND THE MATE FIRST. The promotion is only the road to it. `[C12 L56]`
-- TAKE YOUR TIME. The wrong piece type loses a won game. `[C12 L56]`
-- A PAWN CAN BECOME ANY PIECE. It does not have to be a queen, and a knight is sometimes stronger. `[C5 L167]`
-- THE KNIGHT GIVES CHECKS A QUEEN CANNOT. Some squares need a knight, so the knight is the right choice. `[C5 L167]`
-- IT AVOIDS STALEMATE. A queen often leaves him no move and the game is a draw; a rook or a knight keeps the game going. `[C5 L167]`
-- PROMOTION IS FORCING. A pawn that queens gives a check, so his reply is fixed and your attack continues. `[C5 L167]`
-- CHECK ALL THE CHECKS. Look at each promotion square and ask which piece helps the next check. `[C5 L167]`
-- THE INTERFACE DEFAULTS TO A QUEEN. On fast sites you must choose the other piece on purpose. `[C5 L167]`
-- THE MATERIAL IS STILL WON. Under-promotion gives you a piece and the attack, so you lose nothing. `[C5 L167]`
-- PROMOTE TO FORCE THE ISSUE. The new piece gives a check, so he must answer and you keep the move. `[C5 L168]`
-- IT STOPS HIS CHECKS. A queen of yours would let him check your king; the knight does not. `[C5 L168]`
-- THE KNIGHT COVERS THE EXIT. The new knight takes the square his king would use. `[C5 L168]`
-- LOSSES DO NOT COUNT. You give a rook to keep the attack, because the mate comes first. `[C5 L168]`
-- COUNT THE REPLIES. A promotion with check leaves him one answer, and your next move is then ready. `[C5 L168]`
-- THE ATTACK MUST BE BY FORCE. If he has a quiet defence, the promotion is too slow. `[C5 L168]`
-- THE MATE IS THE GOAL. Every check must take a square from his king. `[C5 L168]`
-- THE KNIGHT MAY BE MISSING. You can create one by promotion. `[C5 L223]`
-- PROMOTE TO A KNIGHT. Not a queen, not a rook, not a bishop. `[C5 L223]`
-- THE CHECK DRIVES HIM TO THE BACK RANK. That is the first step. `[C5 L223]`
-- THE DISCOVERED CHECK COMES NEXT. The knight moves and opens a line. `[C5 L223]`
-- THE ROOK MATES ON THE EDGE. It mates on f8 or h8, and the knight guards it. `[C5 L223]`
-- A QUEEN WOULD ONLY CHECK. The lecture says a queen gives checks and no more. `[C5 L223]`
-- VISUALIZE THE SHAPE. The hook must be in your mind before the game. `[C5 L223]`
+- Promotion is a choice, not a reflex: a pawn can become any piece, and a queen is right almost always; the "almost" is where games are thrown away [L3]. The rule: promote to the piece that wins, not the biggest one; material value is a reference [L18], mate and stalemate are facts. The mate comes first: find it first, the promotion is only the road to it, and a knight that mates in two is better than a queen that needs five moves. Under-promotion still wins the material: you get a piece and the attack, so you lose nothing. On fast sites the interface defaults to a queen, so choose the other piece on purpose. `[C1 L59, C12 L55, C12 L56, C5 L167]`
+- The trap is stalemate: a new queen covers more squares, can take away every square around his king without giving check, and the game is a draw with a queen on the board [L11]; a queen that stalemates is worth less than a rook that wins. So check the king's squares first and ask what the new piece must cover: if the queen stalemates, promote to a rook (or a bishop): a rook controls the same lines, does not cover the diagonals, still wins K+R by the methods of L14, and leaves him a square, because when his king needs one square to move to the weaker piece wins. A bishop is almost never the answer (it cannot win on its own or mate a bare king) but it can avoid stalemate where a rook would leave a fortress [L12, L18]; the rook and bishop promotions are for stalemate. `[C1 L59, C12 L55, C12 L56, C5 L167]`
+- The knight is the common underpromotion: it gives checks a queen cannot give on that square, so some squares need a knight. Arriving with check it can fork the king and the last defender, winning where a queen would be captured or only draw [L9]. The check is the point: a quiet queen often loses a tempo, a knight check wins one; promotion with check is forcing, his reply is fixed, and you keep the move and the attack. The new knight can also cover the exit square his king would use, and it stops his checks: a queen of yours might let him check your king, the knight does not. Every check must take a square from his king, since the mate is the goal; losses do not count, you give a rook to keep the attack because the mate comes first. Count the checks: a promotion with check is worth more than one without and leaves him one answer, with your next move ready; check each promotion square and which piece helps the next check. `[C1 L59, C12 L55, C12 L56, C5 L167, C5 L168]`
+- Do not hurry: the pawn is still a pawn, so promote late, when the checks and threats are ready, and improve everything before the irreversible push [L63]. This is Shereshevsky's law, with a condition: it applies when he has no counterplay; with counterplay the waiting moves are not free and the push comes first [L56, L63]. Take your time: the wrong piece loses a won game. A sacrifice before the promotion is normal, because the pawn is the real attacker, and the second pawn saves the first: two threats beat one guard. Look at the back rank too: a new queen can leave your own king open. `[C1 L59, C12 L55, C12 L56]`
+- The same precision wins 0.00 endings: stalemate nets and zugzwang construction are weapons, not accidents; before accepting a draw, look for the underpromotion, the waiting move, and the net that leaves him no legal move that does not lose [L56, L69, L86]. `[C1 L59]`
+- Find and name the promotion square and the piece that stops the pawn (the guard), and find the move that removes or deflects it. `[C12 L56, C5 L167]`
+- Ask what the new piece must do (give check, mate, or stop a stalemate); look at the squares his king has left and count its legal moves after the promotion: if "none, and he is not in check", pick another piece [L11]. If a queen gives stalemate take a rook or bishop; if his king can run from a queen check take a knight; ask what a knight would do that a queen cannot; list the checks each new piece gives and choose queen, knight, rook or bishop, the one that keeps the attack alive. `[C1 L59, C12 L55, C12 L56, C5 L167]`
+- Look at the move order and the enemy's checks: the check comes first, the promotion second; play the forcing move first, choose the piece that gives check, count his one reply and follow it. `[C12 L55, C12 L56, C5 L168]`
+- Find the pawn that can promote with check, choose the piece that covers a square, then keep the checks going to the end and find the mate (or the material win) with the pieces you have left. `[C12 L55, C12 L56, C5 L167, C5 L168]`
+- Under-promote to a rook whenever the queen's extra power is not needed to win: a rook cannot stalemate by accident in the same way, and K+R is a technique you know [L14, L15]; a queen that gives stalemate is a draw, not a win. Look for the knight check: if his king and his last rook or queen stand on squares a knight can fork, promotion with check is usually the fastest win [L9]; a knight on the eighth rank checks a king a queen cannot reach. Count the defenders before promoting next to his king: a queen that is captured is not a queen [L19, L17]. The pawn on the seventh often wins by a sacrifice, not a push. `[C1 L59, C12 L55, C12 L56]`
+- The triggers: the queen promotion would give stalemate; a knight check starts a mate or wins a tempo, or his king has one square and a knight covers it; the mate needs a piece covering other squares, or must come before the queen; the promotion needs a check to work; the checks must continue; his king is short of squares and the mate is near; your own king must not be checked; you can give a piece for the attack; your pawn is one square from the end. Use the test positions as a check of your own eye (queen or under-promotion): in a test every position has one best move, find it before you move. `[C12 L55, C12 L56, C5 L167, C5 L168]`
+- When the knight for a mate is missing, create one by promotion: with a pawn on the seventh, promote to a knight (not a queen, rook or bishop); the check drives him to the back rank, then the knight moves with a discovered check, opening a line, and the rook mates on the edge, on f8 or h8, guarded by the knight. A queen would only give checks and no more. Visualise the hook shape before the game. Procedure: see the pawn on the seventh, check the mate after a knight promotion, use the new knight for a discovered check, mate with the rook it guards. Tips: ask if a knight mates better than a queen; keep a pawn near the knight's square; use it when his king has no square on the edge, a rook can mate beside him, and a queen gives only checks. Limit: bad when the knight has no square to go to; count the checks before you promote. `[C5 L223]`
+- Under-promotion is rare, so check it twice: reaching for it every time is its own mistake, and a rook or knight that cannot mate a king with no support converts a win into a draw [L12, L14]; promote to a queen in 99 positions out of 100 and check the hundredth before you move. One that is not forced is a gift: if a queen wins and your knight only draws, you lost half a point; do not force one to look clever, take the queen when the queen wins. It costs you the queen if the checks do not follow, and one that gives no check lets him defend (the attack must be by force; if he has a quiet defence the promotion is too slow), so calculate the forced line before choosing the weaker piece. A knight on the eighth can be trapped at once: check it has a way out or mates first. A test position solved by a quiet move is often wrong: if your move gives no check and stops no threat, look again, it is probably forcing. `[C1 L59, C12 L55, C12 L56, C5 L167, C5 L168]`
 
 ## [U054](../../unified-course/lessons/part-04/U054-quiet-move.md) The quiet move: no check, no capture, no mercy
 

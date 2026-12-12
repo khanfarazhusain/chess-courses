@@ -8,244 +8,38 @@
 
 **Merges 12 source lessons:** C1 L85 *Promotion As A Tactic*; C12 L54 *Promotion Tactics: Help The Pawn Home*; C5 L99 *The Passer And The Sacrifice*; C8 L110 *The Move That Queens And Stops The Queen*; C8 L196 *The Pawn That Frees The Rook*; C8 L255 *The Queen That Takes The Guard Of E7*; C8 L283 *The Queen Check That Promotes*; C8 L367 *The King Move To D5*; C8 L394 *The Queen Check On G4*; C8 L405 *The Pawn Check On F3*; C8 L412 *The Rook Move To F2*; C8 L418 *The Pawn Move To E5*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A passed pawn on the seventh is a threat that wins material without moving. `[C1 L85]`
-- The tactics are all about the last obstacle. `[C1 L85]`
-- Remove the guard by sacrifice. `[C1 L85]`
-- Pin or deflect the blockader. `[C1 L85]`
-- Clear the file by giving a pawn. `[C1 L85]`
-- One guard, one problem. `[C12 L54]`
-- Remove the guard. `[C12 L54]`
-- Deflect the guard. `[C12 L54]`
-- Clear the road with a check. `[C12 L54]`
-- The rook is the worst guard. `[C12 L54]`
-- Promote with check or mate. `[C12 L54]`
-- Two passed pawns beat one guard. `[C12 L54]`
-- The pawn gives a sacrifice a purpose. `[C5 L99]`
-- The sacrifice is usually a rook for a pawn. `[C5 L99]`
-- The pawn on the seventh is the engine. `[C5 L99]`
-- The defender must take. `[C5 L99]`
-- The pawn's friend is the point. `[C5 L99]`
-- The pawn is also a mating unit. `[C5 L99]`
-- The sacrifice must be calculated. `[C5 L99]`
+## The idea
 
-## The concept, point by point
+1. A passed pawn on the seventh is a threat that wins material without moving: pieces must stop it, and the squares they leave are the real profit [L44, P9]; a pawn on the seventh is worth a rook, so spend a rook to help it. The pawn gives a sacrifice a purpose: material comes back when it queens, and the usual sacrifice is a rook for a pawn, because the pawn in front of the king is worth more than the rook. The pawn on the seventh is the engine: the mate often comes from the squares it takes, it is itself a mating unit (a pawn on f6 covers g7), the defender must take or it queens, and its friend (the other rook, the bishop or the knight) gives the mate. The sacrifice must still be calculated; the pawn is not always enough. `[C1 L85, C12 L54, C5 L99]`
+2. The tactics are all about the last obstacle: one pawn, one piece or one square stands between you and a queen [L72]; one guard, one problem, find the piece that stops the pawn and the tactic writes itself. Remove it: take the guard or the piece that defends it (a bishop given for the pawn that controls the promotion square is a straight trade of 3 for a queen) [L19, L41]. Deflect it: a check or an attack on a big piece drives it off the square it must hold; pin it (a bishop pinned in front of the pawn cannot take it, and the pawn walks past) [L75, L37]; the rook on the file in front of the pawn is the worst guard, drive it away with a pin or deflection. Clear the road: give the neighbouring pawn to open the path [L33, L46], or sacrifice with check on or beside the promotion square to win the tempo; a queen sacrifice on the eighth often clears the file. Two passed pawns beat one guard, which cannot stop both threats. `[C1 L85, C12 L54]`
+3. Promote with check or mate whenever possible (the new queen is strongest arriving with check; after promotion look for the mate at once, the queen is new on the board), and choose the right piece: a queen that stalemates is a draw, a rook or knight that wins is a win [L59, L11]; underpromotion wins some games, a knight giving check, a rook avoiding a stalemate trick. Keep your king near the pawn so the checks must end. `[C1 L85, C12 L54]`
 
-1. A PASSED PAWN ON THE SEVENTH IS A THREAT THAT WINS MATERIAL WITHOUT MOVING. Pieces must stop it, and the squares they leave are the real profit (L44 [→U168], P9 [→U168]). `[C1 L85]`
-2. THE TACTICS ARE ALL ABOUT THE LAST OBSTACLE: one pawn, one piece, one square stands between you and a queen - so the whole lesson is how to remove it (L72 [→U181]). `[C1 L85]`
-3. REMOVE THE GUARD BY SACRIFICE: a bishop given for the pawn that controls the promotion square is a straight trade of 3 for a queen (L19 [→U022], L41 [→U155]). `[C1 L85]`
-4. PIN OR DEFLECT THE BLOCKADER: a bishop pinned in front of the pawn cannot take it, and the pawn simply walks past (L75 [→U031], L37 [→U042]). `[C1 L85]`
-5. CLEAR THE FILE BY GIVING A PAWN: sacrifice the neighbouring pawn to open the path, and the promotion becomes unstoppable (L33 [→U162], L46 [→U170]). `[C1 L85]`
-6. PROMOTE WITH CHECK WHENEVER POSSIBLE, and choose the RIGHT piece: a queen that stalemates is a draw, a rook or a knight that wins is a win (L59 [→U053], L11 [→U012]). `[C1 L85]`
-7. ONE GUARD, ONE PROBLEM. Find the piece that stops the pawn, and the tactic writes itself. `[C12 L54]`
-8. REMOVE THE GUARD. Take it, or take the piece that defends it, and the pawn runs. `[C12 L54]`
-9. DEFLECT THE GUARD. A check or an attack on a big piece drives the guard off the square that it must hold. `[C12 L54]`
-10. CLEAR THE ROAD WITH A CHECK. A sacrifice on the promotion square or beside it wins the tempo you need. `[C12 L54]`
-11. THE ROOK IS THE WORST GUARD. A rook on the file stops the pawn from in front; drive it away with a pin or a deflection. `[C12 L54]`
-12. PROMOTE WITH CHECK OR MATE. The new queen is strongest when it arrives with a check. `[C12 L54]`
-13. TWO PASSED PAWNS BEAT ONE GUARD. One guard cannot stop both threats. `[C12 L54]`
-14. THE PAWN GIVES A SACRIFICE A PURPOSE. Material comes back when the pawn queens. `[C5 L99]`
-15. THE SACRIFICE IS USUALLY A ROOK FOR A PAWN. The pawn in front of the king is worth more than the rook. `[C5 L99]`
-16. THE PAWN ON THE SEVENTH IS THE ENGINE. The mate often comes from the squares it takes. `[C5 L99]`
-17. THE DEFENDER MUST TAKE. If he does not, the pawn queens. `[C5 L99]`
-18. THE PAWN'S FRIEND IS THE POINT. The other rook, the bishop or the knight gives the mate. `[C5 L99]`
-19. THE PAWN IS ALSO A MATING UNIT. A pawn on f6 covers the g7 square. `[C5 L99]`
-20. THE SACRIFICE MUST BE CALCULATED. The pawn is not always enough. `[C5 L99]`
-21. The position was a race: both sides pushed a pawn to queen. The side that queens first wins, and one tempo decides it. `[C8 L110]`
-22. The pawn move to a6 was the key. It put the pawn one move from the promotion square, and it also stopped the opponent's pawn. `[C8 L110]`
-23. The line had to be counted to the end: the pawn on h3, the white pawn on a7, the black pawn on h2, and then a new queen to stop the last pawn. `[C8 L110]`
-24. So one move did two jobs: it queened and it stopped the other queen. `[C8 L110]`
-25. That is a multi-purpose move in an endgame, and it is the reason the ending was won. `[C8 L110]`
-26. Count the opponent's pawn as carefully as your own. `[C8 L110]`
-27. White had a far advanced pawn on f7 and a check was available. The easy path was the promotion on f8. `[C8 L196]`
-28. The queen promotion was tried: the king took, and the rook came to f7 for mate. So the queen worked, and the pawn was not wasted. `[C8 L196]`
-29. But a promotion to a bishop also worked, and it was stronger. The pawn left f7, so the rook on b7 could now check the king on g7. `[C8 L196]`
-30. That made a double check: the new bishop on f8 and the rook on b7 check together. No piece can block two checks, so the king had to move. `[C8 L196]`
-31. If the king went to h8, the bishop mated on g7. If the king took on f8, the square f7 was free, and the rook mated on f7. `[C8 L196]`
-32. So giving the pawn away was the point. The pawn opened a line and left a square for the rook. `[C8 L196]`
-33. The pawn check on e7 was tested first. The bishop took the pawn, and the weakness on e5 could not be used. `[C8 L255]`
-34. The queen capture on f6 was kept. It took the defender of e7 and gave the queen for a rook. `[C8 L255]`
-35. Black had one good answer, the rook capture on f6, so the replies were limited. `[C8 L255]`
-36. The pawn check on e7 then came with a threat to queen on e8, and the pawn was a dangerous passed pawn. `[C8 L255]`
-37. The king could not go to e8, because a white bishop looked at that square. The king had to go to d7. `[C8 L255]`
-38. The pawn queened on e8 with mate. The transcript calls the line very neat. `[C8 L255]`
-39. A check can be a sacrifice that promotes a pawn. `[C8 L283]`
-40. Qh1+ forces Kxh1, the only move. `[C8 L283]`
-41. c1=Q+ is check and promotes the pawn. `[C8 L283]`
-42. The new queen on c6 (or h1) keeps checking. `[C8 L283]`
-43. The killer common square (h1) is the key. `[C8 L283]`
-44. Rook b1+ is a follow-up if the king goes to g1. `[C8 L283]`
-45. Kd5 Ne7+ Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q wins (black to play). `[C8 L367]`
-46. Kd5 is a king move that avoids panic. `[C8 L367]`
-47. f1=Q is the final blow. `[C8 L367]`
-48. A king move can be stronger than a check. `[C8 L367]`
-49. The king is in a cage; the threat is forced. `[C8 L367, C8 L412, C8 L418]`
-50. The opponent resigned. `[C8 L367, C8 L394, C8 L405, C8 L412, C8 L418]`
-51. Qg4+ Kh7 Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates. `[C8 L394]`
-52. Qg4+ is a check that creates a weakness. `[C8 L394]`
-53. g8=Q+ is the final blow. `[C8 L394]`
-54. A check that creates a weakness is very strong. `[C8 L394, C8 L405]`
-55. The king is in a cage; the checks are forced. `[C8 L394, C8 L405]`
-56. f3+ Qxf3 Qe6+ Kh5 Qf5++ mates. `[C8 L405]`
-57. f3+ is a check that creates a weakness. `[C8 L405]`
-58. Qf5++ is the final blow. `[C8 L405]`
-59. Rf2 c2 Ba3 c1=Q Rxb2 wins. `[C8 L412]`
-60. Rf2 is a major threat (not a check). `[C8 L412]`
-61. Rxb2 is the final blow. `[C8 L412]`
-62. A major threat can be stronger than a check. `[C8 L412, C8 L418]`
-63. e5 Qc5 Qf6+ Kd7 e6+ wins. `[C8 L418]`
-64. e5 is a major threat (not a check). `[C8 L418]`
-65. e6+ is the final blow. `[C8 L418]`
+## Procedure
 
-## Process: how to apply it
-
-1. Name the square where the pawn promotes and the piece that guards it. `[C12 L54]`
-2. Ask which tactic moves that piece: take it, deflect it, or block it. `[C12 L54]`
-3. Give up material if the pawn then runs. `[C12 L54]`
-4. Check that the promotion comes with a check or a mate. `[C12 L54]`
-5. If the guard stays, use the second pawn. `[C12 L54]`
-6. Note the pawn that stands near his king. `[C5 L99]`
-7. Find the sacrifice that takes the defender. `[C5 L99]`
-8. Calculate the checks that follow. `[C5 L99]`
-9. Mate with the piece the pawn has freed. `[C5 L99]`
-10. Count the moves each pawn needs to queen. `[C8 L110]`
-11. Find the move that gains one tempo for you and loses one for the opponent. `[C8 L110]`
-12. Play the line to the end, move by move. `[C8 L110]`
-13. Check the new queen can stop the other pawn. `[C8 L110]`
-14. Do not stop at the first promotion. `[C8 L110]`
-15. Write down the result. `[C8 L110]`
-16. List the checks, and the promotions are checks. `[C8 L196]`
-17. Look at the square the pawn leaves. `[C8 L196]`
-18. See which piece that square frees. `[C8 L196]`
-19. Choose the piece that gives the most forcing check. `[C8 L196]`
-20. Check every king reply. `[C8 L196]`
-21. Mate with the piece that was freed or on the square that was freed. `[C8 L196]`
-22. Test the pawn check first. `[C8 L255]`
-23. Find the piece that guards the square you need. `[C8 L255]`
-24. Take that guard with a sacrifice. `[C8 L255]`
-25. Walk the pawn forward with a check. `[C8 L255]`
-26. Queen with mate. `[C8 L255]`
-27. Find the check that forces the king to take (Qh1+). `[C8 L283]`
-28. Play Qh1+ Kxh1. `[C8 L283]`
-29. Promote with c1=Q+. `[C8 L283]`
-30. Keep checking (Qc6+ or Qh1). `[C8 L283]`
-31. If Kg1, play Rb1+ and Qh1. `[C8 L283]`
-32. If Kf1, play Qh1. `[C8 L283]`
-33. List checks; none are convincing. `[C8 L367, C8 L412, C8 L418]`
-34. List captures; none are convincing. `[C8 L367, C8 L412, C8 L418]`
-35. List major threats; note Kd5 avoids panic. `[C8 L367]`
-36. Play Kd5. `[C8 L367]`
-37. Follow Ne7+ Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q. `[C8 L367]`
-38. Verify the gain. `[C8 L367, C8 L412, C8 L418]`
-39. List checks; note Qg4+ creates a weakness. `[C8 L394]`
-40. Play Qg4+ Kh7 Qg7+ Bxg7 hxg7+ Kg6 g8=Q+. `[C8 L394]`
-41. Judge the final position: mate. `[C8 L394, C8 L405]`
-42. Prefer the check that creates the weakness. `[C8 L394, C8 L405]`
-43. Check every reply is forced. `[C8 L394, C8 L405]`
-44. Verify the mate. `[C8 L394, C8 L405]`
-45. List checks; note f3+ creates a weakness. `[C8 L405]`
-46. Play f3+ Qxf3 Qe6+ Kh5 Qf5++. `[C8 L405]`
-47. List major threats; note Rf2 creates a weakness. `[C8 L412]`
-48. Play Rf2. `[C8 L412]`
-49. Follow c2 Ba3 c1=Q Rxb2. `[C8 L412]`
-50. List major threats; note e5 creates a weakness. `[C8 L418]`
-51. Play e5. `[C8 L418]`
-52. Follow Qc5 Qf6+ Kd7 e6+. `[C8 L418]`
-
-## Tips
-
-1. A pawn on the seventh rank is worth a rook; spend a rook to help it. `[C12 L54]`
-2. The queen sacrifice on the eighth rank often clears the file. `[C12 L54]`
-3. After the promotion, look for the mate at once; the queen is new on the board. `[C12 L54]`
-4. Underpromotion wins some games: a knight gives check and a rook avoids a stalemate trick. `[C12 L54]`
-5. Keep your king near the pawn; the checks must end. `[C12 L54]`
-6. Give the rook, not the pawn. `[C5 L99]`
-7. Count the squares the pawn covers near his king. `[C5 L99]`
-8. Find which piece gives the mate. `[C5 L99]`
-9. A pawn race is decided by one tempo. `[C8 L110]`
-10. Pushing your pawn can also take a square from the other one. `[C8 L110]`
-11. Count the moves, not the material. `[C8 L110]`
-12. A new queen must stop the pawn, not only appear. `[C8 L110]`
-13. A pawn that moves can free a line behind it. `[C8 L196]`
-14. Two checks cannot be blocked by one move. `[C8 L196]`
-15. The queen is not always the best promotion. `[C8 L196]`
-16. A promoted piece can be given away if mate follows. `[C8 L196]`
-17. A pawn on the sixth rank wants e7 or f7. `[C8 L255]`
-18. The guard of the promotion square is the target. `[C8 L255]`
-19. The enemy king needs a square: take it with a bishop. `[C8 L255]`
-20. A queen sacrifice for a pawn is a good trade when the pawn queens. `[C8 L255]`
-21. Qh1+ works because the king must take. `[C8 L283]`
-22. The pawn on c2 was one step from queening; the check made it happen. `[C8 L283]`
-23. The killer common square h1 is covered by the queen after promotion. `[C8 L283]`
-24. Rb1+ is the follow-up when the king hides on g1. `[C8 L283]`
-25. Kd5 works because it avoids panic. `[C8 L367]`
-26. Ne7+ is forced; Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q wins. `[C8 L367]`
-27. The king has no escape. `[C8 L367, C8 L394, C8 L405, C8 L412, C8 L418]`
-28. A king can move to safety. `[C8 L367]`
-29. Qg4+ works because it creates a weakness. `[C8 L394]`
-30. Kh7 is forced; Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates. `[C8 L394]`
-31. A queen can create a weakness. `[C8 L394]`
-32. f3+ works because it creates a weakness. `[C8 L405]`
-33. Qxf3 is forced; Qe6+ Kh5 Qf5++ mates. `[C8 L405]`
-34. A pawn can create a weakness. `[C8 L405, C8 L418]`
-35. Rf2 works because it creates a weakness. `[C8 L412]`
-36. c2 is forced; Ba3 c1=Q Rxb2 wins. `[C8 L412]`
-37. A rook can create a weakness. `[C8 L412]`
-38. e5 works because it creates a weakness. `[C8 L418]`
-39. Qc5 is forced; Qf6+ Kd7 e6+ wins. `[C8 L418]`
+4. Note the pawn near his king; name the square where it promotes and the piece that guards it (before pushing to the seventh ask what stops the last step: a pawn, a piece on the promotion square, or a piece controlling it, and attack that one thing [L35, L40]). `[C5 L99, C12 L54, C1 L85]`
+5. Ask which tactic moves that piece (take it, deflect it, or block it) and find the sacrifice that takes the defender; give up material if the pawn then runs, but give the rook, not the pawn. `[C12 L54, C5 L99]`
+6. Calculate the checks that follow, check the promotion comes with check or mate, count the squares the pawn covers near his king and find which piece gives the mate; mate with the piece the pawn has freed. If the guard stays, use the second pawn. `[C5 L99, C12 L54]`
 
 ## When to use it
 
-1. Before pushing to the seventh, ask what stops the last step: a pawn, a piece on the promotion square, or a piece controlling it. Then attack that one thing (L35 [→U024], L40 [→U153]). `[C1 L85]`
-2. Use the promotion threat as a decoy: the pawn does not have to promote - the piece that must stop it is a piece not defending his king (L37 [→U042], L71 [→U181]). `[C1 L85]`
-3. Count the promotion as material when you calculate: a pawn on the seventh with a clear path is a queen, and a piece sacrificed to stop it is a piece lost (L18 [→U019], L34 [→U229]). `[C1 L85]`
-4. Check the choice of piece every time the promotion square is next to his king or his last piece (L59 [→U053]). `[C1 L85]`
-5. When the enemy has one piece in front of the pawn. `[C12 L54]`
-6. When your rook or queen can reach the eighth rank with a check. `[C12 L54]`
-7. When two pawns on the seventh rank give two threats. `[C12 L54]`
-8. When a pawn stands on f6, look for the mate on g7. `[C5 L99]`
-9. When his king is boxed in, give the rook. `[C5 L99]`
-10. When the pawn is attacked, use it first. `[C5 L99]`
-11. When the checks fail, keep the pawn. `[C5 L99]`
-12. Both sides have a passed pawn: count the moves. `[C8 L110]`
-13. One pawn move helps you and hurts the opponent: play it. `[C8 L110]`
-14. The line is short: calculate it to the end. `[C8 L110]`
-15. The king can help: count it too. `[C8 L110]`
-16. Your pawn is one step from promotion: list all four pieces. `[C8 L196]`
-17. A rook stands behind the pawn: look at the line. `[C8 L196]`
-18. The king has two squares: find a mate for each. `[C8 L196]`
-19. The mate is on the freed square: play it. `[C8 L196]`
-20. Your pawn check fails: remove the guard first. `[C8 L255]`
-21. The knight blocks the promotion square: give the queen. `[C8 L255]`
-22. The king has no square: queen with mate. `[C8 L255]`
-23. A pawn is one step from queening and the king blocks it. `[C8 L283]`
-24. A check can force the king to take and open the square. `[C8 L283]`
-25. The opponent's king has few safe squares. `[C8 L283]`
-26. A rook can support the new queen. `[C8 L283]`
-27. A king move can be stronger than a check. `[C8 L367]`
-28. The opponent's king is in a cage. `[C8 L367, C8 L394, C8 L405, C8 L412, C8 L418]`
-29. A queen is ready to promote. `[C8 L367]`
-30. The threat is forced. `[C8 L367, C8 L412, C8 L418]`
-31. A check can create a weakness of the last move (g4). `[C8 L394]`
-32. A queen is ready for the final square. `[C8 L394, C8 L405, C8 L418]`
-33. The checks are forced. `[C8 L394, C8 L405]`
-34. A check can create a weakness of the last move (f3). `[C8 L405]`
-35. A major threat can be stronger than a check. `[C8 L412, C8 L418]`
-36. A bishop is ready for the final square. `[C8 L412]`
+7. Use the promotion threat as a decoy: the pawn need not promote, the piece that must stop it is not defending his king [L37, L71]. Count the promotion as material: a pawn on the seventh with a clear path is a queen, and a piece sacrificed to stop it is a piece lost [L18, L34]. Check the choice of piece every time the promotion square is next to his king or his last piece [L59]. `[C1 L85]`
+8. Look for it when he has one piece in front of the pawn, when your rook or queen can reach the eighth with check, when two pawns on the seventh give two threats, when a pawn stands on f6 (mate on g7), when his king is boxed in (give the rook), and when the pawn is attacked (use it first); when the checks fail, keep the pawn. `[C12 L54, C5 L99]`
 
-## Limits, exceptions and contrary cases
+## Limits
 
-1. A pawn on the seventh that is blockaded by a knight and covered twice is worth a pawn, not a queen - the tactic needs the obstacle to be removable (L44 [→U168], L34 [→U229]). And do not push to the seventh if the queue behind it is blocked: three pawns on one file promote once (P2 [→U165]). `[C1 L85]`
-2. A promotion that costs too much is a loss. If the guard is safe and your sacrifice does not force the mate, the pawn dies and the game goes with it. Also, a new queen that gives a check to your own king is no queen at all: count the checks after the promotion before you give the piece. `[C12 L54]`
-3. A sacrifice that leaves the pawn blockaded is only material lost. Check the blocking square first. `[C5 L99]`
-4. A multi-purpose pawn move can also take a square from your own king, and the count can be wrong by one move. The transcript's line is a simple win. When both sides queen, the piece on the board decides, not the count. `[C8 L110]`
-5. The under-promotion is only strong because the double check forces the king to move. Here every reply lost. In another position the new bishop can be taken, and then the queen promotion is better. `[C8 L196]`
-6. The bank's record for puzzle id 760 holds a different board. The FEN of that id sits one record back, in the record of puzzle 741, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L255]`
-7. A promotion check only works if the new queen really checks. If the king can block or take the pawn, the sacrifice loses. The second example shows a promotion that looked winning but the opponent covered the square. `[C8 L283]`
-8. A king move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a king move that looked winning but the opponent escaped. `[C8 L367]`
-9. A check that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the check only spends time. The second example shows a check that looked like it created a weakness but the opponent escaped. `[C8 L394, C8 L405]`
-10. A major threat only works if the opponent cannot defend. If the opponent can block or move the king, the threat only spends time. The second example shows a threat that looked winning but the opponent escaped. `[C8 L412, C8 L418]`
+9. A pawn on the seventh blockaded by a knight and covered twice is worth a pawn, not a queen: the obstacle must be removable [L44, L34]; a sacrifice that leaves the pawn blockaded is only material lost, so check the blocking square first. Do not push to the seventh if the queue behind is blocked: three pawns on one file promote once [P2]. A promotion that costs too much is a loss: if the guard is safe and your sacrifice does not force mate, the pawn dies and the game with it; and a new queen that gives check to your own king is no queen at all, so count the checks after the promotion before you give the piece. `[C1 L85, C5 L99, C12 L54]`
+
+## Worked examples (course 8)
+
+10. Pawn race (lecture 110): both sides pushed a pawn to queen; the side that queens first wins and one tempo decides it. The key was the pawn move to a6, one move from promotion and also stopping the opponent's pawn; the line had to be counted to the end (the pawn on h3, the white pawn on a7, the black pawn on h2, then a new queen to stop the last pawn), so one move queened and stopped the other queen, a multi-purpose endgame move that won. Procedure: count the moves each pawn needs, find the move that gains a tempo for you and loses one for him, play the line to the end move by move, check the new queen can stop the other pawn, do not stop at the first promotion, write down the result. Tips: count the opponent's pawn as carefully as your own; count moves, not material; pushing your pawn can take a square from his; a new queen must stop the pawn, not only appear; count the king too; when the line is short, calculate it to the end; when one pawn move helps you and hurts him, play it. Limit: such a move can also take a square from your own king, the count can be wrong by one move (the transcript's line is a simple win), and when both sides queen the piece on the board decides, not the count. `[C8 L110]`
+11. Underpromotion with double check (lecture 196): White had a pawn on f7 and a check was available; the easy f8=Q worked (the king took, and the rook came to f7 for mate), but promoting to a bishop was stronger: the pawn left f7, so the rook on b7 checked the king on g7 together with the new bishop on f8, a double check no piece can block. If Kh8, the bishop mated on g7; if Kxf8, f7 was free and the rook mated there. Giving the pawn away opened a line and left a square for the rook. Procedure: list the checks (promotions are checks), look at the square the pawn leaves and which piece it frees, choose the most forcing check, check every king reply, mate with the freed piece or on the freed square. Tips: a moving pawn can free a line behind it; two checks cannot be blocked by one move; the queen is not always the best promotion; a promoted piece can be given away if mate follows; one step from promotion, list all four pieces; with a rook behind the pawn look at the line; with two king squares find a mate for each. Limit: the bishop is strong only because the double check forces the king; elsewhere the new bishop can be taken and the queen is better. `[C8 L196]`
+12. Removing the guard of the promotion square (lecture 255): the pawn check e7 tested first failed, the bishop took and e5 could not be used; so Qxf6 took the defender of e7, the queen for a rook; Black's one good answer was Rxf6, then e7+ came with the threat of e8, the king could not go to e8 (a white bishop saw it) and had to go to d7, and the pawn queened on e8 with mate, a very neat line. Procedure: test the pawn check, find the guard of the square you need, take it with a sacrifice, walk the pawn forward with check, queen with mate. Tips: a pawn on the sixth wants e7 or f7; the guard of the promotion square is the target; take the king's square with a bishop; a queen for a pawn is a good trade when the pawn queens; if the pawn check fails remove the guard first, if a knight blocks the promotion square give the queen, if the king has no square queen with mate. Note: the bank's record for puzzle id 760 holds a different board; its FEN sits one record back, in puzzle 741, where the line mates; example 1 uses that position. `[C8 L255]`
+13. Sacrifice that opens the promotion (lecture 283): Qh1+ forces Kxh1, the only move, then c1=Q+ promotes with check (the pawn on c2 was one step from queening; the check made it happen), and the new queen keeps checking from c6 or h1; the killer common square h1 is the key, covered by the queen after promotion. If Kg1, Rb1+ and Qh1; if Kf1, Qh1. Use it when a pawn is one step from queening and the king blocks it, a check can force the king to take and open the square, his king has few safe squares, and a rook can support the new queen. Limit: it only works if the new queen really checks; if the king can block or take the pawn the sacrifice loses, and the second example shows a promotion that looked winning but the opponent covered the square. `[C8 L283]`
+14. A quiet king move (lecture 367, Black to play): after listing checks and captures (none convincing) and major threats, Kd5, a king move that avoids panic, then Ne7+ (forced) Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q, the final blow, wins; the opponent resigned. The king moved to safety, his king is in a cage with no escape, the threat is forced, a queen is ready to promote: a king move can be stronger than a check. Verify the gain. Limit: it only works if the threat is real; if he can block or move the king it only spends time, and the second example shows a king move that looked winning but the opponent escaped. `[C8 L367]`
+15. Checks that create a weakness (lectures 394 and 405): Qg4+ Kh7 (forced) Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates: Qg4+ creates a weakness of the last move (g4), a queen can create one, the king is in a cage, the checks are forced and a queen is ready for the final square; prefer the check that creates the weakness, check every reply is forced, judge the final position and verify the mate. Likewise f3+ Qxf3 (forced) Qe6+ Kh5 Qf5++ mates: the pawn check f3+ creates the weakness. Limit: the weakness must be exploitable; if he can cover the square or check first, the check only spends time (the second example shows one that looked like it created a weakness but the opponent escaped). `[C8 L394, C8 L405]`
+16. Major threats stronger than a check (lectures 412 and 418): Rf2 (a threat, not a check, the rook creating a weakness) c2 (forced) Ba3 c1=Q Rxb2 wins, with a bishop ready for the final square; e5 (a threat, not a check, creating a weakness) Qc5 (forced) Qf6+ Kd7 e6+ wins. List major threats, play the one that creates a weakness and follow the line. Limit: a major threat only works if he cannot defend; if he can block or move the king it only spends time, and the second example shows a threat that looked winning but the opponent escaped. `[C8 L412, C8 L418]`
 
 ## Examples
 
