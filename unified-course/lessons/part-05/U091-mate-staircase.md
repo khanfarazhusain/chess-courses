@@ -8,33 +8,13 @@
 
 **Merges 1 source lesson:** C1 L102 *The Staircase Mate: Queen And Bishop Along A Diagonal*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A diagonal is a staircase. `[C1 L102]`
-- The hole in the net is the knight's jump. `[C1 L102]`
-- The technique is a chase, not a combination. `[C1 L102]`
-- And the bishop can deliver the mate itself. `[C1 L102]`
+## The staircase
 
-## The concept, point by point
-
-1. A DIAGONAL IS A STAIRCASE. The king can climb one step or go down one step, and several staircases cross the board, so at every moment he is choosing which ladder to be on (L16 [→U015] for the rook version on ranks). `[C1 L102]`
-2. THE QUEEN ALWAYS WALKS BESIDE THE LADDER, never on it: she takes the square that pushes him one step up or down, and follows him rung by rung (L12 [→U013], L22 [→U101]). `[C1 L102]`
-3. THE ESCORT IS A BISHOP, and it stands on the OTHER colour from the ladder: a light-square staircase means queen and bishop work the dark squares (L49 [→U146], L53 [→U143]). `[C1 L102]`
-4. THE HOLE IN THE NET IS THE KNIGHT'S JUMP. The queen does not control the squares a knight's move from her, so the last-rung mate needs those squares occupied by HIS OWN pieces - the lecture insists on this twice (L8 [→U009], L19 [→U022]). `[C1 L102]`
-5. THE TECHNIQUE IS A CHASE, NOT A COMBINATION: check, he steps, check again, until the last rung where the bishop and his own pieces complete the box (L13 [→U013], L16 [→U015]). `[C1 L102]`
-6. AND THE BISHOP CAN DELIVER THE MATE ITSELF: when the diagonal is clear and the king is on the right square, the bishop is the hunter, and the queen's last check is only the door (L49 [→U146], L19 [→U022]). `[C1 L102]`
-7. WHEN A PIECE BLOCKS THE QUEEN'S CONNECTION WITH THE BISHOP, the first move is a SACRIFICE to clear the diagonal - a knight or a rook given so the two pieces finally meet (L38 [→U045], L73 [→U039]). `[C1 L102]`
-
-## When to use it
-
-1. Look for the pair first: queen and bishop on the same colour complex with his king on the other. That is the whole precondition (L95 [→U146], L100 [→U090]). `[C1 L102]`
-2. Before the chase, list the squares a knight's jump from your queen: if they are empty, he has an escape; if his own pieces fill them, the ladder is a cage (L35 [→U024], L8 [→U009]). `[C1 L102]`
-3. Start the chase with the check that costs him the most: drive him onto the ladder rather than across it (L41 [→U155], L22 [→U101]). `[C1 L102]`
-4. Rehearse the geometry: the staircase is a counting exercise in diagonals, and it is worth learning cold because most club players do not know it (L43 [→U199], L16 [→U015]). `[C1 L102]`
-
-## Limits, exceptions and contrary cases
-
-1. A ladder with a free knight-jump square is no mate at all - he simply steps off the staircase, and you have given checks for nothing (L34 [→U229], L27 [→U105]). And the queen must never be takeable on the rung she occupies: a defended king on that square ends the chase (L17 [→U023]). `[C1 L102]`
+1. A diagonal is a staircase: the king can climb one step or go down one, and several staircases cross the board, so at every moment he is choosing which ladder to be on (L16 is the rook version on ranks). The queen always walks beside the ladder, never on it: she takes the square that pushes him one step up or down and follows him rung by rung [L12, L22]. The escort is a bishop on the other colour from the ladder: a light-square staircase means queen and bishop work the dark squares [L49, L53]. The hole in the net is the knight's jump: the queen does not control the squares a knight's move from her, so the last-rung mate needs those squares occupied by his own pieces (the lecture insists twice) [L8, L19]. The technique is a chase, not a combination: check, he steps, check again, until the last rung where the bishop and his own pieces complete the box [L13, L16]. The bishop can deliver the mate itself: with the diagonal clear and the king on the right square the bishop is the hunter and the queen's last check only the door [L49, L19]. When a piece blocks the queen's connection with the bishop, the first move is a sacrifice to clear the diagonal, a knight or rook given so the two meet [L38, L73]. `[C1 L102]`
+2. Procedure: look for the pair first, queen and bishop on the same colour complex with his king on the other, the whole precondition [L95, L100]; before the chase list the squares a knight's jump from your queen: if empty he has an escape, if his own pieces fill them the ladder is a cage [L35, L8]; start with the check that costs him the most, driving him onto the ladder rather than across it [L41, L22]; rehearse the geometry, a counting exercise in diagonals worth learning cold because most club players do not know it [L43, L16]. `[C1 L102]`
+3. Limit: a ladder with a free knight-jump square is no mate, he steps off the staircase and you gave checks for nothing [L34, L27]; the queen must never be takeable on the rung she occupies. `[C1 L102]`
 
 ## Examples
 

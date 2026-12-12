@@ -8,51 +8,17 @@
 
 **Merges 2 source lessons:** C1 L108 *The Coffin Mate: Queen And Rook In A Three By Three Box*; C1 L109 *The Coffin Mate Away From The Edge*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The rule that makes it work. `[C1 L108]`
-- The mating square is a knight's move from the queen. `[C1 L108]`
-- Off the edge it needs one more thing. `[C1 L108]`
-- And one exception. `[C1 L108]`
-- What the sacrifices are for. `[C1 L108]`
-- Same box, different address. `[C1 L109]`
-- That square is closed in only two ways. `[C1 L109]`
-- The queen does the summoning. `[C1 L109]`
-- Then the king is summoned and the rook enters on the diagonal. `[C1 L109]`
-- And the pattern is flexible. `[C1 L109]`
+## The box mate
 
-## The concept, point by point
+1. The box is three by three with his king, your queen and your rook all inside it: a box mate, not an edge mate [L13, L16]. The rule that makes it work: queen and rook must be connected by a diagonal; on the same file or rank they leave one square uncovered, always the square a knight's move from the queen [L8, L102]. The roles: the rook mates and guards one escape square; the queen guards three and is the helper a knight's move from the mating square [L31, L19]; that single fact tells you where both pieces go: put the queen, then read the square [L43, L100]. Off the edge it needs one more thing: the square just outside the box must be controlled by a third piece of yours or occupied by one of his (his rook, knight or pawn will do) [L62, L37]; the one exception is that the blocker may not be his bishop or queen, which can capture your hunting rook [L17, L49]. The method: get the queen inside the box, drive the king onto the mating square, and bring the rook in on the diagonal [L22, L41]. The sacrifices are for lines: the box is often right and the lines are not: a knight given on e7 removes the defender of the eighth rank, a bishop offered to the knight clears the box's diagonal, a rook given on b6 clears a file. `[C1 L108]`
+2. Procedure: draw the three-by-three box in your head around his king and ask two questions: is the queen a knight's move from the mating square, and are queen and rook on one diagonal? [L35, L43]; use the queen to summon him, the check that takes every square but one pushing him onto the mating square [L22, L87]; check the outside square before you commit, a free one meaning the king walks out and your pieces did nothing [L34, L13]; learn it as the endgame finisher, queen and rook against a bare king being the fastest mate there is [L16, L61]. Limit: it fails when the outside square is free, when queen and rook are on the same line instead of a diagonal, or when his bishop or queen can take the hunting rook; all three are one-glance checks [L17, L34]. `[C1 L108]`
 
-1. THE BOX IS THREE BY THREE, with his king inside it and your QUEEN and ROOK inside it too. The mate is a box mate, not an edge mate (L13 [→U013], L16 [→U015]). `[C1 L108]`
-2. THE RULE THAT MAKES IT WORK: queen and rook must be CONNECTED BY A DIAGONAL. On the same file or the same rank they leave one square uncovered - always the square a knight's move from the queen (L8 [→U009], L102 [→U091]). `[C1 L108]`
-3. THE ROLES: the ROOK mates and guards one escape square; the QUEEN guards three and is the helper standing a knight's move from the mating square (L31 [→U140], L19 [→U022]). `[C1 L108]`
-4. THE MATING SQUARE IS A KNIGHT'S MOVE FROM THE QUEEN. That single fact tells you where both pieces go: put the queen, then read the square (L43 [→U199], L100 [→U090]). `[C1 L108]`
-5. OFF THE EDGE IT NEEDS ONE MORE THING: the square just outside the box must be controlled by a third piece of yours, or occupied by one of HIS pieces. His own rook, knight or pawn will do (L62 [→U197], L37 [→U042]). `[C1 L108]`
-6. AND ONE EXCEPTION: the blocker may not be HIS BISHOP OR QUEEN, because those two can capture your hunting rook. That is the only thing that breaks the pattern (L17 [→U023], L49 [→U146]). `[C1 L108]`
-7. THE METHOD: get the queen inside the box, drive the king onto the mating square, and bring the rook in on the diagonal (L22 [→U101], L41 [→U155]). `[C1 L108]`
-8. WHAT THE SACRIFICES ARE FOR: the box is often right and the lines are not. A knight given on e7 removes the defender of the eighth rank, a bishop offered to the knight clears the box's diagonal, a rook given on b6 clears the file for the last rook. Every sacrifice in this family buys a rank, a file or a diagonal - never material (L38 [→U045], L73 [→U039]). `[C1 L108]`
-9. SAME BOX, DIFFERENT ADDRESS: the mating square is inside the board, so the square just outside the box is always the deciding detail (L108 [→U093], L13 [→U013]). `[C1 L109]`
-10. THAT SQUARE IS CLOSED IN ONLY TWO WAYS: one of YOUR pieces controls it, or one of HIS pieces stands on it. His rook on f7, his pawn on e6, your pawn on e5, your bishop on d6 - all of them work (L37 [→U042], L62 [→U197]). `[C1 L109]`
-11. THE QUEEN DOES THE SUMMONING: her check leaves exactly one square, and that square is the mating square a knight's move from her (L22 [→U101], L87 [→U041]). `[C1 L109]`
-12. SOMETIMES THE FIRST JOB IS TO PUSH HIS ROOK OUT of the box and onto the escape square: a check on h6 forces the rook to block there, and the box is closed with his own piece (L41 [→U155], L73 [→U039]). `[C1 L109]`
-13. THEN THE KING IS SUMMONED AND THE ROOK ENTERS ON THE DIAGONAL - the same two-move rhythm as L108 [→U093], only played in the middle of the board (L100 [→U090]). `[C1 L109]`
-14. AND THE PATTERN IS FLEXIBLE: the lecture mates a king on d4, on g5, on e5, on b6 - the box moves with the king, the geometry does not (L43 [→U199], L35 [→U024]). `[C1 L109]`
+## The coffin mate
 
-## When to use it
-
-1. Draw the three by three box in your head around his king and ask two questions: is the queen a knight's move from the mating square, and are queen and rook on one diagonal? (L35 [→U024], L43 [→U199]). `[C1 L108]`
-2. Use the queen to summon him: the check that takes every square but one pushes him onto the mating square without a choice (L22 [→U101], L87 [→U041]). `[C1 L108]`
-3. Check the outside square before you commit: a free square outside the box means the king walks out and the queen and rook have done nothing (L34 [→U229], L13 [→U013]). `[C1 L108]`
-4. Learn it as the endgame finisher: with queen and rook against a bare king this is the fastest mate there is (L16 [→U015], L61 [→U206]). `[C1 L108]`
-5. Find the mating square first: the one a knight's move from where your queen can go, with the box around his king (L43 [→U199], L108 [→U093]). `[C1 L109]`
-6. Then find what closes the outside square. If nothing does, create it: push his rook there with a check, or bring a pawn or bishop to the controlling square (L40 [→U153], L33 [→U162]). `[C1 L109]`
-7. Use it as the winning trick in a lost position: when he is about to mate you, the coffin mate is often faster than his attack, and the lecture's exercises are exactly that race (L86 [→U057], L22 [→U101]). `[C1 L109]`
-8. Practice counting the box squares out loud: four escape squares become one after the queen's summoning check, and that one is the mate square (L35 [→U024], L19 [→U022]). `[C1 L109]`
-
-## Limits, exceptions and contrary cases
-
-1. The pattern fails when the outside square is free, when queen and rook are on the same line instead of a diagonal, or when his bishop or queen can take the hunting rook (L17 [→U023], L34 [→U229]). All three are one-glance checks. `[C1 L108]`
-2. Off the edge there is one more hole than on it, and a free outside square means the king simply leaves the box (L34 [→U229], L13 [→U013]). His bishop or queen on the outside square is worse than useless: it can take the hunting rook (L17 [→U023]). `[C1 L109]`
+3. Same box, different address: the mating square is inside the board, so the square just outside the box is always the deciding detail [L108, L13]. That square is closed in only two ways: one of your pieces controls it, or one of his stands on it (his rook on f7, his pawn on e6, your pawn on e5, your bishop on d6) [L37, L62]. The queen does the summoning: her check leaves exactly one square, the mating square a knight's move from her [L22, L87]. Sometimes the first job is to push his rook out of the box onto the escape square: a check on h6 forces it to block, the box closed with his own piece [L41, L73]. Then the king is summoned and the rook enters on the diagonal, the same two-move rhythm as L108 played in the middle of the board [L100]. The pattern is flexible: the lecture mates a king on d4, g5, e5, b6; the box moves with the king, the geometry does not [L43, L35]. `[C1 L109]`
+4. Procedure: find the mating square first, the one a knight's move from where your queen can go, with the box around his king [L43, L108]; then find what closes the outside square, and if nothing does, create it: push his rook there with a check, or bring a pawn or bishop to the controlling square [L40, L33]; use it as the winning trick in a lost position, when he is about to mate you, the coffin mate often faster than his attack (the lecture's exercises are that race) [L86, L22]; practise counting the box squares out loud: four escape squares become one after the queen's summoning check, and that one is the mate square [L35, L19]. Limit: off the edge there is one more hole than on it, and a free outside square means the king leaves the box [L34, L13]; his bishop or queen on the outside square is worse than useless, it can take the hunting rook [L17]. `[C1 L109]`
 
 ## Examples
 

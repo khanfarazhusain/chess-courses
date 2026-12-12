@@ -8,73 +8,13 @@
 
 **Merges 2 source lessons:** C5 L187 *The Support Mate*; C5 L215 *The Support Mate With The Queen*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Two pieces make the mate. `[C5 L187]`
-- The queen is the best scorer. `[C5 L187]`
-- Look at the squares around his king. `[C5 L187]`
-- Keep the queens on. `[C5 L187]`
-- It is the most common mate. `[C5 L187]`
-- The guard can be a pawn. `[C5 L187]`
-- It is simple, so do not ignore it. `[C5 L187]`
-- One piece mates, one guards. `[C5 L215]`
-- The queen is usually the one. `[C5 L215]`
-- His own pieces can be the guard. `[C5 L215]`
-- The first move is a check. `[C5 L215]`
-- The common square is the key. `[C5 L215]`
-- Do not chase names. `[C5 L215]`
+## The support mate
 
-## The concept, point by point
-
-1. TWO PIECES MAKE THE MATE. One gives the check and the other guards the piece that gives it. `[C5 L187]`
-2. THE QUEEN IS THE BEST SCORER. A queen next to his king with one guard is the most common mate in the middlegame. `[C5 L187]`
-3. LOOK AT THE SQUARES AROUND HIS KING. Every square there is a possible mating square. `[C5 L187]`
-4. KEEP THE QUEENS ON. A queen trade takes your best attacking piece away. `[C5 L187]`
-5. IT IS THE MOST COMMON MATE. Most fast games end with this pattern. `[C5 L187]`
-6. THE GUARD CAN BE A PAWN. A pawn next to the queen is often enough. `[C5 L187]`
-7. IT IS SIMPLE, SO DO NOT IGNORE IT. Look for it in every attack. `[C5 L187]`
-8. ONE PIECE MATES, ONE GUARDS. Two pieces on the same square are enough. `[C5 L215]`
-9. THE QUEEN IS USUALLY THE ONE. She mates; the bishop or knight guards. `[C5 L215]`
-10. HIS OWN PIECES CAN BE THE GUARD. Take his squares and add yours. `[C5 L215]`
-11. THE FIRST MOVE IS A CHECK. It drives the king and brings the guard closer. `[C5 L215]`
-12. THE COMMON SQUARE IS THE KEY. Name the square and put two pieces on it. `[C5 L215]`
-13. THIS IS THE MOST COMMON MATE. Most games end here, not with a rare pattern. `[C5 L215]`
-14. DO NOT CHASE NAMES. The squares matter more than the label. `[C5 L215]`
-
-## Process: how to apply it
-
-1. Find the square next to his king. `[C5 L187]`
-2. Bring the queen there with check. `[C5 L187]`
-3. Guard the queen with one piece. `[C5 L187]`
-4. Mate or win the material. `[C5 L187]`
-5. Find the mating square. `[C5 L215]`
-6. Bring the queen to it. `[C5 L215]`
-7. Guard her with the other piece. `[C5 L215]`
-8. Mate and count his replies. `[C5 L215]`
-
-## Tips
-
-1. Look at the squares next to his king. `[C5 L187]`
-2. Check which of your pieces can guard the mate. `[C5 L187]`
-3. Do not trade queens while you attack. `[C5 L187]`
-4. Name the square beside his king. `[C5 L215]`
-5. Find the second piece that can guard it. `[C5 L215]`
-6. Use a check to gain the tempo. `[C5 L215]`
-
-## When to use it
-
-1. When his king has few squares. `[C5 L187, C5 L215]`
-2. When your queen is already near his king. `[C5 L187]`
-3. When a pawn can guard the mating square. `[C5 L187]`
-4. When queens are still on the board. `[C5 L187]`
-5. When your bishop or knight is near his king. `[C5 L215]`
-6. When you can check first. `[C5 L215]`
-7. When the mate is one move away. `[C5 L215]`
-
-## Limits, exceptions and contrary cases
-
-1. A support mate fails when his king can take the checking piece. Count the guards before you go in. `[C5 L187]`
-2. The queen is lost if the guarding piece is pinned or taken. Check the guard before the sacrifice. `[C5 L215]`
+1. Two pieces make the mate: one gives the check and the other guards the piece that gives it, two pieces on the same square being enough. The queen is usually the one (the best scorer): she mates, and the bishop, knight or a pawn next to her guards; a queen next to his king with one guard is the most common mate in the middlegame, and most fast games end with this pattern, not a rare one. Look at the squares around his king, every one a possible mating square: name the common square and put two pieces on it, his own pieces possibly being the guard (take his squares and add yours). The first move is a check, driving the king and bringing the guard closer. Keep the queens on: a queen trade takes your best attacking piece away. It is simple, so do not ignore it: look for it in every attack, and do not chase names, the squares matter more than the label. `[C5 L187, C5 L215]`
+2. Procedure: name and find the mating square next to his king, find the second piece that can guard it (check which of your pieces can), use a check to gain the tempo, bring the queen there with check, guard her with the other piece, mate (or win the material) and count his replies. Do not trade queens while you attack. Use it when his king has few squares, your queen is already near it, a pawn can guard the mating square, your bishop or knight is near his king, you can check first, queens are still on the board, and the mate is one move away. `[C5 L187, C5 L215]`
+3. Limits: a support mate fails when his king can take the checking piece (count the guards before you go in); the queen is lost if the guarding piece is pinned or taken, so check the guard before the sacrifice. `[C5 L187, C5 L215]`
 
 ## Examples
 
