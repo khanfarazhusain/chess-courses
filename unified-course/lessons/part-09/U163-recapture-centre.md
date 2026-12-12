@@ -8,47 +8,12 @@
 
 **Merges 2 source lessons:** P37 P7 *Recapture Toward The Centre*; C6 L72 *Take With The Pawn That Keeps Your Bishop*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. When two pawns can recapture, take toward the centre (with the pawn closer to the middle files), not away from it. `[P37 P7]`
-2. The centre is the hill on the battlefield: control it and you reach every part of the board in fewer moves. Pawns are your cheapest and most permanent force, so recapturing away from the centre simply means fewer pawns near the middle: e.g. taking with the f-pawn instead of the h-pawn here hands the e4 square to the opponent permanently and leaves you with two pawns on central files against four, so the opponent eventually rolls you over in the centre. Taking toward the centre also enriches your pawn mass instead of thinning it, which is the same reasoning as P11 (pawn islands). `[P37 P7]`
-3. 9...Bxc3 must be answered with 10.bxc3, not 10.Qxc3. `[C6 L72]`
-4. 10.Qxc3 loses the bishop to 10...Ne4. The lecture says the tactic does not work and Black gets a small edge. `[C6 L72]`
-5. bxc3 keeps the dark-square bishop and reinforces the centre, at the cost of doubled c-pawns. `[C6 L72]`
-6. 13...g5 tries to close the position, and 15.f4 opens it again for the bishop. `[C6 L72]`
-7. 17.fxg5 hxg5 leaves the knight on h7 defended only by the king. `[C6 L72]`
-8. 18.Nxe4 wins: 18...f5 19.Nd2 puts the queen and knight on a skewer. `[C6 L72]`
-9. 37.Qc3+ and 38.Bxb8 win the rook, and 46.Rfxf5 is mate. `[C6 L72]`
+## Lectures, one statement each
 
-## Process: how to apply it
-
-1. Count the pieces before you recapture. `[C6 L72]`
-2. Take with the pawn that keeps your bishop. `[C6 L72]`
-3. Accept the doubled pawns as the price. `[C6 L72]`
-4. Open the position for the bishop with a pawn break. `[C6 L72]`
-5. Attack the piece that has only the king as a defender. `[C6 L72]`
-
-## Tips
-
-1. 10.bxc3 is the only move that keeps the bishop. `[C6 L72]`
-2. 10.Qxc3 Ne4 wins material for Black. `[C6 L72]`
-3. 15.f4 opens the position for the bishop. `[C6 L72]`
-4. 18.Nxe4 wins after 18...f5 19.Nd2. `[C6 L72]`
-5. 46.Rfxf5 is mate. `[C6 L72]`
-
-## When to use it
-
-1. Default answer to "which pawn takes back": the one that moves toward the d- and e-files. `[P37 P7]`
-2. It has a second benefit: recapturing can open a file for a rook (the h-file after hxg3, or the f-file after fxe3 if you are already castled). `[P37 P7]`
-3. When a bishop trade would leave you without your best piece. `[C6 L72]`
-4. When the doubled pawn still guards the centre. `[C6 L72]`
-5. When his king is the only defender of a knight. `[C6 L72]`
-
-## Limits, exceptions and contrary cases
-
-1. If recapturing away from the centre opens a file toward the enemy king and you can use it immediately (typically: you are castled and the open file points at the opponent), the open file can outweigh the structure. `[P37 P7]`
-2. No choice at all when only one pawn can take. `[P37 P7]`
-3. The pawn recapture is wrong if the doubled pawns become the target. If his rooks can reach the c-file and your bishop has no diagonal, bxc3 gives him a weakness and no compensation. `[C6 L72]`
+1. Lecture 7: When two pawns can recapture, take toward the centre (with the pawn closer to the middle files), not away from it. The centre is the hill on the battlefield: control it and you reach every part of the board in fewer moves. Pawns are your cheapest and most permanent force, so recapturing away from the centre simply means fewer pawns near the middle: e.g. taking with the f-pawn instead of the h-pawn here hands the e4 square to the opponent permanently and leaves you with two pawns on central files against four, so the opponent eventually rolls you over in the centre. Taking toward the centre also enriches your pawn mass instead of thinning it, which is the same reasoning as P11 (pawn islands). Use it: Default answer to "which pawn takes back": the one that moves toward the d- and e-files. It has a second benefit: recapturing can open a file for a rook (the h-file after hxg3, or the f-file after fxe3 if you are already castled). Limit: If recapturing away from the centre opens a file toward the enemy king and you can use it immediately (typically: you are castled and the open file points at the opponent), the open file can outweigh the structure. No choice at all when only one pawn can take. `[P37 P7]`
+2. Lecture 72: 9...Bxc3 must be answered with 10.bxc3, not 10.Qxc3. 10.Qxc3 loses the bishop to 10...Ne4. The lecture says the tactic does not work and Black gets a small edge. bxc3 keeps the dark-square bishop and reinforces the centre, at the cost of doubled c-pawns. 13...g5 tries to close the position, and 15.f4 opens it again for the bishop. 17.fxg5 hxg5 leaves the knight on h7 defended only by the king. 18.Nxe4 wins: 18...f5 19.Nd2 puts the queen and knight on a skewer. 37.Qc3+ and 38.Bxb8 win the rook, and 46.Rfxf5 is mate. Procedure: Count the pieces before you recapture. Accept the doubled pawns as the price. Open the position for the bishop with a pawn break. Attack the piece that has only the king as a defender. Tips: 10.bxc3 is the only move that keeps the bishop. 10.Qxc3 Ne4 wins material for Black. Use it: When a bishop trade would leave you without your best piece. When the doubled pawn still guards the centre. Limit: The pawn recapture is wrong if the doubled pawns become the target. If his rooks can reach the c-file and your bishop has no diagonal, bxc3 gives him a weakness and no compensation. `[C6 L72]`
 
 ## Examples
 

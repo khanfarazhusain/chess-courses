@@ -6,36 +6,11 @@
 
 **Merges 1 source lesson:** C1 L43 *When You Do Not Know What To Play*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Improve the worst piece first. `[C1 L43]`
-- The three questions. `[C1 L43]`
-- This is also how plans arise. `[C1 L43]`
-- Tactics override strategy. `[C1 L43]`
-- Re-evaluate after every structural change. `[C1 L43]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. NO PLAN? IMPROVE A PIECE. When there is no forcing move and no clear target, the right move is almost always the one that makes a piece better (G31 [→U099], G37 [→U135]). `[C1 L43]`
-2. IMPROVE THE WORST PIECE FIRST. Find the piece with the fewest useful squares or the least to do - that is your worst piece, and it is also usually the reason the position feels stuck (L31 [→U140]). `[C1 L43]`
-3. BETTER MEANS: more of the critical squares, working with the others, more pressure in his half. Not "more active looking" (L31 [→U140], L39 [→U140]). `[C1 L43]`
-4. THE THREE QUESTIONS: which piece is worst? which square would it like? who or what stops it getting there? The third answer is your next two moves. `[C1 L43]`
-5. THIS IS ALSO HOW PLANS ARISE: a piece on a better square creates a threat you could not see before, and the threat becomes the plan (L22 [→U101]). `[C1 L43]`
-6. What NOT to do while unsure: a random pawn move (L33 [→U162]), a piece that has to move again (G32 [→U104]), or an exchange to "create something" (L28 [→U157]). `[C1 L43]`
-7. TACTICS OVERRIDE STRATEGY: if a check, capture or threat exists, the plan waits (L35 [→U024]). `[C1 L43]`
-8. RE-EVALUATE AFTER EVERY STRUCTURAL CHANGE: a pawn capture or a queen trade makes it a new position (L32 [→U161]). `[C1 L43]`
-9. WHEN CCT IS QUIET, RUN THE FOUR-FACTOR INVENTORY in this order: king safety, pawn structure, piece activity, space and files. The first factor that is clearly uneven is the plan; the order is the point, because the loudest factor is rarely the most important one (L99 [→U152], L31 [→U140]). `[C1 L43]`
-
-## When to use it
-
-1. Run the three questions every quiet move: worst piece, dream square, obstacle. It turns "I have no idea" into a concrete two-move plan. `[C1 L43]`
-2. Compare with the opponent's worst piece: if yours is improving and his is not, the position is improving for you even with no tactics (L35 [→U024]). `[C1 L43]`
-3. A rook with no file and a bishop with no diagonal are the two commonest "worst pieces": fixing them is usually worth a whole plan (R23 [→U106], B19 [→U145]). `[C1 L43]`
-4. Improving a piece is also a waiting move: it keeps the tension without committing, which is exactly right when his position has no weakness to attack yet (L41 [→U155]). `[C1 L43]`
-
-## Limits, exceptions and contrary cases
-
-1. "Improve a piece" is not a licence to drift: if a forcing move exists, play it first (L38 [→U045]), and if his threat is real, answer it (L35 [→U024]). The card is for the quiet positions only - the art is knowing that the position is quiet. `[C1 L43]`
+1. Lecture 43: NO PLAN? IMPROVE A PIECE. When there is no forcing move and no clear target, the right move is almost always the one that makes a piece better (G31, G37). IMPROVE THE WORST PIECE FIRST. Find the piece with the fewest useful squares or the least to do - that is your worst piece, and it is also usually the reason the position feels stuck (L31). BETTER MEANS: more of the critical squares, working with the others, more pressure in his half. Not "more active looking" (L31, L39). THE THREE QUESTIONS: which piece is worst? which square would it like? who or what stops it getting there? The third answer is your next two moves. THIS IS ALSO HOW PLANS ARISE: a piece on a better square creates a threat you could not see before, and the threat becomes the plan (L22). What NOT to do while unsure: a random pawn move (L33), a piece that has to move again (G32), or an exchange to "create something" (L28). TACTICS OVERRIDE STRATEGY: if a check, capture or threat exists, the plan waits (L35). RE-EVALUATE AFTER EVERY STRUCTURAL CHANGE: a pawn capture or a queen trade makes it a new position (L32). WHEN CCT IS QUIET, RUN THE FOUR-FACTOR INVENTORY in this order: king safety, pawn structure, piece activity, space and files. The first factor that is clearly uneven is the plan; the order is the point, because the loudest factor is rarely the most important one (L99, L31). Use it: Run the three questions every quiet move: worst piece, dream square, obstacle. It turns "I have no idea" into a concrete two-move plan. Compare with the opponent's worst piece: if yours is improving and his is not, the position is improving for you even with no tactics (L35). A rook with no file and a bishop with no diagonal are the two commonest "worst pieces": fixing them is usually worth a whole plan (R23, B19). Improving a piece is also a waiting move: it keeps the tension without committing, which is exactly right when his position has no weakness to attack yet (L41). Limit: "Improve a piece" is not a licence to drift: if a forcing move exists, play it first (L38), and if his threat is real, answer it (L35). The card is for the quiet positions only - the art is knowing that the position is quiet. `[C1 L43]`
 
 ## Examples
 

@@ -6,64 +6,12 @@
 
 **Merges 2 source lessons:** C9 L6 *Know The Opponent Before The Game*; C9 L7 *Prepare The Body, The Nerves And The Chess*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Preparation has one base idea: know yourself first, then compare your strengths with the opponent's weaknesses. `[C9 L6]`
-2. Find the opponent's games through the player list, not with a name search. Spellings differ, and some databases reverse the names. `[C9 L6]`
-3. Read the profile: country, title, rating, birth year, number of games and the rating chart. How often and how recently he plays tells you how much theory he can know. `[C9 L6]`
-4. Analyze two groups of games: the newest ones and the lost ones. Players repeat the same mistakes, and the newest games show his present form. `[C9 L6]`
-5. Build a six-point portrait: attacker or defender, type of center he handles, strategical skill, tactical skill, endgame skill, opening repertoire. `[C9 L6]`
-6. Choose the opening on three grounds: what you play well, what is unpleasant for him, and the statistics of the line for him. Check also what he plays with the other color. `[C9 L6]`
-7. Prepare a novelty: a new line, or a new move in a line you have played before. A novelty makes his computer preparation useless, and he knows the new position no better than you do. `[C9 L6]`
-8. Training before a tournament has one aim: bring you to your top condition. A few weeks do not change your strength, but they change your form. `[C9 L7]`
-9. Pre-tournament preparation has three parts: physical, psychological and chess. Skip one and the other two lose their value. `[C9 L7]`
-10. Modern tournaments strain the body: three to four hours of play and several hours of preparation each day. Run and swim steadily, and rest in the last days before the event. `[C9 L7]`
-11. Play every game for a win. Playing for a draw against a stronger opponent makes you passive and hands him the initiative. `[C9 L7]`
-12. Play every tournament for first place. Draws taken to secure a prize cost first place, and the winner takes it all. `[C9 L7]`
-13. Keep a calm view of the result. A loss is a lesson, and a player who never tries a sharp line never learns one. `[C9 L7]`
-14. Chess preparation has three parts: tactics, openings, practice. Solve puzzles, refresh your openings with recent strong games, and play training games with the tournament time control. `[C9 L7]`
+## Lectures, one statement each
 
-## Process: how to apply it
-
-1. Open the player list and collect every game, checking the name in both orders. `[C9 L6]`
-2. Read the profile and the rating chart and note how often he plays. `[C9 L6]`
-3. Put his newest games and his lost games in one file. `[C9 L6]`
-4. Read them and write the six-point portrait in a few lines. `[C9 L6]`
-5. Choose the line by your strength, his weakness and the statistics. `[C9 L6]`
-6. Prepare one novelty, the most likely reply deeply and the rest briefly. `[C9 L6]`
-7. Fix the plan for the weeks before the event: three parts, three time slots. `[C9 L7]`
-8. Start the physical work now, lightly and every day, and stop it in the last days. `[C9 L7]`
-9. Solve tactical puzzles every day, because tactical vision fades without tournament games. `[C9 L7]`
-10. Refresh your openings from recent games of strong players and save the useful ones in one file. `[C9 L7]`
-11. Prepare one sharp line for weaker opponents and one sound line for the games where a draw is enough. `[C9 L7]`
-12. Play training games with the tournament time control in the last days, and nothing else. `[C9 L7]`
-
-## Tips
-
-1. A player with one or two tournaments a year does not know new theory; a modern main line is strong against him. `[C9 L6]`
-2. A player who plays very often has little study time; expect a trick line. `[C9 L6]`
-3. An unstable rating chart points to nerves; a sharp new line suits you. `[C9 L6]`
-4. Deep work on the likely line, notes only on the others. `[C9 L6]`
-5. The time control of the training games should match the tournament. `[C9 L7]`
-6. Rest in the last days is part of the preparation, not a break from it. `[C9 L7]`
-7. A late draw can cost first place; the prize is not the aim. `[C9 L7]`
-8. Write two or three concrete goals for the tournament before round one. `[C9 L7]`
-
-## When to use it
-
-1. The next opponent is known: start with his lost games and his newest games. `[C9 L6]`
-2. His repertoire is small: take the line where his results are worst. `[C9 L6]`
-3. He prepares with a computer: put a novelty on the board early. `[C9 L6]`
-4. You have three hours: prepare one line deeply, not five lines. `[C9 L6]`
-5. Several weeks before the event: start the physical routine. `[C9 L7]`
-6. Your tactics feel slow: solve puzzles daily until the first round. `[C9 L7]`
-7. You meet a weaker opponent early: use the sharp prepared line. `[C9 L7]`
-8. You feel pressure about the result: return to the quality of the game. `[C9 L7]`
-
-## Limits, exceptions and contrary cases
-
-1. The method fails when the opponent has few games or only old ones. Then the portrait is a guess, and the right move is to prepare your own sound line and drop the guesswork. The lecture's remarks about young players, women and older men are generalities; treat them as guesses about a person, not as facts. `[C9 L6]`
-2. "Play every game for a win" fails when a draw already wins the tournament, for example in the last round when a draw keeps first place. There the calm draw is the correct result and the aggressive line is the mistake. The rule assumes that you are not already in front. `[C9 L7]`
+1. Lecture 6: Preparation has one base idea: know yourself first, then compare your strengths with the opponent's weaknesses. Find the opponent's games through the player list, not with a name search. Spellings differ, and some databases reverse the names. Read the profile: country, title, rating, birth year, number of games and the rating chart. How often and how recently he plays tells you how much theory he can know. Analyze two groups of games: the newest ones and the lost ones. Players repeat the same mistakes, and the newest games show his present form. Build a six-point portrait: attacker or defender, type of center he handles, strategical skill, tactical skill, endgame skill, opening repertoire. Choose the opening on three grounds: what you play well, what is unpleasant for him, and the statistics of the line for him. Check also what he plays with the other color. Prepare a novelty: a new line, or a new move in a line you have played before. A novelty makes his computer preparation useless, and he knows the new position no better than you do. Procedure: Open the player list and collect every game, checking the name in both orders. Put his newest games and his lost games in one file. Read them and write the six-point portrait in a few lines. Choose the line by your strength, his weakness and the statistics. Prepare one novelty, the most likely reply deeply and the rest briefly. Tips: A player with one or two tournaments a year does not know new theory; a modern main line is strong against him. A player who plays very often has little study time; expect a trick line. An unstable rating chart points to nerves; a sharp new line suits you. Deep work on the likely line, notes only on the others. Use it: The next opponent is known: start with his lost games and his newest games. His repertoire is small: take the line where his results are worst. He prepares with a computer: put a novelty on the board early. You have three hours: prepare one line deeply, not five lines. Limit: The method fails when the opponent has few games or only old ones. Then the portrait is a guess, and the right move is to prepare your own sound line and drop the guesswork. The lecture's remarks about young players, women and older men are generalities; treat them as guesses about a person, not as facts. `[C9 L6]`
+2. Lecture 7: Training before a tournament has one aim: bring you to your top condition. A few weeks do not change your strength, but they change your form. Pre-tournament preparation has three parts: physical, psychological and chess. Skip one and the other two lose their value. Modern tournaments strain the body: three to four hours of play and several hours of preparation each day. Run and swim steadily, and rest in the last days before the event. Play every game for a win. Playing for a draw against a stronger opponent makes you passive and hands him the initiative. Play every tournament for first place. Draws taken to secure a prize cost first place, and the winner takes it all. Keep a calm view of the result. A loss is a lesson, and a player who never tries a sharp line never learns one. Chess preparation has three parts: tactics, openings, practice. Solve puzzles, refresh your openings with recent strong games, and play training games with the tournament time control. Procedure: Fix the plan for the weeks before the event: three parts, three time slots. Start the physical work now, lightly and every day, and stop it in the last days. Solve tactical puzzles every day, because tactical vision fades without tournament games. Refresh your openings from recent games of strong players and save the useful ones in one file. Prepare one sharp line for weaker opponents and one sound line for the games where a draw is enough. Play training games with the tournament time control in the last days, and nothing else. Tips: The time control of the training games should match the tournament. Rest in the last days is part of the preparation, not a break from it. Write two or three concrete goals for the tournament before round one. Use it: Your tactics feel slow: solve puzzles daily until the first round. You meet a weaker opponent early: use the sharp prepared line. You feel pressure about the result: return to the quality of the game. Limit: "Play every game for a win" fails when a draw already wins the tournament, for example in the last round when a draw keeps first place. There the calm draw is the correct result and the aggressive line is the mistake. The rule assumes that you are not already in front. `[C9 L7]`
 
 ## Examples
 

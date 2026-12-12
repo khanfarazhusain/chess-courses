@@ -8,126 +8,16 @@
 
 **Merges 6 source lessons:** P37 P2 *Do Not Double Your Pawns*; C3 L59 *Doubled Pawns Can Pay For A File*; C4 L28 *Two Squares The Doubled Pawns Give You*; C4 L30 *Count What The Doubled Pawn Buys*; C6 L11 *Accept The Doubled Pawn When It Buys A File*; C6 L26 *Doubled Pawns Are A Price, Not A Plan*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The doubled pawns usually cannot make a passer. `[P37 P2]`
-- Count what the doubling takes away. `[C4 L28]`
-- The square they cannot cover is the outpost. `[C4 L28]`
-- The pawns are frozen by the piece in front. `[C4 L28]`
-- The wing is free because his pawns cannot move. `[C4 L28]`
-- The count at the end. `[C4 L28]`
-- Recapture toward the file you can use. `[C4 L30]`
-- The doubled pawn covers the squares in front of it. `[C4 L30]`
-- The price is paid in pawns, not in pieces. `[C4 L30]`
-- Once the cover is gone, count the squares around his king. `[C4 L30]`
-- The pawns do not have to be defended when they are the attack. `[C4 L30]`
-- The receipt at the end. `[C4 L30]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. Avoid ending up with two of your own pawns on the same file - especially with no partner on an adjacent file to help them - unless there is a concrete reason. `[P37 P2]`
-2. A doubled pawn has one structural problem that can never be repaired: a pawn on a file can only ever be defended by a pawn on the file next to it, and once doubled, one of the two can never be defended by a pawn again (f2-f3 leaves the pawn on f3 permanently unable to be supported by a pawn - you would need to shift a pawn sideways to g2, which the rules do not allow). Consequences: `[P37 P2]`
-3. To defend it you must use a PIECE, and a piece defending a pawn is a passive piece. Pieces should be attacking, pawns should be defending. `[P37 P2]`
-4. The square in front of the doubled pawns becomes a strong outpost for the opponent (a knight on f4 in front of f3/f2, a rook, a queen coming to g5 eyeing mate on g2). `[P37 P2]`
-5. THE DOUBLED PAWNS USUALLY CANNOT MAKE A PASSER. Two pawns on one file cannot pass each other, so the file they sit on will almost never produce a passed pawn - you have to create one somewhere else from a structure that is already damaged. Since a passed pawn is the main long-term asset there is (P9), this is the most expensive consequence of doubling: in a knight ending with doubled f-pawns the defender simply has no way to create a passer, and the game is lost on that alone (K30). `[P37 P2]`
-6. Other pawns around it lose their support too: the h-pawn becomes permanently undefendable by a pawn once the g-pawn has moved on. `[P37 P2]`
-7. A DOUBLED PAWN IS THE PRICE OF AN OPEN FILE, and 12.gxf3 and 17.hxg3 buy the g file and the h file for White's rooks and king. `[C3 L59]`
-8. THE TRADE ON f3 IS THE TRIGGER, since 11...Bxf3 takes a knight that was defending nothing and hands White a file in exchange for the structure. `[C3 L59]`
-9. THE FILES ARE USED BY THE KING AS WELL AS THE ROOKS, and 50.Kh4, 51.Kg3, 52.Kh4 and 53.Kg5 are played on the h file and then on the g file. `[C3 L59]`
-10. THE KING TAKES THE PAWN THAT STANDS IN THE FILE, and 59.Kxg6 removes the g6 pawn that has been the only defender of the black squares. `[C3 L59]`
-11. THE PAWN RUNS WITH THE KING IN FRONT OF IT, and 60.f5, 61.f6 and 63.f7 are played while the black rook checks from behind. `[C3 L59]`
-12. THE ENDING IS WON BY THE KING ON THE SIXTH RANK, since 73.Rd7+ drives the black king to c6 and the rook then takes the seventh rank. `[C3 L59]`
-13. COUNT WHAT THE DOUBLING TAKES AWAY. 9...Bxc3 10.bxc3 moved White's b-pawn to c3 in front of the c2 pawn; the two pawns then covered b3, d3, b4 and d4 and nothing else, and the b-pawn that used to guard b2 was off the board. `[C4 L28]`
-14. THE SQUARE THEY CANNOT COVER IS THE OUTPOST. 25...Nc4 put a knight on c4, which no white pawn attacks and none can ever attack; from c4 it covered b2, d2, e3 and e5. `[C4 L28]`
-15. THE PAWNS ARE FROZEN BY THE PIECE IN FRONT. With the knight on c4 and Black's pawn on d5 covering c4 and e4, White's c3 pawn could not advance again, and 46...Qxc2+ took the pawn behind it. `[C4 L28]`
-16. THE b2 HOLE IS THE SECOND RECEIPT. White's rook on b1 was the only piece guarding b2; 45...Nb2 46.Qe3 Qxc2+ 47.Kf3 Nd2+ 48.Kg2 Nxf1 won the c2 pawn and the exchange. `[C4 L28]`
-17. THE WING IS FREE BECAUSE HIS PAWNS CANNOT MOVE. 26...g5 27.g3 Rf6 28.Rbe1 Rg8 30.Nf3 g4 31.hxg4 Rxg4 32.Ng1 Rfg6 34.Ne2 h5 36.Rh1 Rh6: Black doubled on the g-file and put a rook on h6 without one White pawn break in reply. `[C4 L28]`
-18. THE COUNT AT THE END. 45...Nb2 46.Qe3 Qxc2+ 47.Kf3 Nd2+ 48.Kg2 Nxf1 49.Qe7+ Rg7 50.Qe5 left Black a queen, two rooks and two knights against a queen, a rook, a bishop and a knight: 31 points against 24. `[C4 L28]`
-19. RECAPTURE TOWARD THE FILE YOU CAN USE. 7...bxc6 put the pawns on c6 and c7, and 11...dxc4 12.bxc4 opened the b-file for 12...Rb8 and 13...Rbd8: both rooks stood on it inside two moves. `[C4 L30]`
-20. THE DOUBLED PAWN COVERS THE SQUARES IN FRONT OF IT. From c6 the pawn covered b5 and d5, and White's knight reached neither: it went c3-d1-b2-d3, four moves for one square. `[C4 L30]`
-21. THE PRICE IS PAID IN PAWNS, NOT IN PIECES. 15...Nxh2 16.c5 Nxf1 17.cxd6 Nxg3 18.fxg3 Qxd6 gave the knight for two pawns and the bishop, and after 18 moves the count was 34 points against 34. `[C4 L30]`
-22. ONCE THE COVER IS GONE, COUNT THE SQUARES AROUND HIS KING. 19.Kf2 Qh6 20.Bd4 Qh2+ 21.Ke1 Qxg3+ 22.Kd2 Qg2 drove the king from g1 to d2, and 26...Qe4+ 27.Kc3 kept it walking to c3. `[C4 L30]`
-23. THE PAWNS DO NOT HAVE TO BE DEFENDED WHEN THEY ARE THE ATTACK. 27...c5 28.Bxc5 Qc6 29.Kb3 Rb8+ 30.Ka3 Re5 31.Bb4 Qb6 gave up the c5 pawn and brought the rook on e5 into the attack on e3. `[C4 L30]`
-24. THE RECEIPT AT THE END. 35...Rxd3 36.Rg1 Rxc3 37.Qxc3 Rb4+ 38.Ka3 Rb1+ 39.Ka4 Rxg1 left Black 19 points against 10, and White resigned. `[C4 L30]`
-25. A doubled pawn is acceptable when the recapture opens a file for a rook and the front pawn controls two squares in the centre. `[C6 L11]`
-26. A kingside plan is a set of pawn moves that take squares from his pieces: g4, g5 and h5 in this game. `[C6 L11]`
-27. Before the quiet plan move, check the forced tactic. The lecture gives 16.Nxg7 as the shot that 16.h4 missed. `[C6 L11]`
-28. The plan works when his defenders have no square near the king: a knight on d8 or g8 cannot reach it. `[C6 L11]`
-29. Push the pawn that opens the file your queen and rook already use. `[C6 L11]`
-30. Check his last move for mate, because the plan stops when he mates: 28...Nxe1 allowed 29.Qf6#. `[C6 L11]`
-31. Accept doubled pawns when the bishop pair is the payment. The pawn structure looks bad; the pieces are better. `[C6 L26]`
-32. When he forces the bishop trade, the payment changes. Name the new asset at once: here the half-open d file and the h file. `[C6 L26]`
-33. Do not castle out of habit. The rook on h1 has work on the h file, and the king is safe on f2. `[C6 L26]`
-34. A multi-purpose move is worth two. 16.f4 frees f2 for the king, takes e5 from his knight, and prepares Rh2. `[C6 L26]`
-35. A half-open file is a one-way road. Put your rooks on it and do not let his pieces cross. `[C6 L26]`
-36. Improve the worst piece before the last blow. 35.Bd7 put the bishop on the diagonal that hits the king. `[C6 L26]`
-
-## Decisions at the board
-
-1. At move 25 Black chose between 25...Nc4, putting the knight on the square the doubled pawns do not cover, and 25...g5 or 25...Rf6, which start the wing play at once. The criterion is a count of the squares the two pawns cover: the pawn on c2 covers b3 and d3, the pawn on c3 covers b4 and d4, and between them they leave c4 and b2 to whoever reaches those squares first. `[C4 L28]`
-2. After 7.Nxc6 Black recaptures with the b-pawn or the d-pawn. The b-pawn gives him a half-open b-file for his rooks and a pawn on c6 that covers b5 and d5; the d-pawn keeps the pawns side by side and leaves the file closed. Karpov counted the file and the two squares, accepted the doubled pawns, and the game was decided by the rook that arrived on b8. `[C4 L30]`
-
-## Process: how to apply it
-
-1. Offer the bishop on e3, then count what each answer gives you. `[C6 L11]`
-2. Push g4 and h4 to take squares from his knights. `[C6 L11]`
-3. Put the knight on f5, where it attacks g7. `[C6 L11]`
-4. Push the pawn that meets his defender, first g5 and then h5. `[C6 L11]`
-5. Check his last move for a mate before you continue the attack. `[C6 L11]`
-6. Price the doubled pawns. Name what you get for them. `[C6 L26]`
-7. When the bishop pair goes, name the new asset before you move. `[C6 L26]`
-8. Keep the king in the centre while the rook on h1 has work. `[C6 L26]`
-9. Play the pawn move that frees the king's square and opens the file. `[C6 L26]`
-10. Double the rooks on the file and add one attacker each move. `[C6 L26]`
-11. Move the worst piece to the best diagonal, then strike. `[C6 L26]`
-
-## Tips
-
-1. The pawn on e3 controls d4 and f4 and opens the f-file for the rook on f1. `[C6 L11]`
-2. A knight on d8 and a knight on g8 have no square near their own king, so they do not defend it. `[C6 L11]`
-3. The attack in this game needed eight pawn moves, not one sacrifice. `[C6 L11]`
-4. A shot on g7 is worth ten seconds of calculation before a quiet move. `[C6 L11]`
-5. 8.bxc3 keeps the bishop pair. The doubled c-pawns are the price. `[C6 L26]`
-6. 13.Rd1 takes the half-open d file at once. `[C6 L26]`
-7. 16.f4 frees f2 for the king and makes room for Rh2. `[C6 L26]`
-8. 21.Rh2 and 22.Rdh1 put both rooks on the h file. `[C6 L26]`
-9. 30.Ba4+ drives the king to f8, where White's pieces are. `[C6 L26]`
-
-## When to use it
-
-1. When a piece is captured on a central square and you must recapture, recapture with the piece if that keeps your pawn structure intact and the piece stays active (e.g. take back with the queen or a knight on d4 rather than the c- or e-pawn). `[P37 P2]`
-2. Before any capture or exchange, count the pawn islands you would be left with, not just the material. `[P37 P2]`
-3. Accept doubled pawns when the recapture opens a file that your rooks can reach in two moves and his rooks cannot. `[C3 L59]`
-4. Do not put a bishop on the long diagonal in front of your own doubled pawns without checking where his king will walk. `[C3 L59]`
-5. Use the king on a half-open file once the rooks have traded, since the file is worth nothing to a rook that has no target. `[C3 L59]`
-6. Push the passed pawn with the king ahead of it, never with the king behind. `[C3 L59]`
-7. When you inflict doubled pawns, count the squares they no longer cover before you count their weakness; c4 and b2 are the two. `[C4 L28]`
-8. Put a knight on the square no pawn can attack, and count what it covers from there: b2, d2, e3 and e5 from c4. `[C4 L28]`
-9. With his b-pawn gone, count the a-file as yours; the a-pawn that walks to a2 needs no support once his rook is tied to the b-file. `[C4 L28]`
-10. When his pawns are frozen by your pawn and your knight, the rooks are free to double on the file his king is on. `[C4 L28]`
-11. Before you recapture and double your pawns, count the file the recapturing pawn vacates and whether a rook can reach it in two moves. `[C4 L30]`
-12. Count the squares the doubled pawn still covers; a pawn on c6 covers b5 and d5, and that is often the whole reason to keep it. `[C4 L30]`
-13. Pay for the structure in pawns rather than pieces: two pawns and a bishop for a knight leaves the count level. `[C4 L30]`
-14. When his king's cover is gone, drive it with checks and count the squares it has left. `[C4 L30]`
-15. When you can take on e3 and recapture with the f-pawn, count the f-file before you take. `[C6 L11]`
-16. When his knights stand on d8 and g8, push the pawns in front of his king. `[C6 L11]`
-17. When you see Nxg7, calculate it before you play the plan move. `[C6 L11]`
-18. When his last move takes a piece away from his king, look for mate. `[C6 L11]`
-19. When the doubled pawns come with the bishop pair. `[C6 L26]`
-20. When your rook has a file and your king is safe in the centre. `[C6 L26]`
-21. When his bishop is the only piece that can hold the file. `[C6 L26]`
-
-## Limits, exceptions and contrary cases
-
-1. Sometimes you must, and the compensation is real: a half-open file for your rook, extra central control, or a strong pawn mass that outweighs the weakness. The doubled pawns in a Sicilian-type structure on the c-file are the standard example of doubled pawns that buy something. `[P37 P2]`
-2. Doubled pawns are much less bad when they still have a partner pawn on an adjacent file (they can support each other), and when there is no open file for the opponent to attack them down. `[P37 P2]`
-3. A recapture with the queen that fixes your structure but brings the queen out too early is still the better of the two evils - structure first, the queen can retreat later. `[P37 P2]`
-4. Doubling the opponent's pawns is a legitimate REASON to accept a structural change, and is often the compensation you are buying when you trade a bishop for a knight: after 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 Black's d-pawn recapture doubles the c-pawns, and White's argument for giving up the bishop is the doubled pawns PLUS development and a potential e-file passer (B17). Note that even in that main line Black is fine - precisely because he keeps the bishop pair. `[P37 P2]`
-5. The doubled pawn is only a price when the file stays closed. If he can put a pawn on the file and blockade it, the extra pawn is a weakness and the file is an empty lane. `[C3 L59]`
-6. The doubling is not a weakness when he can free it. If his c-pawn can go to c4 and be supported by b3 or d3, the outpost square closes and the b2 hole is covered by the rook. Count his pawn moves that open the position before you count the doubled pawns as a target. `[C4 L28]`
-7. Take with the d-pawn when the file you open is his, not yours, or when the pawn on c6 has no square to guard and only needs defending. If your rooks cannot reach the new file in two moves and the c6 pawn is a target rather than a guard, the doubled pawns are a cost with no payment. `[C4 L30]`
-8. The doubled pawn is a weakness when the file stays closed and his rook reaches it first. In this game the file opened only at the end, when the f-pawn walked to f7 and the attack had already won. `[C6 L11]`
-9. Doubled pawns are a price, not a plan. If the bishop pair goes and no file opens, the doubled pawns are only weak pawns. Then the plan is to trade them or push them, not to attack. `[C6 L26]`
+1. Lecture 2: Avoid ending up with two of your own pawns on the same file - especially with no partner on an adjacent file to help them - unless there is a concrete reason. A doubled pawn has one structural problem that can never be repaired: a pawn on a file can only ever be defended by a pawn on the file next to it, and once doubled, one of the two can never be defended by a pawn again (f2-f3 leaves the pawn on f3 permanently unable to be supported by a pawn - you would need to shift a pawn sideways to g2, which the rules do not allow). Consequences: To defend it you must use a PIECE, and a piece defending a pawn is a passive piece. Pieces should be attacking, pawns should be defending. The square in front of the doubled pawns becomes a strong outpost for the opponent (a knight on f4 in front of f3/f2, a rook, a queen coming to g5 eyeing mate on g2). THE DOUBLED PAWNS USUALLY CANNOT MAKE A PASSER. Two pawns on one file cannot pass each other, so the file they sit on will almost never produce a passed pawn - you have to create one somewhere else from a structure that is already damaged. Since a passed pawn is the main long-term asset there is (P9), this is the most expensive consequence of doubling: in a knight ending with doubled f-pawns the defender simply has no way to create a passer, and the game is lost on that alone (K30). Other pawns around it lose their support too: the h-pawn becomes permanently undefendable by a pawn once the g-pawn has moved on. Use it: When a piece is captured on a central square and you must recapture, recapture with the piece if that keeps your pawn structure intact and the piece stays active (e.g. take back with the queen or a knight on d4 rather than the c- or e-pawn). Before any capture or exchange, count the pawn islands you would be left with, not just the material. Limit: Sometimes you must, and the compensation is real: a half-open file for your rook, extra central control, or a strong pawn mass that outweighs the weakness. The doubled pawns in a Sicilian-type structure on the c-file are the standard example of doubled pawns that buy something. Doubled pawns are much less bad when they still have a partner pawn on an adjacent file (they can support each other), and when there is no open file for the opponent to attack them down. A recapture with the queen that fixes your structure but brings the queen out too early is still the better of the two evils - structure first, the queen can retreat later. Doubling the opponent's pawns is a legitimate REASON to accept a structural change, and is often the compensation you are buying when you trade a bishop for a knight: after 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 Black's d-pawn recapture doubles the c-pawns, and White's argument for giving up the bishop is the doubled pawns PLUS development and a potential e-file passer (B17). Note that even in that main line Black is fine - precisely because he keeps the bishop pair. `[P37 P2]`
+2. Lecture 59: A DOUBLED PAWN IS THE PRICE OF AN OPEN FILE, and 12.gxf3 and 17.hxg3 buy the g file and the h file for White's rooks and king. THE TRADE ON f3 IS THE TRIGGER, since 11...Bxf3 takes a knight that was defending nothing and hands White a file in exchange for the structure. THE FILES ARE USED BY THE KING AS WELL AS THE ROOKS, and 50.Kh4, 51.Kg3, 52.Kh4 and 53.Kg5 are played on the h file and then on the g file. THE KING TAKES THE PAWN THAT STANDS IN THE FILE, and 59.Kxg6 removes the g6 pawn that has been the only defender of the black squares. THE PAWN RUNS WITH THE KING IN FRONT OF IT, and 60.f5, 61.f6 and 63.f7 are played while the black rook checks from behind. THE ENDING IS WON BY THE KING ON THE SIXTH RANK, since 73.Rd7+ drives the black king to c6 and the rook then takes the seventh rank. Use it: Accept doubled pawns when the recapture opens a file that your rooks can reach in two moves and his rooks cannot. Do not put a bishop on the long diagonal in front of your own doubled pawns without checking where his king will walk. Use the king on a half-open file once the rooks have traded, since the file is worth nothing to a rook that has no target. Push the passed pawn with the king ahead of it, never with the king behind. Limit: The doubled pawn is only a price when the file stays closed. If he can put a pawn on the file and blockade it, the extra pawn is a weakness and the file is an empty lane. `[C3 L59]`
+3. Lecture 28: COUNT WHAT THE DOUBLING TAKES AWAY. 9...Bxc3 10.bxc3 moved White's b-pawn to c3 in front of the c2 pawn; the two pawns then covered b3, d3, b4 and d4 and nothing else, and the b-pawn that used to guard b2 was off the board. THE SQUARE THEY CANNOT COVER IS THE OUTPOST. 25...Nc4 put a knight on c4, which no white pawn attacks and none can ever attack; from c4 it covered b2, d2, e3 and e5. THE PAWNS ARE FROZEN BY THE PIECE IN FRONT. With the knight on c4 and Black's pawn on d5 covering c4 and e4, White's c3 pawn could not advance again, and 46...Qxc2+ took the pawn behind it. THE b2 HOLE IS THE SECOND RECEIPT. White's rook on b1 was the only piece guarding b2; 45...Nb2 46.Qe3 Qxc2+ 47.Kf3 Nd2+ 48.Kg2 Nxf1 won the c2 pawn and the exchange. THE WING IS FREE BECAUSE HIS PAWNS CANNOT MOVE. 26...g5 27.g3 Rf6 28.Rbe1 Rg8 30.Nf3 g4 31.hxg4 Rxg4 32.Ng1 Rfg6 34.Ne2 h5 36.Rh1 Rh6: Black doubled on the g-file and put a rook on h6 without one White pawn break in reply. THE COUNT AT THE END. 45...Nb2 46.Qe3 Qxc2+ 47.Kf3 Nd2+ 48.Kg2 Nxf1 49.Qe7+ Rg7 50.Qe5 left Black a queen, two rooks and two knights against a queen, a rook, a bishop and a knight: 31 points against 24. THE DECISION: At move 25 Black chose between 25...Nc4, putting the knight on the square the doubled pawns do not cover, and 25...g5 or 25...Rf6, which start the wing play at once. The criterion is a count of the squares the two pawns cover: the pawn on c2 covers b3 and d3, the pawn on c3 covers b4 and d4, and between them they leave c4 and b2 to whoever reaches those squares first. Use it: With his b-pawn gone, count the a-file as yours; the a-pawn that walks to a2 needs no support once his rook is tied to the b-file. `[C4 L28]`
+4. Lecture 30: RECAPTURE TOWARD THE FILE YOU CAN USE. 7...bxc6 put the pawns on c6 and c7, and 11...dxc4 12.bxc4 opened the b-file for 12...Rb8 and 13...Rbd8: both rooks stood on it inside two moves. THE DOUBLED PAWN COVERS THE SQUARES IN FRONT OF IT. From c6 the pawn covered b5 and d5, and White's knight reached neither: it went c3-d1-b2-d3, four moves for one square. THE PRICE IS PAID IN PAWNS, NOT IN PIECES. 15...Nxh2 16.c5 Nxf1 17.cxd6 Nxg3 18.fxg3 Qxd6 gave the knight for two pawns and the bishop, and after 18 moves the count was 34 points against 34. ONCE THE COVER IS GONE, COUNT THE SQUARES AROUND HIS KING. 19.Kf2 Qh6 20.Bd4 Qh2+ 21.Ke1 Qxg3+ 22.Kd2 Qg2 drove the king from g1 to d2, and 26...Qe4+ 27.Kc3 kept it walking to c3. THE PAWNS DO NOT HAVE TO BE DEFENDED WHEN THEY ARE THE ATTACK. 27...c5 28.Bxc5 Qc6 29.Kb3 Rb8+ 30.Ka3 Re5 31.Bb4 Qb6 gave up the c5 pawn and brought the rook on e5 into the attack on e3. THE RECEIPT AT THE END. 35...Rxd3 36.Rg1 Rxc3 37.Qxc3 Rb4+ 38.Ka3 Rb1+ 39.Ka4 Rxg1 left Black 19 points against 10, and White resigned. THE DECISION: After 7.Nxc6 Black recaptures with the b-pawn or the d-pawn. The b-pawn gives him a half-open b-file for his rooks and a pawn on c6 that covers b5 and d5; the d-pawn keeps the pawns side by side and leaves the file closed. Karpov counted the file and the two squares, accepted the doubled pawns, and the game was decided by the rook that arrived on b8. Use it: Before you recapture and double your pawns, count the file the recapturing pawn vacates and whether a rook can reach it in two moves. Pay for the structure in pawns rather than pieces: two pawns and a bishop for a knight leaves the count level. `[C4 L30]`
+5. Lecture 11: A doubled pawn is acceptable when the recapture opens a file for a rook and the front pawn controls two squares in the centre. A kingside plan is a set of pawn moves that take squares from his pieces: g4, g5 and h5 in this game. Before the quiet plan move, check the forced tactic. The lecture gives 16.Nxg7 as the shot that 16.h4 missed. The plan works when his defenders have no square near the king: a knight on d8 or g8 cannot reach it. Check his last move for mate, because the plan stops when he mates: 28...Nxe1 allowed 29.Qf6#. Procedure: Offer the bishop on e3, then count what each answer gives you. Put the knight on f5, where it attacks g7. Tips: The attack in this game needed eight pawn moves, not one sacrifice. A shot on g7 is worth ten seconds of calculation before a quiet move. Use it: When you see Nxg7, calculate it before you play the plan move. `[C6 L11]`
+6. Lecture 26: Accept doubled pawns when the bishop pair is the payment. The pawn structure looks bad; the pieces are better. When he forces the bishop trade, the payment changes. Name the new asset at once: here the half-open d file and the h file. Do not castle out of habit. The rook on h1 has work on the h file, and the king is safe on f2. A multi-purpose move is worth two. 16.f4 frees f2 for the king, takes e5 from his knight, and prepares Rh2. A half-open file is a one-way road. Put your rooks on it and do not let his pieces cross. Improve the worst piece before the last blow. 35.Bd7 put the bishop on the diagonal that hits the king. Procedure: Double the rooks on the file and add one attacker each move. Move the worst piece to the best diagonal, then strike. Tips: 16.f4 frees f2 for the king and makes room for Rh2. 30.Ba4+ drives the king to f8, where White's pieces are. Use it: When the doubled pawns come with the bishop pair. `[C6 L26]`
 
 ## Examples
 

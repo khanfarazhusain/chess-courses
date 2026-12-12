@@ -8,67 +8,13 @@
 
 **Merges 3 source lessons:** C4 L22 *The Queen Belongs On The Fifth Rank*; C4 L62 *Queen To H3 Instead Of Castling*; C4 L63 *Keep The Queen On The Kingside*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Count the squares the queen covers from the fifth. `[C4 L22]`
-- The pawn that must defend is the pawn that moves. `[C4 L22]`
-- The x-ray is a count, not a threat. `[C4 L22]`
-- A piece for two pawns is right when the defender goes. `[C4 L22]`
-- The bishop pair is the reason. `[C4 L22]`
-- The count at the end. `[C4 L22]`
-- The king stays central. `[C4 L62]`
-- The rook lift decides. `[C4 L62]`
-- The attack is forced. `[C4 L63]`
-- Black's counterplay is too slow. `[C4 L63]`
-- If the queen stays, improve. `[C4 L63]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. COUNT THE SQUARES THE QUEEN COVERS FROM THE FIFTH. From f5 White's queen looked at f7, at d5 along the rank, and at h7 through the g6 knight; before the move it covered neither f7 nor h7. `[C4 L22]`
-2. THE PAWN THAT MUST DEFEND IS THE PAWN THAT MOVES. 20...h6 answered the threat to g6 and took the g6 square away from Black's own knight, which is the only piece covering f8 and e7. `[C4 L22]`
-3. THE X-RAY IS A COUNT, NOT A THREAT. The queen on f5, the bishop on f3 and the knight on g5 all looked at f7; one defender on f7 cannot hold three pieces. `[C4 L22]`
-4. A PIECE FOR TWO PAWNS IS RIGHT WHEN THE DEFENDER GOES. 21.Nxf7 Kxf7 22.Nxd5 took the pawn on d5 and left White's queen on f5 covering the squares the king had left: 37 points against 36 before the second capture, 34 against 35 after it. `[C4 L22]`
-5. THE BISHOP PAIR IS THE REASON. 23.Nxf6 g6 24.Qf4 Ne6 25.Bxc6 Qxc6 26.Qe4 gave White the queen on the fourth rank with the bishop on f6 defending nothing, and 27.Qxc6 took the queen. `[C4 L22]`
-6. THE COUNT AT THE END. 26...Bxf6 27.Qxc6 and Black resigned: White had a queen on c6 and a rook on d1, and Black had no piece that could take on c6 or block the d-file. `[C4 L22]`
-7. Qh3 TARGETS h7. 9.Qh3 eyes h7 and prepares Rg1; 9.O-O spends a tempo on king safety and lets Black consolidate. `[C4 L62]`
-8. ...f5 WEAKENS g6. Black's 9...f5 (or an earlier ...f5) leaves g6 and h5 soft; the h-file becomes a target. `[C4 L62]`
-9. THE KING STAYS CENTRAL. White plays 14.Ke2; the Stonewall pawns d4, e3, f4 and the c3-d3 chain cover e2, so castling is not needed. `[C4 L62]`
-10. g4 OPENS THE FILE. 18.g4 followed by 19.Nxe5 and 20.Nxg4 opens the h-file; Black's ...fxg4 and ...g6 only widen the breach. `[C4 L62]`
-11. THE ROOK LIFT DECIDES. 12.Rg1 and 21.Rxg4 with the queen on h4 and h6 convert the open file into a mating attack. `[C4 L62]`
-12. IF BLACK PLAYS ...g6, DECLINE. With ...g6 already played, h7 has cover and Qh3 wastes a tempo; castle and build the centre. `[C4 L62]`
-13. Qd8 LEAVES f7. 19...Qd8 takes the queen off the e-file; White's 20.Ng5 and 21.Ng4 immediately target f7 and h7. `[C4 L63]`
-14. THE KNIGHT ON e5 IS READY. With White's knight on e5, 19...Qd8 gives White time to play Ng5 without losing the e5 outpost. `[C4 L63]`
-15. Qe8 KEEPS DEFENCE. 19...Qe8 keeps the queen able to meet 22.Bxf6 and 23.Nh6+; 19...Qc8 also keeps queenside connection. `[C4 L63]`
-16. THE ATTACK IS FORCED. After 19...Qd8 20.Ng5 Ba8 21.Ng4 Ng6 22.Bxf6 gxf6 23.Nh6+ Kg7, White's 24.Nxf7 rips open the kingside. `[C4 L63]`
-17. BLACK'S COUNTERPLAY IS TOO SLOW. Black's ...b4 and ...Bxb4 do not compensate; the queen must stay to defend f7. `[C4 L63]`
-18. IF THE QUEEN STAYS, IMPROVE. With 19...Qe8, White should play 20.Nc4 (or 20.f5) and improve pieces instead of launching Ng5. `[C4 L63]`
-
-## Decisions at the board
-
-1. At move 20 White chose between 20.Qf5, putting the queen on the fifth rank in front of the pair, and 20.Nxd5 or 20.e4, which take material or space at once. The criterion is a count of what the queen covers from the fifth rank: it reaches f7 behind his king, d5 in front of his pawn, and h7 on the file where his g-pawn has moved, and none of his pieces can drive it away without making a square. `[C4 L22]`
-2. At move 9 (Sultan Khan-Mattison), after 8...Nfd7, White chose between 9.Qh3, aiming at h7 and the h-file, and 9.O-O, routine castling. The criterion is the safety of Black's kingside: play 9.Qh3 when Black's ...f5 has weakened g6 and no ...g6 has been played; castle with 9.O-O when Black's king is solid or ...g6 is already on the board. `[C4 L62]`
-3. At move 19 (Capablanca-Illa), after 18...Bxb4, Black chose 19...Qd8, centralizing the queen but taking it off the kingside. The criterion is the defence of f7: keep the queen on the kingside (19...Qe8 or 19...Qc8) when White's knight is on e5 and f7 is weak; 19...Qd8 is only justified if Black can meet 20.Ng5 with ...Ba8 and ...Ng6 and still hold f7. `[C4 L63]`
-
-## When to use it
-
-1. When his king has castled short and his f-pawn is on f7, count the squares your queen reaches from f5 before you consider a capture. `[C4 L22]`
-2. Look for the pawn move his defence forces: when he has to play h6 or g6 to meet a queen on the fifth, count the squares that pawn gives up. `[C4 L22]`
-3. Total the attackers on the pawn in front of his king; three pieces on f7 against one defender is a sacrifice you can price. `[C4 L22]`
-4. With a bishop on f3 and a knight on g5, the pawn on d5 has two more attackers than defenders; count both pawns of the pair, not one. `[C4 L22]`
-5. Play 9.Qh3 when Black has castled and played ...Bd6 but not ...g6. `[C4 L62]`
-6. Play 9.Qh3 when you intend 18.g4 and 21.Rxg4. `[C4 L62]`
-7. Castle with 9.O-O when Black keeps ...g6 in reserve. `[C4 L62]`
-8. After 12.Rg1, aim for 14.Ke2, 15.Qh4 and 18.g4. `[C4 L62]`
-9. Play 19...Qe8 or 19...Qc8 when White's knight is on e5 and f7 is weak. `[C4 L63]`
-10. Play 19...Qd8 only if Black can meet 20.Ng5 with ...Ba8 and ...Ng6 and hold f7. `[C4 L63]`
-11. After 19...Qe8, White should improve with 20.Nc4 or 20.f5, not 20.Ng5. `[C4 L63]`
-12. If Black has ...g6 in reserve, 19...Qd8 is safer. `[C4 L63]`
-
-## Limits, exceptions and contrary cases
-
-1. The queen on the fifth is a target when his pieces can attack it. If he has a bishop that reaches f5 or a knight that reaches d6 and e7, the queen must move again and you have spent a tempo for nothing. Count the pieces that can attack the square before you occupy it. `[C4 L22]`
-2. The attack fails when Black has played ...g6 before move 9: h7 is covered, the h-file stays closed, and Qh3 costs a tempo. Castle first if ...g6 is on the board. `[C4 L62]`
-3. 19...Qd8 is playable when Black has already played ...g6 and ...Qe8 is not needed; then the queen can centralize without exposing f7. `[C4 L63]`
+1. Lecture 22: COUNT THE SQUARES THE QUEEN COVERS FROM THE FIFTH. From f5 White's queen looked at f7, at d5 along the rank, and at h7 through the g6 knight; before the move it covered neither f7 nor h7. THE PAWN THAT MUST DEFEND IS THE PAWN THAT MOVES. 20...h6 answered the threat to g6 and took the g6 square away from Black's own knight, which is the only piece covering f8 and e7. THE X-RAY IS A COUNT, NOT A THREAT. The queen on f5, the bishop on f3 and the knight on g5 all looked at f7; one defender on f7 cannot hold three pieces. A PIECE FOR TWO PAWNS IS RIGHT WHEN THE DEFENDER GOES. 21.Nxf7 Kxf7 22.Nxd5 took the pawn on d5 and left White's queen on f5 covering the squares the king had left: 37 points against 36 before the second capture, 34 against 35 after it. THE BISHOP PAIR IS THE REASON. 23.Nxf6 g6 24.Qf4 Ne6 25.Bxc6 Qxc6 26.Qe4 gave White the queen on the fourth rank with the bishop on f6 defending nothing, and 27.Qxc6 took the queen. THE COUNT AT THE END. 26...Bxf6 27.Qxc6 and Black resigned: White had a queen on c6 and a rook on d1, and Black had no piece that could take on c6 or block the d-file. THE DECISION: At move 20 White chose between 20.Qf5, putting the queen on the fifth rank in front of the pair, and 20.Nxd5 or 20.e4, which take material or space at once. The criterion is a count of what the queen covers from the fifth rank: it reaches f7 behind his king, d5 in front of his pawn, and h7 on the file where his g-pawn has moved, and none of his pieces can drive it away without making a square. Use it: When his king has castled short and his f-pawn is on f7, count the squares your queen reaches from f5 before you consider a capture. Look for the pawn move his defence forces: when he has to play h6 or g6 to meet a queen on the fifth, count the squares that pawn gives up. Total the attackers on the pawn in front of his king; three pieces on f7 against one defender is a sacrifice you can price. With a bishop on f3 and a knight on g5, the pawn on d5 has two more attackers than defenders; count both pawns of the pair, not one. Limit: The queen on the fifth is a target when his pieces can attack it. If he has a bishop that reaches f5 or a knight that reaches d6 and e7, the queen must move again and you have spent a tempo for nothing. Count the pieces that can attack the square before you occupy it. `[C4 L22]`
+2. Lecture 62: Qh3 TARGETS h7. 9.Qh3 eyes h7 and prepares Rg1; 9.O-O spends a tempo on king safety and lets Black consolidate. ...f5 WEAKENS g6. Black's 9...f5 (or an earlier ...f5) leaves g6 and h5 soft; the h-file becomes a target. THE KING STAYS CENTRAL. White plays 14.Ke2; the Stonewall pawns d4, e3, f4 and the c3-d3 chain cover e2, so castling is not needed. g4 OPENS THE FILE. 18.g4 followed by 19.Nxe5 and 20.Nxg4 opens the h-file; Black's ...fxg4 and ...g6 only widen the breach. THE ROOK LIFT DECIDES. 12.Rg1 and 21.Rxg4 with the queen on h4 and h6 convert the open file into a mating attack. IF BLACK PLAYS ...g6, DECLINE. With ...g6 already played, h7 has cover and Qh3 wastes a tempo; castle and build the centre. THE DECISION: At move 9 (Sultan Khan-Mattison), after 8...Nfd7, White chose between 9.Qh3, aiming at h7 and the h-file, and 9.O-O, routine castling. The criterion is the safety of Black's kingside: play 9.Qh3 when Black's ...f5 has weakened g6 and no ...g6 has been played; castle with 9.O-O when Black's king is solid or ...g6 is already on the board. Use it: Castle with 9.O-O when Black keeps ...g6 in reserve. After 12.Rg1, aim for 14.Ke2, 15.Qh4 and 18.g4. Limit: The attack fails when Black has played ...g6 before move 9: h7 is covered, the h-file stays closed, and Qh3 costs a tempo. Castle first if ...g6 is on the board. `[C4 L62]`
+3. Lecture 63: Qd8 LEAVES f7. 19...Qd8 takes the queen off the e-file; White's 20.Ng5 and 21.Ng4 immediately target f7 and h7. THE KNIGHT ON e5 IS READY. With White's knight on e5, 19...Qd8 gives White time to play Ng5 without losing the e5 outpost. Qe8 KEEPS DEFENCE. 19...Qe8 keeps the queen able to meet 22.Bxf6 and 23.Nh6+; 19...Qc8 also keeps queenside connection. THE ATTACK IS FORCED. After 19...Qd8 20.Ng5 Ba8 21.Ng4 Ng6 22.Bxf6 gxf6 23.Nh6+ Kg7, White's 24.Nxf7 rips open the kingside. BLACK'S COUNTERPLAY IS TOO SLOW. Black's ...b4 and ...Bxb4 do not compensate; the queen must stay to defend f7. IF THE QUEEN STAYS, IMPROVE. With 19...Qe8, White should play 20.Nc4 (or 20.f5) and improve pieces instead of launching Ng5. THE DECISION: At move 19 (Capablanca-Illa), after 18...Bxb4, Black chose 19...Qd8, centralizing the queen but taking it off the kingside. The criterion is the defence of f7: keep the queen on the kingside (19...Qe8 or 19...Qc8) when White's knight is on e5 and f7 is weak; 19...Qd8 is only justified if Black can meet 20.Ng5 with ...Ba8 and ...Ng6 and still hold f7. Limit: 19...Qd8 is playable when Black has already played ...g6 and ...Qe8 is not needed; then the queen can centralize without exposing f7. `[C4 L63]`
 
 ## Examples
 

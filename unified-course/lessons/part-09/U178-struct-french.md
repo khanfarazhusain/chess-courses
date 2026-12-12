@@ -8,89 +8,13 @@
 
 **Merges 3 source lessons:** C10 L88 *Too Many Pawn Moves In The French*; C10 L133 *The Exchange French*; C2 L34 *The Pawn Break: F5 Against The French Wall*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Queens off first, breaks afterwards. `[C2 L34]`
-- Keep two breaks in reserve. `[C2 L34]`
+## Lectures, one statement each
 
-## Rules to remember
-
-1. In the French, play d5, not g6. `[C10 L88]`
-2. Trade the light bishop while you can. `[C10 L88]`
-3. Do not take a square from your own piece. `[C10 L88]`
-4. A closed centre gives the attacker a free hand. `[C10 L88]`
-5. Choose openings that fit your style. `[C10 L133]`
-6. A symmetric structure still needs a plan. `[C10 L133]`
-7. Rooks belong together on open files. `[C10 L133]`
-8. An isolated pawn is a target on its file. `[C10 L133]`
-
-## The concept, point by point
-
-1. 1.e4 e6 2.d4 g6 is not the French. The lecture says d5 was needed: g6 leaves the dark squares weak and gains nothing. `[C10 L88]`
-2. 3.Bd3 Bg7 4.Be3 Ne7 5.Ne2 b6 6.Nd2 Bb7 is a slow build, and the lecture calls b6 extravagant. `[C10 L88]`
-3. 7.0-0 d5 8.e5 0-0 9.f4 kept the centre closed, and White had the freer game in a position Morphy rarely met. `[C10 L88]`
-4. 9...f5 was the mistake. It used the f5 square, so the bishop could not come to a6 and trade the light bishops. `[C10 L88]`
-5. 11...c5 12.c3 c4 released the tension and gave White a free hand, and the lecture says Qc8 was better. `[C10 L88]`
-6. 19.Nxg6 Kxg6 20.gxf5+ Kf7 21.fxe6+ Kxe6 22.f5+ Ke7 23.Qh4+ Ke8 24.f6 broke the king, and 33.Qxf6# ended it. `[C10 L88]`
-7. 3.exd5 exd5 is the exchange French: the pawn structure is symmetric and only one file is open. `[C10 L133]`
-8. 7.Nf3 Nf6 8.Bd3 Bd6 9.0-0 0-0 10.Nc3 c5 was a small inaccuracy; Bd2 with c3 was more accurate. `[C10 L133]`
-9. 12.dxc5 Bxc5 isolated the black d-pawn and gave White an easy game. `[C10 L133]`
-10. 16.Bg5 Be6 17.Qd2 Nc6 18.Rad1 and 19.Rfe1 put both rooks on the open files, together, not only connected. `[C10 L133]`
-11. 19...a6 20.Qf4 Nh5 21.Qh4 g6 22.g4 Nf6 23.h3 drove the knight back. `[C10 L133]`
-12. 25.Nxe6 fxe6 26.Rxe6 Bxg5 27.Rxg6+ Kf8 28.Qxh5 and 30.Qxe6# ended the game. `[C10 L133]`
-13. A PAWN BREAK IS THE POINT OF THE STRUCTURE; name your two breaks early. `[C2 L34]`
-14. QUEENS OFF FIRST, BREAKS AFTERWARDS. `[C2 L34]`
-15. EVERY TRADE HELPS when the break is the plan. `[C2 L34]`
-16. KEEP TWO BREAKS IN RESERVE. `[C2 L34]`
-17. THE BREAK COMES WHEN THE DEFENDER IS TIED, not when it looks good. `[C2 L34]`
-18. THE e-PAWN PROMOTES EIGHT MOVES AFTER THE BREAK; that is what the break bought. `[C2 L34]`
-
-## Process: how to apply it
-
-1. Play d5 in the French; g6 weakens the dark squares. `[C10 L88]`
-2. Do not spend moves on b6 when the centre is open. `[C10 L88]`
-3. Trade the light bishop with Ba6 while you can. `[C10 L88]`
-4. Keep the tension in the centre. `[C10 L88]`
-5. Open the g-file when the king stands on g8. `[C10 L88]`
-6. Use the pawns to drive the king into the open. `[C10 L88]`
-7. Pick an opening that fits your style. `[C10 L133]`
-8. Play the exchange French when you want an open game without theory. `[C10 L133]`
-9. Put both rooks on the open files. `[C10 L133]`
-10. Take on c5 to isolate the d-pawn. `[C10 L133]`
-11. Drive the knight from h5 with g4 and h3. `[C10 L133]`
-12. Finish with the queen on e6. `[C10 L133]`
-
-## Tips
-
-1. g6 and b6 are two pawn moves too many. `[C10 L88]`
-2. f5 takes the square from your own bishop. `[C10 L88]`
-3. Ba6 was the trade Black needed. `[C10 L88]`
-4. A closed centre still allows a pawn storm. `[C10 L88]`
-5. The exchange French is not dull. `[C10 L133]`
-6. Nc3 provoked c5. `[C10 L133]`
-7. Rooks together beat rooks connected. `[C10 L133]`
-8. Qxe6# is the finish. `[C10 L133]`
-
-## When to use it
-
-1. You play the French: play d5. `[C10 L88]`
-2. Your bishop has no square: play a6 and Ba6. `[C10 L88]`
-3. The centre is closed: attack on the side you have space. `[C10 L88]`
-4. His king stands on g8: open the g-file. `[C10 L88]`
-5. You want a quiet opening: play exd5. `[C10 L133]`
-6. You have an isolated pawn: put rooks on the file. `[C10 L133]`
-7. His knight sits on h5: play g4. `[C10 L133]`
-8. His king is on d7: check with the bishop. `[C10 L133]`
-9. Identify the structure first: if your e-pawn is on e5 and his d-pawn on d5, f5 is your break, and everything else serves it. `[C2 L34]`
-10. Trade the pieces that guard the square the break will use, not the ones that attack it. `[C2 L34]`
-11. Hold the break until the defender's piece has left the x-ray; the moment 25...Bc6 was played, f5 was correct. `[C2 L34]`
-12. Save a second break on the other wing so the defender cannot cover both. `[C2 L34]`
-
-## Limits, exceptions and contrary cases
-
-1. The lecture says Morphy played slightly inaccurately with h3, and b4 would have stopped Ba6 even more. White still had the better game, because Black had already spent his moves on pawns. `[C10 L88]`
-2. The lecture says the opening was not a punishment of a mistake: it was a choice of style. It also says the exchange French needs care, because the symmetry gives few targets. `[C10 L133]`
-3. The break is only as good as the square it opens. In the Anand game 15.Bh6 would have slowed the avalanche and the storm was still only worth a small edge until 24...g4 broke the shelter (L34 [→U178] p.10). In the Vescovi game 39...Kc7 40.Bxf7 exf5 41.e6 would have kept Black alive a little longer, so the break does not win by itself; the unprotected pawn it attacks does (L34 [→U178] p.7). `[C2 L34]`
+1. Lecture 88: 1.e4 e6 2.d4 g6 is not the French. The lecture says d5 was needed: g6 leaves the dark squares weak and gains nothing. 3.Bd3 Bg7 4.Be3 Ne7 5.Ne2 b6 6.Nd2 Bb7 is a slow build, and the lecture calls b6 extravagant. 7.0-0 d5 8.e5 0-0 9.f4 kept the centre closed, and White had the freer game in a position Morphy rarely met. 9...f5 was the mistake. It used the f5 square, so the bishop could not come to a6 and trade the light bishops. 11...c5 12.c3 c4 released the tension and gave White a free hand, and the lecture says Qc8 was better. 19.Nxg6 Kxg6 20.gxf5+ Kf7 21.fxe6+ Kxe6 22.f5+ Ke7 23.Qh4+ Ke8 24.f6 broke the king, and 33.Qxf6# ended it. PRINCIPLES TO REMEMBER: In the French, play d5, not g6. Trade the light bishop while you can. Do not take a square from your own piece. A closed centre gives the attacker a free hand. Procedure: Do not spend moves on b6 when the centre is open. Trade the light bishop with Ba6 while you can. Keep the tension in the centre. Open the g-file when the king stands on g8. Use the pawns to drive the king into the open. Tips: g6 and b6 are two pawn moves too many. f5 takes the square from your own bishop. Ba6 was the trade Black needed. A closed centre still allows a pawn storm. Use it: Your bishop has no square: play a6 and Ba6. The centre is closed: attack on the side you have space. Limit: The lecture says Morphy played slightly inaccurately with h3, and b4 would have stopped Ba6 even more. White still had the better game, because Black had already spent his moves on pawns. `[C10 L88]`
+2. Lecture 133: 3.exd5 exd5 is the exchange French: the pawn structure is symmetric and only one file is open. 7.Nf3 Nf6 8.Bd3 Bd6 9.0-0 0-0 10.Nc3 c5 was a small inaccuracy; Bd2 with c3 was more accurate. 12.dxc5 Bxc5 isolated the black d-pawn and gave White an easy game. 16.Bg5 Be6 17.Qd2 Nc6 18.Rad1 and 19.Rfe1 put both rooks on the open files, together, not only connected. 19...a6 20.Qf4 Nh5 21.Qh4 g6 22.g4 Nf6 23.h3 drove the knight back. 25.Nxe6 fxe6 26.Rxe6 Bxg5 27.Rxg6+ Kf8 28.Qxh5 and 30.Qxe6# ended the game. PRINCIPLES TO REMEMBER: Choose openings that fit your style. A symmetric structure still needs a plan. Rooks belong together on open files. An isolated pawn is a target on its file. Procedure: Pick an opening that fits your style. Play the exchange French when you want an open game without theory. Take on c5 to isolate the d-pawn. Drive the knight from h5 with g4 and h3. Finish with the queen on e6. Tips: The exchange French is not dull. Nc3 provoked c5. Rooks together beat rooks connected. Use it: You want a quiet opening: play exd5. His knight sits on h5: play g4. His king is on d7: check with the bishop. Limit: The lecture says the opening was not a punishment of a mistake: it was a choice of style. It also says the exchange French needs care, because the symmetry gives few targets. `[C10 L133]`
+3. Lecture 34: A PAWN BREAK IS THE POINT OF THE STRUCTURE; name your two breaks early. QUEENS OFF FIRST, BREAKS AFTERWARDS. EVERY TRADE HELPS when the break is the plan. KEEP TWO BREAKS IN RESERVE. THE BREAK COMES WHEN THE DEFENDER IS TIED, not when it looks good. THE e-PAWN PROMOTES EIGHT MOVES AFTER THE BREAK; that is what the break bought. Use it: Identify the structure first: if your e-pawn is on e5 and his d-pawn on d5, f5 is your break, and everything else serves it. Trade the pieces that guard the square the break will use, not the ones that attack it. Hold the break until the defender's piece has left the x-ray; the moment 25...Bc6 was played, f5 was correct. Save a second break on the other wing so the defender cannot cover both. Limit: The break is only as good as the square it opens. In the Anand game 15.Bh6 would have slowed the avalanche and the storm was still only worth a small edge until 24...g4 broke the shelter (L34 p.10). In the Vescovi game 39...Kc7 40.Bxf7 exf5 41.e6 would have kept Black alive a little longer, so the break does not win by itself; the unprotected pawn it attacks does (L34 p.7). `[C2 L34]`
 
 ## Examples
 

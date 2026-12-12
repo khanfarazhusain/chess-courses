@@ -6,62 +6,14 @@
 
 **Merges 4 source lessons:** C3 L32 *Two Pawns Against One*; C3 L37 *The King Whose F Pawn Has Gone*; C3 L39 *The Capture He Cannot Exploit*; C3 L54 *Where The Kings Stand Decides The Exchange*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Test each option by naming his next three moves. `[C3 L39]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. TWO PAWNS AGAINST ONE ON A WING PRODUCE A PASSED PAWN when the opponent has no pawn on the file the second pawn uses, as b4 against a6 does. `[C3 L32]`
-2. THE PAWN THAT QUEENS IS THE ONE FURTHEST FROM HIS KING, so the pawn on b4 runs while the black king sits on f8 and cannot cross in time. `[C3 L32]`
-3. THE ROOK STANDS BEHIND THE PASSED PAWN AND NOT IN FRONT, since every push then gains a tempo against whatever blocks the file. `[C3 L32]`
-4. THE PAWN ON THE OTHER FILE IS SPENT, and it buys the move that puts the rook on the seventh rank: a4 and Ra7 are the price of the b pawn. `[C3 L32]`
-5. THE PROMOTION IS COVERED BY THE ROOK ON THE EIGHTH, and the check on a8 is what makes the pawn cost a rook rather than win one. `[C3 L32]`
-6. WHEN HE GIVES THE ROOK FOR THE PAWN, the rest is technique: rook and two pawns against a bare king wins in every line. `[C3 L32]`
-7. A KING ON G8 WITH NO PAWN ON F7 HAS ONE FEWER DEFENDER, so every piece that reaches the seventh rank is a threat and not just a nuisance. `[C3 L37]`
-8. THE PAWN THAT COVERS F7 IS THE FIRST TARGET, and taking it with a bishop for two pawns is sound when the queen check follows at once. `[C3 L37]`
-9. THE BISHOP ON B7 IS A CARGO PIECE once the queen reaches b3, since it has only one defender and cannot move to a better diagonal. `[C3 L37]`
-10. COUNT THE DEFENDERS OF THE SEVENTH RANK before the queen goes there: one rook and one knight, and the knight is the one that has to move. `[C3 L37]`
-11. THE KNIGHT ON D6 IS THE WHOLE PLAN, because from d6 it attacks the rook and covers f7 in the same move. `[C3 L37]`
-12. THE MATE COMES FROM HIS OWN PIECES, since his knight takes the queen on the eighth rank and blocks the only square his king could use. `[C3 L37]`
-13. WHEN TWO MOVES COMPETE ON THE SAME PAWN, CHOOSE BY WHAT HE CAN OCCUPY AFTERWARDS, not by which one keeps the pawn count level. `[C3 L39]`
-14. TEST EACH OPTION BY NAMING HIS NEXT THREE MOVES. If one of them leaves a knight on a square you cannot cover, that option has lost already. `[C3 L39]`
-15. A PAWN THAT CAN BE BLOCKADED IS NOT A THREAT, while a square you open for his knight can never be closed again. `[C3 L39]`
-16. THE BISHOP WITHOUT A COUNTERPART SHOULD BE KEPT AND CENTRALISED, which is why the bishop goes to b3 and then to a4 rather than being traded. `[C3 L39]`
-17. THE ROOK ON THE SEVENTH IS THE PAYMENT, since it takes the piece defending the square the knight is using. `[C3 L39]`
-18. THE MATE ARRIVES ON THE BACK RANK while his king is still walled in by his own pieces, and no move of his covers the square in time. `[C3 L39]`
-19. A ROOK FOR A KNIGHT IS ONLY WORTH THE ATTACK IT BUYS, and here the white king on e1 gives the black queen the checks that the material cannot buy. `[C3 L54]`
-20. THE SACRIFICE IS MADE ON A SQUARE THAT DOES NOT MATTER, since the knight on a8 is far from both kings and the rook it takes was doing nothing. `[C3 L54]`
-21. THE CHECK COMES AT ONCE, and 19...Qa5+ is available the moment the knight lands on a8, which is exactly what an exchange should not allow. `[C3 L54]`
-22. THE BLACK KING IS ALREADY SAFE ON f7, so the extra rook has no target and the bishops get the squares in front of the white king instead. `[C3 L54]`
-23. THE WHITE KING HAS TO WALK, from e1 to d1 to c1, and every square on that walk is a square the queen can use. `[C3 L54]`
-24. THE ENDING IS WON BY THE QUEEN ALONE, since the last moves are checks and captures with nothing to defend. `[C3 L54]`
-
-## When to use it
-
-1. Count the majorities on both wings before trading queens; the side with the two against one usually wants the queens off. `[C3 L32]`
-2. Put the rook on the file of the passed pawn, behind it, before pushing. `[C3 L32]`
-3. Spend the other pawn first if it gains a rank or a tempo for the rook. `[C3 L32]`
-4. When defending, put the rook in front of the pawn and the king on the promotion square, and keep the king there. `[C3 L32]`
-5. Look at his f pawn before anything else; if it has moved, the seventh rank and the e6 square are open for business. `[C3 L37]`
-6. Give a bishop for two pawns only when the next move is a check with the queen and the third move takes something. `[C3 L37]`
-7. Put the queen on the file of his bishop before attacking the king; the bishop is worth more than the tempo. `[C3 L37]`
-8. When he is a pawn up but his king is open, count his king's defenders and not his pawns; his own pieces will block the mate. `[C3 L37]`
-9. When you have two recaptures, take with the pawn whose removal costs you the fewest squares, not the one nearest the centre. `[C3 L39]`
-10. Before choosing, write down his three best replies to each capture; the choice with no good reply is the move. `[C3 L39]`
-11. Keep the bishop that has no opposite number and walk it towards the long diagonal instead of trading it for a knight. `[C3 L39]`
-12. When you are a piece up in a queenless position, put a rook on the seventh before you start collecting pawns. `[C3 L39]`
-13. Before taking an exchange, count the checks he gets afterwards: if the queen reaches your king in one move, the exchange is a loan. `[C3 L54]`
-14. Take on the side where your king is not, and only when the resulting rook can join the attack in two or three moves. `[C3 L54]`
-15. Against an exchange down, keep the queen on and look for the perpetual, and never trade queens to "simplify". `[C3 L54]`
-16. With a king on the back rank, put a bishop on the diagonal and a queen on the file before bringing the last rook across. `[C3 L54]`
-
-## Limits, exceptions and contrary cases
-
-1. The majority wins nothing when the defender's king is already on the promotion square and his rook is in front of the pawn. In that case the two against one only draws, and the winning plan has to be found on the other wing or not at all. `[C3 L32]`
-2. The whole plan fails when his f pawn is still on f7 and a rook covers the seventh rank. Then the bishop on e6 is taken by the pawn that has not moved, the check is answered by a piece, and the extra pawn buys nothing. `[C3 L37]`
-3. The quiet capture is wrong when his knight has no route to the hole anyway. Then taking towards the centre gains space for nothing and the cautious capture only hands him a free file. `[C3 L39]`
-4. The exchange is good when it removes the defender of the squares in front of his king. A rook taken on f8 or h8, with his king still on g8, is worth more than a rook taken on a8 with his king on f7. `[C3 L54]`
+1. Lecture 32: TWO PAWNS AGAINST ONE ON A WING PRODUCE A PASSED PAWN when the opponent has no pawn on the file the second pawn uses, as b4 against a6 does. THE PAWN THAT QUEENS IS THE ONE FURTHEST FROM HIS KING, so the pawn on b4 runs while the black king sits on f8 and cannot cross in time. THE ROOK STANDS BEHIND THE PASSED PAWN AND NOT IN FRONT, since every push then gains a tempo against whatever blocks the file. THE PAWN ON THE OTHER FILE IS SPENT, and it buys the move that puts the rook on the seventh rank: a4 and Ra7 are the price of the b pawn. THE PROMOTION IS COVERED BY THE ROOK ON THE EIGHTH, and the check on a8 is what makes the pawn cost a rook rather than win one. WHEN HE GIVES THE ROOK FOR THE PAWN, the rest is technique: rook and two pawns against a bare king wins in every line. Use it: Count the majorities on both wings before trading queens; the side with the two against one usually wants the queens off. Put the rook on the file of the passed pawn, behind it, before pushing. Spend the other pawn first if it gains a rank or a tempo for the rook. When defending, put the rook in front of the pawn and the king on the promotion square, and keep the king there. Limit: The majority wins nothing when the defender's king is already on the promotion square and his rook is in front of the pawn. In that case the two against one only draws, and the winning plan has to be found on the other wing or not at all. `[C3 L32]`
+2. Lecture 37: A KING ON G8 WITH NO PAWN ON F7 HAS ONE FEWER DEFENDER, so every piece that reaches the seventh rank is a threat and not just a nuisance. THE PAWN THAT COVERS F7 IS THE FIRST TARGET, and taking it with a bishop for two pawns is sound when the queen check follows at once. THE BISHOP ON B7 IS A CARGO PIECE once the queen reaches b3, since it has only one defender and cannot move to a better diagonal. COUNT THE DEFENDERS OF THE SEVENTH RANK before the queen goes there: one rook and one knight, and the knight is the one that has to move. THE KNIGHT ON D6 IS THE WHOLE PLAN, because from d6 it attacks the rook and covers f7 in the same move. THE MATE COMES FROM HIS OWN PIECES, since his knight takes the queen on the eighth rank and blocks the only square his king could use. Use it: Look at his f pawn before anything else; if it has moved, the seventh rank and the e6 square are open for business. Give a bishop for two pawns only when the next move is a check with the queen and the third move takes something. Put the queen on the file of his bishop before attacking the king; the bishop is worth more than the tempo. When he is a pawn up but his king is open, count his king's defenders and not his pawns; his own pieces will block the mate. Limit: The whole plan fails when his f pawn is still on f7 and a rook covers the seventh rank. Then the bishop on e6 is taken by the pawn that has not moved, the check is answered by a piece, and the extra pawn buys nothing. `[C3 L37]`
+3. Lecture 39: WHEN TWO MOVES COMPETE ON THE SAME PAWN, CHOOSE BY WHAT HE CAN OCCUPY AFTERWARDS, not by which one keeps the pawn count level. TEST EACH OPTION BY NAMING HIS NEXT THREE MOVES. If one of them leaves a knight on a square you cannot cover, that option has lost already. A PAWN THAT CAN BE BLOCKADED IS NOT A THREAT, while a square you open for his knight can never be closed again. THE BISHOP WITHOUT A COUNTERPART SHOULD BE KEPT AND CENTRALISED, which is why the bishop goes to b3 and then to a4 rather than being traded. THE ROOK ON THE SEVENTH IS THE PAYMENT, since it takes the piece defending the square the knight is using. THE MATE ARRIVES ON THE BACK RANK while his king is still walled in by his own pieces, and no move of his covers the square in time. Use it: When you have two recaptures, take with the pawn whose removal costs you the fewest squares, not the one nearest the centre. Before choosing, write down his three best replies to each capture; the choice with no good reply is the move. Keep the bishop that has no opposite number and walk it towards the long diagonal instead of trading it for a knight. When you are a piece up in a queenless position, put a rook on the seventh before you start collecting pawns. Limit: The quiet capture is wrong when his knight has no route to the hole anyway. Then taking towards the centre gains space for nothing and the cautious capture only hands him a free file. `[C3 L39]`
+4. Lecture 54: A ROOK FOR A KNIGHT IS ONLY WORTH THE ATTACK IT BUYS, and here the white king on e1 gives the black queen the checks that the material cannot buy. THE SACRIFICE IS MADE ON A SQUARE THAT DOES NOT MATTER, since the knight on a8 is far from both kings and the rook it takes was doing nothing. THE CHECK COMES AT ONCE, and 19...Qa5+ is available the moment the knight lands on a8, which is exactly what an exchange should not allow. THE BLACK KING IS ALREADY SAFE ON f7, so the extra rook has no target and the bishops get the squares in front of the white king instead. THE ENDING IS WON BY THE QUEEN ALONE, since the last moves are checks and captures with nothing to defend. Use it: Take on the side where your king is not, and only when the resulting rook can join the attack in two or three moves. Against an exchange down, keep the queen on and look for the perpetual, and never trade queens to "simplify". With a king on the back rank, put a bishop on the diagonal and a queen on the file before bringing the last rook across. `[C3 L54]`
 
 ## Examples
 

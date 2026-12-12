@@ -8,89 +8,15 @@
 
 **Merges 5 source lessons:** C1 L25 *Good Pieces And Bad Pieces (And Why Trading Them Is Not Symmetric)*; C1 L31 *The Well-Placed Piece: Five Tests*; C1 L39 *Piece Order: Do Not Put The Big Piece In Front*; C2 L30 *The Sleeping Pieces: A Piece For The Attack*; C2 L53 *Spectator Pieces: Winning With A Spare Enemy Rook*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- That is the link. `[C1 L25]`
-- Trading is not neutral. `[C1 L25]`
-- The same arithmetic in moves. `[C1 L25]`
-- No piece on the rim. `[C1 L25]`
-- It is protected. `[C1 L31]`
-- It has mobility. `[C1 L31]`
-- It cannot be attacked easily. `[C1 L31]`
-- It works with the others. `[C1 L31]`
-- It attacks something. `[C1 L31]`
-- A piece in front of another one cuts its line. `[C1 L39]`
-- The small piece becomes a spectator. `[C1 L39]`
-- Order matters the right way round. `[C1 L39]`
-- The same bug appears in small. `[C1 L39]`
-- Every piece should have a job and a road. `[C1 L39]`
-- The clearance move makes the combination legal. `[C2 L30]`
-- Attack when his defenders have no route to the king. `[C2 L53]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. A GOOD BISHOP is one its own pawns do not block: it sees squares, and it is the piece the pawn structure is serving. A BAD BISHOP is shut in by its own fixed pawns and does almost nothing (B19 [→U145]). `[C1 L25]`
-2. A WEAK PAWN is a pawn no other pawn can defend. Then a piece has to do the defending, and a defending piece is not attacking anything (P3 [→U166], P4 [→U167]). `[C1 L25]`
-3. THAT IS THE LINK: weak pawns are paid for by pieces. Every pawn that must be defended by a piece is a piece out of the game. `[C1 L25]`
-4. TRADING IS NOT NEUTRAL. Swapping your well-placed piece for his badly placed one is a gift: he removes his problem and improves his remaining position with the time you gave him. `[C1 L25]`
-5. THE SAME ARITHMETIC IN MOVES: trading a piece that has moved several times for one that has moved once hands him free development - he gets back the moves you spent (G32 [→U104], L20 [→U099]). `[C1 L25]`
-6. QUEEN AND KNIGHT BEAT QUEEN AND BISHOP in an attack on the king; rook and bishop beat rook and knight in an open endgame (L52 [→U143]). `[C1 L25]`
-7. NO PIECE ON THE RIM: a knight on a or h controls half the squares. Reroute it before you attack (L31 [→U140]). `[C1 L25]`
-8. A piece is worth what it controls (L18 [→U019]), so a well-placed piece beats an equal piece that is badly placed. The lecture gives the checklist: `[C1 L31]`
-9. IT IS PROTECTED - it cannot be won by a simple attack (L30 [→U030]). `[C1 L31]`
-10. IT HAS MOBILITY - real squares to go to, not one square and back. `[C1 L31]`
-11. IT CANNOT BE ATTACKED EASILY - no pawn can march up and kick it; this is the "unkickable" square of N16 [→U142]. `[C1 L31]`
-12. IT WORKS WITH THE OTHERS - the pieces cover each other and aim at the same targets; a harmonious setup is worth more than four good pieces that ignore each other. `[C1 L31]`
-13. IT ATTACKS SOMETHING - pressure on a piece or a pawn; a piece that only defends is a piece that is half used. `[C1 L31]`
-14. Every square a piece gains adds to its threats, and threats are what win games (L22 [→U101]). `[C1 L31]`
-15. A PIECE IN FRONT OF ANOTHER ONE CUTS ITS LINE. A queen on the same file, rank or diagonal as your own bishop or rook takes away the ray that piece was going to use. `[C1 L39]`
-16. THE SMALL PIECE BECOMES A SPECTATOR: it cannot move forward through its own man, so its value on the scoresheet and its value on the board are different numbers (L18 [→U019], L31 [→U140]). `[C1 L39]`
-17. ORDER MATTERS THE RIGHT WAY ROUND: put the piece that wants to travel FURTHEST in front, and the one that supports from behind at the back - the bishop ahead of the queen on the diagonal, the rook ahead of the queen on the file, the knight in front of the rook. `[C1 L39]`
-18. THE SAME BUG APPEARS IN SMALL: two pieces on one square's worth of work, pieces standing in front of their own pawns, and pieces boxing in the king's rook (L24 [→U106], B19 [→U145]). `[C1 L39]`
-19. EVERY PIECE SHOULD HAVE A JOB AND A ROAD: if the road is blocked by a friend, the piece is misplaced even if the square looks active. `[C1 L39]`
-20. COUNT THE PIECES THAT CAN REACH HIS KING before you sacrifice. `[C2 L30]`
-21. PRESS THE SAME PAWN REPEATEDLY; the defender runs out of defenders. `[C2 L30]`
-22. THE DESPERADO: a lost bishop takes something with it. `[C2 L30]`
-23. THE CLEARANCE MOVE MAKES THE COMBINATION LEGAL. `[C2 L30]`
-24. THE PIECE GOES FOR THE ATTACK, and the passed pawn unmasks the bishop. `[C2 L30]`
-25. THE ROOK PARRIES MATE AND ATTACKS THE QUEEN in one move. `[C2 L30]`
-26. A SPECTATOR PIECE CANNOT JOIN THE GAME; count them on both sides. `[C2 L53]`
-27. ATTACK WHEN HIS DEFENDERS HAVE NO ROUTE TO THE KING. `[C2 L53]`
-28. A KNIGHT ON a7 IS SAFE AND USELESS; do not fetch it home. `[C2 L53]`
-29. THE ROOKS GO TO CENTRAL FILES before the plan is clear. `[C2 L53]`
-30. THE QUEEN ON e2 PARALYSES THE ROOK ON c3. `[C2 L53]`
-31. THE BACK RANK IS THE TERMINAL WEAKNESS when both rooks watch it. `[C2 L53]`
-
-## When to use it
-
-1. Before a trade, compare the two pieces' jobs, not their names: which one is doing more? Give away the one doing less, keep the one doing more (L19 [→U022], G37 [→U135]). `[C1 L25]`
-2. Count pawn islands and pawn defenders first: every pawn that needs a piece is a pawn that pays out in tempi (P11 [→U164], P3 [→U166]). `[C1 L25]`
-3. If you have the bad bishop, two honest plans exist: put your pawns on the other colour and open the board for it, or trade it (B19 [→U145]). `[C1 L25]`
-4. When the opponent offers to trade his bad bishop for your good one, look for the move that keeps the good one: his problem should stay his. `[C1 L25]`
-5. Run the five tests on the piece you are about to move, not on the position in general: it turns "where does this belong?" into a yes/no answer. `[C1 L31]`
-6. Prefer the square that scores 4-5 of the tests, even if it "looks" less active: the beautiful square a pawn can kick is not beautiful (N16 [→U142]). `[C1 L31]`
-7. Use the tests on the opponent's pieces too: find the one that fails two of them and attack that one; that is where the tactics are (L17 [→U023], L19 [→U022]). `[C1 L31]`
-8. Harmony test in practice: before a move, ask what the mover will do for the piece it leaves behind - if the answer is "nothing", look again. `[C1 L31]`
-9. Before you place a piece on a line, check who else is on that line: if a cheaper piece is already there, the expensive one either supports it from behind or goes elsewhere. `[C1 L39]`
-10. The practical rule that follows: the queen is the LAST piece to take a line the others want (Q27 [→U103]). Put her behind the bishop, the rook, the pawn. `[C1 L39]`
-11. Look for the blocked file/diagonal in your own camp as a plan: moving the spectator away is often worth more than any attacking idea (R22 [→U148], L21 [→U100]). `[C1 L39]`
-12. On a crowded board, count the pieces that can actually reach the fight, not the pieces you own: blocked pieces do not count (L35 [→U024]). `[C1 L39]`
-13. List his pieces that are asleep before you calculate a sacrifice; the list is the licence for the sacrifice. `[C2 L30]`
-14. Treat an unopposed bishop as a piece and a half on its colour. `[C2 L30]`
-15. Take the desperado: a bishop that is lost anyway should take a pawn and the king's shelter before it goes. `[C2 L30]`
-16. Parry a mate threat with a piece that also blocks a square, like Rg6 covering f7 and g6 at the same time. `[C2 L30]`
-17. Count spectators on both sides at move fifteen. `[C2 L53]`
-18. Attack the king when the defender has two pieces that cannot reach it. `[C2 L53]`
-19. Put your rooks on central files even when the plan is not clear yet. `[C2 L53]`
-20. Trade into positions where his passive piece stays passive. `[C2 L53]`
-
-## Limits, exceptions and contrary cases
-
-1. The "bad" bishop can be excellent: a bishop behind its own pawns still defends them, and it is the right piece in a blocked position where the knights rule (N15 [→U143]). And you cannot always avoid trading - a bad bishop exchanged for a good knight is sometimes exactly the trade you want (B17 [→U143]). `[C1 L25]`
-2. The tests conflict often, and then the position decides: a piece that attacks but stands loose is fine if the attack is faster than his (L28 [→U157] point 7); a piece that is doing a defensive job is well placed while the job exists (L25 [→U140]). There is no square that passes all five tests for ever - pieces that are perfect now become targets after the next pawn move (L32 [→U161]). `[C1 L31]`
-3. There is one big exception and it is a whole principle: when you are attacking the king, the QUEEN GOES FIRST, in front of the others, because she is the piece that must be in contact with the king every move (Q28 [→U184]). The "cheap piece in front" rule is for ordinary lines, not for a mating attack. `[C1 L39]`
-4. The sacrifice is only sound while the spectators stay asleep. In this game 19...Ng6 instead of 19...Qxe4 would have let 20.Bd5 shut the queen out of the attack, and after 21.cxd4 22.e5 White would have had the safer game with a small edge (L30 [→U140] p.7). One defender waking up in time is enough to turn the piece into a piece. `[C2 L30]`
-5. A spectator can come back. Black's own knight on a7 could re-enter on c8 or b5 at any moment, and the gamer admits it might have been a mistake to leave it there for twenty moves. The win came from the rooks and the weak back rank, not from the exile (L53 [→U140] p.6, p.10). `[C2 L53]`
+1. Lecture 25: A GOOD BISHOP is one its own pawns do not block: it sees squares, and it is the piece the pawn structure is serving. A BAD BISHOP is shut in by its own fixed pawns and does almost nothing (B19). A WEAK PAWN is a pawn no other pawn can defend. Then a piece has to do the defending, and a defending piece is not attacking anything (P3, P4). THAT IS THE LINK: weak pawns are paid for by pieces. Every pawn that must be defended by a piece is a piece out of the game. TRADING IS NOT NEUTRAL. Swapping your well-placed piece for his badly placed one is a gift: he removes his problem and improves his remaining position with the time you gave him. THE SAME ARITHMETIC IN MOVES: trading a piece that has moved several times for one that has moved once hands him free development - he gets back the moves you spent (G32, L20). QUEEN AND KNIGHT BEAT QUEEN AND BISHOP in an attack on the king; rook and bishop beat rook and knight in an open endgame (L52). NO PIECE ON THE RIM: a knight on a or h controls half the squares. Reroute it before you attack (L31). Use it: Before a trade, compare the two pieces' jobs, not their names: which one is doing more? Give away the one doing less, keep the one doing more (L19, G37). Count pawn islands and pawn defenders first: every pawn that needs a piece is a pawn that pays out in tempi (P11, P3). If you have the bad bishop, two honest plans exist: put your pawns on the other colour and open the board for it, or trade it (B19). When the opponent offers to trade his bad bishop for your good one, look for the move that keeps the good one: his problem should stay his. Limit: The "bad" bishop can be excellent: a bishop behind its own pawns still defends them, and it is the right piece in a blocked position where the knights rule (N15). And you cannot always avoid trading - a bad bishop exchanged for a good knight is sometimes exactly the trade you want (B17). `[C1 L25]`
+2. Lecture 31: A piece is worth what it controls (L18), so a well-placed piece beats an equal piece that is badly placed. The lecture gives the checklist: IT IS PROTECTED - it cannot be won by a simple attack (L30). IT HAS MOBILITY - real squares to go to, not one square and back. IT CANNOT BE ATTACKED EASILY - no pawn can march up and kick it; this is the "unkickable" square of N16. IT WORKS WITH THE OTHERS - the pieces cover each other and aim at the same targets; a harmonious setup is worth more than four good pieces that ignore each other. IT ATTACKS SOMETHING - pressure on a piece or a pawn; a piece that only defends is a piece that is half used. Every square a piece gains adds to its threats, and threats are what win games (L22). Use it: Run the five tests on the piece you are about to move, not on the position in general: it turns "where does this belong?" into a yes/no answer. Prefer the square that scores 4-5 of the tests, even if it "looks" less active: the beautiful square a pawn can kick is not beautiful (N16). Use the tests on the opponent's pieces too: find the one that fails two of them and attack that one; that is where the tactics are (L17, L19). Harmony test in practice: before a move, ask what the mover will do for the piece it leaves behind - if the answer is "nothing", look again. Limit: The tests conflict often, and then the position decides: a piece that attacks but stands loose is fine if the attack is faster than his (L28 point 7); a piece that is doing a defensive job is well placed while the job exists (L25). There is no square that passes all five tests for ever - pieces that are perfect now become targets after the next pawn move (L32). `[C1 L31]`
+3. Lecture 39: A PIECE IN FRONT OF ANOTHER ONE CUTS ITS LINE. A queen on the same file, rank or diagonal as your own bishop or rook takes away the ray that piece was going to use. THE SMALL PIECE BECOMES A SPECTATOR: it cannot move forward through its own man, so its value on the scoresheet and its value on the board are different numbers (L18, L31). ORDER MATTERS THE RIGHT WAY ROUND: put the piece that wants to travel FURTHEST in front, and the one that supports from behind at the back - the bishop ahead of the queen on the diagonal, the rook ahead of the queen on the file, the knight in front of the rook. THE SAME BUG APPEARS IN SMALL: two pieces on one square's worth of work, pieces standing in front of their own pawns, and pieces boxing in the king's rook (L24, B19). EVERY PIECE SHOULD HAVE A JOB AND A ROAD: if the road is blocked by a friend, the piece is misplaced even if the square looks active. Use it: Before you place a piece on a line, check who else is on that line: if a cheaper piece is already there, the expensive one either supports it from behind or goes elsewhere. The practical rule that follows: the queen is the LAST piece to take a line the others want (Q27). Put her behind the bishop, the rook, the pawn. Look for the blocked file/diagonal in your own camp as a plan: moving the spectator away is often worth more than any attacking idea (R22, L21). On a crowded board, count the pieces that can actually reach the fight, not the pieces you own: blocked pieces do not count (L35). Limit: There is one big exception and it is a whole principle: when you are attacking the king, the QUEEN GOES FIRST, in front of the others, because she is the piece that must be in contact with the king every move (Q28). The "cheap piece in front" rule is for ordinary lines, not for a mating attack. `[C1 L39]`
+4. Lecture 30: PRESS THE SAME PAWN REPEATEDLY; the defender runs out of defenders. THE DESPERADO: a lost bishop takes something with it. THE CLEARANCE MOVE MAKES THE COMBINATION LEGAL. THE PIECE GOES FOR THE ATTACK, and the passed pawn unmasks the bishop. THE ROOK PARRIES MATE AND ATTACKS THE QUEEN in one move. Use it: List his pieces that are asleep before you calculate a sacrifice; the list is the licence for the sacrifice. Treat an unopposed bishop as a piece and a half on its colour. Take the desperado: a bishop that is lost anyway should take a pawn and the king's shelter before it goes. Parry a mate threat with a piece that also blocks a square, like Rg6 covering f7 and g6 at the same time. Limit: The sacrifice is only sound while the spectators stay asleep. In this game 19...Ng6 instead of 19...Qxe4 would have let 20.Bd5 shut the queen out of the attack, and after 21.cxd4 22.e5 White would have had the safer game with a small edge (L30 p.7). One defender waking up in time is enough to turn the piece into a piece. `[C2 L30]`
+5. Lecture 53: A SPECTATOR PIECE CANNOT JOIN THE GAME; count them on both sides. ATTACK WHEN HIS DEFENDERS HAVE NO ROUTE TO THE KING. A KNIGHT ON a7 IS SAFE AND USELESS; do not fetch it home. THE ROOKS GO TO CENTRAL FILES before the plan is clear. THE QUEEN ON e2 PARALYSES THE ROOK ON c3. THE BACK RANK IS THE TERMINAL WEAKNESS when both rooks watch it. Use it: Count spectators on both sides at move fifteen. Trade into positions where his passive piece stays passive. Limit: A spectator can come back. Black's own knight on a7 could re-enter on c8 or b5 at any moment, and the gamer admits it might have been a mistake to leave it there for twenty moves. The win came from the rooks and the weak back rank, not from the exile (L53 p.6, p.10). `[C2 L53]`
 
 ## Examples
 

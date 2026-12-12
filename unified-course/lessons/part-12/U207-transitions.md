@@ -8,100 +8,14 @@
 
 **Merges 4 source lessons:** C11 L7 *Transitions, Part One: The Endgame You Want*; C11 L8 *Transitions, Part Two: The Rook That Stays*; C11 L9 *Transitions, Part Three: A Pawn For Safety*; C11 L10 *Transitions, Part Four: Know The Result First*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A transition is a decision. Before you trade, name the ending you will reach and say who stands better in it. `[C11 L7]`
-2. A good ending has three parts: the more active king, the sounder pawn structure, and the better piece activity. Count all three. `[C11 L7]`
-3. A weakness grows as pieces come off. An isolated or doubled pawn is cheaper to attack in the endgame, because fewer pieces defend it. `[C11 L7]`
-4. A passed pawn also grows. A pawn that is only an idea in the middlegame becomes a plan in the endgame. `[C11 L7]`
-5. Place your pieces for the next phase while the middlegame is still on. The rook on the open file does not appear by itself. `[C11 L7]`
-6. Trade with a goal: to convert material, or to attack a fixed weakness. Simplify because it is good, not because it is quiet. `[C11 L7]`
-7. Against an outside passed pawn, keep at least one rook on the board. A rook behind the pawn stops it; two minor pieces usually cannot. `[C11 L8]`
-8. Compare the ending, not the middlegame. A rook for two pieces is a different game, and the pawns count more in it. `[C11 L8]`
-9. If your pawn structure is worse, keep the heavy pieces on. Every trade makes the better structure worth more. `[C11 L8]`
-10. A weakness is a weakness only if a piece can attack it. Name that piece before you call the pawn weak. `[C11 L8]`
-11. An outside passed pawn pulls the defending king away, and the other wing then falls. `[C11 L8]`
-12. Judge a trade by the position after it, not by the pieces you give away. `[C11 L8]`
-13. A pawn is a fair price for safety. If the attack on your king is dangerous, give the pawn and enter an endgame with active pieces. `[C11 L9]`
-14. Price the trade by activity. An active rook and an active king can be worth a pawn, and the pawn can be won back later. `[C11 L9]`
-15. Give the pawn only if you can see the resulting position: the active rook, the active king, or the weak pawn you will attack. `[C11 L9]`
-16. What you buy with the pawn is the end of the attack. That is the whole point of the trade. `[C11 L9]`
-17. Keeping the queens on is the other choice. It suits the side with the safer king and the better structure. `[C11 L9]`
-18. Both choices need an evaluation, not a habit. Say what you gain and what you pay before you move. `[C11 L9]`
-19. Know the result of the ending before you enter it. A trade into a lost ending is a lost game, whatever the middlegame said. `[C11 L10]`
-20. Opposite-coloured bishops draw many positions, but not all of them. Two passed pawns on opposite wings beat the drawing tendency. `[C11 L10]`
-21. Stretch the defender. Make one piece cover two wings, and one of the pawns must go. `[C11 L10]`
-22. A bishop covers one colour only. A rook's pawn queens on a fixed colour, so a bishop of the other colour can never touch that square. `[C11 L10]`
-23. An engine shows afterwards whether the trade was right. Use that check to repair your rule, not to replace it. `[C11 L10]`
-24. Be greedy in the transition. Aim for a winning ending, not for an equal one. `[C11 L10]`
+## Lectures, one statement each
 
-## Process: how to apply it
-
-1. Before a trade, look at the board with the pieces already gone. `[C11 L7]`
-2. Compare the two kings first, then the pawn structures, then the pieces. `[C11 L7]`
-3. Mark each weak pawn and name the piece that can attack it. `[C11 L7]`
-4. Say what you gain by the trade in one sentence, or do not trade. `[C11 L7]`
-5. Write the result of the ending you expect, and check it after the game. `[C11 L7]`
-6. Find the passed pawn and ask which piece can go behind it. `[C11 L8]`
-7. Mark the squares the pawn must cross, and the piece that covers each. `[C11 L8]`
-8. If you are the defender, count the pieces that can still hold it. `[C11 L8]`
-9. Trade short-range pieces and keep long-range ones when a pawn runs. `[C11 L8]`
-10. Check the colour of the squares your bishop can reach before you rely on it. `[C11 L8]`
-11. Ask if the attack on your king can be stopped with the pieces you have. `[C11 L9]`
-12. If not, look for the trade that removes his best attacking piece. `[C11 L9]`
-13. Count the material you will lose and the activity you will gain. `[C11 L9]`
-14. Check the pawns: can you win one back, or attack a fixed pawn? `[C11 L9]`
-15. Decide with one sentence, and write it down after the game. `[C11 L9]`
-16. Name the material of the ending and its known result. `[C11 L10]`
-17. Check the exceptions: passed pawns, the colour of the bishops, the pawn count on each wing. `[C11 L10]`
-18. Count the squares the defender must cover with each piece. `[C11 L10]`
-19. If the result is not clear, keep the position as it is and improve. `[C11 L10]`
-20. After the game, check the transition with an engine and write the correction on your card. `[C11 L10]`
-
-## Tips
-
-1. A trade you cannot explain is a trade you should not make. `[C11 L7]`
-2. Count the attackable weaknesses before the pieces come off. `[C11 L7]`
-3. The king's activity is decided before the endgame, by the side it is on. `[C11 L7]`
-4. A drawn ending is not a failure if the middlegame was lost. `[C11 L7]`
-5. A bishop is tied to one colour for the whole game. `[C11 L8]`
-6. The rook goes behind the pawn, on either side of the board. `[C11 L8]`
-7. A minor piece in front of a pawn is a blocker, not a defender. `[C11 L8]`
-8. Count the moves the defender needs, not the pieces he has. `[C11 L8]`
-9. The pawn you give is worth less than the attack you stop. `[C11 L9]`
-10. Two active rooks beat an extra pawn that cannot move. `[C11 L9]`
-11. A king that is safe in the endgame was unsafe in the middlegame. `[C11 L9]`
-12. Count only the pawns that can be defended later. `[C11 L9]`
-13. Two wings and one piece: the piece loses. `[C11 L10]`
-14. Opposite bishops draw when the pawns are blocked and few. `[C11 L10]`
-15. A bishop of the wrong colour cannot hold a rook's pawn. `[C11 L10]`
-16. A trade is good only if you know the result. `[C11 L10]`
-
-## When to use it
-
-1. Your opponent offers a trade: name the ending, then decide. `[C11 L7]`
-2. You have an isolated pawn: keep the pieces on until you can fix it. `[C11 L7]`
-3. You are better: trade the pieces that can still defend his weakness. `[C11 L7]`
-4. You are worse: trade the pieces that attack it. `[C11 L7]`
-5. Your opponent has an outside passed pawn: keep your rooks. `[C11 L8]`
-6. You have the outside pawn: trade minor pieces and march the king. `[C11 L8]`
-7. Your bishop is on the wrong colour for his pawn: get the rook instead. `[C11 L8]`
-8. You are offered a trade of rooks: check the pawn ending first. `[C11 L8]`
-9. Your king is open and the queens are on: look for the simplifying trade. `[C11 L9]`
-10. You are a pawn down with active rooks: do not panic. `[C11 L9]`
-11. Your opponent refuses the trade: his attack must be real, or he is worse. `[C11 L9]`
-12. You must choose between material and activity: count the pawn moves. `[C11 L9]`
-13. He offers opposite bishops with two passed pawns: count his wings first. `[C11 L10]`
-14. You can choose the ending: take the one whose result you know. `[C11 L10]`
-15. Your bishop never reaches his queening square: change the trade. `[C11 L10]`
-16. The result is unclear: improve one piece before you commit. `[C11 L10]`
-
-## Limits, exceptions and contrary cases
-
-1. Simplification is not always progress. If your pawn structure is the worse one, the ending makes that weakness more important, not less. The third lecture on transitions shows a player who traded queens with doubled pawns and lost a game that was even. Read the structure before you read the material. `[C11 L7]`
-2. Keeping the rooks is not always right. A rook ending with a passive rook is worse than a pawn ending you can hold, and the transcript shows a case where a player kept a rook and lost anyway. The rule is about the pawn: if the rook can reach the pawn, keep it; if it cannot, the trade may save you. `[C11 L8]`
-3. Paying a pawn for safety fails when the new endgame is not safe. If your king is still exposed, or your rook still passive, the trade only changed the phase. The transcript's own example was checked with an engine, and the sacrifice held because the rooks became active at once. Without that activity, the extra pawn decides. `[C11 L9]`
-4. Knowing the result is not the same as knowing the position. Opposite bishops draw in the first example below, and lose in the second, and the difference is two pawns on two wings. A player who remembers only "opposite bishops draw" will walk into the second example and call it unlucky. Learn the exception with the rule. `[C11 L10]`
+1. Lecture 7: A transition is a decision. Before you trade, name the ending you will reach and say who stands better in it. A good ending has three parts: the more active king, the sounder pawn structure, and the better piece activity. Count all three. A weakness grows as pieces come off. An isolated or doubled pawn is cheaper to attack in the endgame, because fewer pieces defend it. A passed pawn also grows. A pawn that is only an idea in the middlegame becomes a plan in the endgame. Place your pieces for the next phase while the middlegame is still on. The rook on the open file does not appear by itself. Trade with a goal: to convert material, or to attack a fixed weakness. Simplify because it is good, not because it is quiet. Procedure: Before a trade, look at the board with the pieces already gone. Compare the two kings first, then the pawn structures, then the pieces. Mark each weak pawn and name the piece that can attack it. Say what you gain by the trade in one sentence, or do not trade. Write the result of the ending you expect, and check it after the game. Tips: A trade you cannot explain is a trade you should not make. Count the attackable weaknesses before the pieces come off. The king's activity is decided before the endgame, by the side it is on. A drawn ending is not a failure if the middlegame was lost. Use it: Your opponent offers a trade: name the ending, then decide. You have an isolated pawn: keep the pieces on until you can fix it. You are worse: trade the pieces that attack it. Limit: Simplification is not always progress. If your pawn structure is the worse one, the ending makes that weakness more important, not less. The third lecture on transitions shows a player who traded queens with doubled pawns and lost a game that was even. Read the structure before you read the material. `[C11 L7]`
+2. Lecture 8: Against an outside passed pawn, keep at least one rook on the board. A rook behind the pawn stops it; two minor pieces usually cannot. If your pawn structure is worse, keep the heavy pieces on. Every trade makes the better structure worth more. An outside passed pawn pulls the defending king away, and the other wing then falls. Judge a trade by the position after it, not by the pieces you give away. Procedure: Find the passed pawn and ask which piece can go behind it. Mark the squares the pawn must cross, and the piece that covers each. If you are the defender, count the pieces that can still hold it. Trade short-range pieces and keep long-range ones when a pawn runs. Check the colour of the squares your bishop can reach before you rely on it. Tips: A bishop is tied to one colour for the whole game. The rook goes behind the pawn, on either side of the board. A minor piece in front of a pawn is a blocker, not a defender. Count the moves the defender needs, not the pieces he has. Use it: Your bishop is on the wrong colour for his pawn: get the rook instead. You are offered a trade of rooks: check the pawn ending first. Limit: Keeping the rooks is not always right. A rook ending with a passive rook is worse than a pawn ending you can hold, and the transcript shows a case where a player kept a rook and lost anyway. The rule is about the pawn: if the rook can reach the pawn, keep it; if it cannot, the trade may save you. `[C11 L8]`
+3. Lecture 9: A pawn is a fair price for safety. If the attack on your king is dangerous, give the pawn and enter an endgame with active pieces. Price the trade by activity. An active rook and an active king can be worth a pawn, and the pawn can be won back later. What you buy with the pawn is the end of the attack. That is the whole point of the trade. Keeping the queens on is the other choice. It suits the side with the safer king and the better structure. Both choices need an evaluation, not a habit. Say what you gain and what you pay before you move. Procedure: If not, look for the trade that removes his best attacking piece. Tips: The pawn you give is worth less than the attack you stop. Two active rooks beat an extra pawn that cannot move. A king that is safe in the endgame was unsafe in the middlegame. Count only the pawns that can be defended later. Use it: Your king is open and the queens are on: look for the simplifying trade. You are a pawn down with active rooks: do not panic. Your opponent refuses the trade: his attack must be real, or he is worse. You must choose between material and activity: count the pawn moves. Limit: Paying a pawn for safety fails when the new endgame is not safe. If your king is still exposed, or your rook still passive, the trade only changed the phase. The transcript's own example was checked with an engine, and the sacrifice held because the rooks became active at once. Without that activity, the extra pawn decides. `[C11 L9]`
+4. Lecture 10: Know the result of the ending before you enter it. A trade into a lost ending is a lost game, whatever the middlegame said. Opposite-coloured bishops draw many positions, but not all of them. Two passed pawns on opposite wings beat the drawing tendency. Stretch the defender. Make one piece cover two wings, and one of the pawns must go. A bishop covers one colour only. A rook's pawn queens on a fixed colour, so a bishop of the other colour can never touch that square. An engine shows afterwards whether the trade was right. Use that check to repair your rule, not to replace it. Be greedy in the transition. Aim for a winning ending, not for an equal one. Procedure: Name the material of the ending and its known result. If the result is not clear, keep the position as it is and improve. After the game, check the transition with an engine and write the correction on your card. Tips: Two wings and one piece: the piece loses. Opposite bishops draw when the pawns are blocked and few. Use it: You can choose the ending: take the one whose result you know. Your bishop never reaches his queening square: change the trade. The result is unclear: improve one piece before you commit. Limit: Knowing the result is not the same as knowing the position. Opposite bishops draw in the first example below, and lose in the second, and the difference is two pawns on two wings. A player who remembers only "opposite bishops draw" will walk into the second example and call it unlucky. Learn the exception with the rule. `[C11 L10]`
 
 ## Examples
 

@@ -6,49 +6,11 @@
 
 **Merges 1 source lesson:** C5 L139 *The Greek Gift*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The bishop takes on h7. `[C5 L139]`
-- The knight then checks. `[C5 L139]`
-- The queen joins. `[C5 L139]`
-- Three pieces work together. `[C5 L139]`
-- It is not always sound. `[C5 L139]`
-- The king hunt needs checks. `[C5 L139]`
-- Speed matters in fast games. `[C5 L139]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. THE BISHOP TAKES ON H7. The bishop gives himself up and the king must take him. `[C5 L139]`
-2. THE KNIGHT THEN CHECKS. The knight goes to g5 with check and the king is driven out. `[C5 L139]`
-3. THE QUEEN JOINS. The queen comes to the h file or the g file, and the attack is on the king. `[C5 L139]`
-4. THREE PIECES WORK TOGETHER. The bishop, the knight and the queen make the attack, so one pawn move is enough to start it. `[C5 L139]`
-5. IT IS NOT ALWAYS SOUND. Check his defences first; a good defender holds. `[C5 L139]`
-6. THE KING HUNT NEEDS CHECKS. Every move must be a check, or he escapes. `[C5 L139]`
-7. SPEED MATTERS IN FAST GAMES. This attack is easy to play and hard to defend. `[C5 L139]`
-
-## Process: how to apply it
-
-1. Check his h7 square and its guards. `[C5 L139]`
-2. Give the bishop and open the king. `[C5 L139]`
-3. Give the knight check and bring the queen. `[C5 L139]`
-4. Keep checking until the mate. `[C5 L139]`
-
-## Tips
-
-1. Look at h7 before you play a quiet move. `[C5 L139]`
-2. Count his defenders around the king. `[C5 L139]`
-3. Keep every move a check in the hunt. `[C5 L139]`
-
-## When to use it
-
-1. When his knight is far from f6 and h7. `[C5 L139]`
-2. When your queen and a rook can join fast. `[C5 L139]`
-3. When his king has pawns in front of him. `[C5 L139]`
-4. When the defence is short of pieces. `[C5 L139]`
-
-## Limits, exceptions and contrary cases
-
-1. The Greek gift fails when his queen and bishop cover the attack. Calculate his best defence before you give the bishop. `[C5 L139]`
+1. Lecture 139: THE BISHOP TAKES ON H7. The bishop gives himself up and the king must take him. THE KNIGHT THEN CHECKS. The knight goes to g5 with check and the king is driven out. THE QUEEN JOINS. The queen comes to the h file or the g file, and the attack is on the king. THREE PIECES WORK TOGETHER. The bishop, the knight and the queen make the attack, so one pawn move is enough to start it. IT IS NOT ALWAYS SOUND. Check his defences first; a good defender holds. THE KING HUNT NEEDS CHECKS. Every move must be a check, or he escapes. SPEED MATTERS IN FAST GAMES. This attack is easy to play and hard to defend. Procedure: Check his h7 square and its guards. Give the bishop and open the king. Give the knight check and bring the queen. Keep checking until the mate. Tips: Look at h7 before you play a quiet move. Count his defenders around the king. Use it: When his knight is far from f6 and h7. When your queen and a rook can join fast. When his king has pawns in front of him. When the defence is short of pieces. Limit: The Greek gift fails when his queen and bishop cover the attack. Calculate his best defence before you give the bishop. `[C5 L139]`
 
 ## Examples
 

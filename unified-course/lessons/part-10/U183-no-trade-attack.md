@@ -6,38 +6,11 @@
 
 **Merges 1 source lesson:** C1 L74 *Do Not Trade While Attacking - And Regroup Afterwards*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- An attack is a count of attackers against defenders. `[C1 L74]`
-- So decline trades while attacking. `[C1 L74]`
-- The exceptions are only two. `[C1 L74]`
-- After an attack, expect disorder. `[C1 L74]`
-- So spend the next few moves regrouping. `[C1 L74]`
-- A dynamic advantage lasts three to five moves. `[C1 L74]`
-- When the attack stalls, cash it. `[C1 L74]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. AN ATTACK IS A COUNT OF ATTACKERS AGAINST DEFENDERS. Every trade takes one of your attackers off the board and one of his defenders, and yours are the ones you cannot replace (L71 [→U181], L28 [→U157]). `[C1 L74]`
-2. SO DECLINE TRADES WHILE ATTACKING - especially QUEEN trades, which usually end the attack outright: without her the mating net has no backbone (Q28 [→U184]). `[C1 L74]`
-3. THE EXCEPTIONS ARE ONLY TWO: the trade that removes his key defender (L73 [→U039]), and the trade that wins material while keeping the attack alive (L19 [→U022]). `[C1 L74]`
-4. AFTER AN ATTACK, EXPECT DISORDER. Your pieces are scattered, your pawns are advanced, and the squares they left are weak - that is the normal price of having tried (L33 [→U162]). `[C1 L74]`
-5. SO SPEND THE NEXT FEW MOVES REGROUPING: bring the pieces back into contact with each other, cover the holes you made, and only then look for the next plan (L31 [→U140], L43 [→U199]). `[C1 L74]`
-6. And check your own king before you start the second wave: an attack that leaves your king open is not a failed attack, it is a lost game (P6 [→U105], K29 [→U102]). `[C1 L74]`
-7. A DYNAMIC ADVANTAGE LASTS THREE TO FIVE MOVES. If you have not forced a concession by then, it is gone (L71 [→U181]). `[C1 L74]`
-8. WHEN THE ATTACK STALLS, CASH IT: force doubled pawns or a weak colour complex instead of drifting into the endgame (L95 [→U146]). `[C1 L74]`
-
-## When to use it
-
-1. When he offers a trade during your attack, ask what the position looks like after it: if your attack has one fewer piece and no new line, decline `[C1 L74]`
-2. even at the cost of a tempo (L22 [→U101]). `[C1 L74]`
-3. Keep the attacker you need for the mating net (usually the queen and one more piece) and offer the OTHER trades yourself as a way of gaining time (L38 [→U045]). `[C1 L74]`
-4. After the attack, make a short list: which of my pieces is doing nothing, which square of mine is weak, which of his pieces is now better? Fix the first two (L43 [→U199], L32 [→U161]). `[C1 L74]`
-5. A failed attack is not a lost game: the material is usually level, and the side that regroups first wins the next phase (L34 [→U229], L63 [→U196]). `[C1 L74]`
-
-## Limits, exceptions and contrary cases
-
-1. Sometimes the trade IS the attack: exchanging into a winning endgame after the attack has achieved its structural aim is the normal way to convert (L28 [→U157], G36 [→U157]). And refusing every trade can leave you with a position where two pieces obstruct each other - then the exchange is the repair, not the surrender (L39 [→U140]). `[C1 L74]`
+1. Lecture 74: AN ATTACK IS A COUNT OF ATTACKERS AGAINST DEFENDERS. Every trade takes one of your attackers off the board and one of his defenders, and yours are the ones you cannot replace (L71, L28). SO DECLINE TRADES WHILE ATTACKING - especially QUEEN trades, which usually end the attack outright: without her the mating net has no backbone (Q28). THE EXCEPTIONS ARE ONLY TWO: the trade that removes his key defender (L73), and the trade that wins material while keeping the attack alive (L19). AFTER AN ATTACK, EXPECT DISORDER. Your pieces are scattered, your pawns are advanced, and the squares they left are weak - that is the normal price of having tried (L33). SO SPEND THE NEXT FEW MOVES REGROUPING: bring the pieces back into contact with each other, cover the holes you made, and only then look for the next plan (L31, L43). And check your own king before you start the second wave: an attack that leaves your king open is not a failed attack, it is a lost game (P6, K29). A DYNAMIC ADVANTAGE LASTS THREE TO FIVE MOVES. If you have not forced a concession by then, it is gone (L71). WHEN THE ATTACK STALLS, CASH IT: force doubled pawns or a weak colour complex instead of drifting into the endgame (L95). Use it: When he offers a trade during your attack, ask what the position looks like after it: if your attack has one fewer piece and no new line, decline. even at the cost of a tempo (L22). Keep the attacker you need for the mating net (usually the queen and one more piece) and offer the OTHER trades yourself as a way of gaining time (L38). After the attack, make a short list: which of my pieces is doing nothing, which square of mine is weak, which of his pieces is now better? Fix the first two (L43, L32). A failed attack is not a lost game: the material is usually level, and the side that regroups first wins the next phase (L34, L63). Limit: Sometimes the trade IS the attack: exchanging into a winning endgame after the attack has achieved its structural aim is the normal way to convert (L28, G36). And refusing every trade can leave you with a position where two pieces obstruct each other - then the exchange is the repair, not the surrender (L39). `[C1 L74]`
 
 ## Examples
 

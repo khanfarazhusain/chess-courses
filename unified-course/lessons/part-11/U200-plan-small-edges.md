@@ -6,59 +6,13 @@
 
 **Merges 3 source lessons:** C3 L24 *A Small Edge That Does Not Go Away*; C2 L32 *The Accumulator: A Chain Of Small Moves*; C2 L35 *The Grinding Hat: Endgames Won By Inches*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A small edge is kept by not trading it away. `[C3 L24]`
-- A rook in front of its own pawns is the weakest piece on the board. `[C3 L24]`
-- When the edge is clear, trade into the ending that keeps it. `[C3 L24]`
-- Trade the bishop that has no future. `[C2 L32]`
-- Fix the pawn, then provoke the weakening push. `[C2 L32]`
-- The same rook and knight that blockaded finish the mate. `[C2 L32]`
-- The bishop pair grinds one pawn at a time. `[C2 L35]`
-- Target the pawn the bishop cannot defend. `[C2 L35]`
-- One bishop move stops the passed pawn. `[C2 L35]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. A SMALL EDGE IS KEPT BY NOT TRADING IT AWAY: every exchange that leaves the weakness standing makes that weakness worth more. `[C3 L24]`
-2. THE TARGETS ARE THE PAWNS ON THE LONG DIAGONALS, and the bishop that looks along them is worth more than the knight that does not. `[C3 L24]`
-3. A KNIGHT ON THE FIFTH RANK ATTACKS TWO SQUARES AT ONCE, and the opponent must spend a piece to watch both of them. `[C3 L24]`
-4. A ROOK IN FRONT OF ITS OWN PAWNS IS THE WEAKEST PIECE ON THE BOARD: it has no squares and it becomes a target itself. `[C3 L24]`
-5. THE ADVANTAGE IS COUNTED IN THE MOVES THE OPPONENT CANNOT MAKE, not in material won, and the count is the same at move 12 and at move 26. `[C3 L24]`
-6. WHEN THE EDGE IS CLEAR, TRADE INTO THE ENDING THAT KEEPS IT: a small advantage with few pieces is easier to convert than a large one with many. `[C3 L24]`
-7. MANY IMPROVING MOVES IN A ROW; none is a threat, all are gains. `[C2 L32]`
-8. TRADE THE BISHOP THAT HAS NO FUTURE. `[C2 L32]`
-9. FIX THE PAWN, THEN PROVOKE THE WEAKENING PUSH. `[C2 L32]`
-10. CHANGE THE BLOCKADER when the first one is needed elsewhere. `[C2 L32]`
-11. OPEN THE FILE WITH A PAWN SACRIFICE when the pieces are ready. `[C2 L32]`
-12. THE SAME ROOK AND KNIGHT THAT BLOCKADED FINISH THE MATE. `[C2 L32]`
-13. REFUSE THE UNCLEAR LINE; take the small edge. `[C2 L35]`
-14. QUEENS OFF WITH THE BETTER KING is a grind, not a draw. `[C2 L35]`
-15. THE BISHOP PAIR GRINDS ONE PAWN AT A TIME. `[C2 L35]`
-16. TARGET THE PAWN THE BISHOP CANNOT DEFEND. `[C2 L35]`
-17. ONE BISHOP MOVE STOPS THE PASSED PAWN. `[C2 L35]`
-18. THE EXTRA BISHOP IS NEVER SPENT; the pawns are. `[C2 L35]`
-
-## When to use it
-
-1. When your opponent's pawns stand on the colour of your bishop, keep that bishop and keep the diagonal open. `[C3 L24]`
-2. When you have a knight on the fifth, count the squares it attacks and the pieces needed to watch them. `[C3 L24]`
-3. When the opponent lifts a rook to the sixth, look for the pawn move that attacks it rather than the piece it is aimed at. `[C3 L24]`
-4. Trade pawns towards the side where your advantage is, not towards the side where his is. `[C3 L24]`
-5. Play the improving move when no forcing move exists; the opponent has to answer it with something, and his something is usually worse. `[C2 L32]`
-6. Fix the target before attacking it; a pawn that cannot move is worth more than one you can win. `[C2 L32]`
-7. Change the blockader when a better one arrives, and let the old one go to the attack. `[C2 L32]`
-8. Do not take the pawn if taking gives him activity; keep torturing. `[C2 L32]`
-9. When two moves are equal, take the one that simplifies, then win the simpler game. `[C2 L35]`
-10. Count the pawns he can attack and the pawns you can attack; the hat wins on the second number. `[C2 L35]`
-11. Keep a bishop move that does two jobs; the a5 bishop stopped the b-pawn and covered f1. `[C2 L35]`
-12. In a wrong-coloured bishop ending, walk the king to f5 before pushing the pawn. `[C2 L35]`
-
-## Limits, exceptions and contrary cases
-
-1. A small edge is only permanent if the opponent cannot change the structure. In this game Black's c5 and d5 pawns stayed where they were for eleven moves while White improved every piece; a single pawn move, even a bad-looking one, would have changed the count and given Black a new position to defend. Standing still is what loses these games, not the first small concession. `[C3 L24]`
-2. The accumulator needs the opponent to keep answering quietly. In the Arngrimsson game 23.Bd2! Nf5 24.Ne4 Qd4+ was the defence that kept White in the game, and in the Zimmermann game 32.b5! instead of 32.hxg5 would have kept Black's edge small rather than winning (L32 [→U200] p.7). Every small move is only good while the position stays quiet. `[C2 L32]`
-3. The hat needs the endgame to be better, not merely quieter. In the Ivanchuk game 37.b6 would have drawn, and the win only existed because White's king walked to f2 on move 37 (L35 [→U200] p.11). In the Vallejo Pons game 7.Be3 8.0-0-0 9.Nd2 10.f3 would have kept a small edge for White, so the simplification has to be chosen by the side who benefits from it (L35 [→U200] p.14). `[C2 L35]`
+1. Lecture 24: A SMALL EDGE IS KEPT BY NOT TRADING IT AWAY: every exchange that leaves the weakness standing makes that weakness worth more. THE TARGETS ARE THE PAWNS ON THE LONG DIAGONALS, and the bishop that looks along them is worth more than the knight that does not. A KNIGHT ON THE FIFTH RANK ATTACKS TWO SQUARES AT ONCE, and the opponent must spend a piece to watch both of them. A ROOK IN FRONT OF ITS OWN PAWNS IS THE WEAKEST PIECE ON THE BOARD: it has no squares and it becomes a target itself. THE ADVANTAGE IS COUNTED IN THE MOVES THE OPPONENT CANNOT MAKE, not in material won, and the count is the same at move 12 and at move 26. WHEN THE EDGE IS CLEAR, TRADE INTO THE ENDING THAT KEEPS IT: a small advantage with few pieces is easier to convert than a large one with many. Use it: When your opponent's pawns stand on the colour of your bishop, keep that bishop and keep the diagonal open. When you have a knight on the fifth, count the squares it attacks and the pieces needed to watch them. When the opponent lifts a rook to the sixth, look for the pawn move that attacks it rather than the piece it is aimed at. Trade pawns towards the side where your advantage is, not towards the side where his is. Limit: A small edge is only permanent if the opponent cannot change the structure. In this game Black's c5 and d5 pawns stayed where they were for eleven moves while White improved every piece; a single pawn move, even a bad-looking one, would have changed the count and given Black a new position to defend. Standing still is what loses these games, not the first small concession. `[C3 L24]`
+2. Lecture 32: MANY IMPROVING MOVES IN A ROW; none is a threat, all are gains. TRADE THE BISHOP THAT HAS NO FUTURE. FIX THE PAWN, THEN PROVOKE THE WEAKENING PUSH. CHANGE THE BLOCKADER when the first one is needed elsewhere. OPEN THE FILE WITH A PAWN SACRIFICE when the pieces are ready. THE SAME ROOK AND KNIGHT THAT BLOCKADED FINISH THE MATE. Use it: Play the improving move when no forcing move exists; the opponent has to answer it with something, and his something is usually worse. Fix the target before attacking it; a pawn that cannot move is worth more than one you can win. Change the blockader when a better one arrives, and let the old one go to the attack. Do not take the pawn if taking gives him activity; keep torturing. Limit: The accumulator needs the opponent to keep answering quietly. In the Arngrimsson game 23.Bd2! Nf5 24.Ne4 Qd4+ was the defence that kept White in the game, and in the Zimmermann game 32.b5! instead of 32.hxg5 would have kept Black's edge small rather than winning (L32 p.7). Every small move is only good while the position stays quiet. `[C2 L32]`
+3. Lecture 35: REFUSE THE UNCLEAR LINE; take the small edge. QUEENS OFF WITH THE BETTER KING is a grind, not a draw. THE BISHOP PAIR GRINDS ONE PAWN AT A TIME. ONE BISHOP MOVE STOPS THE PASSED PAWN. THE EXTRA BISHOP IS NEVER SPENT; the pawns are. Use it: When two moves are equal, take the one that simplifies, then win the simpler game. Count the pawns he can attack and the pawns you can attack; the hat wins on the second number. Keep a bishop move that does two jobs; the a5 bishop stopped the b-pawn and covered f1. In a wrong-coloured bishop ending, walk the king to f5 before pushing the pawn. Limit: The hat needs the endgame to be better, not merely quieter. In the Ivanchuk game 37.b6 would have drawn, and the win only existed because White's king walked to f2 on move 37 (L35 p.11). In the Vallejo Pons game 7.Be3 8.0-0-0 9.Nd2 10.f3 would have kept a small edge for White, so the simplification has to be chosen by the side who benefits from it (L35 p.14). `[C2 L35]`
 
 ## Examples
 

@@ -6,78 +6,13 @@
 
 **Merges 3 source lessons:** C2 L50 *Inaccurate But Dangerous: The Practical Clock*; C8 L25 *Choose The Depth By The Clock*; C8 L149 *Look For The Faster Mate, Watch The Clock*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- At fast time controls the clock is a resource. `[C2 L50]`
-- The quiet move is often the only move. `[C2 L50]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. AT FAST TIME CONTROLS THE CLOCK IS A RESOURCE. `[C2 L50]`
-2. PLAY THE MOVE THAT NEEDS A PRECISE REPLY, not the prettiest evaluation. `[C2 L50]`
-3. THE QUIET MOVE IS OFTEN THE ONLY MOVE. `[C2 L50]`
-4. KEEP THE EXCHANGE SACRIFICE IN RESERVE until the targets remain. `[C2 L50]`
-5. CREATE A SECOND WEAKNESS instead of repeating the first threat. `[C2 L50]`
-6. LEARN THE PATTERN so the practical move is also the natural one. `[C2 L50]`
-7. Slow games allow depth: more moves, more patterns, better quality. Fast games allow short calculations and intuition. `[C8 L25]`
-8. The danger in a long game is the opposite: too many possibilities, too much time on one move, and a blunder later in time pressure. `[C8 L25]`
-9. When you are winning, keep it simple. When you are losing, make it complicated. `[C8 L25]`
-10. In blitz, the initiative and an exposed enemy king raise the chance of an opponent's mistake. `[C8 L25]`
-11. Time management is part of calculation. A perfect line that loses on the clock is not perfect. `[C8 L25]`
-12. Slow chess can be abused online, but the training value stays with you. `[C8 L25]`
-13. Two checks existed, and the first one already won: the knight check on f2 left the rook pinned and the position won. `[C8 L149]`
-14. The second check was tested anyway, because a faster mate is worth the time. The knight check on g3 took a pawn, and the pawn recapture opened the h-file. `[C8 L149]`
-15. The rook check on h8 then forced the knight to take, and the rook took back with mate. The win was shorter. `[C8 L149]`
-16. So a winning move is not the end. Look for the faster one when the clock allows. `[C8 L149]`
-17. If the clock is short, take the first win. A mate is not worth a loss on time. `[C8 L149]`
-18. The discipline of looking is worth keeping, like an indicator in a car. `[C8 L149]`
-
-## Process: how to apply it
-
-1. Look at the clock before you start a long line. `[C8 L25]`
-2. In a fast game, list the forcing moves and play the safe one. `[C8 L25]`
-3. In a slow game, calculate to a quiet position and judge there. `[C8 L25]`
-4. Keep a time reserve for the endgame. `[C8 L25]`
-5. When winning, choose the line with the least risk. `[C8 L25]`
-6. When losing, choose the line that gives the opponent the most choices. `[C8 L25]`
-7. Find the first winning check. `[C8 L149]`
-8. Look for a faster mate if the time allows. `[C8 L149]`
-9. Compare the two by the number of moves. `[C8 L149]`
-10. Take the shorter one when the clock is safe. `[C8 L149]`
-11. Take the sure one when the clock is short. `[C8 L149]`
-12. Keep the habit of looking. `[C8 L149]`
-
-## Tips
-
-1. A long think that leaves two minutes is not a plan. `[C8 L25]`
-2. The clock is part of the position. `[C8 L25]`
-3. In blitz, an exposed king is worth more than a pawn. `[C8 L25]`
-4. Simple chess wins long games too. `[C8 L25]`
-5. A winning position is not the end of the search. `[C8 L149]`
-6. A faster mate saves the clock. `[C8 L149]`
-7. A pawn recapture can open a file. `[C8 L149]`
-8. The clock is part of the calculation. `[C8 L149]`
-
-## When to use it
-
-1. In rapid and blitz, pick the move that needs a precise reply, not the one with the nicest evaluation. `[C2 L50]`
-2. Keep the exchange sacrifice in reserve: take the rook only when the attack keeps its targets. `[C2 L50]`
-3. Learn the f6/Rxg7/Bh6 pattern so the practical move is also the natural one. `[C2 L50]`
-4. Create a second weakness instead of repeating the first threat. `[C2 L50]`
-5. Blitz: check the checks and play the safe move. `[C8 L25]`
-6. Long game: calculate the forcing line to the end. `[C8 L25]`
-7. You are winning: take the simple line. `[C8 L25]`
-8. You are losing: make the position unclear. `[C8 L25]`
-9. A winning check exists: look for a faster mate. `[C8 L149]`
-10. The clock is short: take the sure win. `[C8 L149]`
-11. A pawn must take: look at the file it opens. `[C8 L149]`
-12. Two mates: choose by the clock. `[C8 L149]`
-
-## Limits, exceptions and contrary cases
-
-1. Practicality is not permission to be careless. The same Rf3 in a classical game would be answered by the correct 15...exf5 16.exf5 Nxf3 17.gxf3 and a long defence, and the gamer says plainly that on a slower clock the game would have been different (L50 [→U231] p.4, p.15). `[C2 L50]`
-2. Depth is not always better. The transcript says calculation can make a player take more risk, and a long line calculated badly is worse than a short line played well. In a slow game the extra time can also tempt you into an unsound sacrifice. Choose the depth by the position and by the clock, not by the time available alone. `[C8 L25]`
-3. Looking for a faster mate on every move costs time and can lose the game on the clock. The transcript's line mates at once. In a blitz game the first win is usually the right move. `[C8 L149]`
+1. Lecture 50: AT FAST TIME CONTROLS THE CLOCK IS A RESOURCE. PLAY THE MOVE THAT NEEDS A PRECISE REPLY, not the prettiest evaluation. THE QUIET MOVE IS OFTEN THE ONLY MOVE. KEEP THE EXCHANGE SACRIFICE IN RESERVE until the targets remain. CREATE A SECOND WEAKNESS instead of repeating the first threat. LEARN THE PATTERN so the practical move is also the natural one. Use it: In rapid and blitz, pick the move that needs a precise reply, not the one with the nicest evaluation. Keep the exchange sacrifice in reserve: take the rook only when the attack keeps its targets. Learn the f6/Rxg7/Bh6 pattern so the practical move is also the natural one. Limit: Practicality is not permission to be careless. The same Rf3 in a classical game would be answered by the correct 15...exf5 16.exf5 Nxf3 17.gxf3 and a long defence, and the gamer says plainly that on a slower clock the game would have been different (L50 p.4, p.15). `[C2 L50]`
+2. Lecture 25: Slow games allow depth: more moves, more patterns, better quality. Fast games allow short calculations and intuition. The danger in a long game is the opposite: too many possibilities, too much time on one move, and a blunder later in time pressure. When you are winning, keep it simple. When you are losing, make it complicated. In blitz, the initiative and an exposed enemy king raise the chance of an opponent's mistake. Time management is part of calculation. A perfect line that loses on the clock is not perfect. Slow chess can be abused online, but the training value stays with you. Procedure: Look at the clock before you start a long line. In a fast game, list the forcing moves and play the safe one. In a slow game, calculate to a quiet position and judge there. Keep a time reserve for the endgame. When winning, choose the line with the least risk. When losing, choose the line that gives the opponent the most choices. Tips: A long think that leaves two minutes is not a plan. In blitz, an exposed king is worth more than a pawn. Simple chess wins long games too. Use it: Blitz: check the checks and play the safe move. Long game: calculate the forcing line to the end. You are losing: make the position unclear. Limit: Depth is not always better. The transcript says calculation can make a player take more risk, and a long line calculated badly is worse than a short line played well. In a slow game the extra time can also tempt you into an unsound sacrifice. Choose the depth by the position and by the clock, not by the time available alone. `[C8 L25]`
+3. Lecture 149: Two checks existed, and the first one already won: the knight check on f2 left the rook pinned and the position won. The second check was tested anyway, because a faster mate is worth the time. The knight check on g3 took a pawn, and the pawn recapture opened the h-file. The rook check on h8 then forced the knight to take, and the rook took back with mate. The win was shorter. The discipline of looking is worth keeping, like an indicator in a car. Procedure: Find the first winning check. Look for a faster mate if the time allows. Compare the two by the number of moves. Take the sure one when the clock is short. Keep the habit of looking. Tips: A winning position is not the end of the search. A faster mate saves the clock. A pawn recapture can open a file. Use it: A winning check exists: look for a faster mate. A pawn must take: look at the file it opens. Two mates: choose by the clock. Limit: Looking for a faster mate on every move costs time and can lose the game on the clock. The transcript's line mates at once. In a blitz game the first win is usually the right move. `[C8 L149]`
 
 ## Examples
 

@@ -8,99 +8,14 @@
 
 **Merges 4 source lessons:** C1 L71 *Preparing The Attack: Weaknesses, Pieces, And The Centre*; C1 L72 *Opening Lines For The Attack*; C8 L206 *Attack When You Think You Must Defend*; C9 L5 *Attack, Or Neutralize, And Scan Every Piece*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Flank attacks are paid for from the centre. `[C1 L71]`
-- If he attacks your flank, strike in the centre. `[C1 L71]`
-- Before the attack, make the weakness. `[C1 L71]`
-- And put every piece to work first. `[C1 L71]`
-- Two weaknesses beat one. `[C1 L71]`
-- Coordinate on one target. `[C1 L71]`
-- Attacking pieces need roads. `[C1 L72]`
-- Each line has a name and a purpose. `[C1 L72]`
-- And calculate the arrival. `[C1 L72]`
-- Stop his only break. `[C1 L72]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. FLANK ATTACKS ARE PAID FOR FROM THE CENTRE. Before you go after his king on the wing, your own centre must be stable, or your pieces will be pinned down defending while you attack (P1 [→U100], L26 [→U152]). `[C1 L71]`
-2. IF HE ATTACKS YOUR FLANK, STRIKE IN THE CENTRE - even at the price of a pawn. The centre is where his pieces have to come back to, and the strike makes his attack the second priority (P8 [→U195], L21 [→U100]). `[C1 L71]`
-3. BEFORE THE ATTACK, MAKE THE WEAKNESS. A pawn you provoked is a target; a target he already had is a bonus (L41 [→U155], P5 [→U162]). `[C1 L71]`
-4. AND PUT EVERY PIECE TO WORK FIRST. A premature attack arrives with half an army, and the other half arrives just in time to watch the defence organise (L31 [→U140], G31 [→U099]). `[C1 L71]`
-5. TWO WEAKNESSES BEAT ONE. Alternate between them: one defender cannot cover two points, and the piece that tries becomes overloaded (L37 [→U042], L32 [→U161]). `[C1 L71]`
-6. COORDINATE ON ONE TARGET. Three pieces aimed at the same square are an attack; five pieces attacking five different squares are a collection (L31 [→U140], Q28 [→U184]). `[C1 L71]`
-7. KEEP A KNIGHT ON f3 OR f6: it is the best single defender of h2 and h7 and of the centre (L31 [→U140]). `[C1 L71]`
-8. ATTACKING PIECES NEED ROADS. Files, ranks and diagonals into his position are the roads, and pawns are the only pieces that can make them (L21 [→U100], L33 [→U162]). `[C1 L72]`
-9. THE TOOLS: a pawn lever (h4-h5, g4-g5, f4-f5 against his castled king), a piece sacrifice that removes a pawn (Bxh7+, Bxh6), or a trade that opens a file for your rook (L50 [→U145], R22 [→U148]). `[C1 L72]`
-10. EACH LINE HAS A NAME AND A PURPOSE: the h-file after hxg6 or hxg7, the g-file after gxh, the b1-h7 and c1-h6 diagonals. Open the one your pieces are actually aimed at (Q28 [→U184], B21 [→U147]). `[C1 L72]`
-11. THE PRICE: every line you open is open for him too. Open it when you have more pieces near it than he does, not because it looks aggressive (L27 [→U105], L40 [→U153]). `[C1 L72]`
-12. AND CALCULATE THE ARRIVAL: the first piece through the line must arrive with a threat (check, mate, a loose piece), or he closes the line with a defence you cannot answer (L22 [→U101], L38 [→U045]). `[C1 L72]`
-13. STOP HIS ONLY BREAK: blockading his one lever wins the strategic game without a tactic (L33 [→U162]). `[C1 L72]`
-14. White looked under attack, and a draw was easy to take by repeating the queen moves. The defensive mindset was the trap. `[C8 L206]`
-15. Even when you feel on the defensive, list your own checks first. Here White had the queen check on d8 and the queen check on b8. `[C8 L206]`
-16. The check on d8 did nothing: there was no exploitable weakness after it. `[C8 L206]`
-17. The check on b8 removed a defender. The black rook on a8 had to take, so the back rank opened. `[C8 L206]`
-18. Then the rook took back on b8 with check, and the black rook was dragged away. That freed the bishop's diagonal, and the bishop became dangerous. `[C8 L206]`
-19. If the king goes to g7, the killer square g8 is free and the rook mates there. If a piece blocks on f8, it is pinned: the rook takes it on f8. So the queen check on b8 was the winning move. `[C8 L206]`
-20. To find the attacking moves, divide the board in your head and look for moves onto the opponent's half that take something or attack something. Usually there are one or two, so they are easy to find. `[C9 L5]`
-21. If you cannot attack, improve your own pieces or reduce the activity of the opponent's pieces. A position with no attack still has a best move. `[C9 L5]`
-22. The first target is the opponent's most active piece on your side of the board: attack it, force it back, or exchange it. This is the principle of neutralizing the most active enemy piece. `[C9 L5]`
-23. To find every candidate, scan your own pieces in a fixed order: king, queen, rooks, bishops, knights, pawns. `[C9 L5]`
-24. Calculate every forcing move, even one that looks bad. Nearly every combination starts with a sudden move, and a bad move costs one line to refute. `[C9 L5]`
-25. After the opponent's move, ask what he threatens. This one question prevents most blunders. `[C9 L5]`
-26. Take material when you can. Activity and material are the two most important ideas, so when you cannot compare many factors, compare these two. `[C9 L5]`
-
-## Process: how to apply it
-
-1. When you feel under attack, still list your checks first. `[C8 L206]`
-2. Drop the checks that change nothing. `[C8 L206]`
-3. Find the check that removes a defender. `[C8 L206]`
-4. Take the recapture that drags the enemy piece away. `[C8 L206]`
-5. Look at the diagonal your piece now controls. `[C8 L206]`
-6. Mate on the square the enemy must cover. `[C8 L206]`
-7. Look for moves onto the opponent's half that attack or capture. `[C9 L5]`
-8. If there are none, improve a piece, reduce an enemy piece, or attack the strongest enemy piece on your side. `[C9 L5]`
-9. Scan your pieces from the king down to the pawns and write the candidates. `[C9 L5]`
-10. Ask what the opponent threatens before you choose. `[C9 L5]`
-11. Calculate the forcing moves, checks before captures, to the quiet end. `[C9 L5]`
-12. Take free material when the line is safe. `[C9 L5]`
-
-## Tips
-
-1. Under attack is not the same as lost. `[C8 L206]`
-2. A check that pulls a defender away gains twice. `[C8 L206]`
-3. A pinned piece cannot take back. `[C8 L206]`
-4. Find the killer square before you play. `[C8 L206]`
-5. A sacrifice that looks bad is cheap to check: one reply refutes it. `[C9 L5]`
-6. An enemy piece on your half of the board is the first object to attack. `[C9 L5]`
-7. Too many factors confuse; choose between activity and material first. `[C9 L5]`
-8. Name the opponent's threat in a full sentence before your own move. `[C9 L5]`
-
-## When to use it
-
-1. Before the first attacking move, count: my pieces near his king vs his defenders near his king. Fewer attackers than defenders means prepare (L19 [→U022], L40 [→U153]). `[C1 L71]`
-2. Spend the preparing moves on things that cannot be undone: provoke pawns (L41 [→U155]), take squares from his defenders (L40 [→U153]), improve the worst piece (L43 [→U199]). `[C1 L71]`
-3. If your attack runs out of steam, look for the centre strike instead of a bigger attack on the wing (P8 [→U195]). `[C1 L71]`
-4. Keep one weakness as the "second front": the attack on weakness one is what pulls his defenders to where weakness two becomes fatal (L37 [→U042]). `[C1 L71]`
-5. Pick the line from your pieces, not from the pawn: which file or diagonal has a rook, a queen and a bishop already pointing at it? That is the one to open (L31 [→U140], L18 [→U019]). `[C1 L72]`
-6. Do not open a second line until the first is decided: two half-open lines are worth less than one line with three attackers (L71 [→U181]). `[C1 L72]`
-7. When you sacrifice to open a line, count what comes through it before you play the sacrifice - one piece is not a breakthrough (L19 [→U022]). `[C1 L72]`
-8. Use his own pawns: a pawn on h6 or g6 is a hook for your g4-g5 or h4-h5, and the trade that follows opens the file for you (L41 [→U155], L33 [→U162]). `[C1 L72]`
-9. You feel on the defensive: list your checks. `[C8 L206]`
-10. A defender stands on the back rank: attack it. `[C8 L206]`
-11. The recapture opens a line: take it. `[C8 L206]`
-12. The king runs to g7: mate on g8. `[C8 L206]`
-13. You cannot find a plan: scan every piece for a forcing move. `[C9 L5]`
-14. An enemy piece stands on your half: attack it or offer the exchange. `[C9 L5]`
-15. You see a free pawn and also a check: calculate the check first. `[C9 L5]`
-16. The opponent plays a quiet move: name his threat, then choose. `[C9 L5]`
-
-## Limits, exceptions and contrary cases
-
-1. Sometimes the attack IS the defence: with his king exposed and your pieces already aimed, a wing attack can be the correct answer to a centre threat (L34 [→U229]). And a stable centre is not always available - then the attack has to be fast enough to matter before the centre collapses (P6 [→U105]). `[C1 L71]`
-2. Opening lines is not free: each pawn push weakens squares and each sacrifice costs material that may be needed later (L33 [→U162], L34 [→U229]). And in a locked position the correct plan is often the other one - keep the lines shut and play on the squares your pieces already own (N15 [→U143], L32 [→U161]). `[C1 L72]`
-3. The mate needs black to take on b8. If black moves the king to g7 at once, there is no mate, and white wins the rook on a8 instead. The check is still right, but the win is material, not mate. `[C8 L206]`
-4. The material rule fails when the capture hands over the initiative. In the first example 27...Qxg2 wins a pawn and loses the game after 28.Bb6 a6 29.Na6, because the queen left the defence of the position. The rule needs one check of the forcing reply before it is obeyed. `[C9 L5]`
+1. Lecture 71: FLANK ATTACKS ARE PAID FOR FROM THE CENTRE. Before you go after his king on the wing, your own centre must be stable, or your pieces will be pinned down defending while you attack (P1, L26). IF HE ATTACKS YOUR FLANK, STRIKE IN THE CENTRE - even at the price of a pawn. The centre is where his pieces have to come back to, and the strike makes his attack the second priority (P8, L21). BEFORE THE ATTACK, MAKE THE WEAKNESS. A pawn you provoked is a target; a target he already had is a bonus (L41, P5). AND PUT EVERY PIECE TO WORK FIRST. A premature attack arrives with half an army, and the other half arrives just in time to watch the defence organise (L31, G31). TWO WEAKNESSES BEAT ONE. Alternate between them: one defender cannot cover two points, and the piece that tries becomes overloaded (L37, L32). COORDINATE ON ONE TARGET. Three pieces aimed at the same square are an attack; five pieces attacking five different squares are a collection (L31, Q28). KEEP A KNIGHT ON f3 OR f6: it is the best single defender of h2 and h7 and of the centre (L31). Use it: Before the first attacking move, count: my pieces near his king vs his defenders near his king. Fewer attackers than defenders means prepare (L19, L40). Spend the preparing moves on things that cannot be undone: provoke pawns (L41), take squares from his defenders (L40), improve the worst piece (L43). If your attack runs out of steam, look for the centre strike instead of a bigger attack on the wing (P8). Keep one weakness as the "second front": the attack on weakness one is what pulls his defenders to where weakness two becomes fatal (L37). Limit: Sometimes the attack IS the defence: with his king exposed and your pieces already aimed, a wing attack can be the correct answer to a centre threat (L34). And a stable centre is not always available - then the attack has to be fast enough to matter before the centre collapses (P6). `[C1 L71]`
+2. Lecture 72: ATTACKING PIECES NEED ROADS. Files, ranks and diagonals into his position are the roads, and pawns are the only pieces that can make them (L21, L33). THE TOOLS: a pawn lever (h4-h5, g4-g5, f4-f5 against his castled king), a piece sacrifice that removes a pawn (Bxh7+, Bxh6), or a trade that opens a file for your rook (L50, R22). EACH LINE HAS A NAME AND A PURPOSE: the h-file after hxg6 or hxg7, the g-file after gxh, the b1-h7 and c1-h6 diagonals. Open the one your pieces are actually aimed at (Q28, B21). THE PRICE: every line you open is open for him too. Open it when you have more pieces near it than he does, not because it looks aggressive (L27, L40). AND CALCULATE THE ARRIVAL: the first piece through the line must arrive with a threat (check, mate, a loose piece), or he closes the line with a defence you cannot answer (L22, L38). STOP HIS ONLY BREAK: blockading his one lever wins the strategic game without a tactic (L33). Use it: Pick the line from your pieces, not from the pawn: which file or diagonal has a rook, a queen and a bishop already pointing at it? That is the one to open (L31, L18). Do not open a second line until the first is decided: two half-open lines are worth less than one line with three attackers (L71). When you sacrifice to open a line, count what comes through it before you play the sacrifice - one piece is not a breakthrough (L19). Use his own pawns: a pawn on h6 or g6 is a hook for your g4-g5 or h4-h5, and the trade that follows opens the file for you (L41, L33). Limit: Opening lines is not free: each pawn push weakens squares and each sacrifice costs material that may be needed later (L33, L34). And in a locked position the correct plan is often the other one - keep the lines shut and play on the squares your pieces already own (N15, L32). `[C1 L72]`
+3. Lecture 206: White looked under attack, and a draw was easy to take by repeating the queen moves. The defensive mindset was the trap. Even when you feel on the defensive, list your own checks first. Here White had the queen check on d8 and the queen check on b8. The check on d8 did nothing: there was no exploitable weakness after it. The check on b8 removed a defender. The black rook on a8 had to take, so the back rank opened. Then the rook took back on b8 with check, and the black rook was dragged away. That freed the bishop's diagonal, and the bishop became dangerous. If the king goes to g7, the killer square g8 is free and the rook mates there. If a piece blocks on f8, it is pinned: the rook takes it on f8. So the queen check on b8 was the winning move. Procedure: Drop the checks that change nothing. Find the check that removes a defender. Take the recapture that drags the enemy piece away. Look at the diagonal your piece now controls. Tips: Under attack is not the same as lost. A check that pulls a defender away gains twice. Use it: A defender stands on the back rank: attack it. Limit: The mate needs black to take on b8. If black moves the king to g7 at once, there is no mate, and white wins the rook on a8 instead. The check is still right, but the win is material, not mate. `[C8 L206]`
+4. Lecture 5: To find the attacking moves, divide the board in your head and look for moves onto the opponent's half that take something or attack something. Usually there are one or two, so they are easy to find. The first target is the opponent's most active piece on your side of the board: attack it, force it back, or exchange it. This is the principle of neutralizing the most active enemy piece. To find every candidate, scan your own pieces in a fixed order: king, queen, rooks, bishops, knights, pawns. Calculate every forcing move, even one that looks bad. Nearly every combination starts with a sudden move, and a bad move costs one line to refute. After the opponent's move, ask what he threatens. This one question prevents most blunders. Take material when you can. Activity and material are the two most important ideas, so when you cannot compare many factors, compare these two. Procedure: If there are none, improve a piece, reduce an enemy piece, or attack the strongest enemy piece on your side. Scan your pieces from the king down to the pawns and write the candidates. Ask what the opponent threatens before you choose. Calculate the forcing moves, checks before captures, to the quiet end. Take free material when the line is safe. Tips: A sacrifice that looks bad is cheap to check: one reply refutes it. Name the opponent's threat in a full sentence before your own move. Use it: You see a free pawn and also a check: calculate the check first. Limit: The material rule fails when the capture hands over the initiative. In the first example 27...Qxg2 wins a pawn and loses the game after 28.Bb6 a6 29.Na6, because the queen left the defence of the position. The rule needs one check of the forcing reply before it is obeyed. `[C9 L5]`
 
 ## Examples
 

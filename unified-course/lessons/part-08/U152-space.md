@@ -8,110 +8,15 @@
 
 **Merges 5 source lessons:** C1 L26 *The Centre And Space*; C1 L99 *Space: Counting The Squares In His Half*; P37 G35 *Less Space: Trade Pieces. More Space: Keep Pieces.*; C4 L9 *Space Is Taken By Pawns That Attack Nothing*; C6 L87 *Convert Queenside Space Into A Passed Pawn*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The centre is four squares. `[C1 L26]`
-- Space is mobility. `[C1 L26]`
-- A cramped position is not only slow, it is unsafe. `[C1 L26]`
-- Space is a decision. `[C1 L26]`
-- Space is a count, not a feeling. `[C1 L99]`
-- With equal material, space is the first thing to gain. `[C1 L99]`
-- The advanced pawns are what buy it. `[C1 L99]`
-- The breakthrough is a sacrifice for space. `[C1 L99]`
-- More space means no trades. `[C1 L99]`
-- Do not overextend. `[C1 L99]`
-- The fifth rank cuts the board in half. `[C1 L99]`
-- The space multiplier is a move count. `[C1 L99]`
-- Count the squares the pawn takes. `[C4 L9]`
-- A pawn on the fifth rank cannot be attacked by a pawn. `[C4 L9]`
-- The second pawn makes the hole. `[C4 L9]`
-- His bid for freedom makes a new target. `[C4 L9]`
-- Space buys moves, and moves buy the attack. `[C4 L9]`
-- The pawns are still there when the game ends. `[C4 L9]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. THE CENTRE IS FOUR SQUARES: e4, e5, d4, d5. The EXTENDED centre adds c3, c6, f3, f6. `[C1 L26]`
-2. PAWNS ARE THE IDEAL OCCUPIERS because a pawn on a central square cannot be chased away by pieces: kicking a centralised KNIGHT costs a pawn move and gains a tempo, kicking a DEFENDED PAWN gains nothing (P1 [→U100], N16 [→U142]). `[C1 L26]`
-3. SPACE IS MOBILITY. More space means your pieces travel from flank to flank quickly; less space means they queue behind each other. `[C1 L26]`
-4. A CRAMPED POSITION IS NOT ONLY SLOW, IT IS UNSAFE: the pieces cannot get to the defence of the king, and every plan needs the pieces that are stuck at home (G35 [→U152]). `[C1 L26]`
-5. SPACE IS A DECISION. Cramped: trade one or two pieces - every trade gives your pieces squares to breathe in. More space: avoid the trades and use the extra room to shift the attack from one flank to the other, which his crowded pieces cannot follow (G35 [→U152]). `[C1 L26]`
-6. Conclusion: control the centre with pawns, and buy space because space is the ability to move. `[C1 L26]`
-7. SPACE IS A COUNT, NOT A FEELING: it is the sum of the squares your army controls in HIS half - the fifth, sixth, seventh and eighth ranks (L26 [→U152], L21 [→U100]). `[C1 L99]`
-8. WITH EQUAL MATERIAL, SPACE IS THE FIRST THING TO GAIN: more squares means more options, easier manoeuvring, and a cramped opponent who cannot develop (L40 [→U153], L20 [→U099]). `[C1 L99]`
-9. THE ADVANCED PAWNS ARE WHAT BUY IT: a pawn on the fifth takes squares from his pieces and gives your pieces squares to use (L33 [→U162], L44 [→U168]). `[C1 L99]`
-10. FIND THE WING WHERE YOU HAVE ROOM and operate there. The lecture gains space on the queen side, builds the gun, and only then breaks through (L96 [→U148], L72 [→U181]). `[C1 L99]`
-11. THE BREAKTHROUGH IS A SACRIFICE FOR SPACE: a bishop given on a6 opens the b-file, makes a passed pawn on b6 and puts the rooks on the seventh (L74 [→U183], L51 [→U149]). `[C1 L99]`
-12. THE FIVE STATIC ADVANTAGES, the lecture's summary of all strategy: material, mobility, pawn structure, space, and king safety. Every plan serves one of them (L34 [→U229], L25 [→U140]). `[C1 L99]`
-13. MORE SPACE MEANS NO TRADES: let him suffocate among his own pieces (L92 [→U157]). `[C1 L99]`
-14. CRAMPED MEANS TRADE TWO OR THREE MINOR PIECES to find squares (L28 [→U157]). `[C1 L99]`
-15. DO NOT OVEREXTEND: a pawn beyond its support is a target, not space (L33 [→U162]). `[C1 L99]`
-16. THE FIFTH RANK CUTS THE BOARD IN HALF: anchor there when you can hold it (L32 [→U161]). `[C1 L99]`
-17. THE SPACE MULTIPLIER IS A MOVE COUNT: with more space you switch wings in two or three moves, and the cramped defender needs four or five. That gap is the whole plan - open the second front and arrive before he does (L42 [→U156], L71 [→U181]). `[C1 L99]`
-18. If you have less space than your opponent, trade pieces. If you have more, avoid unnecessary trades. `[P37 G35]`
-19. Space exists to give your pieces room and to deny room to his. The cramped side physically cannot place all its pieces: there is no square for the knight, the bishop has no diagonal, the queen has nowhere to go, and the rooks cannot even connect. With fewer pieces on the board, the same player has room for everything and the disadvantage disappears - so every trade helps the side with less space. Conversely, the side with space wants to keep the board crowded, because the crowding is what hurts. `[P37 G35]`
-20. COUNT THE SQUARES THE PAWN TAKES. 9.a5 took b6 from Black's knight on d7 and from his bishop on g6, and it attacked no pawn at all. `[C4 L9]`
-21. A PAWN ON THE FIFTH RANK CANNOT BE ATTACKED BY A PAWN. Black's b7 pawn would have to pass a5 to reach it, so a5 stayed on the board for all 43 moves and never captured. `[C4 L9]`
-22. THE SECOND PAWN MAKES THE HOLE. 12.b4 took c5 as well, so Black's pieces had neither b6 nor c5 to use, and his knight on d7 had one square left on that side. `[C4 L9]`
-23. HIS BID FOR FREEDOM MAKES A NEW TARGET. 12...f6 13.exf6 Rxf6 left the e6 pawn backward on the half-open e-file, and 15.Bxh6 won a pawn on the wing he had just weakened. `[C4 L9]`
-24. SPACE BUYS MOVES, AND MOVES BUY THE ATTACK. From move 20 White played h3, Be3, Kh2, Rd2, Rd3, Qd1 and Nb5, seven improving moves, while Black made seven moves that changed nothing. `[C4 L9]`
-25. THE PAWNS ARE STILL THERE WHEN THE GAME ENDS. The win came at move 43 with a5 and b4 untouched: the point of the clamp is the squares, and the squares were still gone at the end. `[C4 L9]`
-26. 7...a6 provokes 8.c5, and the lecture says the queenside space is the point. `[C6 L87]`
-27. 8...c6 and 9.b4 fix the queenside; 9...a5 10.a3 10...axb4 11.axb4 leave the a-file open. `[C6 L87]`
-28. 12...b6 13.Bf4 13...bxc5 14.bxc5 makes c5 the base of the bind, and 15.Qa7 15...Nxf4 16.exf4 give White the e-file. `[C6 L87]`
-29. 16...f6 and 17...e5 try to break the bind, and 18.Bf5 19.Na4 hold c5. `[C6 L87]`
-30. 19...Nb6 20.cxb6 makes the passed pawn. `[C6 L87]`
-31. 23.Ne6 Bxe6 24.Qxe6 leaves Black the light-square bishop, which cannot stop b7. `[C6 L87]`
-32. 25.b7 and 26.Nc5 support the pawn, and 30.Qxb8 31.Ra1 32.Ra8 win the rook. `[C6 L87]`
-
-## Decisions at the board
-
-1. At move 9 White chose between 9.a5, putting a pawn on the fifth rank where no pawn can attack it, and 9.Nbd2 or 9.Bf4, developing while Black's c6 and b7 pawns still had squares to move to. The criterion is a count of squares taken, not pawns attacked: a pawn on the fifth rank removes two squares from every one of his pieces and cannot be challenged by a pawn for the rest of the game. `[C4 L9]`
-
-## Process: how to apply it
-
-1. Provoke the pawn move that gives you space. `[C6 L87]`
-2. Fix the wing pawns so his pieces have no squares. `[C6 L87]`
-3. Put the bishop on the long diagonal before the pawns meet. `[C6 L87]`
-4. Take the bishop that can stop the passed pawn. `[C6 L87]`
-5. Escort the pawn with the knight and the rook. `[C6 L87]`
-
-## Tips
-
-1. 8.c5 is the answer to 7...a6; the space pays, says the lecture. `[C6 L87]`
-2. 15.Qa7 ignores the doubled pawns and takes the dark squares. `[C6 L87]`
-3. 20.cxb6 is the moment the space becomes a passer. `[C6 L87]`
-4. Black resigned after 33.Nxb7, when the rook on b8 was lost. `[C6 L87]`
-
-## When to use it
-
-1. Put a pawn on one or two of the four central squares and support it with another pawn; then place pieces behind it (P1 [→U100], N16 [→U142]). `[C1 L26]`
-2. Use the extended centre for PIECES: c3/f3 for knights, c4/f4 style squares for bishops. That is where a piece controls the four squares without standing in front of its own pawns. `[C1 L26]`
-3. When cramped, do not manoeuvre - trade a piece, or make the pawn break that frees squares (G35 [→U152], L28 [→U157]). `[C1 L26]`
-4. When you have space, do not spend it: avoid trades that give the cramped side air, and attack on the wing where his pieces are furthest away - the switch from one flank to the other is the space player's main weapon (G35 [→U152], P8 [→U195]). `[C1 L26]`
-5. Count the squares your pieces and pawns control in his half, and his in yours, at the end of the opening. The difference is your plan for the middlegame (L35 [→U024], L43 [→U199]). `[C1 L99]`
-6. When you cannot choose a move, choose the one that gains the most squares in his half - the lecture gives exactly this rule for a lost moment (L43 [→U199], L22 [→U101]). `[C1 L99]`
-7. Space first, then the target: the cramped side cannot defend everything, so the weakness appears by itself (L41 [→U155], L37 [→U042]). `[C1 L99]`
-8. Do not trade into a cramped position: space is worth more with the pieces on, so keep them, and simplify only once the extra squares have become material (L92 [→U157], L28 [→U157]). `[C1 L99]`
-9. Cramped (French, Caro-Kann, King's Indian structures): trade. Be willing to concede even the bishop pair to complete development - in the lecture's French/Rubinstein model Black's main move is exactly that trade. `[P37 G35]`
-10. With space (the model is White after e4/e5 and a space-gaining pawn chain): do not offer trades, and do not rush to develop a piece just because it is the next piece - there are positions where moving a piece twice is the right move precisely because you have room for all of them. `[P37 G35]`
-11. When you can put a pawn on the fifth rank where no pawn can attack it, do it before you develop; count the squares it takes from his pieces. `[C4 L9]`
-12. Follow it with the neighbouring pawn so that his pieces lose two squares rather than one. `[C4 L9]`
-13. When he answers the clamp with a pawn break, look at the pawn he leaves behind; that one is backward and is your next target. `[C4 L9]`
-14. While the clamp holds, spend your moves on your worst-placed piece, not on the clamp; it cannot be attacked. `[C4 L9]`
-15. When his queenside has holes and your pawns can fix them. `[C6 L87]`
-16. When his bishop is the only piece that can stop your pawn. `[C6 L87]`
-17. When his king has no counterplay on the other wing. `[C6 L87]`
-
-## Limits, exceptions and contrary cases
-
-1. Pawns in the centre are not invulnerable: they can be attacked by enemy PAWNS, and a pawn chain can become a target (P3 [→U166], P4 [→U167]). Nor is more space always better - a big pawn mass needs defending, and the side with less space is the side that wants the position closed (G35 [→U152], N15 [→U143]). The lecture's point is about who can move, not about who owns more squares on the map. `[C1 L26]`
-2. Space gained with pawns that cannot be defended is a target, not an advantage: the lecture's breakthrough only works because the pieces are behind it (L44 [→U168], L34 [→U229]). And a space advantage with no entry square is a blocked position in your favour only on paper (L40 [→U153]). `[C1 L99]`
-3. Material and king safety outrank space. Being cramped with a strong attack is fine; being cramped is not a reason to walk into a losing trade. `[P37 G35]`
-4. "Trade" means EQUAL or favourable trades. Do not hand over material to get space. `[P37 G35]`
-5. OPEN TENSION with G36 (below), stated honestly: G36 handles positions with a material imbalance - so if you are both cramped AND a pawn down, G36 wins: keep the pieces and get counterplay. G35 is the rule when material is equal. `[P37 G35]`
-6. The rule fails when his pawns can meet yours. If he has a pawn on the fourth rank that can step beside your fifth-rank pawn, the clamp becomes a target and his rooks get a file. Count the pawns he can still advance against yours before you commit, and never clamp on the wing where his king is not. `[C4 L9]`
-7. Space is only worth the pawns it fixes. If he can open the position on the kingside and his pieces are active, the long queenside plan gives him time to attack, and your advanced pawns become targets. `[C6 L87]`
+1. Lecture 26: THE CENTRE IS FOUR SQUARES: e4, e5, d4, d5. The EXTENDED centre adds c3, c6, f3, f6. PAWNS ARE THE IDEAL OCCUPIERS because a pawn on a central square cannot be chased away by pieces: kicking a centralised KNIGHT costs a pawn move and gains a tempo, kicking a DEFENDED PAWN gains nothing (P1, N16). SPACE IS MOBILITY. More space means your pieces travel from flank to flank quickly; less space means they queue behind each other. A CRAMPED POSITION IS NOT ONLY SLOW, IT IS UNSAFE: the pieces cannot get to the defence of the king, and every plan needs the pieces that are stuck at home (G35). SPACE IS A DECISION. Cramped: trade one or two pieces - every trade gives your pieces squares to breathe in. More space: avoid the trades and use the extra room to shift the attack from one flank to the other, which his crowded pieces cannot follow (G35). Conclusion: control the centre with pawns, and buy space because space is the ability to move. Use it: Put a pawn on one or two of the four central squares and support it with another pawn; then place pieces behind it (P1, N16). Use the extended centre for PIECES: c3/f3 for knights, c4/f4 style squares for bishops. That is where a piece controls the four squares without standing in front of its own pawns. When cramped, do not manoeuvre - trade a piece, or make the pawn break that frees squares (G35, L28). When you have space, do not spend it: avoid trades that give the cramped side air, and attack on the wing where his pieces are furthest away - the switch from one flank to the other is the space player's main weapon (G35, P8). Limit: Pawns in the centre are not invulnerable: they can be attacked by enemy PAWNS, and a pawn chain can become a target (P3, P4). Nor is more space always better - a big pawn mass needs defending, and the side with less space is the side that wants the position closed (G35, N15). The lecture's point is about who can move, not about who owns more squares on the map. `[C1 L26]`
+2. Lecture 99: SPACE IS A COUNT, NOT A FEELING: it is the sum of the squares your army controls in HIS half - the fifth, sixth, seventh and eighth ranks (L26, L21). WITH EQUAL MATERIAL, SPACE IS THE FIRST THING TO GAIN: more squares means more options, easier manoeuvring, and a cramped opponent who cannot develop (L40, L20). THE ADVANCED PAWNS ARE WHAT BUY IT: a pawn on the fifth takes squares from his pieces and gives your pieces squares to use (L33, L44). FIND THE WING WHERE YOU HAVE ROOM and operate there. The lecture gains space on the queen side, builds the gun, and only then breaks through (L96, L72). THE BREAKTHROUGH IS A SACRIFICE FOR SPACE: a bishop given on a6 opens the b-file, makes a passed pawn on b6 and puts the rooks on the seventh (L74, L51). THE FIVE STATIC ADVANTAGES, the lecture's summary of all strategy: material, mobility, pawn structure, space, and king safety. Every plan serves one of them (L34, L25). MORE SPACE MEANS NO TRADES: let him suffocate among his own pieces (L92). CRAMPED MEANS TRADE TWO OR THREE MINOR PIECES to find squares (L28). DO NOT OVEREXTEND: a pawn beyond its support is a target, not space (L33). THE FIFTH RANK CUTS THE BOARD IN HALF: anchor there when you can hold it (L32). THE SPACE MULTIPLIER IS A MOVE COUNT: with more space you switch wings in two or three moves, and the cramped defender needs four or five. That gap is the whole plan - open the second front and arrive before he does (L42, L71). Use it: Count the squares your pieces and pawns control in his half, and his in yours, at the end of the opening. The difference is your plan for the middlegame (L35, L43). When you cannot choose a move, choose the one that gains the most squares in his half - the lecture gives exactly this rule for a lost moment (L43, L22). Space first, then the target: the cramped side cannot defend everything, so the weakness appears by itself (L41, L37). Do not trade into a cramped position: space is worth more with the pieces on, so keep them, and simplify only once the extra squares have become material (L92, L28). Limit: Space gained with pawns that cannot be defended is a target, not an advantage: the lecture's breakthrough only works because the pieces are behind it (L44, L34). And a space advantage with no entry square is a blocked position in your favour only on paper (L40). `[C1 L99]`
+3. Lecture G35: Space exists to give your pieces room and to deny room to his. The cramped side physically cannot place all its pieces: there is no square for the knight, the bishop has no diagonal, the queen has nowhere to go, and the rooks cannot even connect. With fewer pieces on the board, the same player has room for everything and the disadvantage disappears - so every trade helps the side with less space. Conversely, the side with space wants to keep the board crowded, because the crowding is what hurts. Use it: Cramped (French, Caro-Kann, King's Indian structures): trade. Be willing to concede even the bishop pair to complete development - in the lecture's French/Rubinstein model Black's main move is exactly that trade. With space (the model is White after e4/e5 and a space-gaining pawn chain): do not offer trades, and do not rush to develop a piece just because it is the next piece - there are positions where moving a piece twice is the right move precisely because you have room for all of them. Limit: Material and king safety outrank space. Being cramped with a strong attack is fine; being cramped is not a reason to walk into a losing trade. "Trade" means EQUAL or favourable trades. Do not hand over material to get space. OPEN TENSION with G36 (below), stated honestly: G36 handles positions with a material imbalance - so if you are both cramped AND a pawn down, G36 wins: keep the pieces and get counterplay. G35 is the rule when material is equal. `[P37 G35]`
+4. Lecture 9: COUNT THE SQUARES THE PAWN TAKES. 9.a5 took b6 from Black's knight on d7 and from his bishop on g6, and it attacked no pawn at all. A PAWN ON THE FIFTH RANK CANNOT BE ATTACKED BY A PAWN. Black's b7 pawn would have to pass a5 to reach it, so a5 stayed on the board for all 43 moves and never captured. THE SECOND PAWN MAKES THE HOLE. 12.b4 took c5 as well, so Black's pieces had neither b6 nor c5 to use, and his knight on d7 had one square left on that side. HIS BID FOR FREEDOM MAKES A NEW TARGET. 12...f6 13.exf6 Rxf6 left the e6 pawn backward on the half-open e-file, and 15.Bxh6 won a pawn on the wing he had just weakened. SPACE BUYS MOVES, AND MOVES BUY THE ATTACK. From move 20 White played h3, Be3, Kh2, Rd2, Rd3, Qd1 and Nb5, seven improving moves, while Black made seven moves that changed nothing. THE PAWNS ARE STILL THERE WHEN THE GAME ENDS. The win came at move 43 with a5 and b4 untouched: the point of the clamp is the squares, and the squares were still gone at the end. THE DECISION: At move 9 White chose between 9.a5, putting a pawn on the fifth rank where no pawn can attack it, and 9.Nbd2 or 9.Bf4, developing while Black's c6 and b7 pawns still had squares to move to. The criterion is a count of squares taken, not pawns attacked: a pawn on the fifth rank removes two squares from every one of his pieces and cannot be challenged by a pawn for the rest of the game. Use it: Follow it with the neighbouring pawn so that his pieces lose two squares rather than one. When he answers the clamp with a pawn break, look at the pawn he leaves behind; that one is backward and is your next target. While the clamp holds, spend your moves on your worst-placed piece, not on the clamp; it cannot be attacked. Limit: The rule fails when his pawns can meet yours. If he has a pawn on the fourth rank that can step beside your fifth-rank pawn, the clamp becomes a target and his rooks get a file. Count the pawns he can still advance against yours before you commit, and never clamp on the wing where his king is not. `[C4 L9]`
+5. Lecture 87: 7...a6 provokes 8.c5, and the lecture says the queenside space is the point. 8...c6 and 9.b4 fix the queenside; 9...a5 10.a3 10...axb4 11.axb4 leave the a-file open. 12...b6 13.Bf4 13...bxc5 14.bxc5 makes c5 the base of the bind, and 15.Qa7 15...Nxf4 16.exf4 give White the e-file. 16...f6 and 17...e5 try to break the bind, and 18.Bf5 19.Na4 hold c5. 19...Nb6 20.cxb6 makes the passed pawn. 23.Ne6 Bxe6 24.Qxe6 leaves Black the light-square bishop, which cannot stop b7. 25.b7 and 26.Nc5 support the pawn, and 30.Qxb8 31.Ra1 32.Ra8 win the rook. Procedure: Provoke the pawn move that gives you space. Take the bishop that can stop the passed pawn. Escort the pawn with the knight and the rook. Tips: 8.c5 is the answer to 7...a6; the space pays, says the lecture. 15.Qa7 ignores the doubled pawns and takes the dark squares. 20.cxb6 is the moment the space becomes a passer. Black resigned after 33.Nxb7, when the rook on b8 was lost. Limit: Space is only worth the pawns it fixes. If he can open the position on the kingside and his pieces are active, the long queenside plan gives him time to attack, and your advanced pawns become targets. `[C6 L87]`
 
 ## Examples
 

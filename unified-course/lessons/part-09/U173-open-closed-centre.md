@@ -6,122 +6,16 @@
 
 **Merges 6 source lessons:** C1 L97 *Open And Closed Centre: The Pawns And The Pieces Talk*; C3 L41 *Open The Other Wing While The Centre Stands*; C3 L46 *A Symmetrical Structure Needs One Asymmetry*; C4 L4 *Open The Centre When The Count Is Yours*; C6 L6 *Static Positions Reward Plans, Open Positions Do Not*; C6 L21 *A Fixed Centre Pays For A Wing Attack*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The pawn structure tells the pieces where to go. `[C1 L97]`
-- With a closed centre the game moves to the wings. `[C1 L97]`
-- And the pawns listen back. `[C1 L97]`
-- The result of the centre decides where the weakness goes. `[C1 L97]`
-- The price is paid in pawns and bishops. `[C3 L41]`
-- The other pieces are placed to support it. `[C3 L41]`
-- An attacked bishop is not a reason to trade. `[C4 L4]`
-- The break is a trade, not a sacrifice. `[C4 L4]`
-- Count where the pieces land, not what they took. `[C4 L4]`
-- A diagonal is empty or it is not; count the squares between. `[C4 L4]`
-- Attackers against defenders decides the capture. `[C4 L4]`
-- The file is the whole return on the break. `[C4 L4]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. THE PAWN STRUCTURE TELLS THE PIECES WHERE TO GO. The squares, the open files and the long diagonals all come from your own pawn moves, so your pieces are only ever as good as the structure you gave them (L32 [→U161], L26 [→U152]). `[C1 L97]`
-2. WITH AN OPEN CENTRE (no central pawns) YOU ATTACK AND CONTROL THE CENTRE: rooks on the open files, bishops on the long diagonals, and no pawns to shelter either king (L21 [→U100], L24 [→U106]). `[C1 L97]`
-3. WITH A CLOSED CENTRE THE GAME MOVES TO THE WINGS. Play where your pawn chain points, and break with a pawn move when your pieces are ready (L98 [→U171], L72 [→U181]). `[C1 L97]`
-4. AND THE PAWNS LISTEN BACK: when your pieces are aimed at a file or a diagonal, the pawn break that opens it is a good move even at a price - that is the whole idea of the break (L33 [→U162], L74 [→U183]). `[C1 L97]`
-5. IN A CLOSED POSITION THE KNIGHTS GAIN and the bishops lose: the knight jumps the wall, the bishop stares at it (L94 [→U167], L52 [→U143]). `[C1 L97]`
-6. THE RESULT OF THE CENTRE DECIDES WHERE THE WEAKNESS GOES: an open centre makes an isolated pawn a target for pieces; a closed one makes it safe (L32 [→U161], L41 [→U155]). `[C1 L97]`
-7. A SQUARE IS STRONG WHEN NO PAWN OF HIS CAN EVER ATTACK IT, and e5 is strong here because White's pawns are fixed on d3, e4 and the f pawn is gone after the exchange on f4. `[C3 L41]`
-8. THE PRICE IS PAID IN PAWNS AND BISHOPS: taking on f4 and then trading the dark square bishops is the cost of the structure that leaves e5 empty. `[C3 L41]`
-9. THE KNIGHT ARRIVES LAST, after three quiet moves by the other knight and only once the square cannot be defended by a pawn. `[C3 L41]`
-10. THE OTHER PIECES ARE PLACED TO SUPPORT IT: the bishop goes to d6 to cover e5 again from the other side, so taking the knight with a piece loses a piece. `[C3 L41]`
-11. THE SECOND FRONT IS OPENED WHILE THE KNIGHT SITS THERE, and b5 with bxc4 gives Black the b and c files without moving the e5 knight. `[C3 L41]`
-12. THE FINISH IS A ROOK LIFT to the second rank, which wins the first rank because the white king has been pushed to the queenside. `[C3 L41]`
-13. A SYMMETRICAL PAWN STRUCTURE IS A DRAW UNLESS ONE SIDE OWNS SOMETHING ELSE, so the extra thing has to be built before the pawns are fixed. `[C3 L46]`
-14. THE ASYMMETRY HERE IS THE BISHOP PAIR, kept by taking on f4 with the bishop and then holding the dark squares that the trade leaves behind. `[C3 L46]`
-15. THE ROOKS COME OFF FIRST, because the side with the better minor piece wants the board emptied down to the pieces that decide it. `[C3 L46]`
-16. THE QUEENSIDE TRADE GIVES THE PAWNS THEIR SHAPE, and after b4 and bxc3 the black c pawn is passed while the white c pawn is doubled and weak. `[C3 L46]`
-17. THE OUTSIDE PASSED PAWN IS TAKEN BY THE BISHOP, which is the reward for having a bishop on the board at all in a position of blocked pawns. `[C3 L46]`
-18. THE FINAL PHASE IS A QUEEN ENDING WON BY CHECKS, since the queen that gives the checks collects the pawns while the other king walks. `[C3 L46]`
-19. AN ATTACKED BISHOP IS NOT A REASON TO TRADE. Black's bishop on d6 attacked the bishop on g3, and White answered on the other side of the board with 16.d5, keeping both bishops on the board. `[C4 L4]`
-20. THE BREAK IS A TRADE, NOT A SACRIFICE. 16.d5 Nxd5 17.Nxd5 Bxg3 18.hxg3 exd5 19.Bxd5 took seven points off each side in four moves and left the material at 30-30. `[C4 L4]`
-21. COUNT WHERE THE PIECES LAND, NOT WHAT THEY TOOK. After 19.Bxd5 the bishop stood on an empty d5 with a rook on d1 behind it standing on the square the pawn had vacated. `[C4 L4]`
-22. A DIAGONAL IS EMPTY OR IT IS NOT; COUNT THE SQUARES BETWEEN. 22.Qg4 attacked d7 across f5 and e6, both empty. The same queen on a4 aimed at the same d7 across b5, c6 and the knight on c6. `[C4 L4]`
-23. ATTACKERS AGAINST DEFENDERS DECIDES THE CAPTURE. 22...Rcd8 gave the rook on d7 one defender; White had two attackers, the queen on g4 and the rook on d1, so 23.Qxd7 won a rook for a queen and then a rook. `[C4 L4]`
-24. THE FILE IS THE WHOLE RETURN ON THE BREAK. 20...Rfd8 21.Rcd1 put three of the four rooks on the d-file, and the first rook to reach the eighth rank at move 24 came with check; the pawn count never changed. `[C4 L4]`
-25. Planning pays in a static position, where the pawn structure is fixed and there is time for the plan. `[C6 L6]`
-26. In a dynamic position one tempo decides, so calculation and speed of adjustment beat depth of plan. `[C6 L6]`
-27. The opening chooses the world you play in: the French Winawer gives a closed structure, an open Sicilian gives a sharp one. `[C6 L6]`
-28. A fixed pawn structure means predictable play, and predictable play means the plan can be made in advance. `[C6 L6]`
-29. You must name the world before you commit, because even one quiet positional move can lose the game in the wrong world. `[C6 L6]`
-30. Tactics can serve the plan: a sacrifice that opens a diagonal or frees a square is part of the strategy, not a departure from it. `[C6 L6]`
-31. When the centre is closed, a wing attack is free. No counterattack can come through the middle. `[C6 L21]`
-32. A knight that goes to g5 to open the f file is a positional move, not a sacrifice. The rook on f1 gets the file. `[C6 L21]`
-33. Take with the pawn that opens the file, even when it costs a piece. `[C6 L21]`
-34. Do not stop at the first win. The hunt goes on while his king has no escape square. `[C6 L21]`
-35. Take the escape squares first. The material comes after. `[C6 L21]`
-36. A plan made of small improving moves is still a plan. Each move takes one square from him. `[C6 L21]`
-
-## Decisions at the board
-
-1. At move 16 White chose between 16.d5, opening the centre with the pawn Black had just attacked the g3 bishop from, and 16.Bxd6, trading the attacked bishop and leaving the centre closed. The criterion is a count of pieces aimed at the centre: when both queens and all four rooks are still on, the side whose pieces stand on the central files gains a target every time a file opens, so open it before he does. `[C4 L4]`
-
-## Process: how to apply it
-
-1. Look at the pawns and say whether the centre is closed or open. `[C6 L6]`
-2. If the centre is closed, name the plan and the square you want. `[C6 L6]`
-3. If the centre is open, calculate the forcing lines before you choose. `[C6 L6]`
-4. Keep the plan to three moves in either world. `[C6 L6]`
-5. Use the sacrifice only when it opens the square or the line you named. `[C6 L6]`
-6. Check that the centre cannot open. `[C6 L21]`
-7. Find the pawn move that opens the file to his king. `[C6 L21]`
-8. Calculate the sacrifice to the end. If his king must take, count the checks that follow. `[C6 L21]`
-9. Keep the checks coming and take one square each time. `[C6 L21]`
-10. Take the defender, then the material. `[C6 L21]`
-
-## Tips
-
-1. A bishop that stays on c8 for the whole game can still be a strength when no enemy pawn can attack it. `[C6 L6]`
-2. Castling long hides the king from the side where the opponent has more space. `[C6 L6]`
-3. In the Winawer, ...Qa5-a4 takes c4 from White and leaves f5 for Black. `[C6 L6]`
-4. A closed centre gives you moves that an open one never gives. `[C6 L6]`
-5. 22.Ng5 hxg5 23.fxg5 opens the f file for the rook on f1. `[C6 L21]`
-6. 25.g6+ was inaccurate; 25.gxf6 was the precise win. `[C6 L21]`
-7. 28.Bf5 and 29.Be6+ bring the bishop into the attack on e6. `[C6 L21]`
-8. 32.Rxf6 Bxf6 33.Qh7+ takes the escape squares before the material. `[C6 L21]`
-
-## When to use it
-
-1. Before choosing a plan, say out loud what the centre is: open, closed, or tense. The plan follows from that one word (L43 [→U199], L35 [→U024]). `[C1 L97]`
-2. Open centre: put rooks on the open files, and remember the king has no cover - attack first if his king is the uncastled one (L29 [→U107], L72 [→U181]). `[C1 L97]`
-3. Closed centre: all your play is on the wings, and the pawn break is the move that makes your pieces live (L98 [→U171], L33 [→U162]). `[C1 L97]`
-4. When he leaves his king in the centre with the centre closed, open it: the lecture wins exactly that way, with a break and a discovered check (L29 [→U107], L81 [→U037]). `[C1 L97]`
-5. Before aiming at a square, count the enemy pawns that can ever attack it; if the answer is none, the square is worth a plan. `[C3 L41]`
-6. Give up pawns and bishops to fix his pawns on the squares that block their own defence of that square. `[C3 L41]`
-7. Move the knight there only when a piece cannot chase it and a pawn cannot reach it. `[C3 L41]`
-8. Open a second front on the side his king is not on, and leave the strong square alone once the knight is on it. `[C3 L41]`
-9. In a symmetrical position, look first for the piece you can keep that he cannot match, and trade everything else. `[C3 L46]`
-10. Trade rooks when your minor piece is better, and keep them when your pawn structure is better. `[C3 L46]`
-11. Trade the queenside pawns so that his pawn becomes doubled and yours becomes passed. `[C3 L46]`
-12. In a queen ending with pawns on both wings, check first and take pawns second, because the checks are what keep his king from helping. `[C3 L46]`
-13. When your bishop is attacked and the position is closed, look for the pawn break that attacks his centre instead of trading the bishop. `[C4 L4]`
-14. Before a break, count the pieces each side has on the central files; break only when that count is yours. `[C4 L4]`
-15. When the queens are on and a rook stands on a file behind a pawn, count the squares the pawn vacates; that is where your rook goes. `[C4 L4]`
-16. Before a capture on a defended square, count your attackers against his defenders and take only when you have one more. `[C4 L4]`
-17. When the centre is closed, spend the moves on the plan. When it opens, spend them on calculation. `[C6 L6]`
-18. When you practise planning, choose a defence with a fixed structure. `[C6 L6]`
-19. When the position turns sharp in one move, drop the plan in that move. `[C6 L6]`
-20. When you want a square for a piece, fix it with a pawn first. `[C6 L6]`
-21. When his pawns and yours lock the centre. `[C6 L21]`
-22. When your rook has a file but no entry. `[C6 L21]`
-23. When his king has no defender on the dark squares. `[C6 L21]`
-
-## Limits, exceptions and contrary cases
-
-1. Attacking the centre with pieces while his centre is solid is wasted time; and opening the centre while your own king is still there is asking for the same treatment (L34 [→U229], L63 [→U196]). `[C1 L97]`
-2. The plan fails when his pawns can still move to attack the square. If his f pawn is on f2 or his d pawn on d2, one push takes the knight off e5 and the moves spent on the plan are wasted. `[C3 L41]`
-3. The symmetry is the defender's friend when he can keep a bishop against your bishop on the same colour. Then there is nothing to exploit, and a draw is the correct result however long the game goes on. `[C3 L46]`
-4. The rule assumes the queens stay on. With the queens off, an open centre buys files and a file is worth a pawn at most, so the break that wins here is a wasted pawn there. It also fails when your own king is the one on the open file: opening the centre while your king still stands on e8 or e1 turns the same count against you. `[C4 L4]`
-5. A closed structure can open with one pawn break, and the plan dies with it. Black made the e5 break himself, when his rooks already stood on the h-file. If White had made the break first, the plan would have had no time. `[C6 L6]`
-6. A wing attack with an open centre loses to the counterattack in the middle. If he can play ...d5 or ...e5 and open lines to your own king, his attack arrives first, and the pawns you pushed near your king are weaknesses. `[C6 L21]`
+1. Lecture 97: THE PAWN STRUCTURE TELLS THE PIECES WHERE TO GO. The squares, the open files and the long diagonals all come from your own pawn moves, so your pieces are only ever as good as the structure you gave them (L32, L26). WITH AN OPEN CENTRE (no central pawns) YOU ATTACK AND CONTROL THE CENTRE: rooks on the open files, bishops on the long diagonals, and no pawns to shelter either king (L21, L24). WITH A CLOSED CENTRE THE GAME MOVES TO THE WINGS. Play where your pawn chain points, and break with a pawn move when your pieces are ready (L98, L72). AND THE PAWNS LISTEN BACK: when your pieces are aimed at a file or a diagonal, the pawn break that opens it is a good move even at a price - that is the whole idea of the break (L33, L74). IN A CLOSED POSITION THE KNIGHTS GAIN and the bishops lose: the knight jumps the wall, the bishop stares at it (L94, L52). THE RESULT OF THE CENTRE DECIDES WHERE THE WEAKNESS GOES: an open centre makes an isolated pawn a target for pieces; a closed one makes it safe (L32, L41). Use it: Before choosing a plan, say out loud what the centre is: open, closed, or tense. The plan follows from that one word (L43, L35). Open centre: put rooks on the open files, and remember the king has no cover - attack first if his king is the uncastled one (L29, L72). When he leaves his king in the centre with the centre closed, open it: the lecture wins exactly that way, with a break and a discovered check (L29, L81). Limit: Attacking the centre with pieces while his centre is solid is wasted time; and opening the centre while your own king is still there is asking for the same treatment (L34, L63). `[C1 L97]`
+2. Lecture 41: A SQUARE IS STRONG WHEN NO PAWN OF HIS CAN EVER ATTACK IT, and e5 is strong here because White's pawns are fixed on d3, e4 and the f pawn is gone after the exchange on f4. THE PRICE IS PAID IN PAWNS AND BISHOPS: taking on f4 and then trading the dark square bishops is the cost of the structure that leaves e5 empty. THE KNIGHT ARRIVES LAST, after three quiet moves by the other knight and only once the square cannot be defended by a pawn. THE OTHER PIECES ARE PLACED TO SUPPORT IT: the bishop goes to d6 to cover e5 again from the other side, so taking the knight with a piece loses a piece. THE SECOND FRONT IS OPENED WHILE THE KNIGHT SITS THERE, and b5 with bxc4 gives Black the b and c files without moving the e5 knight. THE FINISH IS A ROOK LIFT to the second rank, which wins the first rank because the white king has been pushed to the queenside. Use it: Before aiming at a square, count the enemy pawns that can ever attack it; if the answer is none, the square is worth a plan. Give up pawns and bishops to fix his pawns on the squares that block their own defence of that square. Move the knight there only when a piece cannot chase it and a pawn cannot reach it. Open a second front on the side his king is not on, and leave the strong square alone once the knight is on it. Limit: The plan fails when his pawns can still move to attack the square. If his f pawn is on f2 or his d pawn on d2, one push takes the knight off e5 and the moves spent on the plan are wasted. `[C3 L41]`
+3. Lecture 46: A SYMMETRICAL PAWN STRUCTURE IS A DRAW UNLESS ONE SIDE OWNS SOMETHING ELSE, so the extra thing has to be built before the pawns are fixed. THE ASYMMETRY HERE IS THE BISHOP PAIR, kept by taking on f4 with the bishop and then holding the dark squares that the trade leaves behind. THE ROOKS COME OFF FIRST, because the side with the better minor piece wants the board emptied down to the pieces that decide it. THE QUEENSIDE TRADE GIVES THE PAWNS THEIR SHAPE, and after b4 and bxc3 the black c pawn is passed while the white c pawn is doubled and weak. THE OUTSIDE PASSED PAWN IS TAKEN BY THE BISHOP, which is the reward for having a bishop on the board at all in a position of blocked pawns. THE FINAL PHASE IS A QUEEN ENDING WON BY CHECKS, since the queen that gives the checks collects the pawns while the other king walks. Use it: In a symmetrical position, look first for the piece you can keep that he cannot match, and trade everything else. Trade the queenside pawns so that his pawn becomes doubled and yours becomes passed. In a queen ending with pawns on both wings, check first and take pawns second, because the checks are what keep his king from helping. Limit: The symmetry is the defender's friend when he can keep a bishop against your bishop on the same colour. Then there is nothing to exploit, and a draw is the correct result however long the game goes on. `[C3 L46]`
+4. Lecture 4: AN ATTACKED BISHOP IS NOT A REASON TO TRADE. Black's bishop on d6 attacked the bishop on g3, and White answered on the other side of the board with 16.d5, keeping both bishops on the board. THE BREAK IS A TRADE, NOT A SACRIFICE. 16.d5 Nxd5 17.Nxd5 Bxg3 18.hxg3 exd5 19.Bxd5 took seven points off each side in four moves and left the material at 30-30. COUNT WHERE THE PIECES LAND, NOT WHAT THEY TOOK. After 19.Bxd5 the bishop stood on an empty d5 with a rook on d1 behind it standing on the square the pawn had vacated. A DIAGONAL IS EMPTY OR IT IS NOT; COUNT THE SQUARES BETWEEN. 22.Qg4 attacked d7 across f5 and e6, both empty. The same queen on a4 aimed at the same d7 across b5, c6 and the knight on c6. ATTACKERS AGAINST DEFENDERS DECIDES THE CAPTURE. 22...Rcd8 gave the rook on d7 one defender; White had two attackers, the queen on g4 and the rook on d1, so 23.Qxd7 won a rook for a queen and then a rook. THE FILE IS THE WHOLE RETURN ON THE BREAK. 20...Rfd8 21.Rcd1 put three of the four rooks on the d-file, and the first rook to reach the eighth rank at move 24 came with check; the pawn count never changed. THE DECISION: At move 16 White chose between 16.d5, opening the centre with the pawn Black had just attacked the g3 bishop from, and 16.Bxd6, trading the attacked bishop and leaving the centre closed. The criterion is a count of pieces aimed at the centre: when both queens and all four rooks are still on, the side whose pieces stand on the central files gains a target every time a file opens, so open it before he does. Use it: When your bishop is attacked and the position is closed, look for the pawn break that attacks his centre instead of trading the bishop. Limit: The rule assumes the queens stay on. With the queens off, an open centre buys files and a file is worth a pawn at most, so the break that wins here is a wasted pawn there. It also fails when your own king is the one on the open file: opening the centre while your king still stands on e8 or e1 turns the same count against you. `[C4 L4]`
+5. Lecture 6: Planning pays in a static position, where the pawn structure is fixed and there is time for the plan. In a dynamic position one tempo decides, so calculation and speed of adjustment beat depth of plan. The opening chooses the world you play in: the French Winawer gives a closed structure, an open Sicilian gives a sharp one. A fixed pawn structure means predictable play, and predictable play means the plan can be made in advance. You must name the world before you commit, because even one quiet positional move can lose the game in the wrong world. Tactics can serve the plan: a sacrifice that opens a diagonal or frees a square is part of the strategy, not a departure from it. Procedure: If the centre is closed, name the plan and the square you want. If the centre is open, calculate the forcing lines before you choose. Use the sacrifice only when it opens the square or the line you named. Tips: A bishop that stays on c8 for the whole game can still be a strength when no enemy pawn can attack it. Castling long hides the king from the side where the opponent has more space. In the Winawer, ...Qa5-a4 takes c4 from White and leaves f5 for Black. Use it: When the centre is closed, spend the moves on the plan. When it opens, spend them on calculation. Limit: A closed structure can open with one pawn break, and the plan dies with it. Black made the e5 break himself, when his rooks already stood on the h-file. If White had made the break first, the plan would have had no time. `[C6 L6]`
+6. Lecture 21: When the centre is closed, a wing attack is free. No counterattack can come through the middle. A knight that goes to g5 to open the f file is a positional move, not a sacrifice. The rook on f1 gets the file. Do not stop at the first win. The hunt goes on while his king has no escape square. A plan made of small improving moves is still a plan. Each move takes one square from him. Procedure: Find the pawn move that opens the file to his king. Calculate the sacrifice to the end. If his king must take, count the checks that follow. Tips: 22.Ng5 hxg5 23.fxg5 opens the f file for the rook on f1. 25.g6+ was inaccurate; 25.gxf6 was the precise win. 28.Bf5 and 29.Be6+ bring the bishop into the attack on e6. 32.Rxf6 Bxf6 33.Qh7+ takes the escape squares before the material. Use it: When his pawns and yours lock the centre. When your rook has a file but no entry. `[C6 L21]`
 
 ## Examples
 

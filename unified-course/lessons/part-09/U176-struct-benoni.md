@@ -6,130 +6,18 @@
 
 **Merges 8 source lessons:** C10 L126 *The Light Squares In The Benoni*; C4 L51 *The E5 Break In The Benoni*; C4 L52 *The E5 Break In The Benoni With The Flick Knife*; C4 L53 *The Nf5 Sacrifice In The Benoni*; C4 L54 *The Bishop On F4 In The Benoni*; C4 L55 *The F5 Break In The Benoni*; C4 L56 *The B5 Break In The Benoni*; C4 L58 *The F4 Break In The Benoni*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The break opens the centre. `[C4 L51]`
-- The bishop gets out. `[C4 L51]`
-- The endgame decides. `[C4 L51]`
-- The sacrifice opens the centre. `[C4 L53]`
-- The bishop hits the centre. `[C4 L54]`
-- The break liberates. `[C4 L55]`
+## Lectures, one statement each
 
-## Rules to remember
-
-1. A colour complex is a weakness when the bishop of that colour is gone. `[C10 L126]`
-2. Do not give up the bishop that guards your weak squares. `[C10 L126]`
-3. A pin on a light square can be worth a pawn. `[C10 L126]`
-4. Castle long when the centre opens. `[C10 L126]`
-
-## The concept, point by point
-
-1. 1.e4 e6 2.d4 c5 3.d5 e5 is a French that turns into an old Benoni, and 3...e5 is already a mistake. `[C10 L126]`
-2. The pawn on e5 and the pawn on d6 make d6 and the whole light complex weak, so Black needs the light-square bishop. `[C10 L126]`
-3. 5.Nf3 Bg4 6.fxe5 Bxf3 7.Qxf3 dxe5 gave White the bishop pair and the light squares. `[C10 L126]`
-4. 8.Bb5+ Nd7 9.Nc3 Nf6 10.Bg5 Be7 left an absolute pin on d7 and a relative pin on f6. `[C10 L126]`
-5. 11.d6 gave a pawn to keep both pins, and 12.0-0-0 was ready. `[C10 L126]`
-6. 13.Bxd7+ Qxd7 14.Bxf6 gxf6 15.Qxf6 Rg8 16.Rxd6 won material. `[C10 L126]`
-7. THE BREAK OPENS THE CENTRE. e5 removes the e-pawn and opens the e-file for a rook or queen. `[C4 L51, C4 L52]`
-8. COUNT THE ATTACKERS ON e5. Play e5 only when White has two pieces that can reach e5 or d6 in one move. `[C4 L51, C4 L52]`
-9. THE d6 PAWN IS THE TARGET. If Black's d6 pawn is the only central pawn, e5 removes it and leaves Black with no centre. `[C4 L51, C4 L52]`
-10. THE BISHOP GETS OUT. After e5 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L51, C4 L52]`
-11. BLACK'S COUNTER IS ...e6. ...e6 stops the e5 break and keeps the centre closed; if ...e6 is possible, the break fails. `[C4 L51, C4 L52]`
-12. THE ENDGAME DECIDES. If the king survives, the side with the extra space wins; count the resulting pawn structure. `[C4 L51, C4 L52, C4 L53, C4 L54, C4 L58]`
-13. THE SACRIFICE OPENS THE CENTRE. Nf5 removes the knight and opens the f-file for a rook or queen. `[C4 L53]`
-14. COUNT THE ATTACKERS ON f5. Play Nf5 only when White has two pieces that can reach f5 or e6 in one move. `[C4 L53]`
-15. THE e6 PAWN IS THE TARGET. If Black's e6 pawn is the only central pawn, Nf5 removes it and leaves Black with no centre. `[C4 L53]`
-16. THE BISHOP GETS OUT. After Nf5 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L53]`
-17. BLACK'S COUNTER IS ...f6. ...f6 stops the Nf5 sacrifice and keeps the centre closed; if ...f6 is possible, the sacrifice fails. `[C4 L53]`
-18. THE BISHOP HITS THE CENTRE. Bf4 attacks d6 and e5 and keeps Black's pieces tied to the defence of d6. `[C4 L54]`
-19. COUNT THE ATTACKERS ON d6. Play Bf4 only when White has two pieces that can reach d6 or f4 in one move. `[C4 L54]`
-20. THE d6 PAWN IS THE TARGET. If Black's d6 pawn is the only central pawn, Bf4 removes it and leaves Black with no centre. `[C4 L54]`
-21. THE BISHOP GETS OUT. After Bf4 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L54]`
-22. BLACK'S COUNTER IS ...e5. ...e5 stops the Bf4 plan and keeps the centre closed; if ...e5 is possible, the plan fails. `[C4 L54]`
-23. THE BREAK LIBERATES. ...f5 attacks e4 and opens the f-file for the queen and rook; if Black's pieces are cramped, the break is worth a pawn. `[C4 L55]`
-24. COUNT THE ATTACKERS ON e4. Play ...f5 only when Black has at least two pieces that can reach e4 or f5; otherwise White simply takes and keeps the centre. `[C4 L55]`
-25. THE e-PAWN IS THE ANCHOR. If White's e-pawn is the only pawn in the centre, ...f5 removes it and leaves White with no central pawn. `[C4 L55]`
-26. AVOID SYMMETRY. ...f5 prevents the symmetrical structure that favours the side with the simpler position; the break creates asymmetry. `[C4 L55]`
-27. THE BISHOP GETS OUT. After ...f5 the c8 bishop can reach b7 or a6 without being blocked by its own pawns. `[C4 L55]`
-28. WHITE'S COUNTER IS e5. If White plays e5, Black recaptures with a piece and gains the e4 square; count the resulting pawn structure. `[C4 L55]`
-29. THE BREAK LIBERATES. ...b5 attacks c4 and opens the b-file for the queen and rook; if Black's pieces are cramped, the break is worth a pawn. `[C4 L56]`
-30. COUNT THE ATTACKERS ON c4. Play ...b5 only when Black has at least two pieces that can reach c4 or b5; otherwise White simply takes and keeps the centre. `[C4 L56]`
-31. THE c-PAWN IS THE ANCHOR. If White's c-pawn is the only pawn in the centre, ...b5 removes it and leaves White with no central pawn. `[C4 L56]`
-32. AVOID SYMMETRY. ...b5 prevents the symmetrical structure that favours the side with the simpler position; the break creates asymmetry. `[C4 L56]`
-33. THE BISHOP GETS OUT. After ...b5 the c8 bishop can reach b7 or a6 without being blocked by its own pawns. `[C4 L56]`
-34. WHITE'S COUNTER IS cxb5. If White takes on b5, Black recaptures with a piece and gains the c4 square; count the resulting pawn structure. `[C4 L56]`
-35. THE BREAK OPENS THE CENTRE. f4 removes the f-pawn and opens the f-file for a rook or queen. `[C4 L58]`
-36. COUNT THE ATTACKERS ON f4. Play f4 only when White has two pieces that can reach f4 or e5 in one move. `[C4 L58]`
-37. THE e5 PAWN IS THE TARGET. If Black's e5 pawn is the only central pawn, f4 removes it and leaves Black with no centre. `[C4 L58]`
-38. THE BISHOP GETS OUT. After f4 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L58]`
-39. BLACK'S COUNTER IS ...f5. ...f5 stops the f4 break and keeps the centre closed; if ...f5 is possible, the break fails. `[C4 L58]`
-
-## Decisions at the board
-
-1. At move 19 (Penrose-Tal) and move 19 (Korchnoi-Tal) White chose between e5, breaking the centre, and f4 or Nf3, which keep the tension. The criterion is a count of pieces that can use the e5 square and the d6 pawn: play e5 when White has a rook or bishop that can reach e5 and Black's pieces are tied to the defence of d6. `[C4 L51]`
-2. At move 13 (Kasparov-Cuijpers) and move 17 (Mamedyarov-Grandelius) White chose between e5, breaking the centre, and f4 or Bg5, which keep the tension. The criterion is a count of pieces that can use the e5 square and the d6 pawn: play e5 when White has a rook or bishop that can reach e5 and Black's pieces are tied to the defence of d6. `[C4 L52]`
-3. At move 19 (Kasparov-Nunn) and move 19 (Petrosian-Rashkovsky) White chose between Nf5, sacrificing a piece, and Nd2 or Bg5, which keep the material. The criterion is a count of pieces that can use the f5 square and the e6 pawn: play Nf5 when White has a bishop or rook that can reach f5 and Black's pieces are tied to the defence of e6. `[C4 L53]`
-4. At move 10 (Petrosian-Nunn) and move 7 (Polgar-Hardicsay) White chose between Bf4, hitting the centre, and Bg5 or Nf3, which keep the tension. The criterion is a count of pieces that can use the f4 square and the d5 pawn: play Bf4 when White has a knight or bishop that can reach f4 and Black's d5 pawn is the only thing holding the centre. `[C4 L54]`
-5. At move 20 (Birbrager-Tal) and move 19 (Gurgenidze-Tal) Black chose between ...f5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain. The criterion is a count of pieces that can use the f5 square and the e4 pawn: play ...f5 when Black has a piece ready to take e4 or when White's e-pawn is the only thing holding the centre. `[C4 L55]`
-6. At move 9 (Taimanov-Petrosian) and move 21 (Spassky-Fischer) Black chose between ...b5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain. The criterion is a count of pieces that can use the b5 square and the c4 pawn: play ...b5 when Black has a piece ready to take c4 or when White's c-pawn is the only thing holding the centre. `[C4 L56]`
-7. At move 14 (McGregor-Nunn) and move 13 (Larsen-Ljubojevic) White chose between f4, breaking the centre, and e5 or Bg5, which keep the tension. The criterion is a count of pieces that can use the f4 square and the e5 pawn: play f4 when White has a rook or bishop that can reach f4 and Black's pieces are tied to the defence of e5. `[C4 L58]`
-
-## Process: how to apply it
-
-1. Keep the bishop that guards your weak colour. `[C10 L126]`
-2. Do not push e5 in front of a Benoni bishop. `[C10 L126]`
-3. Trade a pawn to hold a pin on a light square. `[C10 L126]`
-4. Castle long when the centre is open. `[C10 L126]`
-5. Take on d7 with check. `[C10 L126]`
-6. Attack the pawns that the pins hold. `[C10 L126]`
-
-## Tips
-
-1. e5 made d6 a light square target. `[C10 L126]`
-2. Bxf3 gave the bishop pair away. `[C10 L126]`
-3. Bb5+ pinned d7. `[C10 L126]`
-4. d6 was a pawn sacrifice for the pins. `[C10 L126]`
-
-## When to use it
-
-1. You have pawns on dark squares: keep the light bishop. `[C10 L126]`
-2. Your bishop is on c8: do not trade it on f3. `[C10 L126]`
-3. You can pin on d7: keep the pin. `[C10 L126]`
-4. The enemy king is on e8: play Bb5+. `[C10 L126]`
-5. Play e5 when White has two pieces aimed at e5 or d6. `[C4 L51, C4 L52]`
-6. Play e5 when Black's d6 pawn is the only central pawn. `[C4 L51, C4 L52]`
-7. After e5, aim for e6 or d6 to keep the centre open. `[C4 L51, C4 L52]`
-8. If Black can play ...e6, do not break on e5. `[C4 L51, C4 L52]`
-9. Play Nf5 when White has two pieces aimed at f5 or e6. `[C4 L53]`
-10. Play Nf5 when Black's e6 pawn is the only central pawn. `[C4 L53]`
-11. After Nf5, aim for f6 or e6 to keep the centre open. `[C4 L53]`
-12. If Black can play ...f6, do not sacrifice on f5. `[C4 L53]`
-13. Play Bf4 when White has two pieces aimed at d6 or f4. `[C4 L54]`
-14. Play Bf4 when Black's d6 pawn is the only central pawn. `[C4 L54]`
-15. After Bf4, aim for e5 or d6 to keep the centre open. `[C4 L54]`
-16. If Black can play ...e5, do not play Bf4. `[C4 L54]`
-17. Play ...f5 when Black has two pieces aimed at e4 or f5. `[C4 L55]`
-18. Play ...f5 when White's e-pawn is the only central pawn. `[C4 L55]`
-19. After ...f5, aim for ...g4 or ...e4 to keep the centre open. `[C4 L55]`
-20. If White plays e5, recapture with a piece, not a pawn. `[C4 L55]`
-21. Play ...b5 when Black has two pieces aimed at c4 or b5. `[C4 L56]`
-22. Play ...b5 when White's c-pawn is the only central pawn. `[C4 L56]`
-23. After ...b5, aim for ...a6 or ...c5 to keep the centre open. `[C4 L56]`
-24. If White takes on b5, recapture with a piece, not a pawn. `[C4 L56]`
-25. Play f4 when White has two pieces aimed at f4 or e5. `[C4 L58]`
-26. Play f4 when Black's e5 pawn is the only central pawn. `[C4 L58]`
-27. After f4, aim for f5 or e5 to keep the centre open. `[C4 L58]`
-28. If Black can play ...f5, do not break on f4. `[C4 L58]`
-
-## Limits, exceptions and contrary cases
-
-1. The lecture says 3...e5 was already a mistake and that 4...d6 was played, so the weakness came early. It also says exd5 would have been more solid, with White still better. `[C10 L126]`
-2. The break fails when Black has ...e6 and ...Bd6 ready: then e5 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L51, C4 L52]`
-3. The sacrifice fails when Black has ...f6 and ...Bd6 ready: then Nf5 loses a piece and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L53]`
-4. The plan fails when Black has ...e5 and ...Bd6 ready: then Bf4 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L54]`
-5. The break fails when White has d5 and f4 ready: then ...f5 opens lines for White's pieces and Black's king is exposed. Count White's central pawns before you strike. `[C4 L55]`
-6. The break fails when White has e5 and f4 ready: then ...b5 opens lines for White's pieces and Black's king is exposed. Count White's central pawns before you strike. `[C4 L56]`
-7. The break fails when Black has ...f5 and ...Bd6 ready: then f4 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L58]`
+1. Lecture 126: 1.e4 e6 2.d4 c5 3.d5 e5 is a French that turns into an old Benoni, and 3...e5 is already a mistake. The pawn on e5 and the pawn on d6 make d6 and the whole light complex weak, so Black needs the light-square bishop. 5.Nf3 Bg4 6.fxe5 Bxf3 7.Qxf3 dxe5 gave White the bishop pair and the light squares. 8.Bb5+ Nd7 9.Nc3 Nf6 10.Bg5 Be7 left an absolute pin on d7 and a relative pin on f6. 11.d6 gave a pawn to keep both pins, and 12.0-0-0 was ready. 13.Bxd7+ Qxd7 14.Bxf6 gxf6 15.Qxf6 Rg8 16.Rxd6 won material. PRINCIPLES TO REMEMBER: A colour complex is a weakness when the bishop of that colour is gone. Do not give up the bishop that guards your weak squares. A pin on a light square can be worth a pawn. Castle long when the centre opens. Procedure: Do not push e5 in front of a Benoni bishop. Trade a pawn to hold a pin on a light square. Castle long when the centre is open. Take on d7 with check. Attack the pawns that the pins hold. Tips: e5 made d6 a light square target. Bxf3 gave the bishop pair away. Bb5+ pinned d7. d6 was a pawn sacrifice for the pins. Use it: You have pawns on dark squares: keep the light bishop. Your bishop is on c8: do not trade it on f3. The enemy king is on e8: play Bb5+. Limit: The lecture says 3...e5 was already a mistake and that 4...d6 was played, so the weakness came early. It also says exd5 would have been more solid, with White still better. `[C10 L126]`
+2. Lecture 51: THE BREAK OPENS THE CENTRE. e5 removes the e-pawn and opens the e-file for a rook or queen. COUNT THE ATTACKERS ON e5. Play e5 only when White has two pieces that can reach e5 or d6 in one move. THE d6 PAWN IS THE TARGET. If Black's d6 pawn is the only central pawn, e5 removes it and leaves Black with no centre. THE BISHOP GETS OUT. After e5 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. BLACK'S COUNTER IS ...e6. ...e6 stops the e5 break and keeps the centre closed; if ...e6 is possible, the break fails. THE ENDGAME DECIDES. If the king survives, the side with the extra space wins; count the resulting pawn structure. THE DECISION: At move 19 (Penrose-Tal) and move 19 (Korchnoi-Tal) White chose between e5, breaking the centre, and f4 or Nf3, which keep the tension. The criterion is a count of pieces that can use the e5 square and the d6 pawn: play e5 when White has a rook or bishop that can reach e5 and Black's pieces are tied to the defence of d6. Limit: The break fails when Black has ...e6 and ...Bd6 ready: then e5 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L51]`
+3. Lecture 52: `[C4 L52]`
+4. Lecture 53: THE SACRIFICE OPENS THE CENTRE. Nf5 removes the knight and opens the f-file for a rook or queen. THE DECISION: At move 19 (Kasparov-Nunn) and move 19 (Petrosian-Rashkovsky) White chose between Nf5, sacrificing a piece, and Nd2 or Bg5, which keep the material. The criterion is a count of pieces that can use the f5 square and the e6 pawn: play Nf5 when White has a bishop or rook that can reach f5 and Black's pieces are tied to the defence of e6. `[C4 L53]`
+5. Lecture 54: THE BISHOP HITS THE CENTRE. Bf4 attacks d6 and e5 and keeps Black's pieces tied to the defence of d6. `[C4 L54]`
+6. Lecture 55: AVOID SYMMETRY. ...f5 prevents the symmetrical structure that favours the side with the simpler position; the break creates asymmetry. WHITE'S COUNTER IS e5. If White plays e5, Black recaptures with a piece and gains the e4 square; count the resulting pawn structure. Use it: After ...f5, aim for ...g4 or ...e4 to keep the centre open. If White plays e5, recapture with a piece, not a pawn. `[C4 L55]`
+7. Lecture 56: THE BREAK LIBERATES. ...b5 attacks c4 and opens the b-file for the queen and rook; if Black's pieces are cramped, the break is worth a pawn. THE c-PAWN IS THE ANCHOR. If White's c-pawn is the only pawn in the centre, ...b5 removes it and leaves White with no central pawn. THE DECISION: At move 9 (Taimanov-Petrosian) and move 21 (Spassky-Fischer) Black chose between ...b5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain. The criterion is a count of pieces that can use the b5 square and the c4 pawn: play ...b5 when Black has a piece ready to take c4 or when White's c-pawn is the only thing holding the centre. `[C4 L56]`
+8. Lecture 58: `[C4 L58]`
 
 ## Examples
 

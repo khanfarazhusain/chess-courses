@@ -8,120 +8,15 @@
 
 **Merges 5 source lessons:** C1 L36 *Prophylaxis: Stop His Plan Before Yours*; C5 L114 *Prophylaxis Against The Pin*; C3 L47 *Keep The Tension And Let Him Commit*; C6 L5 *The Opponent'S Plan Wrecks Yours*; C2 L37 *Prophylaxis: Delete The Horror Story*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Ask what he would play with two moves in a row. `[C1 L36]`
-- The best preventive move also improves a piece. `[C1 L36]`
-- Stop the pawn break first, not the piece manoeuvre. `[C1 L36]`
-- Overprotect the key point. `[C1 L36]`
-- Prophylaxis must be real. `[C1 L36]`
-- After your own pawn move, re-check what it stopped covering. `[C1 L36]`
-- Prevent the pin before it arrives. `[C1 L36]`
-- Prophylaxis is not retreat. `[C1 L36]`
-- Freeze his wing with a pawn. `[C1 L36]`
-- A pin against you is a resource for him. `[C5 L114]`
-- Prophylaxis means a safety move first. `[C5 L114]`
-- Often the move is a king move. `[C5 L114]`
-- The attack is then safe. `[C5 L114]`
-- This is part of tactical planning. `[C5 L114]`
-- It costs one tempo. `[C5 L114]`
-- The same idea applies to your opponent. `[C5 L114]`
-- Prophylaxis is a choice. `[C2 L37]`
-- Cover the square before the knight arrives. `[C2 L37]`
-- Fix his pawns before castling long. `[C2 L37]`
-- The quiet king move is often the killer. `[C2 L37]`
-- The second prophylactic move is the one that wins. `[C2 L37]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. ASK WHAT HE WOULD PLAY WITH TWO MOVES IN A ROW. The answer is his plan, and it names the move you must consider before your own (L35 [→U024], L43 [→U199]). `[C1 L36]`
-2. THE BEST PREVENTIVE MOVE ALSO IMPROVES A PIECE: a rook to the file he wants, a king off the diagonal he needs, a bishop to a better square that happens to cover his break (L31 [→U140]). `[C1 L36]`
-3. STOP THE PAWN BREAK FIRST, NOT THE PIECE MANOEUVRE: his lever (...f5, ...c5, ...b5) changes the position permanently, a knight tour does not (L33 [→U162]). `[C1 L36]`
-4. OVERPROTECT THE KEY POINT. A second defender on e4 or d5 frees a piece from guard duty and it can then attack somewhere else (L30 [→U030]). `[C1 L36]`
-5. PROPHYLAXIS MUST BE REAL: spend the tempo only if his idea is playable within one or two moves. Defending against a plan he cannot execute is a wasted move (L34 [→U229]). `[C1 L36]`
-6. AFTER YOUR OWN PAWN MOVE, RE-CHECK WHAT IT STOPPED COVERING. The prophylactic push often creates the hole it was meant to prevent (L33 [→U162]). `[C1 L36]`
-7. PREVENT THE PIN BEFORE IT ARRIVES: h3 or a3 is justified when his bishop really wants that square, not as a habit (L30 [→U030], L75 [→U031]). `[C1 L36]`
-8. PROPHYLAXIS IS NOT RETREAT. It is a move that keeps your own plan alive while removing his; a passive shuffle that only defends is just a bad move with a good name (L63 [→U196]). `[C1 L36]`
-9. FREEZE HIS WING WITH A PAWN: a4/h4 (a5/h5 for Black) stops ...b5 or ...g5 before it starts. It is prophylaxis with a pawn, and it is worth more than a piece manoeuvre because the wing stays closed (L33 [→U162], L41 [→U155]). `[C1 L36]`
-10. A PIN AGAINST YOU IS A RESOURCE FOR HIM. Remove it before you attack. `[C5 L114]`
-11. PROPHYLAXIS MEANS A SAFETY MOVE FIRST. The move takes the danger out of the position. `[C5 L114]`
-12. OFTEN THE MOVE IS A KING MOVE. One step and the pin is no longer absolute. `[C5 L114]`
-13. THE ATTACK IS THEN SAFE. Your combination now works without a reply. `[C5 L114]`
-14. THIS IS PART OF TACTICAL PLANNING. It makes your own tactics effective. `[C5 L114]`
-15. IT COSTS ONE TEMPO. That tempo is the difference between a win and a loss. `[C5 L114]`
-16. THE SAME IDEA APPLIES TO YOUR OPPONENT. Make the pin on him before the combination, not during it. `[C5 L114]`
-17. A PAWN LEFT UNDER ATTACK IS WORTH MORE THAN A PAWN TAKEN, because every piece that defends it is a piece that cannot defend his king. `[C3 L47]`
-18. THE PAWN ON d5 IS A SHIELD, NOT A TARGET: Black keeps it there so that the c3 pawn stays fixed and the d4 knight has no square to go to. `[C3 L47]`
-19. THE REAL PLAN IS A ROOK LIFT, ...Re4 AND THEN ...Re3, and a rook on the third rank attacks the pawns from the side while the file stays closed. `[C3 L47]`
-20. THE BISHOP ON c5 FIXES THE KNIGHT ON d4, so the knight is a defender that cannot move and not a piece that can attack. `[C3 L47]`
-21. THE COMBINATION COMES WHEN HE COMMITS, and it is two moves long: ...Re2+ drives the king to h1 and ...Qe6 hits the knight and the rook together. `[C3 L47]`
-22. THE QUEEN IS GIVEN FOR THE ROOK AT THE END, and after 31...Qxf7 32.Qxe2 Kxh6 Black is a piece up with no counterplay left. `[C3 L47]`
-23. The first killer of a plan is the opponent's counterplay, because his counterplay is his own plan coming to life. `[C6 L5]`
-24. A plan that is too forceful gives him the advantages. Forcing moves open squares, and the opened squares are his. `[C6 L5]`
-25. A missed forcing move changes the position, so checks, captures and mate threats are checked on every move, not only when the plan ends. `[C6 L5]`
-26. The last move you played can make the weakness he needs, so look at the square it left before you look at your plan. `[C6 L5]`
-27. A plan of more than three moves becomes more fragile as the position changes, so flexibility holds and stubbornness collapses. `[C6 L5]`
-28. Plans are not equal in value: a pawn won in five moves does not pay for a king mated in three. `[C6 L5]`
-29. PROPHYLAXIS IS A CHOICE: find the move he wants and take it away. `[C2 L37]`
-30. COVER THE SQUARE BEFORE THE KNIGHT ARRIVES. `[C2 L37]`
-31. FIX HIS PAWNS BEFORE CASTLING LONG. `[C2 L37]`
-32. THE QUIET KING MOVE IS OFTEN THE KILLER. `[C2 L37]`
-33. THE SECOND PROPHYLACTIC MOVE IS THE ONE THAT WINS. `[C2 L37]`
-34. CHECK THE SQUARE YOUR PIECE WILL LEAVE before you move it. `[C2 L37]`
-
-## Process: how to apply it
-
-1. Find every line between his pieces and your king. `[C5 L114]`
-2. Note the piece that is pinned. `[C5 L114]`
-3. Play the move that ends the pin. `[C5 L114]`
-4. Attack when nothing can be pinned. `[C5 L114]`
-5. List his forcing moves before you choose your own. `[C6 L5]`
-6. Compare the value of the two plans. Mate beats material, and a slow pawn beats nothing. `[C6 L5]`
-7. Spend one move on slowing his plan when his plan is faster. `[C6 L5]`
-8. Look at the square your last move left empty or weak. `[C6 L5]`
-9. Write a new plan when the structure changes. `[C6 L5]`
-10. Drop your plan and defend when you cannot hold both. `[C6 L5]`
-
-## Tips
-
-1. Before you attack, take your king off his lines. `[C5 L114]`
-2. One king step can end an absolute pin. `[C5 L114]`
-3. Spend one tempo on safety, then attack. `[C5 L114]`
-4. In this game, ...c4 and ...Nb3 took five moves to win a pawn on a4; the attack on the king needed three. `[C6 L5]`
-5. The lecture gives 15...h5 as the missed chance: it stops Ng3 and keeps the position level. `[C6 L5]`
-6. A deflection that pulls one defender off the mating square ends a plan. `[C6 L5]`
-7. When his pieces stand near your king, count his checks before you count material. `[C6 L5]`
-
-## When to use it
-
-1. One question per turn, before your own idea: what is he trying to do, and can I make it cost him a tempo (L35 [→U024]). `[C1 L36]`
-2. Choose the preventive move that is also a developing or improving move; those are the moves that win games without a tactic (L31 [→U140]). `[C1 L36]`
-3. Against a wing attack, the prophylaxis is usually a central break, not a defender on the wing (L72 [→U181]). `[C1 L36]`
-4. In the endgame prophylaxis means stopping his passer and his king route, in that order (L44 [→U168]). `[C1 L36]`
-5. When your king is on the same line as his bishop, move it. `[C5 L114]`
-6. When your rook is pinned, unpin it first. `[C5 L114]`
-7. When the attack is close, spend one move on safety. `[C5 L114]`
-8. When he is pinned, do not let him escape. `[C5 L114]`
-9. Count the defenders of the pawn you can attack; with three attackers, take the pawn only when the recapture leaves him a worse pawn structure. `[C3 L47]`
-10. Lift a rook to the third rank when the files are closed and the pawns are on the fourth rank, since that is where the loose pawns are. `[C3 L47]`
-11. Leave his knight where it is if it is pinned and defending; a tied piece is doing your work for you. `[C3 L47]`
-12. Before you commit to a capture, ask which of his pieces will be free to move afterwards. `[C3 L47]`
-13. When his plan threatens mate, defend first and count material after. `[C6 L5]`
-14. When your plan needs four moves, cut it to two. `[C6 L5]`
-15. When your last move took a defender away from the king, look for his checks before you continue. `[C6 L5]`
-16. When he can win a pawn slowly, ask what your pieces do in the same four moves. `[C6 L5]`
-17. List the forcing moves he has, then find the single move that kills most of them. `[C2 L37]`
-18. Put the king where the checks are not. `[C2 L37]`
-19. Leave the rook on the square the knight wants, not the square that looks safe. `[C2 L37]`
-20. Keep the pawn that points at his king; it is the storm's ignition. `[C2 L37]`
-
-## Limits, exceptions and contrary cases
-
-1. Prophylaxis loses to speed. When you hold a lead that decays - three tempos, his king uncastled, an open file he cannot close - one slow preventive move hands the initiative back, and his threat was never going to be played anyway (L71 [→U181]). It also loses when he has no plan at all: stop guarding a ghost and improve a piece. `[C1 L36]`
-2. Prophylaxis for its own sake wastes moves. Make the safety move only when a real tactic is coming. `[C5 L114]`
-3. Keeping the tension is wrong when the pawn can be taken with check or when the capture opens a file for your own attack. In those positions the pawn is the attack, and refusing it lets him consolidate. `[C3 L47]`
-4. This advice fails when his counterplay is one threat that you can meet. Then the slow plan is safe, and the pawn you win is real. Count his threats, not his intentions: a plan that cannot be executed is not a plan. `[C6 L5]`
-5. Prophylaxis without a horror story is a wasted move. In this game 26.Rh2 was the same idea on the wrong square and it lost outright, and 18.Ka1 is only good because 18.Nd4 really did lose a piece (L37 [→U154] p.4, p.8). Check the story before you pay for it. `[C2 L37]`
+1. Lecture 36: ASK WHAT HE WOULD PLAY WITH TWO MOVES IN A ROW. The answer is his plan, and it names the move you must consider before your own (L35, L43). THE BEST PREVENTIVE MOVE ALSO IMPROVES A PIECE: a rook to the file he wants, a king off the diagonal he needs, a bishop to a better square that happens to cover his break (L31). STOP THE PAWN BREAK FIRST, NOT THE PIECE MANOEUVRE: his lever (...f5, ...c5, ...b5) changes the position permanently, a knight tour does not (L33). OVERPROTECT THE KEY POINT. A second defender on e4 or d5 frees a piece from guard duty and it can then attack somewhere else (L30). PROPHYLAXIS MUST BE REAL: spend the tempo only if his idea is playable within one or two moves. Defending against a plan he cannot execute is a wasted move (L34). AFTER YOUR OWN PAWN MOVE, RE-CHECK WHAT IT STOPPED COVERING. The prophylactic push often creates the hole it was meant to prevent (L33). PREVENT THE PIN BEFORE IT ARRIVES: h3 or a3 is justified when his bishop really wants that square, not as a habit (L30, L75). PROPHYLAXIS IS NOT RETREAT. It is a move that keeps your own plan alive while removing his; a passive shuffle that only defends is just a bad move with a good name (L63). FREEZE HIS WING WITH A PAWN: a4/h4 (a5/h5 for Black) stops ...b5 or ...g5 before it starts. It is prophylaxis with a pawn, and it is worth more than a piece manoeuvre because the wing stays closed (L33, L41). Use it: One question per turn, before your own idea: what is he trying to do, and can I make it cost him a tempo (L35). Choose the preventive move that is also a developing or improving move; those are the moves that win games without a tactic (L31). Against a wing attack, the prophylaxis is usually a central break, not a defender on the wing (L72). In the endgame prophylaxis means stopping his passer and his king route, in that order (L44). Limit: Prophylaxis loses to speed. When you hold a lead that decays - three tempos, his king uncastled, an open file he cannot close - one slow preventive move hands the initiative back, and his threat was never going to be played anyway (L71). It also loses when he has no plan at all: stop guarding a ghost and improve a piece. `[C1 L36]`
+2. Lecture 114: A PIN AGAINST YOU IS A RESOURCE FOR HIM. Remove it before you attack. PROPHYLAXIS MEANS A SAFETY MOVE FIRST. The move takes the danger out of the position. OFTEN THE MOVE IS A KING MOVE. One step and the pin is no longer absolute. THE ATTACK IS THEN SAFE. Your combination now works without a reply. THIS IS PART OF TACTICAL PLANNING. It makes your own tactics effective. IT COSTS ONE TEMPO. That tempo is the difference between a win and a loss. THE SAME IDEA APPLIES TO YOUR OPPONENT. Make the pin on him before the combination, not during it. Procedure: Find every line between his pieces and your king. Note the piece that is pinned. Play the move that ends the pin. Attack when nothing can be pinned. Tips: Before you attack, take your king off his lines. Use it: When your rook is pinned, unpin it first. When he is pinned, do not let him escape. Limit: Prophylaxis for its own sake wastes moves. Make the safety move only when a real tactic is coming. `[C5 L114]`
+3. Lecture 47: A PAWN LEFT UNDER ATTACK IS WORTH MORE THAN A PAWN TAKEN, because every piece that defends it is a piece that cannot defend his king. THE PAWN ON d5 IS A SHIELD, NOT A TARGET: Black keeps it there so that the c3 pawn stays fixed and the d4 knight has no square to go to. THE REAL PLAN IS A ROOK LIFT, ...Re4 AND THEN ...Re3, and a rook on the third rank attacks the pawns from the side while the file stays closed. THE COMBINATION COMES WHEN HE COMMITS, and it is two moves long: ...Re2+ drives the king to h1 and ...Qe6 hits the knight and the rook together. THE QUEEN IS GIVEN FOR THE ROOK AT THE END, and after 31...Qxf7 32.Qxe2 Kxh6 Black is a piece up with no counterplay left. Use it: Count the defenders of the pawn you can attack; with three attackers, take the pawn only when the recapture leaves him a worse pawn structure. Lift a rook to the third rank when the files are closed and the pawns are on the fourth rank, since that is where the loose pawns are. Leave his knight where it is if it is pinned and defending; a tied piece is doing your work for you. Before you commit to a capture, ask which of his pieces will be free to move afterwards. Limit: Keeping the tension is wrong when the pawn can be taken with check or when the capture opens a file for your own attack. In those positions the pawn is the attack, and refusing it lets him consolidate. `[C3 L47]`
+4. Lecture 5: The first killer of a plan is the opponent's counterplay, because his counterplay is his own plan coming to life. A plan that is too forceful gives him the advantages. Forcing moves open squares, and the opened squares are his. A missed forcing move changes the position, so checks, captures and mate threats are checked on every move, not only when the plan ends. The last move you played can make the weakness he needs, so look at the square it left before you look at your plan. A plan of more than three moves becomes more fragile as the position changes, so flexibility holds and stubbornness collapses. Plans are not equal in value: a pawn won in five moves does not pay for a king mated in three. Procedure: List his forcing moves before you choose your own. Compare the value of the two plans. Mate beats material, and a slow pawn beats nothing. Spend one move on slowing his plan when his plan is faster. Look at the square your last move left empty or weak. Write a new plan when the structure changes. Drop your plan and defend when you cannot hold both. Tips: In this game, ...c4 and ...Nb3 took five moves to win a pawn on a4; the attack on the king needed three. The lecture gives 15...h5 as the missed chance: it stops Ng3 and keeps the position level. A deflection that pulls one defender off the mating square ends a plan. When his pieces stand near your king, count his checks before you count material. Use it: When your plan needs four moves, cut it to two. When your last move took a defender away from the king, look for his checks before you continue. Limit: This advice fails when his counterplay is one threat that you can meet. Then the slow plan is safe, and the pawn you win is real. Count his threats, not his intentions: a plan that cannot be executed is not a plan. `[C6 L5]`
+5. Lecture 37: FIX HIS PAWNS BEFORE CASTLING LONG. THE QUIET KING MOVE IS OFTEN THE KILLER. THE SECOND PROPHYLACTIC MOVE IS THE ONE THAT WINS. Use it: List the forcing moves he has, then find the single move that kills most of them. Put the king where the checks are not. Keep the pawn that points at his king; it is the storm's ignition. Limit: Prophylaxis without a horror story is a wasted move. In this game 26.Rh2 was the same idea on the wrong square and it lost outright, and 18.Ka1 is only good because 18.Nd4 really did lose a piece (L37 p.4, p.8). Check the story before you pay for it. `[C2 L37]`
 
 ## Examples
 

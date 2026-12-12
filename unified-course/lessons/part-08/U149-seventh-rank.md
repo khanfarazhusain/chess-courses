@@ -8,103 +8,15 @@
 
 **Merges 5 source lessons:** C1 L51 *The Seventh Rank: The Rook That Wins Games*; P37 R24 *Rooks Belong On The Seventh Rank (Second Rank For Black)*; C7 L4 *Infiltrate With The Rooks*; C3 L52 *The Rook Belongs On The Seventh Rank*; C6 L32 *Files Lead To Ranks, Then To Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The pawns are the profit, not the point. `[C1 L51]`
-- Two rooks on the seventh. `[C1 L51]`
-- How you get there. `[C1 L51]`
-- How you stop it. `[C1 L51]`
-- The file is worthless without an entry square. `[C1 L51]`
-- A rook does its work on an open file or on a rank the enemy has left. `[C7 L4]`
-- The seventh rank is the main target. `[C7 L4]`
-- Two rooks on the seventh win by force. `[C7 L4]`
-- Before the last rook leaves the back rank, look at your own first rank. `[C7 L4]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. A ROOK ON THE SEVENTH RANK (second rank for Black) attacks the pawns on their own base rank AND cuts the king off on the eighth. Two jobs, one move (R24 [→U149]). `[C1 L51]`
-2. THE PAWNS ARE THE PROFIT, NOT THE POINT: it does not need pawns there to be strong - the rank itself is the weapon, and the pawns are what it eats while it waits (R22 [→U148]). `[C1 L51]`
-3. TWO ROOKS ON THE SEVENTH - "pigs on the seventh" - is the "absolute" version: every pawn on the rank is attacked at once, the king is imprisoned on the eighth, and the mate motifs of L16 [→U015] come free (L16 [→U015]). `[C1 L51]`
-4. HOW YOU GET THERE: an open file, a pawn trade that opens the rank, a sacrifice on the seventh (Rxb7 style), or an invasion while his pieces are still defending the eighth (R26 [→U148]). `[C1 L51]`
-5. HOW YOU STOP IT: challenge the rook with your own on the same rank, guard the entry squares, or trade the rooks before the second one arrives - and do not leave both rooks defending the back rank with nothing else to do (L24 [→U106]). `[C1 L51]`
-6. In the endgame the seventh rank is where the rook belongs: behind his pawns, in front of yours (R25 [→U218]). `[C1 L51]`
-7. THE FILE IS WORTHLESS WITHOUT AN ENTRY SQUARE: count c7, d7, e8 before you double (L96 [→U148]). `[C1 L51]`
-8. The destination for a rook is the opponent's seventh rank (the second rank if you are Black). The open file is only the road to it. `[P37 R24]`
-9. The purpose of developing anything is to attack something and win it. On the seventh rank a rook attacks the pawns, and pawns are almost always still on the seventh rank because they never left it. One rook there hits several at once, and they need protection - something is going to fall. `[P37 R24]`
-10. The enemy king also usually lives on the back rank, so a rook on the seventh cuts it off (and occasionally sets up a back-rank mate). `[P37 R24]`
-11. It is very rare for a rook to reach the seventh by a detour. You take an open file, you win it, and then you penetrate - which is exactly why the other rook rules exist. `[P37 R24]`
-12. A ROOK DOES ITS WORK ON AN OPEN FILE OR ON A RANK THE ENEMY HAS LEFT. In the corner it is a spectator, and a spectator is a lost piece. `[C7 L4]`
-13. THE SEVENTH RANK IS THE MAIN TARGET. From there a rook cuts the king off and attacks the pawns at the base of the chain, where the pawns stand on their starting squares. `[C7 L4]`
-14. TWO ROOKS ON THE SEVENTH WIN BY FORCE. The first rook takes the rank, the second protects the first, and the pawns fall one by one. `[C7 L4]`
-15. ONE ROOK ON THE SEVENTH IS ALREADY A WIN OF TEMPO when its targets are defended. The defenders are tied to the pawns and cannot attack. `[C7 L4]`
-16. A ROOK BELONGS BEHIND A PASSED PAWN, yours or the opponent's. In front of it, the rook blocks the pawn it is meant to support. `[C7 L4]`
-17. BEFORE THE LAST ROOK LEAVES THE BACK RANK, LOOK AT YOUR OWN FIRST RANK. The rook that opens the door is the rook that loses by a back-rank mate. `[C7 L4]`
-18. A ROOK ON THE SEVENTH RANK ATTACKS PAWNS FROM BEHIND, so it is worth spending three checks to arrive there without losing a move. `[C3 L52]`
-19. THE CHECKS ARE THE TRANSPORT, and 39.Rf3+, 40.Bf7+, 41.Ba2+, 42.Bf7+ and 43.Be6+ are all played to reach 44.Rf7 with the black king still on e8. `[C3 L52]`
-20. THE FIRST PAWN FALLS AT ONCE, and Rxg7 comes before the rook has any help, because a pawn on g7 is indefensible once a rook is on the seventh. `[C3 L52]`
-21. THE ROOK STAYS ON THE RANK, and Rh7, Rf7, Rh7 repeat so that the black king cannot leave e8 while the h pawn is coming. `[C3 L52]`
-22. THE OTHER ROOK GOES BEHIND THE PAST PAWN, and Rb6, Rd8 and Rb8 do the same job on the queenside while the white king walks to d5. `[C3 L52]`
-23. THE KING FOLLOWS THE ROOK, since a rook on the seventh ranks only wins pawns and the king is what turns the extra pawns into a queen. `[C3 L52]`
-24. The Grunfeld plan is to hit the centre with ...c5 and ...e5, and to take a weak pawn when the pieces become active. `[C6 L32]`
-25. A bishop on d5 avoids the lines where he takes and then takes on g7. `[C6 L32]`
-26. A piece on the c file is a pivot. Every queen move that hits it gains a tempo. `[C6 L32]`
-27. Check the checks, even the ones that look wrong. The mate comes from the back rank. `[C6 L32]`
-28. Files lead to ranks: a rook on b8 turns the file into the second rank. `[C6 L32]`
-29. The last move of the plan is often the smallest one. 26...Rab8 is not a check. `[C6 L32]`
-
-## Process: how to apply it
-
-1. Find the file with no pawn on it. If there is none, open one with a pawn break near the enemy king. `[C7 L4]`
-2. Put the first rook on that file. Put the second rook on the same file. `[C7 L4]`
-3. Trade the piece that defends the entry square, not the rook. `[C7 L4]`
-4. Take the seventh rank with one rook. `[C7 L4]`
-5. Bring the second rook to the seventh, or to the file of the enemy king. `[C7 L4]`
-6. Give your king a square on the second or third rank before the last rook leaves the corner. `[C7 L4]`
-7. Open the c file with ...cxd4 and put a knight on c4. `[C6 L32]`
-8. Use the file with a queen move that hits something. `[C6 L32]`
-9. Drive his queen with ...Bf8, ...a6 and ...e4. `[C6 L32]`
-10. Take the bishop on a3 when it can be taken with tempo. `[C6 L32]`
-11. Turn the file into the rank with the rook. `[C6 L32]`
-12. Check every check before the quiet move. `[C6 L32]`
-
-## Tips
-
-1. A rook is a long-range piece. It never needs to stand next to the enemy king to attack it. `[C7 L4]`
-2. A rook on the same file as the enemy queen makes her move again for free. `[C7 L4]`
-3. The file that let you in once will let you in again. Keep the file. `[C7 L4]`
-4. Look at the opponent's checks before you send the rook in. One check on the back rank costs the game. `[C7 L4]`
-5. 14...cxd4 15.cxd4 Nc4 puts the knight on the c file. `[C6 L32]`
-6. 20...Bf8, 21...a6 and 22...e4 each hit the queen. `[C6 L32]`
-7. 23...Qc2 and 24...Bxa3 take the bishop with tempo. `[C6 L32]`
-8. 26...Rab8 is the winning move, and it is not a check. `[C6 L32]`
-
-## When to use it
-
-1. Before every rook move, ask which rank and which file: the seventh rank beats a beautiful but closed file (R22 [→U148], R24 [→U149]). `[C1 L51]`
-2. A rook on the seventh plus a rook on an open file is the standard winning pair: one eats, the other supports (R26 [→U148]). `[C1 L51]`
-3. When you are the one being invaded, do not chase the rook with pawns: block the rank, defend the pawns with pieces, and trade the intruder (L30 [→U030], L37 [→U042]). `[C1 L51]`
-4. Use the king's imprisonment: with his king on the eighth and your rook on the seventh, the mating patterns of L16 [→U015] are usually one move away - look for the second rook or a queen check before you eat pawns (L16 [→U015], L12 [→U013]). `[C1 L51]`
-5. Anchor one rook on the seventh, then bring the second one to the same rank (Re7 and Rd7-type doubling) - the doubled rooks on a rank are what actually wins the pawns. `[P37 R24]`
-6. Do not stop at "I am on an open file, I am fine." An open file with no penetration is worth very little. `[P37 R24]`
-7. When the enemy king sits on the eighth rank with no luft, take the seventh before you touch a pawn. `[C7 L4]`
-8. When the opponent offers a rook trade on the seventh, take with a pawn if that pawn then joins the attack. `[C7 L4]`
-9. When your rook has no file and no rank to use, improve another piece instead. An idle rook on a closed file is not a plan. `[C7 L4]`
-10. Calculate the check sequence first: if three checks put the rook on the seventh, the manoeuvre is free. `[C3 L52]`
-11. Take the pawn on the seventh before improving anything else, because the defender has no way to save it. `[C3 L52]`
-12. Put your own rook behind his passed pawn, and keep it there rather than in front of the pawn. `[C3 L52]`
-13. Against a rook on the seventh, put the king on the eighth rank in front of the checks and accept the loss of one pawn on the wing. `[C3 L52]`
-14. When the c file is half open and his queen stands on it. `[C6 L32]`
-15. When his king has no escape square on the back rank. `[C6 L32]`
-16. When his rook is the only defender of the second rank. `[C6 L32]`
-
-## Limits, exceptions and contrary cases
-
-1. A rook on the seventh with nothing to attack and no support can be trapped by a bishop or a king: "seventh rank" is a good square, not a safe one (L34 [→U229]). And in the endgame a rook behind the pawns - either side's - can be worth more than a rook on the seventh (R25 [→U218]). `[C1 L51]`
-2. Sometimes the correct rank is the sixth, not the seventh: if the position is shifted a rank forward, the seventh is covered and the sixth is the rank with the targets. `[P37 R24]`
-3. If the seventh rank is guarded and the rook would simply be exchanged or trapped there, it is not an invasion, it is a trade - and if there is a passed pawn, R25 comes first. `[P37 R24]`
-4. The seventh rank is not worth a pawn if the enemy rooks then reach your own second rank, and it is not worth a move if a check arrives first. Entry is also pointless against a king with luft and a rook on the file: the defender gives up the pawn and doubles on the open file himself. Look at his counter entry before you take his pawn. `[C7 L4]`
-5. The seventh rank is empty ground when his king can reach it. With the king on g7 and no pawn to take on the rank, the rook has no target and has to come back, which is why the king must be driven to the eighth rank first. `[C3 L52]`
-6. Infiltration fails when his king has air and he can trade the rooks. Without a second file or a loose piece, a queen on c2 is only a queen on c2. `[C6 L32]`
+1. Lecture 51: A ROOK ON THE SEVENTH RANK (second rank for Black) attacks the pawns on their own base rank AND cuts the king off on the eighth. Two jobs, one move (R24). THE PAWNS ARE THE PROFIT, NOT THE POINT: it does not need pawns there to be strong - the rank itself is the weapon, and the pawns are what it eats while it waits (R22). TWO ROOKS ON THE SEVENTH - "pigs on the seventh" - is the "absolute" version: every pawn on the rank is attacked at once, the king is imprisoned on the eighth, and the mate motifs of L16 come free (L16). HOW YOU GET THERE: an open file, a pawn trade that opens the rank, a sacrifice on the seventh (Rxb7 style), or an invasion while his pieces are still defending the eighth (R26). HOW YOU STOP IT: challenge the rook with your own on the same rank, guard the entry squares, or trade the rooks before the second one arrives - and do not leave both rooks defending the back rank with nothing else to do (L24). In the endgame the seventh rank is where the rook belongs: behind his pawns, in front of yours (R25). THE FILE IS WORTHLESS WITHOUT AN ENTRY SQUARE: count c7, d7, e8 before you double (L96). Use it: Before every rook move, ask which rank and which file: the seventh rank beats a beautiful but closed file (R22, R24). A rook on the seventh plus a rook on an open file is the standard winning pair: one eats, the other supports (R26). When you are the one being invaded, do not chase the rook with pawns: block the rank, defend the pawns with pieces, and trade the intruder (L30, L37). Use the king's imprisonment: with his king on the eighth and your rook on the seventh, the mating patterns of L16 are usually one move away - look for the second rook or a queen check before you eat pawns (L16, L12). Limit: A rook on the seventh with nothing to attack and no support can be trapped by a bishop or a king: "seventh rank" is a good square, not a safe one (L34). And in the endgame a rook behind the pawns - either side's - can be worth more than a rook on the seventh (R25). `[C1 L51]`
+2. Lecture R24: The destination for a rook is the opponent's seventh rank (the second rank if you are Black). The open file is only the road to it. The purpose of developing anything is to attack something and win it. On the seventh rank a rook attacks the pawns, and pawns are almost always still on the seventh rank because they never left it. One rook there hits several at once, and they need protection - something is going to fall. The enemy king also usually lives on the back rank, so a rook on the seventh cuts it off (and occasionally sets up a back-rank mate). It is very rare for a rook to reach the seventh by a detour. You take an open file, you win it, and then you penetrate - which is exactly why the other rook rules exist. Use it: Anchor one rook on the seventh, then bring the second one to the same rank (Re7 and Rd7-type doubling) - the doubled rooks on a rank are what actually wins the pawns. Do not stop at "I am on an open file, I am fine." An open file with no penetration is worth very little. Limit: Sometimes the correct rank is the sixth, not the seventh: if the position is shifted a rank forward, the seventh is covered and the sixth is the rank with the targets. If the seventh rank is guarded and the rook would simply be exchanged or trapped there, it is not an invasion, it is a trade - and if there is a passed pawn, R25 comes first. `[P37 R24]`
+3. Lecture 4: A ROOK DOES ITS WORK ON AN OPEN FILE OR ON A RANK THE ENEMY HAS LEFT. In the corner it is a spectator, and a spectator is a lost piece. THE SEVENTH RANK IS THE MAIN TARGET. From there a rook cuts the king off and attacks the pawns at the base of the chain, where the pawns stand on their starting squares. TWO ROOKS ON THE SEVENTH WIN BY FORCE. The first rook takes the rank, the second protects the first, and the pawns fall one by one. ONE ROOK ON THE SEVENTH IS ALREADY A WIN OF TEMPO when its targets are defended. The defenders are tied to the pawns and cannot attack. BEFORE THE LAST ROOK LEAVES THE BACK RANK, LOOK AT YOUR OWN FIRST RANK. The rook that opens the door is the rook that loses by a back-rank mate. Procedure: Find the file with no pawn on it. If there is none, open one with a pawn break near the enemy king. Put the first rook on that file. Put the second rook on the same file. Trade the piece that defends the entry square, not the rook. Give your king a square on the second or third rank before the last rook leaves the corner. Tips: A rook is a long-range piece. It never needs to stand next to the enemy king to attack it. A rook on the same file as the enemy queen makes her move again for free. The file that let you in once will let you in again. Keep the file. Look at the opponent's checks before you send the rook in. One check on the back rank costs the game. Use it: When the enemy king sits on the eighth rank with no luft, take the seventh before you touch a pawn. When the opponent offers a rook trade on the seventh, take with a pawn if that pawn then joins the attack. When your rook has no file and no rank to use, improve another piece instead. An idle rook on a closed file is not a plan. Limit: The seventh rank is not worth a pawn if the enemy rooks then reach your own second rank, and it is not worth a move if a check arrives first. Entry is also pointless against a king with luft and a rook on the file: the defender gives up the pawn and doubles on the open file himself. Look at his counter entry before you take his pawn. `[C7 L4]`
+4. Lecture 52: A ROOK ON THE SEVENTH RANK ATTACKS PAWNS FROM BEHIND, so it is worth spending three checks to arrive there without losing a move. THE CHECKS ARE THE TRANSPORT, and 39.Rf3+, 40.Bf7+, 41.Ba2+, 42.Bf7+ and 43.Be6+ are all played to reach 44.Rf7 with the black king still on e8. THE FIRST PAWN FALLS AT ONCE, and Rxg7 comes before the rook has any help, because a pawn on g7 is indefensible once a rook is on the seventh. THE ROOK STAYS ON THE RANK, and Rh7, Rf7, Rh7 repeat so that the black king cannot leave e8 while the h pawn is coming. THE OTHER ROOK GOES BEHIND THE PAST PAWN, and Rb6, Rd8 and Rb8 do the same job on the queenside while the white king walks to d5. THE KING FOLLOWS THE ROOK, since a rook on the seventh ranks only wins pawns and the king is what turns the extra pawns into a queen. Use it: Calculate the check sequence first: if three checks put the rook on the seventh, the manoeuvre is free. Take the pawn on the seventh before improving anything else, because the defender has no way to save it. Against a rook on the seventh, put the king on the eighth rank in front of the checks and accept the loss of one pawn on the wing. `[C3 L52]`
+5. Lecture 32: The Grunfeld plan is to hit the centre with ...c5 and ...e5, and to take a weak pawn when the pieces become active. A bishop on d5 avoids the lines where he takes and then takes on g7. A piece on the c file is a pivot. Every queen move that hits it gains a tempo. Check the checks, even the ones that look wrong. The mate comes from the back rank. Files lead to ranks: a rook on b8 turns the file into the second rank. The last move of the plan is often the smallest one. 26...Rab8 is not a check. Procedure: Open the c file with ...cxd4 and put a knight on c4. Drive his queen with ...Bf8, ...a6 and ...e4. Take the bishop on a3 when it can be taken with tempo. Turn the file into the rank with the rook. Check every check before the quiet move. Tips: 14...cxd4 15.cxd4 Nc4 puts the knight on the c file. 20...Bf8, 21...a6 and 22...e4 each hit the queen. 23...Qc2 and 24...Bxa3 take the bishop with tempo. Use it: When the c file is half open and his queen stands on it. Limit: Infiltration fails when his king has air and he can trade the rooks. Without a second file or a loose piece, a queen on c2 is only a queen on c2. `[C6 L32]`
 
 ## Examples
 

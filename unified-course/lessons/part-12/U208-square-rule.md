@@ -8,78 +8,13 @@
 
 **Merges 3 source lessons:** C1 L65 *The Rule Of The Square: Can He Catch The Runner*; C11 L21 *The Rule Of The Square*; C11 L22 *The Square As A Calculation Aid*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Count in diagonals. `[C1 L65]`
-- The rule is a filter, not a verdict. `[C1 L65]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. DRAW THE SQUARE from the pawn to its promotion square, then across to his king. If his king is inside it on his turn, he catches the pawn; if he is outside, the pawn queens and nothing else matters (L44 [→U168]). `[C1 L65]`
-2. A PAWN ON ITS STARTING RANK is counted from the third (sixth) rank, not the second, because it can jump two squares (L59 [→U053]). `[C1 L65]`
-3. IF THE PAWN MOVES FIRST, SHRINK THE SQUARE BY ONE RANK before counting: the move itself costs the pawn a step (L61 [→U206]). `[C1 L65]`
-4. COUNT IN DIAGONALS: a king travels a diagonal at the same speed as a straight line, so the shortest diagonal path is the true distance (L6 [→U018]). `[C1 L65]`
-5. YOUR OWN KING CAN SHOULDER-BLOCK his out of the square even when he is inside it, and that is often the only win (L61 [→U206]). `[C1 L65]`
-6. OBSTACLES COUNT: if your own pieces block your king's path into the square, the detour has to be calculated by hand (L34 [→U229]). `[C1 L65]`
-7. THE RULE IS A FILTER, NOT A VERDICT: with another pawn or a piece on the board it settles only the race, not the game (L93 [→U168]). `[C1 L65]`
-8. IN ROOK ENDINGS THE SAME COUNT DECIDES whether to check from behind or run with the pawn (L60 [→U218]). `[C1 L65]`
-9. Draw a square from the pawn to its queening square, as wide as the pawn is far: four squares forward, four across. `[C11 L21]`
-10. If the enemy king can step into that square, it catches the pawn. If it is outside, the pawn queens. `[C11 L21]`
-11. The rule replaces calculation. You need one look, not a line. `[C11 L21]`
-12. One wasted move can put the king inside the square. Then the win is gone. `[C11 L21]`
-13. The rule works for both sides, so it also tells a defender if the race is worth running. `[C11 L21]`
-14. Count the king's move as a diagonal step: it enters the square from a diagonal as easily as from a straight line. `[C11 L21]`
-15. The square answers one question: after this trade, can my king reach the pawn? If yes, the trade is safe. `[C11 L22]`
-16. Use it before a queen trade, when the checks would otherwise decide the game. `[C11 L22]`
-17. A king on the diagonal enters the square as fast as on a straight line. Do not count the road, count the square. `[C11 L22]`
-18. The rule also tells you when an ugly king route is good: if it enters the square, the route is fine. `[C11 L22]`
-19. One look at the square can replace a long line of checks and replies. `[C11 L22]`
-20. If the king is outside the square, keep the queens on and do not trade. `[C11 L22]`
-
-## Process: how to apply it
-
-1. Find the pawn that can queen. `[C11 L21]`
-2. Count the squares to its queening square. `[C11 L21]`
-3. Draw the square of that size from the pawn. `[C11 L21]`
-4. Look if the defending king is inside it. `[C11 L21]`
-5. If the king is outside, push. If it is inside, look for another plan. `[C11 L21]`
-6. Find the pawn that will run after the trade. `[C11 L22]`
-7. Draw its square to the queening square. `[C11 L22]`
-8. Put your king in the square, with the move it will have. `[C11 L22]`
-9. If it enters, make the trade. If not, keep the pieces. `[C11 L22]`
-10. Check the route once: a diagonal step counts the same. `[C11 L22]`
-
-## Tips
-
-1. The square is as wide as the pawn is far from queening. `[C11 L21]`
-2. A king on the diagonal enters the square just as fast. `[C11 L21]`
-3. A pawn on the second rank gives the king a bigger square to reach. `[C11 L21]`
-4. Move the pawn first when the king is near the edge of the square. `[C11 L21]`
-5. Draw the square with the move count of the pawn, not the king. `[C11 L22]`
-6. The king needs one move fewer than the square's side to enter it. `[C11 L22]`
-7. A trade is safe when the square is covered. `[C11 L22]`
-8. Check the square again after every pawn move. `[C11 L22]`
-
-## When to use it
-
-1. Use the square on every pawn race before you calculate anything else: it removes half the candidate moves in five seconds (L44 [→U168]). `[C1 L65]`
-2. If his king is inside the square, look for the shoulder-block or a tempo move before giving the race up (L61 [→U206]). `[C1 L65]`
-3. The rule also tells you when to give the pawn up: if the square is lost, the drawing plan is the king, not the pawn (L63 [→U196]). `[C1 L65]`
-4. Count the pawn's first move into the square: forgetting the two-square jump is the standard error (L59 [→U053]). `[C1 L65]`
-5. Your pawn is running and his king is far: count once and push. `[C11 L21]`
-6. You are defending: check the square before you chase. `[C11 L21]`
-7. You have a spare move: check if it costs you the square. `[C11 L21]`
-8. Two pawns run at once: use the rule on each. `[C11 L21]`
-9. He offers a queen trade with a passed pawn on the board: check the square first. `[C11 L22]`
-10. Your king is far and the pawn is fast: keep the queens on. `[C11 L22]`
-11. His king looks far but stands on the diagonal: count it inside. `[C11 L22]`
-12. You want to trade into a won pawn ending: the square tells you it is won. `[C11 L22]`
-
-## Limits, exceptions and contrary cases
-
-1. The rule assumes a bare board. A rook, a bishop or a second pawn changes every count, and a passed pawn that queens into a lost queen ending is not a win. Draw the square, but do not confuse a race with a position (L85 [→U052]). `[C1 L65]`
-2. The square rule fails with a second pawn or a blocked path. A pawn that is stopped by a piece, or a king that can use a pawn of its own as a shield, changes the count. The rule is exact only for one pawn against one king on an open board; everywhere else it is a first estimate. `[C11 L21]`
-3. The square only counts a race between one pawn and one king. With a rook or a bishop on the board, the pawn can be stopped from a distance, and the rule says nothing. Read the pieces that can still move before you trust the count. `[C11 L22]`
+1. Lecture 65: DRAW THE SQUARE from the pawn to its promotion square, then across to his king. If his king is inside it on his turn, he catches the pawn; if he is outside, the pawn queens and nothing else matters (L44). A PAWN ON ITS STARTING RANK is counted from the third (sixth) rank, not the second, because it can jump two squares (L59). IF THE PAWN MOVES FIRST, SHRINK THE SQUARE BY ONE RANK before counting: the move itself costs the pawn a step (L61). COUNT IN DIAGONALS: a king travels a diagonal at the same speed as a straight line, so the shortest diagonal path is the true distance (L6). YOUR OWN KING CAN SHOULDER-BLOCK his out of the square even when he is inside it, and that is often the only win (L61). OBSTACLES COUNT: if your own pieces block your king's path into the square, the detour has to be calculated by hand (L34). THE RULE IS A FILTER, NOT A VERDICT: with another pawn or a piece on the board it settles only the race, not the game (L93). IN ROOK ENDINGS THE SAME COUNT DECIDES whether to check from behind or run with the pawn (L60). Use it: Use the square on every pawn race before you calculate anything else: it removes half the candidate moves in five seconds (L44). If his king is inside the square, look for the shoulder-block or a tempo move before giving the race up (L61). The rule also tells you when to give the pawn up: if the square is lost, the drawing plan is the king, not the pawn (L63). Count the pawn's first move into the square: forgetting the two-square jump is the standard error (L59). Limit: The rule assumes a bare board. A rook, a bishop or a second pawn changes every count, and a passed pawn that queens into a lost queen ending is not a win. Draw the square, but do not confuse a race with a position (L85). `[C1 L65]`
+2. Lecture 21: Draw a square from the pawn to its queening square, as wide as the pawn is far: four squares forward, four across. The rule replaces calculation. You need one look, not a line. One wasted move can put the king inside the square. Then the win is gone. The rule works for both sides, so it also tells a defender if the race is worth running. Count the king's move as a diagonal step: it enters the square from a diagonal as easily as from a straight line. Procedure: Find the pawn that can queen. Draw the square of that size from the pawn. Look if the defending king is inside it. Tips: A king on the diagonal enters the square just as fast. A pawn on the second rank gives the king a bigger square to reach. Move the pawn first when the king is near the edge of the square. Use it: Your pawn is running and his king is far: count once and push. You are defending: check the square before you chase. You have a spare move: check if it costs you the square. Two pawns run at once: use the rule on each. Limit: The square rule fails with a second pawn or a blocked path. A pawn that is stopped by a piece, or a king that can use a pawn of its own as a shield, changes the count. The rule is exact only for one pawn against one king on an open board; everywhere else it is a first estimate. `[C11 L21]`
+3. Lecture 22: The square answers one question: after this trade, can my king reach the pawn? If yes, the trade is safe. Use it before a queen trade, when the checks would otherwise decide the game. The rule also tells you when an ugly king route is good: if it enters the square, the route is fine. One look at the square can replace a long line of checks and replies. If the king is outside the square, keep the queens on and do not trade. Procedure: Find the pawn that will run after the trade. If it enters, make the trade. If not, keep the pieces. Tips: The king needs one move fewer than the square's side to enter it. A trade is safe when the square is covered. Use it: His king looks far but stands on the diagonal: count it inside. You want to trade into a won pawn ending: the square tells you it is won. Limit: The square only counts a race between one pawn and one king. With a rook or a bishop on the board, the pawn can be stopped from a distance, and the rule says nothing. Read the pieces that can still move before you trust the count. `[C11 L22]`
 
 ## Examples
 

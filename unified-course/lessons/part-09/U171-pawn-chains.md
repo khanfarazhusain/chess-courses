@@ -6,103 +6,14 @@
 
 **Merges 4 source lessons:** C1 L98 *Pawn Chains: The Flow Of The Game*; C10 L127 *The Bishop Inside The Pawn Chain*; C3 L42 *Play In The Direction Of The Pawn Chain*; C6 L89 *Build A Pawn Chain His Bishop Cannot Break*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The breakthrough happens by advancing the pawns on that side with the pieces behind them. `[C1 L98]`
-- The pawns listen to the pieces too. `[C1 L98]`
-- And the price can be a piece. `[C1 L98]`
-- Attack the base, not the head. `[C1 L98]`
-- A chain points one way and the pieces follow it. `[C3 L42]`
-- Do not open a second front you do not need. `[C3 L42]`
-- The end is zugzwang. `[C3 L42]`
+## Lectures, one statement each
 
-## Rules to remember
-
-1. Doubled pawns matter only if they can be attacked. `[C10 L127]`
-2. A bishop inside its own pawn chain is not a piece. `[C10 L127]`
-3. An open file is worth more than a pawn. `[C10 L127]`
-4. A queen offer can mate. `[C10 L127]`
-
-## The concept, point by point
-
-1. A PAWN CHAIN is pawns supporting each other diagonally - White b2-c3-d4-e5 against Black f7-e6-d5-c4. It is a wall, and it splits the board in two (L32 [→U161], L33 [→U162]). `[C1 L98]`
-2. THE CHAIN CREATES A FLOW, and the flow tells you where to attack. The lecture's image is a river: the pieces are boats and they can only sail with the current (L43 [→U199], L72 [→U181]). `[C1 L98]`
-3. WHITE'S CHAIN POINTING AT THE KING SIDE MEANS WHITE ATTACKS THERE; Black's pointing at the queen side means Black attacks there. Attacking against the flow is playing uphill (L71 [→U181], L46 [→U170]). `[C1 L98]`
-4. THE BREAKTHROUGH HAPPENS BY ADVANCING THE PAWNS ON THAT SIDE WITH THE PIECES BEHIND THEM - not by throwing one piece over the wall, which lands alone and dies (L74 [→U183], L22 [→U101]). `[C1 L98]`
-5. THE PAWNS LISTEN TO THE PIECES TOO: when bishop, knight and queen all aim at one wing, the pawn advance that opens their lines is the right move even if it costs (L33 [→U162], L97 [→U173]). `[C1 L98]`
-6. AND THE PRICE CAN BE A PIECE: the lecture gives a bishop for the flow and calls it a positional sacrifice - material for lines and squares (L28 [→U157], L19 [→U022]). `[C1 L98]`
-7. ATTACK THE BASE, NOT THE HEAD: the base has no pawn defending it (L32 [→U161]). `[C1 L98]`
-8. THE HEAD IS FOR KING ATTACKS ONLY, when taking it opens a file at his king (L72 [→U181]). `[C1 L98]`
-9. OVERPROTECT THE BASE before he strikes it, or your pieces end up tied to it (L30 [→U030]). `[C1 L98]`
-10. 3.Nc3 Bb4 4.e3 0-0 5.Bd3 c5 6.Nf3 Nc6 7.0-0 Bxc3 8.bxc3 gave White the bishop pair and doubled pawns. `[C10 L127]`
-11. The doubled pawns are only a weakness if the bishop pair is shut out, so 9.Nd2 was too passive; e4 was the move. `[C10 L127]`
-12. 10.Nb3 e5 11.f4 e4 closed the centre, and 12.Be2 left the bishop inside its own pawn chain. `[C10 L127]`
-13. 16.Kh2 Qh7 17.a4 Nf5 18.g3 a5 19.Rg1 Nh6 put the queen on h7 and the knight on h6. `[C10 L127]`
-14. 22.d5 and 25...g5 gave Black the g-file, and 26...Rg7 doubled the rooks. `[C10 L127]`
-15. 44.Qh1+ 45.Rg1 Qxg1+ 46.Kxg1 Re1# ended the game. `[C10 L127]`
-16. A CHAIN POINTS ONE WAY AND THE PIECES FOLLOW IT: the pawns on d5 and e4 point at the queenside, so the rooks and queen belong on the a and b files. `[C3 L42]`
-17. THE PAWN THE CHAIN LEAVES BEHIND IS THE TARGET, and here it is the a6 pawn with no neighbour to defend it once the rooks arrive on that file. `[C3 L42]`
-18. DO NOT OPEN A SECOND FRONT YOU DO NOT NEED: the f pawn stays on f2 while the kingside is closed with h4 and h5 instead. `[C3 L42]`
-19. THE EXTRA PAWN ON THE OTHER WING IS NOT THE POINT, since the b pawn that becomes passed is what wins, and it wins by tying a piece to the square in front of it. `[C3 L42]`
-20. THE KING IS A PIECE IN THIS ENDING and walks eight squares to the queenside while the bishop can only watch. `[C3 L42]`
-21. THE END IS ZUGZWANG: with the pawn on b6 the bishop has to stay on b8, and the white king simply arrives and takes it. `[C3 L42]`
-22. 2...dxc4 4.Qa4+ 4...c6 5.Qxc4 gives White the pawn back with the better development. `[C6 L89]`
-23. 7...Ne4 is a slight inaccuracy; the lecture says 7...e6 kept the balance. `[C6 L89]`
-24. 10...Qc8 is the second inaccuracy; the lecture says 10...g6 was better. `[C6 L89]`
-25. 11...Bh3 and 12...Bxg2 13.Kxg2 give Black nothing and leave White the bishop pair. `[C6 L89]`
-26. 12.e4 13...e6 14.d5 and 15.e5 build the chain the lecture calls hard to undermine. `[C6 L89]`
-27. 16.d6 makes the chain permanent: 16...Nxc3 17.bxc3 17...Bd8 leaves Black passive. `[C6 L89]`
-28. 27.c4 fixes c5, 28.Nb3 and 30.Rxa3 win the a-file, and 45.Kc4 47.Kc6 win with the king. `[C6 L89]`
-
-## Process: how to apply it
-
-1. Take on c3 only when the doubled pawns stay blockaded. `[C10 L127]`
-2. Meet doubled pawns with e4, not Nd2. `[C10 L127]`
-3. Do not let your bishop stay inside the pawn chain. `[C10 L127]`
-4. Push g5 to open the g-file for the rooks. `[C10 L127]`
-5. Put the queen on h7 and the rook on g7. `[C10 L127]`
-6. Finish with a queen offer on g1. `[C10 L127]`
-7. Take the pawn back only if the queen is safe. `[C6 L89]`
-8. Count his inaccuracies before you commit to a plan. `[C6 L89]`
-9. Fix the chain with d5 and e5 while his king is still in the centre. `[C6 L89]`
-10. Give up the bishop pair to get the chain. `[C6 L89]`
-11. Fix his weak pawn, then walk the king to it. `[C6 L89]`
-
-## Tips
-
-1. Nd2 was too passive. `[C10 L127]`
-2. f4 closed the bishop in. `[C10 L127]`
-3. g5 opened the g-file. `[C10 L127]`
-4. Qh1+ and Re1# ended it. `[C10 L127]`
-5. 7...e6 was the move; 7...Ne4 lost time. `[C6 L89]`
-6. 10...g6 was better than 10...Qc8. `[C6 L89]`
-7. 16.d6 is the move that makes the chain permanent. `[C6 L89]`
-8. 35.Bf2 36.Rfa1 and 45.Kc4 start the long plan: the king walks to c6. `[C6 L89]`
-
-## When to use it
-
-1. Read the chain first, then place the pieces: the wing your chain points to is where the rooks and queen belong (L72 [→U181], L24 [→U106]). `[C1 L98]`
-2. Attack the BASE of his chain when the flow is against you: the pawn at the bottom holds the whole wall (L73 [→U039], L41 [→U155]). `[C1 L98]`
-3. Push the pawns of the chain with support, one at a time, and keep the pieces behind them - the breakthrough is a pawn move, never a piece sacrifice on its own (L33 [→U162], L22 [→U101]). `[C1 L98]`
-4. In the endgame the chain decides which passer you will have: the side with the flow gets the majority (L46 [→U170], L93 [→U168]). `[C1 L98]`
-5. You have doubled pawns: play e4. `[C10 L127]`
-6. Your bishop is on d3: keep the e4 square open. `[C10 L127]`
-7. You have the g-file: double the rooks. `[C10 L127]`
-8. The enemy king is on g1: offer the queen on g1. `[C10 L127]`
-9. Look at the direction your pawns point before placing your rooks; put them on the files behind the chain's tip. `[C3 L42]`
-10. Attack the pawn that has lost its neighbour, and take it only when the rook that takes it cannot be trapped. `[C3 L42]`
-11. Close the wing you do not intend to play on with a pawn move, and do not spend a tempo opening it. `[C3 L42]`
-12. In the ending, walk the king towards the pawns that are left rather than pushing the pawns themselves. `[C3 L42]`
-13. When his pieces are behind his pawns and yours are active. `[C6 L89]`
-14. When a pawn chain cannot be attacked by a pawn. `[C6 L89]`
-15. When his king has no counterplay on the other wing. `[C6 L89]`
-
-## Limits, exceptions and contrary cases
-
-1. A chain that cannot advance - every pawn blocked - is a cage for your own pieces, and the bishop inside it is the worst piece on the board (L52 [→U143], L53 [→U143]). And a breakthrough made without pieces behind it just loses pawns (L34 [→U229]). `[C1 L98]`
-2. The lecture says 7...Bxc3 was fine here and the doubled pawns were not the fault. The fault was White shutting in his own bishop and leaving the king exposed. `[C10 L127]`
-3. The rule reverses when your own chain points at his strong side. Playing in that direction then walks into his pieces, and the correct plan is the wing the chain leaves open behind it. `[C3 L42]`
-4. A pawn chain is only strong if its base is safe. If he can play c4 or f6 against it, the chain blocks your own pieces, and the space you gained becomes the target. `[C6 L89]`
+1. Lecture 98: A PAWN CHAIN is pawns supporting each other diagonally - White b2-c3-d4-e5 against Black f7-e6-d5-c4. It is a wall, and it splits the board in two (L32, L33). THE CHAIN CREATES A FLOW, and the flow tells you where to attack. The lecture's image is a river: the pieces are boats and they can only sail with the current (L43, L72). WHITE'S CHAIN POINTING AT THE KING SIDE MEANS WHITE ATTACKS THERE; Black's pointing at the queen side means Black attacks there. Attacking against the flow is playing uphill (L71, L46). THE BREAKTHROUGH HAPPENS BY ADVANCING THE PAWNS ON THAT SIDE WITH THE PIECES BEHIND THEM - not by throwing one piece over the wall, which lands alone and dies (L74, L22). THE PAWNS LISTEN TO THE PIECES TOO: when bishop, knight and queen all aim at one wing, the pawn advance that opens their lines is the right move even if it costs (L33, L97). AND THE PRICE CAN BE A PIECE: the lecture gives a bishop for the flow and calls it a positional sacrifice - material for lines and squares (L28, L19). ATTACK THE BASE, NOT THE HEAD: the base has no pawn defending it (L32). THE HEAD IS FOR KING ATTACKS ONLY, when taking it opens a file at his king (L72). OVERPROTECT THE BASE before he strikes it, or your pieces end up tied to it (L30). Use it: Read the chain first, then place the pieces: the wing your chain points to is where the rooks and queen belong (L72, L24). Attack the BASE of his chain when the flow is against you: the pawn at the bottom holds the whole wall (L73, L41). Push the pawns of the chain with support, one at a time, and keep the pieces behind them - the breakthrough is a pawn move, never a piece sacrifice on its own (L33, L22). In the endgame the chain decides which passer you will have: the side with the flow gets the majority (L46, L93). Limit: A chain that cannot advance - every pawn blocked - is a cage for your own pieces, and the bishop inside it is the worst piece on the board (L52, L53). And a breakthrough made without pieces behind it just loses pawns (L34). `[C1 L98]`
+2. Lecture 127: 3.Nc3 Bb4 4.e3 0-0 5.Bd3 c5 6.Nf3 Nc6 7.0-0 Bxc3 8.bxc3 gave White the bishop pair and doubled pawns. The doubled pawns are only a weakness if the bishop pair is shut out, so 9.Nd2 was too passive; e4 was the move. 10.Nb3 e5 11.f4 e4 closed the centre, and 12.Be2 left the bishop inside its own pawn chain. 16.Kh2 Qh7 17.a4 Nf5 18.g3 a5 19.Rg1 Nh6 put the queen on h7 and the knight on h6. 22.d5 and 25...g5 gave Black the g-file, and 26...Rg7 doubled the rooks. 44.Qh1+ 45.Rg1 Qxg1+ 46.Kxg1 Re1# ended the game. PRINCIPLES TO REMEMBER: Doubled pawns matter only if they can be attacked. An open file is worth more than a pawn. A queen offer can mate. Procedure: Take on c3 only when the doubled pawns stay blockaded. Meet doubled pawns with e4, not Nd2. Do not let your bishop stay inside the pawn chain. Put the queen on h7 and the rook on g7. Finish with a queen offer on g1. Tips: g5 opened the g-file. Use it: You have doubled pawns: play e4. Your bishop is on d3: keep the e4 square open. You have the g-file: double the rooks. The enemy king is on g1: offer the queen on g1. Limit: The lecture says 7...Bxc3 was fine here and the doubled pawns were not the fault. The fault was White shutting in his own bishop and leaving the king exposed. `[C10 L127]`
+3. Lecture 42: A CHAIN POINTS ONE WAY AND THE PIECES FOLLOW IT: the pawns on d5 and e4 point at the queenside, so the rooks and queen belong on the a and b files. THE PAWN THE CHAIN LEAVES BEHIND IS THE TARGET, and here it is the a6 pawn with no neighbour to defend it once the rooks arrive on that file. DO NOT OPEN A SECOND FRONT YOU DO NOT NEED: the f pawn stays on f2 while the kingside is closed with h4 and h5 instead. THE EXTRA PAWN ON THE OTHER WING IS NOT THE POINT, since the b pawn that becomes passed is what wins, and it wins by tying a piece to the square in front of it. THE KING IS A PIECE IN THIS ENDING and walks eight squares to the queenside while the bishop can only watch. THE END IS ZUGZWANG: with the pawn on b6 the bishop has to stay on b8, and the white king simply arrives and takes it. Use it: Look at the direction your pawns point before placing your rooks; put them on the files behind the chain's tip. Attack the pawn that has lost its neighbour, and take it only when the rook that takes it cannot be trapped. Close the wing you do not intend to play on with a pawn move, and do not spend a tempo opening it. In the ending, walk the king towards the pawns that are left rather than pushing the pawns themselves. Limit: The rule reverses when your own chain points at his strong side. Playing in that direction then walks into his pieces, and the correct plan is the wing the chain leaves open behind it. `[C3 L42]`
+4. Lecture 89: 2...dxc4 4.Qa4+ 4...c6 5.Qxc4 gives White the pawn back with the better development. 7...Ne4 is a slight inaccuracy; the lecture says 7...e6 kept the balance. 10...Qc8 is the second inaccuracy; the lecture says 10...g6 was better. 11...Bh3 and 12...Bxg2 13.Kxg2 give Black nothing and leave White the bishop pair. 12.e4 13...e6 14.d5 and 15.e5 build the chain the lecture calls hard to undermine. 16.d6 makes the chain permanent: 16...Nxc3 17.bxc3 17...Bd8 leaves Black passive. 27.c4 fixes c5, 28.Nb3 and 30.Rxa3 win the a-file, and 45.Kc4 47.Kc6 win with the king. Procedure: Take the pawn back only if the queen is safe. Count his inaccuracies before you commit to a plan. Fix the chain with d5 and e5 while his king is still in the centre. Give up the bishop pair to get the chain. Fix his weak pawn, then walk the king to it. Tips: 35.Bf2 36.Rfa1 and 45.Kc4 start the long plan: the king walks to c6. Use it: When his pieces are behind his pawns and yours are active. When his king has no counterplay on the other wing. Limit: A pawn chain is only strong if its base is safe. If he can play c4 or f6 against it, the chain blocks your own pieces, and the space you gained becomes the target. `[C6 L89]`
 
 ## Examples
 

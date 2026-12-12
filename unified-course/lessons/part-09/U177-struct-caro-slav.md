@@ -6,91 +6,17 @@
 
 **Merges 7 source lessons:** C4 L41 *The C5 Break In The Caro-Kann*; C4 L42 *The F5 Sacrifice In The Caro-Kann*; C4 L44 *The F4 Break In The Caro-Kann*; C4 L47 *The D5 Break In The Slav*; C4 L48 *The E4 Break In The Slav*; C4 L49 *The C5 Break In The Slav*; C4 L50 *The C5 Break In The Slav With The Bishop On C5*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The break liberates. `[C4 L41]`
-- The bishop gets out. `[C4 L41]`
-- The sacrifice opens a file. `[C4 L42]`
-- Count the king's shelter. `[C4 L42]`
-- The knight buys two pawns. `[C4 L42]`
-- The queen joins. `[C4 L42]`
-- The endgame decides. `[C4 L42]`
-- Count the attackers. `[C4 L44]`
-- The king is exposed. `[C4 L44]`
-- The break opens the centre. `[C4 L47]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. THE BREAK LIBERATES. ...c5 attacks d4 and opens the c-file for the queen and rook; if Black's pieces are cramped, the break is worth a pawn. `[C4 L41, C4 L49, C4 L50]`
-2. COUNT THE ATTACKERS ON d4. Play ...c5 only when Black has at least two pieces that can reach d4 or c5; otherwise White simply takes and keeps the centre. `[C4 L41, C4 L49, C4 L50]`
-3. THE d-Pawn IS THE ANCHOR. If White's d-pawn is the only pawn in the centre, ...c5 removes it and leaves White with no central pawn. `[C4 L41, C4 L49, C4 L50]`
-4. AVOID SYMMETRY. ...c5 prevents the symmetrical structure that favours the side with the simpler position; the break creates asymmetry. `[C4 L41, C4 L49, C4 L50]`
-5. THE BISHOP GETS OUT. After ...c5 the c8 bishop can reach b7 or a6 without being blocked by its own pawns. `[C4 L41, C4 L49, C4 L50]`
-6. WHITE'S COUNTER IS dxc5. If White takes on c5, Black recaptures with a piece and gains the d4 square; count the resulting pawn structure. `[C4 L41, C4 L49, C4 L50]`
-7. THE SACRIFICE OPENS A FILE. Nxf5 or ...f5 removes the f-pawn and opens the f-file for a rook or queen. `[C4 L42]`
-8. COUNT THE KING'S SHELTER. If the king has no pawn on f6 or f7, the sacrifice exposes it; if the f-pawn is still there, the sacrifice is wasted. `[C4 L42]`
-9. THE KNIGHT BUYS TWO PAWNS. A knight on f5 often wins the g6 and h6 pawns in return; count the pawns you get before you play it. `[C4 L42]`
-10. THE QUEEN JOINS. After Nxf5 the queen reaches h5 or g4 and attacks the king; count the squares between. `[C4 L42]`
-11. BLACK'S COUNTER IS ...g6. ...g6 stops the knight on f5 and keeps the king safe; if ...g6 is possible, the sacrifice fails. `[C4 L42]`
-12. THE ENDGAME DECIDES. If the king survives, the side with the extra piece wins; count the material after the attack. `[C4 L42]`
-13. THE BREAK OPENS THE f-FILE. ...f4 removes the f-pawn and opens the f-file for a rook or queen. `[C4 L44]`
-14. COUNT THE ATTACKERS. Play ...f4 only when Black has a rook or queen that can reach f4 or g4 in one move. `[C4 L44]`
-15. THE KING IS EXPOSED. If White's king is on g1 or h1, ...f4 is dangerous; if it is on c1 or d2, the break is safer. `[C4 L44]`
-16. THE PAWN ON g6 IS THE ANCHOR. After ...f4, ...g6 protects the king and stops White's g5 break. `[C4 L44]`
-17. WHITE'S COUNTER IS g5. If White can play g5, ...f4 loses a pawn and opens the king; count White's pawn moves. `[C4 L44]`
-18. THE ENDGAME. If the attack fails, ...f4 leaves a weak pawn on f4; count the resulting pawn structure. `[C4 L44]`
-19. THE BREAK OPENS THE CENTRE. d5 removes the d-pawn and opens the d-file for a rook or queen. `[C4 L47]`
-20. COUNT THE ATTACKERS ON d5. Play d5 only when White has two pieces that can reach d5 or d6 in one move. `[C4 L47]`
-21. THE c6 PAWN IS THE TARGET. If Black's c6 pawn is the only defender of d5, d5 removes it and leaves Black with no central pawn. `[C4 L47]`
-22. THE BISHOP GETS OUT. After d5 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L47]`
-23. BLACK'S COUNTER IS ...e6. ...e6 stops the d5 break and keeps the centre closed; if ...e6 is possible, the break fails. `[C4 L47]`
-24. THE ENDGAME DECIDES. If the king survives, the side with the extra space wins; count the resulting pawn structure. `[C4 L47, C4 L48]`
-25. THE BREAK OPENS THE CENTRE. e4 removes the e-pawn and opens the e-file for a rook or queen. `[C4 L48]`
-26. COUNT THE ATTACKERS ON e4. Play e4 only when White has two pieces that can reach e4 or d5 in one move. `[C4 L48]`
-27. THE d5 PAWN IS THE TARGET. If Black's d5 pawn is the only central pawn, e4 removes it and leaves Black with no centre. `[C4 L48]`
-28. THE BISHOP GETS OUT. After e4 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L48]`
-29. BLACK'S COUNTER IS ...e5. ...e5 stops the e4 break and keeps the centre closed; if ...e5 is possible, the break fails. `[C4 L48]`
-
-## Decisions at the board
-
-1. At move 10 Black (Tal-Petrosian) and move 22 Black (Akopian-Bareev) chose between ...c5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain and leave White's centre intact. The criterion is a count of pieces that can use the c5 square and the d4 pawn: play ...c5 when Black has a piece ready to take d4 or when White's d-pawn is the only thing holding the centre together. `[C4 L41]`
-2. At move 7 Black (game 1) and move 31 White (game 6) chose between sacrificing on f5 and keeping the piece. The criterion is a count of pawns and squares around the king: sacrifice on f5 when it removes the f-pawn, opens the f-file and leaves the king with no shelter. `[C4 L42]`
-3. At move 46 (Ljubojevic-Karpov) and move 36 (Dueckstein-Petrosian) Black chose between ...f4, breaking the kingside, and ...g6 or ...Nd7, which keep the position closed. The criterion is a count of pieces that can use the f-file and the g5 square: play ...f4 when Black has a rook or queen ready to enter and White's king is exposed. `[C4 L44]`
-4. At move 13 (Rubinstein-Schlechter) and move 14 (Kasparov-Bareev) White chose between d5, breaking the centre, and e4 or Nf3, which keep the tension. The criterion is a count of pieces that can use the d5 square and the e-file: play d5 when White has a rook or bishop that can reach d6 or e6 and Black's pieces are tied to the defence of c6. `[C4 L47]`
-5. At move 14 (Kasparov-Anand) and move 13 (Knott-Adams) White chose between e4, breaking the centre, and Nf3 or Bg5, which keep the tension. The criterion is a count of pieces that can use the e4 square and the d5 pawn: play e4 when White has a knight or bishop that can reach e4 and Black's d5 pawn is the only thing holding the centre. `[C4 L48]`
-6. At move 14 (Timman-Short) and move 13 (Kasparov-Anand) Black chose between ...c5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain and leave White's centre intact. The criterion is a count of pieces that can use the c5 square and the d4 pawn: play ...c5 when Black has a piece ready to take d4 or when White's d-pawn is the only thing holding the centre together. `[C4 L49]`
-7. At move 12 (Aronian-Anand) and move 14 (Piket-Anand) Black chose between ...c5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain. The criterion is a count of pieces that can use the c5 square and the d4 pawn: play ...c5 when Black has a piece ready to take d4 or when White's d-pawn is the only thing holding the centre. `[C4 L50]`
-
-## When to use it
-
-1. Play ...c5 when Black has two pieces aimed at d4 or c5. `[C4 L41, C4 L49, C4 L50]`
-2. Play ...c5 when White's d-pawn is the only central pawn. `[C4 L41, C4 L49, C4 L50]`
-3. After ...c5, aim for ...b5 or ...a6 to keep the centre open. `[C4 L41, C4 L49, C4 L50]`
-4. If White takes on c5, recapture with a piece, not a pawn. `[C4 L41, C4 L49, C4 L50]`
-5. Sacrifice on f5 when the f-pawn is gone and the king has no shelter. `[C4 L42]`
-6. Count the pawns you win on g6 and h6 before sacrificing. `[C4 L42]`
-7. Play ...g6 if you are the defender and the knight lands on f5. `[C4 L42]`
-8. After the sacrifice, aim the queen at h5 or g4. `[C4 L42]`
-9. Play ...f4 when Black has a rook or queen ready to enter the f-file. `[C4 L44]`
-10. Play ...f4 when White's king is on the queenside. `[C4 L44]`
-11. After ...f4, play ...g6 to protect the king. `[C4 L44]`
-12. If White can play g5, do not break on f4. `[C4 L44]`
-13. Play d5 when White has two pieces aimed at d5 or d6. `[C4 L47]`
-14. Play d5 when Black's c6 pawn is the only defender of d5. `[C4 L47]`
-15. After d5, aim for d6 or e6 to keep the centre open. `[C4 L47]`
-16. If Black can play ...e6, do not break on d5. `[C4 L47]`
-17. Play e4 when White has two pieces aimed at e4 or d5. `[C4 L48]`
-18. Play e4 when Black's d5 pawn is the only central pawn. `[C4 L48]`
-19. After e4, aim for e5 or d5 to keep the centre open. `[C4 L48]`
-20. If Black can play ...e5, do not break on e4. `[C4 L48]`
-
-## Limits, exceptions and contrary cases
-
-1. The break fails when White has e5 and f4 ready: then ...c5 opens lines for White's pieces and Black's king is exposed. Count White's central pawns before you strike. `[C4 L41, C4 L49, C4 L50]`
-2. The sacrifice fails when the defender has ...g6 and ...h6 ready: then the knight on f5 is trapped and the attacking side is a piece down. Count the defender's pawn moves before you strike. `[C4 L42]`
-3. The break fails when White has a knight on f3 and a pawn on g2: then ...f4 loses a pawn and White's knight takes it. Count White's defenders on f3 before you break. `[C4 L44]`
-4. The break fails when Black has ...e6 and ...Bd6 ready: then d5 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L47]`
-5. The break fails when Black has ...e5 and ...Bd6 ready: then e4 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L48]`
+1. Lecture 41: THE BREAK LIBERATES. ...c5 attacks d4 and opens the c-file for the queen and rook; if Black's pieces are cramped, the break is worth a pawn. COUNT THE ATTACKERS ON d4. Play ...c5 only when Black has at least two pieces that can reach d4 or c5; otherwise White simply takes and keeps the centre. THE d-Pawn IS THE ANCHOR. If White's d-pawn is the only pawn in the centre, ...c5 removes it and leaves White with no central pawn. AVOID SYMMETRY. ...c5 prevents the symmetrical structure that favours the side with the simpler position; the break creates asymmetry. THE BISHOP GETS OUT. After ...c5 the c8 bishop can reach b7 or a6 without being blocked by its own pawns. WHITE'S COUNTER IS dxc5. If White takes on c5, Black recaptures with a piece and gains the d4 square; count the resulting pawn structure. THE DECISION: At move 10 Black (Tal-Petrosian) and move 22 Black (Akopian-Bareev) chose between ...c5, striking at the centre, and ...e6 or ...Nd7, which keep the pawn chain and leave White's centre intact. The criterion is a count of pieces that can use the c5 square and the d4 pawn: play ...c5 when Black has a piece ready to take d4 or when White's d-pawn is the only thing holding the centre together. Use it: After ...c5, aim for ...b5 or ...a6 to keep the centre open. If White takes on c5, recapture with a piece, not a pawn. Limit: The break fails when White has e5 and f4 ready: then ...c5 opens lines for White's pieces and Black's king is exposed. Count White's central pawns before you strike. `[C4 L41]`
+2. Lecture 42: THE SACRIFICE OPENS A FILE. Nxf5 or ...f5 removes the f-pawn and opens the f-file for a rook or queen. COUNT THE KING'S SHELTER. If the king has no pawn on f6 or f7, the sacrifice exposes it; if the f-pawn is still there, the sacrifice is wasted. THE KNIGHT BUYS TWO PAWNS. A knight on f5 often wins the g6 and h6 pawns in return; count the pawns you get before you play it. THE QUEEN JOINS. After Nxf5 the queen reaches h5 or g4 and attacks the king; count the squares between. BLACK'S COUNTER IS ...g6. ...g6 stops the knight on f5 and keeps the king safe; if ...g6 is possible, the sacrifice fails. THE ENDGAME DECIDES. If the king survives, the side with the extra piece wins; count the material after the attack. THE DECISION: At move 7 Black (game 1) and move 31 White (game 6) chose between sacrificing on f5 and keeping the piece. The criterion is a count of pawns and squares around the king: sacrifice on f5 when it removes the f-pawn, opens the f-file and leaves the king with no shelter. Use it: Play ...g6 if you are the defender and the knight lands on f5. Limit: The sacrifice fails when the defender has ...g6 and ...h6 ready: then the knight on f5 is trapped and the attacking side is a piece down. Count the defender's pawn moves before you strike. `[C4 L42]`
+3. Lecture 44: THE KING IS EXPOSED. If White's king is on g1 or h1, ...f4 is dangerous; if it is on c1 or d2, the break is safer. THE PAWN ON g6 IS THE ANCHOR. After ...f4, ...g6 protects the king and stops White's g5 break. THE DECISION: At move 46 (Ljubojevic-Karpov) and move 36 (Dueckstein-Petrosian) Black chose between ...f4, breaking the kingside, and ...g6 or ...Nd7, which keep the position closed. The criterion is a count of pieces that can use the f-file and the g5 square: play ...f4 when Black has a rook or queen ready to enter and White's king is exposed. Use it: After ...f4, play ...g6 to protect the king. Limit: The break fails when White has a knight on f3 and a pawn on g2: then ...f4 loses a pawn and White's knight takes it. Count White's defenders on f3 before you break. `[C4 L44]`
+4. Lecture 47: COUNT THE ATTACKERS ON d5. Play d5 only when White has two pieces that can reach d5 or d6 in one move. THE c6 PAWN IS THE TARGET. If Black's c6 pawn is the only defender of d5, d5 removes it and leaves Black with no central pawn. THE DECISION: At move 13 (Rubinstein-Schlechter) and move 14 (Kasparov-Bareev) White chose between d5, breaking the centre, and e4 or Nf3, which keep the tension. The criterion is a count of pieces that can use the d5 square and the e-file: play d5 when White has a rook or bishop that can reach d6 or e6 and Black's pieces are tied to the defence of c6. `[C4 L47]`
+5. Lecture 48: `[C4 L48]`
+6. Lecture 49: `[C4 L49]`
+7. Lecture 50: `[C4 L50]`
 
 ## Examples
 

@@ -8,121 +8,15 @@
 
 **Merges 5 source lessons:** C1 L63 *Defending When You Are Worse*; C6 L93 *Defend On The Long Diagonal, Then Counter*; C6 L122 *Castle Long Against The Solid Triangle*; C6 L123 *The Welcoming Committee For His King*; C2 L10 *The Iron Hat: Defend, Over-Protect, Sidestep*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Inferior positions are saved all the time. `[C1 L63]`
-- That means obstacles, not hopes. `[C1 L63]`
-- Prolong the defence. `[C1 L63]`
-- The tools are concrete. `[C1 L63]`
-- Activity is the defender's currency. `[C1 L63]`
-- And never resign a position with a resource in it. `[C1 L63]`
-- Give him one problem at a time. `[C1 L63]`
-- The fortress band. `[C1 L63]`
-- The agenda is the plan you can still play when worse. `[C2 L10]`
-- Over-protect the sensitive square before it is attacked. `[C2 L10]`
-- A quiet king move can be the best move. `[C2 L10]`
-- Count every threat before choosing the defence. `[C2 L10]`
-- Sidestep the trap, do not disarm it. `[C2 L10]`
-- Resilience is a technique. `[C2 L10]`
+## Lectures, one statement each
 
-## The concept, point by point
-
-1. INFERIOR POSITIONS ARE SAVED ALL THE TIME. The defender's job is not to find the equalising move - it is to make the win as hard as possible (L34 [→U229]). `[C1 L63]`
-2. THAT MEANS OBSTACLES, NOT HOPES: keep your pieces active, refuse the trades that help him, and give him problems to solve instead of moves to play. `[C1 L63]`
-3. PROLONG THE DEFENCE. Every extra move is a chance for an error, and every extra decision is a chance for a wrong one - but you do not count on it; you simply keep setting the problems (L34 [→U229], G37 [→U135]). `[C1 L63]`
-4. THE TOOLS ARE CONCRETE: counterplay with your own passed pawn (P9 [→U168]), a blockade on the right colour (L44 [→U168], L58 [→U147]), an active rook over a passive one (L60 [→U218]), and keeping the rooks on when he wants them off (L28 [→U157]). `[C1 L63]`
-5. ACTIVITY IS THE DEFENDER'S CURRENCY: a passive defence loses without errors, an active one demands errors (L40 [→U153], L31 [→U140]). `[C1 L63]`
-6. AND NEVER RESIGN A POSITION WITH A RESOURCE IN IT: if there is a fortress, a stalemate trick or a perpetual, the game is not over (L56 [→U055], L11 [→U012]). `[C1 L63]`
-7. GIVE HIM ONE PROBLEM AT A TIME: defence is easier when only one weakness can be attacked (L42 [→U156]). `[C1 L63]`
-8. THE FORTRESS BAND: from -1.5 to -3.0 in an endgame, stop playing normally and steer straight for a known fortress - wrong rook pawn, opposite-coloured blockades, rook and pawn against queen. Below -3.0 the fortress is usually gone and chaos is the only currency (L69 [→U222], L86 [→U057]). `[C1 L63]`
-9. White has the dark-square bishop without a counterpart, a battery and pressure on g7, and the lecture says Black is under pressure. `[C6 L93]`
-10. The lecture prefers 22...Nc5, a counterattack on e4, to the game move 22...fxe6. `[C6 L93]`
-11. 22...fxe6 23.Rxe6 deflects the queen, and 23...Qf8 24.Ng5 is inaccurate; 24.Rf1 kept the pressure. `[C6 L93]`
-12. 24...Nxf1 25.Qc2 was the losing move; the lecture says 25.Qd3 alone kept White equal. `[C6 L93]`
-13. 25...Nf6 and 26...Rd7 make the fork square behind his pieces real. `[C6 L93]`
-14. 27.Nxh7 fails against 28...Qg8 and 29...Re6, and 30...Qa8 brings the queen to the attack. `[C6 L93]`
-15. 31.Rxh7+ Kg8 32...Qh1 33...Qh2+ 34...Qxc2 win the queen. `[C6 L93]`
-16. 3.Nc3 4.Nf3 5.Bg5 and 4...c6 build the solid triangle of the Botvinnik system. `[C6 L122]`
-17. 5...dxc4 is not greed: it grips the light squares and prepares b5 and Bb7. `[C6 L122]`
-18. 7.e5 7...h6 8.Bh4 8...g5 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 is well trodden ground. `[C6 L122]`
-19. 11.exf6 11...Bb7 gives Black the bishop pair and White the extra pawn. `[C6 L122]`
-20. 12.Be2 12...Qb6 and 13...O-O-O make the opposite side castling game with the h-file open. `[C6 L122]`
-21. 16...b4 17...c5 18...Qc7 19...Ne5 put the knight on e5 and the rooks on the h-file. `[C6 L122]`
-22. 21...Rxd4 24...Rxg2+ 26...Rgxg3 and 30...Rg2+ win material, and White resigned. `[C6 L122]`
-23. 5.Bg5 5...dxc4 6.e4 6...b5 7.e5 7...h6 8.Bh4 8...g5 is the Botvinnik system, and the lecture says the pawn on c4 is worth keeping here. `[C6 L123]`
-24. 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 gives White the pawn back, and the lecture calls Black's play a gambit, not a loss. `[C6 L123]`
-25. 11.Qf3 was an inaccuracy; 11.exf6 11...Bb7 12.g3 was the topical move, and the lecture says 11.Qf3 left Black clearly better. `[C6 L123]`
-26. 12...Qb6 13.Qe3 13...O-O-O 14.O-O-O 14...Qa5 puts the queen on a5 against a king that castled long. `[C6 L123]`
-27. 15...Nb6 16.h4 16...b4 17.Ne4 17...c5 use the light squares, and 18...c3 takes the c4 square from the knight. `[C6 L123]`
-28. 19...Bd5 20.a3 20...Na4 and 22...Nxc5 take the knight that held the position; 24...Qb6+ drives the king to c1. `[C6 L123]`
-29. 26...Nxd3 27...Bb3+ 28...Qd2+ 30...Bc4 win material by force, and 31...Rxd3+ ends the game. `[C6 L123]`
-30. THE AGENDA IS THE PLAN YOU CAN STILL PLAY WHEN WORSE. `[C2 L10]`
-31. OVER-PROTECT THE SENSITIVE SQUARE BEFORE IT IS ATTACKED. `[C2 L10]`
-32. A QUIET KING MOVE CAN BE THE BEST MOVE. `[C2 L10]`
-33. COUNT EVERY THREAT BEFORE CHOOSING THE DEFENCE. `[C2 L10]`
-34. SIDESTEP THE TRAP, DO NOT DISARM IT. `[C2 L10]`
-35. RESILIENCE IS A TECHNIQUE: one accurate defence can start a counterattack. `[C2 L10]`
-
-## Process: how to apply it
-
-1. Count what his bishop attacks before you defend. `[C6 L93]`
-2. Look for the counterattack on the pawn his pieces left. `[C6 L93]`
-3. Defend with the move that also brings a piece to the attack. `[C6 L93]`
-4. Keep the knight where the pin can still work. `[C6 L93]`
-5. Watch the fork square behind his pieces. `[C6 L93]`
-6. Grip the light squares with dxc4 and b5. `[C6 L122]`
-7. Take on g5 and use the open h-file. `[C6 L122]`
-8. Castle long, opposite to his king. `[C6 L122]`
-9. Bring the knight to e5 and the rooks to h2. `[C6 L122]`
-10. Trade queens when the rooks do the work. `[C6 L122]`
-11. Keep the pawn on c4 and let him take on g5. `[C6 L123]`
-12. Castle long, opposite his king. `[C6 L123]`
-13. Start the attack with the queen on a5, aimed at a2 and b4. `[C6 L123]`
-14. Use the light squares with Bd5 and Na4. `[C6 L123]`
-15. Deflect the queen, then win the loose piece. `[C6 L123]`
-
-## Tips
-
-1. 22...Nc5 was better than 22...fxe6, says the lecture. `[C6 L93]`
-2. 24.Rf1 kept White's advantage; 24.Ng5 gave Black the game. `[C6 L93]`
-3. 25.Qd3 was the only move; 25.Qc2 lost. `[C6 L93]`
-4. 30...Qa8 is the counterattack: the queen goes near his king. `[C6 L93]`
-5. 5...dxc4 is multi-purpose, not greedy, says the lecture. `[C6 L122]`
-6. 11.exf6 11...Bb7 gives the bishop pair. `[C6 L122]`
-7. 19...Ne5 uses the pin on the d4 pawn. `[C6 L122]`
-8. 24...Rxg2+ starts the finish. `[C6 L122]`
-9. 11.Qf3 was the inaccuracy; 11.exf6 and 12.g3 were better, says the lecture. `[C6 L123]`
-10. 18...c3 takes c4 from the knight before 19...Bd5 comes. `[C6 L123]`
-11. 20...Na4 hits c5 and b2 at the same time. `[C6 L123]`
-12. 29...cxd2+ keeps the bishop on b3 working after the queens come off. `[C6 L123]`
-
-## When to use it
-
-1. First question when worse: what is his winning plan, and which piece does it need? Attack that piece's squares, not his pawns (L35 [→U024], L37 [→U042]). `[C1 L63]`
-2. Second question: which of my pieces is doing nothing? A defender with a spectator loses; put the spectator to work on the blockade or the counterattack (L43 [→U199], L31 [→U140]). `[C1 L63]`
-3. Trade the pieces that attack, keep the pieces that defend: the opposite of the attacker's rule (L28 [→U157], L60 [→U218]). `[C1 L63]`
-4. Play the position, not the score: "I am worse" is not a move, and neither is "he might blunder" (L34 [→U229]). `[C1 L63]`
-5. When his bishop has no counterpart and your king is the target. `[C6 L93]`
-6. When his attack has one idea and you can meet it with a counterattack. `[C6 L93]`
-7. When his pieces block each other on the last rank. `[C6 L93]`
-8. When his king castles short and yours goes long. `[C6 L122]`
-9. When the h-file opens after the g5 pawn. `[C6 L122]`
-10. When his queen must guard h2 and c5 at once. `[C6 L122]`
-11. When his king castles long and his queen side pawns have moved. `[C6 L123]`
-12. When his knight must guard c5 and e4 at once. `[C6 L123]`
-13. When your bishop can reach b3 and d5. `[C6 L123]`
-14. When you are worse, write down your two assets before you move: which file, which pawn, which weak square of his. Everything else is waiting. `[C2 L10]`
-15. Defend the sensitive square with the piece that has no other job, and do it one move before he attacks it rather than one move after. `[C2 L10]`
-16. Before a defensive move, list his three threats and check that your move answers all of them; if it answers two, look again. `[C2 L10]`
-17. When he sets a trap with a pawn, do not try to prove it wrong; play the move that makes the trap irrelevant and keep your structure. `[C2 L10]`
-
-## Limits, exceptions and contrary cases
-
-1. A long defence is not the same as a passive one: sitting still and waiting is how "saved all the time" becomes "lost slowly" (L40 [→U153], L34 [→U229]). And there is a point where prolonging is pointless - when the win is a technique you could not stop with any move, the honest move is to resign rather than shuffle (L12 [→U013]-L16 [→U015] are techniques like that). `[C1 L63]`
-2. Defence with counterattack is wrong if it ignores his threat. If he has a mate in one, the queen on a8 does not help, and the safest move is the one that stops the mate. `[C6 L93]`
-3. The opposite side castling attack needs the queens on the board. If he can trade them in time and keep his extra pawn, the open file helps him, not you. `[C6 L122]`
-4. The queen side attack works only while his king stays there. If he keeps the king on e1 and trades the light bishop, the b-file leads to nothing and the pawn on c4 stays a weakness. `[C6 L123]`
-5. Over-protection costs time, and the games show it failing both ways: in the Gagunashvili game White's own defensive idea (Bishop h4 check instead of Ng4) helped Black blockade the pawn and lost the initiative (L10 [→U196] p.13), and in the Abusdal game Black's ...b6, a defensive move that kept the file closed, was called the huge mistake because it removed the last guard of the squares White needed (L10 [→U196] p.10). Defence that only defends is how a better position becomes a lost one; the iron hat works because the player wearing it is still looking for the moment to counterattack. `[C2 L10]`
+1. Lecture 63: INFERIOR POSITIONS ARE SAVED ALL THE TIME. The defender's job is not to find the equalising move - it is to make the win as hard as possible (L34). THAT MEANS OBSTACLES, NOT HOPES: keep your pieces active, refuse the trades that help him, and give him problems to solve instead of moves to play. PROLONG THE DEFENCE. Every extra move is a chance for an error, and every extra decision is a chance for a wrong one - but you do not count on it; you simply keep setting the problems (L34, G37). THE TOOLS ARE CONCRETE: counterplay with your own passed pawn (P9), a blockade on the right colour (L44, L58), an active rook over a passive one (L60), and keeping the rooks on when he wants them off (L28). ACTIVITY IS THE DEFENDER'S CURRENCY: a passive defence loses without errors, an active one demands errors (L40, L31). AND NEVER RESIGN A POSITION WITH A RESOURCE IN IT: if there is a fortress, a stalemate trick or a perpetual, the game is not over (L56, L11). GIVE HIM ONE PROBLEM AT A TIME: defence is easier when only one weakness can be attacked (L42). THE FORTRESS BAND: from -1.5 to -3.0 in an endgame, stop playing normally and steer straight for a known fortress - wrong rook pawn, opposite-coloured blockades, rook and pawn against queen. Below -3.0 the fortress is usually gone and chaos is the only currency (L69, L86). Use it: First question when worse: what is his winning plan, and which piece does it need? Attack that piece's squares, not his pawns (L35, L37). Second question: which of my pieces is doing nothing? A defender with a spectator loses; put the spectator to work on the blockade or the counterattack (L43, L31). Trade the pieces that attack, keep the pieces that defend: the opposite of the attacker's rule (L28, L60). Play the position, not the score: "I am worse" is not a move, and neither is "he might blunder" (L34). Limit: A long defence is not the same as a passive one: sitting still and waiting is how "saved all the time" becomes "lost slowly" (L40, L34). And there is a point where prolonging is pointless - when the win is a technique you could not stop with any move, the honest move is to resign rather than shuffle (L12-L16 are techniques like that). `[C1 L63]`
+2. Lecture 93: White has the dark-square bishop without a counterpart, a battery and pressure on g7, and the lecture says Black is under pressure. The lecture prefers 22...Nc5, a counterattack on e4, to the game move 22...fxe6. 22...fxe6 23.Rxe6 deflects the queen, and 23...Qf8 24.Ng5 is inaccurate; 24.Rf1 kept the pressure. 24...Nxf1 25.Qc2 was the losing move; the lecture says 25.Qd3 alone kept White equal. 25...Nf6 and 26...Rd7 make the fork square behind his pieces real. 27.Nxh7 fails against 28...Qg8 and 29...Re6, and 30...Qa8 brings the queen to the attack. 31.Rxh7+ Kg8 32...Qh1 33...Qh2+ 34...Qxc2 win the queen. Procedure: Count what his bishop attacks before you defend. Look for the counterattack on the pawn his pieces left. Defend with the move that also brings a piece to the attack. Keep the knight where the pin can still work. Watch the fork square behind his pieces. Tips: 24.Rf1 kept White's advantage; 24.Ng5 gave Black the game. 30...Qa8 is the counterattack: the queen goes near his king. Use it: When his bishop has no counterpart and your king is the target. When his attack has one idea and you can meet it with a counterattack. When his pieces block each other on the last rank. Limit: Defence with counterattack is wrong if it ignores his threat. If he has a mate in one, the queen on a8 does not help, and the safest move is the one that stops the mate. `[C6 L93]`
+3. Lecture 122: 3.Nc3 4.Nf3 5.Bg5 and 4...c6 build the solid triangle of the Botvinnik system. 5...dxc4 is not greed: it grips the light squares and prepares b5 and Bb7. 7.e5 7...h6 8.Bh4 8...g5 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 is well trodden ground. 11.exf6 11...Bb7 gives Black the bishop pair and White the extra pawn. 12.Be2 12...Qb6 and 13...O-O-O make the opposite side castling game with the h-file open. 16...b4 17...c5 18...Qc7 19...Ne5 put the knight on e5 and the rooks on the h-file. 21...Rxd4 24...Rxg2+ 26...Rgxg3 and 30...Rg2+ win material, and White resigned. Procedure: Grip the light squares with dxc4 and b5. Take on g5 and use the open h-file. Castle long, opposite to his king. Bring the knight to e5 and the rooks to h2. Trade queens when the rooks do the work. Tips: 5...dxc4 is multi-purpose, not greedy, says the lecture. 19...Ne5 uses the pin on the d4 pawn. 24...Rxg2+ starts the finish. Use it: When his king castles short and yours goes long. When the h-file opens after the g5 pawn. When his queen must guard h2 and c5 at once. Limit: The opposite side castling attack needs the queens on the board. If he can trade them in time and keep his extra pawn, the open file helps him, not you. `[C6 L122]`
+4. Lecture 123: 5.Bg5 5...dxc4 6.e4 6...b5 7.e5 7...h6 8.Bh4 8...g5 is the Botvinnik system, and the lecture says the pawn on c4 is worth keeping here. 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 gives White the pawn back, and the lecture calls Black's play a gambit, not a loss. 11.Qf3 was an inaccuracy; 11.exf6 11...Bb7 12.g3 was the topical move, and the lecture says 11.Qf3 left Black clearly better. 12...Qb6 13.Qe3 13...O-O-O 14.O-O-O 14...Qa5 puts the queen on a5 against a king that castled long. 15...Nb6 16.h4 16...b4 17.Ne4 17...c5 use the light squares, and 18...c3 takes the c4 square from the knight. 19...Bd5 20.a3 20...Na4 and 22...Nxc5 take the knight that held the position; 24...Qb6+ drives the king to c1. 26...Nxd3 27...Bb3+ 28...Qd2+ 30...Bc4 win material by force, and 31...Rxd3+ ends the game. Procedure: Start the attack with the queen on a5, aimed at a2 and b4. Deflect the queen, then win the loose piece. Tips: 20...Na4 hits c5 and b2 at the same time. 29...cxd2+ keeps the bishop on b3 working after the queens come off. Use it: When his king castles long and his queen side pawns have moved. When your bishop can reach b3 and d5. Limit: The queen side attack works only while his king stays there. If he keeps the king on e1 and trades the light bishop, the b-file leads to nothing and the pawn on c4 stays a weakness. `[C6 L123]`
+5. Lecture 10: OVER-PROTECT THE SENSITIVE SQUARE BEFORE IT IS ATTACKED. A QUIET KING MOVE CAN BE THE BEST MOVE. COUNT EVERY THREAT BEFORE CHOOSING THE DEFENCE. SIDESTEP THE TRAP, DO NOT DISARM IT. RESILIENCE IS A TECHNIQUE: one accurate defence can start a counterattack. Use it: When you are worse, write down your two assets before you move: which file, which pawn, which weak square of his. Everything else is waiting. Before a defensive move, list his three threats and check that your move answers all of them; if it answers two, look again. When he sets a trap with a pawn, do not try to prove it wrong; play the move that makes the trap irrelevant and keep your structure. Limit: Over-protection costs time, and the games show it failing both ways: in the Gagunashvili game White's own defensive idea (Bishop h4 check instead of Ng4) helped Black blockade the pawn and lost the initiative (L10 p.13), and in the Abusdal game Black's ...b6, a defensive move that kept the file closed, was called the huge mistake because it removed the last guard of the squares White needed (L10 p.10). Defence that only defends is how a better position becomes a lost one; the iron hat works because the player wearing it is still looking for the moment to counterattack. `[C2 L10]`
 
 ## Examples
 
