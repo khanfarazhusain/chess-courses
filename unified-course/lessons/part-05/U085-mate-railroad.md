@@ -6,63 +6,13 @@
 
 **Merges 2 source lessons:** C1 L113 *The Train Mate: The King Walks Along The Tracks*; C5 L236 *The Railroad Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The march is forced. `[C1 L113]`
-- It also runs along a rank. `[C1 L113]`
-- It is a process, not a shape. `[C5 L236]`
-- Two parallel tracks. `[C5 L236]`
-- The king is dragged up the board. `[C5 L236]`
-- Force him with every check. `[C5 L236]`
-- It is fast and safe. `[C5 L236]`
-- The king cannot cross the tracks. `[C5 L236]`
-- Learn the order of the checks. `[C5 L236]`
+## The railroad mate
 
-## The concept, point by point
-
-1. THE PICTURE: your QUEEN on one file and your ROOK on the next one are the two TRACKS; his king stands on the file between them - the train car - and he can only move along it (L16 [→U015], L12 [→U013]). `[C1 L113]`
-2. THE MARCH IS FORCED: the rook checks from its track, he steps one square along his file, the queen checks from hers, he steps again. Alternate until the last square (L22 [→U101], L13 [→U013]). `[C1 L113]`
-3. THE MATE SQUARE IS ON THE EDGE, and the last move is the queen arriving beside the king while the rook guards her - the lecture calls the rook her guard, not her partner (L51 [→U149], L31 [→U140]). `[C1 L113]`
-4. OFF THE EDGE IT NEEDS A THIRD PIECE to cover the square outside the track - the same rule as the coffin mate (L109 [→U093], L37 [→U042]). `[C1 L113]`
-5. IT ALSO RUNS ALONG A RANK: the tracks can be two ranks, the king walks sideways, and he is mated on the file instead (L43 [→U199], L35 [→U024]). `[C1 L113]`
-6. AND THE KING MAY TRY TO HIDE behind a pawn or a piece standing on his track: then the queen simply takes it, and that capture IS the mate (L73 [→U039], L19 [→U022]). `[C1 L113]`
-7. THE FIRST MOVE IS OFTEN A SACRIFICE to get him onto the track at all - a bishop given on b7, a rook given to remove the pawn on g7 (L41 [→U155], L38 [→U045]). `[C1 L113]`
-8. IT IS A PROCESS, NOT A SHAPE. The lecture calls it a way of mating. `[C5 L236]`
-9. TWO PARALLEL TRACKS. The rook and queen cut the board like rails. `[C5 L236]`
-10. THE KING IS DRAGGED UP THE BOARD. Each check takes one rank. `[C5 L236]`
-11. FORCE HIM WITH EVERY CHECK. He has no time to defend. `[C5 L236]`
-12. IT IS FAST AND SAFE. Good when the clock is short. `[C5 L236]`
-13. THE KING CANNOT CROSS THE TRACKS. The second piece covers the file. `[C5 L236]`
-14. LEARN THE ORDER OF THE CHECKS. The sequence is the pattern. `[C5 L236]`
-
-## Process: how to apply it
-
-1. Check from the side he cannot cross. `[C5 L236]`
-2. Follow with the second piece. `[C5 L236]`
-3. Repeat up the board. `[C5 L236]`
-4. Mate on the edge. `[C5 L236]`
-
-## Tips
-
-1. Start with a check on the side of his king. `[C5 L236]`
-2. Keep the two heavy pieces on neighbouring lines. `[C5 L236]`
-3. Push him to the edge step by step. `[C5 L236]`
-
-## When to use it
-
-1. Look for the two adjacent files your queen and rook already control; if his king is between them, the march is a counting exercise (L35 [→U024], L43 [→U199]). `[C1 L113]`
-2. Drive him with the piece that covers more: the rook's check leaves him one square, the queen's check leaves him one square, and the pattern repeats (L22 [→U101], L40 [→U153]). `[C1 L113]`
-3. Take the blocker without hesitation: a pawn on his track is a gift, because the capture comes with mate (L73 [→U039], L19 [→U022]). `[C1 L113]`
-4. Learn it as the endgame finisher: queen and rook against a bare king is this mate, and the lecture's exercises are all the same rhythm (L16 [→U015], L61 [→U206]). `[C1 L113]`
-5. When his king has no defender near. `[C5 L236]`
-6. When you have a rook and a queen. `[C5 L236]`
-7. When the clock is short. `[C5 L236]`
-8. When his king is in the open. `[C5 L236]`
-
-## Limits, exceptions and contrary cases
-
-1. If he can step off the track sideways, the march stops and the checks run out - the third piece (or the edge) is the whole condition (L34 [→U229], L109 [→U093]). And a queen that arrives without the rook guarding her is a queen given away (L17 [→U023]). `[C1 L113]`
-2. The railroad stops when his piece can block a track. Count his blocks and his checks first. `[C5 L236]`
+1. The picture: your queen on one file and your rook on the next are the two tracks; his king stands on the file between them, the train car, and can only move along it [L16, L12]. It is a process, not a shape, a way of mating: two parallel tracks cut the board like rails, the king is dragged up the board, each check taking one rank, and he cannot cross the tracks, the second piece covering the file. The march is forced: the rook checks from its track, he steps one square along his file, the queen checks from hers, he steps again, alternating until the last square [L22, L13]; force him with every check, he has no time to defend; it is fast and safe, good when the clock is short; learn the order of the checks, the sequence being the pattern. The mate square is on the edge: the last move is the queen arriving beside the king while the rook guards her (the lecture calls the rook her guard, not her partner) [L51, L31]. Off the edge it needs a third piece to cover the square outside the track, the same rule as the coffin mate [L109, L37]. It also runs along a rank, the tracks two ranks, the king walking sideways and mated on the file instead [L43, L35]. If the king hides behind a pawn or piece on his track, the queen simply takes it and the capture is the mate [L73, L19]. The first move is often a sacrifice to get him onto the track at all, a bishop given on b7, a rook given to remove the pawn on g7 [L41, L38]. `[C1 L113, C5 L236]`
+2. Procedure: look for the two adjacent files your queen and rook already control; if his king is between them the march is a counting exercise [L35, L43]; start with a check on the side of his king he cannot cross, keep the two heavy pieces on neighbouring lines, follow with the second piece, repeat up the board, pushing him to the edge step by step, mate on the edge. Drive him with the piece that covers more, each check leaving him one square, and the pattern repeats [L22, L40]; take the blocker without hesitation, a pawn on his track being a gift because the capture comes with mate [L73, L19]. Learn it as the endgame finisher: queen and rook against a bare king is this mate, the lecture's exercises all the same rhythm [L16, L61]. Use it when his king has no defender near or is in the open, you have a rook and a queen, and the clock is short. `[C1 L113, C5 L236]`
+3. Limits: if he can step off the track sideways the march stops and the checks run out, the third piece (or the edge) being the whole condition [L34, L109]; a queen arriving without the rook guarding her is a queen given away; the railroad stops when his piece can block a track, so count his blocks and his checks first. `[C1 L113, C5 L236]`
 
 ## Examples
 

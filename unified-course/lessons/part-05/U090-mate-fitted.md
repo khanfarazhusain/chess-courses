@@ -8,49 +8,14 @@
 
 **Merges 2 source lessons:** C1 L100 *The Fitted Mate: Queen, One Helper, A Blocked King*; C1 L101 *The Fitted Mate With The Bishop*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The shape, in three parts. `[C1 L100]`
-- One exception matters. `[C1 L100]`
-- The method is two moves. `[C1 L100]`
-- The work is often done by a sacrifice. `[C1 L100]`
-- And the shape is common because he builds it himself. `[C1 L100]`
-- The same tricycle, one substitution. `[C1 L101]`
-- The middle of the board works too. `[C1 L101]`
-- The forcing moves are the same as in l100. `[C1 L101]`
-- The bishop must be free. `[C1 L101]`
-- And the queen still needs her helper. `[C1 L101]`
+## The tricycle: queen on the front wheel
 
-## The concept, point by point
-
-1. THE SHAPE, IN THREE PARTS: the enemy king sits on the SEAT; two squares next to it are blocked, and they are blocked by HIS OWN PIECES - the two REAR WHEELS; your queen takes the FRONT WHEEL, on a diagonal facing the king, with one helper piece covering the last escape squares (L12 [→U013]). `[C1 L100]`
-2. THE QUEEN MUST SIT ON THE DIAGONAL WITH THE KING, and the helper is what makes her safe there: a pawn, a rook, a knight - any piece that covers the square the king would step to (L31 [→U140]). `[C1 L100]`
-3. ONE EXCEPTION MATTERS: the rear wheels cannot be a knight, because a knight on that square could capture your queen. Any other piece of his is a perfect block (L8 [→U009], L19 [→U022]). `[C1 L100]`
-4. THE METHOD IS TWO MOVES: force his king onto the seat, then bring the queen to the front wheel. The forcing move is a check or a capture he cannot refuse (L22 [→U101], L41 [→U155]). `[C1 L100]`
-5. THE WORK IS OFTEN DONE BY A SACRIFICE: a rook given on b6 to clear a7, a queen given on g7 to pull the king onto the seat, a pawn pushed to force the capture. Material is irrelevant once the shape is there (L41 [→U155], L38 [→U045]). `[C1 L100]`
-6. AND THE SHAPE IS COMMON BECAUSE HE BUILDS IT HIMSELF: pawns around his king and pieces defending each other are exactly the two rear wheels (L62 [→U197], L35 [→U024]). `[C1 L100]`
-7. THE SAME TRICYCLE, ONE SUBSTITUTION: instead of his own pieces blocking the two squares beside the king, YOUR BISHOP controls both of them. Seat, front wheel and shape are unchanged (L100 [→U090], L49 [→U146]). `[C1 L101]`
-8. OFTEN THE BISHOP CONTROLS ONLY ONE and a knight is the helper on the other. The professor marks this as the normal case, not the exception (L53 [→U143], L31 [→U140]). `[C1 L101]`
-9. THE MIDDLE OF THE BOARD WORKS TOO: with two such shapes available the king must choose a seat, and both choices are mate - the point of the exercise where a queen on g5 decides (L13 [→U013], L16 [→U015]). `[C1 L101]`
-10. THE FORCING MOVES ARE THE SAME AS IN L100 [→U090]: checks and sacrifices that bring the king onto the square the bishop already covers - a bishop given on c7, a pawn pushed to g4 (L41 [→U155], L22 [→U101]). `[C1 L101]`
-11. THE BISHOP MUST BE FREE: a rook or pawn standing on his diagonal blocks the whole mate, so clearing that line is often the first move of the combination - even at the price of a rook (L38 [→U045], L72 [→U181]). `[C1 L101]`
-12. AND THE QUEEN STILL NEEDS HER HELPER: with the bishop holding two squares, the helper covers the ones the queen does not (L19 [→U022], L12 [→U013]). `[C1 L101]`
-
-## When to use it
-
-1. Before calculating, look at his king's two side squares: if both are blocked by his own pieces, the fitted mate is nearly always there. Find which square the queen needs to reach on the diagonal (L35 [→U024], L43 [→U199]). `[C1 L100]`
-2. Work backwards: put the queen on the front wheel first in your head, then ask which check forces the king onto the seat (L87 [→U041], L43 [→U199]). `[C1 L100]`
-3. Count the helper: the queen covers the squares on her diagonals and the file; one piece must cover the rest. No helper, no mate (L19 [→U022]). `[C1 L100]`
-4. Against it, the cure is the one from L62 [→U197]: make luft, and free one of the two blocked squares so the seat no longer fits (L62 [→U197], L63 [→U196]). `[C1 L100]`
-5. Spot it by the bishop: if your bishop controls both squares next to his king, the fitted mate is available. The queen's square is the one on the diagonal facing the king that no piece defends (L35 [→U024], L49 [→U146]). `[C1 L101]`
-6. Check the bishop's diagonal for blockers first - the lecture's combinations start with a rook sacrifice whose real purpose is to clear it (L72 [→U181], L73 [→U039]). `[C1 L101]`
-7. Lure the king with the cheapest forcing move: a pawn push is often enough, because the square is already covered (L87 [→U041], L22 [→U101]). `[C1 L101]`
-8. Use the shape as a threat, not only as a mate: the same geometry wins material when he must give a piece to stop it (L83 [→U027], L19 [→U022]). `[C1 L101]`
-
-## Limits, exceptions and contrary cases
-
-1. The planted queen is lost if the king can take her or a knight on a rear wheel can: count captures on the front wheel before you play it (L17 [→U023], L34 [→U229]). And a fitted shape without a helper is a check the king walks out of (L19 [→U022]). `[C1 L100]`
-2. If the bishop's line is blocked or the king has one free square, the pattern collapses - check both before sacrificing (L34 [→U229], L17 [→U023]). And a queen planted on the front wheel with nothing covering her is a queen given away (L19 [→U022]). `[C1 L101]`
+1. The shape in three parts: the enemy king sits on the seat; two squares next to it are blocked by his own pieces, the two rear wheels; your queen takes the front wheel, on a diagonal facing the king. The queen must sit on the diagonal with the king, and the helper is what makes her safe there: a pawn, rook, knight, any piece covering the square the king would step to [L31]. One exception: the rear wheels cannot be a knight, because a knight there could capture your queen; any other piece of his is a perfect block [L8, L19]. The method is two moves: force his king onto the seat (a check or capture he cannot refuse), then bring the queen to the front wheel [L22, L41]; the work is often a sacrifice: a rook given on b6 to clear a7, a queen on g7 to pull the king onto the seat, a pawn pushed to force the capture; material is irrelevant once the shape is there [L41, L38]. The shape is common because he builds it himself: pawns around his king and pieces defending each other are exactly the two rear wheels [L62, L35]. `[C1 L100]`
+2. The second version, one substitution: your bishop controls both squares beside the king instead of his own pieces blocking them; seat, front wheel and shape unchanged [L100, L49]. Often the bishop controls only one and a knight is the helper on the other, which the professor marks as the normal case [L53, L31]. The middle of the board works too: with two such shapes available the king must choose a seat and both choices are mate (a queen on g5 decides) [L13, L16]. The forcing moves are the same: checks and sacrifices bringing the king onto the square the bishop covers, a bishop given on c7, a pawn pushed to g4 [L41, L22]. The bishop must be free: a rook or pawn on his diagonal blocks the mate, so clearing that line is often the first move, even at the price of a rook [L38, L72]. The queen still needs her helper, covering the squares the queen does not [L19, L12]. `[C1 L101]`
+3. Procedure: before calculating, look at his king's two side squares: if both are blocked by his own pieces, the fitted mate is nearly always there; find which square the queen needs on the diagonal [L35, L43]; or spot it by the bishop, if it controls both squares, the queen's square being the one on the diagonal facing the king that no piece defends [L35, L49]. Work backwards: put the queen on the front wheel first in your head, then ask which check forces the king onto the seat [L87, L43]. Count the helper: the queen covers her diagonals and the file, one piece must cover the rest, no helper, no mate [L19]. Check the bishop's diagonal for blockers first (the lecture's combinations start with a rook sacrifice whose real purpose is to clear it) [L72, L73]; lure the king with the cheapest forcing move, a pawn push often enough because the square is already covered [L87, L22]; use the shape as a threat too: the same geometry wins material when he must give a piece to stop it [L83, L19]. Against it the cure is from L62: make luft and free one of the two blocked squares so the seat no longer fits [L62, L63]. `[C1 L100, C1 L101]`
+4. Limits: the planted queen is lost if the king can take her or a knight on a rear wheel can, so count captures on the front wheel before you play it [L17, L34]; a fitted shape without a helper is a check the king walks out of; if the bishop's line is blocked or the king has one free square the pattern collapses, so check both before sacrificing [L34, L17]; a queen planted on the front wheel with nothing covering her is a queen given away. `[C1 L100, C1 L101]`
 
 ## Examples
 
