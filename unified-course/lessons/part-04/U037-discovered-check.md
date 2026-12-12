@@ -8,288 +8,52 @@
 
 **Merges 12 source lessons:** C1 L81 *Discovered Check: The Check From The Piece That Stayed*; C1 L82 *Double Check: Two Checks, One Answer*; C1 L111 *The Smothered Mate Formula: The Queen Sacrifice After A Double Check*; C12 L43 *Double Check: Two Pieces, One Move*; C5 L80 *Discovered Check And Double Check*; C5 L86 *The Double Check*; C5 L87 *A Double Check In A Combination*; C5 L88 *Double Check And Hanging Pieces*; C5 L189 *The Double Check*; C8 L93 *Double Checks First*; C8 L151 *The Double Check Frees The Rook*; C8 L168 *The Double Check And The Quiet Mate On H3*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The definition that separates it from l80. `[C1 L81]`
-- That is why it is the strongest tactic in the module. `[C1 L81]`
-- The moving piece is free. `[C1 L81]`
-- It is also a defensive move. `[C1 L81]`
-- The mates come free with it. `[C1 L81]`
-- It needs preparation like everything else. `[C1 L81]`
-- And do not spend it for nothing. `[C1 L81]`
-- He cannot defend. `[C1 L82]`
-- So the whole tactic is about his exit squares. `[C1 L82]`
-- The moving piece often takes the escape square itself. `[C1 L82]`
-- The preparation is a lure. `[C1 L82]`
-- The sequence is five moves and every one is forced. `[C1 L111]`
-- The pre-conditions are exact. `[C1 L111]`
-- The double check is the engine. `[C1 L111]`
-- The queenside mirror is the same five moves. `[C1 L111]`
-- And it is a winning move in a lost position. `[C1 L111]`
-- Two pieces check at once. `[C12 L43]`
-- The king must move. `[C12 L43]`
-- Only king moves are legal. `[C12 L43]`
-- The moving piece is safe. `[C12 L43]`
-- A double check is often the first move of a mate. `[C12 L43]`
-- Even a promotion can give it. `[C12 L43]`
-- A discovered check is two attacks in one move. `[C5 L80]`
-- A double check is the strongest form. `[C5 L80]`
-- No block and no capture can help him. `[C5 L80]`
-- The moving piece can be given away. `[C5 L80]`
-- The king is driven to a worse square. `[C5 L80]`
-- The sacrifice often comes first. `[C5 L80]`
-- The same move can also cover a square. `[C5 L80]`
-- In a double check the king must move. `[C5 L86]`
-- That gives you a free hand. `[C5 L86]`
-- The double check usually comes from a discovery. `[C5 L86]`
-- The pawn wall is the usual target. `[C5 L86]`
-- The mating square is the one the king left. `[C5 L86]`
-- The order matters. `[C5 L86]`
-- A double check can save a lost position. `[C5 L86]`
-- The double check is the top of the list. `[C5 L87]`
-- It often comes after a sacrifice. `[C5 L87]`
-- The king drives into its own pieces. `[C5 L87]`
-- The defender's piece on the file cannot help. `[C5 L87]`
-- The last move is usually a quiet mate. `[C5 L87]`
-- The pattern repeats. `[C5 L87]`
-- Calculate it to the end. `[C5 L87]`
-- A double check lets your pieces hang. `[C5 L88]`
-- The king is the only piece that must move. `[C5 L88]`
-- The check can also protect your own piece. `[C5 L88]`
-- The king is dragged along the board. `[C5 L88]`
-- The rook and the other rook work as a pair. `[C5 L88]`
-- The mate is often on the square the king just left. `[C5 L88]`
-- The position is not lost while the checks last. `[C5 L88]`
-- The king cannot block. `[C5 L189]`
-- It is the strongest check. `[C5 L189]`
-- Your queen can stand in front. `[C5 L189]`
-- It often comes from a discovery. `[C5 L189]`
-- Use it to gain a tempo. `[C5 L189]`
-- It leads to the mate. `[C5 L189]`
+## Discovered check
 
-## The concept, point by point
+1. In a discovered check the check comes from the piece whose line has been opened: you move one piece and the piece behind it gives check (in a discovered attack the moving piece was the one that checked). It is two attacks in one move - the moving piece and the piece behind both act - and the strongest tactic in this module: he must deal with the check with his king, and your moving piece can do anything at all - take a queen, take a rook, block his check, give mate. `[C1 L81, C5 L80]`
+2. The moving piece is free: choose its square by what it wins, not by whether it attacks. A discovered check that comes with a capture is a piece for nothing, so prefer the version where the moving piece takes or blocks something - a free piece and a check at once is the whole idea. The mates come free with it too: discovered check plus an escape square taken away is mate, and the basic mating patterns supply the finishers. `[C1 L81]`
+3. It is also a defensive move: when you are in check, a piece that steps between can open your own line at the same time - answer and counter in one move. `[C1 L81]`
+4. It needs preparation like everything else: the king must be on the line, the line must be clear behind your piece, and the moving piece must have a square that wins something; lure the king onto the line if he is not there yet. Before any move, look along your bishops, rooks and queens: a king at the end of the line with one of your own pieces in between is a discovered check waiting. Count the escape squares before you move the curtain - the check is worth what the follow-up wins, and that is decided by where his king can go. `[C1 L81]`
+5. Use it as the conversion in a winning position: check, king moves, you take the piece, check again - endgames with a king on an open file are full of these. Do not spend it for nothing: a discovered check that gains a tempo and nothing else can be worse than a quiet developing move (the lecture makes the point with an unnecessary check). It can be a blunder the moment the moving piece is the only defender of something - he answers with a capture that wins your piece - and it loses value if his king simply walks to a better square, so check that the escape is worse for him, not better. `[C1 L81]`
 
-1. THE DEFINITION THAT SEPARATES IT FROM L80 [→U036]: here the check comes from the piece whose line has been OPENED. You move one piece, and the piece behind it gives check. In L80 [→U036] the piece that moved was the one checking (L80 [→U036]). `[C1 L81]`
-2. THAT IS WHY IT IS THE STRONGEST TACTIC IN THE MODULE: he must deal with the check with his king, and your moving piece can do anything at all - take a queen, take a rook, block his check, give mate (L9 [→U010], L22 [→U101]). `[C1 L81]`
-3. THE MOVING PIECE IS FREE. Choose its square by what it WINS, not by whether it attacks: a discovered check that comes with a capture is a piece for nothing (L19 [→U022]). `[C1 L81]`
-4. IT IS ALSO A DEFENSIVE MOVE: when you are in check, a piece that steps between the check can open your own line at the same time - answer and counter in one move (L38 [→U045], L63 [→U196]). `[C1 L81]`
-5. THE MATES COME FREE WITH IT: discovered check plus an escape square taken away is mate, and the patterns of L12 [→U013]-L16 [→U015] supply the finishers (L16 [→U015], L12 [→U013]). `[C1 L81]`
-6. IT NEEDS PREPARATION LIKE EVERYTHING ELSE: the king must be ON the line, the line must be clear behind your piece, and the moving piece must have a square that wins something. Lure the king onto the line if he is not there yet (L41 [→U155], L38 [→U045]). `[C1 L81]`
-7. AND DO NOT SPEND IT FOR NOTHING. A discovered check that gains a tempo and nothing else can be worse than a quiet developing move - the lecture makes the point explicitly with an unnecessary check (L27 [→U105], G37 [→U135]). `[C1 L81]`
-8. IN A DOUBLE CHECK two of your pieces check the king at the same time. The move that creates it is usually a discovery: one piece steps aside and checks, while the piece behind it also checks (L80 [→U036], L81 [→U037]). `[C1 L82]`
-9. HE CANNOT DEFEND. Blocking stops one check, capturing one checker still leaves the other, and taking the piece that moved changes nothing - so the ONLY legal move is a king move (L9 [→U010]). `[C1 L82]`
-10. SO THE WHOLE TACTIC IS ABOUT HIS EXIT SQUARES. Count them before you play the double check: if there are none, it is mate (L13 [→U013], L16 [→U015]). `[C1 L82]`
-11. THE MOVING PIECE OFTEN TAKES THE ESCAPE SQUARE ITSELF: a knight that checks and covers the flight square at once is the commonest mate in this module (L8 [→U009], L16 [→U015]). `[C1 L82]`
-12. THE PREPARATION IS A LURE: sacrifice or check to drag the king onto the square where the double check mates - Qd8+ Rxd8, then the discovered double check arrives (L41 [→U155], L38 [→U045]). `[C1 L82]`
-13. IT IS THE SAFEST CHECK IN CHESS because there is no reply to calculate except the king's: no interposition, no capture, no counter-check. `[C1 L82]`
-14. THE SEQUENCE IS FIVE MOVES AND EVERY ONE IS FORCED: Nf7+ Kg8, Nh6+ (double check) Kh8, Qg8+ Rxg8, Nf7 mate. Nothing in it is optional for either side (L82 [→U037], L22 [→U101]). `[C1 L111]`
-15. THE PRE-CONDITIONS ARE EXACT: he has castled, the squares beside the king (g7, h7) are occupied by his own pieces, the rook can reach g8, and f7 is EMPTY - no pawn, no piece (L62 [→U197], L35 [→U024]). `[C1 L111]`
-16. YOUR QUEEN MUST STAND ON THE LONG DIAGONAL with a clear path to g8. The lecture's exercises each begin by finding that diagonal: Qb3, Qa2, and the check is the threat that starts everything (L72 [→U181], Q28 [→U184]). `[C1 L111]`
-17. THE DOUBLE CHECK IS THE ENGINE: on h6 the knight checks and the queen checks, so the king must go to the corner - the one square where the sacrifice works (L82 [→U037], L13 [→U013]). `[C1 L111]`
-18. THE KNIGHT ON h6 GUARDS g8, which is what makes the queen sacrifice legal: the rook cannot refuse, and the knight returns to f7 (L31 [→U140], L19 [→U022]). `[C1 L111]`
-19. THE QUEENSIDE MIRROR IS THE SAME FIVE MOVES: Nc7+ Kb8, Na6+ (double check) Kb8, Qb8+ Nxb8 or Rxb8, Nc7 mate (L49 [→U146], L43 [→U199]). `[C1 L111]`
-20. AND IT IS A WINNING MOVE IN A LOST POSITION: the lecture plays it while his own mate is one move away, because the whole line is forced (L86 [→U057], L34 [→U229]). `[C1 L111]`
-21. TWO PIECES CHECK AT ONCE. One piece moves and checks; it also opens the line of a second piece that checks. `[C12 L43]`
-22. THE KING MUST MOVE. A double check cannot be blocked, because one block stops only one of the two lines. It cannot be captured, because both pieces would have to disappear. `[C12 L43]`
-23. ONLY KING MOVES ARE LEGAL. This makes the double check the most forcing check in chess. `[C12 L43]`
-24. THE MOVING PIECE IS SAFE. It often stands next to the enemy king and cannot be taken. `[C12 L43]`
-25. A DOUBLE CHECK IS OFTEN THE FIRST MOVE OF A MATE. The king runs to a square where the second wave hits. `[C12 L43]`
-26. EVEN A PROMOTION CAN GIVE IT. A new queen checks along a line and the rook behind it checks along the rank. `[C12 L43]`
-27. A DISCOVERED CHECK IS TWO ATTACKS IN ONE MOVE. The moving piece and the piece behind it both hit the king. `[C5 L80]`
-28. A DOUBLE CHECK IS THE STRONGEST FORM. Both pieces give check, so he can only answer with a king move. `[C5 L80]`
-29. NO BLOCK AND NO CAPTURE CAN HELP HIM. One move cannot stop two checks. `[C5 L80]`
-30. THE MOVING PIECE CAN BE GIVEN AWAY. In a double check its own safety does not matter. `[C5 L80]`
-31. THE KING IS DRIVEN TO A WORSE SQUARE. Each double check costs him a square. `[C5 L80]`
-32. THE SACRIFICE OFTEN COMES FIRST. You give material to put the second piece on the line. `[C5 L80]`
-33. THE SAME MOVE CAN ALSO COVER A SQUARE. Then the mate follows on the next move. `[C5 L80]`
-34. IN A DOUBLE CHECK THE KING MUST MOVE. Only a king move can answer two checks, so no other reply is legal. `[C5 L86]`
-35. THAT GIVES YOU A FREE HAND. You may give the checking piece away, since its safety does not matter. `[C5 L86]`
-36. THE DOUBLE CHECK USUALLY COMES FROM A DISCOVERY. One piece moves and the other is uncovered. `[C5 L86]`
-37. THE PAWN WALL IS THE USUAL TARGET. Take a pawn in front of the king with a check. `[C5 L86]`
-38. THE MATING SQUARE IS THE ONE THE KING LEFT. Note it before you check. `[C5 L86]`
-39. THE ORDER MATTERS. If you play the double check too early, the king walks back. `[C5 L86]`
-40. A DOUBLE CHECK CAN SAVE A LOST POSITION. If your pieces hang, look at it before you give up. `[C5 L86]`
-41. THE DOUBLE CHECK IS THE TOP OF THE LIST. It is the most forcing move on the board. `[C5 L87]`
-42. IT OFTEN COMES AFTER A SACRIFICE. The sacrifice opens the line, and the double check follows. `[C5 L87]`
-43. THE KING DRIVES INTO ITS OWN PIECES. Its own pieces block the squares it needs. `[C5 L87]`
-44. THE DEFENDER'S PIECE ON THE FILE CANNOT HELP. It is pinned or blocked by the check. `[C5 L87]`
-45. THE LAST MOVE IS USUALLY A QUIET MATE. The checks have done their work. `[C5 L87]`
-46. THE PATTERN REPEATS. The same net appears in many games under different names. `[C5 L87]`
-47. CALCULATE IT TO THE END. A double check that fails leaves you a piece down. `[C5 L87]`
-48. A DOUBLE CHECK LETS YOUR PIECES HANG. He cannot take them while his king is in check from two pieces. `[C5 L88]`
-49. THE KING IS THE ONLY PIECE THAT MUST MOVE. That is the rule that buys you the free hand. `[C5 L88]`
-50. THE CHECK CAN ALSO PROTECT YOUR OWN PIECE. The checking piece guards the one that looks loose. `[C5 L88]`
-51. THE KING IS DRAGGED ALONG THE BOARD. Each check takes one more square. `[C5 L88]`
-52. THE ROOK AND THE OTHER ROOK WORK AS A PAIR. One drives, and the other mates. `[C5 L88]`
-53. THE MATE IS OFTEN ON THE SQUARE THE KING JUST LEFT. Note it as you chase. `[C5 L88]`
-54. THE POSITION IS NOT LOST WHILE THE CHECKS LAST. Keep calculating instead of resigning. `[C5 L88]`
-55. TWO PIECES CHECK AT ONCE. The king must move, and nothing else answers a double check. `[C5 L189]`
-56. THE KING CANNOT BLOCK. There is no square that stops both checks. `[C5 L189]`
-57. IT IS THE STRONGEST CHECK. He has one answer only: the king moves. `[C5 L189]`
-58. YOUR QUEEN CAN STAND IN FRONT. The queen can be attacked and still be safe, because the check comes first. `[C5 L189]`
-59. IT OFTEN COMES FROM A DISCOVERY. One piece moves and the one behind checks too. `[C5 L189]`
-60. USE IT TO GAIN A TEMPO. A double check and a threat together win material. `[C5 L189]`
-61. IT LEADS TO THE MATE. Count the king's squares after the double check. `[C5 L189]`
-62. Several checks existed, and one was a double check. `[C8 L93]`
-63. A double check forces the king to move, because a block or a capture cannot stop two checks. That makes it the cheapest line on the list. `[C8 L93]`
-64. The queen check on g1 was wild, and it worked: it took the f2 square from the defender. `[C8 L93]`
-65. The knight then jumped to f2 and mated. The king was smothered by its own pieces. `[C8 L93]`
-66. The smothered mate is a known pattern, and the calculation finds it without knowing the name. `[C8 L93]`
-67. Put the double checks first, then the checks that take a square. `[C8 L93]`
-68. Three queen checks existed, and all were dropped: they gave the defender options, or they freed the defender's rook. `[C8 L151]`
-69. The queen capture on h7 was the move. The king had to take, and that made a double check. `[C8 L151]`
-70. A double check cannot be blocked or taken, so the king had to move. The queen could not interpose. `[C8 L151]`
-71. The capture also freed our rook on the h-file, and the rook and the bishop shared h8. The rook check on h8 mated. `[C8 L151]`
-72. So a capture with a double check gives the king one move and frees a line. `[C8 L151]`
-73. The spice is logic: open the rook's line and it mates. `[C8 L151]`
-74. The knight check on g3 made liberation spice, because the bishop was set free. The pin on g2 also made h3 weak. But White had nothing after that. `[C8 L168]`
-75. The enemy could take the knight, so both knight checks looked weak. `[C8 L168]`
-76. Then the captures were listed. The capture on h3 opened the diagonal to h1, so it carried liberation spice. `[C8 L168]`
-77. After the pawn took on h3, the knight check on f2 was a double check, and the knight could not be taken. `[C8 L168]`
-78. From there the knight capture on h3 was mate: a small, quiet mate. `[C8 L168]`
-79. So the capture came first, and the right check had to be chosen to use the opened line. `[C8 L168]`
+## Double check: the king must move
 
-## Process: how to apply it
+6. In a double check two of your pieces check the king at once. The move that creates it is usually a discovery: one piece moves and checks, and it opens the line of a second piece that also checks - even a promotion can give it, a new queen checking along a line while the rook behind it checks along the rank. Ask whether your move gives check with two pieces - look for the discovery that checks twice: when a discovery is available, check whether both pieces can check, because a double check is worth more than a discovered check - he loses the option of blocking. It is the strongest form, the top of the list and the most forcing move on the board. `[C5 L189, C1 L82, C12 L43, C5 L80, C5 L86, C5 L87]`
+7. He cannot defend. Blocking stops only one of the two lines (there is no square that stops both), capturing one checker still leaves the other, and taking the piece that moved changes nothing - so the only legal move is a king move. In a double check do not look for a defence for him: there is none, which makes it the safest check in chess - no interposition, no capture, no counter-check, no reply to calculate except the king's. The only exception to check: a capture of the piece that moved that also removes the other checker - rare, but always check it. `[C1 L82, C12 L43, C5 L80, C5 L86, C5 L189, C8 L93, C8 L151, C8 L168]`
+8. That gives you a free hand. The moving piece's safety does not matter: it often stands next to the enemy king and cannot be taken, you may give the checking piece away freely, your queen can stand in front, attacked and still safe, and your other pieces may hang, because he cannot take them while his king is in check from two pieces - the king is the only piece that must move. So in a double check do not count the moving piece, do not fear a piece attack, and do not stop because a piece hangs; when your piece is attacked or hangs, look for the (double) check first. The check can also protect your own piece - ask whether the checking piece guards the one that looks loose, and find the check that does. `[C12 L43, C5 L80, C5 L86, C5 L189, C5 L88]`
+9. A double check can save a lost position: if your pieces hang, look at it before you give up, and the position is not lost while the checks last - keep calculating instead of resigning. Use it to gain a tempo: a double check and a threat together win material. `[C5 L86, C5 L88, C5 L189]`
 
-1. Look for one of your pieces that blocks your own long-range piece. `[C12 L43]`
-2. Find a square where that blocker gives check itself. `[C12 L43]`
-3. Play it: both pieces now check the king. `[C12 L43]`
-4. Follow the forced king move and prepare the next check. `[C12 L43]`
-5. Count the material and the mate at the end. `[C12 L43]`
-6. Find the line between your piece and his king. `[C5 L80]`
-7. Move the blocking piece so that it also checks. `[C5 L80]`
-8. Note the king's forced square. `[C5 L80, C5 L86]`
-9. Deliver the mate with the piece that covers it. `[C5 L80, C5 L86]`
-10. Find the line where two of your pieces aim at the king. `[C5 L86]`
-11. Move the blocking piece with a check. `[C5 L86]`
-12. Find the sacrifice that opens the line to the king. `[C5 L87]`
-13. Give the double check. `[C5 L87]`
-14. Note the king's forced square and his blocking pieces. `[C5 L87]`
-15. Finish with the quiet mate. `[C5 L87]`
-16. Find the check that also guards your loose piece. `[C5 L88]`
-17. Note the square the king must go to. `[C5 L88]`
-18. Bring the second piece to the file or rank it left. `[C5 L88]`
-19. Mate on the square the king cannot cover. `[C5 L88]`
-20. Find your piece that can move and open a line. `[C5 L189]`
-21. Check that both pieces then attack the king. `[C5 L189]`
-22. Play it and count his one reply. `[C5 L189]`
-23. Mate or win the material. `[C5 L189]`
-24. List the checks and mark the double checks. `[C8 L93]`
-25. Play the double check first: the king must move. `[C8 L93]`
-26. Find the square the king is forced to. `[C8 L93]`
-27. Look for the check that takes the last square. `[C8 L93]`
-28. Mate. `[C8 L93]`
-29. Use the pattern only as a guide. `[C8 L93]`
-30. List the checks and drop the ones that free the defender. `[C8 L151]`
-31. Find the capture that gives a double check. `[C8 L151]`
-32. Play it and force the king to move. `[C8 L151]`
-33. Name the line the capture freed. `[C8 L151]`
-34. Mate on that line. `[C8 L151]`
-35. Confirm the double check is real. `[C8 L151]`
-36. List the checks and drop the ones the enemy can answer with a capture. `[C8 L168]`
-37. List the captures, and look for one that opens a line. `[C8 L168]`
-38. Play the capture that opens the line to the king. `[C8 L168]`
-39. Use the double check, so no piece can take your knight. `[C8 L168]`
-40. Look at the squares the opening made weak. `[C8 L168]`
-41. Mate with the piece that reaches them. `[C8 L168]`
+## The whole tactic is about his exit squares
 
-## Tips
+10. Count the king's squares, not his blocks, before you play the double check - list them one by one, including captures of your pieces; if there are none, it is mate. The king is driven to a worse square, each double check costing him a square and dragging him along the board, and he often drives into his own pieces, which block the squares he needs. The double check is often the first move of a mate: the king runs to a square where the second wave hits, and the mate is often on the square the king just left - note it before and as you chase. After the forced king move, look for the second check at once. `[C1 L82, C5 L189, C5 L80, C5 L88, C5 L87, C12 L43, C5 L86]`
+11. The moving piece often takes the escape square itself: a knight that checks and covers the flight square at once is the commonest mate in this module. Use the knight for double checks - it checks from squares a line piece cannot see while covering two or three flight squares, which is exactly what a mate needs. The same move can cover a square, and then the mate follows next move. The last move is usually a quiet mate, the checks having done their work, and the defender's piece on the file cannot help, being pinned or blocked by the check. `[C1 L82, C12 L43, C5 L80, C5 L87]`
+12. The preparation is a lure or a sacrifice: sacrifice or check to drag the king onto the square where the double check mates (Qd8+ Rxd8, then the discovered double check arrives), or give material to open the line or put the second piece on it. The pawn wall is the usual target - take a pawn in front of the king with a check (with the king on g8, take h7 with check). The square the piece leaves must be empty after it goes; that is the whole point. The order matters: played too early, the double check lets the king walk back. `[C1 L82, C5 L80, C5 L87, C12 L43, C5 L86]`
+13. The rooks work as a pair: one drives and the other mates. When the king is on h8, the h-file and the seventh rank are the tools: bring the second piece to the file or rank the king left and mate on the square the king cannot cover. `[C5 L88]`
+14. The pattern repeats: the same net appears in many games under different names, so look for the double check first in every position, but calculate it to the end, because a double check that fails leaves you a piece down, and a combination that needs three checks is fragile - check his first reply before you start. `[C5 L87]`
+15. Defending: there is nothing to do on the move, so prevent it earlier by keeping your king off the lines where a discovery is possible. `[C1 L82]`
 
-1. In a double check, do not look for a defence: there is none. `[C12 L43]`
-2. The moving piece is usually a knight, because a knight checks from squares that a line piece cannot see. `[C12 L43]`
-3. The square the piece leaves must be empty after it goes; that is the whole point. `[C12 L43]`
-4. After the forced king move, look for the second check at once. `[C12 L43]`
-5. A double check that wins nothing is still a good tempo: the king loses its castled shelter. `[C12 L43]`
-6. Ask if your move gives check with two pieces. `[C5 L80]`
-7. In a double check, do not count the moving piece. `[C5 L80]`
-8. Check the king's squares after the double check. `[C5 L80]`
-9. Ask if two of your pieces would give check. `[C5 L86]`
-10. Give the checking piece freely. `[C5 L86]`
-11. Note the square the king must use. `[C5 L86]`
-12. Look for the double check first in every position. `[C5 L87]`
-13. Note the square his own piece blocks. `[C5 L87]`
-14. Follow the checks to the mate. `[C5 L87]`
-15. Do not stop because a piece hangs. `[C5 L88]`
-16. Ask if the check also protects that piece. `[C5 L88]`
-17. Follow the king and note the squares it leaves. `[C5 L88]`
-18. Look for the discovery that checks twice. `[C5 L189]`
-19. Count the king's squares, not his blocks. `[C5 L189]`
-20. Do not fear a piece attack when the check is double. `[C5 L189]`
-21. A double check cannot be blocked. `[C8 L93, C8 L151]`
-22. The king must move after a double check. `[C8 L93]`
-23. A queen offer can take a defender off a square. `[C8 L93]`
-24. Patterns help, but calculation is enough. `[C8 L93]`
-25. A capture can free your own rook. `[C8 L151]`
-26. The h-file is a mating file. `[C8 L151]`
-27. A check that frees the defender is a loss. `[C8 L151]`
-28. A pawn capture can open a long diagonal. `[C8 L168]`
-29. A double check cannot be met by a capture. `[C8 L168]`
-30. The quiet mate is easy to miss. `[C8 L168]`
-31. Choose the check that uses the opened line. `[C8 L168]`
+## Limits
 
-## When to use it
+16. A double check is not automatically strong. The question is where the king goes: if it walks out to a good or safe square and your pieces are then loose, the tactic has cost you two pieces for a check and helped him; if every flight square is safe and your second wave never comes, the move has won a tempo and nothing more - and a double check that wins nothing is still a good tempo when the king loses its castled shelter. A double check that drives the king to a good square is worth less than a quiet move, and a hanging piece can also be the bait that loses the game, so check that the checks keep coming. Count the material at the end of the line, not at the first check, and check where the king lands before you give the piece. `[C1 L82, C12 L43, C5 L80, C5 L86, C5 L189, C5 L88, C8 L93]`
 
-1. Before any move, look along your bishops, rooks and queens: is a king at the end of the line, with one of your own pieces standing in between? That is a discovered check waiting (L35 [→U024], L43 [→U199]). `[C1 L81]`
-2. Count the escape squares BEFORE you move the curtain: the check is worth what the follow-up wins, and that is decided by where his king can go (L19 [→U022], L13 [→U013]). `[C1 L81]`
-3. Prefer the version where the moving piece takes something or blocks something - a free piece and a check at once is the whole idea (L22 [→U101]). `[C1 L81]`
-4. Use it as the conversion in a winning position: check, king moves, you take the piece, check again. Endgames with a king on an open file are full of these (L60 [→U218], L61 [→U206]). `[C1 L81]`
-5. When a discovery is available, check whether BOTH pieces can check: a double check is worth more than a discovered check, because he loses the option of blocking (L81 [→U037]). `[C1 L82]`
-6. Before you play it, list his king's squares one by one - including captures of your pieces. A double check that lets the king escape to a better square has helped him (L34 [→U229]). `[C1 L82]`
-7. Use the knight for double checks: it checks while covering two or three flight squares, which is exactly what a mate needs (L8 [→U009], L16 [→U015]). `[C1 L82]`
-8. Defending: there is nothing to do on the move - so prevent it earlier, by keeping your king off the lines where a discovery is possible (L30 [→U030]). `[C1 L82]`
-9. Learn the five moves as one unit; then in a game you only have to notice the four pre-conditions, not calculate anything (L43 [→U199], L35 [→U024]). `[C1 L111]`
-10. Use the queen check (Qb3/Qa2) to gain the tempo you need when the knight is not yet on f7 - the check buys the move (L22 [→U101], L74 [→U183]). `[C1 L111]`
-11. Check f7 (c7) is empty before you start: that one detail decides whether the pattern exists at all (L35 [→U024], L34 [→U229]). `[C1 L111]`
-12. Keep the pattern in mind when you are losing: it is the fastest forced mate in club chess, and it appears in positions that look resigned (L86 [→U057], L16 [→U015]). `[C1 L111]`
-13. When your own piece sits on the line of your bishop, rook or queen. `[C12 L43]`
-14. When the enemy king is on the edge and its flight squares are few. `[C12 L43]`
-15. When a sacrifice lures the king to a square where the double check hits hardest. `[C12 L43]`
-16. When your bishop and rook point at the king, move the bishop. `[C5 L80]`
-17. When he must move the king, look at the squares it loses. `[C5 L80]`
-18. When the double check is ready, give the piece freely. `[C5 L80]`
-19. When only one check is possible, look for the mate net instead. `[C5 L80]`
-20. When the king is on g8, take h7 with check. `[C5 L86]`
-21. When your pieces hang, look for the double check. `[C5 L86]`
-22. When the second check follows a pawn move, use it. `[C5 L86]`
-23. When the king must move, count the squares it leaves. `[C5 L86]`
-24. When his king is hedged by his own pieces, use them against him. `[C5 L87]`
-25. When a rook can be given on f2, calculate it. `[C5 L87]`
-26. When the g-file is half open, look at the king. `[C5 L87]`
-27. When the checks run out, look for the mate in one. `[C5 L87, C5 L88]`
-28. When your piece hangs, look for the check first. `[C5 L88]`
-29. When two rooks can join, one drives and one mates. `[C5 L88]`
-30. When the king is on h8, the h-file and the seventh rank are the tools. `[C5 L88]`
-31. When your piece is attacked and the check is stronger. `[C5 L189]`
-32. When a discovery is ready. `[C5 L189]`
-33. When his king has few squares. `[C5 L189]`
-34. When you must gain one tempo. `[C5 L189]`
-35. A double check exists: calculate it first. `[C8 L93]`
-36. The king is short of squares: mate with a knight. `[C8 L93]`
-37. A piece guards the mate square: give a queen for it. `[C8 L93]`
-38. The pattern looks familiar: still calculate. `[C8 L93]`
-39. Two of your pieces give check at once: the king must move. `[C8 L151]`
-40. A capture opens your rook's file: play it. `[C8 L151]`
-41. The defender has options: drop that check. `[C8 L151]`
-42. The mate is on h8: take it. `[C8 L151]`
-43. Your check can be taken: look at the captures. `[C8 L168]`
-44. A pawn moves off the diagonal: look at h1. `[C8 L168]`
-45. The double check is free: take it. `[C8 L168]`
-46. The mate is small and quiet: play it. `[C8 L168]`
+## Process and cues
 
-## Limits, exceptions and contrary cases
+17. Find the line where two of your pieces aim at the king - one of your pieces that blocks your own long-range piece and can move to open a line; find a square where that blocker gives check itself; check that both pieces then attack the king; play it (move the blocking piece with a check); note the king's forced square and his blocking pieces and count his one reply; follow the forced king move and prepare the next check; deliver the quiet mate with the piece that covers the square, or win the material, counting material and mate at the end. `[C12 L43, C5 L80, C5 L86, C5 L87, C5 L189]`
+18. Use it when your own piece sits on the line of your bishop, rook or queen (when your bishop and rook point at the king, move the bishop); when a discovery is ready; when the enemy king is on the edge or has few flight squares; when he must move the king - look at and count the squares it leaves; when the second check follows a pawn move; when his king is hedged by his own pieces - use them against him; when a rook can be given on f2, calculate it; when the g-file is half open, look at the king; when the checks run out, look for the mate in one; and when only one check is possible, look for the mate net instead. `[C12 L43, C5 L80, C5 L86, C5 L87, C5 L189]`
 
-1. A discovered check can be a blunder the moment the moving piece is the only defender of something: check him, and he answers with a capture that wins your piece (L30 [→U030], L17 [→U023]). And it loses value if his king simply walks to a better square - check that the escape is worse for him, not better (L34 [→U229]). `[C1 L81]`
-2. A double check is not automatically strong: if his king walks out and your pieces are then loose, the tactic has cost you two pieces for a check (L17 [→U023], L19 [→U022]). And it can be met by capturing the piece that moved IF that capture removes the other checker too - rare, but always check it. `[C1 L82]`
-3. A pawn on f7, or a queen without a clear diagonal, and the sequence dies at move one - the pre-conditions are not suggestions (L34 [→U229], L72 [→U181]). And with g7/h7 free the king walks out instead of suffocating (L62 [→U197]). `[C1 L111]`
-4. A double check that costs a piece without a follow-up is only a check. The king must move, so the question is where it goes. If every flight square is safe and your second wave never comes, the move has won a tempo and nothing more. Count the material at the end of the line, not at the first check. `[C12 L43]`
-5. A double check that drives the king to a good square is worth less than a quiet move. Check where the king lands. `[C5 L80]`
-6. A double check that frees his king is a waste. Check where the king lands before you give the piece. `[C5 L86]`
-7. A combination that needs three checks to work is fragile. Check his first reply before you start it. `[C5 L87]`
-8. A hanging piece can also be the bait that loses the game. Check that the checks keep coming before you leave it there. `[C5 L88]`
-9. A double check that drives his king to a safe square helps him. Count where he lands before you play it. `[C5 L189]`
-10. A double check can also put the king on a good square, and the pattern may not fit. The transcript's line mates at once. When the king reaches a safe square, the checks have gained only a tempo. `[C8 L93]`
-11. A double check can still leave the king a good square, and the freed rook may face a block. The transcript's line mates at once. When the king has a square and a defender on the file, the capture is a piece for nothing. `[C8 L151]`
-12. The enemy may decline the capture and close the diagonal, and the double check may leave your knight hanging after the king moves. Count the replies. `[C8 L168]`
+## The smothered-mate sequence (course 1)
+
+19. The sequence is five moves and every one is forced: Nf7+ Kg8, Nh6+ (double check) Kh8, Qg8+ Rxg8, Nf7 mate - nothing in it is optional for either side. The double check is the engine: on h6 the knight and the queen both check, so the king must go to the corner, the one square where the sacrifice works; the knight on h6 guards g8, which makes the queen sacrifice work - the rook cannot refuse - and the knight returns to f7. The queenside mirror is the same five moves: Nc7+ Kb8, Na6+ (double check) Kb8, Qb8+ Nxb8 or Rxb8, Nc7 mate. `[C1 L111]`
+20. The pre-conditions are exact: he has castled, the squares beside the king (g7, h7) are occupied by his own pieces, the rook can reach g8, f7 (c7) is empty - no pawn, no piece - and your queen stands on the long diagonal with a clear path to g8. The lecture's exercises each begin by finding that diagonal (Qb3, Qa2), and the queen check is the threat that starts everything, buying the tempo when the knight is not yet on f7. Check f7 is empty first: that one detail decides whether the pattern exists. A pawn on f7, or a queen without a clear diagonal, and the sequence dies at move one; with g7 and h7 free the king walks out instead of suffocating. `[C1 L111]`
+21. Learn the five moves as one unit, so in a game you only have to notice the pre-conditions, not calculate. It is a winning move in a lost position - the lecture plays it while its own king is one move from mate, because the whole line is forced - and the fastest forced mate in club chess, appearing in positions that look resigned, so keep it in mind when you are losing. `[C1 L111]`
+
+## Course 8 positions
+
+22. Smothered mate by calculation: several checks existed and one was a double check - the cheapest line on the list, because the king must move. The queen check on g1 was wild and it worked: it took the f2 square from the defender (a queen offer can take a defender off a square - when a piece guards the mate square, give a queen for it), and the knight jumped to f2 and mated, the king smothered by its own pieces. The smothered mate is a known pattern, but the calculation finds it without the name: patterns help and guide, but calculation is enough, so still calculate when a pattern looks familiar. Put the double checks first, then the checks that take a square: list the checks and mark the double checks, play the double check first, find the king's forced square, look for the check that takes the last square, and mate - with a knight when the king is short of squares. The transcript's line mates at once. `[C8 L93]`
+23. Qxh7+: three queen checks existed and all were dropped - they gave the defender options or freed his rook, and a check that frees the defender is a loss. The queen capture on h7 forced the king to take, making a double check; the queen could not interpose, and the capture freed our rook on the h-file, which shared h8 with the bishop, so Rh8 mated - the h-file is a mating file. A capture with a double check gives the king one move and frees a line; the spice is logic: open the rook's line and it mates. List the checks and drop those that free the defender, find the capture that gives a double check, confirm it is real, name the line it freed and mate on it. A double check can still leave the king a good square and the freed rook may face a block: when the king has a square and a defender on the file, the capture is a piece for nothing. `[C8 L151]`
+24. Capture first, then the double check: the knight check on g3 had liberation spice (it set the bishop free, and the pin on g2 made h3 weak) but White had nothing after it, and the enemy could take the knight, so both knight checks looked weak. The capture on h3 opened the diagonal to h1 and carried liberation spice (a pawn capture can open a long diagonal); after the pawn took on h3, the knight check on f2 was a double check and the knight could not be taken, and Nxh3 was a small, quiet mate - easy to miss. List the checks and drop those answered by a capture, list the captures and play the one that opens the line to the king, choose the check that uses the opened line, look at the squares it made weak and mate with the piece that reaches them. The enemy may decline the capture and close the diagonal, and the double check may leave your knight hanging after the king moves, so count the replies. `[C8 L168]`
 
 ## Examples
 
