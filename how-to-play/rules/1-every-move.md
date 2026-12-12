@@ -433,71 +433,9 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U048](../../unified-course/lessons/part-04/U048-trapped-piece.md) Trapping a piece
 
-- A PIECE WITH NO RETREAT SQUARE IS LOST WITHOUT A CAPTURE. Count its escape squares before you call it won. `[C5 L26]`
-- A PAWN MOVE CAN TAKE THE LAST SQUARE. The pawn is the cheapest piece to spend on a trap. `[C5 L26]`
-- A FORM PAWN NEAR HIS KING IS WORTH A PIECE. It supports the attack and cannot be taken without opening the king. `[C5 L26]`
-- THE TRAP IS QUIET. It works by taking squares over two or three moves, not by force. `[C5 L26]`
-- THE DEFENDER MUST HAVE NO COUNTERPLAY. A trap that allows checks against you is not a trap. `[C5 L26]`
-- COUNT THE MATERIAL AT THE END. The trapped piece is worth more than the pawns spent on it. `[C5 L26]`
-- A PIECE CAN BE MATED. Take its squares away and it has no move, just like a king. `[C5 L143]`
-- TAKE THE EXITS FIRST. Each move closes one square that the piece needs. `[C5 L143]`
-- CHECKS DO THE WORK. A check or a double attack pushes his pieces to the squares you want. `[C5 L143]`
-- GREED IS THE CAUSE. A piece that went hunting for a pawn often has no way back. `[C5 L143]`
-- THE TRAP NEEDS A GUARD. Your piece that closes the last square must be safe. `[C5 L143]`
-- HE CAN GIVE THE PIECE UP. If he drops the piece for something, count the material first. `[C5 L143]`
-- THEN TAKE IT. A trapped piece is a won piece, so collect it at the right moment. `[C5 L143]`
-- BUILD A NET, NOT A TRICK. Square by square you close the roads of one piece. `[C5 L144]`
-- THE THREAT COMES FIRST. Make the trap a threat, so he must answer it. `[C5 L144]`
-- HE MAY MOVE THE PIECE AWAY. Then count the material you win there instead. `[C5 L144]`
-- THE ESCAPE SQUARE IS THE KEY. Look for the one square that saves it. `[C5 L144]`
-- A CHECK CAN CLOSE IT. The check forces the piece to stay where you want. `[C5 L144]`
-- THE NET IS LIKE A MATE. Same process, other target: take the squares, then strike. `[C5 L144]`
-- DO NOT LOSE TIME. A trap that needs three quiet moves usually fails. `[C5 L144]`
-- A QUEEN CAN BE MATED LIKE A KING. Take away every square and she is lost. `[C5 L249]`
-- FIND HER COMMON SQUARES. The lecture calls them common squares. `[C5 L249]`
-- REMOVE THE SQUARE FIRST. A bishop sacrifice takes one escape. `[C5 L249]`
-- THEN CLOSE THE OTHERS. A rook cuts the remaining line. `[C5 L249]`
-- THE NET NEEDS A LAST MOVE. One more check wins the trapped piece. `[C5 L249]`
-- THE OPPONENT OFTEN RESIGNS. A trapped queen ends the game. `[C5 L249]`
-- THIS IS THE SAME SKILL AS MATE. Squares, not pieces, are the target. `[C5 L249]`
-- A PIECE IS TRAPPED WHEN ITS SQUARES ARE COVERED, not when it is attacked: a knight with eight jumps and no safe one has no moves at all. `[C3 L27]`
-- THE COUNT IS EVERY SQUARE THE PIECE CAN REACH, with the pawn or piece that covers each one, and the count is the whole plan. `[C3 L27]`
-- THE ROOK LIFT ALONG THE RANK THE PIECE NEEDS is the routine finish, and it is usually made by the rook that has no file. `[C3 L27]`
-- THE FILE IS NOT ALWAYS THE POINT. The win comes from the rank behind the trapped piece, where a rook cuts it off from the rest of the board. `[C3 L27]`
-- THE PAWNS ARE THE CAGE. A pawn move that removes one square is worth more than a piece that attacks the trapped piece directly. `[C3 L27]`
-- A TRAPPED PIECE STILL COSTS ITS OWNER MOVES, and those moves are the real profit even before anything is taken. `[C3 L27]`
-- 6...Qb6 was the mistake; the lecture says 6...e6 or 6...Be6 equalised. `[C6 L98]`
-- 7.cxd5 7...Qxb2 8.Rc1 makes it worse: the queen has no safe square. `[C6 L98]`
-- 8...Nb4 9.Na4 is the trap, and the lecture calls it home preparation. `[C6 L98]`
-- 9...Qxa2 10.Bc4 and 11.Nf3 cut off the queen's retreat. `[C6 L98]`
-- 11...Bxf3 12.gxf3 keeps her on a3 with no way home. `[C6 L98]`
-- 13.Rc3 13...Nd3+ 14.Qxd3 14...Qd6 15.Nc5 wins the queen, and Black resigned. `[C6 L98]`
-- The lecture says the idea came from Paczynski's column after the 1933 match, so it was prepared. `[C6 L98]`
-- 4.Qb3 5.dxc5 6.Bg5 repeat the bind, and the lecture says 6...g5 was the energetic reply. `[C6 L114]`
-- 7...g5 8.Bg3 8...Ne4 9.e3 9...Bxc3+ 10.bxc3 leave White with doubled c-pawns and the bishop pair. `[C6 L114]`
-- 12...e5 13...d6 14...Bf5 and 15...Bg6 hold the centre. `[C6 L114]`
-- 16.f3 16...h5 17...h4 18...Ne6 and 19...g4 open the kingside. `[C6 L114]`
-- 20...gxf3 21.Nd5 21...Qg5 22.gxf3 and 22...Qg2 start the attack. `[C6 L114]`
-- 23...Qxh2 was greedy, and 26.Qd1 27.Be3 cut the queen off. `[C6 L114]`
-- 28.Nf2 28...Qe6 29.Bxg5+ 29...f6 30.Bxh4 and 31.Bg3 shut the queen in, and Black resigned. `[C6 L114]`
-- A TRAPPED PIECE HAS NO SQUARES; count them, do not feel the mate. `[C2 L46]`
-- THE QUEEN "RETREAT" THAT UNPINS IS A TRAP. `[C2 L46]`
-- THE ROOK ON THE SIXTH TAKES THE ESCAPE SQUARE AWAY. `[C2 L46]`
-- A WHOLE QUEEN FOR A ROOK AND A RUNNING PAWN IS A FAIR TRADE. `[C2 L46]`
-- THE a-PAWN IS NOT WORTH TAKING when it opens the b-file. `[C2 L46]`
-- THE GEOMETRY DECIDES: which piece has no square, which pawn no defender. `[C2 L46]`
-- A BAD BISHOP IS ONE WITH NO SQUARES, not one with pawns on its colour. `[C2 L54]`
-- SHUT IT IN WITH A PAWN MOVE THAT ALSO GAINS SPACE. `[C2 L54]`
-- THE BISHOP NEEDS A FUTURE SQUARE or it must be traded. `[C2 L54]`
-- DO NOT WIN A PAWN WITH A TRAPPED PIECE; the capture frees him. `[C2 L54]`
-- ATTACK ON THE SIDE WHERE THE PRISONER CANNOT HELP. `[C2 L54]`
-- A FIXED PAWN THAT SHUTS A BISHOP IN IS NOT A WEAKNESS. `[C2 L54]`
-- The opponent's last move, the bishop to e1, took a square away from their own queen. `[C8 L138]`
-- There were no checks and almost no captures. The capture on a5 lost the queen, so it was dropped. `[C8 L138]`
-- So the list went to the major threats, which include an attack on the queen. `[C8 L138]`
-- The bishop move to f6 attacked the queen. The queen had no square, because the bishop move had taken e1 from her, and our knight protected the attacking bishop. `[C8 L138]`
-- The queen was trapped and the material was won. `[C8 L138]`
-- So look at the square the opponent's last move took from their own piece. `[C8 L138]`
+- A piece with no retreat square is lost without a capture: it can be mated like a king, the same skill and process as mate with another target, squares rather than pieces being the target. A piece is trapped when its squares are covered, not when it is attacked (a knight with eight jumps and no safe one has no moves): count every square it can reach and the pawn or piece covering each, count them as you would the king's rather than feeling the mate, and the count is the whole plan; look at his piece, not his king. Build a net, not a trick: choose the piece, list its squares and close them one by one, each move closing one square it needs, the escape square being the key (find the one road out, the square that saves it, and close it with a check or threat; a check forces the piece to stay where you want, and checks or double attacks push his pieces to the squares you want). Make the trap a threat so he must answer it; it may work quietly over two or three moves of taking squares, but a trap needing three quiet moves usually loses time, so do not. A pawn move can take the last square and is the cheapest piece to spend: the pawns are the cage, and a pawn move removing one square is worth more than a piece attacking the trapped piece directly (when his bishop has one diagonal left, count the move that closes it; when a pawn can take the last square, take it). A pawn near his king is worth a piece, supporting the attack and untakeable without opening his king (check what it supports). The routine finish is a rook lift along the rank the piece needs, usually by the rook that has no file: the win often comes from the rank behind the trapped piece, a rook cutting it off from the rest of the board, rather than from the file (a rook on the sixth takes the escape square; a bishop can cut a diagonal; a rook can cut the file). The trap needs a guard: the piece closing the last square must be safe, the defender must have no counterplay (look at his checks first, since a trap allowing checks against you is not a trap), and with the bishop pair against one bishop, trade off the bishop that would guard the trapped piece. Greed is the cause: a piece hunting a pawn, deep in your half, far from its own pawns, often has no way back (a queen far from home with two or three squares: list her escape squares, which the lecture calls her common squares, remove the one she needs most, by a bishop sacrifice if necessary, cut the rest with a rook or bishop, and win her with one more check; a trapped queen ends the game and he often resigns). Before taking a pawn, ask which of your pieces will have no square after his reply, and beware a queen "retreat" that unpins, itself a trap. Do not take a trapped piece while one square is open; when it has no move, collect it at the right moment and gain the material at once. He may give the piece up or move it away for something, so count the material you win either way; a trapped piece is worth more than the pawns spent on it, and a whole queen for a rook and a running pawn is a fair trade. A trapped piece still costs its owner moves, the real profit even before anything is taken. When your own piece is trapped, spend a move on the pawns around it rather than on the piece; with a knight on the edge, count its escape squares before spending another move on it. Use the check first to hold a queening square; the a-pawn is not worth taking when it opens the b-file; when a target is defended twice, switch the rook to a different file rather than adding a third attacker; the geometry decides: which piece has no square, which pawn no defender. Limits: a piece with one road out is not trapped and leaves, your closing moves only losing time; a trapped piece often escapes by a sacrifice, a pawn move or a check, so it is a trap only when the escape loses more: calculate the escape first; a net that is not a threat or has no last move is only a threat, and he finds the square you left; a knight on the edge is not lost until the board is closed: in this game White's knight reached b5 and a7 in an open position with rooks on, and the exchange of bishops closed the squares behind it, while with an open centre and a bishop of the right colour it would have found b5-d6 and a good game; and a trap works only if the opponent can walk into it: in the 2011 game 25...axb5 and 28...fxg4 were small inaccuracies letting the advantage slip and 42.Rc7 won only because the king stood on e2 with d3 available (L46 p.10, p.11), so play the geometry, not the hope. `[C5 L26, C5 L143, C5 L144, C5 L249, C3 L27, C2 L46]`
+- A bad bishop is one with no squares, not one with pawns on its colour; it needs a future square or must be traded, so ask where yours will live in the ending, and if nowhere, change the structure. Shut his bishop in with a pawn move that also gains space (b4, g5); a fixed pawn that shuts a bishop in is not a weakness. Do not win a pawn with a trapped piece when the capture frees his game, and attack on the side where his imprisoned piece cannot help. Limit: the prisoner can be released: 30.Bc1 and 29.Rc1 kept the game close and White's h4 break had a tactical idea behind it, and the win needed a second weakness as well, the rook on a2 (L54 p.9, p.11). `[C2 L54]`
+- First game: 6...Qb6 was the mistake (6...e6 or 6...Be6 equalised); 7.cxd5 Qxb2 8.Rc1 made it worse, the queen having no safe square; 8...Nb4 9.Na4 is the trap, home preparation from Paczynski's column after the 1933 match, the queen having only a2 and a3; 9...Qxa2 10.Bc4 and 11.Nf3 cut off her retreat, 11...Bxf3 12.gxf3 kept her on a3 with no way home, and 13.Rc3 Nd3+ 14.Qxd3 Qd6 15.Nc5 won the queen, Black resigning. Method: look at his last move and what it leaves undefended, open the centre while his king is still there, take the pawn that pulls his queen far from home, cut off her squares one by one and bring the rook to the file behind her. Second game: 4.Qb3, 5.dxc5 and 6.Bg5 repeat a bind that worked before, and 6...g5 was the energetic pawn move breaking it; 7...g5 8.Bg3 Ne4 9.e3 Bxc3+ 10.bxc3 left White doubled c-pawns and the bishop pair (accept doubled pawns for the bishop pair; use it when his pawns are doubled and your bishop has squares); 12...e5, 13...d6, 14...Bf5 and 15...Bg6 held the centre with pawns and the bishop on g6; 16.f3 h5, 17...h4, 18...Ne6 and 19...g4 opened the kingside, and 20...gxf3 21.Nd5 Qg5 22.gxf3 Qg2 started the attack on the h-file, but 22...Qg2 went too deep and 23...Qxh2 was greedy: 26.Qd1 and 27.Be3 cut her off from the centre, 28.Nf2 trapped her, 28...Qe6 29.Bxg5+ f6 30.Bxh4 and 31.Bg3 shut her in, and Black resigned (do not take the h2 pawn when the queen has no way out). Third: the opponent's last move, the bishop to e1, took a square from their own queen, a downside and so a spice: name the square his last move took away; with no checks and almost no captures (the capture on a5 lost the queen and was dropped), go to the major threats, which include an attack on the queen: the bishop move to f6 attacked her, she had no square because e1 was taken, and the knight protected the attacking bishop (attack the queen with a protected piece; when she has one square, cover it), so she was trapped and the material won; then evaluate the position after the win. Limits: trapping a queen needs every square covered: with one retreat open and guarded, the pawn you took is just a pawn and your own king is the one in the centre; a queen hunt giving her a flight square through the centre with his rooks active loses time and opens your king; and a trappable queen can be freed by a pawn move or check, or the attacker taken, so check her escape squares before you attack. `[C6 L98, C6 L114, C8 L138]`
 
 ## [U049](../../unified-course/lessons/part-04/U049-undermining.md) Undermining
 
