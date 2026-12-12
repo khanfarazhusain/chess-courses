@@ -8,405 +8,54 @@
 
 **Merges 17 source lessons:** C5 L20 *Sacrifice, Then Support The Mate*; C5 L31 *The Sacrifice That Opens The Mate*; C5 L67 *Building The Mating Net*; C5 L68 *Remove The Escape Squares*; C5 L175 *Contain The King*; C5 L176 *Mate By Force*; C5 L177 *Weave The Mating Net*; C5 L195 *The Support Mate By Force*; C5 L196 *No Escape Squares, So Hunt The Mate*; C5 L201 *The Anson'S Mate By Force*; C5 L250 *The King Lacking Air*; C6 L52 *Take The Escape Squares Before The Mate*; C2 L15 *The Checkmate Engineer: Remove The Escape Squares*; C8 L40 *Keep Looking After The Queen Goes*; C8 L86 *Two Paths To The Same Mate*; C8 L230 *Pick The Clearest Of Many Checks*; C8 L235 *The Two Pawns That Guarded One Square*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A support mate needs two pieces on one square. `[C5 L20]`
-- The queen sacrifice is the commonest way to clear the square. `[C5 L20]`
-- Count the king's squares, not the material. `[C5 L20]`
-- A knight on the rim covers fewer squares. `[C5 L20]`
-- The last move of the combination is a quiet mate. `[C5 L20]`
-- The pattern has a name, so you can reuse it. `[C5 L20]`
-- A sacrifice that forces one reply is a calculation, not a guess. `[C5 L31]`
-- The sacrifice usually takes a pawn that guarded a square. `[C5 L31]`
-- A double check cannot be blocked or taken. `[C5 L31]`
-- The mate pattern comes after the forcing moves. `[C5 L31]`
-- The mating piece is often the bishop or the knight. `[C5 L31]`
-- The win is clear when only one move is legal. `[C5 L31]`
-- Checkmating is the art of taking squares. `[C5 L67]`
-- The net is built with checks. `[C5 L67]`
-- The king is driven down the board. `[C5 L67]`
-- The queen sacrifice often opens the net. `[C5 L67]`
-- No square is given back. `[C5 L67]`
-- The bishop holds the diagonals. `[C5 L67]`
-- The mate is usually simple at the end. `[C5 L67]`
-- The king's squares are the real target. `[C5 L68]`
-- A check can give him a square. `[C5 L68]`
-- The common square is not enough. `[C5 L68]`
-- The sacrifice must keep the king in place. `[C5 L68]`
-- The edge of the board is a defender. `[C5 L68]`
-- The pawns around the king are part of the net. `[C5 L68]`
-- Play the move that leaves no square. `[C5 L68]`
-- A mate needs a contained king. `[C5 L175]`
-- His own pieces help you. `[C5 L175]`
-- One free square is enough for him. `[C5 L175]`
-- The pattern is not the point. `[C5 L175]`
-- Count the holes. `[C5 L175]`
-- Checks close them. `[C5 L175]`
-- The mate is the last check. `[C5 L175]`
-- Every move is a check. `[C5 L176]`
-- The king gets pushed. `[C5 L176]`
-- The checks take the squares. `[C5 L176]`
-- Count the replies. `[C5 L176]`
-- The pawn can give the big check. `[C5 L176]`
-- The mate is short. `[C5 L176]`
-- Work it out to the end. `[C5 L176]`
-- The net is built first. `[C5 L177]`
-- Every move takes a square. `[C5 L177]`
-- His own pieces are the walls. `[C5 L177]`
-- The checks do not stop. `[C5 L177]`
-- The last square is the mate. `[C5 L177]`
-- The same net works on other pieces. `[C5 L177]`
-- Keep the order. `[C5 L177]`
-- One move ignites the mate. `[C5 L195]`
-- The first move is often quiet. `[C5 L195]`
-- The defender must deflect. `[C5 L195]`
-- The knight and queen work together. `[C5 L195]`
-- Count the squares, not the patterns. `[C5 L195]`
-- The line is short. `[C5 L195]`
-- His best answer still loses. `[C5 L195]`
-- Count his squares first. `[C5 L196]`
-- A check that drags him out. `[C5 L196]`
-- Feeling is not enough. `[C5 L196]`
-- The rook is the killer. `[C5 L196]`
-- The queen mates on the edge. `[C5 L196]`
-- Resignation is the proof. `[C5 L196]`
-- Start with every check. `[C5 L201]`
-- The first check opens the king. `[C5 L201]`
-- The pin is often not real. `[C5 L201]`
-- The queen goes to h7 with check. `[C5 L201]`
-- The rook comes to the file. `[C5 L201]`
-- The bishop supports the rook. `[C5 L201]`
-- His best reply still loses. `[C5 L201]`
-- The king has few squares. `[C5 L250]`
-- Control is not enough. `[C5 L250]`
-- The pawns can do it. `[C5 L250]`
-- Here the bishop does it. `[C5 L250]`
-- The escape count is the test. `[C5 L250]`
-- A sacrifice may open the last line. `[C5 L250]`
-- The king in a corner is the best target. `[C5 L250]`
-- The job is counting squares, not attacking. `[C2 L15]`
-- Hammer first, recapture later. `[C2 L15]`
-- Read the attacking signals. `[C2 L15]`
-- Judge the defence, not the attack. `[C2 L15]`
-- Know the patterns by name. `[C2 L15]`
+## The mating net
 
-## The concept, point by point
+1. Checkmating is the art of taking squares: the job is counting squares, not attacking; the king's squares are the real target, a mate needs a contained king, and when you take his squares the mate follows without effort, the mate being the last step (the last check) of that work. Count the squares, not the material or the pattern names: the contained king is the point, whatever the mate is called; every square his king can use is a hole in the net, one free square is enough for him, so close the last one before you attack; a king with few squares, a king without air, invites a mating combination, and the escape count is the test. `[C5 L67, C2 L15, C5 L68, C5 L175, C5 L20, C5 L195, C5 L196, C5 L250]`
+2. The net is built first and the mate is the last move, not the first: every move takes a square, one per move, and the net closes; keep the order, squares first, the mate last. The net is built with checks, each driving the king to a square it cannot leave and to the square you chose: every move of a forced mate is a check (no quiet move in it), a check leaving him one or two answers, never more, and a check that also covers a square does two jobs and is the best kind; a quiet move inside the net lets him out, so the checks do not stop. The mate is short: if the checks stop working the attack is not forced, so work it out to the end rather than guess. When the king has no square left, any check mates; control is not enough, you also need the killer check. `[C5 L177, C5 L67, C5 L176, C5 L175, C5 L250]`
+3. But a check can give him a square: before you check, ask if the king gains a flight square; a square that looks strong (the common square) can give the king an escape, so compare it with the better move, and play the move that leaves no square rather than the first idea that gives the king air. The sacrifice must keep the king in place: if he walks out, it was wasted. `[C5 L68]`
+4. His own pieces help you: they are walls, not defenders (a rook on f8 or g8, a pawn on h7 or h6 blocks his road), and the pawns around the king are part of the net. The edge of the board is a defender that cannot be taken away: a king on the edge has fewer squares by rule, so drive the king down the board, and make sure no square is given back and he cannot return to his own half; the bishop holds the diagonals and cuts the retreat before the king tries it. The king in a corner is the best target. The same net works on other pieces: a trapped rook is a king in a net. `[C5 L175, C5 L177, C5 L196, C5 L68, C5 L67, C5 L250]`
 
-1. A SUPPORT MATE NEEDS TWO PIECES ON ONE SQUARE. One piece checks, the other covers the escape squares. `[C5 L20]`
-2. THE QUEEN SACRIFICE IS THE COMMONEST WAY TO CLEAR THE SQUARE. Give the queen to pull the defender away, then mate with what remains. `[C5 L20]`
-3. COUNT THE KING'S SQUARES, NOT THE MATERIAL. The mate is ready when every flight square is covered. `[C5 L20]`
-4. A KNIGHT ON THE RIM COVERS FEWER SQUARES. Check what each piece guards before the sacrifice. `[C5 L20]`
-5. THE LAST MOVE OF THE COMBINATION IS A QUIET MATE. It needs no sacrifice of its own. `[C5 L20]`
-6. THE PATTERN HAS A NAME, SO YOU CAN REUSE IT. Learn the picture and look for it in your own games. `[C5 L20]`
-7. A SACRIFICE THAT FORCES ONE REPLY IS A CALCULATION, NOT A GUESS. Two or three moves are enough to prove it. `[C5 L31]`
-8. THE SACRIFICE USUALLY TAKES A PAWN THAT GUARDED A SQUARE. The square, not the pawn, is the prize. `[C5 L31]`
-9. A DOUBLE CHECK CANNOT BE BLOCKED OR TAKEN. Only the king moves, so the line is short. `[C5 L31]`
-10. THE MATE PATTERN COMES AFTER THE FORCING MOVES. Recognise the picture, then find the order. `[C5 L31]`
-11. THE MATING PIECE IS OFTEN THE BISHOP OR THE KNIGHT. It covers squares the queen cannot. `[C5 L31]`
-12. THE WIN IS CLEAR WHEN ONLY ONE MOVE IS LEGAL. Then the combination needs no evaluation. `[C5 L31]`
-13. CHECKMATING IS THE ART OF TAKING SQUARES. The mate is the last step of that work. `[C5 L67]`
-14. THE NET IS BUILT WITH CHECKS. Each one drives the king to a square it cannot leave. `[C5 L67]`
-15. THE KING IS DRIVEN DOWN THE BOARD. The edge of the board is a defender that cannot be taken away. `[C5 L67]`
-16. THE QUEEN SACRIFICE OFTEN OPENS THE NET. It pulls one defender, and the rest of the pieces arrive. `[C5 L67]`
-17. NO SQUARE IS GIVEN BACK. Make sure the king cannot return to its own half. `[C5 L67]`
-18. THE BISHOP HOLDS THE DIAGONALS. It cuts the retreat before the king tries to use it. `[C5 L67]`
-19. THE MATE IS USUALLY SIMPLE AT THE END. A rook or a queen on one square is enough. `[C5 L67]`
-20. THE KING'S SQUARES ARE THE REAL TARGET. Take them, and the mate follows without effort. `[C5 L68]`
-21. A CHECK CAN GIVE HIM A SQUARE. Before you check, ask if the king gains a flight square. `[C5 L68]`
-22. THE COMMON SQUARE IS NOT ENOUGH. A square that looks strong can give the king an escape; compare it with the better move. `[C5 L68]`
-23. THE SACRIFICE MUST KEEP THE KING IN PLACE. If the king walks out, the sacrifice was wasted. `[C5 L68]`
-24. THE EDGE OF THE BOARD IS A DEFENDER. A king on the edge has fewer squares by rule. `[C5 L68]`
-25. THE PAWNS AROUND THE KING ARE PART OF THE NET. His own pawns block his squares. `[C5 L68]`
-26. PLAY THE MOVE THAT LEAVES NO SQUARE. Do not settle for the first idea if it gives the king air. `[C5 L68]`
-27. A MATE NEEDS A CONTAINED KING. Take his squares away and the mate comes. `[C5 L175]`
-28. HIS OWN PIECES HELP YOU. A rook on f8 or a pawn on h7 blocks his road. `[C5 L175]`
-29. ONE FREE SQUARE IS ENOUGH FOR HIM. Close the last one before you attack. `[C5 L175]`
-30. THE PATTERN IS NOT THE POINT. The contained king is the point, whatever the name of the mate. `[C5 L175]`
-31. COUNT THE HOLES. Every square his king can use is a hole in the net. `[C5 L175]`
-32. CHECKS CLOSE THEM. A check that also covers a square does two jobs. `[C5 L175]`
-33. THE MATE IS THE LAST CHECK. The net is finished before the killer move. `[C5 L175]`
-34. EVERY MOVE IS A CHECK. A forced mate has no quiet move in it. `[C5 L176]`
-35. THE KING GETS PUSHED. Each check sends him to the square you chose. `[C5 L176]`
-36. THE CHECKS TAKE THE SQUARES. A check that also covers a square is the best kind. `[C5 L176]`
-37. COUNT THE REPLIES. A check leaves him one or two answers, never more. `[C5 L176]`
-38. THE PAWN CAN GIVE THE BIG CHECK. A small piece checked next to the king is often the winning move. `[C5 L176]`
-39. THE MATE IS SHORT. If the checks stop working, the attack is not forced. `[C5 L176]`
-40. WORK IT OUT TO THE END. A forcing line must be calculated, not guessed. `[C5 L176]`
-41. THE NET IS BUILT FIRST. The mat is the last move, not the first. `[C5 L177]`
-42. EVERY MOVE TAKES A SQUARE. One square per move, and the net closes. `[C5 L177]`
-43. HIS OWN PIECES ARE THE WALLS. A rook on g8 or a pawn on h6 helps you. `[C5 L177]`
-44. THE CHECKS DO NOT STOP. A quiet move inside the net lets him out. `[C5 L177]`
-45. THE LAST SQUARE IS THE MATE. When the king has none, any check mates. `[C5 L177]`
-46. THE SAME NET WORKS ON OTHER PIECES. A trapped rook is a king in a net. `[C5 L177]`
-47. KEEP THE ORDER. Squares first, the mate last. `[C5 L177]`
-48. ONE MOVE IGNITES THE MATE. A forcing move makes the mating square possible. `[C5 L195]`
-49. THE FIRST MOVE IS OFTEN QUIET. A rook lift or a pawn move is better than a check. `[C5 L195]`
-50. THE DEFENDER MUST DEFLECT. His queen guards the square, so pull her away first. `[C5 L195]`
-51. THE KNIGHT AND QUEEN WORK TOGETHER. The knight takes the squares and the queen mates next to his king. `[C5 L195]`
-52. COUNT THE SQUARES, NOT THE PATTERNS. Look at the squares around his king and see which two pieces can take one. `[C5 L195]`
-53. THE LINE IS SHORT. Three moves and the game is over. `[C5 L195]`
-54. HIS BEST ANSWER STILL LOSES. If every reply loses, the mate is forced. `[C5 L195]`
-55. COUNT HIS SQUARES FIRST. A king with few squares invites a mating combination. `[C5 L196]`
-56. A CHECK THAT DRAGS HIM OUT. A sacrifice on the edge pulls the king onto a square your pieces can reach. `[C5 L196]`
-57. FEELING IS NOT ENOUGH. When the alarm rings, stop and check every check to the end. `[C5 L196]`
-58. HIS OWN PIECES ARE WALLS. Look at the squares his rooks and pawns block. `[C5 L196]`
-59. THE ROOK IS THE KILLER. A rook on the open file mates a king that has walked forward. `[C5 L196]`
-60. THE QUEEN MATES ON THE EDGE. After the king leaves his corner, the queen mates next to him. `[C5 L196]`
-61. RESIGNATION IS THE PROOF. In the lecture the opponent resigned because every reply loses. `[C5 L196]`
-62. START WITH EVERY CHECK. The checks are few, so you can list them all. `[C5 L201]`
-63. THE FIRST CHECK OPENS THE KING. It pulls him away from the pawn that guards the mating square. `[C5 L201]`
-64. THE PIN IS OFTEN NOT REAL. A pinned pawn still guards nothing; count what it can take. `[C5 L201]`
-65. THE QUEEN GOES TO H7 WITH CHECK. That is the move the checks point to. `[C5 L201]`
-66. THE ROOK COMES TO THE FILE. It drives the king into the corner. `[C5 L201]`
-67. THE BISHOP SUPPORTS THE ROOK. The rook mates only because the bishop guards her square. `[C5 L201]`
-68. HIS BEST REPLY STILL LOSES. If each answer ends in mate, the combination is sound. `[C5 L201]`
-69. THE KING HAS FEW SQUARES. The lecture calls it a king without air. `[C5 L250]`
-70. CONTROL IS NOT ENOUGH. You also need the killer check. `[C5 L250]`
-71. THE PAWNS CAN DO IT. A humble pawn move can deliver the mate. `[C5 L250]`
-72. HERE THE BISHOP DOES IT. A quiet bishop move mates. `[C5 L250]`
-73. THE ESCAPE COUNT IS THE TEST. Count his squares before you attack. `[C5 L250]`
-74. A SACRIFICE MAY OPEN THE LAST LINE. Then the mate arrives. `[C5 L250]`
-75. THE KING IN A CORNER IS THE BEST TARGET. That is the lecture's example. `[C5 L250]`
-76. White's small inaccuracies accumulate: 15.Nf5, 20.Rc1 and 21.g4 each weaken a square. `[C6 L52]`
-77. 21.g4 puts more pawns on light squares, so the dark squares round the king are weak. `[C6 L52]`
-78. 23...Bd6 is the plan: trade the dark bishop, because White has no dark bishop to answer it. `[C6 L52]`
-79. 24...Bg5 takes the g2 escape square. The lecture says one piece on that square is enough for a tactic. `[C6 L52]`
-80. 27...Nxd4 wins a pawn and opens the d file. 28...Nf3+ is the check that starts the mate. `[C6 L52]`
-81. 29...Ned2 is mate because the king has no escape square. `[C6 L52]`
-82. THE JOB IS COUNTING SQUARES, NOT ATTACKING. `[C2 L15]`
-83. HAMMER FIRST, RECAPTURE LATER. `[C2 L15]`
-84. A QUEEN MOVE THAT USES THE KNIGHT beats a capture. `[C2 L15]`
-85. READ THE ATTACKING SIGNALS: missing h-pawn, open file, pinned defender. `[C2 L15]`
-86. JUDGE THE DEFENCE, NOT THE ATTACK. `[C2 L15]`
-87. KNOW THE PATTERNS BY NAME: Anastasia, smothered, back rank. `[C2 L15]`
-88. A long forced line is a tour, not a commitment. You can look at it and then not play it. `[C8 L40]`
-89. Check the checks first, even when the first move gives up the queen. `[C8 L40]`
-90. If the opponent refuses the sacrifice, the attack is stronger, so assume they take it and calculate from there. `[C8 L40]`
-91. After the sacrifice, look at the three spices: the square the reply weakened, the shared square, and the freed line. `[C8 L40]`
-92. In a mating attack, count the king's escape squares. Every square you take away is part of the mate. `[C8 L40]`
-93. Do not give up when the material is gone. Play to mate or to a quiet position, then judge. `[C8 L40]`
-94. Two checks looked strong. Both were calculated. `[C8 L86]`
-95. The first path started with the queen check on c2. The king had to go to a1, and the knight check on d2 then mated. `[C8 L86]`
-96. The second path started with the same queen check, and the reply gave a rook check on c1. The knight check on d2 mated again. `[C8 L86]`
-97. Both paths ended in the same mate on c2. `[C8 L86]`
-98. When two checks lead to the same mate, take the shorter one and stop calculating. `[C8 L86]`
-99. Do not stop at the first winning line. Find the shortest. `[C8 L86]`
-100. Many checks were on the board: the knight check on h4, the rook check on c3, and several queen checks. The most lucrative one had to be found. `[C8 L230]`
-101. One check left the enemy with a resource and the game became equal. So it was dropped. `[C8 L230]`
-102. The knight check on h4 was dangerous for the king. But it was complex, and black had an amazing defence with the rook capture on e2. `[C8 L230]`
-103. The rook check on c3 was clearer. It took away an escape square, and if the king went backwards the knight capture on f4 won the queen. `[C8 L230]`
-104. If the king came forwards, the king walked into our pieces. That is usually a bad idea for the defender, and here the killer square h4 and the queen checks finished the job. `[C8 L230]`
-105. So the clearest check won, not the prettiest one. The general rule: bring the enemy king towards your pieces. `[C8 L230]`
-106. The king had no escape square. The transcript calls this the spicy part, before any line is calculated. `[C8 L235]`
-107. Three checks were on the board: the queen capture on h7, the knight capture on f7 and the knight capture on g6. `[C8 L235]`
-108. The knight capture on g6 was dropped. It closed the way to h7 by itself, and Black had answers like h6, so nothing was clear. `[C8 L235]`
-109. The queen capture on h7 was kept. It took the pawn that guarded g6, so g6 became weak. `[C8 L235]`
-110. The knight capture on f7 did the same work. Two captures took the guard of g6, and the knight mate on g6 followed. `[C8 L235]`
-111. Both captures won, so the order of the two was free. `[C8 L235]`
+## Mating combinations
 
-## Process: how to apply it
+5. A support mate needs two pieces on one square: one checks, the other covers the escape squares (a knight and queen work together, the knight taking the squares and the queen mating next to the king; a knight on the rim covers fewer squares, so check what each piece guards before the sacrifice). The queen sacrifice is the commonest way to clear the square or open the net: give the queen to pull the defender away, and the rest of the pieces arrive; the last move of the combination is a quiet mate needing no sacrifice of its own, and the mate at the end is usually simple, a rook or queen on one square. The pattern has a name, so you can reuse it: learn the picture (Anastasia, smothered, back rank) and look for it in your own games. `[C5 L20, C5 L195, C5 L67, C2 L15]`
+6. One move ignites the mate: a forcing move makes the mating square possible, and the first move is often quiet (a rook lift or a pawn move is better than a check). The defender must be deflected: if his queen guards the square, pull her away first. A sacrifice that forces one reply is a calculation, not a guess, two or three moves proving it; it usually takes a pawn that guarded a square (the square is the prize, not the pawn). A double check cannot be blocked or taken, only the king moves, so the line is short; the mating piece is often the bishop or knight, covering squares the queen cannot; the win is clear when only one move is legal, needing no evaluation. A check can drag him out: a sacrifice on the edge pulls the king onto a square your pieces reach, and then the rook on the open file is the killer for a king that walked forward, or the queen mates on the edge beside a king that left his corner. The pawn can give the big check, a small piece checking next to the king often winning; a humble pawn move can mate; here a quiet bishop move mates; a sacrifice may open the last line. The mate pattern comes after the forcing moves: recognise the picture, then find the order. The line is short (three moves) and if his best answer still loses, the mate is forced; resignation is the proof (in the lecture the opponent resigned because every reply lost). `[C5 L195, C5 L31, C5 L196, C5 L176, C5 L250]`
+7. Start with every check: they are few, so list them all and write them down before you choose. The first check opens the king, pulling him from the pawn that guards the mating square; a pin is often not real (a pinned pawn still guards nothing; count what it can take). In the lecture the checks point to the queen on h7 with check; the rook comes to the file and drives the king into the corner, mating only because the bishop guards its square; if each answer ends in mate, the combination is sound. Feeling is not enough: when the alarm rings, stop and check every check to the end. `[C5 L201, C5 L196]`
+8. Read the attacking signals: a missing h-pawn, an open file, a pinned defender; judge the defence, not the attack. Hammer first, recapture later; a queen move that uses the knight beats a capture. `[C2 L15]`
 
-1. Note the king's escape squares and the pieces that can cover them. `[C5 L67]`
-2. Give the sacrifice that pulls a defender away. `[C5 L67]`
-3. Drive the king with checks toward the edge. `[C5 L67]`
-4. Finish with the piece that covers the last square. `[C5 L67]`
-5. List the squares the king can use now. `[C5 L68]`
-6. For each candidate move, ask which squares it takes and which it gives. `[C5 L68]`
-7. Choose the move that takes a square without giving one. `[C5 L68]`
-8. Continue until no square is left. `[C5 L68]`
-9. List his king's squares. `[C5 L175]`
-10. Find the move that covers one. `[C5 L175]`
-11. Check that he cannot open a new square. `[C5 L175]`
-12. Give the mate. `[C5 L175]`
-13. List every check. `[C5 L176]`
-14. Choose the one that takes a square. `[C5 L176]`
-15. Follow his forced reply. `[C5 L176]`
-16. Repeat to the mate. `[C5 L176]`
-17. Mark the squares his king uses. `[C5 L177]`
-18. Cover them one by one. `[C5 L177]`
-19. Keep every move a check or a threat. `[C5 L177]`
-20. Mate on the last square. `[C5 L177]`
-21. Name the square next to his king. `[C5 L195]`
-22. Find the piece that guards it. `[C5 L195]`
-23. Deflect that piece with a check or a threat. `[C5 L195]`
-24. Mate on the square. `[C5 L195]`
-25. Count the squares round his king. `[C5 L196]`
-26. Find the check that takes one square away. `[C5 L196]`
-27. Follow every reply to the end. `[C5 L196]`
-28. Play the sacrifice only when the mate is forced. `[C5 L196]`
-29. List the checks. `[C5 L201, C8 L86, C8 L230]`
-30. Find the one that takes a guard away. `[C5 L201]`
-31. Sacrifice to clear the rank or file. `[C5 L201]`
-32. Mate with the supported heavy piece. `[C5 L201]`
-33. Count his king's squares. `[C5 L250]`
-34. Cover each of them. `[C5 L250]`
-35. Open the last line with a sacrifice. `[C5 L250]`
-36. Give the mating check. `[C5 L250]`
-37. Count his small inaccuracies and the squares they weaken. `[C6 L52]`
-38. Trade the bishop that covers the colour he has weakened. `[C6 L52]`
-39. Put a piece on the square that takes his king's escape. `[C6 L52]`
-40. Win a pawn with a knight that also opens a file. `[C6 L52]`
-41. Check every check before the mate. `[C6 L52]`
-42. Write the checks, including the sacrifices. `[C8 L40]`
-43. Assume the opponent takes, and play the forced replies. `[C8 L40]`
-44. Follow the king and count its squares after each move. `[C8 L40]`
-45. Look for the shared square and the freed bishop or rook. `[C8 L40]`
-46. If the line becomes quiet, count the material. `[C8 L40]`
-47. Play it only if the mate is there. `[C8 L40]`
-48. Calculate the first check to a mate. `[C8 L86]`
-49. Calculate the second check to a mate. `[C8 L86]`
-50. Compare the lengths. `[C8 L86]`
-51. Take the shorter one. `[C8 L86]`
-52. Stop. `[C8 L86]`
-53. For each one, ask what the enemy does with its best move. `[C8 L230]`
-54. Drop the checks that let the enemy equalise. `[C8 L230]`
-55. Choose the check that takes an escape square. `[C8 L230]`
-56. Prepare the answer for both king moves. `[C8 L230]`
-57. Bring the king towards your pieces and mate. `[C8 L230]`
-58. Count the checks. `[C8 L235]`
-59. Name the square that each check weakens. `[C8 L235]`
-60. Look for the same square in two lines. `[C8 L235]`
-61. Drop the check that closes your own line. `[C8 L235]`
-62. Mate on the square that both captures weaken. `[C8 L235]`
+## Procedure
 
-## Tips
+9. Name the king's squares before each move: list (mark) the squares it can use now, and note which of your pieces can cover each; before any mating move list them, and the move that covers the last square is the move to play. `[C5 L68, C5 L175, C5 L177, C5 L67, C5 L196, C5 L250, C2 L15]`
+10. List every check; for each candidate ask which squares it takes and which it gives, and choose the move (the check) that takes a square without giving one, or takes a guard away; name the square next to his king and the piece that guards it. `[C5 L176, C5 L201, C5 L68, C5 L175, C5 L196, C5 L195]`
+11. Give the sacrifice that pulls a defender away (deflect it with a check or threat), or sacrifice to clear the rank or file and open the last line; play it only when the mate is forced. `[C5 L67, C5 L195, C5 L201, C5 L250, C5 L196]`
+12. Drive the king with checks toward the edge; follow his forced reply and every reply to the end; cover his squares one by one, keeping every move a check or threat; check that he cannot open a new square; continue until no square is left. `[C5 L67, C5 L176, C5 L196, C5 L177, C5 L250, C5 L175, C5 L68]`
+13. Repeat to the mate: give it on the last square with the piece that covers it or the supported heavy piece. `[C5 L176, C5 L175, C5 L177, C5 L195, C5 L250, C5 L67, C5 L201]`
 
-1. Ask which square his king cannot use, and take it. `[C5 L67]`
-2. Drive the king to the edge, not into the middle. `[C5 L67]`
-3. Keep a bishop on the retreat diagonal. `[C5 L67]`
-4. Name the king's squares before each move. `[C5 L68]`
-5. A check that opens a square is often wrong. `[C5 L68]`
-6. His own pawns can block the escape. `[C5 L68]`
-7. Count the squares his king can use. `[C5 L175]`
-8. Close them with checks. `[C5 L175]`
-9. Use his own pieces as walls. `[C5 L175]`
-10. Look at every check first. `[C5 L176]`
-11. Count his replies after each one. `[C5 L176]`
-12. Keep the checks next to his king. `[C5 L176]`
-13. Build the net, then mate. `[C5 L177]`
-14. Use his pieces as walls. `[C5 L177]`
-15. Do not take material while the net is open. `[C5 L177]`
-16. Find the guard on the mating square. `[C5 L195]`
-17. Pull that guard away with a check. `[C5 L195]`
-18. Bring the queen next to his king. `[C5 L195]`
-19. Count his squares before you look for a sacrifice. `[C5 L196]`
-20. Prefer the check that pulls him towards your pieces. `[C5 L196]`
-21. Read his own pieces as walls, not as defenders. `[C5 L196]`
-22. Write down every check before you choose. `[C5 L201]`
-23. Look at the pawn that guards the mating square. `[C5 L201]`
-24. Count the guards on the rook's square. `[C5 L201]`
-25. Count every square round his king. `[C5 L250]`
-26. Look for a pawn move that takes one. `[C5 L250]`
-27. Do not give the killer check until the squares are covered. `[C5 L250]`
-28. 15.Nf5 and 20.Rc1 are the inaccuracies. `[C6 L52]`
-29. 21.g4 weakens the dark squares round the king. `[C6 L52]`
-30. 23...Bd6 trades the dark bishop. `[C6 L52]`
-31. 24...Bg5 takes the g2 escape square. `[C6 L52]`
-32. 29...Ned2 is mate. `[C6 L52]`
-33. A queen sacrifice is a candidate, not a commitment. `[C8 L40]`
-34. Count the king's squares at every move. `[C8 L40]`
-35. If the opponent declines, the attack is usually stronger. `[C8 L40]`
-36. A forced line with few replies is easy to check. `[C8 L40]`
-37. Two winning lines: take the shorter. `[C8 L86]`
-38. The same mate from two paths: the order matters, not the idea. `[C8 L86]`
-39. A forced reply is cheap. `[C8 L86]`
-40. Stop when the mate is found. `[C8 L86]`
-41. Clear beats pretty. `[C8 L230]`
-42. The enemy's best move decides which check is best. `[C8 L230]`
-43. Taking an escape square is cheap and strong. `[C8 L230]`
-44. A king that walks forward is a king in trouble. `[C8 L230]`
-45. A check that takes a guard is worth more than a check that gives nothing. `[C8 L235]`
-46. Two moves that damage the same square can go in any order. `[C8 L235]`
-47. Test whether your own move closes the line you need. `[C8 L235]`
-48. The mate square is often empty at the start. `[C8 L235]`
+## Tips and when to use it
 
-## When to use it
+14. Count every square round his king before you look for a sacrifice, and his replies after each check; use his pieces as walls; close the squares with checks; ask which square his king cannot use and take it; build the net, then mate, and do not give the killer check until the squares are covered; do not take material while the net is open. `[C5 L175, C5 L196, C5 L250, C5 L176, C5 L177, C5 L68, C5 L67]`
+15. Look at every check first and keep them next to his king; prefer the check that pulls him toward your pieces; a check that opens a square is often wrong; drive the king to the edge, not into the middle; keep a bishop on the retreat diagonal; look for a pawn move that takes a square. Find the guard on the mating square (the pawn guarding it, the guards of the rook's square), pull it away with a check, and bring the queen next to his king. `[C5 L176, C5 L196, C5 L68, C5 L67, C5 L250, C5 L195, C5 L201]`
+16. The positions: his king has no flight square, one or two squares, few squares, or stands on the edge, side or near the corner (when it has one square, cover or take it before you check); his king is on the back rank and his pawns have not moved; his own pieces block him or stand in front of him (attack from the side the pawns block); his pieces are away from his king and you have more pieces there; a pawn check is available or a pawn can take the last square; you have a bishop near his corner; your rook can reach the open file; a sacrifice costs a rook only or takes the last square; the checks are few and clear; a pin looks strong but is not; time is short and the mate is near. `[C5 L20, C5 L250, C5 L176, C5 L196, C5 L177, C5 L201, C5 L67, C5 L68, C5 L175]`
+17. Combination triggers: two of your pieces meet beside his king (count the sacrifices there); when you plan a queen sacrifice, name the mating square first; when the mate needs the knight, check it covers the last square; a sacrifice forcing one reply, calculate to the mate; a pawn guarding the mating square (take it with check, or see the first check pull the king from it); a double check is available (play it before a quiet check); only one legal move remains (stop calculating); his queen guards the mating square, your knight is near his king, you can deflect with check, and the mate is three moves away. `[C5 L20, C5 L31, C5 L201, C5 L195]`
+18. When a defender guards the escape, give material to remove it; when the king can walk back, cut it off first; when the net is tight use the simplest mate; when a check drives the king out use a quiet move instead; when the sacrifice fails, look for the move one rank lower. `[C5 L67, C5 L68]`
+19. Sacrifice material to keep the king boxed, never to win it back: the material comes later, from the mate threats. Watch the pawns in front of your own king the same way: a missing h-pawn is an invitation, and a rook on h4 is the end. When defending, do not chase the pawn back: freeze the position and make him prove the win with the clock running. `[C2 L15]`
 
-1. When his king has no flight square, look for the piece that needs one check. `[C5 L20]`
-2. When two of your pieces meet beside his king, count the sacrifices there. `[C5 L20]`
-3. When you plan a queen sacrifice, name the mating square first. `[C5 L20]`
-4. When the mate needs the knight, check the knight covers the last square. `[C5 L20]`
-5. When a sacrifice forces one reply, calculate it to the mate. `[C5 L31]`
-6. When a pawn guards a mating square, take that pawn with check. `[C5 L31]`
-7. When the double check is available, play it before a quiet check. `[C5 L31]`
-8. When only one legal move remains, stop calculating. `[C5 L31]`
-9. When his king has one square, cover it, then check. `[C5 L67]`
-10. When a defender guards the escape, give material to remove it. `[C5 L67]`
-11. When the king can walk back, cut it off first. `[C5 L67]`
-12. When the net is tight, use the simplest mate. `[C5 L67]`
-13. When the king has one square, take it before you check. `[C5 L68]`
-14. When a check drives the king out, use a quiet move instead. `[C5 L68]`
-15. When his pawns block him, attack from the side they block. `[C5 L68]`
-16. When the sacrifice fails, look for the move one rank lower. `[C5 L68]`
-17. When his king is on the back rank. `[C5 L175]`
-18. When his pawns have not moved. `[C5 L175]`
-19. When his pieces block each other. `[C5 L175]`
-20. When you have more pieces near his king. `[C5 L175, C5 L177]`
-21. When his king has few squares. `[C5 L176]`
-22. When his pieces are away from his king. `[C5 L176]`
-23. When a pawn check is available. `[C5 L176]`
-24. When time is short and the mate is near. `[C5 L176]`
-25. When his king is near the side. `[C5 L177]`
-26. When his pieces stand in front of him. `[C5 L177]`
-27. When a sacrifice takes the last square. `[C5 L177]`
-28. When his queen guards the mating square. `[C5 L195]`
-29. When your knight is already near his king. `[C5 L195]`
-30. When you can deflect with a check. `[C5 L195]`
-31. When the mate is three moves away. `[C5 L195]`
-32. When his king stands on the edge. `[C5 L196]`
-33. When your rook can reach the open file. `[C5 L196]`
-34. When his own pieces block his flight. `[C5 L196]`
-35. When the sacrifice costs a rook only. `[C5 L196]`
-36. When his king is near the corner. `[C5 L201]`
-37. When a pawn guards the mating square. `[C5 L201]`
-38. When a pin looks strong but is not. `[C5 L201]`
-39. When the checks are few and clear. `[C5 L201]`
-40. When his king has one or two squares. `[C5 L250]`
-41. When his own pieces block him. `[C5 L250]`
-42. When a pawn can take the last square. `[C5 L250]`
-43. When you have a bishop near his corner. `[C5 L250]`
-44. When his pawns stand on light squares. `[C6 L52]`
-45. When his king has one escape square. `[C6 L52]`
-46. When you can trade the bishop that covers the dark squares. `[C6 L52]`
-47. Before any mating move, list his king's squares and which of your pieces covers each one; the move that covers the last square is the move to play. `[C2 L15]`
-48. Watch the pawns in front of your own king the same way: a missing h-pawn is an invitation, and a rook on h4 is the end. `[C2 L15]`
-49. Sacrifice material to keep the king boxed, never to win it back; the material comes later, from the mate threats. `[C2 L15]`
-50. When defending, do not chase the pawn back. Freeze the position and make him prove the win with the clock running. `[C2 L15]`
-51. Your queen can be taken with check: look at it anyway. `[C8 L40]`
-52. You are material down and the king is exposed: look for the mate. `[C8 L40]`
-53. The line is forced: calculate it to the end. `[C8 L40]`
-54. The line ends quietly: count the material. `[C8 L40]`
-55. Two checks look equal: calculate both. `[C8 L86]`
-56. The mate is fixed: choose the shortest route. `[C8 L86]`
-57. The first line is long: look for a shorter one. `[C8 L86]`
-58. Time is short: play the sure mate. `[C8 L86]`
-59. Many checks: test the enemy's best answer for each. `[C8 L230]`
-60. A check wins the queen if the king retreats: play it. `[C8 L230]`
-61. The king comes forward: attack it. `[C8 L230]`
-62. The clearest line is the one with one answer. `[C8 L230]`
-63. Several checks: find the square they all attack. `[C8 L235]`
-64. Two captures take two guards: the order is free. `[C8 L235]`
-65. A check closes your own line: drop it. `[C8 L235]`
+## Limits
 
-## Limits, exceptions and contrary cases
+20. One free square means no mate: a net with one hole is not a net (he steps through it and you are a piece down), and one piece that can move to that square ends it; take it before the last check, and count the squares before the first sacrifice or the queen goes (the support mate then leaves you a queen down). A sacrifice that drags the king out is bad when he can step back to safety: count his legal squares after each check; if one remains, the combination is not there. A line needing one quiet move is not forced: he gets a move to defend. A sacrifice is no combination when two good replies exist (if he can decline, the forced line is only a hope); a deflection costing a rook for nothing is bad, so check the mate is there after his best reply; a forcing line that ends in a lost rook is no combination, so check the final square before the first sacrifice. A move that takes a square but loses the attack wins nothing: count the forcing moves left before you commit. `[C5 L250, C5 L177, C5 L175, C5 L67, C5 L20, C5 L196, C5 L176, C5 L31, C5 L195, C5 L201, C5 L68]`
+21. The method fails when the escape-square count is wrong by one: in the Hammer game 17.g3 would have given the king g2 and only a clear edge to Black, so the mate existed because White chose Re1 instead (L10 p.5); in the Ibrahim game the same idea needed two accurate moves, 16.f4! before 16.Qf5, because the bishop on c1 had to join. Counting squares without counting your own pieces is how a winning attack becomes an equal endgame (L1 p.11). `[C2 L15]`
 
-1. The support mate fails when one flight square stays open, and the sacrifice then leaves you a queen down. Count the squares before the queen goes. `[C5 L20]`
-2. A sacrifice is not a combination when two good replies exist. If he can decline, the forced line is only a hope. `[C5 L31]`
-3. A net that leaves one square open is not a net. Count the squares before the first sacrifice. `[C5 L67]`
-4. A move that takes a square but loses the attack wins nothing. Count the forcing moves left before you commit. `[C5 L68]`
-5. A mating net with one hole is a lost attack. One piece that can move to that square and the mate is gone. `[C5 L175]`
-6. A line that needs one quiet move is not forced. He gets a move to defend, and the mate may fail. `[C5 L176]`
-7. A net with one hole is not a net. He steps through it, and you are a piece down. `[C5 L177]`
-8. A deflection that costs a rook for nothing is bad. Check that the mate is there after his best reply. `[C5 L195]`
-9. A sacrifice that drags the king out is bad when he can step back to safety. Count his legal squares after each check; if one remains, the combination is not there. `[C5 L196]`
-10. A forcing line that ends in a lost rook is not a combination. Check the final square before the first sacrifice. `[C5 L201]`
-11. One free square means no mate. The attack must take it before the last check. `[C5 L250]`
-12. The trade is good only when his dark bishop is gone. If he keeps a bishop on the dark squares, the trade gives him the pair, and the escape square stays covered. `[C6 L52]`
-13. The hat fails when the escape-square count is wrong by one. In the Hammer game 17.g3 would have given the king g2 and only a clear edge to Black, so the mate existed because White chose Re1 instead (L10 [→U196] p.5). And in the Ibrahim game the same idea needed two accurate moves: 16.f4! before 16.Qf5, because the bishop on c1 was the piece that had to join. Counting squares without counting your own pieces is how a winning attack becomes an equal endgame (L1 [→U232] p.11). `[C2 L15]`
-14. Persistence costs time and can turn into hope. A player who looks for a mate in every lost position runs out of clock and misses the defence that saves half a point. The transcript is clear about the condition: the queen sacrifice must be calculated to mate before it is played. `[C8 L40]`
-15. Calculating two lines costs time, and the shortest line is often the hardest to see. The transcript's lines both mate. In a fast game the first mate you find is good enough. `[C8 L86]`
-16. No board image came with this lecture, so the position could not be checked and no example is taken from it. The method above is what the lecture teaches. `[C8 L230]`
-17. The bank position for puzzle id 651 was checked with python-chess. The queen on g4 cannot reach h7 there, and the recorded line needs a black knight that is not on the board. The first move of the transcript is not legal in that position, so no example comes from it. `[C8 L235]`
+## Model game: dark squares round the king (course 6, lecture 52)
+
+22. White's small inaccuracies accumulate: 15.Nf5, 20.Rc1 and 21.g4 each weaken a square, and 21.g4 puts more pawns on light squares, so the dark squares round the king are weak. 23...Bd6 is the plan: trade the dark bishop, because White has none to answer it; 24...Bg5 takes the g2 escape square (one piece on that square is enough for a tactic); 27...Nxd4 wins a pawn and opens the d-file; 28...Nf3+ starts the mate, and 29...Ned2 is mate because the king has no escape square. Procedure: count his small inaccuracies and the squares they weaken, trade the bishop covering the weakened colour, put a piece on the square that takes his king's escape, win a pawn with a knight that also opens a file, check every check before the mate. Use it when his pawns stand on light squares, his king has one escape square, and you can trade the bishop covering the dark squares. Limit: the trade is good only when his dark bishop is gone; if he keeps one, the trade gives him the pair and the escape square stays covered. `[C6 L52]`
+
+## Worked examples (course 8)
+
+23. Lecture 40: a long forced line is a tour, not a commitment: you can look at it and not play it. Check the checks first (written down, including sacrifices), even when the first move gives up the queen (if your queen can be taken with check, look anyway; a queen sacrifice is a candidate, not a commitment). If he refuses, the attack is usually stronger, so assume he takes and play the forced replies; after the sacrifice look at the three spices: the square the reply weakened, the shared square, and the freed line (bishop or rook). In a mating attack count the king's escape squares at every move; every square taken is part of the mate. Do not give up when material is gone: play to mate or a quiet position, then judge; if the line becomes quiet, count the material. A forced line with few replies is easy to check; when the line is forced calculate it to the end; when you are material down with his king exposed, look for the mate; play it only if the mate is there. Limit: persistence costs time and can turn into hope; a player who looks for mate in every lost position runs out of clock and misses the defence that saves half a point; the queen sacrifice must be calculated to mate before it is played. `[C8 L40]`
+24. Lecture 86: two checks looked strong and both were calculated: Qc2+ Ka1 then Nd2 mated; or Qc2+ with a reply giving a rook check on c1, and Nd2 mated again; both paths ended in the same mate on c2. When two checks lead to the same mate, take the shorter and stop; do not stop at the first winning line, find the shortest. Procedure: calculate the first check to mate, the second to mate, compare the lengths, take the shorter, stop. Tips: the same mate from two paths means the order matters, not the idea; a forced reply is cheap; stop when the mate is found; when two checks look equal calculate both; when the mate is fixed choose the shortest route; when the first line is long look for a shorter one; when time is short play the sure mate. Limit: calculating two lines costs time and the shortest line is often hardest to see; both lines mate here, and in a fast game the first mate you find is good enough. `[C8 L86]`
+25. Lecture 230: many checks (Nh4+, Rc3+, several queen checks); the most lucrative had to be found. One check left the enemy a resource and equality, so it was dropped; Nh4+ was dangerous but complex, and Black had an amazing defence, Rxe2; Rc3+ was clearer: it took an escape square, and if the king went back, Nxf4 won the queen; if the king came forward, it walked into our pieces (usually bad for the defender), and the killer square h4 and the queen checks finished. The clearest check won, not the prettiest; the general rule: bring the enemy king towards your pieces. Procedure: for each check ask what his best move does, drop checks that let him equalise, choose the one that takes an escape square, prepare answers for both king moves, bring the king toward your pieces and mate. Tips: clear beats pretty; his best move decides which check is best; taking an escape square is cheap and strong; a king that walks forward is in trouble (attack it); a check that wins the queen if the king retreats, play it; the clearest line is the one with one answer. Limit: no board image came with this lecture, so no example is taken from it; the method is what it teaches. `[C8 L230]`
+26. Lecture 235: the king had no escape square, the spicy part before any calculation; three checks: Qxh7+, Nxf7+ and Nxg6+. Nxg6 was dropped: it closed the way to h7 by itself and Black had answers like h6, so nothing was clear. Qxh7 was kept: it took the pawn guarding g6, so g6 became weak; Nxf7 did the same work; two captures took the guard of g6 and the knight mate on g6 followed, and since both won, their order was free. Procedure: count the checks, name the square each weakens, look for the same square in two lines, drop the check that closes your own line, mate on the square both captures weaken. Tips: a check that takes a guard beats one that gives nothing; two moves damaging the same square can go in any order; test whether your own move closes the line you need; the mate square is often empty at the start; with several checks find the square they all attack. Limit: the bank position for puzzle id 651 was checked with python-chess: the queen on g4 cannot reach h7 and the line needs a black knight not on the board, so the first move is illegal there and no example comes from it. `[C8 L235]`
 
 ## Examples
 
