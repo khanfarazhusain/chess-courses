@@ -8,182 +8,19 @@
 
 **Merges 7 source lessons:** C1 L87 *Attraction: Bring Him To The Square You Chose*; C12 L34 *Decoy: Lure A Piece Onto A Bad Square*; C12 L42 *Decoy Part 2: Lure The Guard Away*; C12 L47 *Attraction: Drag The King, Then Hit The Army*; C5 L30 *A Decoy Is About Where The Piece Lands*; C5 L72 *The Decoy*; C5 L73 *The Decoy That Pins*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Attraction means you choose his square. `[C1 L87]`
-- It is the opposite half of distraction. `[C1 L87]`
-- The commonest form is the king. `[C1 L87]`
-- The second form is a defended piece. `[C1 L87]`
-- It only works if the capture is forced. `[C1 L87]`
-- So the follow-up must already be there. `[C1 L87]`
-- A decoy lures an enemy piece to a square where a tactic hits it. `[C12 L34]`
-- The king is the best target. `[C12 L34]`
-- The decoy needs a forced move. `[C12 L34]`
-- The decoy sets up a fork. `[C12 L34]`
-- The decoy sets up a discovered check or a double check. `[C12 L34]`
-- The decoy can win material without any check on the king. `[C12 L34]`
-- A decoy can remove a defender. `[C12 L42]`
-- The guard must have no choice. `[C12 L42]`
-- The lure usually ends in mate. `[C12 L42]`
-- A pawn is a guard too. `[C12 L42]`
-- A check is the rope. `[C12 L47]`
-- The new square is the point. `[C12 L47]`
-- The prize is behind the king. `[C12 L47]`
-- The fork comes second. `[C12 L47]`
-- A sacrifice is often the rope. `[C12 L47]`
-- A decoy pulls his piece to a square you want. `[C5 L30]`
-- Name the square before the sacrifice. `[C5 L30]`
-- His king in the centre makes the decoy easier. `[C5 L30]`
-- The second move is the one that wins. `[C5 L30]`
-- A loose piece makes a good decoy target. `[C5 L30]`
-- Check the defender's resource. `[C5 L30]`
-- The decoy cares about the destination. `[C5 L72]`
-- The nearest square is usually the bad one. `[C5 L72]`
-- The decoy is a forcing move. `[C5 L72]`
-- The decoy often comes with a pin. `[C5 L72]`
-- Decoy and deflection are opposite. `[C5 L72]`
-- Start from a dream. `[C5 L72]`
-- A check on the queen is on the list. `[C5 L72]`
-- The decoy can put a piece where it is pinned. `[C5 L73]`
-- The pin makes the piece illusory. `[C5 L73]`
-- The king is the usual target of the decoy. `[C5 L73]`
-- Each defence has its own mate. `[C5 L73]`
-- The decoy is a calculation tool. `[C5 L73]`
-- The effect can be a total freeze. `[C5 L73]`
-- The same position can carry several names. `[C5 L73]`
+## The decoy: you choose his square
 
-## The concept, point by point
+1. A decoy (attraction) lures an enemy piece to a square where a tactic hits it: the square is poisoned and the piece is safe until it goes there. It is the opposite half of deflection: deflection pushes a defender away from a square he needs (L79), the decoy pulls a piece toward a square you want, caring about the destination; decoy and deflection differ in one word, the decoy wanting the new square and the deflection the old one empty, and one move often does both (decoy, pin and removal of the guard can all describe one move). Start from a dream: say what would win if his piece stood somewhere else, where it would be worst placed or harmless (the nearest square is usually the bad one, from which it cannot defend what matters), then find the forced move that puts it there; name the square before the sacrifice and what you do there, since if you cannot say where his piece lands the decoy is not ready; or look backwards from the square where a fork or check would win and ask which piece he must be given to bring a target onto it (L43). The decoy needs a forced move: a check (the strongest decoy, which he must answer) or a capture; it works only if the capture is forced, because if he can decline, interpose, move the king elsewhere or ignore it, the sacrifice bought nothing (L22, L34), so check he has no other legal answer. A sacrifice is often its price (count it in), the cheapest bait still forced: a rook is usually enough, a queen only when the king must be dragged two squares (L19); a check on the queen is on the list too, limiting his replies like a check on the king. The follow-up must already be there, counted before you sacrifice: the decoy is only the invitation and the second move wins: a fork, double attack, discovered or double check waiting on the square (L77, L81), a skewer or fork on a line (it can win material without any check on the king), or a pin, the piece arriving on a line to its own king where it is pinned, illusory, still looking like a guard but guarding nothing (take the pinned piece or what it guarded; a pinned piece is frozen and the attack has a free hand). The king is the best and commonest target: lure it forward and it leaves its defences behind; a rook or queen given next to it must be taken, and it stands where your knight forks or another piece checks (L78, L82), the Petrosian idea being queen or rook to h8, the king takes, and the knight forks king and queen; a check can also drag it to a square where it blocks its own pieces (when the king blocks its own bishop, decoy it along that line). The second form is a defended piece: take something he must recapture and the recapturing piece lands where you want it, the capture itself the bait (L19); a loose piece makes a good target, worth taking once it moves. A king in the centre makes the decoy easier, more lines reaching an uncastled king, so look for it on an open file. Pair it with removal of the guard: take first the piece that could recapture wrongly, and the lure is clean (L73). Two decoys in a row can beat one. Use it when his king has no nearby flight square, a knight can reach a king-and-queen fork square, a defender can be pulled onto your bishop's line, his queen guards a mate square (pull her to the other wing), a knight guards two squares (decoy it to a third), or a pin needs a piece in front of the king. The decoy is a calculation tool: try the checks and captures and see where each puts the piece and what the new square opens; in a composed position each defence has its own mate, and when every reply mates, the position is a problem. Method: find the square, find the forced move, check he has no other answer, count his replies, play the tactic the new square allows, count material before and after. Defending, the cure is the same as against every sacrifice: take only if you can name your next two moves (L34, L63), and check the defender's resource: he may give the queen back for a perpetual check. Limits: an unforced attraction is a piece given away (L19) and a bad decoy loses the game: it works only when he has no other answer and the follow-up wins more than you gave; a decoy leaving his piece better placed is a mistake, so compare the new square with the old (dragging the king onto a safer square improves his position, L35); a decoy that leaves him a perpetual check wins nothing (the lecture shows the attacker's decoy and the defender's drawing resource in one game), and one that only trades queens needs another square; and a pinned piece can still be defended, so check you can take it before building the line on the pin. `[C1 L87, C12 L34, C5 L30, C5 L72, C5 L73]`
 
-1. ATTRACTION MEANS YOU CHOOSE HIS SQUARE: a sacrifice or a check forces a piece - usually the king - to step onto the square where your next move hits it (L41 [→U155], L38 [→U045]). `[C1 L87]`
-2. IT IS THE OPPOSITE HALF OF DISTRACTION: there you push a defender AWAY from what he guards (L79 [→U040]); here you pull a piece TOWARD a square that is worse for him. One move often does both. `[C1 L87]`
-3. THE COMMONEST FORM IS THE KING: a rook or queen is given on a square next to the king, the king must take, and he is now on the square your knight forks or your other piece checks (L78 [→U028], L82 [→U037]). `[C1 L87]`
-4. THE SECOND FORM IS A DEFENDED PIECE: you take something he must recapture, and the recapturing piece lands where you wanted it - the capture itself is the bait (L19 [→U022]). `[C1 L87]`
-5. IT ONLY WORKS IF THE CAPTURE IS FORCED. If he can decline - interpose, move the king elsewhere, ignore the offer - then the sacrifice has bought nothing (L22 [→U101], L34 [→U229]). `[C1 L87]`
-6. SO THE FOLLOW-UP MUST ALREADY BE THERE: a fork, a double attack or a discovered check waiting on that square, counted before you sac (L77 [→U027], L81 [→U037]). `[C1 L87]`
-7. A DECOY LURES AN ENEMY PIECE TO A SQUARE WHERE A TACTIC HITS IT. The square is poisoned: the piece is safe until it goes there. `[C12 L34]`
-8. THE KING IS THE BEST TARGET. Lure it forward and it leaves its own defences behind. `[C12 L34]`
-9. THE DECOY NEEDS A FORCED MOVE. A check or a capture leaves the enemy no choice. `[C12 L34]`
-10. THE DECOY SETS UP A FORK. The Petrosian idea: queen or rook to h8, the king takes, and the knight forks king and queen. `[C12 L34]`
-11. THE DECOY SETS UP A DISCOVERED CHECK OR A DOUBLE CHECK. `[C12 L34]`
-12. THE DECOY CAN WIN MATERIAL WITHOUT ANY CHECK ON THE KING: a piece is drawn onto a line where a skewer or a fork waits. `[C12 L34]`
-13. A DECOY CAN REMOVE A DEFENDER. The guard is offered something it must take, and the square it held is left empty. `[C12 L42]`
-14. THE GUARD MUST HAVE NO CHOICE. A check or a capture is the tool; a quiet offer can be refused. `[C12 L42]`
-15. THE LURE USUALLY ENDS IN MATE. The square the guard left is the square the mating move needs. `[C12 L42]`
-16. A SECOND GUARD CAN BE LURED THE SAME WAY, on the same square, one move later. `[C12 L42]`
-17. A PAWN IS A GUARD TOO. Pull the pawn forward and the file behind it opens. `[C12 L42]`
-18. COUNT THE MATERIAL AFTER THE GUARD MOVES, not before it. `[C12 L42]`
-19. A CHECK IS THE ROPE. The king must answer it, so a check is the cheapest way to move him. `[C12 L47]`
-20. THE NEW SQUARE IS THE POINT. You do not want the king to move; you want him on one exact square. `[C12 L47]`
-21. THE PRIZE IS BEHIND THE KING. Once he steps aside, the piece he was guarding or blocking falls. `[C12 L47]`
-22. THE FORK COMES SECOND. A knight or a queen waits for the square the king has just left. `[C12 L47]`
-23. A SACRIFICE IS OFTEN THE ROPE. Give a rook or a bishop, take the king, then take the queen. `[C12 L47]`
-24. THE KING CAN BE DRAGGED TOWARDS YOUR ARMY, not away from it. Aim the check so that every flight square is worse than the one you want. `[C12 L47]`
-25. A DECOY PULLS HIS PIECE TO A SQUARE YOU WANT. A deflection takes a piece off a square he needs; the two are not the same. `[C5 L30]`
-26. NAME THE SQUARE BEFORE THE SACRIFICE. If you cannot say where his piece lands, the decoy is not ready. `[C5 L30]`
-27. HIS KING IN THE CENTRE MAKES THE DECOY EASIER. More lines reach a king that has not castled. `[C5 L30]`
-28. THE SECOND MOVE IS THE ONE THAT WINS. The decoy is only the invitation. `[C5 L30]`
-29. A LOOSE PIECE MAKES A GOOD DECOY TARGET. It is worth taking once it moves. `[C5 L30]`
-30. CHECK THE DEFENDER'S RESOURCE. He may give the queen back for a perpetual check. `[C5 L30]`
-31. THE DECOY CARES ABOUT THE DESTINATION. You want his piece on a certain square, not away from one. `[C5 L72]`
-32. THE NEAREST SQUARE IS USUALLY THE BAD ONE. A piece on a bad square cannot defend the square that matters. `[C5 L72]`
-33. THE DECOY IS A FORCING MOVE. A check or a capture brings the piece where you want it. `[C5 L72]`
-34. THE DECOY OFTEN COMES WITH A PIN. The piece arrives, and it is then pinned on that square. `[C5 L72]`
-35. DECOY AND DEFLECTION ARE OPPOSITE. The decoy wants the new square, and the deflection wants the old one free. `[C5 L72]`
-36. START FROM A DREAM. Say what would win if his piece stood somewhere else, then find the move that puts it there. `[C5 L72]`
-37. A CHECK ON THE QUEEN IS ON THE LIST. It limits his replies like a check on the king. `[C5 L72]`
-38. THE DECOY CAN PUT A PIECE WHERE IT IS PINNED. The square it must go to is on a line to its own king. `[C5 L73]`
-39. THE PIN MAKES THE PIECE ILLUSORY. It still looks like a guard, and it guards nothing. `[C5 L73]`
-40. THE KING IS THE USUAL TARGET OF THE DECOY. A check drags it to a square where it blocks its own pieces. `[C5 L73]`
-41. EACH DEFENCE HAS ITS OWN MATE. A composed position shows the pattern in its purest form. `[C5 L73]`
-42. THE DECOY IS A CALCULATION TOOL. You try the checks and see where each one puts the piece. `[C5 L73]`
-43. THE EFFECT CAN BE A TOTAL FREEZE. A pinned piece cannot move, so the attack has a free hand. `[C5 L73]`
-44. THE SAME POSITION CAN CARRY SEVERAL NAMES. Decoy, pin and removal of the guard can all describe one move. `[C5 L73]`
+## Luring the guard off the mating square (course 12, lecture 42)
 
-## Process: how to apply it
+2. A decoy can remove a defender: the guard is offered something it must take, and the square it held is left empty, usually the square the mating move needs. Name the square where the mate or winning move lands, list the pieces guarding it, find a check or capture each guard must answer (give the guard a capture, not a choice; a quiet offer can be refused), and play the mating move on the now-empty square. A second guard can be lured the same way, on the same square, one move later, two lures on one square being stronger than one. A pawn is a guard too: pull it forward and the file behind opens. Look at the square the guard stands on, not the guard itself, and count the material after the guard moves, not before. Use it when a mating square is held by one piece, a check can be met only by the piece you want to move, or his king has no flight square of its own. Limit: if the guard can ignore the offer or has a second answer, or the follow-up wins less than the piece you gave, the offer loses; the lure is correct only when the forced answer leaves the square you need empty. `[C12 L42]`
 
-1. Find the square where the enemy piece would stand badly. `[C12 L34]`
-2. Find a forced move that puts it there. `[C12 L34]`
-3. Check that the enemy has no other legal answer. `[C12 L34]`
-4. Play the tactic that the new square allows. `[C12 L34]`
-5. Count the material before and after. `[C12 L34, C12 L42]`
-6. Name the square where the mate or the winning move lands. `[C12 L42]`
-7. List the pieces that guard that square. `[C12 L42]`
-8. Find a check or a capture that each guard must answer. `[C12 L42]`
-9. Play the mating move on the square that is now empty. `[C12 L42]`
-10. Ask which square the enemy king must not leave. `[C12 L47]`
-11. Find the check that makes him leave it. `[C12 L47]`
-12. See what the king was guarding from that square. `[C12 L47]`
-13. Take it with tempo, or fork it. `[C12 L47]`
-14. Count the material, or find the mate at the end. `[C12 L47]`
-15. Name the square where his piece would be harmless. `[C5 L72]`
-16. Find the forcing move that takes it there. `[C5 L72]`
-17. Check what the new square opens for you. `[C5 L72]`
-18. Count his replies before you play. `[C5 L72]`
-19. Find the square where his piece would be pinned. `[C5 L73]`
-20. List the checks and captures that send it there. `[C5 L73]`
-21. Take the piece it was guarding. `[C5 L73]`
-22. Check the mate or the material at the end. `[C5 L73]`
+## The check is the rope (course 12, lecture 47)
 
-## Tips
-
-1. A check is the strongest decoy: the enemy must answer it. `[C12 L34]`
-2. A sacrifice is often the price of the decoy; count it in. `[C12 L34]`
-3. The lure square is often next to the enemy king. `[C12 L34]`
-4. Two decoys in a row can be better than one. `[C12 L34]`
-5. The strongest decoy is a check: the guard has to reply. `[C12 L42]`
-6. Give the guard a capture, not a choice. `[C12 L42]`
-7. Look at the square the guard stands on, not at the guard itself. `[C12 L42]`
-8. Two lures on one square are stronger than one. `[C12 L42]`
-9. If the guard can ignore the offer, the decoy is only a lost piece. `[C12 L42]`
-10. The best attraction is a sacrifice that also wins the queen. `[C12 L47]`
-11. A knight check next to the king is the usual rope. `[C12 L47]`
-12. Look at the line the king opens by stepping aside. `[C12 L47]`
-13. If the king has four safe squares, the attraction is not ready. `[C12 L47]`
-14. After the king moves, ask what your knight can hit in one move. `[C12 L47]`
-15. Ask where his piece would be worst placed. `[C5 L72]`
-16. Use a check or a capture to put it there. `[C5 L72]`
-17. Look for the pin that the new square allows. `[C5 L72]`
-18. Ask which line the piece would land on. `[C5 L73]`
-19. After the decoy, look for the pin. `[C5 L73]`
-20. Take the pinned piece; it guards nothing. `[C5 L73]`
-
-## When to use it
-
-1. Look for it backwards: find the square where a fork or check would win, then ask which piece he must be given to bring a target onto it (L43 [→U199]). `[C1 L87]`
-2. Use the cheapest bait that is still forced: a rook is usually enough, and a queen is only needed when the king must be dragged two squares (L19 [→U022]). `[C1 L87]`
-3. Pair it with the removal of the guard: the piece that could recapture wrongly is taken first, and then the lure is clean (L73 [→U039]). `[C1 L87]`
-4. When defending, the cure is the same as against every sacrifice: take the material only if you can name your next two moves. If not, do not take (L34 [→U229], L63 [→U196]). `[C1 L87]`
-5. When the enemy king has no flight square near it. `[C12 L34]`
-6. When a knight can reach a square that forks king and queen. `[C12 L34]`
-7. When a defender can be pulled onto the line of your bishop. `[C12 L34]`
-8. When a mating square is held by one piece. `[C12 L42]`
-9. When a check can be met only by the piece you want to move. `[C12 L42]`
-10. When the enemy king has no flight square of its own. `[C12 L42]`
-11. When the enemy king guards a rook or a queen on the back rank. `[C12 L47]`
-12. When a knight check forces the king onto a square that a queen covers. `[C12 L47]`
-13. When the king is the only defender of a piece. `[C12 L47]`
-14. When you sacrifice, say where his piece must land and what you do there. `[C5 L30]`
-15. When his king is in the centre, look for the decoy on an open file. `[C5 L30]`
-16. When a decoy works, check that he has no perpetual check in reply. `[C5 L30]`
-17. When the decoy only trades queens, look for another square. `[C5 L30]`
-18. When his queen guards a mate square, pull her to the other wing. `[C5 L72]`
-19. When a knight guards two squares, decoy it to a third. `[C5 L72]`
-20. When a pin needs the king in front, put a piece in front. `[C5 L72]`
-21. When a check on the queen exists, look at it. `[C5 L72]`
-22. When the king blocks its own bishop, decoy it along that line. `[C5 L73]`
-23. When a knight must move to a pinned square, take what it guarded. `[C5 L73]`
-24. When every reply has a mate, the position is a problem. `[C5 L73]`
-25. When his piece is frozen, the attack has no obstacle. `[C5 L73]`
-
-## Limits, exceptions and contrary cases
-
-1. An attraction that is not forced is a piece given away (L19 [→U022]). And dragging the king forward can help him: if the square he lands on is safer than the one he left, you have improved his position with your own sacrifice (L35 [→U024]). `[C1 L87]`
-2. A decoy is a sacrifice, and a bad one loses the game. It works only when the enemy has no other answer and when the follow-up really wins more than you gave. If the enemy can decline the offer and stay safe, the decoy is only a lost piece. `[C12 L34]`
-3. A decoy that the enemy can refuse is not a decoy. If the guard has a second answer, or if the follow-up wins less than the piece you gave, the offer loses the game. Count the reply first: the lure is correct only when the forced answer leaves the square you need empty. `[C12 L42]`
-4. A check that only chases the king is a check, not an attraction. If the king has several good squares and the move that follows wins nothing, the sacrifice is wasted. Count the material after his best flight: the line must win more than you gave, or end in mate. `[C12 L47]`
-5. A decoy that leaves him a perpetual check wins nothing. The lecture shows the attacker's decoy and the defender's drawing resource in one game. `[C5 L30]`
-6. A decoy that leaves his piece better placed is a mistake. Compare the new square with the old one first. `[C5 L72]`
-7. A pinned piece can still be defended. Check that you can take it before you build the whole line on the pin. `[C5 L73]`
+3. A check is the rope, the cheapest way to move the king, since he must answer it; the point is the new square: you want him on one exact square, and the prize is behind him, the piece he was guarding or blocking, which falls once he steps aside (look at the line he opens). Ask which square his king must not leave (e.g. when it guards a rook or queen on the back rank, or is the only defender of a piece), find the check that makes him leave it, see what he guarded from there and take it with tempo or fork it; the fork comes second, a knight or queen waiting for the square he just left (after the king moves, ask what your knight hits in one move; a knight check next to the king is the usual rope, e.g. forcing him onto a square your queen covers). A sacrifice is often the rope: give a rook or bishop, take the king's attention, then the queen, the best attraction being a sacrifice that also wins the queen. Drag the king toward your army, not away, aiming the check so that every flight square is worse than the one you want; if the king has four safe squares the attraction is not ready. Count the material or find the mate at the end. Limit: a check that only chases is a check, not an attraction: with several good king squares and nothing won after, the sacrifice is wasted, so count after his best flight; the line must win more than you gave or mate. `[C12 L47]`
 
 ## Examples
 
