@@ -1134,221 +1134,47 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U127](../../unified-course/lessons/part-07/U127-liberation.md) Liberation: free the blocked piece
 
-- A BACKWARD PAWN IS A TARGET ONLY WHILE IT CANNOT ADVANCE. `[C2 L31]`
-- CLAMP IT WITH PAWNS. `[C2 L31]`
-- PUT THE ROOK ON THE FILE OF THE PAWN and the other rook behind it. `[C2 L31]`
-- REROUTE THE WORST PIECE to the blockading square. `[C2 L31]`
-- PROPHYLAXIS AGAINST THE LIBERATION: Kh1 first, then take. `[C2 L31]`
-- RESPECT THE LIBERATION: ...d5 frees him and must be met at once. `[C2 L31]`
-- Pawns constrain the pieces, and other pieces constrain them too. `[C8 L18]`
-- A liberation move frees a piece or a line: a pawn leaves, a piece steps aside, a blockader goes. `[C8 L18]`
-- A forcing move that liberates is worth more than its material. `[C8 L18]`
-- Removing the opponent's pawn in front of the king opens a whole file. `[C8 L18]`
-- Clearance counts. A piece that leaves a square frees the square for another piece. `[C8 L18]`
-- Blockaded pawns and boxed-in bishops are the usual targets. Ask what would free them. `[C8 L18]`
-- The list has three steps: checks, captures, major threats. Two more letters are worth adding: liberations and locks. `[C8 L49]`
-- A liberation is a move that frees a piece or a line. A pawn break or a pawn move usually does it. `[C8 L49]`
-- A lock is a move that takes an escape square away from the king. `[C8 L49]`
-- In the transcript the passed pawn could not advance at once, because the opponent had checks. `[C8 L49]`
-- A quiet freeing move can be the most accurate move on the board, even when it is not a check. `[C8 L49]`
-- Use the two letters as extra candidates, not as replacements for the first three. `[C8 L49]`
-- The list of checks was long: queen f7, queen g8, queen f6, queen g6, rook f7 and knight f5. `[C8 L60]`
-- Most of them changed nothing, and they were dropped fast. `[C8 L60]`
-- The knight check on f5 was also a liberation. The pawn move opened the g file for the rooks. `[C8 L60]`
-- A move that ticks two boxes is a better candidate than a move that ticks one. `[C8 L60]`
-- In the transcript the rook check on g3 came next, and the mate followed on g6 or g8. `[C8 L60]`
-- A pawn is a shield in front of the king. A check that removes the shield opens the file. `[C8 L60]`
-- One check was on the list: the bishop check on g2. `[C8 L65]`
-- The bishop gave itself on g2, and the rook had to take it. `[C8 L65]`
-- That rook was guarding e1 and d1. When it took on g2, those squares were open. `[C8 L65]`
-- The new check on e1 was not available before. The weakness of the last move made it. `[C8 L65]`
-- The rook had to block on g1, and the rook capture on g1 was mate. `[C8 L65]`
-- So the value of a check can be the square it empties, not the square it attacks. `[C8 L65]`
-- The queen check on g2 led to mass trades and an endgame. That was not wanted. `[C8 L71]`
-- The queen capture on h2 was different. It removed a piece that stood in the way of the rooks. `[C8 L71]`
-- The rooks then had the second rank, and three pieces shared g1. `[C8 L71]`
-- When the king took on h2 instead, the king was locked, and the mate was still there. `[C8 L71]`
-- A piece in the way is a block, just like a pawn. Taking it frees the heavy pieces. `[C8 L71]`
-- Keep the lock while you open the line. `[C8 L71]`
-- There were no checks at all, so the captures came next. `[C8 L76]`
-- One capture was clearly best: the queen took on f6. It won a rook and it opened the diagonal to h8 for the bishop. `[C8 L76]`
-- The other captures were dropped. The bishop capture developed the opponent's piece, and the knight capture gave the queen a way out. `[C8 L76]`
-- After the queen capture the bishop took on f6 and mated. `[C8 L76]`
-- The defender could have played on and given more material. That was still lost for him. `[C8 L76]`
-- So a capture can win material and open a line at the same time. `[C8 L76]`
-- Two checks existed: bishop g8 and rook h8. `[C8 L81]`
-- The bishop check was dropped. It drove the king to h6 and blocked the rook. `[C8 L81]`
-- The rook check on h8 gave the queen access to g8. It was a liberation, and the reply was forced. `[C8 L81]`
-- The queen check on g8 then took the squares, and the queen capture on h8 was mate. `[C8 L81]`
-- So a check can be bad because it blocks your own piece. Name what each check frees or blocks. `[C8 L81]`
-- The forced reply made the line short. `[C8 L81]`
-- Only one check was available. It was still worth the time. `[C8 L83]`
-- The queen went to g6 and the pawn took it. The recapture freed two small squares: h4 for the rook and g5 for the knight. `[C8 L83]`
-- The rook check on h8 then forced the king to f7. `[C8 L83]`
-- The knight reached g5, and the mate came from the square the pawn had opened. `[C8 L83]`
-- A capture that frees a square near the king is a liberation. `[C8 L83]`
-- Count the squares a capture frees before you give the piece. `[C8 L83]`
-- Only one check existed, and it was the first move to calculate. `[C8 L123]`
-- If the king moved, the queen was taken at once. `[C8 L123]`
-- So a knight had to take. That knight had been standing in front of the bishop, and the capture freed the bishop's diagonal. `[C8 L123]`
-- The bishop check on d5 was then available, and it won the queen. `[C8 L123]`
-- So the check did two jobs: it took a square from the king and it liberated the bishop. `[C8 L123]`
-- Look at the piece behind the piece that must take. `[C8 L123]`
-- The rook capture on g1 was the first check. The king had to take it. `[C8 L125]`
-- That did not make a square weak, because the squares around the king were already off the board. `[C8 L125]`
-- Two new checks appeared: the queen check on e3 and the rook check on c1. `[C8 L125]`
-- The queen check was dropped. The rook check on c1 was kept, because it also weakened e3. `[C8 L125]`
-- The queen check on f3 then won a piece, and the checks continued. `[C8 L125]`
-- So a capture can clear a line. That is a liberation, and it makes new checks possible. `[C8 L125]`
-- The check on f7 was the first move to test. `[C8 L130]`
-- If the bishop took on f7, the bishop left its square, and the rank was no longer blocked. `[C8 L130]`
-- A new check appeared on a8, which did not exist before. `[C8 L130]`
-- If the king took on f7 instead, the rook check on f1 came with a shared square near the king, and the rook check on f8 mated. `[C8 L130]`
-- So the first move was the bishop stepping aside, and every reply had its own mate. `[C8 L130]`
-- A piece that leaves a line makes new checks. `[C8 L130]`
-- Four checks were on the list. The queen checks and the capture on f1 were dropped, because nothing followed and the pieces ran out. `[C8 L134]`
-- The knight check on f3 was the move. It left the opponent very few replies, so the line was cheap. `[C8 L134]`
-- The knight was taken, and that took the piece off the king's rank. `[C8 L134]`
-- The queen check on h1 was then mate. `[C8 L134]`
-- If the king went to h1 instead, the knight took something else and the mate was the same. `[C8 L134]`
-- So a knight check can free a rook's rank and set up a queen mate. `[C8 L134]`
-- Three checks existed, and the rook check on g8 was dropped: it weakened f7, and nothing could reach it. `[C8 L147]`
-- The rook capture on h7 was kept. It opened the queen's diagonal and made a shared square on g7, which we already looked at with several pieces. `[C8 L147]`
-- If the king ignored it, the rook check on h8 mated. The king had to take. `[C8 L147]`
-- The queen check on g7 then forced the rook to take, and that freed our rook on the eighth rank. `[C8 L147]`
-- So a check can force the liberation you need, not only win material. `[C8 L147]`
-- Name the line you need, then find the check that opens it. `[C8 L147]`
-- Five checks existed, and four were dropped: no spice, or the pieces ran out, or the defender had two good replies. `[C8 L150]`
-- The rook check on g2 was the move. It opened two lines at once: the rook looked at g1 without the bishop in the way, and it also reached d1. `[C8 L150]`
-- That is a double liberation. Two of our pieces gained a line from one move. `[C8 L150]`
-- If the king went to h1, the weakness of the last move was used, and the capture on f1 mated. `[C8 L150]`
-- If the bishop took on g2, the rook check on d1 forced a block, and the capture mated with either the queen or the rook. `[C8 L150]`
-- So count the lines a move opens for several pieces, not only one. `[C8 L150]`
-- The rook capture on b2 was a check, and it freed the square b6 for the other rook. `[C8 L162]`
-- The rook was attacked, so the only follow-up was the rook move to b6. `[C8 L162]`
-- If the knight moved, the rook took on b2 with check and won the queen, so the position was winning. `[C8 L162]`
-- If the enemy took on b6, the queen check on b6 made a killer square, and the bishop check on a4 brought more pieces in. `[C8 L162]`
-- So there was more than one win, and the checks were the right priority. `[C8 L162]`
-- The bishop capture on b2 was also strong, so the capture move was a good second choice. `[C8 L162]`
-- The bishop check on g5 was tried first. It had no follow-up and the enemy queen could take the bishop, so it was dropped. `[C8 L189]`
-- That check did show a weak square: e7. White wanted a piece that could reach it. `[C8 L189]`
-- Then the rook took the bishop on d6 with check. This freed the rook on a7, so the seventh rank and e7 were open to it. `[C8 L189]`
-- That is liberation: one piece moves, and a second piece gets a new line. `[C8 L189]`
-- So the same check wins a piece when the king moves, and it mates when the king runs to the corner. `[C8 L189]`
-- A slower plan also won: the bishop move to c5, with a threat on g6. `[C8 L189]`
-- Two checks were on the board: the rook check on h8 and the queen capture on g6. `[C8 L204]`
-- The rook check on h8 was dropped. The king took the rook, and the follow-up gave nothing: the enemy bishop covered h3. `[C8 L204]`
-- The queen capture on g6 was the move. The king could not take the queen, and both answers lost. `[C8 L204]`
-- The enemy pawn took the queen on g6. That pawn has moved, so the white pawn on f6 could go to f7 with check. `[C8 L204]`
-- That move was also liberation: the pawn left the diagonal, so the bishop on e5 looked at h8. `[C8 L204]`
-- Black had one reply, the queen took the pawn on f7, and the rook came to h8 for mate. `[C8 L204]`
-- There were no checks and no good captures apart from the rook capture on g7, which gave no spice. `[C8 L229]`
-- The queen check on h6 was a threat of mate in one. But it had a flaw: the enemy had a liberating move, the pawn move to f5. `[C8 L229]`
-- The pawn move to f5 opened the enemy's lines and helped the defence. `[C8 L229]`
-- So a better first move was the bishop move to f6. It made the same threat of mate in one, and it also fixed the f-pawn, so the liberating move was gone. `[C8 L229]`
-- Then the enemy rook had to defend g7 with the rook move to g8. `[C8 L229]`
-- So the order of the moves mattered: shut down the liberating move first, then threaten the mate. `[C8 L229]`
-- One check was on the board: the bishop check on g7 by the bishop on h6. `[C8 L252]`
-- The bishop check on g7 nearly worked. The king took the bishop, the rook took on f5, and no clear follow up was there. `[C8 L252]`
-- The bishop capture on e8 was dropped, because no follow up was there either. `[C8 L252]`
-- The rook capture on f5 was kept. It gave a rook and the pawn on g6 had to take, so the g-file opened. `[C8 L252]`
-- With the file open, the bishop check on g7 worked. If the bishop took, h4 became weak: queen check on h4, block on h6, and mate on h6. `[C8 L252]`
-- If the king went to h7 instead, the square g6 was free and the queen mate on g6 came at once. `[C8 L252]`
-- Knight takes f7 check liberated the queen, giving access to h6, and created a killer common square on h6. `[C8 L265]`
-- Queen takes f7 was another candidate with liberation potential, but it was less clear. `[C8 L265]`
-- After knight takes f7, the queen checked on h6, the pawn advanced to f7, and the bishop joined in. `[C8 L265]`
-- Black could delay with rook g7, but the position was crushing. `[C8 L265]`
-- The pawn covered g8, so even a rook mate worked. `[C8 L265]`
-- The liberation of the pawn and the bishop along the diagonal was the key. `[C8 L265]`
-- A threat on your queen is a reason to calculate, not a reason to retreat. `[C8 L268]`
-- A capture can liberate a piece. Rxb2 opens the b-file and the rook on b1 becomes active. `[C8 L268]`
-- A check can liberate a piece too. Qa2+ forces the rook to take on a2, and Rb1 mates. `[C8 L268]`
-- The opponent's best defence may avoid the mate but still leave a winning position. `[C8 L268]`
-- Take the opponent's checks seriously. A check that gains nothing still belongs on your list, because it may change the picture. `[C8 L268]`
-- Even when you are material up, calculate. The queen is attacked, but the attack on the king is stronger. `[C8 L268]`
-- Not every check is worth a line. Rule out the checks that create no exploitable weakness. `[C8 L270]`
-- A check that drags the king away can liberate a diagonal. Rh1+ forces Kxh1, and the h-file opens. `[C8 L270]`
-- The forced reply can be the move that liberates your piece. Rook takes h4 forces gxh4, and the diagonal opens for the bishop. `[C8 L270]`
-- The last check is the mate. Bf4 mates on the diagonal that the pawn move opened. `[C8 L270]`
-- A drag fails when the defender can stay and still cover the square. `[C8 L270]`
-- Count the opponent's best defence. The king may have one square that keeps the mate off. `[C8 L270]`
-- When the king is caged, a check that liberates a piece is stronger than a check that only attacks. `[C8 L278]`
-- Nd2+ checks the king and liberates the rook on e1. `[C8 L278]`
-- The rook on e1 was blocked; after Nd2+ it takes on e1 with mate. `[C8 L278]`
-- Qxe1+ is also mate, so the defender cannot choose. `[C8 L278]`
-- The weakness of the last move crept in: e1 was left undefended. `[C8 L278]`
-- Covering the escape square (e2) is part of the mate. `[C8 L278]`
-- Priming: imagine the knight gone; the bishop would pin the piece on h6. `[C8 L280]`
-- A knight move can liberate a bishop across a whole diagonal. `[C8 L280]`
-- Nf7+ fails because the rook takes; the pin is not enough. `[C8 L280]`
-- Nxg6+ is the move that actually liberates the h-file. `[C8 L280]`
-- After hxg6, Qh6+ forces Bh7. `[C8 L280]`
-- Qxg7# mates because the bishop on g7 is pinned. `[C8 L280]`
-- Ng3+ liberates access down the h-file to h1. `[C8 L299]`
-- The knight is pinned, so taking it loses the queen. `[C8 L299]`
-- Qh3+ is prioritized because it is near the king and cuts escape squares. `[C8 L299]`
-- After Qxg3+, Kh1, Rh4+ Nxh4 Qxe3 wins material. `[C8 L299]`
-- A check that liberates a file is stronger than a check that only attacks. `[C8 L299]`
-- The opponent's queen is unprotected; hitting it is a major threat. `[C8 L299]`
-- Qxf7+ liberates the e-file. `[C8 L307]`
-- Rxf7+ Kh8 Ng6+ is crushing. `[C8 L307]`
-- After Kh8, Ng6+ wins. `[C8 L307]`
-- A check that liberates a file is very strong. `[C8 L307]`
-- The king is in a cage; the checks are forced. `[C8 L307]`
-- The opponent resigned. `[C8 L307]`
-- Qxh2+ liberates access along the h-file. `[C8 L313]`
-- A candidate killer common square (h4) is visible (bishop + queen). `[C8 L313]`
-- After Kxh2 Rh6+ Kg3 Bh4+ Kh3 Bxf2++ mates. `[C8 L313]`
-- Bishop f2 mate is the final blow (double check). `[C8 L313]`
-- The pawns control the escape square g2. `[C8 L313]`
-- Liberation and killer common squares work together. `[C8 L313]`
-- Qxg7+ Rxg7 Rf8+ Rg8 Rfxg8+ mates. `[C8 L317]`
-- Qxg7+ liberates the f-file (access to f8). `[C8 L317]`
-- Rf8+ is the follow-up. `[C8 L317]`
-- Qb8+ Rc8 Qd6+ Bxd6 Rd7# mates. `[C8 L321]`
-- Qb8+ liberates the diagonal (rook access to d7). `[C8 L321]`
-- A check that liberates a piece is very strong. `[C8 L321]`
-- Rd7# is the final blow. `[C8 L321]`
-- Rg8+ Nxg8 (or Kxg8 2.Qxe8#) Qg7# mates. `[C8 L327]`
-- Rg8+ liberates the g-file. `[C8 L327]`
-- Kxg8 loses to Qxe8#. `[C8 L327]`
-- Qxh7+ Kxh7 Rh2# mates. `[C8 L328]`
-- Qxh7+ liberates the h-file. `[C8 L328]`
-- Rh2# is the final blow. `[C8 L328]`
-- Ng3+ hxg3 Rh5+ mates (black to play). `[C8 L335]`
-- Ng3+ liberates the h file. `[C8 L335]`
-- Rh5+ is the final blow. `[C8 L335]`
-- White has no good move (1.---). `[C8 L335]`
-- g3 is a quiet move (liberates the bishop). `[C8 L343]`
-- g3 threatens a mate in one. `[C8 L343]`
-- A quiet move can be stronger than a check. `[C8 L343]`
-- The king is in a cage; the threat is forced. `[C8 L343]`
-- A liberation can be silent. `[C8 L343]`
-- Kf2+ Qxb3 Ng5+ hxg5 Qh8# mates (black to play). `[C8 L345]`
-- Kf2+ liberates the h file. `[C8 L345]`
-- Ng5+ is the follow up. `[C8 L345]`
-- White has no good move (1...). `[C8 L345]`
-- f4 Bxf4 Nxf4 Qxf4 Qxf4 exf4 Bf8 (white to move, no good move). `[C8 L353]`
-- f4 liberates the f8 square. `[C8 L353]`
-- Bxf4 is the follow up. `[C8 L353]`
-- A pawn move can be stronger than a check. `[C8 L353]`
-- Rf1 Nc7 (e3 Rxf6 Qa1+ Rf1+ Qf6 Qxf6+ Ke8 Qf8+) Rxf6 Qc1+ Rf1+ Qg5 Qxg5+ Ke8 Qe7+ wins. `[C8 L354]`
-- Rf1 is a major threat. `[C8 L354]`
-- Qe7+ is the final blow. `[C8 L354]`
-- A major threat can be stronger than a check. `[C8 L354]`
-- Nf5 (1...exf5 or Nxd7 Qh2+) wins. `[C8 L391]`
-- Nf5 is a major threat (mate in two). `[C8 L391]`
-- Qh2+ is the follow up. `[C8 L391]`
-- Rf2 Rg2 Rf1+ Rg1 Qe4++ mates (black to play). `[C8 L407]`
-- Rf2 is a major threat (not a check). `[C8 L407]`
-- Qe4++ is the final blow. `[C8 L407]`
-- Qg7+ Kxg7 Rfxf7+ Kh8 Rh7+ Kg8 Rbg7++ mates. `[C8 L410]`
-- Qg7+ is a check that creates a weakness. `[C8 L410]`
-- Rbg7++ is the final blow. `[C8 L410]`
-- A check that creates a weakness is very strong. `[C8 L410]`
-- Rd7+ Bxd7 Qe7+ Kg8 Qf7+ Kh8 Qxh7 mates. `[C8 L423]`
-- Rd7+ is a check that creates a weakness. `[C8 L423]`
-- Qxh7 is the final blow. `[C8 L423]`
+- A backward pawn is a target only while it cannot advance. Clamp it with pawns; put the rook on the file in front of the pawn, not behind it, when the pawn cannot move at all, and the other rook behind it; reroute the worst piece to the blockading square (reroute the piece that does nothing before you double anything; the reroute usually wins a tempo on the defence). Prophylaxis against the liberation: Kh1 first, then take; respect the liberation, since ...d5 frees him and must be met at once (make the prophylactic king move before the opponent plays the freeing pawn break). A backward pawn can be given up on purpose to open a diagonal. Limit: the bind is worth nothing if the defender can sit still. In the Nunn game 23...f5 24.h3 Ba5 25.Kh2 Qf7 would have kept the game level, and it was the rook leaving a5 rather than the pawn on d6 that lost (L31 p.12); in the Granda Zuniga game 20...h6 21.Nb5 Qc6 22.Nc3 would also have held for a while, so the d6 pawn needed help before it could be attacked (L31 p.11). `[C2 L31]`
+- Pawns constrain the pieces, and other pieces constrain them too; almost every position has one piece that is boxed in. A liberation move frees a piece or a line: a pawn leaves, a piece steps aside, a blockader goes. A forcing move that liberates is worth more than its material, the freed piece then reaching the king; removing the opponent's pawn in front of the king opens a whole file and is often the whole attack. Clearance counts: a piece that leaves a square frees the square for another piece. Blockaded pawns and boxed-in bishops are the usual targets: ask what would free them. Limit: liberation is not a goal by itself; a pawn break can open a file for the opponent too and a piece that steps aside can leave a square undefended; the transcript warns that pawn moves are committal; look for the move that frees only your pieces and judge the position after the file opens. `[C8 L18]`
+- The list has three steps: checks, captures, major threats; two more letters are worth adding: liberations and locks. A liberation frees a piece or a line (a pawn break or pawn move usually does it); a lock takes an escape square away from the king. In the transcript the passed pawn could not advance at once because the opponent had checks, and the queen move to d8 freed the seventh rank instead: a quiet freeing move can be the most accurate on the board, even when not a check. Use the two letters as extra candidates, not replacements for the first three. Limit: they add candidates and candidates cost time; a player who looks for a liberating move every turn loses the thread of the plan, and many pawn moves weaken squares that can never be repaired; use the letters when a piece is visibly blocked. `[C8 L49]`
+- Lecture 60: the list of checks was long (queen f7, queen g8, queen f6, queen g6, rook f7 and knight f5); most changed nothing and were dropped fast. The knight check on f5 was also a liberation: the pawn move opened the g-file for the rooks; a move that ticks two boxes is a better candidate than one that ticks one, so put it first. The rook check on g3 came next and the mate followed on g6 or g8. A pawn is a shield in front of the king; a check that removes the shield opens the file. Limit: a check that opens a file opens it for the defender too and the checker can be taken; the transcript's line is forced; a liberation without a follow-up is only a weaker pawn structure. `[C8 L60]`
+- Lecture 65: one check was on the list, the bishop check on g2: the bishop gave itself and the rook had to take it; that rook had guarded e1 and d1, so when it took on g2 those squares were open; the new check on e1 was not available before (the weakness of the last move made it), the rook had to block on g1 and the rook capture on g1 was mate. The value of a check can be the square it empties, not the square it attacks; the new check is the point of the sacrifice. Limit: a sacrifice that pulls a defender is only good when the new check is forced; the transcript's line is a forced mate; when the defender has a choice, the emptied squares may not be reachable in time. `[C8 L65]`
+- Lecture 71: the queen check on g2 led to mass trades and an endgame, which was not wanted; the queen capture on h2 removed a piece standing in the way of the rooks, which then had the second rank, and three pieces shared g1; the rook check on g1 forced a queen to take and the rook took back; when the king took on h2 instead, the king was locked and the mate was still there. A piece in the way is a block, just like a pawn: taking it frees the heavy pieces; keep the lock while you open the line. Limit: a sacrifice to open a rank can be met by a piece that blocks and the mate may need one more move than you have; the transcript's line mates on both replies; one reply only is not enough. `[C8 L71]`
+- Lecture 76: there were no checks at all, so the captures came next; the queen took on f6, winning a rook and opening the diagonal to h8 for the bishop; the other captures were dropped (the bishop capture developed the opponent's piece, the knight capture gave the queen a way out); after the queen capture the bishop took on f6 and mated; the defender could have played on and given more material, still lost for him. A capture can win material and open a line at once: two reasons for one move. Limit: a capture that opens a line for you opens it for the defender too and the material gain may be temporary; the transcript keeps the position as won, not mated; when the defender has a resource, count the material again. `[C8 L76]`
+- Lecture 81: two checks existed, Bg8 and Rh8. The bishop check was dropped: it drove the king to h6 and blocked the rook, the opposite of a liberation. The rook check on h8 gave the queen access to g8 (a liberation, with a forced reply); the queen check on g8 then took the squares and Qxh8 was mate. A check can be bad because it blocks your own piece: name what each check frees or blocks; the forced reply made the line short. Limit: a check that blocks one piece can free another and the king's square matters more than the block; the transcript's line is a forced mate; when nothing is gained, a check that blocks is only a lost tempo. `[C8 L81]`
+- Lecture 83: only one check was available and it was still worth the time. The queen went to g6 and the pawn took it; the recapture freed two small squares, h4 for the rook and g5 for the knight; the rook check on h8 forced the king to f7, the knight reached g5, and the mate came from the square the pawn had opened. A capture that frees a square near the king is a liberation (small squares near the king decide mates); count the squares a capture frees before you give the piece. Limit: a capture that frees two squares can also free the defender's pieces and the offer may be refused; the transcript's line is forced; when the opponent can decline, the freed squares may stay closed. `[C8 L83]`
+- Lecture 123: only one check existed and it was the first move to calculate. If the king moved the queen was taken at once, so a knight had to take; that knight had stood in front of the bishop and the capture freed the bishop's diagonal; the bishop check on d5 then won the queen (the king could not go to e7). The check did two jobs: it took a square from the king and liberated the bishop; look at the piece behind the piece that must take. Limit: a freeing check can be met by a block and the bishop may be pinned; the transcript's line wins the queen; when a block exists the freed piece gains only a tempo. `[C8 L123]`
+- Lecture 125: the rook capture on g1 was the first check and the king had to take it; it made no square weak (the squares around the king were already off the board) but it cleared the rank. Two new checks appeared, the queen check on e3 and the rook check on c1; the queen check was dropped and the rook check on c1 kept because it also weakened e3; the queen check on f3 then won a piece and the checks continued. A capture can clear a line: that is a liberation and makes new checks possible. Limit: clearing a rank can also open it for the defender and your own back rank can become the weak one; the transcript's position had a defender on f8; without it the same plan can lose. `[C8 L125]`
+- Lecture 130: the check on f7 was the first move to test. If the bishop took on f7, it left its square and the rank was no longer blocked (a liberation) and a new check appeared on a8, which did not exist before; if the king took on f7 instead, the rook check on f1 came with a shared square near the king and the rook check on f8 mated. The first move was the bishop stepping aside and every reply had its own mate; a piece that leaves a line makes new checks. Limit: a stepped-aside piece can step back and the opened rank can be blocked; the transcript's line mates on both replies; when one reply holds the first check is only a check. `[C8 L130]`
+- Lecture 134: four checks were on the list; the queen checks and the capture on f1 were dropped (nothing followed and the pieces ran out); the knight check on f3 was the move: it left the opponent very few replies so the line was cheap; the knight was taken, which took the piece off the king's rank, so the rook looked along the first rank to h1, and the queen check on h1 was mate; if the king went to h1 instead, the knight took something else and the mate was the same. A knight check can free a rook's rank and set up a queen mate. Limit: a knight that lands on f3 can be taken by a pawn and the rank may still be blocked by another piece; the transcript's line mates on both replies; when the rank stays closed the check is a lost knight. `[C8 L134]`
+- Lecture 147: three checks existed and Rg8+ was dropped (it weakened f7 and nothing could reach it). The rook capture on h7 was kept: it opened the queen's diagonal and made a shared square on g7, already looked at with several pieces; if the king ignored it Rh8 mated, so the king had to take; the queen check on g7 then forced the rook to take, which freed our rook on the eighth rank, and the rook check on f8 mated. A check can force the liberation you need, not only win material: name the line you need, then find the check that opens it. Limit: a forcing check can be refused by a sacrifice and the opened line can be blocked again; the transcript's line mates at once; when the defender has a block the forcing move gains only a tempo. `[C8 L147]`
+- Lecture 150: five checks existed and four were dropped (no spice, or the pieces ran out, or the defender had two good replies). The rook check on g2 was the move: it opened two lines at once (the rook looked at g1 without the bishop in the way, and it also reached d1): a double liberation, two of our pieces gaining a line from one move. If the king went to h1 the weakness of the last move was used and the capture on f1 mated; if the bishop took on g2 the rook check on d1 forced a block and the capture mated with either queen or rook. Count the lines a move opens for several pieces, not only one. Limit: a double liberation can also open lines for the defender and the king may have a safe square; the transcript's line mates on both replies; when one reply holds the check is a lost tempo. `[C8 L150]`
+- Lecture 162: the rook capture on b2 was a check and freed the square b6 for the other rook (liberation spice). The rook was attacked, so the only follow-up was the rook move to b6, a major threat: the rook takes on b2 with check. If the knight moved, Rxb2+ won the queen; if the enemy took on b6, the queen check on b6 made a killer square and the bishop check on a4 brought more pieces in. More than one win existed and the checks were the right priority; the bishop capture on b2 was also strong, a good second choice. Limit: a sacrifice that frees a square can lose a whole rook when the follow-up fails and the freed square may be covered; the transcript's line wins material on every reply; count the replies. `[C8 L162]`
+- Lecture 189: the bishop check on g5 was tried first: no follow-up and the enemy queen could take the bishop, so it was dropped, but it showed a weak square, e7, and White wanted a piece that could reach it. The rook took the bishop on d6 with check, freeing the rook on a7 so the seventh rank and e7 were open to it: liberation (one piece moves, a second gets a new line). The same check wins a piece when the king moves and mates when the king runs to the corner; a slower plan also won: the bishop move to c5, threatening g6. Limit: the enemy does not have to take; in the checked line the pawn on c7 can take the rook on d6 and then there is no mate; the win is real but slower, so count both replies. `[C8 L189]`
+- Lecture 204: two checks were on the board, the rook check on h8 and the queen capture on g6 (the second looked crazy at first). Rh8+ was dropped: the king took the rook and the follow-up gave nothing (the enemy bishop covered h3). The queen capture on g6 was the move: the king could not take the queen and both answers lost; the enemy pawn took the queen, and that pawn having moved, the white pawn on f6 could go to f7 with check; that move was also liberation: the pawn left the diagonal so the bishop on e5 looked at h8, and h8 became a killer square; Black had one reply, the queen taking the pawn on f7, and the rook came to h8 for mate. Limit: the mate needs the enemy pawn to take on g6; here the king had no square so the capture was forced; if the enemy had another answer the queen would be lost for a pawn. `[C8 L204]`
+- Lecture 229: there were no checks and no good captures apart from Rxg7, which gave no spice, so the major threats were listed. The queen check on h6 threatened mate in one but had a flaw: the enemy had a liberating move, the pawn move to f5, which opened the enemy's lines and helped the defence (a liberating move must be counted as a resource). A better first move was the bishop move to f6: it made the same threat of mate in one and also fixed the f-pawn, so the liberation was gone; the enemy rook had to defend g7 with Rg8, the queen check on h6 followed, and the mate was there. The order mattered: shut down the liberating move first, then threaten the mate. Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it; the method above is what the lecture teaches. `[C8 L229]`
+- Lecture 252: one check was on the board, the bishop check on g7 by the bishop on h6; it nearly worked (the king took the bishop, the rook took on f5, no clear follow-up); the bishop capture on e8 was dropped (no follow-up either); the rook capture on f5 was kept: it gave a rook and the pawn on g6 had to take, so the g-file opened; with the file open the bishop check on g7 worked: if the bishop took, h4 became weak (queen check on h4, block on h6, and mate); if the king went to h7 instead, g6 was free and the queen mate on g6 came at once. Limit: the bank's record for puzzle id 735 holds a different board; the FEN of that id sits one record back, in the record of puzzle 730, and the line mates there; Example 1 uses that position; the report says the same. `[C8 L252]`
+- Lecture 265: the knight check on f7 liberated the queen, giving access to h6, and created a killer common square on h6; Qxf7 was another candidate with liberation potential but less clear. After Nxf7 the queen checked on h6, the pawn advanced to f7 and the bishop joined in; Black could delay with Rg7 but the position was crushing; the pawn covered g8, so even a rook mate worked; the liberation of the pawn and the bishop along the diagonal was the key. Limit: liberation fails when the freed piece has no square; if the pawn cannot advance or the bishop has no diagonal the check only spends a piece, and the quieter check is better. `[C8 L265]`
+- Lecture 268: a threat on your queen is a reason to calculate, not to retreat: list your own forcing moves before you defend. A capture can liberate a piece (Rxb2 opens the b-file and the rook on b1 becomes active); a check can too (Qa2+ forces the rook to take on a2 and Rb1 mates). The opponent's best defence may avoid the mate and still leave a winning position (Qf8+ or Qc8+ avoids mate, yet Qc4 gives a Qf1 check); take the opponent's checks seriously, since a check that gains nothing still belongs on your list and may change the picture; even when you are material up, calculate: the queen is attacked but the attack on the king is stronger. Limit: a liberation fails when the opponent can take the piece without losing the game; if the capture does not force a recapture the piece stays blocked and the idea costs time, and the quiet defence or the direct capture is better; the second example shows the same trap from the other side: a forcing idea was missed because the plain capture was on the board. `[C8 L268]`
+- Lecture 270: not every check is worth a line: rule out the checks that create no exploitable weakness. A check that drags the king away can liberate a diagonal (Rh1+ forces Kxh1 and the h-file opens); the forced reply can be the move that liberates your piece (Rxh4 forces gxh4 and the diagonal opens for the bishop); the last check is mate (Bf4 on the diagonal the pawn move opened). Test both replies and count the opponent's best defence: the king may have one square that keeps the mate off. Limit: a drag fails when the defender can stay and still cover the square; if the check does not force the defender to move the weakness is not real and the check only loses time; the second example shows the same trap from the other side. `[C8 L270]`
+- Lecture 278: when the king is caged, a check that liberates a piece is stronger than a check that only attacks. Nd2+ checks the king and liberates the rook on e1 (blocked before); after Nd2+ it takes on e1 with mate; Qxe1+ is also mate, so the defender cannot choose; the weakness of the last move crept in (e1 left undefended), and covering the escape square (e2) is part of the mate. Limit: a liberation only works if the freed piece really mates; if the defender can cover the square or give a check first the piece stays blocked. `[C8 L278]`
+- Lecture 280: priming: imagine the knight gone and the bishop would pin the piece on h6; a knight move can liberate a bishop across a whole diagonal. Nf7+ fails because the rook takes (the pin is not enough); Nxg6+ actually liberates the h-file; after hxg6, Qh6+ forces Bh7 and Qxg7# mates because the bishop on g7 is pinned. Limit: a liberation only works if the freed line really reaches the king; if the opponent can block or move the pinned piece, the knight sacrifice only loses material. `[C8 L280]`
+- Lecture 299: Ng3+ liberates access down the h-file to h1; the knight is pinned, so taking it loses the queen; Qh3+ is prioritised because it is near the king and cuts escape squares; after Qxg3+, Kh1, Rh4+ Nxh4 Qxe3 wins material. A check that liberates a file is stronger than a check that only attacks; the opponent's queen is unprotected, so hitting it is a major threat. Limit: a liberation only works if the freed file really reaches the king; if the opponent can block or move the king the check only spends time. `[C8 L299]`
+- Lecture 307: Qxf7+ liberates the e-file; Rxf7+ Kh8 Ng6+ is crushing (after Kh8, Ng6+ wins); a check that liberates a file is very strong; the king is in a cage and the checks are forced; the opponent resigned. Limit: it only works if the file really reaches the king; if the opponent can block or move the king the check only spends time. `[C8 L307]`
+- Lecture 313: Qxh2+ liberates access along the h-file; a candidate killer common square (h4) is visible (bishop + queen); after Kxh2 Rh6+ Kg3 Bh4+ Kh3 Bxf2++ mates; Bf2 mate is the final blow (a double check); the pawns control the escape square g2; liberation and killer common squares work together. Limit: a liberation only works if the freed file really mates; if the opponent can block or move the king the check only spends time. `[C8 L313]`
+- Lecture 317: Qxg7+ Rxg7 Rf8+ Rg8 Rfxg8+ mates; Qxg7+ liberates the f-file (access to f8) and Rf8+ is the follow-up. `[C8 L317]`
+- Lecture 321: Qb8+ Rc8 Qd6+ Bxd6 Rd7# mates; Qb8+ liberates the diagonal (rook access to d7); a check that liberates a piece is very strong; Rd7# is the final blow. Limit: it only works if the freed piece really mates; if the king can escape or block the check only spends time. `[C8 L321]`
+- Lecture 327: Rg8+ Nxg8 (or Kxg8 2.Qxe8#) Qg7# mates; Rg8+ liberates the g-file; Kxg8 loses to Qxe8#. `[C8 L327]`
+- Lecture 328: Qxh7+ Kxh7 Rh2# mates; Qxh7+ liberates the h-file and Rh2# is the final blow. `[C8 L328]`
+- Lecture 335: Ng3+ hxg3 Rh5+ mates (black to play); Ng3+ liberates the h-file and Rh5+ is the final blow; White has no good move. `[C8 L335]`
+- Lecture 343: g3 is a quiet move (it liberates the bishop) and threatens mate in one; a quiet move can be stronger than a check; the king is in a cage and the threat is forced; a liberation can be silent. Limit: a quiet move only works if the threat is real; if the opponent can block or move the king the move only spends time; the second example shows a failing quiet move. `[C8 L343]`
+- Lecture 345: Kf2+ Qxb3 Ng5+ hxg5 Qh8# mates (black to play); Kf2+ liberates the h-file and Ng5+ is the follow-up; White has no good move. `[C8 L345]`
+- Lecture 353: f4 Bxf4 Nxf4 Qxf4 Qxf4 exf4 Bf8 (white to move, no good move); f4 liberates the f8 square and Bxf4 is the follow-up; a pawn move can be stronger than a check. Limit: a pawn move only works if the threat is real; if the opponent can block or move the king the move only spends time; the second example shows a failing pawn move. `[C8 L353]`
+- Lecture 354: Rf1 Nc7 (e3 Rxf6 Qa1+ Rf1+ Qf6 Qxf6+ Ke8 Qf8+) Rxf6 Qc1+ Rf1+ Qg5 Qxg5+ Ke8 Qe7+ wins; Rf1 is a major threat and Qe7+ is the final blow; a major threat can be stronger than a check. Limit: a major threat only works if the opponent cannot defend; if the opponent can block or move the king the threat only spends time. `[C8 L354]`
+- Lecture 391: Nf5 (1...exf5 or Nxd7 Qh2+) wins; Nf5 is a major threat (mate in two) and Qh2+ is the follow-up. `[C8 L391]`
+- Lecture 407: Rf2 Rg2 Rf1+ Rg1 Qe4++ mates (black to play); Rf2 is a major threat (not a check) and Qe4++ is the final blow. `[C8 L407]`
+- Lecture 410: Qg7+ Kxg7 Rfxf7+ Kh8 Rh7+ Kg8 Rbg7++ mates; Qg7+ is a check that creates a weakness and Rbg7++ is the final blow; a check that creates a weakness is very strong. Limit: it only works if the weakness is exploitable; if the opponent can cover the square or give a check first the check only spends time. `[C8 L410]`
+- Lecture 423: Rd7+ Bxd7 Qe7+ Kg8 Qf7+ Kh8 Qxh7 mates; Rd7+ is a check that creates a weakness and Qxh7 is the final blow. `[C8 L423]`
 
 ## [U128](../../unified-course/lessons/part-07/U128-lock-king.md) Lock the king: cages and locking moves
 
