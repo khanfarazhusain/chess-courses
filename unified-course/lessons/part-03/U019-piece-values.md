@@ -8,67 +8,19 @@
 
 **Merges 3 source lessons:** C1 L18 *Piece Values - And Why They Are Only A Reference*; C5 L2 *The Point System*; C3 L1 *The Board As Lines Of Force*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Where the numbers come from. `[C1 L18]`
-- The rook is the only piece that does not care where it stands. `[C1 L18]`
-- How to count a position. `[C1 L18]`
-- The numbers are a reference, not a verdict. `[C1 L18]`
-- When you trade, trade up. `[C1 L18]`
-- The standard table is 1, 3, 3, 5, 9. `[C5 L2]`
-- The table measures mobility from the centre. `[C5 L2]`
-- The king has no number. `[C5 L2]`
-- A pawn gains value as it advances. `[C5 L2]`
-- An exchange is counted as a difference. `[C5 L2]`
-- Sources disagree about the queen (9 or 10). `[C5 L2]`
-- Every square lies on four lines. `[C3 L1]`
-- A line runs only as far as its first blocker. `[C3 L1]`
-- A piece is worth the sum of its usable lines. `[C3 L1]`
-- Centralise by intersection, not by habit. `[C3 L1]`
-- Two lines through one square make a double attack. `[C3 L1]`
+## The table and where it comes from
 
-## The concept, point by point
+1. The standard table is pawn 1, knight 3, bishop 3, rook 5, queen 9 (sources disagree about the queen, 9 or 10: use one table for the whole game so your count stays comparable). It measures mobility from the centre: a piece is worth roughly what it controls there, queen 27 squares to 9, rook 14 to 5, bishop 13 to 3, knight 8 to 3, pawn 1; a central knight attacks eight squares, a bishop reaches far but on one colour, a rook works on both colours, the queen does both jobs. The king has no number, since losing him loses the game and a player who mates with few pieces left has won (theorists say "about 4" as a curiosity). The rook is the only piece indifferent to where it stands, 14 squares from centre, edge or corner, so it is worth 5 anywhere and rook activity is about files and ranks, not the middle (R22-R26). The bishop halves at the edge (13 to 7) and the knight falls 8 to 6 to 2, yet both are worth 3 because the knight jumps and covers both colours, so its eight squares equal the bishop's thirteen (L8, N13). A pawn gains value as it advances: on the seventh it is worth more than one (count it as a piece), and on the eighth it becomes a queen, rook, bishop or knight, never a king or pawn; when you promote check under-promotion, since a knight can win where a queen stalemates. G33 says the same numbers ("3-5-9 is fine") and adds that two minor pieces beat a rook and a pawn; G34 adds that three minor pieces beat a queen. `[C1 L18, C5 L2]`
 
-1. WHERE THE NUMBERS COME FROM: roughly, a piece is worth what it controls from the centre of the board. Queen 27 squares -> 9; rook 14 -> 5; bishop 13 -> 3; knight 8 -> 3; pawn 1; king has no price, because losing him loses the game (theorists like to say "about 4" as a curiosity). `[C1 L18]`
-2. THE ROOK IS THE ONLY PIECE THAT DOES NOT CARE WHERE IT STANDS: 14 squares from the centre, 14 on the edge, 14 in the corner. It is worth 5 wherever you put it, which is why rook activity is about files and ranks, not about distance from the middle (R22 [→U148]-R26 [→U148]). `[C1 L18]`
-3. THE BISHOP HALVES at the edge: 13 in the centre, 7 on the rim. The knight falls 8 -> 6 -> 2. Both are worth 3 anyway, and the lecture explains why: the knight jumps and it covers both colours, so its eight squares are worth as much as the bishop's thirteen (L8 [→U009], N13 [→U141]). `[C1 L18]`
-4. HOW TO COUNT A POSITION: ignore the kings, cancel equal pieces, add what is left. Two bishops each and 5 pawns against 4: White is +1. A knight against nothing with 4 pawns against 3: Black +3 and White +1, so White is -2. `[C1 L18]`
-5. THE NUMBERS ARE A REFERENCE, NOT A VERDICT. A pawn one square from promotion is not worth 1; three pawns for a bishop is equal on paper and usually not equal on the board; king and knight against a bare king is a DRAW despite +3 (L12 [→U013]); a piece given away for mate is worth nothing at all. `[C1 L18]`
-6. WHEN YOU TRADE, TRADE UP: give a smaller piece for a bigger one - bishop for rook, rook for queen. And expect the opponent to be offering a pawn for a knight, or a piece for a mate, rather than a fair trade. `[C1 L18]`
-7. THE LEAF SCORE PUTS SMALL EXACT NUMBERS ON THE 1-3-5-9 ARITHMETIC, and that is what a real evaluation is made of: a bishop is 3.25, the bishop pair adds +0.5, and a structure damaged in front of a castled king costs -0.25 to -0.5 (L54 [→U144], L32 [→U161], L94 [→U167]). The king-safety term is not linear: one or two attackers aimed at the ring are usually worth nothing, and the third is the cliff where the position falls. Passed pawns scale too: about half a pawn on the fifth rank, and on the sixth or seventh they are worth close to a rook, not a pawn (L44 [→U168], L93 [→U168]). Use these numbers at the leaf of a calculation, never instead of looking at the position. `[C1 L18]`
-8. THE STANDARD TABLE IS 1, 3, 3, 5, 9. A pawn is 1, a knight 3, a bishop 3, a rook 5 and a queen 9. `[C5 L2]`
-9. THE TABLE MEASURES MOBILITY FROM THE CENTRE. A central knight attacks eight squares; a bishop reaches far but on one colour only; a rook works on both colours; the queen does both jobs. `[C5 L2]`
-10. THE KING HAS NO NUMBER. Mate ends the game, so a player who mates with few pieces left has won. `[C5 L2]`
-11. A PAWN GAINS VALUE AS IT ADVANCES. On the seventh rank it is worth more than one point, and at the eighth it becomes a queen, rook, bishop or knight; it cannot become a king or a pawn. `[C5 L2]`
-12. AN EXCHANGE IS COUNTED AS A DIFFERENCE. A rook for a bishop is plus two for the side with the rook; a queen for a rook is plus four. `[C5 L2]`
-13. SOURCES DISAGREE ABOUT THE QUEEN (9 OR 10). Use one table for the whole game so your count stays comparable. `[C5 L2]`
-14. EVERY SQUARE LIES ON FOUR LINES: one file, one rank and two diagonals. Count those four before you judge what a piece is worth on that square. `[C3 L1]`
-15. A LINE RUNS ONLY AS FAR AS ITS FIRST BLOCKER. Measure a bishop by the squares it reaches before a pawn, not by the length of the diagonal it stands on. `[C3 L1]`
-16. A PIECE IS WORTH THE SUM OF ITS USABLE LINES. A rook on an open file reaches eight squares; the same rook behind its own pawn reaches none. `[C3 L1]`
-17. CENTRALISE BY INTERSECTION, NOT BY HABIT. A central square is good when the piece's lines cross enemy targets; a central square facing two closed files is a posting with no work. `[C3 L1]`
-18. A PAWN MOVE OPENS ONE LINE AND CLOSES ANOTHER, for both sides. Before the move, count the squares each side gains and each side loses. `[C3 L1]`
-19. TWO LINES THROUGH ONE SQUARE MAKE A DOUBLE ATTACK. A fork, a skewer and a discovered attack all need the piece to stand where two of its lines meet two targets. `[C3 L1]`
+## How to count, and when the count lies
 
-## When to use it
+2. To count a position, ignore the kings, cancel equal pieces and add what is left (two bishops each and 5 pawns against 4: White +1; a knight against nothing with 4 pawns against 3: Black +3 and White +1, so White -2), and count an exchange as a difference (rook for bishop is +2 for the side with the rook, queen for rook +4). Before every capture count both sides with the same table; when you trade, trade up, a smaller piece for a bigger one (bishop for rook, rook for queen), and expect the opponent to offer a pawn for a knight or a piece for a mate rather than a fair trade. Count only when the position is quiet: with checks, pins and loose men the count is the last thing to look at (L19), and when mate is on the board stop counting. The numbers are a reference, not a verdict: a pawn one square from promotion is not worth 1; three pawns for a bishop is equal on paper and usually not on the board; king and knight against a bare king is a draw despite +3 (L12); a piece given for mate is worth nothing. Learn the arithmetic, then at once the exceptions that matter: passed pawns (P9), the bishop pair (B18), rook-and-pawn endings (R25) and mating material (L12-L16), and remember both directions: your extra knight may be worthless (wrong-colour squares, no entry squares, N13, N16) and your extra pawn may be the whole game (P9). The leaf score puts small exact numbers on 1-3-5-9, which is what a real evaluation is made of: bishop 3.25, the bishop pair +0.5, a damaged structure in front of a castled king -0.25 to -0.5 (L54, L32, L94); the king-safety term is not linear, one or two attackers aimed at the ring usually worth nothing and the third the cliff where the position falls; passed pawns scale, about half a pawn extra on the fifth and close to a rook on the sixth or seventh (L44, L93); use these numbers at the leaf of a calculation, never instead of looking at the position. Limit: the table says nothing about where pieces stand: a rook with no open file is worth less than five and a bishop behind its own pawns less than three, so count first, then look at the squares, using board value as a positional tool (a rook on an open file or a bishop on a long diagonal is "worth more than 5 and 3"). `[C1 L18, C5 L2]`
 
-1. Learn 1-3-5-9 as the arithmetic, then immediately learn the exceptions that matter: passed pawns (P9 [→U168]), the bishop pair (B18 [→U144]), rook and pawn endings (R25 [→U218]), and mating material (L12 [→U013]-L16 [→U015]). `[C1 L18]`
-2. Count only when the position is quiet. In a position with checks, pins and loose men the count is the last thing to look at, not the first (L19 [→U022]). `[C1 L18]`
-3. Use the board-value idea as a positional tool, not just an exchange tool: a rook on an open file and a bishop on a long diagonal are "worth more than 5 and 3" in exactly the way the lecture describes. `[C1 L18]`
-4. Remember both directions of the relativity: your extra knight may be worthless (wrong colour squares, no entry squares - N13 [→U141], N16 [→U142]) and your extra pawn may be the whole game (P9 [→U168]). `[C1 L18]`
-5. Before every capture, count both sides with the same table. `[C5 L2]`
-6. When a pawn reaches the seventh rank, count it as a piece. `[C5 L2]`
-7. When the mate is on the board, stop counting material. `[C5 L2]`
-8. When you promote, check under-promotion: a knight can win where a queen gives stalemate. `[C5 L2]`
-9. When you place a bishop or a rook, count the squares its lines reach before the first blocker; choose the square that adds squares, not the square that looks central. `[C3 L1]`
-10. When you consider a pawn move, list the squares it opens and the squares it closes for both sides; if the opponent gains more, do not play it. `[C3 L1]`
-11. When a bishop's diagonal ends near your king, count the pawn moves that can open it, then block it with a piece or trade that bishop off. `[C3 L1]`
-12. When two enemy pieces stand on one line through a square you can reach, look for the fork, skewer or discovered attack before anything else. `[C3 L1]`
+## Lines: what a piece is worth on its square (course 3, lecture 1)
 
-## Limits, exceptions and contrary cases
-
-1. None. G33 [→U021] says the same numbers ("3-5-9 is fine") and adds the exception that two minor pieces beat a rook and a pawn; G34 [→U021] adds that three minor pieces beat a queen. Both are this lesson taken one step further. `[C1 L18]`
-2. The table says nothing about where the pieces stand. A rook with no open file is worth less than five, and a bishop behind its own pawns is worth less than three. Count first, then look at the squares. `[C5 L2]`
-3. Lines are geometry, not evaluation. A bishop with a nine-square diagonal aimed at nothing is worth less than a knight that covers one key square, and three good lines do not stop a tactic against the piece holding them. In a locked French centre the light-squared bishop keeps a long diagonal that never opens, and counting its squares tells you nothing until a pawn moves. `[C3 L1]`
+3. Every square lies on four lines, one file, one rank and two diagonals: count them before judging what a piece is worth there. A line runs only to its first blocker, so measure a bishop by the squares it reaches before a pawn, not the diagonal's length, and a piece is worth the sum of its usable lines (a rook on an open file reaches eight squares, behind its own pawn none). When placing a bishop or rook, choose the square that adds squares, not the one that looks central: centralise by intersection, not habit, a central square being good when the lines cross enemy targets and a posting with no work when it faces two closed files. A pawn move opens one line and closes another for both sides: list the squares each side gains and loses, and if the opponent gains more, do not play it. When a bishop's diagonal ends near your king, count the pawn moves that can open it, then block it with a piece or trade the bishop. Two lines through one square make a double attack: a fork, skewer and discovered attack all need the piece where two of its lines meet two targets, so when two enemy pieces stand on one line through a square you can reach, look for those first. Limit: lines are geometry, not evaluation: a bishop with a nine-square diagonal aimed at nothing is worth less than a knight covering one key square, three good lines do not stop a tactic against the piece holding them, and in a locked French centre the light bishop keeps a long diagonal that never opens, so counting its squares tells nothing until a pawn moves. `[C3 L1]`
 
 ## Examples
 

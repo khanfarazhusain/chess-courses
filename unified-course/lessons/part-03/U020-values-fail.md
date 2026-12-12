@@ -8,77 +8,15 @@
 
 **Merges 3 source lessons:** C5 L3 *Where The Point System Fails*; C3 L4 *The King Has No Price*; C6 L7 *A Blocked Piece Is Not A Three-Point Piece*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The table comes from general mobility, so it is an estimate. `[C5 L3]`
-- A pawn near promotion is worth more than one point. `[C5 L3]`
-- A knight beats a bishop in a closed position full of pawns. `[C5 L3]`
-- A bishop beats a knight when the centre is open. `[C5 L3]`
-- The bishop pair is worth more than six points. `[C5 L3]`
-- A good pawn structure raises the value of every piece you own. `[C5 L3]`
-- The table prices trades, not positions. `[C3 L4]`
-- Mate ends the count. `[C3 L4]`
-- Count the king's squares, not the points. `[C3 L4]`
-- A sacrifice buys a square. `[C3 L4]`
-- A forced mate in three outweighs any material. `[C3 L4]`
-- Without a mate, the sacrifice is a debt. `[C3 L4]`
+## The true value is the squares a piece can use
 
-## The concept, point by point
+1. The table comes from general mobility, so it is an estimate: the true value of a piece is the squares it can use in this position, and a piece is worth three only while it can do something. Neural engines judge by patterns learned from games, older engines calculated millions of variations against a hand-written evaluation, and humans judge by a plan they can explain; the two often reach the same move, and playing on the squares you own rather than the material count is a plan they share. A pawn near promotion is worth more than one, the more the nearer the eighth, and connected passed pawns are worth more than two separate ones (add value for them when you count); a passed pawn on the sixth is worth more than a bishop that cannot move. A knight beats a bishop in a closed position full of pawns, because it jumps while the bishop is stopped by its own pawns, and a bishop beats a knight with the centre open, fewer pawns meaning more diagonals; before trading bishop for knight look at the pawns (many favour the knight). The bishop pair is worth more than six, covering both colours and helping each other: keep both when the position can open. A good structure raises every piece you own, while weak pawns give him targets and raise his pieces, so when the count says you are ahead but your pawns are weak, count again with the structure. A blocked piece is worth less than three: take it, name the line it needs and count the pawns and pieces that shut it (in this game the b7 bishop is shut behind its own pawns on b6 and d5 for the rest of the game); if the line cannot open, leave it out of your material count (count his bishop with no open diagonal as less than three; after eight blocked moves take your own off your list of strengths). A strength he cannot use is hidden, and "not exploitable" works both ways (his unusable strength, your unattackable weakness), so it is safe to spend material on the squares you own: spend what you saved on the squares your pawns hold, fix them with a pawn move before attacking on them, and when considering a sacrifice for one or two pawns count the pawns and squares, not the piece alone. A king in the centre is not a weakness when no enemy line reaches it: keep it there if it helps the pawns. Limits: a passed pawn is not always worth a piece (a rook on the square in front makes it one point again; the lecture's pawns win because nothing blocks them, a condition, not a rule); and a blocked bishop can open with one pawn move, so recount after every pawn move and check the blocking pawn before giving material for the squares, or the bishop returns to three. `[C5 L3, C6 L7]`
 
-1. THE TABLE COMES FROM GENERAL MOBILITY, SO IT IS AN ESTIMATE. The true value of a piece is the squares it can use in this position. `[C5 L3]`
-2. A PAWN NEAR PROMOTION IS WORTH MORE THAN ONE POINT. The nearer the eighth rank, the higher its value, and connected passed pawns are worth more than two separate ones. `[C5 L3]`
-3. A KNIGHT BEATS A BISHOP IN A CLOSED POSITION FULL OF PAWNS. The knight jumps; the bishop is stopped by its own pawns. `[C5 L3]`
-4. A BISHOP BEATS A KNIGHT WHEN THE CENTRE IS OPEN. Fewer pawns means more diagonals for the bishop. `[C5 L3]`
-5. THE BISHOP PAIR IS WORTH MORE THAN SIX POINTS. The two bishops cover both colours and help each other. `[C5 L3]`
-6. A GOOD PAWN STRUCTURE RAISES THE VALUE OF EVERY PIECE YOU OWN. Weak pawns give him targets, so his pieces are worth more than the table says. `[C5 L3]`
-7. THE TABLE PRICES TRADES, NOT POSITIONS. One, three, three, five and nine compare pieces while the game continues; none of those numbers prices the king. `[C3 L4]`
-8. MATE ENDS THE COUNT. Every piece left on the board after mate is worth nothing, so material spent on a forced mate buys the only thing that cannot be recaptured. `[C3 L4]`
-9. COUNT THE KING'S SQUARES, NOT THE POINTS. The cost of a mate is the number of squares the king can reach, and each sacrifice must remove one of those squares or one of their guards. `[C3 L4]`
-10. A SACRIFICE BUYS A SQUARE. Name the square the piece removes before you give it; if you cannot name it, nothing has been bought. `[C3 L4]`
-11. A FORCED MATE IN THREE OUTWEIGHS ANY MATERIAL. With the mate counted, the pieces on the board are not part of the decision, only the moves that reach the mate are. `[C3 L4]`
-12. WITHOUT A MATE, THE SACRIFICE IS A DEBT. If the attack stops short, the piece has to be repaid in material, and a position that cannot repay it is lost by the arithmetic the sacrifice ignored. `[C3 L4]`
-13. Neural engines judge a position by patterns they learned, and humans judge it by a plan they can explain. The two often reach the same move. `[C6 L7]`
-14. Older engines calculated millions of variations against an evaluation written by hand; the newer ones learned the evaluation from games. `[C6 L7]`
-15. A piece is worth three points only while it can do something. A piece that is blocked for the rest of the game is worth less than three points. `[C6 L7]`
-16. A strength he cannot use is hidden, so it is safe to spend material to work on the squares you do own. `[C6 L7]`
-17. A king in the centre is not a weakness when no enemy line reaches it. `[C6 L7]`
-18. Playing on the squares you own, and not on the material count, is a plan that humans and neural engines share. `[C6 L7]`
+## Mate ends the count (course 3, lecture 4)
 
-## Process: how to apply it
-
-1. Take the piece that is blocked and name the line it needs. `[C6 L7]`
-2. Count the pawns and pieces that shut that line. `[C6 L7]`
-3. If the line cannot open, leave the piece out of your material count. `[C6 L7]`
-4. Spend what you saved on the squares your pawns already hold. `[C6 L7]`
-5. Fix those squares with a pawn move before you attack on them. `[C6 L7]`
-
-## Tips
-
-1. In this game the bishop on b7 is shut behind its own pawns on b6 and d5 for the rest of the game. `[C6 L7]`
-2. "Not exploitable" works both ways: his strength that cannot be used, and your weakness that cannot be attacked. `[C6 L7]`
-3. A passed pawn on the sixth rank is worth more than a bishop that cannot move. `[C6 L7]`
-4. Count the blocked piece again after every pawn move, because one pawn can free it. `[C6 L7]`
-
-## When to use it
-
-1. When you count, add value for pawns that are passed and near the eighth rank. `[C5 L3]`
-2. When you trade a bishop for a knight, look at the pawns first: many pawns favour the knight. `[C5 L3]`
-3. When you can keep both bishops and the position can open, keep them. `[C5 L3]`
-4. When the count says you are ahead but your pawns are weak, count again with the structure in mind. `[C5 L3]`
-5. Before a sacrifice, count the king's flight squares; if the count does not fall by one, the piece is being given for nothing. `[C3 L4]`
-6. When you are material down, stop counting material and count attackers against defenders on the ring of squares around the king. `[C3 L4]`
-7. When you are ahead in material and under attack, spend a piece on the ring around your king rather than on the centre. `[C3 L4]`
-8. When the checks run out and no mate is in sight, count the debt and add nothing more to it. `[C3 L4]`
-9. When his bishop has no open diagonal, count it as less than three points. `[C6 L7]`
-10. When you consider a sacrifice for one or two pawns, count the pawns and the squares, not the piece alone. `[C6 L7]`
-11. When your king is free of lines, keep it in the centre if it helps the pawns. `[C6 L7]`
-12. When a piece has been blocked for eight moves, take it off your list of strengths. `[C6 L7]`
-
-## Limits, exceptions and contrary cases
-
-1. A passed pawn is not always worth a piece. Put a rook on the square in front of it and it is worth one point again. The lecture's pawns win because nothing blocks them, and that is a condition, not a rule. `[C5 L3]`
-2. The table is right whenever the game continues. The first game below is a win because the mate is forced, and the error that allowed it was 18...Bxg1; Steinitz gave 18...Qxa1+ as better, keeping the game going with White two rooks and a bishop down for an attack that is much harder to finish. A sacrifice that cannot name its mate is material lost with a story attached, and the count is the thing that says so. `[C3 L4]`
-3. A blocked bishop can open with one pawn move, so the count is only good while the pawns stay fixed. Check the pawn that blocks it before you give material for the squares, or the bishop returns to three points. `[C6 L7]`
+2. The table prices trades, not positions: 1-3-3-5-9 compares pieces while the game continues and none of them prices the king. Mate ends the count: every piece left after mate is worth nothing, so material spent on a forced mate buys the one thing that cannot be recaptured, and a forced mate in three outweighs any material, the only part of the decision being the moves that reach it. Count the king's squares, not the points: the cost of a mate is the number of squares the king can reach, and each sacrifice must remove one of them or one of their guards; a sacrifice buys a square, so name it before you give the piece, and if the flight-square count does not fall by one the piece is given for nothing. When material down, stop counting material and count attackers against defenders on the ring around the king; when ahead and under attack, spend a piece on the ring around your king rather than the centre. Without a mate the sacrifice is a debt: if the attack stops short the piece must be repaid, a position that cannot repay it is lost by the arithmetic it ignored, and when the checks run out with no mate in sight, count the debt and add nothing more. Limit: the table is right whenever the game continues; the first game is a win because the mate is forced and the error that allowed it was 18...Bxg1, while Steinitz's 18...Qxa1+ would have kept the game going with White two rooks and a bishop down for an attack much harder to finish; a sacrifice that cannot name its mate is material lost with a story attached. `[C3 L4]`
 
 ## Examples
 
