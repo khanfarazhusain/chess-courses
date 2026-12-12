@@ -8,241 +8,27 @@
 
 **Merges 10 source lessons:** C1 L79 *Distraction: Make The Defender Look Away*; C12 L30 *Deflection: Force The Piece Off Its Duty*; C5 L74 *The Deflection*; C5 L75 *Deflection By Force*; C5 L117 *Deflection And Removal*; C3 L12 *The Guard That Has To Move*; C8 L19 *Block The Guard, Not The Piece*; C8 L161 *Drag The Defender Away With The Check*; C8 L202 *Force Away The Guard Of G8*; C11 L86 *The Pawn On The Seventh And The Deflection*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A defender that is busy is not defending. `[C1 L79]`
-- The distraction must be forcing. `[C1 L79]`
-- The classic pattern. `[C1 L79]`
-- The second form. `[C1 L79]`
-- The third form. `[C1 L79]`
-- The difference from overload. `[C1 L79]`
-- Interference is the cheaper cousin. `[C1 L79]`
-- A deflection moves a piece off a duty. `[C12 L30]`
-- It is the cousin of annihilation. `[C12 L30]`
-- One piece often has two jobs. `[C12 L30]`
-- Take the job it cannot keep. `[C12 L30]`
-- The deflection must be forced. `[C12 L30]`
-- The mate arrives on the square the piece left. `[C12 L30]`
-- The deflection takes a guard away. `[C5 L74]`
-- Start with a dream. `[C5 L74]`
-- The deflection is often a sacrifice. `[C5 L74]`
-- A check on the queen can deflect her. `[C5 L74]`
-- The deflection is a weakness of the last move made by force. `[C5 L74]`
-- The mated king is the prize. `[C5 L74]`
-- Decoy and deflection differ in one word. `[C5 L74]`
-- Deflection by force is the best kind. `[C5 L75]`
-- A check is the cleanest form. `[C5 L75]`
-- Put your best piece near his king. `[C5 L75]`
-- The common square follows the deflection. `[C5 L75]`
-- The pawn in front of the king is a guard too. `[C5 L75]`
-- Count his replies first. `[C5 L75]`
-- The weakness is the point, not the material. `[C5 L75]`
-- Deflection and removal are the same idea. `[C5 L117]`
-- The defender is often a queen. `[C5 L117]`
-- The deflecting move must be forcing. `[C5 L117]`
-- His capture leaves a hole. `[C5 L117]`
-- The deflected piece must not come back. `[C5 L117]`
-- The terms are different roads to one mate. `[C5 L117]`
-- The plan is one move. `[C5 L117]`
-- The jobs can be counted. `[C3 L12]`
-- Deflection is the same count on a larger piece. `[C3 L12]`
-- The second attacker must already be there. `[C3 L12]`
+## Deflection: force the guard off its duty
 
-## The concept, point by point
+1. A defender that is busy is not defending: deflection (distraction) forces a piece off the important duty it performs, then you take what it left behind (L37, L17). You do not care where the piece goes, only that it leaves the square it defended; it is the cousin of annihilation (there you destroy the piece; here you cannot, so you make it leave), and deflection and removal of the guard are different roads to one mate, so use the term that helps you find it. Start with a dream: name the mate you would have if one piece were not on its square, the mating square and the guard that stops it (often a queen holding a square the mate needs, a rook on the eighth guarding the back rank and its own file, or the pawn in front of the king, which a push with a threat can deflect from the square behind; when a pawn guards the mate square, take it with check). The deflection must be forced: a check, a mate threat or a capture he must answer (a capture hitting the queen works best), since an invitation or an offer of a trade can be declined and an ignorable deflector is no deflection (L22, L27); when the deflection is quiet, add a threat. A check is the cleanest and surest form: it costs nothing, cannot be refused, and a piece answering a check has no time for its other duty (the king must leave the square and the weakness appears at once; a check on the queen deflects her). Deflection by force is the best kind: you do not wait for his mistake but create the weakness of the last move yourself, often by a sacrifice that gives material to move the guard (when his queen guards two squares, give material to move her). The classic forms: his rook defends his queen and a check on his exposed king moves the defender, so the queen falls (Q28, L75); attack the king that is itself defending a piece, since he cannot save the king and keep the defence (L37, L19); sacrifice on the defended piece so the recapture pulls the defender onto a line where the real attack waits (L38, L41). One piece often has two jobs (in the transcript's position the rook guards e8 and the c4 bishop): ask what its second job is and which it can lose, then attack the job it must keep or take the piece it guards (take the piece, not the guard: the guard leaves by itself). The difference from overload: there the piece cannot do two jobs, here you make it do the other job; same arithmetic, different trigger (L37); when the defender has two jobs, overload it. The mate arrives on the square the piece left: once the guard is gone two of your pieces meet there (put your best pieces, queen and rooks, near his king, which cannot defend alone; name the guard and the square it leaves; note the square his king must leave), and the mated king is the prize, so take the mate, not the deflected piece; when the mate is not there, take the piece that lost its guard and count it (L19). Interference is the cheaper cousin: when the defender is a queen on a line, block the line instead of luring her away (L73). Find his defender first, the one piece holding his position together, and ask which check or mate threat moves exactly that piece (L35). Use it defensively too: if your own defender is overloaded, he is looking for exactly this, so give the defended thing a second defender (L30). Method: name the mating square and its guard, find the forcing move that removes it, check he cannot ignore it or bring a second defender, count his ways back to the square after the deflection, then mate on the square it left or take the winning capture. Limits: a deflection costing more than it wins (or more than the mate is worth) is a combination that does not work, so count both sides and the material at the end of the line (L19, L34); if the defender can answer the check and keep the defence with one move, or has a second defender, it fails (L35); an offer is not a deflection (he keeps his piece home and your idea waits); if the deflected piece can return in one move the tactic wins a piece but not the game, so look at the whole board and check the square is no longer guarded; a forced deflection can also force your own piece to a bad square, so look at your pieces before the last move; and when the deflection fails, take the material. `[C1 L79, C12 L30, C5 L74, C5 L75, C5 L117]`
 
-1. A DEFENDER THAT IS BUSY IS NOT DEFENDING. Distraction (deflection) means forcing the piece that guards something to do another job - and then taking the thing it left behind (L37 [→U042], L17 [→U023]). `[C1 L79]`
-2. THE DISTRACTION MUST BE FORCING. A check, a mate threat, or a capture he has to answer; an invitation can simply be declined (L22 [→U101], L27 [→U105]). `[C1 L79]`
-3. THE CLASSIC PATTERN: his rook defends his queen, but his king is exposed to a check - the check moves the defender, and the queen falls (Q28 [→U184], L75 [→U031]). `[C1 L79]`
-4. THE SECOND FORM: attack the KING that is itself defending a piece. He cannot both save the king and keep the defence, so the piece is lost (L37 [→U042], L19 [→U022]). `[C1 L79]`
-5. THE THIRD FORM: sacrifice on the defended piece so that the recapture pulls the defender onto a line where the real attack is waiting (L38 [→U045], L41 [→U155]). `[C1 L79]`
-6. THE DIFFERENCE FROM OVERLOAD: in an overload the piece cannot do two jobs; here you MAKE it do the other job. Same arithmetic, different trigger (L37 [→U042]). `[C1 L79]`
-7. INTERFERENCE IS THE CHEAPER COUSIN: when the defender is a queen on a line, block the line instead of luring the queen away (L73 [→U039]). `[C1 L79]`
-8. A DEFLECTION MOVES A PIECE OFF A DUTY. The transcript puts it this way: a piece is forced away from the important duty it performs. `[C12 L30]`
-9. IT IS THE COUSIN OF ANNIHILATION. In annihilation you destroy the piece; here you cannot destroy it, so you make it leave. `[C12 L30]`
-10. ONE PIECE OFTEN HAS TWO JOBS. In the transcript's position the rook guards the e8 square and the bishop c4 at the same time. `[C12 L30]`
-11. TAKE THE JOB IT CANNOT KEEP. Attack one of the two jobs, and the piece must drop the other one. `[C12 L30]`
-12. THE DEFLECTION MUST BE FORCED. A move that only offers a trade can be refused; a check, or a capture that must be answered, cannot. `[C12 L30]`
-13. THE MATE ARRIVES ON THE SQUARE THE PIECE LEFT. The deflected piece walks away and the square it guarded is open. `[C12 L30]`
-14. THE DEFLECTION TAKES A GUARD AWAY. You do not care where the piece goes, only that it leaves the square it defended. `[C5 L74]`
-15. START WITH A DREAM. Name the mate you would have if one piece were not on its square. `[C5 L74]`
-16. THE DEFLECTION IS OFTEN A SACRIFICE. You give material to move the guard. `[C5 L74]`
-17. A CHECK ON THE QUEEN CAN DEFLECT HER. She must answer, and she leaves the square. `[C5 L74]`
-18. THE DEFLECTION IS A WEAKNESS OF THE LAST MOVE MADE BY FORCE. You create the weakness yourself. `[C5 L74]`
-19. THE MATED KING IS THE PRIZE. Do not collect the deflected piece if the mate is there. `[C5 L74]`
-20. DECOY AND DEFLECTION DIFFER IN ONE WORD. The decoy wants the new square, and the deflection wants the old one empty. `[C5 L74]`
-21. DEFLECTION BY FORCE IS THE BEST KIND. You do not wait for his mistake; you make him move the guard. `[C5 L75]`
-22. A CHECK IS THE CLEANEST FORM. The king must leave the square, and the weakness appears at once. `[C5 L75]`
-23. PUT YOUR BEST PIECE NEAR HIS KING. The queen and the rooks do the work, and the king cannot defend alone. `[C5 L75]`
-24. THE COMMON SQUARE FOLLOWS THE DEFLECTION. Once the guard is gone, two of your pieces meet on the square. `[C5 L75]`
-25. THE PAWN IN FRONT OF THE KING IS A GUARD TOO. A push with a threat can deflect it from the square behind. `[C5 L75]`
-26. COUNT HIS REPLIES FIRST. If he has a second defender, the deflection does not work. `[C5 L75]`
-27. THE WEAKNESS IS THE POINT, NOT THE MATERIAL. You give a pawn or a piece to make the square weak. `[C5 L75]`
-28. DEFLECTION AND REMOVAL ARE THE SAME IDEA. A defender is taken or drawn away from a key square. `[C5 L117]`
-29. THE DEFENDER IS OFTEN A QUEEN. She holds a square that the mate needs. `[C5 L117]`
-30. THE DEFLECTING MOVE MUST BE FORCING. A capture that hits her works best. `[C5 L117]`
-31. HIS CAPTURE LEAVES A HOLE. The square he left is the weakness of his last move. `[C5 L117]`
-32. THE DEFLECTED PIECE MUST NOT COME BACK. Check that the square is no longer guarded. `[C5 L117]`
-33. THE TERMS ARE DIFFERENT ROADS TO ONE MATE. Use the one that helps you find it. `[C5 L117]`
-34. THE PLAN IS ONE MOVE. The whole combination often starts with a single deflection. `[C5 L117]`
-35. A GUARD IS ALSO A PIECE WITH WORK OF ITS OWN, and the two pull in opposite directions: the square it holds and the move it wants to make. `[C3 L12]`
-36. THE JOBS CAN BE COUNTED: name every square and piece a guard holds, and count the moves it wants for itself before you attack any of them. `[C3 L12]`
-37. DEFLECTION IS THE SAME COUNT ON A LARGER PIECE: a sacrifice that pulls a defender off the square it has to hold. `[C3 L12]`
-38. THE DEFLECTING MOVE MUST BE TAKEN OR ANSWERED, otherwise it is only a threat and the defender keeps both jobs. `[C3 L12]`
-39. THE SECOND ATTACKER MUST ALREADY BE THERE. The deflection wins nothing unless a piece stands ready on the square the defender has to leave. `[C3 L12]`
-40. WHEN TWO OF YOUR PIECES SHARE A JOB, GIVE ONE OF THEM ANOTHER, or the opponent decides which job breaks and when. `[C3 L12]`
-41. Interference blocks the line between an opponent's piece and the square it guards. The defender stays on the board, but its guard is gone. `[C8 L19]`
-42. It is the other side of liberation: you take away the opponent's use of a line instead of freeing your own. `[C8 L19]`
-43. The best target is the guard of a square next to the king. Block that guard and the check lands. `[C8 L19]`
-44. A sacrifice is often the tool. You put a piece on the line and let it be taken, because the taking costs the guard. `[C8 L19]`
-45. An absolute pin is a form of interference. The pinned piece cannot move, so its guard is already fixed. `[C8 L19]`
-46. Blockading a pawn can block the piece behind it, and that removes a whole defence. `[C8 L19]`
-47. Batteries on two lines made killer square candidates, so the checks were listed first. `[C8 L161]`
-48. The knight capture on g5 opened the long diagonal and gave access to g7 and h8. That is liberation spice. `[C8 L161]`
-49. The other checks were dropped: the queen checks on c4 and f6 lost the queen. `[C8 L161]`
-50. The rook check on e7 was better than the queen check on g7, because it dragged the bishop off g7. That made g7 weak. `[C8 L161]`
-51. With the bishop on e7, the double check forced the king to move, and the mate came on h8. `[C8 L161]`
-52. So a check that pulls a defender away makes the killer square. `[C8 L161]`
-53. Three checks were on the board: the rook capture on e8, the queen check on g8 and the knight check on d7. `[C8 L202]`
-54. The rook capture on e8 was anti-spice. It took a rook, but it set the king free and the lock on the escape squares was gone. `[C8 L202]`
-55. The queen check on g8 was anti-spice too. The knight on f6 took the queen, and the square g7 became free for the king. `[C8 L202]`
-56. The knight check on d7 was the move. It is a weakness of the last move: the knight on f6 is the only guard of g8, and the check makes it take on d7. `[C8 L202]`
-57. So the guard left its square, and the queen came to g8 for mate. The lock on e7 and g7 stayed in place the whole time. `[C8 L202]`
-58. So the check that removes the defender is the check to play. `[C8 L202]`
-59. King h7 and king f8 both win. The lecture prefers king h7, because the king there controls the short diagonal. `[C11 L86]`
-60. King h8 is simpler still: from h8 the bishop can be driven off without any trick. `[C11 L86]`
-61. With the king on f8 there are more tricks, because his bishop can reach the short diagonal that stops the pawn. `[C11 L86]`
-62. Then the win is a deflection: bishop g6, and if he takes, the pawn queens. `[C11 L86]`
-63. If he avoids the deflection, bishop b1 deflects him anyway: on bishop takes the pawn queens. `[C11 L86]`
-64. Keep your tactical hat on. Some of these positions are won only by a small tactic. `[C11 L86]`
+## Count the guard's jobs (course 3, lecture 12)
 
-## Process: how to apply it
+2. A guard is also a piece with work of its own, and the two pull in opposite directions, the square it holds and the move it wants to make: before attacking a guarded square, name every square and piece the guard holds and count the moves it wants for itself. Deflection is the same count on a larger piece, a sacrifice pulling a defender off the square it must hold; the deflecting move must be taken or answered, or it is only a threat and the defender keeps both jobs, so when a defender holds two things, force it to answer a third. The second attacker must already be there: the deflection wins nothing unless a piece stands ready on the square the defender must leave, so check that before deflecting. When two of your pieces share a job, give one of them another, and when one of your pieces does two jobs, hand one to somebody else, or the opponent decides which job breaks and when. Limits: overload is arithmetic and can be paid back: a defender holding two things is overloaded only if both attacks can be made, and when one costs more than it wins he has made a fair trade; and a defender a second piece can replace, such as a pawn guarded by another pawn, is never overloaded. `[C3 L12]`
 
-1. Find the enemy piece that does the work you cannot get past. `[C12 L30]`
-2. Ask what its second job is, and which of the two it can lose. `[C12 L30]`
-3. Attack the job it must keep, or take the piece it guards. `[C12 L30]`
-4. See that the move cannot be refused: a check is best. `[C12 L30]`
-5. Play the tactic on the square the piece has left. `[C12 L30]`
-6. Dream the mating position and name the guard that stops it. `[C5 L74]`
-7. Find the forcing move that removes that guard. `[C5 L74, C5 L75]`
-8. Check that he cannot ignore it. `[C5 L74]`
-9. Deliver the mate. `[C5 L74]`
-10. Find the square where your pieces can meet after the guard leaves. `[C5 L75]`
-11. Check his second defender. `[C5 L75]`
-12. Play the mate or the winning capture. `[C5 L75]`
-13. Name the mating square. `[C5 L117]`
-14. Name its guard. `[C5 L117]`
-15. Attack the guard with a forcing move. `[C5 L117]`
-16. Mate on the square it left. `[C5 L117]`
-17. Find the enemy piece that guards the key square. `[C8 L19]`
-18. Draw the line from that piece to the square. `[C8 L19]`
-19. Look for a move that puts one of your pieces on that line. `[C8 L19]`
-20. Accept the capture if the guard is worth more than your piece. `[C8 L19]`
-21. Calculate the check that the interference makes possible. `[C8 L19]`
-22. Check that the opponent has no better answer than taking. `[C8 L19]`
-23. Note the batteries and the squares they watch. `[C8 L161]`
-24. Take the piece that opens the line, if it is safe. `[C8 L161]`
-25. Drop the checks that give the queen away. `[C8 L161]`
-26. Choose the check that pulls a defender off the key square. `[C8 L161]`
-27. Use the double check to force the king to move. `[C8 L161]`
-28. Mate on the square the defender left. `[C8 L161]`
-29. List the checks. `[C8 L202]`
-30. Drop the checks that free the enemy king's escape squares. `[C8 L202]`
-31. Find the piece that guards your mating square. `[C8 L202]`
-32. Attack that piece with a check, so it has to move. `[C8 L202]`
-33. Keep your lock on the king while it moves. `[C8 L202]`
-34. Mate on the square that is now free. `[C8 L202]`
-35. Take the square with the king that controls the short diagonal. `[C11 L86]`
-36. Walk the bishop to the diagonal of the pawn. `[C11 L86]`
-37. If his bishop holds it, deflect it with a check or a sacrifice. `[C11 L86]`
-38. Queen when his bishop has gone. `[C11 L86]`
-39. Check every stalemate before you push the pawn. `[C11 L86]`
+## Interference: block the guard's line (course 8, lecture 19)
 
-## Tips
+3. Interference blocks the line between an enemy piece and the square it guards: the defender stays on the board but its guard is gone; it is the other side of liberation, taking away his use of a line instead of freeing your own. The best target is the guard of a square next to the king: block it and the check lands, so when your check fails by one defender, look for the interference and ask which guard stands between you and the mate. Find the guarding piece, draw its line to the key square and look for a move putting one of your pieces on it, often a sacrifice: the blocker need not survive, only break the line, and accept the capture if the guard is worth more than your piece; then calculate the check the interference makes possible and check he has no better answer than taking. An absolute pin is a form of interference, the pinned piece's guard already fixed (attack the square it cannot leave), and blockading a pawn can block the piece behind it and remove a whole defence. Limit: interference costs material and fails when he can take the blocker with a piece that was guarding nothing; it works only if the new position is worse for the defender (the weakness of the last move), so count the reply before giving the piece. `[C8 L19]`
 
-1. A rook on the eighth rank guards the back rank and its own file; it cannot do both. `[C12 L30]`
-2. A piece that must answer a check has no time for its other duty. `[C12 L30]`
-3. Take the piece, not the guard: the guard will leave by itself. `[C12 L30]`
-4. After the deflection, count the enemy's ways back to the square. `[C12 L30]`
-5. Say which square his piece must leave. `[C5 L74]`
-6. Use a check or a capture to move it. `[C5 L74]`
-7. Take the mate, not the deflected piece. `[C5 L74]`
-8. Name the guard you will move and the square it leaves. `[C5 L75]`
-9. A check is the surest deflection. `[C5 L75]`
-10. Count the second defender before you give material. `[C5 L75]`
-11. Find the square the mate needs. `[C5 L117]`
-12. Find what guards that square. `[C5 L117]`
-13. Attack the guard so it must move. `[C5 L117]`
-14. The blocker does not need to survive; it only needs to break the line. `[C8 L19]`
-15. A pinned defender cannot move, so its square is already blocked. `[C8 L19]`
-16. A blockaded pawn can hide a blocked piece behind it. `[C8 L19]`
-17. Ask which guard stands between you and the mate. `[C8 L19]`
-18. A battery makes a killer square ready. `[C8 L161]`
-19. A check can drag a defender away. `[C8 L161]`
-20. A double check forces the king to move. `[C8 L161]`
-21. The cheapest check is not the best one. `[C8 L161]`
-22. A check that frees the king is anti-spice. `[C8 L202]`
-23. A square your queen wants often has one guard. `[C8 L202]`
-24. A knight can be pulled away by a check. `[C8 L202]`
-25. The lock is worth more than a rook. `[C8 L202]`
-26. King h7 controls the short diagonal without a tactic. `[C11 L86]`
-27. A deflection is a bishop move that attacks his bishop. `[C11 L86]`
-28. If he takes your bishop, the pawn queens. `[C11 L86]`
-29. The bishop on the long diagonal is the attacker; the defender wants the short one. `[C11 L86]`
+## Checks that drag the defender (course 8, lectures 161, 202)
 
-## When to use it
+4. First example: batteries on two lines made killer-square candidates (a battery makes a killer square ready), so the checks were listed; the knight capture on g5 opened the long diagonal and gave access to g7 and h8, liberation spice (take the piece that opens the line if safe); the queen checks on c4 and f6 lost the queen and were dropped; the rook check on e7 beat the queen check on g7 because it dragged the bishop off g7 and made g7 weak (the cheapest check is not the best one), and with the bishop on e7 the double check forced the king to move and mate came on h8. Second example: of three checks, the rook capture on e8 was anti-spice, taking a rook but setting the king free from the lock on its escape squares (the lock is worth more than a rook), and the queen check on g8 was anti-spice too, the f6 knight taking the queen and freeing g7; the knight check on d7 was the move, a weakness of the last move: the f6 knight is the only guard of g8 (a square your queen wants often has one guard), the check makes it take on d7, and the queen came to g8 for mate with the lock on e7 and g7 intact. Method: note the batteries and the squares they watch, list the checks, drop those that give the queen away or free the king's escape squares, find the piece guarding your mating square and attack it with a check (a knight can be pulled away by a check) so it must move, keep the lock, use a double check to force the king, and mate on the square the defender left. Limits: a dragging check can drag the defender to a better square, and the double check may need a piece you already gave, so count the pieces on each line; and the second mate needs the knight to take on d7, here the only legal reply, so with another answer the queen could not reach g8. `[C8 L161, C8 L202]`
 
-1. Find his defender first: which one piece holds his position together? Then ask what check or mate threat would move exactly that piece (L35 [→U024]). `[C1 L79]`
-2. Prefer the deflection that is also a check: it costs nothing and cannot be refused (L22 [→U101]). `[C1 L79]`
-3. After the deflection, take the piece that lost its guard - and count it in the material (L19 [→U022]). `[C1 L79]`
-4. Use it defensively too: if your own defender is overloaded, the opponent is looking for exactly this, so give the defended thing a second defender (L30 [→U030]). `[C1 L79]`
-5. When one enemy piece stops mate and also guards a piece. `[C12 L30]`
-6. When that piece can be drawn away by a capture or a check. `[C12 L30]`
-7. When your mate needs one empty square on the back rank. `[C12 L30]`
-8. When one piece guards the mate square, attack that piece. `[C5 L74]`
-9. When his queen guards two squares, give material to move her. `[C5 L74]`
-10. When the guard can be checked, check it. `[C5 L74]`
-11. When the mate is not there, take the piece instead. `[C5 L74]`
-12. When a pawn guards the mate square, take it with a check. `[C5 L75]`
-13. When his king must move, note the square it leaves. `[C5 L75]`
-14. When the guard is a rook, attack the rook. `[C5 L75]`
-15. When the deflection fails, take the material. `[C5 L75]`
-16. When his queen holds a square, deflect her. `[C5 L117]`
-17. When a capture deflects, take it. `[C5 L117]`
-18. When the defender has two jobs, overload her. `[C5 L117]`
-19. When the deflection is quiet, add a threat. `[C5 L117]`
-20. Before attacking a guarded square, count the jobs the guarding piece already has. `[C3 L12]`
-21. When a defender holds two things, play the move that forces it to answer a third. `[C3 L12]`
-22. Before a deflection, check that the piece taking over the abandoned square is already in place. `[C3 L12]`
-23. When one of your pieces is doing two jobs, look for the move that hands one of them to somebody else. `[C3 L12]`
-24. One enemy piece guards the mating square: block its line. `[C8 L19]`
-25. A defender is pinned: attack the square it cannot leave. `[C8 L19]`
-26. Your check fails by one defender: look for the interference. `[C8 L19]`
-27. A pawn is blockaded: look at the piece behind it. `[C8 L19]`
-28. Two batteries aim at the king: list the checks. `[C8 L161]`
-29. The queen check loses the queen: find another check. `[C8 L161]`
-30. A defender guards the mate square: pull it away. `[C8 L161]`
-31. The king must move: mate on the square it left. `[C8 L161]`
-32. Two checks give the king air: take the third. `[C8 L202]`
-33. One piece guards your mate square: attack it. `[C8 L202]`
-34. The guard must take: mate comes next. `[C8 L202]`
-35. The lock still holds: mate now. `[C8 L202]`
-36. You have a pawn on the seventh: take the short diagonal with your king. `[C11 L86]`
-37. His bishop holds the diagonal: look for a deflection. `[C11 L86]`
-38. You are winning easily: use king h8 and no tactic. `[C11 L86]`
-39. You defend: get your bishop to the short diagonal. `[C11 L86]`
+## Deflection in the bishop ending (course 11, lecture 86)
 
-## Limits, exceptions and contrary cases
-
-1. Deflection that costs more than it wins is just a combination that does not work: count both sides before you sacrifice (L19 [→U022], L34 [→U229]). And if the defender can answer the check AND keep the defence (a single move that does both), the distraction has failed - check his replies first (L35 [→U024]). `[C1 L79]`
-2. A deflection that is only an offer is not a deflection: the enemy keeps his piece at home and your idea waits. And if the deflected piece can come back to its square in one move, the tactic wins a piece but not the game, so look at the whole board before you spend the move. `[C12 L30]`
-3. A deflection that costs more than the mate is worth loses the game. Count the material at the end of the line. `[C5 L74]`
-4. A forced deflection can also force your own piece to a bad square. Look at your own pieces before the last move. `[C5 L75]`
-5. A deflector that can be ignored is not a deflection. Make the move forcing. `[C5 L117]`
-6. Overload is arithmetic and it can be paid back. A defender holding two things is only overloaded if both attacks can be made; when one of the two costs more than it wins, the opponent has made a fair trade and no more. And a defender that a second piece can replace, a pawn guarded by another pawn, is never overloaded in the first place. `[C3 L12]`
-7. Interference costs material, and it fails when the opponent can take the blocker with a piece that was guarding nothing. The transcript ties it to the weakness of the last move: the block works only if the new position is worse for the defender. Count the reply before you give the piece. `[C8 L19]`
-8. A check that drags a defender can also drag it to a better square, and the double check may need a piece you have already given. Count the pieces on each line. `[C8 L161]`
-9. The mate needs the enemy knight to take on d7. Here that is the only legal reply, so the mate is forced. If the enemy had another answer, the queen could not reach g8. `[C8 L202]`
-10. The deflection is not always available. If his bishop can leave the diagonal with a check, the trick fails and the win needs the slow method. Here his bishop had no check, so the deflection decided. `[C11 L86]`
+5. With a pawn on the seventh in a bishop ending, both king h7 and king f8 win; king h7 is preferred because it controls the short diagonal without a tactic, and king h8 is simpler still, the bishop being driven off from there without any trick (when winning easily, use it). With the king on f8 there are more tricks, because his bishop can reach the short diagonal that stops the pawn: then the win is a deflection, a bishop move attacking his bishop: Bg6, and if he takes, the pawn queens; if he avoids it, Bb1 deflects him anyway, and on Bxb1 the pawn queens. Your bishop on the long diagonal is the attacker and the defender wants the short one (defending, get your bishop there). Method: take the square with the king that controls the short diagonal, walk the bishop to the pawn's diagonal, deflect his bishop with a check or sacrifice if it holds it, queen when it has gone, and check every stalemate before pushing. Keep your tactical hat on: some of these positions are won only by a small tactic. Limit: if his bishop can leave the diagonal with a check, the trick fails and the win needs the slow method; here it had no check, so the deflection decided. `[C11 L86]`
 
 ## Examples
 
