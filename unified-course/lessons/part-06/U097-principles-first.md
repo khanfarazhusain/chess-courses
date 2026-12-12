@@ -8,188 +8,47 @@
 
 **Merges 8 source lessons:** C10 L1 *Why Principles Come Before Memorisation*; C10 L5 *Model Games Beat Memorisation*; C10 L6 *Why Morphy Is The Model Player*; C10 L7 *Why Capablanca Completes The Picture*; C10 L11 *The Limits Of The Principles*; C10 L12 *Why The Core Principle Needs Many Examples*; C10 L14 *The Three Principles Work Together*; C11 L3 *Principles And Metaphors As A Compass*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A principle is a rule that holds in every opening. A memorised line holds only while the line occurs. When you choose what to study, take the principle first. `[C10 L1]`
-2. The opening has three principles: king safety, control of the central squares, and development of the pieces. A move that serves none of them is a wasted move. `[C10 L1]`
-3. A memorised line often never occurs, and a memorised move you cannot follow up is worth nothing. Theory gives a small return to most players. `[C10 L1]`
-4. One idea learned from one opening raises your play in every opening you meet, because the board does not change. `[C10 L1]`
-5. A good opening buys a good middlegame. A bad opening leaves a weakness that you carry into the middlegame. `[C10 L1]`
-6. The fastest way to learn a principle is to watch it broken. Choose games where one side breaks it, and name the punishment. `[C10 L1]`
-7. A model game shows the opening, the middlegame it creates and the endgame it may reach. A memorised line shows only its own moves. `[C10 L5]`
-8. Most opening theory never appears in your games, so time spent on model games buys more than time spent on long lines. `[C10 L5]`
-9. Choose short games with one clear violation. The violation and its punishment are the lesson. `[C10 L5]`
-10. A good filter is a famous player and a game under about 25 moves. Read why each move was played, not only what was played. `[C10 L5]`
-11. The same method works in the endgame: a few methods that recur beat a mass of separate positions. `[C10 L5]`
-12. Enjoyment is part of the method. A game you like is a game you replay, and the replay is the training. `[C10 L5]`
-13. Morphy's games are the clearest place to see a principle broken and punished, because his opponents broke them often and he answered at once. `[C10 L6]`
-14. Answer a wing attack in the centre. A central counter-thrust is faster than the attack it meets. `[C10 L6]`
-15. Give material for activity. An exchange given for the centre and open lines is a gain while the opponent's pieces are passive. `[C10 L6]`
-16. Develop with a threat. A move that forces an answer gains the time you need for the next piece. `[C10 L6]`
-17. Finish at the king. The last moves of the game aim at the escape squares, not at the material. `[C10 L6]`
-18. Learn his games in the order violation, answer, mate. `[C10 L6]`
-19. Morphy shows the tactical punishment of a broken principle. Capablanca shows the quiet build with no weakness. A player needs both models. `[C10 L7]`
-20. 1.e4, 1.d4 and 1.c4 all fight for the centre. 1.f4 does too, but it weakens the e1-h4 diagonal for the whole game, so it is the riskier choice. `[C10 L7]`
-21. A sound position with no weakness waits for the opponent's mistake. An attack from a weak position fails first. `[C10 L7]`
-22. The same three priorities hold from 1.d4: king safety first, then the central squares, then development. `[C10 L7]`
-23. A gambit is not needed for a strong opening. The aim is a position you can play for 40 moves without risk. `[C10 L7]`
-24. Choose your first moves by the structure you understand, not by fashion. `[C10 L7]`
-25. A principle is a guide, not a rule. When the concrete position offers more than the guide, take the concrete move. `[C10 L11]`
-26. Castling is a means to king safety. Ask what makes the king safe, not whether you have castled. `[C10 L11]`
-27. A principle is not the position. The board in front of you decides, and two positions with the same name still differ. `[C10 L11]`
-28. Predictability is a weakness. A player who always plays the same move can be prepared for, and he misses the moves the principle did not name. `[C10 L11]`
-29. Tactics beat principles. A check or an unprotected piece can be worth more than any developing move. `[C10 L11]`
-30. Learn the reason behind each principle. The reason survives, the rule does not. `[C10 L11]`
-31. One example teaches the rule; many examples teach the recognition. Take several examples for each principle you want to use. `[C10 L12]`
-32. The examples must differ in opening, in pawn structure and in player, or you learn one line instead of one idea. `[C10 L12]`
-33. The difficulty must vary too. An easy example fixes the pattern and a hard one shows how far the pattern reaches. `[C10 L12]`
-34. The number of examples shows the weight of the principle. Spend your study time in the same proportion. `[C10 L12]`
-35. Repetition makes the pattern fast. Recognition under time pressure comes from ten games, not from one clear case. `[C10 L12]`
-36. The principle keeps its shape across the kinds of line: a diagonal, a file, a rank or the back rank. `[C10 L12]`
-37. King safety is the aim, because checkmate ends the game. Development and central control are the tools that reach the aim. `[C10 L14]`
-38. Developed pieces make a shield around the king and prepare castling, and they are ready to block or meet an attack. `[C10 L14]`
-39. Central control gives the choice of side: from the centre a piece reaches either wing in one or two moves. `[C10 L14]`
-40. Development gives central control, and central control makes the king safe. The three principles are one system. `[C10 L14]`
-41. One missing part costs the others: no development means no centre, and no centre means an unsafe king. `[C10 L14]`
-42. Judge the opening by all three measures together, not by one of them. `[C10 L14]`
-43. A principle is a short rule that holds in many positions, so it replaces memory of single positions. Learn few rules and use them often. `[C11 L3]`
-44. A passed pawn is a prisoner: blockade it when it is the enemy's, and free it when it is yours. A pawn that can still move must always be counted. `[C11 L3]`
-45. The king is a general: send it to the side where the pawns are and where the squares are weak. Its route is a plan. `[C11 L3]`
-46. A pawn break opens a door. One pawn move can make a passed pawn and can give your king entry squares that did not exist before. `[C11 L3]`
-47. Choose the move with two jobs. Endgames are short of moves, so a move that defends and attacks at the same time is worth two moves. `[C11 L3]`
-48. Stretch the opponent on both wings. With few pieces, a defender sent to one side cannot also cover the other. `[C11 L3]`
+## Principles before lines
 
-## Process: how to apply it
+1. A principle is a short rule that holds in many positions - in every opening - so it replaces memory of single positions; a memorised line holds only while the line occurs, and often never occurs. Learn few rules and use them often, and when you choose what to study take the principle first. A memorised move you cannot follow up is worth nothing, theory gives a small return to most players, and a line you cannot explain is a line you cannot use. One idea learned from one opening raises your play in every opening you meet, because the board does not change. `[C10 L1, C11 L3]`
+2. The opening has three principles: king safety, control of the central squares and development of the pieces, and a move that serves none of them is a wasted move. They do not change with the first move, and from 1.d4 the same priorities hold: king safety first, then the central squares, then development. When your opponent plays a move you did not prepare, fall back on the three principles; when his move looks odd, ask which principle he has just ignored. `[C10 L1, C10 L7]`
+3. King safety is the aim, because checkmate ends the game; development and central control are the tools that reach it. Developed pieces make a shield around the king, prepare castling and are ready to block or meet an attack; central control gives the choice of side, since from the centre a piece reaches either wing in one or two moves (a piece on the fourth rank controls more squares than one at home). Development gives central control and central control makes the king safe: the three principles are one system, and one missing part costs the others - no development means no centre, and no centre an unsafe king. Judge the opening by all three measures together, and check all three before you choose a plan. `[C10 L14]`
+4. A good opening buys a good middlegame; a bad opening leaves a weakness you carry into the middlegame. `[C10 L1]`
 
-1. Before you study a line, name the principle that each move serves. `[C10 L1]`
-2. Name the principle you do not yet understand, and look for a game where it is broken. `[C10 L1]`
-3. Play over that game and stop at the first move that breaks the principle. `[C10 L1]`
-4. Say what the punishment is: the file, the diagonal or the square that the move gave away. `[C10 L1]`
-5. Write the principle in one sentence on a card and keep the card. `[C10 L1]`
-6. Play a game and mark every move that served no principle. `[C10 L1]`
-7. Pick a model game under about 25 moves. `[C10 L5]`
-8. Cover the moves and guess each move before you look at it. `[C10 L5]`
-9. At every move, name the principle it serves. `[C10 L5]`
-10. Write the idea, or the violation, in one line. `[C10 L5]`
-11. Replay the game from memory the next day. `[C10 L5]`
-12. Collect games by one player until his habits are familiar to you. `[C10 L5]`
-13. Play over the game and mark the move where the loser stopped developing. `[C10 L6]`
-14. Find the winner's answer in the centre. `[C10 L6]`
-15. Count the pieces in the attack and the pieces in the defence. `[C10 L6]`
-16. Replay the game without the notes and say each reason aloud. `[C10 L6]`
-17. Sort the games by the violation: early queen, too many pawn moves, greed. `[C10 L6]`
-18. Take one violation into your own games and look for it in the opponent. `[C10 L6]`
-19. Pick a first move that takes a central square: e4, d4 or c4. `[C10 L7]`
-20. If you play 1.f4, count the diagonal that it opens toward your king. `[C10 L7]`
-21. Finish development without a pawn sacrifice you cannot explain. `[C10 L7]`
-22. Look for a weakness in your own position before you attack. `[C10 L7]`
-23. Wait for his weakness, then attack it. `[C10 L7]`
-24. Check the diagonal to his king on every move, castled or not. `[C10 L7]`
-25. Read the position before you read the rules. `[C10 L11]`
-26. List the forcing moves: checks first, then captures, then attacks. `[C10 L11]`
-27. If a forcing move wins material or mates, play it, whatever the principle says. `[C10 L11]`
-28. If no forcing move wins, apply the principles. `[C10 L11]`
-29. After each opponent move, ask what it left undefended. `[C10 L11]`
-30. Keep the number of principles you carry small, about three. `[C10 L11]`
-31. Pick one principle and collect three to five games where it decides. `[C10 L12]`
-32. Take the games from different openings and different players. `[C10 L12]`
-33. Read each game and name the move where the principle decides. `[C10 L12]`
-34. Put the easiest game first and the hardest last. `[C10 L12]`
-35. Replay the set a week later and say the deciding move each time. `[C10 L12]`
-36. Add a new example whenever you meet one in your own games. `[C10 L12]`
-37. Count the developed pieces on each side. `[C10 L14]`
-38. Count the central squares each side controls. `[C10 L14]`
-39. Compare the two kings and the open lines to them. `[C10 L14]`
-40. If your development is ahead, open the position. `[C10 L14]`
-41. If his development is behind, keep the centre open and attack his king. `[C10 L14]`
-42. If your development is behind, close the position and finish the pieces. `[C10 L14]`
-43. Name the one rule the position turns on, such as "blockade the pawn". `[C11 L3]`
-44. Find the passed pawns and mark the square each one needs. `[C11 L3]`
-45. Decide which side of the board your king belongs on. `[C11 L3]`
-46. Look for a pawn break that changes the structure for good. `[C11 L3]`
-47. For each candidate move, ask what its second job is. `[C11 L3]`
-48. If your position is better, look for a way to stretch the defence. `[C11 L3]`
+## Using the three measures
 
-## Tips
+5. Count the developed pieces on each side, the central squares each side controls, and compare the two kings and the open lines to them; when you cannot see a plan, count development and central squares first. If your development is ahead, open the centre and aim at the king - an open centre is a road to both kings, and the better developed side uses it. If his development is behind, keep the centre open and attack his king. If yours is behind, keep the centre closed and finish your pieces: a king in the centre needs a closed centre to be safe, and opening the centre is wrong for the side behind in development even when that side has the safer king, because the open centre belongs to the better developed player and opening it hands the attack over. If your king has no pawn cover, keep one piece at home as a guard. `[C10 L14]`
 
-1. Study a game, not a variation: the game shows the punishment too. `[C10 L1]`
-2. A line you cannot explain is a line you cannot use. `[C10 L1]`
-3. One principle, one card, one sentence. `[C10 L1]`
-4. Count the moves in your last game that developed nothing. `[C10 L1]`
-5. A miniature teaches faster than a 60-move game. `[C10 L5]`
-6. Find games by player and move count in a database. `[C10 L5]`
-7. Read the game twice: once for the plan, once for the punishment. `[C10 L5]`
-8. One line per game, not one page. `[C10 L5]`
-9. A wing attack is answered in the centre, not on the wing. `[C10 L6]`
-10. An exchange is worth less than the centre and the open file. `[C10 L6]`
-11. Count the defenders before you count the material. `[C10 L6]`
-12. One game, one violation. `[C10 L6]`
-13. 1.f4 leaves e1-h4 weak for the rest of the game. `[C10 L7]`
-14. A solid position still wins, because the opponent must move too. `[C10 L7]`
-15. Ask "where is my weakness" before "where is my attack". `[C10 L7]`
-16. The three principles do not change with the first move. `[C10 L7]`
-17. One check can be worth two developing moves. `[C10 L11]`
-18. A move you always play is a move your opponent has prepared for. `[C10 L11]`
-19. More than five principles cannot be used in one game. `[C10 L11]`
-20. Keep the reason and drop the rule. `[C10 L11]`
-21. Three games from three openings teach more than ten from one. `[C10 L12]`
-22. An easy example is not a wasted example. `[C10 L12]`
-23. Write one line per example, not one page. `[C10 L12]`
-24. A principle you have seen five times is one you can use fast. `[C10 L12]`
-25. A piece on the fourth rank controls more squares than one at home. `[C10 L14]`
-26. An open centre is a road to both kings; the better developed side uses it. `[C10 L14]`
-27. A king in the centre needs a closed centre to be safe. `[C10 L14]`
-28. Check all three measures before you choose a plan. `[C10 L14]`
-29. A blockading piece is a piece made safe from the pawn. `[C11 L3]`
-30. The shortest road is often the one that also cuts the enemy king off. `[C11 L3]`
-31. A break you cannot follow up is only a pawn move. `[C11 L3]`
-32. Name the metaphor that fits your position; the name helps you recall the rule. `[C11 L3]`
+## Principle and concrete move
 
-## When to use it
+6. A principle is a guide, not a rule, and not the position: the board in front of you decides, and two positions with the same name still differ. Tactics beat principles - a check or an unprotected piece can be worth more than any developing move, and one check can be worth two developing moves. Read the position before the rules: list the forcing moves (checks first, then captures, then attacks); if one wins material or mates, play it whatever the principle says, and if none wins, apply the principles. When a principle move and a winning check are both available, play the check. After each opponent move, ask what it left undefended. `[C10 L11]`
+7. Castling is a means to king safety: ask what makes the king safe, not whether you have castled, and before castling from habit check the diagonals to your king first. Learn the reason behind each principle - the reason survives, the rule does not, so keep the reason and drop the rule. `[C10 L11]`
+8. Predictability is a weakness: a player who always plays the same move can be prepared for and misses the moves the principle did not name. When he plays the move you expected, look for the concrete answer to it; when you lose to a prepared line, change the move that was predictable. Keep the number of principles you carry small, about three - more than five cannot be used in one game. `[C10 L11]`
+9. The opposite error is as common: a player who drops the principles and calculates at random loses to simple development. The principles keep their place in quiet positions where no forcing move exists, and principles do not replace counting - they choose the candidate, the count decides whether it is sound. In Example 1 the winning 10.Nxb5 is a principle move (it attacks the king and opens lines) but also a sacrifice that works only because the black pieces cannot come back in time; a player who copies it without counting loses a piece. `[C10 L11, C10 L1]`
 
-1. Your opponent plays a move you did not prepare: fall back on the three principles. `[C10 L1]`
-2. You want to buy an opening book: first name the principle you are missing. `[C10 L1]`
-3. A game ends in 20 moves: find the first move that broke a principle. `[C10 L1]`
-4. His move looks odd: ask which principle he has just ignored. `[C10 L1]`
-5. You have 30 minutes: play over one miniature, not ten pages of theory. `[C10 L5]`
-6. You lose to the same opening: take two model games and copy the winner's plans. `[C10 L5]`
-7. You cannot remember a line: keep the idea and drop the line. `[C10 L5]`
-8. You want variety: take one idea from two different opening systems. `[C10 L5]`
-9. He starts a wing attack early: look for the central thrust. `[C10 L6]`
-10. You can win the exchange but lose the centre: refuse it. `[C10 L6]`
-11. Your attack needs one more piece: find the check or the threat that brings it in. `[C10 L6]`
-12. You want a model for the open game: read Morphy, not a modern line. `[C10 L6]`
-13. You want an opening that lasts: take e4, d4 or c4. `[C10 L7]`
-14. You are tempted by a gambit you do not know: play the sound line. `[C10 L7]`
-15. Your position has no weakness: improve a piece and wait. `[C10 L7]`
-16. He plays a solid system: find the pawn move that makes him commit. `[C10 L7]`
-17. A principle move and a winning check are both available: play the check. `[C10 L11]`
-18. You are about to castle from habit: check the diagonals to your king first. `[C10 L11]`
-19. He plays the move you expected: look for the concrete answer to it. `[C10 L11]`
-20. You lose to a prepared line: change the move that was predictable. `[C10 L11]`
-21. You learn a new principle: find three examples before you use it. `[C10 L12]`
-22. An example is too hard to follow: keep it and take an easier one now. `[C10 L12]`
-23. You meet the idea in your own game: add the position to your set. `[C10 L12]`
-24. You have ten minutes: replay two examples, not one. `[C10 L12]`
-25. You are ahead in development: open the centre and aim at the king. `[C10 L14]`
-26. You are behind: keep the centre closed and finish your pieces. `[C10 L14]`
-27. Your king has no pawn cover: keep one piece at home as a guard. `[C10 L14]`
-28. You cannot see a plan: count development and central squares first. `[C10 L14]`
-29. An enemy pawn is one square from queening: put a piece on the square in front of it, not behind it. `[C11 L3]`
-30. Your own pawn is passed: put a rook behind it and send the king to help. `[C11 L3]`
-31. The position is closed and equal: look for the pawn break. `[C11 L3]`
-32. The opponent has one piece for two jobs: make it do both. `[C11 L3]`
+## Choosing first moves and a sound position
 
-## Limits, exceptions and contrary cases
+10. Morphy shows the tactical punishment of a broken principle; Capablanca shows the quiet build with no weakness, and a player needs both models. 1.e4, 1.d4 and 1.c4 all fight for the centre, so pick a first move that takes a central square when you want an opening that lasts; 1.f4 does too, but it weakens the e1-h4 diagonal for the whole game - count the diagonal it opens toward your king - so it is the riskier choice, though playable for a player who knows the positions it leads to. Choose your first moves by the structure you understand, not by fashion. `[C10 L7]`
+11. A gambit is not needed for a strong opening: the aim is a position you can play for 40 moves without risk, so finish development without a pawn sacrifice you cannot explain, and when tempted by a gambit you do not know, play the sound line. A sound position with no weakness waits for the opponent's mistake, while an attack from a weak position fails first: ask "where is my weakness" before "where is my attack", look for a weakness in your own position before you attack, then wait for his weakness and attack it. A solid position still wins, because the opponent must move too: with no weakness, improve a piece and wait; against a solid system, find the pawn move that makes him commit. Check the diagonal to his king on every move, castled or not. `[C10 L7]`
+12. A sound position is not always the right one: when his king is open and your pieces are ready, a sharp move beats a safe one, and a player who only improves pieces lets the moment pass. `[C10 L7]`
 
-1. Principles do not replace counting. In Example 1 the winning move 10.Nxb5 is a principle move, because it attacks the king and opens lines, but it is also a sacrifice that only works because the black pieces cannot come back in time. Principles choose the candidate; the count decides whether it is sound. A player who copies the sacrifice without counting loses a piece. `[C10 L1]`
-2. A model game teaches nothing if it turns on a blunder you will never meet. A game that ends in a trap teaches the trap, not the principle. Choose games where the losing move is a move you make yourself, and where the winner's play is a plan you can copy. `[C10 L5]`
-3. Morphy's opponents were amateurs, so his attacks are examples of punishment, not proofs. A modern defender does not allow the same finish, and a player who copies the moves without the reasons loses. Use the games for the order of the ideas, and check every line you copy. `[C10 L6]`
-4. A sound position is not always the right one. When his king is open and your pieces are ready, a sharp move beats a safe one, and a player who only improves pieces lets the moment pass. The first move rule has its own exception: 1.f4 is playable for a player who knows the positions it leads to. `[C10 L7]`
-5. The opposite error is as common: a player who drops the principles and calculates at random loses to simple development. The principles keep their place in the quiet positions, where no forcing move exists. Use the concrete move when the board gives you one, and the principles when it does not. `[C10 L11]`
-6. Many examples of one idea are wasted when they all have the same shape. Ten games where the winner simply had the better opening teach the result, not the decision. Every example in the set must show the moment of choice. `[C10 L12]`
-7. Opening the centre is wrong for the side behind in development, even when that side has the safer king. The open centre belongs to the better developed player, so opening it hands the attack over. Close it and finish the pieces first. `[C10 L14]`
-8. A metaphor can hide the count. Calling the passed pawn a prisoner tells you to blockade it; it does not tell you if the blockade holds. In the first example below the pawn is safe only while the white king stays on d4. When that king must leave, the pawn is free. Use the metaphor to find candidate moves, then count the squares. `[C11 L3]`
+## Learning principles from games
+
+13. The fastest way to learn a principle is to watch it broken: choose games where one side breaks it and name the punishment. Study a game, not a variation - the game shows the punishment too. Before you study a line, name the principle each move serves; name the principle you do not yet understand and find a game where it is broken; play it over, stop at the first move that breaks the principle and say the punishment - the file, diagonal or square the move gave away. Write the principle in one sentence on a card and keep it (one principle, one card, one sentence). Play a game and mark every move that served no principle, counting the moves in your last game that developed nothing; when a game ends in 20 moves, find the first move that broke a principle; before buying an opening book, name the principle you are missing. `[C10 L1]`
+14. A model game shows the opening, the middlegame it creates and the endgame it may reach; a memorised line shows only its own moves. Most opening theory never appears in your games, so model games buy more: choose short games with one clear violation - the violation and punishment are the lesson - using the filter of a famous player and a game under about 25 moves (find them by player and move count in a database). A miniature teaches faster than a 60-move game. Read why each move was played, not only what, and read the game twice: once for the plan, once for the punishment. The same method works in the endgame: a few recurring methods beat a mass of separate positions. Enjoyment is part of the method - a game you like is a game you replay, and the replay is the training. `[C10 L5]`
+15. Method: pick a model game under about 25 moves; cover the moves and guess each before looking; name the principle each move serves; write the idea or violation in one line (one line per game, not one page); replay from memory the next day; collect games by one player until his habits are familiar. With 30 minutes, play over one miniature, not ten pages of theory; if you lose to the same opening, take two model games and copy the winner's plans; if you cannot remember a line, keep the idea and drop the line; for variety, take one idea from two different systems. A model game teaches nothing if it turns on a blunder you will never meet, and a game that ends in a trap teaches the trap, not the principle: choose games where the losing move is one you make yourself and the winner's play is a plan you can copy. `[C10 L5]`
+16. Morphy's games are the clearest place to see a principle broken and punished, because his opponents broke them often and he answered at once - for the open game, read Morphy, not a modern line. Answer a wing attack in the centre: a central counter-thrust is faster than the attack it meets. Give material for activity: an exchange is worth less than the centre and the open file while the opponent's pieces are passive, so when you can win the exchange but lose the centre, refuse it. Develop with a threat, which gains the time for the next piece - when your attack needs one more piece, find the check or threat that brings it in. Finish at the king: the last moves aim at the escape squares, not the material. Count the defenders before you count the material. `[C10 L6]`
+17. Learn his games in the order violation, answer, mate - one game, one violation: mark the move where the loser stopped developing, find the winner's answer in the centre, count the pieces in attack and defence, replay without notes saying each reason aloud, sort the games by violation (early queen, too many pawn moves, greed), and take one violation into your own games to look for it in the opponent. Morphy's opponents were amateurs, so his attacks are examples of punishment, not proofs; a modern defender does not allow the same finish, and copying moves without reasons loses. Use the games for the order of the ideas and check every line you copy. `[C10 L6]`
+18. One example teaches the rule; many teach the recognition. Take several examples (three to five games where the principle decides) for each principle, from different openings, pawn structures and players, or you learn one line instead of one idea - three games from three openings teach more than ten from one. Vary the difficulty: an easy example fixes the pattern (it is not wasted) and a hard one shows how far it reaches, so put the easiest first; when an example is too hard, keep it and take an easier one now. The number of examples shows the weight of the principle, so spend study time in proportion. Repetition makes the pattern fast - recognition under time pressure comes from ten games, and a principle seen five times is one you can use fast. The principle keeps its shape across the kinds of line: a diagonal, a file, a rank or the back rank. `[C10 L12]`
+19. Method: pick one principle and collect three to five games; name the deciding move in each; order easiest to hardest; replay the set a week later saying the deciding move; add a new example whenever you meet the idea in your own games (one line per example). Find three examples before you use a new principle, and with ten minutes replay two examples, not one. Many examples are wasted when they all have the same shape - ten games where the winner simply had the better opening teach the result, not the decision - so every example must show the moment of choice. `[C10 L12]`
+
+## Endgame principles (course 11)
+
+20. The endgame has its own short rules. A passed pawn is a prisoner: blockade it when it is the enemy's - when it is one square from queening, put a piece on the square in front of it, not behind (a blockading piece is safe from the pawn) - and free it when it is yours, with a rook behind it and the king sent to help; a pawn that can still move must always be counted. The king is a general: send it to the side where the pawns and the weak squares are - its route is a plan, and the shortest road is often the one that also cuts the enemy king off. `[C11 L3]`
+21. A pawn break opens a door: one pawn move can make a passed pawn and give your king entry squares that did not exist, so when the position is closed and equal, look for the break - but a break you cannot follow up is only a pawn move. Choose the move with two jobs: endgames are short of moves, so a move that defends and attacks at once is worth two. Stretch the opponent on both wings: with few pieces, a defender sent to one side cannot cover the other, so when he has one piece for two jobs, make it do both. `[C11 L3]`
+22. Method: name the one rule the position turns on (such as "blockade the pawn") - naming the metaphor helps you recall the rule; find the passed pawns and the square each needs; decide which side your king belongs on; look for a break that changes the structure for good; ask each candidate's second job; if better, look for a way to stretch the defence. A metaphor can hide the count: calling the passed pawn a prisoner tells you to blockade it, not whether the blockade holds - in the first example the pawn is safe only while the white king stays on d4, and free when it must leave. Use the metaphor to find candidates, then count the squares. `[C11 L3]`
 
 ## Examples
 

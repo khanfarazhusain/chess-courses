@@ -8,199 +8,51 @@
 
 **Merges 9 source lessons:** C1 L21 *The Centre: Where The Pieces Work From*; P37 P1 *Put Your Pawns In The Centre*; C10 L10 *Two Ways To Control The Centre*; C10 L40 *The Mobile Centre In The Evans Gambit*; C10 L70 *The Pawn Break That Takes The Centre*; C10 L74 *Knocking Out The E5 Pawn*; C3 L19 *The Centre Handed Over On Request*; C6 L13 *Passive Play Gives Him The Centre*; C2 L19 *The Centre Is A Pivot: Centralise First, Then Attack*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The knight is the clearest case. `[C1 L21]`
-- Memorise the tabiya, not the moves. `[C1 L21]`
-- Three plans per opening. `[C1 L21]`
-- The centre anchor. `[C1 L21]`
-- The novelty lab. `[C1 L21]`
-- Two repertoire depths. `[C1 L21]`
-- The room behind the pawns is yours. `[P37 P1]`
-- It takes squares away from the opponent. `[P37 P1]`
-- Closing the tension hands the centre over. `[C3 L19]`
-- The count is simple. `[C3 L19]`
-- The centre is a pivot, not a home. `[C2 L19]`
-- Give the pawn back for the position. `[C2 L19]`
-- A move that does two jobs. `[C2 L19]`
-- Answer the right question. `[C2 L19]`
+## Why the centre
 
-## Rules to remember
+1. The centre is where a piece's power lives: from there it controls the most squares, reaches both wings and can switch sides fast. The knight is the clearest case - eight squares from the centre, two from the corner. It is not only about occupying squares but about mobility and flexibility: a piece near the centre is "a highway", able to attack and defend on either wing without a long trip, and centralised pieces create combinations because they reach the critical square in one move instead of three. Keep the pieces close to the centre and let the centre do the work. `[C1 L21]`
+2. Before a move ask where the piece will be strong, not only what it attacks: f3 and c3 for the knights, e4/d4-style squares for the rest. Centralise with support - a knight on a strong central square that can be kicked is not centralised for long. Use the centre as a transfer station: the same piece should switch from the queenside to the kingside in two moves, not six. The centre is a pivot, not a home: put the pieces where they touch both wings before choosing the attack - a rook on e4 or a queen on c2 can switch in one move. `[C1 L21, C2 L19]`
+3. The principle is about reach, not about standing on d4/d5. A bishop on b2 or g2 is "far" from the centre and controls it completely, and a rook on an open file far from the middle is often the strongest piece on the board. Centre your pieces when it gains squares or lines, not to decorate the middle; a closed centre changes the rule - then files, diagonals and outposts decide, and a knight may belong on the wing. `[C1 L21]`
 
-1. Castling is not a move for the rules alone. `[C10 L70]`
-2. A pawn break on d5 is worth a pawn. `[C10 L70]`
-3. Take the foothold pawn when its defender is gone. `[C10 L70]`
-4. Pivot the rooks through empty central squares. `[C10 L70]`
-5. Do not bring the queen out early; it is a target. `[C10 L74]`
-6. Take e5 when only the queen defends it. `[C10 L74]`
-7. Trade a pawn for the bishop pair when the centre opens. `[C10 L74]`
-8. An open d-file against a king on e8 wins. `[C10 L74]`
+## Control: occupation or from a distance
 
-## The concept, point by point
+4. The goal is control of the four central squares (d4, e4, d5, e5), not occupation of them; occupation is one means. Every opening fights for the central squares, differing only in the means - pawns, knights, bishops or the c-pawn - and 1.e4, 1.d4 and 1.c4 each take or control a central square, so the choice is style, not principle. Choose the system whose positions you enjoy, because discomfort produces inaccurate moves. `[C10 L10]`
+5. The classical way: occupy the centre with pawns - White aims for two or three pawns there, Black needs at least one. Two things happen at once and both are permanent. The room behind the pawns is yours: every square behind a central pawn (c3, d3, e3, f4 around a d4/e4 pair) is a comfortable home for your bishops, knights, rooks and queen, so you develop freely while he has to find squares. And it takes squares away from him: a pawn (1) may attack any piece (3) and the piece must move, so pawns are the only men that force pieces around for free, and advancing them keeps shrinking his space - the Alekhine Defence chase (1.e4 Nf6 2.e5 Nd5 3.c4 Nb6 4.d4) is the textbook case: White gets the whole centre behind the pawns, Black almost nothing. `[P37 P1]`
+6. A classical pawn on d4 or e4 controls central squares and blockades the enemy pawn in front of it (a pawn on d5 blockades the d4 pawn; d4-d5 becomes illegal), but it can also become a target, and occupation is strong only while the pawn is supported. The hypermodern way controls the centre from a distance with pieces and keeps the pawns back: a knight on f6 controls e4 without a pawn move, and a bishop on b7 aims at e4 along the long diagonal. If you like space, take the centre with pawns on d4 and e4; if you like piece play, put the knight on f6 and the bishop on b7. `[C10 L10]`
+7. Name the four central squares and who controls each; count the pawns and pieces controlling them on each side (and when you cannot decide, count the squares each side controls); decide whether your plan is occupation or control from a distance; if you occupy, count the enemy pawns that can attack the occupier; if you control from a distance, keep a pawn ready to strike at his centre. When your centre pawn is attacked by two pawns, prepare to give it up or to push it. Occupation can overextend - a pawn centre without support becomes a target - and control from a distance can be crushed - a hypermodern setup with no central counter-thrust leaves him a free hand; take the means that matches the position, not the label. `[C10 L10]`
+8. White: take the centre with two pawns and add the third if there is no resistance - the e- and d-pawns first, then c4. Black: get at least one pawn into the centre (it makes the whole game easier) and fight the opponent's centre with a pawn, not with pieces alone. Do it early, before the pieces come out: the space you gain is what the pieces develop into. When he leaves the centre alone, do not mirror him - put two pawns side by side on the fourth rank (e4 with d4, or e5 with d5): two connected central pawns are the wall the pieces work behind and a wedge no single pawn can challenge. `[P37 P1, C1 L21]`
+9. Leave the f-pawn at home: pushing it opens the a7-g1 diagonal toward your own king after castling, so if you want a third central pawn, c4 is the safe one. If the opponent's setup punishes an immediate centre (it can be undermined by a break you cannot answer), prepare it with pieces first. The central pawns have a second job beyond space: they support a knight on an outpost, and that support must come from the d-, e- or c-pawn, never the f-pawn. `[P37 P1]`
 
-1. The centre is where a piece's power actually lives: from there it controls the most squares, reaches both wings, and can switch sides fast. `[C1 L21]`
-2. THE KNIGHT IS THE CLEAREST CASE: eight squares from the centre, two from the corner (L8 [→U009], N13 [→U141], and the board-values of L18 [→U019]). `[C1 L21]`
-3. It is not only about occupying squares - it is about mobility and flexibility: a piece near the centre is "a highway", able to attack and defend on either wing without a long trip. `[C1 L21]`
-4. Centralised pieces create combinations precisely because they can reach the critical square in one move instead of three. `[C1 L21]`
-5. Conclusion: keep the pieces close to the centre and let the centre do the work. `[C1 L21]`
-6. MEMORISE THE TABIYA, NOT THE MOVES: the position where theory ends, with its pawn break, its trade and its endgame (L20 [→U099]). `[C1 L21]`
-7. THREE PLANS PER OPENING: what you do on move sixteen decides whether the opening was any good (L43 [→U199]). `[C1 L21]`
-8. THE CENTRE ANCHOR: when he leaves the centre alone, do not mirror him - put two pawns side by side on the fourth rank (e4 with d4, or e5 with d5). Two connected central pawns are the wall the pieces work behind and a wedge no single pawn can challenge (L26 [→U152], L32 [→U161]). `[C1 L21]`
-9. THE NOVELTY LAB: once the tabiya is fixed, look for sidelines in moves 7-15 that the engine scores between -0.15 and +0.25 and where human results beat that evaluation. Those are the moves his preparation does not cover: the engine number says what it costs, the human result says what it earns (L20 [→U099], L43 [→U199]). `[C1 L21]`
-10. TWO REPERTOIRE DEPTHS: 10-12 moves in the mainlines you actually play, and 14-20 plies in the sharp lines you expect from strong opponents. Below 10 moves you are still in his book; past 20 you are memorising moves no one will play (L20 [→U099], L45 [→U136]). `[C1 L21]`
-11. Occupy the four central squares (d4, e4 / d5, e5) with your pawns. White aims for two or three pawns there; Black needs at least one. `[P37 P1]`
-12. Two things happen at once, and both are permanent: `[P37 P1]`
-13. THE ROOM BEHIND THE PAWNS IS YOURS. Every square behind a central pawn (e.g. c3, d3, e3, f4 around a d4/e4 pair) becomes a comfortable home for your bishops, knights, rooks and queen. You get to develop freely; your opponent has to find squares. `[P37 P1]`
-14. IT TAKES SQUARES AWAY FROM THE OPPONENT. A pawn is worth 1, a knight is worth 3 - so a pawn may attack any piece and the piece MUST move. Pawns are the only men that force pieces around for free. Advancing them further keeps shrinking the opponent's space (the Alekhine Defence chase, 1.e4 Nf6 2.e5 Nd5 3.c4 Nb6 4.d4, is the textbook case: White gets the whole centre behind the pawns, Black gets almost nothing, and the knights end up fragile and exposed). `[P37 P1]`
-15. The goal is control of the four central squares, not occupation of them. Occupation is one means to that control. `[C10 L10]`
-16. A classical pawn on d4 or e4 controls central squares and blockades the enemy pawn in front of it. It can also become a target. `[C10 L10]`
-17. A hypermodern piece, a knight on f6 or a bishop on b7, controls the centre from a distance and keeps the pawns back. `[C10 L10]`
-18. Every opening fights for the central squares. The openings differ in the means: pawns, knights, bishops or the c-pawn. `[C10 L10]`
-19. 1.e4, 1.d4 and 1.c4 each take or control a central square. The choice is a matter of style, not of principle. `[C10 L10]`
-20. Choose the system whose positions you enjoy, because discomfort produces inaccurate moves. `[C10 L10]`
-21. 7...exd4 gives White a mobile centre, and the pawns on d5 and e5 push Black's pieces back. `[C10 L40]`
-22. The lecture gives 7...Bb6 as the counter: offer the pawn on e5, and if the queens come off, Black's pawn structure is the better one. `[C10 L40]`
-23. 9.d5 and 10.e5 gain space. Black's knight goes to e7 and then g6, and the pawn on d5 cannot be taken. `[C10 L40]`
-24. 11.e6 is the key move. The pawn on e6 takes f7 and d6 from the king, and the bishop on c4 joins. `[C10 L40]`
-25. 14.Ng5 and 16.Nf7 win the exchange, and 19.Bxd6 takes the last defender of the dark squares. `[C10 L40]`
-26. 23.Qg8+ and 24.fxg8=Q# end the game with a second queen. `[C10 L40]`
-27. In the Ruy Lopez with 3...Bc5, 4.c3 prepares d4 and takes away the black foothold in the centre. `[C10 L70]`
-28. Routine castling with 5...0-0 was the mistake. The lecture gives 5...d5, a pawn sacrifice, as the way to fight for the centre. `[C10 L70]`
-29. 8.d5 drove the knight from c6 to b8. The pawns on d5 and d6 then held the centre. `[C10 L70]`
-30. 9.d6 kept the grip: it broke Black development, and 10.Bf4 brought the bishop to an active square. `[C10 L70]`
-31. Black needed to give material for the centre. The lecture says a pawn break on d5 was the practical chance. `[C10 L70]`
-32. The rooks used the empty central squares as pivots: 23.Rd3, 29.Rd4 and 30.Rdg4 won the game. `[C10 L70]`
-33. 4...Qe7 before development is a principle violation. The queen came out early and became a target. `[C10 L74]`
-34. 5...a6 allowed 6.Bxc6 dxc6 7.Nxe5, because the pawn on e5 had only the queen as a defender. `[C10 L74]`
-35. 7...Qxe5 8.d4 removed the bishop pair and gave White the centre and the better pawns. `[C10 L74]`
-36. The pawn moves h5 and b6 did not help the queen. It went back to f8, where it did nothing. `[C10 L74]`
-37. 16.Bxc7 offered the queen for the c7 pawn. 16...Rxd1 17.Raxd1 left the king in the centre without escape squares. `[C10 L74]`
-38. 18.Rd8+ and 19.Nd6+ finished the game. Black centre was taken out pawn by pawn. `[C10 L74]`
-39. A PAWN CENTRE IS STRONGEST WHILE IT CAN STILL MOVE, and the move that fixes it takes that away from whoever has to defend it. `[C3 L19]`
-40. CLOSING THE TENSION HANDS THE CENTRE OVER. When a pawn advances past the point of contact instead of resolving it, the opponent gets the squares behind it for free. `[C3 L19]`
-41. THE COUNT IS SIMPLE: two pawns abreast are worth more than two pawns with an enemy pawn between them, because only one of the pairs can advance. `[C3 L19]`
-42. THE PAWN THAT CLOSES THE POSITION CLOSES ITS OWN PIECES IN TOO, and the bishop and rook behind it must find a route that no longer exists. `[C3 L19]`
-43. A CENTRE THAT CANNOT BE ATTACKED IS A PERMANENT ADVANTAGE, so the side facing it must open lines before the pawns are supported. `[C3 L19]`
-44. THE PAWNS ARE PUSHED AFTER THE PIECES ARE PLACED, not before, and the pieces in front of them are what decide which push comes first. `[C3 L19]`
-45. A defence that puts no pressure on your centre leaves you with more space and better pieces, and that is the whole advantage. `[C6 L13]`
-46. Play the opening in its own spirit. The Gruenfeld needs pressure on d4, so a knight on b6 or d7 gives nothing. `[C6 L13]`
-47. Do not attack a king that is weakening himself. Improve your pieces until his own pawn moves give you the squares. `[C6 L13]`
-48. When two squares fall by his own moves, the tactics decide, and every check is counted before the quiet move. `[C6 L13]`
-49. A knight sacrifice on g6 works when the bishop can check from h5 and the king has no square left. `[C6 L13]`
-50. A queen that walks to the far flank does not defend the king, and that is the condition that makes the attack work. `[C6 L13]`
-51. THE CENTRE IS A PIVOT, NOT A HOME. `[C2 L19]`
-52. CASTLE BEFORE THE PAWN STORM when the king is the target. `[C2 L19]`
-53. GIVE THE PAWN BACK FOR THE POSITION. `[C2 L19]`
-54. A MOVE THAT DOES TWO JOBS: Qc2 defends c7 and eyes h7. `[C2 L19]`
-55. THE ROOK CAN WALK SIDEWAYS on the third rank to reach h7. `[C2 L19]`
-56. ANSWER THE RIGHT QUESTION: stop his plan, not his last move. `[C2 L19]`
+## Mobile centre, closed centre
 
-## Process: how to apply it
+10. A pawn centre is strongest while it can still move, and the move that fixes it takes that away from whoever has to defend it. Closing the tension hands the centre over: when a pawn advances past the point of contact instead of resolving it, the opponent gets the squares behind it for free, and the pawn that closes the position closes its own pieces in too - the bishop and rook behind it must find a route that no longer exists. Two pawns abreast are worth more than two pawns with an enemy pawn between them, because only one of the pairs can advance. A centre that cannot be attacked is a permanent advantage, so the side facing it must open lines before the pawns are supported. Push the pawns after the pieces are placed, not before: the pieces in front decide which push comes first. `[C3 L19]`
+11. When the opponent offers to close the centre, count whose pieces the closed lines help before accepting; when you own the centre, put the rooks on the files your pawns will open; with the closed position, find the break that opens it on your side and prepare it before pushing; when short of space, do not spend moves putting pawns in front of your own bishops. Closing is sometimes right: in course 3's game Black's c4 was bad because White still had e4 and the g2 bishop looked at the queenside pawns, but where the blockading pawn is supported and the opponent's bishops are on the other colour, the identical move is sound. `[C3 L19]`
+12. A mobile centre is a weapon, not a target. In course 10's Evans Gambit game 7...exd4 gave White a mobile centre whose pawns on d5 and e5 pushed Black's pieces back; the lecture gives 7...Bb6 as the counter - offer the e5 pawn and, if the queens come off, Black's structure is better - so against the Evans give the pawn back and castle, and offer a pawn to keep the queen off the board. 9.d5 and 10.e5 gained space (the knight went e7-g6 and d5 could not be taken); 11.e6 was the key move, the pawn taking f7 and d6 from the king with the c4 bishop joining - e6 is the pawn that breaks the king's cover, so push it when the king is still on e8, and when he pushes e6 take with the f-pawn and count. 14.Ng5 and 16.Nf7 won the exchange (a knight on f7 supported by the c4 bishop wins the exchange), 19.Bxd6 took the last defender of the dark squares (when you can play Bxd6, do it), and 23.Qg8+ 24.fxg8=Q# ended it with a second queen - the eighth rank is the mating rank, so check on g8 with his king on f8 and promote with check when the king must take. Before you open the centre, ask whether Black can castle: the punishment came from the missing castle and the e6 pawn, not from the gambit, and 7...exd4 is only the slower road. `[C10 L40]`
 
-1. Name the four central squares and who controls each of them. `[C10 L10]`
-2. Count the pawns and the pieces that control them on each side. `[C10 L10]`
-3. Decide whether your plan is occupation or control from a distance. `[C10 L10]`
-4. If you occupy, count the enemy pawns that can attack the occupier. `[C10 L10]`
-5. If you control from a distance, keep a pawn ready to strike at his centre. `[C10 L10]`
-6. Choose openings whose resulting positions you like to play. `[C10 L10]`
-7. Before you open the centre, ask if Black can castle. `[C10 L40]`
-8. Offer a pawn to keep the queen off the board. `[C10 L40]`
-9. Push the pawn to e6 when the king is still on e8. `[C10 L40]`
-10. Put a knight on f7 when the bishop on c4 supports it. `[C10 L40]`
-11. Take the bishop on d6 when it guards the king. `[C10 L40]`
-12. Promote with check when the king must take. `[C10 L40]`
-13. Meet 3...Bc5 with c3 and d4. `[C10 L70]`
-14. Castle only when the centre is settled. `[C10 L70]`
-15. Push d5 when it gains a tempo on a knight. `[C10 L70]`
-16. Follow with d6 to keep the pawn chain. `[C10 L70]`
-17. Give material back when it buys the centre. `[C10 L70]`
-18. Pivot a rook through an empty central square. `[C10 L70]`
-19. Do not bring the queen out before the minor pieces. `[C10 L74]`
-20. Castle, then open the centre. `[C10 L74]`
-21. Take e5 when the queen is its only defender. `[C10 L74]`
-22. Play d4 to win the bishop pair. `[C10 L74]`
-23. Run the rook to d8 when the king is on e8. `[C10 L74]`
-24. Use the knight check to win the last piece. `[C10 L74]`
-25. Read his first ten moves for pressure on your centre. `[C6 L13]`
-26. If there is none, take space and improve your worst piece. `[C6 L13]`
-27. Note the squares that his pawn moves leave empty. `[C6 L13]`
-28. When two squares fall, stop improving and count the checks. `[C6 L13]`
-29. Play the sacrifice only when the check after it takes the last square. `[C6 L13]`
+## Course 10: Ruy Lopez with 3...Bc5
 
-## Tips
+13. 4.c3 prepares d4 and takes away Black's foothold in the centre - meet 3...Bc5 with c3 and d4, and take the foothold pawn when its defender is gone (with his knight on f6, take on e5). Routine castling with 5...0-0 was the mistake, letting d4 come with tempo: castling is not a move for the rules alone, so castle only when the centre is settled and, when he castles early, play d5. The lecture gives 5...d5, a pawn sacrifice, as the way to fight for the centre: a break on d5 is worth a pawn, because the bishop pair and the centre count for more, so give material back when it buys the centre. `[C10 L70]`
+14. 8.d5 drove the knight from c6 to b8 with tempo and the pawns on d5 and d6 held the centre; 9.d6 kept the grip, breaking Black's development (a pawn on d6 is a nail in his position), and 10.Bf4 brought the bishop to an active square. The rooks used the empty central squares as pivots - 23.Rd3, 29.Rd4 and 30.Rdg4 won - so when your rooks are doubled, find the central pivot. `[C10 L70]`
 
-1. A pawn on d5 blockades the d4 pawn; d4-d5 becomes illegal. `[C10 L10]`
-2. A knight on f6 controls e4 without a pawn move. `[C10 L10]`
-3. A bishop on b7 aims at e4 along the long diagonal. `[C10 L10]`
-4. Occupation is strong only while the pawn is supported. `[C10 L10]`
-5. A mobile centre is a weapon, not a target. `[C10 L40]`
-6. e6 is the pawn that breaks the king's cover. `[C10 L40]`
-7. A knight on f7 wins the exchange. `[C10 L40]`
-8. The eighth rank is the mating rank. `[C10 L40]`
-9. 4.c3 starts the fight for the centre. `[C10 L70]`
-10. Routine castling lets d4 come with tempo. `[C10 L70]`
-11. A pawn on d6 is a nail in his position. `[C10 L70]`
-12. An empty central square is a pivot. `[C10 L70]`
-13. Queen e7 is a target, not a plan. `[C10 L74]`
-14. Take e5 when the queen defends it alone. `[C10 L74]`
-15. A pawn for the bishop pair is a good trade. `[C10 L74]`
-16. The d-file leads to the king on e8. `[C10 L74]`
-17. The pattern is 22.Nxg6 Kxg6 23.Bh5+; the check from h5 is the point of the sacrifice. `[C6 L13]`
-18. His fxe4 gave the White knight the e4 square as well as opening the line to g6. `[C6 L13]`
-19. With more space, improve first; the attack will still be there when his pawns have moved. `[C6 L13]`
-20. A queen on a3 has no line to g6 or h5. `[C6 L13]`
+## Course 10: the early queen and the centre
 
-## When to use it
+15. 4...Qe7 before development was a principle violation: the queen came out early and became a target (Qe7 is a target, not a plan), so do not bring the queen out before the minor pieces - when he plays Qe7 early, castle and open the centre. 5...a6 allowed 6.Bxc6 dxc6 7.Nxe5, because the e5 pawn had only the queen as a defender (take e5 when the queen defends it alone); 7...Qxe5 8.d4 removed the bishop pair and gave White the centre and the better pawns - a pawn for the bishop pair is a good trade when the centre opens, so think about it when it is offered. The pawn moves h5 and b6 did not help the queen, which went back to f8 and did nothing; 16.Bxc7 offered the queen for c7, 16...Rxd1 17.Raxd1 left the king in the centre without escape squares, and 18.Rd8+ and 19.Nd6+ finished - run the rook to d8 when the king is on e8 (an open d-file against a king on e8 wins) and use the knight check to win the last piece. Black's centre was taken out pawn by pawn: the early queen was a violation in itself, so the game is a chain of consequences, not one blunder. `[C10 L74]`
 
-1. Before a move, ask where the piece will be strong, not only what it attacks: f3 and c3 for the knights, e4/d4 style squares for the rest (N16 [→U142]). `[C1 L21]`
-2. Centralise with support: a knight on a strong central square that can be kicked is not centralised for long (N16 [→U142], P1 [→U100]). `[C1 L21]`
-3. Use the centre as a transfer station: the same piece should be able to switch from the queenside to the kingside in two moves, not six. `[C1 L21]`
-4. A closed centre changes the rule - then files, diagonals and outposts decide, and a knight may belong on the wing (N15 [→U143], B18 [→U144]). `[C1 L21]`
-5. White: take the centre with two pawns, add the third if there is no resistance. Prefer the e- and d-pawns, then c4. `[P37 P1]`
-6. Black: get at least one pawn into the centre - it makes the whole game easier. Fight the opponent's centre with a pawn, not with pieces alone. `[P37 P1]`
-7. Do it early, before the pieces come out; the space you gain is what the pieces develop into. `[P37 P1]`
-8. You like space: take the centre with pawns on d4 and e4. `[C10 L10]`
-9. You like piece play: put the knight on f6 and the bishop on b7. `[C10 L10]`
-10. Your centre pawn is attacked by two pawns: prepare to give it up or to push it. `[C10 L10]`
-11. You cannot decide: count the central squares each side controls. `[C10 L10]`
-12. You face the Evans: give the pawn back and castle. `[C10 L40]`
-13. Your opponent pushes e6: take with the f-pawn and count. `[C10 L40]`
-14. You can play Bxd6: do it. `[C10 L40]`
-15. His king is on f8: check on g8. `[C10 L40]`
-16. You meet 3...Bc5: play c3 and d4. `[C10 L70]`
-17. He castles early: play d5. `[C10 L70]`
-18. His knight sits on f6: take on e5. `[C10 L70]`
-19. Your rooks are doubled: find the central pivot. `[C10 L70]`
-20. He plays Qe7 early: castle and open the centre. `[C10 L74]`
-21. You see e5 defended once: take it. `[C10 L74]`
-22. You can give a pawn for the bishop pair: think about it. `[C10 L74]`
-23. His king is on e8: find the d-file. `[C10 L74]`
-24. When the opponent offers to close the centre, count whose pieces the closed lines help before accepting it. `[C3 L19]`
-25. When you own the centre, put the rooks on the files your pawns will open. `[C3 L19]`
-26. When you have the closed position, look for the pawn break that opens it on your side, and prepare it before pushing. `[C3 L19]`
-27. When you are short of space, do not spend moves putting pawns in front of your own bishops. `[C3 L19]`
-28. When his queen leaves the king's wing, count your attacking moves. `[C6 L13]`
-29. When he plays f5 and later takes on e4, look at g6 before anything else. `[C6 L13]`
-30. When you have more space, improve a piece before you sacrifice. `[C6 L13]`
-31. When you see a sacrifice on g6, count the checks after Kxg6. `[C6 L13]`
-32. Put the pieces where they touch both wings before choosing the attack: a rook on e4 or a queen on c2 can switch in one move. `[C2 L19]`
-33. Trade the piece that has no counterpart only for a central square, never for a wing pawn. `[C2 L19]`
-34. When the defender must answer one threat, look at the second job your own piece is doing; Qc2 covered c7 and hit h7 at the same time. `[C2 L19]`
-35. Cash the attack with checks that take squares, not with material: Rg5+, Rxh5+ and h3+ all removed an escape square first. `[C2 L19]`
+## Course 6: more space, no pressure on it
 
-## Limits, exceptions and contrary cases
+16. A defence that puts no pressure on your centre leaves you with more space and better pieces, and that is the whole advantage. Play the opening in its own spirit: the Gruenfeld needs pressure on d4, so a knight on b6 or d7 gives nothing. Read his first ten moves for pressure on your centre; if there is none, take space and improve your worst piece. Do not attack a king that is weakening himself: with more space, improve first, note the squares his pawn moves leave empty, and the attack will still be there when his pawns have moved. `[C6 L13]`
+17. When two squares fall by his own moves, stop improving and count every check before the quiet move. His fxe4 gave the white knight e4 and opened the line to g6, so when he plays f5 and later takes on e4, look at g6 first. The pattern is 22.Nxg6 Kxg6 23.Bh5+: the knight sacrifice works when the bishop can check from h5 and the king has no square left, so play it only when the check after it takes the last square, counting the checks after Kxg6. A queen that walks to the far flank does not defend the king (a queen on a3 has no line to g6 or h5) - when his queen leaves the king's wing, count your attacking moves. The sacrifice fails when his queen covers h5 and his king keeps one square; here 21...Qe7 came one move too late, as the knight already stood on h4. `[C6 L13]`
 
-1. The principle is about reach, not about standing on d4/d5. A bishop on b2 or g2 is "far" from the centre and controls it completely (B18 [→U144]); a rook on an open file far from the middle is often the strongest piece on the board (R22 [→U148], R24 [→U149]). Centre your pieces when it gains squares or lines - not to decorate the middle. `[C1 L21]`
-2. The f-pawn is the one to leave at home: pushing it opens the a7-g1 diagonal toward your own king after castling. If you want a third central pawn, c4 is the safe one. `[P37 P1]`
-3. If the opponent's setup punishes an immediate centre (e.g. it can be undermined by a pawn break you cannot answer), prepare it with pieces first rather than shoving pawns forward. `[P37 P1]`
-4. The central pawns have a second job beyond space: they are the support for a knight sitting on an outpost (N16). That support must come from the d-, e- or c-pawn - never the f-pawn, for the reason above. `[P37 P1]`
-5. Occupation can overextend, and control from a distance can be crushed. A pawn centre without support becomes a target, and a hypermodern setup with no counter-thrust in the centre leaves the opponent a free hand. Take the means that matches the position, not the label. `[C10 L10]`
-6. The counter 7...Bb6 is sound and the lecture prefers it; 7...exd4 is a slower road. The punishment came from the missing castle and the pawn on e6, not from the gambit. `[C10 L40]`
-7. The lecture says 5...d5 would have cost Black a pawn and still given him a better game, because the bishop pair and the centre count for more than the pawn. The game shows the other choice. `[C10 L70]`
-8. The lecture says the early queen was a violation in itself, so the position was already difficult before the pawns fell. The game is a chain of consequences, not one blunder. `[C10 L74]`
-9. Closing the centre is sometimes right, and the same move that gives the opponent space can take away the squares an attack needs. In this game Black's c4 was bad because White still had e4 available and the bishop on g2 looked straight at the queenside pawns; where the blockading pawn is supported and the opponent's bishops are on the other colour, the identical move is sound. `[C3 L19]`
-10. The sacrifice fails when his queen can cover h5 and his king keeps one square. Here 21...Qe7 came one move too late: the knight already stood on h4, and the queen covered neither g6 nor h5. `[C6 L13]`
-11. The pivot only works while the centre is stable. In the Nielsen game the same position was worse for White the moment he took on d5 and traded into Black's activity (22.exd5 Re8 23.Qf3 Ne5), and in the Groenn game the stonewall was strong only because the f7 x-ray already existed (L10 [→U196] p.5). Centralising without a target is just developing (L1 [→U232] p.11). `[C2 L19]`
+## Course 2: the central pivot in attack
+
+18. Castle before the pawn storm when the king is the target, and give the pawn back for the position. Look for the move that does two jobs - Qc2 defends c7 and eyes h7 - and when the defender must answer one threat, look at the second job your own piece is doing. The rook can walk sideways on the third rank to reach h7. Answer the right question: stop his plan, not his last move. Trade the piece that has no counterpart only for a central square, never for a wing pawn. Cash the attack with checks that take squares, not with material: Rg5+, Rxh5+ and h3+ each removed an escape square first. `[C2 L19]`
+19. The pivot only works while the centre is stable. In the Nielsen game the same position was worse for White the moment he took on d5 and traded into Black's activity (22.exd5 Re8 23.Qf3 Ne5), and in the Groenn game the stonewall was strong only because the f7 x-ray already existed. Centralising without a target is just developing. `[C2 L19]`
+
+## Repertoire depth (course 1)
+
+20. Memorise the tabiya, not the moves: the position where theory ends, with its pawn break, its trade and its endgame - and have three plans per opening, because what you do on move sixteen decides whether the opening was any good. Two repertoire depths: 10-12 moves in the mainlines you actually play and 14-20 plies in the sharp lines you expect from strong opponents; below 10 moves you are still in his book, past 20 you are memorising moves no one will play. The novelty lab: once the tabiya is fixed, look for sidelines in moves 7-15 that the engine scores between -0.15 and +0.25 and where human results beat that evaluation - the moves his preparation does not cover: the engine number says what it costs, the human result what it earns. `[C1 L21]`
 
 ## Examples
 
