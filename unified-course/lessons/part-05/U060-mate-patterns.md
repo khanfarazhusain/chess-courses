@@ -8,68 +8,26 @@
 
 **Merges 2 source lessons:** C12 L48 *Mating Patterns: The Names That Save Time*; C8 L41 *Learn The Mating Pattern*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pattern is a stored mate. `[C12 L48]`
-- The back-rank mate is the commonest. `[C12 L48]`
-- The knight mate is the quietest. `[C12 L48]`
-- Every pattern has a guard. `[C12 L48]`
+## Patterns
 
-## The concept, point by point
+1. A pattern is a stored mate: see the shape, play the moves. A known pattern gives you the target position before you calculate anything; recognition is faster than calculation (calculation alone finds the same mate, but takes longer), which is why patterns are worth learning, one well before the next. The pattern does not replace the line: it tells you where to look, a candidate, not a proof. A position can hide a pattern behind one extra move: remove that move and the picture appears. Every pattern has a guard: learn which square must be covered and you can build the same net yourself. `[C12 L48, C8 L41]`
+2. The commonest shapes: the back-rank mate (a king behind three pawns, a back-rank target, mated by a rook or queen on the last rank); the Anastasia shape (rook on h7, knight on f6, mate on g8; h7 and g8 are the squares of the commonest net); the knight mate, the quietest, given where a rook or queen cannot follow, most often on f7, f2, g3 and h6; the queen sacrifice on h7 as the door (give the queen, bring the rook, the king has no square); and when two bishops cross the king's squares, the mate is often already there. A sacrifice on f7 or g6 opens the pattern, and the mating piece is often the one you did not move. `[C12 L48, C8 L41]`
 
-1. A PATTERN IS A STORED MATE. See the shape, play the moves. `[C12 L48]`
-2. THE BACK-RANK MATE IS THE COMMONEST. A king behind three pawns is mated by a rook or a queen on the last rank. `[C12 L48]`
-3. THE ROOK ON h7, THE KNIGHT ON f6, THE MATE ON g8 is the Anastasia shape. `[C12 L48]`
-4. THE KNIGHT MATE IS THE QUIETEST. A knight gives mate where a rook or a queen cannot follow. `[C12 L48]`
-5. THE QUEEN SACRIFICE ON h7 IS THE DOOR. Give the queen, bring the rook, and the king has no square. `[C12 L48]`
-6. EVERY PATTERN HAS A GUARD. Learn which square must be covered, and you can build the same net yourself. `[C12 L48]`
-7. A known mating pattern gives you the target position before you calculate anything. `[C8 L41]`
-8. When two bishops cross the king's squares, the mate is often already there. `[C8 L41]`
-9. The pattern does not replace the line. It tells you where to look. `[C8 L41]`
-10. A position can hide a pattern behind one extra move. Remove that move and the picture appears. `[C8 L41]`
-11. Recognition is faster than calculation. That is why the patterns are worth learning. `[C8 L41]`
-12. Calculation alone finds the same mate, but it takes longer. `[C8 L41]`
+## Procedure
 
-## Process: how to apply it
-
-1. Look at the enemy king: which squares does he own? `[C12 L48]`
-2. Cover the flight squares with your pieces. `[C12 L48]`
-3. Find the sacrifice that pulls the last guard away. `[C12 L48]`
-4. Give the check that has only one answer. `[C12 L48]`
-5. Play the mate; do not look for anything better. `[C12 L48]`
-6. Look at the king and name the pattern it resembles. `[C8 L41]`
-7. List the pieces that the pattern needs. `[C8 L41]`
-8. Find the missing piece or the missing square. `[C8 L41]`
-9. Look for the forcing move that supplies it. `[C8 L41]`
-10. Calculate the line to mate. `[C8 L41]`
-11. If the pattern does not fit, calculate normally. `[C8 L41]`
-
-## Tips
-
-1. A king with three pawns in front of it is a back-rank target. `[C12 L48]`
-2. h7 and g8 are the squares of the commonest net. `[C12 L48]`
-3. A knight gives mate on f7, f2, g3 and h6 more often than anywhere else. `[C12 L48]`
-4. Count the king's flight squares before you sacrifice. `[C12 L48]`
-5. The mating piece is often the one you did not move. `[C12 L48]`
-6. Two bishops that cross often mean mate. `[C8 L41]`
-7. A sacrifice on f7 or g6 opens the pattern. `[C8 L41]`
-8. The pattern is a candidate, not a proof. `[C8 L41]`
-9. Learn one pattern well before the next. `[C8 L41]`
+3. Look at the enemy king: which squares does he own, and which pattern does it resemble? List the pieces the pattern needs and find the missing piece or square. `[C12 L48, C8 L41]`
+4. Cover the flight squares with your pieces (count them before you sacrifice); find the forcing move that supplies what is missing, or the sacrifice that pulls the last guard away; give the check that has only one answer. `[C12 L48, C8 L41]`
+5. Calculate the line to mate, checking the replies anyway even when you know the pattern; if the pattern does not fit, calculate normally. Then play the mate; do not look for anything better. `[C8 L41, C12 L48]`
 
 ## When to use it
 
-1. When the enemy king has no luft, that is, no free square. `[C12 L48]`
-2. When a sacrifice pulls the defender of one square. `[C12 L48]`
-3. When your rook and knight can reach h7 and f6. `[C12 L48]`
-4. Two bishops point at the king: look for the crossing mate. `[C8 L41]`
-5. A pawn stands in front of the king: look for the sacrifice that removes it. `[C8 L41]`
-6. Your attack is slow: name the pattern and work back. `[C8 L41]`
-7. You know the pattern: check the replies anyway. `[C8 L41]`
+6. When his king has no luft (no free square); when a sacrifice pulls the defender of one square; when your rook and knight can reach h7 and f6; when two bishops point at the king (look for the crossing mate); when a pawn stands in front of the king (look for the sacrifice that removes it); when your attack is slow (name the pattern and work back). `[C12 L48, C8 L41]`
 
-## Limits, exceptions and contrary cases
+## Limits
 
-1. A pattern that does not fit is a trap for you. If the king has one flight square you did not count, the sacrifice loses. Before you give a piece for the net, name every square the king can use, and check that your own king is safe while you do it. `[C12 L48]`
-2. A pattern can mislead. A player who sees a familiar picture may force the moves that fit it and miss a simpler win, as L1 [→U116]'s second example shows. The pattern proposes the move; the calculation proves it. `[C8 L41]`
+7. A pattern that does not fit is a trap for you: if the king has one flight square you did not count, the sacrifice loses; before giving a piece for the net, name every square the king can use and check your own king is safe. A pattern can mislead: a player who sees a familiar picture may force the moves that fit it and miss a simpler win, as L1's second example shows. The pattern proposes the move; the calculation proves it. `[C12 L48, C8 L41]`
 
 ## Examples
 

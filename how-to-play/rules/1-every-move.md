@@ -645,66 +645,35 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U060](../../unified-course/lessons/part-05/U060-mate-patterns.md) Mating patterns: why named mates save time
 
-- A PATTERN IS A STORED MATE. See the shape, play the moves. `[C12 L48]`
-- THE BACK-RANK MATE IS THE COMMONEST. A king behind three pawns is mated by a rook or a queen on the last rank. `[C12 L48]`
-- THE ROOK ON h7, THE KNIGHT ON f6, THE MATE ON g8 is the Anastasia shape. `[C12 L48]`
-- THE KNIGHT MATE IS THE QUIETEST. A knight gives mate where a rook or a queen cannot follow. `[C12 L48]`
-- THE QUEEN SACRIFICE ON h7 IS THE DOOR. Give the queen, bring the rook, and the king has no square. `[C12 L48]`
-- EVERY PATTERN HAS A GUARD. Learn which square must be covered, and you can build the same net yourself. `[C12 L48]`
-- A known mating pattern gives you the target position before you calculate anything. `[C8 L41]`
-- When two bishops cross the king's squares, the mate is often already there. `[C8 L41]`
-- The pattern does not replace the line. It tells you where to look. `[C8 L41]`
-- A position can hide a pattern behind one extra move. Remove that move and the picture appears. `[C8 L41]`
-- Recognition is faster than calculation. That is why the patterns are worth learning. `[C8 L41]`
-- Calculation alone finds the same mate, but it takes longer. `[C8 L41]`
+- A pattern is a stored mate: see the shape, play the moves. A known pattern gives you the target position before you calculate anything; recognition is faster than calculation (calculation alone finds the same mate, but takes longer), which is why patterns are worth learning, one well before the next. The pattern does not replace the line: it tells you where to look, a candidate, not a proof. A position can hide a pattern behind one extra move: remove that move and the picture appears. Every pattern has a guard: learn which square must be covered and you can build the same net yourself. `[C12 L48, C8 L41]`
+- The commonest shapes: the back-rank mate (a king behind three pawns, a back-rank target, mated by a rook or queen on the last rank); the Anastasia shape (rook on h7, knight on f6, mate on g8; h7 and g8 are the squares of the commonest net); the knight mate, the quietest, given where a rook or queen cannot follow, most often on f7, f2, g3 and h6; the queen sacrifice on h7 as the door (give the queen, bring the rook, the king has no square); and when two bishops cross the king's squares, the mate is often already there. A sacrifice on f7 or g6 opens the pattern, and the mating piece is often the one you did not move. `[C12 L48, C8 L41]`
+- Look at the enemy king: which squares does he own, and which pattern does it resemble? List the pieces the pattern needs and find the missing piece or square. `[C12 L48, C8 L41]`
+- Cover the flight squares with your pieces (count them before you sacrifice); find the forcing move that supplies what is missing, or the sacrifice that pulls the last guard away; give the check that has only one answer. `[C12 L48, C8 L41]`
+- Calculate the line to mate, checking the replies anyway even when you know the pattern; if the pattern does not fit, calculate normally. Then play the mate; do not look for anything better. `[C12 L48, C8 L41]`
+- When his king has no luft (no free square); when a sacrifice pulls the defender of one square; when your rook and knight can reach h7 and f6; when two bishops point at the king (look for the crossing mate); when a pawn stands in front of the king (look for the sacrifice that removes it); when your attack is slow (name the pattern and work back). `[C12 L48, C8 L41]`
+- A pattern that does not fit is a trap for you: if the king has one flight square you did not count, the sacrifice loses; before giving a piece for the net, name every square the king can use and check your own king is safe. A pattern can mislead: a player who sees a familiar picture may force the moves that fit it and miss a simpler win, as L1's second example shows. The pattern proposes the move; the calculation proves it. `[C12 L48, C8 L41]`
 
 ## [U061](../../unified-course/lessons/part-05/U061-mate-smothered.md) Smothered mate
 
-- THE NAME IS THE DEFINITION: his king is completely surrounded by HIS OWN PIECES and has no square - and the mate is delivered by YOUR KNIGHT, which no blocked piece can touch (L8, L16). `[C1 L110]`
-- ONLY THE KNIGHT CAN DO IT: it is the one piece that attacks through his own wall. `[C1 L110]`
-- THE PIECES NEXT TO HIM MUST BE UNABLE TO TAKE: his rook, his knight, his pawns - fine. `[C1 L110]`
-- IN MOST POSITIONS HE IS ALMOST SMOTHERED, one or two squares short - and the QUEEN SACRIFICE is what closes the gap by putting one of HIS pieces on the missing square (L41, L87). `[C1 L110]`
-- THE SACRIFICE IS ON THE SQUARE NEXT TO THE CORNER: Qg8+ forces Rxg8 (or Nxg8), his own piece plugs the hole, and Nf7 is mate. `[C1 L110]`
-- SOMETIMES THE FIRST JOB IS TO REMOVE A DEFENDER of the knight's square - a bishop on g6, a queen on b6 - and the queen does that with a capture that also happens to be a sacrifice (L73, L19). `[C1 L110]`
-- AND THE DOUBLE-CAPTURE VERSION: the queen sacrifice leaves him a CHOICE of which piece takes, and both choices smother him (L83, L37). `[C1 L110]`
-- HIS OWN PIECES SMOTHER HIM. The king is boxed in by the pieces that should defend him. `[C5 L188]`
-- THE KNIGHT IS THE MATE PIECE. Only a knight can mate a king that is fully surrounded. `[C5 L188]`
-- THE QUEEN IS THE DECOY. She gives a check that pulls one piece onto the king's square. `[C5 L188]`
-- THE DOUBLE CHECK STARTS IT. A knight check with the queen also checking forces the king into the corner. `[C5 L188]`
-- THE PATTERN NEEDS A CORNER. His king must have no square at all. `[C5 L188]`
-- ONE PIECE MUST MOVE. The sacrifice makes his own piece block the last square. `[C5 L188]`
-- IT IS A DEFAULT WEAKNESS. A king without air is always in danger of it. `[C5 L188]`
-- ASK WHICH PIECE CANNOT MOVE. The king is mated when his own pieces hold every square. `[C5 L191]`
-- A QUEEN CHECK CAN DRAG A PIECE. The check pulls one piece onto the square that blocks the king. `[C5 L191]`
-- THE KNIGHT DOES THE REST. Only the knight can mate through the crowd. `[C5 L191]`
-- THE DOUBLE CHECK COMES FIRST. It pushes the king into the corner without giving him a choice. `[C5 L191]`
-- ONE MOVE MUST BE A SACRIFICE. The piece you give is the one that closes the last square. `[C5 L191]`
-- COUNT THE SQUARES ONCE MORE. If his king can take the knight, it is not a mate. `[C5 L191]`
-- LOOK FOR IT AFTER HIS LAST MOVE. A loose move next to his king is the signal. `[C5 L191]`
-- IT HAPPENS IN STRONG GAMES TOO. The pattern is rare, but grandmasters miss it on the board. `[C5 L192]`
-- A BATTERY MAKES THE THREAT. Bishop and queen on one line threaten a mate on a square next to his king. `[C5 L192]`
-- HIS ANSWER IS OFTEN THE WRONG ONE. He takes a piece and leaves the mate ready. `[C5 L192]`
-- A PIECE TAKES THE BISHOP AND OPENS THE WAY. The capture gives you the square you need. `[C5 L192]`
-- THE QUEEN GOES LAST. She gives herself up so his own piece blocks the king. `[C5 L192]`
-- ONE SQUARE IS ENOUGH. The king needs air on only one square to survive. `[C5 L192]`
-- THE MATE IS FORCED. Every move of his has one answer only. `[C5 L192]`
-- THE BISHOP TAKES THE SQUARES. It cuts the king's flight. `[C5 L239]`
-- THE KNIGHT GIVES THE CHECK. That is the mating move. `[C5 L239]`
-- A DEFLECTION COMES FIRST. The queen sacrifice pulls his knight away from f6. `[C5 L239]`
-- THE KNIGHT IS LOST, THE MATE IS FOUND. The last check is the point. `[C5 L239]`
-- IT IS NOT THE SMOTHERED MATE. There the knight does all the work; here a bishop helps. `[C5 L239]`
-- FEW ESCAPES IS THE SIGNAL. A king with few squares is a red flag. `[C5 L239]`
-- LEARN THE TERM. The name is common in chess writing. `[C5 L239]`
+- The name is the definition: his king is completely surrounded by his own pieces, which should defend him, and has no square, and your knight mates, which no blocked piece can touch [L8, L16]. Only the knight can do it, attacking through his own wall and the crowd; the mate square is always a knight's jump from the corner where the king suffocates [L8, L31], so the pattern needs a corner. It is a default weakness: a king without air is always in danger of it, and it happens in strong games too: it is rare, but grandmasters miss it on the board. `[C1 L110, C5 L188, C5 L191, C5 L192]`
+- The pieces next to him must be unable to take: his rook, knight and pawns are fine; his bishop or queen only if pinned by one of your pieces. That is the single most important check in the pattern [L75, L30]; ask which piece cannot move, since the king is mated when his own pieces hold every square, and count the squares once more: if his king can take the knight, it is not mate. `[C1 L110, C5 L191]`
+- In most positions he is almost smothered, one or two squares short, and the queen sacrifice closes the gap by putting one of his pieces on the missing square [L41, L87]: the queen is the decoy, her check dragging one piece onto the king's square; one piece must move, one move must be a sacrifice, and the piece you give is the one that closes the last square. The double check starts it: a knight check with the queen also checking pushes the king into the corner without a choice. The sacrifice is on the square next to the corner: Qg8+ forces Rxg8 (or Nxg8), his own piece plugs the hole, and Nf7 is mate; mirror it for the other corner, Qb8+ then Nc7 [L22, L38]. `[C1 L110, C5 L188, C5 L191]`
+- Sometimes the first job is to remove a defender of the knight's square (a bishop on g6, a queen on b6), and the queen does that with a capture that is also a sacrifice [L73, L19]. In the double-capture version the queen sacrifice leaves him a choice of which piece takes, and both choices smother him [L83, L37]. `[C1 L110]`
+- The battery version: bishop and queen on one line threaten mate on a square next to his king; his answer is often the wrong one, taking a piece and leaving the mate ready; a piece takes the bishop and opens the way, giving you the square you need; the queen goes last, giving herself up so his own piece blocks the king. The mate is forced, every move of his having one answer only; but one square is enough, the king needs air on only one square to survive. Look for it after his last move: a loose move next to his king is the signal. `[C5 L191, C5 L192]`
+- When his king is in the corner with two of his own pieces around it (no free square), count the knight's mating square first: f7 for the h8 corner, c7 for the a8 corner [L35, L43]; find the battery that hits a square near his king. `[C1 L110, C5 L188, C5 L191, C5 L192]`
+- Give the (double) knight check that pushes him into the corner. `[C5 L188, C5 L191]`
+- Find the one square missing from the wall and put his piece on it with a queen sacrifice where he must take, forcing him to block with his own piece [L87, L41]; check the pins first: a defender that cannot move is not a defender, often the whole difference [L75, L30]. `[C1 L110, C5 L188, C5 L191, C5 L192]`
+- Mate with the knight: give it the last word. `[C5 L188]`
+- Look for a king with no air and at his king's own pieces; look at the line of the battery; use the queen as the decoy and find the queen check that forces a block; check the knight cannot be taken; count his replies before the sacrifice. Practise the mirror images: every pattern here has a queenside twin, and club players miss the queenside one far more often [L29, L43]. `[C1 L110, C5 L188, C5 L191, C5 L192]`
+- When his king is in a corner with no air and his pieces crowd it (his rook must guard his own king, his pawns have not moved); when you have a queen and a knight near his king, your knight near f7 or f2; when a queen sacrifice forces one block; when a battery points at his king; when he must answer a mate threat. `[C5 L188, C5 L191, C5 L192]`
+- One unpinned bishop or queen next to the king and the knight is simply taken: the whole pattern is a pin check [L17, L34]. If his king has one free square, or can take the knight, the queen sacrifice gives a queen for nothing and loses the game: count both before the sacrifice [L19]. `[C1 L110, C5 L188, C5 L191, C5 L192]`
+- Not the smothered mate, where the knight does all the work: here the bishop takes the squares and cuts the king's flight, and the knight gives the mating check. A deflection comes first: the queen sacrifice pulls his knight away from f6; the queen is lost, the mate is found, the last check is the point. Few escapes is the signal, a king with few squares a red flag; learn the term, common in chess writing. Procedure: note the king's few squares, find the knight's checking (mating) square, deflect its guard with a sacrifice, counting the squares your bishop covers. Use it when his king is on the edge, your bishop controls the diagonals, his knight guards the mating square, and you can deflect with check. Limit: it fails when the knight's square is guarded; check the defenders before the sacrifice. `[C5 L239]`
 
 ## [U062](../../unified-course/lessons/part-05/U062-mate-arabian.md) Arabian mate
 
-- THE PATTERN IS VERY OLD. It comes from the Arabic manuscripts and from the older Persian form of the game. `[C5 L197]`
-- THE ROOK CHECKS FROM THE EDGE. It mates on the h-file or on the eighth rank. `[C5 L197]`
-- THE KNIGHT DOES TWO JOBS. It guards the rook and it takes away one escape square. `[C5 L197]`
-- THE KNIGHT SITS TWO STEPS AWAY. From that square it covers the king's corner. `[C5 L197]`
-- FORCE THE MATE IN ONE. A threat of mate in one limits his replies and points to the first move. `[C5 L197]`
-- IT APPEARS IN REAL GAMES. The lecture shows Karpov using it, so it is not only a study. `[C5 L197]`
-- TRAIN IT AND YOU SEE IT. The pattern must be in your memory before the game, not found in the game. `[C5 L197]`
+- The pattern is very old, from the Arabic manuscripts and the older Persian form of the game, and it appears in real games (the lecture shows Karpov using it), so it is not only a study. The rook checks from the edge and mates on the h-file or the eighth rank; the knight does two jobs, guarding the rook and taking an escape square, sitting two (diagonal) steps from the king, from where it covers the corner. Force the mate in one: a threat of mate in one limits his replies and points to the first move. Train it so it is in your memory before the game, not found in it. `[C5 L197]`
+- Procedure: find the corner king and the h-file; place the knight two diagonal steps from him, where it guards the mating square; sacrifice to open the file or the rank, keeping the rook's mating square free of his pieces; mate with the rook the knight guards. Look for it when his king is in the corner (h8 or h1), your rook can reach the eighth rank, a knight is near his corner, and in blitz, where the pattern is fast. `[C5 L197]`
+- Limit: it fails when the knight is not safe or he can block the file with check; check the knight's square before you sacrifice. `[C5 L197]`
 
 ## [U063](../../unified-course/lessons/part-05/U063-mate-anastasia.md) Anastasia's mate
 
