@@ -6,75 +6,17 @@
 
 **Merges 2 source lessons:** C5 L204 *The Knight Delivers The Mate*; C5 L210 *The Corner Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The knight is the killer. `[C5 L204]`
-- The heavy piece takes the squares. `[C5 L204]`
-- The mate can come from far away. `[C5 L204]`
-- A sacrifice clears the path. `[C5 L204]`
-- The pin is illusory. `[C5 L204]`
-- Force the checks first. `[C5 L204]`
-- Train the pattern, then dream. `[C5 L204]`
-- The king is in the corner. `[C5 L210]`
-- The rook takes one square. `[C5 L210]`
-- A pawn takes another. `[C5 L210]`
-- A minor piece mates. `[C5 L210]`
-- His queen can be ignored. `[C5 L210]`
-- Be aggressive by default. `[C5 L210]`
-- The mate is often one move. `[C5 L210]`
+## Knight mate
 
-## The concept, point by point
+1. The knight is the killer: the final check comes from the knight, not the heavy piece, which takes the squares (the rook or queen removes the escapes). The mate can come from far away: the lecture says he sees the pattern long before the combination starts, so train the pattern, then dream; recognition turns a distant idea into a plan you can play. A sacrifice (queen or rook) clears the path; the pin is illusory, a pawn that looks pinned still guards its squares; force the checks first, each limiting his replies and showing the next move. `[C5 L204]`
+2. Procedure: ask which square the knight can mate from, remove the piece that guards it (take its guards away first), drive the king with checks counting his replies, mate with the knight. Use it when his king has no step to the g-file, a knight can reach his corner, a queen sacrifice clears the guard, and his pieces are crowded. Limit: it fails when his king can take the knight; count the guards on the knight's square before the sacrifice. `[C5 L204]`
 
-1. THE KNIGHT IS THE KILLER. The final check comes from the knight, not from the heavy piece. `[C5 L204]`
-2. THE HEAVY PIECE TAKES THE SQUARES. The rook or queen removes the escapes. `[C5 L204]`
-3. THE MATE CAN COME FROM FAR AWAY. The lecture says he sees the pattern long before the combination starts. `[C5 L204]`
-4. A SACRIFICE CLEARS THE PATH. The queen or rook goes to open the square. `[C5 L204]`
-5. THE PIN IS ILLUSORY. A pawn that looks pinned still guards its squares. `[C5 L204]`
-6. FORCE THE CHECKS FIRST. Each check limits his replies and shows the next move. `[C5 L204]`
-7. TRAIN THE PATTERN, THEN DREAM. Recognition turns a distant idea into a plan you can play. `[C5 L204]`
-8. THE KING IS IN THE CORNER. That is the first condition. `[C5 L210]`
-9. THE ROOK TAKES ONE SQUARE. It guards the file or the rank beside him. `[C5 L210]`
-10. A PAWN TAKES ANOTHER. Even a small pawn can close an escape. `[C5 L210]`
-11. A MINOR PIECE MATES. The knight or bishop gives the final check. `[C5 L210]`
-12. HIS QUEEN CAN BE IGNORED. The lecture asks whether the threat on your queen matters when mate is available. `[C5 L210]`
-13. BE AGGRESSIVE BY DEFAULT. Treat his threats as ordinary moves, not as orders. `[C5 L210]`
-14. THE MATE IS OFTEN ONE MOVE. He expects the queen to move; the mate comes instead. `[C5 L210]`
+## The corner mate with rook, pawn and minor piece
 
-## Process: how to apply it
-
-1. Find the knight's mating square. `[C5 L204]`
-2. Remove the piece that guards it. `[C5 L204]`
-3. Drive the king with checks. `[C5 L204]`
-4. Mate with the knight. `[C5 L204]`
-5. Identify the corner. `[C5 L210]`
-6. Cover the file and the rank. `[C5 L210]`
-7. Close the last square with a pawn. `[C5 L210]`
-8. Mate with the minor piece. `[C5 L210]`
-
-## Tips
-
-1. Ask which square the knight can mate from. `[C5 L204]`
-2. Take that square's guards away first. `[C5 L204]`
-3. Count his replies after each check. `[C5 L204]`
-4. Count the corner king's squares. `[C5 L210]`
-5. Use a pawn to close one of them. `[C5 L210]`
-6. Mate with a minor piece. `[C5 L210]`
-
-## When to use it
-
-1. When his king has no step to the g-file. `[C5 L204]`
-2. When a knight can reach his corner. `[C5 L204]`
-3. When a queen sacrifice clears the guard. `[C5 L204]`
-4. When his pieces are crowded. `[C5 L204]`
-5. When his king is on a8, h8, a1 or h1. `[C5 L210]`
-6. When a pawn can close a square. `[C5 L210]`
-7. When your knight is near his corner. `[C5 L210]`
-8. When his queen is attacking yours. `[C5 L210]`
-
-## Limits, exceptions and contrary cases
-
-1. A knight mate fails when his king can take the knight. Count the guards on the knight's square before the sacrifice. `[C5 L204]`
-2. A corner mate fails when his king can step along the rank to freedom. Count the squares the rook and pawn really cover. `[C5 L210]`
+3. The king is in the corner, the first condition: the rook takes one square (guarding the file or rank beside him), a pawn takes another (even a small pawn can close an escape), and a minor piece, the knight or bishop, gives the final check. His queen can be ignored: the lecture asks whether the threat on your queen matters when mate is available; be aggressive by default and treat his threats as ordinary moves, not orders. The mate is often one move: he expects the queen to move, and the mate comes instead. `[C5 L210]`
+4. Procedure: count the corner king's squares, identify the corner, cover the file and the rank, use a pawn to close the last square, mate with a minor piece. Use it when his king is on a8, h8, a1 or h1, a pawn can close a square, your knight is near his corner, and his queen is attacking yours. Limit: it fails when his king can step along the rank to freedom; count the squares the rook and pawn really cover. `[C5 L210]`
 
 ## Examples
 

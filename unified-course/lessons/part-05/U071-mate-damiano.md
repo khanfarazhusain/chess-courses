@@ -8,83 +8,18 @@
 
 **Merges 3 source lessons:** C1 L104 *Damiano'S Mate: Queen, And One Pawn On The Sixth*; C1 L105 *Damiano'S Mate With The Bishop: Two Pieces Are Enough*; C5 L214 *The Damiano Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The formula is three things. `[C1 L104]`
-- That last piece can be a rook, a bishop or even his queen. `[C1 L104]`
-- The queen's job is the chase along the file. `[C1 L104]`
-- The pawn is the cheapest helper in chess. `[C1 L104]`
-- The work is the file. `[C1 L104]`
-- And the net is his. `[C1 L104]`
-- Only two pieces. `[C1 L105]`
-- The king is always on the edge. `[C1 L105]`
-- The second technique is interference. `[C1 L105]`
-- The third is the overload. `[C1 L105]`
-- And pins do the rest. `[C1 L105]`
-- The pawn guards the queen. `[C5 L214]`
-- A rook takes the square. `[C5 L214]`
-- The pawn is the hero. `[C5 L214]`
-- Push the pawns at his king. `[C5 L214]`
-- Do not stop at material. `[C5 L214]`
-- Look for a stronger move. `[C5 L214]`
-- The mate is short. `[C5 L214]`
+## Queen with the pawn on the sixth
 
-## The concept, point by point
+1. The formula is three things: your queen checks on an open or semi-open file next to his king, your pawn is on the sixth rank (covering two escape squares), and the square a knight's move from the mating square is occupied by his own piece [L12, L8]; that last piece can be a rook, bishop or even his queen, never a knight, because a knight there would take your queen [L19]. The queen's job is the chase along the file: check, he steps, check again, and the mate lands on the same file two or three moves later [L22, L13]. The pawn is the cheapest helper in chess: it never moves again, covers two squares, and is why this mate is 500 years old and still winning [L3, L33]; a pawn guards the queen (a pawn on g6 supports her on h7), a pawn near his king is an attacking piece, and the lecture says pushing pawns at his king wins many fast games. The work is the file: a rook sacrifice on the back rank drags his king onto the file or clears the square the queen needs [L41, L38], and the net is his: his own piece on the knight-square and his own pawns do half the work [L62, L37]. His rook on the first rank takes one escape. Do not stop at material: a queen for a rook is nothing if the mate follows; look for a stronger move (Damiano: when you see a strong move, look for a stronger one); the mate is short, two or three moves. `[C1 L104, C5 L214]`
+2. Procedure: when your pawn reaches the sixth near his king, look for the file first: which open file does your queen reach the seventh on? [L44, L85]; find the square beside his king and which pawn can guard it, count the squares his rook and pawns take; check the knight-square first: if empty, the pattern is not there yet, lure or force a piece onto it [L87, L35]; clear the other squares with a sacrifice and mate with the queen. Spend rooks freely: the lecture's exercises sacrifice one and sometimes two rooks to drag the king onto the file [L41, L19]; prefer mate to material; learn the ending by heart, the standard finish of a kingside attack with a sixth-rank pawn [L71, L16]. Use it when your pawns are near his king (you attack with pawns), his king has castled short, and a rook can cut the first rank. `[C1 L104, C5 L214]`
+3. Limits: without the pawn on the sixth the queen alone gives checks until she runs out [L34, L27]; if his king can step off the file onto a square your pawn does not cover, the chase restarts and the advantage is gone [L35]; a pawn that guards the queen is useless if his king can take the pawn first, so check the order of moves. `[C1 L104, C5 L214]`
 
-1. THE FORMULA IS THREE THINGS: your QUEEN checks on an open or semi-open file next to his king, YOUR PAWN IS ON THE SIXTH RANK (it covers two escape squares), and the square a KNIGHT'S MOVE from the mating square is occupied by HIS OWN PIECE (L12 [→U013], L8 [→U009]). `[C1 L104]`
-2. THAT LAST PIECE CAN BE A ROOK, A BISHOP OR EVEN HIS QUEEN - never a knight, because a knight there would take your queen (L19 [→U022]). `[C1 L104]`
-3. THE QUEEN'S JOB IS THE CHASE ALONG THE FILE: check, he steps, check again, and the mate lands on the same file two or three moves later (L22 [→U101], L13 [→U013]). `[C1 L104]`
-4. THE PAWN IS THE CHEAPEST HELPER IN CHESS: it never moves again, it covers two squares, and it is the reason this mate is 500 years old and still winning (L3 [→U005], L33 [→U162]). `[C1 L104]`
-5. THE WORK IS THE FILE: a rook sacrifice on the back rank drags his king onto the file, or clears the square the queen needs (L41 [→U155], L38 [→U045]). `[C1 L104]`
-6. AND THE NET IS HIS: his own piece on the knight-square and his own pawns around the king do half the work (L62 [→U197], L37 [→U042]). `[C1 L104]`
-7. ONLY TWO PIECES: the QUEEN is the hunter and the guard, the BISHOP is the helper on the same colour diagonal. Nothing else is required (L104 [→U071], L49 [→U146]). `[C1 L105]`
-8. THE KING IS ALWAYS ON THE EDGE - the pattern is an edge mate, and the queen takes the square next to him along the edge (L12 [→U013], L13 [→U013]). `[C1 L105]`
-9. THE TWO PIECES CONNECT ON A DIAGONAL and cover between them every square around him; the queen also blocks his escape herself (L31 [→U140], L53 [→U143]). `[C1 L105]`
-10. THE MATING SQUARE IS OFTEN GUARDED BY HIM, so the work is REMOVAL: take the knight that defends the pawn, then the queen takes on the edge (L73 [→U039], L37 [→U042]). `[C1 L105]`
-11. THE SECOND TECHNIQUE IS INTERFERENCE: a bishop or rook placed between his queen and the mating square cuts the defence without capturing anything (L38 [→U045], L72 [→U181]). `[C1 L105]`
-12. THE THIRD IS THE OVERLOAD: his queen defends the mate square and also the back rank; give her a second job with a rook on the eighth and the mate square falls (L37 [→U042], L83 [→U027]). `[C1 L105]`
-13. AND PINS DO THE REST: the pawn that guards the mating square is pinned, so it cannot move, and the queen simply takes it (L75 [→U031], L30 [→U030]). `[C1 L105]`
-14. THE PAWN GUARDS THE QUEEN. A pawn on g6 supports her on h7. `[C5 L214]`
-15. A ROOK TAKES THE SQUARE. His rook on the first rank cuts one escape. `[C5 L214]`
-16. THE PAWN IS THE HERO. A pawn near his king is an attacking piece. `[C5 L214]`
-17. PUSH THE PAWNS AT HIS KING. The lecture says this wins many fast games. `[C5 L214]`
-18. DO NOT STOP AT MATERIAL. A queen for a rook is nothing if the mate follows. `[C5 L214]`
-19. LOOK FOR A STRONGER MOVE. The lecture quotes Damiano: when you see a strong move, look for a stronger one. `[C5 L214]`
-20. THE MATE IS SHORT. Two or three moves finish it. `[C5 L214]`
+## Queen and bishop on a diagonal (course 1, lecture 105)
 
-## Process: how to apply it
-
-1. Find the square beside his king. `[C5 L214]`
-2. See which pawn can guard it. `[C5 L214]`
-3. Clear the other squares with a sacrifice. `[C5 L214]`
-4. Mate with the queen. `[C5 L214]`
-
-## Tips
-
-1. Look for a pawn that can guard the mating square. `[C5 L214]`
-2. Count the squares his rook and pawns take. `[C5 L214]`
-3. Prefer mate to material. `[C5 L214]`
-
-## When to use it
-
-1. When your pawn reaches the sixth near his king, look for the file before anything else: which open file does your queen reach the seventh on? (L44 [→U168], L85 [→U052]). `[C1 L104]`
-2. Check the knight-square first: if it is empty, the pattern is not there yet - lure or force a piece onto it (L87 [→U041], L35 [→U024]). `[C1 L104]`
-3. Spend rooks freely: the lecture's exercises sacrifice one and sometimes two rooks to drag the king onto the file, and the queen mates (L41 [→U155], L19 [→U022]). `[C1 L104]`
-4. Learn the ending by heart: it is the standard finish of a kingside attack with a sixth-rank pawn (L71 [→U181], L16 [→U015]). `[C1 L104]`
-5. Find the diagonal first: which square next to his king can your queen take, where your bishop already stands on that diagonal? (L49 [→U146], L35 [→U024]). `[C1 L105]`
-6. Then list the defenders of that square and pick the cheapest way to remove each: capture, interfere, overload, pin (L43 [→U199], L73 [→U039]). `[C1 L105]`
-7. Prefer interference when the defender is a queen: it costs a tempo, not a piece, and it also wins the file (L38 [→U045], L72 [→U181]). `[C1 L105]`
-8. Watch for the double purpose: the move that cuts the defence often gives check as well, and that is what makes the combination work (L81 [→U037], L22 [→U101]). `[C1 L105]`
-9. When your pawns are near his king. `[C5 L214]`
-10. When his king has castled short. `[C5 L214]`
-11. When a rook can cut the first rank. `[C5 L214]`
-12. When you attack with pawns. `[C5 L214]`
-
-## Limits, exceptions and contrary cases
-
-1. Without the pawn on the sixth the queen alone gives checks until she runs out (L34 [→U229], L27 [→U105]). And if his king can step off the file onto the square your pawn does not cover, the chase restarts and the advantage is gone (L35 [→U024]). `[C1 L104]`
-2. The bishop must be on the SAME colour as the mating square - a queen and bishop on different colours cannot split the squares (L49 [→U146], L57 [→U145]). And a "sacrifice" that does not remove a real defender is just material lost (L34 [→U229]). `[C1 L105]`
-3. A pawn that guards the queen is useless if his king can take the pawn first. Check the order of the moves. `[C5 L214]`
+4. Only two pieces: the queen is the hunter and the guard, the bishop the helper on the same-colour diagonal; nothing else is required [L104, L49]. The king is always on the edge, the pattern an edge mate, and the queen takes the square next to him along the edge [L12, L13]. The two pieces connect on a diagonal and cover between them every square around him; the queen also blocks his escape herself [L31, L53]. The mating square is often guarded by him, so the work is removal: take the knight that defends the pawn, then the queen takes on the edge [L73, L37]. The second technique is interference: a bishop or rook between his queen and the mating square cuts the defence without capturing anything [L38, L72]. The third is the overload: his queen defends the mate square and the back rank; give her a second job with a rook on the eighth and the mate square falls [L37, L83]. And pins do the rest: the pawn guarding the mating square is pinned, so it cannot move, and the queen takes it [L75, L30]. `[C1 L105]`
+5. Procedure: find the diagonal first: which square next to his king can your queen take, where your bishop already stands on that diagonal? [L49, L35]; list the defenders of that square and pick the cheapest way to remove each: capture, interfere, overload, pin [L43, L73]; prefer interference when the defender is a queen: it costs a tempo, not a piece, and also wins the file [L38, L72]; watch the double purpose: the move that cuts the defence often gives check, which makes the combination work [L81, L22]. Limits: the bishop must be on the same colour as the mating square (queen and bishop on different colours cannot split the squares [L49, L57]); a "sacrifice" that does not remove a real defender is just material lost [L34]. `[C1 L105]`
 
 ## Examples
 

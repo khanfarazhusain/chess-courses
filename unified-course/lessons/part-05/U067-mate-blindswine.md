@@ -8,49 +8,13 @@
 
 **Merges 1 source lesson:** C5 L208 *The Blind Swine Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Two rooks on the seventh. `[C5 L208]`
-- The name comes from janowski. `[C5 L208]`
-- The mate is the point. `[C5 L208]`
-- Fischer won many games with it. `[C5 L208]`
-- The king is driven to the edge. `[C5 L208]`
-- The pawns help. `[C5 L208]`
-- Take the seventh when you can. `[C5 L208]`
+## Two rooks on the seventh
 
-## The concept, point by point
-
-1. TWO ROOKS ON THE SEVENTH. The pair is called pigs on the seventh, because they eat the pawns. `[C5 L208]`
-2. THE NAME COMES FROM JANOWSKI. He called a pair that could not mate blind swine. `[C5 L208]`
-3. THE MATE IS THE POINT. The pawns are only the food on the way. `[C5 L208]`
-4. FISCHER WON MANY GAMES WITH IT. A rook on the seventh is often enough. `[C5 L208]`
-5. THE KING IS DRIVEN TO THE EDGE. The rooks check until he has no square. `[C5 L208]`
-6. THE PAWNS HELP. His own pawns block his escape. `[C5 L208]`
-7. TAKE THE SEVENTH WHEN YOU CAN. The instinct wins material and games. `[C5 L208]`
-
-## Process: how to apply it
-
-1. Get one rook to the seventh. `[C5 L208]`
-2. Bring the second rook to the same rank. `[C5 L208]`
-3. Eat the pawns with checks. `[C5 L208]`
-4. Mate on the edge. `[C5 L208]`
-
-## Tips
-
-1. Put both rooks on the seventh rank. `[C5 L208]`
-2. Take the pawns with check when you can. `[C5 L208]`
-3. Drive the king to the edge before you mate. `[C5 L208]`
-
-## When to use it
-
-1. When his king has castled short. `[C5 L208]`
-2. When his seventh rank is weak. `[C5 L208]`
-3. When both rooks can reach the rank. `[C5 L208]`
-4. When you want material and mate together. `[C5 L208]`
-
-## Limits, exceptions and contrary cases
-
-1. Two rooks on the seventh do nothing when his king has escape squares and his rooks defend the rank. Check the mate before you take the pawns. `[C5 L208]`
+1. Two rooks on the seventh are called pigs on the seventh because they eat the pawns; the name comes from Janowski, who called a pair that could not mate blind swine. The mate is the point, the pawns only food on the way; Fischer won many games with it, a rook on the seventh often being enough. The rooks check until the king is driven to the edge with no square, and his own pawns block his escape. Take the seventh when you can: the instinct wins material and games. `[C5 L208]`
+2. Procedure: get one rook to the seventh, bring the second to the same rank, eat the pawns with checks (when you can), drive the king to the edge before you mate, mate on the edge. Use it when his king has castled short, his seventh rank is weak, both rooks can reach the rank, and you want material and mate together. `[C5 L208]`
+3. Limit: two rooks on the seventh do nothing when his king has escape squares and his rooks defend the rank; check the mate before taking the pawns. `[C5 L208]`
 
 ## Examples
 
