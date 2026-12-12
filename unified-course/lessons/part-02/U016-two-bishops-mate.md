@@ -8,60 +8,11 @@
 
 **Merges 2 source lessons:** C11 L17 *Two Bishops: The Wall*; C11 L18 *Two Bishops: The Corner*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Two bishops cover both colours, so the enemy king cannot slip between their diagonals. That is the wall. `[C11 L17]`
-2. Build the wall first, then bring the king. The bishops hold squares; the king takes them. `[C11 L17]`
-3. The king must reach the sixth rank before a mate is possible. Until then the bishops only keep the enemy king in place. `[C11 L17]`
-4. Keep the bishops on their diagonals. In this ending only the two kings travel, and every bishop move must take a square. `[C11 L17]`
-5. The mate is delivered by a bishop along the diagonal that meets the corner square, and the king takes the squares beside it. `[C11 L17]`
-6. Two bishops against a lone king is rare in practice. Learn it for the coordination: three pieces with three different jobs. `[C11 L17]`
-7. Drive the enemy king to a corner with the bishops, and keep it off the squares beside the corner that you need for the mate. `[C11 L18]`
-8. Two bishops mate; one bishop and a king cannot. The second bishop is what takes the squares of the other colour. `[C11 L18]`
-9. A bishop cannot cover a square of the other colour, so the escape square on the wrong colour must be taken by the king or the other bishop. `[C11 L18]`
-10. Stalemate is the main danger here. With the enemy king on a8, a quiet bishop move can leave it with no move and no check. `[C11 L18]`
-11. Before the last move, count the enemy king's legal squares. One or more squares, or it is not a mate. `[C11 L18]`
-12. Force, do not guess: every bishop move should remove a square from the enemy king. `[C11 L18]`
+## Two bishops: the wall, the king and the corner
 
-## Process: how to apply it
-
-1. Place the bishops so that the enemy king cannot cross the middle of the board. `[C11 L17]`
-2. Walk your king to the sixth rank. `[C11 L17]`
-3. Use the bishops to take the squares beside the enemy king, one at a time. `[C11 L17]`
-4. Force the enemy king toward a corner. `[C11 L17]`
-5. Mate with a bishop check on the corner diagonal. `[C11 L17]`
-6. Put the wall in place and keep it there. `[C11 L18]`
-7. Walk the king to the sixth rank. `[C11 L18]`
-8. Take the squares beside the enemy king with the king and the bishops. `[C11 L18]`
-9. Drive the king into the chosen corner. `[C11 L18]`
-10. Count its squares, then give the bishop check that mates. `[C11 L18]`
-
-## Tips
-
-1. A bishop never changes colour; count the squares it can reach. `[C11 L17]`
-2. The king is the only piece that pushes; the bishops only hold. `[C11 L17]`
-3. Check every bishop move: does it take a square away? `[C11 L17]`
-4. A bishop next to the enemy king needs the king to defend it. `[C11 L17]`
-5. Count the enemy king's squares before and after each move. `[C11 L18]`
-6. A quiet bishop move near a corner king is the usual stalemate. `[C11 L18]`
-7. The mating bishop is the one whose diagonal meets the corner square. `[C11 L18]`
-8. With the enemy king on a8, the key squares are a7 and b7. `[C11 L18]`
-
-## When to use it
-
-1. The enemy king is in the centre: make the wall before you walk. `[C11 L17]`
-2. Your king is on the fourth rank: it is still two ranks from work. `[C11 L17]`
-3. The enemy king runs to the far side: keep the wall and follow. `[C11 L17]`
-4. The enemy king is in the corner: find the diagonal that meets it. `[C11 L17]`
-5. The enemy king is on a8: check the squares a7 and b7 first. `[C11 L18]`
-6. Your bishops are on one colour: move one of them before you push. `[C11 L18]`
-7. The enemy king has two squares: keep them, do not take both. `[C11 L18]`
-8. You can give check or wait: count the squares, then choose. `[C11 L18]`
-
-## Limits, exceptions and contrary cases
-
-1. The wall does not win by itself. If the bishops stand on the same colour, or on diagonals that cross the same squares, the enemy king walks through the gap. Two bishops are strong only when they cover both colours. Check the colour of each bishop before you call the wall built. `[C11 L17]`
-2. The corner drive is where the win is lost. A bishop move that takes the last square without a check draws the game, and it is easy to make with seconds on the clock. The rule that saves you is the count: a mate needs the enemy king in check and without a square. `[C11 L18]`
+1. Two bishops cover both colours, so the enemy king cannot slip between their diagonals: that is the wall, and it works only when they cover both colours (on the same colour, or on diagonals crossing the same squares, he walks through the gap; check each bishop's colour before calling the wall built, and if they are on one colour, move one before you push). Two bishops mate while one bishop and a king cannot, the second bishop taking the squares of the other colour; a bishop never changes colour, so count the squares it can reach, and an escape square of the other colour must be taken by the king or the other bishop. Build the wall first, placed so his king cannot cross the middle of the board (when he is central, make the wall before you walk), then bring the king: the bishops hold squares, the king takes them and is the only piece that pushes. Your king must reach the sixth rank before mate is possible (on the fourth it is still two ranks from work); until then the bishops only keep him in place. Keep the bishops on their diagonals: only the two kings travel, and every bishop move must take a square away (check each one: force, do not guess). A bishop next to his king needs your king to defend it. If he runs to the far side, keep the wall and follow. Take the squares beside his king with king and bishops one at a time and drive him into the chosen corner, keeping him off the squares beside it you need for the mate; when he has two squares, keep them rather than taking both at once. The mate is a bishop check along the diagonal that meets the corner square, with your king taking the squares beside it (find that diagonal when he is in the corner). Stalemate is the main danger: with his king on a8, a7 and b7 are the key squares to check first, and a quiet bishop move near a cornered king is the usual stalemate. Count his legal squares before and after each move; when you can check or wait, count, then choose; before the last move he must be in check and without a square, or it is not mate. Two bishops against a lone king is rare in practice: learn it for the coordination of three pieces with three jobs. Limits: the wall does not win by itself; and the corner drive is where the win is lost, since a bishop move that takes the last square without check draws and is easy to make with seconds left, so the count saves you. `[C11 L17, C11 L18]`
 
 ## Examples
 

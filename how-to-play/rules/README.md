@@ -8,7 +8,7 @@ Every rule stated in the unified course (and so in the 14 source courses), sorte
 | [Every move, in every phase](1-every-move.md) | 113 | 4,744 |
 | [Room one: the opening](2-opening.md) | 19 | 281 |
 | [Room two: the middlegame](3-middlegame.md) | 65 | 2,548 |
-| [Room three: the endgame](4-endgame.md) | 31 | 1,012 |
+| [Room three: the endgame](4-endgame.md) | 31 | 885 |
 | [After the game](5-after-the-game.md) | 1 | 40 |
 
 ## Which lessons belong to which phase
