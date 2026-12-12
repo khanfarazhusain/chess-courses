@@ -8,175 +8,35 @@
 
 **Merges 7 source lessons:** C12 L51 *Blocking: Stop The Pawn, Close The Square*; C5 L134 *Blockade His Defence*; C8 L115 *Lift The Blockade With A Threat*; C8 L239 *The Pawn That Was Locked*; C8 L254 *The Pawn That Queens On F8*; C8 L258 *The Rook Check That Lifts The Blockade*; C8 L263 *The Bishop That Takes On G2*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Blocking is not interference. `[C12 L51]`
-- A pawn push is a key. `[C12 L51]`
-- Any piece can block. `[C12 L51]`
-- The blocking piece also attacks. `[C12 L51]`
-- The flight square is a target. `[C12 L51]`
-- The pawn becomes a wall. `[C12 L51]`
-- The block is often quiet. `[C12 L51]`
-- His own pieces can block him. `[C5 L134]`
-- The check puts the piece there. `[C5 L134]`
-- The blockade is often a square. `[C5 L134]`
-- He must take or block. `[C5 L134]`
-- Tempo makes it stronger. `[C5 L134]`
-- The defender is the problem. `[C5 L134]`
-- The mate is the proof. `[C5 L134]`
+## Blocking
 
-## The concept, point by point
+1. Blocking is not interference: interference cuts the line of a piece; blocking stops a pawn before it moves, or takes the square where the king wants to go. A pawn push is a key (it often opens a bishop, defends a square or makes a check), so put a piece in front of the pawn and the key is lost; the blocked pawn becomes a wall that also blocks the piece behind it, keeping the enemy defence shut. Any piece can block: bishop, knight, rook, queen and even the king. The best block does two jobs: it stops the pawn and hits something; and it is often quiet, giving no check and taking nothing, so few players see it. `[C12 L51]`
+2. The flight square is a target: when the king has one square, cover it or take it and the mate follows; the blockade is often a square, not a pawn, closed the same way. His own pieces can block him: a piece on the square the king needs is a blockade he made, and a check can put it there, his only reply leaving the piece on the wrong square. A check gives him two answers, take or block, and both help your next move; the blockade comes with check, so you lose no time. The defender is the problem: take the piece that guards his king, not the king itself; when his king has one square, count the checks, the mate is the proof. `[C12 L51, C5 L134]`
 
-1. BLOCKING IS NOT INTERFERENCE. Interference cuts the line of a piece. Blocking stops a pawn before it moves, or takes the square where the king wants to go. `[C12 L51]`
-2. A PAWN PUSH IS A KEY. The push often opens a bishop, defends a square, or makes a check. Put a piece in front of the pawn and the key is lost. `[C12 L51]`
-3. ANY PIECE CAN BLOCK. A bishop, a knight, a rook, a queen, and even the king can stand in front of a pawn. `[C12 L51]`
-4. THE BLOCKING PIECE ALSO ATTACKS. The best blocking move does two jobs: it stops the pawn and it hits something. `[C12 L51]`
-5. THE FLIGHT SQUARE IS A TARGET. When the king has one square, cover it or take it, and the mate follows. `[C12 L51]`
-6. THE PAWN BECOMES A WALL. A blocked pawn also blocks the piece behind it, so the enemy defence stays shut. `[C12 L51]`
-7. THE BLOCK IS OFTEN QUIET. It gives no check and takes nothing, so few players see it. `[C12 L51]`
-8. HIS OWN PIECES CAN BLOCK HIM. A piece on the square the king needs is a blockade made by him. `[C5 L134]`
-9. THE CHECK PUTS THE PIECE THERE. You give check and the only reply leaves the piece on the wrong square. `[C5 L134]`
-10. THE BLOCKADE IS OFTEN A SQUARE. It is not always a pawn; a square his king needs can be closed the same way. `[C5 L134]`
-11. HE MUST TAKE OR BLOCK. A check gives him two answers, and both of them help your next move. `[C5 L134]`
-12. TEMPO MAKES IT STRONGER. The blockade comes with a check, so you lose no time. `[C5 L134]`
-13. THE DEFENDER IS THE PROBLEM. Take the piece that guards his king, not the king itself. `[C5 L134]`
-14. THE MATE IS THE PROOF. When his king has one square, count the checks. `[C5 L134]`
-15. The position had a strategic goal: a passed pawn, blocked by a piece. The fun is to lift the blockade. `[C8 L115]`
-16. The checks did nothing. The captures did not help the pawn either. `[C8 L115]`
-17. The list went to the major threats, and an attack on the queen counts as one, because the queen costs the most. `[C8 L115]`
-18. The bishop move to g5 attacked the queen and won material. After the queen took, the recapture queened the pawn. `[C8 L115]`
-19. The same idea worked with the queen capture first. The bishop threat came next, and the blockade was gone. `[C8 L115]`
-20. So a tactic can serve a plan. Name the plan before you list the moves. `[C8 L115]`
-21. The lecture had one check to look at, and the transcript looked at the perks of the position with it: weaknesses of the last move, killer squares and liberation. `[C8 L239]`
-22. The pawn on f7 was blockaded. A blockaded passer is a pawn that cannot move, so it is not a check source yet. `[C8 L239]`
-23. The bishop capture on g7 was played, and the king had to take. When the king took, the pawn was free to run. `[C8 L239]`
-24. The free pawn gave a new check on f8. The transcript calls this a special kind of liberation, easy to overlook. `[C8 L239]`
-25. The pawn check pulled the rook away, so h7 became a weakness of the last move, and the queen mate on h7 was there. `[C8 L239]`
-26. The transcript also showed that the queen checks alone did not work, because Black had the knight block on g6. `[C8 L239]`
-27. One white pawn stood on the seventh rank, and the transcript calls its liberation a spice to look at before any calculation. `[C8 L254]`
-28. The queen check on f6 was dropped. Black had the queen check on g5 as an answer, and Black was looking at g2. `[C8 L254]`
-29. The queen check on h4 was dropped for the same reason. The queen check on g5 was still there, and White lost time and a bishop. `[C8 L254]`
-30. The rook moves were tested and dropped. They did not lift the blockade and gave White nothing. `[C8 L254]`
-31. The queen capture on f8 was kept. It took the defender, the pawn could queen, and a second pawn on e6 was ready behind it. `[C8 L254]`
-32. The pawn queened on f8, the queen gave herself on f8, and the e-pawn queened on e8 for mate. `[C8 L254]`
-33. Two checks were on the board: the rook capture on g3 and the rook check on f8. `[C8 L258]`
-34. The rook capture on g3 was dropped. It gave a rook for nothing and did nothing for the blocked pawn. `[C8 L258]`
-35. The rook check on f8 was kept. The bishop had to take, and the check lifted the blockade on the d-pawn. `[C8 L258]`
-36. The pawn check on d6 came at once. Black had only two legal moves, and both were blocks. `[C8 L258]`
-37. The queen block on d5 was taken by the bishop, and the second block on e6 was taken too. `[C8 L258]`
-38. The bishop mate on e6 ended the game. The transcript calls the rook check absolutely crushing. `[C8 L258]`
-39. Black had a blockaded pawn that was begging to be liberated, so spice potential was high before any calculation. `[C8 L263]`
-40. Queen g2 check looked tempting: it seemed to force open the file and amplify the rook on f1. `[C8 L263]`
-41. Rook f1 was tested and dropped. The queen could take on f1 and save the day, and the endgame was not winning. `[C8 L263]`
-42. Bishop takes g2 check was kept. It liberated the pawn on f2, and that pawn became the mating piece. `[C8 L263]`
-43. After the bishop took, the king had to move, the pawn advanced, and the mate followed. `[C8 L263]`
-44. The seemingly crushing move was not the best; the move that liberated the pawn won. `[C8 L263]`
+## Procedure
 
-## Process: how to apply it
+3. Find the enemy pawn push that would save him; ask which of your pieces can stand on that square and check it is safe and useful there; name the threat the block makes possible. `[C12 L51]`
+4. Count the squares his king can use, find the check that takes one of them, calculate his two answers, and if the king has one square cover it and mate; finish with the mate or the material. `[C5 L134, C12 L51]`
 
-1. Find the enemy pawn push that would save him. `[C12 L51]`
-2. Ask which of your pieces can stand on that square. `[C12 L51]`
-3. Check that the blocking piece is safe and useful there. `[C12 L51]`
-4. Name the threat that the block makes possible. `[C12 L51]`
-5. If the king has one square, cover it and mate. `[C12 L51]`
-6. Count the squares his king can use. `[C5 L134]`
-7. Find the check that takes one of them. `[C5 L134]`
-8. Calculate his two answers. `[C5 L134]`
-9. Finish with the mate or the material. `[C5 L134]`
-10. Name the plan: here, to free the passed pawn. `[C8 L115]`
-11. List the checks and the captures. `[C8 L115]`
-12. Drop the moves that do not help the plan. `[C8 L115]`
-13. Find the threat that pulls the blockader away. `[C8 L115]`
-14. Play it and read the reply. `[C8 L115]`
-15. Queen the pawn. `[C8 L115]`
-16. Find the blockaded pawn. `[C8 L239]`
-17. Look for the move that frees it. `[C8 L239]`
-18. After the freeing move, list the checks again: a new piece can give one. `[C8 L239]`
-19. Use the new check to pull a defender away. `[C8 L239]`
-20. Mate on the square that the defender left. `[C8 L239]`
-21. Look at the pawn on the seventh rank first. `[C8 L254]`
-22. Test the queen checks, and count the enemy answers. `[C8 L254]`
-23. Drop the checks that let the enemy counterattack. `[C8 L254]`
-24. Take the defender of the promotion square. `[C8 L254]`
-25. Queen, give the queen, and queen again. `[C8 L254]`
-26. Find the blocked pawn before the checks. `[C8 L258]`
-27. Test the checks that free it. `[C8 L258]`
-28. Drop the check that gives material for nothing. `[C8 L258]`
-29. Walk the pawn with a check. `[C8 L258]`
-30. Take every block, and mate. `[C8 L258]`
-31. Find the blockaded pawn and its spice potential. `[C8 L263]`
-32. Test the tempting check that looks most forcing. `[C8 L263]`
-33. Drop it if the opponent has a saving reply. `[C8 L263]`
-34. Keep the check that liberates the pawn. `[C8 L263]`
-35. Follow the forced reply to the mate. `[C8 L263]`
+## Tips and when to use it
 
-## Tips
+5. Before you attack, list the enemy's freeing pawn pushes; use the block when his pawn can push and free a bishop or rook. The square in front of the pawn is often the best square for your queen; a knight that blocks a pawn also hits the squares around the king; a block that also attacks a rook is never wasted. `[C12 L51]`
+6. Count the squares his king has left; put a piece on the flight square, not only under control of it; a check that takes a square is worth a pawn; look at his own pieces as blockers. Use it when his king is short of squares or has one escape square, your attack needs one more square covered, a check also stops his defence, his pieces stand in his own way, or you can save a tempo with check. `[C5 L134, C12 L51]`
 
-1. Before you attack, list the enemy's freeing pawn pushes. `[C12 L51]`
-2. The square in front of the pawn is often the best square for your queen. `[C12 L51]`
-3. A knight that blocks a pawn also hits the squares around the king. `[C12 L51]`
-4. Put a piece on the flight square, not only under control of it. `[C12 L51]`
-5. A blocking move that also attacks a rook is never wasted. `[C12 L51]`
-6. Count the squares his king has left. `[C5 L134]`
-7. A check that takes a square is worth a pawn. `[C5 L134]`
-8. Look at his own pieces as blockers. `[C5 L134]`
-9. A blockade is a goal, not a problem. `[C8 L115]`
-10. A threat on the queen forces a reply. `[C8 L115]`
-11. Tactics can serve a strategic plan. `[C8 L115]`
-12. Name the plan before the candidate list. `[C8 L115]`
-13. A blockaded passed pawn is a future check, not only a weakness. `[C8 L239]`
-14. After a capture, list the checks again: a new piece may join. `[C8 L239]`
-15. A pawn check is easy to miss. `[C8 L239]`
-16. The defender that is pulled away leaves a square behind. `[C8 L239]`
-17. A pawn one step from promotion is a spice, even when it is blocked. `[C8 L254]`
-18. Two pawns on the sixth and seventh rank are strong together. `[C8 L254]`
-19. A queen that gives itself can free a pawn. `[C8 L254]`
-20. A check that gives the enemy counterplay is not a check to keep. `[C8 L254]`
-21. A blocked pawn is a spice to look at first. `[C8 L258]`
-22. A check that frees a pawn is often the best check. `[C8 L258]`
-23. A block is a target, not a defence. `[C8 L258]`
-24. Count the enemy's legal moves: two blocks means two captures. `[C8 L258]`
-25. A blockaded pawn is a criminal that wants to be freed. `[C8 L263]`
-26. The most emphatic check is not always the best. `[C8 L263]`
-27. A pawn that becomes free can become the mating piece. `[C8 L263]`
-28. Test the saving reply before you commit. `[C8 L263]`
+## Limits
 
-## When to use it
+7. A blocking piece can be a target: if he can take it or drive it away with tempo, the block was a gift; a block stopping a pawn he never wanted to push is a wasted move, so ask first which push he needs. A check that only drives his king to a better square is not a blockade: check where the king must go, not where he wants to go. `[C12 L51, C5 L134]`
 
-1. When the enemy pawn can push and free a bishop or a rook. `[C12 L51]`
-2. When the enemy king has one escape square. `[C12 L51]`
-3. When your attack needs one more square covered. `[C12 L51]`
-4. When his king is short of squares. `[C5 L134]`
-5. When a check also stops his defence. `[C5 L134]`
-6. When his pieces stand in his own way. `[C5 L134]`
-7. When you can save a tempo with check. `[C5 L134]`
-8. Your passed pawn is blocked: attack the blockader. `[C8 L115]`
-9. The checks do nothing: look for the plan. `[C8 L115]`
-10. The queen is the blockader: attack it. `[C8 L115]`
-11. The pawn can queen: count the reply. `[C8 L115]`
-12. A passed pawn is blockaded: look for its liberation. `[C8 L239]`
-13. The king takes a piece: the pawn behind it is free. `[C8 L239]`
-14. A new check appears: use it at once. `[C8 L239]`
-15. Your pawn is blocked: find the piece that blocks it. `[C8 L254]`
-16. The enemy queen eyes your king: drop the slow checks. `[C8 L254]`
-17. Two pawns near promotion: use both. `[C8 L254]`
-18. Your pawn is blocked: look for the check that frees it. `[C8 L258]`
-19. The enemy has two blocks: take both. `[C8 L258]`
-20. A check gives a piece for nothing: drop it. `[C8 L258]`
-21. A pawn is blocked and the king is near: look for the check that frees it. `[C8 L263]`
-22. A check seems to force everything: still test the one saving move. `[C8 L263]`
-23. Two checks fight for the same square: choose the one that liberates. `[C8 L263]`
-24. The endgame looks safe: check whether the pawn queens. `[C8 L263]`
+## Liberating your own blocked pawn (course 8)
 
-## Limits, exceptions and contrary cases
-
-1. A blocking piece can be a target. If the enemy can take it or drive it away with a tempo, the block was a gift. Also, a block that stops a pawn your enemy never wanted to push is a wasted move. Ask first which push he needs, and only then put a piece in front of that pawn. `[C12 L51]`
-2. A check that only drives his king to a better square is not a blockade. Check where the king must go, not where he wants to go. `[C5 L134]`
-3. A threat on the queen can be ignored, and the blockader may be protected. The transcript's line wins material. When the blockade holds, the passed pawn is still a long job. `[C8 L115]`
-4. The bank position for puzzle id 682 was checked with python-chess. White has no bishop in it, so the bishop capture on g7 of the transcript is not legal, and there is no white pawn that can reach f8. No example comes from that id. `[C8 L239]`
-5. The bank's record for puzzle id 741 holds a different board. The FEN of that id sits one record back, in the record of puzzle 738, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L254]`
-6. The bank's record for puzzle id 864 holds a different board. The FEN of that id sits one record back, in the record of puzzle 770, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L258]`
-7. Liberation fails when the freed pawn has no support. If the pawn can be stopped or the mating square is covered, the liberating check only spends material. In that case the tempting check or a quiet move is better. `[C8 L263]`
+8. A blockaded passed pawn is a goal, not a problem, and a future check, not only a weakness: a pawn one step from promotion is a spice to look at first, before any calculation, even when blocked (a blockaded passer cannot move, so it is not yet a check source). The fun is to lift the blockade: a tactic can serve a plan, so name the plan before the candidate list. `[C8 L115, C8 L239, C8 L254, C8 L258]`
+9. Lecture 115: the position's goal was to free a passed pawn blocked by a piece; checks did nothing and captures did not help the pawn, so the list went to major threats, where an attack on the queen counts because the queen costs most. Bg5 attacked the queen and won material: after the queen took, the recapture queened the pawn; the same idea worked with the queen capture first, then the bishop threat, and the blockade was gone. Procedure: name the plan (free the passed pawn), list checks and captures, drop moves that do not help the plan, find the threat that pulls the blockader away, play it and read the reply, queen the pawn. A threat on the queen forces a reply; if your passed pawn is blocked, attack the blockader (if the queen is the blockader, attack it); if the checks do nothing, look for the plan; if the pawn can queen, count the reply. Limit: a threat on the queen can be ignored and the blockader may be protected; the line wins material, and when the blockade holds, the passed pawn is still a long job. `[C8 L115]`
+10. Lecture 239: one check was there, with the perks of the position (weaknesses of the last move, killer squares, liberation). The f7 pawn was blockaded; Bxg7 was played and the king had to take, so the pawn was free and gave a new check on f8, a special kind of liberation, easy to overlook. The pawn check pulled the rook away, so h7 became a weakness of the last move and Qh7 was mate; the queen checks alone did not work because of the knight block on g6. Procedure: find the blockaded pawn, the move that frees it, list the checks again after it (a new piece can give one), use the new check to pull a defender away, mate on the square it left. Tips: after a capture list checks again; a pawn check is easy to miss; a defender pulled away leaves a square behind; when the king takes a piece the pawn behind it is free; use a new check at once. Limit: the bank position for puzzle id 682 was checked with python-chess: White has no bishop there, so Bxg7 is not legal and no white pawn can reach f8; no example comes from that id. `[C8 L239]`
+11. Lecture 254: a white pawn on the seventh, its liberation a spice to see before calculation. Qf6+ was dropped (Black had Qg5+ as an answer and was looking at g2), and Qh4+ for the same reason (Qg5+ was still there and White lost time and a bishop); the rook moves did not lift the blockade and were dropped. Qxf8 was kept: it took the defender, the pawn could queen, and a second pawn on e6 stood behind. The pawn queened on f8, that queen gave itself on f8, and the e-pawn queened on e8 with mate. Procedure: look at the seventh-rank pawn first, test the queen checks and count his answers, drop checks that let him counter-attack, take the defender of the promotion square, queen, give the queen, queen again. Tips: pawns on the sixth and seventh are strong together (use both); a queen that gives itself can free a pawn; a check that gives counterplay is not one to keep, so if his queen eyes your king drop the slow checks; find the piece that blocks your pawn. Limit: the bank's record for puzzle id 741 holds a different board; its FEN is one record back, in puzzle 738, where the line mates; example 1 uses that position. `[C8 L254]`
+12. Lecture 258: two checks, Rxg3 and Rf8+. Rxg3 gave a rook for nothing and did nothing for the blocked pawn; Rf8+ was kept: the bishop had to take, lifting the blockade on the d-pawn. d6+ came at once; Black had two legal moves, both blocks: the queen block on d5 was taken by the bishop, the block on e6 too, and Be6 was mate; the rook check was absolutely crushing. Procedure: find the blocked pawn before the checks, test checks that free it, drop the one giving material for nothing, walk the pawn with check, take every block and mate. Tips: a check that frees a pawn is often the best check; a block is a target, not a defence; count his legal moves (two blocks means two captures, take both). Limit: the bank's record for puzzle id 864 holds a different board; its FEN is one record back, in puzzle 770, where the line mates; example 1 uses that position. `[C8 L258]`
+13. Lecture 263: Black had a blockaded pawn begging to be liberated (a criminal that wants to be freed), so spice potential was high. Qg2+ looked tempting, seeming to force open the file and amplify the rook on f1; Rf1 was tested and dropped (the queen could take on f1 and save the day, and the endgame was not winning). Bxg2+ was kept: it freed the pawn on f2, which became the mating piece; after the bishop was taken the king had to move, the pawn advanced, and mate followed. The seemingly crushing, most emphatic check was not best; the liberating move won. Procedure: find the blockaded pawn and its spice potential, test the most forcing tempting check, drop it if he has a saving reply, keep the check that liberates, follow the forced reply to mate. Tips: a freed pawn can become the mating piece; test the saving reply before committing; with a pawn blocked and the king near, look for the freeing check; when a check seems to force everything still test the one saving move; when two checks fight for one square, choose the one that liberates; when the endgame looks safe, check whether the pawn queens. Limit: liberation fails when the freed pawn has no support; if it can be stopped or the mating square is covered, the liberating check only spends material, and the tempting check or a quiet move is better. `[C8 L263]`
 
 ## Examples
 

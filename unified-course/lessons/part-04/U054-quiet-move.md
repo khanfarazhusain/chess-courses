@@ -8,282 +8,44 @@
 
 **Merges 12 source lessons:** C12 L49 *The Quiet Move: No Check, No Capture, No Mercy*; C5 L43 *When A Quiet Move Wins*; C5 L69 *The Quiet Killer Move*; C5 L162 *The Quiet Move*; C5 L178 *The Quiet Mate*; C3 L30 *The Quiet Move*; C8 L169 *Check First, Then The Quiet Move*; C8 L172 *The Quiet Threat That Opens The File*; C8 L182 *Debug The Variation With A Quiet Move*; C8 L224 *No Calculation Needed*; C8 L242 *The Quiet Move That Takes A Square*; C8 L249 *The Quiet Knight After The Queen Goes*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The quiet move is the one you skip. `[C12 L49]`
-- It makes two threats, or one that cannot be met. `[C12 L49]`
-- The king is often the target. `[C12 L49]`
-- It is usually a small move. `[C12 L49]`
-- It is often a retreat. `[C12 L49]`
-- The check comes next. `[C12 L49]`
-- A quiet move can win when every check fails. `[C5 L43]`
-- A blockade is a quiet pin. `[C5 L43]`
-- A check that runs into a defensive resource is a lost tempo. `[C5 L43]`
-- A move that takes an escape square can be better than a check. `[C5 L43]`
-- The quiet move usually defends or blocks, and it still threatens. `[C5 L43]`
-- The pattern is common in endgames and in attacks on the pawn fence. `[C5 L43]`
-- If the forcing moves do not win, stop and think quietly. `[C5 L43]`
-- The hunt starts with a check. `[C5 L69]`
-- Then a quiet move can win. `[C5 L69]`
-- A quiet move can be the only win. `[C5 L69]`
-- The move often takes a square, not a piece. `[C5 L69]`
-- A threat of mate is enough. `[C5 L69]`
-- The position must be checked by engine or by hand. `[C5 L69]`
-- The moment feels slow. `[C5 L69]`
-- The last move of a combination is often quiet. `[C5 L162]`
-- A quiet move takes a square. `[C5 L162]`
-- Your own king can do it. `[C5 L162]`
-- It needs a calm position. `[C5 L162]`
-- It takes the escape square. `[C5 L162]`
-- Look for it before the check. `[C5 L162]`
-- It is part of the calculation. `[C5 L162]`
-- The killer move is not a check. `[C5 L178]`
-- A check can be the mistake. `[C5 L178]`
-- Take the escape square first. `[C5 L178]`
-- The position must be quiet for him. `[C5 L178]`
-- Look for the threat of mate. `[C5 L178]`
-- Calculate the quiet move too. `[C5 L178]`
-- The count comes first. `[C3 L30]`
+## The idea
 
-## The concept, point by point
+1. The quiet move is the one you skip: the eye looks for checks and captures, so the strong quiet move stays hidden. The forcing list is a way to start, not a law: a quiet move can win when every check fails, and is sometimes the only win; if the forcing moves do not win, stop and think quietly, the board is telling you the line is closed. The killer move is often not a check: the last move of a combination is often quiet, and it wins. It is part of the calculation, so put the quiet move on your candidate list with the checks and captures. `[C12 L49, C5 L43, C5 L69, C5 L162, C5 L178]`
+2. What it does: it makes two threats, or one that cannot be met; a threat of mate is enough and forces him as much as a check (a move that threatens mate is a forcing move). A quiet move adds a threat without making one, and wins when every reply leaves him worse than before; it is judged by his replies, not by what your move attacks: if every reply costs a square, it is the winning move. It usually defends or blocks and still threatens, and that double job is why it wins; a blockade is a quiet pin: the blocked pawn cannot advance and the piece in front of it cannot be pushed away. The pattern is common in endgames and in attacks on the pawn fence, a blockade working on both wings. `[C12 L49, C5 L69, C5 L178, C3 L30, C5 L43]`
+3. The king is often the target: the move takes a square, not a piece; a quiet queen or rook move takes squares from the king before any check. A move that takes an escape square can beat a check, because the mate needs the squares, not the check; a check that lets his king step out of the net, or runs into a defensive resource, is a lost tempo and can be the mistake, so look for the quiet move before the check and find the resource first. The hunt often starts with a check that drives the king so it has no way back; then one calm move ends the game. It is usually small (one square, file or rank), often a retreat to a square where the piece is safe and sees more, and your own king can do it, closing a square or giving a discovered check. The check comes next: the quiet move prepares the mate, the mate itself is easy. `[C12 L49, C5 L69, C5 L162, C5 L43, C5 L178]`
+4. It needs a calm position for him: no check of his own and no good move. The count comes first: his checks, his captures, then the number of his moves that do not lose something; a quiet move is worth nothing if he has a forcing reply, so count those before playing it. The right setting is where his pieces are pinned or tied, since a piece that cannot move cannot answer a threat; the final position is usually his zugzwang, not your combination: the game ends because he must move. The moment feels slow, but in a sharp game a slow move is often best; quiet moves are easy to doubt, so prove them by engine or by hand. `[C5 L162, C5 L178, C3 L30, C5 L69]`
 
-1. THE QUIET MOVE IS THE ONE YOU SKIP. The eye looks for checks and captures, so the strong quiet move stays hidden. `[C12 L49]`
-2. IT MAKES TWO THREATS, OR ONE THAT CANNOT BE MET. That is the whole of it: a threat the enemy cannot answer. `[C12 L49]`
-3. THE KING IS OFTEN THE TARGET. A quiet queen or rook move takes squares from the king before any check is given. `[C12 L49]`
-4. IT IS USUALLY A SMALL MOVE. One square, one file, one rank. `[C12 L49]`
-5. IT IS OFTEN A RETREAT. The piece steps back to a square where it is safe and where it sees more. `[C12 L49]`
-6. THE CHECK COMES NEXT. The quiet move prepares the mate; the mate itself is easy. `[C12 L49]`
-7. A QUIET MOVE CAN WIN WHEN EVERY CHECK FAILS. The forcing list is a way to start, not a law. `[C5 L43]`
-8. A BLOCKADE IS A QUIET PIN. The blocked pawn cannot advance and the piece in front of it cannot be pushed away. `[C5 L43]`
-9. A CHECK THAT RUNS INTO A DEFENSIVE RESOURCE IS A LOST TEMPO. Find the resource first, then look for the move that stops it. `[C5 L43]`
-10. A MOVE THAT TAKES AN ESCAPE SQUARE CAN BE BETTER THAN A CHECK. The mate needs the squares, not the check. `[C5 L43]`
-11. THE QUIET MOVE USUALLY DEFENDS OR BLOCKS, AND IT STILL THREATENS. That double job is why it wins. `[C5 L43]`
-12. THE PATTERN IS COMMON IN ENDGAMES AND IN ATTACKS ON THE PAWN FENCE. A blockade works on both wings. `[C5 L43]`
-13. IF THE FORCING MOVES DO NOT WIN, STOP AND THINK QUIETLY. The board is telling you the line is closed. `[C5 L43]`
-14. THE HUNT STARTS WITH A CHECK. Drive the king first, so that it has no way back. `[C5 L69]`
-15. THEN A QUIET MOVE CAN WIN. With the king short of squares, one calm move ends the game. `[C5 L69]`
-16. A QUIET MOVE CAN BE THE ONLY WIN. Sometimes no check works at all. `[C5 L69]`
-17. THE MOVE OFTEN TAKES A SQUARE, NOT A PIECE. It is small, and it is worth more than the checks. `[C5 L69]`
-18. A THREAT OF MATE IS ENOUGH. A quiet move that makes a mate threat forces him as much as a check does. `[C5 L69]`
-19. THE POSITION MUST BE CHECKED BY ENGINE OR BY HAND. Quiet moves are easy to doubt, so prove them. `[C5 L69]`
-20. THE MOMENT FEELS SLOW. In a sharp game, a slow move is often the best move. `[C5 L69]`
-21. THE LAST MOVE OF A COMBINATION IS OFTEN QUIET. It is not a check, but it wins. `[C5 L162]`
-22. A QUIET MOVE TAKES A SQUARE. It removes the one square his king needs and leaves him without an answer. `[C5 L162]`
-23. YOUR OWN KING CAN DO IT. A king move can give a discovered check or close a square. `[C5 L162]`
-24. IT NEEDS A CALM POSITION. A quiet move works when he has no check and no good move. `[C5 L162]`
-25. IT TAKES THE ESCAPE SQUARE. If his king can step back, remove that square first. `[C5 L162]`
-26. LOOK FOR IT BEFORE THE CHECK. A check that lets the king out is worse than a quiet move that keeps him in. `[C5 L162]`
-27. IT IS PART OF THE CALCULATION. Add the quiet move to your list of candidate moves. `[C5 L162]`
-28. THE KILLER MOVE IS NOT A CHECK. A quiet move that takes the last square mates. `[C5 L178]`
-29. A CHECK CAN BE THE MISTAKE. A check lets his king step out of the net. `[C5 L178]`
-30. TAKE THE ESCAPE SQUARE FIRST. Then the check mates on the next move. `[C5 L178]`
-31. YOUR OWN KING CAN DO IT. A king move can give a discovered check. `[C5 L178]`
-32. THE POSITION MUST BE QUIET FOR HIM. If he has a check of his own, the quiet move fails. `[C5 L178]`
-33. LOOK FOR THE THREAT OF MATE. A move that threatens mate is a forcing move. `[C5 L178]`
-34. CALCULATE THE QUIET MOVE TOO. Put it on your list with the checks and the captures. `[C5 L178]`
-35. A QUIET MOVE ADDS A THREAT WITHOUT MAKING ONE, and it wins when every reply leaves the opponent worse than he was. `[C3 L30]`
-36. THE COUNT COMES FIRST: his checks, his captures, and then the number of his moves that do not lose something. `[C3 L30]`
-37. QUIET MOVES ARE JUDGED BY HIS REPLIES, not by what your move attacks. If every reply costs a square, the quiet move is the winning move. `[C3 L30]`
-38. A QUIET MOVE IS WORTH NOTHING IF HE HAS A FORCING REPLY, so the checks and captures are counted before the move is played and not after. `[C3 L30]`
-39. THE POSITION FOR IT IS THE ONE WHERE HIS PIECES ARE PINNED OR TIED, since a piece that cannot move cannot answer a threat it does not see. `[C3 L30]`
-40. THE FINAL POSITION IS USUALLY HIS ZUGZWANG and not your combination: the game ends because he has to move, not because you took something. `[C3 L30]`
-41. The rook check on f3 was dropped at once, because nothing followed. `[C8 L169]`
-42. The rook capture on g7 was kept. It exposed the king and opened access to squares like h7. That is liberation spice. `[C8 L169]`
-43. The queen check on f7 was next, and after the king went to h6, the rook check on f6 won the queen. `[C8 L169]`
-44. When the king went to h8 instead, the quiet queen move to h5 made a mate threat on h7, and the rook was on the file that carried it. `[C8 L169]`
-45. When a pawn blocked with h6, the quiet queen move to f7 was a killer move: the mate threat on h7 could not be met. `[C8 L169]`
-46. When the king went to g5, the rook check on f5 made a killer square on h5, and the queen mate on h5 came at once. `[C8 L169]`
-47. Black to play. The checks were few, and the only queen check on g2 gave nothing. `[C8 L172]`
-48. The captures were few too. One lost the queen and the other led to a lost position. `[C8 L172]`
-49. So the major threats were the only source of ideas. A major threat is a mate threat or an attack on the enemy queen. `[C8 L172]`
-50. The rook move to e2 was the major threat. It also meant that the h2 square would be free when the queen moved away. That is liberation spice. `[C8 L172]`
-51. The queen had to move, and the queen check on f3 came. `[C8 L172]`
-52. The rook check on h2 was then mate. The quiet threat did the work. `[C8 L172]`
-53. The checks were listed: the queen check on g7 and the queen captures on f8 and h7. All were dropped, because the spice was not usable. `[C8 L182]`
-54. The queen capture on h7 opened the h-file, but the rook was taken and Black had time to defend. White did not have the pieces to use it. `[C8 L182]`
-55. The major threats were next. The rook move to h3 made a mate threat, but the bishop could take on h3. That was the flaw. `[C8 L182]`
-56. So the flaw was fixed from the start. The knight move to g4 interfered, but it was short lived, because the bishop took on g4. `[C8 L182]`
-57. The knight move to f5 was the answer. It locked the bishop in and took the h3 square away from it. That is anti-liberation: you close a line for the enemy. `[C8 L182]`
-58. Then the rook move to h3 worked, and the queen capture on h7 and the queen check on g7 were both mate threats. `[C8 L182]`
-59. Three checks were on the board: the rook check on a7 and the knight checks on g5 and e5. `[C8 L224]`
-60. The rook check on a7 was dropped at once. There were not enough pieces to follow it up, so there was no follow-up at all. An attack without a follow-up is not a candidate. `[C8 L224]`
-61. The knight check on g5 was played even though the knight was attacked. That is the point: do not defend before you look at your forcing moves. `[C8 L224]`
-62. The check made a killer square at once, and that gave a mate. If the king took on f6, the rook took the killer square and the king had no escape. `[C8 L224]`
-63. If the king went to f8, another killer square appeared, and the rook took it with mate. `[C8 L224]`
-64. So no long calculation was needed. The right move came first, and the win followed from the killer squares. The knight check on e5 was not clear at all, so the order of the moves mattered. `[C8 L224]`
-65. The king was in a cage before any move was played. The transcript calls the cage a spice that is already on the board. `[C8 L242]`
-66. Four checks were there, and each of them gave the king an escape square. Checking all checks was counterproductive here. `[C8 L242]`
-67. The captures were tested and dropped. The rook capture on d6 lost the rook and opened the cage. `[C8 L242]`
-68. The rook capture on c4 lost the rook and gave the king the square g5. `[C8 L242]`
-69. The win was a quiet move that took the last escape square and threatened a mate in one. `[C8 L242]`
-70. The transcript calls this a major threat made by a quiet move, and it says that taking an escape square often makes a mate in one threat. `[C8 L242]`
-71. Two checks were on the board, and the transcript calls one of them a sacrifice with a point. `[C8 L249]`
-72. The queen capture on h2 was kept. The king had to take, so the check cost the queen and pulled the king to h2. `[C8 L249]`
-73. The rook check on h4 was played next, and the king had to go to g1. `[C8 L249]`
-74. Two more checks were there, and both were dropped. Each one freed the king from the cage, and no follow up existed. `[C8 L249]`
-75. The win was a quiet knight move to g3. It held the square g1 and threatened the rook mate on h1. `[C8 L249]`
-76. White had no defence. Every white move lost to the rook mate on h1, as the transcript says. `[C8 L249]`
+## Procedure
 
-## Process: how to apply it
+5. Drive the king with checks until it has no way back; calculate the forcing moves until one resource stops each of them, and ask what he can answer if you give a check. `[C5 L69, C5 L43, C12 L49]`
+6. Count the squares his king still has and find his last free (safe) square; name the resource and the square it uses. `[C5 L69, C5 L162, C5 L178, C5 L43]`
+7. Find the quiet move that takes his answers away: the one that takes that square, or blocks the resource and keeps your threat. `[C12 L49, C5 L69, C5 L162, C5 L178, C5 L43]`
+8. Check it is safe (nothing can take the piece), confirm he has no check or counter-check, name the threat and see if he has a defence, check his best reply. `[C12 L49, C5 L162, C5 L178, C5 L69]`
+9. Play it, check what he can do against the new threat, then give the check or mate on the next move. `[C5 L43, C12 L49, C5 L162]`
 
-1. Ask what the enemy can answer if you give a check. `[C12 L49]`
-2. Look for the move that takes his answers away. `[C12 L49]`
-3. Check that the move is safe: nothing can take the piece. `[C12 L49]`
-4. Name the threat, and see if he has a defence. `[C12 L49]`
-5. Play the check or the mate on the next move. `[C12 L49]`
-6. Calculate the forcing moves until one resource stops each of them. `[C5 L43]`
-7. Name that resource and the square it uses. `[C5 L43]`
-8. Find the move that blocks the resource and keeps your threat. `[C5 L43]`
-9. Play it, then check what he can do against the new threat. `[C5 L43]`
-10. Drive the king with checks until it has no way back. `[C5 L69]`
-11. Count the squares it still has. `[C5 L69]`
-12. Find the quiet move that takes one of them. `[C5 L69]`
-13. Check his best reply, then play it. `[C5 L69]`
-14. Find his last safe square. `[C5 L162]`
-15. See if a quiet move takes it. `[C5 L162]`
-16. Check that he has no counter check. `[C5 L162]`
-17. Mate on the next move. `[C5 L162, C5 L178]`
-18. Find his last free square. `[C5 L178]`
-19. Take it with a quiet move. `[C5 L178]`
-20. Confirm that he has no check. `[C5 L178]`
-21. Drop the checks with no follow-up. `[C8 L169]`
-22. Take the piece that exposes the king. `[C8 L169]`
-23. Give the check that wins material first. `[C8 L169]`
-24. When the enemy defends, look for a quiet mate threat. `[C8 L169]`
-25. Name the square the mate needs. `[C8 L169]`
-26. Give the check that opens that square. `[C8 L169]`
-27. List the checks and drop the ones that give nothing. `[C8 L172]`
-28. List the captures and drop the ones that lose the queen. `[C8 L172]`
-29. Look for a mate threat or an attack on the queen. `[C8 L172]`
-30. Note the square the enemy queen must leave. `[C8 L172]`
-31. Play the check that uses that square. `[C8 L172]`
-32. Mate on the square the queen has left. `[C8 L172]`
-33. List the checks and drop the ones with no usable spice. `[C8 L182]`
-34. Try the mate threat and find the flaw. `[C8 L182]`
-35. Fix the flaw with an earlier move. `[C8 L182]`
-36. Close the line the defender needs. `[C8 L182]`
-37. Play the threat again, now without the flaw. `[C8 L182]`
-38. Mate with the two threats you have. `[C8 L182]`
-39. List the checks. `[C8 L224]`
-40. Drop the ones with no pieces to follow up. `[C8 L224]`
-41. Do not defend a piece before you list your checks. `[C8 L224]`
-42. Play the check that makes a killer square. `[C8 L224]`
-43. Prepare the mate for both king moves. `[C8 L224]`
-44. Keep the calculation short when the squares do the work. `[C8 L224]`
-45. Look at the cage first, before the checks. `[C8 L242]`
-46. Test the checks, and see which one opens the cage. `[C8 L242]`
-47. Drop the captures that lose material for a square. `[C8 L242]`
-48. Find the quiet move that takes the last escape square. `[C8 L242]`
-49. Name the mate in one it threatens. `[C8 L242]`
-50. Give the queen on a check that pulls the king. `[C8 L249]`
-51. Follow with the check that puts the king in a corner. `[C8 L249]`
-52. Drop the checks that free the king. `[C8 L249]`
-53. Find the quiet move that holds the escape square. `[C8 L249]`
-54. Mate with the rook on the open file. `[C8 L249]`
+## Tips and when to use it
 
-## Tips
+10. When every check fails (each meets one defence, or lets him out), stop checking: name his defensive resource and look for the quiet move. `[C12 L49, C5 L43, C5 L69, C5 L162]`
+11. Ask what his king can still do and which square it still has; ask which square your quiet move takes, and take the escape square before you check: a quiet move covering a flight square is worth more than a check. Use it when his king has one flight square left, your queen can cut off a rank or file without check, a knight needs one more square covered before the mate, or he is already in a net. `[C5 L162, C5 L178, C5 L69, C5 L43, C12 L49]`
+12. Look for the move that blocks a pawn or covers a square; when his pawn is the resource, blockade it; when the position is closed, accept the quiet move. A quiet move that also makes a threat is the best kind, a mate threat is as strong as a check, and the best quiet move is one the enemy cannot copy. `[C5 L43, C5 L69, C12 L49]`
+13. Look for the retreat (back is often stronger than forward) and at your own king moves too: use them when your king can close a square or join the attack. `[C12 L49, C5 L162, C5 L178]`
+14. Count his legal replies before any forcing move (and count his checks against you): if they are two or three and all bad, or all lose, the quiet move is right. When his pieces are tied down a calm move wins; when the mate threat cannot be met the move is enough (and when you see a mate threat, play for it); when the king can walk back, check first. `[C12 L49, C3 L30, C5 L178, C5 L69, C5 L162]`
+15. When your opponent is tied down, do not open the position: bring one more piece to the square he cannot defend, keeping the queen behind the rooks on a file and improving the worst piece, in that order. When you are the one tied down, look for the pawn break or sacrifice that changes the position, because waiting loses. `[C3 L30]`
 
-1. When every check fails, stop and look for a quiet move. `[C12 L49]`
-2. A quiet move that covers a flight square is worth more than a check. `[C12 L49]`
-3. The best quiet move is the one the enemy cannot copy. `[C12 L49]`
-4. Look for the retreat: back is often stronger than forward. `[C12 L49]`
-5. Count the enemy's legal replies; if all lose, the quiet move is right. `[C12 L49]`
-6. When the checks all fail, name his defensive resource. `[C5 L43]`
-7. Look for the move that blocks a pawn or covers a square. `[C5 L43]`
-8. A quiet move that also makes a threat is the best kind. `[C5 L43]`
-9. Drive the king first, then look for the quiet move. `[C5 L69]`
-10. Ask which square the quiet move takes. `[C5 L69]`
-11. A mate threat is as strong as a check. `[C5 L69]`
-12. Ask what his king can still do. `[C5 L162]`
-13. Take the escape square before you check. `[C5 L162]`
-14. Look at your own king moves too. `[C5 L162]`
-15. Ask which square his king still has. `[C5 L178]`
-16. Take it before you check. `[C5 L178]`
-17. Count his checks against you. `[C5 L178]`
-18. A quiet threat can be stronger than a check. `[C8 L169]`
-19. A mate in one is a major threat. `[C8 L169]`
-20. A capture exposes the king and opens squares. `[C8 L169]`
-21. Look at the file your rook can reach. `[C8 L169]`
-22. A major threat can be an attack on the queen. `[C8 L172]`
-23. The enemy queen can block a square you need. `[C8 L172]`
-24. A quiet threat can win when the checks do not. `[C8 L172]`
-25. Look at the file behind the enemy queen. `[C8 L172]`
-26. A flaw in a line points to a new candidate move. `[C8 L182]`
-27. Closing a line for the enemy is anti-liberation. `[C8 L182]`
-28. Short-lived interference can be enough if it is forced. `[C8 L182]`
-29. Fix the variation, then run it again. `[C8 L182]`
-30. An attack with no follow-up is not a candidate. `[C8 L224]`
-31. A knight can be attacked and still be the right move. `[C8 L224]`
-32. Killer squares save you calculation. `[C8 L224]`
-33. The order of the checks decides the win. `[C8 L224]`
-34. A cage is worth more than a check. `[C8 L242]`
-35. A check that frees the king is a bad check. `[C8 L242]`
-36. The last escape square is the whole position. `[C8 L242]`
-37. A quiet move can be the strongest move on the board. `[C8 L242]`
-38. A sacrifice with a point is a forced move, not a gamble. `[C8 L249]`
-39. The quiet move is often the one that holds a square. `[C8 L249]`
-40. A pin can make a quiet move work. `[C8 L249]`
-41. When the enemy has no answer, the line is over. `[C8 L249]`
+## Limits
 
-## When to use it
+16. A quiet move that does nothing is a lost tempo the enemy uses: in a sharp position it can lose the attack and gives him a free move. If he can meet your threat with one move, or start a counter-threat, it was not worth it; it is correct only when every reply loses, or the mate follows whatever he plays. Play it only when you can name the resource it stops or the square it takes, and he has no threat of his own. It is strong only when he is short of good moves: in the same game the same kind of waiting was played while Black still had a rook sacrifice forcing a draw, and the quiet move did nothing about it; the rule is the count of his replies, not the beauty of the move. `[C12 L49, C5 L43, C5 L69, C5 L162, C3 L30]`
 
-1. When the enemy king has one flight square left. `[C12 L49]`
-2. When your queen can cut off a rank or a file without a check. `[C12 L49]`
-3. When a knight needs one more square covered before the mate. `[C12 L49]`
-4. When every check meets one defence, stop checking. `[C5 L43]`
-5. When his pawn is the resource, blockade it. `[C5 L43]`
-6. When the king has escape squares, take them before you check. `[C5 L43]`
-7. When the position is closed, accept the quiet move. `[C5 L43]`
-8. When every check fails, look for the quiet move. `[C5 L69]`
-9. When his pieces are tied, a calm move wins. `[C5 L69]`
-10. When the mate threat cannot be met, the move is enough. `[C5 L69]`
-11. When the king can walk back, check first. `[C5 L69]`
-12. When every check lets him out. `[C5 L162, C5 L178]`
-13. When your king can close a square. `[C5 L162]`
-14. When he is in a net already. `[C5 L162, C5 L178]`
-15. When his pieces are tied down. `[C5 L162]`
-16. When your king can join the attack. `[C5 L178]`
-17. When you see a mate threat. `[C5 L178]`
-18. Before any forcing move, count his replies; if the count is two or three and all are bad, look for the quiet move instead. `[C3 L30]`
-19. Keep the queen behind the rooks on a file and improve the worst piece, in that order. `[C3 L30]`
-20. When your opponent is tied down, do not open the position; bring one more piece to the square he cannot defend. `[C3 L30]`
-21. When you are the one tied down, look for the pawn break or the sacrifice that changes the position, because waiting loses. `[C3 L30]`
-22. The king has no air: look at the quiet mate threat. `[C8 L169]`
-23. A piece is hanging: look at the mate first. `[C8 L169]`
-24. The king steps to g5: check on f5. `[C8 L169]`
-25. The mate square is h5: use it. `[C8 L169]`
-26. No good checks: look at the major threats. `[C8 L172]`
-27. The queen guards a square: attack it. `[C8 L172]`
-28. The queen must move: use the square it left. `[C8 L172]`
-29. The mate is on the file: play it. `[C8 L172]`
-30. Your threat has one defence: block that defence first. `[C8 L182]`
-31. A bishop needs a diagonal: take it. `[C8 L182]`
-32. Two mates are ready: the defence cannot meet both. `[C8 L182]`
-33. A quiet move helps the tactic: play it. `[C8 L182]`
-34. Your rook checks but nothing follows: drop it. `[C8 L224]`
-35. Your knight is attacked: check with it anyway. `[C8 L224]`
-36. The king can go two ways: prepare both mates. `[C8 L224]`
-37. The killer square is free: mate on it. `[C8 L224]`
-38. The king is caged: do not check it. `[C8 L242]`
-39. All escapes are covered: look for the mate in one. `[C8 L242]`
-40. A capture opens the cage: drop it. `[C8 L242]`
-41. The king has one square: hunt that square. `[C8 L249]`
-42. A check frees the king: drop it. `[C8 L249]`
-43. Mate in one is near: find the quiet move first. `[C8 L249]`
+## Worked examples (course 8)
 
-## Limits, exceptions and contrary cases
-
-1. A quiet move that does nothing is a lost tempo, and the enemy uses it. If the enemy can meet your threat with one move of his own, or can start a counter threat, the quiet move was not worth it. The move is correct only when every reply loses, or when the mate follows whatever he plays. `[C12 L49]`
-2. A quiet move in a sharp position can lose a tempo and the attack. Play it only when you can name the resource it stops. `[C5 L43]`
-3. A quiet move in a sharp position can lose a tempo and the attack. Play it only when you can name the square it takes. `[C5 L69]`
-4. A quiet move in a sharp position gives him a free move. Use it only when he has no threat of his own. `[C5 L162, C5 L178]`
-5. A quiet move is only strong when the opponent is short of good moves. In the same game the same kind of waiting was played while Black still had a rook sacrifice that forced a draw, and the quiet move did nothing about it. The rule is the count of his replies and not the beauty of the move. `[C3 L30]`
-6. A quiet move can give the enemy a tempo for a check, and the mate threat can be met by a defence you missed. The transcript's line wins in each branch. Count the enemy checks first. `[C8 L169]`
-7. The enemy may not move the queen at all, and the quiet threat may give a tempo for a counter attack. The transcript's line mates at once. Check the other replies first. `[C8 L172]`
-8. The blocking move can be taken, and the enemy may find another defence. The transcript's line wins in each branch. Count the replies to the blocking move first. `[C8 L182]`
-9. No board image came with this lecture, so the position could not be checked and no example is taken from it. The method above is what the lecture teaches. `[C8 L224]`
-10. The bank position for puzzle id 691 was checked with python-chess. The pawn move on h4 is legal there, but the recorded line needs a black rook that can check on a3 and a white pawn on b2, and neither one is on the board. No example comes from that id. `[C8 L242]`
-11. The bank's record for puzzle id 721 holds a different board. The FEN of that id sits one record back, in the record of puzzle 720, and the line mates there with a white waiting move. Example 1 uses that position; the report says the same. `[C8 L249]`
+17. Lecture 169: Rf3+ was dropped at once (nothing followed); Rxg7 was kept, exposing the king and opening squares like h7 (liberation spice). Qf7+ came next, and after Kh6, Rf6+ won the queen. If instead Kh8, the quiet Qh5 made a mate threat on h7, with the rook on the file that carried it; if a pawn blocked with h6, the quiet Qf7 was a killer move, the mate threat on h7 could not be met; if Kg5, Rf5+ made a killer square on h5 and Qh5 mated at once. Procedure: drop checks with no follow-up, take the piece that exposes the king, give the check that wins material first, when he defends look for a quiet mate threat, name the square the mate needs and give the check that opens it. Tips: a quiet threat can beat a check; a mate in one is a major threat; a capture exposes the king and opens squares; look at the file your rook can reach; with no air for the king look at the quiet mate threat; with a piece hanging look at the mate first; if the king steps to g5 check on f5; the mate square is h5. Limit: a quiet move can give him a tempo for a check, and the mate threat can meet a defence you missed; the transcript's line wins in each branch; count his checks first. `[C8 L169]`
+18. Lecture 172 (Black to play): the checks were few (the only queen check, on g2, gave nothing) and the captures too (one lost the queen, the other a lost position), so major threats (a mate threat or an attack on the queen) were the only source. Re2 was the major threat, and it meant h2 would be free when the queen moved away (liberation spice); the queen had to move, Qf3+ came, and Rh2 was mate: the quiet threat did the work. Procedure: list checks and drop those giving nothing, list captures and drop those losing the queen, look for a mate threat or attack on the queen, note the square the enemy queen must leave, play the check that uses it, mate on that square. Tips: a major threat can be an attack on the queen; the enemy queen can block a square you need, so attack it and use the square it leaves; look at the file behind the enemy queen; a quiet threat can win when checks do not; the mate is on the file, play it. Limit: he may not move the queen at all, and the quiet threat may give a tempo for a counter-attack; the line mates at once; check the other replies first. `[C8 L172]`
+19. Lecture 182: the checks (Qg7+, Qxf8, Qxh7) were all dropped because the spice was not usable: Qxh7 opened the h-file but the rook was taken and Black had time to defend; White lacked the pieces. Among major threats, Rh3 threatened mate, but the bishop could take on h3, the flaw. Fixing it from the start, Ng4 interfered but was short-lived (Bxg4); Nf5 was the answer, locking the bishop in and taking h3 away from it (anti-liberation: closing a line for the enemy). Then Rh3 worked, and Qxh7 and Qg7+ were both mate threats. Procedure: list checks and drop those without usable spice, try the mate threat and find the flaw, fix it with an earlier move closing the line the defender needs, play the threat again, mate with the two threats. Tips: a flaw points to a new candidate; short-lived interference can be enough if forced; fix the variation, then run it again; if your threat has one defence, block it first; a bishop needs a diagonal, take it; two mates ready cannot both be met; a quiet move that helps the tactic, play it. Limit: the blocking move can be taken and he may find another defence; the line wins in each branch; count the replies to the blocking move first. `[C8 L182]`
+20. Lecture 224: three checks (Ra7+, Ng5+, Ne5+). Ra7+ was dropped at once: too few pieces to follow up, and an attack without follow-up is not a candidate. Ng5+ was played although the knight was attacked: do not defend before you look at your forcing moves. It made a killer square at once: if Kxf6, the rook took the killer square and the king had no escape; if Kf8, another killer square appeared and the rook took it with mate. No long calculation was needed: the right move came first and the killer squares did the work; Ne5+ was not clear, so the order of moves mattered. Procedure: list checks, drop those with no pieces to follow, do not defend a piece first, play the check that makes a killer square, prepare the mate for both king moves, keep calculation short when squares do the work. Tips: an attacked knight can still be right (check with it anyway); killer squares save calculation; the order of the checks decides; if your rook checks but nothing follows, drop it; if the killer square is free, mate on it. Limit: no board image came with this lecture, so no example is taken from it; the method is what it teaches. `[C8 L224]`
+21. Lecture 242: the king was in a cage before any move, a spice already on the board. Four checks were there and each gave the king an escape square (checking all checks was counterproductive); the captures failed: Rxd6 lost the rook and opened the cage, Rxc4 lost the rook and gave the king g5. The win was a quiet move taking the last escape square and threatening mate in one: a major threat made by a quiet move; taking an escape square often makes a mate-in-one threat. Procedure: look at the cage first, test the checks for which opens the cage, drop captures that lose material for a square, find the quiet move taking the last escape square, name the mate in one. Tips: a cage is worth more than a check; a check that frees the king is bad; the last escape square is the whole position; a quiet move can be the strongest on the board; if the king is caged do not check it, if all escapes are covered look for the mate in one, if a capture opens the cage drop it. Limit: the bank position for puzzle id 691 was checked with python-chess: h4 is legal there, but the line needs a black rook able to check on a3 and a white pawn on b2, neither on the board, so no example comes from that id. `[C8 L242]`
+22. Lecture 249: two checks, one a sacrifice with a point: Qxh2+ was kept, the king had to take, pulled to h2; Rh4+ next, the king had to go to g1. Two more checks were dropped, each freeing the king with no follow-up. The win was the quiet Ng3, holding g1 and threatening Rh1 mate; White had no defence, every move lost to Rh1 mate. Procedure: give the queen with a check that pulls the king, follow with the check that corners it, drop checks that free it, find the quiet move that holds the escape square, mate with the rook on the open file. Tips: a sacrifice with a point is forced, not a gamble; the quiet move often holds a square; a pin can make it work; when he has no answer the line is over; if the king has one square, hunt it; with mate in one near, find the quiet move first. Limit: the bank's record for puzzle id 721 holds a different board; its FEN is one record back, in puzzle 720, where the line mates with a white waiting move; example 1 uses that position. `[C8 L249]`
 
 ## Examples
 
