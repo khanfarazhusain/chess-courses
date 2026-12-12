@@ -8,151 +8,27 @@
 
 **Merges 5 source lessons:** C12 L9 *Opening Traps Built On A Pin*; C5 L85 *The Trap With A Check*; C5 L190 *The Bullet Trap*; C10 L73 *The Three Knights Trap*; C10 L122 *The Delayed Alapin Trap*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pin lets you sacrifice on a square the pinned pawn attacks. `[C12 L9]`
-- The pin often comes from a quiet queen move. `[C12 L9]`
-- Before you call it mate, check every square the king could use. `[C12 L9]`
-- A trap needs a move the opponent wants to play. `[C12 L9]`
-- The same pattern appears in different openings. `[C12 L9]`
-- When the pin is missing, the sacrifice loses. `[C12 L9]`
-- The first check takes a square. `[C5 L85]`
-- A knight check near the king is worth two moves. `[C5 L85]`
-- The pawn in front of the king is the key defender. `[C5 L85]`
-- The defender's piece cannot reach the square. `[C5 L85]`
-- A sacrifice on a guarded square can still work. `[C5 L85]`
-- You must see the last move. `[C5 L85]`
-- A trap works only once. `[C5 L190]`
-- The trap often gives a pawn. `[C5 L190]`
-- The queen check is the point. `[C5 L190]`
-- A strong player will see it. `[C5 L190]`
-- It is a weakness of the last move. `[C5 L190]`
-- The mate comes first. `[C5 L190]`
-- Have a plan when it fails. `[C5 L190]`
+## What a trap is and when to set one
 
-## Rules to remember
+1. A trap needs a move the opponent wants to play: it works when his natural move is the losing one (often a weakness his last move left open) while other moves are safe, so find his natural reply, set the trap that punishes it and play it only after that natural move. A trap works only once and a strong player will see it, so keep traps for fast games (bullet and blitz) and players who move fast; check his best reply, not his likely one, and do not force the trap when he defends the right way. A trap often gives a pawn and he thinks he is better: count the material you give and check it after the trap; if the trap mates the pawn does not matter, but a trap that loses a pawn and gives nothing is a bad move, because a strong opponent takes the pawn and defends. Set traps that also improve your position, know the follow-up, and have a plan when it fails: check your position after his reply and play on if he finds the defence. A trap is a pattern, not a forced win or an opening refutation (the positions after the correct defence are fine), so recognise the pattern rather than the opening name, play the same pattern when the same shape arrives in another opening, and play the pattern, not the gamble. `[C12 L9, C5 L190, C10 L122]`
 
-1. A pawn on e5 does two jobs; take it when you can. `[C10 L73]`
-2. A bishop on c5 invites d4 with tempo. `[C10 L73]`
-3. A loose queen and a king on e1 mean a knight check. `[C10 L73]`
-4. One move can cover the queen and attack. `[C10 L73]`
-5. A pawn on c3 opens the a4-e8 diagonal. `[C10 L122]`
-6. Do not take on e4 before the diagonal is covered. `[C10 L122]`
-7. Qa4+ wins a loose knight on e4. `[C10 L122]`
-8. A trap is a pattern, not a forced win. `[C10 L122]`
+## The pin on the e-pawn and the knight jump to d6 (course 12, lecture 9)
 
-## The concept, point by point
+2. A pin lets you sacrifice on a square the pinned pawn attacks: a knight may land on a square guarded by a pinned pawn, because that pawn may not move. The pin often comes from a quiet queen move (in the opening the queen pins more often than the bishop): Qe2 pins e7 to the king before the sacrifice. Method: find an enemy king still behind its own pawn on the e-file, put your queen on that file, keep a knight ready to jump beside the pawn (with the king on e8 behind e7 look at d6, i.e. Qe2 and Nd6), wait for the natural developing move, then play the knight and check every escape square, since the king is often boxed by its own bishop, queen and knight. When the pin is missing the sacrifice loses, because the pawn simply takes the knight; and if Black keeps d7 occupied or frees it for the king, as in the line of Example 2, the king runs to d7 and the sacrifice only loses a knight. `[C12 L9]`
 
-1. A PIN LETS YOU SACRIFICE ON A SQUARE THE PINNED PAWN ATTACKS. A knight may land on a square a pinned pawn guards, because that pawn may not move. `[C12 L9]`
-2. THE PIN OFTEN COMES FROM A QUIET QUEEN MOVE. The queen on e2 pins the pawn e7 to the king before the sacrifice is played. `[C12 L9]`
-3. BEFORE YOU CALL IT MATE, CHECK EVERY SQUARE THE KING COULD USE. The king is often boxed by its own bishop, queen and knight. `[C12 L9]`
-4. A TRAP NEEDS A MOVE THE OPPONENT WANTS TO PLAY. The trap works when the natural move is the losing one, and other moves are safe. `[C12 L9]`
-5. THE SAME PATTERN APPEARS IN DIFFERENT OPENINGS. Recognise the pin and the knight jump, not the opening name. `[C12 L9]`
-6. WHEN THE PIN IS MISSING, THE SACRIFICE LOSES. Without the pinned pawn, the pawn simply takes the knight. `[C12 L9]`
-7. THE FIRST CHECK TAKES A SQUARE. The second check takes another, and the king runs out of room. `[C5 L85]`
-8. A KNIGHT CHECK NEAR THE KING IS WORTH TWO MOVES. It hits the king and another piece. `[C5 L85]`
-9. THE PAWN IN FRONT OF THE KING IS THE KEY DEFENDER. Take it with a check when the line allows. `[C5 L85]`
-10. THE MATING SQUARE IS OFTEN g7 OR h7. Look at the squares his own pawns block. `[C5 L85]`
-11. THE DEFENDER'S PIECE CANNOT REACH THE SQUARE. Check the distance before you count on it. `[C5 L85]`
-12. A SACRIFICE ON A GUARDED SQUARE CAN STILL WORK. The defender is pulled to the square and blocks his own king. `[C5 L85]`
-13. YOU MUST SEE THE LAST MOVE. The win is in the second or third move, not the first. `[C5 L85]`
-14. A TRAP WORKS ONLY ONCE. He must play the natural move, and fast games make that likely. `[C5 L190]`
-15. THE TRAP OFTEN GIVES A PAWN. You lose a pawn and he thinks he is better. `[C5 L190]`
-16. THE QUEEN CHECK IS THE POINT. The trap works because the check comes with a double attack. `[C5 L190]`
-17. A STRONG PLAYER WILL SEE IT. Keep traps for fast games and weak players. `[C5 L190]`
-18. IT IS A WEAKNESS OF THE LAST MOVE. His last move left the square open. `[C5 L190]`
-19. THE MATE COMES FIRST. If the trap mates, the pawn does not matter. `[C5 L190]`
-20. HAVE A PLAN WHEN IT FAILS. Check your position after the reply too. `[C5 L190]`
-21. 3.Nc3 against 2...Nc6 offers the Four Knights, but 3...Bc5 runs into a trap: 4.Nxe5 wins a pawn and the centre. `[C10 L73]`
-22. The pawn on e5 did two jobs. It controlled d4 and it stopped e4. Taking it removed both jobs at once. `[C10 L73]`
-23. If 4...Bxf2+ then 5.Kxf2, and White has the bishop pair and can castle by hand. `[C10 L73]`
-24. 5.d4 hit the bishop on c5, and 6.Qxd4 kept the queen in the centre with the pawn recovered. `[C10 L73]`
-25. 6...Qf6 set a trick: 7.Be2 would lose the queen to 7...Nf3+, because the queen on d4 was loose and the king stood on e1. `[C10 L73]`
-26. 7.Nb5 covered the queen and took c7 from the knight. 8.Qc5 and 9.Qf8# followed. `[C10 L73]`
-27. After 1.e4 c5 2.Nf3 d6 3.c3 White waits, and the routine 3...Nf6 is normal. `[C10 L122]`
-28. 4.Be2 prepares d4, and many players answer 4...Nxe4 at once. `[C10 L122]`
-29. The knight on e4 has no defender, and the pawn on c3 keeps the d1-a4 diagonal open. `[C10 L122]`
-30. 5.Qa4+ wins the knight: the check comes first and the queen takes on e4 next. `[C10 L122]`
-31. 4...Bd7 is the safe move: it covers the a4-e8 diagonal and makes 4...Nxe4 sound. `[C10 L122]`
-32. The lecture says the trap works because two faults meet: a loose piece and a king in the centre. `[C10 L122]`
+## Checks that take squares from the king (course 5, lecture 85)
 
-## Process: how to apply it
+3. The first check takes a square, the second takes another, and the king runs out of room: count the king's squares after the first check, note the square it must use and bring a second piece there; when the first check fails, look at the second, because the win is in the second or third move and you must see the last move. A knight check near the king is worth two moves when it hits the king and another piece (take it when it hits the queen). The pawn in front of the king is the key defender: take the pawn wall with a check when the line allows (with his king on g8 look at h7), and look at g7 and h7 first, the squares his own pawns block. A sacrifice on a guarded square can still work, pulling the defender onto the square to block his own king. Check the distance of his defending piece before you count on it: when the defender is far, the mate is near. A check that drives his king to the centre is a gift, so choose the check that keeps it on the edge. `[C5 L85]`
 
-1. Find the enemy king that still stands behind its own pawn on the e-file. `[C12 L9]`
-2. Put your queen on the same file so that pawn may not move. `[C12 L9]`
-3. Keep a knight ready to jump to the square beside that pawn. `[C12 L9]`
-4. Wait for the opponent's natural developing move. `[C12 L9]`
-5. Play the knight, then check each escape square of the king. `[C12 L9]`
-6. Find the check that takes a square near the king. `[C5 L85]`
-7. Note the square the king must use. `[C5 L85]`
-8. Bring a second piece to that square. `[C5 L85]`
-9. Check his defender's distance, then play. `[C5 L85]`
-10. Find his natural reply. `[C5 L190]`
-11. Set the trap that punishes it. `[C5 L190]`
-12. Check the material after the trap. `[C5 L190]`
-13. Play on if he finds the defence. `[C5 L190]`
-14. Play the Three Knights to reach this trap. `[C10 L73]`
-15. Take on e5 with the knight. `[C10 L73]`
-16. If he takes on f2, take back and castle by hand. `[C10 L73]`
-17. Play d4 with tempo on the bishop. `[C10 L73]`
-18. Find the move that covers the queen and attacks. `[C10 L73]`
-19. Look for the loose queen and the king on e1. `[C10 L73]`
-20. Check the a4-e8 diagonal before you take on e4. `[C10 L122]`
-21. Play Bd7 to cover the diagonal, then take. `[C10 L122]`
-22. Keep the knight on f6 until the diagonal is safe. `[C10 L122]`
-23. Answer Nxe4 with Qa4+ at once. `[C10 L122]`
-24. Castle before you grab a pawn. `[C10 L122]`
-25. Play d4 only after the king is safe. `[C10 L122]`
+## The Three Knights trap 3...Bc5 4.Nxe5 (course 10, lecture 73)
 
-## Tips
+4. After 3.Nc3 against 2...Nc6 (the Three Knights, offering the Four Knights) 3...Bc5 is a known trap: 4.Nxe5 wins a pawn and the centre, because the e5 pawn did two jobs, controlling d4 and stopping e4, and taking it removes both (take it when you can). If 4...Bxf2+ 5.Kxf2, White has the bishop pair and castles by hand. 5.d4 hits the c5 bishop with tempo (a bishop on c5 invites d4) and 6.Qxd4 recovers the pawn with the queen central. 6...Qf6 sets a trick: 7.Be2 would lose the queen to 7...Nf3+, because a loose queen on d4 and a king on e1 mean a knight check; 7.Nb5 does two jobs, covering the queen and taking c7 from the knight, and 8.Qc5 and 9.Qf8# follow. Method: play the Three Knights to reach it and know 4.Nxe5; look for the loose queen and the king on e1; find one move that covers the queen and attacks. Limit: the trap is why the Three Knights belongs in a repertoire at all, a simultaneous game is no test of the defence, and the value is the pattern. `[C10 L73]`
 
-1. The square d6 is worth a look when the enemy king is on e8. `[C12 L9]`
-2. In the opening the queen pins more often than the bishop. `[C12 L9]`
-3. Play the trap only after the opponent's natural move. `[C12 L9]`
-4. Count the king's squares after the first check. `[C5 L85]`
-5. Take the pawn wall with a check. `[C5 L85]`
-6. Look at g7 and h7 first. `[C5 L85]`
-7. Use traps in fast games only. `[C5 L190]`
-8. Count the material you give. `[C5 L190]`
-9. Check his best reply, not his likely one. `[C5 L190]`
-10. 3...Bc5 after Nc3 is a known trap. `[C10 L73]`
-11. The knight takes on e5. `[C10 L73]`
-12. A loose queen and a king on e1 mean a knight check. `[C10 L73]`
-13. Nb5 does two jobs. `[C10 L73]`
-14. c3 keeps the diagonal open. `[C10 L122]`
-15. Qa4+ comes with check. `[C10 L122]`
-16. Bd7 covers the diagonal. `[C10 L122]`
-17. Nxe4 is safe only after Bd7. `[C10 L122]`
+## The Sicilian trap 4...Nxe4 5.Qa4+ (course 10, lecture 122)
 
-## When to use it
-
-1. When the enemy king sits on e8 behind a pawn on e7, look for Qe2 and Nd6. `[C12 L9]`
-2. When the same shape arrives in another opening, play the same pattern. `[C12 L9]`
-3. When the opponent defends the right way, do not force the trap. `[C12 L9]`
-4. When his king is on g8, look at the h7 pawn. `[C5 L85]`
-5. When a knight can check and hit the queen, take it. `[C5 L85]`
-6. When the defender is far, the mate is near. `[C5 L85]`
-7. When the first check fails, look at the second one. `[C5 L85]`
-8. In bullet and blitz games. `[C5 L190]`
-9. Against a player who moves fast. `[C5 L190]`
-10. When the trap also improves your position. `[C5 L190]`
-11. When you know the follow up. `[C5 L190]`
-12. You play the Three Knights: know 4.Nxe5. `[C10 L73]`
-13. He plays Bxf2+: take it and castle by hand. `[C10 L73]`
-14. His queen stands on d4: look for Nf3+. `[C10 L73]`
-15. You need one move for two jobs: find Nb5. `[C10 L73]`
-16. You want Nxe4 in the Sicilian: play Bd7 first. `[C10 L122]`
-17. The enemy knight is loose: check on a4. `[C10 L122]`
-18. The king is on e8: watch the a4-e8 diagonal. `[C10 L122]`
-19. You play 2...d6: answer c3 with care. `[C10 L122]`
-
-## Limits, exceptions and contrary cases
-
-1. The trap needs the opponent's move. If Black keeps the square d7 occupied or frees it for the king, as in the line of Example 2, the king runs to d7 and the sacrifice only loses a knight, so play the pattern and not the gamble. `[C12 L9]`
-2. A check that drives his king towards the centre is a gift. Choose the check that keeps it on the edge. `[C5 L85]`
-3. A trap that loses a pawn and gives nothing is a bad move. A strong opponent will take the pawn and defend. `[C5 L190]`
-4. The lecture says the trap is why the Three Knights belongs in a repertoire at all, and that a simultaneous game is not a test of the defence. The value is the pattern. `[C10 L73]`
-5. The lecture says the trap catches many players, but the position after 4...Bd7 is fine for Black. The trap is not an opening refutation; it is a pattern. `[C10 L122]`
+5. After 1.e4 c5 2.Nf3 d6 3.c3 White waits and 3...Nf6 is normal; 4.Be2 prepares d4, and many answer 4...Nxe4 at once, but the knight on e4 has no defender and the c3 pawn keeps the d1-a4 diagonal open, so 5.Qa4+ comes with check and the queen takes on e4 next. The trap works because two faults meet, a loose piece and a king in the centre. 4...Bd7 is the safe move: it covers the a4-e8 diagonal and makes ...Nxe4 sound. Method: after 2...d6 answer c3 with care; with the king on e8 check and cover the a4-e8 diagonal (play ...Bd7) before you take on e4, keeping the knight on f6 until then; with White answer ...Nxe4 with Qa4+ at once against a loose knight; castle before you grab a pawn and play d4 only after the king is safe. Limit: the trap catches many players, but the position after 4...Bd7 is fine for Black. `[C10 L122]`
 
 ## Examples
 

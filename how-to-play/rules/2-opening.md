@@ -308,99 +308,20 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U112](../../unified-course/lessons/part-06/U112-opening-traps.md) Opening traps
 
-- A PIN LETS YOU SACRIFICE ON A SQUARE THE PINNED PAWN ATTACKS. `[C12 L9]`
-- THE PIN OFTEN COMES FROM A QUIET QUEEN MOVE. The queen on e2 pins the pawn e7 to the king before the sacrifice is played. `[C12 L9]`
-- BEFORE YOU CALL IT MATE, CHECK EVERY SQUARE THE KING COULD USE. `[C12 L9]`
-- A TRAP NEEDS A MOVE THE OPPONENT WANTS TO PLAY. The trap works when the natural move is the losing one, and other moves are safe. `[C12 L9]`
-- THE SAME PATTERN APPEARS IN DIFFERENT OPENINGS. Recognise the pin and the knight jump, not the opening name. `[C12 L9]`
-- WHEN THE PIN IS MISSING, THE SACRIFICE LOSES. Without the pinned pawn, the pawn simply takes the knight. `[C12 L9]`
-- THE FIRST CHECK TAKES A SQUARE. The second check takes another, and the king runs out of room. `[C5 L85]`
-- A KNIGHT CHECK NEAR THE KING IS WORTH TWO MOVES. It hits the king and another piece. `[C5 L85]`
-- THE PAWN IN FRONT OF THE KING IS THE KEY DEFENDER. Take it with a check when the line allows. `[C5 L85]`
-- THE MATING SQUARE IS OFTEN g7 OR h7. Look at the squares his own pawns block. `[C5 L85]`
-- THE DEFENDER'S PIECE CANNOT REACH THE SQUARE. Check the distance before you count on it. `[C5 L85]`
-- A SACRIFICE ON A GUARDED SQUARE CAN STILL WORK. The defender is pulled to the square and blocks his own king. `[C5 L85]`
-- YOU MUST SEE THE LAST MOVE. The win is in the second or third move, not the first. `[C5 L85]`
-- A TRAP WORKS ONLY ONCE. He must play the natural move, and fast games make that likely. `[C5 L190]`
-- THE TRAP OFTEN GIVES A PAWN. You lose a pawn and he thinks he is better. `[C5 L190]`
-- THE QUEEN CHECK IS THE POINT. The trap works because the check comes with a double attack. `[C5 L190]`
-- A STRONG PLAYER WILL SEE IT. Keep traps for fast games and weak players. `[C5 L190]`
-- IT IS A WEAKNESS OF THE LAST MOVE. His last move left the square open. `[C5 L190]`
-- THE MATE COMES FIRST. If the trap mates, the pawn does not matter. `[C5 L190]`
-- HAVE A PLAN WHEN IT FAILS. Check your position after the reply too. `[C5 L190]`
-- 3.Nc3 against 2...Nc6 offers the Four Knights, but 3...Bc5 runs into a trap: 4.Nxe5 wins a pawn and the centre. `[C10 L73]`
-- The pawn on e5 did two jobs. It controlled d4 and it stopped e4. `[C10 L73]`
-- If 4...Bxf2+ then 5.Kxf2, and White has the bishop pair and can castle by hand. `[C10 L73]`
-- 5.d4 hit the bishop on c5, and 6.Qxd4 kept the queen in the centre with the pawn recovered. `[C10 L73]`
-- 6...Qf6 set a trick: 7.Be2 would lose the queen to 7...Nf3+, because the queen on d4 was loose and the king stood on e1. `[C10 L73]`
-- 7.Nb5 covered the queen and took c7 from the knight. 8.Qc5 and 9.Qf8# followed. `[C10 L73]`
-- A pawn on e5 does two jobs; take it when you can. `[C10 L73]`
-- A bishop on c5 invites d4 with tempo. `[C10 L73]`
-- A loose queen and a king on e1 mean a knight check. `[C10 L73]`
-- One move can cover the queen and attack. `[C10 L73]`
-- After 1.e4 c5 2.Nf3 d6 3.c3 White waits, and the routine 3...Nf6 is normal. `[C10 L122]`
-- 4.Be2 prepares d4, and many players answer 4...Nxe4 at once. `[C10 L122]`
-- The knight on e4 has no defender, and the pawn on c3 keeps the d1-a4 diagonal open. `[C10 L122]`
-- 5.Qa4+ wins the knight: the check comes first and the queen takes on e4 next. `[C10 L122]`
-- 4...Bd7 is the safe move: it covers the a4-e8 diagonal and makes 4...Nxe4 sound. `[C10 L122]`
-- The lecture says the trap works because two faults meet: a loose piece and a king in the centre. `[C10 L122]`
-- A pawn on c3 opens the a4-e8 diagonal. `[C10 L122]`
-- Do not take on e4 before the diagonal is covered. `[C10 L122]`
-- Qa4+ wins a loose knight on e4. `[C10 L122]`
-- A trap is a pattern, not a forced win. `[C10 L122]`
+- A trap needs a move the opponent wants to play: it works when his natural move is the losing one (often a weakness his last move left open) while other moves are safe, so find his natural reply, set the trap that punishes it and play it only after that natural move. A trap works only once and a strong player will see it, so keep traps for fast games (bullet and blitz) and players who move fast; check his best reply, not his likely one, and do not force the trap when he defends the right way. A trap often gives a pawn and he thinks he is better: count the material you give and check it after the trap; if the trap mates the pawn does not matter, but a trap that loses a pawn and gives nothing is a bad move, because a strong opponent takes the pawn and defends. Set traps that also improve your position, know the follow-up, and have a plan when it fails: check your position after his reply and play on if he finds the defence. A trap is a pattern, not a forced win or an opening refutation (the positions after the correct defence are fine), so recognise the pattern rather than the opening name, play the same pattern when the same shape arrives in another opening, and play the pattern, not the gamble. `[C12 L9, C5 L190, C10 L122]`
+- A pin lets you sacrifice on a square the pinned pawn attacks: a knight may land on a square guarded by a pinned pawn, because that pawn may not move. The pin often comes from a quiet queen move (in the opening the queen pins more often than the bishop): Qe2 pins e7 to the king before the sacrifice. Method: find an enemy king still behind its own pawn on the e-file, put your queen on that file, keep a knight ready to jump beside the pawn (with the king on e8 behind e7 look at d6, i.e. Qe2 and Nd6), wait for the natural developing move, then play the knight and check every escape square, since the king is often boxed by its own bishop, queen and knight. When the pin is missing the sacrifice loses, because the pawn simply takes the knight; and if Black keeps d7 occupied or frees it for the king, as in the line of Example 2, the king runs to d7 and the sacrifice only loses a knight. `[C12 L9]`
+- The first check takes a square, the second takes another, and the king runs out of room: count the king's squares after the first check, note the square it must use and bring a second piece there; when the first check fails, look at the second, because the win is in the second or third move and you must see the last move. A knight check near the king is worth two moves when it hits the king and another piece (take it when it hits the queen). The pawn in front of the king is the key defender: take the pawn wall with a check when the line allows (with his king on g8 look at h7), and look at g7 and h7 first, the squares his own pawns block. A sacrifice on a guarded square can still work, pulling the defender onto the square to block his own king. Check the distance of his defending piece before you count on it: when the defender is far, the mate is near. A check that drives his king to the centre is a gift, so choose the check that keeps it on the edge. `[C5 L85]`
+- After 3.Nc3 against 2...Nc6 (the Three Knights, offering the Four Knights) 3...Bc5 is a known trap: 4.Nxe5 wins a pawn and the centre, because the e5 pawn did two jobs, controlling d4 and stopping e4, and taking it removes both (take it when you can). If 4...Bxf2+ 5.Kxf2, White has the bishop pair and castles by hand. 5.d4 hits the c5 bishop with tempo (a bishop on c5 invites d4) and 6.Qxd4 recovers the pawn with the queen central. 6...Qf6 sets a trick: 7.Be2 would lose the queen to 7...Nf3+, because a loose queen on d4 and a king on e1 mean a knight check; 7.Nb5 does two jobs, covering the queen and taking c7 from the knight, and 8.Qc5 and 9.Qf8# follow. Method: play the Three Knights to reach it and know 4.Nxe5; look for the loose queen and the king on e1; find one move that covers the queen and attacks. Limit: the trap is why the Three Knights belongs in a repertoire at all, a simultaneous game is no test of the defence, and the value is the pattern. `[C10 L73]`
+- After 1.e4 c5 2.Nf3 d6 3.c3 White waits and 3...Nf6 is normal; 4.Be2 prepares d4, and many answer 4...Nxe4 at once, but the knight on e4 has no defender and the c3 pawn keeps the d1-a4 diagonal open, so 5.Qa4+ comes with check and the queen takes on e4 next. The trap works because two faults meet, a loose piece and a king in the centre. 4...Bd7 is the safe move: it covers the a4-e8 diagonal and makes ...Nxe4 sound. Method: after 2...d6 answer c3 with care; with the king on e8 check and cover the a4-e8 diagonal (play ...Bd7) before you take on e4, keeping the knight on f6 until then; with White answer ...Nxe4 with Qa4+ at once against a loose knight; castle before you grab a pawn and play d4 only after the king is safe. Limit: the trap catches many players, but the position after 4...Bd7 is fine for Black. `[C10 L122]`
 
 ## [U114](../../unified-course/lessons/part-06/U114-opening-light-dark.md) Light and dark squares in the opening
 
-- 1.e4 e6 2.d4 g6 3.Bd3 Bg7 4.Be3 c5 5.c3 cxd4 6.cxd4 Nc6 gave Black the dark squares and a slow game. `[C10 L93]`
-- 7.Ne2 Nge7 8.0-0 0-0 9.Nbc3 d5 10.e5 f6 11.f4 kept the centre closed. `[C10 L93]`
-- The lecture says White missed 10.dxc5 here. After 10...Bxb2 11.Nd2 the dark bishop goes, and Black has no defender for the dark squares. `[C10 L93]`
-- 12...fxe5 13.fxe5 a6 14.Qd2 Nb4 15.Bg5 Nxd3 16.Qxd3 left White with the dark-square pressure. `[C10 L93]`
-- 17.Qh3 Qe8 18.Ng3 Rc8 19.Rxf8+ Qxf8 20.Rf1 Qe8 and 21.Qh4 22.Bf6 23.Rxg7 broke through. `[C10 L93]`
-- 27.Qh6 Kh8 28.Rxg7 and 30.Qxg7+ 31.Bxg7+ traded into a king and pawn ending, and 36.a3 kept the road open until 39.Kxb3. `[C10 L93]`
-- A double fianchetto with g6 leaves dark squares weak. `[C10 L93]`
-- Trade the bishop that guards them. `[C10 L93]`
-- Keep pawns flexible until the king is safe. `[C10 L93]`
-- In the ending, keep an entry square for the king. `[C10 L93]`
-- 1.d4 d5 2.e3 e6 3.Bd3 c6 4.Nf3 Bd6 5.Nbd2 f5 is a quiet setup, and the lecture says it still controls the central squares. `[C10 L98]`
-- 6.c4 Qf6 7.b3 Nh6 8.Bb2 0-0 9.Qc2 Nd7 10.h3 g6 was the panic move the lecture points to. `[C10 L98]`
-- 10...g6 left the dark squares open after 11.0-0-0 e5 12.dxe5 Nxe5 13.cxd5. `[C10 L98]`
-- 13...cxd5 14.Nc4 dxc4 15.Bxc4+ Nhf7 16.Rxd6 gave the piece back with the attack. `[C10 L98]`
-- 18...Be6 19.Rd7 Bxd7 20.Nxd7 Rfc8 21.Qc3 Rxc4 22.bxc4 left the king without defenders. `[C10 L98]`
-- 22.Nd6 23.Qh8+ Kf7 24.Ne5+ Ke6 25.Qxa8 ended it. `[C10 L98]`
-- A quiet setup still needs the centre. `[C10 L98]`
-- g6 near your king needs care. `[C10 L98]`
-- Trade the defender of the dark squares. `[C10 L98]`
-- One open diagonal can decide a game. `[C10 L98]`
-- 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5 d6 6.Nxg4 Be7 is the King's Gambit. `[C10 L124]`
-- 7...Bxh4+ gave up the dark-square bishop, and Black already had dark squares open near the king. `[C10 L124]`
-- 8.Nf2 Bxf2+ 9.Kxf2 Nf6 10.Nc3 Qe7 11.Bxf4 left White with the bishop pair and the open f-file. `[C10 L124]`
-- 11...Nxe4+ gave up a developed piece with the king still on e8. `[C10 L124]`
-- 13.Bb5+ Kf8 14.Bh6+ Kg8 15.Rh5 Bf5 16.Qd2 Bg6 17.Re1 Qg4 18.Re8# ended the game. `[C10 L124]`
-- The lecture says giving up a bishop without a counterpart leaves you weak on that colour for the rest of the game. `[C10 L124]`
-- A bishop without a counterpart dominates its colour. `[C10 L124]`
-- Do not give up the bishop that covers your king. `[C10 L124]`
-- An open file is worth more than a pawn. `[C10 L124]`
-- Mate on e8 ends a game quickly. `[C10 L124]`
-- 1.e4 e5 2.f4 Bc5 3.Nf3 d6 4.c3 Bg4 is the King's Gambit with the bishop out early. `[C10 L125]`
-- 5.Bc4 Nf6 6.fxe5 Bxf3 7.Qxf3 dxe5 gave White the bishop on c4 without a counterpart. `[C10 L125]`
-- 5...Nf6 was the mistake; 5...Nc6 held f7 and kept the bishop pair. `[C10 L125]`
-- 7.Qxf3 and the bishop on c4 made e6 and f7 weak, and 17.d4 opened the centre. `[C10 L125]`
-- 22.exf5 Rxf5 23.Nb6+ cxb6 and 24.Be6 pinned the queen on d7. `[C10 L125]`
-- 28.Bxd7+ Rxd7 29.d5 Nc6 30.dxc6 Rxe3 31.cxd7+ Kb8 32.Rxc7 ended the game. `[C10 L125]`
-- A bishop without a counterpart is a long-term weapon. `[C10 L125]`
-- Do not play Bg4 while f7 needs a defender. `[C10 L125]`
-- Weak light squares follow a light bishop trade. `[C10 L125]`
-- A passed pawn on the seventh rank wins. `[C10 L125]`
-- 1.e4 c5 2.Nc3 e6 3.Nf3 d5 4.Bb5+ is a reversed Nimzo-Indian with a tempo for White. `[C10 L136]`
-- The lecture says White should castle first and wait for d4, then take on c6 to fix the pawns and grip the dark squares. `[C10 L136]`
-- In the game 5.exd5 exd5 6.d4 was too forcing, with no plan behind the moves. `[C10 L136]`
-- The bishop on c8 then had a future, and the knight came to d4 with tempo on the queen. `[C10 L136]`
-- The lecture says the position after the opening was passive for White and pleasant for Black. `[C10 L136]`
-- The game was lost after forcing moves won material for Black. `[C10 L136]`
-- A bishop trade can buy a colour complex. `[C10 L136]`
-- Understand a move before you memorize it. `[C10 L136]`
-- Forcing moves without a plan help the opponent. `[C10 L136]`
-- A bad bishop is a target you can keep bad. `[C10 L136]`
+- A bishop without a counterpart dominates its colour and is a long-term weapon, so a bishop trade can buy a colour complex: do not give up the bishop that covers your king or its weak squares (a double fianchetto with g6 leaves the dark squares weak; weak light squares follow a light-bishop trade; do not play ...Bg4 while f7 needs a defender), and trade the opponent's bishop that guards his weak squares, while a bad enemy bishop is a target you keep bad. A quiet setup still needs the centre, and ...g6 near your king needs care; keep pawns flexible until the king is safe; one open diagonal can decide a game and an open file is worth more than a pawn. Forcing moves without a plan help the opponent: understand a move before you memorize it. In the ending keep an entry square for the king; a passed pawn on the seventh rank wins, and mate on e8 ends a game quickly. `[C10 L93, C10 L98, C10 L124, C10 L125, C10 L136]`
+- 1.e4 e6 2.d4 g6 3.Bd3 Bg7 4.Be3 c5 5.c3 cxd4 6.cxd4 Nc6 gave Black the dark squares and a slow game; 7.Ne2 Nge7 8.0-0 0-0 9.Nbc3 d5 10.e5 f6 11.f4 kept the centre closed. White missed 10.dxc5 (dxc5 hits b2 and the dark squares; Morphy's c3 was a let-off and engines give dxc5 as the punishment): after 10...Bxb2 11.Nd2 the dark bishop goes and Black has no defender of the dark squares. 12...fxe5 13.fxe5 a6 14.Qd2 Nb4 15.Bg5 Nxd3 16.Qxd3 left White the dark-square pressure (Nf5 is a strong knight here); 17.Qh3 Qe8 18.Ng3 Rc8 19.Rxf8+ Qxf8 20.Rf1 Qe8 and 21.Qh4, 22.Bf6, 23.Rxg7 broke through, Rxg7 removing the last guard; 27.Qh6 Kh8 28.Rxg7 and 30.Qxg7+ 31.Bxg7+ traded into a king and pawn ending, where 36.a3 kept the king's road open until 39.Kxb3. Method: when he plays ...g6 take on c5 with the pawn when the bishop can take back, trading the dark bishop on b2 that guards his dark squares; keep the centre closed when you have the space and, when he blocks the centre, push on the side where you have more pawns (the kingside); take on f8 to remove a defender; in a king and pawn ending keep the road open. The game still shows the cost of a king with weak dark squares. `[C10 L93]`
+- 1.d4 d5 2.e3 e6 3.Bd3 c6 4.Nf3 Bd6 5.Nbd2 f5 is a quiet setup that still controls the central squares (build the centre with d4, e3 and Bd3); 6.c4 Qf6 7.b3 Nh6 8.Bb2 0-0 9.Qc2 Nd7 10.h3 g6 was the panic move, leaving the dark squares open after 11.0-0-0 e5 12.dxe5 Nxe5 13.cxd5. 13...cxd5 14.Nc4 dxc4 15.Bxc4+ Nhf7 16.Rxd6 gave the piece back with the attack, the knight sacrifice on c4 opening the c4 bishop; 18...Be6 19.Rd7 (the key move against passive rooks) Bxd7 20.Nxd7 Rfc8 21.Qc3 Rxc4 22.bxc4 left the king without defenders, and 22.Nd6, 23.Qh8+ (winning the rook) Kf7 24.Ne5+ Ke6 25.Qxa8 ended it. Method: do not play ...g6 when the dark squares are your defence; when his king castled short look at the dark squares; open the queenside with c4 and cxd5 and open the diagonal of the b2 bishop; put the rook on d7 and finish with the queen on h8 when he has no defenders. Limit: the opening was reasonable until ...g6, Black could have played ...Qe7 instead, and the dark squares were the whole difference. `[C10 L98]`
+- 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5 d6 6.Nxg4 Be7 is the King's Gambit; 7...Bxh4+ gave the dark-square bishop for a pawn when Black already had dark squares open near the king, and giving up a bishop without a counterpart leaves you weak on that colour for the rest of the game. 8.Nf2 Bxf2+ 9.Kxf2 Nf6 10.Nc3 Qe7 11.Bxf4 left White the bishop pair and the open f-file; 11...Nxe4+ gave up a developed piece with the king still on e8; 13.Bb5+ Kf8 14.Bh6+ Kg8 15.Rh5 (covering h4 and hitting g5) Bf5 16.Qd2 Bg6 17.Re1 Qg4 18.Re8# finished. Method: with your king on e8 keep the bishop on f8 and do not take on h4 with it; keep the dark bishop if your pawns are on dark squares; take a knight on e4 only if the queen is safe, and meet ...Nxe4 with Qh5 and Bb5+; cover h4 before you allow ...Qh4+; with the bishop pair open the centre; use the open h-file and e-file for the rooks and mate on e8 with the bishop on h6. Limit: Black was lost anyway after 7...Bxh4+ because of the dark squares, White had only a small edge earlier after ...Nf6, and the bishop trade was the decisive fault. `[C10 L124]`
+- 1.e4 e5 2.f4 Bc5 3.Nf3 d6 4.c3 Bg4 brings the bishop out early; 5.Bc4 Nf6 (the mistake: 5...Nc6 held f7 and kept the bishop pair) 6.fxe5 Bxf3 7.Qxf3 dxe5 lost the bishop for a knight and gave White the c4 bishop without a counterpart; with the queen on f3, e6 and f7 were weak, and 17.d4 opened the centre and the c-file. 22.exf5 Rxf5 23.Nb6+ cxb6 24.Be6 pinned the queen on d7, and 28.Bxd7+ Rxd7 29.d5 Nc6 30.dxc6 Rxe3 31.cxd7+ Kb8 32.Rxc7 ended it. Method: do not play ...Bg4 before the knight is on c6, and hold f7 with ...Nc6, not ...Nf6; keep the bishop pair, and the light bishop when your pawns are on dark squares; keep your c4 bishop; play d4 to open the centre; use the pin on d7 with the bishop on e6; push a passed pawn to the seventh rank. Limit: 4...Bg4 looked active and was a liability, and White may simply be winning after 7.Qxf3, so the fault was serious, not small. `[C10 L125]`
+- 1.e4 c5 2.Nc3 e6 3.Nf3 d5 4.Bb5+ is a reversed Nimzo-Indian with a tempo for White, the check provoking a weakness. White should castle first and wait for ...d4, then take on c6 to fix the pawns and grip the dark squares, giving up the bishop pair for them and keeping the c8 bishop bad and out of the game. In the game 5.exd5 exd5 6.d4 was too forcing with no plan: the c8 bishop then had a future, the knight came to d4 with tempo on the queen, the position after the opening was passive for White and pleasant for Black, and forcing moves then won material for Black. Method: castle before you open the centre and wait for ...d4 before Bxc6+; with the bishop pair keep the dark squares; do not play forcing moves without a plan; know the idea of a line, not only the move. Limit: the game was a painful loss and the plan came later from study; taking on c6 at once is worse, so the move order matters. `[C10 L136]`
 
 ## [U115](../../unified-course/lessons/part-06/U115-opening-pawn-structures.md) Opening structures: what the pawn moves decide
 
