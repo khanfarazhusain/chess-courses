@@ -780,84 +780,39 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U078](../../unified-course/lessons/part-05/U078-mate-legal.md) Legal's trap and Legal's mate
 
-- THE TRAP IS OLD. Legal played it in 1750, and it still works. `[C5 L109]`
-- HIS PIN IS RELATIVE. The knight may move, and the pin does not hold it. `[C5 L109]`
-- THE ANSWER IS A QUEEN SACRIFICE. The queen goes and the mate follows. `[C5 L109]`
-- HIS CAPTURE OPENS YOUR LINES. The queen leaves the diagonal, and the bishop then sees f7. `[C5 L109]`
-- THE MATE IS PURE. Each attacking piece covers one square, and none covers two. `[C5 L109]`
-- ONE IN A HUNDRED. The move rarely works, and you must check it every time. `[C5 L109]`
-- THE LESSON IS AWARENESS. Keep the option open, and calculate it. `[C5 L109]`
-- THE KNIGHT IS PINNED, SO IT IS NOT DEAD. A relative pin does not stop the knight from moving. `[C5 L228]`
-- EXAMINE THE PINNED PIECE. A pin that is only relative is only relative. `[C5 L228]`
-- THE KNIGHT GOES TO E5. It takes a pawn and offers the queen. `[C5 L228]`
-- THE QUEEN IS GIVEN FOR TWO CHECKS. The gift buys the mating attack. `[C5 L228]`
-- THE BISHOP COMES TO F7. That check drives the king to e7. `[C5 L228]`
-- THE KNIGHT MATES ON D5. The second knight and the bishop take the escape squares. `[C5 L228]`
-- BE REBELLIOUS AGAINST A PIN. The lecture urges you to look at the pinned piece's moves. `[C5 L228]`
+- The trap is old: Legal played it in 1750 and it still works. His pin is relative: the pinned knight may still move (the knight is pinned, so it is not dead), so examine the pinned piece and ask what it can still do; be rebellious against a pin. The knight goes to e5 (taking a pawn and offering the queen), and the answer to his capture is a queen sacrifice (the queen is given for two checks, buying the mating attack): his capture opens your lines, the queen leaving the diagonal so the bishop sees f7; the bishop check on f7 drives the king to e7, and the knight mates on d5 (the second knight and the bishop take the escape squares). The mate is pure: each attacking piece covers one square, none covers two. One in a hundred: the move rarely works and you must check it every time; the lesson is awareness: keep the option open and calculate it. `[C5 L109, C5 L228]`
+- Procedure: note the pin on your knight (when his bishop pins it on f6, look at e5 and at his f7 square), find the knight sacrifice on e5 and the check the pin does not stop; give the queen, not the knight, and give the bishop check on f7; if he takes the queen calculate the mate and check each square round his king once (when the mate is pure, count the squares); if he does not take, keep the piece you won (and when the trap fails keep the extra pawn); mate with the knight. Count the checks after the sacrifice and keep a knight ready for d5 or f7. Use it when his king must move to e7 (look for the knight check), your knight is pinned by a bishop, his king has not castled, two knights can reach his king, and in fast games against a careless pin. `[C5 L109, C5 L228]`
+- Limits: the sacrifice loses when his king has a flight square (count his king's squares before giving the queen) or when his queen can take the knight with check; count his replies. `[C5 L109, C5 L228]`
 
 ## [U079](../../unified-course/lessons/part-05/U079-mate-lolli.md) Lolli's mate
 
-- THE QUEEN MATES ON G7. She gives the final check beside the king. `[C5 L229]`
-- A PAWN ON F6 GUARDS HER. The pawn does the supporting work. `[C5 L229]`
-- THE PAWN IS A REAL WEAPON. The lecture says the f-pawn is dangerous near his king. `[C5 L229]`
-- KEEP THE PAWN LURKING. A pawn that waits can mate later. `[C5 L229]`
-- IT IS NAMED AFTER LOLLI. Giambattista Lolli, 1698 to 1769, wrote on the game. `[C5 L229]`
-- THE SHAPE IS SIMPLE. Queen and one pawn are enough. `[C5 L229]`
-- DO NOT PUSH THE PAWN TOO EARLY. The lecture prefers to keep it for the attack or the endgame. `[C5 L229]`
+- The queen mates on g7, giving the final check beside the king, and a pawn on f6 guards her, doing the supporting work. The pawn is a real weapon (the lecture says the f-pawn is dangerous near his king): keep it lurking, since a pawn that waits can mate later, and do not push it too early, preferring to keep it for the attack or the endgame. It is named after Giambattista Lolli (1698 to 1769), who wrote on the game; the shape is simple, queen and one pawn. `[C5 L229]`
+- Procedure: find the square beside his king (g7), see which pawn can guard it (look for a pawn that guards g7), clear the other squares with a sacrifice, counting his king's squares, mate with the queen; keep the f-pawn back until it helps. Use it when your f-pawn is near his king, his king has castled short, his own pawns block him, and you attack on the kingside. Limit: the pawn must be safe and the queen guarded; if his king can take the pawn or the queen, the mate is not there. `[C5 L229]`
 
 ## [U080](../../unified-course/lessons/part-05/U080-mate-maxlange.md) Max Lange's mate
 
-- THE BISHOP AND QUEEN COOPERATE. The bishop takes the escape squares and the queen gives the mate. `[C5 L230]`
-- THE BISHOP ALSO SUPPORTS HER. It guards the queen's square. `[C5 L230]`
-- A DEFLECTION COMES FIRST. A knight check pulls his queen away from the mating square. `[C5 L230]`
-- THE QUEEN MUST NOT BE ATTACKED. His queen must not reach her. `[C5 L230]`
-- THE MATE IS OFTEN ON THE EDGE. The queen mates beside the corner. `[C5 L230]`
-- IT COMES FROM FORCING MOVES. Checks and captures lead to it. `[C5 L230]`
-- PRACTICE THE SHAPE. Bishop and queen together are a team. `[C5 L230]`
+- The bishop takes the escape squares and the queen gives the mate; the bishop also supports her, guarding the queen's square. A deflection comes first: a knight check pulls his queen away from the mating square; his queen must not reach your queen. The mate is often on the edge, the queen mating beside the corner, and it comes from forcing moves, checks and captures. Practise the shape: bishop and queen together are a team. `[C5 L230]`
+- Procedure: find the bishop's diagonal to his king and put the bishop on the long diagonal, deflect his queen or knight (pull his defender away with check), check the queen's square is safe, bring the queen to the mating square, mate and count his replies. Use it when your bishop points at his corner, his queen guards the mating square, a knight check gains a tempo, and his king has few squares. Limit: the queen is lost if his queen can take her; deflect that queen first, or pick another square. `[C5 L230]`
 
 ## [U081](../../unified-course/lessons/part-05/U081-mate-mayet.md) Mayet's mate
 
-- THE ROOK CHECKS AND THE BISHOP GUARDS. That is the pattern. `[C5 L231]`
-- HIS KING IS SHORT OF SQUARES. That is the engine of the mate. `[C5 L231]`
-- A QUEEN SACRIFICE COMES FIRST. It deflects his queen or rook. `[C5 L231]`
-- THE KILLER SQUARE IS BESIDE HIM. Name it and aim at it. `[C5 L231]`
-- IT IS A SUPPORT MATE TOO. One piece checks, one piece guards. `[C5 L231]`
-- NO POSITIONAL PLAY IS NEEDED. When the mate is there, take it. `[C5 L231]`
-- LOOK FOR IT WHEN HE IS BOXED. A king with few squares is the sign. `[C5 L231]`
-- THE BISHOP HITS HIS QUEEN. That threat asks him a question. `[C5 L232]`
-- THE BISHOP GOES TO F6. It breaks the pawns round his king. `[C5 L232]`
-- THE ROOK COMES TO THE H-FILE. It checks the king from the side. `[C5 L232]`
-- THE PAWN IN FRONT IS A WALL. His own pawn blocks his escape. `[C5 L232]`
-- THE PIN IS NOT REAL. A relative pin does not hold the piece. `[C5 L232]`
-- THE ROOKS DOUBLE UP. Two rooks beat one defender. `[C5 L232]`
-- THE MATE NEEDS NO EXTRA PIECE. Rook and bishop are enough. `[C5 L232]`
+- The rook checks and the bishop guards: a support mate too, one piece checking, one guarding. His king is short of squares, the engine of the mate (look for it when he is boxed); the killer square is beside him, so name it and aim at it. A queen sacrifice comes first, deflecting his queen or rook; no positional play is needed, and when the mate is there, take it. `[C5 L231]`
+- The second pattern: the bishop hits his queen, a threat that asks him a question; the bishop goes to f6, breaking the pawns round his king; the rook comes to the h-file and checks the king from the side; the pawn in front is a wall (his own pawn blocks his escape); the pin is not real (a relative pin does not hold the piece); the rooks double up, two beating one defender; the mate needs no extra piece, rook and bishop being enough. `[C5 L232]`
+- Procedure: note his king's few squares, find the mating square (the square beside his king), deflect the piece that guards it with a sacrifice, check the guard on your rook, mate with the supported rook; break the pawns with the bishop, bring the rook to the file, double the rooks if he defends, mate beside his king. Watch for a bishop hitting his queen and for the pawns in front of his king, and count the guards on the rook's square. Use it when his king is on the edge, or has moved the pawns in front; his queen guards the mating square; rook and bishop work together; your bishop attacks his queen; a rook can reach the h-file; his defender is pinned; and he has no time to defend. `[C5 L231, C5 L232]`
+- Limits: the sacrifice is wasted if the guard is not really pulled away, so count the guards on the mating square first; the attack fails if he can give the king a flight square with a pawn move, so count his pawn moves first. `[C5 L231, C5 L232]`
 
 ## [U082](../../unified-course/lessons/part-05/U082-mate-morphy.md) Morphy's mate
 
-- THE PICTURE: his king in the CORNER, one square beside it occupied by HIS OWN PAWN (h7 for a king on h8), a guard piece of yours on the file, and your BISHOP delivering the mate on the diagonal (L12, L16). `[C1 L106]`
-- THE GUARD IS USUALLY A ROOK, and the queen can be the hunter instead of the bishop: the guard's job never changes - it takes the square the bishop does not cover (L31, L51). `[C1 L106]`
-- THE METHOD IS TWO MOVES: the guard checks on the file or the g-file, forcing the king into the corner, and the hunter takes the square on the diagonal (L41, L22). `[C1 L106]`
-- IT SURVIVES WITHOUT HIS PAWN: a knight or a rook of yours on that square plays the same role, and his own rook blocking it works too (L37, L62). `[C1 L106]`
-- THE VARIANT OUT OF THE CORNER: he can be trapped between two of his own pieces - the lecture mates a king on h7 between his pawn and his rook (L13, L19). `[C1 L106]`
-- THE REAL WORK IS AGAIN THE LINE: a pawn or a piece on your bishop's diagonal must go first, and the lecture does it by sacrifice or by INTERFERENCE (L38, L72). `[C1 L106]`
-- AND THE QUEEN'S DEFENCE OF THE MATE SQUARE IS THE OTHER PROBLEM: cut it with a piece, not by trading queens (L37, L75). `[C1 L106]`
-- THE BISHOP GIVES THE CHECK. That is the mark of this pattern. `[C5 L233]`
-- THE ROOK TAKES THE SQUARES. It controls the escapes beside the king. `[C5 L233]`
-- HIS OWN PAWN CONTAINS HIM. One of his pawns blocks a square. `[C5 L233]`
-- THE OPERA MATE IS DIFFERENT. There the rook checks and the bishop guards. `[C5 L233]`
-- THE TWO NAMES ARE OFTEN CONFUSED. The lecture tells them apart. `[C5 L233]`
-- THE PATTERN IS OLD AND FAMOUS. It comes from Morphy's games. `[C5 L233]`
-- KNOW THE DIFFERENCE AND YOU SEE BOTH. The checking piece is the key. `[C5 L233]`
+- The picture: his king in the corner, one square beside it occupied by his own pawn (h7 for a king on h8), a guard piece of yours on the file, and your bishop delivering the mate on the diagonal [L12, L16]. The bishop gives the check (the mark of this pattern; the checking piece is the key), the rook takes the squares, controlling the escapes beside the king, and his own pawn contains him, blocking a square. The guard is usually a rook, and the queen can be the hunter instead of the bishop: the guard's job never changes, taking the square the bishop does not cover [L31, L51]. It is old and famous, from Morphy's games. `[C1 L106, C5 L233]`
+- The opera mate is different: there the rook checks and the bishop guards; the two names are often confused and the lecture tells them apart; know the difference and you see both. `[C5 L233]`
+- The method is two moves: the guard checks on the file or the g-file, forcing the king into the corner, and the hunter takes the square on the diagonal [L41, L22]. It survives without his pawn: a knight or rook of yours on that square plays the same role, and his own rook blocking it works too [L37, L62]. The variant out of the corner: he can be trapped between two of his own pieces; the lecture mates a king on h7 between his pawn and his rook [L13, L19]. The real work is again the line: a pawn or piece on your bishop's diagonal must go first, by sacrifice or by interference [L38, L72]; and the queen's defence of the mate square is the other problem: cut it with a piece, not by trading queens [L37, L75]. `[C1 L106]`
+- Procedure: when his king is castled short look at g7/h7 and the diagonal into the corner: the Morphy shape is one guard and one bishop away [L29, L35]; ask which piece can check on the file to force him into the corner, usually the rook, often as a sacrifice [L41, L51]; count the square his own pawn occupies (if gone you need a piece there, a knight the cheapest [L8, L31]); put the rook on the escape line, find the bishop's checking square, clear the diagonal early (the blocking pawn is the first target, takeable with check [L73, L72]), mate with the bishop. Count the squares his pawns block. Use it when your bishop can reach his corner, your rook controls his escapes, his pawns block his own king, and bishop and rook are near him. `[C1 L106, C5 L233]`
+- Limits: a Morphy mate with the corner square free is not a mate; one flight square is enough for him to walk out and your sacrifices are lost [L34, L62]; a hunter that can be captured on the mating square ends the attack [L17]; the mate fails when the rook's square is not covered, so check the rook's guard before the sacrifice. `[C1 L106, C5 L233]`
 
 ## [U083](../../unified-course/lessons/part-05/U083-mate-opera.md) The Opera mate
 
-- THE ROOK GIVES THE CHECK. The bishop guards the rook's square. `[C5 L234]`
-- THE BISHOP TAKES AN ESCAPE. That is its job in this pattern. `[C5 L234]`
-- THE KILLER SQUARE IS ON THE EIGHTH. The rook mates there. `[C5 L234]`
-- A SACRIFICE OPENS THE LINE. The queen or a piece is given. `[C5 L234]`
-- MORPHY'S GAME SHOWS IT. The opera game finished with this mate. `[C5 L234]`
-- TAKE THE PATTERN APART. The pieces and squares matter, not the name. `[C5 L234]`
-- LOOK FOR TWO PIECES ON ONE SQUARE. That is the common square idea. `[C5 L234]`
+- The rook gives the check and the bishop guards the rook's square; the bishop takes an escape, its job in this pattern. The killer square is on the eighth, where the rook mates; a sacrifice (the queen or a piece) opens the line. Morphy's game shows it: the opera game finished with this mate. Take the pattern apart: the pieces and squares matter, not the name; look for two pieces on one square, the common-square idea. `[C5 L234]`
+- Procedure: find the rook's mating square, put the bishop on the line that guards it, count the king's escapes on the back rank, deflect his defender with a sacrifice to clear the line, mate with the rook. Use it when his king is on the back rank, your bishop can guard the mate, a sacrifice clears the rank, and his own pieces block him. Limit: the rook is lost if the bishop cannot guard her; check the diagonal first. `[C5 L234]`
 
 ## [U084](../../unified-course/lessons/part-05/U084-mate-pillsbury.md) Pillsbury's mate
 

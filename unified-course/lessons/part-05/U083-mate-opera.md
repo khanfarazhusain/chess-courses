@@ -8,49 +8,12 @@
 
 **Merges 1 source lesson:** C5 L234 *The Opera Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The rook gives the check. `[C5 L234]`
-- The bishop takes an escape. `[C5 L234]`
-- The killer square is on the eighth. `[C5 L234]`
-- A sacrifice opens the line. `[C5 L234]`
-- Morphy's game shows it. `[C5 L234]`
-- Take the pattern apart. `[C5 L234]`
-- Look for two pieces on one square. `[C5 L234]`
+## The opera mate
 
-## The concept, point by point
-
-1. THE ROOK GIVES THE CHECK. The bishop guards the rook's square. `[C5 L234]`
-2. THE BISHOP TAKES AN ESCAPE. That is its job in this pattern. `[C5 L234]`
-3. THE KILLER SQUARE IS ON THE EIGHTH. The rook mates there. `[C5 L234]`
-4. A SACRIFICE OPENS THE LINE. The queen or a piece is given. `[C5 L234]`
-5. MORPHY'S GAME SHOWS IT. The opera game finished with this mate. `[C5 L234]`
-6. TAKE THE PATTERN APART. The pieces and squares matter, not the name. `[C5 L234]`
-7. LOOK FOR TWO PIECES ON ONE SQUARE. That is the common square idea. `[C5 L234]`
-
-## Process: how to apply it
-
-1. Find the rook's mating square. `[C5 L234]`
-2. Put the bishop on the line that guards it. `[C5 L234]`
-3. Deflect his defender with a sacrifice. `[C5 L234]`
-4. Mate with the rook. `[C5 L234]`
-
-## Tips
-
-1. Put the bishop where it guards the rook's square. `[C5 L234]`
-2. Count the king's escapes on the back rank. `[C5 L234]`
-3. Sacrifice to clear the line. `[C5 L234]`
-
-## When to use it
-
-1. When his king is on the back rank. `[C5 L234]`
-2. When your bishop can guard the mate. `[C5 L234]`
-3. When a sacrifice clears the rank. `[C5 L234]`
-4. When his own pieces block him. `[C5 L234]`
-
-## Limits, exceptions and contrary cases
-
-1. The rook is lost if the bishop cannot guard her. Check the diagonal first. `[C5 L234]`
+1. The rook gives the check and the bishop guards the rook's square; the bishop takes an escape, its job in this pattern. The killer square is on the eighth, where the rook mates; a sacrifice (the queen or a piece) opens the line. Morphy's game shows it: the opera game finished with this mate. Take the pattern apart: the pieces and squares matter, not the name; look for two pieces on one square, the common-square idea. `[C5 L234]`
+2. Procedure: find the rook's mating square, put the bishop on the line that guards it, count the king's escapes on the back rank, deflect his defender with a sacrifice to clear the line, mate with the rook. Use it when his king is on the back rank, your bishop can guard the mate, a sacrifice clears the rank, and his own pieces block him. Limit: the rook is lost if the bishop cannot guard her; check the diagonal first. `[C5 L234]`
 
 ## Examples
 

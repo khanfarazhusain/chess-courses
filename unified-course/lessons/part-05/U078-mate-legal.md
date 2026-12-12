@@ -6,75 +6,13 @@
 
 **Merges 2 source lessons:** C5 L109 *Legal'S Trap*; C5 L228 *Legal'S Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The trap is old. `[C5 L109]`
-- His pin is relative. `[C5 L109]`
-- The answer is a queen sacrifice. `[C5 L109]`
-- His capture opens your lines. `[C5 L109]`
-- The mate is pure. `[C5 L109]`
-- One in a hundred. `[C5 L109]`
-- The lesson is awareness. `[C5 L109]`
-- The knight is pinned, so it is not dead. `[C5 L228]`
-- Examine the pinned piece. `[C5 L228]`
-- The knight goes to e5. `[C5 L228]`
-- The queen is given for two checks. `[C5 L228]`
-- The bishop comes to f7. `[C5 L228]`
-- The knight mates on d5. `[C5 L228]`
-- Be rebellious against a pin. `[C5 L228]`
+## Legal's mate
 
-## The concept, point by point
-
-1. THE TRAP IS OLD. Legal played it in 1750, and it still works. `[C5 L109]`
-2. HIS PIN IS RELATIVE. The knight may move, and the pin does not hold it. `[C5 L109]`
-3. THE ANSWER IS A QUEEN SACRIFICE. The queen goes and the mate follows. `[C5 L109]`
-4. HIS CAPTURE OPENS YOUR LINES. The queen leaves the diagonal, and the bishop then sees f7. `[C5 L109]`
-5. THE MATE IS PURE. Each attacking piece covers one square, and none covers two. `[C5 L109]`
-6. ONE IN A HUNDRED. The move rarely works, and you must check it every time. `[C5 L109]`
-7. THE LESSON IS AWARENESS. Keep the option open, and calculate it. `[C5 L109]`
-8. THE KNIGHT IS PINNED, SO IT IS NOT DEAD. A relative pin does not stop the knight from moving. `[C5 L228]`
-9. EXAMINE THE PINNED PIECE. A pin that is only relative is only relative. `[C5 L228]`
-10. THE KNIGHT GOES TO E5. It takes a pawn and offers the queen. `[C5 L228]`
-11. THE QUEEN IS GIVEN FOR TWO CHECKS. The gift buys the mating attack. `[C5 L228]`
-12. THE BISHOP COMES TO F7. That check drives the king to e7. `[C5 L228]`
-13. THE KNIGHT MATES ON D5. The second knight and the bishop take the escape squares. `[C5 L228]`
-14. BE REBELLIOUS AGAINST A PIN. The lecture urges you to look at the pinned piece's moves. `[C5 L228]`
-
-## Process: how to apply it
-
-1. Note the pin on your knight. `[C5 L109]`
-2. Find the check that the pin does not stop. `[C5 L109]`
-3. If he takes the queen, calculate the mate. `[C5 L109]`
-4. If he does not take, keep the piece you won. `[C5 L109]`
-5. Note the relative pin. `[C5 L228]`
-6. Find the knight sacrifice on e5. `[C5 L228]`
-7. Give the bishop check on f7. `[C5 L228]`
-8. Mate with the knight. `[C5 L228]`
-
-## Tips
-
-1. When he pins your knight, look at his f7 square. `[C5 L109]`
-2. Give the queen, not the knight. `[C5 L109]`
-3. Check each square round his king once. `[C5 L109]`
-4. Ask what the pinned piece can still do. `[C5 L228]`
-5. Count the checks after the sacrifice. `[C5 L228]`
-6. Keep a knight ready for d5 or f7. `[C5 L228]`
-
-## When to use it
-
-1. When his bishop pins your knight on f6, look at e5. `[C5 L109]`
-2. When his king must move to e7, look for the knight check. `[C5 L109]`
-3. When the mate is pure, count the squares. `[C5 L109]`
-4. When the trap fails, keep the extra pawn. `[C5 L109]`
-5. When your knight is pinned by a bishop. `[C5 L228]`
-6. When his king has not castled. `[C5 L228]`
-7. When two knights can reach his king. `[C5 L228]`
-8. In fast games, against a careless pin. `[C5 L228]`
-
-## Limits, exceptions and contrary cases
-
-1. The same sacrifice loses when his king has a flight square. Count his king's squares before you give the queen. `[C5 L109]`
-2. The sacrifice fails when his queen can take the knight with check or his king has a free square. Count his replies. `[C5 L228]`
+1. The trap is old: Legal played it in 1750 and it still works. His pin is relative: the pinned knight may still move (the knight is pinned, so it is not dead), so examine the pinned piece and ask what it can still do; be rebellious against a pin. The knight goes to e5 (taking a pawn and offering the queen), and the answer to his capture is a queen sacrifice (the queen is given for two checks, buying the mating attack): his capture opens your lines, the queen leaving the diagonal so the bishop sees f7; the bishop check on f7 drives the king to e7, and the knight mates on d5 (the second knight and the bishop take the escape squares). The mate is pure: each attacking piece covers one square, none covers two. One in a hundred: the move rarely works and you must check it every time; the lesson is awareness: keep the option open and calculate it. `[C5 L109, C5 L228]`
+2. Procedure: note the pin on your knight (when his bishop pins it on f6, look at e5 and at his f7 square), find the knight sacrifice on e5 and the check the pin does not stop; give the queen, not the knight, and give the bishop check on f7; if he takes the queen calculate the mate and check each square round his king once (when the mate is pure, count the squares); if he does not take, keep the piece you won (and when the trap fails keep the extra pawn); mate with the knight. Count the checks after the sacrifice and keep a knight ready for d5 or f7. Use it when his king must move to e7 (look for the knight check), your knight is pinned by a bishop, his king has not castled, two knights can reach his king, and in fast games against a careless pin. `[C5 L109, C5 L228]`
+3. Limits: the sacrifice loses when his king has a flight square (count his king's squares before giving the queen) or when his queen can take the knight with check; count his replies. `[C5 L109, C5 L228]`
 
 ## Examples
 

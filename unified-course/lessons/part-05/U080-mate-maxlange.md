@@ -6,49 +6,12 @@
 
 **Merges 1 source lesson:** C5 L230 *Max Lange'S Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The bishop and queen cooperate. `[C5 L230]`
-- The bishop also supports her. `[C5 L230]`
-- A deflection comes first. `[C5 L230]`
-- The queen must not be attacked. `[C5 L230]`
-- The mate is often on the edge. `[C5 L230]`
-- It comes from forcing moves. `[C5 L230]`
-- Practice the shape. `[C5 L230]`
+## Bishop and queen cooperate
 
-## The concept, point by point
-
-1. THE BISHOP AND QUEEN COOPERATE. The bishop takes the escape squares and the queen gives the mate. `[C5 L230]`
-2. THE BISHOP ALSO SUPPORTS HER. It guards the queen's square. `[C5 L230]`
-3. A DEFLECTION COMES FIRST. A knight check pulls his queen away from the mating square. `[C5 L230]`
-4. THE QUEEN MUST NOT BE ATTACKED. His queen must not reach her. `[C5 L230]`
-5. THE MATE IS OFTEN ON THE EDGE. The queen mates beside the corner. `[C5 L230]`
-6. IT COMES FROM FORCING MOVES. Checks and captures lead to it. `[C5 L230]`
-7. PRACTICE THE SHAPE. Bishop and queen together are a team. `[C5 L230]`
-
-## Process: how to apply it
-
-1. Put the bishop on the long diagonal. `[C5 L230]`
-2. Deflect his queen or knight. `[C5 L230]`
-3. Bring the queen to the mating square. `[C5 L230]`
-4. Mate and count his replies. `[C5 L230]`
-
-## Tips
-
-1. Find the bishop's diagonal to his king. `[C5 L230]`
-2. Pull his defender away with check. `[C5 L230]`
-3. Check the queen's square is safe. `[C5 L230]`
-
-## When to use it
-
-1. When your bishop points at his corner. `[C5 L230]`
-2. When his queen guards the mating square. `[C5 L230]`
-3. When a knight check gains a tempo. `[C5 L230]`
-4. When his king has few squares. `[C5 L230]`
-
-## Limits, exceptions and contrary cases
-
-1. The queen is lost if his queen can take her. Deflect that queen first, or pick another square. `[C5 L230]`
+1. The bishop takes the escape squares and the queen gives the mate; the bishop also supports her, guarding the queen's square. A deflection comes first: a knight check pulls his queen away from the mating square; his queen must not reach your queen. The mate is often on the edge, the queen mating beside the corner, and it comes from forcing moves, checks and captures. Practise the shape: bishop and queen together are a team. `[C5 L230]`
+2. Procedure: find the bishop's diagonal to his king and put the bishop on the long diagonal, deflect his queen or knight (pull his defender away with check), check the queen's square is safe, bring the queen to the mating square, mate and count his replies. Use it when your bishop points at his corner, his queen guards the mating square, a knight check gains a tempo, and his king has few squares. Limit: the queen is lost if his queen can take her; deflect that queen first, or pick another square. `[C5 L230]`
 
 ## Examples
 
