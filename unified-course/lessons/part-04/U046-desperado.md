@@ -8,72 +8,11 @@
 
 **Merges 2 source lessons:** C12 L40 *Desperado: Take Before Your Piece Goes*; C5 L76 *The Desperado*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A desperado is a piece that is lost anyway. `[C12 L40]`
-- Take with check if you can. `[C12 L40]`
-- The price must be right. `[C12 L40]`
-- The attacked piece is often the one that takes. `[C12 L40]`
-- The pattern also works with minor pieces. `[C12 L40]`
-- The piece is already attacked. `[C5 L76]`
-- The sacrifice must cost him something. `[C5 L76]`
-- The desperado often opens a file. `[C5 L76]`
-- It can also win a tempo. `[C5 L76]`
-- The other side of the coin is prophylaxis. `[C5 L76]`
-- A fragmented pawn structure gives him more desperado chances. `[C5 L76]`
+## The desperado: a lost piece takes something with it
 
-## The concept, point by point
-
-1. A DESPERADO IS A PIECE THAT IS LOST ANYWAY. Before it goes, it takes as much as it can. `[C12 L40]`
-2. TAKE WITH CHECK IF YOU CAN. The check buys the tempo for the recapture. `[C12 L40]`
-3. THE PRICE MUST BE RIGHT. A rook for a rook is fine; a rook for a pawn is not. `[C12 L40]`
-4. THE ATTACKED PIECE IS OFTEN THE ONE THAT TAKES. If the enemy rook attacks your rook, your rook takes first. `[C12 L40]`
-5. THE PATTERN ALSO WORKS WITH MINOR PIECES: the bishop or knight takes a defender before it is caught. `[C12 L40]`
-6. IT IS THE SAME IDEA AS THE IN-BETWEEN MOVE, but the piece is doomed and the capture comes first. `[C12 L40]`
-7. A DESPERADO IS A PIECE THAT IS LOST ANYWAY. It gives itself up first and takes something with it. `[C5 L76]`
-8. THE PIECE IS ALREADY ATTACKED. You do not choose the loss; you choose the price. `[C5 L76]`
-9. THE SACRIFICE MUST COST HIM SOMETHING. A pawn, a tempo or the safety of his king. `[C5 L76]`
-10. THE DESPERADO OFTEN OPENS A FILE. The piece moves away, and the file behind it is free. `[C5 L76]`
-11. IT CAN ALSO WIN A TEMPO. He must answer the new threat before he takes the piece. `[C5 L76]`
-12. THE OTHER SIDE OF THE COIN IS PROPHYLAXIS. Do not leave pieces where a desperado move helps him. `[C5 L76]`
-13. A FRAGMENTED PAWN STRUCTURE GIVES HIM MORE DESPERADO CHANCES. Loose pawns are targets for a piece that is going anyway. `[C5 L76]`
-
-## Process: how to apply it
-
-1. Ask if the piece can be saved. If not, count what it can take. `[C12 L40]`
-2. Choose the capture that comes with check. `[C12 L40]`
-3. Take it, and let the recapture happen. `[C12 L40]`
-4. Compare the material before and after. `[C12 L40]`
-5. Only then look at the rest of the position. `[C12 L40]`
-6. Note the piece that is attacked and cannot be saved. `[C5 L76]`
-7. List the captures, checks and threats it can still make. `[C5 L76]`
-8. Choose the one that costs him the most. `[C5 L76]`
-9. Check his reply before you give the piece. `[C5 L76]`
-
-## Tips
-
-1. A check on the first rank is the commonest form of this tactic. `[C12 L40]`
-2. Give your king air first; then the check cannot mate you. `[C12 L40]`
-3. Take the defender when it is the piece holding the position together. `[C12 L40]`
-4. Do not run with the piece if it is going to be lost anyway. `[C12 L40]`
-5. When a piece is lost, take something with it. `[C5 L76]`
-6. Prefer the desperado move that opens a file. `[C5 L76]`
-7. Do not attack a piece if the capture helps him. `[C5 L76]`
-
-## When to use it
-
-1. When two rooks face each other on an open file. `[C12 L40]`
-2. When a bishop or knight can take a defender before it is caught. `[C12 L40]`
-3. When the enemy king sits behind its pawns on the first rank. `[C12 L40]`
-4. When your piece is trapped, look for the last capture. `[C5 L76]`
-5. When a pawn can be taken, take it with the doomed piece. `[C5 L76]`
-6. When the king is near, give the piece with a check. `[C5 L76]`
-7. When his pawns are split, look for the desperado. `[C5 L76]`
-
-## Limits, exceptions and contrary cases
-
-1. The desperado only pays when the capture is worth more than the piece. If the piece can be saved, saving it is usually better. If the recapture wins the queen back, the whole idea fails; count the captures on both sides before you play it. `[C12 L40]`
-2. A desperado move that does nothing is only a blunder. It must take something real with it. `[C5 L76]`
+1. A desperado is a piece that is lost anyway (already attacked and unsavable), so before it goes it takes as much as it can: you do not choose the loss, you choose the price. It is the same idea as the in-between move, except that the piece is doomed and the capture comes first. Ask whether the piece can be saved; if not, list the captures, checks and threats it can still make and choose the one costing him most, ideally a capture with check, which buys the tempo for the recapture (a check on the first rank is the commonest form, so give your king air first so the check cannot mate you; when his king sits behind its pawns on the first rank, look for it). The attacked piece is often the one that takes: if his rook attacks your rook, yours takes first (two rooks facing each other on an open file); with minor pieces, the bishop or knight takes a defender before it is caught, especially the piece holding his position together. The price must be right, costing him a pawn, a tempo or the safety of his king (a rook for a rook is fine, a rook for a pawn is not); a doomed piece near his king is given with a check, and a takeable pawn is taken with the doomed piece. The desperado can also win a tempo, forcing him to answer a new threat before taking, and often opens a file as the piece moves away, the best version. Do not run with a piece that will be lost anyway. Take, let the recapture happen, compare the material before and after, and only then look at the rest of the position; check his reply before you give the piece. The other side is prophylaxis: do not leave pieces where a desperado helps him, and do not attack a piece if its capture helps him; a fragmented pawn structure gives him more desperado chances, loose pawns being targets for a piece that is going anyway (when his pawns are split, look for one). Limits: it pays only when the capture is worth more than the piece; if the piece can be saved, saving it is usually better; if the recapture wins your queen back the idea fails, so count captures on both sides; and a desperado that takes nothing real is only a blunder. `[C12 L40, C5 L76]`
 
 ## Examples
 
