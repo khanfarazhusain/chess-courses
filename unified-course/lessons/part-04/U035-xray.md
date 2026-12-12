@@ -8,278 +8,31 @@
 
 **Merges 11 source lessons:** C12 L35 *X-Ray: The Piece In Front Does Not Block*; C5 L44 *X-Ray Checks And The Three Golden Checks*; C5 L60 *X-Ray And The Common Square*; C5 L169 *The X-Ray Tactic*; C5 L170 *Set Up The X-Ray*; C5 L171 *Count The Obstacles*; C5 L172 *Through Your Own Piece*; C5 L173 *The X-Ray On H7*; C6 L43 *Count The X-Ray Before You Move*; C6 L96 *Use The X-Ray And The Square You Vacated*; C2 L29 *X-Ray And Win: Targets On The Seventh Rank*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- An x-ray is an attack through a piece. `[C12 L35]`
-- The piece in front is transparent. `[C12 L35]`
-- The commonest use is the back rank. `[C12 L35]`
-- The defender cannot take. `[C12 L35]`
-- The same idea works for defence. `[C12 L35]`
-- Add the obstructed check to the list. `[C5 L44]`
-- A threat of mate in one is a forcing move. `[C5 L44]`
-- The three checks are the same ones, widened. `[C5 L44]`
-- A shared square is the end of the combination. `[C5 L44]`
-- The effect on the position can be damage to you. `[C5 L44]`
-- A pawn move liberates his rook, bishop and queen. `[C5 L44]`
-- Keep the list short and widen it only when it fails. `[C5 L44]`
-- The x-ray makes a common square without a second piece on it. `[C5 L60]`
-- Add a piece to the square and it is yours. `[C5 L60]`
-- His piece on the line is pinned in effect. `[C5 L60]`
-- Sacrifices on the file are the usual tool. `[C5 L60]`
-- The mating square is near his king. `[C5 L60]`
-- The defence is usually one move short. `[C5 L60]`
-- The front piece is stuck. `[C5 L169]`
-- The king can be the front piece. `[C5 L169]`
-- The target is behind. `[C5 L169]`
-- It needs one clear line. `[C5 L169]`
-- A check often starts it. `[C5 L169]`
-- It is often quiet. `[C5 L169]`
-- Build the line first. `[C5 L170]`
-- Clear the squares between. `[C5 L170]`
-- Put your piece behind his. `[C5 L170]`
-- Use his own piece as the block. `[C5 L170]`
-- A check does the work. `[C5 L170]`
-- One move can set it up. `[C5 L170]`
-- Then take the right piece. `[C5 L170]`
-- Count the pieces on the line. `[C5 L171]`
-- Count the squares too. `[C5 L171]`
-- Two obstacles mean no x-ray. `[C5 L171]`
-- His piece can be the stopper. `[C5 L171]`
-- A pawn is an obstacle. `[C5 L171]`
-- The order matters. `[C5 L171]`
-- The count decides the move. `[C5 L171]`
-- The line can pass your own piece. `[C5 L172]`
-- Your piece in front is safe. `[C5 L172]`
-- The back piece is the attacker. `[C5 L172]`
-- It is also a discovery. `[C5 L172]`
-- The front piece is the sacrifice. `[C5 L172]`
-- One move can clear it. `[C5 L172]`
-- Keep the pieces in order. `[C5 L172]`
-- The pawn on h7 is the front piece. `[C5 L173]`
-- The king is behind it. `[C5 L173]`
-- The bishop uses the long diagonal. `[C5 L173]`
-- The x-ray makes the pawn weak. `[C5 L173]`
-- The pawn is the key to the mate. `[C5 L173]`
-- One sacrifice opens it. `[C5 L173]`
-- The attack is often by force. `[C5 L173]`
+## What an x-ray is, and the count of obstacles
 
-## The concept, point by point
+1. An x-ray is an attack, or a defence, through a piece: your line piece works on the square behind another piece, its own or the enemy's, so look through his pieces, not at them, and ask on every file and diagonal what stands in front of your piece and what is behind his. The piece in front is transparent: when it moves, the attack behind arrives at once, so the front piece is stuck and often cannot move at all without losing what it hides, in effect pinned (an x-ray and a pin are the same geometry); the king himself can be the front piece, and then everything behind him is under attack. The target is behind: do not take the front piece, take the one it hides when it is worth more, counting both pieces before you capture. It needs one clear line: count the pieces between and the empty squares as well; an x-ray passes one piece only, two obstacles make it a simple attack that stops at the first (his piece can be the stopper, and then you hit that piece), pawns block diagonals more often than pieces, so with one blocker use the x-ray and with two do not, unless a sacrifice clears the second; the order matters, so take the front piece first when the back one is guarded, choosing the capture order from the count, made before you play or give material. The x-ray also makes a common square without a second piece on it: the line gives the support, so add a piece to that square (with a check or capture) and it is yours, the x-ray holding it while the new piece arrives; when a rook looks through a pawn the square behind is weak, when his king has one square cover it with the x-ray, when a file is half open add a piece to it, and when the mate needs support use the piece behind. Sacrifices on the file are the usual tool, each bringing another piece into the attack (name the common square before the sacrifice); the mating square is near his king, among the squares his own pieces block, and the defence is usually one move short. A check often starts it, making him move so the line opens by itself, but the x-ray move is often quiet, not a check or capture. Treat his king as an x-ray target even when your piece is two moves from joining the line. Limits: an x-ray needs the line to stay open, failing if he can interpose or move the front piece with gain; an x-ray into a square he can defend is worth little unless he cannot bring a third defender; and two obstacles make it a simple attack, so count before giving material. `[C5 L60, C5 L169, C5 L171]`
 
-1. AN X-RAY IS AN ATTACK THROUGH A PIECE. Your line piece works on a square behind another piece, its own or the enemy's. `[C12 L35]`
-2. THE PIECE IN FRONT IS TRANSPARENT. When it moves away, the attack behind it arrives at once. `[C12 L35]`
-3. THE COMMONEST USE IS THE BACK RANK. A rook defends or attacks a square on the first or eighth rank through a piece in the way. `[C12 L35]`
-4. THE DEFENDER CANNOT TAKE. If it does, it opens the line for the piece behind and the mate arrives. `[C12 L35]`
-5. THE SAME IDEA WORKS FOR DEFENCE. A rook behind another rook keeps the back rank safe, and the transcript shows games where this was missed. `[C12 L35]`
-6. THE TRANSCRIPT SAYS THIS PATTERN IS OFTEN MISSED, even by strong players, so look for it on every back rank. `[C12 L35]`
-7. ADD THE OBSTRUCTED CHECK TO THE LIST. A check that a piece blocks still counts as a forcing move. `[C5 L44]`
-8. A THREAT OF MATE IN ONE IS A FORCING MOVE. He must answer it, so the replies stay few. `[C5 L44]`
-9. THE THREE CHECKS ARE THE SAME ONES, WIDENED. Weakness of the last move, a shared square and the effect on the whole position. `[C5 L44]`
-10. A SHARED SQUARE IS THE END OF THE COMBINATION. Two of your pieces meet there, and the mate follows. `[C5 L44]`
-11. THE EFFECT ON THE POSITION CAN BE DAMAGE TO YOU. A piece that leaves f5 may open a queen that was shut in. `[C5 L44]`
-12. A PAWN MOVE LIBERATES HIS ROOK, BISHOP AND QUEEN. Count what it opens before you push. `[C5 L44]`
-13. KEEP THE LIST SHORT AND WIDEN IT ONLY WHEN IT FAILS. That is how the method stays usable in a game. `[C5 L44]`
-14. AN X-RAY IS A LINE THROUGH A PIECE. Your piece sees the square behind his piece. `[C5 L60]`
-15. THE X-RAY MAKES A COMMON SQUARE WITHOUT A SECOND PIECE ON IT. The line itself gives the support. `[C5 L60]`
-16. ADD A PIECE TO THE SQUARE AND IT IS YOURS. The x-ray holds it while the new piece arrives. `[C5 L60]`
-17. HIS PIECE ON THE LINE IS PINNED IN EFFECT. It cannot move without losing what stands behind it. `[C5 L60]`
-18. SACRIFICES ON THE FILE ARE THE USUAL TOOL. Each one brings another piece into the attack. `[C5 L60]`
-19. THE MATING SQUARE IS NEAR HIS KING. Look at the squares his own pieces block. `[C5 L60]`
-20. THE DEFENCE IS USUALLY ONE MOVE SHORT. He cannot cover the last square in time. `[C5 L60]`
-21. AN X-RAY IS AN ATTACK THROUGH A PIECE. Your line piece hits the piece that stands behind his piece. `[C5 L169]`
-22. THE FRONT PIECE IS STUCK. If it moves, the attack lands on the piece behind it, so it often cannot move at all. `[C5 L169]`
-23. THE KING CAN BE THE FRONT PIECE. When he stands on the line, everything behind him is under attack. `[C5 L169]`
-24. THE TARGET IS BEHIND. You do not take the front piece; you take the piece that it hides. `[C5 L169]`
-25. IT NEEDS ONE CLEAR LINE. The file or the diagonal must be open between your piece and his. `[C5 L169]`
-26. A CHECK OFTEN STARTS IT. A check makes him move, and the line then opens by itself. `[C5 L169]`
-27. IT IS OFTEN QUIET. The x-ray move is not always a check or a capture. `[C5 L169]`
-28. BUILD THE LINE FIRST. An x-ray does not appear by itself; you put your pieces on one line. `[C5 L170]`
-29. CLEAR THE SQUARES BETWEEN. Any piece in the middle stops the attack. `[C5 L170]`
-30. PUT YOUR PIECE BEHIND HIS. From there it hits the piece in front and the piece behind. `[C5 L170]`
-31. USE HIS OWN PIECE AS THE BLOCK. He cannot move it without losing what stands behind. `[C5 L170]`
-32. A CHECK DOES THE WORK. The check forces his reply, and his reply often leaves the line open. `[C5 L170]`
-33. ONE MOVE CAN SET IT UP. A rook or a bishop moves to the line and the threat is there. `[C5 L170]`
-34. THEN TAKE THE RIGHT PIECE. Count both pieces before you capture. `[C5 L170]`
-35. COUNT THE PIECES ON THE LINE. An x-ray passes one piece only, and a second piece stops it. `[C5 L171]`
-36. COUNT THE SQUARES TOO. The line must be open all the way to the piece you want. `[C5 L171]`
-37. TWO OBSTACLES MEAN NO X-RAY. If two pieces stand between, the attack stops at the first. `[C5 L171]`
-38. HIS PIECE CAN BE THE STOPPER. Then your attack hits that piece, not the one behind. `[C5 L171]`
-39. A PAWN IS AN OBSTACLE. Pawns block diagonals more often than pieces do. `[C5 L171]`
-40. THE ORDER MATTERS. Take the front piece first when the second one is guarded. `[C5 L171]`
-41. THE COUNT DECIDES THE MOVE. Do this count before you play the tactic. `[C5 L171]`
-42. THE LINE CAN PASS YOUR OWN PIECE. Two of your pieces on one line are a battery, and the front one shields the back one. `[C5 L172]`
-43. YOUR PIECE IN FRONT IS SAFE. He cannot take it, because your piece behind then hits him. `[C5 L172]`
-44. THE BACK PIECE IS THE ATTACKER. The queen, the rook or the bishop works through the piece in front. `[C5 L172]`
-45. IT IS ALSO A DISCOVERY. When the front piece moves, the back one opens the line at once. `[C5 L172]`
-46. THE FRONT PIECE IS THE SACRIFICE. Give it away and the line is open. `[C5 L172]`
-47. ONE MOVE CAN CLEAR IT. A check that moves your own blocker away clears the road at once. `[C5 L172]`
-48. KEEP THE PIECES IN ORDER. The stronger piece usually stands behind. `[C5 L172]`
-49. THE PAWN ON H7 IS THE FRONT PIECE. Your bishop or queen attacks it, and the square behind it is also a target. `[C5 L173]`
-50. THE KING IS BEHIND IT. When he stands on h7 or g8, the pawn hides nothing and the king is on the line himself. `[C5 L173]`
-51. THE BISHOP USES THE LONG DIAGONAL. From b1 or c4 the bishop looks at the pawn and the king. `[C5 L173]`
-52. THE X-RAY MAKES THE PAWN WEAK. He cannot defend it with the piece that is pinned in front of him. `[C5 L173]`
-53. THE PAWN IS THE KEY TO THE MATE. Take it, and the h file and the g file both open. `[C5 L173]`
-54. ONE SACRIFICE OPENS IT. A bishop or a rook given on h7 is often the price. `[C5 L173]`
-55. THE ATTACK IS OFTEN BY FORCE. Every check takes a square from him. `[C5 L173]`
-56. White keeps the dark bishop and a better structure. Black's plan is to make the bishop passive and to use the c2 pawn. `[C6 L43]`
-57. 15...Bxa4 looks like a self-pin, but the lecture says the pin is not exploitable, and the pawn on c2 is the real target. `[C6 L43]`
-58. 16...Qb5 threatens ...Bxc2, so White must spend moves on defence. `[C6 L43]`
-59. 17.Kd1 and 20.Kd2 show the cost: the king walks because the bishop hits c2 with check. `[C6 L43]`
-60. An x-ray is a downside. 28...Kg8 leaves the queen on g6 in line with the a6 rook, and the lecture says to count that line. `[C6 L43]`
-61. 29...e5 opens the bishop and traps the queen. The lecture says 29...Qc7 was even stronger. `[C6 L43]`
-62. The queen on a5 has no square on d8, and the bishop on g3 x-rays c7 along the long diagonal. `[C6 L96]`
-63. 17.f4 aims at f7, and 18.f5 18...exf5 was the tactical disaster. `[C6 L96]`
-64. 19.Bxf7+ works because 20.Nc4 traps the queen; the lecture calls the x-ray real. `[C6 L96]`
-65. 20...b6 21.Nxa5 bxa5 wins the queen for a knight. `[C6 L96]`
-66. 22.exf5 22...Rxd4 23.Be5 23...Rd3 24.Rad1 simplifies, and the lecture says simplification is the plan. `[C6 L96]`
-67. 29...c5 30.Bxc5 30...Rc7 31.Bxf8 31...Rxc1 32.Rxc1 keeps the exchange up. `[C6 L96]`
-68. 33.Bd6 33...Be4 34.Bc7 wins the a5 pawn, and Black resigned. `[C6 L96]`
-69. AN X-RAY AND A PIN ARE THE SAME GEOMETRY; count the obstacles. `[C2 L29]`
-70. THE ROOK BELONGS BEHIND THE KNIGHT, not beside it. `[C2 L29]`
-71. MAKE f7 THE TARGET when the king stands on d7. `[C2 L29]`
-72. IGNORE THE LOOSE ROOK when your own attack is faster. `[C2 L29]`
-73. THE PAWN PINNED TO THE ROOK is the x-ray that wins. `[C2 L29]`
-74. THE BISHOP ARRIVES ON THE KING'S DIAGONAL; that is the whole plan. `[C2 L29]`
+## The x-ray on the back rank (course 12, lecture 35)
 
-## Process: how to apply it
+2. The commonest use is the back rank: a rook defends or attacks a first- or eighth-rank square through a piece in the way, and the defender cannot take, because the capture opens the line for the piece behind and the mate arrives. Look along the files and ranks ending on his back rank, especially when his king sits there behind its own pawns (which usually close its flight squares) and an enemy rook stands on the same file as yours with the file between empty: put a piece, even the queen, on the back rank in front of his rook (a queen for a rook on the back rank is a fair price for mate), and if his rook takes, recapture with your rook and mate, after checking his king has no back-rank flight square and that his rook is the only piece able to take. The same idea defends: keep a rook behind your own rook on the back rank to keep it covered; the transcript shows games where this was missed and says the pattern is often missed even by strong players, so look for it on every back rank. Limit: the x-ray mate fails if a second enemy piece can take on the back rank or his king has one empty square, so count his defenders before giving the queen. `[C12 L35]`
 
-1. Look along the files and ranks that end on the enemy back rank. `[C12 L35]`
-2. Ask what stands in front of your rook and what is behind it. `[C12 L35]`
-3. Put a piece on the back rank in front of the enemy rook. `[C12 L35]`
-4. If the enemy rook takes, recapture with your rook and mate. `[C12 L35]`
-5. Check that the enemy king has no flight square on the back rank. `[C12 L35]`
-6. List the checks, the obstructed checks and the mate threats. `[C5 L44]`
-7. Add the attacks on his queen and the captures. `[C5 L44]`
-8. For each move, ask what it leaves unguarded and what it opens. `[C5 L44]`
-9. Play the move that makes a shared square and keeps your king safe. `[C5 L44]`
-10. Find your pieces that look through one of his pieces. `[C5 L60]`
-11. Name the square behind it. `[C5 L60]`
-12. Bring a second piece to that square with a check or a capture. `[C5 L60]`
-13. Count his defences, then play the sacrifice. `[C5 L60]`
-14. Find a line with two of his pieces on it. `[C5 L169]`
-15. See which piece your piece attacks. `[C5 L169]`
-16. Check that the line is clear. `[C5 L169]`
-17. Take the piece behind, not the one in front. `[C5 L169]`
-18. Find his two pieces on one line. `[C5 L170]`
-19. Bring your piece to that line. `[C5 L170]`
-20. Give the check that keeps him there. `[C5 L170]`
-21. Take the more valuable piece. `[C5 L170]`
-22. Pick the line you want to use. `[C5 L171]`
-23. Count the pieces between your piece and the target. `[C5 L171]`
-24. If one piece blocks, use the x-ray; if two, do not. `[C5 L171]`
-25. Choose the capture order from that count. `[C5 L171]`
-26. Find two of your pieces on one line. `[C5 L172]`
-27. See which square the back piece needs. `[C5 L172]`
-28. Move or give the front piece. `[C5 L172]`
-29. Attack on the open line. `[C5 L172]`
-30. Count the guards of h7. `[C5 L173]`
-31. Point your bishop or queen at the pawn. `[C5 L173]`
-32. Take it with a check. `[C5 L173]`
-33. Mate on the h file or the g file. `[C5 L173]`
-34. Find the piece he cannot answer and take its squares. `[C6 L43]`
-35. Attack the pawn his queen has left behind. `[C6 L43]`
-36. Count the x-rays before you choose a square. `[C6 L43]`
-37. Open the diagonal that traps his queen. `[C6 L43]`
-38. When his checks run out, take the material. `[C6 L43]`
-39. Count his queen's squares before you attack. `[C6 L96]`
-40. Look at what your own last move opened up. `[C6 L96]`
-41. Open the diagonal to f7 with a pawn. `[C6 L96]`
-42. Trade pieces when you are material up. `[C6 L96]`
-43. Keep the piece that still has a target. `[C6 L96]`
+## Building the line and the battery
 
-## Tips
+3. An x-ray does not appear by itself: build the line, putting your line piece on the line where his two pieces stand (stacked on a file, or his king blocking his own piece), clear the squares between, and put your piece behind his, from where it hits the piece in front and the one behind; use his own piece as the block, since he cannot move it without losing what stands behind. One move can set it up, a rook or bishop moving to the line, and a check does the work, forcing his reply and often keeping him there while the line stays open (a check that is also a set-up move; a chance to win a queen for a rook); then take the more valuable piece. The line can also pass your own piece: two of your pieces on one line are a battery, the front one shielding the back one, safe because if he takes it your back piece hits him; the back piece (queen, rook or bishop, usually the stronger piece standing behind) is the attacker, working through the front one, and it is also a discovery: when the front piece moves, the line opens at once, and the front piece can be given as the sacrifice or move away with check, clearing the road in one move. Use it when your queen stands behind a rook or bishop, the front piece can give check, you need a fast second attacker, or a sacrifice opens the file. Limits: a set-up move that is not a threat gives him a free move to break the line, so make it a check or capture; and a battery with an empty road behind attacks nothing, so aim the back piece at his king or queen first. `[C5 L170, C5 L172]`
 
-1. A queen given for a rook on the back rank is a fair price for mate. `[C12 L35]`
-2. The enemy rook must be the only piece that can take your queen. `[C12 L35]`
-3. The king's own pawns usually close its flight squares. `[C12 L35]`
-4. On defence, keep a rook behind your own rook on the back rank. `[C12 L35]`
-5. Add the check behind a blocker to your list. `[C5 L44]`
-6. A mate in one threat counts as a check. `[C5 L44]`
-7. When your piece moves, say what it opens for him. `[C5 L44]`
-8. Look through his pieces, not at them. `[C5 L60]`
-9. A sacrifice on the file brings the next piece in. `[C5 L60]`
-10. Name the common square before the sacrifice. `[C5 L60]`
-11. Look along every file and diagonal. `[C5 L169]`
-12. Ask what stands behind his piece. `[C5 L169]`
-13. Count the pieces between your piece and his. `[C5 L169]`
-14. Put your line piece on his line. `[C5 L170]`
-15. Clear the square between the pieces. `[C5 L170]`
-16. Count both pieces before you take. `[C5 L170]`
-17. Count the pieces on the line. `[C5 L171]`
-18. Count the empty squares as well. `[C5 L171]`
-19. Take the front piece when the back one is guarded. `[C5 L171]`
-20. Look for your own pieces on one line. `[C5 L172]`
-21. Move the front piece to open the road. `[C5 L172]`
-22. Keep the stronger piece behind. `[C5 L172]`
-23. Aim at h7 before you aim at the king. `[C5 L173]`
-24. Ask what the pawn hides behind it. `[C5 L173]`
-25. Take the pawn, then use the open file. `[C5 L173]`
-26. 15...Bxa4 takes the pawn, and the lecture says the pin is harmless. `[C6 L43]`
-27. 16...Qb5 threatens ...Bxc2. `[C6 L43]`
-28. 21...f6 and 22...exf6 open the f file for the rooks. `[C6 L43]`
-29. 29...e5 traps the queen. The lecture says 29...Qc7 was stronger. `[C6 L43]`
-30. 37.Bxd5+ and 38.Rf1+ are White's last checks. They run out at 39...Ke7. `[C6 L43]`
-31. 18.f5 is the plan; 18...exf5 loses to 19.Bxf7+. `[C6 L96]`
-32. 20.Nc4 is the trap: the queen has no square. `[C6 L96]`
-33. 24.Rad1 and 25.Kh1 simplify, and the lecture says a win is a win. `[C6 L96]`
-34. 34.Bc7 hits a5 and ends the game. `[C6 L96]`
+## The x-ray on h7 (course 5, lecture 173)
 
-## When to use it
+4. The pawn on h7 is the front piece: your bishop on the long diagonal from b1 or c4, or your queen, attacks it, and the square behind is also a target; with his king on h7 or g8 the pawn hides nothing and the king is on the line himself. The x-ray makes the pawn weak, since he cannot defend it with the piece pinned in front, and it is the key to the mate: take it and the h- and g-files both open, a bishop or rook given on h7 often being the price, and the attack is often by force, every check taking a square. Method: aim at h7 before the king and ask what the pawn hides, count the guards of h7, point the bishop or queen at it, take it with a check, then mate on the h- or g-file using the open file (when his h-pawn has not moved, his king is on g8, you can give a bishop for the pawn and your rook can use the h-file). Limit: an attack on h7 with two defenders behind the pawn is a lost piece, so count his pieces first. `[C5 L173]`
 
-1. When the enemy king sits on the back rank behind its pawns. `[C12 L35]`
-2. When an enemy rook stands on the same file as your rook. `[C12 L35]`
-3. When the file between the two rooks is empty. `[C12 L35]`
-4. When every check is blocked, look at the blocked one again. `[C5 L44]`
-5. When you move a piece, name the line it opens for him. `[C5 L44]`
-6. When a pawn moves, count his pieces it frees. `[C5 L44]`
-7. When the list fails, widen it by one item and no more. `[C5 L44]`
-8. When a rook looks through a pawn, the square behind it is weak. `[C5 L60]`
-9. When his king has one square, cover it with the x-ray. `[C5 L60]`
-10. When the file is half open, add a piece to it. `[C5 L60]`
-11. When the mate needs support, use the piece behind. `[C5 L60]`
-12. When two of his pieces stand on one line. `[C5 L169]`
-13. When his king is the front piece. `[C5 L169]`
-14. When a check opens the line. `[C5 L169]`
-15. When the piece behind is worth more. `[C5 L169]`
-16. When his pieces are stacked on a file. `[C5 L170]`
-17. When his king blocks his own piece. `[C5 L170]`
-18. When a check is also a set-up move. `[C5 L170]`
-19. When you can win a queen for a rook. `[C5 L170]`
-20. When a pawn blocks a diagonal. `[C5 L171]`
-21. When his pieces are crowded on a file. `[C5 L171]`
-22. When you must choose which piece to take. `[C5 L171]`
-23. When a sacrifice clears the second obstacle. `[C5 L171]`
-24. When your queen stands behind a rook or a bishop. `[C5 L172]`
-25. When the front piece can give check. `[C5 L172]`
-26. When you need a fast second attacker. `[C5 L172]`
-27. When a sacrifice opens the file. `[C5 L172]`
-28. When his h pawn has not moved. `[C5 L173]`
-29. When his king is on g8 behind it. `[C5 L173]`
-30. When you can give a bishop for the pawn. `[C5 L173]`
-31. When your rook can use the h file. `[C5 L173]`
-32. When his queen stands on a line with your rook. `[C6 L43]`
-33. When his king has to move to defend a pawn. `[C6 L43]`
-34. When you can open a diagonal with a pawn. `[C6 L43]`
-35. When his queen has no escape square. `[C6 L96]`
-36. When your own last move has opened a square for a piece. `[C6 L96]`
-37. When you can win material and then simplify. `[C6 L96]`
-38. Put the rook on the seventh rank and count what it looks at; a rook on a file usually sees one thing, a rook on the seventh sees five. `[C2 L29]`
-39. Treat the opponent's king as a target of the x-ray even when your piece is two moves from joining the line. `[C2 L29]`
-40. Keep the recapture as a move you may choose, not a move you owe: both Aronian and Topalov lost because they recaptured. `[C2 L29]`
-41. Look for the pawn break that opens two lines at once, like e5 against the long diagonal. `[C2 L29]`
+## Widening the forcing list: obstructed checks and what a move opens (course 5, lecture 44)
 
-## Limits, exceptions and contrary cases
+5. Add the obstructed check to the list (a check that a piece blocks still counts as forcing; when every check is blocked, look at the blocked one again), and count a threat of mate in one as a forcing move, since he must answer it and his replies stay few: list the checks, obstructed checks and mate threats, then the attacks on his queen and the captures. The three checks are the same ones, widened: weakness of the last move, a shared square, and the effect on the whole position. A shared square, where two of your pieces meet, is the end of the combination and the mate follows, so play the move that makes one while keeping your king safe. The effect on the position can be damage to you: a piece leaving f5 may open a queen that was shut in, and a pawn move can liberate his rook, bishop and queen, so for each move ask what it leaves unguarded and what line it opens for him, and when a pawn moves count the pieces it frees. Keep the list short and widen it only when it fails, by one item and no more, which keeps the method usable in a game. Limit: a wider list is slower, and in a sharp position slow loses, so widen it only after the short list has failed. `[C5 L44]`
 
-1. The X-ray mate fails if a second enemy piece can take on the back rank, or if the enemy king has one empty square to run to. On defence the same idea saves games: a rook behind the rook keeps the rank covered. Count the enemy's defenders before you give the queen. `[C12 L35]`
-2. A wider list is slower, and in a sharp position slow loses. Widen it only after the short list has failed, not before. `[C5 L44]`
-3. An x-ray into a square he can defend is worth little. Check that he cannot bring a third defender. `[C5 L60]`
-4. An x-ray needs the line to stay open. If he can put a piece between the two, or move the front piece with gain, the tactic fails. `[C5 L169]`
-5. A set-up move that is not a threat gives him a free move to break the line. Make it a check or a capture. `[C5 L170]`
-6. Two obstacles make the x-ray a simple attack. Count before you give material for it. `[C5 L171]`
-7. A battery with an empty road behind it attacks nothing. Aim the back piece at his king or his queen first. `[C5 L172]`
-8. An attack on h7 with two defenders behind the pawn is a lost piece. Count his pieces first. `[C5 L173]`
-9. An x-ray is a tactic only when the piece in front of it cannot move. If his queen has a flight square and your bishop is loose, the trap is a loose piece, and the move loses a tempo. `[C6 L43]`
-10. An x-ray is not an attack until the piece between the two points moves. If his pawn on d6 stays and your bishop has no way in, the x-ray is only a note for later, and f5 opens your own king. `[C6 L96]`
-11. The x-ray is only a downside when the target stands on it. In the Aronian game 25.Bg5! was the one move that made it awkward, and it needed a blindfold player to find two defensive resources; without it the position wins itself (L29 [→U035] p.11). In the Topalov game 32.Rd8 Nc5 or 32...Ne1+ would have drawn, so the seventh rank only pays when the defender has a target of his own to protect (L29 [→U035] p.14). `[C2 L29]`
+## X-rays in games (course 6 lectures 43, 96; course 2 lecture 29)
+
+6. First game: White keeps the dark bishop and a better structure, and Black's plan is to make it passive and use the c2 pawn. 15...Bxa4 takes a pawn and looks like a self-pin, but the pin is harmless and not exploitable, c2 being the real target; 16...Qb5 threatens ...Bxc2, so White spends moves on defence, and 17.Kd1 and 20.Kd2 show the cost, the king walking because the bishop hits c2 with check (attack the pawn his queen left behind; take the squares of the piece he cannot answer). 21...f6 and 22...exf6 open the f-file for the rooks. An x-ray is a downside: 28...Kg8 leaves the g6 queen in line with the a6 rook, so count that line and count x-rays before choosing a square; 29...e5 opens the bishop and traps the queen (open the diagonal with a pawn), though 29...Qc7 was even stronger; White's last checks, 37.Bxd5+ and 38.Rf1+, run out at 39...Ke7, and when his checks run out take the material. Second game: the a5 queen has no square on d8 and the g3 bishop x-rays c7 along the long diagonal; 17.f4 aims at f7 and 18.f5 is the plan, 18...exf5 the tactical disaster, because 19.Bxf7+ works when 20.Nc4 traps the queen with no square (the x-ray was real): 20...b6 21.Nxa5 bxa5 wins the queen for a knight. Count his queen's squares before you attack, and look at what your own last move opened for a piece. Then simplify, the plan when material up, since a win is a win: 22.exf5 Rxd4 23.Be5 Rd3 24.Rad1 and 25.Kh1; 29...c5 30.Bxc5 Rc7 31.Bxf8 Rxc1 32.Rxc1 keeps the exchange up, keeping the piece that still has a target; 33.Bd6 Be4 34.Bc7 hits a5, and Black resigned. Third: an x-ray and a pin are the same geometry, so count the obstacles; the rook belongs behind the knight, not beside it; with his king on d7 make f7 the target; ignore his loose rook when your attack is faster; the pawn pinned to the rook is the x-ray that wins; the bishop arriving on the king's diagonal is the whole plan. Put the rook on the seventh and count what it sees (a rook on a file usually sees one thing, on the seventh five); keep the recapture as a choice, not a debt (both Aronian and Topalov lost because they recaptured); look for the pawn break opening two lines at once, like e5 against the long diagonal. Limits: an x-ray is a tactic only when the front piece cannot move: if his queen has a flight square and your bishop is loose, the trap is a loose piece and loses a tempo; an x-ray is not an attack until the piece between moves, so if his d6 pawn stays and your bishop has no way in it is a note for later and f5 opens your own king; and it is a downside only when the target stands on it: in the Aronian game 25.Bg5! was the one move making it awkward and it needed a blindfold player to find two defensive resources (L29 p.11), and in the Topalov game 32.Rd8 Nc5 or 32...Ne1+ would have drawn, so the seventh rank pays only when the defender has a target of his own to protect (L29 p.14). `[C6 L43, C6 L96, C2 L29]`
 
 ## Examples
 

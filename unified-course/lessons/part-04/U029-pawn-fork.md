@@ -8,72 +8,11 @@
 
 **Merges 2 source lessons:** C12 L26 *Pawn Forks: The Second Forker*; C12 L27 *The Pawn Fork With A Tempo*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- After the knight, the pawn is the usual forker. `[C12 L26]`
-- A pawn forks diagonally forward. `[C12 L26]`
-- A pawn fork that checks is absolute. `[C12 L26]`
-- A pawn fork without a check is relative. `[C12 L26]`
-- The pawn must be supported. `[C12 L26]`
-- The escape can come with tempo. `[C12 L26]`
-- A pawn fork often comes with a tempo. `[C12 L27]`
-- The pawn's two squares are the whole map. `[C12 L27]`
-- The two targets must not defend each other. `[C12 L27]`
-- The forking square must be guarded. `[C12 L27]`
-- A check is the strongest tempo. `[C12 L27]`
-- One of the two pieces is always lost. `[C12 L27]`
+## The pawn fork
 
-## The concept, point by point
-
-1. AFTER THE KNIGHT, THE PAWN IS THE USUAL FORKER. Most forks in a game are made by one of these two. `[C12 L26]`
-2. A PAWN FORKS DIAGONALLY FORWARD. It attacks two squares, one on each side of it, so two enemy pieces on those squares are both hit. `[C12 L26]`
-3. A PAWN FORK THAT CHECKS IS ABSOLUTE. The king must move, and the second piece is lost without a reply. `[C12 L26]`
-4. A PAWN FORK WITHOUT A CHECK IS RELATIVE. The enemy may move one piece with a threat of his own and save the other. `[C12 L26]`
-5. THE PAWN MUST BE SUPPORTED. In the first board the rook d1 guards d5, so the king c6 may not take the pawn. `[C12 L26]`
-6. THE ESCAPE CAN COME WITH TEMPO. In the third board the knight leaves and attacks the rook in the same move. `[C12 L26]`
-7. A PAWN FORK OFTEN COMES WITH A TEMPO. The push attacks a piece or gives check, so the enemy has no quiet move with which to stop the fork. `[C12 L27]`
-8. THE PAWN'S TWO SQUARES ARE THE WHOLE MAP. Put the two enemy pieces on them and count the gain before the push. `[C12 L27]`
-9. THE TWO TARGETS MUST NOT DEFEND EACH OTHER. One piece between them is enough to cut that line, and then neither can help the other. `[C12 L27]`
-10. THE FORKING SQUARE MUST BE GUARDED. A rook behind the pawn is the usual guard, and it stops the king or a piece from taking the pawn. `[C12 L27]`
-11. A CHECK IS THE STRONGEST TEMPO. A push that checks cannot be parried by moving the piece you are about to take. `[C12 L27]`
-12. ONE OF THE TWO PIECES IS ALWAYS LOST. The enemy saves the dearer one and you take the other. `[C12 L27]`
-
-## Process: how to apply it
-
-1. Look for two enemy pieces on the two squares one of your pawns attacks. `[C12 L26]`
-2. Prefer the pawn move that gives check. `[C12 L26]`
-3. Check the guard on the forking square, so the enemy cannot take the pawn. `[C12 L26]`
-4. When the fork is quiet, name the enemy's best move with a threat. `[C12 L26]`
-5. Take the piece he leaves behind. `[C12 L26]`
-6. Find two enemy pieces on the two squares ahead of your pawn. `[C12 L27]`
-7. Check that they cannot defend each other along that rank. `[C12 L27]`
-8. Check the guard on the forking square. `[C12 L27]`
-9. Push, and take the piece the enemy leaves. `[C12 L27]`
-
-## Tips
-
-1. A pawn fork costs nothing and wins as much as a knight fork. `[C12 L26]`
-2. Count the guard of the square before you push the pawn. `[C12 L26]`
-3. A pawn that forks and checks gives the enemy no time to answer. `[C12 L26]`
-4. A quiet pawn fork can be met by a piece that moves and attacks at once. `[C12 L26]`
-5. Count the guards of the forking square before the push. `[C12 L27]`
-6. A pawn that lands between two rooks cuts them off from each other. `[C12 L27]`
-7. A push that checks is the safest pawn fork of all. `[C12 L27]`
-8. The pawn costs one point and wins a rook; do not look for more. `[C12 L27]`
-
-## When to use it
-
-1. When two enemy pieces stand on the two squares ahead of your pawn. `[C12 L26]`
-2. When the push comes with a check. `[C12 L26]`
-3. When your rook stands behind the pawn on the same file. `[C12 L26]`
-4. When two enemy rooks stand two files apart on one rank. `[C12 L27]`
-5. When your pawn can reach the rank below them in one move. `[C12 L27]`
-6. When your rook stands on the file of the pawn, ready to guard it. `[C12 L27]`
-
-## Limits, exceptions and contrary cases
-
-1. A quiet pawn fork is the weakest fork there is: one enemy piece that leaves with a threat saves both pieces. And an unguarded pawn is simply taken by the enemy king. `[C12 L26]`
-2. A pawn fork that is not guarded is no fork at all: the enemy king or a piece takes the pawn. And a pawn fork on two pieces that guard each other wins nothing until you cut the line between them. `[C12 L27]`
+1. After the knight, the pawn is the usual forker: most forks in a game are made by one of the two, and a pawn fork costs one point and wins as much as a knight fork (a rook, often; do not look for more). A pawn forks diagonally forward: its two attacked squares are the whole map, so look for two enemy pieces on the two squares ahead of your pawn, reachable in one push (typically two enemy rooks two files apart on one rank with your pawn able to reach the rank below them), and count the gain before the push. The two targets must not defend each other: check they cannot along that rank, and note that a pawn landing between two rooks cuts them off; on two pieces that guard each other the fork wins nothing until you cut the line. The forking square must be guarded: count its guards before the push, since an unguarded pawn is simply taken by the king or a piece (in the first board the d1 rook guards d5, so the king on c6 may not take); a rook behind the pawn on its file is the usual guard. Prefer the push that gives check: a pawn fork that checks is absolute, the king must move and the second piece is lost without reply, a check being the strongest tempo, the safest pawn fork of all, which cannot be parried by moving the piece you are about to take; a pawn fork often comes with a tempo like this, so he has no quiet move to stop it. A quiet pawn fork is relative and the weakest fork there is: one enemy piece may leave with a threat of its own and save the other (in the third board the knight leaves attacking the rook), so name his best move with a threat before pushing. One of the two pieces is always lost when it works: he saves the dearer one and you take the one he leaves. Limits: an unguarded pawn fork is no fork at all, and a quiet one is met by a piece that moves away with a threat. `[C12 L26, C12 L27]`
 
 ## Examples
 
