@@ -6,67 +6,14 @@
 
 **Merges 2 source lessons:** C1 L112 *The Hook Mate: Six Elements And A Rook At The Start Of The Hook*; C5 L222 *The Hook Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The shape is a hook. `[C1 L112]`
-- The knight is the second element. `[C1 L112]`
-- The count is six. `[C1 L112]`
-- The blockers can be his. `[C1 L112]`
-- And the hook often comes in pairs. `[C1 L112]`
-- What the sacrifices are for. `[C1 L112]`
-- The rook delivers the check. `[C5 L222]`
-- The knight guards the rook. `[C5 L222]`
-- A pawn guards the knight. `[C5 L222]`
-- One of his pieces blocks him. `[C5 L222]`
-- The shape looks like a hook. `[C5 L222]`
-- It comes from pawn pushes. `[C5 L222]`
-- Learn it and you see it. `[C5 L222]`
+## The hook mate
 
-## The concept, point by point
-
-1. THE SHAPE IS A HOOK: the ROOK sits at the start of it and checks the king along the rank or file, covering THREE escape squares at once (L51 [→U149], L13 [→U013]). `[C1 L112]`
-2. THE KNIGHT IS THE SECOND ELEMENT: it covers one more square and cannot be taken because a THIRD piece defends it - a pawn, a bishop or the king. The professor insists the defender usually does a second job as well, guarding one of the escape squares (L31 [→U140], L8 [→U009]). `[C1 L112]`
-3. THE COUNT IS SIX: two escape squares (call them E1 and E2), the knight's guard, the knight, his king, your rook. Five if his king is already on the edge, because then E2 is the edge itself (L35 [→U024], L43 [→U199]). `[C1 L112]`
-4. THE BLOCKERS CAN BE HIS: his own pawn, rook, bishop or queen on E1 or E2 does your work for you. One exception at the tip of the hook - not his BISHOP or QUEEN there, because either could capture your rook (L37 [→U042], L17 [→U023]). `[C1 L112]`
-5. THE METHOD: force his king onto the square of the hook, then bring the rook to the start of the hook. The knight reaches f6/g6-style squares with tempo, often by a discovered double check (L82 [→U037], L22 [→U101]). `[C1 L112]`
-6. AND THE HOOK OFTEN COMES IN PAIRS: one knight move creates the same shape on two neighbouring squares, so whichever way he runs the rook mates on the other (L83 [→U027], L13 [→U013]). `[C1 L112]`
-7. WHAT THE SACRIFICES ARE FOR: to clear the file for the rook or to pull the king onto the hook's square - a bishop given on b8, a queen given on a5, a knight given to the bishop that blocks the mate (L41 [→U155], L38 [→U045]). `[C1 L112]`
-8. THE ROOK DELIVERS THE CHECK. It mates beside his king. `[C5 L222]`
-9. THE KNIGHT GUARDS THE ROOK. That is why the king cannot take it. `[C5 L222]`
-10. A PAWN GUARDS THE KNIGHT. The chain makes the mate solid. `[C5 L222]`
-11. ONE OF HIS PIECES BLOCKS HIM. The hook needs that wall. `[C5 L222]`
-12. THE SHAPE LOOKS LIKE A HOOK. Rook, knight and pawn form it. `[C5 L222]`
-13. IT COMES FROM PAWN PUSHES. The lecture says the h-pawn often makes the hook. `[C5 L222]`
-14. LEARN IT AND YOU SEE IT. The pattern is common in practice. `[C5 L222]`
-
-## Process: how to apply it
-
-1. Find the rook's mating square. `[C5 L222]`
-2. Put the knight where it guards the rook. `[C5 L222]`
-3. Guard the knight with a pawn. `[C5 L222]`
-4. Mate and confirm his blocks. `[C5 L222]`
-
-## Tips
-
-1. Find the square where a rook can mate. `[C5 L222]`
-2. Check that a knight guards that square. `[C5 L222]`
-3. Make sure the knight is guarded too. `[C5 L222]`
-
-## When to use it
-
-1. Count the six elements rather than looking for a "pattern": if four are already in place, the mate is usually two moves away (L43 [→U199], L35 [→U024]). `[C1 L112]`
-2. Put the knight where it both covers a square and is defended - then check whether his king has a second square to run to (L31 [→U140], L8 [→U009]). `[C1 L112]`
-3. Use the king as the knight's guard in the endgame: it is free and it also covers a square (L61 [→U206], L13 [→U013]). `[C1 L112]`
-4. Expect the blocker to be his own piece near the edge: castled kings build this shape with their own pawns (L62 [→U197], L29 [→U107]). `[C1 L112]`
-5. When his king is on the edge. `[C5 L222]`
-6. When your knight is near his corner. `[C5 L222]`
-7. When a pawn can guard the knight. `[C5 L222]`
-8. When his own piece blocks his flight. `[C5 L222]`
-
-## Limits, exceptions and contrary cases
-
-1. His bishop or queen at the tip of the hook takes the rook, and the whole net is a piece lost (L17 [→U023], L34 [→U229]). And an undefended knight is just a knight given away (L19 [→U022]). `[C1 L112]`
-2. The hook fails when the knight is not guarded. The king then takes the rook or the knight. `[C5 L222]`
+1. The shape is a hook: the rook sits at the start of it and checks the king along the rank or file, covering three escape squares at once [L51, L13] and delivering the mate beside his king. The knight is the second element: it covers one more square and cannot be taken because a third piece defends it, a pawn, bishop or the king; the professor insists the defender usually does a second job too, guarding an escape square; the knight guards the rook, which is why the king cannot take it, and a pawn guards the knight, the chain making the mate solid. The count is six: two escape squares (E1 and E2), the knight's guard, the knight, his king, your rook; five if his king is already on the edge, because then E2 is the edge itself [L35, L43]. The blockers can be his: his own pawn, rook, bishop or queen on E1 or E2 does your work (one exception at the tip of the hook: not his bishop or queen, which could capture your rook [L37, L17]); the hook needs that wall. It comes from pawn pushes (the h-pawn often makes the hook) and is common in practice: learn it and you see it. `[C1 L112, C5 L222]`
+2. The method: force his king onto the square of the hook, then bring the rook to the start of the hook; the knight reaches f6/g6-style squares with tempo, often by a discovered double check [L82, L22]. The hook often comes in pairs: one knight move creates the same shape on two neighbouring squares, so whichever way he runs the rook mates on the other [L83, L13]. The sacrifices are to clear the file for the rook or to pull the king onto the hook's square: a bishop given on b8, a queen on a5, a knight given to the bishop that blocks the mate [L41, L38]. `[C1 L112]`
+3. Count the six elements rather than looking for a "pattern": if four are in place the mate is usually two moves away [L43, L35]. Put the knight where it both covers a square and is defended, then check whether his king has a second square to run to [L31, L8]; use the king as the knight's guard in the endgame, free and covering a square [L61, L13]; expect the blocker to be his own piece near the edge, castled kings building this shape with their own pawns [L62, L29]. Procedure: find the square where the rook can mate, put the knight where it guards it, guard the knight with a pawn, mate and confirm his blocks. Use it when his king is on the edge, your knight is near his corner, a pawn can guard the knight, and his own piece blocks his flight. `[C1 L112, C5 L222]`
+4. Limits: his bishop or queen at the tip of the hook takes the rook and the net is a piece lost [L17, L34]; an undefended knight is just a knight given away [L19]; the hook fails when the knight is not guarded, the king then taking the rook or knight. `[C1 L112, C5 L222]`
 
 ## Examples
 

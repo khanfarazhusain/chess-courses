@@ -748,74 +748,35 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U073](../../unified-course/lessons/part-05/U073-mate-epaulet.md) Epaulette mate
 
-- THE ROOKS SIT ON HIS SHOULDERS. His own pieces flank the king. `[C5 L219]`
-- THE EPAULETS ARE A LIABILITY. They take the squares he needs. `[C5 L219]`
-- THE QUEEN MATES BETWEEN THEM. She gives check on the square the rooks cannot reach. `[C5 L219]`
-- THE DEFLECTION COMES FIRST. A check pulls his queen away from the mating square. `[C5 L219]`
-- THE KING WALKS INTO IT. The checks drive him to the square where the mate is. `[C5 L219]`
-- CARLSEN SAW IT FROM AFAR. The lecture says he played towards the pattern for many moves. `[C5 L219]`
-- HIS PIECES ARE YOUR WALLS. Count what his rooks block. `[C5 L219]`
+- The rooks sit on his shoulders: his own pieces flank the king, and these epaulets are a liability, taking the squares he needs; his pieces are your walls, so count what his rooks block. The queen mates between them, giving check on the square the rooks cannot reach. The deflection comes first: a check pulls his queen away from the mating square, and the checks drive the king to the square where the mate is, so he walks into it. Carlsen saw it from afar: the lecture says he played towards the pattern for many moves. `[C5 L219]`
+- Procedure: note the king and his two rooks (look for a king between two of his own rooks, rooks on the king's file), find the queen's square between them, pull the defender away with check (deflect it with tempo; use it when his queen guards the mating square), mate with the queen. Use it when his king has no square of his own. `[C5 L219]`
+- Limit: it fails when his rooks can move or take the queen; check that they are pinned or blocked. `[C5 L219]`
 
 ## [U074](../../unified-course/lessons/part-05/U074-mate-fool-scholar.md) Fool's mate and Scholar's mate
 
-- IT IS A SHAPE, NOT A MOVE ORDER. The pattern is a queen and a boxed king, not the two-move mate. `[C5 L220]`
-- THE QUEEN NEEDS NO HELP. His own pieces take the escape squares. `[C5 L220]`
-- THE DIAGONAL IS THE REAL TARGET. Any pawn move can open it. `[C5 L220]`
-- THE KING IN THE CENTRE IS THE VICTIM. He cannot castle out of it. `[C5 L220]`
-- PAWN MOVES CREATE WEAKNESSES. The lecture calls it a triangle of death. `[C5 L220]`
-- THE DUTCH DEFENCE CAN ALLOW IT. A weakened diagonal is enough. `[C5 L220]`
-- TAKE THE PATTERN APART. Independence lets you use it in many games. `[C5 L220]`
-- THE MATE IS ON F7. The queen takes the pawn with check. `[C5 L238]`
-- F7 IS THE SOFT SPOT. It is guarded by the king alone. `[C5 L238]`
-- THE BISHOP ON C4 SUPPORTS HER. Two pieces attack the square. `[C5 L238]`
-- THE NAME MEANS A NOVICE. The old word meant a schoolchild. `[C5 L238]`
-- OTHER LANGUAGES HAVE OTHER NAMES. Shepherd's mate and shoemaker's mate are common. `[C5 L238]`
-- COMBINE AND WIN. The lecture says teaming the pieces wins games. `[C5 L238]`
-- IT DOES NOT SCALE UP. Strong players punish it, so do not play it as an opening. `[C5 L238]`
+- It is a shape, not a move order: a queen and a boxed king, not the two-move mate. The queen needs no help, since his own pieces take the escape squares; the diagonal is the real target and any pawn move can open it. The king in the centre is the victim (he cannot castle out of it), pawn moves create weaknesses (the lecture calls it a triangle of death), and the Dutch Defence can allow it, a weakened diagonal being enough. Take the pattern apart: independence lets you use it in many games. `[C5 L220]`
+- Procedure: look along the diagonal to his king, find which pawn move opens it, count the squares his own pieces block, watch pawn moves near his king, bring the queen to the diagonal, mate and count his replies. Use it when his king has not castled, his pawns block his own flight, a pawn move weakens a diagonal, and in fast games. Limit: the queen alone is not enough if his king has one free square; count his squares before the sacrifice. `[C5 L220]`
+- The mate is on f7: the queen takes the pawn with check; f7 is the soft spot, guarded by the king alone, and the bishop on c4 supports her, two pieces attacking the square. The name means a novice (the old word meant a schoolchild); other languages have other names, with shepherd's mate and shoemaker's mate common. Combine and win: teaming the pieces wins games. It does not scale up: strong players punish it, so do not play it as an opening; use it as a lesson, not a plan. `[C5 L238]`
+- Procedure: bring the bishop to c4, count the guards (defenders) of f7, take and mate; aim at f7 when he has not castled. Use it against a careless Nf6, in bullet games as a surprise, to teach the weak square f7, and to show how pieces combine. Limit: it fails when his knight or queen guards f7, then the queen is only a target. `[C5 L238]`
 
 ## [U075](../../unified-course/lessons/part-05/U075-mate-greco.md) Greco's mate and the Greco pattern
 
-- THE PATTERN IS A CHECK NEXT TO THE KING. A bishop gives check on h7 and the king must take it. `[C5 L174]`
-- THEN THE KNIGHT CHECKS. The knight goes to g5 and the king is forced out of the corner. `[C5 L174]`
-- THE QUEEN GIVES THE MATE. She mates on h7 or h5, and the pawns hold the squares. `[C5 L174]`
-- THE QUEEN CAN REPLACE THE BISHOP. She works as a bishop and a rook at the same time, so the pattern is the same. `[C5 L174]`
-- THE NAME DOES NOT MATTER. The pattern is what wins the game. `[C5 L174]`
-- COUNT HIS ESCAPE SQUARES. The mate comes when the king has none left. `[C5 L174]`
-- LOOK FOR IT IN EVERY ATTACK. Two pieces near his king are enough to start it. `[C5 L174]`
-- THE BISHOP TAKES AN ESCAPE. It cuts one square beside his king. `[C5 L221]`
-- THE QUEEN TAKES THE REST. She mates on the square the bishop leaves free. `[C5 L221]`
-- TWO PIECES ARE ENOUGH. The pattern needs no more. `[C5 L221]`
-- THE DEFAULT DIAGONAL HELPS. The lecture calls it the diagonal of death. `[C5 L221]`
-- A SACRIFICE CAN OPEN IT. Ripping the pawn away is often enough. `[C5 L221]`
-- IT IS COMMON IN ORDINARY GAMES. The pattern appears often. `[C5 L221]`
-- TRAIN THE SHAPE. Recognize the bishop and queen working together. `[C5 L221]`
+- The pattern is a check next to the king: a bishop gives check on h7 and the king must take it; then the knight checks, going to g5 and forcing the king out of the corner; the queen gives the mate, on h7 or h5, the pawns holding the squares. The queen can replace the bishop, working as a bishop and a rook at once, so the pattern is the same; the name does not matter, the pattern wins the game. Count his escape squares: the mate comes when the king has none left. Look for it in every attack: two pieces near his king are enough to start it. `[C5 L174]`
+- Procedure: look at h7 first and find the piece that guards it, give the sacrifice on h7, bring the knight with check, mate with the queen; count the squares his king can use and keep the checks coming. Use it when his h-pawn has not moved, your knight can reach g5, his king has few squares, and you have a rook or queen to follow. Limit: it fails when a second piece guards the square; count his guards before giving the bishop. `[C5 L174]`
+- The bishop takes an escape: it cuts one square beside his king, and the queen takes the rest, mating on the square the bishop leaves free; two pieces are enough. The default diagonal helps (the lecture calls it the diagonal of death) and a sacrifice can open it: ripping the pawn away is often enough. It is common in ordinary games, so train the shape: recognise the bishop and queen working together. `[C5 L221]`
+- Procedure: put the bishop on the diagonal (find its diagonal to his king), find the queen's mating square (which square she can take), sacrifice to open the diagonal, counting his king's squares. Use it when your bishop points at his king, he has castled short, a pawn blocks the diagonal, and the queen is near his king. Limit: it fails when his king can take the queen or step off the diagonal; count his replies first. `[C5 L221]`
 
 ## [U076](../../unified-course/lessons/part-05/U076-mate-hook.md) The hook mate
 
-- THE SHAPE IS A HOOK: the ROOK sits at the start of it and checks the king along the rank or file, covering THREE escape squares at once (L51, L13). `[C1 L112]`
-- THE KNIGHT IS THE SECOND ELEMENT: it covers one more square and cannot be taken because a THIRD piece defends it - a pawn, a bishop or the king. `[C1 L112]`
-- THE COUNT IS SIX: two escape squares (call them E1 and E2), the knight's guard, the knight, his king, your rook. `[C1 L112]`
-- THE BLOCKERS CAN BE HIS: his own pawn, rook, bishop or queen on E1 or E2 does your work for you. `[C1 L112]`
-- THE METHOD: force his king onto the square of the hook, then bring the rook to the start of the hook. `[C1 L112]`
-- AND THE HOOK OFTEN COMES IN PAIRS: one knight move creates the same shape on two neighbouring squares, so whichever way he runs the rook mates on the other (L83, L13). `[C1 L112]`
-- WHAT THE SACRIFICES ARE FOR: to clear the file for the rook or to pull the king onto the hook's square - a bishop given on b8, a queen given on a5, a knight given to the bishop that blocks the mate (L41, L38). `[C1 L112]`
-- THE ROOK DELIVERS THE CHECK. It mates beside his king. `[C5 L222]`
-- THE KNIGHT GUARDS THE ROOK. That is why the king cannot take it. `[C5 L222]`
-- A PAWN GUARDS THE KNIGHT. The chain makes the mate solid. `[C5 L222]`
-- ONE OF HIS PIECES BLOCKS HIM. The hook needs that wall. `[C5 L222]`
-- THE SHAPE LOOKS LIKE A HOOK. Rook, knight and pawn form it. `[C5 L222]`
-- IT COMES FROM PAWN PUSHES. The lecture says the h-pawn often makes the hook. `[C5 L222]`
-- LEARN IT AND YOU SEE IT. The pattern is common in practice. `[C5 L222]`
+- The shape is a hook: the rook sits at the start of it and checks the king along the rank or file, covering three escape squares at once [L51, L13] and delivering the mate beside his king. The knight is the second element: it covers one more square and cannot be taken because a third piece defends it, a pawn, bishop or the king; the professor insists the defender usually does a second job too, guarding an escape square; the knight guards the rook, which is why the king cannot take it, and a pawn guards the knight, the chain making the mate solid. The count is six: two escape squares (E1 and E2), the knight's guard, the knight, his king, your rook; five if his king is already on the edge, because then E2 is the edge itself [L35, L43]. The blockers can be his: his own pawn, rook, bishop or queen on E1 or E2 does your work (one exception at the tip of the hook: not his bishop or queen, which could capture your rook [L37, L17]); the hook needs that wall. It comes from pawn pushes (the h-pawn often makes the hook) and is common in practice: learn it and you see it. `[C1 L112, C5 L222]`
+- The method: force his king onto the square of the hook, then bring the rook to the start of the hook; the knight reaches f6/g6-style squares with tempo, often by a discovered double check [L82, L22]. The hook often comes in pairs: one knight move creates the same shape on two neighbouring squares, so whichever way he runs the rook mates on the other [L83, L13]. The sacrifices are to clear the file for the rook or to pull the king onto the hook's square: a bishop given on b8, a queen on a5, a knight given to the bishop that blocks the mate [L41, L38]. `[C1 L112]`
+- Count the six elements rather than looking for a "pattern": if four are in place the mate is usually two moves away [L43, L35]. Put the knight where it both covers a square and is defended, then check whether his king has a second square to run to [L31, L8]; use the king as the knight's guard in the endgame, free and covering a square [L61, L13]; expect the blocker to be his own piece near the edge, castled kings building this shape with their own pawns [L62, L29]. Procedure: find the square where the rook can mate, put the knight where it guards it, guard the knight with a pawn, mate and confirm his blocks. Use it when his king is on the edge, your knight is near his corner, a pawn can guard the knight, and his own piece blocks his flight. `[C1 L112, C5 L222]`
+- Limits: his bishop or queen at the tip of the hook takes the rook and the net is a piece lost [L17, L34]; an undefended knight is just a knight given away [L19]; the hook fails when the knight is not guarded, the king then taking the rook or knight. `[C1 L112, C5 L222]`
 
 ## [U077](../../unified-course/lessons/part-05/U077-mate-killbox.md) Kill box mate
 
-- THERE IS A BOX ROUND HIS KING. Four squares form it. `[C5 L224]`
-- THE QUEEN GUARDS THE ROOK. That is the key of the box. `[C5 L224]`
-- THE ROOK GIVES THE MATE. It checks on the edge of the box. `[C5 L224]`
-- NO CLEVER MOVE IS NEEDED. One check can be enough. `[C5 L224]`
-- THE SHAPE CAN BE BUILT. Play towards the box before the end. `[C5 L224]`
-- IT IS THE RAILROAD PATTERN. The lecture links the two names. `[C5 L224]`
-- RECOGNIZE AND REVERSE ENGINEER. The pattern shows you the aim. `[C5 L224]`
+- There is a box of four squares round his king: the queen guards the rook, the key of the box, and the rook gives the mate, checking on the edge of the box. No clever move is needed: one check can be enough. It is the railroad pattern (the lecture links the two names). The shape can be built: play towards the box before the end, recognise it and reverse-engineer, the pattern showing you the aim. `[C5 L224]`
+- Procedure: find and draw the box of four squares round his king, put the queen on a square of the box where she guards the rook's square, bring the rook to the checking square, mate and count his replies. Use it when his king is on the edge, your queen is near his king, a rook can reach the box, and you want a simple finish. Limit: the box is not a mate if his king can take the rook; check the queen's guard first. `[C5 L224]`
 
 ## [U078](../../unified-course/lessons/part-05/U078-mate-legal.md) Legal's trap and Legal's mate
 

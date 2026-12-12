@@ -6,74 +6,17 @@
 
 **Merges 2 source lessons:** C5 L174 *The Greco Pattern*; C5 L221 *Greco'S Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The pattern is a check next to the king. `[C5 L174]`
-- Then the knight checks. `[C5 L174]`
-- The queen gives the mate. `[C5 L174]`
-- The queen can replace the bishop. `[C5 L174]`
-- The name does not matter. `[C5 L174]`
-- Count his escape squares. `[C5 L174]`
-- Look for it in every attack. `[C5 L174]`
-- The bishop takes an escape. `[C5 L221]`
-- The queen takes the rest. `[C5 L221]`
-- Two pieces are enough. `[C5 L221]`
-- The default diagonal helps. `[C5 L221]`
-- A sacrifice can open it. `[C5 L221]`
-- It is common in ordinary games. `[C5 L221]`
-- Train the shape. `[C5 L221]`
+## The sacrifice on h7
 
-## The concept, point by point
+1. The pattern is a check next to the king: a bishop gives check on h7 and the king must take it; then the knight checks, going to g5 and forcing the king out of the corner; the queen gives the mate, on h7 or h5, the pawns holding the squares. The queen can replace the bishop, working as a bishop and a rook at once, so the pattern is the same; the name does not matter, the pattern wins the game. Count his escape squares: the mate comes when the king has none left. Look for it in every attack: two pieces near his king are enough to start it. `[C5 L174]`
+2. Procedure: look at h7 first and find the piece that guards it, give the sacrifice on h7, bring the knight with check, mate with the queen; count the squares his king can use and keep the checks coming. Use it when his h-pawn has not moved, your knight can reach g5, his king has few squares, and you have a rook or queen to follow. Limit: it fails when a second piece guards the square; count his guards before giving the bishop. `[C5 L174]`
 
-1. THE PATTERN IS A CHECK NEXT TO THE KING. A bishop gives check on h7 and the king must take it. `[C5 L174]`
-2. THEN THE KNIGHT CHECKS. The knight goes to g5 and the king is forced out of the corner. `[C5 L174]`
-3. THE QUEEN GIVES THE MATE. She mates on h7 or h5, and the pawns hold the squares. `[C5 L174]`
-4. THE QUEEN CAN REPLACE THE BISHOP. She works as a bishop and a rook at the same time, so the pattern is the same. `[C5 L174]`
-5. THE NAME DOES NOT MATTER. The pattern is what wins the game. `[C5 L174]`
-6. COUNT HIS ESCAPE SQUARES. The mate comes when the king has none left. `[C5 L174]`
-7. LOOK FOR IT IN EVERY ATTACK. Two pieces near his king are enough to start it. `[C5 L174]`
-8. THE BISHOP TAKES AN ESCAPE. It cuts one square beside his king. `[C5 L221]`
-9. THE QUEEN TAKES THE REST. She mates on the square the bishop leaves free. `[C5 L221]`
-10. TWO PIECES ARE ENOUGH. The pattern needs no more. `[C5 L221]`
-11. THE DEFAULT DIAGONAL HELPS. The lecture calls it the diagonal of death. `[C5 L221]`
-12. A SACRIFICE CAN OPEN IT. Ripping the pawn away is often enough. `[C5 L221]`
-13. IT IS COMMON IN ORDINARY GAMES. The pattern appears often. `[C5 L221]`
-14. TRAIN THE SHAPE. Recognize the bishop and queen working together. `[C5 L221]`
+## Bishop and queen
 
-## Process: how to apply it
-
-1. Find the piece that guards h7. `[C5 L174]`
-2. Give the sacrifice on h7. `[C5 L174]`
-3. Bring the knight with check. `[C5 L174]`
-4. Mate with the queen. `[C5 L174, C5 L221]`
-5. Put the bishop on the diagonal. `[C5 L221]`
-6. Find the queen's mating square. `[C5 L221]`
-7. Sacrifice to open the diagonal. `[C5 L221]`
-
-## Tips
-
-1. Look at h7 first. `[C5 L174]`
-2. Count the squares his king can use. `[C5 L174]`
-3. Keep the checks coming. `[C5 L174]`
-4. Find the bishop's diagonal to his king. `[C5 L221]`
-5. See which square the queen can take. `[C5 L221]`
-6. Count his king's squares. `[C5 L221]`
-
-## When to use it
-
-1. When his h pawn has not moved. `[C5 L174]`
-2. When your knight can reach g5. `[C5 L174]`
-3. When his king has few squares. `[C5 L174]`
-4. When you have a rook or queen to follow. `[C5 L174]`
-5. When your bishop points at his king. `[C5 L221]`
-6. When his king has castled short. `[C5 L221]`
-7. When a pawn blocks the diagonal. `[C5 L221]`
-8. When the queen is near his king. `[C5 L221]`
-
-## Limits, exceptions and contrary cases
-
-1. The sacrifice on h7 fails when a second piece guards the square. Count his guards before you give the bishop. `[C5 L174]`
-2. The mate fails when his king can take the queen or step off the diagonal. Count his replies first. `[C5 L221]`
+3. The bishop takes an escape: it cuts one square beside his king, and the queen takes the rest, mating on the square the bishop leaves free; two pieces are enough. The default diagonal helps (the lecture calls it the diagonal of death) and a sacrifice can open it: ripping the pawn away is often enough. It is common in ordinary games, so train the shape: recognise the bishop and queen working together. `[C5 L221]`
+4. Procedure: put the bishop on the diagonal (find its diagonal to his king), find the queen's mating square (which square she can take), sacrifice to open the diagonal, counting his king's squares. Use it when your bishop points at his king, he has castled short, a pawn blocks the diagonal, and the queen is near his king. Limit: it fails when his king can take the queen or step off the diagonal; count his replies first. `[C5 L221]`
 
 ## Examples
 
