@@ -1,0 +1,1546 @@
+===============================================================================
+ CHESS COURSE 9 (GM TECHNIQUE)
+ Course on grandmaster technique in chess: the methods a strong player uses
+ to handle and convert positions. The course is independent.
+ Lessons are numbered from L1 inside this file. Each lesson comes from one
+ transcript. Positions and moves use the resources sent for this course.
+===============================================================================
+
+INDEX
+-------------------------------------------------------------------------------
+  L1 The thinking process comes before knowledge...............  2026-12-11
+  L2 The opening tasks, the principles and the plan............  2026-12-11
+  L3 Play the plan, and correct it when the position changes...  2026-12-11
+  L4 Count only the logical moves..............................  2026-12-11
+  L5 Attack, or neutralize, and scan every piece...............  2026-12-11
+  L6 Know the opponent before the game.........................  2026-12-11
+  L7 Prepare the body, the nerves and the chess................  2026-12-11
+  L8 Train active, deep and on one topic.......................  2026-12-11
+
+  SYSTEM
+  S1 The system from the lessons...............................  2026-12-11
+
+  PRACTICAL PART
+  P1 Study the five annotated games............................  2026-12-11
+  P2 Find the best move, then check the answers................  2026-12-11
+  P3 Attack, or defend, in five game positions.................  2026-12-11
+  P4 Find the forcing move in five game positions..............  2026-12-11
+  P5 Calculate five positions with the pieces..................  2026-12-11
+  P6 Calculate five more, and name the idea....................  2026-12-11
+  P7 Calculate, then see the lines without pieces..............  2026-12-11
+  P8 Calculate blind: no moving the pieces.....................  2026-12-11
+  P9 Write your own system of thinking.........................  2026-12-11
+  P10 Analyze ten of your own games............................  2026-12-11
+  P11 Build your long-term training plan.......................  2026-12-11
+
+===============================================================================
+L1. THE THINKING PROCESS COMES BEFORE KNOWLEDGE
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: the introduction lecture of this course, "The Grandmaster's
+  Secrets", sent 11.12.2026, about the biggest training mistakes. The claims
+  come from it, and the order in PROCESS follows from those claims. Both
+  examples use positions printed in resource 1.pdf, Lesson 1.1 of the same
+  course.
+
+WHAT IT SAYS
+  1. Two parts make a player: knowledge and the thinking process. The thinking
+     process is the more important part, so improve it first and collect new
+     material second.
+  2. A book counts as good only when your play gets better after it. Ask that
+     question about every book you finish.
+  3. The thinking process must be concrete steps for every phase of the game:
+     first step, second step. Settle the steps before the game, because a
+     player has about 1 to 3 minutes for each move.
+  4. Read a few books deeply, not many quickly. One book understood fully is
+     worth more than twenty books read once, and fast reading adds no
+     understanding.
+  5. Basic knowledge comes before advanced knowledge, in a fixed order, like
+     numerals before multiplication. Random knowledge gives random results.
+  6. Results come late. Judge your games by their quality now, and treat the
+     results as a consequence, not as the aim.
+
+PROCESS
+  1. Write your steps for a game in three lists: opening, middlegame,
+     endgame. Put the steps of each list in the order you use them.
+  2. Take one book or one topic. Read it slowly and stop at every idea that is
+     not yet clear.
+  3. Play games with your list at the board, then check after each game which
+     step you skipped.
+  4. Compare your games before the book with your games after it. That
+     comparison is the measure of the material.
+  5. When a game fails, look for the missing or badly ordered step. Do not buy
+     a new book for the same failure.
+  6. Write down each conclusion in the list, so the list grows and the material
+     stays small.
+
+TIPS
+  - Keep a phase list short enough to remember at the board, about five steps.
+  - Test a book by your games, not by its author.
+  - Judge each game by the quality of your steps, not by the result.
+  - Any engine is stronger than you need, so the cheapest one is enough.
+
+BEST USE
+  - You study 5 to 8 hours a day and see no gain: move most of that time to the
+    steps of thinking.
+  - You finish a book: play two or three games before you open the next one.
+  - You want to buy a new program: name the step of your thinking it would
+    repair.
+  - A lesson looks too easy: play a game and find the step you did not use.
+
+CONTRARY
+  The advice fails for a player with no basic knowledge. A set of steps has
+  nothing to order until the player knows the basic ideas, so that player must
+  take the basic lesson first and build the steps after it. The third mistake
+  in the transcript says the same: basic knowledge is a precondition, not an
+  alternative.
+
+EXAMPLE 1 - Four defences of one pawn, and one choice
+  Position:  White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nd4, pawns a2, b2, c2, e4,
+        f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nb8, Nf6, pawns
+        a7, b7, d6, e7, f7, g7, h7. White to move, after 1.e4 c5 2.Nf3 d6
+        3.d4 cxd4 4.Nxd4 Nf6. Black attacks the e4 pawn.
+  Line:      5.Nc3. The other defences of e4 are 5.Bd3, 5.f3 and 5.Qf3. 5.Qf3
+        brings the queen out too early and invites an attack with tempo.
+        5.f3 is a pawn move that does not develop a piece. 5.Bd3 leaves
+        the knight on b1 asleep while the bishop on f1 already covers a
+        long diagonal.
+  Idea:      Knowledge offers four legal defences. Only a fixed step, here
+        "improve the least active piece", turns them into one move.
+  Source:    resource 1.pdf, Lesson 1.1, Smirnov against Sudarkin. The position
+        and the move order 1.e4 to 5.Nc3 follow that text. A later lesson
+        on strategy may reuse this position.
+
+EXAMPLE 2 - The exchange that opens a file for the opponent
+  Position:  White: Kg1, Qd1, Ra1, Rf1, Be3, Bc4, Nf3, pawns a2, b2, c2, d4,
+        e4, f2, g2, h2. Black: Kg8, Qd8, Ra8, Rf8, Be7, Be6, Nb8, Nf6,
+        pawns a7, b7, c7, d6, e5, f7, g7, h7. White to move, after
+        6.Be3 e5 7.Nf3 Be7 8.Bc4 0-0 9.0-0 Be6.
+  Line:      10.Qe2 protects the bishop on c4 and connects the rooks. The game
+        went 10.Bb3 Bxb3 11.axb3, and the open a-file gave the white rook
+        a new line. The e6 pawn also covers d5 and f5, so White has no
+        square there.
+  Idea:      The rule "keep the pressure, do not remove it" was known to both
+        players. Black did not apply it, and the capture that looked
+        natural handed White the open file.
+  Source:    resource 1.pdf, Lesson 1.1, moves 6 to 11 of the same game as
+        printed there. A later lesson on strategy may reuse this position.
+
+===============================================================================
+L2. THE OPENING TASKS, THE PRINCIPLES AND THE PLAN
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 1.1 of this course, "How to play the game", part 1, sent
+  11.12.2026. The same lecture is printed in resource 1.pdf. The game is
+  Smirnov against Sudarkin, and the move orders in both examples follow that
+  text. The transcript ends after 12...Re8, so the plan is named but not played
+  out here. The order in PROCESS follows from the three opening tasks.
+
+WHAT IT SAYS
+  1. The activity of the pieces is the main idea of a chess game. Every other
+     rule is a more concrete form of it, so judge a move by the activity it
+     gives.
+  2. The opening has three tasks, in this order: develop the pieces, castle,
+     then connect the rooks by moving the queen off the back rank.
+  3. A pawn move in the opening is good only when it prepares the development
+     of a piece. An attack before the three tasks are done is the typical
+     mistake.
+  4. Among the moves that defend something or improve something, take the one
+     that improves the least active piece. This is why knights go before
+     bishops.
+  5. Put each piece as far forward as it can go safely. This is the principle
+     of maximum activity.
+  6. Pieces that face each other stay where they are: do not capture when the
+     capture opens a file or frees a square for the opponent and gains you
+     nothing. Keep the tension.
+  7. In the middlegame the plan has two parts: name the object of the attack,
+     then name the way your pieces will attack it.
+
+PROCESS
+  1. Check the three opening tasks and finish them before you think of an
+     attack.
+  2. Name your least active piece and find the move that improves it.
+  3. Name the most forward square that piece can reach safely.
+  4. When your pieces and the opponent's pieces face each other, ask what the
+     capture does for the opponent's activity.
+  5. When the tasks are done, stop and compose the plan: the weak object first,
+     then the pieces that will attack it.
+  6. Choose a weak object in the center before a weak object on the wing.
+
+TIPS
+  - Take 5 to 20 minutes for the plan, then play the plan moves quickly.
+  - Knights before bishops is Lasker's rule, a form of the least active piece.
+  - A pawn move that does not prepare a piece loses a tempo in the opening.
+  - Count a weak square from the 5th rank up: below that, pawns can still
+    protect it.
+
+BEST USE
+  - Two developing moves look equal: develop the piece that does less now.
+  - A capture is available and the pieces face each other: check the file or
+    the square that the capture opens.
+  - Your development is finished: name the weakest central square or pawn and
+    the piece that will attack it.
+  - You feel the urge to attack early: count the three opening tasks first.
+
+CONTRARY
+  Keeping the tension fails when the capture wins material at once, or when
+  the piece you take is a defender of the square you plan to attack. In
+  Example 1 below, the capture was right for White: 11.axb3 opened the a-file
+  for White's own rook, and White reached the middlegame with a better rook.
+  The same exchange helps the side whose rook arrives first.
+
+EXAMPLE 1 - Two ways to save the bishop
+  Position:  White: Kg1, Qd1, Ra1, Rf1, Be3, Bc4, Nf3, pawns a2, b2, c2, d4,
+        e4, f2, g2, h2. Black: Kg8, Qd8, Ra8, Rf8, Be7, Be6, Nb8, Nf6,
+        pawns a7, b7, c7, d6, e5, f7, g7, h7. White to move after
+        6.Be3 e5 7.Nf3 Be7 8.Bc4 0-0 9.0-0 Be6. The two bishops face
+        each other on the c4-e6 line. Reused from L1.
+  Line:      10.Qe2 protects the bishop on c4, connects the rooks and improves
+        the queen, the least active piece. The game went 10.Bb3 Bxb3
+        11.axb3, and the open a-file went to White.
+  Idea:      The tension on the c4-e6 line tied down both bishops. The defence
+        that also advanced an opening task was the better one.
+  Source:    resource 1.pdf, Lesson 1.1, moves 6 to 11, as printed there.
+        Reused from L1.
+
+EXAMPLE 2 - The plan that comes after the opening tasks
+  Position:  White: Kg1, Qe2, Ra1, Rf1, Bb3, Be3, Nc3, Nf3, pawns a3, b3,
+        c2, d4, e4, f2, g2, h2. Black: Kg8, Qd8, Ra8, Re8, Be7, Nd7, Nf6,
+        pawns a6, b7, c7, d6, e5, f7, g7, h7. White to move after
+        12...Re8. White has finished the three opening tasks.
+  Line:      13.Rfd1. The weak objects are the d6 pawn and the d5 and f5
+        squares, which no black pawn can protect. Rfd1 and Rad1 press the
+        d-file, Nc3 goes to d5, Be3 goes to g5 to attack the f6 knight,
+        the defender of d5, and Nf3 goes to h4 and then to f5.
+  Idea:      The plan is two questions: which object, and which piece for that
+        object. With the answers written, the next moves are easy.
+  Source:    resource 1.pdf, Lesson 1.1, position after 12...Re8; the piece
+        routes follow the lecture text. The transcript stops before
+        13.Rfd1 and names the plan only.
+
+===============================================================================
+L3. PLAY THE PLAN, AND CORRECT IT WHEN THE POSITION CHANGES
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 1.1 of this course, part 2, sent 11.12.2026. The same
+  lecture is printed in resource 1.pdf. Both examples use the Smirnov against
+  Sudarkin game, with the move orders printed there. The board in each example
+  was rebuilt from that move order and checked with python-chess.
+
+WHAT IT SAYS
+  1. After the opening tasks, play the plan. The first plan move is the move
+     that improves the least active piece, and the others follow the same
+     order.
+  2. Only two things are stable in a position: the material and the pawn
+     structure. When one of them changes, the plan needs a correction.
+  3. An attacking move is the best kind of move: it improves your pieces and
+     forces the opponent back. Try the attacking moves first in any position.
+  4. Among the attacking moves, take the most aggressive one that survives a
+     short forcing check. An attacking move that loses material is not an
+     attacking move.
+  5. A pawn move that covers one square leaves another square weaker. The g6
+     move covers f5 and leaves f6 and h6 without a pawn, so those squares
+     become the new objects of the attack.
+  6. In the endgame the pawn structure decides the plan. There are two plans:
+     advance your passed pawns, or attack the opponent's weak pawns.
+  7. In the endgame the king belongs in the center and the pieces go forward.
+     The side that is active pushes the pawns.
+
+PROCESS
+  1. Name the least active piece and move it toward its best square.
+  2. After every opponent pawn move or capture, say what changed in the
+     material and in the pawn structure.
+  3. If a stable factor changed, write the new weak objects and the new routes
+     for your pieces.
+  4. List the attacking moves, then check the forcing reply to each one.
+  5. In the endgame, name the passed pawn you can make and the weak pawn you
+     can attack.
+  6. Bring the king forward to the center and the rook forward to the pawns.
+
+TIPS
+  - A move is aggressive only if it stays on the board after the reply.
+  - Write the new weak squares down after every pawn move; memory is not
+    enough.
+  - In the endgame, count the pawns on each wing before you choose the plan.
+  - Push the pawns on the side where your king and rook already stand.
+
+BEST USE
+  - You have several logical plan moves: play the least active piece first.
+  - The opponent makes a pawn move: name the squares it stopped covering and
+    rewrite the plan.
+  - You reach a rook endgame: count the pawn majority and name the file of the
+    passed pawn.
+  - You think the plan is finished: check the material and the pawn structure
+    again.
+
+CONTRARY
+  Attacking first fails when no attacking move is safe. In the first example
+  White had two attacking moves, 17.Nd5 and 17.Qf3. 17.Nd5 loses a pawn to
+  17...Nxd5 18.Rxd5 Qxc2, so the safer attack was correct. When no attacking
+  move survives, a quiet improving move is the right choice.
+
+EXAMPLE 1 - The pawn move that changes the plan
+  Position:  White: Kg1, Qe2, Ra1, Rd1, Bg5, Nc3, Nh4, pawns b2, b3, c2, e4,
+        f2, g2, h2. Black: Kg8, Qc7, Rc8, Re8, Be7, Nf6, Nd7, pawns a6,
+        b7, d6, e5, f7, g6, h7. White to move after 1.e4 c5 2.Nf3 d6
+        3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nf3 Be7 8.Bc4 0-0
+        9.0-0 Be6 10.Bb3 Bxb3 11.axb3 Nbd7 12.Qe2 Re8 13.Rfd1 Qc7
+        14.Bg5 Rac8 15.Nh4 g6.
+  Line:      16.g3 Bf8 17.Qf3. The g6 pawn covers f5, so f5 is no longer an
+        object. The new objects are d6, d5 and f6, and the routes are
+        Qf3 or Qd3, rooks on the d-file, Nc3 to d5, and Nh4 to g2, e3
+        and d5. The move 17.Qf3 is an attacking move.
+  Idea:      The plan was corrected at once, because a pawn move changed the
+        pawn structure. The new weak squares drove the new plan.
+  Source:    resource 1.pdf, Lesson 1.1, moves to 15...g6 and the plan text.
+        Position rebuilt and checked with python-chess.
+
+EXAMPLE 2 - The plan that comes from the pawn structure
+  Position:  White: Kg2, Rd6, pawns b2, b3, c3, e4, f3, g3, h2. Black: Kf8,
+        Re7, pawns a6, b7, e5, f7, g6, h5. White to move after 33...Re7,
+        in the same game. Both sides have a rook and pawns; White has
+        three pawns against one on the queenside.
+  Line:      34.Kf2 Rc7 35.Ke3 Ke7 36.Rb6 Rd7 37.f4. The plan is to make a
+        passed pawn on the c-file from the queenside majority, and to
+        attack the weak pawns on b7 and f7 at the same time. The king
+        walks to the center and the rook works on the sixth rank.
+  Idea:      In the endgame the plan comes from the pawns. The passed pawn and
+        the weak enemy pawns give the targets; the king and the rook
+        serve them.
+  Source:    resource 1.pdf, Lesson 1.1, endgame of the Sudarkin game. The
+        board was rebuilt from the move order and checked with
+        python-chess.
+
+===============================================================================
+L4. COUNT ONLY THE LOGICAL MOVES
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 1.2 of this course, part 1, sent 11.12.2026, on
+  calculation. The lecture is printed in resource 1.pdf. The game is between
+  two computers and its starting position is given there piece by piece.
+  Both examples use that position and the lines printed in the text; every
+  move was run through python-chess.
+
+WHAT IT SAYS
+  1. Think about the position in general first, then calculate. You are not a
+     computer, so you cannot calculate every legal move.
+  2. Calculate only the logical moves: the attacking moves first, then the
+     moves that follow the base principles of the game.
+  3. If a candidate does not force the opponent back, stop the line. An
+     attacking move makes the opponent defend; a move he answers with a move
+     forward is not an attacking move.
+  4. When a candidate move has several answers, list all of them before you
+     calculate any of them. Otherwise you forget one.
+  5. Calculate the forcing lines first, because their replies are nearly
+     fixed: checks, then captures, then attacks.
+  6. Judge the final position of every forcing line and keep the judgement.
+     Compare the judgements at the end, not the moves.
+
+PROCESS
+  1. List the attacking moves first and drop the ones that give the opponent a
+     move forward.
+  2. List every answer to the move you keep, before you calculate.
+  3. Start with the forcing answers: checks, then captures, then attacks.
+  4. Play each forcing line to the point where no forcing move remains.
+  5. Judge that last position and write the judgement in one line.
+  6. Compare the written judgements and take the best final position.
+
+TIPS
+  - A move that goes back breaks the principle of maximum activity; do not
+    calculate it.
+  - The most forward move is usually the strongest candidate.
+  - A capture that only releases the tension usually gains nothing.
+  - Forcing lines are short; a quiet move needs a long calculation, so leave
+    it for last.
+
+BEST USE
+  - The position is sharp and the clock is short: take the forcing candidates
+    first.
+  - A candidate has many answers: list them all, then calculate the forcing
+    ones.
+  - A line ends with no check and no capture: judge it there and stop.
+  - Your opponent's last move looks passive: look for a counter-blow of your
+    own.
+
+CONTRARY
+  The method fails when the position holds no forcing move. In a quiet
+  position the list of checks, captures and attacks is empty and the right move
+  is a slow improving one. The second example shows the same limit from the
+  other side: 25...Qd8 was the forcing reply, and the quiet 25...Qf7 lost to
+  26.Bc5, but only because the quiet move allowed a forcing answer.
+
+EXAMPLE 1 - Two attacking moves and one pass
+  Position:  White: Kb1, Qa5, Rd1, Be2, Bg3, Ne4, pawns b3, d4, e5, f2, g2.
+        Black: Ka8, Qe7, Rg8, Bb7, Bg7, Nd7, pawns a7, b5, c6, e6, f7,
+        g5. Black to move.
+  Line:      23...c5 fails: 24.Nd6 puts the knight on a good square and Black
+        has to think about defence. 23...f5 is the real attacking move,
+        because it forces White to deal with the e5 pawn.
+  Idea:      Of the two moves that touch White's side of the board, only one
+        forces White back. The other one hands the initiative over.
+  Source:    resource 1.pdf, Lesson 1.2, computer game, starting position as
+        printed there. Moves 23...c5 and 24.Nd6 checked with python-chess.
+
+EXAMPLE 2 - The forcing reply and the quiet one
+  Position:  White: Kb1, Qa5, Rd1, Be2, Bd6, Ne4, pawns b3, d4, f2, g2.
+        Black: Ka8, Qe7, Bb7, Bg7, Nf6, pawns a7, b5, c6, e6, g5. Black
+        to move, after 23...f5 24.exf6 (en passant) Nxf6 25.Bd6.
+  Line:      25...Qd8 is the forcing move: the queen meets the bishop and
+        White must save his queen and the knight on e4. 25...Qd7 and
+        25...Qf7 are quiet, and 25...Qf7 loses to 26.Bc5 a6 27.Qb6.
+  Idea:      The forcing move limits White's answers to two, so the line is
+        easy to calculate. The quiet moves give White many good answers.
+  Source:    resource 1.pdf, Lesson 1.2, same game, moves 23...f5 to
+        25.Bd6. All moves checked with python-chess.
+
+===============================================================================
+L5. ATTACK, OR NEUTRALIZE, AND SCAN EVERY PIECE
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 1.2 of this course, part 2, sent 11.12.2026, on
+  calculation. The lecture is printed in resource 1.pdf, and the game is the
+  computer game from the first part. Both examples use positions from that
+  game; every move was run through python-chess.
+
+WHAT IT SAYS
+  1. To find the attacking moves, divide the board in your head and look for
+     moves onto the opponent's half that take something or attack something.
+     Usually there are one or two, so they are easy to find.
+  2. If you cannot attack, improve your own pieces or reduce the activity of
+     the opponent's pieces. A position with no attack still has a best move.
+  3. The first target is the opponent's most active piece on your side of the
+     board: attack it, force it back, or exchange it. This is the principle of
+     neutralizing the most active enemy piece.
+  4. To find every candidate, scan your own pieces in a fixed order: king,
+     queen, rooks, bishops, knights, pawns.
+  5. Calculate every forcing move, even one that looks bad. Nearly every
+     combination starts with a sudden move, and a bad move costs one line to
+     refute.
+  6. After the opponent's move, ask what he threatens. This one question
+     prevents most blunders.
+  7. Take material when you can. Activity and material are the two most
+     important ideas, so when you cannot compare many factors, compare these
+     two.
+
+PROCESS
+  1. Look for moves onto the opponent's half that attack or capture.
+  2. If there are none, improve a piece, reduce an enemy piece, or attack the
+     strongest enemy piece on your side.
+  3. Scan your pieces from the king down to the pawns and write the candidates.
+  4. Ask what the opponent threatens before you choose.
+  5. Calculate the forcing moves, checks before captures, to the quiet end.
+  6. Take free material when the line is safe.
+
+TIPS
+  - A sacrifice that looks bad is cheap to check: one reply refutes it.
+  - An enemy piece on your half of the board is the first object to attack.
+  - Too many factors confuse; choose between activity and material first.
+  - Name the opponent's threat in a full sentence before your own move.
+
+BEST USE
+  - You cannot find a plan: scan every piece for a forcing move.
+  - An enemy piece stands on your half: attack it or offer the exchange.
+  - You see a free pawn and also a check: calculate the check first.
+  - The opponent plays a quiet move: name his threat, then choose.
+
+CONTRARY
+  The material rule fails when the capture hands over the initiative. In the
+  first example 27...Qxg2 wins a pawn and loses the game after 28.Bb6 a6
+  29.Na6, because the queen left the defence of the position. The rule needs
+  one check of the forcing reply before it is obeyed.
+
+EXAMPLE 1 - The piece on your side of the board
+  Position:  White: Kb1, Qa5, Rd1, Be2, Bc7, Nc5, pawns b3, d4, f2, g2.
+        Black: Ka8, Qd5, Bb7, Bg7, Nf6, pawns a7, b5, c6, e6, g5. Black
+        to move, after 23...f5 24.exf6 Nxf6 25.Bd6 Qd8 26.Bc7 Qd5
+        27.Nc5. White has three pieces on Black's half.
+  Line:      27...Bf8. 27...Qxg2 loses to 28.Bb6 a6 29.Na6, and 27...Ne4
+        loses to 28.Bb6 a6 29.Bf3. After 27...Bf8 28.Bb6 a6 29.Bf3
+        Qf5+ 30.Kb2 Bxc5 Black exchanges the strong knight.
+  Idea:      Black could not attack, so the task became neutralization: attack
+        the pieces that stood on his half of the board.
+  Source:    resource 1.pdf, Lesson 1.2, computer game, moves 27.Nc5 to
+        30...Bxc5. All moves checked with python-chess.
+
+EXAMPLE 2 - The scan from the king to the pawns
+  Position:  White: Kb2, Qa5, Rd1, Bf3, Bb6, pawns b3, d4, f2, g2. Black:
+        Ka8, Qf5, Bc5, Bb7, Nf6, pawns a6, b5, c6, e6, g5. White to
+        move, after 30...Bxc5.
+  Line:      The scan gives three candidates that capture: 31.Bxc5, 31.Bxc6
+        and 31.dxc5. 31.Bxc5 lets 31...Nd7 attack the bishop. 31.Bxc6 was
+        played: 31...Qxf2+ 32.Ka1 Kb8 33.dxc5 Nd5 34.Bc7+ Kc8.
+  Idea:      The fixed scan found the candidate that a random look would miss.
+        The most aggressive capture was the one that kept the pressure.
+  Source:    resource 1.pdf, Lesson 1.2, moves 30...Bxc5 to 34.Bc7+, and the
+        candidate list printed there. All moves checked with python-chess.
+
+===============================================================================
+L6. KNOW THE OPPONENT BEFORE THE GAME
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 3 of this course, "How to prepare for the game", sent
+  11.12.2026. The same lecture is printed in resource 1.pdf. The first example
+  uses the Sudarkin game, whose move order is printed there. The second is a
+  schematic opening, because the transcript names no game for the novelty.
+
+WHAT IT SAYS
+  1. Preparation has one base idea: know yourself first, then compare your
+     strengths with the opponent's weaknesses.
+  2. Find the opponent's games through the player list, not with a name
+     search. Spellings differ, and some databases reverse the names.
+  3. Read the profile: country, title, rating, birth year, number of games and
+     the rating chart. How often and how recently he plays tells you how much
+     theory he can know.
+  4. Analyze two groups of games: the newest ones and the lost ones. Players
+     repeat the same mistakes, and the newest games show his present form.
+  5. Build a six-point portrait: attacker or defender, type of center he
+     handles, strategical skill, tactical skill, endgame skill, opening
+     repertoire.
+  6. Choose the opening on three grounds: what you play well, what is
+     unpleasant for him, and the statistics of the line for him. Check also
+     what he plays with the other color.
+  7. Prepare a novelty: a new line, or a new move in a line you have played
+     before. A novelty makes his computer preparation useless, and he knows
+     the new position no better than you do.
+
+PROCESS
+  1. Open the player list and collect every game, checking the name in both
+     orders.
+  2. Read the profile and the rating chart and note how often he plays.
+  3. Put his newest games and his lost games in one file.
+  4. Read them and write the six-point portrait in a few lines.
+  5. Choose the line by your strength, his weakness and the statistics.
+  6. Prepare one novelty, the most likely reply deeply and the rest briefly.
+
+TIPS
+  - A player with one or two tournaments a year does not know new theory; a
+    modern main line is strong against him.
+  - A player who plays very often has little study time; expect a trick line.
+  - An unstable rating chart points to nerves; a sharp new line suits you.
+  - Deep work on the likely line, notes only on the others.
+
+BEST USE
+  - The next opponent is known: start with his lost games and his newest
+    games.
+  - His repertoire is small: take the line where his results are worst.
+  - He prepares with a computer: put a novelty on the board early.
+  - You have three hours: prepare one line deeply, not five lines.
+
+CONTRARY
+  The method fails when the opponent has few games or only old ones. Then the
+  portrait is a guess, and the right move is to prepare your own sound line
+  and drop the guesswork. The lecture's remarks about young players, women and
+  older men are generalities; treat them as guesses about a person, not as
+  facts.
+
+EXAMPLE 1 - The prepared move that leaves the principle
+  Position:  White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nc3, Nd4, pawns a2, b2, c2,
+        e4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nb8, Nf6,
+        pawns a6, b7, c7, d6, e7, f7, g7, h7. White to move after 1.e4 c5
+        2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6.
+  Line:      6.Be3, the move White played. The general principle points to
+        6.Be2 or 6.Bg5, the two squares named in the lecture. 6.Be3 was
+        chosen because the opponent's answer to it was known before the
+        game.
+  Idea:      Preparation can overrule a general principle, but only when a
+        known reply follows it. The move was chosen for the opponent, not
+        for the position alone.
+  Source:    resource 1.pdf, Lesson 1.1, moves 1 to 6 of the Sudarkin game and
+        the note that 6.Be3 came from preparation. Position checked with
+        python-chess.
+
+EXAMPLE 2 - The equal move he never saw
+  Position:  Schematic. White: Kg1, Qd1, Ra1, Rf1, Bc1, Bc4, Nb1, Nf3,
+        pawns a2, b2, c2, d3, e4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8,
+        Bc8, Bc5, Nc6, Nf6, pawns a7, b7, c7, d6, e5, f7, g7, h7. Black to
+        move in a standard position of the Italian game, after the moves
+        1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 d6 6.c3.
+  Line:      6...a6 is the usual move. 6...Qe7 and 6...h6 are equal
+        alternatives that reach the same kind of position, and the
+        opponent has not met them in your games.
+  Idea:      A novelty does not have to be stronger. An equal move that the
+        opponent never met wins the preparation battle before the game.
+  Source:    schematic, built to show the novelty rule. The opening moves are
+        standard theory; no game is claimed.
+
+===============================================================================
+L7. PREPARE THE BODY, THE NERVES AND THE CHESS
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 2 of this course, "How to prepare for the tournament",
+  sent 11.12.2026. The same lecture is printed in resource 1.pdf. The lecture
+  names the opening moves but gives no game, so both examples are schematic.
+  The order in PROCESS follows from the three parts named in the lecture.
+
+WHAT IT SAYS
+  1. Training before a tournament has one aim: bring you to your top
+     condition. A few weeks do not change your strength, but they change your
+     form.
+  2. Pre-tournament preparation has three parts: physical, psychological and
+     chess. Skip one and the other two lose their value.
+  3. Modern tournaments strain the body: three to four hours of play and
+     several hours of preparation each day. Run and swim steadily, and rest in
+     the last days before the event.
+  4. Play every game for a win. Playing for a draw against a stronger opponent
+     makes you passive and hands him the initiative.
+  5. Play every tournament for first place. Draws taken to secure a prize cost
+     first place, and the winner takes it all.
+  6. Keep a calm view of the result. A loss is a lesson, and a player who
+     never tries a sharp line never learns one.
+  7. Chess preparation has three parts: tactics, openings, practice. Solve
+     puzzles, refresh your openings with recent strong games, and play
+     training games with the tournament time control.
+
+PROCESS
+  1. Fix the plan for the weeks before the event: three parts, three time
+     slots.
+  2. Start the physical work now, lightly and every day, and stop it in the
+     last days.
+  3. Solve tactical puzzles every day, because tactical vision fades without
+     tournament games.
+  4. Refresh your openings from recent games of strong players and save the
+     useful ones in one file.
+  5. Prepare one sharp line for weaker opponents and one sound line for the
+     games where a draw is enough.
+  6. Play training games with the tournament time control in the last days,
+     and nothing else.
+
+TIPS
+  - The time control of the training games should match the tournament.
+  - Rest in the last days is part of the preparation, not a break from it.
+  - A late draw can cost first place; the prize is not the aim.
+  - Write two or three concrete goals for the tournament before round one.
+
+BEST USE
+  - Several weeks before the event: start the physical routine.
+  - Your tactics feel slow: solve puzzles daily until the first round.
+  - You meet a weaker opponent early: use the sharp prepared line.
+  - You feel pressure about the result: return to the quality of the game.
+
+CONTRARY
+  "Play every game for a win" fails when a draw already wins the tournament,
+  for example in the last round when a draw keeps first place. There the calm
+  draw is the correct result and the aggressive line is the mistake. The rule
+  assumes that you are not already in front.
+
+EXAMPLE 1 - The sharp line for a weaker opponent
+  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nc3, Ng1, pawns
+        a2, b2, c2, d2, f2, g2, h2. Black: Ke8, Qa5, Ra8, Rh8, Bc8, Bf8,
+        Nb8, Ng8, pawns a7, b7, c7, e7, f7, g7, h7. Black to move after
+        1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5.
+  Line:      4.d4 Nf6 5.Nf3 Bg4 6.Be2 Nc6 7.Be3 O-O-O. Black pins the knight,
+        keeps the position sharp and aims at the white king.
+  Idea:      Against a weaker opponent the aim is a fight, not correctness.
+        A sharp line with long castling starts the attack at once.
+  Source:    schematic. The moves 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 with ...Nf6,
+        ...Bg4 and long castling are named in the transcript; no game is
+        claimed.
+
+EXAMPLE 2 - The sound line when a draw is enough
+  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bf1, Bg5, Nc3, Ng1,
+        pawns a2, b2, c4, d4, e3, f2, g2, h2. Black: Kg8, Qd8, Ra8, Rf8,
+        Be7, Nb8, Nf6, pawns a7, b7, c7, d5, e6, f7, g7, h7. Black to
+        move after 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.
+  Line:      6.Nf3 and a calm game with a small center and no early attack.
+        Both sides finish development before any pawn storm.
+  Idea:      The opening must match the result you need. When a draw serves
+        you, a solid line is worth more than a sharp one.
+  Source:    schematic. A standard Queen's Gambit Declined position, built to
+        show the calm choice; no game is claimed.
+
+===============================================================================
+L8. TRAIN ACTIVE, DEEP AND ON ONE TOPIC
+-------------------------------------------------------------------------------
+SOURCE
+  Transcript: Lesson 4 of this course, "How to learn chess", sent 11.12.2026.
+  The same lecture is printed in resource 1.pdf. The lecture gives the opening
+  moves 1.g3 and 2.Nc3 as its only positions, so both examples are schematic.
+
+WHAT IT SAYS
+  1. Chess training has two parts, and they are not equal: general
+     understanding gives 80 to 90 per cent of your strength, concrete
+     knowledge 10 to 20 per cent. Spend your time in that ratio.
+  2. Use active learning: choose the move yourself first, then compare it with
+     the strong player's move. Passive reading keeps less than 10 per cent.
+  3. When your move differs, find why and write one conclusion. The conclusion
+     is the training; the game is only the material.
+  4. Deep analysis of one game takes days. Thirty minutes on a game gives no
+     improvement.
+  5. Hold one topic for about 23 days, until the skill becomes automatic. Do
+     not study openings, middlegame and endgame at the same time.
+  6. An opening must follow your thinking system from the first move. 1.g3 and
+     2.Nc3 break the principles of the least active piece, the center and the
+     attack, so do not play them.
+  7. Analyze your own games. Split them into wins and losses, mark the
+     mistakes, and check where you spend the most time.
+
+PROCESS
+  1. Take one game and hide its moves.
+  2. Guess each move with your own system before you look.
+  3. Compare, and for each miss ask why and write one conclusion.
+  4. Repeat the game until every move is clear to you.
+  5. Play training games with a long time control and try the new idea in
+     them.
+  6. Analyze those games with the engine and repair one step of your system.
+
+TIPS
+  - Guess the move before you look; the miss is the lesson.
+  - Write the conclusion in one line, because a page is never reread.
+  - Blitz leaves no time to test a thinking system.
+  - Turn the engine on only after you have chosen your move.
+
+BEST USE
+  - You open a book: cover the moves and guess them first.
+  - You finish a game: analyze it, then change one step of your system.
+  - You want a new opening: test the first two moves against the three
+    principles.
+  - You do not know your weakness: read the clock times of your games.
+
+CONTRARY
+  Active learning fails when the basic knowledge is not there yet. A player who
+  guesses moves without the steps of thinking only repeats his own habits, so
+  the basic lessons come first and the guessing second. The lecture sets the
+  same order: base ideas first, practice after.
+
+EXAMPLE 1 - The first move that breaks the system
+  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nb1, Ng1, pawns
+        a2, b2, c2, d2, e2, f2, g3, h2. Black: the starting position,
+        to move after 1.g3.
+  Line:      1...d5 2.Bg2 Nf6. White has spent a move on a pawn and put the
+        bishop on a long diagonal, but the knights still wait and the
+        center is not claimed. 1.d4 or 1.Nf3 keeps the system intact.
+  Idea:      An opening that breaks your own steps forces you to abandon them
+        from move one. Choose lines that continue the system.
+  Source:    schematic. The move 1.g3 and its judgement come from the
+        transcript; no game is claimed.
+
+EXAMPLE 2 - The knight that goes to the wrong square
+  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nc3, Ng1, pawns
+        a2, b2, c2, d2, e4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8,
+        Bf8, Nb8, Ng8, pawns a7, b7, c7, d7, e5, f7, g7, h7. White to
+        move after 1.e4 e5 2.Nc3.
+  Line:      2.Nf3 is the better move: it develops the knight, attacks e5 and
+        keeps the option of d4. 2.Nc3 develops a knight to a square
+        where it does not attack anything, and the pawn on d2 stays
+        blocked.
+  Idea:      Both moves develop a knight. Only one of them attacks and follows
+        the principle of attack, and that decides the choice.
+  Source:    schematic. The line 1.e4 e5 2.Nc3 and its judgement come from
+        the transcript; no game is claimed.
+
+===============================================================================
+S1. THE SYSTEM FROM THE LESSONS
+-------------------------------------------------------------------------------
+  The eight lessons give the parts of one method. This section puts them in
+  the order you use them: before the game, during the game, after the game.
+  Read the lessons for the reasons; use this page at the board.
+
+WHAT EACH LESSON TEACHES
+  Lesson 1 - The thinking process comes before knowledge.
+      Write your steps down, and test a book by your games, not by its name.
+  Lesson 2 - The opening tasks, the principles and the plan.
+      Develop, castle, connect the rooks. Judge a move by the activity it
+      gives, and give it to the least active piece.
+  Lesson 3 - Play the plan, and correct it when the position changes.
+      An attacking move is the best move when it is safe. In the endgame the
+      pawn structure gives the plan.
+  Lesson 4 - Count only the logical moves.
+      Think in general first, then calculate the forcing lines, then judge the
+      end position of each line.
+  Lesson 5 - Attack, or neutralize, and scan every piece.
+      Attack the most active enemy piece on your half. Scan from the king to
+      the pawns, and ask what the opponent threatens.
+  Lesson 6 - Know the opponent before the game.
+      Read his newest and his lost games, write the portrait, choose the
+      opening, and prepare one novelty.
+  Lesson 7 - Prepare the body, the nerves and the chess.
+      Play every game for a win, and play every tournament for first place.
+  Lesson 8 - Train active, deep and on one topic.
+      Guess the move first, write one conclusion, and hold one topic for about
+      23 days.
+
+THE SYSTEM, STEP BY STEP
+  Before the game
+  1. Body and nerves (L7). Sleep, food, light exercise, rest in the last days.
+     Write two or three goals for the game.
+  2. The opponent (L6). His newest games, his lost games, the six-point
+     portrait, the opening he dislikes, and one novelty.
+  3. The opening (L8, L2). Take a line that follows the three tasks from move
+     one. Test the first two moves against the principles.
+  During the game
+  4. After every opponent move (L5, L6), ask one question: what is the idea of
+     this move, and what does he threaten next?
+  5. Think in general before you calculate (L4). Which of the three principles
+     points to a move: attack, least active piece, maximum activity?
+  6. Check your plan (L2, L3). Are the three opening tasks done? Has the
+     material or the pawn structure changed since the last plan?
+  7. List the candidates (L4, L5). Attacking moves first, then the scan of
+     every piece: king, queen, rooks, bishops, knights, pawns. Write every
+     forcing move, even a bad-looking one.
+  8. Calculate (L4). Checks, then captures, then attacks. List every answer of
+     the opponent before you calculate one of them. Play each line to the last
+     forcing move.
+  9. Judge the end of each line in one word: winning, better, equal, worse.
+     Compare the words, not the moves.
+  10. Ask which aggressive answer the opponent has to your chosen move (L5).
+      A move that meets a counter-blow is not yet a move.
+  11. Play it.
+  After the game
+  12. Analyze the game without an engine, then with it (L8, P10). Write one
+      conclusion: the step of this system you skipped.
+  13. Change one step only, and hold the new step for about 23 days (L8).
+
+THE CARD FOR THE BOARD
+  Before the move, say these lines in this order:
+  1. His idea and his threat.
+  2. The principle: attack, least active piece, maximum activity.
+  3. The candidates: attacking moves, then every piece.
+  4. The forcing line: check, capture, attack.
+  5. The end of the line and its word.
+  6. His best answer to my move.
+  Ten seconds of this order is worth ten minutes of random looking.
+
+WHAT THE SYSTEM DOES NOT DO
+  It does not choose your opening and it does not give you tactics. L6 and L8
+  cover the first, and the puzzles of P5 to P8 cover the second. The system
+  orders what you already know, and that order is where most of the strength
+  comes from (L1).
+
+===============================================================================
+PRACTICAL PART
+-------------------------------------------------------------------------------
+  The eleven tasks of the course come after the lessons. They turn the lesson
+  ideas into work on the board. Do them in the order 1 to 11. Tasks 1 to 4
+  read and replay games, tasks 5 to 8 calculate, tasks 9 to 11 build your own
+  training.
+  Every task below has the same three parts: the instruction, the task with
+  its resource, and the way to use the course ideas in it.
+  Do not use an engine in tasks 1 to 10. Read a solutions block only after
+  your own work.
+
+===============================================================================
+P1. STUDY THE FIVE ANNOTATED GAMES
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Read five games that carry notes for many moves. The short notes below give
+  the reason for the key moves. Do not read a move first. Read the reason,
+  then the move, then say the reason in your own words.
+
+WORK PLAN
+  1. Day one, game one. Put the board on the table and open the file. Cover
+     the notes with a sheet of paper.
+  2. Play ten moves and write your own reason for each move. Then read the
+     notes and compare.
+  3. Second pass from move one, still with the notes covered. Say the reason
+     aloud. Stop at the first move where the reason is missing.
+  4. Write that reason on a card and keep the card. Go on with the next game.
+  5. One game a day, five days. On the sixth day replay all five games without
+     the notes and count the moves you cannot explain.
+
+THE TASK AND THE RESOURCE
+  Task 1 of the course. Five complete games, all won by White. The moves of
+  all five games are printed below:
+  1. Smirnov - Demidiukov, Geller Memorial 2008, round 3: 1-0.
+  2. Capablanca - Chajes, Havana 1913: 1-0.
+  3. Capablanca - Marshall, match 1909, round 12: 1-0.
+  4. Smirnov - Sharapov, GM round robin 2008: 1-0.
+  5. Capablanca - Marshall, match 1909: 1-0.
+
+THE GAMES, IN FULL (no other file is needed)
+  1. Smirnov Igor - Demidiukov Evgenij (UKR), 2008: 1-0.
+     1.e4 Nc6 2.Nf3 d6 3.d4 Nf6 4.Nc3 Bg4 5.Be3 e6 6.h3 Bh5 7.d5 exd5 8.exd5 Ne5 9.g4 Nxf3+
+     10.Qxf3 Bg6 11.O-O-O Be7 12.h4 h5 13.g5 Nd7 14.Bh3 Ne5 15.Qe2 a6 16.Bd4 f6 17.gxf6 gxf6
+     18.Rhg1
+
+  2. Capablanca Jose Raul CUB - Chajes Oscar GER, 1913: 1-0.
+     1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O d6 5.Bxc6+ bxc6 6.d4 Be7 7.Nc3 exd4 8.Nxd4 Bd7 9.Qd3 c5
+     10.Nf3 O-O 11.e5 dxe5 12.Nxe5 Be8 13.Be3 Bd6 14.Rad1 Qc8 15.Nc4 Be7 16.Rfe1 Bc6 17.Ne5
+     Bb7 18.Bg5 Bd6 19.Bxf6 gxf6 20.Nc4 Qg4 21.f3 Qg7 22.Nxd6 cxd6 23.Re7 Bc6 24.Rc7 c4 25.Qf5
+     Be8 26.Rxc4 Qh6 27.Nd5 Kh8 28.Qxf6+ Qxf6 29.Nxf6 Kg7 30.Rxd6 Rh8 31.a4 a5 32.b3 h5 33.h4
+     Kf8 34.Re4 Kg7 35.Re5 Rc8 36.Nxh5+ Kf8 37.Nf6 Rxh4 38.Rxe8+ Rxe8 39.Nxe8 Kxe8
+
+  3. Capablanca Jose Raul CUB - Marshall Frank J USA, 1909: 1-0.
+     1.e4 e5 2.Nf3 Nc6 3.Bb5 f5 4.Nc3 Nf6 5.exf5 e4 6.Nh4 d5 7.d3 Be7 8.dxe4 dxe4 9.Qxd8+ Bxd8
+     10.Bg5 O-O 11.O-O-O Ne5 12.h3 a6 13.Ba4 c5 14.Bf4 Nfd7 15.Bxd7 Nxd7 16.Bg3 Bxh4 17.Bxh4
+     Rxf5 18.Rhe1 Nf8 19.Nxe4 Be6 20.Be7 Rd5 21.Nxc5 Rxd1+ 22.Rxd1 Bf5 23.Bxf8 Rxf8 24.Rd2 Bc8
+     25.f3 h6 26.b3 Kh7 27.Kb2 Rf7 28.a4 Rc7 29.Ne4 Bf5 30.Nd6 Bg6 31.a5 h5 32.c4 Re7 33.Kc3
+     Kh6 34.h4 Bh7 35.Rd5 Re3+ 36.Kb4 Re2 37.Nf7+ Kg6 38.Ng5 Bg8 39.Rd6+ Kf5 40.Rd8 Bxc4
+     41.Kxc4 Rxg2 42.Rf8+ Ke5 43.f4+ Kd6 44.Rd8+ Kc6 45.Nf3 Rc2+ 46.Kb4 Rf2 47.Ne5+ Kc7
+     48.Rd7+ Kc8 49.Rf7 Rh2 50.Ng6 Re2 51.Rxg7 b6 52.axb6 a5+ 53.Kb5 a4 54.Ne5 axb3 55.b7+
+
+  4. Smirnov Igor UKR - Sharapov Evgeny UKR, 2008: 1-0.
+     1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 Nc6 5.Nf3 e6 6.a3 Bxc5 7.b4 Bb6 8.Bb2 Nge7 9.Bd3 Ng6
+     10.O-O Nf4 11.c4 Nxd3 12.Qxd3 dxc4 13.Qxc4 O-O 14.Nc3 Nd4 15.Nxd4 Qxd4 16.Qe2 Qh4 17.Rad1
+     Rd8 18.Rxd8+ Bxd8 19.Rd1 h6 20.Ne4 b6 21.g3 Qe7 22.Nf6+ Kh8 23.Qe4
+
+  5. Capablanca Jose Raul CUB - Marshall Frank J USA, 1909: 1-0.
+     1.e4 e5 2.Nf3 Nc6 3.Bb5 d6 4.O-O a6 5.Bxc6+ bxc6 6.d4 exd4 7.Nxd4 Bd7 8.Re1 c5 9.Nf3 Be7
+     10.Nc3 c6 11.Bf4 Be6 12.Qd3 Nf6 13.Rad1 d5 14.Ng5 d4 15.Nxe6 fxe6 16.Na4 Qa5 17.b3 Rd8
+     18.Nb2 Nh5 19.Be5 O-O 20.Nc4 Qb4 21.Qh3 g6 22.Qxe6+ Rf7 23.g4 Bh4 24.gxh5 Bxf2+ 25.Kh1
+     Qc3 26.Re3 Qxc2 27.Red3 Qe2 28.Nd6 Rxd6 29.Bxd6 Be1 30.Qe8+ Kg7 31.h6+
+
+WHAT THE NOTES SAY
+  The reason for the key moves of each game, in the words of the course.
+  Game 1, Smirnov - Demidiukov.
+     1...Nc6 develops a knight before a bishop (least active piece).
+     4.Nc3 protects e4 by developing a piece (material).
+     5.Be3 supports d4, but 5.d5 was better: the attack comes first.
+     6.h3 attacks the bishop and forces it back.
+     9.g4 attacks again and takes more space.
+     14.Bh3 ends the opening tasks; 15.Qe2 keeps the f-pawn free.
+     16.Bd4 prefers a piece move to a pawn move; 16.f4 gives little.
+     18.Rhg1 brings the last piece and Black resigned.
+  Game 2, Capablanca - Chajes.
+     3.Bb5 attacks the e5 pawn.
+     4.O-O castles first, then the queen-side pieces follow (flexibility).
+     5.Bxc6+ loses the bishop pair but breaks the black pawns.
+     9.Qd3 brings the queen out before the minor pieces, so not the best.
+     11.e5 attacks before the opening tasks are finished.
+     19.Bxf6 creates weaknesses around the black king.
+     23.Re7 puts the rook on the seventh rank (maximum activity).
+  Game 3, Capablanca - Marshall, round 12.
+     5.exf5 takes the material.
+     7.d3 stops the e4 pawn on the white half.
+     11.O-O-O brings the rook into the game at once.
+     12.h3 breaks the least active piece rule; Rhe1 was better.
+     23.Bxf8 trades a piece to simplify a won position.
+     24.Rd2 starts the endgame plan: passed pawn and weak pawns.
+  Game 4, Smirnov - Sharapov.
+     3.e5 does not take; it keeps the pressure.
+     6.a3 is a pawn move that prepares nothing, so a mistake.
+     7.b4 attacks the bishop and forces it back.
+     11.c4 starts the attack and opens the position.
+     14.Nc3 finishes the opening tasks.
+     22.Nf6+ is a forcing move on the black half and opens the position.
+     23.Qe4 attacks the rook on a8 and the mate square h7.
+  Game 5, Capablanca - Marshall.
+     4.O-O is a developing move.
+     5.Bxc6+ is a forcing move that breaks the pawns.
+     10.Nc3 improves the least active piece.
+     12.Qd3 finishes the opening tasks.
+     15.Nxe6 takes the bishop, which is stronger than the knight.
+     26.Re3 is the forcing move in a tactical position.
+     30.Qe8+ is a check, so it comes first.
+
+HOW TO APPLY THE COURSE
+  1. At each note, name the principle. The notes use five: the least active
+     piece, the maximum activity, the attack, the material, and the
+     flexibility of the plan (L2).
+  2. Say which move the principle rejects. The author often gives it: 5.Be3
+     against 5.d5 in game 1, 15.Qe2 against 15.Qf4 in game 4. Write both moves
+     and the one line that decides the choice.
+  3. Find the move where the opening tasks end. In game 1 the author marks
+     14.Bh3 and then 16.Bd4 as the start of the plan. In games 2 and 5 it is
+     the castling and the last developing move.
+  4. Find every forcing move in the notes: a check, a capture, or an attack.
+     Game 2 has 28.Qxf6+, game 4 has 22.Nf6+, game 5 has 27.Red3. Say what
+     each one wins.
+  5. Take one game a day. Replay it on the board, cover the notes, and say the
+     reason for ten moves from memory.
+
+THE SOLUTIONS
+  The last move of each game, and what it wins. Read this block after your own
+  work on the game.
+  1. Smirnov - Demidiukov: 18.Rhg1. The black minor pieces are attacked and the
+     king has no safe square, so Black resigned.
+  2. Capablanca - Chajes: 38.Rxe8+. Black must take, and 39.Nxe8 leaves White a
+     rook up in the endgame.
+  3. Capablanca - Marshall: 55.b7+. The passed pawn costs Black a rook, and the
+     game is over.
+  4. Smirnov - Sharapov: 23.Qe4. The queen attacks the rook on a8 and the mate
+     square h7 at the same time.
+  5. Capablanca - Marshall: 31.h6+. The pawn opens the h-file for the rook, and
+     the attack wins.
+  All five games are White wins.
+
+WHAT YOU LEARN
+  The notes are the course in action. A rule is useful only when you can name
+  it at the board, in one short sentence, before you move.
+
+===============================================================================
+P2. FIND THE BEST MOVE, THEN CHECK THE ANSWERS
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  The task gives five games. In each one a position is marked. Find the best
+  move for the side to play and calculate the follow-up. Write your move and
+  your line on paper. Then read THE SOLUTIONS below and compare.
+
+WORK PLAN
+  1. Open the game and play to the marked position. Do not read the solution
+     block.
+  2. Write three things on paper: the threat of the opponent, your candidate
+     moves in the order check, capture, attack, and your best move with the
+     line.
+  3. Set a limit of 20 minutes for each position. At 20 minutes, write your
+     move even if the line is not finished.
+  4. Now read the solution. Mark the candidate you did not see and the answer of
+     the opponent you did not count.
+  5. One game a day. Keep the sheet of misses and read it again before the next
+     game.
+
+THE TASK AND THE RESOURCE
+  Task 2 of the course. The moves, the answer and the line of every game are
+  printed in this file. The games:
+  1. Sulejmanova - Smirnov, Geller Memorial 2007, round 5: 0-1.
+  2. Nimzowitsch - Capablanca, 1914: 0-1.
+  3. Smirnov - Stolarczyk, Gdansk 2008, round 8: 1-0.
+  4. Capablanca - Hodges, 1916: 1-0.
+  5. Golovlev - Smirnov, Geller Memorial 2007: 0-1.
+  The printed answer for game 5 stops at 26...Rc3. The task game goes on to
+  28...Rxd5. Use the task game for the line.
+
+THE GAMES, IN FULL (no other file is needed)
+  1. Sulejmanova Ava (RUS) - Smirnov Igor, 2007: 0-1.
+     1.e4 d5 2.exd5 Nf6 3.c4 c6 4.d4 cxd5 5.Nc3 g6 6.Nf3 Bg7 7.cxd5 O-O 8.Bc4 Nbd7 9.O-O Nb6
+     10.Qb3 Bf5 11.Bg5 Ne4 12.Rfe1 Nxg5 13.Nxg5 Rc8 14.Bf1 e5 15.Nxf7 Rxf7 16.dxe5 Rxc3
+     17.bxc3 Qxd5 18.Qb4 Bf8 19.Qh4 Be7 20.Qg3 Be6 21.Kh1 Qd2 22.f3 Qxc3 23.Rac1 Qd2 24.Bb5
+     Qb4 25.Rb1 Qf4 26.a4 Qxg3 27.hxg3 Bc5 28.Kh2 a6 29.Rec1 Be3 30.Rc3 Bd4 31.Rd3 Bf5 32.Rxd4
+     Bxb1 33.e6 Re7 34.Bd7 Bf5 35.Rb4 Nxd7
+
+  2. Nimzowitsch Aaron - Capablanca Jose Raul (CUB), 1914: 0-1.
+     1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 d6 5.d4 Bd7 6.Bxc6 Bxc6 7.Qd3 exd4 8.Nxd4 g6 9.Nxc6
+     bxc6 10.Qa6 Qd7 11.Qb7 Rc8 12.Qxa7 Bg7 13.O-O O-O 14.Qa6 Rfe8 15.Qd3 Qe6 16.f3 Nd7 17.Bd2
+     Ne5 18.Qe2 Nc4 19.Rab1 Ra8 20.a4 Nxd2 21.Qxd2 Qc4 22.Rfd1 Reb8 23.Qe3 Rb4 24.Qg5 Bd4+
+     25.Kh1 Rab8 26.Rxd4 Qxd4 27.Rd1 Qc4 28.h4 Rxb2 29.Qd2 Qc5 30.Re1 Qh5 31.Ra1 Qxh4+ 32.Kg1
+     Qh5 33.a5 Ra8 34.a6 Qc5+ 35.Kh1 Qc4 36.a7 Qc5 37.e5 Qxe5 38.Ra4 Qh5+ 39.Kg1 Qc5+ 40.Kh2
+     d5 41.Rh4 Rxa7
+
+  3. Smirnov Igor - Stolarczyk Adam (POL), 2008: 1-0.
+     1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 c5 6.Bb5+ Bd7 7.Bxd7+ Nfxd7 8.d5 Qa5 9.O-O b5
+     10.e5 O-O 11.e6 fxe6 12.Qe2 e5 13.Nxb5 Na6 14.Bd2 Qb6 15.c4 Nb4 16.fxe5 Rxf3 17.Qxf3 Nxe5
+     18.Qe4 Nbd3 19.b3 a6 20.Nc3 Qb7 21.Rad1 a5 22.Nb5 a4 23.Bc3 Nb4 24.a3 Na6 25.bxa4 Nc7
+     26.Rb1 Qc8 27.Nxc7 Qxc7 28.a5 Qc8 29.h3 Qa6 30.Rb5 Re8 31.Bxe5 Bxe5 32.Qg4 Qa8 33.Qd7
+     Bd4+ 34.Kh1 Rf8 35.Qe6+ Kh8 36.Rxf8+ Qxf8 37.Rb1 Be5 38.a6 Qf4 39.Rb8+ Kg7 40.Qxe7+
+
+  4. Capablanca Jose Raul (CUB) - Hodges Albert, 1916: 1-0.
+     1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6 9.c3 Be7
+     10.Nbd2 Nc5 11.Bc2 d4 12.Ne4 dxc3 13.Nxc5 Bxc5 14.Be4 Qd7 15.bxc3 Rd8 16.Qxd7+ Bxd7
+     17.Rd1 Nb8 18.Nd4 Be7 19.Be3 O-O 20.Rd2 c5 21.Nb3 Rc8 22.Rad1 Bg4 23.f3 Be6 24.f4 g6
+     25.h3 c4 26.Nd4 Bc5 27.Kf2 Bd7 28.Nc2 Bxe3+ 29.Kxe3 Bc6 30.Rd6 Rc7 31.Nb4 Bxe4 32.Kxe4 a5
+     33.Nd5 Ra7 34.a3 Na6 35.Rc6 Rb8 36.Nf6+ Kg7 37.Rdd6 b4 38.axb4 axb4 39.Rxa6 Rc7 40.Rab6
+
+  5. Golovlev Nikolaj (UKR) - Smirnov Igor, 2007: 0-1.
+     1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.a3 Bxc3+ 7.bxc3 dxc4 8.Bxc4 c5 9.Nf3 Qc7
+     10.Qc2 b6 11.Bd3 cxd4 12.cxd4 Qxc2 13.Bxc2 Ba6 14.Bb2 Nc6 15.Rc1 Rac8 16.h3 Na5 17.Ne5
+     Nd5 18.Kd1 f6 19.Nd3 Nc4 20.e4 Nxb2+ 21.Nxb2 Nc3+ 22.Kd2 Ne2 23.Bd3 Nxc1 24.Bxa6 Nb3+
+     25.Ke3 Rc3+ 26.Nd3 Rd8 27.d5 exd5 28.exd5 Rxd5
+
+HOW TO APPLY THE COURSE
+  1. Before you look for your move, ask what the opponent wants to do (L6).
+     In game 5 the answer is the rook on c3: it cuts the white king off.
+  2. List the candidate moves in the order of L5: checks first, then captures,
+     then attacks. Scan every piece, from the king to the pawns.
+  3. Calculate each candidate to the end of the forcing line. Write the
+     evaluation of the end position in one word: winning, better, equal.
+  4. Compare the words and play the best one. If two moves are equal, take the
+     one that keeps the most pieces active (L2).
+  5. Check your answer against the file. When they differ, ask one question:
+     which candidate move did I not see?
+
+THE SOLUTIONS
+  The last move of each game, checked by replay. Read this block only after
+  your own work.
+  1. Sulejmanova - Smirnov: 35...Nxd7. The bishop on d7 falls, and with it the
+     game.
+  2. Nimzowitsch - Capablanca: 41...Rxa7. The a-pawn falls, and the white rook
+     on h4 comes too late.
+  3. Smirnov - Stolarczyk: 40.Qxe7+. The check wins the bishop on e5, and Black
+     resigned.
+  4. Capablanca - Hodges: 40.Rab6. The second rook joins the attack and Black
+     resigned.
+  5. Golovlev - Smirnov: 28...Rxe2. The exchange opens the d4 pawn, and
+     29.Rxe2 Nxd4 wins it.
+
+WHAT YOU LEARN
+  The solution is a mirror of your thinking. A missed move is a missed
+  step, not bad luck.
+
+===============================================================================
+P3. ATTACK, OR DEFEND, IN FIVE GAME POSITIONS
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Five games carry a marked position. In each one, decide first if you must
+  attack or if you must stop the opponent. Then find the move and the line.
+  Check yourself in THE SOLUTIONS below.
+
+WORK PLAN
+  1. Play the game to the marked position. Do not read the solution.
+  2. Write one sentence: does the opponent attack, and with which piece?
+  3. Decide: attack or defend. Write the move and the line for your choice.
+  4. Read the solution. If your choice was wrong, write the move that attacks and
+     the threat it makes.
+  5. Keep a list of the positions where you defended without need. Read the
+     list before your next game.
+
+THE TASK AND THE RESOURCE
+  Task 3 of the course. The moves, the answer and the line of every game are
+  printed in this file. The games:
+  1. Capablanca - Znosko-Borovsky, 1922: 1-0.
+  2. Smirnov - Gladyshev, 2007: 1-0.
+  3. Capablanca - Beynon, 1913: 1-0.
+  4. Yarmysty - Smirnov, 2007: 0-1.
+  5. Capablanca - Marshall, 1909: 1-0.
+
+THE GAMES, IN FULL (no other file is needed)
+  1. Capablanca Jose Raul (CUB) - Znosko-Borovsky Eugene, 1922: 1-0.
+     1.d4 d5 2.Nf3 Nf6 3.c4 e6 4.Bg5 Be7 5.e3 Nbd7 6.Nc3 O-O 7.Rc1 c6 8.Qc2 b6 9.cxd5 exd5
+     10.Bd3 Bb7 11.O-O h6 12.Bh4 Nh5 13.Bxe7 Qxe7 14.Rfe1 Qd8 15.Qa4 a6 16.Bf5 g6 17.Bxd7 Qxd7
+     18.Qb3 b5 19.Ne5 Qd6 20.Na4 Rae8 21.Nc5 Bc8 22.Ncd3 Bb7 23.Nc5 Bc8 24.Nxa6 Bb7 25.Nc5 Bc8
+     26.Ncd3 Bb7 27.Rc2 Rc8 28.Rec1 Rfe8 29.a4 f6 30.Nxg6 Kf7 31.Ngf4 Nxf4 32.Nxf4 Ba6 33.axb5
+     Bxb5 34.Nxd5 Qe6 35.Rc3 cxd5 36.Qxb5 Rb8 37.Rc7+ Kg8 38.Qd3
+
+  2. Smirnov Igor - Gladyshev O, 2007: 1-0.
+     1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Bg5 Bd7 7.Bxf6 gxf6 8.Be2 Rg8 9.O-O
+     Nxd4 10.Qxd4 Qa5 11.Nd5 Bg7 12.b4 Qd8 13.Rad1 Kf8 14.Qe3 e6 15.Nf4 Qc7 16.Rd2 Ke8 17.Nh5
+     Bh8 18.Rfd1 Ba4 19.Rxd6 Qxc2 20.Qd4 Qc7 21.Nxf6+ Bxf6 22.Qxf6 Qe7 23.Qxe7+ Kxe7 24.R1d2
+     Rgc8 25.f3 Rc1+ 26.Kf2 Rb1 27.R6d4 Rc8 28.Bd3 Ra1 29.b5 Bd1 30.e5 Rac1 31.Be4 Bc2 32.Rd7+
+     Kf8 33.Rd8+ Rxd8 34.Rxd8+ Ke7 35.Rc8 Bxe4 36.Rxc1 Bd5 37.Rc7+ Ke8 38.a3
+
+  3. Capablanca Jose Raul (CUB) - Beynon, 1913: 1-0.
+     1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Be2 g6 7.O-O Bd7 8.Be3 Bg7 9.h3 O-O
+     10.Qd2 a6 11.Rad1 Qc7 12.Nb3 Rad8 13.Bh6 Bc8 14.Bxg7 Kxg7 15.Qe3 e5 16.f4 Be6 17.Nd5 Bxd5
+     18.exd5 Ne7 19.c4 Nf5 20.Qf3 e4 21.Qc3 Qb6+ 22.Nd4 Rc8 23.Kh1 Nxd4 24.Rxd4 Kg8 25.f5 Rce8
+     26.b4 Qc7 27.Qg3 Qe7 28.fxg6 fxg6 29.c5 dxc5 30.d6 Qe5 31.Qxe5 Rxe5 32.bxc5 Nd7 33.Bxa6
+     bxa6 34.Rxf8+ Kxf8 35.c6 Ke8 36.c7 Rc5 37.Rxe4+ Kf8 38.Re7 Nf6 39.d7 Nxd7 40.Rxd7
+
+  4. Yarmysty Mikhail (UKR) - Smirnov Igor, 2007: 0-1.
+     1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd6 4.d4 Nf6 5.Bd3 Nc6 6.Nge2 Bg4 7.f3 Bh5 8.Bf4 Qd7 9.Qd2 e6
+     10.a3 O-O-O 11.O-O-O Be7 12.Bg3 a6 13.Bc4 Bg6 14.Rhe1 Nd5 15.Bxd5 exd5 16.Nf4 Bg5 17.h4
+     Bh6 18.Kb1 Rhe8 19.Nce2 f6 20.Qc3 Bf7 21.Nd3 b6 22.Nef4 g6 23.Bf2 Bf8 24.g4 h6 25.b4 Kb7
+     26.Ne2 Na7 27.Qb3 Nb5 28.Bg3 Rxe2 29.Rxe2 Nxd4
+
+  5. Capablanca Jose Raul (CUB) - Marshall Frank J (USA), 1909: 1-0.
+     1.e4 e5 2.Nf3 Nc6 3.Bb5 d6 4.c3 Bg4 5.d3 Be7 6.Nbd2 Nf6 7.O-O O-O 8.Re1 h6 9.Nf1 Nh7
+     10.Ne3 Bh5 11.g4 Bg6 12.Nf5 h5 13.h3 hxg4 14.hxg4 Bg5 15.Nxg5 Nxg5 16.Kg2 d5 17.Qe2 Re8
+     18.Rh1 Re6 19.Qe3 f6 20.Ba4 Ne7 21.Bb3 c6 22.Qg3 a5 23.a4 Nf7 24.Be3 b6 25.Rh4 Kf8
+     26.Rah1 Ng8 27.Qf3 Bxf5 28.gxf5 Rd6 29.Qh5 Ra7 30.Qg6 Nfh6 31.Rxh6 gxh6 32.Bxh6+ Ke7
+     33.Qh7+ Ke8 34.Qxg8+ Kd7 35.Qh7+ Qe7 36.Bf8 Qxh7 37.Rxh7+ Kc8 38.Rxa7
+
+HOW TO APPLY THE COURSE
+  1. Say the plan of the opponent in one sentence: which piece comes to your
+     half of the board, and what does it attack? This is the question of L6.
+  2. Answer with the rule of L5: an enemy attack does not force you to
+     defend. Look for a move that attacks something bigger.
+  3. If you defend, defend with a piece that also develops or attacks. A pawn
+     move that only stops a threat gives the opponent a free move.
+  4. Calculate only the forcing lines first. Keep the quiet move for the end
+     of your thinking, when no forcing move works.
+  5. Compare your move with the answer and name the step you skipped.
+
+THE SOLUTIONS
+  The last move of each game, checked by replay.
+  1. Capablanca - Znosko-Borovsky: 38.Qd3. The queen threatens Qg6 and the game
+     is decided.
+  2. Smirnov - Gladyshev: 35.Rc8 wins material, and 38.a3 ends the game.
+  3. Capablanca - Beynon: 39.d7. The passed pawn costs Black a piece, and
+     40.Rxd7 ends the game.
+  4. Yarmysty - Smirnov: 28...Rxe2 29.Rxe2 Nxd4. The exchange wins the center and
+     the game.
+  5. Capablanca - Marshall: 31.Rxh6. The sacrifice breaks the king, and 38.Rxa7
+     wins the rook.
+
+WHAT YOU LEARN
+  Defending is a choice, not a duty. The best defence is often a threat.
+
+===============================================================================
+P4. FIND THE FORCING MOVE IN FIVE GAME POSITIONS
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Five more games carry a marked position. The winner moves first in each one.
+  Find the move, calculate the line, and write it down. Then check the answer.
+
+WORK PLAN
+  1. Play the game to the marked position. The winner moves first, as the task
+     says. Do not read the solution.
+  2. Write the candidate moves and the number of good answers after each one.
+  3. Choose the move with the fewest good answers and write the line.
+  4. Read the solution. Mark every answer of the opponent that you did not count.
+  5. Do one game a day. In game 5, note the start position: the opening is
+     already over, so the plan comes first.
+
+THE TASK AND THE RESOURCE
+  Task 4 of the course. The moves, the answer and the line of every game are
+  printed in this file. The games:
+  1. Stopkin - Smirnov, 2007: 0-1.
+  2. Smirnov - Kislinsky, 2007: 1-0.
+  3. Smirnov - Alqasem, 2006: 1-0.
+  4. Frhat - Smirnov, 2006: 0-1.
+  5. Smirnov - Computer, 2008: 1-0.
+  The fifth game starts from a position, not from move one.
+
+THE GAMES, IN FULL (no other file is needed)
+  1. Stopkin Vladimir (UKR) - Smirnov Igor, 2007: 0-1.
+     1.Nf3 Nf6 2.g3 d5 3.Bg2 e6 4.O-O Be7 5.d3 c5 6.Nbd2 Nc6 7.e4 b6 8.Re1 Bb7 9.e5 Nd7 10.Nf1
+     g5 11.h3 h5 12.N1h2 Rg8 13.g4 hxg4 14.Nxg4 Qc7 15.c3 O-O-O 16.a3 f5 17.exf6 Nxf6 18.Rxe6
+     Nxg4 19.hxg4 Qd7 20.Qe2 Rde8 21.Nh2 Bd6 22.Rxe8+ Rxe8 23.Qd1 Rh8 24.Nf1 Ne5 25.Bxg5 Nxg4
+     26.f4 Nh6 27.Qf3 Nf7 28.Re1 Kb8 29.Re2 Qf5 30.Ng3 Qg6 31.Qg4 Nxg5 32.fxg5 Bc8 33.Qf3 Qxg5
+
+  2. Smirnov Igor - Kislinsky Alexey, 2007: 1-0.
+     1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 g6 5.Nc3 Bg7 6.Be3 Nf6 7.Bc4 O-O 8.Bb3 d6 9.f3 Bd7
+     10.h4 h5 11.Qd2 Rc8 12.O-O-O Ne5 13.Bg5 Rc5 14.f4 Neg4 15.e5 dxe5 16.fxe5 Rxe5 17.Nf3 Rc5
+     18.Rhe1 Rc8 19.Bxf6 Nxf6 20.Ne5 Kh7 21.Nxd7 Bh6 22.Nxf6+ exf6 23.Qxh6+ Kxh6 24.Rxd8 Rcxd8
+     25.Re7 Rd4 26.g3 Rfd8 27.Bxf7 b5 28.Re1 b4 29.Nd1 Rg4 30.Re3 Rgd4 31.Nf2 a5 32.Re2 a4
+     33.c3 R4d7 34.Be8 Rc7 35.Bxa4 bxc3 36.Kc2 cxb2+ 37.Kxb2 f5 38.Bc2 Rb7+ 39.Kc1 Ra7 40.a4
+     Rc8 41.Kd2 Rac7 42.Bd3 Rc1 43.Re1 R1c5 44.Re6 Rd8 45.Nh3 Rc4 46.Nf4 Rxa4 47.Rxg6+ Kh7
+     48.Rg5 Re8 49.Rxh5+ Kg7 50.Rg5+ Kh6 51.Rh5+ Kg7 52.Rxf5 Ra2+ 53.Kc3 Ra3+ 54.Kb4 Rea8
+     55.Rd5 Kf6 56.Kc5 Ke7 57.Re5+ Kf6 58.Rf5+ Kg7 59.Kd4
+
+  3. Smirnov Igor - Mohannad Alqasem (JOR), 2006: 1-0.
+     1.e4 e5 2.Nf3 Nf6 3.d4 Nxe4 4.Bd3 d5 5.Nxe5 Nd7 6.Nxd7 Bxd7 7.O-O Bd6 8.Nc3 Nxc3 9.bxc3
+     O-O 10.Qh5 f5 11.Re1 Qf6 12.Qf3 f4 13.Qxd5+ Kh8 14.Qxb7 Qh4 15.Bd2 Rab8 16.Qd5 Rf6 17.g3
+     Qh3 18.Qg2 Qh5 19.gxf4 Bg4 20.Rab1 Rbf8 21.Rb5 c5 22.dxc5 Bxf4 23.Bxf4 Rxf4 24.Rb4 Bf3
+     25.Qg3 g5 26.Re7 h6 27.Bf1 Bc6 28.Rxf4 Rxf4 29.h3 Be4 30.Qe3 Qh4 31.Qd4+
+
+  4. Frhat (EGY) - Smirnov Igor, 2006: 0-1.
+     1.e4 c5 2.Nf3 e6 3.d4 cxd4 4.Nxd4 a6 5.Nc3 Qc7 6.Bd3 Nc6 7.Be3 Nf6 8.O-O Bd6 9.h3 b5
+     10.a3 Bb7 11.Qd2 O-O 12.Nde2 Be7 13.f4 d5 14.e5 Ne4 15.Bxe4 dxe4 16.Ng3 Na5 17.Ncxe4 Rfd8
+     18.Qf2 Nc4 19.Bd4 Bh4 20.Nd6 Nxd6 21.exd6 Qxd6 22.c3 Qc6 23.Kh2 Rd6 24.Qf3 Bxg3+ 25.Kxg3
+     Qd7 26.Qg4 f5 27.Qe2 e5 28.Bxe5 Rg6+ 29.Kh2 Rxg2+ 30.Qxg2 Bxg2 31.Kxg2 Rd8 32.Bd4 Qd5+
+     33.Kg3 Qb3 34.Rad1 Qxb2 35.Be5 Rxd1 36.Rxd1 Qxa3 37.Rd7 b4 38.Rxg7+ Kf8 39.Kh4 b3 40.Rb7
+     Qa2 41.Rb8+ Ke7 42.c4 a5 43.Rb7+ Kd8 44.Rb8+ Kd7 45.Rb7+ Kc8 46.Rb8+ Kd7 47.Rb7+ Kc6
+     48.Rc7+ Kb6 49.c5+ Kb5 50.c6 Qf2+ 51.Kg5 Qg3+ 52.Kf6 Qg8 53.Ke7 a4 54.Kd7 Qf7+ 55.Kd8
+     Qd5+ 56.Ke7 a3 57.Rc8 Qxc6
+
+  5. Smirnov Igor - Computer, 2008: 1-0.
+     1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Ba5 6.b4 cxd4 7.Qg4 Kf8 8.bxa5 dxc3 9.Nf3 Ne7
+     10.Bd3 Nd7 11.O-O Nc6 12.Re1 h5 13.Qf4 Kg8 14.a4 Nc5 15.Bb5 Qc7 16.Ba3 Ne4 17.Bd3 f5
+     18.Bxe4 dxe4 19.Bd6 Qd7 20.Ng5 Ne7 21.Rad1 Rh6 22.Bxe7 Qxe7 23.Rd6 Bd7 24.h4 Bxa4 25.Qe3
+     Bxc2 26.Rc1 Bb3 27.Rxc3 Bd5 28.Qc1 Bc6 29.a6 Qe8 30.axb7 Bxb7 31.Rc7 Rc8 32.Rxc8 Bxc8
+     33.Qc7
+
+HOW TO APPLY THE COURSE
+  1. Use the counting rule of L4: an opponent can answer only with the moves
+     that are legal and useful. Count them, then choose the move that leaves
+     the fewest good answers.
+  2. Calculate the forcing moves in this order: check, capture, attack. Say
+     the number of answers after each one.
+  3. In a quiet position, look for the move that improves your worst piece
+     (L2). A forcing move that wins nothing only helps the opponent.
+  4. Write the line to the last forcing move. Then evaluate the end position
+     before you look at the answer.
+  5. For every miss, write one sentence: the piece I forgot, or the answer I
+     did not count.
+
+THE SOLUTIONS
+  The last move of each game, checked by replay.
+  1. Stopkin - Smirnov: 33...Qxg5. The knight on g3 is attacked and lost, so
+     White resigned.
+  2. Smirnov - Kislinsky: 59.Kd4. The king goes to the c-pawn and Black
+     resigned.
+  3. Smirnov - Alqasem: 31.Qd4. The queen takes the center and Black resigned.
+  4. Frhat - Smirnov: 57...Qxc6. The rook falls, and the a-pawn promotes.
+  5. Smirnov - Computer: 33.Qc7. The queen on the seventh rank ends the game.
+
+WHAT YOU LEARN
+  Calculation is counting, not guessing. The narrower the choice, the easier
+  the move.
+
+===============================================================================
+P5. CALCULATE FIVE POSITIONS WITH THE PIECES
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Five positions, no game names. Find the best move and calculate the lines.
+  You may move the pieces on the board while you calculate. Write the
+  candidate moves before you touch a piece.
+
+THE TASK AND THE RESOURCE
+  Task 5 of the course. Each position below gives one move for the winner,
+  and the answer line is printed with it.
+
+THE POSITIONS
+  1. White to move, FEN r3rn1k/3q2b1/4p2p/1Q1pn1p1/1N1N2P1/1R4BP/PP6/5RK1
+     Candidates: Rxf8+, Be5, Qd7.
+  2. White to move, FEN 5rk1/R6p/3pp3/2p1n2r/2q5/2B5/1PQ2PPP/5RK1
+     Candidates: Rg7+, Qxh7+, Bxe5.
+  3. White to move, FEN 4r2k/R6p/1p4pq/1N1Q1b2/PP1p4/5P2/5PRb/7K
+     Candidates: Rxh7+, Qxd4+.
+  4. Black to move, FEN 4q1k1/R1Nr2p1/1pb1r2p/2b5/4PpP1/5P2/1B5P/4RQ1K
+     Candidates: Rxe4, Bxe4, Rc7.
+  5. White to move, FEN 3r3k/5pp1/p3n2p/1p1Bq3/1P5P/P4QP1/5PK1/3R4
+     Candidates: Qxf7, Bxe6.
+
+HOW TO APPLY THE COURSE
+  1. Say if the position is tactical. If the pieces attack each other, you
+     calculate; if not, you think in plans first (L4).
+  2. Write every candidate move. Do not judge them yet. A move that looks bad
+     still goes on the list.
+  3. Calculate the most forcing move first, and calculate it to the end of the
+     checks and captures. Then the next one.
+  4. If a line wins, stop. Do not spend time on the other candidates. This is
+     the time rule of L4.
+  5. Each position has a maximum of 20 minutes. If the move is not there,
+     read the solution and find the step you missed.
+
+THE ANSWERS, IN SHORT
+  1. The forcing check Rxf8+ is not the best. Be5 wins: 1.Be5 Qxb5 2.Bxg7+
+     Kxg7 3.Nxb5, and White is a piece up.
+  2. 1.Rg7+ Kxg7 2.Bxe5+ Rxe5 3.Qxc4 wins the queen.
+  3. 1.Rxh7+ Qxh7 2.Rxh2 Bh3 3.Qxd4+.
+  4. 1...Rxe4 2.Nxe8 Rxe1 3.Qxe1 Bxf3 is mate.
+  5. 1.Bxe6 Rxd1 2.Qa8+ Kh7 3.Bxf7 wins.
+  Cover this block until your own calculation is written down.
+
+WHAT YOU LEARN
+  The first move you find is often the third best. The list of candidates is
+  the tool that finds the best one.
+
+===============================================================================
+P6. CALCULATE FIVE MORE POSITIONS, AND NAME THE IDEA
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Five positions. Find the best move and the line. This time, also name the
+  tactical idea in one word: mate, fork, pin, discovered check, or promotion.
+  You may move the pieces.
+
+THE TASK AND THE RESOURCE
+  Task 6 of the course. The positions and the answer lines are printed below.
+
+THE POSITIONS
+  1. White to move, FEN 4q3/2R1p1k1/3p1bpr/1p1P4/4Q3/5RP1/1P3P2/rB4K1
+     Key: 1.Rxf6. After 1...Kxf6 2.Qe6+ the attack goes on with a check.
+  2. White to move, FEN 8/1p1r1pk1/6p1/P1R1P1qp/3N3n/7P/P4QPK/8
+     Key: 1.e6. The attack on the queen and the rook makes the pawn a forcing
+     move.
+  3. Black to move, FEN 2r4k/pp1P4/7b/4p2B/8/2Q1p1P1/PP3q2/3K3R
+     Key: 1...e2+. The pawn on the seventh rank is stronger than the queen.
+  4. White to move, FEN 1n1q1r1k/r3p1bp/1pp1b1p1/p3Np2/2pP4/1P4P1/PB1QPPBP/2RR2K1
+     Key: 1.d5. A quiet attacking move, and Black has no good answer.
+  5. Black to move, FEN r1bQ1nk1/bp3ppp/p7/P2B4/1P6/4P1P1/2P4P/q1B2RK1
+     Key: 1...Bxe3+. White must take, and 2...Qxf1+ follows.
+
+THE FULL LINES
+  1. 1.Rxf6 Kxf6 2.Qe6+ Kg7 3.Rxe7+ Qxe7 4.Qxe7+.
+  2. 1.e6 Qxc5 2.Nf5+ Qxf5 3.Qxf5 Nxf5 4.exd7.
+  3. 1...e2+ 2.Bxe2 Qd4+ 3.Ke1 Rxc3 4.Rxh6+ Kg7 5.bxc3.
+  4. 1.d5 Bxd5 2.Nxg6+ hxg6 3.Qh6+ Kg8 4.Qxg7#.
+     Another answer for Black is 1...Bxe5 2.Bxe5+ Kg8 3.dxe6.
+  5. 1...Bxe3+ 2.Bxe3 Qxf1+ 3.Kxf1 Bh3+ 4.Kf2 Rxd8.
+     The other checks of Black are 1...Be6 and 1...Bh3.
+
+HOW TO APPLY THE COURSE
+  1. Find the threat of the opponent first. In position 5 White threatens Bf7
+     and Qf8 mate, so Black must give a check or take something.
+  2. List the forcing moves of both sides. A position with many pieces needs
+     the scan of every piece (L5).
+  3. Take the forcing move that leaves the opponent the fewest answers. Count
+     the answers, as in L4.
+  4. Name the idea at the end of the line. A named idea is easy to find again
+     in your own games.
+  5. In position 5, note that 4...Rxd8 is legal only because the bishop has
+     already left c8. Check the square of the piece you move.
+
+WHAT YOU LEARN
+  A tactical idea has a name, and a name is a memory. The course asks for the
+  idea, not only the move.
+
+===============================================================================
+P7. CALCULATE, THEN SEE THE LINES WITHOUT THE PIECES
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Five positions. Move the pieces while you calculate. When you know the
+  answer, go back to each starting position and see the whole line in your
+  head, without touching a piece.
+
+THE TASK AND THE RESOURCE
+  Task 7 of the course. The positions and the answer lines are printed below.
+  This task adds the second pass: the same lines, seen blind.
+
+THE POSITIONS
+  1. White to move, FEN 2b4k/2p2rbp/1pP3p1/p1n1q3/3N3P/PP4P1/1Q4BK/B2R4
+     Key: 1.Nf5. The knight stops the threat Qg3 and Be5.
+  2. White to move, FEN r3k2r/pp1b1pp1/1q2p3/n1ppP1Bp/3P3P/2PB2P1/PP4P1/R2Q1RK1
+     Key: 1.Rxf7. The sacrifice opens the king, then 3.Rf1 comes with the rook.
+  3. Black to move, FEN r3r1k1/1pp2p1b/7p/2Q5/2PP2p1/2P1NpPq/P2R1P1P/6RK
+     Key: 1...Rxe3, and the far pawn on f3 decides the game.
+  4. White to move, FEN 2b2r2/2N1Qpk1/1q4pp/3pR3/2p2R2/4PP2/2n3PP/r4BK1
+     Key: 1.Ne8+. White has no time, because Black threatens Rf1 and Qb1 mate.
+  5. White to move, FEN 1r2r1k1/n1p2ppp/3p4/q1P2N2/p1BPn2R/R1P3P1/5P1P/2Q2K2
+     Key: 1.Rxe4. Take the piece that attacks your king.
+
+THE FULL LINES
+  1. 1.Nf5 Qxb2 2.Rd8+ Rf8 3.Rxf8+ Bxf8 4.Bxb2+ Kg8 5.Bd5+ Be6 6.Bxe6+
+     Nxe6. Also 1...Qxf5 2.Rd8+ Rf8 3.Qxg7#.
+  2. 1.Rxf7 Kxf7 2.Qf3+ Kg8 3.Rf1, and Black has no answer to Qf7.
+  3. 1...Rxe3 2.fxe3 Be4 3.Rf2 Rxa2 4.Rgf1 Qxf1+ 5.Rxf1 f2#.
+  4. 1.Ne8+ Kg8 2.Nf6+ Kg7 3.Qxf8+ Kxf8 4.Re8+ Kg7 5.Rg8#.
+  5. 1.Rxe4 Rxe4 2.Qg5 g6 3.Qf6 gxf5 4.Qxf7+ Kh8 5.Qf6#.
+
+HOW TO APPLY THE COURSE
+  1. First pass with the pieces: find the move, write the line, check it.
+  2. Second pass without the pieces: name the squares of the line from the
+     starting position, move by move. Say the piece and the square aloud.
+  3. If the picture disappears, go back one move and start again from there.
+     Do not start from move one every time.
+  4. Keep the time of the second pass. A shorter second pass on the same
+     position after one week means the picture is stronger.
+  5. This is the training of L8: one topic, short and deep.
+
+WHAT YOU LEARN
+  Calculation and seeing are two skills. The pieces help the first and hide
+  the second.
+
+===============================================================================
+P8. CALCULATE BLIND: NO MOVING THE PIECES
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Five positions. Do not move the pieces. See the lines in your head and write
+  them down. The time limit is 20 minutes for each position. If the move does
+  not come, stop and read the solution. Then find the step you missed.
+
+THE TASK AND THE RESOURCE
+  Task 8 of the course. The positions and the answer lines are printed below.
+
+THE POSITIONS
+  1. White to move, FEN r3r2k/7p/2Q2np1/p1N1Nn2/7q/P6P/6PK/4RR2
+     Key: 1.Rxf5. The rook on f5 removes the defender of the f6 knight.
+  2. White to move, FEN 8/5pk1/3P2p1/p7/P7/Q2p1pP1/2r1qP1P/5RK1
+     Key: 1.d7. The passed pawn is faster than the black attack.
+  3. White to move, FEN 8/p4k2/P4p2/2b1p3/4b1N1/1P3qPQ/2r2B1P/5RK1
+     Key: 1.Nxe5+. The most forcing check, then Bxc5.
+  4. White to move, FEN 2bq1rk1/rp1n1nbp/1Np2pp1/p1P1p3/4P3/5N2/PPQ1BPPP/R1BR2K1
+     Key: 1.Ng5. A knight on the edge of the attack, and Black must take.
+  5. White to move, FEN r2q1rk1/3nbp1p/p1bp2pB/1p2p2N/6Q1/P7/BPP3PP/R4RK1
+     Key: 1.Qe6. Look at the queen moves first, and the win is the first move
+     you see.
+
+THE FULL LINES
+  1. 1.Rxf5 gxf5 2.g3 Rac8 3.Qd6 Rcd8 4.Nf7+ Kg7 5.Nxd8 Ng4+ 6.Kg2 Qxd8
+     7.Qxd8 Rxd8 8.hxg4.
+  2. 1.d7 Qxf1+ 2.Kxf1 d2 3.Qxf3 Rc1+ 4.Qd1 Rxd1+ 5.Ke2 Rb1 6.d8=Q d1=Q+
+     7.Qxd1 Rxd1 8.Kxd1.
+  3. 1.Nxe5+ fxe5 2.Bxc5 Rc1 3.Qh5+ Ke6 4.Qxf3 Bxf3 5.Rxc1.
+  4. 1.Ng5 Nxg5 2.Bxg5 fxg5 3.Bc4+ Kh8 4.Be6.
+  5. 1.Qe6 fxe6 2.Bxe6+ Rf7 3.Bxf7+ Kh8 4.Bg7#.
+
+HOW TO APPLY THE COURSE
+  1. Do not touch the board. Put your hands under the table if you must.
+  2. Say the position aloud before you start: the king squares, the open
+     lines, the loose pieces. This builds the picture (L8).
+  3. Use the system: the opponent's idea, the candidates, the calculation,
+     the check of his best answer. The steps do not change without the board.
+  4. Write the line. Then read the solution and mark the move you lost from your
+     picture, not only from your calculation.
+  5. Do five positions in one sitting, not more. Tired eyes see nothing.
+
+WHAT YOU LEARN
+  A player who cannot see the board has no plan. Blind calculation is the test
+  of the whole course.
+
+===============================================================================
+P9. WRITE YOUR OWN SYSTEM OF THINKING
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Part one: write your own system of thinking for a game. Part two: compare it
+  with the system below and write the final version.
+  Your system must work in any position, must include the opponent and his
+  ideas, must start with the general and end with the concrete lines, and must
+  be short enough to remember.
+
+THE TASK AND THE RESOURCE
+  Task 9 in the practical part of the course. There is no position and no
+  file. The work is on paper.
+
+THE SYSTEM OF THE COURSE
+  1. After every opponent move, and again before you move, ask: what is the
+     idea of his last move, and what will he do next?
+     If he attacks, you do not have to defend. Try to attack.
+  2. Think about your own move in this order.
+     2.1 The base principles: the attack, the least active piece, the maximum
+         activity.
+     2.2 The calculation.
+         a. Find all the candidate moves. Look at every piece, from the king
+       to the pawns. Take every forcing move, even a bad-looking one.
+       The forcing moves are the check, the capture and the attack.
+         b. Calculate every candidate. At the end of the forcing line,
+       evaluate the position and remember the evaluation.
+         c. Ask which aggressive answer the opponent has. This stops blunders.
+  3. Compare the evaluations and play the best move.
+
+HOW TO APPLY THE COURSE
+  1. Write your own system first, from memory, in ten lines or less. Do not
+     read the system above before you finish.
+  2. Put the two systems side by side. Mark the steps you have, the steps you
+     miss, and the steps in the wrong order.
+  3. Keep the course order: the opponent, then the principles, then the
+     candidates, then the calculation, then the last check. The order is the
+     value of the system.
+  4. Test the final version in one rapid game. After the game, mark every move
+     where you skipped a step.
+  5. Write the final system on one card. Use it in every game for a month
+     before you change it.
+
+WHAT YOU LEARN
+  A system you cannot say in ten lines is not a system. The course gives the
+  steps; your card makes them yours.
+
+===============================================================================
+P10. ANALYZE TEN OF YOUR OWN GAMES
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  Choose your ten latest games. At least five must be games you lost. Analyze
+  them deeply. Find the wrong move, but the main work is to find what was
+  wrong in your thinking at that moment, and which move the course principles
+  point to.
+
+THE TASK AND THE RESOURCE
+  Task 10 in the practical part of the course. The resource is your own games.
+  No engine until the end.
+
+HOW TO APPLY THE COURSE
+  1. First pass, without an engine. For every game, mark the first move where
+     the plan was lost. Write the idea you had at that moment.
+  2. For that move, write the three things: the step of the system you
+     skipped, the principle you broke, and the move the principle gives.
+     Use the names of L2 and L5: the least active piece, the maximum activity,
+     the attack, the scan of every piece.
+  3. Group the mistakes. Ten games usually show two or three repeated errors,
+     for example a slow development or a missed forcing move.
+  4. Only now open the engine. Compare its move with yours. When the engine
+     finds a move your principles also find, the system works. When it finds a
+     move your system misses, write the reason in one line.
+  5. Keep the list of repeated errors. This list is your training plan for the
+     next month.
+
+WHAT YOU LEARN
+  A mistake is a step, not a move. When you see the step, the move changes by
+  itself.
+
+===============================================================================
+P11. BUILD YOUR LONG-TERM TRAINING PLAN
+-------------------------------------------------------------------------------
+THE INSTRUCTION
+  The last task is a plan, not a position. It has three parts: strategy,
+  tactics, and your own games. Do all three every week.
+
+THE TASK AND THE RESOURCE
+  Task 11 of the course. It is a plan for months, not for one sitting.
+  1. Strategy. This file holds 20 complete games in P1 to P4, and the notes of
+     the key moves of five of them. Start there. When they are finished, take
+     one game a day of a strong player from your own database.
+  2. Tactics. The 20 positions of P5 to P8 are your tactics set, and every one
+     has its answer in this file. Use the set now, use it again after a month,
+     then take new simple puzzles from any book or site. The limit is 20
+     minutes for each position.
+  3. Your games. Your own new games, analyzed first without an engine.
+
+HOW TO APPLY THE COURSE
+  1. One strategy game a day. Read the moves without notes, write your
+     candidate move at every tenth move, then compare. This trains the plan of
+     L3 and the opening tasks of L2.
+  2. Five simple tactical positions a day. Simple, because simple tactics
+     happen most often in real games. No pieces, no engine, 20 minutes at
+     most for each position.
+  3. When a position takes more than 20 minutes, read the solution and write
+     which step of P9 was missing. The fault is in the system, not in the
+     position.
+  4. Analyze every new game twice: alone, then with the engine. Keep the list
+     of repeated errors from P10.
+  5. Once a week, play one long game and apply the whole card of P9. Once a
+     month, read your list and change one habit only.
+
+WHAT YOU LEARN
+  Speed comes from the automatic steps, not from fast moves. Train the steps
+  daily and the results follow.
+
+===============================================================================
+END OF FILE

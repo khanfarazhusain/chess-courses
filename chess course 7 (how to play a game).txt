@@ -1,0 +1,2350 @@
+===============================================================================
+ CHESS COURSE 7 (HOW TO PLAY A GAME)
+ A course built from one video: the Three Rooms Method, played from rating 100
+ to 2200 with no opening preparation. The lessons follow the video in order.
+ This file is independent. Lessons are numbered from L1 inside this file only.
+===============================================================================
+
+RULES
+-------------------------------------------------------------------------------
+  Every rule below comes from the course video. Sections A to E are the rules
+  of the method. Section F is the strict list for each room: read it before a
+  game, one room at a time.
+
+A. THE FRAME
+
+  1. THE GAME HAS THREE ROOMS AND ONE TOOL. Room one is the opening, room two
+     the middle game, room three the end game. The tool is the calculation
+     protocol, and it is used only at key moments.
+  2. NO OPENING MEMORIZATION IS NEEDED FOR NOW. Any first move is allowed if it mines
+     the center and does not block your development.
+  3. NAME THE OBJECTIVE, NOT THE MOVE. Every move must serve one objective of
+     the room you are in. If no objective fits the move, do not play it.
+  4. CHANGE ROOM BY CONDITION, NOT BY MOVE NUMBER. The condition for room two
+     is a lead in development and a safe king.
+  5. BE FLEXIBLE. When the enemy king stays in the center, attack now and
+     finish room one afterwards.
+
+B. ROOM ONE: THE OPENING
+
+  6. WIN THE DEVELOPMENT RACE. Count the pieces off their starting squares on
+     both sides after every move.
+  7. MINE THE CENTER. Control it with pawns or with pieces from a distance.
+     Occupation is not required.
+  8. SECURE THE KING. Castle as soon as the path is clear, or as soon as the
+     opponent castles.
+  9. CONNECT THE ROOKS. The queen leaves the back rank and the two rooks cover
+     each other along it.
+ 10. MOVE A PAWN ONLY TO FREE A BISHOP OR TO MINE THE CENTER. Every other pawn
+     move costs a tempo in the race.
+ 11. NEVER MOVE THE SAME PIECE TWICE WITHOUT A TEMPO. The second move must
+     force the opponent to answer.
+ 12. TAKE EQUAL CAPTURES. At every level below master, an equal capture that
+     does not develop the opponent is a good move, and capturing well is a
+     skill worth training.
+ 13. DO NOT TRADE A DEVELOPED PIECE FOR AN UNDEVELOPED ONE. A bishop that has
+     worked for six moves is not worth a knight that has never moved.IF IT IS QUEEN THAT IS UNDER ATTACK THEN ONLY YOU CAN TRADE FOR THAT UNDEVELOPED QUEEN.
+ 14. A PAWN IS GOOD PAYMENT FOR A LEAD IN DEVELOPMENT when the enemy king is
+     still in the center.
+ 15. ATTACK ONLY WHEN YOUR COUNT IS AHEAD AND YOUR KING IS SAFE. That is what
+     "authorized to attack" means.
+
+C. ROOM TWO: THE MIDDLE GAME
+
+ 16. CREATE A FOCAL SQUARE. A focal square is a square that two or more of
+     your pieces attack. Name it before you attack it.
+ 17. COUNT THE ATTACKERS AND THE DEFENDERS of the focal square before every
+     capture. Three against two wins; two against two does not.
+ 18. ADD A NEW ATTACKER WITH EVERY MOVE OF THE ATTACK. Replace nothing.
+ 19. ADD PRESSURE TO A PINNED PIECE WITH THE LEAST VALUABLE PIECE AVAILABLE.
+     The pawn first, the queen last.
+ 20. MIND UNPROTECTED PIECES. Keep a list of the loose pieces of both sides
+     after every move.
+ 21. COUNT ONLY REAL DEFENDERS. A piece that is pinned, or that is tied to the
+     defence of a mate, is not a defender.
+ 22. MIND THE PAWN STRUCTURE. Name the weak pawns: isolated, doubled, backward,
+     and the passed pawns of both sides.
+ 23. A TIED-DOWN OPPONENT IS A SUCCESS. A defended focal square that keeps his
+     pieces passive is worth as much as a pawn.
+ 24. DRIVE AWAY INTRUDERS AT ONCE. A piece of his in your camp is a focal
+     square waiting to be made. Kick it out before you start your own plan.
+ 25. INFILTRATE WITH THE ROOKS. Open file first, then the seventh rank. Two
+     rooks on the seventh win; one rook ties the defence down.
+ 26. NEVER PUT YOUR QUEEN ON THE SAME LINE AS AN ENEMY ROOK OR BISHOP. It is
+     safe now and it will not stay safe.
+ 27. DO NOT LET TWO OF YOUR PIECES STAND ON ONE LINE OR DIAGONAL of an enemy
+     long-range piece. That is a fork and a skewer in one.
+ 28. CONVERT BY TRADING DOWN when you are ahead in material. Trade pieces and
+     keep the pawns.
+
+D. ROOM THREE: THE END GAME
+
+ 29. THE 10-POINT RULE. Bring the king out when the opponent has 10 points or
+     less in queen, rooks, bishops and knights together.
+ 30. ACTIVATE PIECES BY VALUE. The rook (5) first, then the king (about 3.5 to
+     4), then the minor piece (3).
+ 31. RESTRICT THE ENEMY KING before you push a pawn. Cut it off with the rook
+     on a file or a rank.
+ 32. CREATE AND PUSH A PASSED PAWN, and put the rook behind it. A rook in
+     front of the pawn blocks its own plan.
+ 33. SIMPLIFY WITH PURPOSE. Trade into endings you know how to win, never into
+     endings that draw by force.
+ 34. THE KING IN FRONT OF ITS PAWN WITH THE OPPOSITION DRAWS. Cut the enemy
+     king off and the same position wins.
+ 35. USE THE RULE OF THE SQUARE to see whether a king catches a passed pawn.
+     Count the square, do not calculate.
+ 36. AVOID STALEMATE. Check it before every capture or king move next to his
+     last pieces.
+ 37. KEEP YOUR KING OFF THE COLOR OF HIS BISHOP. On the other color it cannot
+     be checked by that bishop.
+ 38. TWO CONNECTED PAWNS ON THE SIXTH RANK BEAT A ROOK.
+
+E. THE CALCULATION PROTOCOL
+
+ 39. A KEY MOMENT IS A MOMENT THAT DESERVES TIME. The triggers: you do not
+     know what to play; several captures exist; a piece is aligned with
+     another; a threat exists against you; the opponent played something
+     unexpected; the position just changed; you are about to give material.
+ 40. INTUITION FIRST. Say the move your eye likes and test it. If it holds,
+     play it fast.
+ 41. QUICK INVENTORY. Loose pieces, alignments, the exposed king, your most
+     active piece, your weakest pawn.
+ 42. CANDIDATE MOVES IN A FIXED ORDER. Checks, then captures, then threats,
+     then one safe move.
+ 43. CALCULATE THE MOST FORCING CANDIDATE FIRST and compare it with the safe
+     move. Two or three moves deep is enough.
+ 44. VISUALIZE ONE MORE MOVE. See his best reply and describe the position
+     after it before you play.
+ 45. VERIFY BEFORE YOU LET GO. His checks, then his captures, then his threats,
+     before you touch the piece.
+ 46. IF THE LINE FAILS OR THE CLOCK IS LOW, PLAY THE SAFE MOVE. A safe move is
+     a decision, not a defeat.
+
+F. STRICT LIST BY ROOM
+
+  Opening, before every move:
+
+ 47. Bring out a new piece.
+ 48. Count both sides.
+ 49. Never move a pawn without a reason.
+ 50. Castle as soon as the path is clear.
+ 51. Never attack from behind in development.
+ 52. Check whether your capture develops his piece.
+ 53. Ask "which piece can I improve" when you do not know what to play.
+
+  Middle game, before every move:
+
+ 54. Name the focal square.
+ 55. Count attackers and defenders.
+ 56. List the loose pieces of both sides.
+ 57. Check for an intruder in your camp.
+ 58. Put the idle rook on an open file.
+ 59. Look at his checks before your quiet move.
+ 60. Never trade while you are the attacker.
+ 61. Verify before you capture.
+
+  End game, before every move:
+
+ 62. Count his attacking points against 10.
+ 63. Activate the rook, then the king, then the minor piece.
+ 64. Cut his king off before you push.
+ 65. Put the rook behind the passed pawn.
+ 66. Keep your king on the other color from his bishop.
+ 67. Check for stalemate.
+ 68. Trade only into endings you can win.
+
+G. PATTERNS AND CUES
+
+ 69. TWO PIECES SEPARATED BY ONE FILE ARE A PAWN FORK CUE. Look at the square
+     in the middle and at the pawn that can reach it.
+ 70. A BISHOP TWO SQUARES AWAY FROM A KNIGHT CONTROLS IT. From that distance
+     the knight cannot jump on the bishop and the bishop can watch it.
+ 71. THE BISHOP'S GRAVEYARD. When an enemy bishop can be buried behind a pawn
+     chain on b3 or b6, it stops working for the rest of the game. Do not break
+     the chain that buries it.
+ 72. THE BISHOP PAIR IS AN ASSET IN AN OPEN POSITION. Keep both bishops when
+     the center is open, and never give one for a knight without a reason.
+ 73. THE GREEK GIFT (Bxh7+) NEEDS FOUR CONDITIONS: a bishop on the b1-h7
+     diagonal, a queen ready to follow, a knight that can join, and no defender
+     of h7 that can recapture safely.
+ 74. A DEFLECTION TAKES THE DEFENDER AWAY. When one piece stops you from
+     taking something, look for the move that makes that piece leave.
+ 75. AN OVERLOADED DEFENDER GUARDS TWO THINGS AT ONCE. Attack the second
+     thing, and the first one falls.
+ 76. A DISCOVERED ATTACK IS TWO PIECES MADE BY ONE MOVE. When two of your
+     pieces stand on one line, the front one moves and the back one attacks.
+ 77. ATTACKING IS EASIER THAN DEFENDING. When the position is unclear, choose
+     the side that gives the checks.
+ 78. DO NOT PLAY MECHANICALLY. Before every capture, ask what the capture gives
+     the opponent: a developing move, an open file or a tempo.
+ 79. WEAK PAWNS ARE A PLAN. An isolated, doubled or backward pawn is a target
+     for a focal square, and a passed pawn is a plan of its own.
+ 80. A DOUBLED PAWN IS NOT ALWAYS BAD. It opens a file for a rook and controls
+     two squares. Take the file as the payment.
+ 81. AN ISOLATED PAWN IN THE CENTER MAKES BOTH SIDES ATTACK. The owner attacks
+     with pieces; the defender blockades the square in front of the pawn.
+ 82. SPACE IS A WEAPON IN THE MIDDLE GAME. Pawns that reach the fifth rank push
+     the enemy pieces back, and cramped pieces lose material.
+ 83. OPPOSITE-COLOR BISHOPS ATTACK IN THE MIDDLE GAME AND DRAW IN THE ENDGAME.
+     Use them while the queens are on the board; avoid them when you must win.
+ 84. A KNIGHT REROUTES THROUGH THE CENTER. It travels in zigzags, so give it a
+     central square on the road to the target.
+ 85. ACTIVITY CAN PAY FOR MATERIAL. A pawn given for open lines and three
+     active pieces is a plan, not a blunder.
+ 86. BOTH KINGS EXPOSED MEANS THE BETTER DEVELOPED SIDE WINS. Count the active
+     pieces before you open your own king.
+ 87. PATIENCE IS A MOVE. You do not have to win in twenty moves. A better
+     position stays better, and the opponent has to find moves.
+ 88. PSYCHOLOGY DECIDES THE LAST TEN MINUTES. When you are winning, slow down,
+     breathe, and do not look for the beautiful move.
+ 89. THE TACTICS WORKBOOK PATTERNS ARE WORTH DRILLING. Forks, pins, skewers
+     and discovered attacks are seen, not calculated, after enough repetitions.
+
+INDEX
+-------------------------------------------------------------------------------
+  L1 The three rooms method: the frame ........................  2026-12-09
+  L2 The development race .....................................  2026-12-09
+  L3 Connect the rooks ........................................  2026-12-09
+  L4 Infiltrate with the rooks ................................  2026-12-09
+  L5 Into room two: focal squares .............................  2026-12-09
+  L5X Forming focal squares in detail .........................  2026-12-11
+  L5Y His focal square: spot it and defend it .................  2026-12-11
+  L6 Verify before you let go .................................  2026-12-09
+  L7 How to use the tracker ...................................  2026-12-09
+  L8 Mind unprotected pieces ..................................  2026-12-09
+  L9 Activate the protocol ....................................  2026-12-09
+  L10 Simplify with purpose ...................................  2026-12-09
+  L11 Transitions are key moments .............................  2026-12-09
+  L12 Always look at their checks .............................  2026-12-09
+  L13 Room three: activate the king ...........................  2026-12-09
+  L14 Visualize one more move .................................  2026-12-09
+  L15 Hunt the king in the center .............................  2026-12-09
+  L16 Unprotected pieces, then 2200 ...........................  2026-12-09
+
+===============================================================================
+L1. THE THREE ROOMS METHOD: THE FRAME
+-------------------------------------------------------------------------------
+SOURCE
+  The opening talk of the course video, 0:00 to 7:18, where the method and its
+  objectives are listed. No game position appears in that part, so both
+  examples are schematic.
+
+WHAT IT SAYS
+  1. THE GAME HAS THREE ROOMS AND ONE TOOL. Room one is the opening, room two
+     the middle game, room three the end game. The tool is the calculation
+     protocol, and you use it only at key moments.
+  2. ROOM ONE HAS FOUR OBJECTIVES: win the development race, mine the center,
+     secure the king, connect the rooks. They need not be done in order.
+  3. ROOM TWO HAS SIX OBJECTIVES: create focal squares, mine unprotected
+     pieces, mind the pawn structure, drive away intruders, infiltrate with
+     the rooks, and identify key moments.
+  4. A FOCAL SQUARE IS A SQUARE THAT MORE THAN ONE OF YOUR PIECES ATTACKS. It
+     is "coordinate your pieces" said as one point you can see on the board.
+  5. ROOM THREE HAS FOUR OBJECTIVES: activate the king with the 10-point rule,
+     activate pieces by value, restrict the enemy king, simplify with purpose.
+  6. EVERY MOVE OF THE COURSE FALLS INSIDE ONE OF THESE OBJECTIVES. The test
+     of a move is that you can name the objective it serves.
+
+PROCESS
+  1. Before the first move, say which room you are in.
+  2. After every move, count the pieces you have developed and compare the
+     count with your opponent's count.
+  3. Move to room two when your count is ahead and your king is safe. Do not
+     wait for a move number.
+  4. In room two, name a focal square before you start an attack on it.
+  5. Move to room three when the queens are gone or the pawn structure decides
+     the game.
+  6. Pause at a key moment and run the protocol. Play fast at all other times.
+
+TIPS
+  - Say the objective out loud, not the move. "I mine the center" is a plan.
+  - One objective per move is enough. A move that serves two is a bonus.
+  - A room change is a condition, not a move count.
+  - Keep the room names. They are the words that make the list easy to recall.
+
+BEST USE
+  - When you do not know what to play, list the objectives of the current room
+    and take the first one that is not done.
+  - When you feel the urge to attack, count developed pieces first. Attack
+    only from a lead.
+  - When a piece of yours is attacked, ask which room-two objective answers it
+    before you move the piece.
+
+CONTRARY
+  The list guides, it does not solve. When a forcing move wins material or
+  mates, play it and skip the objectives. The talk itself says the method
+  cannot prevent mistakes. A player who counts objectives instead of taking a
+  free queen has used the frame against himself.
+
+EXAMPLE 1 - The count decides the room
+  Position:  A quiet Italian. Both sides have castled short, black has spent
+             two moves on pawns, white has brought out all three minor pieces.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.0-0 d6 5.d3 h6 6.Nc3. Counting
+             developed pieces: white three, black two, and black has no piece
+             on the queenside.
+  Idea:      Pawn moves in the opening lose the development race. The count,
+             not the clock, tells you when to start room two.
+  Source:    schematic.
+
+EXAMPLE 2 - The 10-point count, not the material count
+  Position:  A rook endgame. White has a king on e2, a rook on a1 and three
+             pawns. Black has a rook on b8, a bishop on f5 and three pawns.
+             Material is equal.
+  Line:      Black's attacking points are rook 5 plus bishop 3, that is 8, so
+             the white king may walk: 1.Kd3 and next Kc4.
+  Idea:      The 10-point rule counts the opponent's attacking pieces only.
+             Equal material can still be a safe king.
+  Source:    schematic.
+
+EXAMPLE 3 - Three rooms in one short game
+  Position:  A quiet opening. White has the knight on f3, the bishop on c4 and
+             the king not yet castled. Black has the knight on c6 and a pawn on
+             d6.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.d3 Nf6 5.0-0 Be7 6.Re1. Room one is
+             done: two minor pieces out, the king safe, and the rook on e1
+             waiting for the second rook.
+  Idea:      The rooms change on conditions, not on move numbers, and you can
+             name the condition after every move.
+  Source:    schematic.
+
+EXAMPLE 4 - The Opera Game, every move has a name
+  Position:  Morphy against the Duke of Brunswick and Count Isouard, Paris
+             1858. White develops with a threat on every move; black plays
+             pawns and keeps his king in the center.
+  Line:      1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6
+             7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.0-0-0
+             Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8#
+  Idea:      Mine the center, develop, make a focal square on f7, carry the
+             rook to the open file, and mate. The frame names every move.
+  Source:    found. The move order is identical on chess2story.com/games/
+             opera-game and on sohochess.com (Morphy's Opera Game, 1858).
+
+===============================================================================
+L2. THE DEVELOPMENT RACE
+-------------------------------------------------------------------------------
+SOURCE
+  The first long game block, 7:18 to 1:30:40. The talk gives the rule and the
+  games repeat it. No single position is given with a move order, so both
+  examples are schematic.
+
+WHAT IT SAYS
+  1. THE RACE IS A COUNT. After every move, count the pieces you have taken
+     off their starting squares and compare the number with your opponent's.
+  2. EVERY PAWN MOVE THAT IS NOT NEEDED COSTS A MOVE IN THE RACE. Move a pawn
+     only to free a bishop or to mine the center, and count it as a loss.
+  3. ATTACK IS AUTHORIZED ONLY WHEN YOUR COUNT IS AHEAD AND YOUR KING IS
+     SAFE. Before that, the only job is to bring out a new piece.
+  4. A CAPTURE THAT DEVELOPS THE OPPONENT IS A LOSS OF A MOVE. Do not trade a
+     bishop you have developed for a knight that has not moved.
+  5. A PAWN IS GOOD PAYMENT FOR A LEAD IN DEVELOPMENT. If your count is far
+     ahead and the king of the opponent sits in the center, open lines, even
+     at the cost of a pawn.
+  6. THE KING IN THE CENTER IS THE TARGET OF ROOM ONE. Pressure it and keep
+     it from castling while your lead lasts.
+  7. TAKE, TAKE. BELOW MASTER LEVEL AN EVEN CAPTURE IS GOOD. A player who
+     takes well wins more games than a player who calculates well, so train the
+     simple capture before the deep combination.
+
+PROCESS
+  1. Put one pawn in the center on move one.
+  2. Bring out a new piece on each of the next moves. Do not move the same
+     piece twice unless the second move gains a tempo.
+  3. Castle as soon as the path is clear, or as soon as your opponent does.
+  4. Compare the two counts after every move.
+  5. When your count is higher and your king is safe, look for a way to open
+     the center or to attack the uncastled king.
+  6. Stop developing only when every piece is out and the rooks are connected.
+
+TIPS
+  - Bishops are long-range pieces: free them early. Knights must reach the
+    center to matter.
+  - A move that forces the opponent to answer costs the opponent a move.
+  - Pawn moves are not free. Every one of them leaves a square behind.
+  - Say your count out loud in the first ten moves. It keeps the race honest.
+
+BEST USE
+  - When your opponent plays a slow pawn move, look for the chance to open the
+    center before the king is safe.
+  - When a capture would bring an undeveloped enemy piece into play, choose a
+    developing move instead.
+  - When you are two or three pieces ahead and uncastled yourself, castle
+    first, then open lines.
+
+CONTRARY
+  The count alone does not win. A player who brings out every piece but never
+  castles gives the game away to one check. And against an opponent who
+  matches your count, the race says nothing: the Italian in Example 1 reaches
+  equal counts after six moves, and then room two decides the game.
+
+EXAMPLE 1 - Pawn moves lose the race
+  Position:  A quiet Italian. Both sides have castled short. Black has spent
+             two early moves on pawns, white has brought out all three minor
+             pieces.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.0-0 d6 5.d3 h6 6.Nc3. The count is
+             three developed pieces for white against two for black, black has
+             castled neither side, and both of his pawn moves were wasted.
+  Idea:      The count, not the move number, says when room one is done.
+  Source:    schematic. The same position is used in L1.
+
+EXAMPLE 2 - A pawn for the initiative
+  Position:  A Scotch. White gives the d4 pawn early, black takes it and
+             spends moves on pawns while white develops with tempo.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.0-0 d6 6.c3 dxc3
+             7.Nxc3. White has three pieces out and a safe king. Black has
+             two pieces out, an uncastled king and one extra pawn.
+  Idea:      A pawn is fair payment for two extra developed pieces and an
+             exposed enemy king.
+  Source:    schematic.
+
+EXAMPLE 3 - A pawn for the development race
+  Position:  The Evergreen Game, Anderssen against Dufresne, Berlin 1852.
+             White gives the b-pawn and then the d-pawn for open lines while
+             black keeps the material.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4
+             7.0-0 d3 8.Qb3. After eight moves white has three pieces out and a
+             safe king; black has two pieces out, an uncastled king and one
+             extra pawn.
+  Idea:      The count of developed pieces, not the count of pawns, says who
+             stands better after the opening.
+  Source:    found. Move order checked on en.wikipedia.org/wiki/Evergreen_Game
+             and on billwall.phpwebhosting.com/articles/Evergreen.htm.
+
+EXAMPLE 4 - The free capture that is not free
+  Position:  A position with an equal trade on the board: a black bishop on c5
+             and a white knight on d4 that can take it, while the recapture
+             lands on the same value.
+  Line:      1.Nxc5. White removes a piece that has worked for four moves and
+             the recapture brings a black pawn to c5, away from the center. If
+             white refuses the trade and plays a quiet move instead, the bishop
+             takes the knight on its own terms.
+  Idea:      Take the equal capture when the position is quiet. Capturing is a
+             skill, and the count rewards it.
+  Source:    schematic.
+
+===============================================================================
+L3. CONNECT THE ROOKS
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 1:30:40 to 2:03:24. The rule comes from the fourth room-one
+  objective. The examples are constructed; no move order is named in the talk.
+
+WHAT IT SAYS
+  1. ROOM ONE IS DONE WHEN THE QUEEN HAS LEFT THE BACK RANK AND THE TWO ROOKS
+     CAN SEE EACH OTHER along it. That is what "connect the rooks" means.
+  2. A CONNECTED PAIR COVERS TWICE THE SQUARES, because each rook defends the
+     other. That is why a rook may then leave the back rank.
+  3. THE FILE IS CHOSEN IN A FIXED ORDER: the open file first, then the
+     semi-open file, then the file of the enemy king or queen.
+  4. A ROOK THAT DOES NOTHING IS THE PIECE TO IMPROVE. When you do not know
+     what to play, find the idle piece and give it a file.
+  5. TWO ROOKS ON ONE FILE BEAT ONE DEFENDER. The second rook doubles the
+     pressure and wins the point the first rook attacks.
+  6. CONNECTION IS A STEP TO SKIP WHEN THE ENEMY KING IS IN THE CENTER. A lead
+     in development that can be used now is worth more than a tidy back rank.
+
+PROCESS
+  1. Bring out both bishops and both knights before you touch the queen.
+  2. Move the queen off the first rank, to a square where she still works.
+  3. Castling does the other half: the king leaves the first rank and the rook
+     arrives on it.
+  4. Find the files your rooks can use, in the order of point 3.
+  5. Put the first rook on the best file, then the second behind it.
+  6. Ask again which piece is idle before every room-two move.
+
+TIPS
+  - Put a rook behind a pawn, not in front of it. A rook in front has no file.
+  - Keep rooks off the diagonal of an enemy bishop; they are easy targets there.
+  - A rook on the same file as the enemy queen makes her move again for free.
+  - Doubling on a closed file is wasted: the second rook does no work there.
+
+BEST USE
+  - When the queen still stands between the rooks, move her first. The
+    connection is one move away.
+  - When there is only one open file, send both rooks there before you push a
+    pawn.
+  - When your opponent leaves a rook on a closed file, bring yours to the open
+    one and take the file for free.
+
+CONTRARY
+  Connection costs two moves and those moves are not always the best ones. The
+  talk shows games where the king of the opponent stayed in the center and the
+  rooks were still apart: the attack came first and the rooks were connected
+  after it. If the count of developed pieces is much higher than the count of
+  the opponent, skip the tidy back rank.
+
+EXAMPLE 1 - The queen leaves and the rooks meet
+  Position:  An Italian where both bishops of the dark squares are gone, white
+             has castled and the queen is still on d1.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.0-0 Nf6 5.d3 d6 6.Nc3 Bg4 7.Be3
+             Bxe3 8.fxe3 Qe7 9.Qe2. Now b1, c1, d1 and e1 are empty and the
+             rooks on a1 and f1 cover each other.
+  Idea:      Connection is a clear back rank, not a special move. Remove the
+             bishop by trade and the queen by one move.
+  Source:    schematic.
+
+EXAMPLE 2 - The second rook joins the file
+  Position:  A Queen's Gambit with both sides castled short. Black has a rook
+             on e8 and a pawn on e6.
+  Line:      1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Be7 6.e3 c6 7.Bd3
+             Nbd7 8.Qc2 0-0 9.Nf3 Re8 10.0-0 Nf8 11.Rae1. The two white rooks
+             are connected on e1 and f1, and the rook on e1 takes the only open
+             file while the second rook is free to double.
+  Idea:      The first rook takes the file; the second rook makes the file a
+             threat. Two attackers against one defender.
+  Source:    schematic.
+
+EXAMPLE 3 - The only open file
+  Position:  A Queen's Gambit where the c-file is open for both sides and the
+             d-file is closed by pawns.
+  Line:      1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 0-0 6.Nf3 Nbd7 7.Rc1 c6
+             8.Bd3 Re8 9.0-0 Nf8 10.Qe2. The queen leaves d1, so the rooks on
+             c1 and f1 cover each other, and the c-file is the only open one.
+  Idea:      The first rook takes the only open file; the second rook waits
+             behind it.
+  Source:    schematic.
+
+EXAMPLE 4 - The rook that did nothing
+  Position:  A middlegame with the bishop pair out, the king castled and the
+             a1 rook still on its starting square. The c-pawn has just left the
+             second rank.
+  Line:      The knight leaves b1 for c3, the queen goes to e2, and the a1
+             rook goes to c1. The rook stands on the only half-open file of the
+             board and the two rooks are connected.
+  Idea:      When you do not know what to play, the idle rook answers the
+             question. Improvement of a piece is always a plan.
+  Source:    schematic.
+
+===============================================================================
+L4. INFILTRATE WITH THE ROOKS
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 2:03:24 to 2:38:13. The rules come from the fifth room-two
+  objective and from the games. The examples are constructed, not taken from
+  a published game.
+
+WHAT IT SAYS
+  1. A ROOK DOES ITS WORK ON AN OPEN FILE OR ON A RANK THE ENEMY HAS LEFT. In
+     the corner it is a spectator, and a spectator is a lost piece.
+  2. THE SEVENTH RANK IS THE MAIN TARGET. From there a rook cuts the king off
+     and attacks the pawns at the base of the chain, where the pawns stand on
+     their starting squares.
+  3. TWO ROOKS ON THE SEVENTH WIN BY FORCE. The first rook takes the rank, the
+     second protects the first, and the pawns fall one by one.
+  4. ONE ROOK ON THE SEVENTH IS ALREADY A WIN OF TEMPO when its targets are
+     defended. The defenders are tied to the pawns and cannot attack.
+  5. A ROOK BELONGS BEHIND A PASSED PAWN, yours or the opponent's. In front of
+     it, the rook blocks the pawn it is meant to support.
+  6. BEFORE THE LAST ROOK LEAVES THE BACK RANK, LOOK AT YOUR OWN FIRST RANK.
+     The rook that opens the door is the rook that loses by a back-rank mate.
+
+PROCESS
+  1. Find the file with no pawn on it. If there is none, open one with a pawn
+     break near the enemy king.
+  2. Put the first rook on that file. Put the second rook on the same file.
+  3. Trade the piece that defends the entry square, not the rook.
+  4. Take the seventh rank with one rook.
+  5. Bring the second rook to the seventh, or to the file of the enemy king.
+  6. Give your king a square on the second or third rank before the last rook
+     leaves the corner.
+
+TIPS
+  - A rook is a long-range piece. It never needs to stand next to the enemy
+    king to attack it.
+  - A rook on the same file as the enemy queen makes her move again for free.
+  - The file that let you in once will let you in again. Keep the file.
+  - Look at the opponent's checks before you send the rook in. One check on the
+    back rank costs the game.
+
+BEST USE
+  - When the enemy king sits on the eighth rank with no luft, take the seventh
+    before you touch a pawn.
+  - When the opponent offers a rook trade on the seventh, take with a pawn if
+    that pawn then joins the attack.
+  - When your rook has no file and no rank to use, improve another piece
+    instead. An idle rook on a closed file is not a plan.
+
+CONTRARY
+  The seventh rank is not worth a pawn if the enemy rooks then reach your own
+  second rank, and it is not worth a move if a check arrives first. Entry is
+  also pointless against a king with luft and a rook on the file: the defender
+  gives up the pawn and doubles on the open file himself. Look at his counter
+  entry before you take his pawn.
+
+EXAMPLE 1 - One rook ties the king down
+  Position:  Rook endgame. White has a rook on d1, a king on g1 and pawns on
+             f2, g2 and h2. Black has a king on g8 and pawns on f7, g7 and h7.
+             The d-file is open. White to move.
+  Line:      1.Rd7. The rook stands on the seventh and attacks f7. Black
+             chooses 1...Kf8 to keep the pawn guarded, so the king becomes a
+             defender and stops being an attacker.
+  Idea:      A defended pawn on the seventh still wins. The work of the defender
+             is the gain.
+  Source:    schematic.
+
+EXAMPLE 2 - Two rooks beat the king
+  Position:  The same pawns. White adds a second rook on e1.
+  Line:      1.Re7 Kf8 2.Ra7. Both rooks stand on the seventh. After 2...Ke8
+             3.Rxf7 wins the pawn, because the rook on a7 guards f7 and the
+             black king may not take.
+  Idea:      The second rook turns a tie into a win: one rook attacks, the other
+             protects it.
+  Source:    schematic.
+
+EXAMPLE 3 - The rook enters the open file and mates
+  Position:  The Opera Game again, after the black king has lost the right to
+             castle and both sides have rooks on the d-file.
+  Line:      12.0-0-0 Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+
+             Nxb8 17.Rd8#. The last move of the game is a rook entering the
+             eighth rank on the file that the trades opened.
+  Idea:      A file opened early is used late. The rook waits until the file is
+             free and then enters it.
+  Source:    found. Reused from L1; sources named there.
+
+EXAMPLE 4 - The rook that left the first rank too early
+  Position:  A rook endgame where white has both rooks active and the pawns on
+             f2, g2 and h2 have not moved.
+  Line:      White plays the second rook to the seventh rank. Black answers
+             with a check on the first rank and white has no square for the
+             king. The two active rooks lose to one passive rook.
+  Idea:      Before the last rook leaves the back rank, give the king a square.
+             The seventh rank is worth nothing if the first rank falls.
+  Source:    schematic.
+
+===============================================================================
+L5. INTO ROOM TWO: FOCAL SQUARES
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 2:38:13 to 3:06:53. Focal squares are the first room-two
+  objective. The examples are constructed positions, marked in their Source
+  lines.
+
+WHAT IT SAYS
+  1. A FOCAL SQUARE IS A SQUARE THAT TWO OR MORE OF YOUR PIECES ATTACK. Pick
+     one before you start an attack, and name it out loud.
+  2. COUNT THE ATTACKERS AND THE DEFENDERS ON THAT SQUARE EVERY MOVE. Three
+     attackers against two defenders wins. Two against two wins nothing yet.
+  3. EVERY MOVE OF THE ATTACK MUST ADD A NEW ATTACKER. Do not replace an old
+     attacker with a new one; the count must go up.
+  4. THE BEST FOCAL SQUARES ARE NEXT TO THE ENEMY KING: f7, h7 and g7. A focal
+     square on the king makes a mate; a focal square on a pawn wins the pawn.
+  5. A FOCAL SQUARE THAT IS DEFENDED IS STILL A SUCCESS. The defenders are tied
+     to the square and cannot attack you back.
+  6. WHEN THE DIRECT WAY IS SLOW, CHANGE THE MOVE ORDER. Take first, then
+     arrive on the focal square with a check or with a gain of a tempo.
+  7. TWO ENEMY PIECES WITH ONE FILE BETWEEN THEM ARE A PAWN FORK CUE. Look
+     at the square between them and at the pawn that can reach it, and the
+     focal square appears by itself.
+
+PROCESS
+  1. Look at the enemy camp and pick the square next to the king or the square
+     of a weak pawn.
+  2. Count your attackers and his defenders on that square.
+  3. Add one new attacker with a move that also does something else: a check,
+     a threat, a capture.
+  4. Count again. When your attackers outnumber his defenders, cash in.
+  5. Before the sacrifice, look at his checks and captures. Then play it.
+
+TIPS
+  - Send the least valuable attacker first. The queen goes in last.
+  - A pinned piece cannot defend a second time. Count it as half a defender.
+  - If the opponent defends the square, keep the pieces there. The defense
+    costs him every move.
+  - Say the square out loud in your own game. The name keeps the team together.
+  - How to build one, and how to hold two at once, is the whole of L5X.
+
+BEST USE
+  - When your opponent leaves a knight or a bishop undefended near his king,
+    look for the square that both it and the king touch.
+  - When your attack needs speed, put the second piece on the focal square with
+    check rather than on a quiet square.
+  - When you have three attackers and he has two defenders, do not look for a
+    better plan. Take.
+
+CONTRARY
+  The count lies when one of your attackers is pinned or can be deflected, and
+  it lies when the defenders include a king that can step away. Against a king
+  that has no cover, a direct check often wins before the team is complete, so
+  do not build a focal square when a mate in one is on the board.
+
+EXAMPLE 1 - Two attackers on f7 are not enough
+  Position:  An open Italian. White has a bishop on c4 and a knight that can
+             reach g5. Black has a king on e8 and one defender of f7, his
+             rook on h8 cannot help.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.Ng5. White attacks f7
+             twice, black defends it once with the king, so the count is two
+             against one and nothing falls yet.
+  Idea:      A focal square is a count, not a wish. Two against one gains
+             pressure, not material.
+  Source:    schematic.
+
+EXAMPLE 2 - The third attacker decides
+  Position:  A Sicilian where black has castled short and the white bishop
+             stands on the b1-h7 diagonal.
+  Line:      1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e6 7.f3
+             Be7 8.Qd2 0-0 9.0-0-0 Nc6 10.g4. White adds pawns and pieces to
+             the king's side every move.
+  Idea:      The attack grows by one new attacker per move. When the third one
+             arrives, one of the defenders must leave.
+  Source:    schematic.
+
+EXAMPLE 3 - The count on f7 with three attackers
+  Position:  Black has castled short. White has a knight that can reach g5, a
+             bishop on c4 and a queen that can reach h5. The defenders of f7
+             are the king and one rook that is far away.
+  Line:      1.Ng5. The knight adds the second attacker to f7 with a threat,
+             and the queen on h5 becomes the third. The count goes from one to
+             three while black answers each threat.
+  Idea:      The count grows one attacker per move, and the last attacker
+             arrives with a threat of its own.
+  Source:    schematic.
+
+EXAMPLE 4 - Three attackers against two defenders
+  Position:  A castled black king with pawns on f7, g7 and h7. White has a
+             queen on h5, a knight that can reach g5 and a bishop on the b1-h7
+             diagonal.
+  Line:      White plays the knight to g5, then the bishop takes on h7 with
+             check, and the queen follows on h5 with the third attacker. The
+             defender of g7 is pinned by the bishop and counts as no defender.
+  Idea:      The count is not the number of pieces near the king. It is the
+             number of pieces that can attack the square, minus the pieces that
+             can really defend it.
+  Source:    schematic.
+
+===============================================================================
+L5X. FORMING FOCAL SQUARES IN DETAIL
+-------------------------------------------------------------------------------
+SOURCE
+  An extension of L5. L5 tells you to name a focal square; this lesson answers
+  the question L5 leaves open: how do you actually build one, and how do you
+  build several at once without losing your king? The patterns are standard
+  attacking technique (Vukovic, The Art of Attack; the f7 and h7 complexes;
+  the principle of two weaknesses). Where an example is a named pattern the
+  Source line says so; the rest are schematic. Nothing here replaces L5; it
+  turns "find a square" into a procedure you can repeat at the board.
+
+THE SHORT VERSION (MEMORIZE THIS)
+  1. Pick a square next to his king that you can hit twice.
+  2. Add one new attacker every move; do not replace an old one.
+  3. Count your attackers against his real defenders.
+  4. If the count is not higher, remove a defender instead of adding.
+  5. Before every attacker, check your king, your loose pieces and his
+     checks. If any of the three is bad, the square waits.
+
+WHY YOU COULD NOT FORM ONE
+  Most players who cannot form a focal square make one of five mistakes. Fix
+  the mistake and the square appears.
+  1. YOU COUNTED SQUARES YOUR PIECES ONLY "SEE." A bishop on c4 looks at f7,
+     but a piece that cannot safely go there is not an attacker. An attacker
+     is a piece that can move onto the square, or capture on it, next move.
+  2. YOU CALLED ONE ATTACKER A FOCAL SQUARE. One piece is a look, not an
+     attack. Two attackers make a candidate; three make a threat.
+  3. YOU REPLACED AN ATTACKER INSTEAD OF ADDING ONE. If the new move takes
+     one of your attackers off the square and puts another there, the count
+     did not go up. Rule 18: every move of the attack adds a new attacker.
+  4. YOU ATTACKED A SQUARE HE DEFENDS TWICE with only two attackers. Two
+     against two gains nothing. Add a third attacker, or remove a defender
+     with a pin, a deflection or a trade.
+  5. YOU STARTED BEFORE YOU WERE ALLOWED TO. Attack needs the development
+     lead and a safe king (rule 15). A focal square built in room one is a
+     piece hanging in room one.
+
+THE FOUR TESTS A SQUARE MUST PASS
+  Before you call a square a focal square, it must pass all four.
+  1. IT IS WORTH TAKING. It holds a piece, a pawn, or it is a mating square
+     next to the king. A focal square on an empty square far from the king is
+     a daydream.
+  2. TWO OF YOUR PIECES CAN REACH IT IN ONE MOVE. Count moves, not wishes.
+  3. IT HAS FEW REAL DEFENDERS. A pinned piece, a piece tied to mate, and a
+     piece that must guard something bigger do not defend (rule 21).
+  4. TAKING IT DOES NOT COST YOU THE INITIATIVE. If cashing in means your
+     queen leaves the attack, the square was not ready.
+
+THE LOOP: FIND, CONNECT, COUNT, CASH
+  This is L5's process made mechanical. Run the same four steps every move.
+  1. FIND. Take each of your pieces and list the squares it attacks in his
+     half of the board. Any square on two lists is a candidate; on three it
+     is a target.
+  2. CONNECT. Ask which single move puts a new piece on one of those lists.
+     The move should also do a second job: a check, a threat, a capture or a
+     defence. A move that only adds an attacker is slow but legal.
+  3. COUNT. Attackers against real defenders. Count his king only when it can
+     really recapture. Subtract pinned and overloaded pieces.
+  4. CASH. When attackers outnumber defenders, take. When they do not, add
+     one attacker or remove one defender, then count again.
+
+THE SCAN: HOW TO FIND YOUR FIRST FOCAL SQUARE
+  Use this literally in your next game. It costs one minute.
+  1. Look only at the enemy king. Name the three squares in front of it: for
+     a king castled short, f7, g7 and h7; for a king castled long, a7, b7
+     and c7; for a king in the center, the squares around it and the open
+     files that point at it.
+  2. For each square, count the pieces you have that can attack it in one
+     move. Write the number under the square.
+  3. The highest number is your focal square. If two share the highest
+     number, you have two focal squares: see the next part.
+  4. If every square shows one or zero, you are not ready to attack. Improve
+     a piece, open a line, or castle first.
+
+THE TEN TECHNIQUES THAT BUILD THEM
+  Each technique is a way to put a new attacker on the square. Learn the
+  first four by heart; the rest are variations.
+
+  1. THE KNIGHT RING. One knight can touch two or three focal squares at
+     once. On g5 it hits f7 and h7; on f5 it hits g7 and h6; on e5 it hits
+     f7 and d7; on d5 it hits e7 and f6. This is the fastest way to create
+     two focal squares with one move.
+     Safety: the knight must be defended or untouchable. A pawn on h7 can
+     play h6 and attack g5, so park there only when the square is guarded or
+     the tactic works if the knight is taken.
+
+  2. THE BISHOP LINE. Aim a bishop at the king's ring: c4 hits f7, d3 hits
+     h7, and a fianchetto bishop on b2 or g2 hits g7 or b7. The bishop is
+     the cheapest long-range attacker because it never has to stand next to
+     the target.
+     Safety: the diagonal must stay open, and the bishop must not be
+     tradeable for a knight without a reason (rule 72).
+
+  3. THE QUEEN BATTERY. The queen is the strongest attacker and the last to
+     join (rule 19). On h5 she hits h7 up the file and f7 down the g6
+     diagonal. Put her behind the pieces, never in front of them.
+     Safety: never put the queen on the same line as an enemy rook or bishop
+     (rule 26). A queen in front of the attack is a target, not an attacker.
+
+  4. THE PAWN LEVER. A pawn push is the cheapest way to add an attacker and
+     open a line. f4-f5, g4-g5 and h4-h5 attack the king's cover; e4-e5 and
+     d4-d5 do the same in the center.
+     Safety: a pawn push leaves a square behind. Check his checks first
+     (L12), and never push the pawn that guards your own king.
+
+  5. THE ROOK LIFT. A rook travels along its own ranks to join the attack:
+     e1-e3-g3 or h3, or a1-c1-c3. It becomes the third attacker on g7 or h7.
+     Safety: before the last rook leaves the first rank, give your king air
+     (L4, L12). A back-rank mate ends more attacks than a good defence does.
+
+  6. THE TRANSFER. A piece takes two or three quiet moves to reach the
+     attack: b1-d2-f1-g3, b1-c3-e2-g3, c1-g5, d1-e2-h5. Each move of the
+     route should threaten something or defend something.
+     Safety: a long route warns him. Check that he cannot use the time to
+     open the center or start his own attack.
+
+  7. THE PIN AS A FREE ATTACKER. A pinned defender counts as zero. If his
+     knight on f6 is pinned, h7 loses a defender and your third attacker is
+     suddenly enough.
+     Safety: a pin is real only when the pinned piece cannot move usefully.
+     A relative pin can be broken by a counterattack on the pinning piece.
+
+  8. DEFLECT THE DEFENDER. When a piece guards the focal square, attack that
+     piece or the bigger thing it guards. When it leaves, the square loses a
+     defender. This is how one focal square becomes two (rules 74 and 75).
+     Safety: a deflection that costs you more than the square is worth is
+     not a deflection, it is a trade you chose badly.
+
+  9. THE WEAK-PAWN FOCAL SQUARE. Not every focal square is near a king. An
+     isolated, doubled or backward pawn, and the hole in front of it, is a
+     focal square too. Two pieces on it and one defender wins the pawn
+     without opening your own king.
+     Safety: support the piece that blockades the hole with a pawn or a
+     bishop, or he kicks it away with a pawn and the square is gone.
+
+ 10. THE FORK CUE. Two of his pieces one file apart, or a knight's move
+     apart, point at the square between them. That square is the focal
+     square and the fork is the cash (rule 69).
+     Safety: the forking square must not be guarded. Check the defenders of
+     that square before the piece lands on it.
+
+MULTIPLE FOCAL SQUARES: THE TWO-WEAKNESS ENGINE
+  You do not need five focal squares. You need two that he cannot defend at
+  the same time. Two are enough to win a piece; three make a mating net;
+  more than three usually means you have not chosen.
+
+  The engine is one piece that attacks two squares at once. Learn the set:
+  - A knight on g5 attacks f7 and h7.
+  - A queen on h5 attacks h7, f7 and e8.
+  - A knight on f5 attacks g7 and h6.
+  - A knight on e5 attacks f7, d7 and g6.
+  - A bishop on b2 attacks g7 and h8.
+  - A rook on the f-file attacks f7 and f8 once the f-pawn has left.
+
+  Build the pair in four steps:
+  1. Put one piece on a square that touches two targets, the knight on g5.
+  2. Put a second piece on the more dangerous target, and a third on the
+     other. Now he must answer both.
+  3. When he defends one square, the defender has left the other. Count
+     again: the second square is now under-defended.
+  4. Cash on the square where your count is higher. Never cash on the square
+     that still has equal defenders.
+
+  THE SWITCH. The defender tells you where to attack. If he covers f7, hit
+  h7; if he plays g6 to stop the queen, the f7 diagonal and the h6 square
+  open; if his queen leaves the queenside to defend the king, the weak pawn
+  on b7 becomes the second focal square. Do not repeat an attack that has
+  already failed; change targets (L15, tip 4).
+
+  THE DECISION RULE. With two focal squares, cash the one that is (a)
+  closest to his king, (b) defended by the fewest real defenders, and (c)
+  forced when you take. If none of them is forced, add one more attacker
+  instead of guessing.
+
+THE SAFETY GATE: SIX QUESTIONS BEFORE YOU TOUCH THE PIECE
+  A focal square built unsafely loses faster than a slow attack. Ask these
+  six in order, once before you add the third attacker and again before you
+  cash.
+  1. IS MY KING SAFE? Castled, or the center closed, and he has no check. If
+     he has a check, it comes first (L12).
+  2. IS MY ATTACKER LOOSE? A piece you add to the attack that nothing defends
+     is a piece he can take. Defend it, or check that taking it loses to a
+     tactic (rule 20).
+  3. IS MY ATTACKER PINNED OR TIED DOWN? A pinned attacker does not count.
+     Count your own pieces by the same rule you use for his (rule 21).
+  4. CAN HE DEFEND THE SQUARE AGAIN? If his next move adds a defender, the
+     count goes back to level. Have the answer ready before you commit.
+  5. WHAT IS THE FOLLOW-UP? After the capture or sacrifice, is his reply
+     forced? A sacrifice with no forced follow-up is a piece given away.
+  6. WHAT IS HIS COUNTER? His checks, then his captures, then his threats,
+     in the L6 order. If any of them is faster than your attack, stop.
+
+THE DRILL THAT MAKES IT AUTOMATIC
+  Do this on ten quiet positions. It trains the eye, not the memory.
+  1. Set up any position after both sides have castled.
+  2. For each of your pieces, say the squares it attacks in the enemy half.
+  3. Put a coin on every square that two pieces attack.
+  4. Remove the coin from every square he defends twice.
+  5. The coin left nearest his king is your focal square. Write it down.
+  6. Play the move that adds one more attacker to it.
+  Repeat until step five takes you under ten seconds. That speed is the
+  point: a focal square must be seen, not searched.
+
+TIPS
+  - Two attackers is a candidate, three is an attack, four is a mate net.
+  - The least valuable attacker goes first, the queen goes last (rule 19).
+  - A knight on g5 is worth more than a rook in the corner: it touches two
+    focal squares in one move.
+  - Count his king as a defender only when it can really recapture. A king
+    that must stay on g8 defends less than it looks.
+  - On an open board, equal counts are not a target, they are a trade.
+
+BEST USE
+  - When you cannot find a focal square, run the scan on f7, g7 and h7.
+  - When one square has equal counts, do not add a fourth piece; remove a
+    defender with a pin, a deflection or a trade.
+  - When he defends one of your two squares, count the other at once. The
+    defender can only stand on one.
+
+CONTRARY
+  The count is a map, not the terrain. A pinned attacker, an overloaded
+  defender, or a king that cannot leave all change the number, and sometimes
+  a simple check or capture wins before the square is complete (L5 contrary).
+  Build the square when the position is quiet; do not build it while a
+  tactic is on the board. Reading the square he builds against you is the
+  other half of the job, and it is L5Y.
+
+EXAMPLE 1 - From one attacker to three on f7
+  Position:  White has castled short. Black has castled short with pawns on
+             f7, g7 and h7. White has a bishop on c4, a knight on f3 and the
+             queen on d1.
+  Line:      1.Ng5. The knight attacks f7 (the second attacker) and h7 (a
+             second focal square) in one move. 2.Qh5 adds the third attacker
+             to f7 and the second to h7. On f7 the count is three (bishop,
+             knight, queen) against two (the king and the rook on f8).
+  Idea:      One move made two focal squares. The queen's arrival broke the
+             tie on f7 at three against two. The h7 square is not yet won,
+             so the attack goes in on f7 first and h7 waits.
+  Source:    schematic.
+
+EXAMPLE 2 - One piece, two squares
+  Position:  A castled king on g8 with pawns on f7, g7 and h7. White can put
+             a knight on g5, and f7 and h7 are each defended by the king and
+             one more piece.
+  Line:      The knight lands on g5 and attacks f7 and h7 in the same move.
+             Black can add a defender to one of them; the other stays
+             under-defended. White counts again and hits the square he left.
+  Idea:      A single well-placed piece can create two focal squares. The
+             defender cannot answer both, so the second square is the target.
+  Source:    schematic.
+
+EXAMPLE 3 - The Greek gift: count the defenders first
+  Position:  Black castled short with pawns on f7, g7 and h7. White has a
+             bishop on the b1-h7 diagonal, a knight that can reach g5 and a
+             queen that can reach h5. The black knight that used to guard h7
+             from f6 has been traded.
+  Line:      Count before the sacrifice: three white pieces aim at h7
+             (bishop, knight, queen) and one black piece defends it (the
+             king). The count pays, so 1.Bxh7+ Kxh7 2.Ng5+ and the queen
+             follows to h5. If the f6 knight were still there, the count
+             would be three against two and the bishop would be lost.
+  Idea:      The Greek gift is a focal square with a cash price. Three
+             against one pays, and the f6 knight is the defender that makes
+             it three against two.
+  Source:    schematic. The four conditions are in rule 73 and L15.
+
+EXAMPLE 4 - The focal square on a weak pawn
+  Position:  A queenless middlegame. Black has an isolated pawn on d5,
+             defended once by a bishop on b7. White has a bishop on g2 that
+             looks down the long diagonal and a rook that can reach d1.
+  Line:      1.Rd1. Two white pieces now attack d5 and only one black piece
+             defends it. Black cannot add a second defender without giving
+             something else, so the pawn falls or the bishop is traded for
+             it.
+  Idea:      A weak pawn is a focal square. Two attackers against one
+             defender is the whole plan, and no king attack is needed.
+  Source:    schematic.
+
+EXAMPLE 5 - Two weaknesses, one defender
+  Position:  A middlegame with the black king castled short and a weak pawn
+             on b7. White has several pieces that can attack f7 and a rook
+             that can reach the b-file.
+  Line:      White attacks f7 first. Black brings pieces to the kingside to
+             defend. The moment his queen leaves the queenside, White
+             switches the rook to the b-file, and the second focal square,
+             b7, is defended by nothing. One set of defenders cannot cover
+             both squares.
+  Idea:      The principle of two weaknesses. You do not have to win the
+             first attack; you only need him to commit to it. The second
+             focal square is the payoff.
+  Source:    schematic.
+
+EXAMPLE 6 - The loose attacker that ends the attack
+  Position:  White puts a knight on g5 to attack f7 and h7. Nothing defends
+             the knight, the tactics that justify it are not there, and Black
+             still has his h-pawn.
+  Line:      1.Ng5 h6. The knight must move or be taken, and both focal
+             squares disappear with the piece. The h6 pawn now guards g5 for
+             the rest of the game.
+  Idea:      An attacker that is loose is a target, not an attacker. Before
+             you park a piece, defend it or check that taking it loses
+             (rule 20, safety question two).
+  Source:    schematic.
+
+===============================================================================
+L5Y. HIS FOCAL SQUARE: SPOT IT AND DEFEND IT
+-------------------------------------------------------------------------------
+SOURCE
+  A companion to L5 and L5X, written for the half of the job those lessons
+  leave open: they teach you to build a focal square, but the opponent is
+  building one against you at the same time. The defensive patterns are
+  standard technique (Vukovic, The Art of Attack, on the defence of the
+  focal square; Nimzowitsch on prophylaxis and overprotection; the blockade).
+  Where an example is a named pattern the Source line says so; the rest are
+  schematic. This lesson does not replace L5X; it runs the same scan with the
+  colors reversed.
+
+THE ONE SENTENCE THAT SAVES THE GAME
+  Before every quiet move, name the square he attacks twice. If you cannot
+  name it, you have not looked at his side of the board. A focal square you
+  do not see is the one that mates you.
+
+THE MIRROR SCAN: FIND HIS SQUARE IN ONE MINUTE
+  Run L5X's scan from his side of the board.
+  1. Look at your own king. Name your ring squares: f2, g2 and h2 for a king
+     castled short, a2, b2 and c2 for a king castled long, and the squares
+     around it while the king is still in the center.
+  2. Take each of his pieces and list the squares it attacks in your half.
+  3. Any square on two of his lists is his candidate. On three it is a
+     threat now.
+  4. Subtract your real defenders. A pinned defender, a defender tied to
+     mate, and a defender that must guard something bigger do not count
+     (rule 21).
+  5. The square where his count is higher than your defence is the danger
+     square. Say its name out loud.
+  6. Do the same for your weak pawns and loose pieces. His focal square does
+     not have to be near your king.
+
+WHAT TELLS YOU HE IS BUILDING ONE
+  A focal square is rarely announced; it is assembled. Treat these as
+  triggers, and stop to scan when one appears (rule 39).
+  1. He moves a second piece toward the same wing.
+  2. A knight arrives on the ring, or a bishop takes the diagonal to it.
+  3. His queen comes to the file or diagonal of your king.
+  4. He opens a file or a diagonal with a pawn break.
+  5. One of your defenders moves away from a square it was guarding.
+  6. A transition: he castles, trades queens, or wins material (L11).
+  7. A piece of his stands in your camp. That is a focal-square seed; drive
+     it out at once (rule 24, L8).
+
+DEFENCE IS THE SAME COUNT, BACKWARDS
+  You already know the arithmetic. On defence it reads like this.
+  - HIS ATTACKERS against YOUR REAL DEFENDERS on the square.
+  - Count a defender only if it can recapture on the square without losing
+    more than the exchange.
+  - Your king counts as a defender only when it really guards the square and
+    can take back safely.
+  - A defender that guards two attacked squares is not two defenders. It is
+    overloaded, and the tactic attacks the second square (rule 75).
+  - When his count equals yours, he cannot win the square by force yet, but
+    the next attacker he adds breaks it. Do not relax on an equal count.
+  - When his count is higher, the square is already lost unless you change
+    the count this move: add a defender, remove an attacker, or block.
+
+THE ELEVEN DEFENSIVE TECHNIQUES
+  Each one changes the count on his focal square. Prefer the one that also
+  improves your position: a move spent only on defence falls behind in the
+  race.
+
+  1. ADD THE SECOND DEFENDER. Put one more piece on the square so his count
+     is no longer higher. Prefer a defender that also develops, connects the
+     rooks, or guards a second weakness: Re8, Qe7, Nf6, Bd6, Kf8.
+     Safety: the new defender must be real, and it must not be overloaded by
+     a second target.
+
+  2. REMOVE AN ATTACKER. Take one of his attackers off the board or off the
+     line: trade it, pin it, attack it, or drive it away. Three attackers
+     become two and the square holds.
+     Safety: do not trade one of your defenders to do it; check the value.
+
+  3. UNPIN OR UNOVERLOAD YOUR DEFENDER. A pinned defender counts as zero.
+     Move the piece behind it, break the pin, or add help to the defender
+     that guards two squares.
+     Safety: moving the pinned piece may open the line it was blocking.
+     Verify before you move it.
+
+  4. BLOCK THE LINE. Put a pawn or a piece in the path of his long-range
+     attacker so it no longer sees the focal square. f6 blocks a bishop on
+     the long diagonal, g6 blocks a queen's diagonal, a piece on the file
+     blocks a rook.
+     Safety: a block leaves a hole. Check that the hole is not his next
+     focal square, and that the blocking pawn is defended.
+
+  5. OCCUPY OR CONTROL THE SQUARE. If the focal square is an empty square he
+     wants to use, put a piece on it or control it so his piece cannot land.
+     An outpost knight and a pawn on the hole are the same idea in two
+     forms.
+     Safety: the occupying piece must be defended, or he trades it off and
+     the square opens again.
+
+  6. GIVE THE KING AIR. Against a mating square, make luft or a flight
+     square before the attack lands: h3, g3, or a king step to f8.
+     Safety: push the pawn only when it opens no diagonal to your king. A
+     flight square that opens a check is not a flight square.
+
+  7. THE PROPHYLACTIC MOVE. Play the defensive move before he commits, on a
+     move where it also improves something: h6, a6, Re8, Kf8, or a rook to
+     the file he wants. The best defence is made one move early.
+     Safety: prophylaxis that weakens a pawn or a square creates the next
+     focal square. Weigh the cure against the disease.
+
+  8. COUNTERATTACK IN THE CENTER OR ON THE OTHER WING. If his attack is
+     slower than yours, you do not have to defend: open the center, attack
+     his king, or make your own focal square. An attack that must answer a
+     counterattack loses a tempo.
+     Safety: count the tempos honestly. A counterattack that is one move
+     slow is a loss, not a defence (rule 15).
+
+  9. STRIKE THE BASE. Attack the pawn or piece that supports his attackers,
+     or the outpost that anchors them. Remove the base and the attack comes
+     down without your touching the focal square.
+     Safety: the base is often defended. Count before you take it, and do
+     not leave your own king open to do it.
+
+ 10. TRADE THE KEY ATTACKER. On defence the trade rule flips: every attacker
+     he trades is a gain for you, the opposite of rule 60. Offer the trade
+     of his queen, or of the bishop aimed at your king, even at a small
+     cost.
+     Safety: do not trade into a losing ending, and do not remove your last
+     defender of the square (L10).
+
+ 11. GIVE UP THE PAWN TO LIFT THE SIEGE. Sometimes the cheapest defence is
+     to let the weak pawn go and consolidate: a pawn is cheaper than a piece
+     or the king. Give it at the moment it disarms the attack, not before.
+     Safety: only when the pawn is not a passed pawn and the attack truly
+     ends with it. A pawn given to a continuing attack is a pawn wasted.
+
+WHEN HE BUILDS TWO FOCAL SQUARES
+  L5X teaches him to hold two squares against you. On defence you must
+  answer the second square too, or he switches and you have defended the
+  wrong one.
+  1. COUNT BOTH. A defence that covers one square and ignores the other is
+     not a defence; it is half a move.
+  2. FIND THE SHARED ATTACKER. One piece of his often attacks both squares.
+     Trade or drive away that piece and both threats fall together.
+  3. PREFER THE MOVE THAT COVERS BOTH. A piece that really guards both
+     squares is worth more than two separate defenders, but check that he
+     cannot overload it.
+  4. IF YOU CANNOT COVER BOTH, CHOOSE. Give up the square that costs a pawn,
+     hold the one that costs the king. Losing a pawn is a game; losing the
+     king is a result.
+  5. OR BREAK THE ATTACK AT ITS SOURCE. A counterattack in the center can
+     make both of his focal squares irrelevant.
+
+VERIFY THE DEFENCE BEFORE YOU PLAY IT
+  A defensive move can lose the game as easily as an attacking one. After
+  you choose it, recount before you let go.
+  1. Recount the square: is his count still higher after your move?
+  2. Is your new defender real: not pinned, not overloaded, not loose?
+  3. Did the move create a second focal square somewhere else?
+  4. What is his most forcing reply: checks, then captures, then threats
+     (L6)?
+  5. Can he simply switch to the other square (L5X)?
+  6. Does the move leave another weakness undefended?
+  If any answer is bad, the defence is not finished.
+
+THE DRILL: DEFEND IN YOUR HEAD
+  1. Take any position where you are the defender.
+  2. Name your king's ring squares.
+  3. For each enemy piece, say the ring square it attacks.
+  4. Put a coin on every ring square hit twice.
+  5. Say which coin is not covered by a real defender.
+  6. Play the move that changes that count.
+  Do it for five minutes before each game. The scan is the skill.
+
+TIPS
+  - Name his square out loud. A named threat is half-defended.
+  - A defender that must hold two squares is a tactic waiting to happen.
+  - When his count is equal, do not relax; the next attacker breaks it.
+  - Defend with a move that also improves something, or you fall behind in
+    the race.
+  - The cheapest defence is often his attacker traded, not your defender
+    added.
+  - Drive out an intruder before you start your own plan (rule 24).
+
+BEST USE
+  - When he plays a second piece to one wing, scan that wing before your
+    next move.
+  - When your defender is the only guard of two squares, add a second guard
+    or trade the attacker.
+  - When you cannot defend a square, look for the counterattack that is
+    faster.
+
+CONTRARY
+  Defence can be overdone. A player who only defends loses the initiative;
+  sometimes the correct answer is to ignore his square and attack faster
+  (rule 77). And a defence that weakens a pawn or a square can create the
+  next threat: count the tempos, then choose. Not every two-attacker square
+  is a real threat either. If his attackers are pinned or his follow-up is
+  slow, you may have time to finish your own plan.
+
+EXAMPLE 1 - Spot the standard kingside build
+  Position:  You are black, castled short, pawns on f7, g7 and h7. White has
+             a bishop on c4, a knight on g5 and a queen on h5. On f7 he has
+             three attackers (bishop, knight, queen); you have two defenders
+             (the king on g8 and the rook on f8). h7 has two against two.
+  Line:      The scan names f7. You play ...Qe7, the third defender: f7 is
+             now three against three and holds. The other fix is ...h6,
+             removing the knight from the attack, but first check Nxh7.
+  Idea:      The scan names the danger square before he plays Nxf7. The
+             cheapest fix changes the count: add a defender, or remove an
+             attacker.
+  Source:    schematic.
+
+EXAMPLE 2 - The king cannot guard two squares
+  Position:  You have castled short. His knight on g5 attacks f7 and h7.
+             Your rook on f8 and knight on f6 have been traded, so the king
+             on g8 is the only defender of both squares.
+  Line:      He forces the king to choose. If he sacrifices on h7, the king
+             must recapture, and the king that recaptures no longer guards
+             f7; if the king declines, the h7 pawn falls. One king cannot
+             guard two ring squares at once.
+  Idea:      The king is a defender that cannot be in two places. When your
+             king is the only guard of two squares, add a second defender to
+             the more dangerous one, or drive away the knight that attacks
+             both with ...h6.
+  Source:    schematic.
+
+EXAMPLE 3 - Block the long diagonal
+  Position:  You have castled short. His bishop stands on b2 and looks down
+             the long diagonal at g7. Your g7 is defended by the king, and
+             the bishop is the main attacker.
+  Line:      ...f6 blocks the diagonal before g7, and the bishop no longer
+             sees the square. The attack on the long diagonal is dead
+             without your touching the king's cover.
+  Idea:      A long-range attacker needs an open line. Block it one square
+             before the target and the focal square disappears.
+  Source:    schematic.
+
+EXAMPLE 4 - The prophylactic move
+  Position:  You have castled short. His bishop can reach the b1-h7
+             diagonal and his knight can reach g5, but the attack has not
+             started. You are about to make a quiet move.
+  Line:      ...h6 first. It takes g5 from the knight, gives the king a
+             flight square on h7, and asks his bishop a question. The
+             defensive move also improves the position.
+  Idea:      The best defence is made one move early, while it still does a
+             second job. Prophylaxis is cheaper than a rescue.
+  Source:    schematic.
+
+EXAMPLE 5 - Counterattack in the center
+  Position:  He builds on the kingside with three pieces, but his own king
+             is still in the center and his center is loose. You have a
+             central pawn break available.
+  Line:      Instead of defending, you break in the center and open lines
+             to his king. If your counter is faster, his focal square never
+             lands, because he must answer your threats.
+  Idea:      The best defence is sometimes a faster attack. Count the tempos
+             before you choose it.
+  Source:    schematic.
+
+EXAMPLE 6 - The defender that was a target
+  Position:  You add a defender to f7 with ...Qe7. The queen is the only
+             guard of f7, but she now stands on the e-file with his rook on
+             e1.
+  Line:      He attacks the queen on e7. She must move, and f7 loses its
+             defender on the same move. The square falls anyway.
+  Idea:      A defender that is pinned, overloaded or loose is not a
+             defender. Count it by the same rule you use for his pieces, and
+             check the new defender's own safety before you rely on it.
+  Source:    schematic.
+
+===============================================================================
+L6. VERIFY BEFORE YOU LET GO
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 3:06:53 to 4:01:00, plus the review at 4:01:00 where both lost
+  games are explained. The rule is the last step of the calculation protocol.
+  The examples are constructed.
+
+WHAT IT SAYS
+  1. VERIFICATION IS THE LAST STEP OF THE PROTOCOL. After you have decided the
+     move, look at the opponent's forcing moves before you release the piece.
+  2. THE ORDER IS FIXED: his checks first, then his captures, then his threats.
+     A check ends the list, because it must be answered at once.
+  3. DO IT BEFORE YOU TOUCH THE PIECE. Over the board the hand that touches a
+     piece must move it, so the check comes first and the touch comes second.
+  4. THE STEP MATTERS MOST WHEN YOU ARE AHEAD, TIRED OR SHORT OF TIME. In the
+     stream both lost games came from this step skipped late in a long session.
+  5. THE FIRST MISTAKE RARELY LOSES THE GAME. The hurry that follows it does.
+     After any mistake, stop, breathe, and play the next move slowly.
+  6. A MOVE THAT SURVIVES VERIFICATION IS GOOD ENOUGH even when it is not the
+     best move. The aim is a game without a blunder, not a perfect game.
+
+PROCESS
+  1. Decide the move you want to play.
+  2. Scan every enemy piece: does it give check on your king?
+  3. Scan again: does a capture win one of your pieces that is not defended?
+  4. Scan again: does a quiet move create a mate, a fork or a pin against you?
+  5. Only then release the move. If one of the three lists is not empty, answer
+     it first.
+
+TIPS
+  - Say the words "checks, captures" to yourself before every move. It costs
+    two seconds.
+  - Verify again after the position changes. A tactic you saw ten moves ago may
+    be gone.
+  - When you win material, the checking moves of the opponent become more
+    dangerous, not less.
+  - In a long session, take a short break before the game where you are close
+    to a goal.
+
+BEST USE
+  - When your queen stands on an open file or diagonal with an enemy rook or
+    bishop, verify before you move her.
+  - When you have just won a piece, look at every check before you collect the
+    next pawn.
+  - When your clock is low, keep the step and drop the calculation instead.
+
+CONTRARY
+  Verification is not a full calculation and it can be overdone. In mutual time
+  trouble a player who checks everything loses on the clock, and when you are
+  in check or the move is forced there is nothing to verify. It also fails
+  against a move that is not forcing at all: a quiet threat can sit outside the
+  three lists, so the list of threats must include mate threats and forks.
+
+EXAMPLE 1 - The check that was not on the list
+  Position:  A Blackburne shilling trap. White has taken the e5 pawn with his
+             knight, black's queen stands on g5, and white's king is still in
+             the center with a knight of black on d4.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4 4.Nxe5 Qg5 5.Nxf7 Qxg2 6.Rf1 Qxe4+
+             7.Be2 Nf3 mate. White kept taking free pawns; every black reply
+             was a threat, and the last two were checks.
+  Idea:      A capture for free is a reason to verify, not a reason to hurry.
+             The checks of the opponent were the whole game.
+  Source:    found. Move order checked on chesstrapguide.com/learn/
+             blackburne-shilling-gambit-guide and on en.wikipedia.org/wiki/
+             Blackburne_Shilling_Gambit.
+
+EXAMPLE 2 - The queen drops after a quiet move
+  Position:  A middlegame where white has a queen on d4 and black a rook on d8.
+             The d-file is open. It is white's turn and the position looks
+             quiet.
+  Line:      White plays a natural developing move and sees too late that the
+             rook on d8 now attacks the queen through the empty square on d6.
+  Idea:      The waste of a move that leaves a piece aligned with a rook is
+             exactly what verification finds.
+  Source:    schematic.
+
+EXAMPLE 3 - The check at the end of the attack
+  Position:  White has attacked for ten moves and has three attackers near the
+             black king. Black has just played a quiet move that opens the
+             a7-g1 diagonal.
+  Line:      White plays the planned capture with check on h7. Black answers
+             with a check of his own on a1, and the white king, still on g1
+             behind a broken pawn cover, has no square.
+  Idea:      The last step belongs to the opponent. Verify his checks after
+             your move, not only before it.
+  Source:    schematic.
+
+EXAMPLE 4 - The hurry after the mistake
+  Position:  A middlegame where white has just dropped a pawn to a tactic he
+             did not see.
+  Line:      Instead of composing himself, white plays three moves in a row
+             within a minute, looking for counterplay. The second mistake comes
+             on move two of those three, and the game ends there.
+  Idea:      The lost pawn is not the lost game. The hurry after the pawn is.
+             Stop, breathe, and play the next move slowly.
+  Source:    schematic.
+
+===============================================================================
+L7. HOW TO USE THE TRACKER
+-------------------------------------------------------------------------------
+SOURCE
+  The review at 4:01:00 to 4:02:45, where the tracker is shown, and the review
+  at 7:40:10 where a lost game is turned into one rule. The tracker is a
+  training sheet of the objectives of the method. Both examples are
+  constructed game fragments.
+
+WHAT IT SAYS
+  1. THE TRACKER IS A LIST OF THE OBJECTIVES OF EACH ROOM, one line each, and
+     one mark per line: automatic, or not yet.
+  2. THE OBJECTIVE YOU CANNOT DO WITHOUT THINKING IS THE ONE THAT COSTS YOUR
+     GAMES. At 100 to 1400 the stream marks most of room one as automatic and
+     the protocol as the weak line.
+  3. THE BEST EVIDENCE IS YOUR OWN LOSSES. Open the game you lost and name the
+     objective you skipped. In the stream both losses carried the same name:
+     verify before you let go.
+  4. EVERY LOSS GETS ONE RULE FOR NEXT TIME, written before the next game. "I
+     played too fast" becomes "I take ten seconds before every capture".
+  5. AUTOMATIC DOES NOT MEAN PERFECT. A line becomes automatic after you have
+     done it in several games without a reminder, not after you have read it.
+  6. THE TRACKER MARKS THE METHOD, NOT THE RATING. The rating follows when the
+     short list of objectives is done without thinking.
+
+PROCESS
+  1. After a session, open every game you lost.
+  2. Find the move where the game turned and name the objective that was
+     skipped.
+  3. Write one rule for next time in one sentence.
+  4. Mark the tracker line for that objective as not yet automatic.
+  5. Train that one line in the next session. Leave the other lines alone.
+  6. Re-read your rule before the game where you are closest to a goal.
+
+TIPS
+  - Keep one weak line at a time. A sheet with six weak lines cannot be
+    trained.
+  - Do not mark a line automatic until you have done it in three games.
+  - A rule you do not practise is a sentence, not a rule.
+  - Write the rule in your own words. The words of the talk belong to the talk.
+
+BEST USE
+  - When a session ends badly, review the losses before you play again. The
+    memory of the mistake is still fresh.
+  - When you feel you are not improving, compare the mark on each line with
+    what happens in your games, not with your rating.
+  - When you are near a rating goal, slow down and read your rule before the
+    game.
+
+CONTRARY
+  A tracker can become an excuse. "I lost because I skipped step six" is easy
+  to say and hard to prove, and the real cause is often a missed tactic. The
+  marks are also your own opinion, so they drift toward what you like to train.
+  Use the review of the game, not the mark, to decide what to fix.
+
+EXAMPLE 1 - A loss named "verify"
+  Position:  A club game where white is a pawn up and the queens are still on.
+             White has a queen on f3, a knight on e5 and an undefended rook on
+             a1. Black has a rook on f8 and a bishop on b7.
+  Line:      White plays a quiet move, black answers with a capture on the
+             bishop's diagonal, and the rook on f8 joins with a check. White
+             loses the queen on the next move.
+  Idea:      The lost game was not lost in the opening or in the plan. It was
+             lost in a step that takes two seconds.
+  Source:    schematic.
+
+EXAMPLE 2 - A loss named "drive away intruders"
+  Position:  An equal middlegame. Black has a knight on f4 in the white camp
+             and two more pieces that can reach it.
+  Line:      White attacks on the queenside for several moves while the knight
+             stays on f4. A second black piece arrives and the two of them make
+             a focal square on g2.
+  Idea:      The tracker names the objective, not the symptom: the intruder
+             stayed because it was never driven away.
+  Source:    schematic.
+
+EXAMPLE 3 - Two losses, one name
+  Position:  Two club games that both reached a level endgame with queens on
+             the board and both players short of time.
+  Line:      In both games the player found a good plan, improved every piece,
+             and then lost the queen to a check he had not listed. The review
+             gave both games the same name: verify skipped.
+  Idea:      One name for many losses is useful. It turns a vague feeling into
+             one line of the tracker.
+  Source:    schematic.
+
+EXAMPLE 4 - A line that became automatic
+  Position:  A player who has just learned to castle before the center opens.
+  Line:      In the next ten games he castles by move eight in nine of them,
+             without a reminder. The tracker line moves from "not yet" to
+             "automatic", and the games stop being decided in the opening.
+  Idea:      A line becomes automatic by repetition in games, not by reading
+             the sheet.
+  Source:    schematic.
+
+===============================================================================
+L8. MIND UNPROTECTED PIECES
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 4:02:45 to 4:44:47. The rule is the second room-two objective.
+  The examples are constructed positions.
+
+WHAT IT SAYS
+  1. KEEP AN INVENTORY OF THE LOOSE PIECES, yours first, after every move. A
+     loose piece is a piece that no other piece defends.
+  2. THE TACTICS COME FROM THEM. A fork, a skewer, a discovered attack and a
+     pin all need a target that nobody guards.
+  3. A PIECE GUARDED BY A PINNED PIECE IS NOT GUARDED. Count only real
+     defenders; a piece tied to the king counts as no defender at all.
+  4. WHEN A PIECE MOVES, THE SQUARES IT COVERED LOSE THEIR GUARD. After every
+     enemy move, ask what that move stopped defending.
+  5. AN UNDEFENDED QUEEN ON THE SAME LINE AS AN ENEMY ROOK, BISHOP OR KNIGHT IS
+     A TACTIC WAITING TO HAPPEN. Never put the queen on a line that points at
+     an enemy long-range piece.
+  6. YOU DO NOT HAVE TO DEFEND EVERY LOOSE PIECE. You have to know which ones
+     are loose. Knowledge costs no move; defence costs moves.
+  7. A BISHOP TWO SQUARES FROM A KNIGHT CONTROLS IT. From that distance the
+     knight cannot jump on the bishop, so the bishop is safe and the knight is
+     watched for the rest of the game.
+
+PROCESS
+  1. After the opponent's move, name every piece of yours that is not defended.
+  2. Name every piece of his that is not defended.
+  3. Look at the lines and diagonals between your pieces and his.
+  4. Find one move that hits two loose pieces at once: a check, a fork, a
+     discovered attack.
+  5. When one of your own pieces is loose and nothing attacks it yet, defend it
+     with a move that also improves something.
+  6. Verify before you take. The second loose piece may be the bait.
+
+TIPS
+  - A knight hits only pieces on the color of the square it lands on. A bishop
+    hits only pieces on its own color. Use the color rule to find forks fast.
+  - A piece defended once is safe only if the attacker is not cheaper.
+  - When you cannot defend a loose piece, move it or trade it. A loose piece
+    that stays loose becomes a tactic.
+  - A weak pawn and a loose piece on the same square are the same target in
+    the eyes of the attacker.
+
+BEST USE
+  - When your knight lands anywhere, look at every enemy piece on that color.
+    That list is the fork list.
+  - When a piece of his just moved, look at what it left undefended.
+  - When you have two loose pieces on one line, trade one of them off before
+    he finds the skewer.
+
+CONTRARY
+  Defending every loose piece makes your game passive and loses the initiative.
+  The talk says plainly: keep track, do not panic. A loose pawn is also bait
+  that costs the attacker a piece when he takes it, so the inventory is a list
+  of candidates, not a list of orders.
+
+EXAMPLE 1 - The queen that guarded a bishop
+  Position:  A middlegame with a black bishop on b7 that nobody defends. Black
+             moves the queen to c6 to defend it.
+  Line:      The queen on c6 now stands on the same diagonal as a white bishop
+             on g2, and a white knight can reach d4 with a check. The defender
+             became the second target.
+  Idea:      Repairing one loose piece can create a worse one. Look at the
+             whole line, not only at the piece you saved.
+  Source:    schematic.
+
+EXAMPLE 2 - The fork list
+  Position:  White has a knight on e5 and a black queen on d7 and a black rook
+             on c8. Both stand on dark squares, the color of the knight's
+             square.
+  Line:      White moves the knight to d7 with a check, the king steps aside,
+             and the knight takes on c8. One move, two pieces, because both
+             stood on the color of the knight.
+  Idea:      Loose pieces on one color are a list. The knight reads the list
+             faster than any calculation.
+  Source:    schematic.
+
+EXAMPLE 3 - The loose knight and the open d-file
+  Position:  Reti against Tartakower, Vienna 1910. White has castled long, the
+             d-file is open and black takes the knight on e4.
+  Line:      1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Qd3 e5 6.dxe5 Qa5+
+             7.Bd2 Qxe5 8.0-0-0 Nxe4 9.Qd8+ Kxd8 10.Bg5+. Black took a knight
+             that was defended and left his own king in the middle of the
+             board.
+  Idea:      The loose piece of the opponent is not the knight on e4. It is the
+             king, which has no defender at all.
+  Source:    found. Move order checked on 365chess.com (game 2636005) and on
+             chesshistory.com/winter/extra/retitartakower.html.
+
+EXAMPLE 4 - Two squares from the knight
+  Position:  A middlegame with a black knight on c5 and a white bishop that can
+             reach a3, b4 or d4.
+  Line:      White plays the bishop to a3. The knight jumps to b3 or e4 and the
+             bishop still watches it from two squares away, so the knight can
+             never jump on the bishop.
+  Idea:      Distance two is the safe distance. It controls the knight and it
+             keeps the bishop out of reach.
+  Source:    schematic.
+
+===============================================================================
+L9. ACTIVATE THE PROTOCOL
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 4:44:47 to 5:15:10, where the protocol is used move by move
+  in several games, and the triggers named at 0:04:32. The steps below follow
+  the order used in the talk. The examples are constructed.
+
+WHAT IT SAYS
+  1. A KEY MOMENT IS A MOMENT THAT DESERVES TIME. The triggers are: you do not
+     know what to play, there are several captures, a piece is aligned with
+     another, a threat against you exists, the opponent played something
+     unexpected, the position just changed, or you are about to give material.
+  2. INTUITION GOES FIRST. Say the move your eye likes, look at it for a
+     moment, and if it holds, play it fast. The protocol is the fallback.
+  3. THE QUICK INVENTORY COMES NEXT: loose pieces, alignments, the exposed
+     king, your most active piece, your weakest pawn.
+  4. CANDIDATE MOVES COME IN A FIXED ORDER: checks, then captures, then
+     threats, then one safe move. The safe move is the move you play if nothing
+     else works.
+  5. CALCULATE THE MOST FORCING CANDIDATE FIRST and go one move past the end of
+     the line. Compare it with the safe move, then choose.
+  6. VERIFY BEFORE YOU LET GO. If the line fails or the clock runs low, play
+     the safe move. A safe move is a decision, not a defeat.
+
+PROCESS
+  1. Notice the trigger and stop. Give yourself a fixed time, about 90 seconds.
+  2. State your intuition in one sentence.
+  3. Take the quick inventory of the board.
+  4. Write down the candidates in the order: checks, captures, threats, safe
+     move.
+  5. Calculate the most forcing one, then see one more move of the opponent.
+  6. Check his forcing moves against your chosen move, then play it.
+
+TIPS
+  - The safe move saves time even when it is not best. It ends the thinking.
+  - Two or three moves deep is enough at every level below master.
+  - Do the inventory on the opponent's clock. His time costs you nothing.
+  - If a line needs four moves to work, look for a quieter move that keeps the
+    position good.
+  - After you move, stand up and get water. A fresh look finds the threats that
+    a tired look misses.
+
+BEST USE
+  - When you have more than one capture available, run the protocol instead of
+    picking the first.
+  - When the opponent spends a long time and plays an unexpected move, treat it
+    as a trigger and re-inventory.
+  - When you are about to sacrifice, run the protocol and write the line down
+    in your head before you play it.
+
+CONTRARY
+  The protocol on every move wastes the clock and is not what the talk does: it
+  is used at key moments only, and the rest of the game is played fast. Against
+  an opponent in severe time trouble, speed is worth more than accuracy, and a
+  forced mate does not need an inventory.
+
+EXAMPLE 1 - Intuition, then the protocol
+  Position:  A middlegame with the white queen attacked, a rook on the same
+             file as the black king, and two captures available.
+  Line:      The first idea is a capture with check. It is checked for two
+             moves: the capture, the recapture, the in-between check. It works,
+             so it is played without a longer search.
+  Idea:      Intuition is tested, not trusted. When the test passes, the move
+             is played fast.
+  Source:    schematic.
+
+EXAMPLE 2 - The safe move ends the thinking
+  Position:  A sharp position with five minutes on the clock and no clear
+             tactic for either side. White can play a quiet rook move to the
+             only open file.
+  Line:      The checks give nothing, the captures lose a pawn, and the threats
+             are not ready. The rook move to the open file is played, and the
+             opponent must find a plan.
+  Idea:      When no forcing move works, the safe move that improves a piece
+             is the correct output of the protocol.
+  Source:    schematic.
+
+EXAMPLE 3 - The Fried Liver: intuition, then forcing moves
+  Position:  A Two Knights Defence. White has knight on g5 and bishop on c4,
+             both aimed at f7, and black has just taken on d5 with the knight.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7
+             7.Qf3+ Ke6 8.Nc3 Ne7 9.0-0 c6 10.d4 Kd6. The first idea is a
+             sacrifice, and every following move is a check or a threat, so the
+             line needs no long search.
+  Idea:      The intuition is tested by forcing moves. When every move of the
+             line is a check, the calculation is short and the protocol is
+             cheap.
+  Source:    found. Move order checked on en.wikipedia.org/wiki/
+             Fried_Liver_Attack and on chessable.com/blog/how-to-play-the-
+             fried-liver-attack.
+
+EXAMPLE 4 - The safe move under the clock
+  Position:  A sharp middlegame with four minutes left. White can take a pawn
+             on b7 with the queen, but two black pieces watch that square.
+  Line:      The checks give nothing, the capture loses the queen to a
+             discovered attack, and the threats are not ready. White plays the
+             rook to the open file instead and keeps a good position.
+  Idea:      The safe move ends the thinking. It is the output of the protocol,
+             not its failure.
+  Source:    schematic.
+
+===============================================================================
+L10. SIMPLIFY WITH PURPOSE
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 5:15:10 to 5:49:00. The rule is the fourth room-three
+  objective and the eighth room-two objective, convert by trading down. The
+  examples are constructed.
+
+WHAT IT SAYS
+  1. WHEN YOU ARE AHEAD IN MATERIAL, EVERY EQUAL TRADE HELPS YOU AND HURTS
+     HIM. Trade pieces, and keep the pawns on the board.
+  2. TRADE THE PIECES THAT CAN FIGHT BACK. The opponent's active rook, his
+     bishop on the good color and his attacking queen go first; the passive
+     piece may stay.
+  3. TRADE INTO AN ENDGAME YOU KNOW HOW TO WIN, not into the one that looks
+     simple. A known win is worth more than a small advantage.
+  4. DO NOT TRADE INTO A DRAW: opposite-color bishops with few pawns, a lone
+     rook against a rook with no passed pawn, or a pawn ending without the
+     opposition.
+  5. A PASSIVE OPPONENT IS A SUCCESS EVEN WHEN NO PAWN FALLS. When his pieces
+     must defend, he cannot attack, and the pawn falls later.
+  6. KEEP THE PAWN STRUCTURE HEALTHY. Do not give a pawn away when your own
+     plan is to trade into a pawn endgame.
+  7. OPPOSITE-COLOR BISHOPS ARE ATTACKING PIECES IN THE MIDDLE GAME AND
+      DRAWING PIECES IN THE ENDGAME. Use them while the queens are on the
+      board; refuse them when you must win.
+
+PROCESS
+  1. Count the material before you simplify. A trade is good only when the
+     count is in your favor.
+  2. Name the piece that creates his counterplay.
+  3. Offer the trade of that piece, or force it with a check.
+  4. Keep one pawn group healthy and mobile: that is the future passed pawn.
+  5. Refuse a trade that leaves you with the wrong pieces, even when it is
+     equal.
+  6. Push the passed pawn before you collect more material.
+
+TIPS
+  - Two rooks trade well for two rooks only when the file is not his.
+  - A bishop and a knight win against two knights when the pawns are on both
+    wings.
+  - In an endgame with one pawn up, the king is the strongest piece you own.
+  - Do not rush. The talk says plainly: you do not need to win in five moves.
+
+BEST USE
+  - When you win a piece, look for the trade that removes his last attacking
+    piece before you look for a mate.
+  - When he offers a queen trade and you are a pawn up, take it and enter room
+    three.
+  - When the endgame looks drawish, keep the rooks on and push the passed pawn
+    instead.
+
+CONTRARY
+  Simplification throws away a positional advantage. When your advantage is
+  space and activity rather than material, trades give the defender relief.
+  And an equal trade can be a blunder when your only winning asset, a good
+  bishop against a bad one, is the piece you trade off.
+
+EXAMPLE 1 - Trade the attacker, keep the pawns
+  Position:  White is a clean pawn up in a middlegame. Black has an active rook
+             on the only open file and a bishop that is doing nothing.
+  Line:      White offers the trade of the rooks on that file. Black accepts
+             because he has no better file. The bishops remain, the white king
+             walks to the center, and the extra pawn decides the game.
+  Idea:      Remove the piece that can fight, leave the piece that cannot, and
+             keep the pawns that win.
+  Source:    schematic.
+
+EXAMPLE 2 - The draw that looked like a win
+  Position:  White is two pawns up, but the only pieces left are bishops that
+             stand on opposite colors, and there are pawns on both wings.
+  Line:      White trades into that ending and finds that the bishop on the
+             light squares controls both passed pawns. The game is a draw in
+             spite of the material.
+  Idea:      Simplify only into endings you can win. The count of pawns is not
+             the count of wins.
+  Source:    schematic.
+
+EXAMPLE 3 - Trade the queens, keep the pawn endgame
+  Position:  A queen and rook endgame where white is a pawn up and both kings
+             are active. The pawns on the queenside are fixed and white has a
+             passed pawn on the a-file.
+  Line:      White offers the queen trade on e5. Black accepts, the rooks come
+             off next, and the king and pawn ending is won because the white
+             king is nearer to the a-pawn.
+  Idea:      Simplify into the ending you know by name: king, rook and one
+             passed pawn.
+  Source:    schematic.
+
+EXAMPLE 4 - Trade the defender of the weak pawn
+  Position:  A rook endgame where black has a weak pawn on d6, defended by the
+             knight on f5. White has a bishop that can take that knight.
+  Line:      White trades the bishop for the knight on f5. The pawn on d6 is
+             now defended only by the king, and the white rook arrives on the
+             d-file two moves later.
+  Idea:      Trade the piece that guards the weakness, not the piece that
+             attacks it.
+  Source:    schematic.
+
+===============================================================================
+L11. TRANSITIONS ARE KEY MOMENTS
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 5:49:00 to 6:22:33, where the change from room to room and
+  from middlegame to endgame is treated as a key moment. The examples are
+  constructed.
+
+WHAT IT SAYS
+  1. A TRANSITION IS A CHANGE OF ROOM OR OF MATERIAL: the castle, the queen
+     trade, the first sacrifice, the king that starts to walk.
+  2. AT A TRANSITION THE OLD PLAN IS VOID AND THE OBJECTIVES CHANGE. Stop,
+     re-read the board, and name the room you are in now.
+  3. THE MOST COMMON TRANSITION IS THE QUEEN TRADE. The moment the queens
+     leave, the king becomes a fighting piece and room three rules apply.
+  4. THE SECOND IS THE CASTLE OF THE OPPONENT. Once his king is safe, the
+     attacks on the center stop working and room two work starts.
+  5. THE THIRD IS A CHANGE OF MATERIAL: a sacrifice, a two-for-one, a passed
+     pawn created. From that move the count of material decides, not the count
+     of pieces.
+  6. A TRANSITION ALSO CHANGES HIS PLAN, so his threats must be read again. The
+     move that was safe before the trade may be a blunder after it.
+
+PROCESS
+  1. Notice the transition: a castle, a queen trade, a capture that changes the
+     balance, a king that moves.
+  2. Stop the fast play and say which room you are in now.
+  3. Re-count the material and the loose pieces.
+  4. Read his last move again for the new threat it creates.
+  5. Choose the objective of the new room, not the one of the old room.
+  6. Only then continue at speed.
+
+TIPS
+  - The queen trade is the biggest change on the board. Treat it as a new game.
+  - After a sacrifice, the only question is whether the attack is worth the
+    material. Look for the mate before you look for the pawn.
+  - A transition with your king still in the center is the most dangerous one.
+  - Say the new room out loud. It prevents the old plan from running on.
+
+BEST USE
+  - When the queens leave the board, stop and check the 10-point rule before
+    your next move.
+  - When your opponent castles, give up the attack on the center and look for
+    a new focal square near his king.
+  - When a sacrifice lands, re-count the material and the loose pieces before
+    you follow up.
+
+CONTRARY
+  Not every capture is a transition. A forced recapture in the middle of a
+  sequence changes nothing and stopping there wastes time. The stop is for a
+  change of character, not for every move in a line.
+
+EXAMPLE 1 - The queen trade starts room three
+  Position:  A middlegame with all minor pieces traded and both rooks on the
+             board. White is a pawn up and the queens are offered for trade.
+  Line:      The queens come off. Before the next move white counts the
+             attacking pieces of black: two rooks are 10 points, so the white
+             king may walk only on the side where the rooks cannot reach.
+  Idea:      The queen trade is the gate to room three. The objectives change
+             at that exact moment.
+  Source:    schematic.
+
+EXAMPLE 2 - His castle ends the attack
+  Position:  A position where white has three pieces near the black king and
+             black has not castled for twenty moves.
+  Line:      Black castles short in one move. White continues with the same
+             attacking moves for three more moves and gains nothing, then loses
+             a pawn to a counter-check.
+  Idea:      The plan that works against a king in the center is not the plan
+             against a castled king. Re-read the board at the transition.
+  Source:    schematic.
+
+EXAMPLE 3 - A sacrifice is a transition
+  Position:  White has three pieces near the black king and a bishop on the
+             b1-h7 diagonal. The e5 pawn has left the center.
+  Line:      White plays the bishop to h7 with check. The material count now
+             says white is a piece down, so the only plan left is to follow the
+             checks to the end. Every further move is a check or a mate threat.
+  Idea:      After a sacrifice the rules change: the count of material decides
+             nothing and the attack must be forced.
+  Source:    schematic.
+
+EXAMPLE 4 - Both kings castled
+  Position:  A position where white has castled long and black has just castled
+             short. White has three pieces out and the black king is no longer
+             a target in the center.
+  Line:      White stops the plan against the center and turns to the queenside
+             pawns, because the black king is now safe and the open file is on
+             the other wing.
+  Idea:      The castle of the opponent is a transition. The old plan dies on
+             the same move.
+  Source:    schematic.
+
+===============================================================================
+L12. ALWAYS LOOK AT THEIR CHECKS
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 6:22:33 to 6:57:11, and the losses of the stream, both traced
+  to a check that was not seen. The examples are constructed.
+
+WHAT IT SAYS
+  1. BEFORE EVERY MOVE, LOOK AT THE OPPONENT'S CHECKS FIRST. A check is the
+     most forcing move on the board and it comes before his captures and his
+     threats.
+  2. A CHECK CAN SAVE A LOST POSITION. When your attack fails, the check that
+     comes with a tempo buys the move you need to defend.
+  3. WHEN YOU ATTACK, COUNT THE ESCAPE SQUARES OF HIS KING FIRST AND YOUR OWN
+     SECOND. An attack that leaves your king with no square is a lost attack.
+  4. A CHECK THAT FORCES YOUR KING TO MOVE BREAKS YOUR ATTACK, not the position
+     of your pieces. Keep one square for the king before you commit.
+  5. CHECKS ALONG THE BACK RANK COME FROM THE ROOK THAT LEFT IT. Give the king
+     air before your last rook goes forward.
+  6. IF YOU CANNOT FIND A CHECK FOR HIM, SAY SO. The sentence "he has no
+     checks" is the point of the scan, not the scan itself.
+
+PROCESS
+  1. Before your move, list every enemy piece that could reach your king.
+  2. List the checks they give, including the ones that lose material to give.
+  3. Answer the cheapest of them or remove the piece that gives it.
+  4. Only then play your own move.
+  5. After you play, look at his checks again. Your move may have opened a
+     line to your king.
+
+TIPS
+  - A check on the diagonal of a queen and a bishop is easy to miss. Look at
+    the long diagonals toward your king every move.
+  - When you move a pawn in front of your king, the square behind it opens.
+  - His check that wins nothing may still be the move that saves the game by
+    gaining a tempo.
+  - In time trouble, the scan for checks is the one step to keep.
+
+BEST USE
+  - When you are two pawns up and about to attack, list his checks first.
+  - When your king stands on the same file or diagonal as his queen, treat a
+    check as certain and prepare an answer.
+  - When you cannot find a plan, look for a check: it is the move that asks the
+    opponent a question.
+
+CONTRARY
+  A check is not always good. A check that hangs a piece or drives the enemy
+  king to a better square is worse than a quiet move, and players at a low
+  level give too many checks. Use the scan to answer checks, not to give them.
+
+EXAMPLE 1 - The check that came with the capture
+  Position:  Both sides attack on opposite wings. White has a rook on the
+             seventh rank and a queen near the black king. Black has a queen on
+             the same diagonal as the white king.
+  Line:      White plays a capture with a threat on the king. Black's reply is
+             a check with the queen, and the check gains the tempo to defend.
+             White's attack is one move too slow.
+  Idea:      Count his checks before you commit to a quiet threat. Forcing
+             moves belong to both players.
+  Source:    schematic.
+
+EXAMPLE 2 - Air for the king before the rook leaves
+  Position:  A rook endgame where white has two rooks on the seventh rank and
+             the black rook stands on the eighth. The white pawns on f2, g2 and
+             h2 have not moved.
+  Line:      White takes a pawn on the seventh, black checks on the first rank,
+             and the white king has no square. The two rooks that won the
+             seventh lost the game on the first.
+  Idea:      Give the king air before the last rook leaves the back rank, and
+             look at the checks first.
+  Source:    schematic.
+
+EXAMPLE 3 - The Evergreen finish: every move a check
+  Position:  Anderssen against Dufresne, Berlin 1852, after the quiet move
+             19.Rad1. White has a bishop on a3, a bishop on c4, a rook on e1,
+             the rook on d1 and the queen on b3. The black king stands on e8.
+  Line:      20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24.Bxe7#.
+             The queen sacrifice gives away the strongest piece and every
+             following move is a check.
+  Idea:      The checks belong to the side that prepared them. Count the
+             attacking pieces before the sacrifice, and the sequence needs no
+             search.
+  Source:    found. The same game is opened in L2; the move order is checked on
+             en.wikipedia.org/wiki/Evergreen_Game and on
+             billwall.phpwebhosting.com/articles/Evergreen.htm.
+
+EXAMPLE 4 - The back-rank check that saves the game
+  Position:  White attacks on the kingside and has sent both rooks forward.
+             Black has a rook on the eighth rank and the white pawns on f2, g2
+             and h2 have not moved.
+  Line:      Black answers the threat with a check on the first rank. White
+             must meet the check, loses the tempo, and the attack ends. The
+             point is one check, not a plan.
+  Idea:      A check is the cheapest defensive move on the board, and it must
+             be seen before the attack starts, not after.
+  Source:    schematic.
+
+===============================================================================
+L13. ROOM THREE: ACTIVATE THE KING
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 6:57:11 to 7:41:20. The rules come from the four objectives
+  of room three, stated at 0:04:55. The examples are constructed.
+
+WHAT IT SAYS
+  1. THE 10-POINT RULE: BRING THE KING OUT WHEN THE OPPONENT HAS 10 POINTS OR
+     LESS IN ATTACKING PIECES, that is queen, rooks, bishops and knights
+     together. More than 10 points means the king waits.
+  2. ACTIVATE THE PIECES BY VALUE: rook first (5 points), then the king (about
+     3.5 to 4), then the minor piece (3). The order is a guide, not a law.
+  3. AN ACTIVE KING BEATS A PASSIVE KING IN EVERY PAWN ENDING. Centralize it
+     while the enemy king is cut off on the edge or the back rank.
+  4. RESTRICT THE ENEMY KING BEFORE YOU PUSH A PAWN. A rook on the file or the
+     rank that cuts the king off is worth more than a pawn on the fifth rank.
+  5. THE KING IN FRONT OF ITS PAWN WITH THE OPPOSITION DRAWS; cut the king off
+     and the position wins. The rule of the square tells you whether a king
+     catches a passed pawn, so you do not need to count.
+  6. A ROOK BELONGS BEHIND A PASSED PAWN, yours or his. Push the pawn and put
+     the rook behind it, and check for stalemate before every king move.
+  7. TWO NAMED POSITIONS DECIDE MOST ROOK ENDINGS. In the Lucena position
+      the rook builds a bridge on the fourth rank and the king walks out. In
+      the Philidor position the defender keeps the rook on the third rank and
+      checks from behind. Learn both by name.
+
+PROCESS
+  1. Count his attacking pieces. Ten points or less: the king may come.
+  2. Activate the rook to the open file or behind the passed pawn.
+  3. Cut his king off with the rook before you push anything.
+  4. Walk your king toward the center, then toward the weakest pawn.
+  5. Create the passed pawn and push it with the rook behind it.
+  6. Before every move near his last pieces, check for stalemate.
+
+TIPS
+  - Keep your king off the color of his bishop. A king on the dark squares is
+    safe from a light-square bishop.
+  - Avoid opposite-color bishop endings when you must win. They are drawn more
+    often than they are won.
+  - The rook on the fourth rank is the bridge that lets the king out against
+    checks.
+  - Two connected pawns on the sixth rank beat a rook.
+
+BEST USE
+  - When the queens leave and the material is small, count 10 points and bring
+    the king before you touch a pawn.
+  - When his king is cut off on the edge, fix the pawns and walk your king in.
+  - When you are a pawn up in a rook endgame, put the rook behind the pawn
+    before you look for another pawn.
+
+CONTRARY
+  The 10-point rule is a guide, not a law. A king can come out early when the
+  attacking pieces are far away and cannot reach it, and it must stay home when
+  even two pieces make a mating net near it. Counting points without looking at
+  the distance between the pieces gives the wrong answer.
+
+EXAMPLE 1 - Ten points or less
+  Position:  A late middlegame. Black has traded his queen and one rook, and
+             what remains is a rook and a bishop, that is 8 points, plus pawns.
+  Line:      White counts 8 points and walks the king from g1 to f2 and then
+             e3, where it attacks the weak pawn on d5.
+  Idea:      The count of attacking pieces, not the count of pawns, decides
+             when the king may move.
+  Source:    schematic.
+
+EXAMPLE 2 - The rook that cuts the king off
+  Position:  A rook endgame after the queens left. White has a king on g3, a
+             rook on a7 and a pawn on a5. Black has a king on h7, a rook on b8
+             and a pawn on g7.
+  Line:      1.Kf4 Rb5 2.Ke4 Rb8 3.Kd4 Rb5 4.Kc5. The rook on a7 cuts the
+             black king off, the white king walks to b6, and the a-pawn
+             decides the game.
+  Idea:      Restrict first, push second. The cut-off is the whole win.
+  Source:    schematic.
+
+EXAMPLE 3 - The king in front of the pawn draws
+  Position:  A king and pawn ending. White has the king on e6 and a pawn on e5.
+             Black has the king on e8 and nothing else.
+  Line:      1.Kd6 Kd8 2.e6 Ke8 3.Ke5 Ke7. The black king stays in front of
+             the pawn and keeps the opposition, and the white king cannot make
+             progress.
+  Idea:      The king in front of its pawn with the opposition is a draw. Room
+             three is about cutting the king off, not about pushing faster.
+  Source:    schematic.
+
+EXAMPLE 4 - The rule of the square
+  Position:  A rook endgame where white has just created a passed pawn on a4
+             and the black king stands on h5. The rooks are on the board but far
+             from the pawn.
+  Line:      White pushes the pawn. The square from a4 to a8 is four files
+             wide and four ranks long, and the black king on h5 stands outside
+             it. It cannot catch the pawn, so no calculation is needed. A king
+             inside the square would catch it.
+  Idea:      Count the square, do not calculate. The rule answers the question
+             in one look.
+  Source:    schematic.
+
+===============================================================================
+L14. VISUALIZE ONE MORE MOVE
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 7:41:20 to 8:20:30, where the step is used at almost every
+  critical moment. It is the sixth step of the protocol. The examples are
+  constructed.
+
+WHAT IT SAYS
+  1. AFTER YOUR LAST CALCULATED MOVE, PLAY ONE MORE MOVE OF THE OPPONENT IN
+     YOUR HEAD. The line is not finished until you have seen the position after
+     his reply.
+  2. LOOK AT THE FINAL POSITION AND DESCRIBE IT IN WORDS: material, loose
+     pieces, lines to both kings, which pieces are active.
+  3. SEARCH FOR THE IN-BETWEEN MOVE. A check, a capture with check or a threat
+     in the middle of the sequence can change the order and ruin the line.
+  4. THE REPLY YOU DID NOT CONSIDER IS THE ONE THAT COSTS THE GAME. Slow down
+     at the move where he has several ways to recapture.
+  5. WHEN THE FINAL POSITION IS UNCLEAR, PLAY THE SAFE MOVE. A line that you
+     cannot see to the end is not a plan.
+  6. THIS STEP IS CHEAP AND IT CAUGHT THE BLUNDERS IN THE STREAM. It costs one
+     move of thought and it prevents the dropped piece.
+
+PROCESS
+  1. Reach the end of your line.
+  2. Ask: what is his most forcing reply? A check first, then a capture, then a
+     quiet move that defends.
+  3. Play it in your head and look at the new position.
+  4. Count the material and the loose pieces in that picture.
+  5. If the picture is good, play the first move of the line. If not, take the
+     safe move.
+
+TIPS
+  - Say the final position in words. The words show the gaps in the picture.
+  - Pay attention to the recapture order: one order can drop a piece.
+  - A move that is not a check and not a capture still belongs in the picture.
+  - Do this step on the opponent's clock if you can.
+
+BEST USE
+  - When you are about to give material, visualize the position after his best
+    defence before you play.
+  - When you have a choice of recapture, look one move past each option.
+  - When you feel sure the line works, take that as the signal to check it
+    once more.
+
+CONTRARY
+  One more move is not a search for the truth. Against a strong player the
+  extra move can open a longer line that you cannot see, and time spent
+  visualizing three moves costs the clock in a rapid game. The step is a check
+  against simple blunders, not a proof.
+
+EXAMPLE 1 - The recapture order
+  Position:  A position where white can take on d5 with a knight, a bishop or a
+             pawn, and black can take back in two ways.
+  Line:      Taking with the knight allows a check that wins the queen; taking
+             with the pawn keeps the file closed; taking with the bishop leaves
+             the pawn on d5 weak. One more move shows which order works.
+  Idea:      The order of the captures is part of the line, not a detail after
+             it.
+  Source:    schematic.
+
+EXAMPLE 2 - The defence that was not considered
+  Position:  A sacrifice on h7 with a knight and a queen ready to follow. The
+             king looks trapped.
+  Line:      The line runs three moves. The fourth move of the opponent is a
+             quiet bishop move that covers the mating square. The sacrifice
+             loses a piece.
+  Idea:      The line ends when he has no good move, not when you have no more
+             moves.
+  Source:    schematic.
+
+EXAMPLE 3 - One more move before the sacrifice
+  Position:  The Opera Game, after 15.Bxd7+ Nxd7. White can take the queen with
+             a check on b8, and the king of black has no escape.
+  Line:      16.Qb8+ Nxb8 17.Rd8#. The sacrifice works only because the reply
+             of black is forced: the knight must take.
+  Idea:      Visualize one more move, and only then play the sacrifice. The
+             forced reply is the proof.
+  Source:    found. Reused from L1; the sources are named there.
+
+EXAMPLE 4 - The in-between move that breaks the line
+  Position:  A position where white has calculated a three-move combination
+             that wins a piece, and the black king stands on the same diagonal
+             as a white bishop.
+  Line:      White plays the first move of the line. Black answers with a check
+             that was not on the list, and the whole order changes. The piece
+             is not won and white is now the defender.
+  Idea:      The line ends when the opponent has no good move. An in-between
+             check is a good move.
+  Source:    schematic.
+
+===============================================================================
+L15. HUNT THE KING IN THE CENTER
+-------------------------------------------------------------------------------
+SOURCE
+  The block from 8:20:30 to 8:51:25. The rule is the room-one objective pair:
+  win the development race, then open the lines to the uncastled king. The
+  examples are constructed.
+
+WHAT IT SAYS
+  1. AN UNCASTLED KING IS A TARGET FROM THE FIRST MOVE. Its own pawns block its
+     escape, and every open file or diagonal in the center leads to it.
+  2. OPEN THE LINES WHERE THE KING IS. When the king is in the center, break
+     the center open even at the cost of a pawn; when it has castled, open the
+     wing where it stands.
+  3. DO NOT TRADE WHEN YOU ATTACK. Every attacker you trade is one fewer piece
+     near his king, so keep the queens and the active rooks on the board.
+  4. COUNT THE ATTACKERS AND KEEP ADDING THEM. Three pieces near an uncastled
+     king win more games than any single brilliant move.
+  5. EVERY ATTACK NEEDS A SAFE KING. Castle before the lines open unless the
+     attack is already faster than his.
+  6. WHEN THE ATTACK FAILS, YOU ARE STILL AHEAD IN DEVELOPMENT. Keep the
+     material, trade down, and enter room three instead of forcing a mate.
+
+PROCESS
+  1. Check whether his king is castled after every move. If not, you are
+     allowed to attack early.
+  2. Find the file or diagonal that points at his king.
+  3. Open it with a pawn break, even if the pawn is lost.
+  4. Bring one new attacker each move, and keep your queen on the board.
+  5. When his king finds a square, switch to the focal square next to it.
+  6. If the attack stops, take the material offer and simplify.
+
+TIPS
+  - A pawn given to open the file is paid back by a tempo in the attack.
+  - The bishop on the long diagonal toward his king is worth more than a good
+    knight on the edge.
+  - A rook on the same file as his king, even with a pawn between them, is a
+    future threat.
+  - Do not repeat an attacking move that has already failed. Change the target.
+
+BEST USE
+  - When he has made three pawn moves and no developing move, open the center.
+  - When he keeps his king in the center to save the castle, look for the file
+    with the least cover before you look for a tactic.
+  - When your attack is stuck, check your own king first.
+
+CONTRARY
+  Attacking an uncastled king fails when his center is closed and your own
+  pieces are not developed. The talk gives the condition: the attack is
+  authorized by the lead in development and the safe king, not by the missing
+  castle alone. A premature pawn break against a solid center loses material
+  for nothing.
+
+EXAMPLE 1 - A pawn for the open file
+  Position:  White has castled and brought out a knight and a bishop. Black
+             has played pawn moves only and his king still stands on e8.
+  Line:      1.e4 e5 2.Nf3 Nc6 3.Bc4 h6 4.d4 exd4 5.0-0 d6 6.Nxd4. White
+             opens the center, gives the pawn, and reaches the king through the
+             d-file and the c4-f7 diagonal.
+  Idea:      The pawn is the price of the file that points at the king.
+  Source:    schematic.
+
+EXAMPLE 2 - The attack that stops
+  Position:  A position where white has attacked for ten moves and black has
+             finally castled with a solid pawn cover. White is a pawn down.
+  Line:      White stops the attack, trades the queens, and plays the rook
+             endgame with a weak pawn on d6 as the target. The game is drawn
+             only if the defence is exact.
+  Idea:      A failed attack is not a lost game. Material and the room-three
+             objectives remain.
+  Source:    schematic.
+
+EXAMPLE 3 - The Immortal Game: three pieces beat a queen
+  Position:  Anderssen against Kieseritzky, London 1851. White has given up a
+             bishop, both rooks and soon the queen. Black has an extra rook and
+             queen but his king has no square.
+  Line:      18.Bd6 Bxg1 19.e5 Qxa1+ 20.Ke2 Na6 21.Nxg7+ Kd8 22.Qf6+ Nxf6
+             23.Be7#. The white king walks into the middle of the board,
+             because every black piece is busy.
+  Idea:      Hunt the king with every piece. Material is irrelevant while the
+             king has no square.
+  Source:    found. Move order checked on socraticchess.com/review/anderssen/
+             anderssen-immortal-1851 and on chesszz.com/games/immortal.html.
+
+EXAMPLE 4 - The Greek gift and its four conditions
+  Position:  A castled black king with pawns on f7, g7 and h7. White has a
+             bishop on the b1-h7 diagonal, a queen that can reach h5 and a
+             knight that can reach g5.
+  Line:      White plays the bishop to h7 with check, the king takes, and the
+             knight arrives on g5 with the queen behind it. All four conditions
+             are present, so the sacrifice works.
+  Idea:      The sacrifice is not a feeling. It needs the bishop, the queen,
+             the knight and a weak h7.
+  Source:    schematic.
+
+===============================================================================
+L16. UNPROTECTED PIECES, THEN 2200
+-------------------------------------------------------------------------------
+SOURCE
+  The last block, 8:51:25 to the end of the video, including the game that
+  crossed 2200. The rule is the same room-two objective met again at a higher
+  rating. The examples are constructed.
+
+WHAT IT SAYS
+  1. THE LAST POINT OF THE COURSE IS THE FIRST ONE: THE LOOSE PIECES. The game
+     that crossed 2200 was won by a queen that had to defend an undefended
+     bishop.
+  2. A PIECE THAT DEFENDS A LOOSE PIECE CAN BECOME LOOSE ITSELF. Look at the
+     defender and at the line it now stands on, not only at the piece it
+     guards.
+  3. IMPROVE PIECES QUIETLY AND THE ATTACK ARRIVES BY ITSELF. The last attack
+     began as piece improvement, not as a decision to mate.
+  4. THE COLOR RULE FINDS THE TACTIC: every enemy piece on the color of your
+     bishop or of your knight's landing square is a target. The list is shorter
+     than the search.
+  5. NEAR A GOAL, SLOW DOWN. The rating came in 2 hours 41 minutes and the
+     losses came from speed. The method does not need a faster player, it needs
+     a calmer one.
+  6. THE METHOD IS THE SAME AT 2200 AS AT 100. The objectives do not change;
+     only the accuracy and the speed of the opponent change.
+
+PROCESS
+  1. Count the material and name the loose pieces before the first endgame
+     move.
+  2. Find the piece that defends each loose piece.
+  3. Play the move that hits the defender, or the square it guards, with a
+     check or a mate threat.
+  4. Keep your queen on the board while the attack exists.
+  5. Verify his checks and captures before the winning capture.
+  6. Before the game closest to your goal, stop for a few minutes.
+
+TIPS
+  - A mate threat against a loose queen wins the queen, and the mate is often
+    not needed.
+  - Do not take a pawn while a loose piece of his is on the board.
+  - The last hundred points take as long as the first hundred. Plan the time.
+  - When a loose piece is bait, the recapture wins something bigger. Verify.
+
+BEST USE
+  - When he must defend a loose piece, look for the move that attacks both the
+    defender and its target.
+  - When your attack has no plan, improve one piece and look again. The focal
+    square appears.
+  - When you are one game from a goal, play the objective list, not the rating.
+
+CONTRARY
+  Chasing loose pieces fails when the loose piece is defended tactically, and
+  when the opponent has a counter-threat that is faster than your gain. The
+  talk says it plainly: keep the inventory, then verify. A loose piece is a
+  candidate, not a win.
+
+EXAMPLE 1 - The defender becomes the target
+  Position:  An endgame with a black bishop on b7 that no piece defends. Black
+             moves his queen to c6 to guard it, and the queen now stands on the
+             c6-h1 diagonal.
+  Line:      White plays the queen to g5, threatening mate on g7 and looking
+             down the diagonal. Black must answer the mate, and the bishop on
+             b7 falls on the next move.
+  Idea:      Hit the defender and his duty at the same time. The piece that
+             repairs one weakness makes a new one.
+  Source:    schematic.
+
+EXAMPLE 2 - Quiet improvement becomes an attack
+  Position:  A middlegame with no tactic in sight. White has a rook on a1 and a
+             queen on d2.
+  Line:      White plays the rook to e1, then the queen to f4, then the knight
+             to g5. Three quiet moves later there are three attackers on f7 and
+             one defender.
+  Idea:      The attack is the reward of the improvement, not a separate plan.
+  Source:    schematic.
+
+EXAMPLE 3 - The defender becomes the loose piece
+  Position:  An endgame with a black bishop on b7 that no piece defends. Black
+             moves the queen to c6 to guard it.
+  Line:      The queen on c6 stands on the same diagonal as the white bishop on
+             g2 and can be hit by a knight from d4 with a check. Black has
+             repaired one weakness and made a bigger one.
+  Idea:      Look at the defender and at the line it now stands on. The piece
+             that defends is the next target.
+  Source:    schematic.
+EXAMPLE 4 - Verify before the last capture
+  Position:  A winning position where white can take the last black rook with
+             the queen, and the black king stands two squares away.
+  Line:      White checks the list of black forcing moves: one check by the
+             king, no captures. The capture is safe, and the game ends on the
+             next move.
+  Idea:      The last capture of a game deserves the same check as the first
+             one.
+  Source:    schematic.
+
+===============================================================================
+END OF FILE

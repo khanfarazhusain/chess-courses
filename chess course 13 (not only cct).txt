@@ -1,0 +1,100 @@
+===============================================================================
+ CHESS COURSE 13 (NOT ONLY CCT)
+ An independent course on chess calculation that goes beyond the first scan of
+ checks, captures and threats. It has no link to any other course file: no
+ lesson number and no cross-reference. Lessons are numbered from L1 inside this
+ file, and each lesson comes from one transcript.
+===============================================================================
+
+INDEX
+-------------------------------------------------------------------------------
+  L1 Targets before moves: a better calculation order..........  2026-12-12
+
+===============================================================================
+L1. TARGETS BEFORE MOVES
+-------------------------------------------------------------------------------
+SOURCE
+  One YouTube lecture on calculation by a candidate master (video bSpssu1Ro98).
+  Example 2 follows the published game exactly; Example 1 is a schematic.
+
+WHAT IT SAYS
+  1. START FROM THE TARGET, NOT FROM THE MOVE. A combination needs a target that
+     already exists on the board, so name the target before you name a move.
+  2. THREE KINDS OF TARGET EXIST. A piece with no attackers and no defenders, a
+     piece with the same number of attackers and defenders, and an open line to
+     the king. Look for these three, and not for a list of forcing moves.
+  3. EQUAL COUNTS ARE ENOUGH. One attacker and one defender, or two and two,
+     leave the piece one move away from hanging, because one added attacker or
+     one removed defender wins it. The size of the two numbers does not matter.
+  4. ASK WHAT MUST BE TRUE. Before you calculate, ask what has to be true for
+     material to be won in this position. The conditions you name are targets.
+  5. TIP THE BALANCE ONE OF TWO WAYS. Add an attacker, or remove a defender.
+     Add only when the new attacker arrives with a threat; otherwise the owner
+     moves the defended piece away and the added attacker gains nothing.
+  6. A TARGET LIST FINDS QUIET MOVES. A search that starts with checks,
+     captures and threats never reaches a quiet retreat, while a search that
+     starts with two loose pieces reaches it at once.
+
+PROCESS
+  1. List every piece on the board that has no defender.
+  2. Count the attackers and the defenders of every piece that is attacked.
+  3. Mark the pieces where the two counts are equal.
+  4. Ask whether one move attacks two marked pieces at the same time.
+  5. If no such move exists, look for a move that removes a defender, because
+     that move needs no slow buildup.
+  6. Check the opponent's best answer to the move you chose, then play it.
+
+TIPS
+  - Counting attackers is faster than calculating a line, and it is often
+    enough.
+  - A one-to-one piece is as loose as a zero-to-zero piece: one extra attacker
+    wins either of them.
+  - Keep quiet moves in the list while the targets are still on the board.
+  - A long list of forcing moves with no result means the list has no order.
+
+BEST USE
+  - When a position looks tactical, count defenders before you calculate.
+  - When one move can hit two pieces that have no defender, look for that move
+    first, even when it is a retreat.
+  - When a defended piece is attacked once, try to remove the defender rather
+    than add a second attacker.
+  - When you review your own game, ask whether the idea could have been found
+    before you knew the answer.
+
+CONTRARY
+  Target hunting is the wrong tool inside a forcing sequence, where the king is
+  already the target and each move is a check. In a mating attack the order of
+  the checks is the calculation, and stopping to count defenders costs time.
+  Use the counts to find the start of a combination, not to replace the
+  calculation that follows it.
+
+EXAMPLE 1 - Two loose bishops
+  Position:  White: Kg1, Ra1, Bf4, Bd3, pawns a2, b2, f2, g2, h2. Black: Kg8,
+             Ng7, Ba6, pawns a7, b7, d5, f7. The black bishop on a6 attacks d3,
+             and White has no pawn on c2 or on g3, so neither bishop has a
+             defender. Black to move.
+  Line:      1...Ne6. The knight attacks the bishop on f4, and the bishop on a6
+             already attacks the bishop on d3. Both bishops are attacked and
+             neither is defended, so White saves one and Black wins the other.
+             White cannot take the knight, because the d5 pawn defends it.
+  Idea:      Find the loose pieces first, then look for one move that attacks
+             two of them at once.
+  Source:    Schematic, built to match the second puzzle of the lecture; the
+             lecture names the loose bishops, the knight and its landing square.
+
+EXAMPLE 2 - The queen retreat
+  Position:  Christiansen - Karpov, Wijk aan Zee 1993. The moves 1.d4 Nf6 2.c4
+             e6 3.Nf3 b6 4.a3 Ba6 5.Qc2 Bb7 6.Nc3 c5 7.e4 cxd4 8.Nxd4 Nc6
+             9.Nxc6 Bxc6 10.Bf4 Nh5 11.Be3 Bd6 leave White with two targets:
+             the knight on h5 and the bishop on d6, neither of them defended.
+             White to move.
+  Line:      12.Qd1, and Black resigned. The queen attacks both targets from
+             d1, so Black cannot save both pieces. A search for checks and
+             captures does not produce a queen retreat to its own first square.
+  Idea:      A quiet move becomes natural once the two targets are named, and it
+             stays invisible when the search starts with forcing moves.
+  Source:    Chessgames.com game 1069116 and the chess.com article "The Tactic
+             That Catches World Champions"; the move order agrees in both.
+
+===============================================================================
+END OF FILE

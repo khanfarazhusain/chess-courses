@@ -1,0 +1,1608 @@
+===============================================================================
+ 37 VITAL CHESS PRINCIPLES
+ Collected from the course "Understanding chess principles"
+===============================================================================
+
+HOW TO USE THIS FILE
+-------------------------------------------------------------------------------
+- Principles are grouped by chapter (every chapter = one piece type / subject).
+- Each entry has the same four parts:
+      RULE        - the principle in one sentence.
+      WHY         - the reason it works, so you can judge it instead of memorising it.
+      BEST USE    - when to apply it, and what to do instead when it does not apply.
+      EXCEPTIONS  - the cases where breaking the rule is correct.
+- Principles here are rules of thumb, not laws. They are right in the vast
+  majority of positions; the skill is recognising the minority.
+- This file currently covers Chapter 1 (pawns): 11 principles, numbered P1-P11.
+  Later chapters continue the numbering wherever they land, so the numbers never
+  change once written.
+
+CONTENTS
+-------------------------------------------------------------------------------
+  CHAPTER 1 - PAWN PRINCIPLES  ................................  P1 - P11
+    P1   Put your pawns in the centre
+    P2   Do not double your pawns
+    P3   Avoid isolated pawns
+    P4   Avoid backward pawns
+    P5   Do not push the pawns in front of your king
+    P6   Do not open the centre while your king is in it
+    P7   Recapture toward the centre
+    P8   Answer a flank attack with a strike in the centre
+    P9   If you have a passed pawn, push it
+    P10  Pawns do not go backwards
+    P11  Keep the number of pawn islands to a minimum
+
+  CHAPTER 2 - KNIGHT PRINCIPLES  ..............................  N12 - N16
+    N12  Knights before bishops
+    N13  A knight on the rim is dim
+    N14  The knight is the best blockader
+    N15  Knights are better than bishops in closed positions
+    N16  The best knight square: central, pawn-supported, and unkickable
+
+  CHAPTER 3 - BISHOP PRINCIPLES  ..............................  B17 - B21
+    B17  The bishop is stronger than the knight
+    B18  Bishops love open positions - open the board for the bishop pair
+    B19  A bad bishop: shut in by its own fixed pawns - exchange it
+    B20  Different-coloured bishops: the endgame is a draw
+    B21  Attack with the opposite-coloured bishops
+
+  CHAPTER 4 - ROOK PRINCIPLES  ................................  R22 - R26
+    R22  Put your rooks on an open or semi-open file
+    R23  Connect your rooks
+    R24  Rooks belong on the seventh rank (second rank for Black)
+    R25  Put your rook behind a passed pawn, whoever's it is
+    R26  Double your rooks on the open file
+
+  CHAPTER 5 - QUEEN PRINCIPLES  ................................  Q27 - Q28
+    Q27  Do not develop your queen too early
+    Q28  When attacking the king, the queen goes first - and in front
+
+  CHAPTER 6 - KING PRINCIPLES  ................................  K29 - K30
+    K29  Castle before move ten
+    K30  In the endgame the king goes to the centre
+
+  CHAPTER 7 - GENERAL PRINCIPLES  ..............................  G31 - G37
+    G31  Develop your pieces as quickly as possible
+    G32  Do not move the same piece twice in the opening
+    G33  Two minor pieces beat a rook and a pawn
+    G34  Three minor pieces beat a queen (and a pawn)
+    G35  Less space: trade pieces. More space: keep pieces.
+    G36  Extra material: trade pieces, not pawns. Down material: trade pawns.
+    G37  If you see a good move, look for a better one
+
+
+===============================================================================
+ CHAPTER 1 - PAWN PRINCIPLES
+===============================================================================
+
+-------------------------------------------------------------------------------
+P1. PUT YOUR PAWNS IN THE CENTRE
+-------------------------------------------------------------------------------
+RULE
+  Occupy the four central squares (d4, e4 / d5, e5) with your pawns. White
+  aims for two or three pawns there; Black needs at least one.
+
+WHY
+  Two things happen at once, and both are permanent:
+  1. THE ROOM BEHIND THE PAWNS IS YOURS. Every square behind a central pawn
+     (e.g. c3, d3, e3, f4 around a d4/e4 pair) becomes a comfortable home for
+     your bishops, knights, rooks and queen. You get to develop freely;
+     your opponent has to find squares.
+  2. IT TAKES SQUARES AWAY FROM THE OPPONENT. A pawn is worth 1, a knight is
+     worth 3 - so a pawn may attack any piece and the piece MUST move. Pawns
+     are the only men that force pieces around for free. Advancing them
+     further keeps shrinking the opponent's space (the Alekhine Defence
+     chase, 1.e4 Nf6 2.e5 Nd5 3.c4 Nb6 4.d4, is the textbook case: White gets
+     the whole centre behind the pawns, Black gets almost nothing, and the
+     knights end up fragile and exposed).
+
+BEST USE
+  - White: take the centre with two pawns, add the third if there is no
+    resistance. Prefer the e- and d-pawns, then c4.
+  - Black: get at least one pawn into the centre - it makes the whole game
+    easier. Fight the opponent's centre with a pawn, not with pieces alone.
+  - Do it early, before the pieces come out; the space you gain is what the
+    pieces develop into.
+
+EXCEPTIONS
+  - The f-pawn is the one to leave at home: pushing it opens the a7-g1
+    diagonal toward your own king after castling. If you want a third central
+    pawn, c4 is the safe one.
+  - If the opponent's setup punishes an immediate centre (e.g. it can be
+    undermined by a pawn break you cannot answer), prepare it with pieces
+    first rather than shoving pawns forward.
+  - The central pawns have a second job beyond space: they are the support for
+    a knight sitting on an outpost (N16). That support must come from the d-,
+    e- or c-pawn - never the f-pawn, for the reason above.
+
+-------------------------------------------------------------------------------
+P2. DO NOT DOUBLE YOUR PAWNS
+-------------------------------------------------------------------------------
+RULE
+  Avoid ending up with two of your own pawns on the same file - especially
+  with no partner on an adjacent file to help them - unless there is a
+  concrete reason.
+
+WHY
+  A doubled pawn has one structural problem that can never be repaired: a
+  pawn on a file can only ever be defended by a pawn on the file next to it,
+  and once doubled, one of the two can never be defended by a pawn again
+  (f2-f3 leaves the pawn on f3 permanently unable to be supported by a pawn -
+  you would need to shift a pawn sideways to g2, which the rules do not allow).
+  Consequences:
+  - To defend it you must use a PIECE, and a piece defending a pawn is a
+    passive piece. Pieces should be attacking, pawns should be defending.
+  - The square in front of the doubled pawns becomes a strong outpost for the
+    opponent (a knight on f4 in front of f3/f2, a rook, a queen coming to g5
+    eyeing mate on g2).
+  - THE DOUBLED PAWNS USUALLY CANNOT MAKE A PASSER. Two pawns on one file
+    cannot pass each other, so the file they sit on will almost never produce a
+    passed pawn - you have to create one somewhere else from a structure that
+    is already damaged. Since a passed pawn is the main long-term asset there
+    is (P9), this is the most expensive consequence of doubling: in a knight
+    ending with doubled f-pawns the defender simply has no way to create a
+    passer, and the game is lost on that alone (K30).
+  - Other pawns around it lose their support too: the h-pawn becomes
+    permanently undefendable by a pawn once the g-pawn has moved on.
+
+BEST USE
+  - When a piece is captured on a central square and you must recapture,
+    recapture with the piece if that keeps your pawn structure intact and the
+    piece stays active (e.g. take back with the queen or a knight on d4 rather
+    than the c- or e-pawn).
+  - Before any capture or exchange, count the pawn islands you would be left
+    with, not just the material.
+
+EXCEPTIONS
+  - Sometimes you must, and the compensation is real: a half-open file for
+    your rook, extra central control, or a strong pawn mass that outweighs the
+    weakness. The doubled pawns in a Sicilian-type structure on the c-file are
+    the standard example of doubled pawns that buy something.
+  - Doubled pawns are much less bad when they still have a partner pawn on an
+    adjacent file (they can support each other), and when there is no open
+    file for the opponent to attack them down.
+  - A recapture with the queen that fixes your structure but brings the queen
+    out too early is still the better of the two evils - structure first, the
+    queen can retreat later.
+  - Doubling the opponent's pawns is a legitimate REASON to accept a structural
+    change, and is often the compensation you are buying when you trade a
+    bishop for a knight: after 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 Black's
+    d-pawn recapture doubles the c-pawns, and White's argument for giving up
+    the bishop is the doubled pawns PLUS development and a potential e-file
+    passer (B17). Note that even in that main line Black is fine - precisely
+    because he keeps the bishop pair.
+
+-------------------------------------------------------------------------------
+P3. AVOID ISOLATED PAWNS
+-------------------------------------------------------------------------------
+RULE
+  Avoid a pawn with no friendly pawns on either adjacent file (the definition:
+  both neighbouring files are free of YOUR pawns - the opponent's pawns are
+  irrelevant).
+
+WHY
+  An isolated pawn is the same weakness as a doubled pawn in its worst form:
+  it can NEVER be defended by a pawn, only by pieces. That makes your pieces
+  passive, and it gives the opponent a target that cannot run away. The square
+  in front of it is also usually a permanent outpost for the opponent.
+
+BEST USE
+  - When you must recapture and one recapture isolates a pawn, choose the
+    recapture that does not. Classic example: pawn on d4 is captured; taking
+    with the c-pawn isolates the new d4 pawn permanently, while taking with a
+    knight (Nxd4) keeps the pawn structure intact and puts the knight on a
+    strong central square. Taking with a rook is also acceptable if the rook is
+    fine there.
+  - Prefer structures where the "fix" for one weakness does not create the
+    next one. Taking with the c-pawn "solves" nothing: you then have an
+    isolated pawn on d4 AND an isolated pawn on c3, i.e. two long-term
+    problems instead of none.
+  - If you already have an isolated pawn, play actively: it is a dynamic
+    weakness and it is fine while your pieces are more active than the
+    opponent's. It becomes a fatal weakness once pieces are traded.
+
+EXCEPTIONS
+  - The pawn in front of the isolated pawn is the real problem, not the pawn
+    itself: if the square in front is not reachable by the opponent's pieces,
+    the weakness is not serious.
+  - A passed isolated pawn in the middlegame with active pieces behind it (the
+    "isolated queen's pawn" of the Queen's Gambit) is a genuine attacking asset,
+    not a weakness.
+  - BLOCKADING IS THE ONE PIECE THAT IS NOT A PASSIVE DEFENDER. The warning
+    above is against tying pieces down to guard a pawn. A knight placed on the
+    square in front of the isolated pawn does the opposite: it controls its
+    full eight squares in the opponent's half while it freezes the pawn, so it
+    is active and defending at the same time (N14).
+
+-------------------------------------------------------------------------------
+P4. AVOID BACKWARD PAWNS
+-------------------------------------------------------------------------------
+RULE
+  Avoid a pawn that has advanced further than its neighbours and can no longer
+  be supported by a friendly pawn - one that is "left behind" on a half-open
+  file.
+
+WHY
+  Definition, step by step: a pawn is backward when the pawns on the adjacent
+  files are AHEAD of it (or gone), so no pawn can ever come back to defend it.
+  The file in front of it is controlled by the opponent, so it cannot advance
+  either - it is frozen and permanently weak, and defending it again means
+  tying down pieces. Pawns left on their original square with forward
+  neighbours are NOT backward: they can still advance and be supported.
+
+BEST USE
+  - When a pawn is attacked and you must move it or defend it, ask whether the
+    move creates a backward pawn. Retreating a piece out of the way is usually
+    cheaper than creating a permanent weakness.
+  - Before accepting a pawn break that will leave one of your pawns stuck
+    behind (e.g. ...c5 leaving the d6 pawn backward once the e-pawn is gone),
+    check whether it can ever be defended again.
+  - Against a backward pawn, put a piece on the square in front of it. "You
+    shall not pass": the pawn cannot advance, so it stays a target for the
+    whole game.
+
+EXCEPTIONS
+  - A backward pawn that the opponent cannot actually reach (closed file, no
+    attacking pieces nearby) is harmless; the rule is about exploitable
+    weaknesses, not aesthetics.
+  - If the pawn can still move forward and be supported by a pawn in the
+    future (e.g. d6 with a pawn on c6), it is not backward - it has a future.
+  - "Put a piece in front of it" (above) is normally a KNIGHT, and that is not
+    the passive piece-defends-pawn situation this principle warns against: the
+    blockading knight keeps all eight moves, and once your own pawn supports
+    it, no pawn can ever kick it out (N14).
+
+-------------------------------------------------------------------------------
+P5. DO NOT PUSH THE PAWNS IN FRONT OF YOUR KING
+-------------------------------------------------------------------------------
+RULE
+  Keep the pawn cover in front of your castled king intact. Do not push those
+  pawns without a concrete purpose; if you must move one, use the rook's pawn
+  (h3 after castling short, a3 after castling long).
+
+WHY
+  Pawns are the ideal defenders of a king because they are the cheapest men on
+  the board: if a more valuable piece attacks a pawn, the exchange is good for
+  you. Every pawn push, however, leaves behind squares that can never be
+  defended by a pawn again - and near your own king those squares are where
+  the opponent's pieces and mating attacks will land.
+
+BEST USE
+  - Do not play g3 / g4-type moves for no reason: g3 permanently gives the
+    opponent the f3 and h3 squares and leaves your king's cover loosened.
+    Every pawn move weakens something permanently; near your king it is not
+    worth it unless it fixes something concrete.
+  - Use h3 (or a3) when the purpose is real: it removes the g4 square from an
+    enemy bishop/knight, and it gives your king an escape square against
+    back-rank checks and mate. h3 weakens g3, but g3 is still covered by the
+    f2 pawn, so there is no permanent damage - as long as you do not follow up
+    with g4.
+
+EXCEPTIONS
+  - h3 / a3 as above: the only pawn moves near the king that are routinely
+    fine, precisely because the "weakened" square stays defended by another
+    pawn.
+  - Once the heavy pieces are off the board, the king's pawn cover matters far
+    less, and pushing those pawns for space becomes normal.
+  - A common temptation that does NOT count as an exception: pushing the
+    f-pawn to kick a knight off your e5/e4 square (...f6, or f4 as White). It
+    weakens the diagonal toward your own king (e6/g6 for Black, e3/g3 for
+    White) and is usually a permanent weakness. Kick the knight with another
+    pawn or a piece instead, or leave it there.
+  - Pawn moves that kick an attacking QUEEN near your king (...g6, ...h6) are
+    the same mistake in a more expensive form: the queen simply steps deeper
+    and the weakened squares (f6/h6, or f3/h3 for White) stay weak for the rest
+    of the game, often with a knight landing on them later (Q28).
+  - The rule is about opening lines TOWARD YOUR OWN KING, not about opening the
+    centre for ever. If you own the bishop pair, opening the centre is the
+    plan, not the risk (B18): exchange the pawns, open the diagonals, and the
+    bishops do the work. Get the king safe first, then open.
+  - The corollary runs the other way too: when the centre is CLOSED, an uncastled
+    king is not actually exposed, and there are positions where you can spend
+    the castling move on an attack instead. Ask what can open the centre before
+    you assume castling is compulsory.
+  - The rule expires with the heavy pieces. Opening the centre in the endgame
+    is not a danger - it is the plan, because the king belongs in the centre
+    (K30).
+
+-------------------------------------------------------------------------------
+P6. DO NOT OPEN THE CENTRE WHILE YOUR KING IS IN IT
+-------------------------------------------------------------------------------
+RULE
+  Castle first, then open the centre. Do not exchange central pawns or create
+  open central files while your own king is still on the e-file.
+
+WHY
+  Opening the centre is how you fight for space - but it also opens lines
+  (files and diagonals) straight to your king. A rook on the e-file then
+  "x-rays" the king, and every pawn or piece in front of it has to be defended
+  by something else. The same central break that is strong after castling is a
+  liability before it.
+
+BEST USE
+  - If you want to play ...d5 or exd5, castle first if at all possible, then
+    play it. After castling, the same ...d5 idea is "totally justified":
+    a rook on e1 is no longer a threat, and a pawn can be defended by pieces
+    or a rook from a8/a1 without exposing the king.
+  - Use the time you would spend on the central break to finish development
+    and get the king off the e-file.
+
+EXCEPTIONS
+  - When the centre is already open and staying passive loses anyway - then
+    you keep the king in the centre and counter-attack in the centre, because
+    you have nothing to protect.
+  - Positions where the king has an obviously safe square other than by
+    castling (already-transposed endgames, long castles available later).
+
+-------------------------------------------------------------------------------
+P7. RECAPTURE TOWARD THE CENTRE
+-------------------------------------------------------------------------------
+RULE
+  When two pawns can recapture, take toward the centre (with the pawn closer
+  to the middle files), not away from it.
+
+WHY
+  The centre is the hill on the battlefield: control it and you reach every
+  part of the board in fewer moves. Pawns are your cheapest and most permanent
+  force, so recapturing away from the centre simply means fewer pawns near the
+  middle: e.g. taking with the f-pawn instead of the h-pawn here hands the
+  e4 square to the opponent permanently and leaves you with two pawns on
+  central files against four, so the opponent eventually rolls you over in
+  the centre. Taking toward the centre also enriches your pawn mass instead of
+  thinning it, which is the same reasoning as P11 (pawn islands).
+
+BEST USE
+  - Default answer to "which pawn takes back": the one that moves toward the
+    d- and e-files.
+  - It has a second benefit: recapturing can open a file for a rook (the h-file
+    after hxg3, or the f-file after fxe3 if you are already castled).
+
+EXCEPTIONS
+  - If recapturing away from the centre opens a file toward the enemy king and
+    you can use it immediately (typically: you are castled and the open file
+    points at the opponent), the open file can outweigh the structure.
+  - No choice at all when only one pawn can take.
+
+-------------------------------------------------------------------------------
+P8. ANSWER A FLANK ATTACK WITH A STRIKE IN THE CENTRE
+-------------------------------------------------------------------------------
+RULE
+  When the opponent starts pushing pawns on a wing, do not copy him on that
+  wing - hit back in the centre.
+
+WHY
+  A wing attack only works if the centre is closed or stable. If the centre is
+  still fluid, a flank advance is just a commitment: it weakens squares
+  (g4 weakens f4, f3, h3, h4 around White's king) and takes time, while a
+  central break opened in reply destroys the point of the wing attack and
+  leaves the opponent's weaknesses behind for free.
+
+BEST USE
+  - The model: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.h3 (fine, per P5) ...
+    castling ... 6.g4?! - here ...d5! refutes it. The pawn on g5 is pointless
+    once the attacked knight has gone, and every square g4 weakened belongs to
+    Black.
+  - Generally: when the opponent spends moves on the flank, look for the
+    central pawn break (...d5, ...e5, ...c5) before anything else.
+
+EXCEPTIONS
+  - If the centre is locked or closed, a flank attack is legitimate (that is
+    the standard rule for attacking on the side where you have more space).
+  - If the opponent has already prevented your central break (e.g. he has
+    played Nc3 to control d5/e4 first), the central strike may not exist - then
+    meet the flank attack directly.
+
+-------------------------------------------------------------------------------
+P9. IF YOU HAVE A PASSED PAWN, PUSH IT
+-------------------------------------------------------------------------------
+RULE
+  A passed pawn - no enemy pawn on its file or on the two adjacent files - is
+  an asset that wants to move forward. Push it, as long as pushing does not
+  simply lose it.
+
+WHY
+  A passed pawn's whole value is that there is no pawn wall in front of it: it
+  is the only pawn that can realistically promote. Pushing it has a second
+  effect that is often as important as promotion: it restricts the opponent.
+  In the illustrative game (White-Ahmed Ali, 2016) White pushed d6 and then
+  d7, and the black rook on f8 was simply frozen - it had no square to go to
+  while it had to watch the pawn. To stop a passed pawn the opponent must use
+  PIECES, and those pieces become passive.
+
+BEST USE
+  - Push it until it is stopped, then support it with a rook from behind or a
+    king in the endgame.
+  - In the middlegame, the threat of promotion is often worth more than
+    promotion itself: it ties the opponent's pieces to the defence.
+  - Trade the pawn for a piece when the pawn has done its restricting job.
+
+EXCEPTIONS
+  - Do not push it into a blockade you cannot break (an enemy piece that can
+    sit in front of it permanently), and do not push it if it is simply lost to
+    a pawn or piece.
+  - A passed pawn that cannot advance yet is not an argument to push it now -
+    prepare the advance with pieces/king first.
+  - The counter to this principle, from the other side of the board: a KNIGHT
+    planted on the square in front of the passer, supported by a pawn so that
+    it can never be kicked, freezes the pawn for the rest of the game (N14).
+    Against such a blockader a passed pawn stops being an asset -     so before
+    pushing, check whether a knight can sit in front of it permanently.
+  - The other piece that belongs behind a passed pawn is the ROOK - yours or
+    the opponent's, it is the best square for it either way (R25). Behind your
+    own passer it pushes the pawn and keeps its freedom; behind the opponent's
+    it attacks the pawn and cuts his king off from it. This is the one way to
+    support a passed pawn without making the supporting piece passive.
+  - A rook and pawn are usually worth less than two minor pieces (G33), and
+    the exception is exactly this one: a passed pawn that the rook supports
+    from behind. That combination of two pieces working together is the reason
+    the "2 minor pieces > rook + pawn" rule is a rule and not a law.
+
+-------------------------------------------------------------------------------
+P10. PAWNS DO NOT GO BACKWARDS
+-------------------------------------------------------------------------------
+RULE
+  Every pawn push is permanent: before pushing, check what it weakens. Do not
+  advance a pawn two squares past its neighbours if that creates a permanently
+  weak square or a backward pawn behind it.
+
+WHY
+  Pawns cannot retreat, so each push either weakens squares or does not - and
+  there is no undo. Therefore:
+  - ...f5 in the position where White can later plant a knight on e5 is a
+    mistake: e5 becomes permanently White's, and Black can never kick anything
+    off it because the f-pawn is gone. Keep the pawn back on f7 and the same
+    knight can be kicked with ...f6 whenever you want - the option has value
+    even if you never use it.
+  - The same move played in a position where the pawn really belongs there
+    (the Dutch structure ...f5 with ...Nf6 and ...d6 to follow, when f6 is not
+    available to White as an outpost) weakens nothing permanently: e5 can still
+    be challenged, and if a piece goes to g5/h4 you chase it with h6/g6.
+
+BEST USE
+  - Ask three questions before a pawn push:
+      1. Which squares can never be defended by a pawn again?
+      2. Did I create a backward pawn behind it?
+      3. Can the opponent put a piece on the square I just weakened?
+  - Push pawns as a wave: adjacent pawns advancing together keep their ability
+    to support each other. Advancing non-adjacent pawns (d5 and f5) breaks the
+    harmony and leaves the square between them permanently weak.
+  - Advancing all your pawns in a mass is fine as long as no pawn is left
+    behind and no square between them is handed to the opponent.
+
+EXCEPTIONS
+  - Pushing far is not wrong by itself - e.g. pushing c-pawn to c5 after the
+    queenside chase creates a hole on d5 that belongs to the opponent, and that
+    is exactly the case to avoid. Nothing here says "do not move pawns": it
+    says "check what you permanently give away".
+  - If the weakened square cannot be reached by any enemy piece in the
+    foreseeable future, the weakness is theoretical and the space is real.
+
+-------------------------------------------------------------------------------
+P11. KEEP THE NUMBER OF PAWN ISLANDS TO A MINIMUM
+-------------------------------------------------------------------------------
+RULE
+  A pawn island is a group of your pawns that is separated from the others by
+  at least one file with no pawn of yours on it. Count them: fewer is better.
+
+WHY
+  Islands are weaker than chains because they cannot help each other. In a
+  single chain (e.g. e3-f2-g2-h2, or a2-b3) each pawn defends its neighbour, so
+  one defended pawn protects the whole group, and you have a free hand -
+  "the pawns take care of themselves". With many islands, every group and every
+  isolated/doubled pawn needs a PIECE to look after it, so your pieces become
+  passive while your opponent's roam. Maximum is four islands (one per pair of
+  files); the starting position has one.
+  Consequences of having more islands than your opponent:
+  - Your weaknesses are numerous and any one of them can be attacked
+    (the e7 pawn, the d5 pawn, the doubled f7/f6 pawns in the lecture example).
+  - Your opponent gets open and half-open files between your islands to work
+    on, and can attack with rooks on several files while you defend.
+
+BEST USE
+  - Recapture toward the centre (P7) for exactly this reason: taking with the
+    pawn away from the centre can turn two islands into three and isolate a
+    pawn on an open file.
+  - Prefer one long chain to several groups; let the pawns defend each other
+    and keep the pieces for active play.
+  - Against an opponent with many islands, do not rush: put a rook on the open
+    file next to an isolated pawn, then double rooks. The pawn cannot be
+    defended by a pawn, so pieces must come to its rescue and become passive.
+
+EXCEPTIONS
+  - The number of islands is a proxy, not the point. The real question is: can
+    my pawns defend themselves? A position with one more island but a healthy,
+    self-supporting structure beats one with fewer islands and a pawn that
+    needs pieces to survive.
+  - A pawn that is misplaced (an advanced, unsupported a-pawn, for instance)
+    can be worse than an extra island, because the opponent gets a second,
+    separate target.
+
+
+===============================================================================
+ CHAPTER 2 - KNIGHT PRINCIPLES
+===============================================================================
+
+  Order of business in the opening, combining this chapter with P1:
+    1. central pawns (P1)
+    2. knights (N12)
+    3. bishops
+
+-------------------------------------------------------------------------------
+N12. KNIGHTS BEFORE BISHOPS
+-------------------------------------------------------------------------------
+RULE
+  Develop your knights before your bishops. More generally: play the moves you
+  already know you want, and postpone the decisions that can still change.
+
+WHY
+  It is not about the men, it is about how certain their destination is.
+  - A knight has very few good squares and, from the starting position, only
+    three moves at all (g1: e2, f3, h3). In the vast majority of games the
+    answer is simply f3 and c3 for White, c6 and f6 for Black. The knight move
+    is therefore almost always a move you are going to make anyway.
+  - A bishop has many reasonable squares, and which one is best depends on what
+    the opponent does next. From f1 the bishop may belong on e2 (safe, avoids
+    pins), d3 (defends e4 a second time), c4 (attacking the f7 square), or b5
+    (pinning) - the choice is a reaction. If Black plays ...Nf6 the c4 bishop
+    may hit f7; if Black plays ...e6 the long diagonal is solid and d3/e2 may
+    be right instead.
+  - So play the move that cannot be improved by waiting, and keep the flexible
+    choice open: the opponent's next move may make the bishop decision for you.
+
+BEST USE
+  - Follow P1, then knights, then bishops.
+  - If you cannot decide between two moves, ask which one you are more certain
+    about; play that one.
+  - This is the reason Ne2 is usually a poor developing move (in the position
+    where Nf3 is available): it blocks your own f1 bishop. "The bishop is
+    crying - I want to play."
+
+EXCEPTIONS
+  - When the bishop's square is already forced by the position (the knight is
+    pinned or has no good square, or there is an immediate tactical reason),
+    develop the bishop first. Black often has to develop bishops first because
+    White can make c6/f6 uncomfortable for the knights.
+  - The knight's destination is sometimes genuinely unclear too (e2 can be a
+    good square in a position where a pin is annoying). The rule is about the
+    normal case, not a law.
+  - The same logic decides WHEN to trade a bishop. In the Ruy Lopez
+    (1.e4 e5 2.Nf3 Nc6 3.Bb5) White develops the bishop, waits for the kick
+    3...a6, and only then plays 4.Bxc6 - so the exchange came with a free
+    developing move (B17). Deciding when to trade a bishop is exactly the kind
+    of decision to postpone; the knight's move was the certain one.
+  - The ordering applies to DEVELOPING moves only. It is not a licence to
+    autopilot: when a concrete attack exists, the queen can be the correct move
+    while pieces are still undeveloped and the king still uncastled (Q28).
+
+-------------------------------------------------------------------------------
+N13. A KNIGHT ON THE RIM IS DIM (AND GRIM)
+-------------------------------------------------------------------------------
+RULE
+  Keep knights off the edge of the board and, above all, out of the corners.
+
+WHY
+  Pure counting: from f3, c3, e3 or d3 a knight controls EIGHT squares. On the
+  edge it controls four. In the corner two - a knight on g1 controls only
+  three, so Ng3 is an "improvement" to four and still bad. The more squares a
+  piece can go to, the more chances it has to pick a good one; that is one of
+  the parameters strong engines use to judge piece activity. Opening with
+  ...Nf6 ...Nh5 (as in the Norwegian Rat idea) is a deliberate exception by a
+  world champion, not a model to copy.
+
+BEST USE
+  - Natural posts: f3/c3 and f6/c6.
+  - The harmonious picture: White Nf3 + Nc3 (or Nd2 supporting e4), Black Nf6
+    + Nc6, both knights on eight squares.
+  - Before you place a knight, mentally count its squares. Four or fewer means
+    you have probably chosen the wrong square.
+
+EXCEPTIONS
+  - A rim square with a concrete purpose is fine: a knight that blockades a
+    passed pawn on a5/a6/b5, a knight that stops a promotion, or a knight
+    needed for a specific check, fork or defence. The rule is against
+    voluntary restriction, not against every rim square.
+  - A knight passing through the rim on its way to a good square (e.g. via d2
+    to c4 or b3) is not the same as a knight parked there.
+
+-------------------------------------------------------------------------------
+N14. THE KNIGHT IS THE BEST BLOCKADER
+-------------------------------------------------------------------------------
+RULE
+  To stop a passed, isolated or backward pawn, block it with a KNIGHT - the
+  least valuable piece you have.
+
+WHY
+  A blockading piece sits on the square in front of the weak pawn. A knight is
+  ideal for it:
+  - It is the cheapest piece, so trading it for the pawn is not a loss, and
+    having it there costs you nothing in material terms.
+  - The pawn in front of a bishop or rook restricts that piece's movement; the
+    knight does not care - it jumps over the pawn behind it and keeps all eight
+    squares. Knights are not bothered by the pawn that supports them.
+  - Your own pawn behind the knight defends it, and then nothing can kick it
+    out: no pawn can attack the square, and a piece attacking a knight that is
+    defended by a pawn can only trade. Such a knight can stay for the whole
+    game and is a permanent outpost inside the opponent's position.
+
+BEST USE
+  - Put the knight on the square in front of the enemy weakness (Nd4 against a
+    passed/isolated d-pawn, Nb5/Nc5 against a weak c-pawn) and support it with
+    your own pawn.
+  - A blockaded weakness is a target for you and a passive burden for the
+    opponent: he must guard it with pieces forever.
+
+EXCEPTIONS
+  - Do not blockade with a queen or a rook unless there is nothing better - a
+    valuable piece standing in front of a pawn is confined and can be attacked
+    with tempo.
+  - If the blocking square can be hit by an enemy pawn that is coming anyway,
+    the knight will be driven off at a loss of time; check the pawns that can
+    reach the square before committing.
+  - Blocking a weakness that is not actually dangerous is a waste of a piece -
+    the pawn must matter (a passer, or a pawn you can attack).
+  - Against a PASSED pawn the knight in front is not the only good answer: a
+    rook behind the passer is at least as strong, and often stronger, because
+    it attacks the pawn from behind and simultaneously cuts the enemy king off
+    from it - the rook then works in two directions at once (R25). Blocking
+    from the front is the knight's job; attacking from behind is the rook's.
+
+-------------------------------------------------------------------------------
+N15. KNIGHTS ARE BETTER THAN BISHOPS IN CLOSED POSITIONS
+-------------------------------------------------------------------------------
+RULE
+  In a closed position with fixed pawn chains, the knight is the better minor
+  piece; in an open position it is the bishop.
+
+WHY
+  Knights jump. Fixed pawn chains, which cannot move and will not open the
+  files, do not restrict a knight at all - it hops over the fence to e5 or c5
+  whenever it likes. Bishops need diagonals, so closed pawn chains shut them
+  out: the same position leaves a bishop with two squares and no future. When
+  the position is open the reverse is true, and the long-range piece dominates.
+
+BEST USE
+  - In a closed position: head for e5/c5 outposts, keep knights, and be happy
+    to trade your bishop for the opponent's knight (the pair is worth less
+    here).
+  - Keep the centre fixed and the pawns locked while your knights are the
+    better pieces; do not open the position for your own bishop if it is the
+    weaker piece.
+
+EXCEPTIONS
+  - Closed now does not mean closed forever. If the chains can be broken and
+    the board opened, the bishop pair can become powerful - do not trade it off
+    for a temporary comfort.
+  - The knight's equality in a closed position is a reason it is not worse
+    than a bishop; it is not a licence to hand a bishop over for a knight for
+    nothing. The trade still needs a concrete return - doubled pawns, an
+    outpost, development (B17).
+  - A knight with no outpost squares and no support can be worse than a bishop
+    even in a closed position; placement still beats the general rule.
+
+-------------------------------------------------------------------------------
+N16. THE BEST KNIGHT SQUARE: CENTRAL, PAWN-SUPPORTED, AND UNKICKABLE
+-------------------------------------------------------------------------------
+RULE
+  A knight is at its best on a central square (above all e5/d5 for White,
+  e4/d4 for Black) where (a) your own pawn supports it and (b) no enemy pawn
+  can chase it away.
+
+WHY
+  - The centre is where a knight controls the maximum eight squares, and where
+    those squares reach into the opponent's half.
+  - PAWN SUPPORT is what makes it untouchable. A knight supported by a pawn can
+    ignore an enemy queen or rook (they would only trade) and can only be
+    annoyed by a bishop. An unsupported knight on the same square is a one-move
+    target: ...Qd6 or ...Qe7 asks it a question, and you either retreat (losing
+    the time you spent getting there) or defend it - and the pawn that would
+    defend it has usually already moved on, so the only defence left is pushing
+    the f-pawn, which breaks P5 and leaves your castled king weak.
+  - So the value is not "the centre" by itself, it is "the centre plus a pawn
+    behind me plus no pawn in front of me".
+
+BEST USE
+  - Finish development and castle FIRST (N12, P6), then maneuver: the strong
+    knight on e5 comes after the position is organised, not as move 5.
+  - Support the outpost with the d/e/c-pawns (P1), never with the f-pawn (P5).
+  - From an outpost the knight attacks squares inside the opponent's camp, and
+    if he kicks it with a pawn he creates the weaknesses described in P10.
+
+EXCEPTIONS
+  - Do not occupy a central square that an enemy pawn can kick you off for
+    free. If the kick is a good move for the opponent anyway - ...d6 against a
+    knight on e5, which develops nothing badly and opens a bishop - the
+    "outpost" is a target, not an outpost: you leave with lost time and the
+    opponent is better.
+  - The rule is inverted by the kick: if the only way to dislodge you is a pawn
+    push that permanently weakens him (P5, P10, e.g. ...f6), the square really
+    is yours.
+  - A knight can be excellent off-centre too when it controls key squares, and
+    a central knight with no pawn support is usually worse than a knight on a
+    quiet, safe, supported square.
+
+
+===============================================================================
+ CHAPTER 3 - BISHOP PRINCIPLES
+===============================================================================
+
+-------------------------------------------------------------------------------
+B17. THE BISHOP IS STRONGER THAN THE KNIGHT
+-------------------------------------------------------------------------------
+RULE
+  As a general rule the bishop is worth more than the knight. Give one up for
+  a knight only when you get something concrete in return.
+
+WHY
+  Three reasons:
+  1. RANGE. The bishop is artillery - it attacks from a distance and does not
+     have to travel. A bishop on f1 in the starting position already controls
+     a6 without moving. A knight has to be walked into the centre, takes two
+     moves to attack a single pawn, and once there it needs a pawn to defend it.
+     The bishop needs no support: it attacks from behind its own pawns (Bg2
+     behind the pawn wall - "I am in my house and I am attacking you, there is
+     nothing you can do about it").
+  2. SQUARE COUNT. On an empty board a bishop on e4 controls 13 squares - the
+     maximum any piece reaches. From d3 it is 11; even on a cramped diagonal
+     it is 9. A knight is capped at 8.
+  3. PREDICTABILITY (this cuts the other way, see EXCEPTIONS). Bishops travel
+     in straight lines; that is how the world works and how we model it. Nothing
+     in nature jumps over a fence, so knight forks are the tactic human beings
+     miss most often.
+
+BEST USE
+  - Think of the bishop pair as roughly half a pawn of permanent advantage.
+  - Keep the pair. If you must trade a bishop for a knight, get development, a
+    doubled enemy pawn, an unliquidatable target or a real outpost for it.
+  - The price depends on the level and the clock: for a strong player with
+    time to calculate, the bishop is clearly better; in blitz the knight's
+    tricks are more dangerous, so the rule softens.
+
+EXCEPTIONS
+  - Do not give a bishop for a knight for no reason. Two model payments from
+    the lecture:
+      * Ruy Lopez Exchange - 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6. White
+        hands over the bishop and in return has faster development, the castled
+        king, doubled black c-pawns and the prospect of a passer on the e-file
+        (...f6 6.d4 exd4 7.Nxd4 is the main line). Note what the lecture calls
+        the crucial detail: Black is still fine ONLY because he owns the
+        bishop pair. Take those two bishops off and White is simply better -
+        doubled pawns and no development is not compensation.
+      * Italian - play Bg5, wait for ...h6, THEN take on f6. The bishop is
+        developed, the pawns get doubled, and the opponent has spent a move on
+        ...h6. Trading on your terms, with a tempo gained, is very different
+        from trading immediately (4...e6 followed by Bxf6 Qxf6 is a
+        strategical inaccuracy; Be3 first, then take).
+  - The doubling argument is weaker in the Italian than in the Lopez: taking
+    on f6 there also hands Black the bishop pair and helps his development by
+    giving the e-pawn/bishop a target-free route, so "I doubled your pawns"
+    is a weaker alibi.
+  - Below a certain strength and in fast games, a knight can be the stronger
+    piece in practice - which is a reason to be careful with any rule that
+    costs material on principle.
+
+-------------------------------------------------------------------------------
+B18. BISHOPS LOVE OPEN POSITIONS - OPEN THE BOARD FOR THE BISHOP PAIR
+-------------------------------------------------------------------------------
+RULE
+  Bishops need diagonals, so they flourish when the position is open. If you
+  have the two bishops, open the position.
+
+WHY
+  - An open position = few or no pawns in the centre. Take a symmetric
+    position and dissolve the central pawns and queens, leaving White with two
+    bishops and Black with two knights: material is identical, and the
+    position is crushing for the bishops. Symmetric - so it is the bishops, not
+    the extra first move. Even with Black to move it is close to winning. Give
+    Black just ONE bishop back and the advantage evaporates: it is the pair
+    that is decisive, and an open position that lets them work.
+  - Bishops need no support and cost no time: one move to attack, from any
+    distance, safe behind their own pawns. A knight needs a pawn behind it and
+    several moves to reach an attacking square - so a pawn on the board can be
+    attacked by a bishop instantly and by a knight two moves later, and in the
+    meantime the knight is a target.
+  - Power rises with the number of open diagonals: the same bishop is 9 squares
+    on a cramped diagonal, 11 from d3, 13 from e4.
+
+BEST USE
+  - With the bishop pair: exchange pawns, open files and diagonals, and do not
+    give up material for it. "You will see the magic" - the conversion is slow
+    pressure on everything at once, not a tactic.
+  - Keep the bishops far from the enemy pawns, not in front of them; a bishop
+    behind its own pawn chain on g2 is perfectly safe.
+
+EXCEPTIONS
+  - "Open" cuts both ways: opening the position while your king is still in the
+    centre is one of the classic ways to lose (P6). Castle first, then open.
+  - If the position is already closed with fixed pawn chains, the pair is worth
+    much less and may be the wrong thing to keep (N15, B19).
+  - With two bishops against a bishop and a knight, opening the position is
+    exactly the plan; with two bishops against two bishops, the exchange of
+    one bishop can be the priority instead.
+
+-------------------------------------------------------------------------------
+B19. A BAD BISHOP: SHUT IN BY ITS OWN FIXED PAWNS - EXCHANGE IT
+-------------------------------------------------------------------------------
+RULE
+  A bishop is "bad" when its own pawns, fixed on squares of its colour, block
+  it for a long time. When you have one, work to exchange it.
+
+WHY
+  - The definition is narrow, and it matters. A bishop behind pawns that can
+    still move is NOT bad: with pawns on d3/e2 it is only waiting for e4, and
+    then it is free. The bad ones are those whose pawns cannot move any more.
+  - Model case (the move ...e5 taken from the Sveshnikov-type line 1.e4 c5
+    2.Nf3 e6 3.d4 cxd4 4.Nxd4 Nc6 5.Nc3 e5): ...e5 gains space and develops
+    with tempo, but it creates a backward pawn on d6 and, once Ndb5 is played
+    and the bishop has to go to f6, a bishop staring at its own fixed e5/d6
+    pawns. It is shut in by its own pawns.
+  - Meanwhile the opponent's knight sits on d5: central, pawn-supported, and
+    no pawn can ever kick it (N16). That is the textbook "good knight versus
+    bad bishop": the knight controls eight squares; the bishop two. The
+    pawn breaks that would free the bishop (...f5, ...d5) are themselves
+    blocked or weakening.
+  - Why it loses: every piece has to be able to attack something. A bishop
+    that can only stare at its own pawns is a piece down, and it is permanent
+    until the structure changes.
+
+BEST USE
+  - Exchange the bad bishop. This is the real, and rare, exception to B17:
+    bishop for knight is right when the bishop is bad and the knight is good.
+  - The plan: prepare ...d5 (or ...f5) as the freeing break, which both repairs
+    the backward pawn and opens the bishop's diagonal; clear with ...Bg5! /
+    ...Bxf6-type moves if they come with tempo; then ...d5 as the position
+    matures.
+  - Watch the counter-argument: the opponent may stop the break with a move
+    like Bf3 that also creates another bad bishop. Do not give the break away
+    for free.
+
+EXCEPTIONS
+  - Do not exchange a bad bishop for just any knight. The opponent's knights
+    may be good precisely because they hold outposts; a trade that leaves a
+    worse knight on the board has changed nothing.
+  - A bad bishop is usually still better than no bishop, and the structure can
+    change: once the fixed pawns move or get traded, the bishop is fine again.
+  - In a closed position with no open diagonals at all, the "bad" bishop may be
+    no worse than the alternative, so this is not a reason to panic.
+
+-------------------------------------------------------------------------------
+B20. DIFFERENT-COLOURED BISHOPS: THE ENDGAME IS A DRAW
+-------------------------------------------------------------------------------
+RULE
+  An ending with opposite-coloured bishops and nothing but bishops and pawns
+  is usually a draw - whatever the pawn count.
+
+WHY
+  THE FORTRESS. The defender puts the king AND every pawn on the colour of his
+  own bishop. Then:
+  - the attacking bishop has nothing to bite on - every pawn it could attack is
+    on the other colour;
+  - the bishops cannot be exchanged, because they never meet;
+  - so the attacking bishop can only shuttle along one diagonal and back for
+    ever, while the defending bishop - on the same colour as all its own pawns -
+    covers everything.
+  Extra pawns do not break it: one, two, even more can be defended this way,
+  and the excess material is simply irrelevant.
+
+BEST USE
+  - As the DEFENDER: head straight for this ending. Trade the OTHER pieces,
+    never the bishops - every piece trade makes the draw more certain.
+  - Put your pawns and your king on your bishop's colour; keep the bishop on
+    the squares those pawns need.
+  - As the ATTACKER: see B21. With only bishops left there is nothing to do
+    here; the position is not winnable, so do not trade into it.
+
+EXCEPTIONS
+  - Some opposite-bishop endings ARE winning: connected passers far apart, the
+    defender's pawns on the wrong colour, a bad king position, or a defender
+    who cannot cover everything on one colour. The fortress needs the defender
+    to be able to put all his pawns on one colour and still defend them.
+  - The draw also needs the defending king to be able to reach the right
+    squares - a passive king can lose this ending despite the bishops.
+  - Several extra pawns can still be a draw, but not infinitely many: at some
+    point the defender runs out of squares of the right colour.
+
+-------------------------------------------------------------------------------
+B21. ATTACK WITH THE OPPOSITE-COLOURED BISHOPS
+-------------------------------------------------------------------------------
+RULE
+  With opposite-coloured bishops AND any other piece on the board, the side
+  that is attacking has a big advantage. Take the initiative and attack on the
+  colour of your own bishop.
+
+WHY
+  - The fortress of B20 collapses for one structural reason: the attack now
+    happens on the colour of the ATTACKER's bishop, and the defender's bishop -
+    however useful it was - is on the other colour, so it can neither help in
+    the defence nor threaten anything.
+  - Net effect: the attacker attacks with an extra piece while the defender
+    defends a piece short. Everything else being equal, that is simply a piece
+    up in the only part of the board that matters.
+  - Model (Carlsen, aged ~14, 2005): material level, opposite-coloured
+    bishops, only the queens added - and White is losing positionally. ...Qd4
+    hits f2; f2 can only be defended by the king and the queen; the bishop on
+    f3 is decoration. The king gets walked up the board, pawns are picked off
+    one by one, and it is resignable. An engine may call it a draw; a human
+    cannot hold it. The lecture's summary of the suffering: you sit there for
+    three or four hours with nothing to do but wait.
+  - The queen and the bishop on the SAME colour are the working pair: the
+    bishop covers the squares the queen does not, and the defender has no
+    bishop to answer on that colour.
+
+BEST USE
+  - Seize the initiative FIRST, before the defender consolidates. Once he is
+    reduced to defending, his bishop is worth far less than yours and the extra
+    attacking piece does the damage.
+  - Attack where your bishop's colour is: the pawn weaknesses you create are
+    the ones you can actually get at.
+  - As the DEFENDER, the answer is the reverse: trade the OTHER pieces to reach
+    the pure-bishop ending of B20, and get the pawns onto a single colour.
+  - Exchanging queens does not rescue a defender who is already losing pawns:
+    two passers created on the attacker's bishop colour are still unstoppable.
+
+EXCEPTIONS
+  - It is a strategic tendency, not a forced win. The defender still draws
+    many such positions with precise play, and the lecture says exactly that.
+  - With many pawns still on both wings the drawing tendency rises for
+    everyone, including the attacker: this rule is about an otherwise equal,
+    simplified position with one extra piece or pair of pieces.
+  - If there is no extra piece to exploit the colour (bishops and pawns only),
+    it is B20 again - there is no attack to make.
+  - This is the standing exception to the general "when you are down material,
+    trade pawns, not pieces" advice (G36): in an opposite-coloured-bishop
+    ending the pawn-down defender deliberately trades the OTHER pieces, because
+    the pure bishop ending of B20 is the draw he is buying.
+
+
+===============================================================================
+ CHAPTER 4 - ROOK PRINCIPLES
+===============================================================================
+
+-------------------------------------------------------------------------------
+R22. PUT YOUR ROOKS ON AN OPEN OR SEMI-OPEN FILE
+-------------------------------------------------------------------------------
+RULE
+  A rook belongs on a file with no pawns on it. If there is no fully open file,
+  use a semi-open one - a file with no pawn of YOUR colour, where only the
+  opponent's pawn sits.
+
+WHY
+  - An open file is a clear road: the rook can reach the seventh rank, which is
+    where the material actually gets won (R24). A rook on a closed file is a
+    rook that does nothing.
+  - A semi-open file usually BECOMES an open one, and soon. Pawns are the only
+    men that stay put - they are the soul of chess and they tell you the future
+    of the position. Pieces leave: they get exchanged or they move. So the
+    moment the opponent's pawn gets traded or pushed off that file, the rook is
+    already on a clear road and has been attacking something along it in the
+    meantime (model: ...Re8 in the 1.e4 e5 / 2.Nf3 d6 structures, before any
+    file has actually opened - the rook hits whatever is left on the e-file
+    once the bishop moves away).
+  - Rooks "belong in the centre" only because central files are the ones that
+    usually open. If the centre is permanently blocked (for instance the French
+    Advance structures), there is nothing for a rook to do there - find the file
+    that will open instead.
+
+BEST USE
+  - In the 1.e4 c5 structures where the c-file is the only open file, Rc1 is
+    the natural developing move for that rook. Often you do not even need to
+    spend a move on it: develop the bishop, move the knight, let the opponent
+    capture on c1 and recapture with the rook - one move, and the rook is on the
+    open file. The second rook joins later (R26).
+  - Count pawns when choosing: the file with the fewest pawns pointing at your
+    own pieces is the one to take.
+
+EXCEPTIONS
+  - R25 overrides this rule completely: if there is a passed pawn on the board,
+    the rook belongs behind it, open file or not.
+  - A file that opens toward your own king is not a bargain - get the king safe
+    before you open lines (P6).
+  - With every file closed and the pawns fixed, a rook can be more useful on a
+    rank, defending a weakness or supporting a pawn advance, than staring at a
+    road that will never exist.
+
+-------------------------------------------------------------------------------
+R23. CONNECT YOUR ROOKS
+-------------------------------------------------------------------------------
+RULE
+  Get the pieces (above all the queen) out from between your rooks so the two
+  rooks stand on the same rank with nothing in between.
+
+WHY
+  Rooks like to talk to each other. Connected, they defend one another and can
+  double on any file in one move; separated by the queen and a bishop, each rook
+  has one or two squares and neither is defended. Connection also solves a
+  practical problem: when the open file finally appears, the opponent will
+  trade on it. With your rooks connected you recapture with the second rook and
+  still own the file; with an unconnected rook you recapture with a piece and
+  hand the file over.
+
+BEST USE
+  - After castling, play the queen to e2 (or wherever it belongs) as a matter of
+    routine - connecting is often the reason that queen move is correct.
+  - Then transfer the rooks to the file that is about to open: Rd1, Re1. That is
+    the whole preparation - the pawn exchanges are coming anyway.
+
+EXCEPTIONS
+  - In a closed position where the two rooks are needed on opposite wings, or
+    when a concrete tactic or a defence intervenes, connection can wait.
+  - Connection is a means, not an ornament: two connected rooks on useless files
+    are still two useless rooks.
+
+-------------------------------------------------------------------------------
+R24. ROOKS BELONG ON THE SEVENTH RANK (SECOND RANK FOR BLACK)
+-------------------------------------------------------------------------------
+RULE
+  The destination for a rook is the opponent's seventh rank (the second rank if
+  you are Black). The open file is only the road to it.
+
+WHY
+  - The purpose of developing anything is to attack something and win it. On the
+    seventh rank a rook attacks the pawns, and pawns are almost always still on
+    the seventh rank because they never left it. One rook there hits several at
+    once, and they need protection - something is going to fall.
+  - The enemy king also usually lives on the back rank, so a rook on the seventh
+    cuts it off (and occasionally sets up a back-rank mate).
+  - It is very rare for a rook to reach the seventh by a detour. You take an
+    open file, you win it, and then you penetrate - which is exactly why the
+    other rook rules exist.
+
+BEST USE
+  - Anchor one rook on the seventh, then bring the second one to the same rank
+    (Re7 and Rd7-type doubling) - the doubled rooks on a rank are what actually
+    wins the pawns.
+  - Do not stop at "I am on an open file, I am fine." An open file with no
+    penetration is worth very little.
+
+EXCEPTIONS
+  - Sometimes the correct rank is the sixth, not the seventh: if the position is
+    shifted a rank forward, the seventh is covered and the sixth is the rank
+    with the targets.
+  - If the seventh rank is guarded and the rook would simply be exchanged or
+    trapped there, it is not an invasion, it is a trade - and if there is a
+    passed pawn, R25 comes first.
+
+-------------------------------------------------------------------------------
+R25. PUT YOUR ROOK BEHIND A PASSED PAWN, WHOEVER'S IT IS
+-------------------------------------------------------------------------------
+RULE
+  When there is a passed pawn on the board, the best square for a rook is
+  behind it - your own or the opponent's, it does not matter.
+
+WHY
+  - BEHIND YOUR OWN PASSER: the rook pushes the pawn. It supports the advance
+    from behind, it stays free (the further the pawn goes, the more the rook can
+    do), and it can swing sideways to the file where the enemy king is, or go
+    all the way with the pawn. Botvinnik's 1941 game is the model: everything
+    had been exchanged and the only winning move - the strange-looking one - was
+    Rb1, the rook behind the b-pawn.
+  - IN FRONT OF YOUR OWN PASSER: the rook becomes the pawn's own jailer. It
+    blocks nothing but its own pawn, it can barely move, and the pawn cannot
+    promote past it. The lecture's verdict on that setup is a draw at best - the
+    opponent answers by putting HIS rook behind the pawn, and then your rook is
+    the piece that cannot move while his attacks the pawn and cuts off the king.
+  - BEHIND THE OPPONENT'S PASSER: the rook attacks the pawn from behind and
+    simultaneously cuts the enemy king off from it, so the rook works in two
+    directions at once. If the king stays to help, it is the pawn that dies; if
+    the pawn runs, the rook takes it. This is why a rook that reaches the square
+    behind a passer is so strong, and why giving it away with a tempo-losing
+    check (instead of taking that square first) can turn a win into a draw.
+
+BEST USE
+  - Your own passer: rook behind, and walk the king up to escort it. Do not
+    defend the pawn from the front.
+  - The opponent's passer: rook behind, and use it to cut the king off.
+  - This is the exception to R22: the rook leaves whatever it was doing and goes
+    behind the pawn, because the pawn is the fastest way to win the game.
+
+EXCEPTIONS
+  - If the pawn is firmly blockaded and cannot move, "behind it" can be a
+    passive square, and the rook may be better employed elsewhere.
+  - In a few positions the pawn simply has to be defended from the front to
+    avoid losing it; that is not the same as a plan, and it usually only draws.
+  - If you can win the pawn outright with the king, that beats both.
+
+-------------------------------------------------------------------------------
+R26. DOUBLE YOUR ROOKS ON THE OPEN FILE
+-------------------------------------------------------------------------------
+RULE
+  To take an open file, bring BOTH rooks to it, not one.
+
+WHY
+  - One rook cannot hold a file against two. The opponent doubles first, offers
+    a trade, and either your rook leaves or it is traded - after which he owns
+    the file and is the one who penetrates. When you double first, it is you who
+    decides the trades, and your second rook recaptures onto the file.
+  - Holding the file does two jobs: it gets you to the seventh rank (R24), and it
+    stops the opponent from using the same file against you. Losing the file to
+    the enemy is often the moment the game turns.
+
+BEST USE
+  - The routine maneuver: Rf1-f2-e1 (or Rd1 plus the other rook to d1) so the
+    two rooks sit on the file that is about to open, aimed at the seventh.
+  - Do it while the opponent is passive - if you spend moves on something else,
+    he doubles and the file is his.
+
+EXCEPTIONS
+  - Doubling costs moves: if a concrete threat, a defence, or a faster plan on
+    the other wing exists, that comes first.
+  - When you do cross to the seventh, keep an eye on the control of the file
+    behind you - using both rooks up there can hand it back.
+
+
+===============================================================================
+ CHAPTER 5 - QUEEN PRINCIPLES
+===============================================================================
+
+The queen has only two principles, and they are opposites. Which one applies
+is decided by a single question: IS THERE A JUSTIFIED ATTACK ON THE KING?
+  - No attack yet (the normal case, the whole opening): Q27 - keep her home.
+  - Yes, the king is exposed with real preconditions: Q28 - throw her in first.
+
+-------------------------------------------------------------------------------
+Q27. DO NOT DEVELOP YOUR QUEEN TOO EARLY
+-------------------------------------------------------------------------------
+RULE
+  In the opening the queen stays behind. "Development" means the minor pieces
+  and castling; the queen is not part of that job.
+
+WHY
+  - SHE CANNOT PROFIT BY ATTACKING. Any exchange involving the queen is bad for
+    her owner, so she is useless against DEFENDED pieces and pawns. All she can
+    actually win are loose, undefended things. She is the strongest piece and
+    the least able to collect material at the same time.
+  - SHE CANNOT BE DEFENDED. A pawn that is attacked is simply defended by
+    another pawn - that is the point of cheap pieces. Defending a queen is
+    never the plan: whatever captures her wins material whatever happens, so
+    the queen must run and that costs moves.
+  - THEREFORE ANY PIECE CHASES HER. Every man on the board is worth less than
+    the queen, so every one of them can attack her with impunity and gain time.
+    The model: 1.e4 d5 2.exd5 Qxd5 3.Nc3 - the queen has already spent the
+    whole opening and must move again, while the knight developed for free.
+    Run her around twice and you have lost the opening.
+
+BEST USE
+  - Keep the queen at home behind the pawns and the line of pieces for the
+    first part of the game; it can enter the game once the structure is clear.
+    "The queen likes to stay behind for some time."
+  - When you are choosing a developing move, the queen is not a candidate -
+    that is the whole content of this rule.
+
+EXCEPTIONS
+  - A justified attack on the king (Q28) overrides this completely, and the
+    attack is the only thing that does.
+  - Later in the game (once pieces are traded and the pawn structure is fixed)
+    the queen is normal to centralise - this rule is about the opening, where
+    the pieces are still numerous enough to chase her.
+
+-------------------------------------------------------------------------------
+Q28. WHEN ATTACKING THE KING, THE QUEEN GOES FIRST - AND IN FRONT
+-------------------------------------------------------------------------------
+RULE
+  When the enemy king is exposed and you have the preconditions of an attack,
+  bring the queen to the front line first, even at move 8, even before
+  development is finished. Front, not behind.
+
+WHY
+  - WHY FIRST. She is the strongest attacker, so she does the most damage per
+    move. And the usual objection - "she will just be kicked away" - does not
+    apply to a queen attack in front of a king:
+      * attacked by a MINOR PIECE, she is not really driven off - the attacker
+        has spent a move developing into a defence that does not solve it;
+      * attacked by a PAWN, the pawn move permanently weakens a square in front
+        of the king (P5, P10). ...g6 does not refute Qh5 - the queen steps
+        deeper, and f6/h6 are weak for the rest of the game. Ten moves later a
+        knight lands on f6 and it is mate. That is the whole reason the pawn
+        rules exist.
+  - WHY IN FRONT. On e2/c2 the queen watches nothing. On h5 (or e2 aimed at h5)
+    she is in contact with the king and threatens something every move. "Not a
+    seat - she is running, she is kicking."
+  - A queen on the front line, with a knight or a rook joining, is what an
+    attack actually is: queen + knight is one of the classic mating pairs.
+
+PRECONDITIONS (the lecture's checklist - without these it is Scholar's Mate
+and it does not work)
+  1. The pawn cover is compromised or doubled (no ...f6-type defender left).
+  2. The natural defender has LEFT: the knight has been driven from f6 by a
+     pawn push (e5 in the French structures), or the pieces are all on the
+     other wing.
+  3. There are few pieces near the king, and one pawn (h7) is only defended by
+     the king itself.
+  4. You already have two pieces pointing at the king - then add the third and
+     strongest.
+
+BEST USE
+  - The model structure: 1.e4 e6 2.d4 c5 3.c3 Nf6 4.e5 (the knight must leave)
+    and now Qh5 - queen first, at move 8, with development unfinished. The
+    "automatic" Nf3 and castling would be an inaccuracy that follows the
+    development rules straight into a position with no attack.
+  - Rooks are the LAST piece to join an attack and they can wait, because
+    without an open file they have nowhere to go; the queen cannot wait, she
+    loses a tempo every move she is in the wrong place.
+  - In quieter structures the same rule decides the move: after the bishop
+    trade on f6 has doubled the pawns (Carlsbad-style positions), the queen
+    belongs on e2 heading for h5 - the plan is the attack on the exposed king,
+    not completing development for its own sake.
+
+EXCEPTIONS
+  - No preconditions = no attack. Scholar's Mate without them: the queen comes
+    out, gets kicked by ...g6, the defender develops with tempo (...Nf6), and
+    three useful moves later the attacker has nothing while the opponent is
+    better developed. An unjustified attack is just Q27 broken.
+  - If the defender can close the diagonal the queen is using (in the French
+    example, ...f5 blocks it), the queen has no future there and the attack is
+    not on - go back to normal development.
+  - Once the attack is refuted or traded off, the queen returns to a quiet
+    square; you do not keep feeding her forward because "the rule says front".
+
+
+===============================================================================
+ CHAPTER 6 - KING PRINCIPLES
+===============================================================================
+
+The two king principles are opposites, and they are opposites for ONE reason:
+how many enemy pieces are left. King safety is about how much can attack it.
+  - Many pieces on the board (opening, middlegame): hide the king. K29.
+  - Few pieces left (endgame): the king is no longer a liability but a strong
+    piece, and it belongs where the action is. K30.
+
+-------------------------------------------------------------------------------
+K29. CASTLE BEFORE MOVE TEN
+-------------------------------------------------------------------------------
+RULE
+  Aim to have castled by move 10 - give or take a couple of moves. The target
+  is king safety, and castling is also development.
+
+WHY
+  - Your pawns have a job in the centre, and every pawn that steps forward is
+    cover your king no longer has: the e-pawn leaves e2, the d-pawn leaves d2,
+    and the lines those pawns used to block are exactly the lines the enemy
+    rooks, bishops and queen will use.
+  - With many pieces on the board the king in the centre is not a king, it is a
+    target. The opponent's plan is literally "open the position" - and there is
+    nothing to open it onto if your king is tucked behind three pawns on g1.
+  - Castling does double duty: it is the cheapest development move on the board
+    (king and rook in one move) and it puts the rook on a file it may soon use.
+    The model position is two minor pieces developed plus castled - king safe,
+    development done, rook ready.
+
+BEST USE
+  - Fastest possible version: 1.e4 e5 2.Nf3 Nc6/Nf6 3.Bc4 ... 0-0 by move 4-5.
+    In the Italian both sides can be castled and both have a pawn in the centre
+    by move 5 - that is a good way to play for BOTH sides.
+  - Petroff-type play: knights out, e5 pawn traded, both sides play d4/d5, one
+    bishop each, castled by move 7.
+  - Sicilian Najdorf: White can castle on move 8 (Bd4xd6 style play) and Black
+    answers ...e5 with tempo. Sicilian Kalashnikov/Sveshnikov with early ...e5:
+    castling on moves 11-12 is normal and fine - but "if you delay any longer
+    you can get in big trouble".
+  - Treat "move 10" as a goal and a warning light, not a counting rule: +/-2
+    moves is fine; being uncastled at move 15 needs a concrete reason.
+
+EXCEPTIONS
+  - A justified attack comes first. If the preconditions in Q28 are there, the
+    queen goes to h5 before the king goes to g1 - attacking is a reason to
+    postpone castling, not to forget it.
+  - A permanently closed centre removes most of the danger (P6): the king can
+    stay a little longer, and sometimes the whole game is played with the king
+    in the centre on both sides.
+  - Some structures make castling genuinely slow, and the answer is a
+    manoeuvre, not a rush: in the French Advance Black must first solve the
+    knight (Nf6 has no square after e5), which means ...Nge7 and then a bishop
+    that has to come out via e7 with the king shuffling - castling arrives on
+    move 11-12 and that is still playable, just harder.
+
+-------------------------------------------------------------------------------
+K30. IN THE ENDGAME THE KING GOES TO THE CENTRE
+-------------------------------------------------------------------------------
+RULE
+  Once most of the pieces are gone, stop hiding the king: walk it into the
+  centre, towards where the action is, and as far forward as it can go.
+
+WHY
+  - The reason to hide the king was never the king - it was the pieces that
+    could attack it. Take those away and the same king is a strong piece: it
+    attacks pawns, supports its own passed pawns, blockades, opposes and cuts
+    off the enemy king, and defends its pieces in the endgame. A liability
+    becomes an asset, and a piece that does nothing is a piece wasted.
+  - WHY THE CENTRE: the king is the shortest-range piece on the board, so it
+    must be close to where the work is; from the centre it reaches any part of
+    the board in the fewest moves - the hill on the battlefield again. In the
+    great majority of endings that is where the business is.
+  - Practical model (a 2022 game against GM Kozlowski, knight ending): both
+    kings immediately went central (Kf7-e6 against Kf2-e3). The king went as
+    far as it could, was stopped by the enemy knight's blockade, and then the
+    work was to improve the pieces and prepare to advance again.
+
+BEST USE
+  - Centralise the king at the first opportunity in the endgame - it is often
+    the strongest move on the board, and beginners lose endings by leaving it
+    at home.
+  - Push it forward until something stops it (a blockading knight, a pawn
+    wall), then pause, improve everything else, then break through. A king that
+    is one step further forward wins endgames that a passive king only draws.
+  - Before simplifying into an ending, know WHY it is good for you - typically
+    the opponent's structure cannot make a passed pawn (doubled pawns, P2)
+    while yours can, and your king gets there first.
+
+EXCEPTIONS
+  - If the action is not in the centre, the king follows the action: with all
+    the pawns on one wing, the centre is empty and there is nothing to do
+    there.
+  - Keep the king out of lines where enemy rooks can check it or cut it off,
+    and do not run it forward while the opponent still has real counterplay.
+  - "Move the king up" is not a substitute for a plan: if the king gets there
+    and nothing follows, the advance was just a lost tempo.
+
+
+===============================================================================
+ CHAPTER 7 - GENERAL PRINCIPLES
+===============================================================================
+
+-------------------------------------------------------------------------------
+G31. DEVELOP YOUR PIECES AS QUICKLY AS POSSIBLE
+-------------------------------------------------------------------------------
+RULE
+  In the opening, every move should put another piece into the game or make
+  the king safe. Get the whole army mobilised as fast as you can.
+
+WHY
+  A piece on its starting square contributes nothing at all. The side that
+  finishes development first has more force in the centre, can open the
+  position first, and will be the one opening it in the direction of the
+  opponent's still-undeveloped side. You are effectively playing with a smaller
+  army for as long as the pieces sit at home.
+
+BEST USE
+  - The checking question before every opening move: does this develop a
+    piece or secure the king? If not, it needs a concrete justification.
+  - The sequence: centre pawns (P1), knights (N12), bishops, castle (K29).
+  - Wasteful-looking moves are exactly as bad as they look. In the lecture's
+    model game Black plays ...h6, ...b6 and ...a6 while White plays d4, Nf3,
+    Nc3, Bc4 and castles; three pawn moves that develop nothing against six
+    developing moves is already the game. The same verdict on "I feel like
+    playing a3 and h3" - that is not a reason.
+
+EXCEPTIONS
+  - A justified attack outranks development (Q28): if the king is exposed and
+    the preconditions are there, the queen goes first even with pieces home.
+  - Forced moves: a threat must be met, however badly it fits the plan.
+  - A move that wins material outright (a tactic) is a reason in itself.
+  - Pawn moves with a specific job (stopping a threat, preparing a break that
+    the position demands) are not "wasted"; pointless ones are.
+
+-------------------------------------------------------------------------------
+G32. DO NOT MOVE THE SAME PIECE TWICE IN THE OPENING
+-------------------------------------------------------------------------------
+RULE
+  Every second move spent on one piece is a move some other piece did not get.
+  Do not repeat a piece in the opening without a concrete reason.
+
+WHY
+  This is the same principle as G31, seen from the other side: the foundation
+  is "as much active force as possible, as quickly as possible". A piece that
+  moves twice may be "doing something", but the rest of the army is still on
+  the back rank, and the opponent has developed two pieces while you developed
+  one - twice over.
+
+BEST USE
+  - Keep a count of each piece's moves. The second move of a piece in the
+    opening should be explainable in one sentence (it was attacked, it wins
+    something, it is part of a plan like ...Bd7-c6 to trade).
+  - Model from the lecture: 1.e4 Nf6 2.e5 Nd5 3.d4 Nb6 4.Nf3 - the knight has
+    now spent the whole opening going g8-f6-d5-b6 and it was not even attacked;
+    ...d6 was the move that develops nothing badly and opens the bishop while
+    fighting for the centre.
+
+EXCEPTIONS
+  - Forced moves. If the piece is attacked, moving it again is not a lost
+    tempo - it is the only tempo. "If I play Bc4 you have to do what you have to
+    do."
+  - A second move with a concrete plan: ...Bd7-c6 to trade off a bishop is part
+    of the Rubinstein French plan, not an accident.
+  - "I feel like moving it" is what this rule exists to stop - attacking the
+    piece is not the same reason as being attacked.
+
+-------------------------------------------------------------------------------
+G33. TWO MINOR PIECES BEAT A ROOK AND A PAWN
+-------------------------------------------------------------------------------
+RULE
+  Do not do the arithmetic. 3+3=6 and 5+1=6, but two minor pieces are much
+  better than a rook and a pawn in the vast majority of positions.
+
+WHY
+  COORDINATION. Two minor pieces can attack the same pawn or the same square
+  from two directions, and a rook cannot answer two attackers: it defends one,
+  the other takes. A pawn cannot help the rook at all. Reverse the roles and
+  the rook's attack on a pawn is easily met by one minor piece, leaving the
+  other free. The only case where a pawn genuinely coordinates with a rook is
+  an advanced passed pawn that the rook supports from behind (P9, R25) - which
+  is why that is the exception, not the rule.
+  Modern values reflect this: a bishop counts about 3.3 and a rook is worth
+  less than 5. At the board level, "3-5-9" is fine, but add "two pieces are
+  better than rook and pawn".
+
+BEST USE
+  - Never trade two minor pieces for a rook and a pawn on the basis of equal
+    numbers; and when you can win material with pieces against a rook, do it.
+  - The lecture's model: White wins a piece for the exchange in an Italian-type
+    position and the arguments all sound sensible - the opponent's pawns are
+    broken, his king is dragged from safety, the f-file is his. In fact Black
+    is much better: he simply takes, moves the king and finishes development.
+    That is exactly how players talk themselves into it.
+
+EXCEPTIONS
+  - The passed pawn supported by the rook (above). Even then the margin is
+    usually much smaller than the raw arithmetic suggests.
+  - Positions with a very exposed enemy king or a raging attack, where the
+    concrete factors override the material balance.
+  - Very open positions where the rook's long range on an open file dominates a
+    badly placed minor piece pair - rare, and it needs to be shown, not assumed.
+
+-------------------------------------------------------------------------------
+G34. THREE MINOR PIECES BEAT A QUEEN (AND A PAWN)
+-------------------------------------------------------------------------------
+RULE
+  Queen = 9 and three minor pieces = 9 does not mean they are equal. Three
+  pieces are much better than the queen - usually better than the queen and a
+  pawn.
+
+WHY
+  - COORDINATION again. A queen and a pawn have separate lives: the pawn cannot
+    help the queen, and the queen cannot simultaneously attack and defend the
+    pawn. The queen attacks a defended pawn and three coordinated pieces simply
+    laugh. Two minor pieces attacking one point is already unanswerable by a
+    single piece.
+  - The bishop pair in an open position is worth close to 6.5-7, not 6 (B18) -
+    so "queen for three pieces" is really 9 for 10 in a position where your
+    pieces coordinate.
+
+BEST USE
+  - The lecture's model: a Grunfeld line ending with White holding two bishops
+    and a knight against a queen and a pawn. Engines up to Stockfish 11 still
+    called it better for the queen; White is in fact nearly winning, and the
+    evaluation got more extreme with every new engine version. The technical
+    plan: castle, Re1, Bb2, aim the bishops at the king; every pawn move Black
+    makes creates a new square to attack.
+  - Value of the lesson: material "equality" by the school numbers is not a
+    real thing. Judge by the coordination, and by whether the king is safe.
+
+EXCEPTIONS
+  - An exposed enemy king, or many loose pawns and pieces: the queen's range,
+    speed and forks are then worth more than three slow pieces (Q28).
+  - If your three pieces are scattered or tied to defending pawns, the queen
+    dominates them - the rule is about coordinated pieces, not the count.
+
+-------------------------------------------------------------------------------
+G35. LESS SPACE: TRADE PIECES. MORE SPACE: KEEP PIECES.
+-------------------------------------------------------------------------------
+RULE
+  If you have less space than your opponent, trade pieces. If you have more,
+  avoid unnecessary trades.
+
+WHY
+  Space exists to give your pieces room and to deny room to his. The cramped
+  side physically cannot place all its pieces: there is no square for the
+  knight, the bishop has no diagonal, the queen has nowhere to go, and the
+  rooks cannot even connect. With fewer pieces on the board, the same player has
+  room for everything and the disadvantage disappears - so every trade helps
+  the side with less space. Conversely, the side with space wants to keep the
+  board crowded, because the crowding is what hurts.
+
+BEST USE
+  - Cramped (French, Caro-Kann, King's Indian structures): trade. Be willing to
+    concede even the bishop pair to complete development - in the lecture's
+    French/Rubinstein model Black's main move is exactly that trade.
+  - With space (the model is White after e4/e5 and a space-gaining pawn chain):
+    do not offer trades, and do not rush to develop a piece just because it is
+    the next piece - there are positions where moving a piece twice is the
+    right move precisely because you have room for all of them.
+
+EXCEPTIONS
+  - Material and king safety outrank space. Being cramped with a strong attack
+    is fine; being cramped is not a reason to walk into a losing trade.
+  - "Trade" means EQUAL or favourable trades. Do not hand over material to get
+    space.
+  - OPEN TENSION with G36 (below), stated honestly: G36 handles positions with
+    a material imbalance - so if you are both cramped AND a pawn down, G36 wins:
+    keep the pieces and get counterplay. G35 is the rule when material is equal.
+
+-------------------------------------------------------------------------------
+G36. EXTRA MATERIAL: TRADE PIECES, NOT PAWNS. DOWN MATERIAL: TRADE PAWNS.
+-------------------------------------------------------------------------------
+RULE
+  With a material advantage, exchange pieces and keep the pawns. When you are
+  down material, the reverse: exchange pawns.
+
+WHY
+  - YOUR ADVANTAGE IS A PERCENTAGE. Start with about 40 points of army (2 rooks
+    10 + queen 9 + 4 minor pieces 12 + 8 pawns, roughly) and one extra pawn is
+    2.5% - that is why gambits work, and why activity and an attack can
+    compensate for a pawn. Take the pieces off and the same pawn is 100% of
+    what is left, and a pawn ending with an extra pawn is an easy technical
+    win: the king walks, the extra pawn promotes, done. The fewer men on the
+    board, the bigger the advantage - so trading pieces is how a small
+    advantage is converted into a winning one.
+  - The other way round, if you are the one pawn down: trade PAWNS. Strip the
+    board of pawns and the opponent's extra pawn is alone; one minor piece can
+    often stop it, or be given for it, and the result is a draw. Fewer pawns =
+    fewer things to lose with.
+
+BEST USE
+  - A pawn (or more) up: trade pieces, especially queens; avoid pawn trades;
+    steer for a pawn ending where your king and the extra pawn decide it.
+    Before every trade ask "does this help me or help him?".
+  - A pawn down: trade pawns, keep pieces, and look for activity, counterplay
+    or an opposite-coloured-bishop fortress (B20).
+
+EXCEPTIONS
+  - Opposite-coloured bishops (B20): the defender trades the OTHER pieces to
+    reach the pure-bishop draw - the opposite of this rule, and the reason B20
+    is the exception written into it.
+  - Before converting to a pawn ending, check that it is actually winning: all
+    pawns on one wing, an extra pawn that cannot create a passer (P2), or a good
+    defending king can turn the "easy win" into a draw.
+  - If keeping one specific piece (not trading the last rook, say) is what makes
+    the pawn ending work, keeping it beats the general "trade pieces" advice.
+
+-------------------------------------------------------------------------------
+G37. IF YOU SEE A GOOD MOVE, LOOK FOR A BETTER ONE
+-------------------------------------------------------------------------------
+RULE
+  When you find a strong move, pause and search for a stronger one before you
+  play it. If none exists, play the good one.
+
+WHY
+  A good move ends the search - which is exactly its danger. The lecture's
+  reasoning about what the game is for: the goal is to win the KING, and
+  checkmate is only the rule that stops you from doing it by force. So a move
+  that wins the queen is a means, and if something wins the king it is better.
+  A move that looks brilliant can be the reason you stop looking.
+
+BEST USE
+  - The practical procedure when solving: COUNT THE MATERIAL FIRST, then look
+    at checks, captures and threats. Counting keeps you honest about who is
+    actually winning.
+  - The model: a knight fork on f7+ wins the queen with a discovered check, and
+    it feels compulsory - one is a whole queen down, how can you not? Look
+    further: a mating net exists that wins the king instead, and after it the
+    queen never mattered. That is what "look for a better one" means in
+    practice: not a marginally better move, a categorically better one.
+
+EXCEPTIONS
+  - Time pressure: in blitz the good move now beats the perfect move later -
+    the rule needs a clock you can afford to spend.
+  - When the strong move is also forcing (a check, a capture, a threat that
+    cannot be met), the opponent has no counterplay and the search is cheap -
+    but still do it.
+  - In a completely won position, play the simplest continuation; looking for
+    the prettiest win is how won positions get thrown away.
+
+
+===============================================================================
+ CHAPTER INDEX (to extend as the course continues)
+===============================================================================
+  Chapter 1 - Pawns ..............................  in this file (P1-P11)
+  Chapter 2 - Knights ............................  in this file (N12-N16)
+  Chapter 3 - Bishops ............................  in this file (B17-B21)
+  Chapter 4 - Rooks ..............................  in this file (R22-R26)
+  Chapter 5 - Queen ..............................  in this file (Q27-Q28)
+  Chapter 6 - King ...............................  in this file (K29-K30)
+  Chapter 7 - General principles .................  in this file (G31-G37)
+
+  Running total: 37 principles written up - the complete course list.
+
+  Known principles mentioned in the lectures so far but belonging to later
+  chapters (recorded here so they are not lost - they will be expanded when
+  the matching lecture arrives):
+    - Advanced rook-endgame technique: escorting a passer with the king,
+      cutting the king off, giving checks from behind (endgame chapter)
+    - Opening repertoire choices and specific lines (openings course)
+    - Tactical motifs: the f7/g7 attack patterns, back-rank mates,
+      pin/skewer/fork recognition (tactics course)
+
+  Now covered properly instead of deferred (from earlier lists): castle early
+  and king safety (K29), the king as a strong endgame piece (K30), "do not
+  develop the queen early" (Q27), quick development and doing no pointless
+  pawn moves in the opening (G31, G32).
+===============================================================================
+END OF FILE
