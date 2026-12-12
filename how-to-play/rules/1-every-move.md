@@ -677,70 +677,33 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U063](../../unified-course/lessons/part-05/U063-mate-anastasia.md) Anastasia's mate
 
-- THE NAME COMES FROM A NOVEL. Anastasia and the game of chess, 1803, gives the pattern its name. `[C5 L198]`
-- THE KNIGHT TAKES THE TWO SQUARES. From e7 it covers g8 and g6, so the king on the h-file has no step. `[C5 L198]`
-- THE QUEEN IS SACRIFICED ON H7. The sacrifice pulls the king onto the file and opens it for the rook. `[C5 L198]`
-- THE ROOK COMES TO THE FILE. One check on h3 or h1 is the mate. `[C5 L198]`
-- BE EXCITED WHEN HIS SQUARES GO. A king with no steps is a mating signal, not a small gain. `[C5 L198]`
-- CALCULATION AND PATTERN WORK TOGETHER. The pattern shows the aim; the checks prove it. `[C5 L198]`
-- IF THE KING STAYS, WIN SLOWLY. When he refuses the sacrifice, the attack continues with normal moves. `[C5 L198]`
-- YOUNG PLAYERS FIND IT. The lecture's game is from a junior event, so the pattern is not only for masters. `[C5 L199]`
-- A QUIET ROOK MOVE COMES FIRST. Rook to e1 prepares the attack on the king. `[C5 L199]`
-- THE CHECK ON H5 IS THE START. It forces the g-pawn to take and opens the h-file. `[C5 L199]`
-- THE ROOK ARRIVES WITH CHECK. On h1 or h3 it mates a king with no steps. `[C5 L199]`
-- THE KNIGHT COVERS THE RETREAT. From f5 or e7 it takes g7 and g8. `[C5 L199]`
-- THE OPPONENT RESIGNED. The lecture says White resigned because the mate was clear. `[C5 L199]`
-- PATTERN FIRST, THEN CHECKS. The pattern tells you where to look; the checks give the proof. `[C5 L199]`
-- Two checks existed: the knight check on g3 and the queen capture on h2. `[C8 L102]`
-- The knight check was dropped. It gave the king an escape square, so it was an anti-lock move. `[C8 L102]`
-- The queen capture on h2 kept the cage. The knight still covered the escape squares, so the king had to take. `[C8 L102]`
-- The capture also opened the h-file for the rooks. `[C8 L102]`
-- The rook check on h4 was mate. The pattern has a name, Anastasia's mate, and the calculation finds it anyway. `[C8 L102]`
-- Use the pattern as a hint. Use the calculation as the proof. `[C8 L102]`
+- The name comes from a novel, Anastasia and the game of chess (1803); young players find it too (the lecture's game is from a junior event, and White resigned because the mate was clear). The knight takes the two squares: from e7 (or f5) it covers g8 and g6 (g7 and g8), so a king on the h-file has no step; his own g-pawn on g7 blocks him. A knight in front of the king covers escape squares; keep it there. The queen is sacrificed on h7 (or a check on h5 forces the g-pawn to take), pulling the king onto the file and opening it; a quiet rook move such as Re1 may come first to prepare. The rook comes to the file with check, on h3 or h1, and mates a king with no steps (a rook on the h-file mates a king on h2). Be excited when his squares go: a king with no steps is a mating signal, not a small gain. Pattern first, then checks: calculation and pattern work together, the pattern showing the aim and the checks giving the proof. If the king refuses the sacrifice and stays, win slowly with normal moves. `[C5 L198, C5 L199, C8 L102]`
+- Procedure: note the king on the h-file (the file where it must stand); put the knight on e7 or f7, check it covers g6 and g8, and keep it near the king's squares; drag the king to the h-file with a sacrifice or find the check that opens the file (take the h-file with a check, not a quiet move); bring the rook to the file with check; mate, counting his blocks on the file and confirming no block is legal. `[C5 L198, C5 L199]`
+- Use it when his king is on h7 or h8 after castling short, your knight can reach e7 or is near his corner, a rook can come to the h-file, his g-pawn blocks his king or must take on h5, and the h-file can be opened with tempo. `[C5 L198, C5 L199]`
+- Worked example (course 8, lecture 102): two checks, Ng3+ and Qxh2+. Ng3+ was dropped: it gave the king an escape square, an anti-lock move (a lost move). Qxh2+ kept the cage, the knight still covering the escapes, so the king had to take, and it opened the h-file for the rooks; Rh4 was mate. The pattern has a name, Anastasia's mate, but the calculation finds it anyway: use the pattern as a hint and the calculation as the proof; patterns save time, not calculation. Procedure: list the checks, drop those that give the king a square, keep the capture that holds the cage, look at the file it opens, mate with the rook there, name the pattern only after the mate is confirmed. If the king must take on h2, bring the rook; if the pattern looks familiar, still calculate. `[C8 L102]`
+- Limits: the queen sacrifice loses when the rook cannot reach the file in one move (count its route before giving the queen); the mate fails if his king can step to the g-file, so check your knight or bishop covers g6 and g8; a named pattern can mislead when one detail differs (the transcript's line is a forced mate), so check the knight really covers both escape squares. `[C5 L198, C5 L199, C8 L102]`
 
 ## [U064](../../unified-course/lessons/part-05/U064-mate-anson.md) Anson's mate
 
-- A ROOK OR QUEEN ON THE EIGHTH. The heavy piece mates on the eighth rank. `[C5 L200]`
-- A BISHOP OR PAWN SUPPORTS HER. Any diagonal piece will do, and a pawn can do it too. `[C5 L200]`
-- IT IS A FAMILY, NOT ONE MATE. The exact piece does not matter; the support does. `[C5 L200]`
-- THE KING IS IN THE CORNER. That is what makes the mate work. `[C5 L200]`
-- LONG-RANGE DREAMS PAY. The lecture says he sees this mate from far away and plays towards it. `[C5 L200]`
-- THE PIN IS PART OF IT. A pinned piece cannot block or take. `[C5 L200]`
-- PRACTICE MAKES THE DREAM REAL. The pattern turns a distant hope into a plan. `[C5 L200]`
-- HE PLAYS FOR IT ON PURPOSE. The opening is chosen to put a bishop on the long diagonal. `[C5 L202]`
-- THE BISHOP TAKES THE KING'S SQUARES. From the diagonal it guards the mating square and cuts the flight. `[C5 L202]`
-- THE QUEEN COMES TO H3 OR H5. She looks at the king from the side. `[C5 L202]`
-- ONE SACRIFICE OPENS THE DIAGONAL. The bishop then strikes across the king's field. `[C5 L202]`
-- THE MATE IS OFTEN QUIET FIRST. A queen move without check sets the trap. `[C5 L202]`
-- HIS RESIGNATION IS COMMON. The pattern ends games before move thirty. `[C5 L202]`
-- CHOOSE OPENINGS FOR PATTERNS. A pattern you know is worth more than a line you half remember. `[C5 L202]`
+- A rook or queen mates on the eighth rank, supported by a bishop or pawn (any diagonal piece will do): it is a family, not one mate; the exact piece does not matter, the support does. The king is in the corner, which makes it work, and a pin is part of it: a pinned piece (his pinned pawns on the seventh) cannot block or take. The bishop on the long diagonal takes the king's squares, guarding the mating square and cutting the flight; the queen comes to h3 or h5 and looks at the king from the side; one sacrifice opens the diagonal and the bishop strikes across the king's field; the mate is often quiet first, a queen move without check setting the trap. `[C5 L200, C5 L202]`
+- He plays for it on purpose: the opening is chosen to put a bishop on the long diagonal, and he sees the mate from far away and plays towards it; long-range dreams pay, and practice turns a distant hope into a plan. Choose openings for patterns: a pattern you know is worth more than a line you half remember. His resignation is common: the pattern ends games before move thirty. `[C5 L200, C5 L202]`
+- Procedure: put and keep the bishop on the long diagonal; see his king on the eighth rank and find the diagonal that guards the mating square; bring the queen near his king, to the square beside it; clear the rank or diagonal with forcing moves or a sacrifice (do not fear the queen sacrifice); mate with the supported queen or rook. Tips: aim at the eighth rank early and note his pinned pawns on the seventh. `[C5 L200, C5 L202]`
+- Use it when his king is on g8 or h8 or has moved his pawns, your bishop stands unopposed on the long diagonal, his pieces are pinned or far from the king, and in fast games, where a pattern saves time. `[C5 L200, C5 L202]`
+- Limits: without support the rook is lost on the eighth rank, so count the guards on the mating square before the sacrifice; the pattern needs the diagonal open, and if his pawn or knight covers the mating square the sacrifice is only a loss. `[C5 L200, C5 L202]`
 
 ## [U065](../../unified-course/lessons/part-05/U065-mate-bannister.md) Bannister's mate
 
-- THE QUEEN TAKES THE SQUARES. She controls every escape except one. `[C5 L205]`
-- THE BISHOP TAKES THE LAST ONE. It mates on that square with check. `[C5 L205]`
-- HIS OWN PIECES DO NOT HELP HIM. The mate often needs no help from them, and sometimes their own pieces block. `[C5 L205]`
-- THE KING IS DRIVEN TO THE EDGE FIRST. A check or a sacrifice puts him there. `[C5 L205]`
-- THE PATTERN IS SIMPLE TO USE. Queen and bishop are enough. `[C5 L205]`
-- THE MATE IS CONCISE. Two or three moves finish the game. `[C5 L205]`
-- ADD IT TO THE TOOLKIT. The lecture calls these patterns dreams you can reverse engineer. `[C5 L205]`
+- The queen controls every escape except one, and the bishop takes the last one, mating on it with check; his own pieces do not help him, the mate often needs no help from them and sometimes they block. The king is driven to the edge first by a check or a sacrifice. The pattern is simple (queen and bishop are enough) and concise (two or three moves); add it to the toolkit, one of the dreams the lecture says you can reverse-engineer. `[C5 L205]`
+- Procedure: find the bishop's mating square (ask which square it can mate from), see which squares the queen must cover and put her there, drive the king to the edge with check, mate with the bishop. Use it when his king is on the edge, your bishop can reach g7 or f7, your queen is near his king, and you need a short forced mate. `[C5 L205]`
+- Limit: if his king can take the bishop or step to a square the queen does not cover, the pattern fails; count both before the sacrifice. `[C5 L205]`
 
 ## [U066](../../unified-course/lessons/part-05/U066-mate-blackburne.md) Blackburne's mate
 
-- THE KNIGHT AND THE BISHOP SHARE THE WORK. One takes the escape squares, the other mates. `[C5 L206]`
-- THE OTHER BISHOP HELPS. A second bishop covers the square the first one needs. `[C5 L206]`
-- A QUEEN SACRIFICE OPENS THE DIAGONAL. The queen goes to h3 or h5 and the bishop strikes through. `[C5 L206]`
-- THE ROOK OFFER GAINS THE TEMPO. Attacking his queen while offering the rook buys the move you need. `[C5 L206]`
-- THE MATE IS SHORT AND BRUTAL. Two or three checks finish the game. `[C5 L206]`
-- THE JEROME GAMBIT IS UNSOUND. The lecture calls it one of the worst openings and shows the punishment. `[C5 L206]`
-- KNOW THE PATTERN, NOT THE OPENING. You do not need the gambit to use the mate. `[C5 L206]`
-- HE BUILDS THE POSITION ON PURPOSE. The opening is chosen for this mate. `[C5 L207]`
-- THE BISHOPS CONTROL THE DARK SQUARES. One bishop guards the escapes. `[C5 L207]`
-- THE KNIGHT COMES TO G5. It attacks the squares the bishops need. `[C5 L207]`
-- THE QUEEN COMES TO H5. From there she looks at the king's corner. `[C5 L207]`
-- A SACRIFICE ON H5 OR H2 OPENS THE FILE. His own pawn must take and opens the way. `[C5 L207]`
-- HIS OWN PAWNS BLOCK HIM. The mate often works because he cannot move them back. `[C5 L207]`
-- IT SCORES POINTS IN PRACTICE. The lecture says he wins many fast games with this plan. `[C5 L207]`
+- The knight and bishop share the work, one taking the escape squares, the other mating, and the other bishop helps by covering the square the first one needs; the bishops control the dark squares, one guarding the escapes, and the knight comes to g5 to attack the squares they need. The queen comes to h3 or h5, looking at the king's corner; a queen sacrifice there opens the diagonal for the bishop to strike through, and a sacrifice on h5 or h2 opens the file because his own pawn must take. A rook offer that attacks his queen gains the tempo you need. His own pawns block him, since he cannot move them back. The mate is short and brutal, two or three checks. `[C5 L206, C5 L207]`
+- He builds the position on purpose, choosing the opening for this mate, and it scores points in practice: the lecture says he wins many fast games with it. Know the pattern, not the opening: the Jerome Gambit is unsound, one of the worst openings, and the lecture shows the punishment, but you need no gambit to use the mate. `[C5 L206, C5 L207]`
+- Procedure: fix the bishop on the dark diagonal and control the dark squares round his king; find the bishop's mating square; bring queen and knight near his king, the queen on the file in front of his pawns; sacrifice (a queen sacrifice) to open the diagonal or file; drive the king with check; check his king has no flight, using his own pawns as walls; mate with the bishop beside his king. `[C5 L206, C5 L207]`
+- Use it when his king is castled short, his h-pawn has not moved or he has moved the pawns in front of the king, your bishops (the pair) have open diagonals pointing at his king, a knight covers two escapes, you can offer a rook with tempo, and in fast games where he has no time to defend. `[C5 L206, C5 L207]`
+- Limits: the mate is unsound when his king can step away from the diagonal, so count his squares before giving the queen; the plan fails when he can push the pawn in front of his king or trade one of your bishops, so watch for both before the sacrifice. `[C5 L206, C5 L207]`
 
 ## [U067](../../unified-course/lessons/part-05/U067-mate-blindswine.md) Blind swine mate (pigs on the seventh)
 

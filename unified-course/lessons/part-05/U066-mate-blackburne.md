@@ -8,75 +8,15 @@
 
 **Merges 2 source lessons:** C5 L206 *The Blackburne Mate*; C5 L207 *The Blackburne Pattern In My Own Games*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The knight and the bishop share the work. `[C5 L206]`
-- The other bishop helps. `[C5 L206]`
-- A queen sacrifice opens the diagonal. `[C5 L206]`
-- The rook offer gains the tempo. `[C5 L206]`
-- The mate is short and brutal. `[C5 L206]`
-- The jerome gambit is unsound. `[C5 L206]`
-- Know the pattern, not the opening. `[C5 L206]`
-- He builds the position on purpose. `[C5 L207]`
-- The bishops control the dark squares. `[C5 L207]`
-- The knight comes to g5. `[C5 L207]`
-- The queen comes to h5. `[C5 L207]`
-- A sacrifice on h5 or h2 opens the file. `[C5 L207]`
-- His own pawns block him. `[C5 L207]`
-- It scores points in practice. `[C5 L207]`
+## Bishop mates against the castled king
 
-## The concept, point by point
-
-1. THE KNIGHT AND THE BISHOP SHARE THE WORK. One takes the escape squares, the other mates. `[C5 L206]`
-2. THE OTHER BISHOP HELPS. A second bishop covers the square the first one needs. `[C5 L206]`
-3. A QUEEN SACRIFICE OPENS THE DIAGONAL. The queen goes to h3 or h5 and the bishop strikes through. `[C5 L206]`
-4. THE ROOK OFFER GAINS THE TEMPO. Attacking his queen while offering the rook buys the move you need. `[C5 L206]`
-5. THE MATE IS SHORT AND BRUTAL. Two or three checks finish the game. `[C5 L206]`
-6. THE JEROME GAMBIT IS UNSOUND. The lecture calls it one of the worst openings and shows the punishment. `[C5 L206]`
-7. KNOW THE PATTERN, NOT THE OPENING. You do not need the gambit to use the mate. `[C5 L206]`
-8. HE BUILDS THE POSITION ON PURPOSE. The opening is chosen for this mate. `[C5 L207]`
-9. THE BISHOPS CONTROL THE DARK SQUARES. One bishop guards the escapes. `[C5 L207]`
-10. THE KNIGHT COMES TO G5. It attacks the squares the bishops need. `[C5 L207]`
-11. THE QUEEN COMES TO H5. From there she looks at the king's corner. `[C5 L207]`
-12. A SACRIFICE ON H5 OR H2 OPENS THE FILE. His own pawn must take and opens the way. `[C5 L207]`
-13. HIS OWN PAWNS BLOCK HIM. The mate often works because he cannot move them back. `[C5 L207]`
-14. IT SCORES POINTS IN PRACTICE. The lecture says he wins many fast games with this plan. `[C5 L207]`
-
-## Process: how to apply it
-
-1. Find the bishop's mating square. `[C5 L206]`
-2. Open the diagonal with a sacrifice. `[C5 L206]`
-3. Drive the king with check. `[C5 L206]`
-4. Mate with the bishop. `[C5 L206]`
-5. Fix the bishop on the dark diagonal. `[C5 L207]`
-6. Bring the queen and knight near his king. `[C5 L207]`
-7. Sacrifice to open the file. `[C5 L207]`
-8. Mate beside his king. `[C5 L207]`
-
-## Tips
-
-1. Find the square where your bishop can mate. `[C5 L206]`
-2. Use a queen sacrifice to open the diagonal. `[C5 L206]`
-3. Check that his king has no flight. `[C5 L206]`
-4. Control the dark squares round his king. `[C5 L207]`
-5. Put the queen on the file in front of his pawns. `[C5 L207]`
-6. Use his own pawns as walls. `[C5 L207]`
-
-## When to use it
-
-1. When his king has moved the pawns in front of him. `[C5 L206]`
-2. When your bishop pair points at his king. `[C5 L206]`
-3. When a knight covers two escapes. `[C5 L206]`
-4. When you can offer a rook with tempo. `[C5 L206]`
-5. When his king is castled short. `[C5 L207]`
-6. When his h-pawn has not moved. `[C5 L207]`
-7. When your bishops have open diagonals. `[C5 L207]`
-8. In fast games, where he has no time to defend. `[C5 L207]`
-
-## Limits, exceptions and contrary cases
-
-1. The mate is unsound when his king can step away from the diagonal. Count his squares before you give the queen. `[C5 L206]`
-2. The plan fails when he can push the pawn in front of his king or trade one of your bishops. Watch for both before the sacrifice. `[C5 L207]`
+1. The knight and bishop share the work, one taking the escape squares, the other mating, and the other bishop helps by covering the square the first one needs; the bishops control the dark squares, one guarding the escapes, and the knight comes to g5 to attack the squares they need. The queen comes to h3 or h5, looking at the king's corner; a queen sacrifice there opens the diagonal for the bishop to strike through, and a sacrifice on h5 or h2 opens the file because his own pawn must take. A rook offer that attacks his queen gains the tempo you need. His own pawns block him, since he cannot move them back. The mate is short and brutal, two or three checks. `[C5 L206, C5 L207]`
+2. He builds the position on purpose, choosing the opening for this mate, and it scores points in practice: the lecture says he wins many fast games with it. Know the pattern, not the opening: the Jerome Gambit is unsound, one of the worst openings, and the lecture shows the punishment, but you need no gambit to use the mate. `[C5 L207, C5 L206]`
+3. Procedure: fix the bishop on the dark diagonal and control the dark squares round his king; find the bishop's mating square; bring queen and knight near his king, the queen on the file in front of his pawns; sacrifice (a queen sacrifice) to open the diagonal or file; drive the king with check; check his king has no flight, using his own pawns as walls; mate with the bishop beside his king. `[C5 L207, C5 L206]`
+4. Use it when his king is castled short, his h-pawn has not moved or he has moved the pawns in front of the king, your bishops (the pair) have open diagonals pointing at his king, a knight covers two escapes, you can offer a rook with tempo, and in fast games where he has no time to defend. `[C5 L206, C5 L207]`
+5. Limits: the mate is unsound when his king can step away from the diagonal, so count his squares before giving the queen; the plan fails when he can push the pawn in front of his king or trade one of your bishops, so watch for both before the sacrifice. `[C5 L206, C5 L207]`
 
 ## Examples
 

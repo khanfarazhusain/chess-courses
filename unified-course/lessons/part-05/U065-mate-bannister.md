@@ -6,49 +6,13 @@
 
 **Merges 1 source lesson:** C5 L205 *The Bannister'S Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The queen takes the squares. `[C5 L205]`
-- The bishop takes the last one. `[C5 L205]`
-- His own pieces do not help him. `[C5 L205]`
-- The king is driven to the edge first. `[C5 L205]`
-- The pattern is simple to use. `[C5 L205]`
-- The mate is concise. `[C5 L205]`
-- Add it to the toolkit. `[C5 L205]`
+## Queen and bishop
 
-## The concept, point by point
-
-1. THE QUEEN TAKES THE SQUARES. She controls every escape except one. `[C5 L205]`
-2. THE BISHOP TAKES THE LAST ONE. It mates on that square with check. `[C5 L205]`
-3. HIS OWN PIECES DO NOT HELP HIM. The mate often needs no help from them, and sometimes their own pieces block. `[C5 L205]`
-4. THE KING IS DRIVEN TO THE EDGE FIRST. A check or a sacrifice puts him there. `[C5 L205]`
-5. THE PATTERN IS SIMPLE TO USE. Queen and bishop are enough. `[C5 L205]`
-6. THE MATE IS CONCISE. Two or three moves finish the game. `[C5 L205]`
-7. ADD IT TO THE TOOLKIT. The lecture calls these patterns dreams you can reverse engineer. `[C5 L205]`
-
-## Process: how to apply it
-
-1. Find the bishop's mating square. `[C5 L205]`
-2. See which squares the queen must cover. `[C5 L205]`
-3. Drive the king with check. `[C5 L205]`
-4. Mate with the bishop. `[C5 L205]`
-
-## Tips
-
-1. Ask which square the bishop can mate from. `[C5 L205]`
-2. Put the queen where she covers the rest. `[C5 L205]`
-3. Drive the king to the edge first. `[C5 L205]`
-
-## When to use it
-
-1. When his king is on the edge. `[C5 L205]`
-2. When your bishop can reach g7 or f7. `[C5 L205]`
-3. When your queen is near his king. `[C5 L205]`
-4. When you need a short forced mate. `[C5 L205]`
-
-## Limits, exceptions and contrary cases
-
-1. If his king can take the bishop or step to a square the queen does not cover, the pattern fails. Count both before the sacrifice. `[C5 L205]`
+1. The queen controls every escape except one, and the bishop takes the last one, mating on it with check; his own pieces do not help him, the mate often needs no help from them and sometimes they block. The king is driven to the edge first by a check or a sacrifice. The pattern is simple (queen and bishop are enough) and concise (two or three moves); add it to the toolkit, one of the dreams the lecture says you can reverse-engineer. `[C5 L205]`
+2. Procedure: find the bishop's mating square (ask which square it can mate from), see which squares the queen must cover and put her there, drive the king to the edge with check, mate with the bishop. Use it when his king is on the edge, your bishop can reach g7 or f7, your queen is near his king, and you need a short forced mate. `[C5 L205]`
+3. Limit: if his king can take the bishop or step to a square the queen does not cover, the pattern fails; count both before the sacrifice. `[C5 L205]`
 
 ## Examples
 
