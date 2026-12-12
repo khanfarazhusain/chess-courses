@@ -1308,256 +1308,71 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U137](../../unified-course/lessons/part-07/U137-calc-capture-spices.md) Captures that make weaknesses and open lines, and drill bank B: positions opened by a capture
 
-- A pawn in front of the king is a wall. Take it, and the wall is gone. `[C8 L46]`
-- The capture can be a sacrifice, and the file it opens is the payment. `[C8 L46]`
-- In the transcript the rook took the pawn with check, and the file opened. `[C8 L46]`
-- A pawn move by the defender can also open the line you need. `[C8 L46]`
-- Look at the squares the capture opens, not only at the material it wins. `[C8 L46]`
-- The mate often needs one more move after the pawn goes. `[C8 L46]`
-- A check can open a line for another piece. The check is the tool, and the mate is the point. `[C8 L53]`
-- In the transcript the rook took on h6, and the pawn that recaptured opened a diagonal. `[C8 L53]`
-- After the recapture, the queen check on e5 was mate. `[C8 L53]`
-- So the first check is not the win. It is the move that makes the win. `[C8 L53]`
-- Check the checks again after the recapture, and look at the new lines. `[C8 L53]`
-- A pawn that takes always changes the diagonals. `[C8 L53]`
-- The queen checks did nothing. The queen capture on g8 did not make a weakness that could be used. `[C8 L131]`
-- The rook capture on g8 was the move. It forced the recapture and left f6 weak. `[C8 L131]`
-- The queen check on f6 then used that weakness, and the pawn move with it opened the long diagonal. `[C8 L131]`
-- The bishop check on g7 was mate. `[C8 L131]`
-- So one capture gave a weakness and a liberation at the same time. `[C8 L131]`
-- Follow the spices: the weakness names the check, and the check names the mate. `[C8 L131]`
-- Several checks were on the list. Most were dropped, because the weakness they made could not be reached, and the position looked lost. `[C8 L155]`
-- The queen capture on c3 was the move. It took the defender of e4, so e4 became weak. `[C8 L155]`
-- The king had to take, and the knight check on e4 was mate. The capture had also taken the escape square d2. `[C8 L155]`
-- So one capture removed a defender and an escape square at the same time. `[C8 L155]`
-- When the king went to c1 instead, the queen check on a3 won more material, and the position was winning anyway. `[C8 L155]`
-- So a winning move is not the end. Look for the stronger follow-up. `[C8 L155]`
-- The queen was attacked. The rule is: do not panic, calculate. `[C8 L160]`
-- The bishop was already looking at the squares near the enemy king, so the checks came first, even the wild ones. `[C8 L160]`
-- The queen capture on h7 was a check, and it took the pawn in front of the king. `[C8 L160]`
-- The king had to take. Then the rook check on h3 came, and the rook check on h8 was mate. `[C8 L160]`
-- So the capture made a killer square on h8, and the bishop and the rook used it. `[C8 L160]`
-- This kind of move is worth remembering for your own games. `[C8 L160]`
-- The checks were few. The bishop capture on g2 and the queen capture on g2 were dropped, because nothing followed. `[C8 L166]`
-- The queen capture on h2 stayed. It took the pawn in front of the king and opened the h-file, so the square h1 became free. `[C8 L166]`
-- The king had to take, and the rook check on h4 was mate at once. `[C8 L166]`
-- So the only work was to see the liberation and to play the capture with confidence. `[C8 L166]`
-- The lesson is short but it is worth a lot: a capture in front of the king is a check and a door opener in one. `[C8 L166]`
-- The clearer the crack, the faster the move. `[C8 L166]`
-- There were few checks, so the one check was easy to pick: the rook capture on b8. `[C8 L173]`
-- The bishop was won, and the enemy king was left in a cage. A king in a cage is locking spice that you can use. `[C8 L173]`
-- When the king took back, a new check was ready: the queen capture on e5. `[C8 L173]`
-- That capture broke the f-file open, so the rook check on f8 came. `[C8 L173]`
-- The enemy could only delay with the queen on e8, and the rook took it. `[C8 L173]`
-- So the first capture made the cage, and the second capture opened the file for the rook. `[C8 L173]`
-- Black had no check in the position. So the captures were listed: the knight capture on d1, the queen capture on c5 and the queen capture on d7. `[C8 L193]`
-- The queen capture on c5 did nothing. The queen was lost for no gain, so it was dropped. `[C8 L193]`
-- The queen capture on d7 was different. It took a rook and made a weakness of the last move: the first rank was weak. `[C8 L193]`
-- The enemy king was already in a cage. That spice was in the position before the move, and the capture made it deadly. `[C8 L193]`
-- So the rook check on b1 followed, the enemy blocked on d1, and the rook took on d1 for mate. `[C8 L193]`
-- The enemy could refuse the trade, but then it lost the rook and the game on material. `[C8 L193]`
-- White already had a lock on the enemy king: the bishops and the queen took escape squares away. `[C8 L198]`
-- The captures also failed. The queen capture lost the lock, because the enemy bishop or queen took back, so the attack was gone. `[C8 L198]`
-- So a major threat was tried: an attack on the enemy queen. The pawn move to g4 and the queen move to g4 weakened the white king, so they were dropped. `[C8 L198]`
-- The bishop move to g6 was different. The bishop attacked the enemy queen on h5, and it left the square d3, so the d-file was open for the rook. `[C8 L198]`
-- That is liberation: the road block on the d-file was taken away. `[C8 L198]`
-- The bishop blocked on d7, and the white queen took it for mate. `[C8 L198]`
-- Two checks were on the board: the knight check on f2 and the knight check on g3. `[C8 L226]`
-- The knight check on f2 had little spice. The enemy bishop took the knight, and the enemy had a defensive square of its own. `[C8 L226]`
-- That move also made a weakness on the back rank, but the weakness could not be used: the squares d1 and f1 were covered. `[C8 L226]`
-- The knight check on g3 was different. The knight left g3, so a pawn moved, and that freed the h-file. `[C8 L226]`
-- With the h-file open, the rook check on h5 was a simple mate. `[C8 L226]`
-- So the second check was the crushing one, and the spice was liberation: the pawn's move opened the file. `[C8 L226]`
-- Only one check was on the board: the knight capture on g6. It had to be tested, and the capture of a pawn was the start. `[C8 L232]`
-- The enemy could move the king to g7 and stay a pawn down, but that loses slowly. `[C8 L232]`
-- That capture had liberation spice: it opened access to h8. That gave a new check, the queen check on h6. `[C8 L232]`
-- If the king went to g8, the queen took on g6 with check and white picked up the knight and more material. `[C8 L232]`
-- If the knight went to h7 instead, the bishop took on h7. The enemy had to take back, and that made f8 weak: the queen went to f8 and the game was over. `[C8 L232]`
-- So the sacrifice worked. The knight on h7 could not defend enough, even though it gave a double attack. `[C8 L232]`
-- The queen check on h6 was dropped at once. It made no exploitable weakness. `[C8 L238]`
-- The rook capture on d6 was dropped too. It won a pawn, but it left Black many answers and the line became hard to calculate. `[C8 L238]`
-- The queen capture on g5 was kept, because it forced an answer. `[C8 L238]`
-- After the capture, the king was still in a cage, and a new check appeared. `[C8 L238]`
-- The win came from a quiet move: the rooks were doubled, and the mate on h8 could not be stopped. `[C8 L238]`
-- The lesson: check every capture, because one of them can be winning, while another is only a pawn. `[C8 L238]`
-- Three checks were on the board: the rook check on g1, the knight capture on h4 and one more. `[C8 L256]`
-- The rook check on g1 was dropped. The weakness on f3 was not exploitable, and Black could calm the position with a rook move. `[C8 L256]`
-- The knight capture on h4 was kept. It gave the knight and pulled the g-pawn away from g3. `[C8 L256]`
-- The pawn had to take, and that move opened the g-file for the black queen. `[C8 L256]`
-- The queen check on g4 came next, and the queen walked the king to g3 with checks. `[C8 L256]`
-- The rook mate on g1 ended the game. If the king went to h2 instead, the queen check on h3 or the rook check on h1 also mated. `[C8 L256]`
-- White was a piece down, so the transcript counts the material before the moves. `[C8 L259]`
-- The knight check on f5 was dropped. Black had calm answers like a knight to d3, and White had no time to build a threat. `[C8 L259]`
-- The queen capture on g5 was kept. It gave the queen and opened the f-file for the rook. `[C8 L259]`
-- The pawn had to take, and the rook check on f7 was the point of the capture. `[C8 L259]`
-- The king had to take the knight on h6, and that put it on the h-file next to the rook. `[C8 L259]`
-- The rook mate on h7 finished the game. The transcript calls the capture an opening move for the rook. `[C8 L259]`
-- Two checks were on the board, and the transcript dropped both. `[C8 L260]`
-- The captures were next, and the knight capture on e5 won a piece for nothing. `[C8 L260]`
-- The transcript counts the material: even if the knight is lost later, White stays the exchange up. `[C8 L260]`
-- Black's best try was the queen check on a5. The bishop block on d2 answered the check and attacked the queen at the same time. `[C8 L260]`
-- The black bishop took the queen on d1, and the bishop took the queen on a5. `[C8 L260]`
-- The bishop check on b5 was mate, because the king had no square on the eighth rank. `[C8 L260]`
-- No checks were on the board, so the transcript went straight to the captures. `[C8 L261]`
-- The queen capture was dropped. It lost the queen for nothing and no follow up was there. `[C8 L261]`
-- The knight capture on d6 was tested. It weakened b6, but that square was protected, so nothing was won. `[C8 L261]`
-- The bishop capture on b6 was kept. It made a weakness on the king's squares and it opened the queen's diagonal. `[C8 L261]`
-- The knight then took on d6 and attacked the queen, so the replies were limited. `[C8 L261]`
-- The knight check on e8 forked the king and the queen, and the transcript calls this the crusher of the position. `[C8 L261]`
-- A forced sequence starts with a capture that the opponent cannot refuse. `[C8 L282]`
-- Rxg7+ forces Kxg7 (the king has no better). `[C8 L282]`
-- Bh6+ drags the king out of the cage. `[C8 L282]`
-- After Kxh6, Qh4+ and Qh7# mate. `[C8 L282]`
-- After Kg8 or Kh8, Qxf8# mates on the killer common square f8. `[C8 L282]`
-- A check that drags the king out can open a mating net. `[C8 L282]`
-- Bxf7+ is really forcing; Kxf7 loses to Ng5+ Kf6 Nd5#. `[C8 L306]`
-- If Kf8, Ne6 wins the queen (weakness of the last move). `[C8 L306]`
-- If Ke8 or Kf8, the e6 square is used to win the queen. `[C8 L306]`
-- At minimum, white has a big advantage (pawn plus shattered king). `[C8 L306]`
-- f7 is always a vulnerable square. `[C8 L306]`
-- A check that wins material in all variations is very strong. `[C8 L306]`
-- Rxh7+ Kxh7 Qh4+ mates. `[C8 L330]`
-- Rxh7+ liberates the h file. `[C8 L330]`
-- A check that liberates a file is very strong. `[C8 L330]`
-- The king is in a cage; the checks are forced. `[C8 L330]`
-- Qh4+ is the final blow. `[C8 L330]`
-- The opponent resigned. `[C8 L330]`
-- Qxd8 Qxd8 Rf8+ Kg7 R1f7+ mates next move. `[C8 L350]`
-- Qxd8 creates a weakness of the last move (d8). `[C8 L350]`
-- Rf8+ is the follow up. `[C8 L350]`
-- A capture that creates a weakness is very strong. `[C8 L350]`
-- Qxe5 Qc8 Qxf6 wins material. `[C8 L351]`
-- Qxe5 is a capture that creates a weakness. `[C8 L351]`
-- Qxf6 is the follow up. `[C8 L351]`
-- Rxa4 Bxa4 Qf5 wins material. `[C8 L352]`
-- Rxa4 removes the defender of a4. `[C8 L352]`
-- Qf5 is the follow up. `[C8 L352]`
-- A capture that removes a defender is very strong. `[C8 L352]`
-- Rxg7+ Nxg7 Qf7+ Kh8 Qf8+ Rxf8 Rxf8++ mates. `[C8 L366]`
-- Rxg7+ creates a weakness of the last move (g7). `[C8 L366]`
-- Rxf8++ is the final blow. `[C8 L366]`
-- Rxe3 wins (2.fxe3 Qxg5 or 2.Qxe3 Bf4) (black to play). `[C8 L369]`
-- Rxe3 exploits a downside of the last move (loose rook). `[C8 L369]`
-- Bf4 is the follow up. `[C8 L369]`
-- A capture that exploits a downside is very strong. `[C8 L369]`
-- The king is in a cage; the threat is forced. `[C8 L369]`
-- Qxd7+ Rxd7 Nc7+ Rxc7 Rd8++ mates. `[C8 L377]`
-- Qxd7+ creates a weakness of the last move (d7). `[C8 L377]`
-- Rd8++ is the final blow. `[C8 L377]`
-- Nxf7 Kxf7 Bxg6+ Kg8 Bf7+ Kxf7 Qh5+ Kg8 Qg6+ Bg7 Qxg7++ mates. `[C8 L383]`
-- Nxf7 is a capture that creates a weakness. `[C8 L383]`
-- Qxg7++ is the final blow. `[C8 L383]`
-- Qxd5 exd5 exd6+ (any) dxc7 wins material. `[C8 L384]`
-- Qxd5 is a capture that creates a weakness. `[C8 L384]`
-- dxc7 is the final blow. `[C8 L384]`
-- Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ (black to play). `[C8 L386]`
-- Nxd5 is a capture that creates a weakness. `[C8 L386]`
-- Bxd2+ is the final blow. `[C8 L386]`
-- Nxh6+ gxh6 Qxh6 Rxf1+ Rxf1 Nf8 Bf7++ mates. `[C8 L387]`
-- Nxh6+ is a check that liberates a file. `[C8 L387]`
-- Bf7++ is the final blow. `[C8 L387]`
-- Qxf7+ Rxf7 Rxc8+ Bd8 Rxd8++ mates. `[C8 L389]`
-- Qxf7+ is a check that creates a weakness. `[C8 L389]`
-- Rxd8++ is the final blow. `[C8 L389]`
-- A check that creates a weakness is very strong. `[C8 L389]`
-- Bxf2 Qxd7 Ne3+ Kxf2 Nxd1+ Qxd1 Rxd1 (black to play). `[C8 L390]`
-- Bxf2 is a capture that creates a weakness. `[C8 L390]`
-- Rxd1 is the final blow. `[C8 L390]`
-- Rxe7 Nd5 Rxe6+ Nxb4 Bd6+ Kf7 (3...Kg8 Re8+ Kf7 Re7+ Kg8 Bxb4) 4.Re7+ Kg8 5.Bxb4 wins. `[C8 L392]`
-- Rxe7 is a capture that creates a weakness. `[C8 L392]`
-- Bxb4 is the final blow. `[C8 L392]`
-- Rxg3+ Kxg3 Rg6+ Kf2 Qc2+ (black to play). `[C8 L395]`
-- Rxg3+ is a check that creates a weakness. `[C8 L395]`
-- Qc2+ is the final blow. `[C8 L395]`
-- Bxh3 Qxh3 Ng4+ Kg2 Ne3+ Kh2 Nxf1+ Qxf1 Rf8 Qe1 Rf2+ Qxf2 Bxf2 wins (black to play). `[C8 L396]`
-- Bxh3 is a capture that creates a weakness. `[C8 L396]`
-- Bxf2 is the final blow. `[C8 L396]`
-- Bxf5 exf5 Rxe8 (or 1...Qxf5 Qxh6+ Kf7 Rf3) wins. `[C8 L397]`
-- Bxf5 is a capture that creates a weakness. `[C8 L397]`
-- Rxe8 is the final blow. `[C8 L397]`
-- Rxg6 Qxg6 Rg3 Qb1+ Kh2 Rg8 Qh5+ Rg6 Qxh7+ Kf8 Qe7+ Kg8 Qe8+ Kh7 Qh8++ mates. `[C8 L398]`
-- Rxg6 is a capture that creates a weakness. `[C8 L398]`
-- Qh8++ is the final blow. `[C8 L398]`
-- Rxa3 Qxa1+ Rb1 Re1+ mates (black to play). `[C8 L402]`
-- Rxa3 is a capture that creates a weakness. `[C8 L402]`
-- Re1+ is the final blow. `[C8 L402]`
-- Qxf7+ Kxf7 Bd5+ Kg6 Bf7++ mates. `[C8 L404]`
-- Rxc1 Qxc1 Bxe6+ Kh8 Bxg7+ Kxg7 Qf7+ Kh8 Qf6++ mates. `[C8 L408]`
-- Rxc1 is a capture that creates a weakness. `[C8 L408]`
-- Qf6++ is the final blow. `[C8 L408]`
-- Qxf4 Bxf4 Rxh5 gxh5 Rxh5 (white soon mates on h8). `[C8 L409]`
-- Qxf4 is a capture that creates a weakness. `[C8 L409]`
-- Rxh5 is the final blow. `[C8 L409]`
-- Bxc3 bxc3 g5 Nh3 Rxe2 wins a piece (black to play). `[C8 L411]`
-- Bxc3 is a capture that creates a weakness. `[C8 L411]`
-- Rxe2 is the final blow. `[C8 L411]`
-- Qxf3+ gxf3 Rh1+ Kg2 R8h2+ Kg3 Rh3+ Kg2 R1h2+ (black to play). `[C8 L413]`
-- Qxf3+ is a check that creates a weakness. `[C8 L413]`
-- R1h2+ is the final blow. `[C8 L413]`
-- Qxg2+ Qxg2 Ng3+ hxg3 Rh8++ mates (black to play). `[C8 L416]`
-- Qxg2+ is a check that creates a weakness. `[C8 L416]`
-- Rh8++ is the final blow. `[C8 L416]`
-- Rxg7 Bxg7 Rxh6+ Bxh6 Qxh6++ mates. `[C8 L417]`
-- Rxg7 is a capture that creates a weakness. `[C8 L417]`
-- Qxh6++ is the final blow. `[C8 L417]`
-- Rxd6 Bxd6 Qg7++ mates. `[C8 L420]`
-- Rxd6 is a capture that creates a weakness. `[C8 L420]`
-- Qg7++ is the final blow. `[C8 L420]`
-- Rxe4+ fxe4 Bg4++ mates (black to play). `[C8 L421]`
-- Rxe4+ is a check that creates a weakness. `[C8 L421]`
-- Bg4++ is the final blow. `[C8 L421]`
-- Qxf1+ Kxf1 Ra1+ Qc1 b2 wins material (black to play). `[C8 L425]`
-- Qxf1+ is a check that creates a weakness. `[C8 L425]`
-- Ra1+ is the follow up. `[C8 L425]`
-- Qxg7 Kxg7 Nxd7 Kg8 Nf6+ Kf7 Nd5+ Kg8 Nxc7 wins (white to play). `[C8 L426]`
-- Qxg7 is a capture that creates a weakness. `[C8 L426]`
-- Nxd7 is the follow up. `[C8 L426]`
-- Rxe7 Kxe7 Re1 wins (white to play). `[C8 L430]`
-- Re1 is the follow up. `[C8 L430]`
-- Nxf6+ Nxf6 Rxf6 Qxf6 Re8+ Rxe8 Qxe8+ Bf8 Qxd7 wins (white to play). `[C8 L431]`
-- Nxf6+ is a check that creates a weakness. `[C8 L431]`
-- Rxf6 is the follow up. `[C8 L431]`
-- Bxh6 gxh6 Qxh6+ Bxh6 Rg7+ Kh8 Rxh6++ mates (white to play). `[C8 L434]`
-- Bxh6 is a capture that creates a weakness. `[C8 L434]`
-- Rxh6++ is the final blow. `[C8 L434]`
-- Bxd7 Bxd7 Rxd7 Qxd7 Nf6+ gxf6 Rg1+ wins (white to play). `[C8 L435]`
-- Bxd7 is a capture that creates a weakness. `[C8 L435]`
-- Rg1+ is the follow up. `[C8 L435]`
-- Qxd4 Qxd4 Nf5 wins (white to play). `[C8 L436]`
-- Qxd4 is a capture that creates a weakness. `[C8 L436]`
-- Nf5 is the follow up. `[C8 L436]`
-- Rxa4 bxa4 Nxf3+ wins material (black to play). `[C8 L439]`
-- Rxa4 is a capture that creates a weakness. `[C8 L439]`
-- Nxf3+ is the follow up. `[C8 L439]`
-- Qxd7 Rxd7 Re8+ Kh7 Rcc8 Rd8 Rexd8 wins (white to play). `[C8 L441]`
-- Qxd7 is a capture that creates a weakness. `[C8 L441]`
-- Rexd8 is the follow up. `[C8 L441]`
-- Rxg5+ hxg5 h6+ Kxh6 Qh8+ Rh7 Qxh7++ mates (white to play). `[C8 L452]`
-- Rxg5+ is a check that creates a weakness. `[C8 L452]`
-- Qxh7++ is the final blow. `[C8 L452]`
-- Qxb7+ Kxb7 Bxd7+ Ka8 Rxb8+ Kxb8 Rb1+ Ka8 Bc6 mates (white to play). `[C8 L454]`
-- Qxb7+ is a check that creates a weakness. `[C8 L454]`
-- Bc6 is the final blow. `[C8 L454]`
-- Qxf4 wins a piece (2.exf4 Rh1 mate) (black to play). `[C8 L458]`
-- Rh1 is the follow up. `[C8 L458]`
-- Qxe4 Rxe4 Bxe4 Qe2 Rd1+ Qxd1 Nf2+ wins (black to play). `[C8 L460]`
-- Qxe4 is a capture that creates a weakness. `[C8 L460]`
-- Nf2+ is the final blow. `[C8 L460]`
-- Qxd5 Bxd5 (2.Qf3 Qxf3 3.Bxf3 Bxf3) Bxd5 and mates on h1 (black to play). `[C8 L463]`
-- Bxd5 is the follow up. `[C8 L463]`
-- Qxh7+ Kxh7 2.hxg7+ Bh5 3.g8=Q+ Rxg8 4.Rxh5++ mates (white to play). `[C8 L464]`
-- Qxh7+ is a check that creates a weakness. `[C8 L464]`
-- Rxh5++ is the final blow. `[C8 L464]`
-- Bxh2 wins (2.Kxh2 Rh6+ 3.gxh6 Rh5++) (black to play). `[C8 L466]`
-- Bxh2 is a capture that creates a weakness. `[C8 L466]`
-- Rh5++ is the final blow. `[C8 L466]`
-- The king is in a cage; the replies are forced. `[C8 L466]`
-- Rxg7 Kxg7 2.Qg4+ (2...Kh8 3.Bxf6+ Bxf6 4.Qh5) wins (white to play). `[C8 L468]`
-- Qg4+ is the follow up. `[C8 L468]`
-- Rxg5+ Nxg5 2.Ng3+ Ke5 3.f4++ mates (white to play). `[C8 L469]`
-- f4++ is the final blow. `[C8 L469]`
-- Qxf7+ Bxf7 2.Rfxf7+ Kxg6 3.Rg7+ Kh5 4.Rxh7+ Kg6 5.Rcg7++ mates (white to play). `[C8 L471]`
-- Rcg7++ is the final blow. `[C8 L471]`
+- Lecture 46: A pawn in front of the king is a wall. Take it, and the wall is gone. The capture can be a sacrifice, and the file it opens is the payment. In the transcript the rook took the pawn with check, and the file opened. A pawn move by the defender can also open the line you need. Look at the squares the capture opens, not only at the material it wins. The mate often needs one more move after the pawn goes. Procedure: Find the pawn that blocks your line. Find the forcing move that removes it. Play the reply and look at the new line. Find the check that uses the line. Count the king's squares. Mate. Tips: A pawn capture can be worth more than the piece given. The file behind the pawn is the real target. A defending pawn move can open your line. Look at the pawns in front of the king first. Use it: Your rook cannot reach the king: find the pawn in the way. A pawn stands in front of the king: take it with check. Your bishop needs a diagonal: find the pawn that blocks it. The opponent must recapture: look at the file. Limit: Taking the pawn is not always right. The recapture can open a line for the opponent, and the pawn can be poisoned. The transcript's captures are checks with forced replies. When the reply is free, the capture has to be calculated like any other move. `[C8 L46]`
+- Lecture 53: A check can open a line for another piece. The check is the tool, and the mate is the point. In the transcript the rook took on h6, and the pawn that recaptured opened a diagonal. After the recapture, the queen check on e5 was mate. So the first check is not the win. It is the move that makes the win. Check the checks again after the recapture, and look at the new lines. A pawn that takes always changes the diagonals. Procedure: Play the check and the recapture. Name the lines that the recapture opens. List the checks on those lines. Play the one that covers the king's squares. Confirm the mate. Play it. Tips: A recapture opens lines. That is where the mate hides. The first check can be a preparation. Look at the long diagonal after a pawn moves. Confirm the mate before you play it. Use it: Your check is taken by a pawn: look at the diagonals. Your queen has no line: open one with a sacrifice. The mate is one move away: find the check that opens it. A pawn stands in the way: give a piece for it. Limit: Opening a line can open it for both sides, and the sacrifice can be refuted by a recapture that helps the defender. The transcript's line is forced at every move. When the opponent has a choice, the opened line may not be yours. `[C8 L53]`
+- Lecture 131: The queen checks did nothing. The queen capture on g8 did not make a weakness that could be used. The rook capture on g8 was the move. It forced the recapture and left f6 weak. The queen check on f6 then used that weakness, and the pawn move with it opened the long diagonal. The bishop check on g7 was mate. So one capture gave a weakness and a liberation at the same time. Follow the spices: the weakness names the check, and the check names the mate. Procedure: List the checks and drop the ones with no weakness behind them. Play the capture with check. Name the square that is weak after the recapture. Use the diagonal the pawn move opens. Tips: A capture with check leaves a weak square. A pawn that takes opens a diagonal. The bishop mates on the long diagonal. Two steps: the weakness, then the mate. Use it: Checks do nothing: try the capture with check. The mop-up is slow: find the mate. Limit: Opening the long diagonal can open it for the defender's bishop too, and the weak square may be guarded. The transcript's line mates at once. When the recapture guards f6, the capture is a trade. `[C8 L131]`
+- Lecture 155: Several checks were on the list. Most were dropped, because the weakness they made could not be reached, and the position looked lost. The queen capture on c3 was the move. It took the defender of e4, so e4 became weak. The king had to take, and the knight check on e4 was mate. The capture had also taken the escape square d2. So one capture removed a defender and an escape square at the same time. When the king went to c1 instead, the queen check on a3 won more material, and the position was winning anyway. So a winning move is not the end. Look for the stronger follow-up. Procedure: List the checks and drop the ones with an unreachable weakness. Find the capture that takes a defender near the king. Name the squares it defended, including the escape squares. Play the forced reply. Mate or win material with the next check. Tips: A defender can also be an escape square. A capture can take both jobs away. One reply can mate and the other can lose material. Look for the stronger move after the strong one. Use it: A piece guards a square and an escape: take it. The king must take: mate with the knight. The king goes to the corner: check it. Limit: A capture near the king can be met by a piece that takes it, and the escape square may be covered again. The transcript's line mates on one reply and wins material on the other. Count both. `[C8 L155]`
+- Lecture 160: The queen was attacked. The rule is: do not panic, calculate. The bishop was already looking at the squares near the enemy king, so the checks came first, even the wild ones. The queen capture on h7 was a check, and it took the pawn in front of the king. That is liberation spice: the h-file and the square h8 opened. The king had to take. Then the rook check on h3 came, and the rook check on h8 was mate. So the capture made a killer square on h8, and the bishop and the rook used it. This kind of move is worth remembering for your own games. Procedure: Note that your queen is attacked and stay calm. Look at the squares your pieces already watch near the enemy king. List the checks, including the wild captures. Play the capture that opens a file or a diagonal. Follow with a check on the opened line. Tips: The king must take when the piece is defended. A piece already on the line helps the capture. Use it: A pawn in front of the king can go: take it with check. The file opens: put a rook on it. The square h8 is free: mate there. Limit: The king does not always have to take, and the opened line can be blocked. The transcript's line forces the take because the queen is protected. Check that the piece is defended. `[C8 L160]`
+- Lecture 166: The checks were few. The bishop capture on g2 and the queen capture on g2 were dropped, because nothing followed. The queen capture on h2 stayed. It took the pawn in front of the king and opened the h-file, so the square h1 became free. That is liberation spice. The king had to take, and the rook check on h4 was mate at once. So the only work was to see the liberation and to play the capture with confidence. The lesson is short but it is worth a lot: a capture in front of the king is a check and a door opener in one. The clearer the crack, the faster the move. Procedure: List the captures in front of the king. Drop the ones with no follow-up. Take the pawn that opens a file to the king. Look at the squares the opening makes free. Follow with a check on the new file. Mate there. Tips: The king must take when the piece is safe. The opened file gives a check. A simple mate is enough. Use it: The king must take: use the file it leaves. Two captures look alike: keep the one with spice. The mate is one move away: play it. Limit: The king need not take when the piece is not defended, and the file may be closed by a piece. The transcript's line forces the take. Check the defence of the capturing queen. `[C8 L166]`
+- Lecture 173: There were few checks, so the one check was easy to pick: the rook capture on b8. The bishop was won, and the enemy king was left in a cage. A king in a cage is locking spice that you can use. When the king took back, a new check was ready: the queen capture on e5. That capture broke the f-file open, so the rook check on f8 came. The enemy could only delay with the queen on e8, and the rook took it. So the first capture made the cage, and the second capture opened the file for the rook. Procedure: Take the only good check and keep the enemy king in the cage. Look for the capture that opens a file. Count what the enemy can throw in the way. Take the blocking piece. Mate on the file the capture opened. Tips: A king in a cage is spice you can use later. A capture that opens a file gives a new check. Take the piece that blocks the file. Use it: The king is in a cage: look at the files. The enemy blocks: take the blocker. Limit: The enemy need not take back, and the opened file may be closed by a piece you did not count. The transcript's line wins in each branch. Count the blockers on the file first. `[C8 L173]`
+- Lecture 193: Black had no check in the position. So the captures were listed: the knight capture on d1, the queen capture on c5 and the queen capture on d7. The queen capture on c5 did nothing. The queen was lost for no gain, so it was dropped. The queen capture on d7 was different. It took a rook and made a weakness of the last move: the first rank was weak. The enemy king was already in a cage. That spice was in the position before the move, and the capture made it deadly. So the rook check on b1 followed, the enemy blocked on d1, and the rook took on d1 for mate. The enemy could refuse the trade, but then it lost the rook and the game on material. So the capture won in both cases. Procedure: With no checks, list the captures. Drop the captures that lose the piece for nothing. Take the capture that removes a defender and makes a weak line. Use the cage that is already there. Follow with the check on the weak line. Take the blocking piece for mate. Tips: A capture can make a weakness, not only win material. Look at the line the capture opens. Count both answers: the trade and the refusal. Use it: You have no checks: look at the captures. The king has one escape: cover it. The enemy must block: take the blocker. Limit: The mate needs the enemy to take the queen. If the enemy refuses, there is no mate, and black must win with the extra material. Count that line too before you say the position is won. `[C8 L193]`
+- Lecture 198: White already had a lock on the enemy king: the bishops and the queen took escape squares away. The checks on offer, the bishop check on e7 and the queen checks on d7 and e8, added nothing. The captures also failed. The queen capture lost the lock, because the enemy bishop or queen took back, so the attack was gone. So a major threat was tried: an attack on the enemy queen. The pawn move to g4 and the queen move to g4 weakened the white king, so they were dropped. The bishop move to g6 was different. The bishop attacked the enemy queen on h5, and it left the square d3, so the d-file was open for the rook. That is liberation: the road block on the d-file was taken away. So the rook came to d1 with check, and the enemy could only block. The bishop blocked on d7, and the white queen took it for mate. The queen on a4 used the file the bishop had opened. Procedure: Name the spice you already have, and keep it. Drop the checks and the captures that lose it. Look for a major threat: attack on the enemy queen. Choose the move that does a second job: it opens a file. Follow with the check on that file. Mate on the square where the enemy must block. Tips: A move with two jobs is worth a lot. Your bishop can block your own rook's file. An attack on the queen wins a tempo. The piece that blocks the file becomes the target. Use it: Your checks add nothing: attack the queen. The rook can check on the file: play it. Limit: The mate needs the enemy to block on d7 or to take the bishop on g6. Black has other moves, such as a bishop to d7 at once or a bishop to d4, and then the win is slower. Count those lines before you call it forced. `[C8 L198]`
+- Lecture 226: Two checks were on the board: the knight check on f2 and the knight check on g3. Not every check is equally good, so the spice of each was tested. The knight check on f2 had little spice. The enemy bishop took the knight, and the enemy had a defensive square of its own. That move also made a weakness on the back rank, but the weakness could not be used: the squares d1 and f1 were covered. The knight check on g3 was different. The knight left g3, so a pawn moved, and that freed the h-file. The road to the king was open. With the h-file open, the rook check on h5 was a simple mate. So the second check was the crushing one, and the spice was liberation: the pawn's move opened the file. Procedure: List the checks. Test each one for the weakness it makes. Drop the checks whose weakness is covered. Find the check that moves a pawn and opens a file. Use the open file at once. Tips: A check that only weakens a covered square is not spice. A pawn move can open a whole file. The open file near the king is worth more than a piece. Compare two checks before you choose. Use it: Two knight checks: look at the pawns they leave behind. The file near the king opens: bring the rook. The rook reaches h5: mate. Limit: No board image came with this lecture, so the position could not be checked and no example is taken from it. The method above is what the lecture teaches. `[C8 L226]`
+- Lecture 232: Only one check was on the board: the knight capture on g6. It had to be tested, and the capture of a pawn was the start. The enemy could move the king to g7 and stay a pawn down, but that loses slowly. So the capture on g6 was assumed, to punish the knight. That capture had liberation spice: it opened access to h8. That gave a new check, the queen check on h6. If the king went to g8, the queen took on g6 with check and white picked up the knight and more material. If the knight went to h7 instead, the bishop took on h7. The enemy had to take back, and that made f8 weak: the queen went to f8 and the game was over. So the sacrifice worked. The knight on h7 could not defend enough, even though it gave a double attack. It was just short. Procedure: List the checks, even when there is only one. Look at the square your capture opens. Use the new check the capture creates. Count the material in each branch. Find the defender the enemy must use. Take that defender and mate. Tips: A capture with check can open a square you need. A defender who must give material is not a defender. Count the material in both branches, not only in one. Use it: One check only: test it, do not skip it. The enemy must take your piece: the square behind it gets weak. The double attack fails: win the material. `[C8 L232]`
+- Lecture 238: The queen check on h6 was dropped at once. It made no exploitable weakness. The rook capture on d6 was dropped too. It won a pawn, but it left Black many answers and the line became hard to calculate. The queen capture on g5 was kept, because it forced an answer. The transcript calls the forcing move a duty to yourself. After the capture, the king was still in a cage, and a new check appeared. The transcript noticed that a check would open the cage and so it was not played. The win came from a quiet move: the rooks were doubled, and the mate on h8 could not be stopped. The lesson: check every capture, because one of them can be winning, while another is only a pawn. Procedure: Check all the captures. Ask how many replies each capture leaves. Keep the capture that forces, drop the one that does not. Look for a mate in one as the threat. Set up the threat with a quiet move. Tips: A capture of a pawn can cost you the whole line. A forcing move limits the enemy's answers: that is its value. Do not open the cage around the king for free. A mate in one threat needs no sacrifice. Use it: Several captures: keep the one that forces. The king is in a cage: do not give it squares. A mate in one is there: double the pieces first. Limit: The bank position for puzzle id 681 was checked with python-chess. The black piece on g5 is a bishop and the black pawn on h7 cannot take it, so the capture and the recapture of the transcript do not exist there. No example comes from that id. `[C8 L238]`
+- Lecture 256: Three checks were on the board: the rook check on g1, the knight capture on h4 and one more. The rook check on g1 was dropped. The weakness on f3 was not exploitable, and Black could calm the position with a rook move. The knight capture on h4 was kept. It gave the knight and pulled the g-pawn away from g3. The pawn had to take, and that move opened the g-file for the black queen. The queen check on g4 came next, and the queen walked the king to g3 with checks. The rook mate on g1 ended the game. If the king went to h2 instead, the queen check on h3 or the rook check on h1 also mated. Procedure: List the checks and the captures. Drop the check with no exploitable weakness. Keep the capture that pulls a pawn off the king's square. Walk the king with queen checks. Mate with the rook on the open file. Tips: A quiet king square can be opened by a capture. A pawn that must take leaves the file behind it. One weak square is not a weakness if you cannot use it. The rook does the mate after the queen does the work. Use it: The king has a shield: take the piece that holds it. The pawn takes: use the open file. Limit: The bank's record for puzzle id 765 holds a different board. The FEN of that id sits one record back, in the record of puzzle 760, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L256]`
+- Lecture 259: White was a piece down, so the transcript counts the material before the moves. The knight check on f5 was dropped. Black had calm answers like a knight to d3, and White had no time to build a threat. The queen capture on g5 was kept. It gave the queen and opened the f-file for the rook. The pawn had to take, and the rook check on f7 was the point of the capture. The king had to take the knight on h6, and that put it on the h-file next to the rook. The rook mate on h7 finished the game. The transcript calls the capture an opening move for the rook. Procedure: Count the material before you choose a check. Drop the check that lets the enemy regroup. Keep the check that opens a file for your next piece. Follow the king onto the file. Mate with the piece on the open file. Tips: A piece down means only forcing moves are worth the time. A queen capture with check can open a file. The king that takes a piece can walk into a line. Calm answers are enough to refute a slow check. Use it: A capture opens a file: check the rook behind it. Limit: The bank's record for puzzle id 912 holds a different board. The FEN of that id sits one record back, in the record of puzzle 864, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L259]`
+- Lecture 260: Two checks were on the board, and the transcript dropped both. Each one gave Black a good answer. The captures were next, and the knight capture on e5 won a piece for nothing. The transcript counts the material: even if the knight is lost later, White stays the exchange up. Black's best try was the queen check on a5. The bishop block on d2 answered the check and attacked the queen at the same time. The black bishop took the queen on d1, and the bishop took the queen on a5. White was a piece up. The bishop check on b5 was mate, because the king had no square on the eighth rank. Procedure: Check the checks, and drop the ones with a good answer. Look at the captures, and find the one that wins material. Expect the enemy's best check, and answer it with a threat. Count the material in every branch. Tips: A capture that wins a piece must be tested before a slow check. A block can attack at the same time. Count the material even when your knight looks lost. Use it: A piece is loose: take it. The enemy checks: answer with a block that attacks. The king has no square: mate on the diagonal. Limit: The bank's record for puzzle id 1048 holds a different board. The FEN of that id sits one record back, in the record of puzzle 912, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L260]`
+- Lecture 261: No checks were on the board, so the transcript went straight to the captures. The queen capture was dropped. It lost the queen for nothing and no follow up was there. The knight capture on d6 was tested. It weakened b6, but that square was protected, so nothing was won. The bishop capture on b6 was kept. It made a weakness on the king's squares and it opened the queen's diagonal. The knight then took on d6 and attacked the queen, so the replies were limited. The queen had to go to c7. The knight check on e8 forked the king and the queen, and the transcript calls this the crusher of the position. Procedure: Drop the capture that loses the queen. Find the capture that makes a weakness near the king. Use the capture that attacks two pieces. Finish with the fork. Tips: A capture can attack the queen and open a line at once. A knight on the sixth rank is a fork machine. Evaluate the material before you give a piece. Use it: No checks: look at the captures. Two pieces attacked: the enemy has few replies. The queen must move: the knight check comes next. Limit: The bank's record for puzzle id 1104 holds a different board. The FEN of that id sits one record back, in the record of puzzle 1048, and the line runs there. The line ends with the fork, not with mate, so this example says fork, not mate. `[C8 L261]`
+- Lecture 282: A forced sequence starts with a capture that the opponent cannot refuse. Rxg7+ forces Kxg7 (the king has no better). Bh6+ drags the king out of the cage. After Kxh6, Qh4+ and Qh7# mate. After Kg8 or Kh8, Qxf8# mates on the killer common square f8. A check that drags the king out can open a mating net. Procedure: List checks; find the capture the opponent must take (Rxg7+). Play Rxg7+ Kxg7. Play Bh6+ to drag the king. Judge each branch to mate. Tips: Qh7# is the mate after the king is dragged to h6. Use it: The opponent's king is caged and one capture forces it out. A bishop can drag the king to a square your queen mates. A killer common square (f8) is already scanned. Every branch must be checked to mate. Limit: A capture that forces the king out only works if every escape is covered. If one branch lets the king slip, the capture loses material. The second example shows a forced capture that looked winning but one branch escaped. `[C8 L282]`
+- Lecture 306: Bxf7+ is really forcing; Kxf7 loses to Ng5+ Kf6 Nd5#. If Kf8, Ne6 wins the queen (weakness of the last move). If Ke8 or Kf8, the e6 square is used to win the queen. At minimum, white has a big advantage (pawn plus shattered king). f7 is always a vulnerable square. A check that wins material in all variations is very strong. Procedure: List checks; note Bxf7+ is really forcing. Play Bxf7+ Kxf7 Ng5+ Kf6 Nd5#. Follow Kf8: Ne6 wins the queen. Follow Ke8: use e6 to win the queen. Judge the final position: big advantage. Prefer the check that wins in all variations. Tips: Bxf7+ works because f7 is vulnerable. Use it: The opponent's king position is shattered. You want a big advantage. Limit: A check on f7 only works if every king reply loses. If the king can find a safe square, the check only spends time. The second example shows a Bxf7+ that looked winning but the king escaped. `[C8 L306]`
+- Lecture 330: Rxh7+ Kxh7 Qh4+ mates. Rxh7+ liberates the h file. A check that liberates a file is very strong. The king is in a cage; the checks are forced. Qh4+ is the final blow. The opponent resigned. Procedure: List checks; note Rxh7+ liberates the h file. Play Rxh7+ Kxh7 Qh4+. Judge the final position: mate. Prefer the check that liberates the file. Check every reply is forced. Verify the mate. Tips: Rxh7+ works because it liberates the h file. The king has no escape. Use it: A check can liberate a file (h file). The opponent's king is in a cage. A queen is ready for the final square. Limit: A check that liberates a file only works if the file really reaches the king. If the opponent can block or move the king, the check only spends time. The second example shows a liberation that looked winning but the opponent escaped. `[C8 L330]`
+- Lecture 350: Qxd8 Qxd8 Rf8+ Kg7 R1f7+ mates next move. Qxd8 creates a weakness of the last move (d8). Rf8+ is the follow up. A capture that creates a weakness is very strong. Procedure: List captures; note Qxd8 creates a weakness of the last move. Play Qxd8 Qxd8 Rf8+ Kg7 R1f7+. Judge the final position. Prefer the capture that creates the weakness. Tips: Qxd8 works because it creates a weakness of the last move. d8 is the killer square. Use it: A capture can create a weakness of the last move (d8). A rook is ready for the final square. Limit: A capture that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the capture only spends time. The second example shows a capture that looked like it created a weakness but the opponent escaped. `[C8 L350]`
+- Lecture 351: Qxe5 Qc8 Qxf6 wins material. Qxe5 is a capture that creates a weakness. Qxf6 is the follow up. Procedure: List captures; note Qxe5 creates a weakness. Play Qxe5 Qc8 Qxf6. Verify the gain. Tips: Qxe5 works because it creates a weakness. Qc8 is forced; Qxf6 wins material. A queen can win material. Use it: A capture can create a weakness. `[C8 L351]`
+- Lecture 352: Rxa4 Bxa4 Qf5 wins material. Rxa4 removes the defender of a4. Qf5 is the follow up. A capture that removes a defender is very strong. Procedure: List captures; note Rxa4 removes the defender of a4. Play Rxa4 Bxa4 Qf5. Prefer the capture that removes the defender. Tips: Rxa4 works because it removes the defender of a4. Bxa4 is forced; Qf5 wins material. A rook can remove a defender. Limit: A capture that removes a defender only works if the freed square really mates. If the king can escape or block, the capture only spends time. The second example shows a capture that looked winning but the opponent escaped. `[C8 L352]`
+- Lecture 366: Rxg7+ Nxg7 Qf7+ Kh8 Qf8+ Rxf8 Rxf8++ mates. Rxg7+ creates a weakness of the last move (g7). Rxf8++ is the final blow. Procedure: List captures; note Rxg7+ creates a weakness of the last move. Tips: Rxg7+ works because it creates a weakness of the last move. A rook can create a weakness. `[C8 L366]`
+- Lecture 369: Rxe3 wins (2.fxe3 Qxg5 or 2.Qxe3 Bf4) (black to play). Rxe3 exploits a downside of the last move (loose rook). Bf4 is the follow up. A capture that exploits a downside is very strong. The king is in a cage; the threat is forced. Procedure: List captures; note Rxe3 exploits a downside (loose rook). Prefer the capture that exploits the downside. Tips: Rxe3 works because it exploits a downside (loose rook). The rook is only defended by the bishop. Use it: A capture can exploit a downside (loose piece). A bishop is ready for the final square. Limit: A capture that exploits a downside only works if the downside is real. If the opponent can defend or move the king, the capture only spends time. The second example shows a capture that looked like it exploited a downside but the opponent escaped. `[C8 L369]`
+- Lecture 377: Qxd7+ Rxd7 Nc7+ Rxc7 Rd8++ mates. Qxd7+ creates a weakness of the last move (d7). Rd8++ is the final blow. Procedure: List captures; note Qxd7+ creates a weakness of the last move. Play Qxd7+ Rxd7 Nc7+ Rxc7 Rd8++. Tips: Qxd7+ works because it creates a weakness of the last move. Rxd7 is forced; Nc7+ Rxc7 Rd8++ mates. A queen can create a weakness. `[C8 L377]`
+- Lecture 383: Nxf7 Kxf7 Bxg6+ Kg8 Bf7+ Kxf7 Qh5+ Kg8 Qg6+ Bg7 Qxg7++ mates. Nxf7 is a capture that creates a weakness. Qxg7++ is the final blow. Procedure: List captures; note Nxf7 creates a weakness. Tips: Nxf7 works because it creates a weakness. A knight can create a weakness. Use it: A capture can create a weakness of the last move (f7). `[C8 L383]`
+- Lecture 384: Qxd5 exd5 exd6+ (any) dxc7 wins material. Qxd5 is a capture that creates a weakness. dxc7 is the final blow. Procedure: List captures; note Qxd5 creates a weakness. Play Qxd5 exd5 exd6+ (any) dxc7. Tips: Qxd5 works because it creates a weakness. Use it: A capture can create a weakness of the last move (d5). A pawn is ready for the final square. `[C8 L384]`
+- Lecture 386: Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ (black to play). Nxd5 is a capture that creates a weakness. Bxd2+ is the final blow. Procedure: List captures; note Nxd5 creates a weakness. Tips: Nxd5 works because it creates a weakness. Bxd8 is forced; Bb4+ Qd2 Bxd2+ wins material. `[C8 L386]`
+- Lecture 387: Nxh6+ gxh6 Qxh6 Rxf1+ Rxf1 Nf8 Bf7++ mates. Nxh6+ is a check that liberates a file. Bf7++ is the final blow. Procedure: List checks; note Nxh6+ liberates a file. Tips: Nxh6+ works because it liberates a file (h6). A knight can liberate a file. `[C8 L387]`
+- Lecture 389: Qxf7+ Rxf7 Rxc8+ Bd8 Rxd8++ mates. Qxf7+ is a check that creates a weakness. Rxd8++ is the final blow. A check that creates a weakness is very strong. Procedure: List checks; note Qxf7+ creates a weakness. Play Qxf7+ Rxf7 Rxc8+ Bd8 Rxd8++. Prefer the check that creates the weakness. Tips: Qxf7+ works because it creates a weakness. Rxf7 is forced; Rxc8+ Bd8 Rxd8++ mates. Use it: A check can create a weakness of the last move (f7). `[C8 L389]`
+- Lecture 390: Bxf2 Qxd7 Ne3+ Kxf2 Nxd1+ Qxd1 Rxd1 (black to play). Bxf2 is a capture that creates a weakness. Rxd1 is the final blow. Procedure: List captures; note Bxf2 creates a weakness. Tips: Bxf2 works because it creates a weakness (f2). Qxd7 is forced; Ne3+ Kxf2 Nxd1+ Qxd1 Rxd1 wins. A bishop can create a weakness. Use it: A capture can create a weakness of the last move (f2). `[C8 L390]`
+- Lecture 392: Rxe7 Nd5 Rxe6+ Nxb4 Bd6+ Kf7 (3...Kg8 Re8+ Kf7 Re7+ Kg8 Bxb4) 4.Re7+ Kg8 5.Bxb4 wins. Rxe7 is a capture that creates a weakness. Bxb4 is the final blow. Procedure: List captures; note Rxe7 creates a weakness. Tips: Rxe7 works because it creates a weakness. Use it: A capture can create a weakness of the last move (e7). `[C8 L392]`
+- Lecture 395: Rxg3+ Kxg3 Rg6+ Kf2 Qc2+ (black to play). Rxg3+ is a check that creates a weakness. Qc2+ is the final blow. Procedure: List checks; note Rxg3+ creates a weakness. Tips: Rxg3+ works because it creates a weakness. Kxg3 is forced; Rg6+ Kf2 Qc2+ wins. Use it: A check can create a weakness of the last move (g3). `[C8 L395]`
+- Lecture 396: Bxh3 Qxh3 Ng4+ Kg2 Ne3+ Kh2 Nxf1+ Qxf1 Rf8 Qe1 Rf2+ Qxf2 Bxf2 wins (black to play). Bxh3 is a capture that creates a weakness. Bxf2 is the final blow. Procedure: List captures; note Bxh3 creates a weakness. Tips: Bxh3 works because it creates a weakness. Use it: A capture can create a weakness of the last move (h3). `[C8 L396]`
+- Lecture 397: Bxf5 exf5 Rxe8 (or 1...Qxf5 Qxh6+ Kf7 Rf3) wins. Bxf5 is a capture that creates a weakness. Rxe8 is the final blow. Procedure: List captures; note Bxf5 creates a weakness. Play Bxf5 exf5 Rxe8. Tips: Bxf5 works because it creates a weakness (f5). exf5 is forced; Rxe8 wins. Use it: A capture can create a weakness of the last move (f5). `[C8 L397]`
+- Lecture 398: Rxg6 Qxg6 Rg3 Qb1+ Kh2 Rg8 Qh5+ Rg6 Qxh7+ Kf8 Qe7+ Kg8 Qe8+ Kh7 Qh8++ mates. Rxg6 is a capture that creates a weakness. Qh8++ is the final blow. Procedure: List captures; note Rxg6 creates a weakness. Tips: Rxg6 works because it creates a weakness. Use it: A capture can create a weakness of the last move (g6). `[C8 L398]`
+- Lecture 402: Rxa3 Qxa1+ Rb1 Re1+ mates (black to play). Rxa3 is a capture that creates a weakness. Re1+ is the final blow. Procedure: List captures; note Rxa3 creates a weakness. Tips: Rxa3 works because it creates a weakness (back rank). Qxa1+ is forced; Rb1 Re1+ mates. Use it: A capture can create a weakness of the last move (back rank). `[C8 L402]`
+- Lecture 404: Qxf7+ Kxf7 Bd5+ Kg6 Bf7++ mates. Procedure: Play Qxf7+ Kxf7 Bd5+ Kg6 Bf7++. Tips: Kxf7 is forced; Bd5+ Kg6 Bf7++ mates. `[C8 L404]`
+- Lecture 408: Rxc1 Qxc1 Bxe6+ Kh8 Bxg7+ Kxg7 Qf7+ Kh8 Qf6++ mates. Rxc1 is a capture that creates a weakness. Qf6++ is the final blow. Procedure: List captures; note Rxc1 creates a weakness. Tips: Rxc1 works because it creates a weakness. Use it: A capture can create a weakness of the last move (c1). `[C8 L408]`
+- Lecture 409: Qxf4 Bxf4 Rxh5 gxh5 Rxh5 (white soon mates on h8). Qxf4 is a capture that creates a weakness. Rxh5 is the final blow. Procedure: List captures; note Qxf4 creates a weakness. Play Qxf4 Bxf4 Rxh5 gxh5 Rxh5. Tips: Qxf4 works because it creates a weakness. Bxf4 is forced; Rxh5 gxh5 Rxh5 wins. Use it: A capture can create a weakness of the last move (f4). `[C8 L409]`
+- Lecture 411: Bxc3 bxc3 g5 Nh3 Rxe2 wins a piece (black to play). Bxc3 is a capture that creates a weakness. Rxe2 is the final blow. Procedure: List captures; note Bxc3 creates a weakness. Tips: Bxc3 works because it creates a weakness. Use it: A capture can create a weakness of the last move (c3). `[C8 L411]`
+- Lecture 413: Qxf3+ gxf3 Rh1+ Kg2 R8h2+ Kg3 Rh3+ Kg2 R1h2+ (black to play). Qxf3+ is a check that creates a weakness. R1h2+ is the final blow. Procedure: List checks; note Qxf3+ creates a weakness. Tips: Qxf3+ works because it creates a weakness. gxf3 is forced; Rh1+ Kg2 R8h2+ Kg3 Rh3+ Kg2 R1h2+ wins. Use it: A check can create a weakness of the last move (f3). `[C8 L413]`
+- Lecture 416: Qxg2+ Qxg2 Ng3+ hxg3 Rh8++ mates (black to play). Qxg2+ is a check that creates a weakness. Rh8++ is the final blow. Procedure: List checks; note Qxg2+ creates a weakness. Tips: Qxg2+ works because it creates a weakness. Qxg2 is forced; Ng3+ hxg3 Rh8++ mates. Use it: A check can create a weakness of the last move (g2). `[C8 L416]`
+- Lecture 417: Rxg7 Bxg7 Rxh6+ Bxh6 Qxh6++ mates. Rxg7 is a capture that creates a weakness. Qxh6++ is the final blow. Procedure: List captures; note Rxg7 creates a weakness. Play Rxg7 Bxg7 Rxh6+ Bxh6 Qxh6++. Tips: Rxg7 works because it creates a weakness. Bxg7 is forced; Rxh6+ Bxh6 Qxh6++ mates. `[C8 L417]`
+- Lecture 420: Rxd6 Bxd6 Qg7++ mates. Rxd6 is a capture that creates a weakness. Qg7++ is the final blow. Procedure: List captures; note Rxd6 creates a weakness. Play Rxd6 Bxd6 Qg7++. Tips: Rxd6 works because it creates a weakness. Bxd6 is forced; Qg7++ mates. Use it: A capture can create a weakness of the last move (d6). `[C8 L420]`
+- Lecture 421: Rxe4+ fxe4 Bg4++ mates (black to play). Rxe4+ is a check that creates a weakness. Bg4++ is the final blow. Procedure: List checks; note Rxe4+ creates a weakness. Tips: Rxe4+ works because it creates a weakness. fxe4 is forced; Bg4++ mates. Use it: A check can create a weakness of the last move (e4). `[C8 L421]`
+- Lecture 425: Qxf1+ Kxf1 Ra1+ Qc1 b2 wins material (black to play). Qxf1+ is a check that creates a weakness. Ra1+ is the follow up. Procedure: List checks; note Qxf1+ creates a weakness. Judge the final position: winning. Tips: Qxf1+ works because it creates a weakness. Kxf1 is forced; Ra1+ Qc1 b2 wins. Use it: A check can create a weakness of the last move (f1). `[C8 L425]`
+- Lecture 426: Qxg7 Kxg7 Nxd7 Kg8 Nf6+ Kf7 Nd5+ Kg8 Nxc7 wins (white to play). Qxg7 is a capture that creates a weakness. Nxd7 is the follow up. Procedure: List captures; note Qxg7 creates a weakness. Tips: Qxg7 works because it creates a weakness. Use it: A knight is ready for the final square. `[C8 L426]`
+- Lecture 430: Rxe7 Kxe7 Re1 wins (white to play). Re1 is the follow up. Tips: Kxe7 is forced; Re1 wins. `[C8 L430]`
+- Lecture 431: Nxf6+ Nxf6 Rxf6 Qxf6 Re8+ Rxe8 Qxe8+ Bf8 Qxd7 wins (white to play). Nxf6+ is a check that creates a weakness. Rxf6 is the follow up. Procedure: List checks; note Nxf6+ creates a weakness. Tips: Nxf6+ works because it creates a weakness. Use it: A check can create a weakness of the last move (f6). `[C8 L431]`
+- Lecture 434: Bxh6 gxh6 Qxh6+ Bxh6 Rg7+ Kh8 Rxh6++ mates (white to play). Bxh6 is a capture that creates a weakness. Rxh6++ is the final blow. Procedure: List captures; note Bxh6 creates a weakness. Tips: Bxh6 works because it creates a weakness. Use it: A capture can create a weakness of the last move (h6). `[C8 L434]`
+- Lecture 435: Bxd7 Bxd7 Rxd7 Qxd7 Nf6+ gxf6 Rg1+ wins (white to play). Bxd7 is a capture that creates a weakness. Rg1+ is the follow up. Procedure: List captures; note Bxd7 creates a weakness. Tips: Bxd7 works because it creates a weakness. `[C8 L435]`
+- Lecture 436: Qxd4 Qxd4 Nf5 wins (white to play). Qxd4 is a capture that creates a weakness. Nf5 is the follow up. Procedure: List captures; note Qxd4 creates a weakness. Tips: Qxd4 works because it creates a weakness. Qxd4 is forced; Nf5 wins. Use it: A capture can create a weakness of the last move (d4). `[C8 L436]`
+- Lecture 439: Rxa4 bxa4 Nxf3+ wins material (black to play). Rxa4 is a capture that creates a weakness. Nxf3+ is the follow up. Procedure: List captures; note Rxa4 creates a weakness. Tips: Rxa4 works because it creates a weakness. bxa4 is forced; Nxf3+ wins. Use it: A capture can create a weakness of the last move (a4). `[C8 L439]`
+- Lecture 441: Qxd7 Rxd7 Re8+ Kh7 Rcc8 Rd8 Rexd8 wins (white to play). Qxd7 is a capture that creates a weakness. Rexd8 is the follow up. Procedure: List captures; note Qxd7 creates a weakness. Tips: Qxd7 works because it creates a weakness. `[C8 L441]`
+- Lecture 452: Rxg5+ hxg5 h6+ Kxh6 Qh8+ Rh7 Qxh7++ mates (white to play). Rxg5+ is a check that creates a weakness. Qxh7++ is the final blow. Procedure: List checks; note Rxg5+ creates a weakness. Tips: Rxg5+ works because it creates a weakness. Use it: A check can create a weakness of the last move (g5). `[C8 L452]`
+- Lecture 454: Qxb7+ Kxb7 Bxd7+ Ka8 Rxb8+ Kxb8 Rb1+ Ka8 Bc6 mates (white to play). Qxb7+ is a check that creates a weakness. Bc6 is the final blow. Procedure: List checks; note Qxb7+ creates a weakness. Tips: Qxb7+ works because it creates a weakness. Use it: A check can create a weakness of the last move (b7). `[C8 L454]`
+- Lecture 458: Qxf4 wins a piece (2.exf4 Rh1 mate) (black to play). Rh1 is the follow up. `[C8 L458]`
+- Lecture 460: Qxe4 Rxe4 Bxe4 Qe2 Rd1+ Qxd1 Nf2+ wins (black to play). Qxe4 is a capture that creates a weakness. Nf2+ is the final blow. Procedure: List captures; note Qxe4 creates a weakness. Tips: Qxe4 works because it creates a weakness. Use it: A capture can create a weakness of the last move (e4). `[C8 L460]`
+- Lecture 463: Qxd5 Bxd5 (2.Qf3 Qxf3 3.Bxf3 Bxf3) Bxd5 and mates on h1 (black to play). Bxd5 is the follow up. Tips: Qxd5 wins (mates on h1). `[C8 L463]`
+- Lecture 464: Qxh7+ Kxh7 2.hxg7+ Bh5 3.g8=Q+ Rxg8 4.Rxh5++ mates (white to play). Qxh7+ is a check that creates a weakness. Rxh5++ is the final blow. Procedure: List checks; note Qxh7+ creates a weakness. Tips: Qxh7+ works because it creates a weakness. Use it: A check can create a weakness of the last move (h7). `[C8 L464]`
+- Lecture 466: Bxh2 wins (2.Kxh2 Rh6+ 3.gxh6 Rh5++) (black to play). Bxh2 is a capture that creates a weakness. Rh5++ is the final blow. The king is in a cage; the replies are forced. Procedure: List captures; note Bxh2 creates a weakness. Tips: Bxh2 works because it creates a weakness. Kxh2 is forced; Rh6+ gxh6 Rh5++ mates (or white loses a piece). Use it: A capture can create a weakness of the last move (h2). `[C8 L466]`
+- Lecture 468: Rxg7 Kxg7 2.Qg4+ (2...Kh8 3.Bxf6+ Bxf6 4.Qh5) wins (white to play). Qg4+ is the follow up. `[C8 L468]`
+- Lecture 469: Rxg5+ Nxg5 2.Ng3+ Ke5 3.f4++ mates (white to play). f4++ is the final blow. Tips: Nxg5 is forced; Ng3+ Ke5 f4++ mates. `[C8 L469]`
+- Lecture 471: Qxf7+ Bxf7 2.Rfxf7+ Kxg6 3.Rg7+ Kh5 4.Rxh7+ Kg6 5.Rcg7++ mates (white to play). Rcg7++ is the final blow. `[C8 L471]`
 
 ## [U138](../../unified-course/lessons/part-07/U138-calc-sacrifice-lock.md) Sacrifices that lock, drag and open: the queen and rook offers
 
