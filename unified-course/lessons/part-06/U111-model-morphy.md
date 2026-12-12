@@ -8,220 +8,43 @@
 
 **Merges 9 source lessons:** C10 L16 *The Opera Game, Move By Move*; C10 L36 *One Move Late, And The King Is Lost*; C10 L45 *The Same Pattern Again*; C10 L51 *Morphy Defends The Two Knights*; C10 L54 *The Move That Must Be Played*; C10 L60 *Angles To The King*; C10 L65 *The Immortal Game*; C10 L123 *The Opera Game And The Light Squares*; C10 L137 *The Published Game*
 
-## Rules to remember
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Keep the bishop that guards your weak squares. `[C10 L123]`
-2. A bishop without a counterpart attacks light squares for free. `[C10 L123]`
-3. Do not trade a bishop for a knight on f3. `[C10 L123]`
-4. The d-file and the b-file work together. `[C10 L123]`
-5. A published game is evidence, not proof. `[C10 L137]`
-6. A short draw is not analysis. `[C10 L137]`
-7. A knight on e4 needs a defender. `[C10 L137]`
-8. Understand the reason for a move before you copy it. `[C10 L137]`
+## Morphy against the Duke and Count: giving away the light bishop (course 10, lecture 16)
 
-## The concept, point by point
+1. 3...Bg4 was the first error: after 4.dxe5 Bxf3 5.Qxf3 dxe5 Black has given up the light-square bishop while the king stands on a light square, so f7 and b7 have one guard fewer and every White piece aimed at f7 gains value (f7 is guarded by the king alone before castling). 6.Bc4 develops with the threat 7.Qxf7 mate, a move that does the work of two; 7.Qb3 moves the queen a second time but is accepted because it hits f7 and b7 and forces 7...Qe7, blocking the bishop and delaying castling (accept a second queen move only to win time by a check or a threat). 8.Nc3 beats 8.Qxb7, because 8...Qb4+ would trade queens and the attack lives only while queens stay on (do not take a wing pawn while queens are on and your king is home). 9...b5 loses by force: 10.Nxb5 opens the a4-e8 diagonal and the uncastled king on e8 is the target of every piece. Method: before trading a bishop name the squares it guards next to your king and check the colour of your king's square; count the guards of f7 and b7 again after the trade and before you push a wing pawn; look for the developing move that makes a threat; a check on the diagonal to the king wins a move; against a lagging opponent open the centre first (if he plays ...Bg4 before castling, take on e5 and open the f-file); use one attacking piece to remove a defender and keep the queen for the last move; with his king on e8 aim every piece at e8, not the wing. Limit: ...Bg4 is a normal move when the bishop has no future and the king will castle short; here it was bad because Black kept the king on e8 and spent moves on the wing, so judge the trade after you know where the king will live. `[C10 L16]`
 
-1. The first error is 3...Bg4. After 4.dxe5 Bxf3 5.Qxf3 dxe5, Black has given up his light-square bishop while his king stands on a light square. `[C10 L16]`
-2. With that bishop gone, f7 and b7 have one guard fewer, so every White piece that looks at f7 gains value. `[C10 L16]`
-3. 6.Bc4 is a developing move with a threat: 7.Qxf7 is mate. A move that develops and threatens does the work of two moves. `[C10 L16]`
-4. 7.Qb3 moves the queen a second time, and the lecture accepts it because it hits f7 and b7 and forces 7...Qe7, which blocks the bishop and delays castling. `[C10 L16]`
-5. 8.Nc3 is better than 8.Qxb7, because 8...Qb4+ would trade queens. The attack lives only while the queens stay on the board. `[C10 L16]`
-6. 9...b5 loses by force. 10.Nxb5 opens the a4-e8 diagonal, and the king that never castled is the target of every piece. `[C10 L16]`
-7. In the Italian two knights, 5.0-0 and 6.Re1 are normal, and Black keeps the king on e8. `[C10 L36]`
-8. 8...Qh5 and 9...Be6 keep the queen in front. 10...Bb4 gives the bishop for nothing. `[C10 L36]`
-9. 11.Rxe6+ gives a rook for a bishop to open the e-file and the f-file. `[C10 L36]`
-10. 12.Nxe6 and 13.Nfg5 keep the queen busy, and 15.Nxg7+ drives the king to d7. `[C10 L36]`
-11. The king is walked to the eighth rank, and 23.Qc8+ removes the last defender. `[C10 L36]`
-12. 24.Nd7# is a smothered mate: the rook on c8 blocks its own king. `[C10 L36]`
-13. The game repeats the pattern of L44 [→U107]: a rook down, 5.d4 and 6.Qxf3, and the f-file open before the king moves. `[C10 L45]`
-14. 6...Bh6 is again the losing move; 6...d5 was the move, to hold f7 and open the bishop on c8. `[C10 L45]`
-15. 7.0-0 and 8.Bxf7+ are the same two moves as in the Conway game. `[C10 L45]`
-16. 10.Qxf4+ Kg6 and 12.Rf5 are the point: the rook joins the queen and the king is driven to h6. `[C10 L45]`
-17. 13.Nd2 and 14.Nf3 bring the last piece while the black queen takes on g5. `[C10 L45]`
-18. 21.Qg5# ends the game. The extra rook and the queen on g5 never save the king. `[C10 L45]`
-19. 6.d3 is the older move, and 6...h6 is the accurate answer: it hits the knight and keeps the bishop on c4 under pressure. `[C10 L51]`
-20. 7...e4 and 8...Nxc4 give a pawn for the attack. The lecture calls this a vicious gambit with real play for Black. `[C10 L51]`
-21. 11...Nh7 and 12...f5 put the knight on the kingside and open the f-file. `[C10 L51]`
-22. 14...Bxh2+ and 15...f4 bring the bishop and the pawn to the attack; 17...Nf3+ and 18...Qh4 are the point. `[C10 L51]`
-23. 19...Bxh3 and 21...Bf1+ remove the guard of g2 and drive the king. `[C10 L51]`
-24. 23...Rg6# is mate: the rook on f1 must take the bishop, and the rook on g6 mates alone. `[C10 L51]`
-25. After 6.e5, Black must play 6...d5. The lecture calls it a must: it gives central control and keeps the king safe enough. `[C10 L54]`
-26. 6...Ne4 was played, and the knight on e4 has no retreat. 7.Bd5 and 9.Bg5 pile up on it. `[C10 L54]`
-27. 10.Bxf6 and 11.Re1+ take the defender of the dark squares and put the rook on the e-file. `[C10 L54]`
-28. 13.Qh5+ and 17.Nxd6+ use the two diagonals to h5 and to d6 while the king is on d7. `[C10 L54]`
-29. 18.Be6+ and 19.Nxc8+ win the rook on c8 and leave the queen on d6. `[C10 L54]`
-30. 20.Qxd6# is mate: the knight on c8 covers b6 and the king has no square. `[C10 L54]`
-31. 4.Ng5 and 4...d5 are the two knights with a pawn sacrifice, which the lecture recommends for Black. `[C10 L60]`
-32. 7.dxc6 and 7...bxc6 give Black the bishop pair and an open b-file while White's king is still on e1. `[C10 L60]`
-33. 11.f4 was an inaccuracy; 11.d4 was better. The lecture says f4 gave Black a small edge for the pawn. `[C10 L60]`
-34. 11...exf3 and 12...Bd6 put the bishop on the b8-h2 diagonal and open the e-file for the rook. `[C10 L60]`
-35. 14.c4 was the losing move. 14.0-0 was needed to cut the angles to the king, and the lecture says the king was the whole problem. `[C10 L60]`
-36. 14...Ng4 and 16...Bg3+ use the h2 pawn, and 19...Bxh3 ends the game: the rook on h3 is lost and the king has no cover. `[C10 L60]`
-37. 3.Bc4 with 3...Qh4+ and 4...b5 is the Bryan countergambit. The lecture does not like 4...b5: it gives the bishop nothing and loses time. `[C10 L65]`
-38. 8.Nh4 was inaccurate; 8.Rg1 was the accurate move, to keep the g-file for the rook. `[C10 L65]`
-39. 9.Nf5 and 10.g4 keep the initiative, and 9...c6 made room for the bishop on c5. `[C10 L65]`
-40. 15.Bxf4 and 17.Nd5 give the pieces central squares while Black's pieces stay on the back rank. `[C10 L65]`
-41. 18...Bxg1 and 19...Qxa1 win both rooks, and White is still winning, because Black's pieces do not defend the king. `[C10 L65]`
-42. 21.Nxg7+ and 23.Be7# mate: 22.Qf6+ deflects the knight from e7, and the bishop mates alone. `[C10 L65]`
-43. 3...Bg4 took on f3 and gave White the bishop on f1 without a counterpart. `[C10 L123]`
-44. The lecture says 3...Nbd7 or 3...exd4 were the moves; both keep the light-square bishop. `[C10 L123]`
-45. 4.dxe5 Bxf3 5.Qxf3 dxe5 left the white queen on f3, looking at f7. `[C10 L123]`
-46. 5.Bc4 and 6.Qb3 hit f7, so 6...Qe7 was forced and Black never castled. `[C10 L123]`
-47. 7.Bg5 and 8.Nxb5 opened the b-file, and 9.Bxb5+ put the king on e8 under fire. `[C10 L123]`
-48. 14.Qb8+ Nxb8 15.Rd8# uses the light squares d7 and b8 together. `[C10 L123]`
-49. The game follows the Petrov Defence: 3.Nxe5 d6 4.Nf3 Nxe4. `[C10 L137]`
-50. Anand played 5.Nc3 Bf5 from a game Miles against Christiansen, a twenty move draw. `[C10 L137]`
-51. The lecture says that game was agreed drawn, so it is not a proof that the position is safe. `[C10 L137]`
-52. 6.Qe2 d5 7.d3 Nc6 8.dxe4 won the knight, because f5 and d5 left e4 without a defender. `[C10 L137]`
-53. Anand resigned after 8.dxe4; 7...Qe7 also loses to 8.Nd5. `[C10 L137]`
-54. The lecture says published games can carry an agenda, and you must check them yourself. `[C10 L137]`
+## Two knights: a one-move castling delay and a smothered mate (course 10, lecture 36)
 
-## Process: how to apply it
+2. In the Italian two knights 5.0-0 and 6.Re1 are normal while Black keeps the king on e8; 8...Qh5 and 9...Be6 keep the queen in front of the pieces (the queen on h5 is both target and guard), and 10...Bb4 gives the bishop for nothing. 11.Rxe6+ gives a rook for a bishop (a rook on e6 is worth a bishop) to open the e- and f-files; 12.Nxe6 and 13.Nfg5 keep the queen busy, 15.Nxg7+ drives the king to d7 (then check on g4), the king is walked to the eighth rank, the mating rank, 23.Qc8+ removes the last defender, and 24.Nd7# is a smothered mate with the rook on c8 blocking its own king. Method: castle when the position allows it even if a pawn is loose; count the moves lost by keeping the queen in front of your pieces; give a rook for a bishop (Rxe6+ with his king on e8) when it opens a file to the king; when you can check on g7, do it; use checks to drive the king to the eighth rank, take the defender of the mating square (Qc8+ when the king is boxed in) and look for the smothered mate when the king has no square. Limit: Black was a pawn up and could have castled at move 10; that one-move delay was enough, and the sacrifice on e6 works only because the king is still in the centre. `[C10 L36]`
 
-1. Before you trade a bishop, name the squares it guards next to your king. `[C10 L16]`
-2. Count the guards of f7 and b7 again after the trade. `[C10 L16]`
-3. Look for the developing move that also makes a threat. `[C10 L16]`
-4. Accept a second queen move only when it wins time by a check or a threat. `[C10 L16]`
-5. When your opponent is behind in development, open the centre first. `[C10 L16]`
-6. Use one attacking piece to remove a defender; keep the queen for the last move. `[C10 L16]`
-7. Castle when the position allows it, even if a pawn is loose. `[C10 L36]`
-8. Count the moves you lose by keeping the queen in front of your pieces. `[C10 L36]`
-9. Give a rook for a bishop when it opens a file to the king. `[C10 L36]`
-10. Use checks to drive the king to the eighth rank. `[C10 L36]`
-11. Take the defender of the mating square. `[C10 L36]`
-12. Look for the smothered mate when the king has no square. `[C10 L36]`
-13. Learn the pattern: f-file, Bxf7+, queen checks. `[C10 L45]`
-14. Give the bishop on f7 when the king must take. `[C10 L45]`
-15. Bring the rook to the fifth rank when the king is on h6. `[C10 L45]`
-16. Bring the last knight only when it is needed. `[C10 L45]`
-17. Keep the queen on the squares the king needs. `[C10 L45]`
-18. Count checks, not material. `[C10 L45]`
-19. Answer 6.d3 with h6 at once. `[C10 L51]`
-20. Take on c4 when the bishop is loose. `[C10 L51]`
-21. Put the knight on h7 to free the f-pawn. `[C10 L51]`
-22. Give the bishop on h2 to open the king. `[C10 L51]`
-23. Play Nf3+ when the queen can come to h4. `[C10 L51]`
-24. Count the guards of g2. `[C10 L51]`
-25. Play d5 when White pushes e5. `[C10 L54]`
-26. Do not put a knight on e4 without a retreat. `[C10 L54]`
-27. Take on f6 to remove the guard of the dark squares. `[C10 L54]`
-28. Check on the e-file with the rook. `[C10 L54]`
-29. Use both diagonals of the king. `[C10 L54]`
-30. Mate with the queen when the knight covers the escape square. `[C10 L54]`
-31. Take the pawn on d5 in the two knights. `[C10 L60]`
-32. Castle when the centre opens. `[C10 L60]`
-33. Cut the angles to your king before you take space. `[C10 L60]`
-34. Look at the diagonal of the bishop on d6. `[C10 L60]`
-35. Use the h2 pawn as a target, not a shield. `[C10 L60]`
-36. End the game with the bishop, not the queen. `[C10 L60]`
-37. Do not give checks that do not help your development. `[C10 L65]`
-38. Keep the g-file for the rook, not the knight. `[C10 L65]`
-39. Put the pieces on central squares. `[C10 L65]`
-40. Trade rooks for time when the king is in the centre. `[C10 L65]`
-41. Deflect the defender before you mate. `[C10 L65]`
-42. Mate with the bishop when the king has no square. `[C10 L65]`
-43. Keep the bishop that covers your weak colour. `[C10 L123]`
-44. Do not take on f3 with the bishop. `[C10 L123]`
-45. Look at f7 after the queen recaptures. `[C10 L123]`
-46. Bring the bishop to c4 with tempo. `[C10 L123]`
-47. Use the b-file when the queen is on b3. `[C10 L123]`
-48. Finish with the rook on d8. `[C10 L123]`
-49. Check a published line before you play it. `[C10 L137]`
-50. Count the defenders of a knight on e4. `[C10 L137]`
-51. Meet Bf5 with Qe2 and d3. `[C10 L137]`
-52. Do not trust a short draw as theory. `[C10 L137]`
-53. Calculate the recapture before you allow it. `[C10 L137]`
-54. Investigate, do not memorize. `[C10 L137]`
+## A rook down in the King's Gambit: the f-file pattern again (course 10, lecture 45)
 
-## Tips
+3. The game repeats the pattern of lecture 44: a rook down, 5.d4 and 6.Qxf3 with the f-file open before the king moves; 6...Bh6 is again the losing move and 6...d5 was the move, to hold f7 and open the c8 bishop. 7.0-0 and 8.Bxf7+ are the same two moves as in the Conway game (give the bishop on f7 when the king must take); 10.Qxf4+ Kg6 and 12.Rf5 are the point: the rook joins the queen, cuts the king off and drives it to h6, where it has three squares; 13.Nd2 and 14.Nf3 bring the last piece while the black queen takes on g5, and 21.Qg5# ends it, the extra rook and the queen never saving the king. Method: learn the pattern f-file, Bxf7+, queen checks, and when you know it play it faster (a known pattern is worth a piece; in the King's Gambit a rook down, open the f-file); with his king on g6 put the rook on f5, with it on h6 check on g5; bring the last knight only when needed, keep the queen on the squares the king needs, and count checks, not material (material matters after the king is safe). Limit: the pattern is not a forced win against correct defence, because 6...d5 and castling hold; it works against a king that stays in the centre and a rook that stays on a8. `[C10 L45]`
 
-1. f7 is guarded by the king alone before castling. `[C10 L16]`
-2. A check on the diagonal to the king wins a move. `[C10 L16]`
-3. Do not take a wing pawn while the queens are on and your king is home. `[C10 L16]`
-4. Count the defenders of f7 before you push a wing pawn. `[C10 L16]`
-5. A one-move delay in castling can cost the game. `[C10 L36]`
-6. The queen on h5 is a target and a guard. `[C10 L36]`
-7. A rook on e6 is worth a bishop. `[C10 L36]`
-8. The eighth rank is the mating rank. `[C10 L36]`
-9. A pattern you know is worth a piece. `[C10 L45]`
-10. The rook on f5 cuts the king off. `[C10 L45]`
-11. A king on h6 has three squares. `[C10 L45]`
-12. Material matters after the king is safe. `[C10 L45]`
-13. h6 is the move against d3. `[C10 L51]`
-14. The knight on h7 is not a bad piece. `[C10 L51]`
-15. Bxh2+ is a real sacrifice, not a check. `[C10 L51]`
-16. The rook on g6 mates with the king on g1. `[C10 L51]`
-17. d5 is the move that holds the centre. `[C10 L54]`
-18. A knight on e4 without support is a target. `[C10 L54]`
-19. Rxe1+ is a check that gains time. `[C10 L54]`
-20. Two diagonals of death: h5 and d6. `[C10 L54]`
-21. The pawn on c5 is not worth the king. `[C10 L60]`
-22. The king is the first priority, not space on the wing. `[C10 L60]`
-23. Bg3+ needs the pawn on h2. `[C10 L60]`
-24. Bxh3 ends the attack because the rook is trapped. `[C10 L60]`
-25. Underdevelopment is a king safety problem. `[C10 L65]`
-26. Qh4+ helps White, not Black. `[C10 L65]`
-27. Rg1 is the move, not Nh4. `[C10 L65]`
-28. Be7 mate needs the knight on f6 to be deflected. `[C10 L65]`
-29. Bg4 gave the bishop pair away. `[C10 L123]`
-30. Qxf3 hit f7 at once. `[C10 L123]`
-31. Qb3 forced Qe7. `[C10 L123]`
-32. Rd8# is the opera mate. `[C10 L123]`
-33. Nxe4 needed a defender. `[C10 L137]`
-34. Bf5 blocked the queen. `[C10 L137]`
-35. d3 and dxe4 won the knight. `[C10 L137]`
-36. The Miles game was a draw by agreement. `[C10 L137]`
+## Morphy's vicious gambit with Black: h6, f5 and the attack on g2 (course 10, lecture 51)
 
-## When to use it
+4. 6.d3 is the older move and 6...h6 the accurate answer, hitting the knight and keeping the c4 bishop under pressure; 7...e4 and 8...Nxc4 give a pawn for the attack, a vicious gambit with real play for Black (take on c4 when the bishop is loose). 11...Nh7 (not a bad piece here) and 12...f5 free the f-pawn and open the f-file; 14...Bxh2+, a real sacrifice and not just a check, and 15...f4 bring bishop and pawn to the attack, with 17...Nf3+ and 18...Qh4 the point (play Nf3+ when the queen can come to h4); 19...Bxh3 and 21...Bf1+ remove the guard of g2 and drive the king, and 23...Rg6# mates because the rook on f1 must take the bishop and the g6 rook mates alone against the king on g1. Method: answer 6.d3 with ...h6 at once; play ...f5 when you need the open f-file; give the bishop on h2 to open the king; count the guards of g2; with his king on g1 play ...Bxh3, and when you can check on f1, do it. Limit: White could have castled queenside after 12...f5, which the lecture says was the way to play; Morphy's attack needs the king to stay in the centre. `[C10 L51]`
 
-1. Your opponent plays ...Bg4 before castling: take on e5 and open the f-file. `[C10 L16]`
-2. You want to trade a bishop: check the colour of your king's square first. `[C10 L16]`
-3. Your queen can move twice: only for a check or a threat. `[C10 L16]`
-4. His king is on e8: aim every piece at e8, not at the wing. `[C10 L16]`
-5. His king is on e8: play Rxe6+. `[C10 L36]`
-6. You can check on g7: do it. `[C10 L36]`
-7. His king is on d7: check on g4. `[C10 L36]`
-8. The king is boxed in: play Qc8+. `[C10 L36]`
-9. You are a rook down in the King's Gambit: open the f-file. `[C10 L45]`
-10. His king is on g6: put the rook on f5. `[C10 L45]`
-11. His king is on h6: check on g5. `[C10 L45]`
-12. You know the pattern: play it faster. `[C10 L45]`
-13. You face 6.d3: play h6. `[C10 L51]`
-14. You need an open f-file: play f5. `[C10 L51]`
-15. His king is on g1: play Bxh3. `[C10 L51]`
-16. You can check on f1: do it. `[C10 L51]`
-17. Your opponent plays e5: play d5. `[C10 L54]`
-18. His knight is on e4: attack it with Bd5. `[C10 L54]`
-19. You can check on h5: do it. `[C10 L54]`
-20. His king is on d7: check on e6. `[C10 L54]`
-21. You play the two knights: play d5. `[C10 L60]`
-22. His king is on e1: play Ng4. `[C10 L60]`
-23. You can play Bg3+: do it. `[C10 L60]`
-24. His rook is on h3: take it. `[C10 L60]`
-25. You face Qh4+: play Kf1 and use the g-file. `[C10 L65]`
-26. You can play Rg1: do it. `[C10 L65]`
-27. His pieces are on the back rank: attack. `[C10 L65]`
-28. You can play Qf6+: mate follows. `[C10 L65]`
-29. You have pawns on dark squares: keep the light bishop. `[C10 L123]`
-30. The bishop is on g4: play Nbd7 or exd4. `[C10 L123]`
-31. The queen is on f3: defend f7. `[C10 L123]`
-32. The enemy king is on e8: use the d-file. `[C10 L123]`
-33. You saw a line in a game: check it yourself. `[C10 L137]`
-34. A knight sits on e4: count its defenders. `[C10 L137]`
-35. The bishop is on f5: play Qe2. `[C10 L137]`
-36. You have a short draw as a model: look for the agenda. `[C10 L137]`
+## The knight on e4 without a retreat and the two diagonals of death (course 10, lecture 54)
 
-## Limits, exceptions and contrary cases
+5. After 6.e5 Black must play 6...d5, which gives central control and keeps the king safe enough; instead 6...Ne4 was played, and an unsupported knight on e4 with no retreat is a target: 7.Bd5 and 9.Bg5 pile up on it. 10.Bxf6 removes the defender of the dark squares and 11.Re1+ puts the rook on the e-file with a check that gains time; 13.Qh5+ and 17.Nxd6+ use the two diagonals of death, to h5 and to d6, while the king is on d7; 18.Be6+ and 19.Nxc8+ win the c8 rook and leave the queen on d6, and 20.Qxd6# mates because the knight on c8 covers b6 and the king has no square. Method: play ...d5 when White pushes e5; do not put a knight on e4 without a retreat, and attack such a knight with Bd5; take on f6 to remove the guard of the dark squares; check on the e-file with the rook; use both diagonals of the king (check on h5 when you can; with his king on d7 check on e6); mate with the queen when the knight covers the escape square. Limit: 6...d5 and a later castle would have held; Black lost by 6...Ne4 and the slow f-pawn moves, not by the opening. `[C10 L54]`
 
-1. Trading a bishop is not always wrong. ...Bg4 is a normal move when that bishop has no future and the king will castle short. Here the trade was bad because Black then kept his king on e8 and spent moves on the wing. Judge the trade after you know where the king will live. `[C10 L16]`
-2. Black was a pawn up and could have castled at move 10. The lecture shows that the one move delay was enough. The sacrifice on e6 works only because the king is still in the centre. `[C10 L36]`
-3. The pattern is not a forced win against correct defence: 6...d5 and a castle hold. It works against a king that stays in the centre and a rook that stays on a8. `[C10 L45]`
-4. White could have castled queenside after 12...f5, and the lecture says that was the way to play. Morphy's attack needs the king to stay in the centre. `[C10 L51]`
-5. The lecture says 6...d5 and a later castle would have held. Black's position was lost by 6...Ne4 and the slow f-pawn moves, not by the opening. `[C10 L54]`
-6. Black was only a pawn up and the lecture says the game was not decided until 14.c4. 14.0-0 would have kept White in the game with a small edge for Black. `[C10 L60]`
-7. The lecture says Black was not lost after the opening; 4...b5 was the first poor move, and 7...Qg5 and 7...Nf6 wasted time. The mate came from Black's own back rank. `[C10 L65]`
-8. The lecture says the opera game is usually shown for the combination. It reads this game as a bishop-pair lesson, and it says the loss started with 4...Bg4, not with the final mate. `[C10 L123]`
-9. The lecture says Anand had prepared the line and both players were strong, so the fault was not carelessness. The draw in the model game was an agreement, and that changed the value of the moves. `[C10 L137]`
+## Two knights with 4.Ng5 d5: the king was the whole problem (course 10, lecture 60)
+
+6. 4.Ng5 d5 is the two knights with a pawn sacrifice the lecture recommends for Black (take the pawn on d5); 7.dxc6 bxc6 gives Black the bishop pair and an open b-file while White's king is still on e1. 11.f4 was an inaccuracy and 11.d4 better, f4 giving Black a small edge for the pawn; 11...exf3 and 12...Bd6 put the bishop on the b8-h2 diagonal and open the e-file. 14.c4 was the losing move: 14.0-0 was needed to cut the angles to the king, because the king, not wing space, is the first priority and a pawn on c5 is not worth the king. 14...Ng4 (with his king on e1) and 16...Bg3+ use the h2 pawn, which Bg3+ needs, and 19...Bxh3 ends the game because the rook on h3 is trapped and lost and the king has no cover. Method: castle when the centre opens; cut the angles to your king before taking space; watch the diagonal of the d6 bishop; use the h2 pawn as a target, not a shield; play Bg3+ when you can and take a rook on h3; end the game with the bishop, not the queen. Limit: Black was only a pawn up and the game was not decided until 14.c4; 14.0-0 would have kept White in the game with only a small edge for Black. `[C10 L60]`
+
+## The Bryan countergambit: checks that do not develop (course 10, lecture 65)
+
+7. 3.Bc4 Qh4+ 4...b5 is the Bryan countergambit; the lecture dislikes 4...b5, which gives the bishop nothing and loses time, and Qh4+ helps White, not Black (meet it with Kf1 and use the g-file). 8.Nh4 was inaccurate and 8.Rg1 accurate, keeping the g-file for the rook, not the knight; 9.Nf5 and 10.g4 keep the initiative while 9...c6 made room for the bishop on c5; 15.Bxf4 and 17.Nd5 put White's pieces on central squares while Black's stay on the back rank. 18...Bxg1 and 19...Qxa1 win both rooks, yet White is still winning because Black's pieces do not defend the king (underdevelopment is a king-safety problem); 21.Nxg7+, then 22.Qf6+ deflects the knight from e7 (the Be7 mate needs the f6 knight deflected) and 23.Be7# mates with the bishop alone. Method: do not give checks that do not help development; play Rg1 when you can; put the pieces on central squares and attack when his pieces are on the back rank; trade rooks for time when the king is in the centre; deflect the defender before you mate (when Qf6+ is possible, mate follows) and mate with the bishop when the king has no square. Limit: Black was not lost after the opening; 4...b5 was the first poor move, 7...Qg5 and 7...Nf6 wasted time, and the mate came from Black's own back rank. `[C10 L65]`
+
+## The Opera game read as a bishop-pair lesson (course 10, lecture 123)
+
+8. 3...Bg4 took on f3 and gave White the f1 bishop without a counterpart (Bg4 gave the bishop pair away); 3...Nbd7 or 3...exd4 were the moves, both keeping the light-square bishop. 4.dxe5 Bxf3 5.Qxf3 dxe5 left the queen on f3 hitting f7 at once; 5.Bc4 and 6.Qb3 hit f7 again, forcing 6...Qe7, and Black never castled; 7.Bg5 and 8.Nxb5 opened the b-file and 9.Bxb5+ put the king on e8 under fire; 14.Qb8+ Nxb8 15.Rd8#, the Opera mate, uses the light squares d7 and b8 together. Key rules: keep the bishop that covers your weak colour and guards your weak squares (with pawns on dark squares keep the light bishop); a bishop without a counterpart attacks those squares for free; do not trade a bishop for a knight on f3 (with the bishop on g4 play ...Nbd7 or ...exd4); after the queen recaptures on f3 look at and defend f7; bring the bishop to c4 with tempo; use the b-file when the queen is on b3, since the d-file and b-file work together, and with the enemy king on e8 use the d-file and finish with the rook on d8. Limit: the game is usually shown for the combination, but the lecture reads it as a bishop-pair lesson and says the loss started with ...Bg4, not with the final mate. `[C10 L123]`
+
+## Anand's Petrov loss: a published game is evidence, not proof (course 10, lecture 137)
+
+9. The game follows the Petrov Defence 3.Nxe5 d6 4.Nf3 Nxe4, and Anand played 5.Nc3 Bf5 from Miles against Christiansen, a twenty-move draw that was agreed, so it was not proof the position is safe (a short draw is not analysis and is not theory). 6.Qe2 d5 7.d3 Nc6 8.dxe4 won the knight because ...Bf5 blocked the queen and ...d5 left e4 without a defender; Anand resigned after 8.dxe4, and 7...Qe7 also loses to 8.Nd5. Published games can carry an agenda, so check them yourself. Method: check a published line before you play it and look for the agenda behind a short draw used as a model; count the defenders of a knight on e4, which needs one; meet ...Bf5 with Qe2 and d3; calculate the recapture before you allow it; investigate, do not memorize, and understand the reason for a move before you copy it. Limit: Anand had prepared the line and both players were strong, so the fault was not carelessness; the model draw was an agreement, and that changed the value of its moves. `[C10 L137]`
 
 ## Examples
 
