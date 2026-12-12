@@ -1376,215 +1376,59 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U138](../../unified-course/lessons/part-07/U138-calc-sacrifice-lock.md) Sacrifices that lock, drag and open: the queen and rook offers
 
-- Several checks existed. Two were dropped fast, because they gained nothing. `[C8 L67]`
-- The queen offer on d8 looked wild, and it created real weaknesses. `[C8 L67]`
-- The king was already in a cage, so a piece offer was cheap: the replies were few. `[C8 L67]`
-- The check that followed mated on the square the rook had left. `[C8 L67]`
-- The weakness of the last move is the strongest of the spices. `[C8 L67]`
-- A piece offer with check is easy to calculate, because the opponent has no time to plan. `[C8 L67]`
-- The rook capture on f7 was played, and the king had to take. `[C8 L124]`
-- That gave several checks. The rook check on f1 and the bishop check on g6 both looked dangerous, and both left the queen far from the king. `[C8 L124]`
-- The queen check on g6 was the best. The queen stood next to the king, so more escape squares were locked. `[C8 L124]`
-- The estimates were compared by the lock, not by the material. `[C8 L124]`
-- After the queen check, the checks ran to a mate in a few moves. `[C8 L124]`
-- So compare two winning lines by how close the queen is to the king. `[C8 L124]`
-- The checks were listed: the pawn check on e6, the queen check on g6 and the rook capture on g7. `[C8 L176]`
-- The rook capture on g7 was put first, because it takes a pawn with check. `[C8 L176]`
-- After the king took, two checks were ready: the knight check on h5 and the queen check on h5. `[C8 L176]`
-- The queen check was better. A queen near the king takes squares away and keeps the king in a cage. `[C8 L176]`
-- The queen check on h5 forced the king to f8, and the queen check on g8 was mate. `[C8 L176]`
-- So put your resources near the enemy king, and the winning move comes first. `[C8 L176]`
-- There were no checks. The one capture, the queen capture on d6, gave no spice that could be used. `[C8 L181]`
-- No queen attack and no mate in one were ready, so the next targets were the pieces of lower value in the enemy camp. `[C8 L181]`
-- The knight on d7 looked trapped, but the move was worth the calculation. `[C8 L181]`
-- The capture on e5 was the point. It attacked the queen and the rook at the same time, and if the pawn took, the d8 square opened. `[C8 L181]`
-- That opening gave a new capture: the queen capture on d8. The rook could not take back, so White won a pawn. `[C8 L181]`
-- So it is not only about mate. A small gain from a good tactic is enough. `[C8 L181]`
-- There were six checks, and one more that looked crazy: the rook check on h6. `[C8 L186]`
-- The pawn check on g6 was dropped. After the king went to h6, the pawn on h5 was taken, and nothing came of it. `[C8 L186]`
-- The rook check on h6 was kept. The pawn had to take on h6, and that put the pawn in front of the king, so the king was locked in the cage. `[C8 L186]`
-- The pawn check on g7 came, and the king had to go to h7. `[C8 L186]`
-- Then the pawn went to g8 and became a queen, and that was mate. `[C8 L186]`
-- So the crazy check was the only winning move, and it came from a simple endgame. `[C8 L186]`
-- Two checks were listed: the queen capture on h7 and the queen check on g7. `[C8 L227]`
-- The king had to take the queen, and then the knight check on f6 followed. `[C8 L227]`
-- But black had resources. Black could take the knight on d3 and remove the attacker, and that was enough to hold. `[C8 L227]`
-- Engines even found the queen capture on c2 as a counter. It freed several lines for black. `[C8 L227]`
-- So the queen sacrifice was not clear. In a real game with the enemy already pressing, an unclear sacrifice is a way to lose. `[C8 L227]`
-- The lesson: give the queen only when the line is clear. If the enemy still has a resource, keep the queen and look at the captures and threats. `[C8 L227]`
-- Several checks were on the board: the bishop capture on f7, the queen check on h8, the rook check on f8, and the queen check on g7. `[C8 L231]`
-- The bishop capture on f7 relieved the attack and created nothing. `[C8 L231]`
-- The queen check on h8 was taken by the king, and the square f8 was guarded by the rook. `[C8 L231]`
-- The rook check on f8 was different. The enemy rook could not take it, so the king had to leave. `[C8 L231]`
-- The queen then went to h8, and the bishop covered the square e7, so the king had no escape. `[C8 L231]`
-- So the rook check was crushing, and no long calculation was needed. `[C8 L231]`
-- Two checks were on the board: the rook capture on h7 and the rook check on g8. `[C8 L248]`
-- The rook capture on h7 was dropped. The bishop could take it, and the weakness on f7 was not exploitable. `[C8 L248]`
-- The rook check on g8 was kept. Only the rook could take, so the reply was forced. `[C8 L248]`
-- That capture put the black rook on g8, and the bishop check on f6 came at once. `[C8 L248]`
-- The only answer was the block on g7, and the bishop took it with check. `[C8 L248]`
-- The second bishop check was mate. The transcript calls the first move the maker of the weakness. `[C8 L248]`
-- The queen was also looking at the square g2, so the order of the checks mattered. `[C8 L250]`
-- The queen check on d8 was kept. The bishop had to take, so the queen bought the back rank with her life. `[C8 L250]`
-- The rook took on d8 with check, and the king walked to g7, then to h6. `[C8 L250]`
-- The transcript notes that the cage around the king was a spice that should not be thrown away, so the checks kept the king near the corner. `[C8 L250]`
-- The pawn check on f5 freed the bishop on e3, and the pawn block on g5 made the last square. `[C8 L250]`
-- The bishop mate on g5 finished the game. The queen was the first sacrifice and the bishop was the mate. `[C8 L250]`
-- Three checks were on the board: the queen check on b7, the queen check on a8 and the queen capture on c7. `[C8 L257]`
-- The queen capture on c7 was dropped. It gave the black rook the square c6, and no follow up was there. `[C8 L257]`
-- The queen check on a8 was dropped too. The king took the queen and nothing followed. `[C8 L257]`
-- The queen check on b7 was kept. The knight had to take, and that took the knight off the square c5. `[C8 L257]`
-- The knight check on c6 then came, the king went to a8, and the pawn capture on b7 opened the a-file. `[C8 L257]`
-- The rook mate on a7 ended the game. The transcript calls the first check the one that unlocks the rest. `[C8 L257]`
-- A piece can restrain your queen's access to a square. The bishop on g7 was blocking the queen from h7. `[C8 L271]`
-- A check that takes that piece liberates the queen. Bg7+ Kxg7 opens the h7 diagonal. `[C8 L271]`
-- The queen then checks on h7, and the king has no cover. Qxh7+ Kf8. `[C8 L271]`
-- A new check follows when the king moves. Qg8+ drives the king to e7. `[C8 L271]`
-- A loose pawn becomes a tactical liability. The pawn on d5 was hanging, and Nd5 mates. `[C8 L271]`
-- Visualization pressure is real: the line has several moves. See the complete guide to chess visualization. `[C8 L271]`
-- When many queen checks exist, test the one that liberates a piece. `[C8 L281]`
-- Qh1+ sacrifices the queen but opens the bishop's diagonal. `[C8 L281]`
-- The double check (after Kxh1 Nf2+) forces the king to move. `[C8 L281]`
-- Nh3# mates because the bishop covers the escape. `[C8 L281]`
-- An alternate (Nf2) also wins by liberating the bishop and queen. `[C8 L281]`
-- A check that is also a liberation is worth more than a check that is only a check. `[C8 L281]`
-- Qxh7+ Kxh7 Rh3+ Nh4 Rxh4+ Kg6 Rh6+ Kg5 f4+ Kxg4 Ne3++ mates (white to play). `[C8 L432]`
-- Qxh7+ is a check that creates a weakness. `[C8 L432]`
-- Ne3++ is the final blow. `[C8 L432]`
-- A check that creates a weakness is very strong. `[C8 L432]`
-- The king is in a cage; the checks are forced. `[C8 L432]`
-- The opponent resigned. `[C8 L432]`
+- Lecture 67: Several checks existed. Two were dropped fast, because they gained nothing. The queen offer on d8 looked wild, and it created real weaknesses. The rook that took the queen stopped guarding the squares it held. The king was already in a cage, so a piece offer was cheap: the replies were few. The check that followed mated on the square the rook had left. The weakness of the last move is the strongest of the spices. Order the checks by it. A piece offer with check is easy to calculate, because the opponent has no time to plan. Procedure: List the checks and drop the ones that gain nothing. Notice the king's cage. Find the offer that pulls a defender away. Play the forced reply. Mate. Tips: A cage makes an offer cheap. Name the squares the defender guarded. The reply to an offer is usually forced. Order the checks by the weakness they create. Use it: The king is caged: look for an offer. A defender holds two squares: pull it away. The checks gain nothing: give a piece. The offer fails: keep the piece. Limit: An offer that fails loses a piece for nothing, and the squares it frees may be out of reach. The transcript's line is a forced mate. When the king has more than one square, the offer must be checked twice. `[C8 L67]`
+- Lecture 124: The rook capture on f7 was played, and the king had to take. That gave several checks. The rook check on f1 and the bishop check on g6 both looked dangerous, and both left the queen far from the king. The queen check on g6 was the best. The queen stood next to the king, so more escape squares were locked. The estimates were compared by the lock, not by the material. A sacrificed rook is a price for a stronger lock. After the queen check, the checks ran to a mate in a few moves. So compare two winning lines by how close the queen is to the king. Procedure: Play the capture and the forced recapture. List the checks that appear. For each one, count the king's squares. Keep the check with the queen nearest the king. Run the checks to a mate. Check the king's other moves too. Tips: A queen near the king locks more squares. A sacrificed rook is a price, not a mistake. Several checks can all look dangerous. Use it: Your queen is far away: bring her near. You gave a rook: judge the lock. The king has one move: mate. Limit: A queen next to the king can be taken, and the lock may not last. The transcript's line mates by force. When the queen can be taken safely, the distant check is better. `[C8 L124]`
+- Lecture 176: The checks were listed: the pawn check on e6, the queen check on g6 and the rook capture on g7. The rook capture on g7 was put first, because it takes a pawn with check. A pawn capture near the king is liberation spice. After the king took, two checks were ready: the knight check on h5 and the queen check on h5. The queen check was better. A queen near the king takes squares away and keeps the king in a cage. That is locking spice. The queen check on h5 forced the king to f8, and the queen check on g8 was mate. So put your resources near the enemy king, and the winning move comes first. Procedure: After the king takes, list the new checks. Prefer the check that puts the queen near the king. Name the squares the queen takes away. Force the king with the checks. Mate on the square the cage allows. Tips: A pawn capture with check is a high priority. A queen near the king restricts it more than a knight. The cage is built by taking squares. Find the win first and check it later. Use it: A pawn can be taken with check: try it first. Two checks look alike: take the queen check. The king has few squares: mate. Time is short: go for the win at once. Limit: A queen near the king can be taken when it is not defended, and the knight check may be the only safe one. The transcript's line mates at once. Check the defence of the queen before you play it. `[C8 L176]`
+- Lecture 181: There were no checks. The one capture, the queen capture on d6, gave no spice that could be used. No queen attack and no mate in one were ready, so the next targets were the pieces of lower value in the enemy camp. The knight on d7 looked trapped, but the move was worth the calculation. The knight check on f6 was dropped, because it had no spice. The capture on e5 was the point. It attacked the queen and the rook at the same time, and if the pawn took, the d8 square opened. That opening gave a new capture: the queen capture on d8. The rook could not take back, so White won a pawn. So it is not only about mate. A small gain from a good tactic is enough. Procedure: List the checks and the captures; both may be empty. Look for an attack on two pieces at once. Note the square a capture can open. Follow the opening with a new capture. Count the material after the enemy reply. Take the small win when it is forced. Tips: A knight in the enemy camp can be safe. Two attacks at once limit the replies. A pawn is a win too. Use it: The knight looks trapped: calculate it. Two pieces are attacked: play it. Limit: The knight can be trapped after all, and the two attacks can both be met. The transcript's line wins a pawn by force. Count the defends of both pieces first. `[C8 L181]`
+- Lecture 186: There were six checks, and one more that looked crazy: the rook check on h6. The pawn check on g6 was dropped. After the king went to h6, the pawn on h5 was taken, and nothing came of it. The rook check on h6 was kept. The pawn had to take on h6, and that put the pawn in front of the king, so the king was locked in the cage. The pawn check on g7 came, and the king had to go to h7. Then the pawn went to g8 and became a queen, and that was mate. So the crazy check was the only winning move, and it came from a simple endgame. Procedure: List every check, even the ones that look wrong. Drop the check that gives the king a safe square. Try the check that the enemy must answer with a pawn. Note the square the new pawn takes away from the king. Follow with a check on the file the pawn opens. Promote the pawn and mate. Tips: A forced pawn move can lock the king. A rook is not too much to give for a lock. A new queen on the eighth rank ends the game. In an endgame, the checks still work. Use it: The king has few squares: try every check. The mate is one move away: play it. Limit: The pawn need not take the rook when the king can move away, and the new queen can be taken. The transcript's line forces both. Count the king's squares first. `[C8 L186]`
+- Lecture 227: Two checks were listed: the queen capture on h7 and the queen check on g7. The queen sacrifice on h7 was tested first. The king had to take the queen, and then the knight check on f6 followed. It looked dangerous, and there was a mate in one on g8. But black had resources. Black could take the knight on d3 and remove the attacker, and that was enough to hold. Engines even found the queen capture on c2 as a counter. It freed several lines for black. The checks then came the other way, and white lost. So the queen sacrifice was not clear. In a real game with the enemy already pressing, an unclear sacrifice is a way to lose. The lesson: give the queen only when the line is clear. If the enemy still has a resource, keep the queen and look at the captures and threats. Procedure: List the checks, and mark the sacrifices. For each sacrifice, list the enemy resources, not only the king moves. Drop the sacrifice that leaves the enemy with a clear resource. Look at the captures and the threats instead. Tips: The enemy's best move decides, not your prettiest line. A counter-check can be worth more than a piece. An unclear sacrifice is a losing plan. Use it: Your queen sacrifice looks good: list the enemy's best answers. The enemy has a counter-check: stop and count. Nothing is clear: keep the piece. Limit: No board image came with this lecture, so the position could not be checked and no example is taken from it. The method above is what the lecture teaches. `[C8 L227]`
+- Lecture 231: Several checks were on the board: the bishop capture on f7, the queen check on h8, the rook check on f8, and the queen check on g7. The bishop capture on f7 relieved the attack and created nothing. The queen check on g7 ran out of pieces. Both were dropped. The queen check on h8 was taken by the king, and the square f8 was guarded by the rook. So that check was dropped too. The rook check on f8 was different. The enemy rook could not take it, so the king had to leave. That made weakness of the last move: the square h8 was left without its king. The queen then went to h8, and the bishop covered the square e7, so the king had no escape. So the rook check was crushing, and no long calculation was needed. Procedure: List the checks. Drop the ones that relieve the enemy or run out of pieces. Find the check the enemy cannot answer with a capture. Look at the square the king leaves. Mate on that square. Check the escape squares with your other pieces. Tips: One covered escape square is enough. Short checks are often the strongest. Use it: Your rook can go to f8 and cannot be taken: play it. The king must move: look at the square it left. Your bishop covers the escape: mate. The check relieves the attack: drop it. `[C8 L231]`
+- Lecture 248: Two checks were on the board: the rook capture on h7 and the rook check on g8. The rook capture on h7 was dropped. The bishop could take it, and the weakness on f7 was not exploitable. The rook check on g8 was kept. Only the rook could take, so the reply was forced. That capture put the black rook on g8, and the bishop check on f6 came at once. The only answer was the block on g7, and the bishop took it with check. The second bishop check was mate. The transcript calls the first move the maker of the weakness. Procedure: Check the captures first, and test the weakness each one makes. Keep the check that forces one reply. Look at the square the reply fills. Use that square with a second check. Mate with the piece that took the blocked square. Tips: A check with one legal reply is worth more than a capture of a pawn. The enemy's forced block can be a target. Two bishops can mate a bare king on the edge. A weakness that cannot be used is not a weakness. Use it: A capture looks free: test the check instead. The reply is forced: count it as a gift. The king has one square: mate next to it. Limit: The bank's record for puzzle id 720 holds a different board. The FEN of that id sits one record back, in the record of puzzle 712, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L248]`
+- Lecture 250: The queen was also looking at the square g2, so the order of the checks mattered. The queen check on d8 was kept. The bishop had to take, so the queen bought the back rank with her life. The rook took on d8 with check, and the king walked to g7, then to h6. The transcript notes that the cage around the king was a spice that should not be thrown away, so the checks kept the king near the corner. The pawn check on f5 freed the bishop on e3, and the pawn block on g5 made the last square. The bishop mate on g5 finished the game. The queen was the first sacrifice and the bishop was the mate. Procedure: Check the queen sacrifices first. Walk the king to the corner with checks. Free the last piece with a pawn check. Tips: A queen sacrifice can buy a rank, a file or one square. Keep the king in the cage while the checks run. A pawn check can free the piece that mates. The piece that mates is often not the piece that starts. Use it: The back rank is guarded: give the queen to take the guard. The king runs: keep it near the corner. A pawn can make the last square: use it. Limit: The bank's record for puzzle id 729 holds a different board. The FEN of that id sits one record back, in the record of puzzle 721, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L250]`
+- Lecture 257: Three checks were on the board: the queen check on b7, the queen check on a8 and the queen capture on c7. The queen capture on c7 was dropped. It gave the black rook the square c6, and no follow up was there. The queen check on a8 was dropped too. The king took the queen and nothing followed. The queen check on b7 was kept. The knight had to take, and that took the knight off the square c5. The knight check on c6 then came, the king went to a8, and the pawn capture on b7 opened the a-file. The rook mate on a7 ended the game. The transcript calls the first check the one that unlocks the rest. Procedure: Drop the check that frees an enemy piece. Keep the check that pulls a defender away. Use the square that the defender left. Mate on the file the pawn opens. Tips: One piece watching a square near the king is already a spice. A check that frees an enemy rook is a bad check. A defender that leaves opens a line for you. A pawn capture can open a file for a rook. Use it: The king is in the corner: count the squares around it. Limit: The bank's record for puzzle id 770 holds a different board. The FEN of that id sits one record back, in the record of puzzle 765, and the line mates there. Example 1 uses that position; the report says the same. `[C8 L257]`
+- Lecture 271: A piece can restrain your queen's access to a square. The bishop on g7 was blocking the queen from h7. A check that takes that piece liberates the queen. Bg7+ Kxg7 opens the h7 diagonal. The queen then checks on h7, and the king has no cover. Qxh7+ Kf8. A new check follows when the king moves. Qg8+ drives the king to e7. A loose pawn becomes a tactical liability. The pawn on d5 was hanging, and Nd5 mates. Visualization pressure is real: the line has several moves. See the complete guide to chess visualization. Procedure: Look at the opponent's king and name the square you want the queen to reach. Find the piece that restrains the queen's access to that square. Play the check that takes that piece and liberates the queen. Drive the king to a square where a new check is available. Collect the loose pawn or piece that the king left behind. Mate on the square the defender cannot guard. Tips: A check that takes a restrainer is a liberation. A loose pawn is a tactical liability in the final position. Count the moves in the line before you commit. Use it: The queen wants to reach a square near the king: check what blocks it. A pawn is hanging in the opponent's camp: treat it as a target. The line runs four moves or more: say each move. You are stuck: name the mating picture and work backwards. Limit: A liberation of the queen fails when the restrainer can be replaced. If the opponent can cover the square with another piece, the check only loses the bishop. In that case the quiet move or the direct capture is better. `[C8 L271]`
+- Lecture 281: When many queen checks exist, test the one that liberates a piece. Qh1+ sacrifices the queen but opens the bishop's diagonal. The double check (after Kxh1 Nf2+) forces the king to move. Nh3# mates because the bishop covers the escape. An alternate (Nf2) also wins by liberating the bishop and queen. A check that is also a liberation is worth more than a check that is only a check. Procedure: List all queen checks (Qf2+, Qg2+, Qh1+). Reject Qf2+ and Qg2+ (no follow-up). Test Qh1+ (sacrifice, liberation). Deliver Nh3#. Tips: The double check forces the king, simplifying calculation. Nh3# is mate, not just a check. Nf2 is a winning alternate (liberates bishop and queen). Use it: A queen check can open a line for a bishop. You have a knight ready for a double check. The king has one escape square you can cover. A slower winning check exists; look for the forcing one. Limit: A queen sacrifice only works if the freed piece really mates. If the king escapes or the bishop is taken, the queen is lost for nothing. The second example shows a queen check that looked like a liberation but the opponent escaped. `[C8 L281]`
+- Lecture 432: Qxh7+ Kxh7 Rh3+ Nh4 Rxh4+ Kg6 Rh6+ Kg5 f4+ Kxg4 Ne3++ mates (white to play). Qxh7+ is a check that creates a weakness. Ne3++ is the final blow. A check that creates a weakness is very strong. The king is in a cage; the checks are forced. The opponent resigned. Procedure: List checks; note Qxh7+ creates a weakness. Judge the final position: mate. Prefer the check that creates the weakness. Check every reply is forced. Verify the mate. Tips: Qxh7+ works because it creates a weakness. The king has no escape. A queen can create a weakness. Use it: A check can create a weakness of the last move (h7). The opponent's king is in a cage. A knight is ready for the final square. Limit: A check that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the check only spends time. The second example shows a check that looked like it created a weakness but the opponent escaped. `[C8 L432]`
 
 ## [U139](../../unified-course/lessons/part-07/U139-calc-moves.md) Drill bank C: positions opened by a quiet piece move
 
-- Qb8+ forces Kxb8 or Kd8. `[C8 L309]`
-- Kxb8 loses to c7#. `[C8 L309]`
-- Kd8 loses to Qxd6+ (more material). `[C8 L309]`
-- A major threat can be stronger than a check. `[C8 L309]`
-- The king is in a cage; the opponent resigned. `[C8 L309]`
-- Judge the final position, not just the material. `[C8 L309]`
-- Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate. `[C8 L311]`
-- The queen is a vulnerable piece; attacking it is a major threat. `[C8 L311]`
-- A check that wins material in all variations is very strong. `[C8 L311]`
-- The opponent's king is in a cage. `[C8 L311]`
-- A knight can attack the queen and threaten mate. `[C8 L311]`
-- Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins. `[C8 L315]`
-- Rh6+ clears the h-file (clearance spice). `[C8 L315]`
-- A check that clears a line is very strong. `[C8 L315]`
-- The king is in a cage; the checks are forced. `[C8 L315]`
-- Qg5+ is the final blow. `[C8 L315]`
-- Clearance can turn a slow win into a swift one. `[C8 L315]`
-- Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates. `[C8 L320]`
-- Rh8+ vacates the h8 square (square vacation spice). `[C8 L320]`
-- A check that vacates a square is very strong. `[C8 L320]`
-- Qd8+ uses the vacated square. `[C8 L320]`
-- Our own pieces can get in the way of key squares. `[C8 L320]`
-- Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins. `[C8 L358]`
-- Qf2 uses a semi-open file. `[C8 L358]`
-- Re3 is the follow up. `[C8 L358]`
-- A queen move can be stronger than a check. `[C8 L358]`
-- The king is in a cage; the threat is forced. `[C8 L358]`
-- The opponent resigned. `[C8 L358]`
-- Qe2 Nf6 Nc6+ wins the queen. `[C8 L360]`
-- Qe2 is a quiet move (not a check). `[C8 L360]`
-- Nc6+ is the follow up. `[C8 L360]`
-- A quiet move can be stronger than a check. `[C8 L360]`
-- b6 axb6 c6 bxc6 a6 creates a pass pawn. `[C8 L361]`
-- b6 is a pawn move that creates a pass pawn. `[C8 L361]`
-- a6 is the final blow. `[C8 L361]`
-- A pawn move can be stronger than a check. `[C8 L361]`
-- The king is too slow to catch the pawn. `[C8 L361]`
-- g5 Be3 g4 wins a piece (black to play). `[C8 L364]`
-- g5 is a pawn move that attacks the bishop. `[C8 L364]`
-- g4 is the follow up. `[C8 L364]`
-- Qxd8+ Kxd8 O-O-O+ wins material. `[C8 L372]`
-- Qxd8+ is a check that creates a weakness. `[C8 L372]`
-- O-O-O+ is the follow up (castling). `[C8 L372]`
-- A check that creates a weakness is very strong. `[C8 L372]`
-- Nc3 saves the knight (black to play). `[C8 L374]`
-- Nc3 is a knight move that saves the knight. `[C8 L374]`
-- Rb1++ is the follow up. `[C8 L374]`
-- A knight move can be stronger than a check. `[C8 L374]`
-- Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates (black to play). `[C8 L393]`
-- Rd1+ is a check that creates a weakness. `[C8 L393]`
-- Rh1+ is the final blow. `[C8 L393]`
-- f5 traps the bishop (2.Rg3). `[C8 L399]`
-- f5 is a major threat (not a check). `[C8 L399]`
-- Rg3 is the follow up. `[C8 L399]`
-- Re8 Qxe8 Qxf6+ Kg8 Bh6 wins. `[C8 L401]`
-- Re8 is a major threat (not a check). `[C8 L401]`
-- Bh6 is the final blow. `[C8 L401]`
-- Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins. `[C8 L403]`
-- Rc7 is a major threat (not a check). `[C8 L403]`
-- Qxe7+ is the final blow. `[C8 L403]`
-- Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates. `[C8 L419]`
-- Bh6 is a major threat (mate in one). `[C8 L419]`
-- Rxg5++ is the final blow. `[C8 L419]`
-- d6 Bxd6 Nf5 wins (white to play). `[C8 L424]`
-- d6 is a major threat, not a check. `[C8 L424]`
-- d6 creates a weakness of the last move (d6). `[C8 L424]`
-- Qf6 Qxf6 Re8++ mates (white to play). `[C8 L427]`
-- Qf6 is a major threat (mate in one). `[C8 L427]`
-- Re8++ is the final blow. `[C8 L427]`
-- Be7 Qxh8 Bh4++ mates (black to play). `[C8 L429]`
-- Be7 is a major threat (mate in one). `[C8 L429]`
-- Bh4++ is the final blow. `[C8 L429]`
-- Be4 Qxb3 cxb3 e3 b2 wins material (black to play). `[C8 L433]`
-- Be4 is a major threat (not a check). `[C8 L433]`
-- b2 is the final blow. `[C8 L433]`
-- Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates (white to play). `[C8 L438]`
-- Qa8+ is a check that creates a weakness. `[C8 L438]`
-- Nf6 is the final blow. `[C8 L438]`
-- Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material (black to play). `[C8 L440]`
-- Nf4 is a major threat (not a check). `[C8 L440]`
-- Nxd4 is the final blow. `[C8 L440]`
-- Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate) (white to play). `[C8 L442]`
-- Rd8+ is a check that creates a weakness. `[C8 L442]`
-- Qxg8 is the final blow. `[C8 L442]`
-- Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate) (black to play). `[C8 L443]`
-- Qd2 is a major threat (mate in one). `[C8 L443]`
-- Rxf1+ is the follow up. `[C8 L443]`
-- Qg7+ Nxg7 Nh6++ mates (white to play). `[C8 L445]`
-- Qg7+ is a check that creates a weakness. `[C8 L445]`
-- Nh6++ is the final blow. `[C8 L445]`
-- Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates (white to play). `[C8 L446]`
-- Ng5 is a major threat (mate in two). `[C8 L446]`
-- Nxf7++ is the final blow. `[C8 L446]`
-- Rd8 Rxd8 Rxc7 wins a piece (white to play). `[C8 L447]`
-- Rd8 is a major threat (not a check). `[C8 L447]`
-- Rxc7 is the follow up. `[C8 L447]`
-- Qf6 Bg3 e4 wins a piece (black to play). `[C8 L448]`
-- Qf6 is a major threat (not a check). `[C8 L448]`
-- e4 is the follow up. `[C8 L448]`
-- Be1 wins more material (black to play). `[C8 L449]`
-- Be1 is a major threat (not a check). `[C8 L449]`
-- Be1 is the follow up. `[C8 L449]`
-- Qe8+ Rxe8 Bd5+ wins (a pawn queens) (white to play). `[C8 L450]`
-- Qe8+ is a check that creates a weakness. `[C8 L450]`
-- Bd5+ is the follow up. `[C8 L450]`
-- Bd5 wins the queen or mates (1...Rxf2 2.Qg8++) (white to play). `[C8 L451]`
-- Bd5 is a major threat (not a check). `[C8 L451]`
-- Bd5 is the follow up. `[C8 L451]`
-- Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate) (white to play). `[C8 L453]`
-- Nf5+ is a check that creates a weakness. `[C8 L453]`
-- Qg8+ is the follow up. `[C8 L453]`
-- Bg8 wins (threatening Qh7 mate and Rxd8) (white to play). `[C8 L455]`
-- Bg8 is a major threat (not a check). `[C8 L455]`
-- Bg8 is the follow up. `[C8 L455]`
-- Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates (white to play). `[C8 L459]`
-- Re8+ is a check that creates a weakness. `[C8 L459]`
-- Qd8 is the final blow. `[C8 L459]`
-- e6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates (white to play). `[C8 L461]`
-- e6 is a major threat (not a check). `[C8 L461]`
-- Qxe8# is the final blow. `[C8 L461]`
-- Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates (white to play). `[C8 L462]`
-- Rd7+ is a check that creates a weakness. `[C8 L462]`
-- Qg7++ is the final blow. `[C8 L462]`
-- Qf6 wins (threatening Qf8 mate) (white to play). `[C8 L467]`
-- Qf6 is the follow up. `[C8 L467]`
-- Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins (white to play). `[C8 L470]`
-- Ra8 is a major threat (not a check). `[C8 L470]`
-- Ra8 is the follow up. `[C8 L470]`
+- Lecture 309: Qb8+ forces Kxb8 or Kd8. Kxb8 loses to c7#. Kd8 loses to Qxd6+ (more material). A major threat can be stronger than a check. The king is in a cage; the opponent resigned. Judge the final position, not just the material. Procedure: List checks; note Qb8+ is a major threat. Play Qb8+; follow Kxb8 c7# or Kd8 Qxd6+. Prefer the threat that mates fastest. Verify every reply loses. Check the killer square (c7). Tips: Qb8+ works because it threatens c7#. Use it: The opponent's king is in a cage. A queen can threaten mate in one. A pawn on c6 supports c7#. The opponent has no good reply. Limit: A major threat only works if the king has no escape. If the king can find air, the threat loses force and a check or capture is better. The second example shows a mate-in-one threat that looked strong but the opponent had air. `[C8 L309]`
+- Lecture 311: Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate. The queen is a vulnerable piece; attacking it is a major threat. A check that wins material in all variations is very strong. The opponent's king is in a cage. A knight can attack the queen and threaten mate. Procedure: List checks; note none is convincing. Look for a major threat (Nd5). Play Nd5; follow exd5 Bxf6 (threatens Bxe7 and Qh7#). Prefer the threat that exploits the vulnerable queen. Tips: Nd5 works because it threatens Bxf6. exd5 loses to Bxf6 (Bxe7 or Qh7#). Limit: A major threat only works if the vulnerable piece is really exposed. If the opponent can cover it or move the king, the threat loses force. The second example shows a threat that looked strong but the opponent covered the piece. `[C8 L311]`
+- Lecture 315: Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins. Rh6+ clears the h-file (clearance spice). A check that clears a line is very strong. The king is in a cage; the checks are forced. Qg5+ is the final blow. Clearance can turn a slow win into a swift one. Procedure: List checks; note Rh6+ clears the h-file. Play Rh6+ gxh6 Qxh6+ Kf5 Qg5+. Follow the alternate: Rh5+ Kg4 Rg5+ Qxg5 Qxg5#. Prefer the check that clears the line. Verify the mate. Tips: Rh6+ works because it clears the h-file. Qxh6+ drives the king to f5. Qg5+ mates. Use it: A check can clear a line (h-file). A queen is ready on the line. Limit: A clearance only works if the cleared line really reaches the king. If the opponent can block or move the king, the check only spends time. The second example shows a clearance that looked winning but the opponent escaped. `[C8 L315]`
+- Lecture 320: Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates. Rh8+ vacates the h8 square (square vacation spice). A check that vacates a square is very strong. Qd8+ uses the vacated square. Our own pieces can get in the way of key squares. Procedure: List checks; note Rh8+ vacates h8. Play Rh8+ Kxh8 Qd8+ Kh7 Qxh4+. Judge the final position: mate. Prefer the check that vacates the square. Check every reply is forced. Tips: Rh8+ works because it vacates h8. Use it: A check can vacate a key square. A queen is ready for the vacated square. Limit: A square vacation only works if the vacated square is really usable. If the opponent can block or move the king, the check only spends time. The second example shows a vacation that looked winning but the opponent escaped. `[C8 L320]`
+- Lecture 358: Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins. Qf2 uses a semi-open file. Re3 is the follow up. A queen move can be stronger than a check. The king is in a cage; the threat is forced. The opponent resigned. Procedure: List checks; none are convincing. List captures; none are convincing. List major threats; note Qf2 uses a semi-open file. Play Qf2. Verify the gain. Tips: Qf2 works because it uses a semi-open file. The king has no escape. Use it: A rook is ready for the final square. Limit: A queen move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a queen move that looked winning but the opponent escaped. `[C8 L358]`
+- Lecture 360: Qe2 Nf6 Nc6+ wins the queen. Qe2 is a quiet move (not a check). Nc6+ is the follow up. A quiet move can be stronger than a check. Procedure: List major threats; note Qe2 sets up Nc6+. Play Qe2. Tips: Qe2 works because it sets up Nc6+. Nf6 is forced; Nc6+ wins the queen. Use it: A knight is ready for the final square. Limit: A quiet move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a quiet move that looked winning but the opponent escaped. `[C8 L360]`
+- Lecture 361: b6 axb6 c6 bxc6 a6 creates a pass pawn. b6 is a pawn move that creates a pass pawn. a6 is the final blow. A pawn move can be stronger than a check. The king is too slow to catch the pawn. Procedure: List major threats; note b6 creates a pass pawn. Play b6. Follow axb6 c6 bxc6 a6. Tips: b6 works because it creates a pass pawn. A pawn can create a pass pawn. Use it: The opponent's king is too slow. A pass pawn is ready. Limit: A pawn move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a pawn move that looked winning but the opponent escaped. `[C8 L361]`
+- Lecture 364: g5 Be3 g4 wins a piece (black to play). g5 is a pawn move that attacks the bishop. g4 is the follow up. Procedure: List major threats; note g5 attacks the bishop. Tips: g5 works because it attacks the bishop. Be3 is forced; g4 wins a piece. A pawn can attack a piece. Use it: A bishop is ready for the final square. `[C8 L364]`
+- Lecture 372: Qxd8+ Kxd8 O-O-O+ wins material. Qxd8+ is a check that creates a weakness. O-O-O+ is the follow up (castling). A check that creates a weakness is very strong. Procedure: List checks; note Qxd8+ creates a weakness. Play Qxd8+ Kxd8 O-O-O+. Prefer the check that creates the weakness. Tips: Qxd8+ works because it creates a weakness. Castling can be aggressive. Use it: A check can create a weakness. Castling is ready for the final square. Limit: A check that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the check only spends time. The second example shows a check that looked like it created a weakness but the opponent escaped. `[C8 L372]`
+- Lecture 374: Nc3 saves the knight (black to play). Nc3 is a knight move that saves the knight. Rb1++ is the follow up. A knight move can be stronger than a check. Procedure: List major threats; note Nc3 saves the knight. Follow Rxe3 Rb1++. Tips: Nc3 works because it saves the knight. Rxe3 is forced; Rb1++ mates. A knight can save a piece. Limit: A knight move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a knight move that looked winning but the opponent escaped. `[C8 L374]`
+- Lecture 393: Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates (black to play). Rd1+ is a check that creates a weakness. Rh1+ is the final blow. Procedure: List checks; note Rd1+ creates a weakness. Tips: Rd1+ works because it creates a weakness. Kh2 is forced; Qh3+ Kxh3 Rh1+ mates. A rook can create a weakness. Use it: A check can create a weakness of the last move (d1). A queen is ready for the final square. `[C8 L393]`
+- Lecture 399: f5 traps the bishop (2.Rg3). f5 is a major threat (not a check). Rg3 is the follow up. Procedure: List major threats; note f5 traps the bishop. Play f5. Tips: f5 works because it traps the bishop. The bishop is trapped; Rg3 follows. A pawn can trap a piece. Use it: A major threat can be stronger than a check. Limit: A major threat only works if the opponent cannot defend. If the opponent can block or move the king, the threat only spends time. The second example shows a threat that looked winning but the opponent escaped. `[C8 L399]`
+- Lecture 401: Re8 Qxe8 Qxf6+ Kg8 Bh6 wins. Re8 is a major threat (not a check). Bh6 is the final blow. Procedure: List major threats; note Re8 attacks the queen. Play Re8. Follow Qxe8 Qxf6+ Kg8 Bh6. Tips: Re8 works because it attacks the queen. Qxe8 is forced; Qxf6+ Kg8 Bh6 wins. A rook can attack the queen. `[C8 L401]`
+- Lecture 403: Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins. Rc7 is a major threat (not a check). Qxe7+ is the final blow. Procedure: List major threats; note Rc7 attacks the queen. Play Rc7. Tips: Rc7 works because it attacks the queen. `[C8 L403]`
+- Lecture 419: Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates. Bh6 is a major threat (mate in one). Rxg5++ is the final blow. Procedure: List major threats; note Bh6 threatens mate in one. Play Bh6. Tips: Bh6 works because it threatens mate in one. A bishop can be a major threat. `[C8 L419]`
+- Lecture 424: d6 Bxd6 Nf5 wins (white to play). d6 is a major threat, not a check. d6 creates a weakness of the last move (d6). Procedure: List major threats; note d6 creates a weakness. Follow Bxd6 Nf5. Tips: d6 works because it creates a weakness. Bxd6 is forced; Nf5 wins. The bishop has no escape. A pawn can create a weakness. Use it: The opponent's bishop is trapped. `[C8 L424]`
+- Lecture 427: Qf6 Qxf6 Re8++ mates (white to play). Qf6 is a major threat (mate in one). Re8++ is the final blow. Procedure: List major threats; note Qf6 threatens mate in one. Follow Qxf6 Re8++. Tips: Qf6 works because it threatens mate in one. Qxf6 is forced; Re8++ mates. A queen can be a major threat. `[C8 L427]`
+- Lecture 429: Be7 Qxh8 Bh4++ mates (black to play). Be7 is a major threat (mate in one). Bh4++ is the final blow. Procedure: List major threats; note Be7 threatens mate in one. Follow Qxh8 Bh4++. Tips: Be7 works because it threatens mate in one. Qxh8 is forced; Bh4++ mates. `[C8 L429]`
+- Lecture 433: Be4 Qxb3 cxb3 e3 b2 wins material (black to play). Be4 is a major threat (not a check). b2 is the final blow. Procedure: List major threats; note Be4 creates a weakness. Follow Qxb3 cxb3 e3 b2. Tips: Be4 works because it creates a weakness. Qxb3 is forced; cxb3 e3 b2 wins. The queen has no escape. A bishop can create a weakness. Use it: The opponent's queen is trapped. A pawn is ready for the final square. `[C8 L433]`
+- Lecture 438: Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates (white to play). Qa8+ is a check that creates a weakness. Nf6 is the final blow. Procedure: List checks; note Qa8+ creates a weakness. Tips: Qa8+ works because it creates a weakness. Kh7 is forced; Rxg7+ Rxg7 Nf6 mates. A queen can create a weakness. Use it: A check can create a weakness of the last move (a8). `[C8 L438]`
+- Lecture 440: Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material (black to play). Nf4 is a major threat (not a check). Nxd4 is the final blow. Procedure: List major threats; note Nf4 creates a weakness. Tips: Nf4 works because it creates a weakness. A knight can create a weakness. `[C8 L440]`
+- Lecture 442: Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate) (white to play). Rd8+ is a check that creates a weakness. Qxg8 is the final blow. Procedure: List checks; note Rd8+ creates a weakness. Judge the final position: winning. Tips: Rd8+ works because it creates a weakness. Rxd8 is forced; Qxa1 wins. Use it: A check can create a weakness of the last move (d8). `[C8 L442]`
+- Lecture 443: Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate) (black to play). Qd2 is a major threat (mate in one). Rxf1+ is the follow up. Procedure: List major threats; note Qd2 threatens mate in one. Tips: Qd2 works because it threatens mate in one. Qxd2 is forced; Rxf1+ wins. `[C8 L443]`
+- Lecture 445: Qg7+ Nxg7 Nh6++ mates (white to play). Qg7+ is a check that creates a weakness. Nh6++ is the final blow. Procedure: List checks; note Qg7+ creates a weakness. Tips: Qg7+ works because it creates a weakness. Nxg7 is forced; Nh6++ mates. Use it: A check can create a weakness of the last move (g7). `[C8 L445]`
+- Lecture 446: Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates (white to play). Ng5 is a major threat (mate in two). Nxf7++ is the final blow. Procedure: List major threats; note Ng5 threatens mate in two. Follow Bxh2 Rxh7+ Qxh7 Nxf7++. Tips: Ng5 works because it threatens mate in two. Bxh2 is forced; Rxh7+ Qxh7 Nxf7++ mates. A knight can be a major threat. `[C8 L446]`
+- Lecture 447: Rd8 Rxd8 Rxc7 wins a piece (white to play). Rd8 is a major threat (not a check). Rxc7 is the follow up. Procedure: List major threats; note Rd8 creates a weakness. Tips: Rxd8 is forced; Rxc7 wins a piece. `[C8 L447]`
+- Lecture 448: Qf6 Bg3 e4 wins a piece (black to play). Qf6 is a major threat (not a check). e4 is the follow up. Procedure: List major threats; note Qf6 creates a weakness. Tips: Qf6 works because it creates a weakness. Bg3 is forced; e4 wins a piece. `[C8 L448]`
+- Lecture 449: Be1 wins more material (black to play). Be1 is a major threat (not a check). Be1 is the follow up. Procedure: List major threats; note Be1 creates a weakness. Tips: Be1 works because it creates a weakness. `[C8 L449]`
+- Lecture 450: Qe8+ Rxe8 Bd5+ wins (a pawn queens) (white to play). Qe8+ is a check that creates a weakness. Bd5+ is the follow up. Procedure: List checks; note Qe8+ creates a weakness. Tips: Qe8+ works because it creates a weakness. Rxe8 is forced; Bd5+ wins (a pawn queens). Use it: A check can create a weakness of the last move (e8). `[C8 L450]`
+- Lecture 451: Bd5 wins the queen or mates (1...Rxf2 2.Qg8++) (white to play). Bd5 is a major threat (not a check). Bd5 is the follow up. Procedure: List major threats; note Bd5 creates a weakness. Tips: Bd5 works because it creates a weakness. `[C8 L451]`
+- Lecture 453: Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate) (white to play). Nf5+ is a check that creates a weakness. Qg8+ is the follow up. Procedure: List checks; note Nf5+ creates a weakness. Tips: Nf5+ works because it creates a weakness. gxf5 is forced; Qg8+ wins. Use it: A check can create a weakness of the last move (f5). `[C8 L453]`
+- Lecture 455: Bg8 wins (threatening Qh7 mate and Rxd8) (white to play). Bg8 is a major threat (not a check). Bg8 is the follow up. Procedure: List major threats; note Bg8 creates a weakness. Tips: Bg8 works because it creates a weakness. `[C8 L455]`
+- Lecture 459: Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates (white to play). Re8+ is a check that creates a weakness. Qd8 is the final blow. Procedure: List checks; note Re8+ creates a weakness. Tips: Re8+ works because it creates a weakness. `[C8 L459]`
+- Lecture 461: e6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates (white to play). e6 is a major threat (not a check). Qxe8# is the final blow. Procedure: List major threats; note e6 creates a weakness. Tips: e6 works because it creates a weakness. `[C8 L461]`
+- Lecture 462: Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates (white to play). Rd7+ is a check that creates a weakness. Qg7++ is the final blow. Procedure: List checks; note Rd7+ creates a weakness. Tips: Rd7+ works because it creates a weakness. Use it: A check can create a weakness of the last move (d7). `[C8 L462]`
+- Lecture 467: Qf6 wins (threatening Qf8 mate) (white to play). Qf6 is the follow up. `[C8 L467]`
+- Lecture 470: Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins (white to play). Ra8 is a major threat (not a check). Ra8 is the follow up. Procedure: List major threats; note Ra8 creates a weakness. Tips: Ra8 works because it creates a weakness. `[C8 L470]`
 
 ## [U228](../../unified-course/lessons/part-13/U228-three-rooms.md) The three rooms method: a whole-game frame from 100 to 2200
 
