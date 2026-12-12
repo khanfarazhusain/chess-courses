@@ -8,120 +8,30 @@
 
 **Merges 5 source lessons:** C1 L24 *Good Squares For The Rooks And The Queen*; P37 R23 *Connect Your Rooks*; C10 L102 *Connected Rooks*; C10 L103 *Rooks Connected, Then Bishop B4*; C7 L3 *Connect The Rooks*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The rook wants a file. `[C1 L24]`
-- The home files are a good start. `[C1 L24]`
-- The second rank is a double win. `[C1 L24]`
-- The file is chosen in a fixed order. `[C7 L3]`
-- A rook that does nothing is the piece to improve. `[C7 L3]`
-- Two rooks on one file beat one defender. `[C7 L3]`
-- Connection is a step to skip when the enemy king is in the center. `[C7 L3]`
+## Connect the rooks
 
-## Rules to remember
+1. Get the pieces - above all the queen - out from between your rooks, so the two rooks stand on the same rank with nothing in between. Room one (the opening) is done when the queen has left the back rank and the two rooks can see each other along it: that is what "connect the rooks" means, and connected rooks are a sign and part of completed development - not a formality - so connect them before you call the opening finished. `[P37 R23, C7 L3, C10 L102, C10 L103, C1 L24]`
+2. Rooks like to talk to each other. Connected, they defend one another, cover twice the squares (which is why a rook may then leave the back rank) and can double on any file in one move; separated by the queen and a bishop, each rook has one or two squares and neither is defended. Connection also solves a practical problem: when the open file appears, the opponent will trade on it, and with connected rooks you recapture with the second rook and still own the file, while with an unconnected rook you recapture with a piece and hand the file over. `[P37 R23, C7 L3]`
+3. How: bring out both bishops and both knights before you touch the queen, then move her off the first rank to a square where she still works; castling does the other half - the king leaves the first rank and the rook arrives on it. When the queen still stands between the rooks, move her first; after castling, playing the queen to e2 (or wherever she belongs) is routine, and connecting is often the reason that queen move is correct. Before or after castling check the back rank: two rooks on it with the queen between them means the connection has not happened. `[C7 L3, P37 R23, C1 L24]`
+4. The queen goes behind a pawn in the opening, ideally on the second rank: there she is safe from a tempo-hunting attack, still covers the centre and keeps out of the other pieces' way. The second rank is a double win - the queen is protected and the first rank is clear, so the rooks see each other and come out. Use it deliberately: Qd2/Qe2 keeps her behind the d4/e4 pawn, protects both wings and lets Rc1/Rd1/Re1 follow. When you have a choice between a rook that does something and the queen doing something, use the rook - the queen is the piece you least want to expose early. `[C1 L24]`
 
-1. Connected rooks are part of completed development. `[C10 L102]`
-2. Do not disconnect the rooks for a small gain. `[C10 L102]`
-3. A rook on the seventh rank works with a knight on f7. `[C10 L102]`
-4. Trade material for activity while the rooks are connected. `[C10 L102]`
-5. Heavy pieces need a plan too, not only the minor pieces. `[C10 L103]`
-6. A bishop on b4 invites a knight to e4. `[C10 L103]`
-7. An isolated pawn gives the opponent a file, not a win. `[C10 L103]`
-8. Avoid adventure when your pieces are not active. `[C10 L103]`
+## Which file
 
-## The concept, point by point
+5. The rook wants a file. An open file (no pawns at all) or a semi-open file (none of your own pawns) is where a rook controls squares and presses on something real; every other square is a temporary parking place, and a rook on a closed file is not playing. Ask of every rook move: which file? Heavy pieces are placed for files and safety, not for attacking from the front. The home files e1, d1, c1 (e8, d8, c8) are a good start: they connect the rooks, cover the back rank and aim at the centre in one move. `[C1 L24]`
+6. The file is chosen in a fixed order: the open file first, then the semi-open file, then the file of the enemy king or queen - a rook on the same file as the enemy queen makes her move again for free. Find the files your rooks can use, put the first rook on the best file and the second behind it: then transfer them to the file that is about to open (Rd1, Re1) - that is the whole preparation, since the pawn exchanges are coming anyway. When there is only one open file, send both rooks there before you push a pawn; when your opponent leaves a rook on a closed file, bring yours to the open one and take the file for free. Two rooks on one file beat one defender, the second doubling the pressure and winning the point the first attacks - but doubling on a closed file is wasted. `[C7 L3, P37 R23]`
+7. Put a rook behind a pawn, not in front of it - a rook in front has no file - and keep rooks off the diagonal of an enemy bishop, where they are easy targets. A rook that does nothing is the piece to improve: when you do not know what to play, find the idle piece and give it a file, and ask again which piece is idle before every room-two move. `[C7 L3]`
+8. The home-file advice is a starting point, not a rule: on an open c-file the rook belongs on c1 immediately, and on an open g-file the second rook goes there rather than to d1. Once the queen has work to do - an attack, or a defence only she can make - the second rank becomes a cage, not a shelter. `[C1 L24]`
 
-1. THE ROOK WANTS A FILE. An open file (no pawns at all) or a semi-open file (none of YOUR pawns) is where a rook controls squares and presses on something real (R22 [→U148]). Every other square is a temporary parking place. `[C1 L24]`
-2. THE HOME FILES ARE A GOOD START: e1, d1, c1 (and e8, d8, c8) connect the rooks, cover the back rank, and aim at the centre in one move. `[C1 L24]`
-3. THE QUEEN GOES BEHIND A PAWN in the opening - ideally on the second rank. There she is safe from a tempo-hunting attack, still covers the centre, and she keeps out of the way of the other pieces (Q27 [→U103]). `[C1 L24]`
-4. THE SECOND RANK IS A DOUBLE WIN: the queen is protected and the FIRST rank is now clear, so the rooks can see each other and come out (R23 [→U106], L20 [→U099]). `[C1 L24]`
-5. Conclusion: heavy pieces are placed for FILES and SAFETY, not for attacking from the front. `[C1 L24]`
-6. CONNECT THE ROOKS before you call the opening finished (L20 [→U099]). `[C1 L24]`
-7. Get the pieces (above all the queen) out from between your rooks so the two rooks stand on the same rank with nothing in between. `[P37 R23]`
-8. Rooks like to talk to each other. Connected, they defend one another and can double on any file in one move; separated by the queen and a bishop, each rook has one or two squares and neither is defended. Connection also solves a practical problem: when the open file finally appears, the opponent will trade on it. With your rooks connected you recapture with the second rook and still own the file; with an unconnected rook you recapture with a piece and hand the file over. `[P37 R23]`
-9. The Scandinavian gave both sides normal development, and both sides castled. `[C10 L102]`
-10. 7.Nf3 offered a pawn to gain time, and 10.Rb1 put pressure on the b-file. `[C10 L102]`
-11. 11.0-0 Nf6 12.Bf4 0-0 13.Bxc7 Nd4 14.Qxd4 Qxc7 left the rooks connected on both sides. `[C10 L102]`
-12. 14...Bc8 disconnected the black rooks, and the lecture calls this the root of the trouble. `[C10 L102]`
-13. 17...Nd5 let h7 go: 18.Bxh7+ Kh8 19.Rxf7 Nc3 20.Re1 Nxa2 21.Rf4 and the rook reached the fourth rank. `[C10 L102]`
-14. 25.Bd3 and Black resigned. 26.Nf7+ Kg8 27.Nxd8 was also winning. `[C10 L102]`
-15. 1.d4 d5 2.c4 e6 3.Nf3 Nd7 4.Nc3 Ngf6 5.Bf4 dxc4 6.e3 Nd5 7.Bxc4 Nxf4 8.exf4 Bd6 is fine for both sides. `[C10 L103]`
-16. 9.g3 Nf6 10.0-0 0-0 11.Qe2 b6 12.Rfd1 Bb7 13.Rac1 a6 14.Bd3 completed development. `[C10 L103]`
-17. 14...Bb4 was too optimistic: 15.Ne4 Qd5 16.Nfg5 Ne8 17.Nxh7 f5 hit the queen and won material. `[C10 L103]`
-18. 11...Qe7 would have connected the rooks, and the lecture calls that the safe plan. `[C10 L103]`
-19. 17...f5 18.Nhg5 fxe4 19.Bxe4 Qd8 20.Bxb7 left White a pawn up with better pieces. `[C10 L103]`
-20. The lecture says connecting the rooks is part of development, not a formality. `[C10 L103]`
-21. ROOM ONE IS DONE WHEN THE QUEEN HAS LEFT THE BACK RANK AND THE TWO ROOKS CAN SEE EACH OTHER along it. That is what "connect the rooks" means. `[C7 L3]`
-22. A CONNECTED PAIR COVERS TWICE THE SQUARES, because each rook defends the other. That is why a rook may then leave the back rank. `[C7 L3]`
-23. THE FILE IS CHOSEN IN A FIXED ORDER: the open file first, then the semi-open file, then the file of the enemy king or queen. `[C7 L3]`
-24. A ROOK THAT DOES NOTHING IS THE PIECE TO IMPROVE. When you do not know what to play, find the idle piece and give it a file. `[C7 L3]`
-25. TWO ROOKS ON ONE FILE BEAT ONE DEFENDER. The second rook doubles the pressure and wins the point the first rook attacks. `[C7 L3]`
-26. CONNECTION IS A STEP TO SKIP WHEN THE ENEMY KING IS IN THE CENTER. A lead in development that can be used now is worth more than a tidy back rank. `[C7 L3]`
+## When connection waits
 
-## Process: how to apply it
+9. Connection is a means, not an ornament: two connected rooks on useless files are still useless. It can wait in a closed position where the rooks are needed on opposite wings, or when a concrete tactic or a defence intervenes. It is also a step to skip when the enemy king is in the centre: a lead in development that can be used now is worth more than a tidy back rank. Connection costs two moves that are not always the best ones - the talk shows games where the opponent's king stayed in the centre and the attack came first, the rooks connected after it; if your count of developed pieces is much higher than his, skip the tidy back rank. `[P37 R23, C7 L3]`
 
-1. Connect the rooks before you start a wing attack. `[C10 L102]`
-2. Treat a material sacrifice as a trade for activity. `[C10 L102]`
-3. Use the f-file and the seventh rank together. `[C10 L102]`
-4. Keep the back rank covered. `[C10 L102]`
-5. Leave the king one square to breathe. `[C10 L102]`
-6. Take the pawn on h7 only when the rook can follow. `[C10 L102]`
-7. Connect the rooks before you look for active play. `[C10 L103]`
-8. Use the semi-open file against the isolated pawn. `[C10 L103]`
-9. Do not start a wing operation when your minor pieces are passive. `[C10 L103]`
-10. Meet a bishop on b4 with a knight on e4. `[C10 L103]`
-11. Take on h7 only when the queen is safe. `[C10 L103]`
-12. Keep a pawn up and avoid risk. `[C10 L103]`
-13. Bring out both bishops and both knights before you touch the queen. `[C7 L3]`
-14. Move the queen off the first rank, to a square where she still works. `[C7 L3]`
-15. Castling does the other half: the king leaves the first rank and the rook arrives on it. `[C7 L3]`
-16. Find the files your rooks can use, in the order of point 3. `[C7 L3]`
-17. Put the first rook on the best file, then the second behind it. `[C7 L3]`
-18. Ask again which piece is idle before every room-two move. `[C7 L3]`
+## Model games (course 10)
 
-## Tips
-
-1. Connected rooks are a sign of completed development. `[C10 L102]`
-2. Bc8 disconnected the rooks. `[C10 L102]`
-3. Rf4 gives the knight f7. `[C10 L102]`
-4. The back rank mate is always near. `[C10 L102]`
-5. Qe7 connected the rooks. `[C10 L103]`
-6. Bb4 allowed Ne4 and Nfg5. `[C10 L103]`
-7. Nxh7 hit the queen on d5. `[C10 L103]`
-8. Bxb7 came with check on the b-file. `[C10 L103]`
-9. Put a rook behind a pawn, not in front of it. A rook in front has no file. `[C7 L3]`
-10. Keep rooks off the diagonal of an enemy bishop; they are easy targets there. `[C7 L3]`
-11. A rook on the same file as the enemy queen makes her move again for free. `[C7 L3]`
-12. Doubling on a closed file is wasted: the second rook does no work there. `[C7 L3]`
-
-## When to use it
-
-1. Ask of every rook move: which file? A rook on a closed file is a rook that is not playing. `[C1 L24]`
-2. When you have a choice between "a rook that does something" and "the queen that does something", use the rook: the queen is the piece you least want to expose early (Q27 [→U103]). `[C1 L24]`
-3. Use the second rank deliberately: Qd2/Qe2 keeps her behind the d4/e4 pawn, protects both wings, and lets Rc1/Rd1/Re1 follow. `[C1 L24]`
-4. Before castling or after it, check the back rank: two rooks on it and the queen between them means the connection still has not happened (R23 [→U106]). `[C1 L24]`
-5. After castling, play the queen to e2 (or wherever it belongs) as a matter of routine - connecting is often the reason that queen move is correct. `[P37 R23]`
-6. Then transfer the rooks to the file that is about to open: Rd1, Re1. That is the whole preparation - the pawn exchanges are coming anyway. `[P37 R23]`
-7. Your rooks are connected: keep them so. `[C10 L102]`
-8. A pawn on b7 is offered: take the activity. `[C10 L102]`
-9. The enemy king is on h8: open the f-file. `[C10 L102]`
-10. You are a pawn down: keep the rooks active. `[C10 L102]`
-11. Your rooks are ready: connect them. `[C10 L103]`
-12. The enemy bishop goes to b4: play Ne4. `[C10 L103]`
-13. You have an isolated pawn: use the d-file. `[C10 L103]`
-14. You are a pawn up: avoid complications. `[C10 L103]`
-15. When the queen still stands between the rooks, move her first. The connection is one move away. `[C7 L3]`
-16. When there is only one open file, send both rooks there before you push a pawn. `[C7 L3]`
-17. When your opponent leaves a rook on a closed file, bring yours to the open one and take the file for free. `[C7 L3]`
-
-## Limits, exceptions and contrary cases
-
-1. The "home file" advice is a starting point, not a rule: on an open c-file the rook belongs on c1 immediately, and on an open g-file the second rook goes there rather than to d1 (R22 [→U148], R26 [→U148]). And once the queen has work to do - an attack, a defence that only she can make - the second rank becomes a cage, not a shelter (Q28 [→U184]). `[C1 L24]`
-2. In a closed position where the two rooks are needed on opposite wings, or when a concrete tactic or a defence intervenes, connection can wait. `[P37 R23]`
-3. Connection is a means, not an ornament: two connected rooks on useless files are still two useless rooks. `[P37 R23]`
-4. The lecture says Black was fine after 14...Qxc7 and only lost because of the later choices. It also says giving up b7 for active rooks was a good trade, so material count is not the first measure here. `[C10 L102]`
-5. The lecture says the position after 14...Bb4 was still playable and only a small edge for White. The loss came from the follow-up, not from the move alone. `[C10 L103]`
-6. Connection costs two moves and those moves are not always the best ones. The talk shows games where the king of the opponent stayed in the center and the rooks were still apart: the attack came first and the rooks were connected after it. If the count of developed pieces is much higher than the count of the opponent, skip the tidy back rank. `[C7 L3]`
+10. Scandinavian: both sides developed normally and castled; 7.Nf3 offered a pawn to gain time and 10.Rb1 pressed the b-file - when b7 is offered, take the activity: treat a material sacrifice as a trade for activity while the rooks are connected (giving up b7 for active rooks was a good trade, so material is not the first measure here). 11.0-0 Nf6 12.Bf4 0-0 13.Bxc7 Nd4 14.Qxd4 Qxc7 left both sides' rooks connected and Black fine, but 14...Bc8 disconnected the black rooks - the root of the trouble: do not disconnect the rooks for a small gain, keep them connected, and connect them before you start a wing attack. 17...Nd5 let h7 go: 18.Bxh7+ Kh8 19.Rxf7 Nc3 20.Re1 Nxa2 21.Rf4, the rook reaching the fourth rank and giving the knight f7 - a seventh-rank rook works with a knight on f7; use the f-file and seventh rank together, open the f-file against a king on h8, and take h7 only when the rook can follow. 25.Bd3 and Black resigned (26.Nf7+ Kg8 27.Nxd8 also won). The back-rank mate is always near: keep the back rank covered and leave the king one square to breathe; a pawn down, keep the rooks active. `[C10 L102]`
+11. Queen's Gambit with an isolated pawn: 1.d4 d5 2.c4 e6 3.Nf3 Nd7 4.Nc3 Ngf6 5.Bf4 dxc4 6.e3 Nd5 7.Bxc4 Nxf4 8.exf4 Bd6 is fine for both; 9.g3 Nf6 10.0-0 0-0 11.Qe2 b6 12.Rfd1 Bb7 13.Rac1 a6 14.Bd3 completed White's development, while 11...Qe7 would have connected Black's rooks - the safe plan. Heavy pieces need a plan too, not only the minor pieces: connect the rooks before you look for active play, and when they are ready, connect them. 14...Bb4 was too optimistic (still playable, a small edge for White): a bishop on b4 invites a knight to e4, and 15.Ne4 Qd5 16.Nfg5 Ne8 17.Nxh7 hit the queen on d5 (take on h7 only when the queen is safe), 17...f5 18.Nhg5 fxe4 19.Bxe4 Qd8 20.Bxb7 - with check on the b-file - left White a pawn up with better pieces. Do not start a wing operation, or an adventure, when your minor pieces are passive. An isolated pawn gives the opponent a file (use the semi-open d-file against it), not a win; a pawn up, avoid complications and risk. The loss came from the follow-up, not the move alone. `[C10 L103]`
 
 ## Examples
 

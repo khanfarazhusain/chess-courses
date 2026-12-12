@@ -8,94 +8,21 @@
 
 **Merges 3 source lessons:** C10 L61 *The Copycat Defeat*; C10 L105 *Bishop Takes C3*; C10 L118 *The Bishop On A5*
 
-## Rules to remember
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A pawn taken near your king must pay for the open lines. `[C10 L105]`
-2. Bring the queen out before the bishop commits. `[C10 L105]`
-3. A knight on h6 can hold f7. `[C10 L105]`
-4. The a3-f8 diagonal matters more than a pawn. `[C10 L105]`
-5. Connected rooks protect each other and the back rank. `[C10 L118]`
-6. Do not leave a rook on e8 without a defender. `[C10 L118]`
-7. A queen on a4 can hit two loose pieces. `[C10 L118]`
-8. A knight on d6 covers f7 and the back rank. `[C10 L118]`
+## The copycat (course 10)
 
-## The concept, point by point
+1. Black copied every move - 3...Nf6, 4...Bc5, 5...0-0, 6...d6 - a lazy way to play. 7...Bg4 was the first mistake: 7...h6 was better, breaking the symmetry and keeping the position even (h6 is the move that breaks the mirror - when you can play it, do it). Break the symmetry before your opponent does. 8...Nd4 was the copycat error: the knight on d4 has no future (a knight with no squares is not a piece) while White's knight on d5 is strong - do not copy a move that leaves a piece without a future, and against his knight on d4 play Nd5. `[C10 L61]`
+2. 10.Bxf6 and 10...Bxf3 look symmetrical, but 11.Ne7+ is a check, and a check cannot be copied: copying is safe only while no check is possible, so when your opponent copies, look for a check. 12.Bxg7+ Kxg7 started the mate by taking the bishop that guarded the king (take on g7 when you can), 13.Qg5+ drove the king back to h8, and 14.Qf6# mated with the g7 bishop gone and no square left - use the queen on g5 and f6 and count the king's squares, not the material. The copycat plan is not silly by itself - in the English it can work - but here Black copied into a check. `[C10 L61]`
 
-1. Black copies every move: 3...Nf6, 4...Bc5, 5...0-0, 6...d6. The lecture calls this a lazy way to play. `[C10 L61]`
-2. 7...Bg4 was the first mistake. 7...h6 was better, to break the symmetry and keep the position even. `[C10 L61]`
-3. 8...Nd4 was the copycat error. The knight on d4 has no future and the knight on d5 is strong. `[C10 L61]`
-4. 10.Bxf6 and 10...Bxf3 look symmetrical, but 11.Ne7+ is a check, and a check cannot be copied. `[C10 L61]`
-5. 12.Bxg7+ and 12...Kxg7 force the king out, and 13.Qg5+ drives it back to h8. `[C10 L61]`
-6. 14.Qf6# mates. The bishop on g7 is gone and the king has no square. `[C10 L61]`
-7. 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.0-0 is the Evans Gambit. `[C10 L105]`
-8. 7...Bxc3 took a pawn with the king still on e8 and the pieces still at home. `[C10 L105]`
-9. The lecture says 7...Nf6 was better, and Black can meet cxb4 with Nxe4 because the bishop on a5 covers e1. `[C10 L105]`
-10. 9.Ba3 was inaccurate only because the knight on h6 holds f7. 9.Qb3 first was stronger, with Ba3 still in reserve. `[C10 L105]`
-11. After 9.Ba3 d6 10.Qb3 Nh6 11.Qxc3 Qf6 the greedy move survived. `[C10 L105]`
-12. The lecture says Morphy was human here, and the win came from the extra pawn, not from the opening. `[C10 L105]`
-13. 11.d5 Ne5 12.Nxe5 dxe5 13.Bxe5 gave White the pawn back, and Black castled into a safe position. `[C10 L118]`
-14. 15.Kh1 was passive, but the lecture says the real fault was 15...Ba5. `[C10 L118]`
-15. 14...Qxf6 left the rook on e8 without a defender, and Ba5 did not cover it. `[C10 L118]`
-16. 16.Qa4 hit a5 and e8 at the same time, so 16...b5 17.Qxb5 lost the bishop on a6 as well. `[C10 L118]`
-17. 21.Nd6 kept the f7 square covered; 21...Qxa1 22.Qxf7+ Kh8 23.Qxe8+ won the rook back. `[C10 L118]`
-18. The lecture says connecting the rooks would have protected them, and Bd7 was the move. `[C10 L118]`
+## The greedy capture on c3 (course 10, Evans Gambit)
 
-## Process: how to apply it
+3. 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.0-0 is the Evans Gambit. 7...Bxc3 took a pawn with the king on e8 and the pieces at home, opening the b-file and the a3-f8 diagonal: do not take a pawn that opens lines to your king - a pawn taken near your king must pay for the open lines, and the a3-f8 diagonal matters more than a pawn. When c3 is offered, check your king and the diagonal to e1 first, keep the king able to castle, keep the a3-f8 diagonal closed while your king is on e8, and count the pawns only after the king is safe. 7...Nf6 was the safe plan: with the bishop on a5 covering e1, Black can meet cxb4 with Nxe4. `[C10 L105]`
+4. 9.Ba3 was inaccurate only because a knight on h6 holds f7: 9.Qb3 first was stronger, keeping Ba3 in reserve - bring the queen to b3 before the bishop commits to a3 (to hit h7, play Qb3 first). After 9.Ba3 d6 10.Qb3 Nh6 11.Qxc3 Qf6 the greedy move survived - meet a queen raid with a knight on h6. Morphy was human here and the win came from the extra pawn, not the opening; the capture was not refuted and Black was even equal, so it is called a mistake because of the principle, not the result. `[C10 L105]`
 
-1. Break the symmetry before your opponent does. `[C10 L61]`
-2. Do not copy a move that leaves a piece without a future. `[C10 L61]`
-3. Remember that a check cannot be copied. `[C10 L61]`
-4. Take the bishop on g7 when it guards the king. `[C10 L61]`
-5. Use the queen on g5 and f6. `[C10 L61]`
-6. Count the king's squares, not the material. `[C10 L61]`
-7. Do not take a pawn that opens lines to your king. `[C10 L105]`
-8. Check the diagonal to e1 before you take on c3. `[C10 L105]`
-9. Bring the queen to b3 before the bishop goes to a3. `[C10 L105]`
-10. Meet a queen raid with a knight on h6. `[C10 L105]`
-11. Keep the king able to castle. `[C10 L105]`
-12. Count the pawns only after the king is safe. `[C10 L105]`
-13. Connect the rooks so they protect each other. `[C10 L118]`
-14. Do not put a bishop on a5 with the rook on e8 loose. `[C10 L118]`
-15. Use the queen on a4 against two loose pieces. `[C10 L118]`
-16. Keep the f7 square watched with a knight. `[C10 L118]`
-17. Take the back rank with check. `[C10 L118]`
-18. Count pieces only after the checks end. `[C10 L118]`
+## Connected rooks and a loose rook (course 10)
 
-## Tips
-
-1. Copying is safe only while no check is possible. `[C10 L61]`
-2. h6 is the move that breaks the mirror. `[C10 L61]`
-3. A knight on d4 with no squares is not a piece. `[C10 L61]`
-4. Bg7+ is the move that starts the mate. `[C10 L61]`
-5. Bxc3 opened the b-file and the a3-f8 diagonal. `[C10 L105]`
-6. Nf6 with Nxe4 was the safe plan. `[C10 L105]`
-7. Qb3 was more accurate than Ba3. `[C10 L105]`
-8. Nh6 holds f7. `[C10 L105]`
-9. Ba5 lost the bishop. `[C10 L118]`
-10. Qa4 hit a5 and e8. `[C10 L118]`
-11. Nd6 stopped the back rank mate. `[C10 L118]`
-12. Bd7 was the safe move. `[C10 L118]`
-
-## When to use it
-
-1. Your opponent copies: look for a check. `[C10 L61]`
-2. You can play h6: do it. `[C10 L61]`
-3. His knight is on d4: play Nd5. `[C10 L61]`
-4. You can take on g7: do it. `[C10 L61]`
-5. A pawn on c3 is offered: check your king first. `[C10 L105]`
-6. Your bishop is on a5: Nf6 was the move. `[C10 L105]`
-7. You want to hit h7: play Qb3 first. `[C10 L105]`
-8. Your king is on e8: keep the a3-f8 diagonal closed. `[C10 L105]`
-9. Your rook is on e8: keep it defended. `[C10 L118]`
-10. You want Ba5: check the bishop on c8 first. `[C10 L118]`
-11. The enemy queen has two targets: use her. `[C10 L118]`
-12. The back rank is weak: cover it with a knight. `[C10 L118]`
-
-## Limits, exceptions and contrary cases
-
-1. The lecture says the copycat plan is not silly by itself; in the English opening it can work. Here it failed because Black copied into a check. `[C10 L61]`
-2. The lecture says the greedy capture was not refuted in the game, and Black was even equal. It calls the move a mistake because of the principle, not because of the result. `[C10 L105]`
-3. The lecture says 15...Qf4 was the accurate move, and the queen on f4 had ideas on the dark squares. Ba5 was a blunder, but the position was already only slightly better for White. `[C10 L118]`
+5. Connected rooks protect each other and the back rank - connect the rooks so they protect each other. Course 10's loose rook on e8: 11.d5 Ne5 12.Nxe5 dxe5 13.Bxe5 gave White the pawn back and Black castled into a safe position; 15.Kh1 was passive, but the real fault was 15...Ba5 - a blunder: 14...Qxf6 had left the e8 rook without a defender, Ba5 did not cover it, and 15...Qf4 with dark-square ideas was accurate. Do not leave a rook on e8 without a defender, and before Ba5 check the c8 bishop. 16.Qa4 hit a5 and e8 at once - a queen on a4 can hit two loose pieces, so use her when she has two targets - and 16...b5 17.Qxb5 lost the a6 bishop as well. 21.Nd6 kept f7 and the back rank covered (a knight on d6 covers f7 and the back rank; cover a weak back rank with a knight), 21...Qxa1 22.Qxf7+ Kh8 23.Qxe8+ won the rook back - take the back rank with check and count pieces only after the checks end. Connecting the rooks would have protected them: Bd7 was the safe move. The position was already only slightly better for White. `[C10 L118]`
 
 ## Examples
 
