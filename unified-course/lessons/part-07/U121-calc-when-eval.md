@@ -8,144 +8,32 @@
 
 **Merges 6 source lessons:** C8 L8 *Evaluate At The Right Moment*; C8 L14 *Judge The Related Positions*; C8 L21 *Do Not Stop At The Horizon*; C8 L30 *Know When To Stop Calculating*; C8 L119 *Win Material, Then Evaluate*; C8 L241 *The Check That Ends In A Dead End*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Evaluate at the end of the line, and only when the forcing moves are finished. `[C8 L8]`
-2. Do not stop at the gain. Count what the line did to your pawns, your king and the opponent's activity. `[C8 L8]`
-3. This is the horizon effect: a capture looks good now and loses a few moves later. `[C8 L8]`
-4. Over-forcing releases the opponent's pieces. A forcing line can be anti-positional even when it wins material. `[C8 L8]`
-5. Compare lines by their final judgement, not by the material inside them. `[C8 L8]`
-6. A judgement is only as good as the moment it is made. One check can change everything. `[C8 L8]`
-7. The judgement of your move must include the positions the opponent can force. A natural move with a bad forced reply is a bad move. `[C8 L14]`
-8. A strongly related position is one you reach by force from your move. If it is bad, the move is bad, however good it looks on general principles. `[C8 L14]`
-9. In Capablanca-Alekhine, game 1, rook f1 looked natural, but the forcing replies ...Nb4 and ...Qf5 changed the judgement of the whole position. `[C8 L14]`
-10. Prophylaxis is the answer: stop the opponent's forcing move before it exists. The move is a strengthening move when the weakness it leaves cannot be exploited. `[C8 L14]`
-11. Time control decides the depth. In blitz you accept the risk; with more time you calculate the opponent's forcing replies. `[C8 L14]`
-12. Keep the judgement simple so that you can judge more positions: material, king safety, piece activity and pawn structure. `[C8 L14]`
-13. The horizon is the end of your calculation. You cannot see past it, and an engine sees further. `[C8 L21]`
-14. The horizon lies to you when a line looks won at its edge and is lost a few moves later. `[C8 L21]`
-15. Some things cannot be taken back. A pawn move weakens a square for the rest of the game, and counterplay is hard to stop once it starts. `[C8 L21]`
-16. Calculate until the position is quiet. A position with a check or a mate threat left is not a place to judge. `[C8 L21]`
-17. A spice is a signal to go deeper. A caged king or a live mate threat means the line is not finished. `[C8 L21]`
-18. Time control sets the depth. In blitz you stop at "good enough"; in a long game you go on to the quiet position. `[C8 L21]`
-19. Calculation has a cost. A line that wins a pawn but opens your king is not a good line. `[C8 L30]`
-20. Common sense checks the calculation: the centre, king safety, the pawn structure. `[C8 L30]`
-21. If your line looks like a greedy computer from the 1980s, stop. It probably is one. `[C8 L30]`
-22. A quiet positional move can be stronger than the deepest line. `[C8 L30]`
-23. Find the moment to cash out: take the small safe advantage and stop. `[C8 L30]`
-24. Time is part of the decision. A long line that leaves no clock is a loss. `[C8 L30]`
-25. One check existed: the rook capture on f7. It was calculated to the end. `[C8 L119]`
-26. The capture left d6 weak. The knight check on d6 won the queen, whatever the king did. `[C8 L119]`
-27. King e6 was worse: the knight check on g5 was mate, because the bishop covered d5. `[C8 L119]`
-28. The best defence was king d8, and the knight still took on d6 for a lot of material. `[C8 L119]`
-29. There was no mate, and the position was simply winning. The transcript evaluated it and stopped looking. `[C8 L119]`
-30. So calculate the material, then evaluate. A win does not have to be a mate. `[C8 L119]`
-31. Three checks were on the board: the bishop check on h6, the queen check on f8 and the queen capture on f6. `[C8 L241]`
-32. The queen capture on f6 was dropped. The piece was well protected and no follow up was there. `[C8 L241]`
-33. The bishop check on h6 was tested and dropped. It made no exploitable weakness, and every line reached a dead end. `[C8 L241]`
-34. The queen check on f8 was kept. It drove the king to g8 and took the square e8 away from the king. `[C8 L241]`
-35. The bishop check on h6 then came with the king on g8, and e8 was a killer square, because the king had left it. `[C8 L241]`
-36. The transcript calls this super cute: the same bishop check wins only after the queen check. `[C8 L241]`
+## Evaluate at the end of the line
 
-## Process: how to apply it
+1. Evaluate at the end of the line and only when the forcing moves are finished: play the line until no check, capture or mate threat is left, check the position again (is it really quiet?), and judge material, king safety, piece activity and pawn structure (keep the judgement simple so you can judge more positions). Do not stop at the gain: count what the line did to your pawns, your king and the opponent's activity, and ask what it did to your own position. This is the horizon effect: a capture looks good now and loses a few moves later. Over-forcing releases the opponent's pieces: a forcing line can be anti-positional even when it wins material; if your forcing moves improve his pieces, stop forcing. Compare lines by their final judgement, not the material inside them: write the judgement in one sentence and compare it with the other line, preferring the line that keeps your position healthy if close. A free pawn is not a judgement; the last check in the line decides; ask who is better after ten more moves, not after the capture. A judgement is only as good as the moment it is made: one check can change everything. `[C8 L8]`
+2. Use it when you have won a pawn and he has play (judge the whole position), a forcing line looks strong (check what it leaves behind), you choose between two captures (compare the positions after both), and you are about to pin a piece (check the checks first). Limit: timeless evaluation is not possible in a sharp position: a line judged winning can be refuted by a move you did not count, so the judgement is only as good as the calculation under it; in a fast game the evaluation is short and rough, the right moment mattering more than the depth. `[C8 L8]`
 
-1. Play the line until no check, capture or mate threat is left. `[C8 L8]`
-2. Check the position again: is it really quiet? `[C8 L8]`
-3. Judge material, king safety, piece activity and pawn structure. `[C8 L8]`
-4. Ask what the line did to your own position. `[C8 L8]`
-5. Write the judgement in one sentence and compare it with the other line. `[C8 L8]`
-6. If the judgement is close, prefer the line that keeps your position healthy. `[C8 L8]`
-7. Choose your candidate move. `[C8 L14]`
-8. List the opponent's forcing replies to it. `[C8 L14]`
-9. Play each reply one or two moves and judge the new position. `[C8 L14]`
-10. If one reply is dangerous, look for the move that prevents it. `[C8 L14]`
-11. Check that the preventing move does not create a worse weakness. `[C8 L14]`
-12. Compare the two judgements and choose. `[C8 L14]`
-13. Play the line to the point where you want to stop. `[C8 L21]`
-14. Ask what forcing move is left for either side. `[C8 L21]`
-15. If a check, a capture or a mate threat remains, continue. `[C8 L21]`
-16. Name what cannot be taken back: a pawn move, an open line, a new counterplay. `[C8 L21]`
-17. Judge only a quiet position. `[C8 L21]`
-18. In a fast game, stop earlier and accept a rougher judgement. `[C8 L21]`
-19. Play the line and look at your own position at the end. `[C8 L30]`
-20. Ask what it did to your king, your centre and your pawns. `[C8 L30]`
-21. If the answer is damage for a pawn, drop the line. `[C8 L30]`
-22. Look for the quiet move that improves the position. `[C8 L30]`
-23. Take the safe advantage and stop calculating. `[C8 L30]`
-24. Keep time for the rest of the game. `[C8 L30]`
-25. Play the one check and the reply. `[C8 L119]`
-26. Name the square the check makes weak. `[C8 L119]`
-27. Win the material on that square. `[C8 L119]`
-28. Compare the replies. `[C8 L119]`
-29. Count the material at the end. `[C8 L119]`
-30. Evaluate and stop. `[C8 L119]`
-31. List the checks, and test the quiet ones first. `[C8 L241]`
-32. Drop a check when every line reaches a dead end. `[C8 L241]`
-33. Play the check that moves the king. `[C8 L241]`
-34. Look at the square the king left. `[C8 L241]`
-35. Mate on that square. `[C8 L241]`
+## The horizon
 
-## Tips
+3. The horizon is the end of your calculation: you cannot see past it, and an engine sees further; it lies to you when a line looks won at its edge and is lost a few moves later. Some things cannot be taken back: a pawn move weakens a square for the rest of the game (a promise you cannot break), and counterplay is hard to stop once it starts. Calculate until the position is quiet: a position with a check or mate threat left is not a place to judge, and a spice (a caged king, a live mate threat) is a signal to go deeper; do not stop the line while a check is on the board, a king in a cage is a reason to look further, and being a queen down is not a reason to stop if mate is near. Time control sets the depth: in blitz you stop at "good enough", in a long game you go on to the quiet position, and in a fast game you stop earlier and accept a rougher judgement. `[C8 L21]`
+4. Procedure: play the line to where you want to stop, ask what forcing move is left for either side, continue if a check, capture or mate threat remains, name what cannot be taken back (a pawn move, an open line, new counterplay), judge only a quiet position. Use it when your line ends quietly (judge it there), when you are a piece down in a line (look for the mate before you reject it), when you want to play a pawn move (look past it), and when the opponent gets counterplay (go back and prevent it). Limit: the horizon is a fact, so the advice is not "calculate further": a player who tries to see everything runs out of time and plays badly; the depth depends on the clock and your energy and "good enough" is a fair target in a fast game; the method lowers the risk, it does not remove it. `[C8 L21]`
 
-1. A free pawn is not a judgement. `[C8 L8]`
-2. The last check in the line decides the evaluation. `[C8 L8]`
-3. Ask who is better after ten more moves, not after the capture. `[C8 L8]`
-4. If your forcing moves improve the opponent's pieces, stop forcing. `[C8 L8]`
-5. A natural move is not judged until you have seen the opponent's checks. `[C8 L14]`
-6. A pawn move that stops one piece can open a square for another. `[C8 L14]`
-7. Prophylaxis strengthens the position when its own weakness is safe. `[C8 L14]`
-8. The longer the time control, the more this work pays. `[C8 L14]`
-9. Do not stop the line while a check is still on the board. `[C8 L21]`
-10. A pawn move is a promise you cannot break. `[C8 L21]`
-11. A king in a cage is a reason to look further. `[C8 L21]`
-12. Being a queen down is not a reason to stop if mate is near. `[C8 L21]`
-13. A pawn is not worth an open king. `[C8 L30]`
-14. If the line feels like greed, it is greed. `[C8 L30]`
-15. The quiet move is often the strongest one. `[C8 L30]`
-16. Stop when the position is better and safe. `[C8 L30]`
-17. A winning position is a result. `[C8 L119]`
-18. Name the weak square after the check. `[C8 L119]`
-19. Compare the replies by the material they lose. `[C8 L119]`
-20. Stop when the position is clearly winning. `[C8 L119]`
-21. A check that only develops is not a plan. `[C8 L241]`
-22. A dead end in every line is a real answer: move to the next check. `[C8 L241]`
-23. The square the king left is often the mating square. `[C8 L241]`
-24. The order of two checks can decide the game. `[C8 L241]`
+## Judging your own move: forced replies and prophylaxis
 
-## When to use it
+5. The judgement of your move must include the positions he can force: a strongly related position is one you reach by force, and if it is bad the move is bad, however good it looks on general principles; a natural move with a bad forced reply is a bad move, and is not judged until you have seen his checks. In Capablanca-Alekhine, game 1, Rf1 looked natural, but the forcing replies ...Nb4 and ...Qf5 changed the judgement of the whole position. Prophylaxis is the answer: stop his forcing move before it exists; the move is strengthening when the weakness it leaves cannot be exploited (a pawn move that stops one piece can open a square for another; it strengthens the position when its own weakness is safe). Time control decides the depth: in blitz you accept the risk, with more time you calculate his forcing replies (the longer the control, the more this work pays). `[C8 L14]`
+6. Procedure: choose your candidate, list his forcing replies to it, play each one or two moves and judge the new position; if one reply is dangerous look for the move that prevents it, check that the preventing move creates no worse weakness, compare the two judgements and choose. Use it when you like a natural developing move (check the forcing reply first), one of his pieces has an active jump (take the square away), you are short of time (accept the risk on purpose, not by accident), and you have a long game (calculate his forcing replies before you commit). Limit: prophylaxis can go too far: a move that stops one threat can weaken a square, slow your development, or answer a threat he never intended; the cure must not be worse than the problem; in a fast game checking every forcing reply costs more time than it saves; it is a risk control, not a duty on every move. `[C8 L14]`
 
-1. You have won a pawn and the opponent has play: judge the whole position. `[C8 L8]`
-2. A forcing line looks strong: check what it leaves behind. `[C8 L8]`
-3. You choose between two captures: compare the positions after both. `[C8 L8]`
-4. You are about to pin a piece: check the checks first. `[C8 L8]`
-5. You like a natural developing move: check the forcing reply first. `[C8 L14]`
-6. One opponent piece has an active jump: take the square away. `[C8 L14]`
-7. You are short of time: accept the risk on purpose, not by accident. `[C8 L14]`
-8. You have a long game: calculate the forcing replies before you commit. `[C8 L14]`
-9. Your line ends in a quiet position: judge it there. `[C8 L21]`
-10. You are a piece down in a line: look for the mate before you reject it. `[C8 L21]`
-11. You want to play a pawn move: look past it. `[C8 L21]`
-12. The opponent gets counterplay: go back and prevent it. `[C8 L21]`
-13. Your line grabs a pawn far from the kings: check your own king first. `[C8 L30]`
-14. You have a small edge: take it and stop. `[C8 L30]`
-15. The clock is low: play the positional move. `[C8 L30]`
-16. The line is unclear: improve a piece instead. `[C8 L30]`
-17. One check: follow it to the material. `[C8 L119]`
-18. The king has three replies: count each one. `[C8 L119]`
-19. No mate exists: take the material. `[C8 L119]`
-20. You are a piece up: evaluate and play. `[C8 L119]`
-21. One check looks natural: test the less natural one. `[C8 L241]`
-22. Every line stops: the check is not the win. `[C8 L241]`
-23. The king moves: look at the square behind it. `[C8 L241]`
+## Common sense
 
-## Limits, exceptions and contrary cases
+7. Calculation has a cost: a line that wins a pawn but opens your king is not good, and a pawn is not worth an open king. Common sense checks the calculation: the centre, king safety, the pawn structure. If your line looks like a greedy computer from the 1980s, stop (if it feels like greed, it is greed). A quiet positional move can be stronger than the deepest line. Find the moment to cash out: take the small safe advantage and stop calculating when the position is better and safe; time is part of the decision, and a long line that leaves no clock is a loss, so keep time for the rest of the game. `[C8 L30]`
+8. Procedure: play the line and look at your own position at the end; ask what it did to your king, centre and pawns; if the answer is damage for a pawn, drop the line; look for the quiet move that improves the position; take the safe advantage. Use it when your line grabs a pawn far from the kings (check your own king first), you have a small edge (take it and stop), the clock is low (play the positional move), and the line is unclear (improve a piece instead). Limit: stopping too early is also a mistake: a player who refuses to calculate can miss a forced win one move away and "common sense" can become an excuse for laziness; the transcript's point is about the direction of the search, not its length, and in a sharp position the calculation has to be done. `[C8 L30]`
 
-1. Timeless evaluation is not possible in a sharp position. A line can be judged as winning and then refuted by a move you did not count, so the judgement is only as good as the calculation under it. In a fast game the evaluation is short and rough; the right moment matters more than the depth. `[C8 L8]`
-2. Prophylaxis can go too far. A move that stops one threat can weaken a square, slow your development, or answer a threat the opponent never intended, and the transcript says the cure must not be worse than the problem. In a fast game, checking every forcing reply costs more time than it saves. The idea is a risk control, not a duty on every move. `[C8 L14]`
-3. The horizon is a fact, so the advice is not "calculate further". A player who tries to see everything runs out of time and plays badly. The transcript says the depth depends on the clock and on your energy, and that "good enough" is a fair target in a fast game. The method lowers the risk; it does not remove it. `[C8 L21]`
-4. Stopping too early is also a mistake. A player who refuses to calculate can miss a forced win that was one move away, and "common sense" can become an excuse for laziness. The transcript's point is about the direction of the search, not its length. In a sharp position the calculation has to be done. `[C8 L30]`
-5. A material win can be only a small edge in a blocked position, and the evaluation can be wrong. The transcript's position is clearly winning. Without a clear edge, look for more. `[C8 L119]`
-6. The bank position for puzzle id 686 was checked with python-chess. White has no queen in it, so the queen check on f8 of the transcript is not legal. The position of the lecture is not that puzzle, so no example comes from it. `[C8 L241]`
+## Worked examples (course 8)
+
+9. Lecture 119: one check existed, Rxf7+, calculated to the end. The capture left d6 weak: the knight check on d6 won the queen whatever the king did; Ke6 was worse (the knight check on g5 was mate because the bishop covered d5); the best defence was Kd8, and the knight still took on d6 for a lot of material. There was no mate and the position was simply winning: the transcript evaluated it and stopped looking. Calculate the material, then evaluate: a win does not have to be a mate. Procedure: play the one check and the reply, name the square the check makes weak, win the material on it, compare the replies by the material they lose, count the material at the end, evaluate and stop. A winning position is a result: stop when it is clearly winning. Use it when one check follows to the material, the king has three replies (count each), no mate exists (take the material), and you are a piece up (evaluate and play). Limit: a material win can be only a small edge in a blocked position and the evaluation can be wrong; this position is clearly winning; without a clear edge look for more. `[C8 L119]`
+10. Lecture 241: three checks were on the board: Bh6+, Qf8+ and Qxf6+. Qxf6 was dropped (the piece was well protected, no follow-up); Bh6+ was tested and dropped (no exploitable weakness, every line a dead end); Qf8+ was kept: it drove the king to g8 and took e8 away from it. Bh6+ then came with the king on g8, and e8 was a killer square because the king had left it: super cute, the same bishop check winning only after the queen check. Procedure: list the checks and test the quiet ones first, drop a check when every line reaches a dead end, play the check that moves the king, look at the square the king left, mate there. Tips: a check that only develops is not a plan; a dead end in every line is a real answer, move to the next check; the square the king left is often the mating square; the order of two checks can decide the game. Use it when one check looks natural (test the less natural one), every line stops (the check is not the win), the king moves (look at the square behind it). Limit: the bank position for puzzle id 686 was checked with python-chess: White has no queen in it so Qf8+ is not legal; the lecture's position is not that puzzle, so no example comes from it. `[C8 L241]`
 
 ## Examples
 
