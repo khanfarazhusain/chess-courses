@@ -8,416 +8,55 @@
 
 **Merges 19 source lessons:** C1 L29 *When He Does Not Castle: Keep The King In The Centre*; C5 L251 *The King In The Centre*; C10 L23 *The King Cut Off From Castling*; C10 L37 *The Evans Gambit And The Unprotected Rook*; C10 L44 *A Rook Down And A King Without A Home*; C10 L46 *A Knight Down With The King In The Centre*; C10 L52 *The King On F8*; C10 L56 *The King On F2*; C10 L66 *The King In The Centre*; C10 L68 *The King Walks*; C10 L71 *The King'S Gambit And The D5 Counter*; C10 L77 *A Knight Down And A King To Hunt*; C10 L107 *The King Stays On E1*; C7 L15 *Hunt The King In The Center*; C4 L43 *The King In The Centre*; C4 L57 *The Bishop On F4 With The King In The Centre*; C6 L17 *Attack The King Before He Castles*; C2 L8 *The King In The Centre And The Queen In The Trap*; C2 L16 *Attacking Fire Storm: Keep The King In The Centre*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The practical tool. `[C1 L29]`
-- Sometimes a pawn is the right price. `[C1 L29]`
-- If he does not castle, open the centre at once. `[C1 L29]`
-- The king in the centre is a liability. `[C5 L251]`
-- The wedge pawn helps. `[C5 L251]`
-- His pieces cannot arrive in time. `[C5 L251]`
-- A bishop check starts it. `[C5 L251]`
-- The queen finishes. `[C5 L251]`
-- You may not need to castle. `[C5 L251]`
-- Check all checks. `[C5 L251]`
-- An uncastled king is a target from the first move. `[C7 L15]`
-- Open the lines where the king is. `[C7 L15]`
-- Do not trade when you attack. `[C7 L15]`
-- Count the attackers and keep adding them. `[C7 L15]`
-- Every attack needs a safe king. `[C7 L15]`
-- When the attack fails, you are still ahead in development. `[C7 L15]`
-- The centre must be closed. `[C4 L43]`
-- Count the open files. `[C4 L43]`
-- The king is a piece. `[C4 L43]`
-- The bishop hits the centre. `[C4 L57]`
-- The bishop gets out. `[C4 L57]`
-- The endgame decides. `[C4 L57]`
-- Pressure goes on the colour of his king's square. `[C2 L8]`
-- Put your own king on the colour he is not strong on. `[C2 L8]`
-- Ignore the queen when the initiative is bigger. `[C2 L8]`
-- The hat is a rate of fire. `[C2 L16]`
-- A surprise knight jump can be the whole plan. `[C2 L16]`
-- A corner rook is not worth a king. `[C2 L16]`
-- In a fire storm the safe square beats the active one. `[C2 L16]`
+## The uncastled king is a target
 
-## Rules to remember
+1. An uncastled king is a target from the first move - the lectures call it a massive tactical liability: its own pawns block its escape, every open file or diagonal in the centre leads to it, and an uncastled king in an open position is the commonest way to lose. If he puts off castling, your job is to make sure he keeps putting it off; every tempo you gain while he cannot castle is worth double, and every move he spends solving the problem is a move he does not spend developing - you are buying tempo for your attack. The real cost is that his pieces cannot arrive in time. `[C7 L15, C5 L251, C1 L29, C6 L17]`
+2. Look at his king, not his pieces: has he castled? Check after every move - if not, you are allowed to attack early, and you aim every long-range piece at the centre and at e1/f1/g1 (or e8/f8/g8). The practical tool is to control a square the king must cross or occupy - f1/f8 for short castling, and the squares around the king if he runs the other way: a rook or bishop covering f1 makes kingside castling illegal while it stays (play the move that stops castling, not the move that wins material - ...Nh5, ...b4 and ...f4 all cost nothing and all deny the king a home; keep the move that stops his castling in mind before he plays it). The defender must castle; if he cannot, the attack pays for itself. `[C1 L29, C7 L15, C2 L16, C2 L8]`
+3. Open the lines where the king is: if he does not castle, open the centre at once - his king is the target, not his pawns - and when it has castled, open the wing where it stands (then the target becomes the pawn shield and the files towards it). Find the file or diagonal that points at his king and open it with a pawn break even if the pawn is lost: sometimes a pawn is the right price - the open file, the open diagonal and the extra time can be worth much more, and a pawn given to open the file is paid back by a tempo in the attack. Keep the pawn you give cheap: a wing pawn to keep the king stuck is normal, a central pawn is a different decision. When he keeps his king in the centre to save the castle, look for the file with the least cover before you look for a tactic; when he has made three pawn moves and no developing move, open the centre. `[C7 L15, C1 L29]`
+4. Every attack needs a safe king: castle before the lines open unless your attack is already faster than his - do not open the centre with your own king still in it. The whole plan works only when one king is safer than the other: the attack is authorised by the lead in development and the safe king, not by the missing castle alone. When your attack is stuck, check your own king first. `[C7 L15, C1 L29]`
+5. Do not trade when you attack: every attacker you trade is one fewer piece near his king, so keep the queens and the active rooks on. Count the attackers and keep adding them - one new attacker each move - since three pieces near an uncastled king win more games than any single brilliant move; course 2 calls this "the hat", a rate of fire in which every move adds a piece, and if the count is under four the "attack" is only a threat he can castle out of. When his king finds a square, switch to the focal square next to it; do not repeat an attacking move that has already failed - change the target. `[C7 L15, C2 L16]`
+6. The bishop on the long diagonal toward his king is worth more than a good knight on the edge, and a rook on the same file as his king, even with a pawn between, is a future threat. His dark-square bishop's absence is your chance: your dark-square bishop is your best attacker when it has no counterpart, so watch the squares his bishop left behind and take the piece that guards the dark squares near his king. When his king has no guard, take the checks first and the material second. `[C7 L15, C6 L17]`
+7. When the attack fails, you are still ahead in development: keep the material, take the material offer, trade down and enter room three (the endgame) instead of forcing a mate. `[C7 L15]`
 
-1. Meet e5 with d5. `[C10 L71]`
-2. Attack the pawn on e5; do not fear it. `[C10 L71]`
-3. A check on h4 pulls the king to the first rank. `[C10 L71]`
-4. Lost centre, lost king safety and lost development come together. `[C10 L71]`
-5. Material up means guard the weak point. `[C10 L77]`
-6. f7 needs two defenders, not one. `[C10 L77]`
-7. A sacrifice on f7 buys the king. `[C10 L77]`
-8. The open file is worth more than a piece. `[C10 L77]`
-9. Castle before you go hunting on the wing. `[C10 L107]`
-10. The king on e1 makes every open diagonal a threat. `[C10 L107]`
-11. A rook on h8 can wait. `[C10 L107]`
-12. Cover your own back rank. `[C10 L107]`
+## When the king may stay in the centre
 
-## The concept, point by point
+8. The criterion is a count of open lines and centre control (Kamsky-Karpov move 7, Nunn-Korchnoi move 11). The centre must be closed: with the centre pawns locked the king in the centre is safe, with them gone it is a target. Count the open files - keep the king central only when no file is open against it; an open d- or e-file makes castling compulsory. A king in the centre with a solid pawn wall is safe, so check his pawns before you attack: with the centre closed and no open files an uncastled king can be perfectly safe and castling is then a wasted tempo - check whether the centre can actually be opened before you invest in the attack. A premature pawn break against a solid centre loses material for nothing, and attacking an uncastled king fails when his centre is closed and your pieces are not developed. `[C4 L43, C5 L251, C1 L29, C7 L15]`
+9. The king is a piece: in the middlegame it holds key squares, and if your pieces are more active with the king in the centre, do not castle; in the endgame the king belongs in the centre, walks there and wins pawns. With the queen on the board, the king in the centre is risky; with the queens off, it is an asset. Keep the king central when the centre is closed and no file is open, and keep a pawn in front of it; castle when a central file opens or the queen is still on. `[C4 L43, C1 L29]`
+10. The exit: if the centre opens, castle at once - count the moves you need to reach safety. The rule fails when the centre opens suddenly: then the king is the target and castling one move earlier would have saved it, so count the pawn breaks that can open the centre before you commit. Every rule here has loud exceptions in course 2: keeping the king in the centre is right only while the centre is closed - in the Deepan game Black stayed on e8 and was mated - while in the Kuzubov game White castled queenside into a half-open file and it was correct because the black queen had no follow-up. `[C4 L43, C2 L8]`
+11. The attack on a central king fails when he can walk to f8 and put a rook on g8: then the open file leads to nothing and the pawn you gave is only a pawn. In course 2 "the hat" is expensive too: in the Ekberg game the same set-up produced a lost position after 8.g3 because White had the bishop pair and the centre, and in the Ponomariov game the two pawns were sound only because Black's king was still on e8 - a fire storm against a king that can still castle is a pawn sacrifice with no attack attached. `[C6 L17, C2 L16]`
 
-1. If he puts off castling, your job is to make sure he keeps putting it off: an uncastled king in an open position is the commonest way to lose (P6 [→U105], K29 [→U102]). `[C1 L29]`
-2. THE PRACTICAL TOOL: control a square the king must cross or occupy - f1/f8 for short castling, and the squares around the king if he runs the other way. A rook or bishop covering f1 makes castling kingside illegal while that piece stays there. `[C1 L29]`
-3. Every move he spends solving that problem is a move he does not spend developing: you are buying tempo for your attack (L22 [→U101]). `[C1 L29]`
-4. SOMETIMES A PAWN IS THE RIGHT PRICE. Give a pawn to keep the king in the middle: the open file, the open diagonal and the extra time can be worth much more than the pawn (L19 [→U022] - the position beats the count). `[C1 L29]`
-5. IF HE DOES NOT CASTLE, OPEN THE CENTRE AT ONCE: his king is the target, not his pawns (L72 [→U181]). `[C1 L29]`
-6. THE KING IN THE CENTRE IS A LIABILITY. The lecture calls it a massive tactical liability. `[C5 L251]`
-7. THE WEDGE PAWN HELPS. It takes one escape square. `[C5 L251]`
-8. HIS PIECES CANNOT ARRIVE IN TIME. That is the real cost. `[C5 L251]`
-9. A BISHOP CHECK STARTS IT. The lecture's move is Bxf5 or Bb5. `[C5 L251]`
-10. THE QUEEN FINISHES. She mates on the square the bishop leaves. `[C5 L251]`
-11. YOU MAY NOT NEED TO CASTLE. White mates before his king is safe. `[C5 L251]`
-12. CHECK ALL CHECKS. Even the ugly ones come first. `[C5 L251]`
-13. The lecture calls 7...exd4 the first inaccuracy. ...Bb6 first would have kept the king able to castle. `[C10 L23]`
-14. 11.Ba3 is the concrete threat. The bishop stops castling, and the king stays on e8 for the rest of the game. `[C10 L23]`
-15. 9...Nf6 is the second error. 9...Bg4 was better, because it keeps a piece near the king and answers e5. `[C10 L23]`
-16. 10.e5 opens the centre while the black king is still on e8, and 11.Ba3 leaves him no square on the eighth rank. `[C10 L23]`
-17. 12.Qb3 hits f7 and b7 at once. The bishop must go to h5, where it guards neither square. `[C10 L23]`
-18. 17.Bd5 wins: the bishop hits c6 and f7, and 18.Bxc6+ starts the mate on the c-file. `[C10 L23]`
-19. 9...Ne5 was the first error. It gives White a target and a tempo; 9...Na5 was better. `[C10 L37]`
-20. 10.Nxe5 dxe5 and 11.Bb2 keep the pressure. The bishop on c5 has no good square. `[C10 L37]`
-21. 11.Bb2 was an inaccuracy. 11.Nd2 was stronger, with Nf3 and Bg5 to follow. `[C10 L37]`
-22. 12.Bb5+ and 13.Bxd7+ take the bishop and the right to castle, and 14.Qg4+ wins the pawn on f5. `[C10 L37]`
-23. 17...Kd7 keeps the king in the centre, and 24...Qf6 allows 25.Nxb6+. `[C10 L37]`
-24. The finish is a rook mate on b7, after the a-pawn and the rook on a8 are tied down. `[C10 L37]`
-25. A rook down, Morphy plays 5.d4 and 6.Qxf3 and leaves the king on e1 for one more move, because the f-file matters more. `[C10 L44]`
-26. 6...Bh6 was the losing move. 6...d5 was the move: give the bishop for king safety and hold f7. `[C10 L44]`
-27. 7.0-0 puts the king away and the rook on the f-file in one move. `[C10 L44]`
-28. 8.Bxf4 and 9.Bxf7+ give the bishop to drag the king to f7. `[C10 L44]`
-29. 10.Qxf4+ and 11.Qf6+ keep the checks coming, and the king has no square on the eighth rank. `[C10 L44]`
-30. 12.Qf7# is the mate. Black never castled and the extra rook never moved. `[C10 L44]`
-31. The queen's knight is missing, and Morphy still plays the King's Gambit: 4.Bc4 g4 5.d4 gxf3 6.Qxf3, so Black is two pieces up. `[C10 L46]`
-32. 6...Nc6 was played, and 7.Bxf7+ is the move the lecture gives: it drags the king to f7 and opens the f-file. `[C10 L46]`
-33. 8.Bf4 puts the bishop on the long diagonal, and 9.0-0 brings the rook to f1. The king on f7 has no shelter. `[C10 L46]`
-34. The lecture says 6...d5 was Black's resource: it opens the queen and gives counterplay, and Black would be fine. `[C10 L46]`
-35. The f-file is the whole attack. The rook on f1 and the bishop on f4 work on the same squares. `[C10 L46]`
-36. Even two pieces down, the open file and the king on f7 give White practical chances, as the lecture says more than once. `[C10 L46]`
-37. 9.Nc3 is the key Morphy position in the Evans. The lecture says he scored ten out of ten from it and that engines still give White a small edge. `[C10 L52]`
-38. 9...Bg4 was played, and 10.Bb5 forced 10...Kf8. The lecture calls this a concession: the king leaves the centre and the rook on h8 is boxed in. `[C10 L52]`
-39. 11.Be3, 12.h3 and 13.Bd3 put the bishop on the b1-h7 diagonal while the king is on f8. `[C10 L52]`
-40. 13...f6 was a weakening move; the lecture gives 11...Nf6 as the better developing move. `[C10 L52]`
-41. 16.Qa3 and 18.Rab1 put the queen on a3, where it looks through the king, and the rook on b1. `[C10 L52]`
-42. 20.e5 and 23.Nxd5 win material, and 42.Qxf4 ends the game. `[C10 L52]`
-43. 2.Nc3 and 3.f4 make a Vienna that turns into a King's Gambit: 3...exf4 4.Nf3 g5 5.h4 g4. `[C10 L56]`
-44. 6.Ng5 and 6...h6 invite 7.Nxf7. The lecture says the sacrifice is in effect a developing move, because it brings the king out. `[C10 L56]`
-45. 7...Kxf7 and 8...d5 answer the attack. The move d5 activates the queen and guards g4. `[C10 L56]`
-46. 9.exd5 was the mistake. After 9...Qe7+ White must put the king on f2, and the attack turns on White's own king. `[C10 L56]`
-47. 10...g3+ and 11...Nxd4 use the open lines. The lecture calls Nxd4 the crushing move: it takes c5 away from the bishop. `[C10 L56]`
-48. 12...Qc5 and 16...Ra4 use the long diagonals, and 31...Rd2# ends the game with the rook and the pawn on g2. `[C10 L56]`
-49. 7...d5 is risky in the Italian: after 8.exd5 Nxd5 the rook on d1 pins the knight and the king stays on e8. `[C10 L66]`
-50. 9.0-0 puts the king safe before the tactics, and 10.Bg5 pins the knight on f6. `[C10 L66]`
-51. 11.Bxd5 and 13.Bxe7 take the defenders, and 14.Re1 puts the rook on the e-file against the king. `[C10 L66]`
-52. 17.d5 and 18.Nd4 use the open c-file and the d4 square; the knight on e6 is the piece that holds the attack. `[C10 L66]`
-53. 21.Ng5+ and 23.Rf7+ start the king chase: the king must go to g8 and h8. `[C10 L66]`
-54. 25.Rxh7+ ends the game. The lecture says Black left the hall, and Steinitz showed the forced mate to the spectators. `[C10 L66]`
-55. 7.Qxd4 keeps the queen in the centre. The lecture gives 7.exd4 with 8.Be2 and castling as the simple way to play. `[C10 L68]`
-56. 8...h6 and 9...d5 gain a tempo on the queen and open the centre while White's king is still on e1. `[C10 L68]`
-57. 13.Qc2 was the mistake. The lecture gives 13.Qb1, which kept the queen away from the c-file and the tricks. `[C10 L68]`
-58. 13...d4 and 14...Nc3+ use the open d-file and the loose queen on c2. `[C10 L68]`
-59. 19...Rd2 and 25...Be7+ drag the king down the board; the queen sacrifice on d8 gave Black three pieces for the queen. `[C10 L68]`
-60. 34.Nh6+ allows 34...Rxh6#. White's king walked the whole board and never castled. `[C10 L68]`
-61. The lecture gives 3...Nf6 with one aim: if White plays e5, Black answers d5. `[C10 L71]`
-62. 4.Nc3 Bb4 asked a question of the knight, and 5.e5 fell in: 5...d5 gave Black the centre. `[C10 L71]`
-63. 6.exf6 lost the centre and the bishop. 6...dxc4 took the bishop on c4 and freed the black game. `[C10 L71]`
-64. 8.Qe2+ met 8...Be6 with gain of time, and 9...Bc5 aimed the bishop at the king. `[C10 L71]`
-65. 13...Qh4+ pulled the white king to f1, and 14...Bb6 kept the bishop on the attack. `[C10 L71]`
-66. 17...Rd1+ gave the rook for the queen and 18...Bc4+ won it back. The centre and the king decided the game. `[C10 L71]`
-67. This is a knight odds game. Morphy starts a piece down and still plays for the centre and for the king. `[C10 L77]`
-68. 5.d4 and 6.0-0 gave White open lines while Black took on f3. The pawn on f3 opened the h5-e8 diagonal for the queen. `[C10 L77]`
-69. 7...Nc6 was the mistake: it did not guard f7. The lecture gives 7...Qf6 or 7...Qh4, overprotecting f7 when a piece up. `[C10 L77]`
-70. 8.Bxf7+ and 9.Qh5+ exposed the king, and 10.Bxf4 and 11.Rxf4 brought the rook in with tempo. `[C10 L77]`
-71. 13.Qh4 and 14.Qf6+ picked up h6, and 17.h4, 18.h5 and 19.hxg6 opened the h-file. `[C10 L77]`
-72. 20.Rf8+ and 22.Qxg6# mated. The lecture notes 17...Bxf3 was Black last chance. `[C10 L77]`
-73. 1.e4 e5 2.Nf3 d6 3.d4 f5 is the Philidor Countergambit, a risky line. `[C10 L107]`
-74. 4.dxe5 fxe4 5.Ng5 d5 6.e6 Bc5 7.Nf7 Qf6 8.Be3 d4 9.Bg5 Qf5 built a plan around f7. `[C10 L107]`
-75. 10.Nxh8 Qxg5 11.Bc4 Nc6 12.Nf7 Qxg2 13.Rf1 Nf6 14.f3 Nb4 left the white king on e1. `[C10 L107]`
-76. 15.Na3 Bxe6 16.Bxe6 Nd3+ 17.Qxd3 exd3 18.0-0-0 Bxa3 turned the game. `[C10 L107]`
-77. 21.Ne5 Kf8 22.Nd3 Re8 23.Nxc5 Qxf1 24.Rxf1 Re1+ 25.Rxe1 dxe1=Q# used the back rank. `[C10 L107]`
-78. The lecture says 10.Bc4 first was better; the rook grab on h8 lost the game. `[C10 L107]`
-79. AN UNCASTLED KING IS A TARGET FROM THE FIRST MOVE. Its own pawns block its escape, and every open file or diagonal in the center leads to it. `[C7 L15]`
-80. OPEN THE LINES WHERE THE KING IS. When the king is in the center, break the center open even at the cost of a pawn; when it has castled, open the wing where it stands. `[C7 L15]`
-81. DO NOT TRADE WHEN YOU ATTACK. Every attacker you trade is one fewer piece near his king, so keep the queens and the active rooks on the board. `[C7 L15]`
-82. COUNT THE ATTACKERS AND KEEP ADDING THEM. Three pieces near an uncastled king win more games than any single brilliant move. `[C7 L15]`
-83. EVERY ATTACK NEEDS A SAFE KING. Castle before the lines open unless the attack is already faster than his. `[C7 L15]`
-84. WHEN THE ATTACK FAILS, YOU ARE STILL AHEAD IN DEVELOPMENT. Keep the material, trade down, and enter room three instead of forcing a mate. `[C7 L15]`
-85. THE CENTRE MUST BE CLOSED. If the centre pawns are locked, the king in the centre is safe; if they are gone, the king is a target. `[C4 L43]`
-86. COUNT THE OPEN FILES. Keep the king in the centre only when no file is open against it; an open d- or e-file makes castling compulsory. `[C4 L43]`
-87. THE KING IS A PIECE. In the endgame the king walks to the centre and wins pawns; in the middlegame it holds key squares. `[C4 L43]`
-88. PIECE ACTIVITY. If your pieces are more active with the king in the centre, do not castle; the king's square is a piece. `[C4 L43]`
-89. QUEEN PRESENCE. With the queen on the board, the king in the centre is risky; with queens off, it is an asset. `[C4 L43]`
-90. THE EXIT. If the centre opens, castle at once; count the moves you need to reach safety. `[C4 L43]`
-91. THE BISHOP HITS THE CENTRE. Bf4 attacks d6 and e5 and keeps Black's pieces tied to the defence of d6. `[C4 L57]`
-92. COUNT THE ATTACKERS ON d6. Play Bf4 only when White has two pieces that can reach d6 or f4 in one move. `[C4 L57]`
-93. THE d6 PAWN IS THE TARGET. If Black's d6 pawn is the only central pawn, Bf4 removes it and leaves Black with no centre. `[C4 L57]`
-94. THE BISHOP GETS OUT. After Bf4 the c1 bishop can reach b2 or a3 without being blocked by its own pawns. `[C4 L57]`
-95. BLACK'S COUNTER IS ...e5. ...e5 stops the Bf4 plan and keeps the centre closed; if ...e5 is possible, the plan fails. `[C4 L57]`
-96. THE ENDGAME DECIDES. If the king survives, the side with the extra space wins; count the resulting pawn structure. `[C4 L57]`
-97. A king that stays in the centre is a target. Every tempo you gain while he cannot castle is worth double. `[C6 L17]`
-98. His dark-square bishop is your best attacker when it has no counterpart. Watch the squares it leaves behind. `[C6 L17]`
-99. Rxf6 takes the guard of the dark squares. Qg7 and Bxb4 then have no answer. `[C6 L17]`
-100. A pawn is not the plan. White gave the e5 pawn and won the game on the dark squares. `[C6 L17]`
-101. A rook move that hits a bishop buys the next move for free. Rc1 did that on c8. `[C6 L17]`
-102. When his king has no guard, take the checks first and the material second. `[C6 L17]`
-103. PRESSURE GOES ON THE COLOUR OF HIS KING'S SQUARE. `[C2 L8]`
-104. PUT YOUR OWN KING ON THE COLOUR HE IS NOT STRONG ON. `[C2 L8]`
-105. BxF6 TO WEAKEN ONE SQUARE, NOT A STRUCTURE. `[C2 L8]`
-106. CASTLE INTO THE STORM when his queen has committed to the other wing. `[C2 L8]`
-107. IGNORE THE QUEEN WHEN THE INITIATIVE IS BIGGER. `[C2 L8]`
-108. Bf6 STOPS CASTLING, and a king that cannot castle is a target. `[C2 L8]`
-109. THE HAT IS A RATE OF FIRE: every move adds a piece to the attack. `[C2 L16]`
-110. A SURPRISE KNIGHT JUMP CAN BE THE WHOLE PLAN. `[C2 L16]`
-111. THE KNIGHT ON h5 IS AIMED AT f4. `[C2 L16]`
-112. A CORNER ROOK IS NOT WORTH A KING. `[C2 L16]`
-113. THE DEFENDER MUST CASTLE; if he cannot, the attack pays for itself. `[C2 L16]`
-114. IN A FIRE STORM THE SAFE SQUARE BEATS THE ACTIVE ONE. `[C2 L16]`
+## Mating the central king quickly (course 5)
 
-## Decisions at the board
+12. Measure his king's distance from safety - count how many moves it needs. A wedge pawn helps by taking one escape square. A bishop check that opens a line or clears a square starts it (the lecture's move is Bxf5 or Bb5), and the queen finishes, mating on the square the bishop leaves. You may not need to castle: White mates before his own king is safe - do not stop to castle when the mate is there. Check all checks, even the ugly ones first, and mate before he consolidates. Use it when his king has not castled, his pieces are undeveloped, a wedge pawn blocks a square, and you can check at once. `[C5 L251]`
 
-1. At move 7 (Kamsky-Karpov) and move 11 (Nunn-Korchnoi) Black chose between keeping the king in the centre and castling. The criterion is a count of open lines and centre control: keep the king in the centre when the centre is closed, the king controls key squares and no file is open against it. `[C4 L43]`
-2. At move 11 (Averbakh-Tal) and move 7 (Uhlmann-Fischer) White chose between Bf4, hitting the centre, and Bg5 or Nf3, which keep the tension. The criterion is a count of pieces that can use the f4 square and the d5 pawn: play Bf4 when White has a knight or bishop that can reach f4 and Black's d5 pawn is the only thing holding the centre. `[C4 L57]`
+## Colour of the king's square (course 2)
 
-## Process: how to apply it
+13. Pressure goes on the colour of his king's square: before any attack on a castled king, say which colour it stands on and which of your pieces works on that colour, then open a file on it - and put your own king on the colour he is not strong on, on the colour of his weak bishop. Bxf6 weakens one square, not a structure; Bf6 stops castling, and a king that cannot castle is a target. Castle into the storm when his queen has committed to the other wing, and ignore the queen when the initiative is bigger. When his queen comes forward without pawn support, look for the pawn move that hits it and takes a retreat square - cheaper than defending - but a queen trap fails if the attacking pawn can be taken: h4 worked because the h-pawn was defended and g4 was covered by the e2 bishop. With two weaknesses visible, do not choose: find the move that attacks both and let him decide which to lose. `[C2 L8]`
+14. A surprise knight jump can be the whole plan: the knight on h5 is aimed at f4. A corner rook is not worth a king. In a fire storm the safe square beats the active one, and when he must defend with only one move, look for it - Qf2 in the Vladimirov game was the difference between a game and a mate. Give pawns and even pieces for the pawn that takes squares: e6 on the sixth rank does more than a knight on the fifth. `[C2 L16]`
 
-1. Measure his king's distance from safety. `[C5 L251]`
-2. Find a check that clears a square. `[C5 L251]`
-3. Bring the queen to the mating square. `[C5 L251]`
-4. Mate before he consolidates. `[C5 L251]`
-5. Before you take on d4, ask what your king will do after Ba3. `[C10 L23]`
-6. If a bishop can come to a3, count the king's squares on the eighth rank. `[C10 L23]`
-7. Give the centre a second guard before you open it. `[C10 L23]`
-8. When the king cannot castle, keep a knight near him. `[C10 L23]`
-9. When two of your pieces look at f7, find the piece that cannot be taken. `[C10 L23]`
-10. Take the defender of c6 before you take c6. `[C10 L23]`
-11. Do not put a knight on e5 where a pawn can take it with tempo. `[C10 L37]`
-12. Castle before you take the pawn on e4. `[C10 L37]`
-13. When your opponent has no light-square bishop, keep your bishop. `[C10 L37]`
-14. Check on b5 when the king is on e8 and the knight on c6 is pinned. `[C10 L37]`
-15. Take the pawn on f5 with the queen when it comes with check. `[C10 L37]`
-16. Use the b-file when the rook on a8 is tied down. `[C10 L37]`
-17. A gambit is time, and time is king safety. `[C10 L44]`
-18. When you are material up, give material back for the castle. `[C10 L44]`
-19. Castle when the rook reaches an open file. `[C10 L44]`
-20. Give the bishop on f7 to open the king. `[C10 L44]`
-21. Take the pawn on f4 with the queen when it comes with check. `[C10 L44]`
-22. Count the king's squares before you count your pieces. `[C10 L44]`
-23. In odds games, play the sharpest open line you know. `[C10 L46]`
-24. Give the bishop on f7 to bring the king out. `[C10 L46]`
-25. Put the bishop on f4 when the f-file is open. `[C10 L46]`
-26. Castle to put the rook on f1. `[C10 L46]`
-27. Keep the king on f7 under pressure. `[C10 L46]`
-28. Recall that d5 is Black's way out. `[C10 L46]`
-29. Play Nc3 in the Evans before you take on f7. `[C10 L52]`
-30. Trade the light-square bishop when the king is on f8. `[C10 L52]`
-31. Put the queen on a3 when the king is on f8. `[C10 L52]`
-32. Avoid f6: pawns do not go backwards. `[C10 L52]`
-33. Push e5 to open the a3-f8 diagonal. `[C10 L52]`
-34. Bring the rook to b1 against the b-pawn. `[C10 L52]`
-35. When the opponent's king moves, open lines to it. `[C10 L56]`
-36. Answer a wing attack with a central move. `[C10 L56]`
-37. Give a pawn to activate the queen. `[C10 L56]`
-38. Count the escape squares of both kings. `[C10 L56]`
-39. Put the queen on the long diagonal. `[C10 L56]`
-40. Use the rook on the fourth rank. `[C10 L56]`
-41. Do not play d5 when the rook on d1 pins the knight. `[C10 L66]`
-42. Castle before you start the attack. `[C10 L66]`
-43. Trade the bishop that guards the king. `[C10 L66]`
-44. Put the rook on the e-file. `[C10 L66]`
-45. Chase the king with checks, not with material. `[C10 L66]`
-46. Give the rook to open the h-file. `[C10 L66]`
-47. Take with the pawn and castle when the queen would be a target. `[C10 L68]`
-48. Play h6 and d5 to gain time on the queen. `[C10 L68]`
-49. Keep the queen off the c-file. `[C10 L68]`
-50. Open the d-file against the king. `[C10 L68]`
-51. Use three pieces against a queen. `[C10 L68]`
-52. Drag the king with checks. `[C10 L68]`
-53. Play Nf6 in the King's Gambit and wait for e5. `[C10 L71]`
-54. Answer e5 with d5 at once. `[C10 L71]`
-55. Take the bishop on c4 when the pawn can do it. `[C10 L71]`
-56. Develop with a check when the queen can give one. `[C10 L71]`
-57. Pull the king with Qh4+ and follow with the bishop. `[C10 L71]`
-58. Give the rook to deflect the queen, then win it with the bishop. `[C10 L71]`
-59. When you are material up, guard your weak square first. `[C10 L77]`
-60. Overprotect f7 with the queen. `[C10 L77]`
-61. Take on f7 when the king must recapture. `[C10 L77]`
-62. Open the h-file with the pawn. `[C10 L77]`
-63. Give the rook to take the last defender. `[C10 L77]`
-64. Mate with the queen on g6. `[C10 L77]`
-65. Castle before you take a rook on h8. `[C10 L107]`
-66. Check the diagonal to your king on every move. `[C10 L107]`
-67. Keep the dark squares near your king covered. `[C10 L107]`
-68. Use the bishop on c4 instead of the rook grab. `[C10 L107]`
-69. Answer Na3 with a bishop retreat that keeps the attack. `[C10 L107]`
-70. Cover the back rank. `[C10 L107]`
-71. Check whether his king is castled after every move. If not, you are allowed to attack early. `[C7 L15]`
-72. Find the file or diagonal that points at his king. `[C7 L15]`
-73. Open it with a pawn break, even if the pawn is lost. `[C7 L15]`
-74. Bring one new attacker each move, and keep your queen on the board. `[C7 L15]`
-75. When his king finds a square, switch to the focal square next to it. `[C7 L15]`
-76. If the attack stops, take the material offer and simplify. `[C7 L15]`
-77. Count the king's escape squares. If he has not castled, find the file you can open. `[C6 L17]`
-78. Find the piece that guards the dark squares near his king. Take it. `[C6 L17]`
-79. Put your queen on the diagonal that hits g7 and c7 together. `[C6 L17]`
-80. Lift a rook to the fifth rank only when it hits something. `[C6 L17]`
-81. Take the checks first, then take the material. `[C6 L17]`
+## Course 6: dark squares against the king on e8
 
-## Tips
+15. A pawn is not the plan: White gave the e5 pawn and won on the dark squares. 13.O-O kept the king safe and left the rook on f1 for the f-file; 21.Rxf6 gxf6 22.Qg7 Rf8 23.Bxb4 took the guard of the dark squares and left the black king on e8 alone - put your queen on the diagonal that hits g7 and c7 together. A rook move that hits a bishop buys the next move free: 24.Rc1 gained a tempo on the c8 bishop, and 25.Rc5 hit the queen on d5 and cut the board in two (lift a rook to the fifth only when it hits something); Black resigned at Rc5, the file playing on to 32.Rxg2. Count the king's escape squares and, if he has not castled, find the file you can open. Use it when his king is still on e8 after 20 moves, when his dark-square bishop has left the board, and when a pawn move opens the file in front of his king. `[C6 L17]`
 
-1. Count how many moves his king needs to reach safety. `[C5 L251]`
-2. Look for a bishop check that opens a line. `[C5 L251]`
-3. Do not stop to castle when the mate is there. `[C5 L251]`
-4. The a3-f8 diagonal is the road to a king on e8. `[C10 L23]`
-5. A bishop on a3 is worth more than a pawn. `[C10 L23]`
-6. Two threats on one move are worth two moves. `[C10 L23]`
-7. A pinned pawn is not a defender. `[C10 L23]`
-8. A knight on e5 is a target, not an outpost. `[C10 L37]`
-9. The b5 check wins the bishop or the castle. `[C10 L37]`
-10. A king on d7 is not safe. `[C10 L37]`
-11. The b-file is worth more than a pawn. `[C10 L37]`
-12. A rook in the corner does not guard the king. `[C10 L44]`
-13. Bh6 is a check that helps nobody. `[C10 L44]`
-14. d5 is the move that holds f7. `[C10 L44]`
-15. Castling is the whole game. `[C10 L44]`
-16. Two pieces down is one open file up. `[C10 L46]`
-17. Bxf7+ is the way to start. `[C10 L46]`
-18. The rook belongs on f1. `[C10 L46]`
-19. A king on f7 is a target. `[C10 L46]`
-20. Kf8 is a concession, not a defence. `[C10 L52]`
-21. Qa3 looks through the king. `[C10 L52]`
-22. f6 leaves holes on e6 and g6. `[C10 L52]`
-23. The rook on b1 hits b7. `[C10 L52]`
-24. The sacrifice on f7 is a developing move for the attacker. `[C10 L56]`
-25. d5 activates the queen and guards g4. `[C10 L56]`
-26. A king on f2 is easier to attack than a king on g1. `[C10 L56]`
-27. The bishop on c5 needs the square c5 free. `[C10 L56]`
-28. d5 in the Italian is a risk for the king. `[C10 L66]`
-29. Bxd5 takes the defender, not the pawn. `[C10 L66]`
-30. The knight on e6 is the star piece. `[C10 L66]`
-31. Rxh7+ is the move that ends the game. `[C10 L66]`
-32. Qd4 makes the queen a target. `[C10 L68]`
-33. Qc2 is the mistake, Qb1 is the move. `[C10 L68]`
-34. d4 and Nc3+ come with tempo. `[C10 L68]`
-35. The king on h5 cannot be defended. `[C10 L68]`
-36. 3...Nf6 waits for e5. `[C10 L71]`
-37. The pawn on e5 is a target, not a threat. `[C10 L71]`
-38. A check on h4 drags the king. `[C10 L71]`
-39. The d-file and the c4 diagonal work together. `[C10 L71]`
-40. A piece up, guard f7. `[C10 L77]`
-41. Qf6 or Qh4 overprotects f7. `[C10 L77]`
-42. Bxf7+ works when the king must take. `[C10 L77]`
-43. Open files beat extra material. `[C10 L77]`
-44. Nxh8 was the greedy move. `[C10 L107]`
-45. Bc4 was the strong alternative. `[C10 L107]`
-46. The h8 rook was not going anywhere. `[C10 L107]`
-47. Re1+ and the queening pawn finished it. `[C10 L107]`
-48. A pawn given to open the file is paid back by a tempo in the attack. `[C7 L15]`
-49. The bishop on the long diagonal toward his king is worth more than a good knight on the edge. `[C7 L15]`
-50. A rook on the same file as his king, even with a pawn between them, is a future threat. `[C7 L15]`
-51. Do not repeat an attacking move that has already failed. Change the target. `[C7 L15]`
-52. 13.O-O keeps the king safe and leaves the rook on f1 for the f file. `[C6 L17]`
-53. 21.Rxf6 gxf6 22.Qg7 Rf8 23.Bxb4 leaves the black king on e8 alone. `[C6 L17]`
-54. 24.Rc1 gains a tempo on the bishop on c8. `[C6 L17]`
-55. 25.Rc5 hits the queen on d5 and cuts the board in two. `[C6 L17]`
-56. The lecture says Black resigned at Rc5; the file plays on to 32.Rxg2. `[C6 L17]`
+## Course 4: Bf4 against a lone d6 pawn
 
-## When to use it
+16. At move 11 (Averbakh-Tal) and move 7 (Uhlmann-Fischer) White chose between Bf4, hitting the centre, and Bg5 or Nf3, keeping the tension. Play Bf4 when White has a knight or bishop that can reach f4 - two pieces aimed at d6 or f4 in one move - and Black's d6 pawn is the only central pawn holding the centre: the bishop attacks d6 and e5, ties Black's pieces to d6, can remove it and leave Black with no centre, and gets out to b2 or a3 without being blocked by its own pawns. After Bf4, aim for e5 or d6 to keep the centre open. Black's counter is ...e5, which stops the plan and keeps the centre closed: if ...e5 (with ...Bd6) is ready, Bf4 loses a pawn - count Black's central pawns before you strike. If the king survives, the side with the extra space wins the endgame, so count the resulting pawn structure. `[C4 L57]`
 
-1. Look at his king, not at his pieces: has he castled? If not, aim every long-range piece at the centre and at the squares e1/f1/g1 (or e8/f8/g8). `[C1 L29]`
-2. Do not open the centre with your own king still in it: castle first, then attack his (P6 [→U105]). The whole plan only works when one king is safer than the other. `[C1 L29]`
-3. Keep the pawn you would have to give cheap; giving a wing pawn to keep the king stuck is normal, giving a central pawn is a different decision. `[C1 L29]`
-4. Once he does castle, the target changes: then it is the pawn shield and the files towards it (L23 [→U102]). `[C1 L29]`
-5. When his king has not castled. `[C5 L251]`
-6. When his pieces are undeveloped. `[C5 L251]`
-7. When a wedge pawn blocks a square. `[C5 L251]`
-8. When you can check at once. `[C5 L251]`
-9. You meet the Evans Gambit: castle before you take the centre. `[C10 L23]`
-10. Your bishop reaches a3: attack f8 and c5. `[C10 L23]`
-11. His king is on e8 and cannot move: open the c-file. `[C10 L23]`
-12. You can win a piece on d5: take it. `[C10 L23]`
-13. Your opponent plays ...Ne5: take it. `[C10 L37]`
-14. Your bishop can check on b5: do it. `[C10 L37]`
-15. His king is on d7: open the b-file. `[C10 L37]`
-16. You can mate on b7: do it. `[C10 L37]`
-17. You are a rook up: castle first. `[C10 L44]`
-18. Your opponent plays Bh6: play d5. `[C10 L44]`
-19. His king is on g7: check on f6. `[C10 L44]`
-20. The king is on g8: mate on f7. `[C10 L44]`
-21. You give knight odds: play the King's Gambit. `[C10 L46]`
-22. His king is on f7: play Bf4 and 0-0. `[C10 L46]`
-23. He can play d5: expect it. `[C10 L46]`
-24. You are material down: count checks, not pieces. `[C10 L46]`
-25. You play the Evans: play Nc3. `[C10 L52]`
-26. His king is on f8: play Qa3. `[C10 L52]`
-27. You can play Bb5+: do it. `[C10 L52]`
-28. He plays f6: attack the holes. `[C10 L52]`
-29. His king is on f2: check on e7. `[C10 L56]`
-30. You can play d5: do it. `[C10 L56]`
-31. His centre is loose: play Nxd4. `[C10 L56]`
-32. You have a bishop on c5: keep the diagonal open. `[C10 L56]`
-33. You play the Italian: castle before d5. `[C10 L66]`
-34. You can play Bxd5: do it. `[C10 L66]`
-35. His king is on e8: play Re1. `[C10 L66]`
-36. You can check on h7: do it. `[C10 L66]`
-37. You play the Nimzo-Indian: play exd4. `[C10 L68]`
-38. His queen is on d4: play Nc6 and h6. `[C10 L68]`
-39. You can play d4: do it. `[C10 L68]`
-40. His king is on h5: check on e7. `[C10 L68]`
-41. He plays e5 in the King's Gambit: play d5. `[C10 L71]`
-42. He castles late: open the d-file. `[C10 L71]`
-43. Your queen check pulls the king: follow with the bishop. `[C10 L71]`
-44. You are a rook down: look for the deflection. `[C10 L71]`
-45. You are a piece up: overprotect the weak square. `[C10 L77]`
-46. f7 has one defender: take it. `[C10 L77]`
-47. Your rook stands on f4: look for the f-file. `[C10 L77]`
-48. His king has no cover: open the h-file. `[C10 L77]`
-49. A rook sits on h8: castle first. `[C10 L107]`
-50. You have Bc4: keep the bishop. `[C10 L107]`
-51. The enemy king is on e1: open the e-file. `[C10 L107]`
-52. Your king is safe: use the back rank. `[C10 L107]`
-53. When he has made three pawn moves and no developing move, open the center. `[C7 L15]`
-54. When he keeps his king in the center to save the castle, look for the file with the least cover before you look for a tactic. `[C7 L15]`
-55. When your attack is stuck, check your own king first. `[C7 L15]`
-56. Keep the king in the centre when the centre is closed and no file is open. `[C4 L43]`
-57. Castle when a central file opens or the queen is still on. `[C4 L43]`
-58. Use the king as a piece in the endgame. `[C4 L43]`
-59. If you keep the king central, keep a pawn in front of it. `[C4 L43]`
-60. Play Bf4 when White has two pieces aimed at d6 or f4. `[C4 L57]`
-61. Play Bf4 when Black's d6 pawn is the only central pawn. `[C4 L57]`
-62. After Bf4, aim for e5 or d6 to keep the centre open. `[C4 L57]`
-63. If Black can play ...e5, do not play Bf4. `[C4 L57]`
-64. When his king is still on e8 after 20 moves. `[C6 L17]`
-65. When his dark-square bishop has left the board. `[C6 L17]`
-66. When a pawn move opens the file in front of his king. `[C6 L17]`
-67. Before any attack on a castled king, say which colour his king stands on and which of your pieces works on that colour; then open a file on it (L6 [→U146] p.1). `[C2 L8]`
-68. When his queen comes forward without pawn support, look for the pawn move that hits it and takes a retreat square; that is cheaper than defending. `[C2 L8]`
-69. Keep your king on the colour of his weak bishop, and keep the move that stops his castling in mind before he plays it (L8 [→U107] p.7). `[C2 L8]`
-70. With two weaknesses visible, do not choose between them: find the move that attacks both and let him decide which one to lose. `[C2 L8]`
-71. Count pieces in the attack before the first pawn moves; if the count is under four, the "attack" is only a threat and the defender can castle out of it. `[C2 L16]`
-72. Play the move that stops castling, not the move that wins material: ...Nh5, ...b4 and ...f4 all cost nothing and all deny the king a home. `[C2 L16]`
-73. When he must defend only one move, look for it: Qf2 in the Vladimirov game was the difference between a game and a mate. `[C2 L16]`
-74. Give pawns and even pieces for the pawn that takes squares: e6 on the sixth rank does more than a knight on the fifth. `[C2 L16]`
+## Model games: the king that never castled (course 10)
 
-## Limits, exceptions and contrary cases
-
-1. A king in the centre is not always a target: with the centre CLOSED and no open files, an uncastled king can be perfectly safe and the castling move is then a wasted tempo (K29 [→U102] accepts exactly that, in the endgame a king belongs in the centre - K30 [→U206]). Check whether the centre can actually be opened before you invest in the attack. `[C1 L29]`
-2. A king in the centre with a solid pawn wall is safe. Check his pawns before you attack. `[C5 L251]`
-3. The sacrifice of a pawn for time is normal in the Evans Gambit, and Black can give the pawn back and castle. Here Black took on d4 and then played ...Nf6, and the king never left e8. The punishment came from the two missing defensive moves, not from the gambit. `[C10 L23]`
-4. The Evans Gambit is sound for Black with correct play, and ...Ne5 can be right when the knight has support. Here it had none, and the loss of the bishop on d7 cost the right to castle. `[C10 L37]`
-5. The attack works because Black never castled. With 6...d5 and a later castle, the extra rook would have decided. The lecture gives d5 as the defence. `[C10 L44]`
-6. The sacrifice is a practical try, not a forced win. Black can play d5, castle and keep the extra material, as the lecture says. It works only while the king stays on f7. `[C10 L46]`
-7. Black could have castled after 9...Bg4 with 10...Nf6 and 11...0-0, and the lecture says the edge would be small. The loss came from Kf8 and f6. `[C10 L52]`
-8. White was not lost after 7.Nxf7; the lecture says 9.exd5 was the mistake, and that 9.Bxf4 would have kept a small edge for White. `[C10 L56]`
-9. Black could have held with 18...f6 and 19...Kf7, which the lecture calls the top move for king safety. The game went wrong with 16...c6, which left the king on e8. `[C10 L66]`
-10. The lecture says Black's own play was not perfect and that 13.Qb1 would have kept White in the game. The win came from the queen on c2 and the missing castle, not from the opening. `[C10 L68]`
-11. The lecture says White lost more than the centre: king safety and development went too. The doubled pawns on c3 and f3 did not matter, because the centre and the king decided the game. `[C10 L71]`
-12. The lecture says Black did not lose because of the odds. The missing purpose around f7 decided the game. Morphy also missed a forced mate with Rf3 and won anyway. `[C10 L77]`
-13. The lecture says White was better after 15...Bxe6 16.Bxe6 in some lines and that the game was not lost until the king stayed on e1. The greed on h8 was a symptom, not the whole cause. `[C10 L107]`
-14. Attacking an uncastled king fails when his center is closed and your own pieces are not developed. The talk gives the condition: the attack is authorized by the lead in development and the safe king, not by the missing castle alone. A premature pawn break against a solid center loses material for nothing. `[C7 L15]`
-15. The rule fails when the centre opens suddenly: then the king in the centre is the target and castling one move earlier would have saved it. Count the pawn breaks that can open the centre before you commit. `[C4 L43]`
-16. The plan fails when Black has ...e5 and ...Bd6 ready: then Bf4 loses a pawn and Black's bishop takes it. Count Black's central pawns before you strike. `[C4 L57]`
-17. The attack on a king in the centre fails when he can walk to f8 and put a rook on g8. Then the open file leads to nothing, and the pawn you gave is only a pawn. `[C6 L17]`
-18. Every rule here has a loud exception in the games of this course. Keeping the king in the centre is right only while the centre is closed - in the Deepan game Black stayed on e8 and was mated; in the Kuzubov game White castled queenside into a half-open file and it was correct because the black queen had no follow-up. A queen trap also fails if the pawn that attacks the queen can be taken: h4 worked because the h-pawn was defended and g4 was covered by the bishop on e2. `[C2 L8]`
-19. The hat is expensive. In the Ekberg game the same aggressive set-up produced a lost position after 8.g3, because White had the bishop pair and the centre; and in the Ponomariov game the two pawns were only sound because Black's king was still on e8 (L10 [→U196] p.5). A fire storm against a king that can still castle is a pawn sacrifice with no attack attached (L1 [→U232] p.11). `[C2 L16]`
+17. Evans Gambit, Ba3: 7...exd4 was the first inaccuracy - ...Bb6 first kept the king able to castle; against the Evans, castle (or give the centre a second guard) before you take the centre, and before taking on d4 ask what your king will do after Ba3. 9...Nf6 was the second error - 9...Bg4 kept a piece near the king and answered e5 (when the king cannot castle, keep a knight near him). 10.e5 opened the centre with the king on e8 and 11.Ba3 was the concrete threat: the bishop stopped castling and left no square on the eighth rank - the a3-f8 diagonal is the road to a king on e8, and a bishop on a3 is worth more than a pawn, so with your bishop there attack f8 and c5, and count the king's squares on the eighth rank. 12.Qb3 hit f7 and b7 at once (two threats in one move are worth two moves), the bishop going to h5 where it guarded neither; when two pieces look at f7, find the one that cannot be taken. 17.Bd5 hit c6 and f7 (win a piece on d5 when you can) and 18.Bxc6+ started the mate on the c-file - take the defender of c6 first, and with his king fixed on e8 open the c-file. A pinned pawn is not a defender. The pawn for time is normal in the Evans and Black can give it back and castle; the punishment came from the two missing defensive moves, not from the gambit. `[C10 L23]`
+18. Evans, 9...Ne5: the knight on e5 gives White a target and a tempo - a target, not an outpost, unless it has support (9...Na5 was better; when he plays ...Ne5, take it). 10.Nxe5 dxe5 and 11.Bb2 kept the pressure with the c5 bishop lacking a good square, though 11.Nd2 (with Nf3 and Bg5) was stronger. 12.Bb5+ and 13.Bxd7+ took the bishop and the right to castle - check on b5 when the king is on e8 and the c6 knight is pinned; the b5 check wins the bishop or the castle - and 14.Qg4+ won the f5 pawn with check. Castle before you take the e4 pawn, and when your opponent has no light-squared bishop, keep yours. 17...Kd7 kept the king in the centre (a king on d7 is not safe - open the b-file), 24...Qf6 allowed 25.Nxb6+, and the finish was a rook mate on b7 with the a-pawn and the a8 rook tied down - the b-file is worth more than a pawn, so use it when the a8 rook is tied, and mate on b7 when you can. `[C10 L37]`
+19. Morphy a rook down, King's Gambit: 5.d4 and 6.Qxf3 left the king on e1 one more move, because the f-file mattered more. 6...Bh6 was the losing move - a check that helps nobody; 6...d5 was the move, giving the bishop for king safety and holding f7 (when your opponent plays Bh6, play d5). 7.0-0 put the king away and the rook on the f-file in one move (castle when the rook reaches an open file), 8.Bxf4 and 9.Bxf7+ gave the bishop to drag the king out, 10.Qxf4+ (taking the pawn with check) and 11.Qf6+ kept the checks coming with no square on the eighth rank (with his king on g7, check on f6), and 12.Qf7# mated (king on g8 - mate on f7). Black never castled and the extra rook never moved: a rook in the corner does not guard the king, a gambit is time and time is king safety, and castling is the whole game - material up, give material back for the castle (a rook up, castle first), and count the king's squares before your pieces. With 6...d5 and a later castle the extra rook would have decided. `[C10 L44]`
+20. Morphy at knight odds, King's Gambit: the queen's knight missing, 4.Bc4 g4 5.d4 gxf3 6.Qxf3 left Black two pieces up; 6...Nc6 was played and 7.Bxf7+ dragged the king to f7 and opened the f-file (Bxf7+ is the way to start), 8.Bf4 went to the long diagonal and 9.0-0 brought the rook to f1 - the f-file is the whole attack, rook and bishop working on the same squares, and a king on f7 with no shelter is a target. Two pieces down is one open file up: material down, count checks, not pieces, and in odds games play the sharpest open line you know (give knight odds: play the King's Gambit). 6...d5 was Black's resource - it opens the queen, gives counterplay and Black would be fine (expect it); the sacrifice is a practical try, not a forced win, working only while the king stays on f7. `[C10 L46]`
+21. Evans, Morphy's 9.Nc3: the key Morphy position, scoring ten out of ten, with engines still giving White a small edge (play Nc3 before you take on f7). 9...Bg4 10.Bb5 forced 10...Kf8 - a concession, not a defence: the king left the centre and the h8 rook was boxed in (play Bb5+ when you can). 11.Be3, 12.h3 and 13.Bd3 put the bishop on the b1-h7 diagonal with the king on f8 (trade the light-squared bishop when it is there); 13...f6 weakened e6 and g6 - pawns do not go backwards, so avoid f6 and attack the holes - and 11...Nf6 was the better developing move. 16.Qa3 looked through the king on f8 and 18.Rab1 hit b7; 20.e5 opened the a3-f8 diagonal and 23.Nxd5 won material, 42.Qxf4 ending the game. Black could have castled with 10...Nf6 and 11...0-0 with only a small edge for White: the loss came from Kf8 and f6. `[C10 L52]`
+22. Vienna into King's Gambit, 7.Nxf7: 2.Nc3 3.f4 exf4 4.Nf3 g5 5.h4 g4 6.Ng5 h6 invited 7.Nxf7 - a sacrifice that is in effect a developing move for the attacker, because it brings the king out. 7...Kxf7 and 8...d5 answered: a central move against a wing attack, giving a pawn to activate the queen and guard g4 (when you can play d5, do it). 9.exd5 was the mistake - after 9...Qe7+ the king had to go to f2 (check on e7 against a king on f2; a king on f2 is easier to attack than one on g1), and the attack turned on White's own king; 9.Bxf4 would have kept a small edge. When the opponent's king moves, open lines to it and count the escape squares of both kings. 10...g3+ and 11...Nxd4 used the open lines - the crushing move took c5 from the bishop (when his centre is loose, play Nxd4; the c5 bishop needs c5 free, so keep the diagonal open) - and 12...Qc5 and 16...Ra4 used the long diagonals and the fourth rank, ending 31...Rd2# with the rook and the g2 pawn. `[C10 L56]`
+23. Steinitz, Italian with 7...d5: risky - after 8.exd5 Nxd5 the rook on d1 pins the knight and the king stays on e8, so do not play d5 when the d1 rook pins the knight, and as White castle before d5. 9.0-0 put the king safe before the tactics, 10.Bg5 pinned the f6 knight, 11.Bxd5 and 13.Bxe7 took the defenders, not the pawn (trade the bishop that guards the king), and 14.Re1 put the rook on the e-file against the king on e8. 17.d5 and 18.Nd4 used the open c-file and d4, the knight on e6 being the star piece that held the attack; 21.Ng5+ and 23.Rf7+ chased the king to g8 and h8 with checks, not material, and 25.Rxh7+ gave the rook to open the h-file and ended the game - Black left the hall and Steinitz showed the forced mate to the spectators. Black could have held with 18...f6 and 19...Kf7, the top move for king safety; it went wrong with 16...c6, which left the king on e8. `[C10 L66]`
+24. Nimzo-Indian, 7.Qxd4: the queen in the centre is a target - 7.exd4 with 8.Be2 and castling was the simple way (take with the pawn and castle when the queen would be a target). 8...h6 and 9...d5 gained time on the queen and opened the centre with White's king on e1 (with his queen on d4, play Nc6 and h6). 13.Qc2 was the mistake, 13.Qb1 the move that kept the queen off the c-file and its tricks: 13...d4 and 14...Nc3+ came with tempo, using the open d-file and the loose queen (when you can play d4, do it). 19...Rd2 and 25...Be7+ dragged the king down the board with checks (check on e7 against a king on h5, which cannot be defended), the queen sacrifice on d8 giving Black three pieces for the queen, and 34.Nh6+ allowed 34...Rxh6# - White's king walked the whole board and never castled. Black's own play was not perfect; the win came from the queen on c2 and the missing castle, not from the opening. `[C10 L68]`
+25. King's Gambit, 3...Nf6: one aim - if White plays e5, Black answers d5 at once; the e5 pawn is a target, not a threat, so attack it and do not fear it. 4.Nc3 Bb4 asked the knight a question and 5.e5 fell in: 5...d5 gave Black the centre, 6.exf6 lost the centre and the bishop - 6...dxc4 took it with the pawn and freed Black's game. 8.Qe2+ was met by 8...Be6 with gain of time (develop with a check when the queen can give one), 9...Bc5 aimed at the king, 13...Qh4+ pulled the king to f1 (a check on h4 pulls the king to the first rank - follow with the bishop: 14...Bb6), and 17...Rd1+ gave the rook to deflect the queen and 18...Bc4+ won it back - the d-file and the c4 diagonal work together; when he castles late, open the d-file; a rook down, look for the deflection. Lost centre, lost king safety and lost development come together; the doubled c3 and f3 pawns did not matter. `[C10 L71]`
+26. Morphy at knight odds, f7 unguarded: Morphy starts a piece down and still plays for the centre and the king. 5.d4 and 6.0-0 gave White open lines while Black took on f3, opening the h5-e8 diagonal for the queen. 7...Nc6 was the mistake - it did not guard f7; 7...Qf6 or 7...Qh4 overprotect f7, and a piece up you guard your weak square first (f7 needs two defenders, not one). 8.Bxf7+ (it works when the king must recapture; when f7 has one defender, take it) and 9.Qh5+ exposed the king, 10.Bxf4 and 11.Rxf4 brought the rook in with tempo (with a rook on f4, look for the f-file), 13.Qh4 and 14.Qf6+ picked up h6, and 17.h4, 18.h5, 19.hxg6 opened the h-file against the uncovered king; 20.Rf8+ gave the rook to take the last defender and 22.Qxg6# mated. A sacrifice on f7 buys the king, and open files beat extra material - the open file is worth more than a piece. 17...Bxf3 was Black's last chance; Black did not lose because of the odds but because of the missing purpose around f7, and Morphy missed a forced mate with Rf3 and won anyway. `[C10 L77]`
+27. Philidor Countergambit, the rook on h8: 1.e4 e5 2.Nf3 d6 3.d4 f5 is a risky line; 4.dxe5 fxe4 5.Ng5 d5 6.e6 Bc5 7.Nf7 Qf6 8.Be3 d4 9.Bg5 Qf5 built a plan around f7, and 10.Nxh8 was the greedy move - 10.Bc4 first was better: the h8 rook was not going anywhere and can wait, so keep the bishop and castle before you take a rook on h8 or go hunting on the wing. 10...Qxg5 11.Bc4 Nc6 12.Nf7 Qxg2 13.Rf1 Nf6 14.f3 Nb4 left the white king on e1, where every open diagonal is a threat (check the diagonal to your king on every move and keep the dark squares near it covered). 15.Na3 Bxe6 16.Bxe6 Nd3+ 17.Qxd3 exd3 18.0-0-0 Bxa3 turned the game (answer Na3 with a bishop retreat that keeps the attack), and 21.Ne5 Kf8 22.Nd3 Re8 23.Nxc5 Qxf1 24.Rxf1 Re1+ 25.Rxe1 dxe1=Q# used the back rank - cover your own back rank, and with your king safe use his; with the enemy king on e1, open the e-file. White was better in some lines after 16.Bxe6; the greed on h8 was a symptom, not the whole cause. `[C10 L107]`
 
 ## Examples
 
