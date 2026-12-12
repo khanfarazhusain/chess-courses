@@ -10,6 +10,14 @@ One course, from the rules of the game to master technique, built from the 14 co
 | Source examples kept | 3,449 (3,118 printed whole; 331 were the same position and line used twice, printed once and pointed to) |
 | Verification | [VERIFICATION.md](VERIFICATION.md), all checks pass |
 
+## The merged edition
+
+Every lesson now prints its points as merged statements (`merged/U###.md`), and `tools/merged.py` checks that every kept point of every lesson is named by a statement and that no id is unknown.
+
+- **U002 to U139** were merged by hand: overlapping points from different courses became single statements that keep every move, square and course reference, with caveats such as "bank position checked with python-chess" kept.
+- **U140 to U234** were merged by tool (`tools/auto_merge.py): one statement per source lecture, in the order of the lesson, with any sentence whose words already appear earlier in the lesson folded into the earlier statement. Nothing is dropped, but these lessons are less compact than the hand-merged ones and cross-course repeats that are worded differently are still printed twice.
+- `how-to-play/tools/phase_rules.py` pulls the merged statements, so the guide shrinks as lessons are merged.
+
 ## The parts
 
 1. The game and its rules (glossary, board, moves, check, castling, stalemate)
