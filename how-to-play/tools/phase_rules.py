@@ -81,6 +81,18 @@ def main():
                 unit_of[it["id"]] = f"{u['course']} {u['uid']}"
     rows = list(csv.DictReader(open(UC / "traceability/items.csv", encoding="utf-8")))
     byU = {L["U"]: L for L in build}
+    sys.path.insert(0, str(UC / "tools"))
+    import merged as MG
+    docs = MG.load()
+    merged_rules = defaultdict(list)
+    for U, doc in docs.items():
+        cov, _u, _k = MG.coverage(doc, MG.lesson_points(list(csv.DictReader(open(UC / "traceability/items.csv", encoding="utf-8"))), U))
+        k = 0
+        for sec in doc["sections"]:
+            for st in sec["items"]:
+                k += 1
+                ids = [i for i, v in cov.items() if k in v]
+                merged_rules[U].append((st["text"], ", ".join(dict.fromkeys(" ".join(i.split(".")[:2]) for i in ids)), ids))
     rules = defaultdict(list)  # U -> [(rule, tag)]
     needed = []
     for r in rows:
@@ -118,6 +130,12 @@ def main():
             out.append(f"\n## [{L['U']}]({rel}) {L['title']}\n")
             seen = {}
             lines = []
+            if L["U"] in merged_rules:
+                for rule, tag, ids in merged_rules[L["U"]]:
+                    out.append(f"- {rule} `[{tag}]`")
+                    present.update((L["U"], i) for i in ids)
+                    count += 1
+                continue
             for rule, tag, iid in rules.get(L["U"], []):
                 key = rule.lower()
                 if key in seen:

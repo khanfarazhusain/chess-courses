@@ -8,257 +8,50 @@
 
 **Merges 10 source lessons:** C1 L30 *Pins, And Why A Pawn Is The Bitterest Attacker*; C12 L3 *The Pin: Holding A Piece On A Line*; C12 L4 *A Pinned Piece Cannot Run*; C12 L7 *The Queen Pins On Any Line*; C5 L48 *Pin And Win*; C5 L104 *The Absolute Pin*; C5 L105 *Celebrate The Pin*; C5 L110 *Celebrate The Pin*; C2 L21 *The Pin Celebration: Absolute Pins*; C8 L159 *The Absolute Pin Makes The Threat*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pinned piece cannot move. `[C1 L30]`
-- Attack a pinned piece with a pawn and it usually costs material. `[C1 L30]`
-- So remove your own pins quickly. `[C1 L30]`
-- Unprotected pieces are the other half of the same lesson. `[C1 L30]`
-- Protect with pawns by preference. `[C1 L30]`
-- The pinned defender is worth nothing. `[C1 L30]`
-- A relative pin can be fake. `[C1 L30]`
-- A pin is a line attack on a piece that stands in front of a piece worth more. `[C12 L3]`
-- Only line pieces pin. `[C12 L3]`
-- A pinned piece may not leave the line. `[C12 L3]`
-- A pin against the king is absolute. `[C12 L3]`
-- A pin against a queen or a rook is relative. `[C12 L3]`
-- A pinned piece cannot run, so attack it with a cheaper piece. `[C12 L3]`
-- A pinned piece that is attacked cannot run. `[C12 L4]`
-- Defence must come from a piece that can actually reach the pinned piece. `[C12 L4]`
-- When nothing defends the pinned piece, the attack wins it whole. `[C12 L4]`
-- When the pinned piece is defended, the gain is an exchange. `[C12 L4]`
-- The names are short. `[C12 L4]`
-- The queen pins on any line. `[C12 L7]`
-- A pinning queen usually attacks the piece as well. `[C12 L7]`
-- A pinned piece is won by attacking it, not by taking it at once. `[C12 L7]`
-- The pawn is the cheapest attacker. `[C12 L7]`
-- The pin square matters. `[C12 L7]`
-- Count the enemy defences, including one that attacks back. `[C12 L7]`
-- The power of a pinned piece is illusory. `[C5 L48]`
-- Pins are a meat and potatoes tactic. `[C5 L48]`
-- An absolute pin is the strongest. `[C5 L48]`
-- Pins can last for many moves. `[C5 L48]`
-- A pin often comes with a deflection. `[C5 L48]`
-- Two rooks on the seventh win pawns and games. `[C5 L48]`
-- Give yourself confidence. `[C5 L48]`
-- An absolute pin is a pin on the king. `[C5 L104]`
-- The pinned piece cannot defend. `[C5 L104]`
-- The diagonal of death is the tool. `[C5 L104]`
-- The pin is often made by a tempo move. `[C5 L104]`
-- The pinned piece is then a target. `[C5 L104]`
-- An absolute pin wins material by force. `[C5 L104]`
-- The phrase helps you look. `[C5 L105]`
-- A pin can last many moves. `[C5 L105]`
-- The pin does the work while you improve. `[C5 L105]`
-- The pin also disables the defence. `[C5 L105]`
-- The pin often comes with the pawn wall. `[C5 L105]`
-- Confidence is part of the technique. `[C5 L105]`
-- The pin is a meat and potatoes tactic. `[C5 L105]`
-- Exploiting it at once is often weak. `[C5 L110]`
-- The pin gives you time. `[C5 L110]`
-- The quiet move is the strongest move. `[C5 L110]`
-- The pin is also a strategy. `[C5 L110]`
-- His whole piece is frozen. `[C5 L110]`
-- The tactic comes later. `[C5 L110]`
-- Hit the centre before his slow set-up is finished. `[C2 L21]`
-- Two unprotected pieces. `[C2 L21]`
-- The king move before the knight move. `[C2 L21]`
-- Keep the pawn structure while the pin does the work. `[C2 L21]`
+## What a pin is
 
-## The concept, point by point
+1. A pin is a line attack on a piece that stands in front of a piece worth more. The piece in front is the pinned piece (the "pin piece"), the piece holding it is the pinning piece, and the act is pinning. The piece behind is what gives the pin its strength. `[C12 L3, C12 L4]`
+2. Only line pieces pin. A bishop pins on diagonals, a rook on ranks and files, and the queen on any line (rank, file or diagonal); a king, a knight and a pawn give no line to hold a piece on. A pinning queen usually attacks the pinned piece as well, as a queen on d3 attacks a knight on e4 and pins it to the king at the same time. `[C12 L3, C12 L7]`
+3. A pin against the king is absolute. The pinned piece may not leave the line at all, because the king would be in check; it is the strongest pin, and every square the piece watched is open. Most games have the king castled on g8, so look for absolute pins there, made by a bishop or queen on the long diagonal (the diagonal of death) against the piece in front of the castled king; with his king on g8, look along the long diagonal and the a2-g8 diagonal, and pin a knight on d7 to the king; with his king on c1, look at the other long diagonal. `[C12 L3, C5 L48, C5 L104]`
+4. A pin against a queen or a rook is relative. The piece may move, but then the piece behind it falls, so the move must be worth more than the loss. A relative pin can be fake: if the pinned piece can move with mate or with a queen win, it is not a pin, and a piece "pinned" to a piece of equal value is not pinned at all. `[C12 L3, C1 L30]`
+5. A pinned piece may not leave the line, but it may still move along the line and may still capture the piece that pins it. It is restricted and has no squares, so it is always a candidate for the next attack. `[C12 L3, C1 L30]`
+6. The power of a pinned piece is illusory. It guards squares it cannot reach, so treat them as free; what a piece pinned to its king defends is hanging, and a pinned piece cannot come to the help of its king. A pinned defender is worth nothing, and an absolute pin is itself a weakness of the last move. `[C5 L48, C5 L104, C1 L30, C5 L105, C8 L159]`
+7. Pins are a "meat and potatoes" tactic. They appear in almost every game and are easy to find, so look for one in every position. Short phrases help you look and give you confidence - "pin and win", "celebrate the pin", "the power of a pinned piece is illusory" - so say the phrase and look. `[C5 L48, C5 L105]`
 
-1. A PINNED PIECE CANNOT MOVE. Along a line it is the shield for something more valuable behind it, so it has no squares: restricted, and always a candidate for the next attack. `[C1 L30]`
-2. ATTACK A PINNED PIECE WITH A PAWN AND IT USUALLY COSTS MATERIAL. A pawn attacks what the pinned piece cannot leave, and the pinned piece cannot capture the pawn back (L2 [→U004]). That is the anatomy of the commonest material win in club chess. `[C1 L30]`
-3. SO REMOVE YOUR OWN PINS QUICKLY. A pin is not a nuisance, it is a piece that is half out of the game: break the alignment and the piece comes back to life. `[C1 L30]`
-4. UNPROTECTED PIECES ARE THE OTHER HALF OF THE SAME LESSON: every loose piece on your side is a combination waiting to happen (L17 [→U023] seen from the other side of the board). `[C1 L30]`
-5. PROTECT WITH PAWNS BY PREFERENCE. A pawn defender cannot be deflected; a PIECE defender can be attacked or decoyed away, and then the piece it was guarding is loose - one attack on the defender is an attack on both. `[C1 L30]`
-6. Conclusion: the safety of your pieces is a job you do every move, not a detail you fix when something is already attacked. `[C1 L30]`
-7. THE PINNED DEFENDER IS WORTH NOTHING: what a piece pinned to its king defends is hanging (L19 [→U022]). `[C1 L30]`
-8. A RELATIVE PIN CAN BE FAKE: if the pinned piece can move with mate or a queen win, the pin is not a pin (L35 [→U024]). `[C1 L30]`
-9. UNPIN BEFORE CASTLING into a pawn storm: with the f3 knight pinned, break the pin first (L23 [→U102]). `[C1 L30]`
-10. CROSS-PIN: he can pin your pinner. Check it before you commit to the line (L35 [→U024]). `[C1 L30]`
-11. A PIN IS A LINE ATTACK ON A PIECE THAT STANDS IN FRONT OF A PIECE WORTH MORE. The piece in front is the pinned piece; the piece behind it is what gives the pin its strength. `[C12 L3]`
-12. ONLY LINE PIECES PIN: bishop, rook and queen. A king, a knight and a pawn give no line to hold a piece on. `[C12 L3]`
-13. A PINNED PIECE MAY NOT LEAVE THE LINE. It may still move along the line, and it may still capture the piece that pins it. `[C12 L3]`
-14. A PIN AGAINST THE KING IS ABSOLUTE. That piece may not move off the line at all, because the king would be left in check. `[C12 L3]`
-15. A PIN AGAINST A QUEEN OR A ROOK IS RELATIVE. That piece may move, but then the piece behind it falls, so the move must be worth more than the loss. `[C12 L3]`
-16. A PINNED PIECE CANNOT RUN, SO ATTACK IT WITH A CHEAPER PIECE. A pawn attack on a pinned knight wins it, because the knight cannot step away. `[C12 L3]`
-17. A PINNED PIECE THAT IS ATTACKED CANNOT RUN. It can only be defended, so the attacker wins it unless a defender reaches it in time. `[C12 L4]`
-18. DEFENCE MUST COME FROM A PIECE THAT CAN ACTUALLY REACH THE PINNED PIECE. A knight or a king far from the piece cannot help, however many moves the defender spends on the try. `[C12 L4]`
-19. WHEN NOTHING DEFENDS THE PINNED PIECE, THE ATTACK WINS IT WHOLE. One bishop move takes a rook that may not leave the line. `[C12 L4]`
-20. WHEN THE PINNED PIECE IS DEFENDED, THE GAIN IS AN EXCHANGE. You take the rook with the bishop and the bishop goes back, so a rook is traded for a bishop. `[C12 L4]`
-21. THE NAMES ARE SHORT. The attacked piece that may not move is the pin piece; the piece that holds it is the pinning piece; the act is pinning. `[C12 L4]`
-22. THE QUEEN PINS ON ANY LINE: RANK, FILE AND DIAGONAL. A bishop pins only on a diagonal, and a rook only along a rank or a file. `[C12 L7]`
-23. A PINNING QUEEN USUALLY ATTACKS THE PIECE AS WELL. The queen on d3 attacks the knight on e4 and pins it to the king at the same time. `[C12 L7]`
-24. A PINNED PIECE IS WON BY ATTACKING IT, NOT BY TAKING IT AT ONCE. The second attacker comes from another piece, and the pinned piece cannot run. `[C12 L7]`
-25. THE PAWN IS THE CHEAPEST ATTACKER. A pawn move that attacks the pinned piece wins it for the price of a pawn. `[C12 L7]`
-26. THE PIN SQUARE MATTERS. Pick the square that leaves your next move free; a square further back can let the defence interfere. `[C12 L7]`
-27. COUNT THE ENEMY DEFENCES, INCLUDING ONE THAT ATTACKS BACK. A defence that also hits your queen takes the move you needed. `[C12 L7]`
-28. THE POWER OF A PINNED PIECE IS ILLUSORY. It guards squares that it cannot reach, and you may treat those squares as free. `[C5 L48]`
-29. PINS ARE A MEAT AND POTATOES TACTIC. They appear in almost every game and they are easy to find. `[C5 L48]`
-30. AN ABSOLUTE PIN IS THE STRONGEST. The pinned piece may not move at all, so every square it watched is open. `[C5 L48]`
-31. PINS CAN LAST FOR MANY MOVES. A pin is not only a tactic that wins at once; it can work as a plan for a long time. `[C5 L48]`
-32. A PIN OFTEN COMES WITH A DEFLECTION. The pinned piece is also the guard of an important square, and it cannot help. `[C5 L48]`
-33. TWO ROOKS ON THE SEVENTH WIN PAWNS AND GAMES. The old name for them is two pigs, because they eat everything. `[C5 L48]`
-34. GIVE YOURSELF CONFIDENCE. A short phrase that names the win helps you to look for it. `[C5 L48]`
-35. AN ABSOLUTE PIN IS A PIN ON THE KING. The piece in front may not move at all. `[C5 L104]`
-36. THE KING IS ON g8 IN MOST GAMES. Castling short makes these pins common, so look for them there. `[C5 L104]`
-37. THE PINNED PIECE CANNOT DEFEND. Its square and the squares it watched are free for you. `[C5 L104]`
-38. THE DIAGONAL OF DEATH IS THE TOOL. A bishop or a queen on the long diagonal pins the piece in front of the castled king. `[C5 L104]`
-39. THE PIN IS OFTEN MADE BY A TEMPO MOVE. One rook move or one queen move creates it. `[C5 L104]`
-40. THE PINNED PIECE IS THEN A TARGET. Attack it with a pawn or a piece, and it cannot run. `[C5 L104]`
-41. AN ABSOLUTE PIN WINS MATERIAL BY FORCE. Count the pieces, and the win is clear. `[C5 L104]`
-42. THE PHRASE HELPS YOU LOOK. Pin and win, celebrate the pin, and the power of a pinned piece is illusory. `[C5 L105]`
-43. A PIN CAN LAST MANY MOVES. It is a plan, not only a tactic that wins at once. `[C5 L105, C5 L110]`
-44. THE PIN DOES THE WORK WHILE YOU IMPROVE. Bring another piece, and the pinned piece stays still. `[C5 L105]`
-45. THE PIN ALSO DISABLES THE DEFENCE. His piece cannot come to the help of the king. `[C5 L105]`
-46. THE PIN OFTEN COMES WITH THE PAWN WALL. A pawn near his king holds a square while your piece is pinned. `[C5 L105]`
-47. CONFIDENCE IS PART OF THE TECHNIQUE. A phrase that names the win helps you find it. `[C5 L105]`
-48. THE PIN IS A MEAT AND POTATOES TACTIC. It appears in almost every game, so look for it in every position. `[C5 L105]`
-49. EXPLOITING IT AT ONCE IS OFTEN WEAK. You simplify the position and you lose the gain. `[C5 L110]`
-50. THE PIN GIVES YOU TIME. Make the quiet move that removes your own problem first. `[C5 L110]`
-51. THE QUIET MOVE IS THE STRONGEST MOVE. Look for the move with the most damage, not only a good move. `[C5 L110]`
-52. THE PIN IS ALSO A STRATEGY. It works like a blockade and it can last for many moves. `[C5 L110]`
-53. HIS WHOLE PIECE IS FROZEN. Count what a frozen rook or queen is worth. `[C5 L110]`
-54. THE TACTIC COMES LATER. When the position is ready, the combination wins at once. `[C5 L110]`
-55. A PIN IS A RESOURCE, NOT A TACTIC; collect them. `[C2 L21]`
-56. AN ABSOLUTE PIN COLLECTS ITSELF when the king is behind. `[C2 L21]`
-57. HIT THE CENTRE BEFORE HIS SLOW SET-UP IS FINISHED. `[C2 L21]`
-58. TWO UNPROTECTED PIECES: the second move wins one of them. `[C2 L21]`
-59. THE KING MOVE BEFORE THE KNIGHT MOVE. `[C2 L21]`
-60. KEEP THE PAWN STRUCTURE WHILE THE PIN DOES THE WORK. `[C2 L21]`
-61. The knight checks were dropped, because the enemy queen did not have to be given up. The liberation was there but could not be used. `[C8 L159]`
-62. The captures were dropped. Taking the queen let a knight take back, and taking on c2 led to nothing. `[C8 L159]`
-63. So the major threats were left, and a threat on the enemy queen counts. `[C8 L159]`
-64. The rook move to b1 attacked the queen and pinned the piece in front of the king. An absolute pin is a weakness of the last move. `[C8 L159]`
-65. If the queen was taken, the rook took the checking piece with a check, the king had no escape square, and the knight mate came. `[C8 L159]`
-66. So the pin made every enemy reply bad, and the position was winning. `[C8 L159]`
+## How a pin wins material
 
-## Process: how to apply it
+8. A pin does not win material by itself; it wins when you attack the pinned piece, which cannot run. Win it by attacking it, not by taking it at once. The cheapest attacker is best, a pawn when you can - a pawn attacks what the pinned piece cannot leave, and the pinned piece cannot take the pawn back - and a pinned knight is the best target, because it cannot jump out of the line. This is the commonest material win in club chess. `[C12 L3, C12 L7, C1 L30, C5 L104, C5 L48]`
+9. When nothing defends the pinned piece, the attack wins it whole (one bishop move takes a rook that may not leave the line - take it at once). When it is defended, the gain is an exchange (rook for bishop), and the defender may hold by adding a second defender; then the attack is only a threat of an exchange. Defence must come from a piece that can actually reach the pinned piece: count the squares a defender needs to cross before you give up on the pin. `[C12 L4]`
+10. So when the pinned piece is defended, add a second attacker before you take (a pawn attacker if it has one defender), and count attackers against defenders before you call the piece lost. Look for the second piece that can join the pinned file, and when both rooks reach the seventh rank, take the pawns - two rooks on the seventh ("two pigs") eat everything and win more than one pawn. `[C12 L3, C12 L4, C12 L7, C1 L30, C5 L48, C5 L105]`
+11. An absolute pin wins material by force - count the pieces. It is often made with a tempo move (one rook or queen move creates it), and it often comes with a deflection, because the pinned piece is also the guard of an important square; when his queen is the only guard, deflect her. When the pinned piece guards the mate square, mate. `[C5 L104, C5 L48, C5 L105]`
+12. Choose the pin square with care. Pick the one that leaves your next move free (a square further back can let the defence interfere), and count every enemy defence, above all one that also attacks your queen, because it takes the move you needed. The queen is the piece you least want to commit; before you pin with her, ask what the defence will do to her, and when a defence comes with a threat against her (such as ...Qe6 holding the pinned piece and hitting the queen), choose a first move that leaves that defence no square. When an enemy knight stands in front of its king on any line, pin it with the queen. `[C12 L7]`
+13. Before you pin, check that the piece behind is worth more than your pinner; a pin gains nothing when the piece behind is worth less than the pinned piece. Look for pins on the king line first, because they cannot be broken by moving the piece behind; when a king and another piece stand on one line, look for a pin before anything else, and when your bishop can join a diagonal holding the enemy king and a rook, play it. `[C12 L3, C12 L4]`
 
-1. Look along every line that holds an enemy king or queen. `[C12 L3]`
-2. Find the enemy pieces that stand on such a line with nothing between them. `[C12 L3]`
-3. Name the piece in front and the piece behind, and compare their values. `[C12 L3]`
-4. Bring the cheapest attacker to the pinned piece, a pawn when you can. `[C12 L3]`
-5. Count the exchange before you take, and check that the pin still holds. `[C12 L3]`
-6. Find a line from your bishop, rook or queen to the enemy king or queen. `[C12 L4]`
-7. Move a piece onto that line so that an enemy piece stands between them. `[C12 L4]`
-8. Name the pin piece and the piece behind it before you go on. `[C12 L4]`
-9. Check whether any enemy piece can reach the pin piece to defend it. `[C12 L4]`
-10. When no defender arrives, take the piece, or add a second attacker first. `[C12 L4]`
-11. Look along ranks, files and diagonals from your queen to an enemy king or queen. `[C12 L7]`
-12. Play the queen to a line where an enemy piece stands in front of the target. `[C12 L7]`
-13. Name the pinned piece and count its defenders. `[C12 L7]`
-14. Attack the pinned piece with a pawn. `[C12 L7]`
-15. Check every enemy defence, and especially the ones that attack your queen. `[C12 L7]`
-16. Take the piece once the defenders run out. `[C12 L7]`
-17. Find the absolute pins: king behind, piece in front. `[C5 L48]`
-18. List the squares the pinned piece cannot guard. `[C5 L48]`
-19. Attack one of those squares with a second piece. `[C5 L48]`
-20. Add the second rook to the same file when you can. `[C5 L48]`
-21. Find the diagonal or file between your piece and his king. `[C5 L104]`
-22. Put one of his pieces on it with a tempo move. `[C5 L104]`
-23. Attack the pinned piece. `[C5 L104]`
-24. Take the material that falls. `[C5 L104]`
-25. Find the pin on the king, the queen or a loose piece. `[C5 L105]`
-26. Note what the pinned piece no longer guards. `[C5 L105]`
-27. Improve your worst piece while the pin holds. `[C5 L105]`
-28. Take the material when the moment comes. `[C5 L105]`
-29. Find the pin and the piece it freezes. `[C5 L110]`
-30. Note your own weak point. `[C5 L110]`
-31. Play the quiet move that removes it. `[C5 L110]`
-32. Exploit the pin when every piece is ready. `[C5 L110]`
-33. Drop the checks that give the enemy queen a safe square. `[C8 L159]`
-34. Drop the captures that only trade. `[C8 L159]`
-35. Look for a threat on the queen that also pins a piece. `[C8 L159]`
-36. Name the weakness the pin makes. `[C8 L159]`
-37. Check the enemy replies: take, move the queen, or block. `[C8 L159]`
-38. Mate the caged king with the checks that follow. `[C8 L159]`
+## The pin as a plan
 
-## Tips
+14. A pin can last for many moves; it is a plan and a strategy, not only a tactic that wins at once. It works like a blockade - his whole piece is frozen (count what a frozen rook or queen is worth) - and a pin is a resource to collect; an absolute pin with the king behind "collects itself". The tactic comes later, when the position is ready, and then the combination wins at once. `[C5 L48, C5 L105, C5 L110, C2 L21]`
+15. So do not rush. Exploiting a pin at once is often weak because you simplify and lose the gain; do not simplify while it holds. Let the pin do the work while you improve: make the quiet move that removes your own problem first (if your king is exposed, fix it first), improve your worst piece, and prefer the quiet king or rook move that keeps the pin alive over the grab that releases it. Look for the move with the most damage, not just a good one, and exploit the pin when every piece is ready; when you must take, take the biggest piece. When the pin breaks, keep the squares you gained. `[C5 L110, C5 L105, C5 L48, C2 L21]`
+16. The pin often comes with a pawn wall - a pawn near his king holds a square while his piece is pinned - and you should keep your own pawn structure while the pin does the work. With the bishop pair and a pin, sacrificing a pawn to open the position is usually good value. `[C5 L105, C2 L21]`
+17. Before trading into a pin, ask what the pinned piece is defending; the answer is usually the pawn or square the pin is really aimed at. Hit the centre before his slow set-up is finished, and when two of his pieces are loose (unprotected), look for one move that hits both - the second move wins one of them. In the model game the king move came before the knight move. `[C2 L21]`
+18. Set a limit. A pin you "celebrate" for ten moves without progress, or keep without a plan, is only a delay and a waste of time; set a limit and act. `[C5 L105, C5 L110]`
 
-1. Look for pins on the king line first; they are the ones that cannot be broken. `[C12 L3]`
-2. A pinned knight is the best target, because it cannot jump out of the line. `[C12 L3]`
-3. A pin does not win material by itself; it wins when you attack the pinned piece. `[C12 L3]`
-4. Before you pin, check that the piece behind is worth more than your pinner. `[C12 L3]`
-5. Count the squares a defender needs to cross before you give up on a pin. `[C12 L4]`
-6. A pinned rook with no defender falls to one bishop move. `[C12 L4]`
-7. Say the three names aloud: pin piece, pinning piece, pinning. `[C12 L4]`
-8. Look at the enemy king first; a pin on that line cannot be broken. `[C12 L4]`
-9. The queen pins on three kinds of line; the bishop has only one. `[C12 L7]`
-10. Choose the pawn as the second attacker; the piece is then cheap to win. `[C12 L7]`
-11. Before you pin, ask what the defence will do to your queen. `[C12 L7]`
-12. Ask what the pinned piece still defends: nothing. `[C5 L48]`
-13. Look for the second piece that can join the pinned file. `[C5 L48]`
-14. Two rooks on the seventh win more than one pawn. `[C5 L48]`
-15. Look along the long diagonal at his castled king. `[C5 L104]`
-16. Make the pin with a tempo move. `[C5 L104]`
-17. Attack the pinned piece with a pawn. `[C5 L104]`
-18. Say the phrase and look for the pin. `[C5 L105]`
-19. Keep the pin and improve another piece. `[C5 L105]`
-20. A pinned piece cannot defend the king. `[C5 L105]`
-21. With a pin, take your time. `[C5 L110]`
-22. Ask which quiet move improves your worst piece. `[C5 L110]`
-23. Do not simplify while the pin holds. `[C5 L110]`
-24. A threat on the queen is a major threat. `[C8 L159]`
-25. An absolute pin is a weakness of the last move. `[C8 L159]`
-26. A pinned piece cannot guard the king. `[C8 L159]`
-27. A caged king falls to a knight check. `[C8 L159]`
+## When you are the one pinned, and the limits of a pin
 
-## When to use it
+19. Remove your own pins quickly. A pinned piece is half out of the game; break the alignment and it comes back to life. Unpin before castling into a pawn storm (with your f3 knight pinned, break the pin first). When you are pinned, list the three escapes before you play anything else - move the king or the shielded piece off the line, block the line, or put enough force on the pinned piece that the pin can be broken - and look for a capture of the pinning piece, and for the defender before the counterattack. Never put a pawn in front of your own pinned piece to "defend" it when the pinned piece cannot recapture anyway: you gain nothing and make a hole. `[C1 L30, C12 L3, C12 L4]`
+20. A pin can be broken. The pinned piece may capture the pinner; the pinned side may move the piece behind and release the line (a relative pin is broken by the shielded piece simply moving to a better square); he may break it with a check, or by taking the pinning piece; he can cross-pin your pinner. Check those replies - his checks first - before you build on the pin; a pin he can break with a check is not really absolute. `[C12 L3, C1 L30, C5 L48, C5 L104, C8 L159]`
+21. A pin is not always progress. An absolute pin is often only a nuisance he relieves with ...a6 or ...h6, costing you a tempo, and a pin can even be a liability - in the Dannevig game 12.Qxd4 and 13.Nc3 were mistakes because the knight on c3 blocked the bishop on c1 and the pin was worth more than the pawn, and in the L'Ami game 28.hxg4 would have lost to ...Nd3, so celebrating the pin with the wrong pawn is the fastest way to lose it. `[C2 L21]`
+22. Pins and loose pieces are two halves of one lesson. Every loose piece on your side is a combination waiting to happen, so every move ask of each piece whether it is the only guard of a loose man - sole defenders are the pieces to move first. Protect with pawns by preference - a pawn defender cannot be deflected, while a piece defender can be attacked or decoyed away, and then one attack on the defender is an attack on both. The safety of your pieces is a job you do every move, not a detail you fix when something is already attacked. `[C1 L30]`
 
-1. Every move, ask of each of your pieces: is it defending something that is also defended, or is it the only guard of a loose man? Sole defenders are the pieces to move first. `[C1 L30]`
-2. When you are pinned, list the three escapes before you play something else: move the king or the shielded piece off the line, block the line, or put enough force on the pinned piece that the pin can be broken (L9 [→U010]). `[C1 L30]`
-3. When you pin, add a second attacker - a pawn is the cheapest - instead of expecting the pin to win by itself (L19 [→U022]: count the attackers). `[C1 L30]`
-4. Never put a pawn in front of your own pinned piece to "defend" it if the pinned piece cannot recapture anyway: you have gained nothing and made a hole (L32 [→U161]). `[C1 L30]`
-5. When a king and another piece stand on one line, look for a pin before else. `[C12 L3]`
-6. When a piece is pinned to the king, look for a pawn that attacks it. `[C12 L3]`
-7. When your own piece is pinned, look for a capture of the pinning piece. `[C12 L3]`
-8. When the pinned piece is defended, add a second attacker before you take. `[C12 L3]`
-9. When your bishop can join a diagonal that holds the enemy king and a rook, play it. `[C12 L4]`
-10. When the pinned piece has no defender, take it at once. `[C12 L4]`
-11. When a defender appears, add a second attacker before you take. `[C12 L4]`
-12. When your own piece is pinned, look for the defender before the counterattack. `[C12 L4]`
-13. When an enemy knight stands in front of its king on any line, pin it with the queen. `[C12 L7]`
-14. When the pinned piece has one defender, add a pawn attacker. `[C12 L7]`
-15. When a defence comes with a threat against your queen, find another first move. `[C12 L7]`
-16. When his knight is pinned to the king, hit the knight again. `[C5 L48]`
-17. When his queen is the only guard, deflect her. `[C5 L48]`
-18. When both rooks reach the seventh, take the pawns. `[C5 L48]`
-19. When the pin holds, do not be in a hurry to win it. `[C5 L48]`
-20. When his king is on g8, look at the a2 to g8 diagonal. `[C5 L104]`
-21. When his knight stands on d7, pin it to the king. `[C5 L104]`
-22. When the pin is made, attack the piece with a pawn. `[C5 L104]`
-23. When his king is on c1, look at the other long diagonal. `[C5 L104]`
-24. When his piece is pinned, do not rush to take it. `[C5 L105]`
-25. When the pin holds, bring a second attacker. `[C5 L105]`
-26. When the pinned piece guards the mate square, mate. `[C5 L105]`
-27. When the pin breaks, keep the squares you gained. `[C5 L105]`
-28. When your king is exposed, fix it first. `[C5 L110]`
-29. When his piece is frozen, improve another piece. `[C5 L110]`
-30. When his defender is pinned, keep the pin. `[C5 L110]`
-31. When you must take, take the biggest piece. `[C5 L110]`
-32. Before trading into a pin, ask what the pinned piece is defending; the answer is usually the pawn or square the pin is really aimed at. `[C2 L21]`
-33. Prefer the quiet king or rook move that keeps the pin alive over the grab that releases it. `[C2 L21]`
-34. When two of his pieces are loose, look for one move that hits both. `[C2 L21]`
-35. With the bishop pair and a pin, the sacrifice of a pawn to open the position is usually good value. `[C2 L21]`
-36. The queen is attacked: attack back. `[C8 L159]`
-37. The enemy king is short of air: look for the pin. `[C8 L159]`
-38. The pin holds: the king's squares get weak. `[C8 L159]`
-39. You are a rook up after the trades: good. `[C8 L159]`
+## Process at the board
 
-## Limits, exceptions and contrary cases
+23. 1. Look along every rank, file and diagonal that holds an enemy king or queen (or a loose piece) - from your queen too - and find the enemy pieces standing on such a line with nothing between. 2. Name the piece in front and the piece behind, compare their values, and list the squares the pinned piece can no longer guard. 3. If the pin is not there yet, make it: move a piece, with tempo if possible, onto the line so an enemy piece stands between. 4. Count the pinned piece's defenders, checking whether any enemy piece can reach it and especially defences that attack your queen. 5. Bring the cheapest attacker, a pawn when you can, or attack one of the freed squares with a second piece; add the second rook to the same file when you can. 6. Count the exchange and check that the pin still holds; take when the defenders run out, or first improve your pieces while the pin holds and exploit it when every piece is ready. `[C12 L3, C12 L4, C12 L7, C5 L48, C5 L104, C5 L105, C5 L110]`
 
-1. A pin is not always progress: an ABSOLUTE pin (to the king) is often just a nuisance he relieves with ...a6/...h6, costing you a tempo (L22 [→U101], L27 [→U105]), and a RELATIVE pin can be broken by the shielded piece simply moving to a better square. A piece that is pinned to nothing - "pinned" to a piece of equal value - is not pinned at all. `[C1 L30]`
-2. A pin gains nothing when the piece behind is worth less than the pinned piece, and it can be broken: the pinned piece may capture the pinner, as Example 2 shows, or the pinned side may move the piece behind and release the line. `[C12 L3]`
-3. A pin gains nothing when the pinned piece can be defended at once. Then the attack is only a threat of an exchange, and the defender may hold it by adding a second defender, so count the attackers before you call the piece lost. `[C12 L4]`
-4. A queen pin is not always the best move. The queen is the piece you least want to commit, and a defence such as ...Qe6 can hold the pinned piece and attack the queen in one move, as the transcript's third case shows; then the first move must be chosen so that this defence has no square. `[C12 L7]`
-5. He can break a pin with a check or with a capture of the pinning piece. Check those two replies before you build on the pin. `[C5 L48]`
-6. A pin that he can break with a check is not absolute. Check his checks first. `[C5 L104]`
-7. A pin you celebrate for ten moves without progress is a waste of time. Set a limit and act. `[C5 L105]`
-8. A pin you keep without a plan is only a delay. Set a limit and act. `[C5 L110]`
-9. A pin can be a liability. In the Dannevig game 12.Qxd4 and 13.Nc3 were both technically mistakes, because the knight on c3 blocked the bishop on c1 and the pin was worth more than the pawn (L12 [→U232] p.10). And in the L'Ami game 28.hxg4 would have lost to ...Nd3, so celebrating the pin with the wrong pawn is the fastest way to lose it (L14 [→U187] p.8). `[C2 L21]`
-10. An absolute pin can be broken by a check on your king or by the pinning piece being taken. The transcript's line wins because every reply still loses material. Count the enemy checks first. `[C8 L159]`
+## The model position from course 8 (the absolute pin that makes the threat)
+
+24. In the course 8 position, the candidate order decided it. The knight checks were dropped because the enemy queen did not have to be given up (the liberation was there but could not be used); the captures were dropped because taking the queen let a knight recapture and taking on c2 led to nothing. That left the major threats, and a threat on the enemy queen counts as one. The rook move to b1 attacked the queen and pinned the piece in front of the king; if the queen was taken, the rook took the checking piece with check, the king had no escape square, and the knight mate came. The pin made every reply bad, so the position was winning - a rook up after the trades. `[C8 L159]`
+25. The method behind it - drop the checks that give his queen a safe square and the captures that only trade; look for a threat on the queen that also pins a piece (a threat on the queen is a major threat; when your queen is attacked, attack back); name the weakness the pin makes (when his king is short of air, look for the pin, and while it holds the king's squares get weak); check his replies - take, move the queen, or block; then mate the caged king with the checks that follow, because a caged king falls to a knight check. `[C8 L159]`
 
 ## Examples
 
