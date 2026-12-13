@@ -180,7 +180,7 @@ function vSettings() {
     <div class="s2btn"><button class="btn main" data-set="export">Save backup file</button>
     <label class="btn ghost filebtn">Load backup<input type="file" accept=".json,application/json" id="impfile" hidden></label></div></section>
   <section class="sgrp sg-blue">${head('♟', 'Chess engines', 'Computer opponents on this phone', 'sg-eng', '#3B5BA9')}
-    <p class="sp">Stockfish is very strong; Patricia is strong and aggressive; Lc0 is very strong but plays like an engine, not a human; Maia-3 plays like a human of the rating you choose; DSC plays like a strong club or master player; chess-autocomplete guesses the next move a human would play from the whole game so far. Each one downloads once, when you first need it.</p>
+    <p class="sp">Adam is built in: it plays by the course's own rules and explains every move. Stockfish is very strong; Patricia is strong and aggressive; Lc0 is very strong but plays like an engine, not a human; Maia-3 plays like a human of the rating you choose; DSC plays like a strong club or master player; chess-autocomplete guesses the next move a human would play from the whole game so far. Each one downloads once, when you first need it.</p>
     <div id="engines"></div>
     <a class="btn ghost wide" href="engines/test.html">Test the engines</a></section>
   <section class="sgrp sg-lilac">${head('📜', 'Licences and source code', 'Engines, pieces and sounds', 'sg-lic', '#6B7280')}

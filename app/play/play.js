@@ -1,5 +1,5 @@
 'use strict';
-/* Play tab: a full game against any engine in engines/ (Stockfish 19, Patricia, Lc0, Maia-3, DSC,
+/* Play tab: a full game against any engine in engines/ (Adam, Stockfish 19, Patricia, Lc0, Maia-3, DSC,
  * chess-autocomplete 91M / 350M), with each engine's own strength setting.
  *
  * Rules come from chess.js (practice/chess.js): legal moves, check, mate, stalemate, castling, en passant,
@@ -23,7 +23,13 @@
      kind: 'elo'   = a real playing-strength setting (Elo) from the engine itself
            'nodes' = search size (Lc0), not an Elo
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
+  const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep']];
   const ENG = [
+    { id: 'adam', name: 'Adam', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
+      note: 'Adam plays by the course\'s own rules: every move it runs the move loop (his move, loose pieces, targets, checks-captures-threats, spices, calculation, safety check) and every rule of the room it is in, and it tells you why it played its move. No download, no neural network. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
+      def: { level: 3 },
+      opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
+      level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
       def: { mode: 'elo', elo: 1500, skill: 5 },
@@ -74,12 +80,13 @@
     return { v: 1, set: {}, game: null, hist: [] };
   }
   let D = loadP();
-  D.set = Object.assign({ eng: 'maia', color: 'w', s: {} }, D.set);
+  D.set = Object.assign({ eng: 'adam', color: 'w', s: {} }, D.set);
   const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(D)); } catch (e) { /* storage full */ } };
   const strength = id => (D.set.s[id] = Object.assign({}, E(id).def, D.set.s[id] || {}));
 
   /* ---------- the game ---------- */
   let G = D.game, ch = null;          // G: {eng, s, color, moves:[uci], fens:[...], flip, undos, result, why, rated, oppElo, start}
+  if (G) G.reviewing = false;          // a review cut off when the app closed starts again
   let view = G ? 'game' : 'setup';
   let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, sure = null;
   const stats = { illegal: 0, engineMoves: 0 };     // read by the tests
@@ -149,6 +156,7 @@
       if (xp) Progress.addXP(xp);
     }
     if (typeof Play.onResult === 'function') { try { Play.onResult(rec); } catch (e) { /* hook error */ } }
+    setTimeout(runReview, 600);
   }
 
   function pgnOf() {
@@ -192,6 +200,7 @@
       if (!uci) { engErr = `${eng.name} gave no legal move (${r.bestmove || 'none'}).`; draw(); return; }
     }
     stats.engineMoves++;
+    G.why2 = r.reasons ? { san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop } : null;
     play(uci, true);
   }
 
@@ -321,10 +330,36 @@
           ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>` : ''}
         </div>
       </div>
+      ${whyHTML()}
+      ${reviewHTML()}
       <section class="card"><div class="chead"><h2>📝 Moves</h2><span>${Math.ceil(G.moves.length / 2)}</span></div>
         <div class="pmoves" id="pmoves">${movesHTML()}</div>
         ${over ? `<button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}</section>
     </div>`;
+  }
+
+  // Adam explains its last move: the room it is in, the reasons, and the eight steps of the move loop
+  function whyHTML() {
+    const w = G.why2; if (!w || G.eng !== 'adam') return '';
+    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Why Adam played ${escp(w.san)}</h2><span>${escp(w.phase.name)}</span></div>
+      <ul class="pwl">${w.reasons.map(r => `<li>${escp(r)}</li>`).join('')}</ul>
+      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). Adam's verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p>
+      <details class="ploop"><summary>Show the move loop</summary><ol>${w.loop.map(st => `<li><b>${escp(st.name)}</b> <small class="muted">${escp(st.lessons.join(' '))}</small><br>${st.found.map(escp).join('<br>')}</li>`).join('')}</ol></details></section>`;
+  }
+  // after the game: Adam names the step of the move loop that was skipped (U234: one conclusion)
+  function reviewHTML() {
+    if (!G.result) return '';
+    const v = G.review;
+    if (!v) return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Adam's review</h2></div><p class="muted small">${G.reviewing ? 'Adam is reading your game…' : 'Too short to review.'}</p></section>`;
+    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Adam's review</h2><span>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</span></div>
+      <p><b>${escp(v.conclusion)}</b></p>
+      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (Adam: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}</section>`;
+  }
+  async function runReview() {
+    if (!G || !G.result || G.review || G.reviewing || !Engines.adam || G.moves.length < 6) return;
+    const g = G; g.reviewing = true; draw();
+    try { g.review = await Engines.adam.review(g.moves.slice(), { color: g.color, level: 1 }); } catch (e) { g.review = { moments: [], conclusion: 'Adam could not review this game: ' + (e.message || e) }; }
+    g.reviewing = false; saveP(); if (G === g) draw();
   }
 
   function strengthHTML(id) {
@@ -332,7 +367,10 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b id="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (id === 'stockfish') {
+    if (id === 'adam') {
+      h += `<div class="seg four">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
+        <p class="muted small">1 checks only his direct answer to each move; 2-4 also follow checks and captures further. Every level runs the whole move loop and every rule of the phase.</p>`;
+    } else if (id === 'stockfish') {
       h += `<div class="seg two">${[['elo', 'Elo 1320-3190'], ['skill', 'Skill 0-20']].map(([m, t]) => `<button class="${s.mode === m ? 'on' : ''}" data-pmode="${m}">${t}</button>`).join('')}</div>`;
       h += s.mode === 'skill' ? slider('skill', 0, 20, 1, s.skill, 'Skill level') : slider('elo', 1320, 3190, 10, s.elo, 'Elo');
     } else if (id === 'patricia') h += slider('elo', 500, 3000, 50, s.elo, 'Elo');
@@ -359,7 +397,7 @@
       <section class="card"><div class="chead"><h2>🤖 Opponent</h2></div>
         <div class="pengs">${ENG.map(x => { const i = inf[x.id];
           return `<button class="peng ${x.id === id ? 'on' : ''}" data-peng="${x.id}"><span class="pei">${x.ic}</span><span class="pet"><b>${escp(x.name)}</b><small>${escp(x.tag)}</small></span>
-            <span class="ped">${i ? (i.cached ? '✓ saved' : `${i.mb} MB`) : ''}</span></button>`; }).join('')}</div>
+            <span class="ped">${i ? (i.builtin ? 'built in' : i.cached ? '✓ saved' : `${i.mb} MB`) : ''}</span></button>`; }).join('')}</div>
         <p class="pnote small">${escp(e.note)}</p></section>
       <section class="card"><div class="chead"><h2>💪 Strength</h2><span>${escp(e.level(strength(id)))}</span></div>${strengthHTML(id)}</section>
       <section class="card"><div class="chead"><h2>♟ Your colour</h2></div>
@@ -435,6 +473,7 @@
     const c = e.target.closest('[data-pcol]'); if (c) { D.set.color = c.dataset.pcol; saveP(); draw(); return; }
     const m = e.target.closest('[data-pmode]'); if (m) { strength(D.set.eng).mode = m.dataset.pmode; saveP(); draw(); return; }
     const n = e.target.closest('[data-pnodes]'); if (n) { strength(D.set.eng).nodes = +n.dataset.pnodes; saveP(); draw(); return; }
+    const lv = e.target.closest('[data-plevel]'); if (lv) { strength(D.set.eng).level = +lv.dataset.plevel; saveP(); draw(); return; }
   }
   function onInput(e) {
     if (typeof tab !== 'undefined' && tab !== 'play') return;

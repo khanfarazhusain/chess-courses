@@ -36,8 +36,8 @@
     if (!host) return;
     const inf = await Engines.info();
     host.innerHTML = Object.keys(inf).map(n => `<div class="eng-row" style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin:8px 0">
-      <span style="flex:1;line-height:1.3"><b>${esc(inf[n].label)}</b><br>${inf[n].note ? `<small>${esc(inf[n].note)}</small><br>` : ''}<small class="muted">${inf[n].cached ? '✓ Saved on this phone' : `Not downloaded · about ${inf[n].mb} MB`}${inf[n].big ? ' · large, best on a computer' : ''}</small></span>
-      ${inf[n].cached ? `<button class="btn ghost" data-eng-del="${n}" style="padding:9px 14px;flex:none;width:auto">Delete</button>`
+      <span style="flex:1;line-height:1.3"><b>${esc(inf[n].label)}</b><br>${inf[n].note ? `<small>${esc(inf[n].note)}</small><br>` : ''}<small class="muted">${inf[n].builtin ? '✓ Built into the app' : inf[n].cached ? '✓ Saved on this phone' : `Not downloaded · about ${inf[n].mb} MB`}${inf[n].big ? ' · large, best on a computer' : ''}</small></span>
+      ${inf[n].builtin ? '' : inf[n].cached ? `<button class="btn ghost" data-eng-del="${n}" style="padding:9px 14px;flex:none;width:auto">Delete</button>`
         : `<button class="btn main" data-eng-get="${n}" style="padding:9px 14px;flex:none;width:auto">Download</button>`}</div>
       <div class="bar lb" id="engbar-${n}" hidden style="margin:4px 0"><i style="width:0"></i></div><p class="muted small" id="engmsg-${n}"></p>`).join('');
   }
