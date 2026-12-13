@@ -255,17 +255,17 @@
 ### Example 17 · the bishop that emptied d2 `[C4 L3]`
 
 ```text
-  Position:  White Kf1, Qb3, Bb2, Nf4, pawns a4, e3, f2, g2, h3; Black
-             Kg8, Rd2, Rg5, Bc5, Nf3, pawns b6, e4, f7, g7, h6; Black to
-             move, 19 points against 21. The d2 square holds a Black rook.
-  Line:      40.Nf4 Rg5 41.Kg1 Nf3+ 42.Kf1 Bxe3 43.fxe3 Rdxg2 44.Qc3 Rh2
-             45.Ne2 Kh7 46.Qc8 Rh1+ 47.Kf2 Nd2 48.Ng3 Rh2+ 49.Kg1 Nf3+
-             50.Kf1 Rxb2 51.Qc7 Rc5 52.Qf4 Rc1#. The alternative
-             43.Qxe3 loses to 43...Rd1+ 44.Qe1 Rxe1 mate, and 42...Rdxg2
-             first leaves the bishop on c5 and d2 still occupied.
-  Idea:      Black wanted the knight on d2, so he spent a bishop to empty
-             it; the recapture was forced, and the last two pieces covered
-             every square around the king.
+  Position:  White Kh1, Qb3, Bb2, Ne6, pawns a4, e3, f2, g2, h3; Black Kg8,
+             Rd2, Rg6, Bc5, Nh4, pawns b6, e4, f7, g7, h6; White to move, 19
+             points against 21. The d2 square holds a Black rook.
+  Line:      40.Nf4 Rg5 41.Kg1 Nf3+ 42.Kf1 Bxe3 43.fxe3 Rdxg2 44.Qc3 Rh2 45.Ne2
+             Kh7 46.Qc8 Rh1+ 47.Kf2 Nd2 48.Ng3 Rh2+ 49.Kg1 Nf3+ 50.Kf1 Rxb2
+             51.Qc7 Rc5 52.Qf4 Rc1#. The alternative 43.Qxe3 loses to 43...Rd1+
+             44.Qe1 Rxe1 mate, and 42...Rdxg2 first leaves the bishop on c5 and
+             d2 still occupied.
+  Idea:      Black wanted the knight on d2, so he spent a bishop to empty it;
+             the recapture was forced, and the last two pieces covered every
+             square around the king.
   Source:    Jaime Sunye Neto v Garry Kasparov, World Under 26 Team
              Championship, 1981, 0-1
 ```
@@ -273,16 +273,16 @@
 ### Example 18 · one queen, two defended pawns `[C4 L3]`
 
 ```text
-  Position:  White Kg1, Qd4, Ra5, Rc2, Bf1, pawns a3, b4, e3, f3, g3, h2;
-             Black Kg8, Rb8, Ra7, Qb6, Be6, pawns a6, c6, d5, f7, g7, h7;
-             White to move, 28 points each. The queen on b6 guards c6 and
-             a7 at the same time.
-  Line:      24.b4 a6 25.Ra5 Rb8 26.a3 Ra7 27.Rxc6 Qxc6 28.Qxa7 Ra8
-             29.Qc5 Qb7 30.Kf2 h5 31.Be2 g6 32.Qd6 Qc8 33.Rc5 Qb7 34.h4
-             a5 35.Rc7 Qb8 36.b5 a4 37.b6 Ra5 38.b7 and Black resigned.
+  Position:  White Kg1, Qd4, Ra5, Rc2, Bf1, pawns a3, b4, e3, f3, g3, h2; Black
+             Kg8, Rb8, Ra7, Qb6, Be6, pawns a6, c6, d5, f7, g7, h7; White to
+             move, 28 points each. The queen on b6 guards c6 and a7 at the same
+             time. FEN r5k1/p1r2ppp/1qp1b3/2Rp4/3Q4/4PPP1/PPR4P/5BK1 w - - 3 24
+  Line:      24.b4 a6 25.Ra5 Rb8 26.a3 Ra7 27.Rxc6 Qxc6 28.Qxa7 Ra8 29.Qc5 Qb7
+             30.Kf2 h5 31.Be2 g6 32.Qd6 Qc8 33.Rc5 Qb7 34.h4 a5 35.Rc7 Qb8
+             36.b5 a4 37.b6 Ra5 38.b7 and Black resigned.
   Idea:      Two pawns stood on one queen's lines, so taking the cheap one
-             pulled her off the file and the expensive one fell; the count
-             is of targets against the single piece that answers for both.
+             pulled her off the file and the expensive one fell; the count is
+             of targets against the single piece that answers for both.
   Source:    Akiba Rubinstein v Georg Salwe, Lodz, 1908, 1-0
 ```
 

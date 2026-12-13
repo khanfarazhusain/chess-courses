@@ -149,7 +149,7 @@
 
 ```text
   Position:  Topalov v Kramnik, Linares 1997, round 4, after 22...Rh6. White:
-             Kg2, Ra1, Rf1, Bc7, Nc2, Ne3, Qe2, Bg2, pawns a4, e4, g3, h3.
+             Kh2, Ra1, Rf1, Bc7, Nc2, Ne3, Qe2, Bg2, pawns a4, e4, f2, g3, h3.
              Black: Kg8, Ra8, Rh6, Be6, Bc5, Nd3, Ne5, Qb3, pawns a7, b7, c4,
              c6, f7, g7, h7. White to move, with the black queen on b3 and the
              black rook lifted to h6.

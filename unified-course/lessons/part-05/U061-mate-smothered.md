@@ -93,13 +93,15 @@
 ### Example 5 · The knight goes to d6 `[C5 L191]`
 
 ```text
-  Position:  White Ke1, Qh5, Ra1, Bc1, Bf1, Nc3, Nf7, pawns a2 b2 c2 d4
-             e4 h2. Black Ke8, Qh1, Ra8, Rh8, Bc8, Be7, Nc6, Nf6, pawns
-             a7 b7 c7 d7 h7. White to move.
-             FEN r1b1k2r/ppppbN1p/2n2n2/7Q/3PP3/2N5/PPP4P/R1B1KB1q
-  Line:      1.e4 e5 2.f4 exf4 3.Nf3 g5 4.d4 g4 5.Ne5 Qh4+ 6.g3 fxg3 7.Qxg4
-             g2+ 8.Qxh4 gxh1=Q 9.Nc3 Be7 10.Qh5 Nc6 11.Nxf7 Nf6 12.Nd6+ Kd8
-             13.Qe8+ Rxe8 14.Nf7 mate.
+  Position:  The Line gives the whole game from the starting position (FEN
+             rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). The
+             final position, after 14.Nf7 mate: White Ke1, Qh5, Ra1, Bc1, Bf1,
+             Nc3, Nf7, pawns a2 b2 c2 d4 e4 h2. Black Ke8, Qh1, Ra8, Rh8, Bc8,
+             Be7, Nc6, Nf6, pawns a7 b7 c7 d7 h7. White to move. FEN
+             r1b1k2r/ppppbN1p/2n2n2/7Q/3PP3/2N5/PPP4P/R1B1KB1q
+  Line:      1.e4 e5 2.f4 exf4 3.Nf3 g5 4.d4 g4 5.Ne5 Qh4+ 6.g3 fxg3 7.Qxg4 g2+
+             8.Qxh4 gxh1=Q 9.Nc3 Be7 10.Qh5 Nc6 11.Nxf7 Nf6 12.Nd6+ Kd8 13.Qe8+
+             Rxe8 14.Nf7 mate.
   Idea:      The knight check pushes the king onto d8, and his own rook must
              take the queen on e8, so the knight then mates on f7.
   Source:    Bird v NN, England 1869, King's Gambit Accepted; the score is in

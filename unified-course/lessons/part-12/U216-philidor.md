@@ -33,11 +33,11 @@
 ### Example 1 · the defence holds (schematic) `[C1 L67]`
 
 ```text
-  Position:  White king e6, pawn e5, rook a8; Black king e8, rook b3 - White
-             to move.
+  Position:  White king e6, pawn e5, rook a7; Black king e8, rook b3 - White to
+             move.
   Line:      White plays e6; the rook drops to b1 and checks along the first
-             rank, then along the file from behind, until the White king has
-             to step aside and the pawn is attacked.
+             rank, then along the file from behind, until the White king has to
+             step aside and the pawn is attacked.
   Idea:      Third rank, then first rank, then endless checks (L60).
   Source:    Chess Mastery Manual, Philidor, schematic
 ```

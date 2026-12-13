@@ -179,18 +179,17 @@
 ### Example 10 · the outpost taken after the pawns are broken `[C4 L13]`
 
 ```text
-  Position:  White Ke1, Qd1, Ra1, Rh1, Bf1, Bg5, Na3, Nc3, pawns a2, b2,
-             c2, e4, f2, g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nc6,
-             Nf6, pawns a6, b5, d6, e5, f7, g7, h7; White to move after
-             9.Bxf6 gxf6, 35 points each. Black's pawns on f6 and f7 are
-             doubled and d6 is backward.
-  Line:      10.Nd5 f5 11.Bxb5 axb5 12.Nxb5 Ra4 13.b4 Qh4 14.O-O Rg8
-             15.f4 Kd8 16.c3 Ra6 17.a4 fxe4 18.f5 Bb7 19.Ra2 e3 20.Nxe3
-             Qe4 21.Re1 Nxb4 22.cxb4 Bh6 23.Kh1 Bxe3 24.Qe2 Rc6 25.a5
-             Qxb4 26.Nxd6 Rxd6 27.Qxe3 Qd4 28.Qc1 Qd5 and White resigned.
-  Idea:      The knight reached d5 in one move because the pawn that could
-             have covered the square had been doubled onto f6, and it took
-             the centre it had been denied.
+  Position:  White Ke1, Qd1, Ra1, Rh1, Bf1, Na3, Nc3, pawns a2, b2, c2, e4, f2,
+             g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nc6, pawns a6, b5, d6,
+             e5, f6, f7, h7; White to move after 9.Bxf6 gxf6, 35 points each.
+             Black's pawns on f6 and f7 are doubled and d6 is backward.
+  Line:      10.Nd5 f5 11.Bxb5 axb5 12.Nxb5 Ra4 13.b4 Qh4 14.O-O Rg8 15.f4 Kd8
+             16.c3 Ra6 17.a4 fxe4 18.f5 Bb7 19.Ra2 e3 20.Nxe3 Qe4 21.Re1 Nxb4
+             22.cxb4 Bh6 23.Kh1 Bxe3 24.Qe2 Rc6 25.a5 Qxb4 26.Nxd6 Rxd6 27.Qxe3
+             Qd4 28.Qc1 Qd5 and White resigned.
+  Idea:      The knight reached d5 in one move because the pawn that could have
+             covered the square had been doubled onto f6, and it took the
+             centre it had been denied.
   Source:    Alexei Shirov v Garry Kasparov, Linares, 2002, 0-1
 ```
 

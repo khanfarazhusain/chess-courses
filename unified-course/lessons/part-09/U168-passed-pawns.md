@@ -361,13 +361,14 @@
 ```text
   Position:  White Ke1, Qd1, Ra1, Rh1, Bc1, Bg2, Nc3, Nd4, pawns a2, b2, e2,
              f2, g3, h2; Black Ke8, Qb6, Ra8, Rh8, Bc8, Bf8, Nc6, Nf6, pawns
-             a7, b7, d5, e6, f7, g7, h7; White to move, 37 points each. Black's
+             a7, b7, d5, f7, g7, h7; White to move, 37 points each. Black's
              queen on b6 already eyes b2.
-  Line:      9.Nxc6 bxc6 10.O-O Be7 11.Na4 Qb5 12.Be3 O-O 13.Rc1 and the score
-             in the course goes on with 13...Bg4, which cannot be played here:
-             the pawn on e6 blocks the bishop c8, so the rest of the game is
-             left out. The alternative 9.Be3 leaves the knight on c6 able to
-             reach a5 and b4 and no pawn fixed at all.
+  Line:      9.Nxc6 bxc6 10.O-O Be7 11.Na4 Qb5 12.Be3 O-O 13.Rc1 Bg4 14.f3 Be6
+             15.Bc5 Rfe8 16.Rf2 Nd7 17.Bxe7 Rxe7 18.Qd4 Ree8 19.Bf1 Rec8 20.e3
+             Qb7 21.Nc5 Nxc5 22.Rxc5 Rc7 23.Rfc2 Qb6 24.b4 a6 25.Ra5 Rb8 26.a3
+             Ra7 27.Rxc6 Qxc6 28.Qxa7 and Black resigned at move 38. The
+             alternative 9.Be3 leaves the knight on c6 able to reach a5 and b4
+             and no pawn fixed at all.
   Idea:      One knight was traded for one knight, and the pawn it left on c6
              could not be defended by a pawn for the rest of the game; four
              different White pieces used the square in front of it.
@@ -378,13 +379,14 @@
 
 ```text
   Position:  White Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nc3, pawns a2, b2, c2, e4, f4,
-             g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nf6, pawns a7, c6, c7,
-             d6, e7, f7, g6, h7; White to move before 8.e5 Nd7, 34 points
-             against 35.
+             g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nf6, pawns a7, c6, d6,
+             e7, f7, g6, h7; White to move before 8.e5 Nd7, 34 points against
+             35.
   Line:      8.e5 Nd7 9.exd6 exd6 10.Be3 Be7 11.Qf3 d5 12.O-O-O Bf6 13.Bd4 O-O
-             14.h4 Rb8 15.Qf2 Rb4 16.Bxf6 Nxf6 17.a3 and the score in the
-             course goes on with 17...Qb6, which cannot be played here (the
-             pawn on c7 blocks the queen), so the rest of the game is left out.
+             14.h4 Rb8 15.Qf2 Rb4 16.Bxf6 Nxf6 17.a3 Qb6 18.Qxb6 Rxb6 19.Na4
+             Rb7 20.Bd3 Nh5 21.Rhf1 Re7 22.f5 gxf5 23.Rfe1 Rfe8 24.Rxe7 Rxe7
+             25.Kd2 Ng3 26.Kc3 f4 27.Kd4 Bf5 28.Rd2 Re6 29.Nc5 Rh6 30.Ke5 Bxd3
+             31.cxd3 Rxh4 32.Kd6.
   Idea:      The pawn break did what the trade does: Black's d6 pawn could not
              be defended by a pawn, and White's own king walked to the square
              in front of it while the rook held the file.
@@ -411,21 +413,19 @@
 ### Example 22 · the pawn pushed on the wing his pieces left `[C4 L15]`
 
 ```text
-  Position:  White Ke1, Qd1, Ra1, Rh1, Bf1, Nc3, Nb6, pawns a2, b2, c2,
-             e4, f2, g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Be7, Nc6,
-             pawns a6, b7, d6, e5, f7, g7, h7; White to move after
-             15...O-O, 33 points each. Black's king has just castled
-             short and his pieces are on the d-file and the c-file.
-  Line:      16.O-O Bg5 17.a4 Kh8 18.Qe2 g6 19.Kh1 Bh6 20.b4 f5
-             21.exf5 gxf5 22.f4 Bxd5 23.Nxd5 e4 24.a5 Bg7 25.Rac1 Ne7
-             26.Rfd1 Nxd5 27.Bxd5 Qc7 28.Rc2 Qe7 29.Qe3 Rbc8 30.c4 Rc7
-             31.g3 Re8 32.Rg2 Qf6 33.g4 fxg4 34.Rxg4 and White won at
-             move 51.
-  Idea:      The a-pawn went to a5 and the b-pawn to b4 while Black's
-             pieces stood on the other wing; the two pawns then took the
-             b6 and c5 squares from his knights for the rest of the game.
-  Source:    Anatoly Karpov v John Nunn, Phillips and Drew Kings, 1982,
-             1-0
+  Position:  White Ke1, Qd1, Ra1, Rh1, Bc4, Nb6, Nd5, pawns a2, b2, c3, e4, f2,
+             g2, h2; Black Kg8, Qd8, Rb8, Rf8, Be6, Be7, Nc6, pawns a6, b7, d6,
+             e5, f7, g7, h7; White to move after 15...O-O, 33 points each.
+             Black's king has just castled short and his pieces are on the
+             d-file and the c-file.
+  Line:      16.O-O Bg5 17.a4 Kh8 18.Qe2 g6 19.Kh1 Bh6 20.b4 f5 21.exf5 gxf5
+             22.f4 Bxd5 23.Nxd5 e4 24.a5 Bg7 25.Rac1 Ne7 26.Rfd1 Nxd5 27.Bxd5
+             Qc7 28.Rc2 Qe7 29.Qe3 Rbc8 30.c4 Rc7 31.g3 Re8 32.Rg2 Qf6 33.g4
+             fxg4 34.Rxg4 and White won at move 51.
+  Idea:      The a-pawn went to a5 and the b-pawn to b4 while Black's pieces
+             stood on the other wing; the two pawns then took the b6 and c5
+             squares from his knights for the rest of the game.
+  Source:    Anatoly Karpov v John Nunn, Phillips and Drew Kings, 1982, 1-0
 ```
 
 ### Example 23 · c4 against the only bishop `[C4 L25]`

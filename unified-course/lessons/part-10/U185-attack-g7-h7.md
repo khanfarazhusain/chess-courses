@@ -356,15 +356,14 @@
 ### Example 21 · Bxh7 and the mating attack `[C4 L60]`
 
 ```text
-  Position:  White Ke1, Qd1, Ra1, Rh3, Bc1, Bd3, Nd2, Ne5, pawns a2, b2, c3,
+  Position:  White Kg1, Qd1, Ra1, Rh3, Bc1, Bd3, Nd2, Ne5, pawns a2, b2, c3,
              e3, f4, g2, h2; Black Kg8, Qc7, Ra8, Rf8, Bb7, Bd6, Nc6, Nf6,
              pawns a7, b6, d4, d5, e6, f7, g7, h7; White to move, 38 to 39
              points.
   Line:      Bxh7+ Nxh7 13.Qh5 Rfe8 14.Qxh7+ Kf8 15.exd4 f6 16.Ng6+ Kf7 17.Rg3
-             Rg8 18.Nf3 Ne7 19.Nfh4 Nxg6 20.Nxg6 Ba6 21.Bd2 Qc4 22.O-O-O, and
-             Stockfish rates the position level. The score in the course goes
-             on with 22.Re1, which cannot be played with the white king on e1,
-             so the rest of the game (the mate on g7) is left out.
+             Rg8 18.Nf3 Ne7 19.Nfh4 Nxg6 20.Nxg6 Ba6 21.Bd2 Qc4 22.Re1 Qxa2
+             23.Nh8+ Kf8 24.Qg6 Rxh8 25.Qxg7+ Ke8 26.Rxe6+ Kd8 27.Rxd6+ Kc8
+             28.Rc6+ Kd8 29.Qc7+ Ke8 30.Re6+ Kf8 31.Qg7#
   Idea:      White sacrificed on h7; 13.Qh5 forced 14...Kf8, and the queen on
              h7 with the knight on e5 decided the game.
   Source:    Harry Nelson Pillsbury v James Moore Hanham, 1st City Chess Club
