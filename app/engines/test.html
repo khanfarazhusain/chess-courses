@@ -21,13 +21,17 @@
 <main class="wrap" style="padding-top:16px">
 <div class="stack">
   <section class="card"><div class="chead"><h2>🧪 Engine test</h2><a href="../#settings" class="muted small">Back to app</a></div>
-    <p class="muted small">Try the two chess engines on any position. They run on this phone, with no internet after the first download.</p>
+    <p class="muted small">Try the chess engines and bots on any position. They run on this phone, with no internet after the first download.</p>
     <div id="eng"></div>
   </section>
 
   <section class="card"><div class="chead"><h2>♟ Best move</h2></div>
     <div class="row"><label for="who">Engine</label>
-      <select id="who"><option value="stockfish">Stockfish 19</option><option value="maia">Maia-3 (human-like)</option></select></div>
+      <select id="who"><option value="stockfish">Stockfish 19</option><option value="maia">Maia-3 (human-like)</option>
+        <option value="dsc">DSC (human-like, master level)</option><option value="ac91">chess-autocomplete 91M</option>
+        <option value="ac350">chess-autocomplete 350M</option></select></div>
+    <div class="row" id="movesrow" hidden><label for="moves">Moves from the start (chess-autocomplete reads the whole game; the position box follows these)</label>
+      <input type="text" id="moves" aria-label="Moves from the start" placeholder="e2e4 e7e5 g1f3 or 1. e4 e5 2. Nf3"></div>
     <div class="row"><input type="text" id="fen" aria-label="FEN" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"></div>
     <div class="row"><select id="preset" aria-label="Example positions">
       <option value="">Example positions…</option>
@@ -42,17 +46,26 @@
     </select></div>
     <div class="row" id="sfopts"><label for="sfelo">Strength (Elo 1320-3190, empty = full)</label><input type="number" id="sfelo" min="1320" max="3190" step="50" placeholder="full">
       <label for="mt">Think ms</label><input type="number" id="mt" value="800" min="50" step="50"></div>
-    <div class="row" id="mopts" hidden><label for="melo">Rating (600-2600)</label><input type="number" id="melo" value="1500" min="600" max="2600" step="100">
+    <div class="row" id="mopts" hidden><label for="melo">Rating</label><input type="number" id="melo" value="1500" min="600" max="2900" step="100">
       <label><input type="checkbox" id="samp"> Sample (human variety)</label></div>
     <button class="btn main wide" id="go">Get best move</button>
     <pre id="out" aria-live="polite">—</pre>
   </section>
 
   <section class="card"><div class="chead"><h2>⏱ Speed and legal-move check</h2></div>
-    <p class="muted small">Plays a short game, Maia-3 against Stockfish, and checks every move is legal. Shows the average time per move.</p>
-    <div class="row"><label for="plies">Moves</label><input type="number" id="plies" value="30" min="2" max="200"></div>
+    <p class="muted small">Plays a short game, the chosen bot (White, sampling for variety) against Stockfish at 1500 (Black), and checks every move is legal. Shows the time per move. This is not a strength test.</p>
+    <div class="row"><label for="bwho">Bot</label><select id="bwho"><option value="maia">Maia-3</option><option value="dsc">DSC</option>
+      <option value="ac91">chess-autocomplete 91M</option><option value="ac350">chess-autocomplete 350M</option></select>
+      <label for="plies">Moves</label><input type="number" id="plies" value="30" min="2" max="200"></div>
     <button class="btn ghost wide" id="bench">Run the test game</button>
     <pre id="bout">—</pre>
+  </section>
+
+  <section class="card"><div class="chead"><h2>🔬 Same answers as the original?</h2></div>
+    <p class="muted small">Runs saved test positions through the phone's copy of DSC or chess-autocomplete and compares the move chances with the original Python code's answers.</p>
+    <div class="row"><select id="cwho" aria-label="Model to check"><option value="dsc">DSC</option><option value="ac91">chess-autocomplete 91M</option></select>
+      <button class="btn ghost" id="chk" style="flex:1">Check</button></div>
+    <pre id="cout">—</pre>
   </section>
 
   <section class="card"><div class="chead"><h2>📜 Licences</h2></div>
@@ -61,66 +74,110 @@
 </div>
 </main>
 <script src="../practice/chess.js?v=1"></script>
-<script src="engines.js?v=1"></script>
-<script src="engine-ui.js?v=1"></script>
+<script src="engines.js?v=2"></script>
+<script src="engine-ui.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id);
 EngineUI.mount($('eng'));
 $('lic').innerHTML = EngineUI.licenceHtml('../');
-$('who').onchange = () => { const m = $('who').value === 'maia'; $('sfopts').hidden = m; $('mopts').hidden = !m; };
-$('preset').onchange = () => { if ($('preset').value) $('fen').value = $('preset').value; };
+const isAC = n => n === 'ac91' || n === 'ac350';
+// test.html?backend=wasm runs chess-autocomplete on the processor even where WebGPU exists (to compare speed)
+const BACKEND = new URLSearchParams(location.search).get('backend') || 'auto';
+$('who').onchange = () => { const n = $('who').value; $('sfopts').hidden = n !== 'stockfish'; $('mopts').hidden = n === 'stockfish'; $('movesrow').hidden = !isAC(n);
+  if (n === 'dsc' && +$('melo').value < 2000) $('melo').value = 2500; };
+$('preset').onchange = () => { if ($('preset').value) { $('fen').value = $('preset').value; $('moves').value = ''; } };
+// moves box -> UCI list (accepts UCI or SAN with move numbers); fills the position box
+function readMoves() {
+  const c = new Chess(), out = [];
+  for (const t of $('moves').value.trim().split(/\s+/).filter(x => x && !/^\d+\.+$/.test(x))) {
+    const tok = t.replace(/^\d+\.+/, '');
+    const m = /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(tok) ? c.move({ from: tok.slice(0, 2), to: tok.slice(2, 4), promotion: tok[4] }) : c.move(tok);
+    if (!m) throw new Error('Not a legal move here: ' + t);
+    out.push(m.from + m.to + (m.promotion || ''));
+  }
+  $('fen').value = c.fen(); return out;
+}
+$('moves').onchange = () => { try { readMoves(); } catch (e) { $('out').textContent = e.message; } };
 
-async function ask(name, fen) {
-  try { return await Engines.bestMove(name, fen, optsFor(name)); }
+async function ask(name, fen, opts) {
+  try { return await Engines.bestMove(name, fen, opts); }
   catch (e) {
     if (e.code !== 'NEEDS_DOWNLOAD') throw e;
     if (!(await EngineUI.askDownload(name))) throw new Error('Download cancelled');
-    return Engines.bestMove(name, fen, optsFor(name));
+    return Engines.bestMove(name, fen, opts);
   }
 }
 function optsFor(name) {
-  if (name === 'maia') return { elo: +$('melo').value || 1500, temperature: $('samp').checked ? 1 : 0 };
-  const elo = +$('sfelo').value; return elo ? { elo, movetime: +$('mt').value || 800 } : { movetime: +$('mt').value || 800 };
+  const elo = +$('melo').value || 1500;
+  if (name === 'maia') return { elo, temperature: $('samp').checked ? 1 : 0 };
+  if (name === 'dsc') return { whiteElo: elo, blackElo: elo, temperature: $('samp').checked ? 1 : 0 };
+  if (isAC(name)) return { whiteElo: elo, blackElo: elo, moves: readMoves(), temperature: $('samp').checked ? 1 : 0, backend: BACKEND };
+  const sf = +$('sfelo').value; return sf ? { elo: sf, movetime: +$('mt').value || 800 } : { movetime: +$('mt').value || 800 };
 }
 
 $('go').onclick = async () => {
-  const name = $('who').value, fen = $('fen').value.trim();
+  const name = $('who').value; if (isAC(name)) { try { readMoves(); } catch (e) { $('out').textContent = e.message; return; } }
+  const fen = $('fen').value.trim();
   const v = new Chess().validate_fen(fen); if (!v.valid) { $('out').textContent = 'Bad FEN: ' + v.error; return; }
   $('out').textContent = 'Thinking…'; $('go').disabled = true;
   try {
-    const t0 = performance.now(), r = await ask(name, fen), wall = Math.round(performance.now() - t0);
+    const o = optsFor(name), t0 = performance.now(), r = await ask(name, isAC(name) ? $('fen').value : fen, o), wall = Math.round(performance.now() - t0);
     const ch = new Chess(fen), legal = r.bestmove ? !!ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] }) : null;
     let s = `Best move: ${r.san || '-'} (${r.bestmove || 'none'})  legal: ${legal}\nTime: ${r.ms} ms engine, ${wall} ms total (first call includes loading)\n`;
     if (name === 'stockfish') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}`;
-    else s += `Most likely human moves at ${optsFor('maia').elo}:\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%`).join('\n') +
-      `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%`;
+    else s += `Runs on: ${r.backend}\nMost likely human moves at ${+$('melo').value || 1500}:\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%`).join('\n') +
+      (r.wdl ? `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%` : '');
     $('out').textContent = s;
   } catch (e) { $('out').textContent = 'Error: ' + e.message; }
   $('go').disabled = false;
 };
 
 $('bench').onclick = async () => {
-  const out = $('bout'), n = Math.max(2, Math.min(200, +$('plies').value || 30)); $('bench').disabled = true;
-  const ch = new Chess(), t = { maia: [], stockfish: [] }; let illegal = 0, line = [];
+  const out = $('bout'), n = Math.max(2, Math.min(200, +$('plies').value || 30)), bot = $('bwho').value; $('bench').disabled = true;
+  const ch = new Chess(), t = { bot: [], stockfish: [] }, uci = [], fens = [], line = []; let illegal = 0, backend = '';
   out.textContent = 'Playing…';
   try {
     for (let i = 0; i < n && !ch.game_over(); i++) {
-      const name = ch.turn() === 'w' ? 'maia' : 'stockfish';
-      const opts = name === 'maia' ? { elo: +$('melo').value || 1500, temperature: 1 } : { elo: 1500, movetime: 300 };
-      let r; try { r = await Engines.bestMove(name, ch.fen(), opts); }
-      catch (e) { if (e.code !== 'NEEDS_DOWNLOAD' || !(await EngineUI.askDownload(name))) throw e; r = await Engines.bestMove(name, ch.fen(), opts); }
-      t[name].push(r.ms);
-      const mv = ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
+      const name = ch.turn() === 'w' ? bot : 'stockfish', fen = ch.fen();
+      const opts = name === 'stockfish' ? { elo: 1500, movetime: 300 }
+        : name === 'maia' ? { elo: 1500, temperature: 1 }
+        : name === 'dsc' ? { whiteElo: 2500, blackElo: 2500, history: fens.slice(), temperature: 1 }
+        : { whiteElo: 1500, blackElo: 1500, moves: uci.slice(), temperature: 1, backend: BACKEND };
+      const r = await ask(name, fen, opts);
+      (name === 'stockfish' ? t.stockfish : t.bot).push(r.ms); if (name !== 'stockfish') backend = r.backend;
+      const mv = r.bestmove && ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
       if (!mv) { illegal++; break; }
-      line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
+      fens.push(fen); uci.push(r.bestmove); line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
     }
     const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0, med = a => a.length ? a.slice().sort((x, y) => x - y)[a.length >> 1] : 0;
     out.textContent = `${line.length} moves played, illegal moves: ${illegal}\n` +
-      `Maia-3: ${t.maia.length} moves, average ${avg(t.maia)} ms, median ${med(t.maia)} ms\n` +
+      `${bot} (${backend}): ${t.bot.length} moves, first ${t.bot[0]} ms, average ${avg(t.bot)} ms, median ${med(t.bot)} ms\n` +
       `Stockfish (300 ms per move): ${t.stockfish.length} moves, average ${avg(t.stockfish)} ms\n\n${line.join(' ')}\n\nFEN: ${ch.fen()}`;
-    window.benchResult = { plies: line.length, illegal, maia: t.maia, stockfish: t.stockfish };
-  } catch (e) { out.textContent = 'Error: ' + e.message; }
+    window.benchResult = { bot, backend, plies: line.length, illegal, botMs: t.bot, stockfish: t.stockfish, uci };
+  } catch (e) { out.textContent = 'Error: ' + e.message; window.benchResult = { error: e.message }; }
   $('bench').disabled = false;
+};
+
+// Compare with the reference answers made by the original Python code (engines/tools/*.vectors.json)
+$('chk').onclick = async () => {
+  const name = $('cwho').value, out = $('cout'); $('chk').disabled = true; out.textContent = 'Checking…';
+  try {
+    const j = await (await fetch(name === 'dsc' ? 'tools/dsc-23m-fen.vectors.json' : 'tools/ac91.vectors.json')).json();
+    let top1 = 0, maxd = 0, wordsOk = 0, n = 0, backend = '';
+    for (const v of j.vectors) {
+      const r = name === 'dsc'
+        ? await ask('dsc', v.fen, { whiteElo: v.white_elo, blackElo: v.black_elo, timeControl: 'classical', multiPv: 50 })
+        : await ask(name, null, { moves: v.moves, whiteElo: v.white_elo, blackElo: v.black_elo, timeControl: v.time_control, multiPv: 50, debug: true, backend: BACKEND });
+      backend = r.backend; n++;
+      if (r.moves[0].uci === v.top[0][0]) top1++;
+      for (const [u, p] of v.top) { const m = r.moves.find(x => x.uci === u); maxd = Math.max(maxd, Math.abs((m ? m.p : 0) - p)); }
+      if (r.words && JSON.stringify(r.words) === JSON.stringify(v.words)) wordsOk++;
+    }
+    out.textContent = `${n} positions on ${backend}: same top move ${top1}/${n}, largest difference in a move's chance ${(maxd * 100).toFixed(2)} points` +
+      (name === 'dsc' ? '' : `\ninput words identical to the original encoder: ${wordsOk}/${n}`);
+    window.checkResult = { name, backend, n, top1, maxd, wordsOk };
+  } catch (e) { out.textContent = 'Error: ' + e.message; window.checkResult = { error: e.message }; }
+  $('chk').disabled = false;
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
 </script>

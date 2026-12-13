@@ -103,23 +103,34 @@ The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess da
 
 ## Chess engines (`app/engines/`)
 
-Two engines run on the phone, each in its own Web Worker, started only when first asked for a move:
+Five engines and bots run on the phone, each in its own Web Worker, started only when first asked for a move:
 
 | Engine | Files | Download | Strength setting |
 |---|---|---|---|
 | Stockfish 19 lite, single thread (npm `stockfish` 19.0.2) | `engines/stockfish/` | about 1.9 MB | `{elo: 1320-3190}` (UCI_LimitStrength) or `{skill: 0-20}`, plus `movetime` or `depth` |
 | Maia-3 23M, human-like (ONNX fp16, via ONNX Runtime Web 1.31.1, WASM) | `engines/ort/` + model from Hugging Face (pinned commit, SHA-256 checked) | about 61 MB | `{elo: 600-2600, oppElo, temperature}` |
+| ChessDS DSC-23M-FEN, human-like, trained on 2200+ online and 2400+ classical games (our ONNX conversion, fp16 weights, WASM) | `engines/dsc/` (served from this site) + `engines/ort/` | about 60 MB (15 MB of it shared with Maia-3) | `{whiteElo, blackElo, timeControl, history, temperature}` |
+| chess-autocomplete 91M, human-like, reads the whole move list (official int8 ONNX, WebGPU, WASM fallback) | `engines/ort/` WebGPU build + model from Hugging Face (pinned, SHA-256 checked) | about 145 MB | `{moves, whiteElo, blackElo: 1000-2500, timeControl, temperature}` |
+| chess-autocomplete 350M, same but bigger (for computers) | same | about 386 MB | same |
 
 Nothing downloads until the player agrees (a prompt shows the size). Files go into the cache `chess-engines-v1`,
-which `sw.js` serves first and keeps across app updates, so both engines work offline afterwards.
+which `sw.js` serves first and keeps across app updates, so the engines work offline afterwards.
+Deleting one engine keeps files another downloaded engine still uses (ONNX Runtime, chess.js).
 If you change any engine file, rename that cache in both `sw.js` and `engines/engines.js` (`-v2`).
 
 ```js
 await Engines.download('maia', (done, total) => {});            // or let EngineUI.askDownload('maia') prompt the player
 await Engines.bestMove('stockfish', fen, { elo: 1800, movetime: 800 });  // {bestmove:'e2e4', san, score:{cp|mate}, depth, ms}
 await Engines.bestMove('maia', fen, { elo: 1500 });                       // {bestmove, san, moves:[{uci,san,p}], wdl, ms}
+await Engines.bestMove('dsc', fen, { whiteElo: 2500, blackElo: 2400, history: earlierFens }); // same shape as Maia-3
+await Engines.bestMove('ac91', fen, { moves: ['e2e4', 'e7e5'], whiteElo: 1500, blackElo: 1500 }); // needs the moves from the start
+const { warn } = await Engines.check('ac91');                              // storage / WebGPU / memory warnings before a download
 ```
 
 A call for an engine that is not downloaded yet throws an error with `code === 'NEEDS_DOWNLOAD'`.
-Try both engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
+Strength of the three human-like bots in this app has not been measured; the model cards report move-matching
+accuracy against human games, not playing strength. `engines/test.html` has a check that runs saved positions
+through the phone's copy of DSC and chess-autocomplete and compares the answers with the original Python code
+(`engines/tools/*.vectors.json`, made by `engines/tools/dsc_to_onnx.py` and the upstream encoder).
+Try the engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
 AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
