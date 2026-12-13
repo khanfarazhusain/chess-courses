@@ -438,7 +438,7 @@
 ### Example 27 · Rook e3 and the targets `[C11 L77]`
 
 ```text
-  Position:  White: Kg1, Rd8, Re1, Nd5, pawns c3, e4, f2, g3, h2. Black: Kg7,
+  Position:  White: Kg1, Rd1, Re1, Nd5, pawns c3, e4, f2, g3, h2. Black: Kg7,
              Rb5, Rc4, Bb6, pawns d6, e5, g6, h7. White to move. Game 36 of the
              resource.
   Line:      1.Nxb6 Rxb6 2.Re3 Rc8 3.Rf3 Rf8 4.Kf1 g5 5.h4 g4, and the white

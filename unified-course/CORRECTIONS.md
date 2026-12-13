@@ -7,7 +7,7 @@ right; only the words shown here changed. "Source course" means the mistake is i
 in the repository root (the file itself is left as it was), "unified edition" means it came in when the
 course was merged.
 
-Corrections: **139** in **69** lessons.
+Corrections: **160** in **77** lessons.
 
 ## U013
 
@@ -64,6 +64,14 @@ Corrections: **139** in **69** lessons.
 - Before: 24.Qf4 Ne6
 - After: 24.Qc4+ Ne6
 - Why: The queen on c2 cannot reach f4 in one move (the rook d2 blocks the second rank and f4 is on no line from c2). 24.Qc4+ is the check along c4-d5-e6-f7 that 24...Ne6 blocks, and 26.Qe4 then follows from c4; the whole game is legal with it.
+
+## U022
+
+### U022.e8 · Position · source course
+
+- Before: The same game, after 30.Rc7.
+- After: The same game, before 25.Rxd5+ (FEN r5r1/pp1k1p1p/4bBp1/2RpPp1P/1q1P4/5Q2/P4PP1/4R1K1 w - - 0 25). After 30.Rc7 the position is:
+- Why: The Position gave the final board (after 30.Rc7), but the Line starts at move 25, so the moves could not be played on it. The board before 25.Rxd5+ is added from the game score; the final position is kept as the end point. Checked against the game score (PGN).
 
 ## U025
 
@@ -243,6 +251,32 @@ Corrections: **139** in **69** lessons.
 - After: 5. Qd1 Rxd1+ 6. Ke2 Rd2+ 7. Kf1 Rxf2+ 8. Kg1 Qc1#.
 - Why: 5... Rxd1+ is not mate: the king goes to e2. Stockfish finds the mate three moves later, 6. Ke2 Rd2+ 7. Kf1 Rxf2+ 8. Kg1 Qc1 mate.
 
+## U042
+
+### U042.e17 · Position · source course
+
+- Before: White Kf1, Qb3, Bb2, Nf4,
+- After: White Kh1, Qb3, Bb2, Ne6,
+- Why: The game position before 40.Nf4: the white king is on h1 (41.Kg1 and 42.Kf1 follow) and the knight comes from e6. Checked against the game score (PGN).
+
+### U042.e17 · Position · source course
+
+- Before: Rg5, Bc5, Nf3,
+- After: Rg6, Bc5, Nh4,
+- Why: 40...Rg5 and 41...Nf3+ are moves of the line, so before them the rook is on g6 and the knight on h4. Checked against the game score (PGN).
+
+### U042.e17 · Position · source course
+
+- Before: Black to move, 19 points
+- After: White to move, 19 points
+- Why: The Line starts with 40.Nf4, a White move.
+
+### U042.e18 · Position · source course
+
+- Before: The queen on b6 guards c6 and a7 at the same time.
+- After: The queen on b6 guards c6 and a7 at the same time. FEN r5k1/p1r2ppp/1qp1b3/2Rp4/3Q4/4PPP1/PPR4P/5BK1 w - - 3 24
+- Why: The piece list described a later moment (the pawns already on b4 and a6, the rook on a5), so 24.b4 a6 25.Ra5 could not be played. The exact position before 24.b4 is added from the game. Checked against the game score (PGN).
+
 ## U044
 
 ### U044.e6 · Line · source course
@@ -270,6 +304,18 @@ Corrections: **139** in **69** lessons.
 - Before: The engine rates White about eight points better after 1. Qe8+.
 - After: The engine rates White about six points better after 1. Qe8+ (2. Qxf7+ follows).
 - Why: Stockfish 17.1 gives +5.9 after 1. Qe8+ Kg7 2. Qxf7+.
+
+### U047.e11 · Position · source course
+
+- Before: White: Kg2,
+- After: White: Kh2,
+- Why: The king and the bishop were both listed on g2; in the game the king is on h2 (the Line says it never left h2). Checked against the game score (PGN).
+
+### U047.e11 · Position · source course
+
+- Before: pawns a4, e4, g3, h3.
+- After: pawns a4, e4, f2, g3, h3.
+- Why: 26...Nxf2 takes a pawn on f2; it was missing from the list. Checked against the game score (PGN).
 
 ## U048
 
@@ -349,6 +395,14 @@ Corrections: **139** in **69** lessons.
 - After: 3.Rb1 Re1+ 4.Rxe1 Qxe1+ 5.Qf1 Qxf1 mate.
 - Why: 3...Re1+ is not mate: the rook b1 takes it. Stockfish: 3...Re1+ 4.Rxe1 Qxe1+ 5.Qf1 Qxf1 mate.
 
+## U061
+
+### U061.e5 · Position · source course
+
+- Before: White Ke1, Qh5, Ra1,
+- After: The Line gives the whole game from the starting position (FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). The final position, after 14.Nf7 mate: White Ke1, Qh5, Ra1,
+- Why: The Position described the final board, but the Line starts at move 1, so the board now starts from the initial position and the final position is kept as the end point.
+
 ## U072
 
 ### U072.e8 · Line · source course
@@ -390,6 +444,18 @@ Corrections: **139** in **69** lessons.
 - Before: Rb6, Rb8
 - After: Rb6, Rf8
 - Why: 29...Rb8 needs the second rook elsewhere; it stands on f8 (the game then is legal to the end).
+
+### U101.e10 · Position · source course
+
+- Before: Bf1, Bg5, Na3,
+- After: Bf1, Na3,
+- Why: After 9.Bxf6 gxf6 the white bishop has left g5 (it took on f6). Checked against the game score (PGN).
+
+### U101.e10 · Position · source course
+
+- Before: Bf8, Nc6, Nf6, pawns a6, b5, d6, e5, f7, g7, h7;
+- After: Bf8, Nc6, pawns a6, b5, d6, e5, f6, f7, h7;
+- Why: After 9.Bxf6 gxf6 the black knight on f6 is gone and the g-pawn stands on f6 (the doubled f-pawns the text describes). Checked against the game score (PGN).
 
 ## U102
 
@@ -467,6 +533,14 @@ Corrections: **139** in **69** lessons.
 - After: then 2.Qxc6+ Kb8 3.Rxd8+ Qxd8 4.Qb7#
 - Why: 3.Qxc7+ would lose the queen to 3...Kxc7. Stockfish: after 2.Qxc6+ Kb8 the mate is 3.Rxd8+ Qxd8 4.Qb7# (still mate in four, as the lecture's limit says).
 
+## U142
+
+### U142.e3 · Position · source course
+
+- Before: and the pawns on d4 and f4 both defend it.
+- After: and the pawns on d4 and f4 both defend it. FEN r2q1rk1/pb1nbppp/1p3n2/2ppN1B1/3P1P2/2N1P3/PP4PP/2RQKB1R w K - 0 11
+- Why: The square names in the last sentence were being read as extra pieces on the board; the exact position from the game is added as a FEN. Checked against the game score (PGN).
+
 ## U145
 
 ### U145.e16 · Position · source course
@@ -505,6 +579,20 @@ Corrections: **139** in **69** lessons.
 - After: Black: Kh8, Ra8
 - Why: The Position says 'after 12...Kh8', and 16...Rg8 needs g8 empty, so the king is on h8.
 
+## U146
+
+### U146.e9 · Position · source course
+
+- Before: pawns a3, b2, d4, e3, f4, g2, h2.
+- After: pawns a3, b2, c4, d4, e3, f4, g2, h2.
+- Why: 15.c5 needs a white pawn on c4; it was missing from the list. Checked against the game score (PGN).
+
+### U146.e9 · Position · source course
+
+- Before: pawns a7, c5, e4, e6,
+- After: pawns a7, b6, c6, e4, e6,
+- Why: 15...bxc5 needs a black pawn on b6, and Black's c-pawn stands on c6 (it goes to c5 on move 20). Checked against the game score (PGN).
+
 ## U148
 
 ### U148.e5 · Position · source course
@@ -537,6 +625,12 @@ Corrections: **139** in **69** lessons.
 - After: Qc6, Bd6, Nd4
 - Why: 26...Bxc5 needs the black bishop off c5 before the pawn arrives; it stands on d6, and then the whole line is legal.
 
+### U148.e6 · Position · source course
+
+- Before: White Kf1, Qc2, Re1, Re5, Bc1, Nc3, pawns a2, b2, d4, f2, g2, h2; Black Kg8, Qa5, Bb5, Rc8, Rd8, Nf6, pawns a7, b7, e6, f7, g7, h6;
+- After: White Kg1, Qc2, Rd1, Re5, Ne2, pawns a2, b2, d4, f2, g2, h2; Black Kg8, Qb6, Rc8, Rd8, Ne7, pawns a7, c6, e6, f7, g7, h6;
+- Why: Several pieces were on the wrong squares (the king on f1, a bishop on c1, a knight on c3, the black queen on a5 and the bishop on b5), so 23...Rd5 24.Rxd5 cxd5 could not be played. The pieces are now as in the game after 23.Ne2. Checked against the game score (PGN).
+
 ## U150
 
 ### U150.e3 · Position · source course
@@ -550,6 +644,12 @@ Corrections: **139** in **69** lessons.
 - Before: 1.Nf3 Nf6 2.c4 c5 3.Nc3 Nc6 4.e3 e6 5.d4 d5 6.cxd5 Nxd5 7.Bd3 cxd4 8.exd4 Be7 9.O-O O-O 10.Re1 Nf6 11.Bg5 Nb4 12.Bb1 b6 13.Ne5 Bb7 14.Re3
 - After: 14.Re3
 - Why: The moves 1 to 13 moved to the Position, where they lead to the board.
+
+### U150.e4 · Position · source course
+
+- Before: White Kg1, Qg4, Rc1,
+- After: The Line gives the whole game from the starting position (FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). After 19...Qd6: White Kg1, Qg4, Rc1,
+- Why: The Position described the board after 19...Qd6, but the Line starts at move 1, so the board now starts from the initial position.
 
 ## U151
 
@@ -619,6 +719,20 @@ Corrections: **139** in **69** lessons.
 - After: White: Kh5, Rd1, Bb5, pawn g5.
 - Why: King and pawn were both listed on g5 (96.Kh6 shows the king on h5), and with the bishop on d5 91.Rd8 is blocked; from b5 the bishop goes to a4 on move 93 as in the game.
 
+## U159
+
+### U159.e8 · Position · source course
+
+- Before: White Ke1, Qd1, Ra1,
+- After: The Line gives the whole game from the starting position (FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). After 6.Be2: White Ke1, Qd1, Ra1,
+- Why: The Position described the board after 6.Be2, but the Line starts at move 1, so the board now starts from the initial position.
+
+### U159.e7 · Position · source course
+
+- Before: White Kg1, Qd2, Re1,
+- After: The Line gives the whole game from the starting position (FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). After 23.Ng3 the position is: White Kg1, Qd2, Re1,
+- Why: The Position described a later board, but the Line starts at move 1, so the board now starts from the initial position.
+
 ## U162
 
 ### U162.e3 · Position · source course
@@ -649,23 +763,23 @@ Corrections: **139** in **69** lessons.
 - After: 3.Qc1 Rxc1+ 4.Rd1 Rxd1 mate.
 - Why: White has no bishop. The check is blocked by the queen, 3.Qc1, and then 3...Rxc1+ 4.Rd1 Rxd1 is mate.
 
-### U168.e19 · Line · source course
+### U168.e19 · Position · source course
 
-- Before: Bg4 14.f3 Be6 15.Bc5 Rfe8 16.Rf2 Nd7 17.Bxe7 Rxe7 18.Qd4 Ree8 19.Bf1 Rec8 20.e3 Qb7 21.Nc5 Nxc5 22.Rxc5 Rc7 23.Rfc2 Qb6 24.b4 a6 25.Ra5 Rb8 26.a3 Ra7 27.Rxc6 Qxc6 28.Qxa7 and Black resigned at move 38. The alternative 9.Be3 leaves the knight on c6 able to reach a5 and b4 and no pawn fixed at all.
-- After: and the score in the course goes on with 13...Bg4, which cannot be played here: the pawn on e6 blocks the bishop c8, so the rest of the game is left out. The alternative 9.Be3 leaves the knight on c6 able to reach a5 and b4 and no pawn fixed at all.
-- Why: The game score breaks at move 13: 13...Bg4 and 14...Be6 are impossible with the black pawn on e6 (it blocks the bishop c8), and later moves depend on them. The moves up to 13.Rc1 are legal and are kept; the alternative 9.Be3 is kept.
-
-### U168.e20 · Line · source course
-
-- Before: Qb6 18.Qxb6 Rxb6 19.Na4 Rb7 20.Bd3 Nh5 21.Rhf1 Re7 22.f5 gxf5 23.Rfe1 Rfe8 24.Rxe7 Rxe7 25.Kd2 Ng3 26.Kc3 f4 27.Kd4 Bf5 28.Rd2 Re6 29.Nc5 Rh6 30.Ke5 Bxd3 31.cxd3 Rxh4 32.Kd6.
-- After: and the score in the course goes on with 17...Qb6, which cannot be played here (the pawn on c7 blocks the queen), so the rest of the game is left out.
-- Why: The game score breaks at move 17: the queen d8 cannot reach b6 past the pawn c7, and every later move depends on it. The moves up to 17.a3 are legal and are kept.
+- Before: pawns a7, b7, d5, e6, f7, g7, h7;
+- After: pawns a7, b7, d5, f7, g7, h7;
+- Why: Black's e-pawn is already gone (it took on d5), so no pawn stands on e6 and the bishop c8 can go to g4 and e6 as in the game; with this the whole game score is legal. Checked against the game score (PGN).
 
 ### U168.e20 · Position · source course
 
 - Before: Nd7, pawns a7, c6, c7, d6, f7, g6, h7; White to move after 8.e5 Nd7,
-- After: Nf6, pawns a7, c6, c7, d6, e7, f7, g6, h7; White to move before 8.e5 Nd7,
-- Why: The line starts with 8.e5 Nd7 and 9.exd6 exd6, so the knight is still on f6 and Black still has the e7 pawn (the list had the knight on d7 already and no e pawn).
+- After: Nf6, pawns a7, c6, d6, e7, f7, g6, h7; White to move before 8.e5 Nd7,
+- Why: The line starts with 8.e5 Nd7 and 9.exd6 exd6, so the knight is still on f6, Black still has the e7 pawn and there is no pawn on c7 (the c-pawn is on c6). With this the whole game score is legal. Checked against the game score (PGN).
+
+### U168.e22 · Position · source course
+
+- Before: White Ke1, Qd1, Ra1, Rh1, Bf1, Nc3, Nb6, pawns a2, b2, c2, e4, f2, g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Be7, Nc6, pawns a6, b7, d6, e5, f7, g7, h7;
+- After: White Ke1, Qd1, Ra1, Rh1, Bc4, Nb6, Nd5, pawns a2, b2, c3, e4, f2, g2, h2; Black Kg8, Qd8, Rb8, Rf8, Be6, Be7, Nc6, pawns a6, b7, d6, e5, f7, g7, h7;
+- Why: The list did not match the position after 15...O-O (it had Black uncastled, the white bishop on f1 and no knight on d5), so 16.O-O and 22...Bxd5 could not be played. The pieces are now as in the game. Checked against the game score (PGN).
 
 ## U170
 
@@ -705,11 +819,11 @@ Corrections: **139** in **69** lessons.
 - After: Black Kg8, Qc7, Ra8, Rf8,
 - Why: Black has castled: Bxh7+ is a check only with the king on g8, and 13...Rfe8 needs e8 to be empty.
 
-### U185.e21 · Line · source course
+### U185.e21 · Position · source course
 
-- Before: 22.Re1 Qxa2 23.Nh8+ Kf8 24.Qg6 Rxh8 25.Qxg7+ Ke8 26.Rxe6+ Kd8 27.Rxd6+ Kc8 28.Rc6+ Kd8 29.Qc7+ Ke8 30.Re6+ Kf8 31.Qg7#
-- After: 22.O-O-O, and Stockfish rates the position level. The score in the course goes on with 22.Re1, which cannot be played with the white king on e1, so the rest of the game (the mate on g7) is left out.
-- Why: The moves up to 21...Qc4 are legal (with Black castled, see the Position). 22.Re1 is impossible with the king on e1, and the printed mate depends on that rook on the e-file. Stockfish: after 22.O-O-O the position is level, so the mating finish cannot be shown from this board.
+- Before: White Ke1, Qd1,
+- After: White Kg1, Qd1,
+- Why: White had castled too: 22.Re1 in the game needs the king off e1. With the king on g1 the whole game score, with the mate, is legal. Checked against the game score (PGN).
 
 ## U189
 
@@ -727,11 +841,17 @@ Corrections: **139** in **69** lessons.
 - After: White Kg1, Qc2, Rd1, Rf1,
 - Why: White has castled: the line plays 16.Kg2, which needs the king on g1.
 
-### U190.e9 · Line · source course
+### U190.e9 · Position · source course
 
-- Before: Bb4 17.Bxe4 fxe4 18.Rh1 Qh5 19.f3 Qg6 20.Kf1 e5 21.dxe5 Rxf4 22.gxf4 Qg3 23.Nxe4 dxe4 24.Rxd7 Bc5 25.e3 Qxf3+ 26.Qf2 Qxh1+ 27.Ke2 Qh3 28.f5 Qg4+ 29.Kd2 Rf8 30.e6 Qxf5 31.Qxf5 Rxf5 32.Rxb7 Rf2+ 33.Ke1 Rf6 34.b4 Bxe3 35.Ke2 Bg1 36.e7 Kf7 37.e8=Q+ Kxe8 38.Rxg7 Rg6 39.Rxh7 Bd4 40.c5 Rg2+ 41.Kf1 Rf2+ 42.Ke1 e3
-- After: and Stockfish rates White about six points better. The score in the course goes on with 16...Bb4, which cannot be played (Black has no dark-squared bishop), so the rest of the game is left out.
-- Why: Black has only the light-squared bishop on c8, so 16...Bb4 and 24...Bc5 are impossible and the rest of the score cannot be played. The moves up to 16.Kg2 are legal and are kept.
+- Before: pawns b3, c4, d4, e2,
+- After: pawns a2, b3, c4, d4, e2,
+- Why: The white a-pawn was missing from the list. Checked against the game score (PGN).
+
+### U190.e9 · Position · source course
+
+- Before: Qh5, Rf8, Bc8,
+- After: Qh5, Ra8, Rf8, Bc8, Be7,
+- Why: Black still has the rook a8 and the dark-squared bishop on e7 (16...Bb4 is played with it); both were missing, so the game could not go on. With them the whole game score is legal. Checked against the game score (PGN).
 
 ## U192
 
@@ -740,6 +860,14 @@ Corrections: **139** in **69** lessons.
 - Before: 1.h3+ Kxg3 2.Rd3+ Qf3 3.Rxf3#. The pawn checks on h3, the king takes the pawn on g3, and the rook checks on d3.
 - After: 1.h3+ Kf3 2.Rd3+ Ke4 3.Re3#. The pawn checks on h3, the king cannot take the pawn on g3 (the f2 pawn guards it) and goes to f3, and the rook checks on d3 and mates on e3.
 - Why: 1...Kxg3 is illegal because the pawn f2 guards g3. Stockfish gives mate in three with 1.h3+ Kf3 2.Rd3+ Ke4 3.Re3 mate.
+
+## U193
+
+### U193.e10 · Position · source course
+
+- Before: 22.Rf3 Qxf3 23.gxf3 Bxc3 24.Rxd8 Rxd8 25.f4.
+- After: 22.Rf3 Qxf3 23.gxf3 Bxc3 24.Rxd8 Rxd8 25.f4. FEN 3r4/pp3k2/2p1n1pp/P7/1PQ2P2/2b5/5P1P/6K1 b - - 0 25
+- Why: The Position gave only the last moves, so no board could be built for the Line; the exact position after 25.f4 is added from the game. Checked against the game score (PGN).
 
 ## U205
 
@@ -818,6 +946,12 @@ Corrections: **139** in **69** lessons.
 - Before: White: Ka4, Rc2, pawn b4. Black: Kd5, Rb8. Black to move. The same position as EXAMPLE 1.
 - After: White: Ka4, Rc2, pawn b4. Black: Kd5, Ra8. White to move. The position of EXAMPLE 1 after 7...Ra8+.
 - Why: The line starts with White's 8.Kb3 and then 8...Rb8, so the black rook cannot already be on b8. It is the position after 7...Ra8+ of the first example of this game (the same game, the later moves).
+
+### U216.e1 · Position · source course
+
+- Before: rook a8;
+- After: rook a7;
+- Why: With the white rook on a8 the black king e8 would already be in check with White to move; the Philidor defence position has the rook on a7.
 
 ## U217
 
@@ -926,8 +1060,8 @@ Corrections: **139** in **69** lessons.
 ### U224.e27 · Position · source course
 
 - Before: White: Kg1, Rd7,
-- After: White: Kg1, Rd8,
-- Why: With the rook on d7 the black king g7 would be in check with White to move; on d8 the position is legal and so is the line.
+- After: White: Kg1, Rd1,
+- Why: With the rook on d7 the black king g7 would be in check with White to move. On d1 the position is legal and the whole line of this example and of the next one (which uses the same position) can be played; on d8 it would block 3...Rf8.
 
 ## U225
 
@@ -958,6 +1092,14 @@ Corrections: **139** in **69** lessons.
 - Before: 4.Qd6#. The knight is given on f5, the rook checks on g1, and the queen mates on d6.
 - After: 4.Qd6+ Kf7 5.Qf6#. The knight is given on f5, the rook checks on g1, and the queen checks on d6 and mates on f6.
 - Why: 4.Qd6+ is not mate: the king goes to f7. Stockfish: 4.Qd6+ Kf7 5.Qf6 mate.
+
+## U232
+
+### U232.e5 · Position · source course
+
+- Before: Capablanca led and a draw was enough for him.
+- After: Capablanca led and a draw was enough for him. The Line starts from the starting position (FEN rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1).
+- Why: The Position named no board, but the Line plays the opening from move 1.
 
 ## U233
 

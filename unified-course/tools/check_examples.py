@@ -38,6 +38,8 @@ SAN = (r"(?:O-O-O|O-O|0-0-0|0-0"
 TOK = re.compile(r"(?<![\w/=-])(?:(\d+)\s*\.(\s*\.\.\.?|\s*…)?\s*|(\.\.\.|…)\s*)?(" + SAN + r")([+#]{0,2})([!?]{0,2})(?![\w/-])")
 MATE_AFTER = re.compile(r"^\s*(?:,\s*)?(?:is\s+|gives\s+|-\s*)?(?:check)?mate\b(?!\s+(?:threat|next|in\b|on\b|soon|follows|comes))", re.I)
 MATE_IN = re.compile(r"(?<!threatened )(?<!threatens )(?<!threaten )(?<!threatening )\bmate in (\d+|one|two|three|four|five|six|seven)\b", re.I)
+VAR_START = re.compile(r'\s*(?:\d+\s*\.|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x?[a-h]?[1-8]|O-O)')
+REMARK = re.compile(r'\b(?:first|better|best|held|holds|threat\w*|instead|was|were|inaccuracy|mistake|blunder|idea|plan)\b', re.I)
 WORDN = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 BAD_WORDS = re.compile(r"\b(mistake|blunder|error|loses|losing|wrong|fails|failed|refut|trap|dubious|bad move|"
                        r"instead|not\b|tempting|natural move|why not|was it|greedy|hope|swindle)\w*", re.I)
@@ -111,6 +113,8 @@ def read_line(fen, text):
     last_end = None
     skip_before = False
     t = ' '.join(text.split())
+    # a bracket that is a remark ("(inaccuracy; 31...g6 held)", "(...Bb8 and ...Bd7 first)") is not a variation
+    t = re.sub(r'\(([^()]*)\)', lambda m: m.group(0) if VAR_START.match(m.group(1)) and not REMARK.search(m.group(1)) else ' ', t)
     for m in TOK.finditer(t):
         num, dots, lead_dots, san, marks, _ = m.groups()
         piece_move = san[0] in 'KQRBNO0' or 'x' in san or '-' in san

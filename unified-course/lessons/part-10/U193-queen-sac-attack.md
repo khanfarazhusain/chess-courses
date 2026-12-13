@@ -151,13 +151,12 @@
 ### Example 10 · the endgame after the queen goes `[C2 L49]`
 
 ```text
-  Position:  22.Rf3 Qxf3 23.gxf3 Bxc3 24.Rxd8 Rxd8 25.f4.
+  Position:  22.Rf3 Qxf3 23.gxf3 Bxc3 24.Rxd8 Rxd8 25.f4. FEN
+             3r4/pp3k2/2p1n1pp/P7/1PQ2P2/2b5/5P1P/6K1 b - - 0 25
   Line:      25...Rd4! 26.Qb3 Bxb4 27.h4 Rxf4 and White resigned (0-1); and
-             25.Qxc3 Rd1+ 26.Kg2 Nf4+ 27.Kg3 Ne2+ 28.Kh4 Nxc3 wins the
-             queen.
-  Idea:      The rook took the fourth rank, the loose b4 and f4 pawns
-             fell, and the knight fork was always in reserve (L49 p.7,
-             p.10).
+             25.Qxc3 Rd1+ 26.Kg2 Nf4+ 27.Kg3 Ne2+ 28.Kh4 Nxc3 wins the queen.
+  Idea:      The rook took the fourth rank, the loose b4 and f4 pawns fell, and
+             the knight fork was always in reserve (L49 p.7, p.10).
   Source:    Hannes Stefansson v Carlsen, European Team Championship 2007,
              round 3 (0-1)
 ```

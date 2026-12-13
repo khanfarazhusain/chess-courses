@@ -112,12 +112,14 @@
 ### Example 5 · Lasker picks the dull exchange `[C2 L2]`
 
 ```text
-  Position:  Lasker v Capablanca, St Petersburg 1914, the decisive game of
-             the final; Capablanca led and a draw was enough for him.
+  Position:  Lasker v Capablanca, St Petersburg 1914, the decisive game of the
+             final; Capablanca led and a draw was enough for him. The Line
+             starts from the starting position (FEN
+             rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1).
   Line:      Lasker chose the Exchange Variation of the Ruy Lopez, 1.e4 e5
-             2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.d4 exd4 6.Qxd4 Qxd4 7.Nxd4,
-             the driest structure on the board, and outplayed him from a
-             queenless middlegame; Capablanca resigned after 42.Nc5.
+             2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.d4 exd4 6.Qxd4 Qxd4 7.Nxd4, the
+             driest structure on the board, and outplayed him from a queenless
+             middlegame; Capablanca resigned after 42.Nc5.
   Idea:      The choice of the type of game was the preparation: the hat was
              chosen for the opponent, not for the position alone.
   Source:    Lasker v Capablanca, St Petersburg 1914

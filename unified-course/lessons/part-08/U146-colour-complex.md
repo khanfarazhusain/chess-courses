@@ -167,13 +167,13 @@
 
 ```text
   Position:  Kramnik v Vaganian, Horgen 1995, round 10, after 14...O-O. White:
-             Kg1, Qa4, Ra1, Rf1, Bc1, Nd2, pawns a3, b2, d4, e3, f4, g2, h2.
-             Black: Kg8, Qh4, Ra8, Rf8, Nb8, Bd6, pawns a7, c5, e4, e6, f5,
-             g7, h7. White to move, with most of Black's pawns on light
+             Kg1, Qa4, Ra1, Rf1, Bc1, Nd2, pawns a3, b2, c4, d4, e3, f4, g2,
+             h2. Black: Kg8, Qh4, Ra8, Rf8, Nb8, Bd6, pawns a7, b6, c6, e4, e6,
+             f5, g7, h7. White to move, with most of Black's pawns on light
              squares and White's bishop still on c1.
-  Line:      15.c5 bxc5 16.Nc4 Qe7 17.dxc5 Bxc5 18.b4 Bd6 19.Bb2 Bc7
-             20.Rfd1 c5 21.bxc5, and the c5 pawn goes for the second time to
-             put the bishop on the long dark diagonal.
+  Line:      15.c5 bxc5 16.Nc4 Qe7 17.dxc5 Bxc5 18.b4 Bd6 19.Bb2 Bc7 20.Rfd1 c5
+             21.bxc5, and the c5 pawn goes for the second time to put the
+             bishop on the long dark diagonal.
   Idea:      The pawn on c5 is offered twice, and what White buys is the b2
              diagonal and the c4 square for the knight.
   Source:    Kramnik v Vaganian, Horgen 1995, 1-0

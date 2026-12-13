@@ -78,21 +78,22 @@
 ### Example 4 · the sacrifice that also hits the queen `[C4 L2]`
 
 ```text
-  Position:  White Kg1, Qg4, Rc1, Re1, Bb3, Bd2, Ne5, pawns a2, b2, d4,
-             f2, g2, h2; Black Kg8, Qd6, Ra8, Rf8, Bf6, Bb5, Ne7, pawns
-             a6, b7, e6, f7, g7, h7; White to move. The queen on d6 stands
-             on a square the knight reaches from f7.
-  Line:      1.d4 d5 2.Nf3 e6 3.c4 dxc4 4.e3 c5 5.Bxc4 a6 6.O-O Nf6
-             7.Bb3 cxd4 8.exd4 Nc6 9.Nc3 Be7 10.Bg5 O-O 11.Rc1 Nd5
-             12.Be3 Nxc3 13.Rxc3 Nb4 14.Ne5 Nd5 15.Rc1 Bd7 16.Qg4 Bb5
-             17.Bh6 Bf6 18.Rfe1 Ne7 19.Bd2 Qd6 20.Nxf7 Rxf7 21.Rxe6
-             Qd7 22.Rxf6 Qxg4 23.Rxf7 Kh8 24.Rxe7 Rc8 25.Rxc8+ Qxc8
-             26.d5 and Black resigned.
-  Idea:      The sacrifice came with a tempo on the queen: while she
-             stepped aside White took e6 and the f6 bishop, so a knight
-             bought two pawns and a bishop and the e-file.
-  Source:    Shakhriyar Mamedyarov v Andrei Kharlov, Russian Club Cup,
-             2006, 1-0
+  Position:  The Line gives the whole game from the starting position (FEN
+             rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). After
+             19...Qd6: White Kg1, Qg4, Rc1, Re1, Bb3, Bd2, Ne5, pawns a2, b2,
+             d4, f2, g2, h2; Black Kg8, Qd6, Ra8, Rf8, Bf6, Bb5, Ne7, pawns a6,
+             b7, e6, f7, g7, h7; White to move. The queen on d6 stands on a
+             square the knight reaches from f7.
+  Line:      1.d4 d5 2.Nf3 e6 3.c4 dxc4 4.e3 c5 5.Bxc4 a6 6.O-O Nf6 7.Bb3 cxd4
+             8.exd4 Nc6 9.Nc3 Be7 10.Bg5 O-O 11.Rc1 Nd5 12.Be3 Nxc3 13.Rxc3 Nb4
+             14.Ne5 Nd5 15.Rc1 Bd7 16.Qg4 Bb5 17.Bh6 Bf6 18.Rfe1 Ne7 19.Bd2 Qd6
+             20.Nxf7 Rxf7 21.Rxe6 Qd7 22.Rxf6 Qxg4 23.Rxf7 Kh8 24.Rxe7 Rc8
+             25.Rxc8+ Qxc8 26.d5 and Black resigned.
+  Idea:      The sacrifice came with a tempo on the queen: while she stepped
+             aside White took e6 and the f6 bishop, so a knight bought two
+             pawns and a bishop and the e-file.
+  Source:    Shakhriyar Mamedyarov v Andrei Kharlov, Russian Club Cup, 2006,
+             1-0
 ```
 
 ### Example 5 · Rxc5 and the e-file `[C4 L74]`

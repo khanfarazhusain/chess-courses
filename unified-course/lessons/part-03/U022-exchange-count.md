@@ -139,12 +139,14 @@
 ### Example 8 · the square was the whole profit `[C3 L20]`
 
 ```text
-  Position:  The same game, after 30.Rc7. White: Kg1, Qa3, Rc7, Bf6, pawns
-             a2, d4, e5, f2, g2. Black: Ke8, Qe6, Ra8, Rg8, pawns a7, b7,
-             f7, h5, h7. Black resigned here.
+  Position:  The same game, before 25.Rxd5+ (FEN
+             r5r1/pp1k1p1p/4bBp1/2RpPp1P/1q1P4/5Q2/P4PP1/4R1K1 w - - 0 25).
+             After 30.Rc7 the position is: White: Kg1, Qa3, Rc7, Bf6, pawns a2,
+             d4, e5, f2, g2. Black: Ke8, Qe6, Ra8, Rg8, pawns a7, b7, f7, h5,
+             h7. Black resigned here.
   Line:      25.Rxd5+ Ke8 26.Rc1 Bxd5 27.Qxd5 Qb6 28.Qf3 gxh5 29.Qa3 Qe6
-             30.Rc7, and the rook on the seventh rank and the bishop on f6
-             are the two pieces the position was built around.
+             30.Rc7, and the rook on the seventh rank and the bishop on f6 are
+             the two pieces the position was built around.
   Idea:      White gave a pawn on move 4 and finished with a rook on the
              seventh and a bishop on f6, which is what the guards on the
              central square had bought.

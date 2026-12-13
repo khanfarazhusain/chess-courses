@@ -62,14 +62,16 @@
 
 ```text
   Position:  Rubinstein v Yates, Bad Pistyan 1912, round 10, after 10...c5.
-             White: Ke1, Qd1, Rc1, Rh1, Bg5, Bf1, Ne5, Nc3, pawns a2, b2,
-             d4, e3, f4, g2, h2. Black: Kg8, Qd8, Ra8, Rf8, Bb7, Be7, Nd7,
-             Nf6, pawns a7, b6, c5, d5, f7, g7, h7. No black pawn attacks
-             e5, and the pawns on d4 and f4 both defend it.
-  Line:      11.Bd3 Ne4 12.Bxe4 dxe4 13.Bxe7 Qxe7 14.Nxd7 cxd4 15.Nxf8:
-             the knight that stood on e5 ends the sequence by taking a rook.
-  Idea:      The square was chosen because no pawn could ever come to it,
-             and the pawn on f4 is what made it a post rather than a visit.
+             White: Ke1, Qd1, Rc1, Rh1, Bg5, Bf1, Ne5, Nc3, pawns a2, b2, d4,
+             e3, f4, g2, h2. Black: Kg8, Qd8, Ra8, Rf8, Bb7, Be7, Nd7, Nf6,
+             pawns a7, b6, c5, d5, f7, g7, h7. No black pawn attacks e5, and
+             the pawns on d4 and f4 both defend it. FEN
+             r2q1rk1/pb1nbppp/1p3n2/2ppN1B1/3P1P2/2N1P3/PP4PP/2RQKB1R w K - 0
+             11
+  Line:      11.Bd3 Ne4 12.Bxe4 dxe4 13.Bxe7 Qxe7 14.Nxd7 cxd4 15.Nxf8: the
+             knight that stood on e5 ends the sequence by taking a rook.
+  Idea:      The square was chosen because no pawn could ever come to it, and
+             the pawn on f4 is what made it a post rather than a visit.
   Source:    Rubinstein v Yates, Bad Pistyan 1912, 1-0
 ```
 

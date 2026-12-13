@@ -130,20 +130,19 @@
 ### Example 6 · the trade that fixes his pawn `[C4 L6]`
 
 ```text
-  Position:  White Kf1, Qc2, Re1, Re5, Bc1, Nc3, pawns a2, b2, d4, f2,
-             g2, h2; Black Kg8, Qa5, Bb5, Rc8, Rd8, Nf6, pawns a7, b7,
-             e6, f7, g7, h6; Black to move after 23.Ne2, 28 points each.
-             White's d4 pawn is isolated and his rook stands on e5.
-  Line:      23...Rd5 24.Rxd5 cxd5 25.Qd2 Nf5 26.b3 h5 27.h3 h4 28.Qd3
-             Rc6 29.Kf1 g6 30.Qb1 Qb4 31.Kg1 a5 32.Qb2 a4 33.Qd2 Qxd2
-             34.Rxd2 axb3 35.axb3 Rb6 36.Rd3 Ra6 37.g4 hxg3 38.fxg3 Ra2
-             39.Nc3 Rc2 40.Nd1 Ne7 41.Ne3 Rc1+ 42.Kf2 Nc6 and Black won
-             at move 68.
-  Idea:      Here the trade was taken by the side with fewer files: the
-             c6 pawn recaptured on d5 and stood on the square in front of
-             White's isolated pawn, which never advanced again.
-  Source:    Emanuel Lasker v Jose Raul Capablanca, World Championship,
-             1921, 0-1
+  Position:  White Kg1, Qc2, Rd1, Re5, Ne2, pawns a2, b2, d4, f2, g2, h2; Black
+             Kg8, Qb6, Rc8, Rd8, Ne7, pawns a7, c6, e6, f7, g7, h6; Black to
+             move after 23.Ne2, 28 points each. White's d4 pawn is isolated and
+             his rook stands on e5.
+  Line:      23...Rd5 24.Rxd5 cxd5 25.Qd2 Nf5 26.b3 h5 27.h3 h4 28.Qd3 Rc6
+             29.Kf1 g6 30.Qb1 Qb4 31.Kg1 a5 32.Qb2 a4 33.Qd2 Qxd2 34.Rxd2 axb3
+             35.axb3 Rb6 36.Rd3 Ra6 37.g4 hxg3 38.fxg3 Ra2 39.Nc3 Rc2 40.Nd1
+             Ne7 41.Ne3 Rc1+ 42.Kf2 Nc6 and Black won at move 68.
+  Idea:      Here the trade was taken by the side with fewer files: the c6 pawn
+             recaptured on d5 and stood on the square in front of White's
+             isolated pawn, which never advanced again.
+  Source:    Emanuel Lasker v Jose Raul Capablanca, World Championship, 1921,
+             0-1
 ```
 
 ### Example 7 · f4 and the open g-file `[C4 L71]`

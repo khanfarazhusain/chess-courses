@@ -136,44 +136,46 @@
 ### Example 7 · the exchange that won points and lost pawns `[C4 L1]`
 
 ```text
-  Position:  White Kg1, Qd2, Re1, Rf1, Bd3, Ng3, pawns a2, b3, e5, f4,
-             g4, h3; Black Kg8, Qe6, Ra8, Rf8, Nd7, Nd5, pawns b7, b5,
-             c6, d4, g6, h6; Black to move. Material is level at 31
+  Position:  The Line gives the whole game from the starting position (FEN
+             rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). After
+             23.Ng3 the position is: White Kg1, Qd2, Re1, Rf1, Bd3, Ng3, pawns
+             a2, b3, e5, f4, g4, h3; Black Kg8, Qe6, Ra8, Rf8, Nd7, Nd5, pawns
+             b7, b5, c6, d4, g6, h6; Black to move. Material is level at 31
              points each.
-  Line:      1.e4 e5 2.Bc4 Bc5 3.c3 Nf6 4.d4 exd4 5.cxd4 Bb6 6.Nc3 O-O
-             7.Nge2 c6 8.Bd3 d5 9.e5 Ne8 10.Be3 f6 11.Qd2 fxe5 12.dxe5
-             Be6 13.Nf4 Qe7 14.Bxb6 axb6 15.O-O Nd7 16.Nxe6 Qxe6 17.f4
-             Nc7 18.Rae1 g6 19.h3 d4 20.Ne4 h6 21.b3 b5 22.g4 Nd5 23.Ng3
-             Ne3 24.Rxe3 dxe3 25.Qxe3 Rxa2 26.Re1 Qxb3 27.Qe4 Qe6 28.f5
-             gxf5 29.gxf5 Qd5 30.Qxd5+ cxd5 31.Bxb5, and the pair on e5
-             and f5 decided.
-  Idea:      The sacrifice was level on paper and left Black three points
-             up, but his five pawns were split into a doubled pair and
-             three single pawns, while White's e5 and f5 were connected
-             and passed; the pawn count, not the material count, decided.
+  Line:      1.e4 e5 2.Bc4 Bc5 3.c3 Nf6 4.d4 exd4 5.cxd4 Bb6 6.Nc3 O-O 7.Nge2
+             c6 8.Bd3 d5 9.e5 Ne8 10.Be3 f6 11.Qd2 fxe5 12.dxe5 Be6 13.Nf4 Qe7
+             14.Bxb6 axb6 15.O-O Nd7 16.Nxe6 Qxe6 17.f4 Nc7 18.Rae1 g6 19.h3 d4
+             20.Ne4 h6 21.b3 b5 22.g4 Nd5 23.Ng3 Ne3 24.Rxe3 dxe3 25.Qxe3 Rxa2
+             26.Re1 Qxb3 27.Qe4 Qe6 28.f5 gxf5 29.gxf5 Qd5 30.Qxd5+ cxd5
+             31.Bxb5, and the pair on e5 and f5 decided.
+  Idea:      The sacrifice was level on paper and left Black three points up,
+             but his five pawns were split into a doubled pair and three single
+             pawns, while White's e5 and f5 were connected and passed; the pawn
+             count, not the material count, decided.
   Source:    Francois Andre Philidor v NN, 1749, 1-0
 ```
 
 ### Example 8 · the pawn move that accepts a backward pawn `[C4 L1]`
 
 ```text
-  Position:  White Ke1, Qd1, Ra1, Rh1, Bc1, Be2, Nc3, Nd4, pawns a2, b2,
-             c2, e4, f2, g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nb8,
-             Nf6, pawns a6, b7, d6, e7, f7, g7, h7; Black to move. The
-             d-file is open and Black's d6 pawn stands on it, backward.
-  Line:      1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5
-             7.Nb3 Be6 8.O-O Nbd7 9.f4 Qc7 10.f5 Bc4 11.a4 Be7 12.Be3
-             O-O 13.a5 b5 14.axb6 Nxb6 15.Bxb6 Qxb6+ 16.Kh1 Bb5 17.Bxb5
-             axb5 18.Nd5 Nxd5 19.Qxd5 Ra4, and Black won. The alternative
-             6...e6 keeps the pawn chain whole and leaves the f8 bishop
-             with e7 as its only square.
-  Idea:      The same count that condemned the sacrifice in the first
-             example recommends 6...e5 here: the pawn move makes d6
-             backward and d5 a hole, but it attacks the d4 knight, clears
-             e7 for the f8 bishop and gains the centre, so the squares it
-             buys are worth the pawn it fixes.
-  Source:    Wolfgang Unzicker v Robert James Fischer, Varna Olympiad,
-             1962, 0-1
+  Position:  The Line gives the whole game from the starting position (FEN
+             rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1). After
+             6.Be2: White Ke1, Qd1, Ra1, Rh1, Bc1, Be2, Nc3, Nd4, pawns a2, b2,
+             c2, e4, f2, g2, h2; Black Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nb8, Nf6,
+             pawns a6, b7, d6, e7, f7, g7, h7; Black to move. The d-file is
+             open and Black's d6 pawn stands on it, backward.
+  Line:      1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 e5 7.Nb3 Be6
+             8.O-O Nbd7 9.f4 Qc7 10.f5 Bc4 11.a4 Be7 12.Be3 O-O 13.a5 b5
+             14.axb6 Nxb6 15.Bxb6 Qxb6+ 16.Kh1 Bb5 17.Bxb5 axb5 18.Nd5 Nxd5
+             19.Qxd5 Ra4, and Black won. The alternative 6...e6 keeps the pawn
+             chain whole and leaves the f8 bishop with e7 as its only square.
+  Idea:      The same count that condemned the sacrifice in the first example
+             recommends 6...e5 here: the pawn move makes d6 backward and d5 a
+             hole, but it attacks the d4 knight, clears e7 for the f8 bishop
+             and gains the centre, so the squares it buys are worth the pawn it
+             fixes.
+  Source:    Wolfgang Unzicker v Robert James Fischer, Varna Olympiad, 1962,
+             0-1
 ```
 
 ### Example 9 · the knight goes to e4 `[C6 L102]`
