@@ -157,29 +157,39 @@ function homeLearnCard() {
 
 /* ================= SETTINGS (Practice is in practice/practice.js, Play is in play/play.js) ================= */
 function vSettings() {
-  const r = S.opt.round || 20;
-  main.innerHTML = `<div class="stack">` + tabHero('t-settings', '⚙', 'Your app', 'Settings', 'Revision and your data') + `
-  <section class="card"><div class="chead"><h2>🔁 Revision</h2></div>
-    <p class="muted small">Cards per revision round. Smaller rounds are easier to fit into a busy day; the schedule stays the same.</p>
-    <div class="seg">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div></section>
-  <section class="card"><div class="chead"><h2>🔓 Lessons</h2></div>
-    <label class="tgl"><span><b>Unlock all lessons</b><small>Open any lesson without passing the one before it. Stars, tests and revision work the same.</small></span>
+  const r = S.opt.round || 20, rk = rankOf(P.elo);
+  const head = (ic, t, sub, id, c) => `<div class="sgh" id="${id}"><span class="sgi" style="background:${c}">${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
+  const jumps = [['sg-look', '🎨', 'Look'], ['sg-sound', '🔊', 'Sound'], ['sg-learn', '🎓', 'Learning'], ['sg-off', '📶', 'Offline'], ['sg-data', '💾', 'Backup'], ['sg-eng', '♟', 'Engines']];
+  main.innerHTML = `<div class="stack settings">
+  <section class="sprof"><div class="sptop"><span class="spav">♞</span><div class="spnm">
+      <input id="pname" maxlength="24" placeholder="Your name" value="${esc(P.name || '')}" aria-label="Your name" autocomplete="off">
+      <span class="rank">${rk[1]} ${esc(rk[2])} · ~${fmt(P.elo)}</span></div></div>
+    <div class="spbtn"><button data-go="home">📊 My progress</button><button data-go="play">♟ Play a game</button></div></section>
+  <div class="sjump">${jumps.map(([id, ic, t]) => `<button data-jump="${id}">${ic} ${t}</button>`).join('')}</div>
+  ${window.Board ? Board.settingsHTML() : ''}
+  <section class="sgrp sg-peach">${head('🎓', 'Learning', 'Revision and how lessons unlock', 'sg-learn', '#7E57C2')}
+    <div class="srow"><span>🔁 Cards per revision round<small>Smaller rounds fit a busy day; the schedule stays the same.</small></span></div>
+    <div class="sseg wide4">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div>
+    <label class="srow stog"><span>Unlock all lessons<small>Open any lesson without passing the one before it. Stars, tests and revision work the same.</small></span>
       <input type="checkbox" id="unlockall" ${P.unlockAll ? 'checked' : ''}><i aria-hidden="true"></i></label></section>
-  <section class="card"><div class="chead"><h2>📶 Offline</h2></div>
-    <p class="muted small">Lessons are saved on the phone when you open them. Save all 234 now (about 6 MB) to study and revise without internet.</p>
-    <button class="btn ghost wide" data-set="offline">Save the whole course offline</button><p class="muted small" id="offmsg"></p></section>
-  <section class="card"><div class="chead"><h2>💾 Your progress</h2></div>
-    <p class="muted small">Progress lives only on this device. Save a backup file now and then, and load it on a new phone.</p>
-    <button class="btn ghost wide" data-set="export">Save backup file</button>
-    <label class="btn ghost wide filebtn">Load backup file<input type="file" accept=".json,application/json" id="impfile" hidden></label>
-    <button class="btn danger wide" data-set="reset">Reset all progress</button></section>
-  <section class="card"><div class="chead"><h2>♟ Chess engines</h2></div>
-    <p class="muted small">Computer opponents that run on this phone. Stockfish is very strong; Patricia is strong and aggressive; Lc0 is very strong but plays like an engine, not a human; Maia-3 plays like a human of the rating you choose; DSC plays like a strong club or master player; chess-autocomplete guesses the next move a human would play from the whole game so far. Each one downloads once, when you first need it.</p>
+  <section class="sgrp sg-mint">${head('📶', 'Offline', 'Study without internet', 'sg-off', '#2A7A51')}
+    <p class="sp">Lessons are saved on the phone when you open them. Save all 234 now (about 6 MB) to study and revise without internet.</p>
+    <button class="btn ghost wide" data-set="offline">Save the whole course offline</button><p class="sp" id="offmsg"></p></section>
+  <section class="sgrp sg-sand">${head('💾', 'Backup your progress', 'Progress lives only on this device', 'sg-data', '#D9A21B')}
+    <p class="sp">Save a backup file now and then, and load it on a new phone.</p>
+    <div class="s2btn"><button class="btn main" data-set="export">Save backup file</button>
+    <label class="btn ghost filebtn">Load backup<input type="file" accept=".json,application/json" id="impfile" hidden></label></div></section>
+  <section class="sgrp sg-blue">${head('♟', 'Chess engines', 'Computer opponents on this phone', 'sg-eng', '#3B5BA9')}
+    <p class="sp">Stockfish is very strong; Patricia is strong and aggressive; Lc0 is very strong but plays like an engine, not a human; Maia-3 plays like a human of the rating you choose; DSC plays like a strong club or master player; chess-autocomplete guesses the next move a human would play from the whole game so far. Each one downloads once, when you first need it.</p>
     <div id="engines"></div>
     <a class="btn ghost wide" href="engines/test.html">Test the engines</a></section>
-  <section class="card"><div class="chead"><h2>📜 Licences and source code</h2></div>
-    <p class="muted small">${window.EngineUI ? EngineUI.licenceHtml('') : ''}</p></section></div>`;
+  <section class="sgrp sg-lilac">${head('📜', 'Licences and source code', 'Engines, pieces and sounds', 'sg-lic', '#6B7280')}
+    <p class="sp">${window.EngineUI ? EngineUI.licenceHtml('') : ''} Board pieces and move sounds come from the 64 Squares app.</p></section>
+  <section class="sgrp sg-danger">${head('⚠️', 'Danger zone', 'This cannot be undone. Save a backup first.', 'sg-reset', '#C0492F')}
+    <button class="btn ghost wide" data-set="reset">Reset all progress</button></section>
+  <div class="sfoot"><span class="sflogo">♞</span><b>Chess Course: Learn &amp; Play Chess</b><small>Progress is saved on this device.</small></div></div>`;
   if (window.EngineUI) EngineUI.mount(document.getElementById('engines'));
+  document.getElementById('pname').addEventListener('change', e => { P.name = e.target.value.trim().slice(0, 24); save(); });
   document.getElementById('unlockall').addEventListener('change', e => { P.unlockAll = e.target.checked; save(); toast(P.unlockAll ? 'All lessons are open' : 'Lessons open in order again'); });
   const f = document.getElementById('impfile');
   f.addEventListener('change', () => { const file = f.files[0]; if (!file) return; file.text().then(t => {
@@ -188,6 +198,8 @@ function vSettings() {
     P = load(); S = loadSrs(); toast('Backup loaded'); render(); }).catch(() => toast('That file is not a Chess Course backup')); });
 }
 function settingsClick(e) {
+  const j = e.target.closest('[data-jump]'); if (j) { const el = document.getElementById(j.dataset.jump); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); return true; }
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return true; }
   const r = e.target.closest('[data-round]'); if (r) { S.opt.round = +r.dataset.round; saveSrs(); render(); return true; }
   const s = e.target.closest('[data-set]'); if (!s) return false;
   const what = s.dataset.set;

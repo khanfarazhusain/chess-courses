@@ -110,6 +110,7 @@
     G.moves.push(m.from + m.to + (m.promotion || ''));
     G.fens.push(ch.fen());
     sel = promo = null;
+    if (window.Board) { Board.moveSound(m, ch.in_check()); if (byEngine) Board.say(m, ch.in_check(), ch.in_checkmate()); }
     checkEnd(); saveP(); draw();
     if (!byEngine) think();
     return m;
@@ -129,6 +130,7 @@
   function finish(result, why) {
     G.result = result; G.why = why; tok++; thinking = false;
     const score = result === '1/2-1/2' ? 0.5 : (result === '1-0') === (G.color === 'w') ? 1 : 0;
+    if (window.Board) setTimeout(() => Board.sound(score === 1 ? 'win' : score === 0.5 ? 'stale' : 'lose'), 500);
     const enough = G.moves.length >= 10;                 // very short games give no rating or XP
     const rated = G.rated && !G.undos && enough;
     const before = myElo(); let after = before;
@@ -241,11 +243,16 @@
       if (king === sq) cls.push('chk');
       const co = (f === 0 ? `<em class="rk">${rank}</em>` : '') + (r === 7 ? `<em class="fl">${file}</em>` : '');
       const name = p ? ` ${p.color === 'w' ? 'white' : 'black'} ${{ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[p.type]}` : '';
-      h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${name}">${co}${p ? `<span class="pc ${p.color}">${GL[p.type]}</span>` : ''}</button>`;
+      h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${name}">${co}${p ? `<span class="pc ${p.color} p-${p.type.toUpperCase()}" aria-hidden="true"></span>` : ''}</button>`;
     }
     return h;
   }
-  function paint() { const b = document.getElementById('pboard'); if (b) b.innerHTML = squaresHTML(); }
+  // the last move and the position, so board/board.js can slide the piece once
+  const lastAttrs = () => { const last = G.moves[G.moves.length - 1]; return last ? { mv: last.slice(0, 4), pos: ch.fen().split(' ')[0] } : { mv: '', pos: '' }; };
+  function paint() {
+    const b = document.getElementById('pboard'); if (!b) return;
+    const a = lastAttrs(); b.dataset.mv = a.mv; b.dataset.pos = a.pos; b.innerHTML = squaresHTML();
+  }
 
   function material(color) {      // captured pieces shown next to each player, plus the point lead
     const cnt = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
@@ -297,14 +304,14 @@
   function gameHTML() {
     const fl = flipped(), top = fl ? 'w' : 'b', bot = fl ? 'b' : 'w';
     const promoBox = promo ? `<div class="ppromo" role="dialog" aria-label="Promote to"><span>Promote to</span>${['q', 'r', 'b', 'n'].map(x =>
-      `<button class="pc ${G.color}" data-pa="promo" data-p="${x}" aria-label="${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[x]}">${GL[x]}</button>`).join('')}<button class="pcx" data-pa="promo-x" aria-label="Cancel">✕</button></div>` : '';
+      `<button class="pc ${G.color} p-${x.toUpperCase()}" data-pa="promo" data-p="${x}" aria-label="${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[x]}"></button>`).join('')}<button class="pcx" data-pa="promo-x" aria-label="Cancel">✕</button></div>` : '';
     const over = !!G.result;
     return `<div class="stack play">
       <div class="pgame">
         ${barHTML(top, top !== G.color)}
-        <div class="pbwrap"><div class="board tap pboard ${myTurn() && !promo ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board">${squaresHTML()}</div>${promoBox}</div>
+        <div class="pbwrap"><div class="board tap pboard ${myTurn() && !promo ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
         ${barHTML(bot, bot !== G.color)}
-        <div id="pstatus">${statusText()}</div>
+        <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
         <div class="pbtns">
           ${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
             : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
@@ -454,9 +461,9 @@
     if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
     e.preventDefault();
     if (!drag.ghost) {
-      const b = document.getElementById('pboard'), size = b.getBoundingClientRect().width / 8, p = ch.get(drag.sq);
-      const g = document.createElement('div'); g.className = `pghost pc ${p.color}`; g.textContent = GL[p.type];
-      g.style.fontSize = (size * 0.9) + 'px'; g.style.width = g.style.height = size + 'px';
+      const b = document.getElementById('pboard'), p = ch.get(drag.sq); let size = b.getBoundingClientRect().width / 8;
+      const g = document.createElement('div'); g.className = `pghost pc ${p.color} p-${p.type.toUpperCase()}`;
+      g.style.width = g.style.height = (size * 1.15) + 'px'; size *= 1.15;
       document.body.appendChild(g); drag.ghost = g; drag.size = size;
       const from = b.querySelector(`[data-sq="${drag.sq}"] .pc`); if (from) from.style.opacity = '.25';
     }
@@ -468,7 +475,8 @@
     if (d.ghost) {
       d.ghost.remove();
       const to = sqAt(e.clientX, e.clientY);
-      if (!(to && to !== d.sq && tryMove(d.sq, to))) paint();
+      if (window.Board) Board.skipAnim();          // the piece was dragged there: no slide
+      if (!(to && to !== d.sq && tryMove(d.sq, to))) { if (window.Board) Board.skipAnim(false); paint(); }
       return;
     }
     // a tap
