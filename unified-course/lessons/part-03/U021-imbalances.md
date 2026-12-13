@@ -85,14 +85,14 @@
 ### Example 4 · the knight takes on f7 to reach d5 `[C4 L24]`
 
 ```text
-  Position:  White Kg1, Qc2, Rd1, Rd2, Bf3, Bg3, Nc3, Ng5, pawns a3, b2,
-             e3, f2, g2, h4; Black Kg8, Qb7, Ra8, Rd8, Bc6, Be7, Nf6, Ng6,
-             pawns a7, c5, d5, f7, g7, h7; White to move, 37 points each.
-  Line:      21.Nxf7 Kxf7 22.Nxd5 Nf8 23.Nxf6 g6 24.Qf4 Ne6 25.Bxc6 Qxc6
+  Position:  White Kg1, Qc2, Rd1, Rd2, Bf3, Bg3, Nc3, Ng5, pawns a3, b2, e3,
+             f2, g2, h4; Black Kg8, Qb7, Ra8, Rd8, Bc6, Be7, Nf6, Ng6, pawns
+             a7, c5, d5, f7, g7, h7; White to move, 37 points each.
+  Line:      21.Nxf7 Kxf7 22.Nxd5 Nf8 23.Nxf6 g6 24.Qc4+ Ne6 25.Bxc6 Qxc6
              26.Qe4 Bxf6 27.Qxc6 and Black resigned.
-  Idea:      A knight went for the f7 pawn, the king had to take it, and
-             the second knight then took d5: 37 against 36, then 34 against
-             35, and the queen on c6 fell eight points later.
+  Idea:      A knight went for the f7 pawn, the king had to take it, and the
+             second knight then took d5: 37 against 36, then 34 against 35, and
+             the queen on c6 fell eight points later.
   Source:    Lajos Portisch v Boris Gulko, World Cup, 1991, 1-0
 ```
 

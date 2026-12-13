@@ -337,17 +337,15 @@
 ### Example 20 · The rook on e8 `[C10 L138]`
 
 ```text
-  Position:  White: Kf1, Qd3, Ra1, Rh1, Bc1, Bc4, Nc3, Nf3, pawns a2,
-        b2, c2, d4, e4, g2, h2. Black: Ke8, Qe7, Ra8, Rh8, Bb6, Bc8,
-        Nb8, Nf6, pawns a7, b7, c7, d7, f4, f7, g7, h7. White to move
-        after e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qe7 Nc3 Nf6
-        Qd3.
+  Position:  White: Kf1, Qd3, Ra1, Rh1, Bc1, Bc4, Nc3, Nf3, pawns a2, b2, c2,
+             d4, e4, g2, h2. Black: Ke8, Qe7, Ra8, Rh8, Bb6, Bc8, Nb8, Nf6,
+             pawns a7, b7, c7, d7, f4, f7, g7, h7. Black to move after e4 e5 f4
+             exf4 Bc4 Qh4+ Kf1 Bc5 d4 Bb6 Nf3 Qe7 Nc3 Nf6 Qd3.
   Line:      c6 Bxf4 d5 exd5 0-0
-  Idea:      Black played 7...Qe7 and the queen had to move three
-        times. 15.Qd3, 16.Bxf4 and 17.exd5 develop with tempo, and
-        Black castles into the e-file with the white rook coming.
-  Source:    Transcript 138; the same game, game 2 of the course
-        resource.
+  Idea:      Black played 7...Qe7 and the queen had to move three times.
+             15.Qd3, 16.Bxf4 and 17.exd5 develop with tempo, and Black castles
+             into the e-file with the white rook coming.
+  Source:    Transcript 138; the same game, game 2 of the course resource.
 ```
 
 

@@ -80,16 +80,14 @@
 ### Example 4 · The bishop gives check on h6 `[C12 L32]`
 
 ```text
-  Position:  Schematic. White: king g1, rook d1, bishop d2, pawns f2, g2
-             and h2. Black: king f8, queen d5, pawns f7, g7 and h7. White
-             to move.
-  Line:      1. Bh6+ unblocks the rook d1, which now attacks the queen d5,
-             and the bishop gives check on the same move. Black must move
-             the king, and 2. Rxd5 wins the queen.
-  Idea:      The bishop's check means the enemy has no time for the
-             recapture.
-  Source:    Schematic, built here. The engine gives 1. Bh6+ about +8.5,
-             and the queen falls.
+  Position:  Schematic. White: king g1, rook d1, bishop d2, pawns f2, g2 and
+             h2. Black: king f8, queen d5, pawns f7, g6 and h7. White to move.
+  Line:      1. Bh6+ unblocks the rook d1, which now attacks the queen d5, and
+             the bishop gives check on the same move. Black must move the king,
+             and 2. Rxd5 wins the queen.
+  Idea:      The bishop's check means the enemy has no time for the recapture.
+  Source:    Schematic, built here. The engine gives 1. Bh6+ about +8.5, and
+             the queen falls.
 ```
 
 ### Example 5 · The same attack, the bishop on b4 `[C12 L32]`
@@ -108,11 +106,10 @@
 ### Example 6 · The unblocked rook hits a rook `[C12 L32]`
 
 ```text
-  Position:  Schematic. White: king g1, rook d1, bishop d2, pawns f2, g2
-             and h2. Black: king f8, rook d5, pawns f7, g7 and h7. White to
-             move.
-  Line:      1. Bh6+ Kg8 2. Rxd5 wins the rook d5. White was three points
-             up before the move and eight after it.
+  Position:  Schematic. White: king g1, rook d1, bishop d2, pawns f2, g2 and
+             h2. Black: king f8, rook d5, pawns f7, g6 and h7. White to move.
+  Line:      1. Bh6+ Kg8 2. Rxd5 wins the rook d5. White was three points up
+             before the move and eight after it.
   Idea:      The target does not have to be the queen.
   Source:    Schematic, built here. The engine gives 1. Bh6+ about +8.
 ```

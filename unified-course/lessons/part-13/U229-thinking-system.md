@@ -403,20 +403,20 @@
 ### Example 23 · Four defences of one pawn, and one choice `[C9 L1]`
 
 ```text
-  Position:  White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nd4, pawns a2, b2, c2, e4,
-        f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nb8, Nf6, pawns
-        a7, b7, d6, e7, f7, g7, h7. White to move, after 1.e4 c5 2.Nf3 d6
-        3.d4 cxd4 4.Nxd4 Nf6. Black attacks the e4 pawn.
+  Position:  White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nb1, Nd4, pawns a2, b2, c2,
+             e4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nb8, Nf6,
+             pawns a7, b7, d6, e7, f7, g7, h7. White to move, after 1.e4 c5
+             2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6. Black attacks the e4 pawn.
   Line:      5.Nc3. The other defences of e4 are 5.Bd3, 5.f3 and 5.Qf3. 5.Qf3
-        brings the queen out too early and invites an attack with tempo.
-        5.f3 is a pawn move that does not develop a piece. 5.Bd3 leaves
-        the knight on b1 asleep while the bishop on f1 already covers a
-        long diagonal.
+             brings the queen out too early and invites an attack with tempo.
+             5.f3 is a pawn move that does not develop a piece. 5.Bd3 leaves
+             the knight on b1 asleep while the bishop on f1 already covers a
+             long diagonal.
   Idea:      Knowledge offers four legal defences. Only a fixed step, here
-        "improve the least active piece", turns them into one move.
+             "improve the least active piece", turns them into one move.
   Source:    resource 1.pdf, Lesson 1.1, Smirnov against Sudarkin. The position
-        and the move order 1.e4 to 5.Nc3 follow that text. A later lesson
-        on strategy may reuse this position.
+             and the move order 1.e4 to 5.Nc3 follow that text. A later lesson
+             on strategy may reuse this position.
 ```
 
 ### Example 24 · The exchange that opens a file for the opponent `[C9 L1]`

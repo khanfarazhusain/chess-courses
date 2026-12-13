@@ -165,16 +165,16 @@
 ### Example 9 · The pawn on d4 `[C10 L136]`
 
 ```text
-  Position:  White: Ke1, Qd1, Ra1, Rh1, Bb5, Bc1, Nc3, Nf3, pawns a2,
-        b2, c2, d4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8, Bf8,
-        Nc6, Ng8, pawns a7, b7, c5, d5, f7, g7, h7. White to move after
-        e4 c5 Nc3 e6 Nf3 d5 Bb5+ Nc6 exd5 exd5 d4.
+  Position:  White: Ke1, Qd1, Ra1, Rh1, Bb5, Bc1, Nc3, Nf3, pawns a2, b2, c2,
+             d4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8, Bf8, Nc6, Ng8,
+             pawns a7, b7, c5, d5, f7, g7, h7. Black to move after e4 c5 Nc3 e6
+             Nf3 d5 Bb5+ Nc6 exd5 exd5 d4.
   Line:      cxd4 Nxd4
-  Idea:      White played 5.exd5 exd5 and 6.d4 with no plan. Black
-        takes on d4, and the knight on d4 arrives with tempo while the
-        bishop on c8 keeps a future.
-  Source:    Schematic. The lecture line, replayed with python-chess;
-        the game is not in the course resource.
+  Idea:      White played 5.exd5 exd5 and 6.d4 with no plan. Black takes on d4,
+             and the knight on d4 arrives with tempo while the bishop on c8
+             keeps a future.
+  Source:    Schematic. The lecture line, replayed with python-chess; the game
+             is not in the course resource.
 ```
 
 ### Example 10 · The bishop takes c6 `[C10 L136]`

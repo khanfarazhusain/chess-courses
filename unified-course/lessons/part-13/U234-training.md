@@ -73,18 +73,17 @@
 ### Example 2 · The knight that goes to the wrong square `[C9 L8]`
 
 ```text
-  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nc3, Ng1, pawns
-        a2, b2, c2, d2, e4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8,
-        Bf8, Nb8, Ng8, pawns a7, b7, c7, d7, e5, f7, g7, h7. White to
-        move after 1.e4 e5 2.Nc3.
+  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nb1, Ng1, pawns
+             a2, b2, c2, d2, e4, f2, g2, h2. Black: Ke8, Qd8, Ra8, Rh8, Bc8,
+             Bf8, Nb8, Ng8, pawns a7, b7, c7, d7, e5, f7, g7, h7. White to move
+             after 1.e4 e5.
   Line:      2.Nf3 is the better move: it develops the knight, attacks e5 and
-        keeps the option of d4. 2.Nc3 develops a knight to a square
-        where it does not attack anything, and the pawn on d2 stays
-        blocked.
+             keeps the option of d4. 2.Nc3 develops a knight to a square where
+             it does not attack anything, and the pawn on d2 stays blocked.
   Idea:      Both moves develop a knight. Only one of them attacks and follows
-        the principle of attack, and that decides the choice.
-  Source:    schematic. The line 1.e4 e5 2.Nc3 and its judgement come from
-        the transcript; no game is claimed.
+             the principle of attack, and that decides the choice.
+  Source:    schematic. The line 1.e4 e5 2.Nc3 and its judgement come from the
+             transcript; no game is claimed.
 ```
 
 

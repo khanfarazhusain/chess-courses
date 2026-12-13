@@ -89,11 +89,11 @@
 ### Example 6 · The king on h6 `[C11 L52]`
 
 ```text
-  Position:  White: Ra8, Kf5, pawns a6, h5. Black: Kh6, Rc6. White to move.
+  Position:  White: Ra7, Kf5, pawns a6, h5. Black: Kh6, Rc6. White to move.
   Line:      5.Re7 Rxa6 6.Re6+ Rxe6 7.Kxe6 Kxh5. Black gives back the pawn and
-        takes the other one, and the ending is level.
+             takes the other one, and the ending is level.
   Idea:      This is the practical point: one pawn for one pawn was enough for
-        the draw, because the kings were left alone.
+             the draw, because the kings were left alone.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

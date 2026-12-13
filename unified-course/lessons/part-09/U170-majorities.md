@@ -111,20 +111,19 @@
 ### Example 4 · The seventh rank `[C10 L129]`
 
 ```text
-  Position:  White: Kg1, Qa7, Rf7, pawns d4, e3, f2, g2, h3. Black:
-        Kg8, Qc8, Re8, pawns c6, d5, f6, h5. White to move after d4 Nf6
-        c4 e6 Nf3 d5 Nc3 Nbd7 cxd5 exd5 Bg5 c6 e3 Be7 Qc2 0-0 Bd3 Re8
-        h3 Nf8 Bf4 a5 0-0 Ng6 Bh2 Bd6 Bxd6 Qxd6 Rfe1 Be6 a3 Re7 Rab1
-        Rae8 b4 axb4 axb4 Bd7 b5 Ne4 bxc6 bxc6 Rb6 Nxc3 Qxc3 Qf6 Bxg6
-        Qxg6 Kf1 f6 Ra1 Qh5 Ne1 Qf5 Kg1 Qg5 Kh2 Qf5 Nd3 Qe6 Kg1 Rc8 Rb7
-        Rf7 Raa7 Be8 Qb4 Rd8 Nc5 Qc8 Qb6 h5 Rc7 Rxc7 Rxc7 Qa8 Ra7 Qc8
-        Rb7 Bf7 Qa7 Rf8 Nd7 Re8 Nxf6+ gxf6 Rxf7.
+  Position:  White: Kg1, Qa7, Rf7, pawns d4, e3, f2, g2, h3. Black: Kg8, Qc8,
+             Re8, pawns c6, d5, f6, h5. Black to move after d4 Nf6 c4 e6 Nf3 d5
+             Nc3 Nbd7 cxd5 exd5 Bg5 c6 e3 Be7 Qc2 0-0 Bd3 Re8 h3 Nf8 Bf4 a5 0-0
+             Ng6 Bh2 Bd6 Bxd6 Qxd6 Rfe1 Be6 a3 Re7 Rab1 Rae8 b4 axb4 axb4 Bd7
+             b5 Ne4 bxc6 bxc6 Rb6 Nxc3 Qxc3 Qf6 Bxg6 Qxg6 Kf1 f6 Ra1 Qh5 Ne1
+             Qf5 Kg1 Qg5 Kh2 Qf5 Nd3 Qe6 Kg1 Rc8 Rb7 Rf7 Raa7 Be8 Qb4 Rd8 Nc5
+             Qc8 Qb6 h5 Rc7 Rxc7 Rxc7 Qa8 Ra7 Qc8 Rb7 Bf7 Qa7 Rf8 Nd7 Re8 Nxf6+
+             gxf6 Rxf7.
   Line:      Qf5 Rg7+ Kh8 Qf7
-  Idea:      42.Nxf6+ gxf6 opens g7 for the rook. 43.Rxf7 wins a piece,
-        and 44.Rg7+ 45.Qf7 leaves the queen on the seventh rank with
-        the bishop on f7 unable to help.
-  Source:    Transcript 129; the same game, game 133 of the course
-        resource.
+  Idea:      42.Nxf6+ gxf6 opens g7 for the rook. 43.Rxf7 wins a piece, and
+             44.Rg7+ 45.Qf7 leaves the queen on the seventh rank with the
+             bishop on f7 unable to help.
+  Source:    Transcript 129; the same game, game 133 of the course resource.
 ```
 
 ### Example 5 · The knight on e5 `[C10 L130]`

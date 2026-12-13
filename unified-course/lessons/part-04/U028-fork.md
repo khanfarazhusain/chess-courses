@@ -277,12 +277,12 @@
 ```text
   Position:  White: king h2, rook e1, knight f3, pawns f2, g2 and h3. Black:
              king h7, rooks c5 and d6, pawns e5, g6 and h5. White to move.
-  Line:      The pawn e5 is free, but 1. Ng5+ is stronger: the check drives
-             the king away, and 2. Ne4 attacks both rooks, c5 and d6. The
-             square e4 is guarded by nothing, and the pawn e5 covers d4 and
-             f4 only. Black can defend one rook with 2... Rc6 or 2... Rd5,
-             and then 3. Nxd6 Rxd6 or 3. Nxc5 Rxc5 wins the exchange. If he
-             defends nothing, white wins a whole rook.
+  Line:      The pawn e5 is free, but 1. Ng5+ is stronger: the check drives the
+             king away, and 2. Ne4 attacks both rooks, c5 and d6. The square e4
+             is guarded by nothing, and the pawn e5 covers d4 and f4 only.
+             Black can defend one rook with 2... R5c6 or 2... R6d5, and then 3.
+             Nxd6 Rxd6 or 3. Nxc5 Rxc5 wins the exchange. If he defends
+             nothing, white wins a whole rook.
   Idea:      Delivery with a check turns a free pawn into a rook.
   Source:    The second board of the transcript, with its answer and its
              defence moves.
@@ -308,15 +308,15 @@
 
 ```text
   Position:  Schematic. White: king g1, knight d3, rook f1, pawns f2, g2 and
-             h2. Black: king g6, rooks a8 and d7, pawns a7, b7 and h7.
-             White to move.
+             h2. Black: king g6, rooks a8 and d7, pawns a7, b7 and h7. White to
+             move.
   Line:      1. Ne5+ checks the king g6 and attacks the rook d7 at the same
-             time. Nothing guards e5, and after 1... Kf5 the knight takes:
-             2. Nxd7+ wins the rook.
-  Idea:      The knight forks two targets that stand a knight's move apart;
-             no guard is needed for it.
-  Source:    Schematic, built here. The engine gives 1. Ne5+ as the best
-             move, about +4.5.
+             time. Nothing guards e5, and after 1... Kf5 the knight takes: 2.
+             Nxd7 wins the rook.
+  Idea:      The knight forks two targets that stand a knight's move apart; no
+             guard is needed for it.
+  Source:    Schematic, built here. The engine gives 1. Ne5+ as the best move,
+             about +4.5.
 ```
 
 ### Example 17 · The queen names the knight `[C12 L28]`

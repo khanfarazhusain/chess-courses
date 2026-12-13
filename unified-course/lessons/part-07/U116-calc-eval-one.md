@@ -68,14 +68,14 @@
 ### Example 3 · The capture that looks harmless `[C5 L13]`
 
 ```text
-  Position:  White Kc1, Qd3, Rh1, Rg5, Bc4, Be3, Nc3, pawns a3 b2 d4 f3 h3.
-             Black Kg8, Qf6, Ra8, Re8, Bd6, Nc6, Nh5, pawns a7 b7 c7 f7 g7
-             h7. Black to move.
-             FEN r3r1k1/ppp2ppp/2nb1q2/6Rn/2BP4/P1NQBP1P/1P3P2/2K4R
-  Line:      1...Rxe3 and White resigned. If 2.fxe3 then Qxg5; if 2.Qxe3
-             then Bf4.
-  Idea:      The position looks level on material, and the concrete line
-             wins a piece.
+  Position:  White Kc1, Qd3, Rh1, Rg5, Bc4, Be3, Nc3, pawns a3 b2 d4 f2 f3 h3.
+             Black Kg8, Qf6, Ra8, Re8, Bd6, Nc6, Nh5, pawns a7 b7 c7 f7 g7 h7.
+             Black to move. FEN
+             r3r1k1/ppp2ppp/2nb1q2/6Rn/2BP4/P1NQBP1P/1P3P2/2K4R
+  Line:      1...Rxe3 and White resigned. If 2.fxe3 then Qxg5; if 2.Qxe3 then
+             Bf4.
+  Idea:      The position looks level on material, and the concrete line wins a
+             piece.
   Source:    "Even GMs blunder (Rg5??)", level 5 file, puzzle 75.
 ```
 

@@ -72,12 +72,12 @@
 ### Example 2 · The defender that is there `[C12 L8]`
 
 ```text
-  Position:  White: king g1, rook d1, pawns f2, g2 and h2. Black: king d8,
+  Position:  White: king g1, rook a1, pawns f2, g2 and h2. Black: king d8,
              knight d5, pawns c6, f7, g7 and h7. White to move.
   Line:      1. Rd1 pins the knight d5 to the king d8 on the d-file, so the
-             knight may not move. But the pawn c6 defends d5, and 1. Rxd5
-             cxd5 would lose the exchange for a knight. The pin is a hold, not
-             a win.
+             knight may not move. But the pawn c6 defends d5, and 1. Rxd5 cxd5
+             would lose the exchange for a knight. The pin is a hold, not a
+             win.
   Idea:      One defender that can reach the square stops the immediate take.
   Source:    schematic.
 ```
@@ -239,9 +239,9 @@
 ```text
   Position:  Kramnik v Ivanchuk, Dortmund 1997, round 3, after 13...Nxd7.
              White: Kg1, Ra1, Rf1, Qc2, Bd3, Bb2, Nf3, pawns a2, b3, e3, f2,
-             g2, h2. Black: Ke8, Ra8, Rh8, Qd8, Bb7, Nd7, pawns a7, b6, c3, f7,
-             g7, h7. White to move, a knight for a knight with a black pawn on
-             c3.
+             g2, h2. Black: Ke8, Ra8, Rh8, Qd8, Bb7, Bf8, Nd7, pawns a7, b6,
+             c3, f7, g7, h7. White to move, a knight for a knight with a black
+             pawn on c3.
   Line:      14.Bxc3 Bb4 15.Bc4 Bxf3 16.gxf3 Bxc3 17.Qxc3, and White has won
              the c3 pawn and kept the bishop on the a2-g8 diagonal.
   Idea:      The pin arrives one move too late, and every black capture on the

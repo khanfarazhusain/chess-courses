@@ -439,11 +439,11 @@
 
 ```text
   Position:  The same game, after 45...Ng3. White: Kg1, Rd6, Bf6, Nh7, pawns
-             a4, c4, e7, h5. Black: Kg8, Ra8, Rf7, Ng3, Ng5, pawns a6, g6,
-             h6. White to move, with a pawn on e7 one square from queening and
-             the black rook on f7 in front of it.
-  Line:      46.Rd8+ Rxd8 47.exd8=Q+ Rf8 48.Qxf8#, and the rook on d6 was
-             sacrificed only to clear the d8 square for the pawn.
+             a4, c4, e7, h5. Black: Kg8, Ra8, Rf7, Ng3, Ng5, pawns a6, g6, h6.
+             White to move, with a pawn on e7 one square from queening and the
+             black rook on f7 in front of it.
+  Line:      46.Rd8+ Rxd8 47.exd8=Q+ Rf8 48.Qxf8+ Kxh7 49.Qg7#, and the rook on
+             d6 was sacrificed only to clear the d8 square for the pawn.
   Idea:      The pawn queens on the square the rook vacated, and the new queen
              mates on the very next move because the black king has no escape.
   Source:    Kramnik v Lanka, Chess Olympiad 1992, 1-0

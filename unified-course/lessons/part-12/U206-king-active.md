@@ -142,35 +142,34 @@
 ### Example 7 · the king takes the d-file `[C4 L7]`
 
 ```text
-  Position:  White Kc3, Rd2, Na4, Bd3, pawns a3, b2, c2, g2, h4; Black
-             Kg8, Re7, Bf5, Ng3, pawns a7, c6, d5, f4, f7, h7; White to
-             move, 16 points against 17. Black is a pawn up, queens gone.
-  Line:      27.Kd4 Bf5 28.Rd2 Re6 29.Nc5 Rh6 30.Ke5 Bxd3 31.cxd3 Rxh4
-             32.Kd6 Rh6+ 33.Kc7 Nf5 34.Kb7 Nd4 35.Rf2 a5 36.Rxf4 Ne6
-             37.Rg4+ Kf8 38.Kxc6 Nxc5+ 39.Kxc5 Re6 40.Kxd5 and Black
-             resigned at move 54. The alternative is to leave the king on
-             c3 and work the rook on d1, but then d4 belongs to whoever
-             brings a piece to it first.
-  Idea:      White was a pawn down and won by walking the king to d4, then
-             e5, d6, c7 and b7, taking four pawns with it while the rook
-             and knight watched.
+  Position:  White Kc3, Rd1, Na4, Bd3, pawns a3, b2, c2, g2, h4; Black Kg8,
+             Re7, Bg4, Ng3, pawns a7, c6, d5, f4, f7, h7; White to move, 16
+             points against 17. Black is a pawn up, queens gone.
+  Line:      27.Kd4 Bf5 28.Rd2 Re6 29.Nc5 Rh6 30.Ke5 Bxd3 31.cxd3 Rxh4 32.Kd6
+             Rh6+ 33.Kc7 Nf5 34.Kb7 Nd4 35.Rf2 a5 36.Rxf4 Ne6 37.Rg4+ Kf8
+             38.Kxc6 Nxc5+ 39.Kxc5 Re6 40.Kxd5 and Black resigned at move 54.
+             The alternative is to leave the king on c3 and work the rook on
+             d1, but then d4 belongs to whoever brings a piece to it first.
+  Idea:      White was a pawn down and won by walking the king to d4, then e5,
+             d6, c7 and b7, taking four pawns with it while the rook and knight
+             watched.
   Source:    Mikhail Tal v Georgy Lisitsin, USSR Championship, 1956, 1-0
 ```
 
 ### Example 8 · the king follows the rook trade `[C4 L7]`
 
 ```text
-  Position:  White Kf1, Rc1, Nd4, pawns a2, b3, e3, f3, g2, h2; Black Kf8,
-             Rd8, Ne5, pawns a6, b7, d5, f7, g6, h7; White to move, 14
-             points each. One pair of rooks is already off.
-  Line:      30.Nxc6 Rc8 31.Rc5 bxc6 32.Ke2 Ke7 33.Kd3 Kd6 34.Ra5 Ra8
-             35.Kd4 f5 36.b4 Rb8 37.a3 Ra8 38.e4 fxe4 39.fxe4 dxe4
-             40.Kxe4 Ra7 41.Kf4 h6 42.h4 Ke6 43.Kg4 Ra8 44.h5 g5 45.g3
-             Ra7 46.Kf3 Ra8 47.Ke4 Ra7 48.Kd4 Kd6 49.Ke4 Ke6 50.Re5+
-             Kd6 51.Re8 c5 52.Rd8+ Kc6 53.Rc8+ Kb6 54.Rxc5.
-  Idea:      The rook trade emptied the squares in the middle, and both
-             kings walked into them; White's arrived first because his rook
-             had already taken the entry square on the c-file.
+  Position:  White Kf1, Rc1, Nd4, pawns a2, b3, e3, f3, g2, h2; Black Kf8, Rd8,
+             Ne5, pawns a6, b7, d5, f7, g6, h7; Black to move, 14 points each.
+             One pair of rooks is already off.
+  Line:      29...Nc6 30.Nxc6 Rc8 31.Rc5 bxc6 32.Ke2 Ke7 33.Kd3 Kd6 34.Ra5 Ra8
+             35.Kd4 f5 36.b4 Rb8 37.a3 Ra8 38.e4 fxe4 39.fxe4 dxe4 40.Kxe4 Ra7
+             41.Kf4 h6 42.h4 Ke6 43.Kg4 Ra8 44.h5 g5 45.g3 Ra7 46.Kf3 Ra8
+             47.Ke4 Ra7 48.Kd4 Kd6 49.Ke4 Ke6 50.Re5+ Kd6 51.Re8 c5 52.Rd8+ Kc6
+             53.Rc8+ Kb6 54.Rxc5.
+  Idea:      The rook trade emptied the squares in the middle, and both kings
+             walked into them; White's arrived first because his rook had
+             already taken the entry square on the c-file.
   Source:    Salomon Flohr v Milan Vidmar, Nottingham, 1936, 1-0
 ```
 
@@ -190,12 +189,12 @@
 ### Example 10 · The king that is ready `[C11 L54]`
 
 ```text
-  Position:  White: Kd6, pawn c6. Black: Kg4, Re4. White to move, after
-        2...Re4.
+  Position:  White: Kd6, pawn c5. Black: Kg4, Re4. White to move, after
+             2...Re4.
   Line:      3.c6 Rd4+ 4.Ke7 Rc4. The pawn steps, the check comes, and the
-        white king is on the seventh rank and safe.
+             white king is on the seventh rank and safe.
   Idea:      The king on e5 was ready for both jobs: it took the checks and it
-        let the pawn pass. That is the multi-purpose move.
+             let the pawn pass. That is the multi-purpose move.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

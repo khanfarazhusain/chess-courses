@@ -81,15 +81,15 @@
 
 ```text
   Position:  Polgar v Kramnik, Dos Hermanas 1997, after 10.Bxe6. White: Kg1,
-             Qd1, Ra1, Rf1, Bc1, Nb1, Nf3, pawns a2, b2, d4, f2, g2, h3.
-             Black: Kg8, Qd8, Ra8, Rf8, Bd6, Nc6, Ne7, pawns a7, b7, c7, e6,
+             Qd1, Ra1, Rf1, Bc1, Nb1, Nf3, Be6, pawns a2, b2, d4, f2, g2, h3.
+             Black: Kg8, Qd8, Ra8, Rf8, Bd6, Nc6, Ne7, pawns a7, b7, c7, f7,
              g7, h7. Black to move, one bishop each, and the f-file open from
              f8 down to f3.
-  Line:      10...fxe6 11.Nc3 Qe8 12.Re1 Qg6 13.Re4 Rae8 14.Qe2 Nd5
-             15.Rg4 Qf5, and Black's rook on f8 has become the piece the
-             position is played around.
-  Idea:      Black offered the bishop on e6 knowing the f-pawn would take
-             back, and the file the pawn left is the file the rook wanted.
+  Line:      10...fxe6 11.Nc3 Qe8 12.Re1 Qg6 13.Re4 Rae8 14.Qe2 Nd5 15.Rg4 Qf5,
+             and Black's rook on f8 has become the piece the position is played
+             around.
+  Idea:      Black offered the bishop on e6 knowing the f-pawn would take back,
+             and the file the pawn left is the file the rook wanted.
   Source:    Polgar v Kramnik, Dos Hermanas 1997, 0-1
 ```
 
@@ -97,12 +97,12 @@
 
 ```text
   Position:  The same game, after 25...Qc6. White: Kg1, Qf1, Ra1, Rg4, Bd2,
-             Ne4, pawns a2, f2, g2, h3. Black: Kg8, Qc6, Bc5, Nd4, Re7, Rf5,
-             pawns a7, b7, c7, e5, g7, h7. White to move, with Black's rooks
-             on e7 and f5 and a knight on d4.
-  Line:      26.c5 Bxc5 27.Rc1 b6 28.Qa6 h5 29.Rh4 Qg6 30.Qc4+ Ref7
-             31.Rc3 Nf3+, and the rook that the file had put on f5 wins the
-             exchange by force.
+             Ne4, pawns a2, c4, f2, g2, h3. Black: Kg8, Qc6, Bd6, Nd4, Re7,
+             Rf5, pawns a7, b7, c7, e5, g7, h7. White to move, with Black's
+             rooks on e7 and f5 and a knight on d4.
+  Line:      26.c5 Bxc5 27.Rc1 b6 28.Qa6 h5 29.Rh4 Qg6 30.Qc4+ Ref7 31.Rc3
+             Nf3+, and the rook that the file had put on f5 wins the exchange
+             by force.
   Idea:      The file was not won by an attack; the rooks came down it, the
              knight arrived on d4, and the exchange fell out of the count.
   Source:    Polgar v Kramnik, Dos Hermanas 1997, 0-1
@@ -111,19 +111,19 @@
 ### Example 5 · the trade that opened the c-file `[C4 L6]`
 
 ```text
-  Position:  White Kf1, Rc1, Rd1, Nd4, pawns a2, b3, e3, f3, g2, h2;
-             Black Kf8, Rc8, Rd8, Ne5, pawns a6, b7, f7, g6, h7; Black to
-             move, 19 points each. One open file, rooks on c1 and c8.
-  Line:      28...Rxc1 29.Rxc1 Nc6 30.Nxc6 Rc8 31.Rc5 bxc6 32.Ke2 Ke7
-             33.Kd3 Kd6 34.Ra5 Ra8 35.Kd4 f5 36.b4 Rb8 37.a3 Ra8 38.e4
-             fxe4 39.fxe4 dxe4 40.Kxe4 Ra7 41.Kf4 h6 42.h4 Ke6 43.Kg4
-             Ra8 44.h5 g5 45.g3 Ra7 46.Kf3 Ra8 47.Ke4 Ra7 48.Kd4 Kd6
-             49.Ke4 Ke6 50.Re5+ Kd6 51.Re8 c5 52.Rd8+ Kc6 53.Rc8+ Kb6
-             54.Rxc5 and Black resigned at move 58. The alternative
-             28...Rc7 keeps the file closed and leaves both rooks on it.
-  Idea:      The trade handed White the only file with a pawn on it, the
-             entry square c5, the a6 and c6 pawns and a road for the king;
-             Black's remaining rook never left the eighth rank.
+  Position:  White Kf1, Rc1, Rd1, Nd4, pawns a2, b3, e3, f3, g2, h2; Black Kf8,
+             Rc8, Rd8, Ne5, pawns a6, b7, d5, f7, g6, h7; Black to move, 19
+             points each. One open file, rooks on c1 and c8.
+  Line:      28...Rxc1 29.Rxc1 Nc6 30.Nxc6 Rc8 31.Rc5 bxc6 32.Ke2 Ke7 33.Kd3
+             Kd6 34.Ra5 Ra8 35.Kd4 f5 36.b4 Rb8 37.a3 Ra8 38.e4 fxe4 39.fxe4
+             dxe4 40.Kxe4 Ra7 41.Kf4 h6 42.h4 Ke6 43.Kg4 Ra8 44.h5 g5 45.g3 Ra7
+             46.Kf3 Ra8 47.Ke4 Ra7 48.Kd4 Kd6 49.Ke4 Ke6 50.Re5+ Kd6 51.Re8 c5
+             52.Rd8+ Kc6 53.Rc8+ Kb6 54.Rxc5 and Black resigned at move 58. The
+             alternative 28...Rc7 keeps the file closed and leaves both rooks
+             on it.
+  Idea:      The trade handed White the only file with a pawn on it, the entry
+             square c5, the a6 and c6 pawns and a road for the king; Black's
+             remaining rook never left the eighth rank.
   Source:    Salomon Flohr v Milan Vidmar, Nottingham, 1936, 1-0
 ```
 

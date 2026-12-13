@@ -273,12 +273,12 @@
 ### Example 16 · The break that makes a passed pawn `[C11 L3]`
 
 ```text
-  Position:  White: Kg2, pawns b4, c4. Black: Kg7, pawns a5, d6. White to
-        move.
-  Line:      1.c5 dxc5 2.bxc5. The break turns a blocked wing into a passed
-        pawn on c5, and the pawn on a5 cannot stop it.
-  Idea:      One pawn move changed the structure and gave White a plan. That
-        is what a break does: it makes a criminal out of an ordinary pawn.
+  Position:  White: Kg2, pawns b4, c4. Black: Kg7, pawns a5, d6. White to move.
+  Line:      1.bxa5. Taking first makes a passed pawn on a5 that the black king
+             on g7 cannot catch. The break 1.c5? is answered by 1...axb4, and
+             then the black pawn is the one that runs.
+  Idea:      One pawn move changed the structure and gave White a plan. That is
+             what a break does: it makes a criminal out of an ordinary pawn.
   Source:    Schematic, built for this lesson. Moves checked with python-chess.
 ```
 

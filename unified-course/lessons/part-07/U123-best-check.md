@@ -1090,7 +1090,7 @@
 
 ```text
   Position:  White: Kd2, Qc2, Ne5, pawns b3, c4, f2, g3. Black: Kg8, Qa2, Nh2,
-             pawns a7, f5, g7, h6. White to move.
+             pawns a7, f5, g7, h6. Black to move.
   Line:      1...Qa5+ 2.Qc3 Qxe5 3.Qxe5 Nf3+.
   Idea:      Qa5+ exploited a weakness of the last move. Qc3 Qxe5 Nf3+ won the
              queen. The king was in a cage.

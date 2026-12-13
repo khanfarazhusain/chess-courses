@@ -65,11 +65,12 @@
 
 ```text
   Position:  White: Kg5, Rc7, pawn g6. Black: Kg8, Rb8. White to move.
-  Line:      1.Kh6 Rc8 2.g7. Black must keep the king on g8, because 2...Kf7
-        allows 3.g8=Q, and the pawn on g7 cannot be taken while the white
-        king on h6 defends it.
+  Line:      1.Kh6 Rd8 2.g7. Black must keep the king on g8, because if the
+             king ever leaves, the pawn queens on g8. Here it cannot even move:
+             f7 is covered by the rook c7, f8 and h8 by the pawn, and the pawn
+             on g7 cannot be taken while the white king on h6 defends it.
   Idea:      Three signs in one small position: the material is reduced, the
-        white king is active on h6, and one pawn decides the game.
+             white king is active on h6, and one pawn decides the game.
   Source:    Schematic, built for this lesson. Moves checked with python-chess.
 ```
 

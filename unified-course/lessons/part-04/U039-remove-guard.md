@@ -148,9 +148,9 @@
              Be4, pawns a3, b4, e5, f4, h4. Black: Kg8, Rc3, Rd2, Bb6, Bb7,
              Ng4, pawns a6, b5, e6, f7, g7, h7. The rook on d2 is offered to
              the queen on e2, which is the only piece guarding e4.
-  Line:      24.Qxd2 Bxe4+ 25.Qg2 Rh3, and White resigned. If White plays
-             on, the stored score continues 26.Bd4 Bxd4 27.Rf2 Bxf2 28.a4
-             Rxh2 mate, which is what the resignation avoided.
+  Line:      24.Qxd2 Bxe4+ 25.Qg2 Rh3 mate. The queen on g2 cannot block on h2,
+             because the bishop e4 pins it to the king, and the bishop b6
+             covers g1.
   Idea:      The queen had to take, and the diagonal it left was worth more
              than the rook it won.
   Source:    Rotlewi v Rubinstein, Lodz 1907, 0-1

@@ -115,19 +115,18 @@
 ### Example 2 · f5, and the file opens `[C4 L20]`
 
 ```text
-  Position:  White Kg1, Qa3, Rc1, Rf1, Bc4, pawns a2, b3, e5, f4, g2, h2;
-             Black Kg8, Qe7, Ra7, Rb8, Nh7, pawns a6, c5, d4, e6, g7, h6;
-             White to move, 27 points each. Black's king is on g8 and
-             White's rooks stand on c1 and f1.
-  Line:      26.f5 exf5 27.Rxf5 Nh7 28.Rcf1 Qd8 29.Qg3 Re7 30.h4 Rbb7
-             31.e6 Rbc7 32.Qe5 Qe8 33.a4 Qd8 34.R1f2 Qe8 35.R2f3 Qd8
-             36.Bd3 Qe8 37.Qe4 Nf6 38.Rxf6 gxf6 39.Rxf6 and Black
-             resigned.
-  Idea:      The f-pawn went to f5 and the e6 pawn had to take it, which
-             opened the f-file for the rook: the same push, the same file,
-             and the rook arrived on the fifth rank in front of the king.
-  Source:    Robert James Fischer v Boris Spassky, World Championship,
-             1972, 1-0
+  Position:  White Kg1, Qa3, Rc1, Rf1, Bc4, pawns a2, b3, e5, f4, g2, h2; Black
+             Kg8, Qe7, Ra7, Rb8, Nh7, pawns a6, c5, d4, e6, g7, h6; White to
+             move, 27 points each. Black's king is on g8 and White's rooks
+             stand on c1 and f1.
+  Line:      26.f5 and the pawn e6 cannot take, because the bishop c4 pins it
+             to the king g8. The f-file opens one move later with Bxe6 or fxe6
+             (Stockfish: White about three points up).
+  Idea:      The f-pawn went to f5 and the e6 pawn had to take it, which opened
+             the f-file for the rook: the same push, the same file, and the
+             rook arrived on the fifth rank in front of the king.
+  Source:    Robert James Fischer v Boris Spassky, World Championship, 1972,
+             1-0
 ```
 
 ### Example 3 · d4 under the queen and bishop `[C4 L26]`

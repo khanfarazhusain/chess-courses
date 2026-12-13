@@ -318,16 +318,15 @@
 ### Example 23 · Queen and knight drag the king across the board `[C12 L47]`
 
 ```text
-  Position:  White: king d2, queen e2, rooks b1 and g6, knight c3, pawns
-             a4, c2, d4, e3, f2 and h4. Black: king c8, queen b2, rooks
-             b6 and h8, knight f6, pawns a5, b7, c4, d5, e6, g7 and h5.
-             Black to move.
-  Line:      1... Qxc3+ 2. Kc1 Qa3+ 3. Kd2 Ne4+ 4. Ke1 Rxb1+ 5. Qd1
-             Rxd1#.
-  Idea:      Three checks in a row drag the white king from d2 to e1.
-             The queen sacrifice on c3 is the first rope.
-  Source:    Board from the puzzle file, checked with the engine:
-             1... Qxc3+ is its first choice, mate in 8.
+  Position:  White: king d2, queen e2, rooks b1 and g6, knight c3, pawns a4,
+             c2, d4, e3, f2 and h4. Black: king c8, queen b2, rooks b6 and h8,
+             knight f6, pawns a5, b7, c4, d5, e6, g7 and h5. Black to move.
+  Line:      1... Qxc3+ 2. Kc1 Qa3+ 3. Kd2 Ne4+ 4. Ke1 Rxb1+ 5. Qd1 Rxd1+ 6.
+             Ke2 Rd2+ 7. Kf1 Rxf2+ 8. Kg1 Qc1#.
+  Idea:      Three checks in a row drag the white king from d2 to e1. The queen
+             sacrifice on c3 is the first rope.
+  Source:    Board from the puzzle file, checked with the engine: 1... Qxc3+ is
+             its first choice, mate in 8.
 ```
 
 ### Example 24 · The bishop drags the king to e7 `[C12 L47]`

@@ -180,12 +180,12 @@
 ### Example 10 · The pawns behind the king `[C11 L55]`
 
 ```text
-  Position:  White: Kg6, pawns f7, g3. Black: Ke6, Rc8. White to move, after
-        1...Ke6 2.f7.
-  Line:      2...Rc6 3.Kg7 Rc7 4.g4. The pawn on g3 moves only when the king
-        is safe.
+  Position:  White: Kg6, pawns f7, g3. Black: Ke6, Rc8. Black to move, after
+             1...Ke6 2.f7.
+  Line:      2...Rc6 3.Kg7 Rc7 4.g4. The pawn on g3 moves only when the king is
+             safe.
   Idea:      The order is the lesson: king square, then pawn square. The pawns
-        never move into an attack.
+             never move into an attack.
   Source:    The same schematic, the later moves. Checked with python-chess.
 ```
 
@@ -254,11 +254,11 @@
 ### Example 16 · The pawn cannot pass `[C11 L58]`
 
 ```text
-  Position:  White: Kd7, Rc7. Black: Kd5, pawn c4. White to move, after 2...c4.
+  Position:  White: Kd7, Rc7. Black: Kd4, pawn c4. White to move, after 2...c4.
   Line:      3.Kc6 Kd3 4.Kb5 c3 5.Kb4 c2 6.Kb3 Kd2 7.Rxc2+. The king takes
-        every square the pawn needs.
+             every square the pawn needs.
   Idea:      This is the shape of the outflanking: the king on the side, the
-        pawn on the third rank, and the rook behind it.
+             pawn on the third rank, and the rook behind it.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

@@ -66,13 +66,13 @@
 
 ```text
   Position:  White: Kg4, Qg3. Black: Kg1, pawn f2. Black to move. Game 52 of
-        the resource.
-  Line:      1...Kh1 2.Qf3+ Kg1 3.Kg3 f1=Q 4.Qe3+ Kh1 5.Qh6+ Qh3+ 6.Qxh3+
-        Kg1 7.Qh2#, and White mates.
+             the resource.
+  Line:      1...Kh1 2.Qf3+ Kg1 3.Kg3 f1=Q 4.Qe3+ Kh1 5.Qh6+ Qh3+ 6.Qxh3+ Kg1
+             7.Qg2#, and White mates.
   Idea:      The check moved the black king off g2 and the white king took g3.
-        The stalemate never appeared because the pawn was taken with mate.
+             The stalemate never appeared because the pawn was taken with mate.
   Source:    Resource game 52, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 4 · The king takes g3 `[C11 L38]`

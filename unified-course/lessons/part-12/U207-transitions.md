@@ -143,11 +143,12 @@
 ### Example 8 · The two wings that break the draw `[C11 L10]`
 
 ```text
-  Position:  White: Kg3, Bc2, pawns a5, g4. Black: Kf6, Bb6. White to move.
+  Position:  White: Kg3, Bc2, pawns a5, g4. Black: Kf6, Bd4. White to move.
   Line:      1.Kf3 Bc5 2.Ke2. Black must watch the a5 pawn, and the g4 pawn
-        runs to g8, a light square his dark-squared bishop can never attack.
+             runs to g8, a light square his dark-squared bishop can never
+             attack.
   Idea:      Two passed pawns on two wings beat one bishop, and the colour of
-        the bishop decides which pawn is safe.
+             the bishop decides which pawn is safe.
   Source:    Schematic, built for this lesson. Moves checked with python-chess.
 ```
 

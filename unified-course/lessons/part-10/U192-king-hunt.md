@@ -118,8 +118,9 @@
 ```text
   Position:  White: Kg1, Qd8, Rd7, pawns b3, f2, g3, h2. Black: Kg4, Qf5, Ra2,
              pawns a5, b4, e5, g6, h7. White to move.
-  Line:      1.h3+ Kxg3 2.Rd3+ Qf3 3.Rxf3#. The pawn checks on h3, the king
-             takes the pawn on g3, and the rook checks on d3.
+  Line:      1.h3+ Kf3 2.Rd3+ Ke4 3.Re3#. The pawn checks on h3, the king
+             cannot take the pawn on g3 (the f2 pawn guards it) and goes to f3,
+             and the rook checks on d3 and mates on e3.
   Idea:      The pawn on h3 makes the square g4 unsafe, so the enemy king takes
              the other pawn and walks into white's pieces. The rook check on
              the third rank then leaves only a block, and the block is taken.

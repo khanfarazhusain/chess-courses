@@ -150,12 +150,12 @@
 ### Example 6 · the pawn on g6 `[C3 L60]`
 
 ```text
-  Position:  The same game, after 90...Kf7. White: Kg5, Rd1, Bd5, pawn g5.
+  Position:  The same game, after 90...Kf7. White: Kh5, Rd1, Bb5, pawn g5.
              Black: Kf7, Bc3, Nf8, pawns b4, e6. White to move, an exchange up
              with a rook against bishop and knight and one pawn each.
-  Line:      91.Rd8 Ng6 92.Rd7+ Ke8 93.Ba4 Ne5 94.Rb7+ Kf8 95.g6 Nd3 96.Kh6
-             Nc5 97.Rb8+ Ke7 98.Bc2 Nd7 99.Rb7 Kd6 100.g7 Bxg7+ 101.Kxg7, and
-             Black resigned.
+  Line:      91.Rd8 Ng6 92.Rd7+ Ke8 93.Ba4 Ne5 94.Rb7+ Kf8 95.g6 Nd3 96.Kh6 Nc5
+             97.Rb8+ Ke7 98.Bc2 Nd7 99.Rb7 Kd6 100.g7 Bxg7+ 101.Kxg7, and Black
+             resigned.
   Idea:      Every black piece is tied to the g6 pawn, and the rook on the
              eighth rank makes each defensive move with check.
   Source:    Kramnik v Anand, Dos Hermanas 1996, 1-0
@@ -184,15 +184,15 @@
 ### Example 8 · five for three, then five for five `[C4 L11]`
 
 ```text
-  Position:  White Kg4, Rg6, Rh5, Bd5, pawns a5, c4, h2; Black Kh7, Rc8,
-             Rf5, Bg7, pawns a6, b7, d6, e4, h6; White to move, 16 points
-             against 18. Black's rook on f5 has just taken a queen.
-  Line:      49...Rxf5 50.Rxg7+ Kxg7 51.Rxf5 and Black resigned. The
-             rook on g6 could not take on f5 in one move, so the bishop on
-             g7 had to come off the board first.
-  Idea:      The rook on g6 went for the bishop on g7 with check and the
-             other rook took the rook on f5, so five points bought three
-             and the tempo to collect five more.
+  Position:  White Kg4, Rg6, Rh5, Bd5, pawns a5, c4, h2; Black Kh7, Rc8, Rf5,
+             Bg7, pawns a6, b7, d6, e4, h6; White to move, 16 points against
+             18. Black's rook on f5 has just taken a queen.
+  Line:      50.Rxg7+ Kxg7 51.Rxf5 and Black resigned (49...Rxf5 had just taken
+             the queen). The rook on g6 could not take on f5 in one move, so
+             the bishop on g7 had to come off the board first.
+  Idea:      The rook on g6 went for the bishop on g7 with check and the other
+             rook took the rook on f5, so five points bought three and the
+             tempo to collect five more.
   Source:    Anatoly Karpov v John Nunn, Phillips and Drew Kings, 1982, 1-0
 ```
 

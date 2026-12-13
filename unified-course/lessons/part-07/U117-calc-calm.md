@@ -30,12 +30,12 @@
 ### Example 1 · Do not resign with a king to attack `[C8 L2]`
 
 ```text
-  Position:  White: Kh3, Qb5, Ne5, pawns a3, b2, f4, h2. Black: Kh5, Qa6, Rc2,
-             pawns a7, b7, f5, g6, h6. White to move, a rook down, and the
+  Position:  White: Kh3, Qb5, Ne5, pawns a3, b2, f4, g3, h2. Black: Kh5, Qa6,
+             Rc2, pawns a7, b7, f5, g6, h6. White to move, a rook down, and the
              white king is on the edge of the board.
   Line:      1.g4+ fxg4+ 2.Nxg4+ g5 3.Qe8+ Qg6 4.Nf6#.
-  Idea:      The black king has no cover. Each check takes one square away
-             from it, and the last one mates, whatever the material says.
+  Idea:      The black king has no cover. Each check takes one square away from
+             it, and the last one mates, whatever the material says.
   Source:    Resource file, puzzle 67, Dekhanov, Uzbekistan 1981. FEN and line
              checked with python-chess; mate confirmed.
 ```

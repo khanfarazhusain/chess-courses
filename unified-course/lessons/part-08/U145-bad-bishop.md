@@ -186,10 +186,10 @@
 
 ```text
   Position:  Costa v Kramnik, Chess Olympiad 1992, after 21...Bc5. White: Kg1,
-             Qb1, Rd1, Re1, Bc1, Bf1, Na2, Nd2, pawns a4, b4, e4, f2, g2, h3.
-             Black: Kg8, Qb8, Rc8, Rf8, Bb7, Bc5, Ne5, Nf6, pawns a6, b6,
-             e6, f7, g7, h6. White to move, with the black bishop on the
-             diagonal that ends at f2.
+             Qb1, Rd1, Re1, Bc1, Bf1, Na2, Nd2, pawns a4, b3, e4, f2, g2, h3.
+             Black: Kg8, Qb8, Rc8, Rf8, Bb7, Bc5, Ne5, Nf6, pawns a6, b6, e6,
+             f7, g7, h6. White to move, with the black bishop on the diagonal
+             that ends at f2.
   Line:      22.b4 Neg4 23.hxg4 Nxg4 24.Nf3 Bxf2+ 25.Kh1 Bxe1, and the bishop
              has taken the pawn with check and then the rook.
   Idea:      The knight on e5 goes to g4 because the h pawn must take it, and
@@ -265,11 +265,11 @@
 ### Example 12 · the rook arrives first `[C3 L40]`
 
 ```text
-  Position:  The same game, after 35...R8d7. White: Ke3, Rh2, Rf1, Be4, pawns
-             b4, c5, e5, g3. Black: Kf8, Rd8, Rd7, Ba8, pawns a6, c6, e6, f7,
+  Position:  The same game, after 35...Rb7. White: Ke3, Rh2, Rf1, Be4, pawns
+             b4, c5, e5, g3. Black: Kf8, Rd8, Rb7, Ba8, pawns a6, c6, e6, f7,
              g6, h7. White to move, a pawn up, with the black bishop still on
              a8 and nothing able to defend it.
-  Line:      36.Rh7 R8d7 37.Rh8+ Ke7 38.Rxa8 Rxb4 39.Bxc6 Rb3+ 40.Kf2 Rd2+
+  Line:      36.Rxh7 R8d7 37.Rh8+ Ke7 38.Rxa8 Rxb4 39.Bxc6 Rb3+ 40.Kf2 Rd2+
              41.Ke1 Rd8, and Black resigned a rook and two pawns down.
   Idea:      The rook on the eighth takes the bishop and the bishop then takes
              the c6 pawn, which is the pawn that had been doing the blocking.
@@ -281,7 +281,7 @@
 ```text
   Position:  Rubinstein v Kmoch, Vienna 1922, round 14, after 12...Kh8. White:
              Kg1, Rd1, Rf1, Qc2, Bg2, Nc3, Nh3, pawns a2, b3, c4, d4, f2, f4,
-             g2, h2. Black: Kg8, Ra8, Rf8, Qe7, Bd7, Na6, Nf6, pawns a7, b7,
+             g2, h2. Black: Kh8, Ra8, Rf8, Qe7, Bd7, Na6, Nf6, pawns a7, b7,
              c6, d5, e6, f5, g7, h7. White to move, with the dark square bishop
              already traded and the f pawn doubled onto f4.
   Line:      13.Kh1 h6 14.Qd2 Nh7 15.Ng1 g5 16.Nf3 Rg8 17.Ne5, and the knight
@@ -331,16 +331,16 @@
 
 ```text
   Position:  White Kc1, Rd1, Rh3, Bg4, Ne6, Qf4, pawns b2, c3, f2, g2, h4;
-             Black Kh8, Qb6, Re8, Rg6, Bb7, Ne7, pawns a6, b5, e4, f7,
-             g7, h7; White to move after 25...Re8, 30 points against 31.
-             Black's f-pawns are already doubled on f7 and f6.
-  Line:      26.Rd6 Nd5 27.h5 Nxf4 28.hxg6 Qxd6 29.Rxh7+ Kg8 30.gxf7+
-             Kxh7 31.fxe8=Q Nxe6 32.Bf5+ Kg7 33.Qg6+ Kf8 34.Qxf6+ Ke8
-             35.Bxe6 Qf8 36.Bd7+ and Black resigned. The alternative for
-             Black at move 26 was 26...Bd7, which keeps one piece on g6.
-  Idea:      The g-pawn had gone to f6, so nothing stood behind the rook
-             on g6 and a pawn from h5 took it; the count went from 30-31
-             to 19-19 in five moves.
+             Black Kh8, Qb6, Re8, Rg6, Bb7, Ne7, pawns a6, b5, e4, f6, f7, h7;
+             White to move after 25...Re8, 30 points against 31. Black's
+             f-pawns are already doubled on f7 and f6.
+  Line:      26.Rd6 Nd5 27.h5 Nxf4 28.hxg6 Qxd6 29.Rxh7+ Kg8 30.gxf7+ Kxh7
+             31.fxe8=Q Nxe6 32.Bf5+ Kg7 33.Qg6+ Kf8 34.Qxf6+ Ke8 35.Bxe6 Qf8
+             36.Bd7+ and Black resigned. The game move 26...Nd5 was already
+             Black's best try (Stockfish); 26...Qxd6 27.Qxd6 only loses more.
+  Idea:      The g-pawn had gone to f6, so nothing stood behind the rook on g6
+             and a pawn from h5 took it; the count went from 30-31 to 19-19 in
+             five moves.
   Source:    Garry Kasparov v Vladimir Kramnik, Novgorod, 1994, 1-0
 ```
 

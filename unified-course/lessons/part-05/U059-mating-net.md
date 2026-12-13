@@ -112,9 +112,10 @@
 
 ```text
   Position:  White Qd6, Rc3, Rh3, Kg1, pawns c4 g4 a2 f2 h2. Black Rg7, Nb6,
-             Rf6, Kg6, Qa5, pawns a7 b7 c6 e5 f4. White to move.
-             FEN 8/pp4r1/1npQ1rk1/q3p3/2P2pP1/2R4R/P4P1P/6K1
-  Line:      1.Rh6+ Kxh6 2.Qxf6+ Kh7 3.Rh3+ Kg8 4.Qe6+ Rf7 5.Qe8 mate.
+             Rf6, Kg6, Qa5, pawns a7 b7 c6 e5 f4. White to move. FEN
+             8/pp4r1/1npQ1rk1/q3p3/2P2pP1/2R4R/P4P1P/6K1
+  Line:      1.Rh6+ Kxh6 2.Qxf6+ Kh7 3.Rh3+ Kg8 4.Qe6+ Rf7 5.Qe8+ Kg7 6.Qh8+
+             Kg6 7.Qh6 mate.
   Idea:      The rook sacrifice pulls the king to h6, and the checks drive it
              back while the queen takes every square on the way.
   Source:    "Compensation for the piece", level 5 file, puzzle 241.
@@ -138,9 +139,9 @@
 
 ```text
   Position:  White Rb4, Qd3, Bf3, Ra1, Kh1, pawns d5 a3 b2 g2 h2. Black Ra8,
-             Re8, Kg8, Bd7, Qe5, pawns b7 f7 g7 b6 h6. Black to move.
-             FEN r3r1k1/1p1b1pp1/1p5p/3Pq3/1R6/P2Q1B2/1P4PP/R6K
-  Line:      1...Rxa3 2.bxa3 Qxa1+ 3.Rb1 Re1 mate.
+             Re8, Kg8, Bd7, Qe5, pawns b7 f7 g7 b6 h6. Black to move. FEN
+             r3r1k1/1p1b1pp1/1p5p/3Pq3/1R6/P2Q1B2/1P4PP/R6K
+  Line:      1...Rxa3 2.bxa3 Qxa1+ 3.Rb1 Re1+ 4.Rxe1 Qxe1+ 5.Qf1 Qxf1 mate.
   Idea:      The rook sacrifice pulls the b2 pawn away, and the two checks take
              the first rank before the mate.
   Source:    "Bronstein brilliancy", level 5 file, puzzle 233.

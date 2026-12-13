@@ -776,11 +776,11 @@
 ### Example 50 · the king checks on f2 `[C8 L345]`
 
 ```text
-  Position:  White: Kh3, Qc4, Bg2, pawn h4. Black: Ke3, Qe5, Rb3, Nf7, pawn
-             f5. Black to move.
-  Line:      1.Kf2+ 2.Qxb3 Ng5+ 3.hxg5 Qh8#.
-  Idea:      Kf2+ liberated the h file. Qxb3 Ng5+ hxg5 Qh8# mated. The king
-             was in a cage.
+  Position:  White: Kh3, Qc4, Bg2, pawn h4. Black: Ke3, Qe5, Rb3, Nf7, pawn f5.
+             Black to move.
+  Line:      1...Kf2+ 2.Qxb3 Ng5+ 3.hxg5 Qh8#.
+  Idea:      Kf2+ liberated the h file. Qxb3 Ng5+ hxg5 Qh8# mated. The king was
+             in a cage.
   Source:    Resource file, puzzle 1584, Variation of Dorfman-Zeschkowski. FEN
              and line checked with python-chess; mate confirmed.
 ```
@@ -789,9 +789,9 @@
 ### Example 51 · the pawn moves to f4 `[C8 L353]`
 
 ```text
-  Position:  White: Kh1, Qc4, Rs c5, d6, Bg3, Nc6, pawns e3, f2, g2, h4.
-             Black: Kh8, Qf8, Rs a8, c8, Bg7, Nd5, pawns a6, b4, e6, f5, g6,
-             h7. White to move.
+  Position:  White: Kh1, Qc4, Rs c5, d6, Bg3, Nc6, pawns e3, f2, g2, h4. Black:
+             Kh8, Qf8, Rs a8, c8, Bg7, Nd5, pawns a6, b4, e6, f5, g6, h7. Black
+             to move.
   Line:      1...f4 2.Bxf4 Nxf4 3.Qxf4 Qxf4 4.exf4 Bf8.
   Idea:      f4 liberated f8. Bxf4 Nxf4 Qxf4 Qxf4 exf4 Bf8. The king was in a
              cage.

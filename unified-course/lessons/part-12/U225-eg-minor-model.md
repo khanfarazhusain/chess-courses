@@ -61,27 +61,28 @@
 ### Example 1 · The knight ending `[C11 L91]`
 
 ```text
-  Position:  White: Kg2, Nd1, Bc5, pawns a2, b2, f2, g3, h2. Black: Kf7, Ne5,
-        Bf6, pawns a7, c6, e6, g6, h7. Black to move. Game 5 of the resource.
+  Position:  White: Kg2, Nd1, Bc5, pawns a2, b2, f2, g3, h2. Black: Kf7, Nf5,
+             Bf6, pawns a7, c6, e6, g6, h7. Black to move. Game 5 of the
+             resource.
   Line:      1...Bd4 2.Bxd4 Nxd4 3.f3 e5 4.Kf2 Ke6 5.Nc3 h5, and the knight
-        ending is equal on paper but Black has the freer hand.
+             ending is equal on paper but Black has the freer hand.
   Idea:      The bishops came off and both sides fixed their pawns. The black
-        king went to the centre and the pawns took space.
+             king went to the centre and the pawns took space.
   Source:    Resource game 5, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 2 · Pawn g4 fixes g5 `[C11 L91]`
 
 ```text
-  Position:  White: Kg2, Nd1, Bc5, pawns a2, b2, f2, g3, h2. Black: Kf7, Ne5,
-        Bf6, pawns a7, c6, e6, g6, h7. Black to move. The same position as
-        EXAMPLE 1.
-  Line:      1...Bd4 2.Bxd4 Nxd4 3.f3 e5 4.Kf2 Ke6 5.Nc3 h5 6.Ke3 g5 7.g4
-        Nc2+ 8.Kd2 Nd4 9.Ke3 Nc2+, and the knight checks and the g5 pawn is
-        fixed.
+  Position:  White: Kg2, Nd1, Bc5, pawns a2, b2, f2, g3, h2. Black: Kf7, Nf5,
+             Bf6, pawns a7, c6, e6, g6, h7. Black to move. The same position as
+             EXAMPLE 1.
+  Line:      1...Bd4 2.Bxd4 Nxd4 3.f3 e5 4.Kf2 Ke6 5.Nc3 h5 6.Ke3 g5 7.g4 Nc2+
+             8.Kd2 Nd4 9.Ke3 Nc2+, and the knight checks and the g5 pawn is
+             fixed.
   Idea:      Black played g5 and White answered with g4. The pawn on g5 cannot
-        move, and the knight came to c2 and d4 to attack.
+             move, and the knight came to c2 and d4 to attack.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 
