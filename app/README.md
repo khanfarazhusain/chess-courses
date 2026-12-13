@@ -103,12 +103,14 @@ The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess da
 
 ## Chess engines (`app/engines/`)
 
-Two engines run on the phone, each in its own Web Worker, started only when first asked for a move:
+Four engines run on the phone, each in its own Web Worker, started only when first asked for a move:
 
 | Engine | Files | Download | Strength setting |
 |---|---|---|---|
 | Stockfish 19 lite, single thread (npm `stockfish` 19.0.2) | `engines/stockfish/` | about 1.9 MB | `{elo: 1320-3190}` (UCI_LimitStrength) or `{skill: 0-20}`, plus `movetime` or `depth` |
 | Maia-3 23M, human-like (ONNX fp16, via ONNX Runtime Web 1.31.1, WASM) | `engines/ort/` + model from Hugging Face (pinned commit, SHA-256 checked) | about 61 MB | `{elo: 600-2600, oppElo, temperature}` |
+| Patricia 5.1, aggressive alpha-beta + NNUE (MIT), our WebAssembly build with SIMD (`engines/more-engines.js`) | `engines/patricia/` | about 4.9 MB | `{elo: 500-3000}` (Patricia's own human mode) or `{skill: 1-21}`, plus `movetime`, `depth` or `nodes` |
+| Leela Chess Zero, network T1-256x10-distilled (GPL-3.0), ONNX via ONNX Runtime Web + a small PUCT search (`engines/more-engines.js`) | `engines/lc0/` + `engines/ort/` (shared with Maia-3) | about 56 MB (41 MB if Maia-3 is already saved) | `{nodes: 1-10000}` (1 = network instinct), optional `movetime`, `history` (earlier FENs), `temperature` |
 
 Nothing downloads until the player agrees (a prompt shows the size). Files go into the cache `chess-engines-v1`,
 which `sw.js` serves first and keeps across app updates, so both engines work offline afterwards.
@@ -118,8 +120,15 @@ If you change any engine file, rename that cache in both `sw.js` and `engines/en
 await Engines.download('maia', (done, total) => {});            // or let EngineUI.askDownload('maia') prompt the player
 await Engines.bestMove('stockfish', fen, { elo: 1800, movetime: 800 });  // {bestmove:'e2e4', san, score:{cp|mate}, depth, ms}
 await Engines.bestMove('maia', fen, { elo: 1500 });                       // {bestmove, san, moves:[{uci,san,p}], wdl, ms}
+await Engines.bestMove('patricia', fen, { elo: 1800, movetime: 800 });   // {bestmove, san, score, depth, elo, ms}
+await Engines.bestMove('lc0', fen, { nodes: 50, history: [...] });        // {bestmove, san, moves:[{uci,san,p,visits}], wdl, q, nodes, ms}
 ```
 
 A call for an engine that is not downloaded yet throws an error with `code === 'NEEDS_DOWNLOAD'`.
-Try both engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
+Lc0 is very strong but **not human-like** (its moves match human moves only about 26-46% of the time);
+use Maia-3 for human-like play. Speed measured in Chromium on a Pixel 7-size screen (cloud CPU, single thread; a real
+phone is likely 2-4x slower): Patricia reaches depth 14-16 in 0.5-0.8 s; Lc0 needs about 50 ms per node (1 node ≈ 55 ms,
+50 nodes ≈ 2.6 s). How both were built and checked: `tools/engines/README.md`. More engines plug in with
+`Engines.register(name, {label, note, files, sha, move})`.
+Try the engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
 AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
