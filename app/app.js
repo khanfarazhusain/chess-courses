@@ -54,6 +54,7 @@ const BADGES = [
   { id: 'xp-1000', ic: '🌟', name: '1,000 XP', how: 'Earn 1,000 XP.', ok: p => p.xp >= 1000 },
   { id: 'elo-1200', ic: '🥉', name: 'ELO 1200', how: 'Reach an ELO of 1200.', ok: p => p.elo >= 1200 },
   { id: 'elo-1600', ic: '🥇', name: 'ELO 1600', how: 'Reach an ELO of 1600.', ok: p => p.elo >= 1600 },
+  ...COURSE_BADGES,
 ];
 function checkBadges() {
   let added = false;
@@ -71,23 +72,6 @@ window.Progress = {
   markActive() { markActive(); render(); },
   reset() { P = freshProgress(); save(); markActive(); render(); },
 };
-
-/* ================= course data for the Learn tab =================
-   Empty on purpose: your own course goes here later. Shape of the data:
-   COURSE = { tracks: [ { id:'course', ic:'📘', title:'Chess course',
-       groups: [ { ic:'🌱', title:'Beginner', sub:'Levels 1-4', cls:'', levels: [ { id:'L1', title:'Board and pieces' } ] } ] } ] }
-   Level progress is saved in P.learn[levelId] = { stars: 0-3 }. */
-const COURSE = { tracks: [] };
-
-/* Placeholder data only for previewing the saved Learn design: open the app with ?demo */
-const DEMO = { tracks: [
-  { id: 'a', ic: '📘', title: 'Track 1', groups: [
-    { ic: '🌱', title: 'Section 1', sub: 'Levels 1-3', cls: '', levels: [{ id: 'd1', title: 'Level 1' }, { id: 'd2', title: 'Level 2' }, { id: 'd3', title: 'Level 3' }] },
-    { ic: '🧠', title: 'Section 2', sub: 'Levels 4-5', cls: 'c4', levels: [{ id: 'd4', title: 'Level 4' }, { id: 'd5', title: 'Level 5' }] }] },
-  { id: 'b', ic: '🙈', title: 'Track 2', groups: [
-    { ic: '⚔️', title: 'Section 1', sub: 'Levels 1-2', cls: 'c3', levels: [{ id: 'e1', title: 'Level 1' }, { id: 'e2', title: 'Level 2' }] }] }] };
-const DEMO_MODE = new URLSearchParams(location.search).has('demo');
-const DEMO_STARS = { d1: 3, d2: 1 };
 
 /* ================= helpers ================= */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -127,6 +111,8 @@ function vHome() {
       <small>${L.need - L.into} XP to reach level ${L.lv + 1}</small></div>
   </section>
 
+  ${homeLearnCard()}
+
   <div class="duo">
     <section class="mini m-streak"><span class="eyebrow">🔥 Streak</span><b>${st}</b><small>${st === 1 ? 'day' : 'days'} in a row · best ${P.streak.best}</small>
       <div class="week" aria-label="Last 7 days">${wk.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div></section>
@@ -142,35 +128,14 @@ function vHome() {
   main.innerHTML = h;
 }
 
-/* ================= LEARN: design only, course added later ================= */
-let learnTrack = 0;
-function vLearn() {
-  const C = DEMO_MODE ? DEMO : COURSE;
-  let h = `<div class="stack">` + tabHero('t-learn', '♜', 'Step by step', 'Learn', 'Your chess course, level by level');
-  if (!C.tracks.length) {
-    h += emptyCard('📚', 'Course coming soon', 'Your lessons will appear here, level by level.');
-    main.innerHTML = h + '</div>'; return;
-  }
-  const tr = C.tracks[Math.min(learnTrack, C.tracks.length - 1)];
-  const stars = id => DEMO_MODE ? (DEMO_STARS[id] || 0) : ((P.learn[id] || {}).stars || 0);
-  const pctOf = t => { const all = t.groups.flatMap(g => g.levels); return all.length ? Math.round(100 * all.filter(l => stars(l.id)).length / all.length) : 0; };
-  if (C.tracks.length > 1) h += `<div class="ltrk" role="tablist">${C.tracks.map((t, i) =>
-    `<button role="tab" aria-selected="${t === tr}" class="${t === tr ? 'on' : ''}" data-track="${i}">${t.ic} ${esc(t.title)}<small>${pctOf(t)}%</small></button>`).join('')}</div>`;
-  const levels = tr.groups.flatMap(g => g.levels), cur = Math.max(0, levels.findIndex(l => !stars(l.id))), done = levels.filter(l => stars(l.id)).length;
-  const curL = levels[cur] || levels[0], pct = pctOf(tr);
-  h += `<section class="lnow"><div class="lnow-top"><span class="lnum">${cur + 1}</span><div style="min-width:0"><small class="muted">Level ${cur + 1} / ${levels.length} · ${done} passed</small><b>${esc(curL ? curL.title : '')}</b></div></div>
-    <div class="pct"><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div><span class="ptext">complete · ${done}/${levels.length} levels</span></section>
-    <p class="muted lhint">👇 Tap any level to open it</p>` + pathHTML(tr.groups, stars, cur);
-  if (DEMO_MODE) h += `<p class="muted demo-note">Design preview with placeholder levels (opened with ?demo).</p>`;
-  main.innerHTML = h + '</div>';
-}
-function pathHTML(groups, stars, curIdx) {
+/* ================= LEARN: see learn.js (course, study, quizzes, revision). The level path is drawn here. ================= */
+function pathHTML(groups, stars, curIdx, allOpen) {
   let y = 20, k = 0, nodes = [], h = ''; const ROW = 124, BAN = 84;
   groups.forEach((g, gi) => {
     if (gi) y += 26;
     h += `<div class="pbanner ${g.cls || ''}" style="top:${y}px"><span>${g.ic}</span><div><b>${esc(g.title)}</b><small>${esc(g.sub || '')}</small></div></div>`; y += BAN;
     g.levels.forEach(l => {
-      const x = 50 + 27 * Math.sin(k * 1.05), s = stars(l.id), state = s ? 'done' : k === curIdx ? 'cur' : k < curIdx ? 'open' : 'lock';
+      const x = 50 + 27 * Math.sin(k * 1.05), s = stars(l.id), state = s ? 'done' : k === curIdx ? 'cur' : (k < curIdx || allOpen) ? 'open' : 'lock';
       nodes.push([x, y + 38]);
       h += `<button class="pnode ${state}" style="left:${x}%;top:${y}px" data-level="${esc(l.id)}"><span class="pcirc">${state === 'done' ? '✓' : state === 'lock' ? `${k + 1}<i class="plk">🔒</i>` : k + 1}</span>${state === 'cur' ? '<span class="pgo">You are here</span>' : ''}<span class="pstars">${[1, 2, 3].map(j => `<i class="${j <= s ? 'on' : ''}">★</i>`).join('')}</span><span class="plab">${esc(l.title)}</span></button>`;
       y += ROW; k++;
@@ -181,45 +146,94 @@ function pathHTML(groups, stars, curIdx) {
   return `<div class="pmap" style="height:${H}px"><svg class="ppath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${curve(nodes)}" class="pbase" vector-effect="non-scaling-stroke"/>${curIdx > 0 ? `<path d="${curve(nodes.slice(0, curIdx + 1))}" class="pdone" vector-effect="non-scaling-stroke"/>` : ''}</svg>${h}</div>`;
 }
 
-/* ================= PRACTICE / PLAY / SETTINGS: empty pages for now ================= */
-function vPractice() {
-  main.innerHTML = `<div class="stack">` + tabHero('t-practice', '◎', 'Free training', 'Practice', 'Puzzles, drills and revision') +
-    emptyCard('🧩', 'Coming soon', 'Practice features will be added here.') + `</div>`;
+function homeLearnCard() {
+  if (!IDX) { loadIndex().then(() => { if (tab === 'home') render(); }).catch(() => {}); return ''; }
+  const due = dueIds().length, cur = curLesson(), cs = courseStats();
+  return `<section class="card hlearn"><div class="chead"><h2>📘 Your course</h2><span>${cs.pass}/${cs.total} lessons</span></div>
+    <div class="hl-row"><div><b>${due}</b><small>cards to revise today</small></div><div><b>${fmt(cs.solid)}</b><small>cards solid</small></div><div><b>${S.n.rev ? Math.round(100 * S.n.ok / S.n.rev) : 0}%</b><small>recall rate</small></div></div>
+    ${due ? `<button class="btn main wide" data-review="due">🔁 Start today's revision</button>` : ''}
+    ${cur ? `<button class="btn ${due ? 'ghost' : 'main'} wide" data-study="${cur}">▶ ${passed(cur) ? '' : (P.learn[cur] || {}).pos ? 'Continue' : 'Next'}: ${cur} ${esc(META[cur].title)}</button>` : ''}</section>`;
 }
+
+/* ================= PLAY / SETTINGS (Practice is in practice/practice.js) ================= */
 function vPlay() {
   main.innerHTML = `<div class="stack">` + tabHero('t-play', '♚', 'Play a game', 'Play', 'Games against the computer and friends') +
     emptyCard('♟', 'Coming soon', 'Game modes will be added here.') + `</div>`;
 }
 function vSettings() {
-  main.innerHTML = `<div class="stack">` + tabHero('t-settings', '⚙', 'Your app', 'Settings', 'Look, sound and your data') +
-    emptyCard('🛠', 'Coming soon', 'Settings will be added here.') + `</div>`;
+  const r = S.opt.round || 20;
+  main.innerHTML = `<div class="stack">` + tabHero('t-settings', '⚙', 'Your app', 'Settings', 'Revision and your data') + `
+  <section class="card"><div class="chead"><h2>🔁 Revision</h2></div>
+    <p class="muted small">Cards per revision round. Smaller rounds are easier to fit into a busy day; the schedule stays the same.</p>
+    <div class="seg">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div></section>
+  <section class="card"><div class="chead"><h2>🔓 Lessons</h2></div>
+    <label class="tgl"><span><b>Unlock all lessons</b><small>Open any lesson without passing the one before it. Stars, tests and revision work the same.</small></span>
+      <input type="checkbox" id="unlockall" ${P.unlockAll ? 'checked' : ''}><i aria-hidden="true"></i></label></section>
+  <section class="card"><div class="chead"><h2>📶 Offline</h2></div>
+    <p class="muted small">Lessons are saved on the phone when you open them. Save all 234 now (about 6 MB) to study and revise without internet.</p>
+    <button class="btn ghost wide" data-set="offline">Save the whole course offline</button><p class="muted small" id="offmsg"></p></section>
+  <section class="card"><div class="chead"><h2>💾 Your progress</h2></div>
+    <p class="muted small">Progress lives only on this device. Save a backup file now and then, and load it on a new phone.</p>
+    <button class="btn ghost wide" data-set="export">Save backup file</button>
+    <label class="btn ghost wide filebtn">Load backup file<input type="file" accept=".json,application/json" id="impfile" hidden></label>
+    <button class="btn danger wide" data-set="reset">Reset all progress</button></section></div>`;
+  document.getElementById('unlockall').addEventListener('change', e => { P.unlockAll = e.target.checked; save(); toast(P.unlockAll ? 'All lessons are open' : 'Lessons open in order again'); });
+  const f = document.getElementById('impfile');
+  f.addEventListener('change', () => { const file = f.files[0]; if (!file) return; file.text().then(t => {
+    const j = JSON.parse(t); if (!j || !j.progress || !j.srs) throw new Error('bad');
+    localStorage.setItem(KEY, JSON.stringify(j.progress)); localStorage.setItem(SRS_KEY, JSON.stringify(j.srs));
+    P = load(); S = loadSrs(); toast('Backup loaded'); render(); }).catch(() => toast('That file is not a Chess Course backup')); });
+}
+function settingsClick(e) {
+  const r = e.target.closest('[data-round]'); if (r) { S.opt.round = +r.dataset.round; saveSrs(); render(); return true; }
+  const s = e.target.closest('[data-set]'); if (!s) return false;
+  const what = s.dataset.set;
+  if (what === 'export') {
+    const blob = new Blob([JSON.stringify({ app: 'chess-course', date: today(), progress: P, srs: S })], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `chess-course-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } else if (what === 'offline') {
+    const msg = document.getElementById('offmsg'); s.disabled = true;
+    loadIndex().then(() => { let done = 0; const all = ORDER.slice();
+      const next = () => { if (!all.length) { msg.textContent = `✓ All ${done} lessons saved.`; s.disabled = false; return; }
+        const U = all.shift(); return fetch(`course/${U}.json`).then(() => { done++; msg.textContent = `Saving… ${done}/${ORDER.length}`; }).catch(() => {}).then(next); };
+      return next(); }).catch(() => { msg.textContent = 'No internet right now.'; s.disabled = false; });
+  } else if (what === 'reset') {
+    if (s.dataset.sure) { localStorage.removeItem(SRS_KEY); S = loadSrs(); Progress.reset(); toast('Progress cleared'); }
+    else { s.dataset.sure = '1'; s.textContent = 'Tap again to erase everything'; }
+  }
+  return true;
 }
 
 /* ================= header chips, tabs and routing ================= */
-const VIEWS = { home: vHome, learn: vLearn, practice: vPractice, play: vPlay, settings: vSettings };
+const VIEWS = { home: vHome, learn: vLearn, practice: vPracticeCourse, play: vPlay, settings: vSettings };
 let tab = 'home';
 function render() {
   document.getElementById('chips').innerHTML = `<span class="chip" title="Day streak">🔥 ${liveStreak()}d</span><span class="chip" title="XP">⭐ ${fmt(P.xp)}</span>`;
   document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   VIEWS[tab]();
 }
-function go(t, push = true) {
+let lastKey = '';
+function go(h, push = true) {
+  const parts = String(h || '').split('/'); let t = parts[0];
   if (!VIEWS[t]) t = 'home';
-  const changed = t !== tab; tab = t;
-  if (push && location.hash !== '#' + t) history.pushState(null, '', '#' + t);
+  learnRoute = t === 'learn' ? parts.slice(1) : [];
+  const key = [t, ...learnRoute].join('/'), changed = key !== lastKey; lastKey = key; tab = t;
+  if (push && location.hash !== '#' + h) history.pushState(null, '', '#' + (VIEWS[parts[0]] ? h : t));
   render();
   if (changed) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-badge]'); if (b) { openBadge = openBadge === b.dataset.badge ? null : b.dataset.badge; render(); return; }
-  const t = e.target.closest('[data-track]'); if (t) { learnTrack = +t.dataset.track; render(); }
+  if ((tab === 'learn' || tab === 'home') && learnClick(e)) return;
+  if (tab === 'settings') settingsClick(e);
+  if (tab === 'practice') practiceClick(e);
 });
 addEventListener('popstate', () => go(location.hash.slice(1), false));
+addEventListener('hashchange', () => { if (location.hash.slice(1) !== [tab, ...learnRoute].join('/')) go(location.hash.slice(1), false); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { markActive(); render(); } });
 
 markActive();
-tab = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
-render();
+go(location.hash.slice(1) || 'home', false);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

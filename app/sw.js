@@ -1,11 +1,18 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v1';
-const CORE = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const C = 'chess-course-v4';
+const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
+  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'practice/practice.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json',
+  'practice/lichess/index.json'];
+// The offline puzzle pack (one file per theme, about 2.4 MB in all) is saved in the background after install,
+// so the Practice tab's "More like this" works offline from the first day.
+const packFiles = () => fetch('practice/lichess/index.json').then(r => r.json())
+  .then(j => Object.keys(j.themes).map(t => 'practice/lichess/' + t + '.json'));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {}));
+  caches.open(C).then(c => packFiles().then(f => c.addAll(f))).catch(() => {});
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {

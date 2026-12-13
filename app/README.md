@@ -9,10 +9,10 @@ It works offline after the first open and can be installed with "Add to Home Scr
 | Tab | Status |
 |---|---|
 | Home | Streak, ELO, XP (with levels) and badges. All saved on the phone (localStorage). |
-| Learn | Design only, no lessons. The level-path design is saved in the code and shows up as soon as a course is added. |
-| Practice | Empty page (hero + "coming soon"). |
+| Learn | The unified course: 234 lessons in 13 parts, study steps, recall quizzes, a lesson test, and daily spaced-repetition revision. |
+| Practice | Course-linked practice: daily practice, every course example as an exercise, and unlimited Lichess puzzles per lesson. Only lessons passed in Learn unlock. See "Practice tab" below. |
 | Play | Empty page (hero + "coming soon"). |
-| Settings | Empty page (hero + "coming soon"). |
+| Settings | Revision round size, save the whole course offline, backup / load / reset progress. |
 
 ## Run it on a computer
 
@@ -21,8 +21,6 @@ cd app
 python3 -m http.server 8000
 ```
 Open http://localhost:8000 in the browser. (Opening `index.html` directly also works, but offline mode needs a server.)
-
-To preview the saved Learn design with placeholder levels: http://localhost:8000/?demo#learn
 
 ## Install it on a phone
 
@@ -38,7 +36,7 @@ To preview the saved Learn design with placeholder levels: http://localhost:8000
 Saved in the phone's browser storage under the key `chesscourse.progress.v1`:
 
 ```
-{ v:1, streak:{count,best,last,days}, elo:800, xp:0, badges:{id:date}, learn:{levelId:{stars}} }
+{ v:1, streak:{count,best,last,days}, elo:800, xp:0, badges:{id:date}, learn:{U###:{pass,stars,pos,missed}} }
 ```
 
 - **Streak:** a day counts when the app is opened that day; missing a full day resets it to 1.
@@ -55,19 +53,50 @@ Progress.award('my-id');   // give a badge by id
 Progress.reset();          // clear all progress
 ```
 
-## Adding your course to Learn
+## The course in Learn
 
-Fill `COURSE` in `app.js`:
+The lessons come from `unified-course/lessons/` (the merged edition). A script turns them into app data:
 
-```js
-const COURSE = { tracks: [
-  { id: 'course', ic: '📘', title: 'Chess course', groups: [
-    { ic: '🌱', title: 'Beginner', sub: 'Levels 1-4', cls: '', levels: [
-      { id: 'L1', title: 'Board and pieces' },
-      { id: 'L2', title: 'How pieces move' } ] } ] } ] };
+```
+python3 app/tools/build_course.py    # writes app/course/index.json and app/course/U###.json (needs: pip install chess)
+python3 app/tools/verify_course.py   # checks every line of every lesson is in the app data
 ```
 
-`cls` picks the section colour (`''`, `c2` … `c6`). With 2 tracks the switcher at the top appears.
-Stars per level are read from `P.learn[levelId].stars` (0-3).
+`verify_course.py` rebuilds each lesson line by line from the JSON and compares it with the lesson file (14,265 lines and example boxes), checks the lesson order against `SYLLABUS.md`, and that every review id is unique. It must print `OK`.
 
-When you change files, bump the cache name in `sw.js` (`chess-course-v1` → `v2`) so phones get the update.
+What the data holds: 234 lessons, 3,228 points, 155 glossary terms, 3,118 examples, every one on a board. 2,632 positions are read from the text and checked: the first move of the line is legal in them (python-chess), and 2,603 of them become a "find the move" question. The other 486 boards come from piece lists or move lists in the text, from an earlier example of the same game, from the pieces the text names (a schematic diagram), or are drawn by hand in `tools/board_overrides.json` when the text gives no exact position (169). The app shows a note under each board that is not an exact, checked position, 331 repeated examples, 1,579 source notes. Each point is split into study chunks of 1-3 sentences, and each chunk gets a fill-the-blank question (7,497 in all).
+
+How a lesson is taught (`learn.js`):
+
+1. **Study:** small steps, one chunk at a time. Every 4 points (or 10 glossary terms) a quick recall quiz asks each of them back; a wrong answer returns until it is right.
+2. **Examples:** find the move on the board first (tap piece, tap square), then the line and idea are shown. Repeated examples from other lessons are shown again.
+3. **Lesson test:** every point missed earlier, plus a sample of the rest and five board examples, mixed. Every answer must be right. Only then is the lesson passed and the next one opens (strict SYLLABUS order).
+4. **Revision:** every point, term and example becomes a review card with an SM-2 schedule (1 day, 3 days, then longer by ease, capped at 120 days so cards keep coming back). "Today's revision" mixes due cards from all lessons (interleaved) in rounds of 20. Each review asks a different chunk or blank of the point, alternating fill-the-blank and free recall. "Weak points" repeats cards forgotten twice or more.
+5. **Mastery and stars:** Learning (under 1 week), Getting there (1-3 weeks), Solid (3 weeks+). ★ passed, ★★ every card reached 1 week, ★★★ every card solid. "Read the whole lesson" shows everything with a mastery dot per point.
+
+Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, missed }`, review cards in `localStorage['chesscourse.srs.v1'].it[id] = [dueDay, intervalDays, ease×100, reps, lapses, timesAsked]` (ids `U028.p3`, `U001.g15`, `U028.e12`). XP: +2 per right answer, +30 per lesson passed, +5 per finished round. Eight course badges are added to Home.
+
+When you change files, bump the cache name in `sw.js` (`chess-course-v4` → `v5`) so phones get the update.
+
+## Practice tab
+
+Code in `practice/`, loaded after `learn.js` (it reuses `loadLesson`, `passed`, `boardHTML`, ...). Only lessons you have **passed** in Learn (`P.learn[U].pass`) open their practice, so practice grows as lessons are completed.
+
+- **Daily practice:** a new set every day: course examples that are due again (spaced: 1, 3, 7, 14, 30, 60, 120 days; a miss starts again at 1 day), new examples from the lessons passed most recently, and 5 puzzles on those lessons' themes. A lesson passed during the day adds its examples to today's set.
+- **Course practice, per lesson:**
+  1. **Course examples:** every example of the lesson (3,118 in the course, plus the 331 "same position" repeats, shown in the lesson that points to them and sharing progress with the original). 2,603 are "find the move" on the board; the others show the position (the board when it is exact, else in words), then the line and idea, and you mark whether you had it.
+  2. **More like this (unlimited):** puzzles from the Lichess puzzle database with the lesson's themes (`practice/themes.json`, made by `practice/tools/lesson_themes.py`). Online, new puzzles come from `lichess.org/api/puzzle/batch/<theme>` (no login needed); offline, the pack in `practice/lichess/` is used (saved for offline by `sw.js`). Done puzzles are remembered and not shown again; the difficulty follows your puzzle rating.
+- Saved on the phone in `chesscourse.practice.v1`. `Practice.reset()` in the console clears it.
+
+Licences: the Lichess puzzle database is CC0 (public domain). `practice/chess.js` is chess.js 0.13.4 (BSD-2-Clause, see `practice/chess.js.LICENSE`).
+
+Rebuild and check:
+
+```
+python3 app/practice/tools/lesson_themes.py      # lesson -> Lichess themes
+python3 app/practice/tools/build_practice.py     # Section 1 list from app/course (run after build_course.py)
+python3 app/practice/tools/build_pack.py lichess_db_puzzle.csv   # offline puzzle pack (needs python-chess)
+python3 app/practice/tools/verify_practice.py    # every course example is in Section 1, answers legal
+```
+
+The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess database (now 25,076 puzzles in 64 themes, about 2.4 MB, so every lesson has offline puzzles of its own themes). `build_pack.py --mec ../minds-eye-chess/packs/puz` is a fallback that uses the smaller Lichess subset in `minds-eye-chess`.
