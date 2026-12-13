@@ -259,8 +259,8 @@
              Black: king a8, rooks d8 and h8, knight c6, pawns a6, c7, g7 and h6.
              White to move.
   Line:      1. Be2-f3 pins the knight c6 to the king a8 on the diagonal
-             f3-e4-d5-c6-b7-a8. The rooks then come to the c-file, 2. Rc1 and
-             3. Rc2, and the transcript counts three attackers against two
+             f3-e4-d5-c6-b7-a8. The rooks then come to the c-file, 2. Rc1 and 3.
+             Rhc2, and the transcript counts three attackers against two
              defenders, so the knight is lost.
   Idea:      A pinned piece loses when the attackers outnumber the defenders.
   Source:    The fifth test diagram sent by the user, with the transcript's

@@ -189,9 +189,9 @@
 ### Example 11 · The bishop goes to e3 `[C5 L183]`
 
 ```text
-  Position:  White Kh2, Qb2, Rc2, Nd5, pawns a4 c4 e4 f3 h3. Black Kg8, Qd8,
-             Re1, Bg5, pawns f7 d6 g6 a5 h4. Black to move.
-             FEN 3q2k1/5p2/3p2p1/p2Np1b1/P1P1P2p/5P1P/1QR3PK/4r3
+  Position:  White Kh2, Qb2, Rc2, Nd5, pawns a4 c4 e4 f3 g2 h3. Black Kg8, Qd8,
+             Re1, Bg5, pawns f7 d6 g6 a5 e5 h4. Black to move. FEN
+             3q2k1/5p2/3p2p1/p2Np1b1/P1P1P2p/5P1P/1QR3PK/4r3
   Line:      1...Be3 2.Nxe3 Qg5 and Black threatens both 3...Qg3 mate and
              3...Qf4+.
   Idea:      The black rook stands on the first rank and the bishop and the

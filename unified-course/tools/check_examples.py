@@ -36,8 +36,8 @@ SAN = (r"(?:O-O-O|O-O|0-0-0|0-0"
        r"|[a-h]x[a-h][1-8](?:=?[QRBN])?(?:\s?e\.p\.)?"
        r"|[a-h][1-8](?:=?[QRBN])?)")
 TOK = re.compile(r"(?<![\w/=-])(?:(\d+)\s*\.(\s*\.\.\.?|\s*…)?\s*|(\.\.\.|…)\s*)?(" + SAN + r")([+#]{0,2})([!?]{0,2})(?![\w/-])")
-MATE_AFTER = re.compile(r"^\s*(?:,\s*)?(?:is\s+|and\s+|gives\s+|-\s*)?(?:check)?mate\b(?!\s+(?:threat|next|in\b|on\b|soon))", re.I)
-MATE_IN = re.compile(r"\bmate in (\d+|one|two|three|four|five|six|seven)\b", re.I)
+MATE_AFTER = re.compile(r"^\s*(?:,\s*)?(?:is\s+|gives\s+|-\s*)?(?:check)?mate\b(?!\s+(?:threat|next|in\b|on\b|soon|follows|comes))", re.I)
+MATE_IN = re.compile(r"(?<!threatened )(?<!threatens )(?<!threaten )(?<!threatening )\bmate in (\d+|one|two|three|four|five|six|seven)\b", re.I)
 WORDN = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7}
 BAD_WORDS = re.compile(r"\b(mistake|blunder|error|loses|losing|wrong|fails|failed|refut|trap|dubious|bad move|"
                        r"instead|not\b|tempting|natural move|why not|was it|greedy|hope|swindle)\w*", re.I)
@@ -126,7 +126,9 @@ def read_line(fen, text):
             want = 2 * int(num) + (1 if dots else 0)
             if base is None:
                 base = want - tip.ply if (tip.board.turn == chess.BLACK) == bool(dots) else None
-                if base is None and not played and parse_move(start, san) is None:
+                dest = re.findall(r'[a-h][1-8]', san)
+                own = start.piece_at(chess.parse_square(dest[-1])) if dest else None
+                if base is None and not played and parse_move(start, san) is None and own and own.color != start.turn:
                     # the line starts with the move that led to the board ("49...Rxf5" with the rook already on f5)
                     issues.append(('pre', f'{m.group(0).strip()} is the move that reached the board'))
                     base = want + 1 - tip.ply
@@ -165,18 +167,22 @@ def read_line(fen, text):
         if not mv and num:
             # the text skips the reply ("The king moves, and 2. Nxd7"): any legal reply before the move
             for c in [n for n in reversed(at_ply.get(ply - 1, []))] if not gap else [tip]:
+                fits = []
                 for reply in c.board.legal_moves:
                     bb = c.board.copy(stack=False)
                     bb.push(reply)
-                    mv = parse_move(bb, san)
-                    if mv:
-                        r = Node(bb, c.ply + 1, c, c.board.san(reply), main=False)
-                        at_ply.setdefault(r.ply, []).append(r)
-                        node = r
-                        if gap:
-                            gap = False
-                        break
-                if mv:
+                    mv2 = parse_move(bb, san)
+                    if mv2:
+                        b3 = bb.copy(stack=False)
+                        b3.push(mv2)
+                        score = bool(('#' in marks or MATE_AFTER.match(t[m.end():m.end() + 40])) and b3.is_checkmate()) * 2 + bool('+' in marks and b3.is_check())
+                        fits.append((-score, len(fits), reply, bb, mv2))
+                if fits:
+                    _, _, reply, bb, mv = min(fits, key=lambda x: (x[0], x[1]))
+                    r = Node(bb, c.ply + 1, c, c.board.san(reply), main=False)
+                    at_ply.setdefault(r.ply, []).append(r)
+                    node = r
+                    gap = False
                     break
         if not mv:
             if num or in_run:
@@ -356,8 +362,15 @@ def main():
             fen = ex['fen'] + ' - - 0 1'
             b = chess.Board(fen)
             st = b.status()
+            tm = re.findall(r'\b(white|black)\b(?: \w+)? to (?:move|play)\b', fd.get('Position', ''), re.I)
+            if tm and len({x.lower() for x in tm}) == 1 and (tm[0].lower() == 'white') != b.turn:
+                r['issues'].append(('turn-text', f'the Position says {tm[0]} to move, the board has {"White" if b.turn else "Black"} to move'))
             if not b.is_valid():
                 r['issues'].append(('invalid', str(st).replace('Status.', '')))
+            if ex.get('bk') in ('lgame', 'near'):
+                # the board is the end of the line (lgame) or an earlier board of the game (near): nothing to replay
+                res.append(r)
+                continue
             try:
                 played, iss, main_nodes = read_line(fen, fd.get('Line', ''))
             except Exception as e:  # noqa

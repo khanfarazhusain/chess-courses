@@ -35,12 +35,12 @@
 ### Example 2 · pattern B, the king as helper (schematic) `[C1 L12]`
 
 ```text
-  Position:  White Kb6 and queen on a6; black Ka8. White to move.
-  Line:      1.Qb7#. The queen checks, a7 and b8 are covered by her, and she
-             is defended by Kb6, so Kxb7 is impossible.
+  Position:  White Kb6 and queen on c7; black Ka8. White to move.
+  Line:      1.Qb7#. The queen checks, a7 and b8 are covered by her, and she is
+             defended by Kb6, so Kxb7 is impossible.
   Idea:      Same mate, different division of labour: here the king is only a
-             bodyguard. Remove him and the queen is captured, and the game is
-             a draw with a queen still on the board.
+             bodyguard. Remove him and the queen is captured, and the game is a
+             draw with a queen still on the board.
   Source:    king-and-queen lesson, schematic
 ```
 

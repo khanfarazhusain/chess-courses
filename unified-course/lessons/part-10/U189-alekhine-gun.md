@@ -26,10 +26,10 @@
 ```text
   Position:  White Kg1, Qe3, Rc2, Rc3, Bb5, Nf3, pawns a6 b4 d4 e5 f4 g2 h2.
              Black Kf8, Qd7, Rb8, Rc7, Nc6, Ne7, pawns a7 b6 d5 e6 f5 g7 h6.
-             Black to move.
-             FEN 1r3k2/p1rqn1p1/Ppn1p2p/1B1pPp2/1P1P1P2/2R1QN2/2R3PP/6K1
-  Line:      26.Qc1 Rbc8 27.Ba4 b5 28.Bxb5 Ke8 29.Ba4 Kd8 30.h4 h5 31.Kh2
-             g6 32.g3 and Black resigned.
+             White to move. FEN
+             1r3k2/p1rqn1p1/Ppn1p2p/1B1pPp2/1P1P1P2/2R1QN2/2R3PP/6K1
+  Line:      26.Qc1 Rbc8 27.Ba4 b5 28.Bxb5 Ke8 29.Ba4 Kd8 30.h4 h5 31.Kh2 g6
+             32.g3 and Black resigned.
   Idea:      The queen goes to c1 behind the two rooks on c2 and c3, so the
              treble battery holds the c6 knight and Black runs out of moves.
   Source:    Alekhine - Nimzowitsch, San Remo 1930. Moves checked by replay.

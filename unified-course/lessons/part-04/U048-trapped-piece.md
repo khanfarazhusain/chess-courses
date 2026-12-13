@@ -255,17 +255,16 @@
 ### Example 17 · g5 puts the bishop in jail `[C2 L54]`
 
 ```text
-  Position:  1.e4 c5 2.Nf3 Nc6 3.Bb5 d6 4.0-0 Bd7 5.Re1 Nf6 6.h3 e6 7.c3
-             d5 8.d3 a6 9.Ba4 b5 10.Bc2 dxe4 11.dxe4 e5 12.a4 Be7 13.axb5
-             axb5 14.Rxa8 Qxa8 15.Bg5 Be6 16.Na3 b4 17.Nb1 0-0 18.Ba4 h6
-             19.Bh4 Rd8 20.Nbd2 g5 21.Bg3 Nd7.
-  Line:      22.Bb3? (22.Bb5! Nxb5 23.Bxb5 was the only way to keep a
-             future) 22...Nf8 23.Qc2 f6 and the bishop on g3 has no
+  Position:  1.e4 c5 2.Nf3 Nc6 3.Bb5 d6 4.0-0 Bd7 5.Re1 Nf6 6.h3 e6 7.c3 d5
+             8.d3 a6 9.Ba4 b5 10.Bc2 dxe4 11.dxe4 e5 12.a4 Be7 13.axb5 axb5
+             14.Rxa8 Qxa8 15.Bg5 Be6 16.Na3 b4 17.Nb1 0-0 18.Ba4 h6 19.Bh4 Rd8
+             20.Nbd2 g5 21.Bg3 Nd7.
+  Line:      22.Bb3? (22.Bb5!, aiming at the knight on c6, was the only way to
+             keep a future) 22...Nf8 23.Qc2 f6 and the bishop on g3 has no
              squares for the rest of the game (0-1 on move 43).
-  Idea:      The pawn on g5 is a wall, and every later trade makes the
-             prisoner more expensive (L54 p.4, p.7).
-  Source:    Viktor Bologan v Carlsen, Biel Chess Festival 2012, round 3
-             (0-1)
+  Idea:      The pawn on g5 is a wall, and every later trade makes the prisoner
+             more expensive (L54 p.4, p.7).
+  Source:    Viktor Bologan v Carlsen, Biel Chess Festival 2012, round 3 (0-1)
 ```
 
 ### Example 18 · the collection on the first rank `[C2 L54]`

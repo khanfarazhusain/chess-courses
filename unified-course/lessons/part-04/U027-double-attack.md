@@ -264,14 +264,14 @@
 ### Example 16 · The queen hits the loose bishop `[C12 L41]`
 
 ```text
-  Position:  White: king g1, queen d1, rook c1, bishop c2, pawns a2, b2,
-             f2, g2 and h3. Black: king g8, queen e8, knight c6, bishop
-             h4, pawns a7, f7, g7 and h6. White to move.
+  Position:  White: king g1, queen d1, rook c1, bishop b1, pawns a2, b2, f2, g2
+             and h3. Black: king g8, queen e8, knight c6, bishop h4, pawns a7,
+             f7, g7 and h6. White to move.
   Line:      1. Qa4! Qe7 2. Qxh4 and White wins the bishop.
-  Idea:      The queen comes to a square where it sees the bishop and the
-             black queen must step away first.
-  Source:    Built here, checked with the engine: 1. Qa4 is its first
-             choice, about +6.2, and 2. Qxh4 about +6.6.
+  Idea:      The queen comes to a square where it sees the bishop and the black
+             queen must step away first.
+  Source:    Built here, checked with the engine: 1. Qa4 is its first choice,
+             about +6.2, and 2. Qxh4 about +6.6.
 ```
 
 ### Example 17 · The pawn that is defended `[C12 L41]`
@@ -391,10 +391,10 @@
 ### Example 25 · The bishop goes to e3 `[C5 L54]`
 
 ```text
-  Position:  White Nd5, Qb2, Rc2, Kh2, pawns a4 c4 e4 f3 h3 g2. Black Qd8,
-             Kg8, Bg5, Re1, pawns f7 d6 g6 a5 e5 h4. Black to move.
-             FEN 3q2k1/5p2/3p2p1/p2Np1b1/P1P1P2p/5P1P/1QR3PK/4r3
-  Line:      1...Be3 2.Nxe3 Qg5 with the threats 3...Qxg3 mate and 3...Qf4+.
+  Position:  White Nd5, Qb2, Rc2, Kh2, pawns a4 c4 e4 f3 h3 g2. Black Qd8, Kg8,
+             Bg5, Re1, pawns f7 d6 g6 a5 e5 h4. Black to move. FEN
+             3q2k1/5p2/3p2p1/p2Np1b1/P1P1P2p/5P1P/1QR3PK/4r3
+  Line:      1...Be3 2.Nxe3 Qg5 with the threats 3...Qg3 mate and 3...Qf4+.
   Idea:      The bishop sacrifice takes the defender of g3, and the queen then
              makes two threats at the same time.
   Source:    "Karpov combination", level 7 file, puzzle 112.
@@ -478,12 +478,12 @@
 ### Example 32 · The queen goes to g3 `[C5 L84]`
 
 ```text
-  Position:  White Nc3, Qd3, Rf3, Kh2, Rg1, pawns b5 c5 e5 d4 e3 h3 g2.
-             Black Re8, Rf8, Kg8, Qg5, Ne4, pawns b7 f7 g7 e6 a5 d5 h4. Black
-             to move.
-             FEN 4rrk1/1p3pp1/4p3/pPPpP1q1/3Pn2p/2NQPR1P/6PK/6R1
+  Position:  White Nc3, Qd3, Rf3, Kh2, Rg1, pawns b5 c5 e5 d4 e3 h3 g2. Black
+             Re8, Rf8, Kg8, Qg5, Ne4, pawns b7 f7 g7 e6 a5 d5 h4. Black to
+             move. FEN 4rrk1/1p3pp1/4p3/pPPpP1q1/3Pn2p/2NQPR1P/6PK/6R1
   Line:      1...Qg3+ 2.Rxg3 hxg3+ 3.Kh1 Nf2 mate. If 2.Kh1 then 2...Qxf3
-             3.gxf3 Nf2 mate.
+             3.gxf3 Nf2+ 4.Kg2 Nxd3, and the knight fork leaves Black a rook
+             up.
   Idea:      The queen sacrifice takes the g2 square, and the h-pawn and the
              knight then mate on f2.
   Source:    "King in a tight spot", level 3 file, puzzle 30.

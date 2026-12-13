@@ -68,31 +68,31 @@
 
 ```text
   Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bc1, Bf1, Nc3, Ng1, pawns
-        a2, b2, c2, d2, f2, g2, h2. Black: Ke8, Qa5, Ra8, Rh8, Bc8, Bf8,
-        Nb8, Ng8, pawns a7, b7, c7, e7, f7, g7, h7. Black to move after
-        1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5.
+             a2, b2, c2, d2, f2, g2, h2. Black: Ke8, Qa5, Ra8, Rh8, Bc8, Bf8,
+             Nb8, Ng8, pawns a7, b7, c7, e7, f7, g7, h7. White to move after
+             1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5.
   Line:      4.d4 Nf6 5.Nf3 Bg4 6.Be2 Nc6 7.Be3 O-O-O. Black pins the knight,
-        keeps the position sharp and aims at the white king.
-  Idea:      Against a weaker opponent the aim is a fight, not correctness.
-        A sharp line with long castling starts the attack at once.
+             keeps the position sharp and aims at the white king.
+  Idea:      Against a weaker opponent the aim is a fight, not correctness. A
+             sharp line with long castling starts the attack at once.
   Source:    schematic. The moves 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 with ...Nf6,
-        ...Bg4 and long castling are named in the transcript; no game is
-        claimed.
+             ...Bg4 and long castling are named in the transcript; no game is
+             claimed.
 ```
 
 ### Example 4 · The sound line when a draw is enough `[C9 L7]`
 
 ```text
-  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bf1, Bg5, Nc3, Ng1,
-        pawns a2, b2, c4, d4, e3, f2, g2, h2. Black: Kg8, Qd8, Ra8, Rf8,
-        Be7, Nb8, Nf6, pawns a7, b7, c7, d5, e6, f7, g7, h7. Black to
-        move after 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.
+  Position:  Schematic. White: Ke1, Qd1, Ra1, Rh1, Bf1, Bg5, Nc3, Ng1, pawns
+             a2, b2, c4, d4, e3, f2, g2, h2. Black: Kg8, Qd8, Ra8, Rf8, Be7,
+             Nb8, Nf6, pawns a7, b7, c7, d5, e6, f7, g7, h7. White to move
+             after 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O.
   Line:      6.Nf3 and a calm game with a small center and no early attack.
-        Both sides finish development before any pawn storm.
+             Both sides finish development before any pawn storm.
   Idea:      The opening must match the result you need. When a draw serves
-        you, a solid line is worth more than a sharp one.
+             you, a solid line is worth more than a sharp one.
   Source:    schematic. A standard Queen's Gambit Declined position, built to
-        show the calm choice; no game is claimed.
+             show the calm choice; no game is claimed.
 ```
 
 

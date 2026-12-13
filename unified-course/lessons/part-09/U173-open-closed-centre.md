@@ -172,19 +172,18 @@
 ### Example 8 · the trade that opens both files `[C4 L4]`
 
 ```text
-  Position:  White Kc1, Qd1, Ra1, Rh1, Bc4, Nc3, Nf3, pawns a2, b2, d4,
-             e3, f2, g2, h2; Black Kg8, Qf6, Ra8, Rf8, Bb4, Bc8, Nb8,
-             pawns a7, b7, c5, e6, f7, g7, h6; Black to move, 35 points
-             each. Black has no pawn left in the centre.
-  Line:      10...cxd4 11.Ne4 Qe7 12.exd4 Rd8 13.Qe2 Nc6 14.Rfd1 Ba5
-             15.Ng3 Bb6 16.Qe4 Bd7 17.h4 Be8 18.a3 Rd6 19.Qg4 Rad8
-             20.d5 Qf8 21.Qe4 Ne7 22.Bd3 f5 23.Qe5 Nxd5 24.Bxf5 exf5
-             25.Nxf5 Rc6 26.Ra1 Bf7 27.Rxd5 Bxd5 and White resigned.
+  Position:  White Kg1, Qd1, Ra1, Rf1, Bc4, Nc3, Nf3, pawns a2, b2, d4, e3, f2,
+             g2, h2; Black Kg8, Qf6, Ra8, Rf8, Bb4, Bc8, Nb8, pawns a7, b7, c5,
+             e6, f7, g7, h6; Black to move, 35 points each. Black has no pawn
+             left in the centre.
+  Line:      10...cxd4 11.Ne4 Qe7 12.exd4 Rd8 13.Qe2 Nc6 14.Rfd1 Ba5 15.Ng3 Bb6
+             16.Qe4 Bd7 17.h4 Be8 18.a3 Rd6 19.Qg4 Rad8 20.d5 Qf8 21.Qe4 Ne7
+             22.Bd3 f5 23.Qe5 Nxd5 24.Bxf5 exf5 25.Nxf5 Rc6 26.Rac1 Bf7 27.Rxd5
+             Bxd5 and White resigned.
   Idea:      Black traded his last centre pawn for White's and opened the c-
-             and d-files for four pieces; the isolated pawn White received
-             was never the target, the open lines were.
-  Source:    Shakhriyar Mamedyarov v Magnus Carlsen, Qatar Masters, 2015,
-             0-1
+             and d-files for four pieces; the isolated pawn White received was
+             never the target, the open lines were.
+  Source:    Shakhriyar Mamedyarov v Magnus Carlsen, Qatar Masters, 2015, 0-1
 ```
 
 ### Example 9 · the closed centre buys the time `[C6 L6]`

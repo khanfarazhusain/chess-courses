@@ -111,14 +111,14 @@
 
 ```text
   Position:  White: king g1, bishop c3, pawns f2, g2 and h2. Black: king h8,
-             rook d4, pawns f7, g7 and h7. White to move.
+             rook d4, pawns f7, g6 and h7. White to move.
   Line:      1. Bc3xd4+ wins the rook. The bishop and the king h8 stand on the
              diagonal c3-d4-e5-f6-g7-h8, and the rook d4 is the only piece on
              that line between them, so the rook may not step off it.
   Idea:      A pin against the king is absolute. The pinned piece may not move,
              so the piece that pins it may take it.
-  Source:    Position built for this lesson, checked with Stockfish 19:
-             1. Bxd4+ is its first choice, about +5.8.
+  Source:    Position built for this lesson, checked with Stockfish 19: 1.
+             Bxd4+ is its first choice, about +5.8.
 ```
 
 ### Example 6 · The queen that may not leave the file `[C12 L3]`
@@ -322,7 +322,7 @@
 ### Example 20 · The same method on a file `[C12 L7]`
 
 ```text
-  Position:  White: king g1, queen a4, pawn b2. Black: king a8, knight a5, pawn
+  Position:  White: king g1, queen d1, pawn b2. Black: king a8, knight a5, pawn
              b7. White to move.
   Line:      1. Qa4 pins the knight a5 to the king a8 on the a-file, and attacks
              it. Black defends, for example with 1... b6. Then 2. b2-b4 attacks

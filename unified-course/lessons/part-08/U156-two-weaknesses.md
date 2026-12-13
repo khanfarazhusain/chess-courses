@@ -88,18 +88,17 @@
 ### Example 3 · the break on the kingside `[C4 L8]`
 
 ```text
-  Position:  White Kh2, Ra2, Rd3, Be3, Bg2, Ne2, Nb5, Qd1, pawns b3, c2,
-             e4, g3, h3; Black Kg8, Ra8, Rc6, Qc8, Bd8, Bd7, Nb6, Ne8,
-             pawns a5, d6, e5, f7, g7, h5; White to move, 37 points each.
-  Line:      27.f4 Bf6 28.fxe5 Bxe5 29.Nbd4 Rc8 30.Nf3 Be6 31.Nf4 Bxf4
-             32.gxf4 a4 33.Ng5 axb3 34.Rxa8 Nxa8 35.cxb3 g6 36.f5 d5+
-             37.Kh1 gxf5 38.exd5 Bd7 39.Qxh5 Nd6 40.Bf4 Qb4 41.Qh7+ Kf8
-             42.Bxd6+ Qxd6 43.Qxf7#.
-  Idea:      Four Black pieces watched a5 and d6 while White opened the
-             f-file, took the e5 pawn, and mated with the queen on f7,
-             which the knight on g5 had covered since move 33.
-  Source:    Michael Adams v David Eggleston, British Championship, 2016,
-             1-0
+  Position:  White Kh2, Ra2, Rd3, Be3, Bg2, Ne2, Nb5, Qd1, pawns b3, c2, e4,
+             f2, g3, h3; Black Kg8, Ra8, Rc6, Qb8, Bd8, Bd7, Nb6, Ne8, pawns
+             a5, d6, e5, f7, g7, h5; White to move, 37 points each.
+  Line:      27.f4 Bf6 28.fxe5 Bxe5 29.Nbd4 Rc8 30.Nf3 Be6 31.Nf4 Bxf4 32.gxf4
+             a4 33.Ng5 axb3 34.Rxa8 Nxa8 35.cxb3 g6 36.f5 d5+ 37.Kh1 gxf5
+             38.exd5 Bd7 39.Qxh5 Nd6 40.Bf4 Qb4 41.Qh7+ Kf8 42.Bxd6+ Qxd6
+             43.Qxf7#.
+  Idea:      Four Black pieces watched a5 and d6 while White opened the f-file,
+             took the e5 pawn, and mated with the queen on f7, which the knight
+             on g5 had covered since move 33.
+  Source:    Michael Adams v David Eggleston, British Championship, 2016, 1-0
 ```
 
 ### Example 4 · the pawn storm off a blockaded centre `[C4 L8]`

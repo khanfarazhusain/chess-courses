@@ -127,12 +127,12 @@
 ### Example 8 · The queen goes to e2 `[C5 L64]`
 
 ```text
-  Position:  White Ne5, Ra1, Nb1, Bc1, Qd1, Ke1, Bf1, Rh1, pawns a2 b2 c2 d2
-             e2 f2 g2 h2. Black Ne4, Ra8, Nb8, Bc8, Qd8, Ke8, Bf8, Rh8,
-             pawns a7 b7 c7 d7 e7 f7 g7 h7. White to move.
-             FEN rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R
-  Line:      1.Qe2 and the knight on e4 is pinned. If 1...Nf6 then 2.Nc6+
-             wins the queen; every other black move loses at least a pawn.
+  Position:  White Ne5, Ra1, Nb1, Bc1, Qd1, Ke1, Bf1, Rh1, pawns a2 b2 c2 d2 f2
+             g2 h2. Black Ne4, Ra8, Nb8, Bc8, Qd8, Ke8, Bf8, Rh8, pawns a7 b7
+             c7 d7 f7 g7 h7. White to move. FEN
+             rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R
+  Line:      1.Qe2 and the knight on e4 is pinned. If 1...Nf6 then 2.Nc6+ wins
+             the queen; every other black move loses at least a pawn.
   Idea:      No check and no capture: the quiet queen move pins the knight, and
              the pinned knight has no good square.
   Source:    "Early mistake in Petroff opening", level 5 file, puzzle 35.

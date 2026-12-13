@@ -54,6 +54,24 @@ def main():
     units_csv = list(csv.DictReader(open(UC / "traceability/units.csv", encoding="utf-8")))
     byU = {L["U"]: L for L in build}
     texts = {L["U"]: (UC / L["path"]).read_text(encoding="utf-8") for L in build}
+    # Example corrections (data/corrections.json, listed in CORRECTIONS.md) change source wording on
+    # purpose. For the coverage checks the corrected wording is turned back into the source wording.
+    corr_path = UC / "data/corrections.json"
+    corrections = json.loads(corr_path.read_text()) if corr_path.exists() else []
+    reverted = 0
+    for c in reversed(corrections):
+        U, e = c["id"].split(".")
+        flat = re.sub(r"\s+", " ", texts[U])
+        m = re.search(rf"### Example {e[1:]} ·", flat)
+        if not m:
+            continue
+        end = flat.find("### ", m.end())
+        end = len(flat) if end < 0 else end
+        block = flat[m.start():end]
+        new, old = re.sub(r"\s+", " ", c["new"]).strip(), re.sub(r"\s+", " ", c["old"]).strip()
+        if new and new != old and new in block:
+            texts[U] = flat[:m.start()] + block.replace(new, old, 1) + flat[end:]
+            reverted += 1
     corpus = n(" ".join(re.sub(r"\s+", " ", ANNOT.sub("", t)) for t in texts.values()))
     report, fails = [], 0
 
@@ -112,6 +130,7 @@ def main():
                   f"- Found word for word in the unified lessons: **{found:,}**\n"
                   f"- Not printed twice, because a point from another course says the same thing with every one of its words and is printed once with both source tags: **{merged:,}**\n"
                   f"- In hand-merged lessons, rewritten into a merged statement that names the point (see check 5): **{rewritten:,}**\n"
+                  f"- Example corrections read back to the source wording for this check (see CORRECTIONS.md): **{reverted}** of {len(corrections)}\n"
                   f"- Missing: **{len(missing)}** {'✅' if ok1 else '❌'}\n")
     if missing:
         report.append("Missing lines:\n" + "\n".join(f"- `{c}` {t}" for c, t in missing[:200]) + "\n")

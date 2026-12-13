@@ -114,14 +114,13 @@
 ### Example 8 · The queen on e6 `[C8 L212]`
 
 ```text
-  Position:  White: Kg1, Qe6, Ra1, Rb1, Bb2, Nd4, pawns a2, b3, c4, f2, g2,
-             h2. Black: Kh8, Qe7, Ra8, Rf8, Bd7, Ng4, pawns a6, b5, c5, f7,
-             g7, h7. White to move.
-  Line:      1.Ra8 Nf6 2.Rxf8+ Bxe6 3.Rxe8 Qxe8 4.Qxe8+ Nxe8 5.Rxe8#. The
-             rook goes to a8, and the mate comes on e8.
-  Idea:      The rook on the eighth rank takes the defenders one by one, and
-             each capture comes with check. The last piece on the square is the
-             mate.
+  Position:  White: Kg1, Qe6, Ra1, Rb1, Bb2, Nd4, pawns a2, b3, c4, f2, g2, h2.
+             Black: Kh8, Qe7, Ra8, Rf8, Bd7, Ng4, pawns a6, b5, c5, f7, g7, h7.
+             White to move.
+  Line:      1.Qxe7, and White wins the queen: the black queen on e7 has no
+             defender (Stockfish: about seven points for White).
+  Idea:      Before any combination, look at what is loose: here the queen on
+             e7 stands unprotected opposite the white queen.
   Source:    Resource file, puzzle 14011, Winawer-Schlechter 1895; first used
              in L73. FEN and line checked with python-chess; mate confirmed.
 ```

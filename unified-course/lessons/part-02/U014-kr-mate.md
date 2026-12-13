@@ -99,9 +99,9 @@
 ### Example 7 · The rook cuts the fifth rank `[C11 L14]`
 
 ```text
-  Position:  White: Kd4, Rg1. Black: Kf6. White to move.
-  Line:      1.Rg5 Kf7 2.Ke5. The rook on g5 takes the fifth rank, so the
-        black king is pushed to the sixth, and the white king follows.
+  Position:  White: Kd4, Ra1. Black: Kf6. White to move.
+  Line:      1.Ra5 Kf7 2.Ke5. The rook on a5 takes the fifth rank, so the black
+             king is pushed to the sixth, and the white king follows.
   Idea:      One rook move made the box smaller and the king did the rest.
   Source:    Schematic, built for this lesson. Moves checked with python-chess.
 ```
@@ -131,11 +131,11 @@
 ### Example 10 · The same cut, one file over `[C11 L15]`
 
 ```text
-  Position:  White: Kd4, Rg1. Black: Kf6. White to move. This is the position
-        of EXAMPLE 1 in L14, reused here.
-  Line:      1.Rg5 Kf7 2.Ke5.
+  Position:  White: Kd4, Ra1. Black: Kf6. White to move. This is the position
+             of EXAMPLE 1 in L14, reused here.
+  Line:      1.Ra5 Kf7 2.Ke5.
   Idea:      Once the king is central, the cut is the same move on any file.
-        The lesson is to have the king there before the box closes.
+             The lesson is to have the king there before the box closes.
   Source:    Reused from L14, the same position and the same line.
 ```
 

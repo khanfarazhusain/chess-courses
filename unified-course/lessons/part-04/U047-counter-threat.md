@@ -58,27 +58,27 @@
 ### Example 4 · The same, the queen on h4 `[C12 L39]`
 
 ```text
-  Position:  White: king g1, queen d4, rooks d1 and e1, pawns f2, g2 and
-             h2. Black: king g8, queen h4, rook d8, bishop e6, pawns f7,
-             g7 and h7. White to move.
-  Line:      1. Qxd8 is mate, and the black queen on h4 is too late.
-  Idea:      A queen on the edge is far from the defence of the back
-             rank.
-  Source:    Board supplied with the request, checked with the engine:
-             1. Qxd8 is mate in one.
+  Position:  White: king g1, queen d4, rooks d1 and e1, pawns f2, g2 and h2.
+             Black: king g8, queen h4, rook d8, bishop e6, pawns f7, g7 and h7.
+             White to move.
+  Line:      1. Qxd8+ Qxd8 2. Rxd8 is mate, and the black queen on h4 is too
+             late.
+  Idea:      A queen on the edge is far from the defence of the back rank.
+  Source:    Board supplied with the request, checked with the engine: 1. Qxd8
+             is mate in one.
 ```
 
 ### Example 5 · Checks instead of defence `[C12 L39]`
 
 ```text
-  Position:  White: king g1, queen e4, knight g5, pawns f2, g2 and h2.
-             Black: king g8, queen b2, pawns a7, b7, f7, g7 and g6.
-             White to move. Black threatens a check on the first rank.
-  Line:      1. Qe8+ Kg7 and White keeps giving checks. The engine rates
-             White about eight points better after 1. Qe8+.
+  Position:  White: king g1, queen e4, knight g5, pawns f2, g2 and h2. Black:
+             king g8, queen b2, pawns a7, b7, f7, h7 and g6. White to move.
+             Black threatens a check on the first rank.
+  Line:      1. Qe8+ Kg7 and White keeps giving checks. The engine rates White
+             about six points better after 1. Qe8+ (2. Qxf7+ follows).
   Idea:      A series of checks is a counter threat that never ends.
-  Source:    Board supplied with the request, checked with the engine:
-             1. Qe8+ is its first choice, about +8.1.
+  Source:    Board supplied with the request, checked with the engine: 1. Qe8+
+             is its first choice, about +8.1.
 ```
 
 ### Example 6 · The counter-pin: the knight gives check `[C12 L39]`

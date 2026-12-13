@@ -296,13 +296,13 @@
 ### Example 19 · the king moves to d5 `[C8 L367]`
 
 ```text
-  Position:  White: Ke2, Qb4, Nc6, pawns b2, c5, h3. Black: Kc4, Qc8, Bg5,
-             Ne3, pawns d4, f4, f6. Black to move.
-  Line:      1.Kd5 2.Ne7+ Ke4 3.Nxc8 f3+ 4.Kf2 Bh4+ 5.Kg1 f2+ 6.Kh2 f1=Q.
+  Position:  White: Ke2, Qb4, Nc6, pawns b2, c5, h3. Black: Kc4, Qc8, Bg5, Ne3,
+             pawns d4, f4, f6. Black to move.
+  Line:      1...Kd5 2.Ne7+ Ke4 3.Nxc8 f3+ 4.Kf2 Bh4+ 5.Kg1 f2+ 6.Kh2 f1=Q.
   Idea:      Kd5 avoided panic. Ne7+ Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q
              won. The king was in a cage.
-  Source:    Resource file, puzzle 61, Never resign a won position (2). FEN
-             and line checked with python-chess; the moves are legal.
+  Source:    Resource file, puzzle 61, Never resign a won position (2). FEN and
+             line checked with python-chess; the moves are legal.
 ```
 
 - Example 2 - The Queen On B3 `[C8 L367]` is the same position and line as U031 Example 57 ([U031](U031-pin-exploit.md)).

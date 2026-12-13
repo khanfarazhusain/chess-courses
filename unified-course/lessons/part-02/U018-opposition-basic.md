@@ -166,12 +166,12 @@
 ### Example 12 · The diagonal, then the rank `[C11 L26]`
 
 ```text
-  Position:  White: Kd4, pawn b5. Black: Kh6, pawns a5, b6. White to move,
-        after 1...Kg7 2.Ke5 Kh6.
-  Line:      3.Kd4 Kh7 4.Kd5 Kf6 5.Kd4 Kg5 6.Ke5. The king changes from the
-        diagonal to the rank and keeps the odd count in both.
+  Position:  White: Ke5, pawn b5. Black: Kh6, pawns a5, b6. White to move,
+             after 1...Kg7 2.Ke5 Kh6.
+  Line:      3.Kd4 Kg7 4.Kd5 Kf6 5.Kd4 Kg5 6.Ke5. The king changes from the
+             diagonal to the rank and keeps the odd count in both.
   Idea:      The line changes, the rule does not. Every square on the way also
-        stays inside the square of the a5 pawn.
+             stays inside the square of the a5 pawn.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

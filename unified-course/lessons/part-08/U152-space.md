@@ -110,24 +110,22 @@
 ### Example 5 · a5 and b4 against the dark squares `[C4 L9]`
 
 ```text
-  Position:  White Kg1, Qd1, Ra1, Rf1, Bc1, Be2, Nf3, Nb1, pawns a4, b2,
-             c3, d4, e5, f2, g2, h2; Black Ke8, Qd8, Rc8, Rh8, Bf8, Bg6,
-             Nd7, Nh6, pawns a7, b7, c6, d5, e6, f7, g7; White to move, 39
-             points each. Black's knight on h6 and bishop on g6 have no
-             square on the queenside.
-  Line:      9.a5 a6 10.Bf4 Be7 11.Re1 O-O 12.b4 f6 13.exf6 Rxf6 14.Bg5
-             Rf7 15.Bxh6 gxh6 16.Bd3 Bh5 17.Nbd2 Nf8 18.Re5 Bg6 19.Bxg6
-             hxg6 20.Re3 Bd6 21.Ne5 Rf4 22.Qe2 Rc7 23.Ndf3 Rf5 24.Re1 Rg7
-             25.g3 Be7 26.Kg2 Qc8 27.Qd2 Kh7 28.R3e2 Qd8 29.h4 h5 30.Nd3
-             Rgf7 31.Nfe5 Rg7 32.Nf4 Qc8 33.Nh3 Kg8 34.Re3 Qc7 35.Nf3
-             Rgf7 36.R1e2 R7f6 37.Nfg5 Qd7 38.Qe1 Bd6 39.Nxe6 Nxe6
-             40.Rxe6 Rxe6 41.Rxe6 Kf7 42.Re3 Be7 43.Qe2 and Black
-             resigned at move 61.
+  Position:  White Kg1, Qd1, Ra1, Rf1, Bc1, Be2, Nf3, Nb1, pawns a4, b2, c3,
+             d4, e5, f2, g2, h2; Black Ke8, Qd8, Rc8, Rh8, Bf8, Bg6, Nd7, Nh6,
+             pawns a7, b7, c6, d5, e6, f7, g7, h7; White to move, 39 points
+             each. Black's knight on h6 and bishop on g6 have no square on the
+             queenside.
+  Line:      9.a5 a6 10.Bf4 Be7 11.Re1 O-O 12.b4 f6 13.exf6 Rxf6 14.Bg5 Rf7
+             15.Bxh6 gxh6 16.Bd3 Bh5 17.Nbd2 Nf8 18.Re5 Bg6 19.Bxg6 hxg6 20.Re3
+             Bd6 21.Ne5 Rf4 22.Qe2 Rc7 23.Ndf3 Rf5 24.Re1 Rg7 25.g3 Be7 26.Kg2
+             Qc8 27.Qd2 Kh7 28.R3e2 Qd8 29.h4 h5 30.Nd3 Rgf7 31.Nfe5 Rg7 32.Nf4
+             Qc8 33.Nh3 Kg8 34.Re3 Qc7 35.Nf3 Rgf7 36.R1e2 R7f6 37.Nfg5 Qd7
+             38.Qe1 Bd6 39.Nxe6 Nxe6 40.Rxe6 Rxe6 41.Rxe6 Kf7 42.Re3 Be7 43.Qe2
+             and Black resigned at move 61.
   Idea:      Two pawn moves took b6 and c5 from every Black piece; his only
-             answer, 12...f6, cost him the e6 pawn and then the h6 pawn,
-             and the clamp was still standing at the end.
-  Source:    Michael Adams v Stuart Conquest, British Championship, 2010,
-             1-0
+             answer, 12...f6, cost him the e6 pawn and then the h6 pawn, and
+             the clamp was still standing at the end.
+  Source:    Michael Adams v Stuart Conquest, British Championship, 2010, 1-0
 ```
 
 ### Example 6 · b5 against the c4 bishop `[C4 L9]`

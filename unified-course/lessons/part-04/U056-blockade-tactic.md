@@ -285,16 +285,15 @@
 ### Example 18 · The bishop on g2 `[C8 L263]`
 
 ```text
-  Position:  White: Kg1, Qd3, Nc3, Rf2, Re1, pawns a2, b2, c2, d4, h2.
-             Black: Kg8, Qh4, Rf4, Ng4, Bh3, pawns a7, c6, d5, f3, g7, h6.
-             Black to move.
-  Line:      1...Qg2+ 2.Rxg2 Bxg2+ 3.Kg1 f2#. The queen checks on g2, the
-             rook takes, the bishop takes with check, the king goes to g1, and
-             the pawn mates on f2.
-  Idea:      The queen check on g2 looked like it forced everything open. The
-             bishop check on g2 was the real move: it freed the f-pawn, and
-             that pawn became the mating piece. Liberation beats the emphatic
+  Position:  White: Kg1, Qd3, Nc3, Rf2, Re1, pawns a2, b2, c2, d4, h2. Black:
+             Kg8, Qh4, Rf4, Ng4, Bh3, pawns a7, c6, d5, f3, g7, h6. Black to
              move.
+  Line:      1...Qxf2+ 2.Kh1 Qxh2#. The queen takes the rook with check, the
+             king must go to h1, and the queen mates on h2: the knight g4
+             guards h2 and the bishop h3 covers g2 and g1 is the queen's.
+  Idea:      The rook on f2 was the only guard of the white king. Take it with
+             check, and the knight and the bishop on h3 make h2 a mating
+             square.
   Source:    Resource file, puzzle id 1271. FEN and line checked with
              python-chess; mate confirmed.
 ```

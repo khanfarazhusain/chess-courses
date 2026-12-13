@@ -69,9 +69,9 @@
 ### Example 3 · Qh3 and the mating attack `[C4 L62]`
 
 ```text
-  Position:  White Ke1, Qf3, Ra1, Rh1, Bd3, Nd2, Ne5, pawns a2, b2, c2, d4, e3,
-             f4, g2, h2; Black Ke8, Qd8, Ra8, Rf8, Bb7, Bd6, Nb8, Nd7, pawns
-             a7, b6, c7, d5, e6, f7, g7, h7; White to move.
+  Position:  White Ke1, Qf3, Ra1, Rh1, Bc1, Bd3, Nd2, Ne5, pawns a2, b2, c2,
+             d4, e3, f4, g2, h2; Black Kg8, Qd8, Ra8, Rf8, Bb7, Bd6, Nb8, Nd7,
+             pawns a7, b6, c7, d5, e6, f7, g7, h7; White to move.
   Line:      Qh3 f5 10.Ndf3 Nf6 11.Bd2 Ba6 12.Rg1 Bxd3 13.cxd3 Qe8 14.Ke2 Nbd7
              15.Qh4 c5 16.Bc3 cxd4 17.Bxd4 Nc5 18.g4 Bxe5 19.Nxe5 fxg4 20.Nxg4
              Nxg4 21.Rxg4 g6 22.Rag1 Qd7 23.Qh6 Rf7 24.Rxg6+ hxg6 25.Qh8#
@@ -83,9 +83,9 @@
 ### Example 4 · g6 closes the h-file `[C4 L62]`
 
 ```text
-  Position:  White Ke1, Qf3, Ra1, Rh1, Bd3, Nd2, Ne5, pawns a2, b2, c2, d4, e3,
-             f4, g2, h2; Black Ke8, Qd8, Ra8, Rf8, Bb7, Bd6, Nb8, Nd7, pawns
-             a7, b6, c7, d5, e6, f7, g6, h7; White to move.
+  Position:  White Ke1, Qf3, Ra1, Rh1, Bc1, Bd3, Nd2, Ne5, pawns a2, b2, c2,
+             d4, e3, f4, g2, h2; Black Kg8, Qd8, Ra8, Rf8, Bb7, Bd6, Nb8, Nd7,
+             pawns a7, b6, c7, d5, e6, f7, g7, h7; White to move.
   Line:      Qh3 g6 10.O-O f5 11.Ndf3 Nf6 12.Bd2 Ba6
   Idea:      Black's 9...g6 covered h7, so White castled with 10.O-O instead of
              pressing the h-file.

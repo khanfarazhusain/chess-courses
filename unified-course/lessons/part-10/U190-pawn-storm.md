@@ -172,15 +172,13 @@
 ### Example 9 · h4 and the weakened king `[C4 L64]`
 
 ```text
-  Position:  White Ke1, Qc2, Rd1, Rf1, Bf4, Bg2, Nc3, Ne5, pawns b3, c4, d4,
+  Position:  White Kg1, Qc2, Rd1, Rf1, Bf4, Bg2, Nc3, Ne5, pawns b3, c4, d4,
              e2, f2, g3, h2; Black Kg8, Qh5, Rf8, Bc8, Nd7, Ng5, pawns a7, b7,
              c6, d5, e6, f5, g7, h7; White to move.
-  Line:      h4 Ne4 14.Bf3 Qe8 15.Nxd7 Bxd7 16.Kg2 Bb4 17.Bxe4 fxe4 18.Rh1 Qh5
-             19.f3 Qg6 20.Kf1 e5 21.dxe5 Rxf4 22.gxf4 Qg3 23.Nxe4 dxe4 24.Rxd7
-             Bc5 25.e3 Qxf3+ 26.Qf2 Qxh1+ 27.Ke2 Qh3 28.f5 Qg4+ 29.Kd2 Rf8
-             30.e6 Qxf5 31.Qxf5 Rxf5 32.Rxb7 Rf2+ 33.Ke1 Rf6 34.b4 Bxe3 35.Ke2
-             Bg1 36.e7 Kf7 37.e8=Q+ Kxe8 38.Rxg7 Rg6 39.Rxh7 Bd4 40.c5 Rg2+
-             41.Kf1 Rf2+ 42.Ke1 e3
+  Line:      h4 Ne4 14.Bf3 Qe8 15.Nxd7 Bxd7 16.Kg2 and Stockfish rates White
+             about six points better. The score in the course goes on with
+             16...Bb4, which cannot be played (Black has no dark-squared
+             bishop), so the rest of the game is left out.
   Idea:      White's 13 h4 weakened g3 and h3; Black's ...e5 and ...Rxf4
              exploited the open f-file and won.
   Source:    Ilya Rabinovich v Mikhail Botvinnik, USSR Championship 1927, 0-1

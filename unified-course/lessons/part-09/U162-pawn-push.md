@@ -130,17 +130,17 @@
 ### Example 3 · a pawn move that leaves a square `[C3 L6]`
 
 ```text
-  Position:  Rubinstein v Olland, Carlsbad 1907, round 20, after 4...f5.
-             White: Ra1, Nb1, Bc1, Qd1, Ke1, Bf1, Rh1, Nf3, pawns a3, b2,
-             c2, d4, e3, f2, g2, h2. Black: Ra8, Bc8, Qd8, Ke8, Bf8, Ng8,
-             Rh8, Nc6, pawns a7, b7, d5, e7, f5, g7, h7. White to move.
+  Position:  Rubinstein v Olland, Carlsbad 1907, round 20, after 4...f5. White:
+             Ra1, Nb1, Bc1, Qd1, Ke1, Bf1, Rh1, Nf3, pawns a3, b2, c2, d4, e3,
+             f2, g2, h2. Black: Ra8, Bc8, Qd8, Ke8, Bf8, Ng8, Rh8, Nc6, pawns
+             a7, b7, c5, d5, e7, f5, g7, h7. White to move.
   Line:      5.dxc5 e6 6.b4 Nf6 7.Bb2 Be7 8.Nbd2 O-O 9.Bb5 a5 10.O-O, and
-             4...f5 has left e5 guarded by no black pawn at all: the pawns
-             on d5 and f5 guard e4 and g4, and the pawn on e7 is two squares
-             away. White's knight reaches e5 on move 16 and the dark squares
-             around it go with it; Rubinstein won on move 37.
-  Idea:      One pawn push decided the structure for thirty moves, and it
-             took away a guard that no other pawn could replace.
+             4...f5 has left e5 guarded by no black pawn at all: the pawns on
+             d5 and f5 guard e4 and g4, and the pawn on e7 is two squares away.
+             White's knight reaches e5 on move 16 and the dark squares around
+             it go with it; Rubinstein won on move 37.
+  Idea:      One pawn push decided the structure for thirty moves, and it took
+             away a guard that no other pawn could replace.
   Source:    Rubinstein v Olland, Carlsbad 1907, 1-0
 ```
 
@@ -183,11 +183,11 @@
 ```text
   Position:  The same game, after 15...Bxe6. White: Kg1, Ra1, Re1, Qb3, Bc1,
              Bg2, Ng5, pawns a2, b2, d4, f2, g3, h3. Black: Ke8, Ra8, Rh8, Qd8,
-             Bd6, Be6, Nd7, Nh6, pawns a7, b7, d5, g7, h7. White to move, a
-             piece down, with the black king still in the centre.
+             Bd6, Be6, Nd7, Nh6, pawns a7, b7, g7, h7. White to move, a piece
+             down, with the black king still in the centre.
   Line:      16.Qxe6+ Qe7 17.Rxe4 Kd8 18.Qd5 Nf6 19.Rxe7 Nxd5 20.Re6 Nf5
-             21.Bxd5, and Black resigned with his king on d8 and his pieces
-             on the rim.
+             21.Bxd5, and Black resigned with his king on d8 and his pieces on
+             the rim.
   Idea:      The checks come in the order that forces the king to a square
              where the next one is stronger, and the material is collected on
              the way rather than at the end.

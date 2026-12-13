@@ -120,12 +120,12 @@
 ### Example 8 · The king on d6 and the trade `[C11 L53]`
 
 ```text
-  Position:  White: Ka4, Rc2, pawn b4. Black: Kd5, Rb8. Black to move. The same
-        position as EXAMPLE 1.
-  Line:      8.Kb3 Rb8 9.Rc5+ Kd6 10.Ka4 Ra8+ 11.Kb5 Rb8+ 12.Kc4 Rb7
-        13.b5 Rc7 14.Rxc7 Kxc7, and the king and pawn ending is drawn.
+  Position:  White: Ka4, Rc2, pawn b4. Black: Kd5, Ra8. White to move. The
+             position of EXAMPLE 1 after 7...Ra8+.
+  Line:      8.Kb3 Rb8 9.Rc5+ Kd6 10.Ka4 Ra8+ 11.Kb5 Rb8+ 12.Kc4 Rb7 13.b5 Rc7
+             14.Rxc7 Kxc7, and the king and pawn ending is drawn.
   Idea:      The rook offered itself on c7 and the pawn ending was a draw. That
-        is the second half of the frontal defence.
+             is the second half of the frontal defence.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

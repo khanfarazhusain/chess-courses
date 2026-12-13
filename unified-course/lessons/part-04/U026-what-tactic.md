@@ -38,8 +38,8 @@
   Position:  White: king g1, queen d5. Black: king g8, pawns f7, g7 and h7.
              White to move.
   Line:      1. Qd5-d8 is mate. The queen covers e8, f8 and g8, and the black
-             pawns block f7, g7 and h7. The first check that comes to mind,
-             1. Qd5xg7+, loses the queen to 1... Kxg7.
+             pawns block f7, g7 and h7. The first check that comes to mind, 1.
+             Qd5xf7+, loses the queen to 1... Kxf7.
   Idea:      The mate appears only after you ask where the black king can go.
   Source:    schematic.
 ```

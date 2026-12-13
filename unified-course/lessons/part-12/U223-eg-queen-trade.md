@@ -132,26 +132,27 @@
 
 ```text
   Position:  White: Kg1, Qe2, Ng6, pawns a2, b2, c3, f5, g4, h4. Black: Kh7,
-        Qf6, Bc8, pawns a6, b7, c5, c7, h6. Black to move. Game 6 of the
-        resource.
-  Line:      Bd7 Qe7 Qxe7 Nxe7 g5 hxg5 hxg5 Nd5, and the queens are off and
-        the knight comes to d5.
+             Qf6, Bc8, pawns a6, b7, c5, c7, h6. Black to move. Game 6 of the
+             resource.
+  Line:      Bd7 Qe7 Qxe7 Nxe7 Kg7 Nd5, and the queens are off and the knight
+             comes to d5.
   Idea:      Queen e7 offered the trade with a threat behind it, and the black
-        queen had to take. The pawn on g5 then made the passed pawn on f5.
+             queen had to take. The pawn on g5 then made the passed pawn on f5.
   Source:    Resource game 6, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 8 · Bishop c6 and the blockade `[C11 L101]`
 
 ```text
   Position:  White: Kg1, Qe2, Ng6, pawns a2, b2, c3, f5, g4, h4. Black: Kh7,
-        Qf6, Bc8, pawns a6, b7, c5, c7, h6. Black to move. The same position as
-        EXAMPLE 1.
-  Line:      Bd7 Qe7 Qxe7 Nxe7 g5 hxg5 hxg5 Nd5 Bc6 Nxc7 Bf3 Ne8 Kh6 Nf6 Kg7
-        Kf2 Bd1 Nd7, and the bishop goes to f3 and the knight to d7.
+             Qf6, Bc8, pawns a6, b7, c5, c7, h6. Black to move. The same
+             position as EXAMPLE 1.
+  Line:      Bd7 Qe7 Qxe7 Nxe7 Kg7 Nd5 Bc6 Nxc7 Kf6 Kf2 Ke5 Ne6, and the queens
+             are off, the knight has taken c7 and the white king comes to the
+             centre.
   Idea:      The bishop took c7 and then went to f3 to hit g4. Fischer had a
-        precise answer for that, and the lecture shows it move by move.
+             precise answer for that, and the lecture shows it move by move.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 
@@ -213,27 +214,27 @@
 
 ```text
   Position:  White: Kg1, Rd1, Nf3, Qb7, pawns a4, b2, f2, g2, h3. Black: Kg8,
-        Ra8, Qg6, Ne6, pawns a6, f7, g7, h5. Black to move. Game 44 of the
-        resource.
+             Ra8, Qg6, Nf6, pawns a6, f7, g7, h5. Black to move. Game 44 of the
+             resource.
   Line:      1...Qe4 2.Qxe4 Nxe4 3.b4 Nc3 4.Rd3, and the knight hits the rook
-        and the a pawn and the pawn majority is a target.
+             and the a pawn and the pawn majority is a target.
   Idea:      Pawn b4 was the rash move. Knight c3 was the fork the lecture
-        warns about, and the a4 pawn then fell.
+             warns about, and the a4 pawn then fell.
   Source:    Resource game 44, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 14 · Knight takes a4 `[C11 L118]`
 
 ```text
   Position:  White: Kg1, Rd1, Nf3, Qb7, pawns a4, b2, f2, g2, h3. Black: Kg8,
-        Ra8, Qg6, Ne6, pawns a6, f7, g7, h5. Black to move. The same position
-        as EXAMPLE 1.
-  Line:      1...Qe4 2.Qxe4 Nxe4 3.b4 Nc3 4.Rd3 5.Nxa4 6.Ra3 7.Nb6 8.Ne5
-        9.Kf8 10.Nd3, and the knight takes a4 and then d3.
+             Ra8, Qg6, Nf6, pawns a6, f7, g7, h5. Black to move. The same
+             position as EXAMPLE 1.
+  Line:      1...Qe4 2.Qxe4 Nxe4 3.b4 Nc3 4.Rd3 Nxa4 5.Ra3 Nb6 6.Ne5 Kf8 7.Nd3,
+             and the knight takes a4 and then d3.
   Idea:      The a pawn went and the knight stayed active. The lecture says
-        White lost the pawn because there was no rook c1, and the fork was the
-        reason.
+             White lost the pawn because there was no rook c1, and the fork was
+             the reason.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

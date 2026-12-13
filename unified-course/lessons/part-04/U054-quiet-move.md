@@ -135,30 +135,28 @@
 ### Example 7 · The rook steps to f8 for Black `[C12 L49]`
 
 ```text
-  Position:  White: king f2, queen f6, rook d6, pawns a3, b2, c4, e2 and
-             e3. Black: king g8, queen g4, rook e8, pawns g6 and h6.
-             Black to move.
-  Line:      1... Rf8 Qxf8+ 2. Kxf8 Rd4 and Black wins the queen.
-  Idea:      The rook comes to f8 with no check and offers the exchange
-             to the queen. She must take or lose her attack, and the rook
-             then enters d4.
-  Source:    Board from the puzzle file, checked with the engine:
-             1... Rf8 is its first choice, about +5.7.
+  Position:  White: king f2, queen f6, rook d6, pawns a3, b2, c4, e2 and e3.
+             Black: king g8, queen g4, rook e8, pawns g6 and h6. Black to move.
+  Line:      1... Rf8 2. Qxf8+ Kxf8 3. Rd4 and Black has won the queen for the
+             rook.
+  Idea:      The rook comes to f8 with no check and offers the exchange to the
+             queen. She must take or lose her attack, and the rook then enters
+             d4.
+  Source:    Board from the puzzle file, checked with the engine: 1... Rf8 is
+             its first choice, about +5.7.
 ```
 
 ### Example 8 · The bishop steps to f6 for Black `[C12 L49]`
 
 ```text
-  Position:  White: king g2, queen h4, bishops e1 and h5, knight d3,
-             pawns a5, b3, c4, d5, f4 and h3. Black: king g8, queen c7,
-             bishop g7, knights e4 and f8, pawns a6, b7, c5, d6 and f5.
-             Black to move.
-  Line:      1... Bf6 Qg5+ 2. Bxg5 fxg5 3. Nxg5 and Black is two points
-             up with a winning attack.
-  Idea:      The bishop comes to f6 with no check and offers itself. The
-             queen has no good square, and every capture loses material.
-  Source:    Board from the puzzle file, checked with the engine:
-             1... Bf6 is its first choice, about +7.7.
+  Position:  White: king g2, queen h4, bishops e1 and h5, knight d3, pawns a5,
+             b3, c4, d5, f4 and h3. Black: king g8, queen c7, bishop g7,
+             knights e4 and f8, pawns a6, b7, c5, d6 and f5. Black to move.
+  Line:      1... Bf6 2. Qxf6 Nxf6 and Black has won the queen for the bishop.
+  Idea:      The bishop comes to f6 with no check and offers itself. The queen
+             has no good square, and every capture loses material.
+  Source:    Board from the puzzle file, checked with the engine: 1... Bf6 is
+             its first choice, about +7.7.
 ```
 
 ### Example 9 · The bishop gives itself up `[C5 L43]`
@@ -280,15 +278,15 @@
 ### Example 18 · the checks that follow `[C3 L30]`
 
 ```text
-  Position:  The same game, after 23.Qxd7. White: Kg2, Qd7, Rd1, Rf1, Bb2,
-             Nb1, pawns a2, b3, c4, g3, g5, h2. Black: Kg8, Qg6, Ra8, Bf8,
-             Re2, pawns a7, b7, c6, f7, g7, h7. Black to move, a rook and a
-             knight for the queen, with checks to spend.
-  Line:      23...Re2+ 24.Rf2 Qe4+ 25.Kg1 Bc5 26.Bd4 Bxd4 27.Qxd4 Re1+
-             28.Rf1 Rxf1+ 29.Kxf1 Qh1+ 30.Kf2 Qxh2+ 31.Kf3, and Black's
-             checks ran out before White's material did.
-  Idea:      The side with checks must keep giving them, and the side with
-             the pieces must keep the king on a square where the checks stop.
+  Position:  The same game, after 23.Qxd7. White: Kg2, Qd7, Rd1, Rf1, Bb2, Nb1,
+             pawns a2, b3, c4, g3, g5, h2. Black: Kg8, Qg6, Ra8, Bf8, Re8,
+             pawns a7, b7, c6, f7, g7, h7. Black to move, a rook and a knight
+             for the queen, with checks to spend.
+  Line:      23...Re2+ 24.Rf2 Qe4+ 25.Kg1 Bc5 26.Bd4 Bxd4 27.Qxd4 Re1+ 28.Rf1
+             Rxf1+ 29.Kxf1 Qh1+ 30.Kf2 Qxh2+ 31.Kf3, and Black's checks ran out
+             before White's material did.
+  Idea:      The side with checks must keep giving them, and the side with the
+             pieces must keep the king on a square where the checks stop.
   Source:    Rubinstein v Nimzowitsch, San Sebastian 1912, 1-0
 ```
 
@@ -413,8 +411,8 @@
 ```text
   Position:  White: Kh1, Qe1, Rc1, Re2, Bd2, Bf3, pawns a5, b4, c3, e5, f2, g2, h2. Black: Kg7, Qh4,
              Rc4, Re8, Ba7, Nf5, pawns a6, b5, d5, e6, f7, g5, h5. Black to move.
-  Line:      1.Qxh2+ Kxh2 2.Rh4+ Kg1 3.Ng3 Rd1 4.Rh1#. The queen takes on h2 and the king takes it.
-             The rook checks on h4, the knight goes to g3, and the rook mates on h1.
+  Line:      1...Qxh2+ 2.Kxh2 Rh4+ 3.Kg1 Ng3 4.Rd1 Rh1#. The queen takes on h2 and the king takes
+             it. The rook checks on h4, the knight goes to g3, and the rook mates on h1.
   Idea:      The queen goes first, and the point is the quiet knight move on g3. The knight holds
              the square g1, so the rook mate on h1 cannot be stopped. The transcript calls the pin
              on the h-file the reason the knight works.

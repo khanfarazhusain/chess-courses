@@ -57,7 +57,7 @@
 
 ```text
   Position:  Rubinstein v Alekhine, Karlsbad 1911, round 23, after 52...Rh7.
-             White: Kh4, Rc3, pawns b5, d4, e3, f4, g4. Black: Kd7, Rh7, pawns
+             White: Kh4, Rc3, pawns b5, d4, e3, f3, g4. Black: Kd7, Rh7, pawns
              a7, b6, d5, f5, g6, h5. White to move, with both kings close to the
              h file and the black h5 pawn still able to take.
   Line:      53.Kg5 fxg4 54.fxg4 hxg4 55.Kxg4 Rh1 56.Kg5 Rb1 57.Ra3 Rxb5

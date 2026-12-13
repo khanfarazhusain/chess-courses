@@ -80,11 +80,12 @@
 ### Example 4 · Seven moves and two sacrifices `[C8 L25]`
 
 ```text
-  Position:  White: Kh1, Qe3, Ra1, Rd1, Nd4, Ne4, pawns a4, e2, f3, h3.
-             Black: Kg7, Qc4, Rc2, Re8, Nb4, pawns a5, b3, b6, f5, g6, h5.
-             White to move.
-  Line:      1.Nxf5+ gxf5 2.Rg1+ Kf8 3.Qh6+ Ke7 4.Qd6#. The knight is given
-             on f5, the rook checks on g1, and the queen mates on d6.
+  Position:  White: Kh1, Qe3, Ra1, Rd1, Nd4, Ne4, pawns a4, e2, f3, h3. Black:
+             Kg7, Qc4, Rc2, Re8, Nb4, pawns a5, b3, b6, f5, g6, h5. White to
+             move.
+  Line:      1.Nxf5+ gxf5 2.Rg1+ Kf8 3.Qh6+ Ke7 4.Qd6+ Kf7 5.Qf6#. The knight
+             is given on f5, the rook checks on g1, and the queen checks on d6
+             and mates on f6.
   Idea:      The line is seven moves and gives two pieces. The first move is
              easy, and the last three have to be seen exactly. This one needs a
              slow game; in blitz the same position would be a guess.

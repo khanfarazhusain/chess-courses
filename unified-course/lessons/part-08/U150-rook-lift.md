@@ -59,20 +59,19 @@
 ### Example 3 · the rook leaves the first rank `[C4 L2]`
 
 ```text
-  Position:  White Kg1, Qd1, Ra1, Re1, Bb1, Bg5, Nc3, Ne5, pawns a2, b2,
-             d4, f2, g2, h2; Black Kg8, Qd8, Ra8, Rf8, Be7, Bb7, Nf6,
-             Nb4, pawns a7, b6, e6, f7, g7, h7; White to move. White's d4
-             pawn is isolated and passed, and e5 belongs to his knight.
-  Line:      1.Nf3 Nf6 2.c4 c5 3.Nc3 Nc6 4.e3 e6 5.d4 d5 6.cxd5 Nxd5
-             7.Bd3 cxd4 8.exd4 Be7 9.O-O O-O 10.Re1 Nf6 11.Bg5 Nb4
-             12.Bb1 b6 13.Ne5 Bb7 14.Re3 g6 15.Rg3 Rc8 16.Bh6 Re8 17.a3
-             Nc6 18.Nxg6 hxg6 19.Bxg6 fxg6 20.Qb1 Ne5 21.dxe5 Ne4
-             22.Nxe4 Kh7 23.Nf6+ Bxf6 24.Qxg6+ Kh8 25.Bg7+ Bxg7 26.Qxg7#.
-             The alternative 14.Re2 keeps the rook on the second
-             rank, from which g3 costs two moves.
-  Idea:      The rook left the e-file to join the g-file, and the pawn
-             move that stopped the Bxh7 sacrifice, 14...g6, became the
-             pawn the attack was aimed at.
+  Position:  White Kg1, Qd1, Ra1, Re1, Bb1, Bg5, Nc3, Ne5, pawns a2, b2, d4,
+             f2, g2, h2; Black Kg8, Qd8, Ra8, Rf8, Be7, Bb7, Nf6, Nb4, pawns
+             a7, b6, e6, f7, g7, h7; White to move after 1.Nf3 Nf6 2.c4 c5
+             3.Nc3 Nc6 4.e3 e6 5.d4 d5 6.cxd5 Nxd5 7.Bd3 cxd4 8.exd4 Be7 9.O-O
+             O-O 10.Re1 Nf6 11.Bg5 Nb4 12.Bb1 b6 13.Ne5 Bb7. White's d4 pawn is
+             isolated and passed, and e5 belongs to his knight.
+  Line:      14.Re3 g6 15.Rg3 Rc8 16.Bh6 Re8 17.a3 Nc6 18.Nxg6 hxg6 19.Bxg6
+             fxg6 20.Qb1 Ne5 21.dxe5 Ne4 22.Nxe4 Kh7 23.Nf6+ Bxf6 24.Qxg6+ Kh8
+             25.Bg7+ Bxg7 26.Qxg7#. The alternative 14.Re2 keeps the rook on
+             the second rank, from which g3 costs two moves.
+  Idea:      The rook left the e-file to join the g-file, and the pawn move
+             that stopped the Bxh7 sacrifice, 14...g6, became the pawn the
+             attack was aimed at.
   Source:    Raymond Keene v Anthony Miles, Hastings 1975/76, 1-0
 ```
 

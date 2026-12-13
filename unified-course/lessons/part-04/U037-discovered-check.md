@@ -239,15 +239,17 @@
 ### Example 14 · The promotion checks with two pieces `[C12 L43]`
 
 ```text
-  Position:  White: king g4, rook b7, knight f6, pawns a3, f2 and f7.
-             Black: king g7, rook d8, bishops a5 and c4, knight d4, pawns
-             c6, e5 and g6. White to move.
-  Line:      1. f8=Q+ Kxf8 2. Rf7#.
-  Idea:      The new queen on f8 checks along the diagonal, and the rook
-             b7 checks along the seventh rank: two pieces, one move. The
-             king must take, and the rook mates on f7.
-  Source:    Board from the puzzle file, checked with the engine:
-             1. f8=Q+ is its first choice, mate in 2.
+  Position:  White: king g4, rook b7, knight f6, pawns a3, f2 and f7. Black:
+             king g7, rook d8, bishops a5 and c4, knight d4, pawns c6, e5 and
+             g6. White to move.
+  Line:      1. f8=Q+ Kxf8 2. Nh7+ Ke8 3. Nf6+ Kf8 4. Nh7+, and White draws by
+             perpetual check. 2. Rf7 is not mate: the king or the bishop c4
+             takes the rook.
+  Idea:      The new queen on f8 checks along the diagonal, and the rook b7
+             checks along the seventh rank: two pieces, one move. The king must
+             take, and the knight then checks for ever from h7 and f6.
+  Source:    Board from the puzzle file, checked with the engine: 1. f8=Q+ is
+             its first choice, mate in 2.
 ```
 
 ### Example 15 · The bishop takes on f7 `[C5 L80]`

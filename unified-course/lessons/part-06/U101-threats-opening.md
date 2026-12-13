@@ -158,24 +158,22 @@
 ### Example 9 · the knight on b6 hits the rook `[C4 L13]`
 
 ```text
-  Position:  White Ke1, Qd1, Ra1, Rh1, Bf1, Nc3, Nc4, pawns a2, b2, c2,
-             e4, f2, g2, h2; Black Ke8, Qf6, Rc8, Rh8, Bc8, Be6, Nc6,
-             pawns a6, b7, d6, e5, f7, g7, h7; White to move, 35 points
-             each. Black's d6 pawn is backward and c8 holds a rook.
-  Line:      12.Nb6 Rb8 13.Ncd5 Qd8 14.c3 Be7 15.Bc4 O-O 16.O-O Bg5
-             17.a4 Kh8 18.Qe2 g6 19.Kh1 Bh6 20.b4 f5 21.exf5 gxf5 22.f4
-             Bxd5 23.Nxd5 e4 24.a5 Bg7 25.Rac1 Ne7 26.Rfd1 Nxd5 27.Bxd5
-             Qc7 28.Rc2 Qe7 29.Qe3 Rbc8 30.c4 Rc7 31.g3 Re8 32.Rg2 Qf6
-             33.g4 fxg4 34.Rxg4 Qc3 35.Rg3 Qxb4 36.Rdg1 Qb2 37.Rg5 Qf6
-             38.R1g4 Qa1+ 39.Kg2 Qb2+ 40.Kh3 Rce7 41.f5 Qf6 42.Rh5 Rf8
-             43.Rgh4 h6 44.Rg4 Re5 45.Rgg5 Rc8 46.Kg4 Kh7 47.Rg6 Qf8
-             48.Qg5 Qxf5+ 49.Qxf5 Rxf5 50.Rxg7+ Kxg7 51.Rxf5 and Black
-             resigned.
-  Idea:      The knight took b6 in one move and hit the rook, so the
-             outpost cost nothing; the two knights on b6 and d5 then
-             covered six squares Black's pieces could not use.
-  Source:    Anatoly Karpov v John Nunn, Phillips and Drew Kings, 1982,
-             1-0
+  Position:  White Ke1, Qd1, Ra1, Rh1, Bf1, Nc3, Nc4, pawns a2, b2, c2, e4, f2,
+             g2, h2; Black Ke8, Qf6, Rc8, Rh8, Bf8, Be6, Nc6, pawns a6, b7, d6,
+             e5, f7, g7, h7; White to move, 35 points each. Black's d6 pawn is
+             backward and c8 holds a rook.
+  Line:      12.Nb6 Rb8 13.Ncd5 Qd8 14.c3 Be7 15.Bc4 O-O 16.O-O Bg5 17.a4 Kh8
+             18.Qe2 g6 19.Kh1 Bh6 20.b4 f5 21.exf5 gxf5 22.f4 Bxd5 23.Nxd5 e4
+             24.a5 Bg7 25.Rac1 Ne7 26.Rfd1 Nxd5 27.Bxd5 Qc7 28.Rc2 Qe7 29.Qe3
+             Rbc8 30.c4 Rc7 31.g3 Re8 32.Rg2 Qf6 33.g4 fxg4 34.Rxg4 Qc3 35.Rg3
+             Qxb4 36.Rdg1 Qb2 37.Rg5 Qf6 38.R1g4 Qa1+ 39.Kg2 Qb2+ 40.Kh3 Rce7
+             41.f5 Qf6 42.Rh5 Rf8 43.Rgh4 h6 44.Rg4 Re5 45.Rgg5 Rc8 46.Kg4 Kh7
+             47.Rg6 Qf8 48.Qg5 Qxf5+ 49.Qxf5 Rxf5 50.Rxg7+ Kxg7 51.Rxf5 and
+             Black resigned.
+  Idea:      The knight took b6 in one move and hit the rook, so the outpost
+             cost nothing; the two knights on b6 and d5 then covered six
+             squares Black's pieces could not use.
+  Source:    Anatoly Karpov v John Nunn, Phillips and Drew Kings, 1982, 1-0
 ```
 
 ### Example 10 · the outpost taken after the pawns are broken `[C4 L13]`
@@ -215,18 +213,17 @@
 ### Example 12 · the pawn taken is the one in front of the attack `[C4 L17]`
 
 ```text
-  Position:  White Kg1, Qc3, Rd1, Rd4, Bc2, pawns a3, c3, e3, f2, g2, h4;
-             Black Kg8, Qf6, Rb6, Rb8, Bb7, pawns a7, c4, d5, f4, g6, h7;
-             White to move, 28 points each. Black's pawn on f4 has been
-             pushed to prise open the g-file in front of White's king.
-  Line:      28.Rxf4 Qxc3 29.bxc3 Rb8 30.h5 Rb2 31.Rc1 gxh5 32.Rf5
-             Bc6 33.Rg5+ Kh8 34.Rxh5 R8b7 35.Rh6 Be8 36.Bf5 R2b3 37.Rd1
-             Rxc3 38.Rxd5 Kg8 39.Rd8 Kf8 40.Rc8 Rc1+ 41.Kh2 c3 42.Rhc6
-             a5 43.f3 h5 44.Rc5 Re7 45.e4 c2 46.Rxc2 and Black resigned.
-  Idea:      Here the pawn in front of the attack was the one taken, and
-             the queen exchange that followed was good for White: taking
-             the pawn that opens a file is the opposite decision to the
-             first example.
+  Position:  White Kg1, Qc3, Rd1, Rd4, Bc2, pawns a3, b2, e3, f2, g2, h4; Black
+             Kg8, Qf6, Rb6, Rf8, Bb7, pawns a7, c4, d5, f4, g6, h7; White to
+             move, 28 points each. Black's pawn on f4 has been pushed to prise
+             open the g-file in front of White's king.
+  Line:      28.Rxf4 Qxc3 29.bxc3 Rb8 30.h5 Rb2 31.Rc1 gxh5 32.Rf5 Bc6 33.Rg5+
+             Kh8 34.Rxh5 R8b7 35.Rh6 Be8 36.Bf5 R2b3 37.Rd1 Rxc3 38.Rxd5 Kg8
+             39.Rd8 Kf8 40.Rc8 Rc1+ 41.Kh2 c3 42.Rhc6 a5 43.f3 h5 44.Rc5 Re7
+             45.e4 c2 46.Rxc2 and Black resigned.
+  Idea:      Here the pawn in front of the attack was the one taken, and the
+             queen exchange that followed was good for White: taking the pawn
+             that opens a file is the opposite decision to the first example.
   Source:    Anatoly Karpov v Viktor Korchnoi, Vienna Millenium, 1996, 1-0
 ```
 

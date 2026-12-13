@@ -145,14 +145,14 @@
 ### Example 9 · The mate rook comes from the corner `[C12 L30]`
 
 ```text
-  Position:  Schematic. White: king g1, queen e1, rook a1, pawns f2, g2
-             and h2. Black: king g8, rook e8, bishop e4, pawns f7, g7 and
-             h7. White to move.
-  Line:      1. Qxe4 wins the bishop. After 1... Rxe4 the eighth rank is
-             open, and 2. Ra8 is mate.
+  Position:  Schematic. White: king g1, queen e1, rook a1, pawns f2, g2 and h2.
+             Black: king g8, rook e8, bishop e4, pawns f7, g7 and h7. White to
+             move.
+  Line:      1. Qxe4 wins the bishop. After 1... Rxe4 the eighth rank is open,
+             and 2. Ra8+ Re8 3. Rxe8 is mate.
   Idea:      The deflected piece does not have to be near the mating file.
-  Source:    Schematic, built here. The engine scores 1. Qxe4 about +11
-             and sees mate after the rook takes.
+  Source:    Schematic, built here. The engine scores 1. Qxe4 about +11 and
+             sees mate after the rook takes.
 ```
 
 ### Example 10 · The guard of a mating square `[C12 L30]`
@@ -212,9 +212,10 @@
 
 ```text
   Position:  White Rh7, Nd5, Kb1, Rh1, pawns g6 f5 a2 c2. Black Kf8, Ne7, Bg7,
-             Nc4, Re4, pawns a7 b7 c7 d6. White to move.
-             FEN 5k2/ppp1n1bR/3p2P1/3N1P2/2n1r3/8/P1P5/1K5R
-  Line:      1.f6 Nxd5 2.Rh8+ Bxh8 3.Rxh8 mate. If 1...Bxf6 then 2.Rf7 mate.
+             Nc4, Re4, pawns a7 b7 c7 d6. White to move. FEN
+             5k2/ppp1n1bR/3p2P1/3N1P2/2n1r3/8/P1P5/1K5R
+  Line:      1.f6 Nxd5 2.Rh8+ Bxh8 3.Rxh8 mate. If 1...Bxf6 then 2.Rf7+ Ke8
+             3.Nxf6+ Kd8 4.Rf8 mate.
   Idea:      The pawn push deflects the bishop from g7, and the two rooks take
              the h-file squares one after the other.
   Source:    "Connected passed pawns", level 7 file, puzzle 201.

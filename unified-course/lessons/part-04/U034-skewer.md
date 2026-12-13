@@ -324,14 +324,14 @@
 ```text
   Position:  White: king h2, rook a7, rook b1, bishop f3, pawns g2 and h3.
              Black: king h7, rook f7, rook e6, knight e7. White to move.
-  Line:      1. Bf3-d5 attacks the rook e6, and the rook f7 stands behind it
-             on the diagonal d5-e6-f7-g8. The knight e7 guards d5, but the
-             rook a7 pins it on the seventh rank against the rook f7, so it
-             may not take. The rook e6 must leave the diagonal, and 2. Bxf7
-             wins the rook; if black defends with 1... Rf6, the bishop takes
-             on f7 and the other rook takes back, so white wins an exchange.
-  Idea:      A pin against a rook is enough: the guard of your target square
-             is out of the game.
+  Line:      1. Bf3-d5 attacks the rook e6, and the rook f7 stands behind it on
+             the diagonal d5-e6-f7-g8. The knight e7 guards d5, but the rook a7
+             pins it on the seventh rank against the rook f7, so it may not
+             take. The rook e6 must leave the diagonal, and 2. Bxf7 wins the
+             rook; if black defends with 1... Ref6, the bishop takes on f7 and
+             the other rook takes back, so white wins an exchange.
+  Idea:      A pin against a rook is enough: the guard of your target square is
+             out of the game.
   Source:    The third board of the transcript, with its answer and its word
              'exchange'. The defence 1... Rf6 and the recoil were worked out
              here.
@@ -522,16 +522,15 @@
 ### Example 30 · The queen that blocks its own bishop `[C12 L20]`
 
 ```text
-  Position:  White: king h2, queen c2, bishop b1, pawns f4, g2 and h3.
-             Black: king g7, rooks d7 and e6, bishop f6, pawn f7. White to
-             move.
+  Position:  White: king h2, queen c2, bishop b1, pawns f4, g2 and h3. Black:
+             king g7, rooks d7 and e6, bishop f6, pawn f7. White to move.
   Line:      1. Bf5 would skewer the rooks e6 and d7, but the queen c2 stands
              in front of the bishop b1 on the long diagonal. So 1. Qh7+ goes
              first: the queen is safe on h7 because the bishop b1 guards that
-             whole diagonal. After 1... Kf8, the diagonal is clear, and
-             2. Bf5 attacks the rook e6 with the rook d7 behind it. The rook
-             e6 must leave, and 3. Bxd7 wins the rook; if it defends with
-             2... Re7, then 3. Bxd7 Rxd7 wins an exchange.
+             whole diagonal. After 1... Kf8, the diagonal is clear, and 2. Bf5
+             attacks the rook e6 with the rook d7 behind it. The rook e6 must
+             leave, and 3. Bxd7 wins the rook; if it defends with 2... R6e7,
+             then 3. Bxd7 Rxd7 wins an exchange.
   Idea:      Move the piece that blocks your line, and do it with a check.
   Source:    The fifth board of the test, with its answer.
 ```

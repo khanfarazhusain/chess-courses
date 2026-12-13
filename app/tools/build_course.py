@@ -270,21 +270,25 @@ def add_boards(les):
             except ValueError:
                 fen = None
         if not fen:
-            sm = re.match(r'^\s*(?:same as|the position of|the same position as) example (\d+)[,.]?\s*(?:with\s+)?(white|black)?', pos, re.I)
-            if sm and sm.group(1) in by_n:
-                b = chess.Board(by_n[sm.group(1)][0])
-                if sm.group(2):
-                    b.turn = sm.group(2).lower() == 'white'
-                if b.is_valid():
+            sm = re.match(r'^\s*(?:same as|the position of|the same position as) example (\d+)\b[,.]?\s*(.*)$', pos, re.I | re.S)
+            # "Example N" counts the examples of the same source lesson (the tag), not the unified lesson
+            if sm and bt.get(sm.group(1)):
+                b = apply_mods(chess.Board(bt[sm.group(1)][0]), sm.group(2))
+                if b is not None and b.is_valid():
                     fen = b.fen()
         if not fen:
             fen = parse_position(pos, line)
+        named = False
+        said = {x.lower() for x in re.findall(r'\b(white|black)\b(?: \w+)? to (?:move|play)\b', pos, re.I)}
         if fen:
+            fen0 = fen
             fen, ok = fix_turn(fen, line)
             if ok is False:
                 fen = None
+            elif len(said) == 1 and (fen.split()[1] == 'w') != ('white' in said):
+                fen, ok, named = fen0, None, True  # the Position names the side to move: the line's first move is not the answer
         if fen:
-            mv = first_move_uci(fen, line)
+            mv = None if named else first_move_uci(fen, line)
             if mv:
                 ex['mv'] = mv
         else:
@@ -328,6 +332,44 @@ def add_boards(les):
             stats['noboard'] += 1
         bt[str(len(bt) + 1)] = (fen, line) if fen else None
     return stats
+
+
+PIECE = {'king': 'k', 'queen': 'q', 'rook': 'r', 'bishop': 'b', 'knight': 'n', 'pawn': 'p'}
+
+
+def apply_mods(b, rest):
+    """Apply the changes a Position names after 'the position of Example N': pieces moved or added, moves played,
+    the side to move. Returns None when the text holds anything else (the board is then not exact)."""
+    t = ' ' + ' '.join(rest.split())
+    for m in re.finditer(r'with (?:the |a |an )?(white|black) (king|queen|rook|bishop|knight|pawn) moved from ([a-h][1-8]) to ([a-h][1-8])', t, re.I):
+        a, z = chess.parse_square(m.group(3)), chess.parse_square(m.group(4))
+        pc = b.piece_at(a)
+        if not pc or pc.symbol().lower() != PIECE[m.group(2).lower()] or (pc.color == chess.WHITE) != (m.group(1).lower() == 'white'):
+            return None
+        b.remove_piece_at(a); b.set_piece_at(z, pc)
+    t = re.sub(r'with (?:the |a |an )?(white|black) (king|queen|rook|bishop|knight|pawn) moved from [a-h][1-8] to [a-h][1-8]', '', t, flags=re.I)
+    for m in re.finditer(r'with (?:a |an )?(white|black) (king|queen|rook|bishop|knight|pawn) added on ([a-h][1-8])', t, re.I):
+        z = chess.parse_square(m.group(3))
+        if b.piece_at(z):
+            return None
+        sym = PIECE[m.group(2).lower()]
+        b.set_piece_at(z, chess.Piece.from_symbol(sym.upper() if m.group(1).lower() == 'white' else sym))
+    t = re.sub(r'with (?:a |an )?(white|black) (king|queen|rook|bishop|knight|pawn) added on [a-h][1-8]', '', t, flags=re.I)
+    mt = re.search(r'\b(white|black) to (?:move|play)\b', t, re.I)
+    if mt:
+        b.turn = mt.group(1).lower() == 'white'
+    t = re.sub(r'\b(white|black) to (?:move|play)\b', '', t, flags=re.I)
+    for m in re.finditer(r'(?:after|(?:white|black) plays) ((?:\d+\s*\.(?:\s*\.\.)?\s*[KQRBNO][^\s.,]*|\d+\s*\.(?:\s*\.\.)?\s*[a-h][^\s.,]*)\s*)', t, re.I):
+        mv = re.sub(r'^\d+\s*\.(\s*\.\.)?\s*', '', m.group(1).strip())
+        b.turn = not bool(re.search(r'\.\s*\.\.', m.group(1))) if not mt else b.turn
+        try:
+            b.push_san(mv)
+        except ValueError:
+            return None
+    t = re.sub(r'(?:after|(?:white|black) plays) (?:\d+\s*\.(?:\s*\.\.)?\s*\S+?)(?=[\s.,]|$)', '', t, flags=re.I)
+    if re.search(r'[a-z]{3,}', re.sub(r'\b(?:and|the|of|this|is|it)\b', '', t, flags=re.I)):
+        return None
+    return chess.Board(b.fen())
 
 
 def first_move_uci(fen, line):

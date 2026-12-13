@@ -102,16 +102,15 @@
 ### Example 6 · The queen leaves d5 with a check `[C12 L45]`
 
 ```text
-  Position:  White: king g1, queen d5, rook d1, pawns a2, b2, f2, g2
-             and h3. Black: king h8, rook d8, pawns a7, b7, f7, g7 and
-             h6. White to move.
-  Line:      1. Qxd8+ Kh7 2. Qd3+ Kg8 3. Qf5 f6 4. Qg6 and mate comes
-             on the next move.
-  Idea:      The queen stands on the d-file in front of the rook. It
-             takes d8 with check, and the mate then comes down the
-             lines that open.
-  Source:    Board supplied with the request, checked with the engine:
-             1. Qxd8+ is its first choice, mate in 6.
+  Position:  White: king g1, queen d5, rook d1, pawns a2, b2, f2, g2 and h3.
+             Black: king h8, rook d8, pawns a7, b7, f7, g7 and h6. White to
+             move.
+  Line:      1. Qxd8+ Kh7 2. Qd3+ Kg8 3. Qf5 f6 4. Qg6 and mate follows: 5. Rd8
+             mate, or 4... Kf8 5. Rd8+ Ke7 6. Qe8 mate.
+  Idea:      The queen stands on the d-file in front of the rook. It takes d8
+             with check, and the mate then comes down the lines that open.
+  Source:    Board supplied with the request, checked with the engine: 1. Qxd8+
+             is its first choice, mate in 6.
 ```
 
 ### Example 7 · The knight leaves the queen's file `[C12 L45]`

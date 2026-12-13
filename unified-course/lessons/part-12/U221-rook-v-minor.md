@@ -45,22 +45,27 @@
 ```text
   Position:  White: Kf6, Ra1. Black: Kg8, Nb6. White to move. Schematic.
   Line:      1.Ra8+ Kh7 2.Rb8, and the rook takes the eighth rank and then
-        attacks the knight.
+             attacks the knight.
   Idea:      The lecture gives rook a8 as the winning move in this kind of
-        position: the king loses the back rank and the knight is lost.
+             position: the king loses the back rank and the knight is lost.
+             Correction from the tablebase: in this exact position 1.Ra8+ only
+             draws; the win starts with 1.Rd1 (or 1.Ke6), keeping the knight
+             away from the king first.
   Source:    Schematic, built from the lecture's words. Moves checked with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 2 · The knight has no good square `[C11 L106]`
 
 ```text
-  Position:  White: Kf6, Ra1. Black: Kg8, Nb6. White to move. The same
-        position as EXAMPLE 1.
+  Position:  White: Kf6, Ra1. Black: Kg8, Nb6. White to move. The same position
+             as EXAMPLE 1.
   Line:      1.Ra8+ Kh7 2.Rb8 Nd5+ 3.Ke6 Nc3 4.Rb3, and the rook attacks the
-        knight again on the third rank.
+             knight again on the third rank.
   Idea:      Every square the knight takes is covered. The king and the rook
-        take turns, and the knight runs out of squares.
+             take turns, and the knight runs out of squares. (Tablebase: in
+             this exact position 1.Ra8+ draws with best defence; 1.Rd1 is the
+             winning move.)
   Source:    The same schematic. Moves checked with python-chess.
 ```
 
@@ -92,21 +97,26 @@
 ```text
   Position:  White: Kd4, Rf1. Black: Kh7, Nc7. White to move. Schematic.
   Line:      1.Rf2 Kg7 2.Rc2, and the rook cuts the c file and attacks the
-        knight.
+             knight. (Tablebase: 1.Rf2 only draws with best defence; the
+             winning move is 1.Rf7+, driving the king away from the knight
+             first.)
   Idea:      The lecture calls rook f2 the start of the hunt and rook c2 the
-        Karpov move: the knight loses a group of squares at once.
+             Karpov move: the knight loses a group of squares at once.
   Source:    Schematic, built from the lecture's words. Moves checked with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 6 · The knight is taken `[C11 L108]`
 
 ```text
   Position:  White: Kd4, Rf1. Black: Kh7, Nc7. White to move. The same position
-        as EXAMPLE 1.
+             as EXAMPLE 1.
   Line:      1.Rf2 Kg7 2.Rc2 Kf6 3.Rxc7, and the rook takes the knight.
+             (Tablebase: Black can hold after 1.Rf2 by keeping the knight next
+             to its king; 1.Rf7+ is the winning move.)
   Idea:      The black king was too far away to help. This is the reason the
-        lecture says the split position is won without help from the defender.
+             lecture says the split position is won without help from the
+             defender.
   Source:    The same schematic. Moves checked with python-chess.
 ```
 
@@ -126,12 +136,13 @@
 
 ```text
   Position:  White: Kg6, Rd1. Black: Kg8, Bb2. White to move. The same position
-        as EXAMPLE 1.
-  Line:      1.Rd7 Bc3 2.Rd8, and it is mate again.
+             as EXAMPLE 1.
+  Line:      1.Rd8#, at once: the bishop on b2 cannot come back to the eighth
+             rank to block.
   Idea:      The bishop moved, and it still could not reach the eighth rank or
-        the white king. The mate arrives one move later.
+             the white king. The mate arrives one move later.
   Source:    The same schematic. Moves checked and mate confirmed with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 9 · Bishop g8 `[C11 L110]`

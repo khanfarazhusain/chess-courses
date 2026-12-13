@@ -110,13 +110,14 @@
 
 ```text
   Position:  White: Kg3, Rh7, Bd3, pawns a4, d4, f4, f5, g5. Black: Kf8, Rb6,
-        Ne3, pawns a7, c6, c7, d5, g6. Black to move. Game 3 of the resource.
-  Line:      1...Nf5 2.Bxf5 gxf5 3.Kg3 Rxc3+ 4.Kh4 Rf3 5.g6, and the white
-        king is in and the pawns are rolling.
+             Ne3, pawns a7, c6, c7, d5, g6. Black to move. Game 3 of the
+             resource.
+  Line:      1...Nxf5+ 2.Bxf5 gxf5 3.Kh4 c5 4.dxc5 Rc6 5.Kh5 Rxc5 6.g6, and the
+             white king is in and the pawns are rolling.
   Idea:      The knight was taken and the king walked in. The pawn on c3 was
-        given to make a road for the king.
+             given to make a road for the king.
   Source:    Resource game 3, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 2 · The seventh rank and the pawns `[C11 L60]`
@@ -159,13 +160,12 @@
 
 ```text
   Position:  White: Kd3, Be3, Rf1, pawns b2, d4, f4, h3. Black: Kd6, Rf8, Bc6,
-        pawns b5, d5, g4, g6. White to move. Game 21 of the resource.
-  Line:      1.hxg4 c5 2.dxc5+ Bxc5 3.Bxc5+ Kxc5 4.f5, and the pawn break comes
-        at once.
+             pawns b5, d5, g4, g6. White to move. Game 21 of the resource.
+  Line:      1.hxg4 Rh8 2.f5 gxf5 3.Rxf5, and the pawn break comes at once.
   Idea:      The bishops came off, and f5 came while his king was still on c5.
-        The lecture calls this the only winning move.
+             The lecture calls this the only winning move.
   Source:    Resource game 21, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 6 · The protected passed pawn `[C11 L63]`
@@ -245,12 +245,12 @@
 ### Example 12 · The king takes the pawns `[C11 L66]`
 
 ```text
-  Position:  White: Kg2, Rf1, pawns a2, b2, d3. Black: Kd6, Rh8, pawns a7, b6,
-        f7, h5. White to move, after 4...Rc8.
+  Position:  White: Kg2, Rf1, pawns a2, b2, d3. Black: Kd6, Rc8, pawns a7, b6,
+             f7, h5. White to move, after 4...Rc8.
   Line:      5.Rxf7 Rc7 6.Rf2 Ke5 7.a4 Kd4 8.a5 Kxd3, and the black king takes
-        the pawns.
+             the pawns.
   Idea:      The rook held the seventh rank while the king went to the pawns.
-        The activity, not the extra pawn, decided the game.
+             The activity, not the extra pawn, decided the game.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 
@@ -438,15 +438,15 @@
 ### Example 27 · Rook e3 and the targets `[C11 L77]`
 
 ```text
-  Position:  White: Kg1, Rd7, Re1, Nd5, pawns c3, e4, f2, g3, h2. Black: Kg7,
-        Rb5, Rc4, Bb6, pawns d6, e5, g6, h7. White to move. Game 36 of the
-        resource.
+  Position:  White: Kg1, Rd8, Re1, Nd5, pawns c3, e4, f2, g3, h2. Black: Kg7,
+             Rb5, Rc4, Bb6, pawns d6, e5, g6, h7. White to move. Game 36 of the
+             resource.
   Line:      1.Nxb6 Rxb6 2.Re3 Rc8 3.Rf3 Rf8 4.Kf1 g5 5.h4 g4, and the white
-        rooks are the active ones.
+             rooks are the active ones.
   Idea:      The knight went for the bishop and the rooks took e3 and f3. The
-        f7 pawn became the target, and the black pawns had to move.
+             f7 pawn became the target, and the black pawns had to move.
   Source:    Resource game 36, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 28 · The king makes progress `[C11 L77]`
@@ -491,26 +491,28 @@
 ### Example 31 · Rook c4 `[C11 L100]`
 
 ```text
-  Position:  White: Kg1, Rb4, Rc3, Bf3, pawns b2, c5, g2. Black: Kg8, Rb8, Nf6,
-        pawns a5, b6, f7, g6, h6. Black to move. Game 114 of the resource.
+  Position:  White: Kg1, Rb4, Rc3, Bf3, pawns a4, b2, c5, g2. Black: Kg8, Rb8,
+             Nf6, pawns a5, b6, f7, g6, h6. Black to move. Game 114 of the
+             resource.
   Line:      axb4 Rc4 bxc5 Rxc5 Kg7 a5, and the bishop has the long diagonal
-        and the a pawn is passed.
+             and the a pawn is passed.
   Idea:      Rook c4 was the move that kept the ending alive. After the rook
-        took c5, White was a pawn down and still better.
+             took c5, White was a pawn down and still better.
   Source:    Resource game 114, moves as the file gives them. Played out with
-        python-chess.
+             python-chess.
 ```
 
 ### Example 32 · Rook c1 and the fourth rank `[C11 L100]`
 
 ```text
-  Position:  White: Kg1, Rb4, Rc3, Bf3, pawns b2, c5, g2. Black: Kg8, Rb8, Nf6,
-        pawns a5, b6, f7, g6, h6. Black to move. The same position as EXAMPLE 1.
+  Position:  White: Kg1, Rb4, Rc3, Bf3, pawns a4, b2, c5, g2. Black: Kg8, Rb8,
+             Nf6, pawns a5, b6, f7, g6, h6. Black to move. The same position as
+             EXAMPLE 1.
   Line:      axb4 Rc4 bxc5 Rxc5 Kg7 a5 Re8 Rc1 Re5 Ra1 Re7 Kf2 Ne8 a6 Ra7 Ke3,
-        and the white rook is behind the a pawn and the black rook is in front
-        of it.
+             and the white rook is behind the a pawn and the black rook is in
+             front of it.
   Idea:      Rook c1 put the rook behind the passed pawn. The lecture says the
-        pawn advance would have given only a small edge.
+             pawn advance would have given only a small edge.
   Source:    The same game, the later moves. Played out with python-chess.
 ```
 

@@ -194,10 +194,10 @@
 ### Example 13 · The bishop check on c6 `[C8 L192]`
 
 ```text
-  Position:  White: Kc1, Rd1, Qb5, Be3, Ng3, pawns a2, a6, c3, g6. Black: Ka8,
+  Position:  White: Kc1, Rd1, Qb5, Bd7, Ng3, pawns a2, a6, c3, g6. Black: Ka8,
              Qf8, Rh8, Nd8, Bf3, pawns a7, c5, c7, e5, f6, g7. White to move.
   Line:      1.Bc6+ Nxc6 2.Qb7#. If 1...Nb7, then 2.Qxb7#. If 1...Bxc6, then
-             2.Qxc6+ Kb8 3.Qxc7+ Ka8 4.Qc8#.
+             2.Qxc6+ Kb8 3.Rxd8+ Qxd8 4.Qb7#.
   Idea:      The bishop check covers b7 and opens the d-file for the rook. The
              a6 pawn guards the queen on b7, so the king cannot take it. Each
              answer has its own mate.
