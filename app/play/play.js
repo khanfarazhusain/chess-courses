@@ -1,0 +1,500 @@
+'use strict';
+/* Play tab: a full game against any engine in engines/ (Stockfish 19, Patricia, Lc0, Maia-3, DSC,
+ * chess-autocomplete 91M / 350M), with each engine's own strength setting.
+ *
+ * Rules come from chess.js (practice/chess.js): legal moves, check, mate, stalemate, castling, en passant,
+ * promotion, 50-move rule, threefold repetition and insufficient material.
+ * The engines run in their own Web Workers (engines/engines.js), so the screen never freezes while they think.
+ *
+ * Saved on the phone in localStorage['chesscourse.play.v1']:
+ *   { v:1, set:{eng, color, s:{engine id: strength settings}}, game:{...the game in progress...}, hist:[results, newest first] }
+ * Hook: window.Play.onResult = r => {...}  is called after every finished game with
+ *   { date, eng, engName, level, color, result:'1-0'|'0-1'|'1/2-1/2', score:1|0.5|0, why, moves, rated, oppElo, eloBefore, eloAfter, xp }
+ */
+(function () {
+  const PKEY = 'chesscourse.play.v1';
+  const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const escp = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const myElo = () => (window.Progress ? Progress.get().elo : 800);
+  const temp = s => (s.varied ? 1 : 0);
+
+  /* ---------- the engines and their strength settings ----------
+     kind: 'elo'   = a real playing-strength setting (Elo) from the engine itself
+           'nodes' = search size (Lc0), not an Elo
+           'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
+  const ENG = [
+    { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
+      note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
+      def: { mode: 'elo', elo: 1500, skill: 5 },
+      opts: s => s.mode === 'skill' ? { skill: s.skill, movetime: 600 } : { elo: s.elo, movetime: 700 },
+      level: s => s.mode === 'skill' ? `Skill ${s.skill}` : `Elo ${s.elo}`,
+      eloOf: s => (s.mode === 'skill' ? null : s.elo) },
+    { id: 'patricia', name: 'Patricia 5.1', ic: '⚔️', tag: 'Engine · aggressive',
+      note: 'A strong attacking engine. Its Elo setting (500-3000) is Patricia\'s own "human" mode, which picks slightly worse moves on purpose; the levels are 500, 800, 1000, 1200 ... 2500, 2650, 2800, 3000.',
+      def: { elo: 1200 },
+      opts: s => ({ elo: s.elo, movetime: 800 }),
+      level: s => `Elo ${s.elo}`, eloOf: s => s.elo },
+    { id: 'lc0', name: 'Leela Chess Zero', ic: '🧠', tag: 'Neural engine · not human-like',
+      note: 'Very strong, but it plays like an engine, not a human (its moves match human moves only about 26-46% of the time). It has no Elo setting: you choose how many positions it looks at (nodes). 1 node is its first instinct and is already quite strong.',
+      def: { nodes: 10 },
+      opts: s => ({ nodes: s.nodes }),
+      level: s => `${s.nodes} node${s.nodes > 1 ? 's' : ''}`, eloOf: () => null },
+    { id: 'maia', name: 'Maia-3', ic: '🙂', tag: 'Human-like · by rating',
+      note: 'Plays like a human of the rating you pick (600-2600), including human mistakes. The rating tells the model which players to copy; it is the model\'s own setting, so its real strength can be a bit different.',
+      def: { elo: 1100, varied: false },
+      opts: s => ({ elo: s.elo, oppElo: clamp(myElo(), 600, 2600), temperature: temp(s) }),
+      level: s => `Elo ${s.elo}${s.varied ? ' · varied' : ''}`, eloOf: s => s.elo },
+    { id: 'dsc', name: 'DSC (ChessDS)', ic: '🎓', tag: 'Human-like · master games',
+      note: 'Human-like model trained on games of 2200+ online and 2400+ classical players. There is no true Elo setting: the rating below only tells the model which players to copy (2200-2800). Its real playing strength has not been measured.',
+      def: { elo: 2400, varied: false },
+      opts: (s, G) => ({ whiteElo: s.elo, blackElo: s.elo, timeControl: 'classical', history: G.fens.slice(0, -1), temperature: temp(s) }),
+      level: s => `copies ${s.elo}${s.varied ? ' · varied' : ''}`, eloOf: () => null },
+    { id: 'ac91', name: 'chess-autocomplete 91M', ic: '✍️', tag: 'Human-like · reads the whole game',
+      note: 'Guesses the move a human would play next from the whole game so far. There is no true Elo setting: the rating below only tells the model which players to copy (1000-2500). Its real playing strength has not been measured.',
+      def: { elo: 1500, varied: false },
+      opts: (s, G) => acOpts(s, G),
+      level: s => `copies ${s.elo}${s.varied ? ' · varied' : ''}`, eloOf: () => null },
+    { id: 'ac350', name: 'chess-autocomplete 350M', ic: '✍️', tag: 'Human-like · bigger, for computers',
+      note: 'The same as 91M but bigger (about 386 MB). Best on a computer; on a phone it may not load or may be slow. No true Elo setting (it copies players of 1000-2500); real strength not measured.',
+      def: { elo: 1500, varied: false },
+      opts: (s, G) => acOpts(s, G),
+      level: s => `copies ${s.elo}${s.varied ? ' · varied' : ''}`, eloOf: () => null },
+  ];
+  function acOpts(s, G) {
+    const me = clamp(myElo(), 1000, 2500), eng = s.elo;
+    return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
+  }
+  const E = id => ENG.find(e => e.id === id) || ENG[0];
+  const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
+
+  /* ---------- saved data ---------- */
+  function loadP() {
+    try { const j = JSON.parse(localStorage.getItem(PKEY)); if (j && j.v === 1) return Object.assign({ set: {}, game: null, hist: [] }, j); } catch (e) { /* start fresh */ }
+    return { v: 1, set: {}, game: null, hist: [] };
+  }
+  let D = loadP();
+  D.set = Object.assign({ eng: 'maia', color: 'w', s: {} }, D.set);
+  const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(D)); } catch (e) { /* storage full */ } };
+  const strength = id => (D.set.s[id] = Object.assign({}, E(id).def, D.set.s[id] || {}));
+
+  /* ---------- the game ---------- */
+  let G = D.game, ch = null;          // G: {eng, s, color, moves:[uci], fens:[...], flip, undos, result, why, rated, oppElo, start}
+  let view = G ? 'game' : 'setup';
+  let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, sure = null;
+  const stats = { illegal: 0, engineMoves: 0 };     // read by the tests
+
+  function rebuild() {
+    ch = new Chess();
+    if (!G) return;
+    for (const u of G.moves) if (!ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) { G.moves.length = 0; G.fens = [START]; ch = new Chess(); break; }
+  }
+  rebuild();
+
+  const myTurn = () => G && !G.result && ch.turn() === G.color;
+  const engTurn = () => G && !G.result && ch.turn() !== G.color;
+
+  function newGame() {
+    const id = D.set.eng, s = Object.assign({}, strength(id));
+    let color = D.set.color; if (color === 'r') color = Math.random() < 0.5 ? 'w' : 'b';
+    const oppElo = E(id).eloOf(s);
+    G = D.game = { eng: id, s, color, moves: [], fens: [START], flip: false, undos: 0, result: null, why: '',
+      rated: oppElo != null, oppElo, start: Date.now() };
+    sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
+    rebuild(); saveP(); view = 'game'; draw(); think();
+  }
+
+  function play(uci, byEngine) {
+    const m = ch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+    if (!m) return null;
+    G.moves.push(m.from + m.to + (m.promotion || ''));
+    G.fens.push(ch.fen());
+    sel = promo = null;
+    checkEnd(); saveP(); draw();
+    if (!byEngine) think();
+    return m;
+  }
+
+  function checkEnd() {
+    if (G.result) return;
+    let r = null, why = '';
+    if (ch.in_checkmate()) { r = ch.turn() === 'w' ? '0-1' : '1-0'; why = 'checkmate'; }
+    else if (ch.in_stalemate()) { r = '1/2-1/2'; why = 'stalemate'; }
+    else if (ch.insufficient_material()) { r = '1/2-1/2'; why = 'not enough pieces to mate'; }
+    else if (ch.in_threefold_repetition()) { r = '1/2-1/2'; why = 'the same position three times'; }
+    else if (ch.in_draw()) { r = '1/2-1/2'; why = '50 moves without a capture or pawn move'; }
+    if (r) finish(r, why);
+  }
+
+  function finish(result, why) {
+    G.result = result; G.why = why; tok++; thinking = false;
+    const score = result === '1/2-1/2' ? 0.5 : (result === '1-0') === (G.color === 'w') ? 1 : 0;
+    const enough = G.moves.length >= 10;                 // very short games give no rating or XP
+    const rated = G.rated && !G.undos && enough;
+    const before = myElo(); let after = before;
+    if (rated) {                                          // standard Elo update, K = 24
+      const exp = 1 / (1 + Math.pow(10, (G.oppElo - before) / 400));
+      after = Math.max(100, Math.round(before + 24 * (score - exp)));
+    }
+    const xp = enough ? (score === 1 ? 20 : score === 0.5 ? 10 : 5) : 0;
+    const rec = { date: new Date().toISOString().slice(0, 10), eng: G.eng, engName: E(G.eng).name, level: E(G.eng).level(G.s),
+      color: G.color, result, score, why, moves: G.moves.length, rated, oppElo: G.oppElo, eloBefore: before, eloAfter: after, xp,
+      undos: G.undos, pgn: pgnOf() };
+    G.rec = rec;
+    D.hist.unshift(rec); D.hist = D.hist.slice(0, 100); saveP();
+    if (window.Progress) {
+      if (rated && after !== before) Progress.setElo(after);
+      if (xp) Progress.addXP(xp);
+    }
+    if (typeof Play.onResult === 'function') { try { Play.onResult(rec); } catch (e) { /* hook error */ } }
+  }
+
+  function pgnOf() {
+    const c = new Chess(); const out = [];
+    G.moves.forEach((u, i) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (i % 2 === 0) out.push(`${i / 2 + 1}.`); out.push(m ? m.san : u); });
+    return out.join(' ');
+  }
+
+  /* ---------- the engine's turn (in a worker, never blocks the screen) ---------- */
+  async function think() {
+    if (!engTurn() || thinking) return;
+    const my = ++tok, eng = E(G.eng);
+    thinking = true; engErr = null; draw();
+    const t0 = performance.now();
+    let r;
+    try {
+      r = await Engines.bestMove(G.eng, ch.fen(), eng.opts(G.s, G));
+    } catch (e) {
+      if (my !== tok) return;
+      thinking = false;
+      if (e.code === 'NEEDS_DOWNLOAD') {
+        const ok = window.EngineUI ? await EngineUI.askDownload(G.eng) : false;
+        if (my !== tok) return;
+        if (ok) return think();
+        engErr = `${eng.name} is not downloaded yet.`;
+      } else engErr = `${eng.name} could not move: ${e.message || e}`;
+      draw(); return;
+    }
+    if (my !== tok) return;                       // the game changed while it was thinking (undo, new game)
+    // keep the move on screen for at least a moment so the player sees it happen
+    const wait = 250 - (performance.now() - t0); if (wait > 0) await new Promise(res => setTimeout(res, wait));
+    if (my !== tok) return;
+    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0);
+    // match the engine's answer to a legal move (a promotion without a piece letter becomes a queen)
+    const all = ch.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
+    const fit = u => u && (all.includes(u) ? u : all.includes(u.slice(0, 4) + 'q') ? u.slice(0, 4) + 'q' : null);
+    let uci = fit(r.bestmove);
+    if (!uci) {                                    // never play an illegal move: take the engine's next legal choice
+      stats.illegal++;
+      uci = (r.moves || []).map(m => fit(m.uci)).find(Boolean);
+      if (!uci) { engErr = `${eng.name} gave no legal move (${r.bestmove || 'none'}).`; draw(); return; }
+    }
+    stats.engineMoves++;
+    play(uci, true);
+  }
+
+  /* ---------- player moves ---------- */
+  const targets = from => ch.moves({ square: from, verbose: true });
+  function tryMove(from, to) {
+    const ms = targets(from).filter(m => m.to === to);
+    if (!ms.length) return false;
+    if (ms.some(m => m.promotion)) { promo = { from, to }; sel = from; draw(); return true; }
+    play(from + to);
+    return true;
+  }
+  function tapSquare(sq) {
+    if (!myTurn() || promo) return;
+    if (sel && sel !== sq && tryMove(sel, sq)) return;
+    const p = ch.get(sq);
+    sel = p && p.color === G.color && sel !== sq ? sq : null;
+    paint();
+  }
+
+  function undo() {
+    if (!G || G.result || !G.moves.length) return;
+    tok++; thinking = false; engErr = null;
+    // take back the engine's reply too, so it is your move again
+    const n = ch.turn() === G.color ? 2 : 1;
+    for (let i = 0; i < n && G.moves.length; i++) { G.moves.pop(); G.fens.pop(); }
+    G.undos++; sel = promo = null; rebuild(); saveP(); draw();
+    think();                                       // you play Black and undid to the start: the engine moves again
+  }
+
+  /* ---------- drawing ---------- */
+  const GL = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+  const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  const flipped = () => (G.color === 'b') !== !!G.flip;
+
+  function squaresHTML() {
+    const fl = flipped(), files = 'abcdefgh', last = G.moves[G.moves.length - 1];
+    const tg = sel ? targets(sel).map(m => m.to) : [];
+    let king = null;
+    if (ch.in_check()) { const B = ch.board(); B.forEach((row, r) => row.forEach((p, f) => { if (p && p.type === 'k' && p.color === ch.turn()) king = files[f] + (8 - r); })); }
+    let h = '';
+    for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+      const file = fl ? files[7 - f] : files[f], rank = fl ? r + 1 : 8 - r, sq = file + rank, p = ch.get(sq);
+      const cls = ['sq', (f + r) % 2 ? 'dk' : 'lt'];
+      if (last && (last.slice(0, 2) === sq)) cls.push('hfrom');
+      if (last && (last.slice(2, 4) === sq)) cls.push('hto');
+      if (sel === sq) cls.push('sel');
+      if (tg.includes(sq)) cls.push(p ? 'tcap' : 'tdot');
+      if (king === sq) cls.push('chk');
+      const co = (f === 0 ? `<em class="rk">${rank}</em>` : '') + (r === 7 ? `<em class="fl">${file}</em>` : '');
+      const name = p ? ` ${p.color === 'w' ? 'white' : 'black'} ${{ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }[p.type]}` : '';
+      h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${name}">${co}${p ? `<span class="pc ${p.color}">${GL[p.type]}</span>` : ''}</button>`;
+    }
+    return h;
+  }
+  function paint() { const b = document.getElementById('pboard'); if (b) b.innerHTML = squaresHTML(); }
+
+  function material(color) {      // captured pieces shown next to each player, plus the point lead
+    const cnt = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
+    ch.board().forEach(row => row.forEach(p => { if (p && p.type !== 'k') cnt[p.color][p.type]++; }));
+    const full = { p: 8, n: 2, b: 2, r: 2, q: 1 }, opp = color === 'w' ? 'b' : 'w';
+    let took = '', pts = 0;
+    for (const t of ['q', 'r', 'b', 'n', 'p']) {
+      const gone = Math.max(0, full[t] - cnt[opp][t]); took += GL[t].repeat(gone);
+      pts += VAL[t] * (cnt[color][t] - cnt[opp][t]);
+    }
+    return `<span class="pcap ${opp}">${took}</span>${pts > 0 ? `<b class="plead">+${pts}</b>` : ''}`;
+  }
+
+  function barHTML(color, isEng) {
+    const e = E(G.eng), name = isEng ? `${e.ic} ${e.name}` : '🙂 You', sub = isEng ? e.level(G.s) : `Elo ${myElo()}`;
+    const turn = !G.result && ch.turn() === color;
+    const st = isEng && thinking ? '<span class="pthink">thinking<i>.</i><i>.</i><i>.</i></span>'
+      : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s</span>` : '';
+    return `<div class="pbar ${turn ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b><small>${escp(sub)}</small></div>${st}<div class="pmat">${material(color)}</div></div>`;
+  }
+
+  function statusText() {
+    if (G.result) {
+      const rec = G.rec || {}, s = rec.score;
+      const head = G.result === '1/2-1/2' ? '🤝 Draw' : s === 1 ? '🏆 You won!' : (G.why === 'resigned' ? '🏳 You resigned' : '😔 You lost');
+      let extra = '';
+      if (rec.rated) extra = ` · Elo ${rec.eloBefore} → ${rec.eloAfter} (${rec.eloAfter >= rec.eloBefore ? '+' : ''}${rec.eloAfter - rec.eloBefore})`;
+      else if (G.moves.length < 10) extra = ' · too short to count';
+      else if (G.undos) extra = ' · not rated (takebacks used)';
+      else if (!G.rated) extra = ' · not rated (this bot has no true Elo)';
+      if (rec.xp) extra += ` · +${rec.xp} XP`;
+      return `<div class="pres"><b>${head}</b><span>${G.result} · ${escp(G.why)}${escp(extra)}</span></div>`;
+    }
+    if (engErr) return `<div class="perr">⚠ ${escp(engErr)} <button class="btn main" data-pa="retry">Try again</button></div>`;
+    if (thinking) return `<p class="pst">${escp(E(G.eng).name)} is thinking…</p>`;
+    return `<p class="pst">${ch.in_check() ? '⚠ Check! ' : ''}${myTurn() ? 'Your move' : ''}</p>`;
+  }
+
+  function movesHTML() {
+    const c = new Chess(); let h = '';
+    G.moves.forEach((u, i) => {
+      const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+      if (i % 2 === 0) h += `<span class="mn">${i / 2 + 1}.</span>`;
+      h += `<span class="mv ${i === G.moves.length - 1 ? 'last' : ''}">${escp(m ? m.san : u)}</span>`;
+    });
+    return h || '<span class="muted">No moves yet.</span>';
+  }
+
+  function gameHTML() {
+    const fl = flipped(), top = fl ? 'w' : 'b', bot = fl ? 'b' : 'w';
+    const promoBox = promo ? `<div class="ppromo" role="dialog" aria-label="Promote to"><span>Promote to</span>${['q', 'r', 'b', 'n'].map(x =>
+      `<button class="pc ${G.color}" data-pa="promo" data-p="${x}" aria-label="${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[x]}">${GL[x]}</button>`).join('')}<button class="pcx" data-pa="promo-x" aria-label="Cancel">✕</button></div>` : '';
+    const over = !!G.result;
+    return `<div class="stack play">
+      <div class="pgame">
+        ${barHTML(top, top !== G.color)}
+        <div class="pbwrap"><div class="board tap pboard ${myTurn() && !promo ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board">${squaresHTML()}</div>${promoBox}</div>
+        ${barHTML(bot, bot !== G.color)}
+        <div id="pstatus">${statusText()}</div>
+        <div class="pbtns">
+          ${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
+            : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
+               <button class="btn ghost" data-pa="flip">⇅ Flip</button>
+               <button class="btn ${sure === 'resign' ? 'danger' : 'ghost'}" data-pa="resign" ${G.moves.length < 1 ? 'disabled' : ''}>${sure === 'resign' ? 'Sure?' : '🏳 Resign'}</button>
+               <button class="btn ${sure === 'new' ? 'danger' : 'ghost'}" data-pa="new">${sure === 'new' ? 'Sure?' : '＋ New'}</button>`}
+          ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>` : ''}
+        </div>
+      </div>
+      <section class="card"><div class="chead"><h2>📝 Moves</h2><span>${Math.ceil(G.moves.length / 2)}</span></div>
+        <div class="pmoves" id="pmoves">${movesHTML()}</div>
+        ${over ? `<button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}</section>
+    </div>`;
+  }
+
+  function strengthHTML(id) {
+    const e = E(id), s = strength(id);
+    const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b id="pval">${val}</b></span>
+      <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
+    let h = '';
+    if (id === 'stockfish') {
+      h += `<div class="seg two">${[['elo', 'Elo 1320-3190'], ['skill', 'Skill 0-20']].map(([m, t]) => `<button class="${s.mode === m ? 'on' : ''}" data-pmode="${m}">${t}</button>`).join('')}</div>`;
+      h += s.mode === 'skill' ? slider('skill', 0, 20, 1, s.skill, 'Skill level') : slider('elo', 1320, 3190, 10, s.elo, 'Elo');
+    } else if (id === 'patricia') h += slider('elo', 500, 3000, 50, s.elo, 'Elo');
+    else if (id === 'maia') h += slider('elo', 600, 2600, 100, s.elo, 'Elo');
+    else if (id === 'lc0') h += `<div class="seg five">${LC0_NODES.map(([n]) => `<button class="${s.nodes === n ? 'on' : ''}" data-pnodes="${n}">${n}</button>`).join('')}</div>
+      <p class="muted small">Nodes: ${s.nodes} · ${LC0_NODES.find(x => x[0] === s.nodes)[1]} per move on a fast phone (slower phones take 2-4×). Not an Elo.</p>`;
+    else if (id === 'dsc') h += slider('elo', 2200, 2800, 100, s.elo, 'Copies players rated');
+    else h += slider('elo', 1000, 2500, 100, s.elo, 'Copies players rated');
+    if ('varied' in s) h += `<label class="tgl ptgl"><span><b>Varied moves</b><small>Picks moves at random in proportion to how likely a human is to play them (temperature 1), instead of always the most likely move. More human, usually weaker and different every game.</small></span>
+      <input type="checkbox" data-pvar ${s.varied ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
+    if (id === 'patricia') h += `<p class="muted small">Patricia uses its nearest level: ${patLevel(s.elo)}.</p>`;
+    if (e.eloOf(s) == null) h += `<p class="pwarn small">ℹ Games against this setting do not change your Elo, because it is not a measured Elo. You still get XP.</p>`;
+    else h += `<p class="muted small">Games without takebacks change your Elo (now ${myElo()}) against this rating.</p>`;
+    return h;
+  }
+  const PAT = [500, 800, 1000, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2650, 2800, 3000];
+  const patLevel = elo => `Elo ${PAT.reduce((b, x) => Math.abs(x - elo) < Math.abs(b - elo) ? x : b, PAT[0])}`;
+
+  let cachedInfo = null;
+  function setupHTML() {
+    const id = D.set.eng, e = E(id), inf = cachedInfo || {};
+    const rec = D.hist.filter(r => r.eng === id), w = rec.filter(r => r.score === 1).length, d = rec.filter(r => r.score === 0.5).length;
+    return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Play vs computer', 'Pick an opponent, set its strength, and play') + `
+      <section class="card"><div class="chead"><h2>🤖 Opponent</h2></div>
+        <div class="pengs">${ENG.map(x => { const i = inf[x.id];
+          return `<button class="peng ${x.id === id ? 'on' : ''}" data-peng="${x.id}"><span class="pei">${x.ic}</span><span class="pet"><b>${escp(x.name)}</b><small>${escp(x.tag)}</small></span>
+            <span class="ped">${i ? (i.cached ? '✓ saved' : `${i.mb} MB`) : ''}</span></button>`; }).join('')}</div>
+        <p class="pnote small">${escp(e.note)}</p></section>
+      <section class="card"><div class="chead"><h2>💪 Strength</h2><span>${escp(e.level(strength(id)))}</span></div>${strengthHTML(id)}</section>
+      <section class="card"><div class="chead"><h2>♟ Your colour</h2></div>
+        <div class="seg three">${[['w', '♔ White'], ['r', '🎲 Random'], ['b', '♚ Black']].map(([c, t]) => `<button class="${D.set.color === c ? 'on' : ''}" data-pcol="${c}">${t}</button>`).join('')}</div>
+        <button class="btn main wide pstart" data-pa="start">▶ Start game</button>
+        ${inf[id] && !inf[id].cached ? `<p class="muted small center">${escp(e.name)} needs a one-time download of about ${inf[id].mb} MB first.</p>` : ''}
+        ${G && !G.result ? `<button class="btn ghost wide" data-pa="resume">↩ Back to your game</button>` : ''}</section>
+      <section class="card"><div class="chead"><h2>📊 Your games vs ${escp(e.name)}</h2><span>${rec.length}</span></div>
+        <p class="muted small">${rec.length ? `Won ${w} · Drew ${d} · Lost ${rec.length - w - d}` : 'No games yet.'}</p>
+        ${D.hist.slice(0, 5).map(r => `<div class="phist"><b>${r.score === 1 ? 'Won' : r.score === 0.5 ? 'Draw' : 'Lost'}</b><span>vs ${escp(r.engName)} (${escp(r.level)}) · ${r.color === 'w' ? 'White' : 'Black'} · ${escp(r.why)}</span><small>${r.date}${r.rated ? ` · Elo ${r.eloAfter - r.eloBefore >= 0 ? '+' : ''}${r.eloAfter - r.eloBefore}` : ''}</small></div>`).join('')}
+      </section></div>`;
+  }
+
+  let shown = '';
+  function draw() {
+    if (typeof tab !== 'undefined' && tab !== 'play') return;
+    const main = document.getElementById('main');
+    const vk = view + (G ? G.start : '');
+    if (vk !== shown) { shown = vk; scrollTo(0, 0); }          // a new screen starts at the top
+    if (view === 'game' && G) {
+      main.innerHTML = gameHTML();
+      const mv = document.getElementById('pmoves'); if (mv) mv.scrollTop = mv.scrollHeight;
+      // when it is your move, make sure the whole board is in view (not under the header or the tab bar)
+      if (myTurn()) {
+        const b = document.getElementById('pboard').getBoundingClientRect(), top = document.querySelector('.top'), nav = document.querySelector('.tabs');
+        const hb = top ? top.getBoundingClientRect().bottom : 0, nt = nav ? nav.getBoundingClientRect().top : innerHeight;
+        if (b.top < hb + 4) scrollBy(0, b.top - hb - 60);
+        else if (b.bottom > nt - 4 && b.height < nt - hb) scrollBy(0, b.bottom - nt + 8);
+      }
+    } else {
+      main.innerHTML = setupHTML();
+      if (!cachedInfo) Engines.info().then(i => { cachedInfo = i; if (view === 'setup') draw(); }).catch(() => {});
+    }
+  }
+
+  /* ---------- clicks ---------- */
+  async function act(a, el) {
+    if (a !== 'resign' && a !== 'new') sure = null;
+    if (a === 'start') {
+      const id = D.set.eng;
+      if (!(await Engines.isCached(id))) {
+        const ok = await EngineUI.askDownload(id);
+        cachedInfo = null;
+        if (!ok) { draw(); return; }
+      }
+      newGame();
+    } else if (a === 'resume') { view = 'game'; draw(); }
+    else if (a === 'setup') { view = 'setup'; cachedInfo = null; draw(); }
+    else if (a === 'again') { D.set.eng = G.eng; D.set.s[G.eng] = Object.assign({}, G.s); newGame(); }
+    else if (a === 'undo') undo();
+    else if (a === 'flip') { G.flip = !G.flip; saveP(); draw(); }
+    else if (a === 'resign') {
+      if (sure !== 'resign') { sure = 'resign'; draw(); return; }
+      sure = null; finish(G.color === 'w' ? '0-1' : '1-0', 'resigned'); draw();
+    } else if (a === 'new') {
+      if (G && !G.result && G.moves.length >= 2 && sure !== 'new') { sure = 'new'; draw(); return; }
+      sure = null;
+      if (G && !G.result && G.moves.length >= 2) finish(G.color === 'w' ? '0-1' : '1-0', 'resigned');
+      tok++; thinking = false; view = 'setup'; cachedInfo = null; draw();
+    } else if (a === 'retry') { engErr = null; think(); }
+    else if (a === 'promo') { const { from, to } = promo; promo = null; play(from + to + el.dataset.p); }
+    else if (a === 'promo-x') { promo = null; sel = null; draw(); }
+    else if (a === 'pgn') {
+      const t = `[White "${G.color === 'w' ? 'You' : E(G.eng).name}"]\n[Black "${G.color === 'b' ? 'You' : E(G.eng).name}"]\n[Result "${G.result}"]\n\n${pgnOf()} ${G.result}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('PGN copied'), () => toast('Could not copy'));
+    }
+  }
+
+  function onClick(e) {
+    if (typeof tab !== 'undefined' && tab !== 'play') return;
+    const a = e.target.closest('[data-pa]'); if (a) { act(a.dataset.pa, a); return; }
+    const en = e.target.closest('[data-peng]'); if (en) { D.set.eng = en.dataset.peng; saveP(); draw(); return; }
+    const c = e.target.closest('[data-pcol]'); if (c) { D.set.color = c.dataset.pcol; saveP(); draw(); return; }
+    const m = e.target.closest('[data-pmode]'); if (m) { strength(D.set.eng).mode = m.dataset.pmode; saveP(); draw(); return; }
+    const n = e.target.closest('[data-pnodes]'); if (n) { strength(D.set.eng).nodes = +n.dataset.pnodes; saveP(); draw(); return; }
+  }
+  function onInput(e) {
+    if (typeof tab !== 'undefined' && tab !== 'play') return;
+    const r = e.target.closest('[data-ps]');
+    if (r) { strength(D.set.eng)[r.dataset.ps] = +r.value; saveP(); const v = document.getElementById('pval'); if (v) v.textContent = r.value;
+      if (e.type === 'change') draw(); return; }
+    const v = e.target.closest('[data-pvar]'); if (v) { strength(D.set.eng).varied = v.checked; saveP(); draw(); }
+  }
+
+  /* ---------- tap or drag on the board ---------- */
+  let drag = null;
+  const sqAt = (x, y) => { const el = document.elementFromPoint(x, y); const s = el && el.closest && el.closest('#pboard [data-sq]'); return s ? s.dataset.sq : null; };
+  function down(e) {
+    const s = e.target.closest && e.target.closest('#pboard [data-sq]');
+    if (!s || !myTurn() || promo || (e.button != null && e.button !== 0)) return;
+    e.preventDefault();
+    const sq = s.dataset.sq, p = ch.get(sq);
+    const own = p && p.color === G.color;
+    drag = { sq, x: e.clientX, y: e.clientY, own, ghost: null, id: e.pointerId, wasSel: sel === sq };
+    if (own && sel !== sq) { sel = sq; paint(); }
+  }
+  function move(e) {
+    if (!drag || e.pointerId !== drag.id || !drag.own) return;
+    if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    e.preventDefault();
+    if (!drag.ghost) {
+      const b = document.getElementById('pboard'), size = b.getBoundingClientRect().width / 8, p = ch.get(drag.sq);
+      const g = document.createElement('div'); g.className = `pghost pc ${p.color}`; g.textContent = GL[p.type];
+      g.style.fontSize = (size * 0.9) + 'px'; g.style.width = g.style.height = size + 'px';
+      document.body.appendChild(g); drag.ghost = g; drag.size = size;
+      const from = b.querySelector(`[data-sq="${drag.sq}"] .pc`); if (from) from.style.opacity = '.25';
+    }
+    drag.ghost.style.transform = `translate(${e.clientX - drag.size / 2}px,${e.clientY - drag.size / 2}px)`;
+  }
+  function up(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (d.ghost) {
+      d.ghost.remove();
+      const to = sqAt(e.clientX, e.clientY);
+      if (!(to && to !== d.sq && tryMove(d.sq, to))) paint();
+      return;
+    }
+    // a tap
+    if (d.own && !d.wasSel) return;                // the piece was just selected on pointer-down
+    if (d.own && d.wasSel) { sel = null; paint(); return; }
+    tapSquare(d.sq);
+  }
+  function cancel() { if (drag && drag.ghost) drag.ghost.remove(); drag = null; paint(); }
+
+  function vPlayTab() { draw(); if (G && view === 'game') think(); }
+
+  const host = () => document.getElementById('main');
+  function bind() {
+    const m = host(); if (!m) return setTimeout(bind, 50);
+    m.addEventListener('click', onClick);
+    m.addEventListener('input', onInput);
+    m.addEventListener('change', onInput);
+    m.addEventListener('pointerdown', down);
+    addEventListener('pointermove', move, { passive: false });
+    addEventListener('pointerup', up);
+    addEventListener('pointercancel', cancel);
+  }
+  bind();
+
+  window.Play = { view: vPlayTab, onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
+    history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {} }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };
+})();
+
+function vPlay() { Play.view(); }

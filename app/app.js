@@ -155,11 +155,7 @@ function homeLearnCard() {
     ${cur ? `<button class="btn ${due ? 'ghost' : 'main'} wide" data-study="${cur}">▶ ${passed(cur) ? '' : (P.learn[cur] || {}).pos ? 'Continue' : 'Next'}: ${cur} ${esc(META[cur].title)}</button>` : ''}</section>`;
 }
 
-/* ================= PLAY / SETTINGS (Practice is in practice/practice.js) ================= */
-function vPlay() {
-  main.innerHTML = `<div class="stack">` + tabHero('t-play', '♚', 'Play a game', 'Play', 'Games against the computer and friends') +
-    emptyCard('♟', 'Coming soon', 'Game modes will be added here.') + `</div>`;
-}
+/* ================= SETTINGS (Practice is in practice/practice.js, Play is in play/play.js) ================= */
 function vSettings() {
   const r = S.opt.round || 20;
   main.innerHTML = `<div class="stack">` + tabHero('t-settings', '⚙', 'Your app', 'Settings', 'Revision and your data') + `
