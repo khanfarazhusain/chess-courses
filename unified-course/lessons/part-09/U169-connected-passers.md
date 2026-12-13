@@ -8,9 +8,12 @@
 
 *Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-## Lectures, one statement each
+## Two passed pawns together (course 5, lecture 138)
 
-1. Lecture 138: TWO PASSED PAWNS TOGETHER ARE STRONG. Each one guards the square that the other needs. THE ROOK CANNOT STOP THEM. One rook cannot hold two pawns that stand side by side. THE PIN HELPS THEM. A pinned rook cannot take, so the pawns are immune. THE PAWNS ARE THE TACTIC. A sacrifice that makes two passed pawns is a tactic, not only a plan. WATCH THE STALEMATE. When his king has no move and no check, the game is a draw, not a win. A NEW QUEEN ENDS IT. When one pawn queens, the other one supports her. COUNT THE PAWNS. More pawns than his pieces can hold means the win is near. Procedure: Count the pawns on both sides. Find the way to make two passed pawns. Guard the square in front of each one. Tips: Count the pawns before you count the pieces. Keep the two pawns side by side. Check for stalemate before you take the last piece. Use it: When you are a piece down but have pawns. When his rook must watch two pawns. When a pin makes his rook helpless. When his king is far from the pawns. Limit: Two passed pawns lose to a rook and a king when they are not supported. Check the guards before you give material for them. `[C5 L138]`
+1. TWO PASSED PAWNS TOGETHER ARE STRONG: each one guards the square that the other needs. THE ROOK CANNOT STOP THEM: one rook cannot hold two pawns that stand side by side. THE PIN HELPS THEM: a pinned rook cannot take, so the pawns are immune. THE PAWNS ARE THE TACTIC: a sacrifice that makes two passed pawns is a tactic, not only a plan. A NEW QUEEN ENDS IT: when one pawn queens, the other one supports her. COUNT THE PAWNS: more pawns than his pieces can hold means the win is near (tip: count the pawns before you count the pieces; keep the two pawns side by side). WATCH THE STALEMATE: when his king has no move and no check, the game is a draw, not a win (check for stalemate before you take the last piece). `[C5 L138]`
+2. Procedure: count the pawns on both sides; find the way to make two passed pawns; guard the square in front of each one; queen one pawn and win. `[C5 L138]`
+3. Use: when you are a piece down but have pawns; when his rook must watch two pawns; when a pin makes his rook helpless; when his king is far from the pawns. `[C5 L138]`
+4. Limit: two passed pawns lose to a rook and a king when they are not supported. Check the guards before you give material for them. `[C5 L138]`
 
 ## Examples
 

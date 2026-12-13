@@ -8,18 +8,116 @@
 
 *Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-## Lectures, one statement each
+## Breaking the bind with a pawn (course 6, lecture 106)
 
-1. Lecture 106: 5.f4 was overly ambitious, and the lecture says Black gets good control of d4. 13...d5 challenges the bind before Black castles, at the cost of f5. 17...cxd4 was an inaccuracy; the lecture says keeping the tension with 17...O-O was better. 19.Nb5 was the key mistake, and 20...O-O 21...Nxd4 22...Bxd4 23...Nf5 put the bishop on the long diagonal. 26...Bb7 and 28...Nh4 attack the bishop pair and the h-pawn. 29.Nd6 29...Bc6 holds d5 and attacks the knight on d6. 31.g5 32...dxc4 33...Bxh4 win the exchange, and 41...Bxe5 42...Rxd6 win the game. Procedure: Break the bind with a pawn move before you castle. Accept a weak square if you get activity. Keep the tension longer than he does. Take the exchange when his knight is loose. Tips: 9...d5 challenges the bind; 9...cxd4 kept it too long, says the lecture. 12...Nf5 puts the knight on the square the lecture calls good for Black. 15...Bc6 holds d5 and hits d6. 22...Bxe5 wins because 24...Qxe5+ clears the exchange. Use it: When his bind needs a pawn move to hold it. When his knight on d6 has no defender. When your bishop can reach the long diagonal. Limit: Breaking a bind with a pawn leaves holes. If his knight reaches d6 and your bishop cannot take it, the bind is stronger than before, and the pawn on d5 becomes a target. `[C6 L106]`
-2. Lecture 109: 3...d5 3...Nxd5 and 4...Nc7 give Black a Maroczy bind from the symmetrical English. 7...e5 8...Be7 9...O-O and 10...f6 bind the d4 square. 11.Ne1 12.Na4 and 12...Na6 defend c5, and 13...Qa5 is forced because b6 drops c6. 17.Nc4 18.Nd2 and 18...b6 keep the bind, and the lecture says the missing pawn on d6 gives the rook the d-file. 20...Nd4 and 21...Nb4 are strong; 22.Nf3 was the mistake. 22...Nxa2 wins a pawn: 23.Nxd4 23...Nxc3 24.Rxc3 24...cxd4. 25...Bb4 26...Bc3 win the exchange back, and 33...Bxb3 ends the game. Procedure: Copy his pawn set-up one tempo behind. Keep your pawn off d6 so the rook keeps the file. Put one knight on d4 and the other on b4. Take the a2 pawn when the knight is free. Tips: 4...Nc7 looks odd but keeps the bind, says the lecture. 22...Nxa2 works because the knight on d4 is defended. Use it: When his c- and e-pawns stand on the same colour as your bind. When his knight must defend two pawns at once. Limit: The bind is only strong if he has no break. If he can play d4 or e4 in one move, the bind is gone, and your knight on c7 is a spectator. `[C6 L109]`
-3. Lecture 110: 6...e5 7...Be7 8...O-O 9...f6 and 10...Be6 bind d4 and keep the bishop active. 13...Rac8 15...Rfd8 17...Rb8 and 19...Rbc8 put the rooks on the c- and d-files. 13.d3 was the passive move; the lecture says 13.d4 broke the bind for White. 21...Bg4 22.Bxd4 22...exd4 trade the bishop for the knight and move the bind to e2. 24...Re8 25...Bh3 and 26...Bf3 aim the bishop at the king. 29...Nb4 30...Bd5 and 32...Bd6 bring the bishop to d6 and the knight to b4. 42...Qxf4 43...Nxf2+ 44...Nxd3 win, and 45...Rxe1 ends the game. Procedure: Put the rooks on the files your bind controls. Trade the knight that holds your bind together. Move the bishop to the long diagonal near his king. Finish with the knight on the second rank. Tips: 13.d4 was White's chance; 13.d3 made the position passive. 25...Bh3 aims at e2 and g2. 32...Bd6 points at h2. Use it: When the bind makes his position stable for you as well. Limit: A bind that turns into an attack needs his pieces passive. If he can trade your bishop and open the position, the extra space is his, and your knight on b4 is out of play. `[C6 L110]`
-4. Lecture 111: 10.Nb5 10...Ne8 and 11...c6 put the knight on d6; the lecture calls it a temporary inconvenience. 13...f5 14...g6 15...Nf7 and 16...g5 attack the kingside while e4 stays fixed. 18...Bf6 20...Ne4 21...Rac8 and 22...Rfe8 hit d4 and the e-file. 22.Qb3 was planless; the lecture says 22.b4 was White's plan. 25.Nf4 25...Ne6 26.Nxe6 26...Qxe6 put the queen on e6 facing the king. 35...Re6 36...Be2 37...Rce8 and 39...Bxd1 win material, and White resigned. Procedure: Fix his e-pawn before it can move. Accept his knight on d6; it is only a nuisance. Open the kingside with the pawns that cover e4. Attack the pawn that guards his king. Tips: 22.b4 was the plan; 22.Qb3 blocked the b-pawn. The lecture says 33...Qf7 started the finish. Use it: When his queenside plan needs b4 and you can block it. Limit: Binding his e-pawn is wrong if he can play b4 and b5. If he opens the c-file and his rooks get there first, the fixed pawn is weak, and your knight on d6 has no retreat. `[C6 L111]`
-5. Lecture 112: 4.Qb3 4...c5 and 5.dxc5 stop the d7 pawn from moving. 6...Qa5 was the mistake; the lecture says 6...h6 and a queen trade were fine for Black. 7.Bxf6 gxf6 8.Nf3 8...Qxc5 9.a3 9...Ba5 give White a comfortable bind. 11.Be2 11...Rg8 12...Bc7 13.Ne4 and 13...Qe7 put the pieces where the lecture wants them. 14.Qc3 makes f6 a target, and 14...Rg6 avoids 15.f5 losing the exchange. 15.c5 is the bind; the lecture says 15...d5 made things worse. 21.f4 22.Bf3 23.b4 and 27.Nd6+ win material, and Black resigned after 28.Nxc8. Procedure: Trade the knight that defends his dark squares. Put the bishop outside the pawn chain. Play the pawn lever that opens the d-file. Tips: 6...h6 held; 6...Qa5 lost the bind. Use it: When his d-pawn is blocked by his own bishop. When his king must stay on the back rank. When his bishop on c8 has no square to go to. Limit: A bind on d5 is wrong if your bishop on c1 has no future. If he can free himself with e5 and his bishop reaches b7, the bind becomes a cage for your own pieces. `[C6 L112]`
-6. Lecture 113: 4.Qb3 was an odd move then; the lecture says 4.Qc2 is the modern choice. 7...Nd4 works because 8.Qxb4 allows 8...Nc2+ and wins the queen. 8.Qa4 8...Bxc3+ 9.bxc3 9...Nf5 gives Black the better structure. 11...Qg5 12.Qa3 12...b6 13.Nf3 13...Qe7 was the tactical mistake. 14.g4 and 15.Nxh4 win the queen's cover, and 16.Bg2 17.Qxa7 win a pawn. 21.b7 22.Bxb7 23.Rb1 win the bishop, and Black resigned. Procedure: Take on c5 to freeze his d-pawn. Ask what his queen hunt costs him. Use it: When his queen stands on a4 and the bishop on b4 is pinned. When his knight on f5 has no support. When the a7 pawn can be taken. Limit: A bind with the queens on the board is fragile. If his queen can reach your weak pawns while your pieces are still on the back rank, the bind gives him targets instead of you. `[C6 L113]`
-7. Lecture 115: 4...b6 and 5...Bb7 aim for the double fianchetto, and the lecture says the trade on g2 frees the bind of a bad bishop. 6.d4 6...cxd4 7.Nxd4 7...Bxg2 8.Kxg2 give White the bind without a bad piece. 8...Bg7 9.Nc3 9...O-O 10...Nc6 11.Be3 11...Qc8 build the bind and the attack. 12.b3 13.f3 14.Rc1 and 15.Qd2 improve the position before the attack. 21.h4 and 22.Rc3 start the kingside attack with the bind in place. 24.cxb5 24...axb5 26...bxa4 27.Rc7 make the outside passed pawn, and 47.Kxa8 ends it. Procedure: Let him fianchetto, then trade the bishop that could be bad. Turn the extra wing pawn into a passer. Tips: 19.Nd5 is the knight the lecture calls strong. 47.Kxa8 wins the last piece. Limit: The bind needs his counterplay to stay small. If he can play b5 and open the queenside while your king is on g2, the bind leaves your own king short of cover. `[C6 L115]`
-8. Lecture 124: 1.d4 1...d5 2.c4 2...e6 3.Nc3 3...c6 4.Nf3 4...Nf6 5.Bg5 builds the solid triangle of the Botvinnik system. 5...dxc4 6.e4 6...b5 takes the pawn and the light squares, and the lecture says Black does not mind 6.e4. 7.e5 7...h6 8.Bh4 8...g5 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 gives the piece back and turns the game into a gambit. 16.Qb1 16...Qc7 17.Ng3 17...cxd4 18.Bxc4 18...Qc6 and 19...d3 hit the two loose bishops. 20...Bc5+ 21...Qd6 22...Rxh2+ 23...Rh8+ 24...Rxh4+ and 26...Qxc4 win, and White resigned. Procedure: Attack the bishops that have no guard. Tips: 11.exf6 is the main move; 11.g3 with c5 and d5 is the modern alternative. 12.Be2 was played; the lecture says the fianchetto with g3 was the better try. 19...d3 is the crushing blow; 19...Bxg5 lets 20.Qd3 bring counterplay. Limit: The gambit is sound only while his extra pawn cannot advance. If he plays g3, castles short and holds the centre, the pawn counts and the attack has no file. The lecture calls 11.exf6 a small edge for White. `[C6 L124]`
-9. Lecture 129: 1.c4 1...Nf6 2.Nc3 2...c5 3.Nf3 3...d5 4.cxd5 4...Nxd5 5.e4 5...Nb4 6.Bc4 6...Nd3+ is a sharp line. 7.Ke2 is the best move; 7.Kf1 7...Nc6 would give Black the bind on d4 that he wants. 7...Nxc1+ 8.Rxc1 8...e6 9.d4 breaks the bind, and the lecture says the queens coming off does not make it less sharp. 12.Na4 stops 12...b5, because 13.Nb6 would hit the rook and the bishop. 14.Nxe6 14...fxe6 15.Bxe6 wins two pawns, and 15...Nc5 16.Nxc5 16...Bxc5 17.Bxc8 17...Rxc8 18.b4 keeps them. 18...Ke7 19.Rxc5 wins a piece, because the bishop on c5 has no retreat. Procedure: Answer the knight check with the king, not the bishop. Break the bind with d4 before Black settles. Take on e6 when the pawn on f7 must recapture. Tips: 7.Ke2 was the point; the lecture says it beats 7.Kf1. Limit: An early d4 works only when the pawn on d4 is safe. If his knight can reach b4 or c5 with tempo, the break loses a pawn and the bind gets stronger. The lecture gives 7.Kf1 as the version that fails. `[C6 L129]`
-10. Lecture 130: 7.cxd5 7...exd5 8.Qb3 was the first mistake; 8.h3 and 9.Bb5 held, says the lecture. 8...Qb5 9...Bd7 hits the queen, and 8...Nxd5 9...Nb4 wins the rook on a1. 9...c4 10...Qa4+ 11...Bd7 takes the a4-e8 diagonal and the dark squares. 11...Be7 or 11...Bc5 keeps f2 under fire while the king castles short. 12...Qb6 threatens Qf2 mate, and the lecture says White resigned here. Procedure: Take on the queen side with c4 and Qa4+. Tips: 8.Qb3 was the first mistake; 8.h3 and 9.Bb5 were the way to equalise. 9...c4 is stronger than 9...Nb4, which the lecture calls inaccurate. `[C6 L130]`
+1. 5.f4 was overly ambitious, and the lecture says Black gets good control of d4. 9...d5 challenges the bind (9...cxd4 kept it too long, says the lecture); 13...d5 challenges the bind before Black castles, at the cost of f5: break the bind with a pawn move before you castle and accept a weak square if you get activity. `[C6 L106]`
+2. 12...Nf5 puts the knight on the square the lecture calls good for Black. 15...Bc6 holds d5 and hits d6. 17...cxd4 was an inaccuracy; the lecture says keeping the tension with 17...O-O was better (keep the tension longer than he does). `[C6 L106]`
+3. 19.Nb5 was the key mistake, and 20...O-O 21...Nxd4 22...Bxd4 23...Nf5 put the bishop on the long diagonal (put the bishop on the long diagonal). 22...Bxe5 wins because 24...Qxe5+ clears the exchange. `[C6 L106]`
+4. 26...Bb7 and 28...Nh4 attack the bishop pair and the h-pawn. 29.Nd6 29...Bc6 holds d5 and attacks the knight on d6. 31.g5 32...dxc4 33...Bxh4 win the exchange (take the exchange when his knight is loose), and 41...Bxe5 42...Rxd6 win the game. `[C6 L106]`
+5. Use it when his bind needs a pawn move to hold it, when his knight on d6 has no defender, and when your bishop can reach the long diagonal. `[C6 L106]`
+6. Limit: breaking a bind with a pawn leaves holes. If his knight reaches d6 and your bishop cannot take it, the bind is stronger than before, and the pawn on d5 becomes a target. `[C6 L106]`
+
+## Setting the bind: reversed Maroczy from the English (course 6, lecture 109)
+
+7. 3...d5 3...Nxd5 and 4...Nc7 give Black a Maroczy bind from the symmetrical English; 4...Nc7 looks odd but keeps the bind, says the lecture. Copy his pawn set-up one tempo behind and bind his d-pawn before he can play d4. `[C6 L109]`
+8. 7...e5 8...Be7 9...O-O and 10...f6 bind the d4 square. 11.Ne1 12.Na4 and 12...Na6 defend c5, and 13...Qa5 is forced because b6 drops c6. `[C6 L109]`
+9. 17.Nc4 18.Nd2 and 18...b6 keep the bind, and the lecture says the missing pawn on d6 gives the rook the d-file: keep your pawn off d6 so the rook keeps the file. `[C6 L109]`
+10. 20...Nd4 and 21...Nb4 are strong (put one knight on d4 and the other on b4); 22.Nf3 was the mistake, since the knight had to hold d4. `[C6 L109]`
+11. 22...Nxa2 wins a pawn: 23.Nxd4 23...Nxc3 24.Rxc3 24...cxd4; it works because the knight on d4 is defended (take the a2 pawn when the knight is free). `[C6 L109]`
+12. 25...Bb4 26...Bc3 win the exchange back, and 33...Bxb3 ends the game (it wins a pawn and the game). `[C6 L109]`
+13. Use it when his c- and e-pawns stand on the same colour as your bind, when your rook has the d-file because no pawn blocks it, and when his knight must defend two pawns at once. `[C6 L109]`
+14. Limit: the bind is only strong if he has no break. If he can play d4 or e4 in one move, the bind is gone, and your knight on c7 is a spectator. `[C6 L109]`
+
+## From bind to attack (course 6, lecture 110)
+
+15. 6...e5 7...Be7 8...O-O 9...f6 and 10...Be6 bind d4 and keep the bishop active: bind the pawn before you attack the king. `[C6 L110]`
+16. 13...Rac8 15...Rfd8 17...Rb8 and 19...Rbc8 put the rooks on the c- and d-files, the files your bind controls. 13.d3 was the passive move; the lecture says 13.d4 broke the bind for White (13.d4 was White's chance; 13.d3 made the position passive). `[C6 L110]`
+17. 21...Bg4 22.Bxd4 22...exd4 trade the bishop for the knight and move the bind to e2: trade the knight that holds your bind together. `[C6 L110]`
+18. 24...Re8 25...Bh3 and 26...Bf3 aim the bishop at the king (25...Bh3 aims at e2 and g2): move the bishop to the long diagonal near his king. `[C6 L110]`
+19. 29...Nb4 30...Bd5 and 32...Bd6 bring the bishop to d6 and the knight to b4 (32...Bd6 points at h2). `[C6 L110]`
+20. 42...Qxf4 43...Nxf2+ 44...Nxd3 win, and 45...Rxe1 ends the game (43...Nxf2+ 44...Nxd3 win two pawns): finish with the knight on the second rank. `[C6 L110]`
+21. Use it when the bind makes his position stable for you as well, when your bishop can reach the long diagonal near his king, and when his king has no defender on the second rank. `[C6 L110]`
+22. Limit: a bind that turns into an attack needs his pieces passive. If he can trade your bishop and open the position, the extra space is his, and your knight on b4 is out of play. `[C6 L110]`
+
+## Binding the e-pawn (course 6, lecture 111)
+
+23. 3...b6 4...Bb7 and 5...Be7 fix White's e-pawn and keep the structure stable (fix his e-pawn before it can move). `[C6 L111]`
+24. 10.Nb5 10...Ne8 and 11...c6 put the knight on d6; the lecture calls it a temporary inconvenience (accept his knight on d6; it is only a nuisance). `[C6 L111]`
+25. 13...f5 14...g6 15...Nf7 and 16...g5 attack the kingside while e4 stays fixed (open the kingside with the pawns that cover e4; 16...g5 and 17...Nd6 are the attack). `[C6 L111]`
+26. 18...Bf6 20...Ne4 21...Rac8 and 22...Rfe8 hit d4 and the e-file (put the rooks on the e-file). `[C6 L111]`
+27. 22.Qb3 was planless; the lecture says 22.b4 was White's plan (22.Qb3 blocked the b-pawn). `[C6 L111]`
+28. 25.Nf4 25...Ne6 26.Nxe6 26...Qxe6 put the queen on e6 facing the king (attack the pawn that guards his king); the lecture says 33...Qf7 started the finish. `[C6 L111]`
+29. 35...Re6 36...Be2 37...Rce8 and 39...Bxd1 win material, and White resigned (36...Be2 and 37...Rce8 win the bishop on d1). `[C6 L111]`
+30. Use it when his e-pawn is fixed on e4, when his queenside plan needs b4 and you can block it, and when your rook can reach the e-file. `[C6 L111]`
+31. Limit: binding his e-pawn is wrong if he can play b4 and b5. If he opens the c-file and his rooks get there first, the fixed pawn is weak, and your knight on d6 has no retreat. `[C6 L111]`
+
+## Taking on c5 to freeze the d-pawn (course 6, lecture 112)
+
+32. 4.Qb3 4...c5 and 5.dxc5 stop the d7 pawn from moving: take on c5 before his d-pawn can move. `[C6 L112]`
+33. 6...Qa5 was the mistake; the lecture says 6...h6 and a queen trade were fine for Black (6...h6 held; 6...Qa5 lost the bind). `[C6 L112]`
+34. 7.Bxf6 gxf6 8.Nf3 8...Qxc5 9.a3 9...Ba5 give White a comfortable bind (trade the knight that defends his dark squares). `[C6 L112]`
+35. 11.Be2 11...Rg8 12...Bc7 13.Ne4 and 13...Qe7 put the pieces where the lecture wants them (put the bishop outside the pawn chain). `[C6 L112]`
+36. 14.Qc3 makes f6 a target (it attacks f6), and 14...Rg6 avoids 15.f5 losing the exchange (fix the weak pawn and attack it with the rooks). `[C6 L112]`
+37. 15.c5 is the bind; the lecture says 15...d5 made things worse (15...d5 only opened the d-file). `[C6 L112]`
+38. 21.f4 22.Bf3 23.b4 and 27.Nd6+ win material (27.Nd6+ wins the bishop), and Black resigned after 28.Nxc8; play the pawn lever that opens the d-file. `[C6 L112]`
+39. Use it when his d-pawn is blocked by his own bishop, when his king must stay on the back rank, and when his bishop on c8 has no square to go to. `[C6 L112]`
+40. Limit: a bind on d5 is wrong if your bishop on c1 has no future. If he can free himself with e5 and his bishop reaches b7, the bind becomes a cage for your own pieces. `[C6 L112]`
+
+## A bind with queens on: the queen hunt (course 6, lecture 113)
+
+41. 4.Qb3 was an odd move then; the lecture says 4.Qc2 is the modern choice. Take on c5 to freeze his d-pawn. `[C6 L113]`
+42. 7...Nd4 works because 8.Qxb4 allows 8...Nc2+ and wins the queen (ask what his queen hunt costs him). `[C6 L113]`
+43. 8.Qa4 8...Bxc3+ 9.bxc3 9...Nf5 gives Black the better structure (trade the knight that guards his dark squares). The lecture says 8...b6 was the better plan: it opens the bishop and breaks the bind (8...b6 was the better plan). `[C6 L113]`
+44. 11...Qg5 12.Qa3 12...b6 13.Nf3 13...Qe7 was the tactical mistake; 13...Qd8 held. `[C6 L113]`
+45. 14.g4 and 15.Nxh4 win the queen's cover (14.g4 wins because the knight on h4 has no retreat; open a file with a pawn when his knight has no square), and 16.Bg2 17.Qxa7 win a pawn. `[C6 L113]`
+46. 21.b7 22.Bxb7 23.Rb1 win the bishop (23.Rb1 wins the bishop on b7), and Black resigned. `[C6 L113]`
+47. Use it when his queen stands on a4 and the bishop on b4 is pinned, when his knight on f5 has no support, and when the a7 pawn can be taken. `[C6 L113]`
+48. Limit: a bind with the queens on the board is fragile. If his queen can reach your weak pawns while your pieces are still on the back rank, the bind gives him targets instead of you. `[C6 L113]`
+
+## Setting the bind without a bad piece (course 6, lecture 115)
+
+49. 4...b6 and 5...Bb7 aim for the double fianchetto, and the lecture says the trade on g2 frees the bind of a bad bishop: let him fianchetto, then trade the bishop that could be bad. `[C6 L115]`
+50. 6.d4 6...cxd4 7.Nxd4 7...Bxg2 8.Kxg2 give White the bind without a bad piece (set the Maroczy bind without a bad piece; 7...Bxg2 8.Kxg2 removes the only bad piece from the bind). `[C6 L115]`
+51. 8...Bg7 9.Nc3 9...O-O 10...Nc6 11.Be3 11...Qc8 build the bind and the attack. 12.b3 13.f3 14.Rc1 and 15.Qd2 improve the position before the attack (improve the pieces before the attack). `[C6 L115]`
+52. 16...Nxd4 17.Bxd4 17...d6 18.a4 and 19.Nd5 give White the strong knight on d5 (the lecture calls it strong): put the knight on d5 and keep it there. `[C6 L115]`
+53. 21.h4 and 22.Rc3 start the kingside attack with the bind in place. `[C6 L115]`
+54. 24.cxb5 24...axb5 26...bxa4 27.Rc7 make the outside passed pawn (24.cxb5 and 27.Rc7 make the passed a-pawn; turn the extra wing pawn into a passer), and 47.Kxa8 ends it (it wins the last piece). `[C6 L115]`
+55. Use it when the bind can be set up without a bad bishop, when his knight has to defend d5 and the kingside, and when you can make a passer on the open wing. `[C6 L115]`
+56. Limit: the bind needs his counterplay to stay small. If he can play b5 and open the queenside while your king is on g2, the bind leaves your own king short of cover. `[C6 L115]`
+
+## The Botvinnik system as a gambit (course 6, lecture 124)
+
+57. 1.d4 1...d5 2.c4 2...e6 3.Nc3 3...c6 4.Nf3 4...Nf6 5.Bg5 builds the solid triangle of the Botvinnik system (build the triangle with c6 and e6). `[C6 L124]`
+58. 5...dxc4 6.e4 6...b5 takes the pawn and the light squares, and the lecture says Black does not mind 6.e4 (take on c4 and keep the pawn). `[C6 L124]`
+59. 7.e5 7...h6 8.Bh4 8...g5 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 gives the piece back and turns the game into a gambit (give the piece back for the bishop pair and the open b-file). `[C6 L124]`
+60. 11.exf6 11...Bb7 12.Be2 and 13.O-O 13...O-O-O leave White a pawn up and Black with the bishop pair. 11.exf6 is the main move; 11.g3 with c5 and d5 is the modern alternative. 12.Be2 was played; the lecture says the fianchetto with g3 was the better try. `[C6 L124]`
+61. 14.a4 14...b4 15.Ne4 15...c5 opens the long diagonal and the c-file at the same time (castle long and open the c-file with c5). `[C6 L124]`
+62. 16.Qb1 16...Qc7 17.Ng3 17...cxd4 18.Bxc4 18...Qc6 and 19...d3 hit the two loose bishops (attack the bishops that have no guard). 19...d3 is the crushing blow; 19...Bxg5 lets 20.Qd3 bring counterplay. `[C6 L124]`
+63. 20...Bc5+ 21...Qd6 22...Rxh2+ 23...Rh8+ 24...Rxh4+ and 26...Qxc4 win, and White resigned. 22...Rxh2+ works only because the white king has no escape square. `[C6 L124]`
+64. Use it when his king castles short and his bishops have no guard, when you can open the c-file with c5 and cxd4, and when your queen can reach d6 and f4. `[C6 L124]`
+65. Limit: the gambit is sound only while his extra pawn cannot advance. If he plays g3, castles short and holds the centre, the pawn counts and the attack has no file. The lecture calls 11.exf6 a small edge for White. `[C6 L124]`
+
+## Breaking the bind with d4 against the knight check (course 6, lecture 129)
+
+66. 1.c4 1...Nf6 2.Nc3 2...c5 3.Nf3 3...d5 4.cxd5 4...Nxd5 5.e4 5...Nb4 6.Bc4 6...Nd3+ is a sharp line: answer the knight check with the king, not the bishop. `[C6 L129]`
+67. 7.Ke2 is the best move (it was the point; the lecture says it beats 7.Kf1); 7.Kf1 7...Nc6 would give Black the bind on d4 that he wants. `[C6 L129]`
+68. 7...Nxc1+ 8.Rxc1 8...e6 9.d4 breaks the bind (break the bind with d4 before Black settles), and the lecture says the queens coming off does not make it less sharp. `[C6 L129]`
+69. 12.Na4 stops 12...b5, because 13.Nb6 would hit the rook and the bishop (12.Na4 keeps b5 under control: 13.Nb6 wins the exchange). The lecture gives 12...b5 13.Nxe6 13...Rb8 as the only move (12...Rb8 was the only move in the b5 line); 12...Be7 lost at once to 14.Nxe6. `[C6 L129]`
+70. 14.Nxe6 14...fxe6 15.Bxe6 wins two pawns (take on e6 when the pawn on f7 must recapture; it works because 14...fxe6 opens the file to e6 for the bishop), and 15...Nc5 16.Nxc5 16...Bxc5 17.Bxc8 17...Rxc8 18.b4 keeps them (keep the extra pawns and trade the piece that guards c5). `[C6 L129]`
+71. 18...Ke7 19.Rxc5 wins a piece, because the bishop on c5 has no retreat. `[C6 L129]`
+72. Use it when his bind rests on one square that a pawn can take, when the queens come off and his king stays in the centre, and when his bishop on c5 has no retreat. `[C6 L129]`
+73. Limit: an early d4 works only when the pawn on d4 is safe. If his knight can reach b4 or c5 with tempo, the break loses a pawn and the bind gets stronger. The lecture gives 7.Kf1 as the version that fails. `[C6 L129]`
+
+## Breaking the Maroczy bind early: the attack on f2 (course 6, lecture 130)
+
+74. 1.Nf3 1...Nf6 2.c4 2...e6 3.Nc3 3...c5 4.e4 is the Maroczy bind, and the lecture says Black must break it early (break the bind with d5 while his knight is on f3). `[C6 L130]`
+75. 4...Nc6 5.Nf3 5...d5 6.e5 6...Ng4 puts the knight on g4 and gives White a choice of plans (put the knight on g4 and keep it there). `[C6 L130]`
+76. 7.cxd5 7...exd5 8.Qb3 was the first mistake; 8.h3 and 9.Bb5 held, says the lecture (8.Qb3 was the first mistake; 8.h3 and 9.Bb5 were the way to equalise). `[C6 L130]`
+77. 8...Qb5 9...Bd7 hits the queen (answer Qb3 with Qb5 and Bd7), and 8...Nxd5 9...Nb4 wins the rook on a1, says the lecture. `[C6 L130]`
+78. 9...c4 10...Qa4+ 11...Bd7 takes the a4-e8 diagonal and the dark squares (take on the queen side with c4 and Qa4+); 9...c4 is stronger than 9...Nb4, which the lecture calls inaccurate. `[C6 L130]`
+79. 11...Be7 or 11...Bc5 keeps f2 under fire while the king castles short. 12...Qb6 threatens Qf2 mate, and the lecture says White resigned here (finish with Qb6 and the mate on f2); the queen on b6 works only while f2 has one guard. `[C6 L130]`
+80. Use it when his queen stands on b3 and his king stays in the centre, when your knight on g4 cannot be taken without opening the h-file, and when the a4-e8 diagonal gives you a check. `[C6 L130]`
+81. Limit: the attack on f2 works only when the white king stays on e1. If he plays h3, castles long and puts a rook on f1, the queen on b6 has no target and the knight on g4 is a loose piece. `[C6 L130]`
 
 ## Examples
 

@@ -30,7 +30,7 @@ The parts of the original courses that only describe a file (title boxes, indexe
 
 ## How the 37 principles are written
 
-2. The 37 principles are grouped by chapter, one piece type or subject per chapter, and every entry has four parts: the rule in one sentence; why it works, so you can judge it instead of memorising it; best use, when to apply it and what to do instead when it does not apply; and exceptions, the cases where breaking it is correct. They are rules of thumb, not laws: right in the vast majority of positions, the skill being to recognise the minority. Chapter 1 (pawns) holds 11 principles, P1 to P11, and later chapters continue the numbering, so numbers never change once written. `[P37 PRE]`
+2. HOW TO USE THIS FILE: The 37 principles are grouped by chapter, one piece type or subject per chapter, and every entry has four parts: the rule in one sentence; why it works, so you can judge it instead of memorising it; best use, when to apply it and what to do instead when it does not apply; and exceptions, the cases where breaking it is correct. They are rules of thumb, not laws: right in the vast majority of positions, the skill being to recognise the minority. Chapter 1 (pawns) holds 11 principles, P1 to P11, and later chapters continue the numbering, so numbers never change once written. `[P37 PRE]`
 
 ## How to study: safety, centre, development, then the model games (course 10, lecture 15)
 
