@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""Turn the unified course (unified-course/lessons/*.md, merged edition) into the app's data files.
+
+    python3 app/tools/build_course.py      (from the repository root)
+
+Writes app/course/index.json (parts and lessons in SYLLABUS order) and app/course/U###.json (one per lesson).
+Every line of every lesson is kept: numbered points, paragraphs, glossary rows, examples, cross-references
+and sources. app/tools/verify_course.py checks that nothing was dropped.
+
+Each point and each example gets a stable id (U028.p3, U028.e12, U001.g15) that the app uses for
+spaced-repetition review. Points also get study chunks (1-3 sentences each) and fill-the-blank questions.
+"""
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+import chess
+
+sys.path.insert(0, str(Path(__file__).parent))
+from posparse import parse_position, fix_turn  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / 'unified-course'
+OUT = ROOT / 'app' / 'course'
+
+TAG_END = re.compile(r'\s*`\[([^\]]+)\]`\s*$')
+EX_HEAD = re.compile(r'^### Example (\d+[a-z]?) · (.*?)(?:\s*`\[([^\]]+)\]`)?\s*$')
+REF_LINE = re.compile(r'^- (Example .*?) is the same position and line as (U\d{3}[a-z]?) Example (\d+[a-z]?)')
+FIELD = re.compile(r'^  ([A-Z][A-Za-z /-]{1,24}):\s*(.*)$')
+FEN_IN = re.compile(r'\b([pnbrqkPNBRQK1-8]{1,8}(?:/[pnbrqkPNBRQK1-8]{1,8}){7} [wb] (?:-|[KQkq]{1,4}) (?:-|[a-h][36])(?: \d+ \d+)?)')
+SQ = r'[a-h][1-8]'
+MOVE_RE = re.compile(r'(?<![\w/-])((?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8]=[QRBN]|O-O-O|O-O|0-0-0|0-0)[+#]?)(?![\w/-])')
+SQ_RE = re.compile(r'(?<![\w/.-])(' + SQ + r')(?![\w/-])')
+NUM_WORDS = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+NUM_RE = re.compile(r'\b(' + '|'.join(NUM_WORDS) + r')\b')
+ABBR = re.compile(r'(?:\b(?:e\.g|i\.e|etc|vs|v|St|Dr|Mr|No|cf|approx)\.|\b\d+\.|\.\.\.|\b[A-Z]\.)$')
+
+
+def sentences(text):
+    """Split a point into sentences without breaking move numbers (1.e4, 12...Nf6) or abbreviations."""
+    out, start = [], 0
+    for m in re.finditer(r'[.!?](?:["\')\]]*)\s+(?=[A-Z"(\[*`])', text):
+        piece = text[start:m.start() + 1]
+        if ABBR.search(piece):
+            continue
+        out.append((start, m.end()))
+        start = m.end()
+    out.append((start, len(text)))
+    return [(a, b) for a, b in out if text[a:b].strip()]
+
+
+def chunks(text, limit=320):
+    """Group sentences into study chunks of about one screen line-block. Returns the end offsets."""
+    ends, cur_start = [], 0
+    for a, b in sentences(text):
+        if b - cur_start > limit and a > cur_start:
+            ends.append(a)
+            cur_start = a
+    ends.append(len(text))
+    return ends
+
+
+def load_glossary():
+    terms = []
+    for line in (SRC / 'lessons/part-01/U001-glossary.md').read_text().splitlines():
+        m = re.match(r'^\| (\d+) \| \*\*(.+?)\*\* \| (.*?) \| (.*?) \| (.*?) \|$', line)
+        if m:
+            alts = [a.strip() for a in m.group(3).split(',') if a.strip()]
+            terms.append({'n': int(m.group(1)), 'term': m.group(2), 'alts': alts, 'def': m.group(4), 'link': m.group(5)})
+    return terms
+
+
+GLOSS = load_glossary()
+TERM_FORMS = sorted({f for t in GLOSS for f in [t['term']] + t['alts'] if len(f) >= 4}, key=len, reverse=True)
+FORM2TERM = {f.lower(): t['term'] for t in GLOSS for f in [t['term']] + t['alts']}
+TERM_RE = re.compile(r'(?<![\w-])(' + '|'.join(re.escape(f) for f in TERM_FORMS) + r')(?![\w-])', re.I)
+
+
+def plain(s):
+    """Markdown-light text without links/emphasis, for cloze matching."""
+    return s
+
+
+def make_clozes(text, ends, pools, lesson_terms, tfreq, rnd):
+    """One fill-the-blank question per study chunk: a key term, move, square or number hidden in one sentence.
+    Rare course terms are preferred (they carry the idea), then moves, squares and numbers."""
+    out = []
+    sents = sentences(text)
+    starts = [0] + ends[:-1]
+    for cs, ce in zip(starts, ends):
+        cands = []
+        for a, b in sents:
+            if a < cs or b > ce + 1:
+                continue
+            s = text[a:b]
+            if len(s) < 40:
+                continue
+            for kind, rx in (('term', TERM_RE), ('move', MOVE_RE), ('sq', SQ_RE), ('num', NUM_RE)):
+                for m in rx.finditer(s):
+                    ans = m.group(1)
+                    pre = s[:m.start()]
+                    if pre.count('[') > pre.count(']') or pre.count('**') % 2 or pre.count('`') % 2:
+                        continue
+                    if kind == 'term':
+                        f = tfreq.get(canon(ans), 0)
+                        score = f / 400 if f < 400 else 2.5
+                    else:
+                        score = {'move': 1.0, 'sq': 1.5, 'num': 2.0}[kind]
+                    cands.append((score + rnd.random() * 0.2, a, b, a + m.start(1), a + m.end(1), kind, ans))
+        cands.sort()
+        for score, sa, sb, st, en, kind, ans in cands:
+            sent = text[sa:sb].lower()
+            if kind == 'term':
+                near = [x for x in lesson_terms if x.lower() != ans.lower()] + pools['term']
+                pool = []
+                for x in near:
+                    xl = x.lower()
+                    if xl in sent or xl in ans.lower() or ans.lower() in xl or x in pool or canon(x) == canon(ans):
+                        continue
+                    pool.append(x)
+                plural = ans.endswith('s') and not ans.endswith('ss')
+                same = [x for x in pool if (x.endswith('s') and not x.endswith('ss')) == plural]
+                if len(same) >= 3:
+                    pool = same
+                head = pool[:8] if len(pool) >= 8 else pool
+                if len(head) < 3:
+                    continue
+                opts = [x.upper() if ans.isupper() else (x[0].upper() + x[1:] if ans[0].isupper() else x) for x in rnd.sample(head, 3)]
+            else:
+                pool = [x for x in pools[kind] if x.lower() != ans.lower() and x.lower() not in sent]
+                if kind == 'move':
+                    same = [x for x in pool if x[0] == ans[0]]
+                    pool = same if len(same) >= 3 else pool
+                if len(pool) < 3:
+                    continue
+                opts = rnd.sample(pool, 3)
+            out.append({'s': [sa, sb], 'b': [st, en], 'a': ans, 'o': opts})
+            break
+    return out
+
+
+def canon(form):
+    """The glossary term a written form belongs to."""
+    return FORM2TERM.get(form.lower(), form.lower())
+
+
+def sq_pool():
+    return [f + r for f in 'abcdefgh' for r in '12345678']
+
+
+def parse_lesson(path, meta):
+    lines = path.read_text().splitlines()
+    U = meta['U']
+    les = {'id': U, 'title': meta['title'], 'part': int(meta['part']), 'head': [], 'secs': [], 'ex': [], 'refs': [], 'src': []}
+    sec = None
+    i = 0
+    pc = ec = gc = nc = 0
+    seen_ids = set()
+    in_sources = in_examples = False
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith('# U'):
+            i += 1; continue
+        if ln.startswith('## '):
+            h = ln[3:].strip()
+            in_sources = h.startswith('Where each part comes from')
+            in_examples = h == 'Examples'
+            sec = None
+            if not in_sources and not in_examples:
+                sec = {'h': h, 'items': []}
+                les['secs'].append(sec)
+            i += 1; continue
+        if ln.startswith('### '):
+            m = EX_HEAD.match(ln)
+            assert m, (path, ln)
+            # code block follows
+            j = i + 1
+            while not lines[j].startswith('```'):
+                assert not lines[j].strip(), (path, lines[j]); j += 1
+            k = j + 1
+            body = []
+            while not lines[k].startswith('```'):
+                body.append(lines[k]); k += 1
+            fields = []
+            for b in body:
+                fm = FIELD.match(b)
+                if fm:
+                    fields.append([fm.group(1), fm.group(2).strip()])
+                else:
+                    assert fields, (path, b)
+                    fields[-1][1] = (fields[-1][1] + ' ' + b.strip()).strip()
+            ec += 1
+            ex = {'id': f'{U}.e{m.group(1)}', 'n': m.group(1), 't': m.group(2), 'tags': [x.strip() for x in (m.group(3) or '').split(',') if x.strip()], 'f': fields}
+            les['ex'].append(ex)
+            i = k + 1; continue
+        if not ln.strip():
+            i += 1; continue
+        if in_sources:
+            assert ln.startswith('- '), (path, ln)
+            les['src'].append(ln[2:])
+            i += 1; continue
+        if in_examples:
+            m = REF_LINE.match(ln)
+            assert m, (path, ln)
+            les['refs'].append({'text': ln[2:], 'ref': f'{m.group(2)}.e{m.group(3)}', 'after': les['ex'][-1]['id'] if les['ex'] else None})
+            i += 1; continue
+        if sec is None and ln.startswith('|'):
+            sec = {'h': 'Glossary', 'items': [], 'auto': True}
+            les['secs'].append(sec)
+        if sec is None:
+            les['head'].append(ln)
+            i += 1; continue
+        m = re.match(r'^(\d+)\. (.*)$', ln)
+        if m:
+            text = m.group(2)
+            tags = []
+            tm = TAG_END.search(text)
+            if tm:
+                tags = [x.strip() for x in tm.group(1).split(',')]
+                text = text[:tm.start()]
+            pc += 1
+            pid = f'{U}.p{m.group(1)}'
+            if pid in seen_ids:
+                pid = f'{U}.s{len(les["secs"])}p{m.group(1)}'
+            seen_ids.add(pid)
+            sec['items'].append({'k': 'pt', 'id': pid, 'n': int(m.group(1)), 'x': text, 'tags': tags})
+            i += 1; continue
+        if ln.startswith('|'):
+            gm = re.match(r'^\| (\d+) \| \*\*(.+?)\*\* \| (.*?) \| (.*?) \| (.*?) \|$', ln)
+            if gm:
+                gc += 1
+                sec['items'].append({'k': 'gl', 'id': f'{U}.g{gm.group(1)}', 'n': int(gm.group(1)), 'term': gm.group(2), 'alts': gm.group(3), 'def': gm.group(4), 'link': gm.group(5)})
+            else:
+                sec['items'].append({'k': 'raw', 'x': ln})
+            i += 1; continue
+        nc += 1
+        sec['items'].append({'k': 'para', 'x': ln})
+        i += 1
+    return les
+
+
+def add_boards(les):
+    """Read the position of each example into a FEN when it can be read and the first move of the line fits it."""
+    by_n = {}
+    stats = {'board': 0, 'noboard': 0}
+    for ex in les['ex']:
+        f = dict(ex['f'])
+        pos, line = f.get('Position', ''), f.get('Line', '')
+        fen, ok = None, None
+        fm = FEN_IN.search(pos)
+        if fm:
+            try:
+                b = chess.Board(fm.group(1) if len(fm.group(1).split()) == 6 else fm.group(1) + ' 0 1')
+                if b.is_valid():
+                    fen = b.fen()
+            except ValueError:
+                fen = None
+        if not fen:
+            sm = re.match(r'^\s*(?:same as|the position of|the same position as) example (\d+)[,.]?\s*(?:with\s+)?(white|black)?', pos, re.I)
+            if sm and sm.group(1) in by_n:
+                b = chess.Board(by_n[sm.group(1)])
+                if sm.group(2):
+                    b.turn = sm.group(2).lower() == 'white'
+                if b.is_valid():
+                    fen = b.fen()
+        if not fen:
+            fen = parse_position(pos, line)
+        if fen:
+            fen, ok = fix_turn(fen, line)
+            if ok is False:
+                fen = None
+        if fen:
+            ex['fen'] = fen.split(' ')[0] + ' ' + fen.split(' ')[1]
+            by_n[ex['n']] = fen
+            mv = first_move_uci(fen, line)
+            if mv:
+                ex['mv'] = mv
+            stats['board'] += 1
+        else:
+            stats['noboard'] += 1
+    return stats
+
+
+def first_move_uci(fen, line):
+    from posparse import NUMBERED, LEAD
+    line = ' '.join(line.split())
+    m = NUMBERED.search(line)
+    lead = LEAD.match(line)
+    mv = None
+    if lead and (not m or lead.start(1) < m.start()):
+        mv = lead.group(1)
+    elif m and m.start() < 3:  # the line starts with the move: it is the move to find
+        mv = m.group(3)
+    if not mv:
+        return None
+    b = chess.Board(fen)
+    s = mv.rstrip('+#!?').replace('0', 'O')
+    lm = re.match(r'^([KQRBN]?)([a-h][1-8])[-x]([a-h][1-8])(=?[QRBN])?$', s)
+    try:
+        if lm:
+            move = chess.Move.from_uci(lm.group(2) + lm.group(3) + (lm.group(4) or '').lstrip('=').lower())
+            if move not in b.legal_moves:
+                return None
+        else:
+            move = b.parse_san(s)
+    except Exception:
+        return None
+    return [move.uci(), b.san(move)]
+
+
+def main():
+    build = json.loads((SRC / 'data/build.json').read_text())
+    syl = re.findall(r'^- \*\*\[(U\d{3}[a-z]?)\]\(lessons/(part-\d+)/[^)]*\)\*\* (.*?) ·', (SRC / 'SYLLABUS.md').read_text(), re.M)
+    part_titles = dict(re.findall(r'^## Part (\d+): (.*)$', (SRC / 'SYLLABUS.md').read_text(), re.M))
+    order = [u for u, _, _ in syl]
+    metas = {b['U']: b for b in build}
+    assert len(order) == len(set(order)), 'duplicate lesson in SYLLABUS'
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob('U*.json'):
+        old.unlink()
+    lessons = []
+    total = {'pt': 0, 'gl': 0, 'para': 0, 'ex': 0, 'ref': 0, 'src': 0, 'board': 0, 'mv': 0, 'cloze': 0}
+    for U in order:
+        meta = metas[U]
+        les = parse_lesson(SRC / meta['path'], meta)
+        st = add_boards(les)
+        lessons.append(les)
+        total['board'] += st['board']
+    # answer pools for fill-the-blank options
+    pools = {'term': sorted({t['term'] for t in GLOSS}), 'sq': sq_pool(), 'num': NUM_WORDS}
+    allmoves = set()
+    for les in lessons:
+        for s in les['secs']:
+            for it in s['items']:
+                if it['k'] == 'pt':
+                    allmoves.update(m.group(1) for m in MOVE_RE.finditer(it['x']))
+    pools['move'] = sorted(allmoves)
+    ex_by_id = {e['id']: e for les in lessons for e in les['ex']}
+    tfreq, lterms = {}, {}
+    for les in lessons:
+        seen = {}
+        for sct in les['secs']:
+            for it in sct['items']:
+                if it['k'] == 'pt':
+                    for m in TERM_RE.finditer(it['x']):
+                        seen[canon(m.group(1))] = seen.get(canon(m.group(1)), 0) + 1
+        for t in seen:
+            tfreq[t] = tfreq.get(t, 0) + 1
+        lterms[les['id']] = [t for t, _ in sorted(seen.items(), key=lambda kv: -kv[1])]
+    index = {'v': 1, 'parts': []}
+    for les in lessons:
+        rnd = random.Random(les['id'])
+        for s in les['secs']:
+            for it in s['items']:
+                if it['k'] == 'pt':
+                    it['ch'] = chunks(it['x'])
+                    cz = make_clozes(it['x'], it['ch'], pools, lterms[les['id']], tfreq, rnd)
+                    if cz:
+                        it['cz'] = cz
+                    total['cloze'] += len(cz)
+                    total['pt'] += 1
+                elif it['k'] == 'gl':
+                    total['gl'] += 1
+                    pool = [g['def'] for g in GLOSS if g['term'] != it['term']]
+                    it['o'] = rnd.sample(pool, 3)
+                else:
+                    total['para'] += 1
+        for r in les['refs']:
+            assert r['ref'] in ex_by_id, r
+            r['copy'] = {k: v for k, v in ex_by_id[r['ref']].items()}
+            total['ref'] += 1
+        total['ex'] += len(les['ex'])
+        total['mv'] += sum(1 for e in les['ex'] if 'mv' in e)
+        total['src'] += len(les['src'])
+        (OUT / f"{les['id']}.json").write_text(json.dumps(les, ensure_ascii=False, separators=(',', ':')))
+        p = les['part']
+        if not index['parts'] or index['parts'][-1]['n'] != p:
+            index['parts'].append({'n': p, 'title': part_titles[str(p)], 'lessons': []})
+        index['parts'][-1]['lessons'].append({
+            'id': les['id'], 'title': les['title'],
+            'pts': sum(1 for s in les['secs'] for it in s['items'] if it['k'] in ('pt', 'gl')),
+            'ex': len(les['ex']),
+            'kb': round((OUT / f"{les['id']}.json").stat().st_size / 1024)})
+    index['totals'] = total
+    (OUT / 'index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
+    print(json.dumps(total))
+
+
+if __name__ == '__main__':
+    main()
