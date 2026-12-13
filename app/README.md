@@ -100,3 +100,26 @@ python3 app/practice/tools/verify_practice.py    # every course example is in Se
 ```
 
 The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess database (now 25,076 puzzles in 64 themes, about 2.4 MB, so every lesson has offline puzzles of its own themes). `build_pack.py --mec ../minds-eye-chess/packs/puz` is a fallback that uses the smaller Lichess subset in `minds-eye-chess`.
+
+## Chess engines (`app/engines/`)
+
+Two engines run on the phone, each in its own Web Worker, started only when first asked for a move:
+
+| Engine | Files | Download | Strength setting |
+|---|---|---|---|
+| Stockfish 19 lite, single thread (npm `stockfish` 19.0.2) | `engines/stockfish/` | about 1.9 MB | `{elo: 1320-3190}` (UCI_LimitStrength) or `{skill: 0-20}`, plus `movetime` or `depth` |
+| Maia-3 23M, human-like (ONNX fp16, via ONNX Runtime Web 1.31.1, WASM) | `engines/ort/` + model from Hugging Face (pinned commit, SHA-256 checked) | about 61 MB | `{elo: 600-2600, oppElo, temperature}` |
+
+Nothing downloads until the player agrees (a prompt shows the size). Files go into the cache `chess-engines-v1`,
+which `sw.js` serves first and keeps across app updates, so both engines work offline afterwards.
+If you change any engine file, rename that cache in both `sw.js` and `engines/engines.js` (`-v2`).
+
+```js
+await Engines.download('maia', (done, total) => {});            // or let EngineUI.askDownload('maia') prompt the player
+await Engines.bestMove('stockfish', fen, { elo: 1800, movetime: 800 });  // {bestmove:'e2e4', san, score:{cp|mate}, depth, ms}
+await Engines.bestMove('maia', fen, { elo: 1500 });                       // {bestmove, san, moves:[{uci,san,p}], wdl, ms}
+```
+
+A call for an engine that is not downloaded yet throws an error with `code === 'NEEDS_DOWNLOAD'`.
+Try both engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
+AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.

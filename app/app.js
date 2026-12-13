@@ -176,7 +176,14 @@ function vSettings() {
     <p class="muted small">Progress lives only on this device. Save a backup file now and then, and load it on a new phone.</p>
     <button class="btn ghost wide" data-set="export">Save backup file</button>
     <label class="btn ghost wide filebtn">Load backup file<input type="file" accept=".json,application/json" id="impfile" hidden></label>
-    <button class="btn danger wide" data-set="reset">Reset all progress</button></section></div>`;
+    <button class="btn danger wide" data-set="reset">Reset all progress</button></section>
+  <section class="card"><div class="chead"><h2>♟ Chess engines</h2></div>
+    <p class="muted small">Computer opponents that run on this phone. Stockfish is very strong; Maia-3 plays like a human of the rating you choose. Each one downloads once, when you first need it.</p>
+    <div id="engines"></div>
+    <a class="btn ghost wide" href="engines/test.html">Test the engines</a></section>
+  <section class="card"><div class="chead"><h2>📜 Licences and source code</h2></div>
+    <p class="muted small">${window.EngineUI ? EngineUI.licenceHtml('') : ''}</p></section></div>`;
+  if (window.EngineUI) EngineUI.mount(document.getElementById('engines'));
   document.getElementById('unlockall').addEventListener('change', e => { P.unlockAll = e.target.checked; save(); toast(P.unlockAll ? 'All lessons are open' : 'Lessons open in order again'); });
   const f = document.getElementById('impfile');
   f.addEventListener('change', () => { const file = f.files[0]; if (!file) return; file.text().then(t => {
