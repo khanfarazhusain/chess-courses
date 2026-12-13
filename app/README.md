@@ -10,7 +10,7 @@ It works offline after the first open and can be installed with "Add to Home Scr
 |---|---|
 | Home | Streak, ELO, XP (with levels) and badges. All saved on the phone (localStorage). |
 | Learn | The unified course: 234 lessons in 13 parts, study steps, recall quizzes, a lesson test, and daily spaced-repetition revision. |
-| Practice | Empty page (hero + "coming soon"). |
+| Practice | Course-linked practice: daily practice, every course example as an exercise, and unlimited Lichess puzzles per lesson. Only lessons passed in Learn unlock. See "Practice tab" below. |
 | Play | Empty page (hero + "coming soon"). |
 | Settings | Revision round size, save the whole course offline, backup / load / reset progress. |
 
@@ -77,3 +77,26 @@ How a lesson is taught (`learn.js`):
 Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, missed }`, review cards in `localStorage['chesscourse.srs.v1'].it[id] = [dueDay, intervalDays, ease×100, reps, lapses, timesAsked]` (ids `U028.p3`, `U001.g15`, `U028.e12`). XP: +2 per right answer, +30 per lesson passed, +5 per finished round. Eight course badges are added to Home.
 
 When you change files, bump the cache name in `sw.js` (`chess-course-v2` → `v3`) so phones get the update.
+
+## Practice tab
+
+Code in `practice/`, loaded after `learn.js` (it reuses `loadLesson`, `passed`, `boardHTML`, ...). Only lessons you have **passed** in Learn (`P.learn[U].pass`) open their practice, so practice grows as lessons are completed.
+
+- **Daily practice:** a new set every day: course examples that are due again (spaced: 1, 3, 7, 14, 30, 60, 120 days; a miss starts again at 1 day), new examples from the lessons passed most recently, and 5 puzzles on those lessons' themes. A lesson passed during the day adds its examples to today's set.
+- **Course practice, per lesson:**
+  1. **Course examples:** every example of the lesson (3,118 in the course, plus the 331 "same position" repeats, shown in the lesson that points to them and sharing progress with the original). 2,602 are "find the move" on the board; the others show the position (board or words), then the line and idea, and you mark whether you had it.
+  2. **More like this (unlimited):** puzzles from the Lichess puzzle database with the lesson's themes (`practice/themes.json`, made by `practice/tools/lesson_themes.py`). Online, new puzzles come from `lichess.org/api/puzzle/batch/<theme>` (no login needed); offline, the pack in `practice/lichess/` is used (saved for offline by `sw.js`). Done puzzles are remembered and not shown again; the difficulty follows your puzzle rating.
+- Saved on the phone in `chesscourse.practice.v1`. `Practice.reset()` in the console clears it.
+
+Licences: the Lichess puzzle database is CC0 (public domain). `practice/chess.js` is chess.js 0.13.4 (BSD-2-Clause, see `practice/chess.js.LICENSE`).
+
+Rebuild and check:
+
+```
+python3 app/practice/tools/lesson_themes.py      # lesson -> Lichess themes
+python3 app/practice/tools/build_practice.py     # Section 1 list from app/course (run after build_course.py)
+python3 app/practice/tools/build_pack.py lichess_db_puzzle.csv   # offline puzzle pack (needs python-chess)
+python3 app/practice/tools/verify_practice.py    # every course example is in Section 1, answers legal
+```
+
+The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess database. Until it has run, the pack comes from the 50,000-puzzle Lichess subset in `minds-eye-chess` (`build_pack.py --mec`), which has no puzzles for the named mates and a few other themes; those lessons get them online, and offline they fall back to general mates and tactics.

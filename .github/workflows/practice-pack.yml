@@ -1,0 +1,32 @@
+name: Practice puzzle pack
+# Rebuilds app/practice/lichess (the offline "More like this" puzzles) from the full Lichess puzzle
+# database (CC0, https://database.lichess.org/#puzzles), with every theme the lessons use.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['app/practice/tools/build_pack.py', 'app/practice/themes.json', '.github/workflows/practice-pack.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - name: Download the Lichess puzzle database (CC0)
+        run: |
+          curl -sSL --retry 4 -o puz.csv.zst https://database.lichess.org/lichess_db_puzzle.csv.zst
+          zstd -d -q puz.csv.zst -o puz.csv
+      - run: python app/practice/tools/build_pack.py puz.csv
+      - run: python app/practice/tools/verify_practice.py
+      - name: Commit the pack
+        run: |
+          git config user.name "practice-pack-bot"
+          git config user.email "practice-pack-bot@users.noreply.github.com"
+          git add app/practice/lichess
+          git diff --cached --quiet && exit 0
+          git commit -m "Practice: rebuild the offline puzzle pack from the full Lichess puzzle database"
+          git push

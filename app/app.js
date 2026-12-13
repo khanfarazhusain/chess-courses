@@ -155,11 +155,7 @@ function homeLearnCard() {
     ${cur ? `<button class="btn ${due ? 'ghost' : 'main'} wide" data-study="${cur}">▶ ${passed(cur) ? '' : (P.learn[cur] || {}).pos ? 'Continue' : 'Next'}: ${cur} ${esc(META[cur].title)}</button>` : ''}</section>`;
 }
 
-/* ================= PRACTICE / PLAY / SETTINGS: empty pages for now ================= */
-function vPractice() {
-  main.innerHTML = `<div class="stack">` + tabHero('t-practice', '◎', 'Free training', 'Practice', 'Puzzles, drills and revision') +
-    emptyCard('🧩', 'Coming soon', 'Practice features will be added here.') + `</div>`;
-}
+/* ================= PLAY / SETTINGS (Practice is in practice/practice.js) ================= */
 function vPlay() {
   main.innerHTML = `<div class="stack">` + tabHero('t-play', '♚', 'Play a game', 'Play', 'Games against the computer and friends') +
     emptyCard('♟', 'Coming soon', 'Game modes will be added here.') + `</div>`;
@@ -205,7 +201,7 @@ function settingsClick(e) {
 }
 
 /* ================= header chips, tabs and routing ================= */
-const VIEWS = { home: vHome, learn: vLearn, practice: vPractice, play: vPlay, settings: vSettings };
+const VIEWS = { home: vHome, learn: vLearn, practice: vPracticeCourse, play: vPlay, settings: vSettings };
 let tab = 'home';
 function render() {
   document.getElementById('chips').innerHTML = `<span class="chip" title="Day streak">🔥 ${liveStreak()}d</span><span class="chip" title="XP">⭐ ${fmt(P.xp)}</span>`;
@@ -227,6 +223,7 @@ main.addEventListener('click', e => {
   const b = e.target.closest('[data-badge]'); if (b) { openBadge = openBadge === b.dataset.badge ? null : b.dataset.badge; render(); return; }
   if ((tab === 'learn' || tab === 'home') && learnClick(e)) return;
   if (tab === 'settings') settingsClick(e);
+  if (tab === 'practice') practiceClick(e);
 });
 addEventListener('popstate', () => go(location.hash.slice(1), false));
 addEventListener('hashchange', () => { if (location.hash.slice(1) !== [tab, ...learnRoute].join('/')) go(location.hash.slice(1), false); });
