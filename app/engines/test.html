@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engine test · Chess Course</title>
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../style.css?v=3">
+<style>
+  body{padding-bottom:30px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row label{font-weight:700;font-size:14px}
+  input[type=text],input[type=number],select{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid #d9d9cf;background:#fff;color:#222;min-width:0}
+  input[type=text]{width:100%}
+  input[type=number]{width:96px}
+  pre{white-space:pre-wrap;word-break:break-word;background:#f1f1ea;border-radius:12px;padding:10px;font-size:13px;margin:8px 0 0;max-height:320px;overflow:auto}
+  .stat{font-size:14px}
+</style>
+</head>
+<body>
+<main class="wrap" style="padding-top:16px">
+<div class="stack">
+  <section class="card"><div class="chead"><h2>🧪 Engine test</h2><a href="../#settings" class="muted small">Back to app</a></div>
+    <p class="muted small">Try the two chess engines on any position. They run on this phone, with no internet after the first download.</p>
+    <div id="eng"></div>
+  </section>
+
+  <section class="card"><div class="chead"><h2>♟ Best move</h2></div>
+    <div class="row"><label for="who">Engine</label>
+      <select id="who"><option value="stockfish">Stockfish 19</option><option value="maia">Maia-3 (human-like)</option></select></div>
+    <div class="row"><input type="text" id="fen" aria-label="FEN" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"></div>
+    <div class="row"><select id="preset" aria-label="Example positions">
+      <option value="">Example positions…</option>
+      <option value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1">Start position</option>
+      <option value="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4">Scholar's mate in 1 (White)</option>
+      <option value="6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1">Back-rank mate in 1</option>
+      <option value="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3">Open game, White to move</option>
+      <option value="rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5">Sicilian, White to move</option>
+      <option value="8/8/8/4k3/8/8/4P3/4K3 w - - 0 1">King and pawn endgame</option>
+      <option value="r3k2r/ppp2ppp/2n1bn2/2bqp3/8/2NP1NP1/PPP1PPBP/R1BQ1RK1 b kq - 0 8">Black to move, can castle</option>
+      <option value="8/P7/8/8/8/8/6k1/4K3 w - - 0 1">Promotion</option>
+    </select></div>
+    <div class="row" id="sfopts"><label for="sfelo">Strength (Elo 1320-3190, empty = full)</label><input type="number" id="sfelo" min="1320" max="3190" step="50" placeholder="full">
+      <label for="mt">Think ms</label><input type="number" id="mt" value="800" min="50" step="50"></div>
+    <div class="row" id="mopts" hidden><label for="melo">Rating (600-2600)</label><input type="number" id="melo" value="1500" min="600" max="2600" step="100">
+      <label><input type="checkbox" id="samp"> Sample (human variety)</label></div>
+    <button class="btn main wide" id="go">Get best move</button>
+    <pre id="out" aria-live="polite">—</pre>
+  </section>
+
+  <section class="card"><div class="chead"><h2>⏱ Speed and legal-move check</h2></div>
+    <p class="muted small">Plays a short game, Maia-3 against Stockfish, and checks every move is legal. Shows the average time per move.</p>
+    <div class="row"><label for="plies">Moves</label><input type="number" id="plies" value="30" min="2" max="200"></div>
+    <button class="btn ghost wide" id="bench">Run the test game</button>
+    <pre id="bout">—</pre>
+  </section>
+
+  <section class="card"><div class="chead"><h2>📜 Licences</h2></div>
+    <p class="muted small" id="lic"></p>
+  </section>
+</div>
+</main>
+<script src="../practice/chess.js?v=1"></script>
+<script src="engines.js?v=1"></script>
+<script src="engine-ui.js?v=1"></script>
+<script>
+const $ = id => document.getElementById(id);
+EngineUI.mount($('eng'));
+$('lic').innerHTML = EngineUI.licenceHtml('../');
+$('who').onchange = () => { const m = $('who').value === 'maia'; $('sfopts').hidden = m; $('mopts').hidden = !m; };
+$('preset').onchange = () => { if ($('preset').value) $('fen').value = $('preset').value; };
+
+async function ask(name, fen) {
+  try { return await Engines.bestMove(name, fen, optsFor(name)); }
+  catch (e) {
+    if (e.code !== 'NEEDS_DOWNLOAD') throw e;
+    if (!(await EngineUI.askDownload(name))) throw new Error('Download cancelled');
+    return Engines.bestMove(name, fen, optsFor(name));
+  }
+}
+function optsFor(name) {
+  if (name === 'maia') return { elo: +$('melo').value || 1500, temperature: $('samp').checked ? 1 : 0 };
+  const elo = +$('sfelo').value; return elo ? { elo, movetime: +$('mt').value || 800 } : { movetime: +$('mt').value || 800 };
+}
+
+$('go').onclick = async () => {
+  const name = $('who').value, fen = $('fen').value.trim();
+  const v = new Chess().validate_fen(fen); if (!v.valid) { $('out').textContent = 'Bad FEN: ' + v.error; return; }
+  $('out').textContent = 'Thinking…'; $('go').disabled = true;
+  try {
+    const t0 = performance.now(), r = await ask(name, fen), wall = Math.round(performance.now() - t0);
+    const ch = new Chess(fen), legal = r.bestmove ? !!ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] }) : null;
+    let s = `Best move: ${r.san || '-'} (${r.bestmove || 'none'})  legal: ${legal}\nTime: ${r.ms} ms engine, ${wall} ms total (first call includes loading)\n`;
+    if (name === 'stockfish') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}`;
+    else s += `Most likely human moves at ${optsFor('maia').elo}:\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%`).join('\n') +
+      `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%`;
+    $('out').textContent = s;
+  } catch (e) { $('out').textContent = 'Error: ' + e.message; }
+  $('go').disabled = false;
+};
+
+$('bench').onclick = async () => {
+  const out = $('bout'), n = Math.max(2, Math.min(200, +$('plies').value || 30)); $('bench').disabled = true;
+  const ch = new Chess(), t = { maia: [], stockfish: [] }; let illegal = 0, line = [];
+  out.textContent = 'Playing…';
+  try {
+    for (let i = 0; i < n && !ch.game_over(); i++) {
+      const name = ch.turn() === 'w' ? 'maia' : 'stockfish';
+      const opts = name === 'maia' ? { elo: +$('melo').value || 1500, temperature: 1 } : { elo: 1500, movetime: 300 };
+      let r; try { r = await Engines.bestMove(name, ch.fen(), opts); }
+      catch (e) { if (e.code !== 'NEEDS_DOWNLOAD' || !(await EngineUI.askDownload(name))) throw e; r = await Engines.bestMove(name, ch.fen(), opts); }
+      t[name].push(r.ms);
+      const mv = ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
+      if (!mv) { illegal++; break; }
+      line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
+    }
+    const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0, med = a => a.length ? a.slice().sort((x, y) => x - y)[a.length >> 1] : 0;
+    out.textContent = `${line.length} moves played, illegal moves: ${illegal}\n` +
+      `Maia-3: ${t.maia.length} moves, average ${avg(t.maia)} ms, median ${med(t.maia)} ms\n` +
+      `Stockfish (300 ms per move): ${t.stockfish.length} moves, average ${avg(t.stockfish)} ms\n\n${line.join(' ')}\n\nFEN: ${ch.fen()}`;
+    window.benchResult = { plies: line.length, illegal, maia: t.maia, stockfish: t.stockfish };
+  } catch (e) { out.textContent = 'Error: ' + e.message; }
+  $('bench').disabled = false;
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+</script>
+</body>
+</html>

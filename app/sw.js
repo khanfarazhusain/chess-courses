@@ -1,10 +1,12 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v4';
+const C = 'chess-course-v5';
+// Engine files (Stockfish, Maia-3) are saved only when the player asks, in their own cache, kept across updates.
+const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'practice/practice.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json',
-  'practice/lichess/index.json'];
+  'practice/lichess/index.json', 'engines/engines.js', 'engines/engine-ui.js'];
 // The offline puzzle pack (one file per theme, about 2.4 MB in all) is saved in the background after install,
 // so the Practice tab's "More like this" works offline from the first day.
 const packFiles = () => fetch('practice/lichess/index.json').then(r => r.json())
@@ -17,12 +19,18 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))
+    .then(k => Promise.all(k.filter(x => x !== C && x !== ENG).map(x => caches.delete(x))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  const path = new URL(r.url).pathname;
+  if (/\/engines\/(stockfish|ort)\/|\/engines\/maia-worker\.js$/.test(path)) {
+    // big engine files: from the engine cache when downloaded, else straight from the network (never into the app cache)
+    e.respondWith(caches.open(ENG).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r)));
+    return;
+  }
   e.respondWith(fetch(r, { cache: 'no-cache' })
     .then(res => { if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)).catch(() => {}); } return res; })
     .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('index.html'))));
