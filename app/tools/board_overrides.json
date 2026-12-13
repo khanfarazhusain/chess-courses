@@ -1,0 +1,217 @@
+{
+"_about": "Boards drawn by hand for examples whose text gives no exact position. Value: 'placement side' FEN, or {'moves': SAN from the start}, or {'base': example id, 'moves': SAN played on that example's board}. The app labels them as illustrations.",
+"U007.e1": "8/8/8/8/4K3/8/8/8 w",
+"U008.e1": "8/8/8/8/3Q4/8/8/8 w",
+"U019.e1": "6k1/5ppp/p3b3/8/8/4B3/PP3PPP/6K1 w",
+"U022.e2": "3q2k1/5ppp/8/3p4/8/8/3R1PPP/3R2K1 w",
+"U023.e25": "8/3r1k2/8/8/8/8/3Q1PPP/6K1 w",
+"U024.e1": "r1bq1rk1/ppp1bppp/4p3/3n4/8/2P2N2/PP2BPPP/R2R2K1 w",
+"U024.e2": "r4rk1/pp1bqppp/2nbpn2/2pp4/3P4/2PBPN2/PP1N1PPP/R1BQK2R w",
+"U024.e17": "r4rk1/1b3ppp/p3p3/6NQ/8/3BR3/q4P1P/6K1 w",
+"U024.e18": "r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w",
+"U024.e19": "r5k1/pp1R1ppp/8/7Q/4q3/3B4/PPP2PP1/1K6 w",
+"U027.e4": "2r3k1/ppq2ppp/8/5N2/8/8/PP2QPPP/6K1 w",
+"U036.e3": "8/ppk2pp1/8/8/5R2/7P/6PQ/q6K w",
+"U037.e3": "3qkb1r/ppp2ppp/8/8/8/8/PPP1BPPP/4R1K1 w",
+"U038.e2": "r5k1/1b6/5B2/7R/8/8/q4PPP/6K1 w",
+"U053.e1": "8/6P1/5K1k/7P/6P1/8/8/8 w",
+"U055.e2": "8/3n1pk1/6p1/7p/5P1P/6P1/2B3K1/8 w",
+"U076.e2": "4r1k1/5ppp/8/3N4/8/8/5PPP/4R1K1 w",
+"U088.e2": "3R1b1k/5p1p/6p1/8/8/4Q3/5PPP/6K1 w",
+"U092.e2": "5rk1/5p1p/6p1/7Q/8/2r5/1B3PPP/6K1 w",
+"U102.e1": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Bd3 O-O 7.O-O"
+},
+"U105.e1": {
+"moves": "1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Bb5+"
+},
+"U106.e10": {
+"moves": "1.d4 d5 2.Nf3 Nf6 3.Bf4 e6 4.e3 Bd6 5.Bd3 O-O 6.O-O c5 7.c4"
+},
+"U107.e2": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.O-O d6"
+},
+"U107.e28": "r4rk1/pp3ppp/3p4/2q5/8/1Q6/PP3PPP/R4RK1 w",
+"U107.e29": {
+"moves": "1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1 b5 5.Bxb5 Nf6 6.Nf3 Qh6 7.d3 Nh5 8.Nh4 Qg5 9.Nf5 c6 10.g4 Nf6 11.Rg1 cxb5 12.h4 Qg6 13.h5 Qg5 14.Qf3 Ng8 15.Bxf4 Qf6 16.Nc3 Bc5 17.Nd5 Qxb2"
+},
+"U118.e3": "4k2r/pp2bppp/2n5/5b2/3p4/2N5/PPQ2PPP/4R1K1 w",
+"U118.e4": "2r2rk1/pp3ppp/2nqpn2/3p4/3P4/2NQPN2/PP3PPP/R4RK1 w",
+"U118.e7": "2rr2k1/pp3ppp/4q3/8/3P4/4Q3/PP3PPP/2RR2K1 w",
+"U118.e8": "r3k2r/pp1bbppp/2n1p3/3pP1NQ/3P4/3B4/PP3PPP/R4RK1 w",
+"U118.e10": {
+"moves": "1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O"
+},
+"U119.e11": {
+"moves": "1.e4 e5 2.Nf3 Nf6 3.Nc3 Nc6 4.Bc4 d5"
+},
+"U119.e12": "r1bq1rk1/pppnbppp/4p3/3pP1N1/3P4/3B4/PPP2PPP/R2QK2R w",
+"U119.e13": {
+"moves": "1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7"
+},
+"U119.e14": "r2q1rk1/pp2bppp/2n1b3/3p4/3N4/1BN1B3/PP3PPP/R2Q1RK1 w",
+"U136.e1": "r1b2rk1/pp1nqppp/2p1p3/3pP1N1/3P3Q/2PB4/PP3PPP/R4RK1 w",
+"U136.e2": "8/1P3k2/8/8/8/8/1r3pK1/1R6 w",
+"U140.e2": {
+"moves": "1.Na3 Nf6 2.Nc4 e6 3.Ne3 d5 4.Ng4 Be7"
+},
+"U144.e2": "r2q1rk1/pp3ppp/2pbp3/3p4/2PPP1b1/2N2N2/PP3PPP/R2Q1RK1 w",
+"U146.e4": "2r3k1/2p2ppp/1p6/p7/8/3B4/PP1N1PPP/2R3K1 w",
+"U147.e1": "r4rk1/5ppp/p1b1p3/1p4N1/3B1Q2/8/PPP2PPP/3R2K1 w",
+"U147.e2": "8/5p1k/4b1p1/7p/P6P/2B3P1/5PK1/8 w",
+"U149.e5": {
+"moves": "1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7"
+},
+"U152.e3": "r1b2rk1/3nqppp/p2p4/1P2p3/P3P3/2N2N2/5PPP/R1BQ1RK1 w",
+"U154.e1": "r1bq1rk1/pp1nbppp/2pp4/4p3/2P1P3/2N2N2/PP2BPPP/R2Q1RK1 w",
+"U154.e2": {
+"moves": "1.d4 d5 2.c4 c6 3.Nc3 Nf6 4.a3"
+},
+"U156.e2": "4k3/pppn1pp1/3p1n1p/3Pp3/2P1P3/2N2N2/PP3PPP/6K1 w",
+"U158.e2": "2r3k1/ppr1ppbp/3p2p1/8/3NP3/2N1B3/PP3PPP/2KR3R b",
+"U162.e1": {
+"moves": "1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 O-O 5.e4 d5 6.e5 Ne4 7.Bd3 Nxc3"
+},
+"U166.e2": "3r2k1/pp3ppp/4p3/3n4/3P4/5N2/PP3PPP/3R2K1 w",
+"U167.e2": "r2q1rk1/pp1b2pp/2n1pb2/3p4/3P4/3B1N2/PP3PPP/R2QR1K1 w",
+"U170.e2": {
+"moves": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 Nbd7 8.Qc2 O-O 9.Nf3 Re8 10.O-O Nf8 11.Rab1"
+},
+"U173.e2": "2kr1bnr/ppqb1ppp/2n1p3/3pP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w",
+"U182.e14": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2QK2R b",
+"U182.e15": "r1bq1rk1/pp2bppp/2n1pn2/2pp2N1/3P3Q/2NBP3/PPP2PPP/R3K2R b",
+"U196.e1": "6k1/5ppp/8/8/p7/8/r4PPP/1R4K1 w",
+"U196.e2": "8/5pk1/6p1/7p/7P/3bB1P1/6K1/8 w",
+"U206.e3": "3r2k1/5ppp/4b3/3p4/8/8/5PPP/3R1BK1 w",
+"U209.e2": "8/8/3k4/8/3KP3/8/8/8 w",
+"U218.e2": "3r2k1/5ppp/8/4n3/8/8/5PPP/3RR1K1 w",
+"U222.e2": "7k/8/8/1p6/2p5/8/4B3/5K2 w",
+"U228.e7": "6k1/5pp1/7p/3q4/8/6P1/5P1P/3Q2K1 w",
+"U228.e8": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O"
+},
+"U230.e2": "6k1/5pp1/2n4p/8/3bP3/1B3NP1/5PKP/8 w",
+"U232.e3": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O d6 5.d4 Bd7 6.Nc3 Be7 7.Re1 exd4 8.Nxd4"
+},
+"U232.e4": {
+"moves": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3"
+},
+"U232.e5": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.d4 exd4 6.Qxd4 Qxd4 7.Nxd4"
+},
+"U232.e8": "r1b2rk1/pp3ppp/2n1pq2/3p4/3P4/2PB1N2/P4PPP/R2Q1RK1 w",
+"U232.e10": "r5k1/4bpp1/4p2p/3p4/3P4/4P2P/5PP1/R4BK1 w",
+"U023.e18": "r4rk1/1b3ppp/p1q1p3/1p6/8/5NP1/PP2PPBP/R2Q1RK1 w",
+"U023.e22": "6k1/1b3ppp/2q5/8/8/6P1/3Q1PBP/6K1 w",
+"U023.e24": "6k1/1b3ppp/2q5/8/8/6P1/3Q1PBP/6K1 w",
+"U023.e23": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/8/2NBPN2/PP1Q1PPP/R4RK1 w",
+"U024.e16": "3r1rk1/pp3ppp/2nbpn2/8/3Q4/2N2N2/PP2BPPP/R1B2RK1 w",
+"U027.e2": "4k3/8/8/7r/8/8/8/3QK3 w",
+"U027.e3": "6k1/5ppp/8/4b3/8/8/5PPP/2R3K1 w",
+"U028.e1": "4k3/5b2/8/1N6/8/8/8/4K3 w",
+"U034.e1": "6r1/5k2/8/8/8/8/8/1B2K3 w",
+"U041.e1": "6k1/4r1b1/8/8/3N4/8/8/6RK w",
+"U042.e1": "r4rk1/pp3ppp/5n2/3p4/8/3B4/PPQ2PPP/3R2K1 w",
+"U042.e2": "4r1k1/5ppp/8/8/4p3/8/4QPPP/3R2K1 w",
+"U043.e2": "1r4k1/5ppp/1P6/2N5/8/8/5PPP/6K1 w",
+"U044.e2": "6k1/5p2/7p/6B1/8/6R1/5P1P/6RK w",
+"U045.e1": "r2qk2r/ppp3pp/2n5/3b4/2P5/8/PP3PPP/R2QK2R w",
+"U045.e2": "r2qk2r/pb3ppp/1p6/3Q4/4n3/8/PPP2PPP/R3K2R w",
+"U052.e1": "6k1/pP6/8/8/3B4/8/8/6K1 w",
+"U057.e2": "8/8/8/3Q4/8/8/8/1k4K1 w",
+"U071.e3": "4q1k1/5ppp/8/8/8/5Q2/4B1PP/6K1 w",
+"U071.e4": "7k/6p1/8/8/8/4Q3/1B6/6K1 w",
+"U082.e1": "3B3k/R6p/6p1/8/8/8/8/7K w",
+"U084.e2": "1k6/p7/B1p5/8/8/8/8/R5K1 w",
+"U085.e1": "8/8/8/8/8/3k4/8/2Q1R1K1 w",
+"U088.e1": "6k1/5p2/8/8/8/3Q4/8/3R2K1 w",
+"U089.e2": "8/6k1/7p/8/3N4/8/3Q4/4R1K1 w",
+"U193.e10": {
+"base": "U193.e9",
+"moves": "21...Bxd4 22.Rf3 Qxf3 23.gxf3 Bxc3 24.Rxd8 Rxd8 25.f4"
+},
+"U157.e3": "r4rk1/pp2bppp/3p4/4p3/4P3/2N5/PPP2PPP/2KR3R w",
+"U157.e4": "2r3k1/pp3ppp/8/8/8/4N3/PP3PPP/2R3K1 w",
+"U157.e9": "2r3k1/1p2bppp/4p3/3p4/3P4/4PN2/PP3PPP/2R3K1 w",
+"U157.e10": "8/5p1k/6p1/1b5p/P6P/2B3P1/1P3PK1/8 w",
+"U157.e11": "3r4/5pk1/1p4p1/1P2q3/P7/4Q1P1/5PK1/3R4 w",
+"U023.e1": "4k3/8/2n5/8/8/8/8/3R2K1 b",
+"U023.e21": "r4rk1/pp3ppp/8/2n5/8/8/PP3PPP/2B2RK1 w",
+"U037.e4": "7k/6p1/8/4N3/8/2B5/8/6K1 w",
+"U040.e2": "4k3/3n4/8/5N2/8/Q7/8/6K1 w",
+"U043.e1": "3q2k1/5ppp/8/8/1R5p/8/1B3PPP/6K1 w",
+"U051.e2": "4r1k1/5ppp/4b3/8/8/8/5PPP/2R1R1K1 w",
+"U052.e2": "8/7P/5B2/8/3b4/8/8/k5K1 w",
+"U053.e2": "8/4rP1k/5K2/8/8/8/8/8 w",
+"U057.e1": "8/8/8/8/8/1p5R/1P1k4/5K2 w",
+"U076.e1": "8/6k1/6p1/8/4P3/3N4/8/R5K1 w",
+"U089.e1": "4k3/8/5K2/8/3N4/8/8/7R w",
+"U090.e2": "5rk1/6p1/6P1/8/8/2Q5/8/6K1 w",
+"U090.e4": "4B3/1k6/8/1p6/p7/8/8/R2Q2K1 w",
+"U091.e1": "3qkb2/3pp3/8/8/7Q/2B5/8/6K1 w",
+"U091.e2": "Bk6/8/b7/8/8/8/r7/Q5K1 w",
+"U093.e1": "8/5k2/6R1/8/8/8/3Q4/6K1 w",
+"U093.e2": "8/8/8/8/3k4/BR6/7Q/6K1 w",
+"U093.e3": "8/8/5r2/5Pk1/8/1Q6/8/4R1K1 w",
+"U093.e4": "7k/8/R7/8/8/2r5/8/4Q2K w",
+"U099.e10": "r1bq1rk1/ppp2ppp/2np1n2/2b5/3NP3/2N5/PPP2PPP/R1BQKB1R w",
+"U100.e2": "r1bq1rk1/pppp1ppp/2n5/4N3/8/8/PPP2PPP/R1BQ1RK1 w",
+"U102.e2": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O"
+},
+"U105.e2": "rnbq1rk1/ppp1bppp/8/3pp3/3PP3/2NB1N2/PPPB1PPP/R2Q1RK1 w",
+"U107.e1": "r3k2r/ppp3pp/8/8/8/8/PPP3PP/R4RK1 w",
+"U118.e6": "r2q1rk1/pp1nbppp/2p1pn2/3p4/2PP4/1Q2PN2/PP1N1PPP/R1B1KB1R w",
+"U118.e9": "r1bq1rk1/pp1nbppp/4p3/3pP3/3P4/2NB1N2/PP3PPP/R2QK2R w",
+"U140.e3": "r1bq1rk1/pp3ppp/2p5/4N3/N2P4/8/PP3PPP/R2Q1RK1 w",
+"U140.e5": "6k1/1p3ppp/8/8/8/1B6/P4PPP/1Q4K1 w",
+"U142.e1": "r2q1rk1/pp1bbppp/2n1p3/8/3P4/3B1N2/PP3PPP/R2Q1RK1 w",
+"U142.e2": "r2q1rk1/pp1bb1pp/2n1pp2/3PN3/8/3B4/PP3PPP/R2Q1RK1 w",
+"U143.e1": "8/p4ppp/1p6/kP6/8/3B4/P4PPP/6K1 w",
+"U143.e2": "r4rk1/pp4pp/4p3/3pPp2/3P1P2/8/PP4PP/R4RK1 w",
+"U143.e4": "r4rk1/pp3ppp/3p1n2/4p3/4P3/3B4/PPP2PPP/R4RK1 w",
+"U145.e3": "r2q1rk1/pb3ppp/1p2pn2/8/2PP4/2N2N2/PP3PPP/R2QKB1R w",
+"U146.e1": "r4rk1/pp2ppbp/3p2p1/8/4P3/2N2N2/PPP2PPP/R4RK1 w",
+"U149.e4": "5k2/5ppp/8/8/8/8/5PPP/R3R1K1 w",
+"U152.e1": "r2q1rk1/pp3ppp/2p5/5n2/3P4/2P2N2/PP3PPP/R2Q1RK1 w",
+"U153.e1": "r1bq1rk1/pppp1ppp/2n2n2/4p3/1P6/P4N2/2PP1PPP/RNBQKB1R w",
+"U153.e2": "r1bq1rk1/ppp2ppp/3p1n2/4P3/3P4/2N5/PPP2PPP/R2QKB1R b",
+"U155.e1": {
+"moves": "1.d4 Nf6 2.c4 e6 3.Nc3 d5 4.Bg5"
+},
+"U156.e1": "2r3k1/5ppp/2Pq4/8/7P/8/5PP1/2R3K1 w",
+"U157.e2": "r1bq1rk1/pp2bppp/2n1pn2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR w",
+"U157.e12": "2r3k1/5ppp/3p4/5n2/8/4B3/5PPP/3R2K1 w",
+"U158.e1": "2r2rk1/pp3ppp/8/8/8/2N5/PP3PPP/2R2RK1 b",
+"U161.e1": "r2q1rk1/pp2bppp/4bn2/8/3P4/2N2N2/PP3PPP/R2QKB1R b",
+"U167.e1": "r2q1rk1/pp2bppp/3p1n2/4p3/4P3/5N2/PPP2PPP/R2Q1RK1 w",
+"U168.e1": "r4rk1/pp1n1ppp/8/3P4/8/8/PP3PPP/R4RK1 b",
+"U168.e2": "2b1k3/5ppp/8/4P3/8/8/5PPP/4K3 w",
+"U173.e1": "r1bqk2r/pp2bppp/2n1pn2/3p4/3P4/2N1BN2/PP2QPPP/2RR2K1 w",
+"U181.e1": "r1bq1rk1/ppp2ppp/2n2n2/3pp3/6PP/2N2N2/PPPPBP2/R1BQK2R b",
+"U181.e2": "r1bq1rk1/pp2bpp1/2n1pn2/7p/3PP1p1/2N2N2/PPP1BPPP/R1BQ1RK1 w",
+"U181.e4": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PPQ2PPP/R3K2R w",
+"U182.e3": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 O-O"
+},
+"U182.e9": "r2q1rk1/pp3ppp/2n2n2/2bpp3/2B5/2NP1N2/PPP2PPP/R2Q1RK1 w",
+"U182.e10": {
+"moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5"
+},
+"U182.e13": "r1bq1rk1/pp3ppp/2nbpn2/3p4/8/1P2PN2/PB3PPP/RN1QKB1R b",
+"U182.e16": "r1b2rk1/ppp1qppp/2n2n2/3p4/3P4/2N2N2/PPP2PPP/R1BQR1K1 w",
+"U183.e1": "r1b2rk1/pp3pp1/2n1p2p/3p2qQ/3P4/2N4R/PP3PPP/R5K1 w",
+"U185.e1": "6k1/6p1/8/8/8/6R1/1B6/6RK w",
+"U199.e1": "r1bq1rk1/ppp1bppp/2np1n2/4p3/N3P3/3P1N2/PPP1BPPP/R1BQ1RK1 w",
+"U199.e2": "r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/P1N1PN2/1P2BPPP/R1BQ1RK1 w",
+"U206.e1": "6k1/5ppp/1q6/p7/P7/8/5PPP/3Q2K1 w",
+"U206.e6": "8/5p2/6p1/r6k/P7/6P1/5P1P/1R4K1 w",
+"U210.e2": "8/8/3p1k2/2pPp3/2P1P3/5K2/8/8 w",
+"U218.e1": "1r4k1/1pR2ppp/8/8/8/8/P4PPP/6K1 w",
+"U222.e1": "k7/p7/8/8/8/8/4B3/4K3 w",
+"U228.e6": "r2q1rk1/pp2bppp/2n1b3/3p4/3P1n2/2N1BN2/PP2BPPP/R2Q1RK1 w",
+"U229.e1": "3r2k1/pp3ppp/4b3/3p4/8/5NP1/PP3PBP/5RK1 w",
+"U230.e1": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w",
+"U232.e7": "r1b2rk1/pp2nppp/2n5/3P4/8/2N2N2/PP3PPP/R1B2RK1 b"
+}

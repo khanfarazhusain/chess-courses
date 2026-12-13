@@ -73,7 +73,7 @@ const lessonOf = id => id.split('.')[0];
 const LS = U => P.learn[U] || (P.learn[U] = {});
 const passed = U => !!(P.learn[U] && P.learn[U].pass);
 function curLesson() { return ORDER.find(U => !passed(U)) || null; }
-function unlocked(U) { const c = curLesson(); return passed(U) || U === c; }
+function unlocked(U) { const c = curLesson(); return !!P.unlockAll || passed(U) || U === c; }
 function cardCount(U) { const m = META[U]; return m ? m.pts + m.ex : 0; }
 function lessonMastery(U) {
   const pre = U + '.'; let n = 0, m2 = 0, m3 = 0;
@@ -140,6 +140,19 @@ function boardHTML(fen, o = {}) {
   return `<div class="bwrap"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board">${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}</div></div>`;
 }
 
+const BOARD_NOTE = {
+  part: 'Diagram: only the pieces named in the text are shown.',
+  hand: 'Illustration: the course gives no exact position, so this board was drawn to match the text.',
+  near: 'Earlier position of the same game; the moves in the text continue from later in that game.',
+  list: 'Board read from the piece list in the text.', game: 'Board after the moves in the text.',
+  prev: 'Board taken from the earlier example the text names.', lgame: 'Board after the game moves in the line.',
+};
+function exBoard(e) {
+  if (!e.fen) return '';
+  const note = BOARD_NOTE[e.bk];
+  return boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b', label: e.bk && e.bk !== 'list' && e.bk !== 'prev' && e.bk !== 'game' && e.bk !== 'lgame' ? 'Schematic board' : '' }) + (note ? `<p class="bnote">${note}</p>` : '');
+}
+
 /* ================= questions (used by study quizzes, the lesson test and revision) ================= */
 /* Each question: { id, kind:'mcq'|'recall'|'move', ... }. variant rotates the chunk/blank that is asked. */
 function makeQ(id, variant, mode) {
@@ -203,7 +216,7 @@ function qHTML(q) {
     else h += `<div class="readbox">${md(chunkText(it, q.chunk))}</div>` + gradeHTML();
   } else if (q.kind === 'recall' && q.e) {
     const e = q.e, pos = (e.f.find(f => f[0] === 'Position') || ['', ''])[1];
-    h += `<p class="qhint">Example: recall what happens here (the line and the idea)</p>` + (e.fen ? boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b' }) : '') + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
+    h += `<p class="qhint">Example: recall what happens here (the line and the idea)</p>` + exBoard(e) + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
     if (!q.done) h += `<button class="btn main" data-act="show">Show the answer</button>`;
     else h += `<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exAnswer(e)}</div>` + gradeHTML();
   } else if (q.kind === 'move') {
@@ -320,7 +333,7 @@ function studyStepHTML() {
     return h + '</section>';
   } else if (s.t === 'ref') {
     const r = s.r, e = r.copy;
-    h += `<span class="eyebrow green">Seen before</span><p class="muted">${md(r.text)}</p>${e.fen ? boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b' }) : ''}<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exFields(e, [])}</div>`;
+    h += `<span class="eyebrow green">Seen before</span><p class="muted">${md(r.text)}</p>${exBoard(e)}<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exFields(e, [])}</div>`;
   } else if (s.t === 'test') {
     return h + testStepHTML() + '</section>';
   } else if (s.t === 'done') {
@@ -468,7 +481,7 @@ function learnHome() {
   const P0 = IDX.parts.find(p => p.n === part), first = META[P0.lessons[0].id].i;
   const rel = curI - first;
   const g = { ic: ['', '♟', '♚', '⚖️', '⚔️', '💥', '🚀', '🧮', '♞', '🧱', '🛡', '🗺', '🏁', '🧠'][part] || '📘', title: `Part ${part}: ${P0.title}`, sub: `Lessons ${first + 1}-${first + P0.lessons.length}`, cls: ['', '', 'c2', 'c3', 'c4', 'c5', 'c6'][part % 7], levels: P0.lessons.map(l => ({ id: l.id, title: `${l.id} · ${l.title}` })) };
-  h += `<p class="muted lhint">👇 Tap a lesson to open it</p>` + pathHTML([g], starsOf, rel < 0 ? -1 : rel);
+  h += `<p class="muted lhint">👇 Tap a lesson to open it</p>` + pathHTML([g], starsOf, rel < 0 ? -1 : rel, !!P.unlockAll);
   return h;
 }
 function lessonPage(U) {
@@ -483,7 +496,8 @@ function lessonPage(U) {
       <p class="muted small">★ passed · ★★ every card reached 1 week · ★★★ every card solid (3 weeks+)</p>`;
   }
   h += `<div class="lbtns">`;
-  if (!ok) h += `<p class="muted">🔒 Opens after you pass ${curLesson()} (lessons go in order, each one builds on the ones before).</p>`;
+  if (!ok) h += `<p class="muted">🔒 Opens after you pass ${curLesson()} (lessons go in order, each one builds on the ones before). To open every lesson now, use Settings → Unlock all lessons.</p>`;
+  else if (P.unlockAll && !L.pass && U !== curLesson()) h += `<p class="muted small">🔓 Opened by "Unlock all lessons". It builds on earlier lessons you have not passed yet.</p>`;
   else {
     h += `<button class="btn main" data-study="${U}">${L.pass ? 'Study again' : L.pos ? 'Continue lesson' : 'Start lesson'}</button>`;
     if (L.pass) h += `<button class="btn ghost" data-review="lesson" data-u="${U}">Revise this lesson now</button>`;
@@ -505,10 +519,10 @@ function readerPage(U) {
   });
   if (d.ex.length || d.refs.length) h += `<h3>Examples</h3>`;
   const refsAfter = {}; d.refs.forEach(r => { (refsAfter[r.after || ''] = refsAfter[r.after || ''] || []).push(r); });
-  const refH = r => `<details class="rex"><summary>${md(r.text)}</summary>${r.copy.fen ? boardHTML(r.copy.fen, { flip: r.copy.fen.split(' ')[1] === 'b' }) : ''}${exFields(r.copy, [])}</details>`;
+  const refH = r => `<details class="rex"><summary>${md(r.text)}</summary>${exBoard(r.copy)}${exFields(r.copy, [])}</details>`;
   (refsAfter[''] || []).forEach(r => { h += refH(r); });
   d.ex.forEach(e => {
-    h += `<details class="rex"><summary>${dot(e.id)}<b>Example ${esc(e.n)}</b> · ${esc(e.t)}</summary>${e.fen ? boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b' }) : ''}${exFields(e, [])}${e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}</details>`;
+    h += `<details class="rex"><summary>${dot(e.id)}<b>Example ${esc(e.n)}</b> · ${esc(e.t)}</summary>${exBoard(e)}${exFields(e, [])}${e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}</details>`;
     (refsAfter[e.id] || []).forEach(r => { h += refH(r); });
   });
   if (d.src.length) h += `<details class="rex"><summary><b>Where each part comes from</b></summary>${d.src.map(x => `<p class="small">${md(x)}</p>`).join('')}</details>`;

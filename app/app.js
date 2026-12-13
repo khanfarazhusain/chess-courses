@@ -129,13 +129,13 @@ function vHome() {
 }
 
 /* ================= LEARN: see learn.js (course, study, quizzes, revision). The level path is drawn here. ================= */
-function pathHTML(groups, stars, curIdx) {
+function pathHTML(groups, stars, curIdx, allOpen) {
   let y = 20, k = 0, nodes = [], h = ''; const ROW = 124, BAN = 84;
   groups.forEach((g, gi) => {
     if (gi) y += 26;
     h += `<div class="pbanner ${g.cls || ''}" style="top:${y}px"><span>${g.ic}</span><div><b>${esc(g.title)}</b><small>${esc(g.sub || '')}</small></div></div>`; y += BAN;
     g.levels.forEach(l => {
-      const x = 50 + 27 * Math.sin(k * 1.05), s = stars(l.id), state = s ? 'done' : k === curIdx ? 'cur' : k < curIdx ? 'open' : 'lock';
+      const x = 50 + 27 * Math.sin(k * 1.05), s = stars(l.id), state = s ? 'done' : k === curIdx ? 'cur' : (k < curIdx || allOpen) ? 'open' : 'lock';
       nodes.push([x, y + 38]);
       h += `<button class="pnode ${state}" style="left:${x}%;top:${y}px" data-level="${esc(l.id)}"><span class="pcirc">${state === 'done' ? '✓' : state === 'lock' ? `${k + 1}<i class="plk">🔒</i>` : k + 1}</span>${state === 'cur' ? '<span class="pgo">You are here</span>' : ''}<span class="pstars">${[1, 2, 3].map(j => `<i class="${j <= s ? 'on' : ''}">★</i>`).join('')}</span><span class="plab">${esc(l.title)}</span></button>`;
       y += ROW; k++;
@@ -170,6 +170,9 @@ function vSettings() {
   <section class="card"><div class="chead"><h2>🔁 Revision</h2></div>
     <p class="muted small">Cards per revision round. Smaller rounds are easier to fit into a busy day; the schedule stays the same.</p>
     <div class="seg">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div></section>
+  <section class="card"><div class="chead"><h2>🔓 Lessons</h2></div>
+    <label class="tgl"><span><b>Unlock all lessons</b><small>Open any lesson without passing the one before it. Stars, tests and revision work the same.</small></span>
+      <input type="checkbox" id="unlockall" ${P.unlockAll ? 'checked' : ''}><i aria-hidden="true"></i></label></section>
   <section class="card"><div class="chead"><h2>📶 Offline</h2></div>
     <p class="muted small">Lessons are saved on the phone when you open them. Save all 234 now (about 6 MB) to study and revise without internet.</p>
     <button class="btn ghost wide" data-set="offline">Save the whole course offline</button><p class="muted small" id="offmsg"></p></section>
@@ -178,6 +181,7 @@ function vSettings() {
     <button class="btn ghost wide" data-set="export">Save backup file</button>
     <label class="btn ghost wide filebtn">Load backup file<input type="file" accept=".json,application/json" id="impfile" hidden></label>
     <button class="btn danger wide" data-set="reset">Reset all progress</button></section></div>`;
+  document.getElementById('unlockall').addEventListener('change', e => { P.unlockAll = e.target.checked; save(); toast(P.unlockAll ? 'All lessons are open' : 'Lessons open in order again'); });
   const f = document.getElementById('impfile');
   f.addEventListener('change', () => { const file = f.files[0]; if (!file) return; file.text().then(t => {
     const j = JSON.parse(t); if (!j || !j.progress || !j.srs) throw new Error('bad');
