@@ -67,3 +67,11 @@
 .phist{display:flex;flex-direction:column;background:var(--surface2);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:13.5px}
 .phist small{color:var(--muted)}
 .pstrow::before{content:"";width:58px;flex:none}
+
+/* Adam: why this move, and the review after the game */
+.play .seg.four{grid-template-columns:repeat(4,1fr)}
+.play .seg.four button small{display:block;font-size:11px;font-weight:600;opacity:.8}
+.pwhy .pwl{margin:4px 0 8px;padding-left:20px;line-height:1.45}
+.pwhy .ploop summary{cursor:pointer;font-weight:700;color:var(--accent);margin-top:4px}
+.pwhy .ploop ol{padding-left:20px;line-height:1.4;font-size:13.5px}
+.pwhy .ploop li{margin:6px 0}

@@ -1,13 +1,15 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v12';
+const C = 'chess-course-v13';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'practice/practice.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
-  'play/play.js', 'play/play.css', 'board/board.js', 'board/board.css',
+  'play/play.js', 'play/play.css',
+  // Adam, the built-in rule-based engine and coach (no download)
+  'engines/adam/adam-engine.js', 'engines/adam/adam-worker.js', 'engines/adam/adam-core.js', 'engines/adam/adam-rules.js', 'engines/adam/adam.js', 'board/board.js', 'board/board.css',
   // board pieces: every 2D style and the 3D pieces
   ...['classic', 'heavy', 'flat', 'royal', 'glass'].flatMap(s => ['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/${s}/${c}${t}.svg`))),
   ...['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/3d/${c}${t}.webp`)),

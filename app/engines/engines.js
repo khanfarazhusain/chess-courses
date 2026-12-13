@@ -65,6 +65,7 @@
   const bytes = name => DEF[name].files.reduce((s, f) => s + f[1], 0);
   const mb = name => Math.round(bytes(name) / 1e5) / 10;
   async function isCached(name) {
+    if (DEF[name] && DEF[name].builtin) return true;          // built into the app (Adam): nothing to download
     if (!('caches' in self)) return false;
     const c = await caches.open(CACHE);
     for (const u of urls(name)) if (!(await c.match(u))) return false;
@@ -73,7 +74,7 @@
 
   async function info() {
     const out = {};
-    for (const n of Object.keys(DEF)) out[n] = { label: DEF[n].label, note: DEF[n].note || '', mb: mb(n), cached: await isCached(n), gpu: !!DEF[n].gpu, big: !!DEF[n].big };
+    for (const n of Object.keys(DEF)) out[n] = { label: DEF[n].label, note: DEF[n].note || '', mb: mb(n), cached: await isCached(n), gpu: !!DEF[n].gpu, big: !!DEF[n].big, builtin: !!DEF[n].builtin };
     return out;
   }
 
