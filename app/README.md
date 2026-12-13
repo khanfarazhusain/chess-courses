@@ -99,4 +99,4 @@ python3 app/practice/tools/build_pack.py lichess_db_puzzle.csv   # offline puzzl
 python3 app/practice/tools/verify_practice.py    # every course example is in Section 1, answers legal
 ```
 
-The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess database. Until it has run, the pack comes from the 50,000-puzzle Lichess subset in `minds-eye-chess` (`build_pack.py --mec`), which has no puzzles for the named mates and a few other themes; those lessons get them online, and offline they fall back to general mates and tactics.
+The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess database (now 25,076 puzzles in 64 themes, about 2.4 MB, so every lesson has offline puzzles of its own themes). `build_pack.py --mec ../minds-eye-chess/packs/puz` is a fallback that uses the smaller Lichess subset in `minds-eye-chess`.
