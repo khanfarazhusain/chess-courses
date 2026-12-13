@@ -112,7 +112,8 @@
       }
       const blob = new Blob(parts, { type: r.headers.get('content-type') || '' });
       if (sha && (await hex(await blob.arrayBuffer())) !== sha) throw new Error(`The ${DEF[name].label} model file did not match its checksum. Try again.`);
-      await c.put(u, new Response(blob, { headers: { 'content-type': r.headers.get('content-type') || '' } }));
+      try { await c.put(u, new Response(blob, { headers: { 'content-type': r.headers.get('content-type') || '' } })); }
+      catch (e) { throw new Error('The browser could not save the file (' + (e.message || e) + '). There may not be enough storage space, or this is a private window'); }
       done += size; onProgress && onProgress(done, total);
     }
     return true;
