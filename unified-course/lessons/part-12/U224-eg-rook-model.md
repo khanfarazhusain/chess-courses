@@ -6,498 +6,103 @@
 
 **Merges 24 source lessons:** C11 L60 *Capablanca Against Tartakower*; C11 L62 *Rubinstein Against Lasker*; C11 L63 *Lasker Against Rubinstein 1914*; C11 L64 *Tarrasch Against Thorold*; C11 L65 *Fischer Against Benko*; C11 L66 *Estrin Against Berliner*; C11 L67 *Macieja Against Zapata*; C11 L68 *Polgar Against Topalov*; C11 L69 *Mattison Against Rubinstein*; C11 L70 *Kan Against Capablanca*; C11 L71 *Capablanca Against Shipley*; C11 L74 *Capablanca Against Kreymborg*; C11 L76 *Capablanca Against Kupchik*; C11 L77 *Shirov Against Topalov*; C11 L87 *Kevitz Against Capablanca*; C11 L100 *Fischer Against Taimanov: Rook And Bishop Against Rook And Knight*; C11 L105 *Capablanca Against Yates*; C11 L112 *Canal Against Capablanca*; C11 L116 *Capablanca Against Rubinstein*; C11 L117 *Steiner Against Capablanca*; C11 L121 *Ilyin-Zhenevsky And Rabinovich Against Capablanca*; C11 L124 *Capablanca Against Kostic*; C11 L125 *Morrison Against Capablanca*; C11 L135 *Capablanca Against Yates, 1924*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Pawns can be given for activity. Here White gives two pawns and wins, because the king and the rook are worth more. `[C11 L60]`
-2. Take with the bishop first. If his rook takes c3, the white king reaches g4 and there are two connected passed pawns. `[C11 L60]`
-3. King g3 then arrives by the back door: the pawn on c3 is offered, and then the pawn on f4. `[C11 L60]`
-4. Threaten mate with the king and the pawns. His king must move, and the pawns advance while it does. `[C11 L60]`
-5. Use his pawns as shelter. The white king hides behind the f- and g-pawns, so the checks do not come. `[C11 L60]`
-6. A rook on the seventh rank ties his king down while your pawns run. `[C11 L60]`
-7. The rook can attack and defend in one move. That is the first move here. `[C11 L62]`
-8. Restriction wins these endings, not material. Rook a6 takes the sixth rank from his king and rook. `[C11 L62]`
-9. Push the pawns gradually. Each pawn move takes a square, and no pawn can be lost. `[C11 L62]`
-10. One pawn can fix two. The pawn on h6 fixes g7 and h7, and g6 becomes an entry point. `[C11 L62]`
-11. The pawns are ready for the transposition to a king and pawn ending. Push them before the trade, not after. `[C11 L62]`
-12. Slow and steady progress wins. There is no need for a sacrifice here. `[C11 L62]`
-13. A bishop trade can give a rook and pawn ending that is won or lost. Here c5 was the losing decision. `[C11 L63]`
-14. The pawn push must come at the exact moment. f5 here, and not one move later. `[C11 L63]`
-15. If you wait, his king goes to d6 and the pawn becomes a target. The win then disappears. `[C11 L63]`
-16. The pawn on f5 is protected by the king on f4, and it blocks nothing. `[C11 L63]`
-17. Blockade the pawn with the rook, and keep the king in front. Then the king and pawn ending is won. `[C11 L63]`
-18. One tempo can decide these endings. Count the moves before you move. `[C11 L63]`
-19. There are two ways to win such endings: the tactical sacrifice, and the modest one. The modem way is to keep the pawn. `[C11 L64]`
-20. Take space. Every pawn move takes a square and leaves the rook free. `[C11 L64]`
-21. Put the rook behind the passed pawn. It defends the pawn and cuts his king off at the same time. `[C11 L64]`
-22. Tie his rook to the defence of a pawn. Then he has no good move and you have all of them. `[C11 L64]`
-23. Push the pawns before the ending simplifies. They are worth more in the king and pawn ending you are aiming for. `[C11 L64]`
-24. Then the d6 check wins: his king must go to d7 and the rook mates on the seventh rank. `[C11 L64]`
-25. Rook and pawn endings are hard for everyone. Here Fischer made a mistake in a technically winning position, and his opponent later made a worse one. `[C11 L65]`
-26. The check before the capture matters. One check can put the rook on the square you want before you take. `[C11 L65]`
-27. The passed pawn must be protected by the king before the rook leaves it. That is what makes the pawn immune. `[C11 L65]`
-28. A rook on the seventh rank behind the pawn wins, because his king cannot reach it and his rook has no square. `[C11 L65]`
-29. The side that loses here usually loses by one tempo. Count the moves in the pawn race before you enter it. `[C11 L65]`
-30. Activity comes before pawns. His king can be cut off while your pawn queens. `[C11 L65]`
-31. A pawn up with isolated pawns is not a win by itself. The king must become active first. `[C11 L66]`
-32. Rook c8 is the move. It guards a7 and takes the eighth rank, and it is not only about the c-file. `[C11 L66]`
-33. Rook f8 was the natural move and it is wrong: his rook goes to f5 and drives your isolated pawn, and the game is a draw. `[C11 L66]`
-34. Take with the king toward the pawns. The king on d3 and c2 wins the pawns back one at a time. `[C11 L66]`
-35. When his pawns run, the rook goes behind the passed pawn. That is the Tarrasch rule, and it wins the b-pawn race. `[C11 L66]`
-36. Protect the promotion square before you push. The queen on b1 comes with tempo or without it, and the ending is won either way. `[C11 L66]`
-37. Both players were grandmasters and both made inaccuracies in the same ending. These endings are not simple for anyone. `[C11 L67]`
-38. The rook belongs behind the passed pawn. Both sides can use the rule, and the first to break it usually suffers. `[C11 L67]`
-39. A rook in front of its own pawn restricts itself. Rook b7 there was the inaccuracy. `[C11 L67]`
-40. The king must overprotect the advanced pawn. When the king guards b7, the rook is free to go to c8. `[C11 L67]`
-41. An isolated pawn is a target for the king, not a weakness for the defender. The king walks to it. `[C11 L67]`
-42. A rook that must defend two pawns is overloaded. Then the other one falls. `[C11 L67]`
-43. A rook ending is won by the king, not by the pawns. Get the king to a central square first. `[C11 L68]`
-44. Trade the knights first. After Nf3 Nxf3 Kxf3 the white king is on f3 and the pawn structure is fixed. `[C11 L68]`
-45. Anticipate his counterplay. The rook went to d7 and then d8 so his rook could not reach f7 in comfort. `[C11 L68]`
-46. King g7 was the accurate move, because rook d8 would have taken e6 with check. `[C11 L68]`
-47. Switch the king through the centre. King g3 starts a road to the queenside while his king watches the passed pawn. `[C11 L68]`
-48. A cut-off king and one passed pawn win the ending. `[C11 L68]`
-49. Rubinstein won endings that looked drawn, and he began by centralising the king. `[C11 L69]`
-50. Take space with the pawns before you commit. Every pawn move is a square you own. `[C11 L69]`
-51. The isolated pawn is not only a weakness. It gives your rook a semi-open file and it can become a passed pawn later. `[C11 L69]`
-52. The backward pawn can be the hero. The move d5 makes a second passed pawn and gives the white king a second job. `[C11 L69]`
-53. His king can stop one passed pawn, not two on different wings. Two passed pawns beat one king. `[C11 L69]`
-54. Use the square rule in the race. Count before you push, not after. `[C11 L69]`
-55. Bishop a6 takes the bishop pair away and leaves him with a worse structure in the ending. `[C11 L70]`
-56. A double rook ending is not a draw by itself. The side with the better structure can press for a long time. `[C11 L70]`
-57. Choose your plan. One is to freeze his pawns; the other is the minority attack, which damages his structure. `[C11 L70]`
-58. The minority attack is a minority of pawns attacking a majority, to make doubled or isolated pawns in his camp. `[C11 L70]`
-59. Pressure on one pawn ties his pieces down. Here the e4 pawn was the target from both sides. `[C11 L70]`
-60. Central pawn mobility at the end makes two connected passed pawns, and those pawns win. `[C11 L70]`
-61. Take with the bishop on c6. It fragments his pawns, and a7 becomes a target. `[C11 L71]`
-62. Rook b3 carries two threats: doubling the rooks, and rook a3. `[C11 L71]`
-63. Rook b1 is the critical move. Doubling the rooks there wins, because the simplification that follows is good for White. `[C11 L71]`
-64. Judge the king and pawn ending before you trade. Here the white king comes to e4 and his king stays passive. `[C11 L71]`
-65. The f5 square is the entry point. His king cannot cover it, so the white king walks in through it. `[C11 L71]`
-66. Then it is a zugzwang. He runs out of moves first, and one pawn goes. `[C11 L71]`
-67. Rook d4 is a multi-purpose move. It can take f4, it controls c4, and it lets the rook go to e4 later. `[C11 L74]`
-68. Sometimes it is right to undouble his pawns. You repair his structure and in return you get a target on a file. `[C11 L74]`
-69. Here the target was a7. The pawn on a7 was weak because it had no pawn to support it. `[C11 L74]`
-70. Put pressure on the target with both rooks, and take the file with a pawn. That is the same minority attack idea as L70 [→U224] to L72 [→U223]. `[C11 L74]`
-71. Do not take the pawn too early. H4 first kept the pressure and took more squares. `[C11 L74]`
-72. His passive rooks are the real advantage. Two active rooks against two passive ones win the ending. `[C11 L74]`
-73. Rook a6 is a multi-purpose square. From there the rook hits c6 and a7 at the same time. `[C11 L76]`
-74. The rook must stay active. A rook on the seventh rank in probing mode is the difference between an even game and a lost one. `[C11 L76]`
-75. Patience is a virtue. Take the pawn only after the king and the other rook are ready. `[C11 L76]`
-76. Fix his pawns with one of yours. Then the pawn moves are free. `[C11 L76]`
-77. The king must have a square. King e5 looks strong and can be self-mate if the pawns are not watched. `[C11 L76]`
-78. His rook behind your passed pawn is only enough to draw when his king can reach b6. Stop that square and the pawn wins. `[C11 L76]`
-79. Shirov chose the double rook ending on purpose. The knight looked good, but the rooks had targets. `[C11 L77]`
-80. Rook e3 is multi-purpose: it defends c3 and it lets the rook go to f3, where it hits f7. `[C11 L77]`
-81. His pawns on the f-file are pinned, so g6 is a square you can use later. `[C11 L77]`
-82. The king must make progress while the rooks stay where they are. Do not move a good rook. `[C11 L77]`
-83. His rook d2 was a mistake. The active rook belongs on the seventh rank or behind your pawn. `[C11 L77]`
-84. At the end it is a mate threat, not a pawn, that wins: rook a6 and the lawnmower mate. `[C11 L77]`
-85. Trade queens. Here the queen trade was the best move and the engine's choice, because the ending favours Black. `[C11 L87]`
-86. Rook f3 is a tricky defensive move: it hits a3 and leaves a2 for later. Taking on f4 would have been lost at once. `[C11 L87]`
-87. Push the passed pawn at the right time. Pawn f3 was the move, and the lecture notes that it is committal. `[C11 L87]`
-88. His rook takes f3 was the big mistake. Bishop d3 was the way to hold. `[C11 L87]`
-89. The blockade is the drawing tool: bishop c4 and bishop takes a2 hold the pawn. `[C11 L87]`
-90. With the king and bishop working together, the passed pawn wins in a theoretical way. `[C11 L87]`
-91. The first move of the ending can already lose. Rook b3 let b takes c5 with two extra pawns, so rook c4 was the only good move. `[C11 L100]`
-92. Rooks go behind passed pawns, and the rule works for both sides. His rook behind your pawn is as strong as yours behind his. `[C11 L100]`
-93. Take the pawn that makes your passed pawn. Bishop takes c5 was forced, and it left White a pawn down and better. `[C11 L100]`
-94. Keep the rook behind your own passed pawn. Rook c1 was better than pushing the pawn, because the pawn advances with support. `[C11 L100]`
-95. A rook on d5 controls the squares a knight needs. That check stopped the knight's nuisance moves. `[C11 L100]`
-96. Do not be greedy at the end. King b5 kept the black king off b6, and that square won the game. `[C11 L100]`
-97. Bishop takes d5 goes into a rook ending with pawns everywhere. That is the best move, and it is about equal on paper. `[C11 L105]`
-98. Make air for the king first. Pawn g3 stops back rank trouble. `[C11 L105]`
-99. Pawn a4 undermines his pawns, and rook a5 is a good square for the rook. `[C11 L105]`
-100. Fragment his pawns. Pawn g4 and then h5 split the pawns on the king side and make them weak. `[C11 L105]`
-101. A pawn on e5 and a rook behind it build a construction that is hard to remove. `[C11 L105]`
-102. The mate is a pattern: the pawn on h6 covers g8, so the rook checks along the seventh rank and mates. `[C11 L105]`
-103. King g2 was a mistake. It gave away the chance to keep the rook, and the rook against knight and bishop is a heavy responsibility. `[C11 L112]`
-104. A rook on the board can attack. Rook f3 keeps it for the seventh rank and for f7. `[C11 L112]`
-105. The outside passed pawn is the danger. The rook side must lock it down before anything else. `[C11 L112]`
-106. Bishop c6 was the move. It stops a4 with the bishop and the knight together. `[C11 L112]`
-107. King f1 was played instead, and then a4 came. After that the pawn runs. `[C11 L112]`
-108. Knight d3 was the second mistake: it stopped watching the pawn. `[C11 L112]`
-109. Bishop takes b6 loosens his pawns. That is the right decision, and it leads to a rook and knight against rook and knight ending. `[C11 L116]`
-110. Rook b7 comes before rook c7. From b7 the rook probes b6 and can switch to the seventh rank later. `[C11 L116]`
-111. Pawns do not go backwards, so his c5 move never comes once the b pawn is fixed. `[C11 L116]`
-112. A4 fixes his pawns on the squares where your bishop and knight can hit them. `[C11 L116]`
-113. Blockade first, then destroy. Knight d3 restrains the d pawn, and knight c5 undermines it. `[C11 L116]`
-114. Take the pawn, and leave the d pawn without support. `[C11 L116]`
-115. Do not trade rooks to simplify. Trade the knights, and keep the rooks for the rook ending that follows. `[C11 L117]`
-116. Rook f6 cuts his king off, and your king becomes the better one. That is the aim of the whole ending. `[C11 L117]`
-117. Trade only when the ending that follows is clearly won. `[C11 L117]`
-118. Probe his pawns from a distance while his king is boxed in. `[C11 L117]`
-119. Keep the tension. If the rooks come off too early, the game is even. `[C11 L117]`
-120. Pawn c5 check first, then take. Push his king away before you take the pawn, and the pawn ending is yours. `[C11 L117]`
-121. Knight b5 was a bad trade. Rook d1 check first would have kept the knights on and the game even. `[C11 L121]`
-122. Both sides have doubled pawns, so the ending is about pawn structure. `[C11 L121]`
-123. Losing the b pawn is not important if the rook gets active. Rook a7 check and rook b7 give a good game. `[C11 L121]`
-124. Do not give up the rook activity for a pawn. Rook takes c6 makes it even. `[C11 L121]`
-125. Pawn b4 made things worse, because knight b3 pushed the rook away from c1. `[C11 L121]`
-126. Pawn h6 is the fine move. It keeps the rook off h8 and gives your king g7 later, so the rook is stranded. `[C11 L121]`
-127. A bishop on b7 or d7 keeps the king out. Bishop c6 was the strong move. `[C11 L124]`
-128. Improve the bishop before you move the king. Bishop f4 and bishop e3 each do two things at once. `[C11 L124]`
-129. A passive rook loses the game. The rook must keep probing, or the white king walks in. `[C11 L124]`
-130. Look at the weakness of his last move. Rook a5 allowed rook d7 and the king came to g6. `[C11 L124]`
-131. Take the pawn on c5 and open the position. Then the king enters. `[C11 L124]`
-132. Make a passed pawn and take it to the end. Two spare pawns are enough for the king to walk. `[C11 L124]`
-133. Rook f6 check is a good move. The active king is not needed, and the ending is even whatever he chooses. `[C11 L125]`
-134. Be careful about mate. With the rook gone from the defence, the king can walk into a net. `[C11 L125]`
-135. Rook f3 was the mistake. It let the black rook in on the second rank. `[C11 L125]`
-136. Restrain his pawn break d5. A break you allow is a calculation you must do, so stop it early. `[C11 L125]`
-137. Take with the right piece. Bishop takes d5 and then the bishop drops back is better than letting the pawn go. `[C11 L125]`
-138. His passed a pawn plus a free rook wins even against a bishop. `[C11 L125]`
-139. Rook c4 is one of the best moves. One pair of rooks comes off and the a5 pawn is left as the target. `[C11 L135]`
-140. Fewer pieces mean the a5 pawn cannot be defended by a counterattack. `[C11 L135]`
-141. Knight c3 attacks the bishop. If the bishop goes to b7, knight d6 forks rook and bishop. `[C11 L135]`
-142. Take with the right knight. The b knight takes a5 and the c knight stays free. `[C11 L135]`
-143. The knights can rotate. The lecture shows them going round the pawn and then centralising. `[C11 L135]`
-144. Then both knights centralise and the pawns fall. The knights are like partners working together. `[C11 L135]`
+## Giving two pawns for activity: king, rook on the seventh and connected passers (course 11, lecture 60)
 
-## Process: how to apply it
+1. Pawns can be given for activity: here White gives two pawns and wins, because the king and the rook are worth more; count the pawns, then count the activity, activity decides here (you are two pawns down with an active king, keep the activity). Take the piece that blockades your pawns (take with the bishop first; his pieces blockade your pawns, take the blockader): if his rook takes c3, the white king reaches g4 and there are two connected passed pawns, which are worth a rook in this position. King g3 then arrives by the back door: the pawn on c3 is offered, and then the pawn on f4; bring the king in by the side and offer a pawn to do it (offer the pawn that was lost anyway; you can enter with the king by giving a pawn, give it). Push the passed pawns with the king in front. Threaten mate with the king and the pawns: his king must move, and the pawns advance while it does. Use his pawns as shelter: the white king hides behind the f- and g-pawns, so the checks do not come. A rook on the seventh rank ties his king down while your pawns run (a rook on the seventh rank is a tie on his king; his king is passive, take the seventh rank); put the rook on the seventh rank and mate. Limit: giving two pawns wins here because the pawns left are connected and passed. With scattered or doubled pawns the same plan loses, because the activity cannot make a passed pawn. Count the pawns you keep, not the ones you give. `[C11 L60]`
 
-1. Count the pawns, then count the activity. Activity decides here. `[C11 L60]`
-2. Take the piece that blockades your pawns. `[C11 L60]`
-3. Bring the king in by the side, and offer a pawn to do it. `[C11 L60]`
-4. Push the passed pawns with the king in front. `[C11 L60]`
-5. Put the rook on the seventh rank and mate. `[C11 L60]`
-6. Make the multi-purpose rook move first. `[C11 L62]`
-7. Take the rank your king needs, and drive his rook back. `[C11 L62]`
-8. Push the pawns one square at a time, keeping them safe. `[C11 L62]`
-9. Fix his pawns with one of yours. `[C11 L62]`
-10. Bring the king up and take the pawns. `[C11 L62]`
-11. Count the moves to the push. If you are one move late, it fails. `[C11 L63]`
-12. Push the pawn at the moment his king cannot reach it. `[C11 L63]`
-13. Take with the pawn, and keep a protected passed pawn. `[C11 L63]`
-14. Blockade with the rook, and bring the king forward. `[C11 L63]`
-15. Take the pawns with the king and queen. `[C11 L63]`
-16. Choose your method: the modest one keeps the pawn. `[C11 L64]`
-17. Take space with the pawns, one square at a time. `[C11 L64]`
-18. Put the rook behind the pawn and cut his king off. `[C11 L64]`
-19. Tie his rook to the defence. `[C11 L64]`
-20. Push d6 and mate on the seventh rank. `[C11 L64]`
-21. Protect the passed pawn with your king first. `[C11 L65]`
-22. Put your rook behind the pawn, on the sixth or seventh rank. `[C11 L65]`
-23. Check before you take, so the rook lands on the best square. `[C11 L65]`
-24. Walk the king up to the pawn. `[C11 L65]`
-25. Queen, and check the pawn race on the other wing as you do. `[C11 L65]`
-26. Activate the king before you defend the pawns. `[C11 L66]`
-27. Choose the rook move that guards your passed pawn from the side. `[C11 L66]`
-28. Take with the king toward his pawns. `[C11 L66]`
-29. Get behind his passed pawn with your rook. `[C11 L66]`
-30. Queen first in the race, and check the result. `[C11 L66]`
-31. Put your rook behind the passed pawn. `[C11 L67, C11 L100]`
-32. Bring the king to the pawn, so both defend it. `[C11 L67]`
-33. Free the rook with the second defender. `[C11 L67]`
-34. Send the rook to the eighth rank. `[C11 L67]`
-35. Take the pawns his rook can no longer defend. `[C11 L67]`
-36. Trade the pieces that defend the pawns. `[C11 L68]`
-37. Walk the king to the centre. `[C11 L68]`
-38. Take the seventh rank with the rook, and then the eighth. `[C11 L68]`
-39. Watch for his check when you choose a king move. `[C11 L68]`
-40. Switch the king to the pawn you intend to win. `[C11 L68]`
-41. Centralise the king first. `[C11 L69]`
-42. Take space with the pawns, keeping the majority mobile. `[C11 L69]`
-43. Leave the isolated pawn on the board; it is a resource. `[C11 L69]`
-44. When his king is committed to one wing, break on the other. `[C11 L69]`
-45. Count the square of the pawn, and queen. `[C11 L69]`
-46. Trade into the ending that suits your structure. `[C11 L70, C11 L87]`
-47. Choose the plan: freeze his pawns, or damage them. `[C11 L70]`
-48. Put pressure on his weakest pawn from two sides. `[C11 L70]`
-49. Take space in the centre when his pawns are tied down. `[C11 L70]`
-50. Make two connected passed pawns, and push them. `[C11 L70]`
-51. Take the pawn that fragments his structure. `[C11 L71]`
-52. Put the rook where it makes two threats. `[C11 L71]`
-53. Double the rooks on the file his pawns need. `[C11 L71]`
-54. Trade into the king and pawn ending you have judged. `[C11 L71]`
-55. Take the entry square with the king, and win the zugzwang. `[C11 L71]`
-56. Find the pawn that has no pawn to support it. `[C11 L74]`
-57. Take the file with your rooks. `[C11 L74]`
-58. Undouble his pawns only if it gives you that target. `[C11 L74]`
-59. Take more space before you take the pawn. `[C11 L74]`
-60. Bring the king up, and take the pawn at the right moment. `[C11 L74]`
-61. Find the square that hits two pawns, and take it with the rook. `[C11 L76]`
-62. Keep the rook active; checks and probes come before pawn wins. `[C11 L76]`
-63. Fix his pawns with your own. `[C11 L76]`
-64. Put your king where it has a square to go to. `[C11 L76]`
-65. Push the passed pawn, and stop his king reaching the drawing square. `[C11 L76]`
-66. Choose the ending where your rooks have targets. `[C11 L77]`
-67. Put the rooks on the squares that attack two pawns. `[C11 L77]`
-68. Push the pawn that makes him passivity. `[C11 L77]`
-69. Improve the king while the rooks hold their posts. `[C11 L77]`
-70. Win with the mate threat, not with the pawn. `[C11 L77]`
-71. Keep your rook annoying: hit a pawn, not the empty square. `[C11 L87]`
-72. Push the passed pawn once his pieces are committed. `[C11 L87]`
-73. Take the pawn he leaves, and queen. `[C11 L87]`
-74. As the defender, blockade with the bishop and keep the king near. `[C11 L87]`
-75. Look at the pawn on the fourth rank before you move the rook. `[C11 L100]`
-76. Take the pawn that makes the passed pawn. `[C11 L100]`
-77. Control the knight's squares with a rook check or a rook lift. `[C11 L100]`
-78. Take the key square with the king, not the pawn. `[C11 L100]`
-79. Take on d5 for the rook ending. `[C11 L105]`
-80. Give the king air before anything else. `[C11 L105]`
-81. Undermine his pawns with a4. `[C11 L105]`
-82. Fragment his pawns with a pawn break. `[C11 L105]`
-83. Grind with the rook and look for the mate. `[C11 L105]`
-84. Keep the rook on the board if it can attack. `[C11 L112]`
-85. Find his outside passed pawn first. `[C11 L112]`
-86. Block it with the bishop before it moves. `[C11 L112]`
-87. Keep the knight on the pawn. `[C11 L112]`
-88. Trade into a rook ending only when the pawn is gone. `[C11 L112]`
-89. Take on b6 to loosen his pawns. `[C11 L116]`
-90. Probe with rook b7 before rook c7. `[C11 L116]`
-91. Fix his pawns with a4. `[C11 L116]`
-92. Blockade the pawn with the knight. `[C11 L116]`
-93. Undermine the pawn once the rook is busy. `[C11 L116]`
-94. Cut his king off with the rook. `[C11 L117]`
-95. Bring your king forward. `[C11 L117]`
-96. Probe his pawns and make them defend. `[C11 L117]`
-97. Push his king back with a check. `[C11 L117]`
-98. Take the pawn and go into the won pawn ending. `[C11 L117]`
-99. Judge the trade by the pawn structure, not the material. `[C11 L121]`
-100. Get the rook active behind the pawn before you take anything. `[C11 L121]`
-101. Keep your pieces active; do not cash in for a pawn. `[C11 L121]`
-102. Note the pawn that gives your king freedom. `[C11 L121]`
-103. Push your pawns and let his rook run out of squares. `[C11 L121]`
-104. Keep his king out with the bishop. `[C11 L124]`
-105. Improve the bishop to a square that does two jobs. `[C11 L124]`
-106. Probe with the rook and wait for his mistake. `[C11 L124]`
-107. Take on c5 and bring the king to g6. `[C11 L124]`
-108. Win the pawns and queen first. `[C11 L124]`
-109. Judge the king move before you make it. `[C11 L125]`
-110. Look for his pawn break and stop it. `[C11 L125]`
-111. Put your rook where it probes both wings. `[C11 L125]`
-112. Take the pawn that holds your pawns down. `[C11 L125]`
-113. Queen the pawn. `[C11 L125]`
-114. Trade one pair of rooks to fix the target. `[C11 L135]`
-115. Attack the bishop with the knight. `[C11 L135]`
-116. Take the pawn with the correct knight. `[C11 L135]`
-117. Centralise both knights. `[C11 L135]`
-118. Make a passed pawn with b4 and push it. `[C11 L135]`
+## Restriction wins: Rook a6, gradual pawn pushes (course 11, lecture 62)
 
-## Tips
+2. The rook can attack and defend in one move, so make the multi-purpose rook move first: that is the first move here, and Rook a6 is the move to remember from this game. Restriction wins these endings, not material (restriction is a plan; material comes later; you are a pawn up with a rook each, restrict first): Rook a6 takes the sixth rank from his king and rook, so take the rank your king needs and drive his rook back (his king is passive, take the rank it needs). Push the pawns gradually, one square at a time, keeping them safe: each pawn move takes a square, and no pawn can be lost; you have spare pawn moves, make them, they are free. One pawn can fix two: the pawn on h6 fixes g7 and h7, and g6 becomes an entry point; fix his pawns with one of yours (his pawns are on one wing, fix them with one pawn); a fixed pawn cannot move into danger. The pawns are ready for the transposition to a king and pawn ending: push them before the trade, not after, and prepare the king and pawn ending before you enter it. Bring the king up and take the pawns. Slow and steady progress wins; there is no need for a sacrifice here. Limit: restriction is slow and can fail when his rook has counterplay on the seventh rank. If he can put his rook behind your pawns and check, the pawn pushes lose their value. Here his rook never reached the seventh rank. `[C11 L62]`
 
-1. Two connected passed pawns are worth a rook in this position. `[C11 L60]`
-2. The king hides behind his own pawns and takes his pawns as shelter. `[C11 L60]`
-3. Offer the pawn that was lost anyway. `[C11 L60]`
-4. A rook on the seventh rank is a tie on his king. `[C11 L60]`
-5. Rook a6 is the move to remember from this game. `[C11 L62]`
-6. A fixed pawn cannot move into danger. `[C11 L62]`
-7. Prepare the king and pawn ending before you enter it. `[C11 L62]`
-8. Restriction is a plan; material comes later. `[C11 L62]`
-9. f5 now, not f5 later. `[C11 L63]`
-10. A pawn protected by the king cannot be attacked. `[C11 L63]`
-11. The blockading rook is doing its work when it is passive. `[C11 L63]`
-12. In these endings one tempo is worth a pawn. `[C11 L63]`
-13. The modest plan is the safer one. `[C11 L64]`
-14. A rook behind the pawn defends and restricts. `[C11 L64]`
-15. Every pawn move is a square you own. `[C11 L64]`
-16. Check whether his rook has any square to go to. `[C11 L64]`
-17. A pawn protected by the king cannot be taken for free. `[C11 L65]`
-18. The check first is a free improving move. `[C11 L65]`
-19. His king cut off means his rook must do everything alone. `[C11 L65]`
-20. Count both pawn races before you trade rooks. `[C11 L65]`
-21. Rook c8 guards a7 and takes the eighth rank in one move. `[C11 L66]`
-22. A rook in front of its own pawn restricts itself. `[C11 L66]`
-23. The king on c2 wins pawns; the rook alone wins nothing. `[C11 L66]`
-24. Queen with check when you can. `[C11 L66]`
-25. Two defenders free one attacker. `[C11 L67]`
-26. A rook in front of its pawn has one square fewer. `[C11 L67]`
-27. The king on c6 protects the pawn and frees the rook. `[C11 L67]`
-28. Look for the pawn he cannot defend twice. `[C11 L67]`
-29. The king must cross the centre in these endings. `[C11 L68]`
-30. Rook on the seventh rank first, eighth rank second. `[C11 L68]`
-31. One check can cost a pawn; look before you play the king move. `[C11 L68]`
-32. A cut-off king cannot defend both wings. `[C11 L68]`
-33. The king in the centre is worth a pawn here. `[C11 L69]`
-34. A pawn majority of four against three is worth more after a trade. `[C11 L69]`
-35. The backward pawn can open a second front. `[C11 L69]`
-36. Check the square of the pawn before you start the race. `[C11 L69]`
-37. Doubled pawns are a long-term weakness; take them with you into the endgame. `[C11 L70]`
-38. A minority attack needs your rook active on that wing. `[C11 L70]`
-39. Two rooks on two sides is a torture, not a mating attack. `[C11 L70]`
-40. Central mobility beats a pawn on the wing. `[C11 L70]`
-41. A bishop trade can be the best move in a double rook ending. `[C11 L71]`
-42. A rook move with two threats is worth more than a check. `[C11 L71]`
-43. The king on e4 against the king on e6 is usually winning. `[C11 L71]`
-44. Count the spare pawn moves before you enter a zugzwang. `[C11 L71]`
-45. A backward pawn on an open file is a target for the whole game. `[C11 L74]`
-46. Undoubling his pawns can be a gain, not a loss. `[C11 L74]`
-47. Two rooks on one file is the simplest way to tie him down. `[C11 L74]`
-48. Do not win the pawn if it frees his rook. `[C11 L74]`
-49. Rook a6 or rook h6 hits two pawns from one square. `[C11 L76]`
-50. A passive rook on the seventh rank loses these endings. `[C11 L76]`
-51. Pawn b4 and pawn a4 prepare the break on both wings. `[C11 L76]`
-52. His king on b6 is the square that saves him. `[C11 L76]`
-53. A knight trade can be right when the rooks are the winners. `[C11 L77]`
-54. Rook e3 defends one pawn and frees the other rook. `[C11 L77]`
-55. Pinned pawns make squares weak behind them. `[C11 L77]`
-56. The mate threat is often faster than the pawn race. `[C11 L77]`
-57. The queen trade is a decision, not a simplification. `[C11 L87]`
-58. A rook on the third rank can hit two pawns. `[C11 L87]`
-59. Bishop d3 blockades the a-pawn from the side. `[C11 L87]`
-60. A passed pawn with the king and bishop wins in theory. `[C11 L87]`
-61. Rooks belong behind passed pawns, yours and his. `[C11 L100]`
-62. A pawn down with a passed pawn and an active rook can be better. `[C11 L100]`
-63. A knight forks, so keep your rook on a square it cannot reach. `[C11 L100]`
-64. The king on the fifth rank does more than a pawn capture. `[C11 L100]`
-65. Equal on paper does not mean drawn in practice. `[C11 L105]`
-66. Do not agree a draw in a rook ending with pawns. `[C11 L105]`
-67. A pawn on h6 covers the flight square g8. `[C11 L105]`
-68. A passive rook loses the game, not the pawns. `[C11 L105]`
-69. A rook and bishop beat a knight and bishop when the pawns are fixed. `[C11 L112]`
-70. One pawn on the run outweighs a piece. `[C11 L112]`
-71. Block the pawn before it reaches the fourth rank. `[C11 L112]`
-72. Do not move the piece that guards the pawn. `[C11 L112]`
-73. A fixed pawn cannot run, so it can be attacked twice. `[C11 L116]`
-74. Probing with the rook makes him commit. `[C11 L116]`
-75. A blockaded pawn is a target, not a threat. `[C11 L116]`
-76. Free your knight from defence before you attack. `[C11 L116]`
-77. The better king wins these endings, not the extra pawn. `[C11 L117]`
-78. A rook that cuts the king off is worth a pawn. `[C11 L117]`
-79. Keep the rooks on while your king is the better one. `[C11 L117]`
-80. A check before the capture saves a tempo. `[C11 L117]`
-81. Doubled pawns make these endings about structure. `[C11 L121]`
-82. A rook behind a pawn is worth a pawn. `[C11 L121]`
-83. A pawn on h6 gives your king g7 as a shelter. `[C11 L121]`
-84. Push the pawn that takes squares from his rook. `[C11 L121]`
-85. A bishop that covers the entry squares is worth a pawn. `[C11 L124]`
-86. A rook that only defends loses. `[C11 L124]`
-87. His last move often shows where he is weak. `[C11 L124]`
-88. Two spare pawns buy the king's walk. `[C11 L124]`
-89. An active king can walk into mate. `[C11 L125]`
-90. A rook on the second rank is worth a pawn. `[C11 L125]`
-91. Two passed pawns beat a bishop. `[C11 L125]`
-92. Stop his break before it is legal. `[C11 L125]`
-93. A weakness is easier to take with fewer pieces on the board. `[C11 L135]`
-94. Take with the knight that keeps the other one free. `[C11 L135]`
-95. Two centralised knights attack more squares than two rooks. `[C11 L135]`
-96. A knight rotation is not only fun; it wins pawns. `[C11 L135]`
+## The exact tempo: f5 at the right moment (course 11, lecture 63)
 
-## When to use it
+3. A bishop trade can give a rook and pawn ending that is won or lost (you have a bishop to trade, look at the rook ending first): here c5 was the losing decision. The pawn push must come at the exact moment: f5 here, and not one move later (f5 now, not f5 later). If you wait, his king goes to d6 and the pawn becomes a target, and the win then disappears; you defend, get the king to d6 before the break. One tempo can decide these endings and is worth a pawn: count the moves to the push, and if you are one move late, it fails; you have a pawn break, count the moves both sides need; his king is near your pawn, push now or not at all; push the pawn at the moment his king cannot reach it. The pawn on f5 is protected by the king on f4 and it blocks nothing; a pawn protected by the king cannot be attacked; take with the pawn, and keep a protected passed pawn. Blockade the pawn with the rook, and keep the king in front: the blockading rook is doing its work when it is passive; bring the king forward and then the king and pawn ending is won; take the pawns with the king and queen. Limit: the push is wrong when his pawn can take it and the recapture costs your last pawn. Here the recapture left a protected passed pawn; with the white king far from f5, f5 would only have lost a pawn. `[C11 L63]`
 
-1. You are two pawns down with an active king: keep the activity. `[C11 L60]`
-2. His pieces blockade your pawns: take the blockader. `[C11 L60]`
-3. You can enter with the king by giving a pawn: give it. `[C11 L60]`
-4. His king is passive: take the seventh rank. `[C11 L60]`
-5. You are a pawn up with a rook each: restrict first. `[C11 L62]`
-6. His king is passive: take the rank it needs. `[C11 L62]`
-7. You have spare pawn moves: make them, they are free. `[C11 L62]`
-8. His pawns are on one wing: fix them with one pawn. `[C11 L62]`
-9. You have a bishop to trade: look at the rook ending first. `[C11 L63]`
-10. You have a pawn break: count the moves both sides need. `[C11 L63]`
-11. His king is near your pawn: push now or not at all. `[C11 L63]`
-12. You defend: get the king to d6 before the break. `[C11 L63]`
-13. You are a pawn up: keep the pawn, take space. `[C11 L64]`
-14. You can sacrifice for a passed pawn: check the calculation first. `[C11 L64]`
-15. His rook is tied to a pawn: take the free ones. `[C11 L64]`
-16. You see a mate on the seventh: the d6 break makes it. `[C11 L64]`
-17. You have a passed pawn and a rook each: king up first. `[C11 L65]`
-18. You can check: check, then improve the rook. `[C11 L65]`
-19. His king is cut off: run the pawn. `[C11 L65]`
-20. You defend: keep your king near the pawn, not far from it. `[C11 L65]`
-21. You are a pawn up with weak pawns: use the king. `[C11 L66]`
-22. You can guard your passed pawn from the side: do it. `[C11 L66]`
-23. His pawns are running: go behind them with the rook. `[C11 L66]`
-24. You defend: push your pawns and count the race. `[C11 L66]`
-25. You have a passed pawn on b7: bring the king to it. `[C11 L67]`
-26. You can overprotect the pawn: do it, then move the rook. `[C11 L67]`
-27. Your rook is tied to a pawn: count what it defends. `[C11 L67]`
-28. You defend: keep your rook behind his pawn, not in front. `[C11 L67]`
-29. You have an extra pawn and rooks: bring the king. `[C11 L68]`
-30. You can take the seventh rank: take it. `[C11 L68]`
-31. His rook checks you: count what the check gains. `[C11 L68]`
-32. You defend: keep your rook active, never passive. `[C11 L68]`
-33. You have an extra pawn and rooks: centralise the king. `[C11 L69]`
-34. You have a pawn majority: keep it mobile with b3. `[C11 L69]`
-35. His king watches one wing: break on the other. `[C11 L69]`
-36. You defend: take the passed pawn with the king, not the rook. `[C11 L69]`
-37. You have the better structure: go into the double rook ending. `[C11 L70]`
-38. His pawn is isolated: attack it from both sides. `[C11 L70]`
-39. You want his structure damaged: play the minority attack. `[C11 L70]`
-40. You have central pawns: push them when his rooks are tied down. `[C11 L70]`
-41. You can fragment his pawns: do it before the rooks come off. `[C11 L71]`
-42. You have two rooks: double them on his weak pawn. `[C11 L71]`
-43. You can simplify: check the king and pawn ending first. `[C11 L71]`
-44. His king is passive: take the entry square. `[C11 L71]`
-45. You can undouble his pawns and get a target: think about it. `[C11 L74]`
-46. His pawns are weak on one file: double your rooks there. `[C11 L74]`
-47. You can take a pawn: check what his rook gains first. `[C11 L74]`
-48. You defend: keep your rooks active and off the back rank. `[C11 L74]`
-49. You have a rook and pawn ending: keep the rook probing. `[C11 L76]`
-50. You can hit two pawns: find that square. `[C11 L76]`
-51. His rook is passive: push the pawn. `[C11 L76]`
-52. You defend: get the rook behind the pawn and the king to b6. `[C11 L76]`
-53. You can trade a good knight for a rook ending with targets: do it. `[C11 L77]`
-54. Your rook defends a pawn: check what else it can do. `[C11 L77]`
-55. His pawns are pinned: use the square behind them. `[C11 L77]`
-56. You see a lawnmower mate: check it before you push. `[C11 L77]`
-57. You can trade queens into a better ending: do it. `[C11 L87]`
-58. Your rook is passive: find a pawn to hit. `[C11 L87]`
-59. You have an outside passed pawn: bring the king and the bishop. `[C11 L87]`
-60. You defend: blockade with the bishop, not the rook. `[C11 L87]`
-61. You have a passed pawn: get the rook behind it. `[C11 L100]`
-62. His rook is behind your pawn: trade it or block it. `[C11 L100]`
-63. A knight can check you: use a rook check first. `[C11 L100]`
-64. You can take a pawn or take a square: take the square. `[C11 L100]`
-65. You have a rook ending with equal pawns: try the grind. `[C11 L105]`
-66. His pawns are together: fragment them with a break. `[C11 L105]`
-67. Your king needs air: play g3. `[C11 L105]`
-68. You see the h6 pawn and a rook check: look for mate. `[C11 L105]`
-69. You have rook and knight against rook and bishop: look at his pawns. `[C11 L112]`
-70. He has an outside passed pawn: put the bishop in front of it. `[C11 L112]`
-71. You can keep your rook active: do not trade it. `[C11 L112]`
-72. Your knight guards a pawn: keep it there. `[C11 L112]`
-73. His pawns are loose: take on b6. `[C11 L116]`
-74. You want to probe: rook b7 first. `[C11 L116]`
-75. His pawn can advance: fix it with a4. `[C11 L116]`
-76. His pawn is blockaded: undermine it with the knight. `[C11 L116]`
-77. You are a pawn up in a rook ending: improve the king first. `[C11 L117]`
-78. His king is passive: cut it off with the rook. `[C11 L117]`
-79. He offers the rook trade: look at the pawn ending first. `[C11 L117]`
-80. You can check before you take: do it. `[C11 L117]`
-81. Your rook can reach the seventh: take it. `[C11 L121]`
-82. He offers a pawn for your activity: refuse it. `[C11 L121]`
-83. You need a shelter for your king: use the h pawn. `[C11 L121]`
-84. His rook is passive: take its squares away. `[C11 L121]`
-85. Your king wants to enter: cover the squares with the bishop. `[C11 L124]`
-86. You can improve a piece: do it before you push. `[C11 L124]`
-87. His rook has left the defence: go for the pawn. `[C11 L124]`
-88. You have extra pawns: give one back for the walk. `[C11 L124]`
-89. You can keep the king safe: do that first. `[C11 L125]`
-90. He has a pawn break: restrain it. `[C11 L125]`
-91. You have a passed pawn and a rook: take the bishop's squares. `[C11 L125]`
-92. Your pawn can queen: keep your rook behind it. `[C11 L125]`
-93. He has a weak a pawn: trade the rooks first. `[C11 L135]`
-94. Your knight can hit his bishop: do it. `[C11 L135]`
-95. Two knights can take a pawn: use the one that stays active. `[C11 L135]`
-96. Your pawns are safe: push the extra pawn. `[C11 L135]`
+## The modest way: keep the pawn, take space, d6 and mate on the seventh (course 11, lecture 64)
 
-## Limits, exceptions and contrary cases
+4. There are two ways to win such endings, the tactical sacrifice and the modest one; the modern way is to keep the pawn (choose your method: the modest one keeps the pawn; the modest plan is the safer one; you are a pawn up, keep the pawn, take space; you can sacrifice for a passed pawn, check the calculation first). Take space: every pawn move takes a square (a square you own) and leaves the rook free; take space with the pawns, one square at a time. Put the rook behind the passed pawn: it defends the pawn and cuts his king off at the same time (a rook behind the pawn defends and restricts). Tie his rook to the defence of a pawn: then he has no good move and you have all of them; check whether his rook has any square to go to; his rook is tied to a pawn, take the free ones. Push the pawns before the ending simplifies; they are worth more in the king and pawn ending you are aiming for. Then the d6 check wins: his king must go to d7 and the rook mates on the seventh rank (you see a mate on the seventh, the d6 break makes it). Limit: the modest plan fails when his rook can get active. If he can put his rook on the seventh rank and check, the pawn moves only lose time. Here his rook was never able to leave the defence of g7 and the d-pawn. `[C11 L64]`
 
-1. Giving two pawns wins here because the pawns left are connected and passed. With scattered or doubled pawns the same plan loses, because the activity cannot make a passed pawn. Count the pawns you keep, not the ones you give. `[C11 L60]`
-2. Restriction is slow and can fail when his rook has counterplay on the seventh rank. If he can put his rook behind your pawns and check, the pawn pushes lose their value. Here his rook never reached the seventh rank. `[C11 L62]`
-3. The push is wrong when his pawn can take it and the recapture costs your last pawn. Here the recapture left a protected passed pawn; with the white king far from f5, f5 would only have lost a pawn. `[C11 L63]`
-4. The modest plan fails when his rook can get active. If he can put his rook on the seventh rank and check, the pawn moves only lose time. Here his rook was never able to leave the defence of g7 and the d-pawn. `[C11 L64]`
-5. The rule of the passed pawn fails when his rook can check from behind and his king is near. Then the pawn must wait and the king must lead. Here the pawn was on the fifth rank with the white king beside it, which is why it could run. `[C11 L65]`
-6. The king march is wrong when his passed pawn is faster. If his pawn is on the fifth rank and yours is on the second, the king cannot come in time and the rook must check instead. Count the race before you take with the king. `[C11 L66]`
-7. Overprotection costs a king move. If the pawn race on the other wing is fast, the king cannot walk to the pawn and must run instead. Judge the race first; the overprotection is for positions where time is not short. `[C11 L67]`
-8. The king walk fails when his rook can check from behind and take the pawns on the way. Here his rook was tied to the defence of e6, which is why the white king could cross. Free his rook and the walk is slower. `[C11 L68]`
-9. The second front fails when your own king is too far away. The move d5 needs the king inside the square of the new pawn, or the pawn is lost. Here the king was on e3 and could enter the square at once. `[C11 L69]`
-10. The minority attack is not always right. If his rooks are active on the wing, the pawn moves only open lines for him, and freezing his pawns is safer. The lecture notes both plans and calls the choice a question of ambition. `[C11 L70]`
-11. The simplification is only good because his king is passive. With his king on e6 and yours far away, the same trade would be a draw. Judge the king ending before the trade, not the other way round. `[C11 L71]`
-12. Pressure on one pawn does not win if his rook becomes active. In this game his rook activity was poor, and that is why the pressure worked. With an active rook the same plan only draws. `[C11 L74]`
-13. A probing rook is not always right. If his passed pawn is on the seventh rank, the rook must go behind it at once, because there is no time to probe. The method here works while the pawn is still on the fifth rank. `[C11 L76]`
-14. The mate threat fails when his king has a flight square. Here it did not, so the threat decided at once. With an open corner the pawn must do the work. `[C11 L77]`
-15. Pushing the pawn too early loses the game. If the king cannot follow it, the bishop alone cannot hold the blockade. The lecture calls f3 committal for exactly this reason. `[C11 L87]`
-16. The greedy capture looked natural and it was not losing at once. The lecture shows that King takes b4 allowed knight d8 and the pawn fell, with the ending even. King b5 won because it kept the king out, not because it won material. `[C11 L100]`
-17. The lecture says this win needs mistakes. Black had a draw with pawn f6 at the right moment, before the white rook reached the fifth rank. Without that error the rook ending stays level. `[C11 L105]`
-18. The lecture says the ending with the rook on the board is only slightly better for the rook side. The big win came after the pawn advanced, so the transition was the mistake, not the ending itself. `[C11 L112]`
-19. The lecture shows that b5 would have been his disaster move, because then the white knight reaches a5. He refused it, and the win still needed the a4 move and the blockade to arrive. `[C11 L116]`
-20. The lecture shows the defence: knight e5 instead of rook takes g2 would have made the ending close to a draw, because the knight can give itself for two pawns. The win came from that one slip. `[C11 L117]`
-21. The lecture says the position was already better for Black before the mistakes, and that rook takes c6 would have kept it even. The win came from his two bad pawn moves, so save the technique for a better position. `[C11 L121]`
-22. The lecture says the position was even at first, and it needed several inaccuracies from his side: rook a5, king f7, and a passive rook. Against a rook that keeps probing, the win does not come. `[C11 L124]`
-23. The lecture says the ending was even for a long time and that White had a resource with d5 in several positions. The win came from rook f3 and then a second slip, not from the ending itself. `[C11 L125]`
-24. The lecture notes the knights did not need the long rotation: rook a1 was a simpler way to win a5. The rotation is instructive, not required. `[C11 L135]`
+## Fischer's passed pawn: the king first, the rook behind (course 11, lecture 65)
+
+5. Rook and pawn endings are hard for everyone: here Fischer made a mistake in a technically winning position, and his opponent later made a worse one. Protect the passed pawn with your king first, before the rook leaves it, which is what makes the pawn immune (a pawn protected by the king cannot be taken for free; you have a passed pawn and a rook each, king up first); walk the king up to the pawn. Put your rook behind the pawn, on the sixth or seventh rank: a rook on the seventh rank behind the pawn wins, because his king cannot reach it and his rook has no square. The check before the capture matters: one check can put the rook on the square you want before you take (check before you take, so the rook lands on the best square; the check first is a free improving move; you can check, check, then improve the rook). Activity comes before pawns: his king can be cut off while your pawn queens, and a cut-off king means his rook must do everything alone; his king is cut off, run the pawn. The side that loses here usually loses by one tempo: count the moves in the pawn race before you enter it, queen and check the pawn race on the other wing as you do, and count both pawn races before you trade rooks. You defend: keep your king near the pawn, not far from it. Limit: the rule of the passed pawn fails when his rook can check from behind and his king is near. Then the pawn must wait and the king must lead. Here the pawn was on the fifth rank with the white king beside it, which is why it could run. `[C11 L65]`
+
+## A pawn up with isolated pawns: Rook c8 and the Tarrasch rule (course 11, lecture 66)
+
+6. A pawn up with isolated pawns is not a win by itself: the king must become active first (activate the king before you defend the pawns; you are a pawn up with weak pawns, use the king). Rook c8 is the move: it guards a7 and takes the eighth rank in one move, and it is not only about the c-file; choose the rook move that guards your passed pawn from the side (you can guard your passed pawn from the side, do it). Rook f8 was the natural move and it is wrong: his rook goes to f5 and drives your isolated pawn, and the game is a draw; a rook in front of its own pawn restricts itself. Take with the king toward the pawns: the king on d3 and c2 wins the pawns back one at a time (the king on c2 wins pawns; the rook alone wins nothing). When his pawns run, the rook goes behind the passed pawn: that is the Tarrasch rule, and it wins the b-pawn race. Protect the promotion square before you push: the queen on b1 comes with tempo or without it, and the ending is won either way; queen first in the race and check the result; queen with check when you can. You defend: push your pawns and count the race. Limit: the king march is wrong when his passed pawn is faster. If his pawn is on the fifth rank and yours is on the second, the king cannot come in time and the rook must check instead. Count the race before you take with the king. `[C11 L66]`
+
+## Two grandmasters, one ending: overprotect the b7 pawn (course 11, lecture 67)
+
+7. Both players were grandmasters and both made inaccuracies in the same ending: these endings are not simple for anyone. The rook belongs behind the passed pawn (put your rook behind the passed pawn): both sides can use the rule, and the first to break it usually suffers (you defend, keep your rook behind his pawn, not in front). A rook in front of its own pawn restricts itself and has one square fewer: Rook b7 there was the inaccuracy. The king must overprotect the advanced pawn: when the king guards b7, the rook is free to go to c8; the king on c6 protects the pawn and frees the rook; two defenders free one attacker; you have a passed pawn on b7, bring the king to it; you can overprotect the pawn, do it, then move the rook; send the rook to the eighth rank. An isolated pawn is a target for the king, not a weakness for the defender: the king walks to it. A rook that must defend two pawns is overloaded, and then the other one falls: look for the pawn he cannot defend twice and take the pawns his rook can no longer defend; your rook is tied to a pawn, count what it defends. Limit: overprotection costs a king move. If the pawn race on the other wing is fast, the king cannot walk to the pawn and must run instead. Judge the race first; the overprotection is for positions where time is not short. `[C11 L67]`
+
+## The king crosses the centre: cutting off the king and winning the e6 pawn (course 11, lecture 68)
+
+8. A rook ending is won by the king, not by the pawns: get the king to a central square first (walk the king to the centre; the king must cross the centre in these endings; you have an extra pawn and rooks, bring the king). Trade the knights first (trade the pieces that defend the pawns): after Nf3 Nxf3 Kxf3 the white king is on f3 and the pawn structure is fixed. Anticipate his counterplay: the rook went to d7 and then d8 so his rook could not reach f7 in comfort; take the seventh rank with the rook, and then the eighth (rook on the seventh rank first, eighth rank second; you can take the seventh rank, take it). King g7 was the accurate move, because rook d8 would have taken e6 with check; watch for his check when you choose a king move, one check can cost a pawn, look before you play the king move; his rook checks you, count what the check gains. Switch the king through the centre: King g3 starts a road to the queenside while his king watches the passed pawn; switch the king to the pawn you intend to win. A cut-off king and one passed pawn win the ending; a cut-off king cannot defend both wings. You defend: keep your rook active, never passive. Limit: the king walk fails when his rook can check from behind and take the pawns on the way. Here his rook was tied to the defence of e6, which is why the white king could cross. Free his rook and the walk is slower. `[C11 L68]`
+
+## Rubinstein: centralise the king, the backward pawn d5 and two passers (course 11, lecture 69)
+
+9. Rubinstein won endings that looked drawn, and he began by centralising the king (centralise the king first; the king in the centre is worth a pawn here; you have an extra pawn and rooks, centralise the king). Take space with the pawns before you commit: every pawn move is a square you own; keep the majority mobile (a pawn majority of four against three is worth more after a trade; you have a pawn majority, keep it mobile with b3). The isolated pawn is not only a weakness: it gives your rook a semi-open file and it can become a passed pawn later, so leave it on the board, it is a resource. The backward pawn can be the hero: the move d5 makes a second passed pawn and gives the white king a second job, opening a second front. His king can stop one passed pawn, not two on different wings: two passed pawns beat one king; when his king is committed to one wing, break on the other (his king watches one wing, break on the other). Use the square rule in the race: count before you push, not after; count the square of the pawn and queen. You defend: take the passed pawn with the king, not the rook. Limit: the second front fails when your own king is too far away. The move d5 needs the king inside the square of the new pawn, or the pawn is lost. Here the king was on e3 and could enter the square at once. `[C11 L69]`
+
+## Double rook ending: freeze the pawns or play the minority attack (course 11, lecture 70)
+
+10. Bishop a6 takes the bishop pair away and leaves him with a worse structure in the ending; trade into the ending that suits your structure (you have the better structure, go into the double rook ending). A double rook ending is not a draw by itself: the side with the better structure can press for a long time. Choose your plan: one is to freeze his pawns, the other is the minority attack, which damages his structure; the minority attack is a minority of pawns attacking a majority, to make doubled or isolated pawns in his camp (you want his structure damaged, play the minority attack). A minority attack needs your rook active on that wing. Doubled pawns are a long-term weakness; take them with you into the endgame. Pressure on one pawn ties his pieces down: here the e4 pawn was the target from both sides (put pressure on his weakest pawn from two sides; his pawn is isolated, attack it from both sides); two rooks on two sides is a torture, not a mating attack. Central pawn mobility at the end makes two connected passed pawns, and those pawns win: take space in the centre when his pawns are tied down, push them when his rooks are tied down; central mobility beats a pawn on the wing; make two connected passed pawns and push them. Limit: the minority attack is not always right. If his rooks are active on the wing, the pawn moves only open lines for him, and freezing his pawns is safer. The lecture notes both plans and calls the choice a question of ambition. `[C11 L70]`
+
+## Double rook ending: Bishop takes c6, Rook b1 and the e4 and f5 entry (course 11, lecture 71)
+
+11. Take with the bishop on c6: it fragments his pawns, and a7 becomes a target (take the pawn that fragments his structure; a bishop trade can be the best move in a double rook ending; you can fragment his pawns, do it before the rooks come off). Rook b3 carries two threats: doubling the rooks, and rook a3 (a rook move with two threats is worth more than a check; put the rook where it makes two threats). Rook b1 is the critical move: doubling the rooks there wins (double the rooks on the file his pawns need; you have two rooks, double them on his weak pawn), because the simplification that follows is good for White. Judge the king and pawn ending before you trade: here the white king comes to e4 and his king stays passive; the king on e4 against the king on e6 is usually winning (you can simplify, check the king and pawn ending first). The f5 square is the entry point: his king cannot cover it, so the white king walks in through it (his king is passive, take the entry square; take the entry square with the king). Then it is a zugzwang: he runs out of moves first, and one pawn goes; count the spare pawn moves before you enter a zugzwang. Limit: the simplification is only good because his king is passive. With his king on e6 and yours far away, the same trade would be a draw. Judge the king ending before the trade, not the other way round. `[C11 L71]`
+
+## Double rook ending: Rook d4, undoubling for the a7 target (course 11, lecture 74)
+
+12. Rook d4 is a multi-purpose move: it can take f4, it controls c4, and it lets the rook go to e4 later. Sometimes it is right to undouble his pawns: you repair his structure and in return you get a target on a file (you can undouble his pawns and get a target, think about it; undoubling his pawns can be a gain, not a loss; undouble his pawns only if it gives you that target). Here the target was a7: the pawn on a7 was weak because it had no pawn to support it (find the pawn that has no pawn to support it; a backward pawn on an open file is a target for the whole game). Put pressure on the target with both rooks, and take the file with a pawn: that is the same minority attack idea as L70 to L72; two rooks on one file is the simplest way to tie him down (his pawns are weak on one file, double your rooks there; take the file with your rooks). Do not take the pawn too early: h4 first kept the pressure and took more squares (take more space before you take the pawn); do not win the pawn if it frees his rook (you can take a pawn, check what his rook gains first); bring the king up, and take the pawn at the right moment. His passive rooks are the real advantage: two active rooks against two passive ones win the ending; you defend, keep your rooks active and off the back rank. Limit: pressure on one pawn does not win if his rook becomes active. In this game his rook activity was poor, and that is why the pressure worked. With an active rook the same plan only draws. `[C11 L74]`
+
+## Rook ending: Rook a6 hits two pawns, the rook must stay active (course 11, lecture 76)
+
+13. Rook a6 is a multi-purpose square: from there the rook hits c6 and a7 at the same time (rook a6 or rook h6 hits two pawns from one square; you can hit two pawns, find that square; find the square that hits two pawns, and take it with the rook). The rook must stay active: a rook on the seventh rank in probing mode is the difference between an even game and a lost one; keep the rook active, checks and probes come before pawn wins; a passive rook on the seventh rank loses these endings; you have a rook and pawn ending, keep the rook probing. Patience is a virtue: take the pawn only after the king and the other rook are ready. Fix his pawns with one of yours, then the pawn moves are free; pawn b4 and pawn a4 prepare the break on both wings. The king must have a square: King e5 looks strong and can be self-mate if the pawns are not watched (put your king where it has a square to go to). His rook behind your passed pawn is only enough to draw when his king can reach b6: his king on b6 is the square that saves him; push the passed pawn, and stop his king reaching the drawing square; his rook is passive, push the pawn; you defend, get the rook behind the pawn and the king to b6. Limit: a probing rook is not always right. If his passed pawn is on the seventh rank, the rook must go behind it at once, because there is no time to probe. The method here works while the pawn is still on the fifth rank. `[C11 L76]`
+
+## Shirov's double rook ending: rooks with targets and the lawnmower mate (course 11, lecture 77)
+
+14. Shirov chose the double rook ending on purpose: the knight looked good, but the rooks had targets (choose the ending where your rooks have targets; a knight trade can be right when the rooks are the winners; you can trade a good knight for a rook ending with targets, do it). Rook e3 is multi-purpose: it defends c3 and it lets the rook go to f3, where it hits f7; it defends one pawn and frees the other rook (your rook defends a pawn, check what else it can do); put the rooks on the squares that attack two pawns. His pawns on the f-file are pinned, so g6 is a square you can use later: pinned pawns make squares weak behind them (his pawns are pinned, use the square behind them); push the pawn that makes him passive. The king must make progress while the rooks stay where they are: do not move a good rook, improve the king while the rooks hold their posts. His rook d2 was a mistake: the active rook belongs on the seventh rank or behind your pawn. At the end it is a mate threat, not a pawn, that wins: rook a6 and the lawnmower mate; the mate threat is often faster than the pawn race; you see a lawnmower mate, check it before you push; win with the mate threat, not with the pawn. Limit: the mate threat fails when his king has a flight square. Here it did not, so the threat decided at once. With an open corner the pawn must do the work. `[C11 L77]`
+
+## Queen trade into rook and bishop: the blockade and Bishop d3 (course 11, lecture 87)
+
+15. Trade queens: here the queen trade was the best move and the engine's choice, because the ending favours Black; the queen trade is a decision, not a simplification (you can trade queens into a better ending, do it). Rook f3 is a tricky defensive move: it hits a3 and leaves a2 for later; taking on f4 would have been lost at once. A rook on the third rank can hit two pawns; keep your rook annoying: hit a pawn, not the empty square (your rook is passive, find a pawn to hit). Push the passed pawn at the right time, once his pieces are committed: pawn f3 was the move, and the lecture notes that it is committal; take the pawn he leaves, and queen. His rook takes f3 was the big mistake: bishop d3 was the way to hold, the bishop blockading the a-pawn from the side. The blockade is the drawing tool: bishop c4 and bishop takes a2 hold the pawn; as the defender, blockade with the bishop and keep the king near (you defend, blockade with the bishop, not the rook). With the king and bishop working together, the passed pawn wins in a theoretical way (a passed pawn with the king and bishop wins in theory; you have an outside passed pawn, bring the king and the bishop). Limit: pushing the pawn too early loses the game. If the king cannot follow it, the bishop alone cannot hold the blockade. The lecture calls f3 committal for exactly this reason. `[C11 L87]`
+
+## Rooks behind passed pawns: Rook c4 and King b5 (course 11, lecture 100)
+
+16. The first move of the ending can already lose: Rook b3 let b takes c5 with two extra pawns, so rook c4 was the only good move (look at the pawn on the fourth rank before you move the rook). Rooks go behind passed pawns, and the rule works for both sides: his rook behind your pawn is as strong as yours behind his (you have a passed pawn, get the rook behind it; his rook is behind your pawn, trade it or block it). Take the pawn that makes your passed pawn: bishop takes c5 was forced, and it left White a pawn down and better (a pawn down with a passed pawn and an active rook can be better). Keep the rook behind your own passed pawn: rook c1 was better than pushing the pawn, because the pawn advances with support. A rook on d5 controls the squares a knight needs: that check stopped the knight's nuisance moves (control the knight's squares with a rook check or a rook lift; a knight can check you, use a rook check first; a knight forks, so keep your rook on a square it cannot reach). Do not be greedy at the end: King b5 kept the black king off b6, and that square won the game; take the key square with the king, not the pawn (the king on the fifth rank does more than a pawn capture; you can take a pawn or take a square, take the square). Limit: the greedy capture looked natural and it was not losing at once. The lecture shows that King takes b4 allowed knight d8 and the pawn fell, with the ending even. King b5 won because it kept the king out, not because it won material. `[C11 L100]`
+
+## Equal on paper, not drawn: the rook grind and the h6 mate (course 11, lecture 105)
+
+17. Bishop takes d5 goes into a rook ending with pawns everywhere: that is the best move, and it is about equal on paper, but equal on paper does not mean drawn in practice (you have a rook ending with equal pawns, try the grind; do not agree a draw in a rook ending with pawns). Make air for the king first: pawn g3 stops back rank trouble (your king needs air, play g3). Pawn a4 undermines his pawns, and rook a5 is a good square for the rook. Fragment his pawns: pawn g4 and then h5 split the pawns on the king side and make them weak (his pawns are together, fragment them with a break). A pawn on e5 and a rook behind it build a construction that is hard to remove. A passive rook loses the game, not the pawns; grind with the rook and look for the mate. The mate is a pattern: the pawn on h6 covers g8, so the rook checks along the seventh rank and mates (a pawn on h6 covers the flight square g8; you see the h6 pawn and a rook check, look for mate). Limit: the lecture says this win needs mistakes. Black had a draw with pawn f6 at the right moment, before the white rook reached the fifth rank. Without that error the rook ending stays level. `[C11 L105]`
+
+## Rook against knight and bishop: the outside passed pawn (course 11, lecture 112)
+
+18. King g2 was a mistake: it gave away the chance to keep the rook, and the rook against knight and bishop is a heavy responsibility. A rook on the board can attack: rook f3 keeps it for the seventh rank and for f7 (keep the rook on the board if it can attack; you can keep your rook active, do not trade it). The outside passed pawn is the danger: the rook side must lock it down before anything else (find his outside passed pawn first; one pawn on the run outweighs a piece). Bishop c6 was the move: it stops a4 with the bishop and the knight together (block it with the bishop before it moves; block the pawn before it reaches the fourth rank; he has an outside passed pawn, put the bishop in front of it). King f1 was played instead, and then a4 came: after that the pawn runs. Knight d3 was the second mistake: it stopped watching the pawn (keep the knight on the pawn; do not move the piece that guards the pawn; your knight guards a pawn, keep it there). A rook and bishop beat a knight and bishop when the pawns are fixed (you have rook and knight against rook and bishop, look at his pawns); trade into a rook ending only when the pawn is gone. Limit: the lecture says the ending with the rook on the board is only slightly better for the rook side. The big win came after the pawn advanced, so the transition was the mistake, not the ending itself. `[C11 L112]`
+
+## Rook and knight against rook and knight: fix, blockade, destroy (course 11, lecture 116)
+
+19. Bishop takes b6 loosens his pawns: that is the right decision, and it leads to a rook and knight against rook and knight ending (take on b6 to loosen his pawns; his pawns are loose, take on b6). Rook b7 comes before rook c7: from b7 the rook probes b6 and can switch to the seventh rank later (you want to probe, rook b7 first); probing with the rook makes him commit. Pawns do not go backwards, so his c5 move never comes once the b pawn is fixed; a4 fixes his pawns on the squares where your bishop and knight can hit them (his pawn can advance, fix it with a4); a fixed pawn cannot run, so it can be attacked twice. Blockade first, then destroy: knight d3 restrains the d pawn, and knight c5 undermines it (blockade the pawn with the knight; his pawn is blockaded, undermine it with the knight; undermine the pawn once the rook is busy); a blockaded pawn is a target, not a threat; free your knight from defence before you attack. Take the pawn, and leave the d pawn without support. Limit: the lecture shows that b5 would have been his disaster move, because then the white knight reaches a5. He refused it, and the win still needed the a4 move and the blockade to arrive. `[C11 L116]`
+
+## Keep the rooks, trade the knights: Rook f6 and the won pawn ending (course 11, lecture 117)
+
+20. Do not trade rooks to simplify: trade the knights, and keep the rooks for the rook ending that follows; trade only when the ending that follows is clearly won (he offers the rook trade, look at the pawn ending first). Keep the tension: if the rooks come off too early, the game is even; keep the rooks on while your king is the better one. Rook f6 cuts his king off, and your king becomes the better one: that is the aim of the whole ending; the better king wins these endings, not the extra pawn; a rook that cuts the king off is worth a pawn (cut his king off with the rook; his king is passive, cut it off with the rook; you are a pawn up in a rook ending, improve the king first; bring your king forward). Probe his pawns from a distance while his king is boxed in, and make them defend. Pawn c5 check first, then take: push his king away before you take the pawn, and the pawn ending is yours (a check before the capture saves a tempo; you can check before you take, do it; take the pawn and go into the won pawn ending). Limit: the lecture shows the defence: knight e5 instead of rook takes g2 would have made the ending close to a draw, because the knight can give itself for two pawns. The win came from that one slip. `[C11 L117]`
+
+## Rook and knight ending with doubled pawns: Rook d1 check and Pawn h6 (course 11, lecture 121)
+
+21. Knight b5 was a bad trade: rook d1 check first would have kept the knights on and the game even. Both sides have doubled pawns, so the ending is about pawn structure: judge the trade by the pawn structure, not the material (doubled pawns make these endings about structure). Losing the b pawn is not important if the rook gets active: rook a7 check and rook b7 give a good game; get the rook active behind the pawn before you take anything (a rook behind a pawn is worth a pawn; your rook can reach the seventh, take it). Do not give up the rook activity for a pawn: rook takes c6 makes it even; keep your pieces active, do not cash in for a pawn; he offers a pawn for your activity, refuse it. Pawn b4 made things worse, because knight b3 pushed the rook away from c1. Pawn h6 is the fine move: it keeps the rook off h8 and gives your king g7 later, so the rook is stranded (note the pawn that gives your king freedom; a pawn on h6 gives your king g7 as a shelter; you need a shelter for your king, use the h pawn). Push your pawns and let his rook run out of squares (push the pawn that takes squares from his rook; his rook is passive, take its squares away). Limit: the lecture says the position was already better for Black before the mistakes, and that rook takes c6 would have kept it even. The win came from his two bad pawn moves, so save the technique for a better position. `[C11 L121]`
+
+## Rook and bishop ending: the bishop keeps the king out (course 11, lecture 124)
+
+22. A bishop on b7 or d7 keeps the king out: bishop c6 was the strong move (keep his king out with the bishop; a bishop that covers the entry squares is worth a pawn; your king wants to enter, cover the squares with the bishop). Improve the bishop before you move the king: bishop f4 and bishop e3 each do two things at once (improve the bishop to a square that does two jobs; you can improve a piece, do it before you push). A passive rook loses the game: the rook must keep probing, or the white king walks in; a rook that only defends loses; probe with the rook and wait for his mistake. Look at the weakness of his last move: his last move often shows where he is weak; rook a5 allowed rook d7 and the king came to g6; his rook has left the defence, go for the pawn. Take the pawn on c5 and open the position, then the king enters: take on c5 and bring the king to g6. Make a passed pawn and take it to the end: two spare pawns are enough for the king to walk and buy the king's walk; you have extra pawns, give one back for the walk; win the pawns and queen first. Limit: the lecture says the position was even at first, and it needed several inaccuracies from his side: rook a5, king f7, and a passive rook. Against a rook that keeps probing, the win does not come. `[C11 L124]`
+
+## Rook and bishop ending: restrain the d5 break (course 11, lecture 125)
+
+23. Rook f6 check is a good move: the active king is not needed, and the ending is even whatever he chooses. Be careful about mate: with the rook gone from the defence, the king can walk into a net (an active king can walk into mate; you can keep the king safe, do that first; judge the king move before you make it). Rook f3 was the mistake: it let the black rook in on the second rank (a rook on the second rank is worth a pawn). Restrain his pawn break d5: a break you allow is a calculation you must do, so stop it early, stop his break before it is legal (look for his pawn break and stop it; he has a pawn break, restrain it). Take with the right piece: bishop takes d5 and then the bishop drops back is better than letting the pawn go; take the pawn that holds your pawns down. Put your rook where it probes both wings. His passed a pawn plus a free rook wins even against a bishop; two passed pawns beat a bishop; you have a passed pawn and a rook, take the bishop's squares; queen the pawn (your pawn can queen, keep your rook behind it). Limit: the lecture says the ending was even for a long time and that White had a resource with d5 in several positions. The win came from rook f3 and then a second slip, not from the ending itself. `[C11 L125]`
+
+## Two rooks and two knights: the rotation and the weak a5 pawn (course 11, lecture 135)
+
+24. Rook c4 is one of the best moves: one pair of rooks comes off and the a5 pawn is left as the target (trade one pair of rooks to fix the target; he has a weak a pawn, trade the rooks first). Fewer pieces mean the a5 pawn cannot be defended by a counterattack (a weakness is easier to take with fewer pieces on the board). Knight c3 attacks the bishop: if the bishop goes to b7, knight d6 forks rook and bishop (your knight can hit his bishop, do it). Take with the right knight: the b knight takes a5 and the c knight stays free (take with the knight that keeps the other one free; two knights can take a pawn, use the one that stays active). The knights can rotate: the lecture shows them going round the pawn and then centralising; a knight rotation is not only fun, it wins pawns. Then both knights centralise and the pawns fall: the knights are like partners working together, and two centralised knights attack more squares than two rooks. Make a passed pawn with b4 and push it (your pawns are safe, push the extra pawn). Limit: the lecture notes the knights did not need the long rotation: rook a1 was a simpler way to win a5. The rotation is instructive, not required. `[C11 L135]`
 
 ## Examples
 

@@ -6,152 +6,51 @@
 
 **Merges 8 source lessons:** C6 L60 *Remove The Move That Saves Him*; C2 L1 *Why A Fixed Style Is A Liability*; C2 L2 *The Hat: A Style You Put On And Take Off*; C2 L3 *Metaphors Install The Habit, Not The Goal*; C2 L4 *Carlsen: The Universal Model*; C2 L11 *The Fighter Hat: Play To Your Own Strengths*; C2 L12 *The Problem Setter: Questions, Not Evaluations*; C2 L55 *Final Conclusions: The Universal Style Is Freedom*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A fixed style is a predictable target. `[C2 L1]`
-- A named dislike is a prepared line. `[C2 L1]`
-- Resentment costs accuracy. `[C2 L1]`
-- Keep four counters ready. `[C2 L1]`
-- Style exists only where several moves are reasonable. `[C2 L2]`
-- A hat is a micro style. `[C2 L2]`
-- Accuracy is in the follow-up. `[C2 L2]`
-- Choose by cost-benefit, not taste. `[C2 L2]`
-- Advice without content is an outcome, not a path. `[C2 L3]`
-- A role narrows the search. `[C2 L3]`
-- Each image carries habits. `[C2 L3]`
-- Name the hat, then check it with a line. `[C2 L3]`
-- Range is paid for by accuracy. `[C2 L4]`
-- Take preparation away with quiet openings. `[C2 L4]`
-- Play the fifth choice when it is uncomfortable. `[C2 L4]`
-- Choose the position, not the line. `[C2 L4]`
-- The fighter hat is a decision. `[C2 L11]`
-- A rook lift can make the threat before the attack. `[C2 L11]`
-- One defensive move can extinguish a whole plan. `[C2 L11]`
-- Count your strengths, not your material. `[C2 L11]`
-- One piece on the square is defence, three is mate. `[C2 L11]`
-- Know what each piece is holding. `[C2 L11]`
-- The hat trades material for questions. `[C2 L12]`
-- Count what the sacrifice buys, not what it costs. `[C2 L12]`
-- Locking the escape squares beats checking. `[C2 L12]`
-- Bring the passive piece into the attack. `[C2 L12]`
-- On the receiving side, know the drawing moves. `[C2 L12]`
-- Universal style is freedom, not complexity. `[C2 L55]`
-- The more hats you wear, the fewer positions you fear. `[C2 L55]`
-- Hats are alignment tools. `[C2 L55]`
-- Chess is a narrative. `[C2 L55]`
+## A game: the exchange sacrifice for two connected passed pawns (course 6, lecture 60)
 
-## The concept, point by point
+1. Black has a protected passed pawn on d3, and the lecture says this already gives him the better game. Rc3 is the plan: the rook attacks d3 and makes the passed pawn stronger. Be4 is White's best defensive move, so ...f5 takes the square away before Rc3 (26...f5 stops Be4 before the rook goes to c3). After 27.h4 the plan runs: ...Rc3, Bxc3, dxc3 (27...Rc3 28.Bxc3 dxc3 gives Black a pawn on c3): the exchange is given for a pawn on c3. The pawn on c3 ties White's pieces down, and the lecture says Black is technically winning. 29...Bxd3 and 30...Qd4 win the pawn back. Rc4 is the move the lecture calls iconic: it makes two connected passed pawns; 34...Rc4 is stronger than 34...Bc5, and 35...Bc5 then trades a rook for the two connected pawns. `[C6 L60]`
+2. Procedure: find the move that defends against your plan; take that move away with a pawn; play the exchange sacrifice; push the pawn that the sacrifice made; turn one passed pawn into two connected pawns. Use it when one defensive move holds your plan, when a pawn can take that move away, and when the exchange leaves you two connected passed pawns. `[C6 L60]`
+3. Limit: the exchange sacrifice fails if the pawns do not run. If his bishop reaches the square in front of the pawns and your rooks cannot support them, you have given a rook for a pawn that never moves. `[C6 L60]`
 
-1. Black has a protected passed pawn on d3, and the lecture says this already gives him the better game. `[C6 L60]`
-2. Rc3 is the plan: the rook attacks d3 and makes the passed pawn stronger. `[C6 L60]`
-3. Be4 is White's best defensive move, so ...f5 takes the square away before Rc3. `[C6 L60]`
-4. After 27.h4 the plan runs: ...Rc3, Bxc3, dxc3. The exchange is given for a pawn on c3. `[C6 L60]`
-5. The pawn on c3 ties White's pieces down, and the lecture says Black is technically winning. `[C6 L60]`
-6. Rc4 is the move the lecture calls iconic: it makes two connected passed pawns. `[C6 L60]`
-7. A FIXED STYLE IS A PREDICTABLE TARGET. Preparation makes a one-track player cheapest to beat. `[C2 L1]`
-8. A NAMED DISLIKE IS A PREPARED LINE: hate endgames and he picks the simplifying opening. `[C2 L1]`
-9. RESENTMENT COSTS ACCURACY. A position you dislike is calculated carelessly, and the two failures are one. `[C2 L1]`
-10. PLAY WHAT THE POSITION AND THE SCORE ASK, not what your label asks. `[C2 L1]`
-11. BUY THE OPPOSITE POSITION with your first three moves, before tactics can decide anything. `[C2 L1]`
-12. KEEP FOUR COUNTERS READY: solid set-ups, long squeezes, quiet prophylaxis, offbeat lines. `[C2 L1]`
-13. STYLE EXISTS ONLY WHERE SEVERAL MOVES ARE REASONABLE. With one best move there is nothing to choose. `[C2 L2]`
-14. A HAT IS A MICRO STYLE: a temporary identity inside a universal framework, never a permanent label. `[C2 L2]`
-15. ACCURACY IS IN THE FOLLOW-UP. A move played inside a plan keeps the next five moves right. `[C2 L2]`
-16. CHOOSE BY COST-BENEFIT, NOT TASTE: keeping queens helps against the weaker player and hurts against the stronger. `[C2 L2]`
-17. A HAT COMMITS YOU TO THE NEXT THREE MOVES, so pick one you can carry. `[C2 L2]`
-18. CHANGE THE HAT WHEN THE POSITION CHANGES, never in the middle of a forcing line. `[C2 L2]`
-19. A METAPHOR TRANSFERS PROPERTIES, it does not describe them: "clear the blockages" makes you look for blockages. `[C2 L3]`
-20. ADVICE WITHOUT CONTENT IS AN OUTCOME, NOT A PATH. "Calculate better" says nothing to do. `[C2 L3]`
-21. A ROLE NARROWS THE SEARCH: it turns a hundred candidate moves into five. `[C2 L3]`
-22. EACH IMAGE CARRIES HABITS. The squeezer improves his worst piece; the firestorm hunts forcing moves. `[C2 L3]`
-23. CHOOSE IMAGES YOU CAN FEEL, not slogans you cannot picture at the board. `[C2 L3]`
-24. NAME THE HAT, THEN CHECK IT WITH A LINE: the mood sets the candidate, the calculation decides. `[C2 L3]`
-25. RANGE IS PAID FOR BY ACCURACY. Every phase has to be sound or the range costs material. `[C2 L4]`
-26. TAKE PREPARATION AWAY WITH QUIET OPENINGS: early simplifications leave both players thinking. `[C2 L4]`
-27. PLAY THE FIFTH CHOICE WHEN IT IS UNCOMFORTABLE: a tenth of a pawn for his discomfort. `[C2 L4]`
-28. CHOOSE THE POSITION, NOT THE LINE: which position can you play for four hours? `[C2 L4]`
-29. PRESS EQUAL POSITIONS with small questions: extra space, the better king, the only open file. `[C2 L4]`
-30. THE HAT COMES FROM THE OPPONENT AND THE SCORE, not from taste. `[C2 L4]`
-31. THE FIGHTER HAT IS A DECISION: choose the position where your pieces are worth more than his. `[C2 L11]`
-32. A ROOK LIFT CAN MAKE THE THREAT BEFORE THE ATTACK. `[C2 L11]`
-33. ONE DEFENSIVE MOVE CAN EXTINGUISH A WHOLE PLAN. `[C2 L11]`
-34. COUNT YOUR STRENGTHS, NOT YOUR MATERIAL. `[C2 L11]`
-35. ONE PIECE ON THE SQUARE IS DEFENCE, THREE IS MATE. `[C2 L11]`
-36. KNOW WHAT EACH PIECE IS HOLDING. `[C2 L11]`
-37. THE HAT TRADES MATERIAL FOR QUESTIONS. `[C2 L12]`
-38. COUNT WHAT THE SACRIFICE BUYS, NOT WHAT IT COSTS. `[C2 L12]`
-39. LOCKING THE ESCAPE SQUARES BEATS CHECKING. `[C2 L12]`
-40. DANCE ONE SQUARE PER MOVE with the queen, never two. `[C2 L12]`
-41. BRING THE PASSIVE PIECE INTO THE ATTACK. `[C2 L12]`
-42. ON THE RECEIVING SIDE, KNOW THE DRAWING MOVES. `[C2 L12]`
-43. UNIVERSAL STYLE IS FREEDOM, NOT COMPLEXITY. `[C2 L55]`
-44. THE MORE HATS YOU WEAR, THE FEWER POSITIONS YOU FEAR. `[C2 L55]`
-45. YOUR FIRST RESPONSIBILITY IS TO THE POSITION, not to your habits. `[C2 L55]`
-46. HATS ARE ALIGNMENT TOOLS: pick the one the position and the score need. `[C2 L55]`
-47. CHESS IS A NARRATIVE: name the story early - squeeze, attack, race, bind. `[C2 L55]`
-48. GROWTH COMES FROM THE HATS YOU AVOID; keep one training slot for them. `[C2 L55]`
-49. THE GOAL IS PRACTICAL TRUTH, not engine perfection. `[C2 L55]`
+## Fixed style is a target; the opposite position (course 2, lecture 1)
 
-## Process: how to apply it
+4. A FIXED STYLE IS A PREDICTABLE TARGET. Preparation makes a one-track player cheapest to beat. A named dislike is a prepared line: hate endgames and he picks the simplifying opening. Resentment costs accuracy: a position you dislike is calculated carelessly, and the two failures are one. Play what the position and the score ask, not what your label asks. `[C2 L1]`
+5. Buy the opposite position with your first three moves, before tactics can decide anything. Keep four counters ready: solid set-ups, long squeezes, quiet prophylaxis, offbeat lines. `[C2 L1]`
+6. Use: name the one position type you least want, and play it on purpose once this week; the dislike is the leak. Against a known specialist, choose the type of game he avoids, not the sharpest line you know. Keep two openings of opposite character, so the choice of game is yours at move one. In a long event, spend energy where the field is weakest: the last rounds are part of the calculation. `[C2 L1]`
+7. Limit: a range you have not drilled is not a shield. At club level two well-learned systems beat six half-learned ones, and Lasker's own accuracy is the half of the story that cannot be skipped. Nor does any style save a lost position: no mood recovers a piece left en prise. `[C2 L1]`
 
-1. Find the move that defends against your plan. `[C6 L60]`
-2. Take that move away with a pawn. `[C6 L60]`
-3. Play the exchange sacrifice. `[C6 L60]`
-4. Push the pawn that the sacrifice made. `[C6 L60]`
-5. Turn one passed pawn into two connected pawns. `[C6 L60]`
+## The hat: a micro style inside a universal framework (course 2, lectures 2 and 3)
 
-## Tips
+8. STYLE EXISTS ONLY WHERE SEVERAL MOVES ARE REASONABLE. With one best move there is nothing to choose. A hat is a micro style: a temporary identity inside a universal framework, never a permanent label. Accuracy is in the follow-up: a move played inside a plan keeps the next five moves right. `[C2 L2]`
+9. Choose by cost-benefit, not taste: keeping queens helps against the weaker player and hurts against the stronger. A hat commits you to the next three moves, so pick one you can carry. Change the hat when the position changes, never in the middle of a forcing line. `[C2 L2]`
+10. Use: before the game, decide the hat from three facts: his strengths, his patience, and what the score needs. Take the hat off at a quiet moment, not in the middle of a forcing sequence. When two candidate moves are equal, let the hat decide, not the clock. Keep a short list of hats you actually own; a hat you cannot play is a word, not a tool. `[C2 L2]`
+11. Limit: a hat is not a plan. Wearing "attacker" does not make a premature attack sound, and the cost-benefit test fails if you misread the opponent, which doubles the cost instead of cancelling it. Where one move is clearly best, style has no vote. `[C2 L2]`
+12. A METAPHOR TRANSFERS PROPERTIES, it does not describe them: "clear the blockages" makes you look for blockages. Advice without content is an outcome, not a path: "calculate better" says nothing to do. A role narrows the search: it turns a hundred candidate moves into five. Each image carries habits: the squeezer improves his worst piece; the firestorm hunts forcing moves. Choose images you can feel, not slogans you cannot picture at the board. Name the hat, then check it with a line: the mood sets the candidate, the calculation decides. `[C2 L3]`
+13. Use: write the hat at the top of the scoresheet before move one; a named mood survives the first surprise. Keep three images you already feel, one for each unpleasant job: defending, grinding, attacking. When motivation drops mid-game, ask which hat the position wants, and change hats at a quiet moment. Make the image concrete: a piece, a square, a rhythm; an adjective is not a hat. `[C2 L3]`
+14. Limit: a metaphor can stand in for calculation, and then it is a slogan with better acting. Nimzowitsch's images did not save him against Alekhine at San Remo 1930, where the concrete line decided the game. A hat that is not yours feels borrowed, and borrowed hats collapse at the first surprise. `[C2 L3]`
 
-1. 26...f5 stops Be4 before the rook goes to c3. `[C6 L60]`
-2. 27...Rc3 28.Bxc3 dxc3 gives Black a pawn on c3. `[C6 L60]`
-3. 29...Bxd3 and 30...Qd4 win the pawn back. `[C6 L60]`
-4. 34...Rc4 is stronger than 34...Bc5. `[C6 L60]`
-5. 35...Bc5 then trades a rook for the two connected pawns. `[C6 L60]`
+## Range, quiet openings and the fifth choice (course 2, lecture 4)
 
-## When to use it
+15. RANGE IS PAID FOR BY ACCURACY. Every phase has to be sound or the range costs material. Take preparation away with quiet openings: early simplifications leave both players thinking. Play the fifth choice when it is uncomfortable: a tenth of a pawn for his discomfort. Choose the position, not the line: which position can you play for four hours? Press equal positions with small questions: extra space, the better king, the only open file. The hat comes from the opponent and the score, not from taste. `[C2 L4]`
+16. Use: choose one minimalist opening as White and one as Black and learn each to move ten; the point is to leave the book early with a playable game. Accept a tenth or two of a pawn for a position you understand better than he does, only when the structure is closed enough that no tactic punishes it. In an equal position, stop looking for the winning move; look for the question he must answer on his next move. Against a prepared opponent, trade one pair of pieces early and keep the rest: the book ends and the game starts. `[C2 L4]`
+17. Limit: copying the fifth-choice move without the judgement behind it is how club players lose to a tactic in a position they thought they understood. The range is also not free: the streak was built on years in the quiet positions most players avoid, so the model is the work, not the pose (L1). `[C2 L4]`
 
-1. When one defensive move holds your plan. `[C6 L60]`
-2. When a pawn can take that move away. `[C6 L60]`
-3. When the exchange leaves you two connected passed pawns. `[C6 L60]`
-4. Name the one position type you least want, and play it on purpose once this week; the dislike is the leak. `[C2 L1]`
-5. Against a known specialist, choose the type of game he avoids, not the sharpest line you know. `[C2 L1]`
-6. Keep two openings of opposite character, so the choice of game is yours at move one. `[C2 L1]`
-7. In a long event, spend energy where the field is weakest: the last rounds are part of the calculation. `[C2 L1]`
-8. Before the game, decide the hat from three facts: his strengths, his patience, and what the score needs. `[C2 L2]`
-9. Take the hat off at a quiet moment, not in the middle of a forcing sequence. `[C2 L2]`
-10. When two candidate moves are equal, let the hat decide, not the clock. `[C2 L2]`
-11. Keep a short list of hats you actually own; a hat you cannot play is a word, not a tool. `[C2 L2]`
-12. Write the hat at the top of the scoresheet before move one; a named mood survives the first surprise. `[C2 L3]`
-13. Keep three images you already feel, one for each unpleasant job: defending, grinding, attacking. `[C2 L3]`
-14. When motivation drops mid-game, ask which hat the position wants, and change hats at a quiet moment. `[C2 L3]`
-15. Make the image concrete: a piece, a square, a rhythm. An adjective is not a hat. `[C2 L3]`
-16. Choose one minimalist opening as White and one as Black and learn each to move ten; the point is to leave the book early with a playable game. `[C2 L4]`
-17. Accept a tenth or two of a pawn for a position you understand better than he does, only when the structure is closed enough that no tactic punishes it. `[C2 L4]`
-18. In an equal position, stop looking for the winning move; look for the question he must answer on his next move. `[C2 L4]`
-19. Against a prepared opponent, trade one pair of pieces early and keep the rest: the book ends and the game starts. `[C2 L4]`
-20. When you are worse, pick the one square or diagonal where you have more pieces than he does and add to it; do not open a second front. `[C2 L11]`
-21. Move the piece that is doing two jobs for him: attack the queen that holds two pawns and both jobs fail at once. `[C2 L11]`
-22. Before a committal pawn move, ask what you will do if he simply ignores it; the rook sacrifices in the Shirov game were only justified by precise follow-up. `[C2 L11]`
-23. On the defensive side, look at the square your last move emptied: that is where his resource usually starts. `[C2 L11]`
-24. Before a sacrifice, decide what question it asks: which piece has to find a move it has not made in the whole game? If the answer is none, the sacrifice is just material. `[C2 L12]`
-25. Take escape squares before you take pawns; a king with three squares is a king, a king with one square is a target. `[C2 L12]`
-26. Keep one piece in reserve to join the attack on the last move; the mate usually comes from the piece that has done nothing. `[C2 L12]`
-27. Against an unsound sacrifice, find the drawing resource first: perpetual check is a result and often the only resolute answer (L10 [→U196] p.3). `[C2 L12]`
-28. Before every game, name the story you expect and the hat you will need. `[C2 L55]`
-29. After every game, name the hat you avoided. `[C2 L55]`
-30. Keep one training slot per week for your least favourite kind of position. `[C2 L55]`
-31. Judge decisions by practical truth, not by engine perfection. `[C2 L55]`
+## The fighter hat and the sacrifice hat (course 2, lectures 11 and 12)
 
-## Limits, exceptions and contrary cases
+18. THE FIGHTER HAT IS A DECISION: choose the position where your pieces are worth more than his. A rook lift can make the threat before the attack. One defensive move can extinguish a whole plan. Count your strengths, not your material. One piece on the square is defence, three is mate. Know what each piece is holding. `[C2 L11]`
+19. Use: when you are worse, pick the one square or diagonal where you have more pieces than he does and add to it; do not open a second front. Move the piece that is doing two jobs for him: attack the queen that holds two pawns and both jobs fail at once. Before a committal pawn move, ask what you will do if he simply ignores it; the rook sacrifices in the Shirov game were only justified by precise follow-up. On the defensive side, look at the square your last move emptied: that is where his resource usually starts. `[C2 L11]`
+20. Limit: the fighter hat has a cost: in the Shirov game the ambition f5 was incautious and the sounder plan was Qf2 plus small positional moves, and in the Riazantsev game the b4 mistake let White back in before the game was won (L11 p.14, p.5). Playing to your strengths only works if the strengths are counted correctly: three pieces on g2 is a mate, two pieces is a target, and a pawn-down attack with no second attacker is just a pawn down (L1 p.11). `[C2 L11]`
+21. THE HAT TRADES MATERIAL FOR QUESTIONS. Count what the sacrifice buys, not what it costs. Locking the escape squares beats checking. Dance one square per move with the queen, never two. Bring the passive piece into the attack. On the receiving side, know the drawing moves. `[C2 L12]`
+22. Use: before a sacrifice, decide what question it asks: which piece has to find a move it has not made in the whole game? If the answer is none, the sacrifice is just material. Take escape squares before you take pawns: a king with three squares is a king, a king with one square is a target. Keep one piece in reserve to join the attack on the last move; the mate usually comes from the piece that has done nothing. Against an unsound sacrifice, find the drawing resource first: perpetual check is a result and often the only resolute answer (L10 p.3). `[C2 L12]`
+23. Limit: be careful with claims like these: the Ivanchuk game is a problem-setting game rather than a good one, the Topalov game is possibly not objectively winning, and the Karpov game is a blitz game where time changes the arithmetic (L12 p.1, p.8, p.12). Set problems against a defender who calculates well and you have simply given away a piece: Ivanchuk had ...Qd5 and ...Kg8 available and White's attack in the Topalov game was a forced mate only because ...Nc6 was played. The hat is for positions where the accurate defence is hard, not for positions where you have stopped counting (L1 p.11). `[C2 L12]`
 
-1. The exchange sacrifice fails if the pawns do not run. If his bishop reaches the square in front of the pawns and your rooks cannot support them, you have given a rook for a pawn that never moves. `[C6 L60]`
-2. A range you have not drilled is not a shield. At club level two well-learned systems beat six half-learned ones, and Lasker's own accuracy is the half of the story that cannot be skipped. Nor does any style save a lost position: no mood recovers a piece left en prise. `[C2 L1]`
-3. A hat is not a plan. Wearing "attacker" does not make a premature attack sound, and the cost-benefit test fails if you misread the opponent, which doubles the cost instead of cancelling it. Where one move is clearly best, style has no vote. `[C2 L2]`
-4. A metaphor can stand in for calculation, and then it is a slogan with better acting. Nimzowitsch's images did not save him against Alekhine at San Remo 1930, where the concrete line decided the game. A hat that is not yours feels borrowed, and borrowed hats collapse at the first surprise. `[C2 L3]`
-5. Copying the fifth-choice move without the judgement behind it is how club players lose to a tactic in a position they thought they understood . The range is also not free: the streak was built on years in the quiet positions most players avoid, so the model is the work, not the pose (L1 [→U232]). `[C2 L4]`
-6. The fighter hat has a cost: in the Shirov game the ambition f5 was incautious and the sounder plan was Qf2 plus small positional moves, and in the Riazantsev game the b4 mistake let White back in before the game was won (L11 [→U232] p.14, p.5). Playing to your strengths only works if the strengths are counted correctly: three pieces on g2 is a mate, two pieces is a target, and a pawn-down attack with no second attacker is just a pawn down (L1 [→U232] p.11). `[C2 L11]`
-7. Be careful with claims like these: the Ivanchuk game is a problem-setting game rather than a good one, the Topalov game is possibly not objectively winning, and the Karpov game is a blitz game where time changes the arithmetic (L12 [→U232] p.1, p.8, p.12). Set problems against a defender who calculates well and you have simply given away a piece: Ivanchuk had ...Qd5 and ...Kg8 available and White's attack in the Topalov game was a forced mate only because ...Nc6 was played. The hat is for positions where the accurate defence is hard, not for positions where you have stopped counting (L1 [→U232] p.11). `[C2 L12]`
-8. Freedom of style is not licence. Every hat in this course has rules, and the close of the course says so: a hat is an alignment tool, not a costume to hide in. The player who switches without understanding the position has simply changed weaknesses (L55 [→U232] p.6). `[C2 L55]`
+## Universal style (course 2, lecture 55)
+
+24. UNIVERSAL STYLE IS FREEDOM, NOT COMPLEXITY. The more hats you wear, the fewer positions you fear. Your first responsibility is to the position, not to your habits. Hats are alignment tools: pick the one the position and the score need. Chess is a narrative: name the story early (squeeze, attack, race, bind). Growth comes from the hats you avoid; keep one training slot for them. The goal is practical truth, not engine perfection. `[C2 L55]`
+25. Use: before every game, name the story you expect and the hat you will need. After every game, name the hat you avoided. Keep one training slot per week for your least favourite kind of position. Judge decisions by practical truth, not by engine perfection. `[C2 L55]`
+26. Limit: freedom of style is not licence. Every hat in this course has rules, and the close of the course says so: a hat is an alignment tool, not a costume to hide in. The player who switches without understanding the position has simply changed weaknesses (L55 p.6). `[C2 L55]`
 
 ## Examples
 

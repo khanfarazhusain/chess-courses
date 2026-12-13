@@ -8,48 +8,15 @@
 
 **Merges 2 source lessons:** C1 L4 *En Passant*; C4 L77 *Take On A6 En Passant*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- You may take it anyway. `[C1 L4]`
-- It is optional, and it expires. `[C1 L4]`
-- Not available when. `[C1 L4]`
-- Two pawns, two chances. `[C1 L4]`
-- The knight deflects the blockader. `[C4 L77]`
+## The en passant rule
 
-## The concept, point by point
+1. En passant means "in passing" and exists only between pawns. The situation: your pawn is on your fifth rank (counted from your side, as in L2, so White's fifth is Black's fourth, and each player has his own fifth), and an enemy pawn still on its starting square advances two squares to land beside it, trying to slip past. You may capture as if it had moved one square: your pawn goes to the square it passed over (which must be empty: it almost always is, but check) and the enemy pawn is lifted off, though it never stood there. It is optional and expires: only on the move immediately after the double step, and any other move, even a king move, loses the right for the rest of the game, so watch for it at the moment of the double step, since most players miss it while thinking about something else. Not available when his pawn moved one square, did not come from its starting square, or your pawn is not on the fifth (a pawn on the sixth can never capture en passant). With two of your pawns on the fifth beside the double-stepping pawn, either may capture. It is the exception inside L2's "a pawn moves one way and captures another", and in openings it is routine: 1.e4 e6 2.e5 d5 3.exd6 in the French Advance is a normal developing move (P5, N14 territory once the dust settles). Limit: nothing here contradicts a notes id. `[C1 L4]`
 
-1. THE NAME means "in passing", and the move exists only between pawns - no other pair of pieces has anything like it. `[C1 L4]`
-2. THE SITUATION. One of your pawns is on your FIFTH rank (counting 1-8 from your own side, as in L2 [→U004]). An enemy pawn still standing on its starting square advances TWO squares in one move and lands on the file beside your pawn, trying to slip past it. `[C1 L4]`
-3. YOU MAY TAKE IT ANYWAY. Your pawn captures as if the enemy pawn had moved only ONE square: your pawn goes to the square the enemy pawn passed over, and the enemy pawn is lifted off the board - even though it was never on that square. `[C1 L4]`
-4. IT IS OPTIONAL, AND IT EXPIRES. You do not have to take it; and you can only take it on the move immediately after his double step. Play anything else - even a king move - and the right is gone for the rest of the game. `[C1 L4]`
-5. NOT AVAILABLE WHEN: his pawn moved only one square; his pawn did not come from its starting square; or your pawn is not on the fifth rank (a pawn on the sixth cannot capture en passant at all). `[C1 L4]`
-6. TWO PAWNS, TWO CHANCES. If two of your pawns stand on the fifth rank beside the double-stepping pawn, either of them may make the capture. `[C1 L4]`
-7. EN PASSANT REMOVES THE a5 PAWN. 22...a5 23.bxa6 takes the pawn as if it stood on a6; White's pawn lands on a6 and Black's a-pawn is gone. `[C4 L77]`
-8. THE a6 PAWN REACHES a7. 27.a7 forces the a8 rook to stay on a8 and gives White a pawn on the seventh rank. `[C4 L77]`
-9. THE ROOK ON a4 SUPPORTS a6. The rook on a4 covers a6 and escorts the pawn to a7; 28.Ra6 then ties the rook to the defence. `[C4 L77]`
-10. THE KNIGHT DEFLECTS THE BLOCKADER. 23...Bc6 24.Ng5 Nxg5 25.hxg5, and 26.Bxc6 removes the bishop that guards a8. `[C4 L77]`
-11. DECLINING LOSES THE b5 PAWN. 23.Bf1 Bc6 attacks b5, which has no defender; White loses time and the a5 pawn stays on a5. `[C4 L77]`
-12. COUNT THE DEFENDERS OF a8. The bishop on c6 and the knight on e4 cover the entry squares; Ng5 trades the knight and Bxc6 trades the bishop. `[C4 L77]`
+## Karpov–Kolosowski: when to take en passant (course 4, lecture 77)
 
-## Decisions at the board
-
-1. At move 23 (Karpov-Kolosowski), after 22...a5, White chose 23.bxa6, taking en passant, instead of 23.Bf1, declining. The criterion is the a-file and the a8 rook: take when the a6 pawn can advance to a7, the rook on a4 supports it, and White can meet ...Bc6 with Ng5 and Bxc6; decline when the bishop reaches c6 and wins the b5 pawn. `[C4 L77]`
-
-## When to use it
-
-1. Watch for it at the moment of the double step, not later: the decision is a one-move window, and the lecture's whole point is that most players miss it because they were thinking about something else. `[C1 L4]`
-2. Count your ranks from your own side, as L2 [→U004] says. A pawn "on the fifth" for White is a pawn on the fourth rank from Black's point of view - both players have their own fifth. `[C1 L4]`
-3. Remember the capture lands on the PASSED square, not on the enemy pawn's square, so that square has to be empty. It almost always is; check it before you assume. `[C1 L4]`
-4. In an opening it is routine rather than exotic: 1.e4 e6 2.e5 d5 3.exd6 is the French Advance, where the capture is a normal developing move (P5 [→U162], N14 [→U142] territory once the dust settles). `[C1 L4]`
-5. Take en passant when a rook supports a6 and the pawn can reach a7. `[C4 L77]`
-6. Check that the a6 pawn can reach a7 before a bishop blocks on c6. `[C4 L77]`
-7. Deflect the knight that guards c5 and b6 with Ng5. `[C4 L77]`
-8. Decline when ...Bc6 wins your b5 pawn. `[C4 L77]`
-
-## Limits, exceptions and contrary cases
-
-1. None. It is the exception inside L2 [→U004]'s "a pawn moves one way and captures another"; nothing here contradicts a notes id. `[C1 L4]`
-2. The capture is wrong when a bishop or knight can blockade a6 and no rook supports the pawn; then the b5 pawn is better kept as a cramping pawn. `[C4 L77]`
+2. At move 23, after 22...a5, White chose 23.bxa6 en passant over 23.Bf1. The criterion is the a-file and the a8 rook: take when the a6 pawn can advance to a7 before a bishop blocks on c6, a rook on a4 supports it and White can meet ...Bc6 with Ng5 and Bxc6; decline when the bishop reaches c6 and wins the b5 pawn. En passant removes the a5 pawn, White's pawn landing on a6; the rook on a4 covers a6 and escorts it, 27.a7 forces the a8 rook to stay home and gives White a pawn on the seventh, and 28.Ra6 ties the rook to the defence. Count the defenders of a8: the c6 bishop and the e4 knight cover the entry squares, so 23...Bc6 24.Ng5 (deflecting the knight that guards c5 and b6) Nxg5 25.hxg5 and 26.Bxc6 trade them off. Declining with 23.Bf1 Bc6 attacks b5, which has no defender: White loses time and the a5 pawn stays. Limit: the capture is wrong when a bishop or knight can blockade a6 and no rook supports the pawn; then the b5 pawn is better kept as a cramping pawn. `[C4 L77]`
 
 ## Examples
 

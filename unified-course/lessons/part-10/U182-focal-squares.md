@@ -8,265 +8,76 @@
 
 **Merges 4 source lessons:** C7 L5 *Into Room Two: Focal Squares*; C7 L5X *Forming Focal Squares In Detail*; C7 L5Y *His Focal Square: Spot It And Defend It*; C7 RC *Rules C. Room Two: The Middle Game*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A focal square is a square that two or more of your pieces attack. `[C7 L5]`
-- Count the attackers and the defenders on that square every move. `[C7 L5]`
-- Every move of the attack must add a new attacker. `[C7 L5]`
-- The best focal squares are next to the enemy king. `[C7 L5]`
-- A focal square that is defended is still a success. `[C7 L5]`
-- When the direct way is slow, change the move order. `[C7 L5]`
-- Two enemy pieces with one file between them are a pawn fork cue. `[C7 L5]`
-- Create a focal square. `[C7 RC]`
-- Add pressure to a pinned piece with the least valuable piece available. `[C7 RC]`
-- Mind unprotected pieces. `[C7 RC]`
-- Count only real defenders. `[C7 RC]`
-- Mind the pawn structure. `[C7 RC]`
-- A tied-down opponent is a success. `[C7 RC]`
-- Drive away intruders at once. `[C7 RC]`
-- Infiltrate with the rooks. `[C7 RC]`
-- Never put your queen on the same line as an enemy rook or bishop. `[C7 RC]`
+## What a focal square is and how to count it (course 7, L5 and L5X; rules card)
 
-## The concept, point by point
+1. A FOCAL SQUARE IS A SQUARE THAT TWO OR MORE OF YOUR PIECES ATTACK. Pick one before you start an attack, and name it out loud (RC: create a focal square; name it before you attack it). Say the square out loud in your own game: the name keeps the team together. How to build one, and how to hold two at once, is the whole of L5X. `[C7 L5, C7 RC]`
+2. COUNT THE ATTACKERS AND THE DEFENDERS ON THAT SQUARE EVERY MOVE: three attackers against two defenders wins, two against two wins nothing yet (RC: count before every capture). Count your attackers against his real defenders. Count only real defenders: a piece that is pinned, or tied to the defence of a mate, is not a defender (a pinned piece cannot defend a second time; count it as half a defender). Count his king as a defender only when it can really recapture; a king that must stay on g8 defends less than it looks. Subtract pinned and overloaded pieces. `[C7 L5, C7 RC, C7 L5X]`
+3. THE SHORT VERSION (MEMORIZE THIS): EVERY MOVE OF THE ATTACK MUST ADD A NEW ATTACKER. Do not replace an old attacker with a new one; the count must go up (RC: replace nothing). Pick a square next to his king that you can hit twice and add one new attacker every move. If the count is not higher, remove a defender instead of adding. `[C7 L5, C7 RC, C7 L5X]`
+4. Two attackers is a candidate, three is an attack, four is a mate net. The least valuable attacker goes first and the queen goes last (rule 19): send the least valuable attacker first; add pressure to a pinned piece with the least valuable piece available, the pawn first, the queen last. A knight on g5 is worth more than a rook in the corner: it touches two focal squares in one move. On an open board, equal counts are not a target, they are a trade. `[C7 L5X, C7 L5, C7 RC]`
+5. THE BEST FOCAL SQUARES ARE NEXT TO THE ENEMY KING: f7, h7 and g7. A focal square on the king makes a mate; a focal square on a pawn wins the pawn. Not every focal square is near a king (see the weak-pawn focal square below). `[C7 L5]`
+6. A FOCAL SQUARE THAT IS DEFENDED IS STILL A SUCCESS: the defenders are tied to the square and cannot attack you back. If the opponent defends the square, keep the pieces there; the defense costs him every move. A tied-down opponent is a success: a defended focal square that keeps his pieces passive is worth as much as a pawn. `[C7 L5, C7 RC]`
+7. WHEN THE DIRECT WAY IS SLOW, CHANGE THE MOVE ORDER: take first, then arrive on the focal square with a check or with a gain of a tempo. When your attack needs speed, put the second piece on the focal square with check rather than on a quiet square. `[C7 L5]`
+8. TWO ENEMY PIECES WITH ONE FILE BETWEEN THEM ARE A PAWN FORK CUE: look at the square between them and at the pawn that can reach it, and the focal square appears by itself. `[C7 L5]`
+9. Process (L5): look at the enemy camp and pick the square next to the king or the square of a weak pawn; count your attackers and his defenders on that square; add one new attacker with a move that also does something else (a check, a threat, a capture); count again, and when your attackers outnumber his defenders, cash in. Before the sacrifice, look at his checks and captures. Then play it. `[C7 L5]`
+10. Use: when your opponent leaves a knight or a bishop undefended near his king, look for the square that both it and the king touch. When you have three attackers and he has two defenders, do not look for a better plan. Take. `[C7 L5]`
+11. Limit: the count lies when one of your attackers is pinned or can be deflected, and it lies when the defenders include a king that can step away. Against a king that has no cover, a direct check often wins before the team is complete, so do not build a focal square when a mate in one is on the board. The count is a map, not the terrain: a pinned attacker, an overloaded defender, or a king that cannot leave all change the number, and sometimes a simple check or capture wins before the square is complete (L5 contrary). Build the square when the position is quiet; do not build it while a tactic is on the board. Reading the square he builds against you is the other half of the job, and it is L5Y. `[C7 L5, C7 L5X]`
 
-1. A FOCAL SQUARE IS A SQUARE THAT TWO OR MORE OF YOUR PIECES ATTACK. Pick one before you start an attack, and name it out loud. `[C7 L5]`
-2. COUNT THE ATTACKERS AND THE DEFENDERS ON THAT SQUARE EVERY MOVE. Three attackers against two defenders wins. Two against two wins nothing yet. `[C7 L5]`
-3. EVERY MOVE OF THE ATTACK MUST ADD A NEW ATTACKER. Do not replace an old attacker with a new one; the count must go up. `[C7 L5]`
-4. THE BEST FOCAL SQUARES ARE NEXT TO THE ENEMY KING: f7, h7 and g7. A focal square on the king makes a mate; a focal square on a pawn wins the pawn. `[C7 L5]`
-5. A FOCAL SQUARE THAT IS DEFENDED IS STILL A SUCCESS. The defenders are tied to the square and cannot attack you back. `[C7 L5]`
-6. WHEN THE DIRECT WAY IS SLOW, CHANGE THE MOVE ORDER. Take first, then arrive on the focal square with a check or with a gain of a tempo. `[C7 L5]`
-7. TWO ENEMY PIECES WITH ONE FILE BETWEEN THEM ARE A PAWN FORK CUE. Look at the square between them and at the pawn that can reach it, and the focal square appears by itself. `[C7 L5]`
-8. CREATE A FOCAL SQUARE. A focal square is a square that two or more of your pieces attack. Name it before you attack it. `[C7 RC]`
-9. COUNT THE ATTACKERS AND THE DEFENDERS of the focal square before every capture. Three against two wins; two against two does not. `[C7 RC]`
-10. ADD A NEW ATTACKER WITH EVERY MOVE OF THE ATTACK. Replace nothing. `[C7 RC]`
-11. ADD PRESSURE TO A PINNED PIECE WITH THE LEAST VALUABLE PIECE AVAILABLE. The pawn first, the queen last. `[C7 RC]`
-12. MIND UNPROTECTED PIECES. Keep a list of the loose pieces of both sides after every move. `[C7 RC]`
-13. COUNT ONLY REAL DEFENDERS. A piece that is pinned, or that is tied to the defence of a mate, is not a defender. `[C7 RC]`
-14. MIND THE PAWN STRUCTURE. Name the weak pawns: isolated, doubled, backward, and the passed pawns of both sides. `[C7 RC]`
-15. A TIED-DOWN OPPONENT IS A SUCCESS. A defended focal square that keeps his pieces passive is worth as much as a pawn. `[C7 RC]`
-16. DRIVE AWAY INTRUDERS AT ONCE. A piece of his in your camp is a focal square waiting to be made. Kick it out before you start your own plan. `[C7 RC]`
-17. INFILTRATE WITH THE ROOKS. Open file first, then the seventh rank. Two rooks on the seventh win; one rook ties the defence down. `[C7 RC]`
-18. NEVER PUT YOUR QUEEN ON THE SAME LINE AS AN ENEMY ROOK OR BISHOP. It is safe now and it will not stay safe. `[C7 RC]`
-19. DO NOT LET TWO OF YOUR PIECES STAND ON ONE LINE OR DIAGONAL of an enemy long-range piece. That is a fork and a skewer in one. `[C7 RC]`
-20. CONVERT BY TRADING DOWN when you are ahead in material. Trade pieces and keep the pawns. `[C7 RC]`
+## Five mistakes, four tests (course 7, L5X)
 
-## Process: how to apply it
+12. WHY YOU COULD NOT FORM ONE: Most players who cannot form a focal square make one of five mistakes; fix the mistake and the square appears. (1) YOU COUNTED SQUARES YOUR PIECES ONLY "SEE": a bishop on c4 looks at f7, but a piece that cannot safely go there is not an attacker; an attacker is a piece that can move onto the square, or capture on it, next move. (2) YOU CALLED ONE ATTACKER A FOCAL SQUARE: one piece is a look, not an attack; two attackers make a candidate, three make a threat. (3) YOU REPLACED AN ATTACKER INSTEAD OF ADDING ONE: if the new move takes one of your attackers off the square and puts another there, the count did not go up (rule 18: every move of the attack adds a new attacker). (4) YOU ATTACKED A SQUARE HE DEFENDS TWICE with only two attackers: two against two gains nothing; add a third attacker, or remove a defender with a pin, a deflection or a trade. (5) YOU STARTED BEFORE YOU WERE ALLOWED TO: attack needs the development lead and a safe king (rule 15); a focal square built in room one is a piece hanging in room one. `[C7 L5X]`
+13. THE FOUR TESTS A SQUARE MUST PASS: Before you call a square a focal square, it must pass all four. IT IS WORTH TAKING: it holds a piece, a pawn, or it is a mating square next to the king; a focal square on an empty square far from the king is a daydream. TWO OF YOUR PIECES CAN REACH IT IN ONE MOVE: count moves, not wishes. IT HAS FEW REAL DEFENDERS: a pinned piece, a piece tied to mate, and a piece that must guard something bigger do not defend (rule 21). TAKING IT DOES NOT COST YOU THE INITIATIVE: if cashing in means your queen leaves the attack, the square was not ready. `[C7 L5X]`
 
-1. Look at the enemy camp and pick the square next to the king or the square of a weak pawn. `[C7 L5]`
-2. Count your attackers and his defenders on that square. `[C7 L5]`
-3. Add one new attacker with a move that also does something else: a check, a threat, a capture. `[C7 L5]`
-4. Count again. When your attackers outnumber his defenders, cash in. `[C7 L5]`
-5. Before the sacrifice, look at his checks and captures. Then play it. `[C7 L5]`
+## The four-step process and the one-minute scan (course 7, L5X)
 
-## Tips
+14. THE LOOP: FIND, CONNECT, COUNT, CASH: Before every attacker, check your king, your loose pieces and his checks; if any of the three is bad, the square waits. This is L5's process made mechanical; run the same four steps every move. FIND: take each of your pieces and list the squares it attacks in his half of the board; any square on two lists is a candidate, on three it is a target. CONNECT: ask which single move puts a new piece on one of those lists; the move should also do a second job (a check, a threat, a capture or a defence); a move that only adds an attacker is slow but legal. COUNT: attackers against real defenders. CASH: when attackers outnumber defenders, take; when they do not, add one attacker or remove one defender, then count again. `[C7 L5X]`
+15. THE SCAN: HOW TO FIND YOUR FIRST FOCAL SQUARE: Use it literally in your next game; it costs one minute. Look only at the enemy king and name the three squares in front of it: for a king castled short, f7, g7 and h7; for a king castled long, a7, b7 and c7; for a king in the center, the squares around it and the open files that point at it. For each square, count the pieces you have that can attack it in one move and write the number under the square. The highest number is your focal square; if two share the highest number, you have two focal squares (see below). If every square shows one or zero, you are not ready to attack: improve a piece, open a line, or castle first. When you cannot find a focal square, run the scan on f7, g7 and h7. `[C7 L5X]`
+16. THE DRILL THAT MAKES IT AUTOMATIC: Drill on ten quiet positions (it trains the eye, not the memory): set up any position after both sides have castled; for each of your pieces, say the squares it attacks in the enemy half; put a coin on every square that two pieces attack; remove the coin from every square he defends twice; the coin left nearest his king is your focal square, write it down; play the move that adds one more attacker to it. Repeat until step five takes you under ten seconds. That speed is the point: a focal square must be seen, not searched. `[C7 L5X]`
+17. When one square has equal counts, do not add a fourth piece; remove a defender with a pin, a deflection or a trade. `[C7 L5X]`
 
-1. Send the least valuable attacker first. The queen goes in last. `[C7 L5]`
-2. A pinned piece cannot defend a second time. Count it as half a defender. `[C7 L5]`
-3. If the opponent defends the square, keep the pieces there. The defense costs him every move. `[C7 L5]`
-4. Say the square out loud in your own game. The name keeps the team together. `[C7 L5]`
-5. How to build one, and how to hold two at once, is the whole of L5X [→U182]. `[C7 L5]`
-6. Two attackers is a candidate, three is an attack, four is a mate net. `[C7 L5X]`
-7. The least valuable attacker goes first, the queen goes last (rule 19). `[C7 L5X]`
-8. A knight on g5 is worth more than a rook in the corner: it touches two focal squares in one move. `[C7 L5X]`
-9. Count his king as a defender only when it can really recapture. A king that must stay on g8 defends less than it looks. `[C7 L5X]`
-10. On an open board, equal counts are not a target, they are a trade. `[C7 L5X]`
-11. Name his square out loud. A named threat is half-defended. `[C7 L5Y]`
-12. A defender that must hold two squares is a tactic waiting to happen. `[C7 L5Y]`
-13. When his count is equal, do not relax; the next attacker breaks it. `[C7 L5Y]`
-14. Defend with a move that also improves something, or you fall behind in the race. `[C7 L5Y]`
-15. The cheapest defence is often his attacker traded, not your defender added. `[C7 L5Y]`
-16. Drive out an intruder before you start your own plan (rule 24). `[C7 L5Y]`
+## Techniques that add an attacker (course 7, L5X; each technique is a way to put a new attacker on the square: learn the first four by heart, the rest are variations)
 
-## When to use it
+18. THE TEN TECHNIQUES THAT BUILD THEM: THE KNIGHT RING. One knight can touch two or three focal squares at once. On g5 it hits f7 and h7; on f5 it hits g7 and h6; on e5 it hits f7 and d7; on d5 it hits e7 and f6. This is the fastest way to create two focal squares with one move. Safety: the knight must be defended or untouchable. A pawn on h7 can play h6 and attack g5, so park there only when the square is guarded or the tactic works if the knight is taken. `[C7 L5X]`
+19. THE BISHOP LINE. Aim a bishop at the king's ring: c4 hits f7, d3 hits h7, and a fianchetto bishop on b2 or g2 hits g7 or b7. The bishop is the cheapest long-range attacker because it never has to stand next to the target. Safety: the diagonal must stay open, and the bishop must not be tradeable for a knight without a reason (rule 72). `[C7 L5X]`
+20. THE QUEEN BATTERY. The queen is the strongest attacker and the last to join (rule 19). On h5 she hits h7 up the file and f7 down the g6 diagonal. Put her behind the pieces, never in front of them. Safety: never put the queen on the same line as an enemy rook or bishop (rule 26; RC: it is safe now and it will not stay safe). A queen in front of the attack is a target, not an attacker. `[C7 L5X, C7 RC]`
+21. THE PAWN LEVER. A pawn push is the cheapest way to add an attacker and open a line. f4-f5, g4-g5 and h4-h5 attack the king's cover; e4-e5 and d4-d5 do the same in the center. Safety: a pawn push leaves a square behind. Check his checks first (L12), and never push the pawn that guards your own king. `[C7 L5X]`
+22. THE ROOK LIFT. A rook travels along its own ranks to join the attack: e1-e3-g3 or h3, or a1-c1-c3. It becomes the third attacker on g7 or h7. Safety: before the last rook leaves the first rank, give your king air (L4, L12). A back-rank mate ends more attacks than a good defence does. Infiltrate with the rooks (RC): open file first, then the seventh rank; two rooks on the seventh win, one rook ties the defence down. `[C7 L5X, C7 RC]`
+23. THE TRANSFER. A piece takes two or three quiet moves to reach the attack: b1-d2-f1-g3, b1-c3-e2-g3, c1-g5, d1-e2-h5. Each move of the route should threaten something or defend something. Safety: a long route warns him. Check that he cannot use the time to open the center or start his own attack. `[C7 L5X]`
+24. THE PIN AS A FREE ATTACKER. A pinned defender counts as zero. If his knight on f6 is pinned, h7 loses a defender and your third attacker is suddenly enough. Safety: a pin is real only when the pinned piece cannot move usefully. A relative pin can be broken by a counterattack on the pinning piece. `[C7 L5X]`
+25. DEFLECT THE DEFENDER. When a piece guards the focal square, attack that piece or the bigger thing it guards. When it leaves, the square loses a defender. This is how one focal square becomes two (rules 74 and 75). Safety: a deflection that costs you more than the square is worth is not a deflection, it is a trade you chose badly. `[C7 L5X]`
+26. THE WEAK-PAWN FOCAL SQUARE. Not every focal square is near a king. An isolated, doubled or backward pawn, and the hole in front of it, is a focal square too. Two pieces on it and one defender wins the pawn without opening your own king. Safety: support the piece that blockades the hole with a pawn or a bishop, or he kicks it away with a pawn and the square is gone. Mind the pawn structure (RC): name the weak pawns (isolated, doubled, backward) and the passed pawns of both sides. `[C7 L5X, C7 RC]`
+27. THE FORK CUE. Two of his pieces one file apart, or a knight's move apart, point at the square between them. That square is the focal square and the fork is the cash (rule 69). Safety: the forking square must not be guarded. Check the defenders of that square before the piece lands on it. Do not let two of your pieces stand on one line or diagonal of an enemy long-range piece: that is a fork and a skewer in one (RC). `[C7 L5X, C7 RC]`
 
-1. When your opponent leaves a knight or a bishop undefended near his king, look for the square that both it and the king touch. `[C7 L5]`
-2. When your attack needs speed, put the second piece on the focal square with check rather than on a quiet square. `[C7 L5]`
-3. When you have three attackers and he has two defenders, do not look for a better plan. Take. `[C7 L5]`
-4. When you cannot find a focal square, run the scan on f7, g7 and h7. `[C7 L5X]`
-5. When one square has equal counts, do not add a fourth piece; remove a defender with a pin, a deflection or a trade. `[C7 L5X]`
-6. When he defends one of your two squares, count the other at once. The defender can only stand on one. `[C7 L5X]`
-7. When he plays a second piece to one wing, scan that wing before your next move. `[C7 L5Y]`
-8. When your defender is the only guard of two squares, add a second guard or trade the attacker. `[C7 L5Y]`
-9. When you cannot defend a square, look for the counterattack that is faster. `[C7 L5Y]`
+## Two focal squares at once (course 7, L5X)
 
-## Limits, exceptions and contrary cases
+28. MULTIPLE FOCAL SQUARES: THE TWO-WEAKNESS ENGINE: You do not need five focal squares. You need two that he cannot defend at the same time. Two are enough to win a piece; three make a mating net; more than three usually means you have not chosen. The engine is one piece that attacks two squares at once; learn the set: a knight on g5 attacks f7 and h7; a queen on h5 attacks h7, f7 and e8; a knight on f5 attacks g7 and h6; a knight on e5 attacks f7, d7 and g6; a bishop on b2 attacks g7 and h8; a rook on the f-file attacks f7 and f8 once the f-pawn has left. `[C7 L5X]`
+29. Build the pair in four steps: put one piece on a square that touches two targets, the knight on g5; put a second piece on the more dangerous target, and a third on the other, so that now he must answer both; when he defends one square, the defender has left the other, so count again: the second square is now under-defended; cash on the square where your count is higher, never on the square that still has equal defenders. When he defends one of your two squares, count the other at once: the defender can only stand on one. `[C7 L5X]`
+30. THE SWITCH. The defender tells you where to attack. If he covers f7, hit h7; if he plays g6 to stop the queen, the f7 diagonal and the h6 square open; if his queen leaves the queenside to defend the king, the weak pawn on b7 becomes the second focal square. Do not repeat an attack that has already failed; change targets (L15, tip 4). `[C7 L5X]`
+31. THE DECISION RULE. With two focal squares, cash the one that is (a) closest to his king, (b) defended by the fewest real defenders, and (c) forced when you take. If none of them is forced, add one more attacker instead of guessing. `[C7 L5X]`
 
-1. The count lies when one of your attackers is pinned or can be deflected, and it lies when the defenders include a king that can step away. Against a king that has no cover, a direct check often wins before the team is complete, so do not build a focal square when a mate in one is on the board. `[C7 L5]`
-2. The count is a map, not the terrain. A pinned attacker, an overloaded defender, or a king that cannot leave all change the number, and sometimes a simple check or capture wins before the square is complete (L5 [→U182] contrary). Build the square when the position is quiet; do not build it while a tactic is on the board. Reading the square he builds against you is the other half of the job, and it is L5Y [→U182]. `[C7 L5X]`
-3. Defence can be overdone. A player who only defends loses the initiative; sometimes the correct answer is to ignore his square and attack faster (rule 77). And a defence that weakens a pawn or a square can create the next threat: count the tempos, then choose. Not every two-attacker square is a real threat either. If his attackers are pinned or his follow-up is slow, you may have time to finish your own plan. `[C7 L5Y]`
+## Six safety questions (course 7, L5X)
 
-## Extended material
+32. THE SAFETY GATE: SIX QUESTIONS BEFORE YOU TOUCH THE PIECE: A focal square built unsafely loses faster than a slow attack. Ask these six in order, once before you add the third attacker and again before you cash. (1) IS MY KING SAFE? Castled, or the center closed, and he has no check; if he has a check, it comes first (L12). (2) IS MY ATTACKER LOOSE? A piece you add to the attack that nothing defends is a piece he can take; defend it, or check that taking it loses to a tactic (rule 20); mind unprotected pieces: keep a list of the loose pieces of both sides after every move (RC). (3) IS MY ATTACKER PINNED OR TIED DOWN? A pinned attacker does not count; count your own pieces by the same rule you use for his (rule 21). (4) CAN HE DEFEND THE SQUARE AGAIN? If his next move adds a defender, the count goes back to level; have the answer ready before you commit. (5) WHAT IS THE FOLLOW-UP? After the capture or sacrifice, is his reply forced? A sacrifice with no forced follow-up is a piece given away. (6) WHAT IS HIS COUNTER? His checks, then his captures, then his threats, in the L6 order; if any of them is faster than your attack, stop. `[C7 L5X, C7 RC]`
 
-### The Short Version (Memorize This) (C7 L5X)
+## Defending against the focal square (course 7, L5Y)
 
-1. Pick a square next to his king that you can hit twice.
-2. Add one new attacker every move; do not replace an old one.
-3. Count your attackers against his real defenders.
-4. If the count is not higher, remove a defender instead of adding.
-5. Before every attacker, check your king, your loose pieces and his checks. If any of the three is bad, the square waits.
+33. THE ONE SENTENCE THAT SAVES THE GAME: Before every quiet move, name the square he attacks twice. If you cannot name it, you have not looked at his side of the board; a focal square you do not see is the one that mates you. Name his square out loud: a named threat is half-defended. `[C7 L5Y]`
+34. THE MIRROR SCAN: FIND HIS SQUARE IN ONE MINUTE: Run L5X's scan from his side of the board. Look at your own king and name your ring squares: f2, g2 and h2 for a king castled short, a2, b2 and c2 for a king castled long, and the squares around it while the king is still in the center. Take each of his pieces and list the squares it attacks in your half; any square on two of his lists is his candidate, on three it is a threat now. Subtract your real defenders (a pinned defender, a defender tied to mate, and a defender that must guard something bigger do not count, rule 21). The square where his count is higher than your defence is the danger square; say its name out loud. Do the same for your weak pawns and loose pieces: his focal square does not have to be near your king. `[C7 L5Y]`
+35. WHAT TELLS YOU HE IS BUILDING ONE: A focal square is rarely announced; it is assembled. Treat these as triggers, and stop to scan when one appears (rule 39): he moves a second piece toward the same wing (then scan that wing before your next move); a knight arrives on the ring, or a bishop takes the diagonal to it; his queen comes to the file or diagonal of your king; he opens a file or a diagonal with a pawn break; one of your defenders moves away from a square it was guarding; a transition (he castles, trades queens, or wins material, L11); a piece of his stands in your camp, which is a focal-square seed: drive it out at once (rule 24, L8; RC: drive away intruders at once, a piece of his in your camp is a focal square waiting to be made, kick it out before you start your own plan). `[C7 L5Y, C7 RC]`
+36. DEFENCE IS THE SAME COUNT, BACKWARDS: You already know the arithmetic; on defence it reads: HIS ATTACKERS against YOUR REAL DEFENDERS on the square. Count a defender only if it can recapture on the square without losing more than the exchange. Your king counts as a defender only when it really guards the square and can take back safely. A defender that guards two attacked squares is not two defenders: it is overloaded, and the tactic attacks the second square (rule 75); a defender that must hold two squares is a tactic waiting to happen; when your defender is the only guard of two squares, add a second guard or trade the attacker. When his count equals yours, he cannot win the square by force yet, but the next attacker he adds breaks it: do not relax on an equal count. When his count is higher, the square is already lost unless you change the count this move: add a defender, remove an attacker, or block. `[C7 L5Y]`
+37. THE ELEVEN DEFENSIVE TECHNIQUES: Defensive methods; each changes the count on his focal square, and you should prefer the one that also improves your position (defend with a move that also improves something, or you fall behind in the race: a move spent only on defence falls behind in the race). ADD THE SECOND DEFENDER: put one more piece on the square so his count is no longer higher, preferring a defender that also develops, connects the rooks, or guards a second weakness (Re8, Qe7, Nf6, Bd6, Kf8); safety: the new defender must be real, and must not be overloaded by a second target. REMOVE AN ATTACKER: trade it, pin it, attack it, or drive it away, so three attackers become two and the square holds; safety: do not trade one of your defenders to do it; check the value (the cheapest defence is often his attacker traded, not your defender added). UNPIN OR UNOVERLOAD YOUR DEFENDER: a pinned defender counts as zero; move the piece behind it, break the pin, or add help to the defender that guards two squares; safety: moving the pinned piece may open the line it was blocking, so verify before you move it. `[C7 L5Y]`
+38. BLOCK THE LINE: put a pawn or a piece in the path of his long-range attacker so it no longer sees the focal square: f6 blocks a bishop on the long diagonal, g6 blocks a queen's diagonal, a piece on the file blocks a rook; safety: a block leaves a hole, so check that the hole is not his next focal square, and that the blocking pawn is defended. OCCUPY OR CONTROL THE SQUARE: if the focal square is an empty square he wants to use, put a piece on it or control it so his piece cannot land (an outpost knight and a pawn on the hole are the same idea in two forms); safety: the occupying piece must be defended, or he trades it off and the square opens again. GIVE THE KING AIR: against a mating square, make luft or a flight square before the attack lands (h3, g3, or a king step to f8); safety: push the pawn only when it opens no diagonal to your king; a flight square that opens a check is not a flight square. `[C7 L5Y]`
+39. THE PROPHYLACTIC MOVE: play the defensive move before he commits, on a move where it also improves something (h6, a6, Re8, Kf8, or a rook to the file he wants); the best defence is made one move early; safety: prophylaxis that weakens a pawn or a square creates the next focal square, so weigh the cure against the disease. COUNTERATTACK IN THE CENTER OR ON THE OTHER WING: if his attack is slower than yours, you do not have to defend: open the center, attack his king, or make your own focal square; an attack that must answer a counterattack loses a tempo; safety: count the tempos honestly, since a counterattack that is one move slow is a loss, not a defence (rule 15); when you cannot defend a square, look for the counterattack that is faster. STRIKE THE BASE: attack the pawn or piece that supports his attackers, or the outpost that anchors them, and the attack comes down without your touching the focal square; safety: the base is often defended, so count before you take it, and do not leave your own king open to do it. `[C7 L5Y]`
+40. TRADE THE KEY ATTACKER: on defence the trade rule flips, every attacker he trades is a gain for you, the opposite of rule 60; offer the trade of his queen, or of the bishop aimed at your king, even at a small cost; safety: do not trade into a losing ending, and do not remove your last defender of the square (L10). GIVE UP THE PAWN TO LIFT THE SIEGE: sometimes the cheapest defence is to let the weak pawn go and consolidate, since a pawn is cheaper than a piece or the king; give it at the moment it disarms the attack, not before; safety: only when the pawn is not a passed pawn and the attack truly ends with it; a pawn given to a continuing attack is a pawn wasted. `[C7 L5Y]`
+41. WHEN HE BUILDS TWO FOCAL SQUARES: Against two squares: L5X teaches him to hold two squares against you, so on defence you must answer the second square too, or he switches and you have defended the wrong one. COUNT BOTH: a defence that covers one square and ignores the other is not a defence; it is half a move. FIND THE SHARED ATTACKER: one piece of his often attacks both squares; trade or drive away that piece and both threats fall together. PREFER THE MOVE THAT COVERS BOTH: a piece that really guards both squares is worth more than two separate defenders, but check that he cannot overload it. IF YOU CANNOT COVER BOTH, CHOOSE: give up the square that costs a pawn, hold the one that costs the king (losing a pawn is a game; losing the king is a result). OR BREAK THE ATTACK AT ITS SOURCE: a counterattack in the center can make both of his focal squares irrelevant. `[C7 L5Y]`
+42. VERIFY THE DEFENCE BEFORE YOU PLAY IT: A defensive move can lose the game as easily as an attacking one; after you choose it, recount before you let go. Recount the square: is his count still higher after your move? Is your new defender real: not pinned, not overloaded, not loose? Did the move create a second focal square somewhere else? What is his most forcing reply: checks, then captures, then threats (L6)? Can he simply switch to the other square (L5X)? Does the move leave another weakness undefended? If any answer is bad, the defence is not finished. `[C7 L5Y]`
+43. THE DRILL: DEFEND IN YOUR HEAD: Defence drill: take any position where you are the defender; name your king's ring squares; for each enemy piece, say the ring square it attacks; put a coin on every ring square hit twice; say which coin is not covered by a real defender; play the move that changes that count. Do it for five minutes before each game: the scan is the skill. `[C7 L5Y]`
+44. Limit: defence can be overdone. A player who only defends loses the initiative; sometimes the correct answer is to ignore his square and attack faster (rule 77). And a defence that weakens a pawn or a square can create the next threat: count the tempos, then choose. Not every two-attacker square is a real threat either: if his attackers are pinned or his follow-up is slow, you may have time to finish your own plan. `[C7 L5Y]`
 
-### Why You Could Not Form One (C7 L5X)
+## Rules card (course 7, RC): converting
 
-- Most players who cannot form a focal square make one of five mistakes. Fix the mistake and the square appears.
-1. YOU COUNTED SQUARES YOUR PIECES ONLY "SEE." A bishop on c4 looks at f7, but a piece that cannot safely go there is not an attacker. An attacker is a piece that can move onto the square, or capture on it, next move.
-2. YOU CALLED ONE ATTACKER A FOCAL SQUARE. One piece is a look, not an attack. Two attackers make a candidate; three make a threat.
-3. YOU REPLACED AN ATTACKER INSTEAD OF ADDING ONE. If the new move takes one of your attackers off the square and puts another there, the count did not go up. Rule 18: every move of the attack adds a new attacker.
-4. YOU ATTACKED A SQUARE HE DEFENDS TWICE with only two attackers. Two against two gains nothing. Add a third attacker, or remove a defender with a pin, a deflection or a trade.
-5. YOU STARTED BEFORE YOU WERE ALLOWED TO. Attack needs the development lead and a safe king (rule 15). A focal square built in room one is a piece hanging in room one.
-
-### The Four Tests A Square Must Pass (C7 L5X)
-
-- Before you call a square a focal square, it must pass all four.
-1. IT IS WORTH TAKING. It holds a piece, a pawn, or it is a mating square next to the king. A focal square on an empty square far from the king is a daydream.
-2. TWO OF YOUR PIECES CAN REACH IT IN ONE MOVE. Count moves, not wishes.
-3. IT HAS FEW REAL DEFENDERS. A pinned piece, a piece tied to mate, and a piece that must guard something bigger do not defend (rule 21).
-4. TAKING IT DOES NOT COST YOU THE INITIATIVE. If cashing in means your queen leaves the attack, the square was not ready.
-
-### The Loop: Find, Connect, Count, Cash (C7 L5X)
-
-- This is L5 [→U182]'s process made mechanical. Run the same four steps every move.
-1. FIND. Take each of your pieces and list the squares it attacks in his half of the board. Any square on two lists is a candidate; on three it is a target.
-2. CONNECT. Ask which single move puts a new piece on one of those lists. The move should also do a second job: a check, a threat, a capture or a defence. A move that only adds an attacker is slow but legal.
-3. COUNT. Attackers against real defenders. Count his king only when it can really recapture. Subtract pinned and overloaded pieces.
-4. CASH. When attackers outnumber defenders, take. When they do not, add one attacker or remove one defender, then count again.
-
-### The Scan: How To Find Your First Focal Square (C7 L5X)
-
-- Use this literally in your next game. It costs one minute.
-1. Look only at the enemy king. Name the three squares in front of it: for a king castled short, f7, g7 and h7; for a king castled long, a7, b7 and c7; for a king in the center, the squares around it and the open files that point at it.
-2. For each square, count the pieces you have that can attack it in one move. Write the number under the square.
-3. The highest number is your focal square. If two share the highest number, you have two focal squares: see the next part.
-4. If every square shows one or zero, you are not ready to attack. Improve a piece, open a line, or castle first.
-
-### The Ten Techniques That Build Them (C7 L5X)
-
-- Each technique is a way to put a new attacker on the square. Learn the first four by heart; the rest are variations.
-1. THE KNIGHT RING. One knight can touch two or three focal squares at once. On g5 it hits f7 and h7; on f5 it hits g7 and h6; on e5 it hits f7 and d7; on d5 it hits e7 and f6. This is the fastest way to create two focal squares with one move. Safety: the knight must be defended or untouchable. A pawn on h7 can play h6 and attack g5, so park there only when the square is guarded or the tactic works if the knight is taken.
-2. THE BISHOP LINE. Aim a bishop at the king's ring: c4 hits f7, d3 hits h7, and a fianchetto bishop on b2 or g2 hits g7 or b7. The bishop is the cheapest long-range attacker because it never has to stand next to the target. Safety: the diagonal must stay open, and the bishop must not be tradeable for a knight without a reason (rule 72).
-3. THE QUEEN BATTERY. The queen is the strongest attacker and the last to join (rule 19). On h5 she hits h7 up the file and f7 down the g6 diagonal. Put her behind the pieces, never in front of them. Safety: never put the queen on the same line as an enemy rook or bishop (rule 26). A queen in front of the attack is a target, not an attacker.
-4. THE PAWN LEVER. A pawn push is the cheapest way to add an attacker and open a line. f4-f5, g4-g5 and h4-h5 attack the king's cover; e4-e5 and d4-d5 do the same in the center. Safety: a pawn push leaves a square behind. Check his checks first (L12 [→U024]), and never push the pawn that guards your own king.
-5. THE ROOK LIFT. A rook travels along its own ranks to join the attack: e1-e3-g3 or h3, or a1-c1-c3. It becomes the third attacker on g7 or h7. Safety: before the last rook leaves the first rank, give your king air (L4 [→U149], L12 [→U024]). A back-rank mate ends more attacks than a good defence does.
-6. THE TRANSFER. A piece takes two or three quiet moves to reach the attack: b1-d2-f1-g3, b1-c3-e2-g3, c1-g5, d1-e2-h5. Each move of the route should threaten something or defend something. Safety: a long route warns him. Check that he cannot use the time to open the center or start his own attack.
-7. THE PIN AS A FREE ATTACKER. A pinned defender counts as zero. If his knight on f6 is pinned, h7 loses a defender and your third attacker is suddenly enough. Safety: a pin is real only when the pinned piece cannot move usefully. A relative pin can be broken by a counterattack on the pinning piece.
-8. DEFLECT THE DEFENDER. When a piece guards the focal square, attack that piece or the bigger thing it guards. When it leaves, the square loses a defender. This is how one focal square becomes two (rules 74 and 75). Safety: a deflection that costs you more than the square is worth is not a deflection, it is a trade you chose badly.
-9. THE WEAK-PAWN FOCAL SQUARE. Not every focal square is near a king. An isolated, doubled or backward pawn, and the hole in front of it, is a focal square too. Two pieces on it and one defender wins the pawn without opening your own king. Safety: support the piece that blockades the hole with a pawn or a bishop, or he kicks it away with a pawn and the square is gone.
-10. THE FORK CUE. Two of his pieces one file apart, or a knight's move apart, point at the square between them. That square is the focal square and the fork is the cash (rule 69). Safety: the forking square must not be guarded. Check the defenders of that square before the piece lands on it.
-
-### Multiple Focal Squares: The Two-Weakness Engine (C7 L5X)
-
-- You do not need five focal squares. You need two that he cannot defend at the same time. Two are enough to win a piece; three make a mating net; more than three usually means you have not chosen.
-- The engine is one piece that attacks two squares at once. Learn the set:
-- A knight on g5 attacks f7 and h7.
-- A queen on h5 attacks h7, f7 and e8.
-- A knight on f5 attacks g7 and h6.
-- A knight on e5 attacks f7, d7 and g6.
-- A bishop on b2 attacks g7 and h8.
-- A rook on the f-file attacks f7 and f8 once the f-pawn has left.
-- Build the pair in four steps:
-1. Put one piece on a square that touches two targets, the knight on g5.
-2. Put a second piece on the more dangerous target, and a third on the other. Now he must answer both.
-3. When he defends one square, the defender has left the other. Count again: the second square is now under-defended.
-4. Cash on the square where your count is higher. Never cash on the square that still has equal defenders.
-- THE SWITCH. The defender tells you where to attack. If he covers f7, hit h7; if he plays g6 to stop the queen, the f7 diagonal and the h6 square open; if his queen leaves the queenside to defend the king, the weak pawn on b7 becomes the second focal square. Do not repeat an attack that has already failed; change targets (L15 [→U107], tip 4).
-- THE DECISION RULE. With two focal squares, cash the one that is (a) closest to his king, (b) defended by the fewest real defenders, and (c) forced when you take. If none of them is forced, add one more attacker instead of guessing.
-
-### The Safety Gate: Six Questions Before You Touch The Piece (C7 L5X)
-
-- A focal square built unsafely loses faster than a slow attack. Ask these six in order, once before you add the third attacker and again before you cash.
-1. IS MY KING SAFE? Castled, or the center closed, and he has no check. If he has a check, it comes first (L12 [→U024]).
-2. IS MY ATTACKER LOOSE? A piece you add to the attack that nothing defends is a piece he can take. Defend it, or check that taking it loses to a tactic (rule 20).
-3. IS MY ATTACKER PINNED OR TIED DOWN? A pinned attacker does not count. Count your own pieces by the same rule you use for his (rule 21).
-4. CAN HE DEFEND THE SQUARE AGAIN? If his next move adds a defender, the count goes back to level. Have the answer ready before you commit.
-5. WHAT IS THE FOLLOW-UP? After the capture or sacrifice, is his reply forced? A sacrifice with no forced follow-up is a piece given away.
-6. WHAT IS HIS COUNTER? His checks, then his captures, then his threats, in the L6 [→U024] order. If any of them is faster than your attack, stop.
-
-### The Drill That Makes It Automatic (C7 L5X)
-
-- Do this on ten quiet positions. It trains the eye, not the memory.
-1. Set up any position after both sides have castled.
-2. For each of your pieces, say the squares it attacks in the enemy half.
-3. Put a coin on every square that two pieces attack.
-4. Remove the coin from every square he defends twice.
-5. The coin left nearest his king is your focal square. Write it down.
-6. Play the move that adds one more attacker to it. Repeat until step five takes you under ten seconds. That speed is the point: a focal square must be seen, not searched.
-
-### The One Sentence That Saves The Game (C7 L5Y)
-
-- Before every quiet move, name the square he attacks twice. If you cannot name it, you have not looked at his side of the board. A focal square you do not see is the one that mates you.
-
-### The Mirror Scan: Find His Square In One Minute (C7 L5Y)
-
-- Run L5X [→U182]'s scan from his side of the board.
-1. Look at your own king. Name your ring squares: f2, g2 and h2 for a king castled short, a2, b2 and c2 for a king castled long, and the squares around it while the king is still in the center.
-2. Take each of his pieces and list the squares it attacks in your half.
-3. Any square on two of his lists is his candidate. On three it is a threat now.
-4. Subtract your real defenders. A pinned defender, a defender tied to mate, and a defender that must guard something bigger do not count (rule 21).
-5. The square where his count is higher than your defence is the danger square. Say its name out loud.
-6. Do the same for your weak pawns and loose pieces. His focal square does not have to be near your king.
-
-### What Tells You He Is Building One (C7 L5Y)
-
-- A focal square is rarely announced; it is assembled. Treat these as triggers, and stop to scan when one appears (rule 39).
-1. He moves a second piece toward the same wing.
-2. A knight arrives on the ring, or a bishop takes the diagonal to it.
-3. His queen comes to the file or diagonal of your king.
-4. He opens a file or a diagonal with a pawn break.
-5. One of your defenders moves away from a square it was guarding.
-6. A transition: he castles, trades queens, or wins material (L11 [→U118]).
-7. A piece of his stands in your camp. That is a focal-square seed; drive it out at once (rule 24, L8 [→U023]).
-
-### Defence Is The Same Count, Backwards (C7 L5Y)
-
-- You already know the arithmetic. On defence it reads like this.
-- HIS ATTACKERS against YOUR REAL DEFENDERS on the square.
-- Count a defender only if it can recapture on the square without losing more than the exchange.
-- Your king counts as a defender only when it really guards the square and can take back safely.
-- A defender that guards two attacked squares is not two defenders. It is overloaded, and the tactic attacks the second square (rule 75).
-- When his count equals yours, he cannot win the square by force yet, but the next attacker he adds breaks it. Do not relax on an equal count.
-- When his count is higher, the square is already lost unless you change the count this move: add a defender, remove an attacker, or block.
-
-### The Eleven Defensive Techniques (C7 L5Y)
-
-- Each one changes the count on his focal square. Prefer the one that also improves your position: a move spent only on defence falls behind in the race.
-1. ADD THE SECOND DEFENDER. Put one more piece on the square so his count is no longer higher. Prefer a defender that also develops, connects the rooks, or guards a second weakness: Re8, Qe7, Nf6, Bd6, Kf8. Safety: the new defender must be real, and it must not be overloaded by a second target.
-2. REMOVE AN ATTACKER. Take one of his attackers off the board or off the line: trade it, pin it, attack it, or drive it away. Three attackers become two and the square holds. Safety: do not trade one of your defenders to do it; check the value.
-3. UNPIN OR UNOVERLOAD YOUR DEFENDER. A pinned defender counts as zero. Move the piece behind it, break the pin, or add help to the defender that guards two squares. Safety: moving the pinned piece may open the line it was blocking. Verify before you move it.
-4. BLOCK THE LINE. Put a pawn or a piece in the path of his long-range attacker so it no longer sees the focal square. f6 blocks a bishop on the long diagonal, g6 blocks a queen's diagonal, a piece on the file blocks a rook. Safety: a block leaves a hole. Check that the hole is not his next focal square, and that the blocking pawn is defended.
-5. OCCUPY OR CONTROL THE SQUARE. If the focal square is an empty square he wants to use, put a piece on it or control it so his piece cannot land. An outpost knight and a pawn on the hole are the same idea in two forms. Safety: the occupying piece must be defended, or he trades it off and the square opens again.
-6. GIVE THE KING AIR. Against a mating square, make luft or a flight square before the attack lands: h3, g3, or a king step to f8. Safety: push the pawn only when it opens no diagonal to your king. A flight square that opens a check is not a flight square.
-7. THE PROPHYLACTIC MOVE. Play the defensive move before he commits, on a move where it also improves something: h6, a6, Re8, Kf8, or a rook to the file he wants. The best defence is made one move early. Safety: prophylaxis that weakens a pawn or a square creates the next focal square. Weigh the cure against the disease.
-8. COUNTERATTACK IN THE CENTER OR ON THE OTHER WING. If his attack is slower than yours, you do not have to defend: open the center, attack his king, or make your own focal square. An attack that must answer a counterattack loses a tempo. Safety: count the tempos honestly. A counterattack that is one move slow is a loss, not a defence (rule 15).
-9. STRIKE THE BASE. Attack the pawn or piece that supports his attackers, or the outpost that anchors them. Remove the base and the attack comes down without your touching the focal square. Safety: the base is often defended. Count before you take it, and do not leave your own king open to do it.
-10. TRADE THE KEY ATTACKER. On defence the trade rule flips: every attacker he trades is a gain for you, the opposite of rule 60. Offer the trade of his queen, or of the bishop aimed at your king, even at a small cost. Safety: do not trade into a losing ending, and do not remove your last defender of the square (L10 [→U157]).
-11. GIVE UP THE PAWN TO LIFT THE SIEGE. Sometimes the cheapest defence is to let the weak pawn go and consolidate: a pawn is cheaper than a piece or the king. Give it at the moment it disarms the attack, not before. Safety: only when the pawn is not a passed pawn and the attack truly ends with it. A pawn given to a continuing attack is a pawn wasted.
-
-### When He Builds Two Focal Squares (C7 L5Y)
-
-- L5X [→U182] teaches him to hold two squares against you. On defence you must answer the second square too, or he switches and you have defended the wrong one.
-1. COUNT BOTH. A defence that covers one square and ignores the other is not a defence; it is half a move.
-2. FIND THE SHARED ATTACKER. One piece of his often attacks both squares. Trade or drive away that piece and both threats fall together.
-3. PREFER THE MOVE THAT COVERS BOTH. A piece that really guards both squares is worth more than two separate defenders, but check that he cannot overload it.
-4. IF YOU CANNOT COVER BOTH, CHOOSE. Give up the square that costs a pawn, hold the one that costs the king. Losing a pawn is a game; losing the king is a result.
-5. OR BREAK THE ATTACK AT ITS SOURCE. A counterattack in the center can make both of his focal squares irrelevant.
-
-### Verify The Defence Before You Play It (C7 L5Y)
-
-- A defensive move can lose the game as easily as an attacking one. After you choose it, recount before you let go.
-1. Recount the square: is his count still higher after your move?
-2. Is your new defender real: not pinned, not overloaded, not loose?
-3. Did the move create a second focal square somewhere else?
-4. What is his most forcing reply: checks, then captures, then threats (L6 [→U024])?
-5. Can he simply switch to the other square (L5X [→U182])?
-6. Does the move leave another weakness undefended? If any answer is bad, the defence is not finished.
-
-### The Drill: Defend In Your Head (C7 L5Y)
-
-1. Take any position where you are the defender.
-2. Name your king's ring squares.
-3. For each enemy piece, say the ring square it attacks.
-4. Put a coin on every ring square hit twice.
-5. Say which coin is not covered by a real defender.
-6. Play the move that changes that count. Do it for five minutes before each game. The scan is the skill.
+45. CONVERT BY TRADING DOWN when you are ahead in material: trade pieces and keep the pawns. `[C7 RC]`
 
 ## Examples
 

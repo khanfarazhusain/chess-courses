@@ -6,49 +6,12 @@
 
 **Merges 1 source lesson:** C5 L237 *Reti'S Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The queen is given on d8. `[C5 L237]`
-- The bishop checks with discovery. `[C5 L237]`
-- Double check forces the king to move. `[C5 L237]`
-- The bishop mates on d8. `[C5 L237]`
-- It came from a real game. `[C5 L237]`
-- The game made the pattern. `[C5 L237]`
-- Check every check. `[C5 L237]`
+## Reti's mate
 
-## The concept, point by point
-
-1. THE QUEEN IS GIVEN ON D8. The sacrifice pulls the king out. `[C5 L237]`
-2. THE BISHOP CHECKS WITH DISCOVERY. The rook behind it gives the second check. `[C5 L237]`
-3. DOUBLE CHECK FORCES THE KING TO MOVE. He cannot block both lines. `[C5 L237]`
-4. THE BISHOP MATES ON D8. It mates with the rook's support. `[C5 L237]`
-5. IT CAME FROM A REAL GAME. Reti beat Tartakower with it in Vienna. `[C5 L237]`
-6. THE GAME MADE THE PATTERN. Some games create the names. `[C5 L237]`
-7. CHECK EVERY CHECK. The forcing moves show the way. `[C5 L237]`
-
-## Process: how to apply it
-
-1. Sacrifice the queen to pull the king. `[C5 L237]`
-2. Give double check with the bishop. `[C5 L237]`
-3. Drive the king to the mating square. `[C5 L237]`
-4. Mate with the bishop. `[C5 L237]`
-
-## Tips
-
-1. Look for a queen sacrifice that opens a line. `[C5 L237]`
-2. Check if your bishop can give double check. `[C5 L237]`
-3. Keep the rook behind the bishop. `[C5 L237]`
-
-## When to use it
-
-1. When his king can be pulled from the corner. `[C5 L237]`
-2. When your bishop and rook share a diagonal. `[C5 L237]`
-3. When a queen sacrifice opens the line. `[C5 L237]`
-4. When he has no piece to block. `[C5 L237]`
-
-## Limits, exceptions and contrary cases
-
-1. The sacrifice fails when his king can stay put. Count his legal squares after the queen goes. `[C5 L237]`
+1. The queen is given on d8: the sacrifice pulls the king out. The bishop checks with discovery and the rook behind it gives the second check: a double check forces the king to move, since he cannot block both lines, and the bishop mates on d8 with the rook's support. It came from a real game: Reti beat Tartakower with it in Vienna, and some games create the names. Check every check: the forcing moves show the way. `[C5 L237]`
+2. Procedure: look for a queen sacrifice that opens a line and pulls the king; check if your bishop can give double check, keeping the rook behind the bishop; drive the king to the mating square; mate with the bishop. Use it when his king can be pulled from the corner, your bishop and rook share a diagonal, a queen sacrifice opens the line, and he has no piece to block. Limit: the sacrifice fails when his king can stay put; count his legal squares after the queen goes. `[C5 L237]`
 
 ## Examples
 

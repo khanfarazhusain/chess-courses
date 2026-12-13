@@ -6,78 +6,26 @@
 
 **Merges 3 source lessons:** C6 L15 *Castling Long Gives Him The Bigger Target*; C6 L24 *Speed Decides Opposite-Side Castling*; C2 L9 *Opposite Castling: Whose Volcano Erupts First*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Opposite castling makes the game a race. `[C2 L9]`
-- Every quiet move is a tempo for him. `[C2 L9]`
-- Attack with pawns, score with pieces. `[C2 L9]`
-- Attack two downsides, not one. `[C2 L9]`
-- The rook lift is the third attacker. `[C2 L9]`
+## Attacking the long-castled king (course 6, lecture 15)
 
-## The concept, point by point
+1. Castling long puts more pawns in front of the king, so the target is bigger and his plan has more squares to use. After 8.O-O-O the White king has more pawns in front of it than the Black king, and each one is a target. A king on a1 with the pawn on b2 has only b1 to go to. The back rank is a plan: a mate on c1 decides the game when his rook must stay at home. `[C6 L15]`
+2. A queen that stands in front of the castled king is a target, and the moves that hit it also gain time: 9...g5 gains time on the queen that stands on c3. Keep the tension; exchanging first does the opponent a favour. A knight on d4 or b4 works with the queen on f5, because together they take the king's squares; a knight on d4 attacks c2 and b3, the squares the White queen needs. Check every check: the knight check that takes a square wins the queen; the one that only gives check wins nothing. `[C6 L15]`
+3. Procedure: count the pawns in front of his king and pick the file or diagonal; trade the piece that defends the squares in front of it; bring the queen to the line that hits those squares; put the knight on d4 or b4, where it attacks two of them; look at the back rank before the last combination. Use it: when he castles long, count the pawns in front of him and choose the file; when his queen stands on the third rank, trade the bishop that hits it; when a knight can reach d4 with tempo, play it before the quiet move; when his rook must guard the back rank, count your checks. `[C6 L15]`
+4. Limit: castling long is not a weakness when the centre stays closed and no file opens. Then the extra pawns stand in front of the king without a target, and the king is as safe as the other one. `[C6 L15]`
 
-1. Castling long puts more pawns in front of the king, so the target is bigger and his plan has more squares to use. `[C6 L15]`
-2. A queen that stands in front of the castled king is a target, and the moves that hit it also gain time. `[C6 L15]`
-3. Keep the tension. Exchanging first does the opponent a favour. `[C6 L15]`
-4. A knight on d4 or b4 works with the queen on f5, because together they take the king's squares. `[C6 L15]`
-5. The back rank is a plan: a mate on c1 decides the game when his rook must stay at home. `[C6 L15]`
-6. Check every check. The knight check that takes a square wins the queen; the one that only gives check wins nothing. `[C6 L15]`
-7. Opposite-side castling is a race. Count the moves each attack needs, and count them before you start. `[C6 L24]`
-8. A plan can be defensive. 14...h5 would have stopped g5 and slowed White by two moves. `[C6 L24]`
-9. The second trick is the trade on f3. After Bxf3, ...g5 answers h5, and your battering ram has no target. `[C6 L24]`
-10. Open the h file with the pawn, not with the pieces: gxh6, then h5 and h6. `[C6 L24]`
-11. Bring the rook to g1 before the pawns go, so every file that opens gives you a tempo. `[C6 L24]`
-12. In a winning position, check every check, even the wild ones. Nxf7 came before the quiet moves. `[C6 L24]`
-13. OPPOSITE CASTLING MAKES THE GAME A RACE: count tempi, not material. `[C2 L9]`
-14. EVERY QUIET MOVE IS A TEMPO FOR HIM. `[C2 L9]`
-15. CHOOSE f4 OVER f3 WHEN YOU WANT THE f3 SQUARE. `[C2 L9]`
-16. ATTACK WITH PAWNS, SCORE WITH PIECES. `[C2 L9]`
-17. ATTACK TWO DOWNSIDES, NOT ONE. `[C2 L9]`
-18. THE ROOK LIFT IS THE THIRD ATTACKER. `[C2 L9]`
+## Opposite-side castling is a race (course 6, lecture 24)
 
-## Process: how to apply it
+5. Opposite-side castling is a race: count the moves each attack needs, and count them before you start. A plan can be defensive: 14...h5 would have stopped g5 and slowed White by two moves. The second trick is the trade on f3: after Bxf3, ...g5 answers h5, and your battering ram has no target. Open the h file with the pawn, not with the pieces: gxh6, then h5 and h6. Bring the rook to g1 before the pawns go, so every file that opens gives you a tempo. In a winning position, check every check, even the wild ones; Nxf7 came before the quiet moves. `[C6 L24]`
+6. Procedure: castle to the side away from his pawns; start the pawn that opens the file to his king; put the rook behind that pawn before you trade; when he finds a trick that slows you, look for the move that keeps the file open; when you are winning, calculate the checks before the quiet move. Game moves: 12.g4 starts the attack before Black can play ...h5; 15.gxh6 g6 16.Rhg1 Kh7 17.h4 opens the h file for the rook; 19.Ng5+ Kh8 20.Nce4 brings the second knight into the attack; 22.hxg6 fxg6 opens the f file for the queen on c3. Use it when you castle long and he castles short; when his queen has no square near his own king; when his h-pawn has not moved and your g-pawn has. `[C6 L24]`
+7. Limit: the race is lost when his attack needs fewer moves than yours, or when you move the pawns in front of your own king first. A slow move near your king costs two tempi, and in opposite-side castling two tempi are the game. `[C6 L24]`
 
-1. Count the pawns in front of his king and pick the file or diagonal. `[C6 L15]`
-2. Trade the piece that defends the squares in front of it. `[C6 L15]`
-3. Bring the queen to the line that hits those squares. `[C6 L15]`
-4. Put the knight on d4 or b4, where it attacks two of them. `[C6 L15]`
-5. Look at the back rank before the last combination. `[C6 L15]`
-6. Castle to the side away from his pawns. `[C6 L24]`
-7. Start the pawn that opens the file to his king. `[C6 L24]`
-8. Put the rook behind that pawn before you trade. `[C6 L24]`
-9. When he finds a trick that slows you, look for the move that keeps the file open. `[C6 L24]`
-10. When you are winning, calculate the checks before the quiet move. `[C6 L24]`
+## Opposite castling: tempi, not material (course 2, lecture 9)
 
-## Tips
-
-1. After 8.O-O-O the White king has more pawns in front of it than the Black king, and each one is a target. `[C6 L15]`
-2. 9...g5 gains time on the queen that stands on c3. `[C6 L15]`
-3. A knight on d4 attacks c2 and b3, the squares the White queen needs. `[C6 L15]`
-4. A king on a1 with the pawn on b2 has only b1 to go to. `[C6 L15]`
-5. 12.g4 starts the attack before Black can play ...h5. `[C6 L24]`
-6. 15.gxh6 g6 16.Rhg1 Kh7 17.h4 opens the h file for the rook. `[C6 L24]`
-7. 19.Ng5+ Kh8 20.Nce4 brings the second knight into the attack. `[C6 L24]`
-8. 22.hxg6 fxg6 opens the f file for the queen on c3. `[C6 L24]`
-
-## When to use it
-
-1. When he castles long, count the pawns in front of him and choose the file. `[C6 L15]`
-2. When his queen stands on the third rank, trade the bishop that hits it. `[C6 L15]`
-3. When a knight can reach d4 with tempo, play it before the quiet move. `[C6 L15]`
-4. When his rook must guard the back rank, count your checks. `[C6 L15]`
-5. When you castle long and he castles short. `[C6 L24]`
-6. When his queen has no square near his own king. `[C6 L24]`
-7. When his h-pawn has not moved and your g-pawn has. `[C6 L24]`
-8. The moment the kings go to opposite wings, count moves to the opening of a file, not pawns; if you are behind in that count, defend on the wing he must open and attack on the other. `[C2 L9]`
-9. In the open Sicilian with opposite castling, prefer f4 and keep f3 for the queen unless you need f3 for the pawn break e5. `[C2 L9]`
-10. Before capturing on g4 or g7, ask which pawn move fixes his structure: h6 and h5 are usually worth more than the capture. `[C2 L9]`
-11. On the defending side, put the king on a file he is not attacking and find the knight that can reach the attacking wing in two moves. `[C2 L9]`
-
-## Limits, exceptions and contrary cases
-
-1. Castling long is not a weakness when the centre stays closed and no file opens. Then the extra pawns stand in front of the king without a target, and the king is as safe as the other one. `[C6 L15]`
-2. The race is lost when his attack needs fewer moves than yours, or when you move the pawns in front of your own king first. A slow move near your king costs two tempi, and in opposite-side castling two tempi are the game. `[C6 L24]`
-3. The race is only a race if both attacks are real. In the Daly game the black plan with ...Nb4 was called slow and the punishment was immediate; in the Radjabov game ...a6 was the same mistake in a different position (L9 [→U191] p.2, p.14). But the attacking side has the harder job: the game's own analysis of the Radjabov game shows that after fxe4 or g4 at the wrong moment Black's ...Qxa2+ and ...Rxa2 resource turns the race round, and that ...Ra6 or ...Rb7 instead of the slow move would have left Black better (L5 [→U180] p.3). Opposite castling does not guarantee an attack; it guarantees that whoever is slower gets mated. `[C2 L9]`
+8. OPPOSITE CASTLING MAKES THE GAME A RACE: count tempi, not material. EVERY QUIET MOVE IS A TEMPO FOR HIM. CHOOSE f4 OVER f3 WHEN YOU WANT THE f3 SQUARE. ATTACK WITH PAWNS, SCORE WITH PIECES. ATTACK TWO DOWNSIDES, NOT ONE. THE ROOK LIFT IS THE THIRD ATTACKER. `[C2 L9]`
+9. The moment the kings go to opposite wings, count moves to the opening of a file, not pawns; if you are behind in that count, defend on the wing he must open and attack on the other. In the open Sicilian with opposite castling, prefer f4 and keep f3 for the queen unless you need f3 for the pawn break e5. Before capturing on g4 or g7, ask which pawn move fixes his structure: h6 and h5 are usually worth more than the capture. On the defending side, put the king on a file he is not attacking and find the knight that can reach the attacking wing in two moves. `[C2 L9]`
+10. The race is only a race if both attacks are real. In the Daly game the black plan with ...Nb4 was called slow and the punishment was immediate; in the Radjabov game ...a6 was the same mistake in a different position (L9 p.2, p.14). But the attacking side has the harder job: the game's own analysis of the Radjabov game shows that after fxe4 or g4 at the wrong moment Black's ...Qxa2+ and ...Rxa2 resource turns the race round, and that ...Ra6 or ...Rb7 instead of the slow move would have left Black better (L5 p.3). Opposite castling does not guarantee an attack; it guarantees that whoever is slower gets mated. `[C2 L9]`
 
 ## Examples
 

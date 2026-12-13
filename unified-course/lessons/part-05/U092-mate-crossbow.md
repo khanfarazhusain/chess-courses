@@ -6,34 +6,13 @@
 
 **Merges 1 source lesson:** C1 L103 *The Crossbow Mate: Queen At One Tip, Bishop At The Base*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The shape is a crossbow. `[C1 L103]`
-- The queen then controls four escape squares. `[C1 L103]`
-- The bishop at the base closes that one square. `[C1 L103]`
-- Clearing the base is often the real work. `[C1 L103]`
-- And the king can be herded. `[C1 L103]`
+## The crossbow
 
-## The concept, point by point
-
-1. THE SHAPE IS A CROSSBOW: his king sits at one tip of the bow and your queen at the other, a KNIGHT'S MOVE away from the king (L100 [→U090], L102 [→U091]). `[C1 L103]`
-2. THE QUEEN THEN CONTROLS FOUR ESCAPE SQUARES - and four is all she can do, because one square is a knight's jump from her and she does not cover it (L8 [→U009], L19 [→U022]). `[C1 L103]`
-3. THE BISHOP AT THE BASE CLOSES THAT ONE SQUARE. It can be near the bow or far along the same diagonal; if it is far, the last square needs one more helper - a second piece or his own (L49 [→U146], L31 [→U140]). `[C1 L103]`
-4. IN THE MIDDLE OF THE BOARD IT STILL WORKS, with more pieces: the king himself, a rook, a pawn can each close one square of the net (L13 [→U013], L16 [→U015]). `[C1 L103]`
-5. THE METHOD: put the queen on one tip (forcing check), he must move to the other tip, and the bishop takes the base. Two moves and a helper (L41 [→U155], L22 [→U101]). `[C1 L103]`
-6. CLEARING THE BASE IS OFTEN THE REAL WORK: a rook is given on the bishop's diagonal, and only then does the bishop arrive (L38 [→U045], L73 [→U039]). `[C1 L103]`
-7. AND THE KING CAN BE HERDED: a check that takes the last square away, then the queen moves to the tip while the bishop takes the base - the lecture's exercises are all this one rhythm (L13 [→U013], L87 [→U041]). `[C1 L103]`
-
-## When to use it
-
-1. Look for it by the count: if the queen can take a square a knight's move from his king and four of the five escapes are covered, the bishop's square is the whole problem left (L35 [→U024], L43 [→U199]). `[C1 L103]`
-2. Before the first check, decide which tip he will run to: the second tip is where your queen wants to be - work backwards from there (L43 [→U199], L87 [→U041]). `[C1 L103]`
-3. Use his own pieces as net: a pawn or rook of his closing a square is as good as your bishop (L37 [→U042], L62 [→U197]). `[C1 L103]`
-4. Practise it because it is a two-mover habit: the same count appears in middlegame attacks, not only in mated positions (L83 [→U027], L19 [→U022]). `[C1 L103]`
-
-## Limits, exceptions and contrary cases
-
-1. The crossbow fails if the fifth square is free or if his king can take the queen at the tip - count captures before the check (L17 [→U023], L34 [→U229]). And a bishop that arrives at the base without covering the escape is just a piece near the king (L49 [→U146]). `[C1 L103]`
+1. The shape is a crossbow: his king sits at one tip of the bow and your queen at the other, a knight's move from the king [L100, L102]. The queen then controls four escape squares, all she can do, since one square is a knight's jump from her and she does not cover it [L8, L19]. The bishop at the base closes that one square; it can be near the bow or far along the same diagonal, and if far the last square needs one more helper, a second piece or his own [L49, L31]. In the middle of the board it still works with more pieces: the king himself, a rook, a pawn can each close one square [L13, L16]. The method: put the queen on one tip with a forcing check, he must move to the other tip, and the bishop takes the base: two moves and a helper [L41, L22]. Clearing the base is often the real work: a rook is given on the bishop's diagonal and only then does the bishop arrive [L38, L73]. The king can be herded: a check that takes the last square away, then the queen moves to the tip while the bishop takes the base, the lecture's exercises all this one rhythm [L13, L87]. `[C1 L103]`
+2. Procedure: look for it by the count: if the queen can take a square a knight's move from his king and four of the five escapes are covered, the bishop's square is the whole problem left [L35, L43]; before the first check decide which tip he will run to, the second tip being where your queen wants to be, and work backwards [L43, L87]; use his own pieces as net, a pawn or rook of his closing a square as good as your bishop [L37, L62]; practise it as a two-mover habit, the same count appearing in middlegame attacks [L83, L19]. `[C1 L103]`
+3. Limit: the crossbow fails if the fifth square is free or his king can take the queen at the tip (count captures before the check) [L17, L34]; a bishop that arrives at the base without covering the escape is just a piece next to nothing. `[C1 L103]`
 
 ## Examples
 

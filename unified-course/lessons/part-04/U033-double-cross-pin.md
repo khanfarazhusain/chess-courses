@@ -8,118 +8,30 @@
 
 **Merges 4 source lessons:** C12 L10 *The Double Pin: Two Lines At Once*; C12 L11 *The Cross Pin: Two Directions*; C12 L12 *The Situational Pin*; C12 L13 *Test: Seven Positions On The Pin*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The move that uses both pins attacks two of the pinned pieces at once. `[C12 L10]`
-- The queen must move, and her defence of the other piece is trapped. `[C12 L10]`
-- Check the square where the defender would land. `[C12 L10]`
-- One pin in place of two wins nothing. `[C12 L10]`
-- A cross pin pins the same piece along two lines. `[C12 L11]`
-- A piece pinned in both directions cannot move at all. `[C12 L11]`
-- The cross pin is made by adding a line, not by taking. `[C12 L11]`
-- Two attackers against one defender win the piece. `[C12 L11]`
-- Several squares can give the same pin. `[C12 L11]`
-- Check the enemy's capture on your pinner. `[C12 L11]`
-- A situational pin is not a pin by the rules. `[C12 L12]`
-- The loss comes from a check or a mate that opens when the piece leaves. `[C12 L12]`
-- The threat must be worth more than the piece you attack. `[C12 L12]`
-- The follow-up line must be open. `[C12 L12]`
-- The pin can rest on mate rather than material. `[C12 L12]`
-- The defence must answer both parts. `[C12 L12]`
-- Solve a pin position by finding the closed line first. `[C12 L13]`
-- The pin is worth what the pinned piece no longer does. `[C12 L13]`
-- Take the piece the pinned pawn has stopped defending. `[C12 L13]`
-- When your attackers equal the defenders, add one more. `[C12 L13]`
-- A second line to the same piece gives the cross pin. `[C12 L13]`
-- When the held piece cannot move, plan the fork it cannot stop. `[C12 L13]`
+## Double pin
 
-## The concept, point by point
+1. A double pin is two enemy pieces pinned at once, each on its own line; two pins in one position usually mean a fork is there. The move that uses both pins attacks two of the pinned pieces at once - in course 12 one knight hits the queen and the knight held by the other pin. A pinned pawn cannot take the piece that lands on its square while the piece behind it is worth more, so a pawn that guards your landing square is safe only while it is pinned: when a pawn guards the square you want, check the pin on that pawn first. `[C12 L10]`
+2. The queen must move, and her defence of the other piece is trapped: if she recaptures on the pinned square she lands on a square a white piece holds. Check the square where the defender would land - it decides whether the fork wins a piece or only trades one. One pin in place of two wins nothing: without the second pin (course 12, Example 2) the same fork is an even trade, and the fork wins nothing when the defender can recapture safely or the second pin is only a look with nothing behind it. `[C12 L10]`
+3. Process: name every pinned enemy piece and the piece behind each; find one move that attacks two of them; check that no pinned pawn can capture your piece on its new square; find the square where the defender must land if it recaptures; take the piece that has no safe defender. `[C12 L10]`
 
-1. A DOUBLE PIN IS TWO ENEMY PIECES PINNED AT ONCE, each on its own line. `[C12 L10]`
-2. A PINNED PAWN CANNOT TAKE THE PIECE THAT LANDS ON ITS SQUARE while the piece behind it is worth more. `[C12 L10]`
-3. THE MOVE THAT USES BOTH PINS ATTACKS TWO OF THE PINNED PIECES AT ONCE. One knight hits the queen and the knight held by the other pin. `[C12 L10]`
-4. THE QUEEN MUST MOVE, AND HER DEFENCE OF THE OTHER PIECE IS TRAPPED. If she recaptures on the pinned square, she lands on a square a white piece holds. `[C12 L10]`
-5. CHECK THE SQUARE WHERE THE DEFENDER WOULD LAND. That square decides whether the fork wins a piece or only trades one. `[C12 L10]`
-6. ONE PIN IN PLACE OF TWO WINS NOTHING. Without the second pin the same fork is an even trade. `[C12 L10]`
-7. A CROSS PIN PINS THE SAME PIECE ALONG TWO LINES. One line holds it to the king, the other to the queen. `[C12 L11]`
-8. A PIECE PINNED IN BOTH DIRECTIONS CANNOT MOVE AT ALL. Every square it could reach breaks one of the two lines. `[C12 L11]`
-9. THE CROSS PIN IS MADE BY ADDING A LINE, NOT BY TAKING. The queen lands on a square that opens the second line, and the first pin is already there. `[C12 L11]`
-10. TWO ATTACKERS AGAINST ONE DEFENDER WIN THE PIECE. The pinned piece cannot run, so the count of attackers decides. `[C12 L11]`
-11. SEVERAL SQUARES CAN GIVE THE SAME PIN. Both d6 and d3 close the file, and both win the rook. `[C12 L11]`
-12. CHECK THE ENEMY'S CAPTURE ON YOUR PINNER. Taking it usually opens a line to the piece behind, and the exchange then loses. `[C12 L11]`
-13. A SITUATIONAL PIN IS NOT A PIN BY THE RULES. The piece may move legally; the move only loses more elsewhere. `[C12 L12]`
-14. THE LOSS COMES FROM A CHECK OR A MATE THAT OPENS WHEN THE PIECE LEAVES. The piece does not shield a queen; it shields a line. `[C12 L12]`
-15. THE THREAT MUST BE WORTH MORE THAN THE PIECE YOU ATTACK. Count the follow-up before you call the piece held. `[C12 L12]`
-16. THE FOLLOW-UP LINE MUST BE OPEN. One pawn that blocks it makes the whole idea empty. `[C12 L12]`
-17. THE PIN CAN REST ON MATE RATHER THAN MATERIAL. A piece of equal value may sit in front of a mating line and be held all the same. `[C12 L12]`
-18. THE DEFENCE MUST ANSWER BOTH PARTS. A defender that only covers the piece still loses to the check. `[C12 L12]`
-19. SOLVE A PIN POSITION BY FINDING THE CLOSED LINE FIRST. Name the piece that may not move before you look for a capture. `[C12 L13]`
-20. THE PIN IS WORTH WHAT THE PINNED PIECE NO LONGER DOES. A pawn that may not take no longer guards the two squares it used to guard. `[C12 L13]`
-21. TAKE THE PIECE THE PINNED PAWN HAS STOPPED DEFENDING. It is usually the one that stands beside the pawn. `[C12 L13]`
-22. WHEN YOUR ATTACKERS EQUAL THE DEFENDERS, ADD ONE MORE. Rooks come to the file of the pinned piece one at a time. `[C12 L13]`
-23. A SECOND LINE TO THE SAME PIECE GIVES THE CROSS PIN. Look for the file after you have found the rank. `[C12 L13]`
-24. WHEN THE HELD PIECE CANNOT MOVE, PLAN THE FORK IT CANNOT STOP. Its freedom is what your next move needs. `[C12 L13]`
+## Cross pin
 
-## Process: how to apply it
+4. A cross pin pins the same piece along two lines, one holding it to the king and the other to the queen. A piece pinned in both directions cannot move at all, because every square it could reach breaks one of the lines. It is made by adding a line, not by taking: the queen lands on a square that opens the second line while the first pin is already there, and the second pin often costs nothing because the queen lands with a threat. Look for the file after you have found the rank: when an enemy piece is pinned on a rank, look for a second line to it, and check the second line for a cross pin before you take. `[C12 L11, C12 L13]`
+5. Two attackers against one defender win the piece, because the pinned piece cannot run and the count of attackers decides. Several squares can give the same pin - both d6 and d3 close the file and both win the rook - so pick the one the enemy cannot attack, and play it when your queen can reach that line safely. Check the enemy's capture on your pinner: taking it usually opens a line to the piece behind, so the exchange loses for him - when the enemy takes your pinner, take the piece behind instead. `[C12 L11]`
+6. Process: find an enemy piece already pinned on a rank, file or diagonal; look for a square on a second line to the same piece with a more valuable piece behind it; put your queen, rook or bishop there; confirm the pinned piece has no legal move left; count attackers and defenders, then capture with the cheapest attacker. The cross pin costs a move and commits a heavy piece; it gains nothing when the pinned piece is defended twice and the second pinning square can be attacked, so count the defenders and check the safety of the square first. `[C12 L11]`
 
-1. Name every pinned enemy piece and the piece behind each one. `[C12 L10]`
-2. Find one move that attacks two of them. `[C12 L10]`
-3. Check that no pinned pawn can capture your piece on its new square. `[C12 L10]`
-4. Find the square where the defender must land if it recaptures. `[C12 L10]`
-5. Take the piece that has no safe defender. `[C12 L10]`
-6. Find an enemy piece that is already pinned on a rank, a file or a diagonal. `[C12 L11]`
-7. Look for a square on a second line to that same piece, with a more valuable piece behind it. `[C12 L11]`
-8. Put your queen, rook or bishop on that square. `[C12 L11]`
-9. Confirm that the pinned piece has no legal move left. `[C12 L11]`
-10. Count attackers and defenders, then capture with the cheapest attacker. `[C12 L11]`
-11. Attack a piece that is free to move. `[C12 L12]`
-12. Look at the line that opens when that piece leaves. `[C12 L12]`
-13. Find the check or mate that arrives on that line. `[C12 L12]`
-14. Check that no piece of either colour blocks the line. `[C12 L12]`
-15. Take what the follow-up wins, or capture the held piece. `[C12 L12]`
-16. Find the pinned piece and name the line it may not leave. `[C12 L13]`
-17. Ask what that piece can no longer do: take, or guard a square. `[C12 L13]`
-18. Take the piece it stopped guarding. `[C12 L13]`
-19. When the pinned piece is defended, count attackers against defenders. `[C12 L13]`
-20. Add one attacker at a time until the count is yours. `[C12 L13]`
-21. Check the second line for a cross pin before you take. `[C12 L13]`
+## Situational pin
 
-## Tips
+7. A situational pin is not a pin by the rules: the piece may move legally, but the move loses more elsewhere, because a check or a mate opens when it leaves - the piece shields a line, not a queen. The pin can rest on mate rather than material, so a piece of equal value may sit in front of a mating line and be held all the same. Look for these pins on the open file of the enemy rook, and when a piece has one safe square, check what its departure opens first. `[C12 L12]`
+8. The threat must be worth more than the piece you attack: count the follow-up before you call the piece held. The follow-up line must be open, a whole check line and not half of one - one pawn that blocks it makes the idea empty, so when the file is blocked do not attack the piece at all. The defence must answer both parts: a defender that only covers the piece still loses to the check. When you attack an undefended piece, look for the follow-up check. `[C12 L12]`
+9. Process: attack a piece that is free to move; look at the line that opens when it leaves; find the check or mate that arrives on that line; check that no piece of either colour blocks it; take what the follow-up wins, or capture the held piece. The situational pin dissolves when the enemy can block the check or answer with a bigger threat - in Example 3 one black pawn on the b-file stops the check, and the knight then leaves at no cost. `[C12 L12]`
 
-1. Two pins in one position usually mean a fork is there. `[C12 L10]`
-2. Look at the square where the enemy queen would have to recapture. `[C12 L10]`
-3. A pawn that guards your landing square is safe only while it is pinned. `[C12 L10]`
-4. The second pin often costs nothing, because the queen lands with a threat. `[C12 L11]`
-5. Before you count the pin as won, look for the enemy's capture on your piece. `[C12 L11]`
-6. Two pinning squares often work; pick the one the enemy cannot attack. `[C12 L11]`
-7. A situational pin needs a whole check line, not half of one. `[C12 L12]`
-8. Count the material: the follow-up must win more than the piece you attack. `[C12 L12]`
-9. Look for these pins on the open file of the enemy rook. `[C12 L12]`
-10. Look at the two squares a pinned pawn used to attack; the pieces there are loose. `[C12 L13]`
-11. Do not take the pinned pawn when a bigger piece behind it is free. `[C12 L13]`
-12. Bring the rooks to the file of the pinned piece one by one. `[C12 L13]`
+## Solving a pin position
 
-## When to use it
-
-1. When two enemy pieces are pinned, look for one move that hits both. `[C12 L10]`
-2. When a pawn guards the square you want, check the pin on that pawn first. `[C12 L10]`
-3. When the defender must recapture, check what controls that square. `[C12 L10]`
-4. When an enemy piece is pinned on a rank, look for a second line to it. `[C12 L11]`
-5. When your queen can reach that line safely, play it. `[C12 L11]`
-6. When the enemy takes your pinner, take the piece behind instead. `[C12 L11]`
-7. When a piece has one safe square, check what its departure opens first. `[C12 L12]`
-8. When you attack an undefended piece, look for the follow-up check. `[C12 L12]`
-9. When the file is blocked, do not attack the piece at all. `[C12 L12]`
-10. When an enemy pawn is pinned, look for what it used to defend. `[C12 L13]`
-11. When the defenders equal your attackers, add one more attacker. `[C12 L13]`
-12. When a second line reaches the same piece, look for the cross pin. `[C12 L13]`
-
-## Limits, exceptions and contrary cases
-
-1. The fork wins nothing when the defender can recapture safely, or when the second pin is only a look with nothing behind it. Example 2 shows the same position with one pin removed, and there the fork is only an even trade. `[C12 L10]`
-2. The cross pin costs a move and commits a heavy piece. It gains nothing when the pinned piece is defended twice, and the second pinning square can be attacked, so count the defenders and check the safety of the square before you play it. `[C12 L11]`
-3. The situational pin dissolves when the enemy can block the check or answer it with a bigger threat. Example 3 shows it: one black pawn on the b-file stops the check, and the knight then leaves at no cost. `[C12 L12]`
-4. A pin pays nothing when the pinned piece guards nothing of value. Then the capture of the pinned piece itself is the only gain, and if it is defended the pin is only a hold until a second attacker arrives. `[C12 L13]`
+10. Find the closed line first: name the piece that may not move, and the line it may not leave, before you look for a capture. The pin is worth what the pinned piece no longer does - ask whether it can no longer take or no longer guard a square. A pinned pawn no longer guards the two squares it used to guard, so the pieces there are loose: take the piece it stopped defending (usually the one beside it), and do not take the pinned pawn when a bigger piece behind it is free. When an enemy pawn is pinned, look for what it used to defend. `[C12 L13]`
+11. When your attackers equal the defenders, add one more: when the pinned piece is defended, count attackers against defenders and bring the rooks to its file one at a time until the count is yours. When the held piece cannot move, plan the fork it cannot stop - its lost freedom is what your next move needs. A pin pays nothing when the pinned piece guards nothing of value: then capturing the pinned piece is the only gain, and if it is defended the pin is only a hold until a second attacker arrives. `[C12 L13]`
 
 ## Examples
 

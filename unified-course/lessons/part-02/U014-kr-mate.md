@@ -8,134 +8,19 @@
 
 **Merges 6 source lessons:** C1 L14 *King And Rook Mate: The Patterns*; C1 L15 *Driving With The Rook: Box Method Or King Method*; C11 L13 *Why The Slow Rook Method Is Slow*; C11 L14 *Rook And King: Shrink The Box*; C11 L15 *Rook And King: Centralise First*; C11 L16 *Rook And King: From Box To Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The same principle as k+q. `[C1 L14]`
-- The corner exception. `[C1 L14]`
-- Not in the corner, opposition is mandatory. `[C1 L14]`
-- The waiting move. `[C1 L14]`
-- The edge is full of draws. `[C1 L14]`
-- The box method. `[C1 L15]`
-- The king method. `[C1 L15]`
-- The rook alone cannot do it. `[C1 L15]`
+## The mating position and the waiting move
 
-## The concept, point by point
+1. The rook is a major piece for the queen's reason: with its king helping it forces mate on a lone king, while alone it only checks and never drives (L13's rule with a second piece), because without the king the box never closes and the rook must be protected. As with K+Q the enemy king must be on the edge; in the middle the mate does not exist. The mate needs three things at once: the enemy king on the edge, your king two ranks away in opposition (one square between the kings, i.e. your king on the sixth rank opposite his), and the rook on the edge line, the mating square being on the edge rank one rank from his king. Not in the corner, opposition is mandatory, the whole difference between mate and one move short: our king guards three squares and the rook, hunter and guard at once, checks along the edge and covers the two left. The corner exception: with the enemy king in a corner our king need not be in opposition, only the two escape squares must be covered (L12's pattern with the rook doing the work), and in the corner the bare-king defence draws only if your king is far, which here it never is. The waiting move: when the kings face off with the opponent to move, he must step aside and that is the win; if it is your move, do not move the king (he steps away again) but play a rook move that changes nothing, on the file or rank that keeps the box shut, never a king move that hands back the opposition; a rook on the seventh cuts the king off and is a wait and a cut at once, and a rook on the eighth mates, the same rook doing both in two moves. When the kings face each other every check on the edge is mate, the one moment to look for a check: then play the rook to the edge rank, check that his king has no square and take the mate. Otherwise do not move the rook off the mating line for a check elsewhere: a check that does not mate costs a move and often the opposition, so wait instead; and if your rook is on the eighth with no mate, it is one rank too high. The order never changes, cut the box, bring the king, give the check, and the queen mates faster with the same three steps, so learn the steps rather than the piece. The edge is full of draws: king to f1 with his king on h1 is stalemate, and so is rook to g2; give his king one square of air until the mating move exists (L11), and before the mating move count his squares one by one (any square left is not mate yet; zero squares and no check is a draw). Limits: if your king is on the sixth but not opposite his, the rook check only pushes him along the edge and the win takes longer; the rule is the opposition, not the check (L12 supplies the shape, L13 the box, L11 the stalemate trap). `[C1 L14, C11 L16]`
 
-1. THE ROOK IS A MAJOR PIECE for the same reason the queen is: with its own king helping, it can force mate on a lone king. Alone it cannot - a rook by itself only checks, it never drives (L13 [→U013]'s rule, now with a second piece). `[C1 L14]`
-2. THE SAME PRINCIPLE AS K+Q: the enemy king must be on the edge of the board. In the middle the mate does not exist. `[C1 L14]`
-3. THE PATTERN, not in the corner: our king stands in opposition (L6 [→U018]) and guards three squares; the rook is hunter and guard at once, checking along the edge and covering the two squares left. `[C1 L14]`
-4. THE CORNER EXCEPTION: when the enemy king is in a corner our king does NOT need the opposition - it is enough that the two escape squares are covered. In the corner the king simply has fewer squares, so less has to be guarded (L12 [→U013]'s pattern, with the rook doing the work). `[C1 L14]`
-5. NOT IN THE CORNER, OPPOSITION IS MANDATORY - the lecture repeats this because it is the whole difference between mate and one move short. `[C1 L14]`
-6. THE WAITING MOVE. When the kings are face to face and it is the opponent's turn, he must step aside - that is the win. If it is YOUR turn in that face-off, do not move the king (he just steps out of the way again); play a rook move that changes nothing. Waiting moves are how the opposition is kept. `[C1 L14]`
-7. THE EDGE IS FULL OF DRAWS. King to f1 with the enemy on h1 is stalemate; rook to g2 is stalemate as well. Give the enemy king one square of air until the mating move exists (L11 [→U012]). `[C1 L14]`
-8. THE BOX METHOD - the same technique as L13 [→U013], with the rook: put the rook on a rank or file that builds a wall behind the enemy king; every move the wall gets closer. When the rook cannot move without being captured or without enlarging the box, bring the king up and take the opposition. Twenty-one moves in the lecture's example. `[C1 L15]`
-9. THE KING METHOD - purely mechanical: get the kings face to face, then check with the rook; the check forces the enemy king back; repeat until he is on the edge, where the same check is mate. Thirty-two moves in the same position, but nothing has to be judged. `[C1 L15]`
-10. NEITHER IS "BEST". The lecture's own verdict: the box is faster and needs thought on every move; the king method is slower and needs none. Play the one you can execute under pressure. `[C1 L15]`
-11. THE ROOK ALONE CANNOT DO IT. Without the king, the box never closes - the rook has to be protected, and the king is what protects it. `[C1 L15]`
-12. THE WAITING MOVE AGAIN. In the king method, when the kings are face to face and it is the opponent's turn, he must give way; if it is yours, play the rook, not the king. `[C1 L15]`
-13. FIFTY MOVES. Both methods fit inside the count, but the defender's only hope is to make you waste it. The box method's 21 moves leave plenty of room; the king method's 32 leave less than you think. `[C1 L15]`
-14. The slow method uses the rook to push the king to one chosen rank, and the king then walks up, one rank at a time. `[C11 L13]`
-15. The defender chooses the direction. He can take the longer road, and each detour adds moves to your mate. `[C11 L13]`
-16. A check is progress only when it also takes a square away. A check that only pushes the king along costs a move. `[C11 L13]`
-17. The box method cuts the board first and drives second. It does not care which edge the king reaches. `[C11 L13]`
-18. The pushing method needs about 20 to 25 moves. The box method needs about 15, and about 12 when the king is already central. `[C11 L13]`
-19. A method with a bias costs moves. A method without a bias costs nothing, because the king's direction stops mattering. `[C11 L13]`
-20. The rook draws one line, your king takes squares, and the box is what remains. Every move does one of those two jobs. `[C11 L14]`
-21. Put the rook where it cuts the most squares and cannot be attacked. A rook one rank from the enemy king is usual. `[C11 L14]`
-22. When the box cannot shrink, improve the king. The rook is already doing its work and moving it only loosens the box. `[C11 L14]`
-23. The king must come close before the mate. It needs the sixth rank, or the opposition in the corner. `[C11 L14]`
-24. Shrink from the side, not by chasing. A chase moves the king without taking squares. `[C11 L14]`
-25. Reserve the check for the mate, and the mate for the edge. `[C11 L14]`
-26. Centralise the king before the box. A king on the back rank is a piece you are not using, and the mate needs it near. `[C11 L15]`
-27. The rook alone can hold a box. The king's job is the last three squares, so the king can walk while the rook holds. `[C11 L15]`
-28. A rook on a file or a rank stops the enemy king from crossing it. That is the whole idea of the box. `[C11 L15]`
-29. Two quiet moves are often worth more than one check, because they also make the king's road shorter. `[C11 L15]`
-30. The mate takes a fixed number of moves from any start. The longest part of the work is the king's road. `[C11 L15]`
-31. When the enemy king cannot be restricted, improve your worst-placed piece and try again. `[C11 L15]`
-32. The mate needs three things at once: the enemy king on the edge, your king two ranks away in opposition, and the rook on the edge line. `[C11 L16]`
-33. A rook on the seventh rank cuts the king off; a rook on the eighth rank mates it. The same rook can do both in two moves. `[C11 L16]`
-34. When the kings face each other, every check on the edge is a mate. That is the one moment to look for a check. `[C11 L16]`
-35. Do not move the rook off the mating line for a check somewhere else. A check that does not mate costs a move and often the opposition. `[C11 L16]`
-36. The order never changes: cut the box, bring the king, give the check. `[C11 L16]`
-37. The queen mates faster with the same three steps, so learn the steps rather than the piece. `[C11 L16]`
+## Box method, king method and the pushing method
 
-## Process: how to apply it
+2. The box method, L13's technique with a rook: the rook draws a line, a wall behind the enemy king that he cannot cross, your king takes squares, and the box is what remains, every move doing one of those two jobs. Draw the rectangle his king can still reach and find the rook move that shrinks it; if none does (the rook cannot move without being captured or enlarging the box), improve your king and keep the rook where it is, since it already works and moving it loosens the box, and take the opposition; cut the next side when his king has moved; repeat until he is on the edge and your king near, then mate with the king in opposition and the rook on the edge line. Per move ask: can the rook close the box; if not, can my king take the opposition; if neither, play a waiting rook move on the same wall. A rook on the fifth rank cuts half the board in one move. Shrink from the side, never by chasing: a chase moves the king without taking squares, the king runs but the box does not, and a check is progress only when it also takes a square (ask which square a check takes before you give it); reserve the check for the mate and the mate for the edge. The king method (the slow, pushing method) is purely mechanical: kings face to face, rook check, his king goes back, follow and repeat until the edge, where the same check is mate (opposition, check, retreat, follow; in the face-off with you to move, play the rook, not the king). It pushes the king to one chosen rank with your king climbing after it, so the defender chooses the direction and every detour adds moves, and a push that needs your king to climb is the slow method in disguise; the box cuts first and drives second and does not care which edge he reaches, so a method with a bias costs moves and one without costs nothing. Counts: in the lecture's position 21 moves by box against 32 by king method; generally pushing takes about 20 to 25 moves, the box about 15, about 12 with his king already central. Neither is best in the abstract: the box is faster and needs thought each move, the king method slower and needs none, so play the one you can execute under pressure, and with little time on the clock shrink the box, do not push or chase. Both fit inside the fifty-move count, but the defender's only hope is to make you waste it, and the 32 leave less room than you think. Keep the rook defended or out of reach at all times (the lecture's driving sequence never offers it): keep it far from his king, on the second rank while the kings fight on the third, on the far file while they fight in the middle, usually one rank from his king; if it is attacked it must move and may reopen the box, so you cut too close: pull it back one rank. At the edge stop driving and start counting escape squares (L14); count his squares, not the moves you have made. Limits: a rook cannot cut two lines at once as a queen does (L13), which is why the king works harder; the box is not always faster: with his king already on a corner square and your king near, the direct push takes two moves and the box five, so choose by the geometry, the counts being averages, not promises; and shrinking is not always possible: with his king next to your rook's line and your king far away a cut only invites him to run toward your king and slip past, so the right move is the king's, and count his squares after a cut before you trust it. `[C1 L15, C11 L13, C11 L14]`
 
-1. Look at the enemy king and draw the rectangle it can still reach. `[C11 L13]`
-2. Find the rook move that makes that rectangle smaller. `[C11 L13]`
-3. If no move shrinks it, improve the king and keep the rook where it is. `[C11 L13]`
-4. Repeat until the king stands on the edge. `[C11 L13]`
-5. Mate with the king in opposition and the rook on the edge line. `[C11 L13]`
-6. Draw the rectangle the enemy king can reach. `[C11 L14]`
-7. Move the rook to cut one side of it. `[C11 L14]`
-8. Bring the king one square closer while the rectangle holds. `[C11 L14]`
-9. Cut the next side when the king has moved. `[C11 L14]`
-10. Repeat until the enemy king is on the edge and your king is near. `[C11 L14]`
-11. Count the moves your king needs to reach the enemy king. `[C11 L15]`
-12. Start the king moving before you start the rook. `[C11 L15]`
-13. Cut the board with the rook when the king is close enough to help. `[C11 L15]`
-14. Take squares with the king, one at a time. `[C11 L15]`
-15. Mate when the king stands in opposition on the edge. `[C11 L15]`
-16. Cut the box until the enemy king is on the edge. `[C11 L16]`
-17. Bring your king to the sixth rank, opposite the enemy king. `[C11 L16]`
-18. Wait with the rook on the seventh rank if the opposition is not yet there. `[C11 L16]`
-19. When the kings face each other, play the rook to the edge rank. `[C11 L16]`
-20. Check that the enemy king has no square, and take the mate. `[C11 L16]`
+## Bring the king first
 
-## Tips
-
-1. A rook on the fifth rank cuts half the board in one move. `[C11 L13]`
-2. The king runs; the box does not. `[C11 L13]`
-3. Count the enemy king's squares, not the moves you have made. `[C11 L13]`
-4. A push that needs the king to climb is the slow method in disguise. `[C11 L13]`
-5. A rook on the fifth rank cuts the board in two. `[C11 L14]`
-6. Keep the rook one rank away from the enemy king. `[C11 L14]`
-7. If the rook is attacked, you have cut too close. `[C11 L14]`
-8. The enemy king's squares tell you if the last move worked. `[C11 L14]`
-9. A central king shortens every mate. `[C11 L15]`
-10. The rook holds a line; the king takes squares. `[C11 L15]`
-11. Move the piece that is furthest from its job. `[C11 L15]`
-12. Watch the enemy king: it chooses the side, so keep both sides small. `[C11 L15]`
-13. The mating square is on the edge rank, one rank from the enemy king. `[C11 L16]`
-14. Opposition means one square between the kings. `[C11 L16]`
-15. A rook on the seventh rank is a wait and a cut at the same time. `[C11 L16]`
-16. Count the enemy king's squares just before the mate. `[C11 L16]`
-
-## When to use it
-
-1. Learn the two shapes: rook checks along the edge while our king covers the squares beside the enemy king; in the corner, only two squares need covering. `[C1 L14]`
-2. Before the mating move, count the enemy king's squares one by one. Any square left is not mate yet, and zero squares with no check is a draw. `[C1 L14]`
-3. When the face-off is yours to move in, make the waiting rook move on the file or rank that keeps the box shut - never a king move that hands the opposition back. `[C1 L14]`
-4. Keep the rook far from the enemy king: on the second rank while the kings fight on the third, on the far file while the kings fight in the middle. A rook that gets attacked has to move, and that move may reopen the box. `[C1 L14]`
-5. Box method, in three questions per move: can the rook close the box? if not, can my king take the opposition? if neither, play a waiting rook move on the same wall. `[C1 L15]`
-6. King method, in one sentence: opposition, check, retreat, follow. Repeat until the edge, then the same check is mate. `[C1 L15]`
-7. Keep the rook defended or out of reach at all times - the lecture's whole driving sequence is rook moves that never offer themselves. `[C1 L15]`
-8. At the edge, stop driving and start counting escape squares (L14 [→U014]). The technique ends where the mating patterns begin. `[C1 L15]`
-9. You have little time on the clock: shrink the box, do not push. `[C11 L13]`
-10. The enemy king runs to the far side: keep the box and follow. `[C11 L13]`
-11. You want to check: ask which square the check takes away. `[C11 L13]`
-12. The enemy king sits in the centre: cut it with the rook first. `[C11 L13]`
-13. The enemy king is in the centre: cut it with the rook, not the king. `[C11 L14]`
-14. The box cannot shrink: move the king and wait. `[C11 L14]`
-15. The enemy king is near the edge: bring your king to the sixth rank. `[C11 L14]`
-16. The kings face each other: look for the mate, not a check. `[C11 L14]`
-17. Your king is still on b2 or e1: move it before the rook. `[C11 L15]`
-18. The enemy king is boxed already: use the time for the king. `[C11 L15]`
-19. The rook is attacked: pull it back one rank. `[C11 L15]`
-20. You see a mate chance but your king is far: improve the king first. `[C11 L15]`
-21. The enemy king is on the edge and your king is opposite: mate now. `[C11 L16]`
-22. The kings are not in opposition: wait with the rook on the seventh. `[C11 L16]`
-23. Your rook is on the eighth rank and no mate: it is one rank too high. `[C11 L16]`
-24. You have a check that is not mate: wait instead. `[C11 L16]`
-
-## Limits, exceptions and contrary cases
-
-1. None. L12 [→U013] supplies the guard/hunter/helper shape, L13 [→U013] the shrinking box, L11 [→U012] the stalemate trap. `[C1 L14]`
-2. None. L13 [→U013] is the same box with a queen; the difference is that a rook cannot cut two lines at once, which is why the king must work harder. `[C1 L15]`
-3. The box method is not always faster. If the enemy king already stands on a corner square with your king near, the direct push takes two moves and the box takes five. Choose by the geometry, not by a rule about speed. The counts in this lesson are averages, not promises. `[C11 L13]`
-4. Shrinking is not always possible. When the enemy king stands next to your rook's line and your king is far away, a cut only invites the king to run toward your own king and slip past. Then the right move is the king's, not the rook's. Count the enemy king's squares after a cut before you trust it. `[C11 L14]`
-5. Centralising first is not always possible. If the enemy king is close to your king, the rook must cut at once or the king escapes and the ending becomes a long chase. Read the distance between the kings before you walk: the rook's cut protects the king's road. `[C11 L15]`
-6. The mate is not always there. If your king is on the sixth rank but not opposite the enemy king, the rook check only pushes the king along the edge and the win takes longer. In the corner the defender has the bare-king draw only if your king is far; here it is never far. The rule is the opposition, not the check. `[C11 L16]`
+3. Centralise your king before the box: a king on the back rank (still on b2 or e1) is a piece you are not using, the mate needs it near, a central king shortens every mate, and the longest part of the work, in a mate that takes a fixed number of moves from any start, is the king's road. Count the moves your king needs to reach his, start the king before the rook, and cut the board with the rook when the king is close enough to help, since the rook alone can hold a box (a rook on a file or rank stops his king crossing it, the whole idea of the box) while the king's job is the last three squares, taking them one at a time, and walks while the rook holds. When his king is boxed already, use the time for the king; two quiet moves are often worth more than one check because they also shorten the king's road; if you see a mate chance but your king is far, improve the king first. When his king cannot be restricted, move the piece furthest from its job and try again. His king chooses the side, so keep both sides small. When the enemy king is in the centre, cut it with the rook, not the king; when he is near the edge, bring your king to the sixth rank; when the kings face each other look for the mate, not a check. Limit: centralising first is not always possible: if his king is close to yours the rook must cut at once or he escapes into a long chase, so read the distance between the kings before you walk, the rook's cut protecting the king's road. `[C11 L15]`
 
 ## Examples
 

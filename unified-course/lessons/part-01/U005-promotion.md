@@ -8,33 +8,11 @@
 
 **Merges 1 source lesson:** C1 L3 *Pawn Promotion*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The far rank. `[C1 L3]`
-- Never a pawn, never a king. `[C1 L3]`
-- Almost always a queen. `[C1 L3]`
-- The other 0. `[C1 L3]`
-- A set without a spare queen. `[C1 L3]`
+## Promotion
 
-## The concept, point by point
-
-1. THE FAR RANK. A pawn that reaches the 8th rank - by pushing or by capturing into it - must be replaced immediately by a queen, rook, bishop or knight of its own colour. Not optional, not delayed. `[C1 L3]`
-2. NEVER A PAWN, NEVER A KING. It cannot come back as a pawn (pawns do not go backwards, P10 [→U004]) and never as a second king: there is one king, and it is you. `[C1 L3]`
-3. ALMOST ALWAYS A QUEEN - the lecture says 99.9% of the time. Already: (G33 [→U021]) - the bank explains it: 9 beats 5, 3 and 3, and nothing else on the board does so much work on its own. `[C1 L3]`
-4. THE OTHER 0.1%. A knight is chosen when the new knight checks and forks what a queen cannot; a rook or bishop when a queen would stalemate the bare king. Habit is queen; the exception needs a reason you can say out loud. `[C1 L3]`
-5. NINE QUEENS. Eight pawns can make eight queens, plus the one you started with. By the same arithmetic: ten rooks, ten bishops or ten knights. `[C1 L3]`
-6. A SET WITHOUT A SPARE QUEEN: a captured rook stood upside down on the square is the promoted queen for the rest of the game. Older sets are like this; newer ones often ship the extra queen with the box. `[C1 L3]`
-
-## When to use it
-
-1. Promotion is an endgame event. On the way up a pawn is usually blocked, exchanged or won, so judge pawns by their distance from the far rank rather than by how many of them you have (P9 [→U168]). `[C1 L3]`
-2. Before you promote, look at the new piece's job in the position in front of you: a queen that stalemates is worth less than a rook that wins. `[C1 L3]`
-3. A pawn one square from promoting ties enemy pieces down even while it cannot move; the threat is the asset (P9 [→U168]). `[C1 L3]`
-4. On a real board, agree before the game what an upside-down rook means, so the trick never turns into an argument. `[C1 L3]`
-
-## Limits, exceptions and contrary cases
-
-1. None. P9 [→U168] assumes promotion without stating the rule; G33 [→U021] gives the value reason. Nothing contradicts a notes id. `[C1 L3]`
+1. A pawn that reaches the 8th rank, by pushing or capturing, must at once be replaced by a queen, rook, bishop or knight of its colour, not optional and not delayed; never a pawn (pawns do not go back, P10) and never a second king. It is almost always a queen, 99.9% of the time, because the bank explains it (G33): 9 beats 5, 3 and 3, and nothing else does so much work alone. The other 0.1%: a knight when the new knight checks and forks what a queen cannot, a rook or bishop when a queen would stalemate the bare king; habit is queen, and the exception needs a reason you can say out loud, so before you promote look at the new piece's job, since a queen that stalemates is worth less than a rook that wins. Eight pawns can make eight queens plus the original, nine in all (or ten rooks, ten bishops or ten knights). In a set without a spare queen, a captured rook stood upside down is the promoted queen for the rest of the game (older sets are like this, newer ones often include the extra queen); on a real board agree before the game what an upside-down rook means so the trick never becomes an argument. Promotion is an endgame event: on the way up a pawn is usually blocked, exchanged or won, so judge pawns by their distance from the far rank, not their number (P9), and a pawn one square from promoting ties enemy pieces down even while it cannot move, the threat being the asset (P9). Limit: P9 assumes promotion without stating the rule and G33 gives the value reason; nothing contradicts a notes id. `[C1 L3]`
 
 ## Examples
 

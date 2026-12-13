@@ -21,6 +21,8 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import taxonomy as T  # noqa: E402
 import glossary as GL  # noqa: E402
+import merged as MG  # noqa: E402
+MERGED = MG.load()
 
 SRC = json.loads((ROOT / "data/sources.json").read_text())
 ASSIGN = json.loads((ROOT / "data/assign.json").read_text())["assign"]
@@ -222,6 +224,20 @@ def fmt_item(text, n=None, course=None):
     return (f"{n}. " if n else "- ") + body
 
 
+def render_examples(L, lessons_by_U):
+    out = []
+    for e in L["examples"]:
+        if e["kind"] == "ex":
+            head = re.sub(r"^EXAMPLE\s*\d*[A-Z]?\s*[-–—:]?\s*", "", e["head"]).strip()
+            out.append(f"### Example {e['n']}{' · ' + head if head else ''} `[{e['ref']}]`\n")
+            out.append("```text\n" + e["text"].rstrip() + "\n```\n")
+        else:
+            f = e["first"]
+            out.append(f"- {e['head'].title()} `[{e['ref']}]` is the same position and line as {f['U']} Example {f['n']}" + (" in this lesson." if f["U"] == L["U"] else f" ([{f['U']}]({lessons_by_U[f['U']]['relpath_from'][L['part']]}))."))
+    out.append("")
+    return out
+
+
 def lesson_md(L, units, prev_terms_index, lessons_by_U):
     out = []
     out.append(f"# {L['U']} · {L['title']}\n")
@@ -234,6 +250,32 @@ def lesson_md(L, units, prev_terms_index, lessons_by_U):
     if L.get("forward"):
         out.append("**Terms met here before their full lesson** (their basic meaning is in [U001](" + lessons_by_U["U001"]["relpath_from"][L["part"]] + "), the glossary): " + "; ".join(f"*{t}* → [{u}]({lessons_by_U[u]['relpath_from'][L['part']]})" for t, u in L["forward"]) + ".\n")
     out.append(f"**Merges {len(refs)} source lesson{'s' if len(refs) != 1 else ''}:** " + "; ".join(refs) + "\n")
+    if L["U"] in MERGED:
+        doc = MERGED[L["U"]]
+        out.append("*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*\n")
+        k = 0
+        for sec in doc["sections"]:
+            out.append(f"## {sec['title']}\n")
+            for st in sec["items"]:
+                k += 1
+                refs = []
+                for pat in st["covers"]:
+                    parts = pat.split(".")
+                    refs.append(f"{parts[0]} {parts[1]}")
+                out.append(f"{k}. {st['text']} `[{', '.join(dict.fromkeys(refs))}]`")
+            out.append("")
+        for role, title in ROLE_TITLES:
+            if role not in ("examples", "sources"):
+                continue
+            if role == "examples" and L["examples"]:
+                out.append(f"## {title}\n")
+                out += render_examples(L, lessons_by_U)
+            if role == "sources" and L["merged"].get("sources"):
+                out.append(f"## {title}\n")
+                for e in L["merged"]["sources"]:
+                    out.append(f"- `[{', '.join(e['refs'])}]` {norm(e['text'])}")
+                out.append("")
+        return "\n".join(out) + "\n"
     if L["leads"]:
         out.append("## Key rules\n")
         for ld, ref in L["leads"]:
@@ -253,15 +295,7 @@ def lesson_md(L, units, prev_terms_index, lessons_by_U):
         if role == "examples":
             if L["examples"]:
                 out.append(f"## {title}\n")
-                for e in L["examples"]:
-                    if e["kind"] == "ex":
-                        head = re.sub(r"^EXAMPLE\s*\d*[A-Z]?\s*[-–—:]?\s*", "", e["head"]).strip()
-                        out.append(f"### Example {e['n']}{' · ' + head if head else ''} `[{e['ref']}]`\n")
-                        out.append("```text\n" + e["text"].rstrip() + "\n```\n")
-                    else:
-                        f = e["first"]
-                        out.append(f"- {e['head'].title()} `[{e['ref']}]` is the same position and line as {f['U']} Example {f['n']}" + (" in this lesson." if f["U"] == L["U"] else f" ([{f['U']}]({lessons_by_U[f['U']]['relpath_from'][L['part']]}))."))
-                out.append("")
+                out += render_examples(L, lessons_by_U)
             continue
         entries = L["merged"].get(role, [])
         if not entries:
@@ -376,6 +410,15 @@ def write_all(lessons, units, item_rows, unit_rows, uid_of):
             md.append(f"| {r[2]} | {r[3].title()} | [{r[4]}](../lessons/{L['dir']}/{L['file']}) {L['title']} |")
     (tdir / "SOURCE_TO_UNIFIED.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
+    with open(tdir / "merged.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["unified_lesson", "statement", "source_item"])
+        rows_ = list(csv.DictReader(open(tdir / "items.csv", encoding="utf-8")))
+        for U, doc in MERGED.items():
+            cov, unc, unk = MG.coverage(doc, MG.lesson_points(rows_, U))
+            for iid, sts in cov.items():
+                for n_ in sts:
+                    w.writerow([U, n_, iid])
     slim = [{"U": L["U"], "slug": L["slug"], "title": L["title"], "part": L["part"], "path": f"lessons/{L['dir']}/{L['file']}",
              "units": L["units"], "builds_on": L["builds_on"], "forward": L["forward"], "terms": L["terms"],
              "leads": L["leads"]} for L in lessons]

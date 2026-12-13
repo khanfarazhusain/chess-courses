@@ -8,58 +8,21 @@
 
 **Merges 2 source lessons:** C3 L8 *The Initiative Is A Loan*; C6 L101 *Calculate The Tempi Before You Take Pawns*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The initiative is a count of replies. `[C3 L8]`
-- It is worth more than the material only while the threats keep coming. `[C3 L8]`
-- Keeping it costs structure. `[C3 L8]`
-- When the threats run out, material is counted. `[C3 L8]`
+## The initiative is a count of replies (course 3, lecture 8)
 
-## The concept, point by point
+1. THE INITIATIVE IS A COUNT OF REPLIES. A player has it while the opponent has to answer, and loses it the moment a move can be ignored. A QUIET MOVE THAT THREATENS NOTHING HANDS IT OVER, whatever it gains in structure or in time, because the opponent is then free to choose. Before a quiet move, ask what the opponent must answer; if the answer is nothing, the initiative is changing hands. With the initiative, prefer the move that adds a threat to the move that answers one of the opponent's. `[C3 L8]`
+2. THE INITIATIVE IS BOUGHT, with a pawn, a tempo, a weakened square or a damaged structure, and the payment should be named before it is spent. When a pawn is the price, count how many moves you have before that pawn would have counted. `[C3 L8]`
+3. IT IS WORTH MORE THAN THE MATERIAL ONLY WHILE THE THREATS KEEP COMING. It is a running account and not a store of value: it does not keep. KEEPING IT COSTS STRUCTURE: the moves that keep the threats coming put pawns and pieces where they were not meant to stay, and those debts are called in when the position simplifies. WHEN THE THREATS RUN OUT, MATERIAL IS COUNTED: the side that bought the initiative and did not convert pays the bill at the moment the counting starts again. When defending, count the opponent's threats; when the count reaches zero, count the material. `[C3 L8]`
+4. Limit: the initiative does not suspend the count. In the first game the side with the isolated pawn had the play and won, because the blockade had to be held by pieces that had nothing else to do; in the second the pawn was given for the play and the play turned into a won endgame. A blockade held by pieces that still have work is a perfectly good answer to the initiative, and then the isolated pawn is simply weak. `[C3 L8]`
 
-1. THE INITIATIVE IS A COUNT OF REPLIES. A player has it while the opponent has to answer, and loses it the moment a move can be ignored. `[C3 L8]`
-2. A QUIET MOVE THAT THREATENS NOTHING HANDS IT OVER, whatever it gains in structure or in time, because the opponent is then free to choose. `[C3 L8]`
-3. THE INITIATIVE IS BOUGHT, with a pawn, a tempo, a weakened square or a damaged structure, and the payment should be named before it is spent. `[C3 L8]`
-4. IT IS WORTH MORE THAN THE MATERIAL ONLY WHILE THE THREATS KEEP COMING. It is a running account and not a store of value: it does not keep. `[C3 L8]`
-5. KEEPING IT COSTS STRUCTURE. The moves that keep the threats coming put pawns and pieces where they were not meant to stay, and those debts are called in when the position simplifies. `[C3 L8]`
-6. WHEN THE THREATS RUN OUT, MATERIAL IS COUNTED. The side that bought the initiative and did not convert pays the bill at the moment the counting starts again. `[C3 L8]`
-7. 11.d4 11...Qc7 and 12...cxd4 13.cxd4 give Black the target on d4. `[C6 L101]`
-8. 13...Nc6 14.Nf1 was the inaccuracy; the lecture says 14.a3 was better. `[C6 L101]`
-9. 14...exd4 15.Bf4 15...Qb6 and 16.e5 open the position for the bishop on c2. `[C6 L101]`
-10. 16...dxe5 17.Nxe5 17...Be6 18.Nxc6 18...Qxc6 win the pawn back with a solid position. `[C6 L101]`
-11. 21...Bc4 is the calculated move: 22.Qxd4 22...Rxd4 23.Rxe7 24...Bxa2 wins the a2 pawn. `[C6 L101]`
-12. 24...Bxa2 25.b3 25...Nd5 and 26...Nc3 keep the bishop safe and the pawn up. `[C6 L101]`
-13. 39...b4 43...Ra2 and 47...b2 make the passed pawn the winning plan. `[C6 L101]`
+## Calculating the pawn grab to the end (course 6, lecture 101)
 
-## Process: how to apply it
-
-1. Calculate the pawn grab to the end. `[C6 L101]`
-2. Keep the bishop on a square where it cannot be taken. `[C6 L101]`
-3. Use the knight to hit the rook and cover the bishop. `[C6 L101]`
-4. X-ray the knight back to f7 before you commit. `[C6 L101]`
-5. Give one pawn back only for a passer. `[C6 L101]`
-
-## Tips
-
-1. 14.a3 was better than 14.Nf1, says the lecture. `[C6 L101]`
-2. 21...Bc4 is the calculated move: the a2 pawn is free. `[C6 L101]`
-3. 25...Nc3 hits the rook and keeps the bishop safe. `[C6 L101]`
-4. 38...Ba2 and 47...b2 win the endgame. `[C6 L101]`
-
-## When to use it
-
-1. Before a quiet move, ask what the opponent must answer; if the answer is nothing, the initiative is changing hands. `[C3 L8]`
-2. With the initiative, prefer the move that adds a threat to the move that answers one of the opponent's. `[C3 L8]`
-3. When defending, count the opponent's threats; when the count reaches zero, count the material. `[C3 L8]`
-4. When a pawn is the price, count how many moves you have before that pawn would have counted. `[C3 L8]`
-5. When his knight leaves the square that guards his pawns. `[C6 L101]`
-6. When your bishop has a protected square near his rook. `[C6 L101]`
-7. When you can make a passer while he is passive. `[C6 L101]`
-
-## Limits, exceptions and contrary cases
-
-1. The initiative does not suspend the count. In the first game the side with the isolated pawn had the play and won, because the blockade had to be held by pieces that had nothing else to do; in the second the pawn was given for the play and the play turned into a won endgame. A blockade held by pieces that still have work is a perfectly good answer to the initiative, and then the isolated pawn is simply weak. `[C3 L8]`
-2. Calculation must include his counterplay. If his rooks can reach your king while you take the a2 pawn, the extra pawn is not worth the risk, and one open file costs you the game. `[C6 L101]`
+5. 11.d4 11...Qc7 and 12...cxd4 13.cxd4 give Black the target on d4. 13...Nc6 14.Nf1 was the inaccuracy; the lecture says 14.a3 was better (14.a3 was better than 14.Nf1, says the lecture). 14...exd4 15.Bf4 15...Qb6 and 16.e5 open the position for the bishop on c2. 16...dxe5 17.Nxe5 17...Be6 18.Nxc6 18...Qxc6 win the pawn back with a solid position. Use it when his knight leaves the square that guards his pawns. `[C6 L101]`
+6. 21...Bc4 is the calculated move (the a2 pawn is free): 22.Qxd4 22...Rxd4 23.Rxe7 24...Bxa2 wins the a2 pawn. Calculate the pawn grab to the end. 24...Bxa2 25.b3 25...Nd5 and 26...Nc3 keep the bishop safe and the pawn up; 25...Nc3 hits the rook and keeps the bishop safe. Keep the bishop on a square where it cannot be taken; use the knight to hit the rook and cover the bishop; use it when your bishop has a protected square near his rook. `[C6 L101]`
+7. X-ray the knight back to f7 before you commit. Give one pawn back only for a passer. 39...b4 43...Ra2 and 47...b2 make the passed pawn the winning plan; 38...Ba2 and 47...b2 win the endgame. Use it when you can make a passer while he is passive. `[C6 L101]`
+8. Limit: calculation must include his counterplay. If his rooks can reach your king while you take the a2 pawn, the extra pawn is not worth the risk, and one open file costs you the game. `[C6 L101]`
 
 ## Examples
 

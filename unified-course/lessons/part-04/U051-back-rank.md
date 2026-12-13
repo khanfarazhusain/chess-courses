@@ -8,285 +8,54 @@
 
 **Merges 11 source lessons:** C1 L84 *Back-Rank Mate: The Rank He Forgot*; C5 L25 *The Queen Sacrifice On The Back Rank*; C5 L179 *The Back Rank*; C5 L181 *The Back Rank In The Middlegame*; C5 L182 *The Back Rank With Air*; C5 L183 *The Back Rank Trap*; C5 L184 *The Back Rank And The Net*; C5 L211 *The Corridor Mate*; C5 L246 *Back-Rank Defaults*; C5 L253 *The Back Rank With A Missing Pawn*; C5 L258 *The Open Centre And The Back Rank*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The defender is the problem. `[C1 L84]`
-- The standard sequence. `[C1 L84]`
-- The second form. `[C1 L84]`
-- The third form. `[C1 L84]`
-- The defence is one move, made early. `[C1 L84]`
-- If one rook guards, deflect it. `[C1 L84]`
-- A back rank with no air is a mate waiting. `[C5 L25]`
-- The queen sacrifice on the rank draws the king into the open. `[C5 L25]`
-- A pawn can be the mating piece. `[C5 L25]`
-- The attack needs one defender taken off the rank. `[C5 L25]`
-- An absolute pin on the rank is enough. `[C5 L25]`
-- The pattern is common because the king trusts its pawns. `[C5 L25]`
-- The king is often on the back rank. `[C5 L179]`
-- His own pawns block him. `[C5 L179]`
-- One piece on the file is enough. `[C5 L179]`
-- The last square is the work. `[C5 L179]`
-- Weaknesses of the last move. `[C5 L179]`
-- It comes in every opening. `[C5 L179]`
-- Watch your own back rank. `[C5 L179]`
-- The back rank is weak early too. `[C5 L181]`
-- His rook must guard it. `[C5 L181]`
-- The king has no air. `[C5 L181]`
-- One check ends it. `[C5 L181]`
-- Look at his last move. `[C5 L181]`
-- Give material to get there. `[C5 L181]`
-- Count his blocks. `[C5 L181]`
-- The air square is not always safe. `[C5 L182]`
-- Check the square, not only the rank. `[C5 L182]`
-- His pawns must stay. `[C5 L182]`
-- A check can take the air. `[C5 L182]`
-- The air square is often weak. `[C5 L182]`
-- Count his defenders on it. `[C5 L182]`
-- The mate is still there. `[C5 L182]`
-- His last move often leaves the rank. `[C5 L183]`
-- The queen can be the attacker. `[C5 L183]`
-- His own piece blocks him. `[C5 L183]`
-- One escape square is the target. `[C5 L183]`
-- The trap is quiet. `[C5 L183]`
-- It is not a check. `[C5 L183]`
-- Count his defences. `[C5 L183]`
-- The net and the rank work together. `[C5 L184]`
-- Take the exits first. `[C5 L184]`
-- The piece that guards is the target. `[C5 L184]`
-- A discovery helps. `[C5 L184]`
-- The mate is one move away. `[C5 L184]`
-- His king must not be able to run. `[C5 L184]`
-- The order is fixed. `[C5 L184]`
-- A corridor is a line with locked doors. `[C5 L211]`
-- The back rank is one corridor. `[C5 L211]`
-- The same idea works on a file. `[C5 L211]`
-- It works on a diagonal too. `[C5 L211]`
-- The concept gains independence. `[C5 L211]`
-- The wall can be made of pieces. `[C5 L211]`
-- Name it and you see it. `[C5 L211]`
-- Most players castle short. `[C5 L246]`
-- The back rank stays weak. `[C5 L246]`
-- F7 is a default target. `[C5 L246]`
-- The long diagonal is a default. `[C5 L246]`
-- Many games end on defaults. `[C5 L246]`
-- A central queen move can set it up. `[C5 L246]`
-- Check the back rank first. `[C5 L246]`
-- A pawn leaves a hole. `[C5 L253]`
-- The rook can use the hole. `[C5 L253]`
-- Taking on the far side is the test. `[C5 L253]`
-- A discovered attack often follows. `[C5 L253]`
-- The back rank is still the target. `[C5 L253]`
-- Defending the first rank is awkward. `[C5 L253]`
-- Check the back rank every move. `[C5 L253]`
-- An open centre is a tactical sign. `[C5 L258]`
-- Loose pieces appear in open positions. `[C5 L258]`
-- The first rank is the entry. `[C5 L258]`
-- A capture can remove the last guard. `[C5 L258]`
-- The stronger the move, the more damage. `[C5 L258]`
-- Detect the moment. `[C5 L258]`
+## The pattern
 
-## The concept, point by point
+1. The back-rank mate: his king sits on the eighth rank (your first), the default square after castling, since most players castle short; his own pawns or pieces box it in, and a rook or queen (she mates on the rank like a rook) arrives on that rank with check: mate, because the king has nowhere to go [L62, L16]. Three pawns in front of the king are a cage, not a shelter, and the pattern is common exactly because the king trusts its pawns. The box comes in three forms, all shown: three of his own pawns; a pawn, a rook and a queen; or two pawns plus a square one of your pieces already controls; any of them counts as boxed in [L62, L35]; his own piece can be the wall, such as a pawn on h4 or a knight on f6. One piece on the file is enough, a pawn can be the mating piece, so the mate needs no queen and no special pieces; a back rank with no air is a mate waiting (count the escape squares and the pieces guarding the rank); it comes in every opening and is weak early too, it does not wait for the endgame. A missing pawn does not fix it: the back rank stays the target, and in open positions it goes together with loose pieces. `[C1 L84, C5 L25, C5 L179, C5 L181, C5 L183, C5 L246, C5 L253, C5 L258]`
+2. The corridor generalises it: a corridor is a line with locked doors, the king caught on a rank, a file or a diagonal. The back rank is just the most common corridor; a king on an open file has the same problem, and the lecture's game mates along a diagonal corridor. The wall can be made of the attacker's pieces, no pawns needed. A rule that covers ranks, files and diagonals is stronger than one for one rank, and naming it (corridor) reminds you to look at every line. `[C5 L211]`
+3. Back rank, f7 and the long diagonal (the diagonal of death) are defaults: downsides players accept without thinking, and many games end on them. A central queen move can set it up (here the queen comes to d5). The back rank is the cheapest weakness to test, so check it first and every move; defending the first rank is awkward and the lecture shows no easy way. Watch your own back rank: you have the same weakness. `[C5 L246, C5 L253, C5 L179]`
 
-1. THE PATTERN: his king is on the eighth rank (first for you), trapped by his own pawns or pieces, and a rook or queen arrives on that rank with check - mate, because the king has nowhere to go (L62 [→U197], L16 [→U015]). `[C1 L84]`
-2. THE DEFENDER IS THE PROBLEM: usually one piece guards the entry square. So the tactic is really a REMOVAL: sacrifice, deflect, or overload that guard, then the check lands (L73 [→U039], L37 [→U042]). `[C1 L84]`
-3. THE STANDARD SEQUENCE: Qd8+ Rxd8 (forced), Rxd8 mate - the queen sacrifice pulls the defender onto the square where the rook wins (L41 [→U155], L38 [→U045]). `[C1 L84]`
-4. THE SECOND FORM: the rook checks first, the defender blocks with a piece, you take it, and the third piece delivers mate on the same rank (L16 [→U015]). `[C1 L84]`
-5. THE THIRD FORM: two rooks and a lifted rook - the rank is entered by the piece he cannot take (R26 [→U148], L51 [→U149]). `[C1 L84]`
-6. THE DEFENCE IS ONE MOVE, MADE EARLY: luft (h3/g3) or a rook kept on the back rank (L62 [→U197], R23 [→U106]). `[C1 L84]`
-7. THE BOX COMES IN THREE FORMS, and the lecture shows all three: three of his own pawns; a pawn, a rook and a queen; or two pawns plus a square that one of your pieces already controls. Any of them counts as boxed in (L62 [→U197], L35 [→U024]). `[C1 L84]`
-8. THE DEFENDER OF THE RANK IS DEALT WITH IN FOUR WAYS, all of them already in the toolkit: PIN it (a bishop on the diagonal makes his rook unable to take on the eighth), DEFLECT it with a sacrifice, CUT it by interference, or DRAG the king away from it with a check. Once the guard cannot defend, the rook enters (L75 [→U031], L79 [→U040], L38 [→U045], L87 [→U041]). `[C1 L84]`
-9. IF ONE ROOK GUARDS, DEFLECT IT: a sacrifice that drags it off the rank is cheaper than a mate you cannot find (L79 [→U040]). `[C1 L84]`
-10. TWO ROOKS ON THE RANK is not mate but permanent paralysis: his heavy pieces never leave the back (L51 [→U149]). `[C1 L84]`
-11. COUNT THE LUFT SQUARES BEFORE THE ATTACK, not after it has started (L35 [→U024]). `[C1 L84]`
-12. A BACK RANK WITH NO AIR IS A MATE WAITING. Count the king's escape squares and the pieces that guard the rank. `[C5 L25]`
-13. THE QUEEN SACRIFICE ON THE RANK DRAWS THE KING INTO THE OPEN. Once he takes, the rook or the pawn finishes. `[C5 L25]`
-14. A PAWN CAN BE THE MATING PIECE. A back-rank mate does not need a queen. `[C5 L25]`
-15. THE ATTACK NEEDS ONE DEFENDER TAKEN OFF THE RANK. That defender is the target of the sacrifice. `[C5 L25]`
-16. AN ABSOLUTE PIN ON THE RANK IS ENOUGH. The pinned piece cannot come back to defend. `[C5 L25]`
-17. THE PATTERN IS COMMON BECAUSE THE KING TRUSTS ITS PAWNS. Look for it in every game with a castled king. `[C5 L25]`
-18. THE KING IS OFTEN ON THE BACK RANK. That is the default square after castling. `[C5 L179]`
-19. HIS OWN PAWNS BLOCK HIM. Three pawns in front of the king are a cage, not a shelter. `[C5 L179]`
-20. ONE PIECE ON THE FILE IS ENOUGH. A rook or a queen checks on the first rank and he cannot leave. `[C5 L179]`
-21. THE LAST SQUARE IS THE WORK. Take the escape square and the mate is ready. `[C5 L179]`
-22. WEAKNESSES OF THE LAST MOVE. His last move often opens the file or moves the piece that guarded the mate. `[C5 L179]`
-23. IT COMES IN EVERY OPENING. The pattern does not need special pieces. `[C5 L179]`
-24. WATCH YOUR OWN BACK RANK. You have the same weakness. `[C5 L179]`
-25. THE BACK RANK IS WEAK EARLY TOO. It does not wait for the endgame. `[C5 L181]`
-26. HIS ROOK MUST GUARD IT. When his rook leaves, the rank is open. `[C5 L181]`
-27. THE KING HAS NO AIR. Pawns in front of him keep him there. `[C5 L181]`
-28. ONE CHECK ENDS IT. A queen or a rook on the first rank mates. `[C5 L181]`
-29. LOOK AT HIS LAST MOVE. The move that left the rank is the weakness. `[C5 L181]`
-30. GIVE MATERIAL TO GET THERE. A rook for a mate is always good. `[C5 L181]`
-31. COUNT HIS BLOCKS. If he has one, look for another way in. `[C5 L181]`
-32. THE AIR SQUARE IS NOT ALWAYS SAFE. The square he made for his king can be attacked too. `[C5 L182]`
-33. CHECK THE SQUARE, NOT ONLY THE RANK. One piece on the air square and the back rank mate works again. `[C5 L182]`
-34. HIS PAWNS MUST STAY. The pawns in front of the king keep the cage. `[C5 L182]`
-35. A CHECK CAN TAKE THE AIR. The first check covers the square and the second one mates. `[C5 L182]`
-36. THE AIR SQUARE IS OFTEN WEAK. It is the square a pawn left. `[C5 L182]`
-37. COUNT HIS DEFENDERS ON IT. One defender is enough to stop you. `[C5 L182]`
-38. THE MATE IS STILL THERE. An air square only delays it by one move. `[C5 L182]`
-39. HIS LAST MOVE OFTEN LEAVES THE RANK. That move is the weakness you use. `[C5 L183]`
-40. THE QUEEN CAN BE THE ATTACKER. She mates on the first rank like a rook. `[C5 L183]`
-41. HIS OWN PIECE BLOCKS HIM. The pawn on h4 or the knight on f6 holds him in. `[C5 L183]`
-42. ONE ESCAPE SQUARE IS THE TARGET. Take it and the mate is ready. `[C5 L183]`
-43. THE TRAP IS QUIET. The first move often only threatens the mate. `[C5 L183]`
-44. IT IS NOT A CHECK. Look for the threat before the check. `[C5 L183]`
-45. COUNT HIS DEFENCES. If one piece can block, look again. `[C5 L183]`
-46. THE NET AND THE RANK WORK TOGETHER. The net takes the squares, the rank gives the mate. `[C5 L184]`
-47. TAKE THE EXITS FIRST. Two or three squares closed and the mate is ready. `[C5 L184]`
-48. THE PIECE THAT GUARDS IS THE TARGET. Hit it and the net opens. `[C5 L184]`
-49. A DISCOVERY HELPS. Move one piece and the one behind attacks the rank. `[C5 L184]`
-50. THE MATE IS ONE MOVE AWAY. If it needs three checks, it is not a net. `[C5 L184]`
-51. HIS KING MUST NOT BE ABLE TO RUN. A king in the middle is not a net. `[C5 L184]`
-52. THE ORDER IS FIXED. Squares first, the rank last. `[C5 L184]`
-53. A CORRIDOR IS A LINE WITH LOCKED DOORS. The king is caught on a rank, a file or a diagonal. `[C5 L211]`
-54. THE BACK RANK IS ONE CORRIDOR. It is the most common form of the same idea. `[C5 L211]`
-55. THE SAME IDEA WORKS ON A FILE. A king on an open file has the same problem. `[C5 L211]`
-56. IT WORKS ON A DIAGONAL TOO. The lecture's game mates along a diagonal corridor. `[C5 L211]`
-57. THE CONCEPT GAINS INDEPENDENCE. A rule that covers ranks, files and diagonals is stronger than a rule for one rank. `[C5 L211]`
-58. THE WALL CAN BE MADE OF PIECES. Pawns are not needed if the attacker's pieces cover the squares. `[C5 L211]`
-59. NAME IT AND YOU SEE IT. The word corridor reminds you to look at every line. `[C5 L211]`
-60. MOST PLAYERS CASTLE SHORT. That is the default the lecture describes. `[C5 L246]`
-61. THE BACK RANK STAYS WEAK. The king needs one square, and often has none. `[C5 L246]`
-62. F7 IS A DEFAULT TARGET. The lecture links it to the same idea. `[C5 L246]`
-63. THE LONG DIAGONAL IS A DEFAULT. He calls it the diagonal of death. `[C5 L246]`
-64. MANY GAMES END ON DEFAULTS. These are the downsides players accept without thinking. `[C5 L246]`
-65. A CENTRAL QUEEN MOVE CAN SET IT UP. Here the queen comes to d5. `[C5 L246]`
-66. CHECK THE BACK RANK FIRST. It is the cheapest weakness to test. `[C5 L246]`
-67. A PAWN LEAVES A HOLE. The lecture's king has an escape square only while a pawn stays. `[C5 L253]`
-68. THE ROOK CAN USE THE HOLE. When the pawn moves, the rook enters. `[C5 L253]`
-69. TAKING ON THE FAR SIDE IS THE TEST. The lecture asks: take or not take? `[C5 L253]`
-70. A DISCOVERED ATTACK OFTEN FOLLOWS. The capture opens a line to your queen. `[C5 L253]`
-71. THE BACK RANK IS STILL THE TARGET. The missing pawn does not fix it. `[C5 L253]`
-72. DEFENDING THE FIRST RANK IS AWKWARD. The lecture shows no easy way. `[C5 L253]`
-73. CHECK THE BACK RANK EVERY MOVE. It is a default downside. `[C5 L253]`
-74. AN OPEN CENTRE IS A TACTICAL SIGN. Lines are open in both directions. `[C5 L258]`
-75. LOOSE PIECES APPEAR IN OPEN POSITIONS. Nothing guards them. `[C5 L258]`
-76. THE BACK RANK STAYS WEAK. The lecture links the two downsides. `[C5 L258]`
-77. THE FIRST RANK IS THE ENTRY. Count the guards there. `[C5 L258]`
-78. A CAPTURE CAN REMOVE THE LAST GUARD. Then the rook enters. `[C5 L258]`
-79. THE STRONGER THE MOVE, THE MORE DAMAGE. The lecture measures moves by how little he can repair. `[C5 L258]`
-80. DETECT THE MOMENT. Then spend your clock time on the calculation. `[C5 L258]`
+## The defender is the problem
 
-## Process: how to apply it
+4. Usually one piece guards the entry square, so the tactic is really a removal: sacrifice, deflect or overload that guard, then the check lands [L73, L37]; the piece that guards is the target, hit it and the net opens. The guard is dealt with in four ways, all already in the toolkit: pin it (a bishop on the diagonal makes his rook unable to take on the eighth; an absolute pin on the rank is enough, the pinned piece cannot come back), deflect it with a sacrifice (cheaper than a mate you cannot find), cut it by interference, or drag the king away with a check [L75, L79, L38, L87]. His rook must guard the rank, and when it leaves the rank is open; a capture can remove the last guard, then the rook enters; the first rank is the entry, so count the guards there. Give material to get there: a rook for a mate is always good. `[C1 L84, C5 L184, C5 L25, C5 L181, C5 L258]`
+5. The three forms. First, the standard queen sacrifice: Qd8+ Rxd8 (forced), Rxd8 mate, pulling the defender onto the square where the rook wins [L41, L38]; the queen sacrifice on the rank draws the king or guard into the open and the rook or pawn finishes. Second, the rook checks first, the defender blocks with a piece, you take it, and the third piece mates on the same rank [L16]. Third, two rooks and a lifted rook: the rank is entered by the piece he cannot take [R26, L51]. Even when not mate, two rooks on the rank mean permanent paralysis: his heavy pieces never leave the back [L51]. `[C1 L84, C5 L25]`
 
-1. Find the file or rank that leads to his king. `[C5 L179]`
-2. Take the square his king can use. `[C5 L179]`
-3. Give the check on the back rank. `[C5 L179]`
-4. Mate when he has no square and no block. `[C5 L179]`
-5. See if his back rank is guarded. `[C5 L181, C5 L183]`
-6. Find the check that lands there. `[C5 L181]`
-7. Check his blocks and his escape square. `[C5 L181]`
-8. Mate or win the material behind it. `[C5 L181]`
-9. Find his air square. `[C5 L182]`
-10. Count its defenders. `[C5 L182]`
-11. Take it or cover it with a check. `[C5 L182]`
-12. Mate on the back rank. `[C5 L182, C5 L183]`
-13. Find the square his king would use. `[C5 L183]`
-14. Cover it with a quiet move. `[C5 L183]`
-15. Find the squares his king needs. `[C5 L184]`
-16. Close them with one move each. `[C5 L184]`
-17. Check the first rank. `[C5 L184]`
-18. Mate or win the material. `[C5 L184]`
-19. Find the line where the king must stand. `[C5 L211]`
-20. Cover every square on that line. `[C5 L211]`
-21. Drive him onto it with check. `[C5 L211]`
-22. Mate along the line. `[C5 L211]`
-23. Note where his king stands. `[C5 L246]`
-24. Count his back-rank guards. `[C5 L246]`
-25. Find a forcing move that removes one. `[C5 L246]`
-26. Mate on the rank. `[C5 L246]`
-27. Find the square his pawn left. `[C5 L253]`
-28. See if a rook can use it. `[C5 L253]`
-29. Calculate the discovered line. `[C5 L253]`
-30. Mate or win material on the rank. `[C5 L253]`
-31. Note the open lines. `[C5 L258]`
-32. Find his loose pieces and weak squares. `[C5 L258]`
-33. Calculate the entry on the back rank. `[C5 L258]`
-34. Take the material or mate. `[C5 L258]`
+## Air squares, escape squares and the last move
 
-## Tips
+6. The defence is one move, made early: luft (h3/g3) or a rook kept on the back rank [L62, R23]; so count the luft squares before the attack, not after it has started [L35], and count his blocks (if he has one, look for another way in). The air square is not always safe: it is the square a pawn left, often weak, and can be attacked; check the square, not only the rank. One piece on the air square and the mate works again; one defender on it is enough to stop you; a check can take the air, the first check covering the square and the second mating. His pawns must stay to keep the cage; an air square only delays the mate by one move. A pawn leaves a hole: the king has an escape square only while a pawn stays, and when the pawn moves the rook can use the hole. The last square is the work: one escape square is the target, take it and the mate is ready. `[C1 L84, C5 L181, C5 L183, C5 L182, C5 L253, C5 L179]`
+7. Look at his last move: it often leaves the rank, opens the file or moves the piece that guarded the mate, and that move is the weakness you use. Taking on the far side is the test (take or not take?), and a discovered attack often follows, the capture opening a line to your queen. `[C5 L179, C5 L181, C5 L183, C5 L253]`
 
-1. Look at his first rank every move. `[C5 L179]`
-2. Take his escape square, then check. `[C5 L179]`
-3. Check your own back rank too. `[C5 L179]`
-4. Watch his rook leave the first rank. `[C5 L181]`
-5. Look for a check on the first rank. `[C5 L181]`
-6. Do not take a pawn when the mate is there. `[C5 L181]`
-7. Look at the square his pawn left. `[C5 L182]`
-8. Count the defenders of that square. `[C5 L182]`
-9. Take it, then mate on the rank. `[C5 L182]`
-10. Look at his first rank after every move. `[C5 L183]`
-11. Take the square his king needs. `[C5 L183]`
-12. A mate threat is a forcing move. `[C5 L183]`
-13. Close the exits, then use the rank. `[C5 L184]`
-14. Attack the piece that guards the mate. `[C5 L184]`
-15. Count his blocks. `[C5 L184]`
-16. Look for a king with one line of escape. `[C5 L211]`
-17. Count the squares on that line. `[C5 L211]`
-18. Use the piece that covers all of them. `[C5 L211]`
-19. Count the king's escape squares. `[C5 L246]`
-20. Look for a rook or queen that can reach the first rank. `[C5 L246]`
-21. Do not trade your last back-rank defender. `[C5 L246]`
-22. Ask what his last pawn move weakened. `[C5 L253]`
-23. Look for a rook that can reach the first rank. `[C5 L253]`
-24. Check his queen's line after a capture. `[C5 L253]`
-25. Look at the open files and diagonals first. `[C5 L258]`
-26. Count the defenders of his first rank. `[C5 L258]`
-27. Find the capture that removes one. `[C5 L258]`
+## The quiet trap and the mating net
 
-## When to use it
+8. The trap is often quiet: the first move only threatens mate and is not a check, so look for the threat before the check. The net and the rank work together: the net takes the squares, the rank gives the mate; take the exits first (two or three squares closed and the mate is ready), the order is fixed, squares first, the rank last. A discovery helps: move one piece and the one behind attacks the rank. The mate must be one move away (if it needs three checks it is not a net), and his king must not be able to run: a king in the middle is not a net. `[C5 L183, C5 L184]`
+9. An open centre is a tactical sign: lines are open in both directions and loose pieces appear because nothing guards them. Measure a move by how little he can repair (the stronger the move, the more damage); detect the moment, then spend your clock time on the calculation. `[C5 L258]`
 
-1. Every time his king castles, note the rank it sits on and the squares his own pawns have taken away: that is a permanent mate net waiting for one check (L35 [→U024], L29 [→U107]). `[C1 L84]`
-2. Count the guards of the entry square before you start: the sacrifice only works if the guard is forced to take (L19 [→U022], L22 [→U101]). `[C1 L84]`
-3. Prefer the queen sacrifice version: Qd8+ is the most common winning move in club chess, and it is a simple count of defenders (L75 [→U031], L37 [→U042]). `[C1 L84]`
-4. Take the pinned guard first: if his rook on the eighth is pinned by your bishop, the sacrifice on that rank wins without any counting at all (L75 [→U031], L30 [→U030]). `[C1 L84]`
-5. Check your own back rank at the same time: the position where both kings are exposed is usually won by whoever moves first (L62 [→U197]). `[C1 L84]`
-6. When his king sits behind three unmoved pawns, look at the back rank first. `[C5 L25]`
-7. When his rook has left the back rank, count the sacrifices there. `[C5 L25]`
-8. When you give the queen, check that the pawn that follows gives a check. `[C5 L25]`
-9. When his defender is pinned on the rank, the mate is one move away. `[C5 L25]`
-10. When his pawns have not moved. `[C5 L179]`
-11. When his rook leaves the first rank. `[C5 L179]`
-12. When you can give a queen for the mate. `[C5 L179]`
-13. When his king has no air. `[C5 L179, C5 L181, C5 L183]`
-14. When his rook has left the first rank. `[C5 L181, C5 L183, C5 L246, C5 L253, C5 L258]`
-15. When a sacrifice wins the rank. `[C5 L181]`
-16. When his pieces are far away. `[C5 L181]`
-17. When his h or g pawn has moved. `[C5 L182]`
-18. When a knight or bishop can reach the square. `[C5 L182]`
-19. When your queen can check from a distance. `[C5 L182]`
-20. When his pieces are overloaded. `[C5 L182, C5 L184]`
-21. When a bishop can cut the escape square. `[C5 L183]`
-22. When a mate threat wins a piece. `[C5 L183]`
-23. When his king sits on the first rank. `[C5 L184]`
-24. When a discovered attack is ready. `[C5 L184]`
-25. When you can win a piece and the game. `[C5 L184]`
-26. When his king has castled. `[C5 L211, C5 L246, C5 L258]`
-27. When his pawns cannot move. `[C5 L211]`
-28. When your rook reaches the back rank. `[C5 L211]`
-29. When your bishop controls the diagonal. `[C5 L211]`
-30. When a pawn move opened his king. `[C5 L246]`
-31. When you have a clear entry square. `[C5 L246]`
-32. When his pawns have moved. `[C5 L253]`
-33. When a capture opens a line. `[C5 L253]`
-34. When his queen must defend the rank. `[C5 L253]`
-35. When the centre is open. `[C5 L258]`
-36. When you can capture a defender. `[C5 L258]`
+## Procedure
 
-## Limits, exceptions and contrary cases
+10. Step 1: Note the open files and diagonals and where his king stands; find the line (rank, file or diagonal) where it must stand, and his loose pieces and weak squares. `[C5 L258, C5 L246, C5 L179, C5 L211]`
+11. Step 2: Find the squares his king needs or would use, his air square, and the square his last pawn move left. `[C5 L184, C5 L183, C5 L182, C5 L253]`
+12. Step 3: See whether his back rank is guarded: count his back-rank guards and the defenders of the air square. `[C5 L181, C5 L246, C5 L182]`
+13. Step 4: Take or cover the squares his king can use, one move each, with a quiet move or a check, until every square on the line is covered. `[C5 L179, C5 L184, C5 L183, C5 L182, C5 L211]`
+14. Step 5: Find the forcing move that removes a guard, see if a rook can use the hole, calculate the discovered line, and find the check that lands on the back rank. `[C5 L246, C5 L253, C5 L181, C5 L258, C5 L184]`
+15. Step 6: Check his blocks and escape squares, drive him onto the line with check, and give the check on the back rank. `[C5 L181, C5 L211, C5 L179]`
+16. Step 7: Mate along the line when he has no square and no block, or take the material behind it. `[C5 L179, C5 L181, C5 L182, C5 L184, C5 L211, C5 L246, C5 L253, C5 L258]`
 
-1. Back-rank mate needs the king to have NO luft: one pawn move by him and the whole combination is a piece sacrifice for nothing (L62 [→U197], L34 [→U229]). And if his rook can simply stay on the rank, your check is met by a capture and the tactic ends (R23 [→U106]). `[C1 L84]`
-2. A back-rank king with one air square is not mated, and the sacrifice only loses the queen. Make the air square safe for you first, then attack the rank. `[C5 L25]`
-3. A back rank mate fails when he can block the check or make air. Count his blocks first. `[C5 L179]`
-4. A back rank mate in the middlegame needs the file open. If his pawns and pieces cover it, the check is only a check. `[C5 L181]`
-5. If the air square is properly guarded, the back rank is not weak. Then look for another weakness. `[C5 L182]`
-6. A trap that is only a threat lets him defend. Make it a threat he cannot meet. `[C5 L183]`
-7. A net that leaves the first rank guarded is only a threat. Count his guards on the mate square. `[C5 L184]`
-8. A corridor with one open door is not a corridor. If his king can step off the line, the mate is not there. `[C5 L211]`
-9. One free square is enough. A back-rank weakness is a target only when every escape is covered. `[C5 L246]`
-10. A missing pawn is not a weakness if his rook still guards the rank. Look at the guards, not the hole. `[C5 L253]`
-11. An open centre helps the side with more active pieces. Check who has the initiative before you attack. `[C5 L258]`
+## When to look and practical tips
+
+17. Look at his first rank after every move, and at your own at the same time: when both kings are exposed, whoever moves first usually wins [L62]; every time his king castles, note its rank and the squares his own pawns took away, a permanent mate net waiting for one check [L35, L29]. Do not trade your last back-rank defender. `[C5 L179, C5 L183, C1 L84, C5 L246]`
+18. The triggers: his king has castled and sits on the first rank behind three unmoved pawns that cannot move, with no air (look at the back rank first); his rook has left the first rank (watch for it, then count the sacrifices there); his h- or g-pawn or another pawn has moved and opened his king (look at the square that pawn left and ask what it weakened). `[C5 L25, C5 L179, C5 L211, C5 L184, C5 L181, C5 L182, C5 L246, C5 L253]`
+19. Count before you start: the king's escape squares, the defenders of the air square and of his first rank, his blocks, and the guards of the entry square; the sacrifice only works if the guard is forced to take [L19, L22]. `[C1 L84, C5 L182, C5 L258, C5 L246, C5 L184]`
+20. Prefer the queen-sacrifice version: Qd8+ is the most common winning move in club chess and a simple count of defenders [L75, L37]; when you can give the queen (or win the rank with a sacrifice) for the mate, check that the pawn or piece that follows gives check. If his rook on the eighth is pinned by your bishop, take the pinned guard: the sacrifice wins without counting, the mate is one move away [L75, L30]. `[C1 L84, C5 L25, C5 L179, C5 L181]`
+21. Close the exits, then use the rank: take his escape square (a bishop can cut it, a knight or bishop can reach it, your queen can check from a distance), then check or mate on the rank. `[C5 L179, C5 L182, C5 L183, C5 L184]`
+22. Attack or capture the piece that guards the mate; look for it when his pieces are overloaded or his queen must defend the rank. Find a rook or queen that can reach the first rank through a clear entry square (your rook reaching the back rank, your bishop controlling the diagonal for a diagonal corridor). `[C5 L184, C5 L258, C5 L182, C5 L253, C5 L246, C5 L181, C5 L211]`
+23. For corridors: look for a king with one line of escape, count the squares on it, and use the piece that covers all of them. `[C5 L211]`
+24. Look for discoveries: when a discovered attack is ready or a capture opens a line, check his queen's line after the capture. `[C5 L184, C5 L253]`
+25. A mate threat is a forcing move and often wins a piece (win a piece and the game); do not take a pawn when the mate is there. It works best when his pieces are far away and the centre is open, so look at the open files and diagonals first. `[C5 L183, C5 L184, C5 L181, C5 L258]`
+
+## Limits
+
+26. One free square is enough: a king with luft or one safe air square is not mated, and the sacrifice is a queen or piece for nothing [L62, L34]; the weakness is a target only when every escape is covered and the air square is not properly guarded, so make the air square safe for you first (otherwise look for another weakness), and a corridor with one open door is no corridor. If his rook can stay on the rank your check is met by a capture [R23]; a missing pawn is no weakness while his rook still guards the rank (look at the guards, not the hole); if he can block the check or make air, or his pawns and pieces cover the file in the middlegame, the check is only a check, so count his blocks first; a net that leaves the first rank guarded is only a threat (count his guards on the mate square), and a threat he can meet lets him defend. An open centre helps the side with more active pieces: check who has the initiative before you attack. `[C1 L84, C5 L25, C5 L246, C5 L182, C5 L211, C5 L179, C5 L253, C5 L181, C5 L184, C5 L183, C5 L258]`
 
 ## Examples
 

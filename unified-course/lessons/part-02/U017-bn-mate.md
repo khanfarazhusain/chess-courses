@@ -8,40 +8,11 @@
 
 **Merges 1 source lesson:** C11 L19 *Knight And Bishop: The W Maneuver*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. The mate is possible only in a corner of the bishop's colour. With a dark-squared bishop, mate in a1 or h8. `[C11 L19]`
-2. The defender runs for the other colour. Your first task is to drive him back into the right corner. `[C11 L19]`
-3. The knight travels in a W: forward, back, forward, back, along the board. Each point of the W takes a square from the king. `[C11 L19]`
-4. The king must help all the way. The bishop and the knight take squares of both colours, and the king takes the rest. `[C11 L19]`
-5. The mate is one bishop move along the corner diagonal, with the knight or the king beside the enemy king. `[C11 L19]`
-6. This ending is rare. If you can keep one pawn, you never need the method. `[C11 L19]`
+## Bishop and knight: the right corner and the W
 
-## Process: how to apply it
-
-1. Find the corner of the bishop's colour and drive the king there. `[C11 L19]`
-2. Bring your king to the sixth rank near that corner. `[C11 L19]`
-3. Move the knight in the W to take squares, one at a time. `[C11 L19]`
-4. Keep the bishop on the long diagonal that meets the corner. `[C11 L19]`
-5. When the king is on the corner square, take the last two squares and mate. `[C11 L19]`
-
-## Tips
-
-1. Count the bishop's colour before you plan the corner. `[C11 L19]`
-2. The knight is strongest on the squares the king cannot take. `[C11 L19]`
-3. A waiting bishop move often wins the tempo the W needs. `[C11 L19]`
-4. A knight check beside the corner king is the usual last move. `[C11 L19]`
-
-## When to use it
-
-1. You have a knight and a bishop and the board is bare: go to the bishop's corner, not the nearest one. `[C11 L19]`
-2. The defender runs to the wrong corner: drive him along the edge. `[C11 L19]`
-3. The position is a study: count the moves, because this ending is long. `[C11 L19]`
-4. You can trade into this ending or into a pawn ending: take the pawn. `[C11 L19]`
-
-## Limits, exceptions and contrary cases
-
-1. The method is long and easy to spoil. A single wrong bishop move can let the king out of the corner and add twenty moves, and with little time on the clock the draw is likely. The lecture's own advice is to avoid the ending: keep a pawn, or take a different trade, when you can. Learn the W for the rare day, not as a plan. `[C11 L19]`
+1. Mate is possible only in a corner of the bishop's colour (with a dark-squared bishop, a1 or h8), so count the bishop's colour before you plan and go to the bishop's corner, not the nearest one. The defender runs for the other colour, so your first task is to drive him back along the edge into the right corner. Bring your king to the sixth rank near that corner: it must help all the way, the bishop and knight taking squares of both colours and the king the rest. The knight travels in a W, forward, back, forward, back along the board, each point taking a square from the king, and it is strongest on squares the king cannot take; keep the bishop on the long diagonal that meets the corner, and a waiting bishop move often wins the tempo the W needs. With the king on the corner square, take the last two squares and mate with one bishop move along the corner diagonal, knight or king beside his king; a knight check beside the cornered king is the usual last move. The ending is long, so count the moves, as in a study. It is also rare: if you can keep one pawn you never need it, and if you can trade into this ending or into a pawn ending, take the pawn. Limit: the method is long and easy to spoil; one wrong bishop move lets the king out and adds twenty moves, and short of time the draw is likely, so the lecture's own advice is to avoid the ending by keeping a pawn or taking another trade, and to learn the W for the rare day, not as a plan. `[C11 L19]`
 
 ## Examples
 

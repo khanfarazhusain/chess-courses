@@ -8,75 +8,29 @@
 
 **Merges 3 source lessons:** C10 L135 *The G-File In The Sicilian*; C2 L43 *The Sveshnikov: Playing On The Imbalances*; C2 L44 *The Sicilian Dragon: Theory As A Weapon*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The slow plan. `[C2 L43]`
-- The rook must not be allowed a safe rank. `[C2 L43]`
+## Kasparov-Karpov: a pawn storm in a Maroczy-type Sicilian (course 10, lecture 135)
 
-## Rules to remember
+1. 7.Nxd4 Nf6 8.Nc3 a6 9.Be2 e6 10.0-0 Be7 11.f4 0-0 is a standard Sicilian with a Maroczy setup for White. 15.a4 restrained b5 (a4 stopped b5), and 19...Nc6 20.Be3 Re8 21.Bf3 Rb8 put the rooks on the b-file: put the rooks on the file that is open. `[C10 L135]`
+2. 24.Qd2 Bd7 25.Nb3 b6 26.g4 Bc8 27.g5 Nd7 28.Qf2 started the pawn storm on the g-file (g5 was the commitment). You want to attack: open the g-file. Your opponent has a blocked centre: storm. Play f4 and g4 only when the king is safe; take the pawn on b6 before you storm; keep the queen able to return to defence; use the bishop on the long diagonal. `[C10 L135]`
+3. 31.Bg2 Bb7 32.Rad1 g6 33.Bc1 Rbc8 34.Rd3 Nb4 35.Rh3 Bg7 looked promising for the attack. A pawn storm needs a closed centre; a rook lift to h3 works only with the centre fixed. Do not storm with g5 when the centre can open (the centre can open: do not push g5 yet), and do not open your own king when the opponent can counter. `[C10 L135]`
+4. 40...f5 41.gxf6 Nxf6 42.Rg3 was the first sign that the storm had run out (f5 was Black hitting back). 49...f5 50.Bxb6 Qb8 and 60...Qxc4+ left Kasparov winning (Qxc4+ won the game). You are a pawn up: trade. `[C10 L135]`
+5. Limit: the lecture says Karpov needed a win in the last round and the storm was a match decision, not a positional one (match decisions change the value of a move). It also says f5 was playable earlier for Black. `[C10 L135]`
 
-1. A pawn storm needs a closed centre. `[C10 L135]`
-2. Do not open your own king when the opponent can counter. `[C10 L135]`
-3. A rook lift to h3 works only with the centre fixed. `[C10 L135]`
-4. Match decisions change the value of a move. `[C10 L135]`
+## The hole and the g-file: 5...e5 6.Ndb5 d6 (course 2, lecture 43)
 
-## The concept, point by point
+6. 5...e5 6.Ndb5 d6 BUYS A HOLE AND A BACKWARD PAWN; the price is d5. Accept a hole only when you can name the file and the break that come with it. THE DOUBLED PAWNS OPEN THE g-FILE for the attack. `[C2 L43]`
+7. THE BREAK f5 IS THE WHOLE POINT; meet it or accept the bind. THE SAFE SQUARE BEATS THE ACTIVE ONE in a sharp structure. THE SLOW PLAN: Nd5, Bxf6, c3, and play the structure. `[C2 L43]`
+8. THE ROOK MUST NOT BE ALLOWED A SAFE RANK: put a rook on the third rank and slide it to the open file. Move the king off the file you are opening before you open it; count the pawns in front of his king as attacking units. `[C2 L43]`
+9. Limit: the g-file pays nothing if the king is still on it: 21...Kh8 was played before f5 in the Cheparinov game, and 22...Kh8 in the Smeets game, and both times it was a wasted tempo the engines disliked (L43 p.4). The file belongs to whoever can use it first. `[C2 L43]`
 
-1. 7.Nxd4 Nf6 8.Nc3 a6 9.Be2 e6 10.0-0 Be7 11.f4 0-0 is a standard Sicilian with a Maroczy setup for White. `[C10 L135]`
-2. 15.a4 restrained b5, and 19...Nc6 20.Be3 Re8 21.Bf3 Rb8 put the rooks on the b-file. `[C10 L135]`
-3. 24.Qd2 Bd7 25.Nb3 b6 26.g4 Bc8 27.g5 Nd7 28.Qf2 started the pawn storm on the g-file. `[C10 L135]`
-4. 31.Bg2 Bb7 32.Rad1 g6 33.Bc1 Rbc8 34.Rd3 Nb4 35.Rh3 Bg7 looked promising for the attack. `[C10 L135]`
-5. 40...f5 41.gxf6 Nxf6 42.Rg3 was the first sign that the storm had run out. `[C10 L135]`
-6. 49...f5 50.Bxb6 Qb8 and 60...Qxc4+ left Kasparov winning. `[C10 L135]`
-7. 5...e5 6.Ndb5 d6 BUYS A HOLE AND A BACKWARD PAWN; the price is d5. `[C2 L43]`
-8. THE DOUBLED PAWNS OPEN THE g-FILE for the attack. `[C2 L43]`
-9. THE BREAK f5 IS THE WHOLE POINT; meet it or accept the bind. `[C2 L43]`
-10. THE SAFE SQUARE BEATS THE ACTIVE ONE in a sharp structure. `[C2 L43]`
-11. THE SLOW PLAN: Nd5, Bxf6, c3, and play the structure. `[C2 L43]`
-12. THE ROOK MUST NOT BE ALLOWED A SAFE RANK. `[C2 L43]`
-13. THE DRAGON TRADES THE h-FILE FOR THE LONG DIAGONAL. `[C2 L44]`
-14. WHITE'S PAWN STORM IS THE PLAN; count the tempi it needs. `[C2 L44]`
-15. THE MINORITY ATTACK WITH A KING ON b1 is a real plan. `[C2 L44]`
-16. THE X-RAY ROOK ON c5 HITS THE QUEEN AND THE FILE. `[C2 L44]`
-17. THE KNIGHT ON d3 IS WORTH A PAWN when the king is on b1. `[C2 L44]`
-18. THE KING WALK INTO THE ENDING is the point of the whole line. `[C2 L44]`
+## The Dragon: pawn storm against the long diagonal (course 2, lecture 44)
 
-## Process: how to apply it
-
-1. Play f4 and g4 only when the king is safe. `[C10 L135]`
-2. Put the rooks on the file that is open. `[C10 L135]`
-3. Do not storm with g5 when the centre can open. `[C10 L135]`
-4. Keep the queen able to return to defence. `[C10 L135]`
-5. Use the bishop on the long diagonal. `[C10 L135]`
-6. Take the pawn on b6 before you storm. `[C10 L135]`
-
-## Tips
-
-1. a4 stopped b5. `[C10 L135]`
-2. g5 was the commitment. `[C10 L135]`
-3. f5 was Black hitting back. `[C10 L135]`
-4. Qxc4+ won the game. `[C10 L135]`
-
-## When to use it
-
-1. You want to attack: open the g-file. `[C10 L135]`
-2. Your opponent has a blocked centre: storm. `[C10 L135]`
-3. The centre can open: do not push g5 yet. `[C10 L135]`
-4. You are a pawn up: trade. `[C10 L135]`
-5. Accept a hole only when you can name the file and the break that come with it. `[C2 L43]`
-6. Put a rook on the third rank and slide it to the open file. `[C2 L43]`
-7. Move the king off the file you are opening before you open it. `[C2 L43]`
-8. Count the pawns in front of his king as attacking units. `[C2 L43]`
-9. Prepare the first fifteen moves of your sharp opening and the twenty-first move of the resulting endings. `[C2 L44]`
-10. Use the c-file rook before White's pawns arrive. `[C2 L44]`
-11. Trade queens when the pawn structure favours you. `[C2 L44]`
-12. Recheck the book line: one pawn move can turn a tabiya into a mistake. `[C2 L44]`
-
-## Limits, exceptions and contrary cases
-
-1. The lecture says Karpov needed a win in the last round and the storm was a match decision, not a positional one. It also says f5 was playable earlier for Black. `[C10 L135]`
-2. The g-file pays nothing if the king is still on it: 21...Kh8 was played before f5 in the Cheparinov game, and 22...Kh8 in the Smeets game, and both times it was a wasted tempo the engines disliked (L43 [→U179] p.4). The file belongs to whoever can use it first. `[C2 L43]`
-3. A book move is not a good move once the position has changed. Polgar's 12.g4 and Radjabov's 20.f4 were both theory-adjacent and both bad, and Carlsen himself played 31...Ke7? and 33...Qh2? in the Radjabov and Polgar games (L44 [→U179] p.7, p.11). Theory ends where calculation begins. `[C2 L44]`
+10. THE DRAGON TRADES THE h-FILE FOR THE LONG DIAGONAL. WHITE'S PAWN STORM IS THE PLAN; count the tempi it needs. THE MINORITY ATTACK WITH A KING ON b1 is a real plan, and THE KNIGHT ON d3 IS WORTH A PAWN when the king is on b1. `[C2 L44]`
+11. THE X-RAY ROOK ON c5 HITS THE QUEEN AND THE FILE: use the c-file rook before White's pawns arrive. THE KING WALK INTO THE ENDING is the point of the whole line: trade queens when the pawn structure favours you. `[C2 L44]`
+12. Prepare the first fifteen moves of your sharp opening and the twenty-first move of the resulting endings. Recheck the book line: one pawn move can turn a tabiya into a mistake. `[C2 L44]`
+13. Limit: a book move is not a good move once the position has changed. Polgar's 12.g4 and Radjabov's 20.f4 were both theory-adjacent and both bad, and Carlsen himself played 31...Ke7? and 33...Qh2? in the Radjabov and Polgar games (L44 p.7, p.11). Theory ends where calculation begins. `[C2 L44]`
 
 ## Examples
 

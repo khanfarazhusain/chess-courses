@@ -8,191 +8,19 @@
 
 **Merges 8 source lessons:** C1 L6 *The Rule Of Opposition*; C5 L94 *The Opposition*; C11 L23 *Direct Opposition*; C11 L24 *The Move Decides The Result*; C11 L25 *Distant Opposition*; C11 L26 *Diagonal And Horizontal Opposition*; C11 L32 *Opposition In A Practical Game*; C11 L36 *Distant Opposition To Save A Game*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Kings never touch. `[C1 L6]`
-- The squares between are closed. `[C1 L6]`
-- Whoever must move gives way. `[C1 L6]`
-- You gain it by moving. `[C1 L6]`
-- It applies only to kings. `[C1 L6]`
-- The practice game. `[C1 L6]`
-- The sixth rank ends the argument. `[C1 L6]`
-- The opposition means the kings face each other. `[C5 L94]`
-- The spare pawn move is the tool. `[C5 L94]`
-- A check in the ending is often bad. `[C5 L94]`
-- The king must not stalemate the defender. `[C5 L94]`
-- The king goes around, not through. `[C5 L94]`
-- The neatest win uses the opposition. `[C5 L94]`
-- The ending is part of the tactics. `[C5 L94]`
+## Direct opposition: whoever must move gives way
 
-## The concept, point by point
+1. Kings never touch: at least one square always separates them, because each attacks the eight squares around it and neither may step into an attack, a rule for kings only (two rooks may stand side by side all game). When two kings face each other on a file, rank or diagonal with one square between (direct opposition), that square and its neighbours belong to neither, its central square being the one on the line between the kings, essential for the basic checkmates. Whoever must move gives way and the other king follows into the abandoned ground: that is the opposition, a form of zugzwang in which the side that must move first loses ground, so in these endings the side that does not move first wins. You gain it by moving: your king move puts the kings face to face with him to move, so it is taken with a king move, not waited for: walk up until his king must give way (K30, which says the king "opposes" without defining it; this is the definition). With one, three or five squares between (an odd count) and him to move, you hold it (L61); before any move say whose turn it is and where the kings stand, which is the whole evaluation: count the squares between the kings, ask whose move it is, and if it is his and the count is odd he must give way, so advance or play the move that keeps the count; if it is yours, find a square that keeps the distance without losing the pawn, and with a choice of two king moves take the one keeping the odd number. The same position gives two results, a draw when the defender has the opposition and a win when the attacker has it. In a king-and-pawn ending count the opposition before material: the king not to move in a face-off owns the square in front of the enemy king, usually the whole result (K30). With king and pawn against king, the result depends on the opposition and the move: mark the key squares in front of the pawn (with the pawn on the fifth they are on the sixth and seventh); the attacker's task is to reach a key square with the opponent to move, one extra move being enough, and he wins when the defender must move first on the critical square, because the pawn then advances with the opposition. Escort your pawn with the opposition, the king walking in front of it to take the square it needs (K30), and do not move the pawn until the kings are settled: never push it to gain a tempo unless it is the only way to hand over the move, since the pawn move breaks the opposition and is your last resource (check it can still move when you need that tempo). Go round, not through: when the kings face each other and it is your move, outflank, going to the side, not the front, to take the key square from the flank, while a king that must move first gives up the sixth rank. When you must give way, give way sideways, never backwards, which loses the ground twice. The defender draws by keeping the opposition and giving ground only when the pawn moves, anticipating: step to the square behind the pawn before it moves, not after (with the pawn on the fifth, the defender with the opposition draws). Your king on the sixth in front of a non-rook pawn wins whatever the opposition says (L64); with a rook pawn the opposition is useless, and if his king reaches the corner in front of the pawn it is a draw (L64). When his king is too close to oppose, the pawn's own speed is the answer: push it while his king is out of range. With a rook on the board the same rule holds, the rook adding moves and checks, not new rules, so use it for checks, not for the opposition. The practice game: king and eight pawns each on the normal squares, light square bottom right, White first; the winner captures all enemy pawns or promotes first; it drills pawn and king movement and is optional. Limits: opposition does not save every pawn ending: with the pawn on the sixth or the attacker's king ahead of it the defender loses the fight, the rule applying to a pawn on the fourth or fifth with the kings in front; and the rule is about kings, not pieces: with a rook on the board a check can force the king back and hand over the opposition, so count your opponent's checks before you claim it. `[C1 L6, C11 L23, C11 L24]`
 
-1. KINGS NEVER TOUCH. Two kings may never stand side by side: at least one square always separates them, because each one attacks the eight squares around himself and neither may step into an attack. `[C1 L6]`
-2. THE SQUARES BETWEEN ARE CLOSED. When two kings face each other on a file, a rank or a diagonal with one square between them, that square and its neighbours belong to neither. `[C1 L6]`
-3. WHOEVER MUST MOVE GIVES WAY. If it is your turn in that position you must leave the closed squares, and the other king follows into the ground you abandoned. That is the opposition. `[C1 L6]`
-4. YOU GAIN IT BY MOVING: your move puts the kings face to face with HIM to move. So the opposition is something you take with a king move, not something you wait for - walk your king up until his king is the one that has to give way (K30 [→U206]). `[C1 L6]`
-5. ITS CENTRAL SQUARE is the one on the line between the kings, and the lecture calls it essential for the basic checkmates. `[C1 L6]`
-6. IT APPLIES ONLY TO KINGS. No other pair of pieces has this rule; two rooks may stand next to each other all game long. `[C1 L6]`
-7. THE PRACTICE GAME. King and eight pawns against king and eight pawns, on the normal starting squares, light square bottom right, white moves first. Winner: the side that captures all the enemy pawns, or the side that promotes a pawn first. It exists to drill pawn and king movement, and it is optional. `[C1 L6]`
-8. ODD SQUARES: with one, three or five squares between the kings and him to move, you hold the opposition (L61 [→U206]). `[C1 L6]`
-9. THE SIXTH RANK ENDS THE ARGUMENT: your king on the sixth in front of a non-rook pawn wins whatever the opposition says (L64 [→U209]). `[C1 L6]`
-10. ROOK PAWNS: opposition is useless. If his king reaches the corner in front of the pawn, it is a draw (L64 [→U209]). `[C1 L6]`
-11. DISTANT OPPOSITION: mirror his king at three or five squares until the gap closes, then step in front of him (L34 [→U229]). `[C1 L6]`
-12. THE OPPOSITION MEANS THE KINGS FACE EACH OTHER. The side that must move loses ground. `[C5 L94]`
-13. THE SPARE PAWN MOVE IS THE TOOL. Keep one pawn move in hand, and the opposition stays with you. `[C5 L94]`
-14. A CHECK IN THE ENDING IS OFTEN BAD. The king loses the square it needed. `[C5 L94]`
-15. THE KING MUST NOT STALEMATE THE DEFENDER. Leave him one legal move when he has no pawn. `[C5 L94]`
-16. THE KING GOES AROUND, NOT THROUGH. Step to the side and take the square from the flank. `[C5 L94]`
-17. THE NEATEST WIN USES THE OPPOSITION. King to b5, and the defender is driven from the corner. `[C5 L94]`
-18. THE ENDING IS PART OF THE TACTICS. A win you cannot convert is not a win. `[C5 L94]`
-19. Opposition means one square between the two kings, with the opponent to move. He must give way. `[C11 L23]`
-20. It is a form of zugzwang: the side that must move first loses ground in the ending. `[C11 L23]`
-21. With a king and one pawn against a king, the result depends on the opposition and on whose move it is. `[C11 L23]`
-22. The defender draws by keeping the opposition and giving ground only when the pawn moves. `[C11 L23]`
-23. The defender must anticipate: take the square behind the pawn before the pawn moves, not after. `[C11 L23]`
-24. The attacker wins when the defender must move first on the critical square, because the pawn then advances with the opposition. `[C11 L23]`
-25. The same position gives two results: a draw when the defender has the opposition, a win when the attacker has it. `[C11 L24]`
-26. Before any move, say whose turn it is and where the kings stand. That is the whole evaluation in these endings. `[C11 L24]`
-27. The attacker's task is to reach the key square with the opponent to move. One extra move is enough. `[C11 L24]`
-28. The king goes round, not through: an outflanking move takes the key square from the side. `[C11 L24]`
-29. Do not push the pawn to gain a tempo unless the pawn move is the only way to hand over the move. `[C11 L24]`
-30. With a rook on the board the same rule holds, and the rook only adds moves, not new rules. `[C11 L24]`
-31. Distant opposition is the same rule at a distance: an odd number of squares between the kings, with the opponent to move. `[C11 L25]`
-32. The odd count is the clue. Count the squares, not the distance. `[C11 L25]`
-33. The side with the opposition forces the other king to give way, and the giving away repeats until the kings are close. `[C11 L25]`
-34. Any king move that keeps the odd number keeps the opposition; a move that makes it even gives the opposition away. `[C11 L25]`
-35. When the kings meet, the distant opposition becomes direct opposition, and the same fight continues on one square. `[C11 L25]`
-36. The king that is pushed back soon leaves the pawns, and the other king takes them. `[C11 L25]`
-37. Opposition is not only on the file or the rank. A diagonal count of an odd number of squares gives the same compulsion to move. `[C11 L26]`
-38. Diagonal opposition is often the only move, because it also keeps the king inside the square of the enemy passed pawn. `[C11 L26]`
-39. Horizontal opposition works the same way: the kings on the same rank with an odd number of squares between them. `[C11 L26]`
-40. The choice of line is decided by the passed pawn: take the opposition that still catches the pawn. `[C11 L26]`
-41. One move must do both jobs, or the position is lost. `[C11 L26]`
-42. When the defender keeps both jobs, the game is a draw even a pawn down. `[C11 L26]`
-43. Opposition decides king and pawn endings, and it appears in real games at every level, not only in studies. `[C11 L32]`
-44. The king takes the square beside the enemy king, not in front of it. From beside, it takes the pawn's path away. `[C11 L32]`
-45. The defender who must move first loses the squares one by one, and the pawn then advances for free. `[C11 L32]`
-46. A pawn move can throw the opposition away. Committing the pawn before the kings are settled often turns a win into a draw. `[C11 L32]`
-47. The attacking king should take the shoulder squares first: h4 and h3 here, not g4. `[C11 L32]`
-48. When the kings are in opposition, the pawn move is the last move, not the first. `[C11 L32]`
-49. With kings and fixed pawns and no passed pawn, the result depends on who must move. Count the squares between the kings. `[C11 L36]`
-50. An odd number of squares with the opponent to move is good for you. An odd number with you to move is bad, and you must give way. `[C11 L36]`
-51. One careless king move hands the opposition over. Here Kc3 lost and Kd2 drew. `[C11 L36]`
-52. The enemy king can also win by going round: the outflanking route on the other side beats the direct one. `[C11 L36]`
-53. The pawn is your last resource. Keep it at home while the kings fight. `[C11 L36]`
-54. Check the count before every king move, not after it. `[C11 L36]`
+## Distant, diagonal and horizontal opposition
 
-## Process: how to apply it
+2. Distant opposition is the same rule at a distance: an odd number of squares between the kings with the opponent to move; the odd count is the clue, so count squares, not distance, on the file or the rank, and again after every move since the count changes by one each time. Mirror his king at three or five squares (L34), following one square at a time in his direction on the same line without cutting the corner: any move that keeps the odd number keeps the opposition and one that makes it even gives it away, so with an even count and you to move, you are the one who gives way. The side with it forces the other to give way again and again until the kings are close, where it becomes direct opposition (count one) and the fight continues on one square, then step in front of him; the king pushed back soon leaves its pawns and the other king takes them, but take the pawn only after the kings are settled. When both kings run at the same pawns, the count decides who arrives first; defending, take the opposition before the kings meet. Opposition is not only on a file: a diagonal count of an odd number gives the same compulsion with no calculation needed, and horizontal opposition (same rank, odd count) works the same way. The choice of line is decided by the enemy passed pawn: draw its square, list the king moves that stay inside it and take the one with an odd count to his king, since diagonal opposition is often the only move because it also keeps your king inside the square, while straight-line opposition can put you outside and lose. One move must do both jobs, or the position is lost; when two moves look equal take the one that does both; and when the defender keeps both jobs the game is a draw even a pawn down (with kings only a pawn down, find the diagonal opposition; against a fast passed pawn the square comes before the opposition). Keep the relation after every enemy move, changing line when the pawn moves and moving again only then, take the pawn when it comes and accept the draw; if he refuses the draw, keep the same distance and wait. Limits: a spare pawn move is a tempo that breaks the odd count, so a defender with a pawn in reserve can lose the opposition and still draw, and you must count both sides' pawn moves before the kings' squares; diagonal opposition fails when the passed pawn is not the only problem, because with a second pawn or a rook on the board the king taking the opposition may lose the other wing: it is a drawing tool for bare kings and one pawn, so read the whole board first. `[C11 L25, C11 L26]`
 
-1. Count the pawn moves each side has left. `[C5 L94]`
-2. Take the opposition with the king. `[C5 L94]`
-3. Use the spare pawn move when you must move. `[C5 L94]`
-4. Queen the pawn without stalemate. `[C5 L94]`
-5. Count the squares between the kings. `[C11 L23, C11 L24]`
-6. Ask whose move it is. `[C11 L23]`
-7. If it is his move and the count is odd, he must give way: advance. `[C11 L23]`
-8. If it is your move, find a square that keeps the distance without losing the pawn. `[C11 L23]`
-9. Do not move the pawn until the kings are settled. `[C11 L23]`
-10. Mark the key squares in front of the pawn. `[C11 L24]`
-11. If he must move and the count is odd, play the move that keeps it. `[C11 L24]`
-12. If you must move, go round the side to the key square. `[C11 L24]`
-13. Check the pawn: it must still be able to move when you need a tempo. `[C11 L24]`
-14. Count the squares between the kings, on the file or the rank. `[C11 L25]`
-15. If the count is odd and he must move, keep the count. `[C11 L25]`
-16. Follow his king, one square at a time, keeping the odd number. `[C11 L25]`
-17. When the count is one, you have direct opposition. `[C11 L25]`
-18. Take the pawn only after the kings are settled. `[C11 L25]`
-19. Find the enemy passed pawn and draw its square. `[C11 L26]`
-20. List the king moves that stay inside the square. `[C11 L26]`
-21. Among them, take the one with an odd number of squares to the enemy king. `[C11 L26]`
-22. Keep that relation after every enemy move, changing line when the pawn moves. `[C11 L26]`
-23. Take the pawn when it comes, and accept the draw. `[C11 L26]`
-24. Mark the squares beside the pawn's path. `[C11 L32]`
-25. Put your king on the square that takes one of them away. `[C11 L32]`
-26. March to the next shoulder square and take that one too. `[C11 L32]`
-27. Let the defender move first when the kings face each other. `[C11 L32]`
-28. Push the pawn only when the defending king has no square left. `[C11 L32]`
-29. Count the squares between the kings and note whose move it is. `[C11 L36]`
-30. Choose the square that gives an odd count with him to move. `[C11 L36]`
-31. Watch his outflanking route on both sides, not only the direct one. `[C11 L36]`
-32. Keep your pawn moves in reserve while the kings fight. `[C11 L36]`
-33. When the kings face each other and he must move, hold the opposition. `[C11 L36]`
+## Opposition in real games: shoulders, fixed pawns and the spare tempo
 
-## Tips
-
-1. When the kings face each other, do not move first. `[C5 L94]`
-2. Keep a pawn move in reserve. `[C5 L94]`
-3. Do not give a check in a simple ending. `[C5 L94]`
-4. One square between the kings is direct opposition. `[C11 L23]`
-5. With the pawn on the fifth rank, the defender draws if he has the opposition. `[C11 L23]`
-6. Never push the pawn to gain a tempo; the pawn move is your last resource. `[C11 L23]`
-7. Keep the kings opposite: the pawn move is what breaks the opposition. `[C11 L23]`
-8. The side that does not move first wins such endings. `[C11 L24]`
-9. Outflanking means going to the side, not to the front. `[C11 L24]`
-10. A king that must move first gives up the sixth rank. `[C11 L24]`
-11. The rook does not change the opposition; it only adds checks. `[C11 L24]`
-12. Odd count and his move means the opposition is yours. `[C11 L25]`
-13. Copy his direction on the same line; do not cut the corner. `[C11 L25]`
-14. A pawn move gives the opposition away; keep it in reserve. `[C11 L25]`
-15. Count again after every move, because the count changes by one each time. `[C11 L25]`
-16. Diagonal opposition is opposition, no calculation needed. `[C11 L26]`
-17. Choose the line that stays in the square of the pawn. `[C11 L26]`
-18. Straight-line opposition can put you outside the square and lose. `[C11 L26]`
-19. Move again only when the pawn moves; the count then starts again. `[C11 L26]`
-20. Beside the enemy king is stronger than in front of the pawn. `[C11 L32]`
-21. A pawn move is a tempo; keep it for the end. `[C11 L32]`
-22. The defender's king must give way when it is his move. `[C11 L32]`
-23. Take the shoulder squares in order, from the outside in. `[C11 L32]`
-24. Odd with him to move is your target. `[C11 L36]`
-25. Even with you to move is the position you must avoid. `[C11 L36]`
-26. The natural king move is often the losing one. `[C11 L36]`
-27. A pawn move spends a tempo you may need later. `[C11 L36]`
-
-## When to use it
-
-1. In a king-and-pawn ending count the opposition before you count material. The king who is NOT to move in a face-off owns the square in front of the enemy king, and that is usually the whole result (K30 [→U206]). `[C1 L6]`
-2. When you must give way, give way sideways, never backwards: backwards loses the ground twice. `[C1 L6]`
-3. Escort your own pawn with the opposition: the king walks in front of it and takes the square the pawn needs (K30 [→U206]). `[C1 L6]`
-4. When the enemy king is too close to oppose, the pawn's own speed is the answer - push it while his king is still out of range. `[C1 L6]`
-5. When your king is in front of the pawn, take the opposition. `[C5 L94]`
-6. When he has no pawn, keep one square free for him. `[C5 L94]`
-7. When a check appears, look for a king move instead. `[C5 L94]`
-8. When the pawn is on the sixth, step to the side. `[C5 L94]`
-9. Your pawn is on the fifth and his king is in front: count the squares. `[C11 L23]`
-10. It is his move and the kings are two apart: take the opposition. `[C11 L23]`
-11. You are defending: step behind the pawn before it moves. `[C11 L23]`
-12. You have a choice of two king moves: take the one that keeps the odd number. `[C11 L23]`
-13. The kings face each other and it is your move: go round. `[C11 L24]`
-14. It is his move: keep the distance and let him step aside. `[C11 L24]`
-15. You have a rook: use it for checks, not for the opposition. `[C11 L24]`
-16. The pawn is on the fifth: the key squares are on the sixth and seventh. `[C11 L24]`
-17. The kings are far apart and it is his move: keep the odd count. `[C11 L25]`
-18. You are defending: take the opposition before the kings meet. `[C11 L25]`
-19. Both kings run at the same pawns: the count decides who arrives first. `[C11 L25]`
-20. You must move first with an even count: you are the one who gives way. `[C11 L25]`
-21. You are a pawn down with kings only: find the diagonal opposition. `[C11 L26]`
-22. His passed pawn is fast: the square comes before the opposition. `[C11 L26]`
-23. Two moves look equal: take the one that does both jobs. `[C11 L26]`
-24. He refuses the draw: keep the same distance and wait. `[C11 L26]`
-25. You have an extra pawn on the wing: take the shoulder squares first. `[C11 L32]`
-26. The kings face each other and it is his move: push the pawn. `[C11 L32]`
-27. You are defending: keep the pawn at home and fight for the squares. `[C11 L32]`
-28. You want to push the pawn early: check the square of the pawn first. `[C11 L32]`
-29. You are a pawn down with all pawns fixed: play for the opposition. `[C11 L36]`
-30. Your king is in front of his king: count before you step. `[C11 L36]`
-31. You are winning such an ending: go round the side. `[C11 L36]`
-32. Your opponent offers a king move: count the squares it leaves. `[C11 L36]`
-
-## Limits, exceptions and contrary cases
-
-1. None. K30 [→U206] says the king "opposes" the enemy king without defining it; this lesson is that definition. `[C1 L6]`
-2. The opposition alone does not win. If the pawn is on the wrong square or the defender has a pawn, the position can still be a draw. `[C5 L94]`
-3. Opposition does not save every pawn ending. If the pawn is on the sixth rank or the attacker's king is ahead of it, the defender loses the opposition fight and the game. The rule applies to the pawn on the fourth or fifth rank with the kings in front, and nowhere else. `[C11 L23]`
-4. The rule is about kings, not pieces. With a rook on the board, a check can force the king back and the opposition changes hands; the count of squares between the kings is then only half the story. Count the checks your opponent has before you claim the opposition. `[C11 L24]`
-5. Distant opposition loses its value when one side has a spare pawn move. A pawn move is a tempo, and a tempo breaks the odd count: the defender with a pawn in reserve can lose the opposition and still draw. Count the pawn moves of both sides before you count the kings' squares. `[C11 L25]`
-6. Diagonal opposition fails when the passed pawn is not the only problem. With a second pawn or a rook on the board, the king that takes the opposition may lose the other wing. The rule is a drawing tool for bare kings and one pawn; read the whole board before you rely on it. `[C11 L26]`
-7. The shoulder squares are not always available. If the board is narrow, or the pawn is already on the sixth rank, the king must support the pawn directly and the opposition matters less. Here the pawn is on g5 with a wide board, so the shoulder works; with the pawn on g3 it would not. `[C11 L32]`
-8. Opposition saves nothing when the opponent has a spare pawn move. Here all the pawns were fixed, so the count decided the game; with one free pawn move for Black, the draw disappears. Count the pawn moves on both sides first. `[C11 L36]`
+3. Opposition decides king-and-pawn endings and appears in real games at every level, not only in studies; the ending is part of tactics, since a win you cannot convert is not a win. Take the square beside the enemy king, not in front of the pawn: from beside, it takes the pawn's path away. Mark the squares beside the pawn's path and take the shoulder squares in order from the outside in (h4 and h3 here, not g4), marching to the next one; with an extra wing pawn take them first. The defender who must move first loses the squares one by one and the pawn then advances for free; push it only when his king has no square left, the pawn move being the last move, not the first, because committing it before the kings are settled often turns a win into a draw (if you want to push early, check the square of the pawn first; defending, keep your pawn at home and fight for the squares). With kings and fixed pawns and no passed pawn, the result depends on who must move: an odd count with him to move is your target, an odd count with you to move (or even with you to move) is the position to avoid, and you must give way; one careless king move hands the opposition over (here Kc3 lost and Kd2 drew), the natural king move often being the losing one, so check the count before every king move, not after, and count the squares his offered king move leaves. Watch his outflanking route on both sides, since going round on the other side beats the direct one, and when you are winning such an ending go round the side yourself; a pawn down with all pawns fixed, play for the opposition. The spare pawn move is the tool: keep pawn moves in reserve while the kings fight, count the pawn moves each side has left, take the opposition with the king and use the spare pawn move when you must move, so that when the kings face each other you do not move first. A check in a simple ending is often bad, losing the square the king needed: when a check appears look for a king move instead. Go around, not through: step to the side and take the square from the flank (with the pawn on the sixth, step to the side); the neatest win uses the opposition, king to b5 driving the defender from the corner. Do not stalemate a defender who has no pawn: leave him one legal move and queen without stalemate. Limits: the shoulder squares are not always available: on a narrow board or with the pawn already on the sixth the king must support the pawn directly (with the pawn on g5 and a wide board the shoulder works, on g3 it would not); opposition saves nothing when the opponent has a spare pawn move (all pawns fixed here, so the count decided; one free black pawn move and the draw disappears), so count both sides' pawn moves first; and the opposition alone does not win if the pawn stands on the wrong square or the defender has a pawn. `[C11 L32, C11 L36, C5 L94]`
 
 ## Examples
 

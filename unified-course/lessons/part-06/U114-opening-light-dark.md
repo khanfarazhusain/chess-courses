@@ -8,148 +8,31 @@
 
 **Merges 5 source lessons:** C10 L93 *The Dark Squares After G6*; C10 L98 *Knight C4 On The Dark Squares*; C10 L124 *The Dark Squares After Bishop Takes F2*; C10 L125 *The Light Squares After Bishop G4*; C10 L136 *Bishop B5 And The Dark Squares*
 
-## Rules to remember
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A double fianchetto with g6 leaves dark squares weak. `[C10 L93]`
-2. Trade the bishop that guards them. `[C10 L93]`
-3. Keep pawns flexible until the king is safe. `[C10 L93]`
-4. In the ending, keep an entry square for the king. `[C10 L93]`
-5. A quiet setup still needs the centre. `[C10 L98]`
-6. g6 near your king needs care. `[C10 L98]`
-7. Trade the defender of the dark squares. `[C10 L98]`
-8. One open diagonal can decide a game. `[C10 L98]`
-9. A bishop without a counterpart dominates its colour. `[C10 L124]`
-10. Do not give up the bishop that covers your king. `[C10 L124]`
-11. An open file is worth more than a pawn. `[C10 L124]`
-12. Mate on e8 ends a game quickly. `[C10 L124]`
-13. A bishop without a counterpart is a long-term weapon. `[C10 L125]`
-14. Do not play Bg4 while f7 needs a defender. `[C10 L125]`
-15. Weak light squares follow a light bishop trade. `[C10 L125]`
-16. A passed pawn on the seventh rank wins. `[C10 L125]`
-17. A bishop trade can buy a colour complex. `[C10 L136]`
-18. Understand a move before you memorize it. `[C10 L136]`
-19. Forcing moves without a plan help the opponent. `[C10 L136]`
-20. A bad bishop is a target you can keep bad. `[C10 L136]`
+## Key rules: bishops, colour complexes and what follows
 
-## The concept, point by point
+1. A bishop without a counterpart dominates its colour and is a long-term weapon, so a bishop trade can buy a colour complex: do not give up the bishop that covers your king or its weak squares (a double fianchetto with g6 leaves the dark squares weak; weak light squares follow a light-bishop trade; do not play ...Bg4 while f7 needs a defender), and trade the opponent's bishop that guards his weak squares, while a bad enemy bishop is a target you keep bad. A quiet setup still needs the centre, and ...g6 near your king needs care; keep pawns flexible until the king is safe; one open diagonal can decide a game and an open file is worth more than a pawn. Forcing moves without a plan help the opponent: understand a move before you memorize it. In the ending keep an entry square for the king; a passed pawn on the seventh rank wins, and mate on e8 ends a game quickly. `[C10 L93, C10 L98, C10 L124, C10 L125, C10 L136]`
 
-1. 1.e4 e6 2.d4 g6 3.Bd3 Bg7 4.Be3 c5 5.c3 cxd4 6.cxd4 Nc6 gave Black the dark squares and a slow game. `[C10 L93]`
-2. 7.Ne2 Nge7 8.0-0 0-0 9.Nbc3 d5 10.e5 f6 11.f4 kept the centre closed. `[C10 L93]`
-3. The lecture says White missed 10.dxc5 here. After 10...Bxb2 11.Nd2 the dark bishop goes, and Black has no defender for the dark squares. `[C10 L93]`
-4. 12...fxe5 13.fxe5 a6 14.Qd2 Nb4 15.Bg5 Nxd3 16.Qxd3 left White with the dark-square pressure. `[C10 L93]`
-5. 17.Qh3 Qe8 18.Ng3 Rc8 19.Rxf8+ Qxf8 20.Rf1 Qe8 and 21.Qh4 22.Bf6 23.Rxg7 broke through. `[C10 L93]`
-6. 27.Qh6 Kh8 28.Rxg7 and 30.Qxg7+ 31.Bxg7+ traded into a king and pawn ending, and 36.a3 kept the road open until 39.Kxb3. `[C10 L93]`
-7. 1.d4 d5 2.e3 e6 3.Bd3 c6 4.Nf3 Bd6 5.Nbd2 f5 is a quiet setup, and the lecture says it still controls the central squares. `[C10 L98]`
-8. 6.c4 Qf6 7.b3 Nh6 8.Bb2 0-0 9.Qc2 Nd7 10.h3 g6 was the panic move the lecture points to. `[C10 L98]`
-9. 10...g6 left the dark squares open after 11.0-0-0 e5 12.dxe5 Nxe5 13.cxd5. `[C10 L98]`
-10. 13...cxd5 14.Nc4 dxc4 15.Bxc4+ Nhf7 16.Rxd6 gave the piece back with the attack. `[C10 L98]`
-11. 18...Be6 19.Rd7 Bxd7 20.Nxd7 Rfc8 21.Qc3 Rxc4 22.bxc4 left the king without defenders. `[C10 L98]`
-12. 22.Nd6 23.Qh8+ Kf7 24.Ne5+ Ke6 25.Qxa8 ended it. `[C10 L98]`
-13. 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5 d6 6.Nxg4 Be7 is the King's Gambit. `[C10 L124]`
-14. 7...Bxh4+ gave up the dark-square bishop, and Black already had dark squares open near the king. `[C10 L124]`
-15. 8.Nf2 Bxf2+ 9.Kxf2 Nf6 10.Nc3 Qe7 11.Bxf4 left White with the bishop pair and the open f-file. `[C10 L124]`
-16. 11...Nxe4+ gave up a developed piece with the king still on e8. `[C10 L124]`
-17. 13.Bb5+ Kf8 14.Bh6+ Kg8 15.Rh5 Bf5 16.Qd2 Bg6 17.Re1 Qg4 18.Re8# ended the game. `[C10 L124]`
-18. The lecture says giving up a bishop without a counterpart leaves you weak on that colour for the rest of the game. `[C10 L124]`
-19. 1.e4 e5 2.f4 Bc5 3.Nf3 d6 4.c3 Bg4 is the King's Gambit with the bishop out early. `[C10 L125]`
-20. 5.Bc4 Nf6 6.fxe5 Bxf3 7.Qxf3 dxe5 gave White the bishop on c4 without a counterpart. `[C10 L125]`
-21. 5...Nf6 was the mistake; 5...Nc6 held f7 and kept the bishop pair. `[C10 L125]`
-22. 7.Qxf3 and the bishop on c4 made e6 and f7 weak, and 17.d4 opened the centre. `[C10 L125]`
-23. 22.exf5 Rxf5 23.Nb6+ cxb6 and 24.Be6 pinned the queen on d7. `[C10 L125]`
-24. 28.Bxd7+ Rxd7 29.d5 Nc6 30.dxc6 Rxe3 31.cxd7+ Kb8 32.Rxc7 ended the game. `[C10 L125]`
-25. 1.e4 c5 2.Nc3 e6 3.Nf3 d5 4.Bb5+ is a reversed Nimzo-Indian with a tempo for White. `[C10 L136]`
-26. The lecture says White should castle first and wait for d4, then take on c6 to fix the pawns and grip the dark squares. `[C10 L136]`
-27. In the game 5.exd5 exd5 6.d4 was too forcing, with no plan behind the moves. `[C10 L136]`
-28. The bishop on c8 then had a future, and the knight came to d4 with tempo on the queen. `[C10 L136]`
-29. The lecture says the position after the opening was passive for White and pleasant for Black. `[C10 L136]`
-30. The game was lost after forcing moves won material for Black. `[C10 L136]`
+## Morphy against ...e6 and ...g6: weak dark squares (course 10, lecture 93)
 
-## Process: how to apply it
+2. 1.e4 e6 2.d4 g6 3.Bd3 Bg7 4.Be3 c5 5.c3 cxd4 6.cxd4 Nc6 gave Black the dark squares and a slow game; 7.Ne2 Nge7 8.0-0 0-0 9.Nbc3 d5 10.e5 f6 11.f4 kept the centre closed. White missed 10.dxc5 (dxc5 hits b2 and the dark squares; Morphy's c3 was a let-off and engines give dxc5 as the punishment): after 10...Bxb2 11.Nd2 the dark bishop goes and Black has no defender of the dark squares. 12...fxe5 13.fxe5 a6 14.Qd2 Nb4 15.Bg5 Nxd3 16.Qxd3 left White the dark-square pressure (Nf5 is a strong knight here); 17.Qh3 Qe8 18.Ng3 Rc8 19.Rxf8+ Qxf8 20.Rf1 Qe8 and 21.Qh4, 22.Bf6, 23.Rxg7 broke through, Rxg7 removing the last guard; 27.Qh6 Kh8 28.Rxg7 and 30.Qxg7+ 31.Bxg7+ traded into a king and pawn ending, where 36.a3 kept the king's road open until 39.Kxb3. Method: when he plays ...g6 take on c5 with the pawn when the bishop can take back, trading the dark bishop on b2 that guards his dark squares; keep the centre closed when you have the space and, when he blocks the centre, push on the side where you have more pawns (the kingside); take on f8 to remove a defender; in a king and pawn ending keep the road open. The game still shows the cost of a king with weak dark squares. `[C10 L93]`
 
-1. Take with the pawn on c5 when the bishop can take back. `[C10 L93]`
-2. Trade the dark bishop on b2 with dxc5. `[C10 L93]`
-3. Keep the centre closed when you have the space. `[C10 L93]`
-4. Push the pawns on the side where you have more. `[C10 L93]`
-5. Take on f8 to remove a defender. `[C10 L93]`
-6. In the ending, keep the king road open. `[C10 L93]`
-7. Build the centre with d4, e3 and Bd3. `[C10 L98]`
-8. Do not play g6 when the dark squares are your defence. `[C10 L98]`
-9. Open the queen side with c4 and cxd5. `[C10 L98]`
-10. Sacrifice the knight on c4 to open the bishop. `[C10 L98]`
-11. Put the rook on d7. `[C10 L98]`
-12. Finish with the queen on h8. `[C10 L98]`
-13. Do not take on h4 with the bishop when your king is on e8. `[C10 L124]`
-14. Keep the dark-square bishop if your pawns are on dark squares. `[C10 L124]`
-15. Meet Nxe4 with Qh5 and Bb5+. `[C10 L124]`
-16. Cover h4 before you play Qh4+. `[C10 L124]`
-17. Use the open e-file for the rook. `[C10 L124]`
-18. Mate on e8 with the bishop on h6. `[C10 L124]`
-19. Do not play Bg4 before the knight is on c6. `[C10 L125]`
-20. Hold f7 with Nc6, not Nf6. `[C10 L125]`
-21. Keep the bishop pair when your pawns are on dark squares. `[C10 L125]`
-22. Play d4 to open the centre. `[C10 L125]`
-23. Use the pin on d7 with the bishop on e6. `[C10 L125]`
-24. Push the passed pawn to the seventh rank. `[C10 L125]`
-25. Wait for d4 before you take on c6. `[C10 L136]`
-26. Give up the bishop pair for the dark squares. `[C10 L136]`
-27. Castle before you open the centre. `[C10 L136]`
-28. Do not play forcing moves without a plan. `[C10 L136]`
-29. Keep the c8 bishop out of the game. `[C10 L136]`
-30. Understand the idea, not only the move. `[C10 L136]`
+## The panic move ...g6 in a quiet setup (course 10, lecture 98)
 
-## Tips
+3. 1.d4 d5 2.e3 e6 3.Bd3 c6 4.Nf3 Bd6 5.Nbd2 f5 is a quiet setup that still controls the central squares (build the centre with d4, e3 and Bd3); 6.c4 Qf6 7.b3 Nh6 8.Bb2 0-0 9.Qc2 Nd7 10.h3 g6 was the panic move, leaving the dark squares open after 11.0-0-0 e5 12.dxe5 Nxe5 13.cxd5. 13...cxd5 14.Nc4 dxc4 15.Bxc4+ Nhf7 16.Rxd6 gave the piece back with the attack, the knight sacrifice on c4 opening the c4 bishop; 18...Be6 19.Rd7 (the key move against passive rooks) Bxd7 20.Nxd7 Rfc8 21.Qc3 Rxc4 22.bxc4 left the king without defenders, and 22.Nd6, 23.Qh8+ (winning the rook) Kf7 24.Ne5+ Ke6 25.Qxa8 ended it. Method: do not play ...g6 when the dark squares are your defence; when his king castled short look at the dark squares; open the queenside with c4 and cxd5 and open the diagonal of the b2 bishop; put the rook on d7 and finish with the queen on h8 when he has no defenders. Limit: the opening was reasonable until ...g6, Black could have played ...Qe7 instead, and the dark squares were the whole difference. `[C10 L98]`
 
-1. dxc5 hits b2 and the dark squares. `[C10 L93]`
-2. Nf5 is a strong knight here. `[C10 L93]`
-3. Rxg7 removes the last guard. `[C10 L93]`
-4. In the ending, a3 keeps the way in. `[C10 L93]`
-5. g6 weakens the dark squares. `[C10 L98]`
-6. Nc4 opens the c4 bishop. `[C10 L98]`
-7. Rd7 is the key move. `[C10 L98]`
-8. Qh8+ wins the rook. `[C10 L98]`
-9. Bxh4+ gave the bishop for a pawn. `[C10 L124]`
-10. Nxe4+ lost a developed piece. `[C10 L124]`
-11. Rh5 covered h4 and hit g5. `[C10 L124]`
-12. Re8# is the finish. `[C10 L124]`
-13. Bg4 lost the bishop for a knight. `[C10 L125]`
-14. Nf6 left f7 weak. `[C10 L125]`
-15. d4 opened the c-file and the centre. `[C10 L125]`
-16. Be6 pinned the queen. `[C10 L125]`
-17. Bb5+ provokes a weakness. `[C10 L136]`
-18. Castle and wait. `[C10 L136]`
-19. Bxc6+ fixes the pawns. `[C10 L136]`
-20. exd5 was too forcing. `[C10 L136]`
+## King's Gambit: 7...Bxh4+ gives away the dark bishop (course 10, lecture 124)
 
-## When to use it
+4. 1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5 d6 6.Nxg4 Be7 is the King's Gambit; 7...Bxh4+ gave the dark-square bishop for a pawn when Black already had dark squares open near the king, and giving up a bishop without a counterpart leaves you weak on that colour for the rest of the game. 8.Nf2 Bxf2+ 9.Kxf2 Nf6 10.Nc3 Qe7 11.Bxf4 left White the bishop pair and the open f-file; 11...Nxe4+ gave up a developed piece with the king still on e8; 13.Bb5+ Kf8 14.Bh6+ Kg8 15.Rh5 (covering h4 and hitting g5) Bf5 16.Qd2 Bg6 17.Re1 Qg4 18.Re8# finished. Method: with your king on e8 keep the bishop on f8 and do not take on h4 with it; keep the dark bishop if your pawns are on dark squares; take a knight on e4 only if the queen is safe, and meet ...Nxe4 with Qh5 and Bb5+; cover h4 before you allow ...Qh4+; with the bishop pair open the centre; use the open h-file and e-file for the rooks and mate on e8 with the bishop on h6. Limit: Black was lost anyway after 7...Bxh4+ because of the dark squares, White had only a small edge earlier after ...Nf6, and the bishop trade was the decisive fault. `[C10 L124]`
 
-1. He plays g6: take on c5. `[C10 L93]`
-2. His bishop guards the dark squares: trade it. `[C10 L93]`
-3. He blocks the centre: push on the king side. `[C10 L93]`
-4. You reach a king and pawn ending: keep the road open. `[C10 L93]`
-5. His king castled short: look at the dark squares. `[C10 L98]`
-6. You have a bishop on b2: open the diagonal. `[C10 L98]`
-7. His rooks are passive: play Rd7. `[C10 L98]`
-8. He has no defenders: check on h8. `[C10 L98]`
-9. Your king is on e8: keep the bishop on f8. `[C10 L124]`
-10. A knight sits on e4: take it only if the queen is safe. `[C10 L124]`
-11. You have the bishop pair: open the centre. `[C10 L124]`
-12. The h-file is open: use the rook. `[C10 L124]`
-13. You want Bg4: play Nc6 first. `[C10 L125]`
-14. The bishop is on c4: keep it. `[C10 L125]`
-15. Your pawns are on dark squares: keep the light bishop. `[C10 L125]`
-16. You have a passed pawn: push it. `[C10 L125]`
-17. Black has played d4: take on c6. `[C10 L136]`
-18. You have the bishop pair: keep the dark squares. `[C10 L136]`
-19. You want to play a line: know the idea first. `[C10 L136]`
-20. Your opponent has a bad bishop: keep it bad. `[C10 L136]`
+## King's Gambit with ...Bc5 and ...Bg4: the light bishop on c4 (course 10, lecture 125)
 
-## Limits, exceptions and contrary cases
+5. 1.e4 e5 2.f4 Bc5 3.Nf3 d6 4.c3 Bg4 brings the bishop out early; 5.Bc4 Nf6 (the mistake: 5...Nc6 held f7 and kept the bishop pair) 6.fxe5 Bxf3 7.Qxf3 dxe5 lost the bishop for a knight and gave White the c4 bishop without a counterpart; with the queen on f3, e6 and f7 were weak, and 17.d4 opened the centre and the c-file. 22.exf5 Rxf5 23.Nb6+ cxb6 24.Be6 pinned the queen on d7, and 28.Bxd7+ Rxd7 29.d5 Nc6 30.dxc6 Rxe3 31.cxd7+ Kb8 32.Rxc7 ended it. Method: do not play ...Bg4 before the knight is on c6, and hold f7 with ...Nc6, not ...Nf6; keep the bishop pair, and the light bishop when your pawns are on dark squares; keep your c4 bishop; play d4 to open the centre; use the pin on d7 with the bishop on e6; push a passed pawn to the seventh rank. Limit: 4...Bg4 looked active and was a liability, and White may simply be winning after 7.Qxf3, so the fault was serious, not small. `[C10 L125]`
 
-1. The lecture says Morphy played a let-off with c3, and engines give dxc5 as the punishment. The game still shows the cost of a king with weak dark squares. `[C10 L93]`
-2. The lecture says the opening was reasonable until g6, and that Black could have played Qe7 instead. The dark squares were the whole difference. `[C10 L98]`
-3. The lecture says Black was lost anyway after 7...Bxh4+ because of the dark squares, and that White had a small edge earlier after Nf6. The bishop trade was the decisive fault. `[C10 L124]`
-4. The lecture says 4...Bg4 looked active and was a liability. It also says White may simply be winning after 7.Qxf3, so the fault was serious, not small. `[C10 L125]`
-5. The lecture says the game was a painful loss and that the plan came later, from study. It also says taking on c6 at once is worse, so the move order matters. `[C10 L136]`
+## A reversed Nimzo-Indian: castle, wait and buy the dark squares (course 10, lecture 136)
+
+6. 1.e4 c5 2.Nc3 e6 3.Nf3 d5 4.Bb5+ is a reversed Nimzo-Indian with a tempo for White, the check provoking a weakness. White should castle first and wait for ...d4, then take on c6 to fix the pawns and grip the dark squares, giving up the bishop pair for them and keeping the c8 bishop bad and out of the game. In the game 5.exd5 exd5 6.d4 was too forcing with no plan: the c8 bishop then had a future, the knight came to d4 with tempo on the queen, the position after the opening was passive for White and pleasant for Black, and forcing moves then won material for Black. Method: castle before you open the centre and wait for ...d4 before Bxc6+; with the bishop pair keep the dark squares; do not play forcing moves without a plan; know the idea of a line, not only the move. Limit: the game was a painful loss and the plan came later from study; taking on c6 at once is worse, so the move order matters. `[C10 L136]`
 
 ## Examples
 

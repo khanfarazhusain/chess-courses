@@ -6,30 +6,15 @@
 
 **Merges 1 source lesson:** C2 L5 *The Provocative Hat: The Alekhine Defence*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The provocation is an opening. `[C2 L5]`
-- The hat changes mid-game. `[C2 L5]`
+## Provocation: invite the advance and attack what it creates (course 2, lecture 5)
 
-## The concept, point by point
-
-1. THE PROVOCATION IS AN OPENING: 1.e4 Nf6 invites e5 and a target-rich centre. `[C2 L5]`
-2. THE INVITATION MUST BE A REAL TEMPTATION, a weakness he must spend tempi to hold. `[C2 L5]`
-3. PLAY THE PROPHYLACTIC MOVE BEFORE THE TACTIC; ...Re8 looks passive and stops the fork. `[C2 L5]`
-4. ATTACK THE PAWN HE CREATED, not his king: the advanced c5 or e5 pawn is the target. `[C2 L5]`
-5. IF HE REFUSES THE INVITATION he is passive, and the better structure is yours. `[C2 L5]`
-6. THE HAT CHANGES MID-GAME: provocation turns into defence the moment you are a pawn up. `[C2 L5]`
-
-## When to use it
-
-1. As Black against 1.e4, know three things before you play 1...Nf6: the ...Be6 hit on c4, the ...Bg4 and ...Bg5 idea against Qh3, and the ...Re8 preparatory move (L5 [→U180] p.2, p.3). `[C2 L5]`
-2. If he plays the solid 3.Nf3, do not look for a refutation: play ...Nc6, ...Bg7, ...0-0, ...Bg4 and accept equality with his bad pieces (L5 [→U180] p.6). `[C2 L5]`
-3. Watch for the c5 pawn after he pushes it - that pawn is the plan for the next thirty moves. `[C2 L5]`
-4. Against the Alekhine, the answer is the modest system: 3.Nf3 and a small plus, not 3.c4 and an overextension you have to defend. `[C2 L5]`
-
-## Limits, exceptions and contrary cases
-
-1. A provocation played without the follow-up moves is just a bad opening: 1...Nf6 gives White the whole centre, and if you cannot answer 3.c4 and 4.d4 with ...Nc6 and ...Bg4 you are simply worse. The hat also needs the right opponent - a player who enjoys defending will refuse the red flag, and then the grinder has to be in the bag before you sit down (L5 [→U180] p.7). `[C2 L5]`
+1. THE PROVOCATION IS AN OPENING: 1.e4 Nf6 invites e5 and a target-rich centre. THE INVITATION MUST BE A REAL TEMPTATION, a weakness he must spend tempi to hold. As Black against 1.e4, know three things before you play 1...Nf6: the ...Be6 hit on c4, the ...Bg4 and ...Bg5 idea against Qh3, and the ...Re8 preparatory move (L5 p.2, p.3). `[C2 L5]`
+2. PLAY THE PROPHYLACTIC MOVE BEFORE THE TACTIC; ...Re8 looks passive and stops the fork. ATTACK THE PAWN HE CREATED, not his king: the advanced c5 or e5 pawn is the target; watch for the c5 pawn after he pushes it - that pawn is the plan for the next thirty moves. `[C2 L5]`
+3. IF HE REFUSES THE INVITATION he is passive, and the better structure is yours. If he plays the solid 3.Nf3, do not look for a refutation: play ...Nc6, ...Bg7, ...0-0, ...Bg4 and accept equality with his bad pieces (L5 p.6). Against the Alekhine, the answer is the modest system: 3.Nf3 and a small plus, not 3.c4 and an overextension you have to defend. `[C2 L5]`
+4. THE HAT CHANGES MID-GAME: provocation turns into defence the moment you are a pawn up. `[C2 L5]`
+5. Limit: a provocation played without the follow-up moves is just a bad opening: 1...Nf6 gives White the whole centre, and if you cannot answer 3.c4 and 4.d4 with ...Nc6 and ...Bg4 you are simply worse. The hat also needs the right opponent - a player who enjoys defending will refuse the red flag, and then the grinder has to be in the bag before you sit down (L5 p.7). `[C2 L5]`
 
 ## Examples
 

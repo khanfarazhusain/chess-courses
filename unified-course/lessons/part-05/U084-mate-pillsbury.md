@@ -8,65 +8,13 @@
 
 **Merges 2 source lessons:** C1 L107 *Pillsbury'S Mate: Rook Hunts, Bishop Guards Two Squares*; C5 L235 *Pillsbury'S Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Two pieces, two jobs. `[C1 L107]`
-- The pre-conditions are three. `[C1 L107]`
-- The finish is a short sequence. `[C1 L107]`
-- The bishop's square is the whole pattern. `[C1 L107]`
-- And the file often has to be opened by sacrifice. `[C1 L107]`
-- The rook comes to g1. `[C5 L235]`
-- The bishop mates on g7. `[C5 L235]`
-- A deflection comes first. `[C5 L235]`
-- The bishop also takes squares. `[C5 L235]`
-- The pattern came from analysis. `[C5 L235]`
-- He played blindfold. `[C5 L235]`
-- Check the queen's checks. `[C5 L235]`
+## Pillsbury's mate
 
-## The concept, point by point
-
-1. TWO PIECES, TWO JOBS: the ROOK is the hunter, the BISHOP guards the two escape squares. On the h-side it guards g7 and h8; on the queenside b7 and a8 (L106 [→U082] as the sibling pattern). `[C1 L107]`
-2. THE PRE-CONDITIONS ARE THREE: HIS PAWN ON g7 (b7) IS GONE, the file is open for your rook, and the king is shut in by his own two pawns and his own rook (L62 [→U197], L35 [→U024]). `[C1 L107]`
-3. THE FINISH IS A SHORT SEQUENCE: rook to the open file with check, he blocks with a queen or bishop, you take the blocker, and the same rook mates (L22 [→U101], L75 [→U031]). `[C1 L107]`
-4. THE BISHOP'S SQUARE IS THE WHOLE PATTERN: c6 (or the mirror) is where it guards both squares. When it is standing elsewhere, the lesson is the REPOSITIONING MANEUVER: check on b7, the king goes back, and Bxc6 arrives as the guard with a discovered mate (L40 [→U153], L31 [→U140]). `[C1 L107]`
-5. IF HIS ROOK SITS IN THE CORNER the bishop takes the shorter diagonal (h6-f8, guarding g7 and g8; or a6-c8). One square of difference, same mate (L49 [→U146], L51 [→U149]). `[C1 L107]`
-6. AND THE FILE OFTEN HAS TO BE OPENED BY SACRIFICE - a queen given on c6 to remove the guard, then the rook arrives (L41 [→U155], L38 [→U045]). `[C1 L107]`
-7. THE ROOK COMES TO G1. It deflected the queen away first. `[C5 L235]`
-8. THE BISHOP MATES ON G7. The rook supports her from the first rank. `[C5 L235]`
-9. A DEFLECTION COMES FIRST. His queen must leave the mating square. `[C5 L235]`
-10. THE BISHOP ALSO TAKES SQUARES. It cuts the king's flight. `[C5 L235]`
-11. THE PATTERN CAME FROM ANALYSIS. Pillsbury did not play it in the game; it was found after. `[C5 L235]`
-12. HE PLAYED BLINDFOLD. The game was one of many at the same time. `[C5 L235]`
-13. CHECK THE QUEEN'S CHECKS. A queen check is a high priority move. `[C5 L235]`
-
-## Process: how to apply it
-
-1. Find the bishop's mating square. `[C5 L235]`
-2. Deflect the piece that guards it. `[C5 L235]`
-3. Bring the rook to the first rank. `[C5 L235]`
-4. Mate with the bishop. `[C5 L235]`
-
-## Tips
-
-1. Look at the first rank for a rook. `[C5 L235]`
-2. Deflect the queen that guards g7. `[C5 L235]`
-3. Check every check, including checks on the queen. `[C5 L235]`
-
-## When to use it
-
-1. Look for it whenever his king is castled and the g-pawn (b-pawn) has traded: the two escape squares and the bishop's square are all that is left to check (L29 [→U107], L35 [→U024]). `[C1 L107]`
-2. Put the bishop on c6 first, or find the maneuver that gets it there: the pattern is the bishop's square, not the check (L43 [→U199], L31 [→U140]). `[C1 L107]`
-3. Count the blockers he can interpose on the file - queen, then bishop, then rook - and make sure your rook can take each in turn (L19 [→U022], L75 [→U031]). `[C1 L107]`
-4. The corner variant is worth knowing cold: same mate, bishop one diagonal shorter (L49 [→U146]). `[C1 L107]`
-5. When his king has castled short. `[C5 L235]`
-6. When his queen guards g7. `[C5 L235]`
-7. When your rook can reach g1. `[C5 L235]`
-8. When your bishop is near his corner. `[C5 L235]`
-
-## Limits, exceptions and contrary cases
-
-1. If his king still has a flight square, or the bishop is not on the guarding square, the checks run out and the sacrifices are wasted (L34 [→U229], L17 [→U023]). And a rook that arrives on the file before g7 is cleared is a rook that gets taken (L19 [→U022]). `[C1 L107]`
-2. The mate fails when his queen can return to g7 or take the bishop. Pull her away with a real threat. `[C5 L235]`
+1. Two pieces, two jobs: the rook is the hunter and the bishop guards the two escape squares (on the h-side g7 and h8, on the queenside b7 and a8; L106 is the sibling pattern). The bishop mates on g7 with the rook supporting her from the first rank: the rook comes to g1 after a deflection pulls his queen away from the mating square, and the bishop also cuts the king's flight. The pre-conditions are three: his pawn on g7 (b7) is gone, the file is open for your rook, and the king is shut in by his own two pawns and rook [L62, L35]. The finish is a short sequence: rook to the open file with check, he blocks with a queen or bishop, you take the blocker, and the same rook mates [L22, L75]. The bishop's square is the whole pattern: c6 (or the mirror) guards both squares; when it stands elsewhere the lesson is the repositioning maneuver (check on b7, the king goes back, Bxc6 arrives with tempo). If his rook sits in the corner the bishop takes the shorter diagonal (h6-f8, guarding g7 and g8; or a6-c8): one square of difference, same mate [L49, L51]. The file often has to be opened by sacrifice, a queen given on c6 to remove the guard, then the rook arrives [L41, L38]. The pattern came from analysis (Pillsbury did not play it in the game, it was found after) and he played blindfold, the game one of many at the same time; check the queen's checks, a queen check being a high-priority move. `[C1 L107, C5 L235]`
+2. Procedure: look for it whenever his king is castled and the g-pawn (b-pawn) has traded: the two escape squares and the bishop's square are all that is left to check [L29, L35]; put the bishop on c6 first or find the maneuver that gets it there (the pattern is the bishop's square, not the check) [L43, L31]; find the bishop's mating square, deflect the queen that guards g7 (or the piece guarding it), bring the rook to the first rank (look at the first rank for a rook), mate with the bishop; count the blockers he can interpose on the file, queen, then bishop, then rook, and make sure your rook can take each in turn [L19, L75]; the corner variant is worth knowing cold [L49]. Check every check, including checks on the queen. Use it when his king has castled short, his queen guards g7, your rook can reach g1, and your bishop is near his corner. `[C1 L107, C5 L235]`
+3. Limits: if his king still has a flight square or the bishop is not on the guarding square, the checks run out and the sacrifices are wasted [L34, L17]; a rook arriving on the file before g7 is cleared gets taken; the mate fails when his queen can return to g7 or take the bishop, so pull her away with a real threat. `[C1 L107, C5 L235]`
 
 ## Examples
 

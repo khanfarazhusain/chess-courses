@@ -8,84 +8,11 @@
 
 **Merges 3 source lessons:** C12 L39 *Counter Threat: Answer With A Bigger Threat*; C5 L252 *Ignore The Threat, Punish The King*; C3 L55 *Answer A Threat With A Bigger One*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A counter threat answers an attack with a larger attack. `[C12 L39]`
-- The lifeline is the special case with two hanging pieces. `[C12 L39]`
-- A check is the strongest counter threat. `[C12 L39]`
-- The counter threat must be bigger. `[C12 L39]`
-- The idea also saves drawn games. `[C12 L39]`
-- His move looks strong. `[C5 L252]`
-- Ask if you can do more. `[C5 L252]`
-- The king in the centre is the bigger issue. `[C5 L252]`
-- Calculate before you decide. `[C5 L252]`
-- A queen check starts the punishment. `[C5 L252]`
-- His king is the real target. `[C5 L252]`
-- Forcing moves settle the question. `[C5 L252]`
+## Answer an attack with a bigger attack
 
-## The concept, point by point
-
-1. A COUNTER THREAT ANSWERS AN ATTACK WITH A LARGER ATTACK. You do not move the attacked piece. `[C12 L39]`
-2. THE LIFELINE IS THE SPECIAL CASE WITH TWO HANGING PIECES. Each one protects the other, so both are saved. `[C12 L39]`
-3. A CHECK IS THE STRONGEST COUNTER THREAT. The enemy must answer it. `[C12 L39]`
-4. THE COUNTER THREAT MUST BE BIGGER. Taking your rook means nothing if you mate first. `[C12 L39]`
-5. LOOK AT THE ENEMY KING AND THE UNDEFENDED PIECES, not at your own attacked piece. `[C12 L39]`
-6. THE IDEA ALSO SAVES DRAWN GAMES: one sacrifice can lock the position into a draw. `[C12 L39]`
-7. HIS MOVE LOOKS STRONG. It threatens your queen. `[C5 L252]`
-8. ASK IF YOU CAN DO MORE. The lecture says: laugh at it, or parry it. `[C5 L252]`
-9. THE KING IN THE CENTRE IS THE BIGGER ISSUE. That is the downside to use. `[C5 L252]`
-10. CALCULATE BEFORE YOU DECIDE. A counter-attack needs exact lines. `[C5 L252]`
-11. A QUEEN CHECK STARTS THE PUNISHMENT. The lecture's move is Qd7+. `[C5 L252]`
-12. HIS KING IS THE REAL TARGET. Your queen can be given. `[C5 L252]`
-13. FORCING MOVES SETTLE THE QUESTION. If the checks work, ignore the threat. `[C5 L252]`
-14. WHEN A ROOK ATTACKS YOUR QUEEN, LOOK FOR A PIECE THAT ATTACKS HIS, since a queen move loses a tempo and a piece move can gain one. `[C3 L55]`
-15. THE POINT IS THE CHECK THAT COMES AFTER, and 23...Bg4 24.Nxg4 Nxg4+ means the recapture on g4 arrives with check, so his queen has to take it. `[C3 L55]`
-16. SO THE QUEEN ON b3 WAS SAFE, because two queens were attacked and only one side could answer with a check, which is the whole difference. `[C3 L55]`
-17. THE KNIGHT FALLS ON THE SAME MOVE, and 25...Qxc2 wins a piece because the knight on c2 was defended only by the queen that had to leave e2. `[C3 L55]`
-18. THE EXCHANGE COMES FROM THE SAME PATTERN, and 26...Nxf2 is met by 27.Rxf2 Qxf2, which wins a rook for a knight while the white king sits on h2. `[C3 L55]`
-19. THE ROOKS THEN COME TO THE FILE, with ...Rh6, ...Rg6 and ...Rd8 turning the material into a won ending. `[C3 L55]`
-
-## Process: how to apply it
-
-1. List what the enemy threatens. `[C12 L39]`
-2. List your checks and your attacks on undefended pieces. `[C12 L39]`
-3. Compare the two lists. Choose the bigger one. `[C12 L39]`
-4. Play the counter threat and let the enemy answer it. `[C12 L39]`
-5. Then take your material. `[C12 L39]`
-6. Note the threat, but do not answer it yet. `[C5 L252]`
-7. Look for a check on his king. `[C5 L252]`
-8. Calculate the forcing line. `[C5 L252]`
-9. Mate or win more than you lose. `[C5 L252]`
-
-## Tips
-
-1. If the enemy queen is busy taking your piece, it is not defending. `[C12 L39]`
-2. A back-rank mate beats any material threat. `[C12 L39]`
-3. Pinned pieces can still give check; that is the counter-pin. `[C12 L39]`
-4. Before you run, ask what you can take. `[C12 L39]`
-5. Look for a check before you save your queen. `[C5 L252]`
-6. Count his king's squares. `[C5 L252]`
-7. Calculate the line to the end. `[C5 L252]`
-
-## When to use it
-
-1. When your queen is attacked and the enemy back rank is weak. `[C12 L39]`
-2. When two of your pieces hang and the enemy has a loose piece. `[C12 L39]`
-3. When a pin can be broken by a check. `[C12 L39]`
-4. When his king is in the centre. `[C5 L252]`
-5. When his threat is slow. `[C5 L252]`
-6. When you can check at once. `[C5 L252]`
-7. When you have more attackers than he has defenders. `[C5 L252]`
-8. When your queen is attacked, list every checking or capturing reply with a piece before you move the queen. `[C3 L55]`
-9. Prefer the reply that makes a threat of your own, especially one with check, because the defender then has to answer twice. `[C3 L55]`
-10. Keep your queen defended by a pawn when you park it near his pieces, so the counter-attack does not lose it. `[C3 L55]`
-11. Take the pawn in front of the castled king with a knight when the king is on h2 and no rook can reach the f file. `[C3 L55]`
-
-## Limits, exceptions and contrary cases
-
-1. A counter threat loses when the enemy's threat is faster. If he mates or wins the queen on his next move, your attack on a rook is too slow. Count his threats first, then yours. `[C12 L39]`
-2. If the checks run out, you have lost your queen for nothing. Prove the mate before you ignore the threat. `[C5 L252]`
-3. The counter-attack is wrong when his threat wins material outright. If the rook can take the queen next move and no check follows, the bigger threat is only a bluff and costs the game. `[C3 L55]`
+1. A counter-threat answers an attack with a larger one instead of moving the attacked piece: before you run, ask what you can take, and look at his king and undefended pieces, not at your attacked piece. List what he threatens, then your checks and attacks on undefended pieces, compare the lists and choose the bigger; play the counter-threat, let him answer it, then take your material. A check is the strongest counter-threat because he must answer it; the counter-threat must be bigger (taking your rook means nothing if you mate first), and a back-rank mate beats any material threat, so when your queen is attacked and his back rank is weak, use it. If his queen is busy taking your piece, it is not defending. The lifeline is the special case with two hanging pieces that protect each other so both are saved (when two of yours hang and he has a loose piece). Pinned pieces can still give check, the counter-pin, so a pin can be broken by a check. The idea also saves drawn games: one sacrifice can lock the position into a draw. His move may look strong and threaten your queen, but ask if you can do more: laugh at it or parry it. With his king in the centre, the bigger issue and the downside to use, look for a check before saving your queen (the lecture's Qd7+ starts the punishment); his king is the real target and your queen can be given; count his king's squares and calculate the forcing line to the end before deciding, since if the checks work you ignore the threat, mating or winning more than you lose (when his threat is slow, you can check at once, and you have more attackers than he has defenders). When a rook attacks your queen, look for a piece that attacks his queen, since a queen move loses a tempo and a piece move can gain one: list every checking or capturing reply with a piece before moving the queen, preferring one with a threat of your own, especially with check, so the defender must answer twice. In the game the point was the check after: 23...Bg4 24.Nxg4 Nxg4+ recaptured on g4 with check, forcing his queen to take, so the queen on b3 was safe: two queens were attacked and only one side could answer with a check, the whole difference. The knight fell on the same move: 25...Qxc2 won a piece because the c2 knight was defended only by the queen that had to leave e2; the same pattern gave the exchange, 26...Nxf2 27.Rxf2 Qxf2, a rook for a knight with White's king on h2 (take the pawn in front of the castled king with a knight when the king is on h2 and no rook can reach the f-file); then the rooks came to the file with ...Rh6, ...Rg6 and ...Rd8 and the material became a won ending. Keep your queen defended by a pawn when you park it near his pieces, so the counter-attack does not lose it. Limits: a counter-threat loses when his threat is faster: if he mates or wins the queen next move, attacking a rook is too slow, so count his threats first, then yours; if the checks run out you lost your queen for nothing, so prove the mate before ignoring the threat; and when his threat wins material outright and no check follows, the bigger threat is only a bluff and costs the game. `[C12 L39, C5 L252, C3 L55]`
 
 ## Examples
 

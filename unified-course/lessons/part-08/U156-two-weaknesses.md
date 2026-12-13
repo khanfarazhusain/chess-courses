@@ -8,143 +8,55 @@
 
 **Merges 6 source lessons:** C1 L42 *Two Weaknesses: One Defender Cannot Cover Two*; C4 L8 *Open The Second Front*; C6 L19 *Add A Second Weakness Before You Strike*; C6 L58 *Give Him A Second Problem To Carry*; C6 L97 *Two Weaknesses Make One Tactic*; C8 L145 *A Capture With Two Weaknesses*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- One weakness is almost always holdable. `[C1 L42]`
-- Fix before you switch. `[C1 L42]`
-- Space decides the race. `[C1 L42]`
-- Keep the heavy pieces on. `[C1 L42]`
-- Patience, then the blow. `[C1 L42]`
-- The same law in defence. `[C1 L42]`
-- Count his pieces on the wing you are not attacking. `[C4 L8]`
-- The second front costs one pawn move. `[C4 L8]`
-- His answer puts a piece where you can hit it. `[C4 L8]`
-- Two pawns against one is the count that pays. `[C4 L8]`
-- The piece that mates is the one he never moved. `[C4 L8]`
-- The pawns he fixed are still there at the end. `[C4 L8]`
+## Two weaknesses on two wings (course 1, lecture 42)
 
-## The concept, point by point
+1. ONE WEAKNESS IS ALMOST ALWAYS HOLDABLE. Fix it so his pieces are glued to it, then open a second one on the other wing (L41). FIX BEFORE YOU SWITCH: the first weakness must be unable to move or to trade itself off, otherwise it walks away while you are busy on the other side (L41). Name the first weakness and the piece that must guard it; that officer is the one you are really attacking (L37). `[C1 L42]`
+2. SPACE DECIDES THE RACE. The side with more space switches wings in two or three moves; the cramped defender needs four or five, and that gap is the whole plan (L99). Count the moves each side needs to switch wings before you commit: if his king is nearer the second wing than yours, open it on the other side instead (L99). `[C1 L42]`
+3. CREATE THE SECOND FRONT WITH A PAWN BREAK, not with a piece: g4-g5 or a4-a5 on the opposite wing opens lines that cannot be closed again (L33). A single pawn break that creates the second weakness is worth more than a beautiful piece manoeuvre (L33). `[C1 L42]`
+4. KEEP THE HEAVY PIECES ON. Rooks and queens change wings in one move; in a pure knight ending the switch takes three moves and the plan dies (L52). Keep one rook flexible rather than doubling: the rook that can go both ways is the one that punishes the overload (L51). `[C1 L42]`
+5. PATIENCE, THEN THE BLOW: while he is tied to the first weakness, walk your king and rooks to their best squares, and only then strike on the second front (L43). THE SAME LAW IN DEFENCE: give him one problem at a time. If two weaknesses can be attacked at once, trade a piece to remove one of the attackers (L63). DO NOT CALL TWO SQUARES TWO WEAKNESSES unless both are genuinely weak: a hole you cannot enter and a pawn you cannot attack are not fronts (L94). `[C1 L42]`
+6. Limit: two weaknesses need a position that allows a second front at all. In a symmetrical, locked structure there is nothing to open, and chasing a second front just weakens your own king. Then the correct plan is the single weakness, patiently, with the endgame as the target (L92). `[C1 L42]`
 
-1. ONE WEAKNESS IS ALMOST ALWAYS HOLDABLE. Fix it so his pieces are glued to it, then open a second one on the other wing (L41 [→U155]). `[C1 L42]`
-2. FIX BEFORE YOU SWITCH: the first weakness must be unable to move or to trade itself off, otherwise it walks away while you are busy on the other side (L41 [→U155]). `[C1 L42]`
-3. SPACE DECIDES THE RACE. The side with more space switches wings in two or three moves; the cramped defender needs four or five, and that gap is the whole plan (L99 [→U152]). `[C1 L42]`
-4. CREATE THE SECOND FRONT WITH A PAWN BREAK, not with a piece: g4-g5 or a4-a5 on the opposite wing opens lines that cannot be closed again (L33 [→U162]). `[C1 L42]`
-5. KEEP THE HEAVY PIECES ON. Rooks and queens change wings in one move; in a pure knight ending the switch takes three moves and the plan dies (L52 [→U143]). `[C1 L42]`
-6. PATIENCE, THEN THE BLOW: while he is tied to the first weakness, walk your king and rooks to their best squares, and only then strike on the second front (L43 [→U199]). `[C1 L42]`
-7. THE SAME LAW IN DEFENCE: give him one problem at a time. If two weaknesses can be attacked at once, trade a piece to remove one of the attackers (L63 [→U196]). `[C1 L42]`
-8. DO NOT CALL TWO SQUARES TWO WEAKNESSES unless both are genuinely weak: a hole you cannot enter and a pawn you cannot attack are not fronts (L94 [→U167]). `[C1 L42]`
-9. COUNT HIS PIECES ON THE WING YOU ARE NOT ATTACKING. At move 26 Black's knight on b6, bishop on d8, knight on e8 and rook on c6 all stood on the queenside watching a5 and d6; not one of them could reach g7 in two moves. `[C4 L8]`
-10. THE SECOND FRONT COSTS ONE PAWN MOVE. 27.f4 attacked e5, and Black had to answer 27...Bf6; the pawn then took on e5 at move 28 and the f-file was open. `[C4 L8]`
-11. HIS ANSWER PUTS A PIECE WHERE YOU CAN HIT IT. 28.fxe5 Bxe5 29.Nbd4 attacked the bishop on e5, so White gained a move while opening the file. `[C4 L8]`
-12. TWO PAWNS AGAINST ONE IS THE COUNT THAT PAYS. 31.Nf4 Bxf4 32.gxf4 traded knight for bishop and left White with the only rook on the f-file and a pawn on f4 that could advance to f5. `[C4 L8]`
-13. THE PIECE THAT MATES IS THE ONE HE NEVER MOVED. 33.Ng5 put the knight on g5, where it held f7; 43.Qxf7 was mate because that knight covered the square the queen landed on. `[C4 L8]`
-14. THE PAWNS HE FIXED ARE STILL THERE AT THE END. a5 and d6 were never taken; the win came from the wing his pieces had left, which is what the count at move 26 predicted. `[C4 L8]`
-15. One weakness is a target. Two weaknesses are a plan: he can defend one of them, not both. `[C6 L19]`
-16. Do not castle because the rules say so. The rook on h1 is worth more than a king in the corner while the h file is still closed. `[C6 L19]`
-17. A bishop with no squares is not a defender. Attack the wing where his bishop cannot work. `[C6 L19]`
-18. Keep the position closed while you add the second weakness. Open it only when the pieces are ready. `[C6 L19]`
-19. A move that threatens two things makes him choose. Rc1 threatened Nd5 and kept every other weakness alive. `[C6 L19]`
-20. A plan that gains a move each time ends in a panic move. `[C6 L19]`
-21. White blockades the isolated queen's pawn on d4 and ties Black's pieces to it. `[C6 L58]`
-22. The knights are better than the bishops here, so White trades the knight that challenges d4. `[C6 L58]`
-23. Qc5 and Bf3 put the pieces on their best squares before the next plan starts. `[C6 L58]`
-24. g4 is the second plan. It attacks the king while the pieces are still busy with the pawn. `[C6 L58]`
-25. The lecture says g5 was an inaccuracy: it weakens f5, and the queen can use that square. `[C6 L58]`
-26. h4 was the better move. It keeps f5 covered and prepares the rook lift. `[C6 L58]`
-27. 4.Qc2 avoids 4.Qb3 and is the move the lecture calls Kasparov's choice. `[C6 L97]`
-28. 6...Qd6 and 7...Ne4 are slight inaccuracies; the lecture says Black should have castled. `[C6 L97]`
-29. 8...Qg6 9.Qb3 9...c5 10.f3 10...Nxc3 11.bxc3 give White the open b-file and a target on d5. `[C6 L97]`
-30. 11...Ba5 keeps the bishop active but leaves it without a retreat. `[C6 L97]`
-31. 12.Bxb8 12...Rxb8 13.Qb5+ 13...Bd7 14.Qxa5 wins the bishop. `[C6 L97]`
-32. 12.Qa4+ would let 12...Nc6 save the bishop, so the knight goes first. `[C6 L97]`
-33. The lecture says the king on e8 is the first clue, and the unprotected piece is the second. `[C6 L97]`
-34. Two checks existed, and both were dropped: the king could take, and the weakness they made could not be used. `[C8 L145]`
-35. The captures came next. Most gained nothing, and one gave the opponent a cage to unlock. `[C8 L145]`
-36. The capture of the knight was the move. It took a defender, it pinned the rook, and it weakened d1. That is two weaknesses from one move. `[C8 L145]`
-37. The rook check on b1 then forced the rook onto d1, and the capture on d1 mated. `[C8 L145]`
-38. So a capture can make more than one weakness. Count them. `[C8 L145]`
-39. The bishop already looked at d1, so the weakness was ready before the move. `[C8 L145]`
+## The second front costs one pawn move (course 4, lecture 8)
 
-## Decisions at the board
+7. At move 27 White chose between 27.f4, opening a second front on the kingside, and 26.Nb5 or 25.Qd1 continued queenside pressure on a5 and d6. The criterion is a count of his pieces that can cross the board: when his knights, bishops and rooks are all tied to one wing, the other wing has no defenders, and a pawn break there costs one move. COUNT HIS PIECES ON THE WING YOU ARE NOT ATTACKING: at move 26 Black's knight on b6, bishop on d8, knight on e8 and rook on c6 all stood on the queenside watching a5 and d6; not one of them could reach g7 in two moves. Use it: when his pieces are all on one wing, count the moves each needs to reach the other; if the answer is three or more, break there. `[C4 L8]`
+8. THE SECOND FRONT COSTS ONE PAWN MOVE: 27.f4 attacked e5, and Black had to answer 27...Bf6; the pawn then took on e5 at move 28 and the f-file was open. Before the break, make sure it attacks something, so his reply is forced and your next move is free. `[C4 L8]`
+9. HIS ANSWER PUTS A PIECE WHERE YOU CAN HIT IT: 28.fxe5 Bxe5 29.Nbd4 attacked the bishop on e5, so White gained a move while opening the file. When his reply puts a piece on a square your knight can reach, take the tempo and keep the file open. `[C4 L8]`
+10. TWO PAWNS AGAINST ONE IS THE COUNT THAT PAYS: 31.Nf4 Bxf4 32.gxf4 traded knight for bishop and left White with the only rook on the f-file and a pawn on f4 that could advance to f5. THE PIECE THAT MATES IS THE ONE HE NEVER MOVED: 33.Ng5 put the knight on g5, where it held f7; 43.Qxf7 was mate because that knight covered the square the queen landed on. `[C4 L8]`
+11. THE PAWNS HE FIXED ARE STILL THERE AT THE END: a5 and d6 were never taken; the win came from the wing his pieces had left, which is what the count at move 26 predicted. Keep the fixed pawns fixed; the wing you left is the one that decides, and the pawns there are the reason his pieces never came back. `[C4 L8]`
+12. Limit: the rule fails when his pieces are central rather than committed. If a rook stands on the same rank as both wings, or a knight on e7 reaches every square, the second front is met by the same pieces and you have spent a pawn move for nothing. Count the pieces that can reach both wings before you open the second one. `[C4 L8]`
 
-1. At move 27 White chose between 27.f4, opening a second front on the kingside, and 26.Nb5 or 25.Qd1 continued queenside pressure on a5 and d6. The criterion is a count of his pieces that can cross the board: when his knights, bishops and rooks are all tied to one wing, the other wing has no defenders, and a pawn break there costs one move. `[C4 L8]`
+## One weakness is a target, two are a plan (course 6, lecture 19)
 
-## Process: how to apply it
+13. One weakness is a target. Two weaknesses are a plan: he can defend one of them, not both. Name his first weakness, then find one on the other wing; use it when he has one weakness you cannot use yet. Add the second weakness with a pawn move he must answer; 17.b4 opens a second front on the queenside. Keep the position closed while you add the second weakness; open it only when the pieces are ready. `[C6 L19]`
+14. Do not castle because the rules say so. The rook on h1 is worth more than a king in the corner while the h file is still closed: delay castling while your rook still has work on its first square; 9.Be3 keeps the rook on h1 at home; the h file is the plan. Use it when your rook is stronger on its first square than in the corner. `[C6 L19]`
+15. A bishop with no squares is not a defender. Attack the wing where his bishop cannot work; 14.Bg5 puts the bishop on the diagonal his bishop cannot use. Use it when his bishop has no open diagonal. `[C6 L19]`
+16. A move that threatens two things makes him choose: Rc1 threatened Nd5 and kept every other weakness alive. Lift the rook to the file that hits both. A plan that gains a move each time ends in a panic move. When he covers both, find the forcing move: Nf5, and the queen follows; 22...Qe7 lost to 23.Nf5, which hits the queen and g7. `[C6 L19]`
+17. Limit: a second weakness costs moves and pawns. If the first weakness is not real, the second one only loosens your own position. Then the plan is to keep the position closed and wait for his next pawn move. `[C6 L19]`
 
-1. Name his first weakness. Then find one on the other wing. `[C6 L19]`
-2. Delay castling while your rook still has work on its first square. `[C6 L19]`
-3. Add the second weakness with a pawn move he must answer. `[C6 L19]`
-4. Lift the rook to the file that hits both. `[C6 L19]`
-5. When he covers both, find the forcing move: Nf5, and the queen follows. `[C6 L19]`
-6. Freeze the pawn he has to defend. `[C6 L58]`
-7. Trade the piece that challenges your blockading square. `[C6 L58]`
-8. Put your queen and bishop on their best squares. `[C6 L58]`
-9. Start a second plan against his king. `[C6 L58]`
-10. Check that your new pawn move does not give him a square. `[C6 L58]`
-11. Look at his king before you look at your own plan. `[C6 L97]`
-12. Count the pieces he leaves without a defender. `[C6 L97]`
-13. Trade the defender before you take the target. `[C6 L97]`
-14. Check with the queen on the diagonal that hits his king. `[C6 L97]`
-15. Take the material and keep your king safe. `[C6 L97]`
-16. List the checks and drop the ones that free the opponent. `[C8 L145]`
-17. List the captures. `[C8 L145]`
-18. Count the weaknesses each capture makes. `[C8 L145]`
-19. Keep the capture with two. `[C8 L145]`
-20. Play the forced reply and the check. `[C8 L145]`
-21. Mate. `[C8 L145]`
+## A second plan against the king while the pieces are tied to the pawn (course 6, lecture 58)
 
-## Tips
+18. White blockades the isolated queen's pawn on d4 and ties Black's pieces to it: freeze the pawn he has to defend. The knights are better than the bishops here, so White trades the knight that challenges d4: trade the piece that challenges your blockading square; the knight on d4 is the piece to trade. Qc5 and Bf3 put the pieces on their best squares before the next plan starts; they are the optimal squares. `[C6 L58]`
+19. g4 is the second plan. It attacks the king while the pieces are still busy with the pawn; g4 makes him defend the king as well as the pawn. Start a second plan against his king. The lecture says g5 was an inaccuracy: it weakens f5, and the queen can use that square (g5 weakens f5, and his queen can go there). h4 was the better move. It keeps f5 covered and prepares the rook lift (h4 keeps f5 covered and prepares Rh3 or Rg3). Check that your new pawn move does not give him a square. `[C6 L58]`
+20. Use it: when his pieces are tied to one weakness; when your pieces are already on their best squares; when his king has no defender near it. `[C6 L58]`
+21. Limit: a second plan can break the first. If the pawn move that attacks his king also gives his queen a square in your position, he solves both problems with one move. `[C6 L58]`
 
-1. 9.Be3 keeps the rook on h1 at home; the h file is the plan. `[C6 L19]`
-2. 14.Bg5 puts the bishop on the diagonal his bishop cannot use. `[C6 L19]`
-3. 17.b4 opens a second front on the queenside. `[C6 L19]`
-4. 22...Qe7 lost to 23.Nf5, which hits the queen and g7. `[C6 L19]`
-5. The knight on d4 is the piece to trade. `[C6 L58]`
-6. Qc5 and Bf3 are the optimal squares. `[C6 L58]`
-7. g4 makes him defend the king as well as the pawn. `[C6 L58]`
-8. g5 weakens f5, and his queen can go there. `[C6 L58]`
-9. h4 keeps f5 covered and prepares Rh3 or Rg3. `[C6 L58]`
-10. 7...O-O was safer; the king on e8 gives White the diagonals. `[C6 L97]`
-11. 12.Bxb8 first, then 13.Qb5+. `[C6 L97]`
-12. 12.Qa4+ fails to 12...Nc6. `[C6 L97]`
-13. 14.Qxa5 wins a piece and ends the game. `[C6 L97]`
-14. A capture can make two weaknesses. `[C8 L145]`
-15. A pin is a weakness. `[C8 L145]`
-16. The bishop that looks at a square makes the weakness usable. `[C8 L145]`
-17. Freeing the opponent's cage is a loss. `[C8 L145]`
+## King in the centre plus a loose piece (course 6, lecture 97)
 
-## When to use it
+22. 4.Qc2 avoids 4.Qb3 and is the move the lecture calls Kasparov's choice. 6...Qd6 and 7...Ne4 are slight inaccuracies; the lecture says Black should have castled (7...O-O was safer; the king on e8 gives White the diagonals). The lecture says the king on e8 is the first clue, and the unprotected piece is the second. Look at his king before you look at your own plan; use it when his king has not castled. `[C6 L97]`
+23. 8...Qg6 9.Qb3 9...c5 10.f3 10...Nxc3 11.bxc3 give White the open b-file and a target on d5. 11...Ba5 keeps the bishop active but leaves it without a retreat. Count the pieces he leaves without a defender; use it when he has a piece with no escape square. `[C6 L97]`
+24. 12.Bxb8 12...Rxb8 13.Qb5+ 13...Bd7 14.Qxa5 wins the bishop; 12.Bxb8 first, then 13.Qb5+; 14.Qxa5 wins a piece and ends the game. 12.Qa4+ would let 12...Nc6 save the bishop, so the knight goes first (12.Qa4+ fails to 12...Nc6). Trade the defender before you take the target; use it when a trade removes the only defender of that piece. Check with the queen on the diagonal that hits his king; take the material and keep your king safe. `[C6 L97]`
+25. Limit: two weaknesses do not always make a tactic. If his king can castle and the loose piece can be defended with a developing move, the checks only lose time, and your queen ends on a square where his pieces attack her. `[C6 L97]`
 
-1. Name the first weakness and the piece that must guard it; that officer is the one you are really attacking (L37 [→U042]). `[C1 L42]`
-2. Count the moves each side needs to switch wings before you commit: if his king is nearer the second wing than yours, open it on the other side instead (L99 [→U152]). `[C1 L42]`
-3. A single pawn break that creates the second weakness is worth more than a beautiful piece manoeuvre (L33 [→U162]). `[C1 L42]`
-4. Keep one rook flexible rather than doubling: the rook that can go both ways is the one that punishes the overload (L51 [→U149]). `[C1 L42]`
-5. When his pieces are all on one wing, count the moves each needs to reach the other; if the answer is three or more, break there. `[C4 L8]`
-6. Before the break, make sure it attacks something, so his reply is forced and your next move is free. `[C4 L8]`
-7. When his reply puts a piece on a square your knight can reach, take the tempo and keep the file open. `[C4 L8]`
-8. Keep the fixed pawns fixed; the wing you left is the one that decides, and the pawns there are the reason his pieces never came back. `[C4 L8]`
-9. When he has one weakness you cannot use yet. `[C6 L19]`
-10. When your rook is stronger on its first square than in the corner. `[C6 L19]`
-11. When his bishop has no open diagonal. `[C6 L19]`
-12. When his pieces are tied to one weakness. `[C6 L58]`
-13. When your pieces are already on their best squares. `[C6 L58]`
-14. When his king has no defender near it. `[C6 L58]`
-15. When his king has not castled. `[C6 L97]`
-16. When he has a piece with no escape square. `[C6 L97]`
-17. When a trade removes the only defender of that piece. `[C6 L97]`
-18. A capture takes a defender and pins a piece: play it. `[C8 L145]`
-19. Two weaknesses in one move: enough. `[C8 L145]`
-20. The rook must block: capture it. `[C8 L145]`
-21. The opponent's cage can be opened by your move: drop it. `[C8 L145]`
+## A capture that makes two weaknesses (course 8, lecture 145)
 
-## Limits, exceptions and contrary cases
-
-1. Two weaknesses need a position that allows a second front at all. In a symmetrical, locked structure there is nothing to open, and chasing a second front just weakens your own king. Then the correct plan is the single weakness, patiently, with the endgame as the target (L92 [→U157]). `[C1 L42]`
-2. The rule fails when his pieces are central rather than committed. If a rook stands on the same rank as both wings, or a knight on e7 reaches every square, the second front is met by the same pieces and you have spent a pawn move for nothing. Count the pieces that can reach both wings before you open the second one. `[C4 L8]`
-3. A second weakness costs moves and pawns. If the first weakness is not real, the second one only loosens your own position. Then the plan is to keep the position closed and wait for his next pawn move. `[C6 L19]`
-4. A second plan can break the first. If the pawn move that attacks his king also gives his queen a square in your position, he solves both problems with one move. `[C6 L58]`
-5. Two weaknesses do not always make a tactic. If his king can castle and the loose piece can be defended with a developing move, the checks only lose time, and your queen ends on a square where his pieces attack her. `[C6 L97]`
-6. A capture with two weaknesses can still be met by a resource, and the pinned piece may not stay pinned. The transcript's line mates at once. Count the defender's replies before you take. `[C8 L145]`
+26. Two checks existed, and both were dropped: the king could take, and the weakness they made could not be used. List the checks and drop the ones that free the opponent. Freeing the opponent's cage is a loss; when the opponent's cage can be opened by your move, drop it. `[C8 L145]`
+27. The captures came next. Most gained nothing, and one gave the opponent a cage to unlock. List the captures; count the weaknesses each capture makes; keep the capture with two. So a capture can make more than one weakness; count them (a capture can make two weaknesses). `[C8 L145]`
+28. The capture of the knight was the move. It took a defender, it pinned the rook, and it weakened d1. That is two weaknesses from one move. A pin is a weakness. When a capture takes a defender and pins a piece, play it; two weaknesses in one move are enough. `[C8 L145]`
+29. The bishop already looked at d1, so the weakness was ready before the move; the bishop that looks at a square makes the weakness usable. The rook check on b1 then forced the rook onto d1, and the capture on d1 mated. Play the forced reply and the check; mate. When the rook must block, capture it. `[C8 L145]`
+30. Limit: a capture with two weaknesses can still be met by a resource, and the pinned piece may not stay pinned. The transcript's line mates at once. Count the defender's replies before you take. `[C8 L145]`
 
 ## Examples
 

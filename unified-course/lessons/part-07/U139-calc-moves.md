@@ -8,400 +8,47 @@
 
 **Merges 37 source lessons:** C8 L309 *The Queen Move To B8*; C8 L311 *The Knight Move To D5*; C8 L315 *The Rook Move To H6*; C8 L320 *The Rook Move To H8*; C8 L358 *The Queen Move To F2*; C8 L360 *The Queen Move To E2*; C8 L361 *The Pawn Move To B6*; C8 L364 *The Pawn Move To G5*; C8 L372 *The Castle On The Queenside*; C8 L374 *The Knight Move To C3*; C8 L393 *The Rook Move To D1*; C8 L399 *The Pawn Move To F5*; C8 L401 *The Rook Move To E8*; C8 L403 *The Rook Move To C7*; C8 L419 *The Bishop Move To H6*; C8 L424 *The Pawn Move To D6*; C8 L427 *The Queen Move To F6*; C8 L429 *The Bishop Move To E7*; C8 L433 *The Bishop Move To E4*; C8 L438 *The Queen Move To A8*; C8 L440 *The Knight Move To F4*; C8 L442 *The Rook Move To D8*; C8 L443 *The Queen Move To D2*; C8 L445 *The Queen Move To G7*; C8 L446 *The Knight Move To G5*; C8 L447 *The Rook Move To D8*; C8 L448 *The Queen Move To F6*; C8 L449 *The Bishop Move To E1*; C8 L450 *The Queen Move To E8*; C8 L451 *The Bishop Move To D5*; C8 L453 *The Knight Move To F5*; C8 L455 *The Bishop Move To G8*; C8 L459 *The Rook Move To E8*; C8 L461 *The Pawn Move To E6*; C8 L462 *The Rook Move To D7*; C8 L467 *The Queen Move To F6*; C8 L470 *The Rook Move To A8*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Qb8+ forces Kxb8 or Kd8. `[C8 L309]`
-2. Kxb8 loses to c7#. `[C8 L309]`
-3. Kd8 loses to Qxd6+ (more material). `[C8 L309]`
-4. A major threat can be stronger than a check. `[C8 L309, C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
-5. The king is in a cage; the opponent resigned. `[C8 L309]`
-6. Judge the final position, not just the material. `[C8 L309, C8 L311]`
-7. Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate. `[C8 L311]`
-8. The queen is a vulnerable piece; attacking it is a major threat. `[C8 L311]`
-9. A check that wins material in all variations is very strong. `[C8 L311]`
-10. The opponent's king is in a cage. `[C8 L311]`
-11. A knight can attack the queen and threaten mate. `[C8 L311]`
-12. Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins. `[C8 L315]`
-13. Rh6+ clears the h-file (clearance spice). `[C8 L315]`
-14. A check that clears a line is very strong. `[C8 L315]`
-15. The king is in a cage; the checks are forced. `[C8 L315, C8 L320, C8 L372, C8 L393, C8 L438, C8 L442, C8 L445, C8 L450, C8 L453, C8 L459, C8 L462]`
-16. Qg5+ is the final blow. `[C8 L315]`
-17. Clearance can turn a slow win into a swift one. `[C8 L315]`
-18. Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates. `[C8 L320]`
-19. Rh8+ vacates the h8 square (square vacation spice). `[C8 L320]`
-20. A check that vacates a square is very strong. `[C8 L320]`
-21. Qd8+ uses the vacated square. `[C8 L320]`
-22. Our own pieces can get in the way of key squares. `[C8 L320]`
-23. Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins. `[C8 L358]`
-24. Qf2 uses a semi-open file. `[C8 L358]`
-25. Re3 is the follow up. `[C8 L358]`
-26. A queen move can be stronger than a check. `[C8 L358]`
-27. The king is in a cage; the threat is forced. `[C8 L358, C8 L360, C8 L364, C8 L374, C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
-28. The opponent resigned. `[C8 L358, C8 L360, C8 L361, C8 L364, C8 L372, C8 L374, C8 L393, C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L438, C8 L440, C8 L442, C8 L443, C8 L445, C8 L446, C8 L447, C8 L448, C8 L449, C8 L450, C8 L451, C8 L453, C8 L455, C8 L459, C8 L461, C8 L462, C8 L467, C8 L470]`
-29. Qe2 Nf6 Nc6+ wins the queen. `[C8 L360]`
-30. Qe2 is a quiet move (not a check). `[C8 L360]`
-31. Nc6+ is the follow up. `[C8 L360]`
-32. A quiet move can be stronger than a check. `[C8 L360]`
-33. b6 axb6 c6 bxc6 a6 creates a pass pawn. `[C8 L361]`
-34. b6 is a pawn move that creates a pass pawn. `[C8 L361]`
-35. a6 is the final blow. `[C8 L361]`
-36. A pawn move can be stronger than a check. `[C8 L361, C8 L364]`
-37. The king is too slow to catch the pawn. `[C8 L361]`
-38. g5 Be3 g4 wins a piece (black to play). `[C8 L364]`
-39. g5 is a pawn move that attacks the bishop. `[C8 L364]`
-40. g4 is the follow up. `[C8 L364]`
-41. Qxd8+ Kxd8 O-O-O+ wins material. `[C8 L372]`
-42. Qxd8+ is a check that creates a weakness. `[C8 L372]`
-43. O-O-O+ is the follow up (castling). `[C8 L372]`
-44. A check that creates a weakness is very strong. `[C8 L372, C8 L393, C8 L438, C8 L442, C8 L445, C8 L450, C8 L453, C8 L459, C8 L462]`
-45. Nc3 saves the knight (black to play). `[C8 L374]`
-46. Nc3 is a knight move that saves the knight. `[C8 L374]`
-47. Rb1++ is the follow up. `[C8 L374]`
-48. A knight move can be stronger than a check. `[C8 L374]`
-49. Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates (black to play). `[C8 L393]`
-50. Rd1+ is a check that creates a weakness. `[C8 L393]`
-51. Rh1+ is the final blow. `[C8 L393]`
-52. f5 traps the bishop (2.Rg3). `[C8 L399]`
-53. f5 is a major threat (not a check). `[C8 L399]`
-54. Rg3 is the follow up. `[C8 L399]`
-55. Re8 Qxe8 Qxf6+ Kg8 Bh6 wins. `[C8 L401]`
-56. Re8 is a major threat (not a check). `[C8 L401]`
-57. Bh6 is the final blow. `[C8 L401]`
-58. Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins. `[C8 L403]`
-59. Rc7 is a major threat (not a check). `[C8 L403]`
-60. Qxe7+ is the final blow. `[C8 L403]`
-61. Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates. `[C8 L419]`
-62. Bh6 is a major threat (mate in one). `[C8 L419]`
-63. Rxg5++ is the final blow. `[C8 L419]`
-64. d6 Bxd6 Nf5 wins (white to play). `[C8 L424]`
-65. d6 is a major threat, not a check. `[C8 L424]`
-66. d6 creates a weakness of the last move (d6). `[C8 L424]`
-67. Qf6 Qxf6 Re8++ mates (white to play). `[C8 L427]`
-68. Qf6 is a major threat (mate in one). `[C8 L427]`
-69. Re8++ is the final blow. `[C8 L427]`
-70. Be7 Qxh8 Bh4++ mates (black to play). `[C8 L429]`
-71. Be7 is a major threat (mate in one). `[C8 L429]`
-72. Bh4++ is the final blow. `[C8 L429]`
-73. Be4 Qxb3 cxb3 e3 b2 wins material (black to play). `[C8 L433]`
-74. Be4 is a major threat (not a check). `[C8 L433]`
-75. b2 is the final blow. `[C8 L433]`
-76. Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates (white to play). `[C8 L438]`
-77. Qa8+ is a check that creates a weakness. `[C8 L438]`
-78. Nf6 is the final blow. `[C8 L438]`
-79. Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material (black to play). `[C8 L440]`
-80. Nf4 is a major threat (not a check). `[C8 L440]`
-81. Nxd4 is the final blow. `[C8 L440]`
-82. Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate) (white to play). `[C8 L442]`
-83. Rd8+ is a check that creates a weakness. `[C8 L442]`
-84. Qxg8 is the final blow. `[C8 L442]`
-85. Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate) (black to play). `[C8 L443]`
-86. Qd2 is a major threat (mate in one). `[C8 L443]`
-87. Rxf1+ is the follow up. `[C8 L443]`
-88. Qg7+ Nxg7 Nh6++ mates (white to play). `[C8 L445]`
-89. Qg7+ is a check that creates a weakness. `[C8 L445]`
-90. Nh6++ is the final blow. `[C8 L445]`
-91. Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates (white to play). `[C8 L446]`
-92. Ng5 is a major threat (mate in two). `[C8 L446]`
-93. Nxf7++ is the final blow. `[C8 L446]`
-94. Rd8 Rxd8 Rxc7 wins a piece (white to play). `[C8 L447]`
-95. Rd8 is a major threat (not a check). `[C8 L447]`
-96. Rxc7 is the follow up. `[C8 L447]`
-97. Qf6 Bg3 e4 wins a piece (black to play). `[C8 L448]`
-98. Qf6 is a major threat (not a check). `[C8 L448, C8 L467]`
-99. e4 is the follow up. `[C8 L448]`
-100. Be1 wins more material (black to play). `[C8 L449]`
-101. Be1 is a major threat (not a check). `[C8 L449]`
-102. Be1 is the follow up. `[C8 L449]`
-103. Qe8+ Rxe8 Bd5+ wins (a pawn queens) (white to play). `[C8 L450]`
-104. Qe8+ is a check that creates a weakness. `[C8 L450]`
-105. Bd5+ is the follow up. `[C8 L450]`
-106. Bd5 wins the queen or mates (1...Rxf2 2.Qg8++) (white to play). `[C8 L451]`
-107. Bd5 is a major threat (not a check). `[C8 L451]`
-108. Bd5 is the follow up. `[C8 L451]`
-109. Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate) (white to play). `[C8 L453]`
-110. Nf5+ is a check that creates a weakness. `[C8 L453]`
-111. Qg8+ is the follow up. `[C8 L453]`
-112. Bg8 wins (threatening Qh7 mate and Rxd8) (white to play). `[C8 L455]`
-113. Bg8 is a major threat (not a check). `[C8 L455]`
-114. Bg8 is the follow up. `[C8 L455]`
-115. Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates (white to play). `[C8 L459]`
-116. Re8+ is a check that creates a weakness. `[C8 L459]`
-117. Qd8 is the final blow. `[C8 L459]`
-118. e6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates (white to play). `[C8 L461]`
-119. e6 is a major threat (not a check). `[C8 L461]`
-120. Qxe8# is the final blow. `[C8 L461]`
-121. Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates (white to play). `[C8 L462]`
-122. Rd7+ is a check that creates a weakness. `[C8 L462]`
-123. Qg7++ is the final blow. `[C8 L462]`
-124. Qf6 wins (threatening Qf8 mate) (white to play). `[C8 L467]`
-125. Qf6 is the follow up. `[C8 L467]`
-126. Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins (white to play). `[C8 L470]`
-127. Ra8 is a major threat (not a check). `[C8 L470]`
-128. Ra8 is the follow up. `[C8 L470]`
+## Lectures, one statement each
 
-## Process: how to apply it
-
-1. List checks; note Qb8+ is a major threat. `[C8 L309]`
-2. Play Qb8+; follow Kxb8 c7# or Kd8 Qxd6+. `[C8 L309]`
-3. Judge the final position. `[C8 L309, C8 L311, C8 L315, C8 L372]`
-4. Prefer the threat that mates fastest. `[C8 L309]`
-5. Verify every reply loses. `[C8 L309, C8 L311]`
-6. Check the killer square (c7). `[C8 L309]`
-7. List checks; note none is convincing. `[C8 L311]`
-8. Look for a major threat (Nd5). `[C8 L311]`
-9. Play Nd5; follow exd5 Bxf6 (threatens Bxe7 and Qh7#). `[C8 L311]`
-10. Prefer the threat that exploits the vulnerable queen. `[C8 L311]`
-11. List checks; note Rh6+ clears the h-file. `[C8 L315]`
-12. Play Rh6+ gxh6 Qxh6+ Kf5 Qg5+. `[C8 L315]`
-13. Follow the alternate: Rh5+ Kg4 Rg5+ Qxg5 Qxg5#. `[C8 L315]`
-14. Prefer the check that clears the line. `[C8 L315]`
-15. Verify the mate. `[C8 L315, C8 L320, C8 L393, C8 L419, C8 L427, C8 L429, C8 L438, C8 L445, C8 L446, C8 L459, C8 L461, C8 L462]`
-16. List checks; note Rh8+ vacates h8. `[C8 L320]`
-17. Play Rh8+ Kxh8 Qd8+ Kh7 Qxh4+. `[C8 L320]`
-18. Judge the final position: mate. `[C8 L320, C8 L393, C8 L438, C8 L445, C8 L459, C8 L462]`
-19. Prefer the check that vacates the square. `[C8 L320]`
-20. Check every reply is forced. `[C8 L320, C8 L372, C8 L393, C8 L438, C8 L442, C8 L445, C8 L450, C8 L453, C8 L459, C8 L462]`
-21. List checks; none are convincing. `[C8 L358, C8 L360, C8 L361, C8 L364, C8 L374, C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
-22. List captures; none are convincing. `[C8 L358, C8 L360, C8 L361, C8 L364, C8 L374, C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
-23. List major threats; note Qf2 uses a semi-open file. `[C8 L358]`
-24. Play Qf2. `[C8 L358]`
-25. Follow f6 Re3 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++). `[C8 L358]`
-26. Verify the gain. `[C8 L358, C8 L360, C8 L361, C8 L364, C8 L372, C8 L374, C8 L399, C8 L401, C8 L403, C8 L424, C8 L433, C8 L440, C8 L442, C8 L443, C8 L447, C8 L448, C8 L449, C8 L450, C8 L451, C8 L453, C8 L455, C8 L467, C8 L470]`
-27. List major threats; note Qe2 sets up Nc6+. `[C8 L360]`
-28. Play Qe2. `[C8 L360]`
-29. Follow Nf6 Nc6+. `[C8 L360]`
-30. List major threats; note b6 creates a pass pawn. `[C8 L361]`
-31. Play b6. `[C8 L361]`
-32. Follow axb6 c6 bxc6 a6. `[C8 L361]`
-33. List major threats; note g5 attacks the bishop. `[C8 L364]`
-34. Play g5. `[C8 L364]`
-35. Follow Be3 g4. `[C8 L364]`
-36. List checks; note Qxd8+ creates a weakness. `[C8 L372]`
-37. Play Qxd8+ Kxd8 O-O-O+. `[C8 L372]`
-38. Prefer the check that creates the weakness. `[C8 L372, C8 L393, C8 L438, C8 L442, C8 L445, C8 L450, C8 L453, C8 L459, C8 L462]`
-39. List major threats; note Nc3 saves the knight. `[C8 L374]`
-40. Play Nc3. `[C8 L374]`
-41. Follow Rxe3 Rb1++. `[C8 L374]`
-42. List checks; note Rd1+ creates a weakness. `[C8 L393]`
-43. Play Rd1+ Kh2 Qh3+ Kxh3 Rh1+. `[C8 L393]`
-44. List major threats; note f5 traps the bishop. `[C8 L399]`
-45. Play f5. `[C8 L399]`
-46. Follow 2.Rg3. `[C8 L399]`
-47. List major threats; note Re8 attacks the queen. `[C8 L401]`
-48. Play Re8. `[C8 L401]`
-49. Follow Qxe8 Qxf6+ Kg8 Bh6. `[C8 L401]`
-50. List major threats; note Rc7 attacks the queen. `[C8 L403]`
-51. Play Rc7. `[C8 L403]`
-52. Follow Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+. `[C8 L403]`
-53. List major threats; note Bh6 threatens mate in one. `[C8 L419]`
-54. Play Bh6. `[C8 L419]`
-55. Follow Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++. `[C8 L419]`
-56. List major threats; note d6 creates a weakness. `[C8 L424]`
-57. Play d6. `[C8 L424]`
-58. Follow Bxd6 Nf5. `[C8 L424]`
-59. List major threats; note Qf6 threatens mate in one. `[C8 L427]`
-60. Play Qf6. `[C8 L427, C8 L448, C8 L467]`
-61. Follow Qxf6 Re8++. `[C8 L427]`
-62. List major threats; note Be7 threatens mate in one. `[C8 L429]`
-63. Play Be7. `[C8 L429]`
-64. Follow Qxh8 Bh4++. `[C8 L429]`
-65. List major threats; note Be4 creates a weakness. `[C8 L433]`
-66. Play Be4. `[C8 L433]`
-67. Follow Qxb3 cxb3 e3 b2. `[C8 L433]`
-68. List checks; note Qa8+ creates a weakness. `[C8 L438]`
-69. Play Qa8+ Kh7 Rxg7+ Rxg7 Nf6. `[C8 L438]`
-70. List major threats; note Nf4 creates a weakness. `[C8 L440]`
-71. Play Nf4. `[C8 L440]`
-72. Follow Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4. `[C8 L440]`
-73. List checks; note Rd8+ creates a weakness. `[C8 L442]`
-74. Play Rd8+. `[C8 L442]`
-75. Judge the final position: winning. `[C8 L442, C8 L450, C8 L453]`
-76. List major threats; note Qd2 threatens mate in one. `[C8 L443]`
-77. Play Qd2. `[C8 L443]`
-78. Follow Qxd2 Rxf1+. `[C8 L443]`
-79. List checks; note Qg7+ creates a weakness. `[C8 L445]`
-80. Play Qg7+ Nxg7 Nh6++. `[C8 L445]`
-81. List major threats; note Ng5 threatens mate in two. `[C8 L446]`
-82. Play Ng5. `[C8 L446]`
-83. Follow Bxh2 Rxh7+ Qxh7 Nxf7++. `[C8 L446]`
-84. List major threats; note Rd8 creates a weakness. `[C8 L447]`
-85. Play Rd8. `[C8 L447]`
-86. Follow Rxd8 Rxc7. `[C8 L447]`
-87. List major threats; note Qf6 creates a weakness. `[C8 L448, C8 L467]`
-88. Follow Bg3 e4. `[C8 L448]`
-89. List major threats; note Be1 creates a weakness. `[C8 L449]`
-90. Play Be1. `[C8 L449]`
-91. List checks; note Qe8+ creates a weakness. `[C8 L450]`
-92. Play Qe8+ Rxe8 Bd5+. `[C8 L450]`
-93. List major threats; note Bd5 creates a weakness. `[C8 L451]`
-94. Play Bd5. `[C8 L451]`
-95. List checks; note Nf5+ creates a weakness. `[C8 L453]`
-96. Play Nf5+ gxf5 Qg8+. `[C8 L453]`
-97. List major threats; note Bg8 creates a weakness. `[C8 L455]`
-98. Play Bg8. `[C8 L455]`
-99. List checks; note Re8+ creates a weakness. `[C8 L459]`
-100. Play Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8. `[C8 L459]`
-101. List major threats; note e6 creates a weakness. `[C8 L461]`
-102. Play e6. `[C8 L461]`
-103. Follow Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8#. `[C8 L461]`
-104. List checks; note Rd7+ creates a weakness. `[C8 L462]`
-105. Play Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++. `[C8 L462]`
-106. List major threats; note Ra8 creates a weakness. `[C8 L470]`
-107. Play Ra8. `[C8 L470]`
-
-## Tips
-
-1. Qb8+ works because it threatens c7#. `[C8 L309]`
-2. Kxb8 loses to c7#. `[C8 L309]`
-3. Kd8 loses to Qxd6+. `[C8 L309]`
-4. A major threat can be stronger than a check. `[C8 L309, C8 L311]`
-5. Nd5 works because it threatens Bxf6. `[C8 L311]`
-6. exd5 loses to Bxf6 (Bxe7 or Qh7#). `[C8 L311]`
-7. The queen is vulnerable. `[C8 L311]`
-8. Rh6+ works because it clears the h-file. `[C8 L315]`
-9. gxh6 is forced. `[C8 L315]`
-10. Qxh6+ drives the king to f5. `[C8 L315]`
-11. Qg5+ mates. `[C8 L315]`
-12. Rh8+ works because it vacates h8. `[C8 L320]`
-13. Kxh8 is forced. `[C8 L320]`
-14. Qd8+ uses the vacated square. `[C8 L320]`
-15. Qxh4+ mates. `[C8 L320]`
-16. Qf2 works because it uses a semi-open file. `[C8 L358]`
-17. f6 is forced; Re3 wins. `[C8 L358]`
-18. f5 loses to Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++. `[C8 L358]`
-19. The king has no escape. `[C8 L358, C8 L360, C8 L364, C8 L372, C8 L374, C8 L393, C8 L399, C8 L401, C8 L403, C8 L419, C8 L427, C8 L429, C8 L438, C8 L440, C8 L442, C8 L443, C8 L445, C8 L446, C8 L447, C8 L448, C8 L449, C8 L450, C8 L451, C8 L453, C8 L455, C8 L459, C8 L461, C8 L462, C8 L467, C8 L470]`
-20. Qe2 works because it sets up Nc6+. `[C8 L360]`
-21. Nf6 is forced; Nc6+ wins the queen. `[C8 L360]`
-22. A queen move can be stronger than a check. `[C8 L360]`
-23. b6 works because it creates a pass pawn. `[C8 L361]`
-24. axb6 is forced; c6 bxc6 a6 creates a pass pawn. `[C8 L361]`
-25. The king is too slow. `[C8 L361]`
-26. A pawn can create a pass pawn. `[C8 L361]`
-27. g5 works because it attacks the bishop. `[C8 L364]`
-28. Be3 is forced; g4 wins a piece. `[C8 L364]`
-29. A pawn can attack a piece. `[C8 L364]`
-30. Qxd8+ works because it creates a weakness. `[C8 L372]`
-31. Kxd8 is forced; O-O-O+ wins material. `[C8 L372]`
-32. Castling can be aggressive. `[C8 L372]`
-33. Nc3 works because it saves the knight. `[C8 L374]`
-34. Rxe3 is forced; Rb1++ mates. `[C8 L374]`
-35. A knight can save a piece. `[C8 L374]`
-36. Rd1+ works because it creates a weakness. `[C8 L393]`
-37. Kh2 is forced; Qh3+ Kxh3 Rh1+ mates. `[C8 L393]`
-38. A rook can create a weakness. `[C8 L393, C8 L442, C8 L447, C8 L459, C8 L462, C8 L470]`
-39. f5 works because it traps the bishop. `[C8 L399]`
-40. The bishop is trapped; Rg3 follows. `[C8 L399]`
-41. A pawn can trap a piece. `[C8 L399]`
-42. Re8 works because it attacks the queen. `[C8 L401]`
-43. Qxe8 is forced; Qxf6+ Kg8 Bh6 wins. `[C8 L401]`
-44. A rook can attack the queen. `[C8 L401, C8 L403]`
-45. Rc7 works because it attacks the queen. `[C8 L403]`
-46. Qxc7 is forced; Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins. `[C8 L403]`
-47. Bh6 works because it threatens mate in one. `[C8 L419]`
-48. Nxe5 is forced; Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates. `[C8 L419]`
-49. A bishop can be a major threat. `[C8 L419, C8 L429]`
-50. d6 works because it creates a weakness. `[C8 L424]`
-51. Bxd6 is forced; Nf5 wins. `[C8 L424]`
-52. The bishop has no escape. `[C8 L424]`
-53. A pawn can create a weakness. `[C8 L424, C8 L461]`
-54. Qf6 works because it threatens mate in one. `[C8 L427]`
-55. Qxf6 is forced; Re8++ mates. `[C8 L427]`
-56. A queen can be a major threat. `[C8 L427, C8 L443]`
-57. Be7 works because it threatens mate in one. `[C8 L429]`
-58. Qxh8 is forced; Bh4++ mates. `[C8 L429]`
-59. Be4 works because it creates a weakness. `[C8 L433]`
-60. Qxb3 is forced; cxb3 e3 b2 wins. `[C8 L433]`
-61. The queen has no escape. `[C8 L433]`
-62. A bishop can create a weakness. `[C8 L433, C8 L449, C8 L451, C8 L455]`
-63. Qa8+ works because it creates a weakness. `[C8 L438]`
-64. Kh7 is forced; Rxg7+ Rxg7 Nf6 mates. `[C8 L438]`
-65. A queen can create a weakness. `[C8 L438, C8 L445, C8 L448, C8 L450, C8 L467]`
-66. Nf4 works because it creates a weakness. `[C8 L440]`
-67. Rxg6 is forced; Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins. `[C8 L440]`
-68. A knight can create a weakness. `[C8 L440, C8 L453]`
-69. Rd8+ works because it creates a weakness. `[C8 L442, C8 L447]`
-70. Rxd8 is forced; Qxa1 wins. `[C8 L442]`
-71. Qd2 works because it threatens mate in one. `[C8 L443]`
-72. Qxd2 is forced; Rxf1+ wins. `[C8 L443]`
-73. Qg7+ works because it creates a weakness. `[C8 L445]`
-74. Nxg7 is forced; Nh6++ mates. `[C8 L445]`
-75. Ng5 works because it threatens mate in two. `[C8 L446]`
-76. Bxh2 is forced; Rxh7+ Qxh7 Nxf7++ mates. `[C8 L446]`
-77. A knight can be a major threat. `[C8 L446]`
-78. Rxd8 is forced; Rxc7 wins a piece. `[C8 L447]`
-79. Qf6 works because it creates a weakness. `[C8 L448, C8 L467]`
-80. Bg3 is forced; e4 wins a piece. `[C8 L448]`
-81. Be1 works because it creates a weakness. `[C8 L449]`
-82. Be1 wins more material. `[C8 L449]`
-83. Qe8+ works because it creates a weakness. `[C8 L450]`
-84. Rxe8 is forced; Bd5+ wins (a pawn queens). `[C8 L450]`
-85. Bd5 works because it creates a weakness. `[C8 L451]`
-86. Bd5 wins the queen or mates. `[C8 L451]`
-87. Nf5+ works because it creates a weakness. `[C8 L453]`
-88. gxf5 is forced; Qg8+ wins. `[C8 L453]`
-89. Bg8 works because it creates a weakness. `[C8 L455]`
-90. Bg8 wins (threatening Qh7 mate and Rxd8). `[C8 L455]`
-91. Re8+ works because it creates a weakness. `[C8 L459]`
-92. Nf8 is forced; Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates. `[C8 L459]`
-93. e6 works because it creates a weakness. `[C8 L461]`
-94. Qxb2 is forced; exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates. `[C8 L461]`
-95. Rd7+ works because it creates a weakness. `[C8 L462]`
-96. Kxf6 is forced; Qh4+ g5 Qh6+ Ke5 Qg7++ mates. `[C8 L462]`
-97. Qf6 wins (threatening Qf8 mate). `[C8 L467]`
-98. Ra8 works because it creates a weakness. `[C8 L470]`
-99. Ra8 wins (threatening Qxg7#). `[C8 L470]`
-
-## When to use it
-
-1. The opponent's king is in a cage. `[C8 L309, C8 L311, C8 L315, C8 L320, C8 L358, C8 L360, C8 L364, C8 L372, C8 L374, C8 L393, C8 L399, C8 L401, C8 L403, C8 L419, C8 L427, C8 L429, C8 L438, C8 L440, C8 L442, C8 L443, C8 L445, C8 L446, C8 L447, C8 L448, C8 L449, C8 L450, C8 L451, C8 L453, C8 L455, C8 L459, C8 L461, C8 L462, C8 L467, C8 L470]`
-2. A queen can threaten mate in one. `[C8 L309]`
-3. A pawn on c6 supports c7#. `[C8 L309]`
-4. The opponent has no good reply. `[C8 L309]`
-5. No check wins. `[C8 L311]`
-6. The opponent's queen is vulnerable. `[C8 L311]`
-7. A knight can attack the queen. `[C8 L311]`
-8. A check can clear a line (h-file). `[C8 L315]`
-9. A queen is ready on the line. `[C8 L315]`
-10. The checks are forced. `[C8 L315, C8 L320, C8 L372, C8 L393, C8 L438, C8 L442, C8 L445, C8 L450, C8 L453, C8 L459, C8 L462]`
-11. A check can vacate a key square. `[C8 L320]`
-12. A queen is ready for the vacated square. `[C8 L320]`
-13. A queen move can be stronger than a check. `[C8 L358]`
-14. A rook is ready for the final square. `[C8 L358, C8 L374, C8 L399, C8 L419, C8 L427, C8 L443, C8 L447]`
-15. The threat is forced. `[C8 L358, C8 L360, C8 L361, C8 L364, C8 L374, C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
-16. A quiet move can be stronger than a check. `[C8 L360]`
-17. A knight is ready for the final square. `[C8 L360, C8 L424, C8 L438, C8 L440, C8 L445, C8 L446]`
-18. A pawn move can be stronger than a check. `[C8 L361, C8 L364]`
-19. The opponent's king is too slow. `[C8 L361]`
-20. A pass pawn is ready. `[C8 L361]`
-21. A bishop is ready for the final square. `[C8 L364, C8 L401, C8 L429, C8 L449, C8 L450, C8 L451, C8 L455]`
-22. A check can create a weakness. `[C8 L372]`
-23. Castling is ready for the final square. `[C8 L372]`
-24. A knight move can be stronger than a check. `[C8 L374]`
-25. A check can create a weakness of the last move (d1). `[C8 L393]`
-26. A queen is ready for the final square. `[C8 L393, C8 L403, C8 L442, C8 L453, C8 L459, C8 L461, C8 L462, C8 L467, C8 L470]`
-27. A major threat can be stronger than a check. `[C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
-28. The opponent's bishop is trapped. `[C8 L424]`
-29. The opponent's queen is trapped. `[C8 L433]`
-30. A pawn is ready for the final square. `[C8 L433, C8 L448]`
-31. A check can create a weakness of the last move (a8). `[C8 L438]`
-32. A check can create a weakness of the last move (d8). `[C8 L442]`
-33. A check can create a weakness of the last move (g7). `[C8 L445]`
-34. A check can create a weakness of the last move (e8). `[C8 L450, C8 L459]`
-35. A check can create a weakness of the last move (f5). `[C8 L453]`
-36. A check can create a weakness of the last move (d7). `[C8 L462]`
-
-## Limits, exceptions and contrary cases
-
-1. A major threat only works if the king has no escape. If the king can find air, the threat loses force and a check or capture is better. The second example shows a mate-in-one threat that looked strong but the opponent had air. `[C8 L309]`
-2. A major threat only works if the vulnerable piece is really exposed. If the opponent can cover it or move the king, the threat loses force. The second example shows a threat that looked strong but the opponent covered the piece. `[C8 L311]`
-3. A clearance only works if the cleared line really reaches the king. If the opponent can block or move the king, the check only spends time. The second example shows a clearance that looked winning but the opponent escaped. `[C8 L315]`
-4. A square vacation only works if the vacated square is really usable. If the opponent can block or move the king, the check only spends time. The second example shows a vacation that looked winning but the opponent escaped. `[C8 L320]`
-5. A queen move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a queen move that looked winning but the opponent escaped. `[C8 L358]`
-6. A quiet move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a quiet move that looked winning but the opponent escaped. `[C8 L360]`
-7. A pawn move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a pawn move that looked winning but the opponent escaped. `[C8 L361, C8 L364]`
-8. A check that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the check only spends time. The second example shows a check that looked like it created a weakness but the opponent escaped. `[C8 L372, C8 L393, C8 L438, C8 L442, C8 L445, C8 L450, C8 L453, C8 L459, C8 L462]`
-9. A knight move only works if the threat is real. If the opponent can block or move the king, the move only spends time. The second example shows a knight move that looked winning but the opponent escaped. `[C8 L374]`
-10. A major threat only works if the opponent cannot defend. If the opponent can block or move the king, the threat only spends time. The second example shows a threat that looked winning but the opponent escaped. `[C8 L399, C8 L401, C8 L403, C8 L419, C8 L424, C8 L427, C8 L429, C8 L433, C8 L440, C8 L443, C8 L446, C8 L447, C8 L448, C8 L449, C8 L451, C8 L455, C8 L461, C8 L467, C8 L470]`
+1. Lecture 309: Qb8+ forces Kxb8 or Kd8. Kxb8 loses to c7#. Kd8 loses to Qxd6+ (more material). A major threat can be stronger than a check. The king is in a cage; the opponent resigned. Judge the final position, not just the material. Procedure: List checks; note Qb8+ is a major threat. Play Qb8+; follow Kxb8 c7# or Kd8 Qxd6+. Prefer the threat that mates fastest. Verify every reply loses. Check the killer square (c7). Tips: Qb8+ works because it threatens c7#. Use it: The opponent's king is in a cage. A queen can threaten mate in one. A pawn on c6 supports c7#. The opponent has no good reply. Limit: A major threat only works if the king has no escape. If the king can find air, the threat loses force and a check or capture is better. The second example shows a mate-in-one threat that looked strong but the opponent had air. `[C8 L309]`
+2. Lecture 311: Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate. The queen is a vulnerable piece; attacking it is a major threat. A check that wins material in all variations is very strong. A knight can attack the queen and threaten mate. Procedure: List checks; note none is convincing. Look for a major threat (Nd5). Prefer the threat that exploits the vulnerable queen. Tips: exd5 loses to Bxf6 (Bxe7 or Qh7#). Limit: A major threat only works if the vulnerable piece is really exposed. If the opponent can cover it or move the king, the threat loses force. The second example shows a threat that looked strong but the opponent covered the piece. `[C8 L311]`
+3. Lecture 315: Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins. Rh6+ clears the h-file (clearance spice). A check that clears a line is very strong. The king is in a cage; the checks are forced. Qg5+ is the final blow. Clearance can turn a slow win into a swift one. Tips: Qxh6+ drives the king to f5. Use it: A check can clear a line (h-file). A queen is ready on the line. Limit: A clearance only works if the cleared line really reaches the king. If the opponent can block or move the king, the check only spends time. The second example shows a clearance that looked winning but the opponent escaped. `[C8 L315]`
+4. Lecture 320: Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates. Rh8+ vacates the h8 square (square vacation spice). Qd8+ uses the vacated square. Our own pieces can get in the way of key squares. Use it: A check can vacate a key square. `[C8 L320]`
+5. Lecture 358: Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins. Qf2 uses a semi-open file. Re3 is the follow up. Procedure: List captures; none are convincing. Verify the gain. Use it: A rook is ready for the final square. `[C8 L358]`
+6. Lecture 360: Qe2 Nf6 Nc6+ wins the queen. Qe2 is a quiet move (not a check). Procedure: List major threats; note Qe2 sets up Nc6+. `[C8 L360]`
+7. Lecture 361: b6 axb6 c6 bxc6 a6 creates a pass pawn. The king is too slow to catch the pawn. Tips: A pawn can create a pass pawn. `[C8 L361]`
+8. Lecture 364: g5 Be3 g4 wins a piece (black to play). g5 is a pawn move that attacks the bishop. `[C8 L364]`
+9. Lecture 372: Qxd8+ Kxd8 O-O-O+ wins material. Qxd8+ is a check that creates a weakness. O-O-O+ is the follow up (castling). Tips: Castling can be aggressive. Limit: A check that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the check only spends time. The second example shows a check that looked like it created a weakness but the opponent escaped. `[C8 L372]`
+10. Lecture 374: Nc3 saves the knight (black to play). Rb1++ is the follow up. Procedure: Follow Rxe3 Rb1++. Tips: A knight can save a piece. `[C8 L374]`
+11. Lecture 393: Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates (black to play). Use it: A check can create a weakness of the last move (d1). `[C8 L393]`
+12. Lecture 399: f5 traps the bishop (2.Rg3). Tips: The bishop is trapped; Rg3 follows. A pawn can trap a piece. `[C8 L399]`
+13. Lecture 401: Re8 Qxe8 Qxf6+ Kg8 Bh6 wins. `[C8 L401]`
+14. Lecture 403: Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins. `[C8 L403]`
+15. Lecture 419: Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates. `[C8 L419]`
+16. Lecture 424: d6 Bxd6 Nf5 wins (white to play). `[C8 L424]`
+17. Lecture 427: Qf6 Qxf6 Re8++ mates (white to play). `[C8 L427]`
+18. Lecture 429: Be7 Qxh8 Bh4++ mates (black to play). `[C8 L429]`
+19. Lecture 433: Be4 Qxb3 cxb3 e3 b2 wins material (black to play). `[C8 L433]`
+20. Lecture 438: Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates (white to play). `[C8 L438]`
+21. Lecture 440: Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material (black to play). `[C8 L440]`
+22. Lecture 442: Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate) (white to play). `[C8 L442]`
+23. Lecture 443: Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate) (black to play). `[C8 L443]`
+24. Lecture 445: Qg7+ Nxg7 Nh6++ mates (white to play). `[C8 L445]`
+25. Lecture 446: Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates (white to play). Ng5 is a major threat (mate in two). `[C8 L446]`
+26. Lecture 447: Rd8 Rxd8 Rxc7 wins a piece (white to play). `[C8 L447]`
+27. Lecture 448: Qf6 Bg3 e4 wins a piece (black to play). `[C8 L448]`
+28. Lecture 449: Be1 wins more material (black to play). `[C8 L449]`
+29. Lecture 450: Qe8+ Rxe8 Bd5+ wins (a pawn queens) (white to play). `[C8 L450]`
+30. Lecture 451: Bd5 wins the queen or mates (1...Rxf2 2.Qg8++) (white to play). `[C8 L451]`
+31. Lecture 453: Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate) (white to play). `[C8 L453]`
+32. Lecture 455: Bg8 wins (threatening Qh7 mate and Rxd8) (white to play). `[C8 L455]`
+33. Lecture 459: Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates (white to play). `[C8 L459]`
+34. Lecture 461: e6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates (white to play). `[C8 L461]`
+35. Lecture 462: Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates (white to play). `[C8 L462]`
+36. Lecture 467: Tips: Qf6 wins (threatening Qf8 mate). `[C8 L467]`
+37. Lecture 470: Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins (white to play). `[C8 L470]`
 
 ## Examples
 

@@ -8,144 +8,34 @@
 
 **Merges 6 source lessons:** C5 L12 *Calculation Is Awareness*; C5 L13 *Evaluation Is A Shortcut*; C5 L15 *What A Variation Is*; C5 L34 *Calculate Like A Human*; C8 L1 *Calculation And Evaluation Are One Skill*; C8 L9 *Calculate Like A Human, Not A Machine*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Calculation is the awareness you build move by move. `[C5 L12]`
-- The forcing moves give the most awareness for the least work. `[C5 L12]`
-- A quiet move gives the least. `[C5 L12]`
-- Each half move can open a new square. `[C5 L12]`
-- A downside can turn out to be protected. `[C5 L12]`
-- An unproven downside is only a candidate. `[C5 L12]`
-- An evaluation is a shortcut that saves calculation. `[C5 L13]`
-- An evaluation you did not test can be wrong. `[C5 L13]`
-- Who is to move changes the evaluation. `[C5 L13]`
-- Count material first, then king safety. `[C5 L13]`
-- When he has no counterplay, your calculation can stop. `[C5 L13]`
-- Prove it with tactics when you can. `[C5 L13]`
-- Stop when the position is clear (krasenkow). `[C5 L13]`
-- A variation is a line that could have happened. `[C5 L15]`
-- The main line is what was played and the variations are the rest. `[C5 L15]`
-- A resignation is explained by a variation. `[C5 L15]`
-- A pawn move is the moment to ask why. `[C5 L15]`
-- Two lines are enough to test a move. `[C5 L15]`
-- Check the line with an engine, not from memory. `[C5 L15]`
-- A human cannot check every move, so the list must be short. `[C5 L34]`
-- The list is checks, then attacks on the queen, then captures. `[C5 L34]`
-- Every item must pay for itself. `[C5 L34]`
-- A forcing sequence is easier to count because his replies are few. `[C5 L34]`
-- A deflection leaves his guard square empty. `[C5 L34]`
-- The back rank is the square that weakens most often. `[C5 L34]`
-- Mental energy is part of the game. `[C5 L34]`
+## What calculation is
 
-## The concept, point by point
+1. Calculation is the awareness you build move by move: you start with a guess about his weakness and the lines test it. Calculation and evaluation are one job: count each line to its end, then judge the last position (material, king safety, activity, pawns); a line without a judgement is not finished. An evaluation is a shortcut that saves calculation, telling you when a line is good enough to stop looking at it; but one you did not test can be wrong (a king that looks safe and a queen that looks stranded are guesses until a line is checked), and who is to move changes it. Count material first, then king safety: those decide most positions, with piece activity and pawn structure after; prove it with tactics when you can, since calculation gives the truer answer than an opinion about the structure. Evaluation is a shortcut, not a proof: in the lecture the side that looks worse wins with one forcing move, so a shortcut on a sharp position hides the truth. `[C5 L12, C8 L1, C5 L13]`
+2. When to stop: when he has no counterplay (no checks and no threats is a full stop, not a guess); Krasenkow advises you to calculate in sharp positions and stop when the position can be judged or more lines cannot change your move. When your line ends in a clear count with no counterplay, stop; when an evaluation says his king is safe, check the forcing moves first; when the position is sharp calculate, do not evaluate; when time is short evaluate the quiet branches and calculate the forcing ones. `[C5 L13]`
+3. Human limits: Kotov's candidate moves give discipline, not accuracy, since humans tire and miss, and a list does not fix that; do not try to calculate like an engine: look for forcing moves that keep the line short and the error small. Chess is not only calculation: positional play, prevention and small advantages win many games; tactics flow from a better position, and calculation from a bad one is mostly hope. Spend calculation where the return is high: a critical position, a forced line, an opponent's error; do not analyse a tactic the position does not need. The human approach has a cost: limiting the search to forcing moves can miss a slow move that wins, and "the missing ingredient" can become a hunt for a clever idea that is not there; computers find the move with no such filter. `[C8 L9]`
 
-1. CALCULATION IS THE AWARENESS YOU BUILD MOVE BY MOVE. You start with a guess about his weakness and the lines test it. `[C5 L12]`
-2. THE FORCING MOVES GIVE THE MOST AWARENESS FOR THE LEAST WORK. Start with the checks, then the captures, then the threats of mate. `[C5 L12]`
-3. A QUIET MOVE GIVES THE LEAST. It leaves him many answers, so it costs the most time for the least information. `[C5 L12]`
-4. EACH HALF MOVE CAN OPEN A NEW SQUARE. When a piece leaves a square or a pawn moves, look at what it now allows. `[C5 L12]`
-5. A DOWNSIDE CAN TURN OUT TO BE PROTECTED. Calculation is how you find that out before you commit a piece. `[C5 L12]`
-6. AN UNPROVEN DOWNSIDE IS ONLY A CANDIDATE. Keep it on your list and let the lines decide whether it is real. `[C5 L12]`
-7. AN EVALUATION IS A SHORTCUT THAT SAVES CALCULATION. It tells you when a line is good enough to stop looking at it. `[C5 L13]`
-8. AN EVALUATION YOU DID NOT TEST CAN BE WRONG. A king that looks safe and a queen that looks stranded are guesses until a line is checked. `[C5 L13]`
-9. WHO IS TO MOVE CHANGES THE EVALUATION. The same position is good or bad depending on the side that starts. `[C5 L13]`
-10. COUNT MATERIAL FIRST, THEN KING SAFETY. Those two decide most positions; piece activity and pawn structure come after them. `[C5 L13]`
-11. WHEN HE HAS NO COUNTERPLAY, YOUR CALCULATION CAN STOP. No checks and no threats is a full stop, not a guess. `[C5 L13]`
-12. PROVE IT WITH TACTICS WHEN YOU CAN. Calculation gives the truer answer than an opinion about the structure. `[C5 L13]`
-13. STOP WHEN THE POSITION IS CLEAR (KRASENKOW). Michal Krasenkow advises you to calculate in sharp positions and to stop when the position can be judged or when more lines cannot change your move. `[C5 L13]`
-14. A VARIATION IS A LINE THAT COULD HAVE HAPPENED. It answers a why about the game: why this move, why he resigned. `[C5 L15]`
-15. THE MAIN LINE IS WHAT WAS PLAYED AND THE VARIATIONS ARE THE REST. Keep the two apart when you study a game. `[C5 L15]`
-16. A RESIGNATION IS EXPLAINED BY A VARIATION. Show the line he saw: the material loss or the mate. `[C5 L15]`
-17. A PAWN MOVE IS THE MOMENT TO ASK WHY. A pawn cannot go back, so the move needs a reason and the variation gives it. `[C5 L15]`
-18. TWO LINES ARE ENOUGH TO TEST A MOVE. One shows his best answer, one shows the alternative; more lines add little. `[C5 L15]`
-19. CHECK THE LINE WITH AN ENGINE, NOT FROM MEMORY. The point is the truth about the position, not the story about it. `[C5 L15]`
-20. A HUMAN CANNOT CHECK EVERY MOVE, SO THE LIST MUST BE SHORT. Five to seven items is the most you can carry in a game. `[C5 L34]`
-21. THE LIST IS CHECKS, THEN ATTACKS ON THE QUEEN, THEN CAPTURES. An attack on the queen is not a check, but it still forces an answer. `[C5 L34]`
-22. EVERY ITEM MUST PAY FOR ITSELF. A move that costs a minute and gives no information is a waste of mental energy. `[C5 L34]`
-23. A FORCING SEQUENCE IS EASIER TO COUNT BECAUSE HIS REPLIES ARE FEW. That is the whole reason the short list works. `[C5 L34]`
-24. A DEFLECTION LEAVES HIS GUARD SQUARE EMPTY. The rook that leaves the back rank is the weakness you then use. `[C5 L34]`
-25. THE BACK RANK IS THE SQUARE THAT WEAKENS MOST OFTEN. Count the rank before you give material. `[C5 L34]`
-26. MENTAL ENERGY IS PART OF THE GAME. A tired player stops after the second check and misses the one that wins. `[C5 L34]`
-27. Calculation and evaluation are one job. Count each line to its end, then judge the last position: material, king safety, activity, pawns. A line without a judgement is not finished. `[C8 L1]`
-28. Every move has a strength and a weakness at the same time. The weakness is the square or the line that the move stopped covering. Name it before you calculate. `[C8 L1]`
-29. When the opponent's last move leaves a weakness, the punishing move is forcing: a check, a capture or a mate threat. A quiet move lets the opponent repair the weakness. `[C8 L1]`
-30. A sacrifice is an exchange, not a gift. Count what the line buys: an open file, a pawn break, a home for a piece, a safer king. Count that, and not the material you gave. `[C8 L1]`
-31. A pawn given for a square is paid back when the piece on that square becomes active. Judge the square, not the pawn count. `[C8 L1]`
-32. Your own last move has the same kind of weakness as the opponent's. Check your own move first, because your blunder will come from there. `[C8 L1]`
-33. Kotov's candidate moves give discipline, but not accuracy. Humans tire and miss, and a list of candidates does not fix that. `[C8 L9]`
-34. Do not try to calculate like an engine. Look for forcing moves that keep the line short and the error small. `[C8 L9]`
-35. Chess is not only calculation. Positional play, prevention and small advantages win many games. `[C8 L9]`
-36. Use the variations you calculated as information. When a line fails, name the missing ingredient and look for the move that supplies it. `[C8 L9]`
-37. Spend calculation where the return is high: a critical position, a forced line, an opponent's error. `[C8 L9]`
-38. Tactics flow from a better position. Calculation from a bad position is mostly hope. `[C8 L9]`
+## The short list
 
-## Process: how to apply it
+4. A human cannot check every move, so the list must be short: five to seven items is the most you can carry in a game, never more. The list is checks, then attacks on the queen (not a check, but it still forces an answer), then captures; say it in your head. Every item must pay for itself: a move costing a minute and giving no information wastes mental energy, and mental energy is part of the game (a tired player stops after the second check and misses the winner; when tired, shorten the list to the checks). A forcing sequence is easier to count because his replies are few, which is the whole reason the short list works; when a move is not forcing do not calculate it at all, write a quiet candidate down for later and move on. The forcing moves give the most awareness for the least work: start with the checks, then captures, then threats of mate; a quiet move gives the least, leaving him many answers, so it costs the most time for the least information. `[C5 L34, C5 L12]`
+5. The list as a filter and its reach: a deflection leaves his guard square empty (the rook leaving the back rank is the weakness you then use); the back rank is the square that weakens most often, so count the rank before giving material, and when a deflection works count the rank it opened before you finish. A short list misses the quiet move that wins: it is a filter for a tired player, not proof no other move works, so widen it when the forcing moves all fail. `[C5 L34]`
+6. Procedure: look at his last move and name the square it left unguarded (when his last move leaves a square, add the checks on it); list every check, then every attack on his queen, then every capture; follow each item until you find a reply that is forced; play the first line where every one of his replies loses. `[C5 L34]`
 
-1. Look at his last move and name the square it left unguarded. `[C5 L34]`
-2. List every check, then every attack on his queen, then every capture. `[C5 L34]`
-3. Follow each item until you find a reply that is forced. `[C5 L34]`
-4. Play the first line where every one of his replies loses. `[C5 L34]`
-5. Name the square that the opponent's last move stopped covering. `[C8 L1]`
-6. Name the square that your own last move stopped covering. `[C8 L1]`
-7. List the forcing moves: checks first, then captures, then mate threats. `[C8 L1]`
-8. Play each line to a quiet position and judge it there. `[C8 L1]`
-9. Compare the best forcing line with the best quiet move and take the better final position. `[C8 L1]`
-10. If the opponent's move gave nothing forcing, improve one piece and keep the position. `[C8 L1]`
-11. Write the candidate moves, checks first. `[C8 L9]`
-12. Drop the moves that fail to one obvious reply. `[C8 L9]`
-13. When a line almost works, name the one thing it lacks. `[C8 L9]`
-14. Look for the move that supplies that thing, even if it is quiet. `[C8 L9]`
-15. Calculate the line again from the start. `[C8 L9]`
-16. Judge the result and compare it with the positional alternative. `[C8 L9]`
+## The weakness of the last move
 
-## Tips
+7. Every move has a strength and a weakness at the same time: the weakness is the square or line the move stopped covering. Name it before you calculate, and say the last move as a sentence ("it covers X and stops Y": the gap in the sentence is the weakness). Each half move can open a new square: when a piece leaves a square or a pawn moves, name the square it opened. When his last move leaves a weakness the punishing move is forcing (a check, capture or mate threat), a quiet move letting him repair it. Your own last move has the same kind of weakness: check it first, because your blunder will come from there. A downside can turn out to be protected, and calculation is how you find that out before you commit a piece; an unproven one is only a candidate, kept on the list until lines decide; when you find a protected weakness, drop it and move on. To test a weakness play one forcing line against it; when a quiet move comes to mind put it last and calculate the checks. A bishop on a good diagonal still fails to cover the squares beside it. `[C8 L1, C5 L12]`
+8. A sacrifice is an exchange, not a gift: count what the line buys (an open file, a pawn break, a home for a piece, a safer king), not the material given; a pawn given for a square is paid back when the piece on that square becomes active, so judge the square, not the pawn count; count pawns at the end of the line, never at the start; if the sacrificed material buys nothing after the recapture, do not sacrifice. `[C8 L1]`
+9. Procedure: name the square the opponent's last move stopped covering and the one your own stopped covering; list the forcing moves, checks first, then captures, then mate threats; play each line to a quiet position and judge it there; compare the best forcing line with the best quiet move and take the better final position; if his move gave nothing forcing, improve one piece and keep the position. Use it when he plays a quiet move near your pieces (list your checks first), when you want a quiet move (check the square it leaves loose), when you are up material and he has play (keep the extra material and improve a piece rather than force), and when the position looks level (look for the move that gains a tempo and improves a piece). `[C8 L1]`
+10. Using failed lines: use the variations as information: when a line fails, name the missing ingredient (often one square, not one piece) and look for the move that supplies it, even a quiet one, then calculate again from the start and compare with the positional alternative; a failed line is information, not waste. Write the candidates (checks first), drop moves that fail to one obvious reply, prefer the forcing move that keeps his options few. When a sacrifice almost works look for the quiet move that makes it work; with a big advantage convert it by position, not by force; short of time choose the short forcing line; when lost look for his one weakness, not a miracle. `[C8 L9]`
 
-1. Keep the list at five to seven items, never more. `[C5 L34]`
-2. Say it in your head: checks first, then the queen, then captures. `[C5 L34]`
-3. When a move is not forcing, do not calculate it at all. `[C5 L34]`
-4. Say the last move as a sentence: "it covers X and stops Y". The gap in the sentence is the weakness. `[C8 L1]`
-5. A bishop on a good diagonal still fails to cover the squares beside it. `[C8 L1]`
-6. Count pawns at the end of the line, never at the start. `[C8 L1]`
-7. If the sacrificed material buys nothing after the recapture, do not sacrifice. `[C8 L1]`
-8. A failed line is information, not waste. `[C8 L9]`
-9. The missing ingredient is often one square, not one piece. `[C8 L9]`
-10. Prefer the forcing move that keeps the opponent's options few. `[C8 L9]`
-11. Do not analyse a tactic that the position does not need. `[C8 L9]`
+## Variations and game study
 
-## When to use it
+11. A variation is a line that could have happened, answering a why about the game (why this move, why he resigned). The main line is what was played and the variations are the rest: keep the two apart when you study a game. A resignation is explained by a variation (show the line he saw, the material loss or the mate); a pawn move is the moment to ask why, since a pawn cannot go back and the variation gives the reason. Two lines are enough to test a move (his best answer, and the alternative; more adds little); check the line with an engine, not from memory, since the point is the truth about the position. When you study a game ask why this move and write the line that answers; when a player resigns find the line that made him; when you have two lines for a move take the cleaner one. `[C5 L15]`
 
-1. When you want to test a weakness, play one forcing line against it. `[C5 L12]`
-2. When a quiet move comes to mind, put it last and calculate the checks. `[C5 L12]`
-3. When a piece or pawn leaves a square, name the square it opened. `[C5 L12]`
-4. When you find a protected weakness, drop it and move to the next. `[C5 L12]`
-5. When your line ends in a clear count with no counterplay, stop calculating. `[C5 L13]`
-6. When an evaluation says his king is safe, check the forcing moves first. `[C5 L13]`
-7. When the position is sharp, calculate; do not evaluate. `[C5 L13]`
-8. When time is short, evaluate the quiet branches and calculate the forcing ones. `[C5 L13]`
-9. When you study a game, ask why this move and write the line that answers. `[C5 L15]`
-10. When a player resigns, find the line that made him resign. `[C5 L15]`
-11. When a pawn moves, look for the reason; it cannot be undone. `[C5 L15]`
-12. When you have two lines for a move, stop and take the cleaner one. `[C5 L15]`
-13. When his last move leaves a square, add the checks on that square to your list. `[C5 L34]`
-14. When you feel tired, shorten the list and keep only the checks. `[C5 L34]`
-15. When a candidate is quiet, write it down for later and move on. `[C5 L34]`
-16. When a deflection works, count the rank it opened before you finish. `[C5 L34]`
-17. The opponent plays a quiet move near your pieces: list your checks first. `[C8 L1]`
-18. You want a quiet move of your own: check the square it leaves loose. `[C8 L1]`
-19. You are material up and the opponent has play: keep the extra material and improve a piece instead of forcing. `[C8 L1]`
-20. The position looks level: look for the move that gains a tempo and improves a piece at the same time. `[C8 L1]`
-21. A sacrifice almost works: look for the quiet move that makes it work. `[C8 L9]`
-22. You have a big advantage: convert it by position, not by force. `[C8 L9]`
-23. You are short of time: choose the short forcing line. `[C8 L9]`
-24. You are lost: look for the opponent's one weakness, not a miracle. `[C8 L9]`
+## Limits
 
-## Limits, exceptions and contrary cases
-
-1. Awareness without a line is guesswork. A weakness that looks real can be guarded by one defensive move, and the lecture tests every idea with a forcing sequence before it plays it. `[C5 L12]`
-2. Evaluation is a shortcut, not a proof. In the lecture the side that looks worse wins with one forcing move, so a shortcut on a sharp position hides the truth. `[C5 L13]`
-3. Too many variations hide the game. The lecture's author says he once drowned one game in lines, and his viewers could not follow the main line at all. Keep the count small. `[C5 L15]`
-4. A short list misses the quiet move that wins. The list is a filter for a tired player, not a proof that no other move works, so widen it when the forcing moves all fail. `[C5 L34]`
-5. The search for the weakness of the last move fails when no forcing move follows it. In a closed position with no check, no capture and no mate threat, the search finds nothing and costs clock time; then the safe improving move is correct. The second example below shows the same trap from the other side: a player chased a forcing idea and missed the plain capture. `[C8 L1]`
-6. The human approach has a cost. Limiting the search to forcing moves can miss a slow move that wins, and "the missing ingredient" can turn into a hunt for a clever idea that is not there. Computers find the move without any of this. Use the method to save time and energy, not as a promise that a clever idea exists in every position. `[C8 L9]`
+12. Awareness without a line is guesswork: a weakness that looks real can be guarded by one defensive move, and the lecture tests every idea with a forcing sequence before playing it. Too many variations hide the game: the author says he once drowned a game in lines and his viewers could not follow the main line; keep the count small. The search for the last-move weakness fails when no forcing move follows it: in a closed position with no check, capture or mate threat it finds nothing and costs clock time, and the safe improving move is better. `[C5 L12, C5 L15, C8 L1]`
 
 ## Examples
 

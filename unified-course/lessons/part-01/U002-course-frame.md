@@ -8,6 +8,8 @@
 
 **Merges 20 source lessons:** C1 PRE *Preamble And Index*; P37 PRE *Preamble And Index*; P37 X74 *Chapter 1 - Pawn Principles*; P37 X724 *Chapter 3 - Bishop Principles*; P37 X956 *Chapter 4 - Rook Principles*; P37 X1337 *Chapter 7 - General Principles*; C12 PRE *Preamble And Index*; C5 PRE *Preamble And Index*; C10 L15 *How This Course Is Built*; C10 PRE *Preamble And Index*; C7 PRE *Preamble And Index*; C3 PRE *Preamble And Index*; C4 PRE *Preamble And Index*; C6 PRE *Preamble And Index*; C2 PRE *Preamble And Index*; C8 PRE *Preamble And Index*; C11 PRE *Preamble And Index*; C9 PRE *Preamble And Index*; C9 X809 *Practical Part*; C13 PRE *Preamble And Index*
 
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
+
 ## How the unified course is built
 
 This course joins the fourteen source files into one course that runs from the rules to master-level technique. It was built with three rules.
@@ -22,69 +24,17 @@ This course joins the fourteen source files into one course that runs from the r
 
 The parts of the original courses that only describe a file (title boxes, indexes, "how to use this file") are kept below in this lesson so that nothing is lost.
 
-## The concept, point by point
+## The fourteen source courses
 
-1. CHESS COURSE Every lecture that has been added, written up, newest at the bottom. Reference notes (closed): "37 vital chess principles.txt" `[C1 intro]`
-2. 37 VITAL CHESS PRINCIPLES Collected from the course "Understanding chess principles" `[P37 intro]`
-3. CHESS COURSE 12 (SHARPEN YOUR TACTICS WITH GM) An independent course on chess tactics: how to see and calculate tactical chances in a real game. It shares nothing with any other course file: no lesson number and no cross-reference. Lessons are numbered from L1 inside this file, and each lesson comes from one transcript. `[C12 intro]`
-4. CHESS COURSE 5 (CHESS TACTICS) An independent course on chess tactics. It shares nothing with any other course file: no lesson number and no cross-reference. Lessons are numbered from L1 inside this file. `[C5 intro]`
-5. The course has three core sections in thinking order: king safety, then central control, then development. Development is the tool. `[C10 L15]`
-6. A later group of sections covers the common distractions from development: too many pawn moves, one piece moved twice, greed, an early queen, and pieces left unprotected. `[C10 L15]`
-7. Two further groups cover the smart ideas (do not give a bishop for nothing, avoid early pawn weaknesses) and the practical choices (pawn structure plans, simple openings, openings you like). `[C10 L15]`
-8. The games run from the earliest master forward, because the older games are simpler to read than the modern ones. `[C10 L15]`
-9. A model game is judged by what it teaches, not by its date. The number of collections it appears in is a rough sign of its value. `[C10 L15]`
-10. The baseline is not a task you finish. Keep collecting games that raise it. `[C10 L15]`
-11. CHESS COURSE 10 (CHESS OPENING PRINCIPLES) Course on the principles of the chess opening: what each of the first moves must do, and the order in which to do it. The course is independent. Lessons are numbered from L1 inside this file. Each lesson comes from one transcript. Positions and moves use the resources sent for this course. `[C10 intro]`
-12. CHESS COURSE 7 (HOW TO PLAY A GAME) A course built from one video: the Three Rooms Method, played from rating 100 to 2200 with no opening preparation. The lessons follow the video in order. This file is independent. Lessons are numbered from L1 inside this file only. `[C7 intro]`
-13. CHESS COURSE 3 An independent course. It starts at L1 and shares nothing with "chess course.txt" or "chess course 2.txt": no lesson numbers, no cross-references, no shared index, no inherited wording. Lectures go in at the bottom, and each one is checked for teaching only before it is written. `[C3 intro]`
-14. CHESS COURSE 4 An independent course, written one decision at a time. It starts at L1 and shares no lesson, number or wording with "chess course.txt", "chess course 2.txt" or "chess course 3.txt". Every move quoted here is checked against "pawn structures games.pgn" before the lecture is reported. `[C4 intro]`
-15. CHESS COURSE 6 (MIDDLE GAME PLANS) An independent course on middle game plans. It shares nothing with any other course file: no lesson number and no cross-reference. Lessons are numbered from L1 inside this file. Positions come from the transcripts and from the resources sent for this course. `[C6 intro]`
-16. CHESS COURSE 2 A course of its own. Every lecture is written up here, newest at the bottom; the lessons are numbered from L1 inside this file and stand alone. It is not a continuation of "chess course.txt" and owes nothing to the other notes. `[C2 intro]`
-17. CHESS COURSE 8 (CALCULATION AND EVALUATION) Course on calculation and evaluation in chess: how to count variations, judge the result, and choose a move. The course is independent. Lessons are numbered from L1 inside this file. Each lesson comes from one transcript. Positions and moves use the resources sent for this course. `[C8 intro]`
-18. CHESS COURSE 11 (THE COMPLETE GUIDE TO CHESS ENDGAMES) Course on chess endgames: how to read the last phase of the game, which plans win and which positions draw. The course is independent. Lessons are numbered from L1 inside this file. Each lesson comes from one transcript. `[C11 intro]`
-19. CHESS COURSE 9 (GM TECHNIQUE) Course on grandmaster technique in chess: the methods a strong player uses to handle and convert positions. The course is independent. Lessons are numbered from L1 inside this file. Each lesson comes from one transcript. Positions and moves use the resources sent for this course. `[C9 intro]`
-20. The eleven tasks of the course come after the lessons. They turn the lesson ideas into work on the board. Do them in the order 1 to 11. Tasks 1 to 4 read and replay games, tasks 5 to 8 calculate, tasks 9 to 11 build your own training. Every task below has the same three parts: the instruction, the task with its resource, and the way to use the course ideas in it. Do not use an engine in tasks 1 to 10. Read a solutions block only after your own work. `[C9 X809]`
-21. CHESS COURSE 13 (NOT ONLY CCT) An independent course on chess calculation that goes beyond the first scan of checks, captures and threats. It has no link to any other course file: no lesson number and no cross-reference. Lessons are numbered from L1 inside this file, and each lesson comes from one transcript. `[C13 intro]`
+1. The source material is fourteen independent courses, each numbered from L1 inside its own file with no shared lesson numbers or cross-references: course 1, the general chess course (every lecture written up, newest at the bottom, with the closed reference notes "37 vital chess principles.txt"); the 37 vital chess principles, collected from the course "Understanding chess principles"; course 2, a course of its own owing nothing to the other notes; course 3, starting at L1 and sharing nothing with "chess course.txt" or "chess course 2.txt", each lecture checked for teaching before being written; course 4, written one decision at a time, sharing no lesson, number or wording with courses 1 to 3, with every quoted move checked against "pawn structures games.pgn"; course 5, chess tactics; course 6, middlegame plans, positions from the transcripts and resources; course 7, how to play a game, built from one video on the Three Rooms Method played from rating 100 to 2200 with no opening preparation, its lessons following the video, every rule from the video, sections A to E the rules of the method and section F the strict list for each room, to read before a game one room at a time; course 8, calculation and evaluation (count variations, judge the result, choose a move); course 9, GM technique (methods a strong player uses to handle and convert positions), whose eleven tasks come after the lessons and are done in order 1 to 11 (tasks 1 to 4 read and replay games, 5 to 8 calculate, 9 to 11 build your own training), each with the instruction, the task with its resource and the way to use the course ideas, and no engine in the early tasks; course 10, opening principles, what each of the first moves must do and in what order; course 11, the complete guide to endgames, how to read the last phase and which plans win and which positions draw; course 12, sharpen your tactics with a GM, seeing and calculating tactical chances in a real game; course 13, not only CCT, calculation beyond the first scan of checks, captures and threats. In courses 8 to 13 each lesson comes from one transcript, and positions and moves use the resources sent for the course. `[C1 PRE, P37 PRE, C12 PRE, C5 PRE, C10 PRE, C7 PRE, C3 PRE, C4 PRE, C6 PRE, C2 PRE, C8 PRE, C11 PRE, C9 PRE, C9 X809, C13 PRE]`
 
-## Process: how to apply it
+## How the 37 principles are written
 
-1. Read king safety first, then central control, then development. `[C10 L15]`
-2. When you lose, file the loss under one of the three, or under a distraction. `[C10 L15]`
-3. Use the smart ideas when you must choose between two sound moves. `[C10 L15]`
-4. Take the simplest opening that fits the positions you like. `[C10 L15]`
-5. Take the earliest model game you can follow. `[C10 L15]`
-6. Keep a list of games to return to. `[C10 L15]`
+2. HOW TO USE THIS FILE: The 37 principles are grouped by chapter, one piece type or subject per chapter, and every entry has four parts: the rule in one sentence; why it works, so you can judge it instead of memorising it; best use, when to apply it and what to do instead when it does not apply; and exceptions, the cases where breaking it is correct. They are rules of thumb, not laws: right in the vast majority of positions, the skill being to recognise the minority. Chapter 1 (pawns) holds 11 principles, P1 to P11, and later chapters continue the numbering, so numbers never change once written. `[P37 PRE]`
 
-## Tips
+## How to study: safety, centre, development, then the model games (course 10, lecture 15)
 
-1. A distraction is easier to spot in your own game than a principle. `[C10 L15]`
-2. The number of collections is a rough sign of a game's value. `[C10 L15]`
-3. A simple opening leaves your time for the middlegame. `[C10 L15]`
-4. The baseline rises with each game you really read. `[C10 L15]`
-
-## When to use it
-
-1. You want a study order: safety, centre, development. `[C10 L15]`
-2. You lose the same way twice: look for it among the distractions. `[C10 L15]`
-3. You meet a new opening: take the simple line first. `[C10 L15]`
-4. You want a model game: start with Morphy, then Capablanca. `[C10 L15]`
-
-## Limits, exceptions and contrary cases
-
-1. The historical order is a convenience, not a rule. A modern game can teach a principle better than an old one, and the earliest game is not always the clearest. Change the order when your own game demands it. `[C10 L15]`
-
-## Extended material
-
-### How To Use This File (P37 intro)
-
-- Principles are grouped by chapter (every chapter = one piece type / subject).
-- Each entry has the same four parts: RULE - the principle in one sentence. WHY - the reason it works, so you can judge it instead of memorising it. BEST USE - when to apply it, and what to do instead when it does not apply. EXCEPTIONS - the cases where breaking the rule is correct.
-- Principles here are rules of thumb, not laws. They are right in the vast majority of positions; the skill is recognising the minority.
-- This file currently covers Chapter 1 (pawns): 11 principles, numbered P1-P11. Later chapters continue the numbering wherever they land, so the numbers never change once written.
-
-### Rules (C7 intro)
-
-- Every rule below comes from the course video. Sections A to E are the rules of the method. Section F is the strict list for each room: read it before a game, one room at a time.
+3. The opening course has three core sections in thinking order: king safety, then central control, then development, development being the tool; read them in that order when you want a study order. A later group covers the common distractions from development: too many pawn moves, one piece moved twice, greed, an early queen and unprotected pieces; a distraction is easier to spot in your own game than a principle, so when you lose file the loss under one of the three or under a distraction, and when you lose the same way twice look for it among the distractions. Two further groups cover the smart ideas (do not give a bishop for nothing, avoid early pawn weaknesses), used to choose between two sound moves, and the practical choices (pawn-structure plans, simple openings, openings you like): take the simplest opening that fits the positions you like, and the simple line first in a new opening, since a simple opening leaves your time for the middlegame. The model games run from the earliest master forward because older games are simpler to read: take the earliest you can follow, starting with Morphy, then Capablanca. A model game is judged by what it teaches, not its date, and the number of collections it appears in is a rough sign of its value. The baseline is not a task you finish: keep a list of games to return to and keep collecting games that raise it, since it rises with each game you really read. Limit: the historical order is a convenience, not a rule; a modern game can teach a principle better and the earliest is not always the clearest, so change the order when your own game demands it. `[C10 L15]`
 
 ## Examples
 

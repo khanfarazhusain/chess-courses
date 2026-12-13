@@ -6,49 +6,13 @@
 
 **Merges 1 source lesson:** C5 L197 *The Arabian Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The pattern is very old. `[C5 L197]`
-- The rook checks from the edge. `[C5 L197]`
-- The knight does two jobs. `[C5 L197]`
-- The knight sits two steps away. `[C5 L197]`
-- Force the mate in one. `[C5 L197]`
-- It appears in real games. `[C5 L197]`
-- Train it and you see it. `[C5 L197]`
+## The Arabian mate
 
-## The concept, point by point
-
-1. THE PATTERN IS VERY OLD. It comes from the Arabic manuscripts and from the older Persian form of the game. `[C5 L197]`
-2. THE ROOK CHECKS FROM THE EDGE. It mates on the h-file or on the eighth rank. `[C5 L197]`
-3. THE KNIGHT DOES TWO JOBS. It guards the rook and it takes away one escape square. `[C5 L197]`
-4. THE KNIGHT SITS TWO STEPS AWAY. From that square it covers the king's corner. `[C5 L197]`
-5. FORCE THE MATE IN ONE. A threat of mate in one limits his replies and points to the first move. `[C5 L197]`
-6. IT APPEARS IN REAL GAMES. The lecture shows Karpov using it, so it is not only a study. `[C5 L197]`
-7. TRAIN IT AND YOU SEE IT. The pattern must be in your memory before the game, not found in the game. `[C5 L197]`
-
-## Process: how to apply it
-
-1. Find the corner king and the h-file. `[C5 L197]`
-2. Place the knight two diagonal steps from him. `[C5 L197]`
-3. Sacrifice to open the file or the rank. `[C5 L197]`
-4. Mate with the rook the knight guards. `[C5 L197]`
-
-## Tips
-
-1. Put the knight where it guards the mating square. `[C5 L197]`
-2. Keep the rook's mating square free of his pieces. `[C5 L197]`
-3. Look for it when his king is in the corner. `[C5 L197]`
-
-## When to use it
-
-1. When his king is on h8 or h1. `[C5 L197]`
-2. When your rook can reach the eighth rank. `[C5 L197]`
-3. When a knight is near his corner. `[C5 L197]`
-4. In blitz, where the pattern is fast. `[C5 L197]`
-
-## Limits, exceptions and contrary cases
-
-1. The Arabian mate fails when the knight is not safe or when he can block the file with check. Check the knight's square before you sacrifice. `[C5 L197]`
+1. The pattern is very old, from the Arabic manuscripts and the older Persian form of the game, and it appears in real games (the lecture shows Karpov using it), so it is not only a study. The rook checks from the edge and mates on the h-file or the eighth rank; the knight does two jobs, guarding the rook and taking an escape square, sitting two (diagonal) steps from the king, from where it covers the corner. Force the mate in one: a threat of mate in one limits his replies and points to the first move. Train it so it is in your memory before the game, not found in it. `[C5 L197]`
+2. Procedure: find the corner king and the h-file; place the knight two diagonal steps from him, where it guards the mating square; sacrifice to open the file or the rank, keeping the rook's mating square free of his pieces; mate with the rook the knight guards. Look for it when his king is in the corner (h8 or h1), your rook can reach the eighth rank, a knight is near his corner, and in blitz, where the pattern is fast. `[C5 L197]`
+3. Limit: it fails when the knight is not safe or he can block the file with check; check the knight's square before you sacrifice. `[C5 L197]`
 
 ## Examples
 

@@ -6,49 +6,12 @@
 
 **Merges 1 source lesson:** C5 L186 *The Box Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The king makes the box. `[C5 L186]`
-- It is a king and rook mate. `[C5 L186]`
-- The opposition helps. `[C5 L186]`
-- The rook cuts the board. `[C5 L186]`
-- One square at a time. `[C5 L186]`
-- The king is not only a target. `[C5 L186]`
-- Count the squares. `[C5 L186]`
+## King and rook box
 
-## The concept, point by point
-
-1. THE KING MAKES THE BOX. Your king takes the squares and the rook gives the check. `[C5 L186]`
-2. IT IS A KING AND ROOK MATE. The pattern is the same as the basic ending, only it comes in the middlegame. `[C5 L186]`
-3. THE OPPOSITION HELPS. When the kings face each other, his king must give way. `[C5 L186]`
-4. THE ROOK CUTS THE BOARD. A rook on the fifth rank holds him in the box. `[C5 L186]`
-5. ONE SQUARE AT A TIME. The box gets smaller, and the mate comes at the end. `[C5 L186]`
-6. THE KING IS NOT ONLY A TARGET. Your king is a fighting piece here. `[C5 L186]`
-7. COUNT THE SQUARES. When his king has two squares, the box is ready. `[C5 L186]`
-
-## Process: how to apply it
-
-1. Cut the board with the rook. `[C5 L186]`
-2. Walk your king to his king. `[C5 L186]`
-3. Take the opposition. `[C5 L186]`
-4. Mate on the edge. `[C5 L186]`
-
-## Tips
-
-1. Bring your king close. `[C5 L186]`
-2. Use the opposition to push him back. `[C5 L186]`
-3. Keep the rook a knight's move away. `[C5 L186]`
-
-## When to use it
-
-1. When few pieces are left. `[C5 L186]`
-2. When his king is on the edge or in the corner. `[C5 L186]`
-3. When you want a mate in time trouble. `[C5 L186]`
-4. When the pawns cannot move. `[C5 L186]`
-
-## Limits, exceptions and contrary cases
-
-1. A box mate without a safe king is a draw or a loss. Keep your own king out of checks. `[C5 L186]`
+1. The king makes the box: your king takes the squares and the rook gives the check. It is a king and rook mate, the same pattern as the basic ending, only coming in the middlegame. The opposition helps: when the kings face each other his king must give way. The rook cuts the board (a rook on the fifth rank holds him in the box) and the box gets smaller one square at a time, the mate coming at the end. Your king is not only a target but a fighting piece here. Count the squares: when his king has two squares the box is ready. `[C5 L186]`
+2. Procedure: cut the board with the rook, bring your king close and walk it to his king, use the opposition to push him back and take it, keep the rook a knight's move away, mate on the edge. Use it when few pieces are left, his king is on the edge or in the corner, you want a mate in time trouble, and the pawns cannot move. Limit: a box mate without a safe king is a draw or a loss; keep your own king out of checks. `[C5 L186]`
 
 ## Examples
 

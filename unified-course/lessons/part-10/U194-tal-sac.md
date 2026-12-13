@@ -6,93 +6,28 @@
 
 **Merges 4 source lessons:** C5 L121 *The Sacrifice That Makes A Weakness*; C3 L57 *You Do Not Have To Take The Sacrifice*; C6 L56 *Wait For The Move That Makes The Sacrifice Work*; C2 L28 *The Tal Hat: Sacrifices Remove The Obstacles*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A sacrifice can create the weakness. `[C5 L121]`
-- The weakness of the last move is the target. `[C5 L121]`
-- The sacrifice often opens a file. `[C5 L121]`
-- His own pieces can be his problem. `[C5 L121]`
-- The mate comes on the squares he cannot cover. `[C5 L121]`
-- The sacrifice must be forcing. `[C5 L121]`
-- The whole position changes. `[C5 L121]`
-- The running pawn is the point of the sacrifice. `[C2 L28]`
-- Take the bishop that defends the king's colour. `[C2 L28]`
+## A sacrifice that creates or hits a weakness (course 5, lecture 121)
 
-## The concept, point by point
+1. A SACRIFICE CAN CREATE THE WEAKNESS: the square is safe until your piece leaves it. THE WEAKNESS OF THE LAST MOVE IS THE TARGET: look at the squares his move left loose. THE SACRIFICE OFTEN OPENS A FILE: one pawn goes and the file is yours. HIS OWN PIECES CAN BE HIS PROBLEM: pieces round the king take his squares away from him. THE MATE COMES ON THE SQUARES HE CANNOT COVER: count them after every move. THE SACRIFICE MUST BE FORCING: a check or a capture leaves him no choice. THE WHOLE POSITION CHANGES: judge the move by the effect on all the pieces, not only the one that goes. `[C5 L121]`
+2. Tips: look at the squares his last move left; sacrifice the pawn that guards his king; judge the move by the whole board. Procedure: note the weakness his last move made; find the sacrifice that hits it; calculate his forced replies; mate on the square the sacrifice opens. Use it: when a pawn guards his king, take it with a piece; when the file is half open, open it; when his pieces block his king, use the block; when the sacrifice is quiet, add a threat. Limit: a sacrifice for a weakness that he can cover again gains nothing; check his next move before you give the piece. `[C5 L121]`
 
-1. A SACRIFICE CAN CREATE THE WEAKNESS. The square is safe until your piece leaves it. `[C5 L121]`
-2. THE WEAKNESS OF THE LAST MOVE IS THE TARGET. Look at the squares his move left loose. `[C5 L121]`
-3. THE SACRIFICE OFTEN OPENS A FILE. One pawn goes and the file is yours. `[C5 L121]`
-4. HIS OWN PIECES CAN BE HIS PROBLEM. Pieces round the king take his squares away from him. `[C5 L121]`
-5. THE MATE COMES ON THE SQUARES HE CANNOT COVER. Count them after every move. `[C5 L121]`
-6. THE SACRIFICE MUST BE FORCING. A check or a capture leaves him no choice. `[C5 L121]`
-7. THE WHOLE POSITION CHANGES. Judge the move by the effect on all the pieces, not only the one that goes. `[C5 L121]`
-8. A SACRIFICE IS ONLY STRONG IF TAKING IT COSTS HIM THE INITIATIVE, and 26.Rxh6 is answered by 26...Rxd4, which takes the pawn that held the position together. `[C3 L57]`
-9. THE PAWN ON d4 WAS THE SUPPORT OF c5, so taking it leaves the c5 pawn and the b4 knight with nothing to do for the rest of the game. `[C3 L57]`
-10. THE ROOK ON h6 HAS NO SECOND MOVE, and 27.Rh3 is a retreat rather than a continuation, which is how you know the sacrifice was not sound. `[C3 L57]`
-11. THE COUNTERATTACK RUNS DOWN ONE FILE, and ...Rd7, ...Rcd8 and ...Rd3 put two rooks on the d file while the h6 rook watches. `[C3 L57]`
-12. THE f2 PAWN IS THE TARGET, and 40...Rxf2+ is only the gateway, because the rook on d2 comes back with check on the next move. `[C3 L57]`
-13. THE MATE IS A NET OF THREE PIECES, and 42...Qe1+, 43...Qxg3+ and 44...Rh2 mate use the queen, both rooks and the open files. `[C3 L57]`
-14. Botvinnik accepts the isolated queen's pawn. The lecture says the structure gives tactical chances against the pawn chain. `[C6 L56]`
-15. The plan is built on the a2-g8 diagonal: Nb6, Bb3, Nbd5 and Ne5 all look at f7 and e6. `[C6 L56]`
-16. Rc1 and Rfd1 are the rooks' places. The lecture says Rc1 is important for exploiting the tactics. `[C6 L56]`
-17. The knight sacrifice on f7 works only after ...b6 and ...Rc8. Before that it loses two pawns for nothing. `[C6 L56]`
-18. f3 is the waiting move. It improves the position and keeps the x-ray on c8, so ...Rc8 becomes a losing move. `[C6 L56]`
-19. After ...Rc8 the sacrifice wins: Nxf7, Qxe6, and the x-ray on c8 decides the game. `[C6 L56]`
-20. A SACRIFICE REMOVES AN OBSTACLE; it is not a gamble. `[C2 L28]`
-21. THE RUNNING PAWN IS THE POINT OF THE SACRIFICE. `[C2 L28]`
-22. STAY CENTRAL WITH THE QUEEN; x-rays beat files. `[C2 L28]`
-23. TAKE THE BISHOP THAT DEFENDS THE KING'S COLOUR. `[C2 L28]`
-24. THE g-FILE BECOMES THE h-FILE after the capture. `[C2 L28]`
-25. THE ROOK LIFT TO h4-h8 FINISHES THE JOB. `[C2 L28]`
+## Declining a sacrifice: Rxh6 and the counterattack down the d-file (course 3, lecture 57)
 
-## Process: how to apply it
+3. A SACRIFICE IS ONLY STRONG IF TAKING IT COSTS HIM THE INITIATIVE, and 26.Rxh6 is answered by 26...Rxd4, which takes the pawn that held the position together. THE PAWN ON d4 WAS THE SUPPORT OF c5, so taking it leaves the c5 pawn and the b4 knight with nothing to do for the rest of the game. THE ROOK ON h6 HAS NO SECOND MOVE, and 27.Rh3 is a retreat rather than a continuation, which is how you know the sacrifice was not sound. THE COUNTERATTACK RUNS DOWN ONE FILE, and ...Rd7, ...Rcd8 and ...Rd3 put two rooks on the d file while the h6 rook watches. THE f2 PAWN IS THE TARGET, and 40...Rxf2+ is only the gateway, because the rook on d2 comes back with check on the next move. THE MATE IS A NET OF THREE PIECES, and 42...Qe1+, 43...Qxg3+ and 44...Rh2 mate use the queen, both rooks and the open files. `[C3 L57]`
+4. When he gives material for pawns in front of your king, count the pawns you can take elsewhere before you take the piece. Take the pawn that supports his advanced pawns, since the advanced pawns alone are usually weak. Against a rook on the sixth rank with no support, play on the other wing and let it come back empty. Keep the f pawn defended when your king is castled short and his rooks are coming to the d and e files. Limit: declining is wrong when the sacrificed piece is defending the square you need; if the rook on h6 were covering g6 and the black king were short of squares, taking it would be the only way to continue. `[C3 L57]`
 
-1. Note the weakness his last move made. `[C5 L121]`
-2. Find the sacrifice that hits it. `[C5 L121]`
-3. Calculate his forced replies. `[C5 L121]`
-4. Mate on the square the sacrifice opens. `[C5 L121]`
-5. Name the diagonal your pieces already aim at. `[C6 L56]`
-6. Put the rooks on the files that support the strike. `[C6 L56]`
-7. Find the one move that makes his defence worse. `[C6 L56]`
-8. Play the waiting move before the sacrifice. `[C6 L56]`
-9. Take on f7 only when the x-ray on c8 is real. `[C6 L56]`
+## The Nxf7 sacrifice against the isolated queen's pawn (course 6, lecture 56)
 
-## Tips
+5. Botvinnik accepts the isolated queen's pawn; the lecture says the structure gives tactical chances against the pawn chain. The plan is built on the a2-g8 diagonal: Nb6, Bb3, Nbd5 and Ne5 all look at f7 and e6 (Nb6, Bb3 and Ne5 all point at f7 and e6). Rc1 and Rfd1 are the rooks' places; the lecture says Rc1 is important for exploiting the tactics. The knight sacrifice on f7 works only after ...b6 and ...Rc8; before that it loses two pawns for nothing (Nxf7 before ...Rc8 gives only two pawns for the knight). f3 is the waiting move: it improves the position and keeps the x-ray on c8, so ...Rc8 becomes a losing move (a disaster). After ...Rc8 the sacrifice wins: Nxf7, Qxe6, and the x-ray on c8 decides the game; Qxe7 ends the game after the sacrifice. `[C6 L56]`
+6. Procedure: name the diagonal your pieces already aim at; put the rooks on the files that support the strike; find the one move that makes his defence worse; play the waiting move before the sacrifice; take on f7 only when the x-ray on c8 is real. Use it when your pieces already aim at one square; when a small waiting move can spoil his best defence; when his rook has one square to go to. Limit: the waiting move is worth nothing if it weakens your own king; if f3 opens the diagonal to your king and his queen is still on the board, the move you waited for costs more than the tactic wins. `[C6 L56]`
 
-1. Look at the squares his last move left. `[C5 L121]`
-2. Sacrifice the pawn that guards his king. `[C5 L121]`
-3. Judge the move by the whole board. `[C5 L121]`
-4. Nb6, Bb3 and Ne5 all point at f7 and e6. `[C6 L56]`
-5. Rc1 is the move the lecture calls important. `[C6 L56]`
-6. Nxf7 before ...Rc8 gives only two pawns for the knight. `[C6 L56]`
-7. f3 keeps the x-ray on c8 and makes ...Rc8 a disaster. `[C6 L56]`
-8. Qxe7 ends the game after the sacrifice. `[C6 L56]`
+## A sacrifice removes an obstacle (course 2, lecture 28)
 
-## When to use it
-
-1. When a pawn guards his king, take it with a piece. `[C5 L121]`
-2. When the file is half open, open it. `[C5 L121]`
-3. When his pieces block his king, use the block. `[C5 L121]`
-4. When the sacrifice is quiet, add a threat. `[C5 L121]`
-5. When he gives material for pawns in front of your king, count the pawns you can take elsewhere before you take the piece. `[C3 L57]`
-6. Take the pawn that supports his advanced pawns, since the advanced pawns alone are usually weak. `[C3 L57]`
-7. Against a rook on the sixth rank with no support, play on the other wing and let it come back empty. `[C3 L57]`
-8. Keep the f pawn defended when your king is castled short and his rooks are coming to the d and e files. `[C3 L57]`
-9. When your pieces already aim at one square. `[C6 L56]`
-10. When a small waiting move can spoil his best defence. `[C6 L56]`
-11. When his rook has one square to go to. `[C6 L56]`
-12. Count the obstacles on each x-ray before and after a sacrifice; if the number does not fall, the sacrifice is not a Tal move, it is a blunder. `[C2 L28]`
-13. Give the bishop for the file, never for a pawn: Bh6 and Rxg6 both bought a file. `[C2 L28]`
-14. Ignore hanging pieces on your side while his king has no escape squares. `[C2 L28]`
-15. Look for the pawn move that opens two lines at once, like e5 in both of these games. `[C2 L28]`
-
-## Limits, exceptions and contrary cases
-
-1. A sacrifice for a weakness that he can cover again gains nothing. Check his next move before you give the piece. `[C5 L121]`
-2. Declining is wrong when the sacrificed piece is defending the square you need. If the rook on h6 were covering g6 and the black king were short of squares, taking it would be the only way to continue. `[C3 L57]`
-3. The waiting move is worth nothing if it weakens your own king. If f3 opens the diagonal to your king and his queen is still on the board, the move you waited for costs more than the tactic wins. `[C6 L56]`
-4. The hat needs the obstacles to be removable. In the Rylander game 16.Bxg5 would have been met by 16...Qe8 17.Kh1 Qh5 and the attack would have run out, which is why 16.Kh1 first was necessary (L10 [→U196] p.12). And in the Nikolic game 10...Nxd4 would have been perfectly playable, so the sacrifices only worked because Black chose the wrong plan (L8 [→U107] p.10). `[C2 L28]`
+7. A SACRIFICE REMOVES AN OBSTACLE; it is not a gamble. THE RUNNING PAWN IS THE POINT OF THE SACRIFICE. STAY CENTRAL WITH THE QUEEN; x-rays beat files. TAKE THE BISHOP THAT DEFENDS THE KING'S COLOUR. THE g-FILE BECOMES THE h-FILE after the capture. THE ROOK LIFT TO h4-h8 FINISHES THE JOB. `[C2 L28]`
+8. Count the obstacles on each x-ray before and after a sacrifice; if the number does not fall, the sacrifice is not a Tal move, it is a blunder. Give the bishop for the file, never for a pawn: Bh6 and Rxg6 both bought a file. Ignore hanging pieces on your side while his king has no escape squares. Look for the pawn move that opens two lines at once, like e5 in both of these games. `[C2 L28]`
+9. The hat needs the obstacles to be removable. In the Rylander game 16.Bxg5 would have been met by 16...Qe8 17.Kh1 Qh5 and the attack would have run out, which is why 16.Kh1 first was necessary (L10 p.12). And in the Nikolic game 10...Nxd4 would have been perfectly playable, so the sacrifices only worked because Black chose the wrong plan (L8 p.10). `[C2 L28]`
 
 ## Examples
 

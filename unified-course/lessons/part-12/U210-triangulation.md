@@ -6,78 +6,21 @@
 
 **Merges 3 source lessons:** C1 L70 *Triangulation And Corresponding Squares*; C11 L27 *Triangulation*; C11 L34 *Triangulation In A Practical Game*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Zugzwang is the goal, triangulation is the tool. `[C1 L70]`
-- It needs three squares for your king and only two for his. `[C1 L70]`
+## Triangulation: losing a move on purpose (course 1, lecture 70; course 11, lectures 27 and 34)
 
-## The concept, point by point
-
-1. ZUGZWANG IS THE GOAL, TRIANGULATION IS THE TOOL: walk your king round a triangle of three squares to reach the same position with him to move (L56 [→U055]). `[C1 L70]`
-2. IT NEEDS THREE SQUARES FOR YOUR KING AND ONLY TWO FOR HIS: without that surplus the triangle closes on itself (L61 [→U206]). `[C1 L70]`
-3. IT FAILS IF HE HAS A SPARE PAWN MOVE (h6, a6): fix or trade his pawns before you start counting tempos (L33 [→U162]). `[C1 L70]`
-4. TRIANGULATE CLOSE TO THE ENTRY SQUARES so he has nowhere else to go: a triangle played far away lets his king choose another defence (L43 [→U199]). `[C1 L70]`
-5. CORRESPONDING SQUARES: in a locked pawn ending every square you step on has one paired square his king must occupy; step onto a square whose pair is out of reach (L6 [→U018]). `[C1 L70]`
-6. MAP BACKWARDS from the breakthrough squares, never forwards from where you stand (L34 [→U229]). `[C1 L70]`
-7. ONE SPARE PAWN TEMPO SHIFTS THE WHOLE GRID by a move: count the pawn moves on both sides before the king moves (L32 [→U161]). `[C1 L70]`
-8. THE SAME TOOLS WORK WITH A BISHOP on a diagonal or a queen in an open endgame, not only with kings (L49 [→U146], L61 [→U206]). `[C1 L70]`
-9. Triangulation is a way to lose a move on purpose: the king walks three squares and returns, so the opponent must move. `[C11 L27]`
-10. It is only useful when you want the opponent to move. In zugzwang positions, that one tempo is the whole game. `[C11 L27]`
-11. Count the squares the enemy king can use before you triangulate: a free king cannot be put in zugzwang. `[C11 L27]`
-12. The pawn move is the last resource, not the first. Pushing the pawn usually gives the opposition back. `[C11 L27]`
-13. A triangle needs three squares your king can use without losing the pawn or the opposition. `[C11 L27]`
-14. When the enemy king is restricted, the triangle hands over the move and the pawn then advances for free. `[C11 L27]`
-15. The side that does not have to move wins such positions, so the winning skill is losing a move. `[C11 L34]`
-16. Triangulation is the tool: the king walks three squares and returns, and the opponent must move. `[C11 L34]`
-17. The triangle must avoid the square the defender wants. Kasparov went to e5, not to f4, to avoid the position with Black to move. `[C11 L34]`
-18. A spare pawn move is the other way to lose a move, but it commits the structure and cannot be repeated. `[C11 L34]`
-19. When the kings face each other with the defender to move, the pawns fall. `[C11 L34]`
-20. The method is practical: this triangle decided a real game between grandmasters. `[C11 L34]`
-
-## Process: how to apply it
-
-1. Check if the position would be won with the opponent to move. `[C11 L27]`
-2. Find three squares for your king that return it to the same place. `[C11 L27]`
-3. Walk them, one move at a time, watching the enemy king's replies. `[C11 L27]`
-4. If he refuses the square you want, take the other side of the triangle. `[C11 L27]`
-5. When he must move in the restricted position, advance the pawn. `[C11 L27]`
-6. Write the position you want with the opponent to move. `[C11 L34]`
-7. Find a route of three king moves that returns your king to the same square. `[C11 L34]`
-8. Check that no square on the route lets the defender improve. `[C11 L34]`
-9. Walk the triangle while watching his replies. `[C11 L34]`
-10. When he must move in the position you wanted, take the pawns. `[C11 L34]`
-
-## Tips
-
-1. A triangle is three king moves that end where they began. `[C11 L27]`
-2. Do not push the pawn to gain the tempo. `[C11 L27]`
-3. Watch the enemy king's squares; the triangle needs him boxed in. `[C11 L27]`
-4. If your king can triangle, his king cannot wait. `[C11 L27]`
-5. A triangle has three king moves and no pawn moves. `[C11 L34]`
-6. Avoid the square your opponent is aiming for. `[C11 L34]`
-7. Write the wanted position down before you choose the route. `[C11 L34]`
-8. A spare pawn move is weaker: it cannot be repeated. `[C11 L34]`
-
-## When to use it
-
-1. When two kings face each other and nothing can move, count both sides' spare moves: the side with fewer is the side that loses (L56 [→U055]). `[C1 L70]`
-2. Draw the corresponding-squares grid on paper once for a standard structure; the pattern is repeated in dozens of endings (L34 [→U229]). `[C1 L70]`
-3. In a blocked position, the breakthrough square is the target and the grid is the map to it (L6 [→U018]). `[C1 L70]`
-4. Triangulation is the last step, not the first: fix the pawns, take the far squares, then lose the tempo (L43 [→U199]). `[C1 L70]`
-5. A pawn move only draws and the kings are fixed: triangulate. `[C11 L27]`
-6. The enemy king has two squares and no waiting move: walk the triangle. `[C11 L27]`
-7. Your king has a spare square: use it before you touch the pawn. `[C11 L27]`
-8. He copies your king: change the side of the triangle. `[C11 L27]`
-9. The kings face each other and it is your move: triangulate. `[C11 L34]`
-10. You want a specific position with him to move: check the route round. `[C11 L34]`
-11. Your opponent waits: he may be triangulating, so count the squares. `[C11 L34]`
-12. You have an extra pawn on the wing: keep it as the spare move. `[C11 L34]`
-
-## Limits, exceptions and contrary cases
-
-1. Corresponding squares are exact only in a locked structure with fixed pawns. One pawn that can still move redraws the whole grid, and a triangulation played in the wrong place hands the opposition to the opponent. These are counting tools, not plans (L56 [→U055]). `[C1 L70]`
-2. Triangulation can lose the game. If the three squares are not all safe, the enemy king enters while you walk, and the pawn falls. The method needs a restricted enemy king and a safe triangle; with a free king on the board it is only a waste of three moves. `[C11 L27]`
-3. Triangulation is wasted when the defender has pawn moves of his own. Here the white king had none, so the triangle worked; with one white pawn move in reserve, the defender can answer the triangle with a tempo and the win disappears. Count both sides' spare moves first. `[C11 L34]`
+1. ZUGZWANG IS THE GOAL, TRIANGULATION IS THE TOOL: walk your king round a triangle of three squares to reach the same position with him to move (L56). Triangulation is a way to lose a move on purpose: the king walks three squares and returns, so the opponent must move. A triangle is three king moves that end where they began, with no pawn moves. The side that does not have to move wins such positions, so the winning skill is losing a move. `[C1 L70, C11 L27, C11 L34]`
+2. It is only useful when you want the opponent to move. In zugzwang positions, that one tempo is the whole game. When the kings face each other with the defender to move, the pawns fall. The kings face each other and it is your move: triangulate. A pawn move only draws and the kings are fixed: triangulate. If your king can triangle, his king cannot wait. `[C11 L27, C11 L34]`
+3. IT NEEDS THREE SQUARES FOR YOUR KING AND ONLY TWO FOR HIS: without that surplus the triangle closes on itself (L61). A triangle needs three squares your king can use without losing the pawn or the opposition. Count the squares the enemy king can use before you triangulate: a free king cannot be put in zugzwang; watch the enemy king's squares, the triangle needs him boxed in. The enemy king has two squares and no waiting move: walk the triangle. When the enemy king is restricted, the triangle hands over the move and the pawn then advances for free. `[C1 L70, C11 L27]`
+4. Procedure: check if the position would be won with the opponent to move; write the position you want with the opponent to move (write the wanted position down before you choose the route). Find three squares for your king that return it to the same place (a route of three king moves that returns your king to the same square), check that no square on the route lets the defender improve, and walk them one move at a time, watching the enemy king's replies. If he refuses the square you want, take the other side of the triangle. When he must move in the restricted position, advance the pawn and take the pawns. `[C11 L27, C11 L34]`
+5. The triangle must avoid the square the defender wants. Kasparov went to e5, not to f4, to avoid the position with Black to move. Avoid the square your opponent is aiming for. You want a specific position with him to move: check the route round. He copies your king: change the side of the triangle. Your opponent waits: he may be triangulating, so count the squares. `[C11 L34, C11 L27]`
+6. The pawn move is the last resource, not the first. Pushing the pawn usually gives the opposition back; do not push the pawn to gain the tempo. Your king has a spare square: use it before you touch the pawn. A spare pawn move is the other way to lose a move, but it commits the structure and cannot be repeated (a spare pawn move is weaker: it cannot be repeated); you have an extra pawn on the wing: keep it as the spare move. Triangulation is the last step, not the first: fix the pawns, take the far squares, then lose the tempo (L43). `[C11 L27, C11 L34, C1 L70]`
+7. IT FAILS IF HE HAS A SPARE PAWN MOVE (h6, a6): fix or trade his pawns before you start counting tempos (L33). When two kings face each other and nothing can move, count both sides' spare moves: the side with fewer is the side that loses (L56). ONE SPARE PAWN TEMPO SHIFTS THE WHOLE GRID by a move: count the pawn moves on both sides before the king moves (L32). `[C1 L70]`
+8. TRIANGULATE CLOSE TO THE ENTRY SQUARES so he has nowhere else to go: a triangle played far away lets his king choose another defence (L43). `[C1 L70]`
+9. CORRESPONDING SQUARES: in a locked pawn ending every square you step on has one paired square his king must occupy; step onto a square whose pair is out of reach (L6). MAP BACKWARDS from the breakthrough squares, never forwards from where you stand (L34). Draw the corresponding-squares grid on paper once for a standard structure; the pattern is repeated in dozens of endings (L34). In a blocked position, the breakthrough square is the target and the grid is the map to it (L6). `[C1 L70]`
+10. THE SAME TOOLS WORK WITH A BISHOP on a diagonal or a queen in an open endgame, not only with kings (L49, L61). The method is practical: this triangle decided a real game between grandmasters. `[C1 L70, C11 L34]`
+11. Limits: corresponding squares are exact only in a locked structure with fixed pawns. One pawn that can still move redraws the whole grid, and a triangulation played in the wrong place hands the opposition to the opponent. These are counting tools, not plans (L56). Triangulation can lose the game: if the three squares are not all safe, the enemy king enters while you walk, and the pawn falls. The method needs a restricted enemy king and a safe triangle; with a free king on the board it is only a waste of three moves. Triangulation is wasted when the defender has pawn moves of his own: here the white king had none, so the triangle worked; with one white pawn move in reserve, the defender can answer the triangle with a tempo and the win disappears. Count both sides' spare moves first. `[C1 L70, C11 L27, C11 L34]`
 
 ## Examples
 

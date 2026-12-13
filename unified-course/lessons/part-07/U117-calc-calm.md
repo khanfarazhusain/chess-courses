@@ -8,146 +8,22 @@
 
 **Merges 6 source lessons:** C8 L2 *Do Not Panic, Calculate*; C8 L34 *Do Not Panic When The Position Looks Bad*; C8 L113 *Do Not Panic, Calculate*; C8 L136 *Check The King'S Squares Before You Panic*; C8 L156 *Do Not Panic When Your Queen Is Attacked*; C8 L203 *Do Not Panic When You Are Ahead*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A threat is a reason to calculate, not a reason to retreat. List the forcing moves before you choose the passive one. `[C8 L2]`
-2. A defender who is losing calculates before resigning. The position is lost only when every line loses. `[C8 L2]`
-3. Do not recapture on reflex. The recapture is one line among several, and it is the line the opponent has prepared. `[C8 L2]`
-4. A line that wins material is not a good line if it leaves the opponent enough counterplay to hold. Judge the final position, not the gain. `[C8 L2]`
-5. Deep calculation costs clock time. Save the long lines for long time limits; in a fast game check the forcing moves and play the safe move. `[C8 L2]`
-6. Calculation in the opening is a shield: check the opponent's checks and captures before you take a pawn. `[C8 L2]`
-7. Intuition can frighten you. A pin or an attack on your queen feels worse than the position really is. `[C8 L34]`
-8. Do not resign. A resignation cannot be taken back, and a calculation costs a minute. `[C8 L34]`
-9. Count the captures first. In the transcript they lose material, and a capture that only loses a piece is not a resource. `[C8 L34]`
-10. With few resources left, the checks come first. There was only one check on the board. `[C8 L34]`
-11. One check can change everything. It forced a choice, and every choice lost material. `[C8 L34]`
-12. After the reply, look at what the reply stopped guarding. The queen that took a piece stopped guarding d4. `[C8 L34]`
-13. The position looked lost. The rook had to be taken, and the attack looked finished. `[C8 L113]`
-14. The opponent's knight check on h6 also hit the rook on f8, so two things were under attack at once. `[C8 L113]`
-15. The only legal move was the queen capture on h6. It was calculated with care, because it lost the queen. `[C8 L113]`
-16. The opponent did not take the queen with the bishop, because the recapture won material. That gave one free moment. `[C8 L113]`
-17. The reply check created a weakness: f1 was unprotected. The rook capture on f1 was mate. `[C8 L113]`
-18. So do not resign. Take the forced capture, then check all the checks. `[C8 L113]`
-19. The position looked bad. The checks were calculated before any panic. `[C8 L136]`
-20. Only one check existed: the rook on f1. It took the h2 square from the king, so the king had few options. `[C8 L136]`
-21. If the king took the rook, the queen check won the queen. The two passed pawns decided the game after that. `[C8 L136]`
-22. If the king went to g2 instead, the rook stayed and the queen check still won the queen. `[C8 L136]`
-23. So one check won in both lines, and the material was enough. `[C8 L136]`
-24. The king's squares were counted first, and that is what made the check strong. `[C8 L136]`
-25. The checks were listed and dropped, because the file that opened did not lead to a weakness that could be reached. `[C8 L156]`
-26. The captures were listed. The rook capture on d3 stayed, because the queen reply weakens the rank and the checks reach the king. `[C8 L156]`
-27. A queen check on e1 was blocked by the defensive squares, and the check on f1 was mate. `[C8 L156]`
-28. The major threats were listed, and they include an attack on the enemy queen. An attacked queen is not a check, so you need not move it at once. `[C8 L156]`
-29. The move was the pawn to e2. It made a killer square on e1, and if the queen was taken, the pawn took back and mated. `[C8 L156]`
-30. So the threat was bigger than the loss of the queen, and the position was winning. `[C8 L156]`
-31. Black was up material and under attack at the same time. The right answer was still to start with the checks. Do not panic: check the checks first. `[C8 L203]`
-32. Two checks were there: the queen check on c1 and the queen capture on b1. The queen check on c1 did nothing, so it was dropped. `[C8 L203]`
-33. The queen capture on b1 had spice: it made the whole back rank weak. So it was kept and tested. `[C8 L203]`
-34. After that check there were no checks left, and the only capture lost the bishop. So the major threats were listed: the rook move to c8, the bishop move to d5 and the bishop move to a6. `[C8 L203]`
-35. The bishop move to a6 was the best of the three. It attacked the queen and kept the position under control. `[C8 L203]`
-36. The result was a simplified position with the exchange and a pawn for black. That is the aim when you are ahead: trade, and keep the win simple. `[C8 L203]`
+## Calculate before you panic or resign
 
-## Process: how to apply it
+1. A threat is a reason to calculate, not a reason to retreat: list the forcing moves before you choose the passive one; write the threat in one sentence (which piece, which square, which move follows), since the answer often sits in the sentence. Intuition can frighten you: a pin or an attack on your queen feels worse than the position is, and a pin is not a loss (count the pieces that can still move; ask which can still move when pinned). A defender who is losing calculates before resigning: the position is lost only when every line loses. Do not resign: a resignation cannot be taken back and a calculation costs a minute (do not resign while a capture exists); stop, do not resign and do not move fast, count for one minute when you feel panic. Do not recapture on reflex: the recapture is one line among several and the one he has prepared. One check can change everything, even in a bad position; in the lectures it forced a choice in which every choice lost material. `[C8 L2, C8 L34, C8 L113]`
+2. Order of search under pressure: with few resources left the checks come first (list the checks before you judge the position, and when a threat lands on your king list every check you can give before you defend); count the captures first when checks are few (a capture that only loses a piece is not a resource), and if the captures lose, list the checks. When the checks run out, list the captures, then the major threats (including an attack on the enemy queen: an attacked queen is not a check, so you need not move it at once). A check that gains nothing still belongs on your list; count the opponent's checking replies before you commit. After the reply look at what it stopped guarding (the queen that took a piece stopped guarding d4), the opponent's safe move can be your chance, and look for the unprotected square after it. `[C8 L34, C8 L136, C8 L2, C8 L203, C8 L113]`
+3. Judge the final position, not the gain: a line winning material is not good if it leaves him counterplay enough to hold; compare the loss of your queen with your own threat and play the bigger one. Deep calculation costs clock time: save long lines for long time limits, and in a fast game check the forcing moves and play the safe move (check the clock before a long line). Calculation in the opening is a shield: check his checks and captures before taking a pawn. Use it when you are material down (look for the sacrifice that turns defence into attack), when a piece is offered (calculate the capture and the refusal before you take), and when time is short. `[C8 L2, C8 L156]`
+4. Limits: "calculate before you resign" fails when the forcing line loses by force and the clock is nearly empty; the same calculation that finds a win also shows when a check gains nothing, and then the quiet defence is right. "Do not panic" is not "do not defend": in most bad positions there is no saving check, and the calm answer is to defend and wait for a mistake; the transcript's position has a resource. `[C8 L2, C8 L34]`
 
-1. Write the threat in one sentence: which piece, which square, which move follows. `[C8 L2]`
-2. List your checks, then your captures, then your mate threats. `[C8 L2]`
-3. Play each forcing line to the end and judge the final position. `[C8 L2]`
-4. Put the best forcing line against the passive defence. `[C8 L2]`
-5. If you are the defender, look for the line that keeps the most counterplay before you resign. `[C8 L2]`
-6. Check the clock before you start a long line. `[C8 L2]`
-7. Stop. Do not resign and do not move fast. `[C8 L34]`
-8. List the captures and check whether one of them wins. `[C8 L34]`
-9. If the captures lose, list the checks. `[C8 L34]`
-10. Play the only check and look at every reply. `[C8 L34]`
-11. For each reply, look at the squares it stopped covering. `[C8 L34]`
-12. Take the material or the mate that the reply gives you. `[C8 L34]`
-13. Play the only legal move. `[C8 L113]`
-14. List the replies and the material after each one. `[C8 L113]`
-15. Find the moment when you have a free move. `[C8 L113]`
-16. Check all the checks from that moment. `[C8 L113]`
-17. Use the unprotected square. `[C8 L113]`
-18. Mate. `[C8 L113]`
-19. List the checks before you judge the position. `[C8 L136]`
-20. Count the king's squares after each check. `[C8 L136]`
-21. Play the check with the fewest replies. `[C8 L136]`
-22. Read both replies. `[C8 L136]`
-23. Win the queen in both. `[C8 L136]`
-24. Evaluate the result. `[C8 L136]`
-25. List the checks and keep only the ones that reach a weakness. `[C8 L156]`
-26. List the captures and keep the ones with spice. `[C8 L156]`
-27. List the major threats, including an attack on the queen. `[C8 L156]`
-28. Compare the loss of your queen with your own threat. `[C8 L156]`
-29. Play the bigger threat. `[C8 L156]`
-30. Take back and mate if your queen goes. `[C8 L156]`
-31. When you are ahead and under attack, do not panic. `[C8 L203]`
-32. List the checks and drop the pointless ones. `[C8 L203]`
-33. Take the forcing move that makes the enemy back rank weak. `[C8 L203]`
-34. When the checks run out, list the captures. `[C8 L203]`
-35. When the captures fail, list the major threats. `[C8 L203]`
-36. Choose the threat that leads to the simplest winning position. `[C8 L203]`
+## Worked examples (course 8)
 
-## Tips
-
-1. A resignation ends the game; a calculation costs minutes. Calculate first. `[C8 L2]`
-2. Say the threat in one sentence; the answer often sits in the sentence. `[C8 L2]`
-3. A check that gains nothing still belongs on your list. `[C8 L2]`
-4. Count the opponent's checking replies before you commit. `[C8 L2]`
-5. A pin is not a loss. Count the pieces that can still move. `[C8 L34]`
-6. One check is enough to turn a bad position around. `[C8 L34]`
-7. A resignation ends the game; a calculation costs a minute. `[C8 L34]`
-8. Look at what the opponent's reply stopped guarding. `[C8 L34]`
-9. Do not resign while a capture exists. `[C8 L113]`
-10. A forced move is cheap to calculate. `[C8 L113]`
-11. Look for the unprotected square after the reply. `[C8 L113]`
-12. The opponent's safe move can be your chance. `[C8 L113]`
-13. A check that takes a square is strong. `[C8 L136]`
-14. Both replies can win for you. `[C8 L136]`
-15. Passed pawns decide the endgame. `[C8 L136]`
-16. Do not panic before the checks are counted. `[C8 L136]`
-17. An attacked queen is not a check. `[C8 L156]`
-18. A killer square wins the game. `[C8 L156]`
-19. A pawn can open the square in front of the king. `[C8 L156]`
-20. A capture that removes a defender is spice. `[C8 L156]`
-21. An attack on you does not cancel your own attack. `[C8 L203]`
-22. A weak back rank is spice you can use later. `[C8 L203]`
-23. When you are ahead, trade pieces, not pawns. `[C8 L203]`
-24. A simple win is better than a beautiful one. `[C8 L203]`
-
-## When to use it
-
-1. A threat lands on your king: list every check you can give before you defend. `[C8 L2]`
-2. You are material down: look for the sacrifice that turns defence into attack. `[C8 L2]`
-3. A piece is offered: calculate the capture and the refusal before you take. `[C8 L2]`
-4. Time is short: check the forcing moves only and play the safe move. `[C8 L2]`
-5. Your queen is attacked and the position looks lost: list the checks. `[C8 L34]`
-6. You are pinned: ask which of your pieces can still move. `[C8 L34]`
-7. You have one check: play it before the defensive move. `[C8 L34]`
-8. You feel panic: stop and count for one minute. `[C8 L34]`
-9. You are a queen down: calculate the forced capture. `[C8 L113]`
-10. Only one move is legal: play it and look again. `[C8 L113]`
-11. The opponent plays safely: find the weakness. `[C8 L113]`
-12. The mate is one check away: find it. `[C8 L113]`
-13. The position looks bad: count the checks. `[C8 L136]`
-14. The king has one square: use it. `[C8 L136]`
-15. One check wins both replies: play it. `[C8 L136]`
-16. You win the queen: evaluate. `[C8 L136]`
-17. Your queen is attacked: look for a mate first. `[C8 L156]`
-18. A pawn move makes a killer square: play it. `[C8 L156]`
-19. The check is blocked: look at the mate. `[C8 L156]`
-20. You are a piece up: keep the attack. `[C8 L156]`
-21. You are ahead and in danger: look for forcing moves. `[C8 L203]`
-22. One check does nothing: drop it at once. `[C8 L203]`
-23. The checks are gone: list the threats. `[C8 L203]`
-24. A trade leaves you up: take it. `[C8 L203]`
-
-## Limits, exceptions and contrary cases
-
-1. "Calculate before you resign" fails when the forcing line loses by force and the clock is nearly empty. The same calculation that finds a win also shows when a check gains nothing, and then the quiet defence is right. L1 [→U116], second example, is the mirror case: the forcing idea 1.Rd5 lost, and the plain capture won. `[C8 L2]`
-2. "Do not panic" is not the same as "do not defend". In most bad positions there is no saving check, and the calm answer is to defend and wait for a mistake. The transcript's position has a resource. A player who assumes that every bad position has one keeps looking and loses on time. `[C8 L34]`
-3. A desperate capture can lose faster, and the opponent may find the safe reply that keeps the material. The transcript's line needed the opponent's choice. When the defender takes the queen, the attack ends. `[C8 L113]`
-4. A check that wins the queen can still lose to a counter-check, and the passed pawns may be stopped. The transcript's position is winning in both lines. Count the opponent's checks too. `[C8 L136]`
-5. A queen attack can also win a piece, and the enemy may take your queen with a check. Count the reply before you leave the queen on the board. `[C8 L156]`
-6. The board image sent with this lecture does not fit the spoken line. In that position the enemy knight on a3 can take the queen on b1, so the capture the lecture calls crushing loses the queen for a rook. The lecture's evaluation needs a position where that knight cannot reach b1. Because the line could not be checked, no example is taken from it. `[C8 L203]`
+5. Lecture 34: only one check was on the board and every choice lost material; the captures lose, so list the checks; play the only check, look at every reply, for each look at the squares it stopped covering, and take the material or mate the reply gives (the queen that took a piece stopped guarding d4). Use it when your queen is attacked and the position looks lost (list the checks), when you are pinned (ask which pieces can still move), when you have one check (play it before the defensive move). `[C8 L34]`
+6. Lecture 113: the position looked lost, the rook had to be taken and the attack looked finished; the opponent's knight check on h6 also hit the rook on f8 (two things under attack). The only legal move was the queen capture on h6, calculated carefully because it lost the queen; he did not take the queen with the bishop because the recapture won material, giving one free moment; the reply check created a weakness, f1 unprotected, and Rxf1 was mate. Do not resign: take the forced capture, then check all the checks. Procedure: play the only legal move, list the replies and the material after each, find the moment when you have a free move, check all the checks from it, use the unprotected square, mate. Tips: a forced move is cheap to calculate. Use it when you are a queen down (calculate the forced capture), only one move is legal (play it and look again), he plays safely (find the weakness), the mate is one check away. Limit: a desperate capture can lose faster and he may find the safe reply that keeps the material; the line needed his choice; when the defender takes the queen the attack ends. `[C8 L113]`
+7. Lecture 136: the position looked bad and the checks were calculated before any panic; only one check existed, Rf1+, taking h2 from the king so it had few options: if the king took the rook the queen check won the queen (two passed pawns decided after); if Kg2 the rook stayed and the queen check still won the queen. One check won in both lines; the king's squares were counted first, which made it strong. Procedure: count the king's squares after each check, play the check with the fewest replies, read both replies, win the queen in both, evaluate. Tips: a check that takes a square is strong; both replies can win for you; passed pawns decide the endgame; use it when the position looks bad (count the checks), the king has one square, one check wins both replies, and you win the queen (then evaluate). Limit: a check that wins the queen can still lose to a counter-check and the pawns may be stopped; the position is winning in both lines; count his checks too. `[C8 L136]`
+8. Lecture 156: the checks were listed and dropped because the opened file led to no reachable weakness; the capture Rxd3 stayed because the queen reply weakens the rank and the checks reach the king; a queen check on e1 was blocked and the check on f1 was mate. The major threats include an attack on the enemy queen; the move was the pawn to e2, making a killer square on e1: if the queen was taken, the pawn took back and mated. The threat was bigger than the loss of the queen. Procedure: list the checks and keep those reaching a weakness, the captures with spice, the major threats; play the bigger threat; take back and mate if your queen goes. Tips: a killer square wins the game; a pawn can open the square in front of the king; a capture that removes a defender is spice. Use it when your queen is attacked (look for a mate first), a pawn move makes a killer square, the check is blocked (look at the mate), you are a piece up (keep the attack). Limit: a queen attack can also win a piece and he may take your queen with check; count the reply before leaving the queen on the board. `[C8 L156]`
+9. Lecture 203: Black was up material and under attack at once; the answer was still to start with the checks (do not panic, check the checks first). Two checks: Qc1+ did nothing and was dropped; Qxb1 had spice, making the whole back rank weak, so it was kept and tested. After it no checks were left and the only capture lost the bishop, so the major threats were listed (Rc8, Bd5, Ba6); Ba6 was best, attacking the queen and keeping control, leaving a simplified position with the exchange and a pawn: the aim when ahead is to trade and keep the win simple. Procedure: when ahead and under attack do not panic; list the checks and drop pointless ones; take the forcing move that makes the back rank weak; when checks run out list captures, then major threats; choose the threat leading to the simplest winning position. Tips: an attack on you does not cancel your own; a weak back rank is spice to use later; when ahead trade pieces, not pawns; a simple win beats a beautiful one. Use it when ahead and in danger (look for forcing moves), when one check does nothing (drop it), the checks are gone (list threats), a trade leaves you up (take it). Limit: the board image sent with this lecture does not fit the spoken line: the enemy knight on a3 can take the queen on b1, so the capture the lecture calls crushing loses the queen for a rook; the lecture's evaluation needs a position where that knight cannot reach b1; since the line could not be checked, no example is taken from it. `[C8 L203]`
 
 ## Examples
 

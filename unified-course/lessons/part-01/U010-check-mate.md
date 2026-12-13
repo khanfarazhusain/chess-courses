@@ -8,34 +8,11 @@
 
 **Merges 1 source lesson:** C1 L9 *Check, The Three Defences, And Checkmate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The target is the king. `[C1 L9]`
-- No block against a knight. `[C1 L9]`
-- How many are available varies. `[C1 L9]`
-- Checkmate = check with no defence. `[C1 L9]`
+## Check, the three defences and mate
 
-## The concept, point by point
-
-1. THE TARGET IS THE KING. The whole game points at him: attack the king and leave him no defence and the game is over. `[C1 L9]`
-2. THREE ENDINGS: checkmate, draw, resignation. Resignation ends the game at once, and the player who resigns loses. The draw cases come later; two bare kings is the one already known (L5 [→U007]). `[C1 L9]`
-3. CHECK. Every time an enemy man attacks the square the king stands on, the king is in check. He can never be captured, so a check must be answered - it is not an option and not a threat to be ignored. `[C1 L9]`
-4. THE THREE DEFENCES, and there are only three: a. CAPTURE the attacker - with the king himself or with any other man. It removes the threat and a piece with it, which is why the lecture says it is usually the first thing to look at. b. MOVE the king to a square where he is not in check. Every rule of L5 [→U007] and L6 [→U018] still applies to that square: own men, attacked squares and the enemy king's opposition all strike squares off the list. c. BLOCK (interpose) - put a man between the king and the attacker, on the line of the check. `[C1 L9]`
-5. NO BLOCK AGAINST A KNIGHT. A knight's check can never be blocked, because a knight does not travel along a line - there is no square between it and the king. The lecture flags this here and teaches the knight later. `[C1 L9]`
-6. HOW MANY ARE AVAILABLE VARIES. Sometimes all three exist, sometimes two, sometimes one. There is no "best" method in the abstract - the position decides: a block with the queen that gets captured is worse than a step sideways with the king. `[C1 L9]`
-7. CHECKMATE = CHECK WITH NO DEFENCE. No mate without a check; "check" says the king is attacked, "mate" says nothing can be done about it. `[C1 L9]`
-8. THE TEST, in this order: can I capture the attacker? can I block it? can the king step somewhere safe? Three noes and it is mate. `[C1 L9]`
-
-## When to use it
-
-1. Run the test on every check, yours or theirs, without skipping a step. The lecture's whole exercise set is this same three-question loop, and answering it fast is what stops you from resigning a position that is only a check. `[C1 L9]`
-2. When you GIVE a check, ask the same three questions for the opponent before you play it. A check he answers with a developing move or a capture that wins your piece was not a check, it was a gift. `[C1 L9]`
-3. Count the escapes before you count the material: a queen check on an open board is usually just a check, and a queen check with the king's own pawns in the way is usually mate. `[C1 L9]`
-4. Blocking is the defence that most often loses material - it puts a piece on the line of the strongest attacker. Prefer capture, then escape, and block when the blocker is cheap or the capture loses more. `[C1 L9]`
-
-## Limits, exceptions and contrary cases
-
-1. None. L5 [→U007] and L6 [→U018] supply the escape-square rules this lesson uses. `[C1 L9]`
+1. The whole game points at the king: attack him and leave him no defence and the game is over. A game ends in checkmate, draw or resignation; resignation ends it at once and the resigner loses (two bare kings is the one draw known so far, L5). Every time an enemy man attacks the king's square he is in check, and because he can never be captured the check must be answered. There are only three defences: capture the attacker, with the king or any other man, which removes the threat and a piece and is usually the first to look at; move the king to a square not in check, with all the rules of L5 and L6 applying (own men, attacked squares and the enemy king's opposition strike squares off); or block, putting a man on the line of the check. A knight's check can never be blocked, since there is no square between (the knight comes later). Sometimes all three exist, sometimes two or one, and no method is best in the abstract: a queen block that gets captured is worse than a king step. Blocking is the defence that most often loses material, putting a piece on the line of the strongest attacker, so prefer capture, then escape, and block when the blocker is cheap or the capture loses more. Checkmate is check with no defence: no mate without check. The test, in order: can I capture the attacker, can I block, can the king step somewhere safe; three noes and it is mate. Run it on every check, yours or theirs, without skipping a step, as the lecture's exercises drill, so you never resign a position that is only a check. Before you give a check ask the same three questions for the opponent: a check answered by a developing move or a capture of your piece was a gift. Count the escapes before the material: a queen check on an open board is usually just a check, and with the king's own pawns in the way usually mate. Limit: L5 and L6 supply the escape-square rules. `[C1 L9]`
 
 ## Examples
 

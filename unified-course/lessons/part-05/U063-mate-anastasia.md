@@ -8,96 +8,15 @@
 
 **Merges 3 source lessons:** C5 L198 *Anastasia'S Mate*; C5 L199 *Anastasia'S Mate In A Real Game*; C8 L102 *Anastasia'S Mate By Calculation*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The name comes from a novel. `[C5 L198]`
-- The knight takes the two squares. `[C5 L198]`
-- The queen is sacrificed on h7. `[C5 L198]`
-- The rook comes to the file. `[C5 L198]`
-- Be excited when his squares go. `[C5 L198]`
-- Calculation and pattern work together. `[C5 L198]`
-- If the king stays, win slowly. `[C5 L198]`
-- Young players find it. `[C5 L199]`
-- A quiet rook move comes first. `[C5 L199]`
-- The check on h5 is the start. `[C5 L199]`
-- The rook arrives with check. `[C5 L199]`
-- The knight covers the retreat. `[C5 L199]`
-- The opponent resigned. `[C5 L199]`
-- Pattern first, then checks. `[C5 L199]`
+## Anastasia's mate
 
-## The concept, point by point
-
-1. THE NAME COMES FROM A NOVEL. Anastasia and the game of chess, 1803, gives the pattern its name. `[C5 L198]`
-2. THE KNIGHT TAKES THE TWO SQUARES. From e7 it covers g8 and g6, so the king on the h-file has no step. `[C5 L198]`
-3. THE QUEEN IS SACRIFICED ON H7. The sacrifice pulls the king onto the file and opens it for the rook. `[C5 L198]`
-4. THE ROOK COMES TO THE FILE. One check on h3 or h1 is the mate. `[C5 L198]`
-5. BE EXCITED WHEN HIS SQUARES GO. A king with no steps is a mating signal, not a small gain. `[C5 L198]`
-6. CALCULATION AND PATTERN WORK TOGETHER. The pattern shows the aim; the checks prove it. `[C5 L198]`
-7. IF THE KING STAYS, WIN SLOWLY. When he refuses the sacrifice, the attack continues with normal moves. `[C5 L198]`
-8. YOUNG PLAYERS FIND IT. The lecture's game is from a junior event, so the pattern is not only for masters. `[C5 L199]`
-9. A QUIET ROOK MOVE COMES FIRST. Rook to e1 prepares the attack on the king. `[C5 L199]`
-10. THE CHECK ON H5 IS THE START. It forces the g-pawn to take and opens the h-file. `[C5 L199]`
-11. THE ROOK ARRIVES WITH CHECK. On h1 or h3 it mates a king with no steps. `[C5 L199]`
-12. THE KNIGHT COVERS THE RETREAT. From f5 or e7 it takes g7 and g8. `[C5 L199]`
-13. THE OPPONENT RESIGNED. The lecture says White resigned because the mate was clear. `[C5 L199]`
-14. PATTERN FIRST, THEN CHECKS. The pattern tells you where to look; the checks give the proof. `[C5 L199]`
-15. Two checks existed: the knight check on g3 and the queen capture on h2. `[C8 L102]`
-16. The knight check was dropped. It gave the king an escape square, so it was an anti-lock move. `[C8 L102]`
-17. The queen capture on h2 kept the cage. The knight still covered the escape squares, so the king had to take. `[C8 L102]`
-18. The capture also opened the h-file for the rooks. `[C8 L102]`
-19. The rook check on h4 was mate. The pattern has a name, Anastasia's mate, and the calculation finds it anyway. `[C8 L102]`
-20. Use the pattern as a hint. Use the calculation as the proof. `[C8 L102]`
-
-## Process: how to apply it
-
-1. Put the knight on e7 or f7. `[C5 L198]`
-2. Drag the king to the h-file with a sacrifice. `[C5 L198]`
-3. Bring the rook to the file with check. `[C5 L198]`
-4. Mate and confirm no block is legal. `[C5 L198]`
-5. Note the king on the h-file. `[C5 L199]`
-6. Find the check that opens the file. `[C5 L199]`
-7. Bring the rook to the file. `[C5 L199]`
-8. Mate and check his blocks. `[C5 L199]`
-9. List the checks. `[C8 L102]`
-10. Drop the ones that give the king a square. `[C8 L102]`
-11. Keep the capture that holds the cage. `[C8 L102]`
-12. Look at the file the capture opens. `[C8 L102]`
-13. Mate with the rook on that file. `[C8 L102]`
-14. Name the pattern only after the mate is confirmed. `[C8 L102]`
-
-## Tips
-
-1. Find the file where his king must stand. `[C5 L198]`
-2. Check that your knight covers g6 and g8. `[C5 L198]`
-3. Count his blocks on the file. `[C5 L198]`
-4. Take the h-file with a check, not with a quiet move. `[C5 L199]`
-5. Keep the knight near the king's squares. `[C5 L199]`
-6. Watch his own pawn on g7; it blocks him. `[C5 L199]`
-7. A knight in front of the king covers escape squares. `[C8 L102]`
-8. A rook on the h-file mates a king on h2. `[C8 L102]`
-9. Patterns save time, not calculation. `[C8 L102]`
-10. An anti-lock check is a lost move. `[C8 L102]`
-
-## When to use it
-
-1. When his king is on h7 or h8. `[C5 L198]`
-2. When your knight can reach e7. `[C5 L198]`
-3. When a rook can come to the h-file. `[C5 L198]`
-4. When his g-pawn blocks his own king. `[C5 L198]`
-5. When his g-pawn must take on h5. `[C5 L199]`
-6. When the h-file can be opened with tempo. `[C5 L199]`
-7. When your knight is near his corner. `[C5 L199]`
-8. When he has castled short. `[C5 L199]`
-9. A knight covers two squares: keep it there. `[C8 L102]`
-10. The king must take on h2: bring the rook. `[C8 L102]`
-11. The pattern looks familiar: still calculate. `[C8 L102]`
-12. The check gives a square: drop it. `[C8 L102]`
-
-## Limits, exceptions and contrary cases
-
-1. The queen sacrifice loses when the rook cannot reach the file in one move. Count the rook's route before you give the queen. `[C5 L198]`
-2. The mate fails if his king can step to the g-file. Check that your knight or bishop covers g6 and g8 before the sacrifice. `[C5 L199]`
-3. A named pattern can mislead when one detail is different, and the rook may not reach the file. The transcript's line is a forced mate. Check that the knight really covers both escape squares. `[C8 L102]`
+1. The name comes from a novel, Anastasia and the game of chess (1803); young players find it too (the lecture's game is from a junior event, and White resigned because the mate was clear). The knight takes the two squares: from e7 (or f5) it covers g8 and g6 (g7 and g8), so a king on the h-file has no step; his own g-pawn on g7 blocks him. A knight in front of the king covers escape squares; keep it there. The queen is sacrificed on h7 (or a check on h5 forces the g-pawn to take), pulling the king onto the file and opening it; a quiet rook move such as Re1 may come first to prepare. The rook comes to the file with check, on h3 or h1, and mates a king with no steps (a rook on the h-file mates a king on h2). Be excited when his squares go: a king with no steps is a mating signal, not a small gain. Pattern first, then checks: calculation and pattern work together, the pattern showing the aim and the checks giving the proof. If the king refuses the sacrifice and stays, win slowly with normal moves. `[C5 L198, C5 L199, C8 L102]`
+2. Procedure: note the king on the h-file (the file where it must stand); put the knight on e7 or f7, check it covers g6 and g8, and keep it near the king's squares; drag the king to the h-file with a sacrifice or find the check that opens the file (take the h-file with a check, not a quiet move); bring the rook to the file with check; mate, counting his blocks on the file and confirming no block is legal. `[C5 L198, C5 L199]`
+3. Use it when his king is on h7 or h8 after castling short, your knight can reach e7 or is near his corner, a rook can come to the h-file, his g-pawn blocks his king or must take on h5, and the h-file can be opened with tempo. `[C5 L198, C5 L199]`
+4. Worked example (course 8, lecture 102): two checks, Ng3+ and Qxh2+. Ng3+ was dropped: it gave the king an escape square, an anti-lock move (a lost move). Qxh2+ kept the cage, the knight still covering the escapes, so the king had to take, and it opened the h-file for the rooks; Rh4 was mate. The pattern has a name, Anastasia's mate, but the calculation finds it anyway: use the pattern as a hint and the calculation as the proof; patterns save time, not calculation. Procedure: list the checks, drop those that give the king a square, keep the capture that holds the cage, look at the file it opens, mate with the rook there, name the pattern only after the mate is confirmed. If the king must take on h2, bring the rook; if the pattern looks familiar, still calculate. `[C8 L102]`
+5. Limits: the queen sacrifice loses when the rook cannot reach the file in one move (count its route before giving the queen); the mate fails if his king can step to the g-file, so check your knight or bishop covers g6 and g8; a named pattern can mislead when one detail differs (the transcript's line is a forced mate), so check the knight really covers both escape squares. `[C5 L198, C5 L199, C8 L102]`
 
 ## Examples
 

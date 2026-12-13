@@ -8,78 +8,23 @@
 
 **Merges 4 source lessons:** C3 L58 *Copying Is A Plan With An Expiry Date*; C3 L63 *Choose The Opening Your Result Needs*; C6 L18 *The Opening Grip Sets The Middle Game*; C2 L45 *Opening Surprises: The Theory-Avoider Hat*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The files are then emptied, 17. `[C3 L58]`
-- The hat picks a line that is good but not the main line. `[C2 L45]`
-- Good and unfamiliar beats best and memorised. `[C2 L45]`
+## Choose the opening for the result and the opponent
 
-## The concept, point by point
+1. The result you need picks the opening: before the game decide what a draw is worth, and if it is worth nothing open with a defence that gives both sides winning chances (2...g6, 4...d6 and 6...e5 instead of the quiet Nimzo-Indian), keeping a second opening ready for the game where only a win will do. A good line that is not the main line, picked by the hat, beats the best line memorised: good and unfamiliar beats best and memorised; an off-mainline move costs the opponent his preparation (7...Na6 steps out of the classical lines after 6.Be2 e5 7.O-O); take him out of the book by move five, not fifteen; aim the surprise at his habits, not the engine's evaluation; the offbeat move must have a plan, not only surprise value. Have one prepared rare line against every main opening you face and the second line ready when he avoids the first; play it fast so the clock works for you, expect a slightly worse structure and take activity instead, and punish his first non-forced move, not his first strange one. Limits: choosing by result works only when you know the lines, because an unstudied defence gives away the surprise and hands him the free game; avoidance is a choice, not a religion: in the Dominguez game 10.e6 would have been fine and equal, and in the Radjabov game the anti-Sveshnikov structure left Black the better centre for ten moves (L45 p.4), so when the rare line is not better the main line is not a sin. `[C3 L63, C2 L45]`
 
-1. COPYING IS COMFORTABLE FOR THE SIDE THAT WOULD ACCEPT A DRAW, and here every move is answered in kind through move ten. `[C3 L58]`
-2. THE COPY STOPS WHEN ONE SIDE MAKES A MOVE THE OTHER CANNOT IMITATE, and 11.h3 is that move, because h6 would be an answer only to a threat. `[C3 L58]`
-3. THE FIRST ASYMMETRY SHOULD BE A TRADE ON YOUR TERMS, and 11...Bxf3 removes the bishop that would have come to f4 or g6 and leaves a knight on f3 that cannot be traded again. `[C3 L58]`
-4. THE FILES ARE THEN EMPTIED, 17...Rxe1+ 18.Rxe1 Re8 19.Rxe8+ Nxe8, so the side with the better structure reaches an ending with nothing else left. `[C3 L58]`
-5. THE ENDING IS DECIDED BY THE KINGSIDE PAWNS, and 35.f5 gxf5 36.g5 gives Black a passed f pawn that runs to f2 by move sixty seven. `[C3 L58]`
-6. THE WIN COMES FROM THE SECOND PAWN, and while White queens on e8 Black queens on f1, and the extra knight then decides the queen ending. `[C3 L58]`
-7. THE RESULT YOU NEED PICKS THE OPENING, and 2...g6, 4...d6 and 6...e5 give a game with chances for both sides instead of the quiet Nimzo-Indian. `[C3 L63]`
-8. AN OFF-MAINLINE MOVE COSTS THE OPPONENT HIS PREPARATION, and 7...Na6 steps out of the classical lines that follow 6.Be2 e5 7.O-O. `[C3 L63]`
-9. A REPEATED RETREAT GAINS TEMPO, and 9...Qe8 and 12...Nf6 make White's bishop go to e3, then g5, then d2, then e3 in four moves. `[C3 L63]`
-10. THE POSITIONAL SACRIFICE IS ONLY A TRAP IF IT IS TAKEN, and 11...h6 offers the c5 pawn for the dark squares, which White declines with 12.Bd2. `[C3 L63]`
-11. THE KING IS THE STRONGEST PIECE LEFT, and 48...Kf7, 50...Ke6, 52...Kd5 and 53...Ke4 walk it from the eighth rank to the middle of the board. `[C3 L63]`
-12. THE ROOK BEHIND THE PAWN ENDS IT, since 59...Rd2+ 60.Ke1 Rc2 61.Kd1 Rxc7 takes the c7 pawn that the bishop had been shielding. `[C3 L63]`
-13. The opening does not end when the pieces leave their first squares. It leaves a grip on a square, and the middle game plan grows from it. `[C6 L18]`
-14. Pawns that hold e4 make e4 a home for your knight. The knight on e4 is the plan, not a piece that happens to stand there. `[C6 L18]`
-15. A rook lift to f6 is a plan, not a tactic. It puts a rook on the file that leads to his king. `[C6 L18]`
-16. When he answers slowly, the attack gains a move each time. `[C6 L18]`
-17. The queen belongs behind the rook on the same wing. Qe7-g5-h5 was the second wave. `[C6 L18]`
-18. Count the mate before you take the pawn. Qxh2+ worked because the rook on g6 could follow. `[C6 L18]`
-19. THE HAT PICKS A LINE THAT IS GOOD BUT NOT THE MAIN LINE. `[C2 L45]`
-20. GOOD AND UNFAMILIAR BEATS BEST AND MEMORISED. `[C2 L45]`
-21. THE OFFBEAT MOVE MUST HAVE A PLAN, not only surprise value. `[C2 L45]`
-22. TAKE HIM OUT OF THE BOOK BY MOVE FIVE, not move fifteen. `[C2 L45]`
-23. THE SURPRISE IS AIMED AT HIS HABITS, not at the engine's evaluation. `[C2 L45]`
-24. HAVE THE SECOND LINE READY when he avoids the first. `[C2 L45]`
+## Ivanchuk–Topalov style: tempo, squares and the king walk (course 3, lecture 63)
 
-## Process: how to apply it
+2. A repeated retreat gains tempo: 9...Qe8 and 12...Nf6 make White's bishop go to e3, g5, d2 and e3 again in four moves. A positional sacrifice is only a trap if it is taken: 11...h6 offers the c5 pawn for the dark squares and White declines with 12.Bd2; offer a pawn for squares, never for time, because the squares stay and the pawn may come back. In the ending the king is the strongest piece left: once the queens are off and the passed pawn is blockaded, walk it up the board (48...Kf7, 50...Ke6, 52...Kd5, 53...Ke4), and the rook behind the pawn ends it with 59...Rd2+ 60.Ke1 Rc2 61.Kd1 Rxc7, taking the c7 pawn the bishop had shielded. `[C3 L63]`
 
-1. Before you leave the opening, name the square your pawns hold. `[C6 L18]`
-2. Put a knight on that square. No pawn can drive it away. `[C6 L18]`
-3. Put a rook on the file that leads to his king. `[C6 L18]`
-4. When he defends with a slow move, add one more attacker. `[C6 L18]`
-5. Check the queen sacrifice to the end before you play it. `[C6 L18]`
+## Against the copycat: break the symmetry on your terms (course 3, lecture 58)
 
-## Tips
+3. Copying is comfortable for the side that would accept a draw, and here every move is answered in kind through move ten; copy while the position is equal and stop the moment you can take something he cannot take back the same way. The copy stops when one side makes a move the other cannot imitate: 11.h3, useful to you and awkward to imitate because ...h6 would only answer a threat (h3 only threatens to take on g4). The first asymmetry should be a trade on your terms, of the piece doing most work for him rather than a committal pawn move: 11...Bxf3 removes the bishop bound for f4 or g6 and leaves a knight on f3 that cannot be traded again. Then the files are emptied, 17...Rxe1+ 18.Rxe1 Re8 19.Rxe8+ Nxe8, so the better structure reaches an ending with nothing else left; in a symmetric structure the first side to create a passed pawn on a wing wins the ending, and here the kingside pawns decide it: 35.f5 gxf5 36.g5 gives Black a passed f-pawn that reaches f2 by move 67, the win comes from the second pawn (White queens on e8, Black on f1), and the extra knight decides the queen ending. Limit: copying loses when his position is already better; if he has more space and your imitation leaves you less, the symmetry is a slow loss and the tenth copied move is the one that ends the game. `[C3 L58]`
 
-1. 4...b6 and 6...Bb7 hold e4 and aim the bishop at g2. `[C6 L18]`
-2. 11...Rf6 is the plan: rook to the third rank, queen behind it. `[C6 L18]`
-3. 12.Qa4 was the losing move; 12.c5 first was the defence. `[C6 L18]`
-4. 17...Qxh2+ 18.Kxh2 Rh6+ 19.Kg1 Rh1 is mate. `[C6 L18]`
+## The opening leaves a grip on a square, and the plan grows from it (course 6, lecture 18)
 
-## When to use it
-
-1. Copy while the position is equal and stop the moment you can take something he cannot take back in the same way. `[C3 L58]`
-2. Break the symmetry with a trade of the piece that is doing the most work for him, not with a pawn move that commits your structure. `[C3 L58]`
-3. In a symmetric structure, the first side to create a passed pawn on a wing is the side that wins the ending. `[C3 L58]`
-4. Against a copycat, play a move that is useful to you and awkward to imitate, such as h3 which only threatens to take on g4. `[C3 L58]`
-5. Before the game, decide what a draw is worth: if it is worth nothing, open with a defence that gives both sides winning chances. `[C3 L63]`
-6. Keep a second opening ready for the game where only a win will do. `[C3 L63]`
-7. Offer a pawn for squares, never for time; the squares stay, the pawn may come back. `[C3 L63]`
-8. Walk the king up the board in the endgame once the queens are off and the passed pawn is blockaded. `[C3 L63]`
-9. When your pawns already hold a square in his half. `[C6 L18]`
-10. When his king has castled short and his h-pawn has not moved. `[C6 L18]`
-11. When his bishop has no open diagonal. `[C6 L18]`
-12. Have one prepared rare line against every main opening you face. `[C2 L45]`
-13. Play it fast, so the clock does the work for you. `[C2 L45]`
-14. Expect a slightly worse structure and take activity instead. `[C2 L45]`
-15. Punish the first non-forced move, not the first strange one. `[C2 L45]`
-
-## Limits, exceptions and contrary cases
-
-1. Copying loses when his position is already better. If he has more space and your imitation leaves you with less, the symmetry is a slow loss and the tenth move of copying is the one that ends the game. `[C3 L58]`
-2. Choosing an opening by result only works when you know the lines. A defence you have not studied gives away the advantage of surprise and hands your opponent the free game. `[C3 L63]`
-3. The grip is a plan only while the pawns can keep it. If he can play c5 or e5 and trade the pawns, the knight on e4 has no base, and the rook on f6 is a loose piece with no target. `[C6 L18]`
-4. Avoidance is a choice, not a religion. In the Dominguez game 10.e6 would have been fine and equal, and in the Radjabov game the anti-Sveshnikov structure left Black with the better centre for ten moves (L45 [→U113] p.4). When the rare line is not better, the main line is not a sin. `[C2 L45]`
+4. The opening does not end when the pieces leave their first squares: it leaves a grip on a square, and the middlegame plan grows from it, so before you leave the opening name the square your pawns hold in his half. Pawns that hold e4 make it a home for your knight, which no pawn can drive away; the knight on e4 is the plan (4...b6 and 6...Bb7 hold e4 and aim the bishop at g2). A rook lift to f6 is a plan, not a tactic: 11...Rf6 puts the rook on the third rank and the file to his king, with the queen behind it on the same wing as the second wave (Qe7-g5-h5). When he answers slowly the attack gains a move each time, so add one more attacker after every slow defence (12.Qa4 was the losing move; 12.c5 first was the defence). Count the mate before you take the pawn and check the queen sacrifice to the end: 17...Qxh2+ 18.Kxh2 Rh6+ 19.Kg1 Rh1 is mate, working because the g6 rook could follow. Use it when your pawns hold a square in his half, his king has castled short with the h-pawn unmoved, and his bishop has no open diagonal. Limit: the grip is a plan only while the pawns keep it; if he can play c5 or e5 and trade them, the e4 knight has no base and the f6 rook is a loose piece with no target. `[C6 L18]`
 
 ## Examples
 

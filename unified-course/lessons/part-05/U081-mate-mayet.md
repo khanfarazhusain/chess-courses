@@ -8,75 +8,14 @@
 
 **Merges 2 source lessons:** C5 L231 *Mayet'S Mate*; C5 L232 *Mayet'S Mate In Practice*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The rook checks and the bishop guards. `[C5 L231]`
-- His king is short of squares. `[C5 L231]`
-- A queen sacrifice comes first. `[C5 L231]`
-- The killer square is beside him. `[C5 L231]`
-- It is a support mate too. `[C5 L231]`
-- No positional play is needed. `[C5 L231]`
-- Look for it when he is boxed. `[C5 L231]`
-- The bishop hits his queen. `[C5 L232]`
-- The bishop goes to f6. `[C5 L232]`
-- The rook comes to the h-file. `[C5 L232]`
-- The pawn in front is a wall. `[C5 L232]`
-- The pin is not real. `[C5 L232]`
-- The rooks double up. `[C5 L232]`
-- The mate needs no extra piece. `[C5 L232]`
+## The supported rook mate
 
-## The concept, point by point
-
-1. THE ROOK CHECKS AND THE BISHOP GUARDS. That is the pattern. `[C5 L231]`
-2. HIS KING IS SHORT OF SQUARES. That is the engine of the mate. `[C5 L231]`
-3. A QUEEN SACRIFICE COMES FIRST. It deflects his queen or rook. `[C5 L231]`
-4. THE KILLER SQUARE IS BESIDE HIM. Name it and aim at it. `[C5 L231]`
-5. IT IS A SUPPORT MATE TOO. One piece checks, one piece guards. `[C5 L231]`
-6. NO POSITIONAL PLAY IS NEEDED. When the mate is there, take it. `[C5 L231]`
-7. LOOK FOR IT WHEN HE IS BOXED. A king with few squares is the sign. `[C5 L231]`
-8. THE BISHOP HITS HIS QUEEN. That threat asks him a question. `[C5 L232]`
-9. THE BISHOP GOES TO F6. It breaks the pawns round his king. `[C5 L232]`
-10. THE ROOK COMES TO THE H-FILE. It checks the king from the side. `[C5 L232]`
-11. THE PAWN IN FRONT IS A WALL. His own pawn blocks his escape. `[C5 L232]`
-12. THE PIN IS NOT REAL. A relative pin does not hold the piece. `[C5 L232]`
-13. THE ROOKS DOUBLE UP. Two rooks beat one defender. `[C5 L232]`
-14. THE MATE NEEDS NO EXTRA PIECE. Rook and bishop are enough. `[C5 L232]`
-
-## Process: how to apply it
-
-1. Note his king's few squares. `[C5 L231]`
-2. Find the mating square. `[C5 L231]`
-3. Deflect the guard with a sacrifice. `[C5 L231]`
-4. Mate with the supported rook. `[C5 L231]`
-5. Break the pawns with the bishop. `[C5 L232]`
-6. Bring the rook to the file. `[C5 L232]`
-7. Double the rooks if he defends. `[C5 L232]`
-8. Mate beside his king. `[C5 L232]`
-
-## Tips
-
-1. Find the square beside his king. `[C5 L231]`
-2. Deflect the piece that guards it. `[C5 L231]`
-3. Check the guard on your rook. `[C5 L231]`
-4. Watch for a bishop hitting his queen. `[C5 L232]`
-5. Look at the pawns in front of his king. `[C5 L232]`
-6. Count the guards on the rook's square. `[C5 L232]`
-
-## When to use it
-
-1. When his king is on the edge. `[C5 L231]`
-2. When his queen guards the mating square. `[C5 L231]`
-3. When a rook and bishop work together. `[C5 L231]`
-4. When he has no time to defend. `[C5 L231]`
-5. When his king has moved the pawns in front. `[C5 L232]`
-6. When your bishop attacks his queen. `[C5 L232]`
-7. When a rook can reach the h-file. `[C5 L232]`
-8. When his defender is pinned. `[C5 L232]`
-
-## Limits, exceptions and contrary cases
-
-1. The sacrifice is wasted if the guard is not really pulled away. Count the guards on the mating square first. `[C5 L231]`
-2. The attack fails if he can give the king a flight square with a pawn move. Count his pawn moves first. `[C5 L232]`
+1. The rook checks and the bishop guards: a support mate too, one piece checking, one guarding. His king is short of squares, the engine of the mate (look for it when he is boxed); the killer square is beside him, so name it and aim at it. A queen sacrifice comes first, deflecting his queen or rook; no positional play is needed, and when the mate is there, take it. `[C5 L231]`
+2. The second pattern: the bishop hits his queen, a threat that asks him a question; the bishop goes to f6, breaking the pawns round his king; the rook comes to the h-file and checks the king from the side; the pawn in front is a wall (his own pawn blocks his escape); the pin is not real (a relative pin does not hold the piece); the rooks double up, two beating one defender; the mate needs no extra piece, rook and bishop being enough. `[C5 L232]`
+3. Procedure: note his king's few squares, find the mating square (the square beside his king), deflect the piece that guards it with a sacrifice, check the guard on your rook, mate with the supported rook; break the pawns with the bishop, bring the rook to the file, double the rooks if he defends, mate beside his king. Watch for a bishop hitting his queen and for the pawns in front of his king, and count the guards on the rook's square. Use it when his king is on the edge, or has moved the pawns in front; his queen guards the mating square; rook and bishop work together; your bishop attacks his queen; a rook can reach the h-file; his defender is pinned; and he has no time to defend. `[C5 L231, C5 L232]`
+4. Limits: the sacrifice is wasted if the guard is not really pulled away, so count the guards on the mating square first; the attack fails if he can give the king a flight square with a pawn move, so count his pawn moves first. `[C5 L231, C5 L232]`
 
 ## Examples
 

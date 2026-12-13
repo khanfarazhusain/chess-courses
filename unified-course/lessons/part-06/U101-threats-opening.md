@@ -8,175 +8,41 @@
 
 **Merges 7 source lessons:** C1 L22 *Make Threats: The Move That Costs Him A Move*; C5 L62 *Gain A Tempo*; C5 L63 *Gaining Tempo With A Check*; C10 L87 *Tempo Loss And King Safety*; C4 L13 *Take The Outpost With Tempo*; C4 L17 *The Pawn He Offers Is Not The One To Take*; C8 L87 *Attack The Queen As A Check*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A tempo is only gained if the piece goes to a worse square. `[C1 L22]`
-- Open lines while the lead lasts. `[C1 L22]`
-- A threat he must answer gives you a free move. `[C5 L62]`
-- This is the same as two moves in a row. `[C5 L62]`
-- A check is not needed. `[C5 L62]`
-- An attack on his defender works too. `[C5 L62]`
-- The tempo is often enough to win material. `[C5 L62]`
-- Look for it on the list. `[C5 L62]`
-- Even strong players miss it. `[C5 L62]`
-- A check that wins a move is worth more than a check. `[C5 L63]`
-- Not all checks give the same tempo. `[C5 L63]`
-- The tempo check often attacks a second square. `[C5 L63]`
-- Without that check the line looks bad. `[C5 L63]`
-- Count the trades first. `[C5 L63]`
-- The tempo is a second move. `[C5 L63]`
-- The check is easy to find once you look for it. `[C5 L63]`
-- Count what the square hits, not what it blocks. `[C4 L13]`
-- The square in front of a backward pawn is unassailable. `[C4 L13]`
-- One move, two pieces on the square. `[C4 L13]`
-- The tempo buys the right bishop. `[C4 L13]`
-- His counterplay is a count of pawns. `[C4 L13]`
-- The rooks arrive on the files his pawns left. `[C4 L13]`
-- Count the attackers before the loot. `[C4 L17]`
-- The pawn was worth one point and the tempo was worth more. `[C4 L17]`
-- Every move he gains is a move you lose. `[C4 L17]`
-- The count after the trade your opponent chooses. `[C4 L17]`
-- The lesson is the order of operations. `[C4 L17]`
+## A threat is a free move
 
-## Rules to remember
+1. A threat forces an answer: his attention and his next move go to stopping it, so a threat he must answer gives you a free move - he spends his turn on defence and you spend yours on the plan. That is the same as two moves in a row, legal, and the forcing list finds it: you advanced your own plan and spent one of his. Constant pressure keeps him from building anything - he is always answering, never choosing - and while you threaten, you set the pace of the game. `[C1 L22, C5 L62]`
+2. A check is not needed: a threat against the queen is enough to gain the tempo - a move that attacks the queen gains a tempo, the queen being the most expensive piece - and an attack on his defender works too, because he must move the piece that guards the square: forcing the defender is as good as a check. The tempo is often enough to win material, since the waiting move you needed is the free move. Even strong players miss it: the move looks quiet and the plan looks slow. `[C5 L62, C8 L87]`
+3. Look for it on the list: when a plan needs two moves, ask whether the first can carry a threat, and add one. Name the move your plan needs first, find a threat the same move can make, play it, use his reply to make the second move, and count the material you have won. When your bishop must move before the attack, make the bishop move a threat; when his queen guards a piece, attack her; when a defender blocks your line, attack that defender; when the plan looks slow, look for the tempo. `[C5 L62]`
+4. In the opening, look for the developing move that also attacks something - a free move - and prefer threats that improve your position even if he answers correctly: a threat and a good square in one move is the whole art of the opening. `[C1 L22]`
 
-1. Do not lose a tempo in the opening. `[C10 L87]`
-2. A missing defensive knight is a target. `[C10 L87]`
-3. A queen sacrifice can open a king. `[C10 L87]`
-4. Deflect the defender, then mate. `[C10 L87]`
+## Making the tempo real
 
-## The concept, point by point
+5. A tempo is gained only if the piece goes to a worse square: kicking a knight onto a strong square loses time. Keep the threats real - a threat he can ignore has cost you a tempo and given him a free move, so check that the follow-up exists - and threaten what he must answer (the queen, mate, a piece about to be trapped), not a pawn he can leave hanging. A threat is not a check: the opponent may ignore it. `[C1 L22, C8 L87]`
+6. A threat is only a double move if answering it hurts him. Early queen threats walk into development for him, threats that ignore your own king can be answered by a bigger threat, and sometimes the right answer to his threat is a counter-threat, not a defence. A tempo that costs you the initiative is no gain - check that his reply does not start a stronger attack - and a slow attack can hand over the initiative, so count the cost of the attacked piece. `[C1 L22, C5 L62, C8 L87]`
+7. Open lines while the lead lasts: a tempo lead evaporates the moment he castles. `[C1 L22]`
 
-1. A threat forces an answer: his attention and his next move go to stopping it. `[C1 L22]`
-2. That is why a threat works like two moves: you advanced your own plan and you spent one of his. `[C1 L22]`
-3. Constant pressure keeps him from building anything: he is always answering, never choosing. `[C1 L22]`
-4. While you threaten, you set the pace of the game. `[C1 L22]`
-5. A TEMPO IS ONLY GAINED IF THE PIECE GOES TO A WORSE SQUARE: kicking a knight onto a strong square loses time (L31 [→U140]). `[C1 L22]`
-6. OPEN LINES WHILE THE LEAD LASTS: a tempo lead evaporates the moment he castles (L72 [→U181]). `[C1 L22]`
-7. A THREAT HE MUST ANSWER GIVES YOU A FREE MOVE. He spends his turn on defence, and you spend yours on the plan. `[C5 L62]`
-8. THIS IS THE SAME AS TWO MOVES IN A ROW. It is legal, and the forcing list finds it. `[C5 L62]`
-9. A CHECK IS NOT NEEDED. A threat against the queen is enough to gain the tempo. `[C5 L62]`
-10. AN ATTACK ON HIS DEFENDER WORKS TOO. He must move the piece that guards the square. `[C5 L62]`
-11. THE TEMPO IS OFTEN ENOUGH TO WIN MATERIAL. The waiting move you needed is the free move. `[C5 L62]`
-12. LOOK FOR IT ON THE LIST. When a plan needs two moves, ask if the first one can carry a threat. `[C5 L62]`
-13. EVEN STRONG PLAYERS MISS IT. The move looks quiet, and the plan looks slow. `[C5 L62]`
-14. A CHECK THAT WINS A MOVE IS WORTH MORE THAN A CHECK. He must answer, and you get the time to finish your idea. `[C5 L63]`
-15. NOT ALL CHECKS GIVE THE SAME TEMPO. Compare them before you choose. `[C5 L63]`
-16. THE TEMPO CHECK OFTEN ATTACKS A SECOND SQUARE. The king moves, and your piece then hits something else. `[C5 L63]`
-17. WITHOUT THAT CHECK THE LINE LOOKS BAD. You may reject a good combination because you did not see the tempo move. `[C5 L63]`
-18. COUNT THE TRADES FIRST. If a simple capture leaves you a pawn down, look for the check that changes the count. `[C5 L63]`
-19. THE TEMPO IS A SECOND MOVE. Treat it as a move you earned, not a bonus. `[C5 L63]`
-20. THE CHECK IS EASY TO FIND ONCE YOU LOOK FOR IT. Give the checks five seconds before you decide the line is wrong. `[C5 L63]`
-21. 4.c4 and 6.dxc5 cost White two tempos. The lecture says 6...Bxc5 gave Black free development. `[C10 L87]`
-22. 9.a3 10.b4 and 11.Bb2 cost more time, and 11...Qe7 with 12...dxc4 left White a tempo down. `[C10 L87]`
-23. 13.Bd3 and 14.Qe2 let Black play 14...Bb7 and 15...Ne5 with the initiative. `[C10 L87]`
-24. 17.f4 weakened the king. The lecture says the missing knight on f3 turned the lost tempo into king safety trouble. `[C10 L87]`
-25. 20...Ng4 and 21...Qh4 brought the queen and the knight to the king, and 22.g3 Rxc3 gave the queen. `[C10 L87]`
-26. 23...Rd2 and 24...Bxe4+ 28...Rxh2# finished the combination. `[C10 L87]`
-27. COUNT WHAT THE SQUARE HITS, NOT WHAT IT BLOCKS. From b6 the knight attacked a8 and c8, so it hit Black's rook and forced 12...Rb8. A blockading square that attacks something is taken for free. `[C4 L13]`
-28. THE SQUARE IN FRONT OF A BACKWARD PAWN IS UNASSAILABLE. Black's pawns stood on a6, b7, d6, e5, f7, g7 and h7; not one of them could ever step to b6 or to a square that defends it. `[C4 L13]`
-29. ONE MOVE, TWO PIECES ON THE SQUARE. 13.Ncd5 put the second knight on d5 while the first sat on b6, so the pair covered c7, d7, e7, a8, c8 and d5 between them. `[C4 L13]`
-30. THE TEMPO BUYS THE RIGHT BISHOP. 14.c3 15.Bc4 put the bishop on the c4-f7 diagonal while Black's dark-squared bishop had to go to g5 and h6 to find a square, and 22.f4 won the exchange of bishops there. `[C4 L13]`
-31. HIS COUNTERPLAY IS A COUNT OF PAWNS. 20...f5 21.exf5 gxf5 22.f4 gave White the f-file and left Black's e5 pawn backward on the open e-file. `[C4 L13]`
-32. THE ROOKS ARRIVE ON THE FILES HIS PAWNS LEFT. 31.g3 32.Rg2 33.g4 and the rook reached g4, then g5, then g6, and 50.Rxg7+ ended it. `[C4 L13]`
-33. COUNT THE ATTACKERS BEFORE THE LOOT. At move 22 Black had the queen on f4, the rook on e5, the knight on h4 and the pawn on e4, four units pointed at the squares g2, h2 and f2, and White's queen was the only piece defending two of them. `[C4 L17]`
-34. THE PAWN WAS WORTH ONE POINT AND THE TEMPO WAS WORTH MORE. 22.Qxd6 took a pawn and put the queen on the sixth rank, off the g-file, and Black's 22...Nf5 brought the knight to the attack for nothing. `[C4 L17]`
-35. EVERY MOVE HE GAINS IS A MOVE YOU LOSE. 23.Qc7 e3 24.Rxe3 Qxe3: the pawn on e4 stepped to e3, took the rook on e1, and the queen took the rook on e3, so a one-point pawn bought five. `[C4 L17]`
-36. THE COUNT AFTER THE TRADE YOUR OPPONENT CHOOSES. 25.Nd6 Re7 26.Nxf5 gxf5 left White with a knight for a rook and no attack; the exchange was lost while the pawn was won. `[C4 L17]`
-37. THE PAWN ON d5 THEN FALLS TOO. 27.Qd6 Qe5 28.Qb4 Rae8 29.Qh4 f6 30.h3 Qxd5: the very pawn White was defending went to Black on move 30, so the whole plan produced a pawn for White and two rooks for Black. `[C4 L17]`
-38. THE LESSON IS THE ORDER OF OPERATIONS. The same pawn was still on d6 at move 30 in the other branch; what changed was that White had to answer the attack first, and the pawn could wait. `[C4 L17]`
-39. There were no checks and no good captures. The list was empty, so the threats came next. `[C8 L87]`
-40. A threat on the queen is the most valuable threat, because the queen costs the most. `[C8 L87]`
-41. The bishop move to g4 attacked the queen and forced a reply. `[C8 L87]`
-42. The reply weakened f1, and the queen check on f1 was mate. `[C8 L87]`
-43. The reply that took the bishop weakened f1 in the same way, and the mate was the same. `[C8 L87]`
-44. So attack the queen when the checks run out. The reply it forces is worth a tempo. `[C8 L87]`
+## The tempo check
 
-## Decisions at the board
+8. A check that wins a move is worth more than a check: he must answer, and you get the time to finish your idea - treat the tempo as a second move you earned, not a bonus. Not all checks give the same tempo, so compare them, taking the one that hits a second target - the tempo check often attacks a second square, the king moves and your piece then hits something else. When your queen is attacked, look for the check that hits his queen. `[C5 L63]`
+9. Without that check the line looks bad, and you may reject a good combination because you did not see the tempo move. Count the trades first: if a simple capture leaves you a pawn down, look for the check that changes the count - when a trade looks bad, look for the check first. The check is easy to find once you look: give the checks five seconds before you decide the line is wrong. `[C5 L63]`
+10. Process: note the piece you must save or the trade you must avoid; list your checks and find the one that hits a second target; play it and use his forced reply as your free move - on the piece you needed to save, or to move your loose piece; then take the material or finish the attack. A tempo check that leaves your piece on a bad square gains nothing, so check the final square first. `[C5 L63]`
+11. When the checks run out, attack the queen. In course 8 there were no checks and no good captures, so the threats came next: the bishop move to g4 attacked the queen and forced a reply, the reply weakened f1, and the queen check on f1 was mate - the reply that took the bishop weakened f1 the same way. List the checks, then the captures, then the threats; play the strongest threat (an attack on the queen); play the forced reply; name and find the check on the square it weakens; mate. With no checks and no captures, or a loose enemy queen, hit the queen; when a quiet move would give the opponent a plan, make a threat; when the reply weakens a square, mate there. The transcript's replies were forced by the position. `[C8 L87]`
 
-1. At move 12 White chose between 12.Nb6, putting the knight on b6 where it attacks the rook on c8, and 12.Nc4 or 12.Be2, which develop quietly. The criterion is a count of the pieces the outpost attacks: a square in front of a backward pawn is worth taking only if arriving there gains a move, because a knight that arrives in one move and attacks nothing costs a tempo to place. `[C4 L13]`
-2. At move 22 White chose between 22.Qxd6, taking the pawn he had been aiming at all game, and 22.Qc3 or 22.Nd6, which leave the queen near the g-file. The criterion is a count of the moves his attack gains while your queen is on the far side of the board: a backward pawn is not collected while his pieces are all pointing at your king. `[C4 L17]`
+## Course 10: tempi lost in the opening
 
-## Process: how to apply it
+12. 4.c4 and 6.dxc5 cost White two tempos (two pawn moves cost two tempos), and 6...Bxc5 gave Black free development - take with a piece, not twice with the pawn. 9.a3, 10.b4 and 11.Bb2 cost more time, and 11...Qe7 with 12...dxc4 left White a tempo down; 13.Bd3 and 14.Qe2 let Black play 14...Bb7 and 15...Ne5 with the initiative. Do not lose time in the opening: when your opponent plays slow pawn moves, take the centre and punish the slow build with a pawn break. `[C10 L87]`
+13. 17.f4 weakened the king (f4 weakens the king), and the missing knight on f3 turned the lost tempo into king-safety trouble - a missing defensive knight is a target, so with his knight gone from f3, play Qh4: 20...Ng4 and 21...Qh4 brought queen and knight to the king when it had few defenders. 22.g3 Rxc3 gave the queen - the sacrifice: with his king on h1, give the queen to open the king. 23...Rd2 deflected the queen and amplified the bishop on e4 with the rook (deflect the defender, then mate), and 24...Bxe4+ and 28...Rxh2# finished. The lecture says White was not lost until f4: the combination was possible only because the defensive knight had left f3. `[C10 L87]`
 
-1. Name the move your plan needs first. `[C5 L62]`
-2. Find a threat that the same move can make. `[C5 L62]`
-3. Play it, and use his reply to make the second move. `[C5 L62]`
-4. Count the material you have won. `[C5 L62]`
-5. Note the piece you must save or the trade you must avoid. `[C5 L63]`
-6. List your checks and find the one that hits a second target. `[C5 L63]`
-7. Play it, and use his forced reply as your free move. `[C5 L63]`
-8. Then take the material or finish the attack. `[C5 L63]`
-9. Do not lose time in the opening. `[C10 L87]`
-10. Take with a piece, not twice with the pawn. `[C10 L87]`
-11. Punish a slow build with a pawn break. `[C10 L87]`
-12. Put the queen on h4 when the king has few defenders. `[C10 L87]`
-13. Give the queen to open the king. `[C10 L87]`
-14. Amplify the bishop with the rook. `[C10 L87]`
-15. List the checks. If there are none, list the captures. `[C8 L87]`
-16. If both are empty, list the threats. `[C8 L87]`
-17. Beat the strongest threat: an attack on the queen. `[C8 L87]`
-18. Play the forced reply. `[C8 L87]`
-19. Find the check on the square the reply weakens. `[C8 L87]`
-20. Mate. `[C8 L87]`
+## Course 4: when a move gains a tempo, and when the tempo is worth more than a pawn
 
-## Tips
-
-1. When a plan needs two moves, add a threat to the first one. `[C5 L62]`
-2. Forcing the defender is as good as a check. `[C5 L62]`
-3. A move that attacks the queen gains a tempo. `[C5 L62]`
-4. When a trade looks bad, look for the check first. `[C5 L63]`
-5. Compare two checks by the tempo each one gives. `[C5 L63]`
-6. Use the free move on the piece you needed to save. `[C5 L63]`
-7. Two pawn moves cost two tempos. `[C10 L87]`
-8. f4 weakens the king. `[C10 L87]`
-9. Rxc3 is the sacrifice. `[C10 L87]`
-10. Rd2 deflects the queen. `[C10 L87]`
-11. The queen is the most expensive piece. `[C8 L87]`
-12. A threat on the queen forces a reply. `[C8 L87]`
-13. A threat is not a check: the opponent may ignore it. `[C8 L87]`
-14. Name the square the reply weakens. `[C8 L87]`
-
-## When to use it
-
-1. Look for the developing move that also attacks something: that is a free move in the opening (N12 [→U099], G31 [→U099]). `[C1 L22]`
-2. Keep the threats real: a threat he can ignore has cost you a tempo and given him a free move (G37 [→U135] - check that the follow-up exists). `[C1 L22]`
-3. Threaten what he must answer - the queen, mate, a piece about to be trapped - not a pawn he can leave hanging. `[C1 L22]`
-4. Prefer threats that improve your position even if he answers correctly: a threat and a good square in one move is the whole art of the opening. `[C1 L22]`
-5. When your bishop must move before the attack, make the bishop move a threat. `[C5 L62]`
-6. When his queen guards a piece, attack her. `[C5 L62]`
-7. When a defender blocks your line, attack that defender. `[C5 L62]`
-8. When the plan looks slow, look for the tempo. `[C5 L62]`
-9. When your queen is attacked, look for the check that hits his queen. `[C5 L63]`
-10. When a trade loses a pawn, find the tempo check. `[C5 L63]`
-11. When your piece is loose, use the tempo to move it. `[C5 L63]`
-12. When two checks exist, take the one with a second threat. `[C5 L63]`
-13. Your opponent plays slow pawn moves: take the centre. `[C10 L87]`
-14. His knight is missing on f3: play Qh4. `[C10 L87]`
-15. His king stands on h1: give the queen. `[C10 L87]`
-16. Your bishop stands on e4: deflect with the rook. `[C10 L87]`
-17. Before you place a knight on the outpost in front of his backward pawn, count the enemy pieces it would attack from there; take the square when the answer is one or more. `[C4 L13]`
-18. When the outpost is unassailable by pawns, put the second knight on the neighbouring square and count the two sets of squares together. `[C4 L13]`
-19. When his pawns on one wing cannot move, expect his break on the other; count the file his break opens for you if you can take it. `[C4 L13]`
-20. When your rook has a choice of squares on a file, take the one that attacks a pawn he must defend, not the one that looks active. `[C4 L13]`
-21. When his pieces stand on the squares round your king, count his attackers and your defenders before you count the pawns you can take. `[C4 L17]`
-22. Prefer the move that keeps your queen on the file in front of your king over the move that wins a pawn on the other wing. `[C4 L17]`
-23. After you take the pawn, expect a pawn push at your king in reply; count the squares in front of his pawns that your rooks stand on. `[C4 L17]`
-24. When the material is level and he has two rooks and a queen aimed at one square, count the pawn that will be lost next before you start. `[C4 L17]`
-25. No checks and no captures: attack the queen. `[C8 L87]`
-26. The opponent's queen is loose: hit it. `[C8 L87]`
-27. A quiet move gives the opponent a plan: make a threat. `[C8 L87]`
-28. The reply weakens a square: mate there. `[C8 L87]`
-
-## Limits, exceptions and contrary cases
-
-1. A threat is only a double move if answering it hurts him. Threats made with the queen early walk into development for him (Q27 [→U103]); threats that ignore your own king can be answered by a bigger threat (P6 [→U105]). And sometimes the right answer to his threat is a counter-threat, not a defence (P8 [→U195]). `[C1 L22]`
-2. A tempo that costs you the initiative is no gain. Check that his reply does not start a stronger attack of his own. `[C5 L62]`
-3. A tempo check that leaves your piece on a bad square gains nothing. Check the final square before you take the tempo. `[C5 L63]`
-4. The lecture says White was not lost until f4. The combination was only possible because the defensive knight had left f3. `[C10 L87]`
-5. The tempo is not there when the square is defended by a piece that can take it. If his bishop on e7 covers b4 and a3, or his queen covers b6, the knight arrives to be traded and you have spent a move placing a piece he wanted to exchange. Count his pieces that cover the square first. `[C4 L13]`
-6. The pawn is worth taking when his attack has no pawn to push. If his e-pawn and f-pawn cannot move without opening a square for your pieces, the pawn on d6 is a free point and taking it with the queen costs nothing. Count the pawns he has left in front of your king first. `[C4 L17]`
-7. A threat on the queen is not a check. The opponent can ignore it, and a slow attack can hand over the initiative. The transcript's replies were forced by the position. Count the cost of the attacked piece. `[C8 L87]`
+14. At move 12 White chose between 12.Nb6, putting the knight on b6 attacking the rook on c8, and 12.Nc4 or 12.Be2, developing quietly. The criterion is a count of the pieces the outpost attacks: a square in front of a backward pawn is worth taking only if arriving there gains a move, because a knight that arrives and attacks nothing costs a tempo to place. Count what the square hits, not what it blocks: from b6 the knight attacked a8 and c8, hit Black's rook and forced 12...Rb8, so the blockading square was taken for free - before placing a knight on such an outpost, count the enemy pieces it would attack and take the square when the answer is one or more. `[C4 L13]`
+15. The square in front of a backward pawn is unassailable: Black's pawns stood on a6, b7, d6, e5, f7, g7 and h7, and none could ever step to b6 or defend it. One move, two pieces on the squares: 13.Ncd5 put the second knight on d5 while the first sat on b6, so the pair covered c7, d7, e7, a8, c8 and d5 - when the outpost is unassailable by pawns, put the second knight on the neighbouring square and count both sets together. The tempo bought the right bishop: 14.c3 15.Bc4 put it on the c4-f7 diagonal while Black's dark-squared bishop had to go to g5 and h6, and 22.f4 won the exchange of bishops there. `[C4 L13]`
+16. His counterplay is a count of pawns: 20...f5 21.exf5 gxf5 22.f4 gave White the f-file and left Black's e5 pawn backward on the open e-file - when his pawns on one wing cannot move, expect his break on the other and count the file it opens for you. The rooks arrive on the files his pawns left: 31.g3 32.Rg2 33.g4, then g4-g5-g6, and 50.Rxg7+ ended it; when your rook has a choice of squares on a file, take the one that attacks a pawn he must defend, not the one that looks active. The tempo is not there when a piece can take the square: if his bishop on e7 covers b4 and a3 or his queen covers b6, the knight arrives to be traded and you have spent a move placing a piece he wanted to exchange - count his pieces that cover the square first. `[C4 L13]`
+17. At move 22 White chose between 22.Qxd6, taking the pawn he had aimed at all game, and 22.Qc3 or 22.Nd6, keeping the queen near the g-file. The criterion is a count of the moves his attack gains while your queen is on the far side: a backward pawn is not collected while his pieces all point at your king. Count the attackers before the loot - Black had the queen on f4, rook on e5, knight on h4 and pawn on e4 aimed at g2, h2 and f2, and White's queen alone defended two of them - so prefer the move that keeps your queen on the file in front of your king over winning a pawn on the other wing, and count attackers and defenders before the pawns you can take. `[C4 L17]`
+18. The pawn was worth one point and the tempo more: 22.Qxd6 put the queen on the sixth rank off the g-file and 22...Nf5 brought the knight in for nothing; every move he gains is a move you lose - 23.Qc7 e3 24.Rxe3 Qxe3, the e-pawn took the rook on e1 and the queen took the rook on e3, so a one-point pawn bought five. Count after the trade your opponent chooses: 25.Nd6 Re7 26.Nxf5 gxf5 left a knight for a rook and no attack; then the defended d5 pawn fell too (27.Qd6 Qe5 28.Qb4 Rae8 29.Qh4 f6 30.h3 Qxd5), so the plan produced a pawn for White and two rooks for Black. The lesson is the order of operations: the d6 pawn was still there at move 30 in the other branch - answer the attack first, the pawn can wait. `[C4 L17]`
+19. After you take such a pawn, expect a pawn push at your king and count the squares in front of his pawns that your rooks stand on; with level material and two rooks and a queen aimed at one square, count the pawn that will be lost next before you start. The pawn is worth taking when his attack has no pawn to push: if his e- and f-pawns cannot move without opening squares for your pieces, the d6 pawn is a free point - count the pawns he has in front of your king first. `[C4 L17]`
 
 ## Examples
 

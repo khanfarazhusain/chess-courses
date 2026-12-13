@@ -8,157 +8,68 @@
 
 **Merges 8 source lessons:** C1 L55 *The Positional Exchange Sacrifice*; C3 L25 *A Rook Traded For A Plan*; C3 L60 *Give The Exchange While His Knight Is Buried*; C4 L11 *Sacrifice The Exchange For The Square*; C4 L16 *The Exchange Is Paid On The Diagonal*; C4 L45 *The Exchange Sacrifice*; C6 L77 *Pay The Exchange While His King Sits In The Centre*; C2 L42 *The Positional Exchange Sacrifice*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The classic pattern. `[C1 L55]`
-- Demand something concrete. `[C1 L55]`
-- Queens on for the attack, queens off for the blockade. `[C1 L55]`
-- Your remaining minor piece is the investment. `[C1 L55]`
-- The return must be countable. `[C3 L25]`
-- The trend must be visible. `[C3 L25]`
-- The pawns are the currency. `[C3 L25]`
-- Name the one piece that contests the square. `[C4 L11]`
-- Check the pawns before you price the pieces. `[C4 L11]`
-- The exchange is five for three, paid once. `[C4 L11]`
-- The pawn that recaptures is a piece that left the board. `[C4 L11]`
-- Spend the square on the wing the sacrifice opened. `[C4 L11]`
-- The attack comes down the diagonal the bishop left. `[C4 L11]`
-- Price the piece that has no work. `[C4 L16]`
-- Check the pair before the point count. `[C4 L16]`
-- The offer is five for three and it comes back. `[C4 L16]`
-- Count the pieces that arrive, not the one that leaves. `[C4 L16]`
-- The king's walk is the receipt. `[C4 L16]`
-- The queen trade ends the defence. `[C4 L16]`
-- The sacrifice must buy something. `[C4 L45]`
-- Two bishops are worth the exchange. `[C4 L45]`
-- Remove the defender. `[C4 L45]`
-- The king must be exposed. `[C4 L45]`
-- Count the pawns. `[C4 L45]`
-- The follow-up matters. `[C4 L45]`
-- The exchange buys the dark squares and the pawn storm. `[C2 L42]`
-- Do not sacrifice before the king is committed. `[C2 L42]`
-- The extra pawn must have a square to run to. `[C2 L42]`
+## The exchange sacrifice: when it is sound (course 1, lecture 55)
 
-## The concept, point by point
+1. A ROOK FOR A MINOR PIECE IS TWO POINTS ON THE TABLE and can still be right: the sacrifice is sound when his rooks have no open file and your surviving minor piece owns a colour complex he cannot contest (L57, L95). Look for the sacrifice when his bishop is the only piece holding his dark squares and his rooks have no file to use (L50). CONTROL THE COLOUR COMPLEX BEFORE THE SACRIFICE, not after: the sacrifice confirms a domination you already have (L95). `[C1 L55]`
+2. THE CLASSIC PATTERN: Rxc3 bxc3. His queen's structure is shattered, the c-file is yours, and his rooks stare at closed pawns for the rest of the game (L33). Take on c3 (or c6) with the rook, and be ready to meet bxc3 with a knight arriving on the hole the pawns leave behind (L47). If he declines, you have won the exchange for a tempo and kept the structure: the declined sacrifice is often the better version (L19). `[C1 L55]`
+3. DEMAND SOMETHING CONCRETE: a central pawn plus the blockade, or an unassailable outpost on the fifth or sixth rank. An exchange for nothing but "activity" is a gamble (L47). NEVER SACRIFICE IF HIS ROOKS CAN ENTER YOUR FIRST OR SECOND RANK at once: the whole point is that his heavy pieces have no files (L51). `[C1 L55]`
+4. QUEENS ON FOR THE ATTACK, QUEENS OFF FOR THE BLOCKADE: keep them to hunt his king, trade them when the fortress is the aim (L74, L92). YOUR REMAINING MINOR PIECE IS THE INVESTMENT: do not trade it for anything, and put it where his pawns cannot reach it (L54). `[C1 L55]`
+5. JUDGE IT AFTERWARDS BY THE PAWN, THE FILE AND THE PIECE, not by the material table: two pawns and a file is already payment (L19). In the endgame the same trade is judged by pawn count alone: rook for minor plus two pawns is usually fine, for one pawn it is not (L92). A PAWN FOR THREE TEMPOS IS A PURCHASE, not a sacrifice: give the pawn when the three moves open a file and put two pieces on squares they could not otherwise reach. Count the tempos first; two is not enough (L19, L20). `[C1 L55]`
+6. Limit: an exchange sacrifice that leaves his rooks an open file is simply a lost exchange with a story attached. And the sacrifice does not create weaknesses, it exploits them: if his structure is healthy and his rooks have files, the two points matter and the position is just worse (L19). `[C1 L55]`
 
-1. A ROOK FOR A MINOR PIECE IS TWO POINTS ON THE TABLE and can still be right: the sacrifice is sound when his rooks have no open file and your surviving minor piece owns a colour complex he cannot contest (L57 [→U145], L95 [→U146]). `[C1 L55]`
-2. THE CLASSIC PATTERN: Rxc3 bxc3. His queen's structure is shattered, the c-file is yours, and his rooks stare at closed pawns for the rest of the game (L33 [→U162]). `[C1 L55]`
-3. DEMAND SOMETHING CONCRETE: a central pawn plus the blockade, or an unassailable outpost on the fifth or sixth rank. An exchange for nothing but "activity" is a gamble (L47 [→U142]). `[C1 L55]`
-4. NEVER SACRIFICE IF HIS ROOKS CAN ENTER YOUR FIRST OR SECOND RANK at once: the whole point is that his heavy pieces have no files (L51 [→U149]). `[C1 L55]`
-5. QUEENS ON FOR THE ATTACK, QUEENS OFF FOR THE BLOCKADE: keep them to hunt his king, trade them when the fortress is the aim (L74 [→U183], L92 [→U157]). `[C1 L55]`
-6. YOUR REMAINING MINOR PIECE IS THE INVESTMENT: do not trade it for anything, and put it where his pawns cannot reach it (L54 [→U144]). `[C1 L55]`
-7. CONTROL THE COLOUR COMPLEX BEFORE THE SACRIFICE, not after: the sacrifice confirms a domination you already have (L95 [→U146]). `[C1 L55]`
-8. JUDGE IT AFTERWARDS BY THE PAWN, THE FILE AND THE PIECE, not by the material table: two pawns and a file is already payment (L19 [→U022]). `[C1 L55]`
-9. A PAWN FOR THREE TEMPOS IS A PURCHASE, not a sacrifice: give the pawn when the three moves open a file and put two pieces on squares they could not otherwise reach. Count the tempos first; two is not enough (L19 [→U022], L20 [→U099]). `[C1 L55]`
-10. AN EXCHANGE SACRIFICE GIVES A ROOK FOR A MINOR PIECE, and it is a positional one when what comes back is pawns and squares rather than a forced mate. `[C3 L25]`
-11. THE RETURN MUST BE COUNTABLE: pawns taken, files opened, pieces brought to better squares, and the sum has to be more than the two points given. `[C3 L25]`
-12. THE TREND MUST BE VISIBLE. If the same process collects a second pawn in a few moves, the sacrifice does not need calculating to the end. `[C3 L25]`
-13. THE PAWNS ARE THE CURRENCY. Two pawns and a bishop on a long diagonal is usually more than the difference between a rook and a piece. `[C3 L25]`
-14. THE ROOK GIVEN AWAY MUST BE THE ONE WITH NO FUTURE, and the square it gave up must be the square the attack needs. `[C3 L25]`
-15. THE RESULT IS JUDGED BY SQUARES AND NOT BY MATERIAL, because material is already wrong by two points and cannot be counted a second time. `[C3 L25]`
-16. A KNIGHT ON THE RIM IS THE PRICE OF AN EXCHANGE, since 15.d5 forces 15...Na5, and 22.Bxf8 is played while that knight still has no square. `[C3 L60]`
-17. THE BISHOP IS GIVEN ONLY WHEN IT ATTACKS SOMETHING, since 21.Bxh6 looks through the empty g7 square at the rook on f8 and takes it with tempo. `[C3 L60]`
-18. THE ROOK IS LIFTED TO THE FOURTH RANK, and 18.Rb4 and 25.Ra4 put it where it hits a5 and a7 at the same time. `[C3 L60]`
-19. THE EXTRA EXCHANGE IS NOT AN EXTRA PAWN, since 28...Rxd5 takes the d5 pawn back and leaves White an exchange up for a long technical job. `[C3 L60]`
-20. THE QUEENS COME OFF FIRST, and 55.Qe2 Qc5 56.Qc4 Qxc4 57.Rxc4 removes the last counterplay before the technique starts. `[C3 L60]`
-21. THE PAWN DOES THE WINNING, since 79.g5, 95.g6 and 100.g7 Bxg7+ 101.Kxg7 finish a game of one hundred and one moves. `[C3 L60]`
-22. NAME THE ONE PIECE THAT CONTESTS THE SQUARE. Black's bishop on b7 looked down b7-c6-d5, and c6 was empty, so it was the only piece that could take anything off d5. Count the pieces, then price them. `[C4 L11]`
-23. CHECK THE PAWNS BEFORE YOU PRICE THE PIECES. Black's c-pawn was traded at move 3, in 2...c5 3.d4 cxd4 4.Nxd4, so no Black pawn could ever attack d5 and the square could only be contested by pieces. `[C4 L11]`
-24. THE EXCHANGE IS FIVE FOR THREE, PAID ONCE. 17.Rxb7 took a bishop and left 34 against 31, and 17...Nxb7 took the rook and left 29 against 31: two points for the piece that was doing the contesting. `[C4 L11]`
-25. THE PAWN THAT RECAPTURES IS A PIECE THAT LEFT THE BOARD. After 17...Nxb7 Black's knight stood on b7, where it had four squares, all of them watched by the bishop on f1 and the pawn on c3. `[C4 L11]`
-26. SPEND THE SQUARE ON THE WING THE SACRIFICE OPENED. 18.b4 gave the b-pawn the fourth rank and 19.Na3 20.Nc4 brought the other knight to c4, where it faced Black's knight on c5 and took its squares. `[C4 L11]`
-27. THE ATTACK COMES DOWN THE DIAGONAL THE BISHOP LEFT. 21.Bd3 23.h4 26.Qf3 put the queen on the f-file, and she reached h7 at move 32 and g7 at move 41: the b1-h7 diagonal the bishop on b7 had been half of. `[C4 L11]`
-28. PRICE THE PIECE THAT HAS NO WORK. Black's a8 rook had no open file, no target on the a-file behind White's pawn on a4, and no square of its own. A piece with no work is the cheapest thing on the board to spend. `[C4 L16]`
-29. CHECK THE PAIR BEFORE THE POINT COUNT. White traded his dark-squared bishop at move 9, in 9.Bxf6 gxf6, so Black owned both bishops and White one, and the bishop that had to go to c5 was the extra one. `[C4 L16]`
-30. THE OFFER IS FIVE FOR THREE AND IT COMES BACK. 22...Bc5 23.Bxa8 took a rook for a bishop and left White six points up; 24...Bxf2 took the rook on f2 and the count went from 31 against 25 to 26 against 25. `[C4 L16]`
-31. COUNT THE PIECES THAT ARRIVE, NOT THE ONE THAT LEAVES. After 23...Rg8 Black had the queen on g5, the rook on g8, the bishop on c5 and the bishop on c8 looking at h3: four pieces on the squares around a king that had three pawns in front of it. `[C4 L16]`
-32. THE KING'S WALK IS THE RECEIPT. 24.Kf1 Bxf2 25.Ke2 Qxg2 26.Kd3 Be3 27.Bd5 Qxh2 28.Kc4 Rg1 29.Qd3 Bh3 30.Kb3 Bf1: from g1 to b3 in seven moves, and Black took two pawns on the way. `[C4 L16]`
-33. THE QUEEN TRADE ENDS THE DEFENCE. 31.Qc2 Qxc2+ 32.Kxc2 left White two pawns down with a rook on a8 doing nothing, and Black won at move 48. `[C4 L16]`
-34. THE SACRIFICE MUST BUY SOMETHING. Count the bishops, the files and the king's shelter you gain; if you gain nothing, do not sacrifice. `[C4 L45]`
-35. TWO BISHOPS ARE WORTH THE EXCHANGE. A bishop pair against a rook is often level; if you also gain an attack, it is winning. `[C4 L45]`
-36. REMOVE THE DEFENDER. If the rook you sacrifice takes the piece that defends a key square, the square is yours. `[C4 L45]`
-37. THE KING MUST BE EXPOSED. The exchange sacrifice works only when the enemy king has no shelter; otherwise the rook is just lost. `[C4 L45]`
-38. COUNT THE PAWNS. If you are a pawn up after the sacrifice, the exchange is not lost; it is traded. `[C4 L45]`
-39. THE FOLLOW-UP MATTERS. The sacrifice must be followed by a concrete threat; if there is no threat, the compensation evaporates. `[C4 L45]`
-40. 6...c5 and 7...Qa5 give the opening its point: the pawn on c5 and pressure on the a5-e1 diagonal. `[C6 L77]`
-41. 8...Rd8 provokes 9.Qd2, which the lecture calls an early mistake; 9.Bc4 was better. `[C6 L77]`
-42. 9...Nxd5 answers it: 10.Bc7 Qxc7 11.Nxd5 leaves Black a piece up. `[C6 L77]`
-43. 11...Rxd5 gives the exchange back to keep the white king in the centre. `[C6 L77]`
-44. 14...Nc6 is more accurate than 12...Be6, says the lecture. `[C6 L77]`
-45. 23...Bxa2 wins a second pawn, and the two pawns pay for the exchange. `[C6 L77]`
-46. 38...b3 and 39...b2 make the passed pawn the winning plan, and 40...b1=Q ends it. `[C6 L77]`
-47. A ROOK FOR A MINOR PIECE IS A PURCHASE; name what it buys. `[C2 L42]`
-48. THE EXCHANGE BUYS THE DARK SQUARES AND THE PAWN STORM. `[C2 L42]`
-49. TWO PAWNS FOR THE EXCHANGE IS A FAIR PRICE in a closed position. `[C2 L42]`
-50. THE KNIGHT THAT CANNOT BE DRIVEN is worth the rook. `[C2 L42]`
-51. DO NOT SACRIFICE BEFORE THE KING IS COMMITTED. `[C2 L42]`
-52. THE EXTRA PAWN MUST HAVE A SQUARE TO RUN TO. `[C2 L42]`
+## The positional exchange sacrifice: pawns and squares (course 3, lecture 25)
 
-## Decisions at the board
+7. AN EXCHANGE SACRIFICE GIVES A ROOK FOR A MINOR PIECE, and it is a positional one when what comes back is pawns and squares rather than a forced mate. THE RETURN MUST BE COUNTABLE: pawns taken, files opened, pieces brought to better squares, and the sum has to be more than the two points given. Count the pawns you will collect before you count the attack. THE PAWNS ARE THE CURRENCY: two pawns and a bishop on a long diagonal is usually more than the difference between a rook and a piece. `[C3 L25]`
+8. THE TREND MUST BE VISIBLE: if the same process collects a second pawn in a few moves, the sacrifice does not need calculating to the end. THE RESULT IS JUDGED BY SQUARES AND NOT BY MATERIAL, because material is already wrong by two points and cannot be counted a second time. `[C3 L25]`
+9. THE ROOK GIVEN AWAY MUST BE THE ONE WITH NO FUTURE, and the square it gave up must be the square the attack needs. Offer the exchange when your rook has no file and his rook has one. Keep the bishop of the colour the opponent's pawns stand on, because that bishop is what the sacrifice is buying. `[C3 L25]`
+10. When you are offered it, take, and give the piece back at once if the pawns are the real danger. `[C3 L25]`
+11. Limit: a positional exchange sacrifice is a judgement and not a proof, and most of them are only sound because the opponent's pieces are badly placed. Offer the same rook when the opponent has a bishop that covers the diagonal you are buying and a rook that can hold the file, and the two pawns will not cover the two points. In both games here the opponent was a piece up and lost because the pieces could not reach the squares the sacrifice opened. `[C3 L25]`
 
-1. At move 17 White chose between 17.Rxb7, giving a rook for the bishop on b7, and 17.b4 or 17.Nxb7, which keep both rooks. The criterion is a count of the pieces that can dispute the square in front of his backward pawn: pay five points for three when the piece you remove is the only one that can reach the square, and check first that no pawn of his can ever attack it. `[C4 L11]`
-2. At move 22 Black chose between 22...Bc5, giving the rook on a8 for the bishop on d5, and 22...Qd8 or 22...Bb7, which keep the material and wait. The criterion is a count of what each side has left on the diagonal: count the pieces that arrive on the attack after the sacrifice, count what the defender has to meet them with, and ignore the rook that was doing nothing. `[C4 L16]`
-3. At move 24 (Bhend-Hort) Black chose between ...Rxg2+, giving a rook for a bishop, and ...Rg8, keeping the rook. The criterion is a count of compensation: play the exchange sacrifice when it leaves you with two bishops and an attack, or when it removes the defender of a key square. `[C4 L45]`
+## Winning the exchange: a 101-move technical game (course 3, lecture 60)
 
-## Process: how to apply it
+12. A KNIGHT ON THE RIM IS THE PRICE OF AN EXCHANGE, since 15.d5 forces 15...Na5, and 22.Bxf8 is played while that knight still has no square. Count the exchange as good when his knight has fewer than three squares and no route back into the game. THE BISHOP IS GIVEN ONLY WHEN IT ATTACKS SOMETHING, since 21.Bxh6 looks through the empty g7 square at the rook on f8 and takes it with tempo. Take the exchange with a check or a threat, never quietly, so he has no move to reorganise while you recapture. `[C3 L60]`
+13. THE ROOK IS LIFTED TO THE FOURTH RANK, and 18.Rb4 and 25.Ra4 put it where it hits a5 and a7 at the same time. THE EXTRA EXCHANGE IS NOT AN EXTRA PAWN, since 28...Rxd5 takes the d5 pawn back and leaves White an exchange up for a long technical job; expect the pawn back; the exchange is the asset, the pawn count is not. `[C3 L60]`
+14. THE QUEENS COME OFF FIRST, and 55.Qe2 Qc5 56.Qc4 Qxc4 57.Rxc4 removes the last counterplay before the technique starts; trade queens once the extra exchange is the only imbalance on the board. THE PAWN DOES THE WINNING, since 79.g5, 95.g6 and 100.g7 Bxg7+ 101.Kxg7 finish a game of one hundred and one moves. `[C3 L60]`
+15. Limit: the exchange is bad when the knight can reach the centre in two moves. A knight on a5 with c4 and b7 free is a piece, not a target, and then the rook is simply stronger. `[C3 L60]`
 
-1. Provoke a move from his queen with a rook on the open file. `[C6 L77]`
-2. Check every check, capture and threat before you retreat. `[C6 L77]`
-3. Give material back to keep his king in the centre. `[C6 L77]`
-4. Take the pawn that opens the diagonal for your bishop. `[C6 L77]`
-5. Push the outside passed pawn while his pieces are tied to it. `[C6 L77]`
+## Rook for the bishop that contests the square (course 4, lecture 11)
 
-## Tips
+16. At move 17 White chose between 17.Rxb7, giving a rook for the bishop on b7, and 17.b4 or 17.Nxb7, which keep both rooks. The criterion is a count of the pieces that can dispute the square in front of his backward pawn: pay five points for three when the piece you remove is the only one that can reach the square, and check first that no pawn of his can ever attack it. NAME THE ONE PIECE THAT CONTESTS THE SQUARE: Black's bishop on b7 looked down b7-c6-d5, and c6 was empty, so it was the only piece that could take anything off d5. Count the pieces, then price them. Use it: when your knight sits in front of his backward pawn, list every piece of his that can attack it and every pawn of his that could, before you decide what the square is worth; when only one piece can reach the square, price the exchange as five for three and take the piece; two points is the rent. `[C4 L11]`
+17. CHECK THE PAWNS BEFORE YOU PRICE THE PIECES: Black's c-pawn was traded at move 3, in 2...c5 3.d4 cxd4 4.Nxd4, so no Black pawn could ever attack d5 and the square could only be contested by pieces. Before the capture, count his pawns on the neighbouring files; no pawn on c or e means the square can never be attacked from the front. `[C4 L11]`
+18. THE EXCHANGE IS FIVE FOR THREE, PAID ONCE: 17.Rxb7 took a bishop and left 34 against 31, and 17...Nxb7 took the rook and left 29 against 31: two points for the piece that was doing the contesting. THE PAWN THAT RECAPTURES IS A PIECE THAT LEFT THE BOARD: after 17...Nxb7 Black's knight stood on b7, where it had four squares, all of them watched by the bishop on f1 and the pawn on c3. `[C4 L11]`
+19. SPEND THE SQUARE ON THE WING THE SACRIFICE OPENED: 18.b4 gave the b-pawn the fourth rank and 19.Na3 20.Nc4 brought the other knight to c4, where it faced Black's knight on c5 and took its squares. THE ATTACK COMES DOWN THE DIAGONAL THE BISHOP LEFT: 21.Bd3 23.h4 26.Qf3 put the queen on the f-file, and she reached h7 at move 32 and g7 at move 41: the b1-h7 diagonal the bishop on b7 had been half of. After the sacrifice, use the file the rook vacated and the diagonal the bishop left; count the squares those two lines give your queen. `[C4 L11]`
+20. Limit: the trade fails when his pawn can still reach the square. If he has a c-pawn that can step to c6 and then to c5, the knight on d5 is a target and you have paid two points for a bishop that was going to be driven away anyway. Count his pawns that can advance to the file before you pay. `[C4 L11]`
 
-1. 9.Bc4 was the move; 9.Qd2 loses a piece to 9...Nxd5. `[C6 L77]`
-2. 11...Rxd5 is an exchange sacrifice, and the lecture calls it forced but strong. `[C6 L77]`
-3. 23...Bxa2 is the second pawn; do not stop at one. `[C6 L77]`
-4. 40...b1=Q ends the game; the rook endgame was already lost for White. `[C6 L77]`
+## Giving the idle rook for the bishop pair and an attack (course 4, lecture 16)
 
-## When to use it
+21. At move 22 Black chose between 22...Bc5, giving the rook on a8 for the bishop on d5, and 22...Qd8 or 22...Bb7, which keep the material and wait. The criterion is a count of what each side has left on the diagonal: count the pieces that arrive on the attack after the sacrifice, count what the defender has to meet them with, and ignore the rook that was doing nothing. PRICE THE PIECE THAT HAS NO WORK: Black's a8 rook had no open file, no target on the a-file behind White's pawn on a4, and no square of its own. A piece with no work is the cheapest thing on the board to spend. Before you spend an exchange, write down what the piece you give up is doing: no open file and no target means the price is only the points. `[C4 L16]`
+22. CHECK THE PAIR BEFORE THE POINT COUNT: White traded his dark-squared bishop at move 9, in 9.Bxf6 gxf6, so Black owned both bishops and White one, and the bishop that had to go to c5 was the extra one. Count the enemy bishops first; the side with a bishop without a counterpart is the side that can afford to trade a rook for one. `[C4 L16]`
+23. THE OFFER IS FIVE FOR THREE AND IT COMES BACK: 22...Bc5 23.Bxa8 took a rook for a bishop and left White six points up; 24...Bxf2 took the rook on f2 and the count went from 31 against 25 to 26 against 25. COUNT THE PIECES THAT ARRIVE, NOT THE ONE THAT LEAVES: after 23...Rg8 Black had the queen on g5, the rook on g8, the bishop on c5 and the bishop on c8 looking at h3: four pieces on the squares around a king that had three pawns in front of it. When the sacrifice lands, count your attackers on the squares round his king and his defenders on the same squares, and take the difference. `[C4 L16]`
+24. THE KING'S WALK IS THE RECEIPT: 24.Kf1 Bxf2 25.Ke2 Qxg2 26.Kd3 Be3 27.Bd5 Qxh2 28.Kc4 Rg1 29.Qd3 Bh3 30.Kb3 Bf1: from g1 to b3 in seven moves, and Black took two pawns on the way. THE QUEEN TRADE ENDS THE DEFENCE: 31.Qc2 Qxc2+ 32.Kxc2 left White two pawns down with a rook on a8 doing nothing, and Black won at move 48. After the king is driven to the queenside, look for the queen trade that removes his last defender; a king without a queen cannot hold two pawns. `[C4 L16]`
+25. Limit: the sacrifice fails when the rook you give up was defending something. If the a8 rook still covered the a-file or held a rook of his on a7, the five points go and nothing comes back, and his bishop on d5 stays on the board. Count the squares your rook covers before you count its value. `[C4 L16]`
 
-1. Look for the sacrifice when his bishop is the only piece holding his dark squares and his rooks have no file to use (L50 [→U145]). `[C1 L55]`
-2. Take on c3 (or c6) with the rook, and be ready to meet bxc3 with a knight arriving on the hole the pawns leave behind (L47 [→U142]). `[C1 L55]`
-3. If he declines, you have won the exchange for a tempo and kept the structure: the declined sacrifice is often the better version (L19 [→U022]). `[C1 L55]`
-4. In the endgame the same trade is judged by pawn count alone: rook for minor plus two pawns is usually fine, for one pawn it is not (L92 [→U157]). `[C1 L55]`
-5. Count the pawns you will collect before you count the attack. `[C3 L25]`
-6. Offer the exchange when your rook has no file and his rook has one. `[C3 L25]`
-7. When you are offered it, take, and give the piece back at once if the pawns are the real danger. `[C3 L25]`
-8. Keep the bishop of the colour the opponent's pawns stand on, because that bishop is what the sacrifice is buying. `[C3 L25]`
-9. Count the exchange as good when his knight has fewer than three squares and no route back into the game. `[C3 L60]`
-10. Take the exchange with a check or a threat, never quietly, so he has no move to reorganise while you recapture. `[C3 L60]`
-11. Expect the pawn back; the exchange is the asset, the pawn count is not. `[C3 L60]`
-12. Trade queens once the extra exchange is the only imbalance on the board. `[C3 L60]`
-13. When your knight sits in front of his backward pawn, list every piece of his that can attack it and every pawn of his that could, before you decide what the square is worth. `[C4 L11]`
-14. When only one piece can reach the square, price the exchange as five for three and take the piece; two points is the rent. `[C4 L11]`
-15. Before the capture, count his pawns on the neighbouring files; no pawn on c or e means the square can never be attacked from the front. `[C4 L11]`
-16. After the sacrifice, use the file the rook vacated and the diagonal the bishop left; count the squares those two lines give your queen. `[C4 L11]`
-17. Before you spend an exchange, write down what the piece you give up is doing: no open file and no target means the price is only the points. `[C4 L16]`
-18. Count the enemy bishops first; the side with a bishop without a counterpart is the side that can afford to trade a rook for one. `[C4 L16]`
-19. When the sacrifice lands, count your attackers on the squares round his king and his defenders on the same squares, and take the difference. `[C4 L16]`
-20. After the king is driven to the queenside, look for the queen trade that removes his last defender; a king without a queen cannot hold two pawns. `[C4 L16]`
-21. Sacrifice the exchange when you get two bishops and an attack. `[C4 L45]`
-22. Sacrifice the exchange when it removes the defender of a key square. `[C4 L45]`
-23. Do not sacrifice unless the enemy king is exposed. `[C4 L45]`
-24. After the sacrifice, play for the attack immediately. `[C4 L45]`
-25. When his king stays in the centre after the opening. `[C6 L77]`
-26. When your bishops rake the centre and his rooks are passive. `[C6 L77]`
-27. When you hold two pawns and an outside passer for the exchange. `[C6 L77]`
-28. Name the asset the exchange buys before you play it, and count it in pawns. `[C2 L42]`
-29. Sacrifice against a passed pawn, never away from it. `[C2 L42]`
-30. Keep the king safe with the extra rook before it becomes a target. `[C2 L42]`
-31. Remember the internal x-rays: a bishop behind your own piece still defends the square in front of it. `[C2 L42]`
+## Exchange sacrifice for two bishops and an attack (course 4, lecture 45, Bhend-Hort)
 
-## Limits, exceptions and contrary cases
+26. At move 24 Black chose between ...Rxg2+, giving a rook for a bishop, and ...Rg8, keeping the rook. The criterion is a count of compensation: play the exchange sacrifice when it leaves you with two bishops and an attack, or when it removes the defender of a key square. THE SACRIFICE MUST BUY SOMETHING: count the bishops, the files and the king's shelter you gain; if you gain nothing, do not sacrifice. TWO BISHOPS ARE WORTH THE EXCHANGE: a bishop pair against a rook is often level; if you also gain an attack, it is winning. Sacrifice the exchange when you get two bishops and an attack. `[C4 L45]`
+27. REMOVE THE DEFENDER: if the rook you sacrifice takes the piece that defends a key square, the square is yours; sacrifice the exchange when it removes the defender of a key square. `[C4 L45]`
+28. THE KING MUST BE EXPOSED: the exchange sacrifice works only when the enemy king has no shelter; otherwise the rook is just lost. Do not sacrifice unless the enemy king is exposed. COUNT THE PAWNS: if you are a pawn up after the sacrifice, the exchange is not lost; it is traded. `[C4 L45]`
+29. THE FOLLOW-UP MATTERS: the sacrifice must be followed by a concrete threat; if there is no threat, the compensation evaporates. After the sacrifice, play for the attack immediately. `[C4 L45]`
+30. Limit: the sacrifice fails when the defender has no king weakness and the bishops have no targets: then the rook is simply lost. Count the defender's king shelter before you sacrifice. `[C4 L45]`
 
-1. An exchange sacrifice that leaves his rooks an open file is simply a lost exchange with a story attached. And the sacrifice does not create weaknesses, it exploits them: if his structure is healthy and his rooks have files, the two points matter and the position is just worse (L19 [→U022]). `[C1 L55]`
-2. A positional exchange sacrifice is a judgement and not a proof, and most of them are only sound because the opponent's pieces are badly placed. Offer the same rook when the opponent has a bishop that covers the diagonal you are buying and a rook that can hold the file, and the two pawns will not cover the two points. In both games here the opponent was a piece up and lost because the pieces could not reach the squares the sacrifice opened. `[C3 L25]`
-3. The exchange is bad when the knight can reach the centre in two moves. A knight on a5 with c4 and b7 free is a piece, not a target, and then the rook is simply stronger. `[C3 L60]`
-4. The trade fails when his pawn can still reach the square. If he has a c-pawn that can step to c6 and then to c5, the knight on d5 is a target and you have paid two points for a bishop that was going to be driven away anyway. Count his pawns that can advance to the file before you pay. `[C4 L11]`
-5. The sacrifice fails when the rook you give up was defending something. If the a8 rook still covered the a-file or held a rook of his on a7, the five points go and nothing comes back, and his bishop on d5 stays on the board. Count the squares your rook covers before you count its value. `[C4 L16]`
-6. The sacrifice fails when the defender has no king weakness and the bishops have no targets: then the rook is simply lost. Count the defender's king shelter before you sacrifice. `[C4 L45]`
-7. An exchange sacrifice is bad when his king can castle out of the centre. If he has time for O-O and your extra pawns are on the wing away from his king, the two pawns do not pay for the rook. `[C6 L77]`
-8. An exchange sacrifice for nothing is just an exchange down. In the Jobava game the same idea went wrong because the pawn mass came back with the piece, and in the Caruana game the counter-sacrifice f5 would have held (L42 [→U158] p.3, p.9). Count the compensation before the move, not after the loss. `[C2 L42]`
+## Exchange sacrifice to keep the king in the centre (course 6, lecture 77)
+
+31. 6...c5 and 7...Qa5 give the opening its point: the pawn on c5 and pressure on the a5-e1 diagonal. 8...Rd8 provokes 9.Qd2, which the lecture calls an early mistake; 9.Bc4 was better (9.Bc4 was the move; 9.Qd2 loses a piece to 9...Nxd5). Provoke a move from his queen with a rook on the open file. 9...Nxd5 answers it: 10.Bc7 Qxc7 11.Nxd5 leaves Black a piece up. Check every check, capture and threat before you retreat. `[C6 L77]`
+32. 11...Rxd5 gives the exchange back to keep the white king in the centre; it is an exchange sacrifice, and the lecture calls it forced but strong. Give material back to keep his king in the centre. 14...Nc6 is more accurate than 12...Be6, says the lecture. Use it when his king stays in the centre after the opening and when your bishops rake the centre and his rooks are passive. `[C6 L77]`
+33. 23...Bxa2 wins a second pawn, and the two pawns pay for the exchange; 23...Bxa2 is the second pawn; do not stop at one. Take the pawn that opens the diagonal for your bishop. 38...b3 and 39...b2 make the passed pawn the winning plan, and 40...b1=Q ends it; the rook endgame was already lost for White. Push the outside passed pawn while his pieces are tied to it; use it when you hold two pawns and an outside passer for the exchange. `[C6 L77]`
+34. Limit: an exchange sacrifice is bad when his king can castle out of the centre. If he has time for O-O and your extra pawns are on the wing away from his king, the two pawns do not pay for the rook. `[C6 L77]`
+
+## The exchange as a purchase (course 2, lecture 42)
+
+35. A ROOK FOR A MINOR PIECE IS A PURCHASE; name what it buys: name the asset the exchange buys before you play it, and count it in pawns. THE EXCHANGE BUYS THE DARK SQUARES AND THE PAWN STORM. TWO PAWNS FOR THE EXCHANGE IS A FAIR PRICE in a closed position. THE KNIGHT THAT CANNOT BE DRIVEN is worth the rook. `[C2 L42]`
+36. DO NOT SACRIFICE BEFORE THE KING IS COMMITTED. THE EXTRA PAWN MUST HAVE A SQUARE TO RUN TO. Sacrifice against a passed pawn, never away from it. Keep the king safe with the extra rook before it becomes a target. Remember the internal x-rays: a bishop behind your own piece still defends the square in front of it. `[C2 L42]`
+37. Limit: an exchange sacrifice for nothing is just an exchange down. In the Jobava game the same idea went wrong because the pawn mass came back with the piece, and in the Caruana game the counter-sacrifice f5 would have held (L42 p.3, p.9). Count the compensation before the move, not after the loss. `[C2 L42]`
 
 ## Examples
 

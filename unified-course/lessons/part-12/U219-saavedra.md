@@ -6,40 +6,13 @@
 
 **Merges 1 source lesson:** C11 L59 *The Saavedra Position*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A pawn on the seventh rank is not enough while his rook can check. The king must walk to a square where the checks stop. `[C11 L59]`
-2. King c7 does nothing: his rook takes the pawn and the game is a draw. `[C11 L59]`
-3. The king walks down the board, next to the checking rook: b5, b4, b3, c2. Each check leaves him one square further away. `[C11 L59]`
-4. King c5 or king c4 is the wrong road: his rook drops behind the pawn and takes it. `[C11 L59]`
-5. The final move is not a queen. Queen c8 allows rook c4+ and the stalemate draw; the pawn must go to a rook. `[C11 L59]`
-6. Then king b3 wins. Rook c1 is mate, and it is mate wherever his rook goes. `[C11 L59]`
+## The king walks toward the checks (course 11, lecture 59)
 
-## Process: how to apply it
-
-1. Note the checking distance of his rook before you push the pawn. `[C11 L59]`
-2. Walk the king toward the checking rook, not away from it. `[C11 L59]`
-3. Keep the king where the checks cost him a square each time. `[C11 L59]`
-4. At the eighth rank, choose the piece that avoids stalemate. `[C11 L59]`
-5. Take the b3 square with the king, and mate on c1. `[C11 L59]`
-
-## Tips
-
-1. The king, not the pawn, wins this ending. `[C11 L59]`
-2. Count the checks before the promotion, not after. `[C11 L59]`
-3. A rook under the pawn is the safety net against stalemate. `[C11 L59]`
-4. The b3 square is the final punchline. `[C11 L59]`
-
-## When to use it
-
-1. His rook checks your pawn from behind: walk down to it. `[C11 L59]`
-2. You can queen on the eighth: check the stalemate first. `[C11 L59]`
-3. Your pawn is on the seventh and his king is on a1: remember the rook underpromotion. `[C11 L59]`
-4. You defend: keep your rook on the fifth rank and check. `[C11 L59]`
-
-## Limits, exceptions and contrary cases
-
-1. The rook underpromotion wins here because his king stands in the corner. With his king on a square with a move, queening is correct and the rook promotion only wastes a move. The corner is what makes the stalemate possible. `[C11 L59]`
+1. A pawn on the seventh rank is not enough while his rook can check: the king must walk to a square where the checks stop. King c7 does nothing, his rook takes the pawn and the game is a draw. The king walks down the board, next to the checking rook: b5, b4, b3, c2, each check leaving him one square further away; king c5 or king c4 is the wrong road, because his rook drops behind the pawn and takes it. The final move is not a queen: queen c8 allows rook c4+ and the stalemate draw, so the pawn must go to a rook (a rook under the pawn is the safety net against stalemate). Then king b3 wins: rook c1 is mate, and it is mate wherever his rook goes (the b3 square is the final punchline). Procedure: note the checking distance of his rook before you push the pawn; walk the king toward the checking rook, not away from it; keep the king where the checks cost him a square each time; at the eighth rank, choose the piece that avoids stalemate; take the b3 square with the king, and mate on c1. The king, not the pawn, wins this ending; count the checks before the promotion, not after. `[C11 L59]`
+2. Use: his rook checks your pawn from behind, walk down to it; you can queen on the eighth, check the stalemate first; your pawn is on the seventh and his king is on a1, remember the rook underpromotion; you defend, keep your rook on the fifth rank and check. `[C11 L59]`
+3. Limit: the rook underpromotion wins here because his king stands in the corner. With his king on a square with a move, queening is correct and the rook promotion only wastes a move. The corner is what makes the stalemate possible. `[C11 L59]`
 
 ## Examples
 

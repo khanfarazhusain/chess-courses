@@ -6,49 +6,13 @@
 
 **Merges 1 source lesson:** C5 L219 *The Epaulet Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The rooks sit on his shoulders. `[C5 L219]`
-- The epaulets are a liability. `[C5 L219]`
-- The queen mates between them. `[C5 L219]`
-- The deflection comes first. `[C5 L219]`
-- The king walks into it. `[C5 L219]`
-- Carlsen saw it from afar. `[C5 L219]`
-- His pieces are your walls. `[C5 L219]`
+## Epaulette mate
 
-## The concept, point by point
-
-1. THE ROOKS SIT ON HIS SHOULDERS. His own pieces flank the king. `[C5 L219]`
-2. THE EPAULETS ARE A LIABILITY. They take the squares he needs. `[C5 L219]`
-3. THE QUEEN MATES BETWEEN THEM. She gives check on the square the rooks cannot reach. `[C5 L219]`
-4. THE DEFLECTION COMES FIRST. A check pulls his queen away from the mating square. `[C5 L219]`
-5. THE KING WALKS INTO IT. The checks drive him to the square where the mate is. `[C5 L219]`
-6. CARLSEN SAW IT FROM AFAR. The lecture says he played towards the pattern for many moves. `[C5 L219]`
-7. HIS PIECES ARE YOUR WALLS. Count what his rooks block. `[C5 L219]`
-
-## Process: how to apply it
-
-1. Note the king and his two rooks. `[C5 L219]`
-2. Find the queen's square between them. `[C5 L219]`
-3. Pull the defender away with check. `[C5 L219]`
-4. Mate with the queen. `[C5 L219]`
-
-## Tips
-
-1. Look for a king between two of his own rooks. `[C5 L219]`
-2. Find the queen's mating square. `[C5 L219]`
-3. Deflect the defender with check. `[C5 L219]`
-
-## When to use it
-
-1. When his rooks stand on the king's file. `[C5 L219]`
-2. When his king has no square of his own. `[C5 L219]`
-3. When you can check with tempo. `[C5 L219]`
-4. When his queen guards the mating square. `[C5 L219]`
-
-## Limits, exceptions and contrary cases
-
-1. The epaulet mate fails when his rooks can move or take the queen. Check that they are pinned or blocked. `[C5 L219]`
+1. The rooks sit on his shoulders: his own pieces flank the king, and these epaulets are a liability, taking the squares he needs; his pieces are your walls, so count what his rooks block. The queen mates between them, giving check on the square the rooks cannot reach. The deflection comes first: a check pulls his queen away from the mating square, and the checks drive the king to the square where the mate is, so he walks into it. Carlsen saw it from afar: the lecture says he played towards the pattern for many moves. `[C5 L219]`
+2. Procedure: note the king and his two rooks (look for a king between two of his own rooks, rooks on the king's file), find the queen's square between them, pull the defender away with check (deflect it with tempo; use it when his queen guards the mating square), mate with the queen. Use it when his king has no square of his own. `[C5 L219]`
+3. Limit: it fails when his rooks can move or take the queen; check that they are pinned or blocked. `[C5 L219]`
 
 ## Examples
 

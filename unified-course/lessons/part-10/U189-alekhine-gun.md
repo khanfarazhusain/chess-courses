@@ -6,67 +6,18 @@
 
 **Merges 2 source lessons:** C5 L148 *The Alekhine Gun*; C6 L23 *Open The H File, Then Pile Up On It*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Three line pieces on one file. `[C5 L148]`
-- The queen is at the base. `[C5 L148]`
-- One square carries all the pressure. `[C5 L148]`
-- It makes a zugzwang. `[C5 L148]`
-- The rook moves first. `[C5 L148]`
-- The weak pawn cannot move. `[C5 L148]`
-- The queen at the head is usual. `[C5 L148]`
+## The battery of two rooks and the queen (course 5, lecture 148)
 
-## The concept, point by point
+1. THREE LINE PIECES ON ONE FILE: two rooks stand in front and the queen stands behind them. THE QUEEN IS AT THE BASE: the most valuable piece supports the two rooks and adds her force to the same square. THE QUEEN AT THE HEAD IS USUAL: in most batteries the queen goes first, but here she goes last. THE ROOK MOVES FIRST: a rook leaves the file and then comes back behind the queen, so the order is built, not found. ONE SQUARE CARRIES ALL THE PRESSURE: that square is usually a6 or c6, and his defence cannot hold it. THE WEAK PAWN CANNOT MOVE: if his pawn or knight guards the square, count whether he can hold it. IT MAKES A ZUGZWANG: he runs out of useful moves while the battery waits. `[C5 L148]`
+2. Tips: build the battery on the weakest file; put the queen behind the two rooks; wait until his defenders run out of moves. Procedure: find his weakest square on a file; double your rooks on that file; bring the queen behind them; push a pawn or wait until he cannot hold. Use it when his knight guards a weak pawn; when his pieces have no good square; when you can keep the file closed for him; when a pawn push wins the square. Limit: a battery on a file he does not need is only three pieces standing still; pick the square that his defence must hold. `[C5 L148]`
 
-1. THREE LINE PIECES ON ONE FILE. Two rooks stand in front and the queen stands behind them. `[C5 L148]`
-2. THE QUEEN IS AT THE BASE. The most valuable piece supports the two rooks and adds her force to the same square. `[C5 L148]`
-3. ONE SQUARE CARRIES ALL THE PRESSURE. That square is usually a6 or c6, and his defence cannot hold it. `[C5 L148]`
-4. IT MAKES A ZUGZWANG. He runs out of useful moves while the battery waits. `[C5 L148]`
-5. THE ROOK MOVES FIRST. A rook leaves the file and then comes back behind the queen, so the order is built, not found. `[C5 L148]`
-6. THE WEAK PAWN CANNOT MOVE. If his pawn or knight guards the square, count whether he can hold it. `[C5 L148]`
-7. THE QUEEN AT THE HEAD IS USUAL. In most batteries the queen goes first, but here she goes last. `[C5 L148]`
-8. 3.f3 avoids the Grunfeld. After ...d5 and cxd5 Nxd5 White has the big centre, and there is no knight on c3 for Black to take. `[C6 L23]`
-9. The plan of the Samisch is fixed: castle long, push g4 and g5, trade on g5, play h4, and put both rooks on the h file. `[C6 L23]`
-10. 13.h3 keeps his knight off g4. The dark-square bishop is the guard of your dark squares, so do not let it be traded. `[C6 L23]`
-11. A small strengthening move is part of the plan. 14.b3 waits, and it takes nothing away from the attack. `[C6 L23]`
-12. ...Kh8 helps you. The rook on h1 looks through to his king, so every trade on the h file gains a tempo. `[C6 L23]`
-13. Two downsides give you two plans. When the queen must guard g4, Rook takes g4 wins the queen. `[C6 L23]`
+## The Samisch h-file attack (course 6, lecture 23)
 
-## Process: how to apply it
-
-1. Find his weakest square on a file. `[C5 L148]`
-2. Double your rooks on that file. `[C5 L148]`
-3. Bring the queen behind them. `[C5 L148]`
-4. Push a pawn or wait until he cannot hold. `[C5 L148]`
-5. Choose the side you will castle to before you move the pawns. `[C6 L23]`
-6. Play h3 to stop his knight from g4. `[C6 L23]`
-7. Push g4 and g5, trade on g5, then play h4. `[C6 L23]`
-8. Put both rooks on the h file, the second one behind the first. `[C6 L23]`
-9. When he must guard a piece on the file, take it with the rook and follow with the bishop. `[C6 L23]`
-
-## Tips
-
-1. Build the battery on the weakest file. `[C5 L148]`
-2. Put the queen behind the two rooks. `[C5 L148]`
-3. Wait until his defenders run out of moves. `[C5 L148]`
-4. 10...f5 11.Bg2 fxe4 12.fxe4 leaves White with the whole centre. `[C6 L23]`
-5. 17.O-O-O keeps the rook on h1 at home. The h file is the reason. `[C6 L23]`
-6. 19.h4 Bg4 20.hxg5+ Nh5 21.Nce2 keeps every file and every square. `[C6 L23]`
-7. 24.Rxg4 Qxg4 25.Bh3 wins the queen for a rook and a bishop. `[C6 L23]`
-
-## When to use it
-
-1. When his knight guards a weak pawn. `[C5 L148]`
-2. When his pieces have no good square. `[C5 L148]`
-3. When you can keep the file closed for him. `[C5 L148]`
-4. When a pawn push wins the square. `[C5 L148]`
-5. When you castle long and his king stands on h8. `[C6 L23]`
-6. When his knight has no square on g4. `[C6 L23]`
-
-## Limits, exceptions and contrary cases
-
-1. A battery on a file he does not need is only three pieces standing still. Pick the square that his defence must hold. `[C5 L148]`
-2. The h-file attack fails when he plays ...h5 first and keeps the file shut, or when his ...f5 and ...e4 counterattack arrives before your rooks do. Then g5 is only a pawn on a closed file, and the plan must be the queenside break c5. `[C6 L23]`
+3. 3.f3 avoids the Grunfeld: after ...d5 and cxd5 Nxd5 White has the big centre, and there is no knight on c3 for Black to take. The plan of the Samisch is fixed: castle long, push g4 and g5, trade on g5, play h4, and put both rooks on the h file. 13.h3 keeps his knight off g4; the dark-square bishop is the guard of your dark squares, so do not let it be traded. A small strengthening move is part of the plan: 14.b3 waits, and it takes nothing away from the attack. ...Kh8 helps you: the rook on h1 looks through to his king, so every trade on the h file gains a tempo. Two downsides give you two plans: when the queen must guard g4, Rook takes g4 wins the queen. `[C6 L23]`
+4. Procedure: choose the side you will castle to before you move the pawns; play h3 to stop his knight from g4; push g4 and g5, trade on g5, then play h4; put both rooks on the h file, the second one behind the first; when he must guard a piece on the file, take it with the rook and follow with the bishop. Game moves: 10...f5 11.Bg2 fxe4 12.fxe4 leaves White with the whole centre; 17.O-O-O keeps the rook on h1 at home, the h file is the reason; 19.h4 Bg4 20.hxg5+ Nh5 21.Nce2 keeps every file and every square; 24.Rxg4 Qxg4 25.Bh3 wins the queen for a rook and a bishop. Use it when you castle long and his king stands on h8; when his knight has no square on g4. `[C6 L23]`
+5. Limit: the h-file attack fails when he plays ...h5 first and keeps the file shut, or when his ...f5 and ...e4 counterattack arrives before your rooks do. Then g5 is only a pawn on a closed file, and the plan must be the queenside break c5. `[C6 L23]`
 
 ## Examples
 

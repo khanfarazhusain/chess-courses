@@ -8,117 +8,15 @@
 
 **Merges 4 source lessons:** C1 L16 *Two Major Pieces Mate: The Ladder*; C5 L225 *The Lawnmower Mate*; C5 L226 *The Lawnmower In Practice*; C5 L227 *The Lawnmower With A Bishop*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The easiest mate in chess. `[C1 L16]`
-- The method is alternation. `[C1 L16]`
-- The pieces protect each other. `[C1 L16]`
-- The free choice of edge. `[C1 L16]`
-- Two heavy pieces do it. `[C5 L225]`
-- The king is pushed to the edge. `[C5 L225]`
-- The squares are taken one by one. `[C5 L225]`
-- It works in the middlegame. `[C5 L225]`
-- The king cannot run past. `[C5 L225]`
-- It is easy for beginners. `[C5 L225]`
-- The pattern is a habit. `[C5 L225]`
-- Take the defensive pawn first. `[C5 L226]`
-- His resources matter. `[C5 L226]`
-- Choose the right check. `[C5 L226]`
-- Drive his queen to the edge. `[C5 L226]`
-- The common square is gone. `[C5 L226]`
-- Then the ladder runs. `[C5 L226]`
-- Calculate his best defence. `[C5 L226]`
-- The rook and queen cut the ranks. `[C5 L227]`
-- His king believes he is safe. `[C5 L227]`
-- One check breaks it. `[C5 L227]`
-- The bishop takes a square. `[C5 L227]`
-- The rook mates on the edge. `[C5 L227]`
-- Check all checks first. `[C5 L227]`
-- The pattern is the same. `[C5 L227]`
+## The ladder: two heavy pieces mate alone
 
-## The concept, point by point
+1. Queen and rook, two queens or two rooks mate a lone king on their own, the easiest mate in chess and the one the lecture recommends to beginners first; your king does not help and stays home. The method is alternation (the mowing): one piece cuts a line, on the rank in front of him, from the side he cannot cross, the other checks on the line his king is on, he can only retreat one line, and the cutter moves up to cut again, each check taking a rank and the squares taken one by one; the second piece covers the line so he cannot run past. Ladder drill: cut with the piece that is not checking, check with the other, after every retreat move the cutter one line closer: two pieces on neighbouring lines walking down the board. The pieces protect each other: the checking piece is defended by the one holding the line, so the king can never take it, and when the king turns on the free piece, save it by a check with the other or by moving it far away. With two rooks the rule bends: a rook protecting its brother cannot also check, so the free rook must go wide rather than hug the king (the lecture's Rb1?? loses the rook; Rd7 keeps everything). Keep both pieces defended at all times: that single rule makes the mate unlosable, and an undefended major piece is the only way it becomes a draw. You choose the edge he dies on (the lecture ends the same position on the a-file and on the eighth rank): pick the one with fewer escape squares. If he is already on the edge, do not drive: build the wall on the next line in, line the two pieces up and mate, one piece guarding the escape squares and the other the hunter; with queen and rook prefer the queen as hunter near the edge, since she covers more escape squares and the rook covers the line behind her. Three cautions: do not stalemate (L11), count his squares before the final move because the ladder can overshoot into stalemate, keep inside the fifty moves, and do not lose a major piece; if one goes, you are back in L12/L13 (queen) or L14/L15 (rook) territory, not lost. Limit: L12-L15 are the one-piece versions of the same three jobs (hunter, guard, helper). `[C1 L16]`
 
-1. THE EASIEST MATE IN CHESS. Queen and rook, two queens or two rooks mate a lone king on their own - your king does not help at all. He stays on his throne; the two pieces do the work. `[C1 L16]`
-2. THE METHOD IS ALTERNATION. One piece cuts a line, the other gives check on the line the king is on; the king can only retreat one file, and then the first piece moves up to cut again. File by file he walks to the edge. `[C1 L16]`
-3. THE PIECES PROTECT EACH OTHER. The checking piece is always defended by the one holding the line, which is why the king can never take it. When the king turns on the free piece, the move that saves it is a check with the other one - or simply moving it far away. `[C1 L16]`
-4. WITH TWO ROOKS the same rule bends: a rook that is protecting its brother cannot also give check, so the free rook must go wide instead of hugging the king (the lecture's Rb1?? loses the rook; Rd7 keeps everything). `[C1 L16]`
-5. THE FREE CHOICE OF EDGE. With two pieces you decide which edge the king dies on - the lecture shows the same position ended on the a-file and on the eighth rank. Pick the one with fewer escape squares. `[C1 L16]`
-6. IF THE KING IS ALREADY ON THE EDGE, do not drive - build the wall immediately on the next line in, line the two pieces up, and mate. There the roles settle: one piece guards the escape squares, the other is the hunter. `[C1 L16]`
-7. THREE CAUTIONS, all old friends: do not stalemate (L11 [→U012]), keep inside the fifty moves, and do not lose a major piece. If one does go, the game is not lost - you are back in L12 [→U013]/L13 [→U013] (queen) or L14 [→U014]/L15 [→U014] (rook) territory. `[C1 L16]`
-8. TWO HEAVY PIECES DO IT. Two rooks, or a rook and a queen. `[C5 L225]`
-9. THE KING IS PUSHED TO THE EDGE. Each check takes a rank. `[C5 L225]`
-10. THE SQUARES ARE TAKEN ONE BY ONE. That is the mowing. `[C5 L225]`
-11. IT WORKS IN THE MIDDLEGAME. Not only in simple endings. `[C5 L225]`
-12. THE KING CANNOT RUN PAST. The second piece covers the file. `[C5 L225]`
-13. IT IS EASY FOR BEGINNERS. The lecture recommends it first. `[C5 L225]`
-14. THE PATTERN IS A HABIT. Look for two heavy pieces near his king. `[C5 L225]`
-15. TAKE THE DEFENSIVE PAWN FIRST. It guards the king's square. `[C5 L226]`
-16. HIS RESOURCES MATTER. A queen check can break the ladder. `[C5 L226]`
-17. CHOOSE THE RIGHT CHECK. One check leaves him a defensive square; another takes it away. `[C5 L226]`
-18. DRIVE HIS QUEEN TO THE EDGE. Then she cannot defend. `[C5 L226]`
-19. THE COMMON SQUARE IS GONE. His pieces no longer share it. `[C5 L226]`
-20. THEN THE LADDER RUNS. Two heavy pieces finish the king. `[C5 L226]`
-21. CALCULATE HIS BEST DEFENCE. The lecture repeats this. `[C5 L226]`
-22. THE ROOK AND QUEEN CUT THE RANKS. That is the ladder. `[C5 L227]`
-23. HIS KING BELIEVES HE IS SAFE. The lecture calls it an illusion. `[C5 L227]`
-24. ONE CHECK BREAKS IT. The queen check on the edge starts the mate. `[C5 L227]`
-25. THE BISHOP TAKES A SQUARE. It covers the square the king needs. `[C5 L227]`
-26. THE ROOK MATES ON THE EDGE. No escape remains. `[C5 L227]`
-27. CHECK ALL CHECKS FIRST. The forcing move shows the way. `[C5 L227]`
-28. THE PATTERN IS THE SAME. The bishop only makes it faster. `[C5 L227]`
+## The ladder in the middlegame
 
-## Process: how to apply it
-
-1. Put one piece on the rank in front of him. `[C5 L225]`
-2. Put the second behind it. `[C5 L225]`
-3. Check and take the next rank. `[C5 L225]`
-4. Mate on the edge. `[C5 L225]`
-5. Take the defensive pawn with check. `[C5 L226]`
-6. See his best defensive move. `[C5 L226]`
-7. Drive the defender away. `[C5 L226]`
-8. Mate with the heavy pieces. `[C5 L226]`
-9. Find the check that drives the king. `[C5 L227]`
-10. Use the bishop to take one square. `[C5 L227]`
-11. Bring the rook to the edge. `[C5 L227]`
-12. Mate and confirm his replies. `[C5 L227]`
-
-## Tips
-
-1. Line up two heavy pieces on the same rank or file. `[C5 L225]`
-2. Check from the side he cannot cross. `[C5 L225]`
-3. Push him to the edge step by step. `[C5 L225]`
-4. Remove the pawn that guards his king. `[C5 L226]`
-5. Check which of his pieces can block. `[C5 L226]`
-6. Pick the check that takes the block away. `[C5 L226]`
-7. Check every check, as the lecture says. `[C5 L227]`
-8. Look for the square your bishop covers. `[C5 L227]`
-9. Keep the two heavy pieces on neighbouring lines. `[C5 L227]`
-
-## When to use it
-
-1. Ladder drill: cut with the piece that is NOT checking, check with the other, and after every retreat move the cutter one line closer. Two pieces, one line apart, walking down the board. `[C1 L16]`
-2. Keep both pieces defended at all times; that single rule is what makes the mate unlosable. A major piece that is not defended is the only way this position becomes a draw. `[C1 L16]`
-3. When the king reaches the edge, count his squares before the final move - the ladder can overshoot into stalemate exactly like L11 [→U012]'s examples. `[C1 L16]`
-4. With queen + rook prefer the queen as hunter near the edge: she covers more escape squares than the rook, and the rook covers the line behind her. `[C1 L16]`
-5. When his king has no pieces to block. `[C5 L225]`
-6. When you have two rooks or a queen and a rook. `[C5 L225]`
-7. When his king is in the open. `[C5 L225]`
-8. When you need a safe technique. `[C5 L225]`
-9. When his king is behind a pawn. `[C5 L226]`
-10. When his queen guards a square. `[C5 L226]`
-11. When two of your pieces can check. `[C5 L226]`
-12. When his defence depends on one square. `[C5 L226]`
-13. When his king looks safe behind pawns. `[C5 L227]`
-14. When your queen and rook are near him. `[C5 L227]`
-15. When a bishop covers his retreat. `[C5 L227]`
-16. When the checks are few. `[C5 L227]`
-
-## Limits, exceptions and contrary cases
-
-1. None. L12 [→U013]-L15 [→U014] are the one-piece versions of the same three jobs (hunter, guard, helper); nothing here contradicts them. `[C1 L16]`
-2. The ladder fails when his piece can block or take one of the two. Count his blocks first. `[C5 L225]`
-3. A ladder that ignores his checks is not a ladder. Look at his checks before the first move. `[C5 L226]`
-4. A check that pushes the king towards safety is bad. Choose the check that takes a square away. `[C5 L227]`
+2. The ladder is not only for simple endings: it works in the middlegame, so make it a habit to look for two heavy pieces (two rooks, or rook and queen) near his king, lined up on the same rank or file; use it when his king is in the open with no pieces to block, when you have the two heavy pieces near him, and when you need a safe technique: one piece on the rank in front of him, the second behind it, check and take the next rank, mate on the edge. His resources matter: a queen check or a block can break it, and a ladder that ignores his checks is not a ladder, so before the first move look at his checks, count which of his pieces can block or take one of yours, and calculate his best defence (the lecture repeats this). Take the defensive pawn first, with check when you can, because it guards the king's square (when his king is behind a pawn). Choose the right check: one leaves him a defensive square and another takes it away (when his queen guards a square, or his defence depends on one square), so drive his queen to the edge where she cannot defend, and once his pieces no longer share the common square the ladder runs and two heavy pieces finish the king. His king may believe he is safe behind pawns, an illusion: rook and queen cut the ranks, one queen check on the edge starts the mate, a bishop covering the square the king needs makes it faster (same pattern), and the rook mates on the edge with no escape left. Check every check first, as the lecture says, since the forcing move shows the way, and confirm his replies after the mate; checks may be few. Limits: the ladder fails when his piece can block or take one of the two; and a check that pushes the king toward safety is bad, so choose the check that takes a square away. `[C5 L225, C5 L226, C5 L227]`
 
 ## Examples
 

@@ -6,49 +6,12 @@
 
 **Merges 1 source lesson:** C5 L240 *The Swallow'S Tail Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Two diagonals form a triangle. `[C5 L240]`
-- The king has two walls. `[C5 L240]`
-- The queen mates inside. `[C5 L240]`
-- It looks like a table. `[C5 L240]`
-- It is close to the epaulet. `[C5 L240]`
-- The name comes from real life. `[C5 L240]`
-- Count the walls, not the name. `[C5 L240]`
+## The gridiron mate
 
-## The concept, point by point
-
-1. TWO DIAGONALS FORM A TRIANGLE. The king is between them. `[C5 L240]`
-2. THE KING HAS TWO WALLS. His own pieces make one, your piece the other. `[C5 L240]`
-3. THE QUEEN MATES INSIDE. She checks on the square the walls leave. `[C5 L240]`
-4. IT LOOKS LIKE A TABLE. The French gridiron has a round top and two columns. `[C5 L240]`
-5. IT IS CLOSE TO THE EPAULET. If the king stood one square back, the same pieces would be epaulettes. `[C5 L240]`
-6. THE NAME COMES FROM REAL LIFE. The lecture likes these pictures. `[C5 L240]`
-7. COUNT THE WALLS, NOT THE NAME. Two walls and one check are enough. `[C5 L240]`
-
-## Process: how to apply it
-
-1. Note the two lines round his king. `[C5 L240]`
-2. Find the queen's mating square. `[C5 L240]`
-3. Clear the square with a sacrifice. `[C5 L240]`
-4. Mate with the queen. `[C5 L240]`
-
-## Tips
-
-1. Find the two diagonals that trap him. `[C5 L240]`
-2. Put your queen on the square between them. `[C5 L240]`
-3. Count his king's squares. `[C5 L240]`
-
-## When to use it
-
-1. When his king is on the edge. `[C5 L240]`
-2. When his own pieces block him. `[C5 L240]`
-3. When your queen is near his corner. `[C5 L240]`
-4. When two lines cross near him. `[C5 L240]`
-
-## Limits, exceptions and contrary cases
-
-1. One open square is enough for him to escape. Count all of them before the sacrifice. `[C5 L240]`
+1. Two diagonals form a triangle with the king between them: the king has two walls, his own pieces making one and your piece the other, and the queen mates inside, checking on the square the walls leave. It looks like a table (the French gridiron has a round top and two columns), is close to the epaulette (if the king stood one square back, the same pieces would be epaulettes), and the name comes from real life, the lecture liking such pictures. Count the walls, not the name: two walls and one check are enough. `[C5 L240]`
+2. Procedure: find the two diagonals (lines) that trap him, put your queen on the square between them (find the queen's mating square), clear it with a sacrifice, count his king's squares, mate with the queen. Use it when his king is on the edge, his own pieces block him, your queen is near his corner, and two lines cross near him. Limit: one open square is enough for him to escape; count all of them before the sacrifice. `[C5 L240]`
 
 ## Examples
 

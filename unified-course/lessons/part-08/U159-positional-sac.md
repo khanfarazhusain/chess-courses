@@ -8,142 +8,47 @@
 
 **Merges 5 source lessons:** C5 L100 *The Positional Pawn Sacrifice*; C5 L161 *The Positional Queen Sacrifice*; C5 L164 *The Positional Sacrifice*; C4 L1 *The Pawns A Sacrifice Buys*; C6 L102 *Give The Pawn But Keep The Activity*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pawn can be given for position, not for a line. `[C5 L100]`
-- The sacrifice often shuts a bishop out. `[C5 L100]`
-- It also suppresses his plan. `[C5 L100]`
-- The pawn leaves a square behind. `[C5 L100]`
-- Fischer's rule applies. `[C5 L100]`
-- The tactics come later. `[C5 L100]`
-- The pawn is not lost, it is spent. `[C5 L100]`
-- The queen goes for two pieces. `[C5 L161]`
-- The reason is the structure. `[C5 L161]`
-- Take three pieces if you can. `[C5 L161]`
-- The bishop is the prize. `[C5 L161]`
-- His king safety is the target. `[C5 L161]`
-- This is for advanced players. `[C5 L161]`
-- Have a plan after it. `[C5 L161]`
-- Tactics serve the position. `[C5 L164]`
-- Give a pawn for a square. `[C5 L164]`
-- Remove his good bishop. `[C5 L164]`
-- Take his counterplay away. `[C5 L164]`
-- Tactics flow from a good position. `[C5 L164]`
-- One pawn is a small price. `[C5 L164]`
-- It needs patience. `[C5 L164]`
-- An exchange sacrifice is a purchase, not a gift. `[C4 L1]`
-- Count the pawns that remain, not the ones you won. `[C4 L1]`
-- Two pawns on neighbouring files are one unit; two on one file are one pawn. `[C4 L1]`
-- Passedness is decided by three files. `[C4 L1]`
-- A rook is worth five only when it has a file. `[C4 L1]`
-- Judge the trade in the endgame it leaves. `[C4 L1]`
+## A pawn given for position, not for a line (course 5, lecture 100)
 
-## The concept, point by point
+1. A PAWN CAN BE GIVEN FOR POSITION, NOT FOR A LINE. The gain is squares and lines, not material. THE PAWN IS NOT LOST, IT IS SPENT: count what you bought with it. Judge the sacrifice by the lines, not the pawn. Use it when the position is quiet: this is the move. `[C5 L100]`
+2. THE SACRIFICE OFTEN SHUTS A BISHOP OUT: his good bishop loses its diagonal; ask which bishop the pawn takes squares from; when his bishop needs a diagonal, take it with a pawn. IT ALSO SUPPRESSES HIS PLAN: a queen side pawn majority needs open lines, and the sacrifice takes them; when his majority needs a file, close the file. Find his plan and the lines it needs; find the pawn move that closes those lines. `[C5 L100]`
+3. THE PAWN LEAVES A SQUARE BEHIND: your own piece uses it, and it becomes a strong post. Look at the square the pawn leaves behind; take the square the pawn leaves for your piece; when your piece needs a post, buy it with a pawn. `[C5 L100]`
+4. FISCHER'S RULE APPLIES: tactics flow from a superior position, and the sacrifice makes the position superior. THE TACTICS COME LATER: first the squares, then the combination on them; look for the tactics that the new post creates. `[C5 L100]`
+5. Limit: a pawn given without a concrete gain is only a pawn down. Name the squares it buys before you play it. `[C5 L100]`
 
-1. A PAWN CAN BE GIVEN FOR POSITION, NOT FOR A LINE. The gain is squares and lines, not material. `[C5 L100]`
-2. THE SACRIFICE OFTEN SHUTS A BISHOP OUT. His good bishop loses its diagonal. `[C5 L100]`
-3. IT ALSO SUPPRESSES HIS PLAN. A queen side pawn majority needs open lines, and the sacrifice takes them. `[C5 L100]`
-4. THE PAWN LEAVES A SQUARE BEHIND. Your own piece uses it, and it becomes a strong post. `[C5 L100]`
-5. FISCHER'S RULE APPLIES. Tactics flow from a superior position, and the sacrifice makes the position superior. `[C5 L100]`
-6. THE TACTICS COME LATER. First the squares, then the combination on them. `[C5 L100]`
-7. THE PAWN IS NOT LOST, IT IS SPENT. Count what you bought with it. `[C5 L100]`
-8. THE QUEEN GOES FOR TWO PIECES. You get a bishop, a rook or two pieces, and the game goes on. `[C5 L161]`
-9. THE REASON IS THE STRUCTURE. The pawns and the squares matter more than the points here. `[C5 L161]`
-10. TAKE THREE PIECES IF YOU CAN. Two pieces are the minimum, and three is safer. `[C5 L161]`
-11. THE BISHOP IS THE PRIZE. A bishop that hits his weak squares is worth more than a queen in a bad position. `[C5 L161]`
-12. HIS KING SAFETY IS THE TARGET. The sacrifice is good when his king is weak and your pieces work together. `[C5 L161]`
-13. THIS IS FOR ADVANCED PLAYERS. There is no forced line, so the risk is high. `[C5 L161]`
-14. HAVE A PLAN AFTER IT. Know which squares you will attack before you give the queen. `[C5 L161]`
-15. TACTICS SERVE THE POSITION. You use a tactic to get the structure you want. `[C5 L164]`
-16. GIVE A PAWN FOR A SQUARE. The pawn goes, and your knight gets the outpost for ever. `[C5 L164]`
-17. REMOVE HIS GOOD BISHOP. Trade off the bishop that could fight your knight, and the rest is easy. `[C5 L164]`
-18. TAKE HIS COUNTERPLAY AWAY. The pawn he wins must not give him a single active move. `[C5 L164]`
-19. TACTICS FLOW FROM A GOOD POSITION. A good structure makes the later combination easy to find. `[C5 L164]`
-20. ONE PAWN IS A SMALL PRICE. A knight on the fifth for a pawn is a profit. `[C5 L164]`
-21. IT NEEDS PATIENCE. The gain comes later, not in the next move. `[C5 L164]`
-22. AN EXCHANGE SACRIFICE IS A PURCHASE, NOT A GIFT. Say what you give and what you get in pawns before you play it: a rook for a knight returns two pawns, and the trade is level only if those two pawns can be used. Here 23...Ne3 24.Rxe3 dxe3 gave Black the rook and two pawns, and the paper count was level. `[C4 L1]`
-23. COUNT THE PAWNS THAT REMAIN, NOT THE ONES YOU WON. After 26...Qxb3 Black was three points up with five pawns against four, but two of his five stood doubled on b7 and b5, where the front pawn blocks the back one, and the rest were on c6, g6 and h6 with no neighbour to help. White's four held e5 and f4 side by side. `[C4 L1]`
-24. TWO PAWNS ON NEIGHBOURING FILES ARE ONE UNIT; TWO ON ONE FILE ARE ONE PAWN. Count the squares a pair covers: after 28.f5 the pawns on e5 and f5 cover d6, e6, f6 and g6 between them, a wall of four. A pawn on b7 behind a pawn on b5 covers a6 and c6, and c6 is held by its own pawn, so that pair covers three squares, not four, and can never both advance. `[C4 L1]`
-25. PASSEDNESS IS DECIDED BY THREE FILES. A pawn is passed when no enemy pawn stands ahead of it on its own file or on either neighbouring file; count those three files before you call a pawn a runner. After 29.gxf5 the d, e, f and g files ahead of White held no Black pawn, so e5 and f5 were both passed and each defended the other. `[C4 L1]`
-26. A ROOK IS WORTH FIVE ONLY WHEN IT HAS A FILE. Count the files it can enter before you trade it for a minor piece: Black's rooks reached the a-file only after 25...Rxa2, and the f-file was closed by White's f5 pawn. Two rooks with one usable file are worth less than their ten points. `[C4 L1]`
-27. JUDGE THE TRADE IN THE ENDGAME IT LEAVES. When the queens came off at move 30 and the b5 pawn fell at move 31, the position was three pawns each, White's e5 and f5 connected and passed, and Black's material plus could not stop them: the sacrifice was decided by the pawn count, not by the points. `[C4 L1]`
-28. 5...c5 6...Be6 offer a pawn, and the lecture says the activity pays. `[C6 L102]`
-29. 9.Qa4 was the mistake; the lecture says 9.Be2 was equal. `[C6 L102]`
-30. 9...Ne4 10.Be2 10...Bxc3+ 11.bxc3 11...dxc4 give Black the light squares and the c-pawn. `[C6 L102]`
-31. 13.Bh6 13...Re8 14.O-O 14...e5 and 15...Nxc5 win the pawn back. `[C6 L102]`
-32. 19...Qd7 20...e4 21...b5 and 23...Nb3 put the knight on b3 and the rook on a2. `[C6 L102]`
-33. 27...f6 28...Rea8 and 29...Rb2 double the rooks on the second rank. `[C6 L102]`
-34. 31...b4 32...c3 32...c2 make the passed pawn, and 44...Qxh5+ ends it. `[C6 L102]`
+## A positional queen sacrifice (course 5, lecture 161)
 
-## Decisions at the board
+6. THE QUEEN GOES FOR TWO PIECES: you get a bishop, a rook or two pieces, and the game goes on. Count the pieces you get back (count the material you get back). TAKE THREE PIECES IF YOU CAN: two pieces are the minimum, and three is safer. Use it when you get two bishops for the queen. `[C5 L161]`
+7. THE REASON IS THE STRUCTURE: the pawns and the squares matter more than the points here; find his weak squares and the weak pawn; use it when his pawns will be weak after the trade. THE BISHOP IS THE PRIZE: a bishop that hits his weak squares is worth more than a queen in a bad position; give the queen for the bishop and the structure; attack the squares the bishop controls. `[C5 L161]`
+8. HIS KING SAFETY IS THE TARGET: the sacrifice is good when his king is weak and your pieces work together; look at his king safety first; use it when his king is weak and your bishops are strong. `[C5 L161]`
+9. THIS IS FOR ADVANCED PLAYERS: there is no forced line, so the risk is high; use it when you are a strong player and time is short. HAVE A PLAN AFTER IT: know which squares you will attack before you give the queen; do not try this without a plan. `[C5 L161]`
+10. Limit: a positional queen sacrifice without a target is only a lost queen. If you cannot name the squares you will use, keep her. `[C5 L161]`
 
-1. At move 23 Black chose between 23...Ne3, giving a knight for a rook and two pawns, and 23...Nf6, keeping the knight and the tension. The criterion is a count of what the sacrifice buys in pawns and whether those pawns can be joined. A rook is worth five and a knight three, so two pawns make the trade level on paper; but pawns on neighbouring files defend each other and pawns on distant or doubled files do not. Count the files between the pawns you get before you count the material. `[C4 L1]`
+## A pawn for the outpost (course 5, lecture 164)
 
-## Process: how to apply it
+11. TACTICS SERVE THE POSITION: you use a tactic to get the structure you want. TACTICS FLOW FROM A GOOD POSITION: a good structure makes the later combination easy to find. GIVE A PAWN FOR A SQUARE: the pawn goes, and your knight gets the outpost for ever; ONE PAWN IS A SMALL PRICE: a knight on the fifth for a pawn is a profit. Name the square your piece needs; find the square your knight needs; use it when your knight has a strong square on the fifth rank. `[C5 L164]`
+12. REMOVE HIS GOOD BISHOP: trade off the bishop that could fight your knight, and the rest is easy; trade the piece that fights your plan; offer a pawn to take his bishop off; use it when his bishop is the only defender of his squares. Put the knight on the outpost; attack where the knight works. `[C5 L164]`
+13. TAKE HIS COUNTERPLAY AWAY: the pawn he wins must not give him a single active move; check that he gets no counterplay; use it when he has no active plan. IT NEEDS PATIENCE: the gain comes later, not in the next move; use it when the game will be long. `[C5 L164]`
+14. Limit: a positional sacrifice with no follow up is only a lost pawn. If his pieces can attack, the pawn matters again. `[C5 L164]`
 
-1. Find his plan and the lines it needs. `[C5 L100]`
-2. Find the pawn move that closes those lines. `[C5 L100]`
-3. Take the square the pawn leaves for your piece. `[C5 L100]`
-4. Look for the tactics that the new post creates. `[C5 L100]`
-5. Count the material you get back. `[C5 L161]`
-6. Find his weak squares and the weak pawn. `[C5 L161]`
-7. Give the queen for the bishop and the structure. `[C5 L161]`
-8. Attack the squares the bishop controls. `[C5 L161]`
-9. Find the square your knight needs. `[C5 L164]`
-10. Offer a pawn to take his bishop off. `[C5 L164]`
-11. Put the knight on the outpost. `[C5 L164]`
-12. Attack where the knight works. `[C5 L164]`
-13. Offer the pawn when your pieces get the open lines. `[C6 L102]`
-14. Give up the fianchetto bishop only if his weakness is not fatal. `[C6 L102]`
-15. Put the knight where it hits the rook. `[C6 L102]`
-16. Double the rooks on the rank behind his pawns. `[C6 L102]`
-17. Push the passed pawn while his rooks watch. `[C6 L102]`
+## Knight for rook and two pawns: count the pawns that remain (course 4, lecture 1)
 
-## Tips
+15. At move 23 Black chose between 23...Ne3, giving a knight for a rook and two pawns, and 23...Nf6, keeping the knight and the tension. The criterion is a count of what the sacrifice buys in pawns and whether those pawns can be joined. A rook is worth five and a knight three, so two pawns make the trade level on paper; but pawns on neighbouring files defend each other and pawns on distant or doubled files do not. Count the files between the pawns you get before you count the material. AN EXCHANGE SACRIFICE IS A PURCHASE, NOT A GIFT: say what you give and what you get in pawns before you play it: a rook for a knight returns two pawns, and the trade is level only if those two pawns can be used. Here 23...Ne3 24.Rxe3 dxe3 gave Black the rook and two pawns, and the paper count was level. Before an exchange sacrifice, write down the pawns it wins and the files they stand on; if they cannot be joined, do not play it. `[C4 L1]`
+16. COUNT THE PAWNS THAT REMAIN, NOT THE ONES YOU WON: after 26...Qxb3 Black was three points up with five pawns against four, but two of his five stood doubled on b7 and b5, where the front pawn blocks the back one, and the rest were on c6, g6 and h6 with no neighbour to help. White's four held e5 and f4 side by side. When you are offered the exchange, count your own remaining pawns and whether they can run; accept when your pair is connected and his are not. `[C4 L1]`
+17. TWO PAWNS ON NEIGHBOURING FILES ARE ONE UNIT; TWO ON ONE FILE ARE ONE PAWN. Count the squares a pair covers: after 28.f5 the pawns on e5 and f5 cover d6, e6, f6 and g6 between them, a wall of four. A pawn on b7 behind a pawn on b5 covers a6 and c6, and c6 is held by its own pawn, so that pair covers three squares, not four, and can never both advance. `[C4 L1]`
+18. PASSEDNESS IS DECIDED BY THREE FILES: a pawn is passed when no enemy pawn stands ahead of it on its own file or on either neighbouring file; count those three files before you call a pawn a runner. After 29.gxf5 the d, e, f and g files ahead of White held no Black pawn, so e5 and f5 were both passed and each defended the other. When you count a passer, check the three files ahead of it, not only its own; a pawn with an enemy neighbour ahead is not passed. `[C4 L1]`
+19. A ROOK IS WORTH FIVE ONLY WHEN IT HAS A FILE: count the files it can enter before you trade it for a minor piece: Black's rooks reached the a-file only after 25...Rxa2, and the f-file was closed by White's f5 pawn. Two rooks with one usable file are worth less than their ten points. When you trade a rook for a piece, count the open files left for your rooks; a rook with no file is a five-point piece doing a three-point job. `[C4 L1]`
+20. JUDGE THE TRADE IN THE ENDGAME IT LEAVES: when the queens came off at move 30 and the b5 pawn fell at move 31, the position was three pawns each, White's e5 and f5 connected and passed, and Black's material plus could not stop them: the sacrifice was decided by the pawn count, not by the points. `[C4 L1]`
+21. Limit: the count assumes the extra pawns are the point of the position. It gives the wrong answer when the sacrifice is aimed at the king: in the Sicilian, ...Rxc3 is played to strip the pawn in front of the king, and the pawns it wins or loses are irrelevant, because the target is the king and not the endgame. Count the attacking pieces first there. `[C4 L1]`
 
-1. Ask which bishop the pawn takes squares from. `[C5 L100]`
-2. Look at the square the pawn leaves behind. `[C5 L100]`
-3. Judge the sacrifice by the lines, not the pawn. `[C5 L100]`
-4. Count the pieces you get back. `[C5 L161]`
-5. Look at his king safety first. `[C5 L161]`
-6. Do not try this without a plan. `[C5 L161]`
-7. Name the square your piece needs. `[C5 L164]`
-8. Trade the piece that fights your plan. `[C5 L164]`
-9. Check that he gets no counterplay. `[C5 L164]`
-10. 9.Be2 was equal; 9.Qa4 lost, says the lecture. `[C6 L102]`
-11. 10...Bxc3+ 11.bxc3 wrecks his queenside pawns. `[C6 L102]`
-12. 26...Ra2 puts the rook on the second rank. `[C6 L102]`
-13. 32...c2 makes the passer; the queen then wins the endgame. `[C6 L102]`
+## A gambit pawn for activity (course 6, lecture 102)
 
-## When to use it
-
-1. When his bishop needs a diagonal, take it with a pawn. `[C5 L100]`
-2. When his majority needs a file, close the file. `[C5 L100]`
-3. When your piece needs a post, buy it with a pawn. `[C5 L100]`
-4. When the position is quiet, this is the move. `[C5 L100]`
-5. When his king is weak and your bishops are strong. `[C5 L161]`
-6. When you get two bishops for the queen. `[C5 L161]`
-7. When his pawns will be weak after the trade. `[C5 L161]`
-8. When you are a strong player and time is short. `[C5 L161]`
-9. When your knight has a strong square on the fifth rank. `[C5 L164]`
-10. When his bishop is the only defender of his squares. `[C5 L164]`
-11. When he has no active plan. `[C5 L164]`
-12. When the game will be long. `[C5 L164]`
-13. Before an exchange sacrifice, write down the pawns it wins and the files they stand on; if they cannot be joined, do not play it. `[C4 L1]`
-14. When you are offered the exchange, count your own remaining pawns and whether they can run; accept when your pair is connected and his are not. `[C4 L1]`
-15. When you count a passer, check the three files ahead of it, not only its own; a pawn with an enemy neighbour ahead is not passed. `[C4 L1]`
-16. When you trade a rook for a piece, count the open files left for your rooks; a rook with no file is a five-point piece doing a three-point job. `[C4 L1]`
-17. When a pawn buys open lines for both bishops. `[C6 L102]`
-18. When his queenside pawns are doubled and loose. `[C6 L102]`
-19. When your rook can reach the second rank. `[C6 L102]`
-
-## Limits, exceptions and contrary cases
-
-1. A pawn given without a concrete gain is only a pawn down. Name the squares it buys before you play it. `[C5 L100]`
-2. A positional queen sacrifice without a target is only a lost queen. If you cannot name the squares you will use, keep her. `[C5 L161]`
-3. A positional sacrifice with no follow up is only a lost pawn. If his pieces can attack, the pawn matters again. `[C5 L164]`
-4. The count assumes the extra pawns are the point of the position. It gives the wrong answer when the sacrifice is aimed at the king: in the Sicilian, ...Rxc3 is played to strip the pawn in front of the king, and the pawns it wins or loses are irrelevant, because the target is the king and not the endgame. Count the attacking pieces first there. `[C4 L1]`
-5. A gambit is wrong if the pawn is the only thing holding his position. If he can return the pawn and keep his structure, the activity fades and the missing pawn decides the endgame. `[C6 L102]`
+22. 5...c5 6...Be6 offer a pawn, and the lecture says the activity pays: offer the pawn when your pieces get the open lines; use it when a pawn buys open lines for both bishops. 9.Qa4 was the mistake; the lecture says 9.Be2 was equal (9.Be2 was equal; 9.Qa4 lost). 9...Ne4 10.Be2 10...Bxc3+ 11.bxc3 11...dxc4 give Black the light squares and the c-pawn; 10...Bxc3+ 11.bxc3 wrecks his queenside pawns; give up the fianchetto bishop only if his weakness is not fatal; use it when his queenside pawns are doubled and loose. `[C6 L102]`
+23. 13.Bh6 13...Re8 14.O-O 14...e5 and 15...Nxc5 win the pawn back. 19...Qd7 20...e4 21...b5 and 23...Nb3 put the knight on b3 and the rook on a2; put the knight where it hits the rook. 27...f6 28...Rea8 and 29...Rb2 double the rooks on the second rank; 26...Ra2 puts the rook on the second rank; double the rooks on the rank behind his pawns; use it when your rook can reach the second rank. `[C6 L102]`
+24. 31...b4 32...c3 32...c2 make the passed pawn, and 44...Qxh5+ ends it; 32...c2 makes the passer; the queen then wins the endgame. Push the passed pawn while his rooks watch. `[C6 L102]`
+25. Limit: a gambit is wrong if the pawn is the only thing holding his position. If he can return the pawn and keep his structure, the activity fades and the missing pawn decides the endgame. `[C6 L102]`
 
 ## Examples
 

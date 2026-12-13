@@ -8,195 +8,51 @@
 
 **Merges 9 source lessons:** C1 L54 *The Bishop Pair, And How To Play Against It*; P37 B18 *Bishops Love Open Positions - Open The Board For The Bishop Pair*; C10 L90 *The Berlin And The Bishop Pair*; C4 L21 *Fix The Pair Before You Attack It*; C4 L27 *Hold The Pair While It Holds His Pieces*; C6 L34 *Spend Your Activity To Take The Bishop Pair*; C6 L76 *Give The Bishop Pair To Take The Light Squares*; C6 L79 *Stretch His Queenside With The Bishops*; C6 L80 *Collect The Bishop Pair As The Centre Opens*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Two bishops cover both colours. `[C1 L54]`
-- The pair also gives you choices. `[C1 L54]`
-- When you face the pair. `[C1 L54]`
-- And build knight outposts. `[C1 L54]`
-- What the pair is worth when you think of giving it up. `[C1 L54]`
-- Count the breaks before the targets. `[C4 L21]`
-- The pawn you offer is the one that does not matter. `[C4 L21]`
-- The pair becomes one pawn and one hole. `[C4 L21]`
-- The count moves to the piece that was defending. `[C4 L21]`
-- The fixed pawn is then the only target. `[C4 L21]`
-- The count at the end. `[C4 L21]`
-- Count the pieces the pair holds. `[C4 L27]`
-- The first wing push takes squares from his knights. `[C4 L27]`
-- The rook and queen follow the pawn. `[C4 L27]`
-- The break comes after the attack is ready. `[C4 L27]`
+## What the pair is and what it is worth (course 1 lecture 54, principle B18)
 
-## Rules to remember
+1. TWO BISHOPS COVER BOTH COLOURS, the one thing a single bishop can never do. Together they are usually better than bishop plus knight, because the knight is slow to change flanks (B17, B18). THE PAIR ALSO GIVES YOU CHOICES: at any moment you can trade ONE bishop for his knight and keep a good bishop in the position you want; he cannot force the reverse trade nearly so easily (L28, L49). WHAT THE PAIR IS WORTH WHEN YOU THINK OF GIVING IT UP: half a pawn with pawns on both wings, up to a full pawn in the endgame; that is the number to weigh against the piece or the structure you would get for it (B18, L28). Bishops need diagonals, so they flourish when the position is open: if you have the two bishops, open the position. The pair is strongest in open and semi-open positions, with pawns on both wings, where their range and flexibility pay (B18, L51). An open position means few or no pawns in the centre. Take a symmetric position and dissolve the central pawns and queens, leaving White with two bishops and Black with two knights: material is identical, and the position is crushing for the bishops. It is symmetric, so it is the bishops, not the extra first move; even with Black to move it is close to winning. Give Black just ONE bishop back and the advantage evaporates: it is the pair that is decisive, and an open position that lets them work. Bishops need no support and cost no time: one move to attack, from any distance, safe behind their own pawns; a knight needs a pawn behind it and several moves to reach an attacking square, so a pawn on the board can be attacked by a bishop instantly and by a knight two moves later, and in the meantime the knight is a target. Power rises with the number of open diagonals: the same bishop is 9 squares on a cramped diagonal, 11 from d3, 13 from e4. `[C1 L54, P37 B18]`
 
-1. The Berlin is equal with best play. `[C10 L90]`
-2. d5 pushes an intrusive knight. `[C10 L90]`
-3. Do not open the centre with the king on e8. `[C10 L90]`
-4. Open lines punish an uncastled king. `[C10 L90]`
+## Playing with the pair
 
-## The concept, point by point
+2. Own the pair: open the position, put pawns on the opposite colour to your bishops, and play on both wings; the pair wins by width (B18, P9). With the bishop pair: exchange pawns, open files and diagonals, and do not give up material for it ("You will see the magic": the conversion is slow pressure on everything at once, not a tactic). Keep the bishops far from the enemy pawns, not in front of them; a bishop behind its own pawn chain on g2 is perfectly safe. Own the pair against B+N: trade the bishop he defends with least, and attack the knight's support squares rather than the knight (L37, L40). AGAINST BISHOP PLUS KNIGHT, squeeze both pieces: put your pawns on the SAME colour as his bishop, so his own pawns and yours block its rays, and deny the knight advanced outposts and central squares (B19, N16, L40). TAKE THE KNIGHTS' OUTPOSTS AWAY with pawns: a knight with no square is a bishop's victim (L47). `[C1 L54, P37 B18]`
 
-1. TWO BISHOPS COVER BOTH COLOURS - the one thing a single bishop can never do. Together they are usually better than bishop plus knight, because the knight is slow to change flanks (B17 [→U143], B18 [→U144]). `[C1 L54]`
-2. THE PAIR ALSO GIVES YOU CHOICES: at any moment you can trade ONE bishop for his knight and keep a good bishop in the position you want. He cannot force the reverse trade nearly so easily (L28 [→U157], L49 [→U146]). `[C1 L54]`
-3. AGAINST BISHOP PLUS KNIGHT, squeeze both pieces: put your pawns on the SAME colour as his bishop, so his own pawns and yours block its rays, and deny the knight advanced outposts and central squares (B19 [→U145], N16 [→U142], L40 [→U153]). `[C1 L54]`
-4. WHEN YOU FACE THE PAIR: close the position. Blocked pawn chains take the bishops' range away, and in a closed position the knight is the better piece (N15 [→U143], L33 [→U162]). `[C1 L54]`
-5. AND BUILD KNIGHT OUTPOSTS: a knight that cannot be kicked sits in the middle of the bishops' board and makes their range irrelevant (L47 [→U142], N16 [→U142]). `[C1 L54]`
-6. The pair is strongest in open and semi-open positions, with pawns on both wings - that is where their range and flexibility pay (B18 [→U144], L51 [→U149]). `[C1 L54]`
-7. TAKE THE KNIGHTS' OUTPOSTS AWAY with pawns: a knight with no square is a bishop's victim (L47 [→U142]). `[C1 L54]`
-8. WHAT THE PAIR IS WORTH WHEN YOU THINK OF GIVING IT UP: half a pawn with pawns on both wings, up to a full pawn in the endgame. That is the number to weigh against the piece or the structure you would get for it (B18 [→U144], L28 [→U157]). `[C1 L54]`
-9. Bishops need diagonals, so they flourish when the position is open. If you have the two bishops, open the position. `[P37 B18]`
-10. An open position = few or no pawns in the centre. Take a symmetric position and dissolve the central pawns and queens, leaving White with two bishops and Black with two knights: material is identical, and the position is crushing for the bishops. Symmetric - so it is the bishops, not the extra first move. Even with Black to move it is close to winning. Give Black just ONE bishop back and the advantage evaporates: it is the pair that is decisive, and an open position that lets them work. `[P37 B18]`
-11. Bishops need no support and cost no time: one move to attack, from any distance, safe behind their own pawns. A knight needs a pawn behind it and several moves to reach an attacking square - so a pawn on the board can be attacked by a bishop instantly and by a knight two moves later, and in the meantime the knight is a target. `[P37 B18]`
-12. Power rises with the number of open diagonals: the same bishop is 9 squares on a cramped diagonal, 11 from d3, 13 from e4. `[P37 B18]`
-13. 3.Bb5 Nf6 4.0-0 is the Berlin. The lecture says 4...Nxe4 is about equal, and it is the line Kramnik used to hold Kasparov. `[C10 L90]`
-14. When Black takes with the knight on d4, White gets the bishop pair and the knight leaves the board. The lecture gives 4...exd4 as the calmer recapture. `[C10 L90]`
-15. In the modern line 5...Nxe4 6.d5 pushed the knight away and opened the c1 bishop. `[C10 L90]`
-16. 7.Bd3 Nf6 8.dxc6 e4 opened the centre while the black king was still on e8. `[C10 L90]`
-17. 9.Re1 d5 10.Be2 exf3 gave the pawn back to free the bishop, but the king stayed in the centre. `[C10 L90]`
-18. 11.cxb7 Bxb7 12.Bb5# showed the price. The open lines reach a king that never castled. `[C10 L90]`
-19. COUNT THE BREAKS BEFORE THE TARGETS. At move 20 Black's c-pawn could go to c4 and his d-pawn was held by White's bishop on d3, so the pair had one move left between them; 20.b4 asked the question immediately. `[C4 L21]`
-20. THE PAWN YOU OFFER IS THE ONE THAT DOES NOT MATTER. 20.b4 offered a pawn on b2 that no piece of Black's could attack; 20...c4 declined it and fixed the c-pawn on the fourth rank, where it could never take anything again. `[C4 L21]`
-21. THE PAIR BECOMES ONE PAWN AND ONE HOLE. After 21.Nd4 Qg6 22.Bxe4 the central pair was gone: the d5 pawn stood alone behind the c4 pawn, and the knight on d4 had the e6 and f5 squares. `[C4 L21]`
-22. THE COUNT MOVES TO THE PIECE THAT WAS DEFENDING. 22.Bxe4 Qxe4 took the knight on e4 and left Black with a queen on e4 and a bishop on b7 for two rooks and a queen: 31 points against 28 before 23.b5. `[C4 L21]`
-23. THE FIXED PAWN IS THEN THE ONLY TARGET. 23.b5 Qg6 24.Qe7 Qb6 25.a4 Re8 26.Qb4 a5 27.Qc3 and 30.Rfd1 31.Rd4 put both rooks on the d-file and the queen on c3, and the c4 pawn had four attackers and no defender that could reach it. `[C4 L21]`
-24. THE COUNT AT THE END. 38.Rc1 Qxa4 39.Rxc4 took the pawn the b4 push had fixed on move 20, and 48.h3 left White a rook and a pawn up. `[C4 L21]`
-25. COUNT THE PIECES THE PAIR HOLDS. On c5 and d5 the two pawns faced White's bishop on d3, his knight on c3 and both rooks on c1 and d1, and from move 15 to move 39 not one of those pieces crossed to the kingside. `[C4 L27]`
-26. THE FIRST WING PUSH TAKES SQUARES FROM HIS KNIGHTS. 17...g5 18.Bg3 Rfd8 19.Nd2 Nxg3 20.hxg3 g4 took f3 and h3 away from White's knights and left his g3 pawn as a target on the file the rook was opening. `[C4 L27]`
-27. THE ROOK AND QUEEN FOLLOW THE PAWN. 24...h5 25.Nf4 Rh8 26.Qe2 h4 27.Nf1 Bd6 28.Bd3 Qg5 29.Qd2 Qh6: the rook went to h8 and the queen to h6 behind the h-pawn, while the bishop took d6 and looked at the e5 and f4 squares the knights wanted. `[C4 L27]`
-28. THE TRADE ON g3 OPENS THE FILE HE ATTACKS ON. 30.e4 hxg3 31.fxg3 took White's f-pawn off f2, so the h-file stood open with Black's rook on h8 and the square in front of the king empty. `[C4 L27]`
-29. THE BREAK COMES AFTER THE ATTACK IS READY. 31...c4 32.Bb1 Rae8 33.Ne3 Bc5 34.Kf2 Rxe4: the c-pawn moved only on move 31, and the bishop on c5 hit the knight on e3 that the f-pawn had uncovered. `[C4 L27]`
-30. THE COUNT AT THE END. 34...Rxe4 35.Rh1 Qxh1 36.Rxh1 Rxh1 37.Bc2 Bxe3+ 38.Qxe3 Rf1+ 39.Kxf1 Rxe3 left Black a rook, a bishop, a knight and five pawns against a bishop, a knight and four pawns: 16 points against 10. `[C4 L27]`
-31. At move 7 you have two plans: put the bishop back on g3, or take on c4 and accept doubled pawns. Judge them by the pieces, not by the pawn shape alone. `[C6 L34]`
-32. Taking on c4 gives Black the bishop pair and White doubled f-pawns, but White keeps the e-file and the bishop on d6 has no good diagonal. `[C6 L34]`
-33. The lecture says modern engines prefer White here. The bishop pair is worth less than activity and a target. `[C6 L34]`
-34. A bishop pair is a plan only for the side that can use the diagonals. When the pair has no targets, the plan is to take it off the board. `[C6 L34]`
-35. Spend your activity to force the trade. Ne4, Nxf6+ and Be4 remove both bishops and leave the light squares c6 and b7 weak. `[C6 L34]`
-36. A weak pawn is the second target. The c5 pawn falls when the rook reaches d7. `[C6 L34]`
-37. 4...Nc6 blocks the c-pawn but supports e5, and the lecture says the block is worth it. `[C6 L76]`
-38. 7...Bxc3+ gives White the bishop pair but keeps the light squares under control. `[C6 L76]`
-39. 9...a5 and 10...a4 provoke 11.Nd2, and the knight leaves e5. `[C6 L76]`
-40. 11...e5 then works, because the queen's x-ray on e5 has gone. `[C6 L76]`
-41. 15...Ne4 and 16...Nxc4 take the bishop pair away, and Black gets the light-square bishop without a counterpart. `[C6 L76]`
-42. 18...Qg5 threatens 19...Bh3, so 19.f4 is forced. `[C6 L76]`
-43. 37...Qxg2+ deflects the queen, and 38...Rxe2 collects the rook. `[C6 L76]`
-44. 17...g6 and 18...Bg7 point the dark-square bishop at b2 and a1. `[C6 L79]`
-45. 19...a5 and 20...a4 stretch the queenside before the rooks arrive. `[C6 L79]`
-46. 21...a3 damages his structure, and 22.b3 then lets 22...c4 fix the light squares. `[C6 L79]`
-47. 25...f5 and 26...fxe4 open the second long diagonal for the bishop on g7. `[C6 L79]`
-48. 26.Nc6 tries to win the exchange, and 26...Nc5 lets him do it for the rook on d8. `[C6 L79]`
-49. 32...Bb2 parks the bishop on the long diagonal and adds pressure on e4. `[C6 L79]`
-50. 38...Bd4+ wins because the knight on d7 is protected by the king. `[C6 L79]`
-51. 5.d4 and 7.cxd5 open the centre early, and the lecture says the bishops are strong in that position. `[C6 L80]`
-52. 17.e4 breaks the centre and wins a pawn, at the cost of pressure on d4. `[C6 L80]`
-53. 21.Bxc4 and 23.a3 24.Ba2 give White the light-square bishop against a bishop with no target. `[C6 L80]`
-54. 23.Nd5 and 24.Nxb6 take the dark-square bishop, so White collects the bishop pair. `[C6 L80]`
-55. 27.Bc3 puts the bishops on c3 and b1, and the battery on the b1-h7 diagonal pins the knight. `[C6 L80]`
-56. 30.Nxd4 31.Qh5 and 35.Qg4 take the open lines before Black can untangle. `[C6 L80]`
-57. 32.Bxf5 and 33.Bh7+ give up a bishop to win; 34.Rxe2 35.Qxf7 and 36.Qxg7# end it. `[C6 L80]`
+## Facing the pair
 
-## Decisions at the board
+3. WHEN YOU FACE THE PAIR: close the position. Blocked pawn chains take the bishops' range away, and in a closed position the knight is the better piece (N15, L33). AND BUILD KNIGHT OUTPOSTS: a knight that cannot be kicked sits in the middle of the bishops' board and makes their range irrelevant (L47, N16). Before anything else, fix the pawn structure: a closed chain is a positional draw offer to the bishops (N15, L32). Get the knight to the 5th/6th rank outpost early, and be willing to trade one bishop for it; the pair's main asset is exactly what you are taking away (L28, L49). `[C1 L54]`
 
-1. At move 20 White chose between 20.b4, offering the b-pawn to make the pair stand still, and 20.Nd4 or 20.Rfd1, which improve pieces and leave both pawns free to advance. The criterion is a count of the squares the pair can still use: a hanging pair is a target only once it can no longer move, so the first move against it is the one that takes its pawn breaks away. `[C4 L21]`
-2. At move 17 Black chose between 17...g5, starting a pawn attack on the wing, and 17...d4 or 17...Qe5, which move the pair or the queen. The criterion is a count of what the pair is doing where it stands: two pawns on c5 and d5 hold a bishop, a knight and two rooks on the two files, and every one of those pieces is worth more held than the pawns are worth advanced. Count the pieces your pair keeps occupied before you spend a move on moving it. `[C4 L27]`
+## Limits of the pair
 
-## Process: how to apply it
+4. The pair is not a law: two bishops without pawns to attack, or with all their own pawns on one colour, can be worse than a knight and a good pawn structure (B19, B20). And "keep it closed" is only a plan if you have a knight that can use the closed position; otherwise you have simply made your own pieces passive (L34). "Open" cuts both ways: opening the position while your king is still in the centre is one of the classic ways to lose (P6); castle first, then open. If the position is already closed with fixed pawn chains, the pair is worth much less and may be the wrong thing to keep (N15, B19). With two bishops against a bishop and a knight, opening the position is exactly the plan; with two bishops against two bishops, the exchange of one bishop can be the priority instead. `[C1 L54, P37 B18]`
 
-1. In the Berlin, take on e4 to equalise. `[C10 L90]`
-2. Take with the pawn on d4 when you want the centre. `[C10 L90]`
-3. Meet a knight on e4 with d5. `[C10 L90]`
-4. Open the centre only when your king is safe. `[C10 L90]`
-5. Give the pawn back to free a bishop. `[C10 L90]`
-6. Watch the open files when the king stays on e8. `[C10 L90]`
-7. Compare the two plans by counting activity, not by pawn shape. `[C6 L34]`
-8. Take on c4 and keep the e-file and the bishop on d3. `[C6 L34]`
-9. Bring the knight to e4 and offer the trade on f6. `[C6 L34]`
-10. Play Be4 to take the last bishop and keep the light squares. `[C6 L34]`
-11. Use the d file and the c5 pawn to win material. `[C6 L34]`
-12. Ask what a knight on c6 does for your e5 push. `[C6 L76]`
-13. Give the bishop pair if you keep the light squares. `[C6 L76]`
-14. Use a wing pawn to pull his knight off the key square. `[C6 L76]`
-15. Play the pawn break as soon as the guard has gone. `[C6 L76]`
-16. Park the bishop on the long light diagonal and take his bishops. `[C6 L76]`
-17. Start with the bishop move that aims at his weakest pawn. `[C6 L79]`
-18. Stretch his wing with the pawn that the bishop supports. `[C6 L79]`
-19. Push the pawn to the square that makes him choose between pawns. `[C6 L79]`
-20. Open the second diagonal with a pawn break. `[C6 L79]`
-21. Park the bishop on the long diagonal and take the pawns it sees. `[C6 L79]`
-22. Open the centre while your bishops still have squares. `[C6 L80]`
-23. Take the pawn only if the follow-up hits his centre. `[C6 L80]`
-24. Trade your bad bishop for his good one. `[C6 L80]`
-25. Put the bishops on the diagonals that point at his king. `[C6 L80]`
-26. Improve the king with a small move before the forcing line. `[C6 L80]`
+## A game: the Berlin (course 10, lecture 90)
 
-## Tips
+5. 3.Bb5 Nf6 4.0-0 is the Berlin. The lecture says 4...Nxe4 is about equal (equal, not a win), and it is the line Kramnik used to hold Kasparov; in the Berlin take on e4 to equalise. When Black takes with the knight on d4, White gets the bishop pair and the knight leaves the board; the lecture gives 4...exd4 as the calmer recapture (take with the pawn on d4 when you want the centre). In the modern line 5...Nxe4 6.d5 pushed the knight away and opened the c1 bishop (d5 pushes an intrusive knight; meet a knight on e4 with d5: his knight stands on e4, play d5). 7.Bd3 Nf6 8.dxc6 e4 opened the centre while the black king was still on e8 (e4 opens the centre for White). 9.Re1 d5 10.Be2 exf3 gave the pawn back to free the bishop, but the king stayed in the centre (you are cramped: give the pawn back; give the pawn back to free a bishop). 11.cxb7 Bxb7 12.Bb5# showed the price: the open lines reach a king that never castled. Open the centre only when your king is safe (do not open the centre with the king on e8); watch the open files when the king stays on e8; a king on e8 is a target; open lines punish an uncastled king; when his king stays in the centre, open the lines. You play the Berlin: take on e4. Limit: the lecture says the Berlin is equal with best play, so the fault in the game was king safety, not the opening; Kramnik showed the defence is sound for Black. The Berlin is equal with best play. `[C10 L90]`
 
-1. 4...Nxe4 is equal, not a win. `[C10 L90]`
-2. d5 pushes the knight from e4. `[C10 L90]`
-3. e4 opens the centre for White. `[C10 L90]`
-4. A king on e8 is a target. `[C10 L90]`
-5. 7.Bxc4 Nxf4 8.exf4 gives Black the bishop pair and White the e-file. `[C6 L34]`
-6. 15.Ne4 Rfd8 16.Nxf6+ Qxf6 17.Be4 trades both bishops. `[C6 L34]`
-7. 18...c5 19.Ne5 puts the knight on the square the pawns left. `[C6 L34]`
-8. 20...Bc5 was the losing move. The lecture says 20...Bxe5 held the game. `[C6 L34]`
-9. 24.g4 wins the queen or the exchange: 24...Rxd7 25.Nxd7 Qg6 26.Nxb8. `[C6 L34]`
-10. 11.Nd2 was the mistake; the lecture says 11.b4 holds. `[C6 L76]`
-11. 18...Qg5 threatens Bh3 and forces f4. `[C6 L76]`
-12. 25.Be5 drops a pawn to 25...f6. `[C6 L76]`
-13. 37...Qxg2+ is the point of the pressure; do not take the bishop first. `[C6 L76]`
-14. 21...a3 is the point of 20...a4. `[C6 L79]`
-15. 22...c4 fixes the squares his light-square bishop cannot cover. `[C6 L79]`
-16. 33...Nd3 was stronger than 33...Bxd5, says the lecture. `[C6 L79]`
-17. 38...Bd4+ ends the game because the knight on d7 is immune. `[C6 L79]`
-18. 19.Nxe4 regains the pawn; the lecture says Black's pressure never arrives. `[C6 L80]`
-19. 24.Nxb6 axb6 puts the bishop pair beyond reach for Black. `[C6 L80]`
-20. 27.Bc3 is the mini plan: both bishops on the b1-h7 diagonal. `[C6 L80]`
-21. 33.Bh7+ wins because 33...Kxh7 34.Rxe2 takes the queen. `[C6 L80]`
+## A game: counting the pair's pawn breaks (course 4, lecture 21)
 
-## When to use it
+6. At move 20 White chose between 20.b4, offering the b-pawn to make the pair stand still, and 20.Nd4 or 20.Rfd1, which improve pieces and leave both pawns free to advance. The criterion is a count of the squares the pair can still use: a hanging pair is a target only once it can no longer move, so the first move against it is the one that takes its pawn breaks away. COUNT THE BREAKS BEFORE THE TARGETS: at move 20 Black's c-pawn could go to c4 and his d-pawn was held by White's bishop on d3, so the pair had one move left between them; 20.b4 asked the question immediately. THE PAWN YOU OFFER IS THE ONE THAT DOES NOT MATTER: 20.b4 offered a pawn on b2 that no piece of Black's could attack; 20...c4 declined it and fixed the c-pawn on the fourth rank, where it could never take anything again. THE PAIR BECOMES ONE PAWN AND ONE HOLE: after 21.Nd4 Qg6 22.Bxe4 the central pair was gone, the d5 pawn stood alone behind the c4 pawn, and the knight on d4 had the e6 and f5 squares. THE COUNT MOVES TO THE PIECE THAT WAS DEFENDING: 22.Bxe4 Qxe4 took the knight on e4 and left Black with a queen on e4 and a bishop on b7 for two rooks and a queen: 31 points against 28 before 23.b5. THE FIXED PAWN IS THEN THE ONLY TARGET: 23.b5 Qg6 24.Qe7 Qb6 25.a4 Re8 26.Qb4 a5 27.Qc3 and 30.Rfd1 31.Rd4 put both rooks on the d-file and the queen on c3, and the c4 pawn had four attackers and no defender that could reach it. THE COUNT AT THE END: 38.Rc1 Qxa4 39.Rxc4 took the pawn the b4 push had fixed on move 20, and 48.h3 left White a rook and a pawn up. Use: when his pair can still advance, play the pawn move that takes its break away before you start counting attackers on the pawns; offer a pawn he cannot attack (if no piece of his covers the square your pawn stands on, the offer costs nothing and the answer tells you which pawn he intends to keep); when one pawn of the pair advances past the other, count the squares the advanced one no longer covers, that is where your knight goes; with a fixed pawn, count your attackers and his defenders on its square before you double anything, four against none is the point to take. Limit: the push is wrong when his pair is not fixed; if his d-pawn can take on c4 or his c-pawn can take on b4, the offer opens the position for his bishops and gives him the squares you wanted, so count his pawn captures before you offer the pawn. `[C4 L21]`
 
-1. Own the pair: open the position, put pawns on the opposite colour to your bishops, and play on both wings - the pair wins by width (B18 [→U144], P9 [→U168]). `[C1 L54]`
-2. Own the pair against B+N: trade the bishop he defends with least, and attack the knight's support squares rather than the knight (L37 [→U042], L40 [→U153]). `[C1 L54]`
-3. Face the pair: before anything else, fix the pawn structure. A closed chain is a positional draw offer to the bishops (N15 [→U143], L32 [→U161]). `[C1 L54]`
-4. Face the pair: get the knight to the 5th/6th rank outpost early, and be willing to trade one bishop for it - the pair's main asset is exactly what you are taking away (L28 [→U157], L49 [→U146]). `[C1 L54]`
-5. With the bishop pair: exchange pawns, open files and diagonals, and do not give up material for it. "You will see the magic" - the conversion is slow pressure on everything at once, not a tactic. `[P37 B18]`
-6. Keep the bishops far from the enemy pawns, not in front of them; a bishop behind its own pawn chain on g2 is perfectly safe. `[P37 B18]`
-7. You play the Berlin: take on e4. `[C10 L90]`
-8. His knight stands on e4: play d5. `[C10 L90]`
-9. You are cramped: give the pawn back. `[C10 L90]`
-10. His king stays in the centre: open the lines. `[C10 L90]`
-11. When his pair can still advance, play the pawn move that takes its break away before you start counting attackers on the pawns. `[C4 L21]`
-12. Offer a pawn he cannot attack: if no piece of his covers the square your pawn stands on, the offer costs nothing and the answer tells you which pawn he intends to keep. `[C4 L21]`
-13. When one pawn of the pair advances past the other, count the squares the advanced one no longer covers; that is where your knight goes. `[C4 L21]`
-14. With a fixed pawn, count your attackers and his defenders on its square before you double anything; four against none is the point to take. `[C4 L21]`
-15. Count the pieces your pair holds on the c- and d-files before you think of pushing either pawn; a pawn tying down two rooks works harder than a pawn that advances. `[C4 L27]`
-16. When you do attack the wing, count the squares each push takes from his knights: g5 took f4 and h4, and g4 took f3 and h3. `[C4 L27]`
-17. Put the rook on the file the wing pawn opens before you push the pawn further; Rh8 arrived while the h-pawn was still on h5. `[C4 L27]`
-18. Move a pawn of the pair only when it hits something: 31...c4 came when the bishop on c5 had a knight on e3 to attack. `[C4 L27]`
-19. When his bishop pair has no open diagonal. `[C6 L34]`
-20. When you have a half-open file and he has a weak pawn on it. `[C6 L34]`
-21. When the trade leaves you a knight against a bishop with weak squares. `[C6 L34]`
-22. When your knight can sit on c6 and still support e5. `[C6 L76]`
-23. When his bishop pair has no squares and your bishop has a diagonal. `[C6 L76]`
-24. When his king stands on the same light diagonal as your bishop. `[C6 L76]`
-25. When you have both bishops and his queenside pawns are loose. `[C6 L79]`
-26. When a wing pawn can be stretched without weakening your king. `[C6 L79]`
-27. When your bishop has a long diagonal and his king has no cover. `[C6 L79]`
-28. When the centre opens and you have both bishops. `[C6 L80]`
-29. When his bishop has no diagonal and yours has two. `[C6 L80]`
-30. When a small king move improves your position before the tactics. `[C6 L80]`
+## A game: holding the pair with a pawn duo (course 4, lecture 27)
 
-## Limits, exceptions and contrary cases
+7. At move 17 Black chose between 17...g5, starting a pawn attack on the wing, and 17...d4 or 17...Qe5, which move the pair or the queen. The criterion is a count of what the pair is doing where it stands: two pawns on c5 and d5 hold a bishop, a knight and two rooks on the two files, and every one of those pieces is worth more held than the pawns are worth advanced; count the pieces your pair keeps occupied before you spend a move on moving it. COUNT THE PIECES THE PAIR HOLDS: on c5 and d5 the two pawns faced White's bishop on d3, his knight on c3 and both rooks on c1 and d1, and from move 15 to move 39 not one of those pieces crossed to the kingside (a pawn tying down two rooks works harder than a pawn that advances). THE FIRST WING PUSH TAKES SQUARES FROM HIS KNIGHTS: 17...g5 18.Bg3 Rfd8 19.Nd2 Nxg3 20.hxg3 g4 took f3 and h3 away from White's knights and left his g3 pawn as a target on the file the rook was opening (when you do attack the wing, count the squares each push takes from his knights: g5 took f4 and h4, and g4 took f3 and h3). THE ROOK AND QUEEN FOLLOW THE PAWN: 24...h5 25.Nf4 Rh8 26.Qe2 h4 27.Nf1 Bd6 28.Bd3 Qg5 29.Qd2 Qh6: the rook went to h8 and the queen to h6 behind the h-pawn, while the bishop took d6 and looked at the e5 and f4 squares the knights wanted (put the rook on the file the wing pawn opens before you push the pawn further; Rh8 arrived while the h-pawn was still on h5). THE TRADE ON g3 OPENS THE FILE HE ATTACKS ON: 30.e4 hxg3 31.fxg3 took White's f-pawn off f2, so the h-file stood open with Black's rook on h8 and the square in front of the king empty. THE BREAK COMES AFTER THE ATTACK IS READY: 31...c4 32.Bb1 Rae8 33.Ne3 Bc5 34.Kf2 Rxe4: the c-pawn moved only on move 31, and the bishop on c5 hit the knight on e3 that the f-pawn had uncovered (move a pawn of the pair only when it hits something). THE COUNT AT THE END: 34...Rxe4 35.Rh1 Qxh1 36.Rxh1 Rxh1 37.Bc2 Bxe3+ 38.Qxe3 Rf1+ 39.Kxf1 Rxe3 left Black a rook, a bishop, a knight and five pawns against a bishop, a knight and four pawns: 16 points against 10. Use: count the pieces your pair holds on the c- and d-files before you think of pushing either pawn. Limit: holding the pair is wrong when he can take it; if his bishop on d3 reaches h7, or his knight can come to b5 and e6, the pawns are targets and every tempo you spend on the wing costs you one of them, so count his attackers on c5 and d5 before you commit to standing still. `[C4 L27]`
 
-1. The pair is not a law: two bishops without pawns to attack, or with all their own pawns on one colour, can be worse than a knight and a good pawn structure (B19 [→U145], B20 [→U147]). And "keep it closed" is only a plan if you have a knight that can use the closed position - otherwise you have simply made your own pieces passive (L34 [→U229]). `[C1 L54]`
-2. "Open" cuts both ways: opening the position while your king is still in the centre is one of the classic ways to lose (P6). Castle first, then open. `[P37 B18]`
-3. If the position is already closed with fixed pawn chains, the pair is worth much less and may be the wrong thing to keep (N15, B19). `[P37 B18]`
-4. With two bishops against a bishop and a knight, opening the position is exactly the plan; with two bishops against two bishops, the exchange of one bishop can be the priority instead. `[P37 B18]`
-5. The lecture says the Berlin is equal with best play, so the fault in the game was king safety, not the opening. Kramnik showed the defence is sound for Black. `[C10 L90]`
-6. The push is wrong when his pair is not fixed. If his d-pawn can take on c4 or his c-pawn can take on b4, the offer opens the position for his bishops and gives him the squares you wanted. Count his pawn captures before you offer the pawn. `[C4 L21]`
-7. Holding the pair is wrong when he can take it. If his bishop on d3 reaches h7, or his knight can come to b5 and e6, the pawns are targets and every tempo you spend on the wing costs you one of them. Count his attackers on c5 and d5 before you commit to standing still. `[C4 L27]`
-8. The doubled pawns are a real cost. If his bishop pair has open diagonals and your e-file stays closed, Bxc4 leaves you a bad structure and no target, and the retreat with Bg3 is the better plan. `[C6 L34]`
-9. A knight on c6 is bad when the c-pawn needs the square. If your plan needs c5 and the knight blocks it, the gain on e5 does not pay, and the knight becomes a target on the open file. `[C6 L76]`
-10. Stretching the wing is slow. If his centre is free to move and your own king is still in the middle, a5 and a4 let him open the position while your pieces stand on the edge. `[C6 L79]`
-11. The bishop pair is only strong in an open position. If the centre is closed and his knights have good squares, the two bishops have nothing to look at, and the pawn you gave for them is a real loss. `[C6 L80]`
+## A game: giving the pair for activity (course 6, lecture 34)
+
+8. At move 7 you have two plans: put the bishop back on g3, or take on c4 and accept doubled pawns. Judge them by the pieces, not by the pawn shape alone: compare the two plans by counting activity. Taking on c4 gives Black the bishop pair and White doubled f-pawns, but White keeps the e-file and the bishop on d6 has no good diagonal (take on c4 and keep the e-file and the bishop on d3; 7.Bxc4 Nxf4 8.exf4 gives Black the bishop pair and White the e-file). The lecture says modern engines prefer White here: the bishop pair is worth less than activity and a target. A bishop pair is a plan only for the side that can use the diagonals; when the pair has no targets, the plan is to take it off the board. Spend your activity to force the trade: Ne4, Nxf6+ and Be4 remove both bishops and leave the light squares c6 and b7 weak (bring the knight to e4 and offer the trade on f6; play Be4 to take the last bishop and keep the light squares; 15.Ne4 Rfd8 16.Nxf6+ Qxf6 17.Be4 trades both bishops). A weak pawn is the second target: the c5 pawn falls when the rook reaches d7 (use the d file and the c5 pawn to win material). 18...c5 19.Ne5 puts the knight on the square the pawns left. 20...Bc5 was the losing move; the lecture says 20...Bxe5 held the game. 24.g4 wins the queen or the exchange: 24...Rxd7 25.Nxd7 Qg6 26.Nxb8. Use: when his bishop pair has no open diagonal; when you have a half-open file and he has a weak pawn on it; when the trade leaves you a knight against a bishop with weak squares. Limit: the doubled pawns are a real cost; if his bishop pair has open diagonals and your e-file stays closed, Bxc4 leaves you a bad structure and no target, and the retreat with Bg3 is the better plan. `[C6 L34]`
+
+## A game: giving the pair but keeping the light squares (course 6, lecture 76)
+
+9. 4...Nc6 blocks the c-pawn but supports e5, and the lecture says the block is worth it (ask what a knight on c6 does for your e5 push). 7...Bxc3+ gives White the bishop pair but keeps the light squares under control (give the bishop pair if you keep the light squares). 9...a5 and 10...a4 provoke 11.Nd2, and the knight leaves e5 (use a wing pawn to pull his knight off the key square); 11.Nd2 was the mistake, the lecture says 11.b4 holds. 11...e5 then works, because the queen's x-ray on e5 has gone (play the pawn break as soon as the guard has gone). 15...Ne4 and 16...Nxc4 take the bishop pair away, and Black gets the light-square bishop without a counterpart (park the bishop on the long light diagonal and take his bishops). 18...Qg5 threatens 19...Bh3 (Bh3 and forces f4), so 19.f4 is forced. 25.Be5 drops a pawn to 25...f6. 37...Qxg2+ deflects the queen, and 38...Rxe2 collects the rook; 37...Qxg2+ is the point of the pressure, do not take the bishop first. Use: when your knight can sit on c6 and still support e5; when his bishop pair has no squares and your bishop has a diagonal; when his king stands on the same light diagonal as your bishop. Limit: a knight on c6 is bad when the c-pawn needs the square; if your plan needs c5 and the knight blocks it, the gain on e5 does not pay, and the knight becomes a target on the open file. `[C6 L76]`
+
+## A game: the pair stretching the wing (course 6, lecture 79)
+
+10. 17...g6 and 18...Bg7 point the dark-square bishop at b2 and a1 (start with the bishop move that aims at his weakest pawn). 19...a5 and 20...a4 stretch the queenside before the rooks arrive (stretch his wing with the pawn that the bishop supports). 21...a3 damages his structure (it is the point of 20...a4), and 22.b3 then lets 22...c4 fix the light squares (22...c4 fixes the squares his light-square bishop cannot cover; push the pawn to the square that makes him choose between pawns). 25...f5 and 26...fxe4 open the second long diagonal for the bishop on g7 (open the second diagonal with a pawn break). 26.Nc6 tries to win the exchange, and 26...Nc5 lets him do it for the rook on d8. 32...Bb2 parks the bishop on the long diagonal and adds pressure on e4 (park the bishop on the long diagonal and take the pawns it sees). 33...Nd3 was stronger than 33...Bxd5, says the lecture. 38...Bd4+ wins because the knight on d7 is protected by the king, so it ends the game because the knight on d7 is immune. Use: when you have both bishops and his queenside pawns are loose; when a wing pawn can be stretched without weakening your king; when your bishop has a long diagonal and his king has no cover. Limit: stretching the wing is slow; if his centre is free to move and your own king is still in the middle, a5 and a4 let him open the position while your pieces stand on the edge. `[C6 L79]`
+
+## A game: the pair with an open centre (course 6, lecture 80)
+
+11. 5.d4 and 7.cxd5 open the centre early, and the lecture says the bishops are strong in that position (open the centre while your bishops still have squares). 17.e4 breaks the centre and wins a pawn, at the cost of pressure on d4 (take the pawn only if the follow-up hits his centre). 19.Nxe4 regains the pawn; the lecture says Black's pressure never arrives. 21.Bxc4 and 23.a3 24.Ba2 give White the light-square bishop against a bishop with no target (trade your bad bishop for his good one). 23.Nd5 and 24.Nxb6 take the dark-square bishop, so White collects the bishop pair; 24.Nxb6 axb6 puts the bishop pair beyond reach for Black. 27.Bc3 puts the bishops on c3 and b1, and the battery on the b1-h7 diagonal pins the knight; 27.Bc3 is the mini plan, both bishops on the b1-h7 diagonal (put the bishops on the diagonals that point at his king). 30.Nxd4 31.Qh5 and 35.Qg4 take the open lines before Black can untangle (improve the king with a small move before the forcing line). 32.Bxf5 and 33.Bh7+ give up a bishop to win; 33.Bh7+ wins because 33...Kxh7 34.Rxe2 takes the queen; 34.Rxe2 35.Qxf7 and 36.Qxg7# end it. Use: when the centre opens and you have both bishops; when his bishop has no diagonal and yours has two; when a small king move improves your position before the tactics. Limit: the bishop pair is only strong in an open position; if the centre is closed and his knights have good squares, the two bishops have nothing to look at, and the pawn you gave for them is a real loss. `[C6 L80]`
 
 ## Examples
 

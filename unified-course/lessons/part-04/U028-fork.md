@@ -8,274 +8,68 @@
 
 **Merges 11 source lessons:** C1 L78 *The Knight Fork: Two Targets, One Jump*; C12 L21 *The Fork: One Piece, Two Targets*; C12 L22 *The Check Fork Beats The Quiet Fork*; C12 L23 *The Triple Fork: Three Pieces At Once*; C12 L24 *The Fork The Enemy Cannot Stop*; C12 L25 *Deliver The Knight With A Check*; C12 L28 *Find The Forking Piece Yourself*; C5 L81 *The Fork*; C4 L73 *Fork The Queen And Rook With Nd7*; C8 L121 *The Fork That Frees The Rook*; C8 L142 *One Check, One Fork*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The checking fork is the one that wins. `[C1 L78]`
-- The fork square must be safe. `[C1 L78]`
-- A pinned pawn cannot take your knight. `[C1 L78]`
-- Same colour only. `[C1 L78]`
-- A fork is one piece attacking two or more pieces at once. `[C12 L21]`
-- The second piece is the profit. `[C12 L21]`
-- A fork that starts with a check is absolute. `[C12 L21]`
-- A fork without a check is relative. `[C12 L21]`
-- The knight is the usual forker. `[C12 L21]`
-- The fancy names are optional. `[C12 L21]`
-- An absolute fork is stronger than a relative one. `[C12 L22]`
-- A relative fork gives the enemy a free move. `[C12 L22]`
-- The same piece often has two forks. `[C12 L22]`
-- A fork can leave your own king open. `[C12 L22]`
-- A move with tempo can save the piece. `[C12 L22]`
-- Count the whole trade. `[C12 L22]`
-- A triple fork attacks three pieces with one move. `[C12 L23]`
-- It does not need a check. `[C12 L23]`
-- Count the squares your knight reaches. `[C12 L23]`
-- Any three pieces will do. `[C12 L23]`
-- One move can save one piece. `[C12 L23]`
-- An unstoppable fork is a threat, not a move. `[C12 L24]`
-- To stop it, the enemy must control the forking square. `[C12 L24]`
-- Three pieces make it unstoppable. `[C12 L24]`
-- The quiet move must be safe. `[C12 L24]`
-- The route can take two moves. `[C12 L24]`
-- Count the defenders by their reach, not their value. `[C12 L24]`
-- Most forks are not there yet. `[C12 L25]`
-- A check buys the tempo. `[C12 L25]`
-- The king's answer does not matter. `[C12 L25]`
-- The forking square must be free of guards. `[C12 L25]`
-- A defence saves only part. `[C12 L25]`
-- A free pawn is not always the best move. `[C12 L25]`
-- The lesson hides the piece on purpose. `[C12 L28]`
-- Start from the loose pieces. `[C12 L28]`
-- A piece behind a pawn is half a fork. `[C12 L28]`
-- A check is the easiest tempo. `[C12 L28]`
-- A sacrifice can drag a piece to the forking square. `[C12 L28]`
-- The first idea is often not the best. `[C12 L28]`
-- A fork attacks two or more targets with one piece. `[C5 L81]`
-- The knight is the best forker. `[C5 L81]`
-- A check is a free target. `[C5 L81]`
-- The fork often needs a preparing move. `[C5 L81]`
-- The squares are what matter. `[C5 L81]`
-- The opponent has one move. `[C5 L81]`
-- A fork on two loose pieces is free money. `[C5 L81]`
-- The escape squares are covered. `[C4 L73]`
-- The knight takes the rook. `[C4 L73]`
-- The queen is traded. `[C4 L73]`
+## What a fork is
 
-## The concept, point by point
+1. A fork is one piece attacking two or more enemy pieces (targets) at once with one move. That is the whole definition, and it is the simplest tactic in the book: you need no line and no pin, because the opponent has only one move and can save only one piece, so the second piece is the profit. A fork on two loose pieces is free money, since loose pieces give forks. `[C12 L21, C5 L81]`
+2. The knight is the usual and best forker, and course 1 treats the knight fork as a module of its own because the knight's jump is the hardest move in chess to see. Its move cannot be blocked, it is easy to miss, and it hits squares no other piece can attack together, even two pieces that stand far apart. A knight forks only two pieces standing on the same colour square; on opposite colours no knight fork exists. Other pieces fork as well: a queen or a rook forking on a rank needs one empty square between the two targets, or the targets defend each other. `[C1 L78, C12 L21, C5 L81, C12 L28]`
+3. A fork that starts with a check is absolute and is the one that wins. The king must answer the check, so a check is a free target and the second piece is lost without a reply. A fork without a check is relative: it still wins, because two attacked pieces cannot both move in one turn, but it gives the enemy a free move, and if he moves one attacked piece with a threat of his own the fork wins nothing. So an absolute fork is stronger than a relative one, and a fork forces one reply. `[C1 L78, C12 L21, C5 L81, C12 L22, C8 L121]`
+4. The names are optional. A fork of king and queen is the royal fork (the fork square must simply be a knight's move from both), and a fork on queen and rook is the family fork; you do not need to remember them, because royal and family are names, not extra tactics. A check that attacks the queen is a fork. `[C1 L78, C12 L21, C8 L142]`
+5. A triple fork attacks three pieces with one move. It is the same tactic with a longer list of targets, any three pieces will do (two rooks and a queen, or two rooks and a bishop), and it does not need a check: one move can save only one piece, so the enemy saves the dearest and loses the next one, and a quiet triple fork almost always wins material. Count the squares your knight reaches: three enemy pieces on those eight squares is the sign to look for; name each target, and three names is a win. `[C12 L23, C5 L81]`
 
-1. lecture treats it as a module of its own because the knight's jump is the hardest move in chess to see. `[C1 L78]`
-2. THE FORK IS A DOUBLE ATTACK BY THE KNIGHT, and its strength is that the knight can attack squares no other piece can attack together (L8 [→U009], L77 [→U027]). `[C1 L78]`
-3. THE CHECKING FORK IS THE ONE THAT WINS. When one target is the king he must answer the check, and the other target falls next move (L9 [→U010]). `[C1 L78]`
-4. THE ROYAL FORK is king and queen: the fork square must simply be a knight's move from both (L77 [→U027]). `[C1 L78]`
-5. THE FORK SQUARE MUST BE SAFE. Before the jump, count what attacks that square - and if his pieces control it, REMOVE THEM: deflect the defender, sacrifice to lure it away, or pin the piece that guards the square (L37 [→U042], L79 [→U040], L75 [→U031]). `[C1 L78]`
-6. THE CHAIN: after he recaptures, the recapturing knight can fork again - one fork buys another, and the second one is the one that wins material (L38 [→U045]). `[C1 L78]`
-7. A PINNED PAWN CANNOT TAKE YOUR KNIGHT. Forks against pinned pawns are free, which is why the pin work of L75 [→U031] comes first in this module (L75 [→U031], L33 [→U162]). `[C1 L78]`
-8. THE LURE: a sacrifice that forces his king or queen onto a square where the fork exists wins a queen for a rook or a bishop (L41 [→U155], L28 [→U157] point 7). `[C1 L78]`
-9. SAME COLOUR ONLY: a knight forks two pieces standing on the same colour square. On opposite colours no fork exists (L8 [→U009]). `[C1 L78]`
-10. BROKEN FORK: when forked, look for a check with one of the two pieces before you give one up (L27 [→U105]). `[C1 L78]`
-11. A FORK IS ONE PIECE ATTACKING TWO OR MORE PIECES AT ONCE. That is the whole definition, and it is the simplest tactic in the book. `[C12 L21]`
-12. THE SECOND PIECE IS THE PROFIT. You need no line and no pin: the enemy can save one piece and must lose the other. `[C12 L21]`
-13. A FORK THAT STARTS WITH A CHECK IS ABSOLUTE. The check must be answered, so the second piece is lost without a reply. `[C12 L21]`
-14. A FORK WITHOUT A CHECK IS RELATIVE. It still wins, because two attacked pieces cannot both move in one turn. `[C12 L21]`
-15. THE KNIGHT IS THE USUAL FORKER. Its move is easy to miss, and it can hit two pieces that stand far apart. Other pieces fork as well. `[C12 L21]`
-16. THE FANCY NAMES ARE OPTIONAL. A fork on a queen and a rook is called a family fork, one on a king and a queen a royal fork. The transcript says you do not need to remember them. `[C12 L21]`
-17. AN ABSOLUTE FORK IS STRONGER THAN A RELATIVE ONE. The check forces a king move, so the second piece cannot be saved. `[C12 L22]`
-18. A RELATIVE FORK GIVES THE ENEMY A FREE MOVE. He may move one attacked piece with a threat of his own, and the fork then wins nothing. `[C12 L22]`
-19. THE SAME PIECE OFTEN HAS TWO FORKS. Compare them before you move, and play the one that gives check. `[C12 L22]`
-20. A FORK CAN LEAVE YOUR OWN KING OPEN. The knight e3 was holding the e-file; moving it to d5 let the rook e7 in for mate. `[C12 L22]`
-21. A MOVE WITH TEMPO CAN SAVE THE PIECE. In the second board the queen leaves the fork and attacks the white queen in the same move. `[C12 L22]`
-22. COUNT THE WHOLE TRADE. Taking the rook looks good until the enemy takes your queen with the move he gained. `[C12 L22]`
-23. A TRIPLE FORK ATTACKS THREE PIECES WITH ONE MOVE. It is the same tactic as the fork, with a longer list of targets. `[C12 L23]`
-24. IT DOES NOT NEED A CHECK. With three pieces attacked, one free move is not enough for the enemy to save them all. `[C12 L23]`
-25. COUNT THE SQUARES YOUR KNIGHT REACHES. Three enemy pieces on those eight squares is the sign to look for. `[C12 L23]`
-26. ANY THREE PIECES WILL DO. Two rooks and a queen in the first board, two rooks and a bishop in the second: the fork wins one of them. `[C12 L23]`
-27. ONE MOVE CAN SAVE ONE PIECE. The enemy saves the dearest and loses the next one, so the fork almost always wins material. `[C12 L23]`
-28. THE FORKING SQUARE MUST BE SAFE. An attacked square turns the triple fork into a lost knight. `[C12 L23]`
-29. AN UNSTOPPABLE FORK IS A THREAT, NOT A MOVE. You play a quiet move that threatens the fork, and the enemy cannot prevent it. `[C12 L24]`
-30. TO STOP IT, THE ENEMY MUST CONTROL THE FORKING SQUARE. When no piece can reach that square, the fork will happen. `[C12 L24]`
-31. THREE PIECES MAKE IT UNSTOPPABLE. One move cannot save three pieces, and the same move would have to cover the square as well. `[C12 L24]`
-32. THE QUIET MOVE MUST BE SAFE. In the first board the knight f4 is guarded by the queen f3, so taking it costs black a queen. `[C12 L24]`
-33. THE ROUTE CAN TAKE TWO MOVES. A knight on d1 or on h2 reaches the forking square only through e3 or f3. `[C12 L24]`
-34. COUNT THE DEFENDERS BY THEIR REACH, NOT THEIR VALUE. The queen, the rooks and the knight in the first board all fail to reach e6. `[C12 L24]`
-35. MOST FORKS ARE NOT THERE YET. You have to bring the knight to the forking square, and the best route is through a check. `[C12 L25]`
-36. A CHECK BUYS THE TEMPO. The enemy must answer the check with his king, so the knight makes its forking move on the next turn. `[C12 L25]`
-37. THE KING'S ANSWER DOES NOT MATTER. Whichever square the king takes, the fork still comes with the next move. `[C12 L25]`
-38. THE FORKING SQUARE MUST BE FREE OF GUARDS. In the second board no black piece covers e4, so the knight is safe when it lands there. `[C12 L25]`
-39. A DEFENCE SAVES ONLY PART. When the rooks defend each other, the fork still wins the exchange. `[C12 L25]`
-40. A FREE PAWN IS NOT ALWAYS THE BEST MOVE. Taking the pawn e5 wins a pawn; the fork wins a rook. `[C12 L25]`
-41. THE LESSON HIDES THE PIECE ON PURPOSE. Nobody will tell you in a game that the fork is with a knight; you must find the piece yourself. `[C12 L28]`
-42. START FROM THE LOOSE PIECES. Two enemy pieces that nothing defends are the first thing to look for, then ask which of your pieces can hit both. `[C12 L28]`
-43. A PIECE BEHIND A PAWN IS HALF A FORK. A rook, a bishop or a knight on the right line needs one move to reach the forking square. `[C12 L28]`
-44. A CHECK IS THE EASIEST TEMPO. A fork with check cannot be parried by moving one of the two pieces. `[C12 L28]`
-45. A SACRIFICE CAN DRAG A PIECE TO THE FORKING SQUARE. The transcript calls this a decoy: the enemy king or queen is invited to the square you need. `[C12 L28]`
-46. THE FIRST IDEA IS OFTEN NOT THE BEST. In the transcript a rook check first spoils the fork, and the pawn push first wins. `[C12 L28]`
-47. A FORK ATTACKS TWO OR MORE TARGETS WITH ONE PIECE. He can save only one. `[C5 L81]`
-48. THE KNIGHT IS THE BEST FORKER. Its move cannot be blocked and it hits squares no other piece reaches. `[C5 L81]`
-49. A CHECK IS A FREE TARGET. The king must answer, so the fork always wins the second piece. `[C5 L81]`
-50. THE FORK OFTEN NEEDS A PREPARING MOVE. Something must first go to a bad square or leave the line. `[C5 L81]`
-51. THE SQUARES ARE WHAT MATTER. Count the squares the forking piece attacks before the move. `[C5 L81]`
-52. THE OPPONENT HAS ONE MOVE. That is the whole reason the fork works. `[C5 L81]`
-53. A FORK ON TWO LOOSE PIECES IS FREE MONEY. Loose pieces give forks. `[C5 L81]`
-54. THE KNIGHT ON d7 HITS b6 AND b8. 20.Nd7 attacks the queen on b6 and the rook on b8; the rook on a8 is won after the queen falls. `[C4 L73]`
-55. THE ESCAPE SQUARES ARE COVERED. The knight covers b6, b8, c5, e5, f6 and f8; the queen cannot go to c5. `[C4 L73]`
-56. b4 DOES NOT WIN THE KNIGHT. 20...b4 attacks the queen on a3, but 21.Nxb6 wins the queen first. `[C4 L73]`
-57. THE KNIGHT TAKES THE ROOK. 21...bxa3 22.Nxa8 wins the rook on a8 and leaves Black a rook down. `[C4 L73]`
-58. THE QUEEN IS TRADED. 21...bxa3 takes the queen on a3, but 22.Nxa8 wins the rook; White is a rook up. `[C4 L73]`
-59. IF THE QUEEN HAS c5, KEEP THE KNIGHT. 20.Nc4 Qc5 keeps the queen on the board and the knight active on c4; White has no forced win. `[C4 L73]`
-60. The queen check on h7 failed at once: the king went to e7, and the queen was chased away. `[C8 L121]`
-61. The knight check on d7 was the move. It forked the king and the queen, so the reply was forced. `[C8 L121]`
-62. The knight move also freed the rook's file to e8, so the rook had access to the eighth rank. `[C8 L121]`
-63. It locked the king out of e7 at the same time. Two of the letters worked in one move. `[C8 L121]`
-64. The queen check on h8 was then mate. `[C8 L121]`
-65. So look at what a fork frees, not only at the piece it wins. `[C8 L121]`
-66. One check was on the list, and later a second one was found. It is easy to miss a check, so look twice. `[C8 L142]`
-67. The knight check on e6 was the one. It attacked the king and the queen at the same time. `[C8 L142]`
-68. The king moved, and the queen was taken. That is the weakness of the last move used up in one line. `[C8 L142]`
-69. The rook capture on h7 was the other check. It opened a file, but the defender had h8 and g8, and the queen guarded h7. So it was dropped. `[C8 L142]`
-70. Two checks can look alike and only one can be used. Order them by the spice you can use. `[C8 L142]`
-71. A check that is also a fork beats a check that only opens a file. `[C8 L142]`
+## Making the fork safe and worth it
 
-## Decisions at the board
+6. The fork square must be safe, because the squares are what matter. Before the jump count what attacks that square, and count the squares the forking piece attacks before the move. A fork is worth nothing if the enemy can take the forking piece: a knight that lands on a "fork square" his bishop or pawn controls is just a lost knight, an attacked square turns even a triple fork into a lost knight, and a pawn that guards the forking square makes the fork empty. The square comes first, the fork second. (A knight fork is quiet in the sense that it needs no other piece to guard the knight when nothing attacks the square.) `[C1 L78, C12 L21, C12 L23, C5 L81, C12 L28, C12 L25]`
+7. If his pieces control the fork square, remove them: list the defenders of the fork square and remove the cheapest one that matters - deflect the defender, sacrifice to lure it away, or pin the piece that guards the square. A pawn that controls the square is usually the whole problem. A pinned pawn cannot take your knight, so forks against pinned pawns are free, which is why pin work comes before the fork module. `[C1 L78]`
+8. Count what each target is worth and what defends it. A fork of two defended pieces is a wasted move, and three small pieces still leave you short if the knight is lost. When the targets defend each other (two rooks), a defence saves only part and the fork still wins the exchange: rook for knight is a win too, because the exchange counts as material. `[C1 L78, C12 L23, C12 L25, C12 L21]`
+9. Prefer forks that come with check, then forks that win a rook for nothing, then forks that win an exchange, in that order. The same piece often has two forks; two forks on one board are not equal, so compare them before you move and play the one that gives check. A free pawn is not always the best move either: taking the pawn on e5 wins a pawn, the fork wins a rook, so a knight check that heads for the fork beats taking a free pawn. `[C1 L78, C12 L22, C12 L25]`
+10. Count the whole trade, including your own king. A fork can leave your own king open: the knight on e3 was holding the e-file, and moving it to d5 let the rook in on e7 for mate, so a knight that leaves a file can open a mate on your own king. Taking the rook looks good until the enemy takes your queen with the move he gained, and a move with tempo can save the attacked piece - in the second board of course 12 the queen leaves the fork and attacks the white queen in the same move. Win the exchange back with a check, not with a slow move. `[C12 L22]`
+11. The check fork can also be the wrong move when its square is not safe or when the enemy answers the check by taking your piece. The quiet fork wins whenever the enemy has no move with a threat; its only danger is the tempo he gains, so before a relative fork ask what the enemy can do that also attacks something of yours, and before a quiet fork ask what he can do with a tempo. `[C12 L22, C12 L28]`
+12. A fork that lets the enemy take the forking piece, or answer with a bigger threat, wins nothing; a fork can also be met by a capture of the forking piece, the king may defend the queen, and a freed file can be blocked. Check that the square is safe and that neither target can capture your piece before you count the gain. `[C12 L21, C8 L121, C8 L142]`
 
-1. At move 20 (Kasparov-Gueye), after 19...Qb6, White chose 20.Nd7, forking the queen on b6 and the rook on a8, instead of 20.Nc4, keeping the knight central. The criterion is the queen's escape squares: play Nd7 when the knight covers b6, c5 and b8 and the b4 pawn cannot take the knight; if the queen can reach c5 or the knight can be taken, keep the knight on c4. `[C4 L73]`
+## Preparing and delivering the fork
 
-## Process: how to apply it
+13. Most forks are not there yet and need a preparing move: something must first go to a bad square or leave the line, or you must bring the knight to the forking square. Prepare the fork with a capture or a check, and when a capture pulls a piece to a square, check the fork. A piece behind a pawn is half a fork: a rook, a bishop or a knight on the right line needs one move to reach the forking square. `[C5 L81, C12 L25, C12 L28]`
+14. A check buys the tempo, and it is the easiest tempo. Bring the knight to the fork through a check: the enemy must answer with his king, the knight makes its forking move on the next turn, and whichever square the king takes does not matter - the fork still comes. The forking square must be free of guards (in the second board no black piece covers e4, so the knight is safe when it lands there). A fork with check cannot be parried by moving one of the two pieces. `[C12 L25, C12 L28]`
+15. The lure (decoy): a sacrifice that forces his king or queen onto a square where the fork exists wins a queen for a rook or a bishop. When the fork needs a sacrifice, calculate it. `[C1 L78, C12 L28, C5 L81]`
+16. The chain: after he recaptures, the recapturing knight can fork again. One fork buys another, and the second one is the one that wins material. `[C1 L78]`
+17. An unstoppable fork is a threat, not a move. You play a quiet move that threatens the fork, and to stop it the enemy must control the forking square; when no enemy piece can reach that square in one move, the fork will happen and is a promise. Three targets make it unstoppable, because one move cannot save three pieces and cover the square as well. Count the defenders by their reach, not their value - the queen, the rooks and the knight in the first board all fail to reach e6. `[C12 L24]`
+18. The quiet move must be safe: a threatened knight that is not guarded is a knight the enemy takes, while in the first board the knight on f4 is guarded by the queen on f3, so taking it costs Black a queen. The route can take two moves - a knight on d1 or h2 (on the rim) reaches the forking square only through e3 or f3, so plot the first move before you touch it. The threat is empty when the enemy can guard the square in one move or take the knight on its first square, and a quiet threat also gives him a free move, so count his best answer before you play it. `[C12 L24]`
+19. The delivery fails when the check costs you the knight, or when the king's answer also guards the forking square, so look at the king's squares after your check before you rely on it. `[C12 L25]`
+20. Look at what a fork frees, not only at the piece it wins. In course 8 the queen check on h7 failed at once (the king went to e7 and the queen was chased away), but the knight check on d7 forked king and queen, so the reply was forced; it also freed the rook's file to e8 and the eighth rank, and locked the king out of e7, so locking and liberation came in one move, and the queen check on h8 was mate. A knight that leaves opens the file behind it, and a file that opens for you can open for the defender. Do not chase the king with the queen. `[C8 L121, C8 L142]`
+21. Look for every check, and look twice, because it is easy to miss one. In course 8 one check was on the list and a second was found later: the knight check on e6 attacked king and queen, the king moved and the queen was taken - the weakness of the last move used up in one line. The rook capture on h7 was the other check; it opened a file, but the defender had h8 and g8 and the queen guarded h7, so it was dropped. Two checks can look alike and only one can be used, so order them by the spice you can use: a check that is also a fork beats a check that only opens a file. `[C8 L142]`
 
-1. Look for one move that hits two enemy pieces at the same time. `[C12 L21]`
-2. Prefer the move that gives check: the enemy must answer the check first. `[C12 L21]`
-3. Count the value of the two targets. `[C12 L21]`
-4. Take the piece the enemy leaves behind. `[C12 L21]`
-5. Find every fork your piece can make from this position. `[C12 L22]`
-6. Play the one that gives check. `[C12 L22]`
-7. Before you move, look at your own king: does the forking piece guard a file or a diagonal? `[C12 L22]`
-8. If you must fork without a check, name the enemy's best move with a threat. `[C12 L22]`
-9. Take the piece the fork wins, or count the trade if he answers. `[C12 L22]`
-10. Look at the eight squares your knight reaches from the square it can go to. `[C12 L23]`
-11. Count the enemy pieces that stand on them. `[C12 L23]`
-12. When you count three, look again: is the square itself attacked? `[C12 L23]`
-13. Take the piece the enemy leaves when he saves the dearest. `[C12 L23]`
-14. Find the square where your knight attacks three pieces. `[C12 L24]`
-15. List the enemy pieces that can reach that square in one move. `[C12 L24]`
-16. When the list is empty, find the route to it. `[C12 L24]`
-17. Play the first move of the route, and check that the knight is guarded there. `[C12 L24]`
-18. Take the piece the enemy leaves when the fork comes. `[C12 L24]`
-19. Find the forking square and the pieces it hits. `[C12 L25]`
-20. Look for a square the knight reaches with a check. `[C12 L25]`
-21. Play the check, and answer the king's move with the fork. `[C12 L25]`
-22. Count what the enemy can still save, and what he must lose. `[C12 L25]`
-23. List the enemy pieces that nothing defends. `[C12 L28]`
-24. For each of your pieces, mark the squares from which it hits two of them. `[C12 L28]`
-25. Check the route to that square: is it free, and is the square guarded? `[C12 L28]`
-26. Ask if the first move can be given with check, or if a sacrifice puts an enemy piece on the square you want. `[C12 L28]`
-27. Play it, take the piece the enemy leaves, and count the points. `[C12 L28]`
-28. Note his king, queen and loose pieces. `[C5 L81]`
-29. Find a square your knight attacks from and that touches two of them. `[C5 L81]`
-30. Find the move that sends the knight there. `[C5 L81]`
-31. Take the piece that is worth more. `[C5 L81]`
-32. List the checks. `[C8 L121]`
-33. Drop the ones where the king escapes. `[C8 L121]`
-34. Find the check that forks two pieces. `[C8 L121]`
-35. Name the file or rank it frees. `[C8 L121]`
-36. Play the forced reply. `[C8 L121]`
-37. Mate on the freed line. `[C8 L121]`
-38. List the checks. Look a second time. `[C8 L142]`
-39. For each one, name the spice it uses. `[C8 L142]`
-40. Drop the ones where the defender has a safe square. `[C8 L142]`
-41. Play the check that attacks two pieces. `[C8 L142]`
-42. Take the queen. `[C8 L142]`
-43. Evaluate. `[C8 L142]`
+## Finding the fork when nobody tells you
 
-## Tips
+22. In a game nobody tells you the fork is with a knight; you must find the piece yourself, which is why course 12 hides it. Start from the loose pieces: two enemy pieces that nothing defends are the first thing to look for, then ask which of your pieces can hit both. Look at knight jumps from his side of the board - which square is a knight's move from his king and from his queen? - and check that first. When his king and queen stand close, look for the knight fork; a rook that guards nothing is a fork target; and look for a triple fork after every quiet move by the enemy. `[C12 L28, C1 L78, C5 L81, C12 L23]`
+23. The first idea is often not the best. In course 12 a rook check first spoils the fork, and the pawn push first wins. A fork on two loose pieces is not always the best move either: if the enemy can answer with a check or a threat, the fork waits, and two loose pieces are often loose because the enemy has a tactic of his own, so count his replies before you play. `[C12 L28]`
 
-1. A knight forks from a square one move away; check all eight squares it reaches. `[C12 L21]`
-2. A fork on a queen and a rook wins one of them whatever the enemy plays. `[C12 L21]`
-3. A fork is worth nothing if the enemy can take the forking piece. `[C12 L21]`
-4. Royal and family are names, not extra tactics. `[C12 L21]`
-5. Two forks on one board are not equal; the check comes first. `[C12 L22]`
-6. Before a relative fork, ask what the enemy can do that also attacks something of yours. `[C12 L22]`
-7. A knight that leaves a file can open a mate on your own king. `[C12 L22]`
-8. Win the exchange back with a check, not with a slow move. `[C12 L22]`
-9. Name each target on the eight squares; three names is a win. `[C12 L23]`
-10. A quiet triple fork is strong because one move cannot save three pieces. `[C12 L23]`
-11. Look for a triple fork after every quiet move by the enemy. `[C12 L23]`
-12. A pawn that guards the forking square makes the fork empty. `[C12 L23]`
-13. Name the forking square, then count the pieces that can guard it. `[C12 L24]`
-14. When nothing can reach that square, the fork is a promise. `[C12 L24]`
-15. A knight on the rim needs two moves; plot the first one before you touch it. `[C12 L24]`
-16. A threatened knight that is not guarded is a knight the enemy takes. `[C12 L24]`
-17. A knight check that also heads for the fork beats taking a free pawn. `[C12 L25]`
-18. The king's square after the check does not change your plan. `[C12 L25]`
-19. Rook for knight is a win too; the exchange counts as material. `[C12 L25]`
-20. Check the guard on the forking square before you jump. `[C12 L25]`
-21. Look at the loose pieces first, then at the pieces that can reach them. `[C12 L28]`
-22. A queen or a rook forking on a rank needs one empty square between the two targets, or the targets defend each other. `[C12 L28]`
-23. A knight fork is quiet: it needs no guard on the forking square. `[C12 L28]`
-24. Before the quiet fork, ask what the enemy can do with a tempo. `[C12 L28]`
-25. Look for a knight square that hits king and queen. `[C5 L81]`
-26. Prepare the fork with a capture or a check. `[C5 L81]`
-27. Count the targets: two or three. `[C5 L81]`
-28. A fork forces one reply. `[C8 L121]`
-29. A knight that leaves opens the file behind it. `[C8 L121]`
-30. Locking and liberation can come in one move. `[C8 L121]`
-31. Do not chase the king with the queen. `[C8 L121]`
-32. Look for the check a second time. `[C8 L142]`
-33. A check that attacks the queen is a fork. `[C8 L142]`
-34. A file that opens for you can open for the defender. `[C8 L142]`
-35. Order by the spice you can use. `[C8 L142]`
+## When you are forked
+
+24. Do not simply move one of the two attacked pieces. Look for a broken fork: give check with one of the two pieces, threaten mate, capture the forking knight's support, or move one piece with tempo, before you give one up. `[C1 L78, C12 L22]`
+
+## Process at the board
+
+25. 1. Note his king, queen and loose pieces (list the enemy pieces nothing defends), and list every check, looking a second time. `[C5 L81, C12 L28, C8 L121, C8 L142]`
+26. 2. For each of your pieces, mark the squares from which it hits two or more of them: look for one move that hits two enemy pieces at once, check all eight squares a knight reaches from the square it can go to, count the enemy pieces on them, and find every fork your piece can make from this position (and every forking check). `[C12 L21, C12 L23, C5 L81, C12 L28, C12 L22, C12 L24, C12 L25, C8 L121]`
+27. 3. Check the square and the route: is the route free, is the square attacked, and which enemy pieces can reach it in one move? Name the forking square, then count the pieces that can guard it. When that list is empty, find the route to it; when the knight is two moves away, look for a square it reaches with a check, or for a sacrifice that puts an enemy piece on the square you want. Drop the checks where the king has a safe square or escapes, and for each check name the spice it uses. `[C12 L28, C12 L24, C12 L25, C5 L81, C8 L121, C8 L142]`
+28. 4. Choose: prefer the move that gives check, because the enemy must answer the check first. Before you move, look at your own king - does the forking piece guard a file or a diagonal? - and if you must fork without a check, name the enemy's best move with a threat. Name the file or rank the fork frees. `[C12 L21, C12 L22, C8 L142, C8 L121]`
+29. 5. Play it: play the first move of the route and check that the knight is guarded there, or play the check and answer the king's move with the fork; play the forced reply and mate on the freed line if there is one. `[C12 L24, C12 L25, C8 L121]`
+30. 6. Take the piece the enemy leaves behind (when he saves the dearest, take the next), taking the piece that is worth more when you choose, or count the trade if he answers with a threat; count what he can still save and what he must lose, then evaluate. `[C12 L21, C12 L23, C12 L24, C12 L25, C12 L22, C5 L81, C12 L28, C8 L142]`
 
 ## When to use it
 
-1. Look at knight jumps from HIS side of the board: which square is a knight's move from his king and from his queen? That is the check first. `[C1 L78]`
-2. Before the fork, list the defenders of the fork square and remove the CHEAPEST one that matters; a pawn that controls the square is usually the whole problem (L37 [→U042], L40 [→U153]). `[C1 L78]`
-3. Prefer forks that come with check, then forks that win a rook for nothing, then forks that win an exchange - in that order (L19 [→U022]). `[C1 L78]`
-4. When you are forked, do not move the piece that is attacked twice: give check, threaten mate, or capture the forking knight's support (L22 [→U101], L63 [→U196]). `[C1 L78]`
-5. When two enemy pieces stand one knight move from one square. `[C12 L21]`
-6. When the enemy king and a rook are both in reach of one move. `[C12 L21]`
-7. When your own piece is attacked and the fork comes with a check. `[C12 L21]`
-8. When your knight can reach two different forking squares. `[C12 L22]`
-9. When the enemy king stands in reach of one of them. `[C12 L22]`
-10. When one of your pieces guards a line a mate runs on. `[C12 L22]`
-11. When two heavy enemy pieces stand one knight move apart. `[C12 L23]`
-12. When a rook and a bishop both sit within the knight's reach. `[C12 L23]`
-13. When the enemy has just moved a piece onto a square your knight reaches. `[C12 L23]`
-14. When three enemy pieces stand on the squares of one knight move. `[C12 L24]`
-15. When no enemy piece can reach the forking square in one move. `[C12 L24]`
-16. When your knight stands far away on d1 or h2. `[C12 L24]`
-17. When your knight is two moves from the forking square and one of them is a check. `[C12 L25]`
-18. When a free pawn stands on the board and a fork is close by. `[C12 L25]`
-19. When two enemy rooks stand near each other on the same rank or file. `[C12 L25]`
-20. When two enemy pieces stand loose and far apart. `[C12 L28]`
-21. When one of your pieces is one move from the square that hits both. `[C12 L28]`
-22. When a check or a sacrifice can put an enemy piece where you want it. `[C12 L28]`
-23. When his king and queen stand close, look for the knight fork. `[C5 L81]`
-24. When a capture pulls a piece to a square, check the fork. `[C5 L81]`
-25. When a rook guards nothing, it is a fork target. `[C5 L81]`
-26. When the fork needs a sacrifice, calculate it. `[C5 L81]`
-27. Play Nd7 when the queen on b6 is undefended and the knight covers c5. `[C4 L73]`
-28. Check that the b4 pawn cannot take the knight before you fork. `[C4 L73]`
-29. After 20...b4, play 21.Nxb6 and 22.Nxa8. `[C4 L73]`
-30. If the queen can reach c5, keep the knight on c4 and improve the rooks. `[C4 L73]`
-31. The queen check fails: look for a knight fork. `[C8 L121]`
-32. A piece leaves a line: use it. `[C8 L121]`
-33. The king has one reply: mate. `[C8 L121]`
-34. Two letters at once: play the move. `[C8 L121]`
-35. One check: test it fully. `[C8 L142]`
-36. The check attacks two pieces: play it. `[C8 L142]`
-37. The defender has two squares: drop that check. `[C8 L142]`
-38. You win the queen: evaluate. `[C8 L142]`
+31. When two enemy pieces stand one knight move from one square, or two heavy pieces stand one knight move apart; when the enemy king and a rook, or a rook and a bishop, are both in reach of one move; when two enemy rooks stand near each other on the same rank or file; when two pieces stand loose and far apart and one of yours is one move from the square that hits both. `[C12 L21, C12 L23, C12 L25, C12 L28]`
+32. When your knight can reach two forking squares and the enemy king stands in reach of one of them; when your knight is two moves from the forking square and one of them is a check; when the knight stands far away on d1 or h2, or three enemy pieces stand on one knight move's squares and no enemy piece can reach the forking square in one move; when a check or a sacrifice can put an enemy piece where you want it; when the enemy has just moved a piece onto a square your knight reaches. `[C12 L22, C12 L25, C12 L24, C12 L28, C12 L23]`
+33. When one of your pieces guards a line a mate runs on (check before you fork with it); when your own piece is attacked and the fork comes with a check; when a free pawn stands on the board and a fork is close by. `[C12 L22, C12 L21, C12 L25]`
+34. From the course 8 positions: the queen check fails, so look for a knight fork; a piece leaves a line, so use the line; the king has one reply, so mate; two letters work at once, so play the move. When there is one check, test it fully; when the check attacks two pieces, play it; when the defender has two squares, drop that check; when you win the queen, evaluate. `[C8 L121, C8 L142]`
 
-## Limits, exceptions and contrary cases
+## The model game: Kasparov-Gueye, move 20 (course 4)
 
-1. A fork of two defended pieces is a wasted move: count what each target is worth AND what defends it (L34 [→U229], L19 [→U022]). And a knight that lands on a "fork square" that his bishop controls is just a lost knight - the square comes first, the fork second (L17 [→U023]). `[C1 L78]`
-2. A fork that lets the enemy take the forking piece, or answer with a bigger threat, wins nothing. Check that the square is safe and that neither target can capture your piece before you count the gain. `[C12 L21]`
-3. The check fork can also be the wrong move when its square is not safe, or when the enemy answers the check by taking your piece. The quiet fork wins whenever the enemy has no move with a threat; its only danger is the tempo he gains. `[C12 L22]`
-4. A triple fork wins nothing when the forking square is attacked and the enemy can take the knight. Count the guards of the square, and count the cheapest target as well: three small pieces still leave you short if the knight is lost. `[C12 L23]`
-5. The threat is empty when the enemy can guard the square in one move, or take the knight on its first square. A quiet threat also gives the enemy a free move, so count his best answer before you play it. `[C12 L24]`
-6. The delivery fails when the check costs you the knight, or when the king's answer also guards the forking square. Look at the king's squares after your check before you rely on it. `[C12 L25]`
-7. A fork on two loose pieces is not always the best move: if the enemy can answer with a check or a threat, the fork waits. And two loose pieces are often loose because the enemy has a tactic of his own, so count his replies before you play. `[C12 L28]`
-8. A fork square that his piece guards is no fork. Check the square first. `[C5 L81]`
-9. The fork fails when the queen can go to c5 or d8 with check and the rook on a8 is defended; then the knight on d7 is exchanged for a pawn. `[C4 L73]`
-10. A fork can be met by a capture of the forking piece, and the freed file can be blocked. The transcript's line is a forced mate. When the knight can be taken, the fork wins nothing. `[C8 L121]`
-11. A fork can be met by a capture of the forking piece, and the king may defend the queen. The transcript's line wins the queen. Check that the forking piece is safe. `[C8 L142]`
+35. After 19...Qb6 White chose 20.Nd7, forking the queen on b6 and the rook on b8 (the rook on a8 is won after the queen falls), instead of 20.Nc4 keeping the knight central. The criterion is the queen's escape squares: play Nd7 when the queen on b6 is undefended, the knight covers b6, c5 and b8, and the b4 pawn cannot take the knight; if the queen can reach c5 or the knight can be taken, keep the knight on c4. `[C4 L73]`
+36. From d7 the knight covers b6, b8, c5, e5, f6 and f8, so the queen cannot go to c5. 20...b4 attacks the queen on a3 but does not win the knight: 21.Nxb6 wins the queen first. And if 21...bxa3 takes White's queen, 22.Nxa8 wins the rook, leaving Black a rook down. So after 20...b4 play 21.Nxb6 and 22.Nxa8. `[C4 L73]`
+37. If the queen has c5, keep the knight: 20.Nc4 Qc5 keeps the queen on the board and the knight active on c4, White has no forced win, and White improves the rooks. The fork fails when the queen can go to c5 or d8 with check and the rook on a8 is defended; then the knight on d7 is exchanged for a pawn. `[C4 L73]`
 
 ## Examples
 

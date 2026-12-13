@@ -8,69 +8,22 @@
 
 **Merges 3 source lessons:** C1 L27 *Checks And Open Lines In The Opening: Two Things Not To Do*; P37 P6 *Do Not Open The Centre While Your King Is In It*; C10 L134 *Bishop B5 Check In The Sicilian*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- An open position favours the better-developed side. `[C1 L27]`
+## Unnecessary checks
 
-## Rules to remember
+1. An unnecessary check is one he answers with a move he wanted anyway - block, capture or step aside, and the answer develops something. So most early checks backfire: he gets his king safer and his pieces out, and you have spent a move on a check that produced nothing. Before any check, ask what his three answers are and what each does for him; if one develops or wins a tempo, do not give it. Checks are for forcing something concrete - a king on the wrong square, a piece that must be lost, a mate; otherwise play a developing move. `[C1 L27]`
+2. Checks are not bad in themselves: a check that forces the king to a worse square, or wins a piece by discovered attack, is the best move on the board; the target is the check played for its own sake. A check may also be chosen for style: in course 10 Adams plays 3.Bb5+ although it is not the top engine move, because it fits his positional style - Bb5+ avoids the sharp main lines, and 5...Bd7 6.Bxd7+ Qxd7 kept the position quiet with a small edge and no sharp variation. The best engine move is not always the best move for you: choose a variation that matches your style (as a positional player, Bb5+), and trade the bishops to steer away from tactics - trading bishops leads to calmer positions. `[C1 L27, C10 L134]`
 
-1. The best engine move is not always the best move for you. `[C10 L134]`
-2. Trading bishops leads to calmer positions. `[C10 L134]`
-3. A knight on c5 in front of a backward pawn is a dream piece. `[C10 L134]`
-4. Fix the pawn before you attack it. `[C10 L134]`
+## Opening lines: who benefits
 
-## The concept, point by point
+3. An open position favours the better-developed side: open lines are highways for pieces, and the side with more pieces out uses them first. So open the position when you are ahead in development and keep it closed when you are behind - closed lines buy you the moves you still need - and if your opponent is behind, it is your job to open it before he catches up. Judge "open" yourself: count the pawn trades already made and the files without pawns; if you are ahead, trade pawns and open files, if behind, avoid pawn contact. A central break is an opening of the position, so make it when your pieces are ready. "Keep it closed" is not a plan, though: you still need a way to develop. `[C1 L27]`
+4. Castle first, then open the centre: never open it while you are uncastled, and open it at once when he is. Do not exchange central pawns or create open central files while your own king is on the e-file. Opening the centre is how you fight for space, but it also opens files and diagonals straight to your king: a rook on the e-file then x-rays the king and every pawn or piece in front of it needs other defence, so the same break that is strong after castling is a liability before it. `[C1 L27, P37 P6]`
+5. If you want ...d5 or exd5, castle first if at all possible, then play it: after castling the same idea is "totally justified" - a rook on e1 is no longer a threat, and the pawn can be defended by pieces or a rook from a8/a1 without exposing the king. Use the time you would spend on the break to finish development and get the king off the e-file. Exceptions: when the centre is already open and staying passive loses anyway, keep the king in the centre and counter-attack there, as you have nothing to protect; and when the king has an obviously safe square other than by castling (already-transposed endgames, long castling available later). `[P37 P6]`
 
-1. AN UNNECESSARY CHECK is one he answers with a move he wanted anyway: block, capture or step aside, and the answer develops something. `[C1 L27]`
-2. So most early checks BACKFIRE: he gets his king safer and his pieces out, you have spent a move on a check that produced nothing (Q27 [→U103], L22 [→U101]). `[C1 L27]`
-3. AN OPEN POSITION FAVOURS THE BETTER-DEVELOPED SIDE. Open lines are highways for pieces (L21 [→U100]), and the side with more pieces on the board uses them first. `[C1 L27]`
-4. SO: open the position when you are ahead in development, and keep it CLOSED when you are behind - closed lines buy you the moves you still need (G35 [→U152], P6 [→U105]). `[C1 L27]`
-5. Meanwhile, if your opponent is behind in development, it is your job to open the position before he catches up. `[C1 L27]`
-6. NEVER OPEN THE CENTRE WHILE YOU ARE UNCASTLED, and open it at once when he is (L29 [→U107]). `[C1 L27]`
-7. Castle first, then open the centre. Do not exchange central pawns or create open central files while your own king is still on the e-file. `[P37 P6]`
-8. Opening the centre is how you fight for space - but it also opens lines (files and diagonals) straight to your king. A rook on the e-file then "x-rays" the king, and every pawn or piece in front of it has to be defended by something else. The same central break that is strong after castling is a liability before it. `[P37 P6]`
-9. 3.Bb5+ is not the top engine move, but Adams plays it because it fits his positional style. `[C10 L134]`
-10. 5...Bd7 6.Bxd7+ Qxd7 gave White a small edge and no sharp variation. `[C10 L134]`
-11. 9.c4 Nf6 10.Nc3 g6 11.d4 cxd4 12.Nxd4 Bg7 is a Maroczy bind, not a tactical position. `[C10 L134]`
-12. 24.e5 Ne8 25.cxd5 exd5 gave White a grip on the centre and a weak pawn on d5 to attack. `[C10 L134]`
-13. 30...Nc7 was worse than Nxd4; 31.Nxc6 bxc6 32.Ne4 33.Nc5 put the knight on c5 for good. `[C10 L134]`
-14. 36...f5 was a concession, and 41.Nc5 after Ra8 42.Na4 won material. `[C10 L134]`
+## Course 10: the quiet road to a bind (Adams)
 
-## Process: how to apply it
-
-1. Choose a variation that matches your style. `[C10 L134]`
-2. Trade the bishops to steer away from tactics. `[C10 L134]`
-3. Play c4 and d4 for the bind. `[C10 L134]`
-4. Fix the pawn on d5 and attack it. `[C10 L134]`
-5. Put a knight on c5 in front of the weak pawn. `[C10 L134]`
-6. Win material with a fork, not with a rush. `[C10 L134]`
-
-## Tips
-
-1. Bb5+ avoids the sharp main lines. `[C10 L134]`
-2. Bxd7+ kept the position quiet. `[C10 L134]`
-3. Nc5 is the ideal square. `[C10 L134]`
-4. f5 was a concession. `[C10 L134]`
-
-## When to use it
-
-1. Before any check, ask what his THREE answers are and what each one does for him. If one of them develops or wins a tempo, do not give the check (L22 [→U101]). `[C1 L27]`
-2. Checks are for forcing something concrete: a king on the wrong square, a piece that must be lost, a mate. Otherwise play a developing move. `[C1 L27]`
-3. Judge "open" yourself: count pawn trades already made and files without pawns. If you are ahead there, trade pawns and open files; if behind, avoid the pawn contact. `[C1 L27]`
-4. The same rule explains the pawn break: a central break is an opening of the position, so make it when your pieces are ready (P6 [→U105]). `[C1 L27]`
-5. If you want to play ...d5 or exd5, castle first if at all possible, then play it. After castling, the same ...d5 idea is "totally justified": a rook on e1 is no longer a threat, and a pawn can be defended by pieces or a rook from a8/a1 without exposing the king. `[P37 P6]`
-6. Use the time you would spend on the central break to finish development and get the king off the e-file. `[P37 P6]`
-7. You are a positional player: play Bb5+. `[C10 L134]`
-8. He has a backward pawn: put a knight in front of it. `[C10 L134]`
-9. His knight is passive: keep it passive. `[C10 L134]`
-10. You have the bind: press slowly. `[C10 L134]`
-
-## Limits, exceptions and contrary cases
-
-1. Checks are not bad in themselves: a check that forces the king to a worse square, or that wins a piece by discovered attack, is the best move on the board. The lecture's target is the check played for its own sake (G37 [→U135]). And "keep it closed" is not a plan - you still need a way to develop. `[C1 L27]`
-2. When the centre is already open and staying passive loses anyway - then you keep the king in the centre and counter-attack in the centre, because you have nothing to protect. `[P37 P6]`
-3. Positions where the king has an obviously safe square other than by castling (already-transposed endgames, long castles available later). `[P37 P6]`
-4. The lecture says engines do not rate 3.Bb5+ highly, and that the position was only a small edge for a long time. The win came from d5 and f5, not from the bind alone. `[C10 L134]`
+6. 9.c4 Nf6 10.Nc3 g6 11.d4 cxd4 12.Nxd4 Bg7 is a Maroczy bind, not a tactical position: play c4 and d4 for the bind, and with the bind press slowly. 24.e5 Ne8 25.cxd5 exd5 gave White a grip on the centre and a weak pawn on d5: fix the pawn before you attack it. 30...Nc7 was worse than Nxd4; 31.Nxc6 bxc6 32.Ne4 33.Nc5 put the knight on c5 for good - a knight on c5 in front of a backward pawn is the ideal square, a dream piece, so when he has a backward pawn put a knight in front of it, and when his knight is passive keep it passive. 36...f5 was a concession, and after 41.Nc5 Ra8 42.Na4 White won material - with a fork, not with a rush. The engines do not rate 3.Bb5+ highly and the position was only a small edge for a long time: the win came from d5 and f5, not from the bind alone. `[C10 L134]`
 
 ## Examples
 

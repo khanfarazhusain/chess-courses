@@ -6,143 +6,34 @@
 
 **Merges 5 source lessons:** C5 L156 *The King As An Attacker*; C5 L157 *The King Chase*; C5 L158 *The King Walk*; C8 L201 *Let The King Walk Into Your Pieces*; C8 L223 *Push The King Into Your Pieces*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The king is a piece. `[C5 L156]`
-- Bring him to the centre. `[C5 L156]`
-- Mate is rare in the ending. `[C5 L156]`
-- Improve him first. `[C5 L156]`
-- The king and the rook work together. `[C5 L156]`
-- Compare the kings. `[C5 L156]`
-- Give a pawn for it. `[C5 L156]`
-- Drive his king to your pieces. `[C5 L157]`
-- Every move is a check. `[C5 L157]`
-- The edge is your friend. `[C5 L157]`
-- Take the squares first. `[C5 L157]`
-- Give the queen if you must. `[C5 L157]`
-- Watch your own king. `[C5 L157]`
-- The chase ends in mate or material. `[C5 L157]`
-- A king can walk into the attack. `[C5 L158]`
-- He cannot answer. `[C5 L158]`
-- The king is a guard. `[C5 L158]`
-- The rook keeps him busy. `[C5 L158]`
-- This is a rare tactic. `[C5 L158]`
-- No weak move. `[C5 L158]`
-- The mate is the result. `[C5 L158]`
+## The king in the ending (course 5, lecture 156)
 
-## The concept, point by point
+1. THE KING IS A PIECE. In the ending he is worth as much as a bishop, and he must work. BRING HIM TO THE CENTRE: the king belongs in the middle of the board when the queens are gone. MATE IS RARE IN THE ENDING: few pieces are left, so your king can walk out in safety. IMPROVE HIM FIRST: a king on the seventh is often worth more than a pawn. THE KING AND THE ROOK WORK TOGETHER: the king takes the squares and the rook gives the checks. COMPARE THE KINGS: if your king is the better one, you win many endings. GIVE A PAWN FOR IT: a pawn for a better king is often a good trade. `[C5 L156]`
+2. Tips: ask where your king can go next; compare your king with his king; give a pawn to make your king active. Procedure: bring the king to the centre; take the squares next to his pieces; use the rook behind the king; win the pawns with the better king. Use it when the queens are gone; when his king is passive; when your rook can use an open file; when you can give a pawn for activity. Limit: an active king in the middlegame can be mated; bring him out only when his pieces cannot reach him. `[C5 L156]`
 
-1. THE KING IS A PIECE. In the ending he is worth as much as a bishop, and he must work. `[C5 L156]`
-2. BRING HIM TO THE CENTRE. The king belongs in the middle of the board when the queens are gone. `[C5 L156]`
-3. MATE IS RARE IN THE ENDING. Few pieces are left, so your king can walk out in safety. `[C5 L156]`
-4. IMPROVE HIM FIRST. A king on the seventh is often worth more than a pawn. `[C5 L156]`
-5. THE KING AND THE ROOK WORK TOGETHER. The king takes the squares and the rook gives the checks. `[C5 L156]`
-6. COMPARE THE KINGS. If your king is the better one, you win many endings. `[C5 L156]`
-7. GIVE A PAWN FOR IT. A pawn for a better king is often a good trade. `[C5 L156]`
-8. DRIVE HIS KING TO YOUR PIECES. A king chase pulls his king onto the squares your pieces already cover. `[C5 L157]`
-9. EVERY MOVE IS A CHECK. One quiet move and the king runs away. `[C5 L157]`
-10. THE EDGE IS YOUR FRIEND. A king near the side of the board has fewer squares. `[C5 L157]`
-11. TAKE THE SQUARES FIRST. Close a square before you give the next check. `[C5 L157]`
-12. GIVE THE QUEEN IF YOU MUST. A queen for a forced chase is a good trade. `[C5 L157]`
-13. WATCH YOUR OWN KING. A chase opens your position, so keep your king safe. `[C5 L157]`
-14. THE CHASE ENDS IN MATE OR MATERIAL. Count the checks to the end. `[C5 L157]`
-15. A KING CAN WALK INTO THE ATTACK. When his position is tied down, your own king can come forward and join the mating net. `[C5 L158]`
-16. HE CANNOT ANSWER. His pieces must guard his weak pawn, so they cannot stop your king. `[C5 L158]`
-17. THE KING IS A GUARD. On g5 or g6 he takes the squares that his king needs. `[C5 L158]`
-18. THE ROOK KEEPS HIM BUSY. While your rook works, your king walks. `[C5 L158]`
-19. THIS IS A RARE TACTIC. It needs a position where his pieces are tied down. `[C5 L158]`
-20. NO WEAK MOVE. A king walk fails if your own king meets a check. `[C5 L158]`
-21. THE MATE IS THE RESULT. The king arrives, and the mate follows on the next move. `[C5 L158]`
-22. Many checks were on the board: the queen checks on g5 and h4, the rook check on d4, and two pawn checks, f3 and h3. `[C8 L201]`
-23. The queen check on g5 was dropped. It gave the king escape squares, so the lock was gone, and there was no follow-up. `[C8 L201]`
-24. The queen check on h4 was called uncomfortable. The black rook on a2 threatened to come to a1, white's own escape square was covered, and white could be mated first. `[C8 L201]`
-25. The rook check on d4 was dropped too: the enemy took it and there was no follow-up. The pawn check f3 was also not convincing, because after the rook check on d3 the king went to e2 and was safe. `[C8 L201]`
-26. So the other pawn check was played: h3. The pawn on h3 scans g4, so the enemy king had to move into white's own pieces. `[C8 L201]`
-27. The king took on g3, the rook checked on d3, the enemy queen blocked on f3, and the rook took it for mate. `[C8 L201]`
-28. Many checks were on the board: the queen checks on e7, d7, c7 and f8, the queen capture on f6, and one more. `[C8 L223]`
-29. The check on c7 gave the enemy too many answers, so it could not be forced. The check on d7 had the same problem. The check on e7 left nothing to use. The capture on f6 gave no spice. `[C8 L223]`
-30. The check on f8 was interesting because it left very few replies. That is a good sign: fewer answers means less work. `[C8 L223]`
-31. Then the king had to go to g6, and the queen check on g7 followed. That pushed the king towards our pieces. `[C8 L223]`
-32. A new check appeared that did not use the queen: the pawn check on g4. It also made h5 a killer square. `[C8 L223]`
-33. Then the bishop check on g5 opened the long diagonal, down to h3. The bishop on h5 forced the queen take on h5, and that was mate. `[C8 L223]`
+## The king chase (course 5, lecture 157)
 
-## Process: how to apply it
+3. DRIVE HIS KING TO YOUR PIECES: a king chase pulls his king onto the squares your pieces already cover. EVERY MOVE IS A CHECK: one quiet move and the king runs away. THE EDGE IS YOUR FRIEND: a king near the side of the board has fewer squares. TAKE THE SQUARES FIRST: close a square before you give the next check. GIVE THE QUEEN IF YOU MUST: a queen for a forced chase is a good trade. WATCH YOUR OWN KING: a chase opens your position, so keep your king safe. THE CHASE ENDS IN MATE OR MATERIAL: count the checks to the end. `[C5 L157]`
+4. Tips: keep every move a check; take a square, then check; watch the squares behind his king. Procedure: find the check that moves his king; see which square he must go to; cover that square before the next check; mate him or win the material. Use it when his king has few squares; when your pieces work on both sides; when a sacrifice keeps the chase going; when his pieces cannot reach his king. Limit: a chase that stops, even for one move, lets his king go; calculate every check before you start it. `[C5 L157]`
 
-1. Bring the king to the centre. `[C5 L156]`
-2. Take the squares next to his pieces. `[C5 L156]`
-3. Use the rook behind the king. `[C5 L156]`
-4. Win the pawns with the better king. `[C5 L156]`
-5. Find the check that moves his king. `[C5 L157]`
-6. See which square he must go to. `[C5 L157]`
-7. Cover that square before the next check. `[C5 L157]`
-8. Mate him or win the material. `[C5 L157]`
-9. Bind his pieces to a weak pawn. `[C5 L158]`
-10. Bring your rook to the open file. `[C5 L158]`
-11. Walk your king to the mating square. `[C5 L158]`
-12. Mate with the queen or the rook. `[C5 L158]`
-13. List every check, including the pawn moves. `[C8 L201]`
-14. Drop the checks that give the enemy counterplay or take your lock away. `[C8 L201]`
-15. Notice when the enemy king stands next to your own pieces. `[C8 L201]`
-16. Drive the king with a pawn check. `[C8 L201]`
-17. Follow with the rook check on the same rank. `[C8 L201]`
-18. Mate on the square the king must use. `[C8 L201]`
-19. List the checks. `[C8 L223]`
-20. Count the enemy answers to each one. `[C8 L223]`
-21. Drop the checks with many answers: they are not forcing. `[C8 L223]`
-22. Keep the check with the fewest answers. `[C8 L223]`
-23. After it, list the checks again: a new one may appear. `[C8 L223]`
-24. Mate on the killer square your own pawn and bishop cover. `[C8 L223]`
+## The king walks into the attack (course 5, lecture 158)
 
-## Tips
+5. A KING CAN WALK INTO THE ATTACK: when his position is tied down, your own king can come forward and join the mating net. HE CANNOT ANSWER: his pieces must guard his weak pawn, so they cannot stop your king. THE KING IS A GUARD: on g5 or g6 he takes the squares that his king needs. THE ROOK KEEPS HIM BUSY: while your rook works, your king walks. THIS IS A RARE TACTIC: it needs a position where his pieces are tied down. NO WEAK MOVE: a king walk fails if your own king meets a check. THE MATE IS THE RESULT: the king arrives, and the mate follows on the next move. `[C5 L158]`
+6. Tips: check that his pieces are tied down first; keep your own king away from checks; walk the king to the square that covers the mate. Procedure: bind his pieces to a weak pawn; bring your rook to the open file; walk your king to the mating square; mate with the queen or the rook. Use it when his pieces cannot move without loss; when his king has no check against you; when your queen works with the king; when his f pawn is weak. Limit: a king walk in a position with open lines invites a check and a loss; bind his pieces first. `[C5 L158]`
 
-1. Ask where your king can go next. `[C5 L156]`
-2. Compare your king with his king. `[C5 L156]`
-3. Give a pawn to make your king active. `[C5 L156]`
-4. Keep every move a check. `[C5 L157]`
-5. Take a square, then check. `[C5 L157]`
-6. Watch the squares behind his king. `[C5 L157]`
-7. Check that his pieces are tied down first. `[C5 L158]`
-8. Keep your own king away from checks. `[C5 L158]`
-9. Walk the king to the square that covers the mate. `[C5 L158]`
-10. A pawn check can be worth more than a queen check. `[C8 L201]`
-11. Your pawns scan the squares next to the enemy king. `[C8 L201]`
-12. A king inside your camp has few squares. `[C8 L201]`
-13. A check you can block is a target: take the blocker. `[C8 L201]`
-14. Many enemy answers means no force. `[C8 L223]`
-15. A check that limits the replies is a good start. `[C8 L223]`
-16. A new check can appear after the king moves. `[C8 L223]`
-17. Push the king towards your pieces, not away. `[C8 L223]`
+## Checks first: a pawn check beats a queen check (course 8, lecture 201)
 
-## When to use it
+7. Many checks were on the board: the queen checks on g5 and h4, the rook check on d4, and two pawn checks, f3 and h3. The queen check on g5 was dropped: it gave the king escape squares, so the lock was gone, and there was no follow-up. The queen check on h4 was called uncomfortable: the black rook on a2 threatened to come to a1, white's own escape square was covered, and white could be mated first. The rook check on d4 was dropped too: the enemy took it and there was no follow-up. The pawn check f3 was also not convincing, because after the rook check on d3 the king went to e2 and was safe. So the other pawn check was played: h3. The pawn on h3 scans g4, so the enemy king had to move into white's own pieces. The king took on g3, the rook checked on d3, the enemy queen blocked on f3, and the rook took it for mate. `[C8 L201]`
+8. Procedure: list every check, including the pawn moves; drop the checks that give the enemy counterplay or take your lock away; notice when the enemy king stands next to your own pieces; drive the king with a pawn check; follow with the rook check on the same rank; mate on the square the king must use. Tips: a pawn check can be worth more than a queen check; your pawns scan the squares next to the enemy king; a king inside your camp has few squares; a check you can block is a target, take the blocker. Use: many checks, take the pawn move that drives the king; the king is near your pawns, look at what they scan; your rook can check on the rank, play it; the enemy must block, take the blocker. `[C8 L201]`
+9. Limit: in this exact position the queen check on h4 was mate at once, and the lecture did not see it. The move it chose, h3, also wins. When the enemy king stands next to your queen, test that check first. `[C8 L201]`
 
-1. When the queens are gone. `[C5 L156]`
-2. When his king is passive. `[C5 L156]`
-3. When your rook can use an open file. `[C5 L156]`
-4. When you can give a pawn for activity. `[C5 L156]`
-5. When his king has few squares. `[C5 L157]`
-6. When your pieces work on both sides. `[C5 L157]`
-7. When a sacrifice keeps the chase going. `[C5 L157]`
-8. When his pieces cannot reach his king. `[C5 L157]`
-9. When his pieces cannot move without loss. `[C5 L158]`
-10. When his king has no check against you. `[C5 L158]`
-11. When your queen works with the king. `[C5 L158]`
-12. When his f pawn is weak. `[C5 L158]`
-13. Many checks: take the pawn move that drives the king. `[C8 L201]`
-14. The king is near your pawns: look at what they scan. `[C8 L201]`
-15. Your rook can check on the rank: play it. `[C8 L201]`
-16. The enemy must block: take the blocker. `[C8 L201]`
-17. Too many checks: count the replies, not the moves. `[C8 L223]`
-18. The king goes to g6: push it with the queen. `[C8 L223]`
-19. A pawn check appears: use it, it costs nothing. `[C8 L223]`
-20. The bishop opens the diagonal: mate on h5. `[C8 L223]`
+## Checks first: count the replies (course 8, lecture 223)
 
-## Limits, exceptions and contrary cases
-
-1. An active king in the middlegame can be mated. Bring him out only when his pieces cannot reach him. `[C5 L156]`
-2. A chase that stops, even for one move, lets his king go. Calculate every check before you start it. `[C5 L157]`
-3. A king walk in a position with open lines invites a check and a loss. Bind his pieces first. `[C5 L158]`
-4. In this exact position the queen check on h4 was mate at once, and the lecture did not see it. The move it chose, h3, also wins. When the enemy king stands next to your queen, test that check first. `[C8 L201]`
-5. No board image came with this lecture, so the position could not be checked and no example is taken from it. The method above is what the lecture teaches. `[C8 L223]`
+10. Many checks were on the board: the queen checks on e7, d7, c7 and f8, the queen capture on f6, and one more. The check on c7 gave the enemy too many answers, so it could not be forced. The check on d7 had the same problem. The check on e7 left nothing to use. The capture on f6 gave no spice. The check on f8 was interesting because it left very few replies: that is a good sign, fewer answers means less work. Then the king had to go to g6, and the queen check on g7 followed; that pushed the king towards our pieces. A new check appeared that did not use the queen: the pawn check on g4. It also made h5 a killer square. Then the bishop check on g5 opened the long diagonal, down to h3. The bishop on h5 forced the queen take on h5, and that was mate. `[C8 L223]`
+11. Procedure: list the checks; count the enemy answers to each one; drop the checks with many answers, they are not forcing; keep the check with the fewest answers; after it, list the checks again, a new one may appear; mate on the killer square your own pawn and bishop cover. Tips: many enemy answers means no force; a check that limits the replies is a good start; a new check can appear after the king moves; push the king towards your pieces, not away. Use: too many checks, count the replies, not the moves; the king goes to g6, push it with the queen; a pawn check appears, use it, it costs nothing; the bishop opens the diagonal, mate on h5. `[C8 L223]`
+12. Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it. The method above is what the lecture teaches. `[C8 L223]`
 
 ## Examples
 

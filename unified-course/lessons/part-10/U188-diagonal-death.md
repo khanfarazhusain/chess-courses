@@ -6,100 +6,31 @@
 
 **Merges 4 source lessons:** C5 L152 *The Diagonal Of Death*; C10 L67 *The Diagonal Of Death*; C2 L17 *Diagonals Of Death: The Quiet Move That Builds It*; C2 L18 *Drilling The Diagonal: The Sinkhole In The Road*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- F7 is the soft square. `[C5 L152]`
-- The diagonal points at it. `[C5 L152]`
-- The pin and the fork live there. `[C5 L152]`
-- The king is the only guard. `[C5 L152]`
-- One check can win a queen. `[C5 L152]`
-- It works in every opening. `[C5 L152]`
-- Watch your own f2. `[C5 L152]`
-- A diagonal of death is counted, not felt. `[C2 L17]`
-- An unpin can be the strongest move. `[C2 L17]`
-- Hand the pawn back for the tempo. `[C2 L17]`
-- The pawn's job is to take the defender. `[C2 L17]`
-- A weakness is a sinkhole. `[C2 L18]`
-- Take the drill to the square he must defend. `[C2 L18]`
-- The queen arrives on the diagonal last. `[C2 L18]`
-- A passed pawn on the sixth is a rook. `[C2 L18]`
+## F7 is the soft square (course 5, lecture 152)
 
-## The concept, point by point
+1. F7 IS THE SOFT SQUARE: the pawn on f7 guards the king and nothing else guards it well. THE DIAGONAL POINTS AT IT: a bishop on b3 or c4 works on f7 from a distance. THE PIN AND THE FORK LIVE THERE: many pins and forks use f7 as their square. THE KING IS THE ONLY GUARD: take him away and f7 falls. ONE CHECK CAN WIN A QUEEN: the queen on d5 or the rook on f7 often loses her. IT WORKS IN EVERY OPENING: whatever the first moves, the diagonal is the same. WATCH YOUR OWN F2: your f2 square has the same weaknesses. `[C5 L152]`
+2. Tips: aim your bishop at f7 early; check what his queen must guard; be careful with your own f2 pawn. Procedure: point a bishop or queen at f7; count the guards of f7; find the check or the pin there; take the piece that the pin holds. `[C5 L152]`
+3. Use it when his queen stands on the same file as f7; when his king is uncastled and f7 is weak; when a bishop can reach b3 or c4; when your own king is safe. Limit: a pin on f7 is not a win when he can break it with a check or a piece; count his defences first. `[C5 L152]`
 
-1. F7 IS THE SOFT SQUARE. The pawn on f7 guards the king and nothing else guards it well. `[C5 L152]`
-2. THE DIAGONAL POINTS AT IT. A bishop on b3 or c4 works on f7 from a distance. `[C5 L152]`
-3. THE PIN AND THE FORK LIVE THERE. Many pins and forks use f7 as their square. `[C5 L152]`
-4. THE KING IS THE ONLY GUARD. Take him away and f7 falls. `[C5 L152]`
-5. ONE CHECK CAN WIN A QUEEN. The queen on d5 or the rook on f7 often loses her. `[C5 L152]`
-6. IT WORKS IN EVERY OPENING. Whatever the first moves, the diagonal is the same. `[C5 L152]`
-7. WATCH YOUR OWN F2. Your f2 square has the same weaknesses. `[C5 L152]`
-8. 1.b3 and 2.Bb2 are a real weapon, but 3.c4 and 5.Nd4 are a sophisticated plan that gives Black a lead in development. `[C10 L67]`
-9. 6.Nxc6 and 6...dxc6 open the bishop on c5 and help Black castle queenside. `[C10 L67]`
-10. 7...Bf5 and 9...0-0-0 give king safety and put the rook on the d-file with the queen on e7. `[C10 L67]`
-11. 10.f4 leaves the king on e1. The lecture says 10.a3 and a later 0-0-0 was the way to play. `[C10 L67]`
-12. 10...Ng4, 11...h5 and 12...h4 break the cover of the king; 14...Rh1! is the point, and the rook on g1 must take. `[C10 L67]`
-13. 16...gxf1=Q+ queens, and 18...Bxg4+ 20...Qxd1# use the diagonal a7-g1. `[C10 L67]`
-14. A DIAGONAL OF DEATH IS COUNTED, NOT FELT: two pieces, one obstacle. `[C2 L17]`
-15. THE ROOK BELONGS ON THE THIRD RANK when the bishop owns the long diagonal. `[C2 L17]`
-16. AN UNPIN CAN BE THE STRONGEST MOVE. `[C2 L17]`
-17. HAND THE PAWN BACK FOR THE TEMPO. `[C2 L17]`
-18. THE PAWN'S JOB IS TO TAKE THE DEFENDER. `[C2 L17]`
-19. CHECK THE CASTLING MOVE against the attack before you play it. `[C2 L17]`
-20. A WEAKNESS IS A SINKHOLE: find the diagonal that carries it, then drill it. `[C2 L18]`
-21. TAKE THE DRILL TO THE SQUARE HE MUST DEFEND. `[C2 L18]`
-22. THE QUEEN ARRIVES ON THE DIAGONAL LAST. `[C2 L18]`
-23. THE FIXED PAWN FALLS FIRST; the bishop behind it follows. `[C2 L18]`
-24. A PASSED PAWN ON THE SIXTH IS A ROOK. `[C2 L18]`
-25. CENTRALISE THE ROOK, NOT THE QUEEN, when a pawn is running. `[C2 L18]`
+## A game: 1.b3 and the open king in the centre (course 10, lecture 67)
 
-## Process: how to apply it
+4. 1.b3 and 2.Bb2 are a real weapon, but 3.c4 and 5.Nd4 are a sophisticated plan that gives Black a lead in development. 6.Nxc6 and 6...dxc6 open the bishop on c5 and help Black castle queenside. 7...Bf5 and 9...0-0-0 give king safety and put the rook on the d-file with the queen on e7. 10.f4 leaves the king on e1; the lecture says 10.a3 and a later 0-0-0 was the way to play. 10...Ng4, 11...h5 and 12...h4 break the cover of the king; 14...Rh1! is the point, and the rook on g1 must take. 16...gxf1=Q+ queens, and 18...Bxg4+ 20...Qxd1# use the diagonal a7-g1. `[C10 L67]`
+5. Procedure: do not play sophisticated plans with the king in the centre; take with the pawn towards the centre when it opens your bishop; castle queenside when the d-file is open; open the h-file against the castled king; give the rook to make a queen; mate on the long diagonal. Tips: c4 and f4 are the moves that leave the king unsafe; dxc6 is a developing move; Rh1 is the move that wins; a pawn on g2 is a queen. Use: your opponent delays castling, open the centre; you can play Ng4, do it; the h-file is open, play h4; you can play Rh1, take the rook. `[C10 L67]`
+6. Limit: the lecture says White's plan was not silly and worked tactically after 10...exf3. It failed because the king stayed on e1 while Black castled. 10.a3 and 0-0-0 would have kept White in the game. `[C10 L67]`
 
-1. Point a bishop or queen at f7. `[C5 L152]`
-2. Count the guards of f7. `[C5 L152]`
-3. Find the check or the pin there. `[C5 L152]`
-4. Take the piece that the pin holds. `[C5 L152]`
-5. Do not play sophisticated plans with the king in the centre. `[C10 L67]`
-6. Take with the pawn towards the centre when it opens your bishop. `[C10 L67]`
-7. Castle queenside when the d-file is open. `[C10 L67]`
-8. Open the h-file against the castled king. `[C10 L67]`
-9. Give the rook to make a queen. `[C10 L67]`
-10. Mate on the long diagonal. `[C10 L67]`
+## The diagonal of death (course 2, lecture 17)
 
-## Tips
+7. A DIAGONAL OF DEATH IS COUNTED, NOT FELT: two pieces, one obstacle. THE ROOK BELONGS ON THE THIRD RANK when the bishop owns the long diagonal. AN UNPIN CAN BE THE STRONGEST MOVE. HAND THE PAWN BACK FOR THE TEMPO. THE PAWN'S JOB IS TO TAKE THE DEFENDER. CHECK THE CASTLING MOVE against the attack before you play it. `[C2 L17]`
+8. Put a rook on the third rank early in these attacks; from there it x-rays the seventh rank and joins the attack without moving again. Choose the quiet bishop move (Bd2, Bc4) that makes a pawn break strong; the loud move is usually one tempo too soon. Open the file that leads to the castled king with a pawn, not with a piece: b4 and a4 take squares, exchanges only take pieces. Keep the pawns in front of the enemy king: e6 and e7 did more work than any piece in these two games. `[C2 L17]`
+9. Quiet moves are not free. In the Radjabov game 14.Re3 was only good because the e7 bishop was pinned behind it; without that pin the rook is just a target on e3 (L13 p.3). And in the Shirov game the same b4 break would have been bad after 22...b4 23.Ne2 Bc5 if the a-pawn had not been ready to undermine with a5 (L10 p.8). The hat needs both files prepared, or the break simply loses a pawn. `[C2 L17]`
 
-1. Aim your bishop at f7 early. `[C5 L152]`
-2. Check what his queen must guard. `[C5 L152]`
-3. Be careful with your own f2 pawn. `[C5 L152]`
-4. c4 and f4 are the moves that leave the king unsafe. `[C10 L67]`
-5. dxc6 is a developing move. `[C10 L67]`
-6. Rh1 is the move that wins. `[C10 L67]`
-7. A pawn on g2 is a queen. `[C10 L67]`
+## The sinkhole: drilling a weakness (course 2, lecture 18)
 
-## When to use it
-
-1. When his queen stands on the same file as f7. `[C5 L152]`
-2. When his king is uncastled and f7 is weak. `[C5 L152]`
-3. When a bishop can reach b3 or c4. `[C5 L152]`
-4. When your own king is safe. `[C5 L152]`
-5. Your opponent delays castling: open the centre. `[C10 L67]`
-6. You can play Ng4: do it. `[C10 L67]`
-7. The h-file is open: play h4. `[C10 L67]`
-8. You can play Rh1: take the rook. `[C10 L67]`
-9. Put a rook on the third rank early in these attacks; from there it x-rays the seventh rank and joins the attack without moving again. `[C2 L17]`
-10. Choose the quiet bishop move (Bd2, Bc4) that makes a pawn break strong; the loud move is usually one tempo too soon. `[C2 L17]`
-11. Open the file that leads to the castled king with a pawn, not with a piece: b4 and a4 take squares, exchanges only take pieces. `[C2 L17]`
-12. Keep the pawns in front of the enemy king: e6 and e7 did more work than any piece in these two games. `[C2 L17]`
-13. Before the first exchange, name the square you want to occupy (d6, e5) and the piece that will sit on it; every other move is support. `[C2 L18]`
-14. Fix the target, then hit it from a second direction: the file and the diagonal together are what make a defended pawn fall. `[C2 L18]`
-15. Keep the opponent's dark-square bishop busy or trade it; when it leaves the long diagonal the sinkhole opens by itself. `[C2 L18]`
-16. Convert with what mates, not with what the metaphor suggests. In the Dominguez game the mate came down the h-file after a bishop sacrifice on e5, not down the mined diagonal. `[C2 L18]`
-
-## Limits, exceptions and contrary cases
-
-1. A pin on f7 is not a win when he can break it with a check or a piece. Count his defences first. `[C5 L152]`
-2. The lecture says White's plan was not silly and worked tactically after 10...exf3. It failed because the king stayed on e1 while Black castled. 10.a3 and 0-0-0 would have kept White in the game. `[C10 L67]`
-3. Quiet moves are not free. In the Radjabov game 14.Re3 was only good because the e7 bishop was pinned behind it; without that pin the rook is just a target on e3 (L13 [→U125] p.3). And in the Shirov game the same b4 break would have been bad after 22...b4 23.Ne2 Bc5 if the a-pawn had not been ready to undermine with a5 (L10 [→U196] p.8). The hat needs both files prepared, or the break simply loses a pawn. `[C2 L17]`
-4. The drill is only as good as the target. In the Morozevich game 18.Bc3 was a mistake and only 18.Bxc5! worked, because the bishop had to be the piece that took the pawn; and in the Dominguez game 15.exd5 would have handed Black the edge the whole plan was trying to avoid (L10 [→U196] p.5). Drilling means removing the defenders in the right order, not simply piling pieces onto one square (L1 [→U232] p.11). `[C2 L18]`
+10. A WEAKNESS IS A SINKHOLE: find the diagonal that carries it, then drill it. TAKE THE DRILL TO THE SQUARE HE MUST DEFEND. THE QUEEN ARRIVES ON THE DIAGONAL LAST. THE FIXED PAWN FALLS FIRST; the bishop behind it follows. A PASSED PAWN ON THE SIXTH IS A ROOK. CENTRALISE THE ROOK, NOT THE QUEEN, when a pawn is running. `[C2 L18]`
+11. Before the first exchange, name the square you want to occupy (d6, e5) and the piece that will sit on it; every other move is support. Fix the target, then hit it from a second direction: the file and the diagonal together are what make a defended pawn fall. Keep the opponent's dark-square bishop busy or trade it; when it leaves the long diagonal the sinkhole opens by itself. Convert with what mates, not with what the metaphor suggests. In the Dominguez game the mate came down the h-file after a bishop sacrifice on e5, not down the mined diagonal. `[C2 L18]`
+12. The drill is only as good as the target. In the Morozevich game 18.Bc3 was a mistake and only 18.Bxc5! worked, because the bishop had to be the piece that took the pawn; and in the Dominguez game 15.exd5 would have handed Black the edge the whole plan was trying to avoid (L10 p.5). Drilling means removing the defenders in the right order, not simply piling pieces onto one square (L1 p.11). `[C2 L18]`
 
 ## Examples
 

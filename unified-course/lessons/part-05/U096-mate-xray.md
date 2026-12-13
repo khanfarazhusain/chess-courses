@@ -6,49 +6,12 @@
 
 **Merges 1 source lesson:** C5 L203 *The X-Ray That Becomes A Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- See the x-ray first. `[C5 L203]`
-- Imagine the rook and queen on the file. `[C5 L203]`
-- Move towards the dream. `[C5 L203]`
-- The first move often attacks. `[C5 L203]`
-- The x-ray becomes real on h8. `[C5 L203]`
-- His expectation is your weapon. `[C5 L203]`
-- Patterns let you dream. `[C5 L203]`
+## See the x-ray, dream the mate
 
-## The concept, point by point
-
-1. SEE THE X-RAY FIRST. The bishop looks through a piece to the square behind it. `[C5 L203]`
-2. IMAGINE THE ROOK AND QUEEN ON THE FILE. If they were there, the mate would be real. `[C5 L203]`
-3. MOVE TOWARDS THE DREAM. Each move should bring one piece closer. `[C5 L203]`
-4. THE FIRST MOVE OFTEN ATTACKS. A small threat gains the tempo for the big idea. `[C5 L203]`
-5. THE X-RAY BECOMES REAL ON H8. When the file opens, the mate appears. `[C5 L203]`
-6. HIS EXPECTATION IS YOUR WEAPON. He prepares for a normal move and misses the pattern. `[C5 L203]`
-7. PATTERNS LET YOU DREAM. Practice turns a hope into a calculation. `[C5 L203]`
-
-## Process: how to apply it
-
-1. Find the x-ray line to his king. `[C5 L203]`
-2. Name the square where the mate would be. `[C5 L203]`
-3. Bring the pieces with forcing moves. `[C5 L203]`
-4. Open the line and mate. `[C5 L203]`
-
-## Tips
-
-1. Look along the diagonal behind his pieces. `[C5 L203]`
-2. Ask where your rook and queen would mate. `[C5 L203]`
-3. Use a small threat to gain a tempo. `[C5 L203]`
-
-## When to use it
-
-1. When a bishop x-rays his corner. `[C5 L203]`
-2. When the h-file can be opened. `[C5 L203]`
-3. When he has no defender near the king. `[C5 L203]`
-4. When you need a plan, not a tactic. `[C5 L203]`
-
-## Limits, exceptions and contrary cases
-
-1. A dream is not a mate. If his king can move to the g-file, the x-ray gives nothing. `[C5 L203]`
+1. See the x-ray first: the bishop looks through a piece to the square behind it. Imagine the rook and queen on the file: if they were there the mate would be real; move towards the dream, each move bringing one piece closer. The first move often attacks, a small threat gaining the tempo for the big idea; the x-ray becomes real on h8 when the file opens and the mate appears. His expectation is your weapon: he prepares for a normal move and misses the pattern. Patterns let you dream: practice turns a hope into a calculation. `[C5 L203]`
+2. Procedure: look along the diagonal behind his pieces and find the x-ray line to his king; ask where your rook and queen would mate and name that square; bring the pieces with forcing moves (use a small threat to gain a tempo); open the line and mate. Use it when a bishop x-rays his corner, the h-file can be opened, he has no defender near the king, and you need a plan, not a tactic. Limit: a dream is not a mate; if his king can move to the g-file the x-ray gives nothing. `[C5 L203]`
 
 ## Examples
 

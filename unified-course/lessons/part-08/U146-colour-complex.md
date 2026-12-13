@@ -8,197 +8,47 @@
 
 **Merges 10 source lessons:** C1 L49 *The Colour Game: Living With One Bishop*; C1 L95 *Weak Colour Complex: Three Holes Of One Colour*; C5 L259 *Light-Square Weaknesses*; C3 L16 *The Colour The Pawns Gave Away*; C3 L26 *A Pawn For One Colour*; C3 L62 *Light Squares Do Not Come Back*; C6 L12 *Hit The Dark Squares He Left Open*; C6 L46 *Probe The Light Squares He Cannot Cover*; C2 L6 *Colour Domination: Giving A Bishop For A Knight*; C2 L40 *Trading Colour Complexes: Light For Dark*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A bishop sees one colour. `[C1 L49]`
-- The same logic fixes your pawns. `[C1 L49]`
-- Against the pair, the danger is the other colour. `[C1 L49]`
-- So trade one of his bishops. `[C1 L49]`
-- Count the pawns on your bishop's colour. `[C1 L49]`
-- The definition is a count. `[C1 L95]`
-- Near his king it is a mating network. `[C1 L95]`
-- On the far flank it is a positional plan. `[C1 L95]`
-- The method is the same in both cases. `[C1 L95]`
-- And keep the order straight. `[C1 L95]`
-- Missing bishop, weak complex. `[C1 L95]`
-- Put your pawns on the colour your bishop does not cover (l57). `[C1 L95]`
-- Anchor a piece on the hole. `[C1 L95]`
-- Weak squares have a colour. `[C5 L259]`
-- The bishop is the key. `[C5 L259]`
-- The first rank is a signal. `[C5 L259]`
-- A clearance check comes first. `[C5 L259]`
-- A queen offer drags the king. `[C5 L259]`
-- The bishop then takes the escapes. `[C5 L259]`
-- This works on both sides. `[C5 L259]`
-- The pawn structure decides which colour is weak. `[C3 L16]`
-- The pawn in the middle is the door and not the prize. `[C3 L16]`
-- The weakness comes from the opponent's own pawns. `[C3 L26]`
-- The sacrifice needs the defender taken off. `[C3 L26]`
-- Do the arithmetic out loud. `[C2 L6]`
-- The doubled pawn is the receipt. `[C2 L6]`
-- Your knight pair takes the vacated squares. `[C2 L6]`
-- Trade the bishop that guards the colour you want. `[C2 L40]`
-- The backward pawn on the semi-open file is the entry point. `[C2 L40]`
-- The bishop takes the square the knight cannot defend. `[C2 L40]`
+## One bishop sees one colour: lone bishop and the pair (course 1, lecture 49)
 
-## The concept, point by point
+1. A BISHOP SEES ONE COLOUR. If he has only one bishop, the other colour is open country: put your pieces on squares his bishop can never touch, and his best piece becomes a spectator (L31, B19). THE SAME LOGIC FIXES YOUR PAWNS: a bishop defends what stands on ITS colour; your pawns on the other colour have no bishop behind them, and against the bishop pair that is exactly where his second bishop aims (L32, P2-P4 on pawn weakness). AGAINST THE PAIR, THE DANGER IS THE OTHER COLOUR: with one bishop you cover half the board; his spare bishop attacks the half you cannot reach, including the pawns your bishop cannot guard, so count those pawns before he does (L35). SO TRADE ONE OF HIS BISHOPS: halve the pair and the remaining bishop is just a bishop, its control of that colour being all he has left (B18). Trade the RIGHT one: give him a knight for the bishop that is doing the work, not for the one sitting behind its own pawns (L25, B19). And be careful what you give: breaking the pair is worth a tempo, not worth your own good bishop plus a pawn (L28, L19). COUNT THE PAWNS ON YOUR BISHOP'S COLOUR: three fixed central pawns and it is a tall pawn (L57). DEVELOP THE BAD BISHOP OUTSIDE THE CHAIN before you lock: Bf5 or Bg4 before ...e6, Bf4 or Bg5 before e3 (L33). FIX HIS PAWNS ON HIS BISHOP'S COLOUR and his best piece becomes a spectator (L57). Against a lone bishop: choose your future squares on the opposite colour, and put your pawn chain there too if you can, since he cannot attack either (L21, L31). With a lone bishop of your own: put your pawns on the OPPOSITE colour so the bishop stays mobile, then accept that those pawns need another defender (B19). Against the pair: identify the squares his extra bishop covers, and put a PAWN defender on the pawns that live there; a pawn defence cannot be decoyed and it does not use a piece (L30, L37). Trading one bishop is usually the cheapest way out of a bad opposite-colour position, and the one trade worth making even at a small structural cost (B18, B21). Limit: one bishop is not weak by itself: in an open position with a good diagonal it is worth more than a knight (B17, B18), and two bishops only win when the position is open, since in a blocked position the pair can be worse than two knights (N15); and trading a bishop for a knight just to "break the pair" gives up the bishop pair yourself (B17). `[C1 L49]`
 
-1. A BISHOP SEES ONE COLOUR. If he has only one bishop, the other colour is open country: put your pieces on squares his bishop can never touch, and his best piece becomes a spectator (L31 [→U140], B19 [→U145]). `[C1 L49]`
-2. THE SAME LOGIC FIXES YOUR PAWNS: a bishop defends what stands on ITS colour. Your pawns on the other colour have no bishop behind them, and against the bishop pair that is exactly where his second bishop aims (L32 [→U161], P2 [→U165]-P4 [→U167] on pawn weakness). `[C1 L49]`
-3. AGAINST THE PAIR, THE DANGER IS THE OTHER COLOUR. With one bishop you cover half the board; his spare bishop attacks the half you cannot reach, including the pawns your bishop cannot guard. Count those pawns before he does (L35 [→U024]). `[C1 L49]`
-4. SO TRADE ONE OF HIS BISHOPS. Halve the pair and the remaining bishop is just a bishop: its control of that colour is all he has left (B18 [→U144]). `[C1 L49]`
-5. Trade the RIGHT one: give him a knight for the bishop that is doing the work, not for the one sitting behind its own pawns (L25 [→U140], B19 [→U145]). `[C1 L49]`
-6. And be careful what you give: breaking the pair is worth a tempo, not worth your own good bishop plus a pawn (L28 [→U157], L19 [→U022]). `[C1 L49]`
-7. COUNT THE PAWNS ON YOUR BISHOP'S COLOUR: three fixed central pawns and it is a tall pawn (L57 [→U145]). `[C1 L49]`
-8. DEVELOP THE BAD BISHOP OUTSIDE THE CHAIN before you lock: Bf5 or Bg4 before ...e6, Bf4 or Bg5 before e3 (L33 [→U162]). `[C1 L49]`
-9. FIX HIS PAWNS ON HIS BISHOP'S COLOUR and his best piece becomes a spectator (L57 [→U145]). `[C1 L49]`
-10. THE DEFINITION IS A COUNT: three holes of the SAME COLOUR in a row make a weak colour complex. One hole is a target; three in a line is a system (L94 [→U167]). `[C1 L95]`
-11. NEAR HIS KING IT IS A MATING NETWORK: the squares he can never cover with pawns are exactly the squares your bishop of that colour and your queen use. The lecture mates with two minor pieces from three such squares (L71 [→U181], L16 [→U015]). `[C1 L95]`
-12. ON THE FAR FLANK IT IS A POSITIONAL PLAN: the same holes give your rooks a way in, your knight a home, and his pawns on that colour become permanently weak. The lecture takes the queenside that way, then reaches the seventh rank (L51 [→U149], L47 [→U142]). `[C1 L95]`
-13. THE METHOD IS THE SAME IN BOTH CASES: put every piece that travels on that colour onto it - bishop, queen, knight to the hole - and attack what stands on that colour (L31 [→U140], L53 [→U143]). `[C1 L95]`
-14. AND KEEP THE ORDER STRAIGHT: if mate is available, mate is the move. The lecture shows a fork winning the queen and says the mate was better - the queen-chase blinded him for a move (L16 [→U015], L19 [→U022]). `[C1 L95]`
-15. PREVENTION: every pawn move leaves squares of the other colour behind it. A chain of such moves is a colour-complex weakness you have given away (L33 [→U162], L57 [→U145]). `[C1 L95]`
-16. MISSING BISHOP, WEAK COMPLEX: once his dark-squared bishop is gone, every unguarded dark square near his king is a road (L50 [→U145]). `[C1 L95]`
-17. PUT YOUR PAWNS ON THE COLOUR YOUR BISHOP DOES NOT COVER (L57 [→U145]). `[C1 L95]`
-18. ANCHOR A PIECE ON THE HOLE: a queen or bishop on f6 or h6 (f3, h3) is permanent paralysis (L47 [→U142]). `[C1 L95]`
-19. DO NOT TRADE THE FIANCHETTO BISHOP without a concrete reason: the holes it leaves do not heal (L54 [→U144]). `[C1 L95]`
-20. WEAK SQUARES HAVE A COLOUR. If his light squares are weak, your light bishop matters. `[C5 L259]`
-21. THE BISHOP IS THE KEY. Losing the bishop of that colour is fatal. `[C5 L259]`
-22. THE FIRST RANK IS A SIGNAL. Access there tells you a combination may exist. `[C5 L259]`
-23. A CLEARANCE CHECK COMES FIRST. The rook leaves the line for the queen. `[C5 L259]`
-24. A QUEEN OFFER DRAGS THE KING. The lecture calls it a decoy. `[C5 L259]`
-25. THE BISHOP THEN TAKES THE ESCAPES. The last check arrives. `[C5 L259]`
-26. THIS WORKS ON BOTH SIDES. Watch your own squares too. `[C5 L259]`
-27. A SQUARE IS WEAK WHEN NO PAWN OF ITS OWN COLOUR CAN EVER DEFEND IT, so weakness is decided by the pawns and not by the pieces. `[C3 L16]`
-28. THE PIECE THAT GUARDS THOSE SQUARES IS A TARGET, and exchanging it is a plan with a purpose rather than a trade. `[C3 L16]`
-29. THE EXCHANGE MUST BE MADE FOR A PIECE THAT CANNOT BE REPLACED, because a bishop traded for a bishop leaves the colour as weak as it was. `[C3 L16]`
-30. THE PAWN STRUCTURE DECIDES WHICH COLOUR IS WEAK: pawns standing on light squares leave every dark square behind them undefended. `[C3 L16]`
-31. THE PLAY COMES ON THE COLOUR THE OPPONENT HAS LOST, and it needs only two or three pieces to occupy the squares, not an army. `[C3 L16]`
-32. THE PAWN IN THE MIDDLE IS THE DOOR AND NOT THE PRIZE. Winning it matters only because the pieces then stand where they want to stand. `[C3 L16]`
-33. A PAWN SACRIFICED FOR A COLOUR MEANS GIVING A PAWN SO THAT THE SQUARES OF ONE COLOUR BELONG TO YOUR PIECES for the rest of the game. `[C3 L26]`
-34. THE WEAKNESS COMES FROM THE OPPONENT'S OWN PAWNS: they stand on the other colour, and every square of your colour behind them is undefended by a pawn. `[C3 L26]`
-35. THE PAWN IS ONE POINT AND THE SQUARES ARE TWO OR THREE, so the account is already in your favour before any tactics arrive. `[C3 L26]`
-36. THE SACRIFICE NEEDS THE DEFENDER TAKEN OFF. Usually that is the bishop of the colour you want, and until it is exchanged the squares are contested. `[C3 L26]`
-37. THE PIECES THAT OCCUPY THE SQUARES ARE THE BISHOP AND THE KNIGHT, and the rook arrives later, to the seventh rank. `[C3 L26]`
-38. THE PAWN IS GIVEN WHEN THE OPPONENT CANNOT USE THE FILE HE GETS, or the extra pawn becomes his compensation instead of your plan. `[C3 L26]`
-39. A PUSH THAT CLOSES THE CENTRE HANDS OVER THE LIGHT SQUARES, since 12...e5 and 13...e4 leave d5 and f5 to White's pieces. `[C3 L62]`
-40. THE HOLE IS OCCUPIED BY A KNIGHT, and 14.Ng5 and 15.Nd5 put a knight on the square that the e4 pawn can never attack. `[C3 L62]`
-41. A PAWN IS NOT WORTH THE BISHOP'S RETREAT, since 16...Bxh2+ 17.Kh1 wins h2 and leaves the bishop on e5 with only f5 to go. `[C3 L62]`
-42. THE RETREAT SQUARE FILLS WITH ENEMY PIECES, and 18...Bf5 puts the bishop on the square that the c4 bishop and the h5 queen both attack. `[C3 L62]`
-43. THE SACRIFICE DRAWS THE DEFENDER, and 19.Nxf7 Rxf7 removes the rook from f8 so that nothing guards f5 any more. `[C3 L62]`
-44. THE LAST MOVE IS MATE BECAUSE BOTH BISHOPS COVER THE CORNERS, since 21.Bxe5 covers g7 and h8 and 22.Rd8 is mate. `[C3 L62]`
-45. A pawn move that takes a light square weakens the dark squares beside it, so the dark squares are where you hit back. `[C6 L12]`
-46. A bad plan is better than no plan, but a plan built on his weakness is better than both. `[C6 L12]`
-47. Queen and knight work as a pair: the knight takes the flight squares and the queen takes the line to the king. `[C6 L12]`
-48. A knight that reaches d3 or f2 forces the king onto a bad square, and the checks then win material. `[C6 L12]`
-49. A plan is judged by the king, not by the pawn count. Black stood a pawn down here and won. `[C6 L12]`
-50. Count his checks before you take a pawn or a piece. White's 30.Bxf7+ is answered by 30...Rxf7 and the tactic ends. `[C6 L12]`
-51. Black's pawns stand on dark squares, so the light squares next to them are the targets. The bishop on b7 is the other light-square piece to attack. `[C6 L46]`
-52. 16.Bh3 starts the campaign. It hits d7, it discourages ...f5, and it x-rays d7 through the knight. `[C6 L46]`
-53. If Black plays ...Ng7, 17.Bxd7 wins. The bishop takes the defender of e5, and dxe5 wins the rook. `[C6 L46]`
-54. 18.Nh4 and 22.Rd2 add pressure. Every piece works on the same squares. `[C6 L46]`
-55. 19.d5 closes the centre because ...f5 has been ruled out. The bishop on h3 then has no counterpart. `[C6 L46]`
-56. The tactics come from the same squares. 25.Nf5, 28.Rxe5 and 32.c8=Q all use the light squares. `[C6 L46]`
-57. BxN IS A TRADE OF COLOURS: his bishop for your knight, and one colour becomes yours. `[C2 L6]`
-58. DO THE ARITHMETIC OUT LOUD: giving the light bishop buys dark squares, and the count must favour you. `[C2 L6]`
-59. THE DOUBLED PAWN IS THE RECEIPT. He keeps the bishop pair and pays with holes. `[C2 L6]`
-60. THE BISHOP WITHOUT A COUNTERPART IS A TARGET; blunt it with pawns on its colour. `[C2 L6]`
-61. YOUR KNIGHT PAIR TAKES THE VACATED SQUARES: f6, d5, h5. `[C2 L6]`
-62. NAME THE SQUARES BEFORE THE TRADE, or the trade is decoration. `[C2 L6]`
-63. A COLOUR COMPLEX IS ONE COLOUR'S SET OF SQUARES; trade influence on it. `[C2 L40]`
-64. TRADE THE BISHOP THAT GUARDS THE COLOUR YOU WANT. `[C2 L40]`
-65. THE LIGHT-SQUARE CAMPAIGN RUNS g4, g5, Bg2. `[C2 L40]`
-66. THE BACKWARD PAWN ON THE SEMI-OPEN FILE IS THE ENTRY POINT. `[C2 L40]`
-67. THE f5 OUTPOST COMES FROM THE PAWN TRADE. `[C2 L40]`
-68. THE BISHOP TAKES THE SQUARE THE KNIGHT CANNOT DEFEND. `[C2 L40]`
+## The weak colour complex (course 1, lecture 95)
 
-## Process: how to apply it
+2. THE DEFINITION IS A COUNT: three holes of the SAME COLOUR in a row make a weak colour complex; one hole is a target, three in a line is a system (L94). NEAR HIS KING IT IS A MATING NETWORK: the squares he can never cover with pawns are exactly the squares your bishop of that colour and your queen use; the lecture mates with two minor pieces from three such squares (L71, L16). ON THE FAR FLANK IT IS A POSITIONAL PLAN: the same holes give your rooks a way in, your knight a home, and his pawns on that colour become permanently weak; the lecture takes the queenside that way, then reaches the seventh rank (L51, L47). THE METHOD IS THE SAME IN BOTH CASES: put every piece that travels on that colour onto it (bishop, queen, knight to the hole) and attack what stands on that colour (L31, L53). AND KEEP THE ORDER STRAIGHT: if mate is available, mate is the move; the lecture shows a fork winning the queen and says the mate was better, the queen-chase having blinded him for a move (L16, L19). PREVENTION: every pawn move leaves squares of the other colour behind it, and a chain of such moves is a colour-complex weakness you have given away (L33, L57). MISSING BISHOP, WEAK COMPLEX: once his dark-squared bishop is gone, every unguarded dark square near his king is a road (L50). PUT YOUR PAWNS ON THE COLOUR YOUR BISHOP DOES NOT COVER (L57). ANCHOR A PIECE ON THE HOLE: a queen or bishop on f6 or h6 (f3, h3) is permanent paralysis (L47). DO NOT TRADE THE FIANCHETTO BISHOP without a concrete reason: the holes it leaves do not heal (L54). After the opening, mark the holes on each colour: if three of one colour sit near a king, that king is the target; if they sit on a flank, that flank is the plan (L43, L35). Bring the bishop of that colour first, since it is the piece that cannot be blocked by pawns on those squares (L49, L50). Trade off the defender of that colour, usually the bishop or knight that covers the holes, and the complex is yours alone (L73, L54). With the queenside complex, remember the mini-plans of L94: rook to the seventh, knight to the hole, then a passed pawn appears (L51, L93). Limit: holes far from his king matter only if you can bring pieces to them; three holes you cannot reach are three squares, not an advantage (L31, L34); and a colour complex is worth nothing while his bishop of that colour is alive and active (L49). `[C1 L95]`
 
-1. Find the weak colour round his king. `[C5 L259]`
-2. Bring the bishop of that colour. `[C5 L259]`
-3. Clear the line with a check. `[C5 L259]`
-4. Mate with the piece that arrives. `[C5 L259]`
-5. Name the squares his pawn moves have weakened. `[C6 L12]`
-6. Put your queen and knight on those squares. `[C6 L12]`
-7. Bring the knight to d3 or e4, where it works with the queen. `[C6 L12]`
-8. Judge his defence: a blockade of your pawn is stronger than a capture. `[C6 L12]`
-9. Count his checks before you take material. `[C6 L12]`
-10. When his king has no square, look for the mate, not the pawn. `[C6 L12]`
-11. Find the colour of the squares his pawns do not cover. `[C6 L46]`
-12. Put your bishop on the long diagonal of that colour. `[C6 L46]`
-13. Probe the pawns in front of his pieces. `[C6 L46]`
-14. Close the centre when his break is gone. `[C6 L46]`
-15. Take the defender first, then the pawn behind it. `[C6 L46]`
+## Weak squares and the bishop of that colour (course 5, lecture 259)
 
-## Tips
+3. WEAK SQUARES HAVE A COLOUR: if his light squares are weak, your light bishop matters. THE BISHOP IS THE KEY: losing the bishop of that colour is fatal. THE FIRST RANK IS A SIGNAL: access there tells you a combination may exist. A CLEARANCE CHECK COMES FIRST: the rook leaves the line for the queen. A QUEEN OFFER DRAGS THE KING; the lecture calls it a decoy. THE BISHOP THEN TAKES THE ESCAPES, and the last check arrives. THIS WORKS ON BOTH SIDES: watch your own squares too. Note the colour of the squares round his king; keep your bishop of that colour; look for a check that clears a line. Procedure: find the weak colour round his king; bring the bishop of that colour; clear the line with a check; mate with the piece that arrives. Use: when his king has moved his pawns; when you have the right bishop; when you can reach the first rank; when a check clears a square. Limit: without the bishop of the weak colour the attack is slow; do not give that bishop away. `[C5 L259]`
 
-1. Note the colour of the squares round his king. `[C5 L259]`
-2. Keep your bishop of that colour. `[C5 L259]`
-3. Look for a check that clears a line. `[C5 L259]`
-4. The queen on g3 and the knight on d3 cover the king's squares between them. `[C6 L12]`
-5. A knight on f2 gives check and wins the exchange when the rook must take it. `[C6 L12]`
-6. The queen's line to the king is often a diagonal, so the pawns on the light squares matter. `[C6 L12]`
-7. A bad plan still gives your pieces one direction, and a direction is worth more than a passive move. `[C6 L12]`
-8. 16.Bh3 hits d7 and discourages ...f5. `[C6 L46]`
-9. 17.Bxd7 wins after ...Ng7, because dxe5 wins the rook. `[C6 L46]`
-10. 19.d5 is safe once ...f5 is gone. `[C6 L46]`
-11. 24.Qh5 puts three pieces on f5. `[C6 L46]`
-12. 28.Rxe5 deflects the queen, and 32.c8=Q ends the game. `[C6 L46]`
+## Weak squares and exchanging their guard (course 3, lecture 16)
 
-## When to use it
+4. A SQUARE IS WEAK WHEN NO PAWN OF ITS OWN COLOUR CAN EVER DEFEND IT, so weakness is decided by the pawns and not by the pieces. THE PIECE THAT GUARDS THOSE SQUARES IS A TARGET, and exchanging it is a plan with a purpose rather than a trade. THE EXCHANGE MUST BE MADE FOR A PIECE THAT CANNOT BE REPLACED, because a bishop traded for a bishop leaves the colour as weak as it was. THE PAWN STRUCTURE DECIDES WHICH COLOUR IS WEAK: pawns standing on light squares leave every dark square behind them undefended. THE PLAY COMES ON THE COLOUR THE OPPONENT HAS LOST, and it needs only two or three pieces to occupy the squares, not an army. THE PAWN IN THE MIDDLE IS THE DOOR AND NOT THE PRIZE: winning it matters only because the pieces then stand where they want to stand. Count the pawns on each colour before deciding which side to attack; when you can take an enemy bishop that guards squares your pieces want, take it even at the cost of your own good bishop; when your own pawns sit on one colour, expect the other colour to be attacked and keep a piece at home for it; when a pawn is won, ask which squares the winning piece now occupies. Limit: the plan is not free; trading the light-squared bishop gives up your own control of those squares, and if the opponent has a bishop of that colour left the exchange has bought nothing; in the game below the trade worked because Black's bishop was the one piece that could have defended the squares White wanted, and because Black had no bishop to replace it. `[C3 L16]`
 
-1. Against a lone bishop: choose your future squares on the opposite colour, and put your pawn chain there too if you can - he cannot attack either (L21 [→U100], L31 [→U140]). `[C1 L49]`
-2. With a lone bishop of your own: put your pawns on the OPPOSITE colour so the bishop stays mobile, then accept that those pawns need another defender (B19 [→U145]). `[C1 L49]`
-3. Against the pair: identify the squares his extra bishop covers, and put a PAWN defender on the pawns that live there - a pawn defence cannot be decoyed and it does not use a piece (L30 [→U030], L37 [→U042]). `[C1 L49]`
-4. Trading one bishop is usually the cheapest way out of a bad opposite-colour position, and the one trade worth making even at a small structural cost (B18 [→U144], B21 [→U147]). `[C1 L49]`
-5. After the opening, mark the holes on each colour. If three of one colour sit near a king, that king is the target; if they sit on a flank, that flank is the plan (L43 [→U199], L35 [→U024]). `[C1 L95]`
-6. Bring the bishop of that colour first: it is the piece that cannot be blocked by pawns on those squares (L49 [→U146], L50 [→U145]). `[C1 L95]`
-7. Trade off the defender of that colour - usually the bishop or knight that covers the holes - and the complex is yours alone (L73 [→U039], L54 [→U144]). `[C1 L95]`
-8. With the queenside complex, remember the mini-plans of L94 [→U167]: rook to the seventh, knight to the hole, then a passed pawn appears (L51 [→U149], L93 [→U168]). `[C1 L95]`
-9. When his king has moved his pawns. `[C5 L259]`
-10. When you have the right bishop. `[C5 L259]`
-11. When you can reach the first rank. `[C5 L259]`
-12. When a check clears a square. `[C5 L259]`
-13. Count the pawns on each colour before deciding which side to attack. `[C3 L16]`
-14. When you can take an enemy bishop that guards squares your pieces want, take it even at the cost of your own good bishop. `[C3 L16]`
-15. When your own pawns sit on one colour, expect the other colour to be attacked and keep a piece at home for it. `[C3 L16]`
-16. When a pawn is won, ask which squares the winning piece now occupies. `[C3 L16]`
-17. Count the pawns on each colour before you decide; the side with most pawns on one colour is the side that owns the other. `[C3 L26]`
-18. Give the pawn where it opens a file towards your own pieces, not towards his rooks. `[C3 L26]`
-19. Trade the enemy bishop of your colour before the sacrifice if you can, and never trade your own bishop of that colour afterwards. `[C3 L26]`
-20. When you are a pawn up against this plan, put the pawns on the colour of your bishop and keep a rook on the file that leads to his king. `[C3 L26]`
-21. Count the squares a push gives away before you play it; e5 with a pawn on e4 trades space for two holes. `[C3 L62]`
-22. Put a knight on the hole first, and only then look for a tactic against the piece that has to defend it. `[C3 L62]`
-23. Treat a bishop that has one retreat square as a piece that is already lost. `[C3 L62]`
-24. Look for the mate on the back rank whenever his rook has left the eighth rank to take a piece. `[C3 L62]`
-25. When he fixes pawns on the light squares, play your queen and knight to the dark squares. `[C6 L12]`
-26. When your knight can reach d3 with the queen on e3 or g3, play it. `[C6 L12]`
-27. When you are a pawn down with an attack, count his checks, not your pawns. `[C6 L12]`
-28. When his last move leaves a square for your knight, look for the check. `[C6 L12]`
-29. When his pawns stand on one colour. `[C6 L46]`
-30. When his bishop is the only piece on the other colour. `[C6 L46]`
-31. When his break is gone and the centre can close. `[C6 L46]`
-32. Before Bxf6 or Bxc6, say which colour you buy and which two squares you will occupy within five moves; if you cannot name them, do not trade. `[C2 L6]`
-33. Keep a pawn on the colour of his surviving bishop so that bishop keeps staring at its own pawns, and put your king on the other colour. `[C2 L6]`
-34. In the Semi-Slav, Closed Sicilian or Trompowsky the trade comes with a pawn chain: ...h6 and ...e6 on his side, ...g6 on yours (L5 [→U180] p.1). `[C2 L6]`
-35. Count pawns, not pieces, when you judge the trade: three pawns on one colour with a bishop of that colour gone is the position you want. `[C2 L6]`
-36. Say out loud which colour you are giving and which you are taking. `[C2 L40]`
-37. Put your pawns on the colour you are giving, your bishop on the colour you are taking. `[C2 L40]`
-38. Price the trade in his pawn weaknesses, never in your comfort. `[C2 L40]`
-39. When the last escape square goes, switch to forcing moves and stop counting material. `[C2 L40]`
+## A pawn sacrificed for a colour (course 3, lecture 26)
 
-## Limits, exceptions and contrary cases
+5. A PAWN SACRIFICED FOR A COLOUR MEANS GIVING A PAWN SO THAT THE SQUARES OF ONE COLOUR BELONG TO YOUR PIECES for the rest of the game. THE WEAKNESS COMES FROM THE OPPONENT'S OWN PAWNS: they stand on the other colour, and every square of your colour behind them is undefended by a pawn. THE PAWN IS ONE POINT AND THE SQUARES ARE TWO OR THREE, so the account is already in your favour before any tactics arrive. THE SACRIFICE NEEDS THE DEFENDER TAKEN OFF: usually that is the bishop of the colour you want, and until it is exchanged the squares are contested. THE PIECES THAT OCCUPY THE SQUARES ARE THE BISHOP AND THE KNIGHT, and the rook arrives later, to the seventh rank. THE PAWN IS GIVEN WHEN THE OPPONENT CANNOT USE THE FILE HE GETS, or the extra pawn becomes his compensation instead of your plan. Count the pawns on each colour before you decide; the side with most pawns on one colour is the side that owns the other. Give the pawn where it opens a file towards your own pieces, not towards his rooks. Trade the enemy bishop of your colour before the sacrifice if you can, and never trade your own bishop of that colour afterwards. When you are a pawn up against this plan, put the pawns on the colour of your bishop and keep a rook on the file that leads to his king. Limit: the pawn is real and the plan is not free; if the opponent can put his own pieces on the squares you want, or open a file against your king, the pawn counts; in this game the plan worked because Black's knight on b8 never moved and his dark-squared bishop was exchanged on d4, and with the bishop kept and the knight developed, the same sacrifice would have been an extra pawn for Black. `[C3 L26]`
 
-1. One bishop is not weak by itself: in an open position with a good diagonal it is worth more than a knight (B17 [→U143], B18 [→U144]), and two bishops only win when the position is open - in a blocked position the pair can be worse than two knights (N15 [→U143]). And trading a bishop for a knight just to "break the pair" gives up the bishop pair yourself (B17 [→U143]). `[C1 L49]`
-2. Holes far from his king matter only if you can bring pieces to them; three holes you cannot reach are three squares, not an advantage (L31 [→U140], L34 [→U229]). And a colour complex is worth nothing while his bishop of that colour is alive and active (L49 [→U146]). `[C1 L95]`
-3. Without the bishop of the weak colour the attack is slow. Do not give that bishop away. `[C5 L259]`
-4. The plan is not free. Trading the light-squared bishop gives up your own control of those squares, and if the opponent has a bishop of that colour left the exchange has bought nothing. In the game below the trade worked because Black's bishop was the one piece that could have defended the squares White wanted, and because Black had no bishop to replace it. `[C3 L16]`
-5. The pawn is real and the plan is not free. If the opponent can put his own pieces on the squares you want, or open a file against your king, the pawn counts. In this game the plan worked because Black's knight on b8 never moved and his dark-squared bishop was exchanged on d4; with the bishop kept and the knight developed, the same sacrifice would have been an extra pawn for Black. `[C3 L26]`
-6. Closing the centre is right when your own knight can take the hole, or when the e4 pawn cramps his pieces more than it weakens yours. The push is only a concession when nothing of yours can use d5 or f5. `[C3 L62]`
-7. The dark-square plan fails when your queen has no line and your knight has no square near the king. Then the pawn you gave is just a pawn, and his extra material decides in the end game. `[C6 L12]`
-8. A light-square campaign needs a target on the light squares. If his pawns are on light squares and his bishop covers the diagonal, the probing move is a lost tempo, and the plan must wait for a pawn move. `[C6 L46]`
-9. The concession is a loan against future squares, and the interest is real: a bishop for a knight is a small material loss in an open position and a large positional gain only in a closed one. If the pawn chain can be broken (...e5, ...c5, ...b5) the holes fill up and you are simply a piece short of a bishop. The same trade fails from the other side: in the Perez game the bishop doing the taking was the only defender of the colour Black needed (L6 [→U146] p.8). `[C2 L6]`
-10. A colour trade without a target is just a weakness. 12...e5 13.Nde2 Nbd7 14.g4 kept the position level precisely because Black never allowed the d6 pawn to become the subject (L40 [→U146] p.3). The concession only pays when the other side has something to lose on it. `[C2 L40]`
+## A game: the light squares handed over (course 3, lecture 62)
+
+6. A PUSH THAT CLOSES THE CENTRE HANDS OVER THE LIGHT SQUARES, since 12...e5 and 13...e4 leave d5 and f5 to White's pieces. THE HOLE IS OCCUPIED BY A KNIGHT: 14.Ng5 and 15.Nd5 put a knight on the square that the e4 pawn can never attack. A PAWN IS NOT WORTH THE BISHOP'S RETREAT, since 16...Bxh2+ 17.Kh1 wins h2 and leaves the bishop on e5 with only f5 to go. THE RETREAT SQUARE FILLS WITH ENEMY PIECES, and 18...Bf5 puts the bishop on the square that the c4 bishop and the h5 queen both attack. THE SACRIFICE DRAWS THE DEFENDER: 19.Nxf7 Rxf7 removes the rook from f8 so that nothing guards f5 any more. THE LAST MOVE IS MATE BECAUSE BOTH BISHOPS COVER THE CORNERS, since 21.Bxe5 covers g7 and h8 and 22.Rd8 is mate. Count the squares a push gives away before you play it (e5 with a pawn on e4 trades space for two holes); put a knight on the hole first, and only then look for a tactic against the piece that has to defend it; treat a bishop that has one retreat square as a piece that is already lost; look for the mate on the back rank whenever his rook has left the eighth rank to take a piece. Limit: closing the centre is right when your own knight can take the hole, or when the e4 pawn cramps his pieces more than it weakens yours; the push is only a concession when nothing of yours can use d5 or f5. `[C3 L62]`
+
+## A game: the dark-square plan with queen and knight (course 6, lecture 12)
+
+7. A pawn move that takes a light square weakens the dark squares beside it, so the dark squares are where you hit back (name the squares his pawn moves have weakened; when he fixes pawns on the light squares, play your queen and knight to the dark squares). A bad plan is better than no plan, but a plan built on his weakness is better than both; a bad plan still gives your pieces one direction, and a direction is worth more than a passive move. Queen and knight work as a pair: the knight takes the flight squares and the queen takes the line to the king (put your queen and knight on those squares; the queen on g3 and the knight on d3 cover the king's squares between them; the queen's line to the king is often a diagonal, so the pawns on the light squares matter). A knight that reaches d3 or f2 forces the king onto a bad square, and the checks then win material (bring the knight to d3 or e4, where it works with the queen; a knight on f2 gives check and wins the exchange when the rook must take it; when your knight can reach d3 with the queen on e3 or g3, play it). A plan is judged by the king, not by the pawn count: Black stood a pawn down here and won (when you are a pawn down with an attack, count his checks, not your pawns). Count his checks before you take a pawn or a piece: White's 30.Bxf7+ is answered by 30...Rxf7 and the tactic ends (count his checks before you take material). Judge his defence: a blockade of your pawn is stronger than a capture. When his king has no square, look for the mate, not the pawn. When his last move leaves a square for your knight, look for the check. Limit: the dark-square plan fails when your queen has no line and your knight has no square near the king; then the pawn you gave is just a pawn, and his extra material decides in the end game. `[C6 L12]`
+
+## A game: a light-square campaign (course 6, lecture 46)
+
+8. Black's pawns stand on dark squares, so the light squares next to them are the targets; the bishop on b7 is the other light-square piece to attack (find the colour of the squares his pawns do not cover; put your bishop on the long diagonal of that colour). 16.Bh3 starts the campaign: it hits d7, it discourages ...f5, and it x-rays d7 through the knight (probe the pawns in front of his pieces). If Black plays ...Ng7, 17.Bxd7 wins: the bishop takes the defender of e5, and dxe5 wins the rook (take the defender first, then the pawn behind it). 18.Nh4 and 22.Rd2 add pressure; every piece works on the same squares. 19.d5 closes the centre because ...f5 has been ruled out (19.d5 is safe once ...f5 is gone; close the centre when his break is gone), and the bishop on h3 then has no counterpart. The tactics come from the same squares: 25.Nf5, 28.Rxe5 and 32.c8=Q all use the light squares; 24.Qh5 puts three pieces on f5; 28.Rxe5 deflects the queen, and 32.c8=Q ends the game. Use: when his pawns stand on one colour; when his bishop is the only piece on the other colour; when his break is gone and the centre can close. Limit: a light-square campaign needs a target on the light squares; if his pawns are on light squares and his bishop covers the diagonal, the probing move is a lost tempo, and the plan must wait for a pawn move. `[C6 L46]`
+
+## BxN as a trade of colours (course 2, lecture 6)
+
+9. BxN IS A TRADE OF COLOURS: his bishop for your knight, and one colour becomes yours. DO THE ARITHMETIC OUT LOUD: giving the light bishop buys dark squares, and the count must favour you. THE DOUBLED PAWN IS THE RECEIPT: he keeps the bishop pair and pays with holes. THE BISHOP WITHOUT A COUNTERPART IS A TARGET; blunt it with pawns on its colour. YOUR KNIGHT PAIR TAKES THE VACATED SQUARES: f6, d5, h5. NAME THE SQUARES BEFORE THE TRADE, or the trade is decoration: before Bxf6 or Bxc6, say which colour you buy and which two squares you will occupy within five moves; if you cannot name them, do not trade. Keep a pawn on the colour of his surviving bishop so that bishop keeps staring at its own pawns, and put your king on the other colour. In the Semi-Slav, Closed Sicilian or Trompowsky the trade comes with a pawn chain: ...h6 and ...e6 on his side, ...g6 on yours (L5 p.1). Count pawns, not pieces, when you judge the trade: three pawns on one colour with a bishop of that colour gone is the position you want. Limit: the concession is a loan against future squares, and the interest is real: a bishop for a knight is a small material loss in an open position and a large positional gain only in a closed one; if the pawn chain can be broken (...e5, ...c5, ...b5) the holes fill up and you are simply a piece short of a bishop; the same trade fails from the other side: in the Perez game the bishop doing the taking was the only defender of the colour Black needed (L6 p.8). `[C2 L6]`
+
+## A colour complex as a campaign (course 2, lecture 40)
+
+10. A COLOUR COMPLEX IS ONE COLOUR'S SET OF SQUARES; trade influence on it. TRADE THE BISHOP THAT GUARDS THE COLOUR YOU WANT. THE LIGHT-SQUARE CAMPAIGN RUNS g4, g5, Bg2. THE BACKWARD PAWN ON THE SEMI-OPEN FILE IS THE ENTRY POINT. THE f5 OUTPOST COMES FROM THE PAWN TRADE. THE BISHOP TAKES THE SQUARE THE KNIGHT CANNOT DEFEND. Say out loud which colour you are giving and which you are taking; put your pawns on the colour you are giving, your bishop on the colour you are taking; price the trade in his pawn weaknesses, never in your comfort; when the last escape square goes, switch to forcing moves and stop counting material. Limit: a colour trade without a target is just a weakness: 12...e5 13.Nde2 Nbd7 14.g4 kept the position level precisely because Black never allowed the d6 pawn to become the subject (L40 p.3); the concession only pays when the other side has something to lose on it. `[C2 L40]`
 
 ## Examples
 

@@ -6,34 +6,11 @@
 
 **Merges 1 source lesson:** C1 L10 *Castling*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A special move, not a mandatory one. `[C1 L10]`
-- How to play it on a real board. `[C1 L10]`
-- The five restrictions. `[C1 L10]`
-- The right is lost for good. `[C1 L10]`
-- Castling cannot answer a check. `[C1 L10]`
+## Castling
 
-## The concept, point by point
-
-1. A SPECIAL MOVE, NOT A MANDATORY ONE. It is the only move in chess in which two of your own men move in the same turn: the king and a rook. `[C1 L10]`
-2. TWO KINDS. KINGSIDE (short): the king goes two squares toward the h-rook and that rook jumps to the square on the king's other side - Kg1, Rf1. QUEENSIDE (long): the same with the a-rook - Kc1, Rd1. In both cases the KING moves two squares and the ROOK jumps over him. `[C1 L10]`
-3. HOW TO PLAY IT ON A REAL BOARD. Touch the king first, move it its two squares, release it, and only then pick up the rook and put it beside the king. Touch the rook first and place it on f1 and you have played a ROOK move, not castling - the touch rule makes that final. `[C1 L10]`
-4. THE PURPOSE, two jobs in one move: the king goes behind an unbroken wall of pawns (safe), and the rook leaves the corner and reaches the central files (active). It develops and defends at the same time. Already: (K29 [→U102]) - the notes' principle is that this should happen before move ten; this lesson is the how. `[C1 L10]`
-5. THE FIVE RESTRICTIONS: a. the king has not moved yet; b. that particular rook has not moved yet; c. every square between king and rook is empty; d. the king is not in check; e. the king does not pass through, or land on, a square attacked by the opponent. Only the king's squares matter for (e) - the rook may cross an attacked square, because a rook can be attacked and a king cannot. `[C1 L10]`
-6. THE RIGHT IS LOST FOR GOOD. Move the king once, or that rook once, and the right never comes back - even if the piece returns to its original square. `[C1 L10]`
-7. CASTLING CANNOT ANSWER A CHECK. The king is in check, so he must deal with the check first; if the only way out is a king move, the right to castle is gone with it. `[C1 L10]`
-
-## When to use it
-
-1. Check the five conditions in order before you plan it; (a) and (b) you can see at a glance from the position, (c) is the usual reason a beginner cannot castle, and (d)/(e) are the ones that only appear in a real game. `[C1 L10]`
-2. Castle for the position, not by habit: kingside if the h-rook's file will matter, queenside when you want the rook on d1 and the king out of the centre on the other wing (K29 [→U102]). `[C1 L10]`
-3. Do not move the king or that rook "just to develop" if you still want to castle on that side - the right is not recoverable. `[C1 L10]`
-4. In a real game, say the move is castling before you touch anything, and still touch the king first: it is the only way the opponent and the arbiter can see what you intended. `[C1 L10]`
-
-## Limits, exceptions and contrary cases
-
-1. None. K29 [→U102] gives the timing rule and this lesson gives the mechanics; L9 [→U010] supplies the check concepts the restrictions use. `[C1 L10]`
+1. Castling is a special move, not a mandatory one, and the only move in which two of your men move in one turn, king and rook. Kingside (short): the king goes two squares toward the h-rook and the rook jumps to its other side, Kg1 and Rf1; queenside (long): the same with the a-rook, Kc1 and Rd1. On a real board touch the king first, move it two squares, release it, then place the rook beside it; touching the rook first and putting it on f1 is a rook move, final under the touch rule; in a real game also say the move is castling before you touch anything, so opponent and arbiter see your intention. Its purpose is two jobs in one move: the king goes behind an unbroken pawn wall and the rook leaves the corner for the central files, developing and defending at once, which the notes want done before move ten (K29). The five restrictions, to check in order: the king has not moved; that rook has not moved; every square between is empty (the usual reason a beginner cannot castle); the king is not in check; the king does not pass through or land on an attacked square (only the king's squares count: the rook may cross an attacked square); the first two are seen at a glance and the last two appear only in a real game. The right is lost for good once the king or that rook moves, even if it returns, so do not move them "just to develop" if you still want to castle that side. Castling cannot answer a check: deal with the check first, and if only a king move does, the right is gone. Castle for the position, not by habit: kingside if the h-rook's file will matter, queenside when you want the rook on d1 and the king out of the centre on the other wing (K29). Limit: K29 gives the timing and L9 the check concepts the restrictions use. `[C1 L10]`
 
 ## Examples
 

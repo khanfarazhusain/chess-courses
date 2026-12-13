@@ -8,259 +8,27 @@
 
 **Merges 11 source lessons:** C1 L89 *Interference: Put A Piece In The Way*; C12 L29 *Annihilation: Destroy The Piece In The Way*; C12 L38 *Interference: Cut The Line Of Defence*; C5 L32 *Interference: Break The Connection*; C5 L90 *The Interference Tactic*; C5 L91 *Interference That Wins At Once*; C5 L92 *Interference And The Pawn*; C3 L11 *The Piece In The Way Is The Tactic*; C8 L72 *The Piece In The Way*; C8 L118 *The Interference Brings The Mate*; C8 L218 *The Interruption Tactic*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Interference works when two of his defensive lines cross on one square. `[C1 L89]`
-- The best target is a queen defending along a line. `[C1 L89]`
-- Check both captures before you play it. `[C1 L89]`
-- The knight is the natural interposer. `[C1 L89]`
-- Against a lone guard of a mating square, interference is often cheaper than deflection. `[C1 L89]`
-- The name means destruction. `[C12 L29]`
-- It is bigger than one thing. `[C12 L29]`
-- Ask what the piece is doing. `[C12 L29]`
-- The destruction comes first. `[C12 L29]`
-- A trade is enough. `[C12 L29]`
-- Count the recapture. `[C12 L29]`
-- Interference puts one of your pieces between two enemy pieces. `[C12 L38]`
-- The blocking piece usually sacrifices itself. `[C12 L38]`
-- The move must come with a threat or a check. `[C12 L38]`
-- A single square can cut two lines. `[C12 L38]`
-- A defender that guards two things is half a defender. `[C5 L32]`
-- Interference puts your piece between his two pieces. `[C5 L32]`
-- The interfering piece usually costs a pawn or a tempo. `[C5 L32]`
-- The attack must stay forcing after the cut. `[C5 L32]`
-- Name the connection first. `[C5 L32]`
-- One defender cannot meet two mates. `[C5 L32]`
-- Interference cuts a line between two of his pieces. `[C5 L90]`
-- The other name is disconnection. `[C5 L90]`
-- A sacrifice on the line is the usual form. `[C5 L90]`
-- The interfering piece is often immune. `[C5 L90]`
-- The move also weakens him. `[C5 L90]`
-- The line must be long enough to cut. `[C5 L90]`
-- The tactic often comes with a check. `[C5 L90]`
-- The interference can be the whole combination. `[C5 L91]`
-- You can cut two connections with one move. `[C5 L91]`
-- The queen on the line is the usual target. `[C5 L91]`
-- The interfering piece often makes a threat of its own. `[C5 L91]`
-- The tactic also makes a common square. `[C5 L91]`
-- His best reply is usually a waiting move. `[C5 L91]`
-- A pawn wall helps. `[C5 L91]`
-- A passed pawn can win the game. `[C5 L92]`
-- Interference removes the blockader. `[C5 L92]`
-- The position can look lost. `[C5 L92]`
-- The first move often lifts the blockade. `[C5 L92]`
-- The enemy piece must not reach the queening square. `[C5 L92]`
-- The tactic can also be a check. `[C5 L92]`
-- The pawn costs him a piece. `[C5 L92]`
-- A discovered attack is two pieces on one move. `[C3 L11]`
-- Name three things before moving. `[C3 L11]`
-- The line is fragile. `[C3 L11]`
+## Interference: cut the line between guard and square
 
-## The concept, point by point
+1. Interference (disconnection; use the word that helps you see it) puts one of your pieces on the line between his guard and the square or piece it defends, so the guard loses contact and cannot reach it; it is the opposite of liberation. Name the connection first, which piece guards which square along which line, then find the square between them: the blocking square must be on a line, not merely next to the pieces (a knight on a file or diagonal stops a rook or bishop), and the line must be long enough to cut, with open squares between guard and square. A defender guarding two things is half a defender: attack both jobs and it must fail one, and one defender cannot meet two mates, so create the second threat and the first works. The best target is a queen defending along a line: the interposer costs a tempo, not a piece, and the defended square is suddenly naked; also a rook guarding a blockading square (cut the rank), a bishop guarding a queening or promotion square (block the diagonal), two rooks defending each other, or a queen defended by a rook along a file (look for it when queen and rook stand on one line). Interference works best where two of his defensive lines cross on one square: a piece dropped there cuts both at once (scan for crossing lines whenever one of his pieces defends two squares on different geometry; the problem books call one square cutting two lines a Novotny, example 4); when two of his pieces guard one square, find a square on both lines and cut both, and when his king is boxed in one cut is enough; the cut also makes a common square where two of your pieces meet in the guard's place, and the interference can be the whole one-move combination, his best reply often a waiting move. The knight is the natural interposer and best blocker, landing between the lines and forking what is behind them; a pawn can interfere too, especially against the bishop or rook stopping your passed pawn, the block being worth more than the pawn; and a pawn wall near his king takes a square before you cut. The blocking piece usually sacrifices itself, worth less than what it wins (often the exchange rather than a whole piece), or costs a pawn or tempo, small beside the mate; it is often immune, since taking it reopens your line or gives up something bigger, and an undefended interposer still works when taking it allows mate or promotion (the piece is a threat, not a defender). The move must come with a threat or a check, or he takes the blocker and the defence is back: combine it with check and he has one answer, not two, the check removing his choice of which defender takes; put the interposer on a square defended only by the piece you cut off, and one he cannot attack with tempo. The attack must stay forcing after the cut or he repairs the connection (build a second threat). Against a lone guard of a mating square interference is often cheaper than deflection, a piece instead of a queen; if the square is guarded by a pawn look for deflection instead, since the pawn cannot be lured but the piece behind it can (L79). In the endgame interference against a rook stopping two passers is usually the fastest win (L44). Check both captures before you play it: whichever defender takes, the other's line must be broken; count his recapture, his checks after the cut, and the material after the sacrifice. Do not block a line your own piece needs. Method: find the target and its guard, note the line, land on it with a sacrifice or check, then take the piece or square that lost its defender. Limits: interference needs a real intersection, most positions have none, and it is rare because both conditions must hold; a piece on a random line is a piece offered for free; it fails when he can take with the piece that is not defending (always check the second capture, L35), when the blocked piece is worth less than what you gave, when he can take the blocker with tempo, when he can reopen the line, and when the cut allows a check on your own king. `[C1 L89, C12 L38, C5 L32, C5 L90, C5 L91]`
 
-1. INTERFERENCE WORKS WHEN TWO OF HIS DEFENSIVE LINES CROSS ON ONE SQUARE. A piece dropped there cuts both at once (L38 [→U045], L73 [→U039]). `[C1 L89]`
-2. THE BEST TARGET IS A QUEEN DEFENDING ALONG A LINE: the interposer costs a tempo, not the piece, and the defended square is suddenly naked (L37 [→U042]). `[C1 L89]`
-3. CHECK BOTH CAPTURES BEFORE YOU PLAY IT: whichever defender takes, the other one's line is broken. If one capture refutes the idea, it is not interference (L35 [→U024]). `[C1 L89]`
-4. THE KNIGHT IS THE NATURAL INTERPOSER: it lands between the two lines and forks whatever is behind them (L78 [→U028], L80 [→U036]). `[C1 L89]`
-5. A PAWN CAN INTERFERE TOO, especially against the bishop or rook that is stopping your passed pawn: the block is worth more than the pawn (L44 [→U168]). `[C1 L89]`
-6. AN UNDEFENDED INTERPOSER STILL WORKS when taking it allows mate or promotion: the piece is a threat, not a defender (L83 [→U027], L85 [→U052]). `[C1 L89]`
-7. COMBINE IT WITH CHECK and he has one answer, not two: the check removes his choice of which defender takes (L82 [→U037]). `[C1 L89]`
-8. AGAINST A LONE GUARD OF A MATING SQUARE, INTERFERENCE IS OFTEN CHEAPER THAN DEFLECTION: you spend a piece instead of a queen (L79 [→U040]). `[C1 L89]`
-9. THE NAME MEANS DESTRUCTION. Annihilation is the crushing or the destroying of an enemy piece, and the transcript uses the plain word for it before it uses the chess word. `[C12 L29]`
-10. IT IS BIGGER THAN ONE THING. The same idea removes the piece that stops mate, the piece that guards another piece, the piece that guards a square, and the enemy attacker. `[C12 L29]`
-11. ASK WHAT THE PIECE IS DOING. Find the one enemy piece that stops your idea, then find your cheapest move that destroys it. `[C12 L29]`
-12. THE DESTRUCTION COMES FIRST. You do not play the tactic and then hope; you take the guard away and then play the tactic it allowed. `[C12 L29]`
-13. A TRADE IS ENOUGH. The transcript says it plainly: a piece can be removed by an exchange, not only by a sacrifice. `[C12 L29]`
-14. COUNT THE RECAPTURE. After the destruction, see who stands where, and check that the enemy cannot use his reply to spoil the tactic. `[C12 L29]`
-15. INTERFERENCE PUTS ONE OF YOUR PIECES BETWEEN TWO ENEMY PIECES. The attacker loses contact with the piece it was defending. `[C12 L38]`
-16. THE BLOCKING PIECE USUALLY SACRIFICES ITSELF. It is worth less than the piece it wins. `[C12 L38]`
-17. THE BLOCKING SQUARE MUST BE ON A LINE, not next to the pieces. A knight on a file or diagonal stops a rook or a bishop. `[C12 L38]`
-18. THE MOVE MUST COME WITH A THREAT OR A CHECK. Otherwise the enemy takes the blocking piece and the defence is back. `[C12 L38]`
-19. A SINGLE SQUARE CAN CUT TWO LINES. The problem books call this a Novotny; example 4 shows it. `[C12 L38]`
-20. THE POINT IS OFTEN THE EXCHANGE, not a whole piece. `[C12 L38]`
-21. A DEFENDER THAT GUARDS TWO THINGS IS HALF A DEFENDER. Attack both jobs and it must fail one. `[C5 L32]`
-22. INTERFERENCE PUTS YOUR PIECE BETWEEN HIS TWO PIECES. The line of defence is cut where your piece stands. `[C5 L32]`
-23. THE INTERFERING PIECE USUALLY COSTS A PAWN OR A TEMPO. That price is small beside the mate. `[C5 L32]`
-24. THE ATTACK MUST STAY FORCING AFTER THE CUT. Otherwise he repairs the connection. `[C5 L32]`
-25. NAME THE CONNECTION FIRST: WHICH PIECE GUARDS WHICH SQUARE. Then find the square between them. `[C5 L32]`
-26. ONE DEFENDER CANNOT MEET TWO MATES. Create the second threat and the first one works. `[C5 L32]`
-27. INTERFERENCE CUTS A LINE BETWEEN TWO OF HIS PIECES. A guard cannot reach the square it defended. `[C5 L90]`
-28. THE OTHER NAME IS DISCONNECTION. Use the word that helps you see it. `[C5 L90]`
-29. A SACRIFICE ON THE LINE IS THE USUAL FORM. The piece goes between the guard and its square and cannot be taken. `[C5 L90]`
-30. THE INTERFERING PIECE IS OFTEN IMMUNE. Taking it opens the line again or gives up something bigger. `[C5 L90]`
-31. THE MOVE ALSO WEAKENS HIM. His piece must move, and the square behind it falls. `[C5 L90]`
-32. THE LINE MUST BE LONG ENOUGH TO CUT. A bishop or a rook needs open squares between the guard and the square. `[C5 L90]`
-33. THE TACTIC OFTEN COMES WITH A CHECK. That is why it cannot be answered. `[C5 L90]`
-34. THE INTERFERENCE CAN BE THE WHOLE COMBINATION. One move ends the game. `[C5 L91]`
-35. YOU CAN CUT TWO CONNECTIONS WITH ONE MOVE. The piece sits on two lines at the same time. `[C5 L91]`
-36. THE QUEEN ON THE LINE IS THE USUAL TARGET. She cannot reach the defence. `[C5 L91]`
-37. THE INTERFERING PIECE OFTEN MAKES A THREAT OF ITS OWN. That is why he has no time to take it. `[C5 L91]`
-38. THE TACTIC ALSO MAKES A COMMON SQUARE. Two of your pieces meet where the guard used to be. `[C5 L91]`
-39. HIS BEST REPLY IS USUALLY A WAITING MOVE. If he has nothing, the game is over. `[C5 L91]`
-40. A PAWN WALL HELPS. A pawn near his king takes a square before you cut. `[C5 L91]`
-41. A PASSED PAWN CAN WIN THE GAME. A blockading piece is the only thing that stops it. `[C5 L92]`
-42. INTERFERENCE REMOVES THE BLOCKADER. Cut its line, and the pawn runs. `[C5 L92]`
-43. THE POSITION CAN LOOK LOST. A pawn on the seventh covers many faults. `[C5 L92]`
-44. THE FIRST MOVE OFTEN LIFTS THE BLOCKADE. Take the piece that sits in front of the pawn. `[C5 L92]`
-45. THE ENEMY PIECE MUST NOT REACH THE QUEENING SQUARE. That is the whole point of the cut. `[C5 L92]`
-46. THE TACTIC CAN ALSO BE A CHECK. The king must answer, and the pawn moves. `[C5 L92]`
-47. THE PAWN COSTS HIM A PIECE. A piece tied to the pawn is a piece out of the game. `[C5 L92]`
-48. A DISCOVERED ATTACK IS TWO PIECES ON ONE MOVE: one steps aside and the line of the other opens onto something. `[C3 L11]`
-49. NAME THREE THINGS BEFORE MOVING: the piece that opens the line, the piece behind it, and the target at the far end of the line. `[C3 L11]`
-50. THE MOVING PIECE MUST ALSO GAIN, or the opening of the line was a tempo handed back to the opponent. `[C3 L11]`
-51. A CHECK IS THE BEST MOVING PIECE, because it must be answered first and the opened line collects on the next move. `[C3 L11]`
-52. REMOVING A DEFENDER USES THE SAME MECHANISM with the roles swapped: take the guard and the guarded piece is loose, and the line was only the excuse for the capture. `[C3 L11]`
-53. THE LINE IS FRAGILE. One piece put back on it ends the attack, which is why the first move is usually a check or a capture and not a quiet manoeuvre. `[C3 L11]`
-54. The queen check on f8 lost at once. Black took on a1, and White was mated. `[C8 L72]`
-55. The queen capture on f7 was the other check. It took a piece that blocked the heavy pieces from g8. `[C8 L72]`
-56. The bishop that was moved had also blocked a line. Once it was gone, the square g8 was open. `[C8 L72]`
-57. The king was already locked by the knights, so the mate was near. `[C8 L72]`
-58. The last check used the square that the removed piece had held. `[C8 L72]`
-59. A piece in the way is an obstruction. Take it and the line opens. `[C8 L72]`
-60. Four checks were on the list, and three were dropped fast: nothing followed, or a capture removed the piece. `[C8 L118]`
-61. The rook check on g8 was the move. It interfered with the queen's control of f8 and g8. `[C8 L118]`
-62. The interference is a weakness of the last move: the queen was cut off from the squares she had to guard. `[C8 L118]`
-63. The queen capture on f6 then mated, and the queen check on g8 mated too. `[C8 L118]`
-64. So a check can cut a defender off, and that is a spice of its own. `[C8 L118]`
-65. Name the squares the defender loses, then use them. `[C8 L118]`
-66. Five checks were on the board: the bishop check on g2, the queen checks on g1 and g2, the queen capture on f3, and the rook check on e1. `[C8 L218]`
-67. The bishop check on g2 was dropped: the rook took the bishop and could come back, so no spice was left. `[C8 L218]`
-68. The queen capture on f3 created a weakness, but the square was guarded, so that spice could not be used. The queen checks on g1 and g2 were taken and nothing followed. `[C8 L218]`
-69. The king was in a cage, and the check that won was the bishop capture on e1. It was an interruption: it cut the enemy queen off from the square g1. `[C8 L218]`
-70. The enemy had to take the bishop back, and that cost a move. So g1 was left without its defender, and the queen check on g1 was mate. `[C8 L218]`
-71. The move had multi spice: it took a piece, it interrupted a defender, and it made the killer square work. `[C8 L218]`
+## Interference against the blockader of a passed pawn (course 5, lecture 92)
 
-## Process: how to apply it
+2. A passed pawn can win the game and a blockading piece is the only thing stopping it, tying that piece out of the game; interference removes the blockader: find the piece blocking the pawn and the line keeping it in place, cut that line with a threat or check (when a bishop blockades, place a piece on its diagonal), and the pawn runs. A pawn on the seventh covers many faults, so the position can look lost and still win; the first move often lifts the blockade by taking the piece in front of the pawn, and the tactic can be a check, the king answering while the pawn moves (when the king must check, count the pawn race). The whole point is that his piece must not reach the queening square; when the pawn is safe, the win is near. Limit: a cut that lets his rook reach the queening square is wasted, so check the whole line. `[C5 L92]`
 
-1. Name your idea: a mate on a square, a fork, or the win of a piece. `[C12 L29]`
-2. Find the one enemy piece that stops that idea. `[C12 L29]`
-3. Find your cheapest move that destroys that piece. `[C12 L29]`
-4. Count the recaptures on both sides, and the material after them. `[C12 L29]`
-5. Play the destruction, then the idea it allowed. `[C12 L29]`
-6. Find an enemy piece that is defended along a line. `[C12 L38]`
-7. Find the square on that line where one of your pieces can land. `[C12 L38]`
-8. Check that the enemy must answer your move, with a check if you can. `[C12 L38]`
-9. Take the piece that lost its defender. `[C12 L38]`
-10. Count the material: the blocked piece is usually worth more. `[C12 L38]`
-11. Find the square you want and the piece that guards it. `[C5 L90]`
-12. Note the line between them. `[C5 L90]`
-13. Cut the line with a sacrifice or a check. `[C5 L90]`
-14. Take the square that is now unguarded. `[C5 L90]`
-15. Find the square you need and the two pieces that guard it. `[C5 L91]`
-16. Find a square that sits on both lines. `[C5 L91]`
-17. Play your piece there with a threat. `[C5 L91]`
-18. Take the square and mate. `[C5 L91]`
-19. Note the pawn and the piece in front of it. `[C5 L92]`
-20. Find the line that keeps the blockader in place. `[C5 L92]`
-21. Cut that line with a threat or a check. `[C5 L92]`
-22. Queen the pawn. `[C5 L92]`
-23. Find the piece that stands between your heavy piece and the king. `[C8 L72]`
-24. Take it with check. `[C8 L72]`
-25. Name the squares that are now open. `[C8 L72]`
-26. Check the king's escape squares. `[C8 L72]`
-27. Mate on the opened line. `[C8 L72]`
-28. Do not play a check that lets the opponent mate first. `[C8 L72]`
-29. List the checks. `[C8 L118, C8 L218]`
-30. For each one, name the squares the defender loses. `[C8 L118]`
-31. Keep the check that cuts a defender off. `[C8 L118]`
-32. Play the forced reply. `[C8 L118]`
-33. Mate on a square the defender cannot reach. `[C8 L118]`
-34. Check the second way too. `[C8 L118]`
-35. Drop the ones the enemy answers with a capture that gains. `[C8 L218]`
-36. Find the piece that guards the killer square. `[C8 L218]`
-37. Cut that piece off from the square: take the piece in between, or take the defender. `[C8 L218]`
-38. Follow the forced reply. `[C8 L218]`
-39. Mate on the killer square. `[C8 L218]`
+## Annihilation: destroy the piece that stops your idea (course 12, lecture 29)
 
-## Tips
+3. Annihilation means destruction, the crushing of an enemy piece, and it is bigger than one thing: it removes the piece stopping mate, guarding another piece or a square, or the enemy attacker. Name your idea (a mate on a square, a fork, the win of a piece), find the one enemy piece that stops it (the guard of the forking square first), then your cheapest move that destroys it, a trade being enough (an exchange does the same work as a sacrifice), the destroyed piece usually worth less than what you win. The destruction comes first: take the guard away, then play the tactic it allowed, not the reverse in hope. Count the recaptures on both sides and the material after, see who stands where, and check he cannot use his reply to spoil the tactic or has no check of his own. Use it when one piece alone stops your mate or fork and can be taken or traded in one move, best when the same move also checks or wins a pawn. Limits: it fails when the destroyed piece is not the real guard (a second defender or a pawn takes over the square) or when he can ignore the offer and use the free move for a check; look for both first. `[C12 L29]`
 
-1. The guard of the forking square is the first piece to look at. `[C12 L29]`
-2. A trade that removes the guard does the same work as a sacrifice. `[C12 L29]`
-3. The piece you destroy is usually worth less than the piece you win. `[C12 L29]`
-4. After the destruction, check that the enemy has no check of his own. `[C12 L29]`
-5. A knight is the best blocker: it blocks a line and hits two squares. `[C12 L38]`
-6. Interference is rare, so look for it when a queen and rook stand on one line. `[C12 L38]`
-7. The blocking move often comes with a check on the same move. `[C12 L38]`
-8. Do not block a line your own piece needs. `[C12 L38]`
-9. Ask which line connects his guard to the square. `[C5 L90]`
-10. Put your piece on that line with a check. `[C5 L90]`
-11. Take the square once the guard is cut. `[C5 L90]`
-12. Look for the square where two of his lines cross. `[C5 L91]`
-13. Put your piece there with a threat. `[C5 L91]`
-14. Count his checks after the cut. `[C5 L91, C5 L92]`
-15. Find the piece that blockades the pawn. `[C5 L92]`
-16. Cut the line between that piece and the queueing square. `[C5 L92]`
-17. An obstruction can be a piece, not only a pawn. `[C8 L72]`
-18. A check that loses to a mate is not a candidate. `[C8 L72]`
-19. The bishop that steps aside can open a line too. `[C8 L72]`
-20. Count the king's squares before the last check. `[C8 L72]`
-21. Interference is the opposite of liberation. `[C8 L118]`
-22. A defender cut off loses all the squares on its line. `[C8 L118]`
-23. Two mating squares can come from one interference. `[C8 L118]`
-24. Drop the checks with no follow-up. `[C8 L118]`
-25. An interruption move cuts a defender off, and that is spice. `[C8 L218]`
-26. A check that only trades is not spice. `[C8 L218]`
-27. The killer square is the square you mate on. `[C8 L218]`
-28. One move can have more than one kind of spice. `[C8 L218]`
+## Discovered attack and obstruction (course 3 lecture 11, course 8 lecture 72)
 
-## When to use it
+4. A discovered attack is two pieces in one move: one steps aside and the line of the other opens onto something. Name three things before moving: the piece that opens the line, the piece behind it and the target at the far end, and before moving any piece off a line look down the line it uncovers before the square it goes to. The moving piece must also gain, or the opening was a tempo handed back; a check is the best moving piece because it must be answered first and the opened line collects next move, so when a check also opens a line count the move it buys. Removing a defender uses the same mechanism with roles swapped: take the guard (with tempo, when a target has one guard) and the guarded piece is loose, the line being only the excuse for the capture. The line is fragile: one piece put back on it ends the attack, so the first move is usually a check or capture, not a quiet manoeuvre; and when your own line is covered by a single piece, that piece is not free to move. An obstruction is a piece in the way, not only a pawn: take it and the line opens. Example: the queen check on f8 lost at once, Black taking on a1 and mating (a check that lets the opponent mate first is not a candidate: when he has a mate, check your checks twice); the queen capture on f7 was the other check, taking a piece that blocked the heavy pieces from g8; the moved bishop had also blocked a line (a stepping-aside piece can open a line too), so g8 was open; the king was already locked by the knights, and the last check used the square the removed piece had held. Method: find the piece between your heavy piece and the king, take it with check, name the squares now open, check the king's escape squares and count them before the last check, and mate on the opened line. Limits: the mechanism needs a target worth the pieces spent: in the first game the bishop given on h7 is paid for by the knight taken on g4 and the check makes the payment possible, while with nothing to take the same sacrifice is a bishop for a pawn, so the discovered attack is a way of collecting, not attacking; and taking the blocker can open the line for the defender or be a piece for nothing, so when he has the first mate every check must be safe. `[C3 L11, C8 L72]`
 
-1. Scan for crossing lines whenever one of his pieces defends two squares on different geometry - that is the interference square (L38 [→U045]). `[C1 L89]`
-2. Take the interposer to a square that is itself defended only by the piece you are cutting off (L37 [→U042]). `[C1 L89]`
-3. In the endgame, interference against a rook stopping two passers is usually the fastest win on the board (L44 [→U168]). `[C1 L89]`
-4. If the square is guarded by a pawn, look for deflection instead: the pawn cannot be lured, but the piece behind it can (L79 [→U040]). `[C1 L89]`
-5. When one enemy piece alone stops your mate or your fork. `[C12 L29]`
-6. When that piece can be taken, or traded, with one move. `[C12 L29]`
-7. When the same move also gives check or wins a pawn. `[C12 L29]`
-8. When an enemy queen is defended by a rook along a file. `[C12 L38]`
-9. When an enemy bishop guards a promotion square. `[C12 L38]`
-10. When two enemy rooks defend each other. `[C12 L38]`
-11. When one piece defends two squares, attack both in one move. `[C5 L32]`
-12. When his pieces defend along a line, look for the move that stands between them. `[C5 L32]`
-13. When the interference costs a pawn, count the mate it buys. `[C5 L32]`
-14. When the attack stops being forcing, build a second threat. `[C5 L32]`
-15. When a rook guards a blockading square, cut the rank. `[C5 L90]`
-16. When a bishop guards a queening square, block the diagonal. `[C5 L90]`
-17. When he defends with two pieces, cut one of them. `[C5 L90]`
-18. When the line is short, the cut does not work. `[C5 L90]`
-19. When two of his pieces guard one square, cut both. `[C5 L91]`
-20. When the cutting piece also attacks, he has no time. `[C5 L91]`
-21. When his king is boxed in, one cut is enough. `[C5 L91]`
-22. When he has a check, count it first. `[C5 L91]`
-23. When a pawn is on the seventh, look for the cut. `[C5 L92]`
-24. When a bishop blockades, place a piece on its diagonal. `[C5 L92]`
-25. When the king must check, count the pawn race. `[C5 L92]`
-26. When the pawn is safe, the win is near. `[C5 L92]`
-27. Before moving a piece off a line, look down the line it uncovers before you look at the square it goes to. `[C3 L11]`
-28. When a check also opens a line, count the move it buys before you decide the check is only a check. `[C3 L11]`
-29. When a target is guarded by one piece, take that piece with tempo first. `[C3 L11]`
-30. When your own line is covered by a single piece, remember that the piece is not free to move. `[C3 L11]`
-31. Your heavy piece is blocked: take the blocker. `[C8 L72]`
-32. The opponent has a mate: check your checks twice. `[C8 L72]`
-33. The king is locked: the line is short. `[C8 L72]`
-34. A piece steps aside: look at what it opens. `[C8 L72]`
-35. A defender guards two squares on one line: cut the line. `[C8 L118]`
-36. Two mates appear: take either. `[C8 L118]`
-37. The queen must guard f8: block her. `[C8 L118]`
-38. The checks are dropping: find the interference. `[C8 L118]`
-39. The king is caged: find the killer square first. `[C8 L218]`
-40. A defender guards that square: cut it off. `[C8 L218]`
-41. The enemy must take back: mate next. `[C8 L218]`
-42. Count every kind of spice a move has. `[C8 L218]`
+## Checks that cut a defender off (course 8, lectures 118, 218)
 
-## Limits, exceptions and contrary cases
-
-1. Interference needs a real intersection. Most positions have none, and a piece placed on a random line is just a piece offered for free. It also fails whenever he can take with the piece that is NOT doing the defending - always check the second capture before you commit (L35 [→U024]). `[C1 L89]`
-2. Annihilation fails when the piece you destroy is not the real guard: a second defender, or a pawn that takes over the square, leaves the idea dead. It also fails when the enemy can ignore the offer and use the free move for a check of his own. Look for both before you start. `[C12 L29]`
-3. Interference fails when the enemy can take the blocking piece with something else, or when the blocked piece is worth less than the piece you gave. It is rare because both conditions must hold. Count the material after the sacrifice before you play it. `[C12 L38]`
-4. An interfering piece that he can take with tempo helps him. Pick a square he cannot attack in one move. `[C5 L32]`
-5. An interference on a line he can open again is wasted. Count his recapture first. `[C5 L90]`
-6. A cut that allows a check on your own king is no cut. Check his forcing moves before you play it. `[C5 L91]`
-7. A cut that lets his rook reach the queueing square is wasted. Check the whole line before you play it. `[C5 L92]`
-8. The mechanism needs a target worth the pieces spent on it. In the first game below, the bishop given on h7 is paid for by the knight taken on g4, and the check is what makes the payment possible; with nothing to take at the end of the line, the same sacrifice is a bishop for a pawn. The discovered attack is a way of collecting, not a way of attacking. `[C3 L11]`
-9. Taking the blocker can open the line for the defender, and the capture may be a piece for nothing. The transcript's line is forced. When the opponent has the first mate, every check must be safe. `[C8 L72]`
-10. An interfering piece can be taken at once, and the interference can cut your own piece too. The transcript's line mates at once. When the piece can be taken, the check is a loss. `[C8 L118]`
-11. The board image could not be matched to the spoken line: the checks named in the transcript do not fit the squares on the image, and two kings are drawn in the same light colour. So no example is taken from that position. The method above is what the lecture teaches. `[C8 L218]`
+5. A check can cut a defender off, a spice of its own: a cut-off defender loses all the squares on its line. First example: of four checks, three were dropped fast (nothing followed, or a capture removed the piece); the rook check on g8 interfered with the queen's control of f8 and g8, a weakness of the last move cutting her from squares she had to guard, and then both the queen capture on f6 and the queen check on g8 mated (two mating squares from one interference: take either). Second example: of five checks, the bishop check on g2 was dropped because the rook took it and could come back (a check that only trades is not spice); the queen capture on f3 created a weakness on a guarded square, and the queen checks on g1 and g2 led nowhere; with the king caged, the winning check was the bishop capture on e1, an interruption cutting the enemy queen off from g1: the enemy had to take back, costing a move, g1 lost its defender and the queen check on g1 was mate, a move with multi spice (it took a piece, interrupted a defender and made the killer square, the square you mate on, work). Method: list the checks, drop those with no follow-up or answered by a gaining capture, find the killer square first and the piece guarding it, name for each check the squares the defender loses, cut the defender off by taking the piece in between or the defender, follow the forced reply (when he must take back, mate next) and mate on a square the defender cannot reach, checking the second way too and counting every kind of spice a move has. Limits: an interfering piece that can be taken at once makes the check a loss, and interference can cut your own piece too; and in the second lecture the board image could not be matched to the spoken line (the named checks did not fit the image's squares and both kings were drawn in the same light colour), so no example is taken from that position and only the method is taught. `[C8 L118, C8 L218]`
 
 ## Examples
 

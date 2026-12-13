@@ -8,84 +8,23 @@
 
 **Merges 4 source lessons:** C1 L19 *Judging An Exchange: Count First, Then Look At The Position*; C3 L3 *Attacked Twice, Defended Once*; C3 L7 *The Exchange Is Not A Trade*; C3 L20 *More Guards Than Attackers*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The classic count. `[C1 L19]`
-- You are not obliged to take every exchange in the chain. `[C1 L19]`
-- Order decides the count. `[C1 L19]`
-- The count is not the position. `[C1 L19]`
-- The numbers serve the plan, not the reverse. `[C1 L19]`
-- Before you bank the count, check the last recapture. `[C1 L19]`
-- Count the defenders before the attackers. `[C3 L3]`
-- A target guarded only by the king is loose. `[C3 L3]`
-- A pinned defender counts as none. `[C3 L3]`
-- A defender that recaptures onto a line through a bigger piece counts as none either. `[C3 L3]`
-- An overloaded defender counts once, not twice. `[C3 L3]`
-- One extra attacker is enough. `[C3 L3]`
-- The exchange is five for three, which is minus two. `[C3 L7]`
-- The debit is paid in squares, not in points. `[C3 L7]`
-- A pawn changes the sum. `[C3 L7]`
-- The exchange-up side must be asked what its rook can do. `[C3 L7]`
-- The piece that stays must have work. `[C3 L7]`
-- The endgame is where the count is checked again. `[C3 L7]`
-- The count is the point. `[C3 L20]`
-- The square is worth more than the pawn. `[C3 L20]`
-- The defenders take the opponent's plan away. `[C3 L20]`
+## Counting an exchange
 
-## The concept, point by point
+1. The method in three steps: list your attackers of the target from lowest value to highest, list his defenders the same way, then play the whole sequence in your head, lowest piece first each time, adding what each side wins and loses (bishop takes pawn +1, his bishop recaptures -3, your knight takes his bishop +3: +1 overall; take with the bishop first precisely because it forces the sequence, since taking with the knight lets him decline). You need not take every exchange in the chain: when the count turns negative halfway, take the first and stop (the lecture's knight for two pawns, -1, is refused by not playing the second capture). Order decides the count: the side whose most valuable piece recaptures last wins the arithmetic (rook takes pawn, queen takes rook, rook takes queen = +3; with the queen in the middle the same position is -3), so find which of your pieces enters last, look at the last capture first and work backwards. The count is a filter, not a verdict: it removes the moves that lose material for nothing and the position decides between the rest. Ask "is he forced to recapture?" before "how much do I win?": in the lecture's big sequence he plays ...Qb7 instead of taking the rook and the "winning" count disappears, and a count depending on his goodwill is not a count (L17's scan). A mate threat, a pin or a piece trapped on the eighth is worth more than any points; the numbers serve the plan: a rook given for forced mate is the best move (L12-L16) and a pawn given to open a line is an investment (P8). Before banking the count check the last recapture, since the piece ending the sequence may be pinned or overloaded (L30, L37). If the count is close (0, +1, -1), stop counting and look at the resulting structure and activity (P2, P11, G33). G33 and G34 are this point-count with the exceptions attached. `[C1 L19]`
 
-1. THE METHOD, in three steps: list YOUR attackers of the target from the lowest value to the highest; list HIS defenders the same way; then play the whole sequence in your head, lowest piece first each time, and add up what each side wins and loses. `[C1 L19]`
-2. THE CLASSIC COUNT: bishop takes a pawn (+1), his bishop recaptures (-3), your knight takes his bishop (+3) -> +1 overall. You took with the bishop precisely because it forces the sequence; taking with the knight first lets him decline. `[C1 L19]`
-3. YOU ARE NOT OBLIGED TO TAKE EVERY EXCHANGE IN THE CHAIN. When the count turns negative halfway, take the first exchange and stop: the lecture's knight for two pawns (-1) is refused by simply not playing the second capture. `[C1 L19]`
-4. ORDER DECIDES THE COUNT. The side whose most valuable piece recaptures LAST wins the arithmetic: rook takes pawn, queen takes rook, rook takes queen = +3. Put the queen in the middle of the sequence instead and the same position is -3. Before you start, find which of your pieces enters the chain last. `[C1 L19]`
-5. THE COUNT IS NOT THE POSITION. Your opponent is not forced to recapture: in the lecture's big sequence he plays ...Qb7 instead of taking the rook, and the "winning" count disappears. A mate threat, a pin or a piece trapped on the eighth rank is worth more than any number of points. `[C1 L19]`
-6. THE NUMBERS SERVE THE PLAN, NOT THE REVERSE. Sacrifices exist: a rook given for a forced mate is the best move on the board (L12 [→U013]-L16 [→U015]), and a pawn given to open a line is an investment (P8 [→U195]). `[C1 L19]`
-7. THE EXCHANGE SACRIFICE IS JUDGED BY HIS FILES AND YOUR COLOUR, not by the table: if his rooks have no file, the two points are not really there (L95 [→U146]). `[C1 L19]`
-8. BEFORE YOU BANK THE COUNT, CHECK THE LAST RECAPTURE: the piece that ends the sequence may itself be pinned or overloaded, and then the number you just added is wrong. This is the one line of the count that is about the position, not the arithmetic (L30 [→U030], L37 [→U042]). `[C1 L19]`
-9. COUNT THE DEFENDERS BEFORE THE ATTACKERS. A target is loose when more pieces attack it than can recapture on it, and the count is of pieces that can actually arrive, not of pieces that merely see the square. `[C3 L3]`
-10. A TARGET GUARDED ONLY BY THE KING IS LOOSE. The king is the one defender whose recapture you want, because a line piece taking there arrives with check and the king must step onto the square you chose. `[C3 L3]`
-11. A PINNED DEFENDER COUNTS AS NONE. If the recapture would expose the king, the defender is not a defender, and the piece it guards can be taken for nothing. `[C3 L3]`
-12. A DEFENDER THAT RECAPTURES ONTO A LINE THROUGH A BIGGER PIECE COUNTS AS NONE EITHER. Ask what stands behind the square, not what stands on it. `[C3 L3]`
-13. AN OVERLOADED DEFENDER COUNTS ONCE, NOT TWICE. If one piece guards two targets, then one of them is loose by definition, and the other is the move that wins it. `[C3 L3]`
-14. ONE EXTRA ATTACKER IS ENOUGH. Two against one wins a piece and three against two wins a piece; no combination is needed, only the count. `[C3 L3]`
-15. THE EXCHANGE IS FIVE FOR THREE, WHICH IS MINUS TWO. A rook given for a bishop or a knight loses two points on the table, and that debit is the price of whatever the position gives back. `[C3 L7]`
-16. THE DEBIT IS PAID IN SQUARES, NOT IN POINTS. The exchange is sound when the rook it removes had squares to use and the piece it leaves has none; nothing else repays it. `[C3 L7]`
-17. A PAWN CHANGES THE SUM. Five for four is a different trade from five for three, and the extra pawn is usually what makes an exchange sacrifice respectable rather than reckless. `[C3 L7]`
-18. THE EXCHANGE-UP SIDE MUST BE ASKED WHAT ITS ROOK CAN DO. Material that has no squares is not an advantage, and the exchange is the commonest place on the board where that shows. `[C3 L7]`
-19. THE PIECE THAT STAYS MUST HAVE WORK: a bishop with a diagonal, a knight with a square it can hold. An exchange paid for a piece with nowhere to go buys nothing. `[C3 L7]`
-20. THE ENDGAME IS WHERE THE COUNT IS CHECKED AGAIN. An exchange that survives into a simple position has to survive the arithmetic there, and rook against minor with pawns on both wings usually does not. `[C3 L7]`
-21. OVERPROTECTION MEANS MORE DEFENDERS THAN THE SQUARE HAS ATTACKERS, and the guards are pieces placed on squares they would not otherwise reach. `[C3 L20]`
-22. THE COUNT IS THE POINT: count the attacks on a central square, count the defences, and add a defender only when it has no better square. `[C3 L20]`
-23. A CENTRE PAWN THAT CAN BE DEFENDED TWICE IS NOT A TARGET, and a pawn chain that can be defended is a pawn chain that cannot be undermined. `[C3 L20]`
-24. THE SQUARE IS WORTH MORE THAN THE PAWN. If the pawn goes and the square stays guarded, the exchange has been a profit and not a loss. `[C3 L20]`
-25. THE DEFENDERS TAKE THE OPPONENT'S PLAN AWAY. Overprotection works by removing the moves the other side wanted, not by attacking anything. `[C3 L20]`
-26. THE GUARDS MUST HAVE NOWHERE BETTER TO GO, because a piece that is only piling up on a square it cannot reach is a piece doing nothing. `[C3 L20]`
+## Count the defenders that really defend (course 3, lecture 3)
 
-## When to use it
+2. Count the defenders before the attackers: a target is loose when more pieces attack it than can recapture, counting only pieces that can actually arrive, not those that merely see the square, and one extra attacker is enough (two against one, three against two, win a piece with no combination). Before any capture name the defenders and cross out three kinds: the king, whose recapture you want because a line piece taking there arrives with check and drags the king onto your square (a target guarded only by the king is loose, so when your king defends a pawn count it as none and add a real defender or move the pawn); the pinned defender, whose recapture would expose the king; and a defender that would recapture onto a line through a bigger piece (ask what stands behind the square, not on it). An overloaded defender counts once: if one piece guards two targets, one is loose and the other is the move that wins it. If the list is empty, take the piece; when the count is equal, ask which defender must recapture and what stands behind that square; after an exchange recount on the square where the recapturing piece now stands, often the next loose piece. Limit: the count is a shortcut, not an evaluation: in the first game the square has one attacker and one defender and taking still wins by force because the capture opens a file, so a reader who stops at "even" misses it; and an even count can lose material when the recapture comes with check or wins a bigger piece. `[C3 L3]`
 
-1. Do the count as a filter, not as a verdict: it removes the moves that lose material for nothing, and then the position decides between what is left. `[C1 L19]`
-2. Answer "is he forced to recapture?" before you answer "how much do I win?" A count that depends on his goodwill is not a count (L17 [→U023]). `[C1 L19]`
-3. In a chain, look at the last capture first, then work backwards - that is the piece that decides who profits. `[C1 L19]`
-4. If the count is close (0, +1, -1), stop counting and look at the resulting structure and activity instead: the pieces left on the board matter more than the point difference (P2 [→U165], P11 [→U164], G33 [→U021]). `[C1 L19]`
-5. Before any capture, name the defenders and cross out the king, the pinned and the overloaded; if the list is empty, take the piece. `[C3 L3]`
-6. When you defend a pawn with your king, count that defence as none and add a real defender, or move the pawn out of the way. `[C3 L3]`
-7. When the count is equal, ask which defender must recapture and what stands behind that square; the answer decides the capture. `[C3 L3]`
-8. After an exchange, recount on the square the recapturing piece now stands on; it is often the next loose piece. `[C3 L3]`
-9. Before giving the exchange, name the squares the enemy rook loses and the squares your own piece gains. `[C3 L7]`
-10. When the exchange is offered, ask what the remaining rook will attack after the trade, not how many points are on the board. `[C3 L7]`
-11. When the offer includes a pawn, count the pawn before deciding: five for four is a different move from five for three. `[C3 L7]`
-12. When the board gets simple, check the exchange again on the board and not in the score. `[C3 L7]`
-13. Before a pawn push, count how many times the square it lands on can be defended and how many times it can be attacked. `[C3 L20]`
-14. Put the pieces that have no good square on the defence of the central pawn instead of on the wing. `[C3 L20]`
-15. When you are the one attacking such a square, look for the pawn break that removes a defender rather than the pawn that sits on it. `[C3 L20]`
-16. When your opponent has no counterplay, do not rush: improve the worst piece before opening a second front. `[C3 L20]`
+## The exchange sacrifice: paid in squares (course 1 lecture 19, course 3 lecture 7)
 
-## Limits, exceptions and contrary cases
+3. The exchange is five for three, minus two on the table, and that debit is the price of whatever the position gives back; it is judged by his files and your colour, not the table: if his rooks have no file the two points are not really there (L95). The debit is paid in squares: the exchange is sound when the rook it removes had squares and the piece it leaves has none, so before giving it name the squares his rook loses and yours gains. A pawn changes the sum: five for four is a different trade from five for three, and the extra pawn usually makes the sacrifice respectable rather than reckless, so count it first. Ask the exchange-up side what its rook can do: material without squares is not an advantage, and the exchange is the commonest place that shows; when it is offered ask what the remaining rook will attack after the trade, not how many points are on the board. The piece that stays must have work, a bishop with a diagonal or a knight with a square it can hold. The endgame checks the count again: when the board gets simple, recheck the exchange on the board, not in the score, because rook against minor piece with pawns on both wings usually wins for the rook. Limit: both sacrifices in the lecture come out level on the table and only one is sound, the whole point; but the arithmetic returns at the end, so a sacrifice correct in the middlegame can be wrong the moment the pieces come off. `[C1 L19, C3 L7]`
 
-1. None. G33 [→U021] and G34 [→U021] are the point-count with the exceptions attached; the "opponent is not obliged" warning is the same idea as L17 [→U023]'s scan. `[C1 L19]`
-2. The count is a shortcut, not an evaluation. In the first game below the square has one attacker and one defender, an even count, and taking it wins by force because the capture opens a file rather than because the count is favourable. A reader who stops at even and equal will miss it. In the other direction, an even count can also lose material when the recapture comes with check or wins a bigger piece. `[C3 L3]`
-3. Both sacrifices below come out level on the table and only one of them is sound, which is the whole point of the lecture. But the arithmetic does come back at the end: a rook against a knight with pawns on both wings is usually a rook win, so a sacrifice that was correct in the middlegame can be wrong the moment the pieces come off. `[C3 L7]`
-4. The idea has a cost and it is paid in time. A piece guarding a square it does not need to guard is a piece not doing anything else, and against an opponent who breaks in the centre with pawns the extra guards can be watching a square that no longer matters. In the game below Black's chance was to play h5 at once and hit the pawn chain before the guards arrived. `[C3 L20]`
+## Overprotection (course 3, lecture 20)
+
+4. Overprotection means more defenders than the square has attackers, the guards being pieces put on squares they would not otherwise reach. Count the attacks and defences on a central square and add a defender only when it has no better square (put the pieces that have no good square on the defence of the central pawn rather than the wing); before a pawn push count how often its landing square can be defended and attacked. A centre pawn that can be defended twice is not a target, and a defensible pawn chain cannot be undermined. The square is worth more than the pawn: if the pawn goes and the square stays guarded, the exchange was a profit. The defenders work by taking away the moves the opponent wanted, not by attacking, and against an opponent with no counterplay do not rush: improve the worst piece before opening a second front. When you attack such a square, look for the pawn break that removes a defender rather than hitting the pawn on it. The guards must have nowhere better to go, because a piece piling on a square it cannot use does nothing. Limit: the idea costs time: a piece guarding a square it need not guard does nothing else, and against an opponent who breaks in the centre with pawns the extra guards may watch a square that no longer matters; in the game Black's chance was ...h5 at once, hitting the chain before the guards arrived. `[C3 L20]`
 
 ## Examples
 

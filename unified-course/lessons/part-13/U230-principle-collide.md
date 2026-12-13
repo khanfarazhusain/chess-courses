@@ -6,40 +6,23 @@
 
 **Merges 1 source lesson:** C1 L121 *When Two Principles Collide: Which One Wins*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Tactics override everything. `[C1 L121]`
-- King safety overrides material preferences. `[C1 L121]`
-- The collisions that actually happen. `[C1 L121]`
-- Match the mode to the score. `[C1 L121]`
-- When two moves are equal, choose the one that asks more. `[C1 L121]`
-- Do not break a rule by feeling. `[C1 L121]`
-- The phase-5 breaks, the ones that need a line. `[C1 L121]`
-- The elo gate on breaking rules. `[C1 L121]`
+## Rules are shortcuts: the order of priority (course 1, lecture 121)
 
-## The concept, point by point
+1. RULES ARE SHORTCUTS, NOT LAWS, and they have an order: tactics first, then king safety and his attack map, then the clock, then the initiative, then the endgame verdict, and only then the static principles (L34, L35). Tactics override everything: a mate in two or a hanging piece ends the discussion about development, structure and space (L15, L83). King safety overrides material preferences: a pawn or an exchange given for the attack is the rule working, not breaking (L71). When two principles pull opposite ways, score them on the order above, not on which one you learned first (L34). `[C1 L121]`
 
-1. RULES ARE SHORTCUTS, NOT LAWS, and they have an order: tactics first, then king safety and his attack map, then the clock, then the initiative, then the endgame verdict, and only then the static principles (L34 [→U229], L35 [→U024]). `[C1 L121]`
-2. TACTICS OVERRIDE EVERYTHING. A mate in two or a hanging piece ends the discussion about development, structure and space (L15 [→U014], L83 [→U027]). `[C1 L121]`
-3. KING SAFETY OVERRIDES MATERIAL PREFERENCES: a pawn or an exchange given for the attack is the rule working, not breaking (L71 [→U181]). `[C1 L121]`
-4. THE TWELVE REAL EXCEPTIONS, one list: bishop before knight when it pins; the same piece twice when it is attacked; the queen out early when it takes something free; castling later when the queens are off; a pawn push in front of your king for luft; doubled pawns for a file or the bishop pair; no trade into a drawn ending; the rook not behind the passer in the Vancura and Philidor defences; no prophylaxis when your own threat is faster; no worst-piece move when a break must be played now; no deep calculation in time trouble; not the objectively best move when two moves are equal and one asks harder questions (L20 [→U099], L33 [→U162], L62 [→U197], L92 [→U157]). `[C1 L121]`
-5. THE COLLISIONS THAT ACTUALLY HAPPEN: develop against win material; castle against keep the king in the centre; trade when ahead against avoid the drawn ending; structure against activity; prophylaxis against your own attack; worst piece against the urgent break; the pawn shield against luft; the rook behind the passer against the Vancura; deep search against the clock (L23 [→U102], L28 [→U157], L74 [→U183], L92 [→U157]). `[C1 L121]`
-6. MATCH THE MODE TO THE SCORE. Clearly better: convert, strip his counterplay, no adventures. Slightly better: fix one weakness, open a second. Equal: create imbalance and ask questions. Slightly worse: active defence, trade his best attacker. Clearly worse: fortress or chaos (L63 [→U196], L86 [→U057]). `[C1 L121]`
-7. WHEN TWO MOVES ARE EQUAL, CHOOSE THE ONE THAT ASKS MORE. Keep queens and knights on, keep the tension, pose the threat on both wings; do not liquidate into a dead draw by reflex (L92 [→U157]). `[C1 L121]`
-8. DO NOT BREAK A RULE BY FEELING. Early on the rules are followed; later they are broken only with a concrete line or a concrete compensation you can name (L34 [→U229]). `[C1 L121]`
-9. THE PHASE-5 BREAKS, THE ONES THAT NEED A LINE: an early g4/h4 storm against a fianchettoed king, and rook development delayed to keep the tension. Both are rule-breaking for a concrete reason, not a style (L72 [→U181], L27 [→U105]). `[C1 L121]`
-10. THE ELO GATE ON BREAKING RULES: 400-1200 follow them strictly; 1200-1800 break one only with a two-to-four-ply tactical win; 1800-2400 with concrete dynamic or static compensation; 2400-3000 may bend the objective move inside -0.2 to +0.3 for practical value (L34 [→U229], L45 [→U136]). `[C1 L121]`
+## The exceptions and collisions
 
-## When to use it
+2. THE TWELVE REAL EXCEPTIONS, one list: bishop before knight when it pins; the same piece twice when it is attacked; the queen out early when it takes something free; castling later when the queens are off; a pawn push in front of your king for luft; doubled pawns for a file or the bishop pair; no trade into a drawn ending; the rook not behind the passer in the Vancura and Philidor defences; no prophylaxis when your own threat is faster; no worst-piece move when a break must be played now; no deep calculation in time trouble; not the objectively best move when two moves are equal and one asks harder questions (L20, L33, L62, L92). The list of exceptions is a checklist, not a licence: each line has a condition attached, and only the condition lets you break the rule (L28). Write the exception next to the rule when you learn it: a rule whose exception you cannot state is a rule you will misapply (L43). `[C1 L121]`
+3. THE COLLISIONS THAT ACTUALLY HAPPEN: develop against win material; castle against keep the king in the centre; trade when ahead against avoid the drawn ending; structure against activity; prophylaxis against your own attack; worst piece against the urgent break; the pawn shield against luft; the rook behind the passer against the Vancura; deep search against the clock (L23, L28, L74, L92). `[C1 L121]`
+4. THE PHASE-5 BREAKS, THE ONES THAT NEED A LINE: an early g4/h4 storm against a fianchettoed king, and rook development delayed to keep the tension. Both are rule-breaking for a concrete reason, not a style (L72, L27). `[C1 L121]`
 
-1. When two principles pull opposite ways, score them on the order above, not on which one you learned first (L34 [→U229]). `[C1 L121]`
-2. Write the exception next to the rule when you learn it: a rule whose exception you cannot state is a rule you will misapply (L43 [→U199]). `[C1 L121]`
-3. In a sharp position, one of your candidates should be the quiet move. It is the one the rules are usually about (L35 [→U024]). `[C1 L121]`
-4. The list of exceptions is a checklist, not a licence: each line has a condition attached, and only the condition lets you break the rule (L28 [→U157]). `[C1 L121]`
+## Mode, choice and rating gate
 
-## Limits, exceptions and contrary cases
-
-1. Two rules can both be right and the position still be decided by a third thing - his clock, his nerves, the score you need. The stack orders the chess; it does not order the tournament (L43 [→U199]). And a player who quotes exceptions before he can follow the rules has simply found a vocabulary for blundering. `[C1 L121]`
+5. MATCH THE MODE TO THE SCORE. Clearly better: convert, strip his counterplay, no adventures. Slightly better: fix one weakness, open a second. Equal: create imbalance and ask questions. Slightly worse: active defence, trade his best attacker. Clearly worse: fortress or chaos (L63, L86). When two moves are equal, choose the one that asks more: keep queens and knights on, keep the tension, pose the threat on both wings; do not liquidate into a dead draw by reflex (L92). In a sharp position, one of your candidates should be the quiet move; it is the one the rules are usually about (L35). `[C1 L121]`
+6. DO NOT BREAK A RULE BY FEELING. Early on the rules are followed; later they are broken only with a concrete line or a concrete compensation you can name (L34). The Elo gate on breaking rules: 400-1200 follow them strictly; 1200-1800 break one only with a two-to-four-ply tactical win; 1800-2400 with concrete dynamic or static compensation; 2400-3000 may bend the objective move inside -0.2 to +0.3 for practical value (L34, L45). `[C1 L121]`
+7. Limit: two rules can both be right and the position still be decided by a third thing - his clock, his nerves, the score you need. The stack orders the chess; it does not order the tournament (L43). And a player who quotes exceptions before he can follow the rules has simply found a vocabulary for blundering. `[C1 L121]`
 
 ## Examples
 

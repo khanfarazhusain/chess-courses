@@ -8,415 +8,109 @@
 
 **Merges 21 source lessons:** C1 L44 *Passed Pawns: The Runner, And How To Stop It*; C1 L93 *Passed Pawns At Work: Connected, Distant, Protected*; P37 P9 *If You Have A Passed Pawn, Push It*; C5 L96 *Make The Pawn A Passer*; C5 L97 *Free The Passed Pawn*; C5 L98 *The Passer And The Rook*; C5 L133 *The Blockade*; C3 L15 *A Pawn With Nobody In Front Of It*; C3 L43 *Blockade Before You Take*; C3 L45 *Two Connected Passed Pawns Beat A Piece*; C4 L5 *Trade Into The Pawn You Can Blockade*; C4 L15 *The Pawn That Walks Past The Blockade*; C4 L25 *Spend The Pair On One Passed Pawn*; C4 L31 *A Pawn Two Moves From Queening Is Worth A Piece*; C6 L59 *Give A Pawn For A Passed Pawn*; C6 L61 *Drive The Passed Pawn With Forcing Moves*; C6 L62 *Keep The Blockade, Do Not Take More*; C6 L65 *Give A Pawn To Open The File For The Passer*; C6 L78 *Let His Capture Give You The Passed Pawn*; C2 L24 *The Double Hat: Passed Pawn And Pin*; C11 L31 *Passed Pawns On Two Wings*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- That is why it is dangerous. `[C1 L44]`
-- It is also a weapon without moving. `[C1 L44]`
-- Block it early, on the square directly in front. `[C1 L44]`
-- The heavy pieces are the worst blockers. `[C1 L44]`
-- One exception cuts across all of that. `[C1 L44]`
-- The outside passer wins king endings. `[C1 L44]`
-- Connected passed pawns win alone. `[C1 L93]`
-- The distant passed pawn is a decoy. `[C1 L93]`
-- The protected passed pawn cannot be attacked. `[C1 L93]`
-- In the middlegame they are payment for trades. `[C1 L93]`
-- A blocked pawn is not a passer. `[C5 L96]`
-- The passer is a weapon. `[C5 L96]`
-- The rook is bad behind the pawn. `[C5 L96]`
-- A pawn on the seventh is worth a piece. `[C5 L96]`
-- The promotion is often a tactic. `[C5 L96]`
-- The pawn needs one friend. `[C5 L96]`
-- The king can help or hurt. `[C5 L96]`
-- A passer under lock and key is not a weapon. `[C5 L97]`
-- The blockader is often loose. `[C5 L97]`
-- Two things to check. `[C5 L97]`
-- The sacrifice on the blockader is the tool. `[C5 L97]`
-- The king must not reach the pawn. `[C5 L97]`
-- The pawn can win without queening. `[C5 L97]`
-- The ending is the test. `[C5 L97]`
-- The rook is the best friend of the passer. `[C5 L98]`
-- The rook behind the passer is the strong side. `[C5 L98]`
-- The blockading rook is a liability. `[C5 L98]`
-- A piece that blockades can be attacked. `[C5 L98]`
-- The pawn can be the bait. `[C5 L98]`
-- The last rank is always a risk. `[C5 L98]`
-- The pawn is not the only plan. `[C5 L98]`
-- A blockade stops a pawn. `[C5 L133]`
-- The pawn then defends nothing. `[C5 L133]`
-- The blockading piece is safe. `[C5 L133]`
-- It acts like a pin. `[C5 L133]`
-- Find the square he needs. `[C5 L133]`
-- Take the defence away early. `[C5 L133]`
-- One small move can do it. `[C5 L133]`
-- The file is the road that gets it there. `[C3 L15]`
-- A passed pawn ties pieces down without attacking anything. `[C3 L15]`
-- The first step is a pawn offer. `[C3 L43]`
-- Count the pawns that could guard it, not the pieces. `[C4 L5]`
-- The backward pawn sits on the file your rook already owns. `[C4 L5]`
-- One square in front of it is the whole target. `[C4 L5]`
-- Trade the bishop that could contest that square. `[C4 L5]`
-- A pawn defended by a queen alone is two pawns. `[C4 L5]`
-- Fix the pawn before you attack the king. `[C4 L5]`
-- Count the squares the pawn gains, not the squares it holds. `[C4 L15]`
-- His pieces must stop it and cannot. `[C4 L15]`
-- The pawn's march was not enough, and that is the point. `[C4 L15]`
-- Count the bishops before you fix a pawn. `[C4 L25]`
-- The push turns two pawns into one passed pawn. `[C4 L25]`
-- The pawn that steps past the other attacks new squares. `[C4 L25]`
-- The passed pawn costs him tempi. `[C4 L25]`
-- The pawn is spent for the rooks. `[C4 L25]`
-- The count at the end. `[C4 L25]`
-- Count the moves, not the points. `[C4 L31]`
-- The pawn pays before it queens. `[C4 L31]`
-- The pawn opens the diagonal of the piece behind it. `[C4 L31]`
-- His king in the centre is the second target. `[C4 L31]`
-- The queen enters on the square the pawn vacated. `[C4 L31]`
-- Two hats, one position. `[C2 L24]`
-- Take with the bishop to keep the pawn rolling. `[C2 L24]`
-- The king goes to the square the bishop does not use. `[C2 L24]`
-- The passed pawn becomes the strongest piece. `[C2 L24]`
-- The mate uses the pinned rook as the last defender. `[C2 L24]`
+## The passed pawn: what it is and why it is dangerous (principle P9; course 1 lectures 44 and 93; course 3 lecture 15)
 
-## The concept, point by point
+1. A PASSED PAWN has no enemy pawn on its file or on the two adjacent files (in front of it) that can stop it: nothing but pieces stands between it and the eighth rank, and that is a fact about squares, not a promise about the result (C3 L15). RECOGNITION FIRST: the exercises are only this count, for both colours, over and over (C1 L93, L44). Before counting a passed pawn, count the enemy pawns on the three files it needs (C3 L15). It is an asset that wants to move forward: push it, as long as pushing does not simply lose it (P9). `[C1 L44, C1 L93, P37 P9, C3 L15]`
+2. THAT IS WHY IT IS DANGEROUS: it can become a queen, so he has to spend pieces on it. A passer is a threat that does not need your attack to exist (P9). Its whole value is that there is no pawn wall in front of it: it is the only pawn that can realistically promote. Pushing it has a second effect that is often as important as promotion: it restricts the opponent. In the illustrative game (White-Ahmed Ali, 2016) White pushed d6 and then d7, and the black rook on f8 was simply frozen - it had no square to go to while it had to watch the pawn. To stop a passed pawn the opponent must use PIECES, and those pieces become passive. IT IS ALSO A WEAPON WITHOUT MOVING: while it sits there, his pieces are tied to it - that is restriction with a pawn as the bait (L40). A PASSED PAWN TIES PIECES DOWN WITHOUT ATTACKING ANYTHING: count the pieces the opponent must keep near it, and that count is its real value (C3 L15). ITS VALUE IS THE SQUARE IT WILL OCCUPY, so a pawn two moves from the eighth is worth more than a pawn four moves from it, wherever it stands (C3 L15). `[C1 L44, P37 P9, C3 L15]`
+3. BLOCK IT EARLY, ON THE SQUARE DIRECTLY IN FRONT. The further it runs, the more it is supported and the fewer squares your blocker has. THE KNIGHT IS THE BEST BLOCKER, because it jumps: the pawn does not block its view, it keeps all eight squares, and it can attack the pawn's supporters while it waits (N14). No pawn can drive it off the square. THE BISHOP IS SECOND BEST, and only when the diagonals beside the pawn are open - a bishop on the blockade square keeps its activity only if it is the right colour for that square. THE HEAVY PIECES ARE THE WORST BLOCKERS: a rook or queen on the blocking square is a target, not a guard. In the endgame the KING is a fine blocker, because he is not losing anything by standing still (K30). ONE EXCEPTION CUTS ACROSS ALL OF THAT: AGAINST A ROOK PAWN the knight is a poor blocker. Its squares shrink near the edge, so a passed a- or h-pawn is the hardest pawn in chess for a knight to stop (N13). WHEN THE PAWN IS BLOCKED, THE SQUARE IN FRONT OF IT IS THE TARGET, and the pawn becomes a weakness on the same square where it was a threat (C3 L15). `[C1 L44, C3 L15]`
+4. PUSH THE PASSER, but only with support: an unsupported runner is a target (L93). THE PAWN IS PUSHED WITH THE PIECES AND NOT AHEAD OF THEM, because a passed pawn that outruns its own rooks is a target rather than a threat (C3 L15). THE FILE IS THE ROAD THAT GETS IT THERE: a rook behind its own passed pawn is worth more than a rook on a wing with nothing to do (C3 L15). THE OUTSIDE PASSER WINS KING ENDINGS: it pulls his king away while yours eats the other wing (L61). Push it until it is stopped, then support it with a rook from behind or a king in the endgame. In the middlegame, the threat of promotion is often worth more than promotion itself: it ties the opponent's pieces to the defence. Trade the pawn for a piece when the pawn has done its restricting job. `[C1 L44, C3 L15, P37 P9]`
+5. CONNECTED PASSED PAWNS WIN ALONE: two pawns side by side on the sixth and fifth need no king. He stops one, the other runs - the lecture shows it winning with the king still at home. Against a rook the arithmetic is the same: the rook stops one and the other queens (L46, L28). THE DISTANT PASSED PAWN IS A DECOY: a passer three or more files from every other pawn pulls his king to the far side, and your king then eats the base of his pawn chain on the other wing (L61, L41). THE PROTECTED PASSED PAWN CANNOT BE ATTACKED: a pawn defended by a pawn cannot be taken by the king, and to remove the defender he must first remove the guard - and while he tries, the passer walks (L46). THE BARRIER: two pawns side by side stop his king entering your half. Behind that wall your king walks up and the win is a matter of escort (L13, L61). IN THE MIDDLEGAME THEY ARE PAYMENT FOR TRADES: every exchange changes the pawn structure, so look at HIS structure after the trade, not only at yours. The lecture's exercise is exactly this: three passers against two and the position is lost (L28, L32). `[C1 L93]`
+6. Use: when you own a passer: push it, support it with the king in the endgame, and put a rook BEHIND it - yours or his, the rook belongs behind the pawn (P9, R25). When you face one: blockade first, then attack the pawn's support, then win the blocker's opposite number - in that order (L37); when the opponent has a passed pawn, blockade in front of it before doing anything else (C3 L15). Choose the blockading square before the piece: find the square in front, then find the piece that is happy to live there for ten moves (L31). Count the passer in the material: a pawn on the sixth with a rook behind it is worth more than a piece that does nothing (L18, L34). Count passers on both sides before every exchange in the middlegame, and trade towards the structure you like, not away from it (L28, L34). With a distant passer, do not push it to promote: push it to distract, and use the king on the other wing - the pawn is a decoy, not a queen (L41, L61). Create a protected passer when you can: pawn chains that support each other are worth more than a pawn that needs a piece to guard it (L32, L46). With connected passers, advance the pair together and keep the king near enough to escort: the pair wins alone only when nothing blocks it (L44). Trade pieces, not pawns, when you own the passer (C3 L15). Put a rook on the file behind the pawn, not beside it (C3 L15). `[C1 L44, C1 L93, C3 L15]`
+7. Limits: a passer is not automatically strong: a blockaded, isolated passer on a square the opponent controls is a target, not an asset (P3, L32). And "push it" is not a licence to push into a blockade - the king and the rook have to be ready first (P9). A passed pawn that can be blockaded by a knight on a square it cannot be driven from is a target, not a winner (L44, L47); and pushing too fast leaves it unsupported: the lecture escorts first and pushes second (L33, L34). Do not push it into a blockade you cannot break (an enemy piece that can sit in front of it permanently), and do not push it if it is simply lost to a pawn or piece. A passed pawn that cannot advance yet is not an argument to push it now - prepare the advance with pieces/king first. The counter to this principle, from the other side of the board: a KNIGHT planted on the square in front of the passer, supported by a pawn so that it can never be kicked, freezes the pawn for the rest of the game (N14). Against such a blockader a passed pawn stops being an asset - so before pushing, check whether a knight can sit in front of it permanently. A passed pawn in the middlegame with queens and rooks on is often a target rather than an asset: its own advance opens lines to its king, and the blockading square is usually the best square on the board for the defender. In the game below the pawn was only decisive after most of the pieces had been exchanged, including both pairs of rooks (C3 L15). `[C1 L44, C1 L93, P37 P9, C3 L15]`
+8. The other piece that belongs behind a passed pawn is the ROOK - yours or the opponent's, it is the best square for it either way (R25). Behind your own passer it pushes the pawn and keeps its freedom; behind the opponent's it attacks the pawn and cuts his king off from it. This is the one way to support a passed pawn without making the supporting piece passive. A rook and pawn are usually worth less than two minor pieces (G33), and the exception is exactly this one: a passed pawn that the rook supports from behind. That combination of two pieces working together is the reason the "2 minor pieces > rook + pawn" rule is a rule and not a law. `[P37 P9]`
 
-1. A PASSED PAWN has no enemy pawn on its file or on the two adjacent files that can stop it. Nothing but pieces stands between it and the eighth rank. `[C1 L44]`
-2. THAT IS WHY IT IS DANGEROUS: it can become a queen, so he has to spend pieces on it. A passer is a threat that does not need your attack to exist (P9 [→U168]). `[C1 L44]`
-3. IT IS ALSO A WEAPON WITHOUT MOVING: while it sits there, his pieces are tied to it - that is restriction with a pawn as the bait (L40 [→U153]). `[C1 L44]`
-4. BLOCK IT EARLY, ON THE SQUARE DIRECTLY IN FRONT. The further it runs, the more it is supported and the fewer squares your blocker has. `[C1 L44]`
-5. THE KNIGHT IS THE BEST BLOCKER, because it jumps: the pawn does not block its view, it keeps all eight squares, and it can attack the pawn's supporters while it waits (N14 [→U142]). No pawn can drive it off the square. `[C1 L44]`
-6. THE BISHOP IS SECOND BEST, and only when the diagonals beside the pawn are open - a bishop on the blockade square keeps its activity only if it is the right colour for that square. `[C1 L44]`
-7. THE HEAVY PIECES ARE THE WORST BLOCKERS: a rook or queen on the blocking square is a target, not a guard. In the endgame the KING is a fine blocker, because he is not losing anything by standing still (K30 [→U206]). `[C1 L44]`
-8. ONE EXCEPTION CUTS ACROSS ALL OF THAT: AGAINST A ROOK PAWN the knight is a poor blocker. Its squares shrink near the edge, so a passed a- or h-pawn is the hardest pawn in chess for a knight to stop (N13 [→U141]). `[C1 L44]`
-9. PUSH THE PASSER, but only with support: an unsupported runner is a target (L93 [→U168]). `[C1 L44]`
-10. THE OUTSIDE PASSER WINS KING ENDINGS: it pulls his king away while yours eats the other wing (L61 [→U206]). `[C1 L44]`
-11. RECOGNITION FIRST: a passed pawn has no enemy pawn on its file or on either neighbouring file, ahead of it. The exercises are only this count, for both colours, over and over (L44 [→U168]). `[C1 L93]`
-12. CONNECTED PASSED PAWNS WIN ALONE: two pawns side by side on the sixth and fifth need no king. He stops one, the other runs - the lecture shows it winning with the king still at home. Against a rook the arithmetic is the same: the rook stops one and the other queens (L46 [→U170], L28 [→U157]). `[C1 L93]`
-13. THE DISTANT PASSED PAWN IS A DECOY: a passer three or more files from every other pawn pulls his king to the far side, and your king then eats the base of his pawn chain on the other wing (L61 [→U206], L41 [→U155]). `[C1 L93]`
-14. THE PROTECTED PASSED PAWN CANNOT BE ATTACKED: a pawn defended by a pawn cannot be taken by the king, and to remove the defender he must first remove the guard - and while he tries, the passer walks (L46 [→U170]). `[C1 L93]`
-15. THE BARRIER: two pawns side by side stop his king entering your half. Behind that wall your king walks up and the win is a matter of escort (L13 [→U013], L61 [→U206]). `[C1 L93]`
-16. IN THE MIDDLEGAME THEY ARE PAYMENT FOR TRADES: every exchange changes the pawn structure, so look at HIS structure after the trade, not only at yours. The lecture's exercise is exactly this: three passers against two and the position is lost (L28 [→U157], L32 [→U161]). `[C1 L93]`
-17. A passed pawn - no enemy pawn on its file or on the two adjacent files - is an asset that wants to move forward. Push it, as long as pushing does not simply lose it. `[P37 P9]`
-18. A passed pawn's whole value is that there is no pawn wall in front of it: it is the only pawn that can realistically promote. Pushing it has a second effect that is often as important as promotion: it restricts the opponent. In the illustrative game (White-Ahmed Ali, 2016) White pushed d6 and then d7, and the black rook on f8 was simply frozen - it had no square to go to while it had to watch the pawn. To stop a passed pawn the opponent must use PIECES, and those pieces become passive. `[P37 P9]`
-19. A BLOCKED PAWN IS NOT A PASSER. It becomes one when the pawn in front of it moves or is taken. `[C5 L96]`
-20. THE PASSER IS A WEAPON. It ties his pieces to the square in front of it. `[C5 L96]`
-21. THE ROOK IS BAD BEHIND THE PAWN. Tarrasch said the rook belongs behind the passer, and it is true for both sides. `[C5 L96]`
-22. A PAWN ON THE SEVENTH IS WORTH A PIECE. Count it in the material. `[C5 L96]`
-23. THE PROMOTION IS OFTEN A TACTIC. The new queen arrives with a check. `[C5 L96]`
-24. THE PAWN NEEDS ONE FRIEND. A bishop or a rook on the promotion square is enough. `[C5 L96]`
-25. THE KING CAN HELP OR HURT. Check which king is closer to the queueing square. `[C5 L96]`
-26. A PASSER UNDER LOCK AND KEY IS NOT A WEAPON. The blockader must go. `[C5 L97]`
-27. THE BLOCKADER IS OFTEN LOOSE. A piece that holds the pawn guards nothing else. `[C5 L97]`
-28. TWO THINGS TO CHECK: CAN HE BLOCKADE, AND CAN HIS ROOK GET BEHIND? If not, the pawn runs. `[C5 L97]`
-29. THE SACRIFICE ON THE BLOCKADER IS THE TOOL. Give material, and the pawn is free. `[C5 L97]`
-30. THE KING MUST NOT REACH THE PAWN. A pawn is only dangerous when the enemy king is far away. `[C5 L97]`
-31. THE PAWN CAN WIN WITHOUT QUEENING. The threat of the new queen is often enough to mate. `[C5 L97]`
-32. THE ENDING IS THE TEST. If you cannot convert the passer, the combination was not enough. `[C5 L97]`
-33. THE ROOK IS THE BEST FRIEND OF THE PASSER. It escorts the pawn and it guards the queueing square. `[C5 L98]`
-34. THE ROOK BEHIND THE PASSER IS THE STRONG SIDE. Tarrasch's rule holds for both colours. `[C5 L98]`
-35. THE BLOCKADING ROOK IS A LIABILITY. It guards the pawn and nothing else. `[C5 L98]`
-36. A PIECE THAT BLOCKADES CAN BE ATTACKED. When it must also guard its own king, it fails. `[C5 L98]`
-37. THE PAWN CAN BE THE BAIT. His pieces come to the pawn, and your attack goes to his king. `[C5 L98]`
-38. THE LAST RANK IS ALWAYS A RISK. Check the back rank before you push the pawn. `[C5 L98]`
-39. THE PAWN IS NOT THE ONLY PLAN. Sometimes the pawn wins the game while it only threatens to queen. `[C5 L98]`
-40. A BLOCKADE STOPS A PAWN. One of your pieces stands on the square in front of his pawn, so the pawn cannot move. `[C5 L133]`
-41. THE PAWN THEN DEFENDS NOTHING. The square it was going to cover stays open, and that square is often near his king. `[C5 L133]`
-42. THE BLOCKADING PIECE IS SAFE. A pawn that cannot move forward cannot take the piece in front of it. `[C5 L133]`
-43. IT ACTS LIKE A PIN. The pawn is locked in place, and the defence it gave is gone from the position. `[C5 L133]`
-44. FIND THE SQUARE HE NEEDS. Then put your piece there first, before he can use that square. `[C5 L133]`
-45. TAKE THE DEFENCE AWAY EARLY. If you wait, his pawn move comes with a check or an attack on your queen. `[C5 L133]`
-46. ONE SMALL MOVE CAN DO IT. The winning move is often quiet and takes only one square. `[C5 L133]`
-47. A PASSED PAWN HAS NO ENEMY PAWN IN FRONT OF IT OR ON THE FILES BESIDE IT, and that is a fact about squares, not a promise about the result. `[C3 L15]`
-48. ITS VALUE IS THE SQUARE IT WILL OCCUPY, so a pawn two moves from the eighth is worth more than a pawn four moves from it, wherever it stands. `[C3 L15]`
-49. THE FILE IS THE ROAD THAT GETS IT THERE. A rook behind its own passed pawn is worth more than a rook on a wing with nothing to do. `[C3 L15]`
-50. A PASSED PAWN TIES PIECES DOWN WITHOUT ATTACKING ANYTHING: count the pieces the opponent must keep near it, and that count is its real value. `[C3 L15]`
-51. THE PAWN IS PUSHED WITH THE PIECES AND NOT AHEAD OF THEM, because a passed pawn that outruns its own rooks is a target rather than a threat. `[C3 L15]`
-52. WHEN THE PAWN IS BLOCKED, THE SQUARE IN FRONT OF IT IS THE TARGET, and the pawn becomes a weakness on the same square where it was a threat. `[C3 L15]`
-53. TWO CONNECTED PAWNS ON ADJACENT FILES CANNOT BOTH BE DEFENDED by pieces once they cross the middle, so the plan is to make them stand still. `[C3 L43]`
-54. THE FIRST STEP IS A PAWN OFFER: b3 invites c4, and bxc4 gives him a knight on c4 that can be taken, which is the price of opening the b file. `[C3 L43]`
-55. THE BLOCKADE SQUARE IS THE ONE IN FRONT OF THE PAWN and is occupied by whatever piece you can spare, here the queen and then the rook on d4. `[C3 L43]`
-56. THE PAWN IS TAKEN ONLY WHEN NOTHING DEFENDS IT, which is the difference between winning a pawn and losing a piece. `[C3 L43]`
-57. THE TRADE THAT FOLLOWS LEAVES A BARE ROOK ENDING, and the side with the better king and the outside pawn wins it. `[C3 L43]`
-58. THE ENDING IS WON BY THE KING WALKING AND THE PAWNS DOING NOTHING until the king has taken what it needs. `[C3 L43]`
-59. TWO CONNECTED PASSED PAWNS BEAT A MINOR PIECE once they reach the sixth rank, so the side with the piece has to give it back before that. `[C3 L45]`
-60. THE FIRST PAWN COMES FROM A FILE, not from a combination: the b pawn goes to b5, forces a capture and takes b6 with a knight. `[C3 L45]`
-61. THE KNIGHT THAT TAKES IT IS THEN SPENT, and the exchange of two knights for a rook leaves a position where the pawns are the only strong pieces. `[C3 L45]`
-62. THE ROOK IS GIVEN FOR THE PAWN STRUCTURE, and the knight fork on d6 gets the rook straight back, so the sacrifice is only a way of changing the pieces that are left. `[C3 L45]`
-63. THE KING WALKS BEHIND THE PAWNS and never in front of them, so the bishop has nothing to attack while the pawns advance. `[C3 L45]`
-64. THE LAST PAWN GOES TO THE SEVENTH RANK and the bishop has to choose between the two, which is why he resigns before the promotion. `[C3 L45]`
-65. COUNT THE PAWNS THAT COULD GUARD IT, NOT THE PIECES. After 9.Nxc6 bxc6 Black's pawns stood on a7, c6, c7, d5, e6, f7, g7 and h7. No one of them could ever step to a square that defends c6. `[C4 L5]`
-66. THE BACKWARD PAWN SITS ON THE FILE YOUR ROOK ALREADY OWNS. White put a rook on c1 at move 13 and a second rook on c2 at move 23, and the c-file held no Black pawn in front of c6. `[C4 L5]`
-67. ONE SQUARE IN FRONT OF IT IS THE WHOLE TARGET. c5 was occupied in turn by a bishop at move 15, a queen at move 18, a knight at move 21 and a rook at move 22: four pieces, one square, and the pawn behind it never moved. `[C4 L5]`
-68. TRADE THE BISHOP THAT COULD CONTEST THAT SQUARE. 15.Bc5 Rfe8 16.Rf2 Nd7 17.Bxe7 took the dark-squared bishop off, and Black was left with a light-squared bishop on e6 behind his own pawn chain. `[C4 L5]`
-69. A PAWN DEFENDED BY A QUEEN ALONE IS TWO PAWNS. 27.Rxc6 offered the rook for the pawn, and 27...Qxc6 28.Qxa7 won the rook on a7: the queen on b6 guarded both squares and could answer for one. `[C4 L5]`
-70. FIX THE PAWN BEFORE YOU ATTACK THE KING. The queens came off at move 29 with Black's king safe and his pawns broken, and White was a pawn up with the only active rook. `[C4 L5]`
-71. COUNT THE SQUARES THE PAWN GAINS, NOT THE SQUARES IT HOLDS. 22.c6 took the sixth rank and 26.c7 took the seventh: two moves for one pawn. `[C4 L15]`
-72. THE TRADE ON c6 IS A TEMPO FOR YOU. 22...bxc6 23.dxc6 gave White a pawn on c6 with the d5 pawn behind it, and the count went 31-32 to 31-31. `[C4 L15]`
-73. HIS PIECES MUST STOP IT AND CANNOT. 24...Bd8 25.Nd5 26.c7 forced 26...Bxc7, and 27.Nxc7 took the bishop: the bishop went from e7 to d8 to c7 and came off the board. `[C4 L15]`
-74. A PAWN ON THE SEVENTH RANK IS WORTH A PIECE. 26.c7 Bxc7 27.Nxc7 took the count from 30-31 to 30-28: one pawn bought a bishop. `[C4 L15]`
-75. THE KNIGHT ON d5 IS THE GUARD WHILE THE PAWN RUNS. 25.Nd5 covered c7 and e7 and kept the bishop off the c8 square it needed. `[C4 L15]`
-76. THE PAWN'S MARCH WAS NOT ENOUGH, AND THAT IS THE POINT. Black answered with 25...e4 29...Nd3+ and won material on the other wing; count the moves the pawn buys and check that you have a use for them. `[C4 L15]`
-77. COUNT THE BISHOPS BEFORE YOU FIX A PAWN. 10.Ba6 Bxa6 took both light-squared bishops off the board and 12.Bxf6 Nxf6 took White's dark-squared bishop, so Black's bishop on e7 was the only one left and the c4 square could not be occupied by a bishop at all. `[C4 L25]`
-78. THE PUSH TURNS TWO PAWNS INTO ONE PASSED PAWN. 15...c4 16.Rfd1 Rfd8 17.Nd4 Bb4 18.b3 Rac8 19.bxc4 dxc4 gave Black a passed pawn on c4 and took White's b-pawn off the board; the pair on c5 and d5 was gone. `[C4 L25]`
-79. THE PAWN THAT STEPS PAST THE OTHER ATTACKS NEW SQUARES. On c4 the pawn hit b3 and d3, and White had to spend 18.b3 answering it; the pair behind had attacked only b6, d6, c6 and e6. `[C4 L25]`
-80. THE PASSED PAWN COSTS HIM TEMPI. 22...c3 23.Rdc1 Rc5 24.Nb3 Rc6 25.Nd4 Rc7 26.Nb5 Rc5 27.Nxc3 Nxc3 took White's knight four moves to win the pawn, and Black's knight took the knight back on c3. `[C4 L25]`
-81. THE PAWN IS SPENT FOR THE ROOKS. 28.Rxc3 Rxc3 29.Rxc3 left queens and one rook each with White 19 points against Black's 18: the c-pawn had bought the knight and both pairs of rooks had come off. `[C4 L25]`
-82. THE COUNT AT THE END. 29...Qb2 30.Qe1 Qxc3 31.Qxc3 Rd1+ 32.Qe1 Rxe1# gave the queen for a rook and mated with the other rook: 14 points against 9 before 31...Rd1+. `[C4 L25]`
-83. COUNT THE MOVES, NOT THE POINTS. From g3 the pawn went g2, then took on f1 and queened: 13...hxg3 14.Rg1 Rh1 15.Rxh1 g2 16.Rf1 Qh4+ 17.Kd1 gxf1=Q+ is five Black moves for a knight. `[C4 L31]`
-84. THE PAWN PAYS BEFORE IT QUEENS. 14.Rg1 Rh1 15.Rxh1 g2 pulled White's rook from h1 to f1, and the rook was no longer defending g1 or h1. `[C4 L31]`
-85. THE PAWN OPENS THE DIAGONAL OF THE PIECE BEHIND IT. 18...Bxg4+ came with check because the g-pawn had left g3 and the h-pawn had opened h5; before the sacrifice neither square was free. `[C4 L31]`
-86. HIS KING IN THE CENTRE IS THE SECOND TARGET. 16...Qh4+ 17.Kd1 18...Bxg4+ 19...Qe1+ 20.Qd1 Qxd1# drove the king from e1 to c1 and mated it on move 20 with his knight still on b1. `[C4 L31]`
-87. THE QUEEN ENTERS ON THE SQUARE THE PAWN VACATED. 19...Qe1+ used e1, the square the new queen had left, and 20.Qd1 Qxd1# mated on the first rank the pawn had opened. `[C4 L31]`
-88. THE COUNT AT THE END. White 20 points against Black 27, with Black's queen on d1 and White's queen gone: a knight was the price and a queen was the receipt. `[C4 L31]`
-89. Black's c-pawn is attacked on c5. The lecture gives two plans: ...c4 to hold the pawns, or ...d4 to give the pawn for a passer. `[C6 L59]`
-90. ...c4 keeps four pawns each and should be equal. The lecture calls it the drawing choice. `[C6 L59]`
-91. ...d4 is the ambitious plan. Black loses the c-pawn but gets a passed pawn on d3. `[C6 L59]`
-92. The passed pawn pulls White's pieces to it, and the lecture says the plan is rewarded when White errs with Bd1. `[C6 L59]`
-93. ...d2 and ...Bd3 remove the restraints on the pawn. The bishop takes b5 and the rook comes to e6. `[C6 L59]`
-94. The knight goes to e3 through d5, and the rook on f1 cannot hold both the pawn and the bishop. `[C6 L59]`
-95. White has doubled pawns but the bishop pair and a passed d-pawn. The lecture calls the position double edged. `[C6 L61]`
-96. 21.Rac1 is too casual. The lecture says 21.d6 was the stronger test. `[C6 L61]`
-97. Black's best defence is ...Bd6, which blockades the pawn. The lecture says Riumin's ...Qd6 was the wrong plan. `[C6 L61]`
-98. With the queen on d6 the pawn advances by force: f4, Bc5, Be7 and d6. `[C6 L61]`
-99. Every move in the plan is a check or a threat, so Black has no time to blockade. `[C6 L61]`
-100. The pawn reaches d7 and wins material. The lecture says forcing moves carry the pawn through. `[C6 L61]`
-101. 15...Qc7 is the mistake. The lecture says ...Rb8 first was safe. `[C6 L62]`
-102. 16.Nxd7 Nxd7 17.Qb3 hits d5 and c5 at once, and White wins a centre pawn. `[C6 L62]`
-103. Black plays on with ...Rxb1 and ...c4, and the passed c-pawn is his only hope. `[C6 L62]`
-104. 21.Bxh7+ wins another pawn but gives up the bishop on c2, which was the blockader. `[C6 L62]`
-105. The pawn reaches c2, and the lecture says a passed pawn on the second rank is a criminal that must be locked up. `[C6 L62]`
-106. 27.Qg5 is the second mistake. 27.e5 would have kept White's advantage. `[C6 L62]`
-107. 9...dxc4 opens the diagonal for the bishop on c8, and the lecture says ...e6 was the safer plan. `[C6 L65]`
-108. 12.d5 and 13.d6 give White a passed pawn on the sixth rank. `[C6 L65]`
-109. The plan is to build on the c file and play b4, so the pawn becomes a runner. `[C6 L65]`
-110. 24.b4 gives a pawn to open the c file. The lecture says Botvinnik sacrifices to amplify his asset. `[C6 L65]`
-111. 25.Rc7 and 26.dxc7 put the pawn on the seventh rank and take the rook. `[C6 L65]`
-112. 31.Rxf7 and 32.Be6 win, and the lecture says the opposite bishops do not help Black. `[C6 L65]`
-113. 16...bxc5 leaves Black with hanging pawns on c5 and d5, which the lecture calls a liability. `[C6 L78]`
-114. 17.Ne2 was the inaccuracy; the lecture says a rook to e1 would have held the balance. `[C6 L78]`
-115. 17...Bh6 and 18.Ba3 give Black both long diagonals and the dark squares. `[C6 L78]`
-116. 19...Ng4 and 20...Nde5 aim both knights at e3 and f2. `[C6 L78]`
-117. 22...d4 starts the passed pawn, and 26...d3 27...d2 28...d1=Q finish the job. `[C6 L78]`
-118. 39...Bxb6 and 40...Rxb3 win the endgame with the outside passer. `[C6 L78]`
-119. TWO HATS, ONE POSITION: a pin and a passed pawn are the same plan seen twice. `[C2 L24]`
-120. KEEP THE WEDGE even when it costs a pawn. `[C2 L24]`
-121. TAKE WITH THE BISHOP TO KEEP THE PAWN ROLLING. `[C2 L24]`
-122. THE KING GOES TO THE SQUARE THE BISHOP DOES NOT USE. `[C2 L24]`
-123. THE PASSED PAWN BECOMES THE STRONGEST PIECE. `[C2 L24]`
-124. THE MATE USES THE PINNED ROOK AS THE LAST DEFENDER. `[C2 L24]`
-125. Count the pawns on the wing first. With more pawns there, a breakthrough exists, and one pawn move can open it. `[C11 L31]`
-126. A backward pawn is not a dead pawn. In the endgame it can become the pawn that breaks, because the squares in front of it are empty. `[C11 L31]`
-127. Prepare the break with quiet moves. Here a4 and b3 together take squares from the enemy king before the break comes. `[C11 L31]`
-128. Do not open the position for the enemy king. The capture on d5 gives the black king activity and makes the win harder. `[C11 L31]`
-129. Two passed pawns on two wings beat one king. It cannot cover both, so one of them queens. `[C11 L31]`
-130. Choose the quiet move that keeps the enemy king passive over the active move that gives him play. `[C11 L31]`
+## Passers as weapons and the blockade (course 5, lectures 96, 97, 98, 133)
 
-## Decisions at the board
+9. A BLOCKED PAWN IS NOT A PASSER. It becomes one when the pawn in front of it moves or is taken (L96). THE PASSER IS A WEAPON: it ties his pieces to the square in front of it (L96). A PASSER UNDER LOCK AND KEY IS NOT A WEAPON: the blockader must go (L97). THE BLOCKADER IS OFTEN LOOSE: a piece that holds the pawn guards nothing else (L97). THE BLOCKADING ROOK IS A LIABILITY: it guards the pawn and nothing else; a piece that blockades can be attacked, and when it must also guard its own king, it fails (L98). A rook in front of the pawn can be a strong blockader: do not push before you can remove it (L98 limit). `[C5 L96, C5 L97, C5 L98]`
+10. THE ROOK IS BAD BEHIND THE PAWN: Tarrasch said the rook belongs behind the passer, and it is true for both sides (L96). THE ROOK IS THE BEST FRIEND OF THE PASSER: it escorts the pawn and it guards the queening square; THE ROOK BEHIND THE PASSER IS THE STRONG SIDE, Tarrasch's rule holds for both colours (L98). TWO THINGS TO CHECK: CAN HE BLOCKADE, AND CAN HIS ROOK GET BEHIND? If not, the pawn runs (L97). A PAWN ON THE SEVENTH IS WORTH A PIECE: count it in the material (L96). THE PROMOTION IS OFTEN A TACTIC: the new queen arrives with a check (L96). THE PAWN NEEDS ONE FRIEND: a bishop or a rook on the promotion square is enough (L96). THE KING CAN HELP OR HURT: check which king is closer to the queening square (L96); THE KING MUST NOT REACH THE PAWN: a pawn is only dangerous when the enemy king is far away (L97). `[C5 L96, C5 L98, C5 L97]`
+11. THE SACRIFICE ON THE BLOCKADER IS THE TOOL: give material, and the pawn is free (L97). THE PAWN CAN WIN WITHOUT QUEENING: the threat of the new queen is often enough to mate (L97); THE PAWN IS NOT THE ONLY PLAN: sometimes the pawn wins the game while it only threatens to queen (L98). THE PAWN CAN BE THE BAIT: his pieces come to the pawn, and your attack goes to his king (L98). THE LAST RANK IS ALWAYS A RISK: check the back rank before you push the pawn (L98). THE ENDING IS THE TEST: if you cannot convert the passer, the combination was not enough (L97). `[C5 L97, C5 L98]`
+12. Tips: ask what blocks the pawn and how to remove it; count the pawn as a piece when it reaches the seventh; choose a promotion with a check when you can (L96). Find the piece that holds the pawn; check if his rook can get behind the pawn; count the king's distance before you push (L97). Put your rook behind your own passer; attack his blockading rook; check the back rank before the push (L98). `[C5 L96, C5 L97, C5 L98]`
+13. Procedure: find the pawn that can become a passer; remove the piece or the pawn in front of it; push with a threat; promote with a check if possible (L96). Name the blockader and its guards; find the move that removes it; push the pawn while his king is far; convert the pawn into a queen or a mate (L97). Note where each rook stands relative to the passers; find a way to attack the blockader; push the pawn with a threat; use the queening threat to mate (L98). `[C5 L96, C5 L97, C5 L98]`
+14. Use: when his piece blockades, attack that piece; when the pawn reaches the seventh, look for the tactic; when both sides have passers, count the tempi; when the rook is behind the pawn, the pawn is strong (L96). When his rook blockades, attack the rook; when his king is far, push the pawn; when the pawn is stopped, look for a sacrifice; when the passer is safe, simplify (L97). When your rook is behind the pawn, push; when his rook blockades, attack it with your king; when his back rank is weak, look for the mate; when the pawn is stopped, use the attack instead (L98). `[C5 L96, C5 L97, C5 L98]`
+15. Limits: a passer that needs three moves to be dangerous is not a threat; count the tempi before you rely on it (L96). A sacrifice for a pawn that is then blockaded loses material for nothing; check the blocking square first (L97). `[C5 L96, C5 L97]`
+16. A BLOCKADE STOPS A PAWN: one of your pieces stands on the square in front of his pawn, so the pawn cannot move (L133). THE PAWN THEN DEFENDS NOTHING: the square it was going to cover stays open, and that square is often near his king. THE BLOCKADING PIECE IS SAFE: a pawn that cannot move forward cannot take the piece in front of it (a blocked pawn cannot take your piece). IT ACTS LIKE A PIN: the pawn is locked in place, and the defence it gave is gone from the position. FIND THE SQUARE HE NEEDS, then put your piece there first, before he can use that square (find the square his pawn needs and take it). TAKE THE DEFENCE AWAY EARLY: if you wait, his pawn move comes with a check or an attack on your queen (do it before his pawn move comes with a threat). ONE SMALL MOVE CAN DO IT: the winning move is often quiet and takes only one square. `[C5 L133]`
+17. Procedure (L133): find the pawn that guards his king; see which square that pawn needs; put your piece on that square; attack the square the pawn was guarding. Use: when his pawn move would cover his king; when a pawn must stay back to defend; when a quiet move takes a big defence away; when his own pieces are locked behind the pawn. Limit: a blockade costs you a move and a square. If the pawn was not defending anything, the move is only a waste of time. `[C5 L133]`
 
-1. At move 9 White chose between 9.Nxc6, giving up a knight for a knight to fix a backward pawn on c6, and 9.Be3 or 9.O-O, which keep the pieces and leave Black's isolated d5 pawn as the only target. The criterion is a count of the pawns that could ever guard the pawn: an isolated pawn can be defended by pieces, a backward pawn cannot be defended by pawns at all, and the file it stands on is the one your rook already holds. `[C4 L5]`
-2. At move 22 White chose between 22.c6, pushing the pawn past the square Black's pieces are watching, and 22.Rc2 or 22.Qc4, holding the blockade and improving the pieces. The criterion is a count of the tempi his pieces need to stop the pawn: a pawn that can advance past a blockaded square costs him one move per square it gains, and every move he spends on it is a move his pieces do not spend on your king. `[C4 L15]`
-3. At move 15 Black chose between 15...c4, pushing the c-pawn past the d-pawn, and 15...Rfd8 or 15...Bd6, which keep both pawns on the fourth rank. The criterion is a count of what the pair can still do: it attacks four squares, b6, d6, c6 and e6, and it can advance on two files, but the square in front of the c-pawn can be held only by a bishop, and neither side has a light-squared bishop left. Count the pieces that can blockade the square the front pawn leaves before you decide the pair is worth keeping. `[C4 L25]`
-4. On move 12 Black can move the attacked knight or leave it and answer 13.hxg4 with 13...hxg3. The sacrifice is a knight for a pawn, but the pawn on g3 stands three squares from queening and its advance gives check on the way. Count the moves the pawn needs, not the points it is worth: Spassky needed five. `[C4 L31]`
+## Two connected pawns against pieces (course 3, lectures 43 and 45)
 
-## Process: how to apply it
+18. TWO CONNECTED PAWNS ON ADJACENT FILES CANNOT BOTH BE DEFENDED by pieces once they cross the middle, so the plan is to make them stand still (L43). THE FIRST STEP IS A PAWN OFFER: b3 invites c4, and bxc4 gives him a knight on c4 that can be taken, which is the price of opening the b file. THE BLOCKADE SQUARE IS THE ONE IN FRONT OF THE PAWN and is occupied by whatever piece you can spare, here the queen and then the rook on d4. THE PAWN IS TAKEN ONLY WHEN NOTHING DEFENDS IT, which is the difference between winning a pawn and losing a piece. THE TRADE THAT FOLLOWS LEAVES A BARE ROOK ENDING, and the side with the better king and the outside pawn wins it. THE ENDING IS WON BY THE KING WALKING AND THE PAWNS DOING NOTHING until the king has taken what it needs. `[C3 L43]`
+19. Use (L43): against two connected pawns, put a piece on the square in front of the more advanced one and never move it for a pawn; offer a pawn on the side to open a file, since the file is worth more than the pawn that opens it; take the blocked pawn only when your last attacker has more defenders than he has, and not before; in the rook ending, walk the king to the pawns his rook cannot defend, and keep your own rook behind your passed pawn. Limit: blockading is wrong when the pawns can advance past the blockader; if the piece in front can be pushed away by a pawn move, the blockade costs a piece and the pawns roll forward. `[C3 L43]`
+20. TWO CONNECTED PASSED PAWNS BEAT A MINOR PIECE once they reach the sixth rank, so the side with the piece has to give it back before that (L45). THE FIRST PAWN COMES FROM A FILE, not from a combination: the b pawn goes to b5, forces a capture and takes b6 with a knight. THE KNIGHT THAT TAKES IT IS THEN SPENT, and the exchange of two knights for a rook leaves a position where the pawns are the only strong pieces. THE ROOK IS GIVEN FOR THE PAWN STRUCTURE, and the knight fork on d6 gets the rook straight back, so the sacrifice is only a way of changing the pieces that are left. THE KING WALKS BEHIND THE PAWNS and never in front of them, so the bishop has nothing to attack while the pawns advance. THE LAST PAWN GOES TO THE SEVENTH RANK and the bishop has to choose between the two, which is why he resigns before the promotion. `[C3 L45]`
+21. Use (L45): count pawns against pieces only once the pawns are on the fifth rank; below that the piece is usually stronger. Win the pawn with a file and a rook, since a pawn taken by a piece can be taken back by a piece. Trade your rooks for his when you have the pawns, and keep the pawns as far apart as the files allow. Against connected passed pawns, put the bishop on the square in front of the rearmost one and the king behind it. Limit: two connected pawns lose to a piece when they are still on the fourth rank and his king is in front of them; then the blockading king stops both and the piece collects the pawns at leisure. `[C3 L45]`
 
-1. Find the pawn that can become a passer. `[C5 L96]`
-2. Remove the piece or the pawn in front of it. `[C5 L96]`
-3. Push with a threat. `[C5 L96]`
-4. Promote with a check if possible. `[C5 L96]`
-5. Name the blockader and its guards. `[C5 L97]`
-6. Find the move that removes it. `[C5 L97]`
-7. Push the pawn while his king is far. `[C5 L97]`
-8. Convert the pawn into a queen or a mate. `[C5 L97]`
-9. Note where each rook stands relative to the passers. `[C5 L98]`
-10. Find a way to attack the blockader. `[C5 L98]`
-11. Push the pawn with a threat. `[C5 L98]`
-12. Use the queening threat to mate. `[C5 L98]`
-13. Find the pawn that guards his king. `[C5 L133]`
-14. See which square that pawn needs. `[C5 L133]`
-15. Put your piece on that square. `[C5 L133]`
-16. Attack the square the pawn was guarding. `[C5 L133]`
-17. Count the pawns before you give one. `[C6 L59]`
-18. Push the pawn that makes a passer. `[C6 L59]`
-19. Take the piece that blocks the passer. `[C6 L59]`
-20. Bring the rook behind the passer. `[C6 L59]`
-21. Route the knight to the square in front of the passer. `[C6 L59]`
-22. Note which piece can blockade the pawn. `[C6 L61]`
-23. Drive that piece away with a threat. `[C6 L61]`
-24. Push the pawn one square at a time. `[C6 L61]`
-25. Keep every move a check or a capture. `[C6 L61]`
-26. Take the piece that stops the pawn. `[C6 L61]`
-27. Count what the blockade is worth before you take more. `[C6 L62]`
-28. Keep one piece on the square in front of his passer. `[C6 L62]`
-29. Do not trade the blockader for a pawn. `[C6 L62]`
-30. Use the passer to pull his pieces to the second rank. `[C6 L62]`
-31. Bring a knight to the squares round the pawn. `[C6 L62]`
-32. Push the pawn to the sixth rank. `[C6 L65]`
-33. Put both rooks on the file behind it. `[C6 L65]`
-34. Give a pawn to open that file. `[C6 L65]`
-35. Take the piece that blockades the pawn. `[C6 L65]`
-36. Bring the bishop to the square that wins. `[C6 L65]`
-37. Look at the pawns his last capture left behind. `[C6 L78]`
-38. Compare a passive square with an active one before you move. `[C6 L78]`
-39. Put your bishops on the longest diagonals. `[C6 L78]`
-40. Aim the knights at the squares in front of his king. `[C6 L78]`
-41. Push the passed pawn while his pieces watch it. `[C6 L78]`
-42. Count the pawns on each wing and find the wing where you are stronger. `[C11 L31]`
-43. Find the break that makes a passed pawn on that wing. `[C11 L31]`
-44. Play the quiet moves that take squares from the enemy king first. `[C11 L31]`
-45. Walk your king to the centre, behind the pawns. `[C11 L31]`
-46. Make the break, and if a second pawn break appears on the other wing, use it too. `[C11 L31]`
+## Fixing a backward pawn with a trade (course 4, lecture 5)
 
-## Tips
+22. Decision at move 9: White chose between 9.Nxc6, giving up a knight for a knight to fix a backward pawn on c6, and 9.Be3 or 9.O-O, which keep the pieces and leave Black's isolated d5 pawn as the only target. The criterion is a count of the pawns that could ever guard the pawn: an isolated pawn can be defended by pieces, a backward pawn cannot be defended by pawns at all, and the file it stands on is the one your rook already holds. `[C4 L5]`
+23. COUNT THE PAWNS THAT COULD GUARD IT, NOT THE PIECES. After 9.Nxc6 bxc6 Black's pawns stood on a7, c6, c7, d5, e6, f7, g7 and h7. No one of them could ever step to a square that defends c6. THE BACKWARD PAWN SITS ON THE FILE YOUR ROOK ALREADY OWNS. White put a rook on c1 at move 13 and a second rook on c2 at move 23, and the c-file held no Black pawn in front of c6. ONE SQUARE IN FRONT OF IT IS THE WHOLE TARGET. c5 was occupied in turn by a bishop at move 15, a queen at move 18, a knight at move 21 and a rook at move 22: four pieces, one square, and the pawn behind it never moved. TRADE THE BISHOP THAT COULD CONTEST THAT SQUARE. 15.Bc5 Rfe8 16.Rf2 Nd7 17.Bxe7 took the dark-squared bishop off, and Black was left with a light-squared bishop on e6 behind his own pawn chain. A PAWN DEFENDED BY A QUEEN ALONE IS TWO PAWNS. 27.Rxc6 offered the rook for the pawn, and 27...Qxc6 28.Qxa7 won the rook on a7: the queen on b6 guarded both squares and could answer for one. FIX THE PAWN BEFORE YOU ATTACK THE KING. The queens came off at move 29 with Black's king safe and his pawns broken, and White was a pawn up with the only active rook. `[C4 L5]`
+24. Use: before trading a knight for his knight, count the pawns that could ever defend the pawn you are creating; if none can, the file is yours. When you own the square in front of his backward pawn, put a different piece on it each time he defends, and never let the pawn advance. Trade your bishop for his when his bishop is the only piece that can contest that square, even if it leaves you with the worse bishop. When his queen defends two of his pawns, attack the cheaper one; count her answers, which is one. Limit: the trade gives the wrong answer when the new pawn opens a file for him. Trading on c6 hands Black the half-open b-file as well, and a rook on b7 or b8 aimed at your b2 pawn is worth more than the pawn you fixed. Count the files the trade opens for both sides, not only the one you take. `[C4 L5]`
 
-1. Ask what blocks the pawn and how to remove it. `[C5 L96]`
-2. Count the pawn as a piece when it reaches the seventh. `[C5 L96]`
-3. Choose a promotion with a check when you can. `[C5 L96]`
-4. Find the piece that holds the pawn. `[C5 L97]`
-5. Check if his rook can get behind the pawn. `[C5 L97]`
-6. Count the king's distance before you push. `[C5 L97]`
-7. Put your rook behind your own passer. `[C5 L98]`
-8. Attack his blockading rook. `[C5 L98]`
-9. Check the back rank before the push. `[C5 L98]`
-10. Find the square his pawn needs and take it. `[C5 L133]`
-11. Do it before his pawn move comes with a threat. `[C5 L133]`
-12. A blocked pawn cannot take your piece. `[C5 L133]`
-13. 27...d4 gives the c-pawn for a passer on d3. `[C6 L59]`
-14. 28...d3 and 29...d2 keep the pawn moving. `[C6 L59]`
-15. 30...Bd3 takes the restraint off the pawn. `[C6 L59]`
-16. 31...Bxb5 protects d2 and frees the rook. `[C6 L59]`
-17. 35...Nd5 and 36...Ne3 torture the rook on f1. `[C6 L59]`
-18. 21.d6 was better than 21.Rac1. `[C6 L61]`
-19. ...Bd6 is the blockade the lecture recommends. `[C6 L61]`
-20. 23.f4 drives the bishop off the a7-g1 diagonal. `[C6 L61]`
-21. 24.Bc5 and 25.Be7 win the queen's squares. `[C6 L61]`
-22. 26.d6 and 27.d7 win a piece. `[C6 L61]`
-23. 15...Rb8 was safer than 15...Qc7. `[C6 L62]`
-24. 17.Qb3 hits d5 and c5 together. `[C6 L62]`
-25. 20...c4 gives Black the passed pawn. `[C6 L62]`
-26. 21.Bxh7+ loses the blockader on c2. `[C6 L62]`
-27. 27...Qc4 puts the queen where it supports the pawn. `[C6 L62]`
-28. 12.d5 and 13.d6 make the passer. `[C6 L65]`
-29. 22.Rc2 and 23.Ba2 prepare b4. `[C6 L65]`
-30. 24.b4 gives a pawn to open the c file. `[C6 L65]`
-31. 25.Rc7 takes the seventh rank. `[C6 L65]`
-32. 32.Be6 wins the rook on c8. `[C6 L65]`
-33. 17.Ne2 was the error; a rook on e1 held, says the lecture. `[C6 L78]`
-34. 22...d4 is the plan; the pawn does the work. `[C6 L78]`
-35. 28...d1=Q wins the rook back with interest. `[C6 L78]`
-36. Keep the passer on a colour your bishop does not need. `[C6 L78]`
-37. A backward pawn on an open file has squares in front of it, not behind. `[C11 L31]`
-38. One break on one wing can be enough if the enemy king is far. `[C11 L31]`
-39. Two breaks on two wings cannot both be stopped. `[C11 L31]`
-40. Taking a pawn can activate the enemy king; count that cost. `[C11 L31]`
+## Pushing the pawn past the blockade (course 4, lecture 15)
 
-## When to use it
+25. Decision at move 22: White chose between 22.c6, pushing the pawn past the square Black's pieces are watching, and 22.Rc2 or 22.Qc4, holding the blockade and improving the pieces. The criterion is a count of the tempi his pieces need to stop the pawn: a pawn that can advance past a blockaded square costs him one move per square it gains, and every move he spends on it is a move his pieces do not spend on your king. `[C4 L15]`
+26. COUNT THE SQUARES THE PAWN GAINS, NOT THE SQUARES IT HOLDS. 22.c6 took the sixth rank and 26.c7 took the seventh: two moves for one pawn. THE TRADE ON c6 IS A TEMPO FOR YOU. 22...bxc6 23.dxc6 gave White a pawn on c6 with the d5 pawn behind it, and the count went 31-32 to 31-31. HIS PIECES MUST STOP IT AND CANNOT. 24...Bd8 25.Nd5 26.c7 forced 26...Bxc7, and 27.Nxc7 took the bishop: the bishop went from e7 to d8 to c7 and came off the board. A PAWN ON THE SEVENTH RANK IS WORTH A PIECE. 26.c7 Bxc7 27.Nxc7 took the count from 30-31 to 30-28: one pawn bought a bishop. THE KNIGHT ON d5 IS THE GUARD WHILE THE PAWN RUNS. 25.Nd5 covered c7 and e7 and kept the bishop off the c8 square it needed. THE PAWN'S MARCH WAS NOT ENOUGH, AND THAT IS THE POINT. Black answered with 25...e4 29...Nd3+ and won material on the other wing; count the moves the pawn buys and check that you have a use for them. `[C4 L15]`
+27. Use: when his pieces are tied to the square in front of your pawn, push the pawn one square past it and count the moves he must spend stopping it. Before you push, confirm the recapture is yours: the b-pawn takes on c6 and your d-pawn retakes, so the pawn arrives with support. When the pawn reaches the seventh, count the piece he must give for it; a bishop for a pawn on c7 is the usual price. While the pawn runs, keep a knight on the square it left; the knight guards the queening square and the square beside it. Limit: the push fails when his pieces are not tied down. If his rooks already stand on the c-file, or his knight covers c7 from e6, the pawn walks into a blockade and you have given him a target on the seventh rank. Count the pieces he has that can reach c6 and c7 before the pawn moves. `[C4 L15]`
 
-1. When you own a passer: push it, support it with the king in the endgame, and put a rook BEHIND it - yours or his, the rook belongs behind the pawn (P9 [→U168], R25 [→U218]). `[C1 L44]`
-2. When you face one: blockade first, then attack the pawn's support, then win the blocker's opposite number - in that order (L37 [→U042]). `[C1 L44]`
-3. Choose the blockading square before the piece: find the square in front, then find the piece that is happy to live there for ten moves (L31 [→U140]). `[C1 L44]`
-4. Count the passer in the material: a pawn on the sixth with a rook behind it is worth more than a piece that does nothing (L18 [→U019], L34 [→U229]). `[C1 L44]`
-5. Count passers on both sides before every exchange in the middlegame, and trade towards the structure you like, not away from it (L28 [→U157], L34 [→U229]). `[C1 L93]`
-6. With a distant passer, do not push it to promote: push it to distract, and use the king on the other wing - the pawn is a decoy, not a queen (L41 [→U155], L61 [→U206]). `[C1 L93]`
-7. Create a protected passer when you can: pawn chains that support each other are worth more than a pawn that needs a piece to guard it (L32 [→U161], L46 [→U170]). `[C1 L93]`
-8. With connected passers, advance the pair together and keep the king near enough to escort: the pair wins alone only when nothing blocks it (L44 [→U168]). `[C1 L93]`
-9. Push it until it is stopped, then support it with a rook from behind or a king in the endgame. `[P37 P9]`
-10. In the middlegame, the threat of promotion is often worth more than promotion itself: it ties the opponent's pieces to the defence. `[P37 P9]`
-11. Trade the pawn for a piece when the pawn has done its restricting job. `[P37 P9]`
-12. When his piece blockades, attack that piece. `[C5 L96]`
-13. When the pawn reaches the seventh, look for the tactic. `[C5 L96]`
-14. When both sides have passers, count the tempi. `[C5 L96]`
-15. When the rook is behind the pawn, the pawn is strong. `[C5 L96]`
-16. When his rook blockades, attack the rook. `[C5 L97]`
-17. When his king is far, push the pawn. `[C5 L97]`
-18. When the pawn is stopped, look for a sacrifice. `[C5 L97]`
-19. When the passer is safe, simplify. `[C5 L97]`
-20. When your rook is behind the pawn, push. `[C5 L98]`
-21. When his rook blockades, attack it with your king. `[C5 L98]`
-22. When his back rank is weak, look for the mate. `[C5 L98]`
-23. When the pawn is stopped, use the attack instead. `[C5 L98]`
-24. When his pawn move would cover his king. `[C5 L133]`
-25. When a pawn must stay back to defend. `[C5 L133]`
-26. When a quiet move takes a big defence away. `[C5 L133]`
-27. When his own pieces are locked behind the pawn. `[C5 L133]`
-28. Before counting a passed pawn, count the enemy pawns on the three files it needs. `[C3 L15]`
-29. Put a rook on the file behind the pawn, not beside it. `[C3 L15]`
-30. When the opponent has a passed pawn, blockade in front of it before doing anything else. `[C3 L15]`
-31. Trade pieces, not pawns, when you own the passer. `[C3 L15]`
-32. Against two connected pawns, put a piece on the square in front of the more advanced one and never move it for a pawn. `[C3 L43]`
-33. Offer a pawn on the side to open a file, since the file is worth more than the pawn that opens it. `[C3 L43]`
-34. Take the blocked pawn only when your last attacker has more defenders than he has, and not before. `[C3 L43]`
-35. In the rook ending, walk the king to the pawns his rook cannot defend, and keep your own rook behind your passed pawn. `[C3 L43]`
-36. Count pawns against pieces only once the pawns are on the fifth rank; below that the piece is usually stronger. `[C3 L45]`
-37. Win the pawn with a file and a rook, since a pawn taken by a piece can be taken back by a piece. `[C3 L45]`
-38. Trade your rooks for his when you have the pawns, and keep the pawns as far apart as the files allow. `[C3 L45]`
-39. Against connected passed pawns, put the bishop on the square in front of the rearmost one and the king behind it. `[C3 L45]`
-40. Before trading a knight for his knight, count the pawns that could ever defend the pawn you are creating; if none can, the file is yours. `[C4 L5]`
-41. When you own the square in front of his backward pawn, put a different piece on it each time he defends, and never let the pawn advance. `[C4 L5]`
-42. Trade your bishop for his when his bishop is the only piece that can contest that square, even if it leaves you with the worse bishop. `[C4 L5]`
-43. When his queen defends two of his pawns, attack the cheaper one; count her answers, which is one. `[C4 L5]`
-44. When his pieces are tied to the square in front of your pawn, push the pawn one square past it and count the moves he must spend stopping it. `[C4 L15]`
-45. Before you push, confirm the recapture is yours: the b-pawn takes on c6 and your d-pawn retakes, so the pawn arrives with support. `[C4 L15]`
-46. When the pawn reaches the seventh, count the piece he must give for it; a bishop for a pawn on c7 is the usual price. `[C4 L15]`
-47. While the pawn runs, keep a knight on the square it left; the knight guards the queening square and the square beside it. `[C4 L15]`
-48. Before you keep a pair mobile, count the pieces that can blockade the square in front of each pawn; with no bishop left for that job the pair is a target and one passed pawn is worth more. `[C4 L25]`
-49. When his pawn can challenge your front pawn, count the recapture: the pawn that takes back becomes passed on the file it lands on. `[C4 L25]`
-50. Count the moves his pieces spend stopping the passed pawn; every one of them is a move your other pieces get for free. `[C4 L25]`
-51. With queens and one rook each, count his back rank before you offer the queen for a rook: a king on g1 with f2, g2 and h2 behind it has no flight square. `[C4 L25]`
-52. Before you trade a piece for a pawn, count the pawn's remaining moves to the last rank, and count each check it gives on the way. `[C4 L31]`
-53. Sacrifice when the pawn's advance also pulls a defender off a square: a rook dragged from h1 to f1 has left two squares behind. `[C4 L31]`
-54. Time the sacrifice so the pawn opens the diagonal of your bishop or the file of your rook; a passer that opens nothing is only a pawn. `[C4 L31]`
-55. Aim the pawn at the file of his king; a king on the first rank is the piece the extra pawn attacks. `[C4 L31]`
-56. When your opponent has no piece to blockade the passer. `[C6 L59]`
-57. When the passer can reach the seventh rank. `[C6 L59]`
-58. When his rook has one square to defend. `[C6 L59]`
-59. When your pawn is one square from the seventh rank. `[C6 L61]`
-60. When his blockading piece has no safe square. `[C6 L61]`
-61. When every move you have is a threat. `[C6 L61]`
-62. When you are a pawn down with a passer. `[C6 L62]`
-63. When his bishop is the only blockader. `[C6 L62]`
-64. When his queen can be pulled away from the pawn. `[C6 L62]`
-65. When your passer is on the sixth rank. `[C6 L65]`
-66. When a pawn move can open the file behind it. `[C6 L65]`
-67. When his bishop cannot reach the queening square. `[C6 L65]`
-68. When his captures leave his pawns hanging in the centre. `[C6 L78]`
-69. When your bishops have long open diagonals. `[C6 L78]`
-70. When his pieces are tied to a pawn that cannot move. `[C6 L78]`
-71. When a passed pawn and a pin exist together, play the pawn move that keeps the pin alive; the pawn is the clock and the pin is the cage. `[C2 L24]`
-72. Count pawns only at the end: two or three down is fine while his pieces cannot move. `[C2 L24]`
-73. Keep the king off the long diagonal before the rook lifts. `[C2 L24]`
-74. Look for the check that pins rather than the check that wins a pawn. `[C2 L24]`
-75. You are a pawn up with more pawns on one wing: look for the break there. `[C11 L31]`
-76. Your opponent's king is passive: keep the position closed. `[C11 L31]`
-77. You can win material or play a quiet move: ask which king stays passive. `[C11 L31]`
-78. You have passed pawns on both wings: push the one furthest from his king. `[C11 L31]`
+## Two pawns on the fourth: ...c4 and the passed pawn (course 4, lecture 25)
 
-## Limits, exceptions and contrary cases
+28. Decision at move 15: Black chose between 15...c4, pushing the c-pawn past the d-pawn, and 15...Rfd8 or 15...Bd6, which keep both pawns on the fourth rank. The criterion is a count of what the pair can still do: it attacks four squares, b6, d6, c6 and e6, and it can advance on two files, but the square in front of the c-pawn can be held only by a bishop, and neither side has a light-squared bishop left. Count the pieces that can blockade the square the front pawn leaves before you decide the pair is worth keeping. `[C4 L25]`
+29. COUNT THE BISHOPS BEFORE YOU FIX A PAWN. 10.Ba6 Bxa6 took both light-squared bishops off the board and 12.Bxf6 Nxf6 took White's dark-squared bishop, so Black's bishop on e7 was the only one left and the c4 square could not be occupied by a bishop at all. THE PUSH TURNS TWO PAWNS INTO ONE PASSED PAWN. 15...c4 16.Rfd1 Rfd8 17.Nd4 Bb4 18.b3 Rac8 19.bxc4 dxc4 gave Black a passed pawn on c4 and took White's b-pawn off the board; the pair on c5 and d5 was gone. THE PAWN THAT STEPS PAST THE OTHER ATTACKS NEW SQUARES. On c4 the pawn hit b3 and d3, and White had to spend 18.b3 answering it; the pair behind had attacked only b6, d6, c6 and e6. THE PASSED PAWN COSTS HIM TEMPI. 22...c3 23.Rdc1 Rc5 24.Nb3 Rc6 25.Nd4 Rc7 26.Nb5 Rc5 27.Nxc3 Nxc3 took White's knight four moves to win the pawn, and Black's knight took the knight back on c3. THE PAWN IS SPENT FOR THE ROOKS. 28.Rxc3 Rxc3 29.Rxc3 left queens and one rook each with White 19 points against Black's 18: the c-pawn had bought the knight and both pairs of rooks had come off. THE COUNT AT THE END. 29...Qb2 30.Qe1 Qxc3 31.Qxc3 Rd1+ 32.Qe1 Rxe1# gave the queen for a rook and mated with the other rook: 14 points against 9 before 31...Rd1+. `[C4 L25]`
+30. Use: before you keep a pair mobile, count the pieces that can blockade the square in front of each pawn; with no bishop left for that job the pair is a target and one passed pawn is worth more. When his pawn can challenge your front pawn, count the recapture: the pawn that takes back becomes passed on the file it lands on. Count the moves his pieces spend stopping the passed pawn; every one of them is a move your other pieces get for free. With queens and one rook each, count his back rank before you offer the queen for a rook: a king on g1 with f2, g2 and h2 behind it has no flight square. Limit: the push is wrong when his bishop can sit in front of the pawn. If he still has the bishop that reaches c4 or c3, the pawn you push becomes a target on a square he controls, and the pair you gave up was worth more than the blockade. Count the bishops before the pawns. `[C4 L25]`
 
-1. A passer is not automatically strong: a blockaded, isolated passer on a square the opponent controls is a target, not an asset (P3 [→U166], L32 [→U161]). And "push it" is not a licence to push into a blockade - the king and the rook have to be ready first (P9 [→U168]). `[C1 L44]`
-2. A passed pawn that can be blockaded by a knight on a square it cannot be driven from is a target, not a winner (L44 [→U168], L47 [→U142]). And pushing too fast leaves it unsupported: the lecture escorts first and pushes second (L33 [→U162], L34 [→U229]). `[C1 L93]`
-3. Do not push it into a blockade you cannot break (an enemy piece that can sit in front of it permanently), and do not push it if it is simply lost to a pawn or piece. `[P37 P9]`
-4. A passed pawn that cannot advance yet is not an argument to push it now - prepare the advance with pieces/king first. `[P37 P9]`
-5. The counter to this principle, from the other side of the board: a KNIGHT planted on the square in front of the passer, supported by a pawn so that it can never be kicked, freezes the pawn for the rest of the game (N14). Against such a blockader a passed pawn stops being an asset - so before pushing, check whether a knight can sit in front of it permanently. `[P37 P9]`
-6. The other piece that belongs behind a passed pawn is the ROOK - yours or the opponent's, it is the best square for it either way (R25). Behind your own passer it pushes the pawn and keeps its freedom; behind the opponent's it attacks the pawn and cuts his king off from it. This is the one way to support a passed pawn without making the supporting piece passive. `[P37 P9]`
-7. A rook and pawn are usually worth less than two minor pieces (G33), and the exception is exactly this one: a passed pawn that the rook supports from behind. That combination of two pieces working together is the reason the "2 minor pieces > rook + pawn" rule is a rule and not a law. `[P37 P9]`
-8. A passer that needs three moves to be dangerous is not a threat. Count the tempi before you rely on it. `[C5 L96]`
-9. A sacrifice for a pawn that is then blockaded loses material for nothing. Check the blocking square first. `[C5 L97]`
-10. A rook in front of the pawn can be a strong blockader. Do not push before you can remove it. `[C5 L98]`
-11. A blockade costs you a move and a square. If the pawn was not defending anything, the move is only a waste of time. `[C5 L133]`
-12. A passed pawn in the middlegame with queens and rooks on is often a target rather than an asset: its own advance opens lines to its king, and the blockading square is usually the best square on the board for the defender. In the game below the pawn was only decisive after most of the pieces had been exchanged, including both pairs of rooks. `[C3 L15]`
-13. Blockading is wrong when the pawns can advance past the blockader. If the piece in front can be pushed away by a pawn move, the blockade costs a piece and the pawns roll forward. `[C3 L43]`
-14. Two connected pawns lose to a piece when they are still on the fourth rank and his king is in front of them. Then the blockading king stops both and the piece collects the pawns at leisure. `[C3 L45]`
-15. The trade gives the wrong answer when the new pawn opens a file for him. Trading on c6 hands Black the half-open b-file as well, and a rook on b7 or b8 aimed at your b2 pawn is worth more than the pawn you fixed. Count the files the trade opens for both sides, not only the one you take. `[C4 L5]`
-16. The push fails when his pieces are not tied down. If his rooks already stand on the c-file, or his knight covers c7 from e6, the pawn walks into a blockade and you have given him a target on the seventh rank. Count the pieces he has that can reach c6 and c7 before the pawn moves. `[C4 L15]`
-17. The push is wrong when his bishop can sit in front of the pawn. If he still has the bishop that reaches c4 or c3, the pawn you push becomes a target on a square he controls, and the pair you gave up was worth more than the blockade. Count the bishops before the pawns. `[C4 L25]`
-18. Do not pay a piece for a pawn that can be blockaded by one defender on a square no other piece can attack. If his king is not on the path of the pawn and the pawn cannot give check or gain a tempo, the count is simply a piece for a pawn. Count the defenders he can put in front of it before you count your own receipts. `[C4 L31]`
-19. A pawn given for a passer is lost if the passer can be blockaded. If his knight reaches the square in front of the pawn and your pieces cannot take it, you are a pawn down with nothing to show. `[C6 L59]`
-20. Forcing moves are worth nothing if the pawn is not passed. If a pawn can take the passer on its way and your pieces cannot recapture, the checks only lose time. `[C6 L61]`
-21. The blockade is not worth everything. If the blockading piece is pinned or can be taken by a pawn, the passer runs and the extra pawn you refused to win is lost anyway. `[C6 L62]`
-22. The pawn sacrifice is bad when the file stays closed. If his rook can hold the seventh rank and your bishop has no square on the long diagonal, you are a pawn down with no passer. `[C6 L65]`
-23. A passed pawn wins only if it can move. If his blockader stands in front of it and your rooks have no file, the pawn is a target, and the lecture warns that hanging pawns can be a liability for the side that owns them. `[C6 L78]`
-24. The double hat fails when the pawn can be blockaded. In the Dominguez game 20...Qb6 and 21...c4 were both available and the d6 pawn only worked because Black spent moves on a2 and b2 (L14 [→U187] p.6). In the Howell game the whole plan hung on 19...Bxf5 being impossible, so a defender who keeps that bishop on the board keeps the game alive (L1 [→U232] p.8). `[C2 L24]`
-25. A break on the wrong wing loses the game. If the enemy king is near and your own king is far, the break only makes a passed pawn for him to take. The method needs the enemy king kept away, which is what the quiet moves are for. Here the black king never reached the queenside in time. `[C11 L31]`
+## Sacrificing a knight for a pawn that runs (course 4, lecture 31)
+
+31. Decision on move 12: Black can move the attacked knight or leave it and answer 13.hxg4 with 13...hxg3. The sacrifice is a knight for a pawn, but the pawn on g3 stands three squares from queening and its advance gives check on the way. Count the moves the pawn needs, not the points it is worth: Spassky needed five. `[C4 L31]`
+32. COUNT THE MOVES, NOT THE POINTS. From g3 the pawn went g2, then took on f1 and queened: 13...hxg3 14.Rg1 Rh1 15.Rxh1 g2 16.Rf1 Qh4+ 17.Kd1 gxf1=Q+ is five Black moves for a knight. THE PAWN PAYS BEFORE IT QUEENS. 14.Rg1 Rh1 15.Rxh1 g2 pulled White's rook from h1 to f1, and the rook was no longer defending g1 or h1. THE PAWN OPENS THE DIAGONAL OF THE PIECE BEHIND IT. 18...Bxg4+ came with check because the g-pawn had left g3 and the h-pawn had opened h5; before the sacrifice neither square was free. HIS KING IN THE CENTRE IS THE SECOND TARGET. 16...Qh4+ 17.Kd1 18...Bxg4+ 19...Qe1+ 20.Qd1 Qxd1# drove the king from e1 to c1 and mated it on move 20 with his knight still on b1. THE QUEEN ENTERS ON THE SQUARE THE PAWN VACATED. 19...Qe1+ used e1, the square the new queen had left, and 20.Qd1 Qxd1# mated on the first rank the pawn had opened. THE COUNT AT THE END. White 20 points against Black 27, with Black's queen on d1 and White's queen gone: a knight was the price and a queen was the receipt. `[C4 L31]`
+33. Use: before you trade a piece for a pawn, count the pawn's remaining moves to the last rank, and count each check it gives on the way. Sacrifice when the pawn's advance also pulls a defender off a square: a rook dragged from h1 to f1 has left two squares behind. Time the sacrifice so the pawn opens the diagonal of your bishop or the file of your rook; a passer that opens nothing is only a pawn. Aim the pawn at the file of his king; a king on the first rank is the piece the extra pawn attacks. Limit: do not pay a piece for a pawn that can be blockaded by one defender on a square no other piece can attack. If his king is not on the path of the pawn and the pawn cannot give check or gain a tempo, the count is simply a piece for a pawn. Count the defenders he can put in front of it before you count your own receipts. `[C4 L31]`
+
+## A pawn given for a passer on d3 (course 6, lecture 59)
+
+34. Black's c-pawn is attacked on c5. The lecture gives two plans: ...c4 to hold the pawns, or ...d4 to give the pawn for a passer. ...c4 keeps four pawns each and should be equal; the lecture calls it the drawing choice. ...d4 is the ambitious plan: Black loses the c-pawn but gets a passed pawn on d3 (27...d4 gives the c-pawn for a passer on d3; 28...d3 and 29...d2 keep the pawn moving). The passed pawn pulls White's pieces to it, and the lecture says the plan is rewarded when White errs with Bd1. ...d2 and ...Bd3 remove the restraints on the pawn: the bishop takes b5 and the rook comes to e6 (30...Bd3 takes the restraint off the pawn; 31...Bxb5 protects d2 and frees the rook). The knight goes to e3 through d5, and the rook on f1 cannot hold both the pawn and the bishop (35...Nd5 and 36...Ne3 torture the rook on f1). `[C6 L59]`
+35. Procedure: count the pawns before you give one; push the pawn that makes a passer; take the piece that blocks the passer; bring the rook behind the passer; route the knight to the square in front of the passer. `[C6 L59]`
+36. Use: when your opponent has no piece to blockade the passer; when the passer can reach the seventh rank; when his rook has one square to defend. `[C6 L59]`
+37. Limit: a pawn given for a passer is lost if the passer can be blockaded. If his knight reaches the square in front of the pawn and your pieces cannot take it, you are a pawn down with nothing to show. `[C6 L59]`
+
+## Forcing the d-pawn through (course 6, lecture 61)
+
+38. White has doubled pawns but the bishop pair and a passed d-pawn; the lecture calls the position double edged. 21.Rac1 is too casual: the lecture says 21.d6 was the stronger test (21.d6 was better than 21.Rac1). Black's best defence is ...Bd6, which blockades the pawn (the blockade the lecture recommends); the lecture says Riumin's ...Qd6 was the wrong plan. With the queen on d6 the pawn advances by force: f4, Bc5, Be7 and d6 (23.f4 drives the bishop off the a7-g1 diagonal; 24.Bc5 and 25.Be7 win the queen's squares). Every move in the plan is a check or a threat, so Black has no time to blockade. The pawn reaches d7 and wins material; the lecture says forcing moves carry the pawn through (26.d6 and 27.d7 win a piece). `[C6 L61]`
+39. Procedure: note which piece can blockade the pawn; drive that piece away with a threat; push the pawn one square at a time; keep every move a check or a capture; take the piece that stops the pawn. `[C6 L61]`
+40. Use: when your pawn is one square from the seventh rank; when his blockading piece has no safe square; when every move you have is a threat. `[C6 L61]`
+41. Limit: forcing moves are worth nothing if the pawn is not passed. If a pawn can take the passer on its way and your pieces cannot recapture, the checks only lose time. `[C6 L61]`
+
+## The passed pawn as a criminal that must be locked up (course 6, lecture 62)
+
+42. 15...Qc7 is the mistake: the lecture says ...Rb8 first was safe (15...Rb8 was safer than 15...Qc7). 16.Nxd7 Nxd7 17.Qb3 hits d5 and c5 at once, and White wins a centre pawn. Black plays on with ...Rxb1 and ...c4 (20...c4 gives Black the passed pawn), and the passed c-pawn is his only hope. 21.Bxh7+ wins another pawn but gives up the bishop on c2, which was the blockader (it loses the blockader on c2). The pawn reaches c2, and the lecture says a passed pawn on the second rank is a criminal that must be locked up. 27.Qg5 is the second mistake; 27.e5 would have kept White's advantage; 27...Qc4 puts the queen where it supports the pawn. `[C6 L62]`
+43. Procedure: count what the blockade is worth before you take more; keep one piece on the square in front of his passer; do not trade the blockader for a pawn; use the passer to pull his pieces to the second rank; bring a knight to the squares round the pawn. `[C6 L62]`
+44. Use: when you are a pawn down with a passer; when his bishop is the only blockader; when his queen can be pulled away from the pawn. `[C6 L62]`
+45. Limit: the blockade is not worth everything. If the blockading piece is pinned or can be taken by a pawn, the passer runs and the extra pawn you refused to win is lost anyway. `[C6 L62]`
+
+## Botvinnik's passed pawn on the sixth (course 6, lecture 65)
+
+46. 9...dxc4 opens the diagonal for the bishop on c8, and the lecture says ...e6 was the safer plan. 12.d5 and 13.d6 give White a passed pawn on the sixth rank (they make the passer). The plan is to build on the c file and play b4, so the pawn becomes a runner (22.Rc2 and 23.Ba2 prepare b4). 24.b4 gives a pawn to open the c file; the lecture says Botvinnik sacrifices to amplify his asset. 25.Rc7 and 26.dxc7 put the pawn on the seventh rank and take the rook (25.Rc7 takes the seventh rank). 31.Rxf7 and 32.Be6 win (32.Be6 wins the rook on c8), and the lecture says the opposite bishops do not help Black. `[C6 L65]`
+47. Procedure: push the pawn to the sixth rank; put both rooks on the file behind it; give a pawn to open that file; take the piece that blockades the pawn; bring the bishop to the square that wins. `[C6 L65]`
+48. Use: when your passer is on the sixth rank; when a pawn move can open the file behind it; when his bishop cannot reach the queening square. `[C6 L65]`
+49. Limit: the pawn sacrifice is bad when the file stays closed. If his rook can hold the seventh rank and your bishop has no square on the long diagonal, you are a pawn down with no passer. `[C6 L65]`
+
+## Hanging pawns that become a passer (course 6, lecture 78)
+
+50. 16...bxc5 leaves Black with hanging pawns on c5 and d5, which the lecture calls a liability. 17.Ne2 was the inaccuracy (the error); the lecture says a rook to e1 would have held the balance. 17...Bh6 and 18.Ba3 give Black both long diagonals and the dark squares. 19...Ng4 and 20...Nde5 aim both knights at e3 and f2. 22...d4 starts the passed pawn (it is the plan; the pawn does the work), and 26...d3 27...d2 28...d1=Q finish the job (28...d1=Q wins the rook back with interest). 39...Bxb6 and 40...Rxb3 win the endgame with the outside passer. Keep the passer on a colour your bishop does not need. `[C6 L78]`
+51. Procedure: look at the pawns his last capture left behind; compare a passive square with an active one before you move; put your bishops on the longest diagonals; aim the knights at the squares in front of his king; push the passed pawn while his pieces watch it. `[C6 L78]`
+52. Use: when his captures leave his pawns hanging in the centre; when your bishops have long open diagonals; when his pieces are tied to a pawn that cannot move. `[C6 L78]`
+53. Limit: a passed pawn wins only if it can move. If his blockader stands in front of it and your rooks have no file, the pawn is a target, and the lecture warns that hanging pawns can be a liability for the side that owns them. `[C6 L78]`
+
+## Two hats, one position: the pin and the passed pawn (course 2, lecture 24)
+
+54. TWO HATS, ONE POSITION: a pin and a passed pawn are the same plan seen twice. KEEP THE WEDGE even when it costs a pawn. TAKE WITH THE BISHOP TO KEEP THE PAWN ROLLING. THE KING GOES TO THE SQUARE THE BISHOP DOES NOT USE. THE PASSED PAWN BECOMES THE STRONGEST PIECE. THE MATE USES THE PINNED ROOK AS THE LAST DEFENDER. `[C2 L24]`
+55. Use: when a passed pawn and a pin exist together, play the pawn move that keeps the pin alive; the pawn is the clock and the pin is the cage. Count pawns only at the end: two or three down is fine while his pieces cannot move. Keep the king off the long diagonal before the rook lifts. Look for the check that pins rather than the check that wins a pawn. `[C2 L24]`
+56. Limit: the double hat fails when the pawn can be blockaded. In the Dominguez game 20...Qb6 and 21...c4 were both available and the d6 pawn only worked because Black spent moves on a2 and b2 (L14 p.6). In the Howell game the whole plan hung on 19...Bxf5 being impossible, so a defender who keeps that bishop on the board keeps the game alive (L1 p.8). `[C2 L24]`
+
+## Breaking through with passed pawns on two wings (course 11, lecture 31)
+
+57. Count the pawns on the wing first: with more pawns there, a breakthrough exists, and one pawn move can open it. A backward pawn is not a dead pawn: in the endgame it can become the pawn that breaks, because the squares in front of it are empty (a backward pawn on an open file has squares in front of it, not behind). Prepare the break with quiet moves: here a4 and b3 together take squares from the enemy king before the break comes. Do not open the position for the enemy king: the capture on d5 gives the black king activity and makes the win harder (taking a pawn can activate the enemy king; count that cost). Two passed pawns on two wings beat one king: it cannot cover both, so one of them queens (two breaks on two wings cannot both be stopped; one break on one wing can be enough if the enemy king is far). Choose the quiet move that keeps the enemy king passive over the active move that gives him play. `[C11 L31]`
+58. Procedure: count the pawns on each wing and find the wing where you are stronger; find the break that makes a passed pawn on that wing; play the quiet moves that take squares from the enemy king first; walk your king to the centre, behind the pawns; make the break, and if a second pawn break appears on the other wing, use it too. `[C11 L31]`
+59. Use: you are a pawn up with more pawns on one wing: look for the break there; your opponent's king is passive: keep the position closed; you can win material or play a quiet move: ask which king stays passive; you have passed pawns on both wings: push the one furthest from his king. `[C11 L31]`
+60. Limit: a break on the wrong wing loses the game. If the enemy king is near and your own king is far, the break only makes a passed pawn for him to take. The method needs the enemy king kept away, which is what the quiet moves are for. Here the black king never reached the queenside in time. `[C11 L31]`
 
 ## Examples
 

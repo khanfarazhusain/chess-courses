@@ -6,66 +6,13 @@
 
 **Merges 2 source lessons:** C1 L115 *The Triangle Mate: Four Elements, Filled In Order*; C5 L241 *The Triangle Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The triangle has three vertices. `[C1 L115]`
-- If his piece is not there, your piece must guard that square. `[C1 L115]`
-- The order matters and the lecture insists on it. `[C1 L115]`
-- The queen's square is read from the rook's. `[C1 L115]`
-- The sacrifices are all the same kind. `[C1 L115]`
-- Three squares form a triangle. `[C5 L241]`
-- The queen checks on one corner. `[C5 L241]`
-- His own pawn takes a square. `[C5 L241]`
-- The railroad builds it. `[C5 L241]`
-- The kill box uses the same idea. `[C5 L241]`
-- Do not collect names. `[C5 L241]`
-- Train it off the clock. `[C5 L241]`
+## The triangle mate
 
-## The concept, point by point
-
-1. THE TRIANGLE HAS THREE VERTICES: your QUEEN, your ROOK and his KING. Queen and rook always share a file or a rank, so the shape is a right triangle (L100 [→U090], L13 [→U013]). `[C1 L115]`
-2. THE FOURTH ELEMENT IS THE ESCAPE SQUARE F, always a KNIGHT'S MOVE from the queen or the rook. It must be occupied by one of HIS pieces - pawn, bishop, rook or even his queen, but never a knight, which could take your queen or rook (L8 [→U009], L19 [→U022]). `[C1 L115]`
-3. IF HIS PIECE IS NOT THERE, YOUR PIECE MUST GUARD THAT SQUARE. Either way, F is closed before the queen lands (L31 [→U140], L37 [→U042]). `[C1 L115]`
-4. THE ROLES: the ROOK sits at vertex T and is the queen's helper, guarding two squares; his KING is vertex R; the QUEEN mates from the third vertex D and guards as she mates (L51 [→U149], L12 [→U013]). `[C1 L115]`
-5. THE ORDER MATTERS AND THE LECTURE INSISTS ON IT: F first, then the rook to T forcing the king onto R, and the queen to D last. Mating in another order is not the formula (L22 [→U101], L40 [→U153]). `[C1 L115]`
-6. THE QUEEN'S SQUARE IS READ FROM THE ROOK'S: once the rook is on T and the king on R, there is exactly one queen square that covers the rest (L43 [→U199], L35 [→U024]). `[C1 L115]`
-7. THE SACRIFICES ARE ALL THE SAME KIND: a rook given on f8 to pull the king to g7, a knight given on c5 to open b6, a queen given on e8 - each one only moves a piece onto a vertex (L41 [→U155], L87 [→U041]). `[C1 L115]`
-8. THREE SQUARES FORM A TRIANGLE. The king is inside it. `[C5 L241]`
-9. THE QUEEN CHECKS ON ONE CORNER. She mates on the square his pieces leave. `[C5 L241]`
-10. HIS OWN PAWN TAKES A SQUARE. That is the third side of the triangle. `[C5 L241]`
-11. THE RAILROAD BUILDS IT. The checks drive him into the shape. `[C5 L241]`
-12. THE KILL BOX USES THE SAME IDEA. Two corners and a wall. `[C5 L241]`
-13. DO NOT COLLECT NAMES. Use the squares, not the label. `[C5 L241]`
-14. TRAIN IT OFF THE CLOCK. Learn it away from real games. `[C5 L241]`
-
-## Process: how to apply it
-
-1. Find the three squares. `[C5 L241]`
-2. See which piece holds each one. `[C5 L241]`
-3. Bring the queen to the free one. `[C5 L241]`
-4. Mate and confirm his replies. `[C5 L241]`
-
-## Tips
-
-1. Draw the three squares round his king. `[C5 L241]`
-2. Find which of his pieces takes one. `[C5 L241]`
-3. Mate on the square that is left. `[C5 L241]`
-
-## When to use it
-
-1. Count the four elements: if F is closed and your rook and queen are one move from their vertices, the mate is two moves away (L43 [→U199], L35 [→U024]). `[C1 L115]`
-2. Choose the order that costs him the most: rook check first, because it decides which vertex his king takes, then the queen (L40 [→U153], L22 [→U101]). `[C1 L115]`
-3. Use his own pieces for F whenever you can - his bishop or queen sitting on that square is a free net, and only his knight is disqualified (L37 [→U042], L8 [→U009]). `[C1 L115]`
-4. Keep it for the endgame too: queen and rook against a bare king is this mate, and it is the fastest way to finish (L61 [→U206], L16 [→U015]). `[C1 L115]`
-5. When his king is in the corner. `[C5 L241]`
-6. When his pawn blocks a square. `[C5 L241]`
-7. When a check drives him in. `[C5 L241]`
-8. When the queen is near him. `[C5 L241]`
-
-## Limits, exceptions and contrary cases
-
-1. A free F square and the king walks out through the one square nobody covers (L34 [→U229], L13 [→U013]). And if queen and rook end on different lines, the triangle is not a triangle - one square always stays uncovered (L19 [→U022], L31 [→U140]). `[C1 L115]`
-2. A triangle with one open side is not a triangle. Count the squares before the last check. `[C5 L241]`
+1. The triangle has three vertices: your queen, your rook and his king; queen and rook always share a file or rank, so the shape is a right triangle [L100, L13]. The fourth element is the escape square F, always a knight's move from the queen or rook, which must be occupied by one of his pieces (pawn, bishop, rook or even his queen, never a knight, which could take your queen); if his piece is not there, your piece must guard it, so either way F is closed before the queen lands [L31, L37]. The roles: the rook sits at vertex T as the queen's helper, guarding two squares; his king is vertex R; the queen mates from the third vertex D and guards as she mates [L51, L12]. The order matters, the lecture insists: F first, then the rook to T forcing the king onto R, and the queen to D last [L22, L40]; the queen's square is read from the rook's, exactly one square covering the rest [L43, L35]. The sacrifices are all the same kind: a rook given on f8 to pull the king to g7, a knight given on c5 to open b6, a queen on e8, each only moving a piece onto a vertex [L41, L87]. In the other lecture's terms: three squares form a triangle with the king inside, the queen checks on one corner and mates on the square his pieces leave, his own pawn takes a square (the third side), the railroad builds it by driving him into the shape, and the kill box uses the same idea (two corners and a wall). Do not collect names: use the squares, not the label; train it off the clock. `[C1 L115, C5 L241]`
+2. Procedure: count the four elements: if F is closed and your rook and queen are one move from their vertices, the mate is two moves away [L43, L35]; choose the order that costs him the most, the rook check first because it decides which vertex his king takes [L40, L22]; use his own pieces for F whenever you can, his bishop or queen sitting there a free net, only his knight disqualified [L37, L8]; keep it for the endgame, queen and rook against a bare king being this mate, the fastest finish [L61, L16]. Draw the three squares round his king, find which piece holds each, bring the queen to the free one (mate on the square that is left), confirm his replies. Use it when his king is in the corner, his pawn blocks a square, a check drives him in, and the queen is near him. `[C1 L115, C5 L241]`
+3. Limits: a free F square and the king walks out through the one square nobody covers [L34, L13]; if queen and rook end on different lines the triangle is not a triangle and one square stays uncovered [L19, L31]; a triangle with one open side is not a triangle, so count the squares before the last check. `[C1 L115, C5 L241]`
 
 ## Examples
 

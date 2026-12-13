@@ -8,81 +8,18 @@
 
 **Merges 3 source lessons:** C5 L16 *Patterns Make Calculation Fast*; C8 L7 *Use Patterns You Already Know*; C8 L23 *Puzzles Are A Training Ground*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pattern is a position you have seen before and recognise at once. `[C5 L16]`
-- A grandmaster stores many more, from ten thousand up. `[C5 L16]`
-- There are three kinds to learn. `[C5 L16]`
-- A mating pattern is the easiest to reuse. `[C5 L16]`
-- A downside pattern is a picture of a fault. `[C5 L16]`
-- Recognition speeds the search but does not replace it. `[C5 L16]`
+## Patterns
 
-## The concept, point by point
+1. A pattern is a position you have seen before and recognise at once: one researcher puts an expert's store near one thousand patterns, and a grandmaster stores many more, from ten thousand up; the count grows with strength, which is why strong players see the move in seconds. There are three kinds to learn: tactic motifs, mating patterns and downside patterns (most courses teach only the first two). A mating pattern is the easiest to reuse: learn the picture once and play it in your own games; learn the common mates first (back rank and smothered happen every day) and learn two well before twenty names. The name does not matter, the picture of the mating net does; a pattern also names the missing ingredient (one rook on h4, one knight on f2, nothing else). A downside pattern is a picture of a fault: king in the centre, loose piece, overloaded piece, each one nameable. Patterns work in defence too: make air for your king and clear the back rank. Recognition speeds the search but does not replace it: the pattern gives the destination and tells you where to look, not what to play, and calculation finds the moves that reach it; calculation alone can find the same mate but a known pattern finds it faster. `[C5 L16, C8 L7]`
+2. Procedure: look at the opponent's king and name the mating picture it resembles, list the pieces that picture needs, compare with the board (what is missing?) and look for the forcing move that supplies the missing piece or square; check the pattern in defence too: does your own king fit it? When you solve a puzzle name the pattern before you move; when his king is short of squares check the smothered pattern (in a smothered mate the knight mates and the king's own pieces block it); a back-rank mate needs one thing, a king with no air; when you drill take mating patterns first, since they repeat most; when you see a fault name it. Use it when the opponent's king is on the back rank with pawns in front (count the checks on the eighth rank), a rook can reach the second rank near the king (look at the smothered picture), your own king has no air (make a square before you need it), and when you are stuck (name the mating picture and work backwards). `[C8 L7, C5 L16]`
+3. Limits: a pattern that does not fit the squares is a trap: the same mating net fails when one escape square stays open, so recognise the picture and then count; a pattern can also mislead: a player who sees a familiar picture may force the moves that fit it and miss a simpler win, as in L1's second example where a plan replaced the free capture; the pattern is a candidate, not a proof. `[C5 L16, C8 L7]`
 
-1. A PATTERN IS A POSITION YOU HAVE SEEN BEFORE AND RECOGNISE AT ONCE. One researcher puts an expert's store near one thousand patterns. `[C5 L16]`
-2. A GRANDMASTER STORES MANY MORE, FROM TEN THOUSAND UP. The count grows with strength, which is why strong players see the move in seconds. `[C5 L16]`
-3. THERE ARE THREE KINDS TO LEARN: TACTIC MOTIFS, MATING PATTERNS AND DOWNSIDE PATTERNS. Most courses teach only the first two. `[C5 L16]`
-4. A MATING PATTERN IS THE EASIEST TO REUSE. You learn the picture once and play it in your own games. `[C5 L16]`
-5. A DOWNSIDE PATTERN IS A PICTURE OF A FAULT. King in the centre, loose piece, overloaded piece: each one is a pattern you can name. `[C5 L16]`
-6. RECOGNITION SPEEDS THE SEARCH BUT DOES NOT REPLACE IT. The pattern tells you where to look; the line still has to be calculated. `[C5 L16]`
-7. A pattern gives you the destination. Calculation then finds the moves that reach it. `[C8 L7]`
-8. Learn the common mates first: back rank and smothered mate happen every day. `[C8 L7]`
-9. The name of the pattern does not matter. The picture of the mating net matters. `[C8 L7]`
-10. A pattern also names the missing ingredient: one rook on h4, one knight on f2, nothing else. `[C8 L7]`
-11. Patterns work in defence too: make air for your king and clear the back rank. `[C8 L7]`
-12. Calculation alone can find the same mate, but a known pattern finds it faster. `[C8 L7]`
-13. A puzzle gives you the advantage already. The work is to finish it, and that is a different skill from building it. `[C8 L23]`
-14. There is no clock and no rating on the line, so you can look for the best move for both sides. `[C8 L23]`
-15. The difficulty can be levelled, so the training grows with you, and the feedback comes at once. `[C8 L23]`
-16. You can chase precision: the best move for White and the best defence for Black, all the way to the end. `[C8 L23]`
-17. Timed solving is not the method here. Take as long as you need. `[C8 L23]`
-18. The limit is this: in a real game nothing tells you that a combination exists, and the advantage is not there yet. `[C8 L23]`
+## Puzzles
 
-## Process: how to apply it
-
-1. Look at the opponent's king and name the mating picture it resembles. `[C8 L7]`
-2. List the pieces that picture needs. `[C8 L7]`
-3. Compare that list with the pieces on the board: what is missing? `[C8 L7]`
-4. Look for the forcing move that supplies the missing piece or square. `[C8 L7]`
-5. Check the pattern in defence too: does your own king fit it? `[C8 L7]`
-6. Ignore the clock and take the position seriously. `[C8 L23]`
-7. Find the forcing moves first and name their spices. `[C8 L23]`
-8. Find the opponent's best defence, not the first one you see. `[C8 L23]`
-9. Play the line to a quiet position. `[C8 L23]`
-10. Compare two candidate moves that look alike. `[C8 L23]`
-11. Write down why the loser fails. `[C8 L23]`
-
-## Tips
-
-1. Learn two mates well before you learn twenty names. `[C8 L7]`
-2. A back rank mate needs one thing: a king with no air. `[C8 L7]`
-3. In a smothered mate the knight mates and the king's own pieces block it. `[C8 L7]`
-4. The pattern tells you where to look, not what to play. `[C8 L7]`
-5. A puzzle is the place to be a perfectionist. `[C8 L23]`
-6. Find the defender's best move before you trust your line. `[C8 L23]`
-7. Two moves that look the same often are not. `[C8 L23]`
-8. No clock means no excuse for a shallow line. `[C8 L23]`
-
-## When to use it
-
-1. When you solve a puzzle, name the pattern before you move. `[C5 L16]`
-2. When his king is short of squares, check the smothered pattern. `[C5 L16]`
-3. When you drill, take mating patterns first; they repeat most. `[C5 L16]`
-4. When you see a fault, name it: loose piece, king in the centre, overloaded defender. `[C5 L16]`
-5. The opponent's king is on the back rank with pawns in front: count the checks on the eighth rank. `[C8 L7]`
-6. A rook can reach the second rank near the king: look at the smothered picture. `[C8 L7]`
-7. Your own king has no air: make a square before you need it. `[C8 L7]`
-8. You are stuck: name the mating picture and work backwards. `[C8 L7]`
-9. You train: solve without a clock. `[C8 L23]`
-10. Two moves look equal: calculate both to the end. `[C8 L23]`
-11. You miss tactics in games: use puzzles to build the pattern. `[C8 L23]`
-12. You finish a puzzle: say why the other move fails. `[C8 L23]`
-
-## Limits, exceptions and contrary cases
-
-1. A pattern that does not fit the squares is a trap. The same mating net fails when one escape square stays open, so recognise the picture and then count. `[C5 L16]`
-2. A pattern can also mislead. A player who sees a familiar picture may force the moves that fit it and miss a simpler win, as in L1 [→U116]'s second example, where a plan replaced the free capture. The pattern is a candidate, not a proof; the line still has to be calculated to the end. `[C8 L7]`
-3. Puzzle skill is not game skill. A puzzle tells you that a win exists and gives you a good position; a real game does neither, and a player who treats every position as a puzzle forces moves that weaken the position. The transcript says this plainly. Use puzzles to sharpen the finish, and use other work to build the position. `[C8 L23]`
+4. A puzzle gives you the advantage already: the work is to finish it, a different skill from building it. There is no clock and no rating on the line, so you can look for the best move for both sides; the difficulty can be levelled so training grows with you, and the feedback is immediate. You can chase precision, the best move for White and the best defence for Black, all the way to the end; timed solving is not the method here, take as long as you need. The limit: in a real game nothing tells you that a combination exists and the advantage is not there yet. `[C8 L23]`
+5. Procedure: ignore the clock and take the position seriously; find the forcing moves first and name their spices; find his best defence, not the first you see; play the line to a quiet position; compare two candidate moves that look alike; write down why the loser fails. A puzzle is the place to be a perfectionist: find the defender's best move before you trust your line, two moves that look the same often are not, and no clock means no excuse for a shallow line. Use it to train (solve without a clock), when two moves look equal (calculate both to the end), when you miss tactics in games (use puzzles to build the pattern), and when you finish a puzzle (say why the other move fails). Limit: puzzle skill is not game skill: a puzzle tells you a win exists and gives a good position, a real game does neither, and a player who treats every position as a puzzle forces moves that weaken the position. `[C8 L23]`
 
 ## Examples
 

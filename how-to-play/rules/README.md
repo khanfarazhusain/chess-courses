@@ -4,12 +4,12 @@ Every rule stated in the unified course (and so in the 14 source courses), sorte
 
 | Phase | Lessons | Rules |
 |---|---|---|
-| [Before the game](0-before-the-game.md) | 4 | 108 |
-| [Every move, in every phase](1-every-move.md) | 113 | 5,234 |
-| [Room one: the opening](2-opening.md) | 19 | 1,281 |
-| [Room two: the middlegame](3-middlegame.md) | 65 | 2,548 |
-| [Room three: the endgame](4-endgame.md) | 31 | 1,039 |
-| [After the game](5-after-the-game.md) | 1 | 40 |
+| [Before the game](0-before-the-game.md) | 4 | 20 |
+| [Every move, in every phase](1-every-move.md) | 113 | 895 |
+| [Room one: the opening](2-opening.md) | 19 | 248 |
+| [Room two: the middlegame](3-middlegame.md) | 65 | 862 |
+| [Room three: the endgame](4-endgame.md) | 31 | 283 |
+| [After the game](5-after-the-game.md) | 1 | 17 |
 
 ## Which lessons belong to which phase
 

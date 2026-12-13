@@ -8,126 +8,39 @@
 
 **Merges 5 source lessons:** C10 L2 *The Order In Your Head*; C10 L3 *Why King Safety Comes First*; C10 L4 *Give Every Move A Strategic Intent*; C10 L8 *Secure Your Base Before You Attack*; C9 L2 *The Opening Tasks, The Principles And The Plan*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. The moves on the board come in the order develop, take the centre, castle. The decisions in your head come in the other order: king safety first, central control second, development third. `[C10 L2]`
-2. Castling is one way to make the king safe, not the aim itself. The question is "is my king safe", not "have I castled". `[C10 L2]`
-3. King safety lasts past castling, because the diagonal that ends at h7 or h2 stays open for the rest of the game. `[C10 L2]`
-4. When a developing move and a king move are both good, play the king move. `[C10 L2]`
-5. Development is the third priority, so a developing move that weakens your own king or gives away the centre is not a good move. `[C10 L2]`
-6. The order matters most in the opening. In the endgame the king is a fighting piece and safety stops being the first question. `[C10 L2]`
-7. Checkmate ends the game, so king safety is the first priority of the opening, ahead of the centre and ahead of development. `[C10 L3]`
-8. A king in the centre stands on two open diagonals. Castling closes one of them, not both. `[C10 L3]`
-9. Material does not pay for a weak king. A player who is up material and behind in king safety can lose in a few moves. `[C10 L3]`
-10. Relative king safety decides who attacks: the side with the safer king attacks, and the other side has to defend. `[C10 L3]`
-11. A safe king frees your pieces. You can send them forward instead of keeping them at home as guards. `[C10 L3]`
-12. The priority passes into the middlegame. It ends only when checkmate is no longer possible, and in the endgame the king becomes a fighting piece. `[C10 L3]`
-13. A move is strong when it carries an idea: a target, a plan or a threat. The same move without the idea is only a legal move. `[C10 L4]`
-14. The idea that gives a move its weight is the one that damages the opponent's king safety. `[C10 L4]`
-15. A move can look ordinary and still be the turning point, if it opens a line to the king or keeps the king in the centre. `[C10 L4]`
-16. An idea also tells you what to refuse: a capture that wins a pawn but takes the pieces off is wrong when a mate is on. `[C10 L4]`
-17. A developing move with a target is worth two moves, because it develops and it forces an answer. `[C10 L4]`
-18. You must be able to state the idea in one sentence before you play the move. `[C10 L4]`
-19. Secure your own position before any active operation. In the opening that means king safety first, and matter only after it. `[C10 L8]`
-20. An active operation is not only an attack on the king. Winning material, a wing pawn push and a plan of your own are active operations too. `[C10 L8]`
-21. Greed in the opening is a premature operation. When you take material with your king in the centre, the material is the price you pay. `[C10 L8]`
-22. A flaw in his position is a downside. One downside gives a tactic, and two down-sides give a short winning sequence. `[C10 L8]`
-23. Tactics backfire on the side with the downsides, not on the side that is solid. A player who attacks from a flawed position loses first. `[C10 L8]`
-24. There is usually a solid move that keeps a small edge. Take it, and leave the greedy move to him. `[C10 L8]`
-25. The activity of the pieces is the main idea of a chess game. Every other rule is a more concrete form of it, so judge a move by the activity it gives. `[C9 L2]`
-26. The opening has three tasks, in this order: develop the pieces, castle, then connect the rooks by moving the queen off the back rank. `[C9 L2]`
-27. A pawn move in the opening is good only when it prepares the development of a piece. An attack before the three tasks are done is the typical mistake. `[C9 L2]`
-28. Among the moves that defend something or improve something, take the one that improves the least active piece. This is why knights go before bishops. `[C9 L2]`
-29. Put each piece as far forward as it can go safely. This is the principle of maximum activity. `[C9 L2]`
-30. Pieces that face each other stay where they are: do not capture when the capture opens a file or frees a square for the opponent and gains you nothing. Keep the tension. `[C9 L2]`
-31. In the middlegame the plan has two parts: name the object of the attack, then name the way your pieces will attack it. `[C9 L2]`
+## The order of the opening
 
-## Process: how to apply it
+1. The moves on the board come in the order develop, take the centre, castle; the decisions in your head come in the other order: king safety first, central control second, development third. Course 9 lists the three tasks on the board as develop the pieces, castle, then connect the rooks by moving the queen off the back rank. Before each move ask three questions in this order: is my king or his king the less safe one, who owns the central squares, which piece is still asleep - answer the king question first and let it cancel a move, take the central square second, move the sleeping piece third. A move that serves two priorities is worth two moves. `[C10 L2, C9 L2]`
+2. Checkmate ends the game, so king safety is the first priority, ahead of the centre and of development. When a developing move and a king move are both good, play the king move. Development is third, so a developing move that weakens your own king or gives away the centre is not a good move. `[C10 L3, C10 L2]`
+3. The activity of the pieces is the main idea of a chess game; every other rule is a more concrete form of it, so judge a move by the activity it gives. Put each piece as far forward as it can safely go - the principle of maximum activity - naming the most forward safe square for it. Among the moves that defend or improve something, take the one that improves the least active piece: name it and improve it, and when two developing moves look equal, develop the piece that does less now. This is why knights go before bishops - Lasker's rule, a form of the least active piece. `[C9 L2]`
+4. A pawn move in the opening is good only when it prepares the development of a piece; one that does not loses a tempo. An attack before the three tasks are done is the typical mistake: check the three tasks and finish them before you think of an attack, and when you feel the urge to attack early, count them first. `[C9 L2]`
 
-1. Before each move, ask three questions in this order: is my king or his king the less safe one, who owns the central squares, which piece is still asleep. `[C10 L2]`
-2. Answer the king question first and let it cancel a move. `[C10 L2]`
-3. Take the central square second. `[C10 L2]`
-4. Move the sleeping piece third. `[C10 L2]`
-5. After you castle, look at the two diagonals that end at your king on every move. `[C10 L2]`
-6. In the endgame, replace the first question with king activity. `[C10 L2]`
-7. Find both kings and name every open line that reaches each one. `[C10 L3]`
-8. Count the defenders of the pawn in front of each castled king. `[C10 L3]`
-9. If your king is the less safe one, play a defensive move before anything else. `[C10 L3]`
-10. If his king is the less safe one, open a line to it before you finish your own plan. `[C10 L3]`
-11. Before quiet moves, check the bishop or queen move that hits h7 or h2. `[C10 L3]`
-12. In the endgame, walk the king to the centre and drop this priority. `[C10 L3]`
-13. State your target in one sentence before you choose the move. `[C10 L4]`
-14. List the moves that touch that target. `[C10 L4]`
-15. Take the move from that list that also develops or improves a piece. `[C10 L4]`
-16. When a capture is available, ask what it does to the target, not what it wins. `[C10 L4]`
-17. Play the move and keep the sentence: the sentence is your plan. `[C10 L4]`
-18. After his reply, restate the target before the next move. `[C10 L4]`
-19. List what your own position lacks: king safety, centre, development. `[C10 L8]`
-20. Fix the largest lack before you take anything from him. `[C10 L8]`
-21. When a capture is available, check the lines that the capture opens. `[C10 L8]`
-22. Write down the down-sides in his position before you make a plan. `[C10 L8]`
-23. Choose the move that uses the most down-sides at the same time. `[C10 L8]`
-24. When two moves are close, play the solid one. `[C10 L8]`
-25. Check the three opening tasks and finish them before you think of an attack. `[C9 L2]`
-26. Name your least active piece and find the move that improves it. `[C9 L2]`
-27. Name the most forward square that piece can reach safely. `[C9 L2]`
-28. When your pieces and the opponent's pieces face each other, ask what the capture does for the opponent's activity. `[C9 L2]`
-29. When the tasks are done, stop and compose the plan: the weak object first, then the pieces that will attack it. `[C9 L2]`
-30. Choose a weak object in the center before a weak object on the wing. `[C9 L2]`
+## King safety: what it means and how long it lasts
 
-## Tips
+5. Castling is one way to make the king safe, not the aim itself: the question is "is my king safe", not "have I castled", so read "castle early" as "make the king safe early". A king in the centre stands on two open diagonals, and castling closes one of them, not both; king safety lasts past castling, because the diagonal that ends at h7 or h2 stays open for the rest of the game. In most castled positions h7 is defended by the king alone - count its defenders, as one is often not enough - and after you castle, look at the two diagonals that end at your king on every move, checking the bishop or queen move that hits h7 or h2 before quiet moves. Do not castle onto a line your opponent is about to open; when you can castle to either side, castle away from the open file. `[C10 L2, C10 L3]`
+6. Relative king safety decides who attacks: the side with the safer king attacks and the other side defends. Find both kings and name every open line to each; count the defenders of the pawn in front of each castled king. If your king is the less safe one, play a defensive move before anything else; if his king is, open a line to it before you finish your own plan or development - when he delays castling, open the centre at once. A safe king frees your pieces to go forward instead of staying home as guards, and a king move can be an attacking move when it frees a rook. Before connecting the rooks, check the pawns in front of your king. `[C10 L3, C10 L2]`
+7. Material does not pay for a weak king: a player up material and behind in king safety can lose in a few moves, so if you are a pawn up with an open king, defend before you count the pawn, and if you are up material, trade pieces, never king safety. Defence costs moves, so a weak king hurts most on a fast time control. A bishop on the long diagonal aiming at your king must be blocked or traded. `[C10 L3]`
+8. The priority passes into the middlegame and ends only when checkmate is no longer possible. The order matters most in the opening; in the endgame the king is a fighting piece, safety stops being the first question - replace it with king activity, walk the king to the centre (a move that hides it loses), and when the queens are off return to the normal order. `[C10 L3, C10 L2]`
+9. The order is a ranking of dangers, so use it only while a danger exists. It fails when no line can reach either king: with the centre locked and the pawns fixed, the king is in no danger, a slow flank move costs nothing, and the central squares matter more than a king move. `[C10 L2, C10 L3]`
 
-1. Read "castle early" as "make the king safe early". `[C10 L2]`
-2. A move that serves two priorities is worth two moves. `[C10 L2]`
-3. In most castled positions h7 is defended by the king alone. `[C10 L2]`
-4. Do not castle onto a line that your opponent is about to open. `[C10 L2]`
-5. Count the defenders of h7. One is often not enough. `[C10 L3]`
-6. Defence costs moves, so a weak king hurts most on a fast time control. `[C10 L3]`
-7. A king move can be an attacking move when it frees a rook. `[C10 L3]`
-8. If you are up material, trade pieces, never king safety. `[C10 L3]`
-9. A pawn move that opens a file to his king is an attacking move. `[C10 L4]`
-10. Ask of every quiet move: what does it threaten? `[C10 L4]`
-11. If you cannot say the target, you have no move. `[C10 L4]`
-12. A move that only defends gives him a free move. `[C10 L4]`
-13. Greed is a plan to win material with a king that is not yet safe. `[C10 L8]`
-14. One down-side is a tactic; two down-sides are a win. `[C10 L8]`
-15. A pawn taken on the wing often costs a king in the centre. `[C10 L8]`
-16. Read his last move for greed before you read your own plan. `[C10 L8]`
-17. Take 5 to 20 minutes for the plan, then play the plan moves quickly. `[C9 L2]`
-18. Knights before bishops is Lasker's rule, a form of the least active piece. `[C9 L2]`
-19. A pawn move that does not prepare a piece loses a tempo in the opening. `[C9 L2]`
-20. Count a weak square from the 5th rank up: below that, pawns can still protect it. `[C9 L2]`
+## Every move needs an idea
 
-## When to use it
+10. A move is strong when it carries an idea - a target, a plan or a threat; without it, it is only a legal move. The idea that gives a move its weight is the one that damages the opponent's king safety: a move can look ordinary and still be the turning point if it opens a line to the king or keeps the king in the centre, and a pawn move that opens a file to his king is an attacking move. When two developing moves look equal, take the one that aims at his king; when your attack has stopped, find the pawn move that opens a new file. `[C10 L4]`
+11. An idea also tells you what to refuse: a capture that wins a pawn but takes the pieces off is wrong when a mate is on, so when a capture is available ask what it does to the target, not what it wins - what it removes from the board. A developing move with a target is worth two moves, because it develops and forces an answer; a move that only defends gives him a free move, so ask of every quiet move what it threatens. `[C10 L4]`
+12. You must be able to state the idea in one sentence before you play the move - if you cannot say the target, you have no move. State the target, list the moves that touch it, take the one that also develops or improves a piece, play it and keep the sentence as your plan, and after his reply restate the target. When your pieces are placed and nothing happens, name the target first. Intent without a count loses: White in Example 1 had an idea - hold the extra pawns with 11.c4 - that ignored the open e-file, and lost. An idea you cannot carry out is a wish: state the target, then check that the moves to reach it are safe. `[C10 L4]`
 
-1. A developing move and a king move look equal: play the king move. `[C10 L2]`
-2. You want to connect the rooks: check the pawns in front of your king first. `[C10 L2]`
-3. His king is still in the centre: open a line to it before you finish your own development. `[C10 L2]`
-4. The queens are off: return to the normal order. `[C10 L2]`
-5. He delays castling: open the centre at once. `[C10 L3]`
-6. You are a pawn up and your king is open: defend before you count the pawn. `[C10 L3]`
-7. You can castle to either side: castle away from the open file. `[C10 L3]`
-8. A bishop on the long diagonal aims at your king: block the diagonal or trade that bishop. `[C10 L3]`
-9. Two developing moves look equal: take the one that aims at his king. `[C10 L4]`
-10. A pawn capture is offered: check what it removes from the board. `[C10 L4]`
-11. Your attack has stopped: find the pawn move that opens a new file. `[C10 L4]`
-12. Your pieces are placed and nothing happens: name the target first. `[C10 L4]`
-13. You can win a pawn and your king is still in the centre: leave the pawn. `[C10 L8]`
-14. He grabs a wing pawn: look for the pawn move that opens a line to his king. `[C10 L8]`
-15. His position has a weak square and an unprotected piece: use both in one move. `[C10 L8]`
-16. You must choose between a gamble and a small edge: take the edge. `[C10 L8]`
-17. Two developing moves look equal: develop the piece that does less now. `[C9 L2]`
-18. A capture is available and the pieces face each other: check the file or the square that the capture opens. `[C9 L2]`
-19. Your development is finished: name the weakest central square or pawn and the piece that will attack it. `[C9 L2]`
-20. You feel the urge to attack early: count the three opening tasks first. `[C9 L2]`
+## Security before operations, and greed
 
-## Limits, exceptions and contrary cases
+13. Secure your own position before any active operation - in the opening that means king safety first and material only after it. An active operation is not only an attack on the king: winning material, a wing pawn push and a plan of your own count too. Greed in the opening is a premature operation - a plan to win material with a king that is not yet safe - and when you take material with your king in the centre, the material is the price you pay: a pawn taken on the wing often costs a king in the centre, so when you can win a pawn with your king still in the centre, leave it. List what your own position lacks (king safety, centre, development), fix the largest lack before you take anything, and when a capture is available check the lines it opens. `[C10 L8]`
+14. A flaw in his position is a downside: one downside gives a tactic, two give a short winning sequence. Write down his downsides before you make a plan and choose the move that uses most of them at once - when his position has a weak square and an unprotected piece, use both in one move. Tactics backfire on the side with the downsides, not on the solid side, so a player who attacks from a flawed position loses first. Read his last move for greed before your own plan: when he grabs a wing pawn, look for the pawn move that opens a line to his king. `[C10 L8]`
+15. There is usually a solid move that keeps a small edge: take it and leave the greedy move to him; when two moves are close, or you must choose between a gamble and a small edge, play the solid one. Security is a ranking, not a ban: when he has no way to punish you, taking material is correct and refusing it loses a pawn for nothing; the rule fails only while he has a counter-thrust - in Example 2 it existed, on the e-file, and the extra pawns were worth nothing. `[C10 L8]`
 
-1. The order fails when no line can reach either king. With the centre locked and the pawns fixed, a slow flank move costs nothing, and the central squares matter more than a king move. The order is a ranking of dangers, so use it only while a danger exists. `[C10 L2]`
-2. The priority fails when no line can reach either king. With the centre locked and the pawns fixed, the king is in no danger and the central squares matter more. In the endgame the same reversal is complete: the king belongs in the centre, and a move that hides it loses the game. Use the rule while a line to a king exists. `[C10 L3]`
-3. Intent without a count loses. White in Example 1 also had an idea, to hold the extra pawns with 11.c4, and the idea ignored the open e-file, so it lost the game. An idea you cannot carry out is a wish. State the target, then check that the moves to reach it are safe. `[C10 L4]`
-4. Security is a ranking, not a ban. When he has no way to punish you, taking material is correct, and refusing it loses a pawn for nothing. The rule fails only while he has a counter-thrust. In Example 2 the counter-thrust existed, on the e-file, and the extra pawns were worth nothing. `[C10 L8]`
-5. Keeping the tension fails when the capture wins material at once, or when the piece you take is a defender of the square you plan to attack. In Example 1 below, the capture was right for White: 11.axb3 opened the a-file for White's own rook, and White reached the middlegame with a better rook. The same exchange helps the side whose rook arrives first. `[C9 L2]`
+## Keep the tension, then plan
+
+16. Pieces that face each other stay where they are: do not capture when the capture opens a file or frees a square for the opponent and gains you nothing - keep the tension, and when pieces face each other ask what the capture does for his activity and which file or square it opens. Keeping the tension fails when the capture wins material at once, or the piece you take defends the square you plan to attack; in Example 1 the capture 11.axb3 was right, opening the a-file for White's own rook, which reached the middlegame better - the same exchange helps the side whose rook arrives first. `[C9 L2]`
+17. In the middlegame the plan has two parts: name the object of the attack, then the way your pieces will attack it. When the opening tasks are done, stop and compose the plan - the weakest central square or pawn first (a central object before a wing object), then the piece that will attack it - taking 5 to 20 minutes for the plan and then playing the plan moves quickly. Count a weak square from the 5th rank up; below that, pawns can still protect it. `[C9 L2]`
 
 ## Examples
 

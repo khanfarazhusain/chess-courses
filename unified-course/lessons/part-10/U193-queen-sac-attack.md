@@ -6,133 +6,29 @@
 
 **Merges 5 source lessons:** C5 L140 *The Queen Sacrifice*; C5 L141 *Calculate The Queen Sacrifice*; C5 L257 *Piece Pressure And The Queen Sacrifice*; C4 L67 *Sacrifice The Queen For The Attack*; C2 L49 *The Queen Sacrifice: Counting Forcing Moves*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A queen sacrifice is a forcing move. `[C5 L140]`
-- Calculate it to the end. `[C5 L140]`
-- The follow up is often a check. `[C5 L140]`
-- The king is the target. `[C5 L140]`
-- Double check forces the king. `[C5 L140]`
-- Take the escape squares first. `[C5 L140]`
-- It is a committal move. `[C5 L140]`
-- The sacrifice must be clear. `[C5 L141]`
-- Look at the whole board. `[C5 L141]`
-- The mate is the proof. `[C5 L141]`
-- He may not take. `[C5 L141]`
-- The material does not matter. `[C5 L141]`
-- It trains your vision. `[C5 L141]`
-- The old masters used it. `[C5 L141]`
-- Pressure is a reason too. `[C5 L257]`
-- Many attackers near the king mean combination time. `[C5 L257]`
-- A queen sacrifice limits his replies. `[C5 L257]`
-- The knight takes an escape square. `[C5 L257]`
-- The mate is by force. `[C5 L257]`
-- Gambits build this pressure. `[C5 L257]`
-- The queen is already attacked. `[C4 L67]`
-- The knight recaptures. `[C4 L67]`
-- The king must stay in the open. `[C4 L67]`
-- If the queen retreats, the attack ends. `[C4 L67]`
-- A double attack makes the sequence work. `[C2 L49]`
-- The fork in reserve lets the queen go. `[C2 L49]`
-- After the queens go, play an ordinary endgame. `[C2 L49]`
+## A queen sacrifice must be forcing and calculated (course 5, lectures 140, 141, 257)
 
-## The concept, point by point
+1. A QUEEN SACRIFICE IS A FORCING MOVE (L140): you give nine points, so the checks must be there. CALCULATE IT TO THE END: a queen sacrifice without a follow up is a lost game. IT IS A COMMITTAL MOVE: have the whole line worked out before you play it. THE SACRIFICE MUST BE CLEAR (L141): the follow up is worked out before the queen goes. THE MATE IS BY FORCE (L257): every reply is calculated. A QUEEN SACRIFICE LIMITS HIS REPLIES (L257): that is the lecture's method. THE MATE IS THE PROOF (L141): a queen sacrifice that mates is correct, whatever the points say; THE MATERIAL DOES NOT MATTER: nine points against a mate is a good trade. `[C5 L140, C5 L141, C5 L257]`
+2. THE FOLLOW UP IS OFTEN A CHECK (L140): the queen goes and the check comes from a rook, a bishop or a knight. THE KING IS THE TARGET: points do not count when the king is the prize. DOUBLE CHECK FORCES THE KING (L140; L257): a double check leaves him one answer, the king moves; he cannot block both lines. TAKE THE ESCAPE SQUARES FIRST (L140): a check that covers a square is better than a check in the centre. THE KNIGHT TAKES AN ESCAPE SQUARE (L257): small moves matter in the net. LOOK AT THE WHOLE BOARD (L141): the queen sacrifice works because another piece then uses the squares she leaves. HE MAY NOT TAKE (L141): when the queen is safe, she keeps her squares and the attack is quiet and strong. `[C5 L140, C5 L257, C5 L141]`
+3. PRESSURE IS A REASON TOO (L257): it is not only king safety. MANY ATTACKERS NEAR THE KING MEAN COMBINATION TIME: the lecture says the position is ripe. GAMBITS BUILD THIS PRESSURE: that is one reason to play them. IT TRAINS YOUR VISION (L141): calculating a queen sacrifice to the end is good practice. THE OLD MASTERS USED IT: a sacrifice for the mate is as old as the game. `[C5 L257, C5 L141]`
+4. Tips: work out the follow up before you give the queen; prefer the check that covers a square; do not guess the first move in a puzzle (L140). Calculate to the mate, not to the material; let his own pieces block his king; check the quiet queen move too (L141). Count your attackers near his king; look for a double check; give the queen only when the mate is forced (L257). `[C5 L140, C5 L141, C5 L257]`
+5. Procedure: find the checks, including the queen sacrifice; take his escape squares first; calculate the forced replies to the end; play it only when the line is clear (L140). Find the checks that cost the queen; follow each one to the end; check what his pieces block; choose the shortest mate (L141). Count your pieces near his king; start with a double check; sacrifice to remove a defender; mate with the piece that is left (L257). `[C5 L140, C5 L141, C5 L257]`
+6. Use it when his king has few squares; when a rook or a bishop waits behind the queen; when a double check is possible; when the mate is shorter than the material (L140). When his king is boxed in by his own pieces; when the mate is two or three moves away; when a quiet queen move is also a threat; when you have practised the pattern before (L141). When you have three attackers near him; when his defenders are passive; when his king has no air; when you have time to calculate (L257). `[C5 L140, C5 L141, C5 L257]`
+7. Limits: a queen sacrifice that needs two more moves to work is usually wrong; if the follow up is not forced, keep the queen (L140). A calculated sacrifice is only correct when the line is forced: one extra defensive move for him and the queen is lost for nothing (L141). Pressure without a target is only space; prove the mate before you give the queen (L257). `[C5 L140, C5 L141, C5 L257]`
 
-1. A QUEEN SACRIFICE IS A FORCING MOVE. You give nine points, so the checks must be there. `[C5 L140]`
-2. CALCULATE IT TO THE END. A queen sacrifice without a follow up is a lost game. `[C5 L140]`
-3. THE FOLLOW UP IS OFTEN A CHECK. The queen goes and the check comes from a rook, a bishop or a knight. `[C5 L140]`
-4. THE KING IS THE TARGET. Points do not count when the king is the prize. `[C5 L140]`
-5. DOUBLE CHECK FORCES THE KING. A double check leaves him one answer: the king moves. `[C5 L140]`
-6. TAKE THE ESCAPE SQUARES FIRST. A check that covers a square is better than a check in the centre. `[C5 L140]`
-7. IT IS A COMMITTAL MOVE. Have the whole line worked out before you play it. `[C5 L140]`
-8. THE SACRIFICE MUST BE CLEAR. The follow up is worked out before the queen goes. `[C5 L141]`
-9. LOOK AT THE WHOLE BOARD. The queen sacrifice works because another piece then uses the squares she leaves. `[C5 L141]`
-10. THE MATE IS THE PROOF. A queen sacrifice that mates is correct, whatever the points say. `[C5 L141]`
-11. HE MAY NOT TAKE. When the queen is safe, she keeps her squares and the attack is quiet and strong. `[C5 L141]`
-12. THE MATERIAL DOES NOT MATTER. Nine points against a mate is a good trade. `[C5 L141]`
-13. IT TRAINS YOUR VISION. Calculating a queen sacrifice to the end is good practice. `[C5 L141]`
-14. THE OLD MASTERS USED IT. A sacrifice for the mate is as old as the game. `[C5 L141]`
-15. PRESSURE IS A REASON TOO. It is not only king safety. `[C5 L257]`
-16. MANY ATTACKERS NEAR THE KING MEAN COMBINATION TIME. The lecture says the position is ripe. `[C5 L257]`
-17. A DOUBLE CHECK FORCES THE KING. He cannot block both lines. `[C5 L257]`
-18. A QUEEN SACRIFICE LIMITS HIS REPLIES. That is the lecture's method. `[C5 L257]`
-19. THE KNIGHT TAKES AN ESCAPE SQUARE. Small moves matter in the net. `[C5 L257]`
-20. THE MATE IS BY FORCE. Every reply is calculated. `[C5 L257]`
-21. GAMBITS BUILD THIS PRESSURE. That is one reason to play them. `[C5 L257]`
-22. THE QUEEN IS ALREADY ATTACKED. White's bishop on f3 attacks g4; 26...hxg3 does not save the queen, it uses the move to attack f2. `[C4 L67]`
-23. THE g3 PAWN IS THE NEW ATTACKER. 26...hxg3 puts a Black pawn on g3; it attacks f2 and h2 and fixes the king on g1. `[C4 L67]`
-24. THE BISHOP ON f3 IS THE TARGET. 27.Bxg4 takes the queen, and 27...gxf2+ gains a tempo on the king before the knight takes the bishop. `[C4 L67]`
-25. THE KNIGHT RECAPTURES. 28.Kg2 Nxg4 wins the bishop and keeps the attack; Black has traded the queen for a bishop and the f2 pawn. `[C4 L67]`
-26. THE KING MUST STAY IN THE OPEN. 30.Kxf2 Ne4+ 31.Kf3 Rf6+ drives the king to f3 and keeps the rooks active. `[C4 L67]`
-27. IF THE QUEEN RETREATS, THE ATTACK ENDS. 26...Qh5 27.Ne4 Nxe4 28.Bxe4 leaves Black with no open file and no second attacker. `[C4 L67]`
-28. A QUEEN SACRIFICE IS A CALCULATION; if every reply is forced, it is arithmetic. `[C2 L49]`
-29. THE BISHOP STEPS INTO THE FORK SQUARE to invite the rook. `[C2 L49]`
-30. COUNT THE MATERIAL AT THE END OF THE LINE, not the start. `[C2 L49]`
-31. A DOUBLE ATTACK MAKES THE SEQUENCE WORK. `[C2 L49]`
-32. THE FORK IN RESERVE LETS THE QUEEN GO. `[C2 L49]`
-33. AFTER THE QUEENS GO, PLAY AN ORDINARY ENDGAME. `[C2 L49]`
+## ...hxg3 queen sacrifice (course 4, lecture 67, Flohr-Botvinnik)
 
-## Decisions at the board
+8. Decision: at move 26, after 25...h4, Black chose 26...hxg3, giving the queen on g4 for the bishop on f3 and the attack, instead of 26...Qh5, which keeps the queen but ends the attack. The criterion is the count of attackers left after the queen goes: sacrifice when the g3 pawn, the knight on f6 and the rook on f7 can all reach f2 or h2, and White's king has no pawn cover; keep the queen when only one attacker remains. `[C4 L67]`
+9. THE QUEEN IS ALREADY ATTACKED: White's bishop on f3 attacks g4; 26...hxg3 does not save the queen, it uses the move to attack f2. THE g3 PAWN IS THE NEW ATTACKER: 26...hxg3 puts a Black pawn on g3; it attacks f2 and h2 and fixes the king on g1. THE BISHOP ON f3 IS THE TARGET: 27.Bxg4 takes the queen, and 27...gxf2+ gains a tempo on the king before the knight takes the bishop. THE KNIGHT RECAPTURES: 28.Kg2 Nxg4 wins the bishop and keeps the attack; Black has traded the queen for a bishop and the f2 pawn. THE KING MUST STAY IN THE OPEN: 30.Kxf2 Ne4+ 31.Kf3 Rf6+ drives the king to f3 and keeps the rooks active. IF THE QUEEN RETREATS, THE ATTACK ENDS: 26...Qh5 27.Ne4 Nxe4 28.Bxe4 leaves Black with no open file and no second attacker. `[C4 L67]`
+10. Sacrifice the queen when the h-file is open and two rooks or a rook and knight can join; count three attackers against two defenders before you give the queen; after ...hxg3, meet Bxg4 with ...gxf2+ and ...Nxg4; keep the queen with ...Qh5 when no second attacker can reach the king. Limit: the sacrifice fails when White's king has an escape to h2 or when the knight cannot reach e4 or g4: then the queen is lost for one bishop and the attack stops. `[C4 L67]`
 
-1. At move 26 (Flohr-Botvinnik), after 25...h4, Black chose 26...hxg3, giving the queen on g4 for the bishop on f3 and the attack, instead of 26...Qh5, which keeps the queen but ends the attack. The criterion is the count of attackers left after the queen goes: sacrifice when the g3 pawn, the knight on f6 and the rook on f7 can all reach f2 or h2, and White's king has no pawn cover; keep the queen when only one attacker remains. `[C4 L67]`
+## Queen sacrifice as arithmetic (course 2, lecture 49)
 
-## Process: how to apply it
-
-1. Find the checks, including the queen sacrifice. `[C5 L140]`
-2. Take his escape squares first. `[C5 L140]`
-3. Calculate the forced replies to the end. `[C5 L140]`
-4. Play it only when the line is clear. `[C5 L140]`
-5. Find the checks that cost the queen. `[C5 L141]`
-6. Follow each one to the end. `[C5 L141]`
-7. Check what his pieces block. `[C5 L141]`
-8. Choose the shortest mate. `[C5 L141]`
-9. Count your pieces near his king. `[C5 L257]`
-10. Start with a double check. `[C5 L257]`
-11. Sacrifice to remove a defender. `[C5 L257]`
-12. Mate with the piece that is left. `[C5 L257]`
-
-## Tips
-
-1. Work out the follow up before you give the queen. `[C5 L140]`
-2. Prefer the check that covers a square. `[C5 L140]`
-3. Do not guess the first move in a puzzle. `[C5 L140]`
-4. Calculate to the mate, not to the material. `[C5 L141]`
-5. Let his own pieces block his king. `[C5 L141]`
-6. Check the quiet queen move too. `[C5 L141]`
-7. Count your attackers near his king. `[C5 L257]`
-8. Look for a double check. `[C5 L257]`
-9. Give the queen only when the mate is forced. `[C5 L257]`
-
-## When to use it
-
-1. When his king has few squares. `[C5 L140]`
-2. When a rook or a bishop waits behind the queen. `[C5 L140]`
-3. When a double check is possible. `[C5 L140]`
-4. When the mate is shorter than the material. `[C5 L140]`
-5. When his king is boxed in by his own pieces. `[C5 L141]`
-6. When the mate is two or three moves away. `[C5 L141]`
-7. When a quiet queen move is also a threat. `[C5 L141]`
-8. When you have practised the pattern before. `[C5 L141]`
-9. When you have three attackers near him. `[C5 L257]`
-10. When his defenders are passive. `[C5 L257]`
-11. When his king has no air. `[C5 L257]`
-12. When you have time to calculate. `[C5 L257]`
-13. Sacrifice the queen when the h-file is open and two rooks or a rook and knight can join. `[C4 L67]`
-14. Count three attackers against two defenders before you give the queen. `[C4 L67]`
-15. After ...hxg3, meet Bxg4 with ...gxf2+ and ...Nxg4. `[C4 L67]`
-16. Keep the queen with ...Qh5 when no second attacker can reach the king. `[C4 L67]`
-17. Before sacrificing, write down every White reply; if one is not forced, stop. `[C2 L49]`
-18. Look for the double attack (Bxc3) that makes the recapture sequence work. `[C2 L49]`
-19. Count material at the end of the line, not at the start. `[C2 L49]`
-20. After the queens are gone, play the position like a normal endgame. `[C2 L49]`
-
-## Limits, exceptions and contrary cases
-
-1. A queen sacrifice that needs two more moves to work is usually wrong. If the follow up is not forced, keep the queen. `[C5 L140]`
-2. A calculated sacrifice is only correct when the line is forced. One extra defensive move for him and the queen is lost for nothing. `[C5 L141]`
-3. Pressure without a target is only space. Prove the mate before you give the queen. `[C5 L257]`
-4. The sacrifice fails when White's king has an escape to h2 or when the knight cannot reach e4 or g4: then the queen is lost for one bishop and the attack stops. `[C4 L67]`
-5. The same sacrifice fails if the king can be exposed. In this game White had a queen and two rooks and still lost because none of them could reach the black king, and 21.Re3 handed over the f-file (L49 [→U193] p.3). Queen sacrifices are won by the side with the safer king. `[C2 L49]`
+11. A QUEEN SACRIFICE IS A CALCULATION; if every reply is forced, it is arithmetic. THE BISHOP STEPS INTO THE FORK SQUARE to invite the rook. COUNT THE MATERIAL AT THE END OF THE LINE, not the start. A DOUBLE ATTACK MAKES THE SEQUENCE WORK. THE FORK IN RESERVE LETS THE QUEEN GO. AFTER THE QUEENS GO, PLAY AN ORDINARY ENDGAME. `[C2 L49]`
+12. Before sacrificing, write down every White reply; if one is not forced, stop. Look for the double attack (Bxc3) that makes the recapture sequence work. Count material at the end of the line, not at the start. After the queens are gone, play the position like a normal endgame. `[C2 L49]`
+13. The same sacrifice fails if the king can be exposed. In this game White had a queen and two rooks and still lost because none of them could reach the black king, and 21.Re3 handed over the f-file (L49 p.3). Queen sacrifices are won by the side with the safer king. `[C2 L49]`
 
 ## Examples
 

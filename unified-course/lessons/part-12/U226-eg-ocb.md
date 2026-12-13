@@ -6,80 +6,23 @@
 
 **Merges 3 source lessons:** C11 L89 *Capablanca Against Teichmann*; C11 L90 *Nimzowitsch Against Capablanca*; C11 L122 *The Grind In An Opposite-Bishop Ending*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. Opposite-coloured bishop endings are often drawish, and two extra pawns do not always win them. `[C11 L89]`
-2. Take the rooks off when the bishop ending is yours. Rook c8 was his bet on a draw and the capture was correct. `[C11 L89]`
-3. Put your pawns on the squares his bishop does not control. Here they went to dark squares, away from his light-squared bishop. `[C11 L89]`
-4. A positional pawn sacrifice can be the best defence. Giving another pawn can build a fortress that two extra pawns cannot break. `[C11 L89]`
-5. The plan is to take squares with the bishop, not to push pawns. Bishop h6 and bishop g7 do the work. `[C11 L89]`
-6. The bishop on g7 takes the last squares from his king, and the game ends there. `[C11 L89]`
-7. The transition is a choice. King takes f6 gave a rook and pawn ending that was clearly better for Black than the opposite-bishop ending. `[C11 L90]`
-8. Opposite-coloured bishop endings are usually drawish, so the clearer ending is often the right one to choose. `[C11 L90]`
-9. Rook d1 was played instead, and the opposite-bishop ending began. `[C11 L90]`
-10. Pawn a4 was the losing move. It made a target on the colour of his bishop, and it was not needed. `[C11 L90]`
-11. Put your pawns on the dark squares when his bishop is light-squared. Then the bishop has nothing to attack. `[C11 L90]`
-12. Once the target exists, fix it with a5 and the passed pawn ties the bishop down for the rest of the game. `[C11 L90]`
-13. Do not go into an opposite-bishop ending just because it looks drawish. Queen takes f2 check was probably a mistake, and keeping the queens on was better. `[C11 L122]`
-14. Put the king on the colour his bishop does not use. King g7 did that. `[C11 L122]`
-15. Pawn b4 is the way in. It takes squares and it opens the c file. `[C11 L122]`
-16. His best defence is to give the a6 pawn for freedom. Sacrificing it there makes the position much easier to hold. `[C11 L122]`
-17. Doubling his pawns with g5 wins squares, not just a pawn. The e5 square becomes yours. `[C11 L122]`
-18. Precision at the end. One careless rook move at move 76 gave the whole game away. `[C11 L122]`
+## Opposite-coloured bishop endings: choosing, trading and the plan (course 11, lectures 89, 90, 122)
 
-## Process: how to apply it
+1. Opposite-coloured bishop endings are often drawish, and two extra pawns do not always win them (L89). Opposite bishops are drawish only when the pawns are fixed and few (L122); the ending is not always a draw: if the stronger side has pawns on both wings and the king is active, the bishops cannot cover them all, and in the L90 game the pawns were on one wing, which is why the draw was near (L90). The transition is a choice (L90): in L90 King takes f6 gave a rook and pawn ending that was clearly better for Black than the opposite-bishop ending, and since opposite-coloured bishop endings are usually drawish the clearer ending is often the right one to choose; Rook d1 was played instead, and the opposite-bishop ending began. A rook and pawn ending with the better king is clearer than a bishop ending. Do not go into an opposite-bishop ending just because it looks drawish: in L122 Queen takes f2 check was probably a mistake, and keeping the queens on was better. Procedure: judge the bishop ending before the trade (L89), judge the ending before the queen trade (L122), compare the endings before you trade and choose the one with the clearer result (L90). Take the rooks off if the bishop ending is good for you (L89): in L89 Rook c8 was his bet on a draw and the capture was correct. Use: you have the better bishop, trade the rooks (L89); you choose the ending, take the clearer one (L90); he offers the queen trade, look at the pawns first (L122). `[C11 L89, C11 L90, C11 L122]`
 
-1. Judge the bishop ending before the trade. `[C11 L89]`
-2. Take the rooks off if the bishop ending is good for you. `[C11 L89]`
-3. Put your pawns on the colour your bishop does not use. `[C11 L89]`
-4. Improve the bishop to the squares his king needs. `[C11 L89]`
-5. Give a pawn if it builds the fortress. `[C11 L89]`
-6. Compare the endings before you trade. `[C11 L90]`
-7. Choose the one with the clearer result. `[C11 L90]`
-8. Keep your pawns on the colour his bishop does not use. `[C11 L90]`
-9. Do not push a pawn into the bishop's line without a reason. `[C11 L90]`
-10. Fix the target with the next pawn, and attack it with the king. `[C11 L90]`
-11. Judge the ending before the queen trade. `[C11 L122]`
-12. Fix your pawns away from his bishop. `[C11 L122]`
-13. Break with b4 and open the c file. `[C11 L122]`
-14. Double his pawns to win the e5 square. `[C11 L122]`
-15. Walk the king in, then take the pawns. `[C11 L122]`
+## Pawns on the colour his bishop does not control
 
-## Tips
+2. Put your pawns on the squares his bishop does not control (L89): here they went to dark squares, away from his light-squared bishop. Put your pawns on the colour your bishop does not use (L89): dark pawns, light bishop, the pawns are safe and the bishop is free. Put your pawns on the dark squares when his bishop is light-squared, then the bishop has nothing to attack (L90); keep your pawns on the colour his bishop does not use (L90); fix your pawns away from his bishop (L122). Put the king on the colour his bishop does not use: King g7 did that (L122). Pawn a4 was the losing move in L90: it made a target on the colour of his bishop, and it was not needed. Do not push a pawn into the bishop's line without a reason (L90). A pawn on a light square is a target for a light-squared bishop, and pawn a4 is often a weakness, not a space gain (L90). Use: you see a pawn on your bishop's colour, attack it; you are defending, keep your pawns on the other colour (L90); you have rooks and bishops, aim at his fixed pawns (L122). `[C11 L89, C11 L90, C11 L122]`
 
-1. Dark pawns, light bishop: the pawns are safe and the bishop is free. `[C11 L89]`
-2. A fortress needs no pawn moves, only good squares. `[C11 L89]`
-3. Two extra pawns are worthless if every entry square is covered. `[C11 L89]`
-4. Bishop g7 is the last move of the plan. `[C11 L89]`
-5. A rook and pawn ending with the better king is clearer than a bishop ending. `[C11 L90]`
-6. A pawn on a light square is a target for a light-squared bishop. `[C11 L90]`
-7. Pawn a4 is often a weakness, not a space gain. `[C11 L90]`
-8. The king comes to b3 or c2 to take the pawns. `[C11 L90]`
-9. Opposite bishops are drawish only when the pawns are fixed and few. `[C11 L122]`
-10. A rook on the c file is worth a pawn. `[C11 L122]`
-11. Giving a pawn for freedom is often the best defence. `[C11 L122]`
-12. Doubling his pawns takes squares from his pieces. `[C11 L122]`
+## Making progress: fixing the target, b4 break, doubling, the bishop plan
 
-## When to use it
+3. Once the target exists, fix it with a5 and the passed pawn ties the bishop down for the rest of the game (L90). Fix the target with the next pawn, and attack it with the king; the king comes to b3 or c2 to take the pawns; you want progress: fix a target with one pawn and take it with the king (L90). In L122 pawn b4 is the way in: it takes squares and it opens the c file; break with b4 and open the c file; a rook on the c file is worth a pawn. Doubling his pawns with g5 wins squares, not just a pawn: the e5 square becomes yours; double his pawns to win the e5 square; doubling his pawns takes squares from his pieces; you have a spare pawn, double his pawns with it. Walk the king in, then take the pawns (L122). In L89 the plan is to take squares with the bishop, not to push pawns: Bishop h6 and bishop g7 do the work; the bishop on g7 takes the last squares from his king, and the game ends there. Improve the bishop to the squares his king needs; bishop g7 is the last move of the plan (L89). Use: you see his bishop on the long diagonal, keep your king off it (L89). `[C11 L89, C11 L90, C11 L122]`
 
-1. You have the better bishop: trade the rooks. `[C11 L89]`
-2. You are two pawns down: look for the fortress. `[C11 L89]`
-3. You can give a pawn for squares: do it. `[C11 L89]`
-4. You see his bishop on the long diagonal: keep your king off it. `[C11 L89]`
-5. You choose the ending: take the clearer one. `[C11 L90]`
-6. You see a pawn on your bishop's colour: attack it. `[C11 L90]`
-7. You are defending: keep your pawns on the other colour. `[C11 L90]`
-8. You want progress: fix a target with one pawn and take it with the king. `[C11 L90]`
-9. He offers the queen trade: look at the pawns first. `[C11 L122]`
-10. You have rooks and bishops: aim at his fixed pawns. `[C11 L122]`
-11. His a pawn stands alone: offer it or take it, but decide early. `[C11 L122]`
-12. You have a spare pawn: double his pawns with it. `[C11 L122]`
+## Defence: the pawn sacrifice and the fortress
 
-## Limits, exceptions and contrary cases
-
-1. The fortress is not for every position. With pawns on both wings his bishop cannot cover everything, and the extra pawns win by the outside passed pawn. Here every pawn stood on one side of the board. `[C11 L89]`
-2. The opposite-bishop ending is not always a draw. If the stronger side has pawns on both wings and the king is active, the bishops cannot cover them all. Here the pawns were on one wing, which is why the draw was near. `[C11 L90]`
-3. The lecture says the defender has a real resource: giving the a6 pawn makes a great simplification and the position is close to a draw. The win came because he missed that resource and then misplaced the rook. `[C11 L122]`
+4. A positional pawn sacrifice can be the best defence (L89): giving another pawn can build a fortress that two extra pawns cannot break. Give a pawn if it builds the fortress; a fortress needs no pawn moves, only good squares; two extra pawns are worthless if every entry square is covered; you are two pawns down, look for the fortress; you can give a pawn for squares, do it (L89). In L122 his best defence is to give the a6 pawn for freedom: sacrificing it there makes the position much easier to hold; giving a pawn for freedom is often the best defence; his a pawn stands alone, offer it or take it, but decide early. The lecture says the defender has a real resource: giving the a6 pawn makes a great simplification and the position is close to a draw; the win came because he missed that resource and then misplaced the rook. Precision at the end: one careless rook move at move 76 gave the whole game away (L122). Limit (L89): the fortress is not for every position; with pawns on both wings his bishop cannot cover everything, and the extra pawns win by the outside passed pawn; here every pawn stood on one side of the board. `[C11 L89, C11 L122]`
 
 ## Examples
 

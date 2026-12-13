@@ -6,184 +6,55 @@
 
 **Merges 6 source lessons:** C1 L34 *How To Think: Context, Mistakes, And When To Break The Rule*; C12 L60 *How To Notice Tactics: Three Key Questions*; C12 L61 *Solving Puzzles With The Three Questions*; C9 L1 *The Thinking Process Comes Before Knowledge*; C9 S1 *The System From The Lessons*; C9 P9 *Write Your Own System Of Thinking*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Never play for his mistake. `[C1 L34]`
-- The same for traps. `[C1 L34]`
-- A weakness is only a weakness if he can use it. `[C1 L34]`
-- And no principle applies 100% of the time. `[C1 L34]`
-- The skill is not knowing the rules, it is knowing when the position overrides them. `[C1 L34]`
-- Flexibility is part of the technique. `[C1 L34]`
-- Lock an evaluation and reuse it. `[C1 L34]`
-- A rule is a shortcut, not a law. `[C1 L34]`
-- Use three questions on every move. `[C12 L60]`
-- All tactics come from the first two questions. `[C12 L60]`
-- The third question gives you the move. `[C12 L60]`
-- Nobody finds every tactic. `[C12 L60]`
-- A king without a guard is question one answered. `[C12 L60]`
-- A piece that does two jobs is question two answered. `[C12 L60]`
-- When the first two answers are weak, question three still works. `[C12 L60]`
-- The third question does the hard work. `[C12 L61]`
-- List your resources before your moves. `[C12 L61]`
-- One resource is rarely enough. `[C12 L61]`
-- You do not need every resource. `[C12 L61]`
-- A piece that does two jobs is a resource for you. `[C12 L61]`
-- When the first two answers are no, still look. `[C12 L61]`
-- A hard puzzle has one clean start. `[C12 L61]`
+## Rules, traps and weaknesses: the position overrides (course 1, lecture 34)
 
-## The concept, point by point
+1. NEVER PLAY FOR HIS MISTAKE. A move that only works if he misses the best reply is not a good move, it is a bet. Play moves that leave you better against his BEST answer; then his mistakes are a bonus, not the plan. The manual's name for this is the no-hope rule: assume he finds the strongest reply, a two-move refutation included. The same for traps: a trap is a good move that happens to have a trap in it, never a bad move justified by the trap. `[C1 L34]`
+2. A WEAKNESS IS ONLY A WEAKNESS IF HE CAN USE IT. A pawn is weak if he can actually take it; a square is weak if he can actually occupy it with a piece that does something there. If nothing can reach, it is a feature of the position, not a problem (L32). `[C1 L34]`
+3. AND NO PRINCIPLE APPLIES 100% OF THE TIME. Every rule in this course carries an unspoken "unless": avoid advancing the king's pawns UNLESS you have a reason; put rooks on open files UNLESS the file is not where the game is. The skill is not knowing the rules, it is knowing when the position overrides them, and being able to say the concrete reason: a line, a tactic, a target, a tempo. "It felt active" is not a reason. A rule is a shortcut, not a law: know its exception before you follow it blindly (L43). Flexibility is part of the technique: a player who follows rules blindly stops seeing the position; a player who ignores them plays without a plan; the strong player holds both. `[C1 L34]`
+4. LOCK AN EVALUATION AND REUSE IT: recalculating the same position twice is how a clock disappears (L43). `[C1 L34]`
+5. ASYMMETRICAL MOBILISATION: against a prepared opponent, accept a small static concession (a slightly worse structure, one tempo, an unusual pawn move) to step out of his lines. The concession is paid on the board; the preparation he loses was worth more. Name the concession out loud and keep it to one: two of them is not a repertoire choice, it is simply a bad position (L20, L21). `[C1 L34]`
+6. Before a move, ask what his best answer is, and check that you are still happy. If your move needs him to cooperate, find another move (G37). When you see a weakness (yours or his), test it: which piece can reach it, in how many moves, and what does it do when it gets there? If the answer is "nothing arrives", stop worrying about it (L31). Keep a list of the rules you are breaking deliberately, and the reason: one reason per broken rule; no reason means you forgot the rule, not that you transcended it. Teach the principle to yourself out loud: if you cannot explain why the rule exists, you cannot know when it does not. `[C1 L34]`
+7. Limit: this card is the exception clause of the whole course, so it has none: "everything is relative" does not mean "anything goes". The rules exist because they are right in the great majority of positions; the exceptions are specific and countable, not moods (L18 on values, L32 on structure). `[C1 L34]`
 
-1. NEVER PLAY FOR HIS MISTAKE. A move that only works if he misses the best reply is not a good move, it is a bet. Play moves that leave you better against his BEST answer - then his mistakes are a bonus, not the plan. The manual's name for this is the no-hope rule: assume he finds the strongest reply, a two-move refutation included. `[C1 L34]`
-2. THE SAME FOR TRAPS: a trap is a good move that happens to have a trap in it, never a bad move justified by the trap. `[C1 L34]`
-3. A WEAKNESS IS ONLY A WEAKNESS IF HE CAN USE IT. A pawn is weak if he can actually take it; a square is weak if he can actually occupy it with a piece that does something there. If nothing can reach, it is a feature of the position, not a problem (L32 [→U161]). `[C1 L34]`
-4. AND NO PRINCIPLE APPLIES 100% OF THE TIME. Every rule in this course carries an unspoken "unless": avoid advancing the king's pawns UNLESS you have a reason; put rooks on open files UNLESS the file is not where the game is. `[C1 L34]`
-5. THE SKILL IS NOT KNOWING THE RULES, IT IS KNOWING WHEN THE POSITION OVERRIDES THEM - and being able to say the concrete reason: a line, a tactic, a target, a tempo. "It felt active" is not a reason. `[C1 L34]`
-6. FLEXIBILITY IS PART OF THE TECHNIQUE. A player who follows rules blindly stops seeing the position; a player who ignores them plays without a plan. The strong player holds both. `[C1 L34]`
-7. LOCK AN EVALUATION AND REUSE IT: recalculating the same position twice is how a clock disappears (L43 [→U199]). `[C1 L34]`
-8. A RULE IS A SHORTCUT, NOT A LAW: know its exception before you follow it blindly (L43 [→U199]). `[C1 L34]`
-9. ASYMMETRICAL MOBILISATION: against a prepared opponent, accept a small static concession - a slightly worse structure, one tempo, an unusual pawn move - to step out of his lines. The concession is paid on the board; the preparation he loses was worth more. Name the concession out loud and keep it to one: two of them is not a repertoire choice, it is simply a bad position (L20 [→U099], L21 [→U100]). `[C1 L34]`
-10. USE THREE QUESTIONS ON EVERY MOVE. Question one: can I target the enemy king? Question two: is anything wrong with the enemy pieces? Question 3: what resources do I have here? `[C12 L60]`
-11. ALL TACTICS COME FROM THE FIRST TWO QUESTIONS. A weak king or a badly placed piece is the ground where every combination grows. `[C12 L60]`
-12. THE THIRD QUESTION GIVES YOU THE MOVE. Count your own checks, captures, pins, discoveries and undefended pieces, and match one of them to the weakness you found. `[C12 L60]`
-13. NOBODY FINDS EVERY TACTIC. Even the top players miss them. You are not looking for perfection; you are looking for a better chance. `[C12 L60]`
-14. A KING WITHOUT A GUARD IS QUESTION ONE ANSWERED. Count the squares around it and the pieces that can reach them. If a mate in one exists, the whole position is about that. `[C12 L60]`
-15. A PIECE THAT DOES TWO JOBS IS QUESTION TWO ANSWERED. A defender that must hold two squares or two pieces can be overloaded, deflected or pinned. `[C12 L60]`
-16. WHEN THE FIRST TWO ANSWERS ARE WEAK, QUESTION THREE STILL WORKS. Count your own strong pieces and look for a move that changes the position in one step, like a quiet move that adds a threat. `[C12 L60]`
-17. THE THIRD QUESTION DOES THE HARD WORK. On a hard position the king may be safe and the pieces may look fine; then the win is in your own resources. `[C12 L61]`
-18. LIST YOUR RESOURCES BEFORE YOUR MOVES. Name the checks, the captures, the pins, the discoveries and the pieces that stand badly. `[C12 L61]`
-19. ONE RESOURCE IS RARELY ENOUGH. The best move uses two of them at once, for example a piece that is pinned and also undefended. `[C12 L61]`
-20. YOU DO NOT NEED EVERY RESOURCE. Six ideas may appear; three of them make the combination, and the other three can wait. `[C12 L61]`
-21. A PIECE THAT DOES TWO JOBS IS A RESOURCE FOR YOU. A queen or rook that guards two squares can be overloaded or deflected. `[C12 L61]`
-22. WHEN THE FIRST TWO ANSWERS ARE NO, STILL LOOK. A safe king can become unsafe after one sacrifice on its pawn cover. `[C12 L61]`
-23. A HARD PUZZLE HAS ONE CLEAN START. When the first move works, the rest is usually forced. If the rest is not forced, the first move is wrong. `[C12 L61]`
-24. Two parts make a player: knowledge and the thinking process. The thinking process is the more important part, so improve it first and collect new material second. `[C9 L1]`
-25. A book counts as good only when your play gets better after it. Ask that question about every book you finish. `[C9 L1]`
-26. The thinking process must be concrete steps for every phase of the game: first step, second step. Settle the steps before the game, because a player has about 1 to 3 minutes for each move. `[C9 L1]`
-27. Read a few books deeply, not many quickly. One book understood fully is worth more than twenty books read once, and fast reading adds no understanding. `[C9 L1]`
-28. Basic knowledge comes before advanced knowledge, in a fixed order, like numerals before multiplication. Random knowledge gives random results. `[C9 L1]`
-29. Results come late. Judge your games by their quality now, and treat the results as a consequence, not as the aim. `[C9 L1]`
-30. The eight lessons give the parts of one method. This section puts them in the order you use them: before the game, during the game, after the game. Read the lessons for the reasons; use this page at the board. `[C9 S1]`
+## The three questions on every move (course 12, lectures 60 and 61)
 
-## Process: how to apply it
+8. USE THREE QUESTIONS ON EVERY MOVE. Question one: can I target the enemy king? Question two: is anything wrong with the enemy pieces? Question 3: what resources do I have here? All tactics come from the first two questions: a weak king or a badly placed piece is the ground where every combination grows. The third question gives you the move: count your own checks, captures, pins, discoveries and undefended pieces, and match one of them to the weakness you found. Nobody finds every tactic; even the top players miss them. You are not looking for perfection; you are looking for a better chance. `[C12 L60]`
+9. A king without a guard is question one answered: count the squares around it and the pieces that can reach them; if a mate in one exists, the whole position is about that. A piece that does two jobs is question two answered, and a resource for you: a defender that must hold two squares or two pieces (a queen or rook that guards two squares) can be overloaded, deflected or pinned. `[C12 L60, C12 L61]`
+10. When the first two answers are weak (or no), question three still works. Count your own strong pieces and look for a move that changes the position in one step, like a quiet move that adds a threat; a safe king can become unsafe after one sacrifice on its pawn cover. On a hard position the king may be safe and the pieces may look fine; then the win is in your own resources, and the third question does the hard work. `[C12 L60, C12 L61]`
+11. LIST YOUR RESOURCES BEFORE YOUR MOVES. Name the checks, the captures, the pins, the discoveries and the pieces that stand badly. One resource is rarely enough: the best move uses two of them at once, for example a piece that is pinned and also undefended. You do not need every resource: six ideas may appear; three of them make the combination, and the other three can wait. A hard puzzle has one clean start: when the first move works, the rest is usually forced; if the rest is not forced, the first move is wrong. `[C12 L61]`
+12. Procedure (lecture 60): question one: look at the enemy king and count the squares near it. Question two: list the enemy pieces that are undefended, overloaded, pinned or far from the defence. Question three: list your own forcing moves: checks, captures, pins, discoveries and attacked pieces. Match the two lists; one move that uses two of the items is a candidate. Calculate the candidate to the end before you touch a piece. If nothing matches, ask the same three questions again after your move. `[C12 L60]`
+13. Procedure (lecture 61): ask the king question and write yes or no; ask the piece question and name each weak enemy piece; list your resources in this order: checks, captures, pins, discoveries, deflections, undefended enemy pieces; pick the move that uses two resources; calculate the forced line and stop when the win is clear; if no line is forced, go back to the list and take the next resource. `[C12 L61]`
+14. Tips (lecture 60): ask the three questions on your opponent's time, not on your own. The king question is first because a mate ends the game. A quiet move often wins; check the quiet moves of your strong pieces. An undefended piece is a fact, not a tactic; the tactic comes from attacking two things at once. Your strongest piece is the first one to look at for a sacrifice. `[C12 L60]`
+15. Tips (lecture 61): say your resources out loud; the list finds moves that a scan misses. A sacrifice is a resource, not a risk, when the mate is forced. The strongest piece usually gives the first sacrifice. Count the enemy defenders twice before the first sacrifice. On a hard puzzle, the first move is often a check or a capture with check. `[C12 L61]`
+16. Use: on every move of a real game as a short checklist; when the position looks quiet and you have no plan; when one enemy piece is far from its king; when your own pieces are aimed at the enemy king but no check works yet (lecture 60). On puzzles and on critical positions in your own games; when the first two questions give no answer; when you have several pieces near the enemy king; when one enemy piece defends two important squares (lecture 61). `[C12 L60, C12 L61]`
+17. Limit (lecture 60): the three questions are a filter, not a guarantee. They cost time, so a player in severe time trouble should use them only on the critical moves. The method also fails when the position has no weakness at all: then the answers to questions one and two are both no, and the correct plan is a slow improvement, not a combination. Notice the difference instead of forcing a tactic that is not there. Limit (lecture 61): the method finds candidates, not answers. A resource list can suggest five moves and all five can fail, because the enemy also has resources. On hard positions the calculation still decides; the three questions only make sure you start with the right candidate. Do not play a move because the list is long; play it because the line is forced. `[C12 L60, C12 L61]`
 
-1. Question one: look at the enemy king and count the squares near it. `[C12 L60]`
-2. Question two: list the enemy pieces that are undefended, overloaded, pinned or far from the defence. `[C12 L60]`
-3. Question three: list your own forcing moves: checks, captures, pins, discoveries and attacked pieces. `[C12 L60]`
-4. Match the two lists. One move that uses two of the items is a candidate. `[C12 L60]`
-5. Calculate the candidate to the end before you touch a piece. `[C12 L60]`
-6. If nothing matches, ask the same three questions again after your move. `[C12 L60]`
-7. Ask the king question and write yes or no. `[C12 L61]`
-8. Ask the piece question and name each weak enemy piece. `[C12 L61]`
-9. List your resources in this order: checks, captures, pins, discoveries, deflections, undefended enemy pieces. `[C12 L61]`
-10. Pick the move that uses two resources. `[C12 L61]`
-11. Calculate the forced line and stop when the win is clear. `[C12 L61]`
-12. If no line is forced, go back to the list and take the next resource. `[C12 L61]`
-13. Write your steps for a game in three lists: opening, middlegame, endgame. Put the steps of each list in the order you use them. `[C9 L1]`
-14. Take one book or one topic. Read it slowly and stop at every idea that is not yet clear. `[C9 L1]`
-15. Play games with your list at the board, then check after each game which step you skipped. `[C9 L1]`
-16. Compare your games before the book with your games after it. That comparison is the measure of the material. `[C9 L1]`
-17. When a game fails, look for the missing or badly ordered step. Do not buy a new book for the same failure. `[C9 L1]`
-18. Write down each conclusion in the list, so the list grows and the material stays small. `[C9 L1]`
-19. Part one: write your own system of thinking for a game. Part two: compare it with the system below and write the final version. Your system must work in any position, must include the opponent and his ideas, must start with the general and end with the concrete lines, and must be short enough to remember. `[C9 P9]`
+## Thinking process before knowledge (course 9, lecture 1)
 
-## Tips
+18. Two parts make a player: knowledge and the thinking process. The thinking process is the more important part, so improve it first and collect new material second. The thinking process must be concrete steps for every phase of the game: first step, second step. Settle the steps before the game, because a player has about 1 to 3 minutes for each move. `[C9 L1]`
+19. A book counts as good only when your play gets better after it; ask that question about every book you finish. Read a few books deeply, not many quickly: one book understood fully is worth more than twenty books read once, and fast reading adds no understanding. Basic knowledge comes before advanced knowledge, in a fixed order, like numerals before multiplication; random knowledge gives random results. Results come late: judge your games by their quality now, and treat the results as a consequence, not as the aim. `[C9 L1]`
+20. Procedure: write your steps for a game in three lists: opening, middlegame, endgame, with the steps of each list in the order you use them. Take one book or one topic; read it slowly and stop at every idea that is not yet clear. Play games with your list at the board, then check after each game which step you skipped. Compare your games before the book with your games after it; that comparison is the measure of the material. When a game fails, look for the missing or badly ordered step; do not buy a new book for the same failure. Write down each conclusion in the list, so the list grows and the material stays small. `[C9 L1]`
+21. Tips: keep a phase list short enough to remember at the board, about five steps. Test a book by your games, not by its author. Judge each game by the quality of your steps, not by the result. Any engine is stronger than you need, so the cheapest one is enough. `[C9 L1]`
+22. Use: you study 5 to 8 hours a day and see no gain: move most of that time to the steps of thinking. You finish a book: play two or three games before you open the next one. You want to buy a new program: name the step of your thinking it would repair. A lesson looks too easy: play a game and find the step you did not use. `[C9 L1]`
+23. Limit: the advice fails for a player with no basic knowledge. A set of steps has nothing to order until the player knows the basic ideas, so that player must take the basic lesson first and build the steps after it. The third mistake in the transcript says the same: basic knowledge is a precondition, not an alternative. `[C9 L1]`
 
-1. Ask the three questions on your opponent's time, not on your own. `[C12 L60]`
-2. The king question is first because a mate ends the game. `[C12 L60]`
-3. A quiet move often wins; check the quiet moves of your strong pieces. `[C12 L60]`
-4. An undefended piece is a fact, not a tactic; the tactic comes from attacking two things at once. `[C12 L60]`
-5. Your strongest piece is the first one to look at for a sacrifice. `[C12 L60]`
-6. Say your resources out loud; the list finds moves that a scan misses. `[C12 L61]`
-7. A sacrifice is a resource, not a risk, when the mate is forced. `[C12 L61]`
-8. The strongest piece usually gives the first sacrifice. `[C12 L61]`
-9. Count the enemy defenders twice before the first sacrifice. `[C12 L61]`
-10. On a hard puzzle, the first move is often a check or a capture with check. `[C12 L61]`
-11. Keep a phase list short enough to remember at the board, about five steps. `[C9 L1]`
-12. Test a book by your games, not by its author. `[C9 L1]`
-13. Judge each game by the quality of your steps, not by the result. `[C9 L1]`
-14. Any engine is stronger than you need, so the cheapest one is enough. `[C9 L1]`
+## The one-page system (course 9, summary section)
 
-## When to use it
+24. The eight lessons give the parts of one method. This section puts them in the order you use them: before the game, during the game, after the game. Read the lessons for the reasons; use this page at the board. `[C9 S1]`
+25. WHAT EACH LESSON TEACHES: Lesson 1 - The thinking process comes before knowledge. Write your steps down, and test a book by your games, not by its name. Lesson 2 - The opening tasks, the principles and the plan. Develop, castle, connect the rooks. Judge a move by the activity it gives, and give it to the least active piece. Lesson 3 - Play the plan, and correct it when the position changes. An attacking move is the best move when it is safe. In the endgame the pawn structure gives the plan. Lesson 4 - Count only the logical moves. Think in general first, then calculate the forcing lines, then judge the end position of each line. Lesson 5 - Attack, or neutralize, and scan every piece. Attack the most active enemy piece on your half. Scan from the king to the pawns, and ask what the opponent threatens. Lesson 6 - Know the opponent before the game. Read his newest and his lost games, write the portrait, choose the opening, and prepare one novelty. Lesson 7 - Prepare the body, the nerves and the chess. Play every game for a win, and play every tournament for first place. Lesson 8 - Train active, deep and on one topic. Guess the move first, write one conclusion, and hold one topic for about 23 days. `[C9 S1]`
+26. THE SYSTEM, STEP BY STEP: Before the game. Body and nerves (L7): sleep, food, light exercise, rest in the last days; write two or three goals for the game. The opponent (L6): his newest games, his lost games, the six-point portrait, the opening he dislikes, and one novelty. The opening (L8, L2): take a line that follows the three tasks from move one; test the first two moves against the principles. `[C9 S1]`
+27. During the game. After every opponent move (L5, L6), ask one question: what is the idea of this move, and what does he threaten next? Think in general before you calculate (L4): which of the three principles points to a move: attack, least active piece, maximum activity? Check your plan (L2, L3): are the three opening tasks done? Has the material or the pawn structure changed since the last plan? List the candidates (L4, L5): attacking moves first, then the scan of every piece: king, queen, rooks, bishops, knights, pawns; write every forcing move, even a bad-looking one. Calculate (L4): checks, then captures, then attacks; list every answer of the opponent before you calculate one of them; play each line to the last forcing move. Judge the end of each line in one word: winning, better, equal, worse; compare the words, not the moves. Ask which aggressive answer the opponent has to your chosen move (L5): a move that meets a counter-blow is not yet a move. Play it. `[C9 S1]`
+28. After the game. Analyze the game without an engine, then with it (L8, P10); write one conclusion: the step of this system you skipped. Change one step only, and hold the new step for about 23 days (L8). `[C9 S1]`
+29. THE CARD FOR THE BOARD: Before the move, say these lines in this order: his idea and his threat; the principle: attack, least active piece, maximum activity; the candidates: attacking moves, then every piece; the forcing line: check, capture, attack; the end of the line and its word; his best answer to my move. Ten seconds of this order is worth ten minutes of random looking. `[C9 S1]`
+30. WHAT THE SYSTEM DOES NOT DO: It does not choose your opening and it does not give you tactics. L6 and L8 cover the first, and the puzzles of P5 to P8 cover the second. The system orders what you already know, and that order is where most of the strength comes from (L1). `[C9 S1]`
 
-1. Before a move, ask what his best answer is - and check that you are still happy. If your move needs him to cooperate, find another move (G37 [→U135]). `[C1 L34]`
-2. When you see a weakness (yours or his), test it: which piece can reach it, in how many moves, and what does it do when it gets there? If the answer is "nothing arrives", stop worrying about it (L31 [→U140]). `[C1 L34]`
-3. Keep a list of the rules you are breaking deliberately, and the reason. One reason per broken rule; no reason means you forgot the rule, not that you transcended it. `[C1 L34]`
-4. Teach the principle to yourself out loud - if you cannot explain why the rule exists, you cannot know when it does not. `[C1 L34]`
-5. On every move of a real game, as a short checklist. `[C12 L60]`
-6. When the position looks quiet and you have no plan. `[C12 L60]`
-7. When one enemy piece is far from its king. `[C12 L60]`
-8. When your own pieces are aimed at the enemy king but no check works yet. `[C12 L60]`
-9. On puzzles and on critical positions in your own games. `[C12 L61]`
-10. When the first two questions give no answer. `[C12 L61]`
-11. When you have several pieces near the enemy king. `[C12 L61]`
-12. When one enemy piece defends two important squares. `[C12 L61]`
-13. You study 5 to 8 hours a day and see no gain: move most of that time to the steps of thinking. `[C9 L1]`
-14. You finish a book: play two or three games before you open the next one. `[C9 L1]`
-15. You want to buy a new program: name the step of your thinking it would repair. `[C9 L1]`
-16. A lesson looks too easy: play a game and find the step you did not use. `[C9 L1]`
-17. Write your own system first, from memory, in ten lines or less. Do not read the system above before you finish. `[C9 P9]`
-18. Put the two systems side by side. Mark the steps you have, the steps you miss, and the steps in the wrong order. `[C9 P9]`
-19. Keep the course order: the opponent, then the principles, then the candidates, then the calculation, then the last check. The order is the value of the system. `[C9 P9]`
-20. Test the final version in one rapid game. After the game, mark every move where you skipped a step. `[C9 P9]`
-21. Write the final system on one card. Use it in every game for a month before you change it. `[C9 P9]`
+## Task 9: write your own system of thinking (course 9, practical part)
 
-## Limits, exceptions and contrary cases
-
-1. This card is the exception clause of the whole course, so it has none: "everything is relative" does not mean "anything goes". The rules exist because they are right in the great majority of positions; the exceptions are specific and countable, not moods (L18 [→U019] on values, L32 [→U161] on structure). `[C1 L34]`
-2. The three questions are a filter, not a guarantee. They cost time, so a player in severe time trouble should use them only on the critical moves. The method also fails when the position has no weakness at all: then the answers to questions one and two are both no, and the correct plan is a slow improvement, not a combination. Notice the difference instead of forcing a tactic that is not there. `[C12 L60]`
-3. The method finds candidates, not answers. A resource list can suggest five moves and all five can fail, because the enemy also has resources. On hard positions the calculation still decides; the three questions only make sure you start with the right candidate. Do not play a move because the list is long; play it because the line is forced. `[C12 L61]`
-4. The advice fails for a player with no basic knowledge. A set of steps has nothing to order until the player knows the basic ideas, so that player must take the basic lesson first and build the steps after it. The third mistake in the transcript says the same: basic knowledge is a precondition, not an alternative. `[C9 L1]`
-
-## Extended material
-
-### What Each Lesson Teaches (C9 S1)
-
-- Lesson 1 - The thinking process comes before knowledge. Write your steps down, and test a book by your games, not by its name. Lesson 2 - The opening tasks, the principles and the plan. Develop, castle, connect the rooks. Judge a move by the activity it gives, and give it to the least active piece. Lesson 3 - Play the plan, and correct it when the position changes. An attacking move is the best move when it is safe. In the endgame the pawn structure gives the plan. Lesson 4 - Count only the logical moves. Think in general first, then calculate the forcing lines, then judge the end position of each line. Lesson 5 - Attack, or neutralize, and scan every piece. Attack the most active enemy piece on your half. Scan from the king to the pawns, and ask what the opponent threatens. Lesson 6 - Know the opponent before the game. Read his newest and his lost games, write the portrait, choose the opening, and prepare one novelty. Lesson 7 - Prepare the body, the nerves and the chess. Play every game for a win, and play every tournament for first place. Lesson 8 - Train active, deep and on one topic. Guess the move first, write one conclusion, and hold one topic for about 23 days.
-
-### The System, Step By Step (C9 S1)
-
-- Before the game
-1. Body and nerves (L7 [→U233]). Sleep, food, light exercise, rest in the last days. Write two or three goals for the game.
-2. The opponent (L6 [→U233]). His newest games, his lost games, the six-point portrait, the opening he dislikes, and one novelty.
-3. The opening (L8 [→U234], L2 [→U098]). Take a line that follows the three tasks from move one. Test the first two moves against the principles. During the game
-4. After every opponent move (L5 [→U181], L6 [→U233]), ask one question: what is the idea of this move, and what does he threaten next?
-5. Think in general before you calculate (L4 [→U136]). Which of the three principles points to a move: attack, least active piece, maximum activity?
-6. Check your plan (L2 [→U098], L3 [→U198]). Are the three opening tasks done? Has the material or the pawn structure changed since the last plan?
-7. List the candidates (L4 [→U136], L5 [→U181]). Attacking moves first, then the scan of every piece: king, queen, rooks, bishops, knights, pawns. Write every forcing move, even a bad-looking one.
-8. Calculate (L4 [→U136]). Checks, then captures, then attacks. List every answer of the opponent before you calculate one of them. Play each line to the last forcing move.
-9. Judge the end of each line in one word: winning, better, equal, worse. Compare the words, not the moves.
-10. Ask which aggressive answer the opponent has to your chosen move (L5 [→U181]). A move that meets a counter-blow is not yet a move.
-11. Play it. After the game
-12. Analyze the game without an engine, then with it (L8 [→U234], P10). Write one conclusion: the step of this system you skipped.
-13. Change one step only, and hold the new step for about 23 days (L8 [→U234]).
-
-### The Card For The Board (C9 S1)
-
-- Before the move, say these lines in this order:
-1. His idea and his threat.
-2. The principle: attack, least active piece, maximum activity.
-3. The candidates: attacking moves, then every piece.
-4. The forcing line: check, capture, attack.
-5. The end of the line and its word.
-6. His best answer to my move. Ten seconds of this order is worth ten minutes of random looking.
-
-### What The System Does Not Do (C9 S1)
-
-- It does not choose your opening and it does not give you tactics. L6 [→U233] and L8 [→U234] cover the first, and the puzzles of P5 to P8 cover the second. The system orders what you already know, and that order is where most of the strength comes from (L1 [→U229]).
-
-### The Task And The Resource (C9 P9)
-
-- Task 9 in the practical part of the course. There is no position and no file. The work is on paper.
-
-### The System Of The Course (C9 P9)
-
-1. After every opponent move, and again before you move, ask: what is the idea of his last move, and what will he do next? If he attacks, you do not have to defend. Try to attack.
-2. Think about your own move in this order. 2.1 The base principles: the attack, the least active piece, the maximum activity. 2.2 The calculation. a. Find all the candidate moves. Look at every piece, from the king to the pawns. Take every forcing move, even a bad-looking one. The forcing moves are the check, the capture and the attack. b. Calculate every candidate. At the end of the forcing line, evaluate the position and remember the evaluation. c. Ask which aggressive answer the opponent has. This stops blunders.
-3. Compare the evaluations and play the best move.
-
-### What You Learn (C9 P9)
-
-- A system you cannot say in ten lines is not a system. The course gives the steps; your card makes them yours.
+31. THE TASK AND THE RESOURCE: THE INSTRUCTION: Task 9 in the practical part of the course: there is no position and no file; the work is on paper. Part one: write your own system of thinking for a game. Part two: compare it with the system below and write the final version. Your system must work in any position, must include the opponent and his ideas, must start with the general and end with the concrete lines, and must be short enough to remember. `[C9 P9]`
+32. THE SYSTEM OF THE COURSE: The system: after every opponent move, and again before you move, ask: what is the idea of his last move, and what will he do next? If he attacks, you do not have to defend. Try to attack. Think about your own move in this order. 2.1 The base principles: the attack, the least active piece, the maximum activity. 2.2 The calculation. a. Find all the candidate moves. Look at every piece, from the king to the pawns. Take every forcing move, even a bad-looking one. The forcing moves are the check, the capture and the attack. b. Calculate every candidate. At the end of the forcing line, evaluate the position and remember the evaluation. c. Ask which aggressive answer the opponent has. This stops blunders. Compare the evaluations and play the best move. `[C9 P9]`
+33. WHAT YOU LEARN: How to work: write your own system first, from memory, in ten lines or less; do not read the system above before you finish. Put the two systems side by side; mark the steps you have, the steps you miss, and the steps in the wrong order. Keep the course order: the opponent, then the principles, then the candidates, then the calculation, then the last check; the order is the value of the system. Test the final version in one rapid game; after the game, mark every move where you skipped a step. Write the final system on one card and use it in every game for a month before you change it. A system you cannot say in ten lines is not a system; the course gives the steps, your card makes them yours. `[C9 P9]`
 
 ## Examples
 

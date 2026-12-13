@@ -6,49 +6,12 @@
 
 **Merges 1 source lesson:** C5 L224 *The Kill Box Mate*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- There is a box round his king. `[C5 L224]`
-- The queen guards the rook. `[C5 L224]`
-- The rook gives the mate. `[C5 L224]`
-- No clever move is needed. `[C5 L224]`
-- The shape can be built. `[C5 L224]`
-- It is the railroad pattern. `[C5 L224]`
-- Recognize and reverse engineer. `[C5 L224]`
+## The box and the rook
 
-## The concept, point by point
-
-1. THERE IS A BOX ROUND HIS KING. Four squares form it. `[C5 L224]`
-2. THE QUEEN GUARDS THE ROOK. That is the key of the box. `[C5 L224]`
-3. THE ROOK GIVES THE MATE. It checks on the edge of the box. `[C5 L224]`
-4. NO CLEVER MOVE IS NEEDED. One check can be enough. `[C5 L224]`
-5. THE SHAPE CAN BE BUILT. Play towards the box before the end. `[C5 L224]`
-6. IT IS THE RAILROAD PATTERN. The lecture links the two names. `[C5 L224]`
-7. RECOGNIZE AND REVERSE ENGINEER. The pattern shows you the aim. `[C5 L224]`
-
-## Process: how to apply it
-
-1. Draw the box round his king. `[C5 L224]`
-2. Put the queen on a square of the box. `[C5 L224]`
-3. Bring the rook to the checking square. `[C5 L224]`
-4. Mate and count his replies. `[C5 L224]`
-
-## Tips
-
-1. Find the box of four squares round his king. `[C5 L224]`
-2. Put the queen where she guards the rook's square. `[C5 L224]`
-3. Mate with the rook. `[C5 L224]`
-
-## When to use it
-
-1. When his king is on the edge. `[C5 L224]`
-2. When your queen is near his king. `[C5 L224]`
-3. When a rook can reach the box. `[C5 L224]`
-4. When you want a simple finish. `[C5 L224]`
-
-## Limits, exceptions and contrary cases
-
-1. The box is not a mate if his king can take the rook. Check the queen's guard first. `[C5 L224]`
+1. There is a box of four squares round his king: the queen guards the rook, the key of the box, and the rook gives the mate, checking on the edge of the box. No clever move is needed: one check can be enough. It is the railroad pattern (the lecture links the two names). The shape can be built: play towards the box before the end, recognise it and reverse-engineer, the pattern showing you the aim. `[C5 L224]`
+2. Procedure: find and draw the box of four squares round his king, put the queen on a square of the box where she guards the rook's square, bring the rook to the checking square, mate and count his replies. Use it when his king is on the edge, your queen is near his king, a rook can reach the box, and you want a simple finish. Limit: the box is not a mate if his king can take the rook; check the queen's guard first. `[C5 L224]`
 
 ## Examples
 

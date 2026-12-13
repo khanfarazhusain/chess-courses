@@ -6,194 +6,57 @@
 
 **Merges 9 source lessons:** C10 L131 *The Stonewall With White*; C10 L132 *The Stonewall A Tempo Up*; C4 L59 *The Stonewall Formation*; C4 L61 *Delay Castling To Build The Stonewall*; C4 L78 *Break With E4 Against The Stonewall*; C6 L50 *Against A Stone Wall, Trade The Light Bishop*; C6 L103 *Open The F-File In The Stonewall*; C6 L104 *The Stonewall Bishop Becomes The Hero*; C2 L41 *Solidity: The Stonewall With No Cracks*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The bishop stays home. `[C4 L59]`
-- The pawns point the same way. `[C4 L59]`
-- The attack comes later. `[C4 L59]`
-- Develop the bishop outside. `[C4 L59]`
-- The king waits six moves. `[C4 L61]`
-- The chain must be complete. `[C4 L61]`
-- The pieces swing after castling. `[C4 L61]`
-- If black breaks, hold the chain. `[C4 L61]`
-- A solid set-up provokes the weakening move. `[C2 L41]`
-- A rook check that costs nothing is not a threat. `[C2 L41]`
+## The Stonewall as White: the set-up e3, Bd3, f4 (course 10 lectures 131 and 132, course 4 lectures 61 and 78)
 
-## Rules to remember
+1. A simple setup can be strong without theory (C10.L131); a solid setup with an extra tempo can be strong (C10.L132). The Stonewall puts pawns on e3 and f4 for the centre; e3 and f4 are the Stonewall plan. You want a safe setup: play e3 and Bd3 to hold the centre (e3, Bd3, f4; or e3, Bd3, Ne5 for a solid centre). `[C10 L131, C10 L132]`
+2. Game 1 (C10.L131): 1.d4 d5 2.Nf3 c5 3.e3 e6 4.Ne5 Nf6 5.Nd2 Nbd7 6.f4 is a modest setup with a grip on the centre. 7.c3 b6 8.Bd3 Bb7 9.Qf3 h5 10.Qg3 Kf8 11.0-0 h4 12.Qh3 put the queen on h3 and the king on f8: put the queen on f3 and then h3; Qh3 aims at h7. `[C10 L131]`
+3. 13.Ndf3 Ne4 14.Bd2 Nxd2 15.Nxd2 Nf6 left White without a bad bishop: a bad bishop can be traded on d2; trade the passive bishop on d2 (your bishop is bad: trade it on d2). `[C10 L131]`
+4. 17.Ng5 Bc8 18.Rf3 Rh6 set up the rook lift to the h-file: lift the rook with Rf3 (Rf3 is the rook lift); the h-file is the natural attack in this setup; use the h-file for the attack; you have the h-file: bring the rook to h3. `[C10 L131]`
+5. 25.Ng4 Nxg5 26.Nxh6+ Qxh6 27.fxg5 Qxg5 opened the h-file and won the exchange (Nxh6+ won the exchange). 117.Rxa7 and 118.Be6 119.Bxe4 left White a pawn up in the endgame: simplify when you are a pawn up (you are a pawn up: trade pieces). `[C10 L131]`
+6. Limit: the lecture says 26.Nxh6+ was an inaccuracy, and that 26.fxg5 would have won faster. The plan worked, but the order was not exact. `[C10 L131]`
+7. Game 2 (C10.L132): 1.d4 Nf6 2.Nf3 e6 3.e3 b6 4.Bd3 Bb7 5.Nbd2 d5 6.Ne5 is a reverse Queen's Gambit Declined with an extra tempo. 7.f4 0-0 8.Qf3 Nfd7 9.Qh3 f5 10.Ndf3 Nf6 11.Bd2 Ba6 met the threat on d5 with a direct answer. `[C10 L132]`
+8. 12.Rg1 Bxd3 13.cxd3 Qe8 14.Ke2 Nbd7 15.Qh4 c5 16.Bc3 cxd4 17.Bxd4 Nc5 was the plan of e4. 18.g4 Bxe5 19.Nxe5 fxg4 20.Nxg4 Nxg4 21.Rxg4 opened the g-file. The Stonewall gives rook g1 and the g4 break, and the king stayed safe in the centre; it attacks with g4 and the g-file: push g4 to open the g-file, use the rook on g1 for the attack, you have the g-file: put the rook there. The enemy plays f5: play g4 (f5 was met by g4). `[C10 L132]`
+9. 23.Qh6 Rf7 24.Rxg6+ hxg6 25.Qh8# ended the game: offer the rook on g6 (a rook offer on g6 opens the h-file; the h-pawn is pinned: offer the rook on g6); Rxg6+ clears h8; finish with the queen on h8 (Qh8# is the finish). `[C10 L132]`
+10. Limit: the lecture says 8...Nfd7 was an inaccuracy and that Nb8-d7 kept the game equal. The attack worked because the knight left f6, not because the setup wins by itself; do not weaken f6 when the king needs the knight there. `[C10 L132]`
+11. Decision (C4.L61): after 4...Nf6, White chose between 5.Nd2, preparing 6.f4 and a Stonewall chain, and 5.Bd3, which allows 6.O-O and rapid castling. The criterion is whether the centre can stay closed until move 11: play 5.Nd2 when Black has no ...e5 or ...cxd4 with tempo and the pawns d4, e3, f4, c3 can be set before castling; play 5.Bd3 and castle when Black's counterplay is already too fast. Nd2 SUPPORTS f4: 5.Nd2 prepares 6.f4 without moving the c1-bishop; 5.Bd3 develops the bishop first and usually castles on move 6. Play 5.Nd2 when you intend 6.f4, 7.c3 and 8.Bd3 before castling, and when Black's king is on f8 and no file is open; play 5.Bd3 and castle when Black can play ...e5 or ...cxd4 with tempo. `[C4 L61]`
+12. THE KING WAITS SIX MOVES: White castles only on move 11; until then the pawns d4, e3 and f4 cover the centre and e1 is not exposed. THE CHAIN MUST BE COMPLETE: the structure is set only after 7.c3 and 8.Bd3; before move 7 White has spent tempi and must not open the position. BLACK'S h-PAWN DOES NOT OPEN A FILE: ...h5 and ...Kf8 attack the kingside, but without ...g6 or ...e5 the h-file stays closed. `[C4 L61]`
+13. THE PIECES SWING AFTER CASTLING: from move 11 White plays Qf3, Qg3, Rf3 and Raf1, with g4 ready against ...h4; after 11.O-O, use Qf3, Qg3 and the rook lift to press f7. IF BLACK BREAKS, HOLD THE CHAIN: after 21...cxd4 22.cxd4 and 28...e5 White recaptures or holds; the bishop on d3 and knight on e5 keep pressure. `[C4 L61]`
+14. Limit: the plan fails when Black opens the centre or h-file before move 11: then the king on e1 is exposed and the Stonewall pawns become targets. Castle first if ...e5 or ...g6 is already on the board. `[C4 L61]`
+15. Decision (C4.L78): at move 17 (Naiditsch-Gasthofer), after 16...Ng5, White chose 17.e4, attacking f5, instead of 17.Ng4, keeping the pawn at home. The criterion is the support and the target: play e4 when the f3 pawn supports e4, the e4 pawn attacks f5, and the knight on g5 must retreat; do not play it when ...fxe4 opens the f-file for a Black rook and e4 is not supported. `[C4 L78]`
+16. e4 IS SUPPORTED BY f3: the f3 pawn covers e4, so ...fxe4 can be met by fxe4 and the centre stays closed (check that ...fxe4 can be met by fxe4 or Bxe4; if ...fxe4 opens the f-file for a Black rook, keep the pawn at home). e4 ATTACKS f5: the pawn on e4 attacks f5, the base of Black's Stonewall, and forces Black to answer on the kingside; play e4 when f3 supports it and f5 is the Stonewall pawn you can attack. `[C4 L78]`
+17. THE KNIGHT ON g5 MUST MOVE: 16...Ng5 attacks f3 and e4; 17.e4 takes the e4 square and threatens exf5, so the knight retreats to e6. THE KNIGHT TRADE WINS f5: 18.Nxe6 Qxe6 19.exf5 removes the f5 pawn and clears the e4 square; after 19...Qxf5 the Black queen stands on f5 (follow with Nxe6 and exf5 to remove the f5 pawn). f4 FIXES THE ADVANTAGE: after 19...Qxf5, 20.f4 gains space and stops Black from using the e5 square for a knight. IF WHITE KEEPS THE KNIGHT, f5 STAYS: 17.Ng4 Ne6 keeps the f5 pawn and gives Black time to defend; White has no break. `[C4 L78]`
+18. Limit: e4 is wrong when the f3 pawn is pinned or gone and a Black rook on the f-file can use it after ...fxe4; then the break loses a pawn. `[C4 L78]`
 
-1. A simple setup can be strong without theory. `[C10 L131]`
-2. The Stonewall puts pawns on e3 and f4 for the centre. `[C10 L131]`
-3. A bad bishop can be traded on d2. `[C10 L131]`
-4. The h-file is the natural attack in this setup. `[C10 L131]`
-5. A solid setup with an extra tempo can be strong. `[C10 L132]`
-6. The Stonewall attacks with g4 and the g-file. `[C10 L132]`
-7. Do not weaken f6 when the king needs the knight there. `[C10 L132]`
-8. A rook offer on g6 opens the h-file. `[C10 L132]`
+## The Stonewall as Black: the dark-square chain and the hero bishop (course 4 lecture 59, course 6 lectures 50, 103, 104)
 
-## The concept, point by point
+19. Decision (C4.L59): at move 5 (Caruana-Carlsen and Anand-Carlsen) Black chose between ...d5, committing to the Stonewall with the bishop on c8 and an e5 hole, and ...Bd6 or ...Be7, developing the bishop outside the pawn chain. The criterion is a count of pieces that can exploit the e5 hole: play ...d5 when White has no piece ready to take e5 or when Black's pieces are already aimed at the centre. `[C4 L59]`
+20. THE BISHOP STAYS HOME: ...d5 keeps the c8 bishop behind its own pawns, so Black trades a developed bishop for a solid pawn chain. THE PAWNS POINT THE SAME WAY: ...f5, ...e6 and ...d5 form a chain on dark squares, so Black's dark-squared bishop is the bad bishop. `[C4 L59]`
+21. COUNT THE ATTACKERS ON e5: play ...d5 only when White has no piece that can reach e5 in one move; otherwise the hole is exploited. THE e5 HOLE IS THE PRICE: the Stonewall creates a permanent hole on e5; if White can put a piece there, the structure fails. Play ...d5 when White has no piece ready to take e5 and when Black's pieces are already aimed at the centre. `[C4 L59]`
+22. THE ATTACK COMES LATER: the Stonewall gives Black a solid base for a kingside attack with ...g5 and ...h5 once the centre is closed; after ...d5, aim for ...g5 and ...h5 to attack the king. DEVELOP THE BISHOP OUTSIDE: if White has pieces aimed at e5, play ...Bd6 or ...Be7 instead and keep the centre flexible; if White has a piece on e5, develop the bishop outside instead. `[C4 L59]`
+23. Limit: the Stonewall fails when White has a knight or bishop that can reach e5 in one move: then ...d5 loses a pawn and the e5 hole is exploited. Count White's pieces aimed at e5 before you commit. `[C4 L59]`
+24. Fighting the Stonewall (C6.L50): White builds a Stonewall with pawns on d4 and f4, and the light squares round them are weak. The plan is to trade the light-square bishops: 7...Ba6 offers it (7...Ba6 offers the trade of the light bishops), and 8.Bxa6 Nxa6 leaves White with the weakness. Find the colour of the squares his pawns do not cover and trade the bishop that covers that colour. `[C6 L50]`
+25. 9...Qc8 and 10...Qb7 put the queen on the light squares: the bishop is gone, so the queen takes its job (10...Qb7 takes the bishop's job on the light squares; put the queen on the squares the bishop left). 11...cxd4 opens the c file (open a file with a pawn break), and 13...f5 fixes the pawn and takes more light squares (13...f5 fixes the pawn and takes e4). `[C6 L50]`
+26. 14...Nc5 and 15...Ne4 use the f5 pawn as a hook; the knight has a square on e4. 24...Rxf4 is an exchange sac for two pawns, and 28...Bd2+ wins because the queen is overloaded (28...Bd2+ wins: 29.Qxd2 Qxf1#); sacrifice the exchange when his king is unsafe. `[C6 L50]`
+27. Use it when his pawns are fixed on one colour, when his king is still in the centre or on f2, when his queen has two jobs. `[C6 L50]`
+28. Limit: the trade is good only when his bishop cannot avoid it. If he keeps the bishop and plays e4, the light squares close, and the queen on b7 has nothing to attack. `[C6 L50]`
+29. Stonewall attack, game C6.L103: accept the fixed pawn structure and plan around it; put the knight on e4 and keep it there. 11...Ne4 12...Ng5 and 13...Ne4 use the fixed structure to attack the kingside. 13.h4 pushes the knight back, and 14.Bf3 14...Qe8 keep White's king covered. `[C6 L103]`
+30. 16...Bb4 tries to open the f8 rook (open the rook's file with a bishop move), and 17.Bxe4 was the mistake that gave Black the f-file (the lecture calls it a mistake). 18.Rh1 was an immediate mistake and gives 21...Rxf4 its point (18.Rh1 loses to 21...Rxf4), the exchange sacrifice the lecture calls crushing; take on f4 when his rook and king block each other. 19...Qg6 20...e5 and 21...Rxf4 22.gxf4 22...Qg3 give Black a winning attack: go for the king, not for the loose knight. `[C6 L103]`
+31. 24...Bc5 25...Qxf3+ 26...Qxh1+ and 27...Qh3 win the rook and the game; 25...Bc5 was safe, 25...e3 was not, because of 26.Rxg7+. The lecture says the light-square bishop without a counterpart is the hero piece of the Stonewall. Use it when the pawn structure is fixed and your knight has a home on e4, when his rook and king stand on the same file, when his bishop has left the long diagonal. `[C6 L103]`
+32. Limit: the Stonewall attack fails if his dark-square bishop reaches a3 and trades. If he keeps that bishop and plays b3 and Ba3, your dark squares are weak, and your knight on e4 has no support. `[C6 L103]`
+33. Stonewall attack, game C6.L104: 10...Qh5 starts the natural Stonewall attack, and the lecture calls it simple and effective; bring the queen to h5 before you open the file. 11.cxd5 exd5 relieves Black's problem bishop, and the lecture calls it an inaccuracy (11.cxd5 helps Black; keep the tension). Look at which pawns you can put on light squares. `[C6 L104]`
+34. 12.Nd2 was tame; 13.f3 13...Nxc3 14.Bxc3 14...f4 gives Black the attack (13.f3 and 14...f4 give Black the f-file): trade the knight that guards the dark squares. 15...Bd6 16...Rf7 and 17...e3 pile up on the kingside and weaken e3; the lecture says the light-square bishop on d6 is the hero piece of this structure. `[C6 L104]`
+35. 21...Qg5 22...Bxg3 23...h5 and 24...Qg4 break through on the h-file (open the h-file with a pawn break); take on g3 when his king has no defender left. 26...hxg3 27...gxf2+ 28...Nxg4 and 30...Ne4+ win, and White resigned (26...hxg3 wins a piece because the bishop on f3 cannot recapture; 30...Ne4+ ends the game). `[C6 L104]`
+36. Use it when his dark-square bishop leaves the long diagonal, when his king has castled into the pawns you can attack, when your knight can reach e4 and f4. `[C6 L104]`
+37. Limit: the attack fails if his dark-square bishop trades on a3. If he keeps that bishop and plays b3 and Ba3, your dark squares fall apart, and the queen on h5 has no target. `[C6 L104]`
 
-1. 1.d4 d5 2.Nf3 c5 3.e3 e6 4.Ne5 Nf6 5.Nd2 Nbd7 6.f4 is a modest setup with a grip on the centre. `[C10 L131]`
-2. 7.c3 b6 8.Bd3 Bb7 9.Qf3 h5 10.Qg3 Kf8 11.0-0 h4 12.Qh3 put the queen on h3 and the king on f8. `[C10 L131]`
-3. 13.Ndf3 Ne4 14.Bd2 Nxd2 15.Nxd2 Nf6 left White without a bad bishop. `[C10 L131]`
-4. 17.Ng5 Bc8 18.Rf3 Rh6 set up the rook lift to the h-file. `[C10 L131]`
-5. 25.Ng4 Nxg5 26.Nxh6+ Qxh6 27.fxg5 Qxg5 opened the h-file and won the exchange. `[C10 L131]`
-6. 117.Rxa7 and 118.Be6 119.Bxe4 left White a pawn up in the endgame. `[C10 L131]`
-7. 1.d4 Nf6 2.Nf3 e6 3.e3 b6 4.Bd3 Bb7 5.Nbd2 d5 6.Ne5 is a reverse Queen's Gambit Declined with an extra tempo. `[C10 L132]`
-8. 7.f4 0-0 8.Qf3 Nfd7 9.Qh3 f5 10.Ndf3 Nf6 11.Bd2 Ba6 met the threat on d5 with a direct answer. `[C10 L132]`
-9. 12.Rg1 Bxd3 13.cxd3 Qe8 14.Ke2 Nbd7 15.Qh4 c5 16.Bc3 cxd4 17.Bxd4 Nc5 was the plan of e4. `[C10 L132]`
-10. 18.g4 Bxe5 19.Nxe5 fxg4 20.Nxg4 Nxg4 21.Rxg4 opened the g-file. `[C10 L132]`
-11. 23.Qh6 Rf7 24.Rxg6+ hxg6 25.Qh8# ended the game. `[C10 L132]`
-12. The Stonewall gives rook g1 and the g4 break, and the king stayed safe in the centre. `[C10 L132]`
-13. THE BISHOP STAYS HOME. ...d5 keeps the c8 bishop behind its own pawns, so Black trades a developed bishop for a solid pawn chain. `[C4 L59]`
-14. COUNT THE ATTACKERS ON e5. Play ...d5 only when White has no piece that can reach e5 in one move; otherwise the hole is exploited. `[C4 L59]`
-15. THE e5 HOLE IS THE PRICE. The Stonewall creates a permanent hole on e5; if White can put a piece there, the structure fails. `[C4 L59]`
-16. THE PAWNS POINT THE SAME WAY. ...f5, ...e6 and ...d5 form a chain on dark squares, so Black's dark-squared bishop is the bad bishop. `[C4 L59]`
-17. THE ATTACK COMES LATER. The Stonewall gives Black a solid base for a kingside attack with ...g5 and ...h5 once the centre is closed. `[C4 L59]`
-18. DEVELOP THE BISHOP OUTSIDE. If White has pieces aimed at e5, play ...Bd6 or ...Be7 instead and keep the centre flexible. `[C4 L59]`
-19. Nd2 SUPPORTS f4. 5.Nd2 prepares 6.f4 without moving the c1-bishop; 5.Bd3 develops the bishop first and usually castles on move 6. `[C4 L61]`
-20. THE KING WAITS SIX MOVES. White castles only on move 11; until then the pawns d4, e3 and f4 cover the centre and e1 is not exposed. `[C4 L61]`
-21. BLACK'S h-PAWN DOES NOT OPEN A FILE. ...h5 and ...Kf8 attack the kingside, but without ...g6 or ...e5 the h-file stays closed. `[C4 L61]`
-22. THE CHAIN MUST BE COMPLETE. The structure is set only after 7.c3 and 8.Bd3; before move 7 White has spent tempi and must not open the position. `[C4 L61]`
-23. THE PIECES SWING AFTER CASTLING. From move 11 White plays Qf3, Qg3, Rf3 and Raf1, with g4 ready against ...h4. `[C4 L61]`
-24. IF BLACK BREAKS, HOLD THE CHAIN. After 21...cxd4 22.cxd4 and 28...e5 White recaptures or holds; the bishop on d3 and knight on e5 keep pressure. `[C4 L61]`
-25. e4 IS SUPPORTED BY f3. The f3 pawn covers e4, so ...fxe4 can be met by fxe4 and the centre stays closed. `[C4 L78]`
-26. e4 ATTACKS f5. The pawn on e4 attacks f5, the base of Black's Stonewall, and forces Black to answer on the kingside. `[C4 L78]`
-27. THE KNIGHT ON g5 MUST MOVE. 16...Ng5 attacks f3 and e4; 17.e4 takes the e4 square and threatens exf5, so the knight retreats to e6. `[C4 L78]`
-28. THE KNIGHT TRADE WINS f5. 18.Nxe6 Qxe6 19.exf5 removes the f5 pawn and clears the e4 square; after 19...Qxf5 the Black queen stands on f5. `[C4 L78]`
-29. f4 FIXES THE ADVANTAGE. After 19...Qxf5, 20.f4 gains space and stops Black from using the e5 square for a knight. `[C4 L78]`
-30. IF WHITE KEEPS THE KNIGHT, f5 STAYS. 17.Ng4 Ne6 keeps the f5 pawn and gives Black time to defend; White has no break. `[C4 L78]`
-31. White builds a Stonewall: pawns on d4 and f4, and the light squares round them are weak. `[C6 L50]`
-32. The plan is to trade the light-square bishops. 7...Ba6 offers it, and 8.Bxa6 Nxa6 leaves White with the weakness. `[C6 L50]`
-33. 9...Qc8 and 10...Qb7 put the queen on the light squares. The bishop is gone, so the queen takes its job. `[C6 L50]`
-34. 11...cxd4 opens the c file, and 13...f5 fixes the pawn and takes more light squares. `[C6 L50]`
-35. 14...Nc5 and 15...Ne4 use the f5 pawn as a hook. The knight has a square on e4. `[C6 L50]`
-36. 24...Rxf4 is an exchange sac for two pawns. 28...Bd2+ wins because the queen is overloaded. `[C6 L50]`
-37. 11...Ne4 12...Ng5 and 13...Ne4 use the fixed structure to attack the kingside. `[C6 L103]`
-38. 13.h4 pushes the knight back, and 14.Bf3 14...Qe8 keep White's king covered. `[C6 L103]`
-39. 16...Bb4 tries to open the f8 rook, and 17.Bxe4 was the mistake that gave Black the f-file. `[C6 L103]`
-40. 18.Rh1 was an immediate mistake and gives 21...Rxf4 its point. `[C6 L103]`
-41. 19...Qg6 20...e5 and 21...Rxf4 22.gxf4 22...Qg3 give Black a winning attack. `[C6 L103]`
-42. 24...Bc5 25...Qxf3+ 26...Qxh1+ and 27...Qh3 win the rook and the game. `[C6 L103]`
-43. The lecture says the light-square bishop without a counterpart is the hero piece of the Stonewall. `[C6 L103]`
-44. 10...Qh5 starts the natural Stonewall attack, and the lecture calls it simple and effective. `[C6 L104]`
-45. 11.cxd5 exd5 relieves Black's problem bishop, and the lecture calls it an inaccuracy. `[C6 L104]`
-46. 12.Nd2 was tame; 13.f3 13...Nxc3 14.Bxc3 14...f4 gives Black the attack. `[C6 L104]`
-47. 15...Bd6 16...Rf7 and 17...e3 pile up on the kingside and weaken e3. `[C6 L104]`
-48. 21...Qg5 22...Bxg3 23...h5 and 24...Qg4 break through on the h-file. `[C6 L104]`
-49. 26...hxg3 27...gxf2+ 28...Nxg4 and 30...Ne4+ win, and White resigned. `[C6 L104]`
-50. The lecture says the light-square bishop on d6 is the hero piece of this structure. `[C6 L104]`
-51. "PLAY SOLIDLY" IS AN EMPTY PHRASE; the picture is a stonewall with no cracks. `[C2 L41]`
-52. A SOLID SET-UP PROVOKES THE WEAKENING MOVE. `[C2 L41]`
-53. THE SOLID ANSWER IS THE RETREAT, not the defence by force. `[C2 L41]`
-54. THE BISHOP TRADE WINS THE LIGHT SQUARES AND THE h-FILE. `[C2 L41]`
-55. A ROOK CHECK THAT COSTS NOTHING IS NOT A THREAT. `[C2 L41]`
-56. WITH QUEENS OFF THE KING IN THE CENTRE IS A DEFENDER, not a weakness. `[C2 L41]`
+## Solid set-ups are platforms, not walls (course 2, lecture 41)
 
-## Decisions at the board
-
-1. At move 5 (Caruana-Carlsen and Anand-Carlsen) Black chose between ...d5, committing to the Stonewall with the bishop on c8 and an e5 hole, and ...Bd6 or ...Be7, developing the bishop outside the pawn chain. The criterion is a count of pieces that can exploit the e5 hole: play ...d5 when White has no piece ready to take e5 or when Black's pieces are already aimed at the centre. `[C4 L59]`
-2. After 4...Nf6, White chose between 5.Nd2, preparing 6.f4 and a Stonewall chain, and 5.Bd3, which allows 6.O-O and rapid castling. The criterion is whether the centre can stay closed until move 11: play 5.Nd2 when Black has no ...e5 or ...cxd4 with tempo and the pawns d4, e3, f4, c3 can be set before castling; play 5.Bd3 and castle when Black's counterplay is already too fast. `[C4 L61]`
-3. At move 17 (Naiditsch-Gasthofer), after 16...Ng5, White chose 17.e4, attacking f5, instead of 17.Ng4, keeping the pawn at home. The criterion is the support and the target: play e4 when the f3 pawn supports e4, the e4 pawn attacks f5, and the knight on g5 must retreat; do not play it when ...fxe4 opens the f-file for a Black rook and e4 is not supported. `[C4 L78]`
-
-## Process: how to apply it
-
-1. Play e3 and Bd3 to hold the centre. `[C10 L131]`
-2. Put the queen on f3 and then h3. `[C10 L131, C10 L132]`
-3. Trade the passive bishop on d2. `[C10 L131]`
-4. Lift the rook with Rf3. `[C10 L131]`
-5. Use the h-file for the attack. `[C10 L131]`
-6. Simplify when you are a pawn up. `[C10 L131]`
-7. Play e3 and Bd3 for a solid centre. `[C10 L132]`
-8. Push g4 to open the g-file. `[C10 L132]`
-9. Use the rook on g1 for the attack. `[C10 L132]`
-10. Offer the rook on g6. `[C10 L132]`
-11. Finish with the queen on h8. `[C10 L132]`
-12. Find the colour of the squares his pawns do not cover. `[C6 L50]`
-13. Trade the bishop that covers that colour. `[C6 L50]`
-14. Put the queen on the squares the bishop left. `[C6 L50]`
-15. Open a file with a pawn break. `[C6 L50]`
-16. Sacrifice the exchange when his king is unsafe. `[C6 L50]`
-17. Accept the fixed pawn structure and plan around it. `[C6 L103]`
-18. Put the knight on e4 and keep it there. `[C6 L103]`
-19. Open the rook's file with a bishop move. `[C6 L103]`
-20. Take on f4 when his rook and king block each other. `[C6 L103]`
-21. Go for the king, not for the loose knight. `[C6 L103]`
-22. Look at which pawns you can put on light squares. `[C6 L104]`
-23. Bring the queen to h5 before you open the file. `[C6 L104]`
-24. Trade the knight that guards the dark squares. `[C6 L104]`
-25. Open the h-file with a pawn break. `[C6 L104]`
-26. Take on g3 when his king has no defender left. `[C6 L104]`
-
-## Tips
-
-1. e3 and f4 are the Stonewall plan. `[C10 L131]`
-2. Qh3 aims at h7. `[C10 L131, C10 L132]`
-3. Rf3 is the rook lift. `[C10 L131]`
-4. Nxh6+ won the exchange. `[C10 L131]`
-5. f5 was met by g4. `[C10 L132]`
-6. Rxg6+ clears h8. `[C10 L132]`
-7. Qh8# is the finish. `[C10 L132]`
-8. 7...Ba6 offers the trade of the light bishops. `[C6 L50]`
-9. 10...Qb7 takes the bishop's job on the light squares. `[C6 L50]`
-10. 11...cxd4 opens the c file. `[C6 L50]`
-11. 13...f5 fixes the pawn and takes e4. `[C6 L50]`
-12. 28...Bd2+ wins: 29.Qxd2 Qxf1#. `[C6 L50]`
-13. 17.Bxe4 gave Black the f-file, and the lecture calls it a mistake. `[C6 L103]`
-14. 18.Rh1 loses to 21...Rxf4. `[C6 L103]`
-15. 21...Rxf4 is the exchange sacrifice the lecture calls crushing. `[C6 L103]`
-16. 25...Bc5 was safe; 25...e3 was not, because of 26.Rxg7+. `[C6 L103]`
-17. 11.cxd5 helps Black; keep the tension. `[C6 L104]`
-18. 13.f3 and 14...f4 give Black the f-file. `[C6 L104]`
-19. 26...hxg3 wins a piece because the bishop on f3 cannot recapture. `[C6 L104]`
-20. 30...Ne4+ ends the game. `[C6 L104]`
-
-## When to use it
-
-1. You want a safe setup: e3, Bd3, f4. `[C10 L131]`
-2. Your bishop is bad: trade it on d2. `[C10 L131]`
-3. You have the h-file: bring the rook to h3. `[C10 L131]`
-4. You are a pawn up: trade pieces. `[C10 L131]`
-5. You want a solid setup: e3, Bd3, Ne5. `[C10 L132]`
-6. The enemy plays f5: play g4. `[C10 L132]`
-7. You have the g-file: put the rook there. `[C10 L132]`
-8. The h-pawn is pinned: offer the rook on g6. `[C10 L132]`
-9. Play ...d5 when White has no piece ready to take e5. `[C4 L59]`
-10. Play ...d5 when Black's pieces are already aimed at the centre. `[C4 L59]`
-11. After ...d5, aim for ...g5 and ...h5 to attack the king. `[C4 L59]`
-12. If White has a piece on e5, develop the bishop outside instead. `[C4 L59]`
-13. Play 5.Nd2 when you intend 6.f4, 7.c3 and 8.Bd3 before castling. `[C4 L61]`
-14. Play 5.Nd2 when Black's king is on f8 and no file is open. `[C4 L61]`
-15. Play 5.Bd3 and castle when Black can play ...e5 or ...cxd4 with tempo. `[C4 L61]`
-16. After 11.O-O, use Qf3, Qg3 and the rook lift to press f7. `[C4 L61]`
-17. Play e4 when f3 supports it and f5 is the Stonewall pawn you can attack. `[C4 L78]`
-18. Check that ...fxe4 can be met by fxe4 or Bxe4. `[C4 L78]`
-19. Follow with Nxe6 and exf5 to remove the f5 pawn. `[C4 L78]`
-20. If ...fxe4 opens the f-file for a Black rook, keep the pawn at home. `[C4 L78]`
-21. When his pawns are fixed on one colour. `[C6 L50]`
-22. When his king is still in the centre or on f2. `[C6 L50]`
-23. When his queen has two jobs. `[C6 L50]`
-24. When the pawn structure is fixed and your knight has a home on e4. `[C6 L103]`
-25. When his rook and king stand on the same file. `[C6 L103]`
-26. When his bishop has left the long diagonal. `[C6 L103]`
-27. When his dark-square bishop leaves the long diagonal. `[C6 L104]`
-28. When his king has castled into the pawns you can attack. `[C6 L104]`
-29. When your knight can reach e4 and f4. `[C6 L104]`
-30. Name the crack before the game, and spend a move covering it. `[C2 L41]`
-31. Keep the dark squares covered by a knight when the dark bishop goes. `[C2 L41]`
-32. Play the freeing break (d5, e4) before the opponent can blockade it. `[C2 L41]`
-33. Use the rook on its own file instead of castling into a slow game. `[C2 L41]`
-
-## Limits, exceptions and contrary cases
-
-1. The lecture says 26.Nxh6+ was an inaccuracy, and that 26.fxg5 would have won faster. The plan worked, but the order was not exact. `[C10 L131]`
-2. The lecture says 8...Nfd7 was an inaccuracy and that Nb8-d7 kept the game equal. The attack worked because the knight left f6, not because the setup wins by itself. `[C10 L132]`
-3. The Stonewall fails when White has a knight or bishop that can reach e5 in one move: then ...d5 loses a pawn and the e5 hole is exploited. Count White's pieces aimed at e5 before you commit. `[C4 L59]`
-4. The plan fails when Black opens the centre or h-file before move 11: then the king on e1 is exposed and the Stonewall pawns become targets. Castle first if ...e5 or ...g6 is already on the board. `[C4 L61]`
-5. e4 is wrong when the f3 pawn is pinned or gone and a Black rook on the f-file can use it after ...fxe4; then the break loses a pawn. `[C4 L78]`
-6. The trade is good only when his bishop cannot avoid it. If he keeps the bishop and plays e4, the light squares close, and the queen on b7 has nothing to attack. `[C6 L50]`
-7. The Stonewall attack fails if his dark-square bishop reaches a3 and trades. If he keeps that bishop and plays b3 and Ba3, your dark squares are weak, and your knight on e4 has no support. `[C6 L103]`
-8. The attack fails if his dark-square bishop trades on a3. If he keeps that bishop and plays b3 and Ba3, your dark squares fall apart, and the queen on h5 has no target. `[C6 L104]`
-9. Solidity is not passivity. In the Svidler game the d5 break and the e4 push came from the solid side, and in the Grischuk game the h-file rook went to h8. A wall that never moves gets outflanked; the wall is a platform for one break, not a reason to stand still (L41 [→U175] p.6, p.15). `[C2 L41]`
+38. "PLAY SOLIDLY" IS AN EMPTY PHRASE; the picture is a stonewall with no cracks: name the crack before the game, and spend a move covering it. A SOLID SET-UP PROVOKES THE WEAKENING MOVE. THE SOLID ANSWER IS THE RETREAT, not the defence by force. `[C2 L41]`
+39. THE BISHOP TRADE WINS THE LIGHT SQUARES AND THE h-FILE. Keep the dark squares covered by a knight when the dark bishop goes. A ROOK CHECK THAT COSTS NOTHING IS NOT A THREAT. WITH QUEENS OFF THE KING IN THE CENTRE IS A DEFENDER, not a weakness. `[C2 L41]`
+40. Play the freeing break (d5, e4) before the opponent can blockade it; use the rook on its own file instead of castling into a slow game. `[C2 L41]`
+41. Limit: solidity is not passivity. In the Svidler game the d5 break and the e4 push came from the solid side, and in the Grischuk game the h-file rook went to h8. A wall that never moves gets outflanked; the wall is a platform for one break, not a reason to stand still (L41 p.6, p.15). `[C2 L41]`
 
 ## Examples
 

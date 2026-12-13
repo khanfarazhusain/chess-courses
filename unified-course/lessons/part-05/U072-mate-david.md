@@ -8,119 +8,15 @@
 
 **Merges 4 source lessons:** C5 L216 *The David And Goliath Mate*; C5 L217 *The Pawn Delivers The Mate*; C5 L218 *The F-Pawn Makes The Mate*; C8 L212 *The Pawn Takes And Mates*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A pawn can mate. `[C5 L216]`
-- The pawn is an attacking piece. `[C5 L216]`
-- His king is surrounded. `[C5 L216]`
-- The pawn needs one square. `[C5 L216]`
-- Kasparov said it. `[C5 L216]`
-- The little piece wins. `[C5 L216]`
-- Count pawn moves in the attack. `[C5 L216]`
-- The humble pawn mates. `[C5 L217]`
-- The queen is sacrificed on g7. `[C5 L217]`
-- One pawn guards the other. `[C5 L217]`
-- His king is in a box. `[C5 L217]`
-- The pawns round his king are weapons. `[C5 L217]`
-- The mate is short. `[C5 L217]`
-- Never underestimate a pawn. `[C5 L217]`
-- The f-pawn stays a weapon. `[C5 L218]`
-- The queen goes to g7 with check. `[C5 L218]`
-- The move vacates a square. `[C5 L218]`
-- The knight checks on f6. `[C5 L218]`
-- The pawn takes on g7. `[C5 L218]`
-- Pieces can vacate squares for each other. `[C5 L218]`
-- The old games still teach. `[C5 L218]`
+## The pawn mates
 
-## The concept, point by point
-
-1. A PAWN CAN MATE. The smallest piece delivers the final check. `[C5 L216]`
-2. THE PAWN IS AN ATTACKING PIECE. Near his king it is as dangerous as a piece. `[C5 L216]`
-3. HIS KING IS SURROUNDED. The other pieces take the escape squares. `[C5 L216]`
-4. THE PAWN NEEDS ONE SQUARE. One push with check is enough. `[C5 L216]`
-5. KASPAROV SAID IT. A pawn near the enemy king acts like an attacker. `[C5 L216]`
-6. THE LITTLE PIECE WINS. The lecture calls the pawn the David of the board. `[C5 L216]`
-7. COUNT PAWN MOVES IN THE ATTACK. A pawn push can be the strongest move. `[C5 L216]`
-8. THE HUMBLE PAWN MATES. The last check can come from the smallest piece. `[C5 L217]`
-9. THE QUEEN IS SACRIFICED ON G7. It pulls his knight or king onto the square and clears the file. `[C5 L217]`
-10. ONE PAWN GUARDS THE OTHER. The second pawn supports the one that mates. `[C5 L217]`
-11. HIS KING IS IN A BOX. His own pieces take the other squares. `[C5 L217]`
-12. THE PAWNS ROUND HIS KING ARE WEAPONS. Do not look only at the pieces. `[C5 L217]`
-13. THE MATE IS SHORT. Two or three moves after the sacrifice. `[C5 L217]`
-14. NEVER UNDERESTIMATE A PAWN. The lecture repeats this warning. `[C5 L217]`
-15. THE F-PAWN STAYS A WEAPON. Even a blocked pawn can mate. `[C5 L218]`
-16. THE QUEEN GOES TO G7 WITH CHECK. The sacrifice pulls his king or knight to the square. `[C5 L218]`
-17. THE MOVE VACATES A SQUARE. The queen leaves f6, and the knight uses that square. `[C5 L218]`
-18. THE KNIGHT CHECKS ON F6. It drives the king back to the corner. `[C5 L218]`
-19. THE PAWN TAKES ON G7. That is mate, because the knight guards the square. `[C5 L218]`
-20. PIECES CAN VACATE SQUARES FOR EACH OTHER. The lecture adds this to the three golden checks. `[C5 L218]`
-21. THE OLD GAMES STILL TEACH. Bird's game of 1850 shows the pattern. `[C5 L218]`
-22. Two checks were on the board: the queen capture on a7 and the queen check on g7. `[C8 L212]`
-23. The capture on a7 did nothing. There was no follow-up, so it had no spice. `[C8 L212]`
-24. The check on g7 was the crushing move. The square g7 is a killer common square between the white knight and the white pawn. `[C8 L212]`
-25. The rook had to take the queen on g7. That was the only legal reply. `[C8 L212]`
-26. Then the pawn on h6 took on g7, and that was mate. The pawn did the work, not the pieces. `[C8 L212]`
-27. Pawns that stand far forward near the enemy king are very dangerous. They make killer squares again and again, so look at them first. `[C8 L212]`
-
-## Process: how to apply it
-
-1. Find the square where a pawn can mate. `[C5 L216, C5 L217]`
-2. Clear it with the other pieces. `[C5 L216]`
-3. Push the pawn with check. `[C5 L216, C5 L217]`
-4. Confirm he has no reply. `[C5 L216]`
-5. Sacrifice to pull his guard away. `[C5 L217]`
-6. Confirm the guard and the mate. `[C5 L217]`
-7. Find the mating square for the pawn. `[C5 L218]`
-8. Sacrifice the queen to pull a guard. `[C5 L218]`
-9. Use the vacated square for a check. `[C5 L218]`
-10. Mate with the pawn. `[C5 L218]`
-11. List the checks. `[C8 L212]`
-12. Drop the capture-check with no follow-up. `[C8 L212]`
-13. Look at the squares near the enemy king that your pawns watch. `[C8 L212]`
-14. Offer the queen on the square the enemy must take. `[C8 L212]`
-15. Take back with the pawn. `[C8 L212]`
-16. Confirm the mate before you play. `[C8 L212]`
-
-## Tips
-
-1. Ask if a pawn can give the last check. `[C5 L216, C5 L217]`
-2. Keep one pawn near his king. `[C5 L216]`
-3. Take his squares with the other pieces. `[C5 L216]`
-4. Look for a second pawn to guard it. `[C5 L217]`
-5. Count his king's squares, not your material. `[C5 L217]`
-6. Look at the square your sacrifice frees. `[C5 L218]`
-7. Check if a knight can use that square. `[C5 L218]`
-8. Keep the mating pawn guarded. `[C5 L218]`
-9. A pawn near the king can be the mate square. `[C8 L212]`
-10. A queen offer that pulls a piece to a pawn's square wins. `[C8 L212]`
-11. Pawns attack too: count them in your calculation. `[C8 L212]`
-12. The winning check often gives material away. `[C8 L212]`
-
-## When to use it
-
-1. When your pawns are near his king. `[C5 L216]`
-2. When his king has no flight. `[C5 L216]`
-3. When your pieces take the other squares. `[C5 L216]`
-4. When you attack on the kingside. `[C5 L216]`
-5. When your pawns stand near his king. `[C5 L217]`
-6. When his king is boxed by his own pieces. `[C5 L217]`
-7. When a queen sacrifice opens the file. `[C5 L217]`
-8. When you attack with pawns on the kingside. `[C5 L217]`
-9. When your f-pawn is near his king. `[C5 L218]`
-10. When a queen sacrifice can clear a square. `[C5 L218]`
-11. When his king is in the corner. `[C5 L218]`
-12. When your knight is one hop away. `[C5 L218]`
-13. The enemy king is near your pawns: look at their squares. `[C8 L212]`
-14. One check with no follow-up: drop it. `[C8 L212]`
-15. The enemy must take your queen: take back with the pawn. `[C8 L212]`
-16. The pawn lands on g7: mate. `[C8 L212]`
-
-## Limits, exceptions and contrary cases
-
-1. A pawn that mates must be guarded or out of the king's reach. Check the king cannot take it before you push. `[C5 L216]`
-2. A pawn that mates must be guarded, or the king can take it. Check the guard before the sacrifice. `[C5 L217]`
-3. The sacrifice fails when the king can take the knight on f6. Count the guards before you play it. `[C5 L218]`
-4. The mate needs the rook to take on g7, and that was the only reply here. In another position the enemy may have a second answer, so check the replies before you give the queen. `[C8 L212]`
+1. A pawn can mate: the smallest piece delivers the final check, the humble pawn, the little piece that wins (the lecture calls it the David of the board); never underestimate a pawn, as the lecture repeats. The pawn is an attacking piece: near his king it is as dangerous as a piece (Kasparov: a pawn near the enemy king acts like an attacker), the pawns round his king are weapons, so do not look only at the pieces, and count pawn moves in the attack: a push can be the strongest move. Pawns far forward near his king make killer squares again and again, so look at them first; even a blocked f-pawn can mate. His king is surrounded or in a box, his own pieces taking the other squares; the pawn needs one square, one push with check; one pawn guards the other, the second supporting the one that mates, and a pawn that mates must be guarded or out of the king's reach. `[C5 L216, C5 L217, C5 L218, C8 L212]`
+2. The queen sacrifice is on g7: the queen goes to g7 with check, pulling his king or knight (or rook) onto the square and clearing the file; the move vacates a square (the queen leaves f6 and the knight uses it): the knight checks on f6, driving the king back to the corner, and the pawn takes on g7 for mate because the knight guards the square. Pieces can vacate squares for each other, which the lecture adds to the three golden checks; old games still teach, Bird's game of 1850 shows the pattern. The mate is short, two or three moves after the sacrifice. `[C5 L217, C5 L218]`
+3. Procedure: find the square where a pawn can mate, clear it with the other pieces, sacrifice to pull the guard away (the queen on the square he must take), push the pawn with check or use the vacated square for a check, take back with the pawn, confirm the guard and that he has no reply. Tips: ask if a pawn can give the last check; keep one pawn near his king and a second pawn to guard it; take his squares with the other pieces; count his king's squares, not your material; look at the square your sacrifice frees and whether a knight can use it. Use it when your pawns (the f-pawn) are near his king, he is boxed by his own pieces or in the corner, a queen sacrifice opens a file or clears a square, your knight is one hop away, and you attack with pawns on the kingside. `[C5 L216, C5 L217, C5 L218]`
+4. Limits: a pawn that mates must be guarded or the king can take it (check the guard before the sacrifice, and that he cannot take it before you push); the sacrifice fails when the king can take the knight on f6, so count the guards before you play it. `[C5 L216, C5 L217, C5 L218]`
+5. Worked example (course 8, lecture 212): two checks, Qxa7+ and Qg7+. The capture on a7 did nothing: no follow-up, no spice. Qg7+ was crushing: g7 is a killer common square between the white knight and the white pawn; the rook had to take the queen there, the only legal reply, and then the pawn on h6 took on g7 for mate; the pawn did the work, not the pieces. Procedure: list the checks, drop the capture-check with no follow-up, look at the squares near his king your pawns watch, offer the queen on the square the enemy must take, take back with the pawn, confirm the mate before playing. Tips: a pawn near the king can be the mate square; a queen offer that pulls a piece to a pawn's square wins; pawns attack too, count them; the winning check often gives material away; when his king is near your pawns look at their squares, when one check has no follow-up drop it, when he must take your queen take back with the pawn. Limit: the mate needs the rook to take on g7, the only reply here; in another position he may have a second answer, so check the replies before giving the queen. `[C8 L212]`
 
 ## Examples
 

@@ -8,214 +8,27 @@
 
 **Merges 9 source lessons:** C5 L14 *Why Forcing Moves Come First*; C5 L42 *Tips For Prioritising Forcing Moves*; C5 L56 *Forcing Moves And Sacrifices*; C5 L64 *Do Not Force For Forcing'S Sake*; C3 L2 *Checks, Captures And Threats*; C3 L5 *Legal, Forcing And Sound*; C6 L126 *Take On F8, Not On A7*; C8 L10 *Prioritize The Forcing Move*; C8 L75 *The Check Sets Up The Sacrifice*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A check is the strongest move because he must answer it. `[C5 L14]`
-- A double check is stronger still. `[C5 L14]`
-- A capture comes second. `[C5 L14]`
-- A mate threat comes with the captures. `[C5 L14]`
-- A plain fork in a quiet position is often a waste of time. `[C5 L14]`
-- Looking at outrageous checks trains your eye. `[C5 L14]`
-- Put mate threats before captures (heisman). `[C5 L14]`
-- The list is shorter than the position. `[C5 L42]`
-- The survey comes first and the list second. `[C5 L42]`
-- An attack on the queen is a forcing move. `[C5 L42]`
-- The pawn structure tells you where the attack goes. `[C5 L42]`
-- Your own pin is a downside too. `[C5 L42]`
-- A deflection then a fork is one combination. `[C5 L42]`
-- The defender must have no time to repair. `[C5 L42]`
-- Forcing moves and sacrifices are the common pair. `[C5 L56]`
-- A sacrifice that also forces costs him a move. `[C5 L56]`
-- The pawn is often enough. `[C5 L56]`
-- The sacrifice must have a job. `[C5 L56]`
-- Without the sacrifice the attack is slow. `[C5 L56]`
-- The pay-off comes in checks. `[C5 L56]`
-- The last move is often the quiet one. `[C5 L56]`
-- A forcing move has a cost. `[C5 L64]`
-- Awareness is not the same as a move. `[C5 L64]`
-- A trade can give him the bishop pair. `[C5 L64]`
-- Keep the tension when he has no weakness. `[C5 L64]`
-- Forcing moves are for the moment of his mistake. `[C5 L64]`
-- A series of small trades usually ends in a draw. `[C5 L64]`
-- Patience needs a plan. `[C5 L64]`
-- A move is forcing when the opponent must answer it before anything else. `[C3 L2]`
-- Look for the three in that order, then choose. `[C3 L2]`
-- A check is forcing by law. `[C3 L2]`
-- A capture is forcing only when the recapture is bad. `[C3 L2]`
-- A threat is forcing when every reply loses the same amount. `[C3 L2]`
-- Two checks one square apart are not equal. `[C3 L2]`
-- Legality is the floor. `[C3 L5]`
-- Forcing is not sound. `[C3 L5]`
-- A tactic that works has a count. `[C3 L5]`
-- The quiet move is also a candidate. `[C3 L5]`
+## What a forcing move is, and the order to look at them
 
-## The concept, point by point
+1. A move is forcing when the opponent must answer it before anything else, and only three kinds qualify: a check, a capture, and a threat that loses material or mates if ignored ("major threats" is wider than attacks: mate in one or two, and an attack on the queen, which must move and often loses a square or tempo). A forcing move limits his replies, while a quiet move leaves him free to be resourceful, and that freedom is the risk. A check is the strongest because he must answer it and nothing cuts his replies more: by law the king moves, a piece blocks or the checker is taken, so count those three replies before calling it good; if more than one is playable it is a question and the forcing move you want is elsewhere; a double check is stronger still, since he can neither block nor take and the king must move, so when a check can be blocked or taken, look for the double check. A capture comes second: it wins material if ignored and changes the squares his pieces control, but it is forcing only when the recapture is bad, so count the material left after the recapture, not what the capture wins. A threat is forcing when every reply loses the same amount; a threat with one good answer is a question, not a forcing move. A mate threat ranks with the captures and limits him more than a fork; Dan Heisman's order in Novice Nook puts mate threats before captures (checks, mate threats, captures, other threats), and a plain fork in a quiet position is often a waste of time because it leaves him many answers, so when you find a fork ask whether a mate threat does more. Look for the three in order, then choose: before any quiet move list your checks (write them all down first, even the foolish and outrageous ones, which train your eye so you see such lines at once later), then captures, then threats, and play from the list, not from the pattern you saw first; a check you never listed is a move you never considered, and the list costs under a minute. The list is shorter than the position (checks, queen attacks and captures cover most winning moves), but the survey comes first: his faults tell you which forcing moves are worth the time: note split pawns, whose gaps are attacking squares (structure tells you where the attack goes; split pawns leave more squares than a solid chain), and his loose or central queen (look for a rook move that hits her; attack the queen before the king when the king is safe), then choose the forcing move that removes a guard or takes a square (when a piece guards two squares, attack both: a deflection then a fork is one combination). Your own pin is a downside too: check what your move unguards and do not push a pinned pawn without reason. The defender must have no time to repair: count his checks and defensive moves before you commit. Two checks one square apart are not equal: prefer the one leaving fewer legal replies, counting them rather than trusting the more violent one, and when a capture and a check both exist compare his legal replies after each, not the material. Play each forcing line and count his replies; before the second forcing move count material and his replies at the end of the sequence, and if that is worse than now, stop; if a line needs one more move, name the quiet move that supplies it. When the checks run out go to the captures, then the threats; when nothing forcing wins, improve your worst piece. A win is a win: with many checks take the shortest win, not the beautiful one, and say the threat in one sentence (mate in one, mate in two, or the queen). Watch the clock: a long list costs time, so keep it short in a fast game. Limits: the order is a way to spend time and a guide, not a proof or a law: a quiet move can win when every check fails, so leave the list and look again when the forcing moves are empty (a filter, not the whole search); forcing is a property of the reply, not the move: a check handing him his only escape square is weaker than a quiet threat and a capture opening a file for his rook spends the tempo it won; in the second game the capture-check makes the queen take and the next check leaves exactly one legal reply, 32.Ke2, into the square the queen just vacated. `[C5 L14, C5 L42, C3 L2, C8 L10]`
 
-1. A CHECK IS THE STRONGEST MOVE BECAUSE HE MUST ANSWER IT. Nothing else cuts his replies as much, so look at every check. `[C5 L14]`
-2. A DOUBLE CHECK IS STRONGER STILL. He cannot block it or take the checking piece, so the king must move. `[C5 L14]`
-3. A CAPTURE COMES SECOND. It wins material if he ignores it, and it also changes the squares his pieces control. `[C5 L14]`
-4. A MATE THREAT COMES WITH THE CAPTURES. A move that threatens mate limits him more than a fork does. `[C5 L14]`
-5. A PLAIN FORK IN A QUIET POSITION IS OFTEN A WASTE OF TIME. It gives him many answers, so it ranks below the forcing moves. `[C5 L14]`
-6. LOOKING AT OUTRAGEOUS CHECKS TRAINS YOUR EYE. The lines you reject now are the lines you see at once in a later game. `[C5 L14]`
-7. PUT MATE THREATS BEFORE CAPTURES (HEISMAN). Dan Heisman's order in Novice Nook is checks, threats of mate, captures, then other threats. `[C5 L14]`
-8. THE LIST IS SHORTER THAN THE POSITION. Checks, attacks on the queen and captures cover most of the winning moves. `[C5 L42]`
-9. THE SURVEY COMES FIRST AND THE LIST SECOND. The faults tell you which forcing moves are worth the time. `[C5 L42]`
-10. AN ATTACK ON THE QUEEN IS A FORCING MOVE. She must move, and the move often costs her a square or a tempo. `[C5 L42]`
-11. THE PAWN STRUCTURE TELLS YOU WHERE THE ATTACK GOES. Split pawns leave more squares to attack than a solid chain. `[C5 L42]`
-12. YOUR OWN PIN IS A DOWNSIDE TOO. Check what your move unguards before you play it. `[C5 L42]`
-13. A DEFLECTION THEN A FORK IS ONE COMBINATION. The deflection removes the guard, and the fork collects. `[C5 L42]`
-14. THE DEFENDER MUST HAVE NO TIME TO REPAIR. Count his checks and his defensive moves before you commit. `[C5 L42]`
-15. FORCING MOVES AND SACRIFICES ARE THE COMMON PAIR. Most combinations use one or both of them. `[C5 L56]`
-16. A SACRIFICE THAT ALSO FORCES COSTS HIM A MOVE. He must answer, and your other pieces go to work. `[C5 L56]`
-17. THE PAWN IS OFTEN ENOUGH. A pawn sacrifice can open a file or a diagonal for the heavy pieces. `[C5 L56]`
-18. THE SACRIFICE MUST HAVE A JOB. Open a line, remove a guard or take a square. Flash alone wins nothing. `[C5 L56]`
-19. WITHOUT THE SACRIFICE THE ATTACK IS SLOW. Normal moves let him bring a defender to the key square. `[C5 L56]`
-20. THE PAY-OFF COMES IN CHECKS. When the sacrifice works, every following move is a check. `[C5 L56]`
-21. THE LAST MOVE IS OFTEN THE QUIET ONE. The mate arrives after the checks have taken every square. `[C5 L56]`
-22. A FORCING MOVE HAS A COST. It releases the tension, and it can help him finish his development. `[C5 L64]`
-23. AWARENESS IS NOT THE SAME AS A MOVE. You calculate the forcing moves to know the position, but you need not play them. `[C5 L64]`
-24. A TRADE CAN GIVE HIM THE BISHOP PAIR. Two bishops without a counterpart are strong in the long game. `[C5 L64]`
-25. KEEP THE TENSION WHEN HE HAS NO WEAKNESS. A waiting move improves your position and keeps his problems alive. `[C5 L64]`
-26. FORCING MOVES ARE FOR THE MOMENT OF HIS MISTAKE. They take the chances he gives you. `[C5 L64]`
-27. A SERIES OF SMALL TRADES USUALLY ENDS IN A DRAW. Nothing is left on the board to play with. `[C5 L64]`
-28. PATIENCE NEEDS A PLAN. Say what you will do while you wait, or the wait is only a waste of time. `[C5 L64]`
-29. A MOVE IS FORCING WHEN THE OPPONENT MUST ANSWER IT BEFORE ANYTHING ELSE. Only three kinds qualify: a check, a capture, and a threat that loses material or mates if it is ignored. `[C3 L2]`
-30. LOOK FOR THE THREE IN THAT ORDER, THEN CHOOSE. A check you never listed is a move you never considered, and the list costs under a minute. `[C3 L2]`
-31. A CHECK IS FORCING BY LAW: the king moves, a piece blocks, or the checking piece is taken. Count those three replies before you call a check good. `[C3 L2]`
-32. A CAPTURE IS FORCING ONLY WHEN THE RECAPTURE IS BAD. Count the material left after the recapture, not the material the capture wins. `[C3 L2]`
-33. A THREAT IS FORCING WHEN EVERY REPLY LOSES THE SAME AMOUNT. Count the replies and the loss in each; a threat with one good answer is a question, not a forcing move. `[C3 L2]`
-34. TWO CHECKS ONE SQUARE APART ARE NOT EQUAL. Prefer the one that leaves the opponent fewer legal replies, and count them rather than trusting the one that looks more violent. `[C3 L2]`
-35. LEGALITY IS THE FLOOR. A move is a candidate because the rules allow it and for no other reason; whether it is sound is a separate question with a separate test. `[C3 L5]`
-36. FORCING IS NOT SOUND. A check, a capture or a threat narrows the opponent's replies without making any of them bad, so the forcing nature of a move says nothing about its result. `[C3 L5]`
-37. EVERY CANDIDATE HAS ONE REPLY THAT MATTERS, the opponent's most forcing answer, and that is the reply to check first, before the likely one. `[C3 L5]`
-38. A TACTIC THAT WORKS HAS A COUNT: material at the end of the sequence or mate at the end of it. A tactic without a count is a hope. `[C3 L5]`
-39. THE QUIET MOVE IS ALSO A CANDIDATE. A move that neither checks nor captures can be the tactic, because it takes away a defender or a square, and forcing and strong are different measures. `[C3 L5]`
-40. WHEN THE COUNT COMES OUT LEVEL the move is a trade, and it should be judged as a trade, by the position it leaves, not by how it looked while it was being played. `[C3 L5]`
-41. 9.Nxe4 was a mistake, and the lecture says 9.Qb3 left White a small edge. `[C6 L126]`
-42. 9...dxe4 10.Rxc7 10...Bc8 11.Bb5 puts pressure on d7, and the lecture says the position is uncomfortable for Black. `[C6 L126]`
-43. 11...exf3 was an inaccuracy; 11...Qd8 got rid of the pin and attacked the rook, with Black the exchange up. `[C6 L126]`
-44. 12.Qxf3 hits the rook, and 12...Qd6 was the big mistake: 12...Qd8 kept the balance. `[C6 L126]`
-45. 13.Qc6 is the forcing move: 13...Qb4 14.Qxa8 14...Ba6 hits the queen and the bishop. `[C6 L126]`
-46. 15.Qxf8+ 15...Nxf8 gives two rooks for the queen and a solid structure. `[C6 L126]`
-47. Bxa6 Rxa7 Bc4 and h4 leave White winning, and the lecture says Black resigned after the passed pawn reached e6. `[C6 L126]`
-48. A forcing move limits the opponent's replies. A quiet move leaves the opponent free to be resourceful, and that freedom is the risk. `[C8 L10]`
-49. Use one order: checks, then captures, then major threats. "Major threats" is wider than "attacks": it includes mate in one or two and an attack on the queen. `[C8 L10]`
-50. A quiet move is often the missing ingredient. It can cage the king or prepare the check that wins, so the search does not stop at forcing moves. `[C8 L10]`
-51. Match the opening to your state. When you are tired, play solid pawn-based systems; when you are sharp, play open tactical positions. `[C8 L10]`
-52. Calculation is a tool, not the whole game. Build the position first, and let the combination be the last step. `[C8 L10]`
-53. When you are winning, keep the game simple. When you are losing, make it complex and force the opponent to calculate. `[C8 L10]`
-54. Three checks were on the list, and two were dropped at once, because nothing followed. `[C8 L75]`
-55. The queen check on c2 was kept. It forced the king to a1, a square with few exits. `[C8 L75]`
-56. From a1 the rook capture on a3 became a check. The pawn had to take, and the pawn move opened the a-file. `[C8 L75]`
-57. The queen then mated on a2. The first check was the step that made the sacrifice possible. `[C8 L75]`
-58. So a check can be a preparation. Its value is the square the king goes to. `[C8 L75]`
-59. Name the king's square after the first check, then look for the next forcing move from there. `[C8 L75]`
+## Forcing is not sound: the count, the quiet move and the cost
 
-## Process: how to apply it
+2. Legality is the floor: a move is a candidate because the rules allow it; whether it is sound is a separate question with a separate test. Forcing is not sound: a check, capture or threat narrows his replies without making any of them bad, so its forcing nature says nothing about its result. Every candidate has one reply that matters, his most forcing answer, to check before the likely one; before a check ask what the reply captures and what the board looks like after, since a check is a move, not an argument. A working tactic has a count, material or mate at the end of the sequence; without one it is a hope, and when the pattern is familiar still count, because the pattern names the candidate and the count is the proof. When the count comes out level the move is a trade, judged by the position it leaves. The quiet move is also a candidate and often the missing ingredient: a move that neither checks nor captures can be the tactic by taking a defender or a square, caging the king or preparing the winning check (a quiet move taking the king's squares is a forcing idea too; forcing and strong are different measures), so when every forcing move fails, look for the quiet move in the same position before giving up the idea. A forcing move also has a cost: it releases tension and can help him finish developing, and a trade can give him the bishop pair (do not trade bishop for knight without reason, and not when it helps his pair). Awareness is not a move: calculate the forcing moves to know the position, but you need not play them; list them, ask what each gives him, and if the answer is a better position keep it in reserve and improve your worst piece with a quiet move. Keep the tension when he has no weakness (when his position is sound improve your pieces; when it is tense let him move first; when he is short of time keep it), because forcing moves are for the moment of his mistake: strike when he makes a real weakness. A series of small trades usually ends in a draw, and patience needs a plan: say what you will do while you wait. Calculation is a tool, not the whole game: build the position first and let the combination be the last step; with a better position improve a piece rather than force. Match the opening to your state: tired, play solid pawn-based systems and a simple structure; sharp, open tactical positions. When winning keep it simple and add no risk for beauty; when losing make it complex and force him to calculate. Limits: the test must be run honestly in both directions in the position in front of you: the lecture's bishop move wins because the queen is dragged off the blockade of the e6 pawn, while the same bishop on a3 without that pawn is a bad square and a lost tempo (the reason transfers, the square does not); waiting has a limit, and if his position improves each move the forcing move is right even at a cost; and a player who seeks a combination every move stops building, over-forcing in a quiet position gives targets, the climb comes first and the knockout when the advantage exists, and in a level position the slow improving move is often strongest. `[C3 L5, C5 L64, C8 L10]`
 
-1. Survey his faults, especially his pawn gaps and his loose queen. `[C5 L42]`
-2. List the checks, the queen attacks and the captures in that order. `[C5 L42]`
-3. Choose the one that removes a guard or takes a square. `[C5 L42]`
-4. Check his defensive resource, then play. `[C5 L42]`
-5. Find the square where his king is weakest. `[C5 L56]`
-6. Name the piece that guards it, and the line you must open. `[C5 L56]`
-7. Give the cheapest piece that opens the line with a threat. `[C5 L56]`
-8. Continue with checks until the mate. `[C5 L56]`
-9. List the forcing moves, then ask what each one gives him. `[C5 L64]`
-10. If the answer is a better position, keep the move in reserve. `[C5 L64]`
-11. Improve your worst piece with a quiet move instead. `[C5 L64]`
-12. Strike when he makes a real weakness. `[C5 L64]`
-13. Check your forcing moves before you take a quiet one. `[C6 L126]`
-14. Take the pawn on f8, not on a7. `[C6 L126]`
-15. Keep the rook on the seventh rank. `[C6 L126]`
-16. Push the passed pawn when his pieces are tied down. `[C6 L126]`
-17. Use the bishop pair on the long diagonal. `[C6 L126]`
-18. List the checks, then the captures, then the major threats. `[C8 L10]`
-19. Play each forcing line and count the opponent's replies. `[C8 L10]`
-20. Look at every check, even the ones that look foolish. `[C8 L10]`
-21. If a line needs one more move, name the quiet move that supplies it. `[C8 L10]`
-22. If nothing forcing wins, improve your worst piece instead. `[C8 L10]`
-23. Watch the clock: a long list costs time, so keep the list short in a fast game. `[C8 L10]`
-24. List the checks and drop the ones that gain nothing. `[C8 L75]`
-25. Play the check and name the king's square. `[C8 L75]`
-26. Find the forcing move that the new square allows. `[C8 L75]`
-27. Count the replies to it. `[C8 L75]`
-28. Mate on the opened line. `[C8 L75]`
-29. Compare with the other checks. `[C8 L75]`
+## The sacrifice with a job (course 5, lecture 56)
 
-## Tips
+3. Forcing moves and sacrifices are the common pair in most combinations. A sacrifice that also forces costs him a move: he must answer while your other pieces go to work, and without it the attack is slow, since normal moves let him bring a defender to the key square. The sacrifice must have a job: open a line, remove a guard or take a square; flash alone wins nothing and a sacrifice with no job is a blunder, so ask what it opens. Often a pawn is enough, opening a file or diagonal for the heavy pieces (when a pawn blocks your bishop, give the pawn; when the h-file is closed, open it with a sacrifice; when two rooks can join, one may be given). Method: find the square where his king is weakest, name the piece guarding it and the line you must open, give the cheapest piece that opens it with a threat, and continue with checks to mate: the pay-off comes in checks, every following move a check (count them after the sacrifice), and the last move is often the quiet one, the mate arriving after the checks took every square (when the checks run out, look for the quiet mate). Limit: a sacrifice that works only if he blunders is not a combination: check his best reply first. `[C5 L56]`
 
-1. Note the split pawns; each gap is an attacking square. `[C5 L42]`
-2. Attack the queen before the king when the king is safe. `[C5 L42]`
-3. Check your own pinned pawn before you move it. `[C5 L42]`
-4. Ask what the sacrificed piece opens. `[C5 L56]`
-5. Count the checks after the sacrifice. `[C5 L56]`
-6. A sacrifice with no job is a blunder. `[C5 L56]`
-7. Ask what your forcing move gives him. `[C5 L64]`
-8. Do not trade a bishop for a knight without a reason. `[C5 L64]`
-9. Keep the tension until he makes a weakness. `[C5 L64]`
-10. 9.Nxe4 was the mistake; 9.Qb3 was better, says the lecture. `[C6 L126]`
-11. 11...Qd8 was the right move and 11...exf3 was not. `[C6 L126]`
-12. 13.Qc6 works because the queen hits a8 and d7 at the same time. `[C6 L126]`
-13. 18.Qxf8+ was stronger than 18.Qxa7, which lets 18...Qxb5. `[C6 L126]`
-14. A win is a win. Take the short line, not the beautiful one. `[C8 L10]`
-15. A quiet move that takes the king's squares is a forcing idea too. `[C8 L10]`
-16. Say the threat in one sentence: mate in one, mate in two, or the queen. `[C8 L10]`
-17. When you are winning, do not add risk for beauty. `[C8 L10]`
-18. The first check can be only a preparation. `[C8 L75]`
-19. A king in the corner has one file and one rank. `[C8 L75]`
-20. A pawn that must take opens a line. `[C8 L75]`
-21. Name the king's square after every check. `[C8 L75]`
+## A check as preparation: name the king's square (course 8, lecture 75)
 
-## When to use it
+4. Three checks were listed and two dropped at once because nothing followed (drop a check that gains nothing). The queen check on c2 was kept: it forced the king to a1, a corner square with one file and one rank and few exits; from there the rook capture on a3 became a check, the pawn had to take and opened the a-file (a pawn that must take opens a line), and the queen mated on a2. The first check was the step that made the sacrifice possible: a check can be a preparation whose value is the square the king goes to, so play it, name the king's square after every check, find the forcing move the new square allows, count the replies, mate on the opened line (with the king on one square, mate there) and compare with the other checks. Limit: a check driving the king to a corner can also give it a safe square, and then the sacrifice is a loss; the line shown is a forced mate. `[C8 L75]`
 
-1. When you start a calculation, write down every check first. `[C5 L14]`
-2. When a check can be blocked or taken, look for the double check instead. `[C5 L14]`
-3. When you find a fork, ask whether a mate threat does more. `[C5 L14]`
-4. When the checks run out, go to the captures and then the threats. `[C5 L14]`
-5. When his queen stands in the centre, look for the rook move that hits her. `[C5 L42]`
-6. When your pawn is pinned, do not push it without a reason. `[C5 L42]`
-7. When a piece guards two squares, attack both. `[C5 L42]`
-8. When his defence has a check of its own, count it first. `[C5 L42]`
-9. When the h-file is closed, open it with a sacrifice. `[C5 L56]`
-10. When a pawn blocks your bishop, give the pawn. `[C5 L56]`
-11. When two rooks can join, one may be given. `[C5 L56]`
-12. When the checks run out, look for the quiet mate. `[C5 L56]`
-13. When his position is sound, improve your own pieces. `[C5 L64]`
-14. When a trade helps his bishop pair, do not take. `[C5 L64]`
-15. When the position is tense, let him move first. `[C5 L64]`
-16. When he is under time pressure, keep the tension. `[C5 L64]`
-17. Before any quiet move, list your checks, then your captures, then your threats; play from the list, not from the pattern you saw first. `[C3 L2]`
-18. When a check has three replies, count them; if more than one is playable, it is a question and the forcing move you want is elsewhere. `[C3 L2]`
-19. When a capture and a check both exist, compare the opponent's legal replies after each, not the material each one wins. `[C3 L2]`
-20. Before the second forcing move, count material and the opponent's replies at the end of the sequence; if that count is worse than now, stop. `[C3 L2]`
-21. Before a check, ask what the reply captures and what the board looks like afterwards; the check is a move, not an argument. `[C3 L5]`
-22. When the pattern is familiar, still count: the pattern names the candidate, the count is the proof. `[C3 L5]`
-23. When every forcing move fails, look for the quiet move in the same position before giving up the idea. `[C3 L5]`
-24. When a sequence ends level in material, judge the resulting position. `[C3 L5]`
-25. When his queen can be pinned on the seventh rank. `[C6 L126]`
-26. When two rooks are worth more than the queen. `[C6 L126]`
-27. When his king cannot reach the passed pawn. `[C6 L126]`
-28. You see many checks: list them all and take the shortest win. `[C8 L10]`
-29. Your position is better: improve a piece, do not force. `[C8 L10]`
-30. You are worse: make the position complicated. `[C8 L10]`
-31. You feel tired: choose a solid opening and a simple pawn structure. `[C8 L10]`
-32. One check drives the king to a corner: look for the next check. `[C8 L75]`
-33. A pawn must take: use the opened file. `[C8 L75]`
-34. Nothing follows a check: drop it. `[C8 L75]`
-35. The king has one square: mate there. `[C8 L75]`
+## Forcing moves that must each be best: two rooks for the queen (course 6, lecture 126)
 
-## Limits, exceptions and contrary cases
-
-1. The order is a way to spend your time, not a proof of strength. A quiet move can win when every check fails, so leave the list and look again when the forcing moves are empty. `[C5 L14]`
-2. The list can hide the best move. Sometimes the quiet move that takes a square beats every check; the list is a filter, not the whole search. `[C5 L42]`
-3. A sacrifice that only works if he blunders is not a combination. Check his best reply before you play it. `[C5 L56]`
-4. Waiting has a limit. If his position is getting better each move, the forcing move is right, even when it costs something. `[C5 L64]`
-5. Forcing is a property of the reply, not of the move. A check that hands the opponent his only escape square is weaker than a quiet threat, and a capture that opens a file for the opponent's rook spends the tempo it just won. In the second game below the capture-check makes the queen take, and the check after it leaves exactly one legal reply, 32.Ke2, into the square the queen has just vacated. `[C3 L2]`
-6. The test is a count in the position in front of you, and it has to be run honestly in both directions. The bishop move below wins because the queen is dragged off the blockade of the e6 pawn; put the same bishop on a3 without that pawn and the move is a bishop on a bad square and a lost tempo. The reason transfers, the square does not. `[C3 L5]`
-7. Forcing moves are strong only while each one is the best move. If the queen goes to a7 for the second rook, his queen reaches b5 with mate threats and the game turns. The lecture shows the difference between the two captures. `[C6 L126]`
-8. The order is a guide, not a law. A player who looks for a combination on every move stops building the position, and over-forcing in a quiet position gives the opponent targets. The transcript says this itself: the mountain climb comes first, and the knockout blow comes when the advantage already exists. In a level position the slow improving move is often the strongest. `[C8 L10]`
-9. A check that only drives the king to a corner can also give it a safe square, and the sacrifice may not be needed. The transcript's line is a forced mate. When the corner is safe, the sacrifice is a loss. `[C8 L75]`
+5. 9.Nxe4 was a mistake; 9.Qb3 kept a small edge. 9...dxe4 10.Rxc7 Bc8 11.Bb5 pressed d7 and left Black uncomfortable; 11...exf3 was an inaccuracy, while 11...Qd8 broke the pin and attacked the rook with Black the exchange up. 12.Qxf3 hit the rook and 12...Qd6 was the big mistake (12...Qd8 kept the balance). 13.Qc6 is the forcing move, working because the queen hits a8 and d7 at once (use it when his queen can be pinned on the seventh): 13...Qb4 14.Qxa8 Ba6 hits queen and bishop, and 15.Qxf8+ Nxf8 gives two rooks for the queen with a solid structure, two rooks being worth more here. Take on f8, not a7 (18.Qxf8+ was stronger than 18.Qxa7, which allows 18...Qxb5); then Bxa6 Rxa7 Bc4 and h4 leave White winning: keep the rook on the seventh, use the bishop pair on the long diagonal, push the passed pawn when his pieces are tied and his king cannot reach it, and Black resigned when it reached e6. Check your forcing moves before you take a quiet one. Limit: forcing moves are strong only while each is the best move: if the queen goes to a7 for the second rook, his queen reaches b5 with mate threats and the game turns. `[C6 L126]`
 
 ## Examples
 

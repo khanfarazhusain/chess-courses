@@ -8,324 +8,57 @@
 
 **Merges 12 source lessons:** C1 L76 *The Skewer: The Pin Turned Around*; C12 L14 *The Skewer: The Valuable Piece Runs First*; C12 L15 *Absolute And Relative Skewers*; C12 L16 *Skewers That Win Material*; C12 L17 *A Pin Makes The Skewer Work*; C12 L18 *Prepare The Skewer First*; C12 L19 *A Skewer That Traps The Queen*; C12 L20 *Test: Eight Positions With A Skewer*; C5 L111 *The Skewer*; C5 L112 *The Absolute Skewer*; C5 L113 *The Relative Skewer*; C8 L356 *The Bishop Capture On G5*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A skewer attacks the more valuable piece first. `[C1 L76]`
-- The check is the standard form. `[C1 L76]`
-- The conditions are strict. `[C1 L76]`
-- The usual delivery is a lure. `[C1 L76]`
-- The defender's answers. `[C1 L76]`
-- The material is the point. `[C1 L76]`
-- Force the alignment. `[C1 L76]`
-- A skewer and a pin are the same line, seen from the other end. `[C12 L14]`
-- The order of value decides the name. `[C12 L14]`
-- In a pin the piece in front may not move. `[C12 L14]`
-- In a skewer the piece in front must move. `[C12 L14]`
-- The gain is the piece behind. `[C12 L14]`
-- Two pieces on one diagonal are enough. `[C12 L14]`
-- A skewer can begin with a check. `[C12 L15]`
-- That one is called absolute. `[C12 L15]`
-- A skewer without a check is called relative. `[C12 L15]`
-- The two names do not change the move. `[C12 L15]`
-- The name is not worth memorising. `[C12 L15]`
-- The check version is the stronger one. `[C12 L15]`
-- Look for the check first. `[C12 L16]`
-- A skewer does not need a check. `[C12 L16]`
-- The front piece must have no good move. `[C12 L16]`
-- Find the defence and the square that stops it. `[C12 L16]`
-- Rooks skewer too. `[C12 L16]`
-- The queen skewers on every line. `[C12 L16]`
-- Take the bigger prize on the same line. `[C12 L16]`
-- A skewer often needs a pin to work. `[C12 L17]`
-- A pinned piece still looks like a guard. `[C12 L17]`
-- The pin may hold a piece against a rook, not a king. `[C12 L17]`
-- The pin can cover the square your rook needs. `[C12 L17]`
-- Name the square, then the guards. `[C12 L17]`
-- One pin can win two pieces. `[C12 L17]`
-- Sometimes the skewer line is not ready. `[C12 L18]`
-- Give material to open the line. `[C12 L18]`
-- A capture opens the line too. `[C12 L18]`
-- The first move may look bad on its own. `[C12 L18]`
-- The defender of the piece behind must go. `[C12 L18]`
-- Lure the piece to the square you want. `[C12 L18]`
-- A skewer can be the whole plan. `[C12 L19]`
-- The piece that checks is the piece that skewers. `[C12 L19]`
-- Take the queen's squares one by one. `[C12 L19]`
-- A small pawn guards a big square. `[C12 L19]`
-- When the queen has no square, the skewer finishes the job. `[C12 L19]`
-- A trapped piece is as good as a won piece. `[C12 L19]`
-- Two moves can take the same pawn and only one is safe. `[C12 L20]`
-- A pawn is not safe when the king must take it back. `[C12 L20]`
-- Promote with a check. `[C12 L20]`
-- A fork can set up the skewer. `[C12 L20]`
-- Your own piece can block your line. `[C12 L20]`
-- Your own rook can block your pawn. `[C12 L20]`
-- A small bishop move can take the last square. `[C12 L20]`
-- A skewer is a pin in reverse. `[C5 L111]`
-- The king makes it absolute. `[C5 L111]`
-- It is a way of eating material. `[C5 L111]`
-- The line must be clear. `[C5 L111]`
-- The check comes first. `[C5 L111]`
-- The piece behind is the prize. `[C5 L111]`
-- Look for the pattern in your lines. `[C5 L111]`
-- A harmeless check becomes a decisive one. `[C5 L112]`
-- The move needs no sacrifice. `[C5 L112]`
-- Check every capture as well as every check. `[C5 L112]`
-- Two skewers in one position are possible. `[C5 L112]`
-- The king must have no escape. `[C5 L112]`
-- This is a visual pattern. `[C5 L112]`
-- A piece in front need not move. `[C5 L113]`
-- He may ignore the skewer. `[C5 L113]`
-- The weakness of his last move is the tool. `[C5 L113]`
-- The skewer can be secured by a move first. `[C5 L113]`
-- The pin and the skewer meet here. `[C5 L113]`
-- The line must stay open. `[C5 L113]`
+## What a skewer is
 
-## The concept, point by point
+1. A skewer and a pin are the same line seen from the other end: two enemy pieces stand on one straight line and your bishop, rook or queen attacks from the far end. The order of value decides the name. In a pin the cheap piece stands in front and may not move, held because the piece behind is worth more; in a skewer - a pin in reverse - the more valuable piece stands in front, is attacked first and must move, and the less valuable piece behind it on the same line is lost. A pin freezes the front piece; a skewer chases it away. If the two terms confuse you, drop them and look for the shape. `[C12 L14, C1 L76, C5 L111, C12 L15]`
+2. The gain is the piece behind - it is a way of eating material: think of a barbecue skewer and take the piece behind, not the king. The queen in front is not won, she runs; the rook that stood behind her is the prize. X-ray: the piece behind the front piece is the target, so count through, not up to. Two pieces on one line are enough - you need no second attacker and no count of defenders, because the front piece has to leave; it may even be defended, and that does not stop it from having to move. The pattern needs two pieces on the line, though: a skewer with nothing behind the front piece is just a check. `[C12 L14, C5 L111, C1 L76]`
+3. With the king in front, a skewer begins with a check and the line runs through the king. That one is absolute: the check must be answered, the king leaves the line and the piece behind cannot be saved. A skewer without check is relative: the piece in front is a queen, rook or bishop and moves because it is attacked. The two names do not change the move - both are one line with the more valuable piece in front and a piece to win behind - and the transcript says the name is not worth memorising: a skewer is a skewer; learn the shape, not the term. `[C12 L15, C5 L111, C5 L112]`
+4. The check is the standard and the stronger form, so look for it first. You check the king, the king must move, and the rook or queen behind it on the file, rank or diagonal falls on the next move; the king has to answer, so the enemy cannot block the line or defend the piece behind in comfort, and a skewer with check cannot be answered by a defence - when it is a check, play it at once. A skewer is the cleanest way to win a rook for a check, and it appears most often in the endgame, when the king is the only piece that can be checked. The cheapest skewer is a check on a line that also holds a rook or queen - count the value behind the king before you play it. `[C1 L76, C12 L15, C12 L16, C5 L111]`
+5. A skewer does not need a check: a bishop that attacks a queen attacks the piece behind her as well, because one line carries both. With a queen in front the skewer is only relative - she need not move, and he may ignore it; then the piece behind falls. The piece behind is still a prize, since she cannot save it without a move of her own. When a queen in front of a rook can be attacked without check, the quiet type wins the same piece; when his queen and rook share a file, attack along it. `[C12 L16, C5 L113, C12 L15]`
+6. Any line piece skewers: rooks skewer too - a rook check on an open file wins the piece behind the king, and a rook on a file wins the piece behind a queen - and a bishop needs a diagonal and a rook a file or rank, while the queen skewers on every line. `[C12 L16]`
 
-1. A SKEWER ATTACKS THE MORE VALUABLE PIECE FIRST. It must move, and the less valuable piece behind it on the same line is lost. A pin freezes the front piece; a skewer chases it away (L30 [→U030]). `[C1 L76]`
-2. THE CHECK IS THE STANDARD FORM: you check the king, the king must move, and the rook or queen that stood behind it on the file, rank or diagonal falls on the next move (L9 [→U010]). `[C1 L76]`
-3. THE CONDITIONS ARE STRICT: both pieces on one line, the front one forced to move, and no way for him to interpose or block between them (L19 [→U022]). `[C1 L76]`
-4. THE USUAL DELIVERY IS A LURE: the defender ends up on the line because something forced him there - a check, a capture, a sacrifice that had to be taken (L38 [→U045], L41 [→U155]). `[C1 L76]`
-5. THE DEFENDER'S ANSWERS: block the line, move the front piece WITH a threat, counter-check, or give the back piece away for something better (L63 [→U196], L34 [→U229]). `[C1 L76]`
-6. THE MATERIAL IS THE POINT: a skewer is the cleanest way to win a rook for a check, and it appears most often in the endgame, when the king is the only piece that can be checked (L60 [→U218], L61 [→U206]). `[C1 L76]`
-7. KING AND ROOK ON ONE LINE is a skewer waiting to happen: keep them apart in the endgame (L60 [→U218]). `[C1 L76]`
-8. LOOK ALONG a1-h8 AND h1-a8 when your queen and rook share a diagonal with his bishop (L57 [→U145]). `[C1 L76]`
-9. FORCE THE ALIGNMENT: a check or a sacrifice can push his king onto the line (L73 [→U039]). `[C1 L76]`
-10. X-RAY: the piece behind the front piece is the target. Count through, not up to (L80 [→U036]). `[C1 L76]`
-11. A SKEWER AND A PIN ARE THE SAME LINE, SEEN FROM THE OTHER END. Two enemy pieces stand on one straight line, and your bishop, rook or queen attacks from the far end of that line. `[C12 L14]`
-12. THE ORDER OF VALUE DECIDES THE NAME. In a pin the cheap piece stands in front. In a skewer the more valuable piece stands in front. `[C12 L14]`
-13. IN A PIN THE PIECE IN FRONT MAY NOT MOVE. It is held because the piece behind it is worth more. That is the pin the last section taught. `[C12 L14]`
-14. IN A SKEWER THE PIECE IN FRONT MUST MOVE. The queen in front cannot stay on the line, and her move leaves the rook behind her to be taken. `[C12 L14]`
-15. THE GAIN IS THE PIECE BEHIND. The queen is not won; she runs. The rook that stood behind her is the prize. `[C12 L14]`
-16. TWO PIECES ON ONE DIAGONAL ARE ENOUGH. You need no second attacker and no count of defenders, because the front piece has to leave. `[C12 L14]`
-17. A SKEWER CAN BEGIN WITH A CHECK. Then the piece in front is the enemy king, and the line runs through the king. `[C12 L15]`
-18. THAT ONE IS CALLED ABSOLUTE. The check must be answered, the king leaves the line, and the piece behind it is taken. `[C12 L15]`
-19. A SKEWER WITHOUT A CHECK IS CALLED RELATIVE. The piece in front is a queen, a rook or a bishop; it moves because it is attacked. `[C12 L15]`
-20. THE TWO NAMES DO NOT CHANGE THE MOVE. Both are one line with the more valuable piece in front and a piece to win behind it. `[C12 L15]`
-21. THE NAME IS NOT WORTH MEMORISING. The transcript says so itself: a skewer is a skewer. Learn the shape of the line, not the term. `[C12 L15]`
-22. THE CHECK VERSION IS THE STRONGER ONE. The king has to answer, so the enemy cannot block the line or defend the piece behind in comfort. `[C12 L15]`
-23. LOOK FOR THE CHECK FIRST. A check drives the enemy king off the line, and what stood behind the king is left to be taken. `[C12 L16]`
-24. A SKEWER DOES NOT NEED A CHECK. A bishop that attacks a queen attacks the piece behind her as well, because one line carries both. `[C12 L16]`
-25. THE FRONT PIECE MUST HAVE NO GOOD MOVE. If the piece in front can step aside, only the piece behind is won, and that must be worth more. `[C12 L16]`
-26. FIND THE DEFENCE AND THE SQUARE THAT STOPS IT. In the third board the rook would defend the bishop from f4, and the pawn g3 guards f4. `[C12 L16]`
-27. ROOKS SKEWER TOO. A rook check on an open file wins the piece behind the king, and a rook on a file wins the piece behind a queen. `[C12 L16]`
-28. THE QUEEN SKEWERS ON EVERY LINE. A bishop needs a diagonal and a rook a file or rank; the queen takes any of them. `[C12 L16]`
-29. TAKE THE BIGGER PRIZE ON THE SAME LINE. In the last board two moves win a bishop, and the check on f7 wins the queen behind the king instead. `[C12 L16]`
-30. A SKEWER OFTEN NEEDS A PIN TO WORK. Your attacker must stand on a square the enemy cannot use, and a pinned guard cannot use that square. `[C12 L17]`
-31. A PINNED PIECE STILL LOOKS LIKE A GUARD. The knight e7 covers d5 on the board, but it may not move, so d5 is free for the bishop. `[C12 L17]`
-32. THE PIN MAY HOLD A PIECE AGAINST A ROOK, NOT A KING. A knight pinned to a rook is as unable to move as one pinned to a king. `[C12 L17]`
-33. THE PIN CAN COVER THE SQUARE YOUR ROOK NEEDS. The bishop f4 would take on c1; it is pinned on the f-file, so c1 is safe for the rook. `[C12 L17]`
-34. NAME THE SQUARE, THEN THE GUARDS. Find the square your attacker needs and list the pieces that guard it; then look for the pin that removes one. `[C12 L17]`
-35. ONE PIN CAN WIN TWO PIECES. A queen on the file of a queen attacks her and the bishop behind her, and the pinned bishop cannot answer. `[C12 L17]`
-36. SOMETIMES THE SKEWER LINE IS NOT READY. The square your bishop needs is covered by an enemy piece, so the first task is to open the line. `[C12 L18]`
-37. GIVE MATERIAL TO OPEN THE LINE. In the first board white hands over a rook for a bishop; the skewer that follows wins the rook back. `[C12 L18]`
-38. A CAPTURE OPENS THE LINE TOO. The rook takes the knight d6, the king takes the rook, and the bishop reaches f8 with a check. `[C12 L18]`
-39. THE FIRST MOVE MAY LOOK BAD ON ITS OWN. Count the whole line, not the first move. `[C12 L18]`
-40. THE DEFENDER OF THE PIECE BEHIND MUST GO. The rook d2 guards the queen d7, so the check from h7 wins nothing until that guard is gone. `[C12 L18]`
-41. LURE THE PIECE TO THE SQUARE YOU WANT. That is a decoy: the rook on c7 makes the queen go to c7, and the check on h7 then wins her. `[C12 L18]`
-42. A SKEWER CAN BE THE WHOLE PLAN. One rook move, 1. Ra8, attacks the queen and lines her up with her own king on every square she runs to. `[C12 L19]`
-43. THE PIECE THAT CHECKS IS THE PIECE THAT SKEWERS. The bishop on f3 checks the king c6 and looks through it at the queen behind. `[C12 L19]`
-44. TAKE THE QUEEN'S SQUARES ONE BY ONE. You do not need to see the whole net at once; name each square and the move that wins her there. `[C12 L19]`
-45. A SMALL PAWN GUARDS A BIG SQUARE. The pawn c2 takes b3 from the queen, and the pawn g2 guards the bishop f3 that pins her. `[C12 L19]`
-46. WHEN THE QUEEN HAS NO SQUARE, THE SKEWER FINISHES THE JOB. Her last move puts her in front of her own king. `[C12 L19]`
-47. A TRAPPED PIECE IS AS GOOD AS A WON PIECE. The bishop on g6 leaves the queen h7 with nothing, and she has to give herself up. `[C12 L19]`
-48. TWO MOVES CAN TAKE THE SAME PAWN AND ONLY ONE IS SAFE. The one that steps onto a line with your own bishop behind it is the blunder. `[C12 L20]`
-49. A PAWN IS NOT SAFE WHEN THE KING MUST TAKE IT BACK. The king lands in front of its own rook or bishop, and the skewer collects it. `[C12 L20]`
-50. PROMOTE WITH A CHECK. A pawn that promotes with tempo takes the move the enemy needs for his own pawn. `[C12 L20]`
-51. A FORK CAN SET UP THE SKEWER. A pawn attacks two pieces, and the queen that takes it becomes the piece in front of your bishop. `[C12 L20]`
-52. YOUR OWN PIECE CAN BLOCK YOUR LINE. The queen on c2 stood in front of the bishop b1; she leaves with a check, and the bishop is free. `[C12 L20]`
-53. YOUR OWN ROOK CAN BLOCK YOUR PAWN. Move it along the rank it still controls, and the pawn has its square. `[C12 L20]`
-54. A SMALL BISHOP MOVE CAN TAKE THE LAST SQUARE. On a2 or on g6, the bishop either skewers two knights or traps a queen. `[C12 L20]`
-55. A SKEWER IS A PIN IN REVERSE. The valuable piece is in front and it must move. `[C5 L111]`
-56. THE KING MAKES IT ABSOLUTE. When the king is in front, it has to go. `[C5 L111]`
-57. IT IS A WAY OF EATING MATERIAL. Think of a barbecue skewer and take the piece behind. `[C5 L111]`
-58. THE LINE MUST BE CLEAR. One piece in the way stops the idea. `[C5 L111]`
-59. THE CHECK COMES FIRST. A skewer with check cannot be answered by a defence. `[C5 L111]`
-60. THE PIECE BEHIND IS THE PRIZE. Count it before you start. `[C5 L111]`
-61. LOOK FOR THE PATTERN IN YOUR LINES. If only I could skewer here, and the move often exists. `[C5 L111]`
-62. THE KING IN FRONT MAKES IT ABSOLUTE. The king must move, and the piece behind cannot be saved. `[C5 L112]`
-63. A HARMELESS CHECK BECOMES A DECISIVE ONE. One small move turns it into a skewer. `[C5 L112]`
-64. THE MOVE NEEDS NO SACRIFICE. Often a quiet bishop move makes the check work. `[C5 L112]`
-65. CHECK EVERY CAPTURE AS WELL AS EVERY CHECK. The capture on the queen is the move that starts it. `[C5 L112]`
-66. TWO SKEWERS IN ONE POSITION ARE POSSIBLE. When the first one wins, look for the second. `[C5 L112]`
-67. THE KING MUST HAVE NO ESCAPE. A flight square in the line kills the idea. `[C5 L112]`
-68. THIS IS A VISUAL PATTERN. Train your eye to see the line before you calculate. `[C5 L112]`
-69. A PIECE IN FRONT NEED NOT MOVE. With a queen in front, the skewer is only relative. `[C5 L113]`
-70. THE PIECE BEHIND IS STILL A PRIZE. She cannot save it without a move of her own. `[C5 L113]`
-71. HE MAY IGNORE THE SKEWER. Then the piece behind falls. `[C5 L113]`
-72. THE WEAKNESS OF HIS LAST MOVE IS THE TOOL. The square he left behind is the square you use. `[C5 L113]`
-73. THE SKEWER CAN BE SECURED BY A MOVE FIRST. A small move makes it absolute. `[C5 L113]`
-74. THE PIN AND THE SKEWER MEET HERE. A pinned piece is disabled, and a skewered piece must give something up. `[C5 L113]`
-75. THE LINE MUST STAY OPEN. One move of your own piece can close it. `[C5 L113]`
-76. Bxg5 fxg5 Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8 wins material. `[C8 L356]`
-77. Bxg5 creates a weakness of the last move. `[C8 L356]`
-78. Qe5 is the follow up. `[C8 L356]`
-79. A capture that creates a weakness is very strong. `[C8 L356]`
-80. The king is in a cage; the checks are forced. `[C8 L356]`
-81. The opponent resigned. `[C8 L356]`
+## Conditions
 
-## Process: how to apply it
+7. The conditions are strict: both pieces on one line, the front one forced to move, and no way for him to interpose or block between them. The line must be clear - one piece in the way stops the idea - so check the squares between them, and when a piece blocks, remove it first; the line must also stay open, since one move of your own piece can close it. `[C1 L76, C5 L111, C5 L112, C5 L113]`
+8. With the king in front, the king must have no escape on the line - a flight square that still guards the piece behind kills the idea. A check is only a skewer when his king has one road: a skewer that gives the king a choice of squares is only a check, so check the whole square before you play it. A harmless check becomes a decisive one with one small move - often a quiet bishop move, with no sacrifice - that takes the other roads away; when a check leaves the king one square, make it a skewer. `[C5 L112]`
+9. Your attacker must be safe: the front piece must not be able to take it. Check that the line is open and that the front piece cannot take your attacker - your attacker should be guarded - and pick the longest diagonal, where the front piece cannot reach your bishop. The front piece must have no good move: if it can step aside with nothing worse, only the piece behind is won, and that must be worth more. Count the piece behind (a knight behind a queen is a poor prize): a skewer pays only when the piece behind is worth more than the move, and a relative skewer only when it is worth more than the time he gains. `[C12 L14, C12 L16, C5 L111, C5 L112, C5 L113]`
+10. The check version fails when the king has a square that still guards the piece behind or can take the checking piece; the quiet version fails when the front piece can be defended and stay where it is, or answers with a counterattack - then the line holds nothing and the move only loses time. Take the piece behind at once, before it is defended again, because the king may come back to defend it. `[C12 L15, C5 L111]`
 
-1. Look for two enemy pieces on one diagonal, file or rank. `[C12 L14]`
-2. Compare their value: for a skewer the more valuable one is in front. `[C12 L14]`
-3. Place your bishop, rook or queen on the far end of the line. `[C12 L14]`
-4. Check that the line is open and that the front piece cannot take your attacker. `[C12 L14]`
-5. When the front piece leaves the line, take the piece behind it. `[C12 L14]`
-6. Find a line that runs through an enemy piece and a second enemy piece behind it. `[C12 L15]`
-7. Put your bishop, rook or queen on the far end of that line. `[C12 L15]`
-8. If the front piece is the king, the move is a check and the line holds. `[C12 L15]`
-9. If the front piece is not the king, check that it cannot stay and cannot take your attacker. `[C12 L15]`
-10. When the front piece leaves, take the piece behind before it is defended again. `[C12 L15]`
-11. Scan for two enemy pieces on one line, one behind the other. `[C12 L16]`
-12. Put the king in front first: a check is the cleanest start. `[C12 L16]`
-13. Place your bishop, rook or queen on the far end of that line. `[C12 L16]`
-14. Check that your attacker is guarded, so the front piece cannot take it. `[C12 L16]`
-15. Look for the defence move that would guard the piece behind, and for the square you control that stops it. `[C12 L16]`
-16. When the front piece leaves the line, take the piece behind, and take the bigger one when two lines offer a prize. `[C12 L16]`
-17. Pick the skewer line and the square your attacker must stand on. `[C12 L17]`
-18. List every enemy piece that guards that square. `[C12 L17]`
-19. Ask which of them is pinned: a pinned guard does not defend. `[C12 L17]`
-20. Count the prize behind the front piece before you move. `[C12 L17]`
-21. Play the move; when the front piece leaves, take the piece behind it. `[C12 L17]`
-22. Compare a rook and a queen on the same square before you commit. `[C12 L17]`
-23. Draw the skewer you want and name the square your attacker needs. `[C12 L18]`
-24. Find what covers that square, or what guards the piece behind. `[C12 L18]`
-25. Look for a first move that takes it away: a capture, a sacrifice, a pin. `[C12 L18]`
-26. Count the material of the whole line, not of the first move. `[C12 L18]`
-27. Play the first move, then the skewer, then take the piece behind. `[C12 L18]`
-28. Find the move that attacks the enemy queen and lines her up with her king. `[C12 L19]`
-29. List the squares the queen can reach after that move. `[C12 L19]`
-30. For each square, name the check or the pin that wins her there. `[C12 L19]`
-31. Take a square away with a small move when you can: a pawn, or a bishop that traps her. `[C12 L19]`
-32. Play the move and follow the branch the enemy chooses. `[C12 L19]`
-33. Find the piece that stands between your attacker and the enemy king. `[C12 L20]`
-34. Look for a move that checks or attacks two pieces, so the enemy must answer at once. `[C12 L20]`
-35. Count what you give and what you take over the whole line. `[C12 L20]`
-36. When your pawn can promote, ask first whether the promotion gives check. `[C12 L20]`
-37. Take the piece behind when the front piece leaves. `[C12 L20]`
-38. In an endgame, count the pieces you hold after the line, not before it. `[C12 L20]`
-39. Find his king and the piece on the same line. `[C5 L111]`
-40. Check that no piece blocks the line. `[C5 L111]`
-41. Give the check that makes the skewer. `[C5 L111]`
-42. Take the piece behind when the king moves. `[C5 L111]`
-43. Find the line from your piece to his king. `[C5 L112]`
-44. Check the squares the king can use. `[C5 L112]`
-45. Play the move that takes them away. `[C5 L112]`
-46. Take the piece behind with the next move. `[C5 L112]`
-47. Find the two pieces on one line. `[C5 L113]`
-48. Check if the front piece must move. `[C5 L113]`
-49. Find the square his last move left undefended. `[C5 L113]`
-50. Take the piece behind when the front one moves. `[C5 L113]`
-51. List captures; note Bxg5 creates a weakness of the last move. `[C8 L356]`
-52. Play Bxg5 fxg5 Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8. `[C8 L356]`
-53. Judge the final position. `[C8 L356]`
-54. Prefer the capture that creates the weakness. `[C8 L356]`
-55. Check every reply is forced. `[C8 L356]`
-56. Verify the gain. `[C8 L356]`
+## Finding and preparing it
 
-## Tips
+11. Look for two of his pieces on one line after every capture: the pieces he has just used to defend something are exactly the ones that line up. Look for the pattern in your own lines - "if only I could skewer here" - and the move often exists; this is a visual pattern, so train your eye to see the line before you calculate. King and rook on one line is a skewer waiting to happen (keep yours apart in the endgame); look along a1-h8 and h1-a8 when your queen and rook share a diagonal with his bishop; and look for the enemy king in the centre, because a rook behind it on the same line is a free piece. `[C1 L76, C5 L111, C5 L112, C12 L15, C12 L14]`
+12. Force the alignment: the usual delivery is a lure - a check, a capture or a sacrifice that had to be taken puts the defender on the line. In endgames use the king as the front piece deliberately: drive him onto a line with checks and take what stands behind. Check every capture as well as every check - the capture on the queen can be the move that starts it - and when the first skewer wins, look for a second; when the first fails, look for another. `[C1 L76, C5 L112]`
+13. The weakness of his last move is the tool: the square he left behind is the square you use, so look at it. A small move first can secure a relative skewer and make it absolute. The pin and the skewer meet here: a pinned piece is disabled, and a skewered piece must give something up. `[C5 L113]`
+14. Find the defence and the square that stops it: look for the defence move that would guard the piece behind (such as Rf4) and for the square you control that stops it - in course 12's third board the rook would defend the bishop from f4, and the pawn on g3 guards f4; without that pawn Black plays Rf4 and keeps the bishop. A skewer pays nothing when the piece in front can take your attacker, so check the guard on your own attacker's square before you move. `[C12 L16, C12 L14]`
+15. Take the bigger prize on the same line: when one board offers a bishop and a queen, compare the prizes first - in the last board two moves win a bishop, and the check on f7 wins the queen behind the king instead. A free pawn is not the move when a knight stands behind the enemy king. `[C12 L16]`
+16. A skewer often needs a pin to work. Your attacker must stand on a square the enemy cannot use, and a pinned guard cannot use it: a pinned piece still looks like a guard (the knight on e7 covers d5 on the board, but it may not move, so d5 is free for the bishop). The pin may hold a piece against a rook, not a king - a knight pinned to a rook is held as firmly as one pinned to a king - and a bishop aimed at the square you want may be pinned on a file, not a diagonal: the bishop on f4 would take on c1, but it is pinned on the f-file, so c1 is safe for the rook. The pin does the work, so your attacker needs no second defender, and one pin can win two pieces - a queen on the file of a queen attacks her and the bishop behind her, and the pinned bishop cannot answer. `[C12 L17]`
+17. Name the square, then the guards: find the square your attacker needs, list every enemy piece that guards it, and ask which is pinned. A pin holds only while the pinned piece has nothing better to do: if it can take your attacker, or a second piece guards the square, the skewer fails and your bishop is lost - in the fourth board the pin runs on the seventh rank, and without the rook on a7 the knight on e7 would take on d5. `[C12 L17]`
+18. Sometimes the skewer line is not ready: the square your bishop needs is covered, so open the line first. Give material to open it (in the first board White hands over a rook for a bishop and the skewer wins it back), or capture (the rook takes the knight on d6, the king takes the rook, and the bishop reaches f8 with check). The first move may look bad on its own, so count the whole line. A knight pinned on a file can be taken by the very piece that pins it. `[C12 L18]`
+19. The defender of the piece behind must go: the rook on d2 guards the queen on d7, so the check from h7 wins nothing until that guard is gone, and a check that lets the king defend the queen is a check you should not give. Lure the piece to the square you want - a decoy: the rook on c7 makes the queen go to c7, and the check on h7 then wins her; when the enemy queen has one legal square, look hard at that square. A first move that costs more than the skewer brings back is a loss, so count the whole line and check that the enemy cannot answer the first move by taking the attacker you need. `[C12 L18]`
 
-1. Pick the longest diagonal: the front piece cannot reach your bishop there. `[C12 L14]`
-2. The front piece may be defended; that does not stop it from having to move. `[C12 L14]`
-3. Count the piece behind: a knight behind a queen is a poor prize. `[C12 L14]`
-4. A king in front with a rook behind is a skewer on the file or the rank. `[C12 L14]`
-5. Look for the enemy king in the centre: a rook behind it on the same line is a free piece. `[C12 L15]`
-6. The check version cannot be blocked; the king must step off the line. `[C12 L15, C12 L16]`
-7. Take the piece behind at once; the king may come back to defend it. `[C12 L15]`
-8. If the two terms confuse you, drop them and look for the shape. `[C12 L15]`
-9. Before you move, look for a defence such as Rf4, then find the pawn that covers that square. `[C12 L16]`
-10. A free pawn is not the move when a knight stands behind the enemy king. `[C12 L16]`
-11. When one board offers a bishop and a queen, compare the prizes first. `[C12 L16]`
-12. Name the guard of your attacker's square before you move. `[C12 L17]`
-13. A piece pinned against a rook is held as firmly as one pinned against a king. `[C12 L17]`
-14. A bishop aimed at the square you want may be pinned on a file, not on a diagonal. `[C12 L17]`
-15. The pin does the work; your attacker needs no second defender. `[C12 L17]`
-16. The first move may look bad; count the end of the line before you judge. `[C12 L18]`
-17. A knight pinned on a file can be taken by the very piece that pins it. `[C12 L18]`
-18. When the enemy queen has one legal square, look hard at that square. `[C12 L18]`
-19. A check that lets the king defend the queen is a check you should not give. `[C12 L18]`
-20. Look through the king: the piece that checks also attacks what stands behind it. `[C12 L19]`
-21. Count the enemy queen's squares before the move, not after. `[C12 L19]`
-22. A pawn on the second rank can take a square from the queen for nothing. `[C12 L19]`
-23. When the queen must capture, check whether that square puts her in a skewer. `[C12 L19]`
-24. Two moves that take the same pawn are not equal; one of them walks into the skewer. `[C12 L20]`
-25. Promote with a check when the board allows it. `[C12 L20]`
-26. Before you promote, look down the file behind your own pawn. `[C12 L20]`
-27. A bishop that attacks two knights on one diagonal wins one of them. `[C12 L20]`
-28. Line up the king and the piece behind it. `[C5 L111]`
-29. Check the squares between them. `[C5 L111]`
-30. Take the piece behind, not the king. `[C5 L111]`
-31. A check is only a skewer when his king has one road. `[C5 L112]`
-32. Look for the quiet move that takes the other roads away. `[C5 L112]`
-33. Count the piece behind before you check. `[C5 L112]`
-34. Queue up the piece with the piece behind it. `[C5 L113]`
-35. If the front piece is not the king, he may ignore you. `[C5 L113]`
-36. Look at the square his last move left. `[C5 L113]`
-37. Bxg5 works because it creates a weakness of the last move. `[C8 L356]`
-38. fxg5 is forced; Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8 wins material. `[C8 L356]`
-39. The king has no escape. `[C8 L356]`
-40. A bishop can create a weakness. `[C8 L356]`
+## The skewer net and endgame lines
 
-## When to use it
+20. A skewer can be the whole plan: one rook move, 1.Ra8, attacks the queen and lines her up with her own king on every square she runs to. The piece that checks is the piece that skewers - the bishop on f3 checks the king on c6 and looks through it at the queen - so look through the king. Take the queen's squares one by one: you need not see the whole net at once; count her squares before the move and name each square and the check or pin that wins her there. A small pawn guards a big square: the pawn on c2 takes b3 from the queen and the pawn on g2 guards the bishop on f3 that pins her (a pawn on the second rank can take a square for nothing). When the queen has no square, her last move puts her in front of her own king and the skewer finishes the job; when she must capture, check whether that square puts her in a skewer. A trapped piece is as good as a won piece: the bishop on g6 leaves the queen on h7 with nothing. `[C12 L19]`
+21. The net fails the moment the queen keeps one safe square or can give a check of her own: in the fourth example, while the pawn on a4 stands the queen has a2, and only taking that pawn removes the last square. Process: find the move that attacks the queen and lines her up with her king; list her squares after it; for each, name the check or pin that wins her; take a square away with a small move when you can (a pawn, or a bishop that traps her); play and follow the branch he chooses. Use it when your rook and bishop reach the enemy king from two sides, when the enemy queen has many squares and no safe one, and when your checking piece stands on her line. `[C12 L19]`
+22. Two moves can take the same pawn and only one is safe: the one that steps onto a line with your own bishop behind it is the blunder. A pawn is not safe when the king must take it back - the king lands in front of its own rook or bishop and the skewer collects it. A fork can set up the skewer: a pawn attacks two pieces, and the queen that takes it becomes the piece in front of your bishop. `[C12 L20]`
+23. Promote with a check: a pawn that promotes with tempo takes the move the enemy needs for his own pawn, so before you promote ask whether it gives check and look down the file behind your own pawn. Your own pieces can block your line: the queen on c2 stood in front of the bishop on b1 and left with a check, freeing the bishop; and your own rook can block your pawn - move it along the rank it still controls and the pawn has its square. A small bishop move can take the last square: on a2 or g6 the bishop either skewers two knights (a bishop attacking two knights on one diagonal wins one) or traps a queen. `[C12 L20]`
+24. The answer is not always the flashiest move. In the seventh board the quiet Kb2 draws at once and only the check wins; in the sixth, moving the rook away from its own pawn looks like giving the pawn up. Count the line before you choose: find the piece between your attacker and the enemy king, look for a move that checks or attacks two pieces so he must answer at once, count what you give and take over the whole line, take the piece behind when the front piece leaves, and in an endgame count the pieces you hold after the line, not before. `[C12 L20]`
 
-1. Look for two of his pieces on one line after every capture: the pieces he has just used to defend something are exactly the ones that line up (L35 [→U024]). `[C1 L76]`
-2. The cheapest skewer is a check on a line that also holds a rook or queen - count the value behind the king before you play it (L19 [→U022]). `[C1 L76]`
-3. When you are skewered, do not defend the back piece: move the front piece so that the piece that moves attacks something, and make him answer you (L22 [→U101], L38 [→U045]). `[C1 L76]`
-4. In endgames use the king as the front piece deliberately: drive him onto a line with checks and take what stands behind (L13 [→U013], L15 [→U014]). `[C1 L76]`
-5. When a queen and a rook share one diagonal. `[C12 L14]`
-6. When two enemy pieces stand on one file, the big one first. `[C12 L14]`
-7. When you swap the squares of two enemy pieces, one line turns a pin into a skewer. `[C12 L14]`
-8. When the enemy king stands in the centre with a heavy piece behind it. `[C12 L15]`
-9. When your bishop can reach the line with a check and the square is guarded. `[C12 L15]`
-10. When a queen in front of a rook can be attacked without a check: the quiet type wins the same piece. `[C12 L15]`
-11. When the enemy king stands on an open file with a rook behind it. `[C12 L16]`
-12. When an undefended queen shares a line with another piece. `[C12 L16]`
-13. When the enemy's defence of the piece behind needs a square you guard. `[C12 L16]`
-14. When the only guard of your target square is a pinned piece. `[C12 L17]`
-15. When an enemy bishop covers the corner square you need for your rook. `[C12 L17]`
-16. When a queen and another piece stand on one file. `[C12 L17]`
-17. When the square for your bishop is covered by an enemy rook. `[C12 L18]`
-18. When the piece behind the king has one defender on a line. `[C12 L18]`
-19. When the enemy queen must move and only one square is left. `[C12 L18]`
-20. When your rook and bishop reach the enemy king from two sides. `[C12 L19]`
-21. When the enemy queen has many squares and no safe one. `[C12 L19]`
-22. When your checking piece stands on the line of the enemy queen. `[C12 L19]`
-23. When the enemy king must recapture a pawn. `[C12 L20]`
-24. When your queen is the only piece in the way of your own bishop. `[C12 L20]`
-25. When a pawn is one square from promoting and a check is available. `[C12 L20]`
-26. When his king and queen share a line, look for the check. `[C5 L111]`
-27. When a bishop can reach the line, move it. `[C5 L111]`
-28. When the skewer is a check, play it at once. `[C5 L111]`
-29. When a piece blocks, remove it first. `[C5 L111]`
-30. When a check leaves the king one square, make it a skewer. `[C5 L112]`
-31. When the piece behind is a queen, take her. `[C5 L112]`
-32. When the first skewer fails, look for the second. `[C5 L112]`
-33. When a piece blocks the line, remove it. `[C5 L112]`
-34. When his queen and rook share a file, attack along it. `[C5 L113]`
-35. When his last move left a square loose, use it. `[C5 L113]`
-36. When the front piece is the king, play the check. `[C5 L113]`
-37. When the line is blocked, clear it first. `[C5 L113]`
-38. A capture can create a weakness of the last move. `[C8 L356]`
-39. The opponent's king is in a cage. `[C8 L356]`
-40. A queen is ready for the final square. `[C8 L356]`
-41. The checks are forced. `[C8 L356]`
+## When you are skewered
 
-## Limits, exceptions and contrary cases
+25. The defender's answers: block the line, move the front piece with a threat (do not defend the back piece - move the front piece so that it attacks something and make him answer you), counter-check, or give the back piece away for something better. And remember that a skewer that wins a knight is often worse than a quiet move that wins a pawn and keeps the attack: "it is a skewer" is not automatically best. `[C1 L76]`
 
-1. A skewer that wins a knight is often worse than a quiet move that wins a pawn and keeps the attack - "it is a skewer" is not automatically best (G37 [→U135], L34 [→U229]). And a skewer with nothing behind the front piece is just a check: the pattern needs two pieces on the line (L27 [→U105]). `[C1 L76]`
-2. A skewer pays only when the piece behind is worth more than the move. If the piece behind is cheap, or if the front piece can take your attacker, the line gives nothing. Look at the guard on the square of your attacker before you play the move. `[C12 L14]`
-3. The check version fails when the king has a square that still guards the piece behind, or when it can take the checking piece. The quiet version fails when the front piece can be defended and stay where it is: then the line holds nothing and the move only loses time. `[C12 L15]`
-4. A skewer pays nothing when the piece in front can take your attacker. The third board shows how narrow it is: without the pawn g3, black plays Rf4 and keeps the bishop. Check the guard on your own attacker before you move. `[C12 L16]`
-5. A pin holds only while the pinned piece has nothing better to do. If it can take your attacker, or if a second piece guards the same square, the skewer fails and your bishop is lost. In the fourth board the pin runs on the seventh rank: without the rook a7, the knight e7 would take on d5. `[C12 L17]`
-6. A first move that costs more than the skewer brings back is a loss. Count the whole line before you start, and check that the enemy cannot answer your first move by taking the attacker you need. `[C12 L18]`
-7. The net fails the moment the queen keeps one safe square or can give a check of her own. The fourth example shows how thin it is: while the pawn a4 stands, the queen has a2, and only taking that pawn removes the last square. `[C12 L19]`
-8. The answer is not always the flashiest move. In the seventh board the quiet `[C12 L20]`
-9. Kb2 draws at once, and only the check wins; in the sixth, moving the rook away from its own pawn looks like giving the pawn up. Count the line before you choose. `[C12 L20]`
-10. A skewer on a piece that need not move is only a relative skewer. He can answer it with a counterattack. `[C5 L111]`
-11. A skewer that gives the king a choice of squares is only a check. Check the whole square before you play it. `[C5 L112]`
-12. A relative skewer only works when the piece behind is worth more than the time he gains. Count the material. `[C5 L113]`
-13. A capture that creates a weakness only works if the weakness is exploitable. If the opponent can cover the square or give a check first, the capture only spends time. The second example shows a capture that looked like it created a weakness but the opponent escaped. `[C8 L356]`
+## Process and cues
+
+26. Find two enemy pieces on one line (diagonal, file or rank), one behind the other, or his king and the piece on its line; compare their values - for a skewer the more valuable one is in front - and put the king in front first, since a check is the cleanest start; if the front piece is not the king, check that it must move and cannot stay or take your attacker. Pick the skewer line and the square your attacker must stand on, list the enemy pieces guarding it and ask which is pinned; count the prize behind the front piece, and compare a rook and a queen on the same square before you commit. Place your bishop, rook or queen on the far end of the line (give the check that makes the skewer), then when the front piece leaves take the piece behind - the bigger one when two lines offer a prize. `[C12 L14, C12 L15, C12 L16, C12 L17, C5 L111, C5 L113]`
+27. To prepare it: draw the skewer you want and name the square your attacker needs; find what covers it or guards the piece behind; look for a first move that takes it away (a capture, a sacrifice, a pin); count the material of the whole line; play the first move, then the skewer, then take the piece behind. With the king: find the line from your piece to his king, check the squares the king can use, play the move that takes them away, and take the piece behind next move. `[C12 L18, C5 L112]`
+28. Use it when a queen and a rook share a diagonal; when two enemy pieces stand on one file, the big one first; when swapping the squares of two enemy pieces would turn a pin into a skewer; when the enemy king stands in the centre or on an open file with a heavy piece or rook behind it; when your bishop can reach the line with a check and the square is guarded; when an undefended queen shares a line with another piece; when his king and queen share a line (look for the check; move a bishop that can reach the line); when the piece behind is a queen (take her); when the enemy's defence of the piece behind needs a square you guard; when the only guard of your target square is a pinned piece; when an enemy bishop covers the corner square your rook needs; when a queen and another piece stand on one file; when the square for your bishop is covered by an enemy rook; when the piece behind the king has one defender on a line; when the enemy queen must move and only one square is left; and when the front piece is the king - play the check. `[C12 L14, C12 L15, C12 L16, C5 L111, C5 L112, C12 L17, C12 L18, C5 L113]`
+
+## Course 8 position
+
+29. Bxg5 fxg5 Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8 wins material, and the opponent resigned. The capture Bxg5 creates a weakness of the last move (a bishop can create a weakness, and such a capture is very strong); fxg5 is forced, Qe5 is the follow-up with a queen ready for the final square, and the king is in a cage with every check forced and no escape. List captures, prefer the one that creates the weakness, check every reply is forced, judge the final position and verify the gain. It only works if the weakness is exploitable: if the opponent can cover the square or check first, the capture only spends time, as the second example shows. `[C8 L356]`
 
 ## Examples
 

@@ -8,180 +8,55 @@
 
 **Merges 8 source lessons:** C11 L78 *A Bishop Alone Draws*; C11 L79 *The Wrong Bishop And The Corner*; C11 L80 *When The King Cannot Reach The Corner*; C11 L81 *The Right Bishop Evicts The King*; C11 L82 *The Unwinnable Bishop And Pawn*; C11 L83 *Evicting The Same-Colour Bishop*; C11 L84 *The Theoretical Draw With The King On The Side*; C11 L85 *King G8, Not King E8*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. A bishop and a king cannot mate a lone king. This is the baseline of all bishop endings. `[C11 L78]`
-2. Even if the defender helps, there is no win. The corner is the only place the king can be forced, and the bishop covers one colour only. `[C11 L78]`
-3. When your clock is short, take the draw at once. Bishop d7 is stalemate. `[C11 L78]`
-4. Knowing this saves games. A defender can give up material to leave the opponent with only a bishop. `[C11 L78]`
-5. A knight alone draws too, for the same reason: one piece is not enough to force the king into a corner and mate. `[C11 L78]`
-6. Learn the drawn positions as a list in your mind. They are the tablebase you carry with you. `[C11 L78]`
-7. An outside passed pawn on the h-file needs the right bishop to evict the king from the corner. `[C11 L79]`
-8. Here the bishop is the wrong colour for h8. The king sits in the corner and cannot be moved. `[C11 L79]`
-9. King g6 is stalemate at once, and so is the same idea with the king on h6. Be careful, but the care does not help. `[C11 L79]`
-10. Even many extra pawns do not change it. There is no way to serve the eviction notice. `[C11 L79]`
-11. This is one of the standard drawn positions. Learn it as a picture. `[C11 L79]`
-12. A defender can aim for it: give up material to leave a bishop and a rook pawn of the wrong colour. `[C11 L79]`
-13. The wrong-coloured bishop draws only if his king reaches the corner. Cut the corner off and the same position is won. `[C11 L80]`
-14. King d6 is the winning move. It takes the corner away before the black king arrives. `[C11 L80]`
-15. Then h6, and the king cannot go to f8 and then h8 as it wants. `[C11 L80]`
-16. The pawn runs to h7 and the king is mated in the corner. `[C11 L80]`
-17. So the rule is conditional. Bishop colour matters, and so does the king's road. `[C11 L80]`
-18. Count the king's moves to the corner before you call the position drawn. `[C11 L80]`
-19. With the right bishop, the corner is not a fortress. The king can be told to leave. `[C11 L81]`
-20. Walk the king up first: king f5, king g4, king g5. Take the squares before the pawn moves. `[C11 L81]`
-21. Push h6 when his king is on g8, and the king is forced to h8. `[C11 L81]`
-22. Bishop e5 check is the eviction notice. He must leave the corner. `[C11 L81]`
-23. Then h7 and the pawn queens. Bishop e5 and h7 are the two moves to remember. `[C11 L81]`
-24. Queen h7 would be stalemate, so the order matters. Check first, then push. `[C11 L81]`
-25. Not every bishop and pawn ending is won. Here the bishop stops the pawn and the black king is close enough to help. `[C11 L82]`
-26. King f5 does nothing. Whenever the pawn steps to e7, his bishop takes it. `[C11 L82]`
-27. You cannot win with a lone bishop after that, as L78 [→U220] shows. `[C11 L82]`
-28. His king can also come to e8 and sit in front of the pawn. `[C11 L82]`
-29. The result is a draw, and the lecture warns that this is a question of the exact configuration, not a general rule. `[C11 L82]`
-30. Learn the shape: his bishop on the long diagonal, his king in the way, no win. `[C11 L82]`
-31. When the bishops are on the same colour, you can evict his bishop from the diagonal. That is the whole method. `[C11 L83]`
-32. Bishop g5 serves the notice. The white king supports the square, so the bishop must move or be taken. `[C11 L83]`
-33. If he takes your bishop, you queen at once and win. `[C11 L83]`
-34. After he leaves the diagonal, bishop f8 covers the promotion square and the pawn goes through. `[C11 L83]`
-35. If he comes back to the diagonal, evict him again with bishop g7. `[C11 L83]`
-36. With a light-squared bishop of his, the same plan does not work. The colours must match. `[C11 L83]`
-37. This position is a draw, but only with exact moves. One careless square and the eviction of L83 [→U220] works. `[C11 L84]`
-38. King d5 is the only drawing move. It looks after the f6 square and keeps the bishop's eviction from working. `[C11 L84]`
-39. King e4 is the complementary move in the other line: the king covers the squares the bishop cannot. `[C11 L84]`
-40. The king and bishop must cover different squares. That is what the lecture calls being team partners. `[C11 L84]`
-41. If the black king goes to the wrong side, bishop e7, bishop h4 and bishop f6 evict the bishop and the pawn wins. `[C11 L84]`
-42. The same material is a win or a draw depending on one king square. `[C11 L84]`
-43. The king's first move decides this position. King g8 wins and king e8 only draws. `[C11 L85]`
-44. You cannot queen at once: his bishop takes the pawn. The bishop must be evicted first. `[C11 L85]`
-45. The eviction is a long job: bishop d8, bishop h6, bishop f8, and then bishop e7. Each move takes a diagonal from him. `[C11 L85]`
-46. With the king on g8 the white king also stops his king reaching a good square. That is the difference. `[C11 L85]`
-47. With the king on e8 his bishop has a square to hold, and the draw stands. `[C11 L85]`
-48. Some positions cannot be calculated from scratch. The idea must be known. `[C11 L85]`
+## King and bishop against king is a draw (L78)
 
-## Process: how to apply it
+1. A bishop and a king cannot mate a lone king; this is the baseline of all bishop endings. Even if the defender helps, there is no win: the corner is the only place the king can be forced, and the bishop covers one colour only (one bishop covers half the squares, never all of them). When your clock is short, take the draw at once: bishop d7 is stalemate. Knowing this saves games: a defender can give up material to leave the opponent with only a bishop (do not give up a piece for nothing, give it up when the result is a draw, and check the result before you trade into it). A knight alone draws too, for the same reason: one piece is not enough to force the king into a corner and mate. Learn the drawn positions as a list in your mind, they are the tablebase you carry with you. Procedure: recognise the material, king and bishop against king; take the corner if you are defending, and stay there; offer the stalemate if you need the draw quickly. The stalemate is the defender's last resource, king and bishop against king is a draw at once, and a drawn ending can be a good deal when you are worse. `[C11 L78]`
+2. Use: you are losing, look for the bishop-only draw; you are winning, do not trade into it; your clock is short, take the stalemate; you count an ending, one piece is not enough to mate. `[C11 L78]`
+3. Limit: the draw is not automatic when other pieces are on the board. With a rook or a pawn for the stronger side, the bishop can be used to block and the result changes. Judge the whole position, not the bishop. `[C11 L78]`
 
-1. Recognise the material: king and bishop against king. `[C11 L78]`
-2. Take the corner if you are defending, and stay there. `[C11 L78]`
-3. Offer the stalemate if you need the draw quickly. `[C11 L78]`
-4. Do not give up a piece for nothing; give it up when the result is a draw. `[C11 L78]`
-5. Check the result before you trade into it. `[C11 L78]`
-6. Note the colour of your bishop and the colour of the corner. `[C11 L79]`
-7. If they differ and his king is in the corner, stop looking for a win. `[C11 L79]`
-8. Avoid the stalemate squares, and take the draw. `[C11 L79]`
-9. As the defender, head for that corner at once. `[C11 L79]`
-10. Check the draw before you trade anything else away. `[C11 L79]`
-11. Find the corner and the road his king needs to reach it. `[C11 L80]`
-12. Take a square on that road with your king. `[C11 L80]`
-13. Push the pawn while his king is still outside. `[C11 L80]`
-14. Queen on the eighth rank, and mate in the corner. `[C11 L80]`
-15. As the defender, take the road before the pawn moves. `[C11 L80]`
-16. Note that your bishop controls the corner square. `[C11 L81]`
-17. Take the squares in front of the pawn with your king. `[C11 L81]`
-18. Push the pawn to the sixth rank. `[C11 L81]`
-19. Give the check that drives his king out of the corner. `[C11 L81]`
-20. Push the pawn and queen. `[C11 L81]`
-21. Find his bishop's diagonal and where it can be driven off. `[C11 L82]`
-22. If it cannot be driven off, look for another plan. `[C11 L82]`
-23. If no plan exists, take the draw. `[C11 L82]`
-24. As the defender, put the bishop on the long diagonal. `[C11 L82]`
-25. Keep the king near the pawn. `[C11 L82]`
-26. Note the colour of both bishops. `[C11 L83]`
-27. Put your bishop where his must move or be taken. `[C11 L83]`
-28. Take the diagonal he leaves with your bishop. `[C11 L83]`
-29. Cover the promotion square with the bishop. `[C11 L83]`
-30. Push the pawn, and repeat the eviction if he returns. `[C11 L83]`
-31. Find the square his bishop needs for the eviction. `[C11 L84]`
-32. Take it with your king, not with the bishop. `[C11 L84]`
-33. Keep the bishop on the diagonal of the pawn. `[C11 L84]`
-34. If his king takes a square from your bishop, use your king instead. `[C11 L84]`
-35. Hold the same squares until the draw is agreed. `[C11 L84]`
-36. Put the king on the side that takes squares from his king. `[C11 L85]`
-37. Drive his bishop off the promotion diagonal with yours. `[C11 L85]`
-38. Take the long diagonal with your bishop. `[C11 L85]`
-39. Cover the promotion square and push the pawn. `[C11 L85]`
-40. Check the short diagonal: that is where his bishop will try to hold. `[C11 L85]`
+## The wrong-coloured bishop and the rook pawn (L79)
 
-## Tips
+4. An outside passed pawn on the h-file needs the right bishop to evict the king from the corner. Here the bishop is the wrong colour for h8: the king sits in the corner and cannot be moved. King g6 is stalemate at once, and so is the same idea with the king on h6 (king g6 with the king on h8 is stalemate, not a win); be careful, but the care does not help. Even many extra pawns do not change it (extra pawns on the h-file do not help): there is no way to serve the eviction notice. This is one of the standard drawn positions, learn it as a picture. A defender can aim for it: give up material to leave a bishop and a rook pawn of the wrong colour; as the defender head for that corner at once, it being the defender's best square on the whole board. Procedure: note the colour of your bishop and the colour of the corner; if they differ and his king is in the corner, stop looking for a win; avoid the stalemate squares, and take the draw; check the draw before you trade anything else away. The bishop must control the corner square, or the king stays. `[C11 L79]`
+5. Use: you defend a pawn down, aim for the wrong-coloured bishop; you have a rook pawn, check your bishop colour before the trade; you are winning, keep the right bishop, or the right pawn; you see the king in the corner, count the squares before you push. `[C11 L79]`
+6. Limit: the draw is only for rook pawns. With a pawn on the b- or g-file the king can be evicted by force, and the same bishop wins. The file of the pawn is what matters. `[C11 L79]`
 
-1. One bishop covers half the squares, never all of them. `[C11 L78]`
-2. The stalemate is the defender's last resource. `[C11 L78]`
-3. King and bishop against king is a draw at once. `[C11 L78]`
-4. A drawn ending can be a good deal when you are worse. `[C11 L78]`
-5. The bishop must control the corner square, or the king stays. `[C11 L79]`
-6. King g6 with the king on h8 is stalemate, not a win. `[C11 L79]`
-7. Extra pawns on the h-file do not help. `[C11 L79]`
-8. The corner is the defender's best square on the whole board. `[C11 L79]`
-9. King d6 blocks the road to f8 and h8. `[C11 L80]`
-10. A pawn on h6 with the king ahead of it wins. `[C11 L80]`
-11. The mate comes with queen h8 on the corner square. `[C11 L80]`
-12. The bishop colour alone does not decide the result. `[C11 L80]`
-13. Bishop e5 is the checking square here. `[C11 L81]`
-14. A check is not stalemate; a bare pawn push can be. `[C11 L81]`
-15. The king takes g5 and g6, the pawn follows. `[C11 L81]`
-16. Do not push h7 before the check. `[C11 L81]`
-17. A bishop on the long diagonal holds the pawn back. `[C11 L82]`
-18. The pawn on e7 is lost if the bishop can take it. `[C11 L82]`
-19. His king in front is worth more than your extra bishop. `[C11 L82]`
-20. Do not force the pawn; that is how the draw comes. `[C11 L82]`
-21. Same-coloured bishops allow the eviction. `[C11 L83]`
-22. Bishop g5 is supported by the king, so he cannot take. `[C11 L83]`
-23. Bishop f8 covers e7 and g7; that is the point. `[C11 L83]`
-24. If he returns to the diagonal, evict again. `[C11 L83]`
-25. King d5 covers f6, which is the eviction square. `[C11 L84]`
-26. The king and the bishop never cover the same square. `[C11 L84]`
-27. One wrong king move turns the draw into a loss. `[C11 L84]`
-28. The pawn cannot move while the bishop watches it. `[C11 L84]`
-29. King g8, not king e8. `[C11 L85]`
-30. The eviction takes three or four bishop moves. `[C11 L85]`
-31. The king must not block the pawn's own bishop. `[C11 L85]`
-32. The short diagonal is where the draw hides. `[C11 L85]`
+## Cut off the corner: the wrong bishop can still win (L80)
 
-## When to use it
+7. The wrong-coloured bishop draws only if his king reaches the corner; cut the corner off and the same position is won. King d6 is the winning move: it takes the corner away before the black king arrives and blocks the road to f8 and h8. Then h6, and the king cannot go to f8 and then h8 as it wants; the pawn runs to h7 and the king is mated in the corner (the mate comes with queen h8 on the corner square). A pawn on h6 with the king ahead of it wins. So the rule is conditional: bishop colour matters, and so does the king's road; the bishop colour alone does not decide the result. Count the king's moves to the corner before you call the position drawn. Procedure: find the corner and the road his king needs to reach it; take a square on that road with your king; push the pawn while his king is still outside; queen on the eighth rank, and mate in the corner; as the defender, take the road before the pawn moves. `[C11 L80]`
+8. Use: you have the wrong bishop, check the king's road first; his king is far, push the pawn; you defend, run for the corner at once; you count the ending, count the king's moves, not just the pieces. `[C11 L80]`
+9. Limit: with the black king already on h8 the same moves win nothing, as L79 shows. Here the black king was on e8 and White moved first, and one tempo decided the result. `[C11 L80]`
 
-1. You are losing: look for the bishop-only draw. `[C11 L78]`
-2. You are winning: do not trade into it. `[C11 L78]`
-3. Your clock is short: take the stalemate. `[C11 L78]`
-4. You count an ending: one piece is not enough to mate. `[C11 L78]`
-5. You defend a pawn down: aim for the wrong-coloured bishop. `[C11 L79]`
-6. You have a rook pawn: check your bishop colour before the trade. `[C11 L79]`
-7. You are winning: keep the right bishop, or the right pawn. `[C11 L79]`
-8. You see the king in the corner: count the squares before you push. `[C11 L79]`
-9. You have the wrong bishop: check the king's road first. `[C11 L80]`
-10. His king is far: push the pawn. `[C11 L80]`
-11. You defend: run for the corner at once. `[C11 L80]`
-12. You count the ending: count the king's moves, not just the pieces. `[C11 L80]`
-13. You have the right bishop: force the king out of the corner. `[C11 L81]`
-14. Your pawn is on h5: take g5 and g6 first. `[C11 L81]`
-15. You see the stalemate: check instead. `[C11 L81]`
-16. You defend: the corner holds only against the wrong bishop. `[C11 L81]`
-17. You are winning with a bishop and pawn: check his bishop's diagonal. `[C11 L82]`
-18. His king is near the pawn: expect a draw. `[C11 L82]`
-19. You defend: put the bishop on the diagonal of the pawn. `[C11 L82]`
-20. You count the ending: one diagonal can be enough. `[C11 L82]`
-21. You have a pawn on the sixth and a bishop: evict his bishop. `[C11 L83]`
-22. His bishop blocks the promotion square: drive it off. `[C11 L83]`
-23. You defend: keep your bishop on the other colour if you can. `[C11 L83]`
-24. You calculate: check the bishop colour first. `[C11 L83]`
-25. You defend: take the eviction square with your king. `[C11 L84]`
-26. You see his bishop coming to g5: take f6 first. `[C11 L84]`
-27. You are winning: force his king to the wrong side. `[C11 L84]`
-28. You count the ending: check the king's square before the material. `[C11 L84]`
-29. You have bishop and pawn on the seventh: choose the king square first. `[C11 L85]`
-30. His bishop blocks: evict it step by step. `[C11 L85]`
-31. You defend: find the short diagonal and hold it. `[C11 L85]`
-32. You count the ending: one king move can change the result. `[C11 L85]`
+## The right bishop evicts the king: bishop e5 check, then h7 (L81)
 
-## Limits, exceptions and contrary cases
+10. With the right bishop, the corner is not a fortress: the king can be told to leave. Walk the king up first: king f5, king g4, king g5; take the squares before the pawn moves (the king takes g5 and g6, the pawn follows). Push h6 when his king is on g8, and the king is forced to h8. Bishop e5 check is the eviction notice, and he must leave the corner (bishop e5 is the checking square here). Then h7 and the pawn queens; bishop e5 and h7 are the two moves to remember. Queen h7 would be stalemate (a check is not stalemate, a bare pawn push can be), so the order matters: check first, then push, and do not push h7 before the check. Procedure: note that your bishop controls the corner square; take the squares in front of the pawn with your king; push the pawn to the sixth rank; give the check that drives his king out of the corner; push the pawn and queen. `[C11 L81]`
+11. Use: you have the right bishop, force the king out of the corner; your pawn is on h5, take g5 and g6 first; you see the stalemate, check instead; you defend, the corner holds only against the wrong bishop. `[C11 L81]`
+12. Limit: the check works only when the bishop covers the square the king leaves. With the bishop on another diagonal the check does nothing and the king stays. Here the bishop controlled e5 and c7, so the king had to go to g8. `[C11 L81]`
 
-1. The draw is not automatic when other pieces are on the board. With a rook or a pawn for the stronger side, the bishop can be used to block and the result changes. Judge the whole position, not the bishop. `[C11 L78]`
-2. The draw is only for rook pawns. With a pawn on the b- or g-file the king can be evicted by force, and the same bishop wins. The file of the pawn is what matters. `[C11 L79]`
-3. With the black king already on h8 the same moves win nothing, as L79 [→U220] shows. Here the black king was on e8 and White moved first, and one tempo decided the result. `[C11 L80]`
-4. The check works only when the bishop covers the square the king leaves. With the bishop on another diagonal the check does nothing and the king stays. Here the bishop controlled e5 and c7, so the king had to go to g8. `[C11 L81]`
-5. The same material wins when his bishop is on another diagonal and his king is far, as L83 [→U220] shows. The difference is not the material but the squares the pieces control. `[C11 L82]`
-6. The method fails against an opposite-coloured bishop, because your bishop cannot reach the square that evicts his. The lecture makes this the key condition, and it cannot be worked around. `[C11 L83]`
-7. The draw needs the right position. With the black king on c6 instead of c5 or d5, the eviction works and the pawn wins, as the lecture's own note says. There is no general rule here, only the exact squares. `[C11 L84]`
-8. This is a special position. With the pawn on another file or the king on a different square the same idea does not work, and the lecture says so. Do not generalise from one diagram. `[C11 L85]`
+## A bishop on the long diagonal holds the pawn: a draw (L82)
+
+13. Not every bishop and pawn ending is won. Here the bishop stops the pawn and the black king is close enough to help. King f5 does nothing: whenever the pawn steps to e7, his bishop takes it (the pawn on e7 is lost if the bishop can take it). You cannot win with a lone bishop after that, as L78 shows. His king can also come to e8 and sit in front of the pawn (his king in front is worth more than your extra bishop). The result is a draw, and the lecture warns that this is a question of the exact configuration, not a general rule. Learn the shape: his bishop on the long diagonal, his king in the way, no win. A bishop on the long diagonal holds the pawn back; do not force the pawn, that is how the draw comes. Procedure: find his bishop's diagonal and where it can be driven off; if it cannot be driven off, look for another plan; if no plan exists, take the draw; as the defender, put the bishop on the long diagonal and keep the king near the pawn. `[C11 L82]`
+14. Use: you are winning with a bishop and pawn, check his bishop's diagonal; his king is near the pawn, expect a draw; you defend, put the bishop on the diagonal of the pawn; you count the ending, one diagonal can be enough. `[C11 L82]`
+15. Limit: the same material wins when his bishop is on another diagonal and his king is far, as L83 shows. The difference is not the material but the squares the pieces control. `[C11 L82]`
+
+## Evicting his bishop with a same-coloured bishop (L83)
+
+16. When the bishops are on the same colour, you can evict his bishop from the diagonal; that is the whole method, and same-coloured bishops allow the eviction. Bishop g5 serves the notice: the white king supports the square (so he cannot take), and the bishop must move or be taken. If he takes your bishop, you queen at once and win. After he leaves the diagonal, bishop f8 covers the promotion square (it covers e7 and g7, that is the point) and the pawn goes through. If he comes back to the diagonal, evict him again with bishop g7. With a light-squared bishop of his, the same plan does not work: the colours must match. Procedure: note the colour of both bishops; put your bishop where his must move or be taken; take the diagonal he leaves with your bishop; cover the promotion square with the bishop; push the pawn, and repeat the eviction if he returns. `[C11 L83]`
+17. Use: you have a pawn on the sixth and a bishop, evict his bishop; his bishop blocks the promotion square, drive it off; you defend, keep your bishop on the other colour if you can; you calculate, check the bishop colour first. `[C11 L83]`
+18. Limit: the method fails against an opposite-coloured bishop, because your bishop cannot reach the square that evicts his. The lecture makes this the key condition, and it cannot be worked around. `[C11 L83]`
+
+## The king and bishop as team partners: an exact draw (L84)
+
+19. This position is a draw, but only with exact moves: one careless square and the eviction of L83 works. King d5 is the only drawing move: it looks after the f6 square (the eviction square) and keeps the bishop's eviction from working. King e4 is the complementary move in the other line: the king covers the squares the bishop cannot. The king and bishop must cover different squares, never the same one; that is what the lecture calls being team partners. If the black king goes to the wrong side, bishop e7, bishop h4 and bishop f6 evict the bishop and the pawn wins. The same material is a win or a draw depending on one king square; one wrong king move turns the draw into a loss. The pawn cannot move while the bishop watches it. Procedure: find the square his bishop needs for the eviction; take it with your king, not with the bishop; keep the bishop on the diagonal of the pawn; if his king takes a square from your bishop, use your king instead; hold the same squares until the draw is agreed. `[C11 L84]`
+20. Use: you defend, take the eviction square with your king; you see his bishop coming to g5, take f6 first; you are winning, force his king to the wrong side; you count the ending, check the king's square before the material. `[C11 L84]`
+21. Limit: the draw needs the right position. With the black king on c6 instead of c5 or d5, the eviction works and the pawn wins, as the lecture's own note says. There is no general rule here, only the exact squares. `[C11 L84]`
+
+## The king's first move decides: king g8 wins, king e8 draws (L85)
+
+22. The king's first move decides this position: king g8 wins and king e8 only draws (king g8, not king e8). You cannot queen at once, as his bishop takes the pawn; the bishop must be evicted first. The eviction is a long job, bishop d8, bishop h6, bishop f8, and then bishop e7, each move taking a diagonal from him (it takes three or four bishop moves). With the king on g8 the white king also stops his king reaching a good square; that is the difference. With the king on e8 his bishop has a square to hold, and the draw stands; the short diagonal is where the draw hides. The king must not block the pawn's own bishop. Some positions cannot be calculated from scratch: the idea must be known. Procedure: put the king on the side that takes squares from his king; drive his bishop off the promotion diagonal with yours; take the long diagonal with your bishop; cover the promotion square and push the pawn; check the short diagonal, that is where his bishop will try to hold. `[C11 L85]`
+23. Use: you have bishop and pawn on the seventh, choose the king square first; his bishop blocks, evict it step by step; you defend, find the short diagonal and hold it; you count the ending, one king move can change the result. `[C11 L85]`
+24. Limit: this is a special position. With the pawn on another file or the king on a different square the same idea does not work, and the lecture says so. Do not generalise from one diagram. `[C11 L85]`
 
 ## Examples
 

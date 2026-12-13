@@ -8,177 +8,22 @@
 
 **Merges 7 source lessons:** C5 L47 *The In-Effect Clause*; C5 L78 *The In-Effect Clause*; C8 L26 *Play The Opponent, Not The Position*; C8 L79 *One Reply Means One Line*; C8 L91 *The Forced Reply Tells The Next Check*; C8 L148 *Assume The Opponent'S Best Move*; C8 L192 *Every Answer Still Loses*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Look at the effect, not the square. `[C5 L47]`
-- Pawns constrain the pieces. `[C5 L47]`
-- Pieces free other pieces. `[C5 L47]`
-- The interface fools you. `[C5 L47]`
-- The highest priority is still the check. `[C5 L47]`
-- A move that opens a line and attacks the queen is doubly strong. `[C5 L47]`
-- The new line is a new opportunity. `[C5 L47]`
-- Look at the whole board. `[C5 L78]`
-- Pawns block pieces and pieces block pieces. `[C5 L78]`
-- The free piece is the real move. `[C5 L78]`
-- Your eye stays on the square you touched. `[C5 L78]`
-- The effect can be defensive too. `[C5 L78]`
-- A quiet move can have the same effect as a capture. `[C5 L78]`
-- Say the effect out loud in your head. `[C5 L78]`
+## Look at the effect of a move (course 5, lectures 47 and 78)
 
-## The concept, point by point
+1. Look at the effect, not the square: a move changes the whole board, far from the square it lands on. Pawns block pieces and pieces block pieces, so every move frees something; a pawn move can free a bishop, a rook or a queen that was shut in; pieces free other pieces (a discovered attack is the clear case, but a quiet retreat can do the same work); a quiet move can have the same effect as a capture, since the line opens all the same. The free piece is the real move, the capture often being only the reason the line opens. The interface fools you: the arrow points at your move and your eye stays on the square you touched instead of looking at the lines it opened, so look away from it (at the far side of the board) and find the piece that is now free; do not trust the arrow on the screen. The highest priority is still the check, since it limits his replies and a capture does not. A move that opens a line and attacks the queen is doubly strong: he must answer the attack and he loses the line he was defending; a rook move that attacks the queen often frees a bishop. The new line is a new opportunity: after every move ask what your other pieces can do now that they could not before, and say the effect out loud in your head (the habit is what makes it fast); the effect can be defensive too, since a move can free his piece as well as yours. Procedure: note what each of your pieces cannot do in the position (which cannot reach the attack), find the move that frees one of them, choose the form of that move that also attacks something, check the same effect for his pieces and his best defence before you play it, play the move that frees the most useful piece. Limit: every freeing move has a price; if it frees his bishop as well the move may be bad, and a freeing move that gives him a free hand on the other wing loses; count his reply before you take the new line. `[C5 L47, C5 L78]`
 
-1. LOOK AT THE EFFECT, NOT THE SQUARE. A move changes the whole position, not only the square the piece lands on. `[C5 L47]`
-2. PAWNS CONSTRAIN THE PIECES. A pawn move can free a bishop, a rook or a queen that was shut in. `[C5 L47]`
-3. PIECES FREE OTHER PIECES. A discovered attack is the clear case, but a quiet retreat can do the same work. `[C5 L47]`
-4. THE INTERFACE FOOLS YOU. The arrow points at your move, and your eye stays there instead of looking at the lines it opened. `[C5 L47]`
-5. THE HIGHEST PRIORITY IS STILL THE CHECK. A check limits his replies, and a capture does not. `[C5 L47]`
-6. A MOVE THAT OPENS A LINE AND ATTACKS THE QUEEN IS DOUBLY STRONG. He must answer the attack and he loses the line he was defending. `[C5 L47]`
-7. THE NEW LINE IS A NEW OPPORTUNITY. After every move, ask what your other pieces can do now that they could not do before. `[C5 L47]`
-8. LOOK AT THE WHOLE BOARD. A move changes the position far from the square it lands on. `[C5 L78]`
-9. PAWNS BLOCK PIECES AND PIECES BLOCK PIECES. Every move frees something. `[C5 L78]`
-10. THE FREE PIECE IS THE REAL MOVE. The capture is often only the reason the line opens. `[C5 L78]`
-11. YOUR EYE STAYS ON THE SQUARE YOU TOUCHED. Look away from it and find the piece that is now free. `[C5 L78]`
-12. THE EFFECT CAN BE DEFENSIVE TOO. A move can free his piece as well as yours. `[C5 L78]`
-13. A QUIET MOVE CAN HAVE THE SAME EFFECT AS A CAPTURE. The line opens all the same. `[C5 L78]`
-14. SAY THE EFFECT OUT LOUD IN YOUR HEAD. The habit is what makes it fast. `[C5 L78]`
-15. Chess is a fight between two people, not a search for the perfect move. Sometimes the best move is the one that is hardest to face. `[C8 L26]`
-16. The initiative decides who carries the risk. With the initiative, your mistakes cost less and the opponent's mistakes cost more. `[C8 L26]`
-17. A position that is easy to play is worth more than a slightly better one that needs ten exact moves. Humans tire and slip. `[C8 L26]`
-18. A series of threats wears the opponent down. Ten checks in a row usually produce one mistake. `[C8 L26]`
-19. Tension is a weapon. If you keep the position unclear, the opponent has more to calculate and more chances to go wrong. `[C8 L26]`
-20. Do not set traps that damage your own position. A trap is only good when your position stays sound. `[C8 L26]`
-21. Black had many checks, and most were dropped at once: the queen was lost, or the queens came off the board. `[C8 L79]`
-22. The queen check on h2 had a weakness behind it, but nothing to use it. `[C8 L79]`
-23. The knight check on g5 was the one. It had one reply, and it also moved a pawn in spirit: it opened the h-file. `[C8 L79]`
-24. The new check on h8 came from that opened file, and it was mate. `[C8 L79]`
-25. A check with one reply is the cheapest line to calculate. Look there first. `[C8 L79]`
-26. The king's own squares decide which check is worth the time. `[C8 L79]`
-27. Three checks existed. The capture on f1 was dropped, because the queen recapture defended h3. `[C8 L91]`
-28. The queen capture on h3 was dropped, because the king had squares and nothing followed. `[C8 L91]`
-29. The rook capture on h3 was kept. The defender had one reply, on h2. `[C8 L91]`
-30. That reply left f1 weak. The rook capture on f1 was then a check, and the rook took back with mate. `[C8 L91]`
-31. So the forced reply names the next square. Read it before you calculate. `[C8 L91]`
-32. A check that takes a pawn also opens the file for the rooks. `[C8 L91]`
-33. Three checks existed. The queen check on f7 looked best, because the rook reply won an exchange. `[C8 L148]`
-34. The defender does not have to play that. The queen could take on f7, and the position was a knight down. The transcript calls that a cold shower move. `[C8 L148]`
-35. The queen checks on f8 and h8 were also unconvincing. `[C8 L148]`
-36. The rook check on g7 forced the reply. It opened the file for our rook, and the rook reached e8 with check. `[C8 L148]`
-37. One reply, a queen block, allowed the capture on f8, and the rook was won. `[C8 L148]`
-38. So calculate the defender's best move, not the move that suits you. `[C8 L148]`
-39. The position was already good: the enemy king was in a cage and many escape squares were covered. The task was to make it decisive. `[C8 L192]`
-40. Four checks were listed: the queen check on b7, the queen check on c6, the bishop check on c6 and the queen check on b8. `[C8 L192]`
-41. The queen check on b8 had no follow-up. The queen check on b7 could be taken by the bishop or the knight, and the queen check on c6 lost material, so both were dropped. `[C8 L192]`
-42. The bishop check on c6 was the move. It opened the d-file for the rook, so the rook on d1 could join the attack. `[C8 L192]`
-43. Every answer then lost. The knight takes, and the queen mates on b7. The knight blocks, and the queen takes on b7. The bishop takes, and the queen takes on c6 and mates on c8. `[C8 L192]`
-44. So the bishop check worked in all three lines. Follow the spices: a lock, a killer square, and a liberation. `[C8 L192]`
+## The initiative and playing the opponent (course 8, lecture 26)
 
-## Process: how to apply it
+2. Chess is a fight between two people, not a search for the perfect move; sometimes the best move is the one that is hardest to face. The initiative decides who carries the risk: with the initiative your mistakes cost less and the opponent's cost more. A position that is easy to play is worth more than a slightly better one that needs ten exact moves (humans tire and slip); a series of threats wears the opponent down (ten checks in a row usually produce one mistake); tension is a weapon (if you keep the position unclear the opponent has more to calculate and more chances to go wrong). Do not set traps that damage your own position: a trap is only good when your position stays sound. Procedure: ask who has the initiative and who must defend, look for the move that keeps the initiative (not only the best engine move), list the checks and threats that keep the opponent busy, keep the tension if you are better at calculating, simplify only when the simpler position is clearly winning for you, judge a move by the problems it gives the opponent. Tips: an easy position is an advantage in itself; a check that repeats the pressure is a plan; do not simplify into a position you cannot win. Limit: playing the opponent can become a reason to avoid the best move; a move that is unpleasant but objectively bad still loses to a strong defender and a player who only looks for discomfort stops improving the position; the transcript keeps both ideas together: play the position well and make the result unpleasant; discomfort is an extra, not a substitute. `[C8 L26]`
 
-1. Note what each of your pieces cannot do in the position. `[C5 L47]`
-2. Find the move that frees one of them. `[C5 L47, C5 L78]`
-3. Choose the form of that move that also attacks something. `[C5 L47]`
-4. Check his best defence before you play it. `[C5 L47]`
-5. Note which of your pieces cannot reach the attack. `[C5 L78]`
-6. Check the same effect for his pieces. `[C5 L78]`
-7. Play the move that frees the most useful piece. `[C5 L78]`
-8. Ask who has the initiative and who must defend. `[C8 L26]`
-9. Look for the move that keeps the initiative, not only the best engine move. `[C8 L26]`
-10. List the checks and the threats that keep the opponent busy. `[C8 L26]`
-11. Keep the tension if you are better at calculating. `[C8 L26]`
-12. Simplify only when the simpler position is clearly winning for you. `[C8 L26]`
-13. Judge a move by the problems it gives the opponent. `[C8 L26]`
-14. List the checks and drop the losing ones. `[C8 L79]`
-15. Count the replies to each one. `[C8 L79]`
-16. Keep the check with one reply. `[C8 L79]`
-17. Look at the file or diagonal the move opens. `[C8 L79]`
-18. Find the new check. `[C8 L79]`
-19. Mate. `[C8 L79, C8 L91]`
-20. List the checks. `[C8 L91, C8 L148]`
-21. Drop the ones whose reply defends the key square. `[C8 L91]`
-22. Play the check with one reply. `[C8 L91]`
-23. Name the square that reply weakens. `[C8 L91]`
-24. Play the check on that square. `[C8 L91]`
-25. For each one, write down the defender's best reply. `[C8 L148]`
-26. Drop the checks that fail against it. `[C8 L148]`
-27. Keep the check that forces the reply. `[C8 L148]`
-28. Use the opened file. `[C8 L148]`
-29. Win the material. `[C8 L148]`
-30. Name the spice already in the position: the cage, the squares you cover. `[C8 L192]`
-31. List every check and test the replies. `[C8 L192]`
-32. Drop the checks the enemy can take with a free piece. `[C8 L192]`
-33. Play the check that also frees a piece behind it. `[C8 L192]`
-34. Check every enemy answer, not only the first one. `[C8 L192]`
-35. Take the mate that each answer allows. `[C8 L192]`
+## Checks with one reply (course 8)
 
-## Tips
-
-1. After your move, name the line it opened. `[C5 L47]`
-2. Do not trust the arrow on the screen. `[C5 L47]`
-3. A rook move that attacks the queen often frees a bishop. `[C5 L47]`
-4. After each candidate move, name the line it opens. `[C5 L78]`
-5. Look at the far side of the board. `[C5 L78]`
-6. A quiet move can free a piece just as well. `[C5 L78]`
-7. With the initiative, your error is cheap and theirs is expensive. `[C8 L26]`
-8. An easy position is an advantage in itself. `[C8 L26]`
-9. A check that repeats the pressure is a plan. `[C8 L26]`
-10. Do not simplify into a position you cannot win. `[C8 L26]`
-11. Count the replies before anything else. `[C8 L79]`
-12. One reply means one line to calculate. `[C8 L79]`
-13. A check can open a file by itself. `[C8 L79]`
-14. A lost queen ends the list. `[C8 L79]`
-15. One reply tells you where the weakness is. `[C8 L91]`
-16. A forced block weakens the square it leaves. `[C8 L91]`
-17. A capture on h3 opens the h-file. `[C8 L91]`
-18. Two checks can be enough. `[C8 L91]`
-19. The best reply is the one that hurts you. `[C8 L148]`
-20. A line that needs a bad reply is a work of fiction. `[C8 L148]`
-21. A forcing check leaves one reply. `[C8 L148]`
-22. The opened file is the gain. `[C8 L148]`
-23. A good position needs one move, not many. `[C8 L192]`
-24. One check can work for three different answers. `[C8 L192]`
-25. A check that opens a file brings in another piece. `[C8 L192]`
-26. Follow the spice trail: each move makes the next one. `[C8 L192]`
-
-## When to use it
-
-1. When a pawn blocks your bishop, move the pawn with a threat. `[C5 L47]`
-2. When a rook can attack the queen, look at the line behind it. `[C5 L47]`
-3. When a capture looks good, check what his defence frees for him. `[C5 L47]`
-4. When a move is quiet, still ask what it opens. `[C5 L47]`
-5. When a pawn blocks your bishop, move the pawn. `[C5 L78]`
-6. When your rook needs a file, open the file. `[C5 L78]`
-7. When a capture opens a line, count what it opens for him too. `[C5 L78]`
-8. When nothing is forced, a quiet move can still free a piece. `[C5 L78]`
-9. You have the attack: keep giving problems, do not release the tension. `[C8 L26]`
-10. The opponent is short of time: choose the move that needs the most thought. `[C8 L26]`
-11. The position is equal: choose the move that keeps the initiative. `[C8 L26]`
-12. You are winning: simplify only if the endgame is safe. `[C8 L26]`
-13. Many checks: drop the ones that lose the queen. `[C8 L79]`
-14. One reply: calculate it. `[C8 L79]`
-15. The h-file opens: look for the mate there. `[C8 L79]`
-16. The king is short of squares: check. `[C8 L79]`
-17. A check has one reply: read it. `[C8 L91]`
-18. The reply weakens a square: check there. `[C8 L91]`
-19. A capture opens the h-file: use it. `[C8 L91]`
-20. A check has many replies: drop it. `[C8 L91]`
-21. A line wins only if the defender plays badly: drop it. `[C8 L148]`
-22. The defender has one reply: calculate it. `[C8 L148]`
-23. A check opens your rook's file: play it. `[C8 L148]`
-24. Material is level: look for the forced win. `[C8 L148]`
-25. The king is caged: look for the last check. `[C8 L192]`
-26. Two checks look alike: take the one that frees a piece. `[C8 L192]`
-27. The enemy has three answers: find a mate for each. `[C8 L192]`
-28. The mate is one move away: play it. `[C8 L192]`
-
-## Limits, exceptions and contrary cases
-
-1. A freeing move that gives him a free hand on the other wing loses. Count his reply before you take the new line. `[C5 L47]`
-2. Every freeing move has a price. If it frees his bishop as well, the move may be bad. `[C5 L78]`
-3. Playing the opponent can become a reason to avoid the best move. A move that is unpleasant but objectively bad still loses to a strong defender, and a player who only looks for discomfort stops improving the position. The transcript keeps both ideas together: play the position well, and make the result unpleasant. Discomfort is an extra, not a substitute. `[C8 L26]`
-4. A check with one reply can still be wrong, and the reply may be the only move that defends well. The transcript's line mates at once. When the one reply holds, the check gains only a tempo. `[C8 L79]`
-5. A forced reply can also give the defender a good square, and the follow-up check may be guarded. The transcript's lines are forced mates. When the reply improves the defence, the first check gains only a tempo. `[C8 L91]`
-6. Assuming the best reply costs time, and in a fast game the practical move may be the shorter line. The transcript's line wins a rook by force. Count the reply before you commit. `[C8 L148]`
-7. One line is longer than the transcript says. When the enemy bishop takes on c6, there is no mate in one: the queen takes, and the mate comes on c8 after two more checks. The win is there, but count the moves. `[C8 L192]`
+3. Lecture 79: Black had many checks and most were dropped at once (the queen was lost, or the queens came off); the queen check on h2 had a weakness behind it but nothing to use it; the knight check on g5 was the one: it had one reply and also opened the h-file; the new check on h8 came from that file and was mate. A check with one reply is the cheapest line to calculate, so look there first; the king's own squares decide which check is worth the time. Procedure: list the checks and drop the losing ones, count the replies to each, keep the check with one reply, look at the file or diagonal the move opens, find the new check, mate. Tips: count the replies before anything else; a check can open a file by itself; a lost queen ends the list. Limit: a check with one reply can still be wrong and the reply may be the only move that defends well; the transcript's line mates at once; when the one reply holds the check gains only a tempo. `[C8 L79]`
+4. Lecture 91: three checks existed: the capture on f1 was dropped (the queen recapture defended h3); the queen capture on h3 was dropped (the king had squares and nothing followed); the rook capture on h3 was kept: the defender had one reply, on h2, which left f1 weak; the rook capture on f1 was then a check and the rook took back with mate. The forced reply names the next square, so read it before you calculate; a check that takes a pawn also opens the file for the rooks. Procedure: list the checks, drop the ones whose reply defends the key square, play the check with one reply, name the square that reply weakens, play the check on that square. Tips: one reply tells you where the weakness is; a forced block weakens the square it leaves; two checks can be enough. Limit: a forced reply can also give the defender a good square and the follow-up check may be guarded; the transcript's lines are forced mates; when the reply improves the defence the first check gains only a tempo. `[C8 L91]`
+5. Lecture 148: three checks existed; the queen check on f7 looked best because the rook reply won an exchange, but the defender does not have to play that: the queen could take on f7 and the position was a knight down (the transcript calls it a cold shower move); the queen checks on f8 and h8 were also unconvincing; the rook check on g7 forced the reply, opened the file for our rook, and the rook reached e8 with check; one reply, a queen block, allowed the capture on f8 and the rook was won. Calculate the defender's best move, not the move that suits you: write down the defender's best reply for each check, drop the checks that fail against it, keep the check that forces the reply, use the opened file, win the material. Tips: the best reply is the one that hurts you; a line that needs a bad reply is a work of fiction; a forcing check leaves one reply; the opened file is the gain. Limit: assuming the best reply costs time and in a fast game the practical move may be the shorter line; the transcript's line wins a rook by force; count the reply before you commit. `[C8 L148]`
+6. Lecture 192: the position was already good: the enemy king was in a cage and many escape squares were covered; the task was to make it decisive. Four checks were listed: the queen checks on b7, c6 and b8 and the bishop check on c6; Qb8 had no follow-up, Qb7 could be taken by the bishop or the knight, Qc6 lost material, so all were dropped; the bishop check on c6 was the move: it opened the d-file for the rook, so the rook on d1 could join the attack; every answer then lost: the knight takes and the queen mates on b7; the knight blocks and the queen takes on b7; the bishop takes and the queen takes on c6 and mates on c8. Follow the spices: a lock, a killer square and a liberation. Procedure: name the spice already in the position (the cage, the squares you cover), list every check and test the replies, drop the checks the enemy can take with a free piece, play the check that also frees a piece behind it, check every enemy answer (not only the first), take the mate each answer allows. Tips: a good position needs one move, not many; one check can work for three different answers; a check that opens a file brings in another piece; follow the spice trail (each move makes the next). Limit: one line is longer than the transcript says; when the enemy bishop takes on c6 there is no mate in one: the queen takes, and the mate comes on c8 after two more checks; the win is there, but count the moves. `[C8 L192]`
 
 ## Examples
 

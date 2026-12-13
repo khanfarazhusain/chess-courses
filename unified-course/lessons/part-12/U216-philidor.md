@@ -8,99 +8,25 @@
 
 **Merges 4 source lessons:** C1 L67 *Philidor: The Third-Rank Defence*; C11 L49 *The Philidor Position*; C11 L50 *The Check That Loses*; C11 L53 *The Frontal Defence*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Dropping too early loses at once. `[C1 L67]`
-- Keep your king on the queening square. `[C1 L67]`
-- The defence has a shape. `[C1 L67]`
+## The Philidor defence as a shape (course 1, lecture 67)
 
-## The concept, point by point
+1. DEFENDING ROOK AND PAWN AGAINST ROOK with your king in front of the pawn: the one thing you must never allow is his king reaching the sixth rank (L63). THE SET-UP: your rook on your third rank (his sixth), waiting, with your king on the queening square (L60). THE MOMENT THE PAWN HITS THE SIXTH, DROP THE ROOK TO THE FIRST and check from behind for as long as it takes (L61). DROPPING TOO EARLY LOSES AT ONCE: he uses the sixth rank as shelter for his king and the checks arrive too late (L35). IF HIS KING RETREATS TO THE FOURTH, STOP CHECKING and attack the pawn from behind with the rook (L73). KEEP YOUR KING ON THE QUEENING SQUARE: wandering to the side hands him a Lucena position and the game (L66). IT WORKS FOR b- TO g-PAWNS; with an a- or h-pawn the corner is already a draw without any technique (L64). THE DEFENCE HAS A SHAPE: third rank, then first rank, then checks, and it is the same shape every time (L59). `[C1 L67]`
+2. Use: learn the three-step shape once and it saves half a point every time a rook ending goes wrong (L34); count his king's distance to the sixth rank, while he is on the fifth the third rank is enough (L61); if your rook is already on the first rank when the pawn reaches the sixth, the defence is lost, so check the rank before you shuffle (L35); against a rook pawn, head for the corner and forget the technique (L64). `[C1 L67]`
+3. Limit: Philidor needs your king in front of the pawn. If his king has already reached the sixth, or your king is cut off on the side, the defence does not exist and the position is Lucena for him (L66). It also fails when the pawn is on the fifth and your rook cannot reach the third rank in time. `[C1 L67]`
 
-1. DEFENDING ROOK AND PAWN AGAINST ROOK with your king in front of the pawn: the one thing you must never allow is his king reaching the sixth rank (L63 [→U196]). `[C1 L67]`
-2. THE SET-UP: your rook on your third rank (his sixth), waiting, with your king on the queening square (L60 [→U218]). `[C1 L67]`
-3. THE MOMENT THE PAWN HITS THE SIXTH, DROP THE ROOK TO THE FIRST and check from behind for as long as it takes (L61 [→U206]). `[C1 L67]`
-4. DROPPING TOO EARLY LOSES AT ONCE: he uses the sixth rank as shelter for his king and the checks arrive too late (L35 [→U024]). `[C1 L67]`
-5. IF HIS KING RETREATS TO THE FOURTH, STOP CHECKING and attack the pawn from behind with the rook (L73 [→U039]). `[C1 L67]`
-6. KEEP YOUR KING ON THE QUEENING SQUARE: wandering to the side hands him a Lucena position and the game (L66 [→U215]). `[C1 L67]`
-7. IT WORKS FOR b- TO g-PAWNS; with an a- or h-pawn the corner is already a draw without any technique (L64 [→U209]). `[C1 L67]`
-8. THE DEFENCE HAS A SHAPE: third rank, then first rank, then checks - and it is the same shape every time (L59 [→U053]). `[C1 L67]`
-9. One pawn down, the draw comes from checks, so keep the checks available. `[C11 L49]`
-10. Let his pawn commit first. The pawn on the fourth rank and his king on the fifth is the shape you want. `[C11 L49]`
-11. Then put your rook on the seventh or eighth rank and check without end. His king cannot make progress. `[C11 L49]`
-12. A pinning move is a trap. The pin looks strong and loses, because his king steps forward first. `[C11 L49]`
-13. Rook b1 loses for the same reason: his king comes to the sixth rank, and the checks then run out. `[C11 L49]`
-14. Every move that stops his king stepping forward draws. The pin does not stop it. `[C11 L49]`
-15. The good move is a check that also keeps his king back: rook b4 check. `[C11 L50]`
-16. From b4 the rook stops the king and keeps the rank for checks later. `[C11 L50]`
-17. A check from the seventh rank looks strong and is the losing move. It brings your rook to a square where his king can attack it. `[C11 L50]`
-18. His king then gets a square on the fifth rank, and your checks run out. `[C11 L50]`
-19. One square for his king is enough to lose the draw. Count them before every rook move. `[C11 L50]`
-20. Wait for his pawn to commit, then take the seventh or eighth rank. `[C11 L50]`
-21. With the pawn on the fourth rank, the drawing method is a check from behind the pawn, on the a- or h-file. `[C11 L53]`
-22. The pawn on the fourth rank is a liability for the attacker: it gives your rook a target and it keeps his own king back. `[C11 L53]`
-23. Rook b7 is the losing move. His pawn steps to b5 and his king becomes strong. `[C11 L53]`
-24. When he puts his rook on the fifth rank, only King d6 draws. King d4 lets his rook go to h5 and his king get in. `[C11 L53]`
-25. Then the waiting move rook b7 draws, because he cannot avoid the checks or the trade. `[C11 L53]`
-26. The frontal defence is a waiting game: no progress for either side. `[C11 L53]`
+## One pawn down: keep the checks available (course 11, lectures 49 and 50)
 
-## Process: how to apply it
+4. One pawn down, the draw comes from checks, so keep the checks available. Let his pawn commit first: the pawn on the fourth rank and his king on the fifth is the shape you want (the pawn must commit before the king, not after it). Then put your rook on the seventh or eighth rank (the checking ranks) and check without end; his king cannot make progress (L49). The good move is a check that also keeps his king back: rook b4 check. From b4 the rook stops the king and keeps the rank for checks later; the fourth rank is the square that stops his king, and the rook stays there until the pawn moves (L50). Wait for his pawn to commit, then take the seventh or eighth rank, check from behind and keep checking; waiting moves are correct here, there is nothing else to do. A pinning move is a trap: the pin looks strong and loses, because his king steps forward first, and a pin on a pawn is not a defence when his king is free; rook b1 loses for the same reason, his king coming to the sixth rank so that the checks then run out. Every move that stops his king stepping forward draws; the pin does not stop it (L49). A check from the seventh rank looks strong and is the losing move: it brings your rook to a square where his king can attack it, his king then gets a square on the fifth rank and your checks run out. One square for his king is enough to lose the draw, so count them before every rook move; a checking move is not good just because it is a check (L50). Procedure (L49): note his pawn and his king and wait for the pawn to move; keep your rook on a square that stops his king going forward; when the pawn commits, take the seventh or eighth rank; check from behind and return to the same squares; repeat until the fifty-move rule or the draw is agreed. Procedure (L50): find the square that keeps his king off the fifth rank; check him from there, or wait there; leave your rook on the fourth rank until the pawn moves; when the pawn moves go to the seventh or eighth rank; check from behind and keep checking. A rook on the seventh rank can be attacked by his king, and one free square for his king turns the draw into a loss. `[C11 L49, C11 L50]`
+5. Use: you are a pawn down with rook against rook, take the Philidor squares; his pawn is on the fourth rank, wait for it to move; you can pin the pawn, do not, if his king can step up; you have checks, keep them available at all times (L49). You have rook against rook and pawn, check from the fourth rank; you want to check him, ask what his king gains from it; his king is on the fourth rank, keep it there; his pawn is on the fourth, wait, do not push him (L50). `[C11 L49, C11 L50]`
+6. Limit: the defence fails when his pawn is already on the sixth rank with the king in front; then the checks come too late and the pawn queens. The Philidor position needs the pawn on the fourth or fifth rank when your rook takes its post (L49). The seventh-rank check is not always wrong: when his king is already on the fifth rank and the pawn is on the sixth, the checks must come at once and the rank does not matter; the rank matters here because his king could still choose a better square (L50). `[C11 L49, C11 L50]`
 
-1. Note his pawn and his king. Wait for the pawn to move. `[C11 L49]`
-2. Keep your rook on a square that stops his king going forward. `[C11 L49]`
-3. When the pawn commits, take the seventh or eighth rank. `[C11 L49]`
-4. Check from behind, and return to the same squares. `[C11 L49]`
-5. Repeat until the fifty-move rule or the draw is agreed. `[C11 L49]`
-6. Find the square that keeps his king off the fifth rank. `[C11 L50]`
-7. Check him from there, or wait there. `[C11 L50]`
-8. Leave your rook on the fourth rank until the pawn moves. `[C11 L50]`
-9. When the pawn moves, go to the seventh or eighth rank. `[C11 L50]`
-10. Check from behind, and keep checking. `[C11 L50]`
-11. Check with your rook from behind his pawn. `[C11 L53]`
-12. Return to the same file each time he goes back. `[C11 L53]`
-13. When his rook leaves the pawn, take the pawn's file with your king. `[C11 L53]`
-14. Take the fifth rank with your king when he offers it. `[C11 L53]`
-15. Offer the trade of rooks when it gives a drawn king and pawn ending. `[C11 L53]`
+## The frontal defence: check from behind the pawn (course 11, lecture 53)
 
-## Tips
-
-1. The pawn must commit before the king, not after it. `[C11 L49]`
-2. A pin on a pawn is not a defence when his king is free. `[C11 L49]`
-3. Rank seven and rank eight are the checking ranks. `[C11 L49]`
-4. Waiting moves are correct here; there is nothing else to do. `[C11 L49]`
-5. A checking move is not good just because it is a check. `[C11 L50]`
-6. The fourth rank is the square that stops his king. `[C11 L50]`
-7. A rook on the seventh rank can be attacked by his king. `[C11 L50]`
-8. One free square for his king turns the draw into a loss. `[C11 L50]`
-9. The frontal check works while the pawn is on the fourth rank. `[C11 L53]`
-10. A pawn on the fifth rank gives the attacker a shield. `[C11 L53]`
-11. King d6, not king d4, when you want to hold the pawn. `[C11 L53]`
-12. A drawn king and pawn ending is a good result; take it. `[C11 L53]`
-
-## When to use it
-
-1. Learn the three-step shape once and it saves half a point every time a rook ending goes wrong (L34 [→U229]). `[C1 L67]`
-2. Count his king's distance to the sixth rank: while he is on the fifth, the third rank is enough (L61 [→U206]). `[C1 L67]`
-3. If your rook is already on the first rank when the pawn reaches the sixth, the defence is lost - check the rank before you shuffle (L35 [→U024]). `[C1 L67]`
-4. Against a rook pawn, head for the corner and forget the technique (L64 [→U209]). `[C1 L67]`
-5. You are a pawn down with rook against rook: take the Philidor squares. `[C11 L49]`
-6. His pawn is on the fourth rank: wait for it to move. `[C11 L49]`
-7. You can pin the pawn: do not, if his king can step up. `[C11 L49]`
-8. You have checks: keep them available at all times. `[C11 L49]`
-9. You have rook against rook and pawn: check from the fourth rank. `[C11 L50]`
-10. You want to check him: ask what his king gains from it. `[C11 L50]`
-11. His king is on the fourth rank: keep it there. `[C11 L50]`
-12. His pawn is on the fourth: wait, do not push him. `[C11 L50]`
-13. His pawn is on the fourth rank: check from behind. `[C11 L53]`
-14. He plays his rook to the fifth: take the fifth rank. `[C11 L53]`
-15. You can trade rooks into a drawn pawn ending: do it. `[C11 L53]`
-16. You are winning: get the pawn to the fifth rank first. `[C11 L53]`
-
-## Limits, exceptions and contrary cases
-
-1. Philidor needs your king in front of the pawn. If his king has already reached the sixth, or your king is cut off on the side, the defence does not exist and the position is Lucena for him (L66 [→U215]). It also fails when the pawn is on the fifth and your rook cannot reach the third rank in time. `[C1 L67]`
-2. The defence fails when his pawn is already on the sixth rank with the king in front. Then the checks come too late and the pawn queens. The Philidor position needs the pawn on the fourth or fifth rank when your rook takes its post. `[C11 L49]`
-3. The seventh-rank check is not always wrong. When his king is already on the fifth rank and the pawn is on the sixth, the checks must come at once and the rank does not matter. The rank matters here because his king could still choose a better square. `[C11 L50]`
-4. The frontal defence fails when the pawn is already on the fifth or sixth rank. Then his king has a shield and your checks come from too far. Use the Philidor position instead, and start it before the pawn moves. `[C11 L53]`
+7. With the pawn on the fourth rank, the drawing method is a check from behind the pawn, on the a- or h-file. The pawn on the fourth rank is a liability for the attacker: it gives your rook a target and it keeps his own king back. Rook b7 is the losing move: his pawn steps to b5 and his king becomes strong. When he puts his rook on the fifth rank, only King d6 draws; King d4 lets his rook go to h5 and his king get in; then the waiting move rook b7 draws, because he cannot avoid the checks or the trade. The frontal defence is a waiting game: no progress for either side. Procedure: check with your rook from behind his pawn; return to the same file each time he goes back; when his rook leaves the pawn, take the pawn's file with your king; take the fifth rank with your king when he offers it; offer the trade of rooks when it gives a drawn king and pawn ending. The frontal check works while the pawn is on the fourth rank; a pawn on the fifth rank gives the attacker a shield; king d6, not king d4, when you want to hold the pawn; a drawn king and pawn ending is a good result, take it. `[C11 L53]`
+8. Use: his pawn is on the fourth rank, check from behind; he plays his rook to the fifth, take the fifth rank; you can trade rooks into a drawn pawn ending, do it; you are winning, get the pawn to the fifth rank first. `[C11 L53]`
+9. Limit: the frontal defence fails when the pawn is already on the fifth or sixth rank. Then his king has a shield and your checks come from too far. Use the Philidor position instead, and start it before the pawn moves. `[C11 L53]`
 
 ## Examples
 

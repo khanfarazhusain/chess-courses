@@ -8,117 +8,32 @@
 
 **Merges 4 source lessons:** C1 L80 *Discovered Attack: Move The Curtain*; C12 L32 *Discovered Attack: Unblock A Piece With A Tempo*; C5 L77 *The Discovered Attack*; C5 L79 *Discovered Attack With Tempo*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The lecture draws the line carefully. `[C1 L80]`
-- The mechanics are two pieces on one line. `[C1 L80]`
-- The defence is the same as against any line attack. `[C1 L80]`
-- And the cure for the whole family is one question. `[C1 L80]`
-- A discovered attack unblocks a piece. `[C12 L32]`
-- With the king, it is a discovered check. `[C12 L32]`
-- Two types are named. `[C12 L32]`
-- The moving piece must do a job. `[C12 L32]`
-- The choice of square decides the gain. `[C12 L32]`
-- The discovered attack can be set up. `[C12 L32]`
-- One move can make two attacks. `[C5 L77]`
-- The piece behind does the damage. `[C5 L77]`
-- The discovery is the in-effect clause at work. `[C5 L77]`
-- Two threats beat one defence. `[C5 L77]`
-- The moving piece can give a check and a threat. `[C5 L77]`
-- A loose piece behind the line is the target. `[C5 L77]`
-- You must look for it on every move. `[C5 L77]`
-- A discovery can come with a threat. `[C5 L79]`
-- An absolute tempo is a check. `[C5 L79]`
-- A relative tempo is a threat. `[C5 L79]`
-- The tempo buys you the square. `[C5 L79]`
-- A perpetual check is a draw, not a win. `[C5 L79]`
-- The discovery is often a retreat. `[C5 L79]`
-- The opponent's options decide the value. `[C5 L79]`
+## What a discovered attack is
 
-## The concept, point by point
+1. A discovered attack unblocks a piece: you move one piece out of the way and the line of the piece behind it opens onto a target. The mechanics are two pieces on one line - the back piece aims at the target and the front piece is the curtain - and the discovery is the "in effect" clause at work: pieces block pieces, and a move frees them. The discovery is often a retreat: the piece steps back and the line opens. `[C1 L80, C12 L32, C5 L77, C5 L79]`
+2. Names: in a discovered attack the target is not the king, or the check comes from the piece that moved; when the check comes from the piece whose line was opened, it is a discovered check, which has its own lesson. Course 12 keeps the two names apart, as many books do not, and names two types: an absolute discovered attack comes with a check, a relative one without. `[C1 L80, C12 L32]`
+3. One move makes two attacks: the moving piece hits one square and the piece behind it hits another, and two threats beat one defence, because he has one move and cannot answer both. The piece behind does the damage - your moving piece may be worth nothing; the piece it uncovers wins the game - and the target is usually a loose piece behind the line that nothing protects, so aim the discovery at a loose piece. When nothing is loose, the discovery is weak. `[C5 L77]`
 
-1. A DISCOVERED ATTACK moves one piece out of the way and lets another piece's line open onto a target. The piece that moves is free to do something else on the same move (L38 [→U045], L30 [→U030]). `[C1 L80]`
-2. IF THE MOVING PIECE GIVES CHECK, the tactic is at its strongest: he must answer the check, and the uncovered piece takes its target for nothing (L9 [→U010], L22 [→U101]). `[C1 L80]`
-3. THE LECTURE DRAWS THE LINE CAREFULLY: in a DISCOVERED ATTACK the check comes from the piece that MOVED; when the check comes from the piece whose line was OPENED, that is a discovered CHECK and it gets its own lesson (L75 [→U031]). `[C1 L80]`
-4. THE MECHANICS ARE TWO PIECES ON ONE LINE: the back piece aims at the target, the front piece is the curtain, and the curtain must be able to move with a threat (L35 [→U024]). `[C1 L80]`
-5. THE MOVING PIECE CHOOSES ITS SQUARE, which is why discovered attacks win material even when the target simply moves away: the front piece takes something on its way out (L19 [→U022]). `[C1 L80]`
-6. THE DEFENCE IS THE SAME AS AGAINST ANY LINE ATTACK: block the line, move the target, or trade the back piece (L63 [→U196], L40 [→U153]). `[C1 L80]`
-7. THE WITH-CHECK VERSION IS THE STRONGEST, and the lecture closes on it: it forces the defence of the check first, so in most positions the other half of the tactic costs him material (L22 [→U101]). `[C1 L80]`
-8. AND THE CURE FOR THE WHOLE FAMILY IS ONE QUESTION: does my moving piece gain something on its way out? A discovered attack where the curtain moves to a useless square is a check given for no reason (L27 [→U105], G37 [→U135]). `[C1 L80]`
-9. A DISCOVERED ATTACK UNBLOCKS A PIECE. Moving one piece reveals the attack of the piece behind it, on a piece that is not the king. `[C12 L32]`
-10. WITH THE KING, IT IS A DISCOVERED CHECK. The transcript keeps the two names apart, and many books do not. `[C12 L32]`
-11. TWO TYPES ARE NAMED. An absolute discovered attack comes with a check; a relative one comes without. `[C12 L32]`
-12. THE MOVING PIECE MUST DO A JOB. Move it to a square where it attacks something, or gives check, so the enemy has no free move. `[C12 L32]`
-13. THE CHOICE OF SQUARE DECIDES THE GAIN. One square wins a pawn, another wins a rook, and a third wins the queen. `[C12 L32]`
-14. THE DISCOVERED ATTACK CAN BE SET UP. A check or a sacrifice can put the enemy on the square you need before the attack starts. `[C12 L32]`
-15. ONE MOVE CAN MAKE TWO ATTACKS. The piece that moves hits one square and the piece behind it hits another. `[C5 L77]`
-16. THE PIECE BEHIND DOES THE DAMAGE. Your moving piece may be worth nothing; the piece it uncovers wins the game. `[C5 L77]`
-17. THE DISCOVERY IS THE IN-EFFECT CLAUSE AT WORK. Pieces block pieces, and a move frees them. `[C5 L77]`
-18. TWO THREATS BEAT ONE DEFENCE. He has one move, so he cannot answer both. `[C5 L77]`
-19. THE MOVING PIECE CAN GIVE A CHECK AND A THREAT. That is the strongest form, because the check must be answered. `[C5 L77]`
-20. A LOOSE PIECE BEHIND THE LINE IS THE TARGET. The discovery usually hits something that nothing protects. `[C5 L77]`
-21. YOU MUST LOOK FOR IT ON EVERY MOVE. The move that wins is often not the move you wanted to play. `[C5 L77]`
-22. A DISCOVERY CAN COME WITH A THREAT. The moving piece attacks something, and the piece behind it attacks something else. `[C5 L79]`
-23. AN ABSOLUTE TEMPO IS A CHECK. He must answer it, and he has no choice. `[C5 L79]`
-24. A RELATIVE TEMPO IS A THREAT. He has options, so look at them all. `[C5 L79]`
-25. THE TEMPO BUYS YOU THE SQUARE. You need the free move to finish the plan. `[C5 L79]`
-26. A PERPETUAL CHECK IS A DRAW, NOT A WIN. Count the material before you take it. `[C5 L79]`
-27. THE DISCOVERY IS OFTEN A RETREAT. The piece steps back and the line opens. `[C5 L79]`
-28. THE OPPONENT'S OPTIONS DECIDE THE VALUE. Fewer options make the move stronger. `[C5 L79]`
+## The moving piece must do a job
 
-## Process: how to apply it
+4. The moving piece is free to do something else on the same move, and it must: move it to a square where it attacks something, takes something or gives check, so the enemy has no free move. It chooses its square, which is why discovered attacks win material even when the target simply moves away - the front piece takes something on its way out - and the choice of square decides the gain: one square wins a pawn, another a rook, a third the queen. The cure for the whole family is one question: does my moving piece gain something on its way out? A discovered attack where the curtain moves to a useless square is a check given for no reason. `[C1 L80, C12 L32, C5 L77, C5 L79]`
+5. The with-check version is the strongest: if the moving piece gives check, he must answer the check, the uncovered piece takes its target for nothing, and he cannot save the rook or queen you attack. Prefer it - it cannot be answered by saving the target, so in most positions the other half costs him material. That is why the absolute form is the one to look for first: choose the square for the front piece that also gives check, and when his king is open, use a check. `[C1 L80, C12 L32, C5 L77, C5 L79]`
+6. Tempo: an absolute tempo is a check - he must answer and has no choice. A relative tempo is a threat - he has options, so look at them all and list his other replies; say which kind your tempo is. The opponent's options decide the value: fewer options make the move stronger. The tempo buys you the square: you need the free move to finish the plan, so when you need one move, look for the discovery with a threat. `[C5 L79]`
+7. A relative discovered attack needs care: it can give the enemy a free move and with it a check of his own, or the piece you attack takes your rook instead; a relative tempo can fail if he has a good reply, and a discovery that gives him a stronger threat of his own loses. Count the enemy's replies and check his best reply before you unblock. A discovered attack on a target that can move away is often just a tempo; the version that wins is the one where the moving piece takes something or gives check. `[C12 L32, C5 L79, C5 L77, C1 L80]`
+8. A perpetual check is a draw, not a win: count the result before you take it. When the position is equal, a perpetual check saves the game. `[C5 L79]`
 
-1. Find a piece of yours that stands in front of a line piece. `[C12 L32]`
-2. Look along the line behind it: what does it hit when the front piece leaves? `[C12 L32]`
-3. Choose the square for the front piece that also gives check. `[C12 L32]`
-4. Play it, and take the piece the enemy leaves behind. `[C12 L32]`
-5. Count what the enemy can do in reply before you start. `[C12 L32]`
-6. Note the lines between your pieces and his. `[C5 L77]`
-7. Find the piece that blocks one of your pieces. `[C5 L77]`
-8. Move it with a check or a threat. `[C5 L77]`
-9. Take the piece the discovery leaves loose. `[C5 L77]`
-10. Find the piece that blocks a line. `[C5 L79]`
-11. Move it so that it also attacks something. `[C5 L79]`
-12. List his replies to the new attack. `[C5 L79]`
-13. Use the free move to finish the plan. `[C5 L79]`
+## Finding and setting it up
 
-## Tips
+9. You must look for it on every move - the move that wins is often not the move you wanted to play. Before any quiet move, look along your own lines: is a piece of yours standing in front of a bishop, rook or queen with a target behind it? Moving it with tempo is free material. Ask what your piece uncovers when it moves. The front piece is often a bishop or a knight and the back piece a rook. `[C5 L77, C1 L80, C12 L32]`
+10. The discovered attack can be set up: a check or a sacrifice (a lure) can put the enemy king or queen on the square you need, setting up the discovery without other preparation. If the front piece has no good square, the discovery is a plan you cannot execute yet. `[C12 L32, C1 L80]`
+11. Process: note the lines between your pieces and his; find a piece of yours that stands in front of a line piece and blocks it; look along the line behind it - what does it hit when the front piece leaves?; move it with a check or a threat (so that it also attacks something), listing his replies to the new attack; then take the piece the discovery leaves loose - the dearest first, not the nearest - or use the free move to finish the plan. `[C5 L77, C5 L79, C12 L32]`
+12. Use it when a knight blocks your queen (move the knight with a check); when a bishop stands in front of a rook on a file; when his queen stands on an open line (look behind it) or is loose (attack it with the discovery); when the enemy king is on the same side as the loose piece; when the front piece has a checking square that also attacks; and when the discovery hits two pieces - take the more valuable one. `[C5 L77, C12 L32, C5 L79]`
 
-1. With a check, the enemy cannot take the rook or the queen you attack. `[C12 L32]`
-2. The front piece is often a bishop or a knight; the back piece a rook. `[C12 L32]`
-3. Take the dearest piece first, not the nearest. `[C12 L32]`
-4. A relative attack needs care: the enemy may have a check of his own. `[C12 L32]`
-5. Ask what your piece uncovers when it moves. `[C5 L77]`
-6. Aim the discovery at a loose piece. `[C5 L77]`
-7. Let the moving piece make a threat of its own. `[C5 L77]`
-8. Say if the tempo is a check or only a threat. `[C5 L79]`
-9. With a relative tempo, list his other replies. `[C5 L79]`
-10. Count the result before you take a perpetual check. `[C5 L79]`
+## Defending against it
 
-## When to use it
-
-1. Before any quiet move, look along your own lines: is a piece of yours standing in front of a bishop, rook or queen that has a target behind it? Moving that piece with tempo is free material (L43 [→U199], L31 [→U140]). `[C1 L80]`
-2. Prefer the version where the moving piece CHECKS: it cannot be answered by saving the target (L22 [→U101]). `[C1 L80]`
-3. Pair it with a lure: a sacrifice that pulls his king or queen onto the line sets up the discovery without any preparation (L41 [→U155], L38 [→U045]). `[C1 L80]`
-4. Watch for it against you: whenever your piece is the "curtain", it is not really defending anything - moving it may lose the piece behind (L30 [→U030]). `[C1 L80]`
-5. When a bishop stands in front of a rook on a file. `[C12 L32]`
-6. When the enemy king is on the same side as the loose piece. `[C12 L32]`
-7. When the front piece has a checking square that also attacks. `[C12 L32]`
-8. When a knight blocks your queen, move the knight with a check. `[C5 L77]`
-9. When his queen stands on an open line, look behind it. `[C5 L77]`
-10. When the discovery hits two pieces, take the more valuable one. `[C5 L77]`
-11. When nothing is loose, the discovery is weak. `[C5 L77]`
-12. When you need one move, look for the discovery with a threat. `[C5 L79]`
-13. When his king is open, use a check. `[C5 L79]`
-14. When the position is equal, a perpetual check saves the game. `[C5 L79]`
-15. When his queen is loose, attack it with the discovery. `[C5 L79]`
-
-## Limits, exceptions and contrary cases
-
-1. A discovered attack on a target that can move away is often just a tempo; the version that wins is the one where the moving piece takes something or gives check (L34 [→U229], L19 [→U022]). And if the front piece has no good square, the discovery is a plan you cannot execute yet (L43 [→U199]). `[C1 L80]`
-2. A relative discovered attack can give the enemy a free move, and with it a check of his own; the piece you attack takes your rook instead. That is why the absolute form, with check, is the one to look for first. Count the enemy's replies before you unblock. `[C12 L32]`
-3. A discovery that gives him a stronger threat of his own loses. Check his best reply first. `[C5 L77]`
-4. A relative tempo can fail if he has a good reply. Check every reply before you count on the free move. `[C5 L79]`
+13. The defence is the same as against any line attack: block the line, move the target, or trade the back piece. And watch for it against you: whenever your piece is the curtain, it is not really defending anything - moving it may lose the piece behind. `[C1 L80]`
 
 ## Examples
 

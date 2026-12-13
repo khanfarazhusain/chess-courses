@@ -8,142 +8,29 @@
 
 **Merges 5 source lessons:** C5 L39 *Do Not Spend Time On Irreversible Moves*; C7 L9 *Activate The Protocol*; C7 L11 *Transitions Are Key Moments*; C8 L4 *Lower The Stakes Of Your Errors*; C8 L5 *Know When The Position Is Critical*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A move that cannot be taken back needs a good reason. `[C5 L39]`
-- A move that keeps your pieces healthy is often the best move. `[C5 L39]`
-- A relative pin keeps an option open. `[C5 L39]`
-- A long think on a poisoned pawn is often a bad investment. `[C5 L39]`
-- A central move can carry hidden tactics. `[C5 L39]`
-- The basic fork is easier to miss than the brilliant move. `[C5 L39]`
-- Time on the clock is part of the calculation. `[C5 L39]`
-- A key moment is a moment that deserves time. `[C7 L9]`
-- Intuition goes first. `[C7 L9]`
-- The quick inventory comes next. `[C7 L9]`
-- Candidate moves come in a fixed order. `[C7 L9]`
-- Verify before you let go. `[C7 L9]`
-- A transition is a change of room or of material. `[C7 L11]`
-- At a transition the old plan is void and the objectives change. `[C7 L11]`
-- The most common transition is the queen trade. `[C7 L11]`
-- The second is the castle of the opponent. `[C7 L11]`
-- The third is a change of material. `[C7 L11]`
+## Spending time: key and critical moments
 
-## The concept, point by point
+1. A key moment is a moment that deserves time. The triggers: you do not know what to play, there are several captures, a piece is aligned with another, a threat against you exists, the opponent played something unexpected, the position just changed, or you are about to give material. A critical position is a high-stakes point where the result or the whole course of the game is decided by the move you play; it is critical when one move changes the result, not when it is complicated, and criticality is not always tactical: a permanent weakness, a bad pawn structure or a bishop blocked in for the rest of the game can decide everything. Ask three questions: is there a tactical threat, is a change irreversible, are the risks high; then choose the depth: a long forced line, a wider search, or plain positional judgement. Do not resign and do not panic: fear and overconfidence change your judgement, not the board. Endgame transitions are critical: the same passed pawn wins in one endgame and draws in another. Strong players keep the game on a good course; weak players blunder, so the course changes anyway; the last mistake decides the game (Tartakower said it in one line). If the move is irreversible, spend the time. `[C7 L9, C8 L5]`
+2. A move that cannot be taken back needs a good reason: a queen sent away from the king cannot return to defend him; demand a forced line, not a hope (ask if the move can be undone; when you cannot decide choose the move you can undo; when your queen leaves the king, count the checks he gains). A move that keeps your pieces healthy is often best: central pieces do several jobs at once, and a central move can carry hidden tactics, pieces with power creating threats not visible at first. A relative pin keeps an option open, letting you trade queens and end the attack when you want. A long think on a poisoned pawn is often a bad investment: if he spent half an hour there he did not plan to take it (do not race him for it; when a pawn looks poisoned leave it and improve a piece). The basic fork is easier to miss than the brilliant move: check the simple captures and the simple fork before you admire your plan, and once more when you find a plan. Time on the clock is part of the calculation: a move you refuse in principle saves half an hour. `[C5 L39]`
+3. Limit: some irreversible moves win the game and refusing them in principle loses the chance; the rule asks for a forced line, not a ban. `[C5 L39]`
 
-1. A MOVE THAT CANNOT BE TAKEN BACK NEEDS A GOOD REASON. A queen sent away from the king cannot return to defend him. `[C5 L39]`
-2. A MOVE THAT KEEPS YOUR PIECES HEALTHY IS OFTEN THE BEST MOVE. Central pieces do several jobs at once. `[C5 L39]`
-3. A RELATIVE PIN KEEPS AN OPTION OPEN. It lets you trade queens and end the attack when you want to. `[C5 L39]`
-4. A LONG THINK ON A POISONED PAWN IS OFTEN A BAD INVESTMENT. If he spent half an hour there, he did not plan to take it. `[C5 L39]`
-5. A CENTRAL MOVE CAN CARRY HIDDEN TACTICS. Pieces with power create threats that are not visible at first. `[C5 L39]`
-6. THE BASIC FORK IS EASIER TO MISS THAN THE BRILLIANT MOVE. Check the simple captures before you admire your plan. `[C5 L39]`
-7. TIME ON THE CLOCK IS PART OF THE CALCULATION. A move you refuse in principle saves half an hour. `[C5 L39]`
-8. A KEY MOMENT IS A MOMENT THAT DESERVES TIME. The triggers are: you do not know what to play, there are several captures, a piece is aligned with another, a threat against you exists, the opponent played something unexpected, the position just changed, or you are about to give material. `[C7 L9]`
-9. INTUITION GOES FIRST. Say the move your eye likes, look at it for a moment, and if it holds, play it fast. The protocol is the fallback. `[C7 L9]`
-10. THE QUICK INVENTORY COMES NEXT: loose pieces, alignments, the exposed king, your most active piece, your weakest pawn. `[C7 L9]`
-11. CANDIDATE MOVES COME IN A FIXED ORDER: checks, then captures, then threats, then one safe move. The safe move is the move you play if nothing else works. `[C7 L9]`
-12. CALCULATE THE MOST FORCING CANDIDATE FIRST and go one move past the end of the line. Compare it with the safe move, then choose. `[C7 L9]`
-13. VERIFY BEFORE YOU LET GO. If the line fails or the clock runs low, play the safe move. A safe move is a decision, not a defeat. `[C7 L9]`
-14. A TRANSITION IS A CHANGE OF ROOM OR OF MATERIAL: the castle, the queen trade, the first sacrifice, the king that starts to walk. `[C7 L11]`
-15. AT A TRANSITION THE OLD PLAN IS VOID AND THE OBJECTIVES CHANGE. Stop, re-read the board, and name the room you are in now. `[C7 L11]`
-16. THE MOST COMMON TRANSITION IS THE QUEEN TRADE. The moment the queens leave, the king becomes a fighting piece and room three rules apply. `[C7 L11]`
-17. THE SECOND IS THE CASTLE OF THE OPPONENT. Once his king is safe, the attacks on the center stop working and room two work starts. `[C7 L11]`
-18. THE THIRD IS A CHANGE OF MATERIAL: a sacrifice, a two-for-one, a passed pawn created. From that move the count of material decides, not the count of pieces. `[C7 L11]`
-19. A TRANSITION ALSO CHANGES HIS PLAN, so his threats must be read again. The move that was safe before the trade may be a blunder after it. `[C7 L11]`
-20. Humans calculate badly. Players below 2000 often lose by leaving a piece undefended, not by missing a deep combination. `[C8 L4]`
-21. An undefended piece is a concrete downside. It gives the opponent a target and turns an ordinary position into a critical one. `[C8 L4]`
-22. Prevention lowers the stakes. If every piece and pawn is defended, the opponent has nothing to take. `[C8 L4]`
-23. Prophylaxis works before the threat exists. A blockaded pawn never has to be calculated again. `[C8 L4]`
-24. Overprotection keeps a piece defended after its defender moves, so the defender is free to work elsewhere. `[C8 L4]`
-25. Solid openings and positional play cut the risk. John Nunn's rule says it plainly: do not analyse unnecessary tactics. `[C8 L4]`
-26. A critical position is a high-stakes point. The result, or the whole course of the game, is decided by the move you play there. `[C8 L5]`
-27. Criticality is not always tactical. A permanent weakness, a bad pawn structure or a bishop blocked in for the rest of the game can decide everything. `[C8 L5]`
-28. Ask three questions: is there a tactical threat, is a change irreversible, are the risks high. `[C8 L5]`
-29. Then choose the depth: a long forced line, a wider search, or plain positional judgement. `[C8 L5]`
-30. Do not resign and do not panic. Fear and overconfidence change your judgement, not the board. `[C8 L5]`
-31. Endgame transitions are critical positions: the same passed pawn wins in one endgame and draws in another. `[C8 L5]`
+## The key-moment protocol
 
-## Process: how to apply it
+4. Intuition goes first: say the move your eye likes, look at it for a moment, and if it holds play it fast; the protocol is the fallback. The quick inventory comes next: loose pieces, alignments, the exposed king, your most active piece, your weakest pawn. Candidate moves come in a fixed order: checks, then captures, then threats, then one safe move (the move you play if nothing else works). Calculate the most forcing candidate first and go one move past the end of the line, compare it with the safe move, then choose. Verify before you let go: if the line fails or the clock runs low, play the safe move; a safe move is a decision, not a defeat; it saves time even when it is not best, and ends the thinking. `[C7 L9]`
+5. Procedure: notice the trigger and stop, giving yourself a fixed time of about 90 seconds; state your intuition in one sentence; take the quick inventory; write the candidates (checks, captures, threats, safe move); calculate the most forcing one, then see one more move of his; check his forcing moves against your chosen move, then play it. Tips: two or three moves deep is enough at every level below master; do the inventory on his clock, his time costing you nothing; if a line needs four moves, look for a quieter move that keeps the position good; after you move, stand up and get water: a fresh look finds the threats a tired look misses. Use it when you have more than one capture (run the protocol instead of picking the first), when he spends a long time and plays something unexpected (treat it as a trigger and re-inventory), when you are about to sacrifice (write the line down in your head first). Limit: the protocol on every move wastes the clock and is not what the talk does; it is for key moments only, the rest played fast; against an opponent in severe time trouble speed is worth more than accuracy, and a forced mate does not need an inventory. `[C7 L9]`
+6. Procedure for criticality: notice the red flag (a loose piece, a weak king, a pawn move that cannot be taken back); name what is at stake (a piece, the initiative, the endgame, the game); list the forcing moves before any quiet move; play the main line to a quiet position and judge it there; compare the best forcing line with the best quiet move; as the defender calculate before you resign. Use it when your position looks lost (calculate the checks before you give up), when you are winning (find the move that keeps the win, not the fastest), when a piece is loose in his camp (treat it as critical), and when you must choose an endgame (judge each endgame, not the material). Limit: the idea is weaker between weak players: when both sides blunder every few moves one mistake rarely decides, and ten minutes on a "critical" position costs clock time needed later; use it when the position is quiet and accurate play matters; in a sharp mess calculate the forcing moves and move on. `[C8 L5]`
 
-1. Notice which of your moves cannot be taken back. `[C5 L39]`
-2. For those moves, demand a forced line, not a hope. `[C5 L39]`
-3. Check the cheap, healthy alternative that keeps your options. `[C5 L39]`
-4. Check his basic forks and captures in the resulting position. `[C5 L39]`
-5. Notice the trigger and stop. Give yourself a fixed time, about 90 seconds. `[C7 L9]`
-6. State your intuition in one sentence. `[C7 L9]`
-7. Take the quick inventory of the board. `[C7 L9]`
-8. Write down the candidates in the order: checks, captures, threats, safe move. `[C7 L9]`
-9. Calculate the most forcing one, then see one more move of the opponent. `[C7 L9]`
-10. Check his forcing moves against your chosen move, then play it. `[C7 L9]`
-11. Notice the transition: a castle, a queen trade, a capture that changes the balance, a king that moves. `[C7 L11]`
-12. Stop the fast play and say which room you are in now. `[C7 L11]`
-13. Re-count the material and the loose pieces. `[C7 L11]`
-14. Read his last move again for the new threat it creates. `[C7 L11]`
-15. Choose the objective of the new room, not the one of the old room. `[C7 L11]`
-16. Only then continue at speed. `[C7 L11]`
-17. Scan your own position for undefended pieces and pawns. `[C8 L4]`
-18. Defend them, or make sure they cannot be reached. `[C8 L4]`
-19. Before a pawn move, ask which squares it stops covering. `[C8 L4]`
-20. Check the opponent's undefended pieces in the same way. `[C8 L4]`
-21. If the position has no target, improve a piece; do not force tactics. `[C8 L4]`
-22. Notice the red flag: a loose piece, a weak king, a pawn move that cannot be taken back. `[C8 L5]`
-23. Name what is at stake: a piece, the initiative, the endgame, the game. `[C8 L5]`
-24. List the forcing moves before any quiet move. `[C8 L5]`
-25. Play the main line to a quiet position and judge it there. `[C8 L5]`
-26. Compare the best forcing line with the best quiet move. `[C8 L5]`
-27. If you are the defender, calculate before you resign. `[C8 L5]`
+## Transitions
 
-## Tips
+7. A transition is a change of room or of material: the castle, the queen trade, the first sacrifice, the king that starts to walk. At a transition the old plan is void and the objectives change: stop, re-read the board, and name the room you are in now (say it out loud: it prevents the old plan running on). The most common is the queen trade: the moment the queens leave the king becomes a fighting piece and room three rules apply; treat it as a new game, the biggest change on the board. The second is the opponent's castle: once his king is safe the attacks on the centre stop working and room two work starts. The third is a change of material (a sacrifice, a two-for-one, a passed pawn created): from that move the count of material decides, not the count of pieces. A transition also changes his plan, so his threats must be read again: the move that was safe before the trade may be a blunder after it. `[C7 L11]`
+8. Procedure: notice the transition (a castle, a queen trade, a capture that changes the balance, a king that moves); stop the fast play and say which room you are in; re-count the material and the loose pieces; read his last move again for the new threat; choose the objective of the new room, not the old; only then continue at speed. After a sacrifice the only question is whether the attack is worth the material: look for the mate before the pawn; a transition with your king still in the centre is the most dangerous. When the queens leave stop and check the 10-point rule; when he castles give up the attack on the centre and look for a new focal square near his king; when a sacrifice lands re-count material and loose pieces before following up. Limit: not every capture is a transition: a forced recapture in the middle of a sequence changes nothing and stopping wastes time; the stop is for a change of character, not every move in a line. `[C7 L11]`
 
-1. Ask if the move can be undone; if not, demand a forced line. `[C5 L39]`
-2. When his long think points at a pawn, do not race him for it. `[C5 L39]`
-3. Check the simple fork before the clever idea. `[C5 L39]`
-4. The safe move saves time even when it is not best. It ends the thinking. `[C7 L9]`
-5. Two or three moves deep is enough at every level below master. `[C7 L9]`
-6. Do the inventory on the opponent's clock. His time costs you nothing. `[C7 L9]`
-7. If a line needs four moves to work, look for a quieter move that keeps the position good. `[C7 L9]`
-8. After you move, stand up and get water. A fresh look finds the threats that a tired look misses. `[C7 L9]`
-9. The queen trade is the biggest change on the board. Treat it as a new game. `[C7 L11]`
-10. After a sacrifice, the only question is whether the attack is worth the material. Look for the mate before you look for the pawn. `[C7 L11]`
-11. A transition with your king still in the center is the most dangerous one. `[C7 L11]`
-12. Say the new room out loud. It prevents the old plan from running on. `[C7 L11]`
-13. Count undefended pieces, not material. `[C8 L4]`
-14. A defended piece can be attacked all day. `[C8 L4]`
-15. Ask what a pawn move weakens, not only what it gains. `[C8 L4]`
-16. A blockaded pawn is a pawn you never have to count again. `[C8 L4]`
-17. A solid opening is prevention done before move ten. `[C8 L4]`
-18. A position is critical when one move changes the result, not when it is complicated. `[C8 L5]`
-19. Strong players keep the game on a good course; weak players blunder, so the course changes anyway. `[C8 L5]`
-20. The last mistake decides the game: Tartakower said it in one line. `[C8 L5]`
-21. If the move is irreversible, spend the time. `[C8 L5]`
+## Prevention
 
-## When to use it
-
-1. When your queen leaves the king, count the checks he gains. `[C5 L39]`
-2. When a pawn looks poisoned, leave it and improve a piece. `[C5 L39]`
-3. When you cannot decide, choose the move you can undo. `[C5 L39]`
-4. When you find a plan, check the simple fork once more. `[C5 L39]`
-5. When you have more than one capture available, run the protocol instead of picking the first. `[C7 L9]`
-6. When the opponent spends a long time and plays an unexpected move, treat it as a trigger and re-inventory. `[C7 L9]`
-7. When you are about to sacrifice, run the protocol and write the line down in your head before you play it. `[C7 L9]`
-8. When the queens leave the board, stop and check the 10-point rule before your next move. `[C7 L11]`
-9. When your opponent castles, give up the attack on the center and look for a new focal square near his king. `[C7 L11]`
-10. When a sacrifice lands, re-count the material and the loose pieces before you follow up. `[C7 L11]`
-11. You keep losing pieces: play a solid opening and defend first. `[C8 L4]`
-12. Your opponent has one loose piece: look for the move that wins it. `[C8 L4]`
-13. A pawn break looks tempting: check the squares it stops covering. `[C8 L4]`
-14. The position is quiet: overprotect the centre and wait. `[C8 L4]`
-15. Your position looks lost: calculate the checks before you give up. `[C8 L5]`
-16. You are winning: find the move that keeps the win, not the fastest one. `[C8 L5]`
-17. A piece is loose in the opponent's camp: treat the position as critical. `[C8 L5]`
-18. You must choose an endgame: judge each endgame, not the material. `[C8 L5]`
-
-## Limits, exceptions and contrary cases
-
-1. Some irreversible moves win the game, and refusing them in principle loses the chance. The rule asks for a forced line, not for a ban. `[C5 L39]`
-2. The protocol on every move wastes the clock and is not what the talk does: it is used at key moments only, and the rest of the game is played fast. Against an opponent in severe time trouble, speed is worth more than accuracy, and a forced mate does not need an inventory. `[C7 L9]`
-3. Not every capture is a transition. A forced recapture in the middle of a sequence changes nothing and stopping there wastes time. The stop is for a change of character, not for every move in a line. `[C7 L11]`
-4. Prevention is not a plan by itself. A player who only defends gives the opponent a free hand and drifts into a passive position. The advice also fails against an opponent who is already attacking: then the answer is a counter-threat, not another defender. Defence lowers the stakes; it does not win the game. `[C8 L4]`
-5. The idea of a critical position is weaker between weak players. When both sides blunder every few moves, one mistake rarely decides the game, and spending ten minutes on a "critical" position costs clock time that is needed later. Use the idea when the position is quiet and accurate play matters; in a sharp mess, calculate the forcing moves and move on. `[C8 L5]`
+9. Humans calculate badly: players below 2000 often lose by leaving a piece undefended, not by missing a deep combination. An undefended piece is a concrete downside, a target that turns an ordinary position into a critical one; prevention lowers the stakes (if every piece and pawn is defended he has nothing to take). Prophylaxis works before the threat exists: a blockaded pawn never has to be calculated again. Overprotection keeps a piece defended after its defender moves, freeing the defender to work elsewhere. Solid openings and positional play cut the risk (a solid opening is prevention done before move ten): John Nunn's rule is not to analyse unnecessary tactics. Count undefended pieces, not material (a defended piece can be attacked all day); ask what a pawn move weakens, not only what it gains. `[C8 L4]`
+10. Procedure: scan your own position for undefended pieces and pawns and defend them or make sure they cannot be reached; before a pawn move ask which squares it stops covering; check his undefended pieces the same way; if the position has no target improve a piece, do not force tactics. Use it when you keep losing pieces (play a solid opening and defend first), he has one loose piece (look for the move that wins it), a pawn break looks tempting (check the squares it stops covering), and the position is quiet (overprotect the centre and wait). Limit: prevention is not a plan by itself: a player who only defends gives a free hand and drifts passive; against an opponent already attacking the answer is a counter-threat, not another defender; defence lowers the stakes, it does not win the game. `[C8 L4]`
 
 ## Examples
 

@@ -8,89 +8,11 @@
 
 **Merges 3 source lessons:** C1 L91 *The Windmill: Discovered Check On Repeat*; C12 L31 *The Windmill: Check, Grab, Check Again*; C5 L130 *The Windmill*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The front piece sweeps. `[C1 L91]`
-- Stop while it still pays. `[C1 L91]`
-- The defence is prevention. `[C1 L91]`
-- A windmill is a discovered check that keeps coming back. `[C12 L31]`
-- The bishop behind the rook gives the next check. `[C12 L31]`
-- The king bounces between two squares. `[C12 L31]`
-- The rook takes one piece for each check. `[C12 L31]`
-- Rook and bishop are the usual pair. `[C12 L31]`
-- A queen is rare in a windmill. `[C12 L31]`
-- The windmill is a series of checks. `[C5 L130]`
-- The pinned piece can be left alone. `[C5 L130]`
-- Take with check, not for free. `[C5 L130]`
-- The king must have only one square. `[C5 L130]`
-- The piece behind the king is the mill. `[C5 L130]`
-- Version one is the capture. `[C5 L130]`
-- The end is a queen or a mate. `[C5 L130]`
+## The windmill
 
-## The concept, point by point
-
-1. IT NEEDS A BATTERY AIMED AT HIS KING and a front piece that can move with check on every single turn (L81 [→U037]). `[C1 L91]`
-2. THE FRONT PIECE SWEEPS: the rook takes everything it can reach while the bishop behind gives check each time it steps aside (L76 [→U034]). `[C1 L91]`
-3. EVERY MOVE IS A CHECK, so he never gets the free move that would save his material: the tempo is the whole mechanism (L22 [→U101]). `[C1 L91]`
-4. DOUBLE CHECK IS THE HARDER VERSION where the front piece also gives check, and then there is nothing to block (L82 [→U037]). `[C1 L91]`
-5. STOP WHILE IT STILL PAYS: the last move of the sweep must be mate or a retreat to a safe square, or the windmill turns into a lost piece (L83 [→U027]). `[C1 L91]`
-6. THE DEFENCE IS PREVENTION: never allow rook (or queen) and bishop aimed at your king with a loose piece near the line (L35 [→U024]). `[C1 L91]`
-7. THE SAME GEOMETRY WINS IN THE ENDGAME, where the sweep collects rooks instead of kings (L76 [→U034]). `[C1 L91]`
-8. A WINDMILL IS A DISCOVERED CHECK THAT KEEPS COMING BACK. The rook checks, the king steps into the corner, and the rook swings along the seventh rank. `[C12 L31]`
-9. THE BISHOP BEHIND THE ROOK GIVES THE NEXT CHECK. The rook stood on the bishop's diagonal, so every step of the rook opens the bishop's line. `[C12 L31]`
-10. THE KING BOUNCES BETWEEN TWO SQUARES. One square is blocked by the king's own piece, so it can only go back and forth. `[C12 L31]`
-11. THE ROOK TAKES ONE PIECE FOR EACH CHECK. Every check buys one capture, and the mill goes on until the seventh rank is empty. `[C12 L31]`
-12. ROOK AND BISHOP ARE THE USUAL PAIR. The transcript names rook with bishop, and also rook with knight and bishop with knight. `[C12 L31]`
-13. A QUEEN IS RARE IN A WINDMILL. With a queen on the board you would usually mate instead of milling. `[C12 L31]`
-14. THE WINDMILL IS A SERIES OF CHECKS. Each check wins material, and the same position comes back. `[C5 L130]`
-15. THE PINNED PIECE CAN BE LEFT ALONE. Do not take it while the checks keep coming. `[C5 L130]`
-16. TAKE WITH CHECK, NOT FOR FREE. One capture with check is worth more than two without. `[C5 L130]`
-17. THE KING MUST HAVE ONLY ONE SQUARE. That is what turns the series into a seesaw. `[C5 L130]`
-18. THE PIECE BEHIND THE KING IS THE MILL. Every move of the king uncovers it again. `[C5 L130]`
-19. VERSION ONE IS THE CAPTURE. Version two is the capture with check, and you still move again. `[C5 L130]`
-20. THE END IS A QUEEN OR A MATE. Stop the mill when the material is enough. `[C5 L130]`
-
-## Process: how to apply it
-
-1. Put the rook on g7 with check, and see that a bishop guards it. `[C12 L31]`
-2. Count the king's squares: it must have only two, and one is blocked. `[C12 L31]`
-3. Step the rook along the seventh rank, off the bishop's diagonal. `[C12 L31]`
-4. Take one piece, take the check, and come back to g7. `[C12 L31]`
-5. Repeat until the seventh rank is empty, then mate or count the gain. `[C12 L31]`
-6. Pin the piece that guards the checking square. `[C5 L130]`
-7. Give the check that makes him move his king. `[C5 L130]`
-8. Take the piece with the next check. `[C5 L130]`
-9. Repeat until the material is enough. `[C5 L130]`
-
-## Tips
-
-1. The bishop must stand on the diagonal that runs through the corner. `[C12 L31]`
-2. The king needs a blocked square, or it walks out on the third check. `[C12 L31]`
-3. The rook stays on the seventh rank; every step off it is a new check. `[C12 L31]`
-4. Count the pieces on the seventh rank before you start the mill. `[C12 L31]`
-5. Take with check when you can. `[C5 L130]`
-6. Keep the king on one square and keep checking. `[C5 L130]`
-7. Do not stop the checks to take a loose piece. `[C5 L130]`
-
-## When to use it
-
-1. When a discovered check is available, count what the front piece can take on its way round before you look for mate (L81 [→U037]). `[C1 L91]`
-2. Start the sweep with the capture that removes his best defender, not the biggest one (L73 [→U039]). `[C1 L91]`
-3. If the king has one flight square, cover it first and the sweep becomes mate in two (L83 [→U027]). `[C1 L91]`
-4. Against a windmill, the only resource is to give the king a square: a pawn move or a piece sacrifice that opens luft (L62 [→U197]). `[C1 L91]`
-5. When the enemy king sits on g8 with a blocked f8 square. `[C12 L31]`
-6. When your bishop covers the long diagonal to h8. `[C12 L31]`
-7. When the seventh rank is full of enemy pieces. `[C12 L31]`
-8. When a pinned piece guards a square, use it. `[C5 L130]`
-9. When his king has one square, check again. `[C5 L130]`
-10. When you can take with check, do it. `[C5 L130]`
-11. When the mill ends, take the queen. `[C5 L130]`
-
-## Limits, exceptions and contrary cases
-
-1. The windmill is rare and fragile. It needs a perfect battery, a king with nowhere to go, and loose material on the lines. In most positions the same discovered check is worth one piece, not a sweep, and hunting the sweep instead of taking the piece is how a winning position turns into a draw (L83 [→U027]). `[C1 L91]`
-2. A windmill that is not forced is only a check. The king must have no third square, and the bishop must really guard the rook on g7; if either is missing, the mill stops on the second move and you have given a rook for a pawn. Check also that no enemy piece can take the piece that gives the discovered check. `[C12 L31]`
-3. A windmill needs the king to have one square only. Two squares and the series stops at once. `[C5 L130]`
+1. A windmill is a discovered check that keeps coming back, a series of checks in which each check wins material and the same position returns. It needs a battery aimed at his king, the piece behind being the mill (usually rook and bishop; also rook with knight or bishop with knight; a queen is rare in a windmill, because with a queen you would usually mate instead), and a front piece that can move with check every turn (L81). The classic shape: the rook checks on g7 guarded by a bishop on the long diagonal running through the corner (to h8), the king steps into the corner, and the rook swings along the seventh rank off the bishop's diagonal, every step opening the bishop's line for the next check (L76), so the front piece sweeps up everything it can reach, one piece per check, then returns to g7, until the seventh rank is empty. The king must have only two squares, bouncing between them, with a third square blocked by his own piece (e.g. his king on g8 with f8 blocked), or it walks out on the third check: that single available square is what turns the series into a seesaw. Every move is a check, so he never gets the free move that would save his material: the tempo is the whole mechanism (L22); take with check, not for free, since one capture with check is worth more than two without (version one is the capture, version two the capture with check, after which you still move again), and do not stop the checks to take a loose piece or the pinned piece, which can be left alone while the checks keep coming. Double check is the harder version where the front piece also gives check and nothing can block (L82). Method: pin the piece that guards the checking square (a pinned guard can be used), put the rook on g7 with check guarded by the bishop, count the king's squares, count the pieces on the seventh rank before starting, and when a discovered check is available count what the front piece can take on its way round before looking for mate (L81); start the sweep with the capture that removes his best defender, not the biggest one (L73); if the king has one flight square, cover it first and the sweep becomes mate in two (L83). Stop while it still pays: when the material is enough, the last move must be mate, taking the queen, or a retreat to a safe square, or the windmill turns into a lost piece (L83). The same geometry wins in the endgame, collecting rooks instead of kings (L76). The defence is prevention: never allow rook (or queen) and bishop aimed at your king with a loose piece near the line (L35); against a windmill the only resource is to give the king a square by a pawn move or a piece sacrifice that opens luft (L62). Limits: the windmill is rare and fragile, needing a perfect battery, a king with nowhere to go and loose material on the lines; in most positions the same discovered check is worth one piece, and hunting the sweep instead of taking it turns a win into a draw (L83). An unforced windmill is only a check: with a third king square, two squares instead of one, or a rook on g7 not really guarded, the mill stops on the second move and you have given a rook for a pawn; also check that no enemy piece can take the piece giving the discovered check. `[C1 L91, C12 L31, C5 L130]`
 
 ## Examples
 

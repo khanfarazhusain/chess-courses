@@ -8,51 +8,11 @@
 
 **Merges 1 source lesson:** C12 L52 *Throwing A Bomb: Land On The Mutual Square*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The bomb is a self-blocking sacrifice. `[C12 L52]`
-- The enemy has two guards. `[C12 L52]`
-- Any capture helps you. `[C12 L52]`
-- The piece that takes becomes a wall. `[C12 L52]`
-- The bomb is often a bishop or a queen. `[C12 L52]`
-- The threat is the mate, not the piece. `[C12 L52]`
-- The enemy often resigns. `[C12 L52]`
+## The bomb
 
-## The concept, point by point
-
-1. THE BOMB IS A SELF-BLOCKING SACRIFICE. Your piece stands on the square that both enemy pieces need, and it is usually lost. `[C12 L52]`
-2. THE ENEMY HAS TWO GUARDS. One piece guards the mating square, the other guards a key square or a piece. Find where their lines cross. `[C12 L52]`
-3. ANY CAPTURE HELPS YOU. If guard one takes, it closes its own line. If guard two takes, it closes the other line. `[C12 L52]`
-4. THE PIECE THAT TAKES BECOMES A WALL. A rook or a bishop that steps onto the bomb square cannot guard its old square any more. `[C12 L52]`
-5. THE BOMB IS OFTEN A BISHOP OR A QUEEN. These pieces work on long lines, so they land on the crossing point without losing time. `[C12 L52]`
-6. THE THREAT IS THE MATE, NOT THE PIECE. Count the mate first, then find the square that both guards cover. `[C12 L52]`
-7. THE ENEMY OFTEN RESIGNS. When every capture loses, the bomb ends the game. `[C12 L52]`
-
-## Process: how to apply it
-
-1. Find your mating square and name the enemy guards of it. `[C12 L52]`
-2. Mark the square where the lines of those guards cross. `[C12 L52]`
-3. Check that you can put a piece there and that the mate follows after every capture. `[C12 L52]`
-4. Play the bomb and look at each capture in turn. `[C12 L52]`
-5. Take the mate or the queen at the end. `[C12 L52]`
-
-## Tips
-
-1. Two guards of one mating square is a sign: look for their crossing point. `[C12 L52]`
-2. A bomb that also attacks the queen is the best kind. `[C12 L52]`
-3. After the bomb, the enemy piece on your square blocks its own line. That is the whole trick. `[C12 L52]`
-4. Do not move the bomb piece again; it has done its work. `[C12 L52]`
-5. If the enemy does not take, the mate or the queen follows at once. `[C12 L52]`
-
-## When to use it
-
-1. When two enemy pieces guard the same mating square. `[C12 L52]`
-2. When a rook and a queen work together on one file or diagonal. `[C12 L52]`
-3. When your attack needs one square cut, not one piece taken. `[C12 L52]`
-
-## Limits, exceptions and contrary cases
-
-1. A bomb on a square that only one guard covers is just a lost piece. Check that both enemy pieces need that square, and that the mate works after either capture. If the enemy can ignore the bomb and defend the mate, the idea fails, and you have given material for nothing. `[C12 L52]`
+1. The bomb is a self-blocking sacrifice: your piece lands on the square both enemy guards need and is usually lost. When two enemy pieces guard one mating square (one guarding the mating square, the other a key square or piece; often a rook and queen working on one file or diagonal), that is the sign: find where their lines cross, when your attack needs one square cut rather than one piece taken. Any capture helps you: if guard one takes it closes its own line, if guard two takes it closes the other, because the piece that takes becomes a wall, a rook or bishop on the bomb square no longer guarding its old square; that is the whole trick. The bomb is often a bishop or queen, long-line pieces reaching the crossing point without losing time, and a bomb that also attacks the queen is the best kind. The threat is the mate, not the piece: count the mate first, then find the square both guards cover; name the guards of your mating square, mark the crossing, check you can put a piece there and that the mate follows after every capture, play it and look at each capture in turn, then take the mate or the queen. If he does not take, the mate or queen follows at once; do not move the bomb piece again, it has done its work; when every capture loses, he often resigns. Limit: a bomb on a square only one guard covers is just a lost piece; both enemy pieces must need the square and the mate must work after either capture, and if he can ignore the bomb and defend the mate, you gave material for nothing. `[C12 L52]`
 
 ## Examples
 

@@ -8,130 +8,19 @@
 
 **Merges 5 source lessons:** C5 L119 *Undermining*; C6 L69 *Undermine The Pawn Chain Before You Attack It*; C8 L120 *Undermine The Defender*; C8 L146 *Undermine The Square With A Sacrifice*; C8 L243 *The Queen That Undercut The Pawn*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Undermining takes the support away from below. `[C5 L119]`
-- A pawn chain falls from its base. `[C5 L119]`
-- A chain of pieces falls the same way. `[C5 L119]`
-- The move is often quiet. `[C5 L119]`
-- The defender must be the real one. `[C5 L119]`
-- The term is the same as removing the guard. `[C5 L119]`
-- The target is one move away. `[C5 L119]`
+## Undermining: take the support from below
 
-## The concept, point by point
+1. Undermining takes the support away from below, so the piece on top has nothing: the same idea as removing the guard, pictured as pulling the weed out by the root. A pawn chain falls from its base (when a chain holds the centre, hit its base) and a chain of pieces falls the same way (take the piece holding the others; when two pieces support each other, take the one in front; when a knight guards the target, take the knight): find the piece or pawn holding the others, find the move that takes it away, check that no second guard remains, and the target is then one move away and the capture works. The move is often quiet, neither checking nor capturing, so count his replies. Limit: undermining needs a real support to remove; if he guards the target twice, the move gains nothing. `[C5 L119]`
 
-1. UNDERMINING TAKES THE SUPPORT AWAY FROM BELOW. The piece on top then has nothing. `[C5 L119]`
-2. A PAWN CHAIN FALLS FROM ITS BASE. Take the base and the rest follows. `[C5 L119]`
-3. A CHAIN OF PIECES FALLS THE SAME WAY. Take the piece that holds the others. `[C5 L119]`
-4. THE MOVE IS OFTEN QUIET. It does not check and it does not capture, but it takes the support. `[C5 L119]`
-5. THE DEFENDER MUST BE THE REAL ONE. Check that no other piece guards the target. `[C5 L119]`
-6. THE TERM IS THE SAME AS REMOVING THE GUARD. Use the picture that helps you see it: pull the weed out by the root. `[C5 L119]`
-7. THE TARGET IS ONE MOVE AWAY. After the undermining move, the capture works. `[C5 L119]`
-8. 4.d4 provokes 4...e4. The lecture says a pawn on e4 is easier to undermine than a pawn on e5. `[C6 L69]`
-9. 6.e3 fixes the e4 pawn and prepares f3. The lecture says f3 undermines it and f4 gives a half-open f-file. `[C6 L69]`
-10. 8...Bxc3 gives White the bishop pair, and the dark-square bishop has no counterpart. `[C6 L69]`
-11. 10...exf3 is the inaccuracy. The lecture says 10...Bf5, overprotecting e4, was safer for Black. `[C6 L69]`
-12. 11.Bxf3 Rxe3 is the pawn sacrifice. The lecture calls it the price of entry for the bishop to reach g5. `[C6 L69]`
-13. 13.Bg5 and 16.Bxf6 damage the structure, and 20.Rxf6 puts the rook on the open f-file. `[C6 L69]`
-14. 33.Rxd7+ Kxd7 34.Nc5+ wins the queen and ends the game. `[C6 L69]`
-15. Two checks existed: the queen capture on f6 and the rook capture on e7. `[C8 L120]`
-16. The queen capture had no follow-up, so it was dropped. `[C8 L120]`
-17. The rook capture on e7 took the defender of f6. That made f6 weak, and that weakness was the whole point. `[C8 L120]`
-18. The queen capture on f6 was then a check and a crushing move. `[C8 L120]`
-19. The shared square on e7 appeared, and the knight check mated after king g8, while the queen check mated after king e8. `[C8 L120]`
-20. So a capture that removes a defender can make the other check work. `[C8 L120]`
-21. Several checks existed. The queen checks were dropped, and so was the bishop check, because none of them could be used. `[C8 L146]`
-22. The rook capture on f2 was the move. It took a defender and weakened g3, and we already had pressure on g3. `[C8 L146]`
-23. The king had to go back, and the queen capture on h3 was then a check that won at once. `[C8 L146]`
-24. The queen check on g3 also mated after the king went back. `[C8 L146]`
-25. So the sacrifice undermined g3, and the weakness was already in our sights. `[C8 L146]`
-26. Look for the square you already attack, then take its defender. `[C8 L146]`
-27. The knight check on f6 was dropped. The bishop took the knight, the rook was freed, and the line was not good. `[C8 L243]`
-28. The queen capture on f7 was kept. It took a pawn and it weakened e6, because the pawn on e6 lost one defender. `[C8 L243]`
-29. When the king stayed on h8, the queen check on g7 was mate. When the king took on f7, the pawn on e6 was loose. `[C8 L243]`
-30. The bishop capture on e6 was then mate, because the square e6 was undefended and the king had no answer. `[C8 L243]`
-31. The transcript calls this very straightforward: a capture that weakens one square, then a mate on that square. `[C8 L243]`
-32. The lesson is the 'weakness of the last move' idea, used on a pawn structure and not on a piece. `[C8 L243]`
+## Undermining a pawn chain in a game: e4 and the f-pawn (course 6, lecture 69)
 
-## Process: how to apply it
+2. 4.d4 provokes 4...e4, inviting the pawn you want to attack, since a pawn on e4 is easier to undermine than one on e5 (provoke the pawn forward so it leaves its chain, when his chain points at your centre). 6.e3 fixes the e4 pawn and prepares f3: fix the head of the chain with a pawn that also prepares a break, then undermine with the f-pawn (f3 undermines it, f4 gives a half-open f-file; 6.e3 and 10.f3 are the plan). 8...Bxc3 gave White the bishop pair, the dark bishop with no counterpart; 10...exf3 was the inaccuracy, 10...Bf5 overprotecting e4 being safer; 11.Bxf3 Rxe3 is the pawn sacrifice, the price of entry for the bishop to reach g5 (accept the pawn loss if it opens the diagonal for your bishop); 13.Bg5 and 16.Bxf6 damaged the structure, 20.Rxf6 put the rook on the open f-file (attack the squares the pawns left behind), and 33.Rxd7+ Kxd7 34.Nc5+ won the queen and the game. Limit: the sacrifice is sound only if the open diagonal gives real targets; if his king is safe and his pieces cover your bishop's squares, the lost pawn is just a lost pawn. `[C6 L69]`
 
-1. Find the piece or pawn that holds the others. `[C5 L119]`
-2. Find the move that takes it away. `[C5 L119]`
-3. Check that no second guard remains. `[C5 L119]`
-4. Take the top piece. `[C5 L119]`
-5. Provoke the pawn forward so it leaves its chain. `[C6 L69]`
-6. Fix it with a pawn that also prepares a break. `[C6 L69]`
-7. Undermine it with the f-pawn. `[C6 L69]`
-8. Accept the pawn loss if it opens the diagonal for your bishop. `[C6 L69]`
-9. Attack the squares the pawns left behind. `[C6 L69]`
-10. List the checks. `[C8 L120]`
-11. Find the piece that defends the key square. `[C8 L120]`
-12. Take it with a check. `[C8 L120]`
-13. Play the forced reply. `[C8 L120, C8 L146]`
-14. Use the square it defended. `[C8 L120]`
-15. Mate. `[C8 L120]`
-16. List the checks and drop the ones that gain nothing. `[C8 L146]`
-17. Find the square you already attack. `[C8 L146]`
-18. Take the piece that defends it, with check if you can. `[C8 L146]`
-19. Mate on the square. `[C8 L146]`
-20. Check the king's other move too. `[C8 L146]`
-21. List the checks and the captures. `[C8 L243]`
-22. Drop the one that frees a defender. `[C8 L243]`
-23. Look at the pawn that guards the mating square. `[C8 L243]`
-24. Take the pawn that guards it, or pull the guard away. `[C8 L243]`
-25. Mate on the square that lost its guard. `[C8 L243]`
+## Captures that undermine a square (course 8, lectures 120, 146, 243)
 
-## Tips
-
-1. Find the base of the chain. `[C5 L119]`
-2. Take the support, not the top piece. `[C5 L119]`
-3. Check the other guards before you take. `[C5 L119]`
-4. 4.d4 invites 4...e4, the pawn you want to attack. `[C6 L69]`
-5. 6.e3 and 10.f3 are the undermining plan. `[C6 L69]`
-6. 10...Bf5 was safer than 10...exf3. `[C6 L69]`
-7. 11.Bxf3 Rxe3 is the price of entry. `[C6 L69]`
-8. 33.Rxd7+ wins the queen after 34.Nc5+. `[C6 L69]`
-9. A defender in front of the king is a target. `[C8 L120]`
-10. A capture with check undermines the square. `[C8 L120]`
-11. The weak square is the goal. `[C8 L120]`
-12. Two replies can need two mates. `[C8 L120]`
-13. A sacrifice can take a defender. `[C8 L146]`
-14. The weakness works when you already attack the square. `[C8 L146]`
-15. The king often has to go back. `[C8 L146]`
-16. Check both king moves. `[C8 L146]`
-17. A capture that weakens the pawn structure is a real gain. `[C8 L243]`
-18. One pawn can be the only guard of the mating square. `[C8 L243]`
-19. If the king takes your piece, the square behind it can be weak. `[C8 L243]`
-20. A short forcing line is a sign that the idea is right. `[C8 L243]`
-
-## When to use it
-
-1. When a chain of pawns holds the centre, hit its base. `[C5 L119]`
-2. When a knight guards the target, take the knight. `[C5 L119]`
-3. When the undermining move is quiet, count his replies. `[C5 L119]`
-4. When two pieces support each other, take the one in front. `[C5 L119]`
-5. When his pawn chain points at your centre. `[C6 L69]`
-6. When you can fix the head of the chain with a pawn. `[C6 L69]`
-7. When a pawn sacrifice opens a diagonal for your bishop. `[C6 L69]`
-8. A check has no follow-up: take the defender first. `[C8 L120]`
-9. A piece guards the king's square: take it with check. `[C8 L120]`
-10. The square is weak: check there. `[C8 L120]`
-11. Both replies lose: play it. `[C8 L120]`
-12. A square is under pressure: take its defender. `[C8 L146]`
-13. A check is refused: try the sacrifice. `[C8 L146]`
-14. The king must go back: mate at once. `[C8 L146]`
-15. Two mates exist: take the faster. `[C8 L146]`
-16. A pawn guards the mating square: take it or pull it. `[C8 L243]`
-17. The king has two answers: prepare both. `[C8 L243]`
-18. The mate is one move away: check the guard first. `[C8 L243]`
-
-## Limits, exceptions and contrary cases
-
-1. Undermining needs a real support to remove. If he guards the target twice, the move gains nothing. `[C5 L119]`
-2. The sacrifice is only sound if the open diagonal gives real targets. If his king is safe and his pieces cover the squares your bishop needs, the lost pawn is just a lost pawn. `[C6 L69]`
-3. Taking the defender can open the file for the defender's rooks, and the weak square can be covered again. The transcript's line mates on both replies. When the square is covered, the capture is only a trade. `[C8 L120]`
-4. A sacrifice that undermines a square can be refused, and the defender may be replaced. The transcript's line mates at once. When the square can be guarded again, the sacrifice loses a piece. `[C8 L146]`
-5. The bank position for puzzle id 701 was checked with python-chess. White has no queen in it, so the queen capture on f7 of the transcript is not legal. The position of the lecture is not that puzzle, so no example comes from it. `[C8 L243]`
+3. A capture that removes a defender can make another check work, the weak square being the goal. Example 1: of two checks, the queen capture on f6 had no follow-up and was dropped; the rook capture on e7 took the defender of f6 (a defender in front of the king is a target; take it with check), making f6 weak, so the queen capture on f6 became a crushing check; the shared square e7 appeared, and the knight check mated after Kg8 while the queen check mated after Ke8 (two replies can need two mates; when both lose, play it). Example 2: the queen checks and bishop check were dropped as unusable; the rook capture on f2 took a defender and weakened g3, a square already under pressure (the weakness works when you already attack the square): the king had to go back, and the queen capture on h3 was then a check that won at once, while the queen check on g3 also mated after the king went back (two mates: take the faster); look for the square you already attack, take its defender, with check or by sacrifice if a check is refused, and check the king's other move too. Example 3: the knight check on f6 was dropped because the bishop took the knight and freed the rook; the queen capture on f7 took a pawn and weakened e6, the e6 pawn losing a defender: if the king stayed on h8, the queen check on g7 mated; if the king took on f7, the e6 pawn was loose and the bishop capture on e6 mated, e6 undefended. The transcript calls it very straightforward: a capture weakening one square, then mate there, the weakness-of-the-last-move idea applied to a pawn structure rather than a piece (a capture weakening the structure is a real gain; one pawn can be the only guard of the mating square, so take it or pull it away; if the king takes your piece, the square behind may be weak; a short forcing line is a sign the idea is right; when the king has two answers, prepare both and check the guard first). Method: list the checks and captures, drop those that gain nothing or free a defender, find the piece or pawn defending the key square, take it with check, play the forced reply, and mate on the square it defended. Limits: taking the defender can open a file for his rooks, the weak square can be covered again (then the capture is only a trade), the undermining sacrifice can be refused or the defender replaced (then it loses a piece); the first two lines shown mate at once; and in the third lecture the bank position for puzzle id 701, checked with python-chess, has no white queen, so the transcript's queen capture on f7 is not legal there; the lecture's position is not that puzzle, and no example comes from it. `[C8 L120, C8 L146, C8 L243]`
 
 ## Examples
 

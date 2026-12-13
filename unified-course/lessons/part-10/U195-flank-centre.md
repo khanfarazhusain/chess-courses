@@ -6,46 +6,25 @@
 
 **Merges 3 source lessons:** P37 P8 *Answer A Flank Attack With A Strike In The Centre*; C3 L28 *Answer The Attack Where It Is Not*; C3 L56 *Defend By Attacking The Pawns That Attack You*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- An attack is a loan. `[C3 L28]`
+## Meet a wing attack with a central break (principle P8)
 
-## The concept, point by point
+1. When the opponent starts pushing pawns on a wing, do not copy him on that wing: hit back in the centre. A wing attack only works if the centre is closed or stable. If the centre is still fluid, a flank advance is just a commitment: it weakens squares (g4 weakens f4, f3, h3, h4 around White's king) and takes time, while a central break opened in reply destroys the point of the wing attack and leaves the opponent's weaknesses behind for free. `[P37 P8]`
+2. The model: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.h3 (fine, per P5) ... castling ... 6.g4?! - here ...d5! refutes it. The pawn on g5 is pointless once the attacked knight has gone, and every square g4 weakened belongs to Black. Generally: when the opponent spends moves on the flank, look for the central pawn break (...d5, ...e5, ...c5) before anything else. `[P37 P8]`
+3. Limits: if the centre is locked or closed, a flank attack is legitimate (that is the standard rule for attacking on the side where you have more space). If the opponent has already prevented your central break (e.g. he has played Nc3 to control d5/e4 first), the central strike may not exist; then meet the flank attack directly. `[P37 P8]`
 
-1. When the opponent starts pushing pawns on a wing, do not copy him on that wing - hit back in the centre. `[P37 P8]`
-2. A wing attack only works if the centre is closed or stable. If the centre is still fluid, a flank advance is just a commitment: it weakens squares (g4 weakens f4, f3, h3, h4 around White's king) and takes time, while a central break opened in reply destroys the point of the wing attack and leaves the opponent's weaknesses behind for free. `[P37 P8]`
-3. AN ATTACK IS A LOAN: the pieces that go forward leave squares behind, and the counter-blow is aimed at the squares they left. `[C3 L28]`
-4. THE COUNT IS WHAT HIS ATTACKING PIECES NO LONGER DEFEND, and which of your pieces can reach one of those squares in a single move. `[C3 L28]`
-5. THE FIRST MOVE OF THE ANSWER IS USUALLY QUIET, taking a square from his attack before taking anything of his. `[C3 L28]`
-6. THERE ARE TWO KINGS ON THE BOARD, and the side that reaches the enemy king first wins whatever the material says. `[C3 L28]`
-7. SACRIFICING TO OPEN THE SQUARES AROUND HIS KING is normal when all his pieces are on the other wing, because none of them can come back. `[C3 L28]`
-8. THE LAST BLOW IS A CHECK WITH THE PIECE HE STOPPED WATCHING, and it is usually the piece that has been sitting on his diagonal all game. `[C3 L28]`
-9. THE DEFENDER ATTACKS THE STORM PAWNS, not the king, since a pawn on g5 has no piece behind it once the f pawn has gone past it. `[C3 L56]`
-10. THE QUEEN GOES TO b4 TO HIT THE SQUARES THE STORM NEEDS, and from b4 it looks at b2 behind the white king and f4 in front of the g pawn. `[C3 L56]`
-11. THE PAWN IS THEN WON, and 35.hxg6 Nxg6 36.Qh3 Qxg5 takes the pawn that cost White two tempi and a hole on f5. `[C3 L56]`
-12. A BISHOP ON g2 TAKES THE ROOK'S SQUARE, and after 27.Rf1 the reply 30...Bg2 drives the rook off the f file and covers f1 as well. `[C3 L56]`
-13. THE KNIGHT GOES TO f8 TO COVER h7, and it is the only piece that can do that job, which is why it is worth spending two moves on. `[C3 L56]`
-14. THE QUEEN TRADE ENDS THE ATTACK, and 37.Qe3 Qxe3 38.Nxe3 leaves Black a pawn up with the better bishop, which is enough to win. `[C3 L56]`
+## An attack is a loan: counting what his pieces left (course 3, lecture 28)
 
-## When to use it
+4. AN ATTACK IS A LOAN: the pieces that go forward leave squares behind, and the counter-blow is aimed at the squares they left. THE COUNT IS WHAT HIS ATTACKING PIECES NO LONGER DEFEND, and which of your pieces can reach one of those squares in a single move. THE FIRST MOVE OF THE ANSWER IS USUALLY QUIET, taking a square from his attack before taking anything of his. THERE ARE TWO KINGS ON THE BOARD, and the side that reaches the enemy king first wins whatever the material says. SACRIFICING TO OPEN THE SQUARES AROUND HIS KING is normal when all his pieces are on the other wing, because none of them can come back. THE LAST BLOW IS A CHECK WITH THE PIECE HE STOPPED WATCHING, and it is usually the piece that has been sitting on his diagonal all game. `[C3 L28]`
+5. When you are attacked, count his attacking pieces against your defenders before you defend; if the count favours you, look the other way. Look for the check that opens his king, not the move that blocks his threat. Keep one piece on the long diagonal towards his king, even if it does nothing for several moves. When his queen goes to the wing your bishop is not on, take the square that her retreat needs. `[C3 L28]`
+6. Looking the other way is only right when the count is right. In this game Black's attack needed three pieces and had two squares to work with, which is why White could ignore it; against a queen, two rooks and a bishop with the file open, the same decision loses in five moves. The rule is the count and not the courage. `[C3 L28]`
 
-1. The model: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.h3 (fine, per P5) ... castling ... 6.g4?! - here ...d5! refutes it. The pawn on g5 is pointless once the attacked knight has gone, and every square g4 weakened belongs to Black. `[P37 P8]`
-2. Generally: when the opponent spends moves on the flank, look for the central pawn break (...d5, ...e5, ...c5) before anything else. `[P37 P8]`
-3. When you are attacked, count his attacking pieces against your defenders before you defend; if the count favours you, look the other way. `[C3 L28]`
-4. Look for the check that opens his king, not the move that blocks his threat. `[C3 L28]`
-5. Keep one piece on the long diagonal towards his king, even if it does nothing for several moves. `[C3 L28]`
-6. When his queen goes to the wing your bishop is not on, take the square that her retreat needs. `[C3 L28]`
-7. When his pawns come forward, count the squares they stop defending rather than the squares they attack. `[C3 L56]`
-8. Put your queen where it touches his king's pawns from behind, especially the one in front of his castled position. `[C3 L56]`
-9. Cover the square where his rook wants to land on the f file, since that rook is usually the whole attack. `[C3 L56]`
-10. Trade queens the moment your king is safe, because a storm without queens is a pawn down. `[C3 L56]`
+## Defending against the storm pawns (course 3, lecture 56)
 
-## Limits, exceptions and contrary cases
-
-1. If the centre is locked or closed, a flank attack is legitimate (that is the standard rule for attacking on the side where you have more space). `[P37 P8]`
-2. If the opponent has already prevented your central break (e.g. he has played Nc3 to control d5/e4 first), the central strike may not exist - then meet the flank attack directly. `[P37 P8]`
-3. Looking the other way is only right when the count is right. In this game Black's attack needed three pieces and had two squares to work with, which is why White could ignore it; against a queen, two rooks and a bishop with the file open, the same decision loses in five moves. The rule is the count and not the courage. `[C3 L28]`
-4. Attacking the storm pawns is wrong when they are supported by a pawn and cannot be taken. Against g5 with a pawn on h4 and a bishop on the long diagonal, the pawn is a shield and the defence has to be on the other wing. `[C3 L56]`
+7. THE DEFENDER ATTACKS THE STORM PAWNS, not the king, since a pawn on g5 has no piece behind it once the f pawn has gone past it. THE QUEEN GOES TO b4 TO HIT THE SQUARES THE STORM NEEDS, and from b4 it looks at b2 behind the white king and f4 in front of the g pawn. THE PAWN IS THEN WON, and 35.hxg6 Nxg6 36.Qh3 Qxg5 takes the pawn that cost White two tempi and a hole on f5. A BISHOP ON g2 TAKES THE ROOK'S SQUARE, and after 27.Rf1 the reply 30...Bg2 drives the rook off the f file and covers f1 as well. THE KNIGHT GOES TO f8 TO COVER h7, and it is the only piece that can do that job, which is why it is worth spending two moves on. THE QUEEN TRADE ENDS THE ATTACK, and 37.Qe3 Qxe3 38.Nxe3 leaves Black a pawn up with the better bishop, which is enough to win. `[C3 L56]`
+8. When his pawns come forward, count the squares they stop defending rather than the squares they attack. Put your queen where it touches his king's pawns from behind, especially the one in front of his castled position. Cover the square where his rook wants to land on the f file, since that rook is usually the whole attack. Trade queens the moment your king is safe, because a storm without queens is a pawn down. `[C3 L56]`
+9. Limit: attacking the storm pawns is wrong when they are supported by a pawn and cannot be taken. Against g5 with a pawn on h4 and a bishop on the long diagonal, the pawn is a shield and the defence has to be on the other wing. `[C3 L56]`
 
 ## Examples
 

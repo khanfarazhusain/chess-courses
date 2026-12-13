@@ -8,200 +8,23 @@
 
 **Merges 8 source lessons:** C1 L37 *The Overloaded Piece*; C12 L44 *Overloading: Take What The Guard Cannot Cover*; C5 L95 *Overloading A Defender*; C5 L115 *The Pawn As The Hero*; C5 L185 *The Overloaded Defence*; C4 L3 *The Piece That Has To Answer*; C6 L127 *Use The Queen'S Duties Against Her*; C6 L128 *Tease The Queen With One Job Too Many*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- It can only do one. `[C1 L37]`
-- So keep your own pieces under-loaded. `[C1 L37]`
-- One piece, two jobs. `[C12 L44]`
-- Attack the job it cannot drop. `[C12 L44]`
-- Count the defenders, not the attackers. `[C12 L44]`
-- A check is the cleanest tool. `[C12 L44]`
-- The overloaded piece is often a queen or a rook. `[C12 L44]`
-- The prize is often behind the first piece. `[C12 L44]`
-- An overloaded piece has too many jobs. `[C5 L95]`
-- Find the piece with the most work. `[C5 L95]`
-- Give it one more job. `[C5 L95]`
-- The attack on the defender is often a check. `[C5 L95]`
-- The second job is often the queen. `[C5 L95]`
-- The defence looks solid and is not. `[C5 L95]`
-- The tactic works on the attack too. `[C5 L95]`
-- A pawn can be the hero. `[C5 L115]`
-- The rook on the eighth is the tool. `[C5 L115]`
-- His pieces are overloaded. `[C5 L115]`
-- The queen arrives as the strongest move. `[C5 L115]`
-- Every move must add a threat. `[C5 L115]`
-- The back rank is the second issue. `[C5 L115]`
-- The first move must be forcing. `[C5 L115]`
-- One piece cannot do two jobs. `[C5 L185]`
-- Attack both squares. `[C5 L185]`
-- The mate square is the second job. `[C5 L185]`
-- A check shows him the problem. `[C5 L185]`
-- Count his defenders. `[C5 L185]`
-- The pawns help you. `[C5 L185]`
-- Take the profit. `[C5 L185]`
-- A fork needs a landing square, not only two targets. `[C4 L3]`
-- A clearing move must carry a threat of its own. `[C4 L3]`
-- The square is paid for in points, and the price is lower than it looks. `[C4 L3]`
-- Count the pawns still in front of the king. `[C4 L3]`
-- An unplayed threat still costs him a move. `[C4 L3]`
-- The last two pieces must cover the escape squares. `[C4 L3]`
+## One piece, two jobs
 
-## The concept, point by point
+1. An overloaded piece has two jobs, or too many: it defends two things, or defends one and attacks with the other, or guards two entry squares, and it can do only one, so a defender guarding two things guards neither well: attack one job and it must give up the other, leaving something loose or a square unguarded. That is a tactical target, not an inconvenience: overload is the engine inside most double attacks and most "how did I lose a piece" positions (L19, L17), and a defence that looks solid can still have one piece that does too much. Hunt overloads before loose pieces: list his pieces that guard more than one square and find the piece with most work, usually the queen or a rook, which defend from far away and have the most jobs (a queen guarding a knight and a pawn, or a piece and a square; a rook holding the back rank and a piece in front of it, or two pawns; two pieces on one file covered by one guard; a queen that must defend and attack). Pick the enemy piece you want, count its defenders (count defenders, not attackers: a square with none costs one move, with two costs a forcing line; when two pieces guard one square, take twice there) and list each defender's other duty. Then give it one more job, attacking the job it cannot drop, the more important job with the cheaper piece, or attacking both squares so the first attack makes the choice for him; a check is the cleanest tool, making the defender answer first while the second job waits (a check that also attacks the queen: play it), and the second job is often the queen, so attack her and the piece she guarded is free, or the mate square, open once the defender is taken away. Take the piece while the guard is busy, then follow the line and count the material at its end: the prize is often behind the first piece, the pawns or rook behind falling on the same line. The double attack is the practical form: one move hitting two things a single defender guards (a fork, a discovered attack, a pawn push attacking a piece while threatening mate). Pawns help you: a pawn cannot leave the square it guards and cannot be decoyed away. Take the profit: when he gives the piece, take it and mate later. Keep your own pieces under-loaded: one defender per job, ideally a pawn (L30); test any piece by asking what it defends, and if two things that both matter, fix it before he finds it (guard your overloaded piece again). Do not create overloads: no queen as the only guard of two pieces, no rook both defender and back-rank guard (L24), and do not give one piece two jobs in a sharp position, since the tactic works on the attack too; overprotect the square you cannot lose instead, surplus defenders being how you remove overloads (L31 harmony). Limits: a piece with two jobs is not automatically losing: if one job cannot be attacked (a pawn defence), both can be met by one reply, the guard has a spare tempo, or the attack can wait, the overload is harmless or "in your head" (L34: a weakness counts only if he can use it); sometimes you want the queen defending two squares, fine while nothing can attack either; the tactic works only when the guard must choose and the choice costs a piece; two defenders mean it does not work; and an overloaded piece often has a third square, so count all its moves before relying on it. `[C1 L37, C12 L44, C5 L95, C5 L185]`
 
-1. AN OVERLOADED PIECE has two jobs: it defends two things (or defends one and attacks with the other, or guards two entry squares). `[C1 L37]`
-2. IT CAN ONLY DO ONE. Attack one of its jobs and it must give up the other: the piece that moves leaves something loose or a square unguarded. `[C1 L37]`
-3. THAT IS A TACTICAL TARGET, not a small inconvenience. Overload is the engine inside most double attacks and most "how did I lose a piece" positions (L19 [→U022], L17 [→U023]). `[C1 L37]`
-4. SO KEEP YOUR OWN PIECES UNDER-LOADED: one defender per job, and ideally a pawn as the defender, because a pawn cannot be decoyed away (L30 [→U030]). `[C1 L37]`
-5. The test is simple: pick any of your pieces and ask what it is defending. If the answer is two things that both matter, you have a problem to fix before he finds it. `[C1 L37]`
-6. ONE PIECE, TWO JOBS. A defender that guards two things guards neither of them well. `[C12 L44]`
-7. ATTACK THE JOB IT CANNOT DROP. Take the thing it must save, and the other thing falls. `[C12 L44]`
-8. COUNT THE DEFENDERS, NOT THE ATTACKERS. A square with no defender costs one move; a square with two defenders costs a forcing line. `[C12 L44]`
-9. A CHECK IS THE CLEANEST TOOL. It makes the defender answer first, and the second job waits. `[C12 L44]`
-10. THE OVERLOADED PIECE IS OFTEN A QUEEN OR A ROOK. They have the most jobs on the board. `[C12 L44]`
-11. THE PRIZE IS OFTEN BEHIND THE FIRST PIECE. Take a piece, and the pawns or the rook behind it fall in the same line. `[C12 L44]`
-12. AN OVERLOADED PIECE HAS TOO MANY JOBS. It guards two things, and it can save only one. `[C5 L95]`
-13. FIND THE PIECE WITH THE MOST WORK. The queen and the rook are the usual ones, because they defend from far away. `[C5 L95]`
-14. GIVE IT ONE MORE JOB. A new attack makes the old duties impossible. `[C5 L95]`
-15. THE ATTACK ON THE DEFENDER IS OFTEN A CHECK. He must answer, and the square behind him falls. `[C5 L95]`
-16. THE SECOND JOB IS OFTEN THE QUEEN. Attack her, and the piece she guarded is free. `[C5 L95]`
-17. THE DEFENCE LOOKS SOLID AND IS NOT. A protected position can still have one piece that does too much. `[C5 L95]`
-18. THE TACTIC WORKS ON THE ATTACK TOO. Do not give one of your pieces two jobs in a sharp position. `[C5 L95]`
-19. A PAWN CAN BE THE HERO. The sacrifice aims at the queening square, not at material. `[C5 L115]`
-20. THE ROOK ON THE EIGHTH IS THE TOOL. It supports the queening square. `[C5 L115]`
-21. HIS PIECES ARE OVERLOADED. He must answer the pawn and the attack on the king at the same time. `[C5 L115]`
-22. THE QUEEN ARRIVES AS THE STRONGEST MOVE. The quiet queen move often wins faster than the capture. `[C5 L115]`
-23. EVERY MOVE MUST ADD A THREAT. The queen goes to a square with a new threat. `[C5 L115]`
-24. THE BACK RANK IS THE SECOND ISSUE. His weakness there supports the pawn. `[C5 L115]`
-25. THE FIRST MOVE MUST BE FORCING. Start with the move he must answer. `[C5 L115]`
-26. ONE PIECE CANNOT DO TWO JOBS. The defender that guards two squares fails on one of them. `[C5 L185]`
-27. ATTACK BOTH SQUARES. The first attack makes the choice for him. `[C5 L185]`
-28. THE MATE SQUARE IS THE SECOND JOB. Take his defender away and it is open. `[C5 L185]`
-29. A CHECK SHOWS HIM THE PROBLEM. He must answer, so one square falls. `[C5 L185]`
-30. COUNT HIS DEFENDERS. Two defenders mean the tactic does not work. `[C5 L185]`
-31. THE PAWNS HELP YOU. A pawn cannot leave the square it guards. `[C5 L185]`
-32. TAKE THE PROFIT. When he gives the piece, take it and mate later. `[C5 L185]`
-33. A FORK NEEDS A LANDING SQUARE, NOT ONLY TWO TARGETS. From d2 a knight hits b3 and f1 at once, so the fork is worth a queen. Count the two targets, then check that the landing square is empty and that no pawn covers it. `[C4 L3]`
-34. A CLEARING MOVE MUST CARRY A THREAT OF ITS OWN. 42...Bxe3 took the e3 pawn, so White had to answer it. Only 43.fxe3 is playable: 43.Qxe3 allows 43...Rd1+ 44.Qe1 Rxe1, which is mate, and the material goes from 19-21 to 10-18. `[C4 L3]`
-35. THE SQUARE IS PAID FOR IN POINTS, AND THE PRICE IS LOWER THAN IT LOOKS. 42...Bxe3 43.fxe3 Rdxg2 left 18 points a side: one bishop bought the pawns on e3 and g2, and the position was level. `[C4 L3]`
-36. COUNT THE PAWNS STILL IN FRONT OF THE KING. After 43...Rdxg2 White held three pawns, a4, e3 and h3, against Black's five, and the second rank in front of the king was bare. `[C4 L3]`
-37. AN UNPLAYED THREAT STILL COSTS HIM A MOVE. 44...Nd2+ could not be played while the queen stood on b3, so the threat by itself drove her to c3, off the b-file and off the diagonal. `[C4 L3]`
-38. THE LAST TWO PIECES MUST COVER THE ESCAPE SQUARES. 52...Rc1 is mate because the rook on b2 holds the second rank and the knight on f3 holds e1 and g1: the king on f1 has three squares and all three are covered. `[C4 L3]`
-39. 17.Bf4 answers the attack on the queen with an attack on the queen, and it still hits the bishop on c5. `[C6 L127]`
-40. 17...Qe7 18.Qc3 18...Bd6 19.Bxd6 19...Rxd6 20.c5 20...bxc5 21.bxc5 puts the rook on d6 under fire. `[C6 L127]`
-41. 21...Rd7 22.Be4 22...Rb8 leaves the rook with no escape square. `[C6 L127]`
-42. 23.Ne5 wins material if the rook moves, because the bishop on e4 covers b7 and d5. `[C6 L127]`
-43. 23...Qf6 relies on the pin on the e5 knight, and 24.Qg3 unpins it at once. `[C6 L127]`
-44. 24...Rc7 25.Ng4 25...Qe7 and 26.Nf6+ 26...Kh8 27.Ne8 win the exchange. `[C6 L127]`
-45. 28.Qxc7 29.Rad1 30.Rd8 and 31.Qxd8 take the back rank, and Black resigned. `[C6 L127]`
-46. 21.Nxh7 was the mistake, and the lecture says 21.Rc5 first was much better, with pressure on f7. `[C6 L128]`
-47. 21...Qxd4+ is not the answer; the lecture says that line is only equal, so the tactic needs another move. `[C6 L128]`
-48. 21...Qd5 threatens Qxg2 mate and forces 22.Qh3, which leaves the queen on the edge. `[C6 L128]`
-49. 22...Qxd4+ 23.Kh1 23...Qf2 overloads the queen: it must guard g2 and watch the rook on c1. `[C6 L128]`
-50. 24.Rc1 24...Bxg2+ 25.Qxg2 25...Qxg2+ 26.Kxg2 26...Nxh7 wins a piece. `[C6 L128]`
-51. 27.Bxh7+ 27...Kxh7 leaves an endgame that the lecture calls miserable for White. `[C6 L128]`
-52. 28...Rad8 31...Rxe1 32...Rc1 34...c4 and 37...cxb2 win pawns, and White resigned. `[C6 L128]`
+## The overloaded defence of the queening square (course 5, lecture 115)
 
-## Decisions at the board
+2. A pawn can be the hero: the sacrifice aims at the queening square, not material. With a pawn on the seventh, one move from queening, count the guards of the queening square and look for the rook lift: a rook on the eighth supports that square. His pieces are overloaded, having to answer the pawn and the attack on his king at once: find the move hitting queen and king together (when his queen guards the square, hit her), and use his weak back rank as the second threat, asking what it cannot defend. The first move must be forcing, the one he must answer, and every move must add a threat: the queen arrives as the strongest move, a quiet queen move with a new threat often winning faster than the capture. Then queen and win the material. Limit: a queening move that ignores his checks loses the pawn, so take the checks away first. `[C5 L115]`
 
-1. At move 42 Black chose between 42...Bxe3, giving a bishop for two pawns to empty d2, and 42...Rdxg2, taking the pawn straight away and keeping the bishop. The criterion is a count of the answers: name the single piece that can deal with the move you want to play next, and take that answer away before you play it. The move Black wanted was ...Nd2+, and d2 was occupied by his own rook. `[C4 L3]`
+## Clearing the landing square for a fork (course 4, lecture 3)
 
-## Process: how to apply it
+3. At move 42 Black chose between 42...Bxe3, giving a bishop for two pawns to empty d2, and 42...Rdxg2, taking the pawn at once and keeping the bishop. The criterion is a count of the answers: name the single piece that can deal with the move you want next (here ...Nd2+, with d2 occupied by Black's own rook) and take that answer away first. A fork needs a landing square, not only two targets: from d2 the knight hits b3 and f1 at once, worth a queen, so count the targets, then check the landing square is empty and no pawn covers it; before a knight fork name the square and the piece on it and move that piece first, with a capture if you can. A clearing move must carry its own threat: 42...Bxe3 took the e3 pawn so White had to answer, and only 43.fxe3 was playable, because 43.Qxe3 allows 43...Rd1+ 44.Qe1 Rxe1 mate, the material going from 19-21 to 10-18; when a sacrifice works only if his reply is forced, list and count his replies, and if the recapture is the only legal one, the sacrifice is a trade, not a gamble. The square is paid for in points and the price is lower than it looks: 42...Bxe3 43.fxe3 Rdxg2 left 18 points a side, one bishop buying the e3 and g2 pawns, level. Count the pawns still in front of the king and the squares they no longer cover: after 43...Rdxg2 White held a4, e3 and h3 against Black's five and the second rank in front of the king was bare. An unplayed threat still costs him a move: 44...Nd2+ could not be played while the queen stood on b3, so the threat alone drove her to c3, off the b-file and the diagonal. The last two pieces must cover the escape squares: 52...Rc1 is mate because the b2 rook holds the second rank and the f3 knight holds e1 and g1, all three squares of the king on f1 covered; before the mating move count his empty squares and confirm each is held by a different piece. Limit: the count assumes the piece moved off the square was doing nothing else; it fails when it is your last guard (a bishop holding g7, a rook holding the seventh cannot be spent on a fork, and the move that wins a queen here loses the game there), so check what the clearing piece defended. `[C4 L3]`
 
-1. Pick the enemy piece you want to win. `[C12 L44]`
-2. Count its defenders; list the other duty of each one. `[C12 L44]`
-3. Find a check or a capture that the defender must answer. `[C12 L44]`
-4. Take the piece while the guard is busy. `[C12 L44]`
-5. Follow the line: count the material at the end of it. `[C12 L44]`
-6. List his pieces that guard more than one square. `[C5 L95]`
-7. Find the square they guard that matters most. `[C5 L95]`
-8. Attack the overloaded piece, or attack the other square. `[C5 L95]`
-9. Take the square that is left unguarded. `[C5 L95]`
-10. Note the pawn one move from queening. `[C5 L115]`
-11. Find the forcing move that guards the square. `[C5 L115]`
-12. Add a second threat with the queen. `[C5 L115]`
-13. Queen and win the material. `[C5 L115]`
-14. Find the piece that guards the mate square. `[C5 L185]`
-15. Give it a second job. `[C5 L185]`
-16. Force it to choose. `[C5 L185]`
-17. Mate on the square it left. `[C5 L185]`
-18. Answer the attack on your queen with a bigger attack. `[C6 L127]`
-19. Put his rook on a square with no exit. `[C6 L127]`
-20. Test the pin he relies on, and unpin your own piece. `[C6 L127]`
-21. Take the exchange when the rook has no square. `[C6 L127]`
-22. Trade into the back rank when his queen must guard it. `[C6 L127]`
-23. Ask whether his queen has one job too many. `[C6 L128]`
-24. Threaten mate on g2 to force the queen to h3. `[C6 L128]`
-25. Take on d4 with check while his king is still on h1. `[C6 L128]`
-26. Put the queen on f2, where it must guard two things. `[C6 L128]`
-27. Take the bishop and then the knight he left on h7. `[C6 L128]`
+## Overload in games: the trapped rook and the queen guarding g2 (course 6, lectures 127, 128)
 
-## Tips
-
-1. A defender with two jobs is worth more to you than a defender with one. `[C12 L44]`
-2. Start with a check; the enemy cannot ignore it. `[C12 L44]`
-3. When two pieces guard one square, take twice on that square. `[C12 L44]`
-4. After the first capture, look at what the same line hits next. `[C12 L44]`
-5. If the guard has a spare tempo, the overload is not there. `[C12 L44]`
-6. Name the piece that guards two squares. `[C5 L95]`
-7. Give it a third job with a check. `[C5 L95]`
-8. Take what it can no longer guard. `[C5 L95]`
-9. Look at the queening square and count its guards. `[C5 L115]`
-10. Find the move that hits the queen and the king together. `[C5 L115]`
-11. Ask what his back rank cannot defend. `[C5 L115]`
-12. Ask which piece has two jobs. `[C5 L185]`
-13. Attack the square it must leave. `[C5 L185]`
-14. Check his second defender. `[C5 L185]`
-15. 17.Bf4 works because it hits the queen and keeps c5 attacked. `[C6 L127]`
-16. 22.Be4 is stronger than it looks: the rook on d7 must guard b7 and d8. `[C6 L127]`
-17. 26.Nf6+ 26...Kh8 is forced, and 27.Ne8 then wins the exchange. `[C6 L127]`
-18. The lecture calls this a tactical plan, not a long plan. `[C6 L127]`
-19. 21...Qd5 is the move the lecture praises; 21...Qxd4+ is only equal. `[C6 L128]`
-20. 23...Qf2 is the overload: the queen guards g2 and attacks c1. `[C6 L128]`
-21. 24...Bxg2+ works because 25.Qxg2 is forced. `[C6 L128]`
-22. 21.Rc5 was the better white move, says the lecture. `[C6 L128]`
-
-## When to use it
-
-1. Hunt overloads before you hunt loose pieces: find his piece with two jobs, then attack the more important job with the cheaper piece. `[C1 L37]`
-2. The double attack is the practical form: one move hits two things that a single defender is guarding - a fork, a discovered attack, a pawn push that attacks a piece while threatening mate. `[C1 L37]`
-3. Stop creating overloads yourself: do not leave a queen as the only guard of two pieces, and do not make a rook both a defender and a back-rank guard (L24 [→U106]). `[C1 L37]`
-4. "Overprotect" the square you cannot afford to lose rather than defending two things with one piece; surplus defenders are how you remove overloads (L31 [→U140] harmony). `[C1 L37]`
-5. When a queen guards a knight and a pawn at the same time. `[C12 L44]`
-6. When a rook holds the back rank and a piece in front of it. `[C12 L44]`
-7. When two pieces stand on one file and only one guard covers them. `[C12 L44]`
-8. When his queen guards a piece and a square, attack the piece. `[C5 L95]`
-9. When his rook guards two pawns, take one. `[C5 L95]`
-10. When a check also attacks the queen, play it. `[C5 L95]`
-11. When your own piece is overloaded, guard it again. `[C5 L95]`
-12. When a pawn is on the seventh, look for the rook lift. `[C5 L115]`
-13. When his queen guards the square, hit her. `[C5 L115]`
-14. When the back rank is weak, use it as the second threat. `[C5 L115]`
-15. When the queen move adds a threat, play it. `[C5 L115]`
-16. When one piece guards two key squares. `[C5 L185]`
-17. When his king has no air. `[C5 L185]`
-18. When a check overloads him. `[C5 L185]`
-19. When his queen must defend and attack. `[C5 L185]`
-20. Before a knight fork, name the square the knight needs and the piece standing on it; move that piece first, with a capture if you can. `[C4 L3]`
-21. When a sacrifice only works if his reply is forced, list his replies and count them; if the recapture is the only legal one, the sacrifice is a trade, not a gamble. `[C4 L3]`
-22. When you give a bishop for two pawns, count the pawns left in front of his king and the squares they no longer cover. `[C4 L3]`
-23. Before the mating move, count his king's empty squares and confirm each one is held by a different piece of yours. `[C4 L3]`
-24. When his queen must guard a rook that has no escape. `[C6 L127]`
-25. When every check also wins material. `[C6 L127]`
-26. When his back rank has one guard. `[C6 L127]`
-27. When his knight takes on h7 and his queen must guard g2. `[C6 L128]`
-28. When his king has no escape square for the checks. `[C6 L128]`
-29. When the endgame after the queens come off favours you. `[C6 L128]`
-
-## Limits, exceptions and contrary cases
-
-1. A piece with two jobs is not automatically losing: if one job cannot be attacked (a pawn defence), or if both jobs can be met by one reply, the overload is harmless (L34 [→U229] - a weakness only counts if he can use it). And sometimes you WANT the queen defending two squares: the burden is fine while nothing can attack either. `[C1 L37]`
-2. A piece with two jobs is only a target if the second job can wait. If the guard can answer your move and still hold the other square, the overload is in your head. Check the defenders first, then the line: the tactic works only when the guard must choose, and when the choice costs a piece. `[C12 L44]`
-3. An overloaded piece is only a target if you can attack it with a threat. If the attack can wait, it is not overloaded. `[C5 L95]`
-4. A queening move that ignores his checks loses the pawn. Take the checks away first. `[C5 L115]`
-5. An overloaded piece often has a third square to use. Count all its moves before you rely on the overload. `[C5 L185]`
-6. The count assumes the piece you move off the square was doing nothing else. It fails when that piece is your last guard: a bishop that holds g7 or a rook that holds the seventh rank cannot be spent on a fork, and the same move that wins a queen here loses the game there. Check what the clearing piece was defending before you clear with it. `[C4 L3]`
-7. Forcing moves work only while they are really forcing. If his queen can leave d8 with check, or his rook can reach a safe square, the checks run out and you have traded a bishop for nothing. `[C6 L127]`
-8. An overload works only when the queen really has two jobs. If another piece can guard g2, the queen is free and your bishop is loose. The lecture says the tactic worked because the rook on c1 had no other guard. `[C6 L128]`
+4. First game: 17.Bf4 answers the attack on the queen with an attack on the queen and still hits the c5 bishop (answer an attack on your queen with a bigger attack). 17...Qe7 18.Qc3 Bd6 19.Bxd6 Rxd6 20.c5 bxc5 21.bxc5 puts the d6 rook under fire; 21...Rd7 22.Be4, stronger than it looks because the d7 rook must guard b7 and d8, Rb8 leaves the rook with no escape square (put his rook on a square with no exit). 23.Ne5 wins material if the rook moves, the e4 bishop covering b7 and d5; 23...Qf6 relies on the pin on the e5 knight and 24.Qg3 unpins it at once (test the pin he relies on and unpin your piece); 24...Rc7 25.Ng4 Qe7 26.Nf6+ Kh8 (forced) 27.Ne8 wins the exchange, taken when the rook has no square, and 28.Qxc7, 29.Rad1, 30.Rd8 and 31.Qxd8 take the back rank, trading into it when his queen must guard it, and Black resigned: a tactical plan, not a long plan (when his queen must guard a rook with no escape, every check wins material, or his back rank has one guard). Second game: 21.Nxh7 was the mistake (21.Rc5 first, pressing f7, was much better), but 21...Qxd4+ is only equal, so the tactic needs another move: 21...Qd5, the praised move, threatens ...Qxg2 mate and forces 22.Qh3, leaving the queen on the edge; 22...Qxd4+ 23.Kh1 (take on d4 with check while his king is on h1) Qf2 overloads the queen, which must guard g2 and watch the c1 rook; 24.Rc1 Bxg2+ works because 25.Qxg2 is forced, Qxg2+ 26.Kxg2 Nxh7 wins a piece (take the bishop, then the knight he left on h7), 27.Bxh7+ Kxh7 leaves an endgame miserable for White, and 28...Rad8, 31...Rxe1, 32...Rc1, 34...c4 and 37...cxb2 win pawns until White resigned (ask whether his queen has one job too many; use it when his knight takes on h7 and his queen must guard g2, his king has no escape from the checks, and the queenless endgame favours you). Limits: forcing moves work only while really forcing: if his queen can leave d8 with check or his rook reach a safe square, the checks run out and you traded a bishop for nothing; and an overload works only when the queen really has two jobs: if another piece can guard g2 the queen is free and your bishop loose; it worked because the c1 rook had no other guard. `[C6 L127, C6 L128]`
 
 ## Examples
 

@@ -6,91 +6,24 @@
 
 **Merges 3 source lessons:** C1 L69 *The Fortress: The Draw You Build*; C5 L154 *The Fortress*; C5 L155 *The Fortress Against Him*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Trade pawns, not only pieces. `[C1 L69]`
-- The wrong rook pawn. `[C1 L69]`
-- Engines score these positions +4 and they are dead drawn. `[C1 L69]`
-- A fortress is a position he cannot enter. `[C5 L154]`
-- It is a drawing tool. `[C5 L154]`
-- Pick the entry squares. `[C5 L154]`
-- The bishop is often the guard. `[C5 L154]`
-- The blockade is part of it. `[C5 L154]`
-- His king cannot join. `[C5 L154]`
-- It is easier to draw than to win. `[C5 L154]`
-- Take the pin and smile. `[C5 L155]`
-- No entry point is the goal. `[C5 L155]`
-- The pawn is the wall. `[C5 L155]`
-- The king can be a blocker. `[C5 L155]`
-- He must break the wall. `[C5 L155]`
-- Do not attack. `[C5 L155]`
-- It works against computers. `[C5 L155]`
+## Building a fortress when down material (course 1, lecture 69)
 
-## The concept, point by point
+1. DOWN TWO OR THREE PAWNS IN AN ENDGAME, STOP PLAYING NORMALLY and aim for a barrier that cannot be broken open (L63, L86). TRADE PAWNS, NOT ONLY PIECES: fortresses are broken by pawn breakthroughs, so the last pawns are the most valuable things on the board (L44); in a bad endgame, the fortress is the plan and the pawn trades are the method (L44). THE WRONG ROOK PAWN: sacrifice everything else to put your king in the corner of the OPPOSITE colour to his bishop, and the pawn cannot be promoted (L57); if his bishop is the attacker, your pawns go on the other colour and your king goes to the corner (L57). AGAINST A BISHOP, PUT YOUR PAWNS ON THE OTHER COLOUR so it can never attack the blockade; the bishop then has no target at all (L49). A LOCKED STRUCTURE plus a rook that has no entry square is a draw with a piece less: that is the shape to look for (L30). SACRIFICE A PIECE FOR HIS LAST PAWN if that is what the barrier needs: a draw is a draw (L19). ENGINES SCORE THESE POSITIONS +4 AND THEY ARE DEAD DRAWN: trust the geometry, not the number (L34); practise holding one against an engine from a known position, the moves look passive and are exactly right (L34). RECOGNISE IT EARLY, AT MINUS ONE OR TWO, not at minus six: by then the pawns are gone and there is nothing to build with (L43). Ask what your opponent needs to break through, then take that one thing away: a pawn, a file, or the square in front of the pawn (L63). `[C1 L69]`
+2. Limit: a fortress that needs your king on two squares at once is not a fortress. Most bad endgames have no barrier, and shuffling in hope only loses faster; then the correct choice is maximum activity, not the wall (L63). And a fortress disappears the moment he keeps one pawn he can sacrifice to open a file. `[C1 L69]`
 
-1. DOWN TWO OR THREE PAWNS IN AN ENDGAME, STOP PLAYING NORMALLY and aim for a barrier that cannot be broken open (L63 [→U196], L86 [→U057]). `[C1 L69]`
-2. TRADE PAWNS, NOT ONLY PIECES: fortresses are broken by pawn breakthroughs, so the last pawns are the most valuable things on the board (L44 [→U168]). `[C1 L69]`
-3. THE WRONG ROOK PAWN: sacrifice everything else to put your king in the corner of the OPPOSITE colour to his bishop, and the pawn cannot be promoted (L57 [→U145]). `[C1 L69]`
-4. AGAINST A BISHOP, PUT YOUR PAWNS ON THE OTHER COLOUR so it can never attack the blockade; the bishop then has no target at all (L49 [→U146]). `[C1 L69]`
-5. A LOCKED STRUCTURE plus a rook that has no entry square is a draw with a piece less: that is the shape to look for (L30 [→U030]). `[C1 L69]`
-6. SACRIFICE A PIECE FOR HIS LAST PAWN if that is what the barrier needs: a draw is a draw (L19 [→U022]). `[C1 L69]`
-7. ENGINES SCORE THESE POSITIONS +4 AND THEY ARE DEAD DRAWN: trust the geometry, not the number (L34 [→U229]). `[C1 L69]`
-8. RECOGNISE IT EARLY, AT MINUS ONE OR TWO, not at minus six: by then the pawns are gone and there is nothing to build with (L43 [→U199]). `[C1 L69]`
-9. A FORTRESS IS A POSITION HE CANNOT ENTER. He has more material and still no road into your camp. `[C5 L154]`
-10. IT IS A DRAWING TOOL. When you are a piece down, a fortress saves half a point. `[C5 L154]`
-11. PICK THE ENTRY SQUARES. List the squares he would use, then close them. `[C5 L154]`
-12. THE BISHOP IS OFTEN THE GUARD. A bishop moves back and forth and holds the same square for ever. `[C5 L154]`
-13. THE BLOCKADE IS PART OF IT. A pawn that cannot move cannot open the road. `[C5 L154]`
-14. HIS KING CANNOT JOIN. When his king has no square to enter, his extra material does nothing. `[C5 L154]`
-15. IT IS EASIER TO DRAW THAN TO WIN. Make your position solid and wait. `[C5 L154]`
-16. TAKE THE PIN AND SMILE. A pin on your piece can help you, because it keeps the piece on the square he needs. `[C5 L155]`
-17. NO ENTRY POINT IS THE GOAL. He may have more pieces; none of them can come in. `[C5 L155]`
-18. THE PAWN IS THE WALL. A blocked pawn chain has no holes, and his pieces cannot pass it. `[C5 L155]`
-19. THE KING CAN BE A BLOCKER. In the ending your king is a strong piece, and it can stand in front of his pawns. `[C5 L155]`
-20. HE MUST BREAK THE WALL. He has to give material to open it, and that costs him the win. `[C5 L155]`
-21. DO NOT ATTACK. In a fortress you keep the position closed and take the draw. `[C5 L155]`
-22. IT WORKS AGAINST COMPUTERS. A closed position gives the engine nothing to calculate. `[C5 L155]`
+## A fortress is a position he cannot enter (course 5, lecture 154)
 
-## Process: how to apply it
+3. A FORTRESS IS A POSITION HE CANNOT ENTER: he has more material and still no road into your camp. IT IS A DRAWING TOOL: when you are a piece down, a fortress saves half a point. PICK THE ENTRY SQUARES: list the squares he would use, then close them, with one piece if you can, and do not open the position to look for more. THE BISHOP IS OFTEN THE GUARD: a bishop moves back and forth and holds the same square for ever. THE BLOCKADE IS PART OF IT: a pawn that cannot move cannot open the road. HIS KING CANNOT JOIN: when his king has no square to enter, his extra material does nothing. IT IS EASIER TO DRAW THAN TO WIN: make your position solid and wait. Procedure: find the squares he needs to enter; cover them with your pieces; blockade the pawn that could open a road; hold the same squares and take the draw. `[C5 L154]`
+4. Use: when you are material down and cannot attack; when his extra piece has no good square; when a pawn can be blocked for ever; when you want a draw against a stronger player. `[C5 L154]`
+5. Limit: a fortress that has one open road is not a fortress. One entry square and his extra piece wins the game. `[C5 L154]`
 
-1. Find the squares he needs to enter. `[C5 L154]`
-2. Cover them with your pieces. `[C5 L154]`
-3. Blockade the pawn that could open a road. `[C5 L154]`
-4. Hold the same squares and take the draw. `[C5 L154]`
-5. See where he would enter. `[C5 L155]`
-6. Block the pawns in front of his pieces. `[C5 L155]`
-7. Put your king on the key square. `[C5 L155]`
-8. Wait and take the draw. `[C5 L155]`
+## Keep it closed: pins, pawn wall and king as blocker (course 5, lecture 155)
 
-## Tips
-
-1. List the squares he would enter on. `[C5 L154]`
-2. Close them with one piece if you can. `[C5 L154]`
-3. Do not open the position to look for more. `[C5 L154]`
-4. Keep the pawns blocked. `[C5 L155]`
-5. Let your piece stay pinned if it holds the square. `[C5 L155]`
-6. Do not open the position for a chance. `[C5 L155]`
-
-## When to use it
-
-1. Ask what your opponent needs to break through, then take that one thing away: a pawn, a file, or the square in front of the pawn (L63 [→U196]). `[C1 L69]`
-2. In a bad endgame, the fortress is the plan and the pawn trades are the method (L44 [→U168]). `[C1 L69]`
-3. Practise holding one against an engine from a known position: the moves look passive and are exactly right (L34 [→U229]). `[C1 L69]`
-4. If his bishop is the attacker, your pawns go on the other colour and your king goes to the corner (L57 [→U145]). `[C1 L69]`
-5. When you are material down and cannot attack. `[C5 L154]`
-6. When his extra piece has no good square. `[C5 L154]`
-7. When a pawn can be blocked for ever. `[C5 L154]`
-8. When you want a draw against a stronger player. `[C5 L154]`
-9. When the position is closed. `[C5 L155]`
-10. When you are a piece down but solid. `[C5 L155]`
-11. When his pawns cannot move. `[C5 L155]`
-12. When you need half a point more than a risk. `[C5 L155]`
-
-## Limits, exceptions and contrary cases
-
-1. A fortress that needs your king on two squares at once is not a fortress. Most bad endgames have no barrier, and shuffling in hope only loses faster; then the correct choice is maximum activity, not the wall (L63 [→U196]). And a fortress disappears the moment he keeps one pawn he can sacrifice to open a file. `[C1 L69]`
-2. A fortress that has one open road is not a fortress. One entry square and his extra piece wins the game. `[C5 L154]`
-3. A fortress needs every pawn blockaded. One pawn that can move opens the wall, and the position is lost. `[C5 L155]`
+6. TAKE THE PIN AND SMILE: a pin on your piece can help you, because it keeps the piece on the square he needs (let your piece stay pinned if it holds the square). NO ENTRY POINT IS THE GOAL: he may have more pieces, none of them can come in. THE PAWN IS THE WALL: a blocked pawn chain has no holes, and his pieces cannot pass it; keep the pawns blocked. THE KING CAN BE A BLOCKER: in the ending your king is a strong piece, and it can stand in front of his pawns. HE MUST BREAK THE WALL: he has to give material to open it, and that costs him the win. DO NOT ATTACK: in a fortress you keep the position closed and take the draw, without opening the position for a chance. IT WORKS AGAINST COMPUTERS: a closed position gives the engine nothing to calculate. Procedure: see where he would enter; block the pawns in front of his pieces; put your king on the key square; wait and take the draw. `[C5 L155]`
+7. Use: when the position is closed; when you are a piece down but solid; when his pawns cannot move; when you need half a point more than a risk. `[C5 L155]`
+8. Limit: a fortress needs every pawn blockaded. One pawn that can move opens the wall, and the position is lost. `[C5 L155]`
 
 ## Examples
 

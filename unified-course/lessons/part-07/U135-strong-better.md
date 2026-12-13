@@ -8,55 +8,13 @@
 
 **Merges 2 source lessons:** P37 G37 *If You See A Good Move, Look For A Better One*; C8 L97 *When You See A Strong Move, Look For A Stronger*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. When you find a strong move, pause and search for a stronger one before you play it. If none exists, play the good one. `[P37 G37]`
-2. A good move ends the search - which is exactly its danger. The lecture's reasoning about what the game is for: the goal is to win the KING, and checkmate is only the rule that stops you from doing it by force. So a move that wins the queen is a means, and if something wins the king it is better. A move that looks brilliant can be the reason you stop looking. `[P37 G37]`
-3. The checks revealed little, so the captures came next. `[C8 L97]`
-4. Most captures gained nothing. The knight capture on e6 was different: it took a pawn and opened a diagonal. `[C8 L97]`
-5. The capture also made a shared square on f8, and the bishop mate on g6 followed. `[C8 L97]`
-6. Then the rule applied again: look for a stronger move. The knight capture on g7 was mate at once. `[C8 L97]`
-7. So the strong capture was not the best move, and only a second look found the mate. `[C8 L97]`
-8. A capture that wins a queen is good. A mate is better, and the checks tell you which is which. `[C8 L97]`
+## Look for the stronger move (course 37 lecture G37; course 8, lecture 97)
 
-## Process: how to apply it
-
-1. List the checks, then the captures. `[C8 L97]`
-2. Take the capture that opens a line. `[C8 L97]`
-3. Look at the mate it prepares. `[C8 L97]`
-4. Look again: is there a mate in one? `[C8 L97]`
-5. Calculate that first. `[C8 L97]`
-6. Take the material only if the mate fails. `[C8 L97]`
-
-## Tips
-
-1. A queen won is not the game won. `[C8 L97]`
-2. A capture can open a diagonal and make a shared square. `[C8 L97]`
-3. Look for the mate in one before the big capture. `[C8 L97]`
-4. One more look costs nothing. `[C8 L97]`
-
-## When to use it
-
-1. The practical procedure when solving: COUNT THE MATERIAL FIRST, then look at checks, captures and threats. Counting keeps you honest about who is actually winning. `[P37 G37]`
-2. The model: a knight fork on f7+ wins the queen with a discovered check, and it feels compulsory - one is a whole queen down, how can you not? Look further: a mating net exists that wins the king instead, and after it the queen never mattered. That is what "look for a better one" means in practice: not a marginally better move, a categorically better one. `[P37 G37]`
-3. A capture wins the queen: look for mate first. `[C8 L97]`
-4. A pawn is in front of the king: take it. `[C8 L97]`
-5. The king is caged: check every square. `[C8 L97]`
-6. The game can end now: end it. `[C8 L97]`
-
-## Limits, exceptions and contrary cases
-
-1. Time pressure: in blitz the good move now beats the perfect move later - the rule needs a clock you can afford to spend. `[P37 G37]`
-2. When the strong move is also forcing (a check, a capture, a threat that cannot be met), the opponent has no counterplay and the search is cheap - but still do it. `[P37 G37]`
-3. In a completely won position, play the simplest continuation; looking for the prettiest win is how won positions get thrown away. `[P37 G37]`
-4. CHAPTER INDEX (to extend as the course continues) Chapter 1 - Pawns .............................. in this file (P1-P11) Chapter 2 - Knights ............................ in this file (N12-N16) Chapter 3 - Bishops ............................ in this file (B17-B21) Chapter 4 - Rooks .............................. in this file (R22-R26) Chapter 5 - Queen .............................. in this file (Q27-Q28) Chapter 6 - King ............................... in this file (K29-K30) Chapter 7 - General principles ................. in this file (G31-G37) `[P37 G37]`
-5. Running total: 37 principles written up - the complete course list. `[P37 G37]`
-6. Known principles mentioned in the lectures so far but belonging to later chapters (recorded here so they are not lost - they will be expanded when the matching lecture arrives): `[P37 G37]`
-7. Advanced rook-endgame technique: escorting a passer with the king, cutting the king off, giving checks from behind (endgame chapter) `[P37 G37]`
-8. Opening repertoire choices and specific lines (openings course) `[P37 G37]`
-9. Tactical motifs: the f7/g7 attack patterns, back-rank mates, pin/skewer/fork recognition (tactics course) `[P37 G37]`
-10. Now covered properly instead of deferred (from earlier lists): castle early and king safety (K29), the king as a strong endgame piece (K30), "do not develop the queen early" (Q27), quick development and doing no pointless pawn moves in the opening (G31, G32). `[P37 G37]`
-11. Looking for the stronger move on every turn costs time, and the mate may not exist. The transcript's line is a forced mate. When the king has a square, the queen capture is the result. `[C8 L97]`
+1. When you find a strong move, pause and search for a stronger one before you play it; if none exists, play the good one. A good move ends the search, which is exactly its danger. The lecture's reasoning about what the game is for: the goal is to win the KING, and checkmate is only the rule that stops you from doing it by force; so a move that wins the queen is a means, and if something wins the king it is better. A move that looks brilliant can be the reason you stop looking. The practical procedure when solving: count the material first, then look at checks, captures and threats (counting keeps you honest about who is actually winning). The model: a knight fork on f7+ wins the queen with a discovered check, and it feels compulsory (one is a whole queen down, how can you not?); look further: a mating net exists that wins the king instead, and after it the queen never mattered. That is what "look for a better one" means in practice: not a marginally better move, a categorically better one. Limit: time pressure: in blitz the good move now beats the perfect move later, so the rule needs a clock you can afford to spend; when the strong move is also forcing (a check, a capture, a threat that cannot be met) the opponent has no counterplay and the search is cheap, but still do it; in a completely won position play the simplest continuation, since looking for the prettiest win is how won positions get thrown away. `[P37 G37]`
+2. Course index notes carried in the source file. Chapter index (to extend as the course continues): Chapter 1 - Pawns, in this file (P1-P11); Chapter 2 - Knights (N12-N16); Chapter 3 - Bishops (B17-B21); Chapter 4 - Rooks (R22-R26); Chapter 5 - Queen (Q27-Q28); Chapter 6 - King (K29-K30); Chapter 7 - General principles (G31-G37). Running total: 37 principles written up, the complete course list. Known principles mentioned in the lectures so far but belonging to later chapters (recorded so they are not lost, to be expanded when the matching lecture arrives): advanced rook-endgame technique (escorting a passer with the king, cutting the king off, giving checks from behind: endgame chapter); opening repertoire choices and specific lines (openings course); tactical motifs (the f7/g7 attack patterns, back-rank mates, pin/skewer/fork recognition: tactics course). Now covered properly instead of deferred (from earlier lists): castle early and king safety (K29), the king as a strong endgame piece (K30), "do not develop the queen early" (Q27), quick development and doing no pointless pawn moves in the opening (G31, G32). `[P37 G37]`
+3. Course 8, lecture 97: the checks revealed little, so the captures came next; most gained nothing; the knight capture on e6 was different: it took a pawn and opened a diagonal, and it made a shared square on f8, and the bishop mate on g6 followed. Then the rule applied again: look for a stronger move; the knight capture on g7 was mate at once. The strong capture was not the best move, and only a second look found the mate: a capture that wins a queen is good, a mate is better, and the checks tell you which is which. Procedure: list the checks, then the captures, take the capture that opens a line, look at the mate it prepares, look again (is there a mate in one?), calculate that first, take the material only if the mate fails. Tips: a queen won is not the game won; a capture can open a diagonal and make a shared square; look for the mate in one before the big capture; one more look costs nothing. Use it when a capture wins the queen (look for mate first), a pawn is in front of the king (take it), the king is caged (check every square), the game can end now (end it). Limit: looking for the stronger move on every turn costs time and the mate may not exist; the transcript's line is a forced mate; when the king has a square, the queen capture is the result. `[C8 L97]`
 
 ## Examples
 

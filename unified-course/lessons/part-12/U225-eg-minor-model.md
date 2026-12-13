@@ -6,259 +6,55 @@
 
 **Merges 12 source lessons:** C11 L91 *Andersson Against Pomar*; C11 L92 *Lasker Against Nimzowitsch*; C11 L93 *Capablanca Against Corzo, Round Eleven*; C11 L95 *Capablanca Against Alekhine, 1927*; C11 L96 *Capablanca Against Vidmar*; C11 L99 *Fischer Against Taimanov, 1971*; C11 L114 *Capablanca Against A Group Of Amateurs*; C11 L130 *Kostic Against Capablanca, Round Four*; C11 L131 *Petrosian Against Beliavsky*; C11 L132 *Fischer Against Petrosian, 1971*; C11 L133 *Winter Against Capablanca*; C11 L134 *Capablanca Against Bogoljubow*
 
-## The concept, point by point
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-1. In a knight ending, structure comes first. A fixed pawn is a target that cannot run away. `[C11 L91]`
-2. Pawns move forward. Keep them flexible and do not commit them without a reason. `[C11 L91]`
-3. Black committed with g5, and then g4 fixed g5 as a target. `[C11 L91]`
-4. One pawn seems to stop two. That stop is only temporary if the pawn can be attacked with a knight. `[C11 L91]`
-5. Two connected passed pawns beat a knight, because one piece cannot cover two squares. `[C11 L91]`
-6. The passed pawns also keep his king out. The knight and the pawns make a wall. `[C11 L91]`
-7. A knight ending can be drawn in theory and still be lost in practice. The defender must find a plan, and the attacker only has to wait. `[C11 L92]`
-8. A blockaded passed pawn is not an asset. If his knight sits in front of it, the pawn is a liability, not a threat. `[C11 L92]`
-9. Push the pawn that is not blockaded. In the lecture the black pawn had a free road while the white one was held. `[C11 L92]`
-10. One pawn for one pawn can be a win. Giving the outside pawn to take the blockading pawn changes the ending completely. `[C11 L92]`
-11. The stranded knight is the point. If it must stay to stop the pawn, it cannot help anywhere else. `[C11 L92]`
-12. Precision wins knight endings. Count the moves, not the pieces. `[C11 L92]`
-13. The bishop is of the wrong colour. With only the a pawn left, the corner saves him, and the king never leaves it. `[C11 L93]`
-14. Keep a pawn on the board that your bishop can use. Capablanca left the b pawn alive on purpose. `[C11 L93]`
-15. Take the b pawn, not the a pawn. Two or three pawns on the a file still draw; a b pawn wins. `[C11 L93]`
-16. Zugzwang is the tool. The bishop takes squares until his king must move to a worse one. `[C11 L93]`
-17. Play b4 before a4. The b pawn keeps the win; the a pawn does not. `[C11 L93]`
-18. The king walks in behind the pawns and takes them both. `[C11 L93]`
-19. With a knight against a bishop, the knight forks and the bishop skewers. Keep that in mind for every move. `[C11 L95]`
-20. Keep his king out of the key squares, even when it costs a square for a moment. Knight d4 takes e5 back at once. `[C11 L95]`
-21. The knight belongs in the centre where it has many squares. Knight e5 was the winning move. `[C11 L95]`
-22. King g5 was his mistake. He left the wall of squares that held the king. `[C11 L95]`
-23. The bishop can give itself for the pawn and draw, so do not allow the sacrifice. `[C11 L95]`
-24. A bishop that covers the queening square can be beaten by a king move that takes the skewer away. `[C11 L95]`
-25. Simplify when your bishop is the better piece. Rook d8 check was the best move and it takes the rooks off. `[C11 L96]`
-26. Look for his targets first. His pawns stood on the dark squares, and the dark-squared bishop had work from the first move. `[C11 L96]`
-27. Fewer pieces mean fewer mistakes. If his pieces are gone, they cannot punish you. `[C11 L96]`
-28. Respect the knight. Knight d3 check after bishop takes b4 would have made the position equal. `[C11 L96]`
-29. Pawn b3 is the quiet move. It takes the square d3 from the knight and keeps the b4 pawn for later. `[C11 L96]`
-30. Then the bishop takes b4 and the king walks in. The knight cannot hold both wings. `[C11 L96]`
-31. Prepare the ending before you enter it. Fischer used his rooks to put Black's pawns on the light squares and the bishop's colour. `[C11 L99]`
-32. Take the knight's squares away with pawns. Pawn c3 stopped d4 and pawn b2 helped to stop e5. `[C11 L99]`
-33. Bishop against knight favours the bishop when the pawns stand on its colour and the knight has no outpost. `[C11 L99]`
-34. The king is an attacking piece. King d3 and then b5 undermined the pawn chain. `[C11 L99]`
-35. Check the knight's tricks. Pawn b4 would have allowed knight d6 mate. `[C11 L99]`
-36. Break the pawn chain at its base. Bishop takes g6 made the passed pawns. `[C11 L99]`
-37. His bishop is bad and it has no targets. That is the whole character of the ending. `[C11 L114]`
-38. Do not move the knight forward for nothing. A knight can go back in an ending without cost. `[C11 L114]`
-39. Pawn e4 fixed his e5 pawn and put your pawns away from his bishop. `[C11 L114]`
-40. The knight belongs on c4. From there it looks at e5 and it cannot be attacked by a pawn. `[C11 L114]`
-41. Rook a5 or rook a6 probes the pawns, and the king comes quietly. `[C11 L114]`
-42. The a pawn cracks the position open, and the rook works along the sixth rank. `[C11 L114]`
-43. Trade the defender, not just a piece. Taking the light-squared bishop off leaves the king a road on the light squares. `[C11 L130]`
-44. A strategic exchange can be enough. Capablanca gave up his own light bishop to take the white one, and the theme of the game came from it. `[C11 L130]`
-45. Bishop f8 did two jobs: it attacked e6 and it defended b2. `[C11 L130]`
-46. Undoubling his pawns can be good for you. Taking f3 gave up his double pawns and opened the position for your bishop. `[C11 L130]`
-47. Supercharge the bishop with a pawn move. Pawn f3 opened the diagonal even though the pawn became weak. `[C11 L130]`
-48. The plan is the king walk. The king goes to a4 and then b3, takes f2 and the pawn ending is won. `[C11 L130]`
-49. Take the knight with the bishop when the bishop has no scope. Bishop takes e5 is the move. `[C11 L131]`
-50. If he takes back, gang up on the c6 pawn at once. The pawn falls and the bishop's bad square shows. `[C11 L131]`
-51. Make the pressure mean something. Rook c1 and then rook c5 pinned the d5 pawn. `[C11 L131]`
-52. A quiet move is allowed when he has no plan. The lecture shows White can wait while the knight improves. `[C11 L131]`
-53. The knight may go backwards. The path to b4 and c5 wins the pawns that the bishop cannot defend. `[C11 L131]`
-54. A fixed structure favours the knight, not the bishop. Stress the pawns and the knight wins them. `[C11 L131]`
-55. Take the bishop, even with a good knight. Knight takes d7 check leaves him weak on the light squares. `[C11 L132]`
-56. Rook c1 is precise, not pretty. It threatens rook c6 and bishop takes a6, with the back rank in the background. `[C11 L132]`
-57. Take the seventh rank. Rook c7 puts the rook where it belongs and the knight is virtually pinned. `[C11 L132]`
-58. Tease out pawn moves. Every pawn he pushes leaves a weakness on his second rank or on the bishop's diagonal. `[C11 L132]`
-59. Double the rooks on the seventh. That is the winning picture. `[C11 L132]`
-60. Bishop c4 ends it. The threat of rook h7 cannot be answered. `[C11 L132]`
-61. Take on f3 and trade the queens. The same-coloured bishop ending is good for Black because the white bishop is stranded on g3. `[C11 L133]`
-62. Pawn f6 reinforces e5 and shuts the bishop in more. That is the plan. `[C11 L133]`
-63. Keep your pawns off his bishop's colour, and play on the other squares. `[C11 L133]`
-64. Play for b5 and c4. The queen side pawn breaks give your rook and bishop work. `[C11 L133]`
-65. Your rooks must be the active ones. A rook on the seventh and a bishop behind it win pawns. `[C11 L133]`
-66. Take with the pawn that keeps your structure. The rest follows. `[C11 L133]`
-67. Two knights against a bishop is good when the pawns are fixed. The lecture gives White a small edge and a comfortable game. `[C11 L134]`
-68. Take the outpost on e6. The knight there cannot be taken. `[C11 L134]`
-69. If he takes the knight, take with the pawn that makes a passed pawn. `[C11 L134]`
-70. The pawn break d5 makes a passed pawn on d6. That is the plan. `[C11 L134]`
-71. D6 is stronger than it looks. The rook and knight make a mate net with it. `[C11 L134]`
-72. A knight with the pawn on the sixth is the winning tool, because it forks and it covers the queening square. `[C11 L134]`
+## Knight ending: structure first, fixed targets and connected passers (course 11, lecture 91)
 
-## Process: how to apply it
+1. In a knight ending, structure comes first: look at the pawn structure before the pieces. A fixed pawn is a target that cannot run away. Pawns move forward and do not go backwards, so a committed pawn stays on that square; keep them flexible and do not commit them without a reason, and do not push a pawn that becomes fixed and weak. In the game Black committed with g5, and then g4 fixed g5 as a target. Fix his pawn with one of yours and attack the fixed pawn with the knight: a knight attacks a fixed pawn better than a moving one. One pawn seems to stop two, but that stop is only temporary if the pawn can be attacked with a knight; one pawn can hold two only while nothing attacks it. Take the pawn that stops two, and push the two passed pawns: two connected passed pawns beat a knight (not a rook), because one piece cannot cover two squares. The passed pawns also keep his king out; the knight and the pawns make a wall. Use: you are a pawn down with a knight each, play for the fixed target; his pawns are flexible, keep yours flexible too; you can fix his pawn, do it before he can move it; you have two connected passed pawns, push them together. Limit: fixing a pawn is only good when you can attack it; if your knight cannot reach the pawn, the fixed pawn is just a solid pawn, and the other side has a free hand. Here the knight reached e4 and then g5. `[C11 L91]`
 
-1. Look at the pawn structure before the pieces. `[C11 L91]`
-2. Do not push a pawn that becomes fixed and weak. `[C11 L91]`
-3. Fix his pawn with one of yours. `[C11 L91, C11 L114]`
-4. Attack the fixed pawn with the knight. `[C11 L91]`
-5. Take the pawn that stops two, and push the two passed pawns. `[C11 L91]`
-6. Find the blockaded passed pawn. `[C11 L92]`
-7. Push the pawn that is free. `[C11 L92]`
-8. Offer the blockaded pawn for the blockader. `[C11 L92]`
-9. Take with the king, and queen the other pawn. `[C11 L92]`
-10. Keep his knight tied to the pawn. `[C11 L92]`
-11. Check the colour of your bishop against the pawn you will keep. `[C11 L93]`
-12. Keep the pawn that the bishop can support. `[C11 L93]`
-13. Push the b pawn, not the a pawn. `[C11 L93]`
-14. Squeeze with the bishop and wait for the king to move. `[C11 L93]`
-15. Take b5 by zugzwang, and queen the b pawn. `[C11 L93]`
-16. Cover the squares his king wants. `[C11 L95]`
-17. Centralise the knight where it forks. `[C11 L95]`
-18. Watch the bishop's skewer on your pawn. `[C11 L95]`
-19. Give a pawn to build the wall of squares. `[C11 L95]`
-20. Take the king squares first, and queen last. `[C11 L95]`
-21. Compare the bishop with the knight before you trade. `[C11 L96]`
-22. Trade the rooks if your bishop is better. `[C11 L96]`
-23. Find his pawns on your bishop's colour. `[C11 L96]`
-24. Take the knight's best square away. `[C11 L96]`
-25. Take the pawn and bring the king in. `[C11 L96]`
-26. Fix his pawns on your bishop's colour. `[C11 L99]`
-27. Take the knight's outposts with pawns. `[C11 L99]`
-28. Bring the king towards his weak pawns. `[C11 L99]`
-29. Check every knight check before you push. `[C11 L99]`
-30. Break the chain, then push the passed pawns. `[C11 L99]`
-31. Put your pawns on the opposite colour to his bishop. `[C11 L114]`
-32. Take the outpost with the knight. `[C11 L114]`
-33. Probe his pawns with the rook. `[C11 L114]`
-34. Make a passed pawn and trade rooks when it suits you. `[C11 L114]`
-35. Find the bishop that guards his king's squares. `[C11 L130]`
-36. Trade it off. `[C11 L130]`
-37. Give your bishop the diagonal with a pawn move. `[C11 L130]`
-38. Walk the king to the weak pawn. `[C11 L130]`
-39. Trade everything on f2 into the won pawn ending. `[C11 L130]`
-40. Trade the bishop for the strong knight if the bishop is bad. `[C11 L131]`
-41. Attack the pawn the bishop cannot defend. `[C11 L131]`
-42. Pin the pawn with your rook. `[C11 L131]`
-43. Improve the knight with backward moves. `[C11 L131]`
-44. Centralise the king and win the pawns. `[C11 L131]`
-45. Take the bishop that guards the light squares. `[C11 L132]`
-46. Play rook c1 and name the threats. `[C11 L132]`
-47. Take the seventh rank with the rook. `[C11 L132]`
-48. Make him push pawns, and note each new weakness. `[C11 L132]`
-49. Double the rooks and mate. `[C11 L132]`
-50. Trade queens when his bishop is bad. `[C11 L133]`
-51. Shut the bad bishop in with a pawn. `[C11 L133]`
-52. Put your pawns on the other colour. `[C11 L133]`
-53. Play the breaks b5 and c4. `[C11 L133]`
-54. Win the pawns with the active rooks. `[C11 L133]`
-55. Put a knight on e6 and let him take it. `[C11 L134]`
-56. Take back with the pawn that makes the passed pawn. `[C11 L134]`
-57. Play d5 to fix his c pawn. `[C11 L134]`
-58. Push the pawn to d6 and keep the knight near it. `[C11 L134]`
-59. Look for the fork, not only the pawn. `[C11 L134]`
+## Knight ending: the blockaded passed pawn and the stranded knight (course 11, lecture 92)
 
-## Tips
+2. A knight ending can be drawn in theory and still be lost in practice: the defender must find a plan, and the attacker only has to wait. A blockaded passed pawn is not an asset and is worth nothing: if his knight sits in front of it, the pawn is a liability, not a threat. Find the blockaded passed pawn and push the pawn that is free; in the lecture the black pawn had a free road while the white one was held. One pawn for one pawn can be a win: giving the outside pawn to take the blockading pawn changes the ending completely, so offer the blockaded pawn for the blockader (trade the blockaded pawn for the blockader). The stranded knight is the point: if it must stay to stop the pawn it cannot help anywhere else, a knight that must guard a pawn is out of the game, so keep his knight tied to the pawn. Take with the king, and queen the other pawn; the king does the work, the knight only watches. Precision wins knight endings: count the moves, not the pieces. Use: your passed pawn is blockaded, look for the trade; his knight guards a pawn, take the other pawn; you have a free pawn, push it; you defend, keep the blockader on its square. Limit: the trade is wrong when his king is nearer the other wing; then the free pawn is caught and the ending is drawn. Count the king's moves before you give the pawn. `[C11 L92]`
 
-1. Pawns do not go backwards. A committed pawn stays on that square. `[C11 L91]`
-2. A knight attacks a fixed pawn better than a moving one. `[C11 L91]`
-3. Two connected passed pawns beat a knight, not a rook. `[C11 L91]`
-4. One pawn can hold two only while nothing attacks it. `[C11 L91]`
-5. A blockaded passed pawn is worth nothing. `[C11 L92]`
-6. A knight that must guard a pawn is out of the game. `[C11 L92]`
-7. Trade the blockaded pawn for the blockader. `[C11 L92]`
-8. The king does the work; the knight only watches. `[C11 L92]`
-9. A rook pawn on the bishop's colour is a draw. `[C11 L93]`
-10. Two pawns on the a file are no better than one. `[C11 L93]`
-11. The bishop does not need to take pawns; it needs to take squares. `[C11 L93]`
-12. Zugzwang means he must move, and every move is worse. `[C11 L93]`
-13. Knights fork; bishops skewer. Check both every move. `[C11 L95]`
-14. A bishop that gives itself for the pawn is a draw. `[C11 L95]`
-15. A king on the fifth rank can be pushed back by a check. `[C11 L95]`
-16. The last hurdle is the skewer, not the pawn. `[C11 L95]`
-17. A knight needs outposts; take the outposts away. `[C11 L96]`
-18. A quiet pawn move can be stronger than a capture. `[C11 L96]`
-19. A knight forks, so check its checks before you take a pawn. `[C11 L96]`
-20. Fewer pieces on the board means fewer ways to lose the win. `[C11 L96]`
-21. The bishop wants targets, not open lines. `[C11 L99]`
-22. A knight with no outpost is a bad piece. `[C11 L99]`
-23. Checkmate by a knight comes from a quiet square, so count the checks. `[C11 L99]`
-24. The base of the chain is the pawn that holds it. `[C11 L99]`
-25. A bishop with no targets is a bad piece, not a weak one. `[C11 L114]`
-26. A knight may go backwards in an ending. `[C11 L114]`
-27. A knight on c4 watches e5 and a5 at the same time. `[C11 L114]`
-28. Fix his pawn, and the squares behind it become yours. `[C11 L114]`
-29. A bishop without a counterpart pins and probes for free. `[C11 L130]`
-30. Undoubling his pawns can help your pieces, not his. `[C11 L130]`
-31. A pawn sacrifice for the diagonal is often right in an ending. `[C11 L130]`
-32. A king walk needs one target, and f2 is enough. `[C11 L130]`
-33. A bishop with no diagonals is a pawn with a hat. `[C11 L131]`
-34. A knight can go backwards and still improve. `[C11 L131]`
-35. In a fixed structure the knight is the better piece. `[C11 L131]`
-36. Quiet moves are allowed when his pieces have no targets. `[C11 L131]`
-37. A rook on the seventh is worth a pawn and often the game. `[C11 L132]`
-38. Every pawn he pushes leaves a square behind it. `[C11 L132]`
-39. A knight that must stay put is a pawn. `[C11 L132]`
-40. Bishop c4 with a rook on the seventh is a mate threat. `[C11 L132]`
-41. A bishop with no squares is worse than a knight. `[C11 L133]`
-42. Same-coloured bishops favour whoever has the better one. `[C11 L133]`
-43. A pawn break on the wing is the way into a blocked position. `[C11 L133]`
-44. Active rooks beat extra pawns that cannot move. `[C11 L133]`
-45. A knight and a pawn on the sixth beat a rook. `[C11 L134]`
-46. Two knights cover more squares than a bishop and a knight. `[C11 L134]`
-47. A protected passed pawn on the sixth decides games. `[C11 L134]`
-48. The knight that guards the queening square is also a forking piece. `[C11 L134]`
+## Bishop and pawns against a lone king: the wrong bishop and the b pawn (course 11, lecture 93, Capablanca)
 
-## When to use it
+3. The bishop is of the wrong colour: with only the a pawn left, the corner saves him, and the king never leaves it (a rook pawn on the bishop's colour is a draw). Check the colour of your bishop against the pawn you will keep, and keep a pawn on the board that your bishop can use and can support: Capablanca left the b pawn alive on purpose. Take the b pawn, not the a pawn: two or three pawns on the a file still draw (two pawns on the a file are no better than one), a b pawn wins. Play b4 before a4: the b pawn keeps the win; the a pawn does not. Zugzwang is the tool: squeeze with the bishop and wait for the king to move; the bishop takes squares until his king must move to a worse one; zugzwang means he must move, and every move is worse. The bishop does not need to take pawns, it needs to take squares. Take b5 by zugzwang, and queen the b pawn; the king walks in behind the pawns and takes them both. Use: you have a bishop and pawns against a lone king, count the bishop colour; you can keep a b pawn instead of an a pawn, keep the b pawn; you can put him in zugzwang, do it before you take material; you are cornered with the wrong bishop, go to the corner and stay. Limit: taking the pawn is not always wrong; in the lecture Capablanca could have taken on a6 with the king, and he would still have won in the long way. The point is that the b pawn made the win short and safe, not that the a pawn loses. `[C11 L93]`
 
-1. You are a pawn down with a knight each: play for the fixed target. `[C11 L91]`
-2. His pawns are flexible: keep yours flexible too. `[C11 L91]`
-3. You can fix his pawn: do it before he can move it. `[C11 L91]`
-4. You have two connected passed pawns: push them together. `[C11 L91]`
-5. Your passed pawn is blockaded: look for the trade. `[C11 L92]`
-6. His knight guards a pawn: take the other pawn. `[C11 L92]`
-7. You have a free pawn: push it. `[C11 L92]`
-8. You defend: keep the blockader on its square. `[C11 L92]`
-9. You have a bishop and pawns against a lone king: count the bishop colour. `[C11 L93]`
-10. You can keep a b pawn instead of an a pawn: keep the b pawn. `[C11 L93]`
-11. You can put him in zugzwang: do it before you take material. `[C11 L93]`
-12. You are cornered with the wrong bishop: go to the corner and stay. `[C11 L93]`
-13. You have the knight against a bishop: centralise it. `[C11 L95]`
-14. Your pawn is on the seventh: check the skewer first. `[C11 L95]`
-15. His king is near your pawn: build the wall. `[C11 L95]`
-16. You can give a pawn for the squares: do it. `[C11 L95]`
-17. Your bishop is better: trade rooks and queens. `[C11 L96]`
-18. His pawns stand on your bishop's colour: attack them. `[C11 L96]`
-19. A knight can reach a key square: stop it with a pawn. `[C11 L96]`
-20. A capture allows a fork: wait one move and take the pawn later. `[C11 L96]`
-21. You have the bishop against a knight: fix his pawns on your colour. `[C11 L99]`
-22. You have a space advantage: take his outposts with pawns. `[C11 L99]`
-23. Your king can go to b5: send it there. `[C11 L99]`
-24. A pawn push allows a knight check: move the king first. `[C11 L99]`
-25. His bishop has no targets: do not offer it any. `[C11 L114]`
-26. Your knight can reach c4: send it there. `[C11 L114]`
-27. You need a passed pawn: crack the wing with a pawn. `[C11 L114]`
-28. Your pawns can stand on one colour: do it. `[C11 L114]`
-29. You can take his light-squared bishop: do it. `[C11 L130]`
-30. Your bishop needs a diagonal: open it with a pawn. `[C11 L130]`
-31. He is a pawn up but passive: walk your king to his weak pawn. `[C11 L130]`
-32. You can force a won pawn ending: take it. `[C11 L130]`
-33. You have the knight and his pawns are fixed: aim at the base. `[C11 L131]`
-34. His bishop is bad: keep the pawns on its colour. `[C11 L131]`
-35. Your rook can pin a pawn: put it on the file. `[C11 L131]`
-36. You need squares for the knight: go backwards to get them. `[C11 L131]`
-37. His bishop guards the light squares: take it. `[C11 L132]`
-38. You can reach the seventh rank: go. `[C11 L132]`
-39. He can only wait: make him push a pawn. `[C11 L132]`
-40. You have both rooks near the seventh: double them. `[C11 L132]`
-41. His bishop is shut in: trade everything else. `[C11 L133]`
-42. You can fix his bishop with a pawn: do it. `[C11 L133]`
-43. Your rook can reach the seventh: put it there. `[C11 L133]`
-44. You have a wing break: prepare it with your king. `[C11 L133]`
-45. His pawns are fixed: trade into two knights against a bishop. `[C11 L134]`
-46. You can put a knight on e6: do it. `[C11 L134]`
-47. You can make a passed pawn with a break: do it. `[C11 L134]`
-48. Your pawn is on the sixth: look for the fork. `[C11 L134]`
+## Knight against bishop with pawns: forks, skewers and the wall of squares (course 11, lecture 95)
 
-## Limits, exceptions and contrary cases
+4. With a knight against a bishop, the knight forks and the bishop skewers (knights fork; bishops skewer): keep that in mind and check both every move. Cover the squares his king wants and keep his king out of the key squares, even when it costs a square for a moment: Knight d4 takes e5 back at once. Centralise the knight where it forks, in the centre where it has many squares: Knight e5 was the winning move. King g5 was his mistake: he left the wall of squares that held the king; a king on the fifth rank can be pushed back by a check. Give a pawn to build the wall of squares. The bishop can give itself for the pawn and draw (a bishop that gives itself for the pawn is a draw), so do not allow the sacrifice. A bishop that covers the queening square can be beaten by a king move that takes the skewer away; watch the bishop's skewer on your pawn. Take the king squares first, and queen last: the last hurdle is the skewer, not the pawn. Use: you have the knight against a bishop, centralise it; your pawn is on the seventh, check the skewer first; his king is near your pawn, build the wall; you can give a pawn for the squares, do it. Limit: a knight against a bishop is not an automatic win; the lecture says the extra pawn needed help from Black, and that the bishop can usually give itself for the pawn. The win came from one clear mistake, King g5. `[C11 L95]`
 
-1. Fixing a pawn is only good when you can attack it. If your knight cannot reach the pawn, the fixed pawn is just a solid pawn, and the other side has a free hand. Here the knight reached e4 and then g5. `[C11 L91]`
-2. The trade is wrong when his king is nearer the other wing. Then the free pawn is caught and the ending is drawn. Count the king's moves before you give the pawn. `[C11 L92]`
-3. Taking the pawn is not always wrong. In the lecture Capablanca could have taken on a6 with the king, and he would still have won in the long way. The point is that the b pawn made the win short and safe, not that the a pawn loses. `[C11 L93]`
-4. A knight against a bishop is not an automatic win. The lecture says the extra pawn needed help from Black, and that the bishop can usually give itself for the pawn. The win came from one clear mistake, King g5. `[C11 L95]`
-5. The simplification is not automatic. The lecture shows that after bishop takes a5 first, the ending is still better for White but much less clear, and Black gets chances to hold. The rook trade made the win easy, not possible. `[C11 L96]`
-6. The bishop is only slightly better in general. The lecture says so, and adds that here the preparation made the difference: the same bishop without the targets and without the pawn on c3 would not have won so easily. `[C11 L99]`
-7. The lecture shows these lines as fictional continuations, not as play from the game. They show the idea and nothing more, so treat the move order as an example, not as a line to memorise. `[C11 L114]`
-8. The lecture says Black was only slightly better for a long time, and that the win needed White's mistakes: rook a1, then rook f1. Against the right defence the king walk does not arrive. `[C11 L130]`
-9. The lecture does not claim this was easy from the start. It shows White needing several accurate moves, and Black's resignation came only after the a pawn and the c pawn were about to fall. `[C11 L131]`
-10. The lecture shows his best try, d4, and the answer: rook takes d5 and the pawn majority decides. He chose rook d6 instead, and that was the weaker defence, so the easy win needs his cooperation. `[C11 L132]`
-11. White's bishop is not lost at once. The lecture shows White holding for a while, and Black needing the b5 break and the rook pressure before the position was decided. `[C11 L133]`
-12. The lecture says the black a pawn gave him chances and that the win needed care: the white king must not let the a pawn run. Two knights do not win alone; the d6 pawn must survive. `[C11 L134]`
+## Bishop against knight: simplify when the bishop is better, with pawn b3 (course 11, lecture 96)
+
+5. Simplify when your bishop is the better piece: compare the bishop with the knight before you trade, and trade the rooks if your bishop is better (trade rooks and queens). Rook d8 check was the best move and it takes the rooks off. Fewer pieces mean fewer mistakes: if his pieces are gone, they cannot punish you, and fewer pieces on the board means fewer ways to lose the win. Look for his targets first: find his pawns on your bishop's colour and attack them; his pawns stood on the dark squares, and the dark-squared bishop had work from the first move. A knight needs outposts, so take the knight's best square away, and respect the knight: Knight d3 check after bishop takes b4 would have made the position equal. A knight forks, so check its checks before you take a pawn; if a capture allows a fork, wait one move and take the pawn later. Pawn b3 is the quiet move (a quiet pawn move can be stronger than a capture): it takes the square d3 from the knight and keeps the b4 pawn for later; a knight that can reach a key square, stop it with a pawn. Then the bishop takes b4 and the king walks in (take the pawn and bring the king in): the knight cannot hold both wings. Limit: the simplification is not automatic; the lecture shows that after bishop takes a5 first, the ending is still better for White but much less clear, and Black gets chances to hold. The rook trade made the win easy, not possible. `[C11 L96]`
+
+## Bishop against knight: Fischer's preparation (course 11, lecture 99)
+
+6. Prepare the ending before you enter it: Fischer used his rooks to put Black's pawns on the light squares and the bishop's colour (fix his pawns on your bishop's colour). Take the knight's squares and outposts away with pawns: pawn c3 stopped d4 and pawn b2 helped to stop e5; you have a space advantage, take his outposts with pawns. Bishop against knight favours the bishop when the pawns stand on its colour and the knight has no outpost; the bishop wants targets, not open lines, and a knight with no outpost is a bad piece. The king is an attacking piece: bring the king towards his weak pawns, King d3 and then b5 undermined the pawn chain; your king can go to b5, send it there. Check the knight's tricks (check every knight check before you push): pawn b4 would have allowed knight d6 mate; checkmate by a knight comes from a quiet square, so count the checks; a pawn push allows a knight check, move the king first. Break the pawn chain at its base (the base of the chain is the pawn that holds it): bishop takes g6 made the passed pawns; then push the passed pawns. Use: you have the bishop against a knight, fix his pawns on your colour. Limit: the bishop is only slightly better in general; the lecture says so, and adds that here the preparation made the difference: the same bishop without the targets and without the pawn on c3 would not have won so easily. `[C11 L99]`
+
+## Rook, knight and bishop ending: his bishop is bad and has no targets (course 11, lecture 114)
+
+7. His bishop is bad and it has no targets: that is the whole character of the ending; a bishop with no targets is a bad piece, not a weak one, so do not offer it any. Put your pawns on the opposite colour to his bishop (your pawns can stand on one colour, do it). Do not move the knight forward for nothing: a knight can go back in an ending without cost (a knight may go backwards in an ending). Pawn e4 fixed his e5 pawn and put your pawns away from his bishop; fix his pawn, and the squares behind it become yours. The knight belongs on c4: from there it looks at e5 and a5 at the same time and it cannot be attacked by a pawn, so take the outpost with the knight; your knight can reach c4, send it there. Rook a5 or rook a6 probes the pawns, and the king comes quietly (probe his pawns with the rook). The a pawn cracks the position open, and the rook works along the sixth rank; you need a passed pawn, crack the wing with a pawn: make a passed pawn and trade rooks when it suits you. Limit: the lecture shows these lines as fictional continuations, not as play from the game. They show the idea and nothing more, so treat the move order as an example, not as a line to memorise. `[C11 L114]`
+
+## Capablanca: trade the defender and the king walk (course 11, lecture 130)
+
+8. Trade the defender, not just a piece: find the bishop that guards his king's squares and trade it off; taking the light-squared bishop off leaves the king a road on the light squares; you can take his light-squared bishop, do it. A strategic exchange can be enough: Capablanca gave up his own light bishop to take the white one, and the theme of the game came from it. Bishop f8 did two jobs: it attacked e6 and it defended b2. Undoubling his pawns can be good for you (it helps your pieces, not his): taking f3 gave up his double pawns and opened the position for your bishop. Supercharge the bishop with a pawn move: pawn f3 opened the diagonal even though the pawn became weak (give your bishop the diagonal with a pawn move; your bishop needs a diagonal, open it with a pawn; a pawn sacrifice for the diagonal is often right in an ending; a bishop without a counterpart pins and probes for free). The plan is the king walk: the king goes to a4 and then b3, takes f2 (walk the king to the weak pawn; a king walk needs one target, and f2 is enough), and trading everything on f2 gives the won pawn ending: you can force a won pawn ending, take it. Use: he is a pawn up but passive, walk your king to his weak pawn. Limit: the lecture says Black was only slightly better for a long time, and that the win needed White's mistakes: rook a1, then rook f1. Against the right defence the king walk does not arrive. `[C11 L130]`
+
+## Knight against bad bishop: the fixed structure and backward knight moves (course 11, lecture 131)
+
+9. Take the knight with the bishop when the bishop has no scope (trade the bishop for the strong knight if the bishop is bad): Bishop takes e5 is the move. If he takes back, gang up on the c6 pawn at once: the pawn falls and the bishop's bad square shows; attack the pawn the bishop cannot defend. Make the pressure mean something: Rook c1 and then rook c5 pinned the d5 pawn (pin the pawn with your rook; your rook can pin a pawn, put it on the file). A quiet move is allowed when he has no plan: the lecture shows White can wait while the knight improves (quiet moves are allowed when his pieces have no targets). The knight may go backwards: the path to b4 and c5 wins the pawns that the bishop cannot defend (a knight can go backwards and still improve; you need squares for the knight, go backwards to get them). A fixed structure favours the knight, not the bishop: stress the pawns and the knight wins them; in a fixed structure the knight is the better piece, a bishop with no diagonals is a pawn with a hat. Centralise the king and win the pawns. Use: you have the knight and his pawns are fixed, aim at the base; his bishop is bad, keep the pawns on its colour. Limit: the lecture does not claim this was easy from the start; it shows White needing several accurate moves, and Black's resignation came only after the a pawn and the c pawn were about to fall. `[C11 L131]`
+
+## Rooks and bishop against rooks and knight: the seventh rank (course 11, lecture 132)
+
+10. Take the bishop, even with a good knight: Knight takes d7 check leaves him weak on the light squares (take the bishop that guards the light squares; his bishop guards the light squares, take it). Rook c1 is precise, not pretty: it threatens rook c6 and bishop takes a6, with the back rank in the background (play rook c1 and name the threats). Take the seventh rank: Rook c7 puts the rook where it belongs and the knight is virtually pinned; a rook on the seventh is worth a pawn and often the game, a knight that must stay put is a pawn; you can reach the seventh rank, go. Tease out pawn moves: every pawn he pushes leaves a weakness on his second rank or on the bishop's diagonal, and leaves a square behind it; he can only wait, make him push a pawn and note each new weakness. Double the rooks on the seventh: that is the winning picture (you have both rooks near the seventh, double them). Bishop c4 ends it: the threat of rook h7 cannot be answered, and bishop c4 with a rook on the seventh is a mate threat; double the rooks and mate. Limit: the lecture shows his best try, d4, and the answer: rook takes d5 and the pawn majority decides. He chose rook d6 instead, and that was the weaker defence, so the easy win needs his cooperation. `[C11 L132]`
+
+## Queens, rooks and same-coloured bishops: shutting the bishop in (course 11, lecture 133)
+
+11. Take on f3 and trade the queens: the same-coloured bishop ending is good for Black because the white bishop is stranded on g3 (trade queens when his bishop is bad; his bishop is shut in, trade everything else). Pawn f6 reinforces e5 and shuts the bishop in more: that is the plan (shut the bad bishop in with a pawn; you can fix his bishop with a pawn, do it); a bishop with no squares is worse than a knight, and same-coloured bishops favour whoever has the better one. Keep your pawns off his bishop's colour and play on the other squares. Play for b5 and c4: the queen side pawn breaks give your rook and bishop work (a pawn break on the wing is the way into a blocked position; you have a wing break, prepare it with your king). Your rooks must be the active ones: a rook on the seventh and a bishop behind it win pawns (your rook can reach the seventh, put it there); active rooks beat extra pawns that cannot move; win the pawns with the active rooks. Take with the pawn that keeps your structure; the rest follows. Limit: White's bishop is not lost at once; the lecture shows White holding for a while, and Black needing the b5 break and the rook pressure before the position was decided. `[C11 L133]`
+
+## Two knights against a bishop: the e6 outpost and the passed pawn on d6 (course 11, lecture 134)
+
+12. Two knights against a bishop is good when the pawns are fixed (his pawns are fixed, trade into two knights against a bishop); the lecture gives White a small edge and a comfortable game, and two knights cover more squares than a bishop and a knight. Take the outpost on e6, where the knight cannot be taken: put a knight on e6 and let him take it (you can put a knight on e6, do it). If he takes the knight, take back with the pawn that makes the passed pawn. The pawn break d5 makes a passed pawn on d6 and fixes his c pawn: that is the plan (you can make a passed pawn with a break, do it). D6 is stronger than it looks: the rook and knight make a mate net with it; push the pawn to d6 and keep the knight near it. A knight with the pawn on the sixth is the winning tool, because it forks and it covers the queening square: a knight and a pawn on the sixth beat a rook, a protected passed pawn on the sixth decides games, the knight that guards the queening square is also a forking piece; look for the fork, not only the pawn (your pawn is on the sixth, look for the fork). Limit: the lecture says the black a pawn gave him chances and that the win needed care: the white king must not let the a pawn run. Two knights do not win alone; the d6 pawn must survive. `[C11 L134]`
 
 ## Examples
 

@@ -6,147 +6,46 @@
 
 **Merges 5 source lessons:** C7 L1 *The Three Rooms Method: The Frame*; C7 L7 *How To Use The Tracker*; C7 RA *Rules A. The Frame*; C7 RF *Rules F. Strict List By Room*; C7 RG *Rules G. Patterns And Cues*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The game has three rooms and one tool. `[C7 L1]`
-- Room one has four objectives. `[C7 L1]`
-- Room two has six objectives. `[C7 L1]`
-- A focal square is a square that more than one of your pieces attacks. `[C7 L1]`
-- Room three has four objectives. `[C7 L1]`
-- Every move of the course falls inside one of these objectives. `[C7 L1]`
-- The objective you cannot do without thinking is the one that costs your games. `[C7 L7]`
-- The best evidence is your own losses. `[C7 L7]`
-- Automatic does not mean perfect. `[C7 L7]`
-- The tracker marks the method, not the rating. `[C7 L7]`
-- No opening memorization is needed for now. `[C7 RA]`
-- Name the objective, not the move. `[C7 RA]`
-- Change room by condition, not by move number. `[C7 RA]`
-- Two pieces separated by one file are a pawn fork cue. `[C7 RG]`
-- A bishop two squares away from a knight controls it. `[C7 RG]`
-- The bishop's graveyard. `[C7 RG]`
-- The bishop pair is an asset in an open position. `[C7 RG]`
-- A deflection takes the defender away. `[C7 RG]`
-- An overloaded defender guards two things at once. `[C7 RG]`
-- A discovered attack is two pieces made by one move. `[C7 RG]`
-- Attacking is easier than defending. `[C7 RG]`
-- Do not play mechanically. `[C7 RG]`
-- Weak pawns are a plan. `[C7 RG]`
-- A doubled pawn is not always bad. `[C7 RG]`
-- An isolated pawn in the center makes both sides attack. `[C7 RG]`
-- Space is a weapon in the middle game. `[C7 RG]`
-- Opposite-color bishops attack in the middle game and draw in the endgame. `[C7 RG]`
-- A knight reroutes through the center. `[C7 RG]`
-- Activity can pay for material. `[C7 RG]`
-- Both kings exposed means the better developed side wins. `[C7 RG]`
-- Patience is a move. `[C7 RG]`
-- Psychology decides the last ten minutes. `[C7 RG]`
-- The tactics workbook patterns are worth drilling. `[C7 RG]`
+## The three rooms and one tool (course 7, lecture 1 and the recap)
 
-## The concept, point by point
+1. THE GAME HAS THREE ROOMS AND ONE TOOL. Room one is the opening, room two the middle game, room three the end game. The tool is the calculation protocol, and you use it only at key moments. Pause at a key moment and run the protocol; play fast at all other times. `[C7 L1, C7 RA]`
+2. ROOM ONE HAS FOUR OBJECTIVES: win the development race, mine the center, secure the king, connect the rooks. They need not be done in order. No opening memorization is needed for now: any first move is allowed if it mines the center and does not block your development. Be flexible: when the enemy king stays in the center, attack now and finish room one afterwards. `[C7 L1, C7 RA]`
+3. ROOM TWO HAS SIX OBJECTIVES: create focal squares, mine unprotected pieces, mind the pawn structure, drive away intruders, infiltrate with the rooks, and identify key moments. A focal square is a square that more than one of your pieces attacks; it is "coordinate your pieces" said as one point you can see on the board. `[C7 L1]`
+4. ROOM THREE HAS FOUR OBJECTIVES: activate the king with the 10-point rule, activate pieces by value, restrict the enemy king, simplify with purpose. `[C7 L1]`
+5. EVERY MOVE OF THE COURSE FALLS INSIDE ONE OF THESE OBJECTIVES. The test of a move is that you can name the objective it serves: name the objective, not the move. Every move must serve one objective of the room you are in; if no objective fits the move, do not play it. `[C7 L1, C7 RA]`
+6. Change room by condition, not by move number. The condition for room two is a lead in development and a safe king. `[C7 RA]`
 
-1. THE GAME HAS THREE ROOMS AND ONE TOOL. Room one is the opening, room two the middle game, room three the end game. The tool is the calculation protocol, and you use it only at key moments. `[C7 L1]`
-2. ROOM ONE HAS FOUR OBJECTIVES: win the development race, mine the center, secure the king, connect the rooks. They need not be done in order. `[C7 L1]`
-3. ROOM TWO HAS SIX OBJECTIVES: create focal squares, mine unprotected pieces, mind the pawn structure, drive away intruders, infiltrate with the rooks, and identify key moments. `[C7 L1]`
-4. A FOCAL SQUARE IS A SQUARE THAT MORE THAN ONE OF YOUR PIECES ATTACKS. It is "coordinate your pieces" said as one point you can see on the board. `[C7 L1]`
-5. ROOM THREE HAS FOUR OBJECTIVES: activate the king with the 10-point rule, activate pieces by value, restrict the enemy king, simplify with purpose. `[C7 L1]`
-6. EVERY MOVE OF THE COURSE FALLS INSIDE ONE OF THESE OBJECTIVES. The test of a move is that you can name the objective it serves. `[C7 L1]`
-7. THE TRACKER IS A LIST OF THE OBJECTIVES OF EACH ROOM, one line each, and one mark per line: automatic, or not yet. `[C7 L7]`
-8. THE OBJECTIVE YOU CANNOT DO WITHOUT THINKING IS THE ONE THAT COSTS YOUR GAMES. At 100 to 1400 the stream marks most of room one as automatic and the protocol as the weak line. `[C7 L7]`
-9. THE BEST EVIDENCE IS YOUR OWN LOSSES. Open the game you lost and name the objective you skipped. In the stream both losses carried the same name: verify before you let go. `[C7 L7]`
-10. EVERY LOSS GETS ONE RULE FOR NEXT TIME, written before the next game. "I played too fast" becomes "I take ten seconds before every capture". `[C7 L7]`
-11. AUTOMATIC DOES NOT MEAN PERFECT. A line becomes automatic after you have done it in several games without a reminder, not after you have read it. `[C7 L7]`
-12. THE TRACKER MARKS THE METHOD, NOT THE RATING. The rating follows when the short list of objectives is done without thinking. `[C7 L7]`
-13. THE GAME HAS THREE ROOMS AND ONE TOOL. Room one is the opening, room two the middle game, room three the end game. The tool is the calculation protocol, and it is used only at key moments. `[C7 RA]`
-14. NO OPENING MEMORIZATION IS NEEDED FOR NOW. Any first move is allowed if it mines the center and does not block your development. `[C7 RA]`
-15. NAME THE OBJECTIVE, NOT THE MOVE. Every move must serve one objective of the room you are in. If no objective fits the move, do not play it. `[C7 RA]`
-16. CHANGE ROOM BY CONDITION, NOT BY MOVE NUMBER. The condition for room two is a lead in development and a safe king. `[C7 RA]`
-17. BE FLEXIBLE. When the enemy king stays in the center, attack now and finish room one afterwards. `[C7 RA]`
-18. Opening, before every move: `[C7 RF]`
-19. Bring out a new piece. `[C7 RF]`
-20. Count both sides. `[C7 RF]`
-21. Never move a pawn without a reason. `[C7 RF]`
-22. Castle as soon as the path is clear. `[C7 RF]`
-23. Never attack from behind in development. `[C7 RF]`
-24. Check whether your capture develops his piece. `[C7 RF]`
-25. Ask "which piece can I improve" when you do not know what to play. `[C7 RF]`
-26. Middle game, before every move: `[C7 RF]`
-27. Name the focal square. `[C7 RF]`
-28. Count attackers and defenders. `[C7 RF]`
-29. List the loose pieces of both sides. `[C7 RF]`
-30. Check for an intruder in your camp. `[C7 RF]`
-31. Put the idle rook on an open file. `[C7 RF]`
-32. Look at his checks before your quiet move. `[C7 RF]`
-33. Never trade while you are the attacker. `[C7 RF]`
-34. Verify before you capture. `[C7 RF]`
-35. End game, before every move: `[C7 RF]`
-36. Count his attacking points against 10. `[C7 RF]`
-37. Activate the rook, then the king, then the minor piece. `[C7 RF]`
-38. Cut his king off before you push. `[C7 RF]`
-39. Put the rook behind the passed pawn. `[C7 RF]`
-40. Keep your king on the other color from his bishop. `[C7 RF]`
-41. Check for stalemate. `[C7 RF]`
-42. Trade only into endings you can win. `[C7 RF]`
-43. TWO PIECES SEPARATED BY ONE FILE ARE A PAWN FORK CUE. Look at the square in the middle and at the pawn that can reach it. `[C7 RG]`
-44. A BISHOP TWO SQUARES AWAY FROM A KNIGHT CONTROLS IT. From that distance the knight cannot jump on the bishop and the bishop can watch it. `[C7 RG]`
-45. THE BISHOP'S GRAVEYARD. When an enemy bishop can be buried behind a pawn chain on b3 or b6, it stops working for the rest of the game. Do not break the chain that buries it. `[C7 RG]`
-46. THE BISHOP PAIR IS AN ASSET IN AN OPEN POSITION. Keep both bishops when the center is open, and never give one for a knight without a reason. `[C7 RG]`
-47. THE GREEK GIFT (Bxh7+) NEEDS FOUR CONDITIONS: a bishop on the b1-h7 diagonal, a queen ready to follow, a knight that can join, and no defender of h7 that can recapture safely. `[C7 RG]`
-48. A DEFLECTION TAKES THE DEFENDER AWAY. When one piece stops you from taking something, look for the move that makes that piece leave. `[C7 RG]`
-49. AN OVERLOADED DEFENDER GUARDS TWO THINGS AT ONCE. Attack the second thing, and the first one falls. `[C7 RG]`
-50. A DISCOVERED ATTACK IS TWO PIECES MADE BY ONE MOVE. When two of your pieces stand on one line, the front one moves and the back one attacks. `[C7 RG]`
-51. ATTACKING IS EASIER THAN DEFENDING. When the position is unclear, choose the side that gives the checks. `[C7 RG]`
-52. DO NOT PLAY MECHANICALLY. Before every capture, ask what the capture gives the opponent: a developing move, an open file or a tempo. `[C7 RG]`
-53. WEAK PAWNS ARE A PLAN. An isolated, doubled or backward pawn is a target for a focal square, and a passed pawn is a plan of its own. `[C7 RG]`
-54. A DOUBLED PAWN IS NOT ALWAYS BAD. It opens a file for a rook and controls two squares. Take the file as the payment. `[C7 RG]`
-55. AN ISOLATED PAWN IN THE CENTER MAKES BOTH SIDES ATTACK. The owner attacks with pieces; the defender blockades the square in front of the pawn. `[C7 RG]`
-56. SPACE IS A WEAPON IN THE MIDDLE GAME. Pawns that reach the fifth rank push the enemy pieces back, and cramped pieces lose material. `[C7 RG]`
-57. OPPOSITE-COLOR BISHOPS ATTACK IN THE MIDDLE GAME AND DRAW IN THE ENDGAME. Use them while the queens are on the board; avoid them when you must win. `[C7 RG]`
-58. A KNIGHT REROUTES THROUGH THE CENTER. It travels in zigzags, so give it a central square on the road to the target. `[C7 RG]`
-59. ACTIVITY CAN PAY FOR MATERIAL. A pawn given for open lines and three active pieces is a plan, not a blunder. `[C7 RG]`
-60. BOTH KINGS EXPOSED MEANS THE BETTER DEVELOPED SIDE WINS. Count the active pieces before you open your own king. `[C7 RG]`
-61. PATIENCE IS A MOVE. You do not have to win in twenty moves. A better position stays better, and the opponent has to find moves. `[C7 RG]`
-62. PSYCHOLOGY DECIDES THE LAST TEN MINUTES. When you are winning, slow down, breathe, and do not look for the beautiful move. `[C7 RG]`
-63. THE TACTICS WORKBOOK PATTERNS ARE WORTH DRILLING. Forks, pins, skewers and discovered attacks are seen, not calculated, after enough repetitions. `[C7 RG]`
+## Using the rooms: procedure, tips, when to use, limit (lecture 1)
 
-## Process: how to apply it
+7. Before the first move, say which room you are in. After every move, count the pieces you have developed and compare the count with your opponent's count. Move to room two when your count is ahead and your king is safe; do not wait for a move number. In room two, name a focal square before you start an attack on it. Move to room three when the queens are gone or the pawn structure decides the game. `[C7 L1]`
+8. Say the objective out loud, not the move: "I mine the center" is a plan. One objective per move is enough; a move that serves two is a bonus. A room change is a condition, not a move count. Keep the room names: they are the words that make the list easy to recall. `[C7 L1]`
+9. When you do not know what to play, list the objectives of the current room and take the first one that is not done. When you feel the urge to attack, count developed pieces first and attack only from a lead. When a piece of yours is attacked, ask which room-two objective answers it before you move the piece. `[C7 L1]`
+10. Limit: the list guides, it does not solve. When a forcing move wins material or mates, play it and skip the objectives. The talk itself says the method cannot prevent mistakes. A player who counts objectives instead of taking a free queen has used the frame against himself. `[C7 L1]`
 
-1. Before the first move, say which room you are in. `[C7 L1]`
-2. After every move, count the pieces you have developed and compare the count with your opponent's count. `[C7 L1]`
-3. Move to room two when your count is ahead and your king is safe. Do not wait for a move number. `[C7 L1]`
-4. In room two, name a focal square before you start an attack on it. `[C7 L1]`
-5. Move to room three when the queens are gone or the pawn structure decides the game. `[C7 L1]`
-6. Pause at a key moment and run the protocol. Play fast at all other times. `[C7 L1]`
-7. After a session, open every game you lost. `[C7 L7]`
-8. Find the move where the game turned and name the objective that was skipped. `[C7 L7]`
-9. Write one rule for next time in one sentence. `[C7 L7]`
-10. Mark the tracker line for that objective as not yet automatic. `[C7 L7]`
-11. Train that one line in the next session. Leave the other lines alone. `[C7 L7]`
-12. Re-read your rule before the game where you are closest to a goal. `[C7 L7]`
+## The tracker (course 7, lecture 7)
 
-## Tips
+11. THE TRACKER IS A LIST OF THE OBJECTIVES OF EACH ROOM, one line each, and one mark per line: automatic, or not yet. The objective you cannot do without thinking is the one that costs your games: at 100 to 1400 the stream marks most of room one as automatic and the protocol as the weak line. Automatic does not mean perfect: a line becomes automatic after you have done it in several games without a reminder, not after you have read it. The tracker marks the method, not the rating; the rating follows when the short list of objectives is done without thinking. `[C7 L7]`
+12. THE BEST EVIDENCE IS YOUR OWN LOSSES. Open the game you lost and name the objective you skipped; in the stream both losses carried the same name: verify before you let go. Every loss gets one rule for next time, written before the next game: "I played too fast" becomes "I take ten seconds before every capture". `[C7 L7]`
+13. Procedure: after a session, open every game you lost; find the move where the game turned and name the objective that was skipped; write one rule for next time in one sentence; mark the tracker line for that objective as not yet automatic; train that one line in the next session and leave the other lines alone; re-read your rule before the game where you are closest to a goal. `[C7 L7]`
+14. Keep one weak line at a time: a sheet with six weak lines cannot be trained. Do not mark a line automatic until you have done it in three games. A rule you do not practise is a sentence, not a rule. Write the rule in your own words; the words of the talk belong to the talk. `[C7 L7]`
+15. When a session ends badly, review the losses before you play again, while the memory of the mistake is still fresh. When you feel you are not improving, compare the mark on each line with what happens in your games, not with your rating. When you are near a rating goal, slow down and read your rule before the game. `[C7 L7]`
+16. Limit: a tracker can become an excuse. "I lost because I skipped step six" is easy to say and hard to prove, and the real cause is often a missed tactic. The marks are also your own opinion, so they drift toward what you like to train. Use the review of the game, not the mark, to decide what to fix. `[C7 L7]`
 
-1. Say the objective out loud, not the move. "I mine the center" is a plan. `[C7 L1]`
-2. One objective per move is enough. A move that serves two is a bonus. `[C7 L1]`
-3. A room change is a condition, not a move count. `[C7 L1]`
-4. Keep the room names. They are the words that make the list easy to recall. `[C7 L1]`
-5. Keep one weak line at a time. A sheet with six weak lines cannot be trained. `[C7 L7]`
-6. Do not mark a line automatic until you have done it in three games. `[C7 L7]`
-7. A rule you do not practise is a sentence, not a rule. `[C7 L7]`
-8. Write the rule in your own words. The words of the talk belong to the talk. `[C7 L7]`
+## Checklists before every move (course 7, recap)
 
-## When to use it
+17. Opening, before every move: bring out a new piece; count both sides; never move a pawn without a reason; castle as soon as the path is clear; never attack from behind in development; check whether your capture develops his piece; ask "which piece can I improve" when you do not know what to play. `[C7 RF]`
+18. Middle game, before every move: name the focal square; count attackers and defenders; list the loose pieces of both sides; check for an intruder in your camp; put the idle rook on an open file; look at his checks before your quiet move; never trade while you are the attacker; verify before you capture. `[C7 RF]`
+19. End game, before every move: count his attacking points against 10; activate the rook, then the king, then the minor piece; cut his king off before you push; put the rook behind the passed pawn; keep your king on the other color from his bishop; check for stalemate; trade only into endings you can win. `[C7 RF]`
 
-1. When you do not know what to play, list the objectives of the current room and take the first one that is not done. `[C7 L1]`
-2. When you feel the urge to attack, count developed pieces first. Attack only from a lead. `[C7 L1]`
-3. When a piece of yours is attacked, ask which room-two objective answers it before you move the piece. `[C7 L1]`
-4. When a session ends badly, review the losses before you play again. The memory of the mistake is still fresh. `[C7 L7]`
-5. When you feel you are not improving, compare the mark on each line with what happens in your games, not with your rating. `[C7 L7]`
-6. When you are near a rating goal, slow down and read your rule before the game. `[C7 L7]`
+## Guidelines and patterns (course 7, recap)
 
-## Limits, exceptions and contrary cases
-
-1. The list guides, it does not solve. When a forcing move wins material or mates, play it and skip the objectives. The talk itself says the method cannot prevent mistakes. A player who counts objectives instead of taking a free queen has used the frame against himself. `[C7 L1]`
-2. A tracker can become an excuse. "I lost because I skipped step six" is easy to say and hard to prove, and the real cause is often a missed tactic. The marks are also your own opinion, so they drift toward what you like to train. Use the review of the game, not the mark, to decide what to fix. `[C7 L7]`
+20. Piece placement cues: two pieces separated by one file are a pawn fork cue (look at the square in the middle and at the pawn that can reach it). A bishop two squares away from a knight controls it: from that distance the knight cannot jump on the bishop and the bishop can watch it. A knight reroutes through the center: it travels in zigzags, so give it a central square on the road to the target. `[C7 RG]`
+21. Bishops: the bishop's graveyard: when an enemy bishop can be buried behind a pawn chain on b3 or b6, it stops working for the rest of the game, so do not break the chain that buries it. The bishop pair is an asset in an open position: keep both bishops when the center is open, and never give one for a knight without a reason. Opposite-color bishops attack in the middle game and draw in the endgame: use them while the queens are on the board and avoid them when you must win. `[C7 RG]`
+22. Tactics: the Greek gift (Bxh7+) needs four conditions: a bishop on the b1-h7 diagonal, a queen ready to follow, a knight that can join, and no defender of h7 that can recapture safely. A deflection takes the defender away: when one piece stops you from taking something, look for the move that makes that piece leave. An overloaded defender guards two things at once: attack the second thing, and the first one falls. A discovered attack is two pieces made by one move: when two of your pieces stand on one line, the front one moves and the back one attacks. The tactics workbook patterns are worth drilling: forks, pins, skewers and discovered attacks are seen, not calculated, after enough repetitions. `[C7 RG]`
+23. Pawns and space: weak pawns are a plan: an isolated, doubled or backward pawn is a target for a focal square, and a passed pawn is a plan of its own. A doubled pawn is not always bad: it opens a file for a rook and controls two squares, so take the file as the payment. An isolated pawn in the center makes both sides attack: the owner attacks with pieces; the defender blockades the square in front of the pawn. Space is a weapon in the middle game: pawns that reach the fifth rank push the enemy pieces back, and cramped pieces lose material. `[C7 RG]`
+24. Judgement and psychology: attacking is easier than defending; when the position is unclear, choose the side that gives the checks. Do not play mechanically: before every capture, ask what the capture gives the opponent: a developing move, an open file or a tempo. Activity can pay for material: a pawn given for open lines and three active pieces is a plan, not a blunder. Both kings exposed means the better developed side wins, so count the active pieces before you open your own king. Patience is a move: you do not have to win in twenty moves, a better position stays better, and the opponent has to find moves. Psychology decides the last ten minutes: when you are winning, slow down, breathe, and do not look for the beautiful move. `[C7 RG]`
 
 ## Examples
 

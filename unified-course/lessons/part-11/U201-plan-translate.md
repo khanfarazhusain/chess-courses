@@ -6,77 +6,31 @@
 
 **Merges 3 source lessons:** C6 L67 *Count The Other Assets, Not Just The Pawns*; C6 L108 *Use The Middle Game To Reach A Good Endgame*; C2 L33 *Translating Advantages: Same Edge, New Form*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- An advantage is worth only the form it takes. `[C2 L33]`
-- Trade into the form you can play. `[C2 L33]`
-- Set a trap with a quiet rook move. `[C2 L33]`
+## Pawn majority and the outpost (course 6, lecture 67)
 
-## The concept, point by point
+1. The Panov attack gives White a queenside majority, and 7.c5 makes it three pawns against two (count the pawn majority on the wing; push the pawn that makes it three against two). c5 also restricts the bishop on c8 and puts a bind on the e5 square. `[C6 L67]`
+2. 11...Ng6 does not answer the queenside. The lecture says ...b6 was the move (11...b6 was better than 11...Ng6). 13...f5 weakens e5 (it leaves e5 weak), and the bishop on e8 stays locked behind its own pawns; note the squares his pawn moves weaken. `[C6 L67]`
+3. 18.Ne5 uses the weakened square, and the lecture says the knight on e5 is the outpost (put a knight on the weakened square; 18.Ne5 and 22.Nb5 use the outpost). 22.Nb5 and 24.Bd7 turn the bad bishop into a strong one (trade your bad bishop for his good one), and 26.c6 ends the game. `[C6 L67]`
+4. Use it when you have a pawn majority on one wing, when his bishop is locked behind its pawns, and when his pawn moves leave a square weak. `[C6 L67]`
+5. Limit: a pawn majority is not an asset if the pawns cannot advance. If his pieces blockade the wing and your majority is fixed on the same colour as his bishop, the extra pawn only gives him a target. `[C6 L67]`
 
-1. The Panov attack gives White a queenside majority, and 7.c5 makes it three pawns against two. `[C6 L67]`
-2. c5 also restricts the bishop on c8 and puts a bind on the e5 square. `[C6 L67]`
-3. 11...Ng6 does not answer the queenside. The lecture says ...b6 was the move. `[C6 L67]`
-4. 13...f5 weakens e5, and the bishop on e8 stays locked behind its own pawns. `[C6 L67]`
-5. 18.Ne5 uses the weakened square, and the lecture says the knight on e5 is the outpost. `[C6 L67]`
-6. 22.Nb5 and 24.Bd7 turn the bad bishop into a strong one, and 26.c6 ends the game. `[C6 L67]`
-7. 8.h3 and 9.Qe2 prepare 10.Bg5, which forces the trade on f6. `[C6 L108]`
-8. 11.Bxf6 Bxf6 12.O-O-O puts the king on the queenside and the rook on the d-file. `[C6 L108]`
-9. 13.Bxc6 bxc6 gives Black doubled pawns, and the lecture says the endgame favours White. `[C6 L108]`
-10. 17.Qg5 offers the queen trade, and 19.Qxf6 reaches the endgame. `[C6 L108]`
-11. 20...f5 was the key mistake; the lecture says 20...c5 kept Black stubborn. `[C6 L108]`
-12. 21.exf5 22.Rc3 and 23.Rd1 win the f5 pawn and keep the rook active. `[C6 L108]`
-13. 32.Nxh6 33.Rg7 36.Rg8 and 37.Nxg8 win, and 44.Nxh7 ends the game. `[C6 L108]`
-14. AN ADVANTAGE IS WORTH ONLY THE FORM IT TAKES. `[C2 L33]`
-15. TRADE INTO THE FORM YOU CAN PLAY: open file, better king, passed pawn. `[C2 L33]`
-16. GIVE A PAWN TO KEEP THE INITIATIVE when the structure favours you. `[C2 L33]`
-17. A PASSED PAWN THAT DRAWS A ROOK is worth more than a pawn. `[C2 L33]`
-18. SET A TRAP WITH A QUIET ROOK MOVE. `[C2 L33]`
-19. SPEND THE EXTRA PAWN ON THE ATTACK when the king is open. `[C2 L33]`
+## Converting into a better endgame (course 6, lecture 108)
 
-## Process: how to apply it
+6. 8.h3 and 9.Qe2 prepare 10.Bg5, which forces the trade on f6. 11.Bxf6 Bxf6 12.O-O-O puts the king on the queenside and the rook on the d-file. 13.Bxc6 bxc6 gives Black doubled pawns, and the lecture says the endgame favours White (13.Bxc6 bxc6 is good for White). Find the pawns that will be weak in the endgame and trade the pieces that defend them. `[C6 L108]`
+7. 17.Qg5 offers the queen trade, and 19.Qxf6 reaches the endgame (19.Qxf6 gxf6 reaches the endgame White wants): offer the queen trade when the endgame favours you. `[C6 L108]`
+8. 20...f5 was the key mistake; the lecture says 20...c5 kept Black stubborn (20...c5 kept Black stubborn; 20...f5 lost). 21.exf5 22.Rc3 and 23.Rd1 win the f5 pawn and keep the rook active (keep one rook active after the trade). `[C6 L108]`
+9. 32.Nxh6 33.Rg7 36.Rg8 and 37.Nxg8 win, and 44.Nxh7 ends the game (44.Nxh7 wins the last piece); walk the king up to the weak pawns. `[C6 L108]`
+10. Use it when his pawns are doubled and isolated, when the queen trade helps your rook more than his, and when your king can walk to his weak pawns. `[C6 L108]`
+11. Limit: simplification is wrong when his pieces are the active ones. If his rooks reach your weak pawns first, the endgame you wanted becomes the one he wanted. `[C6 L108]`
 
-1. Count the pawn majority on the wing. `[C6 L67]`
-2. Push the pawn that makes it three against two. `[C6 L67]`
-3. Note the squares his pawn moves weaken. `[C6 L67]`
-4. Put a knight on the weakened square. `[C6 L67]`
-5. Trade your bad bishop for his good one. `[C6 L67]`
-6. Find the pawns that will be weak in the endgame. `[C6 L108]`
-7. Trade the pieces that defend them. `[C6 L108]`
-8. Offer the queen trade when the endgame favours you. `[C6 L108]`
-9. Keep one rook active after the trade. `[C6 L108]`
-10. Walk the king up to the weak pawns. `[C6 L108]`
+## An advantage is worth only the form it takes (course 2, lecture 33)
 
-## Tips
-
-1. 7.c5 makes the majority three against two. `[C6 L67]`
-2. 11...b6 was better than 11...Ng6. `[C6 L67]`
-3. 13...f5 leaves e5 weak. `[C6 L67]`
-4. 18.Ne5 and 22.Nb5 use the outpost. `[C6 L67]`
-5. 24.Bd7 turns the bad bishop into a strong one. `[C6 L67]`
-6. 13.Bxc6 bxc6 is good for White, says the lecture. `[C6 L108]`
-7. 19.Qxf6 gxf6 reaches the endgame White wants. `[C6 L108]`
-8. 20...c5 kept Black stubborn; 20...f5 lost. `[C6 L108]`
-9. 44.Nxh7 wins the last piece. `[C6 L108]`
-
-## When to use it
-
-1. When you have a pawn majority on one wing. `[C6 L67]`
-2. When his bishop is locked behind its pawns. `[C6 L67]`
-3. When his pawn moves leave a square weak. `[C6 L67]`
-4. When his pawns are doubled and isolated. `[C6 L108]`
-5. When the queen trade helps your rook more than his. `[C6 L108]`
-6. When your king can walk to his weak pawns. `[C6 L108]`
-7. Ask what your advantage is actually worth in the position in front of you, not what it is called. `[C2 L33]`
-8. Trade material for squares and files when the material cannot move. `[C2 L33]`
-9. Give a good piece for two pawns and a permanent target only when the target is the queen or the king. `[C2 L33]`
-10. Treat a passed pawn as a tempo weapon: it forces a defender to stand still while you improve everything else. `[C2 L33]`
-
-## Limits, exceptions and contrary cases
-
-1. A pawn majority is not an asset if the pawns cannot advance. If his pieces blockade the wing and your majority is fixed on the same colour as his bishop, the extra pawn only gives him a target. `[C6 L67]`
-2. Simplification is wrong when his pieces are the active ones. If his rooks reach your weak pawns first, the endgame you wanted becomes the one he wanted. `[C6 L108]`
-3. Translation needs a destination. In the Agdestein game 26...h6 27.Nxf7 Rd7 28.Nxh6+ was only a draw, and in the Bacrot game 27...Rd8 28.Rxh6 Rxd2 29.Rxh7+ kept Black alive, so the edge has to be converted into something the defender cannot reach (L33 [→U201] p.4, p.14). `[C2 L33]`
+12. AN ADVANTAGE IS WORTH ONLY THE FORM IT TAKES: ask what your advantage is actually worth in the position in front of you, not what it is called. TRADE INTO THE FORM YOU CAN PLAY: open file, better king, passed pawn; trade material for squares and files when the material cannot move. `[C2 L33]`
+13. GIVE A PAWN TO KEEP THE INITIATIVE when the structure favours you. SPEND THE EXTRA PAWN ON THE ATTACK when the king is open: give a good piece for two pawns and a permanent target only when the target is the queen or the king. `[C2 L33]`
+14. A PASSED PAWN THAT DRAWS A ROOK is worth more than a pawn: treat a passed pawn as a tempo weapon, since it forces a defender to stand still while you improve everything else. SET A TRAP WITH A QUIET ROOK MOVE. `[C2 L33]`
+15. Limit: translation needs a destination. In the Agdestein game 26...h6 27.Nxf7 Rd7 28.Nxh6+ was only a draw, and in the Bacrot game 27...Rd8 28.Rxh6 Rxd2 29.Rxh7+ kept Black alive, so the edge has to be converted into something the defender cannot reach (L33 p.4, p.14). `[C2 L33]`
 
 ## Examples
 

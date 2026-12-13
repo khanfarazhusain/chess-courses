@@ -8,291 +8,61 @@
 
 **Merges 12 source lessons:** C1 L77 *Double Attack: One Move, Two Problems*; C1 L83 *Double Threat: Mate Plus Material*; C12 L33 *Double Attack: Two Threats From One Move*; C12 L41 *Double Attack: Two Targets, One Move*; C5 L28 *The Pin, Then The Double Attack*; C5 L53 *Overwhelm Him With Threats*; C5 L54 *One Move, Many Threats*; C5 L82 *The Double Attack*; C5 L83 *The Discerning Double Attack*; C5 L84 *A Double Attack In The Opening*; C5 L93 *Two Threats From One Move*; C3 L9 *Two Targets, One Move*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The best form checks and attacks. `[C1 L77]`
-- The second form is a pawn push. `[C1 L77]`
-- The third form comes from a capture. `[C1 L77]`
-- The geometry is the square, not the piece. `[C1 L77]`
-- The mate threat is the senior one. `[C1 L83]`
-- The classic shape. `[C1 L83]`
-- The discovered version. `[C1 L83]`
-- It also works as defence. `[C1 L83]`
-- A double attack is one move with two threats. `[C12 L33]`
-- One piece, two targets is a fork. `[C12 L33]`
-- Two pieces, two targets is the other kind. `[C12 L33]`
-- The strongest form joins a mate threat to a piece threat. `[C12 L33]`
-- The mate threat can be the only threat. `[C12 L33]`
-- One move, two targets. `[C12 L41]`
-- The pawn is the cheapest forker. `[C12 L41]`
-- Defend the forker. `[C12 L41]`
-- The knight forks on squares where its eight arms meet two pieces. `[C12 L41]`
-- A pin is a free second target. `[C12 L41]`
-- A pin and a double attack together win a piece. `[C5 L28]`
-- The fork is strongest when one target is the king. `[C5 L28]`
-- A knight fork needs one safe square. `[C5 L28]`
-- An overworked piece cannot defend both targets. `[C5 L28]`
-- The order is capture, check, then take. `[C5 L28]`
-- A pin can be used twice. `[C5 L28]`
-- A threat he cannot answer is the aim. `[C5 L53]`
-- The damage should be irreversible. `[C5 L53]`
-- Look for an even stronger move. `[C5 L53]`
-- A discovery makes two attacks with one move. `[C5 L53]`
-- A cat and mouse game wastes time. `[C5 L53]`
-- Overwhelming threats end games early. `[C5 L53]`
-- The strongest move often costs a piece. `[C5 L53]`
-- The double attack is the simple case. `[C5 L54]`
-- A threat is any move that wins if he does nothing. `[C5 L54]`
-- The threat must be worth more than the move costs. `[C5 L54]`
-- Two threats beat one piece. `[C5 L54]`
-- An overworked piece is a threat in waiting. `[C5 L54]`
-- The move is often quiet. `[C5 L54]`
-- The hardest part is seeing it. `[C5 L54]`
-- A double attack hits two things at once. `[C5 L82]`
-- The fork is a double attack by a knight. `[C5 L82]`
-- The term also covers a discovery. `[C5 L82]`
-- Two targets need two moves to save. `[C5 L82]`
-- The first move is often a sacrifice. `[C5 L82]`
-- The second target is often the queen. `[C5 L82]`
-- Unprotected pieces are the raw material. `[C5 L82]`
-- Some double attacks are better than others. `[C5 L83]`
-- A double attack can give him a resource. `[C5 L83]`
-- Count his shared squares first. `[C5 L83]`
-- The best one often comes with a check. `[C5 L83]`
-- The threat of mate is as good as a check. `[C5 L83]`
-- Look for the move that bypasses his defence. `[C5 L83]`
-- The grandmaster moves often make small threats. `[C5 L83]`
-- Openings are full of double attacks. `[C5 L84]`
-- The king in the centre is the first target. `[C5 L84]`
-- An early pawn grab is the usual cause. `[C5 L84]`
-- The removal of the guard and the fork are often the same move. `[C5 L84]`
-- The sacrifice on the pawn wall is the standard tool. `[C5 L84]`
-- The trap relies on his natural move. `[C5 L84]`
-- You need the line, not only the idea. `[C5 L84]`
-- One move can make two threats. `[C5 L93]`
-- The first threat is often a check. `[C5 L93]`
-- The pawn can be the second threat. `[C5 L93]`
-- The interference makes both work. `[C5 L93]`
-- The defender must choose. `[C5 L93]`
-- The end game shows the same idea. `[C5 L93]`
-- Count the queens, not the pieces. `[C5 L93]`
-- A double attack is two targets and one move. `[C3 L9]`
-- Two equal pieces are one piece. `[C3 L9]`
-- The defender has a count too. `[C3 L9]`
-- Loose pieces make double attacks. `[C3 L9]`
+## What a double attack is
 
-## The concept, point by point
+1. A double attack is one move that makes two threats at once - two targets, one move - so the opponent, who has only one move, can save only one; two targets need two moves to save. Both threats must be real at the same time, not one after the other. A threat is any move that wins if he does nothing; it does not have to be a check. The name describes the effect, not the piece, and the hardest part is seeing it: after each candidate move, ask what else it attacks, and count the targets each candidate hits. `[C1 L77, C12 L33, C5 L54, C5 L82, C5 L93, C12 L41]`
+2. There are two kinds. One piece hitting two targets is a fork - the fork is a double attack by a knight (or any one piece); the words overlap, the transcript uses both names and either is fine, and the knight fork has its own lesson. Two pieces hitting two targets is the other kind: a discovered attack, where the front piece moves and hits one square while the piece behind it hits another - the term covers a discovery too, since one move makes two threats. A third form comes from a capture: taking something with one piece can uncover an attack by another. `[C1 L77, C12 L33, C5 L82, C5 L53, C12 L41]`
+3. The geometry is the square, not the piece: two targets one move apart from your piece, whatever they are. Scan for two of his pieces your one move could touch - pieces on the same rank, file or diagonal, or a knight's distance apart. The knight forks on squares where its eight arms meet two pieces (c7, d5 and e6 are the common ones). `[C1 L77, C12 L41]`
+4. The gain is the difference between the two targets, not their sum, because the opponent answers one of them. Two equal pieces are one piece: a move that attacks two knights wins one knight, and only if the attacking piece cannot be taken and the opponent cannot answer both. A double attack on a piece and a square wins nothing unless the square is the king's, because squares do not have to be saved. `[C3 L9]`
 
-1. A DOUBLE ATTACK is one move that attacks two things at once, so he can only save one. The lecture keeps the knight FORK in its own module, but the idea is the same: two targets, one move (L8 [→U009], L19 [→U022]). `[C1 L77]`
-2. THE BEST FORM CHECKS AND ATTACKS: a check that also hits a piece cannot be ignored, so the piece is lost anyway (L9 [→U010], L22 [→U101]). `[C1 L77]`
-3. THE SECOND FORM IS A PAWN PUSH: a pawn move that attacks two pieces is free - the pawn is cheap and it cannot be taken by either target (L33 [→U162]). `[C1 L77]`
-4. THE THIRD FORM COMES FROM A CAPTURE: taking something with one piece can uncover an attack by another - the discovered version of the same idea (L30 [→U030], L38 [→U045]). `[C1 L77]`
-5. THE REQUIREMENTS: both threats must be REAL, and the attacking piece must be safe from both targets. A piece that attacks two things and can be taken is a blunder (L17 [→U023], L19 [→U022]). `[C1 L77]`
-6. THE BEST TARGETS are undefended pieces, king plus piece, and piece plus mate threat - and the commonest is a loose piece plus a check (L19 [→U022], L37 [→U042]). `[C1 L77]`
-7. A PAWN FORK WORKS ONLY IF HE CANNOT TAKE EN PASSANT or with a third piece (L4 [→U006]). `[C1 L77]`
-8. THE GEOMETRY IS THE SQUARE, NOT THE PIECE: two targets one move apart from your piece, whatever they are (L31 [→U140]). `[C1 L77]`
-9. A DOUBLE THREAT is one move that creates two threats for the NEXT move - normally a mate threat and a threat to win material (L77 [→U027] for the version where both attacks already exist). `[C1 L83]`
-10. THE MATE THREAT IS THE SENIOR ONE. He must stop mate, so the material is lost; the whole tactic is built on the fact that he has no choice about which to answer (L16 [→U015], L22 [→U101]). `[C1 L83]`
-11. THE CLASSIC SHAPE: a rook goes to a square where it threatens mate on the back rank and attacks a bishop - one square, two jobs (L84 [→U051], L51 [→U149]). `[C1 L83]`
-12. THE DISCOVERED VERSION: a move that opens a mate threat on a line and, at the same time, attacks a piece with the piece that moved - the same arithmetic with two different pieces (L80 [→U036], L81 [→U037]). `[C1 L83]`
-13. IT ALSO WORKS AS DEFENCE: a threat of mate buys the tempo you need to deal with his attack (P8 [→U195], L63 [→U196]). `[C1 L83]`
-14. THE REQUIREMENT: the mate threat must be REAL. If he can stop mate with one move that also saves the piece, you have gained nothing (L34 [→U229]). `[C1 L83]`
-15. A DOUBLE ATTACK IS ONE MOVE WITH TWO THREATS. Both threats must be real at the same time, not one after the other. `[C12 L33]`
-16. ONE PIECE, TWO TARGETS IS A FORK. The transcript uses both names and says either is fine. `[C12 L33]`
-17. TWO PIECES, TWO TARGETS IS THE OTHER KIND. A discovered attack, where the front piece moves and the piece behind it attacks. `[C12 L33]`
-18. THE STRONGEST FORM JOINS A MATE THREAT TO A PIECE THREAT. The enemy cannot defend both. `[C12 L33]`
-19. THE MATE THREAT CAN BE THE ONLY THREAT. Then the enemy must defend the king and the loose piece falls. `[C12 L33]`
-20. THE TRANSCRIPT ALSO SHOWS DOUBLE THREATS WITHOUT MATE, using a pawn push or a rook lift as the second threat. `[C12 L33]`
-21. ONE MOVE, TWO TARGETS. A fork is a double attack: the same piece hits two things at once. `[C12 L41]`
-22. THE SECOND TARGET IS OFTEN THE KING, but it need not be. Two loose pieces are enough. `[C12 L41]`
-23. THE PAWN IS THE CHEAPEST FORKER. A pawn push costs one tempo and attacks both squares beside it. `[C12 L41]`
-24. DEFEND THE FORKER. A pawn fork only works if the enemy cannot take the pawn. `[C12 L41]`
-25. THE KNIGHT FORKS ON SQUARES WHERE ITS EIGHT ARMS MEET TWO PIECES. c7, d5 and e6 are the common ones. `[C12 L41]`
-26. A PIN IS A FREE SECOND TARGET. A pinned piece cannot run, so the other piece is the one that goes. `[C12 L41]`
-27. A PIN AND A DOUBLE ATTACK TOGETHER WIN A PIECE. The pin stops the defence, and the fork takes two targets. `[C5 L28]`
-28. THE FORK IS STRONGEST WHEN ONE TARGET IS THE KING. He must answer the check and has no time for the other piece. `[C5 L28]`
-29. A KNIGHT FORK NEEDS ONE SAFE SQUARE. Count the squares the knight can jump to before you aim it. `[C5 L28]`
-30. AN OVERWORKED PIECE CANNOT DEFEND BOTH TARGETS. Take one and the other falls. `[C5 L28]`
-31. THE ORDER IS CAPTURE, CHECK, THEN TAKE. Each step keeps the initiative. `[C5 L28]`
-32. A PIN CAN BE USED TWICE. The first move sets it, the second wins with it. `[C5 L28]`
-33. A THREAT HE CANNOT ANSWER IS THE AIM. He has one move, and you give him two problems at once. `[C5 L53]`
-34. THE DAMAGE SHOULD BE IRREVERSIBLE. Take the line he cannot repair, not the one that repeats move after move. `[C5 L53]`
-35. LOOK FOR AN EVEN STRONGER MOVE. When a move looks strong, ask if a stronger one exists. `[C5 L53]`
-36. A DISCOVERY MAKES TWO ATTACKS WITH ONE MOVE. The piece that moves hits one square and the piece behind it hits another. `[C5 L53]`
-37. A CAT AND MOUSE GAME WASTES TIME. Small repeated threats let him defend each one in turn. `[C5 L53]`
-38. OVERWHELMING THREATS END GAMES EARLY. Strong players resign rather than defend a lost position for many moves. `[C5 L53]`
-39. THE STRONGEST MOVE OFTEN COSTS A PIECE. Do not refuse it for that reason. `[C5 L53]`
-40. THE DOUBLE ATTACK IS THE SIMPLE CASE. One piece attacks two targets, so he can save only one. `[C5 L54]`
-41. A THREAT IS ANY MOVE THAT WINS IF HE DOES NOTHING. It does not have to be a check. `[C5 L54]`
-42. THE THREAT MUST BE WORTH MORE THAN THE MOVE COSTS. Count the material before you make it. `[C5 L54]`
-43. TWO THREATS BEAT ONE PIECE. He has one move, and each threat needs a separate answer. `[C5 L54]`
-44. AN OVERWORKED PIECE IS A THREAT IN WAITING. One defender cannot guard two targets on the same turn. `[C5 L54]`
-45. THE MOVE IS OFTEN QUIET. A queen or a rook move to a safe square can make two threats at once. `[C5 L54]`
-46. THE HARDEST PART IS SEEING IT. When you find one threat, ask what else the move attacks. `[C5 L54]`
-47. A DOUBLE ATTACK HITS TWO THINGS AT ONCE. The name describes the effect, not the piece. `[C5 L82]`
-48. THE FORK IS A DOUBLE ATTACK BY A KNIGHT. The two words overlap, and that is all right. `[C5 L82]`
-49. THE TERM ALSO COVERS A DISCOVERY. One move makes two threats, so the effect is the same. `[C5 L82]`
-50. TWO TARGETS NEED TWO MOVES TO SAVE. He has one move, so one target falls. `[C5 L82]`
-51. THE FIRST MOVE IS OFTEN A SACRIFICE. The checks pull his king or his queen to the square you need. `[C5 L82]`
-52. THE SECOND TARGET IS OFTEN THE QUEEN. Her value pays for the sacrifice. `[C5 L82]`
-53. UNPROTECTED PIECES ARE THE RAW MATERIAL. Guard your own pieces and the double attack cannot start. `[C5 L82]`
-54. SOME DOUBLE ATTACKS ARE BETTER THAN OTHERS. The first one you see is not always the one that wins. `[C5 L83]`
-55. A DOUBLE ATTACK CAN GIVE HIM A RESOURCE. If his two pieces share a square, he may use it to defend both targets. `[C5 L83]`
-56. COUNT HIS SHARED SQUARES FIRST. Those squares are his defences, so avoid the double attack that allows them. `[C5 L83]`
-57. THE BEST ONE OFTEN COMES WITH A CHECK. The king must move, and the second threat stays. `[C5 L83]`
-58. THE THREAT OF MATE IS AS GOOD AS A CHECK. He cannot ignore it either. `[C5 L83]`
-59. LOOK FOR THE MOVE THAT BYPASSES HIS DEFENCE. A different square for your piece can beat the shared square. `[C5 L83]`
-60. THE GRANDMASTER MOVES OFTEN MAKE SMALL THREATS. Most of them are double attacks that are easy to miss. `[C5 L83]`
-61. OPENINGS ARE FULL OF DOUBLE ATTACKS. A pawn move or a knight move often hits two pieces. `[C5 L84]`
-62. THE KING IN THE CENTRE IS THE FIRST TARGET. A check is the easiest second target. `[C5 L84]`
-63. AN EARLY PAWN GRAB IS THE USUAL CAUSE. He takes a pawn and loses the squares his pieces guarded. `[C5 L84]`
-64. THE REMOVAL OF THE GUARD AND THE FORK ARE OFTEN THE SAME MOVE. One tag does not exclude the other. `[C5 L84]`
-65. THE SACRIFICE ON THE PAWN WALL IS THE STANDARD TOOL. A rook or a bishop goes first, and the knight forks after it. `[C5 L84]`
-66. THE TRAP RELIES ON HIS NATURAL MOVE. The capture looks right, and it is wrong. `[C5 L84]`
-67. YOU NEED THE LINE, NOT ONLY THE IDEA. Calculate to the mate before you play the trap. `[C5 L84]`
-68. ONE MOVE CAN MAKE TWO THREATS. He has one move to answer them. `[C5 L93]`
-69. THE FIRST THREAT IS OFTEN A CHECK. The second is the capture you want. `[C5 L93]`
-70. THE PAWN CAN BE THE SECOND THREAT. A pawn near the queueing square is a permanent problem. `[C5 L93]`
-71. THE INTERFERENCE MAKES BOTH WORK. The cut line is the reason neither can be answered. `[C5 L93]`
-72. THE DEFENDER MUST CHOOSE. Whichever threat he stops, the other one wins. `[C5 L93]`
-73. THE END GAME SHOWS THE SAME IDEA. Two passed pawns beat one piece. `[C5 L93]`
-74. COUNT THE QUEENS, NOT THE PIECES. A promotion changes the count at once. `[C5 L93]`
-75. A DOUBLE ATTACK IS TWO TARGETS AND ONE MOVE. The opponent answers one of them, so the gain is the difference between the two targets and not their sum. `[C3 L9]`
-76. TWO EQUAL PIECES ARE ONE PIECE. A move that attacks two knights wins one knight, and it wins it only if the attacking piece cannot be taken and the opponent cannot answer both. `[C3 L9]`
-77. A DOUBLE ATTACK ON A PIECE AND A SQUARE WINS NOTHING, unless the square is the king's, because squares do not have to be saved. `[C3 L9]`
-78. THE DEFENDER HAS A COUNT TOO. A double attack can be answered by a bigger threat, and then the attacking piece is the one that has to be rescued or lost. `[C3 L9]`
-79. A CHECK THAT FORKS TWO PIECES IS TWO MOVES IN ONE, because the check must be answered first and the fork collects afterwards. `[C3 L9]`
-80. LOOSE PIECES MAKE DOUBLE ATTACKS. A piece that nothing defends is a target, and the back rank and the undefended queen are the same kind of target as a knight on a bad square. `[C3 L9]`
+## The best forms and targets
 
-## Process: how to apply it
+5. The best form checks and attacks. A check that also hits a piece cannot be ignored: it is two moves in one, because the check must be answered first and the fork collects afterwards, so the piece is lost anyway and the second attack is free. The fork is strongest when one target is the king: he has no time for the other piece, so take it next move. When the king is on the board, look for the check that also attacks a piece - when his king is near his queen, give a check that forks; when his rook is loose, attack it and the king. A check plus a loose piece is a double attack, and the commonest one. `[C1 L77, C3 L9, C5 L28, C12 L41, C5 L82, C5 L84]`
+6. The best targets are undefended pieces, king plus piece, and piece plus mate threat; the second target is often the king but need not be - two loose pieces are enough - and is often the queen, whose value pays for any sacrifice. Loose (unprotected) pieces are the raw material: a piece nothing defends is a target, and the back rank and the undefended queen are the same kind of target as a knight on a bad square. Guard your own pieces and his double attacks cannot start - when your pieces are safe, his double attacks are weak. `[C1 L77, C12 L41, C5 L82, C3 L9]`
+7. The second form is a pawn push. The pawn is the cheapest forker: a push costs one tempo, attacks both squares beside it, and cannot be taken by either target, so a pawn move that attacks two pieces is free. It works only if he cannot take the pawn - en passant or with a third piece - so fork with a defended pawn: a hanging pawn is not a fork. Look for it when a pawn push gains a tempo and hits two pieces. `[C1 L77, C12 L41]`
+8. The move is often quiet: a queen or a rook move to a safe square can make two threats at once, and a quiet move that makes two threats is strong. Grandmaster moves often make small threats, and most of them are double attacks that are easy to miss. `[C5 L54, C5 L83]`
 
-1. Look for a square near the enemy king that one of your pieces controls. `[C12 L33]`
-2. Find a loose enemy piece, with no defender. `[C12 L33]`
-3. Look for a move that starts the mate and hits that piece. `[C12 L33]`
-4. Check that the enemy has no square that covers both. `[C12 L33]`
-5. Take what is left. `[C12 L33]`
-6. List the loose pieces on the enemy side. `[C12 L41]`
-7. Look for one move that touches two of them. `[C12 L41]`
-8. Check that the forking piece is safe on its new square. `[C12 L41]`
-9. Take the bigger piece when the enemy saves only one. `[C12 L41]`
-10. Count the material before and after. `[C12 L41]`
-11. Find the strongest forcing move that you can see. `[C5 L53]`
-12. Ask if a stronger move exists in the same position. `[C5 L53]`
-13. Check that his best reply cannot repair the damage. `[C5 L53]`
-14. Play the move that he cannot answer. `[C5 L53]`
-15. Note his pieces that are loose or overloaded. `[C5 L54]`
-16. Find a move that attacks two of them at once. `[C5 L54]`
-17. Check that one reply cannot answer both threats. `[C5 L54]`
-18. Play it and keep the pressure on. `[C5 L54]`
-19. List his loose pieces and his king's squares. `[C5 L82]`
-20. Find the piece that can attack two of them. `[C5 L82]`
-21. Find the forcing move that puts it there. `[C5 L82]`
-22. Take the more valuable target. `[C5 L82]`
-23. List his loose pieces and the squares his pieces share. `[C5 L83]`
-24. Find your candidate double attacks. `[C5 L83]`
-25. Choose the one that avoids his shared square or gives a check. `[C5 L83]`
-26. Play it and count the win. `[C5 L83]`
-27. Look at his last move and the squares it stopped guarding. `[C5 L84]`
-28. List your checks and your attacks on loose pieces. `[C5 L84]`
-29. Find the move that does both. `[C5 L84]`
-30. Calculate the whole line before you play it. `[C5 L84]`
-31. Find the two things you want to do. `[C5 L93]`
-32. Find the move that threatens both. `[C5 L93]`
-33. Check his answers to each threat. `[C5 L93]`
-34. Take the one he cannot stop. `[C5 L93]`
+## The double threat: mate plus material
 
-## Tips
+9. A double threat is one move that creates two threats for the next move - normally a mate threat and a threat to win material. It is the strongest form of the double attack, because the enemy cannot defend both. The mate threat is the senior one: he must stop mate, so the material is lost - the whole tactic rests on his having no choice about which to answer. The mate threat can even be the only threat: then he must defend the king and the loose piece falls. A threat of mate is as good as a check, since he cannot ignore it either. `[C1 L83, C12 L33, C5 L83]`
+10. The classic shape: a rook goes to a square where it threatens mate on the back rank and attacks a bishop - one square, two jobs. The rook on the open file and the queen on a diagonal are the usual carriers. The discovered version opens a mate threat on a line while the moving piece attacks a piece - the same arithmetic with two pieces. Double threats also come without mate, using a pawn push or a rook lift as the second threat. `[C1 L83, C12 L33]`
+11. The mate threat must be real: if he can stop mate with one move that also saves the piece, you have gained nothing. Count his answers: if exactly one move stops mate and it does not save the piece, the material is yours. Count the enemy's defences of the mate square before you play, and with two checking squares take the one that also covers a flight square. Use it when the enemy king is boxed in by his own pieces, or when a bishop covers the mating square and frees the queen. `[C1 L83, C12 L33]`
+12. It also works as defence: a threat of mate buys the tempo you need to deal with his attack. And use it to build: the first double threat wins a piece, the second wins the game, and the positions are usually the same kind. `[C1 L83]`
+13. Check plus promotion: the first threat is often a check and the second the capture you want, but the second can be a pawn - a pawn near the queening square is a permanent problem, and a check plus a promotion threat is very strong. Interference makes both work, because the cut line is why neither can be answered; the defender must choose, and whichever threat he stops, the other wins. The endgame shows the same idea - two passed pawns beat one piece - so count the queens, not the pieces, because a promotion changes the count at once, and look at the pawns when the pieces are few. When his rook must guard the back rank, push the pawn; when a check and a promotion compete, calculate both; when he has one piece for two passers, look at the pawns; when the king must move, count the promotion. `[C5 L93]`
 
-1. A mate threat cannot be ignored, so the loose piece is lost. `[C12 L33]`
-2. The moving piece must not land where the target can take it. `[C12 L33]`
-3. Count the enemy's defences of the mate square before you play. `[C12 L33]`
-4. With two checking squares, take the one that also covers a flight square. `[C12 L33]`
-5. A fork with check is worth more, because the enemy must answer first. `[C12 L41]`
-6. Use a defended pawn to fork; a hanging pawn is not a fork. `[C12 L41]`
-7. Before the fork, remove the defender of the square you need. `[C12 L41]`
-8. Take the piece that has no defender, not the nearer one. `[C12 L41]`
-9. Give him two problems, not one. `[C5 L53]`
-10. Take the damage he cannot repair. `[C5 L53]`
-11. Look again after you find a strong move. `[C5 L53]`
-12. After each candidate move, ask what else it attacks. `[C5 L54]`
-13. Find the piece of his that guards two squares. `[C5 L54]`
-14. A quiet queen move can carry two threats. `[C5 L54]`
-15. Count the targets each candidate move hits. `[C5 L82]`
-16. Look for a first move that forces. `[C5 L82]`
-17. Keep your own pieces protected. `[C5 L82]`
-18. Find the square his pieces share before you attack. `[C5 L83]`
-19. Prefer the double attack that also checks. `[C5 L83]`
-20. Look at a second square for the same piece. `[C5 L83]`
-21. Check the pawn he just took. `[C5 L84]`
-22. A check plus a loose piece is a double attack. `[C5 L84]`
-23. Calculate the trap to the end. `[C5 L84]`
-24. Count the threats your move makes. `[C5 L93]`
-25. A check plus a promotion threat is very strong. `[C5 L93]`
-26. Look at the pawns when the pieces are few. `[C5 L93]`
+## Creating the double attack
 
-## When to use it
+14. The first move is often a sacrifice: checks, a capture or a lure (a sacrifice that must be accepted) pull his king or queen to the square you need, so that one move can hit two of his pieces. When the fork needs a sacrifice, count it - and when the sacrifice wins by force, take it: the strongest move often costs a piece, so do not refuse it for that reason. Look for a first move that forces, and before the fork remove the defender of the square you need. `[C1 L77, C5 L82, C5 L53, C12 L41]`
+15. A pin and a double attack together win a piece: the pin stops the defence and the fork takes two targets; a pin is a free second target, because a pinned piece cannot run and the other piece is the one that goes. When his defender is pinned, look for the knight jump that attacks two pieces. A pin can be used twice - the first move sets it, the second wins with it - so when you set a pin, look for its second use before the board changes. The order is capture, check, then take; each step keeps the initiative. A knight fork needs one safe square: count the squares the knight can jump to before you aim it, because a fork that leaves the knight trapped wins nothing. `[C5 L28, C12 L41]`
+16. An overworked piece is a threat in waiting: one defender cannot guard two targets on the same turn, so take one and the other falls. Find the piece of his that guards two squares; when his queen must guard two pieces, attack both; when a knight guards two squares, take one of them; when he has one defender, add a second target. `[C5 L28, C5 L54]`
+17. Openings are full of double attacks: a pawn move or a knight move often hits two pieces, and the king in the centre is the first target, with a check the easiest second target. An early pawn grab is the usual cause - he takes a pawn and loses the squares his pieces guarded - so check the pawn he just took. The removal of the guard and the fork are often the same move (one tag does not exclude the other), and the sacrifice on the pawn wall is the standard tool: a rook or bishop goes first and the knight forks after it. The trap relies on his natural move - the capture looks right and is wrong - but you need the line, not only the idea: calculate to the mate before you play it. When he grabs a pawn early, look for the check that forks; when his king is in the centre, use the open lines; when a rook can be given on h7, calculate it; when the trap needs one more move, find it. A trap that needs him to make the worst move is not a trap: check his best reply first. `[C5 L84]`
 
-1. Scan for two of his pieces that your one move could touch: the pieces standing on the same rank, file or diagonal, or a knight's distance apart (L35 [→U024], L40 [→U153]). `[C1 L77]`
-2. Prefer the checking version: he must answer the check first, and the second attack is free (L22 [→U101]). `[C1 L77]`
-3. Use a LURE to create the alignment: a sacrifice that must be accepted puts two of his pieces where one move can hit both (L41 [→U155], L38 [→U045]). `[C1 L77]`
-4. Defending against it: meet both threats with one move if you can, move one target with tempo, or counter-threaten something bigger (L63 [→U196], P8 [→U195]). `[C1 L77]`
-5. Look for the square that gives both jobs: mate threat plus attack. The rook on the open file and the queen on a diagonal are the usual carriers (R22 [→U148], Q28 [→U184]). `[C1 L83]`
-6. Count his answers: if exactly one move stops mate and it does not save the piece, the material is yours (L19 [→U022], L35 [→U024]). `[C1 L83]`
-7. Use it to build: the first double threat wins a piece, the second one wins the game, and the positions are usually the same kind (L41 [→U155]). `[C1 L83]`
-8. If you are on the receiving end, stop the mate - and count what you lose before choosing how (L63 [→U196], L34 [→U229]). `[C1 L83]`
-9. When the enemy king is boxed in by his own pieces. `[C12 L33]`
-10. When a bishop covers the mating square and frees the queen. `[C12 L33]`
-11. When two enemy pieces stand loose on one line. `[C12 L33]`
-12. When two enemy pieces stand on squares one move apart. `[C12 L41]`
-13. When the enemy queen and a rook share a rank, file or knight square. `[C12 L41]`
-14. When a pawn push gains a tempo and hits two pieces. `[C12 L41]`
-15. When his defender is pinned, look for the knight jump that attacks two pieces. `[C5 L28]`
-16. When one target is the king, take the other next move. `[C5 L28]`
-17. When his piece defends two squares, attack both. `[C5 L28]`
-18. When you set a pin, look for its second use before the board changes. `[C5 L28]`
-19. When one threat is parried again and again, find a second one. `[C5 L53]`
-20. When a discovery is possible, count both attacks. `[C5 L53]`
-21. When the sacrifice wins by force, take it. `[C5 L53]`
-22. When he is short of moves, increase the pressure. `[C5 L53]`
-23. When his queen must guard two pieces, attack both. `[C5 L54]`
-24. When a knight guards two squares, take one of them. `[C5 L54]`
-25. When a quiet move makes two threats, it is strong. `[C5 L54]`
-26. When he has one defender, add a second target. `[C5 L54]`
-27. When his king is near his queen, give a check that forks. `[C5 L82]`
-28. When his rook is loose, attack it and the king. `[C5 L82]`
-29. When the fork needs a sacrifice, count it. `[C5 L82]`
-30. When your pieces are safe, his double attacks are weak. `[C5 L82]`
-31. When his queen and rook share a square, avoid that square. `[C5 L83]`
-32. When a check is available, take it. `[C5 L83]`
-33. When a mate threat is available, take it. `[C5 L83]`
-34. When two moves look equal, take the one with fewer replies. `[C5 L83]`
-35. When he grabs a pawn early, look for the check that forks. `[C5 L84]`
-36. When his king is in the centre, use the open lines. `[C5 L84]`
-37. When a rook can be given on h7, calculate it. `[C5 L84]`
-38. When the trap needs one more move, find it. `[C5 L84]`
-39. When his rook must guard the back rank, push the pawn. `[C5 L93]`
-40. When a check and a promotion compete, calculate both. `[C5 L93]`
-41. When he has one piece for two passers, look at the pawns. `[C5 L93]`
-42. When the king must move, count the promotion. `[C5 L93]`
-43. Before a fork, count the targets and check that the forking piece cannot be taken on the square it lands on. `[C3 L9]`
-44. When you are forked, look for a threat larger than the piece you are about to lose before you answer the fork. `[C3 L9]`
-45. When you are ahead, spend the move on the loose piece rather than on a new attack. `[C3 L9]`
-46. When the king is on the board, look for the check that also attacks a piece; the check is the free move. `[C3 L9]`
+## Choosing the best double attack
 
-## Limits, exceptions and contrary cases
+18. Some double attacks are better than others, and the first one you see is not always the one that wins. A double attack can give him a resource: if his two pieces share a square, he may use it to defend both targets, so count his shared squares first and avoid the double attack that allows them - when his queen and rook share a square, avoid that square. Look for the move, or a second square for the same piece, that bypasses his defence. The best one often comes with a check (the king must move and the second threat stays) or a mate threat, so take those when available; when two moves look equal, take the one with fewer replies. But a check is not always best: if it drives his king towards a defender, the quiet double attack may win more. `[C5 L83]`
+19. Aim for a threat he cannot answer: he has one move, so give him two problems, not one. The damage should be irreversible - take the line he cannot repair, not the one that repeats move after move - because a cat-and-mouse game of small repeated threats lets him defend each in turn; when one threat is parried again and again, find a second one. When a move looks strong, look again and ask if a stronger one exists. Overwhelming threats end games early - strong players resign rather than defend a lost position for many moves - so when he is short of moves, increase the pressure. When a discovery is possible, count both attacks. `[C5 L53]`
+20. When you are ahead, spend the move on the loose piece rather than on a new attack. `[C3 L9]`
 
-1. A double attack on two defended pieces wins nothing: both can be defended and you have only lost a tempo (L34 [→U229]). And "attacking two things" is not a reason to hang a piece - check that the attacker is not en prise before you count the material (L17 [→U023]). `[C1 L77]`
-2. Two threats that are both small (two pawns, two pieces that can both be defended) win nothing (L34 [→U229]). And a mate threat that needs a piece you cannot spare - your own king open - is a threat to yourself (P6 [→U105], L29 [→U107]). `[C1 L83]`
-3. The double attack fails when one enemy move answers both threats. A pawn push in front of your queen often blocks the mating line, and a target that can take your attacking piece ends the tactic. Count the enemy's answers before you call the move a double attack. `[C12 L33]`
-4. A double attack that loses material is not a tactic. Count the material after the enemy's best answer before you play it. If the forking piece can be taken, the move fails. If the enemy can answer with a check, the fork waits one move. `[C12 L41]`
-5. A fork that leaves the knight trapped wins nothing. Check that the knight has a square to go before you play it. `[C5 L28]`
-6. Overwhelming threats need sound calculation. A second threat that does not work leaves your pieces on bad squares. `[C5 L53]`
-7. Two threats that both lose material are no threat. Count the value of each one first. `[C5 L54]`
-8. A double attack on two defended pieces wins nothing. Check the guards first. `[C5 L82]`
-9. A check is not always the best. If it drives his king towards a defender, the quiet double attack may win more. `[C5 L83]`
-10. A trap that needs him to make the worst move is not a trap. Check his best reply first. `[C5 L84]`
-11. Two threats that both need a tempo are only one threat. Check that each one works alone. `[C5 L93]`
-12. The count decides, and the count is often level. In the game below White attacks three things with one move and gains nothing, because Black's answer creates a bigger threat elsewhere and White has no second move. A double attack that attacks two things of equal value and can be answered by a threat of its own is not a tactic, but a way of putting a piece where it will have to be moved again. `[C3 L9]`
+## Requirements and limits
+
+21. Both threats must be real, and the attacking piece must be safe from both targets: before a fork count the targets and check that the forking piece cannot be taken on the square it lands on. A piece that attacks two things and can be taken is a blunder, and "attacking two things" is no reason to hang a piece - check that the attacker is not en prise before you count the material. The moving piece must not land where the target can take it. `[C1 L77, C3 L9, C12 L33, C12 L41]`
+22. A double attack on two defended pieces wins nothing - both can be defended and you have only lost a tempo - so check the guards first. Two threats that are both small (two pawns, two pieces that can both be defended) win nothing; the threat must be worth more than the move costs, so count the value of each threat first - two threats that both lose material are no threat, and a double attack that loses material is not a tactic. Two threats that both need a tempo are only one threat: check that each works alone. `[C1 L77, C5 L82, C1 L83, C5 L54, C12 L41, C5 L93]`
+23. The defender has a count too. A double attack fails when one enemy move answers both threats - a pawn push in front of your queen often blocks the mating line, and a target that can take your attacking piece ends the tactic - and it can be answered by a bigger threat, after which the attacking piece is the one that must be rescued or lost. If the enemy can answer with a check, the fork waits one move. Count the material after the enemy's best answer before you call the move a double attack. `[C3 L9, C12 L33, C12 L41]`
+24. The count decides, and it is often level. In course 3's game White attacks three things with one move and gains nothing, because Black's answer creates a bigger threat elsewhere and White has no second move. A double attack on two things of equal value that can be answered by a threat of its own is not a tactic, just a way of putting a piece where it will have to move again. A mate threat that needs a piece you cannot spare - your own king open - is a threat to yourself, and overwhelming threats need sound calculation: a second threat that does not work leaves your pieces on bad squares. `[C3 L9, C1 L83, C5 L53]`
+
+## When you are double-attacked
+
+25. Meet both threats with one move if you can, move one target with tempo, or counter-threaten something bigger: look for a threat larger than the piece you are about to lose before you answer the fork. Facing a double threat with mate, stop the mate - and count what you lose before choosing how. `[C1 L77, C3 L9, C1 L83]`
+
+## Process at the board
+
+26. 1. List his loose or overloaded pieces, his king's squares and the squares his pieces share; look at his last move and the squares it stopped guarding (check the pawn he just took), and find a square near his king that your pieces control. 2. List your checks and attacks on loose pieces and find the move that touches two of them - or that starts the mate and hits a loose piece - and if needed the forcing move that puts your piece there (find the two things you want to do, then the move that threatens both). 3. Check that one reply cannot answer both threats: check his answers to each, that the enemy has no square covering both, and choose the one that avoids his shared square or gives check. 4. Find the strongest forcing move you can see, ask whether a stronger one exists, and check that his best reply cannot repair the damage; calculate the whole line. 5. Play the move he cannot answer and keep the pressure on. 6. Take the more valuable target (the bigger piece, the one with no defender rather than the nearer one), take the one he cannot stop, and count the material before and after. `[C5 L54, C5 L82, C5 L83, C5 L84, C5 L93, C5 L53, C12 L33, C12 L41]`
+
+## When to look for it
+
+27. When two enemy pieces stand on squares one move apart; when the enemy queen and a rook share a rank, file or knight square; when two enemy pieces stand loose on one line; when a check or a mate threat is available. `[C12 L41, C12 L33]`
 
 ## Examples
 

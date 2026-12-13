@@ -8,36 +8,11 @@
 
 **Merges 1 source lesson:** C1 L8 *How The Knight Moves And Captures*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- Why a minor piece. `[C1 L8]`
-- It changes colour every move. `[C1 L8]`
-- Its mobility is the whole story. `[C1 L8]`
-- Capture = landing square only. `[C1 L8]`
-- A knight check cannot be blocked. `[C1 L8]`
+## The knight
 
-## The concept, point by point
-
-1. WHY A MINOR PIECE. Knight and king cannot force mate; and even TWO knights cannot force mate against a lone king - the lecture calls it mathematically impossible in normal play. Two bishops can. That is what separates the minor pieces from the majors (L7 [→U008]). `[C1 L8]`
-2. THE MOVE, in the lecture's words: two squares straight forward, then turn the corner one square. Turn left or right, it is the same L. Turning the corner first and then counting two squares lands on the identical square - a beginner's confusion, not a different move. `[C1 L8]`
-3. IT CHANGES COLOUR EVERY MOVE. From a dark square every knight move lands on a light one and from light to dark. It can never go dark-to-dark, so the colour of the destination is decided before you look at the board. `[C1 L8]`
-4. ITS MOBILITY IS THE WHOLE STORY: eight squares from the middle, six near the edge, four on the edge, two in the corner, three on g1. Already: (N13 [→U141]) - the rim-and-corner rule is exactly this count. `[C1 L8]`
-5. IT JUMPS. The knight is the only man that leaps over pieces, its own or the opponent's; nothing in the way blocks it and nothing is captured in passing. `[C1 L8]`
-6. CAPTURE = LANDING SQUARE ONLY. It takes what stands on the last square of the L and nothing it flew over. `[C1 L8]`
-7. A KNIGHT CHECK CANNOT BE BLOCKED. There is no square between a knight and the king, so only two of the three defences exist against it: capture the knight or move the king (L9 [→U010]). `[C1 L8]`
-8. SMOTHERED MATE. When the enemy king is boxed in by his own men, the knight is the perfect piece to finish him - it jumps in, checks, cannot be blocked, and the king has no square. `[C1 L8]`
-
-## When to use it
-
-1. Count before you move it. From the middle it threatens eight things; from the rim four; from the corner two. That count is a material difference, not a detail (N13 [→U141]). `[C1 L8]`
-2. Use the colour rule as a calculator: a knight needs an odd number of moves to reach a square of the other colour and an even number to come back to the same colour. If your plan "must" have it on h7 in one move and h7 is the same colour it stands on, the plan is impossible. `[C1 L8]`
-3. Against a knight check, stop looking for a block - there is none. Count only the captures and the king's squares. `[C1 L8]`
-4. A knight is strongest standing on a square no pawn can attack (N16 [→U142]) and weakest on the edge (N13 [→U141]). It also makes the best blockader (N14 [→U142]). `[C1 L8]`
-5. Learn the smothered-mate picture: king in the corner, own rook and two pawns around him, enemy knight about to land on the seventh. `[C1 L8]`
-
-## Limits, exceptions and contrary cases
-
-1. None. N13 [→U141], N14 [→U142] and N16 [→U142] are the principles behind the counts in this lesson. `[C1 L8]`
+1. The knight is a minor piece because knight and king cannot force mate, and even two knights cannot force mate against a lone king (mathematically impossible in normal play), while two bishops can; that separates the minors from the majors (L7). Its move: two squares straight, then turn the corner one square, left or right the same L (turning first and counting two lands on the identical square: a beginner's confusion, not another move). It changes colour every move, never dark to dark, so use the colour rule as a calculator: an odd number of moves reaches the other colour and an even number the same colour, and a plan that "must" put it on a same-coloured square in one move is impossible. Its mobility is the whole story: eight squares from the middle, six near the edge, four on the edge, three on g1, two in the corner, so count before you move it, since that difference is material (N13, the rim-and-corner rule). It is the only man that jumps over pieces, its own or the enemy's, capturing only on its landing square and nothing it flew over. A knight check cannot be blocked, as there is no square between knight and king, so against it count only captures and king squares (L9). It is strongest on a square no pawn can attack (N16), weakest on the edge (N13) and the best blockader (N14). Smothered mate: when the enemy king is boxed in by his own men the knight jumps in, checks unblockably and the king has no square; learn the picture: king in the corner, own rook and two pawns around him, enemy knight about to land on the seventh. Limit: N13, N14 and N16 are the principles behind the counts. `[C1 L8]`
 
 ## Examples
 

@@ -8,125 +8,27 @@
 
 **Merges 5 source lessons:** C5 L163 *The Rook Lift*; C4 L2 *The Rook That Joins The Attack*; C4 L74 *Take The C5 Pawn With The Rook*; C6 L57 *Pivot The Rook Across The Fourth Rank*; C6 L100 *Pivot The Rook Between Defence And Attack*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The rook leaves the back rank. `[C5 L163]`
-- The third rank is the road. `[C5 L163]`
-- The lift is one move. `[C5 L163]`
-- It adds a third attacker. `[C5 L163]`
-- It costs a tempo. `[C5 L163]`
-- The mate is often on h7 or g7. `[C5 L163]`
-- Sacrifices often come first. `[C5 L163]`
-- An isolated pawn is a price paid for squares. `[C4 L2]`
-- A rook lift is a count of moves. `[C4 L2]`
-- When he answers your threat with a pawn move, count that pawn. `[C4 L2]`
-- A sacrifice is paid for by the line it opens. `[C4 L2]`
-- The queen joins last, on a line that is already clear. `[C4 L2]`
-- Count the guards on the square you land on. `[C4 L2]`
-- The rooks come off. `[C4 L74]`
-- The queen check does not save black. `[C4 L74]`
-- If the knight is not protected, wait. `[C4 L74]`
+## The rook lift (course 5, lecture 163)
 
-## The concept, point by point
+1. THE ROOK LEAVES THE BACK RANK: it goes to the third rank and then turns to the side of his king. THE THIRD RANK IS THE ROAD: when that rank is clear, the rook passes to the h file or the g file (check if the third rank is clear; look at the third rank, bring the rook to it, turn the rook to his king's file). THE LIFT IS ONE MOVE: the rook goes up first, and the check comes one move later (lift the rook before the final check). IT ADDS A THIRD ATTACKER: your queen and bishop need one more piece, and the rook is the one (count your attackers on his king). IT COSTS A TEMPO: the lift is quiet, so your attack must be strong enough to wait. THE MATE IS OFTEN ON H7 OR G7: the lifted rook arrives next to his king and mates there (mate with the piece that arrives last). SACRIFICES OFTEN COME FIRST: the lift often follows a check or a queen sacrifice. Use: when the third rank is empty; when your queen and bishop already attack his king; when his h pawn has moved; when you need one more attacker. Limit: a rook lift that meets a check on the back rank loses the game; check your own king first. `[C5 L163]`
 
-1. THE ROOK LEAVES THE BACK RANK. It goes to the third rank and then turns to the side of his king. `[C5 L163]`
-2. THE THIRD RANK IS THE ROAD. When that rank is clear, the rook passes to the h file or the g file. `[C5 L163]`
-3. THE LIFT IS ONE MOVE. The rook goes up first, and the check comes one move later. `[C5 L163]`
-4. IT ADDS A THIRD ATTACKER. Your queen and bishop need one more piece, and the rook is the one. `[C5 L163]`
-5. IT COSTS A TEMPO. The lift is quiet, so your attack must be strong enough to wait. `[C5 L163]`
-6. THE MATE IS OFTEN ON H7 OR G7. The lifted rook arrives next to his king and mates there. `[C5 L163]`
-7. SACRIFICES OFTEN COME FIRST. The lift often follows a check or a queen sacrifice. `[C5 L163]`
-8. AN ISOLATED PAWN IS A PRICE PAID FOR SQUARES. With no c- or e-pawn beside your d4 pawn, the squares e5 and c5 belong to your pieces. Count them and post a knight on e5 before you spend a move defending the pawn; White played 13.Ne5 and left d4 alone. `[C4 L2]`
-9. A ROOK LIFT IS A COUNT OF MOVES. From e3 the rook reaches g3 in one move along the third rank; from e1 it needs two. Count the moves the candidate saves, and count the rank it must cross: the third rank was empty, which is why 14.Re3 worked and 14.Re2 did not. `[C4 L2]`
-10. WHEN HE ANSWERS YOUR THREAT WITH A PAWN MOVE, COUNT THAT PAWN. 14...g6 stopped the Bxh7 sacrifice and put a pawn on g6 with two defenders, h7 and f7. After 16.Bh6 left g5, three White pieces attacked it, the bishop on b1, the knight on e5 and the rook on g3. Three against two is the count that pays for a double sacrifice. `[C4 L2]`
-11. A SACRIFICE IS PAID FOR BY THE LINE IT OPENS. 18.Nxg6 hxg6 19.Bxg6 fxg6 took both defenders off g6 and left a Black pawn there that three White pieces attacked; two pieces went for two pawns, and the open g-file and b1-h7 diagonal were the goods. Count the lines, not the material. `[C4 L2]`
-12. THE QUEEN JOINS LAST, ON A LINE THAT IS ALREADY CLEAR. 20.Qb1 aims along b1-c2-d3-e4-f5 at g6, and it is legal because 12.Bb1 had emptied d3. Count the empty squares between the queen and its target. `[C4 L2]`
-13. COUNT THE GUARDS ON THE SQUARE YOU LAND ON. 26.Qxg7 is mate because the queen on g7 is defended by the rook on g3, and the rook's file is clear only once the queen has left g6. Count the guard before the last capture, and check the file the guard needs. `[C4 L2]`
-14. THE KNIGHT ON e6 IS PROTECTED. The bishop on h3 covers e6; 28...Rxe6 29.Bxe6 wins the rook. `[C4 L74]`
-15. BOTH BLACK ROOKS ARE ON THE e-FILE. The rooks on e7 and e8 must recapture; each recapture loses material. `[C4 L74]`
-16. THE c5 PAWN IS FREE. 28.Rxc5 wins the pawn and attacks the knight on d5. `[C4 L74]`
-17. THE ROOKS COME OFF. 28...Rxe6 29.Bxe6 Rxe6 30.Rxe6 leaves White with the only rook and a winning position. `[C4 L74]`
-18. THE QUEEN CHECK DOES NOT SAVE BLACK. 30...Qd4+ 31.Qf2 Qd1+ 32.Re1 Qd3 33.Re8+ wins. `[C4 L74]`
-19. IF THE KNIGHT IS NOT PROTECTED, WAIT. 28.Rc2 Rxe6 29.Bxe6 Rxe6 30.Rxe6 Qd4+ leaves Black the c5 pawn and counterplay. `[C4 L74]`
-20. The Caro-Kann trade on d5 gives White an isolated queen's pawn, and the lecture says this is a good version of it. `[C6 L57]`
-21. 7...dxc4 releases the bishop on c8 too early. The lecture says ...O-O first was better. `[C6 L57]`
-22. White wraps around d5 with Nb6, Bb3 and Ne5, and the bishop on d5 is preserved. `[C6 L57]`
-23. Qh5 and Bg3 build the attack, and h4 is the plan the lecture prefers over f4. `[C6 L57]`
-24. Rd4 is the pivot. The rook goes to the fourth rank and then to g4, where it joins the attack. `[C6 L57]`
-25. Rxg7 decides the game. The x-ray on the queen makes the sacrifice work. `[C6 L57]`
-26. 11...c6 12...Ne4 12...Nxc3 13.Bxc3 13...Bd6 keep the pressure on d4. `[C6 L100]`
-27. 16...Bf8 17...Rc8 and 18...Rc7 put the rook on the c-file. `[C6 L100]`
-28. 20.Nb1 20...Bc8 21.Ba3 21...Bf5 and 22...Bg7 regroup the bishops before the attack. `[C6 L100]`
-29. 23...h5 and 24...Ne4 start the kingside plan; the lecture says g5 and h4 follow. `[C6 L100]`
-30. 31...Qxd4 32...Rxd4 wins the d4 pawn with the queen trade. `[C6 L100]`
-31. 34...Rd2 35...Rd4 and 36...Rb4 make one rook work on two files. `[C6 L100]`
-32. 37...R2xb3 wins a second pawn, and the two to one majority decides the ending. `[C6 L100]`
+## A game: counting moves and guards in a rook-lift attack (course 4, lecture 2)
 
-## Decisions at the board
+2. At move 14 White chose between 14.Re3, taking the rook off the e-file to the third rank, and 14.Re2 or 14.Bxf6, which leave the rook where it is. The criterion is a count of the moves each candidate needs to reach the attack: from e3 the rook reaches g3 in one move, from e1 it needs two, and g3 is the square from which it joins the g-file; count the moves a piece saves before you decide the square is too far away. AN ISOLATED PAWN IS A PRICE PAID FOR SQUARES: with no c- or e-pawn beside your d4 pawn, the squares e5 and c5 belong to your pieces; count them and post a knight on e5 before you spend a move defending the pawn (White played 13.Ne5 and left d4 alone). A ROOK LIFT IS A COUNT OF MOVES: from e3 the rook reaches g3 in one move along the third rank, from e1 it needs two; count the moves the candidate saves, and count the rank it must cross: the third rank was empty, which is why 14.Re3 worked and 14.Re2 did not. WHEN HE ANSWERS YOUR THREAT WITH A PAWN MOVE, COUNT THAT PAWN: 14...g6 stopped the Bxh7 sacrifice and put a pawn on g6 with two defenders, h7 and f7; after 16.Bh6 left g5, three White pieces attacked it, the bishop on b1, the knight on e5 and the rook on g3; three against two is the count that pays for a double sacrifice. A SACRIFICE IS PAID FOR BY THE LINE IT OPENS: 18.Nxg6 hxg6 19.Bxg6 fxg6 took both defenders off g6 and left a Black pawn there that three White pieces attacked; two pieces went for two pawns, and the open g-file and b1-h7 diagonal were the goods; count the lines, not the material. THE QUEEN JOINS LAST, ON A LINE THAT IS ALREADY CLEAR: 20.Qb1 aims along b1-c2-d3-e4-f5 at g6, and it is legal because 12.Bb1 had emptied d3; count the empty squares between the queen and its target. COUNT THE GUARDS ON THE SQUARE YOU LAND ON: 26.Qxg7 is mate because the queen on g7 is defended by the rook on g3, and the rook's file is clear only once the queen has left g6; count the guard before the last capture, and check the file the guard needs. Use: when you have an isolated pawn, count the squares it frees and put a knight on e5 before you defend the pawn; when your rook is on the first rank and the attack is on the third, count the moves from each square and take the long way only if the short way is blocked; when his pawn move stops your sacrifice, count that pawn's attackers and defenders (the pawn that saves him is often the pawn you can take); before the last capture, count the guards on the square you land on, since a queen on g7 is mate only if something defends her. Limit: the count assumes your pieces can reach the attack; it fails when his pawn sits on e5, because the outpost is his, your knight has no square, and the rook lift has no target; Black's pawn on e5 in a French or a Nimzo chain is the type, and there the isolated pawn is only weak. `[C4 L2]`
 
-1. At move 14 White chose between 14.Re3, taking the rook off the e-file to the third rank, and 14.Re2 or 14.Bxf6, which leave the rook where it is. The criterion is a count of the moves each candidate needs to reach the attack: from e3 the rook reaches g3 in one move, from e1 it needs two, and g3 is the square from which it joins the g-file. Count the moves a piece saves before you decide the square is too far away. `[C4 L2]`
-2. At move 28 (Sosonko-Hansen), after 27...bxc5, White chose 28.Rxc5, taking the c5 pawn with the rook, instead of 28.Rc2, keeping the rook on the c-file. The criterion is the protection of the knight on e6: take when the bishop on h3 covers e6 and both Black rooks are tied to the e-file; if the knight is not protected or a rook can take e6 without loss, do not take. `[C4 L74]`
+## A game: taking on c5 when the knight is protected (course 4, lecture 74, Sosonko-Hansen)
 
-## Process: how to apply it
+3. At move 28, after 27...bxc5, White chose 28.Rxc5, taking the c5 pawn with the rook, instead of 28.Rc2, keeping the rook on the c-file. The criterion is the protection of the knight on e6: take when the bishop on h3 covers e6 and both Black rooks are tied to the e-file; if the knight is not protected or a rook can take e6 without loss, do not take. THE KNIGHT ON e6 IS PROTECTED: the bishop on h3 covers e6; 28...Rxe6 29.Bxe6 wins the rook. BOTH BLACK ROOKS ARE ON THE e-FILE: the rooks on e7 and e8 must recapture; each recapture loses material (count the rooks on the e-file before you take). THE c5 PAWN IS FREE: 28.Rxc5 wins the pawn and attacks the knight on d5. THE ROOKS COME OFF: 28...Rxe6 29.Bxe6 Rxe6 30.Rxe6 leaves White with the only rook and a winning position (after Rxc5, meet ...Rxe6 with Bxe6 and Rxe6). THE QUEEN CHECK DOES NOT SAVE BLACK: 30...Qd4+ 31.Qf2 Qd1+ 32.Re1 Qd3 33.Re8+ wins. IF THE KNIGHT IS NOT PROTECTED, WAIT: 28.Rc2 Rxe6 29.Bxe6 Rxe6 30.Rxe6 Qd4+ leaves Black the c5 pawn and counterplay (if the knight is loose, keep the rook on c2 and improve the bishop). Take the c5 pawn when the knight on e6 is protected by a bishop. Limit: the capture fails when the knight on e6 is not protected or a Black rook can take e6 without being recaptured; then Rxc5 loses a rook for a pawn. `[C4 L74]`
 
-1. Look at the third rank. `[C5 L163]`
-2. Bring the rook to it. `[C5 L163]`
-3. Turn the rook to his king's file. `[C5 L163]`
-4. Mate with the piece that arrives last. `[C5 L163]`
-5. Take the pawn that gives him the isolated pawn. `[C6 L57]`
-6. Put your pieces on the squares round the blockading square. `[C6 L57]`
-7. Choose the pawn move that does not block your bishop. `[C6 L57]`
-8. Bring the rook to the fourth rank. `[C6 L57]`
-9. Turn the rook to the file of his king. `[C6 L57]`
-10. Put pressure on the pawn in front of his king. `[C6 L100]`
-11. Trade the knight that defends that pawn. `[C6 L100]`
-12. Regroup the bishops before you attack. `[C6 L100]`
-13. Pivot the rook between defence and attack with one move. `[C6 L100]`
-14. Turn the two to one majority into a win. `[C6 L100]`
+## A game: the rook pivot to the g-file (course 6, lecture 57)
 
-## Tips
+4. The Caro-Kann trade on d5 gives White an isolated queen's pawn, and the lecture says this is a good version of it (take the pawn that gives him the isolated pawn). 7...dxc4 releases the bishop on c8 too early; the lecture says ...O-O first was better (7...dxc4 helps White). White wraps around d5 with Nb6, Bb3 and Ne5, and the bishop on d5 is preserved (put your pieces on the squares round the blockading square; Nb6, Bb3 and Ne5 aim at d5 and h7). Qh5 and Bg3 build the attack, and h4 is the plan the lecture prefers over f4 (choose the pawn move that does not block your bishop; h4 is better than f4 while the bishop is on g5). Rd4 is the pivot: the rook goes to the fourth rank and then to g4, where it joins the attack (bring the rook to the fourth rank; turn the rook to the file of his king; Rd4 and Rg4 put the rook on the g file). Rxg7 decides the game: the x-ray on the queen makes the sacrifice work (Rxg7 wins because the queens face each other on the g file). Use: when the fourth rank is open for your rook; when his king has castled short and your rook can turn; when the queens stand on the same file. Limit: the pivot needs a square on the fourth rank that his pawns cannot take; if a pawn can hit the rook on d4 and the file behind it is closed, the rook only loses time. `[C6 L57]`
 
-1. Check if the third rank is clear. `[C5 L163]`
-2. Lift the rook before the final check. `[C5 L163]`
-3. Count your attackers on his king. `[C5 L163]`
-4. 7...dxc4 helps White. The lecture says ...O-O first. `[C6 L57]`
-5. Nb6, Bb3 and Ne5 aim at d5 and h7. `[C6 L57]`
-6. h4 is better than f4 while the bishop is on g5. `[C6 L57]`
-7. Rd4 and Rg4 put the rook on the g file. `[C6 L57]`
-8. Rxg7 wins because the queens face each other on the g file. `[C6 L57]`
-9. 13...Bd6 is the move; the bishop hits d4 and h2. `[C6 L100]`
-10. 32...Rxd4 wins a pawn and forces the queen trade. `[C6 L100]`
-11. 36...Rb4 pivots the rook to the b-file. `[C6 L100]`
-12. 44...e3 makes the 2-1 majority into 2-0, says the lecture. `[C6 L100]`
+## A game: one rook on two files (course 6, lecture 100)
 
-## When to use it
-
-1. When the third rank is empty. `[C5 L163]`
-2. When your queen and bishop already attack his king. `[C5 L163]`
-3. When his h pawn has moved. `[C5 L163]`
-4. When you need one more attacker. `[C5 L163]`
-5. When you have an isolated pawn, count the squares it frees and put a knight on e5 before you defend the pawn. `[C4 L2]`
-6. When your rook is on the first rank and the attack is on the third, count the moves from each square and take the long way only if the short way is blocked. `[C4 L2]`
-7. When his pawn move stops your sacrifice, count that pawn's attackers and defenders; the pawn that saves him is often the pawn you can take. `[C4 L2]`
-8. Before the last capture, count the guards on the square you land on; a queen on g7 is mate only if something defends her. `[C4 L2]`
-9. Take the c5 pawn when the knight on e6 is protected by a bishop. `[C4 L74]`
-10. Count the rooks on the e-file before you take. `[C4 L74]`
-11. After Rxc5, meet ...Rxe6 with Bxe6 and Rxe6. `[C4 L74]`
-12. If the knight is loose, keep the rook on c2 and improve the bishop. `[C4 L74]`
-13. When the fourth rank is open for your rook. `[C6 L57]`
-14. When his king has castled short and your rook can turn. `[C6 L57]`
-15. When the queens stand on the same file. `[C6 L57]`
-16. When his queen has to defend the pawn in front of her king. `[C6 L100]`
-17. When one rook can work on two files. `[C6 L100]`
-18. When the ending has a 2-1 majority for you. `[C6 L100]`
-
-## Limits, exceptions and contrary cases
-
-1. A rook lift that meets a check on the back rank loses the game. Check your own king first. `[C5 L163]`
-2. The count assumes your pieces can reach the attack. It fails when his pawn sits on e5: the outpost is his, your knight has no square, and the rook lift has no target. Black's pawn on e5 in a French or a Nimzo chain is the type, and there the isolated pawn is only weak. `[C4 L2]`
-3. The capture fails when the knight on e6 is not protected or a Black rook can take e6 without being recaptured; then Rxc5 loses a rook for a pawn. `[C4 L74]`
-4. The pivot needs a square on the fourth rank that his pawns cannot take. If a pawn can hit the rook on d4 and the file behind it is closed, the rook only loses time. `[C6 L57]`
-5. The pawn hunt is wrong if it gives him counterplay. If his bishop pair gets active and your king is open, the extra pawn costs tempi that you do not have. `[C6 L100]`
+5. 11...c6 12...Ne4 12...Nxc3 13.Bxc3 13...Bd6 keep the pressure on d4 (13...Bd6 is the move, the bishop hits d4 and h2; put pressure on the pawn in front of his king; trade the knight that defends that pawn). 16...Bf8 17...Rc8 and 18...Rc7 put the rook on the c-file. 20.Nb1 20...Bc8 21.Ba3 21...Bf5 and 22...Bg7 regroup the bishops before the attack. 23...h5 and 24...Ne4 start the kingside plan; the lecture says g5 and h4 follow. 31...Qxd4 32...Rxd4 wins the d4 pawn with the queen trade (32...Rxd4 wins a pawn and forces the queen trade). 34...Rd2 35...Rd4 and 36...Rb4 make one rook work on two files: pivot the rook between defence and attack with one move (36...Rb4 pivots the rook to the b-file). 37...R2xb3 wins a second pawn, and the two to one majority decides the ending; 44...e3 makes the 2-1 majority into 2-0, says the lecture (turn the two to one majority into a win). Use: when his queen has to defend the pawn in front of her king; when one rook can work on two files; when the ending has a 2-1 majority for you. Limit: the pawn hunt is wrong if it gives him counterplay; if his bishop pair gets active and your king is open, the extra pawn costs tempi that you do not have. `[C6 L100]`
 
 ## Examples
 

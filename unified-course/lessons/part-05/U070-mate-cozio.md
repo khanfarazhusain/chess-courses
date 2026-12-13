@@ -6,72 +6,13 @@
 
 **Merges 2 source lessons:** C5 L212 *The Cozio Mate*; C5 L213 *The Cozio Mate In Practice*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- The queen mates alone. `[C5 L212]`
-- His pieces take the squares. `[C5 L212]`
-- His pawns are walls. `[C5 L212]`
-- The queen covers the rest. `[C5 L212]`
-- The check is often on the edge. `[C5 L212]`
-- The pattern has a shape. `[C5 L212]`
-- Use his pieces as yours. `[C5 L212]`
-- One check limits him. `[C5 L213]`
-- The queen does the rest. `[C5 L213]`
-- Calculation finds it. `[C5 L213]`
-- The pattern saves time. `[C5 L213]`
-- His squares are taken by himself. `[C5 L213]`
-- The queen covers four. `[C5 L213]`
-- Forcing moves make it easy. `[C5 L213]`
+## The queen mates alone
 
-## The concept, point by point
-
-1. THE QUEEN MATES ALONE. One queen is enough for the final check. `[C5 L212]`
-2. HIS PIECES TAKE THE SQUARES. The enemy pieces block their own king. `[C5 L212]`
-3. HIS PAWNS ARE WALLS. A pawn that cannot move back is a wall. `[C5 L212]`
-4. THE QUEEN COVERS THE REST. She takes every square his pieces leave. `[C5 L212]`
-5. THE CHECK IS OFTEN ON THE EDGE. The queen mates beside the corner. `[C5 L212]`
-6. THE PATTERN HAS A SHAPE. The lecture calls it the dovetail, like two boards joined. `[C5 L212]`
-7. USE HIS PIECES AS YOURS. What blocks him helps you. `[C5 L212]`
-8. ONE CHECK LIMITS HIM. The rook check on f1 leaves only one square. `[C5 L213]`
-9. THE QUEEN DOES THE REST. After the king is fixed, the queen mates alone. `[C5 L213]`
-10. CALCULATION FINDS IT. Checking every check is enough, even without the pattern's name. `[C5 L213]`
-11. THE PATTERN SAVES TIME. If you know it, you see the mate at once. `[C5 L213]`
-12. HIS SQUARES ARE TAKEN BY HIMSELF. Two squares are blocked by his own pieces. `[C5 L213]`
-13. THE QUEEN COVERS FOUR. The rest are walls. `[C5 L213]`
-14. FORCING MOVES MAKE IT EASY. The more you limit him, the shorter the calculation. `[C5 L213]`
-
-## Process: how to apply it
-
-1. List the squares his pieces block. `[C5 L212]`
-2. Find the queen's mating square. `[C5 L212]`
-3. Check that she covers every other square. `[C5 L212]`
-4. Mate with the queen. `[C5 L212, C5 L213]`
-5. Play the limiting check. `[C5 L213]`
-6. See where his king must go. `[C5 L213]`
-7. Find the queen's square. `[C5 L213]`
-
-## Tips
-
-1. Count the squares his own pieces take. `[C5 L212, C5 L213]`
-2. Find where the queen covers the rest. `[C5 L212]`
-3. Do not chase his pieces away. `[C5 L212]`
-4. Start with the check that leaves one reply. `[C5 L213]`
-5. Then look for the queen's mating square. `[C5 L213]`
-
-## When to use it
-
-1. When his king is in the corner. `[C5 L212]`
-2. When his pieces are crowded. `[C5 L212, C5 L213]`
-3. When his pawns cannot move. `[C5 L212]`
-4. When your queen is near his king. `[C5 L212]`
-5. When his king has one legal reply. `[C5 L213]`
-6. When your queen is near his corner. `[C5 L213]`
-7. When you need a fast finish. `[C5 L213]`
-
-## Limits, exceptions and contrary cases
-
-1. The Cozio mate fails when one of his pieces can move away on the checking move. Check his legal replies first. `[C5 L212]`
-2. A forcing move is not always best. The lecture warns that a check can help him; check the mate before you play it. `[C5 L213]`
+1. The queen mates alone: one queen is enough for the final check, since his pieces take the squares (the enemy pieces block their own king) and his pawns are walls (a pawn that cannot move back); use his pieces as yours, what blocks him helps you, so do not chase them away. The queen covers the rest, taking every square his pieces leave, and the check is often on the edge, beside the corner. The pattern has a shape: the lecture calls it the dovetail, like two boards joined, and the Cozio mate. One check limits him: the rook check on f1 leaves only one square, after which the queen, covering four squares with the rest walls, mates alone; two squares are blocked by his own pieces. Calculation finds it too (checking every check is enough, even without the name), but the pattern saves time, and forcing moves make it easy: the more you limit him, the shorter the calculation. `[C5 L212, C5 L213]`
+2. Procedure: play the limiting check (start with the check that leaves one reply), see where his king must go, list the squares his pieces block, find the queen's mating square (then look for it), check she covers every other square, mate with the queen. Use it when his king is in the corner or has one legal reply, his pieces are crowded, his pawns cannot move, your queen is near his king or corner, and you need a fast finish. `[C5 L212, C5 L213]`
+3. Limits: the Cozio mate fails when one of his pieces can move away on the checking move, so check his legal replies first; a forcing move is not always best, the lecture warns a check can help him, so check the mate before you play it. `[C5 L212, C5 L213]`
 
 ## Examples
 

@@ -8,97 +8,23 @@
 
 **Merges 5 source lessons:** C1 L52 *Bishop Or Knight? The Two Pieces In The Endgame*; C1 L53 *Bishop Against Knight: The Two Plans*; P37 N15 *Knights Are Better Than Bishops In Closed Positions*; P37 B17 *The Bishop Is Stronger Than The Knight*; C6 L51 *Trade The Knight, Improve The Bishop*
 
-## Key rules
+*Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
-- A bishop grows as the board empties. `[C1 L52]`
-- The bishop's special gift is distance. `[C1 L52]`
-- A knight cannot do that. `[C1 L52]`
-- So the position decides, not the piece. `[C1 L52]`
-- The rim knight is the extreme case. `[C1 L52]`
-- The practical form. `[C1 L52]`
-- The bishop side wants mobile pawns. `[C1 L53]`
-- The knight side wants the opposite. `[C1 L53]`
-- Fixing is the knight's weapon. `[C1 L53]`
-- The bishop side's counter is width. `[C1 L53]`
-- The knight side's counter is narrowness. `[C1 L53]`
+## Which piece is better: the position decides (course 1 lectures 52 and 53; principles N15, B17)
 
-## The concept, point by point
+1. A bishop grows as the board empties: fewer pawns means clearer diagonals, longer rays and targets on both wings at once (B18, L49). The bishop's special gift is distance: one bishop can attack on the kingside and defend on the queenside in the same move, the only piece that plays both wings (L18); a knight cannot, needing two or three moves to cross the board, so it fights on one wing at a time (N13, N16). But the knight jumps, and in a position with rigid pawn chains that is everything: it goes where the bishop cannot follow, through blocks and over walls (N15). So the position decides, not the piece: many pawns and fixed chains favour the knight, few pawns and open lines favour the bishop (B17, N15). Principle N15: in a closed position with fixed pawn chains the knight is the better minor piece, in an open position the bishop; fixed chains, which cannot move and will not open the files, do not restrict a knight at all (it hops over the fence to e5 or c5 whenever it likes), while bishops need diagonals, so closed chains shut them out (the same position leaves a bishop with two squares and no future); when the position is open the long-range piece dominates. The rim knight is the extreme case: in an endgame a knight on the edge can be dominated outright, the bishop covering the squares the knight needs while standing far away, and the bishop side is then effectively a piece up (N13). The practical form: do not trade your bishop for a knight in a position that is going to open, and do not keep a bishop in a position that is going to lock (L28, L19). Ask what the pawn structure will look like in ten moves, not now: that answer picks the piece (L32, L46). With a bishop put your pawns on the other colour and open a second front, since the bishop can win a game on two wings at once (B19, P9); with a knight put it on an outpost where a pawn cannot attack it and keep the pawns fixed so the bishop stays shut in (N16, L47); in an endgame with pawns on both wings count the moves each piece needs to switch flanks: the bishop needs one, the knight three (L18). In a closed position head for e5/c5 outposts, keep knights and be happy to trade your bishop for the opponent's knight (the pair is worth less here); keep the centre fixed and the pawns locked while your knights are the better pieces, and do not open the position for your own bishop if it is the weaker piece. Limit: a bishop is not automatically better in an open endgame: if all the remaining pawns are on one colour the bishop controls only half of a half-empty board and a knight with a good outpost can be equal or better (N15, B19), and "open position" is about diagonals, not about empty squares; closed now does not mean closed forever (if the chains can be broken and the board opened the bishop pair can become powerful, so do not trade it off for a temporary comfort); the knight's equality in a closed position is not a licence to hand a bishop over for a knight for nothing (the trade still needs a concrete return: doubled pawns, an outpost, development, B17); a knight with no outpost squares and no support can be worse than a bishop even in a closed position, placement still beating the general rule. `[C1 L52, P37 N15]`
 
-1. A BISHOP GROWS AS THE BOARD EMPTIES. Fewer pawns means clearer diagonals, longer rays, and targets on both wings at once (B18 [→U144], L49 [→U146]). `[C1 L52]`
-2. THE BISHOP'S SPECIAL GIFT IS DISTANCE: one bishop can attack on the kingside and defend on the queenside in the same move - it is the only piece that plays both wings (L18 [→U019] on squares controlled). `[C1 L52]`
-3. A KNIGHT CANNOT DO THAT: it needs two or three moves to cross the board, so in practice it fights on one wing at a time (N13 [→U141], N16 [→U142]). `[C1 L52]`
-4. BUT THE KNIGHT JUMPS, and in a position with rigid pawn chains that is everything: it goes where the bishop cannot follow, through blocks and over walls (N15 [→U143]). `[C1 L52]`
-5. SO THE POSITION DECIDES, NOT THE PIECE: many pawns and fixed chains -> knight; few pawns and open lines -> bishop (B17 [→U143], N15 [→U143]). `[C1 L52]`
-6. THE RIM KNIGHT IS THE EXTREME CASE: in an endgame a knight on the edge can be dominated outright - the bishop covers the squares the knight needs while standing far away, and the knight has nowhere to go (N13 [→U141]). The bishop side is then effectively a piece up. `[C1 L52]`
-7. THE PRACTICAL FORM: do not trade your bishop for a knight in a position that is going to open, and do not keep a bishop in a position that is going to lock (L28 [→U157], L19 [→U022]). `[C1 L52]`
-8. THE BISHOP SIDE WANTS MOBILE PAWNS. Pawns that can still move give the bishop lines, targets and a second front; frozen pawns give it nothing (P9 [→U168], L33 [→U162]). `[C1 L53]`
-9. THE KNIGHT SIDE WANTS THE OPPOSITE: immobilise his pawns, and fix them on the same colour as his bishop, so his own pawns block his own piece (B19 [→U145], P2 [→U165]). `[C1 L53]`
-10. FIXING IS THE KNIGHT'S WEAPON. A fixed pawn cannot run, cannot create a passer, and cannot get out of the bishop's way - and the same fixed pawn is a target for the knight's blockade (N14 [→U142], L44 [→U168]). `[C1 L53]`
-11. THE BISHOP SIDE'S COUNTER IS WIDTH: pawns on both wings, passers far apart, and the bishop switching flanks in one move (B20 [→U147]). `[C1 L53]`
-12. THE KNIGHT SIDE'S COUNTER IS NARROWNESS: keep the pawns on one wing, blockade, and manoeuvre the knight to an outpost where nothing attacks it (N16 [→U142], L47 [→U142]). `[C1 L53]`
-13. Conclusion: in B-vs-N, the side that controls the PAWN STRUCTURE controls the result - the pieces are only the tools of that plan (L32 [→U161]). `[C1 L53]`
-14. In a closed position with fixed pawn chains, the knight is the better minor piece; in an open position it is the bishop. `[P37 N15]`
-15. Knights jump. Fixed pawn chains, which cannot move and will not open the files, do not restrict a knight at all - it hops over the fence to e5 or c5 whenever it likes. Bishops need diagonals, so closed pawn chains shut them out: the same position leaves a bishop with two squares and no future. When the position is open the reverse is true, and the long-range piece dominates. `[P37 N15]`
-16. As a general rule the bishop is worth more than the knight. Give one up for a knight only when you get something concrete in return. `[P37 B17]`
-17. Three reasons: `[P37 B17]`
-18. RANGE. The bishop is artillery - it attacks from a distance and does not have to travel. A bishop on f1 in the starting position already controls a6 without moving. A knight has to be walked into the centre, takes two moves to attack a single pawn, and once there it needs a pawn to defend it. The bishop needs no support: it attacks from behind its own pawns (Bg2 behind the pawn wall - "I am in my house and I am attacking you, there is nothing you can do about it"). `[P37 B17]`
-19. SQUARE COUNT. On an empty board a bishop on e4 controls 13 squares - the maximum any piece reaches. From d3 it is 11; even on a cramped diagonal it is 9. A knight is capped at 8. `[P37 B17]`
-20. PREDICTABILITY (this cuts the other way, see EXCEPTIONS). Bishops travel in straight lines; that is how the world works and how we model it. Nothing in nature jumps over a fence, so knight forks are the tactic human beings miss most often. `[P37 B17]`
-21. In the French advance Black gives the light bishop for the knight on e3, and the f-pawn recaptures. White's pawns then stand on dark squares. `[C6 L51]`
-22. 7...Nxe3 8.fxe3 is the trade. The lecture says the bishop on e7 becomes more dangerous than usual. `[C6 L51]`
-23. At move 13 there are two plans: ...b5 with tactics, or ...c4 at once. The lecture says the engine prefers ...c4. `[C6 L51]`
-24. ...c4 releases the tension, and ...f6 then opens the diagonal for the bishop. The bishop is not dead. `[C6 L51]`
-25. 14...Nxe5 is the tactic that serves the plan. It hits the bishop and wins the pawn back. `[C6 L51]`
-26. The ending is a bishop against a knight, and the bishop wins because the pawns are on both wings. `[C6 L51]`
+## The pawn structure decides bishop against knight (course 1, lecture 53)
 
-## Process: how to apply it
+2. The bishop side wants mobile pawns: pawns that can still move give the bishop lines, targets and a second front, frozen pawns giving it nothing (P9, L33). The knight side wants the opposite: immobilise his pawns and fix them on the same colour as his bishop, so his own pawns block his own piece (B19, P2). Fixing is the knight's weapon: a fixed pawn cannot run, cannot create a passer and cannot get out of the bishop's way, and the same fixed pawn is a target for the knight's blockade (N14, L44). The bishop side's counter is width: pawns on both wings, passers far apart, and the bishop switching flanks in one move (B20); the knight side's counter is narrowness: keep the pawns on one wing, blockade, and manoeuvre the knight to an outpost where nothing attacks it (N16, L47). In B-vs-N the side that controls the pawn structure controls the result, the pieces being only the tools of that plan (L32). With the bishop identify his fixed pawns and play to create a passer somewhere else, and do not push the pawns he has already fixed (P9, L46); with the knight find the pawn he needs mobile (the one that would give his bishop a diagonal) and stop it with a pawn of your own (L41); put the knight on a square that attacks a fixed pawn and blocks a passer, one piece with two jobs that do not conflict (L31, L37); count the wings: two passers far apart beat one passer, because a knight can only defend one side at a time (B20, L18). Limit: mobile pawns can be a liability too: a bishop side that pushes its pawns to "keep them mobile" creates targets and holes for the knight (L33, L47); and a fixed, blockaded pawn is not always bad, it can be the base of a pawn chain that controls squares (P3, L32). `[C1 L53]`
 
-1. Trade the piece that guards the squares your bishop needs. `[C6 L51]`
-2. Note which pawn moves weaken his dark squares. `[C6 L51]`
-3. Choose the pawn move your bishop can support. `[C6 L51]`
-4. Use a tactic that wins the piece your plan attacks. `[C6 L51]`
-5. Trade into the ending your bishop wins. `[C6 L51]`
+## The bishop is worth more than the knight (principle B17)
 
-## Tips
+3. As a general rule the bishop is worth more than the knight; give one up for a knight only when you get something concrete in return. Three reasons: range (the bishop is artillery, attacking from a distance without travelling; a bishop on f1 in the starting position already controls a6 without moving; a knight has to be walked into the centre, takes two moves to attack a single pawn, and once there needs a pawn to defend it; the bishop needs no support and attacks from behind its own pawns: Bg2 behind the pawn wall, "I am in my house and I am attacking you, there is nothing you can do about it"); square count (on an empty board a bishop on e4 controls 13 squares, the maximum any piece reaches; from d3 it is 11; even on a cramped diagonal it is 9; a knight is capped at 8); and predictability, which cuts the other way (bishops travel in straight lines, that is how the world works and how we model it; nothing in nature jumps over a fence, so knight forks are the tactic human beings miss most often). Think of the bishop pair as roughly half a pawn of permanent advantage; keep the pair, and if you must trade a bishop for a knight get development, a doubled enemy pawn, an unliquidatable target or a real outpost for it. The price depends on the level and the clock: for a strong player with time to calculate the bishop is clearly better; in blitz the knight's tricks are more dangerous, so the rule softens. Limit: do not give a bishop for a knight for no reason; two model payments from the lecture. Ruy Lopez Exchange: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6: White hands over the bishop and in return has faster development, the castled king, doubled black c-pawns and the prospect of a passer on the e-file (...f6 6.d4 exd4 7.Nxd4 is the main line); the lecture calls it the crucial detail that Black is still fine only because he owns the bishop pair; take those two bishops off and White is simply better (doubled pawns and no development is not compensation). Italian: play Bg5, wait for ...h6, then take on f6; the bishop is developed, the pawns get doubled and the opponent has spent a move on ...h6; trading on your terms with a tempo gained is very different from trading immediately (4...e6 followed by Bxf6 Qxf6 is a strategical inaccuracy; Be3 first, then take). The doubling argument is weaker in the Italian than in the Lopez: taking on f6 there also hands Black the bishop pair and helps his development by giving the e-pawn/bishop a target-free route, so "I doubled your pawns" is a weaker alibi. Below a certain strength and in fast games a knight can be the stronger piece in practice, a reason to be careful with any rule that costs material on principle. `[P37 B17]`
 
-1. 7...Nxe3 8.fxe3 leaves White with pawns on dark squares. `[C6 L51]`
-2. 13...b5 and 13...c4 are the two plans. The lecture says ...c4 is the engine's choice. `[C6 L51]`
-3. 14...Nxe5 hits the bishop and wins a pawn. `[C6 L51]`
-4. 20...f5 and 21...Ne4 use the e4 square. `[C6 L51]`
-5. 40...g3 and 41...h2 make a queen. `[C6 L51]`
+## A game: the French advance (course 6, lecture 51)
 
-## When to use it
-
-1. Ask what the pawn structure will look like in ten moves, not what it looks like now: that answer picks the piece (L32 [→U161], L46 [→U170]). `[C1 L52]`
-2. With a bishop: put your pawns on the OTHER colour and open a second front - the bishop is the piece that can win a game on two wings at once (B19 [→U145], P9 [→U168]). `[C1 L52]`
-3. With a knight: put it on an outpost where a pawn cannot attack it, and keep the pawns fixed so the bishop stays shut in (N16 [→U142], L47 [→U142]). `[C1 L52]`
-4. In an endgame with pawns on both wings, count the moves each piece needs to switch flanks: the bishop needs one, the knight needs three (L18 [→U019]). `[C1 L52]`
-5. With the bishop: identify his fixed pawns and play to create a passer somewhere else; do not push the pawns he has already fixed (P9 [→U168], L46 [→U170]). `[C1 L53]`
-6. With the knight: find the pawn he needs mobile - the one that would give his bishop a diagonal - and stop it with a pawn of your own (L41 [→U155]). `[C1 L53]`
-7. Put the knight on a square that attacks a fixed pawn AND blocks a passer: one piece, two jobs that do not conflict (L31 [→U140], L37 [→U042]). `[C1 L53]`
-8. Count the wings: two passers far apart beat one passer, because a knight can only defend one side at a time (B20 [→U147], L18 [→U019]). `[C1 L53]`
-9. In a closed position: head for e5/c5 outposts, keep knights, and be happy to trade your bishop for the opponent's knight (the pair is worth less here). `[P37 N15]`
-10. Keep the centre fixed and the pawns locked while your knights are the better pieces; do not open the position for your own bishop if it is the weaker piece. `[P37 N15]`
-11. Think of the bishop pair as roughly half a pawn of permanent advantage. `[P37 B17]`
-12. Keep the pair. If you must trade a bishop for a knight, get development, a doubled enemy pawn, an unliquidatable target or a real outpost for it. `[P37 B17]`
-13. The price depends on the level and the clock: for a strong player with time to calculate, the bishop is clearly better; in blitz the knight's tricks are more dangerous, so the rule softens. `[P37 B17]`
-14. When his pawns stand on dark squares. `[C6 L51]`
-15. When his bishop has no good diagonal. `[C6 L51]`
-16. When the ending leaves you a bishop against a knight. `[C6 L51]`
-
-## Limits, exceptions and contrary cases
-
-1. A bishop is not automatically better in an open endgame: if all the remaining pawns are on one colour, the bishop controls only half of a half-empty board, and a knight with a good outpost can be equal or better (N15 [→U143], B19 [→U145]). And "open position" is about diagonals, not about empty squares. `[C1 L52]`
-2. Mobile pawns can be a liability too: a bishop side that pushes its pawns to "keep them mobile" creates targets and holes for the knight (L33 [→U162], L47 [→U142]). And a fixed, blockaded pawn is not always bad - it can be the base of a pawn chain that controls squares (P3 [→U166], L32 [→U161]). `[C1 L53]`
-3. Closed now does not mean closed forever. If the chains can be broken and the board opened, the bishop pair can become powerful - do not trade it off for a temporary comfort. `[P37 N15]`
-4. The knight's equality in a closed position is a reason it is not worse than a bishop; it is not a licence to hand a bishop over for a knight for nothing. The trade still needs a concrete return - doubled pawns, an outpost, development (B17). `[P37 N15]`
-5. A knight with no outpost squares and no support can be worse than a bishop even in a closed position; placement still beats the general rule. `[P37 N15]`
-6. Do not give a bishop for a knight for no reason. Two model payments from the lecture: `[P37 B17]`
-7. Ruy Lopez Exchange - 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6. White hands over the bishop and in return has faster development, the castled king, doubled black c-pawns and the prospect of a passer on the e-file (...f6 6.d4 exd4 7.Nxd4 is the main line). Note what the lecture calls the crucial detail: Black is still fine ONLY because he owns the bishop pair. Take those two bishops off and White is simply better - doubled pawns and no development is not compensation. `[P37 B17]`
-8. Italian - play Bg5, wait for ...h6, THEN take on f6. The bishop is developed, the pawns get doubled, and the opponent has spent a move on ...h6. Trading on your terms, with a tempo gained, is very different from trading immediately (4...e6 followed by Bxf6 Qxf6 is a strategical inaccuracy; Be3 first, then take). `[P37 B17]`
-9. The doubling argument is weaker in the Italian than in the Lopez: taking on f6 there also hands Black the bishop pair and helps his development by giving the e-pawn/bishop a target-free route, so "I doubled your pawns" is a weaker alibi. `[P37 B17]`
-10. Below a certain strength and in fast games, a knight can be the stronger piece in practice - which is a reason to be careful with any rule that costs material on principle. `[P37 B17]`
-11. The trade is good only when his pawns stay on dark squares. If he keeps a pawn on a light square and his bishop has the long diagonal, the trade gives him the bishop pair and your bishop has no target. `[C6 L51]`
+4. In the French advance Black gives the light bishop for the knight on e3 and the f-pawn recaptures, so White's pawns then stand on dark squares: 7...Nxe3 8.fxe3 is the trade (the lecture says the bishop on e7 becomes more dangerous than usual). At move 13 there are two plans, ...b5 with tactics or ...c4 at once, and the lecture says the engine prefers ...c4; ...c4 releases the tension and ...f6 then opens the diagonal for the bishop, so the bishop is not dead; 14...Nxe5 is the tactic that serves the plan (it hits the bishop and wins the pawn back); 20...f5 and 21...Ne4 use the e4 square; the ending is a bishop against a knight and the bishop wins because the pawns are on both wings (40...g3 and 41...h2 make a queen). Procedure: trade the piece that guards the squares your bishop needs, note which pawn moves weaken his dark squares, choose the pawn move your bishop can support, use a tactic that wins the piece your plan attacks, trade into the ending your bishop wins. Use it when his pawns stand on dark squares, his bishop has no good diagonal, the ending leaves you a bishop against a knight. Limit: the trade is good only when his pawns stay on dark squares; if he keeps a pawn on a light square and his bishop has the long diagonal the trade gives him the bishop pair and your bishop has no target. `[C6 L51]`
 
 ## Examples
 
