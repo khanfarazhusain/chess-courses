@@ -7,7 +7,7 @@ Every rule stated in the unified course (and so in the 14 source courses), sorte
 | [Before the game](0-before-the-game.md) | 4 | 17 |
 | [Every move, in every phase](1-every-move.md) | 113 | 1,113 |
 | [Room one: the opening](2-opening.md) | 19 | 281 |
-| [Room two: the middlegame](3-middlegame.md) | 65 | 377 |
+| [Room two: the middlegame](3-middlegame.md) | 65 | 376 |
 | [Room three: the endgame](4-endgame.md) | 31 | 156 |
 | [After the game](5-after-the-game.md) | 1 | 5 |
 
