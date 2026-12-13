@@ -13,10 +13,21 @@
       <b>Maia-3 23M</b> by the University of Toronto CSSLab (Monroe, Eilender, Chalmers, Tang, Anderson, ICLR 2026), AGPL v3.
       Source: <a href="${S.maia}" target="_blank" rel="noopener">CSSLab/maia3</a>; browser model file:
       <a href="${S.maiaOnnx}" target="_blank" rel="noopener">bqrio/maia3-onnx</a>.<br>
+      <b>DSC-23M-FEN</b> model weights by <b>Albert W. Hamood / ChessDS</b>
+      (<a href="https://chessds.com/" target="_blank" rel="noopener">chessds.com</a>), licensed under
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+      Changed for this app: converted to ONNX with 16-bit stored weights (results checked against the original).
+      Weights: <a href="${S.dscWeights}" target="_blank" rel="noopener">ChessDS/DSC-23M-FEN</a>; code:
+      <a href="${S.dsc}" target="_blank" rel="noopener">ChessDS/chessds-dsc</a>. DSC builds on the Chessformer architecture of Maia-3.<br>
+      <b>chess-autocomplete</b> 91M and 350M by Alfredvc, Apache License 2.0, used unchanged.
+      Source: <a href="${S.ac}" target="_blank" rel="noopener">Alfredvc/chess-autocomplete</a>; model files:
+      <a href="${S.ac91}" target="_blank" rel="noopener">v1-91m</a>, <a href="${S.ac350}" target="_blank" rel="noopener">v1-350m</a>.<br>
       <b>ONNX Runtime Web</b> 1.31.1, MIT licence, Microsoft.<br>
       Licence texts: <a href="${prefix}engines/NOTICE.md" target="_blank">NOTICE</a> ·
       <a href="${prefix}engines/stockfish/COPYING.txt" target="_blank">GPL v3</a> ·
-      <a href="${prefix}engines/LICENSE-AGPL-3.0.txt" target="_blank">AGPL v3</a>.` +
+      <a href="${prefix}engines/LICENSE-AGPL-3.0.txt" target="_blank">AGPL v3</a> ·
+      <a href="${prefix}engines/LICENSE-Apache-2.0.txt" target="_blank">Apache 2.0</a> ·
+      <a href="${prefix}engines/dsc/LICENSE.txt" target="_blank">DSC weights (CC BY 4.0)</a>.` +
       Engines.licences.map(f => '<br>' + f(prefix)).join('');
   }
 
@@ -25,7 +36,7 @@
     if (!host) return;
     const inf = await Engines.info();
     host.innerHTML = Object.keys(inf).map(n => `<div class="eng-row" style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin:8px 0">
-      <span style="flex:1;line-height:1.3"><b>${esc(inf[n].label)}</b><br>${inf[n].note ? `<small>${esc(inf[n].note)}</small><br>` : ''}<small class="muted">${inf[n].cached ? '✓ Saved on this phone' : `Not downloaded · about ${inf[n].mb} MB`}</small></span>
+      <span style="flex:1;line-height:1.3"><b>${esc(inf[n].label)}</b><br>${inf[n].note ? `<small>${esc(inf[n].note)}</small><br>` : ''}<small class="muted">${inf[n].cached ? '✓ Saved on this phone' : `Not downloaded · about ${inf[n].mb} MB`}${inf[n].big ? ' · large, best on a computer' : ''}</small></span>
       ${inf[n].cached ? `<button class="btn ghost" data-eng-del="${n}" style="padding:9px 14px;flex:none;width:auto">Delete</button>`
         : `<button class="btn main" data-eng-get="${n}" style="padding:9px 14px;flex:none;width:auto">Download</button>`}</div>
       <div class="bar lb" id="engbar-${n}" hidden style="margin:4px 0"><i style="width:0"></i></div><p class="muted small" id="engmsg-${n}"></p>`).join('');
@@ -54,16 +65,17 @@
 
   // First use: ask before downloading, show the size, then download with progress. Resolves true when ready.
   function askDownload(name) {
-    return Engines.info().then(inf => new Promise(resolve => {
+    return Promise.all([Engines.info(), Engines.check(name)]).then(([inf, chk]) => new Promise(resolve => {
       const it = inf[name];
       if (it.cached) return resolve(true);
+      const warn = chk.warn.map(w => `<p class="small" style="color:#9a5b00;margin:6px 0">⚠ ${esc(w)}</p>`).join('');
       const box = document.createElement('div');
       box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
       box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:99;padding:16px';
       box.innerHTML = `<div class="card" style="max-width:460px;width:100%">
         <div class="chead"><h2>Download ${esc(it.label)}?</h2></div>
         <p class="muted small">This is a one-time download of about <b>${it.mb} MB</b>. After that it works offline.
-          Wi-Fi is best.</p>
+          Wi-Fi is best.</p>${warn}
         <div class="bar lb" hidden style="margin:6px 0"><i style="width:0"></i></div><p class="muted small" data-msg></p>
         <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" data-no style="flex:1">Not now</button>
           <button class="btn main" data-yes style="flex:1">Download</button></div></div>`;
