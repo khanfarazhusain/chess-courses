@@ -129,15 +129,22 @@ function playUci(B, uci) {
 }
 function boardHTML(fen, o = {}) {
   const B = o.play ? playUci(fenBoard(fen), o.play) : fenBoard(fen), flip = !!o.flip, files = 'abcdefgh'; let h = '';
+  // legal-move dots for the chosen piece (only when the FEN is a real position)
+  const dots = o.dots || (o.tap && o.sel && window.Board ? Board.legalTargets(fen, o.sel) : []);
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const file = flip ? files[7 - f] : files[f], rank = flip ? r + 1 : 8 - r, sq = file + rank, p = B[sq];
     const cls = ['sq', (f + r) % 2 ? 'dk' : 'lt'];
     if (o.sel === sq) cls.push('sel'); if (o.from === sq) cls.push('hfrom'); if (o.to === sq) cls.push('hto'); if (o.bad === sq) cls.push('bad');
+    if (dots.includes(sq)) cls.push(p ? 'tcap' : 'tdot');
     const co = (f === 0 ? `<em class="rk">${rank}</em>` : '') + (r === 7 ? `<em class="fl">${file}</em>` : '');
-    h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${p ? ' ' + (p === p.toUpperCase() ? 'white ' : 'black ') + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' })[p.toLowerCase()] : ''}" ${o.tap ? '' : 'tabindex="-1"'}>${co}${p ? `<span class="pc ${p === p.toUpperCase() ? 'w' : 'b'}">${GLYPH[p.toLowerCase()]}</span>` : ''}</button>`;
+    const c = p && (p === p.toUpperCase() ? 'w' : 'b'), t = p && p.toLowerCase();
+    h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${p ? ' ' + (c === 'w' ? 'white ' : 'black ') + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' })[t] : ''}" ${o.tap ? '' : 'tabindex="-1"'}>${co}${p ? `<span class="pc ${c} p-${t.toUpperCase()}" aria-hidden="true"></span>` : ''}</button>`;
   }
   const turn = fen.split(' ')[1] === 'b' ? 'Black' : 'White';
-  return `<div class="bwrap"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board">${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}</div></div>`;
+  // a board that shows a move slides the piece the first time it is drawn (board/board.js)
+  const mv = o.from && o.to && !B[o.from] && B[o.to] ? o.from + o.to : '', anim = mv ? ` data-mv="${mv}" data-pos="${esc(Object.keys(B).sort().map(k => k + B[k]).join(''))}"` : '';
+  const sw = window.Board && !o.noswitch ? Board.switchHTML() : '';
+  return `<div class="bwrap"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}</div></div>`;
 }
 
 const BOARD_NOTE = {

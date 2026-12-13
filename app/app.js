@@ -158,7 +158,7 @@ function homeLearnCard() {
 /* ================= SETTINGS (Practice is in practice/practice.js, Play is in play/play.js) ================= */
 function vSettings() {
   const r = S.opt.round || 20;
-  main.innerHTML = `<div class="stack">` + tabHero('t-settings', '⚙', 'Your app', 'Settings', 'Revision and your data') + `
+  main.innerHTML = `<div class="stack">` + tabHero('t-settings', '⚙', 'Your app', 'Settings', 'Board, revision and your data') + (window.Board ? Board.settingsHTML() : '') + `
   <section class="card"><div class="chead"><h2>🔁 Revision</h2></div>
     <p class="muted small">Cards per revision round. Smaller rounds are easier to fit into a busy day; the schedule stays the same.</p>
     <div class="seg">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div></section>

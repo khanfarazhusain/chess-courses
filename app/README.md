@@ -12,7 +12,7 @@ It works offline after the first open and can be installed with "Add to Home Scr
 | Learn | The unified course: 234 lessons in 13 parts, study steps, recall quizzes, a lesson test, and daily spaced-repetition revision. |
 | Practice | Course-linked practice: daily practice, every course example as an exercise, and unlimited Lichess puzzles per lesson. Only lessons passed in Learn unlock. See "Practice tab" below. |
 | Play | Play a full game against any of the 7 engines/bots below, with each one's own strength setting. See "Play tab" below. |
-| Settings | Revision round size, save the whole course offline, backup / load / reset progress. |
+| Settings | Board look (2D/3D, tilt, 8 board colours, 5 piece styles, coordinates, legal-move dots, move animation), revision round size, save the whole course offline, backup / load / reset progress. |
 
 ## Run it on a computer
 
@@ -176,3 +176,13 @@ through the phone's copy of DSC and chess-autocomplete and compares the answers 
 (`engines/tools/*.vectors.json`, made by `engines/tools/dsc_to_onnx.py` and the upstream encoder).
 Try the engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
 AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
+
+## Board look (board/)
+
+`board/board.js` and `board/board.css` style every board in the app (Learn, Practice, Play and the Settings preview), in the same way as the 64 Squares board.
+
+- **2D or 3D:** switch in Settings → Board, or with the small 2D/3D button under any board (in Play, next to "Your move"). 3D tilts the board with CSS perspective and stands the pieces up; no WebGL, so it stays fast on phones. Switching never redraws the board or loses a game.
+- **Board colours:** Green, Wood, Brown, Blue, Marble, Mughal, Space, Neon. **Pieces:** Classic, Bold, Flat, Royal, Glass (SVG), with 3D piece sprites in 3D.
+- Last-move and selected-square highlights, check glow, legal-move dots (from chess.js; skipped for diagram-only positions), coordinates, and a short slide animation for each new move.
+- Saved in localStorage under `chesscourse.board.v1`. A board that shows a move sets `data-mv` / `data-pos` so the piece slides only the first time that move is drawn.
+- Piece art (`board/pieces/`) comes from the 64 Squares app (minds-eye-chess).
