@@ -11,7 +11,7 @@ It works offline after the first open and can be installed with "Add to Home Scr
 | Home | Streak, ELO, XP (with levels) and badges. All saved on the phone (localStorage). |
 | Learn | The unified course: 234 lessons in 13 parts, study steps, recall quizzes, a lesson test, and daily spaced-repetition revision. |
 | Practice | Course-linked practice: daily practice, every course example as an exercise, and unlimited Lichess puzzles per lesson. Only lessons passed in Learn unlock. See "Practice tab" below. |
-| Play | Empty page (hero + "coming soon"). |
+| Play | Play a full game against any of the 7 engines/bots below, with each one's own strength setting. See "Play tab" below. |
 | Settings | Revision round size, save the whole course offline, backup / load / reset progress. |
 
 ## Run it on a computer
@@ -76,7 +76,7 @@ How a lesson is taught (`learn.js`):
 
 Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, missed }`, review cards in `localStorage['chesscourse.srs.v1'].it[id] = [dueDay, intervalDays, ease×100, reps, lapses, timesAsked]` (ids `U028.p3`, `U001.g15`, `U028.e12`). XP: +2 per right answer, +30 per lesson passed, +5 per finished round. Eight course badges are added to Home.
 
-When you change files, bump the cache name in `sw.js` (`chess-course-v4` → `v5`) so phones get the update.
+When you change files, bump the cache name in `sw.js` (for example `chess-course-v10` → `v11`) so phones get the update.
 
 ## Practice tab
 
@@ -100,6 +100,39 @@ python3 app/practice/tools/verify_practice.py    # every course example is in Se
 ```
 
 The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess database (now 25,076 puzzles in 64 themes, about 2.4 MB, so every lesson has offline puzzles of its own themes). `build_pack.py --mec ../minds-eye-chess/packs/puz` is a fallback that uses the smaller Lichess subset in `minds-eye-chess`.
+
+## Play tab
+
+Code in `play/play.js` and `play/play.css`. Pick an opponent, set its strength, pick a colour (White, Black or Random) and play.
+
+| Opponent | Strength setting in the Play tab | Changes your Elo? |
+|---|---|---|
+| Stockfish 19 | Elo 1320-3190 (Stockfish's own UCI_Elo) or Skill level 0-20 | Elo mode: yes · Skill mode: no |
+| Patricia 5.1 | Elo 500-3000 (Patricia's own levels; the nearest one is used) | yes |
+| Leela Chess Zero | Nodes 1 / 10 / 50 / 150 / 400 (no Elo; strong but not human-like) | no |
+| Maia-3 | Elo 600-2600 (the model's rating input; human-like) | yes |
+| DSC | "Copies players rated" 2200-2800 (a model input, not a measured Elo) | no |
+| chess-autocomplete 91M / 350M | "Copies players rated" 1000-2500 (a model input, not a measured Elo) | no |
+
+The three human-like bots also have **Varied moves** (temperature 1: the move is picked at random by its probability,
+instead of always the most likely one).
+
+The board: tap a piece then a square, or drag it. Legal moves are dotted, the last move and a king in check are
+coloured, and a pawn reaching the last rank asks which piece to take. All rules come from chess.js: castling,
+en passant, promotion, check, mate, stalemate, the 50-move rule, threefold repetition and insufficient material.
+Buttons: Undo (takes back your move and the engine's reply), Flip, Resign, New game; after the game Play again,
+Change and Copy PGN. If the opponent is not downloaded yet, Start shows the download prompt with its size.
+The engine always thinks in its own worker, so the screen never freezes. The game in progress is saved and comes back
+after closing the app.
+
+After a game (10 plies or more): +20 XP for a win, +10 for a draw, +5 for a loss. Games against an opponent with a real
+Elo setting and without takebacks change the Home ELO (Elo formula, K = 24). The last 100 results are kept in
+`localStorage['chesscourse.play.v1'].hist`. Hook for other features:
+
+```js
+Play.onResult = r => { /* r = {date, eng, engName, level, color, result, score, why, moves, rated, oppElo, eloBefore, eloAfter, xp, pgn} */ };
+Play.history();   // saved results, newest first
+```
 
 ## Chess engines (`app/engines/`)
 
