@@ -298,7 +298,7 @@ function exHTML(c) {
     h += `<details class="posd"><summary>Position in words</summary><p class="exf">${md(pos)}</p></details>`;
     if (!c.done) h += `<button class="btn ghost" data-pa="giveup">I don't know, show me</button>`;
   } else {
-    h += `<p class="qhint">Think it through first: what is the move or the plan here?</p>` + (e.fen ? boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b' }) : '') + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
+    h += `<p class="qhint">Think it through first: what is the move or the plan here?</p>` + (e.fen && !e.bk ? boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b' }) : '') + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
     if (!c.done) h += `<button class="btn main" data-pa="show">Show the answer</button>`;
   }
   if (c.done) {

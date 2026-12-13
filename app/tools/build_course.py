@@ -241,14 +241,26 @@ def parse_lesson(path, meta):
     return les
 
 
+OVERRIDES = {k: v for k, v in json.loads((Path(__file__).parent / 'board_overrides.json').read_text()).items() if not k.startswith('_')}
+
+
 def add_boards(les):
-    """Read the position of each example into a FEN when it can be read and the first move of the line fits it."""
-    by_n = {}
+    """Give every example a board.
+    fen + mv: the position was read and the first move of the line is legal in it (a "find the move" question).
+    fen only, with bk telling where the board came from:
+      list - full piece lists from the text;  game - a move list from the start;  prev - an earlier example moved on;
+      lgame - the position the line (a game from move 1) reaches;  part - only the pieces the text names (schematic);
+      near - the game continues from the previous example with moves skipped: that earlier board is shown;
+      hand - drawn by hand in board_overrides.json because the text gives no exact position."""
+    from posfallback import read_prev, read_game, read_lists, read_line_game, read_partial, play_moves, read_continuation
+    by_n, last, bytag, by_id = {}, None, {}, {}
     stats = {'board': 0, 'noboard': 0}
     for ex in les['ex']:
         f = dict(ex['f'])
         pos, line = f.get('Position', ''), f.get('Line', '')
-        fen, ok = None, None
+        tg = ex['tags'][0] if ex['tags'] else ''
+        bt = bytag.setdefault(tg, {})
+        fen, ok, kind = None, None, None
         fm = FEN_IN.search(pos)
         if fm:
             try:
@@ -260,7 +272,7 @@ def add_boards(les):
         if not fen:
             sm = re.match(r'^\s*(?:same as|the position of|the same position as) example (\d+)[,.]?\s*(?:with\s+)?(white|black)?', pos, re.I)
             if sm and sm.group(1) in by_n:
-                b = chess.Board(by_n[sm.group(1)])
+                b = chess.Board(by_n[sm.group(1)][0])
                 if sm.group(2):
                     b.turn = sm.group(2).lower() == 'white'
                 if b.is_valid():
@@ -272,14 +284,49 @@ def add_boards(les):
             if ok is False:
                 fen = None
         if fen:
-            ex['fen'] = fen.split(' ')[0] + ' ' + fen.split(' ')[1]
-            by_n[ex['n']] = fen
             mv = first_move_uci(fen, line)
             if mv:
                 ex['mv'] = mv
+        else:
+            tw = not re.search(r'black to (?:move|play)', pos, re.I)
+            if ex['id'] in OVERRIDES:
+                v = OVERRIDES[ex['id']]
+                if isinstance(v, dict):
+                    b = chess.Board(by_id[v['base']]) if 'base' in v else chess.Board()
+                    play_moves(b, v['moves']); fen = b.fen()
+                else:
+                    fen = v + ' - - 0 1'
+                kind = 'hand'
+            if not fen and re.search(r'\b(?:white|black)\s*:', pos, re.I):
+                fen, kind = read_lists(pos), 'list'
+            if not fen and re.search(r'example \d', pos, re.I):
+                fen, kind = read_prev(pos, {k: v for k, v in bt.items() if v}, last), 'prev'
+            if not fen:
+                fen, kind = read_prev(pos, by_n, last), 'prev'
+            if not fen:
+                fen, kind = read_continuation(pos, last), 'prev'
+            if not fen:
+                fen, kind = read_game(pos), 'game'
+            if not fen:
+                fen, kind = read_lists(pos), 'list'
+            if not fen:
+                fen, kind = read_line_game(line), 'lgame'
+            if not fen and not re.match(r'^\s*\d+\.', pos):
+                fen, _n = read_partial(pos, tw)
+                kind = 'part'
+            if not fen and last and re.match(r'^\s*\d+\.', pos):
+                fen, kind = last[0], 'near'  # moves skipped between the two examples: show the earlier board of the game
+            if fen:
+                ex['bk'] = kind
+        if fen:
+            ex['fen'] = fen.split(' ')[0] + ' ' + fen.split(' ')[1]
+            by_n[ex['n']] = (fen, line)
+            by_id[ex['id']] = fen
+            last = (fen, line)
             stats['board'] += 1
         else:
             stats['noboard'] += 1
+        bt[str(len(bt) + 1)] = (fen, line) if fen else None
     return stats
 
 

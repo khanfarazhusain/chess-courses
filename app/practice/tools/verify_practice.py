@@ -72,7 +72,7 @@ for U, lst in L.items():
         if ex['t'].strip().rstrip('.') != titles.get(eid, '').strip().rstrip('.') and \
            re.sub(r'\W', '', ex['t'].lower()) != re.sub(r'\W', '', titles.get(eid, '').lower()):
             bad(f'{eid}: title differs: {ex["t"]!r} vs {titles.get(eid)!r}')
-        kk = 'm' if ex.get('fen') and ex.get('mv') else 'b' if ex.get('fen') else 't'
+        kk = 'm' if ex.get('fen') and ex.get('mv') else 'b' if ex.get('fen') and not ex.get('bk') else 't'
         if kk != k: bad(f'{eid}: kind {k} but data says {kk}')
         if len(e) == 3: kinds[k] += 1
         if e[2] != ex['t']: bad(f'{eid}: title in practice list differs')

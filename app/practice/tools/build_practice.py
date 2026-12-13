@@ -7,8 +7,8 @@ example printed in an earlier lesson (same id, so progress is shared and nothing
 
 Each entry: [example id, kind, title] plus a 4th value 1 for a repeat.
 Exercise kinds:  m = find the move on the board (board + first move known)
-                 b = board shown, think, then check the line (board known, first move not machine-readable)
-                 t = read the position, think, then check the line (no board could be read)
+                 b = board shown, think, then check the line (exact board known, first move not machine-readable)
+                 t = read the position, think, then check the line (no exact board: ex.bk marks schematic/approximate boards)
 Run: python3 app/practice/tools/build_practice.py
 """
 import json, os
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, '..', '..'))
 
 def kind(e):
-    return 'm' if e.get('fen') and e.get('mv') else 'b' if e.get('fen') else 't'
+    return 'm' if e.get('fen') and e.get('mv') else 'b' if e.get('fen') and not e.get('bk') else 't'
 
 def main():
     idx = json.load(open(os.path.join(APP, 'course', 'index.json')))

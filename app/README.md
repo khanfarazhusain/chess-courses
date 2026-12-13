@@ -64,7 +64,7 @@ python3 app/tools/verify_course.py   # checks every line of every lesson is in t
 
 `verify_course.py` rebuilds each lesson line by line from the JSON and compares it with the lesson file (14,265 lines and example boxes), checks the lesson order against `SYLLABUS.md`, and that every review id is unique. It must print `OK`.
 
-What the data holds: 234 lessons, 3,228 points, 155 glossary terms, 3,118 examples (2,631 drawn on a board; for 2,602 the first move of the line is a "find the move" question, checked legal with python-chess), 331 repeated examples, 1,579 source notes. Each point is split into study chunks of 1-3 sentences, and each chunk gets a fill-the-blank question (7,497 in all).
+What the data holds: 234 lessons, 3,228 points, 155 glossary terms, 3,118 examples, every one on a board. 2,632 positions are read from the text and checked: the first move of the line is legal in them (python-chess), and 2,603 of them become a "find the move" question. The other 486 boards come from piece lists or move lists in the text, from an earlier example of the same game, from the pieces the text names (a schematic diagram), or are drawn by hand in `tools/board_overrides.json` when the text gives no exact position (169). The app shows a note under each board that is not an exact, checked position, 331 repeated examples, 1,579 source notes. Each point is split into study chunks of 1-3 sentences, and each chunk gets a fill-the-blank question (7,497 in all).
 
 How a lesson is taught (`learn.js`):
 
@@ -76,7 +76,7 @@ How a lesson is taught (`learn.js`):
 
 Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, missed }`, review cards in `localStorage['chesscourse.srs.v1'].it[id] = [dueDay, intervalDays, ease×100, reps, lapses, timesAsked]` (ids `U028.p3`, `U001.g15`, `U028.e12`). XP: +2 per right answer, +30 per lesson passed, +5 per finished round. Eight course badges are added to Home.
 
-When you change files, bump the cache name in `sw.js` (`chess-course-v2` → `v3`) so phones get the update.
+When you change files, bump the cache name in `sw.js` (`chess-course-v4` → `v5`) so phones get the update.
 
 ## Practice tab
 
@@ -84,7 +84,7 @@ Code in `practice/`, loaded after `learn.js` (it reuses `loadLesson`, `passed`, 
 
 - **Daily practice:** a new set every day: course examples that are due again (spaced: 1, 3, 7, 14, 30, 60, 120 days; a miss starts again at 1 day), new examples from the lessons passed most recently, and 5 puzzles on those lessons' themes. A lesson passed during the day adds its examples to today's set.
 - **Course practice, per lesson:**
-  1. **Course examples:** every example of the lesson (3,118 in the course, plus the 331 "same position" repeats, shown in the lesson that points to them and sharing progress with the original). 2,602 are "find the move" on the board; the others show the position (board or words), then the line and idea, and you mark whether you had it.
+  1. **Course examples:** every example of the lesson (3,118 in the course, plus the 331 "same position" repeats, shown in the lesson that points to them and sharing progress with the original). 2,603 are "find the move" on the board; the others show the position (the board when it is exact, else in words), then the line and idea, and you mark whether you had it.
   2. **More like this (unlimited):** puzzles from the Lichess puzzle database with the lesson's themes (`practice/themes.json`, made by `practice/tools/lesson_themes.py`). Online, new puzzles come from `lichess.org/api/puzzle/batch/<theme>` (no login needed); offline, the pack in `practice/lichess/` is used (saved for offline by `sw.js`). Done puzzles are remembered and not shown again; the difficulty follows your puzzle rating.
 - Saved on the phone in `chesscourse.practice.v1`. `Practice.reset()` in the console clears it.
 
