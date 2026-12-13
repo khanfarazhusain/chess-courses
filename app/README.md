@@ -11,7 +11,7 @@ It works offline after the first open and can be installed with "Add to Home Scr
 | Home | Streak, ELO, XP (with levels) and badges. All saved on the phone (localStorage). |
 | Learn | The unified course: 234 lessons in 13 parts, study steps, recall quizzes, a lesson test, and daily spaced-repetition revision. |
 | Practice | Course-linked practice: daily practice, every course example as an exercise, and unlimited Lichess puzzles per lesson. Only lessons passed in Learn unlock. See "Practice tab" below. |
-| Play | Play a full game against any of the 7 engines/bots below, with each one's own strength setting. See "Play tab" below. |
+| Play | Play a full game against any of the engines below, or watch two of them play each other, with each one's own strength setting. "Learn while playing" shows Adam's thinking for every move. See "Play tab" below. |
 | Settings | Board look (2D/3D, tilt, 8 board colours, 5 piece styles, coordinates, legal-move dots, move animation), revision round size, save the whole course offline, backup / load / reset progress. |
 
 ## Run it on a computer
@@ -132,6 +132,45 @@ Elo setting and without takebacks change the Home ELO (Elo formula, K = 24). The
 ```js
 Play.onResult = r => { /* r = {date, eng, engName, level, color, result, score, why, moves, rated, oppElo, eloBefore, eloAfter, xp, pgn} */ };
 Play.history();   // saved results, newest first
+```
+
+### Computer vs computer
+
+The switch at the top of Play chooses **You vs computer** or **Computer vs computer**. In computer vs computer you pick
+the engine and its strength (Elo, level, skill or nodes, the same settings as above) for White and for Black separately,
+even the same engine twice at different strengths, and watch. Buttons: Play / Pause, One move (while paused), speed
+(Slow, Normal, Fast), Flip and New; after the game Play again, Change and Copy PGN. No rating and no XP; the last results
+are listed under "Computer games".
+
+### Learn while playing
+
+`play/learn-play.js`. Turn it on in the Play setup or with the 🎓 button under the game board, in either mode. For every
+move of the game it shows, on its own board (2D or 3D, the app's board), how **Adam** thinks about that position:
+
+1. Step 1-3 of the move loop: what his last move did, loose pieces of both sides (attackers, defenders, loss), targets.
+2. The room (opening, middlegame, endgame): every test Adam asks and its answer.
+3. The rule sets of the room with every rule, which ones fire on some move, and the facts of the position the rules read.
+4. The candidates in their fixed order (checks, captures, threats, safe moves) as arrows, then the spices.
+5. The calculation of **every** candidate: all of his replies with their values (and which were proved good enough and
+   cut short by the search), the expected line drawn as numbered arrows, the value in one word, kept or dropped.
+   With detail "Every ply" each move of each line is its own step on the board.
+6. The 0.7-pawn gate (kept and dropped moves), every rule that fired on every kept move with its points, the ranking,
+   his best answer (step 7) and the move (step 8). For a move by you or another engine, the last step compares it
+   with Adam's choice (its value, rank and the rules it followed or broke).
+
+Controls: first / previous / next / latest move (Live follows the game), first / previous / next / last step, autoplay
+(0.5×-4×), a step slider, jump buttons for each part, step-by-step or full list view, detail (Summary, Every move, Every
+ply), Adam's level for other players' moves, arrows on/off, safe moves as arrows, autoplay each new move, and in
+computer vs computer "wait while the explanation plays". Keyboard: ← → steps, Shift+↑ ↓ moves.
+
+For Adam's own moves the trace is the thinking that chose the move (`trace: true`); for other moves Adam thinks about
+the same position in its worker. It is all built in and works offline. Adam's trace:
+
+```js
+Engines.bestMove('adam', fen, {level, moves, fens, trace: true, all: true})
+// -> {...the usual result, loop[i].marks (squares and arrows per step), phase.detail.tests,
+//     trace: {fen, me, depth, checks, extra, keyMoment, gate, best, sets, facts, pick,
+//             cands: [{uci, san, kind, order, calc, line, replies, cut, out, rules, ruleSum, score, spices, nodes}]}}
 ```
 
 ## Chess engines (`app/engines/`)
