@@ -131,9 +131,16 @@ def main():
             seen = {}
             lines = []
             if L["U"] in merged_rules:
+                rule_ids = {i for (u2, i) in needed if u2 == L["U"]}
                 for rule, tag, ids in merged_rules[L["U"]]:
-                    out.append(f"- {rule} `[{tag}]`")
-                    present.update((L["U"], i) for i in ids)
+                    hit = [i for i in ids if i in rule_ids]
+                    if not hit:
+                        continue
+                    head = first_sentence(rule)
+                    if len(head) > 420:
+                        head = head[:420].rsplit(" ", 1)[0] + " ..."
+                    out.append(f"- {head} `[{tag}]`")
+                    present.update((L["U"], i) for i in hit)
                     count += 1
                 continue
             for rule, tag, iid in rules.get(L["U"], []):
