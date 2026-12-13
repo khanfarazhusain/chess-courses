@@ -15,19 +15,20 @@
   input[type=number]{width:96px}
   pre{white-space:pre-wrap;word-break:break-word;background:#f1f1ea;border-radius:12px;padding:10px;font-size:13px;margin:8px 0 0;max-height:320px;overflow:auto}
   .stat{font-size:14px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main class="wrap" style="padding-top:16px">
 <div class="stack">
   <section class="card"><div class="chead"><h2>🧪 Engine test</h2><a href="../#settings" class="muted small">Back to app</a></div>
-    <p class="muted small">Try the two chess engines on any position. They run on this phone, with no internet after the first download.</p>
+    <p class="muted small">Try the chess engines on any position. They run on this phone, with no internet after the first download.</p>
     <div id="eng"></div>
   </section>
 
   <section class="card"><div class="chead"><h2>♟ Best move</h2></div>
     <div class="row"><label for="who">Engine</label>
-      <select id="who"><option value="stockfish">Stockfish 19</option><option value="maia">Maia-3 (human-like)</option></select></div>
+      <select id="who"><option value="stockfish">Stockfish 19</option><option value="maia">Maia-3 (human-like)</option><option value="patricia">Patricia 5.1 (aggressive)</option><option value="lc0">Leela Chess Zero (Lc0)</option></select></div>
     <div class="row"><input type="text" id="fen" aria-label="FEN" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"></div>
     <div class="row"><select id="preset" aria-label="Example positions">
       <option value="">Example positions…</option>
@@ -44,12 +45,19 @@
       <label for="mt">Think ms</label><input type="number" id="mt" value="800" min="50" step="50"></div>
     <div class="row" id="mopts" hidden><label for="melo">Rating (600-2600)</label><input type="number" id="melo" value="1500" min="600" max="2600" step="100">
       <label><input type="checkbox" id="samp"> Sample (human variety)</label></div>
+    <div class="row" id="popts" hidden><label for="pelo">Strength (Elo 500-3000, empty = full)</label><input type="number" id="pelo" min="500" max="3000" step="100" placeholder="full">
+      <label for="pmt">Think ms</label><input type="number" id="pmt" value="800" min="50" step="50"></div>
+    <div class="row" id="lopts" hidden><label for="lnodes">Nodes (1 = instinct, more = stronger, slower)</label>
+      <select id="lnodes"><option>1</option><option>10</option><option selected>50</option><option>200</option><option>800</option></select>
+      <small class="muted">Lc0 is very strong but not human-like (matches human moves only about 26-46% of the time).</small></div>
     <button class="btn main wide" id="go">Get best move</button>
     <pre id="out" aria-live="polite">—</pre>
   </section>
 
   <section class="card"><div class="chead"><h2>⏱ Speed and legal-move check</h2></div>
-    <p class="muted small">Plays a short game, Maia-3 against Stockfish, and checks every move is legal. Shows the average time per move.</p>
+    <p class="muted small">Plays a short game between two engines and checks every move is legal. Shows the average time per move.</p>
+    <div class="row"><label for="pair">Game</label><select id="pair">
+      <option value="maia,stockfish">Maia-3 vs Stockfish</option><option value="lc0,patricia">Lc0 vs Patricia</option></select></div>
     <div class="row"><label for="plies">Moves</label><input type="number" id="plies" value="30" min="2" max="200"></div>
     <button class="btn ghost wide" id="bench">Run the test game</button>
     <pre id="bout">—</pre>
@@ -62,12 +70,13 @@
 </main>
 <script src="../practice/chess.js?v=1"></script>
 <script src="engines.js?v=1"></script>
+<script src="more-engines.js?v=1"></script>
 <script src="engine-ui.js?v=1"></script>
 <script>
 const $ = id => document.getElementById(id);
 EngineUI.mount($('eng'));
 $('lic').innerHTML = EngineUI.licenceHtml('../');
-$('who').onchange = () => { const m = $('who').value === 'maia'; $('sfopts').hidden = m; $('mopts').hidden = !m; };
+$('who').onchange = () => { const w = $('who').value; $('sfopts').hidden = w !== 'stockfish'; $('mopts').hidden = w !== 'maia'; $('popts').hidden = w !== 'patricia'; $('lopts').hidden = w !== 'lc0'; };
 $('preset').onchange = () => { if ($('preset').value) $('fen').value = $('preset').value; };
 
 async function ask(name, fen) {
@@ -80,6 +89,8 @@ async function ask(name, fen) {
 }
 function optsFor(name) {
   if (name === 'maia') return { elo: +$('melo').value || 1500, temperature: $('samp').checked ? 1 : 0 };
+  if (name === 'patricia') { const elo = +$('pelo').value; return elo ? { elo, movetime: +$('pmt').value || 800 } : { movetime: +$('pmt').value || 800 }; }
+  if (name === 'lc0') return { nodes: +$('lnodes').value || 50 };
   const elo = +$('sfelo').value; return elo ? { elo, movetime: +$('mt').value || 800 } : { movetime: +$('mt').value || 800 };
 }
 
@@ -91,7 +102,10 @@ $('go').onclick = async () => {
     const t0 = performance.now(), r = await ask(name, fen), wall = Math.round(performance.now() - t0);
     const ch = new Chess(fen), legal = r.bestmove ? !!ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] }) : null;
     let s = `Best move: ${r.san || '-'} (${r.bestmove || 'none'})  legal: ${legal}\nTime: ${r.ms} ms engine, ${wall} ms total (first call includes loading)\n`;
-    if (name === 'stockfish') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}`;
+    if (name === 'patricia') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}${r.elo ? ', playing at about ' + r.elo + ' Elo' : ', full strength'}`;
+    else if (name === 'lc0') s += `${r.nodes} nodes. Top moves (network policy, visits):\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%  ${m.visits} visits`).join('\n') +
+      `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%`;
+    else if (name === 'stockfish') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}`;
     else s += `Most likely human moves at ${optsFor('maia').elo}:\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%`).join('\n') +
       `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%`;
     $('out').textContent = s;
@@ -101,24 +115,28 @@ $('go').onclick = async () => {
 
 $('bench').onclick = async () => {
   const out = $('bout'), n = Math.max(2, Math.min(200, +$('plies').value || 30)); $('bench').disabled = true;
-  const ch = new Chess(), t = { maia: [], stockfish: [] }; let illegal = 0, line = [];
+  const [wn, bn] = $('pair').value.split(','), fens = [], START = new Chess().fen();
+  const ch = new Chess(), t = { [wn]: [], [bn]: [] }; let illegal = 0, line = [];
+  const benchOpts = { maia: () => ({ elo: +$('melo').value || 1500, temperature: 1 }), stockfish: () => ({ elo: 1500, movetime: 300 }),
+    lc0: () => ({ nodes: +$('lnodes').value || 50, history: [START, ...fens].slice(-8, -1) }), patricia: () => ({ elo: 1500, movetime: 300 }) };
   out.textContent = 'Playing…';
   try {
     for (let i = 0; i < n && !ch.game_over(); i++) {
-      const name = ch.turn() === 'w' ? 'maia' : 'stockfish';
-      const opts = name === 'maia' ? { elo: +$('melo').value || 1500, temperature: 1 } : { elo: 1500, movetime: 300 };
+      const name = ch.turn() === 'w' ? wn : bn;
+      const opts = benchOpts[name]();
       let r; try { r = await Engines.bestMove(name, ch.fen(), opts); }
       catch (e) { if (e.code !== 'NEEDS_DOWNLOAD' || !(await EngineUI.askDownload(name))) throw e; r = await Engines.bestMove(name, ch.fen(), opts); }
       t[name].push(r.ms);
+      if (!r.bestmove) throw new Error(`${name} gave no move in ${ch.fen()}`);
       const mv = ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
       if (!mv) { illegal++; break; }
-      line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
+      fens.push(ch.fen()); line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
     }
     const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0, med = a => a.length ? a.slice().sort((x, y) => x - y)[a.length >> 1] : 0;
     out.textContent = `${line.length} moves played, illegal moves: ${illegal}\n` +
-      `Maia-3: ${t.maia.length} moves, average ${avg(t.maia)} ms, median ${med(t.maia)} ms\n` +
-      `Stockfish (300 ms per move): ${t.stockfish.length} moves, average ${avg(t.stockfish)} ms\n\n${line.join(' ')}\n\nFEN: ${ch.fen()}`;
-    window.benchResult = { plies: line.length, illegal, maia: t.maia, stockfish: t.stockfish };
+      [wn, bn].map(n => `${n}: ${t[n].length} moves, average ${avg(t[n])} ms, median ${med(t[n])} ms`).join('\n') +
+      `\n\n${line.join(' ')}\n\nFEN: ${ch.fen()}`;
+    window.benchResult = { plies: line.length, illegal, [wn]: t[wn], [bn]: t[bn] };
   } catch (e) { out.textContent = 'Error: ' + e.message; }
   $('bench').disabled = false;
 };

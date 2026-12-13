@@ -44,7 +44,7 @@
 
   async function info() {
     const out = {};
-    for (const n of Object.keys(DEF)) out[n] = { label: DEF[n].label, mb: mb(n), cached: await isCached(n) };
+    for (const n of Object.keys(DEF)) out[n] = { label: DEF[n].label, note: DEF[n].note || '', mb: mb(n), cached: await isCached(n) };
     return out;
   }
 
@@ -63,10 +63,11 @@
         parts.push(value); got += value.length; onProgress && onProgress(done + Math.min(got, size), total);
       }
       const blob = new Blob(parts, { type: r.headers.get('content-type') || '' });
-      if (u === MAIA_URL) {
+      const want = u === MAIA_URL ? MAIA_SHA : (DEF[name].sha || {})[p];
+      if (want) {
         const d = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
         const hex = [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
-        if (hex !== MAIA_SHA) throw new Error('The Maia-3 model file did not match its checksum. Try again.');
+        if (hex !== want) throw new Error(`The ${DEF[name].label} file did not match its checksum. Try again.`);
       }
       await c.put(u, new Response(blob, { headers: { 'content-type': r.headers.get('content-type') || '' } }));
       done += size; onProgress && onProgress(done, total);
@@ -77,8 +78,11 @@
   async function remove(name) {
     stop(name);
     const c = await caches.open(CACHE);
-    // chess.js is shared with the Practice tab; it lives in the app cache too, so removing it here is harmless
-    for (const u of urls(name)) await c.delete(u);
+    // chess.js is shared with the Practice tab; it lives in the app cache too, so removing it here is harmless.
+    // Files another downloaded engine also uses (ONNX Runtime: Maia-3 and Lc0) are kept.
+    const others = new Set();
+    for (const n of Object.keys(DEF)) if (n !== name && await isCached(n)) urls(n).forEach(u => others.add(u));
+    for (const u of urls(name)) if (!others.has(u)) await c.delete(u);
   }
 
   /* ---------- workers ---------- */
@@ -158,10 +162,16 @@
   async function bestMove(name, fen, opts = {}) {
     if (!DEF[name]) throw new Error('Unknown engine ' + name);
     if (!W[name] && !(await isCached(name))) throw needDownload(name);
+    if (DEF[name].move) return DEF[name].move(fen, opts);
     return name === 'stockfish' ? sfMove(fen, opts) : maiaMove(fen, opts);
   }
 
-  window.Engines = { info, isCached, download, remove, bestMove, stop, CACHE,
+  // More engines (engines/more-engines.js) plug in here: def = {label, files:[[path, bytes]], sha:{path: hex},
+  // move(fen, opts)}. Their worker goes in W[name] so stop() and remove() work for them too.
+  function register(name, def) { DEF[name] = def; }
+  const internals = { abs, W, CACHE };
+
+  window.Engines = { info, isCached, download, remove, bestMove, stop, CACHE, register, internals, licences: [],
     sources: {
       stockfish: 'https://github.com/nmrugg/stockfish.js/tree/v19.0.2',
       maia: 'https://github.com/CSSLab/maia3',
