@@ -67,32 +67,46 @@
 .b3d .sq em{z-index:3}
 @media (prefers-reduced-motion:reduce){.board{transition:none}}
 
-/* ---------- Settings: Board card ---------- */
-.bset .bprev{max-width:250px;margin:0 auto 4px}
-.bset .bprev .bwrap{margin-top:4px}
-.blab{margin:14px 0 6px;font-weight:800;font-size:13px;color:var(--muted)}
-.bseg{grid-template-columns:repeat(2,1fr)}
-.btilt{margin-top:8px}.btilt.off{display:none}
-.bthemes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.bth,.bps{border:0;background:var(--surface2);border-radius:14px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:12px;color:var(--fg);cursor:pointer}
-.bth.on,.bps.on{box-shadow:inset 0 0 0 2.5px var(--accent);background:#E4F2EA}
-.bth i{display:block;width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-.bsets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+/* ---------- Settings: board options ---------- */
+.sgrp .bprev{max-width:240px;margin:10px auto 0}
+.sgrp .bprev .bwrap{margin-top:4px}
+.btilt{margin-top:6px}.btilt.off{display:none}
+.bthemes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bth,.bps{border:0;background:rgba(255,255,255,.6);border-radius:14px;padding:9px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:600;font-size:13px;color:var(--fg);cursor:pointer;line-height:1.15;text-align:center}
+.bth.on,.bps.on{box-shadow:inset 0 0 0 2.5px var(--accent);background:#fff}
+.bth i{display:block;width:34px;height:34px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.bsets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .bps .pv{display:flex}
-.bps .pv i{display:block;width:24px;height:24px;background-size:88%;background-color:var(--sq-l)}.bps .pv i+i{background-color:var(--sq-d)}
+.bps .pv i{position:relative;display:block;width:26px;height:26px;background-size:88%;background-color:var(--sq-l);container-type:size}.bps .pv i+i{background-color:var(--sq-d)}
 .bps span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* piece size */
+body:not(.b3d).pz-s .sq .pc{inset:11%}body:not(.b3d).pz-l .sq .pc{inset:0}
+
+/* "System" pieces: the phone's own chess font */
+.sq{container-type:size}
+.ps-font .pc{background-image:none;display:grid;place-items:center}
+.ps-font .pc::before{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif;font-size:82cqh;line-height:1}
+.ps-font.pz-s .pc::before{font-size:70cqh}.ps-font.pz-l .pc::before{font-size:94cqh}
+.ps-font .pc.w::before{color:#fff;-webkit-text-stroke:.03em #111;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.ps-font .pc.b::before{color:#151515;text-shadow:0 0 1px rgba(255,255,255,.4)}
+.ps-font .pc.p-K::before{content:"\265A\FE0E"}.ps-font .pc.p-Q::before{content:"\265B\FE0E"}.ps-font .pc.p-R::before{content:"\265C\FE0E"}
+.ps-font .pc.p-B::before{content:"\265D\FE0E"}.ps-font .pc.p-N::before{content:"\265E\FE0E"}.ps-font .pc.p-P::before{content:"\265F\FE0E"}
+.ps-font .pghost::before,.ps-font .ppromo .pc::before{font-size:40px}
+.b3d.ps-font .board .pc::before,.bps:not(.ps-font) .pc::before{content:none}
+.bps.ps-font .pv .pc{background-image:none!important}
+
 /* @pieces-begin (made by a script: one image per piece and style) */
-.ps-classic .pc.w.p-K{background-image:url(pieces/classic/wK.svg)} .ps-classic .pc.w.p-Q{background-image:url(pieces/classic/wQ.svg)} .ps-classic .pc.w.p-R{background-image:url(pieces/classic/wR.svg)} .ps-classic .pc.w.p-B{background-image:url(pieces/classic/wB.svg)} .ps-classic .pc.w.p-N{background-image:url(pieces/classic/wN.svg)} .ps-classic .pc.w.p-P{background-image:url(pieces/classic/wP.svg)}
-.ps-classic .pc.b.p-K{background-image:url(pieces/classic/bK.svg)} .ps-classic .pc.b.p-Q{background-image:url(pieces/classic/bQ.svg)} .ps-classic .pc.b.p-R{background-image:url(pieces/classic/bR.svg)} .ps-classic .pc.b.p-B{background-image:url(pieces/classic/bB.svg)} .ps-classic .pc.b.p-N{background-image:url(pieces/classic/bN.svg)} .ps-classic .pc.b.p-P{background-image:url(pieces/classic/bP.svg)}
-.ps-heavy .pc.w.p-K{background-image:url(pieces/heavy/wK.svg)} .ps-heavy .pc.w.p-Q{background-image:url(pieces/heavy/wQ.svg)} .ps-heavy .pc.w.p-R{background-image:url(pieces/heavy/wR.svg)} .ps-heavy .pc.w.p-B{background-image:url(pieces/heavy/wB.svg)} .ps-heavy .pc.w.p-N{background-image:url(pieces/heavy/wN.svg)} .ps-heavy .pc.w.p-P{background-image:url(pieces/heavy/wP.svg)}
-.ps-heavy .pc.b.p-K{background-image:url(pieces/heavy/bK.svg)} .ps-heavy .pc.b.p-Q{background-image:url(pieces/heavy/bQ.svg)} .ps-heavy .pc.b.p-R{background-image:url(pieces/heavy/bR.svg)} .ps-heavy .pc.b.p-B{background-image:url(pieces/heavy/bB.svg)} .ps-heavy .pc.b.p-N{background-image:url(pieces/heavy/bN.svg)} .ps-heavy .pc.b.p-P{background-image:url(pieces/heavy/bP.svg)}
-.ps-flat .pc.w.p-K{background-image:url(pieces/flat/wK.svg)} .ps-flat .pc.w.p-Q{background-image:url(pieces/flat/wQ.svg)} .ps-flat .pc.w.p-R{background-image:url(pieces/flat/wR.svg)} .ps-flat .pc.w.p-B{background-image:url(pieces/flat/wB.svg)} .ps-flat .pc.w.p-N{background-image:url(pieces/flat/wN.svg)} .ps-flat .pc.w.p-P{background-image:url(pieces/flat/wP.svg)}
-.ps-flat .pc.b.p-K{background-image:url(pieces/flat/bK.svg)} .ps-flat .pc.b.p-Q{background-image:url(pieces/flat/bQ.svg)} .ps-flat .pc.b.p-R{background-image:url(pieces/flat/bR.svg)} .ps-flat .pc.b.p-B{background-image:url(pieces/flat/bB.svg)} .ps-flat .pc.b.p-N{background-image:url(pieces/flat/bN.svg)} .ps-flat .pc.b.p-P{background-image:url(pieces/flat/bP.svg)}
-.ps-royal .pc.w.p-K{background-image:url(pieces/royal/wK.svg)} .ps-royal .pc.w.p-Q{background-image:url(pieces/royal/wQ.svg)} .ps-royal .pc.w.p-R{background-image:url(pieces/royal/wR.svg)} .ps-royal .pc.w.p-B{background-image:url(pieces/royal/wB.svg)} .ps-royal .pc.w.p-N{background-image:url(pieces/royal/wN.svg)} .ps-royal .pc.w.p-P{background-image:url(pieces/royal/wP.svg)}
-.ps-royal .pc.b.p-K{background-image:url(pieces/royal/bK.svg)} .ps-royal .pc.b.p-Q{background-image:url(pieces/royal/bQ.svg)} .ps-royal .pc.b.p-R{background-image:url(pieces/royal/bR.svg)} .ps-royal .pc.b.p-B{background-image:url(pieces/royal/bB.svg)} .ps-royal .pc.b.p-N{background-image:url(pieces/royal/bN.svg)} .ps-royal .pc.b.p-P{background-image:url(pieces/royal/bP.svg)}
-.ps-glass .pc.w.p-K{background-image:url(pieces/glass/wK.svg)} .ps-glass .pc.w.p-Q{background-image:url(pieces/glass/wQ.svg)} .ps-glass .pc.w.p-R{background-image:url(pieces/glass/wR.svg)} .ps-glass .pc.w.p-B{background-image:url(pieces/glass/wB.svg)} .ps-glass .pc.w.p-N{background-image:url(pieces/glass/wN.svg)} .ps-glass .pc.w.p-P{background-image:url(pieces/glass/wP.svg)}
-.ps-glass .pc.b.p-K{background-image:url(pieces/glass/bK.svg)} .ps-glass .pc.b.p-Q{background-image:url(pieces/glass/bQ.svg)} .ps-glass .pc.b.p-R{background-image:url(pieces/glass/bR.svg)} .ps-glass .pc.b.p-B{background-image:url(pieces/glass/bB.svg)} .ps-glass .pc.b.p-N{background-image:url(pieces/glass/bN.svg)} .ps-glass .pc.b.p-P{background-image:url(pieces/glass/bP.svg)}
+.ps-classic .pc.w.p-K,.bps.ps-classic .pc.w.p-K{background-image:url(pieces/classic/wK.svg)} .ps-classic .pc.w.p-Q,.bps.ps-classic .pc.w.p-Q{background-image:url(pieces/classic/wQ.svg)} .ps-classic .pc.w.p-R,.bps.ps-classic .pc.w.p-R{background-image:url(pieces/classic/wR.svg)} .ps-classic .pc.w.p-B,.bps.ps-classic .pc.w.p-B{background-image:url(pieces/classic/wB.svg)} .ps-classic .pc.w.p-N,.bps.ps-classic .pc.w.p-N{background-image:url(pieces/classic/wN.svg)} .ps-classic .pc.w.p-P,.bps.ps-classic .pc.w.p-P{background-image:url(pieces/classic/wP.svg)}
+.ps-classic .pc.b.p-K,.bps.ps-classic .pc.b.p-K{background-image:url(pieces/classic/bK.svg)} .ps-classic .pc.b.p-Q,.bps.ps-classic .pc.b.p-Q{background-image:url(pieces/classic/bQ.svg)} .ps-classic .pc.b.p-R,.bps.ps-classic .pc.b.p-R{background-image:url(pieces/classic/bR.svg)} .ps-classic .pc.b.p-B,.bps.ps-classic .pc.b.p-B{background-image:url(pieces/classic/bB.svg)} .ps-classic .pc.b.p-N,.bps.ps-classic .pc.b.p-N{background-image:url(pieces/classic/bN.svg)} .ps-classic .pc.b.p-P,.bps.ps-classic .pc.b.p-P{background-image:url(pieces/classic/bP.svg)}
+.ps-heavy .pc.w.p-K,.bps.ps-heavy .pc.w.p-K{background-image:url(pieces/heavy/wK.svg)} .ps-heavy .pc.w.p-Q,.bps.ps-heavy .pc.w.p-Q{background-image:url(pieces/heavy/wQ.svg)} .ps-heavy .pc.w.p-R,.bps.ps-heavy .pc.w.p-R{background-image:url(pieces/heavy/wR.svg)} .ps-heavy .pc.w.p-B,.bps.ps-heavy .pc.w.p-B{background-image:url(pieces/heavy/wB.svg)} .ps-heavy .pc.w.p-N,.bps.ps-heavy .pc.w.p-N{background-image:url(pieces/heavy/wN.svg)} .ps-heavy .pc.w.p-P,.bps.ps-heavy .pc.w.p-P{background-image:url(pieces/heavy/wP.svg)}
+.ps-heavy .pc.b.p-K,.bps.ps-heavy .pc.b.p-K{background-image:url(pieces/heavy/bK.svg)} .ps-heavy .pc.b.p-Q,.bps.ps-heavy .pc.b.p-Q{background-image:url(pieces/heavy/bQ.svg)} .ps-heavy .pc.b.p-R,.bps.ps-heavy .pc.b.p-R{background-image:url(pieces/heavy/bR.svg)} .ps-heavy .pc.b.p-B,.bps.ps-heavy .pc.b.p-B{background-image:url(pieces/heavy/bB.svg)} .ps-heavy .pc.b.p-N,.bps.ps-heavy .pc.b.p-N{background-image:url(pieces/heavy/bN.svg)} .ps-heavy .pc.b.p-P,.bps.ps-heavy .pc.b.p-P{background-image:url(pieces/heavy/bP.svg)}
+.ps-flat .pc.w.p-K,.bps.ps-flat .pc.w.p-K{background-image:url(pieces/flat/wK.svg)} .ps-flat .pc.w.p-Q,.bps.ps-flat .pc.w.p-Q{background-image:url(pieces/flat/wQ.svg)} .ps-flat .pc.w.p-R,.bps.ps-flat .pc.w.p-R{background-image:url(pieces/flat/wR.svg)} .ps-flat .pc.w.p-B,.bps.ps-flat .pc.w.p-B{background-image:url(pieces/flat/wB.svg)} .ps-flat .pc.w.p-N,.bps.ps-flat .pc.w.p-N{background-image:url(pieces/flat/wN.svg)} .ps-flat .pc.w.p-P,.bps.ps-flat .pc.w.p-P{background-image:url(pieces/flat/wP.svg)}
+.ps-flat .pc.b.p-K,.bps.ps-flat .pc.b.p-K{background-image:url(pieces/flat/bK.svg)} .ps-flat .pc.b.p-Q,.bps.ps-flat .pc.b.p-Q{background-image:url(pieces/flat/bQ.svg)} .ps-flat .pc.b.p-R,.bps.ps-flat .pc.b.p-R{background-image:url(pieces/flat/bR.svg)} .ps-flat .pc.b.p-B,.bps.ps-flat .pc.b.p-B{background-image:url(pieces/flat/bB.svg)} .ps-flat .pc.b.p-N,.bps.ps-flat .pc.b.p-N{background-image:url(pieces/flat/bN.svg)} .ps-flat .pc.b.p-P,.bps.ps-flat .pc.b.p-P{background-image:url(pieces/flat/bP.svg)}
+.ps-royal .pc.w.p-K,.bps.ps-royal .pc.w.p-K{background-image:url(pieces/royal/wK.svg)} .ps-royal .pc.w.p-Q,.bps.ps-royal .pc.w.p-Q{background-image:url(pieces/royal/wQ.svg)} .ps-royal .pc.w.p-R,.bps.ps-royal .pc.w.p-R{background-image:url(pieces/royal/wR.svg)} .ps-royal .pc.w.p-B,.bps.ps-royal .pc.w.p-B{background-image:url(pieces/royal/wB.svg)} .ps-royal .pc.w.p-N,.bps.ps-royal .pc.w.p-N{background-image:url(pieces/royal/wN.svg)} .ps-royal .pc.w.p-P,.bps.ps-royal .pc.w.p-P{background-image:url(pieces/royal/wP.svg)}
+.ps-royal .pc.b.p-K,.bps.ps-royal .pc.b.p-K{background-image:url(pieces/royal/bK.svg)} .ps-royal .pc.b.p-Q,.bps.ps-royal .pc.b.p-Q{background-image:url(pieces/royal/bQ.svg)} .ps-royal .pc.b.p-R,.bps.ps-royal .pc.b.p-R{background-image:url(pieces/royal/bR.svg)} .ps-royal .pc.b.p-B,.bps.ps-royal .pc.b.p-B{background-image:url(pieces/royal/bB.svg)} .ps-royal .pc.b.p-N,.bps.ps-royal .pc.b.p-N{background-image:url(pieces/royal/bN.svg)} .ps-royal .pc.b.p-P,.bps.ps-royal .pc.b.p-P{background-image:url(pieces/royal/bP.svg)}
+.ps-glass .pc.w.p-K,.bps.ps-glass .pc.w.p-K{background-image:url(pieces/glass/wK.svg)} .ps-glass .pc.w.p-Q,.bps.ps-glass .pc.w.p-Q{background-image:url(pieces/glass/wQ.svg)} .ps-glass .pc.w.p-R,.bps.ps-glass .pc.w.p-R{background-image:url(pieces/glass/wR.svg)} .ps-glass .pc.w.p-B,.bps.ps-glass .pc.w.p-B{background-image:url(pieces/glass/wB.svg)} .ps-glass .pc.w.p-N,.bps.ps-glass .pc.w.p-N{background-image:url(pieces/glass/wN.svg)} .ps-glass .pc.w.p-P,.bps.ps-glass .pc.w.p-P{background-image:url(pieces/glass/wP.svg)}
+.ps-glass .pc.b.p-K,.bps.ps-glass .pc.b.p-K{background-image:url(pieces/glass/bK.svg)} .ps-glass .pc.b.p-Q,.bps.ps-glass .pc.b.p-Q{background-image:url(pieces/glass/bQ.svg)} .ps-glass .pc.b.p-R,.bps.ps-glass .pc.b.p-R{background-image:url(pieces/glass/bR.svg)} .ps-glass .pc.b.p-B,.bps.ps-glass .pc.b.p-B{background-image:url(pieces/glass/bB.svg)} .ps-glass .pc.b.p-N,.bps.ps-glass .pc.b.p-N{background-image:url(pieces/glass/bN.svg)} .ps-glass .pc.b.p-P,.bps.ps-glass .pc.b.p-P{background-image:url(pieces/glass/bP.svg)}
 .b3d .board .pc.w.p-K{background-image:url(pieces/3d/wK.webp)} .b3d .board .pc.w.p-Q{background-image:url(pieces/3d/wQ.webp)} .b3d .board .pc.w.p-R{background-image:url(pieces/3d/wR.webp)} .b3d .board .pc.w.p-B{background-image:url(pieces/3d/wB.webp)} .b3d .board .pc.w.p-N{background-image:url(pieces/3d/wN.webp)} .b3d .board .pc.w.p-P{background-image:url(pieces/3d/wP.webp)}
 .b3d .board .pc.b.p-K{background-image:url(pieces/3d/bK.webp)} .b3d .board .pc.b.p-Q{background-image:url(pieces/3d/bQ.webp)} .b3d .board .pc.b.p-R{background-image:url(pieces/3d/bR.webp)} .b3d .board .pc.b.p-B{background-image:url(pieces/3d/bB.webp)} .b3d .board .pc.b.p-N{background-image:url(pieces/3d/bN.webp)} .b3d .board .pc.b.p-P{background-image:url(pieces/3d/bP.webp)}
 /* @pieces-end */

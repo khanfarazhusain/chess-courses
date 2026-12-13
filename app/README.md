@@ -185,4 +185,6 @@ AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
 - **Board colours:** Green, Wood, Brown, Blue, Marble, Mughal, Space, Neon. **Pieces:** Classic, Bold, Flat, Royal, Glass (SVG), with 3D piece sprites in 3D.
 - Last-move and selected-square highlights, check glow, legal-move dots (from chess.js; skipped for diagram-only positions), coordinates, and a short slide animation for each new move.
 - Saved in localStorage under `chesscourse.board.v1`. A board that shows a move sets `data-mv` / `data-pos` so the piece slides only the first time that move is drawn.
-- Piece art (`board/pieces/`) comes from the 64 Squares app (minds-eye-chess).
+- **Settings** is laid out like 64 Squares: profile card with your name and rank, quick-jump chips, colour-coded groups (Look and board, Sound and voice, Learning, Offline, Backup, Engines, Danger zone). Piece size (Small/Medium/Large) and a "System" piece style (the phone's chess font) are also there.
+- **Sound:** move sounds per piece, capture, castle, promotion, check and game end (`board/sounds/`), vibration on each move, volume, and "Read moves aloud" for the computer's moves in Play.
+- Piece art (`board/pieces/`) and sounds (`board/sounds/`) come from the 64 Squares app (minds-eye-chess).

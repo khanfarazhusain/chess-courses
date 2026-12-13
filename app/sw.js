@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v11';
+const C = 'chess-course-v12';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -10,7 +10,8 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'play/play.js', 'play/play.css', 'board/board.js', 'board/board.css',
   // board pieces: every 2D style and the 3D pieces
   ...['classic', 'heavy', 'flat', 'royal', 'glass'].flatMap(s => ['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/${s}/${c}${t}.svg`))),
-  ...['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/3d/${c}${t}.webp`))];
+  ...['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/3d/${c}${t}.webp`)),
+  ...['P', 'N', 'B', 'R', 'Q', 'K', 'cap1', 'castle', 'promo', 'check', 'win', 'lose', 'stale'].map(k => `board/sounds/${k}.mp3`)];
 // The offline puzzle pack (one file per theme, about 2.4 MB in all) is saved in the background after install,
 // so the Practice tab's "More like this" works offline from the first day.
 const packFiles = () => fetch('practice/lichess/index.json').then(r => r.json())

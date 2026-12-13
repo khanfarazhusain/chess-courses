@@ -5,26 +5,28 @@
    Piece art and 3D piece sprites: the 64 Squares app (minds-eye-chess), same owner. */
 (() => {
   const KEY = 'chesscourse.board.v1';
-  const DEF = { mode: '2d', theme: 'green', pieces: 'classic', coords: true, anim: true, legal: true, tilt: 30 };
+  const DEF = { mode: '2d', theme: 'green', pieces: 'classic', psize: 'm', coords: true, anim: true, legal: true, tilt: 30,
+    sound: true, vib: true, vol: 1, speak: false };
   // id, name, light square, dark square, frame (3D edge)
   const THEMES = [
-    ['green', 'Green', '#E7DFC4', '#789560'], ['wood', 'Wood', '#ECD0A4', '#A9744B'], ['brown', 'Brown', '#F0D9B5', '#B58863'],
-    ['blue', 'Blue', '#DEE3E6', '#8CA2AD'], ['marble', 'Marble', '#F2F1EE', '#9AA4AE'], ['mughal', 'Mughal', '#F4E2B8', '#1F6F5C'],
-    ['space', 'Space', '#3A4A80', '#121A3D'], ['neon', 'Neon', '#2A2440', '#16122A'],
+    ['green', 'Classic', '#E7DFC4', '#789560'], ['wood', 'Wood', '#ECD0A4', '#A9744B'], ['marble', 'Marble', '#F2F1EE', '#9AA4AE'],
+    ['neon', 'Neon', '#2A2440', '#16122A'], ['space', 'Space', '#3A4A80', '#121A3D'], ['mughal', 'Mughal darbaar', '#F4E2B8', '#1F6F5C'],
+    ['brown', 'Brown', '#F0D9B5', '#B58863'], ['blue', 'Blue', '#DEE3E6', '#8CA2AD'],
   ];
-  const SETS = [['classic', 'Classic'], ['heavy', 'Bold'], ['flat', 'Flat'], ['royal', 'Royal'], ['glass', 'Glass']];
+  const SETS = [['classic', 'Classic'], ['heavy', 'Bold'], ['flat', 'Flat'], ['royal', 'Royal'], ['glass', 'Glass'], ['font', 'System']];
   const NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
 
   let S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   if (!THEMES.some(t => t[0] === S.theme)) S.theme = DEF.theme;
   if (!SETS.some(t => t[0] === S.pieces)) S.pieces = DEF.pieces;
+  if (!['s', 'm', 'l'].includes(S.psize)) S.psize = 'm';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
 
   function apply() {
     const b = document.body; if (!b) return;
-    [...b.classList].forEach(c => { if (/^(bt|ps)-/.test(c)) b.classList.remove(c); });
-    b.classList.add('bt-' + S.theme, 'ps-' + S.pieces);
+    [...b.classList].forEach(c => { if (/^(bt|ps|pz)-/.test(c)) b.classList.remove(c); });
+    b.classList.add('bt-' + S.theme, 'ps-' + S.pieces, 'pz-' + S.psize);
     b.classList.toggle('b3d', S.mode === '3d');
     b.classList.toggle('bnocoord', !S.coords);
     const t = Math.max(10, Math.min(55, +S.tilt || 30));
@@ -59,10 +61,14 @@
   const seen = new Set();
   let skipNext = false;
   function animateBoards() {
+    let played = false;                                // at most one sound per redraw
     document.querySelectorAll('.board[data-mv]').forEach(bd => {
       const mv = bd.dataset.mv, key = (bd.dataset.pos || '') + '|' + mv;
       if (!mv || seen.has(key)) return;
       seen.add(key); if (seen.size > 400) seen.delete(seen.values().next().value);
+      if (!played && bd.id !== 'pboard' && bd.offsetParent) {    // Learn and Practice boards; Play makes its own sounds
+        played = true; const pc = bd.querySelector(`[data-sq="${mv.slice(2, 4)}"] .pc`), t = pc && (pc.className.match(/p-([KQRBNP])/) || [])[1]; if (t) sound(t);
+      }
       if (skipNext) { skipNext = false; return; }
       if (!S.anim || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const from = mv.slice(0, 2), to = mv.slice(2, 4);
@@ -89,34 +95,72 @@
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; animateBoards(); }); } };
   new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
 
-  /* ---------- settings card (Settings tab) ---------- */
+  /* ---------- sounds (the 64 Squares move sounds), vibration and reading moves aloud ---------- */
+  const SOUNDS = ['P', 'N', 'B', 'R', 'Q', 'K', 'cap1', 'castle', 'promo', 'check', 'win', 'lose', 'stale'];
+  const pool = []; let pi = 0, unlocked = false;
+  function audio() { if (!pool.length) for (let i = 0; i < 4; i++) { const a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', ''); pool.push(a); } return pool[pi++ % pool.length]; }
+  // phones allow sound only after a tap: start each player once, muted, on the first tap
+  addEventListener('pointerdown', () => {
+    if (unlocked) return; unlocked = true; audio();
+    pool.forEach(a => { try { a.muted = true; a.src = 'board/sounds/P.mp3'; const p = a.play(); const un = () => { a.pause(); a.muted = false; }; if (p && p.then) p.then(un, un); else un(); } catch (e) { a.muted = false; } });
+  }, { capture: true, passive: true });
+  function sound(k, force) {
+    if ((!S.sound && !force) || !SOUNDS.includes(k)) return;
+    const a = audio();
+    try { a.pause(); a.muted = false; a.src = `board/sounds/${k}.mp3`; a.volume = [.45, .8, 1][S.vol] != null ? [.45, .8, 1][S.vol] : .8; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* no audio here */ }
+    if (S.vib && !force && navigator.vibrate && !['win', 'lose', 'stale'].includes(k)) try { navigator.vibrate(k === 'check' ? 40 : 15); } catch (e) { /* not allowed */ }
+  }
+  /* m is a chess.js move; check is true when the move gives check */
+  const moveSound = (m, check) => sound(check ? 'check' : /[kq]/.test(m.flags) ? 'castle' : m.promotion ? 'promo' : m.captured ? 'cap1' : m.piece.toUpperCase());
+  const WORD = { k: 'King', q: 'Queen', r: 'Rook', b: 'Bishop', n: 'Knight', p: '' };
+  function say(m, check, mate) {
+    if (!S.speak || !window.speechSynthesis) return;
+    let t = /k/.test(m.flags) ? 'castles short' : /q/.test(m.flags) ? 'castles long'
+      : `${WORD[m.piece]} ${m.captured ? (m.piece === 'p' ? m.from[0] + ' takes ' : 'takes ') : ''}${m.to}${m.promotion ? ', promotes to ' + WORD[m.promotion] : ''}`;
+    if (mate) t += ', checkmate'; else if (check) t += ', check';
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.trim()); u.lang = 'en-US'; speechSynthesis.speak(u); } catch (e) { /* no voice */ }
+  }
+
+  /* ---------- Settings cards, laid out like 64 Squares ---------- */
+  const head = (ic, t, sub, id, c) => `<div class="sgh" id="${id}"><span class="sgi" style="background:${c}">${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
+  const seg = (k, opts) => `<div class="sseg">${opts.map(([v, t]) => `<button class="${String(S[k]) === String(v) ? 'on' : ''}" data-bset="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
+  const row = (label, right) => `<div class="srow"><span>${label}</span>${right}</div>`;
+  const tg = (k, t, sub) => `<label class="srow stog"><span>${t}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-bopt="${k}" ${S[k] ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
   function settingsHTML() {
-    const prev = '<div class="bprev">' + (window.boardHTML ? boardHTML('r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', { label: 'Preview', from: 'f1', to: 'c4', sel: 'g8', dots: ['f6', 'h6', 'e7'], noswitch: true }) : '') + '</div>';
-    const seg = (k, opts) => `<div class="seg bseg">${opts.map(([v, t]) => `<button class="${S[k] === v ? 'on' : ''}" data-bset="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
-    const tg = (k, t, sub) => `<label class="tgl"><span><b>${t}</b><small>${sub}</small></span><input type="checkbox" data-bopt="${k}" ${S[k] ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
-    return `<section class="card bset"><div class="chead"><h2>♞ Board</h2></div>
-      ${prev}
-      <p class="blab">View</p>${seg('mode', [['2d', '2D flat'], ['3d', '3D']])}
+    const prev = window.boardHTML ? boardHTML('r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', { label: 'Preview', from: 'f1', to: 'c4', sel: 'g8', dots: ['f6', 'h6', 'e7'], noswitch: true }) : '';
+    return `<section class="sgrp sg-blue">${head('🎨', 'Look and board', '2D/3D board, pieces and themes', 'sg-look', '#E07A5F')}
+      ${row('♟ Board style', seg('mode', [['2d', '2D'], ['3d', '3D']]))}
       <div class="btilt ${S.mode === '3d' ? '' : 'off'}"><label class="pslider"><span>3D tilt <b id="btiltv">${S.tilt}°</b></span>
         <input type="range" min="15" max="50" step="1" value="${S.tilt}" id="btilt" aria-label="3D tilt"></label></div>
-      <p class="blab">Board colours</p><div class="bthemes">${THEMES.map(([id, n, l, d]) => `<button class="bth ${S.theme === id ? 'on' : ''}" data-bset="theme" data-v="${id}" aria-label="${n}"><i style="background:linear-gradient(135deg,${l} 0 50%,${d} 50% 100%)"></i><span>${n}</span></button>`).join('')}</div>
-      <p class="blab">Pieces</p><div class="bsets">${SETS.map(([id, n]) => `<button class="bps ps-${id} ${S.pieces === id ? 'on' : ''}" data-bset="pieces" data-v="${id}"><span class="pv"><i class="pc w p-N"></i><i class="pc b p-Q"></i></span><span>${n}</span></button>`).join('')}</div>
-      ${tg('coords', 'Coordinates', 'Letters and numbers on the board edge.')}
-      ${tg('legal', 'Show legal moves', 'Dots on the squares the chosen piece can go to.')}
-      ${tg('anim', 'Move animation', 'Pieces slide to their new square.')}
+      <div class="bprev">${prev}</div>
+      <p class="slab">♞ Piece style</p><div class="bsets">${SETS.map(([id, n]) => `<button class="bps ps-${id} ${S.pieces === id ? 'on' : ''}" data-bset="pieces" data-v="${id}"><span class="pv"><i class="pc w p-N"></i><i class="pc b p-K"></i></span><span>${n}</span></button>`).join('')}</div>
+      ${row('🔎 Piece size', seg('psize', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]))}
+      <p class="slab">🎨 Board theme</p><div class="bthemes">${THEMES.map(([id, n, l, d]) => `<button class="bth ${S.theme === id ? 'on' : ''}" data-bset="theme" data-v="${id}"><i style="background:linear-gradient(135deg,${l} 0 50%,${d} 50% 100%)"></i><span>${n}</span></button>`).join('')}</div>
+      ${tg('coords', 'Coordinates', 'Letters and numbers on the board edge')}
+      ${tg('legal', 'Show legal moves', 'Dots where the chosen piece can go')}
+      ${tg('anim', 'Move animation', 'Pieces slide to their new square. Turn off on older phones.')}
+    </section>
+    <section class="sgrp sg-lilac">${head('🔊', 'Sound and voice', 'Move sounds, vibration, read aloud', 'sg-sound', '#2A9D6E')}
+      ${row('🔊 Sounds and effects', seg('sound', [[true, 'On'], [false, 'Off']]))}
+      ${row('📳 Vibrate on every move', seg('vib', [[true, 'On'], [false, 'Off']]))}
+      ${row('Volume', seg('vol', [[0, 'Low'], [1, 'Medium'], [2, 'High']]))}
+      <button class="btn ghost wide" data-btest>🔊 Test sound</button>
+      ${tg('speak', 'Read moves aloud', "Hear the computer's moves in Play")}
     </section>`;
   }
   function set(k, v) {
+    if (v === 'true' || v === 'false') v = v === 'true'; else if (k === 'vol') v = +v;
     S[k] = v; save(); apply();
     if (k === 'mode') document.querySelectorAll('.bseg [data-bset="mode"]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-    document.querySelectorAll(`.bset [data-bset="${k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
-    const t = document.querySelector('.bset .btilt'); if (t) t.classList.toggle('off', S.mode !== '3d');
+    document.querySelectorAll(`.sgrp [data-bset="${k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === String(v)));
+    const t = document.querySelector('.sgrp .btilt'); if (t) t.classList.toggle('off', S.mode !== '3d');
   }
 
   document.addEventListener('click', e => {
     const sw = e.target.closest('[data-bmode]');
     if (sw) { e.preventDefault(); e.stopPropagation(); set('mode', S.mode === '3d' ? '2d' : '3d'); return; }
-    const b = e.target.closest('[data-bset]'); if (b) set(b.dataset.bset, b.dataset.v);
+    const b = e.target.closest('[data-bset]'); if (b) { set(b.dataset.bset, b.dataset.v); if (b.dataset.bset === 'vol' || (b.dataset.bset === 'sound' && S.sound)) sound('N', true); }
+    if (e.target.closest('[data-btest]')) ['P', 'N', 'cap1', 'check'].forEach((k, i) => setTimeout(() => sound(k, true), i * 700));
   }, true);
   document.addEventListener('change', e => { const o = e.target.closest && e.target.closest('[data-bopt]'); if (o) set(o.dataset.bopt, o.checked); });
   document.addEventListener('input', e => {
@@ -125,5 +169,5 @@
   });
 
   if (document.body) apply(); else document.addEventListener('DOMContentLoaded', apply);
-  window.Board = { get: () => Object.assign({}, S), set, apply, piece, pieceName, legalTargets, switchHTML, settingsHTML, skipAnim(on = true) { skipNext = on; }, THEMES, SETS };
+  window.Board = { get: () => Object.assign({}, S), set, apply, piece, pieceName, legalTargets, switchHTML, settingsHTML, skipAnim(on = true) { skipNext = on; }, sound, moveSound, say, THEMES, SETS };
 })();

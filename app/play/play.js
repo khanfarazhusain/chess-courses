@@ -110,6 +110,7 @@
     G.moves.push(m.from + m.to + (m.promotion || ''));
     G.fens.push(ch.fen());
     sel = promo = null;
+    if (window.Board) { Board.moveSound(m, ch.in_check()); if (byEngine) Board.say(m, ch.in_check(), ch.in_checkmate()); }
     checkEnd(); saveP(); draw();
     if (!byEngine) think();
     return m;
@@ -129,6 +130,7 @@
   function finish(result, why) {
     G.result = result; G.why = why; tok++; thinking = false;
     const score = result === '1/2-1/2' ? 0.5 : (result === '1-0') === (G.color === 'w') ? 1 : 0;
+    if (window.Board) setTimeout(() => Board.sound(score === 1 ? 'win' : score === 0.5 ? 'stale' : 'lose'), 500);
     const enough = G.moves.length >= 10;                 // very short games give no rating or XP
     const rated = G.rated && !G.undos && enough;
     const before = myElo(); let after = before;
