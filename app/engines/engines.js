@@ -73,7 +73,7 @@
 
   async function info() {
     const out = {};
-    for (const n of Object.keys(DEF)) out[n] = { label: DEF[n].label, mb: mb(n), cached: await isCached(n), gpu: !!DEF[n].gpu, big: !!DEF[n].big };
+    for (const n of Object.keys(DEF)) out[n] = { label: DEF[n].label, note: DEF[n].note || '', mb: mb(n), cached: await isCached(n), gpu: !!DEF[n].gpu, big: !!DEF[n].big };
     return out;
   }
 
@@ -111,7 +111,9 @@
         parts.push(value); got += value.length; onProgress && onProgress(done + Math.min(got, size), total);
       }
       const blob = new Blob(parts, { type: r.headers.get('content-type') || '' });
-      if (sha && (await hex(await blob.arrayBuffer())) !== sha) throw new Error(`The ${DEF[name].label} model file did not match its checksum. Try again.`);
+      // SHA-256: the third item of a files entry, or def.sha[path] (engines added by more-engines.js)
+      const want = sha || (DEF[name].sha || {})[p];
+      if (want && (await hex(await blob.arrayBuffer())) !== want) throw new Error(`The ${DEF[name].label} file did not match its checksum. Try again.`);
       try { await c.put(u, new Response(blob, { headers: { 'content-type': r.headers.get('content-type') || '' } })); }
       catch (e) { throw new Error('The browser could not save the file (' + (e.message || e) + '). There may not be enough storage space, or this is a private window'); }
       done += size; onProgress && onProgress(done, total);
@@ -224,13 +226,19 @@
   async function bestMove(name, fen, opts = {}) {
     if (!DEF[name]) throw new Error('Unknown engine ' + name);
     if (!W[name] && !(await isCached(name))) throw needDownload(name);
+    if (DEF[name].move) return DEF[name].move(fen, opts);
     if (name === 'stockfish') return sfMove(fen, opts);
     if (name === 'maia') return maiaMove(fen, opts);
     if (name === 'dsc') return dscMove(fen, opts);
     return acMove(name, fen, opts);
   }
 
-  window.Engines = { info, isCached, check, download, remove, bestMove, stop, CACHE, names: Object.keys(DEF),
+  // More engines (engines/more-engines.js) plug in here: def = {label, files:[[path, bytes]], sha:{path: hex},
+  // move(fen, opts)}. Their worker goes in W[name] so stop() and remove() work for them too.
+  function register(name, def) { DEF[name] = def; }
+  const internals = { abs, W, CACHE };
+
+  window.Engines = { info, isCached, check, download, remove, bestMove, stop, CACHE, register, internals, licences: [],
     sources: {
       stockfish: 'https://github.com/nmrugg/stockfish.js/tree/v19.0.2',
       maia: 'https://github.com/CSSLab/maia3',

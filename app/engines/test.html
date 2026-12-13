@@ -15,6 +15,7 @@
   input[type=number]{width:96px}
   pre{white-space:pre-wrap;word-break:break-word;background:#f1f1ea;border-radius:12px;padding:10px;font-size:13px;margin:8px 0 0;max-height:320px;overflow:auto}
   .stat{font-size:14px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -29,7 +30,8 @@
     <div class="row"><label for="who">Engine</label>
       <select id="who"><option value="stockfish">Stockfish 19</option><option value="maia">Maia-3 (human-like)</option>
         <option value="dsc">DSC (human-like, master level)</option><option value="ac91">chess-autocomplete 91M</option>
-        <option value="ac350">chess-autocomplete 350M</option></select></div>
+        <option value="ac350">chess-autocomplete 350M</option><option value="patricia">Patricia 5.1 (aggressive)</option>
+        <option value="lc0">Leela Chess Zero (Lc0)</option></select></div>
     <div class="row" id="movesrow" hidden><label for="moves">Moves from the start (chess-autocomplete reads the whole game; the position box follows these)</label>
       <input type="text" id="moves" aria-label="Moves from the start" placeholder="e2e4 e7e5 g1f3 or 1. e4 e5 2. Nf3"></div>
     <div class="row"><input type="text" id="fen" aria-label="FEN" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"></div>
@@ -48,15 +50,22 @@
       <label for="mt">Think ms</label><input type="number" id="mt" value="800" min="50" step="50"></div>
     <div class="row" id="mopts" hidden><label for="melo">Rating</label><input type="number" id="melo" value="1500" min="600" max="2900" step="100">
       <label><input type="checkbox" id="samp"> Sample (human variety)</label></div>
+    <div class="row" id="popts" hidden><label for="pelo">Strength (Elo 500-3000, empty = full)</label><input type="number" id="pelo" min="500" max="3000" step="100" placeholder="full">
+      <label for="pmt">Think ms</label><input type="number" id="pmt" value="800" min="50" step="50"></div>
+    <div class="row" id="lopts" hidden><label for="lnodes">Nodes (1 = instinct, more = stronger, slower)</label>
+      <select id="lnodes"><option>1</option><option>10</option><option selected>50</option><option>200</option><option>800</option></select>
+      <small class="muted">Lc0 is very strong but not human-like (matches human moves only about 26-46% of the time).</small></div>
     <button class="btn main wide" id="go">Get best move</button>
     <pre id="out" aria-live="polite">—</pre>
   </section>
 
   <section class="card"><div class="chead"><h2>⏱ Speed and legal-move check</h2></div>
-    <p class="muted small">Plays a short game, the chosen bot (White, sampling for variety) against Stockfish at 1500 (Black), and checks every move is legal. Shows the time per move. This is not a strength test.</p>
-    <div class="row"><label for="bwho">Bot</label><select id="bwho"><option value="maia">Maia-3</option><option value="dsc">DSC</option>
-      <option value="ac91">chess-autocomplete 91M</option><option value="ac350">chess-autocomplete 350M</option></select>
-      <label for="plies">Moves</label><input type="number" id="plies" value="30" min="2" max="200"></div>
+    <p class="muted small">Plays a short game between two engines and checks every move is legal. Shows the time per move. The human-like bots sample for variety. This is not a strength test.</p>
+    <div class="row"><label for="pair">Game</label><select id="pair">
+      <option value="maia,stockfish">Maia-3 vs Stockfish</option><option value="lc0,patricia">Lc0 vs Patricia</option>
+      <option value="dsc,stockfish">DSC vs Stockfish</option><option value="ac91,stockfish">chess-autocomplete 91M vs Stockfish</option>
+      <option value="ac350,stockfish">chess-autocomplete 350M vs Stockfish</option></select></div>
+    <div class="row"><label for="plies">Moves</label><input type="number" id="plies" value="30" min="2" max="200"></div>
     <button class="btn ghost wide" id="bench">Run the test game</button>
     <pre id="bout">—</pre>
   </section>
@@ -74,8 +83,9 @@
 </div>
 </main>
 <script src="../practice/chess.js?v=1"></script>
-<script src="engines.js?v=2"></script>
-<script src="engine-ui.js?v=2"></script>
+<script src="engines.js?v=3"></script>
+<script src="more-engines.js?v=2"></script>
+<script src="engine-ui.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id);
 EngineUI.mount($('eng'));
@@ -83,7 +93,8 @@ $('lic').innerHTML = EngineUI.licenceHtml('../');
 const isAC = n => n === 'ac91' || n === 'ac350';
 // test.html?backend=wasm runs chess-autocomplete on the processor even where WebGPU exists (to compare speed)
 const BACKEND = new URLSearchParams(location.search).get('backend') || 'auto';
-$('who').onchange = () => { const n = $('who').value; $('sfopts').hidden = n !== 'stockfish'; $('mopts').hidden = n === 'stockfish'; $('movesrow').hidden = !isAC(n);
+$('who').onchange = () => { const n = $('who').value; $('sfopts').hidden = n !== 'stockfish'; $('mopts').hidden = !['maia', 'dsc'].includes(n) && !isAC(n);
+  $('popts').hidden = n !== 'patricia'; $('lopts').hidden = n !== 'lc0'; $('movesrow').hidden = !isAC(n);
   if (n === 'dsc' && +$('melo').value < 2000) $('melo').value = 2500; };
 $('preset').onchange = () => { if ($('preset').value) { $('fen').value = $('preset').value; $('moves').value = ''; } };
 // moves box -> UCI list (accepts UCI or SAN with move numbers); fills the position box
@@ -112,6 +123,8 @@ function optsFor(name) {
   if (name === 'maia') return { elo, temperature: $('samp').checked ? 1 : 0 };
   if (name === 'dsc') return { whiteElo: elo, blackElo: elo, temperature: $('samp').checked ? 1 : 0 };
   if (isAC(name)) return { whiteElo: elo, blackElo: elo, moves: readMoves(), temperature: $('samp').checked ? 1 : 0, backend: BACKEND };
+  if (name === 'patricia') { const pe = +$('pelo').value; return pe ? { elo: pe, movetime: +$('pmt').value || 800 } : { movetime: +$('pmt').value || 800 }; }
+  if (name === 'lc0') return { nodes: +$('lnodes').value || 50 };
   const sf = +$('sfelo').value; return sf ? { elo: sf, movetime: +$('mt').value || 800 } : { movetime: +$('mt').value || 800 };
 }
 
@@ -124,7 +137,10 @@ $('go').onclick = async () => {
     const o = optsFor(name), t0 = performance.now(), r = await ask(name, isAC(name) ? $('fen').value : fen, o), wall = Math.round(performance.now() - t0);
     const ch = new Chess(fen), legal = r.bestmove ? !!ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] }) : null;
     let s = `Best move: ${r.san || '-'} (${r.bestmove || 'none'})  legal: ${legal}\nTime: ${r.ms} ms engine, ${wall} ms total (first call includes loading)\n`;
-    if (name === 'stockfish') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}`;
+    if (name === 'patricia') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}${r.elo ? ', playing at about ' + r.elo + ' Elo' : ', full strength'}`;
+    else if (name === 'lc0') s += `${r.nodes} nodes. Top moves (network policy, visits):\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%  ${m.visits} visits`).join('\n') +
+      `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%`;
+    else if (name === 'stockfish') s += `Depth ${r.depth}, score ${r.score ? (r.score.mate != null ? 'mate ' + r.score.mate : (r.score.cp / 100).toFixed(2)) : '-'}`;
     else s += `Runs on: ${r.backend}\nMost likely human moves at ${+$('melo').value || 1500}:\n` + r.moves.map(m => `  ${m.san.padEnd(7)} ${(m.p * 100).toFixed(1)}%`).join('\n') +
       (r.wdl ? `\nWin/draw/loss for side to move: ${(r.wdl.win * 100).toFixed(0)}% / ${(r.wdl.draw * 100).toFixed(0)}% / ${(r.wdl.loss * 100).toFixed(0)}%` : '');
     $('out').textContent = s;
@@ -133,27 +149,30 @@ $('go').onclick = async () => {
 };
 
 $('bench').onclick = async () => {
-  const out = $('bout'), n = Math.max(2, Math.min(200, +$('plies').value || 30)), bot = $('bwho').value; $('bench').disabled = true;
-  const ch = new Chess(), t = { bot: [], stockfish: [] }, uci = [], fens = [], line = []; let illegal = 0, backend = '';
+  const out = $('bout'), n = Math.max(2, Math.min(200, +$('plies').value || 30)); $('bench').disabled = true;
+  const [wn, bn] = $('pair').value.split(','), fens = [], uci = [], START = new Chess().fen();
+  const ch = new Chess(), t = { [wn]: [], [bn]: [] }; let illegal = 0, line = [], backend = '';
+  const benchOpts = { maia: () => ({ elo: +$('melo').value || 1500, temperature: 1 }), stockfish: () => ({ elo: 1500, movetime: 300 }),
+    lc0: () => ({ nodes: +$('lnodes').value || 50, history: [START, ...fens].slice(-8, -1) }), patricia: () => ({ elo: 1500, movetime: 300 }),
+    dsc: () => ({ whiteElo: 2500, blackElo: 2500, history: [START, ...fens].slice(0, -1), temperature: 1 }),
+    ac91: () => ({ whiteElo: 1500, blackElo: 1500, moves: uci.slice(), temperature: 1, backend: BACKEND }) };
+  benchOpts.ac350 = benchOpts.ac91;
   out.textContent = 'Playing…';
   try {
     for (let i = 0; i < n && !ch.game_over(); i++) {
-      const name = ch.turn() === 'w' ? bot : 'stockfish', fen = ch.fen();
-      const opts = name === 'stockfish' ? { elo: 1500, movetime: 300 }
-        : name === 'maia' ? { elo: 1500, temperature: 1 }
-        : name === 'dsc' ? { whiteElo: 2500, blackElo: 2500, history: fens.slice(), temperature: 1 }
-        : { whiteElo: 1500, blackElo: 1500, moves: uci.slice(), temperature: 1, backend: BACKEND };
-      const r = await ask(name, fen, opts);
-      (name === 'stockfish' ? t.stockfish : t.bot).push(r.ms); if (name !== 'stockfish') backend = r.backend;
-      const mv = r.bestmove && ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
+      const name = ch.turn() === 'w' ? wn : bn;
+      const r = await ask(name, ch.fen(), benchOpts[name]());
+      t[name].push(r.ms); if (r.backend) backend = r.backend;
+      if (!r.bestmove) throw new Error(`${name} gave no move in ${ch.fen()}`);
+      const mv = ch.move({ from: r.bestmove.slice(0, 2), to: r.bestmove.slice(2, 4), promotion: r.bestmove[4] });
       if (!mv) { illegal++; break; }
-      fens.push(fen); uci.push(r.bestmove); line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
+      fens.push(ch.fen()); uci.push(r.bestmove); line.push(mv.san); out.textContent = `Playing… ${i + 1}/${n}\n${line.join(' ')}`;
     }
     const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0, med = a => a.length ? a.slice().sort((x, y) => x - y)[a.length >> 1] : 0;
     out.textContent = `${line.length} moves played, illegal moves: ${illegal}\n` +
-      `${bot} (${backend}): ${t.bot.length} moves, first ${t.bot[0]} ms, average ${avg(t.bot)} ms, median ${med(t.bot)} ms\n` +
-      `Stockfish (300 ms per move): ${t.stockfish.length} moves, average ${avg(t.stockfish)} ms\n\n${line.join(' ')}\n\nFEN: ${ch.fen()}`;
-    window.benchResult = { bot, backend, plies: line.length, illegal, botMs: t.bot, stockfish: t.stockfish, uci };
+      [wn, bn].map(n => `${n}: ${t[n].length} moves, first ${t[n][0]} ms, average ${avg(t[n])} ms, median ${med(t[n])} ms`).join('\n') +
+      (backend ? `\n(${wn} ran on ${backend})` : '') + `\n\n${line.join(' ')}\n\nFEN: ${ch.fen()}`;
+    window.benchResult = { pair: [wn, bn], backend, plies: line.length, illegal, times: t, uci };
   } catch (e) { out.textContent = 'Error: ' + e.message; window.benchResult = { error: e.message }; }
   $('bench').disabled = false;
 };

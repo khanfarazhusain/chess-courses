@@ -14,11 +14,13 @@ because it ships and runs the engines below. Its complete source code is at
 | chess-autocomplete v1 91M, `model-int8-blk128-last.onnx`, by Alfredvc | HF commit `681beddd0d10d1d8838416e91b682ae18c25291b`, SHA-256 `7776cd67fef61fb5718cadf906af12d25edc2c2223651a8747fd9b6101dbe1fb` | Apache-2.0 | downloaded on first use from Hugging Face (unmodified) | <https://huggingface.co/Alfredvc/chess-autocomplete-v1-91m>, <https://github.com/Alfredvc/chess-autocomplete> |
 | chess-autocomplete v1 350M, `model-int8-blk128-last.onnx`, by Alfredvc | HF commit `c57ff191881114ab60021031c903a7a93b056aaf`, SHA-256 `2640beea0d8d517f7b101f1317f219588cbddf68fac202655e9e5ae2e4c21fe9` | Apache-2.0 | same (unmodified) | <https://huggingface.co/Alfredvc/chess-autocomplete-v1-350m> |
 | ONNX Runtime Web | 1.31.1 | MIT | `engines/ort/` (unmodified) | <https://github.com/microsoft/onnxruntime> |
+| Patricia (Adam Kulju), compiled to WebAssembly with SIMD for this app; NNUE nets fingolfin, finarfin, feanor embedded | 5.1, commit `7b5efc365306221c3e21754b91f326c63b0b5e2a` | MIT | `engines/patricia/` | <https://github.com/Adam-Kulju/Patricia> (build: `tools/engines/patricia/`) |
+| Leela Chess Zero network T1-256x10-distilled-swa-2432500 (LCZero project), converted to ONNX with `lc0 leela2onnx` (lc0 commit `33195d5`), weights stored as fp16 | from `t1-256x10-distilled-swa-2432500.pb.gz`, SHA-256 `bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406`; ONNX file SHA-256 `7e0b1de7f3f6cf1c4becc8b9151cddf0ccec0ca9799999e40ac45b80d5dc9e7a` | GPL-3.0 (lc0 is GPL-3.0-or-later; the networks are distributed with it on the same terms) | `engines/lc0/` | <https://github.com/LeelaChessZero/lc0>, <https://lczero.org/play/networks/bestnets/> |
 | chess.js | 0.13.4 | BSD-2-Clause | `practice/chess.js` | <https://github.com/jhlywa/chess.js> |
 
 Licence texts: GPL v3 in `engines/stockfish/COPYING.txt`, AGPL v3 in `engines/LICENSE-AGPL-3.0.txt`,
 Apache 2.0 in `engines/LICENSE-Apache-2.0.txt`, CC BY 4.0 (with the ChessDS attribution note) in `engines/dsc/LICENSE.txt`,
-MIT in `engines/ort/LICENSE`, BSD-2 in `practice/chess.js.LICENSE`.
+MIT in `engines/ort/LICENSE` and `engines/patricia/LICENSE.txt`, GPL v3 also in `engines/lc0/COPYING.txt`, BSD-2 in `practice/chess.js.LICENSE`.
 
 How the Maia-3 input is built (`engines/maia-worker.js`) follows the official code in
 CSSLab/maia3 (`maia3/dataset.py`, `maia3/utils.py`, commit `1e13597`). The ONNX file is not an official
@@ -26,6 +28,14 @@ release; the app checks its SHA-256 before saving it and again before loading it
 
 If you cite Maia-3: Monroe, Eilender, Chalmers, Tang, Anderson, *Chessformer: A Unified Architecture for
 Chess Modeling*, ICLR 2026.
+
+Patricia: the only change to its code is in the build script: the three NNUE nets are embedded with C23 `#embed`
+instead of `incbin` (WebAssembly has no `.incbin`). `tools/engines/patricia/patricia_wasm.cpp` replaces Patricia's
+threaded UCI loop with a single-threaded command function for a Web Worker; the search is Patricia's own.
+
+Lc0: the input planes, the 1858-move policy order and the search in `engines/lc0-worker.js` were written for this app
+from the description in lc0's `src/neural/encoder.cc`; no lc0 code is copied. The encoding was checked against lc0
+itself (`tools/engines/lc0/`): the move probabilities match lc0's `--verbose-move-stats` to 0.05%.
 
 **DSC.** The DSC weights are by Albert W. Hamood / ChessDS (<https://chessds.com/>), CC BY 4.0. This app ships a
 changed copy: converted to ONNX by `engines/tools/dsc_to_onnx.py`, with weights stored as 16-bit floats. The

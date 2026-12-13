@@ -1,12 +1,12 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v6';
-// Engine files (Stockfish, Maia-3, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
+const C = 'chess-course-v7';
+// Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'practice/practice.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json',
-  'practice/lichess/index.json', 'engines/engines.js', 'engines/engine-ui.js'];
+  'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js'];
 // The offline puzzle pack (one file per theme, about 2.4 MB in all) is saved in the background after install,
 // so the Practice tab's "More like this" works offline from the first day.
 const packFiles = () => fetch('practice/lichess/index.json').then(r => r.json())
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const path = new URL(r.url).pathname;
-  if (/\/engines\/(stockfish|ort|dsc)\/|\/engines\/(maia|dsc|autocomplete)-worker\.js$/.test(path)) {
+  if (/\/engines\/(stockfish|ort|patricia|lc0|dsc)\/|\/engines\/(maia|lc0|patricia|dsc|autocomplete)-worker\.js$/.test(path)) {
     // big engine files: from the engine cache when downloaded, else straight from the network (never into the app cache)
     e.respondWith(caches.open(ENG).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r)));
     return;

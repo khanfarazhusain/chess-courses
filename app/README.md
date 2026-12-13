@@ -103,7 +103,7 @@ The GitHub Action `practice-pack.yml` rebuilds the pack from the full Lichess da
 
 ## Chess engines (`app/engines/`)
 
-Five engines and bots run on the phone, each in its own Web Worker, started only when first asked for a move:
+These engines and bots run on the phone, each in its own Web Worker, started only when first asked for a move:
 
 | Engine | Files | Download | Strength setting |
 |---|---|---|---|
@@ -112,6 +112,8 @@ Five engines and bots run on the phone, each in its own Web Worker, started only
 | ChessDS DSC-23M-FEN, human-like, trained on 2200+ online and 2400+ classical games (our ONNX conversion, fp16 weights, WASM) | `engines/dsc/` (served from this site) + `engines/ort/` | about 60 MB (15 MB of it shared with Maia-3) | `{whiteElo, blackElo, timeControl, history, temperature}` |
 | chess-autocomplete 91M, human-like, reads the whole move list (official int8 ONNX, WebGPU, WASM fallback) | `engines/ort/` WebGPU build + model from Hugging Face (pinned, SHA-256 checked) | about 145 MB | `{moves, whiteElo, blackElo: 1000-2500, timeControl, temperature}` |
 | chess-autocomplete 350M, same but bigger (for computers) | same | about 386 MB | same |
+| Patricia 5.1, aggressive alpha-beta + NNUE (MIT), our WebAssembly build with SIMD (`engines/more-engines.js`) | `engines/patricia/` | about 4.9 MB | `{elo: 500-3000}` (Patricia's own human mode) or `{skill: 1-21}`, plus `movetime`, `depth` or `nodes` |
+| Leela Chess Zero, network T1-256x10-distilled (GPL-3.0), ONNX via ONNX Runtime Web + a small PUCT search (`engines/more-engines.js`) | `engines/lc0/` + `engines/ort/` (shared with Maia-3) | about 56 MB (41 MB if Maia-3 is already saved) | `{nodes: 1-10000}` (1 = network instinct), optional `movetime`, `history` (earlier FENs), `temperature` |
 
 Nothing downloads until the player agrees (a prompt shows the size). Files go into the cache `chess-engines-v1`,
 which `sw.js` serves first and keeps across app updates, so the engines work offline afterwards.
@@ -125,9 +127,16 @@ await Engines.bestMove('maia', fen, { elo: 1500 });                       // {be
 await Engines.bestMove('dsc', fen, { whiteElo: 2500, blackElo: 2400, history: earlierFens }); // same shape as Maia-3
 await Engines.bestMove('ac91', fen, { moves: ['e2e4', 'e7e5'], whiteElo: 1500, blackElo: 1500 }); // needs the moves from the start
 const { warn } = await Engines.check('ac91');                              // storage / WebGPU / memory warnings before a download
+await Engines.bestMove('patricia', fen, { elo: 1800, movetime: 800 });   // {bestmove, san, score, depth, elo, ms}
+await Engines.bestMove('lc0', fen, { nodes: 50, history: [...] });        // {bestmove, san, moves:[{uci,san,p,visits}], wdl, q, nodes, ms}
 ```
 
 A call for an engine that is not downloaded yet throws an error with `code === 'NEEDS_DOWNLOAD'`.
+Lc0 is very strong but **not human-like** (its moves match human moves only about 26-46% of the time);
+use Maia-3 for human-like play. Speed measured in Chromium on a Pixel 7-size screen (cloud CPU, single thread; a real
+phone is likely 2-4x slower): Patricia reaches depth 14-16 in 0.5-0.8 s; Lc0 needs about 50 ms per node (1 node ≈ 55 ms,
+50 nodes ≈ 2.6 s). How both were built and checked: `tools/engines/README.md`. More engines plug in with
+`Engines.register(name, {label, note, files, sha, move})`.
 Strength of the three human-like bots in this app has not been measured; the model cards report move-matching
 accuracy against human games, not playing strength. `engines/test.html` has a check that runs saved positions
 through the phone's copy of DSC and chess-autocomplete and compares the answers with the original Python code

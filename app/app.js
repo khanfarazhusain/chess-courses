@@ -178,7 +178,7 @@ function vSettings() {
     <label class="btn ghost wide filebtn">Load backup file<input type="file" accept=".json,application/json" id="impfile" hidden></label>
     <button class="btn danger wide" data-set="reset">Reset all progress</button></section>
   <section class="card"><div class="chead"><h2>♟ Chess engines</h2></div>
-    <p class="muted small">Computer opponents that run on this phone. Stockfish is very strong; Maia-3 plays like a human of the rating you choose; DSC plays like a strong club or master player; chess-autocomplete guesses the next move a human would play from the whole game so far. Each one downloads once, when you first need it.</p>
+    <p class="muted small">Computer opponents that run on this phone. Stockfish is very strong; Patricia is strong and aggressive; Lc0 is very strong but plays like an engine, not a human; Maia-3 plays like a human of the rating you choose; DSC plays like a strong club or master player; chess-autocomplete guesses the next move a human would play from the whole game so far. Each one downloads once, when you first need it.</p>
     <div id="engines"></div>
     <a class="btn ghost wide" href="engines/test.html">Test the engines</a></section>
   <section class="card"><div class="chead"><h2>📜 Licences and source code</h2></div>
