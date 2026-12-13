@@ -14,8 +14,8 @@ One course, from the rules of the game to master technique, built from the 14 co
 
 Every lesson now prints its points as merged statements (`merged/U###.md`), and `tools/merged.py` checks that every kept point of every lesson is named by a statement and that no id is unknown.
 
-- **U002 to U139** were merged by hand: overlapping points from different courses became single statements that keep every move, square and course reference, with caveats such as "bank position checked with python-chess" kept.
-- **U140 to U234** were merged by tool (`tools/auto_merge.py): one statement per source lecture, in the order of the lesson, with any sentence whose words already appear earlier in the lesson folded into the earlier statement. Nothing is dropped, but these lessons are less compact than the hand-merged ones and cross-course repeats that are worded differently are still printed twice.
+- **U002 to U139** were merged by hand, with the heaviest cross-course merging: overlapping points from different courses became single statements that keep every move, square and course reference, with caveats such as "bank position checked with python-chess" kept.
+- **U140 to U234** were also merged by hand (in parallel batches). A few of the large single-course lessons (for example the course 11 game lectures in U224, U225 and U227) are merged one statement per lecture because the lectures do not overlap.
 - `how-to-play/tools/phase_rules.py` pulls the merged statements, so the guide shrinks as lessons are merged.
 
 ## The parts
