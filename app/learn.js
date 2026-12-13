@@ -42,7 +42,7 @@ function srsGrade(id, q) {
   S.n.rev++; if (q >= 3) S.n.ok++;
   saveSrs();
 }
-function srsIntroduce(id, missed) { if (!S.it[id]) S.it[id] = [dayNo() + 1, 1, missed ? 230 : 250, missed ? 0 : 1, 0, 1]; }
+function srsIntroduce(id, missed) { if (!S.it[id]) S.it[id] = [dayNo() + 1, 1, missed ? 230 : 250, missed ? 0 : 1, 0, 0]; }
 const mastery = id => { const r = S.it[id]; return !r ? 0 : r[1] >= 21 ? 3 : r[1] >= 7 ? 2 : 1; };
 const MASTERY = ['New', 'Learning', 'Getting there', 'Solid'];
 function dueIds() { const t = dayNo(); return Object.keys(S.it).filter(k => S.it[k][0] <= t); }
@@ -117,8 +117,18 @@ function fenBoard(fen) {
   rows.forEach((row, ri) => { let f = 0; for (const ch of row) { if (/\d/.test(ch)) f += +ch; else { B['abcdefgh'[f] + (8 - ri)] = ch; f++; } } });
   return B;
 }
+/* the board after one move (uci like e2e4 or e7e8q): enough for showing the answer */
+function playUci(B, uci) {
+  B = Object.assign({}, B); const a = uci.slice(0, 2), b = uci.slice(2, 4), p = B[a]; if (!p) return B;
+  if (p.toLowerCase() === 'p' && a[0] !== b[0] && !B[b]) delete B[b[0] + a[1]];
+  if (p.toLowerCase() === 'k' && Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) === 2) {
+    const r = a[1], [rf, rt] = b[0] === 'g' ? ['h', 'f'] : ['a', 'd']; B[rt + r] = B[rf + r]; delete B[rf + r];
+  }
+  delete B[a]; B[b] = uci[4] ? (p === p.toUpperCase() ? uci[4].toUpperCase() : uci[4]) : p;
+  return B;
+}
 function boardHTML(fen, o = {}) {
-  const B = fenBoard(fen), flip = !!o.flip, files = 'abcdefgh'; let h = '';
+  const B = o.play ? playUci(fenBoard(fen), o.play) : fenBoard(fen), flip = !!o.flip, files = 'abcdefgh'; let h = '';
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const file = flip ? files[7 - f] : files[f], rank = flip ? r + 1 : 8 - r, sq = file + rank, p = B[sq];
     const cls = ['sq', (f + r) % 2 ? 'dk' : 'lt'];
@@ -127,7 +137,7 @@ function boardHTML(fen, o = {}) {
     h += `<button class="${cls.join(' ')}" data-sq="${sq}" aria-label="${sq}${p ? ' ' + (p === p.toUpperCase() ? 'white ' : 'black ') + ({ k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' })[p.toLowerCase()] : ''}" ${o.tap ? '' : 'tabindex="-1"'}>${co}${p ? `<span class="pc ${p === p.toUpperCase() ? 'w' : 'b'}">${GLYPH[p.toLowerCase()]}</span>` : ''}</button>`;
   }
   const turn = fen.split(' ')[1] === 'b' ? 'Black' : 'White';
-  return `<div class="bwrap"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board">${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${turn} to move</div></div>`;
+  return `<div class="bwrap"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board">${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}</div></div>`;
 }
 
 /* ================= questions (used by study quizzes, the lesson test and revision) ================= */
@@ -200,7 +210,7 @@ function qHTML(q) {
     const e = q.e, black = e.fen.split(' ')[1] === 'b', [uci, san] = e.mv;
     const pos = (e.f.find(f => f[0] === 'Position') || ['', ''])[1];
     h += `<p class="qhint">${q.done ? (q.ok ? '✓ That is the move' : `The move was <b>${esc(san)}</b>`) : `Find the move from the lesson: tap a piece, then its square`}</p>`;
-    h += boardHTML(e.fen, { flip: black, tap: !q.done, sel: q.sel, from: q.done ? uci.slice(0, 2) : null, to: q.done ? uci.slice(2, 4) : null, bad: q.badSq });
+    h += boardHTML(e.fen, { flip: black, tap: !q.done, sel: q.done ? null : q.sel, play: q.done ? uci : null, label: q.done ? `${black ? 'Black' : 'White'} played ${san}` : '', from: q.done ? uci.slice(0, 2) : null, to: q.done ? uci.slice(2, 4) : null, bad: q.badSq });
     h += `<details class="posd"><summary>Position in words</summary><p class="exf">${md(pos)}</p></details>`;
     if (!q.done) h += `<button class="btn ghost" data-act="giveup">I don't know, show me</button>`;
     else {
@@ -252,8 +262,8 @@ function buildSteps(d) {
     let grp = [], weight = 0;
     const flush = () => { if (grp.length) { steps.push({ t: 'quiz', ids: grp, si }); grp = []; weight = 0; } };
     s.items.forEach(it => {
-      if (it.k === 'pt') { it.ch.forEach((_, c) => steps.push({ t: 'read', id: it.id, c })); grp.push(it.id); weight += 1; if (weight >= 4) flush(); }
-      else if (it.k === 'gl') { steps.push({ t: 'term', id: it.id }); grp.push(it.id); weight += 0.4; if (weight >= 4) flush(); }
+      if (it.k === 'pt') { it.ch.forEach((_, c) => steps.push({ t: 'read', id: it.id, c })); grp.push(it.id); weight += 5; if (weight >= 20) flush(); }
+      else if (it.k === 'gl') { steps.push({ t: 'term', id: it.id }); grp.push(it.id); weight += 2; if (weight >= 20) flush(); }
       else if (it.k === 'para') steps.push({ t: 'para', x: it.x, si });
     });
     flush();
@@ -269,7 +279,8 @@ function startStudy(U) {
   return loadLesson(U).then(d => {
     const L = LS(U), steps = buildSteps(d);
     let i = Math.min(L.pos || 0, steps.length - 1);
-    while (i > 0 && !['sec', 'exhead', 'test', 'intro'].includes(steps[i].t) && steps[i].t !== 'ex') i--;
+    /* resume at the start of the current group of points (just after the last quiz), so its quiz still follows what was read */
+    while (i > 0 && !['sec', 'exhead', 'test', 'ex', 'ref', 'quiz'].includes(steps[i].t) && !['quiz', 'sec'].includes(steps[i - 1].t)) i--;
     ST = { U, d, steps, i, missed: new Set(L.missed || []), quiz: null };
     renderLearn();
   });
@@ -292,7 +303,7 @@ function studyStepHTML() {
       <div class="readbox big">${md(chunkText(it, s.c))}</div>${s.c === it.ch.length - 1 && it.tags.length ? `<p class="tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}`;
   } else if (s.t === 'term') {
     const it = ITEM[s.id].it;
-    h += `<span class="eyebrow green">Term ${it.n} of 155</span><h2 class="stitle">${esc(it.term)}</h2>${it.alts ? `<p class="muted">Also written: ${esc(it.alts)}</p>` : ''}<div class="readbox big">${esc(it.def)}</div><p class="muted small">Full lesson: ${md(it.link)}</p>`;
+    h += `<span class="eyebrow green">Term ${it.n} of 155</span><h2 class="stitle">${esc(it.term)}</h2>${it.alts ? `<p class="muted">Also written: ${esc(it.alts)}</p>` : ''}<div class="readbox big">${esc(it.def)}</div><p class="muted small">Full lesson later: ${md(it.link).replace(/<a [^>]*>(.*?)<\/a>/g, '$1')}</p>`;
   } else if (s.t === 'para') {
     h += `<div class="readbox">${md(s.x)}</div>`;
   } else if (s.t === 'quiz') {
@@ -344,7 +355,7 @@ function testStepHTML() {
 }
 function studyClick(t) {
   const a = t.closest('[data-act]'), act = a && a.dataset.act;
-  if (act === 'exit') { saveStudyPos(); ST = null; Q = null; location.hash = '#learn/' + (LS.cur || ''); return true; }
+  if (act === 'exit') { const U = ST.U; saveStudyPos(); ST = null; Q = null; location.hash = '#learn/' + U; return true; }
   const s = ST.steps[ST.i];
   if (s.t === 'quiz' || s.t === 'test' || s.t === 'ex') {
     if (act === 'pass') { passLesson(); return true; }
