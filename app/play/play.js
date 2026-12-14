@@ -120,26 +120,52 @@
   const learnGame = () => { if (window.LearnPlay) LearnPlay.game(G, whoPly); };
   learnGame();
 
+  /* ---------- the clock (U132, U231): base minutes + increment seconds; whoever runs out of time loses ---------- */
+  const TC = { none: null, '1+0': [60, 0], '3+2': [180, 2], '5+0': [300, 0], '10+0': [600, 0], '15+10': [900, 10] };
+  const mkClock = () => { const t = TC[D.set.tc || 'none']; return t ? { w: t[0] * 1000, b: t[0] * 1000, inc: t[1] * 1000, since: null, tc: D.set.tc } : null; };
+  const left = c => { const k = G && G.clock; if (!k) return null; return k[c] - (k.since != null && ch.turn() === c && !G.result ? Date.now() - k.since : 0); };
+  const clockStart = () => { const k = G && G.clock; if (k && !G.result && k.since == null) k.since = Date.now(); };
+  const clockStop = () => { const k = G && G.clock; if (!k || k.since == null) return; k[ch.turn()] -= Date.now() - k.since; k.since = null; };
+  const fmtClock = ms => { ms = Math.max(0, ms); if (ms < 20000) return (ms / 1000).toFixed(1); const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+  if (G && G.clock && G.clock.since != null) G.clock.since = Date.now();     // the app was closed: the clock does not run while it is
+  function flag(c) {                                  // c ran out of time; the other side wins if it can still mate
+    const o = c === 'w' ? 'b' : 'w', bd = ch.board().flat().filter(p => p && p.color === o && p.type !== 'k');
+    const canMate = bd.some(p => 'pqr'.includes(p.type)) || bd.length >= 2;
+    G.clock[c] = 0; G.clock.since = null;
+    finish(canMate ? (o === 'w' ? '1-0' : '0-1') : '1/2-1/2', canMate ? `${c === 'w' ? 'White' : 'Black'} lost on time` : 'time ran out, but the other side cannot mate');
+    draw();
+  }
+  setInterval(() => {
+    if (!G || !G.clock || G.result || view !== 'game') return;
+    for (const c of ['w', 'b']) { const el = document.querySelector(`[data-clk="${c}"]`); if (el) { const l = left(c); el.textContent = fmtClock(l); el.classList.toggle('low', l < 20000); } }
+    if (G.clock.since != null && left(ch.turn()) <= 0) flag(ch.turn());
+  }, 200);
+  const clockHTML = () => `<p class="small ptch"><b>⏱ Clock</b> <span class="muted">${D.set.tc && D.set.tc !== 'none' ? 'minutes + seconds added per move' : 'no clock'}</span></p>
+    <div class="seg ptc">${[['none', 'None'], ['1+0', '1+0'], ['3+2', '3+2'], ['5+0', '5+0'], ['10+0', '10+0'], ['15+10', '15+10']].map(([k, t]) => `<button class="${(D.set.tc || 'none') === k ? 'on' : ''}" data-ptc="${k}">${t}</button>`).join('')}</div>`;
+
   function newGame() {
     const id = D.set.eng, s = Object.assign({}, strength(id));
     let color = D.set.color; if (color === 'r') color = Math.random() < 0.5 ? 'w' : 'b';
     const oppElo = E(id).eloOf(s);
     G = D.game = { eng: id, s, color, moves: [], fens: [START], flip: false, undos: 0, result: null, why: '',
-      rated: oppElo != null, oppElo, start: Date.now() };
+      rated: oppElo != null, oppElo, start: Date.now(), clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
-    rebuild(); saveP(); learnGame(); view = 'game'; draw(); think();
+    rebuild(); if (myTurn()) clockStart(); saveP(); learnGame(); view = 'game'; draw(); think();
   }
   function newCvc() {
     const sides = {}; for (const c of ['w', 'b']) sides[c] = { eng: D.set.cvc[c].eng, s: Object.assign({}, sideStrength(c)) };
     G = D.game = { mode: 'cvc', sides, color: 'w', moves: [], fens: [START], flip: false, undos: 0, result: null, why: '', rated: false, oppElo: null,
-      start: Date.now(), paused: false, speed: D.set.speed || 'normal' };
+      start: Date.now(), paused: false, speed: D.set.speed || 'normal', clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
     rebuild(); saveP(); learnGame(); view = 'game'; draw(); think();
   }
 
   function play(uci, byEngine) {
+    const mover = ch.turn();
+    if (G.clock && left(mover) <= 0) { flag(mover); return null; }
     const m = ch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
     if (!m) return null;
+    if (G.clock) { const k = G.clock; if (k.since != null) k[mover] -= Date.now() - k.since; k[mover] += k.inc; k.since = null; }
     G.moves.push(m.from + m.to + (m.promotion || ''));
     G.fens.push(ch.fen());
     sel = promo = null;
@@ -148,6 +174,7 @@
     if (window.LearnPlay) LearnPlay.moved();
     if (cvc()) { if (!G.result && !G.paused) { const g = G, t = tok; setTimeout(() => { if (G === g && t === tok) think(); }, SPEED[G.speed] || 700); } }
     else if (!byEngine) think();
+    else clockStart();                                  // your clock runs from the moment the engine has moved
     return m;
   }
 
@@ -163,6 +190,7 @@
   }
 
   function finish(result, why) {
+    clockStop();
     G.result = result; G.why = why; tok++; thinking = false;
     if (cvc()) {                                          // computer vs computer: no rating and no XP, just the record
       if (window.Board) setTimeout(() => Board.sound(result === '1/2-1/2' ? 'stale' : 'win'), 500);
@@ -210,16 +238,17 @@
       thinking = true; draw(); await LearnPlay.idle(); thinking = false;
       if (my !== tok || !engTurn()) { draw(); return; }
     }
-    thinking = true; engErr = null; draw();
+    thinking = true; engErr = null; clockStart(); draw();
     const t0 = performance.now();
     let r;
     try {
       const o = eng.opts(pl.s, G);
       if (pl.eng === 'adam' && window.LearnPlay && LearnPlay.on) { o.trace = true; o.all = true; }   // the thinking itself, for Learn while playing
+      if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
     } catch (e) {
       if (my !== tok) return;
-      thinking = false;
+      thinking = false; clockStop();
       if (e.code === 'NEEDS_DOWNLOAD') {
         const ok = window.EngineUI ? await EngineUI.askDownload(pl.eng) : false;
         if (my !== tok) return;
@@ -267,11 +296,12 @@
 
   function undo() {
     if (!G || G.result || !G.moves.length || cvc()) return;
-    tok++; thinking = false; engErr = null;
+    tok++; thinking = false; engErr = null; clockStop();
     // take back the engine's reply too, so it is your move again
     const n = ch.turn() === G.color ? 2 : 1;
     for (let i = 0; i < n && G.moves.length; i++) { G.moves.pop(); G.fens.pop(); }
-    G.undos++; sel = promo = null; rebuild(); saveP(); draw();
+    G.undos++; sel = promo = null; rebuild(); saveP();
+    if (ch.turn() === G.color) clockStart(); draw();
     think();                                       // you play Black and undid to the start: the engine moves again
   }
 
@@ -326,7 +356,8 @@
     const turn = !G.result && ch.turn() === color;
     const st = isEng && thinking ? '<span class="pthink">thinking<i>.</i><i>.</i><i>.</i></span>'
       : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s</span>` : '';
-    return `<div class="pbar ${turn ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b><small>${escp(sub)}</small></div>${st}<div class="pmat">${material(color)}</div></div>`;
+    const l = G.clock ? left(color) : null, clk = G.clock ? `<span class="pclk ${turn && G.clock.since != null ? 'run' : ''} ${l < 20000 ? 'low' : ''}" data-clk="${color}">${fmtClock(l)}</span>` : '';
+    return `<div class="pbar ${turn ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b><small>${escp(sub)}</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
   }
 
   function statusText() {
@@ -473,6 +504,7 @@
       ${cvcSideHTML('w')}${cvcSideHTML('b')}
       <section class="card"><div class="chead"><h2>▶ Watch</h2></div>
         <div class="seg three pspeed">${[['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${(D.set.speed || 'normal') === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>
+        ${clockHTML()}
         ${learnToggleHTML()}
         <button class="btn main wide pstart" data-pa="start">▶ Start the game</button>
         <p class="muted small center">No rating and no XP: the computers play each other.</p>
@@ -496,6 +528,7 @@
       <section class="card"><div class="chead"><h2>💪 Strength</h2><span>${escp(e.level(strength(id)))}</span></div>${strengthHTML(id)}</section>
       <section class="card"><div class="chead"><h2>♟ Your colour</h2></div>
         <div class="seg three">${[['w', '♔ White'], ['r', '🎲 Random'], ['b', '♚ Black']].map(([c, t]) => `<button class="${D.set.color === c ? 'on' : ''}" data-pcol="${c}">${t}</button>`).join('')}</div>
+        ${clockHTML()}
         ${learnToggleHTML()}
         <button class="btn main wide pstart" data-pa="start">▶ Start game</button>
         ${inf[id] && !inf[id].cached ? `<p class="muted small center">${escp(e.name)} needs a one-time download of about ${inf[id].mb} MB first.</p>` : ''}
@@ -541,7 +574,7 @@
       if (D.set.mode === 'cvc') newCvc(); else newGame();
     }
     else if (a === 'learn') { if (window.LearnPlay) { LearnPlay.on = !LearnPlay.on; draw(); if (LearnPlay.on) { LearnPlay.moved(); const l = document.getElementById('lp'); if (l) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } }
-    else if (a === 'pause') { G.paused = !G.paused; saveP(); tok++; thinking = false; draw(); if (!G.paused) think(); }
+    else if (a === 'pause') { if (!G.paused) clockStop(); G.paused = !G.paused; saveP(); tok++; thinking = false; draw(); if (!G.paused) think(); }
     else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = false; draw(); if (cvc()) think(); }
     else if (a === 'setup') { view = 'setup'; D.set.mode = cvc() ? 'cvc' : 'human'; cachedInfo = null; draw(); }
     else if (a === 'again') {
@@ -579,6 +612,7 @@
     const lv = e.target.closest('[data-plevel]'); if (lv) { strengthOf(sd).level = +lv.dataset.plevel; saveP(); draw(); return; }
     const se = e.target.closest('[data-pseng]'); if (se && sd) { D.set.cvc[sd].eng = se.dataset.pseng; saveP(); draw(); return; }
     const ms = e.target.closest('[data-pmodesel]'); if (ms) { D.set.mode = ms.dataset.pmodesel; saveP(); draw(); return; }
+    const tcb = e.target.closest('[data-ptc]'); if (tcb) { D.set.tc = tcb.dataset.ptc; saveP(); draw(); return; }
     const sp = e.target.closest('[data-pspeed]'); if (sp) { D.set.speed = sp.dataset.pspeed; if (G && cvc() && view === 'game') G.speed = D.set.speed; saveP(); draw(); return; }
   }
   function onInput(e) {

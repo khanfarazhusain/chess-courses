@@ -7,19 +7,19 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | Phase file | full | partial | calc | human | example | lines |
 |---|---|---|---|---|---|---|
 | 0-before-the-game | 0 | 18 | 0 | 2 | 0 | 20 |
-| 1-every-move | 420 | 37 | 303 | 106 | 29 | 895 |
+| 1-every-move | 420 | 294 | 51 | 101 | 29 | 895 |
 | 2-opening | 167 | 22 | 3 | 0 | 56 | 248 |
-| 3-middlegame | 403 | 145 | 51 | 105 | 158 | 862 |
+| 3-middlegame | 418 | 204 | 51 | 35 | 154 | 862 |
 | 4-endgame | 138 | 51 | 37 | 52 | 5 | 283 |
 | 5-after-the-game | 0 | 4 | 0 | 0 | 13 | 17 |
-| **all** | **1128** | **277** | **394** | **265** | **261** | **2325** |
+| **all** | **1143** | **593** | **142** | **190** | **257** | **2325** |
 
 ## By lesson
 
 | Lesson | Phase | Rule lines | Status | Adam's checks | Note |
 |---|---|---|---|---|---|
 | U002 | 0-before-the-game | 2 | human | - | how the course is built: no move to make |
-| U113 | 0-before-the-game | 4 | partial | O3 BG1 | no opening book: Adam opens by the rules (a central first move); tabiyas and repertoire are memory, not rules |
+| U113 | 0-before-the-game | 4 | partial | O19 O3 BG1 | the opening book: the lines the course quotes (adam-book.js), played only when the calculation keeps them; what a draw is worth and surprise choices are human |
 | U232 | 0-before-the-game | 10 | partial | MODE | the hat is chosen from the one-word verdict (convert, squeeze, imbalance, defend); style talk itself is not mechanized |
 | U233 | 0-before-the-game | 4 | partial | BG1 | plays every game for a win (a repetition counts as a small minus when not worse); sleep, nerves and opponent study are human |
 | U003 | 1-every-move | 2 | full | LEGAL | legal moves, check and mate come from chess.js |
@@ -37,76 +37,76 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U024 | 1-every-move | 5 | full | L1 L7 |  |
 | U025 | 1-every-move | 5 | full | L4 |  |
 | U026 | 1-every-move | 5 | full | L3 L4 L6 |  |
-| U027 | 1-every-move | 22 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U028 | 1-every-move | 24 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U029 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U030 | 1-every-move | 20 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U031 | 1-every-move | 40 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
+| U027 | 1-every-move | 22 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U028 | 1-every-move | 24 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U029 | 1-every-move | 1 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U030 | 1-every-move | 20 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U031 | 1-every-move | 40 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
 | U032 | 1-every-move | 20 | full | SEE L2 | a pinned piece defends nothing: pinned pieces are left out of the exchange count |
-| U033 | 1-every-move | 8 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U034 | 1-every-move | 23 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U035 | 1-every-move | 6 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U036 | 1-every-move | 10 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U037 | 1-every-move | 20 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U038 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U039 | 1-every-move | 3 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U040 | 1-every-move | 5 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U041 | 1-every-move | 3 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U042 | 1-every-move | 4 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
+| U033 | 1-every-move | 8 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
+| U034 | 1-every-move | 23 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U035 | 1-every-move | 6 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U036 | 1-every-move | 10 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U037 | 1-every-move | 20 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U038 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
+| U039 | 1-every-move | 3 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U040 | 1-every-move | 5 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U041 | 1-every-move | 3 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U042 | 1-every-move | 4 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
 | U043 | 1-every-move | 5 | partial | L5 L6 | interference is one of the five spices of step 5 |
-| U044 | 1-every-move | 4 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U045 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U046 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U047 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U048 | 1-every-move | 3 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U049 | 1-every-move | 3 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U050 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U051 | 1-every-move | 9 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
-| U052 | 1-every-move | 10 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
+| U044 | 1-every-move | 4 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
+| U045 | 1-every-move | 1 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U046 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
+| U047 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
+| U048 | 1-every-move | 3 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U049 | 1-every-move | 3 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U050 | 1-every-move | 1 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
+| U051 | 1-every-move | 9 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
+| U052 | 1-every-move | 10 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
 | U053 | 1-every-move | 8 | full | E12 LEGAL |  |
-| U054 | 1-every-move | 10 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
+| U054 | 1-every-move | 10 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
 | U055 | 1-every-move | 7 | partial | E14 E7 | zugzwang: waiting moves and the opposition in pawn endings |
-| U056 | 1-every-move | 8 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
+| U056 | 1-every-move | 8 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; this one is not named |
 | U057 | 1-every-move | 6 | partial | E11 BG1 E13 | stalemate tricks and perpetual check: a draw scores 0, so a worse Adam heads for it and a better Adam avoids it |
-| U058 | 1-every-move | 12 | calc | L4 L6 | the motif is found when the forcing calculation wins material or mates; Adam does not name the motif |
+| U058 | 1-every-move | 12 | partial | X1 MOTIF L4 L6 | named on the board (adam-motifs.js) and given a small bonus when the move creates it; decoy, deflection and the quiet move are named from the calculated line; found only within the calculation depth |
 | U059 | 1-every-move | 13 | partial | L5 L6 | the lock spice counts the king's flight squares; the net itself by calculation |
-| U060 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U061 | 1-every-move | 6 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U062 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U063 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U064 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U065 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U066 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U067 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U068 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U069 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U070 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U071 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U072 | 1-every-move | 3 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U073 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U074 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U075 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U076 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U077 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U078 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U079 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U080 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U081 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U082 | 1-every-move | 3 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U083 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U084 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U085 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U086 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U087 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U088 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U089 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U090 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U091 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U092 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U093 | 1-every-move | 2 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U094 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U095 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
-| U096 | 1-every-move | 1 | calc | L4 L6 | mating patterns: every check is a candidate and mates within the calculation depth are found; patterns are not named |
+| U060 | 1-every-move | 2 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U061 | 1-every-move | 6 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U062 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U063 | 1-every-move | 2 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U064 | 1-every-move | 2 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U065 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U066 | 1-every-move | 2 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U067 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U068 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U069 | 1-every-move | 2 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U070 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U071 | 1-every-move | 2 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U072 | 1-every-move | 3 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U073 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U074 | 1-every-move | 2 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U075 | 1-every-move | 2 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U076 | 1-every-move | 2 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U077 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U078 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U079 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U080 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U081 | 1-every-move | 2 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U082 | 1-every-move | 3 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U083 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U084 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U085 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U086 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U087 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U088 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U089 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U090 | 1-every-move | 2 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U091 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U092 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U093 | 1-every-move | 2 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
+| U094 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U095 | 1-every-move | 1 | partial | MATE L4 L6 | the mate is found within the calculation depth and named by its pattern (adam-motifs.js), also at the end of a calculated line |
+| U096 | 1-every-move | 1 | calc | L4 L6 | mating patterns: mates within the calculation depth are found; this pattern is reported as a mating net, not by its own name |
 | U116 | 1-every-move | 9 | full | L6 | calculate to a quiet position, judge in one word (winning, better, equal, worse, losing) |
 | U117 | 1-every-move | 7 | full | L6 | calculate to a quiet position, judge in one word (winning, better, equal, worse, losing) |
 | U118 | 1-every-move | 5 | full | KM COL | key moments get deeper calculation; irreversible trades are judged by the transition rules |
@@ -123,7 +123,7 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U129 | 1-every-move | 8 | full | L3 |  |
 | U130 | 1-every-move | 3 | full | L3 |  |
 | U131 | 1-every-move | 6 | full | L6 L7 | every one of his replies is listed and the best one assumed |
-| U132 | 1-every-move | 3 | partial | LEVELS | there is no clock in the app's games: the depth is set by Adam's level |
+| U132 | 1-every-move | 3 | partial | CLOCK LEVELS X2 | with a clock, Adam lowers its level as its time runs down (under 60, 30 and 15 seconds); without a clock its level sets the depth |
 | U133 | 1-every-move | 2 | partial | COL | calculation serves the plan through the room's rules choosing among safe moves |
 | U134 | 1-every-move | 1 | partial | REVIEW | Adam.review shows the step of the loop that failed |
 | U135 | 1-every-move | 2 | full | L6 | every candidate is calculated, not only the first good one |
@@ -134,7 +134,7 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U228 | 1-every-move | 16 | full | PHASE | three rooms: the room is found by condition every move |
 | U229 | 1-every-move | 17 | full | L1 L2 L3 L4 L5 L6 L7 L8 |  |
 | U230 | 1-every-move | 6 | full | COL | tactics first (a move that loses material is never kept for a rule), then king safety, initiative, endgame, static rules; the move that asks more breaks ties |
-| U231 | 1-every-move | 5 | human | - | the clock: the app's games have no clock |
+| U231 | 1-every-move | 5 | partial | CLOCK X2 | time controls in Play; in time trouble Adam plays the safe move, trades when ahead and does not sacrifice; the psychology of time trouble is human |
 | U011 | 2-opening | 1 | full | O1 LEGAL |  |
 | U097 | 2-opening | 16 | partial | O1 O3 O4 | principles first: the opening rules; the study advice is human |
 | U098 | 2-opening | 16 | full | O1 O3 O4 PHASE |  |
@@ -160,11 +160,11 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U143 | 3-middlegame | 4 | full | M12 J-pair |  |
 | U144 | 3-middlegame | 10 | full | M12 J-pair |  |
 | U145 | 3-middlegame | 22 | full | M13 E10 J-badbishop |  |
-| U146 | 3-middlegame | 10 | partial | O17 J-badbishop | colour complexes: only through bishop trades and pawns on the bishop's colour |
+| U146 | 3-middlegame | 10 | partial | M33 O17 J-badbishop | colour complexes: when he has lost a bishop, Adam uses that colour round his king and keeps the bishop that rules it |
 | U147 | 3-middlegame | 5 | partial | T2 J-drawish |  |
 | U148 | 3-middlegame | 9 | full | M14 J-rooks |  |
 | U149 | 3-middlegame | 4 | full | M14 J-rooks |  |
-| U150 | 3-middlegame | 5 | partial | M14 | rook lifts are not a named check |
+| U150 | 3-middlegame | 5 | full | M28 M14 S2 | the rook lift to the third or fourth rank that can swing to his king |
 | U151 | 3-middlegame | 10 | full | M15 |  |
 | U152 | 3-middlegame | 15 | full | M16 |  |
 | U153 | 3-middlegame | 9 | full | M17 |  |
@@ -184,62 +184,62 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U167 | 3-middlegame | 5 | full | M20 J-pawns |  |
 | U168 | 3-middlegame | 26 | full | M21 E3 J-passers |  |
 | U169 | 3-middlegame | 1 | full | M21 E3 J-passers |  |
-| U170 | 3-middlegame | 14 | partial | M22 | breaks and levers are checked; the minority attack and the chain direction are not named |
-| U171 | 3-middlegame | 7 | partial | M22 | breaks and levers are checked; the minority attack and the chain direction are not named |
-| U172 | 3-middlegame | 15 | partial | M22 | breaks and levers are checked; the minority attack and the chain direction are not named |
-| U173 | 3-middlegame | 23 | partial | M7 O2 | open or closed centre only through king safety and flank-attack rules |
-| U174 | 3-middlegame | 18 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
-| U175 | 3-middlegame | 30 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
-| U176 | 3-middlegame | 20 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
-| U177 | 3-middlegame | 16 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
-| U178 | 3-middlegame | 12 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
-| U179 | 3-middlegame | 10 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
-| U180 | 3-middlegame | 4 | human | - | named structures and their plans: not mechanized beyond the general pawn and piece rules |
+| U170 | 3-middlegame | 14 | partial | M22 M31 PLAN | breaks, the minority attack and the wing the chain points at; the base of his chain is named in the plan |
+| U171 | 3-middlegame | 7 | partial | M22 M31 PLAN | breaks, the minority attack and the wing the chain points at; the base of his chain is named in the plan |
+| U172 | 3-middlegame | 15 | partial | M22 M31 PLAN | breaks, the minority attack and the wing the chain points at; the base of his chain is named in the plan |
+| U173 | 3-middlegame | 23 | partial | M32 M7 O2 | the centre is classified (open, closed, semi-open, semi-closed, fluid) and steers trades and wing play |
+| U174 | 3-middlegame | 18 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
+| U175 | 3-middlegame | 30 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
+| U176 | 3-middlegame | 20 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
+| U177 | 3-middlegame | 16 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
+| U178 | 3-middlegame | 12 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
+| U179 | 3-middlegame | 10 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
+| U180 | 3-middlegame | 4 | partial | S1 S2 S3 S4 S5 S6 S7 | the structure is recognised from the pawns (either colour) and its main breaks and piece squares get a bonus; the game-specific lessons stay examples |
 | U181 | 3-middlegame | 16 | full | M2 |  |
 | U182 | 3-middlegame | 35 | full | M2 M6 M9 |  |
 | U183 | 3-middlegame | 4 | full | M4 |  |
 | U184 | 3-middlegame | 3 | full | M3 |  |
 | U185 | 3-middlegame | 42 | calc | M2 L6 | attacks on g7/h7, the Greek gift, the diagonal of death, the king hunt and sacrifices: found by calculation and the focal-square count |
 | U186 | 3-middlegame | 2 | calc | M2 L6 | attacks on g7/h7, the Greek gift, the diagonal of death, the king hunt and sacrifices: found by calculation and the focal-square count |
-| U187 | 3-middlegame | 8 | partial | J-king M2 | the pawn shield is part of the king-safety judgement |
+| U187 | 3-middlegame | 8 | full | M30 J-king M2 | captures and levers against the pawns in front of his castled king |
 | U188 | 3-middlegame | 4 | calc | M2 L6 | attacks on g7/h7, the Greek gift, the diagonal of death, the king hunt and sacrifices: found by calculation and the focal-square count |
-| U189 | 3-middlegame | 2 | partial | M14 | batteries: doubling on a file |
+| U189 | 3-middlegame | 2 | full | M29 M14 | batteries on files and the Alekhine gun; queen and bishop at his king |
 | U190 | 3-middlegame | 11 | full | M5 M2 |  |
 | U191 | 3-middlegame | 4 | full | M5 M2 |  |
 | U192 | 3-middlegame | 5 | calc | M2 L6 | attacks on g7/h7, the Greek gift, the diagonal of death, the king hunt and sacrifices: found by calculation and the focal-square count |
 | U193 | 3-middlegame | 6 | calc | M2 L6 | attacks on g7/h7, the Greek gift, the diagonal of death, the king hunt and sacrifices: found by calculation and the focal-square count |
 | U194 | 3-middlegame | 4 | calc | M2 L6 | attacks on g7/h7, the Greek gift, the diagonal of death, the king hunt and sacrifices: found by calculation and the focal-square count |
 | U195 | 3-middlegame | 3 | full | M7 |  |
-| U196 | 3-middlegame | 7 | partial | E13 MODE M23 | defending worse positions: activity and refusing trades; the -1.5 to -3.0 fortress band is not measured |
+| U196 | 3-middlegame | 7 | partial | E20 E13 MODE M23 | the -1.5 to -3.0 fortress band is measured: keep it closed, keep pawns, keep pieces protected (endgame room) |
 | U197 | 3-middlegame | 3 | full | M8 |  |
-| U198 | 3-middlegame | 15 | partial | MODE | the plan is the room's rules plus the verdict; a written three-move plan is not mechanized |
+| U198 | 3-middlegame | 15 | partial | PLAN M34 MODE | a written three-move plan every move (worst piece, pawn break, target) whose moves get a bonus |
 | U199 | 3-middlegame | 4 | full | M10 M25 |  |
-| U200 | 3-middlegame | 13 | partial | M19 M23 MODE | small edges and model plans: only through the general rules; Botvinnik, Rubinstein and Kramnik plans are not named |
-| U201 | 3-middlegame | 10 | partial | M19 M23 MODE | small edges and model plans: only through the general rules; Botvinnik, Rubinstein and Kramnik plans are not named |
-| U202 | 3-middlegame | 21 | partial | M19 M23 MODE | small edges and model plans: only through the general rules; Botvinnik, Rubinstein and Kramnik plans are not named |
-| U203 | 3-middlegame | 61 | partial | M19 M23 MODE | small edges and model plans: only through the general rules; Botvinnik, Rubinstein and Kramnik plans are not named |
-| U204 | 3-middlegame | 22 | partial | M19 M23 MODE | small edges and model plans: only through the general rules; Botvinnik, Rubinstein and Kramnik plans are not named |
+| U200 | 3-middlegame | 13 | partial | M19 M23 MODE | small edges: only through the general rules |
+| U201 | 3-middlegame | 10 | partial | M19 M23 MODE | small edges: only through the general rules |
+| U202 | 3-middlegame | 21 | partial | M19 M23 MODE | small edges: only through the general rules |
+| U203 | 3-middlegame | 61 | partial | M35 M33 E21 E4 | the Botvinnik setup (knight to d5, f4), the wing majority that makes a passer and the bishop without a counterpart; the rest are model games |
+| U204 | 3-middlegame | 22 | partial | M35 M33 E21 E4 | the Botvinnik setup (knight to d5, f4), the wing majority that makes a passer and the bishop without a counterpart; the rest are model games |
 | U005 | 4-endgame | 1 | full | E12 LEGAL |  |
 | U012 | 4-endgame | 1 | full | E11 L7 |  |
 | U013 | 4-endgame | 2 | full | E8 J-matedrive |  |
 | U014 | 4-endgame | 3 | full | E8 J-matedrive |  |
 | U015 | 4-endgame | 2 | full | E8 J-matedrive |  |
 | U016 | 4-endgame | 1 | full | E8 J-matedrive |  |
-| U017 | 4-endgame | 1 | partial | E8 J-matedrive | bishop and knight: Adam drives the king to the edge but does not know the W manoeuvre to the right corner |
+| U017 | 4-endgame | 1 | partial | E18 J-kbn E8 | bishop and knight: Adam drives the king toward the corner of the bishop's colour and searches every move against a bare king, but its depth is still too short to mate reliably within 50 moves |
 | U018 | 4-endgame | 3 | full | E7 J-kpk |  |
 | U205 | 4-endgame | 26 | full | PHASE J-passers |  |
 | U206 | 4-endgame | 32 | full | E1 E2 J-king |  |
 | U207 | 4-endgame | 20 | full | T1 T3 |  |
 | U208 | 4-endgame | 12 | full | E6 J-square |  |
 | U209 | 4-endgame | 7 | full | J-kpk E7 |  |
-| U210 | 4-endgame | 9 | partial | E14 E7 | triangulation and outflanking: only the opposition and waiting moves are named |
-| U211 | 4-endgame | 28 | partial | E14 E7 | triangulation and outflanking: only the opposition and waiting moves are named |
+| U210 | 4-endgame | 9 | partial | E19 E14 E7 | shouldering is named in pawn endings; triangulation is found only by calculation |
+| U211 | 4-endgame | 28 | partial | E19 E14 E7 | shouldering is named in pawn endings; triangulation is found only by calculation |
 | U212 | 4-endgame | 30 | calc | L6 J-square | breakthroughs and king races: by calculation and the square rule |
 | U213 | 4-endgame | 4 | calc | L6 | queen or knight against a pawn: by calculation |
 | U214 | 4-endgame | 2 | calc | L6 | queen or knight against a pawn: by calculation |
-| U215 | 4-endgame | 4 | partial | E15 | Philidor's third rank and Lucena's bridge rank are named; Vancura is not |
-| U216 | 4-endgame | 3 | partial | E15 | Philidor's third rank and Lucena's bridge rank are named; Vancura is not |
-| U217 | 4-endgame | 3 | partial | E15 | Philidor's third rank and Lucena's bridge rank are named; Vancura is not |
+| U215 | 4-endgame | 4 | partial | E15 E17 | Philidor's third rank, Lucena's bridge rank and the Vancura side attack on a rook pawn |
+| U216 | 4-endgame | 3 | partial | E15 E17 | Philidor's third rank, Lucena's bridge rank and the Vancura side attack on a rook pawn |
+| U217 | 4-endgame | 3 | partial | E15 E17 | Philidor's third rank, Lucena's bridge rank and the Vancura side attack on a rook pawn |
 | U218 | 4-endgame | 5 | full | E3 E4 E5 E9 |  |
 | U219 | 4-endgame | 1 | calc | E12 L6 | the Saavedra under-promotion is found by the stalemate check and calculation |
 | U220 | 4-endgame | 8 | full | J-drawish |  |
