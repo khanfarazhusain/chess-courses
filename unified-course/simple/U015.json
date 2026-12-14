@@ -1,0 +1,52 @@
+{
+  "id": "U015",
+  "secs": [
+    {"h": "The ladder: two heavy pieces mate alone", "pts": [
+      {"n": 1, "x": "Queen and rook, two queens or two rooks mate a lone king on their own. It is the easiest mate in chess; learn it first. Your king stays home."},
+      {"n": 2, "x": "The ladder (\"lawnmower\") drill:", "steps": [
+        "One piece cuts off a line: the rank in front of his king, from the side he cannot cross.",
+        "The other piece checks on the line his king is on. He can only step back one line.",
+        "Move the cutting piece one line closer and cut again. Each check takes a rank.",
+        "Repeat: two pieces on neighbouring lines walk down the board until mate on the edge."
+      ]},
+      {"n": 3, "x": "Keep both pieces protected all the time. This one rule makes the mate impossible to spoil; an unprotected heavy piece is the only way to draw.", "sub": [
+        "The checking piece is protected by the one holding the line, so his king can never take it.",
+        "If his king attacks the free piece, save it with a check by the other piece or move it far away.",
+        "Two rooks: a rook protecting the other cannot also check, so the free rook must go wide, not hug the king. (In one position Rb1?? loses the rook; Rd7 keeps everything.)"
+      ]},
+      {"n": 4, "x": "Finishing:", "sub": [
+        "You choose the edge he dies on (the same position can end on the a-file or the eighth rank): pick the one with fewer escape squares.",
+        "Already on the edge? Do not drive. Build the wall on the next line in, line up the two pieces and mate: one guards the escape squares, the other is the hunter.",
+        "Queen and rook near the edge: make the queen the hunter (she covers more escape squares); the rook covers the line behind her."
+      ]},
+      {"n": 5, "x": "Three cautions:", "sub": [
+        "Do not stalemate. The ladder can overshoot, so count his squares before the final move.",
+        "Stay inside the fifty moves.",
+        "Do not lose a heavy piece. If one goes, you are not lost: you are back to mating with one queen or one rook (same jobs: hunter, guard, helper)."
+      ]}
+    ]},
+    {"h": "The ladder in the middlegame", "pts": [
+      {"n": 6, "x": "The ladder also works in the middlegame. Make it a habit to look for two heavy pieces (two rooks, or rook and queen) near his king, lined up on the same rank or file.", "sub": [
+        "Use it when his king is in the open with nothing to block, your two heavy pieces are near him, and you need a safe technique.",
+        "Method: one piece on the rank in front of him, the second behind it; check, take the next rank, mate on the edge."
+      ]},
+      {"n": 7, "x": "Check his resources first. A queen check or a block can break the ladder; a ladder that ignores his checks is not a ladder.", "steps": [
+        "Look at his checks.",
+        "Count which of his pieces can block or take one of yours.",
+        "Calculate his best defence.",
+        "After the mate, confirm his replies (checks may be few). Check every check first: the forcing move shows the way."
+      ]},
+      {"n": 8, "x": "Making it work:", "sub": [
+        "Take the defensive pawn first (with check when you can): when his king is behind a pawn, that pawn guards the king's square.",
+        "Choose the right check: one leaves him a defensive square, another takes it away (when his queen guards a square, or his defence depends on one square).",
+        "Drive his queen to the edge where she cannot defend. Once his pieces no longer share the key square, the ladder runs.",
+        "His king may feel safe behind pawns. It is an illusion: rook and queen cut the ranks, one queen check on the edge starts the mate, a bishop covering the square the king needs makes it faster, and the rook mates on the edge."
+      ]},
+      {"n": 9, "x": "Limits: the ladder fails when his piece can block or take one of your two. A check that pushes his king toward safety is bad: choose the check that takes a square away."}
+    ]}
+  ],
+  "cover": {
+    "U015.p1": [["Q+R, two queens, two rooks mate lone king alone; easiest; recommended first; king stays home", 1], ["alternation/mowing: one cuts line in front from side he cannot cross, other checks on his line, he retreats one line, cutter moves up; each check takes a rank; second piece covers line", 2], ["ladder drill: cut with non-checking, check with other, after retreat cutter one line closer; neighbouring lines walking down", 2], ["pieces protect each other; checker defended by line-holder; king turns on free piece: check with other or move far", 3], ["two rooks: protecting rook cannot check; free rook wide; Rb1?? loses rook, Rd7 keeps", 3], ["keep both defended: mate unlosable; undefended major only way to draw", 3], ["choose the edge (a-file or eighth): fewer escape squares", 4], ["already on edge: do not drive; wall next line, line up, mate; guard + hunter", 4], ["Q+R near edge: queen hunter, covers more; rook line behind", 4], ["cautions: no stalemate, count before final, ladder can overshoot; fifty moves; do not lose a major, then back to one-piece mates not lost", 5], ["references L11-L15; hunter, guard, helper", "ref"]],
+    "U015.p2": [["works in middlegame; habit: two heavy pieces near king on same rank or file", 6], ["use when king in open no blockers, heavy pieces near, safe technique; one on rank in front, second behind, check, next rank, mate on edge", 6], ["queen check or block can break; ladder ignoring checks not a ladder; look at his checks, count blockers/takers, calculate best defence", 7], ["take defensive pawn first, with check; guards king's square when king behind pawn", 8], ["right check: one leaves defensive square, another takes it (queen guards square, defence depends on one square)", 8], ["drive queen to edge; pieces no longer share common square, ladder runs, two heavy pieces finish", 8], ["king safe behind pawns illusion; rook and queen cut ranks, queen check on edge starts, bishop covering square faster, rook mates on edge", 8], ["check every check first, forcing move shows the way; confirm replies after mate; checks may be few", 7], ["limits: fails when piece can block or take; check pushing king to safety bad; choose check taking square", 9], ["the lecture repeats this", "ref"]]
+  }
+}
