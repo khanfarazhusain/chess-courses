@@ -36,6 +36,13 @@ Engines.adam.review(moves, {color, level})               // after the game: the 
 
 Legal moves come from chess.js. Inside a calculation Adam moves the pieces on its own small 64-square board (`adam-core.js`): no castling, no en passant and only queen promotions inside a line, the way a player calculates in the head; the move it plays is always one of chess.js's legal moves.
 
+## Two ways to calculate
+
+In Play, "How Adam calculates" chooses the method of step 6 (Learn while playing uses the course method for the moves of other players by default):
+
+- **Deep (strongest, the default)**: every move and every answer, as deep as the time allows (`AdamSearch.analyse`).
+- **Course method**, exactly as the guide teaches it (`AdamSearch.analyseCourse`; guide 1.4-1.7 and section 2): the candidates are every check, every capture, every threat and **one** safe move (the safest quiet move, or the book's move when it is as safe: "intuition first", U136). For each candidate **all** his answers are listed and his best one is assumed (U131). After that the line continues only with **my forcing moves** (checks and captures: "calculate the most forcing", section 2), up to 1, 2, 3 or 4 of them by level (two or three, plus one more: U119, U132), and he always gets every answer. A line ends only at a **quiet position** (U121), never at the horizon. The candidates are then compared by their **one-word verdict** (winning, better, equal, worse, losing: "compare the words, not the moves", U121/U136); among the moves with the best word the room's rules and the judgement terms choose. The safety check applies as in Deep. It is weaker than Deep, but every line it shows is one a player could calculate at the board.
+
 ## Levels
 
 | Level | What it calculates |
@@ -59,6 +66,8 @@ Matches with `tools/match.js` (Adam level 3, 0.7 s per move; Stockfish 16 native
 | Stockfish Skill 3 | 16 | 2 W, 0 D, 14 L (13%) | 14 W, 1 D, 1 L (91%) | 26 → 9 | 4 → 0 |
 | Stockfish Skill 5 | 16 | 1 W, 1 D, 14 L (9%) | 8 W, 1 D, 7 L (53%) | 31 → 26 | 5 → 4 |
 | Stockfish UCI_Elo 1500 | 8 | | 7 W, 0 D, 1 L (88%) | | |
+
+**Course method** (level 3, 12 games each): Maia-3 1500 5 W, 3 D, 4 L (54%); Stockfish Skill 0 63%; Skill 3 46%; 0 illegal moves. It beats the old Adam (31% against Maia-3 1500) because he now always gets all his answers, but it stays well below Deep.
 
 Illegal moves: 0 in every match. The queen losses that remain are mating sacrifices that won, or a tactic deeper than Adam's calculation against the stronger settings, not a queen given away for compensation. Stockfish's Elo setting is calibrated at longer time controls and 8-16 games is a small sample (about ±15-25%), so these are not an Elo; Adam still has no measured rating and games against it do not change yours.
 

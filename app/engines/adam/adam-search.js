@@ -585,6 +585,138 @@
     return { line, mat };
   };
 
+
+  /* ---------- the course's own method (guide 1.4-1.7 and section 2), for the "Course method" option ----------
+     At the root: every check, every capture, every threat, then ONE safe move (U122). For each candidate, ALL his
+     answers are listed and the best one for him is assumed (U131). Inside a line I continue only with forcing moves
+     (checks and captures: "calculate the most forcing", section 2.4) or stop; he always gets every answer. The line
+     ends only at a quiet position (no capture left that wins something), never at the horizon (U121, U136), and the
+     depth is counted in my forcing moves: two or three, plus "one more move" (U119, U132). */
+  Searcher.prototype.courseNode = function (mine, alpha, beta, ply, me) {
+    const pos = this.pos, c = pos.stm;
+    if (ply < 159) this.pv[ply].length = 0;
+    if (ply > 0 && (pos.half >= 100 || this.isRep())) return 0;
+    this.nodes++; this.checkTime(); if (this.stop) return 0;
+    const check = pos.inCheck(c);
+    let ms, best = -INF;
+    if (c === me) {
+      if (!check) {
+        const stand = evaluate(pos);                                       // I may stop here: the position is judged
+        if (stand >= beta) return stand;
+        if (mine <= 0) return this.qs(alpha, beta, ply, 0);                // the end of the line: only captures until quiet
+        best = stand; if (stand > alpha) alpha = stand;
+        ms = this.order(pos.gen([], false, false), 0, Math.min(ply, 127)).filter(m => pos.b[mvTo(m)] || mvPromo(m) || mvFlag(m) === 2 || (() => { pos.make(m); const g = pos.inCheck(pos.stm); pos.unmake(); return g; })());
+      } else {
+        if (ply > 30) return this.qs(alpha, beta, ply, 0);
+        ms = this.order(pos.gen([], false, false), 0, Math.min(ply, 127));   // in check: every answer
+      }
+    } else {
+      if (mine < 0 || ply > 30) return this.qs(alpha, beta, ply, 0);     // past my last move of the line: only captures until quiet
+      ms = this.order(pos.gen([], false, false), 0, Math.min(ply, 127));       // his turn: ALL his answers (U131)
+    }
+    let legal = 0;
+    for (const m of ms) {
+      pos.make(m);
+      if (pos.inCheck(c)) { pos.unmake(); continue; }
+      legal++;
+      const v = -this.courseNode(c === me ? mine - 1 : mine, -beta, -alpha, ply + 1, me);
+      pos.unmake();
+      if (this.stop) return 0;
+      if (v > best) { best = v; if (v > alpha) { alpha = v; this.setPv(ply, m); if (v >= beta) break; } }
+    }
+    if (!legal && (c !== me || check)) {
+      if (!pos.legalMoves(false).length) return check ? -MATE + ply : 0;
+    }
+    return best;
+  };
+
+  function analyseCourse(fen, opts = {}) {
+    const t0 = Date.now();
+    const pos = new Pos(fen), me = pos.stm;
+    const rep = [];
+    for (const f of opts.history || []) { try { rep.push(new Pos(f).h1); } catch (e) { /* ignore */ } }
+    const S = new Searcher(pos, { deadline: t0 + (opts.timeMs || 400), nodes: opts.nodes || Infinity, rep });
+    const all = pos.legalMoves(true);
+    if (!all.length) return { best: null, value: pos.inCheck(me) ? -MATE : 0, depth: 0, nodes: 0, moves: [], method: 'course' };
+    // 1.4: checks, captures, threats, then one safe move
+    const myThreat = () => { let g = 0; for (const m of pos.legalMoves(false)) if (pos.b[mvTo(m)] || mvFlag(m) === 2) g = Math.max(g, seeMove(pos, m)); return g; };
+    const mateInOne = () => { for (const m of pos.legalMoves(false)) { pos.make(m); const mate = pos.inCheck(pos.stm) && !pos.legalMoves(false).length; pos.unmake(); if (mate) return true; } return false; };
+    pos.makeNull(); const threatBefore = myThreat(); pos.unmakeNull();
+    const cls = [];
+    for (const m of all) {
+      pos.make(m);
+      const check = pos.inCheck(pos.stm), cap = !!(pos.stack[pos.stack.length - 1].cap) || !!mvPromo(m);
+      let kind = check ? 'check' : cap ? 'capture' : null;
+      if (!kind) { pos.makeNull(); const thr = myThreat() > threatBefore + 50 || mateInOne(); pos.unmakeNull(); kind = thr ? 'threat' : 'safe'; }
+      pos.unmake();
+      cls.push({ m, kind });
+    }
+    // the one safe move: the eye's choice (U136 "intuition first"), checked against all his answers and the captures after them
+    let safe = null, safeV = -INF;
+    S.deadline = t0 + (opts.timeMs || 400) * 0.25;
+    for (const x of cls) if (x.kind === 'safe') {
+      if (S.stop && safe) break;
+      pos.make(x.m); let worst = INF;
+      for (const r of pos.legalMoves(false)) { pos.make(r); const v = S.qs(-INF, INF, 2, 0); pos.unmake(); if (v < worst) worst = v; if (worst <= safeV) break; }
+      pos.unmake();
+      if (worst === INF) worst = pos.inCheck(me) ? 0 : 0;
+      x.safeV = worst;
+      if (worst > safeV) { safeV = worst; safe = x; }
+    }
+    // the eye likes a move the course's book or the room's rules name (opts.prefer): it is the safe move when it is
+    // as safe as the best one (within 0.3 pawn)
+    for (const u of opts.prefer || []) { const x = cls.find(y => y.kind === 'safe' && uciOf(y.m) === u && y.safeV != null); if (x && x.safeV >= safeV - 30) { safe = x; break; } }
+    S.nodes = 0; S.stop = false;
+    const ORDER = { check: 0, capture: 1, threat: 2, safe: 3 };
+    const cands = cls.filter(x => x.kind !== 'safe' || x === safe).sort((p, q) => ORDER[p.kind] - ORDER[q.kind]);
+    const maxMine = opts.maxMine || 3, minMine = Math.min(opts.minMine || 1, maxMine);
+    let done = null, depthDone = 0;
+    for (let mine = 0; mine <= maxMine; mine++) {
+      // the first pass (his answers, then the captures) always finishes; the deeper ones stop at the clock
+      S.deadline = mine === 0 ? Infinity : t0 + (opts.timeMs || 400); S.maxNodes = mine === 0 ? 3e6 : Infinity; S.stop = false;
+      const res = new Map(); let bestV = -INF, bestM = 0, broke = false;
+      for (const x of cands) {                                            // the most forcing first (section 2.4)
+        pos.make(x.m);
+        let worst = INF, reply = 0, line = [];
+        const replies = [];
+        const rs = S.order(pos.gen([], false, false), 0, 1);
+        let n = 0;
+        if (pos.half >= 100 || rep.includes(pos.h1)) worst = 0;
+        else {
+          for (const r of rs) {
+            pos.make(r); if (pos.inCheck(pos.stm ^ 1)) { pos.unmake(); continue; }
+            n++;
+            const v = S.courseNode(mine, -INF, worst, 2, me);
+            const pvr = S.pv[2].slice();
+            pos.unmake();
+            if (S.stop) break;
+            replies.push({ uci: uciOf(r), v, bound: v >= worst });
+            if (v < worst) { worst = v; reply = r; line = pvr; }
+          }
+          if (!n) worst = pos.inCheck(pos.stm) ? MATE - 1 : 0;
+        }
+        pos.unmake();
+        if (S.stop && mine > 0) { broke = true; break; }
+        res.set(x.m, { v: worst, replies, pv: [x.m].concat(reply ? [reply] : [], line) });
+        if (worst > bestV) { bestV = worst; bestM = x.m; }
+      }
+      if (broke) break;
+      done = { res, best: bestM, value: bestV }; depthDone = mine;
+      if (S.stop) break;
+      if (Date.now() - t0 > (opts.timeMs || 400) * 0.45 && mine >= minMine) break;
+      void minMine;
+    }
+    const startMat = pos.material(me), moves = [];
+    for (const x of cls) {
+      const r = done && done.res.get(x.m);
+      if (!r) { moves.push({ uci: uciOf(x.m), m: x.m, v: -INF, exact: false, notCandidate: !cands.includes(x), kind: x.kind, pv: [uciOf(x.m)], leafMat: null, startMat, replies: [] }); continue; }
+      const pl = S.pvLine(x.m, r.pv.slice(1));
+      moves.push({ uci: uciOf(x.m), m: x.m, v: r.v, exact: true, kind: x.kind, pv: pl.line.map(uciOf), leafMat: pl.mat[me], startMat, replies: r.replies });
+    }
+    moves.sort((p, q) => q.v - p.v);
+    return { best: done ? uciOf(done.best) : uciOf(cands[0].m), value: done ? done.value : 0, depth: depthDone, nodes: S.nodes, ms: Date.now() - t0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
+  }
+
   /* ---------- the root: every candidate gets a value ---------- */
   function analyse(fen, opts = {}) {
     const t0 = Date.now();
@@ -674,7 +806,7 @@
     return evaluate(new Pos(fen + ' ' + stm + ' - - 0 1'));
   }
 
-  const API = { analyse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
+  const API = { analyse, analyseCourse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
     // material after a line of uci moves, for the safety check (colour c: 0 white, 1 black)
     lineMaterial(fen, ucis) { const pos = new Pos(fen); const c = pos.stm; let n = 0; for (const u of ucis) { const m = pos.legalMoves(true).find(x => uciOf(x) === u); if (!m) break; pos.make(m); n++; } return { mat: pos.material(c), plies: n }; },
   };
