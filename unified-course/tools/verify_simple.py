@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SIMPLE = ROOT / 'unified-course' / 'simple'
 COURSE = ROOT / 'app' / 'course'
 
-REF_RX = re.compile(r'\bC\d{1,2} L\d+[a-z]?\b|\b(?:course|courses|lesson|lessons) \d+\b|\bU\d{3}[a-z]?\b|\bcourse [IVX]+\b|`\[', re.I)
+REF_RX = re.compile(r'\bC\d{1,2} L\d+[a-z]?\b|\b(?-i:[GPKNL])\d{1,3}(?-i:[a-z])?\b|\bnotes? ids?\b|\b(?:course|courses|lesson|lessons) \d+\b|\bU\d{3}[a-z]?\b|\bcourse [IVX]+\b|`\[', re.I)
 MOVE_RX = re.compile(r'(?<![\w/])(?:\d+\.(?:\.\.)?\s?)?(?:\.\.\.)?((?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8]=[QRBN]|O-O-O|O-O|0-0-0|0-0)[+#]?)(?![\w])')
 SQ_RX = re.compile(r'(?<![\w/.-])([a-h][1-8])(?![\w])')
 NUM_RX = re.compile(r'(?<![\w.])(\d+(?:\.\d+)?)(?![\w])')
@@ -106,6 +106,8 @@ def check(U, errors):
             for k in p:
                 if k not in ('n', 'x', 'sub', 'steps'):
                     e(f'point {p.get("n")} has unknown key {k}')
+            if p.get('sub') and p.get('steps'):
+                e(f'point {p.get("n")} has both bullets and steps: use one')
             txt = point_text(p)
             if REF_RX.search(txt):
                 e(f'point {p["n"]} still holds a reference: {REF_RX.search(txt).group(0)!r}')

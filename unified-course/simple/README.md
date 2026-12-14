@@ -9,14 +9,16 @@ changed; examples and board walkthroughs are shown exactly as before.
 
 1. **Nothing is lost.** Every idea, rule, condition, exception, step, move, square, number and named phrase of
    every original point must be in the new points. When in doubt, keep it.
-2. **Pointwise.** A point is one idea: a short lead line (`x`), then, when needed, short bullets (`sub`) or
-   numbered steps (`steps`). Use `steps` for any procedure ("what to do at the board"), one action per step,
-   in order.
+2. **Pointwise.** A point is one topic: a short lead line (`x`), then short bullets (`sub`), one idea per
+   bullet, or numbered steps (`steps`). Use `steps` for any procedure ("what to do at the board"), one action
+   per step, in order. Use either `sub` or `steps` in a point, not both. Aim for 2 to 7 bullets in a point; a bullet is one or two short sentences.
 3. **Easy words.** Short sentences (aim for under 20 words), active voice, "you" and "he" (the opponent).
    Plain words: "stop" not "prevent", "use" not "exploit", "cash in" for "exploit a pin". Chess terms from the
    glossary stay (pin, fork, outpost, opposition...), because the course teaches them.
-4. **As few points as possible.** Merge points that say the same thing; drop repeated words, filler and
-   "story" sentences. Never merge away a condition or an exception.
+4. **As few points as possible.** Group bullets on the same topic under one point, and merge points that say
+   the same thing; drop repeated words, filler and "story" sentences. Never merge away a condition or an
+   exception. Fewer points means fewer review cards, so a lesson should usually have fewer (or no more)
+   points than before, each easier to read.
 5. **No references.** No course tags (`C5 L104`), no "course 8", "the course says", no lesson ids (`U032`),
    no "see lesson ...", no author or video names as sources. A named game whose moves are quoted becomes
    "In one game, ..." (the moves stay).

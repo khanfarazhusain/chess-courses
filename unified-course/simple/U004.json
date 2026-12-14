@@ -1,0 +1,50 @@
+{
+  "id": "U004",
+  "secs": [
+    {"h": "How the pawn moves", "pts": [
+      {"n": 1, "x": "Ranks are counted from your own side; square names never change.", "sub": [
+        "Your king starts on your 1st rank and your pawns on your 2nd, whether you are White or Black.",
+        "Square names never flip: your king is on e1 as White and on e8 as Black; h8 is h8 for both.",
+        "So a diagram with Black at the bottom reads one rank off. Trust the square name, not the rank count."
+      ]},
+      {"n": 2, "x": "How a pawn moves and captures:", "sub": [
+        "From its starting rank it may go one or two squares; after that, one square at a time, forever.",
+        "It moves straight forward and captures one square diagonally forward. Never straight ahead, never backwards.",
+        "A man right in front stops it completely: no one-square move, no two-square move, no capture. The pawn is blocked. (All pawns are free at the start; after 1.e4 e5 those two block each other and neither can be pushed again.)",
+        "Capturing is a choice: it attacks the two diagonal squares in front, and a man there may be taken or left."
+      ]},
+      {"n": 3, "x": "Capturing on a real board: first take the captured man off the board, then put your pawn on the empty square. Never drag your piece through the enemy man. Online the software does it and over the board nobody does it, so drill this habit once on a real board: no computer game teaches it."},
+      {"n": 4, "x": "Using pawns well:", "sub": [
+        "Count a pawn in squares, not moves: from its 2nd rank it is five moves from promotion, from the 4th two. That number makes it fast or slow.",
+        "To find a pawn move, ask two questions in order: can it move at all (what is in front)? Does it want to capture (what is diagonally in front)?",
+        "A blocked pawn is not a blunder by itself. Pawn chains are made of blocked pawns, and the square in front of a blocked pawn is a good home for a knight or bishop."
+      ]}
+    ]},
+    {"h": "Forward only: every pawn push is permanent", "pts": [
+      {"n": 5, "x": "A pawn can never go back, so every push is permanent. It either weakens squares or not, and there is no undo.", "sub": [
+        "Before you push, check what it weakens.",
+        "Do not push a pawn two squares past its neighbours if that makes a permanently weak square or a backward pawn behind it.",
+        "Ask three questions before a push: (1) which squares can a pawn never defend again? (2) did I make a backward pawn behind it? (3) can he put a piece on the weakened square?"
+      ]},
+      {"n": 6, "x": "Example: ...f5.", "sub": [
+        "Wrong when White can later put a knight on e5: e5 becomes White's for good, and nothing can kick the knight off because the f-pawn is gone.",
+        "Kept on f7, the pawn can kick that knight with ...f6 whenever you want. This option has value even if you never use it.",
+        "Right where the pawn belongs: the Dutch ...f5 with ...Nf6 and ...d6, when f6 is no outpost for White. Nothing is weakened for good: e5 can still be challenged, and a piece on g5 or h4 is chased with ...h6 or ...g6."
+      ]},
+      {"n": 7, "x": "Push pawns as a wave.", "sub": [
+        "Pawns side by side that advance together keep protecting each other.",
+        "Pawns that are not side by side (d5 and f5) break the harmony and leave the square between them weak for good.",
+        "Advancing all your pawns together is fine, as long as none is left behind and no square between them is given away."
+      ]},
+      {"n": 8, "x": "Limits of this rule:", "sub": [
+        "Pushing far is not wrong by itself. The case to avoid: c5 after a queenside chase that gives him a hole on d5.",
+        "The rule says: check what you give away for good. It does not say \"do not move pawns\".",
+        "If no enemy piece can reach the weak square in the foreseeable future, the weakness is only theory and the space you gained is real."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U004.p1": [["our king 1st rank, pawns 2nd, ranks counted from own side", 1], ["square names never flip: e1/e8, h8 for both", 1], ["Black-at-bottom diagram reads one rank off; trust the square name", 1], ["from starting rank one or two squares, then one at a time forever", 2], ["man in front stops it completely: no move, no capture; blocked; 1.e4 e5 block each other; all free at start", 2], ["moves straight, captures one diagonal forward, never straight/backwards", 2], ["capturing is a choice; attacks two diagonal squares; may take or leave", 2], ["real board: captured man leaves first, then pawn placed; never drag; online software does it; drill once, no computer game teaches it", 3], ["count pawn in squares: 2nd rank five moves, 4th two; fast or slow", 4], ["two questions in order: can it move (in front), does it want to capture (diagonal)", 4], ["blocked pawn not a blunder; makes chains; square in front good home for knight/bishop", 4], ["limit: P10 same rule in principle form; no contradiction; N14 id", "ref"]],
+    "U004.p2": [["pawn never goes back; every push permanent; weakens or not, no undo", 5], ["before pushing check what it weakens", 5], ["do not advance two squares past neighbours creating permanent weak square or backward pawn", 5], ["...f5 with Ne5 later is a mistake: e5 permanently White's, f-pawn gone", 6], ["kept on f7 can kick knight with ...f6; option has value even unused", 6], ["Dutch ...f5 with ...Nf6 and ...d6, f6 no outpost: nothing permanent; e5 can be challenged; piece on g5/h4 chased with ...h6/...g6", 6], ["three questions: squares never defended by pawn again; backward pawn behind; opponent piece on weakened square", 5], ["push as a wave: adjacent pawns support; non-adjacent (d5 and f5) leave square between weak; mass advance fine if none left behind and no square handed over", 7], ["limit: pushing far not wrong by itself; c5 after queenside chase giving hole on d5 is the case to avoid", 8], ["rule = check what you give away, not do not move pawns", 8], ["no enemy piece can reach the square in foreseeable future: weakness theoretical, space real", 8]]
+  }
+}

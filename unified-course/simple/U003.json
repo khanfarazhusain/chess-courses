@@ -1,0 +1,44 @@
+{
+  "id": "U003",
+  "secs": [
+    {"h": "The board and its names", "pts": [
+      {"n": 1, "x": "The board and the square names:", "sub": [
+        "8 x 8 squares, light and dark. On a real board the light square is at your bottom right.",
+        "Files = the eight columns, a to h. Ranks = the eight rows, 1 to 8.",
+        "A square's name = file letter + rank number: e1, f2, g6.",
+        "Diagonals run at 45 degrees and never change colour. The two long ones have eight squares; the shortest have two.",
+        "Use this grid in every lesson: when a rule names a square (d5, f7, h2), find it without counting from the corner."
+      ]},
+      {"n": 2, "x": "Wings, halves and the centre:", "sub": [
+        "Kingside = files e-h (where you castle). Queenside = files a-d. The same for both colours.",
+        "Up to the middle line is your defence area; past it is the attack area. \"Space\" is measured from this line.",
+        "Small centre: d4, e4, d5, e5. This is where the pawns belong.",
+        "Large centre: the twelve squares around it, from c3 to f6."
+      ]}
+    ]},
+    {"h": "The army, its values and the setup", "pts": [
+      {"n": 3, "x": "The army and its values:", "sub": [
+        "Each side has 1 king, 1 queen, 2 rooks, 2 bishops, 2 knights and 8 pawns.",
+        "Major pieces: queen and rooks. Minor pieces: bishops and knights. Pawns are pawns, not pieces (as in \"the major pieces are off\" or \"the pawns in front of your king\").",
+        "Values (\"the bank\"): pawn 1, bishop or knight 3, rook 5, queen 9. This count starts your judgement; it is not the final answer."
+      ]},
+      {"n": 4, "x": "Setting up the pieces:", "steps": [
+        "Light square at the bottom right.",
+        "White queen on a light square, black queen on a dark square.",
+        "King next to the queen.",
+        "A bishop next to each of them, as an advisor.",
+        "Rooks in the corners; knights on the squares left over.",
+        "The eight pawns in front."
+      ]},
+      {"n": 5, "x": "Turns and the real board:", "sub": [
+        "Two pieces never stand on one square.",
+        "White moves first; then you take turns, one move each, and you can never pass. So one turn = one move, and moving the same piece twice is a move another piece did not get.",
+        "The setup order matters only on a real board. Online the position is always right, so a wrong setup on a real board is the one beginner error online practice never corrects."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U003.p1": [["8x8, light and dark; light square bottom right on real board", 1], ["files a-h columns, ranks 1-8 rows; name = file letter + rank number (e1, f2, g6)", 1], ["diagonals 45 degrees, never change colour; long ones eight squares, shortest two", 1], ["kingside e-h where you castle, queenside a-d, same for both colours", 2], ["middle line: defence area / attack area; space measured against it", 2], ["small centre d4 e4 d5 e5 where pawns belong", 2], ["large centre twelve squares c3 to f6", 2], ["reading grid for every lesson: find named square (d5, f7, h2) without counting from corner", 1], ["reference ids G35, P1", "ref"]],
+    "U003.p2": [["1 king, 1 queen, 2 rooks, 2 bishops, 2 knights, 8 pawns", 3], ["major = queen, rooks; minor = bishops, knights; pawns are not pieces", 3], ["vocabulary: the major pieces are off, the pawns in front of your king", 3], ["bank: pawn 1, B/N 3, rook 5, queen 9; arithmetic starts judgement, not the answer", 3], ["setup order: light bottom right, white queen light, black queen dark, king beside queen, bishop beside each as advisor, rooks corners, knights left, eight pawns in front", 4], ["two pieces never on one square", 5], ["White first, alternate one move each, never pass; one turn = one move; second move with same piece is a move another piece did not get", 5], ["setup order matters only on real board; online always right; wrong physical setup is the one beginner error practice never corrects", 5], ["reference ids K30, P5, G33, G32; limit: nothing contradicts a notes id", "ref"]]
+  }
+}
