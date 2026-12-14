@@ -1,0 +1,105 @@
+{
+ "id": "U200",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "A small edge is kept by not trading it away",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **small edge** is kept by not trading it away: every exchange that leaves the weakness standing makes that weakness worth more.",
+      "The advantage is counted in the **moves the opponent cannot make**, not in material won, and the count is the same at move 12 as at move 26.",
+      "When the edge is clear, **trade into the ending that keeps it**: a small advantage with few pieces is easier to convert than a large one with many.",
+      "Trade pawns towards the side where your advantage is, not towards the side where his is."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The targets are the **pawns on the long diagonals**; the bishop looking along them is worth more than a knight that does not.",
+      "When his pawns stand on the colour of your bishop, keep that bishop and keep the diagonal open.",
+      "A knight on the fifth rank attacks two squares at once, and the opponent must spend a piece to watch both; count the squares attacked and the pieces needed to watch them.",
+      "A rook in front of its own pawns is the weakest piece on the board: it has no squares and becomes a target itself."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "When the opponent lifts a rook to the sixth, look for the pawn move attacking it, rather than the piece it is aimed at.",
+      "Limit: a small edge is permanent only if the opponent cannot change the structure; in one game Black's c5 and d5 pawns stayed for eleven moves while White improved every piece, and a single pawn move, even a bad-looking one, would have changed the count and given Black a new position to defend; standing still loses these games, not the first small concession."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The accumulator",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The **accumulator**: many improving moves in a row; none is a threat, all are gains.",
+      "Play the improving move when no forcing move exists; the opponent must answer it with something, and his something is usually worse.",
+      "Trade the bishop that has no future.",
+      "**Fix the pawn, then provoke the weakening push**: fix the target before attacking it.",
+      "A pawn that cannot move is worth more than one you can win."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Do not take the pawn if taking gives him activity; keep torturing the position.",
+      "**Change the blockader** when the first one is needed elsewhere, or when a better one arrives; let the old one go to the attack.",
+      "The same rook and knight that blockaded can finish the mate.",
+      "Open the file with a pawn sacrifice when the pieces are ready."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Limit: the accumulator needs the opponent to keep answering quietly; in one defence 23.Bd2! Nf5 24.Ne4 Qd4+ kept the defender in the game, in another 32.b5! instead of 32.hxg5 would have kept the edge small rather than winning, and every small move is good only while the position stays quiet."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The hat: take the small edge",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The **hat**: refuse the unclear line and take the small edge.",
+      "When two moves are equal, take the one that simplifies, then win the simpler game.",
+      "**Queens off with the better king** is a grind, not a draw.",
+      "In a wrong-coloured bishop ending, walk the king to f5 before pushing the pawn.",
+      "The **bishop pair** grinds one pawn at a time."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Target the pawn the bishop cannot defend: count the pawns he can attack and the pawns you can attack; the hat wins on the second number.",
+      "One bishop move can stop a passed pawn; keep a bishop move that does two jobs — one a5 bishop stopped the b-pawn and covered f1.",
+      "The extra bishop is never spent; the pawns are."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: the hat needs the ending to be better, not merely quieter; in one game 37.b6 would have drawn and the win existed only because White's king walked to f2 on move 37, and in another 7.Be3 8.0-0-0 (castles long, O-O-O) 9.Nd2 10.f3 would have kept a small edge for White, so simplification must be chosen by the side who benefits from it."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

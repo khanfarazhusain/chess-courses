@@ -1,0 +1,325 @@
+{
+ "id": "U097",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Principles before lines",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **principle** is a short rule that holds in many positions (in every opening), so it replaces memory of single positions; a memorised line holds only while that line occurs, and often never occurs.",
+      "Learn few rules and use them often; when choosing what to study, take the **principle** first.",
+      "A memorised move you cannot follow up is worth nothing; theory gives a small return to most players; a line you cannot explain is a line you cannot use."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "One idea learned from one opening raises your play in every opening you meet, because the board does not change.",
+      "The opening has three principles: **king safety**, **control of the central squares**, and **development of the pieces**. A move that serves none of them is a wasted move.",
+      "These three do not change with the first move; from 1.d4 the same priorities hold: king safety first, then central squares, then development."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "When your opponent plays a move you did not prepare, fall back on the three principles; when his move looks odd, ask which principle he has just ignored.",
+      "**King safety** is the aim because checkmate ends the game; **development** and **central control** are the tools that reach it.",
+      "Developed pieces make a shield around the king, prepare castling, and are ready to block or meet an attack."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Central control gives the choice of side: from the centre a piece reaches either wing in one or two moves (a piece on the fourth rank controls more squares than one at home).",
+      "Development gives central control, and central control makes the king safe: the three principles are one system.",
+      "One missing part costs the others: no development means no centre, and no centre means an unsafe king.",
+      "Judge the opening by all three measures together, and check all three before you choose a plan."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A good opening buys a good middlegame; a bad opening leaves a weakness you carry into the middlegame."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Using the three measures",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Count the developed pieces on each side, the central squares each side controls, and compare the two kings and the open lines to them.",
+      "When you cannot see a plan, count development and central squares first.",
+      "If your development is ahead, open the centre and aim at the king; an open centre is a road to both kings, and the better developed side uses it.",
+      "If his development is behind, keep the centre open and attack his king."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "If yours is behind, keep the centre closed and finish your pieces: a **king in the centre** needs a closed centre to be safe.",
+      "Opening the centre is wrong for the side behind in development even when that side has the safer king, because the open centre belongs to the better developed player and opening it hands the attack over.",
+      "If your king has no pawn cover, keep one piece at home as a guard."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Principle and concrete move",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A principle is a guide, not a rule, and not the position: the board in front of you decides, and two positions with the same name still differ.",
+      "**Tactics beat principles**: a check or an unprotected piece can be worth more than any developing move, and one check can be worth two developing moves.",
+      "Read the position before the rules: list the **forcing moves** (checks first, then captures, then attacks); if one wins material or mates, play it whatever the principle says; if none wins, apply the principles."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "When a principle move and a winning check are both available, play the check.",
+      "After each opponent move, ask what it left undefended.",
+      "**Castling** is a means to king safety: ask what makes the king safe, not whether you have castled; before castling from habit, check the diagonals to your king first.",
+      "Learn the reason behind each principle; the reason survives, the rule does not, so keep the reason and drop the rule."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Predictability** is a weakness: a player who always plays the same move can be prepared for and misses the moves the principle did not name.",
+      "When he plays the move you expected, look for the concrete answer to it; when you lose to a prepared line, change the move that was predictable.",
+      "Keep the number of principles you carry small, about three; more than five cannot be used in one game.",
+      "The opposite error is as common: a player who drops the principles and calculates at random loses to simple development."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The principles keep their place in quiet positions where no forcing move exists.",
+      "Principles do not replace counting; they choose the candidate, the count decides whether it is sound.",
+      "A winning move can be a principle move and also a sacrifice: in one example the winning 10.Nxb5 attacks the king and opens lines, but works only because the black pieces cannot come back in time; a player who copies it without counting loses a piece."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Choosing first moves and a sound position",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Morphy shows the tactical punishment of a broken principle; Capablanca shows the quiet build with no weakness; a player needs both models.",
+      "1.e4, 1.d4, and 1.c4 all fight for the centre, so pick a first move that takes a central square when you want an opening that lasts.",
+      "1.f4 also fights for the centre, but it weakens the e1-h4 diagonal for the whole game; count the diagonal it opens toward your king, so it is the riskier choice (though playable for a player who knows the positions it leads to)."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Choose your first moves by the structure you understand, not by fashion.",
+      "A **gambit** is not needed for a strong opening: the aim is a position you can play for 40 moves without risk.",
+      "Finish development without a pawn sacrifice you cannot explain; when tempted by a gambit you do not know, play the sound line.",
+      "A sound position with no weakness waits for the opponent's mistake, while an attack from a weak position fails first."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Ask \"where is my weakness\" before \"where is my attack\"; look for a weakness in your own position before you attack, then wait for his weakness and attack it.",
+      "A solid position still wins because the opponent must move too: with no weakness, improve a piece and wait; against a solid system, find the pawn move that makes him commit.",
+      "Check the diagonal to his king on every move, castled or not."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A sound position is not always the right one: when his king is open and your pieces are ready, a sharp move beats a safe one; a player who only improves pieces lets the moment pass."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Learning principles from games",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The fastest way to learn a principle is to watch it broken: choose games where one side breaks it and name the punishment.",
+      "Study a game, not a variation; the game shows the punishment too.",
+      "Before you study a line, name the principle each move serves.",
+      "Name the principle you do not yet understand and find a game where it is broken.",
+      "Play it over, stop at the first move that breaks the principle, and say the punishment: the file, diagonal, or square the move gave away."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Write the principle in one sentence on a card and keep it (one principle, one card, one sentence).",
+      "Play a game and mark every move that served no principle; count the moves in your last game that developed nothing.",
+      "When a game ends in 20 moves, find the first move that broke a principle.",
+      "Before buying an opening book, name the principle you are missing.",
+      "A **model game** shows the opening, the middlegame it creates, and the endgame it may reach; a memorised line shows only its own moves."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Most opening theory never appears in your games, so model games buy more.",
+      "Choose short games with one clear violation; the violation and punishment are the lesson.",
+      "Use the filter of a famous player and a game under about 25 moves (find them by player and move count in a database). A miniature teaches faster than a 60-move game.",
+      "Read why each move was played, not only what; read the game twice: once for the plan, once for the punishment."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The same method works in the endgame: a few recurring methods beat a mass of separate positions.",
+      "Enjoyment is part of the method: a game you like is a game you replay, and the replay is the training.",
+      "Method for model games: pick a model game under about 25 moves; cover the moves and guess each before looking; name the principle each move serves; write the idea or violation in one line (one line per game, not one page); replay from memory the next day; collect games by one player until his habits are familiar."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "With 30 minutes, play over one miniature, not ten pages of theory.",
+      "If you lose to the same opening, take two model games and copy the winner's plans.",
+      "If you cannot remember a line, keep the idea and drop the line.",
+      "For variety, take one idea from two different systems.",
+      "A model game teaches nothing if it turns on a blunder you will never meet; a game that ends in a trap teaches the trap, not the principle."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Choose games where the losing move is one you make yourself and the winner's play is a plan you can copy.",
+      "Morphy's games are the clearest place to see a principle broken and punished, because his opponents broke them often and he answered at once; for the open game, read Morphy, not a modern line.",
+      "Answer a wing attack in the centre: a central counter-thrust is faster than the attack it meets."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Give material for activity: an **exchange** is worth less than the centre and the open file while the opponent's pieces are passive; when you can win the exchange but lose the centre, refuse it.",
+      "Develop with a threat, which gains the time for the next piece; when your attack needs one more piece, find the check or threat that brings it in.",
+      "Finish at the king: the last moves aim at the escape squares, not the material.",
+      "Count the defenders before you count the material."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Learn Morphy's games in the order: violation, answer, mate (one game, one violation).",
+      "Mark the move where the loser stopped developing, find the winner's answer in the centre, count the pieces in attack and defence, replay without notes saying each reason aloud, sort the games by violation (early queen, too many pawn moves, greed), and take one violation into your own games to look for it in the opponent."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Morphy's opponents were amateurs, so his attacks are examples of punishment, not proofs; a modern defender does not allow the same finish.",
+      "Copying moves without reasons loses; use the games for the order of the ideas and check every line you copy.",
+      "One example teaches the rule; many teach the recognition.",
+      "Take several examples (three to five games where the principle decides) for each principle, from different openings, pawn structures, and players, or you learn one line instead of one idea."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Three games from three openings teach more than ten from one.",
+      "Vary the difficulty: an easy example fixes the pattern (it is not wasted) and a hard one shows how far it reaches, so put the easiest first.",
+      "When an example is too hard, keep it and take an easier one now.",
+      "The number of examples shows the weight of the principle, so spend study time in proportion.",
+      "Repetition makes the pattern fast; recognition under time pressure comes from ten games, and a principle seen five times is one you can use fast."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "The principle keeps its shape across kinds of line: a diagonal, a file, a rank, or the back rank.",
+      "Method for examples: pick one principle and collect three to five games; name the deciding move in each; order easiest to hardest; replay the set a week later saying the deciding move; add a new example whenever you meet the idea in your own games (one line per example).",
+      "Find three examples before you use a new principle; with ten minutes replay two examples, not one."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Many examples are wasted when they all have the same shape; ten games where the winner simply had the better opening teach the result, not the decision, so every example must show the moment of choice."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Endgame principles",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "The endgame has its own short rules.",
+      "A **passed pawn** is a prisoner: **blockade** it when it is the enemy's; when it is one square from queening, put a piece on the square in front of it, not behind (a blockading piece is safe from the pawn).",
+      "Free a passed pawn when it is yours, with a rook behind it and the king sent to help; a pawn that can still move must always be counted."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "The **king is a general**: send it to the side where the pawns and the weak squares are; its route is a plan, and the shortest road is often the one that also cuts the enemy king off.",
+      "A **pawn break** opens a door: one pawn move can make a passed pawn and give your king entry squares that did not exist; when the position is closed and equal, look for the break.",
+      "A break you cannot follow up is only a pawn move."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Choose the move with two jobs: endgames are short of moves, so a move that defends and attacks at once is worth two.",
+      "Stretch the opponent on both wings: with few pieces, a defender sent to one side cannot cover the other; when he has one piece for two jobs, make it do both.",
+      "Method: name the one rule the position turns on (such as \"blockade the pawn\"); naming the metaphor helps you recall the rule."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Find the passed pawns and the square each needs; decide which side your king belongs on; look for a break that changes the structure for good; ask each candidate's second job; if better, look for a way to stretch the defence.",
+      "A metaphor can hide the count: calling the passed pawn a prisoner tells you to blockade it, not whether the blockade holds (the blockade can be safe only while the king stays on a key square and fail when it must leave).",
+      "Use the metaphor to find candidates, then count the squares."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

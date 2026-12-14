@@ -1,0 +1,1221 @@
+{
+ "id": "U155",
+ "secs": [
+  {
+   "h": "Provoking a weakness",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Most positions have no weakness worth attacking. Do not wait: make one.",
+     "sub": [
+      "The classic first step of a kingside attack: provoke a pawn move in front of his king. Each such pawn move leaves a hook and a hole.",
+      "Methods (all a little forcing): aim a piece at a square only a pawn can defend; offer a trade he must decline with a push; check so a pawn must move; attack a piece whose retreat needs a pawn move.",
+      "A provoked pawn move is permanent and leaves squares no pawn covers again.",
+      "You turn \"no weakness\" into \"two weaknesses\", and one piece cannot defend both."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "Provoking costs time, so do it only where the target is worth a move.",
+     "sub": [
+      "Good targets: a hook next to his king, a hole in front of his castled king's dark squares, a pawn that can never move back.",
+      "A move spent provoking is a move not spent developing: worth it against his king, not on an empty wing.",
+      "Make the second weakness only after the first is fixed and cannot walk away.",
+      "Do not provoke a move he wants anyway: provoking h6 when he was going to play h6 gives him a free move.",
+      "If your own king is not safe, he can answer a provocation on the other wing with a bigger attack in the centre."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "How to provoke:",
+     "steps": [
+      "Ask what he must do if you put a piece in front of his king's pawn. If the answer is \"push the pawn\", that is your provocation.",
+      "Or attack the piece that guards the square you want weakened: he gives up the square or pushes the pawn.",
+      "Once the pawn has moved, aim at the hole, not the pawn: the hole cannot be repaired."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A weakness counts only if you can reach it",
+   "pts": [
+    {
+     "n": 4,
+     "x": "A weakness counts only when your pieces can reach it.",
+     "sub": [
+      "Seven theoretical faults are worth nothing if none can be attacked. File a fault you cannot reach and look at the next.",
+      "Match your strength to his fault before you commit. The match is the combination; without it there is nothing to play.",
+      "Ask of every fault, above all a large one: which of my pieces attacks it in two moves?",
+      "The proof is the line: a fault that survives one forcing line is not a target. Judge it after the line.",
+      "Doubled pawns can control squares, so they are not always a fault. Judge what they do, not their shape: if he takes them for the centre, count the squares they control."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "How to pick the fault:",
+     "steps": [
+      "List the faults your pieces can reach in one or two moves.",
+      "Drop the rest: they only fill your head.",
+      "Calculate the forcing moves that hit it.",
+      "Stop if his defence holds and your own king gets weaker."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "Never trade your king's safety for a small fault: being mated is worse than leaving his doubled pawns alone.",
+     "sub": [
+      "Keep your king safe even when the fault looks big. If the line needs a safe king, make it safe first.",
+      "A reachable fault can be a trap: if the only way in costs your king its shelter, you cannot use it and the line loses."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "Give a new idea a settling period: test it in your own games before you trust it. An idea from a book: test it in two or three games first."
+    }
+   ]
+  },
+  {
+   "h": "Making a weakness with checks and quiet moves",
+   "pts": [
+    {
+     "n": 8,
+     "x": "No weakness yet? Make one with forcing moves. The square he loses is the one you use.",
+     "sub": [
+      "A check can take an escape square: the king must move, and the square it leaves is gone.",
+      "A quiet move can provoke a pawn: the pawn answers a threat and leaves a square behind. Such a quiet move is strong.",
+      "This is a mating pattern, not a guess: you build the net one square at a time.",
+      "Trapping a piece is the same idea: take its squares. When a rook has no retreat, take its squares.",
+      "The provoking move comes before the check that uses the new square.",
+      "If the pawn move frees his bishop, the provocation is a gift."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "How to build the net:",
+     "steps": [
+      "Count his king's escape squares.",
+      "Find the forcing move that removes one first. When his king has two squares, remove one with a check.",
+      "If the check works better after it, first play the quiet move that provokes the pawn. Look for it when the mate needs one more square. Then use the square behind that pawn.",
+      "Name the square you gained.",
+      "Check on the new square."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Provocation as a tool",
+   "pts": [
+    {
+     "n": 10,
+     "x": "Provocation is a tool, not an official tactic. It wins games like a fork does.",
+     "sub": [
+      "The provoking move is forcing: it limits his replies and makes a weakness on the side.",
+      "The weakness is often a pawn push that takes a square from his own king.",
+      "The move is often quiet: a mate threat does the work of a check. In a quiet position, provoke.",
+      "A provocation he can ignore leaves your piece hanging. Check his best answer first."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Do not recapture by habit.",
+     "sub": [
+      "Before you take back, look at the whole position and look for a mate threat.",
+      "When he attacks your piece, look for a stronger move. When the recapture is obvious, be careful.",
+      "You find this at a longer time control; on a fast clock you recapture by reflex."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "The diagonal of death is the target: f2 and f7 are sensitive in most games.",
+     "sub": [
+      "Look at the diagonal to his king, above all when his king is near f7.",
+      "Force the move that takes a square from his king."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "Instead of the recapture:",
+     "steps": [
+      "Note the piece he attacked and the recapture.",
+      "Find a move that threatens mate instead.",
+      "See which reply weakens him.",
+      "Attack the new weakness at once."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Forcing a pawn move with a mate threat",
+   "pts": [
+    {
+     "n": 14,
+     "x": "Every pawn push leaves a square behind, so it can be a concession. A mate threat can force it.",
+     "sub": [
+      "The mate threat is the strongest threat: he loses his choice of replies.",
+      "Find the mate threat that costs him a pawn move; when his king is boxed in, threaten mate.",
+      "If he can answer with a piece, it costs no pawn move. Check for the block first."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "How to do it:",
+     "steps": [
+      "Find the mating threat on the wing.",
+      "Note the pawn move he must make.",
+      "Find the square or file it weakens.",
+      "Attack there next move."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "The new hole is the prize: the square he left is the square you use.",
+     "sub": [
+      "When a pawn must move, note both squares it leaves.",
+      "Attack through the hole: the file and the diagonal open at once.",
+      "The weakened pawn is a target later: his new structure is bad for the whole game. When it breaks, trade into the ending.",
+      "A forced pawn move does not always save him: if he ignores the threat, mate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Check every check: the bare king",
+   "pts": [
+    {
+     "n": 17,
+     "x": "Check every check first, even the improbable one: the first check often wins.",
+     "sub": [
+      "A sacrifice can take the guard and leave the king bare.",
+      "After every sacrifice, count his flight squares: he must have none.",
+      "The pawns around him are the weakness: they take his squares. When his king has only two squares, check.",
+      "A check that gives the king an escape only wastes a move."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "How to find the mate:",
+     "steps": [
+      "Find the checks that take a defender.",
+      "Count the king's squares.",
+      "Look for the queen and bishop line.",
+      "Mate, or win the queen."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "The fool's mate pattern is real: a queen and bishop on one diagonal mate a bare king.",
+     "sub": [
+      "Look for it early, before you need it. When a bishop guards f7, look at that diagonal.",
+      "A mate threat often wins material: he must give something to stop it. If his queen must block, overload her. If the mate fails, take the material."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The hole left by a pawn in front of the king",
+   "pts": [
+    {
+     "n": 20,
+     "x": "One missing pawn is a hole: when a pawn in front of his king moves, the square behind it is open.",
+     "sub": [
+      "The hole is a road: your queen or rook enters on the open file and works from inside.",
+      "It is often h7 or g7: most attacks on a castled king use them. Look for mate there.",
+      "Use it when his h pawn or g pawn has moved and your queen can reach the h file.",
+      "It must be a square, not only a file, that he cannot cover with a piece. If a piece covers it, it is no weakness: count his pieces first.",
+      "His own pieces block him: a rook on f8 or a knight on f6 often stops his defence, above all when his rook must stay on the back rank."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "How to use the hole:",
+     "steps": [
+      "Find his pawn that moved away from his king, and the square it left open.",
+      "Ask which of your pieces can use the hole.",
+      "Take the pawn that guards the hole, often with a knight or bishop.",
+      "Bring the queen or rook to that file.",
+      "Mate from inside, on the square the missing pawn used to cover."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The pawn pair c5-d5",
+   "pts": [
+    {
+     "n": 22,
+     "x": "Before you attack a pawn pair, list the squares it does not cover. A knight there cannot be driven off by a pawn.",
+     "sub": [
+      "Pawns on c5 and d5 cover b4, c4, d4, e4, b6, c6, d6 and e6, not a5, e5, f5, b5 or f6.",
+      "In one game, at move 17, White chose between 17.Nf5 (a square the pair does not cover; f5 and a5 are the two) and 17.e4 or 17.Nf3 (central play). The knight reaches f5 via h4 in one move.",
+      "The outpost fails when one of his pieces can take it: his knight on d7 covers f6 and e5, his bishop on b7 covers f5 through c6 and d5's diagonal. Count his pieces, not only his pawns."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "When one pawn of the pair goes past the other, count the squares it leaves and put a piece there.",
+     "sub": [
+      "18.e4 d4 pushed the d-pawn past the knight. No pawn, not even the c-pawn, could defend d4 now: it became a target.",
+      "The knight on the fifth is the pivot: 19.Nd5 Nxd5 20.exd5 put a pawn on d5, blocked the c-pawn and gave a passed pawn after 23.bxc5.",
+      "The break comes after the blockade: 22.b4 Bxd5 23.bxc5. The b-pawn hit c5 while a piece held the d5 pawn.",
+      "Break the pair from the side, not the front: b4 attacks c5 and cannot be answered by c4."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "Then the passed pawn ran.",
+     "sub": [
+      "24.g3 Rxe1+ 25.Qxe1 Kf8 26.Nxd4 Re8 27.Qc3: level on points at 25 each, but White had a passed pawn on c5 and Black's knight on b8 did nothing.",
+      "29.f4 Qf6 30.c6 Nxc6 31.Nxc6 Bxc6 32.Qxf6 and Black resigned: the c-pawn took a knight and a bishop.",
+      "With your passed pawn on the sixth rank, count the pieces he must give for it before you push again."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A bad pawn structure for active pieces",
+   "pts": [
+    {
+     "n": 25,
+     "x": "Accept a bad pawn structure when your pieces give more. A weakness counts only if he can attack it.",
+     "sub": [
+      "In one game, 6...Bxc3 7.bxc3 gave White the bishop pair and doubled c-pawns. As in the Sveshnikov, the pair and the files pay for the pawns.",
+      "List the weaknesses on both sides; ask which ones your pieces can attack.",
+      "Use it when his pawns are sound but his pieces have no squares, when your doubled pawns guard the centre, or when you have a bishop and he has none.",
+      "An unreachable weakness can become one: if his knight reaches d5 first, or his rook takes the open file, the doubled pawns stop being a price and become the target."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "Keep your pieces active and let the pawns buy time.",
+     "sub": [
+      "At move 14 choose the ugly option: 14.dxe5 dxe5 leaves doubled, isolated c-pawns and two bishops, and keeps the position open for them.",
+      "14.d5 closes it. Engines like it, but the knights are happy and the win is hard to see. Pick the pawn move that keeps your pieces active.",
+      "The doubled pawns cover d4 and b4, so the knight can walk to e3 and the bishops can take d5: 15.Nh4, 16.Ng2, 17.Ne3. Solid pawns buy time for the slow piece.",
+      "Delay the break until every piece supports it: 18.Bg2 and 19.c4 made d5 stronger before the knight went there.",
+      "30.Qe4 (also given as Qf4) was an inaccuracy; 30.Qd1 was better. 33.Bd5+ Kg7 34.e6+ wins: the bishop has no counterpart."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Provoking weaknesses in front of the king",
+   "pts": [
+    {
+     "n": 27,
+     "x": "Do not attack: force a pawn move that weakens his own squares.",
+     "sub": [
+      "In one game, 8...c5 and 9...cxd4 swapped the flank pawn for the d-pawn; Black did not mind.",
+      "11...Nd5 and 13...Nf4 provoked pawn moves in front of White's king.",
+      "10.g3, answering 9...Nf4, was an unnecessary weakening; 10.Qf3 was more solid."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "Open the centre while his king has no home, then finish.",
+     "sub": [
+      "11...d6 and 12...Qxd6 opened the position with White's king still on e1.",
+      "After 13.Nb5, 13...Qb6 hit b2 and the queenside and kept the queen active: put the queen on the diagonal to his loose pawn.",
+      "16...Qxb2 wins a pawn and pulls the bishop to d3; 17...Qxa1+ 18...Qb2 wins the rook.",
+      "The game ended at 14...a6. After 15.Nc3, 15...Bd7 finishes: 16...Bc6 skewers queen and rook on the file he left open."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "When it works:",
+     "sub": [
+      "When he has no time to waste and every pawn move hurts, when his king is still in the middle, or when his queen and rook stand on the same file as your bishop.",
+      "His position must already be loose. If he can develop and keep his pawns, the knight on f4 is just misplaced and must go back to g6, losing time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Doubled pawns: fix, restrain, remove the protectors, collect",
+   "pts": [
+    {
+     "n": 30,
+     "x": "A doubled pawn is not a weakness until it is fixed. The order: fix, restrain, remove the protectors, collect.",
+     "sub": [
+      "Fix with a pawn, not a piece: a pawn cannot be chased away.",
+      "Find the doubled pawn that cannot move. Put a pawn in front of it and never trade that pawn.",
+      "Guard the fixing pawn with an idle piece, so the restraint costs nothing.",
+      "Restrain = his freeing move is illegal or bad."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "Remove the protector, not the pawn: before every exchange, find the piece that defends the fixed pawn and attack it first.",
+     "sub": [
+      "One target is not an advantage; two are.",
+      "With a symmetrical structure, the plan is the one pawn he cannot defend with pawns, not a kingside attack."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "The limits of fixing:",
+     "sub": [
+      "It fixes your pieces too. In one game c4 and d3 tied White to a slow build-up; it lasted twenty-two moves only because Black helped with ...a6 and ...e6.",
+      "If he can give the pawn back for activity (...c4 in another game), your restraint becomes a target.",
+      "A fixed pawn can be defended for ever. In a third game Black could reach a drawish endgame by giving the pawn, so taking it is not automatic."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When the checks fail, go to the captures",
+   "pts": [
+    {
+     "n": 33,
+     "x": "When your checks fail, go to the captures: a capture can weaken a square a defender held.",
+     "steps": [
+      "Drop the checks that lead nowhere.",
+      "List the captures.",
+      "Find the square each one weakens.",
+      "Look for a check on that square.",
+      "Calculate on.",
+      "Judge the material at the end."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "In one position the check on g3 was dropped: it had no follow-up.",
+     "sub": [
+      "Next came the captures on d5 and f2. Taking on f2 removed a defender of g3: that was the useful one.",
+      "The weak g3 square carried the attack, the knight check came back, and the rook mated on h1: a forced mate.",
+      "So a capture can do the work of a preparation move and a check at once. A failed check often works after a preparation."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "Sort captures by the weakness they leave, not the material they win.",
+     "sub": [
+      "A capture that removes a defender is strong: name the square that lost its guard. A defender holds one square: take it.",
+      "If the weak square is near the king, attack it.",
+      "Material is not the only gain. When material is level, judge the position.",
+      "A capture can release the tension and hand him the initiative, and the weak square may be easier to defend than attack. A quiet positional move often beats a capture that starts nothing."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U155.p1": [
+   [
+    "most positions no weakness worth attacking; make one, do not wait",
+    1
+   ],
+   [
+    "classic first step kingside attack: provoke pawn in front of king; hook and hole",
+    1
+   ],
+   [
+    "methods: piece at pawn-only square, trade declined by push, check pushes pawn, retreat needs pawn move",
+    1
+   ],
+   [
+    "provoked pawn move permanent; squares no pawn covers again",
+    1
+   ],
+   [
+    "no weakness -> two weaknesses; one piece cannot defend both",
+    1
+   ],
+   [
+    "refs",
+    "ref"
+   ]
+  ],
+  "U155.p2": [
+   [
+    "costs time; provoke only where target worth a move",
+    2
+   ],
+   [
+    "targets: hook by king, hole by castled king's dark squares, pawn cannot move back",
+    2
+   ],
+   [
+    "count cost: provoking move not developing; worth vs king, not on empty wing",
+    2
+   ],
+   [
+    "second weakness only after first fixed and cannot walk away",
+    2
+   ]
+  ],
+  "U155.p3": [
+   [
+    "piece in front of king's pawn: if answer push the pawn, that is provocation",
+    3
+   ],
+   [
+    "attack piece guarding the square: gives up square or pushes",
+    3
+   ],
+   [
+    "aim at hole not pawn; hole cannot be repaired",
+    3
+   ]
+  ],
+  "U155.p4": [
+   [
+    "pawn move he wants anyway: provoking h6 gives free move",
+    2
+   ],
+   [
+    "own king unsafe: provocation on other wing answered by bigger central attack",
+    2
+   ]
+  ],
+  "U155.p5": [
+   [
+    "weakness counts only when pieces reach it",
+    4
+   ],
+   [
+    "seven theoretical faults worth nothing if none attackable",
+    4
+   ],
+   [
+    "unreachable fault is theoretical: file it, next one",
+    4
+   ],
+   [
+    "match strength to fault before commit; match is the combination",
+    4
+   ],
+   [
+    "ask which piece attacks it in two moves; large fault: check reach first",
+    4
+   ]
+  ],
+  "U155.p6": [
+   [
+    "list faults reachable in one or two moves",
+    5
+   ],
+   [
+    "drop the rest, fill head",
+    5
+   ],
+   [
+    "calculate forcing moves hitting it",
+    5
+   ],
+   [
+    "stop if defence holds and own king weaker",
+    5
+   ]
+  ],
+  "U155.p7": [
+   [
+    "never trade king safety for small fault; mated worse than leaving doubled pawns",
+    6
+   ],
+   [
+    "keep king safe even when fault big; make it safe before the line",
+    6
+   ]
+  ],
+  "U155.p8": [
+   [
+    "doubled pawns can control squares, not always fault; function not shape",
+    4
+   ],
+   [
+    "offered doubled pawns for centre: count squares they control",
+    4
+   ],
+   [
+    "proof is the line; fault surviving one forcing line not a target; judge after line",
+    4
+   ]
+  ],
+  "U155.p9": [
+   [
+    "new idea needs settling period; study then test in own games",
+    7
+   ],
+   [
+    "book idea: test in two or three games",
+    7
+   ]
+  ],
+  "U155.p10": [
+   [
+    "reachable fault can be trap; way in costs king shelter -> not exploitable, line loses",
+    6
+   ]
+  ],
+  "U155.p11": [
+   [
+    "some positions no weakness yet; make one with forcing moves",
+    8
+   ],
+   [
+    "check takes escape square; square left is gone",
+    8
+   ],
+   [
+    "quiet move provokes pawn; leaves square behind",
+    8
+   ],
+   [
+    "square he loses is the one you use; note it",
+    8
+   ],
+   [
+    "mating pattern not guess; net one square at a time",
+    8
+   ],
+   [
+    "order: provoking move before check using new square",
+    8
+   ],
+   [
+    "trapping piece same idea",
+    8
+   ]
+  ],
+  "U155.p12": [
+   [
+    "ask which escape square to remove first",
+    9
+   ],
+   [
+    "quiet provoking move is strong",
+    8
+   ],
+   [
+    "name square gained before check",
+    9
+   ],
+   [
+    "two squares: remove one with check",
+    9
+   ],
+   [
+    "provoked pawn: use square behind",
+    9
+   ],
+   [
+    "rook no retreat: take its squares",
+    8
+   ],
+   [
+    "mate needs one more square: quiet move",
+    9
+   ]
+  ],
+  "U155.p13": [
+   [
+    "count escape squares",
+    9
+   ],
+   [
+    "forcing move removing one",
+    9
+   ],
+   [
+    "quiet move provoking pawn if check better after",
+    9
+   ],
+   [
+    "finish with check on new square",
+    9
+   ]
+  ],
+  "U155.p14": [
+   [
+    "provoking move can help him; frees bishop = gift",
+    8
+   ]
+  ],
+  "U155.p15": [
+   [
+    "provocation tool not official tactic; wins like fork",
+    10
+   ],
+   [
+    "provoking move forcing; limits replies; weakness side effect",
+    10
+   ],
+   [
+    "weakness often pawn move taking square from own king",
+    10
+   ],
+   [
+    "move often quiet; mate threat does work of check",
+    10
+   ],
+   [
+    "quiet position: provoke",
+    10
+   ]
+  ],
+  "U155.p16": [
+   [
+    "do not recapture by habit; whole position first",
+    11
+   ],
+   [
+    "look for mate threat before taking back",
+    11
+   ],
+   [
+    "attacked piece: look for stronger move; obvious recapture: be careful",
+    11
+   ],
+   [
+    "longer time control place to find it; fast clock reflex",
+    11
+   ]
+  ],
+  "U155.p17": [
+   [
+    "diagonal of death target; f2 f7 sensitive",
+    12
+   ],
+   [
+    "diagonal to king; king near f7",
+    12
+   ],
+   [
+    "force move taking square from king",
+    12
+   ]
+  ],
+  "U155.p18": [
+   [
+    "note attacked piece and recapture",
+    13
+   ],
+   [
+    "find mate threat instead",
+    13
+   ],
+   [
+    "which reply weakens",
+    13
+   ],
+   [
+    "attack new weakness at once",
+    13
+   ]
+  ],
+  "U155.p19": [
+   [
+    "provocation he can ignore leaves piece hanging; check best answer",
+    10
+   ]
+  ],
+  "U155.p20": [
+   [
+    "pawn move concession; push leaves square",
+    14
+   ],
+   [
+    "force push with mate threat",
+    14
+   ],
+   [
+    "mate threat strongest; costs choice of replies",
+    14
+   ],
+   [
+    "find mate threat costing pawn move; boxed king threaten mate",
+    14
+   ],
+   [
+    "procedure: threat on wing, pawn move, weakened square/file, attack next move",
+    15
+   ]
+  ],
+  "U155.p21": [
+   [
+    "new hole is prize; square left is the one you use",
+    16
+   ],
+   [
+    "look at square pawn leaves; note both squares",
+    16
+   ],
+   [
+    "attack through hole; file and diagonal open at once",
+    16
+   ]
+  ],
+  "U155.p22": [
+   [
+    "weakened pawn target later; structure bad for whole game; trade into ending when breaks",
+    16
+   ],
+   [
+    "may still be mated; ignores threat, mate",
+    16
+   ]
+  ],
+  "U155.p23": [
+   [
+    "threat answered by piece costs no pawn move; check block first",
+    14
+   ]
+  ],
+  "U155.p24": [
+   [
+    "check every check first, even improbable; first check often wins",
+    17
+   ],
+   [
+    "sacrifice takes guard, king bare",
+    17
+   ],
+   [
+    "count flight squares after every sacrifice",
+    17
+   ],
+   [
+    "procedure: checks taking defender, count squares, queen-bishop line, mate or win queen",
+    18
+   ]
+  ],
+  "U155.p25": [
+   [
+    "fool's mate pattern: queen and bishop on diagonal mate bare king",
+    19
+   ],
+   [
+    "look for Q+B on one diagonal; bishop guards f7 look at diagonal",
+    19
+   ],
+   [
+    "see pattern early",
+    19
+   ]
+  ],
+  "U155.p26": [
+   [
+    "pawns around him are weakness, take his squares",
+    17
+   ],
+   [
+    "king only two squares: check",
+    17
+   ],
+   [
+    "mate threat wins material; queen must block overload; mate fails take material",
+    19
+   ]
+  ],
+  "U155.p27": [
+   [
+    "check giving escape wastes move; count squares first",
+    17
+   ]
+  ],
+  "U155.p28": [
+   [
+    "missing pawn is hole; square behind open",
+    20
+   ],
+   [
+    "hole is road; queen/rook enter on open file, work from inside",
+    20
+   ],
+   [
+    "often h7 or g7; mate on h7/g7",
+    20
+   ],
+   [
+    "use when h or g pawn moved, queen reaches h file",
+    20
+   ]
+  ],
+  "U155.p29": [
+   [
+    "take the pawn guarding hole first, knight or bishop",
+    21
+   ],
+   [
+    "hole must be square he cannot cover with piece, not only file",
+    20
+   ],
+   [
+    "own pieces block him: rook f8, knight f6; rook stuck on back rank",
+    20
+   ],
+   [
+    "mate from inside on square missing pawn covered",
+    21
+   ]
+  ],
+  "U155.p30": [
+   [
+    "find pawn that moved away from king",
+    21
+   ],
+   [
+    "which piece can use hole",
+    21
+   ],
+   [
+    "which square open",
+    21
+   ],
+   [
+    "queen/rook to that file",
+    21
+   ],
+   [
+    "mate on open square",
+    21
+   ]
+  ],
+  "U155.p31": [
+   [
+    "hole not weakness when coverable by piece; count his pieces",
+    20
+   ]
+  ],
+  "U155.p32": [
+   [
+    "move 17: 17.Nf5 on uncovered square vs 17.e4 / 17.Nf3 centre",
+    22
+   ],
+   [
+    "criterion: list squares pair does not cover; f5 and a5 the two; knight there cannot be attacked by pawn",
+    22
+   ],
+   [
+    "c5+d5 cover b4 c4 d4 e4 b6 c6 d6 e6; not a5 e5 f5 b5 f6",
+    22
+   ],
+   [
+    "route to f5 via h4 one move",
+    22
+   ],
+   [
+    "write down uncovered squares before attacking pair",
+    22
+   ]
+  ],
+  "U155.p33": [
+   [
+    "pawn leaving home leaves square: 18.e4 d4 past knight; d4 no pawn defence, target",
+    23
+   ],
+   [
+    "pair advances one past other: count squares left, put piece there",
+    23
+   ]
+  ],
+  "U155.p34": [
+   [
+    "knight on fifth pivot: 19.Nd5 Nxd5 20.exd5 pawn on d5 blocks c-pawn; passed pawn after 23.bxc5",
+    23
+   ],
+   [
+    "break after blockade: 22.b4 Bxd5 23.bxc5 from other side; b-pawn hits c5 while d5 held by piece",
+    23
+   ],
+   [
+    "prefer side break to front; b4 hits c5, no c4 answer",
+    23
+   ]
+  ],
+  "U155.p35": [
+   [
+    "24.g3 Rxe1+ 25.Qxe1 Kf8 26.Nxd4 Re8 27.Qc3 level 25 each, passed c5, Nb8 idle",
+    24
+   ],
+   [
+    "29.f4 Qf6 30.c6 Nxc6 31.Nxc6 Bxc6 32.Qxf6 resigns; pawn took knight and bishop",
+    24
+   ],
+   [
+    "passed pawn on sixth: count pieces he must give before pushing",
+    24
+   ]
+  ],
+  "U155.p36": [
+   [
+    "outpost wrong when his knight can take it: Nd7 covers f6 e5; Bb7 covers f5 via c6/d5 diagonal",
+    22
+   ],
+   [
+    "count pieces that reach square, not only pawns",
+    22
+   ]
+  ],
+  "U155.p37": [
+   [
+    "accept bad structure when pieces give more",
+    25
+   ],
+   [
+    "weakness counts only if opponent can attack it",
+    25
+   ],
+   [
+    "6...Bxc3 7.bxc3 bishop pair, doubled c-pawns",
+    25
+   ],
+   [
+    "like Sveshnikov: pair and files pay for pawns",
+    25
+   ],
+   [
+    "list weaknesses both sides, which can pieces attack",
+    25
+   ],
+   [
+    "player name",
+    "ref"
+   ]
+  ],
+  "U155.p38": [
+   [
+    "move 14 wretched option; 14.dxe5 dxe5 doubled isolated c-pawns, two bishops, open for bishops",
+    26
+   ],
+   [
+    "14.d5 closes; engines like it; knights happy, win hard",
+    26
+   ],
+   [
+    "pawn move keeping pieces active",
+    26
+   ]
+  ],
+  "U155.p39": [
+   [
+    "doubled pawns buy time; cover d4 b4; knight to e3, bishops take d5",
+    26
+   ],
+   [
+    "15.Nh4 16.Ng2 17.Ne3 knight to square helping d5",
+    26
+   ],
+   [
+    "solid pawns buy time for slow piece",
+    26
+   ]
+  ],
+  "U155.p40": [
+   [
+    "delay break; 18.Bg2 19.c4 strengthen d5 before knight goes there; until every piece supports",
+    26
+   ]
+  ],
+  "U155.p41": [
+   [
+    "30.Qe4 inaccuracy (also called Qf4); 30.Qd1 better",
+    26
+   ],
+   [
+    "33.Bd5+ Kg7 34.e6+ wins, bishop no counterpart",
+    26
+   ]
+  ],
+  "U155.p42": [
+   [
+    "use: sound structure but his pieces no squares; doubled pawns guard centre; bishop vs none",
+    25
+   ]
+  ],
+  "U155.p43": [
+   [
+    "unreachable weakness can become one; his knight to d5 first or rook takes open file: doubled pawns become target",
+    25
+   ]
+  ],
+  "U155.p44": [
+   [
+    "8...c5 9...cxd4 flank pawn for d-pawn, does not mind",
+    27
+   ],
+   [
+    "11...Nd5 13...Nf4 provoke pawn moves before king",
+    27
+   ],
+   [
+    "10.g3 answers 9...Nf4 unnecessary weakening; 10.Qf3 more solid",
+    27
+   ],
+   [
+    "force pawn move; do not attack, make him weaken squares",
+    27
+   ],
+   [
+    "the lecture says",
+    "ref"
+   ]
+  ],
+  "U155.p45": [
+   [
+    "11...d6 12...Qxd6 open while king on e1; open centre while king has no home",
+    28
+   ],
+   [
+    "13.Nb5 13...Qb6 hits b2 queenside, queen active",
+    28
+   ],
+   [
+    "queen on diagonal to loose pawn",
+    28
+   ]
+  ],
+  "U155.p46": [
+   [
+    "16...Qxb2 wins pawn, pulls bishop to d3; 17...Qxa1+ 18...Qb2 wins rook",
+    28
+   ],
+   [
+    "game ended 14...a6; 15.Nc3 15...Bd7 threat 16...Bc6 skewer queen and rook",
+    28
+   ],
+   [
+    "finish with skewer on open file",
+    28
+   ]
+  ],
+  "U155.p47": [
+   [
+    "use: no time to waste, every pawn move hurts; king in middle; queen and rook on bishop's line",
+    29
+   ]
+  ],
+  "U155.p48": [
+   [
+    "needs position already loose; developing move keeps pawns: Nf4 misplaced, back to g6, time lost",
+    29
+   ]
+  ],
+  "U155.p49": [
+   [
+    "doubled pawn not weak until fixed",
+    30
+   ],
+   [
+    "order fix, restrain, remove protectors, collect",
+    30
+   ],
+   [
+    "fix with pawn not piece, cannot be chased",
+    30
+   ],
+   [
+    "which pawn cannot move; pawn in front, never trade it",
+    30
+   ],
+   [
+    "fixing pawn defended by idle piece; restraint costs nothing",
+    30
+   ]
+  ],
+  "U155.p50": [
+   [
+    "restrain: freeing move illegal or bad",
+    30
+   ],
+   [
+    "remove protector not pawn; ask which piece defends, attack it first",
+    31
+   ],
+   [
+    "one target not advantage; two are",
+    31
+   ],
+   [
+    "symmetrical: pawn he cannot defend with pawns is whole plan, not kingside attack",
+    31
+   ]
+  ],
+  "U155.p51": [
+   [
+    "fixing fixes own pieces: c4 d3 slow build-up; twenty-two moves because ...a6 ...e6",
+    32
+   ],
+   [
+    "give pawn back for activity (...c4): restraint becomes target",
+    32
+   ],
+   [
+    "fixed pawn defended for ever; drawish endgame by giving pawn, taking not automatic",
+    32
+   ],
+   [
+    "source page refs and game names",
+    "ref"
+   ]
+  ],
+  "U155.p52": [
+   [
+    "checks fail -> captures",
+    33
+   ],
+   [
+    "capture can weaken square a defender held",
+    33
+   ],
+   [
+    "steps: drop checks, list captures, square weakened, check there, calculate, judge material",
+    33
+   ]
+  ],
+  "U155.p53": [
+   [
+    "g3 check dropped, no follow-up",
+    34
+   ],
+   [
+    "captures d5 and f2 next; f2 removed defender of g3",
+    34
+   ],
+   [
+    "weakened g3 carried attack; knight check back, rook mate h1",
+    34
+   ],
+   [
+    "capture does work of preparation and check; failed check works after preparation",
+    34
+   ]
+  ],
+  "U155.p54": [
+   [
+    "sort captures by weakness left not material",
+    35
+   ],
+   [
+    "capture removing defender strong; name the square",
+    35
+   ],
+   [
+    "defender holds one square: take it",
+    35
+   ],
+   [
+    "weak square near king: attack",
+    35
+   ],
+   [
+    "material not only gain; level material judge position",
+    35
+   ]
+  ],
+  "U155.p55": [
+   [
+    "capture can release tension, hand initiative; weak square easier to defend",
+    35
+   ],
+   [
+    "line is a forced mate",
+    34
+   ],
+   [
+    "quiet positional move often better than capture starting nothing",
+    35
+   ]
+  ]
+ }
+}

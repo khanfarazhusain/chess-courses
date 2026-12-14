@@ -1,0 +1,113 @@
+{
+  "id": "U020",
+  "secs": [
+    {"h": "The true value is the squares a piece can use", "pts": [
+      {"n": 1, "x": "The table comes from general mobility, so it is only an estimate. A piece's true value is the squares it can use in this position.", "sub": [
+        "A piece is worth three only while it can do something.",
+        "Neural engines judge by patterns learned from games. Older engines calculated millions of lines against a hand-written evaluation. Humans judge by a plan they can explain.",
+        "They often reach the same move. One plan they share: play on the squares you own, not on the material count."
+      ]},
+      {"n": 2, "x": "Pawns can be worth much more than one.", "sub": [
+        "A pawn near promotion is worth more than one, and more the nearer it is to the eighth.",
+        "Connected passed pawns are worth more than two separate ones: add value for them when you count.",
+        "A passed pawn on the sixth is worth more than a bishop that cannot move.",
+        "But not always a piece: a rook on the square in front makes it one point again. Passed pawns win only when nothing blocks them; that is a condition, not a rule."
+      ]},
+      {"n": 3, "x": "Knight or bishop: look at the pawns first.", "sub": [
+        "A knight beats a bishop in a closed position full of pawns: it jumps, while the bishop is stopped by its own pawns.",
+        "A bishop beats a knight when the centre is open: fewer pawns means more diagonals.",
+        "Before you trade bishop for knight, look at the pawns. Many pawns favour the knight.",
+        "The bishop pair is worth more than six: the bishops cover both colours and help each other. Keep both when the position can open."
+      ]},
+      {"n": 4, "x": "The pawn structure changes every piece's value.", "sub": [
+        "A good structure raises every piece you own. Weak pawns give him targets and raise his pieces.",
+        "When the count says you are ahead but your pawns are weak, count again with the structure."
+      ]},
+      {"n": 5, "x": "Treat a blocked piece as worth less than three.", "steps": [
+        "Name the line it needs.",
+        "Count the pawns and pieces that shut it. In the example, the b7 bishop is shut behind its own pawns on b6 and d5 for the rest of the game.",
+        "If the line cannot open, leave the piece out of your material count: count his bishop with no open diagonal as less than three.",
+        "After eight blocked moves, take your own blocked piece off your list of strengths.",
+        "Recount after every pawn move: one pawn move can open a blocked bishop, and then it is worth three again. Check the blocking pawn before you give material for the squares."
+      ]},
+      {"n": 6, "x": "A strength he cannot use is hidden. \"Not exploitable\" works both ways: his unusable strength, your weakness he cannot attack.", "sub": [
+        "So it is safe to spend material on the squares you own. Spend what you saved on the squares your pawns hold.",
+        "Fix those squares with a pawn move before you attack on them.",
+        "When you think of sacrificing for one or two pawns, count the pawns and squares, not the piece alone.",
+        "A king in the centre is not a weakness when no enemy line reaches it. Keep it there if it helps the pawns."
+      ]}
+    ]},
+    {"h": "Mate ends the count", "pts": [
+      {"n": 7, "x": "The table prices trades, not positions. 1-3-3-5-9 compares pieces while the game goes on; none of the numbers prices the king.", "sub": [
+        "The table is right whenever the game continues."
+      ]},
+      {"n": 8, "x": "Mate ends the count: every piece left after mate is worth nothing.", "sub": [
+        "Material spent on a forced mate buys the one thing that cannot be taken back.",
+        "A forced mate in three outweighs any material. The only part of the decision is the moves that reach it."
+      ]},
+      {"n": 9, "x": "Count the king's squares, not the points. The cost of a mate is the number of squares the king can reach.", "sub": [
+        "Each sacrifice must remove one of those squares or one of their guards.",
+        "A sacrifice buys a square: name it before you give the piece.",
+        "If the flight-square count does not fall by one, the piece was given for nothing.",
+        "Material down: stop counting material and count attackers against defenders on the ring around the king.",
+        "Ahead and under attack: spend a piece on the ring around your own king rather than in the centre."
+      ]},
+      {"n": 10, "x": "Without a mate, the sacrifice is a debt.", "sub": [
+        "If the attack stops short, the piece must be repaid. A position that cannot repay it is lost by the arithmetic it ignored.",
+        "When the checks run out with no mate in sight, count the debt and add nothing more.",
+        "A sacrifice that cannot name its mate is material lost with a story attached."
+      ]},
+      {"n": 11, "x": "In one game the mate was forced, so the sacrifice won.", "sub": [
+        "The error that allowed it was 18...Bxg1.",
+        "18...Qxa1+ would have kept the game going: White two rooks and a bishop down, with an attack much harder to finish."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U020.p1": [
+      ["table from general mobility, an estimate; true value = squares usable in this position", 1],
+      ["worth three only while it can do something", 1],
+      ["neural engines patterns, older engines millions of variations vs hand-written eval, humans explainable plan", 1],
+      ["often same move; shared plan: play on squares you own, not material", 1],
+      ["pawn near promotion worth more, more nearer eighth", 2],
+      ["connected passed pawns worth more than two separate; add value", 2],
+      ["passed pawn on sixth worth more than bishop that cannot move", 2],
+      ["knight beats bishop closed position full of pawns; bishop stopped by own pawns", 3],
+      ["bishop beats knight open centre, fewer pawns more diagonals", 3],
+      ["before trading B for N look at pawns; many favour knight", 3],
+      ["bishop pair worth more than six, both colours, help each other; keep when position can open", 3],
+      ["good structure raises every piece; weak pawns raise his pieces", 4],
+      ["ahead in count but weak pawns: count again with structure", 4],
+      ["blocked piece worth less than three; name line, count pawns and pieces shutting it", 5],
+      ["example: b7 bishop shut behind b6 and d5 rest of game", 5],
+      ["line cannot open: leave out of material count; his bishop no diagonal < 3", 5],
+      ["after eight blocked moves take own off list of strengths", 5],
+      ["strength he cannot use is hidden; 'not exploitable' both ways", 6],
+      ["safe to spend material on squares you own; spend saved material on squares pawns hold", 6],
+      ["fix squares with pawn move before attacking on them", 6],
+      ["sac for one or two pawns: count pawns and squares, not piece alone", 6],
+      ["king in centre not weak when no enemy line reaches; keep if it helps pawns", 6],
+      ["limit: passed pawn not always worth piece; rook in front makes it one point; win only when unblocked, condition not rule", 2],
+      ["limit: blocked bishop can open with one pawn move; recount after every pawn move; check blocking pawn before giving material", 5],
+      ["the lecture's pawns as source note", "ref"]
+    ],
+    "U020.p2": [
+      ["table prices trades not positions; 1-3-3-5-9 while game continues; none prices king", 7],
+      ["mate ends the count; pieces after mate worth nothing", 8],
+      ["material on forced mate buys what cannot be recaptured", 8],
+      ["forced mate in three outweighs material; decision only about moves reaching it", 8],
+      ["count king's squares not points; cost = squares king can reach", 9],
+      ["each sac removes a square or a guard; name the square before giving", 9],
+      ["flight-square count not down by one: piece given for nothing", 9],
+      ["material down: count attackers v defenders on ring", 9],
+      ["ahead under attack: spend piece on own king's ring, not centre", 9],
+      ["without mate sac is a debt; stops short must repay; cannot repay is lost by arithmetic", 10],
+      ["checks run out, no mate: count debt, add nothing", 10],
+      ["limit: table right whenever game continues", 7],
+      ["first game wins because mate forced; error 18...Bxg1", 11],
+      ["18...Qxa1+ would keep game going, White two rooks and bishop down, attack harder", 11],
+      ["the move's author named as source", "ref"],
+      ["sac that cannot name its mate is material lost with a story", 10]
+    ]
+  }
+}

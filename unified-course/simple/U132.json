@@ -1,0 +1,74 @@
+{
+ "id": "U132",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Precision in a won position",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Some positions are like a penalty: you must score cleanly when several downsides exist at once (e.g. a **pin**, a **king away from his pieces**, an **open line**), and there are checks and checks: only one is best, so find it.",
+      "Pieces may watch from afar; the combination can look evident (an \"open goal\"), but **calculate, do not guess**: precision is the whole lesson, and the reward is the game, one exact move ending the resistance."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: **list every check before you choose**, look for the pin on his defender, check that the king has no return square; list his downsides, list your checks, pick the one with the clearest mate, verify every reply.",
+      "Use it when the attack is already winning, several checks look good, his pieces are far from the king, and you have the clock to calculate.",
+      "Limit: in a winning position a wrong check can let him escape; **precision is not optional**."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "When the mate is two moves away, **play it and stop looking**: a short mate is easier to check and harder to get wrong, and the shortest line also saves clock time.",
+      "In one example the first move was a queen sacrifice and the mate followed at once; a composed position shows it best: one quiet move, one reply, mate.",
+      "Do not look for a more beautiful win when a win is on the board (take the short one; do not look for beauty in a won position).",
+      "Procedure for a short forced mate: find the shortest forced mate, check that every reply is covered, play the move that makes the threat, meet the forced reply, mate, stop."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A **quiet move** can make a mate threat; check the replies before you play it.",
+      "Use it when you see a mate in two (play it), the clock is short (take the shortest line), your attack is winning (do not add risk), or a quiet move makes the threat (play it).",
+      "Limit: the shortest mate is not always the best move: a longer line can win more material or avoid a trap, and \"shortest\" can mean \"least checked\"; in a position with a choice the safer win can be the longer one.",
+      "The examples here are forced mates."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Two checks can differ: one may win material and the game, another may win faster (e.g. a capture with check forcing the king to take can open a diagonal and create a shared square near the king for mate).",
+      "In one example the queen capture on f7 was good enough to win, but it was dropped for the rook capture on f8: the rook capture forced the king to take, and that opened a diagonal; the next check came on that diagonal and the mate came from the shared square near the king.",
+      "A **winning move is not the same as the best move**: look for the line that ends the game.",
+      "A **capture with check** limits the replies, so it is the cheapest move to calculate; look at the diagonal a capture opens; pieces near the king make shared squares."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Procedure: list the checks (including captures with check), find the move that wins by force, play the reply and look at the lines it opens, use the shared square near the king, keep the material win only as a fallback (a win in material is a fallback, not the goal).",
+      "Use it with several checks (find the one that ends the game), when you are already winning (look for the fastest finish), a capture with check (calculate it first), or the king must take (look at the new diagonal)."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Limit: chasing the fastest win costs time and can lose the game; keep the safe win as a real option; when the sharp line is not forced, take the material and the simpler position."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

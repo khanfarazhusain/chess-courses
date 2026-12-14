@@ -1,0 +1,117 @@
+{
+  "id": "U116",
+  "secs": [
+    {"h": "What calculation is", "pts": [
+      {"n": 1, "x": "Calculation and evaluation are one job: count each line to its end, then judge the last position.", "sub": [
+        "Calculation is awareness you build move by move. You start with a guess about his weakness, and the lines test it.",
+        "Judge material, king safety, activity and pawns. A line with no judgement is not finished.",
+        "Count material first, then king safety: those decide most positions. Piece activity and pawn structure come after.",
+        "Prove it with tactics when you can. Calculation gives a truer answer than an opinion about the structure.",
+        "An evaluation is a shortcut, not a proof. It saves calculation by telling you when a line is good enough to stop looking at.",
+        "An evaluation you did not test can be wrong: a king that looks safe or a queen that looks stranded is a guess until a line checks it. Who is to move also changes it.",
+        "On a sharp position a shortcut hides the truth: the side that looks worse can win with one forcing move."
+      ]},
+      {"n": 2, "x": "When to stop calculating:", "sub": [
+        "Stop when he has no counterplay. No checks and no threats is a full stop, not a guess.",
+        "In a sharp position, calculate, do not evaluate. Stop when the position can be judged, or when more lines cannot change your move.",
+        "Your line ends in a clear count and he has no counterplay: stop.",
+        "An evaluation says his king is safe: check the forcing moves first.",
+        "Time is short: evaluate the quiet branches and calculate the forcing ones."
+      ]},
+      {"n": 3, "x": "Know the human limits.", "sub": [
+        "A list of candidate moves gives discipline, not accuracy. Humans tire and miss, and a list does not fix that.",
+        "Do not try to calculate like an engine. Look for forcing moves: they keep the line short and the error small.",
+        "Chess is not only calculation. Positional play, prevention and small advantages win many games. Tactics flow from a better position; calculation from a bad one is mostly hope.",
+        "Spend calculation where it pays: a critical position, a forced line, his error. Do not analyse a tactic the position does not need.",
+        "A search of only forcing moves can miss a slow move that wins, and \"the missing ingredient\" can become a hunt for a clever idea that is not there. Computers find the move with no such filter."
+      ]}
+    ]},
+    {"h": "The short list", "pts": [
+      {"n": 4, "x": "You cannot check every move, so keep the list short: five to seven items at most in a game, never more.", "sub": [
+        "Order: checks, then attacks on his queen (not a check, but it still forces an answer), then captures. Say it in your head.",
+        "Forcing moves give the most awareness for the least work: start with checks, then captures, then mate threats.",
+        "Forcing lines are easy to count because his replies are few. That is why the short list works.",
+        "Do not calculate a move that is not forcing. Write a quiet candidate down for later and move on. A quiet move leaves him many answers, so it costs the most time for the least information.",
+        "Every item must pay for itself. A move that costs a minute and gives no information wastes mental energy, and mental energy is part of the game.",
+        "A tired player stops after the second check and misses the winner. When tired, cut the list to the checks."
+      ]},
+      {"n": 5, "x": "The list is a filter, not a proof.", "sub": [
+        "It can miss the quiet move that wins. It serves a tired player; it does not prove no other move works. Widen it when all forcing moves fail.",
+        "A deflection leaves his guard square empty: the rook that leaves the back rank is the weakness you then use.",
+        "The back rank weakens most often. Count the rank before you give material. When a deflection works, count the rank it opened before you finish."
+      ]},
+      {"n": 6, "x": "How to use the list:", "steps": [
+        "Look at his last move and name the square it left unguarded. Add the checks on that square.",
+        "List every check, then every attack on his queen, then every capture.",
+        "Follow each item until you find a reply that is forced.",
+        "Play the first line where every reply of his loses."
+      ]}
+    ]},
+    {"h": "The weakness of the last move", "pts": [
+      {"n": 7, "x": "Every move has a strength and a weakness at the same time. The weakness is the square or line the move stopped covering.", "sub": [
+        "Name it before you calculate. Say the move as a sentence (\"it covers X and stops Y\"): the gap in the sentence is the weakness.",
+        "Each half move can open a square. When a piece leaves a square or a pawn moves, name the square it opened.",
+        "A bishop on a good diagonal still does not cover the squares beside it.",
+        "Punish a weakness with a forcing move (check, capture or mate threat). A quiet move lets him repair it.",
+        "Your own last move has a weakness too. Check it first: your blunder will come from there."
+      ]},
+      {"n": 8, "x": "Test a weakness before you commit a piece.", "sub": [
+        "It may turn out to be protected; calculation is how you find out. Until lines decide, it is only a candidate on your list.",
+        "Found it protected? Drop it and move on.",
+        "Test it with one forcing line. If a quiet move comes to mind, put it last and calculate the checks.",
+        "Awareness without a line is guesswork: one defensive move can guard a weakness that looks real. Test every idea with a forcing line before you play it.",
+        "The search fails when no forcing move follows. In a closed position with no check, capture or mate threat it finds nothing and costs clock time; the safe improving move is better."
+      ]},
+      {"n": 9, "x": "A sacrifice is an exchange, not a gift.", "sub": [
+        "Count what the line buys (an open file, a pawn break, a home for a piece, a safer king), not the material you give.",
+        "A pawn given for a square is paid back when the piece on that square becomes active. Judge the square, not the pawn count.",
+        "Count pawns at the end of the line, never at the start.",
+        "If the material buys nothing after the recapture, do not sacrifice."
+      ]},
+      {"n": 10, "x": "What to do at the board:", "steps": [
+        "Name the square his last move stopped covering, and the one your own last move stopped covering.",
+        "List the forcing moves: checks first, then captures, then mate threats.",
+        "Play each line to a quiet position and judge it there.",
+        "Compare the best forcing line with the best quiet move. Take the better final position.",
+        "If his move gave you nothing forcing, improve one piece and keep the position."
+      ]},
+      {"n": 11, "x": "Use it in these cases:", "sub": [
+        "He plays a quiet move near your pieces: list your checks first.",
+        "You want to play a quiet move: check the square it leaves loose.",
+        "You are up material and he has play: keep the extra material and improve a piece rather than force.",
+        "The position looks level: look for the move that gains a tempo and improves a piece."
+      ]},
+      {"n": 12, "x": "A failed line is information, not waste.", "sub": [
+        "Name the missing ingredient (often one square, not one piece). Look for the move that supplies it, even a quiet one.",
+        "Then calculate again from the start, and compare with the positional choice.",
+        "Write the candidates, checks first. Drop moves that fail to one obvious reply. Prefer the forcing move that leaves him few options.",
+        "A sacrifice almost works: look for the quiet move that makes it work.",
+        "Big advantage: convert it by position, not by force. Short of time: choose the short forcing line. Lost: look for his one weakness, not a miracle."
+      ]}
+    ]},
+    {"h": "Variations and game study", "pts": [
+      {"n": 13, "x": "A variation is a line that could have happened. It answers a why about the game: why this move, why he resigned.", "sub": [
+        "The main line is what was played; the variations are the rest. Keep them apart when you study a game.",
+        "Ask why for each move and write the line that answers. A pawn move is the moment to ask: a pawn cannot go back, and the variation gives the reason.",
+        "A resignation is explained by a variation: find the line that made him resign and show it (the material loss or the mate).",
+        "Two lines are enough to test a move: his best answer, and the alternative. More adds little. Of two lines, take the cleaner one.",
+        "Check the line with an engine, not from memory: the point is the truth about the position.",
+        "Too many variations hide the game: the reader can no longer follow the main line. Keep the count small."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U116.p1": [["calculation = awareness built move by move; start with guess about weakness, lines test it", 1], ["calculation and evaluation one job; count each line to end, judge last position (material, king safety, activity, pawns); no judgement = not finished", 1], ["evaluation is shortcut saving calculation; tells when line good enough to stop", 1], ["untested evaluation can be wrong: safe-looking king, stranded-looking queen are guesses", 1], ["who is to move changes it", 1], ["material first then king safety decide most; activity and structure after", 1], ["prove with tactics; calculation truer than opinion about structure", 1], ["shortcut not proof; worse-looking side wins with one forcing move; sharp position shortcut hides truth", 1], ["in the lecture", "ref"]],
+    "U116.p2": [["stop when no counterplay; no checks no threats is full stop", 2], ["calculate in sharp positions; stop when position can be judged or more lines cannot change your move", 2], ["clear count with no counterplay: stop", 2], ["evaluation says king safe: check forcing moves first", 2], ["sharp: calculate, do not evaluate", 2], ["short time: evaluate quiet branches, calculate forcing ones", 2], ["Krasenkow named as source", "ref"]],
+    "U116.p3": [["candidate moves give discipline not accuracy; humans tire and miss; list does not fix", 3], ["do not calculate like engine; forcing moves keep line short, error small", 3], ["chess not only calculation; positional play, prevention, small advantages win; tactics flow from better position; calculation from bad one mostly hope", 3], ["spend calculation where return high: critical position, forced line, his error; no unneeded tactic", 3], ["cost: forcing-only search misses slow winning move; missing ingredient becomes hunt for idea not there; computers no filter", 3], ["Kotov named", "ref"]],
+    "U116.p4": [["cannot check every move; list short, five to seven max, never more", 4], ["checks, attacks on queen (forces answer), captures; say in head", 4], ["every item pays for itself; minute with no information wastes mental energy; energy part of game", 4], ["tired player stops after second check, misses winner; tired: list only checks", 4], ["forcing sequence easier to count, few replies; why short list works", 4], ["non-forcing: do not calculate; write quiet candidate for later, move on", 4], ["forcing moves most awareness least work: checks, captures, mate threats", 4], ["quiet move least information, many answers, most time", 4]],
+    "U116.p5": [["deflection leaves guard square empty; rook leaving back rank is the weakness used", 5], ["back rank weakens most; count rank before giving material; when deflection works count rank opened before finishing", 5], ["short list misses quiet winning move; filter for tired player not proof; widen when forcing moves fail", 5]],
+    "U116.p6": [["his last move: name square left unguarded; add checks on it", 6], ["list checks, queen attacks, captures", 6], ["follow each until forced reply", 6], ["play first line where every reply loses", 6]],
+    "U116.p7": [["every move strength and weakness; weakness = square/line stopped covering", 7], ["name before calculating; say move as sentence 'it covers X and stops Y'; gap is weakness", 7], ["each half move can open a square; name it when piece leaves or pawn moves", 7], ["weakness punished by forcing move; quiet move lets him repair", 7], ["own last move has weakness; check first, blunder comes from there", 7], ["downside can be protected; calculation finds out before committing piece", 8], ["unproven = candidate kept until lines decide", 8], ["protected weakness: drop and move on", 8], ["test with one forcing line; quiet move last, calculate checks", 8], ["bishop on good diagonal fails to cover squares beside it", 7]],
+    "U116.p8": [["sacrifice is exchange not gift; count what line buys (open file, pawn break, home for piece, safer king) not material given", 9], ["pawn for square paid back when piece on it active; judge square not pawn count", 9], ["count pawns at end of line not start", 9], ["buys nothing after recapture: do not sacrifice", 9]],
+    "U116.p9": [["name square his last move stopped covering and your own", 10], ["list forcing moves: checks, captures, mate threats", 10], ["play each line to quiet position and judge", 10], ["compare best forcing with best quiet; take better final position", 10], ["nothing forcing: improve one piece, keep position", 10], ["quiet move near your pieces: list checks first", 11], ["want quiet move: check square it leaves loose", 11], ["up material, he has play: keep it, improve piece rather than force", 11], ["level: move that gains tempo and improves piece", 11]],
+    "U116.p10": [["use variations as information; failed line: name missing ingredient (one square not piece); find move supplying it, even quiet", 12], ["calculate again from start; compare with positional alternative; failed line not waste", 12], ["write candidates checks first; drop moves failing to one obvious reply; prefer forcing move keeping options few", 12], ["sacrifice almost works: quiet move that makes it work", 12], ["big advantage: convert by position not force", 12], ["short of time: short forcing line", 12], ["lost: his one weakness, not miracle", 12]],
+    "U116.p11": [["variation = line that could have happened; answers why (this move, resigned)", 13], ["main line played, variations the rest; keep apart", 13], ["resignation explained by variation; show line he saw, material loss or mate; find line that made him", 13], ["pawn move moment to ask why; cannot go back; variation gives reason", 13], ["two lines enough: best answer and alternative; more adds little", 13], ["check with engine not memory; truth about position", 13], ["study: ask why, write line answering", 13], ["two lines: take cleaner one", 13]],
+    "U116.p12": [["awareness without line is guesswork; one defensive move can guard real-looking weakness; test every idea with forcing sequence before playing", 8], ["too many variations hide the game; viewers could not follow main line; keep count small", 13], ["the author's own story of drowning a game in lines; the lecture", "ref"], ["last-move weakness search fails with no forcing move after it; closed position, no check/capture/mate threat, finds nothing, costs clock; safe improving move better", 8]]
+  }
+}

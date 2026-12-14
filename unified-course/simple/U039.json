@@ -1,0 +1,117 @@
+{
+  "id": "U039",
+  "secs": [
+    {"h": "Find the key defender and remove it", "pts": [
+      {"n": 1, "x": "Every king has a bodyguard: one piece doing most of the defensive work.", "sub": [
+        "The classic is a knight on f6 (f3 for Black): it guards h7 and h5, covers g4 and blocks the h-file.",
+        "The same holds for the fianchetto bishop, the rook on f8, a knight on e7 covering g6, or a queen on f7 or another key square.",
+        "The key defender is whatever keeps you off your best square. Find it by what it does, not what it is worth: a three-point knight can be the whole defence of a square the king needs."
+      ]},
+      {"n": 2, "x": "Ask: if this one piece vanished, what would my attack look like? If the answer is mate, it is the key defender. Kill it, even at a high price.", "sub": [
+        "Its price is open. A rook for that knight with Rxf6 is standard: the rook is worth 5, the squares the knight guarded are worth the game.",
+        "Remove it by a capture or a sacrifice on its square. The queen sacrifice on g7 is the standard form.",
+        "Take the defender away and the piece or square it guarded falls. Removing the guard and undermining are the same idea."
+      ]},
+      {"n": 3, "x": "The sacrifice is only the first move.", "sub": [
+        "After Rxf6 gxf6 the h-file is half open, h5 is free for your queen, and the recapturing pawn is a target too.",
+        "Prefer the removal that also improves your other pieces: Rxf6 opens the f-file for the second rook; Bxh6 opens the h-file for the queen."
+      ]},
+      {"n": 4, "x": "Count the defenders of the target square before and after the removal. The attack works when the count flips (two guards become one, one becomes none).", "sub": [
+        "One guard = one sacrifice. Two guards = no mate yet.",
+        "Then make a second threat first, or overload one guard. He cannot meet two mates, and a guard of two squares can answer only one.",
+        "When the guard has two jobs, overload it."
+      ]},
+      {"n": 5, "x": "Take it with check if you can, or with a move that also threatens mate.", "sub": [
+        "A defender removed with check cannot be replaced: the target falls at once, the attack stays forcing and you gain a tempo.",
+        "A check on the king is itself a removal tool: the king may have to step away from his own guard. When his king must move, use the square he leaves.",
+        "Double the threat: take his queen and remove the guard in one move.",
+        "His queen guards f7: take her. A rook guarded by a queen: attack the queen. A knight guards a square: take it. A loose guard: take it with check.",
+        "His last move may have left a square weak: the defender went to a new square and no longer guards the old one."
+      ]},
+      {"n": 6, "x": "Look at the mate first, before you count material. When the sacrifice removes the guard, calculate the mate at once.", "sub": [
+        "The mating piece is often the knight: it reaches squares no other piece covers. Use it when it can mate, with bishop and rook covering other squares.",
+        "In a material fight it works small: his knight guards a rook, you take the knight with check, and the rook falls. Count the target (the exchange or the piece) to see what you win."
+      ]},
+      {"n": 7, "x": "Related rules:", "sub": [
+        "Do not replace it for him: every defender traded for one of your attackers is his defence refreshed.",
+        "Its neighbours: in a distraction the guard is chased away with another job; in an overload it gets two jobs; in a removal you take it and it is gone.",
+        "Check his recapture first: if the recapturing pawn lands on a square that defends everything, the sacrifice only helped him.",
+        "As the defender, do not let one piece do the whole job. Give key squares a second, cheap defender, a pawn if possible."
+      ]},
+      {"n": 8, "x": "Limits: sacrificing for the key defender is a calculation, not a habit.", "sub": [
+        "With no mate and no material to follow, you just gave a rook for a knight and lost.",
+        "A guard defended twice stays where it is (a queen sacrifice then only trades queens). Count its protectors first; then removal is the wrong plan, and the weakness is elsewhere.",
+        "If another piece can replace the guard, removal gains nothing: count the second guard.",
+        "A defender traded for an equal piece is not removed for free: count the material that comes back."
+      ]}
+    ]},
+    {"h": "Deflection: a gift the defender must take", "pts": [
+      {"n": 9, "x": "Deflection: you give something up so a defender must leave its square. The gift's price is the value of the square it clears.", "sub": [
+        "Put the gift on a square the defender must occupy, not just one it attacks. A defender that may decline has not moved.",
+        "The gift must be big enough that taking it is his smaller loss, or the deflection fails.",
+        "Count before the sacrifice: the king's escape squares first, the defenders second, the size of the gift last.",
+        "Before an attack, count the defenders of the two squares around the king and find a way to make each one move.",
+        "When a piece defends two things, attack the piece, not either thing."
+      ]},
+      {"n": 10, "x": "The last moves are the smallest: after the deflection the finish is usually a quiet rook move to a square that is now undefended.", "sub": [
+        "Defending: keep count of your own defenders and do not spend one on a capture. When he offers a sacrifice, count what leaves the board before you take.",
+        "Limit: a deflection is only as good as his refusals. In one game every offer worked because declining also lost, and the defender offered the rook had no square that kept both squares guarded.",
+        "If the defender can step aside and keep its duty, the sacrifice is only a gift."
+      ]}
+    ]},
+    {"h": "Checks and captures that remove a defender", "pts": [
+      {"n": 11, "x": "A check or capture may be worth most for the defender it removes. A capture often works because it removes a guard: look for the guard first and take the defender, not only the piece."},
+      {"n": 12, "x": "Example 1: three checks.", "sub": [
+        "The knight check on b6 was dropped: its square was well guarded.",
+        "The knight check on e7 was interesting, though the knight was pinned (a pinned knight still attacks).",
+        "When you see a strong move, look for a stronger one. The rook capture on c6 was check and capture, and took a guard of e7: two things weakened at once.",
+        "The knight then reached e7 with check and won the queen: two reasons for one move.",
+        "Prefer a check that is also a capture. Take a piece that guards two squares. Of two checks, take the one that removes a defender. No mate? Win material."
+      ]},
+      {"n": 13, "x": "Example 2: four checks.", "sub": [
+        "The knight checks on f7 and g6 were dropped: no firepower on the mating square, and the queen was pinned. A pinned queen cannot help: use the rooks.",
+        "The rook check on h8 could take a defender off f7, but the rook check on g8 was the move: it pulled the defender off the file, and mate came on the freed square.",
+        "The king's cage (one escape square covered) kept the mate short. Keep the cage every move; with one square left, mate there.",
+        "Count the defenders of the mating square before you give the piece."
+      ]},
+      {"n": 14, "x": "Example 3: captures before checks.", "sub": [
+        "Most checks were dropped: the king could tuck away and the pressure was gone. The checks on d7 and f3 even freed his queen. A check that frees him is a step back.",
+        "So the captures were listed. The knight capture on e5 was out: well guarded.",
+        "The rook capture on d7 removed the guard, so e5 became weak. The knight check on e5, hitting a square shared with the queen, won her.",
+        "Take the guard even at a loss: a rook for a queen is a good trade."
+      ]},
+      {"n": 15, "x": "Example 4: two mate threats beat one defence.", "sub": [
+        "The rook check on f8 was dropped: no clear follow-up.",
+        "The rook capture on g7 was the check: it removed the defender and made h6 and f6 weak. The king had to take and was locked in with few escape squares.",
+        "The bishop move to h6 made two mate threats, queen or bishop on g7.",
+        "...Rg8 did not save Black: the queen check on f6 came first, and mate followed. Mate with the cheaper piece."
+      ]},
+      {"n": 16, "x": "Example 5: drop checks that free his king or meet a counter-attack.", "sub": [
+        "The rook check on h2 lost the lock on the king. A move that undoes your own advantage is a reason to drop it.",
+        "The pawn check looked dangerous, but he answered with the pawn on g4 hitting the queen, and Black ended a rook up.",
+        "The queen capture on g3 took a pawn with check (captures of pawns with check are usually the most interesting checks). It locked the king in more and took away the defence he needed.",
+        "After the rook check on f4, the bishop capture on f4 was mate."
+      ]},
+      {"n": 17, "x": "How to find it:", "steps": [
+        "List the checks and name what each one gains.",
+        "Drop those with no clear follow-up or no piece on the mating square.",
+        "Find the square one move weakens in two ways, and the piece that guards it.",
+        "Take that piece (with check, if the king must take back).",
+        "Name the squares the removal makes weak, and follow with the check that uses them.",
+        "Look for a bishop or queen move that makes two mate threats. Answer his defence with a check on the other square.",
+        "Count the material."
+      ]},
+      {"n": 18, "x": "Limits:", "sub": [
+        "A capture that removes a defender can open the defender's line, cost more than it wins, or win only temporary material. Count after the recapture.",
+        "The removed defender may be replaced, or the check may give the king a square. When the square is guarded again, you gained only a tempo.",
+        "The king need not take when the capturing piece is undefended: check the escape squares first.",
+        "A pawn capture can be met by a piece taking your queen, or the mate can be blocked. Count the guards of the mate square."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U039.p1": [["every king has bodyguard doing most of defensive work", 1], ["classic Nf6 (f3 Black) guards h7 h5, covers g4, blocks h-file", 1], ["also fianchetto bishop, rook f8, knight e7 covering g6, queen f7 or key square", 1], ["defender = what makes best square unavailable; ask what it does not what worth; three-point knight whole defence", 1], ["ask: if it vanished what would attack look like; mate = key defender; price negotiable", 2], ["kill it at high price; Rxf6 rook for knight standard; rook 5, squares worth game", 2], ["removal by capture or sacrifice; queen sac on g7 standard", 2], ["defender whole problem; guarded piece/square falls; removing guard = undermining", 2], ["sac first move: Rxf6 gxf6 h-file half open, h5 for queen, pawn target", 3], ["prefer removal improving pieces: Rxf6 f-file second rook, Bxh6 h-file queen", 3], ["count defenders before and after; works when count flips", 4], ["one guard one sac, two no mate; second threat or overload; cannot meet two mates; guard on two squares answers one", 4], ["guard two jobs: overload", 4], ["take with check or mate threat; removed with check cannot be replaced, falls at once, forcing, tempo", 5], ["check on king is removal tool; king takes road from own guard; use square he leaves", 5], ["double threat: take queen and remove guard", 5], ["queen guards f7 take her; rook guarded by queen attack queen; knight guards square take; loose guard take with check", 5], ["last move left square weak; defender left old square", 5], ["mate first before material; calculate at once", 6], ["knight mating piece, reaches squares; bishop and rook cover others", 6], ["material fight small: knight guards rook, take knight with check, rook falls; count target exchange or piece", 6], ["do not replace it for him; traded defender refreshed", 7], ["neighbours: distraction, overload, removal", 7], ["check recapture: pawn landing on defending square helps him", 7], ["as defender second cheap defender, pawn", 7], ["limit: calculation not habit; no mate no material = rook for knight lost", 8], ["guard defended twice stays; queen sac only trades; count protectors; wrong plan, weakness elsewhere", 8], ["replaceable guard: removal gains nothing; count second guard", 8], ["traded for equal piece not free; count what comes back", 8], ["references L37, L50, L19, L34, L28 point 7, L72, L41, L22, L74, L79, L35, L30", "ref"]],
+    "U039.p2": [["deflection = give up so defender leaves square; price = value of square cleared", 9], ["gift on square defender must occupy not attack; may decline = not moved", 9], ["gift big enough taking is lesser loss", 9], ["count: escape squares, defenders, gift size", 9], ["count defenders of two squares around king; make each move", 9], ["piece defends two things: attack the piece", 9], ["last moves smallest: quiet rook move to undefended square", 10], ["defending: count own defenders, do not spend on capture; count what leaves board before taking", 10], ["limit: only as good as refusals; in game declining also lost; defender offered rook had no square keeping both", 10], ["defender can step aside keeping duty: only a gift", 10]],
+    "U039.p3": [["value of check/capture can be defender removed; look for guard first, take defender not only piece", 11], ["ex1: Nb6 check dropped, square guarded", 12], ["Ne7 check interesting though pinned; pinned knight still attacks", 12], ["strong move look for stronger; Rxc6 check+capture took guard of e7, two things", 12], ["knight e7 with check won queen; two reasons", 12], ["prefer check+capture; take piece guarding two squares; two checks take remover; no mate win material", 12], ["ex2: Nf7, Ng6 dropped: no firepower, queen pinned; pinned queen use rooks", 13], ["Rh8 could take defender off f7; Rg8 the move, pulled defender off file, mate on freed square", 13], ["cage with one escape covered kept mate short; keep cage; one square mate there", 13], ["count defenders of mating square before giving piece", 13], ["ex3: checks dropped, king tucks away, pressure released; d7 and f3 freed queen; check freeing opponent step back", 14], ["captures listed; Nxe5 refused well guarded", 14], ["Rxd7 removed guard, e5 weak, Ne5 check sharing square with queen won her", 14], ["take guard at a loss; rook for queen good", 14], ["ex4: Rf8 check no follow-up dropped", 15], ["Rxg7 check removed defender, h6 f6 weak; king must take, locked in (spice)", 15], ["Bh6 two mate threats queen or bishop g7", 15], ["...Rg8 failed, Qf6 check first, mate; two threats beat one defence; mate with cheaper piece", 15], ["ex5: Rh2 lost lock; anti-spice reason to drop", 16], ["pawn check met by pawn g4 attacking queen, Black rook up; drop check met by counter-attack", 16], ["Qxg3 pawn capture with check most interesting; locked king, took needed defence", 16], ["Rf4 check, Bxf4 mate", 16], ["method: list checks name spice; drop no follow-up or no piece on mating square; square weakened two ways and guard; take with check if king must take; name weak squares, check using them; two mate threats; check on other square; count", 17], ["limits: opens defender's line, costs more, temporary; count after recapture", 18], ["replaced, check gives square; tempo only when guarded again", 18], ["king need not take undefended capturer; check escapes", 18], ["pawn capture met by taking queen or mate blocked; count guards of mate square", 18]]
+  }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "U184",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Queen first, in front (principle Q28)",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "When enemy king exposed and you have preconditions, bring queen to front line first.",
+      "Do this even at move 8, even before development finished.",
+      "**Front, not behind.**",
+      "Why first: she is strongest attacker, so does most damage per move.",
+      "Objection \"she will just be kicked away\" does not apply to queen in front of king."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Attacked by a minor piece, she is not really driven off: attacker spent move developing into defence that does not solve it.",
+      "Attacked by a pawn, pawn move permanently weakens a square in front of king.",
+      "...g6 does not refute Qh5: queen steps deeper, and f6/h6 weak for rest of game.",
+      "Ten moves later a knight can land on f6 and mate; that is why pawn rules exist.",
+      "**Why in front:** on e2/c2 queen watches nothing."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "On h5 (or e2 aimed at h5) she is in contact with king and threatens something every move.",
+      "She is in front to act: \"Not a seat - she is running, she is kicking.\"",
+      "Queen on front line, with knight or rook joining, is what an attack is.",
+      "**Queen + knight** is one of classic mating pairs.",
+      "**Preconditions checklist** — without these it is Scholar's Mate and it does not work."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Pawn cover compromised or doubled; no...f6-type defender left.",
+      "Natural defender has left: knight driven from f6 by pawn push (e5 in French structures), or pieces all on other wing.",
+      "Few pieces near king, and one pawn (h7) only defended by king itself.",
+      "You already have two pieces pointing at king — then add third and strongest.",
+      "Model structure: 1.e4 e6 2.d4 c5 3.c3 Nf6 4.e5 (knight must leave), now Qh5."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Queen first at move 8, development unfinished.",
+      "Automatic Nf3 and castling would be inaccuracy following development rules into position with no attack.",
+      "Quieter structures: after bishop trade on f6 doubled pawns (Carlsbad-style), queen belongs on e2 heading for h5.",
+      "Plan is attack on exposed king, not completing development for its own sake.",
+      "Rooks are last piece to join attack; they can wait."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Without open file rooks have nowhere to go.",
+      "Queen cannot wait: she loses a tempo every move she is in wrong place.",
+      "Limit: **no preconditions = no attack**.",
+      "Scholar's Mate without them: queen comes out, gets kicked by...g6.",
+      "Defender develops with tempo (...Nf6); three useful moves later attacker has nothing, opponent better developed."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Unjustified attack is just broken queen rule.",
+      "If defender can close diagonal queen is using (French example...f5 blocks it), queen has no future there; attack is not on — go back to normal development.",
+      "Once attack refuted or traded off, queen returns to quiet square.",
+      "Do not keep feeding her forward because \"the rule says front\"."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

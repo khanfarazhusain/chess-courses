@@ -1,0 +1,354 @@
+{
+ "id": "U100",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Why the centre",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **centre** is where a piece's power lives: from there it controls the most squares, reaches both wings, and can switch sides fast.",
+      "The knight is the clearest case: eight squares from the centre, two from the corner.",
+      "It is not only about occupying squares but about **mobility and flexibility**: a piece near the centre is \"a highway\", able to attack and defend on either wing without a long trip.",
+      "Centralised pieces create combinations because they reach the critical square in one move instead of three."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Keep the pieces close to the centre and let the centre do the work.",
+      "Before a move ask where the piece will be strong, not only what it attacks: f3 and c3 for knights, e4/d4-style squares for the rest.",
+      "Centralise with support: a knight on a strong central square that can be kicked is not centralised for long.",
+      "Use the centre as a **transfer station**: the same piece should switch from queenside to kingside in two moves, not six."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The centre is a **pivot**, not a home: put the pieces where they touch both wings before choosing the attack (a rook on e4 or a queen on c2 can switch in one move).",
+      "The principle is about reach, not about standing on d4/d5. A bishop on b2 or g2 is \"far\" from the centre and controls it completely; a rook on an open file far from the middle is often the strongest piece on the board.",
+      "Centre your pieces when it gains squares or lines, not to decorate the middle."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A **closed centre** changes the rule: then files, diagonals, and outposts decide, and a knight may belong on the wing."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Control: occupation or from a distance",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The goal is control of the four central squares (d4, e4, d5, e5), not occupation of them; occupation is one means.",
+      "Every opening fights for the central squares, differing only in the means (pawns, knights, bishops, or the c-pawn).",
+      "1.e4, 1.d4, and 1.c4 each take or control a central square, so the choice is style, not principle.",
+      "Choose the system whose positions you enjoy, because discomfort produces inaccurate moves."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Classical way**: occupy the centre with pawns. White aims for two or three pawns there; Black needs at least one."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "Two things happen at once and both are permanent:",
+     "sub": [
+      "The room behind the pawns is yours: every square behind a central pawn (c3, d3, e3, f4 around a d4/e4 pair) is a comfortable home for your pieces, so you develop freely while he has to find squares.",
+      "It takes squares away from him: a pawn may attack any piece and the piece must move, so pawns are the only men that force pieces around for free; advancing them keeps shrinking his space.",
+      "The textbook case is the Alekhine Defence chase, 1.e4 Nf6 2.e5 Nd5 3.c4 Nb6 4.d4: White gets the whole centre behind the pawns, Black almost nothing."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A classical pawn on d4 or e4 controls central squares and blockades the enemy pawn in front of it (a pawn on d5 blockades the d4 pawn; d4-d5 becomes illegal), but it can also become a target.",
+      "Occupation is strong only while the pawn is supported.",
+      "**Hypermodern way**: control the centre from a distance with pieces and keep the pawns back (a knight on f6 controls e4 without a pawn move; a bishop on b7 aims at e4 along the long diagonal)."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "If you like space, take the centre with pawns on d4 and e4; if you like piece play, put the knight on f6 and the bishop on b7.",
+      "Name the four central squares and who controls each.",
+      "Count the pawns and pieces controlling them on each side (and when you cannot decide, count the squares each side controls).",
+      "Decide whether your plan is occupation or control from a distance.",
+      "If you occupy, count the enemy pawns that can attack the occupier."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "If you control from a distance, keep a pawn ready to strike at his centre.",
+      "When your centre pawn is attacked by two pawns, prepare to give it up or to push it.",
+      "Occupation can overextend: a pawn centre without support becomes a target.",
+      "Control from a distance can be crushed: a hypermodern setup with no central counter-thrust leaves him a free hand.",
+      "Take the means that matches the position, not the label."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "White: take the centre with two pawns and add the third if there is no resistance (e- and d-pawns first, then c4).",
+      "Black: get at least one pawn into the centre (it makes the whole game easier) and fight the opponent's centre with a pawn, not with pieces alone.",
+      "Do it early, before the pieces come out: the space you gain is what the pieces develop into.",
+      "When he leaves the centre alone, do not mirror him; put two pawns side by side on the fourth rank (e4 with d4, or e5 with d5)."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Two connected central pawns are the wall the pieces work behind and a wedge no single pawn can challenge.",
+      "Leave the f-pawn at home: pushing it opens the a7-g1 diagonal toward your own king after castling; if you want a third central pawn, c4 is the safe one.",
+      "If the opponent's setup punishes an immediate centre (it can be undermined by a break you cannot answer), prepare it with pieces first."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Central pawns have a second job beyond space: they support a knight on an **outpost**, and that support must come from the d-, e-, or c-pawn, never the f-pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Mobile centre, closed centre",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A pawn centre is strongest while it can still move; the move that fixes it takes that away from whoever has to defend it.",
+      "Closing the tension hands the centre over: when a pawn advances past the point of contact instead of resolving it, the opponent gets the squares behind it for free.",
+      "The pawn that closes the position closes its own pieces in too; the bishop and rook behind it must find a route that no longer exists."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Two pawns abreast are worth more than two pawns with an enemy pawn between them, because only one of the pairs can advance.",
+      "A centre that cannot be attacked is a permanent advantage, so the side facing it must open lines before the pawns are supported.",
+      "Push the pawns after the pieces are placed, not before: the pieces in front decide which push comes first.",
+      "When the opponent offers to close the centre, count whose pieces the closed lines help before accepting."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "When you own the centre, put the rooks on the files your pawns will open.",
+      "With the closed position, find the break that opens it on your side and prepare it before pushing.",
+      "When short of space, do not spend moves putting pawns in front of your own bishops.",
+      "Closing is sometimes right: if the blockading pawn is supported and the opponent's bishops are on the other colour, closing can be sound (context matters).",
+      "A **mobile centre** is a weapon, not a target."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "In one Evans Gambit game 7...exd4 gave White a mobile centre (pawns on d5 and e5 pushed Black's pieces back); 7...Bb6 is the counter: offer the e5 pawn and, if queens come off, Black's structure is better.",
+      "Against the Evans give the pawn back and castle, and offer a pawn to keep the queen off the board.",
+      "9.d5 and 10.e5 gained space (the knight went e7-g6 and d5 could not be taken)."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "11.e6 is a key break: the pawn takes f7 and d6 from the king with the c4 bishop joining. e6 is the pawn that breaks the king's cover, so push it when the king is still on e8.",
+      "When he pushes e6, take with the f-pawn and count.",
+      "14.Ng5 and 16.Nf7 won the exchange (a knight on f7 supported by the c4 bishop wins the exchange).",
+      "19.Bxd6 took the last defender of the dark squares; when you can play Bxd6, do it."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "23.Qg8+ 24.fxg8=Q# ended it with a second queen; the eighth rank is the mating rank: check on g8 with his king on f8 and promote with check when the king must take.",
+      "Before you open the centre, ask whether Black can castle: the punishment came from the missing castle and the e6 pawn, not from the gambit; 7...exd4 is only the slower road."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Ruy Lopez with 3...Bc5",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "4.c3 prepares d4 and takes away Black's foothold in the centre.",
+      "Meet 3...Bc5 with c3 and d4, and take the foothold pawn when its defender is gone (with his knight on f6, take on e5).",
+      "Routine castling with 5...0-0 can be a mistake, letting d4 come with tempo.",
+      "Castling is not a move for the rules alone; castle only when the centre is settled.",
+      "When he castles early, play d5."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "5...d5, a pawn sacrifice, is as the way to fight for the centre: a break on d5 is worth a pawn because the bishop pair and the centre count for more.",
+      "Give material back when it buys the centre.",
+      "8.d5 drove the knight from c6 to b8 with tempo and the pawns on d5 and d6 held the centre.",
+      "9.d6 kept the grip, breaking Black's development (a pawn on d6 is a nail in his position).",
+      "10.Bf4 brought the bishop to an active square."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Rooks can use empty central squares as pivots (23.Rd3, 29.Rd4, 30.Rdg4 won); when your rooks are doubled, find the central pivot."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The early queen and the centre",
+   "pts": [
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "4...Qe7 before development was a principle violation: the queen came out early and became a target (Qe7 is a target, not a plan).",
+      "Do not bring the queen out before the minor pieces; when he plays Qe7 early, castle and open the centre.",
+      "5...a6 allowed 6.Bxc6 dxc6 7.Nxe5 because the e5 pawn had only the queen as a defender; take e5 when the queen defends it alone.",
+      "7...Qxe5 8.d4 removed the bishop pair and gave White the centre and the better pawns."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "A pawn for the **bishop pair** is a good trade when the centre opens; think about it when it is offered.",
+      "Pawn moves like h5 and b6 that do not help the queen are wasted; the queen can be forced back to f8 and do nothing.",
+      "16.Bxc7 offered the queen for c7; 16...Rxd1 17.Raxd1 left the king in the centre without escape squares; 18.Rd8+ and 19.Nd6+ finished.",
+      "Run the rook to d8 when the king is on e8 (an open d-file against a king on e8 wins) and use the knight check to win the last piece."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Black's centre was taken out pawn by pawn: the early queen was a violation in itself, so the game is a chain of consequences, not one blunder."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "More space, no pressure on it",
+   "pts": [
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "A defence that puts no pressure on your centre leaves you with more space and better pieces, and that is the whole advantage.",
+      "Play the opening in its own spirit: the Gruenfeld needs pressure on d4, so a knight on b6 or d7 gives nothing.",
+      "Read his first ten moves for pressure on your centre; if there is none, take space and improve your worst piece."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Do not attack a king that is weakening himself: with more space, improve first, note the squares his pawn moves leave empty, and the attack will still be there when his pawns have moved.",
+      "When two squares fall by his own moves, stop improving and count every check before the quiet move.",
+      "His fxe4 gave the white knight e4 and opened the line to g6, so when he plays f5 and later takes on e4, look at g6 first.",
+      "The pattern 22.Nxg6 Kxg6 23.Bh5+ works when the bishop can check from h5 and the king has no square left."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Play the knight sacrifice only when the check after it takes the last square; count the checks after Kxg6.",
+      "A queen that walks to the far flank does not defend the king (a queen on a3 has no line to g6 or h5); when his queen leaves the king's wing, count your attacking moves.",
+      "The sacrifice fails when his queen covers h5 and his king keeps one square; timing matters: in the game 21...Qe7 came one move too late, as the knight already stood on h4."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The central pivot in attack",
+   "pts": [
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Castle before the pawn storm when the king is the target, and give the pawn back for the position.",
+      "Look for the move that does two jobs (e.g., Qc2 defends c7 and eyes h7).",
+      "When the defender must answer one threat, look at the second job your own piece is doing.",
+      "The rook can walk sideways on the third rank to reach h7.",
+      "Answer the right question: stop his plan, not his last move."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Trade the piece that has no counterpart only for a central square, never for a wing pawn.",
+      "Cash the attack with checks that take squares, not with material: checks that remove escape squares come first (Rg5+, Rxh5+ and h3+ each removed an escape square first).",
+      "The pivot only works while the centre is stable.",
+      "In one game the same position turned worse for White the moment he took on d5 and traded into Black's activity (22.exd5 Re8 23.Qf3 Ne5).",
+      "In another game the stonewall was strong only because the f7 x-ray already existed."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Centralising without a target is just developing."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Repertoire depth",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Memorise the **tabiya**, not the moves: the position where theory ends, with its pawn break, its trade, and its endgame.",
+      "Have three plans per opening, because what you do on move sixteen decides whether the opening was any good.",
+      "Two repertoire depths: 10-12 moves in the mainlines you actually play and 14-20 plies in the sharp lines you expect from strong opponents.",
+      "Below 10 moves you are still in his book; past 20 you are memorising moves no one will play."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "The **novelty lab**: once the tabiya is fixed, look for sidelines in moves 7-15 that the engine scores between -0.15 and +0.25 and where human results beat that evaluation (moves his preparation does not cover).",
+      "The engine number says what it costs; the human result says what it earns."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

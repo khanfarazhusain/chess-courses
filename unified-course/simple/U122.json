@@ -1,0 +1,387 @@
+{
+  "id": "U122",
+  "secs": [
+    {"h": "Where to look first", "pts": [
+      {"n": 1, "x": "Before you calculate, ask three questions. They tell you where to look.", "sub": [
+        "What did his last move leave unguarded? Every move takes energy from one square and gives it to another, so one square is now weaker. If his last move pulled a piece away from a square, look at that square first.",
+        "Where do two of your pieces meet? A shared square next to his king is the killer common square: the place where a combination ends. When two pieces aim at one square near his king, count the sacrifices there.",
+        "What does the position now free? A pawn move or capture can open a file for a rook or a diagonal for a bishop. Look at the file or diagonal a moved pawn opens, and past the square the move touched: the effect on the whole board matters more than the square in front of you.",
+        "A deflection forces the weakness on him: pull a defender away, and his next position has a square nobody guards.",
+        "One move can do all three: a capture can weaken a square, free a piece and make a common square at once.",
+        "List the candidates before you analyse any of them. Write them down first and fix the list. Then look at each branch once and only once.",
+        "The questions say where to look; they do not prove a move. A quiet move can win with no weakness and no common square. Use them to shorten the search, not to end it."
+      ]}
+    ]},
+    {"h": "Checks", "pts": [
+      {"n": 2, "x": "Checks come first: a check is the strongest forcing move.", "sub": [
+        "The rules make him answer it. It gives him no choice and cuts his replies the most, so look at checks before captures and threats.",
+        "Looking for checks trains your eye: you learn where the king's squares are and see the attack before it exists.",
+        "A double check is the strongest kind: the king must move, and no piece can block or take the checker. A queen far from the king often reaches it by a bounce over two squares."
+      ]},
+      {"n": 3, "x": "Write down every check, even the silly or outrageous ones.", "sub": [
+        "A check that fails is one line you no longer have to calculate. An outrageous check costs one line of work: look at it, and drop it if his answer holds.",
+        "Give each dropped check a reason, not a feeling.",
+        "A silly check can show the real weakness, and a failed check can show where the real one is. So test it: the list is cheap, and missing the winning check is expensive.",
+        "The winning check is often the last on the list. When the first fails, do not stop: if you see three, test all three."
+      ]},
+      {"n": 4, "x": "Rank the checks.", "sub": [
+        "The most forcing check leaves the fewest replies. Count the legal replies to each and keep the one with the fewest.",
+        "The best check also does something useful. Do not play a check because it sounds strong.",
+        "A quiet move can be stronger than a check. Judge a move by its result, not by how loud it sounds.",
+        "Take the highest-quality check: one check drives the king to a bad square, another does not.",
+        "A check that also gains a tempo (it drives the king and frees your piece) is the best kind. A check with a sacrifice is stronger still: it takes material and keeps the move."
+      ]},
+      {"n": 5, "x": "A sacrifice that forces the reply works like a check.", "sub": [
+        "If he must take, you have chosen his next move for him. His forced answer is part of your plan: treat it as fixed and go on.",
+        "The sacrifice that leaves one reply is the cheapest win.",
+        "Every check makes a new position. Calculate the board after the check, not the board you hoped for.",
+        "Many combinations are checks from the first move to the last. The path is forced and visible to the end, with one reply for him at each step.",
+        "The first check tells you where his king goes; every following move uses that square."
+      ]},
+      {"n": 6, "x": "A chain of checks ends in mate when each check takes a square. Count before the first check.", "sub": [
+        "Count the squares the king loses as the chain runs. Each check does damage he cannot undo: it takes a square he can never win back.",
+        "Take the escape squares first, while the checks last. The pawn in front of the king is a defender: take it with a check.",
+        "Start with the check that drives the king to the edge, and note the tempo each check gives.",
+        "The queen is often given last, when the net is tight: one more sacrifice ends it. The last move is usually the quiet mate.",
+        "Count to the end before the first check: if one check frees the king, the chain is broken.",
+        "Count the checks before you calculate: two checks take two lines, ten take ten. With two checks, calculate both first.",
+        "Ask where each check puts his king, not only what it attacks. Look for the whole chain, not just the first check."
+      ]},
+      {"n": 7, "x": "After the sacrifice, collect.", "sub": [
+        "The sacrifice that leaves one reply collects. When it forces one reply, follow it with the fork: the check brings the knight to the square that hits both pieces.",
+        "A king hunt needs a second attacker: one piece cannot chase a king alone. When the king runs, bring a second piece. A finish like this works because the sacrifice and the fork use different pieces.",
+        "The attack ends when the material is enough: a whole piece up wins without a mate. Then stop the hunt and keep the piece.",
+        "The final mate often comes from a piece you did not move, so leave the covering pieces in place."
+      ]},
+      {"n": 8, "x": "How to play the checks:", "steps": [
+        "List all your checks, sacrifices too, and the square each drives the king to.",
+        "Count his legal replies to each. Keep the check with the fewest replies: the one that takes the most squares.",
+        "Look once more for a better check.",
+        "Follow the forced replies to the end, and check the final position once more.",
+        "Go on with checks while each keeps the king trapped. Use the tempo each check gives to bring another piece.",
+        "Stop when a check would free his king.",
+        "If no check wins, go on to the captures. If two checks win, take the one that is easier to calculate."
+      ]},
+      {"n": 9, "x": "Which check, when:", "sub": [
+        "His king has no square: start the chain. The chain ends in mate: play it.",
+        "Two checks exist: take the one that covers more squares. Two checks win: take the one with fewer replies.",
+        "A check frees his king: keep it in reserve.",
+        "His king is near the edge: hold it there. His king has one escape square: find the check that takes it.",
+        "A piece is loose: look for the check that saves it.",
+        "The pawn wall stands in front of his king: break it with a check. The queen can be given: calculate it.",
+        "Your queen and rook are near his king: write the checks. A check looks silly: look one move, then drop it."
+      ]},
+      {"n": 10, "x": "Checks are not free.", "sub": [
+        "A check that gains nothing gives him a free move and can push your queen to a worse square.",
+        "A check that pushes his king toward safety helps him, and the chain ends with a lost piece. A check can be the worst move. In one famous game every check took a square, which is why that chain ended in mate.",
+        "A check that gives him a square, or leaves his king better placed, is a bad check and ruins the chain. If a quiet move takes a square and a check gives one, play the quiet move.",
+        "Look at silly checks only to drop them. In a quiet position with no useful check, the time belongs to the plan.",
+        "Testing every check costs time. In a fast game keep the list short: test and drop quickly; do not calculate each one to the end.",
+        "A check that leaves your own piece pinned is not a resource.",
+        "Advice needs the position: check every position with your own eyes before you use the rule."
+      ]}
+    ]},
+    {"h": "Captures", "pts": [
+      {"n": 11, "x": "Captures come second.", "sub": [
+        "A capture does not force a reply like a check, so he keeps several answers. It is a forcing move of the second rank: he usually must recapture, so his reply is nearly forced.",
+        "If there are no checks, the captures are the next list. No checks does not mean no forcing move.",
+        "List your captures before your plans. A free rook is the first move to check, not the last.",
+        "Look first at the captures that gain most, and calculate only those deeper. Test the biggest first, even if it looks absurd: in one game a queen capture on a6 looked absurd and won.",
+        "Before each capture, write down his likely recapture."
+      ]},
+      {"n": 12, "x": "Calculate a capture to the end.", "sub": [
+        "The calculation must reach the last simple capture, not stop at the first clever idea. In one game a grandmaster played Rd5 and missed Rxc7, which won a whole rook: strong players are human too.",
+        "A capture that wins material is a result too: not every game ends in mate.",
+        "After the recapture, look for the check that wins the piece back.",
+        "A capture can be the first move of a mating net.",
+        "Drop the captures that lose material for nothing, and give a reason."
+      ]},
+      {"n": 13, "x": "Judge a capture by what it changes, not by the piece it takes.", "sub": [
+        "A capture can open a line, make a new check possible or remove the defender of a square. That can be worth more than the piece taken (for example, a capture that opens a diagonal). The square you open matters more than the material you take.",
+        "The recapture leaves a weakness: the piece that takes has left the square it guarded. A pawn that takes leaves holes behind it.",
+        "The recapture square is a new chance: check what your pieces can do once his pawn or piece has moved there.",
+        "A semi-protected piece is a target. If his queen is guarded once and attacked once, a capture can remove the guard: when his queen has one guard, cut it.",
+        "A capture can drag a piece out to a worse square. When a capture drags a knight away, attack the square it left."
+      ]},
+      {"n": 14, "x": "Do not capture on reflex.", "sub": [
+        "The recapture is the move he has prepared, and sometimes a check is stronger. Before you recapture, look for something better, a check first.",
+        "Do not capture only to end the tension. Tension makes him calculate; keeping it makes him work, and that is pressure.",
+        "Judge the position after the capture, not the material gained.",
+        "In an endgame a pawn capture is worth more, because the pawn can become a queen.",
+        "Count pawns only when no forcing move is left."
+      ]},
+      {"n": 15, "x": "Know what is legal.", "sub": [
+        "A move that looks possible may be forbidden, and a wrong belief about legality ruins the line. A line that needs an illegal move is not a line, so check that your own move is legal before you play it.",
+        "A pin saves work. Example: the bishop on e7 cannot move at all, so no line with a bishop move exists.",
+        "Ask which of his pieces can move at all, and drop every line that needs a pinned enemy piece to move. A pinned piece cannot defend the square it attacks.",
+        "This check is the same at every level, and missing it costs the same."
+      ]},
+      {"n": 16, "x": "How to choose a capture:", "steps": [
+        "List the captures and the piece that will recapture.",
+        "Note the squares the recapture frees or blocks, and find the move that uses the new weakness.",
+        "Take the capture that gains most or opens the most lines. Look for the check the capture makes possible.",
+        "Take the free capture first and check the recapture.",
+        "Play the line to a quiet position and judge it there.",
+        "Compare the capture with keeping the tension.",
+        "Check his best defence, then take. If the capture wins material, play it."
+      ]},
+      {"n": 17, "x": "Which capture, when:", "sub": [
+        "He offers a piece: calculate both the capture and the refusal, count the recapture, then take it.",
+        "He has a loose piece: take it if there is nothing better. You are short of time: take the free material.",
+        "His defender is pinned: attack what it guards.",
+        "His pawn recaptures: look at the hole. The recapture is not forced: count his other replies.",
+        "The position is sharp: keep the tension, do not simplify. You are material up: simplify."
+      ]},
+      {"n": 18, "x": "Captures have limits.", "sub": [
+        "A capture that opens a line for him is a gift. Check what the recapture frees before you take.",
+        "Every capture changes the position and can help the defender untangle. Simplifying helps the side that is worse.",
+        "Do not capture for its own sake. The order tells you when to look at captures, not that you must play one.",
+        "Captures end the tension and can help the defender. A capture that wins a pawn can still lose the game if it opens a file for him.",
+        "\"Take the free material\" fails when the capture is poisoned: the recapture can be a fork, a pin or mate. (The free rook in the grandmaster's game really was free; missing it was a calculation error.) So check the recapture, and what the capture opens, before you take."
+      ]}
+    ]},
+    {"h": "Threats", "pts": [
+      {"n": 19, "x": "Threats come third. The threat of mate is the biggest.", "sub": [
+        "Checks and captures are the base; the threat of mate is the top of the list. A mate in one or two limits his replies more than a capture does.",
+        "\"Major threats\" means more than attacks: a mate in one or two, a new passed pawn, or an attack on the queen.",
+        "The queen is worth most. An attack on a queen is not a check, so the queen need not move at once.",
+        "A major threat is urgent: if he ignores it, he loses a piece or the game. That makes the move forcing.",
+        "The order is checks, captures, then threats: use threats when there are no checks. Survey first: look at his king and loose pieces, then build the list."
+      ]},
+      {"n": 20, "x": "A threat is weaker than a check, so two threats beat one.", "sub": [
+        "He has several answers to a threat. One threat often turns into a chase (cat and mouse); a threat he meets with one move is only a chase.",
+        "Two threats at once are much stronger, and the position is usually decided: two threats beat one, always.",
+        "A quiet move can make the threat. A pin or an interference can supply the missing piece.",
+        "Prefer the threat his pieces cannot reach, and the one whose defence costs him most (a piece)."
+      ]},
+      {"n": 21, "x": "How to find the threat:", "steps": [
+        "Look at his king and his loose pieces.",
+        "List checks, captures and mate threats.",
+        "Ask: what mate in one can I threaten, which piece can attack his queen, and what passed pawn can my next move make?",
+        "Use the lazy shortcut: imagine he cannot answer, and solve how you would mate him in two moves.",
+        "Go back to the real game, take the same path, and check he has no defence against it.",
+        "Find the move that makes two threats and calculate his best defence to each. If he cannot meet both, the position is won.",
+        "Check his best defence, and take the line that survives it."
+      ]},
+      {"n": 22, "x": "Which threat, when:", "sub": [
+        "No checks: look for a mate threat first. No check works: take the capture that threatens mate.",
+        "His king is boxed in: look for the smothered mate. It is common when the king is shut in; the knight gives it.",
+        "The mate needs a sacrifice: look at it twice. His king has one defender: look for two mating threats.",
+        "Mate ends the war; material only wins a battle. Choose the line that ends the game: when material and mate compete, take the mate.",
+        "His queen is active: attack it and improve a piece.",
+        "You have a pawn majority: make a passed pawn.",
+        "Your attack is slow: check whether a quiet threat is stronger than a check."
+      ]},
+      {"n": 23, "x": "Threats have limits.", "sub": [
+        "A failed mate threat leaves your pieces on bad squares. Count his defensive moves before you commit.",
+        "A threat he can stop with one move is only a chase and costs clock time.",
+        "He can answer a threat with a counter-threat, so you must still calculate the move. The idea sorts the candidates; it does not prove the win."
+      ]}
+    ]},
+    {"h": "The sting in the tail", "pts": [
+      {"n": 24, "x": "A sting in the tail is a move near the end of his line that he did not see. It refutes his line from behind.", "sub": [
+        "His combination is not sound just because it exists: examine it. A combination ends where he stopped looking.",
+        "The sting is often quiet: a freeing or caging move, not a check.",
+        "A material bias stops the search. A bishop with no counterpart can be worth more than its value, even more than a rook.",
+        "If his line wins a pawn but gives you counterplay, the tail may be yours.",
+        "Be skeptical: check the end of his line, not only the start. Do not accept a sacrifice just because it looks forced; the last move decides."
+      ]},
+      {"n": 25, "x": "How to check his line:", "steps": [
+        "Take his idea seriously and play it out.",
+        "Find the first move in his line that is not forced.",
+        "Look at the position after his last planned move.",
+        "Ask what your pieces can do there, above all with quiet moves.",
+        "Judge the final position, not the material in the middle.",
+        "If the tail is good for you, play into the line."
+      ]},
+      {"n": 26, "x": "When to look for the sting, and when to stop:", "sub": [
+        "He offers a sacrifice: calculate the end, not the start.",
+        "His line wins a pawn: look for your counterplay.",
+        "A capture looks forced: check the position after it.",
+        "You see a quiet resource: look one move further.",
+        "Suspicion can become paranoia. Some sacrifices are simply sound, and if you look for a sting in every line, you stop trusting good moves.",
+        "The search costs clock time. In a fast game the safe answer is to decline the line. Check the tail; do not hunt for ghosts."
+      ]}
+    ]},
+    {"h": "A model game: in chaos, the forcing move wins", "pts": [
+      {"n": 27, "x": "In one game the position turned chaotic, and the forcing moves won.", "sub": [
+        "Black gives the bishop pair for the c3 knight again, planning to let the bishop come to a3 and take it.",
+        "12.Nd2 is an inaccuracy; 12.Bd3 was better, since ...Bxa4 then leaves the bishop loose. 12...Bxa4 wins a pawn and takes the bishop White wanted to use.",
+        "White's c4 breaks the position open for the bishops, and the game turns chaotic. In chaos the forcing move wins.",
+        "29...Ra1 ties White's pieces to the back rank (30.Nf6+ does not help White). 33...Nd2 was the best move, threatening Nf1+.",
+        "35...Qg1 threatens Qh2 mate, and every check after it drives the king into the net.",
+        "41...Nxg6 holds f8, so hxg6 and fxg6 do not mate.",
+        "Limit: a mate threat is strong only while the checks last. If his king has an escape square and your queen has no second target, the forcing move is a check that loses a tempo, and the quiet move was better."
+      ]},
+      {"n": 28, "x": "Use this method when the position has opened, both kings are exposed, his pieces are tied to defending one square, and you can threaten mate in one:", "steps": [
+        "Count the forcing moves before the quiet ones.",
+        "Look for a mate in one you can threaten.",
+        "Use the rook on the back rank to take escape squares.",
+        "Keep your king safe and the checks coming.",
+        "When his checks run out, take the material."
+      ]}
+    ]},
+    {"h": "Worked positions", "pts": [
+      {"n": 29, "x": "Position 58: four checks, and the outrageous one won.", "sub": [
+        "The checks were Qb1+, Qa1+, Rb2xb2 and Ra3+. The queen checks were easy to drop: nothing new appeared. The rook capture on b2 freed b1 but had no follow-up.",
+        "The rook check on a3 was a sacrifice, and it won: the pawn move freed the rook to b1, and Qb1 was mate.",
+        "The king that takes on a3 has left b2 and a1. That weakness of the last move gives the next check its point.",
+        "A check that looks outrageous can be the best: test it before you drop it. Do not drop a check only because it loses material. A sacrifice check is cheap to calculate (few replies).",
+        "A pawn move that takes a defender is a liberation.",
+        "Method: write every check; say what the reply is and what it changes; drop those that change nothing; look at the square a sacrifice opens or frees; find the mate on it. Many checks: test all, then order them. Obvious checks gain nothing: try the sacrifice. A defender is in the way: take it with a check. The king must take: look at the squares it left.",
+        "Limit: a failed sacrifice check loses the game, and the replies are not always forced. This line is a forced mate. When the king has a choice of squares, calculate each before you give the piece."
+      ]},
+      {"n": 30, "x": "Position 89: three checks, one real.", "sub": [
+        "The checks were Qf2+, Qf1+ and Bxf3. Qf2+ was dropped: the piece that took it was safe and nothing followed. Qf1+ was dropped for the same reason: f1 was guarded.",
+        "Bxf3 was the one: it took a defender and forced the rook to take. That left f1 weak, and then Qf1+ mated.",
+        "So a weak check becomes the winning check after the right capture: the weak square comes from the capture. Name the weak square after the recapture.",
+        "A check on a guarded piece gains nothing. A capture can prepare the check you dropped. The order of the list is not the order of the moves.",
+        "Method: list the checks; drop those that land on a guarded piece; look for a capture that takes a defender; play the forced recapture; check the square that is now weak; mate.",
+        "Use it when a check is refused (try the capture first), a defender holds a square (take it), the queen check failed early (look again later), or the rook must recapture (look at the file).",
+        "Limit: a capture that prepares a check can also give his rook a better square, and the weak square can be guarded again. This line is forced; if the defender has a resource, the prepared check fails too."
+      ]},
+      {"n": 31, "x": "Position 103: no check or capture worked, so the threat of mate in one did.", "sub": [
+        "The checks did nothing and neither did the captures, so the list moved on to the major threats. The threat of mate in one is the biggest, because it forces a reply.",
+        "A pawn on a6 already made b7 a shared square, and the threat of mate on b7 came from it. A pawn can make a shared square.",
+        "He had no check, so he had to answer. If he took the pawn, a8 became weak, and the check on a8 was mate.",
+        "A threat can be stronger than a check: it keeps your pieces and forces the reply. Do not take a pawn when a mate is there.",
+        "Method: list the checks, then the captures, then the threats; find the mate in one; check he has no check of his own; play the threat and read the reply; mate on the square it weakens.",
+        "Use it when checks and captures do nothing, a pawn is near his king (look at the squares it takes), he has no check (make the threat), or his reply weakens a square (mate there).",
+        "Limit: a threat works only if he has no check. If he has one, the threat gives him a free move, and the mate in one may not exist. Check that first for the defender."
+      ]},
+      {"n": 32, "x": "Position 105: the only check seemed to lose the queen, and it mated.", "sub": [
+        "There was only one check, and it seemed to lose the queen. It was calculated anyway: Black had to take or block, and the block lost the queen at once.",
+        "The capture created two spices: a weakness of the last move and an open diagonal. The position already had a lock on the king, so the mate was near: the bishop check on g6 mated.",
+        "Do not reject a check because it looks bad: follow it one move. A check that loses the queen can still mate. A block usually loses at once.",
+        "Method: play the check and list the replies; play each, even the worst-looking; name the square the reply weakens; look for the mate on it; confirm.",
+        "Use it when only one check exists, it offers the queen (count the replies), the king is caged (the mate is near), or the block loses (the capture is safe).",
+        "Limit: a check that offers the queen can lose the game, and the reply may be a defensive capture you did not see. This line is a forced mate; when the defender has a second reply, the offer is a loss."
+      ]},
+      {"n": 33, "x": "Position 133: an attack on the queen that looks through to the mate.", "sub": [
+        "There were no checks, and the captures did nothing: each left a weakness that could not be used. A weakness you cannot use is not a weakness.",
+        "So the list went to the major threats; an attack on the queen is one. Qg5 attacked the knight and looked through to d8: two jobs (the queen and the mate). If the knight took, Qxd8 mated, so the move limited his replies after all.",
+        "Then the rook check on c7 attacked the queen, and the shared square g7 went from candidate to mating square. From the start the bishop looked at g7 and f8: a candidate. The forcing moves turned it into a mate.",
+        "Look through your pieces to the mating square. A candidate square becomes a mate when the checks arrive.",
+        "Method: list the checks, and if there are none, the captures; drop those whose weakness cannot be used; find the move that attacks the queen and looks through to a mating square; play it and read the reply; promote the candidate square with the next check; mate on it.",
+        "Use it when there are no checks and the captures are useless (attack the queen), two of your pieces look at one square (keep it in mind), the queen must move (take the square she leaves), or the candidate square is g7.",
+        "Limit: a threat that is not forced gives him a free move, and the queen may be defended. When the queen can move safely, the threat gains only a tempo."
+      ]},
+      {"n": 34, "x": "Position 171: the outrageous pawn capture on g7 won.", "sub": [
+        "The Qg8+ check was dropped: the king took and nothing followed. The queen check on g7 did not work either: the king went to g8.",
+        "The bishop check on g7 was dangerous. With the black king very exposed, even a perpetual check was a check to keep in hand: a perpetual is a result, but only half a point.",
+        "The pawn capture on g7 was the winner: it took the piece and opened the file, so a new check was ready on f8. The pawn capture on f8 was mate: the pawn on the seventh is a new queen.",
+        "The outrageous check was worth the look: a check that looks bad can be useful. The capture that opens the file wins.",
+        "Method: list every check, even bad-looking ones; drop the one that gives the king a safe square; keep the dangerous check in hand for a perpetual; look for the capture that opens the file in front of the king; use the new check; mate with the piece that has just arrived.",
+        "Use it when the king takes (drop that check), a dangerous check is there (keep it in mind), a pawn can take on g7 (look at the file), or the pawn reaches f8 (mate).",
+        "Limit: the capture on g7 can lose the pawn for nothing if the file stays closed. This line mates at once; count the guards on the mate square."
+      ]},
+      {"n": 35, "x": "Position 177: a quiet rook move made a mate threat.", "sub": [
+        "The one check and the captures (Rxf8, Nxf5 and one more) had no usable spice. The major threats came next, and a mate in one was ready.",
+        "The rook move to a1 threatened Rxa4. So the quiet rook move, with no check, was best: a quiet move can be the strongest.",
+        "Black had no good answer: if the rook moved, White gave the check, then took more material. Even a careless move kept a winning position: the pin was still there, and a rook could double on the file. A pin keeps the position safe.",
+        "A mate in one is a major threat and wins even without a check: he must answer it.",
+        "Method: list the checks and drop those with no follow-up, then the captures with no spice; look for a mate in one; play the quiet move that makes it; take the material he gives; keep the pin and the doubling as a fallback.",
+        "Use it when no check works (look for a mate in one), the mate is quiet (play it), he has no good answer (take the material), or the position is winning (keep it simple).",
+        "Limit: he can meet a mate threat with a check on your king, and the quiet move can lose a tempo. This line wins after every reply; count his checks first."
+      ]},
+      {"n": 36, "x": "Position 183: the major threat beats his counterplay.", "sub": [
+        "Qe8+ was dropped: there was no usable weakness, and White lacked the pieces to use the back rank. The captures were dropped too: one let him take the knight and answer with a check, which gave him counterplay.",
+        "Counterplay is the reason to keep to forcing moves: you do not want him to get a check of his own. His counterplay is a check.",
+        "The major threat was a mate in one that also attacked the rook. He had to answer the mate, so his counterplay never came.",
+        "Every defence made a weakness that the checks used. A strong threat takes the initiative, and he has no time. A threat that also attacks a piece is stronger.",
+        "Method: list the checks and drop those with no usable weakness; drop captures that give him a check; look for a mate in one that also attacks a piece; let him answer; use the weakness each answer makes; mate or win material.",
+        "Use it when your move gives him a check (look again), a mate in one is ready (play it), he defends (look at the squares left), or he has no time (you are winning).",
+        "Limit: he can meet the mate threat with a check on your king, and defend the attacked piece with tempo. This line wins in each branch; count his checks before the move."
+      ]},
+      {"n": 37, "x": "Position 188: when checks and captures lose, a threat can be the first move.", "sub": [
+        "The checks were short: Qh7+ and Qxg8+. The capture lost the queen, and the check hit h5 with no gain. Not every position has a good check.",
+        "The captures were short too: Qxf6, Qxe5 and Qxg5 all lost the queen for a small gain.",
+        "But a piece still scanned the squares around his king: a candidate killer square, part of the evaluation. So a major threat was tried (an attack on the queen or a mate in one).",
+        "The bishop move to g8 made the mate threat on h7 and also opened the d8 file. If the rook takes on d2, the mate on h7 ends the game; if the king takes, the rook takes on d8. The same capture won material by force: the threat was the first move of the line.",
+        "A threat can be stronger than a check. Your own quiet move can open a line for another piece.",
+        "Method: list the checks and drop those that lose, then the captures that lose; find the piece that scans the squares around the king; make the threat it allows (mate in one or an attack on the queen); count his replies and find the line they open; take the material when the king must move.",
+        "Use it when the checks all lose (look for a threat), your bishop scans the king's squares, he has one good reply (count it first), or the line wins material (play it).",
+        "Limit: a mate threat loses a tempo when he can guard the mate square. This line wins material by force; check that he cannot both stop the mate and keep the material."
+      ]},
+      {"n": 38, "x": "Position 205: the failed checks showed the truth.", "sub": [
+        "There were several checks: Rd8+, Qg7+, Qf8+, Qf6+ and Qxh7+. None won, but one told a truth: Qf8+ would be mate if the black queen on e7 did not guard f8.",
+        "That is the value of checking all the checks: a silly-looking check can show the real weakness. Ask what is missing for it to be mate, and write that condition down. \"If only this piece were not there\" is a clue, not a waste.",
+        "So the checks were put aside and a major threat was played: Rd7, attacking the queen. If the queen takes on d7, f8 is free and the queen mates there. If the queen goes to e8, Qf6+ comes, the king goes to g8, and the rook takes on d8: the queen is lost.",
+        "The threat against the queen won, and the failed checks gave the idea. A threat on the queen always needs an answer. Keep your notes from the lines that failed.",
+        "Method: list every check, even silly ones; ask what is missing for mate and write it down; look for a major threat that makes it true; play the move that attacks the queen; use the square the queen had to leave.",
+        "Use it when your checks all fail (read them for the truth), one piece guards the mate square (attack it), the queen must leave its post (mate next), or the queen has many squares (win material instead).",
+        "Limit: the mate needs the queen to leave e8 or to take on d7. Here the queen has many squares, so the win is material, not mate. Count the queen's escapes before you call it mate."
+      ]},
+      {"n": 39, "x": "Position 221: check first, then capture.", "sub": [
+        "There was only one check, Qxe1+, and it was tested first, before the captures. The order was right: the check made a position where he had no good answer.",
+        "After it the captures were listed, and Nxf5 was overwhelming. If his queen moved away, Rxe1 was mate. If the queen took the knight, the same idea came again with another piece.",
+        "He had to give a knight to guard e1. White took the queen and was a piece up, with the exchange in hand.",
+        "Taking on f5 first was less clear: he had a check that solved the e1 problem. So the check first was the clearer win.",
+        "The order of the list changes the result. A check may be small and still be the clearest win. One guarded square can make a whole position lost. Compare both orders.",
+        "Method: list the checks before the captures; test the only check first, even when it is small; then list the captures; take the capture he cannot answer without giving material; look at the square your pieces attack (he must guard it); compare with the other order and take the clearer win.",
+        "Use it when only one check exists (play it first in your head), he must guard one square (attack it twice), or taking first leaves him a defence (keep the check first). The clearer line is the one with fewer answers."
+      ]},
+      {"n": 40, "x": "Position 262: the knight move that threatens mate.", "sub": [
+        "The checks (Qxg6+, Qg7+, Qh8+) were dropped: they threw away the queen and the spice and freed his king. A check that gives the king escape squares costs you the attack. The captures on d8 and a6 were dropped too: no weakness to use.",
+        "The knight on d4 made the real move: Nf5, threatening mate in one with Qg7. Ne6 was the other candidate.",
+        "Nf5 was chosen because it promised liberation: if the pawn took, the g-file opened and Qg5+ became a new check. A move that threatens mate and frees a line has two spices.",
+        "After the pawn took, the queen checked on g5, the king went to f8, and the rook on h6 threatened mate on h8. His Qc6+ only delayed the mate: the reply took the queen, and the position stayed winning.",
+        "Method: list the checks and drop those that free the king, then the captures with no spice to use; look for a major threat of mate in one, and prefer the one that also frees a line; follow the forced reply and find the new check; treat his counter-check as a delay, not a refutation. A threat of mate in one is a major threat, not only a check.",
+        "Use it when the queen scans a mating square (look for the quiet move that threatens it), a pawn blocks your mating file (make it take), he has a check in reply (count whether it changes the result), or two knight moves threaten the same mate (choose the one that frees a line).",
+        "Limit: a threat of mate in one fails when he can answer it with a move that does not change the position. If no liberation follows, the threat is only noise, and the capture or a quiet improving move is better."
+      ]},
+      {"n": 41, "x": "Positions 285, 287, 297, 337 and 348: major threats that use his downside.", "sub": [
+        "A downside (a weak back rank, a pin, a cage) can be the basis of a major threat. His downsides, not your own ideas, drive the calculation.",
+        "A major threat is a mate in one or two, or an attack on the queen. It can be stronger than a check.",
+        "Method: list checks and captures (here none had spice); list his downsides; find a move that taps into one; check his replies; judge the final position.",
+        "Limit: a major threat works only if the downside is real and usable and he cannot defend against both threats. If he can cover the back rank, move the queen or king, block, or has air, the threat loses force and wastes time; then a check or capture is better.",
+        "A second example in each position shows a threat that looked strong, but he had air or escaped."
+      ]},
+      {"n": 42, "x": "Two rook moves that are major threats:", "sub": [
+        "Position 285: Rc5 is no check but a major threat to the rook on c7. If dxc5, Qd1# mates (weak back rank); if Rxd7, Rc1#.",
+        "Use it when he has a weak back rank, his king has no air, your rook can reach a square that threatens a rook, and no check or capture wins.",
+        "Position 287: Rc8 uses a subtle downside: the queen is pinned to the rook on c8. If Qxc8, Ne7+ Rxe7 Qxc8 wins material.",
+        "An outside passed pawn plus the material makes the evaluation good. Play Rc8, follow Qxc8 Ne7+ Rxe7 Qxc8, and evaluate. Use it when a rook can reach the pinned square and you have a passed pawn."
+      ]},
+      {"n": 43, "x": "Three major threats against a king in a cage:", "sub": [
+        "Position 297: Qh6 is no check but a major threat: mate in one on h7. If Qxb1+, Kh2 Rg8 Qxh7+ Kxh7 Rh4# mates.",
+        "The king is in a cage and he has no good defence. Losing a rook can be worth it to keep the threat; the cage makes it work. Check that every reply loses.",
+        "Position 337: Bh6 Kxh6 Qh8+ mates. Bh6 is a major threat (mate in one) and Qh8+ the final blow; the king is in a cage, the checks are forced, and he resigned. Prefer the major threat to the check, and check that every reply is forced.",
+        "Position 348: Ng5 Kg8 (Rd8 Rxd6) Ne4 wins material. Ng5 is a major threat that sets up Ne4 and Rxd6: one knight move sets up two threats at once. The king is in a cage and the threat is forced.",
+        "Kg8 is forced, Ne4 wins material, and Rd8 loses to Rxd6. List checks and captures (none convincing), play Ng5, follow the line, and check the gain."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U122.p1": [["every move takes energy from one square and gives to another; one square weaker", 1], ["last move pulls piece away: look at that square first", 1], ["shared square next to king = killer common square, where combination ends", 1], ["two pieces aim at one square near king: count sacrifices there", 1], ["pawn move/capture opens file for rook or diagonal for bishop", 1], ["look at file/diagonal moved pawn opens, past the touched square; whole-board effect matters more", 1], ["name of the lecture's in-effect clause", "ref"], ["deflection imposes weakness: defender pulled, square nobody guards", 1], ["three checks work together on one move: capture weakens, frees, makes common square", 1], ["author and book name", "ref"], ["list candidates before analysing; fix them; each branch once and only once; write down first", 1], ["limit: say where to look, do not prove; quiet move can win with no weakness or common square; shorten search not end", 1]],
+    "U122.p2": [["check strongest forcing move, rules oblige answer, no choice, cuts replies most", 2], ["checks before captures and threats", 2], ["check every check first, write all even silly/outrageous", 3], ["failed check = one line less to calculate", 3], ["outrageous check costs one line; look and drop if answer holds", 3], ["each rejected check a reason not a feeling", 3], ["silly check can show real weakness; list cheap, missing winner expensive", 3], ["winning check often last; do not stop after first fails; test all three", 3], ["failed check can show where real one is", 3], ["rank: most forcing = fewest replies; count legal replies, keep fewest", 4], ["best also does something useful; not because it sounds strong", 4], ["quiet move can be stronger; judge by result not loudness", 4], ["looking for checks trains eye: king's squares, see attack before it exists", 2]],
+    "U122.p3": [["double check strongest: king must move, no block or capture", 2], ["queen far away reaches by bounce over two squares", 2], ["sacrifice is a check when it forces reply; must take = you chose his move", 5], ["sacrifice leaving one reply cheapest win; forced answer part of plan, treat as fixed", 5], ["every check new position; calculate board after check not hoped", 5], ["many combinations checks first to last; forced, visible, one reply each step", 5], ["first check says where king goes; following moves use that square", 5], ["highest-quality check: drives king to bad square vs not", 4], ["check gaining tempo (drive king and free piece) best; with sacrifice stronger, takes material keeps move", 4]],
+    "U122.p4": [["chain ends in mate when each check takes a square; count squares lost", 6], ["irreversible damage: each check removes a square he never regains", 6], ["escape squares first while checks last", 6], ["queen often given last when net tight; one more sacrifice ends it", 6], ["pawn in front of king is defender, take with check", 6], ["start with check driving king to edge; note tempo each gives", 6], ["last move usually quiet mate", 6], ["count to end before first check; one check frees king = chain broken", 6], ["count checks before calculating: two take two lines, ten take ten; with two calculate both first", 6], ["ask where check puts king, not only what it attacks; whole chain not first one", 6]],
+    "U122.p5": [["sacrifice leaving one reply collects; fork after it collects, check brings knight to square hitting both", 7], ["king hunt needs second attacker; one piece cannot chase alone", 7], ["finish works because sacrifice and fork use different pieces", 7], ["attack ends when material enough; whole piece up wins without mate", 7], ["final mate often from unmoved piece; leave covering pieces", 7], ["sacrifice forces one reply -> fork; king runs -> second piece; material enough -> stop hunt, keep piece", 7]],
+    "U122.p6": [["procedure: list checks and square each drives king to", 8], ["choose the one taking most squares", 8], ["follow forced replies to the end", 8], ["continue checks while each keeps king trapped", 8], ["use tempo to bring another piece", 8], ["check final position once more", 8], ["stop when a check would free king", 8], ["use: king no square -> start chain", 9], ["two checks -> one covering more squares", 9], ["check frees king -> reserve", 9], ["chain ends in mate -> play it", 9], ["king near edge -> hold it there", 9], ["piece loose -> check that saves it", 9], ["pawn wall in front -> break with check", 9], ["queen can be given -> calculate it", 9], ["write every check incl. sacrifices, count legal replies, keep fewest", 8], ["look once more for a better check", 8], ["no check wins -> captures; two win -> easier to calculate", 8], ["queen and rook near king -> write checks", 9], ["silly check -> look one move, drop", 9], ["two checks win -> fewer replies", 9], ["king has one escape square -> check that takes it", 9]],
+    "U122.p7": [["checks not free: check gaining nothing gives free move, pushes queen to worse square", 10], ["check pushing king to safety helps him; chain ends with lost piece", 10], ["check can be the worst move; famous game's checks all take squares, so chain ends in mate", 10], ["check leaving king better placed ruins chain; quiet move takes square vs check gives one: quiet move", 10], ["check giving a square is a bad check", 10], ["stop when a check would free his king", 8], ["silly checks only to discard; quiet position without useful check: time belongs to plan", 10], ["advice needs position; check with own eyes before taking the rule", 10], ["testing every check costs time; fast game short list, test and drop quickly", 10], ["check leaving own piece pinned not a resource", 10]],
+    "U122.p8": [["captures second priority; do not force reply, he keeps several answers", 11], ["forcing move of second rank; usually must recapture, reply nearly forced", 11], ["look first at captures gaining most, calculate only those deeper", 11], ["write his likely recapture before capture", 11], ["list captures before plans; free rook first to check not last", 11], ["calculation must reach last simple capture, not first clever idea", 12], ["grandmaster played Rd5, missed Rxc7 winning a rook; strong players human", 12], ["transcript as source", "ref"], ["no checks -> captures next list", 11], ["capture gaining most first even if absurd; queen capture on a6 looked absurd and won; biggest first", 11], ["no checks does not mean no forcing move", 11], ["capture winning material is a result; not every game ends in mate", 12], ["after recapture look for check winning piece back", 12], ["capture can be first move of mating net", 12], ["drop captures losing material for nothing, with reason", 12]],
+    "U122.p9": [["capture can open line, make new check, remove defender; worth more than piece; diagonal example", 13], ["look at effect; square you open matters more than material", 13], ["recapture leaves weakness: taker left the square it guarded", 13], ["recapture square new opportunity; check what pieces can do", 13], ["pawn that takes leaves holes", 13], ["semi-protected piece target; queen guarded once attacked once; one guard: cut it", 13], ["capture drags piece to worse square; dragged knight: attack square it left", 13], ["do not recapture on reflex; prepared move; check may be stronger; look for check first", 14], ["do not capture only to relieve tension; tension makes him calculate = pressure; keeping makes him work", 14], ["judge position after capture, not material", 14], ["endgame pawn capture gains value, pawn can queen", 14], ["count pawns only when no forcing move left", 14]],
+    "U122.p10": [["looking-possible move may be forbidden; wrong belief ruins line", 15], ["line needing illegal move is not a line; check own move legal", 15], ["pin saves work: bishop on e7 cannot move, no bishop-move line", 15], ["ask which of his pieces can move; drop lines needing pinned piece to move", 15], ["pinned piece cannot defend square it attacks", 15], ["same at every level, cost of missing same", 15]],
+    "U122.p11": [["list captures and recapturing piece", 16], ["note squares recapture frees/blocks; move using new weakness", 16], ["capture gaining most or opening most lines; check it makes possible", 16], ["free capture first, check recapture", 16], ["play line to quiet position, judge there", 16], ["compare with keeping tension", 16], ["check best defence then take; wins material -> play", 16], ["piece offered: calculate capture and refusal, count recapture, take", 17], ["loose piece: take if nothing better", 17], ["sharp: keep tension, no simplify", 17], ["defender pinned: attack what it guards", 17], ["short of time: take free material", 17], ["pawn recaptures: look at hole", 17], ["recapture not forced: count other replies", 17], ["material up: simplify", 17]],
+    "U122.p12": [["capture opening line for him is a gift; check what recapture frees", 18], ["capturing not always right; changes position, helps defender untangle", 18], ["simplification helps worse side", 18], ["do not capture for its own sake; order says when to look, not must play", 18], ["source warning attribution", "ref"], ["captures release tension, help defender; pawn win can lose if it opens a file for him", 18], ["take the free material fails when poisoned: fork, pin, mate recapture", 18], ["free rook was really free; miss was calculation error; check recapture and what capture opens", 18]],
+    "U122.p13": [["checks and captures base; mate threat top of list; mate in one or two limits replies more than capture", 19], ["major threats wider than attacks: mate in one/two, new passed pawn, attack on queen", 19], ["queen costs most; attacked queen not a check, need not move at once", 19], ["major threat urgent: ignoring loses piece or game; makes it forcing", 19], ["threat weaker than check: several answers; becomes chase (cat and mouse); one-move answer only a chase", 20], ["two threats much stronger, position usually decided; two beat one always", 20], ["quiet move can make threat; pin or interference supplies missing piece", 20], ["prefer threat his pieces cannot reach and whose defence costs most (a piece)", 20], ["order checks, captures, threats when no checks", 19], ["survey before list: king and loose pieces first", 19]],
+    "U122.p14": [["lazy shortcut: imagine no answer, mate in two; return, same path, check no defence", 21], ["smothered mate common when king shut in; knight delivers", 22], ["mate ends war, material wins battle; line that ends game; mate over material", 22], ["procedure: look at king and loose pieces; list checks, captures, mate threats; solve mate in two; best defence, line that survives", 21], ["no checks -> mate threat first", 22], ["king boxed in -> smothered mate", 22], ["no check works -> capture threatening mate", 22], ["mate needs sacrifice -> look twice", 22], ["ask mate in one to threaten, piece to attack queen, passed pawn next move", 21], ["move making two threats, best defence to each; both cannot be met = won", 21], ["king has one defender -> two mating threats", 22], ["queen active -> attack it and improve a piece", 22], ["pawn majority -> passed pawn", 22], ["attack slow -> quiet threat vs check", 22]],
+    "U122.p15": [["failed mate threat leaves pieces on bad squares; count defensive moves before committing", 23], ["threat parried with one move only a chase, costs clock time", 23], ["counter-threat possible; must calculate; idea sorts candidates, does not prove win", 23]],
+    "U122.p16": [["sting = move near end of his line he did not see, refutes from behind", 24], ["combination not sound just because it exists; examine", 24], ["sting often quiet: freeing or caging move, not check", 24], ["combination ends where he stopped looking", 24], ["steps: take seriously, play out; first unforced move; position after last planned move; what pieces can do, quiet moves; judge final position not middle material; tail good -> play into line", 25], ["material bias stops search; bishop with no counterpart worth more, even more than rook", 24], ["line wins pawn but gives counterplay: tail may be yours", 24], ["be skeptical, check end not start; do not accept sacrifice because it looks forced; last move decides", 24], ["use: sacrifice offered -> end; line wins pawn -> counterplay; capture looks forced -> after it; quiet resource -> one further", 26], ["limit: paranoia; some sacrifices sound; stops trusting good moves", 26], ["search costs clock time; fast game decline line; check tail, no ghosts", 26]],
+    "U122.p17": [["Black gives bishop pair for c3 knight again; bishop to a3 to take it", 27], ["12.Nd2 inaccuracy; 12.Bd3 better since ...Bxa4 leaves bishop loose", 27], ["12...Bxa4 wins pawn, takes bishop White wanted", 27], ["c4 breaks open for bishops; chaos; forcing move wins", 27], ["29...Ra1 ties pieces to back rank; 30.Nf6+ no help", 27], ["33...Nd2 best, threatening Nf1+", 27], ["35...Qg1 threatens Qh2 mate; checks drive king into net", 27], ["41...Nxg6 holds f8; hxg6 and fxg6 do not mate", 27], ["procedure: count forcing first, mate in one threat, back-rank rook takes squares, king safe and checks coming, take material when his checks run out", 28], ["use: position opened, kings exposed, pieces tied to one square, mate in one threat", 28], ["limit: mate threat strong only while checks last; escape square and no second target -> check loses tempo, quiet move better", 27]],
+    "U122.p18": [["four checks Qb1+, Qa1+, Rb2xb2, Ra3+", 29], ["queen checks easy to drop, nothing new", 29], ["rook capture on b2 freed b1, no follow-up", 29], ["Ra3 sacrifice won: pawn move freed rook to b1, Qb1 mate", 29], ["king taking on a3 left b2 and a1: weakness of last move gives next check point", 29], ["outrageous check can be best; test before dropping; not drop for losing material", 29], ["sacrifice check cheap to calculate", 29], ["pawn move taking defender is liberation", 29], ["procedure: write checks, reply and change, drop no-change, square sacrifice opens, mate on it", 29], ["use: many checks test all then order; obvious gain nothing try sacrifice; defender in way take with check; king must take look at squares left", 29], ["limit: failed sacrifice check loses game, replies not always forced; forced mate here; king choice calculate each", 29]],
+    "U122.p19": [["three checks Qf2+, Qf1+, Bxf3", 30], ["Qf2+ dropped: taker safe, nothing followed; Qf1+ guarded", 30], ["Bxf3 took defender, forced rook to take, f1 weak, Qf1+ mated", 30], ["weak check becomes winning after right capture; weak square from capture", 30], ["procedure: list, drop on guarded piece, capture taking defender, forced recapture, weak square, mate", 30], ["tips: check on guarded piece gains nothing; capture prepares dropped check; list order not move order; name weak square", 30], ["use: check refused -> capture first; defender holds square -> take; queen check failed early -> look later; rook recaptures -> file", 30], ["limit: rook better square, square guarded again; line forced; defender resource -> prepared check fails", 30]],
+    "U122.p20": [["checks and captures nothing; list to major threats", 31], ["mate in one threat biggest, forces reply", 31], ["pawn on a6 made b7 shared square; mate threat on b7", 31], ["he had no check, must answer; taking pawn made a8 weak, check on a8 mate", 31], ["threat can be stronger than check: keeps pieces, forces reply", 31], ["procedure: checks, captures, threats; mate in one; he has no check; play threat, read reply; mate on weakened square", 31], ["tips: pawn makes shared square; threat works only if he has no check; no pawn grab when mate available", [31]], ["use: checks/captures nothing; pawn near king squares it takes; he has no check -> threat; reply weakens square -> mate", 31], ["limit: free move when he has a check; mate in one may not exist; check that first", 31]],
+    "U122.p21": [["only one check, looked like losing queen; calculated anyway", 32], ["Black take or block; block lost queen at once", 32], ["capture created two spices: weakness of last move, open diagonal", 32], ["lock on king, mate near; bishop check on g6 mated", 32], ["do not reject bad-looking check, follow one move; queen-losing check can mate; block usually loses", 32], ["procedure: play check, list replies, each incl worst, name weakened square, mate, confirm", 32], ["use: one check; offers queen count replies; king caged mate near; block loses capture safe", 32], ["limit: queen offer can lose; unseen defensive capture; forced mate here; second reply -> loss", 32]],
+    "U122.p22": [["no checks; captures each left unusable weakness", 33], ["major threats; attack on queen counts", 33], ["Qg5 attacked knight, looked through to d8; two jobs; knight takes -> Qxd8 mate; limited replies", 33], ["rook check on c7 attacked queen; g7 promoted candidate to mating square", 33], ["bishop looked at g7 and f8 from start: candidate; forcing moves made mate", 33], ["procedure: checks, else captures; drop unusable; attack queen looking through to mating square; read reply; promote with next check; mate", 33], ["tips: unusable weakness not a weakness; attack on queen major threat; look through to mating square; candidate becomes mate when checks arrive", 33], ["use: no checks useless captures attack queen; two pieces one square keep in mind; queen must move take square she leaves; candidate g7", 33], ["limit: unforced threat gives free move; queen may be defended; queen safe -> only tempo", 33]],
+    "U122.p23": [["Qg8+ dropped: king took, nothing followed", 34], ["bishop check on g7 dangerous; perpetual check to keep in hand; black king exposed", 34], ["queen check on g7 failed: king to g8", 34], ["pawn capture on g7 won: took piece, opened file, new check on f8; pawn capture on f8 mate, pawn like new queen", 34], ["outrageous check worth look", 34], ["procedure: list incl bad; drop check giving safe square; keep dangerous for perpetual; capture opening file; new check; mate with arrived piece", 34], ["tips: bad-looking check useful; pawn on seventh new queen; perpetual result to keep; capture opening file wins", 34], ["use: king takes drop; dangerous check keep; pawn takes g7 look at file; pawn reaches f8 mate", 34], ["limit: g7 capture can lose pawn if file closed; perpetual only half a point; mates at once; count guards on mate square", 34]],
+    "U122.p24": [["one check and captures Rxf8, Nxf5, one more: no usable spice", 35], ["major threats next; mate in one ready", 35], ["rook to a1 threatened Rxa4; quiet rook move best, no check", 35], ["no good answer: rook moves -> check then more material", 35], ["careless move still winning: pin remains, rook can double on file", 35], ["mate in one is major threat, wins without check", 35], ["procedure: drop checks without follow-up, captures without spice; mate in one; quiet move; take material; pin and doubling fallback", 35], ["tips: quiet move can be strongest; must answer mate threat; pin keeps position safe", 35], ["use: no check works -> mate in one; quiet mate play; no good answer take material; winning keep simple", 35], ["limit: met by check on your king; quiet move can lose tempo; wins each reply; count his checks first", 35]],
+    "U122.p25": [["Qe8+ dropped: no usable weakness, White lacked pieces for back rank", 36], ["captures dropped: one let him take knight and check, counterplay", 36], ["counterplay reason to keep forcing moves; no check for him", 36], ["major threat mate in one also attacking rook; had to answer, counterplay never came", 36], ["every defence made weakness checks used; strong threat takes initiative, no time", 36], ["procedure: drop checks w/o usable weakness, captures giving check; mate in one attacking piece; let him answer; use weakness; mate or material", 36], ["tips: counterplay is enemy check; mate threat keeps initiative; defence makes weakness; threat attacking piece stronger", 36], ["use: your move gives check look again; mate in one ready play; he defends squares left; no time winning", 36], ["limit: check on your king, piece defended with tempo; wins each branch; count his checks", 36]],
+    "U122.p26": [["checks short: Qh7+, Qxg8+; capture lost queen, check hit h5 no gain", 37], ["captures Qxf6, Qxe5, Qxg5 lost queen for small gain", 37], ["piece scanned squares around king: candidate killer square, part of evaluation", 37], ["major threat tried: queen attack or mate in one", 37], ["bishop to g8: mate threat h7, opened d8 file; rook takes d2 -> h7 mate; king takes -> rook takes d8", 37], ["same capture won material by force; threat first move of line", 37], ["procedure: drop losing checks/captures; scanning piece; threat it allows; count replies, line they open; take material when king must move", 37], ["tips: not every position has good check; threat stronger than check; quiet move opens line for another piece", 37], ["use: checks all lose -> threat; bishop scans king squares; one good reply count first; line wins material play", 37], ["limit: mate threat loses tempo when mate square guardable; wins material by force; cannot both stop mate and keep material", 37]],
+    "U122.p27": [["checks Rd8+, Qg7+, Qf8+, Qf6+, Qxh7+; none won", 38], ["Qf8+ mate if queen on e7 did not guard f8", 38], ["value of checking all: silly check shows real weakness; write condition; what is missing; if only this piece were not there = clue", 38], ["checks put aside; Rd7 attacking queen", 38], ["queen takes d7 -> f8 free, queen mates; queen to e8 -> Qf6+, king g8, rook takes d8, queen lost", 38], ["threat on queen won; failed checks gave idea", 38], ["procedure: list every check, missing condition, write, threat making it true, attack queen, use square left", 38], ["tips: queen threat always needs answer; keep notes of failed lines", 38], ["use: checks fail read truth; one piece guards mate square attack it; queen must leave post mate next; many squares win material", 38], ["limit: mate needs queen to leave e8 or take d7; many squares so material; count escapes", 38]],
+    "U122.p28": [["only check Qxe1+ tested first before captures; order right; no good answer", 39], ["captures listed; Nxf5 overwhelming; queen away -> Rxe1 mate; queen takes knight -> same idea another piece", 39], ["had to give knight to guard e1; White took queen, piece up with exchange in hand", 39], ["capture on f5 first less clear: his check solved e1; check first clearer", 39], ["procedure: checks before captures; only check first even small; captures; capture he cannot answer without material; attacked square he must guard; compare orders, clearer win", 39], ["tips: list order changes result; small check clearest win; one guarded square loses position; compare both orders", 39], ["use: one check play first in head; one square to guard attack twice; capture first leaves defence keep check first; clearer line fewer answers", 39], ["board image not matched to spoken line, no example taken; method what it teaches", "ref"]],
+    "U122.p29": [["checks Qxg6+, Qg7+, Qh8+ dropped: throw queen and spice, free king", 40], ["captures on d8 and a6 dropped: no exploitable weakness", 40], ["knight on d4: Nf5 threatens mate in one with Qg7; Ne6 other candidate", 40], ["Nf5 chosen for liberation: pawn takes -> g-file opens, Qg5+ new check", 40], ["queen checks g5, king f8, rook on h6 threatens mate on h8; Qc6+ delays, reply takes queen, winning", 40], ["procedure: drop king-freeing checks, spiceless captures; mate-in-one threat; prefer liberating; forced reply, new check; counter-check delay not refutation", 40], ["tips: mate-in-one threat major threat; threat plus line two spices; check giving escape squares costs attack", 40], ["use: queen scans mating square quiet move; pawn blocks file make it take; his check count; two knight moves same mate choose liberation", 40], ["limit: fails when answered by move not changing position; no liberation = noise; capture or quiet improving move better", 40]],
+    "U122.p30": [["downside (weak back row, pin, cage) basis of major threat; his downsides drive calculation", 41], ["major threat can be stronger than check", 41], ["285: Rc5 no check, major threat to rook on c7; dxc5 Qd1#; Rxd7 Rc1#", 42], ["285 method: list downsides, tap in, check replies, judge final position", 41], ["285 use: weak back row, rook reaches square threatening rook, king no air, no check or capture wins", 42], ["287: major threat = mate in one/two or attack on queen", 41], ["287: Rc8 subtle downside, queen pinned to rook on c8; Qxc8 Ne7+ Rxe7 Qxc8 wins material", 42], ["outside passed pawn plus material favourable", 42], ["287 method: checks/captures none with spice; downsides; Rc8; follow; evaluate; use: rook to pinned square and passed pawn", [41, 42]], ["297: Qh6 major threat mate on h7; Qxb1+ Kh2 Rg8 Qxh7+ Kxh7 Rh4#", 43], ["king in cage, no good defence; losing rook worth it to keep threat; cage makes it work; verify every reply loses", 43], ["337: Bh6 Kxh6 Qh8+ mates; major threat, final blow; cage, forced checks, resigned; prefer threat over check; check replies forced", 43], ["348: Ng5 Kg8 (Rd8 Rxd6) Ne4 wins material; Ng5 sets up Ne4 and Rxd6, two threats; cage, forced", 43], ["Kg8 forced, Ne4 wins, Rd8 loses to Rxd6; list checks/captures none convincing, play Ng5, follow, verify", 43], ["limit: downside real and exploitable, he cannot defend both; cover back row, move queen/king, block, air -> threat loses force, spends time; check or capture better", 41], ["second example each: threat looked strong but air or escape", 41]]
+  }
+}

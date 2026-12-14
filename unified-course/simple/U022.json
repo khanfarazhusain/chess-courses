@@ -1,0 +1,121 @@
+{
+ "id": "U022",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Counting an exchange",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "3 steps: list your attackers low-to-high value; list his defenders same way; play whole sequence in head, lowest piece first each time, adding wins and losses.",
+      "Example: bishop takes pawn (+1), his bishop takes back (-3), your knight takes his bishop (+3): +1 overall. Take with the bishop first, because it forces the sequence; taking with the knight lets him decline.",
+      "You need not take every capture in the chain: when the count turns negative halfway, take the first and stop (a knight for two pawns, -1, is refused by not playing the second capture).",
+      "Order decides the count: the side whose most valuable piece recaptures last wins the arithmetic (rook takes pawn, queen takes rook, rook takes queen = +3; with the queen in the middle the same position is -3).",
+      "Find which of your pieces enters last; look at last capture first and work backwards."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Count is a filter, not a verdict: removes moves losing material for nothing; position decides the rest.",
+      "Ask \"is he forced to recapture?\" before \"how much do I win?\". In one long sequence he plays ...Qb7 instead of taking the rook, and the \"winning\" count disappears. A count that depends on his goodwill is not a count.",
+      "A mate threat, a pin or a piece trapped on the eighth is worth more than any points. The numbers serve the plan: a rook given for forced mate is the best move, and a pawn given to open a line is an investment.",
+      "Before banking count check last recapture: piece may be pinned or overloaded.",
+      "If count is close (0, +1, -1), stop counting and look at structure and activity."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Count defenders that really defend",
+   "pts": [
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Count defenders before attackers: target loose when more pieces attack than can actually recapture.",
+      "Count only pieces that can arrive, not those that merely see the square; one extra attacker enough."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "Cross out 3 kinds of defenders:",
+     "sub": [
+      "King: you want recapture by king, since line piece arriving gives check and drags king onto attacked square; pawn guarded only by king is loose.",
+      "Pinned defender: recapture exposes king.",
+      "Defender recapturing onto a line through a bigger piece: ask what stands behind the square."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Overloaded defender counts once: guards two targets, so one is loose.",
+      "If defender list empty, take the piece.",
+      "When equal, ask which defender must recapture and what stands behind that square.",
+      "After exchange recount on square where recapturing piece now stands — often next loose piece.",
+      "Limit: count is shortcut, not evaluation: even count can still win by opening a file; even count can lose when recapture gives check or wins bigger piece."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Exchange sacrifice: paid in squares",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Exchange = 5 for 3, minus 2 on table; that debit is price of what position gives back.",
+      "Judged by his files and your colour, not the table: if his rooks have no file the 2 points are not really there.",
+      "Sound when rook it removes had squares and piece it leaves has none.",
+      "Name squares his rook loses and yours gains before giving it.",
+      "5 for 4 is different from 5 for 3; extra pawn usually makes sacrifice respectable — count it first."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Ask exchange-up side what its rook can do: material without squares is not advantage.",
+      "When offered, ask what remaining rook will attack after trade, not how many points on board.",
+      "Piece that stays must have work: bishop with diagonal or knight with holdable square.",
+      "In endgame recheck exchange on board: rook vs minor with pawns on both wings usually wins for rook.",
+      "Limit: two exchange sacrifices can both come out level on the table and only one is sound; that is the whole point. But the arithmetic returns at the end: a sacrifice correct in the middlegame can be wrong the moment the pieces come off."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Overprotection",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Overprotection = more defenders than attackers on a square, guards placed where they would not otherwise go.",
+      "Add a defender only when it has no better square; put useless pieces on defence of central pawn instead of wing.",
+      "Before pawn push count how often landing square can be defended and attacked.",
+      "Centre pawn defensible twice is not a target; defensible pawn chain cannot be undermined.",
+      "Square worth more than pawn: if pawn goes but square stays guarded, exchange was profit."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Defenders work by taking away opponent's moves, not by attacking.",
+      "Against opponent with no counterplay, do not rush: improve worst piece before opening second front.",
+      "When attacking such square look for pawn break removing a defender, not hitting pawn.",
+      "Guards must have nowhere better to go.",
+      "Limit: it costs time. A piece guarding a square it need not guard does nothing else, and against central pawn breaks the extra guards may watch a square that no longer matters. In one game Black's chance was ...h5 at once, hitting the chain before the guards arrived."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

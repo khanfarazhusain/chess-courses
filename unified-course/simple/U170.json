@@ -1,0 +1,380 @@
+{
+ "id": "U170",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Majorities and the minority attack",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **pawn majority** is more pawns than he has on one wing — two against one, three against two.",
+      "It often means space, but space is not the point: the point is the passer.",
+      "Advance it correctly and one pawn becomes passed, and then the majority is worth a piece.",
+      "Trade pieces when you have the majority: his pieces are the only thing that can stop a passer, so fewer pieces means the pawn decides.",
+      "The **minority attack** is the mirror: when he has the majority on a wing, advance your fewer pawns there and force trades."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "In the Queen's Gambit this structure is the **Carlsbad**.",
+      "The target is his structure, not his material: the exchanges leave him with a single pawn or a backward pawn, a permanent weakness to attack for the rest of the game.",
+      "It is a middlegame weapon: the weakness is created early and cashed in later, once pieces are off.",
+      "The order is the whole thing: Rab1, b4, a4, b5. Push b5 early and he locks with...b5 or...a5.",
+      "Recapture with the a-pawn: axb5 keeps the c6 pawn backward; bxc6 hands him a clean file."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "His counterplay is...f5,...Ne4,...Qh4: keep f3 and e3 solid before you start.",
+      "Use, majority: identify the **candidate**, usually the unopposed pawn, and push it with the others supporting; do not advance all three at once and leave the last alone.",
+      "If he blocks the candidate with one of his pawns, meet the blockade with a second lever, not with a longer push.",
+      "Put the rook behind the future passer and bring the king up in the endgame; the majority only wins if the pawn actually runs."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use, minority attack: b4, b5 (or...b5,...b4), then the trade on the file; the real target is the square his pawn will leave backward.",
+      "Keep one pair of rooks or the queen for the c-file or the file he leaves half-open; the attack is only half done when the pawn weakness appears.",
+      "Limit: a majority can be a liability: a 3v2 that is fixed and blockaded is just a target, and pushing it too early can create your own weak pawns."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The minority attack costs two or three pawn moves and often gives him the half-open file: it is a trade of time for structure, only worth it when the structure is permanent."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Choosing between the minority attack and the central break",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "In the Carlsbad, White has two plans: the minority attack (b4-b5 to isolate c6) and the central break (e3-e4, then e4-e5, to open lines).",
+      "Choose the one Black's pieces cannot answer.",
+      "Structure: White has d4, Black has...c6: a semi-open c-file and a c6 pawn as the target.",
+      "Minority attack: b4-b5 forces...cxb5 or...a6...b5...cxb5, leaving an isolated or backward c-pawn; then target c6 and d5 with rooks on the c-file and a knight on d5 or c6."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Central break: e3-e4, then e4-e5, to open the position; Black's dark-squared bishop is usually gone or misplaced, so the dark squares around his king become targets.",
+      "Choose by Black's pieces: dark-squared bishop present and solid king — minority attack; dark-squared bishop traded or king in the centre — central break.",
+      "Keep the dark-squared bishop: it is the key piece in both plans; do not trade it unless it wins a concrete target on c6 or d5."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Tactical readiness: always calculate...c5,...f5 and...d5 by Black, and...b5 and...e4 by White, before committing.",
+      "Use: b4-b5 when Black's dark-squared bishop is on the board and the king is safe; e3-e4/e5 when he has traded that bishop or the king is in the centre.",
+      "Limit: do not play b4-b5 when Black can play...a5 and...b5 first, because the minority is stopped and the a-pawn becomes a target."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Do not play e3-e4 when Black's dark-squared bishop is still on g7 and the king is safe, because the break just opens lines for Black.",
+      "Do not trade the dark-squared bishop for a knight unless it wins a concrete target, because the minority attack loses its punch without it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Black's antidote to the minority attack",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Decision: trade the dark-squared bishops, play...b5 and...a5 (or...a6 and...b6) to blockade c4 before White's b4-b5, then switch to the French plan (...f4,...e5,...Qh4) to attack the king.",
+      "White's minority attack isolates c6 and damages Black's structure; Black must prevent it before it starts.",
+      "Trade dark-squared bishops:...Be7 and allow Bxe7 (or...Bf5 before...b5) to deny White the minority's punch and secure c4 as a blockade outpost."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Blockade on c4: after the exchange, a knight on c4 (or e4) blockades White's centre;...c5 and...Nd4 come first, stopping White's e5 break.",
+      "French plan:...f4 (or...f5),...e5,...Qh4 (or...Qh6) to attack the kingside; queen and rooks target the king.",
+      "Prophylaxis: play...b5 (or...a6 and...b6) yourself;...a5 (or...a6) supports...b5 and denies White the a5 square.",
+      "Tactical readiness: always calculate White's e4-e5 and f4-f5 breaks, and Black's...e5 and...f4 counters; the structure is sharp and one slip loses the king."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use: trade dark-squared bishops; secure c4 with a knight;...b5/...a5 to stop the minority; French plan to attack; calculate White's e4-e5 before committing to...f4.",
+      "Limit: do not play...f4 if White's e4-e5 break is ready, because the centre opens against you.",
+      "Do not trade the dark-squared bishop if White keeps the light-squared bishop and attacks the king, because the defence is gone.",
+      "Do not castle kingside routinely if White has an e5 outpost, because the king is the target."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Games from the Carlsbad structure",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Exchange Queen's Gambit structure is called **Carlsbad**: White has two pawns on the queenside against three black pawns.",
+      "Minority attack: b4 starts it, b5 and bxc6 make c6 backward.",
+      "Put the rook on the 6th rank (Rb6) against the backward pawn, and the knight on c5 in front of the weak pawn.",
+      "A knight in front of a weak pawn is stronger than a bishop there.",
+      "Double the rooks on the 7th rank when it opens."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "In one game, 5.cxd5 exd5 6.Bg5 c6 7.e3 Be7 gave the exchange Queen's Gambit with the Carlsbad structure.",
+      "17.b4 started the minority attack, and 18.axb4 19.axb4 opened the a-file.",
+      "20.b5 and 21.bxc6 made c6 backward, and 22.Rb6 put the rook on the sixth rank (the rook lift).",
+      "23...Nxc3 24.Qxc3 Qf6 25.Bxg6 Qxg6 left the dark squares near the king bare.",
+      "35.Nc5 activated the knight in front of the weak pawn.",
+      "42.Nxf6+ gxf6 43.Rxf7 and 46.Qxg7# won the game (Rxg7 mates)."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Procedure: learn the plans of the pawn structure, not only the moves; use two pawns against three; trade on c6 to make the pawn backward; rook on the 6th; knight on c5; double rooks on the 7th.",
+      "Use: you have the Carlsbad — play b4 and b5; the b-pawn is gone — use the a-file; c6 backward — rook on b6; you have the 7th rank — double the rooks.",
+      "Limit: the structure can be played by both sides, and Black can also use a minority attack in some Caro-Kann lines; the plans matter more than the colour."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Key rules: a pawn structure carries its own plans; two pawns can attack three on the queenside; a backward pawn is a target for a rook on the 6th rank.",
+      "Exchange Caro-Kann can also give a Carlsbad structure.",
+      "Refuse e6 when the bishop on c8 is needed outside the pawn chain; keep it outside.",
+      "Qb3 and Qa4+ gain tempi on that bishop; a4 stops Bb5; Qb1 meets the Nb4 threat.",
+      "Push f5 to open the f-file; an open f-file is worth a pawn."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "In a second game, 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 gave the exchange Caro-Kann, again a Carlsbad structure.",
+      "6...Bg4 refused e6, so the bishop on c8 stayed outside its pawn chain.",
+      "7.Qb3 8.Qa4+ 9.Qc2 kept the pressure (Qb3 and Qa4+ won tempi).",
+      "10.a4 stopped Bb5, and 12.Nbd2 13.Qb1 met the threat of Nb4.",
+      "15.Ne5 and 17.f4 gave White the initiative, and 21.f5 opened the f-file.",
+      "20...Ng8 and 21...Nxe5 gave the pawn on e6 for the f-file, and 27.Ng6+ forced the bishop trade.",
+      "33.Qf5 Kd8 34.Rae1 and 40.Qe8# finished the game.",
+      "Black refused to castle because of the attack, and the position after 11...Rc8 was still playable for Black."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Use the knight on e5, then g6; a knight on e5 is worth more than a bishop on g7.",
+      "Queen to e8 can finish when the enemy king is on f8.",
+      "Procedure: refuse e6 when the c8 bishop is needed outside the chain; Qb3 and Qa4+ for tempi; a4 to stop Bb5; f5 to open the f-file; knight e5 then g6; queen e8 to mate.",
+      "Use: you have a Carlsbad with White — keep both bishops; the c8 bishop outside — keep it there; you can play f5 — open the f-file; enemy king on f8 — bring the queen to e8."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Limit: the win came from king safety, not from structure alone.",
+      "Key rules: the Carlsbad favours the side with the bishop pair; do not close your own bishop in with e6."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the two-to-one majority and the passed pawn on the sixth",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "In one game the structure was symmetrical, and White's plan was Nge2 and d4.",
+      "10.d5 gave up dark-square control but gave White space and the c-pawn lever.",
+      "21.c5 and 23.c6 made a passed pawn on the sixth rank.",
+      "25.Nxd6 used the loose rook on a8: the knight took the pawn and the rook took e6 (it wins a pawn because the rook on a8 is loose).",
+      "26.Rxe6 gives the exchange for the dark bishop; 27.Nf5 hits the queen and wins the bishop on g7, and a bishop without a counterpart is the point.",
+      "36.Qc2 threatened c8 and Qxg6 together, and 38.Qxg6 is mate."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Plan in a symmetrical structure: develop toward the pawn majority and play d4.",
+      "D5 gives up dark-square control but gives space and the c-pawn lever.",
+      "Push the pawn that can reach the 6th rank: c5 then c6 makes a passed pawn on the 6th.",
+      "A pawn on the 6th is worth a piece.",
+      "Take the pawn that blocks it; the exchange sacrifice to remove the defender wins a pawn when his rook is loose."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Trade into the bishop without a counterpart: a bishop with no counterpart is the point.",
+      "Attack the two squares his pieces cannot both cover at once.",
+      "Procedure: push the pawn that can reach the 6th; take the pawn that blocks it; sacrifice the exchange to remove the defender; trade into the bishop without a counterpart; attack the two squares he cannot both cover.",
+      "Use when your majority is two against one, when his rook stands on an open file with no defender, and when his dark bishop has no counterpart."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Limit: the sacrifice is wrong when the pawn majority is not real.",
+      "If his pawns can stop the passer on the 6th rank and your pieces have no entry, the exchange given is only material lost."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the queenside majority decides the ending",
+   "pts": [
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "In one game the opening left White a 2 to 1 pawn majority on the queenside, and the plan was an ending where it decides.",
+      "21.Nf5 hit the bishop on e7, and 22.Bd4 made the tactic work (22.Bd4 wins after 22...exf5 23.Bxf6).",
+      "22...exf5 was the mistake; 22...Qf4 held the game (the equalising move): 23.Bxf6 Qxf5 with opposite bishops is equal.",
+      "Black missed the desperado 23...Bxg2: it would have exposed the white king and limited the advantage.",
+      "24.Ra3 offered the bishop, and 25.Rg3+ won it back with check: favourable simplification.",
+      "40.b6 and 42.b7 won the ending, and 46.b8=Q ended the game."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "A 2-to-1 queenside majority is a plan for the ending: reach an ending where the majority decides.",
+      "A forcing move, such as Bd4 offering the bishop, makes the tactic work.",
+      "Offer a bishop and win it back with check: favourable simplification.",
+      "Missing a desperado defence leaves the majority to decide; a desperado can expose the white king and limit the advantage.",
+      "Keep the queen on squares that support the passer."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Walk the pawn to the 8th rank: b6, b7, then queen.",
+      "Procedure: find the wing where you have more pawns; trade pieces, not pawns, on that wing; use a forcing move to win the pawn that blocks the majority; keep the queen supporting the passer; walk the pawn to the 8th.",
+      "Use when you have two pawns against one on a wing, when his king is exposed and your queen can check, and when the ending is a queen-and-pawn win.",
+      "Limit: the majority is worth nothing if the pawns cannot move."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "If his pieces blockade the wing and your king is far away, the extra pawn only gives him a target, and the ending is a draw."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: cxb5 keeps the two-to-one majority",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "In one game 7...c5 8...cxd4 9...Ne5 and 10...Bd7 gave Black the King's Indian plan against the fianchetto.",
+      "12.Nd5 12...Nxd5 13.exd5 13...Nxd4 14.Bxd4 gave White the e-file and the bishop pair.",
+      "14...b5 15.Bxg7 15...Kxg7 16.Qd4+ kept the pressure, and 17.cxb5 17...Bxb5 opened the e-file.",
+      "17.cxb5 was accurate and kept the two to one majority; 17.c5 would have wasted it.",
+      "18.Rfe1 19.Re3 20.a4 and 21.Rae1 piled the rooks on the e-file.",
+      "19...f5 was a big mistake; 19...a5 was better and kept the pawn on f7.",
+      "22.b4 23.b5 23...a6 24.b6 made the passed b-pawn, and 25.a5 and 26.Rc3 won the c-file.",
+      "26.Rc3 30.Rxc8+ 31.Qe6+ 36.Bc8+ won (31.Qe6+, then 33.b7 makes the passer)."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Trade into a structure you can use: cxb5-type capture keeps the two-to-one majority; pushing the pawn instead wastes it.",
+      "Open the e-file for your rooks and pile them there.",
+      "Push the wing pawns while his pawn stays back: b4, b5, b6 makes the passed b-pawn.",
+      "Take the pawn that opens the 7th rank; use the passed pawn to win the c-file and the piece."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Procedure: trade into a usable structure; open the file for your rooks; push the wing pawns while his pawn stays back; take the pawn that opens the 7th rank; use the passed pawn to win the piece.",
+      "Use when the trade leaves you a two-to-one majority, when his f-pawn has moved and e6 is weak, and when your rook can reach the 7th rank.",
+      "Limit: a two-to-one majority is only a plan if you keep the pawns.",
+      "If you push the c-pawn instead of taking, the majority disappears, and his blockade holds forever."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Majorities in practice",
+   "pts": [
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "A majority is a count you can convert: 4-3 becomes a passer if pushed right.",
+      "The e5 pawn is the engine of the majority.",
+      "Blockade his majority before pushing your own.",
+      "The pawns roll only when the brakes come off.",
+      "Two connected passers on the 6th do not need pieces."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Put the rook behind the passer, always.",
+      "Use: count majorities in the first fifteen moves and choose the plan they suggest.",
+      "Put the rook behind the passer, always; blockade the opponent's majority before pushing your own.",
+      "Trade pieces, not pawns, when you are the one with the majority.",
+      "Limit: a majority that cannot advance is a weakness."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "The pawns only win when the brakes come off.",
+      "In one game 19...f5 would have frozen the pawns, and in another 20...Kg7 kept the advantage small."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

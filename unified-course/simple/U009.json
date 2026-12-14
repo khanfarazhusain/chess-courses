@@ -1,0 +1,31 @@
+{
+  "id": "U009",
+  "secs": [
+    {"h": "The knight", "pts": [
+      {"n": 1, "x": "The knight is a minor piece because it cannot force mate.", "sub": [
+        "Knight and king cannot force mate. Even two knights cannot force mate against a lone king (it is mathematically impossible in normal play), while two bishops can.",
+        "That is what separates the minor pieces from the major pieces."
+      ]},
+      {"n": 2, "x": "How the knight moves:", "sub": [
+        "Two squares straight, then turn the corner one square, left or right: an L.",
+        "Turning first and then counting two lands on the same square. That is not a different move, only a beginner's confusion.",
+        "It is the only man that jumps over pieces, its own or the enemy's. It captures only on the square it lands on, never what it jumped over."
+      ]},
+      {"n": 3, "x": "It changes colour on every move (never dark to dark). Use this as a calculator:", "sub": [
+        "An odd number of moves reaches the other colour; an even number reaches the same colour.",
+        "So a plan that \"must\" put it on a square of the same colour in one move is impossible."
+      ]},
+      {"n": 4, "x": "Its number of squares is the whole story: eight from the middle, six near the edge, four on the edge, three on g1, two in the corner.", "sub": [
+        "Count before you move it: that difference is material (the rim-and-corner rule).",
+        "Strongest on a square no pawn can attack; weakest on the edge; the best blockader."
+      ]},
+      {"n": 5, "x": "A knight check cannot be blocked: there is no square between knight and king. Against it, count only captures and king moves."},
+      {"n": 6, "x": "Smothered mate: the enemy king is boxed in by his own men, the knight jumps in and checks, the check cannot be blocked, and the king has no square.", "sub": [
+        "Learn the picture: king in the corner, his own rook and two pawns around him, your knight about to land on the seventh rank."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U009.p1": [["minor because knight and king cannot force mate; two knights cannot force mate vs lone king (mathematically impossible in normal play); two bishops can; separates minors from majors", 1], ["move: two straight then one corner left or right, L; turning first counting two lands same square, confusion not another move", 2], ["changes colour every move; odd other colour, even same; one-move same colour plan impossible", 3], ["mobility: eight middle, six near edge, four edge, three g1, two corner; count before moving; material (rim-and-corner rule)", 4], ["only man that jumps own or enemy; captures only on landing square", 2], ["knight check cannot be blocked, no square between; count captures and king squares", 5], ["strongest where no pawn attacks, weakest edge, best blockader", 4], ["smothered mate: king boxed by own men, knight jumps, unblockable, no square; picture king corner, own rook two pawns, knight landing on seventh", 6], ["references L7, N13, L9, N16, N14; limit", "ref"]]
+  }
+}

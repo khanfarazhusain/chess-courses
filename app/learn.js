@@ -93,6 +93,18 @@ function courseStats() {
 }
 
 /* ================= small text helpers ================= */
+/* a point of the simple edition is written as lines: a lead line, then bullets ("- ") or numbered steps ("1. ") */
+function mdPoint(s) {
+  if (!/\n/.test(s) && !/^(- |\d+\. )/.test(s)) return md(s);
+  let h = '', list = null;
+  s.split('\n').forEach(ln => {
+    const m = ln.match(/^(- |\d+\. )(.*)$/), kind = m ? (m[1] === '- ' ? 'ul' : 'ol') : null;
+    if (list && kind !== list) { h += `</${list}>`; list = null; }
+    if (kind && !list) { h += `<${kind} class="ptl"${kind === 'ol' ? ` start="${parseInt(m[1])}"` : ''}>`; list = kind; }
+    h += kind ? `<li>${md(m[2])}</li>` : `<p class="plead">${md(ln)}</p>`;
+  });
+  return h + (list ? `</${list}>` : '');
+}
 function md(s) {
   let h = esc(s);
   h = h.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, url) => { const u = (url.match(/(U\d{3}[a-z]?)[^/]*\.md/) || [])[1]; return u ? `<a href="#learn/${u}" class="ulink">${t}</a>` : t; });
@@ -100,7 +112,7 @@ function md(s) {
   return h;
 }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const firstWords = (s, n) => { const w = s.replace(/[*`]/g, '').split(/\s+/); return w.slice(0, n).join(' ') + (w.length > n ? ' …' : ''); };
+const firstWords = (s, n) => { const w = s.replace(/[*`]/g, '').replace(/^(- |\d+\. )/, '').split(/\s+/); return w.slice(0, n).join(' ') + (w.length > n ? ' …' : ''); };
 function chunkText(it, c) { const st = c ? it.ch[c - 1] : 0; return it.x.slice(st, it.ch[c]).trim(); }
 function chunkOf(it, pos) { for (let c = 0; c < it.ch.length; c++) if (pos < it.ch[c]) return c; return it.ch.length - 1; }
 function addXP(n) { if (n > 0) { P.xp += n; markActive(); checkBadges(); save(); } }
@@ -190,10 +202,14 @@ function ctxLine(id) {
   const s = d.secs[ref.si];
   return `${U} · ${esc(d.title)} › ${esc(s.h)}${ref.it.k === 'pt' ? ` · point ${ref.it.n}` : ''}`;
 }
+/* Course references are kept in the data but never shown: the Source field of an example, the course tags of
+   points and examples, the lesson header (builds on, merges, edition note) and "Where each part comes from". */
+const HIDDEN_FIELDS = ['Source'];
+const SEEN_BEFORE = 'The same position and line, met in an earlier lesson';
 function exFields(e, skip) {
-  return e.f.filter(f => !skip.includes(f[0])).map(f => `<p class="exf"><b>${esc(f[0])}:</b> ${md(f[1])}</p>`).join('');
+  return e.f.filter(f => !skip.includes(f[0]) && !HIDDEN_FIELDS.includes(f[0])).map(f => `<p class="exf"><b>${esc(f[0])}:</b> ${md(f[1])}</p>`).join('');
 }
-function exAnswer(e) { return exFields(e, ['Position']) + (e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : '') + calcBtn(e); }
+function exAnswer(e) { return exFields(e, ['Position']) + calcBtn(e); }
 /* "Calculate it step by step": the example walked through on the board the way the course calculates (learn/calc-walk.js).
    In the calculation lessons (Part 7) it is the main button. */
 function calcBtn(e) { const n = +String(e && e.id || '').slice(1, 4); return window.CalcWalk ? CalcWalk.button(e, n >= 116 && n <= 139) : ''; }
@@ -214,7 +230,7 @@ function qHTML(q) {
       return `<button class="${cls}" data-opt="${i}" ${q.done ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`;
     if (q.done) {
       h += `<div class="fb ${q.ok ? 'ok' : 'no'}">${q.ok ? '✓ Right!' : '✗ Not quite. Read it once more:'}</div>`;
-      if (q.it) h += `<div class="readbox">${md(chunkText(q.it, q.chunk))}</div>`;
+      if (q.it) h += `<div class="readbox">${mdPoint(chunkText(q.it, q.chunk))}</div>`;
       if (q.gl) h += `<div class="readbox"><b>${esc(q.gl.term)}</b>${q.gl.alts ? ` <span class="muted">(${esc(q.gl.alts)})</span>` : ''}: ${esc(q.gl.def)}</div>`;
       h += `<button class="btn main" data-act="next">Next</button>`;
     }
@@ -223,7 +239,7 @@ function qHTML(q) {
     h += `<p class="qhint">Recall ${nch > 1 ? `part ${q.chunk + 1} of ${nch} of ` : ''}this point, in your own words, before you look</p>
       <blockquote class="qsent cue">${esc(firstWords(chunkText(it, q.chunk), 7))}</blockquote>`;
     if (!q.done) h += `<button class="btn main" data-act="show">Show the point</button>`;
-    else h += `<div class="readbox">${md(chunkText(it, q.chunk))}</div>` + gradeHTML();
+    else h += `<div class="readbox">${mdPoint(chunkText(it, q.chunk))}</div>` + gradeHTML();
   } else if (q.kind === 'recall' && q.e) {
     const e = q.e, pos = (e.f.find(f => f[0] === 'Position') || ['', ''])[1];
     h += `<p class="qhint">Example: recall what happens here (the line and the idea)</p>` + exBoard(e) + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
@@ -316,17 +332,17 @@ function studyStepHTML() {
     const m = META[ST.U];
     h += `<span class="eyebrow green">${ST.U} · Part ${m.part}</span><h2 class="stitle">${esc(d.title)}</h2>
       <p class="muted">${m.pts} points to remember, ${m.ex} examples on the board. Read each small step, then answer the quiz. Wrong answers come back until they are right.</p>
-      ${d.head.map(x => `<p class="headl">${md(x)}</p>`).join('')}`;
+`;
   } else if (s.t === 'sec') {
     const sec = d.secs[s.si];
     h += `<span class="eyebrow green">Section ${s.si + 1} of ${d.secs.length}</span><h2 class="stitle">${md(sec.h)}</h2><p class="muted">${sec.items.filter(x => x.k === 'pt').length || sec.items.filter(x => x.k === 'gl').length} ${sec.items.some(x => x.k === 'gl') ? 'terms' : 'points'} in this section.</p>`;
   } else if (s.t === 'read') {
     const it = ITEM[s.id].it, sec = d.secs[ITEM[s.id].si];
     h += `<span class="eyebrow green">${md(sec.h)}</span><div class="pnum">Point ${it.n}${it.ch.length > 1 ? ` <small>· part ${s.c + 1} of ${it.ch.length}</small>` : ''}</div>
-      <div class="readbox big">${md(chunkText(it, s.c))}</div>${s.c === it.ch.length - 1 && it.tags.length ? `<p class="tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}`;
+      <div class="readbox big">${s.c && it.x.includes('\n') ? `<p class="plead cont">${md(it.x.split('\n')[0])}</p>` : ''}${mdPoint(chunkText(it, s.c))}</div>`;
   } else if (s.t === 'term') {
     const it = ITEM[s.id].it;
-    h += `<span class="eyebrow green">Term ${it.n} of 155</span><h2 class="stitle">${esc(it.term)}</h2>${it.alts ? `<p class="muted">Also written: ${esc(it.alts)}</p>` : ''}<div class="readbox big">${esc(it.def)}</div><p class="muted small">Full lesson later: ${md(it.link).replace(/<a [^>]*>(.*?)<\/a>/g, '$1')}</p>`;
+    h += `<span class="eyebrow green">Term ${it.n} of 155</span><h2 class="stitle">${esc(it.term)}</h2>${it.alts ? `<p class="muted">Also written: ${esc(it.alts)}</p>` : ''}<div class="readbox big">${esc(it.def)}</div>`;
   } else if (s.t === 'para') {
     h += `<div class="readbox">${md(s.x)}</div>`;
   } else if (s.t === 'quiz') {
@@ -343,7 +359,7 @@ function studyStepHTML() {
     return h + '</section>';
   } else if (s.t === 'ref') {
     const r = s.r, e = r.copy;
-    h += `<span class="eyebrow green">Seen before</span><p class="muted">${md(r.text)}</p>${exBoard(e)}<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exFields(e, [])}${calcBtn(e)}</div>`;
+    h += `<span class="eyebrow green">Seen before</span><p class="muted">${esc(SEEN_BEFORE)}</p>${exBoard(e)}<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exFields(e, [])}${calcBtn(e)}</div>`;
   } else if (s.t === 'test') {
     return h + testStepHTML() + '</section>';
   } else if (s.t === 'done') {
@@ -507,8 +523,8 @@ function lessonPage(U) {
   }
   h += `<div class="lbtns">`;
   if (!ok) h += `<p class="muted">🔒 Opens after you pass ${curLesson()} (lessons go in order, each one builds on the ones before). To open every lesson now, use Settings → Unlock all lessons.</p>`;
-  else if (P.unlockAll && !L.pass && U !== curLesson()) h += `<p class="muted small">🔓 Opened by "Unlock all lessons". It builds on earlier lessons you have not passed yet.</p>`;
   else {
+    if (P.unlockAll && !L.pass && U !== curLesson()) h += `<p class="muted small">🔓 Opened by "Unlock all lessons". It builds on earlier lessons you have not passed yet.</p>`;
     h += `<button class="btn main" data-study="${U}">${L.pass ? 'Study again' : L.pos ? 'Continue lesson' : 'Start lesson'}</button>`;
     if (L.pass) h += `<button class="btn ghost" data-review="lesson" data-u="${U}">Revise this lesson now</button>`;
   }
@@ -517,25 +533,24 @@ function lessonPage(U) {
 }
 function readerPage(U) {
   const d = LES[U];
-  let h = `<div class="sbar"><a class="iconbtn" href="#learn/${U}" aria-label="Back">←</a><span class="muted">${U} · read</span></div><article class="card reader"><h2>${esc(d.title)}</h2>${d.head.map(x => `<p class="headl">${md(x)}</p>`).join('')}`;
+  let h = `<div class="sbar"><a class="iconbtn" href="#learn/${U}" aria-label="Back">←</a><span class="muted">${U} · read</span></div><article class="card reader"><h2>${esc(d.title)}</h2>`;
   const dot = id => `<i class="mdot m${mastery(id)}" title="${MASTERY[mastery(id)]}"></i>`;
   d.secs.forEach(s => {
     h += `<h3>${md(s.h)}</h3>`;
     s.items.forEach(it => {
-      if (it.k === 'pt') h += `<div class="rpt">${dot(it.id)}<b>${it.n}.</b> ${md(it.x)} ${it.tags.length ? `<span class="tags inline">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</span>` : ''}</div>`;
-      else if (it.k === 'gl') h += `<div class="rpt">${dot(it.id)}<b>${esc(it.term)}</b>${it.alts ? ` <span class="muted">(${esc(it.alts)})</span>` : ''}: ${esc(it.def)} <span class="muted small">${md(it.link)}</span></div>`;
+      if (it.k === 'pt') h += `<div class="rpt">${dot(it.id)}<b>${it.n}.</b> <div class="rpx">${mdPoint(it.x)}</div></div>`;
+      else if (it.k === 'gl') h += `<div class="rpt">${dot(it.id)}<b>${esc(it.term)}</b>${it.alts ? ` <span class="muted">(${esc(it.alts)})</span>` : ''}: ${esc(it.def)}</div>`;
       else if (it.k === 'para') h += `<p>${md(it.x)}</p>`;
     });
   });
   if (d.ex.length || d.refs.length) h += `<h3>Examples</h3>`;
   const refsAfter = {}; d.refs.forEach(r => { (refsAfter[r.after || ''] = refsAfter[r.after || ''] || []).push(r); });
-  const refH = r => `<details class="rex"><summary>${md(r.text)}</summary>${exBoard(r.copy)}${exFields(r.copy, [])}${calcBtn(r.copy)}</details>`;
+  const refH = r => `<details class="rex"><summary><b>${esc(SEEN_BEFORE)}</b> · ${esc(r.copy.t)}</summary>${exBoard(r.copy)}${exFields(r.copy, [])}${calcBtn(r.copy)}</details>`;
   (refsAfter[''] || []).forEach(r => { h += refH(r); });
   d.ex.forEach(e => {
-    h += `<details class="rex"><summary>${dot(e.id)}<b>Example ${esc(e.n)}</b> · ${esc(e.t)}</summary>${exBoard(e)}${exFields(e, [])}${e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}${calcBtn(e)}</details>`;
+    h += `<details class="rex"><summary>${dot(e.id)}<b>Example ${esc(e.n)}</b> · ${esc(e.t)}</summary>${exBoard(e)}${exFields(e, [])}${calcBtn(e)}</details>`;
     (refsAfter[e.id] || []).forEach(r => { h += refH(r); });
   });
-  if (d.src.length) h += `<details class="rex"><summary><b>Where each part comes from</b></summary>${d.src.map(x => `<p class="small">${md(x)}</p>`).join('')}</details>`;
   return h + `</article>`;
 }
 

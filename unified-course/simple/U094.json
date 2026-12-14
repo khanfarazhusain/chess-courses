@@ -1,0 +1,33 @@
+{
+ "id": "U094",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "King and rook box",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The king makes the box: your king takes the squares and the rook gives the check.",
+      "It is a king and rook mate, the same pattern as the basic ending, only coming in the middlegame.",
+      "The **opposition** helps: when the kings face each other his king must give way.",
+      "The rook cuts the board (a rook on the fifth rank holds him in the box) and the box gets smaller one square at a time, the mate coming at the end.",
+      "Your king is not only a target but a fighting piece here."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Count the squares: when his king has two squares the box is ready.",
+      "Procedure: cut the board with the rook, bring your king close and walk it to his king, use the opposition to push him back and take it, keep the rook a knight's move away, mate on the edge.",
+      "Use it when few pieces are left, his king is on the edge or in the corner, you want a mate in time trouble, and the pawns cannot move.",
+      "Limit: a box mate without a safe king is a draw or a loss; keep your own king out of checks."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

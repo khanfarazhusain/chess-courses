@@ -1,0 +1,333 @@
+{
+ "id": "U028",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a fork is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **fork** is one piece attacking two or more enemy pieces (targets) at once with one move. That is the whole definition, and it is the simplest tactic in the book: you need no line and no pin, because the opponent has only one move and can save only one piece, so the second piece is the profit.",
+      "A fork on two loose pieces is free money, since loose pieces give forks.",
+      "The knight is the usual and best forker, and the knight fork is a module of its own because the knight's jump is the hardest move in chess to see."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The knight's move cannot be blocked, it is easy to miss, and it hits squares no other piece can attack together, even two pieces that stand far apart.",
+      "A knight forks only two pieces standing on the same colour square; on opposite colours no knight fork exists.",
+      "Other pieces fork as well: a queen or a rook forking on a rank needs one empty square between the two targets, or the targets defend each other."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A fork that starts with a check is **absolute** and is the one that wins. The king must answer the check, so a check is a free target and the second piece is lost without a reply.",
+      "A fork without a check is **relative**: it still wins, because two attacked pieces cannot both move in one turn, but it gives the enemy a free move, and if he moves one attacked piece with a threat of his own the fork wins nothing.",
+      "So an absolute fork is stronger than a relative one, and a fork forces one reply."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The names are optional. A fork of king and queen is the **royal fork** (the fork square must simply be a knight's move from both), and a fork on queen and rook is the **family fork**; you do not need to remember them, because royal and family are names, not extra tactics.",
+      "A check that attacks the queen is a fork."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A **triple fork** attacks three pieces with one move. It is the same tactic with a longer list of targets, any three pieces will do (two rooks and a queen, or two rooks and a bishop), and it does not need a check: one move can save only one piece, so the enemy saves the dearest and loses the next one, and a quiet triple fork almost always wins material.",
+      "Count the squares your knight reaches: three enemy pieces on those eight squares is the sign to look for; name each target, and three names is a win."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Making the fork safe and worth it",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The fork square must be safe, because the squares are what matter. Before the jump count what attacks that square, and count the squares the forking piece attacks before the move.",
+      "A fork is worth nothing if the enemy can take the forking piece: a knight that lands on a \"fork square\" his bishop or pawn controls is just a lost knight, an attacked square turns even a triple fork into a lost knight, and a pawn that guards the forking square makes the fork empty. The square comes first, the fork second."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "(A knight fork is quiet in the sense that it needs no other piece to guard the knight when nothing attacks the square.)",
+      "If his pieces control the fork square, remove them: list the defenders of the fork square and remove the cheapest one that matters - deflect the defender, sacrifice to lure it away, or pin the piece that guards the square.",
+      "A pawn that controls the square is usually the whole problem."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A pinned pawn cannot take your knight, so forks against pinned pawns are free, which is why pin work comes before the fork module.",
+      "Count what each target is worth and what defends it. A fork of two defended pieces is a wasted move, and three small pieces still leave you short if the knight is lost.",
+      "When the targets defend each other (two rooks), a defence saves only part and the fork still wins the exchange: rook for knight is a win too, because the exchange counts as material."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Prefer forks that come with check, then forks that win a rook for nothing, then forks that win an exchange, in that order.",
+      "The same piece often has two forks; two forks on one board are not equal, so compare them before you move and play the one that gives check.",
+      "A free pawn is not always the best move either: taking a free pawn can lose to a fork that wins a rook, so a knight check that heads for the fork beats taking a free pawn."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Count the whole trade, including your own king. A fork can leave your own king open: the knight on e3 was holding the e-file, and moving it to d5 let the rook in on e7 for mate, so a knight that leaves a file can open a mate on your own king.",
+      "Taking a rook looks good until the enemy takes your queen with the move he gained, and a move with tempo can save the attacked piece (a queen can leave the fork and attack your queen in the same move).",
+      "Win the exchange back with a check, not with a slow move."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The check fork can also be the wrong move when its square is not safe or when the enemy answers the check by taking your piece.",
+      "The quiet fork wins whenever the enemy has no move with a threat; its only danger is the tempo he gains, so before a relative fork ask what the enemy can do that also attacks something of yours, and before a quiet fork ask what he can do with a tempo."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A fork that lets the enemy take the forking piece, or answer with a bigger threat, wins nothing; a fork can also be met by a capture of the forking piece, the king may defend the queen, and a freed file can be blocked.",
+      "Check that the square is safe and that neither target can capture your piece before you count the gain."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Preparing and delivering the fork",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Most forks are not there yet and need a preparing move: something must first go to a bad square or leave the line, or you must bring the knight to the forking square.",
+      "Prepare the fork with a capture or a check, and when a capture pulls a piece to a square, check the fork.",
+      "A piece behind a pawn is half a fork: a rook, a bishop or a knight on the right line needs one move to reach the forking square."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A check buys the tempo, and it is the easiest tempo. Bring the knight to the fork through a check: the enemy must answer with his king, the knight makes its forking move on the next turn, and whichever square the king takes does not matter - the fork still comes.",
+      "The forking square must be free of guards (example: no black piece covers e4, so the knight is safe when it lands there).",
+      "A fork with check cannot be parried by moving one of the two pieces."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The **lure (decoy)**: a sacrifice that forces his king or queen onto a square where the fork exists wins a queen for a rook or a bishop. When the fork needs a sacrifice, calculate it.",
+      "The chain: after he recaptures, the recapturing knight can fork again. One fork buys another, and the second one is the one that wins material."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "An unstoppable fork is a threat, not a move. You play a quiet move that threatens the fork, and to stop it the enemy must control the forking square; when no enemy piece can reach that square in one move, the fork will happen and is a promise.",
+      "Three targets make it unstoppable, because one move cannot save three pieces and cover the square as well.",
+      "Count the defenders by their reach, not their value (queen, rooks and knight may all fail to reach the square)."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "The quiet move must be safe: a threatened knight that is not guarded is a knight the enemy takes, while a knight on f4 guarded by the queen on f3 is safe, because taking it costs Black a queen.",
+      "The route can take two moves - a knight on the rim (like d1 or h2) reaches the forking square only through e3 or f3, so plot the first move before you touch it."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The threat is empty when the enemy can guard the square in one move or take the knight on its first square, and a quiet threat also gives him a free move, so count his best answer before you play it.",
+      "The delivery fails when the check costs you the knight, or when the king's answer also guards the forking square, so look at the king's squares after your check before you rely on it."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Look at what a fork frees, not only at the piece it wins. A knight check can fork king and queen, force the reply, free a rook's file to the back rank, and lock the king out of an escape square at the same time (locking and liberation in one move), leading to mate.",
+      "Example: the queen check on h7 failed at once (the king went to e7 and the queen was chased away). The knight check on d7 forked king and queen, so the reply was forced. It also freed the rook's file to e8 and the eighth rank and locked the king out of e7. Then the queen check on h8 was mate.",
+      "A knight that leaves opens the file behind it, and a file that opens for you can open for the defender.",
+      "Do not chase the king with the queen when a fork is available."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Look for every check, and look twice, because it is easy to miss one. One check may be on the list and a second found later.",
+      "Example: the knight check on e6 attacked king and queen; the king moved and the queen was taken (the weakness of the last move used up in one line). The other check, the rook capture on h7, opened a file, but he had h8 and g8 and his queen guarded h7, so it was dropped.",
+      "Two checks can look alike and only one can be used, so order them by the spice you can use: a check that is also a fork beats a check that only opens a file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Finding the fork when nobody tells you",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "In a game nobody tells you the fork is with a knight; you must find the piece yourself.",
+      "Start from the loose pieces: two enemy pieces that nothing defends are the first thing to look for, then ask which of your pieces can hit both.",
+      "Look at knight jumps from his side of the board - which square is a knight's move from his king and from his queen? - and check that first."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "When his king and queen stand close, look for the knight fork; a rook that guards nothing is a fork target; and look for a triple fork after every quiet move by the enemy.",
+      "The first idea is often not the best. A rook check first can spoil the fork, and a pawn push first can win."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "A fork on two loose pieces is not always the best move either: if the enemy can answer with a check or a threat, the fork waits, and two loose pieces are often loose because the enemy has a tactic of his own, so count his replies before you play."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When you are forked",
+   "pts": [
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Do not simply move one of the two attacked pieces.",
+      "Look for a broken fork: give check with one of the two pieces, threaten mate, capture the forking knight's support, or move one piece with tempo, before you give one up."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Process at the board",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "1. Note his king, queen and loose pieces (list the enemy pieces nothing defends), and list every check, looking a second time.",
+      "2. For each of your pieces, mark the squares from which it hits two or more of them: look for one move that hits two enemy pieces at once, check all eight squares a knight reaches from the square it can go to, count the enemy pieces on them, and find every fork your piece can make from this position (and every forking check)."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "3. Check the square and the route: is the route free, is the square attacked, and which enemy pieces can reach it in one move? Name the forking square, then count the pieces that can guard it. When that list is empty, find the route to it; when the knight is two moves away, look for a square it reaches with a check, or for a sacrifice that puts an enemy piece on the square you want. Drop the checks where the king has a safe square or escapes, and for each check name the spice it uses."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "4. Choose: prefer the move that gives check, because the enemy must answer the check first. Before you move, look at your own king - does the forking piece guard a file or a diagonal? - and if you must fork without a check, name the enemy's best move with a threat. Name the file or rank the fork frees.",
+      "5. Play it: play the first move of the route and check that the knight is guarded there, or play the check and answer the king's move with the fork; play the forced reply and mate on the freed line if there is one."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "6. Take the piece the enemy leaves behind (when he saves the dearest, take the next), taking the piece that is worth more when you choose, or count the trade if he answers with a threat; count what he can still save and what he must lose, then evaluate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When to use it",
+   "pts": [
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "When two enemy pieces stand one knight move from one square, or two heavy pieces stand one knight move apart.",
+      "When the enemy king and a rook, or a rook and a bishop, are both in reach of one move.",
+      "When two enemy rooks stand near each other on the same rank or file.",
+      "When two pieces stand loose and far apart and one of yours is one move from the square that hits both.",
+      "When your knight can reach two forking squares and the enemy king stands in reach of one of them."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "When your knight is two moves from the forking square and one of them is a check.",
+      "When the knight stands far away on d1 or h2, or three enemy pieces stand on one knight move's squares and no enemy piece can reach the forking square in one move.",
+      "When a check or a sacrifice can put an enemy piece where you want it.",
+      "When the enemy has just moved a piece onto a square your knight reaches.",
+      "When one of your pieces guards a line a mate runs on (check before you fork with it)."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "When your own piece is attacked and the fork comes with a check.",
+      "When a free pawn stands on the board and a fork is close by.",
+      "In these positions: the queen check fails, so look for a knight fork; a piece leaves a line, so use the line; the king has one reply, so mate; two letters work at once, so play the move.",
+      "When there is one check, test it fully; when the check attacks two pieces, play it; when the defender has two squares, drop that check; when you win the queen, evaluate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The model game: Kasparov-Gueye, move 20",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "After 19...Qb6 White chose 20.Nd7, forking the queen on b6 and the rook on b8 (the rook on a8 is won after the queen falls), instead of 20.Nc4 keeping the knight central.",
+      "The criterion is the queen's escape squares: play Nd7 when the queen on b6 is undefended, the knight covers b6, c5 and b8, and the b4 pawn cannot take the knight; if the queen can reach c5 or the knight can be taken, keep the knight on c4.",
+      "From d7 the knight covers b6, b8, c5, e5, f6 and f8, so the queen cannot go to c5."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "20...b4 attacks the queen on a3 but does not win the knight: 21.Nxb6 wins the queen first.",
+      "If 21...bxa3 takes White's queen, 22.Nxa8 wins the rook, leaving Black a rook down. So after 20...b4 play 21.Nxb6 and 22.Nxa8.",
+      "If the queen has c5, keep the knight: 20.Nc4 Qc5 keeps the queen on the board and the knight active on c4, White has no forced win, and White improves the rooks.",
+      "The fork fails when the queen can go to c5 or d8 with check and the rook on a8 is defended; then the knight on d7 is exchanged for a pawn."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

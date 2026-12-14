@@ -1,0 +1,170 @@
+{
+ "id": "U178",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "1.e4 e6 2.d4 g6: not the French",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**1.e4 e6 2.d4 g6** is not the French: **d5** was needed.",
+      "The move g6 leaves the dark squares weak and gains nothing.",
+      "The moves g6 and b6 are two pawn moves too many.",
+      "In the French, play d5, not g6."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "In one game with 1.e4 e6 2.d4 g6:",
+     "steps": [
+      "3.Bd3 Bg7 4.Be3 Ne7 5.Ne2 b6 6.Nd2 Bb7 is a slow build; b6 is extravagant.",
+      "7.0-0 d5 8.e5 0-0 9.f4 kept the centre closed, and White had the freer game, in a type of position he rarely met.",
+      "**9...f5** was the mistake: it used the f5 square, so the bishop could not come to a6 and trade the light bishops.",
+      "**11...c5 12.c3 c4** released the tension and gave White a free hand; **Qc8** was better.",
+      "19.Nxg6 Kxg6 20.gxf5+ Kf7 21.fxe6+ Kxe6 22.f5+ Ke7 23.Qh4+ Ke8 24.f6 broke the king.",
+      "33.Qxf6# ended it."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Do not spend moves on b6 when the centre is open.",
+      "f5 takes the square from your own bishop: do not take a square from your own piece.",
+      "**Ba6** was the trade Black needed: trade the light bishop with Ba6 while you can.",
+      "Your bishop has no square: play a6 and Ba6.",
+      "Keep the tension in the centre."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A closed centre still allows a **pawn storm** and gives the attacker a free hand.",
+      "When the centre is closed, attack on the side you have space.",
+      "His king stands on g8: open the g-file.",
+      "Use the pawns to drive the king into the open."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Limit: White played slightly inaccurately with h3; b4 would have stopped Ba6 even more.",
+      "White still had the better game, because Black had already spent his moves on pawns."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The exchange French",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**3.exd5 exd5** is the **exchange French**: the pawn structure is symmetric and only one file is open.",
+      "Pick an opening that fits your style.",
+      "You want a quiet opening, an open game without theory: play exd5.",
+      "The exchange French is not dull.",
+      "A symmetric structure still needs a plan."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "In one game with the exchange French:",
+     "steps": [
+      "7.Nf3 Nf6 8.Bd3 Bd6 9.0-0 0-0 10.Nc3 c5: **10.Nc3** was a small inaccuracy, because Nc3 provoked c5; **Bd2** with c3 was more accurate.",
+      "**12.dxc5 Bxc5** isolated the black d-pawn and gave White an easy game.",
+      "16.Bg5 Be6 17.Qd2 Nc6 **18.Rad1** and **19.Rfe1** put both rooks on the open files.",
+      "19...a6 20.Qf4 Nh5 21.Qh4 g6 22.g4 Nf6 23.h3 drove the knight back.",
+      "25.Nxe6 fxe6 26.Rxe6 Bxg5 27.Rxg6+ Kf8 28.Qxh5 and 30.Qxe6# ended the game."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Take on c5 to isolate the d-pawn.",
+      "An **isolated pawn** is a target on its file: put rooks on the file.",
+      "Put both rooks on the open files together, not only connected: rooks together beat rooks connected.",
+      "His knight sits on h5: drive it back with g4 and h3.",
+      "Finish with the queen on e6: **Qxe6#** is the finish.",
+      "His king is on d7: check with the bishop."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: the opening was not a punishment of a mistake.",
+      "It was a choice of style.",
+      "Limit: the exchange French needs care.",
+      "The symmetry gives few targets."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Name your pawn break",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A **pawn break** is the point of the structure.",
+      "Name your two breaks early.",
+      "Identify the structure first.",
+      "If your e-pawn is on e5 and his d-pawn on d5, **f5** is your break.",
+      "Everything else serves that break."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Keep two breaks in reserve**.",
+      "Save a second break on the other wing.",
+      "Then the defender cannot cover both.",
+      "**Queens off first, breaks afterwards**.",
+      "**Every trade helps** when the break is the plan."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Trade the pieces that guard the square the break will use.",
+      "Do not trade the pieces that attack that square.",
+      "**The break comes when the defender is tied**, not when it looks good.",
+      "Hold the break until the defender's piece has left the **x-ray**.",
+      "The moment the defender left the x-ray (25...Bc6), f5 was correct."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**The e-pawn promotes eight moves after the break**.",
+      "That is what the break bought.",
+      "Limit: the break is only as good as the square it opens.",
+      "Limit: in one game, 15.Bh6 would have slowed the avalanche.",
+      "The storm was still only worth a small edge until 24...g4 broke the shelter."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: in another game, 39...Kc7 40.Bxf7 exf5 41.e6 would have kept Black alive a little longer.",
+      "So the break does not win by itself.",
+      "The unprotected pawn it attacks does the work."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

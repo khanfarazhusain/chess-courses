@@ -1,0 +1,25 @@
+{
+  "id": "U017",
+  "secs": [
+    {"h": "Bishop and knight: the right corner and the W", "pts": [
+      {"n": 1, "x": "Mate is possible only in a corner of the bishop's colour (dark-squared bishop: a1 or h8).", "sub": [
+        "Check the bishop's colour before you plan, and go to the bishop's corner, not the nearest one.",
+        "He runs for the other colour, so your first job is to drive him back along the edge into the right corner."
+      ]},
+      {"n": 2, "x": "How to drive and mate:", "steps": [
+        "Bring your king to the sixth rank near that corner. It must help all the way: bishop and knight take squares of both colours, the king takes the rest.",
+        "Move the knight in a W (forward, back, forward, back along the board); each point of the W takes a square from his king. The knight is strongest on squares his king cannot take.",
+        "Keep the bishop on the long diagonal that meets the corner. A waiting bishop move often wins the tempo the W needs.",
+        "With his king on the corner square, take the last two squares and mate with one bishop move along the corner diagonal, with knight or king beside his king. A knight check beside the cornered king is the usual last move."
+      ]},
+      {"n": 3, "x": "Avoid this ending when you can.", "sub": [
+        "It is long, so count the moves, as in a study. It is easy to spoil: one wrong bishop move lets the king out and adds twenty moves, and short of time a draw is likely.",
+        "It is rare: if you can keep one pawn you never need it. If you can trade into this ending or into a pawn ending, take the pawn (or another trade).",
+        "Learn the W for the rare day, not as a plan."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U017.p1": [["mate only in corner of bishop's colour (dark bishop a1 or h8); count colour before plan; bishop's corner not nearest", 1], ["defender runs for other colour; drive him back along edge into right corner", 1], ["king to sixth near corner; helps all the way; B and N both colours, king the rest", 2], ["knight W forward back; each point takes a square; strongest on squares king cannot take", 2], ["bishop on long diagonal meeting corner; waiting bishop move wins tempo", 2], ["king on corner square: take last two squares, mate with bishop along corner diagonal, knight or king beside; knight check beside usual last move", 2], ["long, count moves like a study", 3], ["rare; keep one pawn never need it; trade into this or pawn ending: take the pawn", 3], ["limit: long, easy to spoil; wrong bishop move adds twenty moves; short of time draw likely; avoid by keeping pawn or another trade; learn W for rare day not plan", 3], ["the lecture's own advice", "ref"]]
+  }
+}

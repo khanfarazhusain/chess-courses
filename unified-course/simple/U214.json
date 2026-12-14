@@ -1,0 +1,111 @@
+{
+ "id": "U214",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The knight draws against a rook pawn",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A knight draws against a **rook pawn** when it can reach the squares in front of the pawn and give checks.",
+      "The **key squares** are c8, b6 and c6.",
+      "From them the knight blocks the pawn or checks the king.",
+      "The checks drag the enemy king away from the pawn, and the pawn cannot move while they continue.",
+      "The king is not needed: the knight holds the position alone, even with the black king far away."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The knight does not need to move at once; even an extra white move does not change the result.",
+      "Judge the position by the knight's squares, not by the material.",
+      "One knight is enough against a rook pawn.",
+      "Procedure: find the squares in front of the pawn (c8, b6, c6).",
+      "Bring the knight to one of them."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Check the king whenever the pawn steps forward.",
+      "Return to the same squares each time.",
+      "Keep the knight near the pawn; the king may stay away.",
+      "A check while the pawn is on a6 or a7 is the drawing tool: block on c8, then check, then block again.",
+      "Use: you have a knight against a rook pawn — go to c8 or c6."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The pawn reaches a6 — check the king, then block.",
+      "You are a pawn up with a rook pawn — watch for the knight's squares.",
+      "You count a knight ending — look at the blockading squares first.",
+      "Limit: the draw depends on the king's position.",
+      "If the stronger king is already on c7 or b5 and the pawn is on a5, the knight has no square and loses, as the next lesson shows."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The knight's squares are what matter, not the number of pieces."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king wins by taking the knight's squares",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The same position is won when the white king starts on c6: the knight has no square left.",
+      "Two king moves win: c7 and b5, both taking the knight's key squares away (c8, b6, c6).",
+      "King c6 and king b5 together leave the knight no blockading square at all.",
+      "King d5 only draws, because the knight reaches d7 and then checks.",
+      "Procedure: note the squares the knight needs."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Take them with your king, not with the pawn.",
+      "Push the pawn only after the knight has no square.",
+      "The pawn then runs straight to a8 and queens.",
+      "But watch for the knight **fork** on b8 or d7 at the end, and queen only when the fork is gone.",
+      "In these endings the king's square decides, not the knight's skill."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A knight with one square is enough, so take the last square.",
+      "The pawn on a6 or a7 waits for the king.",
+      "Use: you have a rook pawn against a knight — take c7 or b5 with the king.",
+      "The knight goes to g6 — push the pawn and keep the king on the c-file.",
+      "You defend — look for the fork on b8 or d7."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "You count the ending — the king's square on c6 is the difference.",
+      "Limit: the win needs the pawn on a4 or further.",
+      "With the pawn on a2 or a3, the king cannot reach c7 in time, and the knight draws as in the last lesson.",
+      "The distance of the pawn from the eighth rank is part of the count."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

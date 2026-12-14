@@ -1,0 +1,34 @@
+{
+  "id": "U050",
+  "secs": [
+    {"h": "The bomb", "pts": [
+      {"n": 1, "x": "The bomb is a self-blocking sacrifice: your piece lands on the square both enemy guards need. It is usually lost.", "sub": [
+        "The sign: two of his pieces guard one mating square. One guards the mating square, the other a key square or piece; often a rook and queen working on one file or diagonal.",
+        "Use it when your attack needs one square cut, not one piece taken. Find where their lines cross.",
+        "Any capture helps you. If guard one takes, it closes its own line; if guard two takes, it closes the other.",
+        "That is the whole trick: the piece that takes becomes a wall. A rook or bishop on the bomb square no longer guards its old square.",
+        "The bomb is often a bishop or queen: long-line pieces reach the crossing point without losing time. A bomb that also attacks the queen is the best kind."
+      ]},
+      {"n": 2, "x": "The threat is the mate, not the piece. Count the mate first, then:", "steps": [
+        "Name the guards of your mating square, and find the square both guards cover.",
+        "Mark the crossing.",
+        "Check that you can put a piece there, and that the mate follows after every capture.",
+        "Play it and look at each capture in turn.",
+        "Take the mate or the queen. If he does not take the bomb, the mate or the queen follows at once.",
+        "Do not move the bomb piece again: it has done its work. When every capture loses, he often resigns."
+      ]},
+      {"n": 3, "x": "Limits:", "sub": [
+        "A bomb on a square that only one guard covers is just a lost piece.",
+        "Both his pieces must need the square, and the mate must work after either capture.",
+        "If he can ignore the bomb and defend the mate, you gave material for nothing."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U050.p1": [
+      ["self-blocking sacrifice on square both guards need, usually lost", 1], ["sign: two pieces guard one mating square; one mating square, other key square/piece; rook+queen on file/diagonal", 1], ["find crossing; attack needs square cut not piece taken", 1], ["any capture helps: each guard closes own line", 1], ["taker becomes wall; rook/bishop on bomb square stops guarding old square; whole trick", 1], ["often bishop or queen, long lines, no time lost; bomb attacking queen best", 1],
+      ["threat is mate not piece; count mate first, find square both guards cover", 2], ["name guards, mark crossing, check piece can go and mate after every capture, play, look at each capture, take mate or queen", 2], ["no take: mate/queen at once", 2], ["do not move bomb again", 2], ["every capture loses: resigns", 2],
+      ["only one guard: lost piece", 3], ["both must need square, mate after either capture", 3], ["ignore bomb and defend mate: material for nothing", 3]
+    ]
+  }
+}

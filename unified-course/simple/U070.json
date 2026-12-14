@@ -1,0 +1,28 @@
+{
+  "id": "U070",
+  "secs": [
+    {"h": "The queen mates alone", "pts": [
+      {"n": 1, "x": "One queen is enough for the final check (the Cozio mate, or \"dovetail\", like two boards joined).", "sub": [
+        "His pieces block their own king, and his pawns are walls (they cannot move back). Use them as yours: do not chase them away.",
+        "The queen takes every square they leave. The check often comes on the edge, beside the corner.",
+        "One check limits him: the rook check on f1 leaves one square. Then the queen covers four squares, two are blocked by his own pieces, and she mates.",
+        "Checking every check finds it too, but the pattern saves time. The more you limit him, the shorter the calculation."
+      ]},
+      {"n": 2, "x": "Use it when his king is in the corner or has one legal reply, his pieces are crowded, his pawns cannot move, your queen is near, and you need a fast finish.", "steps": [
+        "Play the check that leaves him one reply, and see where his king must go.",
+        "List the squares his pieces block.",
+        "Find the queen's mating square and check she covers every other square.",
+        "Mate with the queen."
+      ]},
+      {"n": 3, "x": "Limits:", "sub": [
+        "It fails if one of his pieces can move away on the checking move. Check his legal replies first.",
+        "A forcing move is not always best: a check can help him. Check the mate before you play it."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U070.p1": [["queen enough for final check", 1], ["his pieces take squares, block own king", 1], ["pawns walls, cannot move back", 1], ["use his pieces as yours, do not chase away", 1], ["queen takes every square left; check often edge beside corner", 1], ["dovetail, two boards joined, Cozio mate", 1], ["rook check f1 leaves one square", 1], ["queen covers four, rest walls, mates alone; two blocked by own pieces", 1], ["calculation finds it, checking every check, without name", 1], ["pattern saves time; forcing moves shorten calculation", 1]],
+    "U070.p2": [["limiting check leaving one reply", 2], ["where king must go", 2], ["list squares his pieces block", 2], ["find queen's mating square", 2], ["she covers every other square", 2], ["mate with queen", 2], ["use when corner or one reply, crowded, pawns cannot move, queen near, fast finish", 2]],
+    "U070.p3": [["fails when his piece can move away on checking move; check legal replies", 3], ["forcing move not always best, check can help him; check mate first", 3]]
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "U169",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Two passed pawns together",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two passed pawns together are strong: each guards the square the other needs.",
+      "One rook cannot stop two pawns side by side.",
+      "A pin helps them: a pinned rook cannot take, so the pawns are immune.",
+      "A sacrifice that makes two passed pawns is a tactic, not only a plan.",
+      "When one pawn queens, the other supports the new queen."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Count the pawns before you count the pieces: more pawns than his pieces can hold means the win is near.",
+      "Keep the two pawns side by side.",
+      "Watch for stalemate: when his king has no move and no check, the game is a draw, not a win; check for stalemate before taking the last piece.",
+      "Procedure: count the pawns on both sides; find the way to make two passed pawns; guard the square in front of each; queen one pawn and win."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use when you are a piece down but have pawns, when his rook must watch two pawns, when a pin makes his rook helpless, and when his king is far from the pawns.",
+      "Limit: two passed pawns lose to a rook and a king when they are not supported.",
+      "Check the guards before you give material for them."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

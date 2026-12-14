@@ -1,0 +1,174 @@
+{
+ "id": "U131",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Look at the effect of a move",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Look at the effect, not the square: a move changes the whole board, far from the square it lands on.",
+      "Pawns block pieces and pieces block pieces, so every move frees something.",
+      "A pawn move can free a bishop, rook or queen that was shut in; pieces free other pieces (a discovered attack is the clear case, but a quiet retreat can do the same work); a quiet move can have the same effect as a capture because the line opens all the same.",
+      "The free piece is the real move; the capture is often only the reason the line opens."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The interface fools you: the arrow points at your move and your eye stays on the square you touched instead of the lines it opened; look away, at the far side of the board, and find the piece now free; do not trust the arrow on the screen.",
+      "The highest priority is still the check, because it limits his replies and a capture does not.",
+      "A move that opens a line and attacks the queen is doubly strong: he must answer the attack and loses the line he was defending; a rook move attacking the queen often frees a bishop."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The new line is a new opportunity: after every move ask what your other pieces can do now that they could not before, and say the effect out loud in your head (the habit makes it fast); the effect can be defensive too, since a move can free his piece as well as yours."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Procedure: note what each of your pieces cannot do (which cannot reach the attack), find the move freeing one of them, choose the form of that move that also attacks something, check the same effect for his pieces and his best defence before playing, play the move freeing the most useful piece.",
+      "Limit: every freeing move has a price; if it frees his bishop too the move may be bad, and a move giving him a free hand on the other wing loses; count his reply before taking the new line."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The initiative and playing the opponent",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Chess is a fight between two people, not a search for the perfect move; sometimes the best move is the one hardest to face.",
+      "The **initiative** decides who carries the risk: with it your mistakes cost less and the opponent's cost more.",
+      "A position that is easy to play is worth more than a slightly better one needing ten exact moves (humans tire and slip)."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A series of threats wears the opponent down (ten checks in a row usually produce a mistake); tension is a weapon (an unclear position gives him more to calculate and more chances to go wrong).",
+      "Do not set traps that damage your own position: a trap is good only when your position stays sound."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Procedure: ask who has the initiative and who must defend, look for the move keeping the initiative (not only the best engine move), list checks and threats keeping the opponent busy, keep the tension if you are better at calculating, simplify only when the simpler position is clearly winning, judge a move by the problems it gives the opponent.",
+      "Tips: an easy position is an advantage in itself; a check repeating the pressure is a plan; do not simplify into a position you cannot win."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Limit: playing the opponent can become a reason to avoid the best move; an unpleasant but objectively bad move still loses to a strong defender, and only looking for discomfort stops improvement.",
+      "Keep both ideas together: play the position well and make the result unpleasant; discomfort is an extra, not a substitute."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Checks with one reply",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Position 79: Black had many checks and most were dropped at once (the queen was lost or the queens came off); the queen check on h2 had a weakness behind it but nothing to use it.",
+      "The knight check on g5 had one reply and also opened the h-file; the new check on h8 came from that file and was mate.",
+      "A check with one reply is the cheapest line to calculate, so look there first; the king's own squares decide which check is worth the time."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Procedure: list checks and drop the losing ones, count replies to each, keep the check with one reply, look at the file or diagonal it opens, find the new check, mate.",
+      "Tips: count replies before anything else; a check can open a file by itself; a lost queen ends the list.",
+      "Limit: a check with one reply can still be wrong and the reply may be the only move defending well; when the one reply holds the check gains only a tempo."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Position 91: three checks existed: the capture on f1 was dropped (the queen recapture defended h3), the queen capture on h3 was dropped (the king had squares and nothing followed), and the rook capture on h3 was kept because the defender had one reply, on h2, which left f1 weak; the rook capture on f1 was then a check and the rook took back with mate.",
+      "The forced reply names the next square, so read it before calculating; a check taking a pawn also opens the file for the rooks."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Procedure: list checks, drop those whose reply defends the key square, play the check with one reply, name the square that reply weakens, check on that square.",
+      "Tips: one reply tells you where the weakness is; a forced block weakens the square it leaves; two checks can be enough.",
+      "Limit: a forced reply can give the defender a good square and the follow-up check may be guarded; when the reply improves the defence the first check gains only a tempo.",
+      "In this example the lines are forced mates."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Position 148: three checks existed; the queen check on f7 looked best because the rook reply won an exchange, but the defender does not have to play that: the queen could take on f7 and be a knight down (a \"cold shower\" move); the queen checks on f8 and h8 were also unconvincing.",
+      "The rook check on g7 forced the reply, opened the file for our rook, and the rook reached e8 with check; one reply, a queen block, allowed the capture on f8 and the rook was won."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Calculate the defender's best move, not the move that suits you: write down the defender's best reply for each check, drop checks failing against it, keep the check forcing the reply, use the opened file, win the material.",
+      "Tips: the best reply is the one that hurts you; a line needing a bad reply is a work of fiction; a forcing check leaves one reply; the opened file is the gain.",
+      "Limit: assuming the best reply costs time and in a fast game the practical move may be the shorter line; count the reply before committing.",
+      "In this example the line wins a rook by force."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Position 192: the position was already good: the enemy king was in a cage and many escape squares were covered; the task was to make it decisive.",
+      "Four checks were listed (queen b7, c6, b8 and bishop c6); Qb8 had no follow-up, Qb7 could be taken by bishop or knight, Qc6 lost material, so all were dropped."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The bishop check on c6 was the move: it opened the d-file for the rook on d1 to join; every answer then lost: the knight takes and the queen mates on b7, the knight blocks and the queen takes on b7, the bishop takes and the queen takes on c6 and mates on c8.",
+      "Follow the spices: a lock, a killer square and a liberation."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Procedure: name the spice already in the position (the cage, the squares you cover), list every check and test replies, drop checks the enemy can take with a free piece, play the check that also frees a piece behind it, check every enemy answer (not only the first), take the mate each answer allows.",
+      "Tips: a good position needs one move, not many; one check can work for three answers; a check opening a file brings in another piece; follow the spice trail (each move makes the next)."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Limit: one line is longer than it looks; after the bishop takes on c6 there is no mate in one (the queen takes, and mate comes on c8 after two more checks), so count the moves."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

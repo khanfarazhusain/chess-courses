@@ -1,0 +1,170 @@
+{
+  "id": "U037",
+  "secs": [
+    {"h": "Discovered check", "pts": [
+      {"n": 1, "x": "Discovered check: you move one piece, and the piece behind it gives check.", "sub": [
+        "(In a discovered attack, the moving piece gave the check.)",
+        "Two attacks in one move: the strongest tactic of this group.",
+        "He must deal with the check, so your moving piece can do anything: take a queen or rook, block his check, or mate."
+      ]},
+      {"n": 2, "x": "The moving piece is free. Choose its square by what it wins, not by whether it attacks.", "sub": [
+        "A discovered check with a capture wins a piece for nothing. Prefer the version where it takes or blocks something.",
+        "Discovered check plus a taken escape square is mate; the basic mating patterns finish it.",
+        "In defence: when in check, a piece that steps between can open your own line. You answer and counter at once."
+      ]},
+      {"n": 3, "x": "It needs preparation:", "sub": [
+        "His king on the line (lure it there if not), the line behind your piece clear, and a square for the moving piece that wins something.",
+        "Before any move, look along your bishops, rooks and queens: his king at the end with your piece in between is a discovered check waiting.",
+        "Count his escape squares before you move the curtain: the check is worth what the follow-up wins, and his squares decide that."
+      ]},
+      {"n": 4, "x": "Use it to convert a winning position: check, king moves, you take a piece, check again. Endgames with a king on an open file are full of these.", "sub": [
+        "Do not waste it: one that gains only a tempo can be worse than a quiet developing move.",
+        "It is a blunder if the moving piece is the only defender of something: he takes and wins your piece.",
+        "If his king just walks to a better square, it loses value. Check his escape is worse for him."
+      ]}
+    ]},
+    {"h": "Double check: the king must move", "pts": [
+      {"n": 5, "x": "Double check: two of your pieces check the king at once. It is the most forcing move on the board.", "sub": [
+        "Usually a discovery: one piece moves and checks, and opens the line of a second checker.",
+        "Even a promotion can do it: the new queen checks on a line, the rook behind on the rank.",
+        "When a discovery is there, ask if both pieces can check. Double check beats discovered check: he cannot block."
+      ]},
+      {"n": 6, "x": "He cannot defend. The only legal move is a king move.", "sub": [
+        "A block stops only one line. Taking one checker leaves the other. Taking the moving piece changes nothing.",
+        "So there is no defence to look for: no block, capture or counter-check. It is the safest check in chess.",
+        "One rare exception, always check it: a capture of the moving piece that also removes the other checker."
+      ]},
+      {"n": 7, "x": "That gives you a free hand: he cannot take anything while his king is in check from two pieces.", "sub": [
+        "The moving piece may stand next to his king, and you may give it away. Do not count it, and do not fear an attack on a piece.",
+        "Your queen can stand in front, attacked, and still be safe. Your other pieces may hang; do not stop for that.",
+        "When your piece is attacked or hangs, look for the (double) check first.",
+        "The checking piece can also guard your piece that looks loose: find that check."
+      ]},
+      {"n": 8, "x": "A double check can save a lost position.", "sub": [
+        "If your pieces hang, look for it before you give up. While the checks last, keep calculating; do not resign.",
+        "Double check plus a threat gains a tempo and wins material."
+      ]}
+    ]},
+    {"h": "It is all about his escape squares", "pts": [
+      {"n": 9, "x": "Before the double check, count his king's squares, not his blocks.", "sub": [
+        "List them one by one, captures of your pieces too. None = mate.",
+        "Each double check takes a square and drags him to a worse one, often into his own pieces, which block his squares.",
+        "It often starts a mate: he runs to where your second wave hits. The mate is often on the square he just left.",
+        "After the forced king move, look for the next check at once."
+      ]},
+      {"n": 10, "x": "Use the knight. The commonest mate here is a knight that checks and covers the flight square at once.", "sub": [
+        "It checks from squares a line piece cannot see and covers two or three flight squares.",
+        "The same move can cover a square; mate follows next move.",
+        "The last move is usually a quiet mate. His piece on the file cannot help: it is pinned or blocked."
+      ]},
+      {"n": 11, "x": "Prepare it with a lure or sacrifice.", "sub": [
+        "Sacrifice or check to drag the king to the mating square (Qd8+ Rxd8, then the discovered double check).",
+        "Or give material to open the line or put the second piece on it.",
+        "Usual target: the pawn wall. King on g8: take h7 with check.",
+        "The square your piece leaves must be empty after it goes.",
+        "Order matters: too early, and the king walks back."
+      ]},
+      {"n": 12, "x": "Your rooks work as a pair: one drives, the other mates.", "sub": [
+        "With his king on h8, the h-file and the seventh rank are your tools.",
+        "Bring the second piece to the file or rank the king left, and mate on the square the king cannot cover."
+      ]},
+      {"n": 13, "x": "The pattern repeats in many games under different names. Look for the double check first in every position.", "sub": [
+        "Calculate it to the end: a failed double check leaves you a piece down.",
+        "Three checks needed = fragile. Check his first reply before you start.",
+        "To defend: nothing works on the move, so keep your king off lines where a discovery is possible."
+      ]},
+      {"n": 14, "x": "Limits: a double check is not strong by itself. Ask where the king goes.", "sub": [
+        "If he walks to a good or safe square and your pieces are loose, you paid two pieces for a check.",
+        "If every flight square is safe and no second wave comes, you won only a tempo; still good when his king loses its castled shelter.",
+        "Driving the king to a good square is worth less than a quiet move.",
+        "A hanging piece can be bait that loses the game: make sure the checks keep coming.",
+        "Count material at the end of the line and see where the king lands before you give the piece."
+      ]},
+      {"n": 15, "x": "How to play it:", "steps": [
+        "Find the line where two of your pieces aim at the king: your piece blocks your own long-range piece and can move off.",
+        "Find a square where that blocker gives check itself.",
+        "Check that both pieces then attack the king.",
+        "Play it: move the blocker with check.",
+        "Note the king's forced square and his blocking pieces; count his one reply.",
+        "Follow the forced king move and prepare the next check.",
+        "Give the quiet mate with the piece that covers the square, or win material. Count material and mate at the end."
+      ]},
+      {"n": 16, "x": "Look for it when:", "sub": [
+        "Your own piece sits on the line of your bishop, rook or queen. Bishop and rook point at the king: move the bishop.",
+        "A discovery is ready.",
+        "His king is on the edge or has few flight squares.",
+        "He must move the king: look at and count the squares it leaves.",
+        "The second check follows a pawn move.",
+        "His king is hedged in by his own pieces: use them against him.",
+        "A rook can be given on f2: calculate it. The g-file is half open: look at the king.",
+        "The checks run out: look for mate in one. Only one check is possible: look for the mate net instead."
+      ]}
+    ]},
+    {"h": "The smothered mate", "pts": [
+      {"n": 17, "x": "Five moves, every one forced for both sides: Nf7+ Kg8, Nh6+ (double check) Kh8, Qg8+ Rxg8, Nf7 mate.", "sub": [
+        "The double check is the engine: on h6 knight and queen both check, so the king must go to the corner, the one square where the sacrifice works.",
+        "The knight on h6 guards g8, so the rook must take the queen; the knight returns to f7.",
+        "Queenside mirror: Nc7+ Kb8, Na6+ (double check) Kb8, Qb8+ Nxb8 or Rxb8, Nc7 mate."
+      ]},
+      {"n": 18, "x": "The conditions are exact:", "sub": [
+        "He has castled; his own pieces fill g7 and h7; his rook can reach g8.",
+        "f7 (c7) is empty: no pawn, no piece. Check this first; it decides if the pattern exists.",
+        "Your queen has a clear long diagonal to g8. Find that diagonal first (Qb3, Qa2).",
+        "The queen check is the threat that starts it and buys the tempo when the knight is not on f7 yet.",
+        "Pawn on f7, or no clear diagonal: it dies at move one. With g7 and h7 free, the king walks out."
+      ]},
+      {"n": 19, "x": "Learn the five moves as one unit, so in a game you only notice the conditions, not calculate.", "sub": [
+        "It is the fastest forced mate in club chess and appears in positions that look resigned.",
+        "The whole line is forced, so it wins even with your own king one move from mate. Remember it when losing."
+      ]}
+    ]},
+    {"h": "Example positions", "pts": [
+      {"n": 20, "x": "Smothered mate by calculation. Several checks existed; one was a double check, the cheapest line on the list because the king must move.", "sub": [
+        "The wild queen check on g1 took f2 from the defender; the knight jumped to f2 and mated, the king smothered by its own pieces. The line mates at once.",
+        "A queen offer can pull a guard off the mate square: give the queen for it.",
+        "Calculation finds it without the name. Patterns help, but still calculate.",
+        "Method: list the checks, mark the double checks and play one first; find the king's forced square and the check that takes the last square; mate (with a knight when he is short of squares)."
+      ]},
+      {"n": 21, "x": "Qxh7+: three queen checks were dropped. They gave him options or freed his rook, and a check that frees the defender is a loss.", "sub": [
+        "The queen capture on h7 forced the king to take: a double check, and the queen could not interpose.",
+        "It freed your rook on the h-file, which shared h8 with the bishop: Rh8 mated. The h-file is a mating file.",
+        "Logic: a capture with double check gives the king one move and frees a line; the rook mates on it.",
+        "Method: drop checks that free him; find the capture that gives a real double check; name the freed line; mate on it.",
+        "Limit: if the king has a good square and a defender blocks the file, it is a piece for nothing."
+      ]},
+      {"n": 22, "x": "Capture first, then the double check.", "sub": [
+        "The knight check on g3 freed the bishop (the pin on g2 made h3 weak), but nothing followed and he could take the knight. Both knight checks looked weak.",
+        "The capture on h3 opened the diagonal to h1: a pawn capture can open a long diagonal.",
+        "After the pawn took on h3, the knight check on f2 was a double check and could not be taken. Nxh3 was a quiet mate, easy to miss.",
+        "Method: drop checks met by a capture; play the capture that opens a line to the king; check along it; mate on the squares it made weak.",
+        "Limit: he may decline and close the diagonal, and your knight may hang after the king moves. Count his replies."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U037.p1": [["discovered check: check from opened piece; in discovered attack moving piece checked", 1], ["two attacks in one move; strongest tactic in module", 1], ["he must deal with check; moving piece can do anything: take queen/rook, block his check, mate", 1]],
+    "U037.p2": [["moving piece free; choose square by what it wins not whether it attacks", 2], ["with capture = piece for nothing; prefer takes or blocks; free piece and check at once", 2], ["disc check + escape square taken = mate; basic patterns finish", 2]],
+    "U037.p3": [["defensive: in check, piece stepping between opens own line; answer and counter", 2]],
+    "U037.p4": [["king on line, line clear behind, moving piece square that wins; lure king", 3], ["look along B/R/Q: king at end with own piece between = waiting", 3], ["count escape squares before moving curtain; worth what follow-up wins, decided by king's squares", 3]],
+    "U037.p5": [["conversion: check, king moves, take, check again; endgames king on open file", 4], ["do not spend for nothing; tempo only can be worse than developing move", 4], ["the lecture makes the point with an unnecessary check", "ref"], ["blunder when moving piece only defender; he captures", 4], ["loses value if king walks to better square; check escape worse for him", 4]],
+    "U037.p6": [["double check: two pieces check at once", 5], ["usually a discovery: moving piece checks, opens second", 5], ["promotion can give it: new queen on line, rook behind on rank", 5], ["ask if move checks with two pieces; when discovery available check both can check; worth more than discovered check, no block", 5], ["strongest form, top of list, most forcing move", 5]],
+    "U037.p7": [["block stops one line, no square stops both", 6], ["capture one leaves other; taking moving piece changes nothing", 6], ["only legal move king move", 6], ["no defence to look for; safest check: no interposition, capture, counter-check; only king's reply", 6], ["exception: capture of moving piece that removes other checker; rare, always check", 6]],
+    "U037.p8": [["free hand; moving piece safety irrelevant, next to king cannot be taken, give it away", 7], ["queen in front attacked still safe; other pieces may hang; he cannot take while in double check; king only piece that must move", 7], ["do not count moving piece, fear piece attack, stop because piece hangs", 7], ["piece attacked or hangs: look for (double) check first", 7], ["checking piece can protect your loose piece; find that check", 7]],
+    "U037.p9": [["can save lost position; pieces hang look before giving up", 8], ["not lost while checks last; calculate, do not resign", 8], ["double check + threat: tempo, wins material", 8]],
+    "U037.p10": [["count king's squares not blocks; list one by one incl captures; none = mate", 9], ["king driven to worse square, each costs a square, dragged along board", 9], ["drives into own pieces blocking squares", 9], ["first move of a mate; runs where second wave hits; mate often on square just left; note it", 9], ["after forced move look for second check at once", 9]],
+    "U037.p11": [["moving piece takes escape square; knight checks and covers flight: commonest mate", 10], ["knight checks from squares line piece cannot see, covers two or three flight squares", 10], ["same move covers square, mate next move", 10], ["last move quiet mate; defender's piece on file pinned or blocked", 10]],
+    "U037.p12": [["lure or sacrifice drags king to mate square (Qd8+ Rxd8)", 11], ["give material to open line or put second piece on it", 11], ["pawn wall target: take pawn with check (king g8, h7)", 11], ["square left must be empty", 11], ["order matters; too early king walks back", 11]],
+    "U037.p13": [["rooks pair: one drives, other mates", 12], ["king h8: h-file and seventh rank tools", 12], ["second piece to file/rank king left, mate on square king cannot cover", 12]],
+    "U037.p14": [["pattern repeats under different names; look first every position", 13], ["calculate to end; failed double check piece down", 13], ["three-check combination fragile; check first reply", 13]],
+    "U037.p15": [["defending: nothing on the move; prevent by keeping king off discovery lines", 13]],
+    "U037.p16": [["not automatically strong; where king goes", 14], ["good/safe square and loose pieces: two pieces for a check, helped him", 14], ["flight squares safe, no second wave: tempo only; still good tempo when king loses castled shelter", 14], ["drives king to good square worth less than quiet move", 14], ["hanging piece bait that loses; checks keep coming", 14], ["count material at end, check where king lands before giving piece", 14]],
+    "U037.p17": [["find line where two pieces aim at king; blocker can move", 15], ["square where blocker checks", 15], ["both attack king", 15], ["play it with check", 15], ["note forced square, blocking pieces, count one reply", 15], ["follow forced move, prepare next check", 15], ["quiet mate with covering piece or win material; count at end", 15]],
+    "U037.p18": [["own piece on line of B/R/Q; bishop and rook at king: move bishop", 16], ["discovery ready", 16], ["king on edge or few flight squares", 16], ["must move king: count squares it leaves", 16], ["second check after pawn move", 16], ["king hedged by own pieces", 16], ["rook given on f2: calculate; g-file half open: look at king", 16], ["checks run out: mate in one; one check: mate net", 16]],
+    "U037.p19": [["five moves all forced: Nf7+ Kg8, Nh6+ Kh8, Qg8+ Rxg8, Nf7 mate; nothing optional", 17], ["double check engine; h6 knight and queen check; king to corner, only square where sac works", 17], ["Nh6 guards g8; queen sac works, rook cannot refuse; knight returns f7", 17], ["queenside mirror Nc7+ Kb8, Na6+ Kb8, Qb8+ Nxb8/Rxb8, Nc7 mate", 17]],
+    "U037.p20": [["castled; g7, h7 own pieces; rook reaches g8; f7 (c7) empty", 18], ["queen on long diagonal clear to g8", 18], ["exercises begin by finding diagonal (Qb3, Qa2)", 18], ["queen check starts it, buys tempo when knight not on f7", 18], ["check f7 empty first; decides pattern", 18], ["pawn on f7 or no diagonal: dies at move one; g7 h7 free king walks out", 18]],
+    "U037.p21": [["learn five moves as unit; notice conditions not calculate", 19], ["winning move in lost position; played with own king one move from mate since forced", 19], ["the lecture plays it", "ref"], ["fastest forced mate in club chess; positions that look resigned; remember when losing", 19]],
+    "U037.p22": [["several checks, one double check, cheapest line since king must move", 20], ["queen check g1 wild, took f2 from defender; knight f2 mate, smothered", 20], ["queen offer takes defender off square; guard of mate square: give queen", 20], ["calculation finds it without name; patterns help, still calculate", 20], ["double checks first then square-taking checks; list, mark, play, forced square, last square, mate with knight", 20], ["line mates at once", 20], ["the transcript's line", "ref"]],
+    "U037.p23": [["three queen checks dropped: options or freed rook; check freeing defender is loss", 21], ["Qxh7 forced king to take, double check; queen could not interpose", 21], ["freed rook h-file, shared h8 with bishop, Rh8 mate; h-file mating file", 21], ["capture with double check one king move, frees line; spice is logic", 21], ["method: drop freeing checks, find capture double check, confirm, name freed line, mate", 21], ["limit: king good square, freed rook blocked; piece for nothing", 21]],
+    "U037.p24": [["knight check g3 liberation: freed bishop, pin g2 made h3 weak; nothing after, knight could be taken; both knight checks weak", 22], ["capture on h3 opened diagonal to h1; pawn capture opens long diagonal", 22], ["after pawn took h3, knight check f2 double check, knight cannot be taken; Nxh3 quiet mate easy to miss", 22], ["method: drop checks met by capture, capture opening line, check using it, weak squares, mate", 22], ["limit: decline capture and close diagonal; knight hanging after king moves; count replies", 22]]
+  }
+}

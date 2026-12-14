@@ -1,0 +1,267 @@
+{
+ "id": "U228",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The three rooms and one tool",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The game has **three rooms** and **one tool**: opening, middlegame, endgame; the tool is the **calculation protocol**.",
+      "Use the protocol only at **key moments**: pause and run it there; play fast at all other times.",
+      "**Room one** has four objectives: win the **development race**, mine the center, secure the king, connect the rooks.",
+      "Room-one objectives need not be done in order.",
+      "No opening memorization is needed for now: any first move is allowed if it mines the center and does not block your development."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Be flexible: when the enemy king stays in the center, attack now and finish room one afterwards.",
+      "**Room two** has six objectives: create **focal squares**, mine **unprotected pieces**, mind the pawn structure, drive away intruders, infiltrate with the rooks, identify key moments.",
+      "A **focal square** is a square more than one of your pieces attacks; it is \"coordinate your pieces\" as one point you can see."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Room three** has four objectives: activate the king with the **10-point rule**, activate pieces by value, restrict the enemy king, simplify with purpose.",
+      "Every move of the course falls inside one room objective.",
+      "Test of a move: you can **name the objective** it serves — name the objective, not the move.",
+      "Every move must serve one objective of your current room; if no objective fits, do not play it.",
+      "Change room by **condition**, not by move number."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Condition for room two: a lead in development and a safe king."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Using the rooms: procedure, tips, when to use, limit",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Procedure: before the first move, say which room you are in.",
+      "After every move, count developed pieces for both sides and compare counts.",
+      "Move to room two when your count is ahead and your king is safe; do not wait for a move number.",
+      "In room two, name a focal square before you start an attack on it.",
+      "Move to room three when the queens are gone or the pawn structure decides the game."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Say the objective out loud, not the move: \"I mine the center\" is a plan.",
+      "One objective per move is enough; a move serving two is a bonus.",
+      "A room change is a condition, not a move count; keep room names — they make the list easy to recall.",
+      "When you do not know what to play: list current-room objectives and take the first one not done.",
+      "When you feel the urge to attack: count developed pieces first; attack only from a lead."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "When your piece is attacked: ask which room-two objective answers it before you move the piece.",
+      "**Limit:** the list guides, it does not solve.",
+      "When a forcing move wins material or mates, play it and skip the objectives.",
+      "The method cannot prevent mistakes.",
+      "Counting objectives instead of taking a free queen uses the frame against yourself."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The tracker",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "The **tracker** is a list of each room's objectives, one line each, with one mark per line: **automatic** or **not yet**.",
+      "The objective you cannot do without thinking is the one costing your games.",
+      "At 100 to 1400, the stream marks most of room one as automatic and the protocol as the weak line.",
+      "**Automatic** does not mean perfect: a line becomes automatic after doing it in several games without a reminder, not after reading it."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The tracker marks the method, not the rating; rating follows when the short objective list is done without thinking.",
+      "**Best evidence is your own losses:** open the lost game and name the objective you skipped.",
+      "In one example both losses carried the same name: verify before you let go.",
+      "Every loss gets one rule for next time, written before the next game.",
+      "Example rule change: \"I played too fast\" becomes \"I take ten seconds before every capture.\"",
+      "Procedure after a session: open every game you lost."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Find the move where the game turned; name the skipped objective.",
+      "Write one rule for next time in one sentence.",
+      "Mark that tracker's line as not yet automatic.",
+      "Train that one line in the next session; leave the other lines alone.",
+      "Re-read your rule before the game where you are closest to a goal."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Keep one weak line at a time: a sheet with six weak lines cannot be trained.",
+      "Do not mark a line automatic until you have done it in three games.",
+      "A rule you do not practise is a sentence, not a rule.",
+      "Write the rule in your own words; the talk's words belong to the talk.",
+      "When a session ends badly, review losses before playing again, while memory of the mistake is fresh."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "When you feel you are not improving, compare each line's mark with what happens in your games, not with your rating.",
+      "Near a rating goal, slow down and read your rule before the game.",
+      "**Limit:** a tracker can become an excuse — \"I lost because I skipped step six\" is easy to say, hard to prove; the real cause is often a missed tactic.",
+      "Marks are your own opinion, so they drift toward what you like to train.",
+      "Use review of the game, not the mark, to decide what to fix."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Checklists before every move",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**Opening, before every move:** bring out a new piece.",
+      "Count both sides.",
+      "Never move a pawn without a reason.",
+      "Castle as soon as the path is clear.",
+      "Never attack from behind in development."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Check whether your capture develops his piece.",
+      "When you do not know what to play, ask: \"which piece can I improve?\"",
+      "**Middlegame, before every move:** name the focal square.",
+      "Count attackers and defenders.",
+      "List loose pieces of both sides."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Check for an intruder in your camp.",
+      "Put the idle rook on an open file.",
+      "Look at his checks before your quiet move.",
+      "Never trade while you are the attacker.",
+      "Verify before you capture."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Endgame, before every move:** count his attacking points against 10.",
+      "Activate the rook, then the king, then the minor piece.",
+      "Cut his king off before you push.",
+      "Put the rook behind the passed pawn.",
+      "Keep your king on the other color from his bishop."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Check for stalemate.",
+      "Trade only into endings you can win."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Guidelines and patterns",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**Pawn fork cue:** two pieces separated by one file; look at the square in the middle and the pawn that can reach it.",
+      "Bishop two squares away from a knight controls it: the knight cannot jump on the bishop, and the bishop can watch it.",
+      "Knight reroutes through the center in zigzags: give it a central square on the road to the target.",
+      "**Bishop's graveyard:** when an enemy bishop can be buried behind a pawn chain on b3 or b6, it stops working for the rest of the game; do not break the burying chain."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "**Bishop pair** is an asset in an open position: keep both bishops when the center is open; never give one for a knight without a reason.",
+      "**Opposite-color bishops** attack in the middlegame and draw in the endgame: use them while queens are on; avoid them when you must win.",
+      "**Greek gift (Bxh7+)** needs four conditions: bishop on the b1–h7 diagonal, queen ready to follow, knight that can join, no defender of h7 that can recapture safely."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "**Deflection:** when one piece stops you taking something, find the move that makes that piece leave.",
+      "**Overloaded defender** guards two things at once: attack the second thing, and the first falls.",
+      "**Discovered attack:** two of your pieces on one line; the front one moves, the back one attacks — two pieces made by one move.",
+      "Drill workbook patterns — forks, pins, skewers, discovered attacks: after enough repetitions they are seen, not calculated."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Weak pawns are a plan:** isolated, doubled or backward pawns are targets for a focal square; a passed pawn is a plan of its own.",
+      "A doubled pawn is not always bad: it opens a file for a rook and controls two squares — take the file as payment.",
+      "Isolated center pawn makes both sides attack: owner attacks with pieces; defender blockades the square in front.",
+      "**Space** is a weapon in the middlegame: pawns reaching the fifth rank push enemy pieces back; cramped pieces lose material."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Attacking is easier than defending; when unclear, choose the side that gives the checks.",
+      "Do not play mechanically: before every capture, ask what it gives the opponent — a developing move, an open file, or a tempo.",
+      "**Activity can pay for material:** a pawn given for open lines plus three active pieces is a plan, not a blunder.",
+      "Both kings exposed: the better-developed side wins — count active pieces before opening your own king."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "**Patience is a move:** you need not win in twenty moves; a better position stays better and the opponent must find moves.",
+      "**Psychology in the last ten minutes:** when winning, slow down, breathe, and do not look for the beautiful move."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

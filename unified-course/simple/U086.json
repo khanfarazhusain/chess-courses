@@ -1,0 +1,33 @@
+{
+ "id": "U086",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Reti's mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The queen is given on d8: the sacrifice pulls the king out.",
+      "The bishop checks with discovery and the rook behind it gives the second check: a **double check** forces the king to move because he cannot block both lines, and the bishop mates on d8 with the rook's support.",
+      "It came from a real game: Reti beat Tartakower in Vienna, and some games create the names.",
+      "Check every check: the forcing moves show the way.",
+      "Procedure: look for a queen sacrifice that opens a line and pulls the king."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Check if your bishop can give double check, keeping the rook behind the bishop.",
+      "Drive the king to the mating square, then mate with the bishop.",
+      "Use it when his king can be pulled from the corner, your bishop and rook share a diagonal, a queen sacrifice opens the line, and he has no piece to block.",
+      "Limit: the sacrifice fails when his king can stay put; count his legal squares after the queen goes."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

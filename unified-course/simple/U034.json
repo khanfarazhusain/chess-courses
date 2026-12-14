@@ -1,0 +1,211 @@
+{
+  "id": "U034",
+  "secs": [
+    {"h": "What a skewer is", "pts": [
+      {"n": 1, "x": "A skewer is a pin seen from the other end: two enemy pieces on one line, and your bishop, rook or queen attacks from the far end. The order of value decides the name.", "sub": [
+        "Pin: the cheap piece is in front and may not move, because the piece behind is worth more. A pin freezes the front piece.",
+        "Skewer (a pin in reverse): the more valuable piece is in front. It is attacked first and must move, and the cheaper piece behind it is lost. A skewer chases the front piece away.",
+        "If the two terms confuse you, drop them and look for the shape."
+      ]},
+      {"n": 2, "x": "The gain is the piece behind. Think of a barbecue skewer: it eats material.", "sub": [
+        "Take the piece behind, not the king. The queen in front runs; the rook behind her is the prize.",
+        "X-ray: the piece behind is the target, so count through the front piece, not up to it.",
+        "Two pieces on the line are enough. You need no second attacker and no count of defenders: the front piece must leave even if it is defended.",
+        "With nothing behind the front piece it is just a check."
+      ]},
+      {"n": 3, "x": "Two kinds, the same move: one line, the more valuable piece in front, a piece to win behind.", "sub": [
+        "Absolute: the king is in front. It starts with a check through the king; the king must leave the line, and the piece behind cannot be saved.",
+        "Relative: a queen, rook or bishop is in front, and moves because it is attacked.",
+        "The name is not worth memorising: a skewer is a skewer. Learn the shape, not the term."
+      ]},
+      {"n": 4, "x": "The check is the standard and stronger form, so look for it first. When it is a check, play it at once.", "sub": [
+        "You check, the king must move, and the rook or queen behind it on the file, rank or diagonal falls next move.",
+        "He must answer the check, so he cannot block the line or defend the piece behind in comfort. No defence answers it.",
+        "It is the cleanest way to win a rook with a check. It comes most often in the endgame, when the king is the only piece to check.",
+        "The cheapest skewer is a check on a line that also holds a rook or queen. Count the value behind the king first."
+      ]},
+      {"n": 5, "x": "A skewer needs no check. A bishop that attacks a queen also attacks the piece behind her: one line carries both.", "sub": [
+        "With a queen in front it is only relative: she need not move, and he may ignore it. Then the piece behind falls.",
+        "The piece behind is still a prize: she cannot save it without a move of her own.",
+        "Queen in front of a rook and no check? The quiet type wins the same piece. Queen and rook on one file: attack along it.",
+        "Any line piece skewers. A bishop needs a diagonal, a rook a file or rank, the queen any line.",
+        "A rook check on an open file wins the piece behind the king; a rook on a file wins the piece behind a queen."
+      ]}
+    ]},
+    {"h": "Conditions", "pts": [
+      {"n": 6, "x": "The rules are strict: both pieces on one line, the front one forced to move, and no way for him to block between them.", "sub": [
+        "The line must be clear: one piece in the way stops it. Check the squares between; if a piece blocks, remove it first.",
+        "The line must stay open: one move of your own piece can close it."
+      ]},
+      {"n": 7, "x": "King in front: the king must have no escape on the line. A flight square that still guards the piece behind kills the idea.", "sub": [
+        "A check is a skewer only when his king has one road. If he has a choice of squares it is only a check, so check the whole square first.",
+        "One small move, often a quiet bishop move with no sacrifice, can take the other roads and turn a harmless check into a decisive one. When a check leaves the king one square, make it a skewer."
+      ]},
+      {"n": 8, "x": "Your attacker must be safe, and the prize must pay.", "sub": [
+        "The front piece must not be able to take your attacker: keep the line open and guard your attacker.",
+        "Pick the longest diagonal, where the front piece cannot reach your bishop.",
+        "The front piece must have no good move. If it can step aside with nothing worse, you win only the piece behind, and that must be worth more.",
+        "Count the piece behind (a knight behind a queen is a poor prize). A skewer pays only when it is worth more than the move; a relative skewer only when it is worth more than the time he gains."
+      ]},
+      {"n": 9, "x": "When it fails:", "sub": [
+        "With check: his king has a square that still guards the piece behind, or can take the checking piece.",
+        "Quiet: the front piece can be defended and stay, or answers with a counterattack. Then the line holds nothing and you lose time.",
+        "Take the piece behind at once, before it is defended again: the king may come back to guard it."
+      ]}
+    ]},
+    {"h": "Finding and preparing it", "pts": [
+      {"n": 10, "x": "Look for two of his pieces on one line after every capture: the pieces he just used to defend are the ones that line up.", "sub": [
+        "When you think \"if only I could skewer here\", the move often exists. It is a visual pattern: train your eye to see the line before you calculate.",
+        "King and rook on one line is a skewer waiting to happen. Keep yours apart in the endgame.",
+        "Look along a1-h8 and h1-a8 when his queen and rook share a diagonal with your bishop.",
+        "Look for his king in the centre: a rook behind it on the same line is a free piece."
+      ]},
+      {"n": 11, "x": "Force the line-up. The usual way is a lure: a check, a capture or a sacrifice he must take puts the defender on the line.", "sub": [
+        "In endgames use his king as the front piece: drive him onto a line with checks and take what stands behind.",
+        "Check every capture as well as every check: the capture on the queen can start it.",
+        "When the first skewer wins, look for a second; when it fails, look for another.",
+        "The weakness of his last move is your tool: use the square he left.",
+        "A small move first can make a relative skewer absolute.",
+        "Pin and skewer meet here: a pinned piece is disabled; a skewered piece must give something up."
+      ]},
+      {"n": 12, "x": "Find his defence and the square that stops it.", "sub": [
+        "Look for the move that would guard the piece behind (such as Rf4) and a square you control that stops it.",
+        "Example: the rook would defend the bishop from f4, but the pawn on g3 guards f4. Without that pawn Black plays Rf4 and keeps the bishop.",
+        "A skewer pays nothing when the front piece can take your attacker: check the guard on your attacker's square first.",
+        "Take the bigger prize on the line. When a board offers a bishop and a queen, compare: two moves win a bishop, but the check on f7 wins the queen behind the king.",
+        "A free pawn is not the move when a knight stands behind his king."
+      ]},
+      {"n": 13, "x": "A skewer often needs a pin. Your attacker must stand on a square he cannot use, and a pinned guard cannot use it.", "sub": [
+        "A pinned piece still looks like a guard: the knight on e7 covers d5, but it may not move, so d5 is free for the bishop.",
+        "The pin can be to a rook: a knight pinned to a rook is held as firmly as one pinned to a king.",
+        "A bishop can be pinned on a file: the bishop on f4 would take on c1, but it is pinned on the f-file, so c1 is safe for the rook.",
+        "The pin does the work, so your attacker needs no second defender.",
+        "One pin can win two pieces: a queen on the file of his queen attacks her and the bishop behind her, and the pinned bishop cannot answer."
+      ]},
+      {"n": 14, "x": "Name the square, then the guards: find the square your attacker needs, list every enemy piece that guards it, and ask which is pinned.", "sub": [
+        "A pin holds only while the pinned piece has nothing better to do. If it can take your attacker, or a second piece guards the square, the skewer fails and your bishop is lost.",
+        "Example: the pin runs on the seventh rank; without the rook on a7, the knight on e7 would take on d5."
+      ]},
+      {"n": 15, "x": "If the square your bishop needs is covered, open the line first. The first move may look bad alone, so count the whole line.", "sub": [
+        "Give material: White hands over a rook for a bishop, and the skewer wins it back.",
+        "Or capture: the rook takes the knight on d6, the king takes the rook, and the bishop reaches f8 with check.",
+        "A knight pinned on a file can be taken by the piece that pins it."
+      ]},
+      {"n": 16, "x": "Remove the defender of the piece behind, or lure the piece onto your square.", "sub": [
+        "The rook on d2 guards the queen on d7, so the check from h7 wins nothing until that guard is gone.",
+        "Do not give a check that lets the king defend the queen.",
+        "Decoy: the rook on c7 makes the queen go to c7, and the check on h7 then wins her. When his queen has one legal square, look hard at it.",
+        "A first move that costs more than the skewer brings back is a loss. Count the whole line, and check that he cannot answer by taking the attacker you need."
+      ]}
+    ]},
+    {"h": "The skewer net and endgame lines", "pts": [
+      {"n": 17, "x": "A skewer can be the whole plan: 1.Ra8 attacks the queen and lines her up with her own king on every square she runs to.", "sub": [
+        "The checking piece is the skewering piece: the bishop on f3 checks the king on c6 and looks through it at the queen. Look through the king.",
+        "Take her squares one by one; you need not see the whole net at once. Count her squares and name the check or pin that wins her on each.",
+        "A small pawn guards a big square: the pawn on c2 takes b3 from the queen, and the pawn on g2 guards the bishop on f3 that pins her. A pawn on the second rank can take a square for nothing.",
+        "When she has no square, her last move puts her in front of her king and the skewer finishes. When she must capture, check if that square puts her in a skewer.",
+        "A trapped piece is as good as won: the bishop on g6 leaves the queen on h7 with nothing.",
+        "The net fails the moment she keeps one safe square or can give check. In the fourth example, while the pawn on a4 stands she has a2; only taking that pawn removes the last square."
+      ]},
+      {"n": 18, "x": "How to build the net:", "steps": [
+        "Find the move that attacks the queen and lines her up with her king.",
+        "List her squares after it.",
+        "For each square, name the check or pin that wins her.",
+        "Take a square away with a small move when you can (a pawn, or a bishop that traps her).",
+        "Play, and follow the branch he chooses.",
+        "Use it when your rook and bishop reach his king from two sides, his queen has many squares and no safe one, and your checking piece is on her line."
+      ]},
+      {"n": 19, "x": "Endgame skewer traps:", "sub": [
+        "Two moves can take the same pawn and only one is safe: the one that steps onto a line with your own bishop behind is the blunder.",
+        "A pawn is not safe when the king must take it back: the king lands in front of its own rook or bishop, and the skewer collects it.",
+        "A fork can set it up: a pawn attacks two pieces, and the queen that takes it lands in front of your bishop.",
+        "Promote with check: promoting with tempo takes the move he needs for his own pawn. Before you promote, ask if it checks, and look down the file behind your pawn.",
+        "Your own pieces can block your line. The queen on c2 stood in front of the bishop on b1 and left with a check, freeing it. Your own rook can block your pawn: move it along the rank it still holds.",
+        "A small bishop move to a2 or g6 can take the last square: it skewers two knights (a bishop on two knights on one diagonal wins one) or traps a queen."
+      ]},
+      {"n": 20, "x": "The answer is not always the flashiest move. In one ending the quiet Kb2 draws and only the check wins; in another, moving the rook away from its own pawn looks like giving the pawn up.", "steps": [
+        "Find the piece between your attacker and his king.",
+        "Look for a move that checks or attacks two pieces, so he must answer at once.",
+        "Count what you give and take over the whole line.",
+        "Take the piece behind when the front piece leaves.",
+        "In an endgame, count the pieces you hold after the line, not before."
+      ]}
+    ]},
+    {"h": "When you are skewered", "pts": [
+      {"n": 21, "x": "Your answers to a skewer:", "sub": [
+        "Block the line.",
+        "Move the front piece with a threat. Do not defend the back piece: make the front piece attack something so he must answer you.",
+        "Give a counter-check.",
+        "Give up the back piece for something better.",
+        "\"It is a skewer\" is not always best: a skewer that wins a knight is often worse than a quiet move that wins a pawn and keeps the attack."
+      ]}
+    ]},
+    {"h": "Steps at the board", "pts": [
+      {"n": 22, "x": "How to find and play a skewer:", "steps": [
+        "Find two enemy pieces on one line (diagonal, file or rank), one behind the other, or his king and a piece on its line.",
+        "Compare values: the more valuable one must be in front. Try the king in front first; a check is the cleanest start.",
+        "If the front piece is not the king, check that it must move and cannot stay or take your attacker.",
+        "Pick the line and the square your attacker needs. List the enemy guards of that square and ask which is pinned.",
+        "Count the prize behind. Compare a rook and a queen on the same square before you commit.",
+        "Put your bishop, rook or queen on the far end of the line (give the check that makes the skewer).",
+        "When the front piece leaves, take the piece behind; the bigger one if two lines offer a prize."
+      ]},
+      {"n": 23, "x": "How to prepare a skewer:", "steps": [
+        "Draw the skewer you want and name the square your attacker needs.",
+        "Find what covers that square or guards the piece behind.",
+        "Look for a first move that removes it (a capture, a sacrifice, a pin).",
+        "Count the material of the whole line.",
+        "Play the first move, then the skewer, then take the piece behind.",
+        "With the king in front: find the line to his king, check the king's squares, play the move that takes them away, and take the piece behind next move."
+      ]},
+      {"n": 24, "x": "Look for a skewer when:", "sub": [
+        "A queen and a rook share a diagonal; a queen and another piece share a file; two enemy pieces share a file, the big one first.",
+        "His king and queen share a line: look for the check, and move a bishop that can reach the line. The piece behind is a queen: take her.",
+        "His king is in the centre or on an open file with a heavy piece or rook behind; the piece behind the king has one defender on a line.",
+        "Swapping the squares of two enemy pieces would turn a pin into a skewer; an undefended queen shares a line with another piece.",
+        "Your bishop can reach the line with check and the square is guarded; his defence of the piece behind needs a square you guard.",
+        "The only guard of your target square is pinned; an enemy bishop covers the corner square your rook needs; an enemy rook covers your bishop's square.",
+        "His queen must move and has one square left; the front piece is the king: play the check."
+      ]}
+    ]},
+    {"h": "Model position: a capture that makes a weakness", "pts": [
+      {"n": 25, "x": "In one game Bxg5 fxg5 Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8 won material, and he resigned.", "sub": [
+        "Bxg5 creates a weakness of the last move. A bishop can create a weakness, and such a capture is very strong.",
+        "fxg5 is forced; Qe5 follows, a queen ready for the final square. The king is in a cage, every check forced, no escape.",
+        "Method: list the captures, prefer the one that creates the weakness, check every reply is forced, judge the final position and verify the gain.",
+        "It works only if the weakness can be used. If he can cover the square or check first, the capture just spends time (see the second example)."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U034.p1": [["skewer and pin same line from other end; two pieces one line; bishop/rook/queen from far end", 1], ["order of value decides name", 1], ["pin: cheap in front, held because behind worth more", 1], ["skewer = reverse pin: valuable in front attacked must move, cheaper behind lost", 1], ["pin freezes, skewer chases", 1], ["confused by terms: drop them, look for shape", 1]],
+    "U034.p2": [["gain is piece behind; eating material; barbecue skewer", 2], ["take piece behind not king; queen runs, rook is prize", 2], ["x-ray: count through not up to", 2], ["two pieces enough; no second attacker, no defender count; front must leave even defended", 2], ["nothing behind = just a check", 2]],
+    "U034.p3": [["king in front: starts with check through king; absolute; king leaves, piece behind lost", 3], ["without check relative: queen, rook or bishop moves because attacked", 3], ["names do not change move: one line, valuable in front, piece behind", 3], ["name not worth memorising; skewer is skewer; shape not term", 3]],
+    "U034.p4": [["check standard and stronger; look first", 4], ["check, king moves, rook/queen behind falls next move", 4], ["must answer so cannot block or defend in comfort; no defence; play at once", 4], ["cleanest way to win rook for check; most often in endgame, king only piece to check", 4], ["cheapest: check on line with rook/queen; count value behind king", 4]],
+    "U034.p5": [["no check needed; bishop attacks queen and piece behind, one line", 5], ["queen in front only relative; may ignore; piece behind falls", 5], ["piece behind still prize; cannot save without own move", 5], ["queen in front of rook without check: quiet type wins same piece; queen and rook on file: attack along it", 5]],
+    "U034.p6": [["any line piece skewers; rook check on open file wins piece behind king; rook on file behind queen", 5], ["bishop diagonal, rook file/rank, queen every line", 5]],
+    "U034.p7": [["conditions strict: one line, front forced, no interpose/block", 6], ["line clear: one piece stops it; check squares between; remove blocker first", 6], ["line must stay open; own piece can close it", 6]],
+    "U034.p8": [["king in front: no escape on line; flight square guarding piece behind kills it", 7], ["check is skewer only with one road; choice of squares = only check; check whole square", 7], ["harmless check becomes decisive with small quiet bishop move, no sacrifice; check leaving one square: make skewer", 7]],
+    "U034.p9": [["attacker safe: front piece must not take it; line open; attacker guarded", 8], ["longest diagonal so front piece cannot reach bishop", 8], ["front piece must have no good move; else only piece behind, must be worth more", 8], ["count piece behind; knight behind queen poor prize; pays only when worth more than move; relative only when worth more than time", 8]],
+    "U034.p10": [["check version fails: king square guarding piece behind or can take checker", 9], ["quiet fails: front defended and stays, or counterattack; loses time", 9], ["take piece behind at once before defended; king may come back", 9]],
+    "U034.p11": [["two pieces on one line after every capture; defenders line up", 10], ["if only I could skewer here: move often exists", 10], ["visual pattern; train eye before calculating", 10], ["king and rook on line waiting; keep yours apart in endgame", 10], ["a1-h8 and h1-a8 when queen and rook share diagonal with bishop", 10], ["enemy king in centre; rook behind it free", 10]],
+    "U034.p12": [["force alignment; lure: check, capture or sacrifice puts defender on line", 11], ["endgame: king as front piece; drive onto line with checks", 11], ["check every capture and check; capture on queen can start it", 11], ["first wins: look for second; fails: look for another", 11]],
+    "U034.p13": [["weakness of last move is tool; square he left", 11], ["small move first secures relative skewer, makes it absolute", 11], ["pin and skewer meet: pinned disabled, skewered gives up something", 11]],
+    "U034.p14": [["find defence move guarding piece behind (Rf4) and square that stops it", 12], ["third board: rook defends bishop from f4, g3 pawn guards f4; without pawn Rf4 keeps bishop", 12], ["pays nothing when front piece can take attacker; check guard on attacker square", 12], ["course 12 board ref", "ref"]],
+    "U034.p15": [["take bigger prize; compare; two moves win bishop, check on f7 wins queen", 12], ["free pawn not the move when knight behind enemy king", 12]],
+    "U034.p16": [["skewer often needs pin; attacker on square enemy cannot use; pinned guard cannot", 13], ["pinned piece still looks like guard: Ne7 covers d5 but pinned, d5 free", 13], ["pin to rook holds as firmly as to king", 13], ["bishop pinned on file: Bf4 would take c1, pinned on f-file, c1 safe", 13], ["pin does work, no second defender needed", 13], ["one pin wins two: queen on queen's file hits her and bishop behind; pinned bishop cannot answer", 13]],
+    "U034.p17": [["name square then guards; list guards; which pinned", 14], ["pin holds only while pinned piece has nothing better; can take attacker or second guard -> fails, bishop lost", 14], ["fourth board: pin on seventh; without rook a7 knight e7 takes d5", 14]],
+    "U034.p18": [["line not ready: square covered, open line first", 15], ["give material: rook for bishop, skewer wins it back", 15], ["capture: rook takes knight d6, king takes, bishop f8 check", 15], ["first move may look bad; count whole line", 15], ["knight pinned on file can be taken by its pinner", 15]],
+    "U034.p19": [["defender of piece behind must go: Rd2 guards Qd7; check from h7 wins nothing", 16], ["check letting king defend queen: do not give", 16], ["decoy: rook c7 makes queen go c7, check h7 wins her; queen one legal square: look at it", 16], ["first move costing more than skewer gains is loss; count line; he cannot take your attacker", 16]],
+    "U034.p20": [["skewer can be whole plan: 1.Ra8 attacks queen, lines up with king on every square", 17], ["checker is skewerer: Bf3 checks Kc6, looks through to queen; look through king", 17], ["take squares one by one; count; name check or pin on each", 17], ["pawn c2 takes b3; pawn g2 guards Bf3 pinning her; second-rank pawn takes square free", 17], ["no square: last move in front of king; must capture: check that square", 17], ["trapped piece as good as won: Bg6 leaves Qh7 nothing", 17]],
+    "U034.p21": [["net fails if queen keeps one safe square or can check; fourth example a4 pawn gives a2; take pawn", 17], ["process steps", 18], ["use when rook and bishop reach king from two sides, queen many squares none safe, checking piece on her line", 18]],
+    "U034.p22": [["two moves take same pawn; one onto line with own bishop behind is blunder", 19], ["pawn not safe when king must recapture; lands in front of own rook/bishop", 19], ["fork sets up skewer: pawn attacks two, queen takes, front of bishop", 19]],
+    "U034.p23": [["promote with check; tempo takes his move; ask if check, look down file behind pawn", 19], ["own pieces block line: Qc2 in front of Bb1 left with check", 19], ["own rook blocks pawn: move along rank it still controls", 19], ["small bishop move a2 or g6: skewers two knights or traps queen", 19]],
+    "U034.p24": [["not always flashiest; seventh board Kb2 draws, only check wins; sixth: rook away from own pawn looks like giving it", 20], ["count line: piece between, move checking or hitting two, count give/take, take piece behind, endgame count after", 20]],
+    "U034.p25": [["defender: block line", 21], ["move front piece with threat, not defend back piece", 21], ["counter-check", 21], ["give back piece for something better", 21], ["skewer winning knight often worse than quiet move winning pawn keeping attack; it is a skewer not automatically best", 21]],
+    "U034.p26": [["find two pieces on line or king and piece on its line", 22], ["compare values, more valuable in front; king in front first; check cleanest", 22], ["front not king: must move, cannot stay or take attacker", 22], ["pick line and square; guards; which pinned", 22], ["count prize; compare rook and queen on same square", 22], ["place piece on far end, give check", 22], ["take piece behind; bigger when two lines", 22]],
+    "U034.p27": [["prepare: draw skewer, name square", 23], ["find cover/guard", 23], ["first move removing it: capture, sacrifice, pin", 23], ["count whole line", 23], ["first move, skewer, take", 23], ["with king: line to king, king squares, move taking them, take next move", 23]],
+    "U034.p28": [["queen and rook share diagonal", 24], ["two pieces on file, big first", 24], ["swap squares turns pin into skewer", 24], ["king in centre or open file with heavy piece/rook behind", 24], ["bishop reaches line with check, square guarded", 24], ["undefended queen shares line", 24], ["king and queen share line: check; move bishop to line", 24], ["piece behind queen: take her", 24], ["defence of piece behind needs square you guard", 24], ["only guard of target square pinned", 24], ["enemy bishop covers corner square rook needs", 24], ["queen and another piece on file", 24], ["bishop's square covered by enemy rook", 24], ["piece behind king has one defender on line", 24], ["queen must move, one square left", 24], ["front piece king: play check", 24]],
+    "U034.p29": [["Bxg5 fxg5 Qe5 Rg8 Re1 Kf7 Qxe6+ Qxe6 Rxe6 Kxe6 Bc4+ Kf6 Bxg8 wins, resigned", 25], ["Bxg5 creates weakness of last move; bishop can; capture very strong", 25], ["fxg5 forced; Qe5 follow-up, queen ready; king in cage, checks forced, no escape", 25], ["process: list captures, prefer weakness, replies forced, judge, verify", 25], ["only if exploitable; cover or check first -> spends time; second example", 25], ["course 8 heading", "ref"]]
+  }
+}

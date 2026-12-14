@@ -1,0 +1,90 @@
+{
+ "id": "U060",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Patterns",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **pattern** is a stored mate: see the shape, play the moves.",
+      "A known pattern gives you the target position before you calculate anything; recognition is faster than calculation (calculation alone finds the same mate, but takes longer), which is why patterns are worth learning, one well before the next.",
+      "The pattern does not replace the line: it tells you where to look, a candidate, not a proof.",
+      "A position can hide a pattern behind one extra move: remove that move and the picture appears."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Every pattern has a guard: learn which square must be covered and you can build the same net yourself."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The commonest shapes: the **back-rank mate** (a king behind three pawns, a back-rank target, mated by a rook or queen on the last rank); the **Anastasia shape** (rook on h7, knight on f6, mate on g8; h7 and g8 are the squares of the commonest net); the **knight mate**, the quietest, given where a rook or queen cannot follow, most often on f7, f2, g3 and h6; the queen sacrifice on h7 as the door (give the queen, bring the rook, the king has no square); when two bishops cross the king's squares, the mate is often already there."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A sacrifice on f7 or g6 opens the pattern, and the mating piece is often the one you did not move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Procedure",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Look at the enemy king: which squares does he own, and which pattern does it resemble? List the pieces the pattern needs and find the missing piece or square.",
+      "Cover the flight squares with your pieces (count them before you sacrifice); find the forcing move that supplies what is missing, or the sacrifice that pulls the last guard away; give the check that has only one answer.",
+      "Calculate the line to mate, checking the replies anyway even when you know the pattern; if the pattern does not fit, calculate normally."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Then play the mate; do not look for anything better."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When to use it",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "When his king has no **luft** (no free square); when a sacrifice pulls the defender of one square; when your rook and knight can reach h7 and f6; when two bishops point at the king (look for the crossing mate); when a pawn stands in front of the king (look for the sacrifice that removes it); when your attack is slow (name the pattern and work back)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A pattern that does not fit is a trap for you: if the king has one flight square you did not count, the sacrifice loses; before giving a piece for the net, name every square the king can use and check your own king is safe.",
+      "A pattern can mislead: a player who sees a familiar picture may force the moves that fit it and miss a simpler win.",
+      "The pattern proposes the move; the calculation proves it."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

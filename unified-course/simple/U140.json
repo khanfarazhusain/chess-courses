@@ -1,0 +1,190 @@
+{
+ "id": "U140",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Good bishop, bad bishop, weak pawns and trades",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **good bishop** is not blocked by its own pawns: it sees squares, and the pawn structure serves it.",
+      "A **bad bishop** is shut in by its own fixed pawns and does almost nothing.",
+      "A **weak pawn** is a pawn no other pawn can defend, so a piece must defend it instead of attacking.",
+      "Weak pawns are paid for by pieces: every pawn defended by a piece is a piece out of the game.",
+      "Count **pawn islands** and pawn defenders first, since every pawn needing a piece pays in tempi."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Trading is not neutral: swapping your well-placed piece for his badly placed one is a gift to him.",
+      "He removes his problem and improves his remaining position with the time you gave him.",
+      "Trading a piece that has moved several times for one that has moved once hands him free development.",
+      "He gets back the moves you spent.",
+      "Before a trade compare the two pieces' jobs, not their names: give away the one doing less, keep the one doing more."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Queen and knight** beat queen and bishop in an attack on the king.",
+      "**Rook and bishop** beat rook and knight in an open endgame.",
+      "No piece on the rim: a knight on a or h controls half the squares, so reroute it before you attack.",
+      "If you have the bad bishop, two honest plans exist: put your pawns on the other colour and open the board for it, or trade it.",
+      "When the opponent offers to trade his bad bishop for your good one, look for the move that keeps the good one, his problem staying his."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Limit: the \"bad\" bishop can be excellent behind its own pawns: it still defends them and is the right piece in a blocked position where knights rule.",
+      "Limit: you cannot always avoid trading; a bad bishop exchanged for a good knight is sometimes exactly the trade you want."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The five tests of a well-placed piece",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A piece is worth what it controls, so a well-placed piece beats an equal badly placed piece.",
+      "Test 1, **protected**: it cannot be won by a simple attack.",
+      "Test 2, **mobility**: it has real squares to go to, not one square and back.",
+      "Test 3, it **cannot be attacked easily**: no pawn can march up and kick it — the \"unkickable\" square.",
+      "Test 4, it **works with the others**: the pieces cover each other and aim at the same targets."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A harmonious setup is worth more than four good pieces that ignore each other.",
+      "Test 5, it **attacks something**: pressure on a piece or a pawn; a piece that only defends is half used.",
+      "Every square a piece gains adds to its threats, and threats are what win games.",
+      "Run the five tests on the piece you are about to move, not on the position in general.",
+      "This turns \"where does this belong?\" into a yes/no answer."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Prefer the square scoring 4–5 of the tests, even if it looks less active.",
+      "The beautiful square a pawn can kick is not beautiful.",
+      "Use the tests on the opponent's pieces too, and attack the one failing two of them: that is where the tactics are.",
+      "Harmony in practice: before a move ask what the mover will do for the piece it leaves behind; if the answer is \"nothing\", look again.",
+      "Limit: the tests conflict often, and then the position decides: a piece that attacks but stands loose is fine if its attack is faster than his."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Limit: a piece doing a defensive job is well placed while the job exists.",
+      "Limit: no square passes all five tests for ever; pieces perfect now become targets after the next pawn move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Do not block your own pieces",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A piece in front of another cuts its line.",
+      "A queen on the same file, rank or diagonal as your own bishop or rook takes away the ray that piece wanted to use.",
+      "The small piece then becomes a **spectator**: it cannot move forward through its own man.",
+      "Its value on the scoresheet and on the board are different numbers.",
+      "Order matters: put the piece that wants to travel furthest in front, and the one that supports from behind at the back."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Bishop ahead of queen on the diagonal, rook ahead of queen on the file, knight in front of the rook.",
+      "The same bug in small: two pieces on one square's worth of work, pieces in front of their own pawns, and pieces boxing in the king's rook.",
+      "Every piece should have a job and a road: if the road is blocked by a friend, the piece is misplaced even if the square looks active.",
+      "Before placing a piece on a line, check who else is on it."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "If a cheaper piece is already there, the expensive one either supports it from behind or goes elsewhere.",
+      "The queen is the last piece to take a line the others want: put her behind the bishop, the rook, the pawn.",
+      "Look for the blocked file or diagonal in your own camp as a plan: moving the spectator away is often worth more than any attacking idea.",
+      "On a crowded board count the pieces that can actually reach the fight, not the pieces you own."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Exception, a whole principle: when attacking the king, the queen goes first, in front of the others, because she must be in contact with the king every move.",
+      "The \"cheap piece in front\" rule is for ordinary lines, not for a mating attack."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Spectators",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Count the pieces that can reach his king before you sacrifice.",
+      "List his sleeping pieces before you calculate a sacrifice: the list is the licence for the sacrifice.",
+      "Treat an unopposed bishop as a piece and a half on its colour.",
+      "Press the same pawn repeatedly until the defender runs out of defenders.",
+      "The **desperado**: a lost bishop takes something with it — take the pawn and the king's shelter before it goes."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The **clearance** move makes the combination legal: the piece goes for the attack and the passed pawn unmasks the bishop.",
+      "The rook parries mate and attacks the queen in one move: parry a mate threat with a piece that also blocks a square, e.g. Rg6 covering f7 and g6 at once.",
+      "Limit: the sacrifice is only sound while the spectators stay asleep; one defender waking up in time is enough to stop it."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "In one game, 19...Ng6 instead of 19...Qxe4 would have let 20.Bd5 shut the queen out of the attack; after 21.cxd4 22.e5 White would have had the safer game with a small edge.",
+      "A **spectator** piece cannot join the game, so count spectators on both sides at move fifteen.",
+      "Attack when his defenders have no route to the king: attack the king when the defender has two pieces that cannot reach it.",
+      "A knight on a7 is safe and useless; do not fetch it home.",
+      "The rooks go to central files before the plan is clear."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The queen on e2 paralyses the rook on c3.",
+      "The **back rank** is the terminal weakness when both rooks watch it.",
+      "Trade into positions where his passive piece stays passive.",
+      "Limit: a spectator can come back: the knight on a7 could re-enter on c8 or b5 at any moment.",
+      "Leaving it there for twenty moves might have been a mistake; the win came from the rooks and the weak back rank, not from the exile."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

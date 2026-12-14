@@ -1,0 +1,46 @@
+{
+ "id": "U029",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The pawn fork",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "After the knight, the pawn is the usual forker: most forks in a game are made by one of the two, and a pawn fork costs one point and wins as much as a knight fork (a rook, often; do not look for more).",
+      "A pawn forks diagonally forward: its two attacked squares are the whole map, so look for two enemy pieces on the two squares ahead of your pawn, reachable in one push (typically two enemy rooks two files apart on one rank with your pawn able to reach the rank below them), and count the gain before the push."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The two targets must not defend each other: check they cannot along that rank, and note that a pawn landing between two rooks cuts them off; on two pieces that guard each other the fork wins nothing until you cut the line.",
+      "The forking square must be guarded: count its guards before the push, since an unguarded pawn is simply taken by the king or a piece (example: the d1 rook guards d5, so the king on c6 may not take).",
+      "A rook behind the pawn on its file is the usual guard."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Prefer the push that gives check: a pawn fork that checks is **absolute**, the king must move and the second piece is lost without reply, a check being the strongest tempo, the safest pawn fork of all, which cannot be parried by moving the piece you are about to take.",
+      "A pawn fork often comes with a tempo like this, so he has no quiet move to stop it."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A quiet pawn fork is **relative** and the weakest fork there is: one enemy piece may leave with a threat of its own and save the other (a knight can leave attacking your rook), so name his best move with a threat before pushing.",
+      "One of the two pieces is always lost when it works: he saves the dearer one and you take the one he leaves.",
+      "**Limits:** an unguarded pawn fork is no fork at all, and a quiet one is met by a piece that moves away with a threat."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

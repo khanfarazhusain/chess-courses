@@ -1,0 +1,145 @@
+{
+ "id": "U113",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Choose the opening for the result and the opponent",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **result you need** picks the opening: before the game decide what a draw is worth.",
+      "If a draw is worth nothing, open with a defence that gives both sides winning chances (e.g., 2...g6, 4...d6 and 6...e5 instead of the quiet Nimzo-Indian).",
+      "Keep a **second opening** ready for the game where only a win will do.",
+      "A good line that is not the main line, picked by the hat, beats the best line memorised: **good and unfamiliar beats best and memorised**."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "An off-mainline move costs the opponent his preparation (e.g., 7...Na6 steps out of the classical lines after 6.Be2 e5 7.O-O).",
+      "Take him out of the book by **move five, not fifteen**.",
+      "Aim the surprise at **his habits**, not the engine's evaluation.",
+      "The offbeat move must have a **plan**, not only surprise value.",
+      "Have one prepared **rare line** against every main opening you face and the second line ready when he avoids the first."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Play it fast so the clock works for you.",
+      "Expect a slightly worse structure and take **activity** instead.",
+      "Punish his **first non-forced move**, not his first strange one.",
+      "**Limits**: choosing by result works only when you know the lines; an unstudied defence gives away the surprise and hands him the free game."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "Avoidance is a choice, not a religion.",
+     "sub": [
+      "Dominguez example: 10.e6 would have been fine and equal.",
+      "Radjabov example: the anti-Sveshnikov structure left Black the better centre for ten moves."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "When the rare line is not better, the main line is not a sin."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Ivanchuk–Topalov style: tempo, squares and the king walk",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A **repeated retreat** gains tempo: 9...Qe8 and 12...Nf6 made White's bishop go to e3, g5, d2 and e3 again in four moves.",
+      "A **positional sacrifice** is only a trap if it is taken: 11...h6 offers the c5 pawn for the dark squares and White declines with 12.Bd2.",
+      "Offer a pawn for **squares**, never for time, because the squares stay and the pawn may come back."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "In the ending the **king** is the strongest piece left: once the queens are off and the passed pawn is blockaded, walk it up the board (48...Kf7, 50...Ke6, 52...Kd5, 53...Ke4).",
+      "The rook behind the pawn ends it with 59...Rd2+ 60.Ke1 Rc2 61.Kd1 Rxc7, taking the c7 pawn the bishop had shielded."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Against the copycat: break the symmetry on your terms",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Copying is comfortable for the side that would accept a draw; here every move is answered in kind through move ten.",
+      "Copy while the position is equal and stop the moment you can take something he cannot take back the same way.",
+      "The copy stops when one side makes a move the other cannot imitate: **11.h3**, useful to you and awkward to imitate because...h6 would only answer a threat (h3 only threatens to take on g4)."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The first asymmetry should be a **trade on your terms**, of the piece doing most work for him rather than a committal pawn move.",
+      "**11...Bxf3** removes the bishop bound for f4 or g6 and leaves a knight on f3 that cannot be traded again.",
+      "Then the files are emptied: 17...Rxe1+ 18.Rxe1 Re8 19.Rxe8+ Nxe8, so the better structure reaches an ending with nothing else left.",
+      "In a symmetric structure the first side to create a **passed pawn** on a wing wins the ending."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Here the kingside pawns decide it: 35.f5 gxf5 36.g5 gives Black a passed f-pawn that reaches f2 by move 67.",
+      "The win comes from the **second pawn** (White queens on e8, Black on f1), and the extra knight decides the queen ending.",
+      "**Limit**: copying loses when his position is already better; if he has more space and your imitation leaves you less, the symmetry is a slow loss and the tenth copied move is the one that ends the game."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The opening leaves a grip on a square, and the plan grows from it",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The opening does not end when the pieces leave their first squares: it leaves a **grip on a square**, and the middlegame plan grows from it.",
+      "Before you leave the opening, name the square your pawns hold in his half.",
+      "Pawns that hold **e4** make it a home for your knight, which no pawn can drive away; the knight on e4 is the plan (4...b6 and 6...Bb7 hold e4 and aim the bishop at g2)."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A **rook lift** to f6 is a plan, not a tactic: 11...Rf6 puts the rook on the third rank and the file to his king, with the queen behind it on the same wing as the second wave (Qe7-g5-h5).",
+      "When he answers slowly the attack gains a move each time, so add one more attacker after every slow defence.",
+      "12.Qa4 was the losing move; **12.c5** first was the defence."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Count the mate before you take the pawn and check the queen sacrifice to the end: 17...Qxh2+ 18.Kxh2 Rh6+ 19.Kg1 Rh1 is mate, working because the g6 rook could follow.",
+      "**Use it when**: your pawns hold a square in his half, his king has castled short with the h-pawn unmoved, and his bishop has no open diagonal.",
+      "**Limit**: the grip is a plan only while the pawns keep it; if he can play c5 or e5 and trade them, the e4 knight has no base and the f6 rook is a loose piece with no target."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

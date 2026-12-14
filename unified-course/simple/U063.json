@@ -1,0 +1,56 @@
+{
+ "id": "U063",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Anastasia's mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The name comes from a novel, Anastasia and the game of chess (1803); young players find it too: in one junior game White resigned because the mate was clear.",
+      "The knight takes the two squares: from e7 (or f5) it covers g8 and g6 (g7 and g8), so a king on the h-file has no step; his own g-pawn on g7 blocks him. A knight in front of the king covers escape squares; keep it there.",
+      "The queen is sacrificed on h7 (or a check on h5 forces the g-pawn to take), pulling the king onto the file and opening it; a quiet rook move such as Re1 may come first to prepare."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The rook comes to the file with check, on h3 or h1, and mates a king with no steps (a rook on the h-file mates a king on h2).",
+      "Be excited when his squares go: a king with no steps is a mating signal, not a small gain.",
+      "Pattern first, then checks: calculation and pattern work together, the pattern showing the aim and the checks giving the proof.",
+      "If the king refuses the sacrifice and stays, win slowly with normal moves."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Procedure: note the king on the h-file (the file where it must stand); put the knight on e7 or f7, check it covers g6 and g8, and keep it near the king's squares; drag the king to the h-file with a sacrifice or find the check that opens the file (take the h-file with a check, not a quiet move); bring the rook to the file with check; mate, counting his blocks on the file and confirming no block is legal."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when his king is on h7 or h8 after castling short, your knight can reach e7 or is near his corner, a rook can come to the h-file, his g-pawn blocks his king or must take on h5, and the h-file can be opened with tempo.",
+      "Worked example: of two checks, Ng3+ was dropped because it gave the king an escape square, an anti-lock move (a lost move), while Qxh2+ kept the cage, the knight still covering the escapes, so the king had to take and the h-file opened for the rooks; Rh4 was mate."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The pattern has a name, Anastasia's mate, but the calculation finds it anyway: use the pattern as a hint and the calculation as the proof; patterns save time, not calculation.",
+      "Procedure: list the checks, drop those that give the king a square, keep the capture that holds the cage, look at the file it opens, mate with the rook there, name the pattern only after the mate is confirmed; if the king must take on h2, bring the rook, and if the pattern looks familiar, still calculate.",
+      "The queen sacrifice loses when the rook cannot reach the file in one move: count its route before you give the queen.",
+      "A named pattern can mislead when one detail differs: check that the knight really covers both escape squares."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

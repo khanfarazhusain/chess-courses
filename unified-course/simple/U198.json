@@ -1,0 +1,501 @@
+{
+ "id": "U198",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "A plan is a count",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **plan** is a count: ask what each side can attack, and how many pieces each side can bring to it.",
+      "A **target** needs a name and a square; \"attack the king\" is not a plan until you say which square you will take.",
+      "Count his targets too, because he also has a plan; count his targets before your own.",
+      "Plans change when the count changes, so recount after every trade.",
+      "The **pawn chain** shows the wing: your pawns point at the side where you have more space."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A closed centre makes both wings safe to open; that is when plans start.",
+      "Procedure: count pawns and pieces on each wing, name one target for each side, choose the wing where you have more attackers than defenders, make the pawn move that opens that wing, then recount after trades and change the plan if the count changed."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Move detail: 12.a4 met by 12...b4 closes the queenside and the plan moves to the centre; 13.Ne4 trades the knight holding the centre; 18.Nb3 and 20.Nc5 put the knight on the square the pawns left; 46.d7 and 47.Nxd7 turn two passed pawns into a queen.",
+      "Use it when the centre is closed and both sides have time, when you have more pieces on one wing than he has there, and when his best piece is tied to defending one pawn."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Limit: a count is a plan only if the pieces can reach the wing; if his counter in the centre is faster than your build-up, the wing count means nothing and the first plan must make the centre safe."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Stability first",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Deep planning works only where the number of variables is small, so make the position **stable** before you make the plan.",
+      "A plan works only when the position is stable enough to hold it; in a volatile position, calculation decides instead.",
+      "A position is stable when its pawn structure is fixed, its centre is closed, or a **bind** takes one square away from the opponent for good.",
+      "A bind or closed centre takes the opponent's choices away before the plan begins."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Fewer variables means fewer ways to go wrong, so the positional player removes the opponent's pawn breaks before building anything.",
+      "The opening decides which differences you inherit and how stable play will be, so a fixed-structure opening is easier to plan in.",
+      "A prepared system makes the plan repeat, so the same plan scores in game after game.",
+      "Attack the wing where your pawns point, and keep your king on the wing where you have moved fewest pawns."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A sacrificed pawn is sound when his extra pawn has no safe square to advance to and no file to open.",
+      "Even in a stable position, keep the plan to **two or three moves**.",
+      "If making the plan feels forced or joyless, the position wants calculation.",
+      "Count the opponent's counterplay in the plan; a plan that ignores his break loses even when it wins material."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Procedure for a gambit structure: before move ten, look at the pawn skeleton and decide whether it stays fixed or opens; if fixed, name the plan for this structure before choosing a move; put your king on the wing your pawns protect; give a pawn only when you can name the file or diagonal it buys; look at his fastest plan, then play the move that serves your own; when the structure opens, drop the plan and calculate."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Procedure for a bind: count the pawn breaks each side can still make; take his break away with a pawn move or a piece first; fix your own pawns so your target cannot run; keep the plan to three moves at most; after each of his moves, look for a new break and a new target.",
+      "Tip: in the Semi-Slav, 5.Bg5 dxc4 6.e4 b5 gives White a pawn, but Black gets the long diagonal, the b-file and a quick queenside castle.",
+      "Two pawns that cannot advance are worth less than one pawn that can."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Opposite-side castling turns the game into a race, so count moves, not pawns.",
+      "A bind on one square is worth more than a plan on three files.",
+      "Tip: pawns on f5 and d5 stop e3-e4 for the rest of the game; that is a bind, not just a pawn move.",
+      "Moving one piece to a better square is a plan of its own; example route: knight d7-d6-f7-e6.",
+      "Fun is a signal: planning that feels easy usually means the position suits planning."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A target that cannot move is worth more than a target that can run.",
+      "Use it (gambit structure): choose a defence whose pawn structure you know, so the plan is ready before the game; when giving a pawn, name the file or diagonal it buys, or keep the pawn; with kings on opposite wings, push pawns in front of his king before defending on your own wing; if his extra pawn can advance with support, do not give the pawn."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use it (bind): when he has one pawn break left, spend a move on it first; when the plan feels joyless, switch to forcing moves and calculate; when his pawns are fixed, attack the pawn that cannot move; when his pieces have no square, do not trade, keep the bind.",
+      "Limit: the gambit pawn is sound only while his pawn is blocked or isolated; if his pawn can advance with support, the sacrifice is just a lost pawn and the attack must be fast or not at all."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Limit: making a position stable costs a tempo, and a sharp position does not give you that tempo; a quiet bind move in an open Sicilian hands the initiative to the opponent and the plan never gets time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Plans add advantages and restrict counterplay",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A plan **adds one advantage to the next**, so every move must serve the same direction.",
+      "A two-against-one **pawn majority** is a difference worth keeping, and the recapture that keeps both pawns is correct.",
+      "Restricting his counterplay matters more than your own plan; of two plans, the one that limits the other side more wins.",
+      "An opponent concession starts a new plan, so name the square he weakened before your next move."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Tactics serve the plan: a deflection or check is worth playing when it opens the file or square the plan already needs.",
+      "A plan saves energy because it turns each choice into one question.",
+      "Procedure: name the difference you own in pawns or squares; recapture with the pawn that keeps the difference; put both rooks on the file leading to his weakest pawn; when he concedes a square, name it and switch the plan to it; use the tactic at the moment it opens the chosen file."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Tips: a two-against-one majority gives a passed pawn only while both pawns stay on the board; **doubling rooks** costs one tempo and takes a file, so do it before tactics start; a queen check that makes a passed pawn is part of the plan, not a detour; write the plan on the score sheet in three words, or it is not a plan yet."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Use it: with more pawns on one wing, recapture toward that wing; when his pawn move leaves a weak pawn, name it before your next move; when you can double rooks on an open file, do it before calculating; when the plan needs one file, spend the tactic on that file only.",
+      "Limit: a pawn majority is worth nothing when his pieces stand on the file in front of it and your king is open; then the majority waits and the plan belongs on the wing where your pieces already work."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The clock sets the size of the plan",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The shorter the clock, the simpler the plan, because a plan you cannot finish in time is a loss on time.",
+      "In **bullet**, the plan comes from your library of known patterns; there is no time to invent one.",
+      "In **blitz**, one purposeful positional move is the unit of planning, and a three-move mini-plan is usually too long.",
+      "In **rapid**, a two- or three-move plan works, but each move is checked for tactics before it is played."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "In **classical**, a full plan is possible because the clock allows a full evaluation of the differences.",
+      "At fast controls, deep planning moves to the post-mortem: repair the opening and fix the plan for the next game."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Procedure: before the game, name the pattern you will use in this opening; look at the clock, then choose the plan size — one move, three moves, or full plan; a fixed pawn structure holds a plan longer whatever the clock says; in bullet and blitz, play the pattern move and save new ideas for the post-mortem; after the game, find one opening error and one plan error, and repair one of the two."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Tips: familiar patterns are fast: in one bullet game White used about twelve seconds, and every move came from a plan played many times before; play longer games to practise planning, or choose d4 systems such as the London and Colle, which give fixed structures; a mating plan is worth more than a pawn-winning plan because mate ends the game; a closed position is easier to plan in at any speed because it offers fewer moves to choose from."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Use it: under three minutes, use a plan you already know; when the plan needs three moves, play rapid or classical; in the post-mortem, repair the opening first; to learn a new plan, play it in a long game first.",
+      "Limit: the clock is not the only limit; a closed position offers few choices, so even blitz can carry a three-move plan; the structure sets the second limit, and a short clock on a quiet board costs less than a short clock on a sharp one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The evaluation loop",
+   "pts": [
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Every plan starts with an evaluation of four items: **material, piece activity, king safety and pawn structure**.",
+      "The evaluation names one favourable difference for each side, and those two differences are the raw material of both plans.",
+      "The **loop** is: evaluate, make a mini-plan, judge counterplay, execute with calculation, then evaluate again when the position changes.",
+      "A weakness is hidden when no enemy unit can attack it, so unreachable doubled pawns are accepted, not repaired."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Preventing counterplay can serve the plan better than taking a pawn, and a quiet move that keeps a file is often correct.",
+      "Every plan move is checked for checks, captures and mate threats before it is played, because a plan that ignores a check fails."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Procedure: evaluate material, piece activity, king safety and pawn structure; name the difference favouring White and the difference favouring Black; choose one strength to use or one weakness to hide in three moves; judge his counterplay — prevent it, or permit it when harmless; calculate the forcing moves of your chosen move; after his reply, evaluate again and start a new mini-plan."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Tips: doubled pawns that were forced (9...Bxc3 answering Qe4) were never attacked later in that game; the centre is not fixed forever — once Black closed it, d5 became the difference to play on; a bishop without a counterpart is a difference usable for ten moves; name the plan in one sentence before the move, or the move is not planned."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Use it: when the position changes, run the loop again before your next move; when you can win a pawn or remove counterplay, remove the counterplay; when his counterplay is harmless, allow it and keep your plan; when either side has a check, calculate it before choosing.",
+      "Limit: the loop costs time and is the wrong tool in a sharp position, where evaluation changes with every move and calculation runs first; in bullet, the loop is replaced by a pattern checked long before, which is another way to save time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Learning by theme and model games",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Learning by **theme** turns scattered knowledge into one list of patterns, and a pattern is faster to recall than a rule.",
+      "Themes are studied from static to dynamic, so each pattern is met in a fixed structure before a sharp one.",
+      "A **model game** is the source of a plan, because a plan seen in a game is easier to repeat than a plan read in a list.",
+      "A game many players collect and study is a good model, because a wide audience has already found it instructive."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Procedure: take one theme at a time; find one game showing the theme and play its main line to the end; write the difference and the plan in one sentence; keep the sentence on your theme list and read the list before your next game."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Tips: Botvinnik is the model because his plans can be explained in one sentence; a theme you cannot state in one sentence is not learned yet; one theme can appear in many openings, so the same sentence can serve five different games; a theme with no example from your own games needs a model game."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Use it: with a new opening, ask which theme of your list it belongs to; when studying a game, write the theme before the moves; when two themes meet, let the evaluation choose the plan; when a plan fails, check whether the theme or the execution was wrong.",
+      "Limit: a theme list fails when one position holds two themes at once; the list then offers two plans and no order, and only the evaluation of imbalances can say which wins the tempo."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Repeating a tested plan: f4-f5 against f7",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "A tested plan can be trusted: Botvinnik had met this position before and won with the same plan.",
+      "The opening gives the same imbalances each time: doubled f-pawns and the bishop pair for Black, the e-file and activity for White.",
+      "**Favourable exchanges** are the plan: trade the pieces that help him, keep the pieces that help you.",
+      "The plan needs a **lever**, here f4-f5, which opens the bishop on b3 against f7.",
+      "One move can kill the lever:...Ne3 with...h6 and...Rc8 would have held, but...Ne8 let f5 come."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "When the lever opens the position, switch to tactics and check checks and captures before counting pawns.",
+      "Procedure: name the structure and the plan you used in it before; take on c4 and keep the e-file; trade his helpful pieces and keep the bishop on b3; play f4 and f5 to open the diagonal to f7; when the position opens, look for checks and captures first."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Move detail: 7.Bxc4 Nxf4 8.exf4 Bd6 9.g3 O-O 10.O-O repeats an earlier plan; 14.a3 was a slight inaccuracy that did not help exchanges; 18.Qxe5 was played while 18.fxe5 was said to be better; 20...Ne8 was the losing move against...Ne3,...h6 and...Rc8; 24.fxe6 Bxb3 25.e7+ wins the exchange.",
+      "Use it when you meet a structure you have played before, when your bishop has a diagonal to his king's pawn, and when his knight is the only piece that can stop your lever."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Limit: a repeated plan is not a copy; if his pieces already stand on the squares that stopped the lever last time, the plan fails and the first job is the move that changes the structure."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Wrecked pawns, active pieces",
+   "pts": [
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "White's structure is wrecked on both wings (doubled c-pawns and doubled g-pawns), but the pieces are good, so the structure is not the plan.",
+      "7...Bxc3+ 8.bxc3 costs White the dark bishop; the compensation is the open h-file and the active pieces.",
+      "11...Nxg3 12.hxg3 opens the h-file for the rook on h1, and the doubled g-pawns then make g4 and g5 possible.",
+      "14.Kf2 keeps the rook on h1 and prepares f4; castling would waste the file."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "14...Nf8 kept the king in the centre; castling would have held the game, and a king in the centre is a target on the diagonals.",
+      "15.c5 dxc5 16.Bb5+ wins a tempo on the king and opens the bishop; the plan changes from the h-file to the king in the centre.",
+      "19.Nxh6 and 20.g4 use the doubled g-pawns for space; 31.Rxf7 and 32.g6 make the passed pawn."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Procedure: count the perks of the wrecked structure — the file, the bishop, the space; keep the rook on the file the pawn moves opened; make the pawn moves that gain space on that wing; when his king stays in the centre, open a diagonal with a pawn break; use checks to win material.",
+      "Use it when your pawns are doubled on both wings but your pieces are active, when a pawn move has opened a file for your rook, and when his king stays in the centre."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Limit: wreckage is not a plan by itself; if the open file leads to nothing and the doubled pawns cannot advance, the structure is just bad; a king in the centre is a target only when you can open a line to it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A bishop without a counterpart",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "6...Be6 offers a trade of the c4 bishop, and 7.d4 refuses to defend it, since defending c4 gives nothing.",
+      "7...Bxc4 8.d5 wins the bishop for a pawn and gives White the light-square bishop **without a counterpart**.",
+      "9.Qa4+ and 11.Qxb5+ pick up b7 with check.",
+      "15...c5 and 16...Nxc6 give Black a knight on d4, but that knight needs the pawn on e5.",
+      "20.f4 and 21.f5 attack the support; 21...f6 then weakens e6 and g6 while stopping White's f6."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "23.Qd1 starts the second plan: fight on the light squares instead of trading the bad bishop; 25.Qg4 puts the queen on light squares his bishop cannot cover.",
+      "32.Rxf5 gives the exchange, and Black resigned after 40.Rf7+, which wins the rook on g8 after 40...Rg7."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Procedure: look at his offer of a bishop trade and ask what a pawn break does; take the bishop and let the pawn go; collect the pawns with check; find the pawn supporting his strong knight and attack it; keep your bad bishop while it guards your king, and play on the other colour.",
+      "Use it when the opening gives you a bishop and his bishop is gone, when his central knight needs a pawn you can attack, and when a rook trade leaves you with a bishop and a pawn for a rook."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "Limit: the plan fails if the extra bishop has no target; if his king is safe and every light square is covered by a knight, the bishop without a counterpart is only equal and the pawn you gave is a real pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A long plan in a fixed structure",
+   "pts": [
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "16...f5 fixes the pawn structure and makes long plans possible; 16...e5 kept the structure flexible.",
+      "18...e4 makes the structure fixed for the rest of the game.",
+      "20.Nc5 and 21.Bc4 shut in the bishop on b7 and put the knight on the outpost.",
+      "22.Qe2 and 24.g3 stop the f4 break before it starts; 24.g3 stops f4 for good.",
+      "25.Rc2 and 26.Rfc1 double the rooks on the c-file leading to c6."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "27.Nxe4 wins on loose pieces: after 27...Rxc2 28.Qxc2 Black must answer the threat to c6, because c6 has no defender.",
+      "28...Bd7 29.Nc5 and 30.Qb3 keep the extra pawns and leave the bishop on b7 passive; the game is close to Alekhine-Yates: a clear plan first, then the tactic.",
+      "Procedure: look at his pawn breaks before choosing a plan; fix the structure so the plan lasts; shut his bishop in with pawns and a knight; stop his freeing break with a small pawn move; double the rooks on the file leading to his weak pawn."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "Use it when his structure has become fixed and slow, when his bishop has one diagonal and your knight can sit in front of it, and when his freeing pawn break can be stopped with one move.",
+      "Limit: a long plan needs his structure to stay fixed; if he can still play e5 or f5 in one move, the plan changes under your feet and his flexible pawns are worth more than your good knight."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Plan moves in order",
+   "pts": [
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "After the opening tasks, play the plan.",
+      "The first plan move improves the **least active piece**, and the others follow the same order.",
+      "Only two things are stable in a position: **material and pawn structure**; when one changes, the plan needs a correction.",
+      "An **attacking move** is the best kind: it improves your pieces and forces the opponent back, so try attacking moves first in any position.",
+      "Among attacking moves, take the most aggressive one that survives a short forcing check."
+     ]
+    },
+    {
+     "n": 48,
+     "x": "",
+     "sub": [
+      "An attacking move that loses material is not an attacking move.",
+      "A pawn move that covers one square leaves another square weaker; g6 covers f5 and leaves f6 and h6 without a pawn, so those squares become the new objects of attack.",
+      "In the endgame, the pawn structure decides the plan, with two plans: advance your passed pawns, or attack the opponent's weak pawns.",
+      "In the endgame the king belongs in the centre and the pieces go forward; the active side pushes the pawns."
+     ]
+    },
+    {
+     "n": 49,
+     "x": "",
+     "sub": [
+      "Procedure: name the least active piece and move it toward its best square; after every opponent pawn move or capture, say what changed in material and pawn structure; if a stable factor changed, write the new weak objects and new routes; list the attacking moves, then check the forcing reply to each; in the endgame, name the passed pawn you can make and the weak pawn you can attack; bring the king forward to the centre and the rook forward to the pawns."
+     ]
+    },
+    {
+     "n": 50,
+     "x": "",
+     "sub": [
+      "Tips: a move is aggressive only if it stays on the board after the reply; write the new weak squares down after every pawn move, because memory is not enough; in the endgame, count pawns on each wing before choosing the plan; push the pawns on the side where your king and rook already stand."
+     ]
+    },
+    {
+     "n": 51,
+     "x": "",
+     "sub": [
+      "Use it: with several logical plan moves, play the least active piece first; after an opponent pawn move, name the squares it stopped covering and rewrite the plan; in a rook endgame, count the pawn majority and name the file of the passed pawn; when you think the plan is finished, check material and pawn structure again."
+     ]
+    },
+    {
+     "n": 52,
+     "x": "",
+     "sub": [
+      "Limit: attacking first fails when no attacking move is safe; in one case 17.Nd5 loses a pawn to 17...Nxd5 18.Rxd5 Qxc2, so the safer attack 17.Qf3 was correct; when no attacking move survives, a quiet improving move is right."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

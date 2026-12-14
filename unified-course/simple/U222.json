@@ -1,0 +1,145 @@
+{
+ "id": "U222",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Building a fortress when down material",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Down two or three pawns in an endgame: stop playing normally; aim for a **barrier that cannot be broken open**.",
+      "**Trade pawns, not only pieces**: fortresses are broken by pawn breakthroughs.",
+      "So the **last pawns are the most valuable** things on the board.",
+      "In a bad endgame, the fortress is the plan and pawn trades are the method.",
+      "**Wrong rook pawn:** sacrifice everything else to put your king in the corner of the **opposite colour to his bishop**; the pawn cannot be promoted."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "If his bishop is the attacker, your pawns go on the other colour and your king goes to the corner.",
+      "Against a bishop, put your pawns on the **other colour** so it can never attack the blockade; the bishop then has no target.",
+      "A **locked structure** plus a rook with no entry square is a draw a piece down: that is the shape to look for.",
+      "**Sacrifice a piece for his last pawn** if that is what the barrier needs: a draw is a draw."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Engines score these positions +4 and they are dead drawn: **trust the geometry, not the number**.",
+      "Practise holding one against an engine from a known position; moves look passive and are exactly right.",
+      "**Recognise it early, at minus one or two**, not at minus six: by then the pawns are gone and there is nothing to build with.",
+      "Ask what your opponent needs to break through, then take that one thing away: a pawn, a file, or the square in front of the pawn."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**Limit:** a fortress that needs your king on two squares at once is not a fortress.",
+      "Most bad endgames have no barrier; shuffling in hope only loses faster.",
+      "Then the correct choice is **maximum activity**, not the wall.",
+      "A fortress disappears the moment he keeps one pawn he can sacrifice to open a file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A fortress is a position he cannot enter",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A **fortress is a position he cannot enter**: he has more material and still no road into your camp.",
+      "It is a **drawing tool**: a piece down, a fortress saves half a point.",
+      "**Pick the entry squares:** list the squares he would use, then close them.",
+      "Close them with one piece if you can; do not open the position to look for more.",
+      "The **bishop is often the guard**: it moves back and forth and holds the same square forever."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The **blockade is part of it**: a pawn that cannot move cannot open the road.",
+      "**His king cannot join:** when his king has no entry square, his extra material does nothing.",
+      "**It is easier to draw than to win:** make your position solid and wait.",
+      "**Procedure:** find the squares he needs to enter.",
+      "**Procedure:** cover them with your pieces; blockade the pawn that could open a road."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Procedure:** hold the same squares and take the draw.",
+      "**Use:** when you are material down and cannot attack.",
+      "**Use:** when his extra piece has no good square.",
+      "**Use:** when a pawn can be blocked forever.",
+      "**Use:** when you want a draw against a stronger player."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "**Limit:** a fortress with one open road is not a fortress.",
+      "One entry square and his extra piece wins."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Keep it closed: pins, pawn wall and king as blocker",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Take the pin and smile:** a pin on your piece can help, because it keeps the piece on the square he needs.",
+      "Let your piece stay pinned if it holds the square.",
+      "**No entry point is the goal:** he may have more pieces, none can come in.",
+      "**The pawn is the wall:** a blocked pawn chain has no holes; his pieces cannot pass it; keep the pawns blocked.",
+      "**The king can be a blocker:** in the ending your king is a strong piece and can stand in front of his pawns."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**He must break the wall:** he has to give material to open it, and that costs him the win.",
+      "**Do not attack:** in a fortress keep the position closed and take the draw, without opening it for a chance.",
+      "**It works against computers:** a closed position gives the engine nothing to calculate.",
+      "**Procedure:** see where he would enter.",
+      "**Procedure:** block the pawns in front of his pieces."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Procedure:** put your king on the key square; wait and take the draw.",
+      "**Use:** when the position is closed.",
+      "**Use:** when you are a piece down but solid.",
+      "**Use:** when his pawns cannot move.",
+      "**Use:** when you need half a point more than a risk."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Limit:** a fortress needs every pawn blockaded.",
+      "One pawn that can move opens the wall, and the position is lost."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

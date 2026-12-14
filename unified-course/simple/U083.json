@@ -1,0 +1,31 @@
+{
+ "id": "U083",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The opera mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The rook gives the check and the bishop guards the rook's square; the bishop takes an escape, which is its job in this pattern.",
+      "The killer square is on the eighth, where the rook mates; a sacrifice (the queen or a piece) opens the line.",
+      "Morphy's game shows it: the opera game finished with this mate.",
+      "Take the pattern apart: the pieces and squares matter, not the name; look for two pieces on one square, the **common-square** idea."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: find the rook's mating square, put the bishop on the line that guards it, count the king's escapes on the back rank, deflect his defender with a sacrifice to clear the line, then mate with the rook.",
+      "Use it when his king is on the back rank, your bishop can guard the mate, a sacrifice clears the rank, and his own pieces block him.",
+      "Limit: the rook is lost if the bishop cannot guard her; check the diagonal first."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

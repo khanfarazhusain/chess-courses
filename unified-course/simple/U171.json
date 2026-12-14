@@ -1,0 +1,182 @@
+{
+ "id": "U171",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Pawn chains: reading the flow",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **pawn chain** is pawns supporting each other diagonally.",
+      "Example: White b2-c3-d4-e5 against Black f7-e6-d5-c4.",
+      "It is a wall, and it splits the board in two.",
+      "The chain creates a **flow**, and the flow tells you where to attack: pieces are boats that can only sail with the current.",
+      "White's chain pointing at the kingside means White attacks there; Black's pointing at the queenside means Black attacks there.",
+      "Attacking against the flow is playing uphill."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Read the chain first, then place the pieces: the wing your chain points to is where the rooks and queen belong.",
+      "Breakthrough happens by advancing the pawns on that side with the pieces behind them, not by throwing one piece over the wall to land alone and die.",
+      "Push the pawns of the chain with support, one at a time, and keep the pieces behind them: the breakthrough is a pawn move, never a piece sacrifice on its own."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The pawns listen to the pieces too: when bishop, knight and queen all aim at one wing, the pawn advance that opens their lines is right even if it costs.",
+      "The price can be a piece: a bishop for the flow is a positional sacrifice — material for lines and squares.",
+      "**Attack the base, not the head**: the base has no pawn defending it.",
+      "The head is for king attacks only, when taking it opens a file at his king.",
+      "Overprotect the base before he strikes it, or your pieces end up tied to it."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Attack the base of his chain when the flow is against you: the pawn at the bottom holds the whole wall.",
+      "In the endgame the chain decides which passer you will have: the side with the flow gets the majority.",
+      "Limit: a chain that cannot advance, every pawn blocked, is a cage for your own pieces, and the bishop inside it is the worst piece on the board.",
+      "A breakthrough made without pieces behind it just loses pawns."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Following the chain in an ending",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A chain points one way and the pieces follow it: rooks and queen belong on the files behind the chain's tip.",
+      "Example: White pawns on d5 and e4 point at the queenside, so the rooks and queen belong on the a and b files.",
+      "The pawn the chain leaves behind is the target: here the a6 pawn, with no neighbour to defend it once the rooks arrive on that file.",
+      "Do not open a second front you do not need: the f pawn stays on f2, and the kingside is closed with h4 and h5 instead.",
+      "The extra pawn on the other wing is not the point; the b pawn that becomes passed wins by tying a piece to the square in front of it."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The king is a piece in this ending: it walks eight squares to the queenside while the bishop can only watch.",
+      "The end is zugzwang: with the pawn on b6 the bishop has to stay on b8, and the white king simply arrives and takes it.",
+      "Use: look at the direction your pawns point before placing rooks; put them behind the chain's tip.",
+      "Attack the pawn that lost its neighbour, and take it only when the rook that takes it cannot be trapped.",
+      "Close the wing you do not intend to play on, and do not spend a tempo opening it."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "In the ending, walk the king towards the pawns left behind rather than pushing the pawns themselves.",
+      "Limit: the rule reverses when your own chain points at his strong side.",
+      "Playing in that direction then walks into his pieces, and the correct plan is the wing the chain leaves open behind it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the d5-e5-d6 chain",
+   "pts": [
+    {
+     "n": 8,
+     "x": "In one game, White built the d5-e5-d6 chain:",
+     "steps": [
+      "After 2...dxc4, 4.Qa4+ 4...c6 5.Qxc4 gives White the pawn back with the better development.",
+      "7...Ne4 is a slight inaccuracy: it lost time. 7...e6 was the move and kept the balance.",
+      "10...Qc8 is the second inaccuracy; 10...g6 was better.",
+      "11...Bh3 and 12...Bxg2 13.Kxg2 give Black nothing and leave White the bishop pair.",
+      "12.e4, 13...e6, 14.d5 and 15.e5 build a chain that is hard to undermine.",
+      "16.d6 makes the chain permanent: after 16...Nxc3 17.bxc3 and 17...Bd8, Black is passive.",
+      "27.c4 fixes c5; 28.Nb3 and 30.Rxa3 win the a-file.",
+      "35.Bf2, 36.Rfa1 and 45.Kc4 start the long plan: the king walks to c6, and 45.Kc4 47.Kc6 win with the king."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Take the pawn back only if your queen is safe.",
+      "Count his inaccuracies before committing to a plan.",
+      "Build the chain with d5 and e5 while his king is still in the centre: a chain hard to undermine.",
+      "16.d6 makes the chain permanent.",
+      "Give up the bishop pair to get the chain if needed."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Fix his weak pawn, win the file, then walk the king to it.",
+      "Procedure: take the pawn back only if the queen is safe; count his inaccuracies before committing; fix the chain with d5 and e5 while his king is in the centre; give up the bishop pair to get the chain; fix his weak pawn, then walk the king to it.",
+      "Use when his pieces are behind his pawns and yours are active, when a pawn chain cannot be attacked by a pawn, and when his king has no counterplay on the other wing."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: a pawn chain is only strong if its base is safe.",
+      "If he can play c4 or f6 against it, the chain blocks your own pieces, and the space you gained becomes the target."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the bishop shut in by its own chain",
+   "pts": [
+    {
+     "n": 12,
+     "x": "In one game, a bishop was shut in by its own chain:",
+     "steps": [
+      "3.Nc3 Bb4 4.e3 0-0 5.Bd3 c5 6.Nf3 Nc6 7.0-0 Bxc3 8.bxc3 gave White the bishop pair and doubled pawns.",
+      "9.Nd2 was too passive; e4 was the move.",
+      "10.Nb3 e5 11.f4 e4 closed the centre: f4 shut the bishop in, and 12.Be2 left it inside its own pawn chain.",
+      "16.Kh2 Qh7 17.a4 Nf5 18.g3 a5 19.Rg1 Nh6 put the queen on h7 and the knight on h6.",
+      "22.d5 and 25...g5 gave Black the g-file (g5 opened it), and 26...Rg7 doubled the rooks.",
+      "44.Qh1+ 45.Rg1 Qxg1+ 46.Kxg1 Re1# ended the game."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Doubled pawns are only a weakness if the bishop pair is shut out.",
+      "Meet doubled pawns with e4, not a passive knight move.",
+      "Closing the centre with...e4 and f4 can shut a bishop inside its own pawn chain: a bishop inside its own chain is not a piece.",
+      "Do not let your bishop stay inside the pawn chain; keep the e4-type square open.",
+      "Push g5 to open the g-file for the rooks; an open file is worth more than a pawn."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Put the queen on h7 and the rook on g7; double the rooks on the g-file.",
+      "Finish with a queen offer on g1 when his king is on g1: a queen offer can mate.",
+      "Procedure: take on c3 only when the doubled pawns stay blockaded; meet doubled pawns with e4, not a passive knight move; do not let your bishop stay inside the chain; push g5 to open the g-file; queen on h7, rook on g7; finish with a queen offer on g1."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Use: you have doubled pawns — play e4; your bishop on d3 — keep the e4 square open; you have the g-file — double the rooks; enemy king on g1 — offer the queen on g1.",
+      "Limit: in that game 7...Bxc3 was fine, and the doubled pawns were not the fault. The fault was shutting in your own bishop and leaving the king exposed. Doubled pawns matter only if they can be attacked."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

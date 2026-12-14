@@ -51,8 +51,33 @@ def sentences(text):
     return [(a, b) for a, b in out if text[a:b].strip()]
 
 
+def line_sentences(text):
+    """sentences() for a point of the simple edition, which is written as lines: a lead line, then
+    bullets ("- ...") or steps ("1. ..."). Each line is split on its own, without its bullet mark.
+    A point without line breaks is split exactly as sentences() splits it."""
+    if '\n' not in text:
+        return sentences(text)
+    out, o = [], 0
+    for line in text.split('\n'):
+        mk = re.match(r'^(?:- |\d+\. )', line)
+        k = mk.end() if mk else 0
+        out += [(o + k + a, o + k + b) for a, b in sentences(line[k:])]
+        o += len(line) + 1
+    return out
+
+
 def chunks(text, limit=320):
-    """Group sentences into study chunks of about one screen line-block. Returns the end offsets."""
+    """Group sentences into study chunks of about one screen line-block. Returns the end offsets.
+    A simple-edition point (with line breaks) is cut only between lines, so a bullet is never split."""
+    if '\n' in text:
+        ends, cur_start, o = [], 0, 0
+        for line in text.split('\n'):
+            if o + len(line) - cur_start > limit and o > cur_start:
+                ends.append(o - 1)
+                cur_start = o
+            o += len(line) + 1
+        ends.append(len(text))
+        return ends
     ends, cur_start = [], 0
     for a, b in sentences(text):
         if b - cur_start > limit and a > cur_start:
@@ -87,7 +112,7 @@ def make_clozes(text, ends, pools, lesson_terms, tfreq, rnd):
     """One fill-the-blank question per study chunk: a key term, move, square or number hidden in one sentence.
     Rare course terms are preferred (they carry the idea), then moves, squares and numbers."""
     out = []
-    sents = sentences(text)
+    sents = line_sentences(text)
     starts = [0] + ends[:-1]
     for cs, ce in zip(starts, ends):
         cands = []
@@ -239,6 +264,45 @@ def parse_lesson(path, meta):
         sec['items'].append({'k': 'para', 'x': ln})
         i += 1
     return les
+
+
+def point_lines(p):
+    """One simple-edition point as the text the app shows: the lead line, then its bullets and steps."""
+    return '\n'.join(([p['x']] if p.get('x') else []) + ['- ' + b for b in p.get('sub', [])] + [f'{i}. {t}' for i, t in enumerate(p.get('steps', []), 1)])
+
+
+def apply_simple(les):
+    """Show the simple edition of the theory when the lesson has one (unified-course/simple/U###.json,
+    checked by unified-course/tools/verify_simple.py): short points in easy words, with no course references.
+    The original points stay in the lesson files; each new point keeps, out of sight, the ids and course
+    tags of the original points it covers ("from" and "tags")."""
+    f = SRC / 'simple' / f"{les['id']}.json"
+    if not f.exists():
+        return False
+    simple = json.loads(f.read_text())
+    tags = {it['id']: it['tags'] for s in les['secs'] for it in s['items'] if it['k'] == 'pt'}
+    frm = {}
+    for oid, ideas in simple.get('cover', {}).items():
+        for _idea, ns in ideas:
+            for n in (ns if isinstance(ns, list) else [ns]):
+                if n == 'ref':
+                    continue
+                frm.setdefault(n, [])
+                if oid not in frm[n]:
+                    frm[n].append(oid)
+    keep = [s for s in les['secs'] if s.get('auto')]  # the glossary table is not part of the rewrite
+    les['secs'] = keep + [{'h': sec['h'], 'items': [
+        {'k': 'pt', 'id': f"{les['id']}.p{p['n']}", 'n': p['n'], 'x': point_lines(p),
+         'tags': sorted({t for o in frm.get(p['n'], []) for t in tags.get(o, [])}), 'from': frm.get(p['n'], [])}
+        for p in sec['pts']]} for sec in simple['secs']]
+    if simple.get('mode') == 'summary':  # built from the owner's summary: every original point's course tags stay with the lesson
+        alltags = sorted({t for v in tags.values() for t in v})
+        for sec in les['secs']:
+            for it in sec['items']:
+                if it['k'] == 'pt' and not it['tags']:
+                    it['tags'] = alltags
+    les['simple'] = True
+    return True
 
 
 OVERRIDES = {k: v for k, v in json.loads((Path(__file__).parent / 'board_overrides.json').read_text()).items() if not k.startswith('_')}
@@ -414,6 +478,7 @@ def main():
     for U in order:
         meta = metas[U]
         les = parse_lesson(SRC / meta['path'], meta)
+        total['simple'] = total.get('simple', 0) + apply_simple(les)
         st = add_boards(les)
         lessons.append(les)
         total['board'] += st['board']

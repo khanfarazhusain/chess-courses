@@ -1,0 +1,56 @@
+{
+ "id": "U197",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The back rank and luft",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **back rank** is a promise of mate.",
+      "If your king is on the first rank behind three pawns and both rooks are gone from it, a single check on the rank is **mate**.",
+      "So before the rooks leave the first rank, give the king a square: **h3 (or g3)** for a castled king, h6/g6 for Black.",
+      "That is **luft**, the cheapest insurance move in chess.",
+      "One rook staying home is the other answer: with a rook on the first rank the check is met by a **capture**, and nothing has to be spent on a pawn move."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Rule of thumb: the move after you send the **second rook** off the first rank should be luft, or you should not send it.",
+      "**h3 before g3**: h3 keeps the light squares intact.",
+      "The move g3 weakens **f3 and h3 together**.",
+      "Luft fails if his bishop **controls the escape square**: pick the other pawn push.",
+      "The cost is real but small: h3 **weakens the pawns** in front of the king and uses a tempo."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "That is why you make it as part of a plan, not as a reflex.",
+      "The same motif works for you: his king on the eighth with **no luft** is the target of every rook and queen you own.",
+      "Look for the **luft move in his camp**:...h6/g6 weaknesses are what your rooks and queen aim at.",
+      "A pawn on h6 is a **hook for g4-g5**.",
+      "With queens off, the back rank matters less and **king activity** matters more."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Make luft only if a rook is **still on the board**.",
+      "In a rook ending, the king belongs **in front of the pawns** anyway; do not spend a tempo on luft that you will need for the race.",
+      "Limit: luft is not free and not always right: h3 can be the weakening move that loses a king-and-pawn ending.",
+      "In many endgames the king should be **walking to the centre** instead of hiding behind a pawn move.",
+      "Make luft when a back-rank mate is **actually possible**, not because a book said so."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

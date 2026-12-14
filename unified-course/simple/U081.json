@@ -1,0 +1,39 @@
+{
+  "id": "U081",
+  "secs": [
+    {"h": "The supported rook mate", "pts": [
+      {"n": 1, "x": "The rook checks and the bishop guards it: one piece checks, one supports.", "sub": [
+        "His king is short of squares: that drives the mate, so look for it when he is boxed.",
+        "Name the killer square beside his king and aim at it.",
+        "A queen sacrifice often comes first, to deflect his queen or rook.",
+        "No positional play is needed: when the mate is there, take it."
+      ]},
+      {"n": 2, "x": "A second pattern: the bishop and rook break in from the side.", "sub": [
+        "The bishop hits his queen: a threat that asks him a question.",
+        "The bishop goes to f6 and breaks the pawns round his king.",
+        "The rook comes to the h-file and checks from the side. His own pawn in front is a wall.",
+        "The pin is not real: a relative pin does not hold the piece.",
+        "Double the rooks if he defends: two beat one defender. No extra piece is needed; rook and bishop are enough."
+      ]},
+      {"n": 3, "x": "Use it when his king is on the edge or has moved its front pawns, his queen guards the mating square, rook and bishop work together, your bishop attacks his queen, a rook can reach the h-file, his defender is pinned, and he has no time to defend.", "steps": [
+        "Note his king's few squares and the pawns in front of him.",
+        "Find the mating square beside his king.",
+        "Count the guards on the mating square, then deflect its guard with a sacrifice.",
+        "Count his pawn moves: can a pawn move give his king a flight square?",
+        "Break the pawns with the bishop (watch for a bishop hitting his queen).",
+        "Bring the rook to the file; double rooks if he defends.",
+        "Check the guard on your rook and mate beside his king."
+      ]},
+      {"n": 4, "x": "Limits:", "sub": [
+        "The sacrifice is wasted if the guard is not really pulled away.",
+        "The attack fails if a pawn move gives his king a flight square."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U081.p1": [["rook checks, bishop guards; support mate", 1], ["king short of squares engine; look when boxed", 1], ["killer square beside, name and aim", 1], ["queen sac first deflecting queen or rook", 1], ["no positional play, take mate", 1]],
+    "U081.p2": [["bishop hits queen, threat asks question", 2], ["bishop f6 breaks pawns", 2], ["rook to h-file checks from side", 2], ["pawn in front wall, own pawn blocks", 2], ["pin not real, relative", 2], ["rooks double, two beat one", 2], ["no extra piece, rook and bishop enough", 2]],
+    "U081.p3": [["note few squares, find mating square beside king", 3], ["deflect guard with sac", 3], ["check guard on rook, mate with supported rook", 3], ["break pawns with bishop, rook to file, double if defends, mate beside king", 3], ["watch bishop hitting queen, pawns in front; count guards on rook's square", 3], ["use when edge or front pawns moved, queen guards, R+B together, bishop attacks queen, rook h-file, defender pinned, no time", 3]],
+    "U081.p4": [["sac wasted if guard not pulled; count guards first", [3, 4]], ["fails if pawn move gives flight square; count pawn moves first", [3, 4]]]
+  }
+}

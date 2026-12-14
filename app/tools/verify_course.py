@@ -88,6 +88,22 @@ def main():
         d = json.loads(jf.read_text())
         jl, jb = json_lines(d)
         ml, mb = md_lines(path)
+        if d.get('simple'):
+            # the theory of this lesson is shown in the simple edition: its points and section headings are
+            # checked against the lesson file by unified-course/tools/verify_simple.py; everything else is checked here
+            def drop_theory(lines):
+                out, inside = [], False
+                for x in lines:
+                    if x.startswith('## '):
+                        inside = x not in ('## Examples', '## Where each part comes from')
+                        if inside:
+                            continue
+                    if inside and not x.startswith('|'):
+                        continue
+                    out.append(x)
+                return out
+            ml, jl = drop_theory(ml), drop_theory(jl)
+            n['lessons in the simple edition'] += 1
         miss = collections.Counter(ml) - collections.Counter(jl)
         extra = collections.Counter(jl) - collections.Counter(ml)
         for x in miss:

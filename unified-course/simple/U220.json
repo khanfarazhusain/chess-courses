@@ -1,0 +1,398 @@
+{
+ "id": "U220",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "King and bishop against king is a draw",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A bishop and a king cannot mate a lone king; this is the baseline of all bishop endings.",
+      "Even if the defender helps, there is no win.",
+      "The corner is the only place the king can be forced, and the bishop covers one colour only: one bishop covers half the squares, never all of them.",
+      "When your clock is short, take the draw at once: bishop d7 is stalemate.",
+      "Knowing this saves games: a defender can give up material to leave the opponent with only a bishop."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Do not give up a piece for nothing; give it up when the result is a draw, and check the result before you trade into it.",
+      "A knight alone draws too, for the same reason: one piece is not enough to force the king into a corner and mate.",
+      "Learn the drawn positions as a list in your mind; they are the tablebase you carry with you.",
+      "Procedure: recognise the material, king and bishop against king.",
+      "Take the corner if you are defending, and stay there."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Offer the stalemate if you need the draw quickly.",
+      "The stalemate is the defender's last resource; king and bishop against king is a draw at once.",
+      "A drawn ending can be a good deal when you are worse.",
+      "Use: you are losing — look for the bishop-only draw.",
+      "You are winning — do not trade into it."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Your clock is short — take the stalemate.",
+      "You count an ending — one piece is not enough to mate.",
+      "Limit: the draw is not automatic when other pieces are on the board.",
+      "With a rook or a pawn for the stronger side, the bishop can be used to block and the result changes.",
+      "Judge the whole position, not the bishop."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The wrong-coloured bishop and the rook pawn",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "An outside passed pawn on the h-file needs the **right bishop** to evict the king from the corner.",
+      "Here the bishop is the **wrong colour** for h8: the king sits in the corner and cannot be moved.",
+      "King g6 is stalemate at once, and so is the same idea with the king on h6 (king g6 with the king on h8 is stalemate, not a win).",
+      "Be careful, but the care does not help.",
+      "Even many extra pawns do not change it; extra pawns on the h-file do not help."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "There is no way to serve the **eviction notice**.",
+      "This is one of the standard drawn positions; learn it as a picture.",
+      "A defender can aim for it: give up material to leave a bishop and a rook pawn of the wrong colour.",
+      "As the defender head for that corner at once; it is the defender's best square on the whole board.",
+      "Procedure: note the colour of your bishop and the colour of the corner."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "If they differ and his king is in the corner, stop looking for a win.",
+      "Avoid the stalemate squares, and take the draw.",
+      "Check the draw before you trade anything else away.",
+      "The bishop must control the corner square, or the king stays.",
+      "Use: you defend a pawn down — aim for the wrong-coloured bishop."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "You have a rook pawn — check your bishop colour before the trade.",
+      "You are winning — keep the right bishop, or the right pawn.",
+      "You see the king in the corner — count the squares before you push.",
+      "Limit: the draw is only for rook pawns.",
+      "With a pawn on the b- or g-file the king can be evicted by force, and the same bishop wins."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The file of the pawn is what matters."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Cut off the corner: the wrong bishop can still win",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The wrong-coloured bishop draws only if his king reaches the corner; cut the corner off and the same position is won.",
+      "King d6 is the winning move: it takes the corner away before the black king arrives and blocks the road to f8 and h8.",
+      "Then h6, and the king cannot go to f8 and then h8 as it wants.",
+      "The pawn runs to h7 and the king is mated in the corner; the mate comes with queen h8 on the corner square.",
+      "A pawn on h6 with the king ahead of it wins."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "So the rule is conditional: bishop colour matters, and so does the king's road; the bishop colour alone does not decide the result.",
+      "Count the king's moves to the corner before you call the position drawn.",
+      "Procedure: find the corner and the road his king needs to reach it.",
+      "Take a square on that road with your king.",
+      "Push the pawn while his king is still outside."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Queen on the eighth rank, and mate in the corner.",
+      "As the defender, take the road before the pawn moves.",
+      "Use: you have the wrong bishop — check the king's road first.",
+      "His king is far — push the pawn.",
+      "You defend — run for the corner at once."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "You count the ending — count the king's moves, not just the pieces.",
+      "Limit: with the black king already on h8 the same moves win nothing: that is the wrong-coloured bishop draw above.",
+      "Here the black king was on e8 and White moved first, and one tempo decided the result."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The right bishop evicts the king: bishop e5 check, then h7",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "With the right bishop, the corner is not a **fortress**: the king can be told to leave.",
+      "Walk the king up first: king f5, king g4, king g5.",
+      "Take the squares before the pawn moves; the king takes g5 and g6, the pawn follows.",
+      "Push h6 when his king is on g8, and the king is forced to h8.",
+      "**Bishop e5 check** is the eviction notice, and he must leave the corner; bishop e5 is the checking square here."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Then h7 and the pawn queens; bishop e5 and h7 are the two moves to remember.",
+      "Queen h7 would be stalemate; a check is not stalemate, a bare pawn push can be, so the order matters.",
+      "Check first, then push; do not push h7 before the check.",
+      "Procedure: note that your bishop controls the corner square.",
+      "Take the squares in front of the pawn with your king."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Push the pawn to the sixth rank.",
+      "Give the check that drives his king out of the corner.",
+      "Push the pawn and queen.",
+      "Use: you have the right bishop — force the king out of the corner.",
+      "Your pawn is on h5 — take g5 and g6 first."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "You see the stalemate — check instead.",
+      "You defend — the corner holds only against the wrong bishop.",
+      "Limit: the check works only when the bishop covers the square the king leaves.",
+      "With the bishop on another diagonal the check does nothing and the king stays.",
+      "Here the bishop controlled e5 and c7, so the king had to go to g8."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A bishop on the long diagonal holds the pawn: a draw",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Not every bishop and pawn ending is won.",
+      "Here the bishop stops the pawn and the black king is close enough to help.",
+      "King f5 does nothing: whenever the pawn steps to e7, his bishop takes it; the pawn on e7 is lost if the bishop can take it.",
+      "You cannot win with a lone bishop after that: king and bishop against king is a draw.",
+      "His king can also come to e8 and sit in front of the pawn; his king in front is worth more than your extra bishop."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The result is a draw, but this is a question of the exact configuration, not a general rule.",
+      "Learn the shape: his bishop on the **long diagonal**, his king in the way, no win.",
+      "A bishop on the long diagonal holds the pawn back; do not force the pawn, that is how the draw comes.",
+      "Procedure: find his bishop's diagonal and where it can be driven off.",
+      "If it cannot be driven off, look for another plan."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "If no plan exists, take the draw.",
+      "As the defender, put the bishop on the long diagonal and keep the king near the pawn.",
+      "Use: you are winning with a bishop and pawn — check his bishop's diagonal.",
+      "His king is near the pawn — expect a draw.",
+      "You defend — put the bishop on the diagonal of the pawn."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "You count the ending — one diagonal can be enough.",
+      "Limit: the same material wins when his bishop is on another diagonal and his king is far: see the eviction with a same-coloured bishop below.",
+      "The difference is not the material but the squares the pieces control."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Evicting his bishop with a same-coloured bishop",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "When the bishops are on the same colour, you can **evict** his bishop from the diagonal; that is the whole method, and same-coloured bishops allow the eviction.",
+      "Bishop g5 serves the notice: the white king supports the square, so he cannot take, and the bishop must move or be taken.",
+      "If he takes your bishop, you queen at once and win.",
+      "After he leaves the diagonal, bishop f8 covers the promotion square; it covers e7 and g7, that is the point, and the pawn goes through."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "If he comes back to the diagonal, evict him again with bishop g7.",
+      "With a light-squared bishop of his, the same plan does not work: the colours must match.",
+      "Procedure: note the colour of both bishops.",
+      "Put your bishop where his must move or be taken.",
+      "Take the diagonal he leaves with your bishop."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Cover the promotion square with the bishop.",
+      "Push the pawn, and repeat the eviction if he returns.",
+      "Use: you have a pawn on the sixth and a bishop — evict his bishop.",
+      "His bishop blocks the promotion square — drive it off.",
+      "You defend — keep your bishop on the other colour if you can."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "You calculate — check the bishop colour first.",
+      "Limit: the method fails against an opposite-coloured bishop, because your bishop cannot reach the square that evicts his.",
+      "This is the key condition, and it cannot be worked around."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king and bishop as team partners: an exact draw",
+   "pts": [
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "This position is a draw, but only with exact moves: one careless square and the eviction with a same-coloured bishop works.",
+      "King d5 is the only drawing move: it looks after the f6 square (the eviction square) and keeps the bishop's eviction from working.",
+      "King e4 is the complementary move in the other line: the king covers the squares the bishop cannot.",
+      "The king and bishop must cover different squares, never the same one; that is being **team partners**."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "If the black king goes to the wrong side, bishop e7, bishop h4 and bishop f6 evict the bishop and the pawn wins.",
+      "The same material is a win or a draw depending on one king square; one wrong king move turns the draw into a loss.",
+      "The pawn cannot move while the bishop watches it.",
+      "Procedure: find the square his bishop needs for the eviction.",
+      "Take it with your king, not with the bishop."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Keep the bishop on the diagonal of the pawn.",
+      "If his king takes a square from your bishop, use your king instead.",
+      "Hold the same squares until the draw is agreed.",
+      "Use: you defend — take the eviction square with your king.",
+      "You see his bishop coming to g5 — take f6 first."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "You are winning — force his king to the wrong side.",
+      "You count the ending — check the king's square before the material.",
+      "Limit: the draw needs the right position.",
+      "With the black king on c6 instead of c5 or d5, the eviction works and the pawn wins.",
+      "There is no general rule here, only the exact squares."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king's first move decides: king g8 wins, king e8 draws",
+   "pts": [
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "The king's first move decides this position: **king g8 wins** and king e8 only draws (king g8, not king e8).",
+      "You cannot queen at once, as his bishop takes the pawn; the bishop must be evicted first.",
+      "The eviction is a long job: bishop d8, bishop h6, bishop f8, and then bishop e7, each move taking a diagonal from him.",
+      "It takes three or four bishop moves.",
+      "With the king on g8 the white king also stops his king reaching a good square; that is the difference."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "With the king on e8 his bishop has a square to hold, and the draw stands; the **short diagonal** is where the draw hides.",
+      "The king must not block the pawn's own bishop.",
+      "Some positions cannot be calculated from scratch: the idea must be known.",
+      "Procedure: put the king on the side that takes squares from his king.",
+      "Drive his bishop off the promotion diagonal with yours."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Take the long diagonal with your bishop.",
+      "Cover the promotion square and push the pawn.",
+      "Check the short diagonal; that is where his bishop will try to hold.",
+      "Use: you have bishop and pawn on the seventh — choose the king square first.",
+      "His bishop blocks — evict it step by step."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "You defend — find the short diagonal and hold it.",
+      "You count the ending — one king move can change the result.",
+      "Limit: this is a special position.",
+      "With the pawn on another file or the king on a different square the same idea does not work, and so.",
+      "Do not generalise from one diagram."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

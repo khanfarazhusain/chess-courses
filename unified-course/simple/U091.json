@@ -1,0 +1,49 @@
+{
+ "id": "U091",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The staircase",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A diagonal is a staircase: the king can climb one step or go down one, and several staircases cross the board, so at every moment he is choosing which ladder to be on (the rook version works on ranks).",
+      "The queen always walks beside the ladder, never on it: she takes the square that pushes him one step up or down and follows him rung by rung.",
+      "The escort is a bishop on the other colour from the ladder: a light-square staircase means queen and bishop work the dark squares."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The hole in the net is the **knight's jump**: the queen does not control the squares a knight's move from her, so the last-rung mate needs those squares occupied by his own pieces.",
+      "The technique is a chase, not a combination: check, he steps, check again, until the last rung where the bishop and his own pieces complete the box.",
+      "The bishop can deliver the mate itself: with the diagonal clear and the king on the right square the bishop is the hunter and the queen's last check only the door."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "When a piece blocks the queen's connection with the bishop, the first move is a sacrifice to clear the diagonal, a knight or rook given so the two meet.",
+      "Procedure: look for the pair first, queen and bishop on the same **colour complex** with his king on the other; that is the whole precondition.",
+      "Before the chase list the squares a knight's jump from your queen: if empty he has an escape, if his own pieces fill them the ladder is a cage."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Start with the check that costs him the most, driving him onto the ladder rather than across it.",
+      "Rehearse the geometry, a counting exercise in diagonals worth learning cold because most club players do not know it.",
+      "Limit: a ladder with a free knight-jump square is no mate, he steps off the staircase and you gave checks for nothing.",
+      "The queen must never be takeable on the rung she occupies."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

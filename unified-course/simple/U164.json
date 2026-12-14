@@ -1,0 +1,51 @@
+{
+ "id": "U164",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Pawn islands",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**A pawn island** is a group of your pawns separated from the others by at least one file with no pawn of yours on it.",
+      "Count islands: fewer is better.",
+      "Islands are weaker than chains because they cannot help each other.",
+      "In a single chain (e.g. e3-f2-g2-h2, or a2-b3) each pawn defends its neighbour, so one defended pawn protects the whole group and you have a free hand — \"the pawns take care of themselves\"."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "With many islands, every group and every isolated/doubled pawn needs a **piece** to look after it, so your pieces become passive while the opponent's roam.",
+      "Maximum is four islands (one per pair of files); the starting position has one.",
+      "Consequences of having more islands than the opponent: your weaknesses are numerous and any one can be attacked (in one example: the e7 pawn, the d5 pawn, the doubled f7/f6 pawns).",
+      "Consequences: the opponent gets open and half-open files between your islands to work on, and can attack with rooks on several files while you defend."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Recapture toward the centre for exactly this reason: taking with the pawn away from the centre can turn two islands into three and isolate a pawn on an open file.",
+      "Prefer one long chain to several groups; let pawns defend each other and keep pieces for active play.",
+      "Against an opponent with many islands, do not rush: put a rook on the open file next to an isolated pawn, then double rooks.",
+      "The pawn cannot be defended by a pawn, so pieces must rescue it and become passive."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Limit: island number is a proxy, not the point; the real question is: can my pawns defend themselves?",
+      "A position with one more island but a healthy, self-supporting structure beats one with fewer islands and a pawn that needs pieces to survive.",
+      "A misplaced pawn (e.g. an advanced, unsupported a-pawn) can be worse than an extra island, because the opponent gets a second, separate target."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

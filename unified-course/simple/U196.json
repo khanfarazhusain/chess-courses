@@ -1,0 +1,272 @@
+{
+ "id": "U196",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Defending an inferior position",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Inferior positions are saved all the time**.",
+      "The defender's job is not to find the equalising move; it is to make the win **as hard as possible**.",
+      "That means **obstacles, not hopes**: keep your pieces active, refuse the trades that help him, and give him problems to solve instead of moves to play.",
+      "**Prolong the defence**: every extra move is a chance for an error, and every extra decision is a chance for a wrong one.",
+      "Do not count on the error; simply keep **setting the problems**."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Give him **one problem at a time**: defence is easier when only one weakness can be attacked.",
+      "The tools are concrete: **counterplay** with your own passed pawn.",
+      "A **blockade** on the right colour.",
+      "An **active rook** over a passive one.",
+      "**Keeping the rooks on** when he wants them off."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Activity is the defender's currency**: a passive defence loses without errors, an active one demands errors.",
+      "**Never resign** a position with a resource in it: if there is a fortress, a stalemate trick or a perpetual, the game is not over.",
+      "The **fortress band**: from -1.5 to -3.0 in an endgame, stop playing normally and steer straight for a known fortress.",
+      "Known fortresses include the **wrong rook pawn**, **opposite-coloured blockades**, and **rook and pawn against queen**."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Below -3.0 the fortress is usually gone and **chaos is the only currency**.",
+      "First question when worse: what is his **winning plan**, and which piece does it need?",
+      "Attack that piece's squares, **not his pawns**.",
+      "Second question: which of my pieces is **doing nothing**?",
+      "A defender with a spectator loses; put the spectator to work on the **blockade** or the counterattack."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Trade the pieces that attack, keep the pieces that defend**: the opposite of the attacker's rule.",
+      "**Play the position, not the score**: \"I am worse\" is not a move, and neither is \"he might blunder\".",
+      "Limit: a long defence is not the same as a **passive** one.",
+      "Sitting still and waiting is how \"saved all the time\" becomes \"lost slowly\".",
+      "There is a point where prolonging is pointless: when the win is a **technique** you could not stop with any move, the honest move is to resign rather than shuffle."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Defence by counterattack: a game",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "White has the **dark-square bishop** without a counterpart, a battery and pressure on g7; Black is under pressure.",
+      "**22...Nc5**, a counterattack on e4, was better than the game move 22...fxe6.",
+      "22...fxe6 23.Rxe6 deflects the queen, and 23...Qf8 24.Ng5 is inaccurate.",
+      "**24.Rf1 kept the pressure** (24.Rf1 kept White's advantage; 24.Ng5 gave Black the game).",
+      "24...Nxf1 25.Qc2 was the **losing move**."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**25.Qd3 alone kept White equal** (25.Qd3 was the only move; 25.Qc2 lost).",
+      "25...Nf6 and 26...Rd7 make the **fork square behind his pieces** real.",
+      "27.Nxh7 fails against 28...Qg8 and 29...Re6.",
+      "**30...Qa8** brings the queen to the attack (the queen goes near his king).",
+      "31.Rxh7+ Kg8 32...Qh1 33...Qh2+ 34...Qxc2 win the queen."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Procedure: count what his bishop attacks **before you defend**.",
+      "Procedure: look for the counterattack on the pawn his pieces left.",
+      "Procedure: defend with the move that **also brings a piece to the attack**.",
+      "Procedure: keep the knight where the **pin can still work**.",
+      "Procedure: watch the fork square behind his pieces."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Use it when his bishop has **no counterpart** and your king is the target.",
+      "Use it when his attack has **one idea** and you can meet it with a counterattack.",
+      "Use it when his pieces **block each other** on the last rank.",
+      "Limit: defence by counterattack is wrong if it **ignores his threat**.",
+      "If he has a mate in one, the queen on a8 does not help."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The safest move is the one that **stops the mate**."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Botvinnik system, opposite-side castling",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "3.Nc3 4.Nf3 5.Bg5 and 4...c6 build the **solid triangle** of the Botvinnik system.",
+      "5...dxc4 is not greed: it **grips the light squares** and prepares b5 and Bb7; it is multi-purpose, not greedy.",
+      "5.Bg5 5...dxc4 6.e4 6...b5 7.e5 7...h6 8.Bh4 8...g5 is the Botvinnik system.",
+      "The pawn on **c4 is worth keeping** here.",
+      "7.e5 7...h6 8.Bh4 8...g5 9.Nxg5 9...hxg5 10.Bxg5 10...Nbd7 is well-trodden ground."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "It gives White the pawn back; Black's play is a **gambit, not a loss**.",
+      "In one game, 11.exf6 11...Bb7 gives Black the **bishop pair** and White the extra pawn.",
+      "12.Be2 12...Qb6 and 13...O-O-O make the **opposite-side castling** game with the h-file open.",
+      "16...b4 17...c5 18...Qc7 19...Ne5 put the knight on e5 and the rooks on the h-file.",
+      "19...Ne5 uses the **pin on the d4 pawn**."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "21...Rxd4 24...Rxg2+ 26...Rgxg3 and 30...Rg2+ win material, and White resigned.",
+      "24...Rxg2+ starts the finish.",
+      "In another game, 11.Qf3 was an **inaccuracy**.",
+      "11.exf6 11...Bb7 12.g3 was the topical move; 11.Qf3 left Black clearly better.",
+      "12...Qb6 13.Qe3 13...O-O-O 14.O-O-O 14...Qa5 puts the queen on a5 against a king that castled long."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "15...Nb6 16.h4 16...b4 17.Ne4 17...c5 use the light squares.",
+      "18...c3 takes the c4 square from the knight (before 19...Bd5 comes).",
+      "19...Bd5 20.a3 20...Na4 and 22...Nxc5 take the knight that held the position.",
+      "20...Na4 hits **c5 and b2** at the same time.",
+      "24...Qb6+ drives the king to c1."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "26...Nxd3 27...Bb3+ 28...Qd2+ 30...Bc4 win material by force.",
+      "31...Rxd3+ ends the game.",
+      "29...cxd2+ keeps the bishop on b3 working after the queens come off.",
+      "Procedure: grip the light squares with **dxc4 and b5**.",
+      "Procedure: take on g5 and use the **open h-file**."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Procedure: castle long, **opposite** to his king.",
+      "Procedure: bring the knight to e5 and the rooks to h2.",
+      "Procedure: trade queens when the rooks do the work.",
+      "Procedure: keep the pawn on c4 and let him take on g5.",
+      "Procedure: castle long, opposite his king."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Procedure: start the attack with the queen on a5, aimed at a2 and b4.",
+      "Procedure: use the light squares with **Bd5 and Na4**.",
+      "Procedure: deflect the queen, then win the loose piece.",
+      "Use it when his king castles short and yours goes long.",
+      "Use it when the h-file opens after the g5 pawn."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Use it when his queen must guard h2 and c5 at once.",
+      "Use it when his king castles long and his queen-side pawns have moved.",
+      "Use it when his knight must guard c5 and e4 at once.",
+      "Use it when your bishop can reach b3 and d5.",
+      "Limit: the opposite-side castling attack **needs the queens on the board**."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "If he can trade them in time and keep his extra pawn, the open file helps him, not you.",
+      "Limit: the queen-side attack works only while his king stays there.",
+      "If he keeps the king on e1 and trades the light bishop, the b-file leads to nothing and the pawn on c4 stays a weakness."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The agenda: resilience when worse",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The **agenda** is the plan you can still play when worse.",
+      "**Over-protect the sensitive square** before it is attacked.",
+      "A quiet king move can be the **best move**.",
+      "**Count every threat** before choosing the defence.",
+      "**Sidestep the trap**, do not disarm it."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Resilience is a technique**: one accurate defence can start a counterattack.",
+      "When you are worse, write down your **two assets** before you move: which file, which pawn, which weak square of his.",
+      "Everything else is waiting.",
+      "Defend the sensitive square with the piece that has **no other job**.",
+      "Do it **one move before** he attacks it rather than one move after."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Before a defensive move, list his **three threats** and check that your move answers all of them.",
+      "If it answers two, look again.",
+      "When he sets a trap with a pawn, do not try to prove it wrong; play the move that makes the trap **irrelevant** and keep your structure.",
+      "Over-protection **costs time**, and the games show it failing both ways.",
+      "In the Gagunashvili game White's defensive idea (Bishop h4 check instead of Ng4) helped Black blockade the pawn and lost the initiative."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "In the Abusdal game Black's...b6, a defensive move that kept the file closed, was the **huge mistake**.",
+      "It **removed the last guard** of the squares White needed.",
+      "Defence that only defends is how a better position becomes a lost one.",
+      "The iron hat works because the player wearing it is still looking for the moment to **counterattack**."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}
