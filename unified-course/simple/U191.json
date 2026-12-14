@@ -147,17 +147,17 @@
       "On the defending side, put the king on a file he is not attacking.",
       "Find the knight that can reach the attacking wing in two moves.",
       "The race is only a race if both attacks are real.",
-      "A slow attacking plan can be punished at once."
+      "A slow attacking plan can be punished at once: in one game Black's plan with ...Nb4 was slow, and the punishment was immediate."
      ]
     },
     {
      "n": 14,
      "x": "",
      "sub": [
-      "The same slow-move mistake can happen in different positions.",
+      "The same slow-move mistake can happen in different positions: in another game ...a6 was the same mistake.",
       "The attacking side has the harder job.",
-      "A wrong-time fxe4 or g4 can let the defender counter with queen and rook checks that turn the race round.",
-      "A faster defensive rook move can leave the defender better.",
+      "In that game, after fxe4 or g4 at the wrong moment, Black's ...Qxa2+ and ...Rxa2 turn the race round.",
+      "There ...Ra6 or ...Rb7, instead of the slow move, would have left Black better.",
       "Opposite castling does not guarantee an attack; it guarantees that whoever is slower gets mated."
      ]
     }

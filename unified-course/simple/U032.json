@@ -159,8 +159,7 @@
       "The rook check on f8 and bishop check on b5 changed nothing (queen still pinned, king stepped back). Drop such checks at once.",
       "The bishop check on h5 forced g6, and that pawn move took away the queen's defender: a pawn that must move can give up a square.",
       "The bishop took the pawn, the rook checked on f7, and the queen mated on d8: the impossible move won.",
-      "One forced reply is enough to repair a line.",
-      "Board note: the board stored for puzzle 707 belongs to puzzle 704, where this line mates; Example 1 uses that position."
+      "One forced reply is enough to repair a line."
      ]
     }
    ]

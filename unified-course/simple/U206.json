@@ -62,7 +62,7 @@
      "n": 6,
      "x": "",
      "sub": [
-      "Practical model: in a 2022 game against GM Kozlowski, a knight ending, both kings immediately went central.",
+      "Practical model: in a 2022 game against GM Kozlowski, a knight ending, both kings immediately went central (Kf7-e6 against Kf2-e3).",
       "The king went as far as it could, was stopped by the enemy knight's blockade, and then the work was to improve the pieces and prepare to advance again.",
       "Push it forward until something stops it, a blockading knight or a pawn wall, then pause, improve everything else, then break through.",
       "A king that is one step further forward wins endgames that a passive king only draws."
@@ -252,10 +252,10 @@
      "n": 23,
      "x": "",
      "sub": [
-      "The king took a7 at move 34, c6 at move 38 and d5 at move 40.",
+      "Every pawn the king takes removes a defender: 30.Ke5 Bxd3 31.cxd3 Rxh4 32.Kd6, then the king took a7 at move 34, c6 at move 38 and d5 at move 40.",
       "When you are a pawn down with no queens, take pawns with the king instead of trading pieces for them.",
       "A lone rook checks only while the king has no shelter.",
-      "The checks stopped once the king reached c7.",
+      "44...Rf5+ 45.Kc6 Rf6+ 46.Kc7, and the checks stopped once the king reached c7.",
       "Count the squares the king can walk to before you count the checks he must answer."
      ]
     },

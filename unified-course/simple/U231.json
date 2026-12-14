@@ -21,7 +21,8 @@
      "x": "",
      "sub": [
       "Learn the pattern (f6/Rxg7/Bh6) so the practical move is also the natural one.",
-      "**Limit:** practicality is not permission to be careless; on a slower clock the same practical move can be answered correctly and lead to a long defence — the source says the game would have differed on a slower clock.",
+      "**Limit:** practicality is not permission to be careless.",
+      "In a classical game the same Rf3 would be met by the correct 15...exf5 16.exf5 Nxf3 17.gxf3 and a long defence; on a slower clock the game would have gone differently.",
       "Slow games allow depth: more moves, more patterns, better quality.",
       "Fast games allow short calculations and intuition."
      ]
@@ -86,10 +87,10 @@
      "n": 8,
      "x": "",
      "sub": [
-      "Two checks existed and the first already won: a knight check leaving the rook pinned and the position won.",
-      "The second check was tested anyway because a **faster mate** is worth the time: it took a pawn and the recapture opened the h-file.",
+      "Two checks existed and the first already won: the knight check on f2 left the rook pinned and the position won.",
+      "The second check was tested anyway because a **faster mate** is worth the time: the knight check on g3 took a pawn, and the pawn recapture opened the h-file.",
       "Lesson: a pawn recapture can open a file — look at the file it opens.",
-      "The follow-up forced a take and mate, so the win was shorter.",
+      "The rook check on h8 then forced the knight to take, and the rook took back with mate: the win was shorter.",
       "A winning move is not the end; a winning position is not the end of the search."
      ]
     },
@@ -120,11 +121,17 @@
      "x": "",
      "sub": [
       "**Limit:** looking for a faster mate on every move costs time and can lose the game on the clock.",
+      "Here the line found mates at once.",
       "In blitz the first win is usually the right move."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "compare the two by the number of moves",
+   10
+  ]
+ ]
 }

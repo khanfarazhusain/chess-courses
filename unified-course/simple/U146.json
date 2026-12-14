@@ -65,7 +65,7 @@
       "The definition is a count: three **holes** of the same colour in a row make a **weak colour complex**.",
       "One hole is a target; three in a line is a system.",
       "Near his king it is a mating network: the squares he can never cover with pawns are exactly the squares your bishop of that colour and your queen use.",
-      "The lecture mates with two minor pieces from three such squares."
+      "Two minor pieces can give mate from three such squares."
      ]
     },
     {
@@ -73,7 +73,7 @@
      "x": "",
      "sub": [
       "On the far flank it is a positional plan: the same holes give your rooks a way in, your knight a home, and his pawns on that colour become permanently weak.",
-      "The lecture takes the queenside that way, then reaches the seventh rank.",
+      "You can take the queenside that way, then reach the seventh rank.",
       "The method is the same in both cases: put every piece that travels on that colour onto it — bishop, queen, knight to the hole — and attack what stands on that colour.",
       "Keep the order straight: if mate is available, mate is the move."
      ]
@@ -82,7 +82,7 @@
      "n": 8,
      "x": "",
      "sub": [
-      "A fork winning the queen and says the mate was better, the queen-chase having blinded him for a move.",
+      "Example: a fork won the queen, but the mate was better; chasing the queen blinded him for a move.",
       "Prevention: every pawn move leaves squares of the other colour behind it, and a chain of such moves is a colour-complex weakness you have given away.",
       "Missing bishop, weak complex: once his dark-squared bishop is gone, every unguarded dark square near his king is a road.",
       "Put your pawns on the colour your bishop does not cover.",
@@ -192,7 +192,7 @@
      "n": 18,
      "x": "",
      "sub": [
-      "The trade worked in the lesson because Black's bishop was the one piece that could have defended the squares White wanted, and Black had no bishop to replace it."
+      "In one game the trade worked because Black's bishop was the one piece that could have defended the squares White wanted, and Black had no bishop to replace it."
      ]
     }
    ]
@@ -233,7 +233,7 @@
      "n": 22,
      "x": "",
      "sub": [
-      "In the lesson's game the plan worked because Black's knight on b8 never moved and his dark-squared bishop was exchanged on d4.",
+      "In one game the plan worked because Black's knight on b8 never moved and his dark-squared bishop was exchanged on d4.",
       "With the bishop kept and the knight developed, the same sacrifice would have been an extra pawn for Black."
      ]
     }
@@ -270,6 +270,18 @@
      "sub": [
       "The push is only a concession when nothing of yours can use d5 or f5."
      ]
+    },
+    {
+     "n": 26,
+     "x": "In one game, the light squares were handed over:",
+     "steps": [
+      "12...e5 and 13...e4 close the centre and leave d5 and f5 to White's pieces.",
+      "14.Ng5 and 15.Nd5 put a knight on the hole that the e4 pawn can never attack.",
+      "16...Bxh2+ 17.Kh1 wins the h2 pawn, but the bishop on e5 now has only f5 to go to.",
+      "18...Bf5 puts the bishop on a square that the c4 bishop and the h5 queen both attack.",
+      "19.Nxf7 Rxf7 draws the rook away from f8, so nothing guards f5 any more.",
+      "21.Bxe5 covers g7 and h8, and 22.Rd8 is mate."
+     ]
     }
    ]
   },
@@ -277,7 +289,7 @@
    "h": "A game: the dark-square plan with queen and knight",
    "pts": [
     {
-     "n": 26,
+     "n": 27,
      "x": "",
      "sub": [
       "A pawn move that takes a light square weakens the dark squares beside it, so the dark squares are where you hit back.",
@@ -286,7 +298,7 @@
      ]
     },
     {
-     "n": 27,
+     "n": 28,
      "x": "",
      "sub": [
       "Queen and knight work as a pair: the knight takes the flight squares and the queen takes the line to the king.",
@@ -296,18 +308,19 @@
      ]
     },
     {
-     "n": 28,
+     "n": 29,
      "x": "",
      "sub": [
       "Bring the knight to d3 or e4, where it works with the queen; a knight on f2 gives check and wins the exchange when the rook must take it.",
       "When your knight can reach d3 with the queen on e3 or g3, play it.",
       "A plan is judged by the king, not by the pawn count: Black stood a pawn down here and won.",
       "When you are a pawn down with an attack, count his checks, not your pawns.",
-      "Count his checks before you take a pawn or a piece."
+      "Count his checks before you take a pawn or a piece.",
+      "Example: White's 30.Bxf7+ is answered by 30...Rxf7, and the tactic ends."
      ]
     },
     {
-     "n": 29,
+     "n": 30,
      "x": "",
      "sub": [
       "Judge his defence: a blockade of your pawn is stronger than a capture.",
@@ -322,32 +335,44 @@
    "h": "A game: a light-square campaign",
    "pts": [
     {
-     "n": 30,
+     "n": 31,
      "x": "",
      "sub": [
       "Black's pawns stand on dark squares, so the light squares next to them are the targets; the bishop on b7 is the other light-square piece to attack.",
       "Find the colour of the squares his pawns do not cover; put your bishop on the long diagonal of that colour.",
       "Bh3 starts the campaign: it hits d7, discourages...f5, and x-rays d7 through the knight: probe the pawns in front of his pieces.",
-      "Take the defender first, then the pawn behind it: Bxd7 wins the defender of e5, and dxe5 wins the rook in the lesson's line."
-     ]
-    },
-    {
-     "n": 31,
-     "x": "",
-     "sub": [
-      "Add pressure with every piece on the same squares.",
-      "D5 closes the centre because...f5 has been ruled out: close the centre when his break is gone, and the bishop on h3 then has no counterpart.",
-      "The tactics come from the same squares: pieces pile on f5, the deflection on e5 wins the rook, and the pawn promotes.",
-      "Use: when his pawns stand on one colour.",
-      "Use: when his bishop is the only piece on the other colour."
+      "Take the defender first, then the pawn behind it: Bxd7 wins the defender of e5, and dxe5 wins the rook."
      ]
     },
     {
      "n": 32,
      "x": "",
      "sub": [
+      "Add pressure with every piece on the same squares.",
+      "19.d5 closes the centre because...f5 has been ruled out: close the centre when his break is gone, and the bishop on h3 then has no counterpart.",
+      "The tactics come from the same squares: pieces pile on f5, the deflection on e5 wins the rook, and the pawn promotes.",
+      "Use: when his pawns stand on one colour.",
+      "Use: when his bishop is the only piece on the other colour."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
       "Use: when his break is gone and the centre can close.",
       "Limit: a light-square campaign needs a target on the light squares; if his pawns are on light squares and his bishop covers the diagonal, the probing move is a lost tempo, and the plan must wait for a pawn move."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "In one game, the light-square campaign went like this:",
+     "steps": [
+      "16.Bh3 starts it: it hits d7, stops ...f5 and x-rays d7 through the knight.",
+      "If Black plays ...Ng7, 17.Bxd7 wins: the bishop takes the defender of e5, and dxe5 wins the rook.",
+      "18.Nh4 and 22.Rd2 add pressure on the same squares.",
+      "19.d5 is safe once ...f5 is gone, and it closes the centre.",
+      "24.Qh5 puts three pieces on f5, and 25.Nf5 follows.",
+      "28.Rxe5 deflects the queen, and 32.c8=Q ends the game."
      ]
     }
    ]
@@ -356,7 +381,7 @@
    "h": "BxN as a trade of colours",
    "pts": [
     {
-     "n": 33,
+     "n": 35,
      "x": "",
      "sub": [
       "BxN is a trade of colours: his bishop for your knight, and one colour becomes yours.",
@@ -367,7 +392,7 @@
      ]
     },
     {
-     "n": 34,
+     "n": 36,
      "x": "",
      "sub": [
       "Name the squares before the trade, or the trade is decoration: before Bxf6 or Bxc6, say which colour you buy and which two squares you will occupy within five moves; if you cannot name them, do not trade.",
@@ -376,7 +401,7 @@
      ]
     },
     {
-     "n": 35,
+     "n": 37,
      "x": "",
      "sub": [
       "Count pawns, not pieces, when you judge the trade: three pawns on one colour with a bishop of that colour gone is the position you want.",
@@ -385,10 +410,10 @@
      ]
     },
     {
-     "n": 36,
+     "n": 38,
      "x": "",
      "sub": [
-      "The same trade fails from the other side: in the Perez game the bishop doing the taking was the only defender of the colour Black needed."
+      "The same trade fails from the other side: in one game the bishop doing the taking was the only defender of the colour Black needed."
      ]
     }
    ]
@@ -397,7 +422,7 @@
    "h": "A colour complex as a campaign",
    "pts": [
     {
-     "n": 37,
+     "n": 39,
      "x": "",
      "sub": [
       "A **colour complex** is one colour's set of squares; trade influence on it.",
@@ -408,7 +433,7 @@
      ]
     },
     {
-     "n": 38,
+     "n": 40,
      "x": "",
      "sub": [
       "The bishop takes the square the knight cannot defend.",
@@ -419,15 +444,20 @@
      ]
     },
     {
-     "n": 39,
+     "n": 41,
      "x": "",
      "sub": [
       "Limit: a colour trade without a target is just a weakness.",
-      "The concession only pays when the other side has something to lose on it: in the lesson's case the d6 pawn never became the subject, so the position stayed level."
+      "The concession only pays when the other side has something to lose on it: in one game 12...e5 13.Nde2 Nbd7 14.g4 kept the position level, because Black never let the d6 pawn become the target."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "the lecture calls it a decoy.",
+   11
+  ]
+ ]
 }

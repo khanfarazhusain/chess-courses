@@ -39,7 +39,7 @@
      "n": 4,
      "x": "",
      "sub": [
-      "The problem books call one square cutting two lines a **Novotny**.",
+      "The problem books call one square cutting two lines a **Novotny** (example 4 shows one).",
       "When two of his pieces guard one square, find a square on both lines and cut both.",
       "When his king is boxed in one cut is enough.",
       "The cut also makes a common square where two of your pieces meet in the guard's place.",
@@ -66,6 +66,40 @@
       "In the ending, cut the line of the enemy rook from the promotion square; even a lost piece can be the wall.",
       "**Limit:** interference fails when the guard can step around the block on another line, when the blocking square is covered by a pawn, or when you give a piece for a cut that wins nothing."
      ]
+    },
+    {
+     "n": 7,
+     "x": "What the cut costs and how to make it stick:",
+     "sub": [
+      "The blocking piece usually sacrifices itself. It is worth less than what it wins (often the exchange, not a whole piece), or it costs a pawn or a tempo, small beside the mate.",
+      "The blocker is often immune: taking it reopens your line or gives up something bigger.",
+      "An undefended interposer still works when taking it allows mate or promotion (the piece is a threat, not a defender).",
+      "The move must come with a threat or a check, or he takes the blocker and the defence is back.",
+      "With check he has one answer, not two: the check takes away his choice of which defender takes.",
+      "Put the interposer on a square defended only by the piece you cut off, and one he cannot attack with tempo.",
+      "The attack must stay forcing after the cut, or he repairs the connection (build a second threat)."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "Interference or deflection? And check before you play:",
+     "sub": [
+      "Against a lone guard of a mating square, interference is often cheaper than deflection: a piece instead of a queen.",
+      "If the square is guarded by a pawn, look for deflection instead: the pawn cannot be lured, but the piece behind it can.",
+      "In the endgame, interference against a rook stopping two passers is usually the fastest win.",
+      "Check both captures before you play it: whichever defender takes, the other's line must be broken.",
+      "Count his recapture, his checks after the cut, and the material after the sacrifice. Do not block a line your own piece needs.",
+      "Method: find the target and its guard, note the line, land on it with a sacrifice or check, then take the piece or square that lost its defender."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Limits of interference:",
+     "sub": [
+      "Interference needs a real intersection. Most positions have none, and it is rare because both conditions must hold.",
+      "A piece on a random line is a piece offered for free.",
+      "It fails when he can take with the piece that is not defending (always check the second capture), when the blocked piece is worth less than what you gave, when he can take the blocker with tempo, when he can reopen the line, and when the cut allows a check on your own king."
+     ]
     }
    ]
   },
@@ -73,7 +107,7 @@
    "h": "Interference against the blockader of a passed pawn",
    "pts": [
     {
-     "n": 7,
+     "n": 10,
      "x": "",
      "sub": [
       "A passed pawn can win the game and a blockading piece is the only thing stopping it, tying that piece out of the game.",
@@ -84,7 +118,7 @@
      ]
     },
     {
-     "n": 8,
+     "n": 11,
      "x": "",
      "sub": [
       "The first move often lifts the blockade by taking the piece in front of the pawn.",
@@ -95,7 +129,7 @@
      ]
     },
     {
-     "n": 9,
+     "n": 12,
      "x": "",
      "sub": [
       "**Limit:** a cut that lets his rook reach the queening square is wasted, so check the whole line."
@@ -107,7 +141,7 @@
    "h": "Annihilation: destroy the piece that stops your idea",
    "pts": [
     {
-     "n": 10,
+     "n": 13,
      "x": "",
      "sub": [
       "**Annihilation** means destruction, the crushing of an enemy piece.",
@@ -118,7 +152,7 @@
      ]
     },
     {
-     "n": 11,
+     "n": 14,
      "x": "",
      "sub": [
       "The destroyed piece is usually worth less than what you win.",
@@ -129,7 +163,7 @@
      ]
     },
     {
-     "n": 12,
+     "n": 15,
      "x": "",
      "sub": [
       "Use it when one piece alone stops your mate or fork and can be taken or traded in one move.",
@@ -143,7 +177,7 @@
    "h": "Discovered attack and obstruction",
    "pts": [
     {
-     "n": 13,
+     "n": 16,
      "x": "",
      "sub": [
       "A discovered attack is two pieces in one move: one steps aside and the line of the other opens onto something.",
@@ -154,7 +188,7 @@
      ]
     },
     {
-     "n": 14,
+     "n": 17,
      "x": "",
      "sub": [
       "When a check also opens a line count the move it buys.",
@@ -164,7 +198,7 @@
      ]
     },
     {
-     "n": 15,
+     "n": 18,
      "x": "",
      "sub": [
       "An obstruction is a piece in the way, not only a pawn: take it and the line opens.",
@@ -174,10 +208,21 @@
      ]
     },
     {
-     "n": 16,
+     "n": 19,
+     "x": "In one game (taking the blocker opens the line):",
+     "steps": [
+      "The queen check on f8 lost at once: Black took on a1 and mated.",
+      "The queen capture on f7 was the other check. It took a piece that blocked the heavy pieces from g8.",
+      "The moved bishop had also blocked a line, so g8 was open.",
+      "The king was already locked by the knights, and the last check used the square the removed piece had held."
+     ]
+    },
+    {
+     "n": 20,
      "x": "",
      "sub": [
-      "**Limits:** the mechanism needs a target worth the pieces spent; if there is nothing to take, the sacrifice may be bad.",
+      "**Limits:** the mechanism needs a target worth the pieces spent. In one game the bishop given on h7 is paid for by the knight taken on g4, and the check makes the payment possible. With nothing to take, the same sacrifice is a bishop for a pawn: the discovered attack is a way of collecting, not attacking.",
+      "Taking the blocker can open the line for the defender or be a piece for nothing, so when he has the first mate every check must be safe.",
       "A capture that also uncovers mate for the other side is not a check to play.",
       "The exchange sacrifice is only sound when the line it opens leads to a real attack.",
       "A single blocking piece kills the whole idea.",
@@ -190,7 +235,7 @@
    "h": "Checks that cut a defender off",
    "pts": [
     {
-     "n": 17,
+     "n": 21,
      "x": "",
      "sub": [
       "A check can cut a defender off, a spice of its own: a cut-off defender loses all the squares on its line.",
@@ -201,7 +246,19 @@
      ]
     },
     {
-     "n": 18,
+     "n": 22,
+     "x": "Two games:",
+     "sub": [
+      "First game: of four checks, three were dropped fast (nothing followed, or a capture removed the piece).",
+      "The rook check on g8 interfered with the queen's control of f8 and g8: a weakness of the last move that cut her from squares she had to guard. Then both the queen capture on f6 and the queen check on g8 mated.",
+      "Second game: of five checks, the bishop check on g2 was dropped, because the rook took it and could come back.",
+      "The queen capture on f3 created a weakness on a guarded square, and the queen checks on g1 and g2 led nowhere.",
+      "With the king caged, the winning check was the bishop capture on e1, an interruption cutting the enemy queen off from g1.",
+      "The enemy had to take back, costing a move. g1 lost its defender, and the queen check on g1 was mate."
+     ]
+    },
+    {
+     "n": 23,
      "x": "",
      "sub": [
       "Follow the forced reply (when he must take back, mate next) and mate on a square the defender cannot reach.",
@@ -212,7 +269,7 @@
      ]
     },
     {
-     "n": 19,
+     "n": 24,
      "x": "",
      "sub": [
       "A move can have multi spice: it can take a piece, interrupt a defender, and make the killer square work.",
@@ -223,5 +280,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "and in the second lecture the board image could not be matched to the spoken line",
+   "ref"
+  ]
+ ]
 }

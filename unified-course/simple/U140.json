@@ -165,7 +165,7 @@
      "n": 15,
      "x": "",
      "sub": [
-      "In the lesson's limit case, 19...Ng6 instead of 19...Qxe4 would have let 20.Bd5 shut the queen out, leaving White safer with a small edge.",
+      "In one game, 19...Ng6 instead of 19...Qxe4 would have let 20.Bd5 shut the queen out of the attack; after 21.cxd4 22.e5 White would have had the safer game with a small edge.",
       "A **spectator** piece cannot join the game, so count spectators on both sides at move fifteen.",
       "Attack when his defenders have no route to the king: attack the king when the defender has two pieces that cannot reach it.",
       "A knight on a7 is safe and useless; do not fetch it home.",
@@ -180,7 +180,7 @@
       "The **back rank** is the terminal weakness when both rooks watch it.",
       "Trade into positions where his passive piece stays passive.",
       "Limit: a spectator can come back: the knight on a7 could re-enter on c8 or b5 at any moment.",
-      "The gamer admits leaving it for twenty moves might have been a mistake; the win came from the rooks and the weak back rank, not from the exile."
+      "Leaving it there for twenty moves might have been a mistake; the win came from the rooks and the weak back rank, not from the exile."
      ]
     }
    ]

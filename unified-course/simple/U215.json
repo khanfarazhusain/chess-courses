@@ -214,14 +214,14 @@
       "A check first pushes the enemy king away from your king and gives you room.",
       "The bridge is a rook move to the **fourth rank**, rook f4, on the side where the shield square will be (on the other side of your king).",
       "The rook waits there for the king.",
-      "The rook may look placed at random but it is not: on d4 in L46, where d4 will shield the king later; in L47 it looks arbitrary on d4 but is a plan for b4."
+      "The rook may look placed at random but it is not: in one example it goes to d4, where d4 will shield the king later; in another it looks arbitrary on d4 but is a plan for b4."
      ]
     },
     {
      "n": 20,
      "x": "",
      "sub": [
-      "The **shield square** is one file from the pawn / beside the king's road, here b4 in L47.",
+      "The **shield square** is one file from the pawn / beside the king's road, here b4 in the second example.",
       "The rook chooses the square, not the check.",
       "Walk the king up: each check moves it one square nearer the rook.",
       "When the checks reach the fourth, shield, rank, the rook steps between them and the king: that is the bridge.",
@@ -289,7 +289,7 @@
      "sub": [
       "You defend — put your rook where it can reach the fourth rank first.",
       "Limit: the bridge is wasted time when the checks are already finished.",
-      "If the enemy king is cut off, the pawn runs and the rook move to the fourth rank only delays it; count the checks first, as in L45.",
+      "If the enemy king is cut off, the pawn runs and the rook move to the fourth rank only delays it; count the checks first, as with a cut-off king.",
       "Limit: the bridge does not work on the edge.",
       "With the pawn on the a- or h-file there is only one side to shield, and the defending rook can cover that rank."
      ]

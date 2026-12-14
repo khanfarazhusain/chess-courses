@@ -72,7 +72,7 @@
      "x": "",
      "sub": [
       "The central rule: a piece up, trade pieces and keep pawns; the extra piece needs targets, and the pawns are the targets — and the pawns are what can still become queens.",
-      "Two pawns up: trade everything, pawns included; the extra pawns then walk; the lecture simplifies three times over and each time the win gets easier.",
+      "Two pawns up: trade everything, pawns included; the extra pawns then walk; simplify three times over, and each time the win gets easier.",
       "Trade pawns when behind, pieces when ahead, nothing when attacking."
      ]
     },
@@ -90,8 +90,8 @@
      "x": "",
      "sub": [
       "Trade the pieces he needs for counterplay — his active rook, his good bishop — and keep the ones that have nothing to do.",
-      "Look for mate before the endgame: if his king is exposed in the middlegame, the win is there; the lecture turns a “simplify” position into a mating attack and says so plainly.",
-      "When you are winning, do not hurry: improve the rook, double on the open file, then take the pawn; the lecture prefers the developing move to the greedy one twice."
+      "Look for mate before the endgame: if his king is exposed in the middlegame, the win is there; a “simplify” position can turn into a mating attack.",
+      "When you are winning, do not hurry: improve the rook, double on the open file, then take the pawn; prefer the developing move to the greedy one (twice in one game)."
      ]
     },
     {
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "h": "Principle G36: material advantage, exchange pieces; material down, exchange pawns",
+   "h": "Material advantage: exchange pieces; material down: exchange pawns",
    "pts": [
     {
      "n": 12,
@@ -338,14 +338,14 @@
      "x": "",
      "sub": [
       "Black's own target is the f5 square: 13...Nf5 and 18...Nf5 put the knight there, and the pawns on e6 and g6 hold it; they use the square the c4 pawn made; put your knight on the square his pawns cannot cover.",
-      "A forcing move can help him: the lecture calls 18.Rxg4 an inaccuracy, because the trade gives Black the f5 square and an easy game; do not take when the trade gives him a good square."
+      "A forcing move can help him: 18.Rxg4 is an inaccuracy, because the trade gives Black the f5 square and an easy game; do not take when the trade gives him a good square."
      ]
     },
     {
      "n": 35,
      "x": "",
      "sub": [
-      "The a file is the second front: 27.axb6 opens it, and the lecture calls that the mistake that made the game equal — the a file then belongs to Black.",
+      "The a file is the second front: 27.axb6 opens it, and that is the mistake that made the game equal — the a file then belongs to Black.",
       "Open a second file and put both rooks on it; use it when his rooks are tied to the defence of one piece.",
       "Rooks on the back rank finish the plan: 39...Rg1 and 40...Raa1 make a mate in two (40...Raa1 threatens mate in two)."
      ]
@@ -376,7 +376,7 @@
      "x": "",
      "sub": [
       "10.f4 and 11.exf6 open the f file; the f5 break is the downside of Black's plan; open the file with the break.",
-      "23.f5 liquidates the backward pawn and makes it more exploitable; the lecture calls this the paradox; liquidate the backward pawn to make it weaker; use it when his backward pawn stands in front of your bishop.",
+      "23.f5 liquidates the backward pawn and makes it more exploitable; this is the paradox; liquidate the backward pawn to make it weaker; use it when his backward pawn stands in front of your bishop.",
       "26.Ne5 and 27.Bxe5 leave White with a dark bishop without a counterpart, pointing at g7."
      ]
     },
@@ -424,5 +424,14 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "the lecture says the trade helps Black.",
+   34
+  ],
+  [
+   "the lecture calls this the paradox.",
+   38
+  ]
+ ]
 }

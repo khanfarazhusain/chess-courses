@@ -75,14 +75,14 @@
      "sub": [
       "Limit: an outpost is not free: the pawn that supports it has to move, and the same f4 that made e5 a post also left e3 and g3 weaker.",
       "A post bought with a pawn is only as good as the pawn move is sound.",
-      "Limit: the post is worth nothing if the piece on it can be exchanged off at a profit.",
-      "Principle N16: a knight is at its best on a central square — above all e5/d5 for White, e4/d4 for Black — where your own pawn supports it and no enemy pawn can chase it away."
+      "Limit: the post is worth nothing if the piece on it can be exchanged off at a profit."
      ]
     },
     {
      "n": 8,
      "x": "",
      "sub": [
+      "Rule: a knight is at its best on a central square — above all e5/d5 for White, e4/d4 for Black — where your own pawn supports it and no enemy pawn can chase it away.",
       "The centre is where a knight controls the maximum eight squares, and where those squares reach into the opponent's half.",
       "Pawn support is what makes it untouchable: a pawn-supported knight can ignore an enemy queen or rook, since they would only trade, and can only be annoyed by a bishop.",
       "An unsupported knight on the same square is a one-move target:...Qd6 or...Qe7 asks it a question.",
@@ -94,7 +94,7 @@
      "x": "",
      "sub": [
       "The defending pawn has usually already moved on, so the only defence left is pushing the f-pawn, which breaks the pawn rules and leaves your castled king weak.",
-      "The value is not \"the centre\" by itself: it is centre plus a pawn behind me plus no pawn in front of me.",
+      "The value is not \"the centre\" by itself: it is \"the centre plus a pawn behind me plus no pawn in front of me\".",
       "Finish development and castle first, then manoeuvre: the strong knight on e5 comes after the position is organised, not as move 5.",
       "Support the outpost with the d/e/c-pawns, never with the f-pawn."
      ]
@@ -164,26 +164,27 @@
    ]
   },
   {
-   "h": "Decisions with a knight and a bishop",
+   "h": "A game: a pawn on the outpost",
    "pts": [
     {
      "n": 16,
-     "x": "",
+     "x": "Criterion: count what stands on the square afterwards.",
      "sub": [
-      "**Lecture 12, the pawn on the outpost — criterion:** count what stands on the square afterwards.",
+      "In one game, at move 28 White chose between 28.Bd5, offering the bishop for Black's and taking back with the e4 pawn, and 28.Bd3 or 28.Qd4, keeping a piece on d5.",
       "A pawn on the outpost cannot be attacked from the front either, takes the same two squares from his pieces, and releases the piece that was doing the blockading.",
-      "A pawn on d5 takes c6 and e6 from every Black piece.",
-      "A pawn on the square cannot be attacked from the front if the adjacent file is empty of his pawns: Black's c-pawn was traded early, so c6 could not be attacked by a pawn."
+      "A pawn on d5 takes c6 and e6 from every Black piece: Black's knight on e7 had c6 and c8, and nothing on the queenside after that.",
+      "A pawn on the square cannot be attacked from the front if the file beside it is empty of his pawns: Black's c-pawn was traded at move 4 (3...cxd4 4.Nxd4), so no pawn could come to c6."
      ]
     },
     {
      "n": 17,
      "x": "",
      "sub": [
-      "The trade itself is even: bishop for bishop, three points off each side.",
-      "A pawn on the outpost frees the piece that was there: the knight is free to move, and the rooks no longer have to defend it.",
-      "The file opens on the other wing and gives a pawn: pressure won the first of two pawns.",
-      "The pawn is the pivot of the endgame: the rooks do the winning on the seventh rank while the pawn does the holding in the centre."
+      "The trade itself is even: 28.Bd5 Bxd5 29.exd5 took three points off each side, from 31 each to 28 each.",
+      "A pawn on the outpost frees the piece that was there: the knight on e3 was free to go to g4 at move 40, and the rooks no longer had to defend it.",
+      "The file opens on the other wing: 30.b4 31.Qxc3 32.Rxa5 gave White the a-file and the a5 pawn, the first of the two pawns the pressure won.",
+      "The pawn is the pivot of the endgame: 33.Ra7 34.Rd7 35.Rd8+ and 38.Rxg7 came from the seventh rank while the pawn on d5 held the centre.",
+      "The rooks did the winning; the pawn did the holding."
      ]
     },
     {
@@ -202,113 +203,165 @@
       "With the centre held by a pawn, look for the pawn break on the wing where his pieces are not, and count the file it opens for your rooks.",
       "Limit: the pawn is the wrong choice when his pieces can attack it from the side.",
       "If he still has a pawn on c6, or a knight that reaches e7 and c6, the pawn on d5 becomes a target that cannot retreat, and the released piece was worth more than the square.",
-      "Count his attackers before you commit.",
-      "**Lecture 68 (Caruana–Carlsen) — criterion:** relative harmony."
+      "Count his attackers before you commit."
      ]
-    },
+    }
+   ]
+  },
+  {
+   "h": "A game: the bishop for the e5 knight",
+   "pts": [
     {
      "n": 20,
-     "x": "",
+     "x": "Criterion: relative harmony.",
      "sub": [
+      "In one game, at move 13, after 13.Nb1, Black chose 13...Bxe5, giving the dark-squared bishop for the e5 knight, instead of 13...Ne4, which keeps the bishop.",
       "Exchange when the knight that remains can take e4 or c5 and White's bishop is blocked by its own d4 pawn.",
-      "Keep the bishop when it has an open diagonal and the knight has no outpost.",
-      "The knight on e5 is White's best piece: removing it gives Black the e4 square for the knight on f6.",
-      "The bishop has no diagonal: White's bishop is blocked by the d4 pawn and after the exchange has no target on the long diagonal.",
-      "The knight on e4 is well placed: it attacks c3 and g3 and cannot be exchanged without opening the d-file."
+      "Keep the bishop when it has an open diagonal and the knight has no outpost."
      ]
     },
     {
      "n": 21,
      "x": "",
      "sub": [
-      "The queen trade favours Black, leaving a knight against a bishop and a won pawn.",
-      "Keep the bishop only when its diagonal is clear.",
-      "If the knight has no outpost, keep the bishop:...Ne4 allows White to trade anyway and leaves Black's e4 pawn weak.",
-      "Give the bishop for the e5 knight when your remaining knight can reach e4 or c5 and the opponent's bishop is blocked by its own d4 pawn.",
-      "After...Bxe5 and...Ne4, trade queens with...Qb4 and...Qxb3."
+      "The knight on e5 is White's best piece: 13...Bxe5 14.dxe5 removes it and gives Black the e4 square for the knight on f6.",
+      "The bishop has no diagonal: White's bishop on b2 is blocked by the d4 pawn, and after the exchange it has no target on the long diagonal.",
+      "The knight on e4 is well placed: 14...Ne4 attacks c3 and g3 and cannot be exchanged without opening the d-file.",
+      "The queen trade favours Black: 19.Qc2 Nc5 20.Bc3 Qxb3 21.Qxb3 Nxb3 leaves Black a knight against a bishop and a won b3 pawn."
      ]
     },
     {
      "n": 22,
      "x": "",
      "sub": [
+      "His bishop must be blocked: keep your bishop only when its diagonal is clear.",
+      "If the knight has no outpost, keep the bishop: 13...Ne4 14.Bxe4 dxe4 gives White the trade anyway and leaves Black's e4 pawn weak.",
+      "Give the bishop for the e5 knight when your remaining knight can reach e4 or c5 and the opponent's bishop is blocked by its own d4 pawn.",
+      "After...Bxe5 and...Ne4, trade queens with...Qb4 and...Qxb3.",
       "Limit: the exchange is wrong when White's bishop can use the long diagonal and Black's knight has no safe square; then Black gives a good bishop for a knight and the bishop becomes the strongest piece."
      ]
     }
    ]
   },
   {
-   "h": "Three games",
+   "h": "A game: doubled pawns and the d5 square",
    "pts": [
     {
      "n": 23,
-     "x": "",
+     "x": "In one game, White took doubled pawns for the centre.",
      "sub": [
-      "**Lecture 36 — method:** after 9...Bxc3 take with the b-pawn; 10.Qxc3 lets...Ne4 hit the bishop and the queen, and Black simplifies.",
+      "After 9...Bxc3 take with the b-pawn: 10.Qxc3 lets ...Ne4 hit the bishop and the queen, and Black simplifies.",
       "The doubled pawns are the price for the centre; keep the tension and keep the pieces on the board, because a plan needs targets.",
       "Black's plan is the opposite: keep the position closed, because his knight likes closed positions and your bishop does not.",
-      "Trade the bishop for the knight that guards d5, so d5 becomes the square to play on."
+      "Trade the bishop for the knight that guards d5: 13.Bxf6 Qxf6 14.Qe4 Bxf3 15.Bxf3 Nc6 does that, and d5 becomes the square to play on."
      ]
     },
     {
      "n": 24,
      "x": "",
      "sub": [
-      "Isolate the doubled pawns with dxc5: a clear structure is easier to plan in than a neat one.",
-      "Keep authority on the d-file: choose the move that keeps the file over the move that wins a pawn.",
+      "Isolate the doubled pawns with 16.dxc5: a clear structure is easier to plan in than a neat one.",
+      "Keep authority on the d-file: 27.Be4 keeps the rook on d7 and sends the bishop to d5; it is better than taking the a7 pawn.",
+      "Choose the move that keeps the file over the move that wins a pawn.",
       "20.h3 is an inaccuracy (20.h4 was more accurate); 20...Rxd5 was a mistake (20...g6 held the game).",
-      "Use it when you have a bishop against a knight and a square to give it for.",
-      "Use it when your doubled pawns guard the centre squares."
+      "25.Qxe5 wins: 25...Qxe5 26.Rxd8+ Qe8 27.Rxe8#."
      ]
     },
     {
      "n": 25,
      "x": "",
      "sub": [
+      "Use it when you have a bishop against a knight and a square to give it for.",
+      "Use it when your doubled pawns guard the centre squares.",
       "Use it when his king is on g8 and your bishop covers h7.",
-      "Limit: the outpost is worth more than the pawn only while the pawns hold the centre; if the doubled pawns are loose and his knight reaches d5 first, the file authority is gone and the extra pawn is the better plan.",
-      "**Lecture 90 — procedure:** look at the pawn that guards his centre pawn.",
-      "Play the break that opens a square for the knight: 11...d5 opens e4 for the knight.",
-      "Defend the knight with the bishops, not with pawns."
+      "Limit: the outpost is worth more than the pawn only while the pawns hold the centre; if the doubled pawns are loose and his knight reaches d5 first, the file authority is gone and the extra pawn is the better plan."
      ]
-    },
+    }
+   ]
+  },
+  {
+   "h": "A game: a knight on e4",
+   "pts": [
     {
      "n": 26,
-     "x": "",
+     "x": "In one game, Black built a central knight on e4.",
      "sub": [
-      "Open the file where your pieces already stand: 20...h6 and 21...gxh6 open the g-file, and the rooks double on it.",
-      "Take the pawn that covers his king.",
-      "Keep his queenside shut with...b4 and...a5 while keeping the knight on e4.",
-      "The bishop on g3 near f2 is a nuisance because it cannot be kicked.",
-      "Use it when his centre pawn can be pinned by a bishop."
+      "9...Bg4 pins the knight on f3 and puts pressure on d4.",
+      "11...d5 and 12...Ne4 give Black the central knight he wants; 11...d5 is the move, since it opens e4 for the knight.",
+      "13.h3 Bh5 14.a4 b4 15.a5 Kh8 keep the knight on e4 and take space: keep his queenside shut with ...b4 and ...a5.",
+      "16.g4 Bg6 17.Nh2 Bh4 19.Be3 f5 20.f4 Bg3 make the bishop a nuisance near f2; 19...Bg3 is the point, because the bishop on g3 cannot be kicked."
      ]
     },
     {
      "n": 27,
      "x": "",
      "sub": [
-      "Use it when you can support a knight on the fourth rank with pieces.",
-      "Use it when his king has no cover on the g-file.",
-      "Limit: a knight on e4 is strong only while no pawn can attack it; if he can play f3 or d3 and trade it, the knight has cost you two tempi and the bishop on g3 has nothing to do.",
-      "**Lecture 99 — procedure:** look for the freeing move that your rook on e8 supports.",
-      "10...a6 is the mistake: 10...e5 was the move, even with an isolated d5 pawn; 10...a6 let the bishop on g2 be trapped."
+      "20.g5 h6 21.gxh6 gxh6 opens the g-file for the rooks; 25...Bh5 and 26...Rg8 double the rooks on it.",
+      "30...Bxf4 wins a pawn, and 31...Rxg2 32...Rxg2 33...Qg6+ break through.",
+      "34...Bxe3 35...Nf2+ 36...Nxd1 win the bishop, and 40...Qxd2+ ends it."
      ]
     },
     {
      "n": 28,
-     "x": "",
-     "sub": [
-      "Take the pawn that opens a square for your knight.",
-      "Push the f-pawn to gain space on the side: 15...f6 and 16.e6 give White a strong advanced pawn and a knight on c5.",
-      "Cut the bishop off with a pawn: 19...d4, stopped by 21.e4, traps the bishop on g2.",
-      "Trade into an ending you can win.",
-      "Use it when his rook on e8 can support a freeing break."
+     "x": "Procedure:",
+     "steps": [
+      "Look at the pawn that guards his centre pawn.",
+      "Play the break that opens a square for the knight: 11...d5 opens e4 for the knight.",
+      "Defend the knight with the bishops, not with pawns.",
+      "Open the file where your pieces already stand: 20...h6 and 21...gxh6 open the g-file, and the rooks double on it.",
+      "Take the pawn that covers his king."
      ]
     },
     {
      "n": 29,
      "x": "",
      "sub": [
+      "Use it when his centre pawn can be pinned by a bishop.",
+      "Use it when you can support a knight on the fourth rank with pieces.",
+      "Use it when his king has no cover on the g-file.",
+      "Limit: a knight on e4 is strong only while no pawn can attack it; if he can play f3 or d3 and trade it, the knight has cost you two tempi and the bishop on g3 has nothing to do."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: trapping the bishop on g2",
+   "pts": [
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "In one game, 10...a6 was the mistake: 10...e5 was the move, even with an isolated d5 pawn; 10...a6 let the bishop on g2 be trapped.",
+      "11.Bb2 b5 and 12...Bb7 fix the structure, and White can then plan around it.",
+      "13.Ne5 Nxe5 14.dxe5 gives White a strong pawn on e5.",
+      "15.f4 f6 and 16.e6 Nc5 give White a strong advanced pawn on e6 and a knight on c5."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "18...Nxd3 19.Qxd3 d4 20.Nc5 is stopped by 21.e4, which traps the bishop on g2.",
+      "24.Qxe4 25.Qxf5 and 27.Rf1 win the f5 pawn, and 29...Rxf1+ 30...Qc2 trade into a won ending.",
+      "35.Bf6 36.Bxe7 finish it, and Black resigned after 38.Bxf8."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "Procedure:",
+     "steps": [
+      "Look for the freeing move that your rook on e8 supports.",
+      "Take the pawn that opens a square for your knight.",
+      "Push the f-pawn to gain space on the side: 15...f6 and 16.e6 give White a strong advanced pawn and a knight on c5.",
+      "Cut the bishop off with a pawn: 19...d4, stopped by 21.e4, traps the bishop on g2.",
+      "Trade into an ending you can win."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Use it when his rook on e8 can support a freeing break.",
       "Use it when his bishop can be cut off by a pawn.",
       "Use it when the ending favours your rook.",
       "Limit: fixing your own pawns is not free; if he can attack the fixed pawns with his pieces and your rooks have no file, the space gained is a weakness, and his knight on c5 stays forever."

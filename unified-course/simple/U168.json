@@ -24,7 +24,8 @@
       "It is dangerous because it can become a queen, so he must spend pieces on it.",
       "It is a threat that does not need your attack to exist.",
       "It is the only pawn that can realistically promote, because no pawn wall is in front of it.",
-      "Pushing it also **restricts** the opponent: a piece that must watch it can be frozen with no square to go to."
+      "Pushing it also **restricts** the opponent: a piece that must watch it can be frozen with no square to go to.",
+      "In one game (2016), White pushed d6 and then d7: the black rook on f8 was frozen, with no square to go to while it watched the pawn."
      ]
     },
     {
@@ -75,7 +76,7 @@
      "sub": [
       "In the middlegame, the threat of promotion is often worth more than promotion itself: it ties his pieces to the defence.",
       "Trade the pawn for a piece when the pawn has done its restricting job.",
-      "Two **connected passed pawns** side by side on the 6th and 5th need no king: he stops one, the other runs.",
+      "Two **connected passed pawns** side by side on the 6th and 5th need no king: he stops one, the other runs, and they win with your king still at home.",
       "Against a rook the arithmetic is the same: the rook stops one and the other queens."
      ]
     },
@@ -94,6 +95,7 @@
      "sub": [
       "The **barrier**: two pawns side by side stop his king entering your half; behind that wall your king walks up, and the win is escort.",
       "In the middlegame passers are payment for trades: every exchange changes the pawn structure, so look at **his** structure after the trade, not only at yours.",
+      "Example: three passers against two, and the position is lost.",
       "When you own a passer: push it, support it with the king in the endgame, and put a rook **behind** it — yours or his, the rook belongs behind the pawn."
      ]
     },
@@ -278,7 +280,8 @@
       "Two connected pawns on adjacent files cannot both be defended by pieces once they cross the middle, so make them stand still.",
       "First step is a pawn offer: b3 invites c4, and bxc4 gives him a knight on c4 that can be taken; that is the price of opening the b-file.",
       "The blockade square is the one in front of the pawn, occupied by whatever piece you can spare.",
-      "Take the pawn only when nothing defends it: that is the difference between winning a pawn and losing a piece."
+      "Take the pawn only when nothing defends it: that is the difference between winning a pawn and losing a piece.",
+      "In one game the queen, and then the rook, sat on d4 as the blockader."
      ]
     },
     {
@@ -314,9 +317,9 @@
      "n": 30,
      "x": "",
      "sub": [
-      "The rook is given for the pawn structure; a knight fork gets the rook straight back, so the sacrifice only changes the pieces left.",
+      "The rook is given for the pawn structure; a knight fork on d6 gets the rook straight back, so the sacrifice only changes the pieces left.",
       "The king walks **behind** the pawns and never in front, so the bishop has nothing to attack while they advance.",
-      "The last pawn goes to the 7th rank and the bishop must choose between the two.",
+      "The last pawn goes to the 7th rank and the bishop must choose between the two, so he resigns before the promotion.",
       "Use: count pawns against pieces only once the pawns are on the 5th rank; below that the piece is usually stronger."
      ]
     },
@@ -339,7 +342,7 @@
      "n": 32,
      "x": "",
      "sub": [
-      "Decision: trade a knight for a knight to fix a backward pawn, or keep pieces and leave an isolated pawn as the only target.",
+      "Decision at move 9: trade with 9.Nxc6 (a knight for a knight) to fix a backward pawn on c6, or keep the pieces with 9.Be3 or 9.O-O and leave his isolated d5 pawn as the only target.",
       "Criterion: count the pawns that could ever guard the pawn — an isolated pawn can be defended by pieces, a **backward pawn** cannot be defended by pawns at all.",
       "The file it stands on is the one your rook already holds.",
       "Count the pawns that could guard it, not the pieces: before trading, check if any of his pawns could ever step to a square defending it."
@@ -357,6 +360,18 @@
     },
     {
      "n": 34,
+     "x": "In one game, after 9.Nxc6 bxc6:",
+     "sub": [
+      "Black's pawns stood on a7, c6, c7, d5, e6, f7, g7 and h7: none could ever step to a square that defends c6.",
+      "White put a rook on c1 at move 13 and a second rook on c2 at move 23; no black pawn stood in front of c6 on the c-file.",
+      "c5 was taken in turn by a bishop (move 15), a queen (move 18), a knight (move 21) and a rook (move 22): four pieces, one square, and the c6 pawn never moved.",
+      "15.Bc5 Rfe8 16.Rf2 Nd7 17.Bxe7 traded off the dark-squared bishop; Black kept only a light-squared bishop on e6, behind his own pawn chain.",
+      "27.Rxc6 offered the rook for the pawn; after 27...Qxc6 28.Qxa7 White won the rook on a7: the queen on b6 guarded both squares but could answer for only one.",
+      "The queens came off at move 29: Black's king was safe but his pawns were broken, and White was a pawn up with the only active rook."
+     ]
+    },
+    {
+     "n": 35,
      "x": "",
      "sub": [
       "Fix the pawn before attacking the king: queens off, king safe, pawns broken, and you are a pawn up with the only active rook.",
@@ -366,11 +381,11 @@
      ]
     },
     {
-     "n": 35,
+     "n": 36,
      "x": "",
      "sub": [
       "Limit: the trade gives the wrong answer when the new pawn opens a file for him.",
-      "Trading on c6 also hands him a half-open b-file aimed at your b2 pawn, worth more than the pawn you fixed.",
+      "Trading on c6 also hands him the half-open b-file: a rook on b7 or b8 aimed at your b2 pawn is worth more than the pawn you fixed.",
       "Count the files the trade opens for **both** sides, not only the one you take."
      ]
     }
@@ -380,17 +395,17 @@
    "h": "Pushing the pawn past the blockade",
    "pts": [
     {
-     "n": 36,
+     "n": 37,
      "x": "",
      "sub": [
-      "Decision: push the pawn past the watched square, or hold the blockade and improve pieces.",
+      "Decision at move 22: push with 22.c6 past the square his pieces watch, or hold the blockade and improve the pieces with 22.Rc2 or 22.Qc4.",
       "Criterion: count the tempi his pieces need to stop the pawn; a pawn advancing past a blockaded square costs him one move per square gained, and those moves are not spent on your king.",
       "Count the squares the pawn **gains**, not the squares it holds.",
       "The trade on the advanced square can be a tempo for you: the recapture leaves your pawn supported by the pawn behind it."
      ]
     },
     {
-     "n": 37,
+     "n": 38,
      "x": "",
      "sub": [
       "His pieces must stop it and cannot: forcing his bishop to chase the pawn wastes his moves and can win it.",
@@ -400,21 +415,33 @@
      ]
     },
     {
-     "n": 38,
-     "x": "",
+     "n": 39,
+     "x": "In one game:",
      "sub": [
-      "Use: when his pieces are tied to the square in front of your pawn, push one square past it and count the moves he must spend stopping it.",
-      "Before you push, confirm the recapture is yours, so the pawn arrives with support.",
-      "When the pawn reaches the 7th, the usual price is a bishop for a pawn.",
-      "Limit: the push fails when his pieces are not tied down.",
-      "If his rooks already stand on the file, or a knight covers the queening path, the pawn walks into a blockade and you have given him a target on the 7th."
+      "22.c6 took the 6th rank and 26.c7 took the 7th: two moves for one pawn.",
+      "22...bxc6 23.dxc6 gave White a pawn on c6 with the d5 pawn behind it; the count went from 31-32 to 31-31.",
+      "24...Bd8 25.Nd5 26.c7 forced 26...Bxc7, and 27.Nxc7 took the bishop: it went from e7 to d8 to c7 and came off the board.",
+      "26.c7 Bxc7 27.Nxc7 took the count from 30-31 to 30-28: one pawn bought a bishop.",
+      "25.Nd5 was the guard while the pawn ran: it covered c7 and e7 and kept the bishop off c8, the square it needed.",
+      "The march was not enough: Black answered with 25...e4 and 29...Nd3+ and won material on the other wing."
      ]
     },
     {
-     "n": 39,
+     "n": 40,
      "x": "",
      "sub": [
-      "Count the pieces he has that can reach the pawn's next squares before the pawn moves."
+      "Use: when his pieces are tied to the square in front of your pawn, push one square past it and count the moves he must spend stopping it.",
+      "Before you push, confirm the recapture is yours (his b-pawn takes on c6, your d-pawn retakes), so the pawn arrives with support.",
+      "When the pawn reaches the 7th, the usual price is a bishop for a pawn on c7.",
+      "Limit: the push fails when his pieces are not tied down.",
+      "If his rooks already stand on the c-file, or his knight covers c7 from e6, the pawn walks into a blockade and you have given him a target on the 7th."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Count the pieces he has that can reach the pawn's next squares (c6 and c7) before the pawn moves."
      ]
     }
    ]
@@ -423,16 +450,16 @@
    "h": "Two pawns on the fourth:...c4 and the passed pawn",
    "pts": [
     {
-     "n": 40,
+     "n": 42,
      "x": "",
      "sub": [
-      "Decision: push the front pawn past the other, or keep both pawns on the 4th rank.",
+      "Decision at move 15: push 15...c4 past the d-pawn, or keep both pawns on the 4th rank with 15...Rfd8 or 15...Bd6.",
       "Criterion: count what the pair can still do, and count the pieces that can blockade the square the front pawn leaves before deciding the pair is worth keeping.",
-      "A pair on the 4th attacks four squares and can advance on two files, but the square in front of the front pawn may be holdable only by a bishop."
+      "A pair on the 4th attacks four squares (b6, d6, c6 and e6) and can advance on two files, but the square in front of the c-pawn can be held only by a bishop, and here neither side had a light-squared bishop left."
      ]
     },
     {
-     "n": 41,
+     "n": 43,
      "x": "",
      "sub": [
       "Count the bishops before you fix a pawn: if both bishops of the colour that could blockade are gone, the pushed pawn cannot be blockaded by a bishop.",
@@ -442,20 +469,32 @@
      ]
     },
     {
-     "n": 42,
+     "n": 44,
+     "x": "In one game:",
+     "sub": [
+      "10.Ba6 Bxa6 took both light-squared bishops off and 12.Bxf6 Nxf6 took White's dark-squared bishop: Black's bishop on e7 was the only one left, so no bishop could ever stand on c4.",
+      "15...c4 16.Rfd1 Rfd8 17.Nd4 Bb4 18.b3 Rac8 19.bxc4 dxc4 gave Black a passed pawn on c4 and took White's b-pawn off; the pair on c5 and d5 was gone.",
+      "On c4 the pawn hit b3 and d3, and White had to spend 18.b3 on it; the pair behind had hit only b6, d6, c6 and e6.",
+      "22...c3 23.Rdc1 Rc5 24.Nb3 Rc6 25.Nd4 Rc7 26.Nb5 Rc5 27.Nxc3 Nxc3: White's knight needed four moves to win the pawn, and Black's knight took back on c3.",
+      "28.Rxc3 Rxc3 29.Rxc3 left queens and one rook each, White 19 points against Black's 18: the c-pawn had bought the knight, and rooks had come off.",
+      "29...Qb2 30.Qe1 Qxc3 31.Qxc3 Rd1+ 32.Qe1 Rxe1# gave the queen for a rook and mated with the other rook: 14 points against 9 before 31...Rd1+."
+     ]
+    },
+    {
+     "n": 45,
      "x": "",
      "sub": [
       "Use: before keeping a pair mobile, count pieces that can blockade the square in front of each pawn; with no bishop for that job, one passed pawn is worth more.",
       "When his pawn can challenge your front pawn, count the recapture: the pawn that takes back becomes passed on the file it lands on.",
-      "With queens and one rook each, count his back rank before offering queen for rook: a king with its own pawns behind it has no flight square.",
+      "With queens and one rook each, count his back rank before offering queen for rook: a king on g1 with f2, g2 and h2 in front of it has no flight square.",
       "Limit: the push is wrong when his bishop can sit in front of the pawn."
      ]
     },
     {
-     "n": 43,
+     "n": 46,
      "x": "",
      "sub": [
-      "If he still has the bishop that reaches the blockade square, the pushed pawn becomes a target on a square he controls, and the pair you gave up was worth more.",
+      "If he still has the bishop that reaches c4 or c3, the pushed pawn becomes a target on a square he controls, and the pair you gave up was worth more.",
       "Count the bishops before the pawns."
      ]
     }
@@ -465,29 +504,41 @@
    "h": "Sacrificing a knight for a pawn that runs",
    "pts": [
     {
-     "n": 44,
+     "n": 47,
      "x": "",
      "sub": [
-      "Decision: move the attacked knight, or leave it and let your pawn run.",
-      "The sacrifice is a knight for a pawn, but the pawn stands three squares from queening and its advance gives check on the way.",
-      "Count the moves the pawn needs, not the points it is worth.",
+      "Decision on move 12: move the attacked knight, or leave it and answer 13.hxg4 with 13...hxg3, letting your pawn run.",
+      "The sacrifice is a knight for a pawn, but the pawn on g3 stands three squares from queening and its advance gives check on the way.",
+      "Count the moves the pawn needs, not the points it is worth: in one game it needed five.",
       "The pawn pays before it queens: it drags a defender off squares it was guarding.",
       "The pawn opens the diagonal or file of the piece behind it."
      ]
     },
     {
-     "n": 45,
+     "n": 48,
      "x": "",
      "sub": [
       "His king in the centre is a second target: a pawn run that also drives the king can mate.",
       "The queen can enter on the square the pawn vacated.",
       "Use: before trading a piece for a pawn, count the pawn's remaining moves to the last rank, and count each check it gives on the way.",
-      "Sacrifice when the pawn's advance also pulls a defender off a square.",
+      "Sacrifice when the pawn's advance also pulls a defender off a square: a rook dragged from h1 to f1 leaves two squares behind.",
       "Time the sacrifice so the pawn opens the diagonal of your bishop or the file of your rook; a passer that opens nothing is only a pawn."
      ]
     },
     {
-     "n": 46,
+     "n": 49,
+     "x": "In one game:",
+     "sub": [
+      "13...hxg3 14.Rg1 Rh1 15.Rxh1 g2 16.Rf1 Qh4+ 17.Kd1 gxf1=Q+: from g3 the pawn went to g2, took on f1 and queened, five Black moves for a knight.",
+      "14.Rg1 Rh1 15.Rxh1 g2 pulled White's rook from h1 to f1, so it no longer defended g1 or h1.",
+      "18...Bxg4+ came with check because the g-pawn had left g3 and the h-pawn had opened h5; before the sacrifice neither square was free.",
+      "16...Qh4+ 17.Kd1 18...Bxg4+ 19...Qe1+ 20.Qd1 Qxd1# drove the king from e1 to c1 and mated it on move 20, with his knight still on b1.",
+      "19...Qe1+ used e1, the square the new queen had left, and 20.Qd1 Qxd1# mated on the first rank the pawn had opened.",
+      "At the end: White 20 points against Black 27, Black's queen on d1 and White's queen gone: a knight was the price and a queen was the receipt."
+     ]
+    },
+    {
+     "n": 50,
      "x": "",
      "sub": [
       "Aim the pawn at the file of his king; a king on the first rank is a piece the extra pawn attacks.",
@@ -502,7 +553,7 @@
    "h": "A pawn given for a passer on d3",
    "pts": [
     {
-     "n": 47,
+     "n": 51,
      "x": "",
      "sub": [
       "Two plans against an attacked pawn: hold the pawns (the drawing choice), or give the pawn for a **passed pawn**, the ambitious plan.",
@@ -512,7 +563,18 @@
      ]
     },
     {
-     "n": 48,
+     "n": 52,
+     "x": "In one game, Black's c-pawn was attacked on c5:",
+     "sub": [
+      "...c4 holds the pawns: four pawns each, and it should be equal (the drawing choice).",
+      "...d4 is the ambitious plan: 27...d4 gives the c-pawn for a passed pawn on d3, and 28...d3 and 29...d2 keep the pawn moving.",
+      "The passer pulled White's pieces to it, and the plan was rewarded when White erred with Bd1.",
+      "30...Bd3 took the restraint off the pawn; 31...Bxb5 protected d2 and freed the rook to come to e6.",
+      "35...Nd5 and 36...Ne3: the knight went to e3 through d5, and the rook on f1 could not hold both the pawn and the bishop."
+     ]
+    },
+    {
+     "n": 53,
      "x": "",
      "sub": [
       "Procedure: count the pawns before you give one; push the pawn that makes a passer; take the piece that blocks the passer; bring the rook behind the passer; route the knight to the square in front.",
@@ -527,7 +589,7 @@
    "h": "Forcing the d-pawn through",
    "pts": [
     {
-     "n": 49,
+     "n": 54,
      "x": "",
      "sub": [
       "A doubled-pawn position with the bishop pair and a passed d-pawn is double-edged.",
@@ -537,7 +599,17 @@
      ]
     },
     {
-     "n": 50,
+     "n": 55,
+     "x": "In one game:",
+     "sub": [
+      "In this double-edged position, 21.Rac1 was too casual: 21.d6 was the stronger test.",
+      "Black's best defence was ...Bd6, which blockades the pawn; ...Qd6 was the wrong plan.",
+      "With the queen on d6 the pawn went through by force: 23.f4 drove the bishop off the a7-g1 diagonal, and 24.Bc5 and 25.Be7 took the queen's squares.",
+      "Every move was a check or a threat, so Black had no time to blockade: 26.d6 and 27.d7 won a piece."
+     ]
+    },
+    {
+     "n": 56,
      "x": "",
      "sub": [
       "Procedure: note which piece can blockade; drive that piece away with a threat; push one square at a time; keep every move a check or a capture; take the piece that stops the pawn.",
@@ -552,7 +624,7 @@
    "h": "The passed pawn as a criminal that must be locked up",
    "pts": [
     {
-     "n": 51,
+     "n": 57,
      "x": "",
      "sub": [
       "A passed pawn on the 2nd rank (for the opponent, deep) is a criminal that must be locked up: keep a blockader in front of it.",
@@ -563,7 +635,19 @@
      ]
     },
     {
-     "n": 52,
+     "n": 58,
+     "x": "In one game:",
+     "sub": [
+      "15...Qc7 was the mistake: 15...Rb8 first was safer.",
+      "16.Nxd7 Nxd7 17.Qb3 hit d5 and c5 at once, and White won a centre pawn.",
+      "Black played on with ...Rxb1 and 20...c4, which gave him the passed c-pawn, his only hope.",
+      "21.Bxh7+ won another pawn but gave up the bishop on c2, which was the blockader.",
+      "The pawn reached c2, deep in White's camp, and had to be locked up.",
+      "27.Qg5 was the second mistake; 27.e5 would have kept White's advantage; 27...Qc4 put the queen where it supports the pawn."
+     ]
+    },
+    {
+     "n": 59,
      "x": "",
      "sub": [
       "Use when you are a pawn down with a passer, when his bishop is the only blockader, and when his queen can be pulled away from the pawn.",
@@ -574,10 +658,10 @@
    ]
   },
   {
-   "h": "Botvinnik's passed pawn on the sixth",
+   "h": "The passed pawn on the sixth",
    "pts": [
     {
-     "n": 53,
+     "n": 60,
      "x": "",
      "sub": [
       "Pushing to the 6th rank makes the passer; build on the file behind it.",
@@ -587,7 +671,19 @@
      ]
     },
     {
-     "n": 54,
+     "n": 61,
+     "x": "In one game:",
+     "sub": [
+      "9...dxc4 opened the diagonal for the bishop on c8; ...e6 was the safer plan.",
+      "12.d5 and 13.d6 gave White a passed pawn on the 6th rank.",
+      "22.Rc2 and 23.Ba2 prepared b4: build on the c-file so the pawn becomes a runner.",
+      "24.b4 gave a pawn to open the c-file: a sacrifice to amplify the asset.",
+      "25.Rc7 took the 7th rank, and 26.dxc7 put the pawn on the 7th and took the rook.",
+      "31.Rxf7 and 32.Be6 won: 32.Be6 won the rook on c8, and the opposite bishops did not help Black."
+     ]
+    },
+    {
+     "n": 62,
      "x": "",
      "sub": [
       "Procedure: push the pawn to the 6th rank; put both rooks on the file behind it; give a pawn to open that file; take the blockader; bring the bishop to the winning square.",
@@ -602,7 +698,7 @@
    "h": "Hanging pawns that become a passer",
    "pts": [
     {
-     "n": 55,
+     "n": 63,
      "x": "",
      "sub": [
       "**Hanging pawns** left by his last capture are a liability for their owner.",
@@ -613,7 +709,19 @@
      ]
     },
     {
-     "n": 56,
+     "n": 64,
+     "x": "In one game:",
+     "sub": [
+      "16...bxc5 left Black with hanging pawns on c5 and d5, a liability.",
+      "17.Ne2 was the error: a rook to e1 would have held the balance.",
+      "17...Bh6 and 18.Ba3 gave Black both long diagonals and the dark squares.",
+      "19...Ng4 and 20...Nde5 aimed both knights at e3 and f2.",
+      "22...d4 started the passed pawn (the pawn does the work), and 26...d3 27...d2 28...d1=Q finished the job: 28...d1=Q won the rook back with interest.",
+      "39...Bxb6 and 40...Rxb3 won the endgame with the outside passer."
+     ]
+    },
+    {
+     "n": 65,
      "x": "",
      "sub": [
       "Procedure: look at the pawns his last capture left behind; compare passive with active before moving; bishops to the longest diagonals; knights to squares in front of his king; push the passer while his pieces watch it.",
@@ -622,7 +730,7 @@
      ]
     },
     {
-     "n": 57,
+     "n": 66,
      "x": "",
      "sub": [
       "If his blockader stands in front and your rooks have no file, the pawn is a target, and hanging pawns can be a liability for the side that owns them."
@@ -634,7 +742,7 @@
    "h": "Two hats, one position: the pin and the passed pawn",
    "pts": [
     {
-     "n": 58,
+     "n": 67,
      "x": "",
      "sub": [
       "**Two hats, one position**: a pin and a passed pawn are the same plan seen twice.",
@@ -645,7 +753,7 @@
      ]
     },
     {
-     "n": 59,
+     "n": 68,
      "x": "",
      "sub": [
       "Use: when a passed pawn and a pin exist together, play the pawn move that keeps the pin alive: the pawn is the clock and the pin is the cage.",
@@ -656,10 +764,12 @@
      ]
     },
     {
-     "n": 60,
+     "n": 69,
      "x": "",
      "sub": [
-      "It also fails when a defender can remove the bishop that keeps the pin alive; keep that bishop off the board or the plan dies."
+      "It also fails when a defender can remove the bishop that keeps the pin alive; keep that bishop off the board or the plan dies.",
+      "In one game, 20...Qb6 and 21...c4 were both available, and the d6 pawn only worked because Black spent moves on a2 and b2.",
+      "In another game the whole plan hung on 19...Bxf5 being impossible: a defender who keeps that bishop on the board keeps the game alive."
      ]
     }
    ]
@@ -668,17 +778,19 @@
    "h": "Breaking through with passed pawns on two wings",
    "pts": [
     {
-     "n": 61,
+     "n": 70,
      "x": "",
      "sub": [
       "Count the pawns on the wing first: with more pawns there, a breakthrough exists, and one pawn move can open it.",
       "A backward pawn is not a dead pawn: in the endgame it can become the breaking pawn, because the squares in front of it are empty.",
       "Prepare the break with quiet moves that take squares from the enemy king before the break comes.",
-      "Do not open the position for the enemy king: capturing can activate his king and make the win harder; count that cost."
+      "In one game, a4 and b3 together took squares from the enemy king before the break.",
+      "Do not open the position for the enemy king: capturing can activate his king and make the win harder; count that cost.",
+      "There the capture on d5 gave the black king activity and made the win harder."
      ]
     },
     {
-     "n": 62,
+     "n": 71,
      "x": "",
      "sub": [
       "Two passed pawns on two wings beat one king: it cannot cover both, so one queens.",
@@ -687,7 +799,7 @@
      ]
     },
     {
-     "n": 63,
+     "n": 72,
      "x": "",
      "sub": [
       "Procedure: count pawns on each wing and find the stronger wing; find the break that makes a passed pawn there; play quiet moves that take squares from his king first; walk your king to the centre behind the pawns; make the break, and if a second break appears on the other wing, use it too.",
@@ -697,17 +809,27 @@
      ]
     },
     {
-     "n": 64,
+     "n": 73,
      "x": "",
      "sub": [
       "Passed pawns on both wings — push the one furthest from his king.",
       "Limit: a break on the wrong wing loses the game.",
       "If the enemy king is near and your king is far, the break only makes a passed pawn for him to take.",
-      "The method needs the enemy king kept away, which is what the quiet moves are for."
+      "The method needs the enemy king kept away, which is what the quiet moves are for.",
+      "In that game the black king never reached the queenside in time."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "White chose between 22.c6, pushing the pawn past the square Black's pieces are watching",
+   37
+  ],
+  [
+   "the lecture says Riumin's ...Qd6 was the wrong plan.",
+   54
+  ]
+ ]
 }

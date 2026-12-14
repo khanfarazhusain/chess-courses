@@ -100,7 +100,7 @@
      "sub": [
       "A capture he answers with mate is not a capture: check his mating reply first and keep the piece still if so.",
       "A material win is enough when the position stays safe: a stable extra piece with no counterplay wins without a mate.",
-      "**Limit:** the order is a search order, not a proof: a quiet move can win more than any check, and the lecture finds its win only after rejecting the checks, so stop when the line is clear, not at the first forcing move."
+      "**Limit:** the order is a search order, not a proof: a quiet move can win more than any check, and in one example the win is found only after the checks are rejected, so stop when the line is clear, not at the first forcing move."
      ]
     }
    ]

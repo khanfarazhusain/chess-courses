@@ -113,7 +113,7 @@
      "x": "",
      "sub": [
       "...Rxe3 wins the pawn and opens the attack (22...Rxe3 23.Rxe3...Rxe3 24.Bf2...Nd5).",
-      "...Rc3,...Ne2+,...Rxh3+ and...Qh3# end the game.",
+      "26...Rc3, 27...Ne2+, 28...Rxh3+ 29.gxh3 29...Ndf4 and 30...Qh3# end the game.",
       "Procedure: look at his pawn break and stop it before it comes.",
       "Give him the file only if the backward pawn is the better target.",
       "Trade the piece that could open his position."

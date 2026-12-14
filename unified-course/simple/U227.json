@@ -224,7 +224,7 @@
      "n": 20,
      "x": "",
      "sub": [
-      "Lecture shows f6 was winning move, Capablanca's Kd4 allowed draw Black did not find.",
+      "f6 was winning move; Capablanca's Kd4 allowed draw Black did not find.",
       "Lesson is precision, not memory."
      ]
     }
@@ -490,7 +490,7 @@
       "**Look for two connected passed pawns:** pawn on b7 only stopper, can be removed.",
       "Find pawn that stops connected passed pawns; connected passed pawns need one stopper removed.",
       "Your pawns blocked by one pawn: undermine it.",
-      "**Bxa6 undermines stopper:** move that makes dream real; attack it with bishop.",
+      "**Bxa6 (bishop takes a6) undermines stopper:** move that makes dream real; attack it with bishop.",
       "Bishop sacrifice for two connected passed pawns usually right."
      ]
     },
@@ -500,7 +500,7 @@
      "sub": [
       "**He should refuse bishop:** taking it gives pawns free road.",
       "**Trade rooks first:** trade one pair rooks to simplify; you can simplify with check, do it.",
-      "**Rxf8 check comes before pawns move.**",
+      "**Rxf8 check (rook takes f8) comes before pawns move.**",
       "**Apply Tarrasch rule:** your rook goes behind passed pawns, his rook cannot.",
       "Rooks belong behind passed pawns, yours and his."
      ]
@@ -513,7 +513,7 @@
       "**Pawns win material:** d7 after knight gone wins game.",
       "Rook behind pawn on seventh wins pieces; push, win material blocking them.",
       "He defends with rook: take defender.",
-      "**Limit:** Black had good defence: Rxf1 then Re3, giving back pawn to reach position where White only small edge."
+      "**Limit:** Black had good defence: Rxf1 (rook takes f1) then Re3, giving back pawn to reach position where White only small edge."
      ]
     },
     {

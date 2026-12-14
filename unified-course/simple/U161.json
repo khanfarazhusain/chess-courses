@@ -134,8 +134,8 @@
       "**A fixed pawn structure is a plan** for the side that can attack it.",
       "Judge his pawns before your own pieces: which of his pawns can never move?",
       "When his pawns cannot move, your **pawn breaks** become long plans and do not expire.",
-      "Name the break that attacks them: e.g. c4 and d5 were one plan, eight moves apart.",
-      "Fixing his pawns was called the strategic mistake; use this when his pawns cannot move and yours can."
+      "Name the break that attacks them: in one game 14.c4 and 22.d5 were one plan, eight moves apart.",
+      "Black's 11...f5 fixed his own pawns: that was the strategic mistake; use this when his pawns cannot move and yours can."
      ]
     },
     {
@@ -145,7 +145,7 @@
       "Do not hurry the break: put rooks on the files first, then play it.",
       "Use the break when your rook already stands on the file the break needs.",
       "Play the break when the pawn that takes back is supported.",
-      "Put the queen on a square that looks at **two targets**: e.g. Qb4 looks at f8 and makes...Bxd5 bad; one look can be worth more than one pawn.",
+      "Put the queen on a square that looks at **two targets**: e.g. 24.Qb4 looks at f8 and makes ...Bxd5 bad for Black; one look can be worth more than one pawn.",
       "Use that queen placement when his king is on the wing and your queen can look at it."
      ]
     },
@@ -153,7 +153,7 @@
      "n": 14,
      "x": "",
      "sub": [
-      "When a piece guards the square you want, **deflect** it with a pawn or a check before you take.",
+      "When a piece guards the square you want, **deflect** it with a pawn or a check before you take: 29.e6 deflects the bishop, and 31.Ne5 wins it.",
       "A pawn break that wins a piece is the same plan as a pawn break that wins a square.",
       "Limit: a fixed structure is only a target when you can attack it.",
       "Limit: if your own pawns are fixed too, the breaks cancel out and the plan must be a piece manoeuvre, not a pawn move."

@@ -11,9 +11,9 @@
      "sub": [
       "Do not do arithmetic: 3+3 = 5+1 = 6, but two minors are much better than rook+pawn in most positions.",
       "9 = 3+3+3 does not make three minors equal to queen: they are much better, usually better than queen+pawn.",
-      "Reason: coordination — two minors hit same pawn/square from two directions; rook or queen defends only one, so the other takes.",
+      "Reason: coordination — two minors hit same pawn/square from two directions; rook or queen defends only one, so the other takes. Two minors on one point already beat a single defender.",
       "Pawn cannot help rook/queen; queen cannot attack and defend her pawn at once.",
-      "Reverse: one minor defends while the other stays free."
+      "Reverse: a rook's or queen's attack on a defended pawn is met by one minor, while the other stays free."
      ]
     },
     {
@@ -23,12 +23,22 @@
       "Only real pawn-rook coordination is advanced passed pawn supported from behind by rook — the exception.",
       "Modern values: bishop ~3.3, rook under 5, bishop pair in open position ~6.5-7.",
       "Queen for three coordinated pieces is really 9 for 10.",
-      "Never trade two minors for rook+pawn on equal numbers; when you can win material with pieces vs rook, do it.",
-      "Method with queen for two pieces: don't fear it when his king stays central; take the two pieces, rooks to open file, bishop on long diagonal, mate on back rank."
+      "At the board \"3-5-9\" is fine, with \"two pieces beat rook and pawn\" added.",
+      "Never trade two minors for rook+pawn on equal numbers; when you can win material with pieces vs rook, do it."
      ]
     },
     {
      "n": 3,
+     "x": "Two model positions:",
+     "sub": [
+      "Italian-type position: White wins a piece for the exchange with sensible-sounding arguments (Black's pawns broken, his king dragged out, the f-file White's). Yet Black is much better by simply taking, moving the king and finishing development. This is exactly how players talk themselves into it.",
+      "Grunfeld line: White has two bishops and a knight against queen and pawn. Engines up to Stockfish 11 called it better for the queen, but it is nearly winning for White, more so with every engine version.",
+      "White's plan there: castle, Re1, Bb2, aim the bishops at the king. Every Black pawn move creates a new square to attack.",
+      "Material \"equality\" by the school numbers is not real: judge by coordination and king safety."
+     ]
+    },
+    {
+     "n": 4,
      "x": "",
      "sub": [
       "Limit: rook-supported passed pawn (smaller margin than raw arithmetic); exposed king or raging attack overrides balance; very open positions where rook on open file dominates a badly placed minor pair (rare, must be shown); many loose pawns/pieces where queen's range, speed and forks beat three slow pieces; scattered pieces or pieces tied to pawns — queen dominates."
@@ -37,10 +47,34 @@
    ]
   },
   {
+   "h": "Queen for two pieces against the king in the centre",
+   "pts": [
+    {
+     "n": 5,
+     "x": "In one game, the queen is given against the king on e7:",
+     "sub": [
+      "3.Qf3 is unusual (3.Nf3 and 3.Bc4 are normal). 5.d4 and 6.e5 give White the centre; 6...Ne4 and 7...g5 hit back on the kingside.",
+      "9.Nd2 looks like a blunder, because 9...Bg4 wins the queen (with his queen on f3, play ...Bg4). Has White just lost it?",
+      "10.Nxe4 Bxf3 11.Nf6+ is the point: the check keeps the attack (with his king on e7, check on f6). White gives the queen for two pieces and an attack on the king on e7.",
+      "13.Nxg5 and 15.0-0 are the confident moves: castle even when material down. It is safe with one piece for the queen, and the f1 rook hits f7. Two pieces and the f-file beat a queen without a king.",
+      "25.Bc6+ opens the back rank, and 28.Rxf8# ends it, with Black's king on d8 and the f8 rook overloaded."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Do not fear a queen sacrifice for two pieces: give the queen when his king stays in the centre, and take the two pieces. Put the rooks on the open f-file, use the bishop on the long diagonal, and mate on the back rank with the king on d8.",
+      "Limit: the sacrifice is good only while Black's king is on e7. Black should have castled earlier; with the king safe, the two pieces are not enough."
+     ]
+    }
+   ]
+  },
+  {
    "h": "Two pieces for a rook: count the pawns",
    "pts": [
     {
-     "n": 4,
+     "n": 7,
      "x": "",
      "sub": [
       "Criterion is count including pawns: two pieces for rook is bad arithmetic unless exchange leaves unstoppable majority.",
@@ -51,12 +85,31 @@
      ]
     },
     {
-     "n": 5,
+     "n": 8,
+     "x": "In one game, at move 24:",
+     "sub": [
+      "White chose between 24.Nxd5 (knight and rook for two rooks and a pawn) and 24.a4 or 24.Na4 (keep material level and squeeze).",
+      "24.Nxd5 Rxd5 25.Rxd5 Rxd5 26.Bxd5 took pawn, rook and rook for knight and rook: 34 against 33 became 26 against 22.",
+      "The receipt: queen, rook and bishop against queen and two bishops, six pawns against seven; the extra point came from d5.",
+      "Black's c4 pawn could not go to c3 without being taken. So the c4 bishop had a free hand on a2-g8, and the b5 knight could not be driven off.",
+      "26...Qxb5 left 23 against 22: the exchange was two points for two pieces, and White's edge was the b- and a-pawns."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "The majority is the plan:",
+     "sub": [
+      "27.a4 Qb6 28.Qe4 Nd8 29.Bxb7 Nxb7 30.b4, then 33.Qc4 34.Rd5 35.b5 took the b-pawn from b2 to b5, because the bishop that could stop it was exchanged.",
+      "45.b6 Qd6 46.Qb5+ Ke7 47.b7 Bc7 48.b8=Q queened it while Black's pieces watched."
+     ]
+    },
+    {
+     "n": 10,
      "x": "",
      "sub": [
       "The pawn he takes back is often not the one that matters; look at your own pawn majority.",
-      "With a passed pawn, count pieces left that can cover queening square before pushing to 7th.",
-      "Limit: wrong when his pawn can still move (if...c3 attacks your bishop or his other-wing majority is sound); count his pawn moves before points."
+      "With a b-file passed pawn, count the pieces he has left that can cover the queening square before pushing it to the 7th.",
+      "Limit: the sequence is wrong when his pawn can still move (if ...c3 attacks your bishop, or his other-wing majority is sound): then the two pieces are lost for a rook that was doing no work. Count his pawn moves before the points."
      ]
     }
    ]
@@ -65,21 +118,33 @@
    "h": "Queen + two knights vs two bishops: king walk",
    "pts": [
     {
-     "n": 6,
+     "n": 11,
      "x": "",
      "sub": [
       "Keep the bishops; doubled pawns are their price; count what his bishops can do before advancing.",
       "Stop his checks, centralise queen, then walk king to square no bishop can check.",
       "Take the pawn break he ignores; it opens a file and wins material.",
       "Bring queen and second knight to attack, then walk king to safety and mate with knight pair + queen.",
-      "Use when his king has open squares, yours none to fear, his bishops stuck behind own pawns."
+      "Use it with queen and two knights against two bishops, when his king has open squares, yours has none to fear, and his bishops are stuck behind his own pawns."
      ]
     },
     {
-     "n": 7,
+     "n": 12,
+     "x": "In one game:",
+     "sub": [
+      "27.Bc2 and 28.Qg4 keep the bishops; the doubled pawns are their price.",
+      "28...b4 and 29...Kg7 stop the checks and put the king safe. 30...Qd5 centralises the queen and holds c6: centralise the queen before the king walks.",
+      "31.Qa8 was the mistake, because the e4 break had to be met at once.",
+      "33...e4 works because the b1 bishop cannot take it; 34...Nxe4 wins the pawn and opens the e-file.",
+      "36...Ng5 and 38...Qd1+ bring the queen and the second knight to the attack.",
+      "41...Kh5 is the key: the king walks to a square where neither bishop can check. Then 42...Ng3+ and 43...Qh1# mate with the knight pair and queen."
+     ]
+    },
+    {
+     "n": 13,
      "x": "",
      "sub": [
-      "Limit: king walk safe only while his bishops cannot check; a bishop with a diagonal to your king costs tempo and attack; the rule cuts both ways."
+      "Limit: king walk safe only while his bishops cannot check; a bishop with a diagonal to your king costs tempo and attack; the rule cuts both ways. 38.Kf1 was a disaster for White."
      ]
     }
    ]
@@ -88,7 +153,7 @@
    "h": "Imbalances: shorter plan",
    "pts": [
     {
-     "n": 8,
+     "n": 14,
      "x": "",
      "sub": [
       "After every major trade ask which side has the shorter plan.",
@@ -99,11 +164,11 @@
      ]
     },
     {
-     "n": 9,
+     "n": 15,
      "x": "",
      "sub": [
       "Choose imbalance your pieces like, not biggest one.",
-      "Limit: imbalance not automatically winning; only accurate moves kept advantage; otherwise queen + two rooks would have been easier side."
+      "Limit: the imbalance was not automatically winning. 14.Bf4 was an inaccuracy and 18.Re7 a slip; only 23.Nh6+ kept the advantage. Without it, Black's queen and two rooks would have been the easier side."
      ]
     }
    ]

@@ -44,7 +44,7 @@
       "The dark bishops are traded early and Black's pawns stand on light squares, so the dark squares b6 and c7 are the targets; trade the bishop that covers the colour you want.",
       "12.Rac1 hits c7 and b6 at once, so put your rook on the file that hits two pawns.",
       "14.Qe2 probes the a6 pawn, and 15.Bf5 forces Black to weaken b6 with...g6; make him weaken the pawn with a bishop move.",
-      "16.Bh3 keeps pressure on b6 through the d7 pawn; the lecture calls this the logical follow-up."
+      "16.Bh3 keeps pressure on b6 through the d7 pawn; it is the logical follow-up."
      ]
     },
     {
@@ -52,7 +52,7 @@
      "x": "",
      "sub": [
       "19.Qb3 ties Black down; every white piece works on the same two squares, aiming queen and knight at the same pawn ties the black pieces to defence.",
-      "20.Ne5 and 23.Nxb6 win the pawn, after 22.dxe5; the lecture also shows a pawn sacrifice on b5 that wins the exchange.",
+      "20.Ne5 and 23.Nxb6 win the pawn, after 22.dxe5; a pawn sacrifice on b5 also wins the exchange.",
       "24.e6 deflects the rook, and 25.Nxa8 wins the exchange; the tactics come from the same squares, so break with a pawn when the defenders are tied down."
      ]
     },
@@ -84,7 +84,7 @@
      "n": 8,
      "x": "",
      "sub": [
-      "12...Qb6 was the big mistake; 12...Be7 would have held.",
+      "12...Qb6 was the big mistake; 12...Be7 would have held: 12...Be7 held, 12...Qb6 lost.",
       "13.Rfe1+ keeps the king on d8: check his king with the rook before he can castle.",
       "14.Qh4 15.Qh5 16.Qxf7 17.Qxh7 take the pawns, free once the king is on d8.",
       "25.Rf1 prepares 26.f3 support; fix your own pawns only when the rook needs the file, and the rook endgame after 40.Kxd3 is won.",
@@ -107,8 +107,8 @@
      "n": 10,
      "x": "",
      "sub": [
-      "7...cxb4 8.Nb5 and 9.axb4 give White the queenside, and the lecture weighs 11.Bf4 against 11.exf6.",
-      "11.exf6 gxf6 leaves Black a mobile centre that the lecture calls fragile; 11.exf6 is plan B and is preferred to 11.Bf4.",
+      "7...cxb4 8.Nb5 and 9.axb4 give White the queenside; White can choose between 11.Bf4 and 11.exf6.",
+      "11.exf6 gxf6 leaves Black a mobile but fragile centre; 11.exf6 is plan B and is preferred to 11.Bf4.",
       "Ask what his **big centre** is worth if it can be pushed: keep the tension, let his pawns come to you, and take on f6 to open the diagonal to his king.",
       "12.Bd3 13.O-O and 14.Bh6 put the bishops on the long diagonal, and 14...Rf7 is forced because 14.Bh6 ties the rook to f7."
      ]
@@ -134,5 +134,14 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "The lecture calls this the logical follow-up. 19.Qb3 ties Black down",
+   4
+  ],
+  [
+   "the lecture says 12...Be7 would have held (12...Be7 held",
+   8
+  ]
+ ]
 }

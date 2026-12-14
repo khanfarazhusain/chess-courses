@@ -30,7 +30,10 @@
      "n": 3,
      "x": "",
      "sub": [
-      "Limit: the agenda can be wrong (a move may be good only because the follow-up was seen to the end; an early inaccuracy can be punished). An agenda without calculation is a slogan, and calculation without an agenda is a computer's guess."
+      "Limit: the agenda can be wrong.",
+      "In one game 21...Bxd5 was good only because the follow-up ...Qd6 and ...Rad8 was seen to the end.",
+      "In another game 13...Nd5 was already an inaccuracy, and 15.e5 punished it.",
+      "An agenda without calculation is a slogan, and calculation without an agenda is a computer's guess."
      ]
     }
    ]

@@ -69,7 +69,7 @@
      "x": "",
      "sub": [
       "White has the **dark-square bishop** without a counterpart, a battery and pressure on g7; Black is under pressure.",
-      "The lecture prefers **22...Nc5**, a counterattack on e4, to the game move 22...fxe6.",
+      "**22...Nc5**, a counterattack on e4, was better than the game move 22...fxe6.",
       "22...fxe6 23.Rxe6 deflects the queen, and 23...Qf8 24.Ng5 is inaccurate.",
       "**24.Rf1 kept the pressure** (24.Rf1 kept White's advantage; 24.Ng5 gave Black the game).",
       "24...Nxf1 25.Qc2 was the **losing move**."
@@ -135,8 +135,8 @@
      "n": 12,
      "x": "",
      "sub": [
-      "It gives White the pawn back; the lecture calls Black's play a **gambit, not a loss**.",
-      "Lecture 122 game: 11.exf6 11...Bb7 gives Black the **bishop pair** and White the extra pawn.",
+      "It gives White the pawn back; Black's play is a **gambit, not a loss**.",
+      "In one game, 11.exf6 11...Bb7 gives Black the **bishop pair** and White the extra pawn.",
       "12.Be2 12...Qb6 and 13...O-O-O make the **opposite-side castling** game with the h-file open.",
       "16...b4 17...c5 18...Qc7 19...Ne5 put the knight on e5 and the rooks on the h-file.",
       "19...Ne5 uses the **pin on the d4 pawn**."
@@ -148,7 +148,7 @@
      "sub": [
       "21...Rxd4 24...Rxg2+ 26...Rgxg3 and 30...Rg2+ win material, and White resigned.",
       "24...Rxg2+ starts the finish.",
-      "Lecture 123 game: 11.Qf3 was an **inaccuracy**.",
+      "In another game, 11.Qf3 was an **inaccuracy**.",
       "11.exf6 11...Bb7 12.g3 was the topical move; 11.Qf3 left Black clearly better.",
       "12...Qb6 13.Qe3 13...O-O-O 14.O-O-O 14...Qa5 puts the queen on a5 against a king that castled long."
      ]

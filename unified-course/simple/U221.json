@@ -225,5 +225,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "the lecture walks it to d5 and c5 and back.",
+   4
+  ]
+ ]
 }

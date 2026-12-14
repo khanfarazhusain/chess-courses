@@ -148,7 +148,7 @@
      "x": "",
      "sub": [
       "You count the ending — count the king's moves, not just the pieces.",
-      "Limit: with the black king already on h8 the same moves win nothing, as L79 shows.",
+      "Limit: with the black king already on h8 the same moves win nothing: that is the wrong-coloured bishop draw above.",
       "Here the black king was on e8 and White moved first, and one tempo decided the result."
      ]
     }
@@ -213,7 +213,7 @@
       "Not every bishop and pawn ending is won.",
       "Here the bishop stops the pawn and the black king is close enough to help.",
       "King f5 does nothing: whenever the pawn steps to e7, his bishop takes it; the pawn on e7 is lost if the bishop can take it.",
-      "You cannot win with a lone bishop after that, as L78 shows.",
+      "You cannot win with a lone bishop after that: king and bishop against king is a draw.",
       "His king can also come to e8 and sit in front of the pawn; his king in front is worth more than your extra bishop."
      ]
     },
@@ -221,7 +221,7 @@
      "n": 19,
      "x": "",
      "sub": [
-      "The result is a draw, and the lecture warns that this is a question of the exact configuration, not a general rule.",
+      "The result is a draw, but this is a question of the exact configuration, not a general rule.",
       "Learn the shape: his bishop on the **long diagonal**, his king in the way, no win.",
       "A bishop on the long diagonal holds the pawn back; do not force the pawn, that is how the draw comes.",
       "Procedure: find his bishop's diagonal and where it can be driven off.",
@@ -244,7 +244,7 @@
      "x": "",
      "sub": [
       "You count the ending — one diagonal can be enough.",
-      "Limit: the same material wins when his bishop is on another diagonal and his king is far, as L83 shows.",
+      "Limit: the same material wins when his bishop is on another diagonal and his king is far: see the eviction with a same-coloured bishop below.",
       "The difference is not the material but the squares the pieces control."
      ]
     }
@@ -291,7 +291,7 @@
      "sub": [
       "You calculate — check the bishop colour first.",
       "Limit: the method fails against an opposite-coloured bishop, because your bishop cannot reach the square that evicts his.",
-      "The lecture makes this the key condition, and it cannot be worked around."
+      "This is the key condition, and it cannot be worked around."
      ]
     }
    ]
@@ -303,10 +303,10 @@
      "n": 26,
      "x": "",
      "sub": [
-      "This position is a draw, but only with exact moves: one careless square and the eviction of L83 works.",
+      "This position is a draw, but only with exact moves: one careless square and the eviction with a same-coloured bishop works.",
       "King d5 is the only drawing move: it looks after the f6 square (the eviction square) and keeps the bishop's eviction from working.",
       "King e4 is the complementary move in the other line: the king covers the squares the bishop cannot.",
-      "The king and bishop must cover different squares, never the same one; that is what the lecture calls being **team partners**."
+      "The king and bishop must cover different squares, never the same one; that is being **team partners**."
      ]
     },
     {
@@ -338,7 +338,7 @@
       "You are winning — force his king to the wrong side.",
       "You count the ending — check the king's square before the material.",
       "Limit: the draw needs the right position.",
-      "With the black king on c6 instead of c5 or d5, the eviction works and the pawn wins, as the lecture's own note says.",
+      "With the black king on c6 instead of c5 or d5, the eviction works and the pawn wins.",
       "There is no general rule here, only the exact squares."
      ]
     }

@@ -142,7 +142,7 @@
      "sub": [
       "You are winning — take the defending king's squares away first.",
       "Limit: the Vancura position needs the pawn on the rook's file.",
-      "With the white pawn on a central file and the king near, the same rook moves do not hold, and the Philidor position of L49 and L50 is the right method.",
+      "With the white pawn on a central file and the king near, the same rook moves do not hold, and the Philidor position is the right method.",
       "The file of the pawn decides which defence you use.",
       "Limit: the defence fails if the pawns are on different files and one of them can run."
      ]

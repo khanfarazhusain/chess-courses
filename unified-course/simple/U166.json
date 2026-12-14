@@ -28,7 +28,7 @@
      "n": 3,
      "x": "",
      "sub": [
-      "Prefer structures where the \"fix\" for one weakness does not create the next: taking with the c-pawn then leaves an isolated pawn on d4 **and** an isolated pawn on c3 — two long-term problems instead of none.",
+      "Prefer structures where the \"fix\" for one weakness does not create the next: taking with the c-pawn \"solves\" nothing, it leaves an isolated pawn on d4 **and** an isolated pawn on c3 — two long-term problems instead of none.",
       "If you already have an isolated pawn, play actively: it is a dynamic weakness and fine while your pieces are more active than the opponent's.",
       "It becomes fatal once pieces are traded."
      ]
@@ -112,7 +112,7 @@
      "x": "",
      "sub": [
       "**A pawn that needs a rook to hold it is better spent**: defending d4 a second time meant putting a rook on d1, the square the pawn itself blocks; White never played a move whose only job was d4.",
-      "**Count the moves the pawn costs him**: the queen made three moves for one pawn while White played Bf4, Rad1, Bd3 and Ne4.",
+      "**Count the moves the pawn costs him**: after 14.h5 Bxf3 15.Qxf3 Qxd4 16.Bf4 b4 17.Rad1 Qc4 18.Bd3 Qc6 the queen made three moves for one pawn while White played Bf4, Rad1, Bd3 and Ne4.",
       "**The pawn on the fifth rank is safe**: h5 attacks g6 and cannot be taken by the g7 pawn in front of it, so spending d4 also fixes a pawn on his kingside for good."
      ]
     },
@@ -121,7 +121,7 @@
      "x": "",
      "sub": [
       "**The material count lags the position by ten moves**: White was a pawn down from move 15 and level again at move 28, when the rook took the bishop on e7 the knight had been traded for at move 25.",
-      "**Dark squares are the return on the pawn**: Bf4, Bd3 and Be5 put both bishops on the a7-g1 and h7-b1 diagonals, and the queen reached g3 with the g7 pawn as target.",
+      "**Dark squares are the return on the pawn**: 16.Bf4, 18.Bd3 and 20.Be5 put both bishops on the a7-g1 and h7-b1 diagonals, and the queen reached g3 at move 21 with the g7 pawn as target.",
       "Use: when your isolated pawn is attacked once and defended once, count the moves each side needs before you add a defender."
      ]
     },

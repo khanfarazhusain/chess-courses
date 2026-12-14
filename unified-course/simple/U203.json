@@ -294,7 +294,7 @@
      "x": "",
      "sub": [
       "12.Na4 stops 12...b5, because 13.Nb6 would hit the rook and the bishop; 12.Na4 keeps b5 under control and 13.Nb6 wins the exchange.",
-      "The lecture gives 12...b5 13.Nxe6 13...Rb8 as the only move, with 12...Rb8 the only move in the b5 line; 12...Be7 lost at once to 14.Nxe6.",
+      "After 12...b5 13.Nxe6, 13...Rb8 is the only move, with 12...Rb8 the only move in the b5 line; 12...Be7 lost at once to 14.Nxe6.",
       "14.Nxe6 14...fxe6 15.Bxe6 win two pawns: take on e6 when the pawn on f7 must recapture, and it works because 14...fxe6 opens the file to e6 for the bishop."
      ]
     },
@@ -335,7 +335,7 @@
      "x": "",
      "sub": [
       "9...c4 10...Qa4+ 11...Bd7 take the a4-e8 diagonal and the dark squares: take on the queen side with c4 and Qa4+.",
-      "9...c4 is stronger than 9...Nb4, which the lecture calls inaccurate.",
+      "9...c4 is stronger than 9...Nb4, which is inaccurate.",
       "11...Be7 or 11...Bc5 keep f2 under fire while the king castles short.",
       "12...Qb6 threatens Qf2 mate, and White resigned here: finish with Qb6 and the mate on f2.",
       "The queen on b6 works only while f2 has one guard."
@@ -352,5 +352,14 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "the lecture says it beats 7.Kf1)",
+   26
+  ],
+  [
+   "8...Qb5 9...Bd7 hits the queen (answer Qb3 with Qb5 and Bd7)",
+   30
+  ]
+ ]
 }

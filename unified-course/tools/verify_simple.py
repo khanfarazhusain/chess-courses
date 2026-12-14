@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SIMPLE = ROOT / 'unified-course' / 'simple'
 COURSE = ROOT / 'app' / 'course'
 
-REF_RX = re.compile(r'\bC\d{1,2} L\d+[a-z]?\b|\b(?-i:[GPKNL])\d{1,3}(?-i:[a-z])?\b|\bnotes? ids?\b|\b(?:course|courses|lesson|lessons) \d+\b|\bU\d{3}[a-z]?\b|\bcourse [IVX]+\b|`\[', re.I)
+REF_RX = re.compile(r'\bC\d{1,2} L\d+[a-z]?\b|\bpuzzles? (?:ids? )?\d+(?:\s*(?:/|,|and|or)\s*\d+)*\b|\b(?:puzzle|bank) ids? \d+(?:\s*(?:/|,|and|or)\s*\d+)*\b|\bpython-chess\b|\blectures? \d+(?:(?:,| and| to|-)\s*\d+)*\b|\brules? \d+(?:(?:,| and| to|-)\s*\d+)*\b|\bL\d+ (?:point|p\.) ?\d+\b|\b(?-i:[GPKNL])\d{1,3}(?-i:[a-z])?\b|\bnotes? ids?\b|\b(?:course|courses|lesson|lessons) \d+\b|\bU\d{3}[a-z]?\b|\bcourse [IVX]+\b|`\[', re.I)
 MOVE_RX = re.compile(r'(?<![\w/])(?:\d+\.(?:\.\.)?\s?)?(?:\.\.\.)?((?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8]=[QRBN]|O-O-O|O-O|0-0-0|0-0)[+#]?)(?![\w])')
 SQ_RX = re.compile(r'(?<![\w/.-])([a-h][1-8])(?![\w])')
 NUM_RX = re.compile(r'(?<![\w.])(\d+(?:\.\d+)?)(?![\w])')
@@ -99,6 +99,9 @@ def clauses(t):
     return [p.strip() for p in parts if len(words(p)) >= 3]
 
 
+SOURCE_NOTE = re.compile(r"\bbank(?:'s)? (?:record|position)|\bone record back|\bFEN (?:sits|is) one record|python-chess|\bwas checked with\s+[:.]?$|\bthe FEN of that id\b|\bExample \d+ uses that position|does not confirm a forced mate", re.I)
+
+
 def check_summary(U, s, errors):
     """A lesson built from the owner's point-wise summary. With no hand-made map, coverage is checked over the
     whole lesson: every move, square, number and quoted phrase of the original theory must be in the new text,
@@ -124,9 +127,11 @@ def check_summary(U, s, errors):
                 e(f'point {p["n"]} still holds a reference: {m.group(0)!r}')
             newpts[p['n']] = txt
     text = '\n'.join(newpts.values())
+    refc = [x[0][:60] for x in s.get('confirm', []) if isinstance(x, list) and x and x[-1] == 'ref']
+    is_ref = lambda c: SOURCE_NOTE.search(c) or any(c.startswith(r) or r in c for r in refc)
     allf = set()
     for o in orig.values():
-        allf |= facts(o)
+        allf |= facts(' '.join(c for c in clauses(o) if not is_ref(c)))
     for f in sorted(allf):
         if not present(f, text):
             e(f'{f[0]} {f[1]!r} of the original is not in the new text')
@@ -138,6 +143,8 @@ def check_summary(U, s, errors):
     ncl = low = 0
     for oid, o in orig.items():
         for c in clauses(o):
+            if SOURCE_NOTE.search(c):  # a note about the source files (the puzzle bank, its records, the check tool)
+                continue
             ncl += 1
             cw = words(c)
             best = max((len(cw & b) / len(cw) for b in bw.values()), default=0)
@@ -206,7 +213,7 @@ def check(U, errors):
         if not targets:
             continue
         text = '\n'.join(newpts[n] for n in targets if n in newpts)
-        for f in sorted(facts(orig[oid])):
+        for f in sorted(facts(' '.join(c for c in re.split(r'(?<=[.;])\s+', orig[oid]) if not SOURCE_NOTE.search(c)))):
             if not present(f, text):
                 e(f'{oid}: {f[0]} {f[1]!r} is not in its new point(s) {sorted(targets)}')
     for n in newpts:

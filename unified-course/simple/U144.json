@@ -57,7 +57,7 @@
       "Own the pair: open the position, put pawns on the opposite colour to your bishops, and play on both wings.",
       "The pair wins by width.",
       "With the bishop pair: exchange pawns, open files and diagonals, and do not give up material for it.",
-      "The conversion is slow pressure on everything at once, not a tactic.",
+      "\"You will see the magic\": the conversion is slow pressure on everything at once, not a tactic.",
       "Keep the bishops far from the enemy pawns, not in front of them: a bishop behind its own pawn chain on g2 is perfectly safe."
      ]
     },
@@ -128,18 +128,19 @@
      "x": "",
      "sub": [
       "3.Bb5 Nf6 4.0-0 is the Berlin.",
-      "4...Nxe4 is about equal — equal, not a win — and is the line Kramnik used to hold Kasparov: in the Berlin, take on e4 to equalise.",
+      "4...Nxe4 is about equal (equal, not a win), and it is the line Kramnik used to hold Kasparov: in the Berlin, take on e4 to equalise.",
       "When Black takes with the knight on d4, White gets the bishop pair and the knight leaves the board.",
       "4...exd4 is the calmer recapture: take with the pawn on d4 when you want the centre.",
-      "In the modern line, 6.d5 pushes the knight away and opens the c1 bishop: meet a knight on e4 with d5."
+      "In the modern line, 5...Nxe4 6.d5 pushes the knight away and opens the c1 bishop: meet a knight on e4 with d5."
      ]
     },
     {
      "n": 12,
      "x": "",
      "sub": [
-      "8.dxc6 and 9...d5 opened the centre while the black king was still on e8.",
-      "When cramped, give the pawn back to free the bishop: 10...exf3 gave the pawn back, but the king stayed in the centre.",
+      "7.Bd3 Nf6 8.dxc6 e4 opened the centre while the black king was still on e8.",
+      "9.Re1 d5 10.Be2 exf3 gave the pawn back to free the bishop, but the king stayed in the centre: when cramped, give the pawn back to free a bishop.",
+      "11.cxb7 Bxb7 12.Bb5# showed the price: the open lines reach a king that never castled.",
       "Open only when your king is safe: do not open the centre with the king on e8.",
       "Watch the open files when the king stays on e8: a king on e8 is a target, and open lines punish an uncastled king.",
       "When his king stays in the centre, open the lines."
@@ -150,7 +151,7 @@
      "x": "",
      "sub": [
       "If you play the Berlin: take on e4.",
-      "Limit: the Berlin is equal with best play, so the fault was king safety, not the opening; Kramnik showed the defence is sound for Black."
+      "Limit: the Berlin is equal with best play, so the fault in the game was king safety, not the opening; Kramnik showed the defence is sound for Black."
      ]
     }
    ]
@@ -172,18 +173,18 @@
      "n": 15,
      "x": "",
      "sub": [
-      "The pawn you offer is the one that does not matter: 20.b4 offered a pawn no piece of Black's could attack.",
+      "The pawn you offer is the one that does not matter: 20.b4 offered a pawn on b2 that no piece of Black's could attack.",
       "20...c4 declined it and fixed the c-pawn on the fourth rank, where it could never take anything again.",
-      "The pair becomes one pawn and one hole: the central pair was gone, the d5 pawn stood alone behind the c4 pawn, and the knight on d4 had the e6 and f5 squares.",
-      "The count then moves to the piece that was defending: after the exchange on e4, Black had queen on e4 and bishop on b7 for two rooks and a queen."
+      "The pair becomes one pawn and one hole: after 21.Nd4 Qg6 22.Bxe4 the central pair was gone, the d5 pawn stood alone behind the c4 pawn, and the knight on d4 had the e6 and f5 squares.",
+      "The count then moves to the piece that was defending: 22.Bxe4 Qxe4 took the knight on e4, leaving Black a queen on e4 and a bishop on b7 for two rooks and a queen: 31 points against 28 before 23.b5."
      ]
     },
     {
      "n": 16,
      "x": "",
      "sub": [
-      "The fixed pawn is then the only target: both rooks go on the d-file and the queen on c3, and the c4 pawn has four attackers and no defender that can reach it.",
-      "The push fixed the pawn on move 20, and the pawn was taken later on c4.",
+      "The fixed pawn is then the only target: 23.b5 Qg6 24.Qe7 Qb6 25.a4 Re8 26.Qb4 a5 27.Qc3 and 30.Rfd1 31.Rd4 put both rooks on the d-file and the queen on c3, and the c4 pawn had four attackers and no defender that could reach it.",
+      "The count at the end: 38.Rc1 Qxa4 39.Rxc4 took the pawn the b4 push had fixed on move 20, and 48.h3 left White a rook and a pawn up.",
       "Use: when his pair can still advance, play the pawn move that takes its break away before counting attackers on the pawns.",
       "Offer a pawn he cannot attack: if no piece of his covers the square your pawn stands on, the offer costs nothing and the answer tells you which pawn he intends to keep."
      ]
@@ -218,28 +219,29 @@
      "n": 19,
      "x": "",
      "sub": [
-      "On c5 and d5 the two pawns faced bishop on d3, knight on c3 and both rooks on c1 and d1, and none of those pieces crossed to the kingside for many moves.",
+      "On c5 and d5 the two pawns faced White's bishop on d3, knight on c3 and both rooks on c1 and d1, and from move 15 to move 39 not one of those pieces crossed to the kingside.",
       "A pawn tying down two rooks works harder than a pawn that advances.",
-      "The first wing push takes squares from his knights: when you attack the wing, count the squares each push takes from his knights.",
-      "G5 took f4 and h4 from White's knights, and g4 took f3 and h3, leaving the g3 pawn as a target on the file the rook was opening."
+      "The first wing push takes squares from his knights: 17...g5 18.Bg3 Rfd8 19.Nd2 Nxg3 20.hxg3 g4 took f3 and h3 from White's knights and left his g3 pawn as a target on the file the rook was opening.",
+      "When you attack the wing, count the squares each push takes from his knights: g5 took f4 and h4, and g4 took f3 and h3."
      ]
     },
     {
      "n": 20,
      "x": "",
      "sub": [
-      "The rook and queen follow the pawn: put the rook on the file the wing pawn opens before pushing the pawn further; Rh8 arrived while the h-pawn was still on h5.",
+      "The rook and queen follow the pawn: 24...h5 25.Nf4 Rh8 26.Qe2 h4 27.Nf1 Bd6 28.Bd3 Qg5 29.Qd2 Qh6 put the rook on h8 and the queen on h6 behind the h-pawn.",
+      "Put the rook on the file the wing pawn opens before pushing the pawn further; Rh8 arrived while the h-pawn was still on h5.",
       "The bishop took d6 and looked at the e5 and f4 squares the knights wanted.",
-      "The trade on g3 opens the file he attacks on: after f2 is vacated, the h-file stands open with the rook on h8 and the square in front of the king empty."
+      "The trade on g3 opens the file he attacks on: 30.e4 hxg3 31.fxg3 took White's f-pawn off f2, so the h-file stood open with Black's rook on h8 and the square in front of the king empty."
      ]
     },
     {
      "n": 21,
      "x": "",
      "sub": [
-      "The break comes after the attack is ready: the c-pawn moved only on move 31, and the bishop on c5 then hit the knight on e3 that the f-pawn had uncovered.",
+      "The break comes after the attack is ready: 31...c4 32.Bb1 Rae8 33.Ne3 Bc5 34.Kf2 Rxe4. The c-pawn moved only on move 31, and the bishop on c5 then hit the knight on e3 that the f-pawn had uncovered.",
       "Move a pawn of the pair only when it hits something.",
-      "The count at the end left Black a rook, a bishop, a knight and five pawns against a bishop, a knight and four pawns.",
+      "The count at the end: 34...Rxe4 35.Rh1 Qxh1 36.Rxh1 Rxh1 37.Bc2 Bxe3+ 38.Qxe3 Rf1+ 39.Kxf1 Rxe3 left Black a rook, a bishop, a knight and five pawns against a bishop, a knight and four pawns: 16 points against 10.",
       "Use: count the pieces your pair holds on the c- and d-files before thinking of pushing either pawn."
      ]
     },
@@ -262,7 +264,8 @@
      "sub": [
       "Choice at move 7: put the bishop back on g3, or take on c4 and accept doubled pawns.",
       "Judge by the pieces, not by pawn shape alone: compare the two plans by counting activity.",
-      "Taking on c4 gives Black the bishop pair and White doubled f-pawns, but White keeps the e-file and the bishop on d6 has no good diagonal.",
+      "Taking on c4 gives Black the bishop pair and White doubled f-pawns, but White keeps the e-file and the bishop on d6 has no good diagonal: 7.Bxc4 Nxf4 8.exf4 gives Black the bishop pair and White the e-file.",
+      "So take on c4 and keep the e-file and the bishop on d3.",
       "Modern engines prefer White here: the bishop pair is worth less than activity and a target."
      ]
     },
@@ -272,15 +275,17 @@
      "sub": [
       "A bishop pair is a plan only for the side that can use the diagonals; when the pair has no targets, the plan is to take it off the board.",
       "Spend your activity to force the trade: bring the knight to e4 and offer the trade on f6.",
-      "Play Be4 to take the last bishop and keep the light squares weak: Ne4, Nxf6+ and Be4 remove both bishops and leave the light squares c6 and b7 weak.",
-      "A weak pawn is the second target: use the d-file, and the c5 pawn falls when the rook reaches d7."
+      "Play Be4 to take the last bishop and keep the light squares weak: 15.Ne4 Rfd8 16.Nxf6+ Qxf6 17.Be4 trades both bishops and leaves the light squares c6 and b7 weak.",
+      "A weak pawn is the second target: use the d-file, and the c5 pawn falls when the rook reaches d7.",
+      "18...c5 19.Ne5 puts the knight on the square the pawns left."
      ]
     },
     {
      "n": 25,
      "x": "",
      "sub": [
-      "The lecture marks 20...Bc5 as the losing move; 20...Bxe5 held the game.",
+      "20...Bc5 was the losing move; 20...Bxe5 held the game.",
+      "24.g4 wins the queen or the exchange: 24...Rxd7 25.Nxd7 Qg6 26.Nxb8.",
       "Use: when his bishop pair has no open diagonal.",
       "Use: when you have a half-open file and he has a weak pawn on it.",
       "Use: when the trade leaves you a knight against a bishop with weak squares.",
@@ -309,8 +314,9 @@
      "sub": [
       "15...Ne4 and 16...Nxc4 take the bishop pair away, and Black gets the light-square bishop without a counterpart.",
       "Park the bishop on the long light diagonal and take his bishops.",
-      "18...Qg5 threatens...Bh3, so f4 is forced: Bh3 forces f4.",
-      "37...Qxg2+ deflects the queen and collects the rook: do not take the bishop first.",
+      "18...Qg5 threatens 19...Bh3, so 19.f4 is forced: Bh3 forces f4.",
+      "25.Be5 drops a pawn to 25...f6.",
+      "37...Qxg2+ deflects the queen, and 38...Rxe2 collects the rook: 37...Qxg2+ is the point of the pressure, so do not take the bishop first.",
       "Use: when your knight can sit on c6 and still support e5."
      ]
     },
@@ -343,6 +349,7 @@
      "x": "",
      "sub": [
       "25...f5 and 26...fxe4 open the second long diagonal for the bishop on g7: open the second diagonal with a pawn break.",
+      "26.Nc6 tries to win the exchange, and 26...Nc5 lets him do it for the rook on d8.",
       "32...Bb2 parks the bishop on the long diagonal and adds pressure on e4: park the bishop on the long diagonal and take the pawns it sees.",
       "33...Nd3 was stronger than 33...Bxd5.",
       "38...Bd4+ wins because the knight on d7 is protected by the king, so it is immune.",
@@ -377,11 +384,11 @@
      "n": 33,
      "x": "",
      "sub": [
-      "23.Nd5 and 24.Nxb6 take the dark-square bishop, so White collects the bishop pair.",
-      "27.Bc3 puts the bishops on c3 and b1, and the **battery** on the b1–h7 diagonal pins the knight: put the bishops on the diagonals that point at his king.",
+      "23.Nd5 and 24.Nxb6 take the dark-square bishop, so White collects the bishop pair; 24.Nxb6 axb6 puts the pair beyond Black's reach.",
+      "27.Bc3 is the mini plan: it puts the bishops on c3 and b1, and the **battery** on the b1–h7 diagonal pins the knight. Put the bishops on the diagonals that point at his king.",
       "30.Nxd4, 31.Qh5 and 35.Qg4 take the open lines before Black can untangle.",
       "Improve the king with a small move before the forcing line.",
-      "32.Bxf5 and 33.Bh7+ give up a bishop to win, because Kxh7 allows Rxe2 taking the queen."
+      "32.Bxf5 and 33.Bh7+ give up a bishop to win, because 33...Kxh7 34.Rxe2 takes the queen; 35.Qxf7 and 36.Qxg7# end it."
      ]
     },
     {

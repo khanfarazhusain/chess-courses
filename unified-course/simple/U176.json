@@ -20,7 +20,7 @@
      "n": 2,
      "x": "",
      "sub": [
-      "E5 made d6 a light-square target.",
+      "e5 made d6 a light-square target.",
       "A **colour complex** is a weakness when the bishop of that colour is gone.",
       "Do not give up the bishop that guards your weak squares.",
       "Keep the bishop that guards your weak colour.",
@@ -32,31 +32,29 @@
      "x": "",
      "sub": [
       "Your bishop is on c8: do not trade it on f3.",
-      "Do not push e5 in front of a Benoni bishop.",
-      "**Bxf3** gave White the **bishop pair** and the light squares.",
-      "Bxf3 gave the bishop pair away.",
-      "**Bb5+** gave an absolute pin on d7."
+      "Do not push e5 in front of a Benoni bishop."
      ]
     },
     {
      "n": 4,
-     "x": "",
-     "sub": [
-      "Bb5+ also gave a relative pin on f6.",
-      "The enemy king is on e8: play Bb5+.",
-      "You can pin on d7: keep the pin.",
+     "x": "In one game:",
+     "steps": [
+      "5.Nf3 Bg4 6.fxe5 Bxf3 7.Qxf3 dxe5 gave White the **bishop pair** and the light squares: Bxf3 gave the bishop pair away.",
+      "8.Bb5+ Nd7 9.Nc3 Nf6 10.Bg5 Be7 left an absolute pin on d7 and a relative pin on f6.",
       "**11.d6** gave a pawn to keep both pins.",
-      "D6 was a pawn sacrifice for the pins."
+      "**12.0-0-0** was ready next.",
+      "13.Bxd7+ Qxd7 14.Bxf6 gxf6 15.Qxf6 Rg8 16.Rxd6 won material."
      ]
     },
     {
      "n": 5,
      "x": "",
      "sub": [
-      "Trade a pawn to hold a pin on a light square.",
-      "A pin on a light square can be worth a pawn.",
-      "**12.O-O-O** was ready next.",
-      "Castle long when the centre is open.",
+      "**Bb5+** pinned d7. The enemy king is on e8: play Bb5+.",
+      "You can pin on d7: keep the pin.",
+      "d6 was a pawn sacrifice for the pins.",
+      "Trade a pawn to hold a pin on a light square: such a pin can be worth a pawn.",
+      "Castle long (O-O-O) when the centre is open.",
       "Take on d7 with check and attack the pawns that the pins hold."
      ]
     },
@@ -64,8 +62,7 @@
      "n": 6,
      "x": "",
      "sub": [
-      "**Bxd7+ Qxd7 Bxf6 gxf6 Qxf6 Rg8 Rxd6** won material.",
-      "Limit: 3...e5 was already a mistake, so the weakness came early.",
+      "Limit: 3...e5 was already a mistake, and 4...d6 was played, so the weakness came early.",
       "Limit: **exd5** would have been more solid, with White still better."
      ]
     }
@@ -78,11 +75,11 @@
      "n": 7,
      "x": "",
      "sub": [
-      "Decisions for **e5**: White chose between e5, breaking the centre, and f4, Nf3 or Bg5, which keep the tension.",
+      "Decisions for **e5**: White chose between e5, breaking the centre, and f4, Nf3 or Bg5, which keep the tension (at move 19 in two games, at moves 13 and 17 in two more).",
       "Criterion for e5: count pieces that can use the e5 square and the d6 pawn.",
       "Play e5 when White has a rook or bishop that can reach e5.",
       "Play e5 when Black's pieces are tied to the defence of d6.",
-      "Decision for **Nf5**: White chose between Nf5, sacrificing a piece, and Nd2 or Bg5, which keep the material."
+      "Decision for **Nf5**: White chose between Nf5, sacrificing a piece, and Nd2 or Bg5, which keep the material (at move 19 in two games)."
      ]
     },
     {
@@ -92,7 +89,7 @@
       "Criterion for Nf5: count pieces that can use the f5 square and the e6 pawn.",
       "Play Nf5 when White has a bishop or rook that can reach f5.",
       "Play Nf5 when Black's pieces are tied to the defence of e6.",
-      "Decision for **Bf4**: White chose between Bf4, hitting the centre, and Bg5 or Nf3, which keep the tension.",
+      "Decision for **Bf4**: White chose between Bf4, hitting the centre, and Bg5 or Nf3, which keep the tension (at move 10 in one game, move 7 in another).",
       "Criterion for Bf4: count pieces that can use the f4 square and the d5 pawn."
      ]
     },
@@ -102,7 +99,7 @@
      "sub": [
       "Play Bf4 when White has a knight or bishop that can reach f4.",
       "Play Bf4 when Black's d5 pawn is the only thing holding the centre.",
-      "Decision for **f4**: White chose between f4, breaking the centre, and e5 or Bg5, which keep the tension.",
+      "Decision for **f4**: White chose between f4, breaking the centre, and e5 or Bg5, which keep the tension (at move 14 in one game, move 13 in another).",
       "Criterion for f4: count pieces that can use the f4 square and the e5 pawn.",
       "Play f4 when White has a rook or bishop that can reach f4."
      ]
@@ -215,11 +212,11 @@
      "n": 19,
      "x": "",
      "sub": [
-      "Decision for **...f5**: Black chose between...f5, striking at the centre, and...e6 or...Nd7, which keep the pawn chain.",
+      "Decision for **...f5**: Black chose between...f5, striking at the centre, and...e6 or...Nd7, which keep the pawn chain (at move 20 in one game, move 19 in another).",
       "Criterion for...f5: count pieces that can use the f5 square and the e4 pawn.",
       "Play...f5 when Black has a piece ready to take e4.",
       "Play...f5 when White's e-pawn is the only thing holding the centre.",
-      "Decision for **...b5**: Black chose between...b5, striking at the centre, and...e6 or...Nd7."
+      "Decision for **...b5**: Black chose between...b5, striking at the centre, and...e6 or...Nd7 (at move 9 in one game, move 21 in another)."
      ]
     },
     {

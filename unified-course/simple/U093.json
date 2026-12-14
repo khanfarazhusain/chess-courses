@@ -62,7 +62,7 @@
      "sub": [
       "Sometimes the first job is to push his rook out of the box onto the escape square: a check on h6 forces it to block, the box closed with his own piece.",
       "Then the king is summoned and the rook enters on the diagonal, the same two-move rhythm played in the middle of the board.",
-      "The pattern is flexible: the lecture mates a king on d4, g5, e5, b6; the box moves with the king, the geometry does not.",
+      "The pattern is flexible: it mates a king on d4, g5, e5 or b6; the box moves with the king, the geometry does not.",
       "Procedure: find the mating square first, the one a knight's move from where your queen can go, with the box around his king."
      ]
     },
@@ -71,7 +71,7 @@
      "x": "",
      "sub": [
       "Then find what closes the outside square, and if nothing does, create it: push his rook there with a check, or bring a pawn or bishop to the controlling square.",
-      "Use it as the winning trick in a lost position, when he is about to mate you; the coffin mate is often faster than his attack.",
+      "Use it as the winning trick in a lost position, when he is about to mate you; the coffin mate is often faster than his attack (practise such races).",
       "Practise counting the box squares out loud: four escape squares become one after the queen's summoning check, and that one is the mate square."
      ]
     },

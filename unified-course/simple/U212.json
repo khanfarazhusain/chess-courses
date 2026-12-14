@@ -138,8 +138,7 @@
       "The pawn was the threat, and the checks came after it.",
       "Your own king must be safe.",
       "Check that the opponent has no check first, and check the opponent's checks before the pawn move.",
-      "Limit: a pawn race can be lost by one tempo, and the opponent may queen with check.",
-      "The transcript's line wins because the new queen checked first."
+      "Limit: a pawn race can be lost by one tempo, and the opponent may queen with check."
      ]
     },
     {

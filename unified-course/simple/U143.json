@@ -21,7 +21,7 @@
      "sub": [
       "But the knight jumps, and in a position with rigid pawn chains that is everything: it goes where the bishop cannot follow, through blocks and over walls.",
       "So the position decides, not the piece: many pawns and fixed chains favour the knight; few pawns and open lines favour the bishop.",
-      "Principle N15: in a closed position with fixed pawn chains the knight is the better minor piece; in an open position the bishop is."
+      "Rule: in a closed position with fixed pawn chains the knight is the better minor piece; in an open position the bishop is."
      ]
     },
     {
@@ -122,7 +122,7 @@
    ]
   },
   {
-   "h": "The bishop is worth more than the knight (principle B17)",
+   "h": "The bishop is worth more than the knight",
    "pts": [
     {
      "n": 12,
@@ -158,7 +158,8 @@
      "x": "",
      "sub": [
       "Limit: do not give a bishop for a knight for no reason.",
-      "Model payment 1, Ruy Lopez Exchange: White hands over the bishop and gets faster development, the castled king, doubled black c-pawns, and the prospect of a passer on the e-file.",
+      "Model payment 1, Ruy Lopez Exchange (1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6): White hands over the bishop and gets faster development, the castled king, doubled black c-pawns, and the prospect of a passer on the e-file.",
+      "The main line goes ...f6 6.d4 exd4 7.Nxd4.",
       "The crucial detail: Black is still fine only because he owns the bishop pair; take those two bishops off and White is simply better — doubled pawns and no development is not compensation.",
       "Model payment 2, Italian: play Bg5, wait for...h6, then take on f6."
      ]
@@ -188,7 +189,7 @@
      "n": 18,
      "x": "",
      "sub": [
-      "Black gives the light bishop for the knight on e3 and the f-pawn recaptures, so White's pawns then stand on dark squares.",
+      "Black gives the light bishop for the knight on e3 (7...Nxe3 8.fxe3) and the f-pawn recaptures, so White's pawns then stand on dark squares.",
       "The bishop on e7 becomes more dangerous than usual after this trade.",
       "At move 13 there are two plans,...b5 with tactics or...c4 at once; the engine prefers...c4.",
       "...c4 releases the tension and...f6 then opens the diagonal for the bishop, so the bishop is not dead.",
@@ -200,7 +201,7 @@
      "x": "",
      "sub": [
       "20...f5 and 21...Ne4 use the e4 square.",
-      "The ending is a bishop against a knight and the bishop wins because the pawns are on both wings.",
+      "The ending is a bishop against a knight and the bishop wins because the pawns are on both wings: 40...g3 and 41...h2 make a queen.",
       "Procedure: trade the piece that guards the squares your bishop needs.",
       "Note which pawn moves weaken his dark squares.",
       "Choose the pawn move your bishop can support."

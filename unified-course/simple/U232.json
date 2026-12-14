@@ -10,17 +10,18 @@
      "x": "",
      "sub": [
       "Black has a protected passed pawn on d3; this already gives him the better game.",
-      "Plan: rook to c3 attacks d3 and makes the passed pawn stronger.",
-      "Enemy bishop move to e4 is White's best defence, so a pawn move takes that square away before the rook goes to c3.",
-      "The **exchange sacrifice** then leaves a pawn on c3; that pawn ties White's pieces down and Black is technically winning.",
-      "Later moves win the pawn back."
+      "Plan: Rc3. The rook attacks d3 and makes the passed pawn stronger.",
+      "Be4 is White's best defence, so 26...f5 takes that square away before the rook goes to c3.",
+      "After 27.h4 the plan runs: 27...Rc3 28.Bxc3 dxc3. The **exchange sacrifice** leaves a pawn on c3.",
+      "That pawn ties White's pieces down, and Black is technically winning.",
+      "29...Bxd3 and 30...Qd4 win the pawn back."
      ]
     },
     {
      "n": 2,
      "x": "",
      "sub": [
-      "Rook to c4 is called **iconic**: it makes two connected passed pawns and is stronger than the bishop alternative; a later bishop move then trades a rook for the two connected pawns.",
+      "34...Rc4 is called **iconic**: it makes two connected passed pawns and is stronger than 34...Bc5; then 35...Bc5 trades a rook for the two connected pawns.",
       "Procedure: find the defensive move against your plan; take that move away with a pawn.",
       "Play the exchange sacrifice; push the pawn the sacrifice made; turn one passed pawn into **two connected pawns**.",
       "Use when: one defensive move holds your plan, a pawn can take that move away, and the exchange leaves two connected passed pawns."
@@ -127,6 +128,7 @@
       "When motivation drops mid-game, ask which hat the position wants; change hats at a quiet moment.",
       "Make the image concrete: a piece, a square, a rhythm; an adjective is not a hat.",
       "**Limit:** a metaphor can stand in for calculation, then it is a slogan with better acting.",
+      "In one game at San Remo 1930, a great player's images did not save him: the concrete line decided the game.",
       "Borrowed hats collapse at the first surprise."
      ]
     }
@@ -187,17 +189,17 @@
      "sub": [
       "Use (fighter): when worse, pick the one square or diagonal where you have more pieces; add to it; do not open a second front.",
       "Move the piece doing two jobs for him: attack the queen holding two pawns and both jobs fail at once.",
-      "Before a committal pawn move, ask what you do if he simply ignores it.",
+      "Before a committal pawn move, ask what you do if he simply ignores it. In one game the rook sacrifices were only justified by precise follow-up.",
       "On defence, look at the square your last move emptied — his resource usually starts there.",
-      "**Limit (fighter):** ambition can be incautious; the sounder plan may be a quiet piece move plus small positional moves."
+      "**Limit (fighter):** the fighter hat has a cost. In that game the ambitious f5 was incautious; the sounder plan was Qf2 plus small positional moves."
      ]
     },
     {
      "n": 17,
      "x": "",
      "sub": [
-      "One mistake can let him back before the game is won.",
-      "Count strengths correctly: three pieces on a target square is mate, two is a target; a pawn-down attack with no second attacker is just a pawn down.",
+      "In another game the b4 mistake let White back in before the game was won.",
+      "Count strengths correctly: three pieces on g2 is a mate, two pieces is a target; a pawn-down attack with no second attacker is just a pawn down.",
       "**Sacrifice hat trades material for questions:** count what the sacrifice buys, not what it costs.",
       "Locking escape squares beats checking.",
       "Dance one square per move with the queen, never two."
@@ -220,8 +222,8 @@
      "sub": [
       "Keep one piece in reserve to join on the last move; mate usually comes from the piece that did nothing.",
       "Against an unsound sacrifice, find the drawing resource first: perpetual check is a result and often the only resolute answer.",
-      "**Limit (sacrifice hat):** be careful with such claims — problem-setting games may not be objectively winning, and blitz time changes the arithmetic.",
-      "Against a defender who calculates well, setting problems simply gives away a piece."
+      "**Limit (sacrifice hat):** be careful with such claims. One game is a problem-setting game rather than a good one, a second is possibly not objectively winning, and a third is a blitz game where time changes the arithmetic.",
+      "Against a defender who calculates well, setting problems simply gives away a piece: in the first game the defender had ...Qd5 and ...Kg8, and in the second White's attack was a forced mate only because ...Nc6 was played."
      ]
     },
     {

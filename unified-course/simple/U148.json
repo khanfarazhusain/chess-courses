@@ -1,173 +1,699 @@
 {
-  "id": "U148",
-  "secs": [
-    {"h": "Kinds of file and the battery", "pts": [
-      {"n": 1, "x": "There are three kinds of file, and each asks for a different piece.", "sub": [
-        "Open: no pawns at all. Semi-open: his pawn, none of yours. Closed: pawns facing each other.",
-        "Count the pawns on every file before you place rooks: they belong on the semi-open file and waste time on the closed one.",
-        "A semi-open file invites your rooks and queen. If you have fewer pawns on a file than he does, it is yours: the missing pawn bought a line.",
-        "So if you have fewer pawns on a wing, do not mourn the pawn. Build a battery and attack the file it left behind.",
-        "Limit: a semi-open file with no entry square is worth a rook lift at most."
-      ]},
-      {"n": 2, "x": "A battery is two major pieces on one file or rank. Three (two rooks and the queen) is Alekhine's gun.", "sub": [
-        "In one game (1930) the gun was complete after 26.Qc1, and Black resigned four moves later.",
-        "Order matters: rooks in front, queen behind. A big piece in front blocks the small ones.",
-        "It needs a target and an entry square. The gun wins when the file opens; the piece that steps aside is the match.",
-        "Build it when you have nothing better: it converts a small edge, because he cannot defend the entry square three times.",
-        "Pick the file with his backward pawn or his king on it. A gun on a file that leads nowhere is decoration.",
-        "Limit: a gun on a closed file is a traffic jam: three pieces doing nothing while he plays on the other wing."
-      ]},
-      {"n": 3, "x": "A weakness in your structure can be paid for by something else.", "sub": [
-        "The Ruy Lopez exchange gives Black doubled pawns, but also the bishop pair. The pair then works on the long diagonals."
-      ]}
-    ]},
-    {"h": "The rook belongs on an open or semi-open file", "pts": [
-      {"n": 4, "x": "Put a rook on a file with no pawns. If there is no open file, use a semi-open one (no pawn of yours, only his).", "sub": [
-        "An open file is a clear road to the seventh rank, where material is really won.",
-        "A rook on a closed file does nothing.",
-        "When choosing, count pawns: take the file with the fewest pawns pointing at your own pieces."
-      ]},
-      {"n": 5, "x": "A semi-open file usually becomes open, and soon.", "sub": [
-        "Pawns stay put (the soul of chess: they tell you the future of the position). Pieces leave: they are exchanged or move.",
-        "When his pawn is traded or pushed off, your rook is already on a clear road, and it attacked along it meanwhile.",
-        "Model: ...Re8 in the 1.e4 e5 / 2.Nf3 d6 structures, before any file has opened. The rook hits whatever is left on the e-file once the bishop moves away."
-      ]},
-      {"n": 6, "x": "Rooks \"belong in the centre\" only because central files usually open.", "sub": [
-        "If the centre is blocked for good (French Advance structures), find the file that will open instead.",
-        "In 1.e4 c5 structures where the c-file is the only open file, Rc1 is the natural developing move.",
-        "Often you need no move for it: develop the bishop, move the knight, let him capture on c1, and take back with the rook. The second rook joins later."
-      ]},
-      {"n": 7, "x": "Limits of the open-file rule:", "sub": [
-        "If there is a passed pawn on the board, the rook belongs behind it, open file or not. This beats the open-file rule completely.",
-        "A file that opens toward your own king is not a bargain. Make the king safe before you open lines.",
-        "With every file closed and the pawns fixed, a rook may do more on a rank: defending a weakness or backing a pawn advance."
-      ]}
-    ]},
-    {"h": "Doubling rooks on the file", "pts": [
-      {"n": 8, "x": "To take an open file, bring both rooks to it, not one.", "sub": [
-        "One rook cannot hold a file against two: he doubles first, offers a trade, your rook leaves or is traded, and he owns the file and gets in.",
-        "If you double first, you decide the trades, and your second rook recaptures onto the file.",
-        "Holding the file gets you to the seventh rank and stops him using it. Losing the file is often when the game turns."
-      ]},
-      {"n": 9, "x": "How to double:", "sub": [
-        "Routine manoeuvre: Rf1-f2-e1 (or Rd1 plus the other rook to d1), so both rooks sit on the file about to open, aimed at the seventh.",
-        "Do it while he is passive. If you spend moves elsewhere, he doubles and the file is his.",
-        "Limit: doubling costs moves. A concrete threat, a defence, or a faster plan on the other wing comes first.",
-        "When you cross to the seventh, keep control of the file behind you. Using both rooks up there can hand it back."
-      ]}
-    ]},
-    {"h": "A trade that opens a file", "pts": [
-      {"n": 10, "x": "A trade is a plan, not a simplification. A bishop trade that looks drawish can open a file for the piece behind the pawn that recaptures.", "sub": [
-        "The question is which files open, not which pieces leave. You decide that before the trade, not after.",
-        "The recapturing pawn leaves its file. Its new square is weaker than the open file is useful.",
-        "Activity is counted in squares your rooks reach now; weakness in squares the pawns cannot reach later. They are paid at different times.",
-        "A trade that costs him a tempo (a move he does not want) is worth more than the same trade without it.",
-        "Judge by the pieces left: with queens on, the file matters; with queens off, the pawn on the open file matters more."
-      ]},
-      {"n": 11, "x": "At the board:", "sub": [
-        "Before a trade, look at the pawn that will recapture and the file it leaves behind.",
-        "When you offer a bishop for a bishop, count tempi. If he must spend one to take it, the trade already favours you.",
-        "When he opens a file against you, put a pawn or piece on the square in front of it before you put a rook behind it.",
-        "Keep the queens on while the file is yours. Trade them once the file has given you a pawn.",
-        "Limit: the file is worthless if your rooks cannot use it. If the entry squares are covered, or he can blockade the file with a knight on the fourth rank, the same trade leaves a weak pawn on e6 and no compensation.",
-        "Here it worked because White had spent a move on 9.h3 and had no piece to contest the squares the rooks reached."
-      ]}
-    ]},
-    {"h": "Judging a rook trade by the rook that stays", "pts": [
-      {"n": 12, "x": "A trade is judged by the rook that stays.", "sub": [
-        "Count after the trade: name the piece left on the file once the pair comes off, and count its squares.",
-        "If that rook is yours, trade. If it is his, keep the file closed.",
-        "In one game at move 28, Black chose between 28...Rxc1 (trading his c8 rook for the one on c1) and 28...Rc7 (keeping both rooks).",
-        "28...Rxc1 29.Rxc1 left White's rook on c1 against Black's on d8. Only White's had a file with a pawn on it."
-      ]},
-      {"n": 13, "x": "What the trade won:", "sub": [
-        "Count the entry squares, not the file. The c-file gave White c5; his rook reached it at move 31 and hit a6 and c6. An empty file with no entry square is a draw, not an edge.",
-        "The trade turned his pawns into targets: 31...bxc6 left Black with pawns on a6 and c6, both on files White's rook could enter, and five pawns against six.",
-        "The king enters where the rooks have gone: 32.Ke2 33.Kd3 34.Kd4 reached the middle on squares the rooks had watched.",
-        "A passive rook costs a pawn: after 31.Rc5 Black's rook on c8 had no square on the c-file and no target elsewhere. White won a6 at move 34 and d5 at move 45.",
-        "The pawn in front of you is not the point: d5 fell only at move 45. The trade won the c-file, the king's entry and two queenside pawns."
-      ]},
-      {"n": 14, "x": "Use it:", "sub": [
-        "When he offers a rook trade on a file, count the squares your rook reaches after it, and his. If his count is higher, keep the file closed.",
-        "When you accept, look one move past the trade for the entry square. A rook on the fifth rank hits pawns on both neighbouring files.",
-        "After a pair of rooks leaves, walk the king toward the empty squares before you touch a pawn.",
-        "When his rook has no square on any file, attack his weakest pawn. A rook doing nothing is a pawn you are owed.",
-        "Limit: the count fails when the file belongs to a pawn. If his pawn can step onto the file and stay, the trade fixes your pawn, and the rook that \"stays on the file\" meets a pawn on the fifth rank. Count his pawns that can still reach the file before you give up your rook."
-      ]}
-    ]},
-    {"h": "Opening the g-file or waiting", "pts": [
-      {"n": 15, "x": "In one game at move 31, after 30...Nf6, Black chose 31...f4 (opening the kingside) over 31...h5 or 31...Qe7 (waiting).", "sub": [
-        "Criterion: count the pawns that can recapture and the rooks that can enter.",
-        "31...f4 32.gxf4 removes the g3 pawn, and the g-file opens in front of Black's king on g7.",
-        "White's rooks on c1 and c2 can use the c-file or swing to g1. Black's rooks on c7 and c8 are far from the king.",
-        "The pawn is no real threat: 31...f4 wins no piece, White takes with 32.gxf4, and the f-file stays closed.",
-        "The knight is too late: 32...Nh5 attacks f4, but 33.Rxc7+ starts the rooks.",
-        "Waiting holds: 31...h5 32.Qd2 Qe7 keeps the pawns fixed and the rooks on the c-file. Black has no weakness."
-      ]},
-      {"n": 16, "x": "Count first if you open the file:", "sub": [
-        "Play ...f4 only when your queen and rook reach the g-file first and White's g-pawn cannot recapture.",
-        "Do not play it when White's g-pawn can take and the g-file leads to your king on g7.",
-        "Count the rooks that can use the open file before you push the pawn.",
-        "Play ...h5 or ...Qe7 when the position is equal and you have no attack.",
-        "If you push ...f4, meet gxf4 with ...Nh5 and keep the king on g7.",
-        "Limit: ...f4 is right when White's g-pawn is gone or pinned and your queen and rook use the g-file first. Then the open file helps the attack, not the defence."
-      ]}
-    ]},
-    {"h": "Rooks on the open file", "pts": [
-      {"n": 17, "x": "A rook on an open file is not a plan until you name the square it enters. Name it before you play the move.", "sub": [
-        "In one game Rd7 and Rxa7 were that square.",
-        "Two rooks on one file beat one defender: the second rook doubled the pressure on d1. Find a file with none of your pawns; put both rooks on it, the second behind the first.",
-        "Take the file, then the pawn, then the piece: the order is the plan. When he blocks, take the pawn that holds the file open.",
-        "20.Rd7 puts the rook on the seventh rank; 21.Rcd1 doubles on the d-file; 22...Rcd8 takes the file back and makes d1 the target; 27...Bxe3+ 28.Kf1 Rxd1 ends the game."
-      ]},
-      {"n": 18, "x": "Other lessons from the game:", "sub": [
-        "A dark-square bishop with no opposing bishop attacks the dark squares round his king where he has no defender.",
-        "A pawn move in front of your own king is a plan only when the centre is closed and his pieces are on the other wing.",
-        "A queen that gains a tempo on a rook reaches the attack one move sooner.",
-        "Use it when his rooks are tied to defence and the file has one defender, when his bishop has left his king's dark squares, or when a wing pawn can open a second file.",
-        "Limit: a file with no target is only a rook on an empty file. If he can trade rooks on your entry square, the file is worth nothing; then the plan is the pawn break that makes a second file."
-      ]}
-    ]},
-    {"h": "Two half-open files and the race to the seventh", "pts": [
-      {"n": 19, "x": "Two half-open files can cancel. When both c-pawns have left the file, speed decides who owns it: count who gets there first.", "sub": [
-        "Gain tempi with bishop moves that hit his pieces: 19.Bb4 and 21.Ba5 gained two moves on the c-file.",
-        "Do not trade rooks just to contest the file: when the rooks come off, the file is his. Keep the rooks on when the trade helps him.",
-        "Put the queen where it takes his entry square: a queen on b4 did that, then Qe7 won. 30.Qe7 put the queen on the seventh rank; 25...Rc6 had put a rook on the sixth, in front of the b6 queen.",
-        "Take the seventh rank and attack sideways: 31.Rc7 wins the bishop on d7.",
-        "A waiting move with a pawn or the king is part of the plan: b4 and Kg2 gave nothing away. Make a waiting move before the last blow.",
-        "Black resigned at Qe7; the moves given run on to 36.h4."
-      ]},
-      {"n": 20, "x": "When it works and when it fails:", "sub": [
-        "Use it when both sides have a half-open file and the target pawns are gone; when his rook is tied to guarding a bishop; when his king is on g8 and f7 needs a guard.",
-        "Limit: getting in fails when his king is safe and your queen has no second target. A queen on e7 with no rook on the c-file is only a queen on e7, and he can trade it."
-      ]}
-    ]},
-    {"h": "A battery on the f-file: the killer squares", "pts": [
-      {"n": 21, "x": "Three white pieces stood on the f-file, so f7 and f8 were killer common squares. A battery makes two such squares at once.", "sub": [
-        "Find the file with your battery, then test the checks that use the killer square.",
-        "The queen check on f7 was dropped: the knight on e5 took the queen, his strongest answer.",
-        "The knight check on e7 was dropped too: the bishop could block on e7, the fire on f8 was too small, and White lost material. A check one small piece can answer is not a plan.",
-        "The queen capture on f8 was kept: it took the defender of e7 and gave the queen for a rook. Take the defender of the square your knight needs; two rooks on one file beat one rook.",
-        "Then the knight check on e7 worked: the king went to h8, and the rooks took on f8 twice. Mate with the last piece of the battery.",
-        "The rook capture on f8 with check also wins, because e7 was already weak.",
-        "Board note: the board stored for puzzle 738 belongs to puzzle 735, and the line mates there; Example 1 uses that position."
-      ]},
-      {"n": 22, "x": "Use it:", "sub": [
-        "With three pieces on a file, look at the squares in front of it.",
-        "If a knight check fails, remove the piece that blocks.",
-        "If his king has two squares, cover them both."
-      ]}
-    ]}
-  ],
-  "cover": {
-    "U148.p1": [["three kinds of file, each asks a different piece", 1], ["semi-open file invitation; fewer pawns -> file yours, minority paid in lines", 1], ["battery = two major pieces on file/rank", 2], ["Alekhine's gun: two rooks + queen; 1930 game, complete after 26.Qc1, resigned four moves later", 2], ["order: rooks front, queen behind; big piece blocks small", 2], ["needs target and entry square; wins when file opens; piece stepping aside is the match", 2], ["compensation: structural weakness paid by something else; Ruy Lopez exchange doubled pawns + bishop pair, pair on long diagonals", 3], ["count pawns on every file; semi-open belong, closed waste time", 1], ["build gun when nothing better; converts small edge, cannot defend entry square three times", 2], ["pick file with backward pawn or king; nowhere = decoration", 2], ["fewer pawns on a wing: build battery, attack file left behind", 1], ["limit: gun on closed file traffic jam", 2], ["limit: semi-open with no entry square worth rook lift at most", 1], ["Alekhine vs Nimzowitsch, San Remo: source names", "ref"]],
-    "U148.p2": [["rook on file with no pawns; else semi-open (none of yours)", 4], ["open file clear road to seventh where material is won", 4], ["rook on closed file does nothing", 4], ["semi-open becomes open soon: pawns stay put, soul of chess, tell future; pieces leave", 5], ["when his pawn goes, rook already on road and attacking meanwhile", 5], ["model ...Re8 in 1.e4 e5 / 2.Nf3 d6, hits e-file once bishop moves", 5], ["centre only because central files open; blocked centre (French Advance) find file that will open", 6], ["1.e4 c5 c-file only open: Rc1 natural; let him capture on c1, recapture; second rook later", 6], ["count pawns: fewest pawns pointing at your pieces", 4], ["passed pawn overrides: rook behind it", 7], ["file opening toward own king not bargain; king safe first", 7], ["all files closed, pawns fixed: rook on rank defending weakness or supporting advance", 7]],
-    "U148.p3": [["both rooks to take open file", 8], ["one rook cannot hold vs two: he doubles, offers trade, owns file, penetrates", 8], ["double first: you decide trades, second rook recaptures", 8], ["two jobs: seventh rank and deny file; losing file often turning point", 8], ["routine Rf1-f2-e1 or Rd1 + other to d1, aimed at seventh", 9], ["do it while he is passive, else he doubles", 9], ["limit: costs moves; threat, defence, faster plan first", 9], ["on seventh keep control of file behind; both rooks up can hand it back", 9]],
-    "U148.p4": [["trade is a plan; bishop trade opens file for piece behind recapturing pawn", 10], ["which files open, decided before trade", 10], ["recapturing pawn leaves file; new square weaker than vacated file useful", 10], ["activity now vs weakness later, paid at different times", 10], ["give him a move he does not want; trade costing tempo worth more", 10], ["queens on file matters; queens off pawn on open file matters more", 10], ["look at recapturing pawn and file it leaves", 11], ["bishop for bishop count tempi", 11], ["he opens file: pawn/piece in front before rook behind", 11], ["keep queens while file yours, trade once file gave pawn", 11], ["limit: worthless if rooks cannot use; entry covered or knight blockade on fourth -> weak e6, no compensation", 11], ["here worked: 9.h3 spent, no piece to contest", 11]],
-    "U148.p5": [["move 28: 28...Rxc1 vs 28...Rc7", 12], ["count after trade: name piece on file, count squares; yours trade, his keep closed", 12], ["judged by rook that stays: 28...Rxc1 29.Rxc1, c1 vs d8, only White's had a file with pawn", 12], ["entry squares not file: c5 at move 31, hits a6 c6; empty file no entry = draw", 13], ["pawns become targets: 31...bxc6, a6 c6, five vs six", 13], ["king enters: 32.Ke2 33.Kd3 34.Kd4; count king squares after pair off", [13, 14]], ["passive rook costs pawn: 31.Rc5, a6 at 34, d5 at 45", 13], ["pawn in front not the point; trade won c-file, king entry, two queenside pawns", 13], ["use: count both rooks' squares after trade, keep closed if his higher", 14], ["accept: look past for entry square; rook on fifth hits both neighbours", 14], ["walk king to vacated squares before pawn", 14], ["his rook idle: attack weakest pawn; pawn owed", 14], ["limit: file belongs to pawn; trade fixes your pawn; \"stays on the file\" rook met by pawn on fifth; count his pawns that can reach file", 14]],
-    "U148.p6": [["move 31 after 30...Nf6: 31...f4 vs 31...h5/31...Qe7", 15], ["criterion: pawns that recapture, rooks that enter", 15], ["f4 opens g-file: 32.gxf4 removes g3, king g7", 15], ["White rooks c1 c2 c-file or g1; Black's c7 c8 far", 15], ["pawn not real threat, f-file stays closed", 15], ["32...Nh5 too late, 33.Rxc7+", 15], ["waiting holds: 31...h5 32.Qd2 Qe7", 15], ["play ...f4 only when queen and rook reach file first and g-pawn cannot recapture", 16], ["not when g-pawn can take and file leads to king g7", 16], ["count rooks before push", 16], ["...h5/...Qe7 when equal, no attack", 16], ["after ...f4 gxf4, ...Nh5, king on g7", 16], ["limit: right when g-pawn gone or pinned; then helps attack", 16], ["Botvinnik-Bronstein source name", "ref"]],
-    "U148.p7": [["name entry square: Rd7, Rxa7", 17], ["two rooks beat one defender, pressure on d1; no pawns of yours, second behind first", 17], ["dark-square bishop with no counterpart attacks around king", 18], ["pawn move in front of own king only with closed centre and pieces on other wing", 18], ["queen gaining tempo on rook one move sooner", 18], ["file, pawn, piece order; when he blocks take pawn holding file open", 17], ["20.Rd7, 21.Rcd1, 22...Rcd8 makes d1 target, 27...Bxe3+ 28.Kf1 Rxd1", 17], ["use: rooks tied, one defender; bishop left dark squares; pawn can open second file", 18], ["limit: no target = empty file; rook trade on entry square -> worthless; then pawn break for second file", 18]],
-    "U148.p8": [["two half-open files cancel; speed; count who first", 19], ["tempo bishop moves 19.Bb4, 21.Ba5", 19], ["do not trade rooks just to contest; file becomes his", 19], ["queen on b4 takes entry square, then Qe7; 30.Qe7 seventh; 25...Rc6 sixth in front of b6 queen", 19], ["seventh -> attacks on ranks: 31.Rc7 wins Bd7", 19], ["waiting move b4, Kg2 before last blow", 19], ["resigned at Qe7; moves run to 36.h4", 19], ["use: both half-open, targets gone; rook tied to bishop; king g8, f7 needs guard", 20], ["limit: king safe, no second target; queen e7 without c-file rook can be traded", 20]],
-    "U148.p9": [["three pieces on f-file, f7 and f8 killer common squares; battery makes two squares; test checks", 21], ["queen check f7 dropped: Ne5 takes", 21], ["knight check e7 dropped: bishop blocks, fire on f8 small, lost material; drop check small piece answers", 21], ["Qxf8 kept: takes defender of e7, queen for rook; two rooks beat one", 21], ["then Ne7+ works, Kh8, rooks take f8 twice, mate with last piece", 21], ["rook capture f8 check also wins, e7 weak", 21], ["use: three pieces look in front; knight check fails remove blocker; king two squares cover both", 22], ["bank caveat: puzzle 738 board is in record 735, Example 1 uses it", 21], ["the transcript / the report says the same: source notes", "ref"]]
+ "id": "U148",
+ "secs": [
+  {
+   "h": "Kinds of file and the battery",
+   "pts": [
+    {
+     "n": 1,
+     "x": "There are three kinds of file, and each asks for a different piece.",
+     "sub": [
+      "Open: no pawns at all. Semi-open: his pawn, none of yours. Closed: pawns facing each other.",
+      "Count the pawns on every file before you place rooks: they belong on the semi-open file and waste time on the closed one.",
+      "A semi-open file invites your rooks and queen. If you have fewer pawns on a file than he does, it is yours: the missing pawn bought a line.",
+      "So if you have fewer pawns on a wing, do not mourn the pawn. Build a battery and attack the file it left behind.",
+      "Limit: a semi-open file with no entry square is worth a rook lift at most."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "A battery is two major pieces on one file or rank. Three (two rooks and the queen) is Alekhine's gun.",
+     "sub": [
+      "In one game (1930) the gun was complete after 26.Qc1, and Black resigned four moves later.",
+      "Order matters: rooks in front, queen behind. A big piece in front blocks the small ones.",
+      "It needs a target and an entry square. The gun wins when the file opens; the piece that steps aside is the match.",
+      "Build it when you have nothing better: it converts a small edge, because he cannot defend the entry square three times.",
+      "Pick the file with his backward pawn or his king on it. A gun on a file that leads nowhere is decoration.",
+      "Limit: a gun on a closed file is a traffic jam: three pieces doing nothing while he plays on the other wing."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "A weakness in your structure can be paid for by something else.",
+     "sub": [
+      "The Ruy Lopez exchange gives Black doubled pawns, but also the bishop pair. The pair then works on the long diagonals."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The rook belongs on an open or semi-open file",
+   "pts": [
+    {
+     "n": 4,
+     "x": "Put a rook on a file with no pawns. If there is no open file, use a semi-open one (no pawn of yours, only his).",
+     "sub": [
+      "An open file is a clear road to the seventh rank, where material is really won.",
+      "A rook on a closed file does nothing.",
+      "When choosing, count pawns: take the file with the fewest pawns pointing at your own pieces."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "A semi-open file usually becomes open, and soon.",
+     "sub": [
+      "Pawns stay put (the soul of chess: they tell you the future of the position). Pieces leave: they are exchanged or move.",
+      "When his pawn is traded or pushed off, your rook is already on a clear road, and it attacked along it meanwhile.",
+      "Model: ...Re8 in the 1.e4 e5 / 2.Nf3 d6 structures, before any file has opened. The rook hits whatever is left on the e-file once the bishop moves away."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "Rooks \"belong in the centre\" only because central files usually open.",
+     "sub": [
+      "If the centre is blocked for good (French Advance structures), find the file that will open instead.",
+      "In 1.e4 c5 structures where the c-file is the only open file, Rc1 is the natural developing move.",
+      "Often you need no move for it: develop the bishop, move the knight, let him capture on c1, and take back with the rook. The second rook joins later."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "Limits of the open-file rule:",
+     "sub": [
+      "If there is a passed pawn on the board, the rook belongs behind it, open file or not. This beats the open-file rule completely.",
+      "A file that opens toward your own king is not a bargain. Make the king safe before you open lines.",
+      "With every file closed and the pawns fixed, a rook may do more on a rank: defending a weakness or backing a pawn advance."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Doubling rooks on the file",
+   "pts": [
+    {
+     "n": 8,
+     "x": "To take an open file, bring both rooks to it, not one.",
+     "sub": [
+      "One rook cannot hold a file against two: he doubles first, offers a trade, your rook leaves or is traded, and he owns the file and gets in.",
+      "If you double first, you decide the trades, and your second rook recaptures onto the file.",
+      "Holding the file gets you to the seventh rank and stops him using it. Losing the file is often when the game turns."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "How to double:",
+     "sub": [
+      "Routine manoeuvre: Rf1-f2-e1 (or Rd1 plus the other rook to d1), so both rooks sit on the file about to open, aimed at the seventh.",
+      "Do it while he is passive. If you spend moves elsewhere, he doubles and the file is his.",
+      "Limit: doubling costs moves. A concrete threat, a defence, or a faster plan on the other wing comes first.",
+      "When you cross to the seventh, keep control of the file behind you. Using both rooks up there can hand it back."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A trade that opens a file",
+   "pts": [
+    {
+     "n": 10,
+     "x": "A trade is a plan, not a simplification. A bishop trade that looks drawish can open a file for the piece behind the pawn that recaptures.",
+     "sub": [
+      "The question is which files open, not which pieces leave. You decide that before the trade, not after.",
+      "The recapturing pawn leaves its file. Its new square is weaker than the open file is useful.",
+      "Activity is counted in squares your rooks reach now; weakness in squares the pawns cannot reach later. They are paid at different times.",
+      "A trade that costs him a tempo (a move he does not want) is worth more than the same trade without it.",
+      "Judge by the pieces left: with queens on, the file matters; with queens off, the pawn on the open file matters more."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "At the board:",
+     "sub": [
+      "Before a trade, look at the pawn that will recapture and the file it leaves behind.",
+      "When you offer a bishop for a bishop, count tempi. If he must spend one to take it, the trade already favours you.",
+      "When he opens a file against you, put a pawn or piece on the square in front of it before you put a rook behind it.",
+      "Keep the queens on while the file is yours. Trade them once the file has given you a pawn.",
+      "Limit: the file is worthless if your rooks cannot use it. If the entry squares are covered, or he can blockade the file with a knight on the fourth rank, the same trade leaves a weak pawn on e6 and no compensation.",
+      "Here it worked because White had spent a move on 9.h3 and had no piece to contest the squares the rooks reached."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Judging a rook trade by the rook that stays",
+   "pts": [
+    {
+     "n": 12,
+     "x": "A trade is judged by the rook that stays.",
+     "sub": [
+      "Count after the trade: name the piece left on the file once the pair comes off, and count its squares.",
+      "If that rook is yours, trade. If it is his, keep the file closed.",
+      "In one game at move 28, Black chose between 28...Rxc1 (trading his c8 rook for the one on c1) and 28...Rc7 (keeping both rooks).",
+      "28...Rxc1 29.Rxc1 left White's rook on c1 against Black's on d8. Only White's had a file with a pawn on it."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "What the trade won:",
+     "sub": [
+      "Count the entry squares, not the file. The c-file gave White c5; his rook reached it at move 31 and hit a6 and c6. An empty file with no entry square is a draw, not an edge.",
+      "The trade turned his pawns into targets: 31...bxc6 left Black with pawns on a6 and c6, both on files White's rook could enter, and five pawns against six.",
+      "The king enters where the rooks have gone: 32.Ke2 33.Kd3 34.Kd4 reached the middle on squares the rooks had watched.",
+      "A passive rook costs a pawn: after 31.Rc5 Black's rook on c8 had no square on the c-file and no target elsewhere. White won a6 at move 34 and d5 at move 45.",
+      "The pawn in front of you is not the point: d5 fell only at move 45. The trade won the c-file, the king's entry and two queenside pawns."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Use it:",
+     "sub": [
+      "When he offers a rook trade on a file, count the squares your rook reaches after it, and his. If his count is higher, keep the file closed.",
+      "When you accept, look one move past the trade for the entry square. A rook on the fifth rank hits pawns on both neighbouring files.",
+      "After a pair of rooks leaves, walk the king toward the empty squares before you touch a pawn.",
+      "When his rook has no square on any file, attack his weakest pawn. A rook doing nothing is a pawn you are owed.",
+      "Limit: the count fails when the file belongs to a pawn. If his pawn can step onto the file and stay, the trade fixes your pawn, and the rook that \"stays on the file\" meets a pawn on the fifth rank. Count his pawns that can still reach the file before you give up your rook."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opening the g-file or waiting",
+   "pts": [
+    {
+     "n": 15,
+     "x": "In one game at move 31, after 30...Nf6, Black chose 31...f4 (opening the kingside) over 31...h5 or 31...Qe7 (waiting).",
+     "sub": [
+      "Criterion: count the pawns that can recapture and the rooks that can enter.",
+      "31...f4 32.gxf4 removes the g3 pawn, and the g-file opens in front of Black's king on g7.",
+      "White's rooks on c1 and c2 can use the c-file or swing to g1. Black's rooks on c7 and c8 are far from the king.",
+      "The pawn is no real threat: 31...f4 wins no piece, White takes with 32.gxf4, and the f-file stays closed.",
+      "The knight is too late: 32...Nh5 attacks f4, but 33.Rxc7+ starts the rooks.",
+      "Waiting holds: 31...h5 32.Qd2 Qe7 keeps the pawns fixed and the rooks on the c-file. Black has no weakness."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "Count first if you open the file:",
+     "sub": [
+      "Play ...f4 only when your queen and rook reach the g-file first and White's g-pawn cannot recapture.",
+      "Do not play it when White's g-pawn can take and the g-file leads to your king on g7.",
+      "Count the rooks that can use the open file before you push the pawn.",
+      "Play ...h5 or ...Qe7 when the position is equal and you have no attack.",
+      "If you push ...f4, meet gxf4 with ...Nh5 and keep the king on g7.",
+      "Limit: ...f4 is right when White's g-pawn is gone or pinned and your queen and rook use the g-file first. Then the open file helps the attack, not the defence."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rooks on the open file",
+   "pts": [
+    {
+     "n": 17,
+     "x": "A rook on an open file is not a plan until you name the square it enters. Name it before you play the move.",
+     "sub": [
+      "In one game Rd7 and Rxa7 were that square.",
+      "Two rooks on one file beat one defender: the second rook doubled the pressure on d1. Find a file with none of your pawns; put both rooks on it, the second behind the first.",
+      "Take the file, then the pawn, then the piece: the order is the plan. When he blocks, take the pawn that holds the file open.",
+      "20.Rd7 puts the rook on the seventh rank; 21.Rcd1 doubles on the d-file; 22...Rcd8 takes the file back and makes d1 the target; 27...Bxe3+ 28.Kf1 Rxd1 ends the game."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "Other lessons from the game:",
+     "sub": [
+      "A dark-square bishop with no opposing bishop attacks the dark squares round his king where he has no defender.",
+      "A pawn move in front of your own king is a plan only when the centre is closed and his pieces are on the other wing.",
+      "A queen that gains a tempo on a rook reaches the attack one move sooner.",
+      "Use it when his rooks are tied to defence and the file has one defender, when his bishop has left his king's dark squares, or when a wing pawn can open a second file.",
+      "Limit: a file with no target is only a rook on an empty file. If he can trade rooks on your entry square, the file is worth nothing; then the plan is the pawn break that makes a second file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two half-open files and the race to the seventh",
+   "pts": [
+    {
+     "n": 19,
+     "x": "Two half-open files can cancel. When both c-pawns have left the file, speed decides who owns it: count who gets there first.",
+     "sub": [
+      "Gain tempi with bishop moves that hit his pieces: 19.Bb4 and 21.Ba5 gained two moves on the c-file.",
+      "Do not trade rooks just to contest the file: when the rooks come off, the file is his. Keep the rooks on when the trade helps him.",
+      "Put the queen where it takes his entry square: a queen on b4 did that, then Qe7 won. 30.Qe7 put the queen on the seventh rank; 25...Rc6 had put a rook on the sixth, in front of the b6 queen.",
+      "Take the seventh rank and attack sideways: 31.Rc7 wins the bishop on d7.",
+      "A waiting move with a pawn or the king is part of the plan: b4 and Kg2 gave nothing away. Make a waiting move before the last blow.",
+      "Black resigned at Qe7; the moves given run on to 36.h4."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "When it works and when it fails:",
+     "sub": [
+      "Use it when both sides have a half-open file and the target pawns are gone; when his rook is tied to guarding a bishop; when his king is on g8 and f7 needs a guard.",
+      "Limit: getting in fails when his king is safe and your queen has no second target. A queen on e7 with no rook on the c-file is only a queen on e7, and he can trade it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A battery on the f-file: the killer squares",
+   "pts": [
+    {
+     "n": 21,
+     "x": "Three white pieces stood on the f-file, so f7 and f8 were killer common squares. A battery makes two such squares at once.",
+     "sub": [
+      "Find the file with your battery, then test the checks that use the killer square.",
+      "The queen check on f7 was dropped: the knight on e5 took the queen, his strongest answer.",
+      "The knight check on e7 was dropped too: the bishop could block on e7, the fire on f8 was too small, and White lost material. A check one small piece can answer is not a plan.",
+      "The queen capture on f8 was kept: it took the defender of e7 and gave the queen for a rook. Take the defender of the square your knight needs; two rooks on one file beat one rook.",
+      "Then the knight check on e7 worked: the king went to h8, and the rooks took on f8 twice. Mate with the last piece of the battery.",
+      "The rook capture on f8 with check also wins, because e7 was already weak."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "Use it:",
+     "sub": [
+      "With three pieces on a file, look at the squares in front of it.",
+      "If a knight check fails, remove the piece that blocks.",
+      "If his king has two squares, cover them both."
+     ]
+    }
+   ]
   }
+ ],
+ "cover": {
+  "U148.p1": [
+   [
+    "three kinds of file, each asks a different piece",
+    1
+   ],
+   [
+    "semi-open file invitation; fewer pawns -> file yours, minority paid in lines",
+    1
+   ],
+   [
+    "battery = two major pieces on file/rank",
+    2
+   ],
+   [
+    "Alekhine's gun: two rooks + queen; 1930 game, complete after 26.Qc1, resigned four moves later",
+    2
+   ],
+   [
+    "order: rooks front, queen behind; big piece blocks small",
+    2
+   ],
+   [
+    "needs target and entry square; wins when file opens; piece stepping aside is the match",
+    2
+   ],
+   [
+    "compensation: structural weakness paid by something else; Ruy Lopez exchange doubled pawns + bishop pair, pair on long diagonals",
+    3
+   ],
+   [
+    "count pawns on every file; semi-open belong, closed waste time",
+    1
+   ],
+   [
+    "build gun when nothing better; converts small edge, cannot defend entry square three times",
+    2
+   ],
+   [
+    "pick file with backward pawn or king; nowhere = decoration",
+    2
+   ],
+   [
+    "fewer pawns on a wing: build battery, attack file left behind",
+    1
+   ],
+   [
+    "limit: gun on closed file traffic jam",
+    2
+   ],
+   [
+    "limit: semi-open with no entry square worth rook lift at most",
+    1
+   ],
+   [
+    "Alekhine vs Nimzowitsch, San Remo: source names",
+    "ref"
+   ]
+  ],
+  "U148.p2": [
+   [
+    "rook on file with no pawns; else semi-open (none of yours)",
+    4
+   ],
+   [
+    "open file clear road to seventh where material is won",
+    4
+   ],
+   [
+    "rook on closed file does nothing",
+    4
+   ],
+   [
+    "semi-open becomes open soon: pawns stay put, soul of chess, tell future; pieces leave",
+    5
+   ],
+   [
+    "when his pawn goes, rook already on road and attacking meanwhile",
+    5
+   ],
+   [
+    "model ...Re8 in 1.e4 e5 / 2.Nf3 d6, hits e-file once bishop moves",
+    5
+   ],
+   [
+    "centre only because central files open; blocked centre (French Advance) find file that will open",
+    6
+   ],
+   [
+    "1.e4 c5 c-file only open: Rc1 natural; let him capture on c1, recapture; second rook later",
+    6
+   ],
+   [
+    "count pawns: fewest pawns pointing at your pieces",
+    4
+   ],
+   [
+    "passed pawn overrides: rook behind it",
+    7
+   ],
+   [
+    "file opening toward own king not bargain; king safe first",
+    7
+   ],
+   [
+    "all files closed, pawns fixed: rook on rank defending weakness or supporting advance",
+    7
+   ]
+  ],
+  "U148.p3": [
+   [
+    "both rooks to take open file",
+    8
+   ],
+   [
+    "one rook cannot hold vs two: he doubles, offers trade, owns file, penetrates",
+    8
+   ],
+   [
+    "double first: you decide trades, second rook recaptures",
+    8
+   ],
+   [
+    "two jobs: seventh rank and deny file; losing file often turning point",
+    8
+   ],
+   [
+    "routine Rf1-f2-e1 or Rd1 + other to d1, aimed at seventh",
+    9
+   ],
+   [
+    "do it while he is passive, else he doubles",
+    9
+   ],
+   [
+    "limit: costs moves; threat, defence, faster plan first",
+    9
+   ],
+   [
+    "on seventh keep control of file behind; both rooks up can hand it back",
+    9
+   ]
+  ],
+  "U148.p4": [
+   [
+    "trade is a plan; bishop trade opens file for piece behind recapturing pawn",
+    10
+   ],
+   [
+    "which files open, decided before trade",
+    10
+   ],
+   [
+    "recapturing pawn leaves file; new square weaker than vacated file useful",
+    10
+   ],
+   [
+    "activity now vs weakness later, paid at different times",
+    10
+   ],
+   [
+    "give him a move he does not want; trade costing tempo worth more",
+    10
+   ],
+   [
+    "queens on file matters; queens off pawn on open file matters more",
+    10
+   ],
+   [
+    "look at recapturing pawn and file it leaves",
+    11
+   ],
+   [
+    "bishop for bishop count tempi",
+    11
+   ],
+   [
+    "he opens file: pawn/piece in front before rook behind",
+    11
+   ],
+   [
+    "keep queens while file yours, trade once file gave pawn",
+    11
+   ],
+   [
+    "limit: worthless if rooks cannot use; entry covered or knight blockade on fourth -> weak e6, no compensation",
+    11
+   ],
+   [
+    "here worked: 9.h3 spent, no piece to contest",
+    11
+   ]
+  ],
+  "U148.p5": [
+   [
+    "move 28: 28...Rxc1 vs 28...Rc7",
+    12
+   ],
+   [
+    "count after trade: name piece on file, count squares; yours trade, his keep closed",
+    12
+   ],
+   [
+    "judged by rook that stays: 28...Rxc1 29.Rxc1, c1 vs d8, only White's had a file with pawn",
+    12
+   ],
+   [
+    "entry squares not file: c5 at move 31, hits a6 c6; empty file no entry = draw",
+    13
+   ],
+   [
+    "pawns become targets: 31...bxc6, a6 c6, five vs six",
+    13
+   ],
+   [
+    "king enters: 32.Ke2 33.Kd3 34.Kd4; count king squares after pair off",
+    [
+     13,
+     14
+    ]
+   ],
+   [
+    "passive rook costs pawn: 31.Rc5, a6 at 34, d5 at 45",
+    13
+   ],
+   [
+    "pawn in front not the point; trade won c-file, king entry, two queenside pawns",
+    13
+   ],
+   [
+    "use: count both rooks' squares after trade, keep closed if his higher",
+    14
+   ],
+   [
+    "accept: look past for entry square; rook on fifth hits both neighbours",
+    14
+   ],
+   [
+    "walk king to vacated squares before pawn",
+    14
+   ],
+   [
+    "his rook idle: attack weakest pawn; pawn owed",
+    14
+   ],
+   [
+    "limit: file belongs to pawn; trade fixes your pawn; \"stays on the file\" rook met by pawn on fifth; count his pawns that can reach file",
+    14
+   ]
+  ],
+  "U148.p6": [
+   [
+    "move 31 after 30...Nf6: 31...f4 vs 31...h5/31...Qe7",
+    15
+   ],
+   [
+    "criterion: pawns that recapture, rooks that enter",
+    15
+   ],
+   [
+    "f4 opens g-file: 32.gxf4 removes g3, king g7",
+    15
+   ],
+   [
+    "White rooks c1 c2 c-file or g1; Black's c7 c8 far",
+    15
+   ],
+   [
+    "pawn not real threat, f-file stays closed",
+    15
+   ],
+   [
+    "32...Nh5 too late, 33.Rxc7+",
+    15
+   ],
+   [
+    "waiting holds: 31...h5 32.Qd2 Qe7",
+    15
+   ],
+   [
+    "play ...f4 only when queen and rook reach file first and g-pawn cannot recapture",
+    16
+   ],
+   [
+    "not when g-pawn can take and file leads to king g7",
+    16
+   ],
+   [
+    "count rooks before push",
+    16
+   ],
+   [
+    "...h5/...Qe7 when equal, no attack",
+    16
+   ],
+   [
+    "after ...f4 gxf4, ...Nh5, king on g7",
+    16
+   ],
+   [
+    "limit: right when g-pawn gone or pinned; then helps attack",
+    16
+   ],
+   [
+    "Botvinnik-Bronstein source name",
+    "ref"
+   ]
+  ],
+  "U148.p7": [
+   [
+    "name entry square: Rd7, Rxa7",
+    17
+   ],
+   [
+    "two rooks beat one defender, pressure on d1; no pawns of yours, second behind first",
+    17
+   ],
+   [
+    "dark-square bishop with no counterpart attacks around king",
+    18
+   ],
+   [
+    "pawn move in front of own king only with closed centre and pieces on other wing",
+    18
+   ],
+   [
+    "queen gaining tempo on rook one move sooner",
+    18
+   ],
+   [
+    "file, pawn, piece order; when he blocks take pawn holding file open",
+    17
+   ],
+   [
+    "20.Rd7, 21.Rcd1, 22...Rcd8 makes d1 target, 27...Bxe3+ 28.Kf1 Rxd1",
+    17
+   ],
+   [
+    "use: rooks tied, one defender; bishop left dark squares; pawn can open second file",
+    18
+   ],
+   [
+    "limit: no target = empty file; rook trade on entry square -> worthless; then pawn break for second file",
+    18
+   ]
+  ],
+  "U148.p8": [
+   [
+    "two half-open files cancel; speed; count who first",
+    19
+   ],
+   [
+    "tempo bishop moves 19.Bb4, 21.Ba5",
+    19
+   ],
+   [
+    "do not trade rooks just to contest; file becomes his",
+    19
+   ],
+   [
+    "queen on b4 takes entry square, then Qe7; 30.Qe7 seventh; 25...Rc6 sixth in front of b6 queen",
+    19
+   ],
+   [
+    "seventh -> attacks on ranks: 31.Rc7 wins Bd7",
+    19
+   ],
+   [
+    "waiting move b4, Kg2 before last blow",
+    19
+   ],
+   [
+    "resigned at Qe7; moves run to 36.h4",
+    19
+   ],
+   [
+    "use: both half-open, targets gone; rook tied to bishop; king g8, f7 needs guard",
+    20
+   ],
+   [
+    "limit: king safe, no second target; queen e7 without c-file rook can be traded",
+    20
+   ]
+  ],
+  "U148.p9": [
+   [
+    "three pieces on f-file, f7 and f8 killer common squares; battery makes two squares; test checks",
+    21
+   ],
+   [
+    "queen check f7 dropped: Ne5 takes",
+    21
+   ],
+   [
+    "knight check e7 dropped: bishop blocks, fire on f8 small, lost material; drop check small piece answers",
+    21
+   ],
+   [
+    "Qxf8 kept: takes defender of e7, queen for rook; two rooks beat one",
+    21
+   ],
+   [
+    "then Ne7+ works, Kh8, rooks take f8 twice, mate with last piece",
+    21
+   ],
+   [
+    "rook capture f8 check also wins, e7 weak",
+    21
+   ],
+   [
+    "use: three pieces look in front; knight check fails remove blocker; king two squares cover both",
+    22
+   ],
+   [
+    "bank caveat: puzzle 738 board is in record 735, Example 1 uses it",
+    21
+   ],
+   [
+    "the transcript / the report says the same: source notes",
+    "ref"
+   ]
+  ]
+ }
 }

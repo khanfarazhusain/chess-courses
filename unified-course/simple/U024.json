@@ -19,7 +19,7 @@
      "sub": [
       "What it attacks now;",
       "What it stopped defending/controlling;",
-      "Which diagonal/file/rank it opened and closed;",
+      "Which diagonal/file/rank it opened and closed (a blocked diagonal is a plan that no longer works; an opened file is a new target for both sides);",
       "Which new squares moved piece reaches;",
       "What it enables for his other pieces (battery, discovered line, pawn-break support, escape square)."
      ]
@@ -92,7 +92,7 @@
      "sub": [
       "Name your weakest point and his before calculating: see which strong point can hit which weakness.",
       "One move removing his threat costs less than answering later: prophylaxis takes tactics away.",
-      "Limit: safety first not licence to drift — quiet move loses when his attack already faster; if his king central, attack is safe choice."
+      "Limit: safety first not licence to drift — quiet move loses when his attack already faster; if his king central, attack is safe choice. In one Queen's Gambit trap Black loses because he took the pawn, not because he attacked."
      ]
     }
    ]
@@ -113,7 +113,8 @@
      "n": 11,
      "x": "",
      "sub": [
-      "Do it before touching piece: over board touched piece must move; piece held over square counts as on that square.",
+      "Do it before touching piece: over the board the touched piece must move, and you can no longer write the move down first and cross it out, so the check happens in your head.",
+      "A piece held over a square counts as on that square: in one game the knight hung above g4, and the reply Rxf5 would have won at once.",
       "Method: stop, scan every enemy piece for check, then capture winning undefended piece, then quiet mate/fork/pin move; play most dangerous reply one move deep; if it wins material or mates, answer it or change move; only then release; after play look at his checks again (your move may open line to king)."
      ]
     },
@@ -133,7 +134,7 @@
      "sub": [
       "When you win material his checks become more dangerous, not less: after winning piece, two pawns up, about to take free pawn, or when next move looks easy — list checks first.",
       "When king short of squares list them all; with a plan ask what he does meanwhile.",
-      "Verify again after position changes; in time trouble keep this step and drop calculation; in long session take break before goal game."
+      "Verify again after position changes: a tactic seen ten moves ago may be gone; in time trouble keep this step and drop calculation; in long session take break before goal game."
      ]
     },
     {
@@ -156,7 +157,7 @@
      "n": 16,
      "x": "",
      "sub": [
-      "Limits: verification one move deep, not full calculation; can be overdone in mutual time trouble; when in check/forced nothing to verify; quiet position with no check/capture finds nothing; fails against non-forcing quiet threat unless mate threats/forks listed; fails when done for show; a check is not always good — one hanging piece or driving king to better square is worse than quiet move; use scan to answer checks, not to give them."
+      "Limits: verification one move deep, not full calculation; can be overdone in mutual time trouble; when in check/forced nothing to verify; quiet position with no check/capture finds nothing; fails against non-forcing quiet threat unless mate threats/forks listed; fails when done for show (a piece was held over a square while the real point, the rook on f5, was missed); a check is not always good — one hanging piece or driving king to better square is worse than quiet move; low-level players give too many; use scan to answer checks, not to give them."
      ]
     }
    ]
@@ -178,7 +179,7 @@
      "x": "",
      "sub": [
       "Tempting capture often blunder: move trapping queen can leave piece overloaded; beware when capture looks free and game looks over, or queen about to enter attack.",
-      "Intermediate move saves idea: tactic failing now works after one more forcing move; keep idea, change move; when one reply stops you, remove it.",
+      "Intermediate move saves idea: tactic failing now works after one more forcing move; keep idea, change move, since the same target usually has a second road; when one reply is enough to stop you, look for a move that removes it.",
       "Back rank weapon and danger: check own before starting, especially if enemy piece can reach it.",
       "Give check that helps you, not check you have; quiet mate threat harder to see than check."
      ]
@@ -218,27 +219,34 @@
      "x": "",
      "sub": [
       "A check can create weakness for you: count both sides before taking; follow one check through forced replies; name square capture weakens and check he can give there; check back rank and king (keep one piece on open back rank; defensive queen can save line); keep line only if defence holds.",
-      "Defending against big passed pawn: do not panic, calculate, stay positive, list your checks first even in defence; passed pawn warning, not defeat.",
-      "Drop check enemy answers by gaining capture with no weakness and pawn still comes."
+      "Example: the one check was the knight capture on f3, followed to the end. The reply was forced, and so was the rook check on e1. Then a capture gave a weakness of the last move on our own side, a8. His queen check on a8 was a real resource, and a rook move gained nothing. The line worked only because the queen on f8 covered the back rank.",
+      "Defending against a big passed pawn (example: Black's pawn on d8, close to the eighth; White a piece down after taking on f6, so the position looked bad): do not panic, calculate, stay positive, list your checks first even in defence; a passed pawn is a warning, not a defeat.",
+      "Drop a check the enemy answers by a gaining capture: of the two checks, the queen capture on h3 was dropped (the bishop took the queen, no weakness followed and the pawn still came)."
      ]
     },
     {
      "n": 23,
      "x": "",
      "sub": [
-      "Check pulling bishop off diagonal is distraction worth more than attack; look at diagonal answering bishop leaves and check on open line.",
-      "Keep every move a check while pawn waits: passed pawn wins only with free move; count enemy's free moves (often none)."
+      "The check on f1 pulled the bishop off its diagonal for a moment: a distraction worth more than an attack. That gave a new check, the crushing queen check on e4. Look at the diagonal the answering bishop leaves and check on the open line.",
+      "The whole attack ran with check: the bishop block, the capture on g2, the king to g1, then queen checks on e3 and f3, with the killer squares f2 and h2. It was mate.",
+      "The pawn never got its move because White never had a free move. A passed pawn wins only with a free move: count the enemy's free moves (often none) and keep every move a check while the pawn waits."
      ]
     },
     {
      "n": 24,
      "x": "",
      "sub": [
-      "Limits: checklist not judgement — in quiet position checks often do nothing and full list costs clock; value is habit, not promise; counting own weakness every move costs time; without back-rank cover line loses to mate; board-image mismatch in one lecture so only method taught."
+      "Limits: checklist does not replace judgement. In a quiet position checks often do nothing, and the full list costs clock time (in a fast game keep the list short); the value is the habit, not a promise. Counting your own weakness every move costs time, and the defender often has no check. The knight-winning line works only because the queen covered f8; without that cover it loses to back-rank mate."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "and in the passed-pawn example the board image could not be matched to the spoken line",
+   "ref"
+  ]
+ ]
 }

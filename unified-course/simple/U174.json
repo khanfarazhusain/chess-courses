@@ -12,14 +12,16 @@
       "Decision: play c4 after the knight commits to d4 to create the **Maroczy bind**, then keep pieces on and squeeze.",
       "Restrict Black's...b5 and...f5, shut in the light-squared bishop, and push f4 or c5 to make pressure concrete.",
       "Do not trade queens or rooks unless the trade creates an outside passed pawn.",
-      "Play c4 only after...cxd4 Nxd4, when the knight has committed to d4 and Black cannot easily challenge the centre; the c-pawn then controls d5 and b5."
+      "Play c4 only after...cxd4 Nxd4, when the knight has committed to d4 and Black cannot easily challenge the centre; the c-pawn then controls d5 and b5.",
+      "Play the Maroczy bind with c4: 4.Nxd4 g6 5.Be3 Bg7 6.c4 takes space on d5 and c5.",
+      "Play c4 once ...cxd4 Nxd4 is on the board: 6.c4 in the first game and 8...a6 9.c4 in the second. Then Black's ...b5 and ...f5 are restricted for the rest of the game."
      ]
     },
     {
      "n": 2,
      "x": "",
      "sub": [
-      "Black's light-squared bishop is often bad: with pawns on d6 and e6/e7 it has no diagonal unless Black plays...e5 or...d5 first.",
+      "Black's light-squared bishop is often bad: with pawns on d6 and e6/e7, the bishop on g7 or b7 has no diagonal unless Black plays...e5 or...d5 first. In both games it stayed shut in.",
       "Black's breaks are...b5, challenging c4, and...f5, freeing the g7 bishop and preparing...f4; if neither comes, his pieces stay passive behind the 3rd rank.",
       "If Black plays...f5, capture or blockade it and keep the g7 bishop shut in.",
       "White's breaks are f4, gaining space and restricting...f5, and c5, opening the c-file or creating a passed pawn, once Black's pieces are tied to defence."
@@ -29,10 +31,10 @@
      "n": 3,
      "x": "",
      "sub": [
-      "E5 is the other break when Black plays...d5.",
+      "e5 is the other break when Black plays...d5.",
       "Keep the pieces on: the bind needs pieces to maintain pressure, and exchanging queens or rooks usually helps Black.",
       "Trade only when the trade creates an outside passed pawn or removes Black's only active piece.",
-      "The bind can become an outside passed pawn: his pieces are tied to stopping it while you attack on the kingside.",
+      "The bind can become an outside passed pawn: in the second game the c-pawn became a passed pawn on the c-file after exchanges. Black's pieces were tied to stopping it while White attacked on the kingside.",
       "Limit: do not play c4 when Black can play...d5 or...e5 first and free the light-squared bishop, because the bind then has no target."
      ]
     },
@@ -53,7 +55,7 @@
       "A **bind** fixes the structure, and fixed structures make plans: fix the pawns first, then improve pieces.",
       "A bind that still lets him change the structure is not a bind.",
       "Keep both bishops when the structure is closed, when your pawns are on the other colour.",
-      "Hem his bishop in with pawns on its colour; trade the bishop he needs and keep the one that has no counterpart.",
+      "The structure has to be closed before the plans are made. In one game, 15...b6 16.f3 Be6 17.Nd5 would have kept the game level. In another, 21...f5 would have given Black a normal King's Indian instead of a bind.",
       "Weakening a light square gives the bind its target."
      ]
     },
@@ -74,6 +76,17 @@
    "pts": [
     {
      "n": 7,
+     "x": "In one game, Black faced the bind and went wrong:",
+     "steps": [
+      "Simplification was best: 10...Nxd4 and ...Bc6 free the game, and Nxd4 frees the bishop.",
+      "10...Ng4 tried to be active instead. 11.Bxg4 Bxg4 12.Nxc6 Qd7 13.Nxe7+ won a pawn and the bishop pair for White.",
+      "15.Nd5 and 16.f5 17.exf5 built the attack: f5 opened the f-file. 18.h3 19.Nf4 20.Bxf4 kept the dark squares.",
+      "21.Rae1 22.g4 23.Qd4 24.Bh6 kept the pressure on f6, while 23...Rd7 and 24...Rff7 did not help.",
+      "25.Re8+ Rf8 26.Rxf8# finished: the rook on the eighth rank decided the game."
+     ]
+    },
+    {
+     "n": 8,
      "x": "",
      "sub": [
       "Against the bind, simplification is best: trade knights to free the bishop's square and uncramp.",
@@ -84,7 +97,7 @@
      ]
     },
     {
-     "n": 8,
+     "n": 9,
      "x": "",
      "sub": [
       "Keep pressure on f6 with queen and bishop on h6; his passive rook moves do not help.",
@@ -99,44 +112,50 @@
    "h": "Black's plans against the bind",
    "pts": [
     {
-     "n": 9,
+     "n": 10,
      "x": "",
      "sub": [
       "Decision: either simplify and remove White's space advantage, or break the bind with a liberating...d5 or a dark-square...f5 counterattack when White overextends.",
       "Keep tactical readiness: the bind looks impregnable until one inaccurate move opens the dark squares or the king.",
-      "**Simplify** when White's space is the main threat and Black has no clear break: trade pieces to reduce his advantage; with fewer pieces, space becomes a responsibility, not a weapon."
-     ]
-    },
-    {
-     "n": 10,
-     "x": "",
-     "sub": [
-      "**Blockade** with...a5 and...Qb6: put pawns and pieces on a5, b6 and c6 to stop c5, keep rooks on the c- and b-files, and White's space then has no entry.",
-      "**Break with...d5** when White overextends: sacrifice a pawn (...d5 cxd5 exd5) to free the dark-squared bishop and the c8 rook; freed pieces then attack centre and king, and a knight can reach an octopus square like d3.",
-      "Play...d5 (pawn sacrifice) only when the dark-squared bishop and the c8 rook can be freed within two moves."
+      "**Simplify** when White's space is the main threat and Black has no clear break: trade pieces to reduce his advantage; with fewer pieces, space becomes a responsibility, not a weapon.",
+      "In a game from 1904, ...Nxd4 Bxd5 Qxd5 Qxf4 left Black a pawn up after simplification."
      ]
     },
     {
      "n": 11,
      "x": "",
      "sub": [
-      "**Counterattack on dark squares with...f5**:...Qa5 and...Qe5 hit e4 and c4, then...f5 and...Nxe4 open the position; dark squares around White's king become the target.",
-      "Play...f5 with...Qa5/...Qe5 only when White's king is in the centre or has played f4.",
-      "**Hedgehog and exchange sacrifice**: keep pawns on a6, b6, d6 and e6, wait with pieces coordinated, and when White overextends sacrifice the exchange on f5 or d5 to destroy the bind and activate pieces."
+      "**Blockade** with...a5 and...Qb6: put pawns and pieces on a5, b6 and c6 to stop c5, keep rooks on the c- and b-files, and White's space then has no entry.",
+      "In a game from 1959, ...a5, ...Qb6, ...b6, ...Rfc8 and ...Rab8 blockaded the bind.",
+      "**Break with...d5** when White overextends: sacrifice a pawn (...d5 cxd5 exd5) to free the dark-squared bishop and the c8 rook; freed pieces then attack centre and king, and a knight can reach an octopus square like d3.",
+      "Play...d5 (pawn sacrifice) only when the dark-squared bishop and the c8 rook can be freed within two moves.",
+      "In a game from 1985: 16...d5, 17...Nb4, 19...Bc5 and 29...Nd3, an octopus knight on d3."
      ]
     },
     {
      "n": 12,
      "x": "",
      "sub": [
+      "**Counterattack on dark squares with...f5**:...Qa5 and...Qe5 hit e4 and c4, then...f5 and...Nxe4 open the position; dark squares around White's king become the target.",
+      "Play...f5 with...Qa5/...Qe5 only when White's king is in the centre or has played f4.",
+      "In a game from 1971: 14...Qa5, 17...Qe5, 19...Nxe4, 20...Qxe4, 21...Qd4+ and 23...Qc3.",
+      "**Hedgehog and exchange sacrifice**: keep pawns on a6, b6, d6 and e6, wait with pieces coordinated, and when White overextends sacrifice the exchange on f5 or d5 to destroy the bind and activate pieces.",
+      "In a game from 1975, the themes were ...d5, the exchange sacrifice ...Rxf5, the dark-squared bishop and king safety."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
       "Break in the hedgehog only when White overextends, with f4, h3, or a misplaced piece.",
       "Keep tactical readiness: calculate the...f5,...b5 and...d5 breaks always; one inaccurate White move, f4, h3 or a misplaced queen, lets Black exploit dark squares or the king.",
+      "In a game from 2003, ...f5, ...b5 and ...d2 led to a mate pattern against the bind.",
       "Limit: do not play...d5 when White can simply recapture and keep the centre closed, because the pawn is then just lost.",
       "Do not play...f5 before...f6 or...e6 is secured, or White plays e5 and the king is exposed."
      ]
     },
     {
-     "n": 13,
+     "n": 14,
      "x": "",
      "sub": [
       "Do not simplify into an endgame where White's passed c-pawn or a-pawn is faster, because the bind then wins on its own."

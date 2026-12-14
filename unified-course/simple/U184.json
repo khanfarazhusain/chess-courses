@@ -32,7 +32,7 @@
      "x": "",
      "sub": [
       "On h5 (or e2 aimed at h5) she is in contact with king and threatens something every move.",
-      "She is running and kicking, not sitting.",
+      "She is in front to act: \"Not a seat - she is running, she is kicking.\"",
       "Queen on front line, with knight or rook joining, is what an attack is.",
       "**Queen + knight** is one of classic mating pairs.",
       "**Preconditions checklist** — without these it is Scholar's Mate and it does not work."
@@ -78,7 +78,7 @@
       "Unjustified attack is just broken queen rule.",
       "If defender can close diagonal queen is using (French example...f5 blocks it), queen has no future there; attack is not on — go back to normal development.",
       "Once attack refuted or traded off, queen returns to quiet square.",
-      "Do not keep feeding her forward because \"rule says front\"."
+      "Do not keep feeding her forward because \"the rule says front\"."
      ]
     }
    ]

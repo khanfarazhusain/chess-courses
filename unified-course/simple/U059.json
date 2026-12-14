@@ -100,7 +100,7 @@
      "sub": [
       "The pawn can give the big check, a small piece checking next to the king often winning; a humble pawn move can mate; here a quiet bishop move mates; a sacrifice may open the last line.",
       "The mate pattern comes after the forcing moves: recognise the picture, then find the order.",
-      "The line is short (three moves) and if his best answer still loses, the mate is forced; resignation is the proof.",
+      "The line is short (three moves) and if his best answer still loses, the mate is forced; resignation is the proof (in one game he resigned because every reply lost).",
       "Start with every check: they are few, so list them all and write them down before you choose."
      ]
     },
@@ -109,7 +109,7 @@
      "x": "",
      "sub": [
       "The first check opens the king, pulling him from the pawn that guards the mating square; a pin is often not real (a pinned pawn still guards nothing; count what it can take).",
-      "In the lecture the checks point to the queen on h7 with check; the rook comes to the file and drives the king into the corner, mating only because the bishop guards its square; if each answer ends in mate, the combination is sound.",
+      "In one example the checks point to the queen on h7 with check; the rook comes to the file and drives the king into the corner, mating only because the bishop guards its square; if each answer ends in mate, the combination is sound.",
       "Feeling is not enough: when the alarm rings, stop and check every check to the end."
      ]
     },
@@ -240,9 +240,13 @@
    "pts": [
     {
      "n": 28,
-     "x": "",
+     "x": "In one game, small inaccuracies weakened the dark squares round White's king:",
      "sub": [
-      "The plan: small inaccuracies weaken squares, so count them (15.Nf5, 20.Rc1, 21.g4, with 21.g4 putting more pawns on light squares and leaving the dark squares weak); trade the dark bishop, take the escape square, win a pawn with a knight that also opens a file, then check every check before the mate."
+      "15.Nf5, 20.Rc1 and 21.g4 each weakened a square; 21.g4 put more pawns on light squares, so the dark squares round the king became weak.",
+      "23...Bd6 is the plan: trade the dark bishop, because White has none to answer it.",
+      "24...Bg5 took the g2 escape square (one piece on that square is enough for a tactic).",
+      "27...Nxd4 won a pawn and opened the d-file.",
+      "28...Nf3+ started the mate, and 29...Ned2 was mate because the king had no escape square."
      ]
     },
     {
@@ -269,7 +273,7 @@
      "n": 31,
      "x": "",
      "sub": [
-      "Lecture 40: a long forced line is a tour, not a commitment: you can look at it and not play it; check the checks first (written down, including sacrifices), even when the first move gives up the queen (if your queen can be taken with check, look anyway; a queen sacrifice is a candidate, not a commitment)."
+      "A long forced line is a tour, not a commitment: you can look at it and not play it; check the checks first (written down, including sacrifices), even when the first move gives up the queen (if your queen can be taken with check, look anyway; a queen sacrifice is a candidate, not a commitment)."
      ]
     },
     {
@@ -292,7 +296,8 @@
      "n": 34,
      "x": "",
      "sub": [
-      "Lecture 86: when two checks lead to the same mate, take the shorter and stop; do not stop at the first winning line, find the shortest.",
+      "In one example two checks looked strong and both were calculated: Qc2+ Ka1 then Nd2 mated; or Qc2+ with a reply giving a rook check on c1, and Nd2 mated again; both paths ended in the same mate on c2.",
+      "When two checks lead to the same mate, take the shorter and stop; do not stop at the first winning line, find the shortest.",
       "Procedure: calculate the first check to mate, the second to mate, compare the lengths, take the shorter, stop."
      ]
     },
@@ -306,30 +311,53 @@
     },
     {
      "n": 36,
-     "x": "",
+     "x": "In one example there were many checks (Nh4+, Rc3+, several queen checks), and the most lucrative had to be found:",
      "sub": [
-      "Lecture 230: for each check ask what his best move does, drop checks that let him equalise, choose the one that takes an escape square, prepare answers for both king moves, bring the king toward your pieces and mate.",
-      "Tips: clear beats pretty; his best move decides which check is best; taking an escape square is cheap and strong; a king that walks forward is in trouble (attack it); a check that wins the queen if the king retreats, play it; the clearest line is the one with one answer."
+      "One check left him a resource and equality, so it was dropped.",
+      "Nh4+ was dangerous but complex, and Black had an amazing defence, Rxe2.",
+      "Rc3+ was clearer: it took an escape square; if the king went back, Nxf4 won the queen.",
+      "If the king came forward, it walked into your pieces (usually bad for the defender), and the killer square h4 and the queen checks finished.",
+      "The clearest check won, not the prettiest; the general rule: bring the enemy king towards your pieces."
      ]
     },
     {
      "n": 37,
      "x": "",
      "sub": [
-      "Limit: no board image came with this lecture, so no example is taken from it; the method is what it teaches.",
-      "Lecture 235: count the checks, name the square each weakens, look for the same square in two lines, drop the check that closes your own line, mate on the square both captures weaken."
+      "Procedure: for each check ask what his best move does, drop checks that let him equalise, choose the one that takes an escape square, prepare answers for both king moves, bring the king toward your pieces and mate.",
+      "Tips: clear beats pretty; his best move decides which check is best; taking an escape square is cheap and strong; a king that walks forward is in trouble (attack it); a check that wins the queen if the king retreats, play it; the clearest line is the one with one answer."
      ]
     },
     {
      "n": 38,
+     "x": "In one example his king had no escape square, the spicy part before any calculation; there were three checks: Qxh7+, Nxf7+ and Nxg6+.",
+     "sub": [
+      "Nxg6 was dropped: it closed the way to h7 by itself and Black had answers like h6, so nothing was clear.",
+      "Qxh7 was kept: it took the pawn guarding g6, so g6 became weak; Nxf7 did the same work.",
+      "The two captures took the guard of g6 and the knight mate on g6 followed; since both won, their order was free."
+     ]
+    },
+    {
+     "n": 39,
      "x": "",
      "sub": [
-      "Tips: a check that takes a guard beats one that gives nothing; two moves damaging the same square can go in any order; test whether your own move closes the line you need; the mate square is often empty at the start; with several checks find the square they all attack.",
-      "Limit: the bank position for puzzle id 651 was checked with python-chess: the queen on g4 cannot reach h7 and the line needs a black knight not on the board, so the first move is illegal there and no example comes from it."
+      "Procedure: count the checks, name the square each weakens, look for the same square in two lines, drop the check that closes your own line, mate on the square both captures weaken."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Tips: a check that takes a guard beats one that gives nothing; two moves damaging the same square can go in any order; test whether your own move closes the line you need; the mate square is often empty at the start; with several checks find the square they all attack."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "Limit: no board image came with this lecture, so no example is taken from it",
+   "ref"
+  ]
+ ]
 }

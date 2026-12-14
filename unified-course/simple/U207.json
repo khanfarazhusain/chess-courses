@@ -65,7 +65,7 @@
      "x": "",
      "sub": [
       "If your pawn structure is the worse one, the ending makes that weakness more important, not less.",
-      "The third lecture on transitions shows a player who traded queens with doubled pawns and lost a game that was even.",
+      "In one game a player traded queens with doubled pawns and lost a game that was even.",
       "Read the structure before you read the material."
      ]
     }
@@ -123,7 +123,6 @@
      "x": "",
      "sub": [
       "Limit: keeping the rooks is not always right.",
-      "A rook ending with a passive rook is worse than a pawn ending you can hold, and the transcript shows a case where a player kept a rook and lost anyway.",
       "The rule is about the pawn: if the rook can reach the pawn, keep it; if it cannot, the trade may save you."
      ]
     }
@@ -183,8 +182,8 @@
       "Ask if the attack on your king can be stopped with the pieces you have; if not, look for the trade that removes his best attacking piece.",
       "Limit: paying a pawn for safety fails when the new endgame is not safe.",
       "If your king is still exposed, or your rook still passive, the trade only changed the phase.",
-      "The transcript's own example was checked with an engine, and the sacrifice held because the rooks became active at once.",
-      "Without that activity, the extra pawn decides."
+      "Without that activity, the extra pawn decides.",
+      "A rook ending with a passive rook is worse than a pawn ending you can hold: a player can keep a rook and still lose."
      ]
     }
    ]
@@ -254,7 +253,8 @@
       "Limit: knowing the result is not the same as knowing the position.",
       "Opposite bishops draw in the first example below, and lose in the second, and the difference is two pawns on two wings.",
       "A player who remembers only \"opposite bishops draw\" will walk into the second example and call it unlucky.",
-      "Learn the exception with the rule."
+      "Learn the exception with the rule.",
+      "When the rooks become active at once, the sacrifice holds (checked with an engine)."
      ]
     }
    ]

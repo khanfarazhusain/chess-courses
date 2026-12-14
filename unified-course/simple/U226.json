@@ -12,8 +12,8 @@
       "Opposite-coloured bishop endings often **drawish**; two extra pawns do not always win them.",
       "Drawish only when pawns are **fixed and few**.",
       "Not always draw: if stronger side has pawns on **both wings and king active**, bishops cannot cover them all.",
-      "In L90 game pawns were on one wing, which is why draw was near.",
-      "**Transition is choice**: Kxf6 there gave rook+pawn ending clearly better for Black than opposite-bishop ending."
+      "In one game pawns were on one wing, which is why draw was near.",
+      "**Transition is choice**: Kxf6 (king takes f6) there gave rook+pawn ending clearly better for Black than opposite-bishop ending."
      ]
     },
     {
@@ -23,7 +23,7 @@
       "Since opposite-bishop endings usually drawish, clearer ending often right to choose; rook+pawn ending with better king clearer than bishop ending.",
       "Rd1 was played instead, opposite-bishop ending began.",
       "Do not go into opposite-bishop ending just because it looks drawish.",
-      "In L122 **Qxf2 check probably mistake; keeping queens on better.**",
+      "In another game **Qxf2 check (queen takes f2) probably mistake; keeping queens on better.**",
       "**Procedure:** judge bishop ending before trade; judge ending before queen trade."
      ]
     },
@@ -58,7 +58,7 @@
      "n": 5,
      "x": "",
      "sub": [
-      "**a4 was losing move in L90:** it made target on colour of his bishop, and was not needed.",
+      "**a4 was losing move in one game:** it made target on colour of his bishop, and was not needed.",
       "Do not push pawn into bishop's line without reason.",
       "Pawn on light square is target for light-squared bishop; **a4 often weakness, not space gain**.",
       "**Use:** you see pawn on your bishop's colour — attack it.",
@@ -84,7 +84,7 @@
       "Once target exists, **fix it with a5** and passed pawn ties bishop down for rest of game.",
       "Fix target with next pawn, attack it with king; king comes to b3 or c2 to take pawns.",
       "You want progress: fix target with one pawn, take it with king.",
-      "In L122 **b4 is way in:** takes squares, opens c-file; break with b4, open c-file; rook on c-file worth pawn.",
+      "In one game **b4 is way in:** takes squares, opens c-file; break with b4, open c-file; rook on c-file worth pawn.",
       "**Doubling his pawns with g5 wins squares, not just pawn:** e5 square becomes yours."
      ]
     },
@@ -94,7 +94,7 @@
      "sub": [
       "Double his pawns to win e5 square; doubling takes squares from his pieces; you have spare pawn, double his pawns with it.",
       "**Walk king in, then take pawns**.",
-      "In L89 plan is to take squares with bishop, not push pawns: **Bh6 and Bg7 do work.**",
+      "In one game plan is to take squares with bishop, not push pawns: **Bh6 and Bg7 do work.**",
       "Bishop on g7 takes last squares from his king, game ends there.",
       "Improve bishop to squares his king needs; Bg7 is last move of plan."
      ]
@@ -119,7 +119,7 @@
       "Give pawn if it builds fortress; fortress needs no pawn moves, only good squares.",
       "Two extra pawns worthless if every entry square covered.",
       "You are two pawns down: look for fortress; you can give pawn for squares, do it.",
-      "In L122 best defence give a6 pawn for freedom: sacrificing there makes position much easier to hold."
+      "In one game best defence: give a6 pawn for freedom: sacrificing there makes position much easier to hold."
      ]
     },
     {

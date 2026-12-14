@@ -27,6 +27,7 @@
      "x": "",
      "sub": [
       "When the mate is two moves away, **play it and stop looking**: a short mate is easier to check and harder to get wrong, and the shortest line also saves clock time.",
+      "In one example the first move was a queen sacrifice and the mate followed at once; a composed position shows it best: one quiet move, one reply, mate.",
       "Do not look for a more beautiful win when a win is on the board (take the short one; do not look for beauty in a won position).",
       "Procedure for a short forced mate: find the shortest forced mate, check that every reply is covered, play the move that makes the threat, meet the forced reply, mate, stop."
      ]
@@ -37,7 +38,8 @@
      "sub": [
       "A **quiet move** can make a mate threat; check the replies before you play it.",
       "Use it when you see a mate in two (play it), the clock is short (take the shortest line), your attack is winning (do not add risk), or a quiet move makes the threat (play it).",
-      "Limit: the shortest mate is not always the best move: a longer line can win more material or avoid a trap, and \"shortest\" can mean \"least checked\"; in a position with a choice the safer win can be the longer one."
+      "Limit: the shortest mate is not always the best move: a longer line can win more material or avoid a trap, and \"shortest\" can mean \"least checked\"; in a position with a choice the safer win can be the longer one.",
+      "The examples here are forced mates."
      ]
     },
     {
@@ -45,6 +47,7 @@
      "x": "",
      "sub": [
       "Two checks can differ: one may win material and the game, another may win faster (e.g. a capture with check forcing the king to take can open a diagonal and create a shared square near the king for mate).",
+      "In one example the queen capture on f7 was good enough to win, but it was dropped for the rook capture on f8: the rook capture forced the king to take, and that opened a diagonal; the next check came on that diagonal and the mate came from the shared square near the king.",
       "A **winning move is not the same as the best move**: look for the line that ends the game.",
       "A **capture with check** limits the replies, so it is the cheapest move to calculate; look at the diagonal a capture opens; pieces near the king make shared squares."
      ]

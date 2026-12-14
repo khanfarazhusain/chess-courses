@@ -58,7 +58,7 @@
       "Planning pays in a **static position**, where the pawn structure is fixed and there is time for the plan.",
       "A fixed pawn structure means predictable play, and predictable play means the plan can be made in advance.",
       "In a **dynamic position** one tempo decides, so calculation and speed of adjustment beat depth of plan.",
-      "The opening chooses the world you play in: a closed structure gives one world, an open Sicilian-type position gives a sharp one."
+      "The opening chooses the world you play in: the French Winawer gives a closed structure, an open Sicilian gives a sharp one."
      ]
     },
     {
@@ -87,7 +87,8 @@
      "n": 8,
      "x": "",
      "sub": [
-      "If he makes the break first while his rooks already stand ready, your plan has no time."
+      "If he makes the break first while his rooks already stand ready, your plan has no time.",
+      "In one game Black made the e5 break himself, when his rooks already stood on the h-file. If White had made the break first, Black's plan would have had no time."
      ]
     }
    ]
@@ -100,17 +101,18 @@
      "x": "",
      "sub": [
       "A square is strong when no pawn of his can ever attack it.",
+      "Example: e5 is strong because White's pawns are fixed on d3 and e4, and the f pawn is gone after the exchange on f4.",
       "Count enemy pawns that can ever attack a square before aiming at it; if the answer is none, the square is worth a plan.",
-      "The price is paid in pawns and bishops: trade the pieces that could attack the square, and fix his pawns on squares that block their own defence of it.",
-      "The knight arrives last, only once the square cannot be defended by a pawn and a piece cannot chase it away."
+      "The price is paid in pawns and bishops: taking on f4 and then trading the dark-square bishops is the cost of the structure that leaves e5 empty. Fix his pawns on squares that block their own defence of the square.",
+      "The knight arrives last, after three quiet moves by the other knight, and only once the square cannot be defended by a pawn and a piece cannot chase it away."
      ]
     },
     {
      "n": 10,
      "x": "",
      "sub": [
-      "The other pieces are placed to support it: cover the square again from the other side, so taking the knight with a piece loses a piece.",
-      "Open the second front while the knight sits there, on the side his king is not on, and leave the strong square alone once the knight is on it.",
+      "The other pieces are placed to support it: the bishop goes to d6 to cover e5 again from the other side, so taking the knight with a piece loses a piece.",
+      "Open the second front while the knight sits there: b5 with bxc4 gives Black the b and c files without moving the e5 knight. Open it on the side his king is not on, and leave the strong square alone once the knight is on it.",
       "The finish can be a rook lift to the second rank, winning the first rank because his king has been pushed to the other side.",
       "Limit: the plan fails when his pawns can still move to attack the square."
      ]
@@ -119,7 +121,7 @@
      "n": 11,
      "x": "",
      "sub": [
-      "If his f- or d-pawn can still push to attack it, one push takes the knight off and the moves spent are wasted."
+      "If his f pawn is on f2 or his d pawn on d2, one push takes the knight off e5 and the moves spent on the plan are wasted."
      ]
     }
    ]
@@ -142,7 +144,7 @@
      "x": "",
      "sub": [
       "Keep rooks when your pawn structure is better instead.",
-      "The queenside trade gives the pawns their shape: make his pawn doubled and weak, and yours passed.",
+      "The queenside trade gives the pawns their shape: after b4 and bxc3 the black c pawn is passed, while the white c pawn is doubled and weak. Trade so that his pawn becomes doubled and yours passed.",
       "The outside passed pawn is taken by the bishop: that is the reward for having a bishop at all in a blocked-pawn position.",
       "The final phase can be a queen ending won by checks: in a queen ending with pawns on both wings, check first and take pawns second, because checks keep his king from helping while your queen collects."
      ]
@@ -162,6 +164,19 @@
    "pts": [
     {
      "n": 15,
+     "x": "In one game, White opened the centre with a break:",
+     "steps": [
+      "Decision at move 16: White chose between 16.d5, opening the centre with the pawn (Black had just attacked the g3 bishop), and 16.Bxd6, trading the attacked bishop and leaving the centre closed.",
+      "Black's bishop on d6 attacked the bishop on g3. White answered on the other side of the board with 16.d5, keeping both bishops on the board.",
+      "16.d5 Nxd5 17.Nxd5 Bxg3 18.hxg3 exd5 19.Bxd5 took seven points off each side in four moves and left the material at 30-30.",
+      "After 19.Bxd5 the bishop stood on an empty d5, with a rook on d1 behind it on the file the pawn had vacated.",
+      "20...Rfd8 21.Rcd1 put three of the four rooks on the d-file. The first rook to reach the eighth rank, at move 24, came with check; the pawn count never changed.",
+      "22.Qg4 attacked d7 across f5 and e6, both empty. The same queen on a4 would aim at d7 across b5, c6 and the knight on c6, so it would be blocked.",
+      "22...Rcd8 gave the rook on d7 one defender. White had two attackers, the queen on g4 and the rook on d1, so 23.Qxd7 won a rook for a queen and then a rook."
+     ]
+    },
+    {
+     "n": 16,
      "x": "",
      "sub": [
       "Decision: open the centre with a pawn break, or trade the attacked bishop and leave the centre closed.",
@@ -170,7 +185,7 @@
      ]
     },
     {
-     "n": 16,
+     "n": 17,
      "x": "",
      "sub": [
       "The break is a trade, not a sacrifice: equal material can change hands and leave the material level.",
@@ -180,7 +195,7 @@
      ]
     },
     {
-     "n": 17,
+     "n": 18,
      "x": "",
      "sub": [
       "The file is the whole return on the break: put three rooks on the opened file and land the first on the 8th rank with check; pawn count may never change.",
@@ -190,7 +205,7 @@
      ]
     },
     {
-     "n": 18,
+     "n": 19,
      "x": "",
      "sub": [
       "With queens off, an open centre buys only files, worth at most a pawn, so the same break is a wasted pawn there.",
@@ -203,7 +218,7 @@
    "h": "A wing attack behind a closed centre",
    "pts": [
     {
-     "n": 19,
+     "n": 20,
      "x": "",
      "sub": [
       "When the centre is closed, a wing attack is free: no counterattack can come through the middle.",
@@ -213,7 +228,7 @@
      ]
     },
     {
-     "n": 20,
+     "n": 21,
      "x": "",
      "sub": [
       "Take with the pawn that opens the file, even when it costs a piece; find the pawn move that opens the file to his king.",
@@ -224,12 +239,22 @@
      ]
     },
     {
-     "n": 21,
+     "n": 22,
+     "x": "In one game, White attacked on the wing behind a closed centre:",
+     "steps": [
+      "22.Ng5 hxg5 23.fxg5 opens the f-file for the rook on f1.",
+      "25.g6+ was inaccurate; 25.gxf6 was the precise win.",
+      "28.Bf5 and 29.Be6+ bring the bishop into the attack on e6.",
+      "32.Rxf6 Bxf6 33.Qh7+ takes the escape squares before the material."
+     ]
+    },
+    {
+     "n": 23,
      "x": "",
      "sub": [
       "Choose the precise capture over the inaccurate check when both win; bring the bishop into the attack on the right square.",
       "Limit: a wing attack with an open centre loses to the counterattack in the middle.",
-      "If he can open lines to your king with a central break, his attack arrives first, and pawns pushed near your king are weaknesses."
+      "If he can play ...d5 or ...e5 and open lines to your own king, his attack arrives first, and the pawns you pushed near your king are weaknesses."
      ]
     }
    ]

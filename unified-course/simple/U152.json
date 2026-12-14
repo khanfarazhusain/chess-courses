@@ -122,7 +122,7 @@
    ]
   },
   {
-   "h": "Principle G35: less space, trade; more space, do not",
+   "h": "Less space: trade; more space: do not",
    "pts": [
     {
      "n": 11,
@@ -161,9 +161,9 @@
      "n": 14,
      "x": "",
      "sub": [
-      "Open tension with G36: G36 handles material imbalance.",
-      "If you are both cramped and a pawn down, G36 wins: keep pieces and get counterplay.",
-      "G35 is the rule when material is equal."
+      "Open tension with the material rule: that rule handles positions with a material imbalance.",
+      "If you are both cramped and a pawn down, the material rule wins: keep pieces and get counterplay.",
+      "This space rule is the rule when material is equal."
      ]
     }
    ]
@@ -213,6 +213,19 @@
       "Count pawns he can still advance against yours before committing.",
       "Never clamp on the wing where his king is not."
      ]
+    },
+    {
+     "n": 19,
+     "x": "In one game, a pawn clamp on the fifth rank won:",
+     "steps": [
+      "At move 9 White chose 9.a5 (a pawn on the fifth rank no pawn can attack) over 9.Nbd2 or 9.Bf4 (developing while Black's c6 and b7 pawns still had squares).",
+      "9.a5 took b6 from Black's knight on d7 and his bishop on g6, and it attacked no pawn at all.",
+      "Black's b7 pawn would have to pass a5 to reach it, so a5 stayed on the board for all 43 moves and never captured.",
+      "12.b4 took c5 as well: Black had neither b6 nor c5, and the knight on d7 had one square left on that side.",
+      "12...f6 13.exf6 Rxf6 left the e6 pawn backward on the half-open e-file, and 15.Bxh6 won a pawn on the wing he had just weakened.",
+      "From move 20 White played h3, Be3, Kh2, Rd2, Rd3, Qd1 and Nb5: seven improving moves, while Black made seven moves that changed nothing.",
+      "The win came at move 43 with a5 and b4 untouched."
+     ]
     }
    ]
   },
@@ -220,32 +233,31 @@
    "h": "A queenside space game ending in a passed pawn",
    "pts": [
     {
-     "n": 19,
-     "x": "",
-     "sub": [
-      "...a6 provokes c5; queenside space is the point, and the space pays.",
-      "...c6 and b4 fix the queenside.",
-      "...a5, a3,...axb4, axb4 leave the a-file open.",
-      "...b6, Bf4,...bxc5, bxc5 make c5 the base of the **bind**.",
-      "Qa7 ignores doubled pawns and takes the dark squares."
-     ]
-    },
-    {
      "n": 20,
-     "x": "",
-     "sub": [
-      "...Nxf4 exf4 gives White the e-file.",
-      "...f6 and...e5 try to break the bind; Bf5 and Na4 hold c5.",
-      "...Nb6 cxb6 makes the passed pawn: the moment space becomes a passer.",
-      "Ne6 Bxe6 Qxe6 leaves Black the light-square bishop, which cannot stop b7.",
-      "B7 and Nc5 support the pawn."
+     "x": "In one game, queenside space turned into a passed pawn:",
+     "steps": [
+      "7...a6 provokes 8.c5: the queenside space is the point, and the space pays.",
+      "8...c6 and 9.b4 fix the queenside.",
+      "9...a5 10.a3 10...axb4 11.axb4 leave the a-file open.",
+      "12...b6 13.Bf4 13...bxc5 14.bxc5 make c5 the base of the **bind**.",
+      "15.Qa7 ignores the doubled pawns and takes the dark squares; 15...Nxf4 16.exf4 give White the e-file.",
+      "16...f6 and 17...e5 try to break the bind; 18.Bf5 and 19.Na4 hold c5."
      ]
     },
     {
      "n": 21,
      "x": "",
+     "steps": [
+      "19...Nb6 20.cxb6 makes the passed pawn: this is the moment the space becomes a passer.",
+      "23.Ne6 Bxe6 24.Qxe6 leaves Black the light-square bishop, which cannot stop b7.",
+      "25.b7 and 26.Nc5 support the pawn.",
+      "30.Qxb8 31.Ra1 32.Ra8 win the rook; Black resigned after 33.Nxb7, when the rook on b8 was lost."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
      "sub": [
-      "Queen/rook play on b8 then wins the rook; Black resigned after Nxb7 when the rook on b8 was lost.",
       "Procedure: provoke the pawn move that gives you space.",
       "Procedure: fix the wing pawns so his pieces have no squares.",
       "Procedure: put the bishop on the long diagonal before the pawns meet.",
@@ -253,7 +265,7 @@
      ]
     },
     {
-     "n": 22,
+     "n": 23,
      "x": "",
      "sub": [
       "Procedure: escort the pawn with knight and rook.",
@@ -264,7 +276,7 @@
      ]
     },
     {
-     "n": 23,
+     "n": 24,
      "x": "",
      "sub": [
       "If he can open the position on the kingside with active pieces, the long queenside plan gives him time to attack.",

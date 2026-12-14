@@ -9,7 +9,7 @@
      "n": 1,
      "x": "",
      "sub": [
-      "Builds on: U001 (glossary), U003 (board/pieces/start), U010 (check/defences/checkmate), U012 (stalemate), U023 (loose pieces), U025 (forcing moves), U026 (what a tactic is), U027 (double attack), U028 (fork), U030 (pin), U032 (defending against pins), U034 (skewer), U037 (discovered check and double check), U039 (removing the defender), U040 (deflection).",
+      "Builds on these lessons: glossary, board/pieces/start, check/defences/checkmate, stalemate, loose pieces, forcing moves, what a tactic is, double attack, fork, pin, defending against pins, skewer, discovered check and double check, removing the defender, deflection.",
       "Terms met here before full lesson: *back rank*, *perpetual check*, *escape square*, *king in the centre*, *open file*."
      ]
     }

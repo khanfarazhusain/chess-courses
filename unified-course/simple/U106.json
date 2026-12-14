@@ -9,9 +9,9 @@
      "n": 1,
      "x": "",
      "sub": [
-      "Get the pieces â€” above all the **queen** â€” out from between your rooks, so the two rooks stand on the same rank with nothing in between.",
+      "Get the pieces — above all the **queen** — out from between your rooks, so the two rooks stand on the same rank with nothing in between.",
       "Room one (the opening) is done when the queen has left the back rank and the two rooks can see each other along it: that is what \"**connect the rooks**\" means.",
-      "Connected rooks are a sign and part of completed development â€” not a formality â€” so connect them before you call the opening finished."
+      "Connected rooks are a sign and part of completed development — not a formality — so connect them before you call the opening finished."
      ]
     },
     {
@@ -27,7 +27,7 @@
      "x": "",
      "sub": [
       "Connection also solves a practical problem: when the open file appears, the opponent will trade on it. With connected rooks you recapture with the second rook and still own the file; with an unconnected rook you recapture with a piece and hand the file over.",
-      "**How to connect:** bring out both bishops and both knights before you touch the queen, then move her off the first rank to a square where she still works; castling does the other half â€” the king leaves the first rank and the rook arrives on it."
+      "**How to connect:** bring out both bishops and both knights before you touch the queen, then move her off the first rank to a square where she still works; castling does the other half — the king leaves the first rank and the rook arrives on it."
      ]
     },
     {
@@ -43,9 +43,9 @@
      "n": 5,
      "x": "",
      "sub": [
-      "The second rank is a double win â€” the queen is protected and the first rank is clear, so the rooks see each other and come out.",
+      "The second rank is a double win — the queen is protected and the first rank is clear, so the rooks see each other and come out.",
       "Use it deliberately: Qd2/Qe2 keeps her behind the d4/e4 pawn, protects both wings, and lets Rc1/Rd1/Re1 follow.",
-      "When you have a choice between a rook that does something and the queen doing something, use the rook â€” the queen is the piece you least want to expose early."
+      "When you have a choice between a rook that does something and the queen doing something, use the rook — the queen is the piece you least want to expose early."
      ]
     }
    ]
@@ -69,7 +69,7 @@
      "sub": [
       "The file is chosen in a fixed order: the **open file first**, then the **semi-open file**, then the file of the enemy king or queen.",
       "A rook on the same file as the enemy queen makes her move again for free.",
-      "Find the files your rooks can use, put the first rook on the best file and the second behind it; then transfer them to the file that is about to open (Rd1, Re1) â€” that is the whole preparation, since the pawn exchanges are coming anyway."
+      "Find the files your rooks can use, put the first rook on the best file and the second behind it; then transfer them to the file that is about to open (Rd1, Re1) — that is the whole preparation, since the pawn exchanges are coming anyway."
      ]
     },
     {
@@ -78,8 +78,8 @@
      "sub": [
       "When there is only one open file, send both rooks there before you push a pawn.",
       "When your opponent leaves a rook on a closed file, bring yours to the open one and take the file for free.",
-      "Two rooks on one file beat one defender, the second doubling the pressure and winning the point the first attacks â€” but doubling on a closed file is wasted.",
-      "Put a rook **behind a pawn**, not in front of it â€” a rook in front has no file.",
+      "Two rooks on one file beat one defender, the second doubling the pressure and winning the point the first attacks — but doubling on a closed file is wasted.",
+      "Put a rook **behind a pawn**, not in front of it — a rook in front has no file.",
       "Keep rooks off the diagonal of an enemy bishop, where they are easy targets."
      ]
     },
@@ -89,7 +89,7 @@
      "sub": [
       "A rook that does nothing is the piece to improve: when you do not know what to play, find the idle piece and give it a file, and ask again which piece is idle before every room-two move.",
       "The home-file advice is a starting point, not a rule: on an open c-file the rook belongs on c1 immediately, and on an open g-file the second rook goes there rather than to d1.",
-      "Once the queen has work to do â€” an attack, or a defence only she can make â€” the second rank becomes a cage, not a shelter."
+      "Once the queen has work to do — an attack, or a defence only she can make — the second rank becomes a cage, not a shelter."
      ]
     }
    ]
@@ -110,7 +110,7 @@
      "n": 11,
      "x": "",
      "sub": [
-      "Connection costs two moves that are not always the best ones â€” if your count of developed pieces is much higher than his, skip the tidy back rank and attack first; the rooks can connect after."
+      "Connection costs two moves that are not always the best ones — if your count of developed pieces is much higher than his, skip the tidy back rank and attack first; the rooks can connect after."
      ]
     }
    ]
@@ -120,17 +120,17 @@
    "pts": [
     {
      "n": 12,
-     "x": "**Scandinavian (connected rooks, then b-file / f-file attack):** both sides developed normally and castled; 7.Nf3 offered a pawn to gain time and 10.Rb1 pressed the b-file â€” when b7 is offered, take the activity.",
+     "x": "**Scandinavian (connected rooks, then b-file / f-file attack):** both sides developed normally and castled; 7.Nf3 offered a pawn to gain time and 10.Rb1 pressed the b-file — when b7 is offered, take the activity.",
      "sub": [
       "Treat a material sacrifice as a trade for activity while the rooks are connected (giving up b7 for active rooks was a good trade, so material is not the first measure here).",
-      "11.0-0 Nf6 12.Bf4 0-0 13.Bxc7 Nd4 14.Qxd4 Qxc7 left both sides' rooks connected and Black fine, but 14...Bc8 disconnected the black rooks â€” the root of the trouble."
+      "11.0-0 Nf6 12.Bf4 0-0 13.Bxc7 Nd4 14.Qxd4 Qxc7 left both sides' rooks connected and Black fine, but 14...Bc8 disconnected the black rooks — the root of the trouble."
      ]
     },
     {
      "n": 13,
      "x": "— Do not disconnect the rooks for a small gain, keep them connected, and connect them before you start a wing attack.",
      "sub": [
-      "17...Nd5 let h7 go: 18.Bxh7+ Kh8 19.Rxf7 Nc3 20.Re1 Nxa2 21.Rf4, the rook reaching the fourth rank and giving the knight f7 â€” a **seventh-rank rook works with a knight on f7**.",
+      "17...Nd5 let h7 go: 18.Bxh7+ Kh8 19.Rxf7 Nc3 20.Re1 Nxa2 21.Rf4, the rook reaching the fourth rank and giving the knight f7 — a **seventh-rank rook works with a knight on f7**.",
       "Use the f-file and seventh rank together, open the f-file against a king on h8, and take h7 only when the rook can follow.",
       "25.Bd3 and Black resigned (26.Nf7+ Kg8 27.Nxd8 also won).",
       "The **back-rank mate** is always near: keep the back rank covered and leave the king one square to breathe; pawn down, keep the rooks active."
@@ -138,11 +138,11 @@
     },
     {
      "n": 14,
-     "x": "**Queen's Gambit with an isolated pawn:** 1.d4 d5 2.c4 e6 3.Nf3 Nd7 4.Nc3 Ngf6 5.Bf4 dxc4 6.e3 Nd5 7.Bxc4 Nxf4 8.exf4 Bd6 is fine for both; 9.g3 Nf6 10.0-0 0-0 11.Qe2 b6 12.Rfd1 Bb7 13.Rac1 a6 14.Bd3 completed White's development, while 11...Qe7 would have connected Black's rooks â€” the safe plan.",
+     "x": "**Queen's Gambit with an isolated pawn:** 1.d4 d5 2.c4 e6 3.Nf3 Nd7 4.Nc3 Ngf6 5.Bf4 dxc4 6.e3 Nd5 7.Bxc4 Nxf4 8.exf4 Bd6 is fine for both; 9.g3 Nf6 10.0-0 0-0 11.Qe2 b6 12.Rfd1 Bb7 13.Rac1 a6 14.Bd3 completed White's development, while 11...Qe7 would have connected Black's rooks — the safe plan.",
      "sub": [
       "Heavy pieces need a plan too, not only the minor pieces: connect the rooks before you look for active play, and when they are ready, connect them.",
       "14...Bb4 was too optimistic (still playable, a small edge for White): a bishop on b4 invites a knight to e4, and 15.Ne4 Qd5 16.Nfg5 Ne8 17.Nxh7 hit the queen on d5 (take on h7 only when the queen is safe).",
-      "17...f5 18.Nhg5 fxe4 19.Bxe4 Qd8 20.Bxb7 â€” with check on the b-file â€” left White a pawn up with better pieces."
+      "17...f5 18.Nhg5 fxe4 19.Bxe4 Qd8 20.Bxb7 — with check on the b-file — left White a pawn up with better pieces."
      ]
     },
     {
@@ -157,5 +157,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "Connection costs two moves that are not always the best ones - the talk shows games where the opponent's king stayed in the centre",
+   11
+  ]
+ ]
 }

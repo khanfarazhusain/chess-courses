@@ -67,7 +67,7 @@
    ]
   },
   {
-   "h": "Principle P5: keep the pawn cover in front of your castled king",
+   "h": "Keep the pawn cover in front of your castled king",
    "pts": [
     {
      "n": 7,
@@ -268,9 +268,9 @@
      "n": 25,
      "x": "",
      "sub": [
-      "**His pieces end up on the first two ranks**: both rooks on seventh and eighth, queen between d8 and e8, knight on h7, bishop on c8.",
+      "**His pieces end up on the first two ranks**: after 28.Rcf1 Qd8 29.Qg3 Re7 30.h4 Rbb7 31.e6 Rbc7 both rooks are on the seventh and eighth, the queen goes between d8 and e8, the knight is on h7 and the bishop on c8.",
       "When his pieces sit on the first two ranks, look for the pawn push that takes the last square they need, not the one that wins a pawn.",
-      "Final count given: White's bishop on c4 and queen on f4 covered f7 and h6 while Black's two rooks, queen and bishop on c8 did nothing.",
+      "Final count: after 37.Qe4 Nf6 38.Rxf6 gxf6 39.Rxf6 and 41.Qf4, White's bishop on c4 and queen on f4 covered f7 and h6 while Black's two rooks, queen and bishop on c8 did nothing.",
       "Limit: the push is wrong when his pieces can use the square it leaves behind."
      ]
     },
@@ -285,17 +285,17 @@
    ]
   },
   {
-   "h": "...g5 in front of the king: Van Wely-Wintzer",
+   "h": "...g5 in front of the king: a game",
    "pts": [
     {
      "n": 27,
      "x": "",
      "sub": [
-      "At move 23 Black chose 23...g5, pushing the g-pawn in front of the king, instead of 23...Nd8, keeping pawns at home; the criterion is king safety.",
+      "At move 23, after 22...Nf7, Black chose 23...g5, pushing the g-pawn in front of the king, instead of 23...Nd8, keeping pawns at home; the criterion is king safety.",
       "Do not play...g5 when your king is on g8 and White's knight can reach h5; it weakens h6 and g7 and gives the knight a target.",
       "Play...g5 only when your queen and rook can attack first.",
       "**g5 weakens h6 and g7**: the pawn leaves g7, so h6 and g7 have no pawn cover; a knight on h5 attacks g7 and f6.",
-      "**The knight reaches h5**: Nh5 attacks g7 and f6 and cannot be kicked by a pawn."
+      "**The knight reaches h5**: 24.Nh5 attacks g7 and f6 and cannot be kicked by a pawn."
      ]
     },
     {
@@ -303,8 +303,8 @@
      "x": "",
      "sub": [
       "**The pawns cannot go back**:...g5 cannot be undone; holes on h6 and g7 stay for the rest of the game.",
-      "**The e-file decides**: Re8+ puts the rook on e8, Qg6+ brings the queen to g6.",
-      "**The rook trade opens g7**: Rxf8+ Rxf8 Qg7# leaves the king no square and the rook on f8 unable to cover g7.",
+      "**The e-file decides**: 32.Re8+ puts the rook on e8, 33.Qg6+ brings the queen to g6.",
+      "**The rook trade opens g7**: 34.Rxf8+ Rxf8 35.Qg7# leaves the king no square and the rook on f8 unable to cover g7.",
       "If Black waits, the pawns hold:...Nd8 and...Nf8 cover h7 and g6; pawns on g7 and h7 stay.",
       "Keep pawns on g7 and h7 when you have no attack; if White plays Nh5, cover h7 with...Nf8."
      ]
@@ -461,7 +461,7 @@
      "x": "",
      "sub": [
       "The pawn on g6 does not save Black: g6 becomes a killer square and the bishop takes there.",
-      "**Pawns near the enemy king are attacking resources**, as Kasparov said.",
+      "**Pawns near the enemy king are attacking resources.**",
       "Look at the square the blocking pawn lands on; take there with your bishop.",
       "The square a pawn blocks on can be the mate square; when the enemy must block with a pawn, look at that square.",
       "When your bishop can take the blocking pawn: mate; so the check on f8 was crushing and the mate came from the bishop on g6."
@@ -473,11 +473,20 @@
      "sub": [
       "Limit: the mate works only when Black moves the king to h7.",
       "Black can also take the queen on f8 with the rook, and then the attack stops.",
-      "The queen check needs the f8 square empty of that rook first; the transcript does not give that answer and it is not checked here."
+      "The queen check needs the f8 square empty of that rook first."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "the lecture says 23.h4 held (23.h4 held",
+   38
+  ],
+  [
+   "The transcript does not give that answer, and it is not checked here.",
+   "ref"
+  ]
+ ]
 }

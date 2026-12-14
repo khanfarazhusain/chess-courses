@@ -31,7 +31,7 @@
      "n": 3,
      "x": "",
      "sub": [
-      "Lecture ends such line with queen and rook for price of a bishop.",
+      "Such a line often ends with queen and rook for the price of a bishop.",
       "**What makes it work is piece count:** four or five of your pieces point at his king, only two of his defend.",
       "Then you need not calculate to mate; be willing to give material.",
       "Count attackers and defenders of g7 first: two of yours against one of his already sacrifice worth making.",
@@ -61,7 +61,7 @@
       "Bishop on long diagonal points straight at it.",
       "Check guard count on h7 before anything: king alone not enough when two of your pieces attack it.",
       "In every version pieces line up on same two lines: long diagonal at h7 and h-file.",
-      "Lecture always starts by asking which pieces already aim there."
+      "So always start by asking which of your pieces already aim there."
      ]
     },
     {
@@ -93,7 +93,7 @@
       "Be ready to give queen for pawn: Qxh7+ with rook behind is standard price, mate forced.",
       "Limit: with his bishop on long diagonal covering h7, or knight on f6 guarding it, sacrifice is lost material — remove defender first.",
       "Limit: king with **luft** on g8/h8 escapes follow-up.",
-      "Course 3: **bishop on h7 sound** when queen can reach g4 or h5 and king has no pawn on h6."
+      "**Bishop on h7 is sound** when queen can reach g4 or h5 and king has no pawn on h6."
      ]
     },
     {
@@ -248,9 +248,9 @@
      "sub": [
       "Attack continues with no sacrifice at all.",
       "Watch declining move: when he blocks diagonal with f5, answer is **en passant**, file opens anyway.",
-      "Count worst case before starting, out loud: \"even in worst case we come out a bishop up\".",
+      "Count worst case before starting, out loud: \"even in the worst case we come out a bishop up\".",
       "**Passed pawn often appears** as by-product on g-file or e-file.",
-      "Lecture counts passed pawn as part of win, not bonus."
+      "Count that passed pawn as part of the win, not a bonus."
      ]
     },
     {

@@ -19,7 +19,7 @@
      "sub": [
       "The march is forced: the rook checks from its track, he steps one square along his file, the queen checks from hers, he steps again, alternating to the last square.",
       "Force him with every check, he has no time to defend; it is fast and safe, good when the clock is short; learn the order of the checks, since the sequence is the pattern.",
-      "The mate square is on the edge: the last move is the queen arriving beside the king while the rook guards her."
+      "The mate square is on the edge: the last move is the queen arriving beside the king while the rook guards her (the rook is her guard, not her partner)."
      ]
     },
     {
@@ -46,7 +46,7 @@
      "x": "",
      "sub": [
       "Take the blocker without hesitation; a pawn on his track is a gift because the capture comes with mate.",
-      "Learn it as the endgame finisher: queen and rook against a bare king is this mate, and the lecture's exercises all have the same rhythm.",
+      "Learn it as the endgame finisher: queen and rook against a bare king is this mate, and such exercises all have the same rhythm.",
       "Use it when his king has no defender near or is in the open, you have a rook and queen, and the clock is short.",
       "Limits: if he can step off the track sideways the march stops and the checks run out; the third piece (or the edge) is the whole condition."
      ]

@@ -121,7 +121,8 @@
       "Order of search: list the checks, then the captures, then the threats; play the strongest threat (an attack on the queen); play the forced reply; name and find the check on the square it weakens; mate.",
       "With no checks and no captures, or a loose enemy queen, hit the queen.",
       "When a quiet move would give the opponent a plan, make a threat.",
-      "When the reply weakens a square, mate there."
+      "When the reply weakens a square, mate there.",
+      "In one example there were no checks and no good captures, so the threats came next: the bishop move to g4 attacked the queen and forced a reply, the reply weakened f1, and the queen check on f1 was mate; the reply that took the bishop weakened f1 the same way. The replies were forced by the position."
      ]
     }
    ]
@@ -131,7 +132,7 @@
    "pts": [
     {
      "n": 12,
-     "x": "",
+     "x": "One game, tempi lost in the opening:",
      "sub": [
       "4.c4 and 6.dxc5 cost White two tempos (two pawn moves cost two tempos), and 6...Bxc5 gave Black free development.",
       "Take with a piece, not twice with the pawn.",
@@ -165,66 +166,65 @@
    "pts": [
     {
      "n": 15,
-     "x": "",
+     "x": "One game, the knight outpost on b6:",
      "sub": [
+      "At move 12 White chose between 12.Nb6, putting the knight on b6 attacking the rook on c8, and 12.Nc4 or 12.Be2, developing quietly.",
       "The criterion for taking an outpost is a count of the pieces the outpost attacks: a square in front of a backward pawn is worth taking only if arriving there gains a move.",
       "A knight that arrives and attacks nothing costs a tempo to place.",
-      "Count what the square hits, not what it blocks (e.g., from b6 the knight attacked a8 and c8, hit the rook and forced Rb8, so the blockading square was taken for free)."
+      "Count what the square hits, not what it blocks: from b6 the knight attacked a8 and c8, hit Black's rook and forced 12...Rb8, so the blockading square was taken for free.",
+      "Before placing a knight on such an outpost, count the enemy pieces it would attack and take the square when the answer is one or more."
      ]
     },
     {
      "n": 16,
      "x": "",
      "sub": [
-      "Before placing a knight on such an outpost, count the enemy pieces it would attack and take the square when the answer is one or more.",
-      "The square in front of a **backward pawn** is unassailable if no pawn can ever step there to defend it.",
-      "One move, two pieces on the squares: a second knight can support the first (e.g., 13.Ncd5 put the second knight on d5 while the first sat on b6), covering many squares together."
+      "The square in front of a **backward pawn** is unassailable if no pawn can ever step there to defend it: Black's pawns stood on a6, b7, d6, e5, f7, g7 and h7, and none could ever step to b6 or defend it.",
+      "One move, two pieces on the squares: 13.Ncd5 put the second knight on d5 while the first sat on b6, so the pair covered c7, d7, e7, a8, c8 and d5.",
+      "When the outpost is unassailable by pawns, put the second knight on the neighbouring square and count both sets together.",
+      "The tempo bought the right bishop: 14.c3 15.Bc4 put it on the c4-f7 diagonal while Black's dark-squared bishop had to go to g5 and h6, and 22.f4 won the exchange of bishops there."
      ]
     },
     {
      "n": 17,
      "x": "",
      "sub": [
-      "When the outpost is unassailable by pawns, put the second knight on the neighbouring square and count both sets together.",
-      "The tempo can buy the right bishop (e.g., 14.c3 15.Bc4 put it on the c4-f7 diagonal while the opponent's dark-squared bishop went to g5/h6).",
-      "His counterplay is a count of pawns: expect a break on the other wing when pawns on one wing cannot move, and count the file it opens for you.",
-      "Rooks arrive on the files his pawns left (e.g., g3, Rg2, g4-g5-g6)."
+      "His counterplay is a count of pawns: 20...f5 21.exf5 gxf5 22.f4 gave White the f-file and left Black's e5 pawn backward on the open e-file.",
+      "When his pawns on one wing cannot move, expect his break on the other and count the file it opens for you.",
+      "The rooks arrive on the files his pawns left: 31.g3 32.Rg2 33.g4, then g4-g5-g6, and 50.Rxg7+ ended it.",
+      "When your rook has a choice of squares on a file, take the one that attacks a pawn he must defend, not the one that looks active.",
+      "The tempo is not there when a piece can take the square: if his bishop on e7 covers b4 and a3, or his queen covers b6, the knight arrives to be traded and you spent a move placing a piece he wanted to exchange. Count his pieces that cover the square first."
      ]
     },
     {
      "n": 18,
-     "x": "",
+     "x": "Later in the same game, take the pawn or keep the queen home:",
      "sub": [
-      "When your rook has a choice of squares on a file, take the one that attacks a pawn he must defend, not the one that looks active.",
-      "The tempo is not there when a piece can take the square: if his bishop or queen covers the square, the knight arrives to be traded and you spent a move placing a piece he wanted to exchange. Count his pieces that cover the square first."
+      "At move 22 White chose between 22.Qxd6, taking the pawn he had aimed at all game, and 22.Qc3 or 22.Nd6, keeping the queen near the g-file.",
+      "Before taking a backward pawn, count the moves his attack gains while your queen is on the far side: a backward pawn is not collected while his pieces all point at your king.",
+      "Count the attackers before the loot: Black had the queen on f4, rook on e5, knight on h4 and pawn on e4 aimed at g2, h2 and f2, and White's queen alone defended two of them.",
+      "Prefer the move that keeps your queen on the file in front of your king over winning a pawn on the other wing.",
+      "Count attackers and defenders before the pawns you can take."
      ]
     },
     {
      "n": 19,
      "x": "",
      "sub": [
-      "Before taking a backward pawn, count the moves his attack gains while your queen is on the far side: a backward pawn is not collected while his pieces all point at your king.",
-      "Count the attackers before the loot.",
-      "Prefer the move that keeps your queen on the file in front of your king over winning a pawn on the other wing.",
-      "Count attackers and defenders before the pawns you can take."
+      "The pawn was worth one point and the tempo more: 22.Qxd6 put the queen on the sixth rank off the g-file, and 22...Nf5 brought the knight in for nothing; every move he gains is a move you lose.",
+      "23.Qc7 e3 24.Rxe3 Qxe3: the e-pawn took the rook on e1 and the queen took the rook on e3, so a one-point pawn bought five.",
+      "Count after the trade your opponent chooses: 25.Nd6 Re7 26.Nxf5 gxf5 left a knight for a rook and no attack.",
+      "Then the defended d5 pawn fell too (27.Qd6 Qe5 28.Qb4 Rae8 29.Qh4 f6 30.h3 Qxd5), so the plan produced a pawn for White and two rooks for Black.",
+      "The lesson is the order of operations: the d6 pawn was still there at move 30 in the other branch; answer the attack first, the pawn can wait."
      ]
     },
     {
      "n": 20,
      "x": "",
      "sub": [
-      "The pawn can be worth one point and the tempo more: taking it can let the knight come in for nothing and cost multiple moves/material (a one-point pawn can buy five).",
-      "Count after the trade your opponent chooses.",
-      "The lesson is order of operations: answer the attack first, the pawn can wait.",
-      "After you take such a pawn, expect a pawn push at your king and count the squares in front of his pawns that your rooks stand on."
-     ]
-    },
-    {
-     "n": 21,
-     "x": "",
-     "sub": [
+      "After you take such a pawn, expect a pawn push at your king and count the squares in front of his pawns that your rooks stand on.",
       "With level material and two rooks and a queen aimed at one square, count the pawn that will be lost next before you start.",
-      "The pawn is worth taking when his attack has no pawn to push: if his e- and f-pawns cannot move without opening squares for your pieces, the backward pawn is a free point. Count the pawns he has in front of your king first."
+      "The pawn is worth taking when his attack has no pawn to push: if his e- and f-pawns cannot move without opening squares for your pieces, the d6 pawn is a free point. Count the pawns he has in front of your king first."
      ]
     }
    ]

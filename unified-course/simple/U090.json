@@ -49,7 +49,7 @@
       "Find which square the queen needs on the diagonal; or spot it by the bishop: if it controls both squares, the queen's square is the one on the diagonal facing the king that no piece defends.",
       "Work backwards: put the queen on the front wheel first in your head, then ask which check forces the king onto the seat.",
       "Count the helper: the queen covers her diagonals and the file, one piece must cover the rest; no helper, no mate.",
-      "Check the bishop's diagonal for blockers first."
+      "Check the bishop's diagonal for blockers first: such combinations often start with a rook sacrifice whose real purpose is to clear it."
      ]
     },
     {

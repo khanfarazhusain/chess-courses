@@ -78,15 +78,15 @@
      "n": 8,
      "x": "",
      "sub": [
-      "Procedure L2: before move ten, look at the pawn skeleton and decide whether it stays fixed or opens; if fixed, name the plan for this structure before choosing a move; put your king on the wing your pawns protect; give a pawn only when you can name the file or diagonal it buys; look at his fastest plan, then play the move that serves your own; when the structure opens, drop the plan and calculate."
+      "Procedure for a gambit structure: before move ten, look at the pawn skeleton and decide whether it stays fixed or opens; if fixed, name the plan for this structure before choosing a move; put your king on the wing your pawns protect; give a pawn only when you can name the file or diagonal it buys; look at his fastest plan, then play the move that serves your own; when the structure opens, drop the plan and calculate."
      ]
     },
     {
      "n": 9,
      "x": "",
      "sub": [
-      "Procedure L3: count the pawn breaks each side can still make; take his break away with a pawn move or a piece first; fix your own pawns so your target cannot run; keep the plan to three moves at most; after each of his moves, look for a new break and a new target.",
-      "Tip L2: in the Semi-Slav, 5.Bg5 dxc4 6.e4 b5 gives White a pawn, but Black gets the long diagonal, the b-file and a quick queenside castle.",
+      "Procedure for a bind: count the pawn breaks each side can still make; take his break away with a pawn move or a piece first; fix your own pawns so your target cannot run; keep the plan to three moves at most; after each of his moves, look for a new break and a new target.",
+      "Tip: in the Semi-Slav, 5.Bg5 dxc4 6.e4 b5 gives White a pawn, but Black gets the long diagonal, the b-file and a quick queenside castle.",
       "Two pawns that cannot advance are worth less than one pawn that can."
      ]
     },
@@ -96,7 +96,7 @@
      "sub": [
       "Opposite-side castling turns the game into a race, so count moves, not pawns.",
       "A bind on one square is worth more than a plan on three files.",
-      "Tip L3: pawns on f5 and d5 stop e3-e4 for the rest of the game; that is a bind, not just a pawn move.",
+      "Tip: pawns on f5 and d5 stop e3-e4 for the rest of the game; that is a bind, not just a pawn move.",
       "Moving one piece to a better square is a plan of its own; example route: knight d7-d6-f7-e6.",
       "Fun is a signal: planning that feels easy usually means the position suits planning."
      ]
@@ -106,22 +106,22 @@
      "x": "",
      "sub": [
       "A target that cannot move is worth more than a target that can run.",
-      "Use L2: choose a defence whose pawn structure you know, so the plan is ready before the game; when giving a pawn, name the file or diagonal it buys, or keep the pawn; with kings on opposite wings, push pawns in front of his king before defending on your own wing; if his extra pawn can advance with support, do not give the pawn."
+      "Use it (gambit structure): choose a defence whose pawn structure you know, so the plan is ready before the game; when giving a pawn, name the file or diagonal it buys, or keep the pawn; with kings on opposite wings, push pawns in front of his king before defending on your own wing; if his extra pawn can advance with support, do not give the pawn."
      ]
     },
     {
      "n": 12,
      "x": "",
      "sub": [
-      "Use L3: when he has one pawn break left, spend a move on it first; when the plan feels joyless, switch to forcing moves and calculate; when his pawns are fixed, attack the pawn that cannot move; when his pieces have no square, do not trade, keep the bind.",
-      "Limit L2: the gambit pawn is sound only while his pawn is blocked or isolated; if his pawn can advance with support, the sacrifice is just a lost pawn and the attack must be fast or not at all."
+      "Use it (bind): when he has one pawn break left, spend a move on it first; when the plan feels joyless, switch to forcing moves and calculate; when his pawns are fixed, attack the pawn that cannot move; when his pieces have no square, do not trade, keep the bind.",
+      "Limit: the gambit pawn is sound only while his pawn is blocked or isolated; if his pawn can advance with support, the sacrifice is just a lost pawn and the attack must be fast or not at all."
      ]
     },
     {
      "n": 13,
      "x": "",
      "sub": [
-      "Limit L3: making a position stable costs a tempo, and a sharp position does not give you that tempo; a quiet bind move in an open Sicilian hands the initiative to the opponent and the plan never gets time."
+      "Limit: making a position stable costs a tempo, and a sharp position does not give you that tempo; a quiet bind move in an open Sicilian hands the initiative to the opponent and the plan never gets time."
      ]
     }
    ]
@@ -197,7 +197,7 @@
      "n": 21,
      "x": "",
      "sub": [
-      "Tips: familiar patterns are fast; play longer games to practise planning, or choose d4 systems such as the London and Colle, which give fixed structures; a mating plan is worth more than a pawn-winning plan because mate ends the game; a closed position is easier to plan in at any speed because it offers fewer moves to choose from."
+      "Tips: familiar patterns are fast: in one bullet game White used about twelve seconds, and every move came from a plan played many times before; play longer games to practise planning, or choose d4 systems such as the London and Colle, which give fixed structures; a mating plan is worth more than a pawn-winning plan because mate ends the game; a closed position is easier to plan in at any speed because it offers fewer moves to choose from."
      ]
     },
     {

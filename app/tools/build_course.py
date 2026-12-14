@@ -268,7 +268,7 @@ def parse_lesson(path, meta):
 
 def point_lines(p):
     """One simple-edition point as the text the app shows: the lead line, then its bullets and steps."""
-    return '\n'.join([p['x']] + ['- ' + b for b in p.get('sub', [])] + [f'{i}. {t}' for i, t in enumerate(p.get('steps', []), 1)])
+    return '\n'.join(([p['x']] if p.get('x') else []) + ['- ' + b for b in p.get('sub', [])] + [f'{i}. {t}' for i, t in enumerate(p.get('steps', []), 1)])
 
 
 def apply_simple(les):
@@ -282,9 +282,11 @@ def apply_simple(les):
     simple = json.loads(f.read_text())
     tags = {it['id']: it['tags'] for s in les['secs'] for it in s['items'] if it['k'] == 'pt'}
     frm = {}
-    for oid, ideas in simple['cover'].items():
+    for oid, ideas in simple.get('cover', {}).items():
         for _idea, ns in ideas:
             for n in (ns if isinstance(ns, list) else [ns]):
+                if n == 'ref':
+                    continue
                 frm.setdefault(n, [])
                 if oid not in frm[n]:
                     frm[n].append(oid)
@@ -293,6 +295,12 @@ def apply_simple(les):
         {'k': 'pt', 'id': f"{les['id']}.p{p['n']}", 'n': p['n'], 'x': point_lines(p),
          'tags': sorted({t for o in frm.get(p['n'], []) for t in tags.get(o, [])}), 'from': frm.get(p['n'], [])}
         for p in sec['pts']]} for sec in simple['secs']]
+    if simple.get('mode') == 'summary':  # built from the owner's summary: every original point's course tags stay with the lesson
+        alltags = sorted({t for v in tags.values() for t in v})
+        for sec in les['secs']:
+            for it in sec['items']:
+                if it['k'] == 'pt' and not it['tags']:
+                    it['tags'] = alltags
     les['simple'] = True
     return True
 

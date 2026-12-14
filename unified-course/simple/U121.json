@@ -90,7 +90,7 @@
      "x": "",
      "sub": [
       "5. The judgement of your move must include the positions he can force: a strongly related position is one you reach by force, and if it is bad the move is bad, however good it looks on general principles; a natural move with a bad forced reply is a bad move, and is not judged until you have seen his checks.",
-      "In Capablanca-Alekhine, game 1, Rf1 looked natural, but the forcing replies...Nb4 and...Qf5 changed the judgement of the whole position."
+      "In one game Rf1 looked natural, but the forcing replies...Nb4 and...Qf5 changed the judgement of the whole position."
      ]
     },
     {
@@ -156,11 +156,68 @@
      "n": 18,
      "x": "",
      "sub": [
-      "Limit: stopping too early is also a mistake: a player who refuses to calculate can miss a forced win one move away and \"common sense\" can become an excuse for laziness; the transcript's point is about the direction of the search, not its length, and in a sharp position the calculation has to be done."
+      "Limit: stopping too early is also a mistake: a player who refuses to calculate can miss a forced win one move away and \"common sense\" can become an excuse for laziness; the point is the direction of the search, not its length, and in a sharp position the calculation has to be done."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Worked examples",
+   "pts": [
+    {
+     "n": 19,
+     "x": "In one example only one check existed, Rxf7+, and it was calculated to the end:",
+     "sub": [
+      "The capture left d6 weak: the knight check on d6 won the queen whatever the king did.",
+      "Ke6 was worse: the knight check on g5 was mate because the bishop covered d5.",
+      "The best defence was Kd8, and the knight still took on d6 for a lot of material.",
+      "There was no mate and the position was simply winning: evaluate it and stop looking.",
+      "Calculate the material, then evaluate: a win does not have to be a mate. A winning position is a result: stop when it is clearly winning."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Procedure: play the one check and the reply, name the square the check makes weak, win the material on it, compare the replies by the material they lose, count the material at the end, evaluate and stop.",
+      "Use it when one check follows to the material, the king has three replies (count each), no mate exists (take the material), and you are a piece up (evaluate and play).",
+      "Limit: a material win can be only a small edge in a blocked position, and the evaluation can be wrong; this position is clearly winning, but without a clear edge look for more."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "In another example three checks were on the board: Bh6+, Qf8+ and Qxf6+.",
+     "sub": [
+      "Qxf6 was dropped: the piece was well protected and there was no follow-up.",
+      "Bh6+ was tested and dropped: no exploitable weakness, every line a dead end.",
+      "Qf8+ was kept: it drove the king to g8 and took e8 away from it.",
+      "Bh6+ then came with the king on g8, and e8 was a killer square because the king had left it: super cute, the same bishop check winning only after the queen check."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Procedure: list the checks and test the quiet ones first, drop a check when every line reaches a dead end, play the check that moves the king, look at the square the king left, mate there.",
+      "Tips: a check that only develops is not a plan; a dead end in every line is a real answer, so move to the next check; the square the king left is often the mating square; the order of two checks can decide the game.",
+      "Use it when one check looks natural (test the less natural one), every line stops (the check is not the win), and the king moves (look at the square behind it)."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "Limit: the bank position for puzzle id 686 was checked with python-chess:",
+   "ref"
+  ],
+  [
+   "White has no queen in it so Qf8+ is not legal",
+   "ref"
+  ],
+  [
+   "the lecture's position is not that puzzle, so no example comes from it.",
+   "ref"
+  ]
+ ]
 }

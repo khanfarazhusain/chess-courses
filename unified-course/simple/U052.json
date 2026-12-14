@@ -125,8 +125,8 @@
      "n": 12,
      "x": "**Pawn race:** both sides pushed a pawn to queen; the side that queens first wins and one tempo decides it.",
      "sub": [
-      "The key was a pawn move one move from promotion that also stopped the opponent's pawn.",
-      "The line had to be counted to the end (both pawns and the new queen stopping the last pawn). One move queened and stopped the other queen, a multi-purpose endgame move that won.",
+      "The key was the pawn move to a6: one move from promotion, and it also stopped the opponent's pawn.",
+      "The line had to be counted to the end: the pawn on h3, the white pawn on a7, the black pawn on h2, then a new queen to stop the last pawn. One move queened and stopped the other queen, a multi-purpose endgame move that won.",
       "Procedure: count the moves each pawn needs; find the move that gains a tempo for you and loses one for him; play the line to the end move by move; check the new queen can stop the other pawn; do not stop at the first promotion; write down the result.",
       "Tips: count the opponent's pawn as carefully as your own; count moves, not material; pushing your pawn can take a square from his; a new queen must stop the pawn, not only appear; count the king too; when the line is short, calculate it to the end; when one pawn move helps you and hurts him, play it.",
       "Limit: such a move can also take a square from your own king; the count can be wrong by one move; when both sides queen the piece on the board decides, not the count."
@@ -136,7 +136,7 @@
      "n": 13,
      "x": "**Underpromotion with double check:** with a pawn on f7 and a check available, the easy f8=Q could work, but promoting to a bishop was stronger.",
      "sub": [
-      "The pawn left f7, so the rook behind checked the king together with the new bishop on f8, a double check no piece can block.",
+      "The pawn left f7, so the rook on b7 checked the king on g7 together with the new bishop on f8, a double check no piece can block.",
       "If Kh8, the bishop mated on g7; if Kxf8, f7 was free and the rook mated there. Giving the pawn away opened a line and left a square for the rook.",
       "Procedure: list the checks (promotions are checks); look at the square the pawn leaves and which piece it frees; choose the most forcing check; check every king reply; mate with the freed piece or on the freed square.",
       "Tips: a moving pawn can free a line behind it; two checks cannot be blocked by one move; the queen is not always the best promotion; a promoted piece can be given away if mate follows; one step from promotion, list all four pieces; with a rook behind the pawn look at the line; with two king squares find a mate for each.",
@@ -150,8 +150,7 @@
       "So Qxf6 took the defender of e7 (queen for a rook). Black's one good answer was Rxf6, then e7+ came with the threat of e8.",
       "The king could not go to e8 (a white bishop saw it) and had to go to d7, and the pawn queened on e8 with mate.",
       "Procedure: test the pawn check; find the guard of the square you need; take it with a sacrifice; walk the pawn forward with check; queen with mate.",
-      "Tips: a pawn on the sixth wants e7 or f7; the guard of the promotion square is the target; take the king's square with a bishop; a queen for a pawn is a good trade when the pawn queens; if the pawn check fails remove the guard first; if a knight blocks the promotion square give the queen; if the king has no square queen with mate.",
-      "Note (source): the bank's record for puzzle id 760 holds a different board; its FEN sits one record back, in puzzle 741, where the line mates."
+      "Tips: a pawn on the sixth wants e7 or f7; the guard of the promotion square is the target; take the king's square with a bishop; a queen for a pawn is a good trade when the pawn queens; if the pawn check fails remove the guard first; if a knight blocks the promotion square give the queen; if the king has no square queen with mate."
      ]
     },
     {
@@ -187,7 +186,7 @@
      "n": 18,
      "x": "**Major threats stronger than a check:** Rf2 (a threat, not a check, the rook creating a weakness) c2 (forced) Ba3 c1=Q Rxb2 wins, with a bishop ready for the final square.",
      "sub": [
-      "E5 (a threat, not a check, creating a weakness) Qc5 (forced) Qf6+ Kd7 e6+ wins.",
+      "Then e5 (a threat, not a check, creating a weakness) Qc5 (forced) Qf6+ Kd7 e6+ wins.",
       "List major threats, play the one that creates a weakness and follow the line.",
       "Limit: a major threat only works if he cannot defend; if he can block or move the king it only spends time. A threat that looked winning can fail if the opponent escapes."
      ]
@@ -195,5 +194,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "example 1 uses that position.",
+   "ref"
+  ]
+ ]
 }

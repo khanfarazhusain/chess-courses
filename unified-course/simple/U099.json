@@ -90,7 +90,7 @@
      "n": 8,
      "x": "",
      "sub": [
-      "Order of business: put one pawn in the centre on move one (central pawns, \"mine the centre\" â€” control it with pawns or with pieces from a distance; occupation is not required), then knights, then bishops, then castle, bringing out a new piece on each move.",
+      "Order of business: put one pawn in the centre on move one (central pawns, \"mine the centre\" — control it with pawns or with pieces from a distance; occupation is not required), then knights, then bishops, then castle, bringing out a new piece on each move.",
       "Castle early: as soon as the path is clear, or as soon as your opponent does. Castling does two jobs in one move: protecting the king and activating a rook."
      ]
     },
@@ -120,7 +120,7 @@
       "Pawn moves with a specific job (stopping a threat, preparing a break the position demands) are not wasted; pointless ones are.",
       "**Development quota**: no pawn on a, b, g, or h until both knights, both bishops, and castling are done.",
       "Wing pawns are the moves that wait; only the central pawns and those that release a bishop are paid for before the quota is met.",
-      "Wasteful-looking moves are exactly as bad as they look (example pattern: three pawn moves like...h6,...b6,...a6 against six developing moves is already the game)."
+      "Wasteful-looking moves are exactly as bad as they look: in one model game Black played ...h6, ...b6 and ...a6 while White played d4, Nf3, Nc3, Bc4 and castled; three pawn moves against six developing moves is already the game."
      ]
     },
     {
@@ -183,7 +183,7 @@
      "sub": [
       "When you cannot decide between two moves, play the one you are more certain about.",
       "**Flexible development**: when two squares are equally good for a knight, or the castling side is not yet decided, leave that decision for one or two moves; the commitment can wait, the developing move cannot.",
-      "Ne2 is usually poor where Nf3 is available because it blocks your own f1 bishop."
+      "Ne2 is usually poor where Nf3 is available because it blocks your own f1 bishop (\"the bishop is crying - I want to play\")."
      ]
     },
     {
@@ -247,7 +247,7 @@
      "x": "",
      "sub": [
       "Do not trade a developed piece for an undeveloped one (a bishop that has worked for six moves is not worth a knight that has never moved) unless it is your queen that is under attack and the undeveloped piece you can trade for is his queen.",
-      "Do not trade your only active piece (giving away your only active piece can open the opponent's game and make their pieces strong)."
+      "Do not trade your only active piece (in one game 5...Bxc3 gave away Black's only active piece and opened White's game, and the bishop on f4 and the queen on d6 became strong)."
      ]
     }
    ]
@@ -263,7 +263,7 @@
       "12.e5 opened the centre when White's pieces were ready.",
       "17.Rxg6 tore away the pawn cover; look for the sacrifice on g6 when the cover is thin and his king has no defenders.",
       "23.Bxg6+ and 25.Rxb8 ended the game with Black's pieces never having left home.",
-      "The plan was right, but even a good plan has a strongest move (a forced mate in eight was missed)."
+      "White missed a forced mate in eight with Rf3 and chose Qxg6: the plan was right, but even a good plan has a strongest move."
      ]
     }
    ]
@@ -288,7 +288,7 @@
      "sub": [
       "As Black: **Caro-Kann** against e4, **Queen's Gambit Declined** against d4.",
       "Learn the three named refutations you will actually meet: the **Fried Liver** against the Italian two-knight line, **Legal's Mate** against an early...Bg4 pin, and the **Englund Gambit** 1.d4 e5.",
-      "Course 1's four cards in plain words: develop every piece, do not move the same piece twice, knights before bishops, castle and connect the rooks."
+      "The four basic cards in plain words: develop every piece, do not move the same piece twice, knights before bishops, castle and connect the rooks."
      ]
     }
    ]

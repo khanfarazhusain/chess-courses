@@ -85,7 +85,7 @@
    ]
   },
   {
-   "h": "B20: the fortress in the pure bishop ending",
+   "h": "The fortress in the pure bishop ending",
    "pts": [
     {
      "n": 8,
@@ -105,7 +105,7 @@
       "The bishops can never be exchanged, because they never meet.",
       "The attacking bishop can only shuttle along one diagonal and back forever.",
       "The defending bishop, on its pawns' colour, covers everything.",
-      "Extra pawns do not break the fortress: one, two, or more can be defended this way.",
+      "Extra pawns do not break the fortress: one, two, or more can be defended this way. The extra material simply does not matter.",
       "As defender: go straight for this ending."
      ]
     },
@@ -145,7 +145,7 @@
    ]
   },
   {
-   "h": "B21: opposite bishops with other pieces on the board",
+   "h": "Opposite bishops with other pieces on the board",
    "pts": [
     {
      "n": 13,
@@ -153,7 +153,7 @@
      "sub": [
       "With opposite bishops **and any other piece on**, the attacking side has a big advantage.",
       "Take the **initiative** and attack on your own bishop's colour.",
-      "The B20 fortress collapses: the attack is on the attacker's bishop colour.",
+      "The fortress collapses: the attack is on the attacker's bishop colour.",
       "The defender's bishop is on the other colour.",
       "It can neither help defend nor threaten anything."
      ]
@@ -195,7 +195,7 @@
      "n": 17,
      "x": "",
      "sub": [
-      "As defender: trade the other pieces to reach the pure bishop ending of B20.",
+      "As defender: trade the other pieces to reach the pure bishop ending.",
       "As defender: get your pawns onto a single colour.",
       "Exchanging queens does not rescue a defender already losing pawns.",
       "Two passers created on the attacker's bishop colour are still unstoppable.",
@@ -209,15 +209,15 @@
       "The defender still draws many such positions with precise play.",
       "With many pawns on both wings, the drawing tendency rises for everyone, including the attacker.",
       "This rule is about an otherwise equal, simplified position with one extra piece or pair.",
-      "With bishops and pawns only, it is B20 again; there is no attack to make.",
-      "Exception to \"down material, trade pawns not pieces\": the pawn-down defender trades other pieces here."
+      "With bishops and pawns only, it is the pure bishop ending again; there is no attack to make.",
+      "Exception to the advice \"when you are down material, trade pawns, not pieces\": the pawn-down defender trades the other pieces here."
      ]
     },
     {
      "n": 19,
      "x": "",
      "sub": [
-      "The pure bishop ending of B20 is the draw he is buying."
+      "The pure bishop ending is the draw he is buying."
      ]
     }
    ]
@@ -290,7 +290,7 @@
       "A pawn up can win here despite opposite bishops.",
       "Your bishop may already look at the **queening square**.",
       "Start the plan by pushing the pawn your bishop already supports.",
-      "Also count the opponent's tactics and counterplay."
+      "The plan is straightforward, but also count the opponent's tactics and counterplay."
      ]
     },
     {
@@ -313,6 +313,18 @@
       "Use this when: his counterplay is only one pawn.",
       "Limit: opposite bishops help the defender when pawns are on both wings.",
       "Limit: if his bishop can give itself for your pawn and his king reaches the corner, the extra pawn may not win."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "In one game, White was a pawn up with opposite bishops, and they did not save Black:",
+     "steps": [
+      "The white bishop on b7 already looks at the queening square.",
+      "26.c5 starts the plan: push the pawn the bishop supports.",
+      "27...e5 and 28...e4 are Black's counterplay; 28...e4 is the tactic.",
+      "29.Qxe4 is the answer: it removes the pawn and keeps the extra pawn.",
+      "30.Qg2 trades queens after ...Qxg3+.",
+      "After the queens come off, 34.Rd7 and 35.c7 win a piece: the rook stands behind the pawn on the seventh."
      ]
     }
    ]

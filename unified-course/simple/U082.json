@@ -28,7 +28,7 @@
      "x": "",
      "sub": [
       "It survives without his pawn: a knight or rook of yours on that square does the same job, and his own rook blocking it works too.",
-      "Variant out of the corner: he can be trapped between two of his own pieces.",
+      "Variant out of the corner: he can be trapped between two of his own pieces, e.g. a king on h7 mated between his pawn and his rook.",
       "The real work is the line: a pawn or piece on your bishop's diagonal must go first, by sacrifice or **interference**.",
       "The queen's defence of the mate square is the other problem: cut it with a piece, not by trading queens."
      ]
@@ -63,5 +63,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "the two names are often confused and the lecture tells them apart",
+   2
+  ]
+ ]
 }

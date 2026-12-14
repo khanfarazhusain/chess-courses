@@ -9,7 +9,7 @@
      "n": 1,
      "x": "",
      "sub": [
-      "Builds on: U001 (glossary), U003 (board/pieces/start), U010 (check/defences/checkmate), U012 (stalemate), U025 (forcing moves), U026 (what a tactic is), U030 (pin), U032 (defending against pins), U037 (discovered check and double check).",
+      "Builds on these lessons: glossary, board/pieces/start, check/defences/checkmate, stalemate, forcing moves, what a tactic is, pin, defending against pins, discovered check and double check.",
       "Terms met here before full lesson: *decoy*, *overloaded*, *interference*, *back rank*, *escape square*, *spice*, *weakness of the last move*, *common square*, *liberation*, *lock*, *battery*, *hole*, *key square*."
      ]
     }

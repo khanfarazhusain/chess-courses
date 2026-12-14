@@ -9,7 +9,7 @@
      "n": 1,
      "x": "",
      "sub": [
-      "Two pieces, two jobs: the rook is the **hunter** and the bishop guards the two escape squares.",
+      "Two pieces, two jobs: the rook is the **hunter** and the bishop guards the two escape squares (on the h-side g7 and h8, on the queenside b7 and a8).",
       "The bishop mates on g7 with the rook supporting her from the first rank: the rook comes to g1 after a deflection pulls his queen away from the mating square, and the bishop also cuts the king's flight.",
       "Three pre-conditions: his pawn on g7 (b7) is gone, the file is open for your rook, and the king is shut in by his own two pawns and rook."
      ]

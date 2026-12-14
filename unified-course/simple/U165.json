@@ -68,18 +68,18 @@
      "n": 7,
      "x": "",
      "sub": [
-      "**A doubled pawn is the price of an open file**: e.g. gxf3 and hxg3 buy the g-file and h-file for White's rooks and king.",
-      "**The trade on f3 is the trigger**:...Bxf3 takes a knight that was defending nothing and hands White a file in exchange for the structure.",
-      "**The files are used by the king as well as the rooks**: king moves on the h-file then g-file (Kh4, Kg3, Kh4, Kg5).",
-      "**The king takes the pawn that stands in the file**: Kxg6 removes the g6 pawn that had been the only defender of the black squares."
+      "**A doubled pawn is the price of an open file**: in one game 12.gxf3 and 17.hxg3 buy the g-file and h-file for White's rooks and king.",
+      "**The trade on f3 is the trigger**: 11...Bxf3 takes a knight that was defending nothing and hands White a file in exchange for the structure.",
+      "**The files are used by the king as well as the rooks**: 50.Kh4, 51.Kg3, 52.Kh4 and 53.Kg5 are played on the h-file and then on the g-file.",
+      "**The king takes the pawn that stands in the file**: 59.Kxg6 removes the g6 pawn that had been the only defender of the black squares."
      ]
     },
     {
      "n": 8,
      "x": "",
      "sub": [
-      "**The pawn runs with the king in front of it**: f5, f6, f7 played while the black rook checks from behind.",
-      "**The ending is won by the king on the sixth rank**: Rd7+ drives the black king to c6 and the rook then takes the seventh rank.",
+      "**The pawn runs with the king in front of it**: 60.f5, 61.f6 and 63.f7 are played while the black rook checks from behind.",
+      "**The ending is won by the king on the sixth rank**: 73.Rd7+ drives the black king to c6 and the rook then takes the seventh rank.",
       "Use: accept doubled pawns when the recapture opens a file your rooks can reach in two moves and his rooks cannot.",
       "Do not put a bishop on the long diagonal in front of your own doubled pawns without checking where his king will walk."
      ]
@@ -119,16 +119,16 @@
      "n": 12,
      "x": "",
      "sub": [
-      "**The pawns are frozen by the piece in front**: with the knight on c4 and Black's pawn on d5 covering c4 and e4, White's c3 pawn could not advance again, and...Qxc2+ took the pawn behind it.",
-      "**The b2 hole is the second receipt**: White's rook on b1 was the only guard of b2;...Nb2, Qxc2+, Nd2+ and Nxf1 won the c2 pawn and the exchange.",
-      "**The wing is free because his pawns cannot move**: Black doubled on the g-file and put a rook on h6 without one White pawn break in reply."
+      "**The pawns are frozen by the piece in front**: with the knight on c4 and Black's pawn on d5 covering c4 and e4, White's c3 pawn could not advance again, and 46...Qxc2+ took the pawn behind it.",
+      "**The b2 hole is the second receipt**: White's rook on b1 was the only guard of b2; 45...Nb2 46.Qe3 Qxc2+ 47.Kf3 Nd2+ 48.Kg2 Nxf1 won the c2 pawn and the exchange.",
+      "**The wing is free because his pawns cannot move**: after 26...g5 27.g3 Rf6 28.Rbe1 Rg8 30.Nf3 g4 31.hxg4 Rxg4 32.Ng1 Rfg6 34.Ne2 h5 36.Rh1 Rh6, Black doubled on the g-file and put a rook on h6 without one White pawn break in reply."
      ]
     },
     {
      "n": 13,
      "x": "",
      "sub": [
-      "**The count at the end**: Black was left with queen, two rooks and two knights against queen, rook, bishop and knight: 31 points against 24.",
+      "**The count at the end**: 45...Nb2 46.Qe3 Qxc2+ 47.Kf3 Nd2+ 48.Kg2 Nxf1 49.Qe7+ Rg7 50.Qe5 left Black queen, two rooks and two knights against queen, rook, bishop and knight: 31 points against 24.",
       "Use: when you inflict doubled pawns, count the squares they no longer cover before counting their weakness; c4 and b2 are the two.",
       "Put a knight on the square no pawn can attack, and count what it covers from there: b2, d2, e3 and e5 from c4.",
       "With his b-pawn gone, count the a-file as yours; the a-pawn that walks to a2 needs no support once his rook is tied to the b-file."
@@ -155,14 +155,14 @@
      "sub": [
       "Decision: after 7.Nxc6 Black recaptures with the b-pawn or the d-pawn.",
       "The b-pawn gives a half-open b-file for his rooks and a pawn on c6 covering b5 and d5; the d-pawn keeps pawns side by side and leaves the file closed.",
-      "Karpov counted the file and the two squares, accepted the doubled pawns, and the game was decided by the rook that arrived on b8."
+      "In one game Black counted the file and the two squares, accepted the doubled pawns, and the game was decided by the rook that arrived on b8."
      ]
     },
     {
      "n": 16,
      "x": "",
      "sub": [
-      "**Recapture toward the file you can use**: 7...bxc6 put pawns on c6 and c7, and 11...dxc4 12.bxc4 opened the b-file for...Rb8 and...Rbd8 — both rooks stood on it inside two moves.",
+      "**Recapture toward the file you can use**: 7...bxc6 put pawns on c6 and c7, and 11...dxc4 12.bxc4 opened the b-file for 12...Rb8 and 13...Rbd8 — both rooks stood on it inside two moves.",
       "**The doubled pawn covers the squares in front of it**: from c6 the pawn covered b5 and d5, and White's knight reached neither; it went c3-d1-b2-d3, four moves for one square."
      ]
     },
@@ -171,15 +171,15 @@
      "x": "",
      "sub": [
       "**The price is paid in pawns, not pieces**: 15...Nxh2 16.c5 Nxf1 17.cxd6 Nxg3 18.fxg3 Qxd6 gave knight for two pawns and the bishop, and after 18 moves the count was 34 against 34.",
-      "**Once cover is gone, count squares around his king**: Qh6, Qh2+, Qxg3+, Qg2 drove the king from g1 to d2, and...Qe4+...Kc3 kept it walking to c3.",
-      "**The pawns do not have to be defended when they are the attack**:...c5 gave up the c5 pawn and brought the rook on e5 into the attack on e3."
+      "**Once cover is gone, count squares around his king**: 19.Kf2 Qh6 20.Bd4 Qh2+ 21.Ke1 Qxg3+ 22.Kd2 Qg2 drove the king from g1 to d2, and 26...Qe4+ 27.Kc3 kept it walking to c3.",
+      "**The pawns do not have to be defended when they are the attack**: 27...c5 28.Bxc5 Qc6 29.Kb3 Rb8+ 30.Ka3 Re5 31.Bb4 Qb6 gave up the c5 pawn and brought the rook on e5 into the attack on e3."
      ]
     },
     {
      "n": 18,
      "x": "",
      "sub": [
-      "**Receipt at the end**:...Rxd3, Rxc3, Rb4+, Rb1+, Rxg1 left Black 19 points against 10, and White resigned.",
+      "**Receipt at the end**: 35...Rxd3 36.Rg1 Rxc3 37.Qxc3 Rb4+ 38.Ka3 Rb1+ 39.Ka4 Rxg1 left Black 19 points against 10, and White resigned.",
       "Use: before you recapture and double your pawns, count the file the recapturing pawn vacates and whether a rook can reach it in two moves.",
       "Count the squares the doubled pawn still covers; a pawn on c6 covers b5 and d5, and that is often the whole reason to keep it.",
       "Pay for structure in pawns rather than pieces: two pawns and a bishop for a knight leaves the count level."
@@ -205,7 +205,7 @@
      "sub": [
       "A doubled pawn is acceptable when the recapture opens a file for a rook and the front pawn controls two squares in the centre.",
       "**A kingside plan** is a set of pawn moves that take squares from his pieces: e.g. g4, g5 and h5.",
-      "Before the quiet plan move, check the forced tactic: e.g. Nxg7 was the shot that h4 missed — a shot on g7 is worth ten seconds of calculation before a quiet move.",
+      "Before the quiet plan move, check the forced tactic: 16.Nxg7 was the shot that 16.h4 missed — a shot on g7 is worth ten seconds of calculation before a quiet move.",
       "The plan works when his defenders have no square near the king: a knight on d8 or g8 cannot reach it and does not defend it."
      ]
     },
@@ -214,7 +214,7 @@
      "x": "",
      "sub": [
       "Push the pawn that opens the file your queen and rook already use.",
-      "Check his last move for mate, because the plan stops when he mates: e.g....Nxe1 allowed Qf6#.",
+      "Check his last move for mate, because the plan stops when he mates: 28...Nxe1 allowed 29.Qf6#.",
       "The attack needed eight pawn moves, not one sacrifice.",
       "The pawn on e3 controls d4 and f4 and opens the f-file for the rook on f1.",
       "Procedure: offer the bishop on e3, then count what each answer gives you."
@@ -250,8 +250,8 @@
      "n": 24,
      "x": "",
      "sub": [
-      "Accept doubled pawns when **the bishop pair is the payment**: the pawn structure looks bad; the pieces are better (e.g. bxc3 keeps the bishop pair, doubled c-pawns are the price).",
-      "When he forces the bishop trade, the payment changes: name the new asset at once, here the half-open d-file and the h-file (Rd1 takes the half-open d-file at once).",
+      "Accept doubled pawns when **the bishop pair is the payment**: the pawn structure looks bad; the pieces are better (8.bxc3 keeps the bishop pair, doubled c-pawns are the price).",
+      "When he forces the bishop trade, the payment changes: name the new asset at once, here the half-open d-file and the h-file (13.Rd1 takes the half-open d-file at once).",
       "Do not castle out of habit: the rook on h1 has work on the h-file, and the king is safe on f2."
      ]
     },
@@ -259,9 +259,9 @@
      "n": 25,
      "x": "",
      "sub": [
-      "**A multi-purpose move is worth two**: f4 frees f2 for the king, takes e5 from his knight, and prepares Rh2 (Rh2 and Rdh1 put both rooks on the h-file).",
+      "**A multi-purpose move is worth two**: 16.f4 frees f2 for the king, takes e5 from his knight, and prepares Rh2 (21.Rh2 and 22.Rdh1 put both rooks on the h-file).",
       "**A half-open file is a one-way road**: put your rooks on it and do not let his pieces cross.",
-      "Improve the worst piece before the last blow: Bd7 put the bishop on the diagonal that hits the king (Ba4+ drives the king to f8, where White's pieces are).",
+      "Improve the worst piece before the last blow: 35.Bd7 put the bishop on the diagonal that hits the king (30.Ba4+ drives the king to f8, where White's pieces are).",
       "Procedure: price the doubled pawns and name what you get for them."
      ]
     },

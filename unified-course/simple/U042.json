@@ -73,6 +73,29 @@
       "A bad bishop trapped behind its own pawns is often overloaded too, trying to defend those pawns and find a square.",
       "**Limit:** the piece is not overloaded if it can meet both threats in one move (a queen move that defends the back rank and keeps the attacked piece), so before you sacrifice count his single-move defences."
      ]
+    },
+    {
+     "n": 8,
+     "x": "Your own pieces:",
+     "sub": [
+      "Pawns help you: a pawn cannot leave the square it guards and cannot be decoyed away.",
+      "Take the profit: when he gives the piece, take it and mate later.",
+      "Keep your own pieces under-loaded: one defender per job, ideally a pawn.",
+      "Test any piece by asking what it defends. If it defends two things that both matter, fix it before he finds it (guard your overloaded piece again).",
+      "Do not create overloads: no queen as the only guard of two pieces, no rook that is both defender and back-rank guard.",
+      "Do not give one piece two jobs in a sharp position: the tactic works on the attack too. Overprotect the square you cannot lose instead; surplus defenders (harmony) are how you remove overloads."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Limits:",
+     "sub": [
+      "A piece with two jobs is not automatically losing. The overload is harmless, or \"in your head\", if one job cannot be attacked (a pawn defence), if one reply meets both, if the guard has a spare tempo, or if the attack can wait.",
+      "A weakness counts only if he can use it.",
+      "Sometimes you want the queen defending two squares: fine while nothing can attack either.",
+      "The tactic works only when the guard must choose and the choice costs a piece. Two defenders mean it does not work.",
+      "An overloaded piece often has a third square, so count all its moves before relying on it."
+     ]
     }
    ]
   },
@@ -80,7 +103,7 @@
    "h": "The overloaded defence of the queening square",
    "pts": [
     {
-     "n": 8,
+     "n": 10,
      "x": "",
      "sub": [
       "A pawn can be the hero: the sacrifice aims at the queening square, not material.",
@@ -91,7 +114,7 @@
      ]
     },
     {
-     "n": 9,
+     "n": 11,
      "x": "",
      "sub": [
       "The first move must be forcing, the one he must answer, and every move must add a threat.",
@@ -106,7 +129,7 @@
    "h": "Clearing the landing square for a fork",
    "pts": [
     {
-     "n": 10,
+     "n": 12,
      "x": "",
      "sub": [
       "Sometimes you must choose between taking material now or clearing a square for a bigger tactic.",
@@ -117,7 +140,7 @@
      ]
     },
     {
-     "n": 11,
+     "n": 13,
      "x": "",
      "sub": [
       "A clearing move must carry its own threat: take something so the opponent must answer.",
@@ -128,13 +151,26 @@
      ]
     },
     {
-     "n": 12,
+     "n": 14,
      "x": "",
      "sub": [
       "An unplayed threat still costs him a move: the threat alone can drive his piece away.",
       "The last two pieces must cover the escape squares: before the mating move count his empty squares and confirm each is held by a different piece.",
-      "**Limit:** the count assumes the piece moved off the square was doing nothing else; it fails when it is your last guard (a bishop holding g7, a rook holding the back rank).",
+      "**Limit:** the count assumes the piece moved off the square was doing nothing else. It fails when it is your last guard: a bishop holding g7 or a rook holding the seventh cannot be spent on a fork, and the move that wins a queen here loses the game there.",
       "Before you clear a square, ask what that piece was stopping."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "In one game (move 42, Black to play):",
+     "steps": [
+      "Black chose between 42...Bxe3, giving a bishop for two pawns to empty d2, and 42...Rdxg2, taking the pawn at once and keeping the bishop.",
+      "The move Black wanted next was ...Nd2+, but d2 held Black's own rook. From d2 the knight hits b3 and f1 at once, worth a queen.",
+      "42...Bxe3 took the e3 pawn, so White had to answer. Only 43.fxe3 was playable: 43.Qxe3 allows 43...Rd1+ 44.Qe1 Rxe1 mate, and the material goes from 19-21 to 10-18.",
+      "42...Bxe3 43.fxe3 Rdxg2 left 18 points a side: one bishop bought the e3 and g2 pawns, so it was level.",
+      "After 43...Rdxg2 White held a4, e3 and h3 against Black's five pawns, and the second rank in front of the king was bare.",
+      "44...Nd2+ could not be played while the queen stood on b3, but the threat alone drove her to c3, off the b-file and the diagonal.",
+      "52...Rc1 is mate: the b2 rook holds the second rank and the f3 knight holds e1 and g1, so all three squares of the king on f1 are covered."
      ]
     }
    ]
@@ -143,7 +179,7 @@
    "h": "Overload in games: the trapped rook and the queen guarding g2",
    "pts": [
     {
-     "n": 13,
+     "n": 16,
      "x": "",
      "sub": [
       "**First game idea:** answer an attack on your queen with a bigger attack.",
@@ -154,7 +190,20 @@
      ]
     },
     {
-     "n": 14,
+     "n": 17,
+     "x": "First game: the trapped rook.",
+     "steps": [
+      "17.Bf4 answers the attack on the queen with an attack on the queen and still hits the c5 bishop.",
+      "17...Qe7 18.Qc3 Bd6 19.Bxd6 Rxd6 20.c5 bxc5 21.bxc5 puts the d6 rook under fire.",
+      "21...Rd7 22.Be4 is stronger than it looks: the d7 rook must guard b7 and d8, and Rb8 leaves the rook with no escape square.",
+      "23.Ne5 wins material if the rook moves, because the e4 bishop covers b7 and d5.",
+      "23...Qf6 relies on the pin on the e5 knight, and 24.Qg3 unpins it at once.",
+      "24...Rc7 25.Ng4 Qe7 26.Nf6+ Kh8 (forced) 27.Ne8 wins the exchange, taken when the rook has no square.",
+      "28.Qxc7, 29.Rad1, 30.Rd8 and 31.Qxd8 take the back rank, trading into it when his queen must guard it. Black resigned."
+     ]
+    },
+    {
+     "n": 18,
      "x": "",
      "sub": [
       "Win the exchange when the rook has no square.",
@@ -165,7 +214,19 @@
      ]
     },
     {
-     "n": 15,
+     "n": 19,
+     "x": "Second game: the queen guarding g2.",
+     "steps": [
+      "21.Nxh7 was the mistake (21.Rc5 first, pressing f7, was much better). But 21...Qxd4+ is only equal, so the tactic needs another move.",
+      "21...Qd5, the praised move, threatens ...Qxg2 mate and forces 22.Qh3, leaving the queen on the edge.",
+      "22...Qxd4+ 23.Kh1 Qf2 overloads the queen, which must guard g2 and watch the c1 rook.",
+      "24.Rc1 Bxg2+ works because 25.Qxg2 is forced. Then Qxg2+ 26.Kxg2 Nxh7 wins a piece: take the bishop, then the knight he left on h7.",
+      "27.Bxh7+ Kxh7 leaves an endgame miserable for White.",
+      "28...Rad8, 31...Rxe1, 32...Rc1, 34...c4 and 37...cxb2 win pawns until White resigned."
+     ]
+    },
+    {
+     "n": 20,
      "x": "",
      "sub": [
       "Take with check when it fits (for example take on d4 with check while his king is on h1).",
@@ -175,10 +236,11 @@
      ]
     },
     {
-     "n": 16,
+     "n": 21,
      "x": "",
      "sub": [
-      "**Limits:** forcing moves work only while really forcing: if his queen can leave with check or his rook can reach a safe square, the checks run out and you traded a bishop for nothing.",
+      "**Limits:** forcing moves work only while really forcing: if his queen can leave d8 with check or his rook can reach a safe square, the checks run out and you traded a bishop for nothing.",
+      "An overload works only when the queen really has two jobs: if another piece can guard g2, the queen is free and your bishop loose. It worked here because the c1 rook had no other guard.",
       "In the endgame the plan still needs luft and a move for the king, or the back rank turns on you."
      ]
     }

@@ -18,86 +18,72 @@
     },
     {
      "n": 2,
-     "x": "",
-     "sub": [
-      "In the first set-up, White got a modest set-up with a grip on the centre.",
-      "Put the queen on **f3**, then on **h3**.",
-      "**Qh3** aims at h7.",
-      "Black's king went to f8 in that line.",
-      "A **bad bishop** can be traded on d2."
+     "x": "Game one: a modest set-up with a grip on the centre.",
+     "steps": [
+      "1.d4 d5 2.Nf3 c5 3.e3 e6 4.Ne5 Nf6 5.Nd2 Nbd7 6.f4 is a modest set-up with a grip on the centre.",
+      "7.c3 b6 8.Bd3 Bb7 9.Qf3 h5 10.Qg3 Kf8 11.0-0 h4 12.Qh3 put the queen on h3; Black's king went to f8.",
+      "13.Ndf3 Ne4 14.Bd2 Nxd2 15.Nxd2 Nf6 traded the bishop on d2 and left White without a bad bishop.",
+      "17.Ng5 Bc8 18.Rf3 Rh6 set up the rook lift to the h-file.",
+      "25.Ng4 Nxg5 26.Nxh6+ Qxh6 27.fxg5 Qxg5 opened the h-file and won the exchange (Nxh6+ won it).",
+      "117.Rxa7, 118.Be6 and 119.Bxe4 left White a pawn up in the endgame."
      ]
     },
     {
      "n": 3,
      "x": "",
      "sub": [
-      "Trade the passive bishop on d2.",
-      "After the trade on d2, White was left without a bad bishop.",
-      "**Rf3** is the **rook lift** in this set-up.",
-      "The **h-file** is the natural attack in this set-up.",
-      "Use the h-file for the attack."
+      "Put the queen on **f3**, then on **h3**: **Qh3** aims at h7.",
+      "A **bad bishop** can be traded on d2: trade the passive bishop there.",
+      "**Rf3** is the **rook lift** in this set-up: use it to bring the rook to h3.",
+      "The **h-file** is the natural attack in this set-up: use it for the attack.",
+      "When you are a pawn up, simplify: trade pieces."
      ]
     },
     {
      "n": 4,
      "x": "",
      "sub": [
-      "Use the rook lift to bring the rook to h3.",
-      "**Nxh6+** opened the h-file and won the exchange.",
-      "When you are a pawn up, simplify: trade pieces.",
-      "Limit: **26.Nxh6+** was an inaccuracy.",
-      "Limit: **26.fxg5** would have won faster than Nxh6+."
+      "Limit: **26.Nxh6+** was an inaccuracy; **26.fxg5** would have won faster.",
+      "The plan worked, but the move order was not exact."
      ]
     },
     {
      "n": 5,
-     "x": "",
-     "sub": [
-      "The plan worked, but the move order was not exact.",
-      "The second set-up was a reverse Queen's Gambit Declined with an extra tempo.",
-      "Play **Ne5** for a solid centre in that set-up.",
-      "**Bd2** was a direct answer to the threat on d5.",
-      "The plan there was **e4**."
+     "x": "Game two: a reverse Queen's Gambit Declined with an extra tempo.",
+     "steps": [
+      "1.d4 Nf6 2.Nf3 e6 3.e3 b6 4.Bd3 Bb7 5.Nbd2 d5 6.Ne5 is a reverse Queen's Gambit Declined with an extra tempo.",
+      "7.f4 0-0 8.Qf3 Nfd7 9.Qh3 f5 10.Ndf3 Nf6 11.Bd2 Ba6: **Bd2** met the threat on d5 with a direct answer.",
+      "12.Rg1 Bxd3 13.cxd3 Qe8 14.Ke2 Nbd7 15.Qh4 c5 16.Bc3 cxd4 17.Bxd4 Nc5: White's plan was **e4**.",
+      "18.g4 Bxe5 19.Nxe5 fxg4 20.Nxg4 Nxg4 21.Rxg4 opened the g-file.",
+      "23.Qh6 Rf7 24.Rxg6+ hxg6 25.Qh8# ended the game."
      ]
     },
     {
      "n": 6,
      "x": "",
      "sub": [
-      "Play **g4** to open the g-file.",
-      "Use the rook on g1 for the attack.",
-      "You have the g-file: put the rook there.",
+      "Play **Ne5** for a solid centre in this set-up.",
       "The Stonewall gave White rook g1 and the g4 break, and the king stayed safe in the centre.",
-      "It attacks with g4 and the g-file."
+      "It attacks with g4 and the g-file: push **g4** to open the g-file, and use the rook on g1 for the attack.",
+      "You have the g-file: put the rook there.",
+      "The enemy plays f5: play g4.",
+      "Offer the rook on g6: the offer opens the h-file, because the h-pawn is pinned.",
+      "**Rxg6+** clears h8; finish with the queen on h8: **Qh8#**."
      ]
     },
     {
      "n": 7,
      "x": "",
      "sub": [
-      "The enemy played f5: meet it with g4.",
-      "**g4** opened the g-file.",
-      "Offer the rook on g6.",
-      "A rook offer on g6 opens the h-file.",
-      "The h-pawn is pinned, so the rook offer works."
+      "Limit: **8...Nfd7** was an inaccuracy; **Nb8-d7** kept the game equal.",
+      "The attack worked because the knight left f6, not because the set-up wins by itself.",
+      "Do not weaken f6 when the king needs the knight there."
      ]
     },
     {
      "n": 8,
      "x": "",
      "sub": [
-      "**Rxg6+** clears h8.",
-      "Finish with the queen on h8: **Qh8#** is the finish.",
-      "Limit: **8...Nfd7** was an inaccuracy.",
-      "Limit: **Nb8-d7** kept the game equal.",
-      "The attack worked because the knight left f6, not because the set-up wins by itself."
-     ]
-    },
-    {
-     "n": 9,
-     "x": "",
-     "sub": [
-      "Do not weaken f6 when the king needs the knight there.",
       "Decision: **5.Nd2** prepares **6.f4** and a Stonewall chain.",
       "Decision: **5.Bd3** allows **6.O-O** and rapid castling.",
       "Choose by whether the centre can stay closed until move 11.",
@@ -105,7 +91,7 @@
      ]
     },
     {
-     "n": 10,
+     "n": 9,
      "x": "",
      "sub": [
       "Play 5.Nd2 when pawns d4, e3, f4, c3 can be set before castling.",
@@ -116,7 +102,7 @@
      ]
     },
     {
-     "n": 11,
+     "n": 10,
      "x": "",
      "sub": [
       "Play 5.Nd2 when you intend 6.f4, 7.c3 and 8.Bd3 before castling.",
@@ -127,7 +113,7 @@
      ]
     },
     {
-     "n": 12,
+     "n": 11,
      "x": "",
      "sub": [
       "Before move 7, White has spent tempi and must not open the position.",
@@ -138,7 +124,7 @@
      ]
     },
     {
-     "n": 13,
+     "n": 12,
      "x": "",
      "sub": [
       "After 11.O-O, use Qf3, Qg3 and the rook lift to press f7.",
@@ -149,7 +135,7 @@
      ]
     },
     {
-     "n": 14,
+     "n": 13,
      "x": "",
      "sub": [
       "Then the king on e1 is exposed and the Stonewall pawns become targets.",
@@ -160,7 +146,7 @@
      ]
     },
     {
-     "n": 15,
+     "n": 14,
      "x": "",
      "sub": [
       "Play e4 when the f3 pawn supports e4.",
@@ -171,7 +157,7 @@
      ]
     },
     {
-     "n": 16,
+     "n": 15,
      "x": "",
      "sub": [
       "**e4 is supported by f3**: the f3 pawn covers e4.",
@@ -182,7 +168,7 @@
      ]
     },
     {
-     "n": 17,
+     "n": 16,
      "x": "",
      "sub": [
       "Play e4 when f3 supports it and f5 is the Stonewall pawn you can attack.",
@@ -193,7 +179,7 @@
      ]
     },
     {
-     "n": 18,
+     "n": 17,
      "x": "",
      "sub": [
       "**The knight trade wins f5**: play Nxe6 and then exf5.",
@@ -204,7 +190,7 @@
      ]
     },
     {
-     "n": 19,
+     "n": 18,
      "x": "",
      "sub": [
       "**If White keeps the knight, f5 stays**: 17.Ng4 Ne6 keeps the f5 pawn.",
@@ -220,7 +206,7 @@
    "h": "The Stonewall as Black: the dark-square chain and the hero bishop",
    "pts": [
     {
-     "n": 20,
+     "n": 19,
      "x": "",
      "sub": [
       "Decision at move 5: Black chose between **...d5** and **...Bd6** or **...Be7**.",
@@ -231,7 +217,7 @@
      ]
     },
     {
-     "n": 21,
+     "n": 20,
      "x": "",
      "sub": [
       "Play...d5 when Black's pieces are already aimed at the centre.",
@@ -242,7 +228,7 @@
      ]
     },
     {
-     "n": 22,
+     "n": 21,
      "x": "",
      "sub": [
       "**Count the attackers on e5** before you play...d5.",
@@ -253,7 +239,7 @@
      ]
     },
     {
-     "n": 23,
+     "n": 22,
      "x": "",
      "sub": [
       "**The attack comes later**: the Stonewall gives a solid base for a kingside attack.",
@@ -264,7 +250,7 @@
      ]
     },
     {
-     "n": 24,
+     "n": 23,
      "x": "",
      "sub": [
       "Play...Bd6 or...Be7 and keep the centre flexible.",
@@ -275,7 +261,7 @@
      ]
     },
     {
-     "n": 25,
+     "n": 24,
      "x": "",
      "sub": [
       "The light squares round them are weak.",
@@ -286,7 +272,7 @@
      ]
     },
     {
-     "n": 26,
+     "n": 25,
      "x": "",
      "sub": [
       "Trade the bishop that covers that colour.",
@@ -297,7 +283,7 @@
      ]
     },
     {
-     "n": 27,
+     "n": 26,
      "x": "",
      "sub": [
       "**13...f5** fixes the pawn and takes more light squares.",
@@ -308,18 +294,18 @@
      ]
     },
     {
-     "n": 28,
+     "n": 27,
      "x": "",
      "sub": [
       "**28...Bd2+** wins because the queen is overloaded.",
-      "If the queen takes on d2, the rook mates on f1.",
+      "28...Bd2+ wins: 29.Qxd2 Qxf1#.",
       "Sacrifice the exchange when his king is unsafe.",
       "Use the light-bishop trade when his pawns are fixed on one colour.",
       "Use it when his king is still in the centre or on f2."
      ]
     },
     {
-     "n": 29,
+     "n": 28,
      "x": "",
      "sub": [
       "Use it when his queen has two jobs.",
@@ -330,7 +316,7 @@
      ]
     },
     {
-     "n": 30,
+     "n": 29,
      "x": "",
      "sub": [
       "Put the knight on e4 and keep it there.",
@@ -341,7 +327,7 @@
      ]
     },
     {
-     "n": 31,
+     "n": 30,
      "x": "",
      "sub": [
       "**17.Bxe4** was a mistake: it gave Black the f-file.",
@@ -352,7 +338,7 @@
      ]
     },
     {
-     "n": 32,
+     "n": 31,
      "x": "",
      "sub": [
       "Go for the king, not for the loose knight.",
@@ -363,7 +349,7 @@
      ]
     },
     {
-     "n": 33,
+     "n": 32,
      "x": "",
      "sub": [
       "Use it when the pawn structure is fixed and your knight has a home on e4.",
@@ -374,21 +360,21 @@
      ]
     },
     {
-     "n": 34,
+     "n": 33,
      "x": "",
      "sub": [
       "Then your knight on e4 has no support.",
       "Stonewall attack: **10...Qh5** starts the natural Stonewall attack.",
-      "The lecture calls...Qh5 simple and effective.",
+      "...Qh5 is simple and effective.",
       "Bring the queen to h5 before you open the file.",
       "**11.cxd5 exd5** relieves Black's problem bishop."
      ]
     },
     {
-     "n": 35,
+     "n": 34,
      "x": "",
      "sub": [
-      "The lecture calls 11.cxd5 an inaccuracy: it helps Black.",
+      "11.cxd5 was an inaccuracy: it helps Black.",
       "Keep the tension instead.",
       "Look at which pawns you can put on light squares.",
       "**12.Nd2** was tame.",
@@ -396,7 +382,7 @@
      ]
     },
     {
-     "n": 36,
+     "n": 35,
      "x": "",
      "sub": [
       "Trade the knight that guards the dark squares: **13...Nxc3 14.Bxc3 14...f4**.",
@@ -407,7 +393,7 @@
      ]
     },
     {
-     "n": 37,
+     "n": 36,
      "x": "",
      "sub": [
       "Take on g3 when his king has no defender left.",
@@ -418,7 +404,7 @@
      ]
     },
     {
-     "n": 38,
+     "n": 37,
      "x": "",
      "sub": [
       "Use it when your knight can reach e4 and f4.",
@@ -433,7 +419,7 @@
    "h": "Solid set-ups are platforms, not walls",
    "pts": [
     {
-     "n": 39,
+     "n": 38,
      "x": "",
      "sub": [
       "\"**Play solidly**\" is an empty phrase.",
@@ -444,7 +430,7 @@
      ]
     },
     {
-     "n": 40,
+     "n": 39,
      "x": "",
      "sub": [
       "The solid answer is the **retreat**, not defence by force.",
@@ -455,18 +441,18 @@
      ]
     },
     {
-     "n": 41,
+     "n": 40,
      "x": "",
      "sub": [
       "Play the freeing break (**d5, e4**) before the opponent can blockade it.",
       "Use the rook on its own file instead of castling into a slow game.",
       "Limit: solidity is not passivity.",
-      "In the Svidler game, the d5 break and the e4 push came from the solid side.",
-      "In the Grischuk game, the h-file rook went to h8."
+      "In one game, the d5 break and the e4 push came from the solid side.",
+      "In another game, the h-file rook went to h8."
      ]
     },
     {
-     "n": 42,
+     "n": 41,
      "x": "",
      "sub": [
       "A wall that never moves gets outflanked.",

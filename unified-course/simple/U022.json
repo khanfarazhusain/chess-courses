@@ -10,9 +10,9 @@
      "x": "",
      "sub": [
       "3 steps: list your attackers low-to-high value; list his defenders same way; play whole sequence in head, lowest piece first each time, adding wins and losses.",
-      "Take with lowest piece first because it forces the sequence; higher piece may let him decline.",
-      "You need not take every capture in chain: when count turns negative halfway, take first and stop.",
-      "Order decides count: side whose most valuable piece recaptures last wins arithmetic.",
+      "Example: bishop takes pawn (+1), his bishop takes back (-3), your knight takes his bishop (+3): +1 overall. Take with the bishop first, because it forces the sequence; taking with the knight lets him decline.",
+      "You need not take every capture in the chain: when the count turns negative halfway, take the first and stop (a knight for two pawns, -1, is refused by not playing the second capture).",
+      "Order decides the count: the side whose most valuable piece recaptures last wins the arithmetic (rook takes pawn, queen takes rook, rook takes queen = +3; with the queen in the middle the same position is -3).",
       "Find which of your pieces enters last; look at last capture first and work backwards."
      ]
     },
@@ -21,8 +21,8 @@
      "x": "",
      "sub": [
       "Count is a filter, not a verdict: removes moves losing material for nothing; position decides the rest.",
-      "Ask \"is he forced to recapture?\" before \"how much do I win?\"; count depending on his goodwill is not a count.",
-      "Mate threat, pin or trapped piece worth more than points; numbers serve the plan.",
+      "Ask \"is he forced to recapture?\" before \"how much do I win?\". In one long sequence he plays ...Qb7 instead of taking the rook, and the \"winning\" count disappears. A count that depends on his goodwill is not a count.",
+      "A mate threat, a pin or a piece trapped on the eighth is worth more than any points. The numbers serve the plan: a rook given for forced mate is the best move, and a pawn given to open a line is an investment.",
       "Before banking count check last recapture: piece may be pinned or overloaded.",
       "If count is close (0, +1, -1), stop counting and look at structure and activity."
      ]
@@ -84,7 +84,7 @@
       "When offered, ask what remaining rook will attack after trade, not how many points on board.",
       "Piece that stays must have work: bishop with diagonal or knight with holdable square.",
       "In endgame recheck exchange on board: rook vs minor with pawns on both wings usually wins for rook.",
-      "Limit: same 5-for-3 can be unsound for one side and sound for other; arithmetic returns when pieces come off."
+      "Limit: two exchange sacrifices can both come out level on the table and only one is sound; that is the whole point. But the arithmetic returns at the end: a sacrifice correct in the middlegame can be wrong the moment the pieces come off."
      ]
     }
    ]
@@ -111,7 +111,7 @@
       "Against opponent with no counterplay, do not rush: improve worst piece before opening second front.",
       "When attacking such square look for pawn break removing a defender, not hitting pawn.",
       "Guards must have nowhere better to go.",
-      "Limit: costs time; against central pawn breaks extra guards may watch square no longer matters."
+      "Limit: it costs time. A piece guarding a square it need not guard does nothing else, and against central pawn breaks the extra guards may watch a square that no longer matters. In one game Black's chance was ...h5 at once, hitting the chain before the guards arrived."
      ]
     }
    ]

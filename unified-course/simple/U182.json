@@ -201,7 +201,8 @@
      "x": "",
      "sub": [
       "When they do not, add one attacker or remove one defender, then count again.",
-      "**The scan:** look only at the enemy king and name the three squares in front of it.",
+      "**The scan:** use it literally in your next game; it costs one minute.",
+      "Look only at the enemy king and name the three squares in front of it.",
       "King castled short: f7, g7, h7. King castled long: a7, b7, c7.",
       "King in centre: squares around it and open files that point at it.",
       "For each square, count pieces you have that can attack it in one move; write the number under the square."
@@ -215,7 +216,7 @@
       "If every square shows one or zero, you are not ready to attack.",
       "Then improve a piece, open a line, or castle first.",
       "If you cannot find a focal square, run the scan on f7, g7 and h7.",
-      "**Drill:** ten quiet positions train the eye, not the memory."
+      "**The drill that makes it automatic:** ten quiet positions train the eye, not the memory."
      ]
     },
     {
@@ -284,7 +285,7 @@
      "sub": [
       "A queen in front of the attack is a target, not an attacker.",
       "**4. Pawn lever:** pawn push is cheapest way to add an attacker and open a line.",
-      "F4-f5, g4-g5, h4-h5 attack the king's cover; e4-e5, d4-d5 do the same in centre.",
+      "Pushes f4-f5, g4-g5, h4-h5 attack the king's cover; e4-e5, d4-d5 do the same in centre.",
       "Pawn lever safety: a pawn push leaves a square behind.",
       "Check his checks first; never push the pawn that guards your own king."
      ]
@@ -470,7 +471,7 @@
      "x": "",
      "sub": [
       "Look at your own king and name ring squares: f2, g2, h2 if castled short.",
-      "A2, b2, c2 if castled long; squares around king while king still in centre.",
+      "a2, b2, c2 if castled long; squares around king while king still in centre.",
       "Take each of his pieces, list squares it attacks in your half.",
       "Any square on two of his lists is his candidate; on three it is a threat now.",
       "Subtract your real defenders: pinned defender, defender tied to mate, defender that must guard something bigger do not count."
@@ -502,7 +503,7 @@
      "n": 44,
      "x": "",
      "sub": [
-      "**Defence is same count, backwards:** his attackers against your real defenders on square.",
+      "**Defence is same count, backwards:** you already know the arithmetic; on defence it is his attackers against your real defenders on square.",
       "Count defender only if it can recapture on square without losing more than exchange.",
       "Your king counts only when it really guards square and can take back safely.",
       "Defender guarding two attacked squares is not two defenders; it is **overloaded**, tactic attacks second square.",
@@ -664,5 +665,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "This is  's process made mechanical",
+   16
+  ]
+ ]
 }

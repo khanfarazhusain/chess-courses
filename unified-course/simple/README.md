@@ -60,3 +60,13 @@ python3 app/tools/build_course.py && python3 app/tools/verify_course.py
 `verify_simple.py` fails when an original point is missing from `cover`, when an idea points to a missing new
 point, when a new point holds no original idea, when a move, square, number or quoted phrase of an original
 point is not in the new points that cover it, or when a course reference is left in the new text.
+
+## Lessons built from the owner's summary (`"mode": "summary"`)
+
+166 lessons start from the course owner's own point-wise summary, then had every gap the checker found put
+back. They have no `cover` map; instead the checker tests the whole lesson: every move, square, number and
+quoted phrase of the original theory must be in the new text, and every clause of the original must share at
+least half of its content words with one new point, or be listed in `confirm` (`[start of the clause, point]`,
+or `"ref"` for a pure source note). In these files `x` may be empty when a point is only bullets.
+
+U001 (the glossary) is not rewritten: its 155 short definitions are shown as before.

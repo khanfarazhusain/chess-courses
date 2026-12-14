@@ -133,7 +133,7 @@
      "n": 12,
      "x": "",
      "sub": [
-      "Do not take the pawn before the king is on g3, because taking the pawn at once gives the stalemate draw of L37.",
+      "Do not take the pawn before the king is on g3, because taking the pawn at once gives the corner stalemate draw.",
       "King g4 first, then king g3 after the promotion.",
       "The king takes the squares the new queen needs.",
       "King g3 covers f2, g2 and h2 in one move, so a new queen on h1 does not stop the white king.",

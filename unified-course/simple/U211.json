@@ -214,7 +214,7 @@
       "The king leads; the pawns follow.",
       "Push a pawn only when the square in front of it is covered.",
       "If you can push a pawn, check the square it leaves behind.",
-      "In the lecture the king takes f5, then f4, then f3, and the pawns follow one square behind without any risk.",
+      "In the example the king takes f5, then f4, then f3, and the pawns follow one square behind without any risk.",
       "The f6 pawn already keeps his king off e5."
      ]
     },
@@ -244,7 +244,7 @@
      "n": 22,
      "x": "",
      "sub": [
-      "The method is for the case where the pawns are still low and his king is near, which is the case the lecture shows."
+      "The method is for the case where the pawns are still low and his king is near, which is the case shown here."
      ]
     }
    ]

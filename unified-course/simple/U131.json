@@ -74,7 +74,7 @@
      "x": "",
      "sub": [
       "Limit: playing the opponent can become a reason to avoid the best move; an unpleasant but objectively bad move still loses to a strong defender, and only looking for discomfort stops improvement.",
-      "The transcript keeps both ideas together: play the position well and make the result unpleasant; discomfort is an extra, not a substitute."
+      "Keep both ideas together: play the position well and make the result unpleasant; discomfort is an extra, not a substitute."
      ]
     }
    ]
@@ -86,7 +86,7 @@
      "n": 9,
      "x": "",
      "sub": [
-      "Lecture 79: Black had many checks and most were dropped at once (the queen was lost or the queens came off); the queen check on h2 had a weakness behind it but nothing to use it.",
+      "Position 79: Black had many checks and most were dropped at once (the queen was lost or the queens came off); the queen check on h2 had a weakness behind it but nothing to use it.",
       "The knight check on g5 had one reply and also opened the h-file; the new check on h8 came from that file and was mate.",
       "A check with one reply is the cheapest line to calculate, so look there first; the king's own squares decide which check is worth the time."
      ]
@@ -104,7 +104,7 @@
      "n": 11,
      "x": "",
      "sub": [
-      "Lecture 91: three checks existed: the capture on f1 was dropped (the queen recapture defended h3), the queen capture on h3 was dropped (the king had squares and nothing followed), and the rook capture on h3 was kept because the defender had one reply, on h2, which left f1 weak; the rook capture on f1 was then a check and the rook took back with mate.",
+      "Position 91: three checks existed: the capture on f1 was dropped (the queen recapture defended h3), the queen capture on h3 was dropped (the king had squares and nothing followed), and the rook capture on h3 was kept because the defender had one reply, on h2, which left f1 weak; the rook capture on f1 was then a check and the rook took back with mate.",
       "The forced reply names the next square, so read it before calculating; a check taking a pawn also opens the file for the rooks."
      ]
     },
@@ -114,14 +114,15 @@
      "sub": [
       "Procedure: list checks, drop those whose reply defends the key square, play the check with one reply, name the square that reply weakens, check on that square.",
       "Tips: one reply tells you where the weakness is; a forced block weakens the square it leaves; two checks can be enough.",
-      "Limit: a forced reply can give the defender a good square and the follow-up check may be guarded; when the reply improves the defence the first check gains only a tempo."
+      "Limit: a forced reply can give the defender a good square and the follow-up check may be guarded; when the reply improves the defence the first check gains only a tempo.",
+      "In this example the lines are forced mates."
      ]
     },
     {
      "n": 13,
      "x": "",
      "sub": [
-      "Lecture 148: three checks existed; the queen check on f7 looked best because the rook reply won an exchange, but the defender does not have to play that: the queen could take on f7 and be a knight down (a \"cold shower\" move); the queen checks on f8 and h8 were also unconvincing.",
+      "Position 148: three checks existed; the queen check on f7 looked best because the rook reply won an exchange, but the defender does not have to play that: the queen could take on f7 and be a knight down (a \"cold shower\" move); the queen checks on f8 and h8 were also unconvincing.",
       "The rook check on g7 forced the reply, opened the file for our rook, and the rook reached e8 with check; one reply, a queen block, allowed the capture on f8 and the rook was won."
      ]
     },
@@ -131,14 +132,15 @@
      "sub": [
       "Calculate the defender's best move, not the move that suits you: write down the defender's best reply for each check, drop checks failing against it, keep the check forcing the reply, use the opened file, win the material.",
       "Tips: the best reply is the one that hurts you; a line needing a bad reply is a work of fiction; a forcing check leaves one reply; the opened file is the gain.",
-      "Limit: assuming the best reply costs time and in a fast game the practical move may be the shorter line; count the reply before committing."
+      "Limit: assuming the best reply costs time and in a fast game the practical move may be the shorter line; count the reply before committing.",
+      "In this example the line wins a rook by force."
      ]
     },
     {
      "n": 15,
      "x": "",
      "sub": [
-      "Lecture 192: the position was already good: the enemy king was in a cage and many escape squares were covered; the task was to make it decisive.",
+      "Position 192: the position was already good: the enemy king was in a cage and many escape squares were covered; the task was to make it decisive.",
       "Four checks were listed (queen b7, c6, b8 and bishop c6); Qb8 had no follow-up, Qb7 could be taken by bishop or knight, Qc6 lost material, so all were dropped."
      ]
     },
@@ -162,7 +164,7 @@
      "n": 18,
      "x": "",
      "sub": [
-      "Limit: one line is longer than the transcript says; after the bishop takes on c6 there is no mate in one (the queen takes, and mate comes on c8 after two more checks), so count the moves."
+      "Limit: one line is longer than it looks; after the bishop takes on c6 there is no mate in one (the queen takes, and mate comes on c8 after two more checks), so count the moves."
      ]
     }
    ]

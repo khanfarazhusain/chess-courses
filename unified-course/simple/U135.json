@@ -19,7 +19,8 @@
      "x": "",
      "sub": [
       "Practical solving procedure: count material first, then look at **checks, captures and threats** (counting keeps you honest about who is actually winning).",
-      "\"Look for a better one\" can mean not marginally better but **categorically better** (e.g. a fork that wins the queen may hide a mating net that wins the king).",
+      "\"Look for a better one\" means not a marginally better move but a **categorically better** one.",
+      "The model: a knight fork on f7+ wins the queen with a discovered check, and it feels compulsory (you are a whole queen up, how can you not?). Look further: a mating net wins the king instead, and after it the queen never mattered.",
       "Limit (time pressure): in blitz the good move now beats the perfect move later, so the rule needs a clock you can afford to spend."
      ]
     },
@@ -35,22 +36,29 @@
      "n": 4,
      "x": "",
      "sub": [
-      "Course index notes (carried in source): Chapter 1 Pawns; Chapter 2 Knights; Chapter 3 Bishops (B17-B21); Chapter 4 Rooks (R22-R26); Chapter 5 Queen (Q27-Q28); Chapter 6 King; Chapter 7 General principles; running total 37 principles."
+      "Known later-chapter principles mentioned but not expanded there: advanced rook-endgame technique (escorting a passer with the king, cutting the king off, giving checks from behind), opening repertoire choices/specific lines, tactical motifs (f7/g7 attack patterns, back-rank mates, pin/skewer/fork recognition)."
      ]
     },
     {
      "n": 5,
      "x": "",
      "sub": [
-      "Known later-chapter principles mentioned but not expanded there: advanced rook-endgame technique (escorting a passer with the king, cutting the king off, giving checks from behind), opening repertoire choices/specific lines, tactical motifs (f7/g7 attack patterns, back-rank mates, pin/skewer/fork recognition)."
+      "Now covered properly instead of deferred: castle early and king safety, king as a strong endgame piece, \"do not develop the queen early\", quick development and doing no pointless pawn moves in the opening."
      ]
-    },
+    }
+   ]
+  },
+  {
+   "h": "A capture, then look again for mate",
+   "pts": [
     {
      "n": 6,
-     "x": "",
+     "x": "Position 97, from one game:",
      "sub": [
-      "Now covered properly instead of deferred: castle early and king safety, king as a strong endgame piece, \"do not develop the queen early\" (Q27), quick development and doing no pointless pawn moves in the opening.",
-      "Course 8 lecture 97 method: checks revealed little, so captures came next; take the capture that opens a line and makes a **shared square** (e.g. capture opens diagonal and creates mate square), then look again for a mate in one before the big capture."
+      "The checks showed little, so the captures came next; most gained nothing.",
+      "The knight capture on e6 was different: it took a pawn, opened a diagonal and made a shared square on f8; the bishop mate on g6 followed.",
+      "Then the rule applied again: look for a stronger move. The knight capture on g7 was mate at once.",
+      "The strong capture was not the best move; only a second look found the mate."
      ]
     },
     {
@@ -67,11 +75,29 @@
      "x": "",
      "sub": [
       "Use it when a capture wins the queen (look for mate first), a pawn is in front of the king (take it), the king is caged (check every square), or the game can end now (end it).",
-      "Limit: looking for the stronger move on every turn costs time and the mate may not exist; when the king has a square, the queen capture is the result."
+      "Limit: looking for the stronger move on every turn costs time and the mate may not exist; when the king has a square, the queen capture is the result.",
+      "The line in this game is a forced mate."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "Course index notes carried in the source file.",
+   "ref"
+  ],
+  [
+   "Chapter index (to extend as the course continues):",
+   "ref"
+  ],
+  [
+   "Chapter 1 - Pawns, in this file",
+   "ref"
+  ],
+  [
+   "Running total: 37 principles written up",
+   "ref"
+  ]
+ ]
 }

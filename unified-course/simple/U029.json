@@ -18,7 +18,7 @@
      "x": "",
      "sub": [
       "The two targets must not defend each other: check they cannot along that rank, and note that a pawn landing between two rooks cuts them off; on two pieces that guard each other the fork wins nothing until you cut the line.",
-      "The forking square must be guarded: count its guards before the push, since an unguarded pawn is simply taken by the king or a piece (if a rook guards the forking square, the king may not take).",
+      "The forking square must be guarded: count its guards before the push, since an unguarded pawn is simply taken by the king or a piece (example: the d1 rook guards d5, so the king on c6 may not take).",
       "A rook behind the pawn on its file is the usual guard."
      ]
     },

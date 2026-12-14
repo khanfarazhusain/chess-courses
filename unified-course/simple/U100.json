@@ -68,7 +68,8 @@
      "x": "Two things happen at once and both are permanent:",
      "sub": [
       "The room behind the pawns is yours: every square behind a central pawn (c3, d3, e3, f4 around a d4/e4 pair) is a comfortable home for your pieces, so you develop freely while he has to find squares.",
-      "It takes squares away from him: a pawn may attack any piece and the piece must move, so pawns are the only men that force pieces around for free; advancing them keeps shrinking his space."
+      "It takes squares away from him: a pawn may attack any piece and the piece must move, so pawns are the only men that force pieces around for free; advancing them keeps shrinking his space.",
+      "The textbook case is the Alekhine Defence chase, 1.e4 Nf6 2.e5 Nd5 3.c4 Nb6 4.d4: White gets the whole centre behind the pawns, Black almost nothing."
      ]
     },
     {
@@ -167,9 +168,9 @@
      "n": 17,
      "x": "",
      "sub": [
-      "In the Evans Gambit pattern: 7...exd4 can give White a mobile centre (pawns on d5 and e5 push Black's pieces back); 7...Bb6 is a counter: offer the e5 pawn and, if queens come off, Black's structure is better.",
+      "In one Evans Gambit game 7...exd4 gave White a mobile centre (pawns on d5 and e5 pushed Black's pieces back); 7...Bb6 is the counter: offer the e5 pawn and, if queens come off, Black's structure is better.",
       "Against the Evans give the pawn back and castle, and offer a pawn to keep the queen off the board.",
-      "9.d5 and 10.e5 can gain space (knight pushed away, d5 cannot be taken)."
+      "9.d5 and 10.e5 gained space (the knight went e7-g6 and d5 could not be taken)."
      ]
     },
     {
@@ -178,16 +179,16 @@
      "sub": [
       "11.e6 is a key break: the pawn takes f7 and d6 from the king with the c4 bishop joining. e6 is the pawn that breaks the king's cover, so push it when the king is still on e8.",
       "When he pushes e6, take with the f-pawn and count.",
-      "14.Ng5 and 16.Nf7 can win the exchange (a knight on f7 supported by the c4 bishop wins the exchange).",
-      "19.Bxd6 can take the last defender of the dark squares; when you can play Bxd6, do it."
+      "14.Ng5 and 16.Nf7 won the exchange (a knight on f7 supported by the c4 bishop wins the exchange).",
+      "19.Bxd6 took the last defender of the dark squares; when you can play Bxd6, do it."
      ]
     },
     {
      "n": 19,
      "x": "",
      "sub": [
-      "23.Qg8+ 24.fxg8=Q# shows the eighth rank as the mating rank: check on g8 with his king on f8 and promote with check when the king must take.",
-      "Before you open the centre, ask whether Black can castle: the punishment can come from the missing castle and the e6 pawn, not from the gambit alone."
+      "23.Qg8+ 24.fxg8=Q# ended it with a second queen; the eighth rank is the mating rank: check on g8 with his king on f8 and promote with check when the king must take.",
+      "Before you open the centre, ask whether Black can castle: the punishment came from the missing castle and the e6 pawn, not from the gambit; 7...exd4 is only the slower road."
      ]
     }
    ]
@@ -210,7 +211,7 @@
      "n": 21,
      "x": "",
      "sub": [
-      "The lecture gives 5...d5, a pawn sacrifice, as the way to fight for the centre: a break on d5 is worth a pawn because the bishop pair and the centre count for more.",
+      "5...d5, a pawn sacrifice, is as the way to fight for the centre: a break on d5 is worth a pawn because the bishop pair and the centre count for more.",
       "Give material back when it buys the centre.",
       "8.d5 drove the knight from c6 to b8 with tempo and the pawns on d5 and d6 held the centre.",
       "9.d6 kept the grip, breaking Black's development (a pawn on d6 is a nail in his position).",
@@ -286,7 +287,7 @@
      "sub": [
       "Play the knight sacrifice only when the check after it takes the last square; count the checks after Kxg6.",
       "A queen that walks to the far flank does not defend the king (a queen on a3 has no line to g6 or h5); when his queen leaves the king's wing, count your attacking moves.",
-      "The sacrifice fails when his queen covers h5 and his king keeps one square; timing matters (if the defensive move comes one move too late, the attack works)."
+      "The sacrifice fails when his queen covers h5 and his king keeps one square; timing matters: in the game 21...Qe7 came one move too late, as the knight already stood on h4."
      ]
     }
    ]
@@ -310,10 +311,10 @@
      "x": "",
      "sub": [
       "Trade the piece that has no counterpart only for a central square, never for a wing pawn.",
-      "Cash the attack with checks that take squares, not with material: checks that remove escape squares come first.",
+      "Cash the attack with checks that take squares, not with material: checks that remove escape squares come first (Rg5+, Rxh5+ and h3+ each removed an escape square first).",
       "The pivot only works while the centre is stable.",
-      "The same position can turn worse if you take on d5 and trade into the opponent's activity at the wrong moment.",
-      "A stonewall-like setup is strong only when the supporting x-ray already exists."
+      "In one game the same position turned worse for White the moment he took on d5 and traded into Black's activity (22.exd5 Re8 23.Qf3 Ne5).",
+      "In another game the stonewall was strong only because the f7 x-ray already existed."
      ]
     },
     {

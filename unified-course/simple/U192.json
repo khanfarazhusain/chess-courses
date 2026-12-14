@@ -200,7 +200,7 @@
      "sub": [
       "Your rook can check on the rank: play it.",
       "The enemy must block: take the blocker.",
-      "Limit: in that exact position the queen check on h4 was mate at once, and the lecture did not see it.",
+      "Limit: in that exact position the queen check on h4 was mate at once, and it was missed.",
       "The move chosen, h3, also wins.",
       "When the enemy king stands next to your queen, test that check first."
      ]
@@ -269,13 +269,20 @@
      "n": 23,
      "x": "",
      "sub": [
-      "The bishop opens the diagonal: mate on h5.",
-      "Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it.",
-      "The method above is what the lecture teaches."
+      "The bishop opens the diagonal: mate on h5."
      ]
     }
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "Limit: no board image came with this lecture, so the position could not be checked",
+   "ref"
+  ],
+  [
+   "The method above is what the lecture teaches.",
+   "ref"
+  ]
+ ]
 }

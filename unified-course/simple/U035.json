@@ -9,7 +9,7 @@
      "n": 1,
      "x": "",
      "sub": [
-      "Builds on: U001 (glossary), U003 (board/pieces/start), U010 (check/defences/checkmate), U022 (exchange count), U025 (forcing moves), U026 (what a tactic is), U030 (pin).",
+      "Builds on these lessons: glossary, board/pieces/start, check/defences/checkmate, exchange count, forcing moves, what a tactic is, pin.",
       "Terms met here before full lesson: *back rank*, *escape square*, *weakness of the last move*, *common square*, *downside*, *battery*, *open file*, *seventh rank*, *simplification*, *pawn break*."
      ]
     }
@@ -93,8 +93,8 @@
      "n": 9,
      "x": "",
      "sub": [
-      "The transcript shows games where this was missed and says the pattern is often missed even by strong players, so look for it on every back rank.",
-      "Limit: the x-ray mate fails if a second enemy piece can take on the back rank or his king has one empty square, so count his defenders before giving the queen."
+      "Limit: the x-ray mate fails if a second enemy piece can take on the back rank or his king has one empty square, so count his defenders before giving the queen.",
+      "Even strong players often miss this pattern, so look for it on every back rank."
      ]
     }
    ]

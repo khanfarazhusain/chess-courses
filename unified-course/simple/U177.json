@@ -10,6 +10,7 @@
      "x": "",
      "sub": [
       "Decisions: Black chose between **...c5**, striking at the centre, and...e6 or...Nd7, which keep the pawn chain and leave White's centre intact.",
+      "In model games Black met this choice at moves 10 and 22, at moves 14 and 13, and at moves 12 and 14.",
       "Criterion: count pieces that can use the c5 square and the d4 pawn.",
       "Play...c5 when Black has a piece ready to take d4.",
       "Play...c5 when White's d-pawn is the only thing holding the centre together.",
@@ -68,7 +69,7 @@
      "n": 6,
      "x": "",
      "sub": [
-      "Decision: the side chose between sacrificing on f5 and keeping the piece.",
+      "Decision: the side chose between sacrificing on f5 and keeping the piece (Black at move 7 in one game, White at move 31 in another).",
       "Criterion: count pawns and squares around the king.",
       "Sacrifice on f5 when it removes the f-pawn.",
       "Sacrifice on f5 when it opens the f-file.",
@@ -128,7 +129,7 @@
      "n": 11,
      "x": "",
      "sub": [
-      "Decision: Black chose between **...f4**, breaking the kingside, and...g6 or...Nd7, which keep the position closed.",
+      "Decision: Black chose between **...f4**, breaking the kingside, and...g6 or...Nd7, which keep the position closed (at move 46 in one game, move 36 in another).",
       "Criterion: count pieces that can use the f-file and the g5 square.",
       "Play...f4 when Black has a rook or queen ready to enter.",
       "Play...f4 when White's king is exposed.",
@@ -184,11 +185,11 @@
      "n": 16,
      "x": "",
      "sub": [
-      "Decision for **d5**: White chose between d5, breaking the centre, and e4 or Nf3, which keep the tension.",
+      "Decision for **d5**: White chose between d5, breaking the centre, and e4 or Nf3, which keep the tension (at move 13 in one game, move 14 in another).",
       "Criterion for d5: count pieces that can use the d5 square and the e-file.",
       "Play d5 when White has a rook or bishop that can reach d6 or e6.",
       "Play d5 when Black's pieces are tied to the defence of c6.",
-      "Decision for **e4**: White chose between e4, breaking the centre, and Nf3 or Bg5."
+      "Decision for **e4**: White chose between e4, breaking the centre, and Nf3 or Bg5 (at move 14 in one game, move 13 in another)."
      ]
     },
     {

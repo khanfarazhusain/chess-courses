@@ -604,7 +604,7 @@
       "With king+bishop together, passed pawn wins theoretically; a passed pawn with king+bishop wins in theory.",
       "You have an outside passed pawn: bring king and bishop.",
       "**Limit:** pushing pawn too early loses.",
-      "If king cannot follow it, bishop alone cannot hold blockade; lecture calls f3 committal for this reason."
+      "If king cannot follow it, bishop alone cannot hold blockade; that is exactly why f3 is committal."
      ]
     }
    ]
@@ -649,7 +649,7 @@
      "n": 55,
      "x": "",
      "sub": [
-      "Lecture shows Kxb4 allowed Nd8 and pawn fell, ending even.",
+      "Kxb4 instead allowed Nd8, and the pawn fell: the ending was even.",
       "Kb5 won because it kept king out, not because it won material."
      ]
     }
@@ -964,5 +964,10 @@
    ]
   }
  ],
- "confirm": []
+ "confirm": [
+  [
+   "The lecture calls f3 committal for exactly this reason.",
+   51
+  ]
+ ]
 }

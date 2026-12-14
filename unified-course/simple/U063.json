@@ -9,7 +9,7 @@
      "n": 1,
      "x": "",
      "sub": [
-      "The name comes from a novel, Anastasia and the game of chess (1803); young players find it too.",
+      "The name comes from a novel, Anastasia and the game of chess (1803); young players find it too: in one junior game White resigned because the mate was clear.",
       "The knight takes the two squares: from e7 (or f5) it covers g8 and g6 (g7 and g8), so a king on the h-file has no step; his own g-pawn on g7 blocks him. A knight in front of the king covers escape squares; keep it there.",
       "The queen is sacrificed on h7 (or a check on h5 forces the g-pawn to take), pulling the king onto the file and opening it; a quiet rook move such as Re1 may come first to prepare."
      ]
@@ -44,14 +44,9 @@
      "x": "",
      "sub": [
       "The pattern has a name, Anastasia's mate, but the calculation finds it anyway: use the pattern as a hint and the calculation as the proof; patterns save time, not calculation.",
-      "Procedure: list the checks, drop those that give the king a square, keep the capture that holds the cage, look at the file it opens, mate with the rook there, name the pattern only after the mate is confirmed; if the king must take on h2, bring the rook, and if the pattern looks familiar, still calculate."
-     ]
-    },
-    {
-     "n": 6,
-     "x": "",
-     "sub": [
-      "Limits: the queen sacrifice loses when the rook cannot reach the file in one move (count its route before giving the queen); the mate fails if his king can step to the g-file, so check your knight or bishop covers g6 and g8; a named pattern can mislead when one detail differs (the transcript's line is a forced mate), so check the knight really covers both escape squares."
+      "Procedure: list the checks, drop those that give the king a square, keep the capture that holds the cage, look at the file it opens, mate with the rook there, name the pattern only after the mate is confirmed; if the king must take on h2, bring the rook, and if the pattern looks familiar, still calculate.",
+      "The queen sacrifice loses when the rook cannot reach the file in one move: count its route before you give the queen.",
+      "A named pattern can mislead when one detail differs: check that the knight really covers both escape squares."
      ]
     }
    ]

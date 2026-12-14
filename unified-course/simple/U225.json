@@ -260,7 +260,7 @@
      "sub": [
       "Pawn push allows knight check: move king first.",
       "**Break pawn chain at its base:** base is pawn that holds it.",
-      "**Bxg6 made passed pawns;** then push passed pawns.",
+      "**Bxg6 (bishop takes g6) made passed pawns;** then push passed pawns.",
       "**Use:** bishop vs knight — fix his pawns on your colour.",
       "**Limit:** bishop only slightly better in general."
      ]
@@ -393,7 +393,7 @@
      "n": 34,
      "x": "",
      "sub": [
-      "**Take bishop, even with good knight: Nxd7+** leaves him weak on light squares.",
+      "**Take bishop, even with good knight: Nxd7+** (knight takes d7 with check) leaves him weak on light squares.",
       "Take bishop that guards light squares; his bishop guards light squares, take it.",
       "**Rc1 precise, not pretty:** threatens Rc6 and Bxa6, back rank in background; play Rc1 and name threats.",
       "**Take seventh rank: Rc7 puts rook where it belongs** and knight virtually pinned.",
