@@ -1,0 +1,49 @@
+{
+ "id": "U092",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The crossbow",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The shape is a crossbow: his king sits at one tip of the bow and your queen at the other, a knight's move from the king.",
+      "The queen then controls four escape squares, all she can do, since one square is a knight's jump from her and she does not cover it.",
+      "The bishop at the base closes that one square; it can be near the bow or far along the same diagonal, and if far the last square needs one more helper, a second piece or his own."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "In the middle of the board it still works with more pieces: the king himself, a rook, a pawn can each close one square.",
+      "The method: put the queen on one tip with a forcing check, he must move to the other tip, and the bishop takes the base; two moves and a helper.",
+      "Clearing the base is often the real work: a rook is given on the bishop's diagonal and only then does the bishop arrive."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The king can be herded: a check that takes the last square away, then the queen moves to the tip while the bishop takes the base; the lecture's exercises all this one rhythm.",
+      "Procedure: look for it by the count; if the queen can take a square a knight's move from his king and four of the five escapes are covered, the bishop's square is the whole problem left.",
+      "Before the first check decide which tip he will run to, the second tip being where your queen wants to be, and work backwards."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use his own pieces as net: a pawn or rook of his closing a square is as good as your bishop.",
+      "Practise it as a two-mover habit, the same count appearing in middlegame attacks.",
+      "Limit: the crossbow fails if the fifth square is free or his king can take the queen at the tip; count captures before the check.",
+      "A bishop that arrives at the base without covering the escape is just a piece next to nothing."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

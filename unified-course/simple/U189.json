@@ -1,0 +1,120 @@
+{
+ "id": "U189",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The battery of two rooks and the queen",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **Alekhine gun** is **three line pieces on one file**: two rooks in front and the queen behind them.",
+      "The **queen is at the base**: the most valuable piece supports the two rooks and adds her force to the same square.",
+      "The **queen at the head is usual**: in most batteries the queen goes first, but here she goes last.",
+      "The **rook moves first**: a rook leaves the file and then comes back behind the queen, so the order is built, not found."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**One square carries all the pressure**: that square is usually a6 or c6, and his defence cannot hold it.",
+      "The weak pawn cannot move: if his pawn or knight guards the square, count whether he can hold it.",
+      "It makes a **zugzwang**: he runs out of useful moves while the battery waits.",
+      "Tips: build the battery on the weakest file.",
+      "Put the queen behind the two rooks."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Wait until his defenders run out of moves.",
+      "Procedure: find his weakest square on a file.",
+      "Double your rooks on that file.",
+      "Bring the queen behind them.",
+      "Push a pawn or wait until he cannot hold."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when his knight guards a weak pawn.",
+      "Use it when his pieces have no good square.",
+      "Use it when you can keep the file closed for him.",
+      "Use it when a pawn push wins the square.",
+      "Limit: a battery on a file he does not need is only three pieces standing still."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Pick the square that his defence must hold."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Samisch h-file attack",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**3.f3 avoids the Grunfeld**: after...d5 and cxd5 Nxd5 White has the big centre, and there is no knight on c3 for Black to take.",
+      "The Samisch plan is fixed: castle long, push g4 and g5, trade on g5, play h4, and put both rooks on the h-file.",
+      "**13.h3** keeps his knight off g4.",
+      "The **dark-square bishop** is the guard of your dark squares, so do not let it be traded.",
+      "A small strengthening move is part of the plan: **14.b3** waits and takes nothing away from the attack."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "...Kh8 helps you: the rook on h1 looks through to his king, so every trade on the h-file gains a tempo.",
+      "Two downsides give you two plans.",
+      "When the queen must guard g4, **Rxg4 wins the queen**.",
+      "Procedure: choose the side you will castle to before you move the pawns.",
+      "Play h3 to stop his knight from g4."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Push g4 and g5, trade on g5, then play h4.",
+      "Put both rooks on the h-file, the second one behind the first.",
+      "When he must guard a piece on the file, take it with the rook and follow with the bishop.",
+      "Game moves: 10...f5 11.Bg2 fxe4 12.fxe4 leaves White with the whole centre.",
+      "**17.O-O-O** keeps the rook on h1 at home; the h-file is the reason."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "19.h4 Bg4 20.hxg5+ Nh5 21.Nce2 keeps every file and every square.",
+      "24.Rxg4 Qxg4 25.Bh3 wins the queen for a rook and a bishop.",
+      "Use it when you castle long and his king stands on h8.",
+      "Use it when his knight has no square on g4.",
+      "Limit: the h-file attack fails when he plays...h5 first and keeps the file shut."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "It also fails when his...f5 and...e4 counterattack arrives before your rooks do.",
+      "Then g5 is only a pawn on a closed file.",
+      "The plan must then be the queenside break **c5**."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

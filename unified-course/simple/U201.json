@@ -1,0 +1,90 @@
+{
+ "id": "U201",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Pawn majority and the outpost",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The Panov attack gives White a queenside majority, and 7.c5 makes it three pawns against two; count the majority on the wing and push the pawn that makes it three against two.",
+      "C5 also restricts the bishop on c8 and puts a bind on the e5 square.",
+      "11...Ng6 does not answer the queenside;...b6 was the move.",
+      "13...f5 weakens e5, and the bishop on e8 stays locked behind its own pawns; note the squares his pawn moves weaken.",
+      "18.Ne5 uses the weakened square; the knight on e5 is the **outpost**, and 22.Nb5 also uses it."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "22.Nb5 and 24.Bd7 turn the bad bishop into a strong one: trade your bad bishop for his good one.",
+      "26.c6 ends the game.",
+      "Use it when you have a pawn majority on one wing, when his bishop is locked behind its pawns, and when his pawn moves leave a square weak.",
+      "Limit: a pawn majority is not an asset if the pawns cannot advance; if his pieces blockade the wing and your majority is fixed on the same colour as his bishop, the extra pawn only gives him a target."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Converting into a better endgame",
+   "pts": [
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "8.h3 and 9.Qe2 prepare 10.Bg5, which forces the trade on f6.",
+      "11.Bxf6 Bxf6 12.O-O-O puts the king on the queenside and the rook on the d-file.",
+      "13.Bxc6 bxc6 gives Black doubled pawns, and the endgame favours White.",
+      "Find the pawns that will be weak in the endgame, and trade the pieces that defend them.",
+      "17.Qg5 offers the queen trade, and 19.Qxf6 reaches the wanted endgame; offer the queen trade when the endgame favours you."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "20...f5 was the key mistake; 20...c5 kept Black stubborn, while 21.exf5 22.Rc3 and 23.Rd1 win the f5 pawn and keep the rook active.",
+      "32.Nxh6 33.Rg7 36.Rg8 and 37.Nxg8 win, and 44.Nxh7 wins the last piece; walk the king up to the weak pawns.",
+      "Use it when his pawns are doubled and isolated, when the queen trade helps your rook more than his, and when your king can walk to his weak pawns."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Limit: simplification is wrong when his pieces are the active ones; if his rooks reach your weak pawns first, the endgame you wanted becomes the one he wanted."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "An advantage is worth only the form it takes",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "An advantage is worth only the **form it takes**: ask what your advantage is worth in the position in front of you, not what it is called.",
+      "**Trade into the form you can play**: open file, better king, passed pawn.",
+      "Trade material for squares and files when the material cannot move.",
+      "Give a pawn to keep the **initiative** when the structure favours you.",
+      "Spend the extra pawn on the attack when the king is open; give a good piece for two pawns and a permanent target only when the target is the queen or the king."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A passed pawn that draws a rook is worth more than a pawn: treat a passed pawn as a **tempo weapon**, since it forces a defender to stand still while you improve everything else.",
+      "Set a trap with a quiet rook move.",
+      "Limit: **translation** needs a destination; in one game 26...h6 27.Nxf7 Rd7 28.Nxh6+ was only a draw, and in another 27...Rd8 28.Rxh6 Rxd2 29.Rxh7+ kept the defender alive, so the edge must be converted into something the defender cannot reach."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

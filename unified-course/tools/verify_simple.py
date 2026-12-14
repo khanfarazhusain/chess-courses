@@ -62,7 +62,7 @@ def present(fact, text):
 
 
 def point_text(p):
-    return '\n'.join([p['x']] + ['- ' + x for x in p.get('sub', [])] + [f'{i}. {x}' for i, x in enumerate(p.get('steps', []), 1)])
+    return '\n'.join(([p['x']] if p.get('x') else []) + ['- ' + x for x in p.get('sub', [])] + [f'{i}. {x}' for i, x in enumerate(p.get('steps', []), 1)])
 
 
 def lesson_md(U):
@@ -86,8 +86,76 @@ def orig_points(U):
     return d, pts
 
 
+STOP = set('that this with from they them their there then than when what which while your yours into only also have been were will would could should does just more most very much many such each every other some same about after before over under where here those these because without again still always never often usually first'.split())
+
+
+def words(t):
+    return {w[:6] for w in re.findall(r'[a-z]{4,}', t.lower()) if w not in STOP}
+
+
+def clauses(t):
+    t = strip_refs(t)
+    parts = re.split(r'(?<=[.;:!?])\s+(?=[A-Z(\-"])|;\s+', t)
+    return [p.strip() for p in parts if len(words(p)) >= 3]
+
+
+def check_summary(U, s, errors):
+    """A lesson built from the owner's point-wise summary. With no hand-made map, coverage is checked over the
+    whole lesson: every move, square, number and quoted phrase of the original theory must be in the new text,
+    and every clause of the original must share at least half of its content words with one new point, or be
+    confirmed by hand in "confirm" ([start of the clause, point number], or "ref" for a pure reference)."""
+    e = lambda m: errors.append(f'{U}: {m}')
+    d, orig = orig_points(U)
+    newpts, n_expect = {}, 1
+    for sec in s['secs']:
+        if not sec.get('h') or REF_RX.search(sec['h']):
+            e(f'bad section heading {sec.get("h")!r}')
+        for p in sec['pts']:
+            if p.get('n') != n_expect:
+                e(f'point numbers must run 1, 2, 3...: expected {n_expect}, got {p.get("n")}')
+            n_expect = (p.get('n') or n_expect) + 1
+            if not (p.get('x', '').strip() or p.get('sub') or p.get('steps')):
+                e(f'point {p.get("n")} is empty')
+            if p.get('sub') and p.get('steps'):
+                e(f'point {p.get("n")} has both bullets and steps: use one')
+            txt = point_text(p)
+            if REF_RX.search(txt) or re.search(r'\blectures?\b', txt, re.I):
+                m = REF_RX.search(txt) or re.search(r'\blectures?\b', txt, re.I)
+                e(f'point {p["n"]} still holds a reference: {m.group(0)!r}')
+            newpts[p['n']] = txt
+    text = '\n'.join(newpts.values())
+    allf = set()
+    for o in orig.values():
+        allf |= facts(o)
+    for f in sorted(allf):
+        if not present(f, text):
+            e(f'{f[0]} {f[1]!r} of the original is not in the new text')
+    conf = s.get('confirm', [])
+    for c in conf:
+        if not (isinstance(c, list) and len(c) == 2 and (c[1] == 'ref' or c[1] in newpts)):
+            e(f'bad confirm entry {c!r}')
+    bw = {n: words(t) for n, t in newpts.items()}
+    ncl = low = 0
+    for oid, o in orig.items():
+        for c in clauses(o):
+            ncl += 1
+            cw = words(c)
+            best = max((len(cw & b) / len(cw) for b in bw.values()), default=0)
+            if best >= 0.5:
+                continue
+            if any(c.startswith(x[0][:60]) or x[0][:60] in c for x in conf if isinstance(x, list) and x):
+                continue
+            low += 1
+            e(f'{oid}: clause not clearly covered ({best:.2f}): {c[:160]!r}')
+    olen = sum(len(strip_refs(x)) for x in orig.values())
+    return {'U': U, 'title': d['title'], 'refs': [c[0] for c in conf if isinstance(c, list) and c[-1] == 'ref'],
+            'orig': len(orig), 'new': len(newpts), 'ideas': ncl, 'olen': olen, 'nlen': len(text), 'facts': len(allf), 'mode': 'summary'}
+
+
 def check(U, errors):
     s = json.loads((SIMPLE / f'{U}.json').read_text())
+    if s.get('mode') == 'summary':
+        return check_summary(U, s, errors)
     e = lambda m: errors.append(f'{U}: {m}')
     if s.get('id') != U:
         e('id field does not match the file name')

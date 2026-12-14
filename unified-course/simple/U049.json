@@ -1,0 +1,103 @@
+{
+  "id": "U049",
+  "secs": [
+    {"h": "Undermining: take the support from below", "pts": [
+      {"n": 1, "x": "Undermining takes the support away from below, so the piece on top has nothing.", "sub": [
+        "It is the same idea as removing the guard. Picture pulling a weed out by the root.",
+        "A pawn chain falls from its base. When a chain holds the centre, hit its base.",
+        "A chain of pieces falls the same way: take the piece that holds the others.",
+        "When two pieces support each other, take the one in front. When a knight guards the target, take the knight.",
+        "The move is often quiet (no check, no capture), so count his replies.",
+        "Limit: you need a real support to remove. If he guards the target twice, the move gains nothing."
+      ]},
+      {"n": 2, "x": "How to undermine:", "steps": [
+        "Find the piece or pawn that holds the others.",
+        "Find the move that takes it away.",
+        "Check that no second guard remains.",
+        "The target is now one move away, and the capture works."
+      ]}
+    ]},
+    {"h": "Undermining a pawn chain: e4 and the f-pawn", "pts": [
+      {"n": 3, "x": "Make his pawn come forward, fix it, then undermine it with the f-pawn.", "sub": [
+        "4.d4 provokes 4...e4. A pawn on e4 is easier to undermine than one on e5. When his chain points at your centre, provoke the pawn forward so it leaves its chain.",
+        "6.e3 fixes the e4 pawn and prepares f3. Fix the head of the chain with a pawn that also prepares a break.",
+        "Then undermine with the f-pawn: f3 undermines it, f4 gives a half-open f-file. 6.e3 and 10.f3 are the plan."
+      ]},
+      {"n": 4, "x": "How the game went:", "sub": [
+        "8...Bxc3 gave White the bishop pair: the dark bishop had no counterpart.",
+        "10...exf3 was the inaccuracy; 10...Bf5, overprotecting e4, was safer.",
+        "11.Bxf3 Rxe3 is the pawn sacrifice, the price of entry for the bishop to reach g5. Accept the pawn loss if it opens the diagonal for your bishop.",
+        "13.Bg5 and 16.Bxf6 damaged the structure. 20.Rxf6 put the rook on the open f-file: attack the squares the pawns left behind.",
+        "33.Rxd7+ Kxd7 34.Nc5+ won the queen and the game.",
+        "Limit: the sacrifice is sound only if the open diagonal gives real targets. If his king is safe and his pieces cover your bishop's squares, the lost pawn is just a lost pawn."
+      ]}
+    ]},
+    {"h": "Captures that undermine a square", "pts": [
+      {"n": 5, "x": "A capture that removes a defender can make another check work. The weak square is the goal.", "sub": [
+        "A capture that weakens one square, then mate on that square: a very straightforward idea.",
+        "It is the weakness of the last move applied to a pawn structure instead of a piece.",
+        "A capture that weakens the structure is a real gain.",
+        "One pawn can be the only guard of the mating square: take it or pull it away.",
+        "If the king takes your piece, the square behind may be weak.",
+        "A short forcing line is a sign the idea is right."
+      ]},
+      {"n": 6, "x": "Example 1: take the defender of f6.", "sub": [
+        "Of two checks, the queen capture on f6 had no follow-up and was dropped.",
+        "The rook capture on e7 took the defender of f6, so f6 became weak. A defender in front of the king is a target: take it with check.",
+        "Now the queen capture on f6 was a crushing check. The shared square e7 appeared.",
+        "After Kg8 the knight check mated; after Ke8 the queen check mated. Two replies can need two mates; when both lose, play it."
+      ]},
+      {"n": 7, "x": "Example 2: weaken a square you already attack.", "sub": [
+        "The queen checks and the bishop check were dropped: they could not be used.",
+        "The rook capture on f2 took a defender and weakened g3, a square already under pressure. The weakness works when you already attack the square.",
+        "The king had to go back. Then the queen capture on h3 was a check that won at once, and the queen check on g3 also mated. With two mates, take the faster.",
+        "Look for the square you already attack and take its defender, with check, or by sacrifice if he refuses a check. Check the king's other move too."
+      ]},
+      {"n": 8, "x": "Example 3: take a pawn to weaken e6.", "sub": [
+        "The knight check on f6 was dropped: the bishop took the knight and freed the rook.",
+        "The queen capture on f7 took a pawn and weakened e6: the e6 pawn lost a defender.",
+        "If the king stayed on h8, the queen check on g7 mated.",
+        "If the king took on f7, the e6 pawn was loose, and the bishop capture on e6 mated because e6 was undefended.",
+        "When the king has two answers, prepare both, and check the guard first.",
+        "Do not confuse this with puzzle 701 of the puzzle set: that position has no white queen, so the queen capture on f7 is not legal there, and no example comes from it."
+      ]},
+      {"n": 9, "x": "How to undermine a square:", "steps": [
+        "List the checks and captures.",
+        "Drop those that gain nothing or free a defender.",
+        "Find the piece or pawn that defends the key square.",
+        "Take it with check.",
+        "Play the forced reply.",
+        "Mate on the square it defended."
+      ]},
+      {"n": 10, "x": "Limits:", "sub": [
+        "Taking the defender can open a file for his rooks.",
+        "The weak square can be covered again; then the capture is only a trade.",
+        "The undermining sacrifice can be refused, or the defender replaced; then it loses a piece.",
+        "The first two lines shown mate at once."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U049.p1": [
+      ["undermining takes support from below; top piece has nothing", 1], ["same as removing the guard; weed by the root", 1], ["pawn chain falls from base; hit base when chain holds centre", 1], ["piece chain same: take piece holding others", 1], ["two supporting: take the one in front; knight guards: take knight", 1],
+      ["find holder, move that takes it, no second guard, target one move away", 2],
+      ["move often quiet, count replies", 1], ["limit: real support needed; guarded twice gains nothing", 1]
+    ],
+    "U049.p2": [
+      ["4.d4 provokes 4...e4; e4 easier than e5; provoke forward when chain points at centre", 3], ["6.e3 fixes e4 prepares f3; fix head with pawn preparing break", 3], ["f-pawn undermines: f3, f4 half-open file; 6.e3 and 10.f3 plan", 3],
+      ["8...Bxc3 bishop pair, dark bishop no counterpart", 4], ["10...exf3 inaccuracy, 10...Bf5 safer", 4], ["11.Bxf3 Rxe3 pawn sac price of entry to g5; accept if opens diagonal", 4], ["13.Bg5 16.Bxf6 damaged; 20.Rxf6 open f-file; attack squares left behind", 4], ["33.Rxd7+ Kxd7 34.Nc5+ won queen", 4], ["limit: sound only with real targets; safe king and covered squares: lost pawn", 4],
+      ["course 6 lecture 69 heading", "ref"]
+    ],
+    "U049.p3": [
+      ["capture removing defender makes another check work; weak square the goal", 5],
+      ["ex1: Qxf6 no follow-up dropped; Rxe7 takes defender of f6; defender in front of king target, take with check", 6], ["Qxf6 crushing; shared square e7; knight mates after Kg8, queen after Ke8; two replies two mates, both lose play it", 6],
+      ["ex2: queen and bishop checks dropped; Rxf2 takes defender weakens g3 under pressure; works when you already attack", 7], ["king goes back; Qxh3 check wins, Qg3 also mates; two mates take faster", 7], ["look for attacked square, take defender with check or sac if check refused, check king's other move", 7],
+      ["ex3: Nf6 check dropped, bishop takes, frees rook; Qxf7 takes pawn weakens e6", 8], ["king h8: Qg7 mate; king takes f7: e6 loose, Bxe6 mate", 8],
+      ["very straightforward: capture weakens square, mate there; weakness of last move on pawn structure", 5], ["capture weakening structure real gain", 5], ["one pawn only guard of mating square, take or pull away", 5], ["king takes piece, square behind weak", 5], ["short forcing line sign idea right", 5], ["king two answers prepare both, check guard first", 8],
+      ["method steps", 9],
+      ["limits: opens file for his rooks", 10], ["square covered again: only trade", 10], ["sac refused or defender replaced: loses piece", 10], ["first two lines mate at once", 10],
+      ["puzzle 701 has no white queen; Qxf7 not legal there; no example from it", 8],
+      ["the transcript / third lecture / python-chess / bank position wording", "ref"]
+    ]
+  }
+}

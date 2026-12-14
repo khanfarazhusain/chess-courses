@@ -1,0 +1,399 @@
+{
+ "id": "U124",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "A move with two jobs",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "White gave up the **bishop pair** and took structural damage: 6...Bxc3+ 7.bxc3 Qa5 8.Bd2 Ne4 9.Qc2 Nxd2 10.Nxd2.",
+      "9...e5 was an inaccuracy (...Nc6 was more accurate); 10.dxe5 dxe5 isolates the doubled pawns again.",
+      "D5 is the target that pays; 14...Nd7 was an inaccuracy (14...exf4 held the game).",
+      "15.f5 does two jobs: it stops...f6 and...Be6, and both moves defend d5; that is why the bishop reaches d5.",
+      "A move with two jobs is worth more than a strong move with one job, because it takes two plans away at once."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: accept structural damage when the pieces give more, isolate the doubled pawns, name d5 as the target, find the two moves defending d5, play one move stopping both, put the bishop on d5, build the plan on it.",
+      "Tips: 16.Ne4 and 17.Nxf6+ take the knight guarding d5; 21.Bd5 puts the bishop on the outpost.",
+      "26.e4 and 27.Qa4 attack b6, the pawn no other pawn protects; 37.Ra8 stops...Qc2 (37.Qf8 loses to...Qc2)."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use it when his two defences of one square are both pawn or bishop moves, when you have a hole in his camp and a piece to put there, or when a quiet pawn move takes two plans away.",
+      "Limit: it is strong only when both jobs matter; a third defender of d5, or a check that comes first, makes it just a pawn move weakening e5, and the lecture line no longer applies."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The five spices and multiplicity",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A **spice** is the tactical plus a forcing move carries: not only that it is a check, but what the check does to the position.",
+      "There are five spices: **weakness of the last move**, **common squares**, **liberation**, **interference**, and **locking the king**.",
+      "A spice counts only when it can be exploited; a technical weakness with no follow-up is not a spice and the move can be dropped at once."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "One move can carry more than one spice (the strongest kind); test each candidate two moves deep, then drop the ones with no spice.",
+      "Quiet moves carry spices too: a quiet move can lock the king or take its squares away.",
+      "The list sorts candidates quickly and saves time; it is not a test a move must pass."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Procedure: list the forcing moves, name the spice each carries, test it one or two moves deep, drop moves with no exploitable spice, keep the move with two spices or the fewest replies, and if no forcing move has spice look for a quiet move that creates one.",
+      "Tips: a battery sets up a common square before you move; a bishop leaving a diagonal gives up the square behind it; a pawn move in front of the king can cage it; ask what the spice buys, not what it looks like."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use it with many checks (keep the one with a real spice), a check that looks strong but does nothing (drop it after one move), two of your pieces aiming at one square (look for the entry), or a king short of squares (look for the quiet cage).",
+      "Limit: five names do not cover chess; a plain pin, fork or simple capture can win with no spice, and hunting spices can miss the straightforward move.",
+      "You get one move per turn and so does the opponent, so a move with two effects is stronger than a move with one."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "It can free your piece and block the opponent's piece in the same turn, or make two major threats that one move cannot answer.",
+      "Do not play cat and mouse: one threat parried, the next parried, nothing changes.",
+      "A **double check** is the rarest form: the king must move and no piece can block or take the checker.",
+      "When you see a strong move, look for a stronger one; **multiplicity** is a way to find it."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Procedure: name the first effect, ask what else the move does, look for a second threat, freed piece or blocked defender, count the opponent's answers to both effects (one move answering both is only a chase), take the two-effect move when calculation allows.",
+      "Tips: a check that also attacks a piece is two jobs; a capture that also blocks a defender is two jobs; a move forcing a defender onto a square can block the king."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Use it with a check and a threat (find the move that is both), a chase (look for the second threat), a defender that must recapture (look at the square it lands on), or a good move found (look once more for a stronger one).",
+      "Limit: multiplicity is not always there; hunting a second threat can waste time when one simple move is needed, and a double threat met by one move is only a chase.",
+      "A forcing move is not free: every capture and every pawn move changes the position for good."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Ask what the move gives the opponent: an open line, a good square, a freed defender.",
+      "In the opening, forcing moves can help the opponent develop (the exchange on d5 frees the c8 bishop); a capture that takes pressure off the opponent is anti-positional.",
+      "Calculation has an opportunity cost: time spent on forcing moves is not spent on the position.",
+      "Awareness is not the same as playing: see the forcing move, then decide."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Procedure: for each forcing move name what the opponent gets, which of your pieces becomes worse, which of theirs becomes better; if the answer is bad look for a quiet move and keep the forcing move for later.",
+      "Tips: a capture can free the opponent's worst piece; a pawn move cannot be taken back; awareness costs nothing and playing costs the position."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Use it in the opening (do not take just because you can), with a passive bishop (check what a trade does for it), when the opponent offers a pawn (ask what the capture gives them), or when you see a forcing line (name its cost before playing it).",
+      "Limit: the caution can freeze a player; some forcing moves are simply good, and a player who asks what every capture gives away never takes anything."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Spices in worked check lectures",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Lecture 84: four checks existed and three were dropped fast (the king had a square and nothing followed).",
+      "The knight check on f5 did two jobs: it freed the bishop's diagonal and joined the queen to f7; after the pawn took the knight, the bishop check on e6 arrived with the shared square f7 already waiting.",
+      "A check that also locks the king beats a check that only gives check; a move with two reasons is the first candidate, one reason waits; the spice shows the follow-up (weakness, shared square, liberation)."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Procedure: list the checks, count the reasons for each (lock, freed line, shared square), play the two-reason move first, play the forced reply, use the freed line and shared square, mate.",
+      "Tips: a knight can free a bishop by leaving; the queen looks at the king's squares, not only at checks; drop checks that give the king a square.",
+      "Use it with many checks, a knight in front of a bishop, a king with one square, or an unclear follow-up."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Limit: a multi-purpose move that is not forced gives the defender a free move and the shared square may never be reached; the transcript line is forced, so test each answer when the defender has a choice.",
+      "Lecture 85: the queen capture on g7 was outrageous and still best: it took a pawn from h8, opened the eighth rank, and made a shared square on g8 where two heavy pieces could meet; the rook check on g8 was mate at once."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "A capture can give a square and a line at the same time; look at the square behind the piece you take, not only at the piece.",
+      "Procedure: find the capture that takes a square away, name the rank or file it opens and the shared square it creates, play it and the forced recapture, mate on the opened line, compare with quiet captures.",
+      "Tips: a capture takes a square as well as a piece; the eighth rank is a mating rank; shared squares come from captures; outrageous is not a reason to skip a move."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Use it when a pawn guards the back rank, two pieces look at one square, the king is on the back rank, or the capture is refused (keep the material).",
+      "Limit: a refused queen capture can lose the queen for nothing and the eighth rank may be defended by the king; without a forced reply this is not safe.",
+      "Lecture 109: three checks existed; two were dropped and the third won only an exchange, which was decent but not enough."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The captures were next; most had no spice, but the queen capture on f3 won a whole rook and weakened f2, and the knight check on f2 won the queen back, so the material was a rook.",
+      "A capture can beat a check: judge both by the end position, not by the move type.",
+      "Procedure: list checks and find the best, judge what it wins at the end, list captures, find the capture that weakens a square as well, calculate the reply and next check, take the bigger win."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Tips: an exchange is a small gain; a capture can win a piece and weaken a square; time is part of the decision.",
+      "Use it when a check wins only an exchange, a capture wins a rook, the capture weakens a square, or you are short of time (take the safe win).",
+      "Limit: looking for something stronger on every move costs time and the bigger win may need more calculation than you have; in a fast game take the safe one."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Lecture 122: the rook capture on h7 was the check to test and carried two spices: if the queen took on h7 the capture took a defender away and a new check on a8 appeared (weakness of the last move); if the king took on h7 the capture opened the h-file (liberation).",
+      "The rook check on h3 was mate in the second line and the queen check on g8 won in the first: one move carries two spices and each reply needs its own mate, so calculate both replies before giving the piece."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Procedure: play the capture with check, list every reply, name the spice each creates, find the check that uses it, check the second reply too.",
+      "Tips: a capture with check has few replies; a file opening for you is a liberation.",
+      "Use it with two replies, a capture opening the h-file, a queen that must take (look at the square she left), or a mate on only one reply (keep looking).",
+      "Limit: a multi-spice capture can fail on one reply and the second mate may be long; when one reply holds, the capture is a piece for nothing."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Lecture 127: the checks all lost the queen and the captures gave the opponent time and options, so all were dropped.",
+      "The quiet rook move to f8 attacked the queen and pinned her at once; the pin took the queen's squares away, so a check on h4 won the queen: the spice trail.",
+      "A computer checks every check; you follow the squares that were weakened. The trail is a guide, not a rule: match the check to the weakness you made."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Procedure: list checks and drop those losing the queen, list captures and drop those giving time, find the quiet move that pins a piece, name the squares the pinned piece guarded, check on one of them, win the queen.",
+      "Tips: follow the spice trail, not every check; a pin takes squares away; a quiet move can force a reply.",
+      "Use it when all checks lose the queen, a piece is pinned, the queen is loose, or you are short of time."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Limit: following one trail can miss a stronger check and the pin may be broken; the computer method of checking every check is safer when time allows.",
+      "Lecture 132: many checks existed and ordering them all would take too long, so the list was ordered by the spice that could be used."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "One weakness looked real and was not reachable, so it was dropped; the capture on g8 forced the recapture and f6 became a reachable weakness; the capture on f6 opened the diagonal and two mates appeared: the bishop on g7 and the queen on d8.",
+      "A slow check let the opponent answer and dragged the game out; the fast mate was the one to choose.",
+      "Order the checks by the spice you can use, not by the order they come to you."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Procedure: list checks, mark those with a reachable spice, drop the rest with a reason, play the reachable one, follow the diagonal it opens, take the fastest mate.",
+      "Tips: a weakness you cannot reach is not a weakness; a slow check gives the opponent a move.",
+      "Use it with many checks, one unreachable weakness, two mates, or endless checks (stop at the mate).",
+      "Limit: ordering by spice can hide a quiet move that wins more, and \"usable\" is a judgement; when time allows, check the rest of the list."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Lecture 215: two checks existed, the queen capture on b2 and the queen check on d2; the capture looked more tempting.",
+      "The capture on b2 works, but the enemy has resources to delay, so the line needs a lot of work.",
+      "The check on d2 had double spice: it closed the escape square d2 and freed our bishop on that diagonal; the bishop cut off two more escape squares, so the king had to go to b1 and Qxb2 was mate with the bishop covering the last squares."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "A quick look at the spice of each check saves work: test the most lucrative check first, like a fast prototype.",
+      "Procedure: for each check count the spice (a closed square, a freed piece, a weak back rank), start with the most spice, follow forced replies rather than pretty ones, see which squares your freed piece covers, mate on the square that is left.",
+      "Tips: more spice in the check means less work in the line; a check freeing your bishop does two jobs; a tempting check can still be the slower one."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Use it with many checks (score the spice first), a check closing a square and freeing a piece, an enemy with one king move, or a tempting check needing long work.",
+      "Limit: the board image could not be matched to the spoken line, so no example is taken from it.",
+      "Lecture 216: many checks existed (queen e7, d8, e5, queen capture e6, rook capture g6), and each was prototyped for its spice."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "The checks on e7 and d8 led to an unusable weakness; the check on e5 could be answered; the queen capture on e6 failed because too much material was traded, the position simplified, and White was worse with no follow-up.",
+      "The rook capture on g6 looked promising at once: it took a defender and hit the square next to the king, and the king had to take the rook.",
+      "The black knight on f7 could not help or run away; it blocked its own king like cage bars, so the king had one square only."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "The queen capture on e6 was then a check, the black queen had to take it, and the rook took on e6: mate. The first check made the later check work.",
+      "Procedure: prototype each move (which square it weakens, which piece it frees), drop checks with no spice, take the check with the most spice first, follow forced replies only, mate with a piece the first check made free."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Tips: prototype the spice before calculating deep; a knight near its own king can be a cage, not a guard; taking a defender is spice usable two moves later; the spice tells you where to start, breadth or depth.",
+      "Use it when a check trades too much (drop it, keep the idea), your rook hits the square next to the king, the enemy knight blocks its king, or the first check frees a piece (the mate is near)."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Limit: the line is short only because black had one reply at each step; if the king had another square, the win would need more work.",
+      "Lecture 217: four checks existed (queen g7, queen h7, queen capture f8, knight e7); the capture on f8 only traded pieces, the check on g7 created no usable weakness, and the check on h7 was anti-spice because it traded queens and gave the king h8."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "The king was already in a cage; the knight check on e7 was the move and was also liberating: the knight left f5, so the bishop on d3 could see g6 and h7.",
+      "The only reply was the knight taking on e7, and that knight left g6, so the diagonal was open; the bishop took on h7, starting with the cheap piece, the black queen had to take, and the white queen took on h7: mate."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Procedure: drop checks the enemy answers with a trade, find the anti-spice (a check giving the king a new square), find the check that frees your own piece, start the mating sequence with the cheap piece.",
+      "Tips: a check trading queens is anti-spice; a check giving the king a square is anti-spice; liberation spice means count the lines your piece gains.",
+      "Use it when the king is in a cage, your knight blocks your bishop, the enemy must take with one piece, or the cheap piece takes first (the queen mates)."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "Limit: the mate needs both forced answers; if the enemy had a second answer, the sequence would not work, so count the replies.",
+      "Lecture 222: three checks existed (knight h4, queen h3, knight e1); Ne1+ was dropped (the enemy took the knight, no spice, the small d3 weakness unusable, the interruption temporary), and Qh3+ was dropped (the king took the knight, the rook took on f1, White lost material).",
+      "Nh4+ pushed the king to h1, made f1 weak (weakness of the last move), and locked the king in: two kinds of spice."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "That spice drew the eye to the rook capture on f1, which was mate; another capture had liberation spice (it opened the g-file) but g2 was covered, so the spice could not be used.",
+      "Procedure: prototype each check (which square it makes weak), drop moves whose spice cannot be used, keep the move that pushes the king and weakens a square at once, use the weak square at once, mate with the piece that took it."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Tips: two kinds of spice in one move is a strong sign; a square you cannot use is not spice; a temporary interruption is often worth nothing; pick the forcing move by its spice.",
+      "Use it with many checks, a move pushing the king to the corner, a new diagonal that is covered (drop the idea), or the weak square f1 (mate there).",
+      "Lecture 225: there were no checks at first, so the captures came first: queen g6, bishop c4 and rook c4."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Qxg6 was dropped because it freed the enemy rook and created no spice (anti-positional); Bxc4 freed a diagonal that could not be used at once, but taught that the enemy king was still in the centre.",
+      "Rxc4 had two spices: it took a defender and made a4 weak, and it also moved a pawn and opened the diagonal, so the bishop check on a4 appeared; the queen had to go to d7 and White simply took it.",
+      "The black king then had no good square, the bishop check on b6 solved the last problem, and mate followed."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Procedure: list captures when there are no checks, drop the capture freeing an enemy piece, look for the capture with two spices, use the new check it creates, follow forced replies, use the second check to take the last square.",
+      "Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it; the method above is what the lecture teaches."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Lecture 240: the knight check on f2 was dropped (Black had the rook capture on f2 and the follow-up did not exist); the queen capture on b3 was dropped (it lost the queen and gave Black free answers).",
+      "The queen capture on e4 was kept: it took the pawn guarding f2 (weakness of the last move), and the queen also left f3, so f1 became weak: one capture made two weak squares."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "The knight check on f2 then won the queen; if the rook took, the rook check on d1 came and the blockaded pawn on h1 mated. The transcript calls this a capture with spice.",
+      "Limit: the bank position for puzzle id 683 was checked with python-chess; neither side has a knight there, so the knight check on f2 does not exist and no example comes from it."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,207 @@
+{
+ "id": "U159",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "A pawn given for position, not for a line",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A pawn can be given for position, not for a line; the gain is squares and lines, not material.",
+      "The pawn is not lost, it is spent: count what you bought with it; judge the sacrifice by the lines, not the pawn.",
+      "Use it when the position is quiet: this is the move.",
+      "The sacrifice often shuts a bishop out: his good bishop loses its diagonal; ask which bishop the pawn takes squares from; when his bishop needs a diagonal, take it with a pawn."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "It also suppresses his plan: a queenside **pawn majority** needs open lines, and the sacrifice takes them; when his majority needs a file, close the file.",
+      "Find his plan and the lines it needs; find the pawn move that closes those lines.",
+      "The pawn leaves a square behind: your own piece uses it, and it becomes a strong post; look at the square the pawn leaves behind; when your piece needs a post, buy it with a pawn."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Fischer's rule applies: tactics flow from a superior position, and the sacrifice makes the position superior.",
+      "The tactics come later: first the squares, then the combination on them; look for the tactics that the new post creates.",
+      "Limit: a pawn given without a concrete gain is only a pawn down; name the squares it buys before you play it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A positional queen sacrifice",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The queen goes for two pieces: you get a bishop, a rook or two pieces, and the game goes on; count the pieces you get back.",
+      "Take three pieces if you can: two pieces are the minimum, and three is safer; use it when you get two bishops for the queen.",
+      "The reason is the structure: the pawns and the squares matter more than the points here; find his weak squares and the weak pawn; use it when his pawns will be weak after the trade."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The bishop is the prize: a bishop that hits his weak squares is worth more than a queen in a bad position; give the queen for the bishop and the structure; attack the squares the bishop controls.",
+      "His king safety is the target: the sacrifice is good when his king is weak and your pieces work together; look at his king safety first; use it when his king is weak and your bishops are strong.",
+      "This is for advanced players: there is no forced line, so the risk is high; use it when you are a strong player and time is short."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Have a plan after it: know which squares you will attack before you give the queen; do not try this without a plan.",
+      "Limit: a positional queen sacrifice without a target is only a lost queen; if you cannot name the squares you will use, keep her."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn for the outpost",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Tactics serve the position: you use a tactic to get the structure you want; tactics flow from a good position — a good structure makes the later combination easy to find.",
+      "Give a pawn for a square: the pawn goes, and your knight gets the **outpost** for ever.",
+      "One pawn is a small price: a knight on the fifth for a pawn is a profit.",
+      "Name the square your piece needs; find the square your knight needs; use it when your knight has a strong square on the fifth rank."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Remove his good bishop: trade off the bishop that could fight your knight, and the rest is easy; trade the piece that fights your plan; offer a pawn to take his bishop off; use it when his bishop is the only defender of his squares.",
+      "Put the knight on the outpost; attack where the knight works.",
+      "Take his counterplay away: the pawn he wins must not give him a single active move; check that he gets no counterplay; use it when he has no active plan."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "It needs patience: the gain comes later, not in the next move; use it when the game will be long.",
+      "Limit: a positional sacrifice with no follow up is only a lost pawn; if his pieces can attack, the pawn matters again."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Knight for rook and two pawns: count the pawns that remain",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "At move 23 Black chose between 23...Ne3, giving a knight for a rook and two pawns, and 23...Nf6, keeping the knight and the tension.",
+      "The criterion is a count of what the sacrifice buys in pawns and whether those pawns can be joined.",
+      "A rook is worth five and a knight three, so two pawns make the trade level on paper; but pawns on neighbouring files defend each other and pawns on distant or doubled files do not; count the files between the pawns you get before you count the material."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "An exchange sacrifice is a **purchase**, not a gift: say what you give and what you get in pawns before you play it — a rook for a knight returns two pawns, and the trade is level only if those two pawns can be used.",
+      "Here 23...Ne3 24.Rxe3 dxe3 gave Black the rook and two pawns, and the paper count was level.",
+      "Before an exchange sacrifice, write down the pawns it wins and the files they stand on; if they cannot be joined, do not play it."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Count the pawns that remain**, not the ones you won: after 26...Qxb3 Black was three points up with five pawns against four, but two of his five stood doubled on b7 and b5, where the front pawn blocks the back one, and the rest were on c6, g6 and h6 with no neighbour to help; White's four held e5 and f4 side by side.",
+      "When you are offered the exchange, count your own remaining pawns and whether they can run; accept when your pair is connected and his are not."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Two pawns on neighbouring files are one unit; two on one file are one pawn.",
+      "Count the squares a pair covers: after 28.f5 the pawns on e5 and f5 cover d6, e6, f6 and g6 between them — a wall of four.",
+      "A pawn on b7 behind a pawn on b5 covers a6 and c6, and c6 is held by its own pawn, so that pair covers three squares, not four, and can never both advance."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**Passedness** is decided by three files: a pawn is passed when no enemy pawn stands ahead of it on its own file or on either neighbouring file; count those three files before you call a pawn a runner.",
+      "After 29.gxf5 the d, e, f and g files ahead of White held no Black pawn, so e5 and f5 were both passed and each defended the other.",
+      "When you count a passer, check the three files ahead of it, not only its own; a pawn with an enemy neighbour ahead is not passed."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A rook is worth five only when it has a file: count the files it can enter before you trade it for a minor piece — Black's rooks reached the a-file only after 25...Rxa2, and the f-file was closed by White's f5 pawn.",
+      "Two rooks with one usable file are worth less than their ten points.",
+      "When you trade a rook for a piece, count the open files left for your rooks; a rook with no file is a five-point piece doing a three-point job."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Judge the trade in the **endgame** it leaves: when the queens came off at move 30 and the b5 pawn fell at move 31, the position was three pawns each, White's e5 and f5 connected and passed, and Black's material plus could not stop them — the sacrifice was decided by the pawn count, not by the points."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Limit: the count assumes the extra pawns are the point of the position; it gives the wrong answer when the sacrifice is aimed at the king — in the Sicilian,...Rxc3 is played to strip the pawn in front of the king, and the pawns it wins or loses are irrelevant, because the target is the king and not the endgame; count the attacking pieces first there."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A gambit pawn for activity",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "5...c5 6...Be6 offer a pawn, and the activity pays: offer the pawn when your pieces get the open lines; use it when a pawn buys open lines for both bishops.",
+      "9.Qa4 was the mistake; 9.Be2 was equal (9.Be2 was equal; 9.Qa4 lost).",
+      "9...Ne4 10.Be2 10...Bxc3+ 11.bxc3 11...dxc4 give Black the light squares and the c-pawn; 10...Bxc3+ 11.bxc3 wrecks his queenside pawns.",
+      "Give up the fianchetto bishop only if his weakness is not fatal; use it when his queenside pawns are doubled and loose."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "13.Bh6 13...Re8 14.O-O 14...e5 and 15...Nxc5 win the pawn back.",
+      "19...Qd7 20...e4 21...b5 and 23...Nb3 put the knight on b3 and the rook on a2; put the knight where it hits the rook.",
+      "27...f6 28...Rea8 and 29...Rb2 double the rooks on the second rank; 26...Ra2 puts the rook on the second rank; double the rooks on the rank behind his pawns; use it when your rook can reach the second rank."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "31...b4 32...c3 32...c2 make the passed pawn, and 44...Qxh5+ ends it; 32...c2 makes the passer; the queen then wins the endgame; push the passed pawn while his rooks watch.",
+      "Limit: a gambit is wrong if the pawn is the only thing holding his position; if he can return the pawn and keep his structure, the activity fades and the missing pawn decides the endgame."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

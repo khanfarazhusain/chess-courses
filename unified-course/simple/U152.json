@@ -1,0 +1,278 @@
+{
+ "id": "U152",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The centre and what space is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **centre** is four squares: e4, e5, d4, d5.",
+      "The extended centre adds c3, c6, f3, f6.",
+      "**Pawns** are the ideal occupiers of the centre.",
+      "A pawn on a central square cannot be chased away by pieces.",
+      "Kicking a centralised knight costs a pawn move and gains a tempo."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Kicking a defended pawn gains nothing.",
+      "Practice: put a pawn on one or two of the four central squares and support it with another pawn.",
+      "Then place pieces behind it.",
+      "Use the extended centre for pieces: c3/f3 for knights, c4/f4-type squares for bishops.",
+      "There a piece controls the four squares without standing in front of its own pawns."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Space is mobility.**",
+      "More space: pieces travel from flank to flank quickly.",
+      "Less space: pieces queue behind each other.",
+      "A cramped position is not only slow; it is unsafe.",
+      "Cramped pieces cannot get to the defence of the king."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Every plan needs pieces that are stuck at home.",
+      "Conclusion: control the centre with pawns, and buy space, because space is the ability to move.",
+      "Space is a decision: cramped, trade one or two pieces; every trade gives room to breathe.",
+      "More space: avoid trades and shift the attack from flank to flank; his crowded pieces cannot follow.",
+      "Cramped: do not manoeuvre — trade a piece, or make the pawn break that frees squares."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "With space: do not spend it; avoid trades that give the cramped side air.",
+      "Attack on the wing where his pieces are furthest away; the flank switch is the space player's main weapon.",
+      "Limit: central pawns are not invulnerable; enemy pawns can attack them, and a pawn chain can become a target.",
+      "Limit: more space is not always better; a big pawn mass needs defending, and the less-space side wants the position closed.",
+      "The point is who can move, not who owns more squares on the map."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Space as a count",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Space is a count, not a feeling.**",
+      "It is the sum of squares your army controls in his half: ranks five, six, seven and eight.",
+      "Count squares your pieces and pawns control in his half, and his in yours, at the end of the opening.",
+      "The difference is your plan for the middlegame.",
+      "When you cannot choose a move, choose the one that gains the most squares in his half."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "With equal material, space is the first thing to gain: more options, easier manoeuvring, and a cramped opponent who cannot develop.",
+      "The **advanced pawns** buy space: a pawn on the fifth takes squares from his pieces and gives yours squares to use.",
+      "The fifth rank cuts the board in half: anchor there when you can hold it.",
+      "Do not overextend: a pawn beyond its support is a target, not space.",
+      "Find the wing where you have room and operate there."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Type plan: gain space on the queen side, build the gun, only then break through.",
+      "The breakthrough is a sacrifice for space: bishop on a6 opens the b-file, makes a passed pawn on b6, and puts rooks on the seventh.",
+      "The space multiplier is a **move count**: with more space you switch wings in two or three moves; the cramped defender needs four or five.",
+      "That gap is the whole plan: open the second front and arrive before he does."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Space first, then the target: the cramped side cannot defend everything, so the weakness appears by itself.",
+      "The five static advantages: material, mobility, pawn structure, space, and king safety.",
+      "Every plan serves one of them.",
+      "More space means no trades: let him suffocate among his own pieces.",
+      "Cramped means trade two or three minor pieces to find squares."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Do not trade into a cramped position: space is worth more with pieces on.",
+      "Keep pieces, and simplify only once extra squares have become material.",
+      "Limit: space gained with pawns that cannot be defended is a target, not an advantage.",
+      "A breakthrough only works because pieces are behind it.",
+      "Limit: a space advantage with no entry square is a blocked position in your favour only on paper."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Principle G35: less space, trade; more space, do not",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Less space than the opponent: **trade pieces**.",
+      "More space: avoid unnecessary trades.",
+      "Space gives your pieces room and denies room to his.",
+      "The cramped side physically cannot place all its pieces.",
+      "No square for the knight, no diagonal for the bishop, nowhere for the queen, rooks cannot connect."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "With fewer pieces, the same player has room for everything and the disadvantage disappears.",
+      "So every trade helps the side with less space.",
+      "The side with space wants to keep the board crowded, because crowding is what hurts him.",
+      "Cramped (French, Caro-Kann, King's Indian structures): trade.",
+      "Be willing to concede even the bishop pair to complete development; the French/Rubinstein model does exactly that."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "With space (model: White after e4/e5 and a space-gaining pawn chain): do not offer trades.",
+      "Do not rush to develop a piece just because it is next; sometimes moving a piece twice is right because you have room for all of them.",
+      "Limit: material and king safety outrank space.",
+      "Being cramped with a strong attack is fine; cramped is not a reason to walk into a losing trade.",
+      "\"Trade\" means equal or favourable trades; do not hand over material to get space."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Open tension with G36: G36 handles material imbalance.",
+      "If you are both cramped and a pawn down, G36 wins: keep pieces and get counterplay.",
+      "G35 is the rule when material is equal."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn clamp on the fifth rank",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Choice: pawn to the fifth rank where no pawn can attack it, versus developing while his pawns still have squares.",
+      "Criterion: count squares taken, not pawns attacked.",
+      "A pawn on the fifth rank removes two squares from every one of his pieces.",
+      "It cannot be challenged by a pawn for the rest of the game.",
+      "Count the squares the pawn takes before developing."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "A pawn on the fifth rank cannot be attacked by a pawn: his b-pawn would have to pass it to reach it.",
+      "Such a pawn can stay on the board for the whole game and never capture; the squares are the point.",
+      "The **second pawn** makes the hole: follow with the neighbouring pawn so he loses two squares, not one.",
+      "Then his pieces have neither square, and a knight may have only one square left on that side.",
+      "His bid for freedom makes a new target."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "When he answers the clamp with a pawn break, look at the pawn he leaves behind.",
+      "That pawn is often backward and is your next target.",
+      "Space buys moves, and moves buy the attack.",
+      "While the clamp holds, spend moves on your worst-placed piece, not on the clamp; it cannot be attacked.",
+      "The pawns can still be there when the game ends: the clamp's squares were still gone at the end."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Limit: the rule fails when his pawns can meet yours.",
+      "If he has a pawn on the fourth rank that can step beside your fifth-rank pawn, the clamp becomes a target and his rooks get a file.",
+      "Count pawns he can still advance against yours before committing.",
+      "Never clamp on the wing where his king is not."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A queenside space game ending in a passed pawn",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "...a6 provokes c5; queenside space is the point, and the space pays.",
+      "...c6 and b4 fix the queenside.",
+      "...a5, a3,...axb4, axb4 leave the a-file open.",
+      "...b6, Bf4,...bxc5, bxc5 make c5 the base of the **bind**.",
+      "Qa7 ignores doubled pawns and takes the dark squares."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "...Nxf4 exf4 gives White the e-file.",
+      "...f6 and...e5 try to break the bind; Bf5 and Na4 hold c5.",
+      "...Nb6 cxb6 makes the passed pawn: the moment space becomes a passer.",
+      "Ne6 Bxe6 Qxe6 leaves Black the light-square bishop, which cannot stop b7.",
+      "B7 and Nc5 support the pawn."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Queen/rook play on b8 then wins the rook; Black resigned after Nxb7 when the rook on b8 was lost.",
+      "Procedure: provoke the pawn move that gives you space.",
+      "Procedure: fix the wing pawns so his pieces have no squares.",
+      "Procedure: put the bishop on the long diagonal before the pawns meet.",
+      "Procedure: take the bishop that can stop the passed pawn."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Procedure: escort the pawn with knight and rook.",
+      "Use when: his queenside has holes and your pawns can fix them.",
+      "Use when: his bishop is the only piece that can stop your pawn.",
+      "Use when: his king has no counterplay on the other wing.",
+      "Limit: space is only worth the pawns it fixes."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "If he can open the position on the kingside with active pieces, the long queenside plan gives him time to attack.",
+      "Then your advanced pawns become targets."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

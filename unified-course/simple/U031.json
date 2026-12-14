@@ -1,0 +1,216 @@
+{
+ "id": "U031",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "1. See the pin",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A pin is a tactic: it limits the defender's replies by freezing one piece on a line, so he cannot answer every threat.",
+      "It is a straight-line shape: one long piece, one enemy piece in front, and a more valuable enemy piece behind.",
+      "Find it by looking along every line of every bishop, rook and queen - the three long movers - and ask of each piece on that line: what stands behind it?",
+      "The scan is simple: look at the board for the straight lines, not for the move."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Say \"pin\" out loud when you see the shape; naming it keeps you from walking past it.",
+      "Use the word as a question, not a label: \"is this a pin?\" forces you to check the line and the piece behind, while \"this is a pin\" lets you skip the check.",
+      "A bishop pins on a diagonal, a rook on a rank or file; the long mover must share the line with the front piece and the piece behind.",
+      "The pinned piece can be any piece at all, and it may be defended; a defended piece can still be the one to attack."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The piece behind decides whether the move is legal or only costly: a king behind means the front piece cannot move (an absolute pin); a queen or rook behind means it can move but at a price (a relative pin).",
+      "Read the shape in that order - pinning piece, pinned piece, piece behind - so you know what is forbidden and what is merely expensive.",
+      "When two long movers point at the same square, look at both lines before you decide which one is the pin."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Check whether the pinned piece can run",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Ask first: can the pinned piece move, and if it moves, what happens to the piece behind?",
+      "If the king is behind, the answer is no, and the pinned piece is a fixed target.",
+      "If a queen, rook or other piece is behind, the answer is yes but costly - the pin still works, but only while the cost is higher than the move.",
+      "A pinned piece that is also protected is not yet won; the pin takes away its flight, not its guard.",
+      "Count the guards on the pinned piece the same way you count any capture."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The count is the small one you already know: how many pieces attack that square, how many defend it, and what is the smallest piece that can join the attack.",
+      "Do not stop at \"it is pinned\"; stop at \"it is pinned and attacked once, defended once\" or whatever the count is.",
+      "If the count is even, the pin is only pressure until you add one more attacker.",
+      "If the count is already in your favour, take at once."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A pinned piece can also be dangerous to you: if it is a pawn aimed at your king or a piece holding a key square, the pin is not only a target but a restraint, and you may want to keep the pin rather than cash it in."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "3. Add an attacker, smallest first",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The win comes from the extra attacker, not from the pin by itself.",
+      "Add the smallest piece that can attack the pinned piece - a pawn is the usual choice, then a knight, then anything else.",
+      "A pawn attack is best because even a successful recapture leaves you ahead in material.",
+      "Before you push the pawn, check the square it will land on: can the pinned piece or another defender take the pawn for free?",
+      "An attacker that can be taken for nothing is not an attacker; it is a gift."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Bring the attacker in one move when you can; a slow build gives the defender time to add a guard or to break the pin.",
+      "If the pinned piece is a knight, remember it may be able to jump away in a relative pin - so the extra attacker must land before or on the moment the knight still cannot afford to move.",
+      "If the pinned piece is a bishop, rook or queen, it may defend itself along the same line; your extra attacker must come from off that line."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "When you have two ways to add an attacker, prefer the one that also makes a new threat (a check, a second pin, or an attack on another piece).",
+      "The aim is to make the defender answer two things at once."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "4. When a direct attack is not enough",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "If you cannot add an attacker in time, look for a move that makes the pin worse for the defender: a check that forces the king to stay on the line, a move that blocks the defender's only guard, or a threat bigger than the pinned piece.",
+      "Sometimes the right move is to attack the piece behind the pin, not the pinned piece.",
+      "A pinned piece cannot step off the line, so the piece behind it may be short of squares."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A pin can also be used as a support: keep one enemy piece frozen while you win something else on the other side of the board.",
+      "Do not force the pin to pay at once if keeping it freezes a defender you need frozen.",
+      "When the pin is relative, test the \"expensive\" move for the defender: can he move the pinned piece anyway because the threat he makes is worse than the piece he loses? If yes, the pin is decoration and you must deal with his threat first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "5. Check the whole line before you take",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Before the capture, look past the pinned piece to the end of the line.",
+      "After the pinned piece moves or is taken, a hidden attacker may appear: a rook behind your bishop, a queen behind a knight, a bishop behind a pawn.",
+      "Also check the square you are taking on: will your capturing piece be pinned in turn, or land on a square the defender controls?",
+      "A move that wins a pinned piece and loses your attacker is not a win unless the piece behind is the king and the game is over."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Make the capture only when the count still works after the recapture.",
+      "If the recapture opens a new pin or a new attack for you, that is fine - but see it before you play it.",
+      "The last check is simple: after my move, what is his best reply, and am I still happy? If the answer is not clear, do not take yet."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits and traps",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A pin is not a win by itself; it is a frozen target that still needs an attacker.",
+      "A relative pin can break at the worst moment if the pinned piece moves with a threat (a check, a mate threat, or an attack on your queen).",
+      "A pin on your own piece works the same way against you - check whether your pieces are sitting on a line with your king or queen behind them.",
+      "Defenders can break a pin by interposing another piece, by moving the back piece, or by attacking the pinning piece."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "If the pinning piece is more valuable than the piece it pins, the defender may simply trade into it and be glad.",
+      "Do not chase a pinned piece with slow moves when a single developing move wins more; the pin is a tool, not a plan for the whole game."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Process at the board",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "1. Scan every bishop, rook and queen line for the shape: my long piece - his piece - his more valuable piece.",
+      "2. Name the pin: absolute (king behind) or relative (something else behind).",
+      "3. Count attackers and defenders on the pinned piece.",
+      "4. If the count is not good enough, find the smallest extra attacker and check that its landing square is safe.",
+      "5. Before taking, check the whole line and the recapture."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "6. Take only when the final count is in your favour, or when keeping the pin wins more than taking."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When to look for it",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "When an enemy bishop, knight or rook sits between your long piece and the enemy king.",
+      "When the enemy has just moved a piece into a line with their king or queen behind it.",
+      "When a piece looks defended but sits on the same diagonal, file or rank as a more valuable piece.",
+      "When you need one extra attacker and a pawn push is available.",
+      "When an opponent's piece is \"doing two jobs\" on a line - it may be pinned to the job behind it."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

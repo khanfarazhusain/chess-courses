@@ -1,0 +1,82 @@
+{
+ "id": "U089",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Vukovic's mate (rook and knight)",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **RTC line** is three pieces in a row: his king (R), your rook (T), your knight (C), always read in that order and always on one line, a file or rank.",
+      "The rook is the hunter, guarding the squares along the line and mating on the edge beside the king; the knight takes the squares beside the king the rook cannot (two **key squares**, which is why the king has no step)."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The rook needs a helper or it is taken: the king is usual, but a pawn, bishop or any piece works; a bishop or pawn guards the rook, and with no helper there is no mate.",
+      "The mate needs no enemy piece: the knight and rook do it alone, with no block from his own pieces needed.",
+      "It is flexible: his king can be on the edge, in the corner, or even in the middle of the board (there you also need the two squares a knight's jump from your rook occupied or guarded)."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The order of arrival is fixed: first the king onto R, then the knight onto C (often with check), and the rook last, the piece that finishes the line.",
+      "Sacrifices are the door: a queen given on h6 to drag the king onto the line, a knight given to open the diagonal, with the discovered double check the commonest way to the C square.",
+      "One square of the line can be a pin or interference, with the knight on C sometimes cutting the defender's line.",
+      "The pin is not real: a relative pin does not stop the guard."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "His king is swept across the board, the attack beginning much earlier, and the mate ends the game with no counterplay left.",
+      "It is named after Vukovic, whose book The Art of Attack in Chess explains such mates (some patterns honour players, this one a teacher), and Fischer's Game of the Century against Byrne (1956) ends with this shape; every player should know it.",
+      "Think in squares: the function and the squares matter most, and the name only helps you remember the shape."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Procedure: look for the line before the pieces; find a file or rank where his king can stand with one empty square between it and the C square, then fill it.",
+      "Drive his king with checks.",
+      "Place the knight to cover the escapes (count its two squares), then put the rook last, always (playing it early gives him the tempo to step off the line), on the mating square where it is guarded by a pawn, bishop or king; identify the helper early, since the rook's square is decided by where its guard stands."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Check that no escape remains and the guard holds, mate on the edge and count his replies, and look at his king's journey rather than your material.",
+      "Use it as the endgame finish with rook and knight: two pieces plus the king are enough and far quicker than the textbook mate."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use it when his king is on the edge or has walked out, your knight is near his corner or central, a pawn or bishop can guard the rook, his pieces are far away or cannot return in time, and when you study classic games (learn the Fischer game move by move).",
+      "Limits: with no helper the king takes the rook and the knight cannot defend it from there.",
+      "If he has one square off the line, the \"line\" is two pieces standing next to nothing.",
+      "A rook that mates without a guard is a lost rook, so check the guard every time."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "The pattern is not a licence to attack; it works only when the squares are covered."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

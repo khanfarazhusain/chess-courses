@@ -1,0 +1,281 @@
+{
+ "id": "U192",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The king in the ending",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **king is a piece**: in the ending he is worth as much as a bishop and he must work.",
+      "**Bring him to the centre**: the king belongs in the middle of the board when the queens are gone.",
+      "**Mate is rare in the ending**: few pieces are left, so your king can walk out in safety.",
+      "**Improve him first**: a king on the seventh is often worth more than a pawn.",
+      "The **king and the rook work together**: the king takes the squares and the rook gives the checks."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**Compare the kings**: if your king is the better one, you win many endings.",
+      "**Give a pawn for it**: a pawn for a better king is often a good trade.",
+      "Tips: ask where your king can go next.",
+      "Compare your king with his king.",
+      "Give a pawn to make your king active."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Procedure: bring the king to the centre.",
+      "Take the squares next to his pieces.",
+      "Use the rook behind the king.",
+      "Win the pawns with the better king.",
+      "Use it when the queens are gone."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when his king is passive.",
+      "Use it when your rook can use an open file.",
+      "Use it when you can give a pawn for activity.",
+      "Limit: an active king in the middlegame can be mated; bring him out only when his pieces cannot reach him."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king chase",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Drive his king to your pieces**: a king chase pulls his king onto squares your pieces already cover.",
+      "**Every move is a check**: one quiet move and the king runs away.",
+      "The **edge is your friend**: a king near the side of the board has fewer squares.",
+      "**Take the squares first**: close a square before you give the next check.",
+      "**Give the queen if you must**: a queen for a forced chase is a good trade."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Watch your own king**: a chase opens your position, so keep your king safe.",
+      "The chase ends in mate or material: count the checks to the end.",
+      "Tips: keep every move a check.",
+      "Take a square, then check.",
+      "Watch the squares behind his king."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Procedure: find the check that moves his king.",
+      "See which square he must go to.",
+      "Cover that square before the next check.",
+      "Mate him or win the material.",
+      "Use it when his king has few squares."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use it when your pieces work on both sides.",
+      "Use it when a sacrifice keeps the chase going.",
+      "Use it when his pieces cannot reach his king.",
+      "Limit: a chase that stops, even for one move, lets his king go.",
+      "Calculate every check before you start it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king walks into the attack",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A **king can walk into the attack**: when his position is tied down, your own king can come forward and join the mating net.",
+      "He cannot answer: his pieces must guard his weak pawn, so they cannot stop your king.",
+      "The **king is a guard**: on g5 or g6 he takes the squares that his king needs.",
+      "The **rook keeps him busy**: while your rook works, your king walks.",
+      "This is a **rare tactic**: it needs a position where his pieces are tied down."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A king walk fails if your own king meets a check.",
+      "The mate is the result: the king arrives, and mate follows on the next move.",
+      "Tips: check that his pieces are tied down first.",
+      "Keep your own king away from checks.",
+      "Walk the king to the square that covers the mate."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Procedure: bind his pieces to a weak pawn.",
+      "Bring your rook to the open file.",
+      "Walk your king to the mating square.",
+      "Mate with the queen or the rook.",
+      "Use it when his pieces cannot move without loss."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use it when his king has no check against you.",
+      "Use it when your queen works with the king.",
+      "Use it when his f-pawn is weak.",
+      "Limit: a king walk in a position with open lines invites a check and a loss; bind his pieces first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Checks first: a pawn check beats a queen check",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "List every check on the board, including queen checks on g5 and h4, a rook check on d4, and pawn checks f3 and h3.",
+      "The queen check on g5 was dropped: it gave the king escape squares, so the lock was gone, and there was no follow-up.",
+      "The queen check on h4 was uncomfortable: the black rook on a2 threatened to come to a1.",
+      "White's own escape square was covered, and white could be mated first.",
+      "The rook check on d4 was dropped too: the enemy took it and there was no follow-up."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The pawn check f3 was not convincing, because after a rook check on d3 the king went to e2 and was safe.",
+      "The pawn check **h3 scans g4**, so the enemy king had to move into white's own pieces.",
+      "Follow-up: king took on g3, rook checked on d3, enemy queen blocked on f3, and the rook took the blocker for mate.",
+      "Procedure: list every check, including pawn moves.",
+      "Drop checks that give the enemy counterplay or take your lock away."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Notice when the enemy king stands next to your own pieces.",
+      "Drive the king with a pawn check.",
+      "Follow with the rook check on the same rank.",
+      "Mate on the square the king must use.",
+      "Tips: a **pawn check can be worth more than a queen check**."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Your pawns scan the squares next to the enemy king.",
+      "A king inside your camp has few squares.",
+      "A check you can block is a target: take the blocker.",
+      "Use it when there are many checks: take the pawn move that drives the king.",
+      "The king is near your pawns: look at what they scan."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Your rook can check on the rank: play it.",
+      "The enemy must block: take the blocker.",
+      "Limit: in that exact position the queen check on h4 was mate at once, and the lecture did not see it.",
+      "The move chosen, h3, also wins.",
+      "When the enemy king stands next to your queen, test that check first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Checks first: count the replies",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "List the checks: queen checks on e7, d7, c7 and f8, a queen capture on f6, and one more.",
+      "The check on c7 gave the enemy too many answers, so it could not be forced.",
+      "The check on d7 had the same problem.",
+      "The check on e7 left nothing to use.",
+      "The capture on f6 gave no spice, i.e. no follow-up gain."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The check on f8 was interesting because it left very few replies.",
+      "Fewer answers means less work.",
+      "Then the king had to go to g6, and a queen check on g7 followed and pushed the king towards our pieces.",
+      "A new check appeared that did not use the queen: the pawn check on g4.",
+      "It also made h5 a **killer square**."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The bishop check on g5 opened the long diagonal, down to h3.",
+      "The bishop on h5 forced the queen take on h5, and that was mate.",
+      "Procedure: list the checks.",
+      "Count the enemy answers to each one.",
+      "Drop checks with many answers; they are not forcing."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Keep the check with the fewest answers.",
+      "After it, list the checks again; a new one may appear.",
+      "Mate on the killer square your own pawn and bishop cover.",
+      "Tips: many enemy answers means no force.",
+      "A check that limits the replies is a good start."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "A new check can appear after the king moves.",
+      "Push the king towards your pieces, not away.",
+      "Use it when there are too many checks: count the replies, not the moves.",
+      "The king goes to g6: push it with the queen.",
+      "A pawn check appears: use it; it costs nothing."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "The bishop opens the diagonal: mate on h5.",
+      "Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it.",
+      "The method above is what the lecture teaches."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

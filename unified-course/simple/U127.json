@@ -1,0 +1,437 @@
+{
+ "id": "U127",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The backward pawn",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **backward pawn** is a target only while it cannot advance.",
+      "Clamp it with pawns; put the rook on the file in front of the pawn, not behind it, when the pawn cannot move at all, and the other rook behind it.",
+      "Reroute the worst piece to the blockading square; reroute the piece doing nothing before doubling anything, and the reroute usually wins a tempo on the defence."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Prophylaxis against liberation: Kh1 first, then take;...d5 frees him and must be met at once, so make the prophylactic king move before the opponent plays the freeing pawn break.",
+      "A backward pawn can be given up on purpose to open a diagonal."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Limit: the bind is worth nothing if the defender can sit still; in the Nunn game 23...f5 24.h3 Ba5 25.Kh2 Qf7 would have kept the game level, and the rook leaving a5 rather than the pawn on d6 lost; in the Granda Zuniga game 20...h6 21.Nb5 Qc6 22.Nc3 held for a while, so the d6 pawn needed help before being attacked."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Liberation",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Pawns constrain pieces and pieces constrain pieces too; almost every position has a boxed-in piece.",
+      "A **liberation** move frees a piece or a line: a pawn leaves, a piece steps aside, a blockader goes.",
+      "A forcing move that liberates is worth more than its material, because the freed piece then reaches the king.",
+      "Removing the opponent's pawn in front of the king opens a whole file and is often the whole attack.",
+      "Clearance counts: a piece leaving a square frees that square for another piece."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Blockaded pawns and boxed-in bishops are the usual targets: ask what would free them.",
+      "Limit: liberation is not a goal by itself; a pawn break can open a file for the opponent too and a piece stepping aside can leave a square undefended; pawn moves are committal, so look for the move freeing only your pieces and judge the position after the file opens.",
+      "The candidate list has three steps (checks, captures, major threats) and two more letters: liberations and locks."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A liberation frees a piece or a line (usually by a pawn break or pawn move); a **lock** takes an escape square away from the king.",
+      "In the transcript the passed pawn could not advance at once because of enemy checks, and the queen move to d8 freed the seventh rank instead: a quiet freeing move can be the most accurate on the board even when it is not a check.",
+      "Use the two letters as extra candidates, not replacements for the first three."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Limit: candidates cost time; looking for a liberation every turn loses the plan thread, and many pawn moves weaken unrepairable squares; use the letters when a piece is visibly blocked.",
+      "Lecture 60: the list of checks was long (queen f7, g8, f6, g6, rook f7, knight f5) and most changed nothing and were dropped fast.",
+      "The knight check on f5 was also a liberation: the pawn move opened the g-file for the rooks; a move ticking two boxes is a better candidate, so put it first."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "The rook check on g3 came next and the mate followed on g6 or g8.",
+      "A pawn is a shield in front of the king; a check removing the shield opens the file.",
+      "Limit: a check opening a file opens it for the defender too and the checker can be taken; a liberation without a follow-up is only a weaker pawn structure.",
+      "Lecture 65: one check existed, the bishop check on g2: the bishop gave itself and the rook had to take it; that rook had guarded e1 and d1, so those squares were open."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The new check on e1 was not available before (the weakness of the last move made it), the rook had to block on g1, and the rook capture on g1 was mate.",
+      "The value of a check can be the square it empties, not the square it attacks; the new check is the point of the sacrifice.",
+      "Limit: a deflection is only good when the new check is forced; with a choice, the emptied squares may not be reachable in time."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Lecture 71: the queen check on g2 led to mass trades and an endgame, which was not wanted; the queen capture on h2 removed the piece blocking the rooks, so they had the second rank and three pieces shared g1.",
+      "The rook check on g1 forced a queen to take and the rook took back; when the king took on h2 instead, the king was locked and the mate was still there.",
+      "A piece in the way is a block just like a pawn: taking it frees the heavy pieces; keep the lock while opening the line."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: a sacrifice to open a rank can be met by a block and the mate may need one more move than you have; one reply only is not enough.",
+      "Lecture 76: there were no checks, so the captures came next; the queen took on f6, winning a rook and opening the bishop's diagonal to h8.",
+      "The other captures were dropped (the bishop capture developed the opponent's piece, the knight capture gave the queen a way out); after the queen capture the bishop took on f6 and mated; the defender could have played on and given more material."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A capture can win material and open a line at once: two reasons for one move.",
+      "Limit: a line opened for you opens for the defender too and the material gain may be temporary; when the defender has a resource, count the material again.",
+      "Lecture 81: two checks existed, Bg8 and Rh8; the bishop check was dropped because it drove the king to h6 and blocked the rook, the opposite of liberation."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "The rook check on h8 gave the queen access to g8 (a liberation with a forced reply); the queen check on g8 took the squares and Qxh8 was mate.",
+      "A check can be bad because it blocks your own piece: name what each check frees or blocks; the forced reply made the line short.",
+      "Limit: a check blocking one piece can free another and the king's square matters more than the block; when nothing is gained a blocking check is a lost tempo."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Lecture 83: only one check was available and it was still worth the time: the queen went to g6 and the pawn took it.",
+      "The recapture freed two small squares, h4 for the rook and g5 for the knight; the rook check on h8 forced the king to f7, the knight reached g5, and the mate came from the square the pawn had opened.",
+      "A capture freeing a square near the king is a liberation; small squares near the king decide mates, so count the squares a capture frees before giving the piece."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Limit: a capture freeing two squares can free the defender's pieces and the offer may be refused; then the freed squares stay closed.",
+      "Lecture 123: only one check existed and it was the first move to calculate; if the king moved the queen was taken at once, so a knight had to take.",
+      "That knight had stood in front of the bishop and the capture freed the bishop's diagonal; the bishop check on d5 then won the queen (the king could not go to e7)."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The check did two jobs: it took a square from the king and liberated the bishop; look at the piece behind the piece that must take.",
+      "Limit: a freeing check can be met by a block and the bishop may be pinned; then the freed piece gains only a tempo.",
+      "Lecture 125: the rook capture on g1 was the first check and the king had to take it; it made no square weak but it cleared the rank."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Two new checks appeared, the queen check on e3 and the rook check on c1; the queen check was dropped and the rook check kept because it also weakened e3; the queen check on f3 then won a piece.",
+      "A capture can clear a line: that is a liberation and makes new checks possible.",
+      "Limit: clearing a rank can open it for the defender and your own back rank can become the weak one; without a defender on f8 the same plan can lose."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Lecture 130: the check on f7 was the first move to test; if the bishop took on f7 it left its square, the rank was no longer blocked (a liberation) and a new check appeared on a8.",
+      "If the king took on f7 instead, the rook check on f1 came with a shared square near the king and the rook check on f8 mated; every reply had its own mate.",
+      "A piece leaving a line makes new checks.",
+      "Limit: a stepped-aside piece can step back and the opened rank can be blocked; when one reply holds the first check is only a check."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Lecture 134: four checks were listed; the queen checks and the capture on f1 were dropped (nothing followed and the pieces ran out).",
+      "The knight check on f3 left the opponent very few replies, so the line was cheap; the knight was taken, which took the piece off the king's rank, so the rook looked along the first rank to h1 and the queen check on h1 was mate; if the king went to h1, the knight took something else and the mate was the same.",
+      "A knight check can free a rook's rank and set up a queen mate."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Limit: the knight on f3 can be taken by a pawn and the rank may still be blocked by another piece; then the check is a lost knight.",
+      "Lecture 147: three checks existed and Rg8+ was dropped because it weakened f7 and nothing could reach it.",
+      "The rook capture on h7 was kept: it opened the queen's diagonal and made a shared square on g7 already looked at by several pieces; if the king ignored it, Rh8 mated, so the king had to take."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The queen check on g7 forced the rook to take, which freed our rook on the eighth rank, and the rook check on f8 mated.",
+      "A check can force the liberation you need, not only win material: name the line you need, then find the check that opens it.",
+      "Limit: a forcing check can be refused by a sacrifice and the opened line can be blocked again; then the forcing move gains only a tempo.",
+      "Lecture 150: five checks existed and four were dropped (no spice, pieces ran out, or the defender had two good replies)."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "The rook check on g2 opened two lines at once: the rook looked at g1 without the bishop in the way and also reached d1, a double liberation where two of our pieces gain a line from one move.",
+      "If the king went to h1, the weakness of the last move was used and the capture on f1 mated; if the bishop took on g2, the rook check on d1 forced a block and the capture mated with queen or rook.",
+      "Count the lines a move opens for several pieces, not only one."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Limit: a double liberation can open lines for the defender and the king may have a safe square; when one reply holds the check is a lost tempo.",
+      "Lecture 162: the rook capture on b2 was a check and freed b6 for the other rook (liberation spice).",
+      "The rook was attacked, so the only follow-up was the rook move to b6, a major threat: the rook takes on b2 with check.",
+      "If the knight moved, Rxb2+ won the queen; if the enemy took on b6, the queen check on b6 made a killer square and the bishop check on a4 brought more pieces in."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "More than one win existed and checks were the right priority; the bishop capture on b2 was a good second choice.",
+      "Limit: a sacrifice freeing a square can lose a whole rook when the follow-up fails and the freed square may be covered; count the replies.",
+      "Lecture 189: the bishop check on g5 was tried first but had no follow-up and the enemy queen could take it, so it was dropped; it did show a weak square, e7, and White wanted a piece that could reach it."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "The rook took the bishop on d6 with check, freeing the rook on a7 so the seventh rank and e7 were open to it: one piece moves, a second gets a new line.",
+      "The same check wins a piece when the king moves and mates when the king runs to the corner; a slower plan (Bc5, threatening g6) also won.",
+      "Limit: the enemy need not take; the pawn on c7 can take the rook on d6 and then there is no mate, so count both replies."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Lecture 204: two checks were on the board, the rook check on h8 and the queen capture on g6, which looked crazy at first; Rh8+ was dropped because the king took the rook and the follow-up gave nothing.",
+      "The queen capture on g6+ was the move: the king could not take the queen and both answers lost; the enemy pawn took the queen, and that pawn having moved, the white pawn on f6 could go to f7 with check."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "That pawn move was also liberation: the pawn left the diagonal so the bishop on e5 looked at h8, which became a killer square; Black had one reply (the queen taking on f7) and the rook came to h8 for mate.",
+      "Limit: the mate needs the enemy pawn to take on g6; if the enemy had another answer the queen would be lost for a pawn.",
+      "Lecture 229: there were no checks and no good captures apart from Rxg7, which gave no spice, so the major threats were listed."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "The queen check on h6 threatened mate in one but had a flaw: the enemy had a liberating move, the pawn move to f5, which opened enemy lines and helped the defence; a liberating move must be counted as a resource.",
+      "A better first move was the bishop move to f6: the same mate-in-one threat, but it fixed the f-pawn, so the liberation was gone; the rook had to defend g7 with Rg8, Qh6 followed and the mate was there.",
+      "The order mattered: shut down the liberating move first, then threaten mate."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it; the method above is what the lecture teaches.",
+      "Lecture 252: one check was on the board, the bishop check on g7 from h6; it nearly worked but had no clear follow-up, and the bishop capture on e8 was dropped for the same reason.",
+      "The rook capture on f5 was kept: it gave a rook, the pawn on g6 had to take, and the g-file opened; with the file open the bishop check on g7 worked."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "If the bishop took, h4 became weak (queen check on h4, block on h6, and mate); if the king went to h7, g6 was free and the queen mate on g6 came at once.",
+      "Limit: the bank record for puzzle id 735 holds a different board; the FEN of that id sits one record back, in puzzle 730, and the line mates there; Example 1 uses that position, and the report says the same."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Lecture 265: the knight check on f7 liberated the queen, giving access to h6, and created a killer common square on h6; the queen capture on f7 was another candidate with liberation potential but less clear.",
+      "After Nf7+ the queen checked on h6, the pawn advanced to f7 and the bishop joined in; Black could delay with Rg7 but the position was crushing; the pawn covered g8, so even a rook mate worked.",
+      "The liberation of the pawn and bishop along the diagonal was the key."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Limit: liberation fails when the freed piece has no square; if the pawn cannot advance or the bishop has no diagonal the check only spends a piece, and the quieter check is better.",
+      "Lecture 268: a threat on your queen is a reason to calculate, not to retreat: list your own forcing moves before defending.",
+      "A capture can liberate a piece (Rxb2 opens the b-file and the rook on b1 becomes active); a check can too (Qa2+ forces the rook to take on a2 and Rb1 mates)."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "The opponent's best defence may avoid mate and still leave a winning position (Qf8+ or Qc8+ avoids mate, yet Qc4 gives a Qf1 check).",
+      "Take the opponent's checks seriously: a check gaining nothing still belongs on your list and may change the picture; even when material up, calculate, because the attack on the king is stronger than the attack on the queen."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Limit: liberation fails when the opponent can take the piece without losing the game; if the capture does not force a recapture the piece stays blocked and the idea costs time, so the quiet defence or direct capture is better.",
+      "The second example shows the same trap from the other side: a forcing idea was missed because the plain capture was on the board.",
+      "Lecture 270: not every check is worth a line: rule out checks that create no exploitable weakness."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "A check dragging the king away can liberate a diagonal (Rh1+ forces Kxh1 and the h-file opens); the forced reply can liberate your piece (Rxh4 forces gxh4 and the diagonal opens for the bishop); the last check is mate (Bf4 on the opened diagonal).",
+      "Test both replies and count the opponent's best defence: the king may have one square that keeps the mate off."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Limit: a drag fails when the defender can stay and still cover the square; if the check does not force the defender to move the weakness is not real and the check only loses time.",
+      "Lecture 278: when the king is caged, a check that liberates a piece is stronger than a check that only attacks.",
+      "Nd2+ checks the king and liberates the rook on e1, which was blocked before; after Nd2+ it takes on e1 with mate; Qxe1+ is also mate, so the defender cannot choose."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "The weakness of the last move crept in (e1 left undefended), and covering the escape square e2 is part of the mate.",
+      "Limit: a liberation works only if the freed piece really mates; if the defender can cover the square or check first the piece stays blocked.",
+      "Lecture 280: priming: imagine the knight gone and the bishop would pin the piece on h6; a knight move can liberate a bishop across a whole diagonal."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Nf7+ fails because the rook takes (the pin is not enough); Nxg6+ actually liberates the h-file; after hxg6, Qh6+ forces Bh7 and Qxg7# mates because the bishop on g7 is pinned.",
+      "Limit: a liberation works only if the freed line really reaches the king; if the opponent can block or move the pinned piece the knight sacrifice only loses material."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Lecture 299: Ng3+ liberates access down the h-file to h1; the knight is pinned, so taking it loses the queen; Qh3+ is prioritised because it is near the king and cuts escape squares; after Qxg3+, Kh1, Rh4+ Nxh4 Qxe3 wins material.",
+      "A check liberating a file is stronger than a check only attacking; the opponent's queen is unprotected, so hitting it is a major threat.",
+      "Limit: a liberation works only if the freed file really reaches the king; if the opponent can block or move the king the check only spends time."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Lecture 307: Qxf7+ liberates the e-file; Rxf7+ Kh8 Ng6+ is crushing; a check liberating a file is very strong, the king is in a cage and the checks are forced; the opponent resigned.",
+      "Limit: it works only if the file really reaches the king; if the opponent can block or move the king the check only spends time."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Lecture 313: Qxh2+ liberates access along the h-file; a candidate killer common square (h4) is visible (bishop plus queen); after Kxh2 Rh6+ Kg3 Bh4+ Kh3 Bxf2++ mates, with Bf2 the final double check and the pawns controlling the escape square g2.",
+      "Liberation and killer common squares work together.",
+      "Limit: a liberation works only if the freed file really mates; if the opponent can block or move the king the check only spends time."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Lecture 317: Qxg7+ Rxg7 Rf8+ Rg8 Rfxg8+ mates; Qxg7+ liberates the f-file (access to f8) and Rf8+ is the follow-up.",
+      "Lecture 321: Qb8+ Rc8 Qd6+ Bxd6 Rd7# mates; Qb8+ liberates the diagonal (rook access to d7), a check liberating a piece is very strong, and Rd7# is the final blow.",
+      "Limit: it works only if the freed piece really mates; if the king can escape or block the check only spends time.",
+      "Lecture 327: Rg8+ Nxg8 (or Kxg8 2.Qxe8#) Qg7# mates; Rg8+ liberates the g-file and Kxg8 loses to Qxe8#."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "Lecture 328: Qxh7+ Kxh7 Rh2# mates; Qxh7+ liberates the h-file and Rh2# is the final blow.",
+      "Lecture 335: Ng3+ hxg3 Rh5+ mates (Black to play); Ng3+ liberates the h-file, Rh5+ is the final blow, and White has no good move.",
+      "Lecture 343: g3 is a quiet move that liberates the bishop and threatens mate in one; a quiet move can be stronger than a check, the king is in a cage and the threat is forced; a liberation can be silent."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "Limit: a quiet move works only if the threat is real; if the opponent can block or move the king the move only spends time.",
+      "Lecture 345: Kf2+ Qxb3 Ng5+ hxg5 Qh8# mates (Black to play); Kf2+ liberates the h-file and Ng5+ is the follow-up; White has no good move.",
+      "Lecture 353: f4 Bxf4 Nxf4 Qxf4 Qxf4 exf4 Bf8 (White to move, no good move); f4 liberates the f8 square and Bxf4 is the follow-up; a pawn move can be stronger than a check."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "Limit: a pawn move works only if the threat is real; if the opponent can block or move the king the move only spends time.",
+      "Lecture 354: Rf1 Nc7 (e3 Rxf6 Qa1+ Rf1+ Qf6 Qxf6+ Ke8 Qf8+) Rxf6 Qc1+ Rf1+ Qg5 Qxg5+ Ke8 Qe7+ wins; Rf1 is a major threat and Qe7+ is the final blow; a major threat can be stronger than a check.",
+      "Limit: a major threat works only if the opponent cannot defend; if the opponent can block or move the king the threat only spends time."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "Lecture 391: Nf5 (1...exf5 or Nxd7 Qh2+) wins; Nf5 is a major threat (mate in two) and Qh2+ is the follow-up.",
+      "Lecture 407: Rf2 Rg2 Rf1+ Rg1 Qe4++ mates (Black to play); Rf2 is a major threat, not a check, and Qe4++ is the final blow.",
+      "Lecture 410: Qg7+ Kxg7 Rfxf7+ Kh8 Rh7+ Kg8 Rbg7++ mates; Qg7+ is a check creating a weakness and Rbg7++ is the final blow; a check creating a weakness is very strong."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "Limit: it works only if the weakness is exploitable; if the opponent can cover the square or check first the check only spends time.",
+      "Lecture 423: Rd7+ Bxd7 Qe7+ Kg8 Qf7+ Kh8 Qxh7 mates; Rd7+ is a check creating a weakness and Qxh7 is the final blow."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,345 @@
+{
+ "id": "U187",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The pawns in front of the king are a fence",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The pawns in front of the king are its **wall** or **fence**.",
+      "When the wall falls, the king is open.",
+      "Pieces behind the pawns are worth less than the pawns in front of them.",
+      "The **bishop** is the tool: a sacrifice on h7 or g6 breaks the fence.",
+      "The fence keeps your pieces away until you **take it apart**."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Each pawn you remove opens a square next to his king.",
+      "The **first pawn is the door**: the pawn on g7 or h7 often falls first.",
+      "**Two pawns gone is often enough**: do not remove more than you need.",
+      "**Demolition** is the same idea: take the pawns away from his king and the pieces behind them come out.",
+      "**Broken pawns mean an exposed king**, especially on an empty diagonal."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A **combination needs a reason**: combinations do not come from nowhere.",
+      "The **king is the reason** here; his safety is the downside to use.",
+      "A king without cover is the **best detection pattern**, the clearest signal.",
+      "**Forcing moves** show the way; the king must answer them.",
+      "The **last move often weakens him**: look at the square the king left."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A **double check** forces him along; he cannot block two lines."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Greek gift and the sacrifice on h7 or h2",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The sacrifice on h7 or h2 is called the **Greek gift**.",
+      "The bishop gives himself on the pawn.",
+      "The queen follows with a check on the h-file.",
+      "The knight comes to g5 or g4 for the mate on h7 or h2.",
+      "The bishop can also go on g7 or g2: the same idea one square lower."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "On g7/g2, the bishop removes the pawn and the queen checks on the g-file.",
+      "The **rook comes last**: a rook lift to h6, h3 or g6 can give mate from the side while the queen holds the file.",
+      "The blow on f7 needs the **rook off f8**.",
+      "When the rook sits on e8, the piece on f7 cannot be taken, and the attack works.",
+      "A sacrifice **opens a file**: when the h-file or g-file opens, heavy pieces come in with checks and mate is near."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The first sacrifice opens a **file or diagonal** for the next piece.",
+      "That opening, not the pawn, is the prize.",
+      "The **queen follows the bishop**: she takes the square the bishop cleared.",
+      "A **rook lift finishes** what the bishop started: a third piece joins on the open file.",
+      "After the fence falls, the defender's own pawns become his **prison** and block the squares he needs."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "**Give the queen check first**: the queen takes squares away from the king.",
+      "After the queen check, the last piece joins with a check, so the enemy has fewer replies."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Forcing play: checks, double checks, clearance",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The attack continues while **every move is forcing**.",
+      "One free move for him and the sacrifice was unsound.",
+      "Once a square is open, the **checks come after** and are forcing; his king has no road.",
+      "**Double checks win time**: a double check gives him one answer only, so you do not lose a move.",
+      "When the fence is gone, the king has nowhere to go: every square is covered or blocked."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Bxh6 first**: one check removes the pawn and opens the h-file.",
+      "A piece that blocks your queen must move; that is **clearance**.",
+      "The queen comes with check to g5 or h5 and the king must move again.",
+      "Each move is forcing — check, check, check — so his defence never gets a turn.",
+      "The final check comes from inside: the piece that entered through the hole gives mate."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A combination can mix **demolition, clearance and battery** together."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Paying for the attack",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The hat has a **price tag**: count pawns and pieces, not comfort.",
+      "The opening can be the hat: a slow build that aims at the king from move one.",
+      "**Tear the shields down first**: h7, then g6.",
+      "No immediate mate is needed: pressure plus a second front wins.",
+      "**Count the compensation out loud**."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Keep paying while his king is still exposed."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Procedure",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Find the weakest pawn around the enemy king.",
+      "Count the pieces that can attack that square.",
+      "Take the pawn with the piece that gives check.",
+      "Follow with the queen check and keep the king in the corner.",
+      "Bring the last piece in with a check."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Check that the enemy king cannot reach the centre.",
+      "List his king's pawns and their guards.",
+      "Find the sacrifice that removes one pawn.",
+      "Open the second square if you must.",
+      "Mate with checks that he must answer."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Take the pawn in front of his king.",
+      "Clear the piece that blocks your queen.",
+      "Give checks that take squares from him.",
+      "Mate from the square the pawn used to hold.",
+      "Note the holes in his pawn cover."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Find a check that takes another square.",
+      "Drive his king with a double check.",
+      "Mate on the square that stays open."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Tips",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "A king without its h-pawn is open on the whole h-file.",
+      "A sacrifice with check is safe.",
+      "A sacrifice without check needs a mate in view.",
+      "When the king must recapture, the rook joins on the h-file.",
+      "If the enemy declines the sacrifice, the pawn is gone anyway."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Bring the last piece with a check, never with a quiet move.",
+      "The first sacrifice often wins; look for the second one at once.",
+      "Look at the pawns in front of his king.",
+      "Take the pawn that opens the most squares.",
+      "Use double checks to keep the attack moving."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Start with the pawn in front of his king.",
+      "Move your own piece out of your queen's way.",
+      "Keep every move a check.",
+      "Look at the pawns around his king first.",
+      "Check every check, even the ones that look slow."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Keep the king moving; do not let him settle."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When to use it",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "When the enemy king has castled short and one pawn guards the other.",
+      "When a queen and a knight can reach g5 or g4.",
+      "When a rook can reach the h-file with a check.",
+      "When his king has h7, g7 and h6 in front of it, look at Bxh7+.",
+      "When a sacrifice opens a diagonal, look at the queen next."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "When a file opens, bring the rook up before you finish.",
+      "When the attack stops being forcing, stop the attack.",
+      "When his king has castled and his pawns cannot move.",
+      "When a rook can reach the g-file.",
+      "When a double check is ready."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "When his pieces are far from his king.",
+      "When his king has castled and no pawn can guard h6.",
+      "When your queen and bishop work on the same side.",
+      "When his pieces cannot reach his king in time.",
+      "When a **battery** can follow the demolition."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "When his pawns have moved near the king.",
+      "When his king has no air.",
+      "When you have two attackers near him.",
+      "When his pieces are far from the defence.",
+      "Before the first knight move of a sacrifice, say how many pawns it is worth and which pawn will be nailed down."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "If no pawn is fixed, you are buying a memory, not a king attack.",
+      "Strip the pawns in front of the king in a fixed order: pawn, second pawn, then the piece that defends the file.",
+      "When your own king is exposed but his is worse, do not defend: keep the queen on a multi-purpose square and let the mate decide.",
+      "In the endgame, the rook goes for the defender of the lights and the h-pawn runs.",
+      "The rook and pawn ending should be winning on the bank balance."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "This is the most expensive family: you give a piece or a rook for one pawn.",
+      "If the queen, a rook and one more piece are not near the enemy king, the sacrifice just loses material.",
+      "Count the attackers first, and count the defenders around the king too.",
+      "Do not open the king's position when your own king is the more open one.",
+      "When the first sacrifice works, do not stop: the second sacrifice often finishes the job."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "The bishop sacrifice on h7 loses when the king can walk to a square your pieces do not cover.",
+      "That attack works because the queen and the rook arrive with checks.",
+      "Removing the fence costs material; if the checks do not follow, the sacrifice is only a loss of a piece.",
+      "A demolition that starts with a piece given for one pawn is only good when the checks continue; count them before you begin.",
+      "An exposed king with no attacker near him is only a picture; you need pieces to punish him."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "**Icy winds** are expensive, and the rule applies twice.",
+      "A rook-down attack was winning only because every other file worked: the c-file, the e-file and the g-pawn.",
+      "With one less pawn, or with the black king on f8 instead of e7, the same attack would be no more than a draw.",
+      "Another plan needed the h-pawn and needed 18.e5.",
+      "Inaccuracies such as 13.e4 and 15...Qa5 show how easily the same idea drifts into nothing."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

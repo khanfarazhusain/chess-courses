@@ -1,0 +1,428 @@
+{
+ "id": "U157",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "When a trade is right",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Exchanging for the sake of exchanging weakens you; a trade is right only when it buys one of these six things.",
+      "He has the **initiative**: trading takes the pressure off and evens the game.",
+      "You are cramped: every trade gives your pieces squares to breathe in; trades are the simplest way to fix a cramped position — they cost nothing and they buy squares.",
+      "It damages his pawn structure: isolated, doubled or backward pawns are a permanent gain."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "You are ahead in material: simplify; fewer pieces means fewer chances for him and an easier conversion.",
+      "A material edge grows as pieces come off: one piece up in four against three is decisive; the same piece up in ten against nine barely shows; if you are ahead, every trade makes the edge bigger.",
+      "When ahead, trade pieces for pieces with your pawns kept intact; when behind, do the opposite.",
+      "Your passive piece for his active one: you improve, he declines."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "It takes his best piece off the board: the piece doing the most work is the one worth exchanging; his strongest asset gone weakens everything around it.",
+      "It reaches a better endgame: the trade is the door into the ending you want.",
+      "It removes a key defender: the piece holding his king together is worth more than its value; removing a defender is the beginning of most attacks — count the defenders of the square you are aiming at, then trade one off."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**Developing capture**: of two recaptures choose the one that develops a piece or opens a rook file.",
+      "Trade on your terms: never make the trade that wakes his passive piece.",
+      "Never trade good for bad, never trade away the piece that is doing the work.",
+      "Before every capture-or-trade, name the benefit out loud: “this frees my bishop”, “this leaves him with an isolated pawn”, “this is one fewer defender of g7”; if you cannot name it, do not trade."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The removal test: take both pieces off the board in your head and look at what is left — whose pieces improve, which squares change hands? That is the position you are actually choosing.",
+      "Limit: “trade when cramped” has an exception — with less space you may need your pieces, and trading the wrong one (the last defender of a weak pawn) makes it worse.",
+      "Simplifying is not automatic when ahead: if the extra material is a pawn, more pieces are usually better than fewer."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The technique of simplification",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The technique is **picture-first**: before you trade, see the board with the pieces removed; if the picture is winning, the trades are good; if it is a draw, they are not.",
+      "Before the last trade, look into the ending: calculate the position the trade creates, and skip the trade if the picture is a **fortress**, opposite-coloured bishops or a wrong rook pawn.",
+      "The endgame you enter is the endgame you have to win; that includes the last pair of rooks or the last minor pair — once they come off, the ending is the game."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The central rule: a piece up, trade pieces and keep pawns; the extra piece needs targets, and the pawns are the targets — and the pawns are what can still become queens.",
+      "Two pawns up: trade everything, pawns included; the extra pawns then walk; the lecture simplifies three times over and each time the win gets easier.",
+      "Trade pawns when behind, pieces when ahead, nothing when attacking."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Ask the two questions in order: what is the material count, and what is my king's safety? The count decides whether to trade, the king decides when.",
+      "Never simplify with your king open: before any exchange, check the king, the back rank and the open files — a safe king first, active pieces second, simplification third.",
+      "Each trade must pass one test: am I giving a stable piece for a worse one? Trading the knight that sits unchallengeable on d5 for his bad bishop is the model of a good exchange."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Trade the pieces he needs for counterplay — his active rook, his good bishop — and keep the ones that have nothing to do.",
+      "Look for mate before the endgame: if his king is exposed in the middlegame, the win is there; the lecture turns a “simplify” position into a mating attack and says so plainly.",
+      "When you are winning, do not hurry: improve the rook, double on the open file, then take the pawn; the lecture prefers the developing move to the greedy one twice."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The **poisoned pawn**: a loose pawn offered while your rook is the only guard of your back rank is bait, not profit; take it and the queen arrives.",
+      "The poisoned pawn has a price in tempos: if taking it costs three or more developing moves while your king is uncastled, it is not a pawn, it is his attack; two tempos is a bargain, three is a decision.",
+      "If the trades are bad, improve instead: the answer to a bad exchange is not another exchange, it is the best square for the worst piece."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "When you are losing, the rule reverses: keep pieces on, keep the position complicated, avoid the simplification he wants.",
+      "Limit: simplification is a technique, not a reflex; trading into a drawn king and pawn endgame from a winning position is the commonest way to throw a game away.",
+      "“Trade pieces” fails when the piece you keep is the one that cannot move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Principle G36: material advantage, exchange pieces; material down, exchange pawns",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "With a material advantage, exchange pieces and keep the pawns; when you are down material, the reverse: exchange pawns.",
+      "Your advantage is a **percentage**: start with about 40 points of army (2 rooks 10 + queen 9 + 4 minor pieces 12 + 8 pawns, roughly) and one extra pawn is 2.5% — that is why gambits work, and why activity and an attack can compensate for a pawn."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Take the pieces off and the same pawn is 100% of what is left, and a pawn ending with an extra pawn is an easy technical win: the king walks, the extra pawn promotes, done.",
+      "The fewer men on the board, the bigger the advantage — so trading pieces is how a small advantage is converted into a winning one."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "If you are the one pawn down: trade pawns; strip the board of pawns and the opponent's extra pawn is alone; one minor piece can often stop it, or be given for it, and the result is a draw; fewer pawns = fewer things to lose with.",
+      "A pawn (or more) up: trade pieces, especially queens; avoid pawn trades; steer for a pawn ending where your king and the extra pawn decide it.",
+      "Before every trade ask “does this help me or help him?”."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A pawn down: trade pawns, keep pieces, and look for activity, counterplay or an opposite-coloured-bishop **fortress**.",
+      "Limit: opposite-coloured bishops — the defender trades the other pieces to reach the pure-bishop draw; this is the opposite of the rule, and the exception written into it.",
+      "Before converting to a pawn ending, check that it is actually winning: all pawns on one wing, an extra pawn that cannot create a passer, or a good defending king can turn the “easy win” into a draw."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "If keeping one specific piece (not trading the last rook, say) is what makes the pawn ending work, keeping it beats the general “trade pieces” advice."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Simplification as a tactic in service of the plan",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "**Simplification** is a tactic in service of the plan: you make the position simple on purpose.",
+      "Simplify what is complex: the winning move is often the one that ends the calculation.",
+      "A breakthrough is also a simplification: one move and the rest of the position is decided.",
+      "The **pawn majority** is the prize: simple positions let the majority work; when your majority is healthy, go to the ending."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The winning side wants fewer pieces: fewer pieces mean fewer chances for him and fewer mistakes for you; when you are winning, trade pieces.",
+      "The losing side wants more pieces: keep the tension and keep the complications; when you are losing, keep the tension and avoid every trade.",
+      "The opposite advice holds for the losing side: he must avoid the trades that you want.",
+      "The risk sits in the complications: every piece you keep is a new chance for him."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Trade into a won ending: the endgame you know is better than the attack you must calculate; head for the ending you understand.",
+      "Trade into a known win: the simpler the position, the less there is to go wrong; the table knows the ending — simple endings have been solved, and you can walk into them; when the ending is a table win, go there.",
+      "When you are a piece up, give pieces back for a won ending; when you are a piece up, trade into an easy ending."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "When his king is weak and yours is not, trade queens; when his attack needs pieces, take the pieces off; when the trade keeps his chances alive, do not trade.",
+      "Take the hassle out: a simple win is worth more than a beautiful one.",
+      "A win is a win: do not spend an hour for the fastest mate; the number of moves does not change the score; take the win you can see, not the one you must find.",
+      "Ask what can go wrong after this trade: usually nothing; when you are ahead, count the trades."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Procedure: count the material and the pawn structure; find the trade that keeps your advantage; check that the ending is won — a known win; play the simple move, not the clever one; play it and stop calculating.",
+      "Limit: simplification can throw away a win; trade only into a position you know how to win.",
+      "A trade that turns a won game into a drawn ending is not simplification; check the ending before you make it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Trading when ahead in material",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "When you are ahead in material, every equal trade helps you and hurts him; trade pieces, and keep the pawns on the board.",
+      "Count the material before you simplify; a trade is good only when the count is in your favor.",
+      "Trade the pieces that can fight back: the opponent's active rook, his bishop on the good color and his attacking queen go first; the passive piece may stay.",
+      "Name the piece that creates his counterplay; offer the trade of that piece, or force it with a check."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "When you win a piece, look for the trade that removes his last attacking piece before you look for a mate.",
+      "Trade into an endgame you know how to win, not into the one that looks simple; a known win is worth more than a small advantage.",
+      "Do not trade into a draw: opposite-color bishops with few pawns, a lone rook against a rook with no passed pawn, or a pawn ending without the opposition; refuse a trade that leaves you with the wrong pieces, even when it is equal."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Opposite-color bishops are attacking pieces in the middlegame and drawing pieces in the endgame: use them while the queens are on the board; refuse them when you must win.",
+      "Keep the pawn structure healthy; do not give a pawn away when your own plan is to trade into a pawn endgame.",
+      "Keep one pawn group healthy and mobile: that is the future passed pawn; push the passed pawn before you collect more material.",
+      "When he offers a queen trade and you are a pawn up, take it and enter room three (the won ending)."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "When the endgame looks drawish, keep the rooks on and push the passed pawn instead.",
+      "A passive opponent is a success even when no pawn falls: when his pieces must defend, he cannot attack, and the pawn falls later; do not rush — you do not need to win in five moves.",
+      "In an endgame with one pawn up, the king is the strongest piece you own.",
+      "Two rooks trade well for two rooks only when the file is not his.",
+      "A bishop and a knight win against two knights when the pawns are on both wings."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Limit: simplification throws away a positional advantage; when your advantage is space and activity rather than material, trades give the defender relief.",
+      "An equal trade can be a blunder when your only winning asset, a good bishop against a bad one, is the piece you trade off."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Keep the queens on: a game",
+   "pts": [
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "At move 14 White chose between 14.Qh4, keeping the queens on and going after the f7 and c5 pawns, and 14.Qxe7, the trade Black wanted and the move a computer plays first.",
+      "The criterion is a count of the weaknesses that survive a queen trade: if his pawns and his king are the targets, the queen is the piece that attacks them, and trading her removes the attack rather than the weakness."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Name what the queen is attacking: at move 14 the queen on h4 hit f7, and once Black played 14...f6 the pawn on c5 and the pawn on d5 had no bearing pawns and no way to advance.",
+      "Count the weaknesses the trade would leave unattacked: in the game Black never got the trade; his f-pawn had to go to f6 and his g-pawn to g6 to keep the king covered, and both moves took squares from his own pieces.",
+      "Judge a queen trade by the position after it: count his pawn weaknesses against yours, not the material, which does not change."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "The queen is the piece that keeps them fixed: no Black pawn moved on the queenside until 17...c4, which was a concession — it gave White the d4 square for the queen and the knight.",
+      "When his pawns cannot advance, count the squares your queen covers that no other piece of yours covers, and do not trade her while the count is above zero.",
+      "When he offers the trade, look for the move that keeps the queens on and gains a square; a queen on the fourth rank is worth more than a queen in the box."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "The squares come in order: 15.Bd3 g6 16.O-O Nd7 17.Rfe1 c4 18.Bc2 Nc5 19.Qd4 Rfd8 20.Rb1 Ne6 21.Qc3 — the queen used d4 and c3, the bishop used c2, the rooks used f1 and b1, and no pawn of Black's had moved forward.",
+      "The exchange that is worth making is the one you choose: 27.h4 f4 28.Rxf4 Qxc3 29.bxc3 — here White took the pawn on f4 with the rook and let the queens come off, because the pawn on f4 was the piece attacking him and the ending was won."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Take the trade when the pawn you are removing was the one attacking you, and check the resulting ending for the pawn count first.",
+      "The count at the end: 30.h5 gxh5 31.Rc1 and 38.Rxd5 left Black with two rooks and a bishop against two rooks and a bishop, two pawns down, and the c-pawn could not be saved."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Limit: the trade is right when your own king is the weaker one; if his queen has more squares round your king than yours has round his, the trade removes his attack and leaves the pawn structure equal, and refusing it is the error; count the checks he has before you refuse."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Winawer: a bishop without a counterpart",
+   "pts": [
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "In the Winawer Black gives the dark bishop for the c3 knight; White keeps a bishop without a counterpart, and the plan is to make it harmless.",
+      "9.Qd2 avoids the...Qa4 plan, so Black closes the position with 9...c4 and puts the queen on a4 anyway; 9...c4 and 10...Qa4 keep the c1 bishop shut in; the bishop on c1 has no target.",
+      "Name the piece he has no answer for; take its squares with pawns and with the queen.",
+      "Use it when you have given up a bishop and his pair has no target, and when his pawns stand on light squares."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Black's own target is the f5 square: 13...Nf5 and 18...Nf5 put the knight there, and the pawns on e6 and g6 hold it; they use the square the c4 pawn made; put your knight on the square his pawns cannot cover.",
+      "A forcing move can help him: the lecture calls 18.Rxg4 an inaccuracy, because the trade gives Black the f5 square and an easy game; do not take when the trade gives him a good square."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "The a file is the second front: 27.axb6 opens it, and the lecture calls that the mistake that made the game equal — the a file then belongs to Black.",
+      "Open a second file and put both rooks on it; use it when his rooks are tied to the defence of one piece.",
+      "Rooks on the back rank finish the plan: 39...Rg1 and 40...Raa1 make a mate in two (40...Raa1 threatens mate in two)."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Limit: closing the position is a plan only while your knight holds f5; if he plays g4 and takes the square first, the closed position helps him, and the bishop without a counterpart becomes the strongest piece on the board."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Trading the light bishop: development lead and the f5 break",
+   "pts": [
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "Black plays...b6 and...Ba6 to trade the light bishop, but White has a lead in development and the trade takes time.",
+      "Count his developing moves and the time his trade costs; use it when his trade costs time and your pieces are ready.",
+      "6.Ne2 is the key (6.Ne2 prepares f4 and f5 in one move): White keeps the knight off f3 so that f4 and f5 come with one move; place your knight so the pawn break needs one move; use it when your knight can support a pawn break."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "10.f4 and 11.exf6 open the f file; the f5 break is the downside of Black's plan; open the file with the break.",
+      "23.f5 liquidates the backward pawn and makes it more exploitable; the lecture calls this the paradox; liquidate the backward pawn to make it weaker; use it when his backward pawn stands in front of your bishop.",
+      "26.Ne5 and 27.Bxe5 leave White with a dark bishop without a counterpart, pointing at g7."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "32.Re8+ and 33.Ne7+ cash out; 41.Rf8 mates (41.Rf8 is mate); cash out with checks when the bishop points at the king.",
+      "Limit: the break is good only when the pawns can follow it; if his bishop reaches a6 and the trade is done before your f-pawn moves, the open file helps him, and the plan has no target."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Giving the dark bishop for doubled pawns: a French Winawer game",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "2.e4 2...d5 3...Bb4 4.e5 and 5...Bxc3+ 6...Ne7 give the dark bishop for the doubled pawns: give the bishop to double his pawns.",
+      "7.Qg4 7...cxd4 8.cxd4 8...Qc7 was useful for Black, and 9.Qd1 9...Qc3+ hurt White; 9...Qc3+ wins after 10.Bd2.",
+      "Keep his king in the centre with checks; use it when his king cannot castle and his bishop is bad.",
+      "9.Qd1 was already bad, and 10.Bd2 10...Qxd4 11.Nf3 11...Qe4+ 12.Be3 12...Nf5 win a pawn.",
+      "Tie his pieces to the e5 pawn; use it when his e5 pawn needs two pieces to guard it."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "13.Bb5+ 13...Bd7 14.Qd3 14...Nxe3 15.fxe3 and 16...Bxb5 simplify into a won ending.",
+      "19.Qa4 19...Qc4 20.Qxc4 20...dxc4 21...Ke7 give Black the queen side majority; 19...Qc4 forces the trade into a won ending; trade queens when the ending favors you.",
+      "25...h6 29...a5 32...Nc6 and 33...Kf8 tie White down while the pawns roll; run the queen side majority while his king is busy; use it when the queen side majority can run.",
+      "39...Rf1+ 40...Rxf2+ and 41...b3 win the knight, and White resigned (41...b3 wins the knight on f2)."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Limit: the trade of the dark bishop is good only while his king stays in the centre; if he can castle and play f6, the doubled pawns are a weakness and the bishop pair is his."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

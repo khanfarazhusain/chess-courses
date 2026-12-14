@@ -1,0 +1,530 @@
+{
+ "id": "U227",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Doubled pawns, the open a-file and the d3 break",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "His doubled pawns are his problem; yours can be resource.",
+      "Trading one pawn gives target on file; **doubling his pawns not always goal, target is**.",
+      "Count pawns on each wing before you trade anything.",
+      "**Open file where his pawn weakest:** b5 then a4 open a-file, undoubling worth it because a7 becomes weak.",
+      "A **three against two majority can be held** on one wing, while majority on other wing makes passed pawn; other wing decides."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**King is fighting piece:** Kc5 and Kd4 take squares, prepare break; king on c5 worth rook here.",
+      "Take wing squares with king.",
+      "**Break is d3:** break when his king far; makes passed pawn his king cannot reach, that pawn decides game.",
+      "Opponent must keep rook back all time, and that loses game.",
+      "**Put rook on seventh rank and queen;** rook on seventh is tie on his king."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Use:** you can undouble his pawns for target — consider it.",
+      "**Use:** his pawns on wing — open file there.",
+      "**Use:** you want break — put king on fourth rank first.",
+      "**Use (defence):** keep rook on seventh rank.",
+      "**Limit:** undoubling wrong when target does not appear."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Here a7 weak because his rook had to defend it; with rook active elsewhere same trade only repairs structure for free."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook ending: protected h-pawn, pawn on g4 and the Rook g2 mate",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Protected passed pawn on h-file and pawn on g4 are big endgame asset;** here Black had both.",
+      "Note passed pawn and pawn that supports it; trade into rook ending that keeps them.",
+      "Trade rooks when pawn ending won; Black gave up one rook pair at once.",
+      "Danger is his check on third rank and undermining of h3: **stop it with f6 before anything else**.",
+      "Stop his checks with pawn move; check on third must be stopped before it starts."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "His rook checks: give king square with pawn move.",
+      "**Do not let his rook get behind your pawns:** that is one idea that saves him.",
+      "You defend: get rook behind his pawns.",
+      "When chance comes, **take on g4 with pawn**; take with pawn, not rook, when you want passed pawn.",
+      "Take pawn that blocks your second passed pawn."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Two connected passed pawns on h/g-files win, or mate; worth rook.**",
+      "**Rg2 makes both:** pawns advance, rook covers escape squares; push both pawns, use rook for mate.",
+      "**King covers escape squares better than pawns do.**",
+      "**Use:** passed pawn on h-file — keep g-pawn beside it.",
+      "**Limit:** plan needs king near."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "If black king far from pawns, checks and passed pawn on other wing can save defender.",
+      "Here king stood on g6 or h6 in every line."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Bishop ending with a distant majority: the king to the centre",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "With pawn majority far from kings, **king must go to centre first:** whole plan.",
+      "Take centre with king; distant majority, king to centre.",
+      "**Ke2 comes with tempo,** because it hits bishop: every king move should do job.",
+      "Use bishop to hit pawn so king moves with tempo; you can hit bishop with king, do it, saves move.",
+      "**Ke2 and Kd5 are two squares of plan.**"
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Kd5 is key square:** cuts off black king, stays flexible; from d5 king can go to either wing; that is its value.",
+      "**Fix his pawns with yours before you take pawn:** fix his pawns with majority.",
+      "B4 and b5 win a-file.",
+      "**Freeze his passed pawn with one pawn and bishop.**",
+      "Bishop+pawn can freeze king; pawn+bishop make wall his king cannot cross."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "His pawn can run: freeze it with bishop+pawn.",
+      "**Take pawn that would free his king before you queen,** take his pawn before you touch your passed pawn.",
+      "One move of greed turns win into draw; take pawn, then queen in safety.",
+      "You are about to queen: check his last pawn first.",
+      "**Limit:** king walk fails if his pawns faster on other wing."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Here his pawn on g4 frozen, why White could spend moves on king.",
+      "With two running pawns, king must stay home."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Bishop against knight: walk the king in, make a passed pawn",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**Activate king first: Kd2 came before anything else,** even when knight could take pawn.",
+      "Activate king before take pawns; king strongest piece in ending; bishop vs knight, walk king in first.",
+      "**Offer pawn to walk in:** g3 pawn offered to bring king to e3 then f4.",
+      "Offer pawn if it buys squares for king.",
+      "**Passed pawn is plan:** Bd3 played to create one, made with pawn break."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "G-pawn then tied down knight+king; passed pawn ties down knight+king at once.",
+      "You can make passed pawn: do it before take material.",
+      "**Bishop holds squares in front of passed pawn:** pawns on dark squares, bishop on light squares elegant part.",
+      "Put pawns on opposite colour to bishop.",
+      "**Undermine pawn chain at its base:** a5 hit b6, weakened c5."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Undermine base, not head, of pawn chain; his chain long, hit base.",
+      "**Respect knight:** every capture checked for fork first.",
+      "Do not take pawn that lets knight fork you; capture gives check on king, play another move.",
+      "**Limit:** bishop not always better.",
+      "Win needed mistake from Black: Nf5 greedy let passed pawn appear."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "With Ne4 ending even."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Knight against bishop: connected passed pawns on the queen side and the last hurdle",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "**Take pawn that makes passed pawn: b2 best move,** won piece or pawn.",
+      "**Do not grab:** Nc5 looks free, but fork on f3 worse for White, so knight stayed.",
+      "Capture looks free, check fork first.",
+      "**Two connected passed pawns on queenside are base for win:** Nxb2 gave exactly that.",
+      "Make two connected passed pawns, you can, do it; two connected passed pawns beat bishop on one wing."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**Knight better than bishop here,** because bishop held by own pawns; bishop behind own pawns is bad bishop.",
+      "**Keep knight on square that stops counterplay.**",
+      "**Take pawn that removes blockade: Nxd5 only move for advantage.**",
+      "**Trade into king+pawn ending you win.**",
+      "**Precision at last hurdle:** wrong king route lets bishop take on b3 with check and draw."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Choose king route that stays off bishop diagonals; on way to queening square stay off bishop colour.",
+      "Your king walks to queening square: choose side away from bishop.",
+      "**Queen, and meet check.**",
+      "**Knight can draw by giving itself for last pawn:** he has one pawn left, watch piece sacrifice.",
+      "**Limit:** even great player missed fastest win."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Lecture shows f6 was winning move, Capablanca's Kd4 allowed draw Black did not find.",
+      "Lesson is precision, not memory."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Capablanca's rook on the seventh and the criminal h4 pawn",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Rb2 invited trade,** Capablanca took it: rook on seventh worth more than pawns.",
+      "**Pawns are like criminals** (Nimzowitsch): keep them under lock/key; in endgame criminality grows.",
+      "Passed pawn is criminal: lock it up or free it.",
+      "**Find pawn that can become passed:** h4 pawn dangerous, every tactic turned on that pawn.",
+      "His pawn can become passed: watch every tactic on it."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "**Fix his pawns with one of yours;** you can fix his pawns with b6, do it.",
+      "Pawns move forward, committed pawn is fixed target.",
+      "Do not commit pawn you cannot dissolve: f3 mistake, g3 would have dissolved pawn, left even position.",
+      "**Knight on e2 big mistake when king must watch pawn:** Nd3-e3 took king too far away.",
+      "Keep king near dangerous pawn; king must stay near pawn that runs."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Your king far from his passed pawn: bring it back.",
+      "**Nf4 check and Nxg2 broke pawn through;** piece for one pawn enough.",
+      "Give piece for last pawn if it queens; knight sacrifices work when passed pawn queens.",
+      "Your knight can reach f4 with check: look at sacrifice.",
+      "**Limit:** pawn sacrifice not free."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "If Black refuses Nxg2 win slower: knight checks, pawn goes to h2, only then win arrives.",
+      "Calculation decides, not sacrifice."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two connected passed pawns beat knight and bishop: Bishop takes d7 and Rook d8",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Middlegame tactic gave White **two connected passed pawns:** that is why ending won.",
+      "**Take on d7 for two connected passed pawns.**",
+      "**Bxd7 at once better than Rc1:** knight takes back, pawns do work.",
+      "**Threat is Rd8:** make threat Rd8, he must answer before anything else; his pieces must hold pawns.",
+      "Rook on eighth beats blockade."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "**Two connected passed pawns beat knight+bishop:** stronger than knight+bishop; they take squares and time.",
+      "He can take pawns, does not matter: rook then starts taking pawns on other wing.",
+      "Losing passed pawns for two of his pawns still win; he stops pawns, switch to other wing.",
+      "**Do not hurry pawns:** be careful of rook first, then push.",
+      "Push pawns only when rook safe; watch rook before push pawn."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "**March extra pawns.**",
+      "You can win two connected passed pawns: do it, even at cost.",
+      "You have three extra pawns: trade pieces, not pawns.",
+      "**Limit:** ending easy only because middlegame tactic came first.",
+      "Same ending without two connected passed pawns would be draw, both sides have work."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Isolated queen pawn, backward pawn and the b5 break",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "**Take on d2:** bishop capture wins d4 pawn; isolated queen pawn sign of good ending.",
+      "Isolated queen pawn is target in every ending; take towards weak pawn.",
+      "He has isolated pawn: trade pieces, not pawns.",
+      "In ending **backward pawn not weakness:** can be hero, because pawn break makes passed pawn.",
+      "Backward pawn strong when break ready."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "**b5 was break:** two pawns then hold three, a-pawn becomes candidate.",
+      "Two pawns can hold three, gives majority elsewhere; fix his pawn majority with one of yours.",
+      "Play pawn break that makes passed pawn; your pawn can break with b5, prepare it with rook.",
+      "**Put pawns on light squares, away from his bishop;** keeps safe.",
+      "His bishop on dark squares, keep pawns light."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "**Nb4 then Nd3 hits two things at once:** central knight does that.",
+      "Knight in centre attacks two pawns at once; put knight in centre, where it forks.",
+      "**Keep passed a-pawn:** do not trade it for d4 pawn, even when trade looks equal.",
+      "Keep passed pawn, take other pawns later; you have passed pawn+knight, do not trade pawn.",
+      "**Limit:** win not automatic."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "After Nc6 position still only better for Black, White can resist with Be3 and Re1.",
+      "Passed pawn needs king near it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and knight ending: two pawns hold three and the exchange sacrifice",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "**Simplify when ending yours:** trade into ending you want.",
+      "**Rxd2 check starts rook+knight vs rook+knight** favourable to Black.",
+      "**Suppress his pawn majority with fewer pawns:** two pawns hold three, leaves majority on your side, wins other wing.",
+      "His majority on one wing: hold it with fewer pawns; suppress majority with two pawns.",
+      "Frozen majority of his not majority at all; pawns cannot move, ignore them."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "**a5 is that move:** without it position even.",
+      "**Rd7 accurate follow-up:** supports knight arrival on d3.",
+      "Support knight square with rook; your knight can reach d3, support it with rook.",
+      "**Knight on d3 is octopus:** attacks every direction, forks, attacking b2, f2, f4 at once.",
+      "**Exchange sacrifice correct when pawn majority makes two connected passed pawns.**"
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Give exchange for two connected passed pawns; pawn majorities decide exchange sacrifices.",
+      "You can win two connected passed pawns: give exchange.",
+      "**Limit:** simplifications must come in right order.",
+      "Rd7 first, knight next; exchange sacrifice only good once pawns ready to run."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and knight ending: torturing the isolated queen pawn",
+   "pts": [
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "**His isolated queen pawn is weakness:** after rooks off, only target.",
+      "Isolated pawn target for whole ending, keep under attack.",
+      "**Make second target, not third piece:** two targets beat one.",
+      "Make second target on wing; you can probe second pawn, do it.",
+      "**Pawn takes b3 is better than a3,** because a3 gives your king no way in."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "**Ask for pawn break early:** break here e5, makes passed d-pawn.",
+      "Find pawn break that makes passed pawn; pawn break makes passed pawn, prepare king first.",
+      "King walks to break before break played; improve king towards break.",
+      "**Probe with rook, then improve king; torture pawns, do not simplify.**",
+      "Probe with rook, keep pieces passive."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "**Do not take bait: Rxb2 loses knight to Nd3 check,** win gone.",
+      "Tactic stranding knight not tactic.",
+      "**Push his king away before take pawn,** so knight not stranded; take pawn with king near it.",
+      "**Limit:** position already bad for White, so plan easy to carry out.",
+      "With king active, pawns connected, same probe gives only small edge."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Queen ending to rook and bishop: simplify with the majority",
+   "pts": [
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "**Simplify when you have majority:** Qxe4 strongest, because each piece left is work you must do.",
+      "Trade queens when ending clear; offered queen trade, take it if majority better.",
+      "Every piece on board is another chance to go wrong.",
+      "**Do not keep queens to stay active:** keeping queens makes conversion gamble, not plan.",
+      "**Rd1 check strong:** black rook comes to seventh, white pieces have no squares."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Take seventh rank with rook; rook can reach seventh, send it there.",
+      "**Push majority with a5 and b4:** break comes when pieces tied down.",
+      "Push majority queenside; queenside majority plan, not hope.",
+      "His pieces must defend pawns: probe with rook.",
+      "**Use hook squares, not only pawn:** c2 square wins material before pawn queens."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Pawn on a5 gives rook b6 and c2 squares; pick hook square your pawns give rook.",
+      "Win material before you queen.",
+      "**Play move that wins material:** pawn break can wait one move when piece falls.",
+      "Free piece beats fast pawn; you can win piece, do it before push.",
+      "**Limit:** opponent played on piece down many moves, mate only later."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Simplification made win shorter, not automatic: rook+bishop still build net."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Connected passed pawns: Bishop takes a6, the Tarrasch rule",
+   "pts": [
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "**Look for two connected passed pawns:** pawn on b7 only stopper, can be removed.",
+      "Find pawn that stops connected passed pawns; connected passed pawns need one stopper removed.",
+      "Your pawns blocked by one pawn: undermine it.",
+      "**Bxa6 undermines stopper:** move that makes dream real; attack it with bishop.",
+      "Bishop sacrifice for two connected passed pawns usually right."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "**He should refuse bishop:** taking it gives pawns free road.",
+      "**Trade rooks first:** trade one pair rooks to simplify; you can simplify with check, do it.",
+      "**Rxf8 check comes before pawns move.**",
+      "**Apply Tarrasch rule:** your rook goes behind passed pawns, his rook cannot.",
+      "Rooks belong behind passed pawns, yours and his."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "Your pawns reach sixth/seventh: keep rook behind them.",
+      "**Pawns win material:** d7 after knight gone wins game.",
+      "Rook behind pawn on seventh wins pieces; push, win material blocking them.",
+      "He defends with rook: take defender.",
+      "**Limit:** Black had good defence: Rxf1 then Re3, giving back pawn to reach position where White only small edge."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "He chose to take bishop, lost at once."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

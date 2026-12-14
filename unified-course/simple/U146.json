@@ -1,0 +1,433 @@
+{
+ "id": "U146",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "One bishop sees one colour: lone bishop and the pair",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A bishop sees one colour.",
+      "If he has only one bishop, the other colour is open country: put your pieces on squares his bishop can never touch, and his best piece becomes a spectator.",
+      "The same logic fixes your pawns: a bishop defends what stands on its colour; your pawns on the other colour have no bishop behind them.",
+      "Against the **bishop pair**, that is exactly where his second bishop aims."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "With one bishop you cover half the board; his spare bishop attacks the half you cannot reach, including the pawns your bishop cannot guard, so count those pawns before he does.",
+      "Trade one of his bishops: halve the pair and the remaining bishop is just a bishop, its control of that colour being all he has left.",
+      "Trade the right one: give him a knight for the bishop that is doing the work, not for the one sitting behind its own pawns."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Be careful what you give: breaking the pair is worth a tempo, not worth your own good bishop plus a pawn.",
+      "Count the pawns on your bishop's colour: with three fixed central pawns on it, the bishop is a tall pawn.",
+      "Develop the bad bishop outside the chain before you lock: Bf5 or Bg4 before...e6, Bf4 or Bg5 before e3.",
+      "Fix his pawns on his bishop's colour and his best piece becomes a spectator."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Against a lone bishop: choose your future squares on the opposite colour, and put your pawn chain there too if you can, since he cannot attack either.",
+      "With a lone bishop of your own: put your pawns on the opposite colour so the bishop stays mobile, then accept that those pawns need another defender.",
+      "Against the pair: identify the squares his extra bishop covers, and put a pawn defender on the pawns that live there; a pawn defence cannot be decoyed and does not use a piece."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Trading one bishop is usually the cheapest way out of a bad opposite-colour position, and the one trade worth making even at a small structural cost.",
+      "Limit: one bishop is not weak by itself: in an open position with a good diagonal it is worth more than a knight.",
+      "Two bishops only win when the position is open, since in a blocked position the pair can be worse than two knights.",
+      "Trading a bishop for a knight just to \"break the pair\" gives up the bishop pair yourself."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The weak colour complex",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The definition is a count: three **holes** of the same colour in a row make a **weak colour complex**.",
+      "One hole is a target; three in a line is a system.",
+      "Near his king it is a mating network: the squares he can never cover with pawns are exactly the squares your bishop of that colour and your queen use.",
+      "The lecture mates with two minor pieces from three such squares."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "On the far flank it is a positional plan: the same holes give your rooks a way in, your knight a home, and his pawns on that colour become permanently weak.",
+      "The lecture takes the queenside that way, then reaches the seventh rank.",
+      "The method is the same in both cases: put every piece that travels on that colour onto it — bishop, queen, knight to the hole — and attack what stands on that colour.",
+      "Keep the order straight: if mate is available, mate is the move."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A fork winning the queen and says the mate was better, the queen-chase having blinded him for a move.",
+      "Prevention: every pawn move leaves squares of the other colour behind it, and a chain of such moves is a colour-complex weakness you have given away.",
+      "Missing bishop, weak complex: once his dark-squared bishop is gone, every unguarded dark square near his king is a road.",
+      "Put your pawns on the colour your bishop does not cover.",
+      "**Anchor** a piece on the hole: a queen or bishop on f6 or h6 (f3, h3) is permanent paralysis."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Do not trade the fianchetto bishop without a concrete reason: the holes it leaves do not heal.",
+      "After the opening, mark the holes on each colour: if three of one colour sit near a king, that king is the target; if they sit on a flank, that flank is the plan.",
+      "Bring the bishop of that colour first, since it is the piece that cannot be blocked by pawns on those squares.",
+      "Trade off the defender of that colour, usually the bishop or knight that covers the holes, and the complex is yours alone."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "With the queenside complex, remember the mini-plans: rook to the seventh, knight to the hole, then a passed pawn appears.",
+      "Limit: holes far from his king matter only if you can bring pieces to them; three holes you cannot reach are three squares, not an advantage.",
+      "A colour complex is worth nothing while his bishop of that colour is alive and active."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Weak squares and the bishop of that colour",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Weak squares have a colour: if his light squares are weak, your light bishop matters.",
+      "The bishop is the key: losing the bishop of that colour is fatal.",
+      "The first rank is a signal: access there tells you a combination may exist.",
+      "A clearance check comes first: the rook leaves the line for the queen.",
+      "A queen offer drags the king: a **decoy**."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The bishop then takes the escapes, and the last check arrives.",
+      "This works on both sides: watch your own squares too.",
+      "Note the colour of the squares round his king.",
+      "Keep your bishop of that colour.",
+      "Look for a check that clears a line."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Procedure: find the weak colour round his king; bring the bishop of that colour; clear the line with a check; mate with the piece that arrives.",
+      "Use: when his king has moved his pawns.",
+      "Use: when you have the right bishop.",
+      "Use: when you can reach the first rank.",
+      "Use: when a check clears a square."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: without the bishop of the weak colour the attack is slow; do not give that bishop away."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Weak squares and exchanging their guard",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A square is weak when no pawn of its own colour can ever defend it, so weakness is decided by the pawns, not by the pieces.",
+      "The piece that guards those squares is a target, and exchanging it is a plan with a purpose, not just a trade.",
+      "The exchange must be made for a piece that cannot be replaced, because a bishop traded for a bishop leaves the colour as weak as it was.",
+      "The pawn structure decides which colour is weak: pawns standing on light squares leave every dark square behind them undefended."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The play comes on the colour the opponent has lost, and it needs only two or three pieces to occupy the squares, not an army.",
+      "The pawn in the middle is the door, not the prize: winning it matters only because the pieces then stand where they want to stand.",
+      "Count the pawns on each colour before deciding which side to attack.",
+      "When you can take an enemy bishop that guards squares your pieces want, take it even at the cost of your own good bishop."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "When your own pawns sit on one colour, expect the other colour to be attacked and keep a piece at home for it.",
+      "When a pawn is won, ask which squares the winning piece now occupies.",
+      "Limit: the plan is not free; trading the light-squared bishop gives up your own control of those squares.",
+      "If the opponent has a bishop of that colour left, the exchange has bought nothing."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The trade worked in the lesson because Black's bishop was the one piece that could have defended the squares White wanted, and Black had no bishop to replace it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn sacrificed for a colour",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "A pawn sacrificed for a colour means giving a pawn so that the squares of one colour belong to your pieces for the rest of the game.",
+      "The weakness comes from the opponent's own pawns: they stand on the other colour, and every square of your colour behind them is undefended by a pawn.",
+      "The pawn is one point and the squares are two or three, so the account is already in your favour before any tactics arrive."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The sacrifice needs the defender taken off, usually the bishop of the colour you want; until it is exchanged the squares are contested.",
+      "The pieces that occupy the squares are the bishop and the knight, and the rook arrives later, to the seventh rank.",
+      "The pawn is given when the opponent cannot use the file he gets, or the extra pawn becomes his compensation instead of your plan.",
+      "Count the pawns on each colour before deciding: the side with most pawns on one colour owns the other."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Give the pawn where it opens a file towards your own pieces, not towards his rooks.",
+      "Trade the enemy bishop of your colour before the sacrifice if you can, and never trade your own bishop of that colour afterwards.",
+      "When you are a pawn up against this plan, put the pawns on the colour of your bishop and keep a rook on the file that leads to his king.",
+      "Limit: the pawn is real and the plan is not free; if the opponent can put his own pieces on the squares you want, or open a file against your king, the pawn counts."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "In the lesson's game the plan worked because Black's knight on b8 never moved and his dark-squared bishop was exchanged on d4.",
+      "With the bishop kept and the knight developed, the same sacrifice would have been an extra pawn for Black."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the light squares handed over",
+   "pts": [
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "A push that closes the centre hands over the light squares, since...e5 and...e4 leave d5 and f5 to White's pieces.",
+      "The hole is occupied by a knight on the square the e4 pawn can never attack.",
+      "A pawn is not worth the bishop's retreat: taking on h2 wins h2 but leaves the bishop with only one square to go, and that retreat square fills with enemy pieces.",
+      "Treat a bishop that has one retreat square as a piece that is already lost.",
+      "The sacrifice draws the defender: removing the rook from f8 means nothing guards f5 any more."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "The last move is mate because both bishops cover the corners.",
+      "Count the squares a push gives away before you play it: e5 with a pawn on e4 trades space for two holes.",
+      "Put a knight on the hole first, and only then look for a tactic against the piece that has to defend it.",
+      "Look for the mate on the back rank whenever his rook has left the eighth rank to take a piece.",
+      "Limit: closing the centre is right when your own knight can take the hole, or when the e4 pawn cramps his pieces more than it weakens yours."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "The push is only a concession when nothing of yours can use d5 or f5."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the dark-square plan with queen and knight",
+   "pts": [
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "A pawn move that takes a light square weakens the dark squares beside it, so the dark squares are where you hit back.",
+      "Name the squares his pawn moves have weakened; when he fixes pawns on the light squares, play your queen and knight to the dark squares.",
+      "A bad plan is better than no plan, but a plan built on his weakness is better than both; a bad plan still gives your pieces one direction, and a direction is worth more than a passive move."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Queen and knight work as a pair: the knight takes the flight squares and the queen takes the line to the king.",
+      "Put your queen and knight on those squares: queen on g3 and knight on d3 cover the king's squares between them.",
+      "The queen's line to the king is often a diagonal, so the pawns on the light squares matter.",
+      "A knight that reaches d3 or f2 forces the king onto a bad square, and the checks then win material."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Bring the knight to d3 or e4, where it works with the queen; a knight on f2 gives check and wins the exchange when the rook must take it.",
+      "When your knight can reach d3 with the queen on e3 or g3, play it.",
+      "A plan is judged by the king, not by the pawn count: Black stood a pawn down here and won.",
+      "When you are a pawn down with an attack, count his checks, not your pawns.",
+      "Count his checks before you take a pawn or a piece."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Judge his defence: a blockade of your pawn is stronger than a capture.",
+      "When his king has no square, look for the mate, not the pawn.",
+      "When his last move leaves a square for your knight, look for the check.",
+      "Limit: the dark-square plan fails when your queen has no line and your knight has no square near the king; then the pawn given is just a pawn, and his extra material decides in the endgame."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: a light-square campaign",
+   "pts": [
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Black's pawns stand on dark squares, so the light squares next to them are the targets; the bishop on b7 is the other light-square piece to attack.",
+      "Find the colour of the squares his pawns do not cover; put your bishop on the long diagonal of that colour.",
+      "Bh3 starts the campaign: it hits d7, discourages...f5, and x-rays d7 through the knight: probe the pawns in front of his pieces.",
+      "Take the defender first, then the pawn behind it: Bxd7 wins the defender of e5, and dxe5 wins the rook in the lesson's line."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Add pressure with every piece on the same squares.",
+      "D5 closes the centre because...f5 has been ruled out: close the centre when his break is gone, and the bishop on h3 then has no counterpart.",
+      "The tactics come from the same squares: pieces pile on f5, the deflection on e5 wins the rook, and the pawn promotes.",
+      "Use: when his pawns stand on one colour.",
+      "Use: when his bishop is the only piece on the other colour."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Use: when his break is gone and the centre can close.",
+      "Limit: a light-square campaign needs a target on the light squares; if his pawns are on light squares and his bishop covers the diagonal, the probing move is a lost tempo, and the plan must wait for a pawn move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "BxN as a trade of colours",
+   "pts": [
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "BxN is a trade of colours: his bishop for your knight, and one colour becomes yours.",
+      "Do the arithmetic out loud: giving the light bishop buys dark squares, and the count must favour you.",
+      "The doubled pawn is the receipt: he keeps the bishop pair and pays with holes.",
+      "The bishop without a counterpart is a target; blunt it with pawns on its colour.",
+      "Your knight pair takes the vacated squares: f6, d5, h5."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Name the squares before the trade, or the trade is decoration: before Bxf6 or Bxc6, say which colour you buy and which two squares you will occupy within five moves; if you cannot name them, do not trade.",
+      "Keep a pawn on the colour of his surviving bishop so that bishop keeps staring at its own pawns, and put your king on the other colour.",
+      "In the Semi-Slav, Closed Sicilian or Trompowsky the trade comes with a pawn chain:...h6 and...e6 on his side,...g6 on yours."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Count pawns, not pieces, when you judge the trade: three pawns on one colour with a bishop of that colour gone is the position you want.",
+      "Limit: the concession is a loan against future squares, and the interest is real: a bishop for a knight is a small material loss in an open position and a large positional gain only in a closed one.",
+      "If the pawn chain can be broken (...e5,...c5,...b5) the holes fill up and you are simply a piece short of a bishop."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "The same trade fails from the other side: in the Perez game the bishop doing the taking was the only defender of the colour Black needed."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A colour complex as a campaign",
+   "pts": [
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "A **colour complex** is one colour's set of squares; trade influence on it.",
+      "Trade the bishop that guards the colour you want.",
+      "The light-square campaign runs g4, g5, Bg2.",
+      "The backward pawn on the semi-open file is the entry point.",
+      "The f5 outpost comes from the pawn trade."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "The bishop takes the square the knight cannot defend.",
+      "Say out loud which colour you are giving and which you are taking.",
+      "Put your pawns on the colour you are giving, and your bishop on the colour you are taking.",
+      "Price the trade in his pawn weaknesses, never in your comfort.",
+      "When the last escape square goes, switch to forcing moves and stop counting material."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Limit: a colour trade without a target is just a weakness.",
+      "The concession only pays when the other side has something to lose on it: in the lesson's case the d6 pawn never became the subject, so the position stayed level."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

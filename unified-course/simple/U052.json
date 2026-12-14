@@ -1,0 +1,199 @@
+{
+ "id": "U052",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The idea",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A passed pawn on the seventh is a threat that wins material without moving: pieces must stop it, and the squares they leave are the real profit.",
+      "A pawn on the seventh is worth a rook, so spend a rook to help it.",
+      "The pawn gives a sacrifice a purpose: material comes back when it queens. The usual sacrifice is a rook for a pawn, because the pawn in front of the king is worth more than the rook."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The pawn on the seventh is the engine: the mate often comes from the squares it takes; it is itself a mating unit (a pawn on f6 covers g7); the defender must take or it queens; and its friend (the other rook, the bishop or the knight) gives the mate.",
+      "The sacrifice must still be calculated; the pawn is not always enough.",
+      "The tactics are all about the last obstacle: one pawn, one piece or one square stands between you and a queen. One guard, one problem: find the piece that stops the pawn and the tactic writes itself."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Remove the obstacle: take the guard or the piece that defends it (a bishop given for the pawn that controls the promotion square is a straight trade of 3 for a queen).",
+      "Deflect it: a check or an attack on a big piece drives it off the square it must hold.",
+      "Pin it: a bishop pinned in front of the pawn cannot take it, and the pawn walks past. The rook on the file in front of the pawn is the worst guard; drive it away with a pin or deflection."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Clear the road: give the neighbouring pawn to open the path, or sacrifice with check on or beside the promotion square to win the tempo. A queen sacrifice on the eighth often clears the file.",
+      "Two passed pawns beat one guard, which cannot stop both threats.",
+      "Promote with check or mate whenever possible (the new queen is strongest arriving with check; after promotion look for the mate at once, the queen is new on the board)."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Choose the right piece: a queen that stalemates is a draw, a rook or knight that wins is a win. Underpromotion wins some games (a knight giving check, a rook avoiding a stalemate trick).",
+      "Keep your king near the pawn so the checks must end."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Procedure",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Note the pawn near his king; name the square where it promotes and the piece that guards it.",
+      "Before pushing to the seventh ask what stops the last step: a pawn, a piece on the promotion square, or a piece controlling it, and attack that one thing.",
+      "Ask which tactic moves that piece (take it, deflect it, or block it) and find the sacrifice that takes the defender.",
+      "Give up material if the pawn then runs, but give the rook, not the pawn."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Calculate the checks that follow, check the promotion comes with check or mate, count the squares the pawn covers near his king and find which piece gives the mate.",
+      "Mate with the piece the pawn has freed. If the guard stays, use the second pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When to use it",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use the promotion threat as a decoy: the pawn need not promote, the piece that must stop it is not defending his king.",
+      "Count the promotion as material: a pawn on the seventh with a clear path is a queen, and a piece sacrificed to stop it is a piece lost.",
+      "Check the choice of piece every time the promotion square is next to his king or his last piece."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Look for it when: he has one piece in front of the pawn; your rook or queen can reach the eighth with check; two pawns on the seventh give two threats; a pawn stands on f6 (mate on g7); his king is boxed in (give the rook); and when the pawn is attacked (use it first).",
+      "When the checks fail, keep the pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A pawn on the seventh blockaded by a knight and covered twice is worth a pawn, not a queen: the obstacle must be removable.",
+      "A sacrifice that leaves the pawn blockaded is only material lost, so check the blocking square first.",
+      "Do not push to the seventh if the queue behind is blocked: three pawns on one file promote once.",
+      "A promotion that costs too much is a loss: if the guard is safe and your sacrifice does not force mate, the pawn dies and the game with it."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A new queen that gives check to your own king is no queen at all, so count the checks after the promotion before you give the piece."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Worked examples",
+   "pts": [
+    {
+     "n": 12,
+     "x": "**Pawn race:** both sides pushed a pawn to queen; the side that queens first wins and one tempo decides it.",
+     "sub": [
+      "The key was a pawn move one move from promotion that also stopped the opponent's pawn.",
+      "The line had to be counted to the end (both pawns and the new queen stopping the last pawn). One move queened and stopped the other queen, a multi-purpose endgame move that won.",
+      "Procedure: count the moves each pawn needs; find the move that gains a tempo for you and loses one for him; play the line to the end move by move; check the new queen can stop the other pawn; do not stop at the first promotion; write down the result.",
+      "Tips: count the opponent's pawn as carefully as your own; count moves, not material; pushing your pawn can take a square from his; a new queen must stop the pawn, not only appear; count the king too; when the line is short, calculate it to the end; when one pawn move helps you and hurts him, play it.",
+      "Limit: such a move can also take a square from your own king; the count can be wrong by one move; when both sides queen the piece on the board decides, not the count."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "**Underpromotion with double check:** with a pawn on f7 and a check available, the easy f8=Q could work, but promoting to a bishop was stronger.",
+     "sub": [
+      "The pawn left f7, so the rook behind checked the king together with the new bishop on f8, a double check no piece can block.",
+      "If Kh8, the bishop mated on g7; if Kxf8, f7 was free and the rook mated there. Giving the pawn away opened a line and left a square for the rook.",
+      "Procedure: list the checks (promotions are checks); look at the square the pawn leaves and which piece it frees; choose the most forcing check; check every king reply; mate with the freed piece or on the freed square.",
+      "Tips: a moving pawn can free a line behind it; two checks cannot be blocked by one move; the queen is not always the best promotion; a promoted piece can be given away if mate follows; one step from promotion, list all four pieces; with a rook behind the pawn look at the line; with two king squares find a mate for each.",
+      "Limit: the bishop is strong only because the double check forces the king; elsewhere the new bishop can be taken and the queen is better."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "**Removing the guard of the promotion square:** the pawn check e7 tested first failed (the bishop took and e5 could not be used).",
+     "sub": [
+      "So Qxf6 took the defender of e7 (queen for a rook). Black's one good answer was Rxf6, then e7+ came with the threat of e8.",
+      "The king could not go to e8 (a white bishop saw it) and had to go to d7, and the pawn queened on e8 with mate.",
+      "Procedure: test the pawn check; find the guard of the square you need; take it with a sacrifice; walk the pawn forward with check; queen with mate.",
+      "Tips: a pawn on the sixth wants e7 or f7; the guard of the promotion square is the target; take the king's square with a bishop; a queen for a pawn is a good trade when the pawn queens; if the pawn check fails remove the guard first; if a knight blocks the promotion square give the queen; if the king has no square queen with mate.",
+      "Note (source): the bank's record for puzzle id 760 holds a different board; its FEN sits one record back, in puzzle 741, where the line mates."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "**Sacrifice that opens the promotion:** Qh1+ forces Kxh1 (only move), then c1=Q+ promotes with check (pawn on c2 was one step from queening; the check made it happen).",
+     "sub": [
+      "The new queen keeps checking from c6 or h1; the killer common square h1 is the key, covered by the queen after promotion.",
+      "If Kg1, Rb1+ and Qh1; if Kf1, Qh1.",
+      "Use it when: a pawn is one step from queening and the king blocks it; a check can force the king to take and open the square; his king has few safe squares; and a rook can support the new queen.",
+      "Limit: it only works if the new queen really checks; if the king can block or take the pawn the sacrifice loses. A promotion that looked winning can fail if the opponent covers the square."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "**A quiet king move:** after listing checks and captures (none convincing) and major threats, Kd5 was a king move that avoids panic.",
+     "sub": [
+      "Then Ne7+ (forced) Ke4 Nxc8 f3+ Kf2 Bh4+ Kg1 f2+ Kh2 f1=Q (final blow) wins; opponent resigned.",
+      "The king moved to safety, his king is in a cage with no escape, the threat is forced, a queen is ready to promote: a king move can be stronger than a check. Verify the gain.",
+      "Limit: it only works if the threat is real; if he can block or move the king it only spends time. A king move that looked winning can fail if the opponent escapes."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "**Checks that create a weakness:** Qg4+ Kh7 (forced) Qg7+ Bxg7 hxg7+ Kg6 g8=Q+ mates.",
+     "sub": [
+      "Qg4+ creates a weakness of the last move (g4); a queen can create one; the king is in a cage; checks are forced and a queen is ready for the final square.",
+      "Prefer the check that creates the weakness, check every reply is forced, judge the final position and verify the mate.",
+      "Likewise f3+ Qxf3 (forced) Qe6+ Kh5 Qf5++ mates: the pawn check f3+ creates the weakness.",
+      "Limit: the weakness must be exploitable; if he can cover the square or check first, the check only spends time. A check that looked like it created a weakness can fail if the opponent escapes."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "**Major threats stronger than a check:** Rf2 (a threat, not a check, the rook creating a weakness) c2 (forced) Ba3 c1=Q Rxb2 wins, with a bishop ready for the final square.",
+     "sub": [
+      "E5 (a threat, not a check, creating a weakness) Qc5 (forced) Qf6+ Kd7 e6+ wins.",
+      "List major threats, play the one that creates a weakness and follow the line.",
+      "Limit: a major threat only works if he cannot defend; if he can block or move the king it only spends time. A threat that looked winning can fail if the opponent escapes."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

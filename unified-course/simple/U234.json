@@ -1,0 +1,302 @@
+{
+ "id": "U234",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "How to train: active, deep, one topic",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Training has two unequal parts: general understanding gives 80–90% of strength, concrete knowledge 10–20%; spend time in that ratio.",
+      "Use **active learning:** choose the move yourself first, then compare with the strong player's move; passive reading keeps less than 10%.",
+      "When your move differs, find why and write **one conclusion**; the conclusion is the training, the game is only material.",
+      "Guess the move before looking; the miss is the lesson.",
+      "Write the conclusion in one line, because a page is never reread."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Deep analysis of one game takes days; thirty minutes on a game gives no improvement.",
+      "Hold **one topic for about 23 days** until automatic; do not study openings, middlegame and endgame at the same time.",
+      "An opening must follow your thinking system from move one: moves breaking least-active-piece, center and attack principles should not be played.",
+      "Analyze your own games: split wins and losses, mark mistakes, check where you spend most time.",
+      "Blitz leaves no time to test a thinking system."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Turn the engine on only after you have chosen your move.",
+      "Procedure: take one game, hide its moves.",
+      "Guess each move with your own system before looking; compare; for each miss ask why and write one conclusion.",
+      "Repeat the game until every move is clear to you.",
+      "Play long-time-control training games and try the new idea in them."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Analyze those games with the engine; repair one step of your system.",
+      "Use: opening a book — cover the moves and guess them first.",
+      "Finishing a game — analyze it, then change one step of your system.",
+      "Wanting a new opening — test its first two moves against the three principles.",
+      "Weakness unknown — read the clock times of your games."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Limit:** active learning fails when basic knowledge is missing; guessing without thinking steps only repeats your habits.",
+      "Basic lessons come first, guessing second; base ideas first, practice after."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 1: five games with notes on the key moves",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Work plan:** read five games with notes on key moves; the short notes give the reason for key moves.",
+      "Do not read a move first: read the reason, then the move, then say the reason in your own words.",
+      "Day one, game one: board set, notes covered with paper; play ten moves and write your own reason for each; then read notes and compare.",
+      "Second pass from move one, notes still covered: say the reason aloud; stop at the first move where the reason is missing."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Write that reason on a card, keep the card, then go to the next game.",
+      "One game a day for five days; on day six replay all five without notes and count moves you cannot explain.",
+      "**Task resource:** five complete White-win games with full moves printed in the source file (no other file needed): Smirnov–Demidiukov, Geller Memorial 2008 round 3, 1-0.",
+      "Capablanca–Chajes, Havana 1913, 1-0.",
+      "Capablanca–Marshall, match 1909 round 12, 1-0."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Smirnov–Sharapov, GM round robin 2008, 1-0.",
+      "Capablanca–Marshall, match 1909, 1-0.",
+      "**Notes — game 1 (Smirnov–Demidiukov):** knight developed before bishop = least active piece.",
+      "Knight move protecting a pawn by developing = material; bishop move supporting center pawn, but the break was better: attack comes first.",
+      "Pawn move attacking the bishop forces it back; next pawn attacks again and takes more space."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Bishop move ends the opening tasks; queen move keeps the f-pawn free.",
+      "Piece move preferred to pawn move there; the pawn alternative gives little.",
+      "Rook move brings the last piece into play.",
+      "**Notes — game 2 (Capablanca–Chajes):** bishop attacks the central pawn.",
+      "Castling first, queenside pieces follow = flexibility."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Bishop trade loses the bishop pair but breaks black pawns.",
+      "Early queen move before minor pieces = not the best.",
+      "Pawn push attacks before opening tasks are finished.",
+      "Bishop trade creates weaknesses around the black king.",
+      "Rook to the seventh rank = maximum activity."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Notes — game 3 (Capablanca–Marshall, round 12):** pawn capture takes the material.",
+      "Pawn move stops the advanced pawn on your half.",
+      "Queenside castling brings the rook in at once.",
+      "Pawn move breaks least-active-piece rule; rook development was better.",
+      "Piece trade simplifies a won position."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Rook move starts the endgame plan: passed pawn and weak pawns.",
+      "**Notes — game 4 (Smirnov–Sharapov):** pawn push does not take; it keeps the pressure.",
+      "Pawn move preparing nothing = a mistake.",
+      "Pawn move attacks the bishop and forces it back.",
+      "Pawn move starts the attack and opens the position."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Knight move finishes the opening tasks.",
+      "Knight check is a forcing move on the black half and opens the position.",
+      "Queen move attacks a rook and a mate square.",
+      "**Notes — game 5 (Capablanca–Marshall):** castling is a developing move.",
+      "Bishop trade is a forcing move that breaks the pawns."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Knight move improves the least active piece.",
+      "Queen move finishes the opening tasks.",
+      "Bishop capture takes the bishop, stronger than the knight.",
+      "Rook move is the forcing move in a tactical position.",
+      "Queen check comes first because it is a check."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Use: at each note, name the principle; notes use five — least active piece, maximum activity, attack, material, flexibility of plan.",
+      "Say which move the principle rejects; write both moves and the one line deciding the choice.",
+      "Find where the opening tasks end: castling plus last developing move, or the marked bishop/plan moves in game 1.",
+      "Find every forcing move in the notes — check, capture, attack — and say what each wins.",
+      "Take one game a day: replay on the board, cover notes, say reasons for ten moves from memory."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**What you learn:** a rule is useful only when you can name it at the board in one short sentence before you move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 3: attack or stop the opponent",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Five games carry a marked position: decide first whether you **must attack** or **must stop the opponent**; then find move and line.",
+      "Check yourself in the solutions printed in the source file; play the game to the marked position and do not read the solution first.",
+      "Write one sentence: does the opponent attack, and with which piece?",
+      "Decide attack or defend; write the move and line for your choice.",
+      "Read the solution; if your choice was wrong, write the attacking move and the threat it makes."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Keep a list of positions where you defended without need; read it before your next game.",
+      "**Task resource:** five games with full moves, answers and lines printed in the source file: Capablanca–Znosko-Borovsky 1922, 1-0.",
+      "Smirnov–Gladyshev 2007, 1-0.",
+      "Capablanca–Beynon 1913, 1-0.",
+      "Yarmysty–Smirnov 2007, 0-1."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Capablanca–Marshall 1909, 1-0.",
+      "Use: say the opponent's plan in one sentence — which piece comes to your half, what does it attack?",
+      "Answer with the rule: an enemy attack does not force defence; look for a move attacking something bigger.",
+      "If you defend, defend with a piece that also develops or attacks; a pawn move only stopping a threat gives opponent a free move.",
+      "Calculate forcing lines first; keep the quiet move for the end of thinking, when no forcing move works."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Compare your move with the answer; name the skipped step.",
+      "**Defending is a choice, not a duty;** the best defence is often a threat."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 10: analyze your own ten games",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Task 10:** resource is your own games; **no engine until the end**.",
+      "Choose your ten latest games; at least five must be losses; analyze deeply.",
+      "Find the wrong move, but main work: find what was wrong in your thinking then, and which move course principles point to.",
+      "First pass without engine: for every game mark the first move where the plan was lost; write the idea you had then.",
+      "For that move write three things: system step skipped, principle broken, move the principle gives."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Use principle names: least active piece, maximum activity, attack, scan of every piece.",
+      "Group mistakes: ten games usually show two or three repeated errors (e.g. slow development, missed forcing move).",
+      "Only now open the engine and compare its move with yours.",
+      "When engine finds a move your principles also find, the system works; when it finds one your system misses, write the reason in one line.",
+      "Keep the repeated-errors list: it is your training plan for the next month."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "A mistake is a step, not a move; when you see the step, the move changes by itself."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 11: the plan for months",
+   "pts": [
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**Task 11** is a plan for months, not one sitting; it has three parts: strategy, tactics, your own games — do all three every week.",
+      "Strategy: source file holds 20 complete games in the first practical tasks, with notes on five; start there.",
+      "When finished, take one game a day of a strong player from your own database.",
+      "Tactics: 20 positions are the tactics set, each with its answer in the file; use now, reuse after a month, then take new simple puzzles from any book or site.",
+      "Tactics limit: 20 minutes per position."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Your games: your own new games, analyzed first without an engine.",
+      "Use — one strategy game a day: read moves without notes, write your candidate at every tenth move, then compare; this trains plan and opening tasks.",
+      "Five simple tactical positions a day: simple, because simple tactics happen most often in real games; no pieces, no engine, at most 20 minutes each.",
+      "Over 20 minutes: read the solution and write which system step was missing — fault is in the system, not the position."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Analyze every new game twice: alone, then with engine; keep the repeated-errors list.",
+      "Once a week play one long game applying the whole thinking card.",
+      "Once a month read your list and change one habit only.",
+      "Speed comes from automatic steps, not from fast moves.",
+      "Train the steps daily and the results follow."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

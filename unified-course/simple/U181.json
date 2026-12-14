@@ -1,0 +1,250 @@
+{
+ "id": "U181",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Preparing a flank attack",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Centre first:** before attacking his king on the wing, make your own centre stable.",
+      "If centre is not stable, your pieces may stay pinned down defending while you attack.",
+      "**If he attacks your flank, strike in the centre** — even at the price of a pawn.",
+      "Centre is where his pieces must come back to; the strike makes his attack second priority.",
+      "If your attack loses steam, look for the centre strike, not a bigger wing attack."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**Make the weakness before the attack:** a pawn you provoked is a target; a target he already had is a bonus.",
+      "**Put every piece to work first:** a premature attack arrives with half an army.",
+      "The other half arrives just in time to watch the defence organise.",
+      "Before the first attacking move, count your pieces near his king against his defenders near his king.",
+      "Fewer attackers than defenders means: **prepare**, do not attack yet."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Spend preparing moves on things that cannot be undone: provoke pawns.",
+      "Spend preparing moves on: take squares from his defenders.",
+      "Spend preparing moves on: improve your worst piece.",
+      "**Two weaknesses beat one:** alternate attacks between them.",
+      "One defender cannot cover two points; the piece that tries becomes **overloaded**."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Keep one weakness as the **second front**.",
+      "Attack on weakness one pulls his defenders to where weakness two becomes fatal.",
+      "**Coordinate on one target:** three pieces aimed at the same square are an attack.",
+      "Five pieces attacking five different squares are only a collection.",
+      "**Keep a knight on f3 or f6:** it is the best single defender of h2 and h7."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "That knight also defends the centre.",
+      "Limit: sometimes the **attack is the defence**.",
+      "With his king exposed and your pieces already aimed, a wing attack can be the correct answer to a centre threat.",
+      "Limit: a stable centre is not always available.",
+      "Then the attack must be fast enough to matter before the centre collapses."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opening lines for the attack",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Attacking pieces need roads:** files, ranks and diagonals into his position.",
+      "Pawns are the only pieces that can make these roads.",
+      "Tool: a **pawn lever**, e.g. h4-h5, g4-g5, f4-f5 against his castled king.",
+      "Tool: a **piece sacrifice** that removes a pawn, e.g. Bxh7+, Bxh6.",
+      "Tool: a trade that opens a file for your rook."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use his own pawns: a pawn on h6 or g6 is a **hook** for your g4-g5 or h4-h5.",
+      "The trade that follows a hook opens the file for you.",
+      "**Each line has a name and a purpose:** h-file after hxg6 or hxg7.",
+      "**g-file** after gxh; the b1-h7 and c1-h6 diagonals.",
+      "Open the line your pieces are actually aimed at."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Pick the line from your pieces, not from the pawn: rook, queen and bishop already pointing at it.",
+      "**The price:** every line you open is open for him too.",
+      "Open a line when you have more pieces near it than he does, not because it looks aggressive.",
+      "Do not open a second line until the first is decided.",
+      "Two half-open lines are worth less than one line with three attackers."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Calculate the arrival:** the first piece through the line must arrive with a threat.",
+      "Threat can be check, mate, or attack on a loose piece.",
+      "Otherwise he closes the line with a defence you cannot answer.",
+      "When you sacrifice to open a line, count what comes through before you play the sacrifice.",
+      "One piece through is not a breakthrough."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Stop his only break:** blockading his one lever can win the strategic game without a tactic.",
+      "Limit: opening lines is not free.",
+      "Each pawn push weakens squares; each sacrifice costs material that may be needed later.",
+      "Limit: in a locked position, often keep lines shut.",
+      "Then play on the squares your pieces already own."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Under attack, list your checks",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "White looked under attack, and a draw was easy by repeating queen moves.",
+      "The defensive mindset was the trap.",
+      "**Even when you feel on the defensive, list your own checks first.**",
+      "Under attack is not the same as lost.",
+      "White had queen check on d8 and queen check on b8."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Drop checks that change nothing: check on d8 did nothing, with no exploitable weakness after it.",
+      "Check on b8 removed a defender; a defender stands on the back rank, so attack it.",
+      "Black rook on a8 had to take, so the back rank opened.",
+      "A check that pulls a defender away gains twice.",
+      "Rook took back on b8 with check, and the black rook was dragged away."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Take the recapture that drags the enemy piece away; the recapture opens a line.",
+      "That freed the bishop's diagonal, and the bishop became dangerous.",
+      "Look at the diagonal your piece now controls.",
+      "If king goes to g7, the **killer square** g8 is free and the rook mates there.",
+      "If a piece blocks on f8, it is pinned: the rook takes it on f8; a pinned piece cannot take back."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "So the queen check on b8 was the winning move.",
+      "Mate is on the square the enemy must cover; find the killer square before you play.",
+      "Limit: the mate needs Black to take on b8.",
+      "If Black moves king to g7 at once, there is no mate.",
+      "Then White wins the rook on a8 instead."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The check is still right, but the win is material, not mate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Finding the attacking moves",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "To find attacking moves, divide the board in your head.",
+      "Look for moves onto the opponent's half that take something or attack something.",
+      "Usually there is one or two, so they are easy to find.",
+      "If there are none, improve a piece, reduce an enemy piece, or attack the strongest enemy piece on your side.",
+      "If you cannot attack, improve your own pieces or reduce the activity of the opponent's pieces."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "A position with no attack still has a best move.",
+      "**First target:** the opponent's most active piece on your side of the board.",
+      "Attack it, force it back, or exchange it: **neutralizing the most active enemy piece**.",
+      "An enemy piece on your half is the first object to attack.",
+      "When an enemy piece stands on your half, attack it or offer the exchange."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "To find every candidate, scan your own pieces in fixed order: king, queen, rooks, bishops, knights, pawns.",
+      "If you cannot find a plan, scan every piece for a forcing move.",
+      "**Calculate every forcing move**, even one that looks bad.",
+      "Nearly every combination starts with a sudden move.",
+      "A bad-looking sacrifice is cheap to check: one reply refutes it."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Calculate forcing moves, checks before captures, to the quiet end.",
+      "If you see a free pawn and also a check, calculate the check first.",
+      "After the opponent's move, ask what he threatens; this prevents most blunders.",
+      "Name the opponent's threat in a full sentence before your own move.",
+      "If opponent plays a quiet move, name his threat, then choose."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "**Take material when you can:** activity and material are the two most important ideas.",
+      "When you cannot compare many factors, compare activity and material first.",
+      "Take free material when the line is safe.",
+      "Limit: the material rule fails when the capture hands over the initiative.",
+      "Example in theory:...Qxg2 wins a pawn and loses after Bb6,...a6, Na6, because the queen left the defence."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The rule needs one check of the forcing reply before it is obeyed."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

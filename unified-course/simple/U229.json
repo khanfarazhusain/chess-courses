@@ -1,0 +1,354 @@
+{
+ "id": "U229",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Rules, traps and weaknesses: the position overrides",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Never play for his mistake:** a move that works only if he misses the best reply is a bet, not a good move.",
+      "Play moves that leave you better against his **best** answer; his mistakes are a bonus, not the plan.",
+      "Name: **no-hope rule** — assume he finds the strongest reply, a two-move refutation included.",
+      "A **trap** is a good move that happens to contain a trap, never a bad move justified by the trap.",
+      "A **weakness** is only a weakness if he can use it: a pawn is weak if he can actually take it."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A square is weak if he can occupy it with a piece that does something there.",
+      "If nothing can reach a weakness, it is a feature of the position, not a problem.",
+      "**No principle applies 100%:** every rule carries an unspoken \"unless\" — e.g. avoid advancing the king's pawns unless you have a reason; put rooks on open files unless the file is not where the game is.",
+      "The skill is knowing when the position overrides a rule and stating the concrete reason: a line, a tactic, a target, a tempo.",
+      "\"It felt active\" is not a reason."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A rule is a shortcut, not a law: know its exception before following it blindly.",
+      "Flexibility is part of technique: blind rule-following stops seeing the position; ignoring rules means playing without a plan; the strong player holds both.",
+      "**Lock an evaluation and reuse it:** recalculating the same position twice is how a clock disappears.",
+      "**Asymmetrical mobilisation:** against a prepared opponent, accept a small static concession — slightly worse structure, one tempo, an unusual pawn move — to step out of his lines."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The concession is paid on the board; his lost preparation was worth more.",
+      "Name the concession out loud; keep it to one: two is not a repertoire choice, it is simply a bad position.",
+      "Before a move, ask his best answer and check you are still happy; if your move needs him to cooperate, find another.",
+      "Test any weakness (his or yours): which piece can reach it, in how many moves, what does it do there?",
+      "If the answer is \"nothing arrives,\" stop worrying about it."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Keep a list of rules deliberately broken, with one reason each per rule; no reason means you forgot the rule, not transcended it.",
+      "Teach the principle to yourself out loud: if you cannot explain why the rule exists, you cannot know when it does not.",
+      "**Limit:** this is the exception clause of the whole course, so it has none — \"everything is relative\" does not mean \"anything goes.\"",
+      "Rules are right in the great majority of positions; exceptions are specific and countable, not moods."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The three questions on every move",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Use **three questions** on every move: (1) can I target the enemy king? (2) is anything wrong with the enemy pieces? (3) what resources do I have here?",
+      "All tactics come from questions one and two: a weak king or badly placed piece is the ground where combinations grow.",
+      "Question three gives the move: count your own checks, captures, pins, discoveries and undefended pieces; match one to the weakness found.",
+      "Nobody finds every tactic, even top players; aim is not perfection but a better chance."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "King without a guard answers question one: count squares around it and pieces that can reach them; if mate in one exists, the whole position is about that.",
+      "A piece doing two jobs answers question two and is a resource: a defender holding two squares or two pieces can be **overloaded**, deflected or pinned.",
+      "When questions one and two are weak or no, question three still works: count your strong pieces; look for a one-step change, like a quiet move adding a threat."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A safe king can become unsafe after one sacrifice on its pawn cover.",
+      "On a hard position where king and pieces look fine, the win is in your own resources; question three does the hard work.",
+      "**List your resources before your moves:** name checks, captures, pins, discoveries, badly placed pieces.",
+      "One resource is rarely enough: the best move uses two at once, e.g. a piece both pinned and undefended.",
+      "You do not need every resource: six ideas may appear; three make the combination, the other three can wait."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Hard puzzle has one clean start: if the first move works, the rest is usually forced; if not forced, the first move is wrong.",
+      "Procedure: Q1 — look at enemy king, count squares near it.",
+      "Q2 — list enemy pieces undefended, overloaded, pinned, or far from defence.",
+      "Q3 — list your forcing moves: checks, captures, pins, discoveries, attacked pieces.",
+      "Match the two lists; a move using two items is a **candidate**; calculate it to the end before touching a piece."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "If nothing matches, ask the same three questions again after your move.",
+      "Procedure: Q1 king — write yes or no; Q2 pieces — name each weak enemy piece.",
+      "Resource list order: checks, captures, pins, discoveries, deflections, undefended enemy pieces.",
+      "Pick the move using two resources; calculate the forced line; stop when the win is clear.",
+      "If no line is forced, return to the list and take the next resource."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Tips: ask the three questions on your opponent's time, not your own.",
+      "King question is first because mate ends the game.",
+      "A quiet move often wins; check quiet moves of your strong pieces.",
+      "An undefended piece is a fact, not a tactic; the tactic is attacking two things at once.",
+      "Your strongest piece is the first to look at for a sacrifice."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Tips: say resources out loud — the list finds moves a scan misses.",
+      "A sacrifice is a resource, not a risk, when mate is forced.",
+      "Strongest piece usually gives the first sacrifice.",
+      "Count enemy defenders twice before the first sacrifice.",
+      "On a hard puzzle, the first move is often a check or a capture with check."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Use on every move of a real game as a short checklist.",
+      "Use when the position looks quiet and you have no plan; when one enemy piece is far from its king; when your pieces aim at his king but no check works yet.",
+      "Use on puzzles and critical positions in your own games; when the first two questions give no answer; when several of your pieces are near his king; when one enemy piece defends two important squares.",
+      "**Limit:** the three questions are a filter, not a guarantee."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "They cost time: in severe time trouble use them only on critical moves.",
+      "Method fails when there is no weakness: Q1/Q2 both no means the correct plan is slow improvement, not a combination.",
+      "Notice that difference instead of forcing a tactic that is not there.",
+      "**Limit:** the method finds candidates, not answers; five listed moves can all fail because the enemy also has resources.",
+      "On hard positions calculation still decides; the three questions only ensure you start with the right candidate."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Do not play a move because the list is long; play it because the line is forced."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Thinking process before knowledge",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Two parts make a player: **knowledge** and the **thinking process**; thinking is more important — improve it first, collect material second.",
+      "The thinking process must be concrete steps for every phase: step one, step two, in order.",
+      "Settle the steps before the game, because a player has about 1 to 3 minutes per move.",
+      "A book counts as good only when your play gets better after it; ask that about every finished book."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Read a few books deeply, not many quickly: one book fully understood beats twenty books read once; fast reading adds no understanding.",
+      "Basic knowledge before advanced, in fixed order, like numerals before multiplication; random knowledge gives random results.",
+      "Results come late: judge games by their quality now; treat results as consequence, not aim.",
+      "Procedure: write steps in three lists — opening, middlegame, endgame — in use order.",
+      "Take one book or topic; read slowly, stop at every unclear idea."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Play games with your list at the board; after each game check which step you skipped.",
+      "Compare games before the book with games after it; that comparison measures the material.",
+      "When a game fails, find the missing or badly ordered step; do not buy a new book for the same failure.",
+      "Write each conclusion into the list, so the list grows and material stays small.",
+      "Tips: keep a phase list short enough to remember — about five steps."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Test a book by your games, not by its author.",
+      "Judge each game by quality of your steps, not by result.",
+      "Any engine is stronger than you need; the cheapest is enough.",
+      "Use: studying 5–8 hours a day with no gain — move most time to thinking steps.",
+      "After finishing a book: play two or three games before opening the next."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Before buying a new program: name the thinking step it would repair.",
+      "A lesson looks too easy: play a game and find the step you did not use.",
+      "**Limit:** advice fails with no basic knowledge; steps have nothing to order until you know basic ideas.",
+      "That player must take the basic lesson first and build steps after; basic knowledge is a precondition, not an alternative."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The one-page system",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The eight lessons give parts of one method; this section orders them: before, during, after the game.",
+      "Read the lessons for reasons; use this page at the board.",
+      "**Lesson classification — L1:** thinking before knowledge; write steps down; test a book by your games, not its name.",
+      "**L2:** opening tasks, principles, plan — develop, castle, connect rooks; judge a move by the activity it gives, give it to the least active piece."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "**L3:** play the plan, correct it when the position changes; an attacking move is best when safe; in the endgame pawn structure gives the plan.",
+      "**L4:** count only logical moves; think general first, then calculate forcing lines, then judge each line's end position.",
+      "**L5:** attack or neutralize, scan every piece; attack the most active enemy piece on your half; scan king to pawns; ask what the opponent threatens."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "**L6:** know the opponent before the game — newest and lost games, write the portrait, choose the opening, prepare one novelty.",
+      "**L7:** prepare body, nerves and chess; play every game for a win, every tournament for first place.",
+      "**L8:** train active, deep, on one topic; guess the move first, write one conclusion, hold one topic about 23 days.",
+      "**Before the game — body and nerves:** sleep, food, light exercise, rest in last days; write two or three goals for the game."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**Before the game — opponent:** newest games, lost games, six-point portrait, opening he dislikes, one novelty.",
+      "**Before the game — opening:** take a line following the three opening tasks from move one; test the first two moves against the principles.",
+      "**During the game — after every opponent move:** ask one question: what is the idea of this move, and what does he threaten next?",
+      "Think in general before calculating: which of the three principles points to a move — attack, least active piece, maximum activity?"
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Check your plan: are the three opening tasks done? Has material or pawn structure changed since the last plan?",
+      "List candidates: attacking moves first, then scan every piece — king, queen, rooks, bishops, knights, pawns; write every forcing move, even a bad-looking one.",
+      "Calculate: checks, then captures, then attacks; list every opponent answer before calculating one of them; play each line to the last forcing move.",
+      "Judge each line's end in one word: winning, better, equal, worse; compare the words, not the moves."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Ask which aggressive answer the opponent has to your chosen move; a move meeting a counter-blow is not yet a move.",
+      "Play it.",
+      "**After the game:** analyze without an engine, then with it; write one conclusion — the step you skipped.",
+      "Change one step only; hold the new step about 23 days."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "**Board card, in order:** his idea and his threat; the principle — attack, least active piece, maximum activity; candidates — attacking moves, then every piece; forcing line — check, capture, attack; end of line and its word; his best answer to my move.",
+      "Ten seconds of this order is worth ten minutes of random looking.",
+      "**What the system does not do:** it does not choose your opening and does not give you tactics (opponent/opening lessons and tactics puzzles cover those)."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "The system orders what you already know; that order is where most strength comes from."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 9: write your own system of thinking",
+   "pts": [
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "**Task 9:** no position, no file; the work is on paper.",
+      "Part one: write your own system of thinking for a game; part two: compare with the course system and write the final version.",
+      "Your system must work in any position, include the opponent and his ideas, start general and end with concrete lines, and be short enough to remember.",
+      "**Course system:** after every opponent move, and again before you move, ask: what is the idea of his last move, and what will he do next?"
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "If he attacks, you do not have to defend — try to attack.",
+      "Order: (2.1) base principles — attack, least active piece, maximum activity.",
+      "(2.2a) calculation — find all candidates: look at every piece king to pawns; take every forcing move, even a bad-looking one (check, capture, attack).",
+      "(2.2b) calculate every candidate; at the end of the forcing line evaluate the position and remember the evaluation.",
+      "(2.2c) ask which aggressive answer the opponent has — this stops blunders; compare evaluations, play the best move."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "How to work: write your own system first, from memory, in ten lines or less; do not read the course system before finishing.",
+      "Put the two systems side by side; mark steps you have, steps you miss, steps in wrong order.",
+      "Keep course order: opponent, principles, candidates, calculation, last check — the order is the value.",
+      "Test the final version in one rapid game; after it, mark every move where you skipped a step.",
+      "Write the final system on one card; use it in every game for a month before changing it."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "A system you cannot say in ten lines is not a system; the course gives steps, your card makes them yours."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

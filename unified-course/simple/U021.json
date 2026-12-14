@@ -1,0 +1,113 @@
+{
+ "id": "U021",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Coordination beats arithmetic",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Do not do arithmetic: 3+3 = 5+1 = 6, but two minors are much better than rook+pawn in most positions.",
+      "9 = 3+3+3 does not make three minors equal to queen: they are much better, usually better than queen+pawn.",
+      "Reason: coordination — two minors hit same pawn/square from two directions; rook or queen defends only one, so the other takes.",
+      "Pawn cannot help rook/queen; queen cannot attack and defend her pawn at once.",
+      "Reverse: one minor defends while the other stays free."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Only real pawn-rook coordination is advanced passed pawn supported from behind by rook — the exception.",
+      "Modern values: bishop ~3.3, rook under 5, bishop pair in open position ~6.5-7.",
+      "Queen for three coordinated pieces is really 9 for 10.",
+      "Never trade two minors for rook+pawn on equal numbers; when you can win material with pieces vs rook, do it.",
+      "Method with queen for two pieces: don't fear it when his king stays central; take the two pieces, rooks to open file, bishop on long diagonal, mate on back rank."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Limit: rook-supported passed pawn (smaller margin than raw arithmetic); exposed king or raging attack overrides balance; very open positions where rook on open file dominates a badly placed minor pair (rare, must be shown); many loose pawns/pieces where queen's range, speed and forks beat three slow pieces; scattered pieces or pieces tied to pawns — queen dominates."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two pieces for a rook: count the pawns",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Criterion is count including pawns: two pieces for rook is bad arithmetic unless exchange leaves unstoppable majority.",
+      "Count pawns on both wings and the minority that becomes majority after trades — before the pieces.",
+      "Count exchange as whole sequence and points at each step; pawn count is the receipt.",
+      "Look for sequence ending with your bishop taking a rook on a square his bishop cannot reach.",
+      "Fixed pawns are why: when his pawn can no longer advance, count the pieces it frees."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The pawn he takes back is often not the one that matters; look at your own pawn majority.",
+      "With a passed pawn, count pieces left that can cover queening square before pushing to 7th.",
+      "Limit: wrong when his pawn can still move (if...c3 attacks your bishop or his other-wing majority is sound); count his pawn moves before points."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Queen + two knights vs two bishops: king walk",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Keep the bishops; doubled pawns are their price; count what his bishops can do before advancing.",
+      "Stop his checks, centralise queen, then walk king to square no bishop can check.",
+      "Take the pawn break he ignores; it opens a file and wins material.",
+      "Bring queen and second knight to attack, then walk king to safety and mate with knight pair + queen.",
+      "Use when his king has open squares, yours none to fear, his bishops stuck behind own pawns."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Limit: king walk safe only while his bishops cannot check; a bishop with a diagonal to your king costs tempo and attack; the rule cuts both ways."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Imbalances: shorter plan",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "After every major trade ask which side has the shorter plan.",
+      "Keep the bishop without counterpart; easier position follows.",
+      "Count pawns, not only pieces, when queens come off.",
+      "Prefer quiet move keeping imbalance over forcing move needing accuracy.",
+      "King in corner vs queen + dark bishop is usually lost."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Choose imbalance your pieces like, not biggest one.",
+      "Limit: imbalance not automatically winning; only accurate moves kept advantage; otherwise queen + two rooks would have been easier side."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

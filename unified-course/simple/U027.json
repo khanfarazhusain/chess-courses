@@ -1,0 +1,342 @@
+{
+ "id": "U027",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a double attack is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **double attack** is one move that makes two threats at once - two targets, one move - so the opponent, who has only one move, can save only one; two targets need two moves to save.",
+      "Both threats must be real at the same time, not one after the other.",
+      "A **threat** is any move that wins if he does nothing; it does not have to be a check.",
+      "The name describes the effect, not the piece, and the hardest part is seeing it: after each candidate move, ask what else it attacks, and count the targets each candidate hits."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "There are two kinds. One piece hitting two targets is a **fork** - the fork is a double attack by a knight (or any one piece); the words overlap and either is fine, and the knight fork has its own lesson.",
+      "Two pieces hitting two targets is the other kind: a discovered attack, where the front piece moves and hits one square while the piece behind it hits another - the term covers a discovery too, since one move makes two threats."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A third form comes from a capture: taking something with one piece can uncover an attack by another.",
+      "The geometry is the square, not the piece: two targets one move apart from your piece, whatever they are.",
+      "Scan for two of his pieces your one move could touch - pieces on the same rank, file or diagonal, or a knight's distance apart.",
+      "The knight forks on squares where its eight arms meet two pieces (c7, d5 and e6 are the common ones)."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The gain is the difference between the two targets, not their sum, because the opponent answers one of them.",
+      "Two equal pieces are one piece: a move that attacks two knights wins one knight, and only if the attacking piece cannot be taken and the opponent cannot answer both.",
+      "A double attack on a piece and a square wins nothing unless the square is the king's, because squares do not have to be saved."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The best forms and targets",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The best form checks and attacks. A check that also hits a piece cannot be ignored: it is two moves in one, because the check must be answered first and the fork collects afterwards, so the piece is lost anyway and the second attack is free.",
+      "The fork is strongest when one target is the king: he has no time for the other piece, so take it next move."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "When the king is on the board, look for the check that also attacks a piece - when his king is near his queen, give a check that forks; when his rook is loose, attack it and the king.",
+      "A check plus a loose piece is a double attack, and the commonest one.",
+      "The best targets are undefended pieces, king plus piece, and piece plus mate threat; the second target is often the king but need not be - two loose pieces are enough - and is often the queen, whose value pays for any sacrifice."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Loose (unprotected) pieces are the raw material: a piece nothing defends is a target, and the back rank and the undefended queen are the same kind of target as a knight on a bad square.",
+      "Guard your own pieces and his double attacks cannot start - when your pieces are safe, his double attacks are weak.",
+      "The second form is a pawn push. The pawn is the cheapest forker: a push costs one tempo, attacks both squares beside it, and cannot be taken by either target, so a pawn move that attacks two pieces is free."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "It works only if he cannot take the pawn - en passant or with a third piece - so fork with a defended pawn: a hanging pawn is not a fork.",
+      "Look for it when a pawn push gains a tempo and hits two pieces.",
+      "The move is often quiet: a queen or a rook move to a safe square can make two threats at once, and a quiet move that makes two threats is strong.",
+      "Grandmaster moves often make small threats, and most of them are double attacks that are easy to miss."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The double threat: mate plus material",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A **double threat** is one move that creates two threats for the next move - normally a mate threat and a threat to win material. It is the strongest form of the double attack, because the enemy cannot defend both.",
+      "The mate threat is the senior one: he must stop mate, so the material is lost - the whole tactic rests on his having no choice about which to answer.",
+      "The mate threat can even be the only threat: then he must defend the king and the loose piece falls."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A threat of mate is as good as a check, since he cannot ignore it either.",
+      "The classic shape: a rook goes to a square where it threatens mate on the back rank and attacks a bishop - one square, two jobs. The rook on the open file and the queen on a diagonal are the usual carriers.",
+      "The discovered version opens a mate threat on a line while the moving piece attacks a piece - the same arithmetic with two pieces.",
+      "Double threats also come without mate, using a pawn push or a rook lift as the second threat."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The mate threat must be real: if he can stop mate with one move that also saves the piece, you have gained nothing.",
+      "Count his answers: if exactly one move stops mate and it does not save the piece, the material is yours.",
+      "Count the enemy's defences of the mate square before you play, and with two checking squares take the one that also covers a flight square.",
+      "Use it when the enemy king is boxed in by his own pieces, or when a bishop covers the mating square and frees the queen."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "It also works as defence: a threat of mate buys the tempo you need to deal with his attack.",
+      "Use it to build: the first double threat wins a piece, the second wins the game, and the positions are usually the same kind.",
+      "Check plus promotion: the first threat is often a check and the second the capture you want, but the second can be a pawn - a pawn near the queening square is a permanent problem, and a check plus a promotion threat is very strong."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Interference makes both work, because the cut line is why neither can be answered; the defender must choose, and whichever threat he stops, the other wins.",
+      "The endgame shows the same idea - two passed pawns beat one piece - so count the queens, not the pieces, because a promotion changes the count at once, and look at the pawns when the pieces are few."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "When his rook must guard the back rank, push the pawn; when a check and a promotion compete, calculate both; when he has one piece for two passers, look at the pawns; when the king must move, count the promotion."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Creating the double attack",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The first move is often a sacrifice: checks, a capture or a lure (a sacrifice that must be accepted) pull his king or queen to the square you need, so that one move can hit two of his pieces.",
+      "When the fork needs a sacrifice, count it - and when the sacrifice wins by force, take it: the strongest move often costs a piece, so do not refuse it for that reason.",
+      "Look for a first move that forces, and before the fork remove the defender of the square you need."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "A pin and a double attack together win a piece: the pin stops the defence and the fork takes two targets; a pin is a free second target, because a pinned piece cannot run and the other piece is the one that goes.",
+      "When his defender is pinned, look for the knight jump that attacks two pieces.",
+      "A pin can be used twice - the first move sets it, the second wins with it - so when you set a pin, look for its second use before the board changes.",
+      "The order is capture, check, then take; each step keeps the initiative."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "A knight fork needs one safe square: count the squares the knight can jump to before you aim it, because a fork that leaves the knight trapped wins nothing.",
+      "An overworked piece is a threat in waiting: one defender cannot guard two targets on the same turn, so take one and the other falls.",
+      "Find the piece of his that guards two squares; when his queen must guard two pieces, attack both; when a knight guards two squares, take one of them; when he has one defender, add a second target."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Openings are full of double attacks: a pawn move or a knight move often hits two pieces, and the king in the centre is the first target, with a check the easiest second target.",
+      "An early pawn grab is the usual cause - he takes a pawn and loses the squares his pieces guarded - so check the pawn he just took."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The removal of the guard and the fork are often the same move (one tag does not exclude the other), and the sacrifice on the pawn wall is the standard tool: a rook or bishop goes first and the knight forks after it.",
+      "The trap relies on his natural move - the capture looks right and is wrong - but you need the line, not only the idea: calculate to the mate before you play it."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "When he grabs a pawn early, look for the check that forks; when his king is in the centre, use the open lines; when a rook can be given on h7, calculate it; when the trap needs one more move, find it.",
+      "A trap that needs him to make the worst move is not a trap: check his best reply first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Choosing the best double attack",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Some double attacks are better than others, and the first one you see is not always the one that wins.",
+      "A double attack can give him a resource: if his two pieces share a square, he may use it to defend both targets, so count his shared squares first and avoid the double attack that allows them - when his queen and rook share a square, avoid that square.",
+      "Look for the move, or a second square for the same piece, that bypasses his defence."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "The best one often comes with a check (the king must move and the second threat stays) or a mate threat, so take those when available; when two moves look equal, take the one with fewer replies.",
+      "But a check is not always best: if it drives his king towards a defender, the quiet double attack may win more.",
+      "Aim for a threat he cannot answer: he has one move, so give him two problems, not one."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "The damage should be irreversible - take the line he cannot repair, not the one that repeats move after move - because a cat-and-mouse game of small repeated threats lets him defend each in turn; when one threat is parried again and again, find a second one.",
+      "When a move looks strong, look again and ask if a stronger one exists.",
+      "Overwhelming threats end games early - strong players resign rather than defend a lost position for many moves - so when he is short of moves, increase the pressure."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "When a discovery is possible, count both attacks.",
+      "When you are ahead, spend the move on the loose piece rather than on a new attack."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Requirements and limits",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Both threats must be real, and the attacking piece must be safe from both targets: before a fork count the targets and check that the forking piece cannot be taken on the square it lands on.",
+      "A piece that attacks two things and can be taken is a blunder, and \"attacking two things\" is no reason to hang a piece - check that the attacker is not en prise before you count the material.",
+      "The moving piece must not land where the target can take it."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "A double attack on two defended pieces wins nothing - both can be defended and you have only lost a tempo - so check the guards first.",
+      "Two threats that are both small (two pawns, two pieces that can both be defended) win nothing; the threat must be worth more than the move costs, so count the value of each threat first - two threats that both lose material are no threat, and a double attack that loses material is not a tactic.",
+      "Two threats that both need a tempo are only one threat: check that each works alone."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "The defender has a count too. A double attack fails when one enemy move answers both threats - a pawn push in front of your queen often blocks the mating line, and a target that can take your attacking piece ends the tactic - and it can be answered by a bigger threat, after which the attacking piece is the one that must be rescued or lost.",
+      "If the enemy can answer with a check, the fork waits one move.",
+      "Count the material after the enemy's best answer before you call the move a double attack."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "The count decides, and it is often level. A double attack on two things of equal value that can be answered by a threat of its own is not a tactic, just a way of putting a piece where it will have to move again.",
+      "A mate threat that needs a piece you cannot spare - your own king open - is a threat to yourself, and overwhelming threats need sound calculation: a second threat that does not work leaves your pieces on bad squares."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When you are double-attacked",
+   "pts": [
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Meet both threats with one move if you can, move one target with tempo, or counter-threaten something bigger: look for a threat larger than the piece you are about to lose before you answer the fork.",
+      "Facing a double threat with mate, stop the mate - and count what you lose before choosing how."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Process at the board",
+   "pts": [
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "1. List his loose or overloaded pieces, his king's squares and the squares his pieces share; look at his last move and the squares it stopped guarding (check the pawn he just took), and find a square near his king that your pieces control.",
+      "2. List your checks and attacks on loose pieces and find the move that touches two of them - or that starts the mate and hits a loose piece - and if needed the forcing move that puts your piece there (find the two things you want to do, then the move that threatens both)."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "3. Check that one reply cannot answer both threats: check his answers to each, that the enemy has no square covering both, and choose the one that avoids his shared square or gives check.",
+      "4. Find the strongest forcing move you can see, ask whether a stronger one exists, and check that his best reply cannot repair the damage; calculate the whole line.",
+      "5. Play the move he cannot answer and keep the pressure on."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "6. Take the more valuable target (the bigger piece, the one with no defender rather than the nearer one), take the one he cannot stop, and count the material before and after."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When to look for it",
+   "pts": [
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "When two enemy pieces stand on squares one move apart.",
+      "When the enemy queen and a rook share a rank, file or knight square.",
+      "When two enemy pieces stand loose on one line.",
+      "When a check or a mate threat is available."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

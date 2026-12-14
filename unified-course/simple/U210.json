@@ -1,0 +1,152 @@
+{
+ "id": "U210",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Triangulation: losing a move on purpose",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Zugzwang** is the goal, **triangulation** is the tool.",
+      "Walk your king round a triangle of three squares to reach the same position with him to move.",
+      "Triangulation is a way to lose a move on purpose.",
+      "The king walks three squares and returns, so the opponent must move.",
+      "A triangle is three king moves that end where they began, with no pawn moves."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The side that does not have to move wins such positions, so the winning skill is losing a move.",
+      "It is only useful when you want the opponent to move.",
+      "In zugzwang positions, that one tempo is the whole game.",
+      "When the kings face each other with the defender to move, the pawns fall.",
+      "If the kings face each other and it is your move, triangulate."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "If a pawn move only draws and the kings are fixed, triangulate.",
+      "If your king can triangle, his king cannot wait.",
+      "It needs three squares for your king and only two for his.",
+      "Without that surplus the triangle closes on itself.",
+      "A triangle needs three squares your king can use without losing the pawn or the opposition."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Count the squares the enemy king can use before you triangulate.",
+      "A free king cannot be put in zugzwang; watch the enemy king's squares, the triangle needs him boxed in.",
+      "If the enemy king has two squares and no waiting move, walk the triangle.",
+      "When the enemy king is restricted, the triangle hands over the move and the pawn then advances for free.",
+      "Procedure: check if the position would be won with the opponent to move."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Write the position you want with the opponent to move before you choose the route.",
+      "Find three squares for your king that return it to the same place, a route of three king moves that returns your king to the same square.",
+      "Check that no square on the route lets the defender improve, and walk them one move at a time, watching the enemy king's replies.",
+      "If he refuses the square you want, take the other side of the triangle.",
+      "When he must move in the restricted position, advance the pawn and take the pawns."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The triangle must avoid the square the defender wants.",
+      "Kasparov went to e5, not to f4, to avoid the position with Black to move.",
+      "Avoid the square your opponent is aiming for.",
+      "If you want a specific position with him to move, check the route round.",
+      "If he copies your king, change the side of the triangle."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "If your opponent waits, he may be triangulating, so count the squares.",
+      "The pawn move is the last resource, not the first.",
+      "Pushing the pawn usually gives the opposition back; do not push the pawn to gain the tempo.",
+      "If your king has a spare square, use it before you touch the pawn.",
+      "A spare pawn move is the other way to lose a move, but it commits the structure and cannot be repeated."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A spare pawn move is weaker because it cannot be repeated.",
+      "If you have an extra pawn on the wing, keep it as the spare move.",
+      "Triangulation is the last step, not the first: fix the pawns, take the far squares, then lose the tempo.",
+      "It fails if he has a spare pawn move, such as h6 or a6.",
+      "Fix or trade his pawns before you start counting tempos."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "When two kings face each other and nothing can move, count both sides' spare moves: the side with fewer is the side that loses.",
+      "One spare pawn tempo shifts the whole grid by a move.",
+      "Count the pawn moves on both sides before the king moves.",
+      "Triangulate close to the entry squares so he has nowhere else to go.",
+      "A triangle played far away lets his king choose another defence."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Corresponding squares**: in a locked pawn ending every square you step on has one paired square his king must occupy.",
+      "Step onto a square whose pair is out of reach.",
+      "Map backwards from the breakthrough squares, never forwards from where you stand.",
+      "Draw the corresponding-squares grid on paper once for a standard structure; the pattern is repeated in dozens of endings.",
+      "In a blocked position, the breakthrough square is the target and the grid is the map to it."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The same tools work with a bishop on a diagonal or a queen in an open endgame, not only with kings.",
+      "The method is practical: this triangle decided a real game between grandmasters.",
+      "Limit: corresponding squares are exact only in a locked structure with fixed pawns.",
+      "One pawn that can still move redraws the whole grid, and a triangulation played in the wrong place hands the opposition to the opponent.",
+      "These are counting tools, not plans."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Triangulation can lose the game: if the three squares are not all safe, the enemy king enters while you walk, and the pawn falls.",
+      "The method needs a restricted enemy king and a safe triangle.",
+      "With a free king on the board it is only a waste of three moves.",
+      "Triangulation is wasted when the defender has pawn moves of his own.",
+      "Here the white king had none, so the triangle worked."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "With one white pawn move in reserve, the defender can answer the triangle with a tempo and the win disappears.",
+      "Count both sides' spare moves first."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,164 @@
+{
+ "id": "U153",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Restricting his pieces",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Every square you take is a plan he cannot play.",
+      "**Restriction** is the cheapest way to gain space without moving a pawn.",
+      "Tools: a pawn on b5 sends the knight on c6 backwards.",
+      "Tools: a **blockade** in front of a pawn so it cannot advance.",
+      "Tools: a pawn where his bishop's diagonal ends."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Tools: a rook cut off by a pawn on the next file.",
+      "Tools: a knight with all its squares covered.",
+      "Restriction buys time, and time is the point.",
+      "A piece out of play is one fewer piece in his threats.",
+      "You can act on the other wing while it watches."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Restriction does not have to be permanent: \"temporarily\" is enough.",
+      "You need not win the piece, only take it out for the three or four moves your plan needs.",
+      "Choose the piece that matters.",
+      "Restricting the defender of his weakness, or the piece that could break out with a pawn, is worth more than shutting in a piece doing nothing.",
+      "Conclusion: count pieces that can actually join the fight, on both sides; that count, not material, is what the middlegame is about."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use: before an attack, list his defenders — which pieces could reach the wing you attack?",
+      "Use: can you take their squares for one move each?",
+      "Use pawns for restriction, pieces for the attack.",
+      "A restricting pawn costs nothing if defended, and never has to come back.",
+      "Restrict on the side where he is strong; attack on the side where he is weak."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Watch the breakout: a restricted piece usually has **one** freeing pawn move.",
+      "Control that freeing move before committing elsewhere.",
+      "Limit: restriction for its own sake is a slow plan that can drift.",
+      "While you take squares, he may be building an attack; restriction only counts if it stops something real.",
+      "Squeezing costs moves; if his confined piece cannot return for ten moves anyway, the squeeze is a wasted tempo."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Domination: a count of moves, not of material",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Domination** is a count of moves, not of material.",
+      "A position where every legal move costs something is lost without a single check.",
+      "A piece with no good square is a piece in prison.",
+      "Its value on the table is not its value on the board.",
+      "Count the opponent's pieces' squares before counting their value."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The pawns are the first to go: take away the two squares a pawn can move to and it is a statue.",
+      "**Zugzwang** is rare, but the count that produces it is not.",
+      "Count the opponent's playable moves, not his legal ones.",
+      "When a piece has one square left, take that square rather than attacking the piece.",
+      "A sacrifice can be paid in squares: two pawns and a rank are worth a piece when the piece they buy has nowhere to go."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "When you are bound, look for the move that gives material back in exchange for squares.",
+      "The last move of a **bind** is a quiet one.",
+      "A pawn move that takes the last square away finishes as surely as a check.",
+      "When you have a bind, spend the move on a pawn instead of a check.",
+      "Limit: the name promises more than the position delivers."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "White was not without legal moves in the final position; the game has been questioned on that point.",
+      "White could have returned the piece and played on.",
+      "What is true is the count, not the verdict: each available move cost something.",
+      "The resignation was a judgement about that count, not a proof of it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Fixing one wing before opening the other",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Two wings cannot be played at once.**",
+      "Plan: make one wing permanent before the other one opens.",
+      "**Fixing** is a pawn move the opponent cannot answer.",
+      "Fixing moves take away his breaks, e.g. c5, a4, b3.",
+      "When he has no break on one wing, fix the pawns there before starting anything on the other side."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Close the side where **he** has the files, not the side where you have the space.",
+      "The side that cannot open cannot counter.",
+      "Pawn moves that open cost a square around your own king.",
+      "That cost is the price of the file; it is paid once and not returned.",
+      "When pushing the pawn in front of your king, count squares it gives up and make sure the file is worth them."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Files are worth nothing without rooks ready.",
+      "First put rooks where the file will be, then play the pawn break.",
+      "Put both rooks on the files your own pawns will open, before pushing.",
+      "The finish is a sacrifice on the file the pawns opened.",
+      "It works because the other wing is already closed and cannot answer."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Defending against this: keep one pawn move in reserve that can open a file.",
+      "The side with no break loses these games.",
+      "Limit: closing a wing is a commitment and can be closed on the wrong side.",
+      "If his counterplay is on the wing you fixed, the closure is free.",
+      "If he has the file on the other wing, the same preparation time can give him the game while you are still preparing your break."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

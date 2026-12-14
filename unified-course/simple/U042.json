@@ -1,0 +1,189 @@
+{
+ "id": "U042",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "One piece, two jobs",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "An **overloaded piece** has two jobs, or too many.",
+      "It may defend two things, or defend one thing and attack with the other, or guard two entry squares.",
+      "It can do only one job, so a defender guarding two things guards neither well.",
+      "Attack one job and it must give up the other, leaving something loose or a square unguarded.",
+      "This is a tactical target, not an inconvenience."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Overload is the engine inside most double attacks and most \"how did I lose a piece\" positions.",
+      "A defence that looks solid can still have one piece that does too much.",
+      "Hunt overloads before loose pieces: list his pieces that guard more than one square and find the piece with most work.",
+      "The piece with most work is usually the queen or a rook, because they defend from far away and have the most jobs."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Examples of overload: a queen guarding a knight and a pawn, or a piece and a square; a rook holding the back rank and a piece in front of it, or two pawns; two pieces on one file covered by one guard; a queen that must defend and attack.",
+      "Pick the enemy piece you want, count its defenders (count defenders, not attackers: a square with none costs one move, with two costs a forcing line; when two pieces guard one square, take twice there) and list each defender's other duty."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Then give it one more job, attacking the job it cannot drop, the more important job with the cheaper piece, or attacking both squares so the first attack makes the choice for him.",
+      "A check is the cleanest tool, making the defender answer first while the second job waits.",
+      "A check that also attacks the queen: play it.",
+      "The second job is often the queen, so attack her and the piece she guarded is free, or the mate square, open once the defender is taken away."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Take the piece while the guard is busy, then follow the line and count the material at its end.",
+      "The prize is often behind the first piece, the pawns or rook behind falling on the same line.",
+      "The double attack is the practical form: one move hitting two things a single defender guards (a fork, a discovered attack, a pawn push attacking a bishop and a knight at once).",
+      "Three targets is rare but real: a fork that also gives check means the king answer comes first and the third piece is free."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Stop when you are up and the forcing line ends.",
+      "The opposite side: before you rely on one piece, ask what else it defends; a queen that defends and also attacks is doing two jobs and a tempo on her frees the thing she left.",
+      "A defender that steps off its line to win a pawn can leave a mate on the back rank, so when your queen is your only back-rank guard, do not let her chase.",
+      "When every recapture loses something, that is overload, not bad luck."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "When you are the one overloaded, trade off one duty or add a second defender before he attacks.",
+      "A pin can overload by forcing one piece to guard a square and a line at once.",
+      "A bad bishop trapped behind its own pawns is often overloaded too, trying to defend those pawns and find a square.",
+      "**Limit:** the piece is not overloaded if it can meet both threats in one move (a queen move that defends the back rank and keeps the attacked piece), so before you sacrifice count his single-move defences."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The overloaded defence of the queening square",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A pawn can be the hero: the sacrifice aims at the queening square, not material.",
+      "With a pawn on the seventh, one move from queening, count the guards of the queening square and look for the rook lift: a rook on the eighth supports that square.",
+      "His pieces are overloaded, having to answer the pawn and the attack on his king at once.",
+      "Find the move hitting queen and king together (when his queen guards the square, hit her).",
+      "Use his weak back rank as the second threat, asking what it cannot defend."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The first move must be forcing, the one he must answer, and every move must add a threat.",
+      "The queen arrives as the strongest move; a quiet queen move with a new threat often winning faster than the capture.",
+      "Then queen and win the material.",
+      "**Limit:** a queening move that ignores his checks loses the pawn, so take the checks away first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Clearing the landing square for a fork",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Sometimes you must choose between taking material now or clearing a square for a bigger tactic.",
+      "The criterion is a count of the answers: name the single piece that can deal with the move you want next and take that answer away first.",
+      "A fork needs a landing square, not only two targets.",
+      "Count the targets, then check the landing square is empty and no pawn covers it.",
+      "Before a knight fork name the square and the piece on it and move that piece first, with a capture if you can."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A clearing move must carry its own threat: take something so the opponent must answer.",
+      "When a sacrifice works only if his reply is forced, list and count his replies.",
+      "If the recapture is the only legal one, the sacrifice is a trade, not a gamble.",
+      "The square is paid for in points and the price is lower than it looks.",
+      "Count the pawns still in front of the king and the squares they no longer cover after the line."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "An unplayed threat still costs him a move: the threat alone can drive his piece away.",
+      "The last two pieces must cover the escape squares: before the mating move count his empty squares and confirm each is held by a different piece.",
+      "**Limit:** the count assumes the piece moved off the square was doing nothing else; it fails when it is your last guard (a bishop holding g7, a rook holding the back rank).",
+      "Before you clear a square, ask what that piece was stopping."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Overload in games: the trapped rook and the queen guarding g2",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**First game idea:** answer an attack on your queen with a bigger attack.",
+      "A rook can be overloaded when it must guard two things (for example b7 and d8), so Rb8 leaves the rook with no escape square.",
+      "Put his rook on a square with no exit.",
+      "If the rook moves, material can be won when another piece covers the key squares.",
+      "Test the pin he relies on and unpin your piece."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Win the exchange when the rook has no square.",
+      "Trade into the back rank when his queen must guard it.",
+      "A tactical plan, not a long plan: when his queen must guard a rook with no escape, every check wins material, or his back rank has one guard.",
+      "**Second game idea:** ask whether his queen has one job too many.",
+      "A queen move can threaten mate and force the enemy queen to a bad square."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Take with check when it fits (for example take on d4 with check while his king is on h1).",
+      "Overload the queen when it must guard a key square (like g2) and also watch another piece.",
+      "A sacrifice can work because recapture is forced, then the follow-up wins material.",
+      "Use this when his knight takes on h7 and his queen must guard g2, his king has no escape from the checks, and the queenless endgame favours you."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Limits:** forcing moves work only while really forcing: if his queen can leave with check or his rook can reach a safe square, the checks run out and you traded a bishop for nothing.",
+      "In the endgame the plan still needs luft and a move for the king, or the back rank turns on you."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

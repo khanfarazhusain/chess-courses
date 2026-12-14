@@ -1,0 +1,150 @@
+{
+ "id": "U166",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Avoid isolated pawns",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Avoid a pawn with no friendly pawns on either adjacent file: both neighbouring files are free of **your** pawns — the opponent's pawns are irrelevant.",
+      "An isolated pawn is the same weakness as a doubled pawn in its worst form: it can **never** be defended by a pawn, only by pieces.",
+      "That makes your pieces passive and gives the opponent a target that cannot run away.",
+      "The square in front of it is also usually a permanent outpost for the opponent."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Use: when you must recapture and one recapture isolates a pawn, choose the recapture that does not.",
+      "Classic example: pawn on d4 is captured; taking with the c-pawn isolates the new d4 pawn permanently, while taking with a knight (Nxd4) keeps structure intact and puts the knight on a strong central square.",
+      "Taking with a rook is also acceptable if the rook is fine there."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Prefer structures where the \"fix\" for one weakness does not create the next: taking with the c-pawn then leaves an isolated pawn on d4 **and** an isolated pawn on c3 — two long-term problems instead of none.",
+      "If you already have an isolated pawn, play actively: it is a dynamic weakness and fine while your pieces are more active than the opponent's.",
+      "It becomes fatal once pieces are traded."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Limit: the pawn in front of the isolated pawn is the real problem, not the pawn itself; if the square in front is not reachable by the opponent's pieces, the weakness is not serious.",
+      "A passed isolated pawn in the middlegame with active pieces behind it (the **isolated queen's pawn** of the Queen's Gambit) is a genuine attacking asset, not a weakness.",
+      "**Blockading is the one piece that is not a passive defender**: the warning is against tying pieces down to guard a pawn."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A knight on the square in front of the isolated pawn controls its full eight squares in the opponent's half while it freezes the pawn, so it is active and defending at the same time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The IQP: what you get and how to play against it",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**With the IQP you get** space, open lines, the e5 and c5 outposts and a ready-made attack.",
+      "What you do not get is an endgame.",
+      "**Never trade pieces with the IQP**: every trade brings the lost ending closer, and the defender's whole plan is to trade.",
+      "**Play for the d4-d5 break**: rooks on e1 and c1, a knight on e5, and the break prepared before it is pushed.",
+      "**Liquidate at the right moment**: d4-d5 played well turns the weakness into a central storm and the open files become an attack."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**The passer after the break** is not a weakness any more: once mobile it is the attack.",
+      "**Against the IQP, blockade the square in front** with a knight: it stops the break and radiates pressure on both wings while it sits there.",
+      "**Pile on the pawn and trade queens**: the defender's plan is pressure on d4 plus the queen trade, in that order.",
+      "**The defender's reward is the double weakness**: he must always guard d4, so the c-file and e-file are entry points for the endgame."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use with the IQP: keep a knight available for e5 and a rook for the e-file; the break needs both before it needs courage.",
+      "Use against it: put the knight on d5 and do not trade it; the blockade piece is more valuable than the exchange it might win.",
+      "Judge the structure by pawns left, not by the one that is isolated: two pawns against one on the wing you attack is the real count.",
+      "If the break is impossible to prepare, the IQP is already a weakness — switch to defence and aim for the endgame."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: the IQP is only an asset while the position stays open and pieces stay on.",
+      "If the pawn can be blockaded early and queens come off by move twenty, the same structure is simply a weak pawn and the promised attack never arrives."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Spending the isolated d4 pawn",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Decision at move 14: White chose between spending the d4 pawn to gain the h-file and dark squares (h5), and adding a second defender (Be3 or Rd1).",
+      "Criterion: count the moves each plan costs — count attackers he must add to win the pawn, count moves you must spend answering them, and compare with moves the pawn's loss buys you.",
+      "**Count attackers against defenders first**: at move 14 the d4 pawn had one attacker, the queen on d8 down the open d-file, and one defender, the queen on d3; it was not lost and not safe."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**A pawn that needs a rook to hold it is better spent**: defending d4 a second time meant putting a rook on d1, the square the pawn itself blocks; White never played a move whose only job was d4.",
+      "**Count the moves the pawn costs him**: the queen made three moves for one pawn while White played Bf4, Rad1, Bd3 and Ne4.",
+      "**The pawn on the fifth rank is safe**: h5 attacks g6 and cannot be taken by the g7 pawn in front of it, so spending d4 also fixes a pawn on his kingside for good."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**The material count lags the position by ten moves**: White was a pawn down from move 15 and level again at move 28, when the rook took the bishop on e7 the knight had been traded for at move 25.",
+      "**Dark squares are the return on the pawn**: Bf4, Bd3 and Be5 put both bishops on the a7-g1 and h7-b1 diagonals, and the queen reached g3 with the g7 pawn as target.",
+      "Use: when your isolated pawn is attacked once and defended once, count the moves each side needs before you add a defender."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Spend the pawn when defending it means putting a rook on the file the pawn stands on; a blocked rook is worth less than the pawn.",
+      "When you spend it, take a fixed square on the other wing with the same move if you can, as h5 took g6.",
+      "Do not count the pawn twice: accept you are down material until the file opens, and count the moves he spends on the pawn instead.",
+      "Limit: the rule fails when his queen can take the pawn and still defend."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "If the piece that captures on d4 also holds his king together, the pawn is a gift with no return and defending it was right.",
+      "Count the squares his queen covers after the capture before you let the pawn go."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

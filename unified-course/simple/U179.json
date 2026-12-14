@@ -1,0 +1,159 @@
+{
+ "id": "U179",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Kasparov-Karpov: a pawn storm in a Maroczy-type Sicilian",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The line is a standard Sicilian with a **Maroczy** set-up for White.",
+      "**15.a4** restrained b5.",
+      "A4 stopped b5.",
+      "Put the rooks on the file that is open.",
+      "The rooks went on the b-file."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**g5** was the commitment that started the pawns storm on the g-file.",
+      "You want to attack: open the g-file.",
+      "Your opponent has a blocked centre: storm.",
+      "Play f4 and g4 only when the king is safe.",
+      "Take the pawn on b6 before you storm."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Keep the queen able to return to defence.",
+      "Use the bishop on the long diagonal.",
+      "A **pawn storm** needs a closed centre.",
+      "A rook lift to h3 works only with the centre fixed.",
+      "Do not storm with g5 when the centre can open."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The centre can open: do not push g5 yet.",
+      "Do not open your own king when the opponent can counter.",
+      "**40...f5** was Black hitting back and the first sign the storm had run out.",
+      "After gxf6 Nxf6, White played Rg3.",
+      "Black's...f5 was playable earlier."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "You are a pawn up: trade.",
+      "Limit: the storm was a match decision, not a positional one.",
+      "Karpov needed a win in the last round.",
+      "Match decisions change the value of a move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The hole and the g-file: 5...e5 6.Ndb5 d6",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**5...e5 6.Ndb5 d6** buys a hole and a backward pawn.",
+      "The price is d5.",
+      "Accept a hole only when you can name the file and the break that come with it.",
+      "**The doubled pawns open the g-file** for the attack.",
+      "**The break f5 is the whole point**."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Meet f5 or accept the bind.",
+      "**The safe square beats the active one** in a sharp structure.",
+      "**The slow plan**: Nd5, Bxf6, c3, and play the structure.",
+      "**The rook must not be allowed a safe rank**.",
+      "Put a rook on the third rank and slide it to the open file."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Move the king off the file you are opening before you open it.",
+      "Count the pawns in front of his king as attacking units.",
+      "Limit: the g-file pays nothing if the king is still on it.",
+      "**21...Kh8** was played before f5 in the Cheparinov game.",
+      "**22...Kh8** was played in the Smeets game before f5."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Both times it was a wasted tempo the engines disliked.",
+      "The file belongs to whoever can use it first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Dragon: pawn storm against the long diagonal",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**The Dragon trades the h-file for the long diagonal**.",
+      "**White's pawn storm is the plan**.",
+      "Count the tempi it needs.",
+      "**The minority attack with a king on b1** is a real plan.",
+      "**The knight on d3 is worth a pawn** when the king is on b1."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**The x-ray rook on c5 hits the queen and the file**.",
+      "Use the c-file rook before White's pawns arrive.",
+      "**The king walk into the ending** is the point of the whole line.",
+      "Trade queens when the pawn structure favours you.",
+      "Prepare the first fifteen moves of your sharp opening."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Prepare the twenty-first move of the resulting endings.",
+      "Recheck the book line.",
+      "One pawn move can turn a **tabiya** into a mistake.",
+      "Limit: a book move is not a good move once the position has changed.",
+      "Polgar's 12.g4 was theory-adjacent and bad."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Radjabov's 20.f4 was theory-adjacent and bad.",
+      "Carlsen played 31...Ke7? and 33...Qh2? in the Radjabov and Polgar games.",
+      "Theory ends where calculation begins."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,401 @@
+{
+ "id": "U144",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What the pair is and what it is worth",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two bishops cover both colours, the one thing a single bishop can never do.",
+      "Together they are usually better than bishop plus knight, because the knight is slow to change flanks.",
+      "The pair also gives you choices: at any moment you can trade one bishop for his knight and keep a good bishop in the position you want.",
+      "He cannot force the reverse trade nearly so easily.",
+      "What the pair is worth when you think of giving it up: half a pawn with pawns on both wings, up to a full pawn in the endgame."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "That is the number to weigh against the piece or the structure you would get for it.",
+      "Bishops need diagonals, so they flourish when the position is open: if you have the two bishops, open the position.",
+      "The pair is strongest in open and semi-open positions, with pawns on both wings, where their range and flexibility pay.",
+      "An open position means few or no pawns in the centre."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "In a symmetric position, dissolve the central pawns and queens and leave White with two bishops and Black with two knights: material is identical, and the position is crushing for the bishops.",
+      "It is symmetric, so it is the bishops, not the extra first move; even with Black to move it is close to winning.",
+      "Give Black just one bishop back and the advantage evaporates: it is the pair that is decisive, and an open position that lets them work."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Bishops need no support and cost no time: one move to attack from any distance, safe behind their own pawns.",
+      "A knight needs a pawn behind it and several moves to reach an attacking square.",
+      "So a pawn can be attacked by a bishop instantly and by a knight two moves later, and in the meantime the knight is a target.",
+      "Power rises with the number of open diagonals: the same bishop controls 9 squares on a cramped diagonal, 11 from d3, 13 from e4."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Playing with the pair",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Own the pair: open the position, put pawns on the opposite colour to your bishops, and play on both wings.",
+      "The pair wins by width.",
+      "With the bishop pair: exchange pawns, open files and diagonals, and do not give up material for it.",
+      "The conversion is slow pressure on everything at once, not a tactic.",
+      "Keep the bishops far from the enemy pawns, not in front of them: a bishop behind its own pawn chain on g2 is perfectly safe."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Against bishop plus knight: trade the bishop he defends with least.",
+      "Attack the knight's support squares rather than the knight.",
+      "Against bishop plus knight, squeeze both pieces: put your pawns on the same colour as his bishop, so his own pawns and yours block its rays.",
+      "Deny the knight advanced outposts and central squares.",
+      "Take the knights' outposts away with pawns: a knight with no square is a bishop's victim."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Facing the pair",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "When you face the pair: close the position.",
+      "Blocked pawn chains take the bishops' range away, and in a closed position the knight is the better piece.",
+      "Build knight outposts: a knight that cannot be kicked sits in the middle of the bishops' board and makes their range irrelevant.",
+      "Before anything else, fix the pawn structure: a closed chain is a positional draw offer to the bishops.",
+      "Get the knight to the 5th/6th-rank outpost early."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Be willing to trade one bishop for it: the pair's main asset is exactly what you are taking away."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits of the pair",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The pair is not a law: two bishops without pawns to attack, or with all their own pawns on one colour, can be worse than a knight and a good pawn structure.",
+      "\"Keep it closed\" is only a plan if you have a knight that can use the closed position; otherwise you have simply made your own pieces passive.",
+      "\"Open\" cuts both ways: opening the position while your king is still in the centre is one of the classic ways to lose; castle first, then open."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "If the position is already closed with fixed pawn chains, the pair is worth much less and may be the wrong thing to keep.",
+      "With two bishops against a bishop and a knight, opening the position is exactly the plan.",
+      "With two bishops against two bishops, the exchange of one bishop can be the priority instead."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the Berlin",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "3.Bb5 Nf6 4.0-0 is the Berlin.",
+      "4...Nxe4 is about equal — equal, not a win — and is the line Kramnik used to hold Kasparov: in the Berlin, take on e4 to equalise.",
+      "When Black takes with the knight on d4, White gets the bishop pair and the knight leaves the board.",
+      "4...exd4 is the calmer recapture: take with the pawn on d4 when you want the centre.",
+      "In the modern line, 6.d5 pushes the knight away and opens the c1 bishop: meet a knight on e4 with d5."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "8.dxc6 and 9...d5 opened the centre while the black king was still on e8.",
+      "When cramped, give the pawn back to free the bishop: 10...exf3 gave the pawn back, but the king stayed in the centre.",
+      "Open only when your king is safe: do not open the centre with the king on e8.",
+      "Watch the open files when the king stays on e8: a king on e8 is a target, and open lines punish an uncastled king.",
+      "When his king stays in the centre, open the lines."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "If you play the Berlin: take on e4.",
+      "Limit: the Berlin is equal with best play, so the fault was king safety, not the opening; Kramnik showed the defence is sound for Black."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: counting the pair's pawn breaks",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Choice at move 20: 20.b4 offers the b-pawn to make the pair stand still, while 20.Nd4 or 20.Rfd1 improve pieces and leave both pawns free to advance.",
+      "Criterion: count the squares the pair can still use.",
+      "A hanging pair is a target only once it can no longer move, so the first move against it takes its pawn breaks away.",
+      "Count the breaks before the targets: Black's c-pawn could go to c4 and his d-pawn was held by the bishop on d3, so the pair had one move left between them; 20.b4 asked the question immediately."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The pawn you offer is the one that does not matter: 20.b4 offered a pawn no piece of Black's could attack.",
+      "20...c4 declined it and fixed the c-pawn on the fourth rank, where it could never take anything again.",
+      "The pair becomes one pawn and one hole: the central pair was gone, the d5 pawn stood alone behind the c4 pawn, and the knight on d4 had the e6 and f5 squares.",
+      "The count then moves to the piece that was defending: after the exchange on e4, Black had queen on e4 and bishop on b7 for two rooks and a queen."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The fixed pawn is then the only target: both rooks go on the d-file and the queen on c3, and the c4 pawn has four attackers and no defender that can reach it.",
+      "The push fixed the pawn on move 20, and the pawn was taken later on c4.",
+      "Use: when his pair can still advance, play the pawn move that takes its break away before counting attackers on the pawns.",
+      "Offer a pawn he cannot attack: if no piece of his covers the square your pawn stands on, the offer costs nothing and the answer tells you which pawn he intends to keep."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "When one pawn of the pair advances past the other, count the squares the advanced one no longer covers: that is where your knight goes.",
+      "With a fixed pawn, count your attackers and his defenders on its square before doubling anything; four against none is the point to take.",
+      "Limit: the push is wrong when his pair is not fixed; if his d-pawn can take on c4 or his c-pawn can take on b4, the offer opens the position for his bishops and gives him the squares you wanted.",
+      "Count his pawn captures before you offer the pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: holding the pair with a pawn duo",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Choice at move 17: 17...g5 starts a pawn attack on the wing, while 17...d4 or 17...Qe5 move the pair or the queen.",
+      "Criterion: count what the pair is doing where it stands.",
+      "Two pawns on c5 and d5 hold a bishop, a knight and two rooks on the two files.",
+      "Every one of those pieces is worth more held than the pawns are worth advanced.",
+      "Count the pieces your pair keeps occupied before spending a move moving it."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "On c5 and d5 the two pawns faced bishop on d3, knight on c3 and both rooks on c1 and d1, and none of those pieces crossed to the kingside for many moves.",
+      "A pawn tying down two rooks works harder than a pawn that advances.",
+      "The first wing push takes squares from his knights: when you attack the wing, count the squares each push takes from his knights.",
+      "G5 took f4 and h4 from White's knights, and g4 took f3 and h3, leaving the g3 pawn as a target on the file the rook was opening."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The rook and queen follow the pawn: put the rook on the file the wing pawn opens before pushing the pawn further; Rh8 arrived while the h-pawn was still on h5.",
+      "The bishop took d6 and looked at the e5 and f4 squares the knights wanted.",
+      "The trade on g3 opens the file he attacks on: after f2 is vacated, the h-file stands open with the rook on h8 and the square in front of the king empty."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The break comes after the attack is ready: the c-pawn moved only on move 31, and the bishop on c5 then hit the knight on e3 that the f-pawn had uncovered.",
+      "Move a pawn of the pair only when it hits something.",
+      "The count at the end left Black a rook, a bishop, a knight and five pawns against a bishop, a knight and four pawns.",
+      "Use: count the pieces your pair holds on the c- and d-files before thinking of pushing either pawn."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Limit: holding the pair is wrong when he can take it; if his bishop on d3 reaches h7, or his knight can come to b5 and e6, the pawns are targets and every tempo spent on the wing costs one of them.",
+      "Count his attackers on c5 and d5 before committing to standing still."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: giving the pair for activity",
+   "pts": [
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Choice at move 7: put the bishop back on g3, or take on c4 and accept doubled pawns.",
+      "Judge by the pieces, not by pawn shape alone: compare the two plans by counting activity.",
+      "Taking on c4 gives Black the bishop pair and White doubled f-pawns, but White keeps the e-file and the bishop on d6 has no good diagonal.",
+      "Modern engines prefer White here: the bishop pair is worth less than activity and a target."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "A bishop pair is a plan only for the side that can use the diagonals; when the pair has no targets, the plan is to take it off the board.",
+      "Spend your activity to force the trade: bring the knight to e4 and offer the trade on f6.",
+      "Play Be4 to take the last bishop and keep the light squares weak: Ne4, Nxf6+ and Be4 remove both bishops and leave the light squares c6 and b7 weak.",
+      "A weak pawn is the second target: use the d-file, and the c5 pawn falls when the rook reaches d7."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "The lecture marks 20...Bc5 as the losing move; 20...Bxe5 held the game.",
+      "Use: when his bishop pair has no open diagonal.",
+      "Use: when you have a half-open file and he has a weak pawn on it.",
+      "Use: when the trade leaves you a knight against a bishop with weak squares.",
+      "Limit: the doubled pawns are a real cost; if his bishop pair has open diagonals and your e-file stays closed, Bxc4 leaves you a bad structure and no target, and the retreat with Bg3 is the better plan."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: giving the pair but keeping the light squares",
+   "pts": [
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "4...Nc6 blocks the c-pawn but supports e5, and the block is worth it: ask what a knight on c6 does for your e5 push.",
+      "7...Bxc3+ gives White the bishop pair but keeps the light squares under control: give the bishop pair if you keep the light squares.",
+      "9...a5 and 10...a4 provoke 11.Nd2, and the knight leaves e5: use a wing pawn to pull his knight off the key square.",
+      "11.Nd2 was the mistake; 11.b4 holds.",
+      "11...e5 then works, because the queen's x-ray on e5 has gone: play the pawn break as soon as the guard has gone."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "15...Ne4 and 16...Nxc4 take the bishop pair away, and Black gets the light-square bishop without a counterpart.",
+      "Park the bishop on the long light diagonal and take his bishops.",
+      "18...Qg5 threatens...Bh3, so f4 is forced: Bh3 forces f4.",
+      "37...Qxg2+ deflects the queen and collects the rook: do not take the bishop first.",
+      "Use: when your knight can sit on c6 and still support e5."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Use: when his bishop pair has no squares and your bishop has a diagonal.",
+      "Use: when his king stands on the same light diagonal as your bishop.",
+      "Limit: a knight on c6 is bad when the c-pawn needs the square; if your plan needs c5 and the knight blocks it, the gain on e5 does not pay, and the knight becomes a target on the open file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the pair stretching the wing",
+   "pts": [
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "17...g6 and 18...Bg7 point the dark-square bishop at b2 and a1: start with the bishop move that aims at his weakest pawn.",
+      "19...a5 and 20...a4 stretch the queenside before the rooks arrive: stretch his wing with the pawn that the bishop supports.",
+      "21...a3 damages his structure, and 22.b3 then lets...c4 fix the light squares his light-square bishop cannot cover.",
+      "Push the pawn to the square that makes him choose between pawns."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "25...f5 and 26...fxe4 open the second long diagonal for the bishop on g7: open the second diagonal with a pawn break.",
+      "32...Bb2 parks the bishop on the long diagonal and adds pressure on e4: park the bishop on the long diagonal and take the pawns it sees.",
+      "33...Nd3 was stronger than 33...Bxd5.",
+      "38...Bd4+ wins because the knight on d7 is protected by the king, so it is immune.",
+      "Use: when you have both bishops and his queenside pawns are loose."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Use: when a wing pawn can be stretched without weakening your king.",
+      "Use: when your bishop has a long diagonal and his king has no cover.",
+      "Limit: stretching the wing is slow; if his centre is free to move and your own king is still in the middle, a5 and a4 let him open the position while your pieces stand on the edge."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the pair with an open centre",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "5.d4 and 7.cxd5 open the centre early, and the bishops are strong in that position: open the centre while your bishops still have squares.",
+      "17.e4 breaks the centre and wins a pawn, at the cost of pressure on d4: take the pawn only if the follow-up hits his centre.",
+      "19.Nxe4 regains the pawn, and Black's pressure never arrives.",
+      "21.Bxc4 and 23.a3 24.Ba2 give White the light-square bishop against a bishop with no target: trade your bad bishop for his good one."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "23.Nd5 and 24.Nxb6 take the dark-square bishop, so White collects the bishop pair.",
+      "27.Bc3 puts the bishops on c3 and b1, and the **battery** on the b1–h7 diagonal pins the knight: put the bishops on the diagonals that point at his king.",
+      "30.Nxd4, 31.Qh5 and 35.Qg4 take the open lines before Black can untangle.",
+      "Improve the king with a small move before the forcing line.",
+      "32.Bxf5 and 33.Bh7+ give up a bishop to win, because Kxh7 allows Rxe2 taking the queen."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Use: when the centre opens and you have both bishops.",
+      "Use: when his bishop has no diagonal and yours has two.",
+      "Use: when a small king move improves your position before the tactics.",
+      "Limit: the bishop pair is only strong in an open position; if the centre is closed and his knights have good squares, the two bishops have nothing to look at, and the pawn given for them is a real loss."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,42 @@
+{
+ "id": "U096",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "See the x-ray, dream the mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "See the **x-ray** first: the bishop looks through a piece to the square behind it.",
+      "Imagine the rook and queen on the file: if they were there the mate would be real; move towards the dream, each move bringing one piece closer.",
+      "The first move often attacks, a small threat gaining the tempo for the big idea.",
+      "The x-ray becomes real on h8 when the file opens and the mate appears.",
+      "His expectation is your weapon: he prepares for a normal move and misses the pattern."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Patterns let you dream: practice turns a hope into a calculation.",
+      "Procedure: look along the diagonal behind his pieces and find the x-ray line to his king.",
+      "Ask where your rook and queen would mate and name that square.",
+      "Bring the pieces with forcing moves (use a small threat to gain a tempo).",
+      "Open the line and mate."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use it when a bishop x-rays his corner, the h-file can be opened, he has no defender near the king, and you need a plan, not a tactic.",
+      "Limit: a dream is not a mate; if his king can move to the g-file the x-ray gives nothing."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

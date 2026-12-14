@@ -1,0 +1,349 @@
+{
+ "id": "U205",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What an endgame is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A position is an **endgame** when four signs are present: little material, a king free to fight, pawns that can become queens, and methods of its own.",
+      "One sign alone does not decide it.",
+      "If the four signs are there, name the phase and play the position as an endgame.",
+      "Keep the four signs in mind when you decide to trade pieces.",
+      "The **king** changes job: in the opening you hide it behind castling; in the endgame you send it forward, because no mating attack is left to fear."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Ask if either king can leave its shelter; if it can, send it to the centre.",
+      "A king that stays home in an endgame is a piece you do not use.",
+      "If your king still sits on g1 and the queens are off, walk it to the centre.",
+      "A **pawn** gains value as pieces come off, because the pawn is the only unit that can turn into a queen.",
+      "Every passed pawn is a plan for both sides."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "List the passed pawns of both sides and name the square each one needs.",
+      "Count the pawn moves to the queening square before you count anything else.",
+      "If neither side has a plan, look for a pawn break.",
+      "If you are material down but the board is nearly empty, count pawns, because the king can now fight for them.",
+      "A pawn is stopped by one enemy piece: attack that piece, not the pawn."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The endgame has its own methods: **opposition**, **triangulation**, **zugzwang**.",
+      "They use quiet moves and exact counting, not force.",
+      "Look for a method, such as opposition, before you look for a tactic.",
+      "An **ending** is a name for material, not a time.",
+      "**Rook ending** and **pawn ending** say which pieces are left; they do not mean the last minutes of a game."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Count the material on the board before you choose a plan.",
+      "If someone calls a position an ending, ask which material is left.",
+      "Study for principles, not for a catalogue of positions.",
+      "A rule that fits many positions is worth more than one position you have memorised.",
+      "Limit: the four signs can mislead."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A rook and bishop against a lone king has little material, but it is a mating exercise with one correct order, not a struggle of plans.",
+      "Low material is a sign, not a rule.",
+      "Read the pawns and the kings first; the count of pieces only tells you what to look for."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Theory and practice",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Theory** answers two questions for one position: what the result is, and how to reach it.",
+      "Learn them together, because a result you cannot reach is worth nothing.",
+      "Learn the result before the technique.",
+      "Take one theory position and learn its result and its first move.",
+      "A practical game gives what theory cannot: the feel of an active king, an active rook, a passed pawn, and the cost of one wrong move."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Play over a practical game with the same material, and stop at the first trade.",
+      "A game you can explain without a board is a game you have learned.",
+      "To learn one position, find a game where a master reached it.",
+      "Every complex endgame breaks into simpler ones, usually a rook ending and then a pawn ending.",
+      "One practical game therefore repeats several theory positions."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Name the theory position behind that trade, if there is one.",
+      "If you see a rook ending coming, name the pawn ending it may become.",
+      "Errors stay part of the game at every level.",
+      "Study the common error as well as the correct method, or you will repeat it.",
+      "Note the move that changed the result, and say why it was wrong."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Most endgame errors are one move away from a known method.",
+      "If you lose an endgame, mark whether the fault was theory or practice.",
+      "Keep the theory list short and named.",
+      "A few positions, learned exactly, carry most of the value.",
+      "Short material lists beat long ones, because you meet them more often."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "When you choose what to study tonight, take the material you met last week.",
+      "Choose the method you will finish.",
+      "A book you abandon teaches nothing, however complete it is.",
+      "Write both positions, theory and game, on one card.",
+      "Move to a new material only when the first card is clear."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Limit: practice without theory leaves gaps.",
+      "A player who studies only games meets the same drawn rook ending again and again and loses it, because no game showed the defender's exact drawing method.",
+      "The comfort of a game does not replace the answer to \"what is the result here\".",
+      "Take the theory first for each material, then the games."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Methods, not names",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Keep **methods**, not names.",
+      "A method fits many positions with different material; a named position fits one position on one board.",
+      "Write the method you are studying in one sentence, with no material in the sentence, so it can fit other positions.",
+      "A method you can state without pieces is a method you can use.",
+      "If you feel lost in theory, pick one method and find it in three games."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**Shouldering**: use your own king to block the enemy king's road to the pawn.",
+      "The pawn then queens while the other king walks the long way.",
+      "Shouldering works only while your king is close enough to touch the enemy king's road.",
+      "When a pawn race starts, ask if your king can shoulder the enemy king first.",
+      "Find one position with two pawns and one king, and apply the method; find the same method again in a rook ending."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Opposition** and the **waiting move** are the tools of zugzwang.",
+      "They force the opponent to move when every move makes the position worse.",
+      "A waiting move must be legal and safe; check that it gives nothing away.",
+      "If you have no useful move, look for a waiting move that keeps the position.",
+      "If your opponent must move in a blocked position, he is in zugzwang."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Rook and pawn endings are the most common endings, so they return the most for each hour you spend on them.",
+      "Count the rook endings in your own games; the count tells you what to study.",
+      "Take a path from simple to complex: mates, then king and pawn, then rook and pawn, then rarer material.",
+      "Each step uses the one before it.",
+      "Study the endings you lose."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "The material you lose most often is your next subject, whatever a book says about the order.",
+      "Note which material you lose most often, from your own games.",
+      "Take the next method from that material, not from a list in a book.",
+      "Limit: a method cannot repair a position that is already lost.",
+      "Shouldering needs a king near enough to touch the enemy king's road, and zugzwang needs a position where every move loses something."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "If the pawn is one square from queening and your king is on the other wing, no method helps.",
+      "Methods guide the choice of move; they do not change the count of moves."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Time and stamina",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "An endgame needs exact moves, so the minutes you spend earlier are minutes you cannot spend now.",
+      "Protect time for the last phase.",
+      "A solid opening and a simple plan leave both time and a sound pawn structure for the ending; a sharp line leaves neither.",
+      "Play with an **increment** when you train.",
+      "Without one, the clock decides the ending, and the result teaches you nothing about technique."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Choose a time control with an increment for your training games.",
+      "If you train online at 3+0, change to 3+2 for your endgame practice.",
+      "An increment buys exactness, not speed.",
+      "Judge your endgames from games that had an increment; a loss at zero increment says nothing about your endgame skill.",
+      "**Stamina** is part of technique."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The critical endgame decision often comes after four or five hours of play.",
+      "A long game is a physical task; the clock is not the only opponent.",
+      "If you are tired and the position is equal, simplify, then play slowly.",
+      "Use the moment when the game simplifies to think.",
+      "It is the cheapest place in the game to count."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Note your clock time when the queens come off, and spend a few seconds there on the count of pawn moves and king moves.",
+      "Save the counting for the moment of simplification.",
+      "If you have five minutes and a rook ending, count the pawn moves first.",
+      "Play the ending with a plan you can state in one sentence.",
+      "After the game, check the last ten moves for panic moves."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Note the first move you played in a panic, since it is usually the losing move.",
+      "Keep a list of endgames you lost with time on the clock, and a list you lost on time; the two lists need different work.",
+      "If your opponent is in time trouble, keep the position complex; do not simplify.",
+      "Limit: more time does not make a lost endgame drawn.",
+      "If the pawn is too far and the king too near, an hour will not save the position."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "An increment can even cost you: a player who trusts the clock often plays slower in a won position and lets the opponent improve.",
+      "First know the result, then spend the time on the technique."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Why endgames deserve study",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Engines refine endgame rules; they do not replace them.",
+      "A method that was correct in 1924 is correct now.",
+      "A method you learned years ago is still true, so check it, do not doubt it.",
+      "Opening theory expires with each engine generation.",
+      "Endgame theory does not expire, so study time there keeps its value."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "While the rules of chess stay the same, a won endgame stays won.",
+      "Learn the ones you meet often, and the knowledge never expires.",
+      "Everyone uses the same few methods: a beginner and a grandmaster both use opposition and the active king.",
+      "If you have a queen against a bare king, use the method you learned, not instinct.",
+      "Endgames decide games that were lost earlier."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "One drawing method can save a game you had no right to save.",
+      "A drawn ending is worth as much as a won one in the score.",
+      "If you are worse in the middlegame, aim for the drawn endgame you know.",
+      "Exact counting and long plans, learned in endgames, help the whole game, including the middlegame.",
+      "If a coach gives you an opening novelty, ask if your endgame basics are firm first."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Choose one basic endgame and learn its result exactly.",
+      "Learn the result first, the technique second, the variations last.",
+      "Practise the technique until you can play it without a board.",
+      "Note where the same technique appears in a game you played.",
+      "Return to it after a month and play it again; repetition is cheap here, because the answer never changes."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Add one new basic endgame only when the last one is firm.",
+      "If you meet the same ending twice, learn it properly the second time.",
+      "Limit: endgame knowledge is stable, not complete.",
+      "A method that wins one position may fail one pawn further back, and two positions that look alike can have different results.",
+      "The stability of the rules is a reason to learn them exactly, not a reason to trust a memory of them."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Always check the pawn placement before you claim the result."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

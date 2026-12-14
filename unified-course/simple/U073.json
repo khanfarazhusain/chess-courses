@@ -1,0 +1,24 @@
+{
+  "id": "U073",
+  "secs": [
+    {"h": "Epaulette mate", "pts": [
+      {"n": 1, "x": "His own rooks sit on his king's shoulders like epaulettes. They take the squares he needs, so they are your walls.", "sub": [
+        "Count what his rooks block. The queen mates between them, on the square the rooks cannot reach.",
+        "Deflect first: a check pulls his queen off the mating square, and checks drive his king to where the mate is.",
+        "It can be seen from afar: a strong player steered towards it for many moves.",
+        "Limit: it fails if his rooks can move or take the queen. Check that they are pinned or blocked."
+      ]},
+      {"n": 2, "x": "Use it when his king has no square of his own.", "steps": [
+        "Look for a king between two of his own rooks (rooks on the king's file).",
+        "Find the queen's square between them.",
+        "If his queen guards that square, deflect it with check (with tempo).",
+        "Mate with the queen."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U073.p1": [["rooks on his shoulders, his own pieces flank king; epaulets liability, take squares", 1], ["his pieces are your walls; count what rooks block", 1], ["queen mates between them, square rooks cannot reach", 1], ["deflection first: check pulls his queen from mating square; checks drive king to mate square", 1], ["Carlsen saw it from afar, played towards it many moves", 1], ["Carlsen name", "ref"]],
+    "U073.p2": [["note king and two rooks, king between own rooks, rooks on king's file", 2], ["find queen's square between", 2], ["pull defender with check, deflect with tempo, when queen guards mating square", 2], ["mate with queen", 2], ["use when king has no square", 2]],
+    "U073.p3": [["fails when rooks can move or take queen; check pinned or blocked", 1]]
+  }
+}

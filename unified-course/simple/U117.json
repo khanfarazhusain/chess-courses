@@ -1,0 +1,91 @@
+{
+  "id": "U117",
+  "secs": [
+    {"h": "Calculate before you panic or resign", "pts": [
+      {"n": 1, "x": "A threat is a reason to calculate, not a reason to retreat.", "sub": [
+        "List the forcing moves before you choose the passive one.",
+        "Write the threat in one sentence: which piece, which square, which move follows. The answer often sits in the sentence.",
+        "Intuition can frighten you: a pin or an attack on your queen feels worse than the position is.",
+        "A pin is not a loss. When you are pinned, count which pieces can still move.",
+        "Do not recapture on reflex. The recapture is one line among several, and the one he has prepared.",
+        "One check can change everything, even in a bad position. It can force a choice where every choice loses material."
+      ]},
+      {"n": 2, "x": "Do not resign while a line is left.", "sub": [
+        "A losing defender calculates before resigning: the position is lost only when every line loses.",
+        "A resignation cannot be taken back; a calculation costs a minute. Do not resign while a capture exists.",
+        "When you feel panic, stop. Do not resign and do not move fast: count for one minute.",
+        "\"calculate before you resign\" fails when the forcing line loses by force and the clock is nearly empty.",
+        "The same calculation that finds a win also shows when a check gains nothing. Then the quiet defence is right.",
+        "\"Do not panic\" is not \"do not defend\". In most bad positions there is no saving check: defend calmly and wait for a mistake."
+      ]},
+      {"n": 3, "x": "The order of search under pressure:", "sub": [
+        "With few resources left, checks come first. List them before you judge the position. When a threat lands on your king, list every check you can give before you defend.",
+        "When checks are few, count the captures first. A capture that only loses a piece is not a resource. If the captures lose, list the checks.",
+        "When the checks run out, list the captures, then the major threats. An attack on his queen is a major threat; an attacked queen is not in check, so you need not move it at once.",
+        "A check that gains nothing still goes on your list. Count his checking replies before you commit.",
+        "After his reply, look at what it stopped guarding (the queen that took a piece stopped guarding d4). His safe move can be your chance: look for the unprotected square after it."
+      ]},
+      {"n": 4, "x": "Judge the final position, not the gain.", "sub": [
+        "A line that wins material is not good if it leaves him enough counterplay to hold.",
+        "Compare the loss of your queen with your own threat, and play the bigger one.",
+        "Deep calculation costs clock time. Check the clock before a long line, and save long lines for long time limits. In a fast game, check the forcing moves and play the safe move.",
+        "In the opening, calculation is a shield: check his checks and captures before you take a pawn.",
+        "You are material down: look for the sacrifice that turns defence into attack.",
+        "A piece is offered: calculate the capture and the refusal before you take. Calculate also when time is short."
+      ]}
+    ]},
+    {"h": "Worked positions", "pts": [
+      {"n": 5, "x": "Position 34: only one check, and every choice lost material.", "steps": [
+        "The captures lose, so list the checks. Your queen is attacked and it looks lost? Still list the checks.",
+        "If you have one check, play it before the defensive move.",
+        "Look at every reply, and at the squares each reply stopped covering (the queen that took a piece stopped guarding d4).",
+        "Take the material or the mate the reply gives."
+      ]},
+      {"n": 6, "x": "Position 113: it looked lost, the rook had to be taken and the attack seemed over. Do not resign: take the forced capture, then check all the checks.", "sub": [
+        "His knight check on h6 also hit the rook on f8: two things under attack.",
+        "The only legal move was the queen capture on h6. It lost the queen, so it was calculated with care; a forced move is cheap to calculate.",
+        "He did not take the queen with the bishop, because that recapture won material. That gave one free moment.",
+        "His reply check left a weakness: f1 was unprotected, and Rxf1 was mate.",
+        "Method: play the only legal move; list his replies and the material after each; find the moment you have a free move; check all the checks from it; use the unprotected square and mate.",
+        "Use it when you are a queen down, when only one move is legal (play it, then look again), when he plays safe (find the weakness), or when mate is one check away.",
+        "Limit: a desperate capture can lose faster, and he may find the safe reply that keeps the material. The line needed his choice: when he takes the queen, the attack ends."
+      ]},
+      {"n": 7, "x": "Position 136: it looked bad, but the checks were calculated before any panic. Only one check existed, Rf1+, and it took h2 from the king.", "sub": [
+        "If the king took the rook, the queen check won the queen. The two passed pawns decided after.",
+        "If Kg2, the rook stayed and the queen check still won the queen. One check won in both lines.",
+        "It was strong because the king's squares were counted first. A check that takes a square is strong.",
+        "Method: count the king's squares after each check; play the check with the fewest replies; read both replies; win the queen in both; then evaluate.",
+        "Use it when the position looks bad (count the checks), when the king has one square, or when one check wins against both replies. Passed pawns decide the endgame.",
+        "Limit: a check that wins the queen can still lose to a counter-check, and the pawns may be stopped. Count his checks too."
+      ]},
+      {"n": 8, "x": "Position 156: the threat was bigger than the loss of the queen.", "sub": [
+        "The checks were dropped: the opened file led to no weakness you could reach.",
+        "The capture Rxd3 stayed: the queen reply weakens the rank and the checks reach the king. A queen check on e1 was blocked; the check on f1 was mate.",
+        "The major threats include an attack on his queen. The move was the pawn to e2, making a killer square on e1: if he took the queen, the pawn took back and mated.",
+        "Method: keep the checks that reach a weakness, the captures with spice (one that removes a defender is spice), and the major threats. Play the bigger threat. If your queen goes, take back and mate.",
+        "A killer square wins the game, and a pawn move can make one (it opens the square in front of the king). Your queen is attacked: look for a mate first. The check is blocked: look at the mate. A piece up: keep the attack.",
+        "Limit: a queen attack can also win a piece, and he may take your queen with check. Count the reply before you leave your queen on the board."
+      ]},
+      {"n": 9, "x": "Position 203: Black was up material and under attack at once. Still start with the checks: do not panic.", "sub": [
+        "Two checks. Qc1+ did nothing and was dropped. Qxb1 had spice: it made the whole back rank weak, so it was kept and tested.",
+        "After it no checks were left, and the only capture lost the bishop. So the major threats were listed: Rc8, Bd5, Ba6.",
+        "Ba6 was best: it attacked the queen and kept control. It left a simple position with the exchange and a pawn up.",
+        "When ahead, the aim is to trade and keep the win simple. Trade pieces, not pawns; take a trade that leaves you up. A simple win beats a beautiful one.",
+        "Method: list the checks and drop the pointless ones; take the forcing move that makes the back rank weak (a weak back rank is spice to use later); when the checks run out, list captures, then major threats; choose the threat that leads to the simplest winning position.",
+        "An attack on you does not cancel your own. When ahead and in danger, look for forcing moves.",
+        "Warning: here the enemy knight on a3 can take the queen on b1, so the capture loses the queen for a rook. The line works only where that knight cannot reach b1."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U117.p1": [["threat = reason to calculate not retreat; forcing moves before passive one", 1], ["threat in one sentence: piece, square, following move; answer often in sentence", 1], ["intuition frightens: pin or queen attack feels worse", 1], ["pin not a loss; count pieces that can still move", 1], ["losing defender calculates before resigning; lost only when every line loses", 2], ["resignation cannot be taken back, calculation costs a minute; not while capture exists", 2], ["panic: stop, no resign, no fast move, count one minute", 2], ["no reflex recapture; one line among several, the one he prepared", 1], ["one check changes everything even in bad position; forced choice where every choice lost material", 1], ["in the lectures", "ref"]],
+    "U117.p2": [["few resources: checks first; list before judging; threat on king: list every check before defending", 3], ["checks few: count captures first; capture only losing piece not resource; captures lose: list checks", 3], ["checks run out: captures, then major threats incl. attack on queen; attacked queen not check, need not move at once", 3], ["useless check still on list; count his checking replies before committing", 3], ["after reply: what it stopped guarding (queen stopped guarding d4); his safe move your chance; unprotected square", 3]],
+    "U117.p3": [["judge final position not gain; material win with enough counterplay to hold not good", 4], ["compare queen loss with own threat, play bigger", 4], ["deep calculation costs clock; long lines for long limits; fast game forcing moves then safe move; check clock first", 4], ["opening: calculation shield, his checks and captures before taking pawn", 4], ["material down: sacrifice turning defence into attack", 4], ["piece offered: calculate capture and refusal", 4], ["when time is short", 4]],
+    "U117.p4": [["calculate before you resign fails when forcing line loses by force and clock nearly empty", 2], ["calculation also shows check gains nothing; then quiet defence right", 2], ["do not panic is not do not defend; most bad positions no saving check; defend calmly, wait for mistake", 2], ["the transcript's position has a resource", "ref"]],
+    "U117.p5": [["one check, every choice lost material; captures lose so list checks", 5], ["play only check, look at every reply and squares it stopped covering", 5], ["take material or mate; queen stopped guarding d4", 5], ["queen attacked, looks lost: list checks", 5], ["pinned: which pieces can still move", 1], ["one check: play it before defensive move", 5], ["lecture number label", "ref"]],
+    "U117.p6": [["looked lost, rook had to be taken, attack finished", 6], ["knight check h6 also hit rook f8", 6], ["only legal move queen capture on h6, calculated carefully, lost queen", 6], ["he did not take with bishop, recapture won material; one free moment", 6], ["reply check: f1 unprotected, Rxf1 mate", 6], ["do not resign: forced capture then all checks", 6], ["procedure: only legal move, replies and material, free move, checks, unprotected square, mate", 6], ["forced move cheap to calculate", 6], ["use: queen down, only one legal, he plays safe, mate one check away", 6], ["limit: desperate capture loses faster; safe reply keeps material; needs his choice; queen taken ends attack", 6]],
+    "U117.p7": [["looked bad; checks calculated before panic", 7], ["only check Rf1+, takes h2, few options", 7], ["king takes rook: queen check wins queen; two passed pawns decide", 7], ["Kg2: rook stays, queen check still wins queen", 7], ["one check won both lines; king's squares counted first made it strong", 7], ["procedure: count squares after each check, fewest replies, read both, win queen, evaluate", 7], ["tips: check taking a square strong; both replies can win; passed pawns decide endgame", 7], ["use: looks bad count checks; king one square; one check wins both; win queen then evaluate", 7], ["limit: counter-check, pawns stopped; winning in both lines; count his checks", 7]],
+    "U117.p8": [["checks dropped, opened file reached no weakness", 8], ["Rxd3 kept: queen reply weakens rank, checks reach king; queen check e1 blocked, f1 mate", 8], ["major threats incl. attack on queen; pawn to e2, killer square e1; queen taken, pawn takes back, mate", 8], ["threat bigger than queen loss", 8], ["procedure: checks reaching weakness, captures with spice, major threats; bigger threat; take back and mate", 8], ["tips: killer square wins; pawn can open square in front of king; capture removing defender is spice", 8], ["use: queen attacked look for mate first; pawn makes killer square; check blocked look at mate; piece up keep attack", 8], ["limit: queen attack can also win piece; he may take queen with check; count reply", 8]],
+    "U117.p9": [["Black up material and under attack; start with checks, do not panic", 9], ["Qc1+ nothing dropped; Qxb1 spice, whole back rank weak, kept", 9], ["no checks left, only capture lost bishop; threats Rc8, Bd5, Ba6", 9], ["Ba6 best, attacks queen, keeps control, simplified with exchange and pawn", 9], ["aim when ahead: trade, keep win simple", 9], ["procedure: checks, drop pointless, back-rank forcing move, captures then threats, simplest winning position", 9], ["tips: attack on you does not cancel yours; weak back rank spice later; trade pieces not pawns; simple beats beautiful", 9], ["use: ahead in danger forcing moves; one check does nothing drop; checks gone list threats; trade leaves you up take it", 9], ["contrary: knight on a3 takes queen on b1; capture loses queen for rook; needs position where knight cannot reach b1", 9], ["board image vs spoken line, called crushing by the lecture, no example taken", "ref"]]
+  }
+}

@@ -1,0 +1,215 @@
+{
+ "id": "U188",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "F7 is the soft square",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**f7 is the soft square**: the pawn on f7 guards the king and nothing else guards it well.",
+      "The **diagonal** points at it: a bishop on b3 or c4 works on f7 from a distance.",
+      "The **pin** and the **fork** live there: many pins and forks use f7 as their square.",
+      "The king is the only guard of f7: take him away and f7 falls.",
+      "One check can win a queen: the queen on d5 or the rook on f7 often loses it."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "It works in every opening: whatever the first moves, the diagonal is the same.",
+      "Watch your own f2: your f2 square has the same weaknesses.",
+      "Aim your bishop at f7 early.",
+      "Check what his queen must guard.",
+      "Be careful with your own f2 pawn."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Procedure: point a bishop or queen at f7.",
+      "Count the guards of f7.",
+      "Find the check or the pin there.",
+      "Take the piece that the pin holds.",
+      "Use it when his queen stands on the same file as f7."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when his king is uncastled and f7 is weak.",
+      "Use it when a bishop can reach b3 or c4.",
+      "Use it when your own king is safe.",
+      "Limit: a pin on f7 is not a win when he can break it with a check or a piece; count his defences first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: 1.b3 and the open king in the centre",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**1.b3 and 2.Bb2** are a real weapon.",
+      "**3.c4 and 5.Nd4** are a sophisticated plan that gives Black a lead in development.",
+      "6.Nxc6 and 6...dxc6 open the bishop on c5 and help Black castle queenside.",
+      "7...Bf5 and 9...0-0-0 give king safety and put the rook on the d-file with the queen on e7.",
+      "**10.f4** leaves the king on e1; **10.a3** and a later 0-0-0 was the way to play."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "10...Ng4, 11...h5 and 12...h4 break the cover of the king.",
+      "**14...Rh1!** is the point, and the rook on g1 must take.",
+      "16...gxf1=Q+ queens.",
+      "18...Bxg4+ and 20...Qxd1# use the diagonal a7-g1.",
+      "Procedure: do not play sophisticated plans with the king in the centre."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Take with the pawn towards the centre when it opens your bishop.",
+      "Castle queenside when the d-file is open.",
+      "Open the h-file against the castled king.",
+      "Give the rook to make a queen.",
+      "Mate on the long diagonal."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Tips: **c4 and f4** are the moves that leave the king unsafe.",
+      "**dxc6** is a developing move.",
+      "**Rh1** is the move that wins.",
+      "A pawn on g2 is a queen.",
+      "Use it when your opponent delays castling: open the centre."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "You can play Ng4: do it.",
+      "The h-file is open: play h4.",
+      "You can play Rh1: take the rook.",
+      "Limit: the plan was not silly and worked tactically after 10...exf3.",
+      "It failed because the king stayed on e1 while Black castled."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**10.a3 and 0-0-0** would have kept White in the game."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The diagonal of death",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A **diagonal of death is counted, not felt**: two pieces, one obstacle.",
+      "The **rook belongs on the third rank** when the bishop owns the long diagonal.",
+      "An **unpin** can be the strongest move.",
+      "**Hand the pawn back for the tempo**.",
+      "The pawn's job is to **take the defender**."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Check the castling move** against the attack before you play it.",
+      "Put a rook on the third rank early in these attacks.",
+      "From the third rank, the rook x-rays the seventh rank and joins the attack without moving again.",
+      "Choose the quiet bishop move, such as Bd2 or Bc4, that makes a pawn break strong.",
+      "The loud move is usually one tempo too soon."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Open the file that leads to the castled king with a pawn, not with a piece.",
+      "**b4 and a4 take squares**; exchanges only take pieces.",
+      "Keep the pawns in front of the enemy king: e6 and e7 did more work than any piece in these games.",
+      "**Quiet moves are not free**.",
+      "14.Re3 was only good because the e7 bishop was pinned behind it; without that pin the rook is just a target on e3."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The same b4 break would have been bad after 22...b4 23.Ne2 Bc5 if the a-pawn had not been ready to undermine with a5.",
+      "The hat needs **both files prepared**, or the break simply loses a pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sinkhole: drilling a weakness",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A weakness is a **sinkhole**: find the diagonal that carries it, then drill it.",
+      "Take the drill to the square he must defend.",
+      "The **queen arrives on the diagonal last**.",
+      "The **fixed pawn falls first**; the bishop behind it follows.",
+      "A **passed pawn on the sixth is a rook**."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Centralise the rook, not the queen**, when a pawn is running.",
+      "Before the first exchange, name the square you want to occupy, such as d6 or e5, and the piece that will sit on it.",
+      "Every other move is support for that square and piece.",
+      "Fix the target, then hit it from a second direction.",
+      "The **file and the diagonal together** are what make a defended pawn fall."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Keep the opponent's dark-square bishop busy or trade it.",
+      "When it leaves the long diagonal, the sinkhole opens by itself.",
+      "Convert with what mates, not with what the metaphor suggests.",
+      "A mate can come down the h-file after a bishop sacrifice on e5, not down the mined diagonal.",
+      "The drill is only as good as the target."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**18.Bc3 was a mistake**; only **18.Bxc5!** worked, because the bishop had to be the piece that took the pawn.",
+      "**15.exd5** would have handed Black the edge the whole plan was trying to avoid.",
+      "Drilling means **removing the defenders in the right order**, not simply piling pieces onto one square."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

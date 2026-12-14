@@ -1,0 +1,156 @@
+{
+ "id": "U112",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a trap is and when to set one",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **trap** needs a move the opponent wants to play: it works when his **natural move** is the losing one (often a weakness his last move left open) while other moves are safe.",
+      "Find his natural reply, set the trap that punishes it, and play it only after that natural move.",
+      "A trap works only once and a strong player will see it, so keep traps for **fast games** (bullet and blitz) and players who move fast.",
+      "Check his **best reply**, not his likely one, and do not force the trap when he defends the right way."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A trap often gives a pawn and he thinks he is better: count the material you give and check it after the trap.",
+      "If the trap **mates**, the pawn does not matter.",
+      "A trap that loses a pawn and gives nothing is a bad move, because a strong opponent takes the pawn and defends.",
+      "Set traps that also **improve your position**, know the follow-up, and have a plan when it fails.",
+      "Check your position after his reply and play on if he finds the defence."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A trap is a **pattern**, not a forced win or an opening refutation (the positions after the correct defence are fine).",
+      "Recognise the pattern rather than the opening name; play the same pattern when the same shape arrives in another opening.",
+      "Play the **pattern, not the gamble**."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The pin on the e-pawn and the knight jump to d6",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A **pin** lets you sacrifice on a square the pinned pawn attacks: a knight may land on a square guarded by a pinned pawn, because that pawn may not move.",
+      "The pin often comes from a **quiet queen move** (in the opening the queen pins more often than the bishop): **Qe2** pins e7 to the king before the sacrifice.",
+      "**Method**: find an enemy king still behind its own pawn on the e-file, put your queen on that file, keep a knight ready to jump beside the pawn.",
+      "With the king on e8 behind e7 look at **d6** (i.e., Qe2 and Nd6)."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Wait for the natural developing move, then play the knight and check every escape square, since the king is often boxed by its own bishop, queen and knight.",
+      "When the pin is missing the sacrifice loses, because the pawn simply takes the knight.",
+      "If Black keeps d7 occupied or frees it for the king (as in the line where the king runs to d7), the king escapes and the sacrifice only loses a knight."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Checks that take squares from the king",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The **first check takes a square**, the second takes another, and the king runs out of room.",
+      "Count the king's squares after the first check, note the square it must use, and bring a second piece there.",
+      "When the first check fails, look at the second; the win is in the second or third move and you must see the last move.",
+      "A **knight check** near the king is worth two moves when it hits the king and another piece (take it when it hits the queen)."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The **pawn in front of the king** is the key defender: take the pawn wall with a check when the line allows (with his king on g8 look at h7).",
+      "Look at **g7 and h7** first, the squares his own pawns block.",
+      "A sacrifice on a guarded square can still work, pulling the defender onto the square to block his own king.",
+      "Check the **distance of his defending piece** before you count on it: when the defender is far, the mate is near."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A check that drives his king to the centre is a gift, so choose the check that keeps it on the edge."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Three Knights trap 3...Bc5 4.Nxe5",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "After **3.Nc3** against 2...Nc6 (the **Three Knights**, offering the Four Knights), **3...Bc5** is a known trap.",
+      "**4.Nxe5** wins a pawn and the centre, because the e5 pawn did two jobs: controlling d4 and stopping e4; taking it removes both (take it when you can).",
+      "If **4...Bxf2+ 5.Kxf2**, White has the bishop pair and castles by hand.",
+      "**5.d4** hits the c5 bishop with tempo (a bishop on c5 invites d4) and **6.Qxd4** recovers the pawn with the queen central."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**6...Qf6** sets a trick: **7.Be2** would lose the queen to 7...Nf3+, because a loose queen on d4 and a king on e1 mean a knight check.",
+      "**7.Nb5** does two jobs, covering the queen and taking c7 from the knight, and 8.Qc5 and 9.Qf8# follow.",
+      "**Method**: play the Three Knights to reach it and know 4.Nxe5.",
+      "Look for the loose queen and the king on e1; find one move that covers the queen and attacks."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Limit**: the trap is why the Three Knights belongs in a repertoire at all; a simultaneous game is no test of the defence; the value is the pattern."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Sicilian trap 4...Nxe4 5.Qa4+",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "After **1.e4 c5 2.Nf3 d6 3.c3** White waits and 3...Nf6 is normal; **4.Be2** prepares d4.",
+      "Many answer **4...Nxe4** at once, but the knight on e4 has no defender and the c3 pawn keeps the d1-a4 diagonal open, so **5.Qa4+** comes with check and the queen takes on e4 next.",
+      "The trap works because two faults meet: a **loose piece** and a **king in the centre**.",
+      "**4...Bd7** is the safe move: it covers the a4-e8 diagonal and makes...Nxe4 sound.",
+      "**Method**: after 2...d6 answer c3 with care."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "With the king on e8 check and cover the a4-e8 diagonal (play...Bd7) before you take on e4, keeping the knight on f6 until then.",
+      "With White answer...Nxe4 with Qa4+ at once against a loose knight.",
+      "Castle before you grab a pawn and play d4 only after the king is safe.",
+      "**Limit**: the trap catches many players, but the position after 4...Bd7 is fine for Black."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

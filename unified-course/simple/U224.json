@@ -1,0 +1,968 @@
+{
+ "id": "U224",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Giving two pawns for activity: king, rook on the seventh and connected passers",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Pawns can be given for **activity**: here White gives two pawns and wins, because king and rook are worth more.",
+      "Count pawns, then count activity; activity decides here.",
+      "You are two pawns down with an active king: keep the activity.",
+      "**Take the piece that blockades your pawns**; take with the bishop first.",
+      "If his rook takes c3, the white king reaches g4 and there are **two connected passed pawns**, worth a rook here."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**Kg3 arrives by the back door:** the pawn on c3 is offered, then the pawn on f4; bring the king in by the side and offer a pawn to do it.",
+      "Offer the pawn that was lost anyway; you can enter with the king by giving a pawn — give it.",
+      "Push the passed pawns with the king in front.",
+      "Threaten mate with king and pawns: his king must move, and the pawns advance while it does.",
+      "**Use his pawns as shelter:** white king hides behind f- and g-pawns, so checks do not come."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Rook on the seventh rank ties his king down** while your pawns run; his king is passive, take the seventh rank; put rook on seventh and mate.",
+      "**Limit:** giving two pawns wins here because the pawns left are connected and passed.",
+      "With scattered or doubled pawns the same plan loses, because activity cannot make a passed pawn.",
+      "Count the pawns you keep, not the ones you give."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Restriction wins: Rook a6, gradual pawn pushes",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The rook can attack and defend in one move, so make the **multi-purpose rook move first**; **Ra6** is the move to remember.",
+      "**Restriction wins these endings, not material**; restriction is a plan, material comes later.",
+      "You are a pawn up with a rook each: restrict first.",
+      "Ra6 takes the sixth rank from his king and rook; take the rank your king needs and drive his rook back.",
+      "His king is passive: take the rank it needs."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Push pawns **gradually, one square at a time**, keeping them safe; each pawn move takes a square, no pawn can be lost.",
+      "You have spare pawn moves: make them, they are free.",
+      "**One pawn can fix two:** pawn on h6 fixes g7 and h7, and g6 becomes an entry point.",
+      "Fix his pawns with one of yours; his pawns are on one wing, fix them with one pawn; a fixed pawn cannot move into danger.",
+      "Pawns are ready for transposition to a king+pawn ending: push them before the trade, not after."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Prepare the king+pawn ending before you enter it**; bring the king up and take the pawns.",
+      "Slow and steady progress wins; no need for a sacrifice here.",
+      "**Limit:** restriction is slow and can fail when his rook has counterplay on the seventh rank.",
+      "If he can put his rook behind your pawns and check, pawn pushes lose value.",
+      "Here his rook never reached the seventh rank."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The exact tempo: f5 at the right moment",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A bishop trade can give a rook+pawn ending that is won or lost; you have a bishop to trade: look at the rook ending first.",
+      "Here **c5 was the losing decision**.",
+      "The pawn push must come at the **exact moment: f5 here, not one move later**.",
+      "If you wait, his king goes to d6 and the pawn becomes a target, and the win disappears.",
+      "You defend: get the king to d6 before the break."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "**One tempo can decide these endings** and is worth a pawn: count moves to the push; if one move late, it fails.",
+      "You have a pawn break: count moves both sides need.",
+      "His king is near your pawn: push now or not at all; push at the moment his king cannot reach it.",
+      "Pawn on f5 is protected by king on f4 and blocks nothing; a pawn protected by the king cannot be attacked.",
+      "Take with the pawn, and keep a **protected passed pawn**."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Blockade the pawn with the rook,** keep the king in front; the blockading rook is doing its work when passive.",
+      "Bring king forward, then the king+pawn ending is won; take pawns with king and queen.",
+      "**Limit:** the push is wrong when his pawn can take it and the recapture costs your last pawn.",
+      "Here the recapture left a protected passed pawn; with white king far from f5, f5 would only have lost a pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The modest way: keep the pawn, take space, d6 and mate on the seventh",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Two ways to win: the tactical sacrifice and the modest one; the modern way is to **keep the pawn**.",
+      "Choose your method: the modest one keeps the pawn; the modest plan is the safer one.",
+      "You are a pawn up: keep the pawn, take space.",
+      "You can sacrifice for a passed pawn: check the calculation first.",
+      "**Take space:** every pawn move takes a square and leaves the rook free; take space with pawns, one square at a time."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Put the rook behind the passed pawn:** it defends the pawn and cuts his king off at the same time.",
+      "Tie his rook to defence of a pawn: then he has no good move and you have all of them.",
+      "Check whether his rook has any square to go to; his rook is tied to a pawn: take the free ones.",
+      "Push pawns before the ending simplifies; they are worth more in the king+pawn ending you aim for.",
+      "Then **d6 check wins:** his king must go to d7 and the rook mates on the seventh rank."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "You see mate on the seventh: the d6 break makes it.",
+      "**Limit:** the modest plan fails when his rook can get active.",
+      "If he can put his rook on the seventh rank and check, pawn moves only lose time.",
+      "Here his rook never left defence of g7 and the d-pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Fischer's passed pawn: the king first, the rook behind",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Rook+pawn endings are hard for everyone; here Fischer made a mistake in a technically winning position, and his opponent later made a worse one.",
+      "**Protect the passed pawn with your king first,** before the rook leaves it; that makes the pawn immune.",
+      "A pawn protected by the king cannot be taken for free; you have passed pawn and rook each: king up first; walk king up to pawn."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**Put rook behind the pawn,** on sixth or seventh rank: rook on seventh behind the pawn wins, because his king cannot reach it and his rook has no square.",
+      "**Check before the capture matters:** one check can put the rook on the square you want before you take.",
+      "Check before you take, so the rook lands on the best square; the check first is a free improving move.",
+      "You can check: check, then improve the rook."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Activity before pawns:** his king can be cut off while your pawn queens; a cut-off king means his rook must do everything alone.",
+      "His king is cut off: run the pawn.",
+      "The side that loses usually loses by **one tempo**: count moves in the pawn race before you enter it.",
+      "Queen and check the pawn race on the other wing as you do; count both pawn races before you trade rooks.",
+      "You defend: keep your king near the pawn, not far from it."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Limit:** the rule of the passed pawn fails when his rook can check from behind and his king is near.",
+      "Then the pawn must wait and the king must lead.",
+      "Here the pawn was on the fifth rank with white king beside it, which is why it could run."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn up with isolated pawns: Rook c8 and the Tarrasch rule",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "A pawn up with isolated pawns is not a win by itself: the **king must become active first**.",
+      "Activate the king before you defend the pawns; you are a pawn up with weak pawns: use the king.",
+      "**Rc8** guards a7 and takes the eighth rank in one move; it is not only about the c-file.",
+      "Choose the rook move that guards your passed pawn from the side; you can guard your passed pawn from the side: do it.",
+      "**Rf8 was natural and wrong:** his rook goes to f5 and drives your isolated pawn, and the game is a draw."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**A rook in front of its own pawn restricts itself.**",
+      "**Take with the king toward the pawns:** king on d3 and c2 wins pawns back one at a time.",
+      "The king on c2 wins pawns; the rook alone wins nothing.",
+      "When his pawns run, the rook goes **behind the passed pawn: the Tarrasch rule**, and it wins the b-pawn race.",
+      "**Protect the promotion square before you push:** queen on b1 comes with tempo or without it, ending is won either way."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Queen first in the race and check the result; queen with check when you can.",
+      "You defend: push your pawns and count the race.",
+      "**Limit:** the king march is wrong when his passed pawn is faster.",
+      "If his pawn is on the fifth rank and yours on the second, the king cannot come in time and the rook must check instead.",
+      "**Count the race before you take with the king.**"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two grandmasters, one ending: overprotect the b7 pawn",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Both players grandmasters, both made inaccuracies: these endings are not simple for anyone.",
+      "**The rook belongs behind the passed pawn:** put your rook behind the passed pawn.",
+      "Both sides can use the rule, and the first to break it usually suffers.",
+      "You defend: keep your rook behind his pawn, not in front.",
+      "**A rook in front of its own pawn restricts itself** and has one square fewer: Rb7 there was the inaccuracy."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**The king must overprotect the advanced pawn:** when king guards b7, rook is free to go to c8.",
+      "King on c6 protects the pawn and frees the rook; **two defenders free one attacker**.",
+      "You have a passed pawn on b7: bring king to it; you can overprotect the pawn: do it, then move rook; send rook to the eighth rank.",
+      "**An isolated pawn is a target for the king,** not a weakness for the defender: the king walks to it."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "**A rook that must defend two pawns is overloaded,** then the other falls: look for the pawn he cannot defend twice.",
+      "Take pawns his rook can no longer defend; your rook is tied to a pawn: count what it defends.",
+      "**Limit:** overprotection costs a king move.",
+      "If the pawn race on the other wing is fast, the king cannot walk to the pawn and must run instead.",
+      "Judge the race first; overprotection is for positions where time is not short."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king crosses the centre: cutting off the king and winning the e6 pawn",
+   "pts": [
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "A rook ending is won by the **king, not by the pawns**: get king to a central square first.",
+      "Walk the king to the centre; the king must cross the centre in these endings.",
+      "You have an extra pawn and rooks: bring the king.",
+      "**Trade the knights first** (trade pieces that defend the pawns): after Nf3 Nxf3 Kxf3 the white king is on f3 and pawn structure is fixed.",
+      "Anticipate counterplay: rook went to d7 then d8 so his rook could not reach f7 in comfort."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**Take the seventh rank with the rook, then the eighth**; rook on seventh first, eighth second.",
+      "You can take the seventh rank: take it.",
+      "**Kg7 was accurate,** because Rd8 would have taken e6 with check.",
+      "Watch for his check when you choose a king move: one check can cost a pawn; look before you play the king move.",
+      "His rook checks you: count what the check gains."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "**Switch the king through the centre:** Kg3 starts a road to the queenside while his king watches the passed pawn.",
+      "Switch the king to the pawn you intend to win.",
+      "A **cut-off king and one passed pawn win the ending**; a cut-off king cannot defend both wings.",
+      "You defend: keep your rook active, never passive.",
+      "**Limit:** the king walk fails when his rook can check from behind and take pawns on the way."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Here his rook was tied to defence of e6, which is why white king could cross.",
+      "Free his rook and the walk is slower."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rubinstein: centralise the king, the backward pawn d5 and two passers",
+   "pts": [
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Rubinstein won endings that looked drawn, beginning by **centralising the king**.",
+      "Centralise the king first; king in centre is worth a pawn here.",
+      "You have an extra pawn and rooks: centralise the king.",
+      "**Take space with pawns before you commit:** every pawn move is a square you own.",
+      "Keep majority mobile; a pawn majority of four against three is worth more after a trade."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "You have a pawn majority: keep it mobile with b3.",
+      "**The isolated pawn is not only a weakness:** it gives your rook a semi-open file and can become a passed pawn later; leave it on the board, it is a resource.",
+      "**The backward pawn can be the hero:** d5 makes a second passed pawn and gives white king a second job, opening a second front.",
+      "His king can stop one passed pawn, not two on different wings: **two passed pawns beat one king**."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "When his king is committed to one wing, break on the other; his king watches one wing, break on the other.",
+      "**Use the square rule in the race:** count before you push, not after; count the square of pawn and queen.",
+      "You defend: take the passed pawn **with the king, not the rook**.",
+      "**Limit:** the second front fails when your own king is too far away.",
+      "D5 needs the king inside the square of the new pawn, or the pawn is lost."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Here king was on e3 and could enter the square at once."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Double rook ending: freeze the pawns or play the minority attack",
+   "pts": [
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "**Ba6 takes the bishop pair away** and leaves him with a worse structure; trade into the ending that suits your structure.",
+      "You have the better structure: go into the double rook ending.",
+      "A double rook ending is not a draw by itself: the better-structure side can press for a long time.",
+      "Choose your plan: **freeze his pawns**, or the **minority attack**, which damages his structure.",
+      "Minority attack = a minority of pawns attacking a majority, to make doubled or isolated pawns in his camp."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "You want his structure damaged: play the minority attack.",
+      "A minority attack needs **your rook active on that wing**.",
+      "**Doubled pawns are a long-term weakness;** take them with you into the endgame.",
+      "Pressure on one pawn ties his pieces down: here e4 was the target from both sides.",
+      "Put pressure on his weakest pawn from two sides; his pawn is isolated, attack it from both sides."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Two rooks on two sides is a torture, not a mating attack.",
+      "**Central pawn mobility at the end makes two connected passed pawns,** and those pawns win.",
+      "Take space in centre when his pawns are tied down; push them when his rooks are tied down.",
+      "Central mobility beats a pawn on the wing; make two connected passed pawns and push them.",
+      "**Limit:** the minority attack is not always right."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "If his rooks are active on the wing, pawn moves only open lines for him, and freezing his pawns is safer.",
+      "Both plans and calls the choice a question of ambition."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Double rook ending: Bishop takes c6, Rook b1 and the e4 and f5 entry",
+   "pts": [
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "**Bxc6 fragments his pawns,** and a7 becomes a target; take the pawn that fragments his structure.",
+      "A bishop trade can be the best move in a double rook ending.",
+      "You can fragment his pawns: do it before the rooks come off.",
+      "**Rb3 carries two threats:** doubling rooks, and Ra3.",
+      "A rook move with two threats is worth more than a check; put rook where it makes two threats."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "**Rb1 is critical:** doubling rooks there wins, because the simplification that follows is good for White.",
+      "Double rooks on the file his pawns need; you have two rooks, double them on his weak pawn.",
+      "**Judge the king+pawn ending before you trade:** here white king comes to e4 and his king stays passive.",
+      "King on e4 against king on e6 is usually winning; you can simplify: check the king+pawn ending first.",
+      "**The f5 square is the entry point:** his king cannot cover it, so white king walks in through it."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "His king is passive: take the entry square; take entry square with the king.",
+      "Then it is a **zugzwang:** he runs out of moves first, and one pawn goes.",
+      "Count spare pawn moves before you enter a zugzwang.",
+      "**Limit:** simplification is only good because his king is passive.",
+      "With his king on e6 and yours far away, the same trade would be a draw."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Judge the king ending before the trade, not the other way round."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Double rook ending: Rook d4, undoubling for the a7 target",
+   "pts": [
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "**Rd4 is multi-purpose:** it can take f4, controls c4, lets rook go to e4 later.",
+      "Sometimes it is right to **undouble his pawns:** you repair his structure and get a target on a file.",
+      "You can undouble his pawns and get a target: think about it; undoubling can be a gain, not a loss.",
+      "Undouble his pawns only if it gives you that target.",
+      "Here the target was **a7:** weak because it had no pawn to support it."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Find the pawn that has no pawn to support it; a backward pawn on an open file is a target for the whole game.",
+      "Put **pressure on the target with both rooks,** and take the file with a pawn.",
+      "That is the minority attack idea; two rooks on one file is simplest way to tie him down.",
+      "His pawns weak on one file: double rooks there; take the file with rooks.",
+      "**Do not take the pawn too early:** h4 first kept pressure and took more squares."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Take more space before you take the pawn; do not win the pawn if it frees his rook.",
+      "You can take a pawn: check what his rook gains first; bring king up, take pawn at right moment.",
+      "**His passive rooks are the real advantage:** two active rooks vs two passive win the ending.",
+      "You defend: keep rooks active and off back rank.",
+      "**Limit:** pressure on one pawn does not win if his rook becomes active."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "In this game his rook activity was poor, and that is why pressure worked.",
+      "With an active rook the same plan only draws."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook ending: Rook a6 hits two pawns, the rook must stay active",
+   "pts": [
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "**Ra6 is multi-purpose:** from there rook hits c6 and a7 at the same time.",
+      "Ra6 or Rh6 hits two pawns from one square; find the square that hits two pawns and take it with rook.",
+      "**The rook must stay active:** rook on seventh in probing mode is difference between even and lost.",
+      "Keep rook active; checks and probes before pawn wins.",
+      "A passive rook on seventh loses these endings; keep rook probing."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "**Patience:** take pawn only after king and other rook are ready.",
+      "Fix his pawns with one of yours, then pawn moves are free; b4 and a4 prepare break on both wings.",
+      "**The king must have a square:** Ke5 looks strong and can be self-mate if pawns are not watched.",
+      "Put king where it has a square to go to.",
+      "His rook behind your passed pawn is only enough to draw when his king can reach b6; king on b6 is the drawing square."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "Push passed pawn, stop his king reaching drawing square; his rook is passive, push pawn.",
+      "You defend: get rook behind pawn and king to b6.",
+      "**Limit:** a probing rook is not always right.",
+      "If his passed pawn is on seventh, rook must go behind it at once; no time to probe.",
+      "Method here works while pawn is still on fifth rank."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Shirov's double rook ending: rooks with targets and the lawnmower mate",
+   "pts": [
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "Shirov chose double rook ending on purpose: knight looked good, but **rooks had targets**.",
+      "Choose ending where your rooks have targets; a knight trade can be right when rooks are winners.",
+      "You can trade a good knight for a rook ending with targets: do it.",
+      "**Re3 is multi-purpose:** defends c3 and lets rook go to f3, where it hits f7; it defends one pawn and frees other rook.",
+      "Your rook defends a pawn: check what else it can do; put rooks on squares that attack two pawns."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "His pawns on f-file are pinned, so **g6 is a square you can use later**.",
+      "Pinned pawns make squares weak behind them; his pawns are pinned, use square behind them.",
+      "Push the pawn that makes him passive.",
+      "**King must make progress while rooks stay:** do not move a good rook; improve king while rooks hold posts.",
+      "His rook d2 was a mistake: active rook belongs on seventh or behind your pawn."
+     ]
+    },
+    {
+     "n": 48,
+     "x": "",
+     "sub": [
+      "At end a **mate threat, not a pawn, wins:** Ra6 and the **lawnmower mate**.",
+      "Mate threat is often faster than pawn race; see lawnmower mate: check it before you push; win with mate threat, not pawn.",
+      "**Limit:** mate threat fails when his king has a flight square.",
+      "Here it did not, so threat decided at once; with open corner pawn must do work."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Queen trade into rook and bishop: the blockade and Bishop d3",
+   "pts": [
+    {
+     "n": 49,
+     "x": "",
+     "sub": [
+      "**Trade queens:** queen trade was best move and engine's choice, because ending favours Black.",
+      "The queen trade is a decision, not a simplification; you can trade queens into a better ending: do it.",
+      "**Rf3 is tricky defensive:** it hits a3 and leaves a2 for later; taking on f4 would have been lost at once.",
+      "A rook on third rank can hit two pawns; keep rook annoying: hit a pawn, not empty square.",
+      "Your rook is passive: find a pawn to hit."
+     ]
+    },
+    {
+     "n": 50,
+     "x": "",
+     "sub": [
+      "**Push passed pawn at right time,** once his pieces are committed: f3 was the move, and it is committal.",
+      "Take pawn he leaves, and queen.",
+      "His rook takes f3 was big mistake: **Bd3 was way to hold,** bishop blockading a-pawn from side.",
+      "**Blockade is drawing tool:** Bc4 and Bxa2 hold pawn.",
+      "As defender, blockade with bishop and keep king near; you defend, blockade with bishop, not rook."
+     ]
+    },
+    {
+     "n": 51,
+     "x": "",
+     "sub": [
+      "With king+bishop together, passed pawn wins theoretically; a passed pawn with king+bishop wins in theory.",
+      "You have an outside passed pawn: bring king and bishop.",
+      "**Limit:** pushing pawn too early loses.",
+      "If king cannot follow it, bishop alone cannot hold blockade; lecture calls f3 committal for this reason."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rooks behind passed pawns: Rook c4 and King b5",
+   "pts": [
+    {
+     "n": 52,
+     "x": "",
+     "sub": [
+      "First move of ending can already lose: **Rb3 let bxc5 with two extra pawns,** so **Rc4 was only good move**.",
+      "Look at pawn on fourth rank before you move rook.",
+      "**Rooks go behind passed pawns,** rule works for both sides.",
+      "His rook behind your pawn is as strong as yours behind his.",
+      "You have passed pawn: get rook behind it; his rook is behind your pawn: trade it or block it."
+     ]
+    },
+    {
+     "n": 53,
+     "x": "",
+     "sub": [
+      "**Take pawn that makes your passed pawn: Bxc5 was forced,** left White a pawn down and better.",
+      "A pawn down with passed pawn and active rook can be better.",
+      "**Keep rook behind your own passed pawn: Rc1 better than pushing pawn,** because pawn advances with support.",
+      "**A rook on d5 controls squares a knight needs:** that check stopped knight nuisance moves.",
+      "Control knight squares with rook check or rook lift; knight can check you, use rook check first."
+     ]
+    },
+    {
+     "n": 54,
+     "x": "",
+     "sub": [
+      "Knight forks, so keep rook on square it cannot reach.",
+      "**Do not be greedy at end: Kb5 kept black king off b6,** and that square won game.",
+      "Take key square with king, not pawn; king on fifth does more than pawn capture.",
+      "You can take pawn or take square: take square.",
+      "**Limit:** greedy capture looked natural, was not losing at once."
+     ]
+    },
+    {
+     "n": 55,
+     "x": "",
+     "sub": [
+      "Lecture shows Kxb4 allowed Nd8 and pawn fell, ending even.",
+      "Kb5 won because it kept king out, not because it won material."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Equal on paper, not drawn: the rook grind and the h6 mate",
+   "pts": [
+    {
+     "n": 56,
+     "x": "",
+     "sub": [
+      "**Bxd5 goes into rook ending with pawns everywhere:** best move, equal on paper.",
+      "Equal on paper does not mean drawn in practice.",
+      "You have rook ending with equal pawns: try grind; do not agree draw in rook ending with pawns.",
+      "**Make air for king first:** g3 stops back-rank trouble; king needs air, play g3.",
+      "**a4 undermines his pawns,** rook a5 is good square for rook."
+     ]
+    },
+    {
+     "n": 57,
+     "x": "",
+     "sub": [
+      "**Fragment his pawns:** g4 then h5 split kingside pawns and make them weak.",
+      "His pawns together: fragment them with a break.",
+      "A pawn on e5 and rook behind it build a construction hard to remove.",
+      "**A passive rook loses the game, not the pawns;** grind with rook and look for mate.",
+      "**Mate pattern:** pawn on h6 covers g8, rook checks along seventh and mates."
+     ]
+    },
+    {
+     "n": 58,
+     "x": "",
+     "sub": [
+      "Pawn on h6 covers flight square g8; see h6 pawn + rook check, look for mate.",
+      "**Limit:** this win needs mistakes.",
+      "Black had draw with f6 at right moment, before white rook reached fifth rank.",
+      "Without that error rook ending stays level."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook against knight and bishop: the outside passed pawn",
+   "pts": [
+    {
+     "n": 59,
+     "x": "",
+     "sub": [
+      "**Kg2 was a mistake:** it gave away chance to keep rook; rook vs knight+bishop is heavy responsibility.",
+      "**A rook on board can attack:** Rf3 keeps it for seventh rank and f7.",
+      "Keep rook on board if it can attack; you can keep rook active, do not trade it.",
+      "**Outside passed pawn is danger:** rook side must lock it down before anything else.",
+      "Find his outside passed pawn first; one pawn on run outweighs a piece."
+     ]
+    },
+    {
+     "n": 60,
+     "x": "",
+     "sub": [
+      "**Bc6 was the move:** stops a4 with bishop+knight together.",
+      "Block it with bishop before it moves; block pawn before it reaches fourth rank.",
+      "He has outside passed pawn: put bishop in front of it.",
+      "Kf1 was played instead, then **a4 came:** after that pawn runs.",
+      "**Nd3 was second mistake:** it stopped watching pawn."
+     ]
+    },
+    {
+     "n": 61,
+     "x": "",
+     "sub": [
+      "Keep knight on pawn; do not move piece that guards pawn.",
+      "Your knight guards a pawn: keep it there.",
+      "**Rook+bishop beat knight+bishop when pawns are fixed.**",
+      "You have rook+knight vs rook+bishop: look at his pawns; trade into rook ending only when pawn is gone.",
+      "**Limit:** ending with rook on board is only slightly better for rook side."
+     ]
+    },
+    {
+     "n": 62,
+     "x": "",
+     "sub": [
+      "Big win came after pawn advanced, so transition was mistake, not ending itself."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and knight against rook and knight: fix, blockade, destroy",
+   "pts": [
+    {
+     "n": 63,
+     "x": "",
+     "sub": [
+      "**Bxb6 loosens his pawns:** right decision, leads to rook+knight vs rook+knight ending.",
+      "Take on b6 to loosen his pawns; his pawns are loose, take on b6.",
+      "**Rb7 before Rc7:** from b7 rook probes b6 and can switch to seventh later.",
+      "You want to probe: Rb7 first; probing makes him commit.",
+      "Pawns do not go backwards, so his c5 never comes once b-pawn is fixed."
+     ]
+    },
+    {
+     "n": 64,
+     "x": "",
+     "sub": [
+      "**a4 fixes his pawns** on squares where your bishop+knight can hit them.",
+      "His pawn can advance: fix it with a4; fixed pawn cannot run, so can be attacked twice.",
+      "**Blockade first, then destroy:** Nd3 restrains d-pawn, Nc5 undermines it.",
+      "Blockade pawn with knight; his pawn blockaded, undermine it with knight.",
+      "Undermine pawn once rook is busy; blockaded pawn is target, not threat."
+     ]
+    },
+    {
+     "n": 65,
+     "x": "",
+     "sub": [
+      "**Free your knight from defence before you attack.**",
+      "Take pawn, leave d-pawn without support.",
+      "**Limit:** b5 would have been his disaster move, because then white knight reaches a5.",
+      "He refused it, win still needed a4 move and blockade to arrive."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Keep the rooks, trade the knights: Rook f6 and the won pawn ending",
+   "pts": [
+    {
+     "n": 66,
+     "x": "",
+     "sub": [
+      "**Do not trade rooks to simplify: trade knights,** keep rooks for rook ending that follows.",
+      "Trade only when ending that follows is clearly won; he offers rook trade: look at pawn ending first.",
+      "**Keep tension:** if rooks off too early game is even; keep rooks on while your king is better.",
+      "**Rf6 cuts his king off,** and your king becomes better one: aim of whole ending.",
+      "Better king wins these endings, not extra pawn."
+     ]
+    },
+    {
+     "n": 67,
+     "x": "",
+     "sub": [
+      "A rook that cuts king off is worth a pawn; cut king off with rook.",
+      "His king passive, cut it off with rook; pawn up in rook ending, improve king first; bring king forward.",
+      "Probe his pawns from distance while his king is boxed in, make them defend.",
+      "**c5 check first, then take:** push his king away before you take pawn, pawn ending is yours.",
+      "Check before capture saves tempo; you can check before you take, do it."
+     ]
+    },
+    {
+     "n": 68,
+     "x": "",
+     "sub": [
+      "Take pawn and go into won pawn ending.",
+      "**Limit:** knight e5 instead of Rxg2 would have made ending close to draw, because knight can give itself for two pawns.",
+      "Win came from that one slip."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and knight ending with doubled pawns: Rook d1 check and Pawn h6",
+   "pts": [
+    {
+     "n": 69,
+     "x": "",
+     "sub": [
+      "**Nb5 was bad trade:** Rd1 check first would have kept knights on and game even.",
+      "Both sides have doubled pawns, so ending is about **pawn structure**: judge trade by structure, not material.",
+      "Doubled pawns make these endings about structure.",
+      "**Losing b-pawn is not important if rook gets active:** Ra7 check and Rb7 give good game.",
+      "Get rook active behind pawn before you take anything; rook behind pawn is worth a pawn."
+     ]
+    },
+    {
+     "n": 70,
+     "x": "",
+     "sub": [
+      "Your rook can reach seventh: take it.",
+      "**Do not give up rook activity for a pawn:** Rxc6 makes it even.",
+      "Keep pieces active, do not cash in for pawn; he offers pawn for your activity, refuse it.",
+      "**b4 made things worse,** because Nb3 pushed rook away from c1.",
+      "**h6 is fine move:** keeps rook off h8 and gives your king g7 later, rook is stranded."
+     ]
+    },
+    {
+     "n": 71,
+     "x": "",
+     "sub": [
+      "Note pawn that gives king freedom; pawn on h6 gives king g7 as shelter.",
+      "You need shelter for king: use h-pawn.",
+      "**Push your pawns and let his rook run out of squares.**",
+      "Push pawn that takes squares from his rook; his rook passive, take its squares away.",
+      "**Limit:** position was already better for Black before mistakes, and Rxc6 would have kept it even."
+     ]
+    },
+    {
+     "n": 72,
+     "x": "",
+     "sub": [
+      "Win came from his two bad pawn moves, so save technique for better position."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and bishop ending: the bishop keeps the king out",
+   "pts": [
+    {
+     "n": 73,
+     "x": "",
+     "sub": [
+      "**Bishop on b7 or d7 keeps king out:** Bc6 was strong move.",
+      "Keep his king out with bishop; bishop covering entry squares is worth a pawn.",
+      "Your king wants to enter: cover squares with bishop.",
+      "**Improve bishop before you move king:** Bf4 and Be3 each do two things at once.",
+      "Improve bishop to square that does two jobs; you can improve piece, do it before push."
+     ]
+    },
+    {
+     "n": 74,
+     "x": "",
+     "sub": [
+      "**Passive rook loses game:** rook must keep probing, or white king walks in.",
+      "Rook that only defends loses; probe with rook and wait for his mistake.",
+      "**Look at weakness of his last move:** last move often shows where he is weak.",
+      "Ra5 allowed Rd7 and king came to g6; his rook left defence, go for pawn.",
+      "**Take pawn on c5 and open position,** then king enters: take on c5, bring king to g6."
+     ]
+    },
+    {
+     "n": 75,
+     "x": "",
+     "sub": [
+      "**Make passed pawn and take it to end:** two spare pawns enough for king to walk and buy king's walk.",
+      "You have extra pawns: give one back for walk; win pawns and queen first.",
+      "**Limit:** position was even at first, needed several inaccuracies: Ra5, Kf7, passive rook.",
+      "Against rook that keeps probing, win does not come."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and bishop ending: restrain the d5 break",
+   "pts": [
+    {
+     "n": 76,
+     "x": "",
+     "sub": [
+      "**Rf6 check is good:** active king not needed, ending even whatever he chooses.",
+      "**Be careful about mate:** with rook gone from defence, king can walk into net.",
+      "Active king can walk into mate; you can keep king safe, do that first; judge king move before you make it.",
+      "**Rf3 was mistake:** it let black rook in on second rank; rook on second rank is worth a pawn.",
+      "**Restrain his pawn break d5:** break you allow is calculation you must do; stop it early, before it is legal."
+     ]
+    },
+    {
+     "n": 77,
+     "x": "",
+     "sub": [
+      "Look for his pawn break and stop it; he has pawn break, restrain it.",
+      "**Take with right piece:** Bxd5 then bishop drops back better than letting pawn go.",
+      "Take pawn that holds your pawns down.",
+      "Put rook where it probes both wings.",
+      "**His passed a-pawn plus free rook wins even against bishop; two passed pawns beat bishop.**"
+     ]
+    },
+    {
+     "n": 78,
+     "x": "",
+     "sub": [
+      "You have passed pawn+rook: take bishop's squares; queen pawn; your pawn can queen, keep rook behind it.",
+      "**Limit:** ending was even long time, White had resource with d5 in several positions.",
+      "Win came from Rf3 and second slip, not from ending itself."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two rooks and two knights: the rotation and the weak a5 pawn",
+   "pts": [
+    {
+     "n": 79,
+     "x": "",
+     "sub": [
+      "**Rc4 is one of best moves:** one pair rooks comes off and a5 pawn is left as target.",
+      "Trade one pair rooks to fix target; he has weak a-pawn, trade rooks first.",
+      "Fewer pieces mean a5 pawn cannot be defended by counterattack; weakness easier to take with fewer pieces.",
+      "**Nc3 attacks bishop:** if bishop goes to b7, Nd6 forks rook+bishop.",
+      "Your knight can hit his bishop: do it."
+     ]
+    },
+    {
+     "n": 80,
+     "x": "",
+     "sub": [
+      "**Take with right knight:** b-knight takes a5, c-knight stays free.",
+      "Take with knight that keeps other free; two knights can take pawn, use one that stays active.",
+      "**Knights can rotate:** they go round pawn then centralise; rotation wins pawns.",
+      "Then both knights centralise and pawns fall; knights like partners, two centralised knights attack more squares than two rooks.",
+      "**Make passed pawn with b4 and push it;** your pawns safe, push extra pawn."
+     ]
+    },
+    {
+     "n": 81,
+     "x": "",
+     "sub": [
+      "**Limit:** knights did not need long rotation: Ra1 was simpler way to win a5.",
+      "Rotation is instructive, not required."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

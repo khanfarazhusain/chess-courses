@@ -1,0 +1,155 @@
+{
+  "id": "U048",
+  "secs": [
+    {"h": "A piece can be mated: take its squares", "pts": [
+      {"n": 1, "x": "A piece with no retreat square is lost, even before you capture it. You can mate it like a king.", "sub": [
+        "It is the same skill and process as mating a king, with another target.",
+        "The target is squares, not pieces. Look at his piece, not his king."
+      ]},
+      {"n": 2, "x": "A piece is trapped when its squares are covered, not when it is attacked.", "sub": [
+        "A knight with eight jumps and no safe one has no moves.",
+        "Count every square the piece can reach, and the pawn or piece that covers each one.",
+        "Count them as you would count a king's squares; do not just feel the mate. The count is the whole plan."
+      ]},
+      {"n": 3, "x": "Build a net, not a trick:", "steps": [
+        "Choose the piece.",
+        "List its squares.",
+        "Close them one by one: each move closes one square it needs.",
+        "Find the escape square, the one road out that saves it. This is the key.",
+        "Close it with a check or a threat. A check forces the piece to stay where you want it; checks and double attacks push his pieces to the squares you want."
+      ]},
+      {"n": 4, "x": "Make the trap a threat, so he must answer it.", "sub": [
+        "A trap may work quietly over two or three moves of taking squares.",
+        "But a trap that needs three quiet moves usually loses time, so do not play one."
+      ]},
+      {"n": 5, "x": "The pawns are the cage.", "sub": [
+        "A pawn is the cheapest piece to spend, and a pawn move can take the last square.",
+        "A pawn move that takes away one square is worth more than a piece that attacks the trapped piece directly.",
+        "When his bishop has one diagonal left, count the move that closes it. When a pawn can take the last square, take it.",
+        "A pawn near his king is worth a piece: it supports the attack, and he cannot take it without opening his king. Check what it supports."
+      ]},
+      {"n": 6, "x": "The usual finish is a rook lift along the rank the piece needs.", "sub": [
+        "It is usually the rook that has no file.",
+        "The win often comes from the rank behind the trapped piece, not from the file: the rook cuts it off from the rest of the board.",
+        "A rook on the sixth takes the escape square. A bishop can cut a diagonal; a rook can cut the file."
+      ]},
+      {"n": 7, "x": "The trap needs a guard.", "sub": [
+        "The piece that closes the last square must be safe.",
+        "He must have no counterplay. Look at his checks first: a trap that allows checks against you is not a trap.",
+        "With the bishop pair against one bishop, trade off the bishop that would guard the trapped piece."
+      ]},
+      {"n": 8, "x": "Greed is the cause. A piece hunting a pawn deep in your half, far from its own pawns, often has no way back.", "sub": [
+        "A trapped queen ends the game; he often resigns.",
+        "Before you take a pawn, ask which of your pieces will have no square after his reply.",
+        "Beware a queen \"retreat\" that unpins: it is itself a trap."
+      ]},
+      {"n": 9, "x": "To trap a queen far from home with two or three squares:", "steps": [
+        "List her escape squares (her \"common squares\").",
+        "Remove the one she needs most, with a bishop sacrifice if needed.",
+        "Cut the rest with a rook or bishop.",
+        "Win her with one more check."
+      ]},
+      {"n": 10, "x": "Collecting the trapped piece:", "sub": [
+        "Do not take it while one square is still open. When it has no move, collect it at the right moment and take the material at once.",
+        "He may give the piece up, or move it away for something. Count the material you win either way.",
+        "A trapped piece is worth more than the pawns you spent on it. A whole queen for a rook and a running pawn is a fair trade.",
+        "A trapped piece still costs its owner moves. That is the real profit, even before you take anything."
+      ]},
+      {"n": 11, "x": "When your own piece is trapped, spend a move on the pawns around it, not on the piece.", "sub": [
+        "With a knight on the edge, count its escape squares before you spend another move on it."
+      ]},
+      {"n": 12, "x": "More rules from practice:", "sub": [
+        "Use the check first to hold a queening square.",
+        "The a-pawn is not worth taking when it opens the b-file.",
+        "When a target is defended twice, switch the rook to another file instead of adding a third attacker.",
+        "The geometry decides: which piece has no square, which pawn has no defender."
+      ]},
+      {"n": 13, "x": "Limits:", "sub": [
+        "A piece with one road out is not trapped. It leaves, and your closing moves only lose time.",
+        "A trapped piece often escapes by a sacrifice, a pawn move or a check. It is a trap only when the escape loses more, so calculate the escape first.",
+        "A net that is not a threat, or has no last move, is only a threat. He finds the square you left."
+      ]},
+      {"n": 14, "x": "A knight on the edge is not lost until the board is closed, and a trap works only if he can walk into it.", "sub": [
+        "In one game White's knight reached b5 and a7 in an open position with rooks on. The exchange of bishops closed the squares behind it.",
+        "With an open centre and a bishop of the right colour, the knight would have found b5-d6 and a good game.",
+        "In a 2011 game, 25...axb5 and 28...fxg4 were small inaccuracies that let the advantage slip.",
+        "42.Rc7 won only because the king stood on e2 with d3 available.",
+        "Play the geometry, not the hope."
+      ]}
+    ]},
+    {"h": "The bad bishop as a prisoner", "pts": [
+      {"n": 15, "x": "A bad bishop is one with no squares, not one with pawns on its colour.", "sub": [
+        "It needs a future square or must be traded. Ask where yours will live in the ending; if nowhere, change the structure.",
+        "Shut his bishop in with a pawn move that also gains space (b4, g5). A fixed pawn that shuts a bishop in is not a weakness.",
+        "Do not win a pawn with a trapped piece when the capture frees his game.",
+        "Attack on the side where his imprisoned piece cannot help.",
+        "Limit: the prisoner can be released. In one game 30.Bc1 and 29.Rc1 kept it close, and White's h4 break had a tactical idea behind it. The win also needed a second weakness: the rook on a2."
+      ]}
+    ]},
+    {"h": "Queen traps in games", "pts": [
+      {"n": 16, "x": "First game: the greedy queen on b2.", "sub": [
+        "6...Qb6 was the mistake (6...e6 or 6...Be6 equalised). 7.cxd5 Qxb2 8.Rc1 made it worse: the queen had no safe square.",
+        "8...Nb4 9.Na4 is the trap, home preparation from a published analysis after the 1933 match. The queen had only a2 and a3.",
+        "9...Qxa2 10.Bc4 and 11.Nf3 cut off her retreat. 11...Bxf3 12.gxf3 kept her on a3 with no way home.",
+        "13.Rc3 Nd3+ 14.Qxd3 Qd6 15.Nc5 won the queen, and Black resigned."
+      ]},
+      {"n": 17, "x": "The method from that game:", "steps": [
+        "Look at his last move and what it leaves undefended.",
+        "Open the centre while his king is still there.",
+        "Take the pawn that pulls his queen far from home.",
+        "Cut off her squares one by one.",
+        "Bring the rook to the file behind her."
+      ]},
+      {"n": 18, "x": "Second game: the queen that went too deep.", "sub": [
+        "4.Qb3, 5.dxc5 and 6.Bg5 repeat a bind that worked before. 6...g5 was the energetic pawn move that broke it.",
+        "7...g5 8.Bg3 Ne4 9.e3 Bxc3+ 10.bxc3 left White doubled c-pawns and the bishop pair. Accept doubled pawns for the bishop pair; use it when his pawns are doubled and your bishop has squares.",
+        "12...e5, 13...d6, 14...Bf5 and 15...Bg6 held the centre with pawns and the bishop on g6.",
+        "16.f3 h5, 17...h4, 18...Ne6 and 19...g4 opened the kingside. 20...gxf3 21.Nd5 Qg5 22.gxf3 Qg2 started the attack on the h-file.",
+        "But 22...Qg2 went too deep and 23...Qxh2 was greedy. 26.Qd1 and 27.Be3 cut her off from the centre, and 28.Nf2 trapped her.",
+        "28...Qe6 29.Bxg5+ f6 30.Bxh4 and 31.Bg3 shut her in, and Black resigned. Do not take the h2 pawn when the queen has no way out."
+      ]},
+      {"n": 19, "x": "Third game: his last move took a square from his own queen.", "sub": [
+        "His bishop went to e1 and took a square from his queen. That is a downside, so a spice: name the square his last move took away.",
+        "There were no checks and almost no captures (the capture on a5 lost the queen and was dropped). So go to the major threats; an attack on the queen is one.",
+        "The bishop move to f6 attacked her. She had no square, because e1 was taken, and the knight protected the attacking bishop. She was trapped and the material was won.",
+        "Attack the queen with a protected piece. When she has one square, cover it.",
+        "Then evaluate the position after the win."
+      ]},
+      {"n": 20, "x": "Limits of a queen trap:", "sub": [
+        "It needs every square covered. If one retreat is open and guarded, the pawn you took is just a pawn, and your own king is the one in the centre.",
+        "A queen hunt that gives her a flight square through the centre, with his rooks active, loses time and opens your king.",
+        "A trappable queen can be freed by a pawn move or a check, or the attacker can be taken. Check her escape squares before you attack."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U048.p1": [
+      ["no retreat square lost without capture; mated like a king", 1], ["same skill and process, squares not pieces target", 1], ["look at piece not king", 1],
+      ["trapped when squares covered not attacked; knight eight jumps none safe", 2], ["count every square and its cover; count like king, not feel; count is the plan", 2],
+      ["net not trick: choose piece, list squares, close one by one", 3], ["escape square key: find road out, close with check or threat", 3], ["check forces piece to stay; checks/double attacks push pieces", 3],
+      ["make trap a threat; may work quietly two or three moves; three quiet moves usually loses time, don't", 4],
+      ["pawn takes last square, cheapest; pawns are cage; pawn move worth more than direct attack", 5], ["bishop one diagonal left count closing move; pawn can take last square take it", 5], ["pawn near king worth a piece, supports attack, untakeable without opening king; check what it supports", 5],
+      ["routine finish rook lift along rank, rook with no file; win from rank behind, cutting off, rather than file", 6], ["rook on sixth takes escape square; bishop cuts diagonal; rook cuts file", 6],
+      ["trap needs guard: closing piece safe", 7], ["no counterplay, his checks first; trap allowing checks not a trap", 7], ["bishop pair vs one bishop: trade guard bishop", 7],
+      ["greed: pawn-hunting piece deep in your half, far from pawns, no way back", 8], ["queen far from home: list escape squares (common squares), remove one by bishop sac if needed, cut rest with rook/bishop, one more check", 9], ["trapped queen ends game, often resigns", 8],
+      ["before taking pawn ask which piece will have no square", 8], ["queen retreat that unpins is a trap", 8],
+      ["do not take while one square open; collect at right moment, material at once", 10], ["he may give up or move away for something; count either way", 10], ["worth more than pawns spent; queen for rook + running pawn fair", 10], ["trapped piece costs owner moves, real profit", 10],
+      ["own piece trapped: move pawns around it", 11], ["knight on edge count escape squares before another move", 11],
+      ["check first to hold queening square", 12], ["a-pawn not worth when opens b-file", 12], ["defended twice: switch rook file not third attacker", 12], ["geometry decides", 12],
+      ["one road out not trapped, closing moves lose time", 13], ["escape by sac/pawn move/check; trap only when escape loses more; calculate escape first", 13], ["net not threat or no last move only a threat; he finds square", 13],
+      ["knight on edge not lost until board closed: knight b5, a7, open, rooks on; bishop exchange closed squares; open centre + right bishop b5-d6 good game", 14], ["trap only if he walks into it: 2011 game 25...axb5 28...fxg4 inaccuracies, 42.Rc7 won only with king e2 and d3 available", 14], ["play geometry not hope", 14],
+      ["the lecture calls / L46 p.10 p.11", "ref"]
+    ],
+    "U048.p2": [
+      ["bad bishop no squares, not pawns on colour", 15], ["needs future square or trade; ask where it lives in ending; change structure", 15], ["shut his bishop with space-gaining pawn move b4, g5; fixed pawn shutting bishop not weakness", 15], ["do not win pawn with trapped piece when it frees his game", 15], ["attack where imprisoned piece cannot help", 15], ["limit: prisoner released; 30.Bc1, 29.Rc1 close; h4 break tactical; second weakness rook a2", 15],
+      ["L54 p.9 p.11 / course 2 lecture 54", "ref"]
+    ],
+    "U048.p3": [
+      ["first game moves 6...Qb6 ... 15.Nc5, resign", 16], ["home preparation after 1933 match", 16], ["Paczynski's column (source name)", "ref"],
+      ["method: last move undefended, open centre, take pawn pulling queen, cut squares, rook behind", 17],
+      ["second game moves 4.Qb3 ... 31.Bg3, resign", 18], ["accept doubled pawns for bishop pair; use when his pawns doubled and bishop has squares", 18], ["do not take h2 when queen has no way out", 18],
+      ["third: Be1 took square from own queen, downside spice; name square", 19], ["no checks, almost no captures, a5 capture dropped; major threats include attack on queen", 19], ["Bf6 attacks queen, no square, e1 taken, knight protects bishop; trapped", 19], ["attack queen with protected piece; one square cover it", 19], ["evaluate after win", 19],
+      ["limits: every square covered; one retreat open and guarded: pawn just pawn, own king in centre", 20], ["hunt giving flight through centre with active rooks loses time opens king", 20], ["freed by pawn move/check/attacker taken; check escape squares first", 20]
+    ]
+  }
+}

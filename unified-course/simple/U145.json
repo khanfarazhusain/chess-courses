@@ -1,0 +1,892 @@
+{
+ "id": "U145",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Pawns on a colour block every bishop of that colour",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**The bishop rule:** a pawn on a colour blocks every bishop of that colour; that one sentence is the whole rule.",
+      "If he has a bishop and you do not: put your pawns on his bishop's colour; his bishop then walks around its own blocked diagonals and its range shrinks.",
+      "If you have a bishop: put your pawns on the opposite colour to your own bishop; your diagonals stay clear and the pawns cover the colour your bishop cannot."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The second rule wins if the two conflict, because your own bishop matters more to you than his does; fix your structure to your own pieces first.",
+      "With only one bishop the rule is doubly important: the bishop is your whole long-range game, and a bishop locked behind its own pawns is worth a knight minus the jumping.",
+      "If the pawns are already on your bishop's colour, get the bishop outside the chain: a bishop in front of its own pawns is still a good bishop; a bishop behind them is a spectator."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A bad bishop can still defend: if it holds key squares and your structure collapses without it, keep it.",
+      "Before any pawn move, ask which bishop it blocks, his or yours; a move that blocks his and frees yours is worth two moves.",
+      "With the bishop pair you have a colour choice: put the pawns on the colour of the bishop you plan to keep active, and let the other bishop work from outside the chain."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Against a fianchetto setup, the same rule tells you which pawns to trade: the ones on his bishop's colour open its diagonals, the others shut them.",
+      "In an endgame with one bishop each, the pawn colour is often the whole result: check it before trading into the ending.",
+      "Limit: colour is a positional rule, not a law: pawns placed to block his bishop can be exactly the pawns that make your own structure weak."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A pawn on your bishop's colour may be forced there by the position and still be fine if the bishop lives outside the chain.",
+      "Material and structure come first; colour chooses between the remaining options."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The bad bishop (principle B19)",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A bishop is **bad** when its own pawns, fixed on squares of its colour, block it for a long time.",
+      "When you have one, work to exchange it.",
+      "The definition is narrow: a bishop behind pawns that can still move is not bad — with pawns on d3/e2 it is only waiting for e4, and then it is free.",
+      "The bad ones are those whose pawns cannot move any more.",
+      "Model case (...e5 from a Sveshnikov-type line):...e5 gains space and develops with tempo, but creates a backward pawn on d6."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Once Nb5 is played and the bishop has to go to f6, it stares at its own fixed e5/d6 pawns; it is shut in by its own pawns.",
+      "Meanwhile the opponent's knight sits on d5: central, pawn-supported, and no pawn can ever kick it.",
+      "That is the textbook **good knight versus bad bishop**: the knight controls eight squares, the bishop two.",
+      "The pawn breaks that would free the bishop (...f5,...d5) are themselves blocked or weakening."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Why it loses: every piece has to attack something; a bishop that can only stare at its own pawns is a piece down, permanently until the structure changes.",
+      "Exchange the bad bishop: this is the real, rare exception — bishop for knight is right when the bishop is bad and the knight is good.",
+      "Plan: prepare...d5 (or...f5) as the freeing break, which repairs the backward pawn and opens the bishop's diagonal.",
+      "Clear with...Bg5 /...Bxf6-type moves if they come with tempo; then...d5 as the position matures."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Watch the counter-argument: the opponent may stop the break with a move like Bf3 that also creates another bad bishop; do not give the break away for free.",
+      "Limit: do not exchange a bad bishop for just any knight, since the opponent's knights may be good precisely because they hold outposts.",
+      "A trade that leaves a worse knight on the board has changed nothing.",
+      "A bad bishop is usually still better than no bishop, and the structure can change: once the fixed pawns move or get traded, the bishop is fine again."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "In a closed position with no open diagonals at all, the \"bad\" bishop may be no worse than the alternative, so this is not a reason to panic."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Trading and attacking the bad bishop",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A bishop is bad when its own pawns stand on the squares it needs.",
+      "Count the squares the bishop actually reaches before blaming the pawns: a bishop with two squares is playable, a bishop with none is a target.",
+      "Fix the pawns he would need to move: c5 and b4 close the queenside so his only break is b5, and that break costs him another pawn.",
+      "The bad bishop is a target, not a nuisance: attack the pawns in front of it, then take it."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The good bishop trades itself for the pawn that blocks it, which is worth more than the pieces the bad bishop can never attack.",
+      "The finish is a rook on the eighth rank, winning because a bishop in the corner cannot be defended by anything except the rook that has to leave.",
+      "When his bishop is behind its pawns, put your pawns where they stop the break that would free it, and do not trade pieces.",
+      "Attack the pawns on the colour of his bishop, since those are the ones it is supposed to defend."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Keep your own bishop active on the other colour by putting your pawns on the opposite colour from it.",
+      "In the ending, a rook on the eighth beats a bishop in the corner almost every time, so look for the file that reaches it.",
+      "Limit: a bishop behind its pawns is fine when the position is closed and his own bishop is no better; then the two bishops cancel out, the blocked pawns are safe, and the game is a draw unless a second front can be opened."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The fianchettoed bishop",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A **fianchettoed bishop** (g2, b2, g7, b7) is not just a piece: it is the guard of a whole complex of squares around the castled king.",
+      "Trade it and the complex goes with it: the squares it alone covered come under your control, and his king has no replacement for them.",
+      "Methods: offer the trade with your own bishop or knight; provoke the pawns in front of it (h4–h5, b4–b5); or force it to move by attacking it.",
+      "Bxh6 and Bxg7 style trades are the standard version."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The profit is two-fold: the defence loses its specialist, and the pawn that supported the bishop often becomes a target.",
+      "A fianchetto pawn is fixed, and once its bishop is gone it is just a pawn on a half-open file.",
+      "Do not trade it for nothing: the trade costs you a piece with a job; if your bishop ends up on the wrong colour afterwards, you may have given him the better of the deal."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "If you own it, protect it: the fianchetto bishop is usually your best piece; keep a pawn on the square in front, and do not offer it for a knight that is doing nothing.",
+      "Before attacking a fianchetto position, ask what his bishop is defending; if it is the king's dark squares, the trade is the opening move of the attack.",
+      "Aim at the square next to the bishop's own king, not at the bishop: h6 for a g7 bishop, a6 for a b7 bishop; the trade is only the way in."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "If he avoids the trade, the classic lever is a pawn: h4–h5 or b4–b5 forces the structure to declare itself, and a fixed pawn cannot run back.",
+      "Count the tempi: the trade is worth it when your attack gains more time than the bishop cost you, and not when the position is quiet.",
+      "Limit: a fianchetto bishop is not always a defender: on b7 aiming at the long diagonal it can be the attacker, and trading it hands the owner of the square complex an equal problem; opposite-coloured bishops cut both ways."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "In a blocked position, the knight that takes its place may be the better piece anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The bishop without a counterpart",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "A **bishop with no opposite number** is the only piece on its colour, and every square of that colour is its business for the rest of the game.",
+      "It is worth a pawn and a half.",
+      "Its targets are the pawns standing on its own colour, because no enemy bishop can ever challenge it on those squares.",
+      "The pawns are already fixed, and that is what makes the bishop strong: a pawn that cannot go backwards cannot leave the colour it is on."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The bishop belongs in the middle, where it looks in two directions at once; on the edge it looks in one and the opponent has half a board free.",
+      "The opponent's only defence is to put the pawns on the other colour, which cannot be done once the structure is set.",
+      "The endgame is the proof: with one bishop each and the pawns on the bishop's colour, the pawns decide the game and the bishop only watches.",
+      "Count the bishops of each colour before trading one off, and count which enemy pawns would then be undefended by a bishop."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "With the unopposed bishop, put it on the diagonal that touches the most enemy pawns, even if it does nothing else for a while.",
+      "Without it, keep your pawns off that colour.",
+      "When the endgame comes, trade everything except the bishop, because the bishop is the piece that cannot be exchanged for an equal.",
+      "Course 2 lecture 39 method: trade the knight for it, then play on its colour only.",
+      "Castle long when the pawn storm is on the kingside."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "The x-ray on g6 makes his defence useless.",
+      "The pawn returns with the open file.",
+      "The two bishops mate on the squares the storm opened.",
+      "Trade the bishop that has an opposite number and keep the one that does not.",
+      "Look for the pawn move that opens the diagonals for it, even at the cost of a pawn."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Castle away from the bishop's targets so the pawns can advance.",
+      "Treat the bishop's diagonal as a threat against every square on it, including the ones two moves away.",
+      "Limit: an unopposed bishop is worth nothing if there is no pawn on its colour to attack.",
+      "Where every pawn has left the bishop's colour, or the opponent's pawns are all on the other colour and can defend each other, the bishop is a spectator and the ending is a draw.",
+      "The value comes from the pawns, not from the absence of a counterpart."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Limit: the extra bishop means nothing if its diagonals stay closed.",
+      "In the lesson's cases 11...Nbd7 12.g4 c5 13.gxf5 was only slightly better for White, and 17...Bg4 would have kept the dark bishop alive and the game level; the bishop has to have somewhere to go."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the dark-square bishop on c5 and the sacrifice on f2",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Two breaks that look alike are not: c5 puts the dark-square bishop on the diagonal that meets f2, while e5 closes that same diagonal with a pawn.",
+      "A bishop on c5 attacks f2 through nothing, so his king has one defender fewer than the pawn count suggests.",
+      "Count the defenders of f2 first: when a single piece covers it, a knight offered on g4 to remove that piece is sound.",
+      "The knight goes to g4 only after his h-pawn has gone to h3, because the h-pawn is then forced to take and the second knight recaptures there."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "The bishop takes the rook, not a pawn: it takes f2 with check, then the rook on e1, and the exchange is repaid by the attack that follows.",
+      "The final mate is set up on a square nothing can take, made by his own pawn on g2 and his own bishop on h2 blocking the king.",
+      "When two pawn breaks are available, choose the one that opens the diagonal of the bishop that has no target yet.",
+      "Put the bishop on the long diagonal before offering anything, since the sacrifices depend on it and not the other way round."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Trade the bishop for the rook when the king is already short of squares, because a rook cannot defend the squares the bishop was covering.",
+      "Leave his pieces where they block his own king: a pawn on g2 and a bishop on h2 are worth a piece each when the rank opens.",
+      "Limit: the c5 break gives nothing when his knight can reach c5 first and trade itself off, or when his bishop stands on g2 covering the diagonal.",
+      "Then the dark-square bishop has no target and the break only weakens c5."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: keeping the bishop that covers the holes",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "When your pawns sit on one colour, the bishop on the other colour is the only piece covering your holes.",
+      "Trading it opens squares no pawn can close again; the holes are fixed.",
+      "The opponent's plan is therefore a knight route into the holes, not a pawn break.",
+      "A target makes his attack costly: a rook on a3 with a pawn behind it gives him one, and the a-pawn is loose the moment his attack starts."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "The answer to his pawn storm is the other wing, not the defence of the king, since every pawn he pushes there is a square he no longer covers.",
+      "The bishop stays until it has a job: trading it for a knight to win a pawn turns a sound position into a lost one.",
+      "The mate comes on the square the last pawn covered.",
+      "Before every trade, ask which squares your remaining bishop covers; if the answer is the squares your pawns cannot cover, do not trade it."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Aim your knight at the hole the opponent's pawns create, and keep aiming it there even when the route takes three moves.",
+      "Start your own play on the wing where his pawns are not, so his attack has to answer a threat of yours.",
+      "When you are the one with the holes, meet the knight with a pawn break or give up a pawn, but do not give up the bishop.",
+      "Limit: keeping the bishop is wrong when his attack is already arriving on the wing your pawns have left."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Then the bishop has to be traded for the attacking knight, because a hole that is never used costs nothing and a king who is mated costs everything."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: trading the bishop that holds the chain together",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "A pawn chain on one colour is held together by the bishop on the other colour, so taking that bishop off the board is the first job.",
+      "The bishop is taken with a pawn so the file opens: the recapture gives a file for the rest of the game.",
+      "The hole left behind is occupied by a knight, on the square no pawn of his can ever attack again.",
+      "Two knights can use the same square in turn: one holds it while the other comes up behind it."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "His pawn moves on the wing cost him squares, and every push to chase the knight gives rooks a file to enter on.",
+      "The end is a rook on the seventh supported by the second rook, taking the pawn that had no defender left.",
+      "Against a stonewall or any fixed chain, offer the bishop trade early and take with the pawn that opens a file.",
+      "Put the knight on the hole the traded bishop used to cover, and defend it with pawns only if a pawn can attack it — otherwise do not spend moves."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Keep the file closed until your rooks are on it, then open it with a pawn or a piece sacrifice.",
+      "When you are the one with the stonewall, keep one bishop and never trade it for a knight.",
+      "Limit: trading the bishop is wrong when he can recapture with a piece, because then no file opens and you have given away a bishop for nothing but a tempo.",
+      "The rule needs his pawn to be the only recapture."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: Bxf6 doubling the pawns",
+   "pts": [
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Choice at move 9: 9.Bxf6 gives the bishop for the knight to leave doubled f-pawns and a bishop forced to g7, while 9.Nd5 or 9.Be3 keep the bishop.",
+      "Criterion: count the squares the trade takes from his pieces.",
+      "The recapturing pawn on f6 blocks the g7 bishop's diagonal and stops the e5 pawn ever being defended by a pawn.",
+      "Count the pawns that become stuck: after gxf6 the pawns on f6 and f7 are doubled, and f6 can never be defended by a pawn because the g-pawn has taken its place."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "The trade is three for three and that is not the point: the point is where the replacement pawn stands.",
+      "The pawn on f6 shuts the bishop in: it must come to e7 then g7 by the only diagonal left, with f6 in front of it.",
+      "The outpost is free after the trade: the knight takes d5 in one move because the knight on f6 that covered it is gone.",
+      "His bid for space costs a pawn: when he pushes a pawn on the wing, count the pawn he loosens, which can become free in two moves."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "The king stays in the centre and pays, and the pawn on d6 blocks its own king's escape squares.",
+      "Use: when his knight on f6 is the only piece covering the square in front of his backward pawn, take it with the bishop, even for a bishop.",
+      "Before the trade, count his pawns that recapture: a doubled pawn on f6 blocks the g7 bishop for good.",
+      "After the trade, put a knight on the vacated outpost in one move, and count the squares it now covers that his pawns cannot."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Limit: the trade is wrong when his recapture improves his centre.",
+      "If the e-pawn can take on f6, or he can recapture with the queen to f6 and keep the g-pawn, his structure gets better and your bishop has gone for nothing.",
+      "Count which pawn or piece recaptures before you take."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: trading the dark bishop with the chain pawn on c5",
+   "pts": [
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "After 3.e5 Bf5, White keeps the e5 pawn and plays 4.c3 and 5.Be2, or 5.Nf3 and 6.Be2.",
+      "The e5 pawn blocks the e-file, covers d6 and f6, and fixes Black's pawns on d5 and e6.",
+      "Count the squares the head of the chain covers: d6 and f6 cannot be used by Black's knight, and his f7 and e6 pawns cannot move; his knights sit back.",
+      "Spend a chain pawn on his bishop: Nc5 and dxc5 give the e5 pawn and get Black's dark bishop for it, and the pawn on c5 holds the square the bishop left."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "The square in front of the chain pawn is an outpost for a rook: Rxc5 keeps a rook there for many moves while it doubles behind it.",
+      "The dark squares are then the targets: aim every piece at them.",
+      "The king's cover goes first: open the h-file and the seventh rank.",
+      "Fix his queenside with a knight on c5 before opening the kingside, so his counterplay arrives too late.",
+      "Use: when you have the space chain, put the bishop outside it only if you need light squares; on e3 the dark bishop is the piece the structure was built for."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Trade his dark bishop with the c5 pawn rather than with a piece, since the pawn that takes on c5 keeps the outpost and the bishop's colour.",
+      "Then count the dark squares in his camp and aim every piece at them, and if his king is still in the centre, take the seventh rank.",
+      "Limit: do not trade the chain pawn on c5 for a bishop when he can recapture with a piece and keep the square, or when his king has already castled away from the dark squares you want."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "If the chain pawn is your only support for d4, giving it up lets him play...cxd4 and...e5, and the space goes back with the game."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: exchanging the hemmed-in bishop",
+   "pts": [
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "Choice at move 14: 14.Ne5 invites a knight exchange, instead of 14.Bd3 keeping the bishop.",
+      "Criterion: the bishop's activity — exchange it for the knight when it is hemmed in and has no diagonal; keep it when it can be activated, for example on d3 or b1.",
+      "The bishop is hemmed in: in the London/Stonewall, the light-squared bishop sits behind c3, d4 and e3 and has no useful diagonal.",
+      "Exchange it for a knight: trade the bad bishop for a knight and remove the piece Black can target."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "The second exchange clears the way: remove the remaining bishop, and White's knights then control the light squares.",
+      "The pawn break follows: g4 is playable after the exchange because the bishop no longer blocks the kingside; play g4 after the exchange.",
+      "The knight defends light squares: after the exchange, the knight covers the squares the bishop could not reach.",
+      "Keep it if it can be activated: if the bishop can reach d3 or b1 and use a diagonal, keep it and do not force the exchange."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "Exchange the bishop when it is behind c3, d4 and e3 and Black's knight can be captured on e5 or f6.",
+      "If Black plays...a5 and...Bb4, the bishop is trapped, so exchange it before it is lost.",
+      "Limit: the exchange is wrong when the bishop can be activated, for example in an open position where the long diagonal is clear; then keep the bishop and improve it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: trading on a3 to win e5",
+   "pts": [
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "Choice at move 8: 8.Ba3 offers the c1 bishop for Black's d6 bishop, instead of 8.Bb2 keeping both bishops.",
+      "Criterion: the guard of e5.",
+      "Exchange when the d6 bishop is the only piece that covers e5 and Black's remaining bishop is blocked by his own pawns.",
+      "Keep your bishop when Black can cover e5 with...Ne4 or...Qa5+.",
+      "The d6 bishop guards e5: remove it and the square belongs to White's knight."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "The c8 bishop is the bad one: the fixed pawns in front of it leave it no diagonal after the exchange.",
+      "Trade on a3, not on d6: Ba3 meets...Bxa3, and Nxa3 removes both dark-squared bishops; trade on a3 when Black's d6 bishop must recapture.",
+      "The knight then reaches e5 by a route through c2 and e1, and the knight on e5 cannot be kicked by a pawn.",
+      "The queen goes far to attack, but is far from the defence of e5."
+     ]
+    },
+    {
+     "n": 48,
+     "x": "",
+     "sub": [
+      "If Black covers e5, keep the bishop: play Bb2 when Black can meet Ba3 with...Qa5+ or...Ne4 and keep e5 covered; the exchange then costs a tempo.",
+      "Trade the bishop when it is the only guard of e5 and your knight can reach e5.",
+      "Limit: the exchange is wrong when Black can recapture with the queen or a knight and keep e5 covered; then White gives a bishop for a bishop and the knight has no outpost."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the bishop without a counterpart and the mini plan",
+   "pts": [
+    {
+     "n": 49,
+     "x": "",
+     "sub": [
+      "A bishop without a counterpart is an asset only while it has a diagonal; give it a target before calling it strong.",
+      "Bb2 is not passive: it holds d4 and aims through the black queen at f8, and it prepares Ba3.",
+      "The **mini plan** is small: f3, Ng3, then e4, each move preparing the same break.",
+      "Name the break and the piece that will support it, and put the worst piece on the diagonal that supports the break.",
+      "A long plan that wins a pawn on the far wing gives the opponent free moves: count his moves while you win your pawn."
+     ]
+    },
+    {
+     "n": 50,
+     "x": "",
+     "sub": [
+      "Wait until his plan commits, and count the moves that plan needs.",
+      "Prevent the plan, do not race it:...h5 stops Ng3 before it starts.",
+      "A queen grab on the wing gives the tempo for the break, then e5.",
+      "When his king has no defender, sacrifice the bishop on a3: the queen must take it, and the checks do the rest.",
+      "Sacrifice the piece that guards the entry square, and calculate the checks to the end before sacrificing."
+     ]
+    },
+    {
+     "n": 51,
+     "x": "",
+     "sub": [
+      "Use: when you have a bishop without a counterpart.",
+      "Use: when his plan is slow and wins a pawn on the wing.",
+      "Use: when his king has no piece left to guard the dark squares.",
+      "Limit: a bishop without a counterpart is not a plan by itself; if it has no diagonal to a target, it is only a bishop, and the plan must come from the pawns.",
+      "Then a slow wing pawn can be the right choice after all."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the bad bishop for his good one",
+   "pts": [
+    {
+     "n": 52,
+     "x": "",
+     "sub": [
+      "A bad bishop is a piece with no squares: offer it for his good one, and the whole position changes.",
+      "Find your worst bishop and his best one, and look for the trade.",
+      "...b6 prepares...Ba6 and the trade of the light bishops.",
+      "Look at his last move for the square it stopped guarding: Qe2 left e4 open, and...Ne4 hits the bishop and the pawn together.",
+      "A file is not authority until his king has no air: check his back rank before contesting the file."
+     ]
+    },
+    {
+     "n": 53,
+     "x": "",
+     "sub": [
+      "When his rook must hold a pawn, take the pawn in front of it.",
+      "Put a rook on the open file, then a second piece behind it.",
+      "Files lead to ranks: turn the file into the rank with the rook.",
+      "Two passed pawns win the endgame, so play for the pawns, not for the pieces: push the passed pawn.",
+      "Use: when your light bishop is blocked and his is active."
+     ]
+    },
+    {
+     "n": 54,
+     "x": "",
+     "sub": [
+      "Use: when his king has no air on the back rank.",
+      "Use: when his rook is tied to one pawn.",
+      "Limit: the file is worth nothing when his king has an escape square and he can trade the rooks; then the file leads nowhere, and the plan must be the pawn break that opens a second file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the Winawer, closing the dark squares",
+   "pts": [
+    {
+     "n": 55,
+     "x": "",
+     "sub": [
+      "In the Winawer Black gives the dark bishop for the c3 knight; the pawns stand on light squares, so the dark squares are weak, and the plan is to make White's bishop pair useless.",
+      "8.Bd3 is an inaccuracy: 8.Be2 and 9.Bd2 give White a small edge, and after 8.Bd3 Black is fully equal.",
+      "9...c4 closes the centre; it looks wrong because it makes the dark squares weaker, but it takes squares away from White's pieces."
+     ]
+    },
+    {
+     "n": 56,
+     "x": "",
+     "sub": [
+      "10...Qa4 blocks the a-pawn and keeps the dark squares closed; the bishop on c1 has no target, so White's advantage is not exploitable.",
+      "Black's own advantage is the light squares: the knight goes to f5, and the bishop on d7 is free to use the light squares.",
+      "Castling long is safe, because White has no space on that side.",
+      "32...e5 frees the bishop.",
+      "Procedure: name the squares your opponent's best piece needs."
+     ]
+    },
+    {
+     "n": 57,
+     "x": "",
+     "sub": [
+      "Take those squares with pawns and with the queen.",
+      "Give your own pieces the light squares he cannot cover.",
+      "Put the king on the side where he has no space.",
+      "Keep the position closed until your outpost is ready.",
+      "Use: when you have given up a bishop and his pair has no target."
+     ]
+    },
+    {
+     "n": 58,
+     "x": "",
+     "sub": [
+      "Use: when his pawns are on light squares and yours are on dark squares.",
+      "Use: when his king is on the kingside and yours can go long.",
+      "Limit: closing the position is a plan only when you have the outpost; if White gets a4 and b5 in first, or his bishop reaches a3 and b4, the closed position becomes his, and the c4 pawn is a target on an open file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: trading the dark bishop for the light squares",
+   "pts": [
+    {
+     "n": 59,
+     "x": "",
+     "sub": [
+      "...Bb4 offers the trade of the dark bishop for the c3 knight, and the point is the light squares, not the bishop pair.",
+      "Offer the trade that takes the defender of the light squares:...Bxc3 takes the knight that guards e4.",
+      "After bxc3, Black's pressure on e4 is gone, and the light squares d3, e4 and f5 are weak.",
+      "...f6 opens the f-file and hits e5: the plan is to open the file for the rook.",
+      "A pawn sacrifice on e5 is justified when it stops the king from castling: the tactics serve the plan."
+     ]
+    },
+    {
+     "n": 60,
+     "x": "",
+     "sub": [
+      "Sacrifice on e5 when the king is still in the centre.",
+      "...Bxe4 leaves White with doubled pawns and a king in the centre: put the bishop where it hits the light squares.",
+      "The finish uses the weakness of the last move: watch his last move for a queen that can be hit.",
+      "Use: when his king is still in the centre.",
+      "Use: when his pawns stand on dark squares."
+     ]
+    },
+    {
+     "n": 61,
+     "x": "",
+     "sub": [
+      "Use: when you can open the f-file.",
+      "Limit: the trade is good only when the light squares can be reached; if his bishop covers d3 and his knight holds f5, the bishop pair is worth more than the squares, and the trade loses."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the fianchetto against the King's Indian",
+   "pts": [
+    {
+     "n": 62,
+     "x": "",
+     "sub": [
+      "Botvinnik plays the fianchetto against the King's Indian and keeps the e-pawn back until Black plays...e5; the plan is solid, not sharp.",
+      "Keep the centre solid and let him commit first.",
+      "...Ne5 and...Nfg4 ask the bishop to move, but the knight on g4 can be kicked;...Ne5 is the wrong plan.",
+      "...f5 weakens the kingside, and the bishop on g2 then has no counterpart.",
+      "21.Bxf6 is a strategic trade: it takes the knight that guards the light squares round the king, and the bishop on e7 is left awkward."
+     ]
+    },
+    {
+     "n": 63,
+     "x": "",
+     "sub": [
+      "Note which piece guards the squares round his king; trade that piece when the trade also leaves his bishop awkward.",
+      "Then take the squares the trade made weak.",
+      "Finish with a knight check that hits the queen.",
+      "Use: when his king has castled short and his bishop is on e7.",
+      "Use: when his knight is the only guard of the light squares."
+     ]
+    },
+    {
+     "n": 64,
+     "x": "",
+     "sub": [
+      "Use: when you can trade without giving him a good bishop.",
+      "Limit: the trade is good only when his remaining bishop is bad; if the bishop on e7 has a clear diagonal and his knight can be replaced, the trade gives him the bishop pair and the attack has no target."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the unopposed dark bishop",
+   "pts": [
+    {
+     "n": 65,
+     "x": "",
+     "sub": [
+      "Name the bishop that has no counterpart: the dark-square bishop is unopposed.",
+      "Find the pawn that blocks its best diagonal:...d6 blunts the long diagonal, so the plan is to open the diagonal again.",
+      "Fix that pawn with a pawn of your own: d5 fixes the d6 pawn and blunts the other dark bishop at the same time.",
+      "Trade the pawn that stands in front of the diagonal to remove the barrier.",
+      "Extend the attack on the king from the thick position."
+     ]
+    },
+    {
+     "n": 66,
+     "x": "",
+     "sub": [
+      "Put the bishop on the diagonal the whole plan was built for, and attack the king.",
+      "Use: when you have a bishop and he has none of that colour.",
+      "Use: when one pawn blocks the bishop's best diagonal.",
+      "Use: when his king is on the same colour as your bishop.",
+      "Limit: a bishop without a counterpart is not an advantage by itself; if every diagonal is closed and his knights cover the entry squares, the bishop is only a tall pawn, and the plan must wait for a pawn break."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: keeping the bishop as a favourable imbalance",
+   "pts": [
+    {
+     "n": 67,
+     "x": "",
+     "sub": [
+      "5.Bf4 keeps the dark-square bishop, but...Bxc3+ forces the trade and leaves doubled c-pawns.",
+      "18...Bc6 is the inaccuracy; Black should have taken the bishop on f4.",
+      "Make the small moves that keep that piece alive: Bf4 and h4 keep the bishop and stop...g5 — the mini plan.",
+      "Decide which piece is your **favourable imbalance**.",
+      "Drive his best piece out of your half of the board: Ne1 drives the knight on e4 back without letting it use g3."
+     ]
+    },
+    {
+     "n": 68,
+     "x": "",
+     "sub": [
+      "Create a target his pieces must defend: f3 and Rd2 make the e6 pawn a target and keep the rooks flexible.",
+      "Trade the piece for the target when the target is worth more: Ba2 gives up the bishop for the e6 pawn; one advantage is swapped for another.",
+      "The lecture calls the whole set a plan with a capital P.",
+      "Use: when your bishop has no counterpart.",
+      "Use: when his knight sits in your half of the board."
+     ]
+    },
+    {
+     "n": 69,
+     "x": "",
+     "sub": [
+      "Use: when a pawn target is worth more than the bishop.",
+      "Limit: keeping a piece is not a plan by itself; if the bishop has no target and every square it needs is covered, the small safety moves only lose time, and the trade should come earlier."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the problem bishop that guards the light squares",
+   "pts": [
+    {
+     "n": 70,
+     "x": "",
+     "sub": [
+      "Aim the bishop and the queen at f7 and e6 before Black frees his game.",
+      "Black's c8 bishop is the problem piece, but it also holds the light squares.",
+      "Find your problem piece and count what it still defends; do not trade it for his good bishop without a reason.",
+      "...Nbxd5 trades that bishop away, so Black loses the light-square cover.",
+      "The right recapture was...Nxd5 with the f6 knight, which keeps f6 free for the pawn and holds."
+     ]
+    },
+    {
+     "n": 71,
+     "x": "",
+     "sub": [
+      "Look at his recapture and see which knight he uses.",
+      "F4 prepares f5, which undermines d5 before White attacks: open the position with a pawn break against his centre pawn.",
+      "Use a pin on the file to win the piece behind it: Rd7 takes c8 away from the queen, then Bxf7+ wins it.",
+      "The rook on c8 is a target while his bishop stands on c6.",
+      "Use: when your opponent has one bad bishop that still guards a colour."
+     ]
+    },
+    {
+     "n": 72,
+     "x": "",
+     "sub": [
+      "Use: when a pawn break can open the file to that bishop.",
+      "Use: when his queen and rook share a file with your rook.",
+      "Limit: trading the bad bishop is right when it has no defensive job left; if it holds your king's light squares and his queen is far away, keep it and play on the other wing."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: space on the kingside",
+   "pts": [
+    {
+     "n": 73,
+     "x": "",
+     "sub": [
+      "Look for the developing move that also frees a pawn: 8...f5 is the plan, gaining space on the kingside from the opening; 8...Nf6 and Be7 would be routine.",
+      "Gain space with the pawn and use the tempo it gains: 10...f4 gains a square with tempo on the knight, and the extra space is kept.",
+      "Trade on the square where the trade helps your bishop: trade to win the pawn and open the f-file.",
+      "Chase his queen with pieces that gain time.",
+      "Keep the knight active."
+     ]
+    },
+    {
+     "n": 74,
+     "x": "",
+     "sub": [
+      "Be ready for the tactic that the extra space creates: Nd6 hits b2 and c3 at the same time.",
+      "The rook lift wins the queen: Rh4 is the rook lift that wins material.",
+      "Keep the extra material after the tactic.",
+      "Use: when you can gain space with a pawn move that attacks a piece.",
+      "Use: when his knight has no good square after the pawn push."
+     ]
+    },
+    {
+     "n": 75,
+     "x": "",
+     "sub": [
+      "Use: when his king is on the side where your extra space lies.",
+      "Limit: space won this way leaves pawns behind; if he can attack the pawn chain with c5 or e5 and your bishop on d6 has no retreat, the extra space becomes a target and your king has less cover."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A rescue check on the bishop's colour",
+   "pts": [
+    {
+     "n": 76,
+     "x": "",
+     "sub": [
+      "Procedure: note your bishop's colour.",
+      "List the checks.",
+      "Find the check that puts the king on that colour.",
+      "Use the bishop check that then appears.",
+      "Take the material or the queen."
+     ]
+    },
+    {
+     "n": 77,
+     "x": "",
+     "sub": [
+      "Evaluate the endgame.",
+      "In the lesson's case the queen check on d1 was kept because it put the king on the light squares, the colour of our bishop; the bishop check on g4 was then available and the position was saved, even leaving us an exchange up after a pawn move allowed the queen to be taken.",
+      "Most queen checks were dropped because the king took and there was no follow-up.",
+      "The logic was the colour of the squares, not the number of checks: find the check that puts the king on your bishop's colour."
+     ]
+    },
+    {
+     "n": 78,
+     "x": "",
+     "sub": [
+      "Tips: a bishop only sees one colour; put the king on the bishop's colour; pawns on the other colour are good for the endgame; a check can be a rescue, not only an attack.",
+      "Use: your queen is attacked, look for a check that saves her.",
+      "Use: a bishop is idle, put the king on its colour.",
+      "Use: the endgame is near, count the pawns on the right colour.",
+      "Use: the checks all lose, find the logical one."
+     ]
+    },
+    {
+     "n": 79,
+     "x": "",
+     "sub": [
+      "Limit: a check that puts the king on the bishop's colour can also drive it to a safe square, and the bishop may be blocked.",
+      "When the bishop's diagonal is closed, the colour does not help."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,159 @@
+{
+ "id": "U056",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Blocking",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Blocking is not interference:** interference cuts the line of a piece; blocking stops a pawn before it moves, or takes the square where the king wants to go.",
+      "A pawn push is a key (it often opens a bishop, defends a square or makes a check), so put a piece in front of the pawn and the key is lost.",
+      "The blocked pawn becomes a wall that also blocks the piece behind it, keeping the enemy defence shut.",
+      "Any piece can block: bishop, knight, rook, queen and even the king."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The best block does two jobs: it stops the pawn and hits something. It is often quiet, giving no check and taking nothing, so few players see it.",
+      "The flight square is a target: when the king has one square, cover it or take it and the mate follows. The blockade is often a square, not a pawn, closed the same way.",
+      "His own pieces can block him: a piece on the square the king needs is a blockade he made. A check can put it there, his only reply leaving the piece on the wrong square."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A check gives him two answers, take or block, and both help your next move. The blockade comes with check, so you lose no time.",
+      "The defender is the problem: take the piece that guards his king, not the king itself. When his king has one square, count the checks; the mate is the proof."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Procedure",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Find the enemy pawn push that would save him; ask which of your pieces can stand on that square and check it is safe and useful there; name the threat the block makes possible.",
+      "Count the squares his king can use, find the check that takes one of them, calculate his two answers, and if the king has one square cover it and mate; finish with the mate or the material."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Tips and when to use it",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Before you attack, list the enemy's freeing pawn pushes.",
+      "Use the block when his pawn can push and free a bishop or rook.",
+      "The square in front of the pawn is often the best square for your queen.",
+      "A knight that blocks a pawn also hits the squares around the king.",
+      "A block that also attacks a rook is never wasted."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Count the squares his king has left; put a piece on the flight square, not only under control of it.",
+      "A check that takes a square is worth a pawn.",
+      "Look at his own pieces as blockers.",
+      "Use it when: his king is short of squares or has one escape square; your attack needs one more square covered; a check also stops his defence; his pieces stand in his own way; or you can save a tempo with check."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A blocking piece can be a target: if he can take it or drive it away with tempo, the block was a gift.",
+      "A block stopping a pawn he never wanted to push is a wasted move, so ask first which push he needs.",
+      "A check that only drives his king to a better square is not a blockade: check where the king must go, not where he wants to go."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Liberating your own blocked pawn",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A blockaded passed pawn is a goal, not a problem, and a future check, not only a weakness. A pawn one step from promotion is a spice to look at first, before any calculation, even when blocked (a blockaded passer cannot move, so it is not yet a check source).",
+      "The fun is to lift the blockade: a tactic can serve a plan, so name the plan before the candidate list."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "**Lecture 115 (lift the blockade with a threat):** goal was to free a passed pawn blocked by a piece. Checks did nothing and captures did not help the pawn, so look at major threats (an attack on the queen counts because the queen costs most).",
+     "sub": [
+      "Attack the queen/blockader to win material; after the queen took, the recapture queened the pawn. The same idea can work with queen capture first, then the bishop threat.",
+      "Procedure: name the plan (free the passed pawn); list checks and captures; drop moves that do not help the plan; find the threat that pulls the blockader away; play it and read the reply; queen the pawn.",
+      "Tips: a threat on the queen forces a reply; if your passed pawn is blocked, attack the blockader (if the queen is the blockader, attack it); if the checks do nothing, look for the plan; if the pawn can queen, count the reply.",
+      "Limit: a threat on the queen can be ignored and the blockader may be protected; the line wins material, and when the blockade holds, the passed pawn is still a long job."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "**Lecture 239 (the pawn that was locked):** one check was there, with perks (weaknesses of the last move, killer squares, liberation).",
+     "sub": [
+      "Free the blockaded pawn with a capture; the king has to take, so the pawn is free and gives a new check (a special kind of liberation, easy to overlook).",
+      "The new pawn check can pull a defender away, creating a weakness of the last move and mate on that square. Queen checks alone may not work because of a block.",
+      "Procedure: find the blockaded pawn; find the move that frees it; list the checks again after it (a new piece can give one); use the new check to pull a defender away; mate on the square it left.",
+      "Tips: after a capture list checks again; a pawn check is easy to miss; a defender pulled away leaves a square behind; when the king takes a piece the pawn behind it is free; use a new check at once.",
+      "Limit: the bank position for puzzle id 682 was checked with python-chess: White has no bishop there, so Bxg7 is not legal and no white pawn can reach f8; no example comes from that id."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "**Lecture 254 (the pawn that queens on f8):** a white pawn on the seventh, its liberation a spice to see before calculation.",
+     "sub": [
+      "Test queen checks and count his answers; drop checks that let him counter-attack (if his queen eyes your king, drop slow checks).",
+      "Take the defender of the promotion square; queen, give the queen, queen again. Two pawns on the sixth and seventh are strong together (use both).",
+      "Procedure: look at the seventh-rank pawn first; test the queen checks and count his answers; drop checks that let him counter-attack; take the defender of the promotion square; queen; give the queen; queen again.",
+      "Tips: pawns on the sixth and seventh are strong together; a queen that gives itself can free a pawn; a check that gives counterplay is not one to keep; if his queen eyes your king drop the slow checks; find the piece that blocks your pawn.",
+      "Limit: the bank's record for puzzle id 741 holds a different board; its FEN is one record back, in puzzle 738, where the line mates."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "**Lecture 258 (the rook check that lifts the blockade):** compare checks: one may give a rook for nothing and do nothing for the blocked pawn; keep the check that frees it.",
+     "sub": [
+      "A rook check can force the bishop to take, lifting the blockade on a pawn. Then the pawn advances with check; every block is a target (take it) and mate follows.",
+      "Procedure: find the blocked pawn before the checks; test checks that free it; drop the one giving material for nothing; walk the pawn with check; take every block and mate.",
+      "Tips: a check that frees a pawn is often the best check; a block is a target, not a defence; count his legal moves (two blocks means two captures, take both).",
+      "Limit: the bank's record for puzzle id 864 holds a different board; its FEN is one record back, in puzzle 770, where the line mates."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "**Lecture 263 (the bishop that takes on g2):** a blockaded pawn begging to be liberated has high spice potential.",
+     "sub": [
+      "Test the most forcing tempting check (e.g., Qg2+); drop it if he has a saving reply (queen can take and save the day; endgame not winning).",
+      "Keep the check that liberates (Bxg2+ frees the pawn on f2, which becomes the mating piece). After the bishop is taken the king must move, the pawn advances, and mate follows.",
+      "The seemingly crushing, most emphatic check was not best; the liberating move won.",
+      "Procedure: find the blockaded pawn and its spice potential; test the most forcing tempting check; drop it if he has a saving reply; keep the check that liberates; follow the forced reply to mate.",
+      "Tips: a freed pawn can become the mating piece; test the saving reply before committing; with a pawn blocked and the king near, look for the freeing check; when a check seems to force everything still test the one saving move; when two checks fight for one square, choose the one that liberates; when the endgame looks safe, check whether the pawn queens.",
+      "Limit: liberation fails when the freed pawn has no support; if it can be stopped or the mating square is covered, the liberating check only spends material, and the tempting check or a quiet move is better."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "U046",
+  "secs": [
+    {"h": "The desperado: a lost piece takes something with it", "pts": [
+      {"n": 1, "x": "A desperado is a piece that is lost anyway (attacked and cannot be saved). Before it goes, it takes as much as it can.", "sub": [
+        "You do not choose the loss; you choose the price.",
+        "It is the same idea as the in-between move, but the piece is doomed and the capture comes first.",
+        "Do not run with a piece that will be lost anyway."
+      ]},
+      {"n": 2, "x": "How to use a desperado:", "steps": [
+        "Ask if the piece can be saved.",
+        "If not, list the captures, checks and threats it can still make.",
+        "Choose the one that costs him most. Best is a capture with check: it buys the tempo for the recapture.",
+        "Check his reply before you give the piece.",
+        "Take, let him recapture, and compare the material before and after. Only then look at the rest of the position."
+      ]},
+      {"n": 3, "x": "Common forms:", "sub": [
+        "A check on the first rank is the commonest. Give your own king air first, so a check cannot mate you. When his king sits behind its pawns on the first rank, look for it.",
+        "The attacked piece often does the taking. Two rooks face each other on an open file: if his rook attacks yours, yours takes first.",
+        "With minor pieces, the bishop or knight takes a defender before it is caught, above all the piece that holds his position together.",
+        "A doomed piece near his king is given with a check. A pawn you can take is taken with the doomed piece."
+      ]},
+      {"n": 4, "x": "The price must be right.", "sub": [
+        "It must cost him a pawn, a tempo or the safety of his king.",
+        "A rook for a rook is fine; a rook for a pawn is not.",
+        "A desperado can also win a tempo: he must answer a new threat before he takes.",
+        "Best of all, the piece opens a file as it moves away."
+      ]},
+      {"n": 5, "x": "The other side is prevention.", "sub": [
+        "Do not leave pieces where a desperado helps him.",
+        "Do not attack a piece if its capture helps him.",
+        "Split (fragmented) pawns give more desperado chances: loose pawns are targets for a piece that is lost anyway. When his pawns are split, look for one."
+      ]},
+      {"n": 6, "x": "Limits:", "sub": [
+        "It pays only when the capture is worth more than the piece.",
+        "If the piece can be saved, saving it is usually better.",
+        "If his recapture wins your queen back, the idea fails. Count the captures on both sides.",
+        "A desperado that takes nothing real is just a blunder."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U046.p1": [
+      ["desperado: lost piece takes as much as it can before it goes", 1], ["choose the price not the loss", 1], ["same as in-between move but doomed, capture first", 1],
+      ["ask if savable; list captures, checks, threats; choose costliest; capture with check buys tempo", 2],
+      ["first-rank check commonest; give king air; look when his king behind pawns on first rank", 3], ["attacked piece takes: rook attacks rook, yours takes first, open file", 3], ["minor piece takes defender, esp. one holding position", 3],
+      ["price right: pawn, tempo, king safety; rook for rook fine, rook for pawn not", 4], ["doomed piece near king given with check; takeable pawn taken", 3],
+      ["can win tempo, new threat before taking", 4], ["opens file as it moves away, best version", 4],
+      ["do not run with lost piece", 1], ["take, recapture, compare material, then rest of position", 2], ["check reply before giving the piece", 2],
+      ["prophylaxis: no pieces where desperado helps him; do not attack piece if its capture helps him", 5], ["fragmented structure more chances; loose pawns targets; split pawns look", 5],
+      ["pays only when capture worth more", 6], ["savable: save usually better", 6], ["recapture wins queen back fails; count both sides", 6], ["takes nothing real: blunder", 6]
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "U075",
+  "secs": [
+    {"h": "The sacrifice on h7", "pts": [
+      {"n": 1, "x": "The bishop checks on h7 and the king must take it. The knight checks from g5 and forces the king out of the corner. The queen mates on h7 or h5, with pawns holding the squares.", "sub": [
+        "The queen (a bishop and a rook at once) can replace the bishop. The name does not matter; the pattern wins.",
+        "Mate comes when his king has no escape square left: count them.",
+        "Look for it in every attack: two pieces near his king are enough to start it.",
+        "Limit: it fails if a second piece guards the square. Count his guards before you give the bishop."
+      ]},
+      {"n": 2, "x": "Use it when his h-pawn has not moved, your knight can reach g5, his king has few squares, and a rook or queen can follow.", "steps": [
+        "Look at h7 first and find the piece that guards it.",
+        "Sacrifice on h7.",
+        "Bring the knight with check; keep checking and count his king's squares.",
+        "Mate with the queen."
+      ]}
+    ]},
+    {"h": "Bishop and queen", "pts": [
+      {"n": 3, "x": "The bishop cuts one square beside his king; the queen takes the rest and mates on the square the bishop leaves free. Two pieces are enough.", "sub": [
+        "The usual diagonal helps (the \"diagonal of death\"). A sacrifice that rips the pawn away often opens it.",
+        "It is common: train the shape of bishop and queen together.",
+        "Limit: it fails if his king can take the queen or step off the diagonal. Count his replies first."
+      ]},
+      {"n": 4, "x": "Use it when your bishop points at his king, he castled short, a pawn blocks the diagonal, and your queen is near his king.", "steps": [
+        "Put the bishop on a diagonal to his king.",
+        "Find the square the queen can take to mate.",
+        "Sacrifice to open the diagonal, counting his king's squares."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U075.p1": [["check next to king: bishop checks h7, king must take", 1], ["knight to g5 with check, king out of corner", 1], ["queen mates h7 or h5, pawns hold squares", 1], ["queen can replace bishop, bishop and rook at once", 1], ["name does not matter, pattern wins", 1], ["count escape squares, mate when none left", 1], ["look every attack; two pieces near king enough", 1]],
+    "U075.p2": [["look at h7 first, find guard", 2], ["sac on h7, knight with check, mate with queen", 2], ["count squares, keep checks coming", 2], ["use when h-pawn unmoved, knight reaches g5, few squares, rook or queen follow", 2], ["limit: second guard; count before giving bishop", 1]],
+    "U075.p3": [["bishop cuts one square beside king", 3], ["queen takes rest, mates on square bishop leaves free", 3], ["two pieces enough", 3], ["default diagonal, diagonal of death; sacrifice opens, rip pawn away", 3], ["common in ordinary games, train shape", 3]],
+    "U075.p4": [["bishop on diagonal, find its diagonal", 4], ["queen's mating square", 4], ["sac to open diagonal counting squares", 4], ["use when bishop points at king, castled short, pawn blocks diagonal, queen near", 4], ["limit: king takes queen or steps off diagonal; count replies", 3]]
+  }
+}

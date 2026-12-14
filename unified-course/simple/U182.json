@@ -1,0 +1,668 @@
+{
+ "id": "U182",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a focal square is and how to count it",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **focal square** is a square that two or more of your pieces attack.",
+      "Pick one before you start an attack, and name it out loud.",
+      "Saying the square out loud keeps the team together.",
+      "How to build one, and how to hold two at once, is the whole method below.",
+      "**Count attackers and defenders** on that square every move."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Three attackers against two defenders wins; two against two wins nothing yet.",
+      "Count only **real defenders**.",
+      "A piece that is pinned, or tied to the defence of a mate, is not a defender.",
+      "A pinned piece cannot defend a second time; count it as half a defender.",
+      "Count his king as a defender only when it can really recapture."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A king that must stay on g8 defends less than it looks.",
+      "Subtract pinned and overloaded pieces.",
+      "Short version to memorise: **every move of the attack must add a new attacker**.",
+      "Do not replace an old attacker with a new one; the count must go up.",
+      "Pick a square next to his king that you can hit twice, and add one new attacker every move."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "If the count is not higher, remove a defender instead of adding one.",
+      "Two attackers is a candidate; three is an attack; four is a **mate net**.",
+      "The least valuable attacker goes first; the queen goes last.",
+      "Send the least valuable attacker first; add pressure to a pinned piece with the least valuable piece available, pawn first, queen last.",
+      "A knight on g5 is worth more than a rook in the corner: it touches two focal squares in one move."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "On an open board, equal counts are not a target; they are a trade.",
+      "**Best focal squares are next to the enemy king:** f7, h7 and g7.",
+      "A focal square on the king makes a mate; a focal square on a pawn wins the pawn.",
+      "Not every focal square is near a king; see the weak-pawn focal square below.",
+      "**A focal square that is defended is still a success:** defenders are tied to the square and cannot attack you back."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "If opponent defends the square, keep pieces there; defence costs him every move.",
+      "A tied-down opponent is a success: a defended focal square that keeps his pieces passive is worth as much as a pawn.",
+      "When the direct way is slow, **change the move order**.",
+      "Take first, then arrive on the focal square with a check or with a gain of tempo.",
+      "When your attack needs speed, put the second piece on the focal square with check, not on a quiet square."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Pawn fork cue:** two enemy pieces with one file between them.",
+      "Look at the square between them and at the pawn that can reach it; the focal square appears.",
+      "Process: look at enemy camp and pick square next to king or square of a weak pawn.",
+      "Count your attackers and his defenders on that square.",
+      "Add one new attacker with a move that also does something else: check, threat, capture."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Count again; when your attackers outnumber his defenders, cash in.",
+      "Before the sacrifice, look at his checks and captures.",
+      "Then play it.",
+      "Use: when opponent leaves a knight or bishop undefended near his king, look for the square both it and the king touch.",
+      "When you have three attackers and he has two defenders, do not look for a better plan: **take**."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: the count lies when one of your attackers is pinned or can be deflected.",
+      "The count lies when defenders include a king that can step away.",
+      "Against a king with no cover, a direct check often wins before the team is complete.",
+      "Do not build a focal square when a mate in one is on the board.",
+      "The count is a map, not the terrain: pinned attacker, overloaded defender, or king that cannot leave all change the number."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Sometimes a simple check or capture wins before the square is complete.",
+      "Build the square when the position is quiet; do not build it while a tactic is on the board.",
+      "Reading the square he builds against you is the other half of the job."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Five mistakes, four tests",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Most players who cannot form a focal square make one of five mistakes; fix the mistake and the square appears.",
+      "Mistake 1: you counted squares your pieces only \"see\".",
+      "A bishop on c4 looks at f7, but a piece that cannot safely go there is not an attacker.",
+      "An **attacker** can move onto the square, or capture on it, next move.",
+      "Mistake 2: you called one attacker a focal square."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "One piece is a look, not an attack; two attackers make a candidate, three make a threat.",
+      "Mistake 3: you replaced an attacker instead of adding one.",
+      "If the new move takes one attacker off the square and puts another there, the count did not go up.",
+      "Mistake 4: you attacked a square he defends twice with only two attackers.",
+      "Two against two gains nothing; add a third attacker, or remove a defender with pin, deflection or trade."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Mistake 5: you started before you were allowed to.",
+      "Attack needs the **development lead** and a **safe king**.",
+      "A focal square built in room one is a piece hanging in room one.",
+      "**Four tests** a square must pass before you call it a focal square.",
+      "Test 1: it is worth taking — it holds a piece, a pawn, or is a mating square next to the king."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A focal square on an empty square far from the king is a daydream.",
+      "Test 2: two of your pieces can reach it in one move; count moves, not wishes.",
+      "Test 3: it has few real defenders.",
+      "A pinned piece, a piece tied to mate, and a piece that must guard something bigger do not defend.",
+      "Test 4: taking it does not cost you the initiative."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "If cashing in means your queen leaves the attack, the square was not ready."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The four-step process and the one-minute scan",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**The loop: FIND, CONNECT, COUNT, CASH** — run the same four steps every move.",
+      "Before every attacker, check your king, your loose pieces, and his checks.",
+      "If any of the three is bad, the square waits.",
+      "FIND: take each of your pieces and list squares it attacks in his half.",
+      "Any square on two lists is a candidate; on three lists it is a target."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "CONNECT: ask which single move puts a new piece on one of those lists.",
+      "The connecting move should also do a second job: check, threat, capture, or defence.",
+      "A move that only adds an attacker is slow but legal.",
+      "COUNT: attackers against real defenders.",
+      "CASH: when attackers outnumber defenders, take."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "When they do not, add one attacker or remove one defender, then count again.",
+      "**The scan:** look only at the enemy king and name the three squares in front of it.",
+      "King castled short: f7, g7, h7. King castled long: a7, b7, c7.",
+      "King in centre: squares around it and open files that point at it.",
+      "For each square, count pieces you have that can attack it in one move; write the number under the square."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Highest number is your focal square; if two share highest, you have two focal squares.",
+      "If every square shows one or zero, you are not ready to attack.",
+      "Then improve a piece, open a line, or castle first.",
+      "If you cannot find a focal square, run the scan on f7, g7 and h7.",
+      "**Drill:** ten quiet positions train the eye, not the memory."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Set up any position after both sides have castled.",
+      "For each of your pieces, say the squares it attacks in the enemy half.",
+      "Put a coin on every square that two pieces attack.",
+      "Remove the coin from every square he defends twice.",
+      "Coin left nearest his king is your focal square; write it down."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Play the move that adds one more attacker to it.",
+      "Repeat until step five takes under ten seconds.",
+      "That speed is the point: a focal square must be seen, not searched.",
+      "When one square has equal counts, do not add a fourth piece.",
+      "Remove a defender with pin, deflection, or trade."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Techniques that add an attacker",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Learn the first four techniques by heart; the rest are variations.",
+      "**1. Knight ring:** one knight can touch two or three focal squares at once.",
+      "Knight on g5 hits f7 and h7; on f5 hits g7 and h6; on e5 hits f7 and d7; on d5 hits e7 and f6.",
+      "This is the fastest way to create two focal squares with one move.",
+      "Knight ring safety: knight must be defended or untouchable."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "A pawn on h7 can play h6 and attack g5, so park there only when square is guarded or tactic works if knight is taken.",
+      "**2. Bishop line:** aim a bishop at the king's ring.",
+      "C4 hits f7; d3 hits h7; fianchetto bishop on b2 or g2 hits g7 or b7.",
+      "Bishop is cheapest long-range attacker because it never has to stand next to target.",
+      "Bishop line safety: diagonal must stay open."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Bishop must not be tradeable for a knight without a reason.",
+      "**3. Queen battery:** queen is strongest attacker and last to join.",
+      "Queen on h5 hits h7 up the file and f7 down the g6 diagonal.",
+      "Put her behind the pieces, never in front of them.",
+      "Queen safety: never put queen on same line as enemy rook or bishop; safe now will not stay safe."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "A queen in front of the attack is a target, not an attacker.",
+      "**4. Pawn lever:** pawn push is cheapest way to add an attacker and open a line.",
+      "F4-f5, g4-g5, h4-h5 attack the king's cover; e4-e5, d4-d5 do the same in centre.",
+      "Pawn lever safety: a pawn push leaves a square behind.",
+      "Check his checks first; never push the pawn that guards your own king."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "**5. Rook lift:** rook travels along its own ranks to join attack.",
+      "Examples: e1-e3-g3 or h3, a1-c1-c3; it becomes third attacker on g7 or h7.",
+      "Rook lift safety: before last rook leaves first rank, give your king air.",
+      "A back-rank mate ends more attacks than a good defence does.",
+      "**Infiltrate with rooks:** open file first, then seventh rank."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Two rooks on seventh win; one rook ties the defence down.",
+      "**6. Transfer:** a piece takes two or three quiet moves to reach the attack.",
+      "Routes: b1-d2-f1-g3, b1-c3-e2-g3, c1-g5, d1-e2-h5.",
+      "Each move of the route should threaten something or defend something.",
+      "Transfer safety: a long route warns him."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Check he cannot use the time to open centre or start his own attack.",
+      "**7. Pin as a free attacker:** a pinned defender counts as zero.",
+      "If his knight on f6 is pinned, h7 loses a defender and your third attacker is suddenly enough.",
+      "Pin safety: a pin is real only when pinned piece cannot move usefully.",
+      "A relative pin can be broken by counterattack on the pinning piece."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "**8. Deflect the defender:** when a piece guards focal square, attack that piece or bigger thing it guards.",
+      "When it leaves, the square loses a defender.",
+      "This is how one focal square becomes two.",
+      "Deflection safety: a deflection costing more than square is worth is a badly chosen trade.",
+      "**9. Weak-pawn focal square:** not every focal square is near a king."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "An isolated, doubled or backward pawn, and hole in front of it, is a focal square too.",
+      "Two pieces on it and one defender wins the pawn without opening your own king.",
+      "Weak-pawn safety: support the piece that blockades the hole with pawn or bishop, or he kicks it away with a pawn.",
+      "**Mind pawn structure:** name weak pawns (isolated, doubled, backward) and passed pawns of both sides.",
+      "**10. Fork cue:** two of his pieces one file apart, or knight's move apart, point at square between them."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "That square is focal square and the fork is the cash.",
+      "Fork safety: forking square must not be guarded; check defenders before piece lands.",
+      "Do not let two of your pieces stand on one line or diagonal of an enemy long-range piece: that is fork and skewer in one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two focal squares at once",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "**Multiple focal squares / two-weakness engine:** you need two that he cannot defend at same time.",
+      "Two are enough to win a piece; three make a mating net.",
+      "More than three usually means you have not chosen.",
+      "Engine is one piece that attacks two squares at once.",
+      "Learn the set: knight on g5 attacks f7 and h7."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Queen on h5 attacks h7, f7 and e8.",
+      "Knight on f5 attacks g7 and h6; knight on e5 attacks f7, d7 and g6.",
+      "Bishop on b2 attacks g7 and h8.",
+      "Rook on f-file attacks f7 and f8 once f-pawn has left.",
+      "Build the pair in four steps."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Step 1: put one piece on a square that touches two targets, e.g. knight on g5.",
+      "Step 2: put a second piece on the more dangerous target, and a third on the other, so he must answer both.",
+      "Step 3: when he defends one square, defender has left the other; count again — second square is now under-defended.",
+      "Step 4: cash on square where your count is higher, never on square that still has equal defenders.",
+      "When he defends one of two squares, count the other at once: defender can only stand on one."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "**The switch:** defender tells you where to attack.",
+      "If he covers f7, hit h7.",
+      "If he plays g6 to stop queen, f7 diagonal and h6 square open.",
+      "If his queen leaves queenside to defend king, weak pawn on b7 becomes second focal square.",
+      "Do not repeat an attack that already failed; change targets."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "**Decision rule:** with two focal squares, cash the one that is (a) closest to his king.",
+      "Cash (b) defended by fewest real defenders, and (c) forced when you take.",
+      "If none is forced, add one more attacker instead of guessing."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Six safety questions",
+   "pts": [
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "**Safety gate:** six questions before you touch the piece.",
+      "A focal square built unsafely loses faster than a slow attack.",
+      "Ask six in order, once before you add third attacker and again before you cash.",
+      "Q1: **Is my king safe?** Castled, or centre closed, and he has no check; if he has a check, it comes first.",
+      "Q2: **Is my attacker loose?** A piece added to attack that nothing defends is a piece he can take."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Defend it, or check that taking it loses to a tactic.",
+      "Keep a list of loose pieces of both sides after every move.",
+      "Q3: **Is my attacker pinned or tied down?** A pinned attacker does not count.",
+      "Count your own pieces by same rule you use for his.",
+      "Q4: **Can he defend the square again?** If his next move adds a defender, count goes back to level."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Have answer ready before you commit.",
+      "Q5: **What is the follow-up?** After capture or sacrifice, is his reply forced?",
+      "A sacrifice with no forced follow-up is a piece given away.",
+      "Q6: **What is his counter?** His checks, then captures, then threats.",
+      "If any is faster than your attack, stop."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Defending against the focal square",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "**One sentence that saves the game:** before every quiet move, name the square he attacks twice.",
+      "If you cannot name it, you have not looked at his side of board.",
+      "A focal square you do not see is the one that mates you.",
+      "Name his square out loud: a named threat is half-defended.",
+      "**Mirror scan:** run the scan from his side of board, in one minute."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Look at your own king and name ring squares: f2, g2, h2 if castled short.",
+      "A2, b2, c2 if castled long; squares around king while king still in centre.",
+      "Take each of his pieces, list squares it attacks in your half.",
+      "Any square on two of his lists is his candidate; on three it is a threat now.",
+      "Subtract your real defenders: pinned defender, defender tied to mate, defender that must guard something bigger do not count."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Square where his count is higher than your defence is danger square; say its name out loud.",
+      "Do same for weak pawns and loose pieces: his focal square need not be near your king.",
+      "**Triggers he is building one:** stop and scan when a trigger appears.",
+      "He moves a second piece toward same wing: scan that wing before your next move.",
+      "Knight arrives on ring, or bishop takes diagonal to it."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "His queen comes to file or diagonal of your king.",
+      "He opens a file or diagonal with pawn break.",
+      "One of your defenders moves away from a square it was guarding.",
+      "A **transition**: he castles, trades queens, or wins material.",
+      "A piece of his stands in your camp: focal-square seed; drive it out at once before your own plan."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "**Defence is same count, backwards:** his attackers against your real defenders on square.",
+      "Count defender only if it can recapture on square without losing more than exchange.",
+      "Your king counts only when it really guards square and can take back safely.",
+      "Defender guarding two attacked squares is not two defenders; it is **overloaded**, tactic attacks second square.",
+      "Defender that must hold two squares is tactic waiting to happen."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "When defender is only guard of two squares, add second guard or trade attacker.",
+      "Equal count: he cannot win square by force yet, but next attacker breaks it; do not relax.",
+      "His count higher: square already lost unless you change count this move: add defender, remove attacker, or block.",
+      "**Eleven defensive techniques:** each changes count on his focal square.",
+      "Prefer technique that also improves your position, or you fall behind in race."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "Defence 1 — **Add second defender:** put one more piece on square so his count no longer higher.",
+      "Prefer defender that also develops, connects rooks, or guards second weakness (e.g. Re8, Qe7, Nf6, Bd6, Kf8).",
+      "Safety: new defender must be real, not overloaded by second target.",
+      "Defence 2 — **Remove an attacker:** trade it, pin it, attack it, or drive it away, so three attackers become two.",
+      "Safety: do not trade one of your defenders to do it; check value."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "Cheapest defence is often his attacker traded, not your defender added.",
+      "Defence 3 — **Unpin or unoverload your defender:** pinned defender counts as zero.",
+      "Move piece behind it, break pin, or add help to defender guarding two squares.",
+      "Safety: moving pinned piece may open line it was blocking; verify before move.",
+      "Defence 4 — **Block the line:** put pawn or piece in path of his long-range attacker so it no longer sees square."
+     ]
+    },
+    {
+     "n": 48,
+     "x": "",
+     "sub": [
+      "F6 blocks bishop on long diagonal; g6 blocks queen's diagonal; piece on file blocks rook.",
+      "Block safety: block leaves hole; check hole is not his next focal square, and blocking pawn is defended.",
+      "Defence 5 — **Occupy or control the square** he wants to use.",
+      "Put piece on it or control it so his piece cannot land; outpost knight and pawn on hole are same idea.",
+      "Safety: occupying piece must be defended, or he trades it off and square opens again."
+     ]
+    },
+    {
+     "n": 49,
+     "x": "",
+     "sub": [
+      "Defence 6 — **Give king air:** against mating square, make **luft** or flight square before attack lands (h3, g3, king step to f8).",
+      "Safety: push pawn only when it opens no diagonal to your king; flight square that opens check is not flight square.",
+      "Defence 7 — **Prophylactic move:** play defensive move before he commits, where it also improves something (h6, a6, Re8, Kf8, rook to file he wants).",
+      "Best defence is made one move early."
+     ]
+    },
+    {
+     "n": 50,
+     "x": "",
+     "sub": [
+      "Safety: prophylaxis weakening pawn or square creates next focal square; weigh cure against disease.",
+      "Defence 8 — **Counterattack in centre or other wing:** if his attack slower, do not defend.",
+      "Open centre, attack his king, or make your own focal square.",
+      "Attack that must answer counterattack loses tempo.",
+      "Safety: count tempos honestly; counterattack one move slow is loss, not defence."
+     ]
+    },
+    {
+     "n": 51,
+     "x": "",
+     "sub": [
+      "When you cannot defend square, look for counterattack that is faster.",
+      "Defence 9 — **Strike the base:** attack pawn or piece supporting his attackers, or outpost anchoring them.",
+      "Attack comes down without touching focal square.",
+      "Safety: base often defended; count before taking it; do not leave own king open.",
+      "Defence 10 — **Trade the key attacker:** on defence trade rule flips; every attacker traded is gain for you."
+     ]
+    },
+    {
+     "n": 52,
+     "x": "",
+     "sub": [
+      "Offer trade of his queen or bishop aimed at your king, even at small cost.",
+      "Safety: do not trade into losing ending; do not remove last defender of square.",
+      "Defence 11 — **Give up pawn to lift siege:** sometimes cheapest defence is let weak pawn go and consolidate.",
+      "Pawn cheaper than piece or king; give it at moment it disarms attack, not before.",
+      "Safety: only when pawn is not passed and attack truly ends with it; pawn given to continuing attack is wasted."
+     ]
+    },
+    {
+     "n": 53,
+     "x": "",
+     "sub": [
+      "**When he builds two focal squares:** answer second square too, or he switches and you defended wrong one.",
+      "Count both: defence covering one square and ignoring other is half a move.",
+      "Find shared attacker: one piece often attacks both; trade or drive it away and both threats fall together.",
+      "Prefer move covering both: piece really guarding both worth more than two separate defenders, but check overload.",
+      "If you cannot cover both, choose: give up square costing pawn, hold square costing king."
+     ]
+    },
+    {
+     "n": 54,
+     "x": "",
+     "sub": [
+      "Losing pawn is a game; losing king is a result.",
+      "Or break attack at source: counterattack in centre can make both focal squares irrelevant.",
+      "**Verify defence before you play it:** a defensive move can lose game as easily as attacking one.",
+      "Recount square: is his count still higher after your move?",
+      "Is new defender real: not pinned, not overloaded, not loose?"
+     ]
+    },
+    {
+     "n": 55,
+     "x": "",
+     "sub": [
+      "Did move create second focal square somewhere else?",
+      "What is his most forcing reply: checks, then captures, then threats?",
+      "Can he simply switch to other square?",
+      "Does move leave another weakness undefended?",
+      "If any answer bad, defence is not finished."
+     ]
+    },
+    {
+     "n": 56,
+     "x": "",
+     "sub": [
+      "**Drill — defend in your head:** take any position where you are defender; name king's ring squares.",
+      "For each enemy piece say ring square it attacks; put coin on every ring square hit twice.",
+      "Say which coin is not covered by real defender; play move that changes that count.",
+      "Do it five minutes before each game: the scan is the skill.",
+      "Limit: defence can be overdone; player who only defends loses initiative."
+     ]
+    },
+    {
+     "n": 57,
+     "x": "",
+     "sub": [
+      "Sometimes correct answer is ignore his square and attack faster.",
+      "Defence weakening pawn or square can create next threat; count tempos, then choose.",
+      "Not every two-attacker square is real threat: if attackers pinned or follow-up slow, you may have time to finish own plan."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rules card: converting",
+   "pts": [
+    {
+     "n": 58,
+     "x": "",
+     "sub": [
+      "**Convert by trading down** when ahead in material: trade pieces and keep pawns."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

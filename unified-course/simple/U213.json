@@ -1,0 +1,233 @@
+{
+ "id": "U213",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The corner stalemate trick",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Corner stalemate**: with a pawn on the second rank and your king near the corner, look for stalemate, not for the pawn.",
+      "Procedure: note the pawn's rank and your king's corner.",
+      "Find the corner square the queen does not attack.",
+      "Play the king there and let the queen take the pawn.",
+      "Check that the enemy king is far enough away to walk to the pawn."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "If he is near, look for another defence, because the trick fails.",
+      "Put the king on the corner square the queen cannot attack, then the queen must take the pawn.",
+      "After the capture every square of the corner is covered, so it is **stalemate** and a lost position becomes a draw.",
+      "The corner is the safest square on the board for a lone king.",
+      "The queen cannot cover the corner and the pawn at the same time."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "King f1 is the natural move and the losing one: the white king comes nearer, the pawn falls, and mate follows.",
+      "The trick needs the white king far away; one square nearer and the same move loses.",
+      "Count the distance of the enemy king before you trust it; it works only while the enemy king is far.",
+      "Use: you have a pawn on the second rank and a queen against you — go to the corner.",
+      "The enemy king is cut off, so stalemate is your best chance."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The enemy king is close — do not rely on it.",
+      "You are the stronger side — keep your king near the pawn.",
+      "Limit: the corner is not a **fortress**.",
+      "If the stronger side keeps the king near, the stalemate never appears.",
+      "The weaker king must give ground and lose the pawn."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The trick is a special case, not a general rule for queen against pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Close enemy king: check first, then king to g3",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The corner trick fails when the enemy king is close, and the same king move then loses.",
+      "Judge the position by the white king's square, not by your corner.",
+      "Procedure: note where the enemy king stands before you go to the corner.",
+      "If it is near, do not take the pawn and do not play the corner move.",
+      "Take the g3 square away from the defender with a check."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Walk the king to g3.",
+      "Mate with checks on the h-file.",
+      "Queen f3+ first drives the black king to g1 and clears the g3 square for the white king.",
+      "One move does two jobs; one check can clear a square for your own king.",
+      "King g3 decides the game: the pawn queens and is lost at once."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Then the queen mates with checks: Qe3+, Qh6+, Qh2#.",
+      "**Underpromotion** does not save it; the white queen takes the knight.",
+      "Taking the pawn early gives the stalemate away.",
+      "The king near the pawn beats the corner.",
+      "Mate usually comes with the queen on h2 or f1."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Use: you have queen and king near his cornered king — check first, then take g3.",
+      "The defender tries the stalemate — keep your king near the pawn.",
+      "The defender underpromotes — take the piece with the queen.",
+      "You defend such a position — check the enemy king's distance first.",
+      "Limit: the check first is not always needed."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "If the white king is already on g3 or f3, the queen can mate directly and the check only wastes a move.",
+      "The check is for the case where the king has to walk to g3 through the square the defender wants."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The h-pawn loses: let it queen",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "With an h-pawn on the second rank and the white king near, the win is to **let it queen**.",
+      "Procedure: put your king on g4, beside the pawn's road.",
+      "Let the pawn promote.",
+      "Play king g3 at once.",
+      "Mate with the queen on the first rank or the h-file."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Do not take the pawn before the king is on g3, because taking the pawn at once gives the stalemate draw of L37.",
+      "King g4 first, then king g3 after the promotion.",
+      "The king takes the squares the new queen needs.",
+      "King g3 covers f2, g2 and h2 in one move, so a new queen on h1 does not stop the white king.",
+      "The black queen has no useful checks, so the white king reaches g3 and mates."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "The end is Qb1+, Qxd1# or Qe1#: the queen mates on b1 or e1 after the king takes the squares.",
+      "The queen and king together cover every square.",
+      "A pawn on the h-file is the worst case for the defender.",
+      "The same method fails against the f-pawn; see the next lesson.",
+      "Use: you have queen and king against an h-pawn on the second rank — king g4."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The defender promotes — play king g3, not a check.",
+      "You defend — look for the stalemate before the enemy king reaches g3.",
+      "You compare pawns — the h-pawn loses, the f-pawn draws.",
+      "Limit: the king must stay near the pawn.",
+      "If the white king is on the far side of the board, letting the pawn queen gives a drawn queen ending, because the checks do not stop."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The method needs the king one move from g3."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The f-pawn draws: the file decides",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The same position with an f-pawn is only a draw; the pawn's **file** decides the result.",
+      "White can still play king g4 and king g3.",
+      "But the black queen checks from the first rank and the a1-h8 diagonal.",
+      "The checks never stop and the white king has no shelter.",
+      "Checking back with the queen does not help White: Qc5+ Qf2 is still a draw."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "A queen cannot mate a king that has checks of its own on an open board.",
+      "Compare the two positions before you trade into a queen ending; the file of the last pawn is the whole difference.",
+      "Procedure: note the file of the defender's pawn before you simplify.",
+      "If it is a central pawn, expect a draw and look for another plan.",
+      "Keep the checks going as the defender (e1, f1, e1)."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Do not walk your king into the checks.",
+      "With no shelter, accept the draw and keep the game going.",
+      "An f-pawn gives the defender checks from e1 and f1; an h-pawn gives almost none.",
+      "Queen checks from the first rank are the drawing tool.",
+      "Take the pawn only when the enemy king has no check left."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Use: you are a pawn down with an f-pawn — head for the draw with checks.",
+      "You have queen against a central pawn — do not expect a win.",
+      "The defender walks to g3 — check from the first rank.",
+      "You judge a queen ending — count the checks first.",
+      "Limit: the f-pawn does not always draw."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "If the defender's king is badly placed, or the pawn is on the seventh rank with the king cut off, White wins with the same king g4 and king g3 method.",
+      "The draw needs the checks to be available, which needs the black king near the middle."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

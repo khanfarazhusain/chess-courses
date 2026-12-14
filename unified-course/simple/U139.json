@@ -1,0 +1,196 @@
+{
+ "id": "U139",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Lectures, one statement each",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Qb8+ forces Kxb8 or Kd8.",
+      "Kxb8 loses to c7#; Kd8 loses to Qxd6+ (more material).",
+      "A major threat can be stronger than a check.",
+      "The king is in a cage; the opponent resigned.",
+      "Judge the final position, not just the material."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: list checks; note Qb8+ is a major threat; play Qb8+; follow Kxb8 c7# or Kd8 Qxd6+; prefer the threat that mates fastest; verify every reply loses; check the killer square (c7).",
+      "Tips: Qb8+ works because it threatens c7#.",
+      "Use it: the opponent's king is in a cage; a queen can threaten mate in one; a pawn on c6 supports c7#; the opponent has no good reply.",
+      "Limit: a major threat only works if the king has no escape; if the king can find air, the threat loses force and a check or capture is better."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate.",
+      "The queen is a vulnerable piece; attacking it is a major threat.",
+      "A check that wins material in all variations is very strong.",
+      "A knight can attack the queen and threaten mate.",
+      "Procedure: list checks; note none is convincing; look for a major threat (Nd5); prefer the threat that exploits the vulnerable queen."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Tips: exd5 loses to Bxf6 (Bxe7 or Qh7#).",
+      "Limit: a major threat only works if the vulnerable piece is really exposed; if the opponent can cover it or move the king, the threat loses force.",
+      "Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins.",
+      "Rh6+ clears the h-file (clearance spice).",
+      "A check that clears a line is very strong."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The king is in a cage; the checks are forced.",
+      "Qg5+ is the final blow.",
+      "Clearance can turn a slow win into a swift one.",
+      "Tips: Qxh6+ drives the king to f5.",
+      "Use it: a check can clear a line (h-file); a queen is ready on the line."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Limit: a clearance only works if the cleared line really reaches the king; if the opponent can block or move the king, the check only spends time.",
+      "Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates.",
+      "Rh8+ vacates the h8 square (square vacation spice).",
+      "Qd8+ uses the vacated square.",
+      "Our own pieces can get in the way of key squares."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use it: a check can vacate a key square.",
+      "Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins.",
+      "Qf2 uses a semi-open file.",
+      "Re3 is the follow up.",
+      "Procedure: list captures; none are convincing; verify the gain."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use it: a rook is ready for the final square.",
+      "Qe2 Nf6 Nc6+ wins the queen.",
+      "Qe2 is a quiet move (not a check).",
+      "Procedure: list major threats; note Qe2 sets up Nc6+.",
+      "B6 axb6 c6 bxc6 a6 creates a pass pawn."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The king is too slow to catch the pawn.",
+      "Tips: a pawn can create a pass pawn.",
+      "G5 Be3 g4 wins a piece (black to play).",
+      "G5 is a pawn move that attacks the bishop.",
+      "Tips: the bishop is trapped; Rg3 follows; a pawn can trap a piece."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Qxd8+ Kxd8 O-O-O+ wins material.",
+      "Qxd8+ is a check that creates a weakness.",
+      "O-O-O+ is the follow up (castling).",
+      "Tips: castling can be aggressive.",
+      "Limit: a check that creates a weakness only works if the weakness is exploitable; if the opponent can cover the square or give a check first, the check only spends time."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Nc3 saves the knight (black to play).",
+      "Rb1++ is the follow up.",
+      "Procedure: follow Rxe3 Rb1+.",
+      "Tips: a knight can save a piece.",
+      "Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates (black to play)."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use it: a check can create a weakness of the last move (d1).",
+      "F5 traps the bishop (2.Rg3).",
+      "Tips: the bishop is trapped; Rg3 follows; a pawn can trap a piece.",
+      "Re8 Qxe8 Qxf6+ Kg8 Bh6 wins.",
+      "Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates.",
+      "D6 Bxd6 Nf5 wins (white to move).",
+      "Qf6 Qxf6 Re8++ mates (white to move).",
+      "Be7 Qxh8 Bh4++ mates (black to move).",
+      "Be4 Qxb3 cxb3 e3 b2 wins material (black to play)."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates (white to move).",
+      "Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material (black to play).",
+      "Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate) (white to move).",
+      "Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate) (black to play).",
+      "Qg7+ Nxg7 Nh6++ mates (white to move)."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates (white to move).",
+      "Rd8 Rxd8 Rxc7 wins a piece (white to move).",
+      "Qf6 Bg3 e4 wins a piece (black to play).",
+      "Be1 wins more material (black to play).",
+      "Qe8+ Rxe8 Bd5+ wins (a pawn queens) (white to move)."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Bd5 wins the queen or mates (1...Rxf2 2.Qg8++) (white to move).",
+      "Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate) (white to move).",
+      "Bg8 wins (threatening Qh7 mate and Rxd8) (white to move).",
+      "Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates (white to move).",
+      "E6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates (white to move)."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates (white to move).",
+      "Qf6 wins (threatening Qf8 mate).",
+      "Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins (white to move)."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,158 @@
+{
+ "id": "U076",
+ "secs": [
+  {
+   "h": "The hook mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "The rook sits at the start of the hook and mates beside his king, checking along the rank or file and covering three escape squares at once.",
+     "sub": [
+      "The knight covers one more square and guards the rook. A third piece (pawn, bishop or king) guards the knight, so his king cannot take either.",
+      "That third piece usually does a second job too: it guards an escape square. The chain makes the mate solid.",
+      "His own blockers do your work: his pawn, rook, bishop or queen on E1 or E2. The hook needs that wall.",
+      "Exception at the tip of the hook: not his bishop or queen. They take your rook and you lose a piece.",
+      "The hook often comes from pawn pushes (often the h-pawn). It is common: learn it and you see it."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "Count six elements, not a \"pattern\": two escape squares (E1 and E2), the knight's guard, the knight, his king and your rook.",
+     "sub": [
+      "Only five if his king is already on the edge: then E2 is the edge itself.",
+      "If four are in place, the mate is usually two moves away.",
+      "Expect the blocker to be his own piece near the edge: castled kings build this shape with their own pawns.",
+      "Put the knight where it covers a square and is guarded (an unguarded knight is just given away). Then check if his king has a second square.",
+      "In the endgame, use your king as the knight's guard: it is free and covers a square too."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "Forcing the hook:",
+     "sub": [
+      "Force his king onto the hook's square, then bring the rook to the start of the hook.",
+      "The knight reaches f6/g6-style squares with tempo, often by a discovered double check.",
+      "The hook often comes in pairs: one knight move makes the same shape on two neighbouring squares, so wherever he runs, the rook mates on the other.",
+      "Sacrifice to clear the rook's file or pull his king onto the hook's square: a bishop on b8, a queen on a5, or a knight given to the bishop that blocks the mate."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "Use it when his king is on the edge, your knight is near his corner, a pawn can guard the knight, and his own piece blocks his flight.",
+     "steps": [
+      "Find the square where the rook can mate.",
+      "Put the knight where it guards that square.",
+      "Guard the knight with a pawn.",
+      "Mate, and confirm his own pieces block his escapes."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U076.p1": [
+   [
+    "rook at start of hook checks along rank/file, covers three escapes, mates beside king",
+    1
+   ],
+   [
+    "knight second element covers one square, cannot be taken, third piece defends: pawn, bishop, king",
+    1
+   ],
+   [
+    "defender usually second job, guards escape square",
+    1
+   ],
+   [
+    "knight guards rook so king cannot take; pawn guards knight; chain solid",
+    1
+   ],
+   [
+    "professor attribution",
+    "ref"
+   ],
+   [
+    "count six: E1, E2, knight's guard, knight, king, rook",
+    2
+   ],
+   [
+    "five if on edge, E2 is edge",
+    2
+   ],
+   [
+    "his own pawn/rook/bishop/queen on E1/E2 does your work; hook needs wall",
+    1
+   ],
+   [
+    "exception at tip: not bishop or queen, could capture rook",
+    1
+   ],
+   [
+    "from pawn pushes, h-pawn makes hook; common, learn and see it",
+    1
+   ],
+   [
+    "source tags",
+    "ref"
+   ]
+  ],
+  "U076.p2": [
+   [
+    "force king onto hook square, then rook to start",
+    3
+   ],
+   [
+    "knight to f6/g6-style with tempo, discovered double check",
+    3
+   ],
+   [
+    "hook in pairs, one knight move two neighbouring squares, rook mates on other",
+    3
+   ],
+   [
+    "sacrifices clear file or pull king: bishop b8, queen a5, knight to blocking bishop",
+    3
+   ]
+  ],
+  "U076.p3": [
+   [
+    "count six rather than pattern; four in place mate two moves away",
+    2
+   ],
+   [
+    "knight covers square and defended, check second square",
+    2
+   ],
+   [
+    "king as knight's guard in endgame, free and covers square",
+    2
+   ],
+   [
+    "blocker his own piece near edge, castled kings build shape with own pawns",
+    2
+   ],
+   [
+    "procedure: find rook square, knight guards it, pawn guards knight, mate confirm blocks",
+    4
+   ],
+   [
+    "use when edge, knight near corner, pawn guards knight, own piece blocks flight",
+    4
+   ]
+  ],
+  "U076.p4": [
+   [
+    "bishop or queen at tip takes rook, piece lost",
+    1
+   ],
+   [
+    "undefended knight given away",
+    2
+   ],
+   [
+    "fails when knight unguarded, king takes rook or knight",
+    2
+   ]
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "id": "U231",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The clock as a resource: fast against slow games",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "At fast time controls, **the clock is a resource**: play the move needing a precise reply, not the prettiest evaluation.",
+      "In rapid and blitz, pick the move that needs a precise reply, not the nicest evaluation.",
+      "The **quiet move** is often the only move (at fast controls).",
+      "Keep the exchange sacrifice in reserve until targets remain: take the rook only when the attack keeps its targets.",
+      "Create a second weakness instead of repeating the first threat."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Learn the pattern (f6/Rxg7/Bh6) so the practical move is also the natural one.",
+      "**Limit:** practicality is not permission to be careless; on a slower clock the same practical move can be answered correctly and lead to a long defence — the source says the game would have differed on a slower clock.",
+      "Slow games allow depth: more moves, more patterns, better quality.",
+      "Fast games allow short calculations and intuition."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Danger in a long game is the opposite: too many possibilities, too much time on one move, blunder later in time pressure.",
+      "Slow chess can be abused online, but its training value stays with you.",
+      "**Winning: keep it simple; losing: make it complicated.**",
+      "In blitz, initiative and an exposed enemy king raise the chance of an opponent mistake.",
+      "**Time management is part of calculation:** a perfect line that loses on the clock is not perfect."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Procedure: look at the clock before starting a long line.",
+      "Fast game: list forcing moves, play the safe one.",
+      "Slow game: calculate to a quiet position and judge there.",
+      "Keep a time reserve for the endgame.",
+      "Winning: choose the line with least risk; losing: choose the line giving the opponent most choices."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Tips: a long think leaving two minutes is not a plan.",
+      "The clock is part of the position.",
+      "In blitz, an exposed king is worth more than a pawn.",
+      "Simple chess wins long games too.",
+      "Use — blitz: check the checks, play the safe move."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Long game: calculate the forcing line to the end.",
+      "Winning: take the simple line; losing: make the position unclear.",
+      "**Limit:** depth is not always better; calculation can make a player take more risk.",
+      "A long line calculated badly is worse than a short line played well.",
+      "In a slow game extra time can tempt an unsound sacrifice."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Choose depth by position and clock, not by time available alone."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Look for a faster mate when the clock allows",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Two checks existed and the first already won: a knight check leaving the rook pinned and the position won.",
+      "The second check was tested anyway because a **faster mate** is worth the time: it took a pawn and the recapture opened the h-file.",
+      "Lesson: a pawn recapture can open a file — look at the file it opens.",
+      "The follow-up forced a take and mate, so the win was shorter.",
+      "A winning move is not the end; a winning position is not the end of the search."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Look for the faster win when the clock allows; a faster mate saves the clock.",
+      "If the clock is short, take the first win: a mate is not worth a loss on time.",
+      "Keep the discipline of looking, like an indicator in a car.",
+      "The clock is part of the calculation.",
+      "Procedure: find the first winning check."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Look for a faster mate if time allows; compare the two by move count.",
+      "Take the shorter one when the clock is safe; take the sure one when the clock is short.",
+      "Keep the habit of looking.",
+      "Use: a winning check exists — look for a faster mate.",
+      "Clock short — take the sure win; two mates — choose by the clock."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Limit:** looking for a faster mate on every move costs time and can lose the game on the clock.",
+      "In blitz the first win is usually the right move."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,235 @@
+{
+ "id": "U193",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "A queen sacrifice must be forcing and calculated",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **queen sacrifice** is a **forcing move**: you give nine points, so the checks must be there.",
+      "**Calculate it to the end**: a queen sacrifice without a follow-up is a lost game.",
+      "It is a **committal move**: have the whole line worked out before you play it.",
+      "The sacrifice must be **clear**: the follow-up is worked out before the queen goes.",
+      "The **mate is by force**: every reply is calculated."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A queen sacrifice **limits his replies**: that is the method.",
+      "The **mate is the proof**: a sacrifice that mates is correct, whatever the points say.",
+      "The **material does not matter**: nine points against a mate is a good trade.",
+      "The follow-up is **often a check**: the queen goes, and a rook, bishop or knight gives check.",
+      "The **king is the target**: points do not count when the king is the prize."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A **double check forces the king**: he has one answer, the king moves; he cannot block both lines.",
+      "**Take the escape squares first**: a check that covers a square is better than a check in the centre.",
+      "The **knight takes an escape square**: small moves matter in the net.",
+      "**Look at the whole board**: the sacrifice works because another piece uses the squares the queen leaves.",
+      "He may **not take**: when the queen is safe, she keeps her squares and the attack is quiet and strong."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**Pressure is a reason too**: it is not only about king safety.",
+      "**Many attackers near the king** mean combination time: the position is ripe.",
+      "**Gambits build this pressure**: that is one reason to play them.",
+      "It **trains your vision**: calculating a queen sacrifice to the end is good practice.",
+      "The **old masters used it**: a sacrifice for the mate is as old as the game."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Tip: work out the follow-up before you give the queen.",
+      "Tip: prefer the check that **covers a square**.",
+      "Tip: do not guess the first move in a puzzle.",
+      "Tip: calculate to the **mate**, not to the material.",
+      "Tip: let his own pieces **block his king**."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Tip: check the **quiet queen move** too.",
+      "Tip: count your **attackers near his king**.",
+      "Tip: look for a **double check**.",
+      "Tip: give the queen only when the mate is **forced**.",
+      "Procedure: find the checks, including the queen sacrifice."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Procedure: take his escape squares first.",
+      "Procedure: calculate the forced replies to the end.",
+      "Procedure: play it only when the line is clear.",
+      "Procedure: find the checks that cost the queen.",
+      "Procedure: follow each one to the end."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Procedure: check what his pieces block.",
+      "Procedure: choose the **shortest mate**.",
+      "Procedure: count your pieces near his king.",
+      "Procedure: start with a double check.",
+      "Procedure: sacrifice to **remove a defender**."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Procedure: mate with the piece that is left.",
+      "Use it when his king has **few squares**.",
+      "Use it when a rook or bishop **waits behind the queen**.",
+      "Use it when a **double check** is possible.",
+      "Use it when the mate is **shorter than the material**."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Use it when his king is **boxed in by his own pieces**.",
+      "Use it when the mate is **two or three moves** away.",
+      "Use it when a **quiet queen move** is also a threat.",
+      "Use it when you have **practised the pattern** before.",
+      "Use it when you have **three attackers** near him."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Use it when his defenders are **passive**.",
+      "Use it when his king has **no air**.",
+      "Use it when you have **time to calculate**.",
+      "Limit: a sacrifice that needs **two more moves** to work is usually wrong.",
+      "Limit: if the follow-up is **not forced**, keep the queen."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Limit: a calculated sacrifice is correct only when the line is **forced**.",
+      "Limit: one extra defensive move for him and the queen is lost for nothing.",
+      "Limit: pressure without a target is only space.",
+      "Limit: **prove the mate** before you give the queen."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...hxg3 queen sacrifice",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Decision: at move 26, after 25...h4, Black chose **26...hxg3**, giving the queen on g4 for the bishop on f3 and the attack.",
+      "Instead of 26...Qh5, which keeps the queen but **ends the attack**.",
+      "The criterion is the **count of attackers left** after the queen goes.",
+      "Sacrifice when the pawn on g3, the knight on f6 and the rook on f7 can all reach f2 or h2, and White's king has **no pawn cover**.",
+      "Keep the queen when only **one attacker** remains."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The queen is **already attacked**: White's bishop on f3 attacks g4.",
+      "26...hxg3 does **not save** the queen; it uses the move to attack f2.",
+      "The **g3 pawn is the new attacker**: it attacks f2 and h2 and fixes the king on g1.",
+      "The bishop on f3 is the **target**: 27.Bxg4 takes the queen.",
+      "Then 27...gxf2+ **gains a tempo** on the king before the knight takes the bishop."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The knight recaptures: 28.Kg2 Nxg4 **wins the bishop** and keeps the attack.",
+      "Black has traded the queen for a bishop and the f2 pawn.",
+      "The king must stay in the open: 30.Kxf2 Ne4+ 31.Kf3 Rf6+ **drives the king to f3** and keeps the rooks active.",
+      "If the queen retreats, the attack ends: 26...Qh5 27.Ne4 Nxe4 28.Bxe4 leaves Black with **no open file** and no second attacker.",
+      "Sacrifice the queen when the **h-file is open** and two rooks, or a rook and knight, can join."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Count **three attackers against two defenders** before you give the queen.",
+      "After...hxg3, meet Bxg4 with **...gxf2+ and...Nxg4**.",
+      "Keep the queen with **...Qh5** when no second attacker can reach the king.",
+      "Limit: the sacrifice fails when White's king has an escape to **h2**.",
+      "Limit: it also fails when the knight cannot reach **e4 or g4**."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Then the queen is lost for one bishop and the attack stops."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Queen sacrifice as arithmetic",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "A queen sacrifice is a **calculation**; if every reply is forced, it is **arithmetic**.",
+      "The bishop **steps into the fork square** to invite the rook.",
+      "Count the material at the **end of the line**, not the start.",
+      "A **double attack** makes the sequence work.",
+      "The fork in reserve lets the queen go."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "After the queens go, play an **ordinary endgame**.",
+      "Before sacrificing, write down **every White reply**; if one is not forced, stop.",
+      "Look for the double attack (**Bxc3**) that makes the recapture sequence work.",
+      "After the queens are gone, play the position like a **normal endgame**.",
+      "The same sacrifice fails if the king can be **exposed**."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "In this case White had a queen and two rooks and still lost because none of them could reach the black king.",
+      "21.Re3 **handed over the f-file**.",
+      "Queen sacrifices are won by the side with the **safer king**."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,370 @@
+{
+ "id": "U136",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The calculation loop",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Do not calculate for sixteen pieces: the **active set** is small (the two kings, everything that can give check, every loose or overloaded piece, every pawn in contact, every slider aimed at his king); locked pawns and rooks behind closed files are ignored."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**Freeze the background**: hold still in your head every piece that cannot move (locked pawns, rooks behind closed files, the wing you are not playing on) and track only the three to five pieces that do move; a board carried as sixteen pieces is misread, carried as five is seeable.",
+      "Order: kings first, then loose pieces, then pawns in contact, then aligned sliders, then your own worst piece; in the endgame kings and passers come back to the front."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Once queens are off, the king joins the front rank of calculation (king and passed pawns become forcing pieces).",
+      "**Priority 1 is the king ring**: the eight squares round either king, every piece aimed at one of them, and the back-rank guards and **luft** squares behind the king; calculate that ring first, before material and before structure.",
+      "Use **two to four candidates**, not sixteen: write them down before you calculate (six or more means you have not decided what the position is about)."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Order candidates most forcing first (**checks, captures, threats**); a forcing line answers back concretely and gives a baseline to judge quiet moves against.",
+      "The first candidate is your **baseline**: calculate it to a quiet position, remember the score and hold it; others must beat it, not merely look prettier."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Spend **60 per cent** of the time trying to break your own move: hunt his quiet defence (a retreat, a block, a counter-sacrifice) rather than a flashy refutation, because the quiet defence is what humans miss.",
+      "Stop only at a **quiet position**: while a capture, a check or a pawn one square from promotion is pending the evaluation is worthless (the **quiescent position** is the one worth scoring)."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A transposition checkpoint is reused and never recalculated; lock an evaluation once (if two lines arrive at the same position judge it once and reuse the verdict).",
+      "At every ply ask two questions: what did the piece stop defending on the square it left, and what does it attack or block on the square it reaches.",
+      "Name the two or three candidate moves out loud before you touch a piece (a position you cannot describe is calculated badly)."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Calculate the most forcing candidate first, then prune the next one the moment a single clear refutation appears (the first refutation is the whole answer).",
+      "Before you play, ask what your move stops defending (half of all blunders are a piece leaving a square it was quietly guarding).",
+      "In an endgame the loop is shorter but stricter: pawn races and king routes are calculated to the last tempo."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Match depth to level (depth is a budget): **400-1000** priorities 1-2, to 1-2 ply; **1000-1400** priorities 1-3, to 2-3 ply; **1400-2000** priorities 1-5, to 3-5 ply; **2000-3000** priorities 1-6, to 5-8 ply at critical nodes only.",
+      "Below the band you blunder; far above it you burn the clock on a position you had already judged."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Problem density**: between two equal moves play the one that forces the most consecutive only-moves from him; a move that leaves him one good answer is worth more than one that leaves him five (his error rate is per decision, not per position).",
+      "Two modes, one clock: **fast intuition** below a threshold (one look, a safe move, no calculation) and **deep search** only at the crossroads (the three or four moves a game where the position changes shape)."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "In his time trouble (clock under 45 seconds) keep queens and knights on and the position complicated; in yours simplify and take the safe move.",
+      "The router is one page, run every turn: **safety first, then tactics, then the clock, then the evaluation state, then the phase default**; each step stops the scan when it fires."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: the loop costs time; in time trouble or on a routine manoeuvre with two equal moves, cut it short (safe move, no forks, no back-rank surprises) and save deep search for critical crossroads; a calculation that never ends is clock burn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Every half move creates an opportunity",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Every half move creates a new opportunity**: track them while you calculate, since the board after your move is a different board.",
+      "A square you vacate can be the point (a piece that leaves a square hands it to the next piece).",
+      "A pawn advance can support one you did not have (one push can make a second push possible and open a new file).",
+      "A trade can give your king a safe home (castling with check is the clearest case: the exchange puts his king on a worse square)."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "An opportunity that appears is not always the one you want, so keep the old plan in view while you check the new one.",
+      "A new opportunity is a **candidate, not a move**: calculate it before it goes on the board.",
+      "Ask Aagaard's three questions before the line: **where are the weaknesses, which piece is worst placed, and what is his idea?**"
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Use it when your move empties a square (ask which piece wants it), one pawn advance opens another (count the second push), a trade leaves his king on a bad square (look for the check), or a new idea appears in the line (finish the old line first).",
+      "Limit: chasing every new square loses the thread; most new squares are harmless; keep track of the few that touch his king or his loose pieces."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Key moments and the routine",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A **key moment** is a moment that deserves time.",
+      "Triggers: you do not know what to play; several captures exist; a piece is aligned with another; a threat exists against you; the opponent played something unexpected; the position just changed; you are about to give material.",
+      "Routine: **intuition first** (say the move your eye likes and test it; if it holds, play it fast).",
+      "**Quick inventory**: loose pieces, alignments, the exposed king, your most active piece, your weakest pawn."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Candidate moves in a fixed order**: checks, then captures, then threats, then one safe move.",
+      "Calculate the most forcing candidate first and compare it with the safe move (two or three moves deep is enough).",
+      "**Visualise one more move**: see his best reply and describe the position after it before you play.",
+      "**Verify before you let go**: his checks, then his captures, then his threats, before you touch the piece.",
+      "If the line fails or the clock is low, play the safe move: **a safe move is a decision, not a defeat**."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The method",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Think about the position in general first, then calculate: you cannot calculate every legal move.",
+      "Calculate only the **logical moves**: attacking moves first, then moves that follow base principles of the game.",
+      "If a candidate does not force the opponent back, stop the line (an attacking move makes the opponent defend; a move he answers with a move forward is not an attacking move).",
+      "When a candidate move has several answers, **list all of them before you calculate any of them**, or you forget one."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Calculate the forcing lines first, because their replies are nearly fixed: **checks, then captures, then attacks**.",
+      "Judge the final position of every forcing line and keep the judgement; compare the judgements at the end, not the moves."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Procedure: list attacking moves first and drop ones that give the opponent a move forward; list every answer to the move you keep before you calculate; start with forcing answers (checks, then captures, then attacks); play each forcing line to the point where no forcing move remains; judge that last position and write the judgement in one line; compare written judgements and take the best final position."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Tips: a move that goes back breaks the principle of maximum activity, so do not calculate it; the most forward move is usually the strongest candidate; a capture that only releases tension usually gains nothing; forcing lines are short while a quiet move needs long calculation, so leave it for last."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Use it when the position is sharp and the clock is short (take forcing candidates first), a candidate has many answers (list them all, then calculate forcing ones), a line ends with no check and no capture (judge it there and stop), or your opponent's last move looks passive (look for a counter-blow).",
+      "Limit: the method fails when the position holds no forcing move; in a quiet position the right move is a slow improving one; a quiet reply can lose if it allows a forcing answer."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Practice task 2: five games with a marked position",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Task gives five games with a marked position in each: find the best move for the side to play and calculate the follow-up; write move and line on paper, then compare with solutions.",
+      "Work plan: open the game and play to the marked position; do not read the solution block; write three things on paper (the opponent's threat, your candidate moves in order check-capture-attack, your best move with the line).",
+      "Set a limit of **20 minutes** for each position; at 20 minutes write your move even if the line is not finished."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "After reading solution, mark the candidate you did not see and the opponent answer you did not count.",
+      "One game a day; keep the sheet of misses and read it again before the next game.",
+      "Game 1 (Sulejmanova-Smirnov, Geller Memorial 2007): 35...Nxd7 wins (the bishop on d7 falls).",
+      "Game 2 (Nimzowitsch-Capablanca, 1914): 41...Rxa7 wins (a-pawn falls, white rook too late).",
+      "Game 3 (Smirnov-Stolarczyk, Gdansk 2008): 40.Qxe7+ wins (check wins bishop on e5)."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Game 4 (Capablanca-Hodges, 1916): 40.Rab6 wins (second rook joins attack).",
+      "Game 5 (Golovlev-Smirnov, Geller Memorial 2007): use the task game line to 28...Rxd5; key line 28...Rxe2 29.Rxe2 Nxd4 wins the d4 pawn (printed answer stopped earlier at 26...Rc3).",
+      "Learning points: before looking for your move ask what the opponent wants to do; in game 5 the answer is the rook on c3 cutting the white king off.",
+      "List candidate moves in order checks, captures, attacks; scan every piece from king to pawns."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Calculate each candidate to the end of the forcing line; write evaluation of end position in one word (winning, better, equal); compare and play the best one.",
+      "If two moves are equal, take the one that keeps the most pieces active.",
+      "When your answer differs from solution, ask which candidate move you did not see; a missed move is a missed step, not bad luck."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Practice task 4: five more games, the winner moves first",
+   "pts": [
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Five more games with a marked position; **the winner moves first** in each one; find the move, calculate the line, write it down, then check answer.",
+      "Work plan: play to marked position; do not read solution; write candidate moves and the number of good answers after each one; choose the move with the fewest good answers and write the line.",
+      "After solution mark every opponent answer you did not count; do one game a day.",
+      "In game 5 note the start position: the opening is already over, so the plan comes first."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Game 1 (Stopkin-Smirnov, 2007): 33...Qxg5 wins (knight on g3 attacked and lost).",
+      "Game 2 (Smirnov-Kislinsky, 2007): 59.Kd4 wins (king goes to c-pawn).",
+      "Game 3 (Smirnov-Alqasem, 2006): 31.Qd4+ wins (queen takes center).",
+      "Game 4 (Frhat-Smirnov, 2006): 57...Qxc6 wins (rook falls, a-pawn promotes).",
+      "Game 5 (Smirnov-Computer, 2008, starts from a position not move one): 33.Qc7 wins (queen on seventh rank ends game)."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Learning points: use counting rule (opponent can answer only with legal and useful moves); count them, then choose move that leaves fewest good answers.",
+      "Calculate forcing moves in order check, capture, attack; say number of answers after each one.",
+      "In a quiet position, look for the move that improves your worst piece.",
+      "A forcing move that wins nothing only helps the opponent.",
+      "Write line to last forcing move, then evaluate end position before looking at answer."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "For every miss write one sentence: the piece I forgot, or the answer I did not count.",
+      "Calculation is counting, not guessing; the narrower the choice, the easier the move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Practice task 5: five positions",
+   "pts": [
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Five positions, no game names: find the best move and calculate the lines; you may move pieces on board while calculating.",
+      "Write candidate moves before you touch a piece.",
+      "Say if the position is tactical: if pieces attack each other, you calculate; if not, you think in plans first.",
+      "Write every candidate move; do not judge them yet (a move that looks bad still goes on the list).",
+      "Calculate the most forcing move first, and calculate it to the end of checks and captures; then the next one."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "If a line wins, stop (do not spend time on other candidates) — the time rule.",
+      "Each position has a maximum of **20 minutes**; if move not found, read solution and find the step you missed.",
+      "Position 1 (White, r3rn1k/3q2b1/4p2p/1Q1pn1p1/1N1N2P1/1R4BP/PP6/5RK1): candidates Rxf8+, Be5, Qd7; forcing check Rxf8+ is not best; Be5 wins (1.Be5 Qxb5 2.Bxg7+ Kxg7 3.Nxb5, White a piece up).",
+      "Position 2 (White, 5rk1/R6p/3pp3/2p1n2r/2q5/2B5/1PQ2PPP/5RK1): candidates Rg7+, Qxh7+, Bxe5; 1.Rg7+ Kxg7 2.Bxe5+ Rxe5 3.Qxc4 wins queen."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Position 3 (White, 4r2k/R6p/1p4pq/1N1Q1b2/PP1p4/5P2/5PRb/7K): candidates Rxh7+, Qxd4+; 1.Rxh7+ Qxh7 2.Rxh2 Bh3 3.Qxd4+.",
+      "Position 4 (Black, 4q1k1/R1Nr2p1/1pb1r2p/2b5/4PpP1/5P2/1B5P/4RQ1K): candidates Rxe4, Bxe4, Rc7; 1...Rxe4 2.Nxe8 Rxe1 3.Qxe1 Bxf3 is mate.",
+      "Position 5 (White, 3r3k/5pp1/p3n2p/1p1Bq3/1P5P/P4QP1/5PK1/3R4): candidates Qxf7, Bxe6; 1.Bxe6 Rxd1 2.Qa8+ Kh7 3.Bxf7 wins.",
+      "Lesson: the first move you find is often the third best; the list of candidates is the tool that finds the best one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Practice task 6: five positions, name the idea",
+   "pts": [
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Five positions: find best move and line, and also **name the tactical idea in one word** (mate, fork, pin, discovered check, or promotion).",
+      "Find the opponent's threat first; in position 5 White threatens Bf7 and Qf8 mate, so Black must give a check or take something.",
+      "List forcing moves of both sides; a position with many pieces needs scan of every piece.",
+      "Take the forcing move that leaves opponent fewest answers; count answers.",
+      "Name the idea at the end of the line (a named idea is easy to find again in your own games)."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "In position 5 note that 4...Rxd8 is legal only because the bishop has already left c8; check the square of the piece you move.",
+      "Position 1 (White, 4q3/2R1p1k1/3p1bpr/1p1P4/4Q3/5RP1/1P3P2/rB4K1): 1.Rxf6 Kxf6 2.Qe6+ Kg7 3.Rxe7+ Qxe7 4.Qxe7+.",
+      "Position 2 (White, 8/1p1r1pk1/6p1/P1R1P1qp/3N3n/7P/P4QPK/8): 1.e6 Qxc5 2.Nf5+ Qxf5 3.Qxf5 Nxf5 4.exd7 (attack on queen and rook makes pawn forcing)."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Position 3 (Black, 2r4k/pp1P4/7b/4p2B/8/2Q1p1P1/PP3q2/3K3R): 1...e2+ 2.Bxe2 Qd4+ 3.Ke1 Rxc3 4.Rxh6+ Kg7 5.bxc3 (pawn on seventh stronger than queen).",
+      "Position 4 (White, 1n1q1r1k/r3p1bp/1pp1b1p1/p3Np2/2pP4/1P4P1/PB1QPPBP/2RR2K1): 1.d5 Bxd5 2.Nxg6+ hxg6 3.Qh6+ Kg8 4.Qxg7#; other answer 1...Bxe5 2.Bxe5+ Kg8 3.dxe6.",
+      "Position 5 (Black, r1bQ1nk1/bp3ppp/p7/P2B4/1P6/4P1P1/2P4P/q1B2RK1): 1...Bxe3+ 2.Bxe3 Qxf1+ 3.Kxf1 Bh3+ 4.Kf2 Rxd8 (other checks 1...Be6 and 1...Bh3)."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Lesson: a tactical idea has a name, and a name is a memory; the course asks for the idea, not only the move."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

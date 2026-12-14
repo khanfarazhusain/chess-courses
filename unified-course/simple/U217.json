@@ -1,0 +1,162 @@
+{
+ "id": "U217",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Vancura and the short side",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**VANCURA**: his rook pawn is on the sixth, your king is cut off on the far side, and the drawing method is to attack the pawn sideways from the sixth rank, not from behind.",
+      "**WHEN HIS KING STEPS TO b5 TO SHIELD THE PAWN, CHECK ON f5 AND RETURN TO f6**: the rook works the sixth rank and the king cannot make progress.",
+      "**NEVER CHECK FROM BEHIND** against a sixth-rank rook pawn when your king is cut off: that is the line that loses."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**KEEP YOUR KING ON g7 OR h7, NOT g8 OR h8**: the back rank invites a **skewer** or a rook check that wins.",
+      "In Vancura, do not defend the pawn, attack it: the rook on the sixth rank is both defence and counterplay.",
+      "**THE SHORT SIDE**: when your king is cut off from a centre passer, put the **KING** on the short side and the **ROOK** on the long side, three or more files away.",
+      "**FEWER THAN THREE FILES** and his king walks over and attacks your rook, and the checks stop."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**DO NOT LET YOUR OWN KING BLOCK YOUR ROOK'S CHECKING CORRIDOR**: the long side must stay open.",
+      "**CUT OFF ON THE LONG SIDE** and the position is usually lost unless Philidor or Vancura is reachable from it.",
+      "**ROOK AND TWO PAWNS AGAINST ROOK AND ONE**, the pawns split on f and h: this is a draw, not a win, and the defence is the short-side picture again.",
+      "Put the king on the short side in front of the h-pawn.",
+      "Keep the rook on the long side with three files between it and his king."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Never allow the f-pawn to reach the sixth with your king trapped on the other wing.",
+      "Two split pawns cannot build a shelter for their own king, which is why the extra pawn buys nothing.",
+      "Identify the side with fewer files to the edge first: that is where your king belongs, and the other side is your rook's runway.",
+      "Count the files between your rook and his king before every rook move in these endings.",
+      "Both methods are pictures; learn them with the pawn on the sixth and on the fourth, and the middle cases follow."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Limit: these are drawing methods, not winning ones, and they need the right geometry: a rook pawn on the sixth for Vancura, a cut-off king and three files for the short side.",
+      "Applied to a pawn on the fourth with the king in front, the same moves just lose a rook."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The Vancura position in detail",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The defending king belongs on g7 or h7, where it can never be trapped and where it controls h8.",
+      "King on g7 controls h8 and the whole checking area.",
+      "Use g6, g7 or h7, not near the pawn.",
+      "With the king on f7 instead, the same move loses a rook: the attacker plays rook h8, and after the capture rook h7+ picks up the rook.",
+      "Rook h8 is the trick to know."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Keep the rook on the pawn's file, behind it: the pawn cannot pass, and the moment his king leaves, the pawn falls.",
+      "Start with the rook behind the pawn; that is the whole first move.",
+      "Let him push the pawn to a7: there it gives his king no shelter and there is no winning plan.",
+      "A pawn on a7 is not stronger than a pawn on a6 here.",
+      "The precise moves matter: one position where rook f6 is the only drawing move and rook g6 loses."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Compute every move in this ending; the margin is one square.",
+      "The Vancura position draws in practice, even two pawns down against a strong player.",
+      "Do not take the extra pawn with your king: it walks your king out of the drawing squares and loses.",
+      "Taking the pawn with the king is the losing move.",
+      "His extra pawn on h5 does not help him, your king having the squares it needs."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "When the checks are enough, the position is a draw whatever the material count says.",
+      "Two pawns more do not win if the defender has the right squares.",
+      "Procedure: put your king on g7 or h7 before anything else.",
+      "Put your rook behind the pawn on the same file.",
+      "If he pushes the pawn, keep the rook on the file and wait; waiting moves are correct, he has to commit first."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "If his king walks to the side, follow it with your king.",
+      "Check when his king leaves the pawn, and take the pawn.",
+      "Procedure: put your rook behind the passed pawn.",
+      "Choose g6, g7 or h7 for your king.",
+      "Ignore the extra pawn if it takes your king away."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Keep the rook on the pawn's file and take the pawn when his king leaves.",
+      "Accept the draw when the checks are endless.",
+      "Rook on the sixth rank first, then the king; checks from behind are the drawing tool.",
+      "Use: you are a pawn down with rook and pawn against rook — take the Vancura squares.",
+      "His king is coming to the side — meet it with your king."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "You can push his pawn — let him; it does not help him.",
+      "You defend a rook and pawn ending — never take the pawn with your king.",
+      "Use: you defend a rook ending two pawns down — look for the Vancura shape.",
+      "His pawn is on its fifth rank — rook behind it.",
+      "He offers you a pawn — check what your king loses."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "You are winning — take the defending king's squares away first.",
+      "Limit: the Vancura position needs the pawn on the rook's file.",
+      "With the white pawn on a central file and the king near, the same rook moves do not hold, and the Philidor position of L49 and L50 is the right method.",
+      "The file of the pawn decides which defence you use.",
+      "Limit: the defence fails if the pawns are on different files and one of them can run."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The Vancura position holds one passed pawn, not a pair, unless both can be stopped by the same rook.",
+      "Here the h-pawn could not win by itself."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

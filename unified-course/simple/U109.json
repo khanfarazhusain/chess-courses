@@ -1,0 +1,198 @@
+{
+ "id": "U109",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Material against the king",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Material matters only after the king is safe. A piece up with the king in the centre (on e8) is not a piece up, and a piece down with the enemy king open is not a piece down.",
+      "Do not win material with your king in the centre: when you are a piece up, **castle before you win another pawn**; castle before you take a wing pawn (if you can castle, do it first); when offered a pawn on the wing, check your king first; and when you are a pawn down, castle first."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "When you are down material, the only plan is the **king**: aim at it at once, put your pieces on the lines to it, open the file to it, castle and aim.",
+      "Count the squares the king can use, not your own material â€” escape squares go one at a time, so take them before you take pawns, and if you can mate, stop counting material."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Give checks that also bring a piece (a check that brings a piece is a developing move); when the king is on e8, every check gains a tempo; when the attack slows, find the next check; with two pieces for a queen, count checks first.",
+      "Castle when the king is the last piece not working.",
+      "Odds games teach the attack, not the defence, and the odds do not change the plan: attack the king."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The method works only while the king is in the open: if the defender can castle and connect the rooks, an attack on a material deficit runs out and the extra material decides; the sacrifice on f7 is not sound against a king that can still castle."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Pawn hunting",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Pawn hunting costs moves and squares. Answer it by offering the pawn and continuing development, not by defending it with the queen.",
+      "When your opponent hunts pawns, **develop with tempo**; when his queen takes pawns, ignore it and attack â€” a queen on the wing is out of the game, so keep your own queen near your king.",
+      "A wing pawn move gives the centre away: meet a wing grab or wing attack with central play.",
+      "Do not open lines near your own king.",
+      "Keep the pawn chain whole when you are behind in development."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Develop the knights before you grab a wing pawn.",
+      "Take on d4 with a pawn rather than a knight.",
+      "Castle before you start a pawn storm."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Model games: Morphy at odds",
+   "pts": [
+    {
+     "n": 7,
+     "x": "**A rook and a knight down:** the answer is the king. 4.Bc4, 5.d4 and 6.Bxd5 put every piece on the lines to f7 and e5.",
+     "sub": [
+      "7.Bxf7+ was not a combination but a way to drag the king to f7 and keep it there.",
+      "9.Qh5+ and 11.0-0 brought the last pieces with the black king on e7.",
+      "13.Ba3+ and 14.Rd1 took escape squares â€” method: **checks first, then squares** (with his king on e7, put a rook on d1).",
+      "17.d5# proved that material decides nothing when the king has no square left.",
+      "Black never castled, so every check worked."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "**Queen's-knight odds, Evans Gambit:** 4.b4 Bxb4 5.c3; 8.dxe5 and 9.Qb3 put the queen on the diagonal to f7, hitting f7 and b7, and the c6 knight cannot guard f7 â€” count the defenders of f7 before you play Qb3.",
+     "sub": [
+      "11.Bg5 and 12.Qa4 kept the king on e8 with the c5 bishop unable to defend it.",
+      "12...Qg6 allowed 13.Bxe7, the king had to take â€” a pin that forces the king to take is a king-safety move, and a king that takes on e7 cannot castle â€” so it stood on the a3-f8 diagonal.",
+      "14.Bxc6 opened that diagonal (take the pawn that opens it; when he takes on e7 with the king, open the diagonal), and 15.Nxe5 and 16.Nxc6+ drove the king to f8 (with a bishop on b5 and a knight on f3, play Nxe5).",
+      "The finish was a **smothered mate**: 21.Ng6+ Kg8 22.Qf8+ Rxf8 23.Ne7# â€” it needs one defender on the mating square, so when his king is boxed in look for Qf8+.",
+      "Black had an extra knight and no king safety, and the mate arrived first."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "**Philidor at knight odds:** Morphy developed with 3.d4 and 4.c3; Black answered 3...Nc6 and 4...Nf6 but did not castle.",
+     "sub": [
+      "6...Bxf3 7.gxf3 Nxd4 was a fair trade, and 9.Qa4+ and 10.Bb5 kept the king on e8 and the rook on d1 (with his king on e8, put your rook on d1).",
+      "12...Nh5 was the first error â€” the knight had no square and no guard, and 12...Ng8 was safer: if a knight has no square, send it home.",
+      "13.Bg5 h6 gave White a target (**h6 near the king is a target**), 14.Rac1 and 15.Qe4 put three pieces on the centre.",
+      "15...f5 was too early â€” f5 needs a fixed centre, so do not push it while the centre can still open.",
+      "16.exf6+ was a discovered check opening the e-file and taking the pawn in front of the king, forcing the king to f7 (when checked, count the squares your king can use).",
+      "17.Bc4+ d5 18.Rxd5 won material (take d5 with the rook when it hangs) and 20.Rxd7 ended it â€” the **seventh rank belongs to the rook**, so take the rook there when the king has no guard.",
+      "Black lost because the king stayed on e8: the error was the knight on the rim, not the odds."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "**Queen's-knight odds, opening the centre:** 7.b5 and 8.Nxe5 opened the centre and 9.f4 gave a pawn for the attack.",
+     "sub": [
+      "10...Qd4 won material by attacking the a1 rook and the c4 bishop at once, and 11.Bxf7+ was the answer â€” the bishop gave itself to take the pawn in front of the king and drag it to f7 (**Bxf7+ makes the king a target**; when your opponent plays Qd4, check on f7).",
+      "12.fxe5+ opened the f-file with check (the f-file is the road to f7 â€” open it with check when you can).",
+      "13.Qh5+ and 15.Qf7+ kept the king in the open, and 16.Bg5 and 17.Rad1 brought the last pieces â€” with a check if you can â€” while the black queen took pawns on the wing.",
+      "19.Qf8+ Rxf8 20.Rxf8# ended it (with the king on d8, check on f8), the a8 rook never moving.",
+      "Black had already lost the right to castle and kept the queen away from the defence."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "**Knight odds, King's Gambit, the same plan:** play the same plan when the odds are the same â€” 5.d4 and 6.Qxf3 opened the f-file at the cost of material (with knight odds, play the King's Gambit).",
+     "sub": [
+      "6...d6 and 7...Be6 were the resourceful defence â€” a bishop on e6 holds f7, so hold f7 with the bishop before developing the queen â€” and Black kept the extra piece and the game lasted twenty moves.",
+      "8.d5 and 9.Bxf4 gained space and took the pawn back, and 10.e5 opened the centre with the king on e8 (push d5 and e5 against a king on e8).",
+      "11.Qe3 and 12.exd6 made the e-file the main line â€” the e-file is the road to the king â€” and the d6 bishop took the dark squares.",
+      "14.Bxd6 (take the d6 bishop when it guards the king) and 15.Bxe7 removed both defenders; with the rook on e1 pinning the e7 knight, 16.Bb5 made the queen leave the defence of e7 (Bb5 unpins nothing for Black; when his queen guards e7, play Bb5).",
+      "20.Qxe7 took the queen when it left the pin â€” Black still a piece up with no king safety.",
+      "13...h5 was the slow move that lost the king safety."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Model games: greed and the king",
+   "pts": [
+    {
+     "n": 12,
+     "x": "**Pawn hunting with...Qb6:** 8...Qb6 hunted b2 instead of castling â€” Black was fine if he castled next; 9.Be3 offered b2 and continued development, the model answer.",
+     "sub": [
+      "10...Bxe5 was the first real error: the dark-squared bishop left and 11.fxe5 gave White the **bishop pair** and the dark squares â€” when the dark-squared bishop leaves, count the dark squares near the king.",
+      "With the bishop pair, open the position and use it on the side where the king stands (it is strongest near the king).",
+      "15.Nf4 was inaccurate, 16.Rab1 stronger, hitting the queen and preparing the b-file â€” a queen on a3 is a target for a rook on b1 (with your queen on a3, expect Rb1).",
+      "16...0-0-0 castled into the attack, which is not king safety: before castling long, count the pawns that can open the b-file.",
+      "The f4 pawn and e3 bishop gave White play on both wings, the queen on a3 and bishop on e3 built queenside pressure, and 25.Bxc6+ started the finish.",
+      "The error was to keep hunting and then castle long into the attack."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "**King's Gambit, 9.Bg5:** 2...Bc5 and 3...d6 are a solid way to meet the King's Gambit, and 4...Bg4 put a piece on the diagonal to d1.",
+     "sub": [
+      "5.fxe5 dxe5 6.Qa4+ won a pawn, but the queen had moved twice with the king still on e1.",
+      "7...Nf6 was not the most accurate (7...Qg5 kept a decent game without pinning the queen).",
+      "9.Bg5 was the blunder â€” 9.0-0 was the move, keeping the king safe (castle before you start tactics: a tactic with the king on e1 is a risk, not a plan; do not attack with the king in the centre; when a tactic looks free, check his checks first).",
+      "9...Nxe5 and 10...Nxe4 opened the d-file and the a7-g1 diagonal at once â€” Nxe4 used the diagonal your bishop already controls (play it when you can; with his king on e1, open the d-file).",
+      "11...Qd1# mated down the d-file, the d2 bishop being pinned (with his bishop on d2, play Qd1).",
+      "Take the escape squares of the enemy king and count its squares, not your material.",
+      "With 9.0-0 White held a small edge, though Black still had chances."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "**King's Gambit with...g5 and...g4:** Black tried to win material â€” g4 chased the knight, 5.Ng5 put the knight on the wing, and Black looked forward to taking it with f6.",
+     "sub": [
+      "**h6** was the right, modest move: it keeps the pawn chain whole and watches d4, and after h6, Nc3 and Nc6 give Black central control with a later g4 still hitting d4 (when the enemy knight goes to g5, play h6).",
+      "The capture on g5 left the black king on e8 with open lines near it â€” a king on e8 hates open files, so close the lines â€” and greed with the king in the centre gave White the tempi for a direct attack.",
+      "The greedy plan was not yet losing and the position after g4 was still complicated: it is bad because of the king, not because the pawn was taken."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "**One loose piece (Morphy):** with the rook on g5 attacked and the knight on e4 loose, **Nfd6+** first kept everything protected, and Rf5 could follow to hold e5 â€” choose the check that keeps your pieces defended (when you can check on d6, do it first; move an attacked rook to a safe square).",
+     "sub": [
+      "13.Nf5 left the e4 knight without a defender and let Black play Qb4+ with tempo â€” an unprotected piece invites a check with tempo.",
+      "Black played Qe6 instead and 14.Nfd6+ Bxd6 15.Nxd6+ still won, finishing with the rook on the third rank, Ra3# (with the king on a5, use the third rank).",
+      "Check every piece for a defender before you move, keep every piece protected when you can, do not leave a knight loose when a check is available, give a loose piece a defender, and trade the pieces that attack it.",
+      "A good position can be lost by one loose piece: the mistake did not cost the game only because Black missed Qb4+, but it was a real slip."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "**King's Gambit with 3...Qh4+:** 1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ â€” the check is not a bad move in itself (a check is not an attack), and Black was slightly better; the fault was 4.Kf1 Bc5, playing for the mate on f2 â€” a trap â€” instead of developing.",
+     "sub": [
+      "5.d4 parried Qxf2 and opened the c1 bishop at once: **parry a mate threat with a move that develops**, and meet a queen check with a developing move (against Qh4+, play Kf1 and d4)."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "— Do not play for a trap that gives the opponent free development.",
+     "sub": [
+      "5...Bb6 6.Nf3 Qe7 developed with tempo because the queen had to move again (Qe7 lost time).",
+      "9.Bxf4 d5 10.exd5 0-0 gave White a tempo on the queen and the e-file.",
+      "16.Ng5 Rxe1+ 17.Kxe1 Qe8+ 18.Kd2 Be6 19.Re1 put the king on d2 to free the rook â€” a king on d2 can be safer than one on f1 â€” and the rook on the e-file, supported, against the king on g8 (take the e-file with both pieces).",
+      "22.Rxe6 fxe6 23.Qxe6+ Qg6 24.Re8# finished."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

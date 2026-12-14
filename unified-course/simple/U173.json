@@ -1,0 +1,239 @@
+{
+ "id": "U173",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The pawn structure and the centre tell the pieces where to go",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The pawn structure tells the pieces where to go: squares, open files and long diagonals all come from your own pawn moves.",
+      "Your pieces are only ever as good as the structure you gave them.",
+      "The pawns listen back: when your pieces aim at a file or a diagonal, the pawn break that opens it is good even at a price.",
+      "When you want a square for a piece, fix it with a pawn first."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "With an **open centre** (no central pawns) you attack and control the centre: rooks on open files, bishops on long diagonals, and no pawns to shelter either king.",
+      "Put rooks on open files and remember the king has no cover: attack first if his king is the uncastled one.",
+      "When the centre is open, spend moves on calculation and calculate forcing lines before choosing.",
+      "With a **closed centre** the game moves to the wings: play where your pawn chain points, and break with a pawn move when your pieces are ready."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "All play is on the wings, and the pawn break is the move that makes your pieces live.",
+      "When the centre is closed, spend moves on the plan: name the plan and the square you want.",
+      "A closed centre gives moves an open one never gives.",
+      "In a closed position knights gain and bishops lose: the knight jumps the wall, the bishop stares at it.",
+      "The centre also decides where weakness goes: an open centre makes an isolated pawn a target for pieces; a closed one makes it safe."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Before choosing a plan, say out loud what the centre is: open, closed, or tense; the plan follows from that one word.",
+      "When he leaves his king in the centre with the centre closed, open it with a break and a discovered check.",
+      "Limit: attacking the centre with pieces while his centre is solid is wasted time.",
+      "Opening the centre while your own king is still there asks for the same treatment."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Static and dynamic positions: planning and calculation",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Planning pays in a **static position**, where the pawn structure is fixed and there is time for the plan.",
+      "A fixed pawn structure means predictable play, and predictable play means the plan can be made in advance.",
+      "In a **dynamic position** one tempo decides, so calculation and speed of adjustment beat depth of plan.",
+      "The opening chooses the world you play in: a closed structure gives one world, an open Sicilian-type position gives a sharp one."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Name the world before you commit, because even one quiet positional move can lose the game in the wrong world.",
+      "When practising planning, choose a defence with a fixed structure.",
+      "When the position turns sharp in one move, drop the plan in that move.",
+      "Keep the plan to three moves in either world.",
+      "Tactics can serve the plan: a sacrifice that opens a diagonal or frees a square is part of the strategy, not a departure from it."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use the sacrifice only when it opens the square or the line you named.",
+      "Tip: a bishop that stays on c8 for the whole game can still be a strength when no enemy pawn can attack it.",
+      "Tip: castling long hides the king from the side where the opponent has more space.",
+      "Tip: in the Winawer,...Qa5-a4 takes c4 and leaves f5 for Black.",
+      "Limit: a closed structure can open with one pawn break, and the plan dies with it."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "If he makes the break first while his rooks already stand ready, your plan has no time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A strong square: the knight on e5",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A square is strong when no pawn of his can ever attack it.",
+      "Count enemy pawns that can ever attack a square before aiming at it; if the answer is none, the square is worth a plan.",
+      "The price is paid in pawns and bishops: trade the pieces that could attack the square, and fix his pawns on squares that block their own defence of it.",
+      "The knight arrives last, only once the square cannot be defended by a pawn and a piece cannot chase it away."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The other pieces are placed to support it: cover the square again from the other side, so taking the knight with a piece loses a piece.",
+      "Open the second front while the knight sits there, on the side his king is not on, and leave the strong square alone once the knight is on it.",
+      "The finish can be a rook lift to the second rank, winning the first rank because his king has been pushed to the other side.",
+      "Limit: the plan fails when his pawns can still move to attack the square."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "If his f- or d-pawn can still push to attack it, one push takes the knight off and the moves spent are wasted."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Symmetrical structures: build the asymmetry",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A symmetrical pawn structure is a draw unless one side owns something else, so build the extra thing before the pawns are fixed.",
+      "Look first for the piece you can keep that he cannot match, and trade everything else.",
+      "One such **asymmetry** is the bishop pair, kept by taking on f4 with the bishop and holding the dark squares the trade leaves behind.",
+      "Trade rooks first when your minor piece is better, because the side with the better minor piece wants the board emptied down to the deciding pieces."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Keep rooks when your pawn structure is better instead.",
+      "The queenside trade gives the pawns their shape: make his pawn doubled and weak, and yours passed.",
+      "The outside passed pawn is taken by the bishop: that is the reward for having a bishop at all in a blocked-pawn position.",
+      "The final phase can be a queen ending won by checks: in a queen ending with pawns on both wings, check first and take pawns second, because checks keep his king from helping while your queen collects."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: symmetry is the defender's friend when he can keep a bishop against your bishop on the same colour.",
+      "Then there is nothing to exploit, and a draw is the correct result however long the game goes on."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opening the centre with a break: counting pieces",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Decision: open the centre with a pawn break, or trade the attacked bishop and leave the centre closed.",
+      "Criterion: count pieces aimed at the centre; when queens and rooks are still on, open before he does so the side whose pieces stand on central files gains a target every time a file opens.",
+      "An attacked bishop is not a reason to trade: when your bishop is attacked and the position is closed, look for the pawn break that attacks his centre instead."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The break is a trade, not a sacrifice: equal material can change hands and leave the material level.",
+      "Count where the pieces land, not what they took: after the break sequence, count bishops and rooks on the vacated squares and central files.",
+      "Before a break, count pieces each side has on central files; break only when that count is yours.",
+      "When queens are on and a rook stands behind a pawn, count the squares the pawn vacates: that is where your rook goes."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "The file is the whole return on the break: put three rooks on the opened file and land the first on the 8th rank with check; pawn count may never change.",
+      "A diagonal is empty or it is not: count squares between queen and target; a knight in between blocks it.",
+      "Attackers against defenders decides the capture: take on a defended square only when you have one more attacker than he has defenders.",
+      "Limit: the rule assumes queens stay on."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "With queens off, an open centre buys only files, worth at most a pawn, so the same break is a wasted pawn there.",
+      "It also fails when your own king is the one on the open file: opening with your king on e8 or e1 turns the count against you."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A wing attack behind a closed centre",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "When the centre is closed, a wing attack is free: no counterattack can come through the middle.",
+      "Check that the centre cannot open before attacking on the wing.",
+      "Use it when his pawns and yours lock the centre, when your rook has a file but no entry, and when his king has no defender on the dark squares.",
+      "A knight going to g5 to open the f-file is a positional move, not a sacrifice: the rook gets the file."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Take with the pawn that opens the file, even when it costs a piece; find the pawn move that opens the file to his king.",
+      "Do not stop at the first win: the hunt goes on while his king has no escape square.",
+      "Take escape squares first, material after; take the defender, then the material.",
+      "Calculate the sacrifice to the end: if his king must take, count the checks that follow, keep checks coming, and take one square each time.",
+      "A plan of small improving moves is still a plan: each move takes one square from him."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Choose the precise capture over the inaccurate check when both win; bring the bishop into the attack on the right square.",
+      "Limit: a wing attack with an open centre loses to the counterattack in the middle.",
+      "If he can open lines to your king with a central break, his attack arrives first, and pawns pushed near your king are weaknesses."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

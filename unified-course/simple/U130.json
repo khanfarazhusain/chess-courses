@@ -1,0 +1,137 @@
+{
+ "id": "U130",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Work backwards from the dream",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A combination is easier to find from the end: picture the mate, then find the moves that reach it.",
+      "The dream need not be legal (you may imagine pieces off the board to see what the mate would need), and it gives your calculation a **target**; without a target the lines wander.",
+      "Name the square the dream needs (if the mate needs f7, the plan is to clear f7); a clearing move is often a sacrifice, since removing the guard is the price of the dream."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The dream must survive his best answer, so test it against his best defence, not his careless one, before playing the first move.",
+      "It is a tool, not a prediction; if the picture cannot be reached go back to the survey.",
+      "Describe the final picture in one sentence before calculating and say which square must be cleared and by what.",
+      "Procedure: picture the mating position and name the mating square, list what stands in the way, find the move removing the obstacle even at a cost, check that his best reply still loses."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use it when checks lead nowhere (work backwards from mate), a defender sits on the mating square (look for the sacrifice on it), you imagine a piece away (note the square it frees), or the dream fails (return to the survey of downsides).",
+      "Limit: a dream can blind you to a simpler win; if the picture needs three sacrifices that do not force, the material win is the better choice."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A combination needs a good position under it",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A combination needs a good position under it; Fischer said tactics flow from superior positions.",
+      "Build the advantage first: better pieces, a weak square, a good bishop against a bad one, a pawn majority.",
+      "The signal to calculate is a downside in the opponent's position (a loose piece, a king that must defend, a weak square).",
+      "When your pieces are already placed well calculation pays; before that it costs time."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A quiet positional move can be better than a forcing line because it keeps the advantage; the Petrosian game shows the order: a solid opening, small gains, and only then a forced mate.",
+      "Ask what your worst piece needs and improve it with a quiet move, watch the opponent's downsides, and when every piece is placed well list the forcing moves.",
+      "Calculate the forcing line only from a real advantage; if the line is unclear take the quiet move that keeps the advantage."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Tips: build first, calculate second; a king defending a piece is a target; a good bishop against a bad bishop is an advantage to keep; nothing announces a combination in a real game.",
+      "Use it when your pieces are placed (look for the forcing move), your pieces are passive (improve one, do not force), the opponent's king must defend (look for the tactic), or a combination is unclear (keep the advantage with a quiet move)."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Limit: the advice can become an excuse to avoid calculation; always improving first can miss the moment when the advantage is already there, and a good position is lost by one slow move.",
+      "The transcript calls the combination the celebration of the advantage, not a substitute for it; the hard part is judging when the position is good enough."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Start from the target",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Start from the target, not from the move: a combination needs a target already on the board, so name the target before naming a move.",
+      "Three kinds of target exist: a piece with no attackers and no defenders, a piece with the same number of attackers and defenders, and an open line to the king; look for these three, not for a list of forcing moves."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Equal counts are enough: one attacker and one defender, or two and two, leave the piece one move away from hanging, because one added attacker or one removed defender wins it; the size of the numbers does not matter, so one-to-one is as loose as zero-to-zero.",
+      "Ask what must be true for material to be won in this position: the conditions you name are targets."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Tip the balance one of two ways: add an attacker or remove a defender; add only when the new attacker arrives with a threat, otherwise the owner moves the defended piece away and the added attacker gains nothing.",
+      "A target list finds quiet moves: a search starting with checks, captures and threats never reaches a quiet retreat, while a search starting with two loose pieces reaches it at once."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Procedure: list every piece with no defender, count attackers and defenders of every attacked piece, mark pieces where the counts are equal, ask whether one move attacks two marked pieces at once, if none exists look for a move removing a defender (that needs no slow buildup), check the opponent's best answer, then play it."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Tips: counting attackers is faster than calculating a line and often enough; keep quiet moves in the list while targets are still on the board; a long list of forcing moves with no result means the list has no order."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Use it in a tactical position (count defenders before calculating), when one move hits two pieces with no defender (look first, even if it is a retreat), when a defended piece is attacked once (remove the defender rather than add a second attacker), or when reviewing your own game (ask whether the idea could have been found before you knew the answer)."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: target hunting is the wrong tool inside a forcing sequence, where the king is already the target and each move is a check; in a mating attack the order of checks is the calculation and stopping to count defenders costs time.",
+      "Use the counts to find the start of a combination, not to replace the calculation that follows it."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

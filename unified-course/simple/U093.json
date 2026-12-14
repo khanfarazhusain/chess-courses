@@ -1,0 +1,90 @@
+{
+ "id": "U093",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The box mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The box is three by three with his king, your queen and your rook all inside it: a box mate, not an edge mate.",
+      "The rule that makes it work: queen and rook must be connected by a diagonal; on the same file or rank they leave one square uncovered, always the square a knight's move from the queen.",
+      "The roles: the rook mates and guards one escape square; the queen guards three and is the helper a knight's move from the mating square.",
+      "That single fact tells you where both pieces go: put the queen, then read the square."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Off the edge it needs one more thing: the square just outside the box must be controlled by a third piece of yours or occupied by one of his (his rook, knight or pawn will do).",
+      "The exception: the blocker may not be his bishop or queen, which can capture your hunting rook.",
+      "The method: get the queen inside the box, drive the king onto the mating square, and bring the rook in on the diagonal."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The sacrifices are for lines: the box is often right and the lines are not; a knight given on e7 removes the defender of the eighth rank, a bishop offered to the knight clears the box's diagonal, a rook given on b6 clears a file.",
+      "Procedure: draw the three-by-three box in your head around his king and ask two questions: is the queen a knight's move from the mating square, and are queen and rook on one diagonal?",
+      "Use the queen to summon him: the check that takes every square but one pushes him onto the mating square."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Check the outside square before you commit, a free one meaning the king walks out and your pieces did nothing.",
+      "Learn it as the endgame finisher, queen and rook against a bare king being the fastest mate there is.",
+      "Limit: it fails when the outside square is free, when queen and rook are on the same line instead of a diagonal, or when his bishop or queen can take the hunting rook; all three are one-glance checks."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The coffin mate",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Same box, different address: the mating square is inside the board, so the square just outside the box is always the deciding detail.",
+      "That square is closed in only two ways: one of your pieces controls it, or one of his stands on it (his rook on f7, his pawn on e6, your pawn on e5, your bishop on d6).",
+      "The queen does the summoning: her check leaves exactly one square, the mating square a knight's move from her."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Sometimes the first job is to push his rook out of the box onto the escape square: a check on h6 forces it to block, the box closed with his own piece.",
+      "Then the king is summoned and the rook enters on the diagonal, the same two-move rhythm played in the middle of the board.",
+      "The pattern is flexible: the lecture mates a king on d4, g5, e5, b6; the box moves with the king, the geometry does not.",
+      "Procedure: find the mating square first, the one a knight's move from where your queen can go, with the box around his king."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Then find what closes the outside square, and if nothing does, create it: push his rook there with a check, or bring a pawn or bishop to the controlling square.",
+      "Use it as the winning trick in a lost position, when he is about to mate you; the coffin mate is often faster than his attack.",
+      "Practise counting the box squares out loud: four escape squares become one after the queen's summoning check, and that one is the mate square."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Limit: off the edge there is one more hole than on it, and a free outside square means the king leaves the box.",
+      "His bishop or queen on the outside square is worse than useless, it can take the hunting rook."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

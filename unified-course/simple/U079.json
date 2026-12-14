@@ -1,0 +1,22 @@
+{
+  "id": "U079",
+  "secs": [
+    {"h": "Lolli's mate", "pts": [
+      {"n": 1, "x": "The queen mates on g7, beside his king, guarded by a pawn on f6. The shape is simple: queen and one pawn.", "sub": [
+        "The f-pawn near his king is a real weapon. Keep it lurking: a pawn that waits can mate later.",
+        "Do not push it too early; keep it for the attack or the endgame.",
+        "It is named after Giambattista Lolli (1698 to 1769), who wrote on the game.",
+        "Limit: the pawn must be safe and the queen guarded. If his king can take either, there is no mate."
+      ]},
+      {"n": 2, "x": "Use it when your f-pawn is near his king, he castled short, his own pawns block him, and you attack on the kingside.", "steps": [
+        "Find the square beside his king (g7) and a pawn that guards it.",
+        "Clear the other squares with a sacrifice, counting his king's squares.",
+        "Mate with the queen. Keep the f-pawn back until it helps."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U079.p1": [["queen mates g7 beside king, final check", 1], ["pawn on f6 guards her, supporting work", 1], ["pawn real weapon, f-pawn dangerous near king", 1], ["keep lurking, waiting pawn can mate later", 1], ["do not push too early, keep for attack or endgame", 1], ["named after Lolli 1698-1769 who wrote on game", 1], ["shape simple, queen and one pawn", 1]],
+    "U079.p2": [["find square beside king g7, pawn guards it", 2], ["clear others with sac counting squares", 2], ["mate with queen; keep f-pawn back", 2], ["use when f-pawn near, castled short, own pawns block, kingside attack", 2], ["limit: pawn safe, queen guarded; king takes either, no mate", 1]]
+  }
+}

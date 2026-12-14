@@ -1,0 +1,166 @@
+{
+  "id": "U051",
+  "secs": [
+    {"h": "The pattern", "pts": [
+      {"n": 1, "x": "The back-rank mate: his king is boxed in on his back rank, and your rook or queen arrives on that rank with check.", "sub": [
+        "His king sits on the eighth rank (for you it is the first). That is the default square after castling, because most players castle short.",
+        "His own pawns or pieces box it in. The rook or queen (she mates on the rank like a rook) gives check, and the king has nowhere to go: mate.",
+        "Three pawns in front of the king are a cage, not a shelter. The pattern is common exactly because the king trusts its pawns."
+      ]},
+      {"n": 2, "x": "The box comes in three forms. Any of them counts as boxed in.", "sub": [
+        "Three of his own pawns.",
+        "A pawn, a rook and a queen.",
+        "Two pawns plus a square that one of your pieces already controls.",
+        "His own piece can be the wall, such as a pawn on h4 or a knight on f6."
+      ]},
+      {"n": 3, "x": "It needs very little, and it comes early.", "sub": [
+        "One piece on the file is enough, and a pawn can be the mating piece. No queen and no special pieces are needed.",
+        "A back rank with no air is a mate waiting. Count the escape squares and the pieces that guard the rank.",
+        "It comes in every opening and is weak early too. It does not wait for the endgame.",
+        "A missing pawn does not fix it: the back rank stays the target. In open positions it goes together with loose pieces."
+      ]},
+      {"n": 4, "x": "The corridor: a line with locked doors. The king is caught on a rank, a file or a diagonal.", "sub": [
+        "The back rank is just the most common corridor. A king on an open file has the same problem, and one game mates along a diagonal corridor.",
+        "The wall can be made of the attacker's pieces; no pawns are needed.",
+        "A rule for ranks, files and diagonals is stronger than one for one rank. The name \"corridor\" reminds you to look at every line."
+      ]},
+      {"n": 5, "x": "Back rank, f7 and the long diagonal (the diagonal of death) are defaults: weaknesses players accept without thinking. Many games end on them.", "sub": [
+        "A central queen move can set it up (here the queen comes to d5).",
+        "The back rank is the cheapest weakness to test. Check it first, and every move.",
+        "Defending the first rank is awkward, and there is no easy way.",
+        "Watch your own back rank: you have the same weakness."
+      ]}
+    ]},
+    {"h": "The defender is the problem", "pts": [
+      {"n": 6, "x": "Usually one piece guards the entry square, so the tactic is really a removal.", "sub": [
+        "Sacrifice, deflect or overload that guard, then the check lands. The guard is the target: hit it and the net opens.",
+        "His rook must guard the rank. When it leaves, the rank is open.",
+        "A capture can remove the last guard, then your rook enters. The first rank is the entry, so count the guards there.",
+        "Give material to get there: a rook for a mate is always good."
+      ]},
+      {"n": 7, "x": "Four ways to beat the guard (all tools you already know):", "sub": [
+        "Pin it. A bishop on the diagonal stops his rook taking on the eighth. An absolute pin on the rank is enough: the pinned piece cannot come back.",
+        "Deflect it with a sacrifice. This is cheaper than a mate you cannot find.",
+        "Cut it off by interference.",
+        "Drag the king away with a check."
+      ]},
+      {"n": 8, "x": "The three forms of the finish:", "sub": [
+        "The standard queen sacrifice: Qd8+ Rxd8 (forced), Rxd8 mate. It pulls the defender onto the square where your rook wins. The queen sacrifice on the rank draws the king or guard into the open, and the rook or pawn finishes.",
+        "The rook checks first, he blocks with a piece, you take it, and your third piece mates on the same rank.",
+        "Two rooks and a lifted rook: you enter the rank with the piece he cannot take.",
+        "Even with no mate, two rooks on the rank paralyse him for good: his heavy pieces never leave the back."
+      ]}
+    ]},
+    {"h": "Air squares, escape squares and the last move", "pts": [
+      {"n": 9, "x": "The defence is one move, made early: luft (h3 or g3), or a rook kept on the back rank.", "sub": [
+        "Count the luft squares before the attack, not after it has started. Count his blocks too; if he has one, look for another way in.",
+        "The air square is not always safe. It is the square a pawn left, often weak, and you can attack it. Check the square, not only the rank.",
+        "One of your pieces on the air square and the mate works again. One of his defenders on it is enough to stop you.",
+        "A check can take the air: the first check covers the square, the second mates.",
+        "His pawns must stay to keep the cage. An air square only delays the mate by one move.",
+        "A pawn move leaves a hole: the king has an escape square only while a pawn stays, and when the pawn moves your rook can use the hole.",
+        "The last square is the work: take his one escape square and the mate is ready."
+      ]},
+      {"n": 10, "x": "Look at his last move. It often leaves the rank, opens the file, or moves the piece that guarded the mate: that move is the weakness you use.", "sub": [
+        "Taking on the far side is the test: take or not take?",
+        "A discovered attack often follows: the capture opens a line to your queen."
+      ]}
+    ]},
+    {"h": "The quiet trap and the mating net", "pts": [
+      {"n": 11, "x": "The trap is often quiet: the first move only threatens mate and is not a check. Look for the threat before the check.", "sub": [
+        "The net and the rank work together: the net takes the squares, the rank gives the mate.",
+        "The order is fixed: take the exits first, the rank last. Close two or three squares and the mate is ready.",
+        "A discovery helps: move one piece and the one behind attacks the rank.",
+        "The mate must be one move away; if it needs three checks, it is not a net.",
+        "His king must not be able to run: a king in the middle is not a net."
+      ]},
+      {"n": 12, "x": "An open centre is a tactical sign.", "sub": [
+        "Lines are open both ways, and loose pieces appear because nothing guards them.",
+        "Measure a move by how little he can repair: the stronger the move, the more damage.",
+        "Spot the moment, then spend your clock time on the calculation."
+      ]}
+    ]},
+    {"h": "Procedure", "pts": [
+      {"n": 13, "x": "How to play for the back rank:", "steps": [
+        "Note the open files and diagonals and where his king stands. Find the line (rank, file or diagonal) where it must stand, and his loose pieces and weak squares.",
+        "Find the squares his king needs or would use, his air square, and the square his last pawn move left.",
+        "See if his back rank is guarded: count his back-rank guards and the defenders of the air square.",
+        "Take or cover the squares his king can use, one move each, with a quiet move or a check, until every square on the line is covered.",
+        "Find the forcing move that removes a guard, see if a rook can use the hole, calculate the discovered line, and find the check that lands on the back rank.",
+        "Check his blocks and escape squares, drive him onto the line with check, and give the check on the back rank.",
+        "Mate along the line when he has no square and no block, or take the material behind it."
+      ]}
+    ]},
+    {"h": "When to look and practical tips", "pts": [
+      {"n": 14, "x": "Look at his first rank after every move, and at your own at the same time.", "sub": [
+        "When both kings are exposed, whoever moves first usually wins.",
+        "Every time his king castles, note its rank and the squares his own pawns took away. It is a permanent mate net waiting for one check.",
+        "Do not trade your last back-rank defender."
+      ]},
+      {"n": 15, "x": "The triggers:", "sub": [
+        "His king has castled and sits on the first rank behind three unmoved pawns that cannot move, with no air. Look at the back rank first.",
+        "His rook has left the first rank. Watch for it, then count the sacrifices there.",
+        "His h-pawn, g-pawn or another pawn has moved and opened his king. Look at the square that pawn left and ask what it weakened."
+      ]},
+      {"n": 16, "x": "Count before you start: the king's escape squares, the defenders of the air square and of his first rank, his blocks, and the guards of the entry square. The sacrifice only works if the guard is forced to take."},
+      {"n": 17, "x": "Prefer the queen-sacrifice version.", "sub": [
+        "Qd8+ is the most common winning move in club chess, and a simple count of defenders.",
+        "When you can give the queen (or win the rank with a sacrifice) for the mate, check that the pawn or piece that follows gives check.",
+        "If his rook on the eighth is pinned by your bishop, take the pinned guard. The sacrifice wins without counting: the mate is one move away."
+      ]},
+      {"n": 18, "x": "More tips:", "sub": [
+        "Close the exits, then use the rank. Take his escape square (a bishop can cut it, a knight or bishop can reach it, your queen can check from a distance), then check or mate on the rank.",
+        "Attack or take the piece that guards the mate. Look for it when his pieces are overloaded or his queen must defend the rank.",
+        "Find a rook or queen that can reach the first rank through a clear entry square: your rook reaching the back rank, or your bishop holding the diagonal for a diagonal corridor.",
+        "Corridors: look for a king with one line of escape, count the squares on it, and use the piece that covers all of them.",
+        "Discoveries: when a discovered attack is ready or a capture opens a line, check his queen's line after the capture."
+      ]},
+      {"n": 19, "x": "A mate threat is a forcing move and often wins a piece (win a piece and the game).", "sub": [
+        "Do not take a pawn when the mate is there.",
+        "It works best when his pieces are far away and the centre is open, so look at the open files and diagonals first."
+      ]}
+    ]},
+    {"h": "Limits", "pts": [
+      {"n": 20, "x": "One free square is enough to save him.", "sub": [
+        "A king with luft or one safe air square is not mated, and your sacrifice is a queen or piece for nothing.",
+        "The weakness is a target only when every escape is covered and the air square is not properly guarded. Make the air square safe for you first; otherwise look for another weakness.",
+        "A corridor with one open door is no corridor."
+      ]},
+      {"n": 21, "x": "Count his guards and blocks first.", "sub": [
+        "If his rook can stay on the rank, your check is met by a capture.",
+        "A missing pawn is no weakness while his rook still guards the rank. Look at the guards, not the hole.",
+        "If he can block the check or make air, or his pawns and pieces cover the file in the middlegame, the check is only a check.",
+        "A net that leaves the first rank guarded is only a threat (count his guards on the mate square). A threat he can meet lets him defend.",
+        "An open centre helps the side with more active pieces. Check who has the initiative before you attack."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U051.p1": [["king on eighth rank (your first), default after castling, most castle short", 1], ["own pawns/pieces box it; rook or queen (mates like rook) checks on rank; nowhere to go", 1], ["three pawns cage not shelter; common because king trusts pawns", 1], ["box three forms: three pawns; pawn rook queen; two pawns + square you control; any counts", 2], ["own piece wall: pawn h4, knight f6", 2], ["one piece on file enough; pawn can mate; no queen needed", 3], ["no air = mate waiting; count escape squares and rank guards", 3], ["every opening, weak early, not endgame only", 3], ["missing pawn does not fix; back rank stays target; open positions with loose pieces", 3], ["refs L62 L16 L35", "ref"]],
+    "U051.p2": [["corridor: line with locked doors; rank, file, diagonal", 4], ["back rank most common corridor; open file same; diagonal corridor mate", 4], ["wall can be attacker's pieces, no pawns", 4], ["rule for all lines stronger; naming it reminds to look at every line", 4], ["the lecture's game (source wording)", "ref"]],
+    "U051.p3": [["back rank, f7, long diagonal (diagonal of death) defaults accepted without thinking; many games end", 5], ["central queen move sets it up, queen to d5", 5], ["cheapest weakness to test, first and every move", 5], ["defending first rank awkward, no easy way", 5], ["watch own back rank", 5]],
+    "U051.p4": [["one piece guards entry; removal: sacrifice, deflect, overload, then check", 6], ["guard is target; hit it, net opens", 6], ["four ways: pin (bishop diagonal, rook cannot take on eighth; absolute pin on rank enough)", 7], ["deflect with sacrifice, cheaper than mate you cannot find", 7], ["interference", 7], ["drag king with check", 7], ["his rook must guard rank; leaves = open", 6], ["capture removes last guard, rook enters; first rank entry, count guards", 6], ["give material; rook for mate always good", 6], ["refs L73 L37 L75 L79 L38 L87", "ref"]],
+    "U051.p5": [["standard queen sac Qd8+ Rxd8 Rxd8 mate, pulls defender", 8], ["queen sac on rank draws king/guard, rook or pawn finishes", 8], ["rook checks, block, take, third piece mates", 8], ["two rooks and lifted rook: enter with piece he cannot take", 8], ["two rooks on rank permanent paralysis, heavy pieces never leave back", 8], ["refs L41 L38 L16 R26 L51", "ref"]],
+    "U051.p6": [["defence: luft h3/g3 or rook on back rank, early", 9], ["count luft before attack; count blocks, one block look another way", 9], ["air square not always safe, square pawn left, weak, attackable; check square not rank", 9], ["one piece on air square mate works; one defender enough to stop", 9], ["check takes air: first covers, second mates", 9], ["pawns must stay to keep cage; air delays mate one move", 9], ["pawn leaves hole; escape only while pawn stays; rook uses hole", 9], ["last square is the work; take it, mate ready", 9], ["refs L62 R23 L35", "ref"]],
+    "U051.p7": [["his last move leaves rank, opens file, moves guard: weakness you use", 10], ["taking on far side is the test", 10], ["discovered attack follows, capture opens line to queen", 10]],
+    "U051.p8": [["trap often quiet, threat not check; threat before check", 11], ["net and rank work together", 11], ["exits first, two or three squares, order fixed squares then rank", 11], ["discovery helps", 11], ["mate one move away; three checks not a net", 11], ["king must not run; king in middle not net", 11]],
+    "U051.p9": [["open centre tactical sign; lines both ways; loose pieces", 12], ["measure by how little he can repair", 12], ["detect moment, spend clock on calculation", 12]],
+    "U051.p10": [["step 1 lines, king, loose pieces, weak squares", 13]],
+    "U051.p11": [["step 2 king squares, air square, last pawn move square", 13]],
+    "U051.p12": [["step 3 count back-rank guards and air square defenders", 13]],
+    "U051.p13": [["step 4 cover squares one move each until line covered", 13]],
+    "U051.p14": [["step 5 forcing move removing guard, rook uses hole, discovered line, back-rank check", 13]],
+    "U051.p15": [["step 6 blocks, escapes, drive onto line, check on back rank", 13]],
+    "U051.p16": [["step 7 mate when no square no block, or material behind", 13]],
+    "U051.p17": [["look at his first rank every move and own", 14], ["both kings exposed, first to move wins", 14], ["when he castles note rank and squares pawns took; permanent net", 14], ["do not trade last back-rank defender", 14], ["refs L62 L35 L29", "ref"]],
+    "U051.p18": [["trigger: castled, three unmoved pawns, no air", 15], ["trigger: rook left first rank, count sacrifices", 15], ["trigger: h/g pawn moved, look at square left", 15]],
+    "U051.p19": [["count escapes, air defenders, first-rank defenders, blocks, entry guards", 16], ["sac works only if guard forced to take", 16], ["refs L19 L22", "ref"]],
+    "U051.p20": [["prefer queen sac; Qd8+ most common winning move in club chess, simple count", 17], ["giving queen/rank sac: check following pawn or piece gives check", 17], ["rook on eighth pinned by bishop: take pinned guard, wins without counting", 17], ["refs L75 L37 L30", "ref"]],
+    "U051.p21": [["close exits then rank: bishop cuts, knight/bishop reaches, queen checks from distance", 18]],
+    "U051.p22": [["attack/capture guard of mate; overloaded pieces or queen defends rank", 18], ["rook or queen reaching first rank via clear entry square; bishop for diagonal corridor", 18]],
+    "U051.p23": [["corridors: one line of escape, count squares, piece covering all", 18]],
+    "U051.p24": [["discoveries: check his queen's line after capture", 18]],
+    "U051.p25": [["mate threat forcing, wins piece and game", 19], ["do not take pawn when mate there", 19], ["best with pieces far and centre open; look at open lines first", 19]],
+    "U051.p26": [["one free square enough; luft or safe air not mated; sac for nothing", 20], ["target only when every escape covered and air not guarded; make air safe first or other weakness", 20], ["corridor with one open door not a corridor", 20], ["rook stays on rank: check met by capture", 21], ["missing pawn no weakness while rook guards; guards not hole", 21], ["block/air/cover file in middlegame: check only check; count blocks", 21], ["net leaving first rank guarded only threat; count guards; meetable threat lets him defend", 21], ["open centre helps more active side; check initiative", 21], ["refs L62 L34 R23", "ref"]]
+  }
+}

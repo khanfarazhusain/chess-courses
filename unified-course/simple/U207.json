@@ -1,0 +1,264 @@
+{
+ "id": "U207",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Transition is a decision",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **transition** is a decision.",
+      "Before you trade, name the ending you will reach and say who stands better in it.",
+      "Before a trade, look at the board with the pieces already gone.",
+      "If your opponent offers a trade, name the ending, then decide.",
+      "A trade you cannot explain is a trade you should not make."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Say what you gain by the trade in one sentence, or do not trade.",
+      "A good ending has three parts: the more active king, the sounder pawn structure, and the better piece activity.",
+      "Count all three: compare the two kings first, then the pawn structures, then the pieces.",
+      "The king's activity is decided before the endgame, by the side it is on.",
+      "A weakness grows as pieces come off."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "An isolated or doubled pawn is cheaper to attack in the endgame, because fewer pieces defend it.",
+      "Mark each weak pawn and name the piece that can attack it.",
+      "Count the attackable weaknesses before the pieces come off.",
+      "If you have an isolated pawn, keep the pieces on until you can fix it.",
+      "If you are better, trade the pieces that can still defend his weakness."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "If you are worse, trade the pieces that attack it.",
+      "A **passed pawn** also grows.",
+      "A pawn that is only an idea in the middlegame becomes a plan in the endgame.",
+      "Place your pieces for the next phase while the middlegame is still on.",
+      "The rook on the open file does not appear by itself."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Trade with a goal: to convert material, or to attack a fixed weakness.",
+      "Simplify because it is good, not because it is quiet.",
+      "Write the result of the ending you expect, and check it after the game.",
+      "A drawn ending is not a failure if the middlegame was lost.",
+      "Limit: simplification is not always progress."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "If your pawn structure is the worse one, the ending makes that weakness more important, not less.",
+      "The third lecture on transitions shows a player who traded queens with doubled pawns and lost a game that was even.",
+      "Read the structure before you read the material."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The outside passed pawn and the rooks",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Against an **outside passed pawn**, keep at least one rook on the board.",
+      "A rook behind the pawn stops it; two minor pieces usually cannot.",
+      "If your opponent has an outside passed pawn, keep your rooks.",
+      "The rook goes behind the pawn, on either side of the board.",
+      "A minor piece in front of a pawn is a blocker, not a defender."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Compare the ending, not the middlegame.",
+      "A rook for two pieces is a different game, and the pawns count more in it.",
+      "Judge a trade by the position after it, not by the pieces you give away.",
+      "If you are offered a trade of rooks, check the pawn ending first.",
+      "If your pawn structure is worse, keep the heavy pieces on."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Every trade makes the better structure worth more.",
+      "A weakness is a weakness only if a piece can attack it; name that piece before you call the pawn weak.",
+      "An outside passed pawn pulls the defending king away, and the other wing then falls.",
+      "If you have the outside pawn, trade minor pieces and march the king.",
+      "Trade short-range pieces and keep long-range ones when a pawn runs."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Find the passed pawn and ask which piece can go behind it.",
+      "Mark the squares the pawn must cross, and the piece that covers each.",
+      "If you are the defender, count the pieces that can still hold it, and count the moves the defender needs, not the pieces he has.",
+      "A bishop is tied to one colour for the whole game: check the colour of the squares your bishop can reach before you rely on it.",
+      "If your bishop is on the wrong colour for his pawn, get the rook instead."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: keeping the rooks is not always right.",
+      "A rook ending with a passive rook is worse than a pawn ending you can hold, and the transcript shows a case where a player kept a rook and lost anyway.",
+      "The rule is about the pawn: if the rook can reach the pawn, keep it; if it cannot, the trade may save you."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Paying a pawn for safety",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A pawn is a fair price for safety.",
+      "If the attack on your king is dangerous, give the pawn and enter an endgame with active pieces.",
+      "What you buy with the pawn is the end of the attack; that is the whole point of the trade.",
+      "The pawn you give is worth less than the attack you stop.",
+      "If your king is open and the queens are on, look for the simplifying trade."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Price the trade by activity.",
+      "An active rook and an active king can be worth a pawn, and the pawn can be won back later.",
+      "Two active rooks beat an extra pawn that cannot move.",
+      "If you are a pawn down with active rooks, do not panic.",
+      "Give the pawn only if you can see the resulting position: the active rook, the active king, or the weak pawn you will attack."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Count the material you will lose and the activity you will gain.",
+      "Check the pawns: can you win one back, or attack a fixed pawn?",
+      "Count only the pawns that can be defended later.",
+      "If you must choose between material and activity, count the pawn moves.",
+      "Keeping the queens on is the other choice."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "It suits the side with the safer king and the better structure.",
+      "If your opponent refuses the trade, his attack must be real, or he is worse.",
+      "A king that is safe in the endgame was unsafe in the middlegame.",
+      "Both choices need an evaluation, not a habit.",
+      "Say what you gain and what you pay before you move: decide with one sentence, and write it down after the game."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Ask if the attack on your king can be stopped with the pieces you have; if not, look for the trade that removes his best attacking piece.",
+      "Limit: paying a pawn for safety fails when the new endgame is not safe.",
+      "If your king is still exposed, or your rook still passive, the trade only changed the phase.",
+      "The transcript's own example was checked with an engine, and the sacrifice held because the rooks became active at once.",
+      "Without that activity, the extra pawn decides."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Know the result before you trade",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Know the result of the ending before you enter it.",
+      "A trade into a lost ending is a lost game, whatever the middlegame said.",
+      "Name the material of the ending and its known result.",
+      "A trade is good only if you know the result.",
+      "If you can choose the ending, take the one whose result you know."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**Opposite-coloured bishops** draw many positions, but not all of them.",
+      "Two passed pawns on opposite wings beat the drawing tendency.",
+      "Opposite bishops draw when the pawns are blocked and few.",
+      "If he offers opposite bishops with two passed pawns, count his wings first.",
+      "Check the exceptions: passed pawns, the colour of the bishops, the pawn count on each wing."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Stretch the defender.",
+      "Make one piece cover two wings, and one of the pawns must go.",
+      "Two wings and one piece: the piece loses.",
+      "Count the squares the defender must cover with each piece.",
+      "A bishop covers one colour only."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "A rook's pawn queens on a fixed colour, so a bishop of the other colour can never touch that square.",
+      "A bishop of the wrong colour cannot hold a rook's pawn.",
+      "If your bishop never reaches his queening square, change the trade.",
+      "An engine shows afterwards whether the trade was right.",
+      "Use that check to repair your rule, not to replace it."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "After the game, check the transition with an engine and write the correction on your card.",
+      "Be greedy in the transition.",
+      "Aim for a winning ending, not for an equal one.",
+      "If the result is not clear, keep the position as it is and improve.",
+      "Improve one piece before you commit."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Limit: knowing the result is not the same as knowing the position.",
+      "Opposite bishops draw in the first example below, and lose in the second, and the difference is two pawns on two wings.",
+      "A player who remembers only \"opposite bishops draw\" will walk into the second example and call it unlucky.",
+      "Learn the exception with the rule."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

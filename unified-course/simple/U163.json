@@ -1,0 +1,76 @@
+{
+ "id": "U163",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Recapture toward the centre",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "When two pawns can recapture, take **toward the centre** — with the pawn closer to the middle files (d- and e-files) — not away; this is the default answer to \"which pawn takes back\".",
+      "The centre is the hill on the battlefield: control it and you reach every part of the board in fewer moves.",
+      "Pawns are your cheapest and most permanent force, so recapturing away from the centre means fewer pawns near the middle."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "E.g. taking with the f-pawn instead of the h-pawn hands the e4 square to the opponent permanently and leaves you with two pawns on central files against four, so the opponent eventually rolls you over in the centre.",
+      "Taking toward the centre also enriches your pawn mass instead of thinning it — the same reasoning as pawn islands.",
+      "Second benefit: recapturing can open a file for a rook (the h-file after hxg3, or the f-file after fxe3 if you are already castled)."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Limit: if recapturing away from the centre opens a file toward the enemy king and you can use it immediately (typically you are castled and the open file points at the opponent), the open file can outweigh the structure.",
+      "Limit: there is no choice when only one pawn can take."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: 10.bxc3 keeps the bishop",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "9...Bxc3 must be answered with 10.bxc3, not 10.Qxc3.",
+      "10.Qxc3 loses the bishop to 10...Ne4: the tactic does not work and Black gets a small edge.",
+      "10.bxc3 is the only move that keeps the bishop; it keeps the dark-square bishop and reinforces the centre, at the cost of doubled c-pawns.",
+      "13...g5 tries to close the position, and 15.f4 opens it again for the bishop.",
+      "17.fxg5 hxg5 leaves the knight on h7 defended only by the king."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "18.Nxe4 wins: 18...f5 19.Nd2 puts queen and knight on a skewer.",
+      "37.Qc3+ and 38.Bxb8 win the rook, and 46.Rfxf5 is mate.",
+      "Procedure: count the pieces before you recapture; take with the pawn that keeps your bishop.",
+      "Accept the doubled pawns as the price; open the position for the bishop with a pawn break.",
+      "Attack the piece that has only the king as a defender."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Use it when a bishop trade would leave you without your best piece.",
+      "Use it when the doubled pawn still guards the centre.",
+      "Use it when his king is the only defender of a knight.",
+      "Limit: the pawn recapture is wrong if the doubled pawns become the target.",
+      "If his rooks can reach the c-file and your bishop has no diagonal, bxc3 gives him a weakness and no compensation."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,196 @@
+{
+ "id": "U114",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Key rules: bishops, colour complexes and what follows",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A bishop without a counterpart dominates its colour and is a long-term weapon.",
+      "A bishop trade can buy a **colour complex**: do not give up the bishop that covers your king or its weak squares.",
+      "A **double fianchetto** with g6 leaves the dark squares weak; weak light squares follow a light-bishop trade.",
+      "Do not play...Bg4 while f7 needs a defender.",
+      "Trade the opponent's bishop that guards his weak squares, while a bad enemy bishop is a target you keep bad."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A quiet setup still needs the centre, and...g6 near your king needs care.",
+      "Keep pawns flexible until the king is safe.",
+      "One open diagonal can decide a game and an open file is worth more than a pawn.",
+      "Forcing moves without a plan help the opponent: understand a move before you memorize it.",
+      "In the ending keep an **entry square** for the king; a passed pawn on the seventh rank wins, and mate on e8 ends a game quickly."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Morphy against...e6 and...g6: weak dark squares",
+   "pts": [
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**1.e4 e6 2.d4 g6 3.Bd3 Bg7 4.Be3 c5 5.c3 cxd4 6.cxd4 Nc6** gave Black the dark squares and a slow game.",
+      "**7.Ne2 Nge7 8.0-0 0-0 9.Nbc3 d5 10.e5 f6 11.f4** kept the centre closed.",
+      "White missed **10.dxc5** (dxc5 hits b2 and the dark squares; Morphy's c3 was a let-off and engines give dxc5 as the punishment).",
+      "After 10...Bxb2 11.Nd2 the dark bishop goes and Black has no defender of the dark squares.",
+      "**12...fxe5 13.fxe5 a6 14.Qd2 Nb4 15.Bg5 Nxd3 16.Qxd3** left White the dark-square pressure (Nf5 is a strong knight here)."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**17.Qh3 Qe8 18.Ng3 Rc8 19.Rxf8+ Qxf8 20.Rf1 Qe8** and 21.Qh4, 22.Bf6, 23.Rxg7 broke through; Rxg7 removed the last guard.",
+      "**27.Qh6 Kh8 28.Rxg7 and 30.Qxg7+ 31.Bxg7+** traded into a king and pawn ending, where 36.a3 kept the king's road open until 39.Kxb3.",
+      "**Method**: when he plays...g6 take on c5 with the pawn when the bishop can take back, trading the dark bishop on b2 that guards his dark squares."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Keep the centre closed when you have the space and, when he blocks the centre, push on the side where you have more pawns (the kingside).",
+      "Take on f8 to remove a defender.",
+      "In a king and pawn ending keep the road open.",
+      "The game still shows the cost of a king with weak dark squares."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The panic move...g6 in a quiet setup",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**1.d4 d5 2.e3 e6 3.Bd3 c6 4.Nf3 Bd6 5.Nbd2 f5** is a quiet setup that still controls the central squares (build the centre with d4, e3 and Bd3).",
+      "**6.c4 Qf6 7.b3 Nh6 8.Bb2 0-0 9.Qc2 Nd7 10.h3 g6** was the panic move, leaving the dark squares open after 11.0-0-0 e5 12.dxe5 Nxe5 13.cxd5.",
+      "**13...cxd5 14.Nc4 dxc4 15.Bxc4+ Nhf7 16.Rxd6** gave the piece back with the attack, the knight sacrifice on c4 opening the c4 bishop."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**18...Be6 19.Rd7** (the key move against passive rooks) Bxd7 20.Nxd7 Rfc8 21.Qc3 Rxc4 22.bxc4 left the king without defenders.",
+      "**22.Nd6, 23.Qh8+** (winning the rook) Kf7 24.Ne5+ Ke6 25.Qxa8 ended it.",
+      "**Method**: do not play...g6 when the dark squares are your defence.",
+      "When his king castled short look at the dark squares.",
+      "Open the queenside with c4 and cxd5 and open the diagonal of the b2 bishop."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Put the rook on d7 and finish with the queen on h8 when he has no defenders.",
+      "**Limit**: the opening was reasonable until...g6; Black could have played...Qe7 instead; the dark squares were the whole difference."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "King's Gambit: 7...Bxh4+ gives away the dark bishop",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5 d6 6.Nxg4 Be7** is the King's Gambit.",
+      "**7...Bxh4+** gave the dark-square bishop for a pawn when Black already had dark squares open near the king.",
+      "Giving up a bishop without a counterpart leaves you weak on that colour for the rest of the game.",
+      "**8.Nf2 Bxf2+ 9.Kxf2 Nf6 10.Nc3 Qe7 11.Bxf4** left White the bishop pair and the open f-file.",
+      "**11...Nxe4+** gave up a developed piece with the king still on e8."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**13.Bb5+ Kf8 14.Bh6+ Kg8 15.Rh5** (covering h4 and hitting g5) Bf5 16.Qd2 Bg6 17.Re1 Qg4 18.Re8# finished.",
+      "**Method**: with your king on e8 keep the bishop on f8 and do not take on h4 with it.",
+      "Keep the dark bishop if your pawns are on dark squares.",
+      "Take a knight on e4 only if the queen is safe, and meet...Nxe4 with Qh5 and Bb5+.",
+      "Cover h4 before you allow...Qh4+."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "With the bishop pair open the centre.",
+      "Use the open h-file and e-file for the rooks and mate on e8 with the bishop on h6.",
+      "**Limit**: Black was lost anyway after 7...Bxh4+ because of the dark squares; White had only a small edge earlier after...Nf6; the bishop trade was the decisive fault."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "King's Gambit with...Bc5 and...Bg4: the light bishop on c4",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**1.e4 e5 2.f4 Bc5 3.Nf3 d6 4.c3 Bg4** brings the bishop out early.",
+      "**5.Bc4 Nf6** (the mistake: 5...Nc6 held f7 and kept the bishop pair).",
+      "**6.fxe5 Bxf3 7.Qxf3 dxe5** lost the bishop for a knight and gave White the c4 bishop without a counterpart.",
+      "With the queen on f3, e6 and f7 were weak, and **17.d4** opened the centre and the c-file.",
+      "**22.exf5 Rxf5 23.Nb6+ cxb6 24.Be6** pinned the queen on d7, and 28.Bxd7+ Rxd7 29.d5 Nc6 30.dxc6 Rxe3 31.cxd7+ Kb8 32.Rxc7 ended it."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**Method**: do not play...Bg4 before the knight is on c6, and hold f7 with...Nc6, not...Nf6.",
+      "Keep the bishop pair, and the light bishop when your pawns are on dark squares.",
+      "Keep your c4 bishop; play d4 to open the centre.",
+      "Use the pin on d7 with the bishop on e6; push a passed pawn to the seventh rank.",
+      "**Limit**: 4...Bg4 looked active and was a liability, and White may simply be winning after 7.Qxf3; the fault was serious, not small."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A reversed Nimzo-Indian: castle, wait and buy the dark squares",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**1.e4 c5 2.Nc3 e6 3.Nf3 d5 4.Bb5+** is a **reversed Nimzo-Indian** with a tempo for White; the check provokes a weakness.",
+      "White should **castle first** and wait for...d4, then take on c6 to fix the pawns and grip the dark squares.",
+      "Give up the bishop pair for the dark squares and keep the c8 bishop bad and out of the game."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "In the game **5.exd5 exd5 6.d4** was too forcing with no plan: the c8 bishop then had a future, the knight came to d4 with tempo on the queen, the position after the opening was passive for White and pleasant for Black, and forcing moves then won material for Black.",
+      "**Method**: castle before you open the centre and wait for...d4 before Bxc6+.",
+      "With the bishop pair keep the dark squares.",
+      "Do not play forcing moves without a plan; know the idea of a line, not only the move."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Limit**: the game was a painful loss and the plan came later from study; taking on c6 at once is worse, so the move order matters."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

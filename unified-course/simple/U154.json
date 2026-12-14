@@ -1,0 +1,199 @@
+{
+ "id": "U154",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Prophylaxis: ask what he would play with two moves in a row",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Ask what he would play with two moves in a row; the answer is his **plan**, and it names the move you must consider before your own.",
+      "Ask one question per turn, before your own idea: what is he trying to do, and can I make it cost him a **tempo**?",
+      "The best preventive move also improves a piece: rook to the file he wants, king off the diagonal he needs, bishop to a better square that happens to cover his break."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Choose the preventive move that is also a developing or improving move; those moves win games without a tactic.",
+      "Stop the **pawn break** first, not the piece manoeuvre: his lever (...f5,...c5,...b5) changes the position for good, a knight tour does not.",
+      "Freeze his wing with a pawn: a4/h4 (a5/h5 for Black) stops...b5 or...g5 before it starts; it is worth more than a piece manoeuvre because the wing stays closed.",
+      "Against a wing attack, the **prophylaxis** is usually a central break, not a defender on the wing."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Overprotect** the key point: a second defender on e4 or d5 frees a piece from guard duty so it can attack elsewhere.",
+      "Prevent the **pin** before it arrives: h3 or a3 is justified only when his bishop really wants that square, not as a habit.",
+      "Prophylaxis must be real: spend the tempo only if his idea is playable within one or two moves; defending against a plan he cannot execute is wasted."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "After your own pawn move, re-check what it stopped covering: the prophylactic push often creates the **hole** it was meant to prevent.",
+      "Prophylaxis is not retreat: it keeps your own plan alive while removing his; a passive shuffle that only defends is a bad move with a good name.",
+      "In the endgame, prophylaxis means stopping his passer first, then his king route, in that order."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Limit: prophylaxis loses to speed. When you hold a lead that decays — three tempos, his king uncastled, an open file he cannot close — one slow preventive move hands the initiative back, and his threat was never going to be played.",
+      "It also loses when he has no plan at all: stop guarding a ghost and improve a piece."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Prophylaxis against pins: the safety move before the attack",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A **pin** against you is a resource for him; remove it before you attack.",
+      "Prophylaxis here means a **safety move** first: the move takes the danger out of the position.",
+      "Often the move is a king move: one step and the pin is no longer absolute.",
+      "The attack is then safe: your combination works without a reply.",
+      "This is part of tactical planning: it makes your own tactics effective."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "It costs one tempo, and that tempo is the difference between a win and a loss.",
+      "The same idea applies to your opponent: pin him before the combination, not during it.",
+      "Tip: before you attack, take your king off his lines; one king step can end an absolute pin; spend one tempo on safety, then attack.",
+      "Procedure: find every line between his pieces and your king; note the piece that is pinned; play the move that ends the pin; attack when nothing can be pinned."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use it when your king is on the same line as his bishop — move it; when your rook is pinned, unpin it first; when the attack is close, spend one move on safety; when he is pinned, do not let him escape.",
+      "Limit: prophylaxis for its own sake wastes moves; make the safety move only when a real tactic is coming."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Leave the pawn under attack and lift the rook",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A pawn left under attack is worth more than a pawn taken, because every piece that defends it is a piece that cannot defend his king.",
+      "The pawn on d5 is a **shield**, not a target: Black keeps it there so the c3 pawn stays fixed and the d4 knight has no square to go to.",
+      "Use it: count the defenders of the pawn you can attack; with three attackers, take the pawn only when the recapture leaves him a worse pawn structure.",
+      "Before you commit to a capture, ask which of his pieces will be free to move afterwards."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The real plan is a **rook lift**:...Re4 and then...Re3; a rook on the third rank attacks the pawns from the side while the file stays closed.",
+      "Lift a rook to the third rank when the files are closed and the pawns are on the fourth rank, since that is where the loose pawns are.",
+      "The bishop on c5 fixes the knight on d4, so the knight is a defender that cannot move, not a piece that can attack; leave a pinned, defending knight where it is — a tied piece is doing your work for you."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The combination comes when he commits, and it is two moves long:...Re2+ drives the king to h1 and...Qe6 hits the knight and the rook together.",
+      "The queen is given for the rook at the end, and after 31...Qxf7 32.Qxe2 Kxh6 Black is a piece up with no counterplay left.",
+      "Limit: keeping the tension is wrong when the pawn can be taken with check or when the capture opens a file for your own attack; then the pawn is the attack, and refusing it lets him consolidate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "His counterplay is his plan coming to life",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The first killer of a plan is the opponent's **counterplay**, because his counterplay is his own plan coming to life.",
+      "A plan that is too forceful gives him the advantages: forcing moves open squares, and the opened squares are his.",
+      "A missed forcing move changes the position, so checks, captures and mate threats are checked on every move, not only when the plan ends."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "The last move you played can make the weakness he needs, so look at the square it left before you look at your plan: the square your last move left empty or weak.",
+      "When your last move took a defender away from the king, look for his checks before you continue.",
+      "A plan of more than three moves becomes more fragile as the position changes: flexibility holds and stubbornness collapses; write a new plan when the structure changes; when your plan needs four moves, cut it to two."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Plans are not equal in value: a pawn won in five moves does not pay for a king mated in three; compare the value of the two plans — mate beats material, and a slow pawn beats nothing.",
+      "When his plan threatens mate, defend first and count material after; when he can win a pawn slowly, ask what your pieces do in the same four moves.",
+      "Procedure: list his forcing moves before you choose your own; spend one move on slowing his plan when his plan is faster; drop your plan and defend when you cannot hold both."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "In the game,...c4 and...Nb3 took five moves to win a pawn on a4; the attack on the king needed three; 15...h5 was the missed chance: it stops Ng3 and keeps the position level.",
+      "A **deflection** that pulls one defender off the mating square ends a plan; when his pieces stand near your king, count his checks before you count material.",
+      "Limit: this advice fails when his counterplay is one threat that you can meet; then the slow plan is safe, and the pawn you win is real."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Count his threats, not his intentions: a plan that cannot be executed is not a plan."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Prophylaxis is a choice",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Prophylaxis is a choice: find the move he wants and take it away; list his forcing moves, then find the single move that kills most of them.",
+      "Cover the square before the knight arrives.",
+      "Fix his pawns before castling long.",
+      "Check the square your piece will leave, before you move it.",
+      "The quiet king move is often the killer: put the king where the checks are not."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The second prophylactic move is the one that wins.",
+      "Leave the rook on the square the knight wants, not the square that looks safe.",
+      "Keep the pawn that points at his king; it is the storm's ignition.",
+      "Limit: prophylaxis without a horror story is a wasted move; 26.Rh2 was the same idea on the wrong square and it lost outright, and 18.Ka1 is only good because 18.Nd4 really did lose a piece.",
+      "Check the story before you pay for it."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,585 @@
+{
+ "id": "U025",
+ "secs": [
+  {
+   "h": "What a forcing move is, and the order to look at them",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Forcing moves: he must answer them first. Only three kinds: check, capture, threat.",
+     "sub": [
+      "A threat counts if ignoring it loses material or mates. \"Major threats\" is wider than attacks: mate in one or two, or a queen attack (she must move, often losing a square or tempo).",
+      "Forcing limits his replies. A quiet move leaves him free to be resourceful; that freedom is the risk.",
+      "Forcing is about the reply. A check giving him his only escape square is weaker than a quiet threat; a capture opening a file for his rook spends its tempo."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "The check is strongest: nothing cuts his replies more.",
+     "sub": [
+      "Count his three legal replies first: king moves, block, or take the checker.",
+      "If more than one is playable, the check is a question; look elsewhere.",
+      "A double check cannot be blocked or taken: the king must move. When a check can be blocked or taken, look for one.",
+      "Of two checks one square apart, prefer the one leaving fewer legal replies. Count; do not trust the more violent one."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "Captures and threats come next.",
+     "sub": [
+      "A capture wins material if ignored and changes the squares his pieces control.",
+      "It forces only when the recapture is bad: count the material after the recapture, not what the capture wins.",
+      "Capture or check? Compare his legal replies after each, not the material.",
+      "A threat forces when every reply loses the same amount. With one good answer it is a question.",
+      "A mate threat ranks with captures and limits him more than a fork. One known order: checks, mate threats, captures, other threats.",
+      "A plain fork in a quiet position often wastes time (many answers). Ask if a mate threat does more."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "Survey his faults first: they show which forcing moves are worth the time.",
+     "sub": [
+      "Checks, queen attacks and captures cover most winning moves.",
+      "Split pawns: the gaps are attacking squares. Structure shows where to attack; split pawns leave more squares than a chain.",
+      "Loose or central queen: look for a rook move that hits her. Attack the queen before the king when the king is safe.",
+      "Pick the forcing move that removes a guard or takes a square. A piece guards two squares: attack both (deflection then fork is one combination).",
+      "Your own pin is a downside: check what your move unguards; do not push a pinned pawn without reason.",
+      "Count his checks and defensive moves before you commit: he must have no time to repair."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "How to list and choose:",
+     "steps": [
+      "Before any quiet move, write down all your checks, even foolish, outrageous ones (it trains your eye).",
+      "Then list captures, then threats. An unlisted check is a move never considered; the list takes under a minute.",
+      "Play from the list, not from the first pattern you saw.",
+      "Play out each forcing line, counting his replies. Before the second forcing move, count material and replies at the end; worse than now: stop.",
+      "If a line needs one more move, name the quiet move that supplies it.",
+      "Checks gone: captures, then threats. Nothing forcing wins: improve your worst piece.",
+      "A win is a win: take the shortest, not the prettiest. Say the threat in one sentence: mate in one, mate in two, or the queen."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "The order is a guide, not a law.",
+     "sub": [
+      "It spends time well: a filter, not a proof or the whole search.",
+      "A quiet move can win when every check fails. When the forcing moves are empty, look again.",
+      "A long list costs time: keep it short in a fast game.",
+      "In one game a capture-check makes the queen take, and the next check leaves one legal reply, 32.Ke2, into the square the queen left."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Forcing is not sound: the count, the quiet move and the cost",
+   "pts": [
+    {
+     "n": 7,
+     "x": "Legal is not sound, and forcing is not sound.",
+     "sub": [
+      "The rules make a move a candidate. Soundness is a separate test.",
+      "A forcing move narrows his replies but makes none of them bad.",
+      "Check his most forcing answer before the likely one.",
+      "Before a check, ask what his reply captures and how the board looks. A check is a move, not an argument."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "A working tactic ends in a count: material or mate. Without one it is a hope.",
+     "sub": [
+      "Count even for a familiar pattern: the pattern names the candidate, the count proves it.",
+      "A level count means a trade: judge the position it leaves."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "The quiet move is a candidate too, often the missing piece.",
+     "sub": [
+      "It can be the tactic: it takes a defender or a square, cages the king, or prepares the winning check.",
+      "A quiet move taking the king's squares is a forcing idea. Forcing and strong are different measures.",
+      "When every forcing move fails, look for the quiet move before you drop the idea."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "A forcing move has a cost.",
+     "sub": [
+      "It releases tension and can help him finish developing.",
+      "A trade can give him the bishop pair: do not trade bishop for knight without reason, or when it helps his pair.",
+      "Awareness is not a move: calculate forcing moves to know the position, but you need not play them.",
+      "Ask what each gives him. A better position for him: keep it in reserve and improve your worst piece."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Keep the tension until he makes a real weakness.",
+     "sub": [
+      "He is sound: improve your pieces. Tense: let him move first. Short of time: keep the tension.",
+      "Forcing moves are for his mistake: strike at a real weakness.",
+      "Small trades usually end in a draw. Patience needs a plan: say what you do while you wait.",
+      "If his position improves each move, force now, even at a cost."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "Build first; combine last.",
+     "sub": [
+      "Calculation is a tool, not the whole game.",
+      "Better position: improve a piece rather than force. Level position: the slow improving move is often strongest.",
+      "Seeking a combination every move stops building; over-forcing a quiet position gives him targets.",
+      "Climb first; the knockout comes when the advantage exists."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "Match play to your state and the score.",
+     "sub": [
+      "Tired: solid pawn-based openings, simple structure. Sharp: open, tactical positions.",
+      "Winning: keep it simple, no risk for beauty. Losing: make it complex so he must calculate."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Test honestly, both ways, in the position in front of you.",
+     "sub": [
+      "In one game a bishop move wins by dragging the queen off the blockade of the e6 pawn.",
+      "The same bishop on a3 without that pawn is a bad square and a lost tempo. The reason transfers, the square does not."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sacrifice with a job",
+   "pts": [
+    {
+     "n": 15,
+     "x": "Forcing moves and sacrifices are the usual pair in combinations.",
+     "sub": [
+      "A forcing sacrifice costs him a move while your other pieces go to work. Without it the attack is slow and he brings a defender to the key square.",
+      "A sacrifice needs a job: open a line, remove a guard or take a square. Flash wins nothing; no job means a blunder. Ask what it opens.",
+      "A pawn is often enough, opening a line for the heavy pieces. Pawn blocks your bishop: give it. h-file closed: open it by sacrifice. Two rooks can join: one may be given.",
+      "If it works only when he blunders, it is no combination: check his best reply first."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "How to sacrifice:",
+     "steps": [
+      "Find the square where his king is weakest.",
+      "Name its guard and the line you must open.",
+      "Give the cheapest piece that opens it with a threat.",
+      "Go on with checks to mate: every following move a check. Count them after the sacrifice.",
+      "The last move is often quiet: mate after the checks took every square. Checks run out: look for the quiet mate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A check as preparation",
+   "pts": [
+    {
+     "n": 17,
+     "x": "A check can be a preparation: its value is the square the king goes to.",
+     "sub": [
+      "In one game three checks were listed; two gave nothing and were dropped at once.",
+      "The queen check on c2 forced the king to a1: a corner, one file, one rank, few exits.",
+      "Now the rook capture on a3 was check. The pawn had to take, opening the a-file (a forced capture opens a line), and the queen mated on a2.",
+      "The first check made the sacrifice possible.",
+      "A corner check can also give the king a safe square, and then the sacrifice loses. Here it was forced mate."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "How to use a preparing check:",
+     "steps": [
+      "Name the king's square after every check.",
+      "Find the forcing move the new square allows; count his replies.",
+      "Mate on the opened line (king on one square: mate there).",
+      "Compare with the other checks."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Each forcing move must be the best one",
+   "pts": [
+    {
+     "n": 19,
+     "x": "In one game forcing moves won two rooks for the queen.",
+     "sub": [
+      "9.Nxe4 was a mistake; 9.Qb3 kept a small edge.",
+      "9...dxe4 10.Rxc7 Bc8 11.Bb5 pressed d7; Black was uncomfortable. 11...exf3 was inaccurate; 11...Qd8 broke the pin and hit the rook, Black the exchange up.",
+      "12.Qxf3 hit the rook; 12...Qd6 was the big mistake (12...Qd8 held).",
+      "13.Qc6 forces: the queen hits a8 and d7. Use it when his queen can be pinned on the seventh.",
+      "13...Qb4 14.Qxa8 Ba6 hits queen and bishop. 15.Qxf8+ Nxf8: two rooks for the queen, solid, and worth more here."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "The finish, and the limit.",
+     "sub": [
+      "Take on f8, not a7: 18.Qxf8+ beat 18.Qxa7, which allows 18...Qxb5.",
+      "Then Bxa6 Rxa7 Bc4 and h4 win.",
+      "Keep the rook on the seventh and the bishop pair on the long diagonal; push the passer when his pieces are tied and his king is far. Black resigned when it reached e6.",
+      "Check your forcing moves before a quiet one.",
+      "Each forcing move must be the best one. If the queen takes the second rook on a7, his queen reaches b5 with mate threats and the game turns."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U025.p1": [
+   [
+    "forcing = must be answered first; only check, capture, threat",
+    1
+   ],
+   [
+    "major threats wider than attacks: mate in one/two, queen attack (loses square/tempo)",
+    1
+   ],
+   [
+    "forcing limits replies; quiet move leaves him resourceful, freedom is risk",
+    1
+   ],
+   [
+    "check strongest, nothing cuts replies more",
+    2
+   ],
+   [
+    "three legal replies to check; count before calling good",
+    2
+   ],
+   [
+    "more than one playable: question, forcing move elsewhere",
+    2
+   ],
+   [
+    "double check: no block/take, king must move; look for it when check blockable",
+    2
+   ],
+   [
+    "capture second: wins material if ignored, changes controlled squares",
+    3
+   ],
+   [
+    "capture forcing only if recapture bad; count material after recapture",
+    3
+   ],
+   [
+    "threat forcing when every reply loses same; one good answer = question",
+    3
+   ],
+   [
+    "mate threat ranks with captures, limits more than fork; order checks, mate threats, captures, other threats",
+    3
+   ],
+   [
+    "named author/column for that order",
+    "ref"
+   ],
+   [
+    "plain fork in quiet position wastes time; ask if mate threat does more",
+    3
+   ],
+   [
+    "list checks first, write all, even foolish/outrageous; trains eye",
+    5
+   ],
+   [
+    "then captures then threats; play from list not first pattern; unlisted check never considered; under a minute",
+    5
+   ],
+   [
+    "list shorter than position: checks, queen attacks, captures cover most wins",
+    4
+   ],
+   [
+    "survey first: his faults tell which forcing moves worth time",
+    4
+   ],
+   [
+    "split pawns: gaps are attacking squares; structure shows where attack goes",
+    4
+   ],
+   [
+    "loose/central queen: rook move hits her; queen before king when king safe",
+    4
+   ],
+   [
+    "forcing move removing a guard or taking a square; piece guards two squares: deflection then fork",
+    4
+   ],
+   [
+    "own pin downside: check what you unguard, no pinned pawn push",
+    4
+   ],
+   [
+    "defender no time to repair: count his checks and defensive moves",
+    4
+   ],
+   [
+    "two checks one square apart: fewer legal replies, not more violent",
+    2
+   ],
+   [
+    "capture vs check: compare legal replies, not material",
+    3
+   ],
+   [
+    "play each line, count replies; before second forcing move count end material/replies, worse: stop",
+    5
+   ],
+   [
+    "line needs one more move: name the quiet move",
+    5
+   ],
+   [
+    "checks run out: captures, threats; nothing wins: improve worst piece",
+    5
+   ],
+   [
+    "win is a win: shortest win not beautiful; threat in one sentence",
+    5
+   ],
+   [
+    "watch clock; short list in fast game",
+    6
+   ],
+   [
+    "order is guide, not proof or law; filter not whole search",
+    6
+   ],
+   [
+    "quiet move can win when checks fail; leave list and look again",
+    6
+   ],
+   [
+    "forcing is property of reply: check to only escape square weaker than quiet threat; capture opening file spends tempo",
+    1
+   ],
+   [
+    "second game: capture-check makes queen take, next check one reply 32.Ke2 into vacated square",
+    6
+   ]
+  ],
+  "U025.p2": [
+   [
+    "legality is the floor; soundness separate test",
+    7
+   ],
+   [
+    "forcing is not sound; narrows replies without making them bad",
+    7
+   ],
+   [
+    "one reply matters: most forcing answer before likely one",
+    7
+   ],
+   [
+    "before check: what reply captures, board after; check is a move not argument",
+    7
+   ],
+   [
+    "working tactic has a count; without it hope",
+    8
+   ],
+   [
+    "familiar pattern still count; pattern names candidate, count proves",
+    8
+   ],
+   [
+    "level count = trade judged by position",
+    8
+   ],
+   [
+    "quiet move a candidate, missing ingredient: takes defender/square, cages king, prepares check",
+    9
+   ],
+   [
+    "quiet move taking king's squares is forcing idea; forcing and strong differ",
+    9
+   ],
+   [
+    "every forcing move fails: look for quiet move before giving up",
+    9
+   ],
+   [
+    "forcing move cost: releases tension, helps him develop",
+    10
+   ],
+   [
+    "trade can give bishop pair; no B for N without reason or when it helps his pair",
+    10
+   ],
+   [
+    "awareness is not a move; calculate but need not play; list, ask what each gives; reserve and improve worst piece",
+    10
+   ],
+   [
+    "keep tension when no weakness; sound: improve; tense: let him move; short of time: keep",
+    11
+   ],
+   [
+    "forcing moves for moment of mistake; strike at real weakness",
+    11
+   ],
+   [
+    "small trades usually draw; patience needs a plan, say it",
+    11
+   ],
+   [
+    "calculation is tool; build first, combination last; better position improve piece",
+    12
+   ],
+   [
+    "match opening to state: tired solid pawn systems; sharp open tactical",
+    13
+   ],
+   [
+    "winning simple no risk for beauty; losing complex",
+    13
+   ],
+   [
+    "test honest both ways in this position",
+    14
+   ],
+   [
+    "bishop move wins: queen dragged off blockade of e6; same bishop a3 without pawn bad square, lost tempo; reason transfers not square",
+    14
+   ],
+   [
+    "the lecture's example",
+    "ref"
+   ],
+   [
+    "waiting limit: his position improves each move -> force even at cost",
+    11
+   ],
+   [
+    "combination every move stops building; over-forcing gives targets",
+    12
+   ],
+   [
+    "climb first, knockout when advantage; level position slow move often strongest",
+    12
+   ]
+  ],
+  "U025.p3": [
+   [
+    "forcing moves and sacrifices common pair",
+    15
+   ],
+   [
+    "sacrifice that forces costs him a move while pieces work",
+    15
+   ],
+   [
+    "without it attack slow, defender reaches key square",
+    15
+   ],
+   [
+    "sacrifice needs a job: open line, remove guard, take square; flash nothing, no job = blunder; ask what it opens",
+    15
+   ],
+   [
+    "often pawn enough; pawn blocks bishop give it; h-file closed open with sacrifice; two rooks join one may be given",
+    15
+   ],
+   [
+    "method: weakest square, guard and line, cheapest piece with threat, checks to mate",
+    16
+   ],
+   [
+    "pay-off in checks, every move a check, count them",
+    16
+   ],
+   [
+    "last move often quiet mate after checks took squares; checks run out look for quiet mate",
+    16
+   ],
+   [
+    "works only if he blunders = not a combination; check best reply",
+    15
+   ]
+  ],
+  "U025.p4": [
+   [
+    "three checks listed, two dropped, nothing followed; drop check gaining nothing",
+    17
+   ],
+   [
+    "queen check c2 forced king a1, corner, one file one rank few exits",
+    17
+   ],
+   [
+    "rook takes a3 with check, pawn must take opens a-file; queen mates a2",
+    17
+   ],
+   [
+    "first check made sacrifice possible; check as preparation valued by king's square",
+    17
+   ],
+   [
+    "play it, name king's square after every check",
+    18
+   ],
+   [
+    "find forcing move new square allows, count replies",
+    18
+   ],
+   [
+    "mate on opened line; king on one square mate there; compare other checks",
+    18
+   ],
+   [
+    "limit: corner check can give safe square, sacrifice loses; shown line forced mate",
+    17
+   ]
+  ],
+  "U025.p5": [
+   [
+    "9.Nxe4 mistake; 9.Qb3 small edge",
+    19
+   ],
+   [
+    "9...dxe4 10.Rxc7 Bc8 11.Bb5 presses d7; 11...exf3 inaccuracy; 11...Qd8 breaks pin, hits rook, Black exchange up",
+    19
+   ],
+   [
+    "12.Qxf3 hits rook; 12...Qd6 big mistake; 12...Qd8 balance",
+    19
+   ],
+   [
+    "13.Qc6 forcing, hits a8 and d7; use when queen pinnable on seventh",
+    19
+   ],
+   [
+    "13...Qb4 14.Qxa8 Ba6; 15.Qxf8+ Nxf8 two rooks for queen, solid, worth more",
+    19
+   ],
+   [
+    "take f8 not a7: 18.Qxf8+ over 18.Qxa7 allowing 18...Qxb5",
+    20
+   ],
+   [
+    "Bxa6 Rxa7 Bc4 h4 winning",
+    20
+   ],
+   [
+    "rook on seventh, bishop pair long diagonal, passed pawn when tied and king far; resigned at e6",
+    20
+   ],
+   [
+    "check forcing moves before quiet one",
+    20
+   ],
+   [
+    "limit: each must be best; queen to a7 lets queen b5 mate threats, game turns",
+    20
+   ]
+  ]
+ }
+}

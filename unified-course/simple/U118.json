@@ -1,0 +1,110 @@
+{
+  "id": "U118",
+  "secs": [
+    {"h": "Critical moments and moves you cannot take back", "pts": [
+      {"n": 1, "x": "A critical position is a high-stakes point: the move you play decides the result or the whole course of the game.", "sub": [
+        "It is critical when one move changes the result, not when it is complicated.",
+        "It is not always tactical. A permanent weakness, a bad pawn structure or a bishop blocked in for the rest of the game can decide everything.",
+        "Endgame transitions are critical: the same passed pawn wins in one endgame and draws in another.",
+        "Ask three questions: is there a tactical threat? Is a change irreversible? Are the risks high? Then choose the depth: a long forced line, a wider search, or plain positional judgement.",
+        "Do not resign and do not panic: fear and overconfidence change your judgement, not the board.",
+        "Strong players keep the game on a good course. Weak players blunder, so the course changes anyway: the last mistake decides the game."
+      ]},
+      {"n": 2, "x": "A move that cannot be taken back needs a good reason. If the move is irreversible, spend the time.", "sub": [
+        "A queen sent away from the king cannot return to defend him. When your queen leaves the king, count the checks he gains.",
+        "Ask if the move can be undone. Demand a forced line, not a hope. When you cannot decide, choose the move you can undo.",
+        "Some irreversible moves win the game, and refusing them on principle loses the chance. The rule asks for a forced line, not a ban.",
+        "A move that keeps your pieces healthy is often best. Central pieces do several jobs at once, and a central move can carry hidden tactics: pieces with power make threats you do not see at first.",
+        "A relative pin keeps an option open: you can trade queens and end the attack when you want."
+      ]},
+      {"n": 3, "x": "Spend your clock time well.", "sub": [
+        "A long think on a poisoned pawn is often a bad investment. If he spent half an hour there, he did not plan to take it, so do not race him for it.",
+        "When a pawn looks poisoned, leave it and improve a piece.",
+        "The basic fork is easier to miss than the brilliant move. Check the simple captures and the simple fork before you admire your plan, and once more when you find one.",
+        "Time on the clock is part of the calculation: a move you refuse on principle saves half an hour."
+      ]}
+    ]},
+    {"h": "The key-moment protocol", "pts": [
+      {"n": 4, "x": "A key moment is one that deserves time. Then use the protocol.", "sub": [
+        "Intuition goes first: say the move your eye likes and look at it for a moment. If it holds, play it fast. The protocol is the fallback.",
+        "The quick inventory: loose pieces, alignments, the exposed king, your most active piece, your weakest pawn.",
+        "Candidate moves in a fixed order: checks, then captures, then threats, then one safe move (the move you play if nothing else works).",
+        "Calculate the most forcing candidate first, and go one move past the end of the line. Compare it with the safe move, then choose.",
+        "Verify before you let go. If the line fails or the clock runs low, play the safe move.",
+        "A safe move is a decision, not a defeat. It saves time even when it is not best, and it ends the thinking."
+      ]},
+      {"n": 5, "x": "The protocol, step by step:", "steps": [
+        "Notice the trigger and stop. Triggers: you do not know what to play, there are several captures, a piece is aligned with another, a threat against you exists, he played something unexpected, the position just changed, or you are about to give material.",
+        "Give yourself a fixed time of about 90 seconds.",
+        "State your intuition in one sentence.",
+        "Take the quick inventory. Do it on his clock: his time costs you nothing.",
+        "Write the candidates: checks, captures, threats, safe move.",
+        "Calculate the most forcing one, then see one more move of his. Two or three moves deep is enough at every level below master. If a line needs four moves, look for a quieter move that keeps the position good.",
+        "Check his forcing moves against your chosen move, then play it.",
+        "After you move, stand up and get water: a fresh look finds the threats a tired look misses."
+      ]},
+      {"n": 6, "x": "How to judge a critical position:", "steps": [
+        "Notice the red flag: a loose piece, a weak king, a pawn move that cannot be taken back.",
+        "Name what is at stake: a piece, the initiative, the endgame, the game.",
+        "List the forcing moves before any quiet move.",
+        "Play the main line to a quiet position and judge it there.",
+        "Compare the best forcing line with the best quiet move.",
+        "As the defender, calculate before you resign."
+      ]},
+      {"n": 7, "x": "When to use these methods, and when not:", "sub": [
+        "More than one capture: run the protocol instead of picking the first. He thinks long and plays something unexpected: treat it as a trigger and take the inventory again. About to sacrifice: write the line down in your head first.",
+        "Your position looks lost: calculate the checks before you give up. You are winning: find the move that keeps the win, not the fastest.",
+        "A piece is loose in his camp: treat it as critical. You must choose an endgame: judge each endgame, not the material.",
+        "Use the protocol at key moments only and play the rest fast; on every move it wastes the clock. A forced mate needs no inventory.",
+        "Against an opponent in severe time trouble, speed is worth more than accuracy.",
+        "Between weak players criticality matters less: when both blunder every few moves, one mistake rarely decides, and ten minutes on a \"critical\" position costs clock time you need later.",
+        "So use it when the position is quiet and accurate play matters. In a sharp mess, calculate the forcing moves and move on."
+      ]}
+    ]},
+    {"h": "Transitions", "pts": [
+      {"n": 8, "x": "A transition is a change of room or of material: the castle, the queen trade, the first sacrifice, the king that starts to walk. The old plan is void and the objectives change.", "sub": [
+        "The queen trade is the most common and the biggest change: the king becomes a fighting piece and room three rules apply. Treat it as a new game, and check the 10-point rule.",
+        "His castle: once his king is safe, attacks on the centre stop working and room two work starts. Look for a new focal square near his king.",
+        "A change of material (a sacrifice, a two-for-one, a new passed pawn): from that move the count of material decides, not the count of pieces.",
+        "After a sacrifice the only question is whether the attack is worth the material: look for the mate before the pawn.",
+        "A transition with your king still in the centre is the most dangerous.",
+        "It changes his plan too, so read his threats again: a move that was safe before the trade may be a blunder after it."
+      ]},
+      {"n": 9, "x": "At a transition:", "steps": [
+        "Notice it: a castle, a queen trade, a capture that changes the balance, a king that moves. Not every capture counts: a forced recapture in the middle of a sequence changes nothing, and stopping there wastes time. Stop only for a change of character.",
+        "Stop the fast play, re-read the board, and say out loud which room you are in. This stops the old plan running on.",
+        "Count the material and the loose pieces again, also after a sacrifice lands, before you follow up.",
+        "Read his last move again for the new threat.",
+        "Choose the objective of the new room, not the old. Only then continue at speed."
+      ]}
+    ]},
+    {"h": "Prevention", "pts": [
+      {"n": 10, "x": "Humans calculate badly. Players below 2000 often lose by leaving a piece undefended, not by missing a deep combination.", "sub": [
+        "An undefended piece is a concrete downside: a target that turns an ordinary position into a critical one.",
+        "Prevention lowers the stakes: if every piece and pawn is defended, he has nothing to take. Count undefended pieces, not material: a defended piece can be attacked all day.",
+        "Prophylaxis works before the threat exists: a blockaded pawn never has to be calculated again.",
+        "Overprotection keeps a piece defended after its defender moves, and frees the defender to work elsewhere.",
+        "Solid openings and positional play cut the risk: a solid opening is prevention done before move ten. Do not analyse unnecessary tactics. You keep losing pieces? Play a solid opening and defend first.",
+        "Prevention is not a plan by itself. If you only defend, he gets a free hand and you drift passive. Against an attack already under way, answer with a counter-threat, not another defender. Defence lowers the stakes; it does not win the game."
+      ]},
+      {"n": 11, "x": "How to prevent:", "steps": [
+        "Scan your own position for undefended pieces and pawns. Defend them, or make sure they cannot be reached.",
+        "Before a pawn move (a pawn break that looks tempting too), ask which squares it stops covering: what it weakens, not only what it gains.",
+        "Check his undefended pieces the same way. If he has one loose piece, look for the move that wins it.",
+        "If the position has no target, improve a piece; do not force tactics. In a quiet position, overprotect the centre and wait."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U118.p1": [["key moment deserves time", 4], ["triggers: do not know, several captures, aligned piece, threat, unexpected move, position changed, about to give material", 5], ["critical = high stakes, move decides result or course", 1], ["critical when one move changes result, not complicated", 1], ["not always tactical: permanent weakness, bad structure, blocked bishop", 1], ["three questions: tactical threat, irreversible, high risks; choose depth: forced line, wider search, positional judgement", 1], ["do not resign or panic; fear and overconfidence change judgement not board", 1], ["endgame transitions critical; same passed pawn wins or draws", 1], ["strong players keep course; weak blunder so course changes; last mistake decides", 1], ["Tartakower named", "ref"], ["irreversible: spend the time", 2]],
+    "U118.p2": [["irreversible move needs good reason; queen away cannot return to defend", 2], ["forced line not hope; ask if undoable; undecided choose undoable; queen leaves king count his checks", 2], ["healthy move often best; central pieces several jobs; central move hidden tactics, pieces with power make unseen threats", 2], ["relative pin keeps option: trade queens, end attack", 2], ["long think on poisoned pawn bad investment; half an hour there, he did not plan to take; do not race; looks poisoned: leave it, improve piece", 3], ["basic fork easier to miss than brilliant move; check simple captures and fork before admiring plan, once more when plan found", 3], ["clock part of calculation; refusing in principle saves half an hour", 3]],
+    "U118.p3": [["some irreversible moves win; refusing in principle loses chance; forced line not ban", 2]],
+    "U118.p4": [["intuition first; say move, look a moment, holds play fast; protocol fallback", 4], ["inventory: loose pieces, alignments, exposed king, most active piece, weakest pawn", 4], ["candidates fixed order: checks, captures, threats, one safe move", 4], ["most forcing first, one move past end, compare with safe move, choose", 4], ["verify; line fails or clock low: safe move; safe move decision not defeat, saves time, ends thinking", 4]],
+    "U118.p5": [["notice trigger, stop, fixed time about 90 seconds", 5], ["intuition in one sentence", 5], ["quick inventory", 5], ["write candidates", 5], ["calculate most forcing, one more move of his", 5], ["check his forcing moves against chosen move, play it", 5], ["tips: two or three deep enough below master; inventory on his clock; four moves: quieter move; stand up, get water, fresh look", 5], ["use: more than one capture run protocol; long think + unexpected = trigger, re-inventory; sacrifice write line in head", 7], ["limit: every move wastes clock; key moments only, rest fast; severe time trouble speed over accuracy; forced mate no inventory", 7], ["not what the talk does", "ref"]],
+    "U118.p6": [["red flag: loose piece, weak king, irreversible pawn move", 6], ["name stake: piece, initiative, endgame, game", 6], ["forcing before quiet", 6], ["main line to quiet position, judge", 6], ["compare forcing with quiet", 6], ["defender calculates before resigning", 6], ["use: looks lost checks first; winning keep win not fastest; loose piece in his camp critical; choose endgame judge each, not material", 7], ["limit: weaker between weak players; one mistake rarely decides; ten minutes costs clock; use when quiet and accuracy matters; sharp mess forcing moves and move on", 7]],
+    "U118.p7": [["transition = change of room or material: castle, queen trade, first sacrifice, king walks", 8], ["old plan void, objectives change; stop, re-read board, name room, say out loud", [8, 9]], ["queen trade most common: king fighting piece, room three rules; new game, biggest change", 8], ["opponent's castle: centre attacks stop, room two work", 8], ["material change (sacrifice, two-for-one, passed pawn): count of material decides not pieces", 8], ["changes his plan; re-read threats; safe move before trade may blunder after", 8]],
+    "U118.p8": [["notice: castle, queen trade, balance-changing capture, king moves", 9], ["stop fast play, say room", 9], ["re-count material and loose pieces", 9], ["read last move for new threat", 9], ["choose objective of new room; then speed", 9], ["after sacrifice: attack worth material? mate before pawn", 8], ["king still in centre most dangerous transition", 8], ["queens leave: check 10-point rule", 8], ["he castles: give up centre attack, new focal square near his king", 8], ["sacrifice lands: re-count before follow-up", 9], ["limit: forced recapture mid-sequence not a transition; stop wastes time; only change of character", 9]],
+    "U118.p9": [["humans calculate badly; below 2000 lose by undefended piece not deep combination", 10], ["undefended piece concrete downside, target, turns ordinary position critical", 10], ["prevention lowers stakes; all defended, nothing to take", 10], ["prophylaxis before threat; blockaded pawn never calculated again", 10], ["overprotection keeps piece defended after defender moves, frees defender", 10], ["solid openings, positional play cut risk; solid opening prevention before move ten", 10], ["do not analyse unnecessary tactics", 10], ["John Nunn named as source", "ref"], ["count undefended pieces not material; defended piece attacked all day", 10], ["ask what pawn move weakens not only gains", 11]],
+    "U118.p10": [["scan own undefended pieces/pawns; defend or unreachable", 11], ["before pawn move: squares it stops covering", 11], ["his undefended pieces same way", 11], ["no target: improve piece, no forced tactics", 11], ["use: keep losing pieces solid opening defend first", 10], ["one loose piece: move that wins it", 11], ["pawn break tempting: check squares", 11], ["quiet: overprotect centre, wait", 11], ["limit: not a plan by itself; only defending gives free hand, passive; attacked: counter-threat not defender; defence lowers stakes, does not win", 10]]
+  }
+}

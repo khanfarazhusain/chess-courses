@@ -1,0 +1,339 @@
+{
+ "id": "U190",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a pawn storm is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Pawns go first**: a storm is a line of pawn moves that opens files near his king.",
+      "The storm is a **set of moves**: not one move, but many moves with the same aim.",
+      "The **aim is his king**: pawns on the wing only matter if they open roads to him.",
+      "It takes time: start the pushes early, before your pieces are ready.",
+      "The storm **makes squares / gives squares**: each push takes a square from his pieces and gives one to yours."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The pawns take ground and your pieces stand on the squares behind them.",
+      "The **f-pawn is the prize**: when a pawn reaches f5 or f4, mate often comes on the square behind it.",
+      "It **opens the bishop**: one pawn push can point your bishop at his king for the rest of the game.",
+      "It **prepares a sacrifice**: a bishop or knight sacrifice often comes after the pawns have moved.",
+      "It **costs a pawn sometimes**: a pawn given to open a file is part of the storm."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "It also **weakens you**: a storm opens lines near your own king too, so keep your king behind the pawns.",
+      "Pawns guard the king: the push that looks like an attack also keeps your king safe.",
+      "The storm needs a **safe king**: a push near your king is good only when your king is behind other pawns or on the other side.",
+      "It is not a race: if his attack comes first, your storm is too slow.",
+      "Tips: push before your pieces are ready."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Keep your own king behind your pawns.",
+      "Watch the square each push leaves open.",
+      "Check your own king before the first push.",
+      "Push the pawn that opens your bishop.",
+      "Do not race him to the mate."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Procedure: pick the side where his king stands.",
+      "Push the pawn in front of your own king first.",
+      "Open the file, with a sacrifice if he takes.",
+      "Bring your pieces to the open file.",
+      "Look at your own king's safety."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Push the pawn that opens your best line.",
+      "Bring the pieces behind the pawns.",
+      "Sacrifice on the open file.",
+      "Use it when you have more space.",
+      "Use it when your king sits behind the pawns."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use it when his pieces are on the other wing.",
+      "Use it when your bishop points at his king.",
+      "Use it when your king has castled on the other side.",
+      "Use it when a pawn push opens your bishop.",
+      "Use it when his pieces are far from his king."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use it when a sacrifice follows the storm.",
+      "Limit: a storm with your king still in the centre opens roads for him as well; make your king safe before the first push.",
+      "Pawns cannot come back: every push leaves a square behind it, and he can use that square too."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The h-pawn storm against...h6",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A pawn storm needs a **fixed target**.",
+      "The h-pawn's target is the g7 pawn once...h6 has been played to stop the h-pawn from advancing further.",
+      "**h4 at move twelve is not an attack by itself**; it is a question that forces...h6.",
+      "...h6 is the **hook** that the later capture on g5 uses.",
+      "The king on h8 has no piece in front of it once the bishop has gone from e7 to f8."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "So the pawn on h5 costs him the g6 square as well as the file.",
+      "The second pawn comes from **g4**.",
+      "**g5** drives the defender's pieces back before the rooks arrive on the file that opens.",
+      "The rook takes on g5 only when the pawn on f6 is **pinned to the queen**.",
+      "Then the capture does not lose a piece to...Bxg5."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The storm ends with a pawn on the seventh rank.",
+      "A pawn on f7 ties the rook on f8 and the pieces in front of the king never get free.",
+      "Play h4 when the king is on g8 and the bishop is not on g7.",
+      "The h5 push then costs him a move and a pawn structure.",
+      "Provoke...h6 rather than prevent it: the pawn on h6 is what the lever g5 and the capture hxg5 work against."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Do not take on g5 with the rook while the bishop can take back; pin the f6 pawn to the queen first.",
+      "Against a storm, play...f6 before the pawns reach the fifth rank, since the f6 pawn blunts the whole file.",
+      "Limit: the h-pawn is a weakness when the king is not on that side of the board.",
+      "If he castles queenside or the centre stays closed, h4 and h5 leave a pawn on the edge that has to be defended and no file to open."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Spend the h-pawn while his king is in the centre",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Decision: **spend the h-pawn while his king is still in the centre**.",
+      "**h4 hits the bishop on g5**: he either takes it and opens the file for you, or steps back and gives you the tempo for h5.",
+      "Then the rook walks along the third rank to h4 and h5.",
+      "The chain pawn on e5 keeps his pieces tied in front of the file instead of on it.",
+      "The h-pawn moved while his king was in the centre: in one case 6.h4, in another 6.h4 7.Nf3 8.h5 with his king on e8."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "In the second case he only castled on move fifteen, after the pawn had already reached h5.",
+      "The **open file is worth the pawn**: 6...Bxg5 7.hxg5 Qxg5 left Black a pawn up, but White never tried to win the pawn back.",
+      "The rook on the file was worth more than the pawn.",
+      "**Five rook moves, two pawns**: 13.Rd3 14.Rf3 18.Rh4 22.Rxh5 24.Rxh7 took the rook from d1 to h7 and collected the h5 and h7 pawns.",
+      "That rook never went back."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Your own king must be off the file**: 11.O-O-O, and in the other case 13.O-O-O 14.Kb1, put the king on the queenside.",
+      "Then both rooks could work the file and no check ever came down it.",
+      "**His pieces are pushed to the edge**: 17...Nf8 21...Nh7, and 8...Bh7 in the other case, put his knight and bishop on the rim.",
+      "On the rim they defend neither the file nor the centre.",
+      "The file can be **bought with the queen**: 29.Qg6+ fxg6 30.hxg6+ Kxg7 31.Rh7# gave the queen for the same open file and mated on h7 in three moves."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "When the h-pawn can hit the bishop on g5, play h4 before he castles.",
+      "Either the trade opens the file for free or he retreats and h5 gains the space anyway.",
+      "Send the rook d1-d3-f3-h4-h5 rather than hunting the pawn on g5: the file, not the pawn, is the target.",
+      "Castle long in the same three moves, so the h-file is free of your own king before the rooks arrive on it.",
+      "Keep the chain pawn on e5 while the attack runs: it stops his knights from reaching f6 and g6."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Limit: do not play h4 while your own king is still on the kingside.",
+      "If he takes on g5 and follows with...Qxg5, the open file points at you and the pawn is gone.",
+      "The same pawn is wasted when he can answer h5 with...h6 or...g6 and keep the file shut.",
+      "Then the e5 chain has one defender fewer and nothing is open.",
+      "An open file away from his king, after he has castled short, buys no attack either."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "H4 or Bf3 at move 13",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Decision: at move 13, after 12...Ng5, White chose **13.h4**, provoking 13...Ne4, instead of **13.Bf3**, keeping the kingside solid.",
+      "The criterion is the **safety of the king**.",
+      "Play h4 only if the knight on g5 can be trapped or exchanged favourably and the king is safe.",
+      "Otherwise play Bf3 or f3 to avoid weakening g3 and h3.",
+      "H4 **provokes...Ne4**: 13.h4 kicks the knight from g5 to e4, but the knight lands on a strong central square."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "H4 **weakens g3 and h3**: the pawn move opens g3 and h3; Black's queen and bishop can exploit them.",
+      "The queen returns: after 13.h4 Ne4 14.Bf3 Qe8, Black's queen retreats but White has spent a tempo.",
+      "Black's counterplay: 19.f3 Qg6 20.Kf1 e5 21.dxe5 Rxf4 gives Black the f-file and pressure on f2.",
+      "**Bf3 keeps the king safe**: 13.Bf3, or 13.f3, maintains the pawn chain and avoids h3 weaknesses.",
+      "If the knight is trapped, h4 is justified: h4 is playable only when the knight on g5 can be trapped or exchanged favourably."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Play 13.h4 when the knight on g5 can be trapped or the king is safe on g1.",
+      "Play 13.Bf3 when Black's queen is on h5 and h3 is vulnerable.",
+      "After 13.h4 Ne4 14.Bf3 Qe8, White should trade pieces with **15.Nxd7**, not delay.",
+      "If Black plays...e5 and...Rxf4, White must keep the king off the h-file.",
+      "Limit: 13.h4 is playable when Black has no follow-up on g3 and h3, for example when the queen is not on h5 or the bishop cannot reach g4."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...g5 at move 13",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Decision: at move 13, after 12...Rg8, Black chose **13...g5**, starting the kingside pawn storm, instead of 13...Ne8 or 13...Qe8, which keep the pawns at home.",
+      "The criterion is the **support for the storm**.",
+      "Play...g5 when the queen is already on h5 and the rook on g8, and the pawn can attack the bishop on f4.",
+      "If the queen is not on h5 or the rook is not on g8, keep the pawns and improve the pieces.",
+      "The **queen on h5 leads**: 8...Qe8 and 9...Qh5 put the queen on h5 before the pawns move."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "The queen supports...g4 and...h4.",
+      "The **rook on g8 is behind the pawn**: 12...Rg8 places the rook on the g-file; 13...g5 then gains space with the rook behind it.",
+      "The **bishop on f4 is the target**: 13...g5 attacks the bishop and forces it to move, so Black gains space for the storm.",
+      "The **knight on f6 holds the centre**: it covers e4 and g4 and stops White's e4 break from opening the kingside.",
+      "The **d4 pawn is fixed**: it cannot pass d5; while it is blocked, Black can spend moves on the kingside."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "If the queen is not on h5, wait: without the queen,...g5 does not support...g4 and only weakens f5 and h7.",
+      "Play...g5 when the queen is on h5 and the rook is on g8.",
+      "Play...g5 when the pawn can attack the bishop on f4.",
+      "After...g5, meet Bc7 with...Ne8 and keep the queen on h5.",
+      "Do not play...g5 if White can answer g4 and close the file."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Limit: the storm fails when the queen is not on h5 or the rook is not on g8.",
+      "Then...g5 only weakens f5 and h7, and White can play g4 to close the file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The early g4 plan",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "A slow opening move costs a tempo, and the **g4 plan uses that tempo**.",
+      "6...a6 was slow; **6...h6 was the move**, because of the g4 plan.",
+      "Do not commit to a side early: the king stayed in the centre while the pawns moved, and the castle came when the attack needed it.",
+      "9...Nbd7 leaves **g4 unguarded**.",
+      "The **weakness of the last move** gives you the plan, and 10.g4 follows at once."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "**Castle long first**: g4 at once lets him answer with...c5; after O-O-O, g4 is free and the rook on d1 supports it.",
+      "One move can hit two loose pieces: **Nh4** looks at f5 and h5 at the same time.",
+      "When two of his pieces are loose on one wing, do not choose between them; find the move that attacks both.",
+      "Procedure: look at his last move — which square did it stop guarding?",
+      "Do not play the pawn move at once; castle first if the king must be safe for the pawn to go."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Push g4 and take on h7 with the bishop when he takes.",
+      "Bring the rook to g1 and the other rook to the g-file.",
+      "When two of his pieces are loose, find the move that hits both.",
+      "Game moves: 10...Nxg4 11.Bxh7+ Kh8 12.Bf4 and the king is open.",
+      "19.Bxf5 Nxf5 20.Nh4 hits f5 and h5, and the mate falls on g7."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Use it when his last move took a piece off g4.",
+      "Use it when his king is on h8 and your bishop can take on h7.",
+      "Limit: the early g4 fails when he has not castled and can answer with...c5 or...h6.",
+      "Then the pawn on g4 is a target on an open file.",
+      "The attack must wait until his king is fixed on the kingside."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

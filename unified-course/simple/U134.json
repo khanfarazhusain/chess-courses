@@ -1,0 +1,38 @@
+{
+ "id": "U134",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The failed line is information",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **failed line is information**: ask what it lacked, not only that it failed.",
+      "The missing ingredient is often one piece on one square, or one piece left unprotected; **\"if only\" is a clue** because it names the missing ingredient.",
+      "Change the **move order** and the **placement** (e.g. what if the queen checked from another square?); work backwards from the mating picture, not forwards from the first move."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A line that fails today can work after one small change in the position (a failed line can become a plan after the opponent moves).",
+      "Procedure: play the line and find where it fails; name the one thing the line lacks; ask which move would supply it; try another move order or another square for the same piece (the same piece on another square is a new candidate); calculate again from the start with the change; if the change works keep it, if not keep the information.",
+      "A line can fail because one piece is unprotected."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use it when the sacrifice nearly works (name the missing piece), you need one more attacker (work back from the mate), the check fails because the queen is loose (protect it first), or the position has changed (try the old line again).",
+      "Limit: not every failed line has a hidden win; some positions are simply bad and looking for a missing ingredient can waste clock on a hope; the failed line still teaches the downsides of the position even when no win exists."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

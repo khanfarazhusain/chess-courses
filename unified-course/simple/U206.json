@@ -1,0 +1,326 @@
+{
+ "id": "U206",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The queen and the king change job in the endgame",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **queen** reverses her early advice.",
+      "In the opening she hides; in the endgame she belongs in the **centre**, where she touches nearly half the board.",
+      "From the centre she does two jobs at once: maximum mobility for you, and she takes the key squares away from his queen.",
+      "His queen then has to work from the edge.",
+      "In a queen ending, put her on a central square that also eyes his pawns."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The centre is not decoration, it is reach.",
+      "The **king** reverses too.",
+      "Once the queens are off and mate is unlikely, the king is a fighting piece, not a target: centralise him at once.",
+      "Once most of the pieces are gone, stop hiding the king: walk it into the centre, towards where the action is, and as far forward as it can go.",
+      "Centralise the king at the first opportunity in the endgame; it is often the strongest move on the board."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Beginners lose endings by leaving it at home.",
+      "The reason to hide the king was never the king; it was the pieces that could attack it.",
+      "Take those away and the same king is a strong piece: it attacks pawns, supports its own passed pawns, blockades, opposes and cuts off the enemy king, and defends its pieces in the endgame.",
+      "A liability becomes an asset, and a piece that does nothing is a piece wasted."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A central king reaches everything: it supports its own passed pawns, attacks weaknesses on either wing, and defends its own pawns without a piece being spent on the job.",
+      "The king also blocks and chases.",
+      "The king in front of an enemy passer is the best blockade in the game, and the king chasing a pawn is as fast as the pawn.",
+      "King in front of its own passer, rook behind it: that is the whole winning machine of the endgame."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Why the centre: the king is the shortest-range piece on the board, so it must be close to where the work is.",
+      "From the centre it reaches any part of the board in the fewest moves.",
+      "In the great majority of endings that is where the business is.",
+      "In a rook or minor-piece ending, the first plan is usually \"bring the king up\".",
+      "Count the moves honestly, because the king is slow."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Practical model: in a 2022 game against GM Kozlowski, a knight ending, both kings immediately went central.",
+      "The king went as far as it could, was stopped by the enemy knight's blockade, and then the work was to improve the pieces and prepare to advance again.",
+      "Push it forward until something stops it, a blockading knight or a pawn wall, then pause, improve everything else, then break through.",
+      "A king that is one step further forward wins endgames that a passive king only draws."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The timing matters: king activity begins when the heavy pieces are gone.",
+      "Before that he is the piece you are protecting, and walking him out is how endgames are lost in the middlegame.",
+      "Do not centralise the king \"for activity\" while a queen is still on the board; the checks come first and they come cheap.",
+      "The two king principles are opposites for one reason: how many enemy pieces are left.",
+      "King safety is about how much can attack it."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Many pieces on the board, opening or middlegame: hide the king.",
+      "Few pieces left, endgame: the king is no longer a liability but a strong piece, and it belongs where the action is.",
+      "Create **passed pawns** early: the endgame is decided by what you made in the middlegame.",
+      "Calculate pawn endings to the end: one tempo is the difference between a win and a draw.",
+      "Before simplifying into an ending, know why it is good for you."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Typically the opponent's structure cannot make a passed pawn, such as doubled pawns, while yours can, and your king gets there first.",
+      "The price for a passive king is about 1.5 pawns.",
+      "That is the price for leaving him on the back rank while the pawns are still on.",
+      "It is why centralising is a material move, not a tidy-up.",
+      "Limit: a centralised queen can be a target."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "With pieces still on the board, the centre is where the forks and the tempo hits live.",
+      "A king that walks forward too early walks into checks.",
+      "The rule is \"when mate is unlikely\", not \"when the board looks empty\".",
+      "If the action is not in the centre, the king follows the action: with all the pawns on one wing, the centre is empty and there is nothing to do there.",
+      "Keep the king out of lines where enemy rooks can check it or cut it off."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Do not run it forward while the opponent still has real counterplay.",
+      "\"Move the king up\" is not a substitute for a plan: if the king gets there and nothing follows, the advance was just a lost tempo."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The 10-point rule and the endgame checklist",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The **10-point rule**: bring the king out when the opponent has 10 points or less in attacking pieces.",
+      "Attacking pieces are queen, rooks, bishops and knights together.",
+      "More than 10 points means the king waits.",
+      "Count his attacking pieces: ten points or less, the king may come.",
+      "When the queens leave and the material is small, count 10 points and bring the king before you touch a pawn."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Activate the pieces by value: rook first, 5 points, then the king, about 3.5 to 4, then the minor piece, 3.",
+      "The order is a guide, not a law.",
+      "Activate the rook to the open file or behind the passed pawn.",
+      "An **active king** beats a passive king in every pawn ending.",
+      "Centralize it while the enemy king is cut off on the edge or the back rank."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Walk your king toward the center, then toward the weakest pawn.",
+      "When his king is cut off on the edge, fix the pawns and walk your king in.",
+      "Restrict the enemy king before you push a pawn.",
+      "A rook on the file or the rank that cuts the king off is worth more than a pawn on the fifth rank.",
+      "Cut it off with the rook on a file or a rank, before you push anything."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "A rook belongs behind a passed pawn, yours or his.",
+      "Push the pawn and put the rook behind it.",
+      "A rook in front of the pawn blocks its own plan.",
+      "When you are a pawn up in a rook endgame, put the rook behind the pawn before you look for another pawn.",
+      "Check for **stalemate** before every king move, and before every capture or king move next to his last pieces, and before every move near his last pieces."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The king in front of its pawn with the **opposition** draws; cut the king off and the position wins.",
+      "The **rule of the square** tells you whether a king catches a passed pawn, so you do not need to count: count the square, do not calculate.",
+      "Two named positions decide most rook endings: **Lucena** and **Philidor**.",
+      "In the Lucena position the rook builds a bridge on the fourth rank and the king walks out.",
+      "In the Philidor position the defender keeps the rook on the third rank and checks from behind."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Learn both by name.",
+      "The rook on the fourth rank is the bridge that lets the king out against checks.",
+      "Simplify with purpose.",
+      "Trade into endings you know how to win, never into endings that draw by force.",
+      "Avoid opposite-colour bishop endings when you must win; they are drawn more often than they are won."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Keep your king off the color of his bishop.",
+      "A king on the dark squares is safe from a light-square bishop; on the other color it cannot be checked by that bishop.",
+      "Two connected pawns on the sixth rank beat a rook.",
+      "Limit: the 10-point rule is a guide, not a law.",
+      "A king can come out early when the attacking pieces are far away and cannot reach it."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "It must stay home when even two pieces make a mating net near it.",
+      "Counting points without looking at the distance between the pieces gives the wrong answer."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The king walks to the backward pawn",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "At move 27 White chose between 27.Kd4, walking the king to the square in front of Black's backward pawn, and 27.Rd1 or 27.b3, which keep the king at home and play with pieces.",
+      "The criterion is a count of squares the king reaches that his pieces cannot cover.",
+      "With no queens on the board the king is worth a rook.",
+      "The square in front of his **backward pawn** is the best square on the board for it.",
+      "Count the queens before you count the king."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The queens came off at move 18, and from move 25 White's king made three moves, 25.Kd2 26.Kc3 27.Kd4, while Black's pieces stayed on the e-file.",
+      "When the queens come off, look at your king before your pieces and count the squares it can reach in two moves.",
+      "The route is a count of squares.",
+      "From c3 the king reaches eight squares, and Black's rook on e7 and bishop on f5 covered none of the four on the queenside.",
+      "The square in front of his backward pawn is the best king square."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "From d4 the king attacks c5, e5, c4, e4, c3 and e3 and blockades d5 at the same time; no other White piece did as much from one square.",
+      "When he has a backward pawn, put the king on the square in front of it rather than a knight, which can be driven off by a pawn.",
+      "A pawn up means nothing against a king that walks.",
+      "Black was a pawn up at move 27, 17 points against 16, and the pawn never became a passer because the king stood in front of it.",
+      "Every pawn the king takes removes a defender."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "The king took a7 at move 34, c6 at move 38 and d5 at move 40.",
+      "When you are a pawn down with no queens, take pawns with the king instead of trading pieces for them.",
+      "A lone rook checks only while the king has no shelter.",
+      "The checks stopped once the king reached c7.",
+      "Count the squares the king can walk to before you count the checks he must answer."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "When a rook starts checking, count your king's escape squares; if there are two, the checks are already over.",
+      "Limit: the rule needs the queens off and the pawns fixed.",
+      "With a queen still on the board the same walk loses the king to a check.",
+      "With pawns free to advance on both wings the king arrives one move too late.",
+      "Count the enemy queen and the number of pawns that can still move before you send the king out."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "One king move decides the rook ending",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "One king move can decide a whole rook ending when the side without the pawn has to hold.",
+      "Find the squares his king needs: e5, f5, e6.",
+      "**King e5** is the only drawing move.",
+      "It keeps the enemy king out of f5 and it is ready for the checks.",
+      "Put your king on the square that takes one of the needed squares away and is ready for checks."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "If you defend a rook and pawn ending, take e5 with your king.",
+      "King d5 loses at once: his king goes to f5 and then to e6, in front of the pawn.",
+      "King e4 also loses, because his rook goes to c8 and drags your king away from the key squares.",
+      "The right king move does two jobs at once: it shoulders and it protects the pawn from the side.",
+      "When he checks, take a square closer to the pawn."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "If his rook checks from the side, step forward, not back.",
+      "Keep your king between his king and the pawn.",
+      "If his king is on the fourth rank, keep it there.",
+      "A king in front of the pawn, with support, is worth more than the rook: the king, not the rook, blocks the road.",
+      "Check where his king can go before you count the material."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Queen when nothing can stop it.",
+      "If you are winning, get the pawn to the fifth rank and the king in front.",
+      "Limit: king e5 is not always available.",
+      "If the pawn is already on the sixth rank with the king beside it, the defender must check from behind and the king square matters less.",
+      "The move is right for this shape, not for every shape."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

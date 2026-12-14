@@ -1,0 +1,498 @@
+{
+ "id": "U225",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Knight ending: structure first, fixed targets and connected passers",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "In a knight ending, **structure comes first**: look at pawn structure before pieces.",
+      "A **fixed pawn is a target that cannot run away**.",
+      "Pawns move forward, do not go backwards; committed pawn stays on that square.",
+      "Keep pawns flexible; do not commit them without reason; do not push pawn that becomes fixed and weak.",
+      "In game Black committed with g5, then g4 fixed g5 as target."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**Fix his pawn with one of yours and attack fixed pawn with knight.**",
+      "Knight attacks fixed pawn better than moving one.",
+      "One pawn seems to stop two, but stop is only temporary if pawn can be attacked with knight; one pawn can hold two only while nothing attacks it.",
+      "**Take pawn that stops two, push two passed pawns:** two connected passed pawns beat a knight (not rook), because one piece cannot cover two squares.",
+      "Passed pawns also keep his king out; knight+pawns make a wall."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Use:** pawn down with knight each — play for fixed target.",
+      "**Use:** his pawns flexible — keep yours flexible too.",
+      "**Use:** you can fix his pawn — do it before he can move it.",
+      "**Use:** you have two connected passed pawns — push them together.",
+      "**Limit:** fixing pawn only good when you can attack it."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "If knight cannot reach pawn, fixed pawn is just solid pawn, other side has free hand.",
+      "Here knight reached e4 then g5."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Knight ending: the blockaded passed pawn and the stranded knight",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A knight ending can be **drawn in theory and still lost in practice**.",
+      "Defender must find a plan, attacker only has to wait.",
+      "**Blockaded passed pawn is not an asset, worth nothing:** if his knight sits in front of it, pawn is liability, not threat.",
+      "Find blockaded passed pawn and **push pawn that is free**; black pawn had free road while white one held.",
+      "**One pawn for one pawn can be win:** giving outside pawn to take blockading pawn changes ending completely."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Offer blockaded pawn for blockader; trade blockaded pawn for blockader.",
+      "**Stranded knight is point:** if it must stay to stop pawn it cannot help elsewhere; knight that must guard pawn is out of game.",
+      "Keep his knight tied to pawn.",
+      "**Take with king, queen other pawn;** king does work, knight only watches.",
+      "**Precision wins knight endings:** count moves, not pieces."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Use:** passed pawn blockaded — look for trade.",
+      "**Use:** his knight guards pawn — take other pawn.",
+      "**Use:** you have free pawn — push it.",
+      "**Use (defence):** keep blockader on its square.",
+      "**Limit:** trade wrong when his king nearer other wing; then free pawn caught and ending drawn."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Count king's moves before you give pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Bishop and pawns against a lone king: the wrong bishop and the b pawn",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Bishop is of **wrong colour**: with only a-pawn left, corner saves him, king never leaves it.",
+      "Rook pawn on bishop's colour is draw.",
+      "**Check bishop colour against pawn you will keep.**",
+      "Keep pawn on board that bishop can use and support; Capablanca left **b-pawn alive on purpose**.",
+      "**Take b-pawn, not a-pawn:** two or three pawns on a-file still draw; two pawns on a-file no better than one; b-pawn wins."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Play b4 before a4:** b-pawn keeps win; a-pawn does not.",
+      "**Zugzwang is tool:** squeeze with bishop, wait for king to move; bishop takes squares until his king must move to worse one.",
+      "Zugzwang = he must move, every move worse.",
+      "**Bishop does not need to take pawns, it needs to take squares.**",
+      "**Take b5 by zugzwang,** queen b-pawn; king walks in behind pawns and takes them both."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Use:** bishop+pawns vs lone king — count bishop colour.",
+      "**Use:** you can keep b-pawn instead of a-pawn — keep b-pawn.",
+      "**Use:** you can put him in zugzwang — do it before you take material.",
+      "**Use:** cornered with wrong bishop — go to corner and stay.",
+      "**Limit:** taking pawn not always wrong; Capablanca could have taken on a6 with king and still won long way."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Point is b-pawn made win short and safe, not that a-pawn loses."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Knight against bishop with pawns: forks, skewers and the wall of squares",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "With knight vs bishop: **knight forks and bishop skewers**; check both every move.",
+      "Cover squares his king wants; keep his king out of key squares, even when it costs square for moment.",
+      "**Nd4 takes e5 back at once.**",
+      "**Centralise knight where it forks,** in centre where it has many squares: Ne5 was winning move.",
+      "**Kg5 was his mistake:** he left wall of squares that held king."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "King on fifth rank can be pushed back by check.",
+      "**Give pawn to build wall of squares.**",
+      "Bishop can give itself for pawn and draw; bishop giving itself for pawn is draw, so do not allow sacrifice.",
+      "Bishop covering queening square can be beaten by king move that takes skewer away; watch bishop skewer on your pawn.",
+      "**Take king squares first, queen last:** last hurdle is skewer, not pawn."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Use:** knight vs bishop — centralise it.",
+      "**Use:** pawn on seventh — check skewer first.",
+      "**Use:** his king near your pawn — build wall.",
+      "**Use:** you can give pawn for squares — do it.",
+      "**Limit:** knight vs bishop not automatic win."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Extra pawn needed help from Black, bishop can usually give itself for pawn.",
+      "Win came from one clear mistake, Kg5."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Bishop against knight: simplify when the bishop is better, with pawn b3",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "**Simplify when your bishop is better piece:** compare bishop with knight before you trade.",
+      "Trade rooks if your bishop is better; trade rooks and queens.",
+      "**Rd8 check was best move** and takes rooks off.",
+      "**Fewer pieces mean fewer mistakes:** if his pieces gone, they cannot punish you.",
+      "**Look for his targets first:** find his pawns on your bishop's colour and attack them."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "His pawns stood on dark squares, dark-squared bishop had work from first move.",
+      "**Knight needs outposts, so take knight's best square away,** and respect knight.",
+      "**Nd3 check after Bxb4 would have made position equal.**",
+      "Knight forks, so check its checks before you take pawn; if capture allows fork, wait one move, take pawn later.",
+      "**b3 is quiet move:** quiet pawn move can be stronger than capture."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "B3 takes square d3 from knight and keeps b4 pawn for later.",
+      "Knight that can reach key square: stop it with pawn.",
+      "Then bishop takes b4 and king walks in; take pawn and bring king in; knight cannot hold both wings.",
+      "**Limit:** simplification not automatic.",
+      "After Bxa5 first, ending still better for White but much less clear, Black gets chances to hold."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Rook trade made win easy, not possible."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Bishop against knight: Fischer's preparation",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Prepare ending before you enter it:** Fischer used rooks to put Black pawns on light squares and bishop's colour.",
+      "Fix his pawns on your bishop's colour.",
+      "**Take knight's squares and outposts away with pawns:** c3 stopped d4, b2 helped stop e5.",
+      "You have space advantage: take his outposts with pawns.",
+      "**Bishop vs knight favours bishop when pawns stand on its colour and knight has no outpost.**"
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Bishop wants targets, not open lines; knight with no outpost is bad piece.",
+      "**King is attacking piece:** bring king towards weak pawns; Kd3 then Kb5 undermined pawn chain.",
+      "Your king can go to b5: send it there.",
+      "**Check knight's tricks:** check every knight check before you push.",
+      "**b4 would have allowed Nd6 mate;** checkmate by knight comes from quiet square, so count checks."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Pawn push allows knight check: move king first.",
+      "**Break pawn chain at its base:** base is pawn that holds it.",
+      "**Bxg6 made passed pawns;** then push passed pawns.",
+      "**Use:** bishop vs knight — fix his pawns on your colour.",
+      "**Limit:** bishop only slightly better in general."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Preparation made difference: same bishop without targets and without pawn on c3 would not have won so easily."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook, knight and bishop ending: his bishop is bad and has no targets",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "**His bishop is bad and has no targets:** whole character of ending.",
+      "Bishop with no targets is bad piece, not weak one, so do not offer it any.",
+      "**Put your pawns on opposite colour to his bishop;** your pawns can stand on one colour, do it.",
+      "**Do not move knight forward for nothing:** knight can go back in ending without cost; knight may go backwards.",
+      "**e4 fixed his e5 pawn** and put your pawns away from his bishop."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Fix his pawn, squares behind it become yours.",
+      "**Knight belongs on c4:** from there looks at e5 and a5 at same time, cannot be attacked by pawn.",
+      "Take outpost with knight; your knight can reach c4, send it there.",
+      "**Ra5/ Ra6 probes pawns,** king comes quietly; probe his pawns with rook.",
+      "**a-pawn cracks position open,** rook works along sixth rank."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "You need passed pawn: crack wing with pawn; make passed pawn and trade rooks when it suits you.",
+      "**Limit:** these lines are fictional continuations, not play from game.",
+      "They show idea only; treat move order as example, not line to memorise."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Capablanca: trade the defender and the king walk",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "**Trade defender, not just piece:** find bishop that guards his king's squares and trade it off.",
+      "Taking light-squared bishop off leaves king road on light squares; you can take his light bishop, do it.",
+      "**Strategic exchange can be enough:** Capablanca gave up own light bishop to take white one; theme came from it.",
+      "**Bf8 did two jobs:** attacked e6 and defended b2.",
+      "**Undoubling his pawns can be good for you:** helps your pieces, not his."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Taking f3 gave up his double pawns and opened position for your bishop.",
+      "**Supercharge bishop with pawn move:** f3 opened diagonal even though pawn became weak.",
+      "Give bishop diagonal with pawn move; bishop needs diagonal, open it with pawn.",
+      "Pawn sacrifice for diagonal often right in ending; bishop without counterpart pins/probes for free.",
+      "**Plan is king walk:** king goes to a4 then b3, takes f2."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Walk king to weak pawn; king walk needs one target, f2 is enough.",
+      "Trading everything on f2 gives won pawn ending; you can force won pawn ending, take it.",
+      "**Use:** he pawn up but passive — walk king to weak pawn.",
+      "**Limit:** Black only slightly better long time, win needed White mistakes: Ra1, then Rf1.",
+      "Against right defence king walk does not arrive."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Knight against bad bishop: the fixed structure and backward knight moves",
+   "pts": [
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "**Take knight with bishop when bishop has no scope;** trade bishop for strong knight if bishop bad: **Bxe5 is move**.",
+      "If he takes back, gang up on c6 pawn at once: pawn falls, bishop's bad square shows.",
+      "Attack pawn bishop cannot defend.",
+      "**Make pressure mean something: Rc1 then Rc5 pinned d5 pawn.**",
+      "Pin pawn with rook; rook can pin pawn, put it on file."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "**Quiet move allowed when he has no plan:** White can wait while knight improves; quiet moves allowed when pieces have no targets.",
+      "**Knight may go backwards:** path to b4 and c5 wins pawns bishop cannot defend.",
+      "Knight can go backwards and still improve; need squares for knight, go backwards to get them.",
+      "**Fixed structure favours knight, not bishop:** stress pawns, knight wins them.",
+      "In fixed structure knight better piece; bishop with no diagonals is pawn with hat."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "**Centralise king and win pawns.**",
+      "**Use:** knight + his pawns fixed — aim at base.",
+      "**Use:** his bishop bad — keep pawns on its colour.",
+      "**Limit:** not easy from start; White needed several accurate moves.",
+      "Black resignation only after a-pawn and c-pawn about to fall."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rooks and bishop against rooks and knight: the seventh rank",
+   "pts": [
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "**Take bishop, even with good knight: Nxd7+** leaves him weak on light squares.",
+      "Take bishop that guards light squares; his bishop guards light squares, take it.",
+      "**Rc1 precise, not pretty:** threatens Rc6 and Bxa6, back rank in background; play Rc1 and name threats.",
+      "**Take seventh rank: Rc7 puts rook where it belongs** and knight virtually pinned.",
+      "Rook on seventh worth pawn and often game; knight that must stay put is pawn."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "You can reach seventh: go.",
+      "**Tease out pawn moves:** every pawn he pushes leaves weakness on second rank or bishop diagonal, leaves square behind it.",
+      "He can only wait; make him push pawn, note each new weakness.",
+      "**Double rooks on seventh:** winning picture; you have both rooks near seventh, double them.",
+      "**Bc4 ends it:** threat of Rh7 cannot be answered; Bc4 with rook on seventh is mate threat; double rooks and mate."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "**Limit:** his best try d4, answer Rx d5 and pawn majority decides.",
+      "He chose Rd6 instead, weaker defence, so easy win needs his cooperation."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Queens, rooks and same-coloured bishops: shutting the bishop in",
+   "pts": [
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "**Take on f3 and trade queens:** same-coloured bishop ending good for Black because white bishop stranded on g3.",
+      "Trade queens when his bishop bad; bishop shut in, trade everything else.",
+      "**f6 reinforces e5 and shuts bishop in more:** that is plan.",
+      "Shut bad bishop in with pawn; you can fix his bishop with pawn, do it.",
+      "Bishop with no squares worse than knight; same-coloured bishops favour whoever has better one."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "**Keep your pawns off his bishop's colour** and play on other squares.",
+      "**Play for b5 and c4:** queenside pawn breaks give rook+bishop work.",
+      "Pawn break on wing is way into blocked position; you have wing break, prepare it with king.",
+      "**Your rooks must be active ones:** rook on seventh and bishop behind it win pawns.",
+      "Your rook can reach seventh: put it there; active rooks beat extra pawns that cannot move; win pawns with active rooks."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "**Take with pawn that keeps structure;** rest follows.",
+      "**Limit:** White bishop not lost at once; White held while, Black needed b5 break and rook pressure before decided."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two knights against a bishop: the e6 outpost and the passed pawn on d6",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "**Two knights vs bishop good when pawns fixed;** his pawns fixed, trade into two knights vs bishop.",
+      "White small edge, comfortable game; two knights cover more squares than bishop+knight.",
+      "**Take outpost on e6,** where knight cannot be taken: put knight on e6 and let him take it.",
+      "You can put knight on e6: do it.",
+      "If he takes knight, take back with pawn that makes passed pawn."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "**Pawn break d5 makes passed pawn on d6 and fixes his c-pawn:** that is plan.",
+      "You can make passed pawn with break: do it.",
+      "**d6 stronger than it looks:** rook+knight make mate net with it; push pawn to d6, keep knight near it.",
+      "**Knight with pawn on sixth is winning tool,** because it forks and covers queening square.",
+      "Knight+pawn on sixth beat rook; **protected passed pawn on sixth decides games.**"
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Knight guarding queening square also forking piece; look for fork, not only pawn.",
+      "Your pawn on sixth: look for fork.",
+      "**Limit:** black a-pawn gave chances, win needed care: white king must not let a-pawn run.",
+      "Two knights do not win alone; d6 pawn must survive."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,103 @@
+{
+ "id": "U120",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Patterns",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "1. A pattern is a position you have seen before and recognise at once: one researcher puts an expert's store near one thousand patterns, and a grandmaster stores many more, from ten thousand up; the count grows with strength, which is why strong players see the move in seconds.",
+      "There are three kinds to learn: tactic motifs, mating patterns and downside patterns (most courses teach only the first two)."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A mating pattern is the easiest to reuse: learn the picture once and play it in your own games; learn the common mates first (back rank and smothered happen every day) and learn two well before twenty names.",
+      "The name does not matter, the picture of the mating net does; a pattern also names the missing ingredient (one rook on h4, one knight on f2, nothing else).",
+      "A downside pattern is a picture of a fault: king in the centre, loose piece, overloaded piece, each one nameable."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Patterns work in defence too: make air for your king and clear the back rank.",
+      "Recognition speeds the search but does not replace it: the pattern gives the destination and tells you where to look, not what to play, and calculation finds the moves that reach it; calculation alone can find the same mate but a known pattern finds it faster."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "2. Procedure: look at the opponent's king and name the mating picture it resembles, list the pieces that picture needs, compare with the board (what is missing?) and look for the forcing move that supplies the missing piece or square; check the pattern in defence too: does your own king fit it?"
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "When you solve a puzzle name the pattern before you move; when his king is short of squares check the smothered pattern (in a smothered mate the knight mates and the king's own pieces block it); a back-rank mate needs one thing, a king with no air; when you drill take mating patterns first, since they repeat most; when you see a fault name it."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Use it when the opponent's king is on the back rank with pawns in front (count the checks on the eighth rank), a rook can reach the second rank near the king (look at the smothered picture), your own king has no air (make a square before you need it), and when you are stuck (name the mating picture and work backwards).",
+      "3. A pattern that does not fit the squares is a trap: the same mating net fails when one escape square stays open, so recognise the picture and then count."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A pattern can also mislead: a player who sees a familiar picture may force the moves that fit it and miss a simpler win, as in L1's second example where a plan replaced the free capture; the pattern is a candidate, not a proof."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Puzzles",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "4. A puzzle gives you the advantage already: the work is to finish it, a different skill from building it.",
+      "There is no clock and no rating on the line, so you can look for the best move for both sides; the difficulty can be levelled so training grows with you, and the feedback is immediate.",
+      "You can chase precision, the best move for White and the best defence for Black, all the way to the end; timed solving is not the method here, take as long as you need."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The limit: in a real game nothing tells you that a combination exists and the advantage is not there yet.",
+      "5. Procedure: ignore the clock and take the position seriously; find the forcing moves first and name their spices; find his best defence, not the first you see; play the line to a quiet position; compare two candidate moves that look alike; write down why the loser fails."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A puzzle is the place to be a perfectionist: find the defender's best move before you trust your line, two moves that look the same often are not, and no clock means no excuse for a shallow line.",
+      "Use it to train (solve without a clock), when two moves look equal (calculate both to the end), when you miss tactics in games (use puzzles to build the pattern), and when you finish a puzzle (say why the other move fails)."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: puzzle skill is not game skill: a puzzle tells you a win exists and gives a good position, a real game does neither, and a player who treats every position as a puzzle forces moves that weaken the position."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

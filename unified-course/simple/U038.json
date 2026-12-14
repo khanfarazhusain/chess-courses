@@ -1,0 +1,43 @@
+{
+  "id": "U038",
+  "secs": [
+    {"h": "The windmill", "pts": [
+      {"n": 1, "x": "A windmill is a discovered check that keeps coming back: each check wins material, and the same position returns.", "sub": [
+        "It needs a battery aimed at his king. The back piece is the mill: usually rook and bishop, also rook and knight or bishop and knight.",
+        "A queen is rare: with a queen you would usually just mate.",
+        "The front piece must be able to check every turn."
+      ]},
+      {"n": 2, "x": "The classic shape:", "sub": [
+        "Your rook checks on g7, guarded by a bishop on the long diagonal to h8. The king steps into the corner.",
+        "The rook moves along the seventh rank, opening the bishop's line: check again. It takes one piece per check, returns to g7, and repeats until the seventh rank is empty.",
+        "His king must have only two squares, the third blocked by his own piece (e.g. king on g8, f8 blocked). Else it walks out on the third check."
+      ]},
+      {"n": 3, "x": "The tempo is the whole mechanism: every move is a check, so he never gets the free move that would save his material.", "sub": [
+        "Take with check, not for free: one capture with check beats two without, and you still move again.",
+        "Do not stop the checks to take a loose or pinned piece.",
+        "Harder version: a double check, where the front piece also checks and nothing can block."
+      ]},
+      {"n": 4, "x": "How to play it:", "steps": [
+        "Pin the piece that guards the checking square (a pinned guard can be used).",
+        "Put the rook on g7 with check, guarded by the bishop.",
+        "Count the king's squares and the pieces on the seventh rank. Count what the front piece can take on its way round before you look for mate.",
+        "Start with the capture that removes his best defender, not the biggest piece.",
+        "If the king has one flight square, cover it first: the sweep becomes mate in two.",
+        "Stop while it pays: the last move must be mate, taking the queen, or a retreat to a safe square, or you lose a piece."
+      ]},
+      {"n": 5, "x": "The same geometry wins in the endgame, collecting rooks instead of kings.", "sub": [
+        "Defence is prevention: never allow rook (or queen) and bishop aimed at your king with a loose piece near the line.",
+        "Once it runs, your only resource is a square for your king: a pawn move, or a piece sacrifice that opens luft."
+      ]},
+      {"n": 6, "x": "Limits: the windmill is rare and fragile.", "sub": [
+        "It needs a perfect battery, a king with nowhere to go, and loose material on the lines.",
+        "Mostly the same discovered check wins one piece. Hunting the sweep instead turns a win into a draw.",
+        "Unforced, it is only a check. With a third king square, two squares instead of one, or a rook on g7 not really guarded, it stops on the second move: a rook for a pawn.",
+        "Check that no enemy piece can take the piece giving the discovered check."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U038.p1": [["windmill = discovered check that keeps coming back; series of checks each winning, same position returns", 1], ["battery at king; back piece the mill: rook+bishop, rook+knight, bishop+knight", 1], ["queen rare, would mate instead", 1], ["front piece moves with check every turn", 1], ["classic: rook checks g7 guarded by bishop on long diagonal to h8; king into corner", 2], ["rook swings along seventh off diagonal, each step opens bishop line", 2], ["sweeps one piece per check, returns to g7, until seventh empty", 2], ["king only two squares, third blocked by own piece (g8, f8 blocked) or walks out on third check; single square makes seesaw", 2], ["every move check, no free move; tempo is mechanism", 3], ["take with check; one with check worth more than two without; version two you still move again", 3], ["do not stop to take loose or pinned piece", 3], ["double check harder version, front piece checks, no block", 3], ["method: pin guard of checking square", 4], ["rook g7 with check guarded by bishop; count squares; count pieces on seventh; count what front piece takes before mate", 4], ["start with capture removing best defender not biggest", 4], ["one flight square: cover first, mate in two", 4], ["stop while it pays; last move mate, queen, or retreat to safe square, else lost piece", 4], ["same geometry in endgame collecting rooks", 5], ["defence prevention: no rook/queen+bishop at king with loose piece near line", 5], ["only resource: give king square by pawn move or sacrifice opening luft", 5], ["rare and fragile: perfect battery, king nowhere, loose material", 6], ["mostly worth one piece; hunting sweep turns win to draw", 6], ["unforced only check: third square, two squares, g7 rook not guarded: stops second move, rook for pawn", 6], ["no enemy piece can take discovering piece", 6], ["references L81, L76, L22, L82, L73, L83, L35, L62", "ref"]]
+  }
+}

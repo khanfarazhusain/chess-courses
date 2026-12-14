@@ -1,0 +1,392 @@
+{
+ "id": "U137",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Lectures, one statement each",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A pawn in front of the king is a wall: take it and the wall is gone; the capture can be a sacrifice and the file it opens is the payment.",
+      "A pawn move by the defender can also open the line you need.",
+      "Look at the squares the capture opens, not only at the material it wins; the mate often needs one more move after the pawn goes.",
+      "Procedure: find the pawn that blocks your line; find the forcing move that removes it; play the reply and look at the new line; find the check that uses the line; count the king's squares."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Tips: a pawn capture can be worth more than the piece given; the file behind the pawn is the real target; a defending pawn move can open your line; look at the pawns in front of the king first.",
+      "Use it: your rook cannot reach the king (find the pawn in the way); a pawn stands in front of the king (take it with check); your bishop needs a diagonal (find the pawn that blocks it); the opponent must recapture (look at the file)."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Limit: taking the pawn is not always right (the recapture can open a line for the opponent; the pawn can be poisoned); when the reply is free, the capture must be calculated like any other move.",
+      "A check can open a line for another piece; the check is the tool and the mate is the point.",
+      "In the transcript the rook took on h6 and the pawn that recaptured opened a diagonal; after the recapture the queen check on e5 was mate; so the first check is not the win, it is the move that makes the win."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A pawn that takes always changes the diagonals.",
+      "Procedure: name the lines the recapture opens; list the checks on those lines; play the one that covers the king's squares; confirm the mate; play it.",
+      "Tips: a recapture opens lines (the mate hides there); the first check can be a preparation; look at the long diagonal after a pawn moves; confirm the mate before you play it.",
+      "Use it: your check is taken by a pawn (look at the diagonals); a pawn stands in the way (give a piece for it)."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Limit: opening a line can open it for both sides; a sacrifice can be refuted by a recapture that helps the defender; the transcript's line is forced at every move; when the opponent has a choice, the opened line may not be yours.",
+      "The queen checks did nothing; the queen capture on g8 did not make a weakness that could be used; the rook capture on g8 was the move (it forced the recapture and left f6 weak); the bishop check on g7 was mate."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "One capture gave a weakness and a liberation at the same time; follow the spices: the weakness names the check, and the check names the mate.",
+      "Procedure: list the checks and drop the ones with no weakness behind them; name the square that is weak after the recapture; use the diagonal the pawn move opens.",
+      "Tips: a capture with check leaves a weak square; the bishop mates on the long diagonal; two steps: the weakness, then the mate."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Use it: checks do nothing (try the capture with check); the mop-up is slow (find the mate).",
+      "Limit: opening the long diagonal can open it for the defender's bishop too; the weak square may be guarded; when the recapture guards f6, the capture is a trade."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Most checks were dropped because the weakness they made could not be reached; the queen capture on c3 was the move (it took the defender of e4, so e4 became weak; the king had to take and the knight check on e4 was mate; the capture had also taken the escape square d2).",
+      "A winning move is not the end; look for the stronger follow-up."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Procedure: list the checks and drop the ones with an unreachable weakness; find the capture that takes a defender near the king; name the squares it defended, including the escape squares; mate or win material with the next check.",
+      "Tips: a capture can take both jobs away; look for the stronger move after the strong one.",
+      "Use it: the king goes to the corner: check it.",
+      "Limit: when the king went to c1 instead, the queen check on a3 won more material, and the position was winning anyway."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The queen was attacked; the rule is: do not panic, calculate.",
+      "The bishop was already looking at the squares near the enemy king, so the checks came first, even the wild ones.",
+      "The queen capture on h7 was a check and took the pawn in front of the king; that is liberation spice: the h-file and the square h8 opened.",
+      "Procedure: note that your queen is attacked and stay calm; look at the squares your pieces already watch near the enemy king.",
+      "Tips: an opened file near the king is a killer square."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Use it: the file opens (put a rook on it); the square h8 is free (mate there).",
+      "Limit: the king does not always have to take; the opened line can be blocked; check that the piece is defended.",
+      "The checks were few; the bishop capture on g2 and the queen capture on g2 were dropped because nothing followed.",
+      "The queen capture on h2 stayed; it took the pawn in front of the king and opened the h-file, so the square h1 became free; that is liberation spice."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A capture in front of the king is a check and a door opener in one; the clearer the crack, the faster the move.",
+      "Tips: the king must take when the piece is safe; the opened file gives a check; a simple mate is enough.",
+      "Use it: two captures look alike: keep the one with spice.",
+      "Limit: the king need not take when the piece is not defended; check the defence of the capturing queen.",
+      "Few checks, so the one check was easy to pick: the rook capture on b8 (bishop won, enemy king left in a cage)."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "A king in a cage is locking spice you can use.",
+      "When the king took back, a new check was ready: the queen capture on e5 (it broke the f-file open, so the rook check on f8 came; the enemy could only delay with the queen on e8, and the rook took it).",
+      "Procedure: count what the enemy can throw in the way; take the blocking piece.",
+      "Tips: a king in a cage is spice you can use later.",
+      "Use it: the king is in a cage (look at the files); the enemy blocks (take the blocker)."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Black had no check; list the captures: knight capture on d1, queen capture on c5, and queen capture on d7.",
+      "The queen capture on d7 took a rook and made a weakness of the last move (the first rank was weak); the enemy could refuse the trade, but then it lost the rook and the game on material; so the capture won in both cases.",
+      "Procedure: drop the captures that lose the piece for nothing.",
+      "Tips: count both answers: the trade and the refusal."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Use it: the king has one escape (cover it); the enemy must block (take the blocker).",
+      "White already had a lock on the enemy king (bishops and queen took escape squares away); the checks on offer, the bishop check on e7, and the queen checks on d7 and e8 added nothing."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "So a major threat was tried: an attack on the enemy queen; the pawn move to g4 and the queen move to g4 weakened the white king (dropped); the bishop move to g6 was different (the bishop attacked the enemy queen on h5 and left the square d3, so the d-file was open for the rook).",
+      "Procedure: choose the move that does a second job: it opens a file.",
+      "Tips: an attack on the queen wins a tempo; the piece that blocks the file becomes the target.",
+      "Use it: your checks add nothing (attack the queen)."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Limit: the mate needs the enemy to block on d7 or to take the bishop on g6; black has other moves (bishop to d7 at once or bishop to d4) and then the win is slower; count those lines before calling it forced.",
+      "Two checks: the knight check on f2 and the knight check on g3; not every check is equally good, so the spice of each was tested.",
+      "One move also made a weakness on the back rank, but the weakness could not be used (squares d1 and f1 were covered)."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The knight check on g3 was different: the knight left g3, so a pawn moved, and that freed the h-file; the road to the king was open.",
+      "Procedure: test each one for the weakness it makes; drop the checks whose weakness is covered.",
+      "Tips: a check that only weakens a covered square is not spice; a pawn move can open a whole file; compare two checks before you choose.",
+      "Use it: the file near the king opens (bring the rook); the rook reaches h5 (mate)."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Limit: no board image came with this lecture, so the position could not be checked and no example is taken from it.",
+      "The enemy could move the king to g7 and stay a pawn down, but that loses slowly; so the capture on g6 was assumed, to punish the knight; the sacrifice worked.",
+      "The knight on h7 could not defend enough, even though it gave a double attack; it was just short.",
+      "Procedure: use the new check the capture creates; count the material in each branch."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Tips: a defender who must give material is not a defender; count the material in both branches, not only in one; one check is enough to start.",
+      "Use it: one check only: test it, do not skip it; the double attack fails: win the material.",
+      "The rook capture on d6 was dropped: it won a pawn but left Black many answers and the line became hard to calculate.",
+      "The queen capture on g5 was kept, because it forced an answer; the transcript calls the forcing move a duty to yourself."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "After the capture, the king was still in a cage, and a new check appeared; the transcript noticed a check would open the cage, so it was not played; the win came from a quiet move (rooks were doubled, mate on h8 could not be stopped).",
+      "Procedure: check all the captures; ask how many replies each capture leaves; set up the threat with a quiet move.",
+      "Tips: a capture of a pawn can cost you the whole line; a forcing move limits the enemy's answers (that is its value).",
+      "Use it: do not open the cage around the king for free."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Limit: the bank position for puzzle id 681 was checked with python-chess; the black piece on g5 is a bishop and the black pawn on h7 cannot take it, so the capture and recapture of the transcript do not exist there; no example comes from that id.",
+      "Three checks: the rook check on g1, the knight capture on h4, and one more.",
+      "The rook check on g1 was dropped: the weakness on f3 was not exploitable and Black could calm the position with a rook move."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "The knight capture on h4 was kept: it gave the knight and pulled the g-pawn away from g3; the rook mate on g1 ended the game; if the king went to h2 instead, the queen check on h3 or the rook check on h1 also mated.",
+      "Procedure: keep the capture that pulls a pawn off the king's square; walk the king with queen checks.",
+      "Use it: the king has a shield (take the piece that holds it)."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Limit: the bank's record for puzzle id 765 holds a different board; the FEN sits one record back (puzzle 760) and the line mates there; no example comes from that id.",
+      "Drop the check that lets the enemy regroup; follow the king onto the file.",
+      "Tips: calm answers are enough to refute a slow check.",
+      "The transcript counts the material: even if the knight is lost later, White stays the exchange up."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Black's best try was the queen check on a5; the bishop block on d2 answered the check and attacked the queen at the same time; the bishop check on b5 was mate because the king had no square on the eighth rank.",
+      "Use it: a piece is loose (take it); the enemy checks (answer with a block that attacks).",
+      "No checks on the board, so the transcript went straight to the captures.",
+      "The knight took on d6 and attacked the queen, so the replies were limited; the queen had to go to c7."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "The knight check on e8 forked the king and the queen (the transcript calls this the crusher of the position).",
+      "Procedure: finish with the fork.",
+      "Tips: a knight on the sixth rank is a fork machine; evaluate the material before you give a piece.",
+      "A forced sequence starts with a capture the opponent cannot refuse (Rxg7+ forces Kxg7).",
+      "Bh6+ drags the king out of the cage; after Kxh6, Qh4+ and Qh7# mate; after Kg8 or Kh8, Qxf8# mates on the killer common square f8."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "A check that drags the king out can open a mating net.",
+      "Procedure: play Bh6+ to drag the king; judge each branch to mate.",
+      "Tips: Qh7# is the mate after the king is dragged to h6.",
+      "Use it: a killer common square (f8) is already scanned.",
+      "Bxf7+ is really forcing; Kxf7 loses to Ng5+ Kf6 Nd5#; if Kf8, Ne6 wins the queen (weakness of the last move); if Ke8 or Kf8, the e6 square is used to win the queen."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "At minimum, white has a big advantage (pawn plus shattered king); f7 is always a vulnerable square.",
+      "A check that wins material in all variations is very strong.",
+      "Procedure: judge the final position: big advantage; prefer the check that wins in all variations.",
+      "Tips: Bxf7+ works because f7 is vulnerable.",
+      "Use it: you want a big advantage."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Rxh7+ Kxh7 Qh4+ mates; Rxh7+ liberates the h file; Qh4+ is the final blow; the opponent resigned.",
+      "Procedure: verify the mate.",
+      "Use it: a check can liberate a file (h file).",
+      "Qxd8 Qxd8 Rf8+ Kg7 R1f7+ mates next move (Qxd8 creates a weakness of the last move, d8).",
+      "Qxe5 Qc8 Qxf6 wins material."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Rxa4 Bxa4 Qf5 wins material (Rxa4 removes the defender of a4).",
+      "Rxg7+ Nxg7 Qf7+ Kh8 Qf8+ Rxf8 Rxf8++ mates.",
+      "Rxe3 wins (2.fxe3 Qxg5 or 2.Qxe3 Bf4) (black to play); it exploits a downside of the last move (loose rook).",
+      "Qxd7+ Rxd7 Nc7+ Rxc7 Rd8++ mates.",
+      "Nxf7 Kxf7 Bxg6+ Kg8 Bf7+ Kxf7 Qh5+ Kg8 Qg6+ Bg7 Qxg7++ mates."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Qxd5 exd5 exd6+ (any) dxc7 wins material.",
+      "Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ (black to play).",
+      "Nxh6+ gxh6 Qxh6 Rxf1+ Rxf1 Nf8 Bf7++ mates.",
+      "Qxf7+ Rxf7 Rxc8+ Bd8 Rxd8++ mates.",
+      "Bxf2 Qxd7 Ne3+ Kxf2 Nxd1+ Qxd1 Rxd1 (black to play)."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Rxe7 Nd5 Rxe6+ Nxb4 Bd6+ Kf7 (3...Kg8 Re8+ Kf7 Re7+ Kg8 Bxb4) 4.Re7+ Kg8 5.Bxb4 wins.",
+      "Rxg3+ Kxg3 Rg6+ Kf2 Qc2+ (black to play).",
+      "Bxh3 Qxh3 Ng4+ Kg2 Ne3+ Kh2 Nxf1+ Qxf1 Rf2+ Qxf2 Bxf2 wins (black to play).",
+      "Bxf5 exf5 Rxe8 (or 1...Qxf5 Qxh6+ Kf7 Rf3) wins (Bxf5 works because it creates a weakness, f5).",
+      "Rxg6 Qxg6 Rg3 Qb1+ Kh2 Rg8 Qh5+ Rg6 Qxh7+ Kf8 Qe7+ Kg8 Qe8+ Kh7 Qh8++ mates."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Rxa3 Qxa1+ Rb1 Re1+ mates (black to play).",
+      "Qxf7+ Kxf7 Bd5+ Kg6 Bf7++ mates.",
+      "Rxc1 Qxc1 Bxe6+ Kh8 Bxg7+ Kxg7 Qf7+ Kh8 Qf6++ mates.",
+      "Qxf4 Bxf4 Rxh5 gxh5 Rxh5 (white soon mates on h8).",
+      "Bxc3 bxc3 g5 Nh3 Rxe2 wins a piece (black to play)."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Qxf3+ gxf3 Rh1+ Kg2 R8h2+ Kg3 Rh3+ Kg2 R1h2+ (black to play).",
+      "Qxg2+ Qxg2 Ng3+ hxg3 Rh8++ mates (black to play).",
+      "Rxg7 Bxg7 Rxh6+ Bxh6 Qxh6++ mates.",
+      "Rxd6 Bxd6 Qg7++ mates.",
+      "Rxe4+ fxe4 Bg4++ mates (black to play)."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Qxf1+ Kxf1 Ra1+ Qc1 b2 wins material (black to play).",
+      "Qxg7 Kxg7 Nxd7 Kg8 Nf6+ Kf7 Nd5+ Kg8 Nxc7 wins (white to move).",
+      "Rxe7 Kxe7 Re1 wins (white to move).",
+      "Nxf6+ Nxf6 Rxf6 Qxf6 Re8+ Rxe8 Qxe8+ Bf8 Qxd7 wins (white to move).",
+      "Bxh6 gxh6 Qxh6+ Bxh6 Rg7+ Kh8 Rxh6++ mates (white to move)."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Bxd7 Bxd7 Rxd7 Qxd7 Nf6+ gxf6 Rg1+ wins (white to move).",
+      "Qxd4 Qxd4 Nf5 wins (white to move).",
+      "Nxf3+ is the follow up.",
+      "Qxd7 Rxd7 Re8+ Kh7 Rcc8 Rd8 Rexd8 wins (white to move).",
+      "Rxg5+ hxg5 h6+ Kxh6 Qh8+ Rh7 Qxh7++ mates (white to move)."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "Qxb7+ Kxb7 Bxd7+ Ka8 Rxb8+ Kxb8 Rb1+ Ka8 Bc6 mates (white to move).",
+      "Qxf4 wins a piece (2.exf4 Rh1 mate) (black to play).",
+      "Qxe4 Rxe4 Bxe4 Qe2 Rd1+ Qxd1 Nf2+ wins (black to play).",
+      "Qxd5 Bxd5 (2.Qf3 Qxf3 3.Bxf3 Bxf3) Bxd5 and mates on h1 (black to play).",
+      "Qxh7+ Kxh7 2.hxg7+ Bh5 3.g8=Q+ Rxg8 4.Rxh5++ mates (white to move)."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Bxh2 wins (2.Kxh2 Rh6+ 3.gxh6 Rh5++) (black to play).",
+      "Rxg7 Kxg7 2.Qg4+ (2...Kh8 3.Bxf6+ Bxf6 4.Qh5) wins (white to move).",
+      "Rxg5+ Nxg5 2.Ng3+ Ke5 3.f4++ mates (white to move).",
+      "Qxf7+ Bxf7 2.Rfxf7+ Kxg6 3.Rg7+ Kh5 4.Rxh7+ Kg6 5.Rcg7++ mates (white to move)."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}
