@@ -1,7 +1,7 @@
 /* Adam runs in its own Web Worker so the board never freezes while it thinks.
  * Messages: {id, type:'think', fen, opts} | {id, type:'explain', fen, uci, opts} | {id, type:'review', moves, opts} */
 self.window = self;                                   // chess.js puts Chess on window
-importScripts('../../practice/chess.js', 'adam-core.js', 'adam-rules.js', 'adam-book.js', 'adam-motifs.js', 'adam.js');
+importScripts('../../practice/chess.js', 'adam-core.js', 'adam-rules.js', 'adam-book.js', 'adam-motifs.js', 'adam-search.js', 'adam-weights.js', 'adam-judgment.js', 'adam.js');
 self.onmessage = e => {
   const d = e.data;
   try {

@@ -465,7 +465,7 @@
     let h = '';
     if (id === 'adam') {
       h += `<div class="seg four">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
-        <p class="muted small">1 checks only his direct answer to each move; 2-4 also follow checks and captures further. Every level runs the whole move loop and every rule of the phase.</p>`;
+        <p class="muted small">1 looks 2 moves deep; 2 up to 4; 3 as deep as 0.7 s allows (usually 5-7 moves); 4 as deep as 2 s allows. Every level runs the whole move loop, every rule of the phase, the weighted judgement terms and the safety check (no material given away without a forced return).</p>`;
     } else if (id === 'stockfish') {
       h += `<div class="seg two">${[['elo', 'Elo 1320-3190'], ['skill', 'Skill 0-20']].map(([m, t]) => `<button class="${s.mode === m ? 'on' : ''}" data-pmode="${m}">${t}</button>`).join('')}</div>`;
       h += s.mode === 'skill' ? slider('skill', 0, 20, 1, s.skill, 'Skill level') : slider('elo', 1320, 3190, 10, s.elo, 'Elo');

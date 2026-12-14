@@ -4,7 +4,8 @@
  *   reading his last move (step 1), loose pieces (2), targets (3), which room (phase) it is in and why,
  *   the rule sets of that room and the facts they read, the candidate list (4), the spices (5),
  *   the calculation of every candidate with his replies, the expected line and what was cut short (6),
- *   the 0.7-pawn gate, every rule that fired on every kept move, the ranking, his best answer (7) and the move (8).
+ *   the gate and the safety check, every rule and every weighted judgement term on every kept move, the ranking,
+ *   his best answer (7) and the move (8).
  * Each step is drawn on its own board (the app's 2D/3D board) with arrows and marked squares.
  *
  * The trace comes from Adam itself: Engines.bestMove('adam', fen, {trace:true, all:true, ...}) (engines/adam/adam.js).
@@ -156,8 +157,8 @@
       <table class="lpt"><tr><th>Question</th><th>Answer</th></tr>${d.tests.map(t => `<tr><td>${esc(t.q)}</td><td class="${t.yes ? 'lpyes' : 'lpno'}">${esc(t.a)}</td></tr>`).join('')}</table>
       <p>→ <b>${esc(ph.name)}</b>: ${esc(ph.why)}.</p>`);
 
-    const fired = new Set(); C.forEach(c => (c.rules || []).forEach(x => fired.add(x.id)));
-    add('rules', 'Rule sets of this room', `<p class="lpq">Every rule of the room is run on every candidate that survives the calculation.</p>
+    const fired = new Set(); C.forEach(c => (c.rules || []).concat(c.judg || []).forEach(x => fired.add(x.id)));
+    add('rules', 'Rule sets of this room', `<p class="lpq">Every rule of the room is run on every candidate that survives the calculation. The judgement rules, which a machine cannot answer with yes or no, are weighted terms: each measures one thing on the board and multiplies it by its weight, fitted on the course's worked examples.</p>
       ${tr.sets.map(s => `<details class="lpd" ${S.view === 'steps' ? 'open' : ''}><summary><b>${esc(s.name)}</b> · ${s.rules.length} rules · ${s.rules.filter(x => fired.has(x.id)).length} fire on some move</summary>
         <ul class="lprl">${s.rules.map(x => `<li class="${fired.has(x.id) ? 'on' : ''}"><b>${esc(x.id)}</b> ${esc(x.title)} <small>${esc(x.guide || '')} ${esc((x.lessons || []).join(' '))}</small></li>`).join('')}</ul></details>`).join('')}
       <p class="small"><b>Facts the rules read in this position</b></p>${tr.facts.length ? li(tr.facts.map(f => esc(f.text))) : '<p class="muted small">nothing special</p>'}`);
@@ -193,8 +194,8 @@
     // step 6: the calculation
     const s6 = L(6);
     add('calc', 'Step 6 · How deep to calculate', `<p class="lpq">Calculate every candidate to a quiet position and judge it in one word.${lessons(s6.lessons)}</p>
-      ${li([`Level ${tr.level}: captures followed ${tr.depth} plies further, checks ${tr.checks} more`,
-        tr.extra ? `<b>Key moment</b> (${esc(tr.keyMoment.join(', '))}): forcing moves get ${tr.extra} extra plies` : 'Not a key moment: no extra depth',
+      ${li([`Level ${tr.level}: every candidate, every reply and every next move, <b>${tr.searchDepth || tr.depth} moves deep</b>, then the captures and checks until the position is quiet (${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms)`,
+        tr.extra ? `<b>Key moment</b> (${esc(tr.keyMoment.join(', '))}): 40% more time to calculate` : 'Not a key moment: normal time',
         'For each candidate Adam lists <b>all</b> of his replies and assumes the best one for him',
         `The position now is judged ${fmtV(tr.judgeNow)} (${word(tr.judgeNow)}) for ${side(me)}`])}`);
     if (det !== 'summary' && (CK.key || []).length) add('calc', 'Step 6 · Is this a key moment? (guide section 2)', `<p class="lpq">A key moment deserves more calculation. Adam asks each trigger:</p>${(CK.key || []).map(ans).join('')}<p>${tr.extra ? `→ <b>Key moment</b>: forcing moves get ${tr.extra} more plies.` : '→ Not a key moment (or level 1): normal depth.'}</p>`, { sub: true });
@@ -205,7 +206,8 @@
       const reps = c.replies.slice().sort((a, b) => a.v - b.v);
       const top = reps.slice(0, 6).map(x => { const s = fenAfter(line[0] ? line[0].fen : fen, [x.uci])[0]; return `${esc(s ? s.san : x.uci)} ${x.bound ? '≥ ' : ''}${fmtV(x.v)}`; });
       const verdict = c.mate ? '<b class="lpgood">Checkmate: played at once.</b>' : c.draw ? 'Repeats a position or draws: worth 0 (−0.25 when Adam is not worse).'
-        : c.stalemate && !c.replies.length ? 'Stalemate: worth 0.' : c.out === 'gate' ? `<b class="lpbad">Dropped</b>: more than ${(tr.gate / 100).toFixed(1)} below the best.` : c.out === 'mated' ? '<b class="lpbad">Dropped</b>: walks into mate.' : '<b class="lpgood">Kept</b> for the rules.';
+        : c.stalemate && !c.replies.length ? 'Stalemate: worth 0.' : c.out === 'gate' ? `<b class="lpbad">Dropped</b>: more than ${(tr.gate / 100).toFixed(1)} below the best.` : c.out === 'mated' ? '<b class="lpbad">Dropped</b>: walks into mate.'
+        : c.out === 'unsafe' ? `<b class="lpbad">Refused by the safety check</b>: the line leaves me ${(c.given / 100).toFixed(1)} down with no forced return.` : c.sac === 'judged' ? `<b class="lpgood">Kept</b>: a positional sacrifice of ${(c.given / 100).toFixed(1)}, judged sound (J1/J2).` : '<b class="lpgood">Kept</b> for the rules and the judgement terms.';
       const body = `<p>${chip(c.kind, KIND[c.kind])} candidate ${c.order + 1} of ${C.length}${c.spices.length ? ` · spice: ${esc(c.spices.join(', '))}` : ''}</p>
         ${c.replies.length ? `<p class="small">His replies: <b>${c.replies.length}</b> of ${c.replies.length + (c.cut ? c.cut.left : 0)} looked at${c.cut ? ` · <b>cut short</b>: after ${c.cut.after} repl${c.cut.after > 1 ? 'ies' : 'y'} this move was already ${((tr.best == null ? 0 : 260) / 100).toFixed(1)}+ worse than the best so far, so the other ${c.cut.left} were not needed` : ''}${c.floor != null ? '' : ''}.</p>
         <p class="small">Best for him first: ${top.join(' · ')}${reps.length > 6 ? ' …' : ''} <span class="muted">(≥ = proved at least this good for me; searching further was not needed)</span></p>` : ''}
@@ -233,7 +235,10 @@
     }
     const kept = C.filter(c => !c.out), out = C.filter(c => c.out);
     const valRows = C.slice().sort((a, b) => b.calc - a.calc);
-    add('gate', 'Step 6 · Tactics first: the 0.7-pawn gate', `<p class="lpq">Only moves within ${(tr.gate / 100).toFixed(1)} pawn of the best calculated value (${fmtV(tr.best)}) stay. A rule can never pay for lost material (U230).</p>
+    const sf = tr.safety || { blocked: [], allowed: [] };
+    add('gate', `Step 6 · Tactics first: the ${(tr.gate / 100).toFixed(1)}-pawn gate and the safety check`, `<p class="lpq">Only moves within ${(tr.gate / 100).toFixed(1)} pawn of the best calculated value (${fmtV(tr.best)}) stay. A rule can never pay for lost material (U230).</p>
+      <p class="small"><b>Safety check</b>: a move whose expected line leaves me 1.5 pawns or more down without mate is a sacrifice. It is played only as a positional pawn or exchange sacrifice that the judgement terms J1/J2 find paid for (U158, U159), or when every other move is worse. A queen or a piece is never given for "compensation".
+      ${sf.blocked.length ? `<br><b class="lpbad">Refused</b>: ${sf.blocked.map(esc).join('; ')}` : '<br>Nothing refused in this position.'}${sf.allowed.length ? `<br><b class="lpgood">Judged sound</b>: ${sf.allowed.map(esc).join('; ')}` : ''}</p>
       <p class="small"><b class="lpgood">Kept ${kept.length}</b>: ${kept.map(c => `${esc(c.san)} ${fmtV(c.calc)}`).join(' · ') || 'none'}</p>
       <p class="small"><b class="lpbad">Dropped ${out.length}</b>: ${out.map(c => `${esc(c.san)} ${fmtV(c.calc)}`).join(' · ') || 'none'}</p>
       ${det === 'summary' ? `<table class="lpt"><tr><th>Move</th><th>Kind</th><th>Value</th><th>Line</th></tr>${valRows.map(c => `<tr class="${c.out ? 'out' : ''}"><td>${esc(c.san)}</td><td>${c.kind}</td><td>${fmtV(c.calc)}</td><td>${esc(c.line.map(x => x.san).join(' '))}</td></tr>`).join('')}</table>` : ''}`,
@@ -242,13 +247,14 @@
     // the room's rules on each kept move
     const ranked = kept.slice().sort((a, b) => b.score - a.score);
     const ruleList = det === 'summary' ? ranked.slice(0, 4) : ranked;
-    const ruleTxt = c => (c.rules || []).length ? `<table class="lpt"><tr><th>Rule</th><th>Points</th><th>Why</th></tr>${c.rules.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td><b>${esc(x.id)}</b></td><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No rule of the room fired on this move.</p>';
+    const ruleTxt = c => ((c.rules || []).length ? `<table class="lpt"><tr><th>Rule</th><th>Points</th><th>Why</th></tr>${c.rules.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td><b>${esc(x.id)}</b></td><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No rule of the room fired on this move.</p>')
+      + ((c.judg || []).length ? `<p class="small"><b>Judgement terms</b> (measure × weight = points)</p><table class="lpt"><tr><th>Term</th><th>Measure</th><th>Weight</th><th>Points</th><th>Why</th></tr>${c.judg.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td><b>${esc(x.id)}</b></td><td>${x.f}</td><td>${x.w}</td><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No judgement term measured anything on this move.</p>');
     ruleList.forEach((c, i) => add('rules2', `Rules on ${c.san} (${i + 1}/${ruleList.length})`,
-      `<p class="small">Calculated ${fmtV(c.calc)} · rules ${c.ruleSum >= 0 ? '+' : ''}${(c.ruleSum / 100).toFixed(2)}${c.kind !== 'safe' ? ' · +0.03 because it asks a question (forcing)' : ''} = <b>${fmtV(c.score)}</b></p>${ruleTxt(c)}`,
+      `<p class="small">Calculated ${fmtV(c.calc)} · rules ${c.ruleSum >= 0 ? '+' : ''}${(c.ruleSum / 100).toFixed(2)} · judgement ${(c.judgSum || 0) >= 0 ? '+' : ''}${((c.judgSum || 0) / 100).toFixed(2)}${c.kind !== 'safe' ? ' · +0.03 because it asks a question (forcing)' : ''} = <b>${fmtV(c.score)}</b></p>${ruleTxt(c)}`,
       { ar: [[c.uci.slice(0, 2), c.uci.slice(2, 4), c.uci === tr.pick ? 'pick' : 'kept']] }));
     const mateFirst = pick && pick.mate;
     add('choose', 'When rules collide: the ranking', `<p class="lpq">Order of the guide (section 8): tactics first${mateFirst ? ' — a mate is played at once' : ''}; then the room's rules choose. Of two equal moves, the one that asks more wins.</p>
-      <table class="lpt"><tr><th>#</th><th>Move</th><th>Calc</th><th>Rules</th><th>Total</th></tr>${ranked.slice(0, det === 'summary' ? 6 : 12).map((c, i) => `<tr class="${c.uci === tr.pick ? 'pick' : ''}"><td>${i + 1}</td><td>${esc(c.san)}</td><td>${fmtV(c.calc)}</td><td>${c.ruleSum >= 0 ? '+' : ''}${(c.ruleSum / 100).toFixed(2)}</td><td><b>${fmtV(c.score)}</b></td></tr>`).join('')}</table>`,
+      <table class="lpt"><tr><th>#</th><th>Move</th><th>Calc</th><th>Rules</th><th>Judgement</th><th>Total</th></tr>${ranked.slice(0, det === 'summary' ? 6 : 12).map((c, i) => `<tr class="${c.uci === tr.pick ? 'pick' : ''}"><td>${i + 1}</td><td>${esc(c.san)}</td><td>${fmtV(c.calc)}</td><td>${c.ruleSum >= 0 ? '+' : ''}${(c.ruleSum / 100).toFixed(2)}</td><td>${(c.judgSum || 0) >= 0 ? '+' : ''}${((c.judgSum || 0) / 100).toFixed(2)}</td><td><b>${fmtV(c.score)}</b></td></tr>`).join('')}</table>`,
       { ar: ranked.slice(0, 3).map((c, i) => [c.uci.slice(0, 2), c.uci.slice(2, 4), i ? 'kept' : 'pick', String(i + 1)]) });
     const s7 = L(7);
     add('safety', 'Step 7 · His checks, captures and threats against my move', `<p class="lpq">Before letting go: what is his best answer?${lessons(s7.lessons)}</p>${li(s7.found.map(esc))}`, { ar: s7.marks.ar });

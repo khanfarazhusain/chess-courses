@@ -18,6 +18,7 @@ FILES = ["0-before-the-game", "1-every-move", "2-opening", "3-middlegame", "4-en
 
 # status: full = Adam checks it on every move of its phase; partial = part of the rule is mechanized;
 #         calc = no named check: Adam finds it only when its calculation reaches it;
+#         judged = a judgement rule: a weighted term of adam-judgment.js measures it, fitted on the lesson's examples;
 #         human = cannot be mechanized (preparation, psychology, study method, clock) - reason given.
 L = {}
 def put(us, status, checks, note=""):
@@ -66,7 +67,7 @@ put("U133", "partial", "COL", "calculation serves the plan through the room's ru
 put("U134", "partial", "REVIEW", "Adam.review shows the step of the loop that failed")
 put("U135", "full", "L6", "every candidate is calculated, not only the first good one")
 put("U136", "full", "KM L6", "few candidates first, then the safe move: forcing moves get extra depth at key moments")
-put("U137 U138 U139", "human", "", "drill banks: positions for training, not rules")
+put("U137 U138 U139", "judged", "J3 J4 J5 SAFE L6", "drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation")
 put("U228", "full", "PHASE", "three rooms: the room is found by condition every move")
 put("U229", "full", "L1 L2 L3 L4 L5 L6 L7 L8")
 put("U230", "full", "COL", "tactics first (a move that loses material is never kept for a rule), then king safety, initiative, endgame, static rules; the move that asks more breaks ties")
@@ -86,8 +87,8 @@ put("U106", "full", "O10 PHASE")
 put("U107", "full", "O13 M26")
 put("U108", "full", "O11")
 put("U109", "full", "O12")
-put("U110", "partial", "O12 L6", "gambits: Adam accepts or declines a pawn by calculation; it does not play gambits on purpose")
-put("U111", "human", "", "Morphy's model games: examples to study")
+put("U110", "partial", "O12 L6 J2", "gambits: Adam accepts or declines a pawn by calculation; it offers a pawn only when J2 finds the development and lines the lesson asks for")
+put("U111", "judged", "O1 O4 O12 J2 J14", "Morphy's model games: their positions are in the training set of the judgement terms; development, the open line and the gambit for development are the opening rules and J2/J14")
 put("U112", "calc", "L6 L7", "traps work by pins and check forks: step 7 refuses a move that walks into one within the calculation")
 put("U114", "partial", "O17 J-badbishop")
 put("U115", "partial", "M20 J-pawns", "opening structures: judged by the pawn-structure terms")
@@ -98,7 +99,7 @@ put("U142", "full", "M11 J-outpost")
 put("U143 U144", "full", "M12 J-pair")
 put("U145", "full", "M13 E10 J-badbishop")
 put("U146", "partial", "M33 O17 J-badbishop", "colour complexes: when he has lost a bishop, Adam uses that colour round his king and keeps the bishop that rules it")
-put("U147", "partial", "T2 J-drawish")
+put("U147", "partial", "T2 J-drawish J11")
 put("U148 U149", "full", "M14 J-rooks")
 put("U150", "full", "M28 M14 S2", "the rook lift to the third or fourth rank that can swing to his king")
 put("U151", "full", "M15")
@@ -107,7 +108,7 @@ put("U153", "full", "M17")
 put("U154", "full", "M18")
 put("U155 U156", "full", "M19")
 put("U157", "full", "M23 E16")
-put("U158 U159", "human", "", "positional sacrifices: Adam gives material only when its calculation gets it back; long-term compensation cannot be counted by rule")
+put("U158 U159", "judged", "J1 J2 J13 J14 SAFE", "positional sacrifices are weighed, not counted: J1 (the exchange) and J2 (a pawn) measure the compensation the lessons name (no file for his rooks, a post or colour complex, his broken pawns, his king, his lost squares, a passer); the safety check plays such a sacrifice only when half of that is there, and never gives a queen or a piece for compensation")
 put("U160", "full", "M24")
 put("U161 U164 U165 U166 U167", "full", "M20 J-pawns")
 put("U162", "full", "O7 O15 M25")
@@ -152,7 +153,7 @@ put("U220", "full", "J-drawish")
 put("U221", "calc", "L6 J-material")
 put("U222", "partial", "E13", "known fortresses: opposite bishops, the wrong rook pawn and too little material; other fortresses are not recognised")
 put("U223", "full", "T3")
-put("U224 U225 U226 U227", "human", "", "model endings: master games to study; their rules are carried by E1-E16")
+put("U224 U225 U226 U227", "judged", "E1-E16 J6 J7 J8 J9 J10 J11 J12 J16", "model endings: their positions are in the training set; the judgements they teach are weighted terms: the active rook (J6), the king first (J7), trade when ahead (J8), fragment his pawns (J9), bishop or knight (J10), opposite bishops (J11), the passed pawns (J12), look at the pawn ending first (J16)")
 # ---- after the game
 put("U234", "partial", "REVIEW", "Adam.review names the step of the move loop that was skipped (one conclusion); the training plan is human")
 
@@ -178,16 +179,16 @@ def main():
         print("lessons without an entry:", sorted(set(missing))); sys.exit(1)
     (OUT / "rule-map.json").write_text(json.dumps({"columns": ["file", "line", "lesson", "status", "checks"],
         "statuses": {"full": "checked by Adam on every move of its phase", "partial": "part of the rule is checked",
-                     "calc": "no named check; found by Adam's calculation", "human": "cannot be mechanized (reason in COVERAGE.md)",
+                     "calc": "no named check; found by Adam's calculation", "judged": "a weighted judgement term measures it (adam-judgment.js), fitted on the course examples", "human": "cannot be mechanized (reason in COVERAGE.md)",
                      "example": "an example game or position, not a rule"}, "rows": rows}, separators=(",", ":")))
     count = {}
     for r in rows: count.setdefault(r[0], {}).setdefault(r[3], 0); count[r[0]][r[3]] += 1
-    S = ["full", "partial", "calc", "human", "example"]
+    S = ["full", "partial", "calc", "judged", "human", "example"]
     md = ["# Adam: rule coverage", "",
           "Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), and what Adam does with it. "
           "Built by `tools/build_rule_map.py`, which fails if any lesson or rule line has no entry. The line-by-line map is `rule-map.json`.", "",
           "**full**: Adam checks it on every move of its phase · **partial**: part of it is checked · **calc**: no named check, Adam finds it only "
-          "through its calculation (tactics and mates within its depth) · **human**: cannot be mechanized · **example**: a game score or drill position, not a rule.", "",
+          "through its calculation (tactics and mates within its depth) · **judged**: a judgement rule, weighed by a term of `adam-judgment.js` whose weight was fitted on the course examples · **human**: cannot be mechanized · **example**: a game score or drill position, not a rule.", "",
           "| Phase file | " + " | ".join(S) + " | lines |", "|---|" + "---|" * (len(S) + 1)]
     tot = {s: 0 for s in S}
     for f in FILES:
@@ -201,6 +202,7 @@ def main():
            "- **L1-L8**: the eight steps of the move loop (guide section 1). **KM**: the key-moment protocol (section 2). **COL**: the collision order (section 8). **PHASE**: the room, found by condition.",
            "- **O1-O18**: opening rules (section 3). **M1-M27**: middlegame rules (section 5). **T1-T3**: the transition (section 6). **E1-E16**: endgame rules (section 7). They are in `adam-rules.js`, each with its guide section and lessons.",
            "- **J-…**: terms of the one-word judgement in `adam-core.js` (material, mobility, king, pawns, passers, the square, key squares, known draws, mate drive).",
+           "- **J1-J16**: the weighted judgement terms in `adam-judgment.js`, with their weights in `adam-weights.js` (fitted by `tools/tune_judgment.js`). **SAFE**: the safety check (no material given without a forced return).",
            "- **SEE**: the exchange count. **LEGAL**: chess.js. **BG1**: play for a win (no cheap repetition). **MODE**: the hat chosen from the verdict. **LEVELS**: calculation depth. **REVIEW**: `Adam.review` after the game.", ""]
     (OUT / "COVERAGE.md").write_text("\n".join(md), encoding="utf-8")
     print(json.dumps(tot), sum(tot.values()), "rule lines")
