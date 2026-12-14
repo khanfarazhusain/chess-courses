@@ -2,6 +2,7 @@
 //   node app/engines/adam/tools/match.js <opponent> <pairs> [level] [sfMovetimeMs]
 //   opponent: maia:1500 (Maia-3 at that rating, needs `npm i onnxruntime-node` and MAIA_ONNX=path/to/maia3-23m.fp16.onnx)
 //             sf:3 (Stockfish skill level) or elo:1500 (Stockfish UCI_Elo); Stockfish from $STOCKFISH or `stockfish` on PATH.
+// METHOD=course plays the course method (default: the deep engine method).
 // Prints wins, draws, losses, illegal moves, and how often Adam's move was followed by a loss of 3+ points of material
 // that was still lost six plies later ("drops"), and how often that was the queen. OUT=file.json saves every game.
 const path = require('path');
@@ -48,7 +49,7 @@ function sf() {
     if (S) { S.send('ucinewgame'); S.send('isready'); await S.wait(l => l === 'readyok'); }
     while (!ch.game_over() && moves.length < 300) {
       let u;
-      if ((ch.turn() === 'w') === adamWhite) { const r = Adam.think(ch.fen(), { moves, fens: fens.slice(0, -1), level: lvl }); u = r.bestmove; ms += r.ms; nm++; }
+      if ((ch.turn() === 'w') === adamWhite) { const r = Adam.think(ch.fen(), { moves, fens: fens.slice(0, -1), level: lvl, method: process.env.METHOD || 'engine' }); u = r.bestmove; ms += r.ms; nm++; }
       else if (maia) u = await maiaMove(ch, +oppSpec.split(':')[1] || 1500);
       else { S.send('position startpos moves ' + moves.join(' ')); S.send('go movetime ' + mt); u = (await S.wait(l => l.startsWith('bestmove'))).split(' ')[1]; }
       let m = null; try { m = ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } catch (e) { m = null; }

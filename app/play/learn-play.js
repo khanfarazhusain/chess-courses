@@ -21,7 +21,7 @@
  */
 (function () {
   const KEY = 'chesscourse.learnplay.v1';
-  const DEF = { on: false, detail: 'detailed', view: 'steps', speed: 1, level: 3, hold: true, marks: true, auto: false, safe: false };
+  const DEF = { on: false, detail: 'detailed', view: 'steps', speed: 1, level: 3, method: 'course', hold: true, marks: true, auto: false, safe: false };
   let S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -53,9 +53,9 @@
   async function ensure(p) {
     if (!S.on || !G || p < 0 || p >= G.moves.length || T[p] || busy[p] || !window.Engines) return;
     const k = gameKey; busy[p] = true; render();
-    const lv = who(p).adamLevel || S.level;
+    const lv = who(p).adamLevel || S.level, method = who(p).adamLevel ? (who(p).adamMethod || 'engine') : (S.method || 'course');
     try {
-      const r = await Engines.bestMove('adam', G.fens[p], { level: lv, moves: G.moves.slice(0, p), fens: G.fens.slice(0, p), trace: true, all: true });
+      const r = await Engines.bestMove('adam', G.fens[p], { level: lv, method, moves: G.moves.slice(0, p), fens: G.fens.slice(0, p), trace: true, all: true });
       if (k !== gameKey) return;
       T[p] = r;
     } catch (e) { if (k === gameKey) T[p] = { error: String(e.message || e) }; }
@@ -194,12 +194,14 @@
     // step 6: the calculation
     const s6 = L(6);
     add('calc', 'Step 6 · How deep to calculate', `<p class="lpq">Calculate every candidate to a quiet position and judge it in one word.${lessons(s6.lessons)}</p>
-      ${li([`Level ${tr.level}: every candidate, every reply and every next move, <b>${tr.searchDepth || tr.depth} moves deep</b>, then the captures and checks until the position is quiet (${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms)`,
+      ${li([tr.method === 'course'
+        ? `<b>The course's method</b> (guide 1.4-1.7, section 2): the candidates are the checks, the captures, the threats and <b>one safe move</b>${tr.safeMove ? ` (${esc(tr.safeMove)}, the safest quiet move, or the book's move when it is as safe)` : ''}. For each one Adam lists <b>all</b> his answers (U131), then continues only with <b>my forcing moves</b> (checks and captures), up to <b>${tr.searchDepth}</b> of them, and stops only at a <b>quiet position</b> (U121). ${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms.`
+        : `Level ${tr.level}: every candidate, every reply and every next move, <b>${tr.searchDepth || tr.depth} moves deep</b>, then the captures and checks until the position is quiet (${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms)`,
         tr.extra ? `<b>Key moment</b> (${esc(tr.keyMoment.join(', '))}): 40% more time to calculate` : 'Not a key moment: normal time',
         'For each candidate Adam lists <b>all</b> of his replies and assumes the best one for him',
         `The position now is judged ${fmtV(tr.judgeNow)} (${word(tr.judgeNow)}) for ${side(me)}`])}`);
     if (det !== 'summary' && (CK.key || []).length) add('calc', 'Step 6 · Is this a key moment? (guide section 2)', `<p class="lpq">A key moment deserves more calculation. Adam asks each trigger:</p>${(CK.key || []).map(ans).join('')}<p>${tr.extra ? `→ <b>Key moment</b>: forcing moves get ${tr.extra} more plies.` : '→ Not a key moment (or level 1): normal depth.'}</p>`, { sub: true });
-    const calcList = det === 'summary' ? [] : C;
+    const calcList = det === 'summary' ? [] : tr.method === 'course' ? C.filter(c => c.out !== 'notcand') : C;
     for (const c of calcList) {
       const line = fenAfter(fen, [c.uci].concat(c.line.map(x => x.uci)));
       const ar = line.map((x, i) => [x.uci.slice(0, 2), x.uci.slice(2, 4), i % 2 ? 'his' : 'mine', String(i + 1)]);
@@ -207,6 +209,7 @@
       const top = reps.slice(0, 6).map(x => { const s = fenAfter(line[0] ? line[0].fen : fen, [x.uci])[0]; return `${esc(s ? s.san : x.uci)} ${x.bound ? '≥ ' : ''}${fmtV(x.v)}`; });
       const verdict = c.mate ? '<b class="lpgood">Checkmate: played at once.</b>' : c.draw ? 'Repeats a position or draws: worth 0 (−0.25 when Adam is not worse).'
         : c.stalemate && !c.replies.length ? 'Stalemate: worth 0.' : c.out === 'gate' ? `<b class="lpbad">Dropped</b>: more than ${(tr.gate / 100).toFixed(1)} below the best.` : c.out === 'mated' ? '<b class="lpbad">Dropped</b>: walks into mate.'
+        : c.out === 'word' ? `<b class="lpbad">Dropped</b>: its word is <b>${word(c.calc)}</b>, the best is <b>${esc(tr.bestWord || '')}</b> (compare the words, U121).` : c.out === 'notcand' ? 'Not a candidate: a quiet move, and the one safe move is another.'
         : c.out === 'unsafe' ? `<b class="lpbad">Refused by the safety check</b>: the line leaves me ${(c.given / 100).toFixed(1)} down with no forced return.` : c.sac === 'judged' ? `<b class="lpgood">Kept</b>: a positional sacrifice of ${(c.given / 100).toFixed(1)}, judged sound (J1/J2).` : '<b class="lpgood">Kept</b> for the rules and the judgement terms.';
       const body = `<p>${chip(c.kind, KIND[c.kind])} candidate ${c.order + 1} of ${C.length}${c.spices.length ? ` · spice: ${esc(c.spices.join(', '))}` : ''}</p>
         ${c.replies.length ? `<p class="small">His replies: <b>${c.replies.length}</b> of ${c.replies.length + (c.cut ? c.cut.left : 0)} looked at${c.cut ? ` · <b>cut short</b>: after ${c.cut.after} repl${c.cut.after > 1 ? 'ies' : 'y'} this move was already ${((tr.best == null ? 0 : 260) / 100).toFixed(1)}+ worse than the best so far, so the other ${c.cut.left} were not needed` : ''}${c.floor != null ? '' : ''}.</p>
@@ -233,10 +236,12 @@
           { ar: [[c.uci.slice(0, 2), c.uci.slice(2, 4), 'spice']].concat(q.ar), sq: q.sq, sub: true }));
       }
     }
-    const kept = C.filter(c => !c.out), out = C.filter(c => c.out);
+    const kept = C.filter(c => !c.out), out = C.filter(c => c.out && c.out !== 'notcand');
     const valRows = C.slice().sort((a, b) => b.calc - a.calc);
     const sf = tr.safety || { blocked: [], allowed: [] };
-    add('gate', `Step 6 · Tactics first: the ${(tr.gate / 100).toFixed(1)}-pawn gate and the safety check`, `<p class="lpq">Only moves within ${(tr.gate / 100).toFixed(1)} pawn of the best calculated value (${fmtV(tr.best)}) stay. A rule can never pay for lost material (U230).</p>
+    add('gate', tr.method === 'course' ? 'Step 6 · Compare the words, then the safety check' : `Step 6 · Tactics first: the ${(tr.gate / 100).toFixed(1)}-pawn gate and the safety check`, `<p class="lpq">${tr.method === 'course'
+        ? `Each line ends in one word: winning, better, equal, worse, losing. Only the moves with the best word (<b>${esc(tr.bestWord || '')}</b>) stay; compare the words, not the moves (U121, U136).`
+        : `Only moves within ${(tr.gate / 100).toFixed(1)} pawn of the best calculated value (${fmtV(tr.best)}) stay.`} A rule can never pay for lost material (U230).</p>
       <p class="small"><b>Safety check</b>: a move whose expected line leaves me 1.5 pawns or more down without mate is a sacrifice. It is played only as a positional pawn or exchange sacrifice that the judgement terms J1/J2 find paid for (U158, U159), or when every other move is worse. A queen or a piece is never given for "compensation".
       ${sf.blocked.length ? `<br><b class="lpbad">Refused</b>: ${sf.blocked.map(esc).join('; ')}` : '<br>Nothing refused in this position.'}${sf.allowed.length ? `<br><b class="lpgood">Judged sound</b>: ${sf.allowed.map(esc).join('; ')}` : ''}</p>
       <p class="small"><b class="lpgood">Kept ${kept.length}</b>: ${kept.map(c => `${esc(c.san)} ${fmtV(c.calc)}`).join(' · ') || 'none'}</p>
@@ -342,6 +347,7 @@
       <div class="lpo"><span>Detail</span>${seg('detail', [['summary', 'Summary'], ['detailed', 'Every move'], ['ply', 'Every ply']])}</div>
       <div class="lpo"><span>Autoplay speed</span>${seg('speed', [[0.5, '0.5×'], [1, '1×'], [2, '2×'], [4, '4×']])}</div>
       <div class="lpo"><span>Adam's level for other players' moves</span>${seg('level', [[1, '1'], [2, '2'], [3, '3'], [4, '4']])}</div>
+      <div class="lpo"><span>How Adam calculates other players' moves</span>${seg('method', [['course', 'Course method'], ['engine', 'Deep']])}</div>
       ${tog('marks', 'Arrows and marks on the board')}${tog('safe', 'Show safe (quiet) moves as arrows too')}${tog('auto', 'Autoplay each new move')}
       ${G.mode === 'cvc' ? tog('hold', 'Computer vs computer waits while the explanation plays') : ''}</div></details>`;
     const legend = `<div class="lplg"><span class="a-mine">my move</span><span class="a-his">his move</span><span class="a-check">check</span><span class="a-capture">capture</span><span class="a-tq">threat (candidate)</span><span class="a-threat">his threat</span><span class="a-kept">kept</span><span class="a-out">dropped</span><span class="a-pick">chosen</span></div>`;
@@ -413,7 +419,7 @@
     else if (a === 'play') { playing = !playing; if (playing) { const s = stepsNow(); if (s && step >= s.length - 1 && ply >= lastPly()) step = 0; tick(true); } else stop(); render(); }
     else if (a === 'g') { stop(); const s = stepsNow(); if (s) { const i = s.findIndex(x => x.g === el.dataset.g); if (i >= 0) step = i; } render(); }
     else if (a === 'go') { stop(); step = +el.dataset.i; render(); }
-    else if (a === 'set') { const k = el.dataset.k; let v = el.dataset.v; if (k === 'speed' || k === 'level') v = +v; S[k] = v; save(); if (k === 'detail') step = 0; if (k === 'level') { for (const x in T) if (!who(+x).adamLevel) delete T[x]; ensure(ply); } render(); if (playing) tick(); }
+    else if (a === 'set') { const k = el.dataset.k; let v = el.dataset.v; if (k === 'speed' || k === 'level') v = +v; S[k] = v; save(); if (k === 'detail') step = 0; if (k === 'level' || k === 'method') { for (const x in T) if (!who(+x).adamLevel) delete T[x]; ensure(ply); } render(); if (playing) tick(); }
   }
 
   /* computer vs computer: wait for the explanation of the latest move before the next move */

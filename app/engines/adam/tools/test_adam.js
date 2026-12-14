@@ -22,4 +22,11 @@ if (s.in_stalemate()) { bad++; console.log('FAIL stalemated a lone king'); } els
 // the clock: with 9 seconds left, level 3 drops to level 1
 const rc = Adam.think('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', { level: 3, clock: { me: 9000, him: 60000 } });
 if (rc.level !== 1) { bad++; console.log('FAIL clock did not lower the level'); } else console.log('ok   time trouble lowers the level      ', rc.clock);
+// the course method (checks, captures, threats, one safe move; all his answers; forcing lines)
+for (const [name, fen, ok] of [
+  ['course method: mates in one', 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4', r => r.san === 'Qxf7#'],
+  ['course method: takes a free queen', 'rnb1kbnr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', r => r.san === 'Nxh4'],
+  ['course method: back-rank mate', '6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1', r => r.san === 'Ra8#'],
+  ['course method: opening book', 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', r => ['e4', 'd4', 'Nf3', 'c4'].includes(r.san) && r.method === 'course'],
+]) { const r = Adam.think(fen, { level: 3, method: 'course' }); const pass = ok(r); if (!pass) bad++; console.log(pass ? 'ok  ' : 'FAIL', name.padEnd(40), r.san, r.ms + ' ms'); }
 process.exit(bad ? 1 : 0);

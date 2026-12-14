@@ -97,7 +97,8 @@
 
   /* ---------- the move loop ---------- */
   // each level: how long Adam may calculate (ms), how deep at most, and how deep at least even when time is short
-  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4 } };
+  // mine: for the course method, how many of my forcing moves a line may have (two or three, plus one more: U119, U132)
+  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1, mine: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2, mine: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3, mine: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4, mine: 4 } };
 
   function think(fen, opts = {}) {
     const t0 = Date.now(), Chess = ChessLib();
@@ -241,7 +242,12 @@
        then the captures and checks until the position is quiet (adam-search.js). A move within the gate of the
        best gets an exact value; the others are proved worse and get an upper bound. */
     const histFens = opts.fens ? opts.fens.slice() : [...histFromMoves];
-    const SA = SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
+    // two methods: the engine's deep search (default), or the course's own method exactly as the guide teaches it
+    // (checks, captures, threats and one safe move; all his answers; my forcing moves only; to a quiet position)
+    const course = opts.method === 'course';
+    const SA = course
+      ? SEARCH.analyseCourse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci) })
+      : SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
     const byUci = new Map(SA.moves.map(x => [x.uci, x]));
     const fromUci = u => ({ f: sqIdx(u.slice(0, 2)), t: sqIdx(u.slice(2, 4)), promo: u[4] || null });
     let bestSoFar = -INF;
@@ -256,16 +262,18 @@
       c.exact = c.mate || c.stalemate || c.draw || !!(sr && sr.exact);
       if (c.calc == null) {
         c.calc = sr ? sr.v : -MATE;
-        if (sr && !sr.exact) c.calc = Math.min(c.calc, SA.value - (opts.exactGate || GATE) - 1);   // proved worse: only an upper bound
+        if (sr && sr.notCandidate) { c.notCand = true; c.calc = -MATE + 2000; }   // course method: not on the candidate list
+        else if (sr && !sr.exact) c.calc = Math.min(c.calc, SA.value - (opts.exactGate || GATE) - 1);   // proved worse: only an upper bound
       }
       if (sr) { c.pv = sr.pv; c.leafMat = sr.leafMat; c.startMat = sr.startMat; c.reply = sr.pv[1] ? fromUci(sr.pv[1]) : null; }
       c.nodes = 0;
-      c.T = opts.trace ? { depth: SA.depth, checks: 0, floor: null, bestBefore: null, line: sr ? sr.pv.slice(1).map(fromUci) : [], replies: [] } : null;
+      c.T = opts.trace ? { depth: SA.depth, checks: 0, floor: null, bestBefore: null, line: sr ? sr.pv.slice(1).map(fromUci) : [],
+        replies: course && sr ? (sr.replies || []).map(r => ({ m: fromUci(r.uci), v: r.v, bound: r.bound, better: false, nodes: 0 })) : [] } : null;
       if (c.draw && judgeNow > -60) c.calc -= 25;                // U233: play every game for a win (no cheap repetition)
       if (c.calc > bestSoFar) bestSoFar = c.calc;
     }
     // the trace (Learn while playing) shows his replies to the kept moves, each judged by a short calculation
-    if (opts.trace) for (const c of cands) if (c.exact && !c.mate && !c.draw && c.calc >= bestSoFar - GATE) {
+    if (opts.trace && !course) for (const c of cands) if (c.exact && !c.mate && !c.draw && c.calc >= bestSoFar - GATE) {
       const fenB = (() => { ch.move(c.m); const f2 = ch.fen(); ch.undo(); return f2; })();
       const rs = SEARCH.replies(fenB, { timeMs: 25, history: histFens.concat([fen]) });
       c.T.replies = rs.map(r => ({ m: fromUci(r.uci), v: -r.v, bound: false, better: false, nodes: r.nodes }));
@@ -349,7 +357,10 @@
       if (c.mate) c.mateName = MOT.matePattern(c.b, me);
     }
     // U198: the three-move plan: improve the worst piece, the pawn break, the target; written before the rules run
-    const keptPre = cands.filter(c => !(c.calc < bestSoFar - GATE || c.calc <= -MATE + 1000));
+    // U121/U136: the course compares the one-word verdicts, not the numbers; the engine method uses the gate
+    const bestWord = word(bestSoFar);
+    const gateOut = c => c.notCand || (course ? (bestSoFar < MATE - 1000 && word(c.calc) !== bestWord) || (bestSoFar >= MATE - 1000 && c.calc < MATE - 1000) : c.calc < bestSoFar - GATE);
+    const keptPre = cands.filter(c => !(gateOut(c) || c.calc <= -MATE + 1000));
     const plan = [];
     {
       const safeOf = c => see(c.b, c.x.t, o) <= 0;
@@ -368,7 +379,7 @@
     for (const c of cands) {
       c.rules = [];
       c.gainRaw = c.calc - judgeNow;
-      if (c.calc < bestSoFar - GATE || c.calc <= -MATE + 1000) { c.out = c.calc <= -MATE + 1000 ? 'mated' : 'gate'; continue; }
+      if (gateOut(c) || c.calc <= -MATE + 1000) { c.out = c.notCand ? 'notcand' : c.calc <= -MATE + 1000 ? 'mated' : course ? 'word' : 'gate'; continue; }
       const b = c.b, x = c.x, pt = a[x.f].t;
       const hisPinsAfter = pinned(b, o);
       const recap = c.m.captured ? (() => { let best = null, bv = 1e9; for (const s of attackers(b, x.t, o)) { const v = VAL[b[s].t] + (b[s].t === 'k' ? 5000 : 0); if (v < bv) { bv = v; best = s; } } return best; })() : null;
@@ -435,7 +446,7 @@
     }
     if (!cands.some(c => !c.out) && safety.blocked.length) {
       // every kept move was a sacrifice: calculate the other moves exactly and take the best one that keeps the material
-      const others = cands.filter(c => c.out === 'gate' && !c.mate);
+      const others = cands.filter(c => (c.out === 'gate' || c.out === 'word' || c.out === 'notcand') && !c.mate);
       if (others.length) {
         const SB = SEARCH.analyse(fen, { timeMs: Math.max(80, lv.ms / 2), maxDepth: lv.maxDepth, minDepth: 1, gate: 200, history: histFens, only: others.map(c => c.m.from + c.m.to + (c.m.promotion || '')) });
         const sacBest = Math.max(...cands.filter(c => c.sac === 'blocked').map(c => c.calc));
@@ -459,8 +470,8 @@
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
 
     loop.push({ step: 6, name: 'Calculate to a quiet position, judge in one word', lessons: ['U116', 'U121', 'U131', 'U136', 'U135', 'U132'],
-      found: [`${cands.length} moves calculated ${SA.depth} moves deep plus captures and checks (${SA.nodes} positions${extra ? ', key moment: ' + keyMoment.join(', ') + ', so 40% more time' : ''})`,
-        `best line value ${(bestSoFar / 100).toFixed(2)}: ${word(bestSoFar)}`, `${kept.length} moves keep that value within ${GATE / 100} pawn; the room's rules and the judgement terms choose among them`]
+      found: [(course ? `the course's method: ${cands.filter(c => !c.notCand).length} candidates (checks, captures, threats, one safe move), all his answers to each, my forcing moves up to ${SA.depth} deep, then to a quiet position` : `${cands.length} moves calculated ${SA.depth} moves deep plus captures and checks`) + ` (${SA.nodes} positions${extra ? ', key moment: ' + keyMoment.join(', ') + ', so 40% more time' : ''})`,
+        `best line value ${(bestSoFar / 100).toFixed(2)}: ${word(bestSoFar)}`, course ? `${kept.length} moves get the same word (${bestWord}); compare the words, not the numbers (U121): the room's rules and the judgement terms choose among them` : `${kept.length} moves keep that value within ${GATE / 100} pawn; the room's rules and the judgement terms choose among them`]
         .concat(safety.blocked.length ? [`safety check refused: ${safety.blocked.join('; ')}`] : [], safety.allowed.length ? [`positional sacrifice judged sound: ${safety.allowed.join('; ')}`] : []),
       marks: { sq: [], ar: kept.map(c => [c.m.from, c.m.to, 'kept']) } });
     const rep = pick.reply;
@@ -491,7 +502,7 @@
       candidates: cands.slice().sort((p, q) => (q.out ? -INF : q.total) - (p.out ? -INF : p.total)).slice(0, opts.all ? 999 : 6).map(c => ({
         uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, judg: c.judg || [], sac: c.sac || null, total: c.out ? null : c.total,
         out: !!c.out, spices: c.spices, motifs: (c.motifs || []).map(q => q.name), mate: c.mateName ? c.mateName.name : null })),
-      nodes: SA.nodes, depth: SA.depth, ms: Date.now() - t0, level, clock: timeNote,
+      nodes: SA.nodes, depth: SA.depth, method: course ? 'course' : 'engine', ms: Date.now() - t0, level, clock: timeNote,
       structure: struct.map(q => q.name), centre: centre.type, plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why })),
     };
     out.safety = safety;
@@ -543,7 +554,7 @@
         fen, me, level: opts.level || 3, depth: lv.depth, checks: lv.checks, extra, keyMoment, judgeNow, gate: GATE, best: bestSoFar,
         sets: room.map(([n, L]) => ({ name: n, rules: L.map(r => ({ id: r.id, title: r.title, guide: r.guide, lessons: r.lessons })) }))
           .concat([{ name: 'Judgement terms (weighted)', judgement: true, rules: JUDG.TERMS.map(t => ({ id: t.id, title: t.title, guide: `weight ${JUDG.weights()[t.id]}`, lessons: t.lessons, w: JUDG.weights()[t.id] })) }]),
-        safety, searchDepth: SA.depth, searchNodes: SA.nodes, searchMs: SA.ms,
+        safety, searchDepth: SA.depth, searchNodes: SA.nodes, searchMs: SA.ms, method: course ? 'course' : 'engine', safeMove: SA.safe || null, bestWord,
         facts, checks: detailChecks(), clock: timeNote, structure: struct.map(q => ({ name: q.name, lessons: q.lessons, why: q.why, mine: q.owner === me })), centre,
         plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why, ar: q.mv ? [[q.mv.m.from, q.mv.m.to, 'kept']] : [] })),
         cands: cands.map(c => {

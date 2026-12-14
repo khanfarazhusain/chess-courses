@@ -32,9 +32,9 @@
   const ENG = [
     { id: 'adam', name: 'Adam', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
       note: 'Adam plays by the course\'s own rules: every move it runs the move loop (his move, loose pieces, targets, checks-captures-threats, spices, calculation, safety check) and every rule of the room it is in, and it tells you why it played its move. No download, no neural network. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
-      def: { level: 3 },
-      opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
-      level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}`, eloOf: () => null },
+      def: { level: 3, method: 'engine' },
+      opts: (s, G) => ({ level: s.level, method: s.method || 'engine', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
+      level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
       def: { mode: 'elo', elo: 1500, skill: 5 },
@@ -116,7 +116,7 @@
   const player = c => (cvc() ? G.sides[c] : c === G.color ? null : { eng: G.eng, s: G.s });
   const pname = c => { const pl = player(c); return pl ? `${E(pl.eng).name} (${E(pl.eng).level(pl.s)})` : 'You'; };
   // for Learn while playing: who made move number ply, and Adam's level when Adam made it
-  const whoPly = p => { const c = p % 2 ? 'b' : 'w', pl = player(c); return { name: pl ? E(pl.eng).name : 'You', adamLevel: pl && pl.eng === 'adam' ? pl.s.level : null }; };
+  const whoPly = p => { const c = p % 2 ? 'b' : 'w', pl = player(c); return { name: pl ? E(pl.eng).name : 'You', adamLevel: pl && pl.eng === 'adam' ? pl.s.level : null, adamMethod: pl && pl.eng === 'adam' ? (pl.s.method || 'engine') : null }; };
   const learnGame = () => { if (window.LearnPlay) LearnPlay.game(G, whoPly); };
   learnGame();
 
@@ -465,7 +465,11 @@
     let h = '';
     if (id === 'adam') {
       h += `<div class="seg four">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
-        <p class="muted small">1 looks 2 moves deep; 2 up to 4; 3 as deep as 0.7 s allows (usually 5-7 moves); 4 as deep as 2 s allows. Every level runs the whole move loop, every rule of the phase, the weighted judgement terms and the safety check (no material given away without a forced return).</p>`;
+        <p class="muted small"><b>How Adam calculates</b></p>
+        <div class="seg two">${[['engine', 'Deep (strongest)'], ['course', 'Course method']].map(([m, t]) => `<button class="${(s.method || 'engine') === m ? 'on' : ''}" data-pmethod="${m}">${t}</button>`).join('')}</div>
+        <p class="muted small">${(s.method || 'engine') === 'course'
+          ? 'Course method, exactly as the guide teaches (U122, U131, U121): checks, captures, threats and one safe move; all his answers to each; then only my forcing moves, up to the level (1-4 forcing moves), until the position is quiet; the moves are compared by their one-word verdict. Weaker than Deep, but every line is one you could calculate yourself.'
+          : 'Deep: every move and every answer, as deep as the time allows (level 1: 2 moves; 2: up to 4; 3: 0.7 s, usually 5-7 moves; 4: 2 s).'} Every level runs the whole move loop, every rule of the phase, the weighted judgement terms and the safety check.</p>`;
     } else if (id === 'stockfish') {
       h += `<div class="seg two">${[['elo', 'Elo 1320-3190'], ['skill', 'Skill 0-20']].map(([m, t]) => `<button class="${s.mode === m ? 'on' : ''}" data-pmode="${m}">${t}</button>`).join('')}</div>`;
       h += s.mode === 'skill' ? slider('skill', 0, 20, 1, s.skill, 'Skill level') : slider('elo', 1320, 3190, 10, s.elo, 'Elo');
@@ -610,6 +614,7 @@
     const m = e.target.closest('[data-pmode]'); if (m) { strengthOf(sd).mode = m.dataset.pmode; saveP(); draw(); return; }
     const n = e.target.closest('[data-pnodes]'); if (n) { strengthOf(sd).nodes = +n.dataset.pnodes; saveP(); draw(); return; }
     const lv = e.target.closest('[data-plevel]'); if (lv) { strengthOf(sd).level = +lv.dataset.plevel; saveP(); draw(); return; }
+    const pm = e.target.closest('[data-pmethod]'); if (pm) { strengthOf(sd).method = pm.dataset.pmethod; saveP(); draw(); return; }
     const se = e.target.closest('[data-pseng]'); if (se && sd) { D.set.cvc[sd].eng = se.dataset.pseng; saveP(); draw(); return; }
     const ms = e.target.closest('[data-pmodesel]'); if (ms) { D.set.mode = ms.dataset.pmodesel; saveP(); draw(); return; }
     const tcb = e.target.closest('[data-ptc]'); if (tcb) { D.set.tc = tcb.dataset.ptc; saveP(); draw(); return; }
