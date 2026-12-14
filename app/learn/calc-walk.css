@@ -1,0 +1,24 @@
+/* Calculate it step by step (learn/calc-walk.js). Arrows and marked squares reuse the Learn-while-playing styles (play/play.css). */
+.cwbtn{margin-top:10px}
+.cwbtn[hidden]{display:none}
+body.cwopen{overflow:hidden}
+.cwov{position:fixed;inset:0;z-index:60;background:rgba(10,20,14,.45);display:flex;align-items:flex-end;justify-content:center}
+.cwsheet{background:var(--bg);width:100%;max-width:520px;max-height:100dvh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:var(--sh-hero)}
+@media (min-width:700px){.cwov{align-items:center}.cwsheet{border-radius:22px;max-height:94dvh}}
+.cwhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cwhead b{display:block;font-family:var(--f-display);font-size:18px;line-height:1.2;margin-top:2px}
+.cwx{border:0;background:var(--surface2);border-radius:50%;width:36px;height:36px;font-size:16px;flex:none;cursor:pointer}
+.cwchips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.cwchip{flex:none;border:0;border-radius:999px;padding:6px 10px;background:var(--surface2);font:700 12.5px var(--f-body);color:var(--muted);cursor:pointer}
+.cwchip.on{background:var(--accent);color:#fff}
+.cwboard{touch-action:pan-y}
+.cwstep{background:var(--surface);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:var(--sh)}
+.cwstep h3{margin:2px 0 6px;font-family:var(--f-display);font-size:17px}
+.cwstep p{margin:6px 0;font-size:15px;line-height:1.45}
+.cwg{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.cwu{font-weight:700;color:var(--accent)}
+.cwnav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.cwnav .btn[disabled]{opacity:.45}
+.cwbar{height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}.cwbar i{display:block;height:100%;background:var(--accent)}
+.lplg .cwm::before{width:10px;height:10px;border-radius:2px}
+.lplg .m-target{color:#2A9D5C}.lplg .m-danger{color:#E5483A}.lplg .m-weak{color:#E0A800}.lplg .m-zone{color:rgba(229,72,58,.45)}

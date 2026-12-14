@@ -78,6 +78,26 @@ Saved on the phone: lesson progress in `P.learn[U] = { pass:'date', stars, pos, 
 
 When you change files, bump the cache name in `sw.js` (for example `chess-course-v10` → `v11`) so phones get the update.
 
+## Calculate it step by step (every course example on the board)
+
+Every example with a real position (not a schematic or hand-drawn board) has a **🧮 Calculate it step by step, the course way** button: in Learn (after you answer the example, in "Read the whole lesson", and on repeated examples) and in Practice. In the calculation lessons (Part 7, U116-U139) it is the main green button.
+
+It opens the example on its own board (2D/3D, your theme and pieces) and walks through it with **Back / Next** (or the arrow keys, or a swipe on the board), with arrows and marked squares, in the order the course teaches (how-to-play section 1 "the move loop" and section 2 "the calculation protocol"):
+
+1. **Look:** material count, loose pieces of both sides (green: his, red: ours), his king and its free squares.
+2. **Candidates in the fixed order:** checks, then captures, then threats (U122), numbered on the board; each check with the number of his replies (U123), each candidate judged in one word after his best reply.
+3. **What the course also tested:** the variations of the course's Line that try another move for us, played on the board, and why the course drops them.
+4. **The line, move by move:** each of our moves with what it does (check and his replies, capture, threat, the pieces it frees, U127). Before each of his moves, **all his answers** (U131): his forcing answers, his three toughest defences with a one-word judgement each, whether the course line uses his best defence, and the course's own answer to his other tries (the variations in the Line), each shown on the board.
+5. **Stop at a quiet position and judge it** (U121, U136): if the end of the line still has a check, a winning capture or a hanging piece, one more move is shown; then the material count and the judgement in one word (winning, better, equal, worse, losing, mates).
+6. **The idea** in the course's words.
+
+The moves are the course's own Line and variations, read by the same reader that checks every example (`unified-course/tools/check_examples.py`), so the board shows exactly what the course says. Stockfish is only used when building, to give the one-word judgements and name his toughest defence.
+
+```
+python3 app/tools/build_calc.py --engine path/to/stockfish [--nodes 120000] [--jobs 4] [--lesson U116 U123]
+```
+writes `app/course/calc/U###.json` (one file per lesson, loaded when a walkthrough is opened, saved by "Save the whole course offline") and `app/course/calc/index.json` (which examples have one). The step format is described at the top of `build_calc.py`; the player is `learn/calc-walk.js` and `learn/calc-walk.css`.
+
 ## Practice tab
 
 Code in `practice/`, loaded after `learn.js` (it reuses `loadLesson`, `passed`, `boardHTML`, ...). Only lessons you have **passed** in Learn (`P.learn[U].pass`) open their practice, so practice grows as lessons are completed.

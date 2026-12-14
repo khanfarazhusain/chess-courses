@@ -193,7 +193,10 @@ function ctxLine(id) {
 function exFields(e, skip) {
   return e.f.filter(f => !skip.includes(f[0])).map(f => `<p class="exf"><b>${esc(f[0])}:</b> ${md(f[1])}</p>`).join('');
 }
-function exAnswer(e) { return exFields(e, ['Position']) + (e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''); }
+function exAnswer(e) { return exFields(e, ['Position']) + (e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : '') + calcBtn(e); }
+/* "Calculate it step by step": the example walked through on the board the way the course calculates (learn/calc-walk.js).
+   In the calculation lessons (Part 7) it is the main button. */
+function calcBtn(e) { const n = +String(e && e.id || '').slice(1, 4); return window.CalcWalk ? CalcWalk.button(e, n >= 116 && n <= 139) : ''; }
 
 /* Q state while a question is on screen */
 let Q = null;
@@ -340,7 +343,7 @@ function studyStepHTML() {
     return h + '</section>';
   } else if (s.t === 'ref') {
     const r = s.r, e = r.copy;
-    h += `<span class="eyebrow green">Seen before</span><p class="muted">${md(r.text)}</p>${exBoard(e)}<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exFields(e, [])}</div>`;
+    h += `<span class="eyebrow green">Seen before</span><p class="muted">${md(r.text)}</p>${exBoard(e)}<div class="readbox"><b class="extitle">${esc(e.t)}</b>${exFields(e, [])}${calcBtn(e)}</div>`;
   } else if (s.t === 'test') {
     return h + testStepHTML() + '</section>';
   } else if (s.t === 'done') {
@@ -526,10 +529,10 @@ function readerPage(U) {
   });
   if (d.ex.length || d.refs.length) h += `<h3>Examples</h3>`;
   const refsAfter = {}; d.refs.forEach(r => { (refsAfter[r.after || ''] = refsAfter[r.after || ''] || []).push(r); });
-  const refH = r => `<details class="rex"><summary>${md(r.text)}</summary>${exBoard(r.copy)}${exFields(r.copy, [])}</details>`;
+  const refH = r => `<details class="rex"><summary>${md(r.text)}</summary>${exBoard(r.copy)}${exFields(r.copy, [])}${calcBtn(r.copy)}</details>`;
   (refsAfter[''] || []).forEach(r => { h += refH(r); });
   d.ex.forEach(e => {
-    h += `<details class="rex"><summary>${dot(e.id)}<b>Example ${esc(e.n)}</b> · ${esc(e.t)}</summary>${exBoard(e)}${exFields(e, [])}${e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}</details>`;
+    h += `<details class="rex"><summary>${dot(e.id)}<b>Example ${esc(e.n)}</b> · ${esc(e.t)}</summary>${exBoard(e)}${exFields(e, [])}${e.tags.length ? `<p class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}${calcBtn(e)}</details>`;
     (refsAfter[e.id] || []).forEach(r => { h += refH(r); });
   });
   if (d.src.length) h += `<details class="rex"><summary><b>Where each part comes from</b></summary>${d.src.map(x => `<p class="small">${md(x)}</p>`).join('')}</details>`;

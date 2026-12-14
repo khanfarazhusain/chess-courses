@@ -210,7 +210,7 @@ function settingsClick(e) {
     const msg = document.getElementById('offmsg'); s.disabled = true;
     loadIndex().then(() => { let done = 0; const all = ORDER.slice();
       const next = () => { if (!all.length) { msg.textContent = `✓ All ${done} lessons saved.`; s.disabled = false; return; }
-        const U = all.shift(); return fetch(`course/${U}.json`).then(() => { done++; msg.textContent = `Saving… ${done}/${ORDER.length}`; }).catch(() => {}).then(next); };
+        const U = all.shift(); return fetch(`course/${U}.json`).then(() => window.CalcWalk && CalcWalk.hasLesson(U) ? fetch(`course/calc/${U}.json`) : null).then(() => { done++; msg.textContent = `Saving… ${done}/${ORDER.length}`; }).catch(() => {}).then(next); };
       return next(); }).catch(() => { msg.textContent = 'No internet right now.'; s.disabled = false; });
   } else if (what === 'reset') {
     if (s.dataset.sure) { localStorage.removeItem(SRS_KEY); S = loadSrs(); Progress.reset(); toast('Progress cleared'); }

@@ -100,9 +100,10 @@ def with_castling(b):
     return b
 
 
-def read_line(fen, text):
+def read_line(fen, text, nodes=None):
     """Play the moves of a Line. Returns (played, issues, mainline_nodes).
-    played: list of (san, ply, where) ; issues: list of (code, detail)."""
+    played: list of (san, ply, where) ; issues: list of (code, detail).
+    nodes: an optional list that receives every position reached (main line and variations), for app/tools/build_calc.py."""
     start = with_castling(chess.Board(fen))
     root = Node(start, 0)
     at_ply = {0: [root]}          # every position reached at a ply, newest last
@@ -185,6 +186,8 @@ def read_line(fen, text):
                     _, _, reply, bb, mv = min(fits, key=lambda x: (x[0], x[1]))
                     r = Node(bb, c.ply + 1, c, c.board.san(reply), main=False)
                     at_ply.setdefault(r.ply, []).append(r)
+                    if nodes is not None:
+                        nodes.append(r)
                     node = r
                     gap = False
                     break
@@ -205,6 +208,8 @@ def read_line(fen, text):
         b.push(mv)
         new = Node(b, node.ply + 1, node, sanr, main=node is main_tip)
         at_ply.setdefault(new.ply, []).append(new)
+        if nodes is not None:
+            nodes.append(new)
         tip = new
         if new.main:
             main_tip = new
