@@ -22,3 +22,6 @@ body.cwopen{overflow:hidden}
 .cwbar{height:4px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}.cwbar i{display:block;height:100%;background:var(--accent)}
 .lplg .cwm::before{width:10px;height:10px;border-radius:2px}
 .lplg .m-target{color:#2A9D5C}.lplg .m-danger{color:#E5483A}.lplg .m-weak{color:#E0A800}.lplg .m-zone{color:rgba(229,72,58,.45)}
+.cwmode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface2);border-radius:14px;padding:4px;margin-top:10px}
+.cwmode button{border:0;border-radius:11px;padding:9px 6px;background:none;font:800 13.5px var(--f-body);color:var(--muted);cursor:pointer}
+.cwmode button.on{background:var(--surface);color:var(--fg);box-shadow:var(--sh)}

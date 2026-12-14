@@ -7,6 +7,11 @@
  * Each step is drawn on the app's board (2D/3D, the player's theme and pieces) with arrows and marked squares;
  * Back / Next (or the arrow keys, or a swipe) walk through the steps.
  *
+ * A switch at the top changes to **Deep calculation**: Adam, the app's built-in engine, searches the same position
+ * with its deep method (Engines.bestMove('adam', fen, {method:'engine', trace:true, all:true, level:4})): every candidate
+ * ranked with its one-word verdict, then the best few calculated move by move with all his answers, and the deep choice
+ * compared with the course's move. It runs on the phone (no download) the first time it is opened for an example.
+ *
  * The steps are built from the course text by app/tools/build_calc.py into course/calc/U###.json (loaded when needed).
  *   CalcWalk.has(id)       true when the example has a walkthrough (course/calc/index.json is loaded at start)
  *   CalcWalk.button(e)     the "Calculate it step by step" button for example e (empty when there is none)
@@ -15,11 +20,14 @@
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b(U\d{3})\b/g, '<span class="cwu">$1</span>');
-  const GROUPS = { start: ['▶', 'Start'], look: ['👁', 'Look'], cands: ['🎯', 'Candidates'], reply: ['🛡', 'His answers'], calc: ['🧮', 'Calculate'], judge: ['⚖', 'Judge'], idea: ['💡', 'Idea'] };
+  const GROUPS = { start: ['▶', 'Start'], look: ['👁', 'Look'], cands: ['🎯', 'Candidates'], reply: ['🛡', 'His answers'], calc: ['🧮', 'Calculate'], judge: ['⚖', 'Judge'], idea: ['💡', 'Idea'],
+    dstart: ['🔭', 'Deep search'], d1: ['①', 'Line 1'], d2: ['②', 'Line 2'], d3: ['③', 'Line 3'], dc: ['★', 'Course move'], dverdict: ['⚖', 'Verdict'] };
   const KINDS = ['his', 'threat', 'check', 'capture', 'out', 'pick'];
   let IDX = null;                          // lesson -> list of example ids with a walkthrough
   const DATA = {};                         // lesson -> { id: walk }
   let W = null, id = '', step = 0, flip = false, title = '';
+  let mode = 'course', Wc = null;          // the course walkthrough; W is the one on screen
+  const DEEP = {};                         // example id -> deep steps, or a promise while Adam calculates
 
   fetch('course/calc/index.json').then(r => r.ok ? r.json() : null).then(j => { IDX = j; refreshButtons(); }).catch(() => {});
   const lessonOf = x => String(x).split('.')[0];
@@ -63,6 +71,92 @@
       `<div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${turn} to move${sw}</div></div>`;
   }
 
+
+  /* ---------- deep calculation: Adam's deep search on the same position ---------- */
+  const MATE = 100000;
+  const fmtV = v => v == null ? '' : v >= MATE - 1000 ? 'mate' : v <= -MATE + 1000 ? 'gets mated' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v / 100).toFixed(1);
+  const wordOf = v => v >= MATE - 1000 ? 'mates' : v <= -MATE + 1000 ? 'gets mated' : v >= 250 ? 'winning' : v >= 60 ? 'better' : v > -60 ? 'equal' : v > -250 ? 'worse' : 'losing';
+  const vw = v => wordOf(v) + (Math.abs(v) >= MATE - 1000 ? '' : ` (${fmtV(v)})`);   // 'winning (+2.6)', but just 'mates'
+  const KINDW = { check: 'check', capture: 'capture', threat: 'threat', safe: 'quiet move', quiet: 'quiet move' };
+  function fullFen(f) {                     // the course keeps placement and turn: castling where king and rook stand at home
+    const [pl, t] = f.split(' '), rows = pl.split('/'), at = (r, c) => { let i = 0; for (const ch of rows[r]) { if (/\d/.test(ch)) { i += +ch; if (i > c) return null; } else { if (i === c) return ch; i++; } } return null; };
+    let c = ''; if (at(7, 4) === 'K') { if (at(7, 7) === 'R') c += 'K'; if (at(7, 0) === 'R') c += 'Q'; } if (at(0, 4) === 'k') { if (at(0, 7) === 'r') c += 'k'; if (at(0, 0) === 'r') c += 'q'; }
+    return `${pl} ${t || 'w'} ${c || '-'} - 0 1`;
+  }
+  const short = c => c.fen().split(' ').slice(0, 2).join(' ');
+  function deepSteps(fen0, tr, courseUci) {
+    const hero = fen0.split(' ')[1] === 'b' ? 'Black' : 'White', steps = [], st0 = short0(fen0);
+    const C = tr.cands.slice(), calcd = C.filter(c => !c.out && c.score != null).sort((a, b) => b.calc - a.calc);
+    const rank = calcd.concat(C.filter(c => !calcd.includes(c)).sort((a, b) => b.calc - a.calc));
+    const num = (ply, san, black) => `${Math.floor(ply / 2) + 1}${(ply % 2 === 0) !== black ? '.' : '...'}${san}`;
+    const blackFirst = hero === 'Black';
+    const nm = (i, san) => { const p = i + (blackFirst ? 1 : 0); return `${Math.floor(p / 2) + 1}${p % 2 ? '...' : '.'}${san}`; };
+    const top = rank.slice(0, 6);
+    steps.push({ g: 'dstart', h: 'Deep calculation: every move searched', fen: st0, sq: [],
+      ar: top.map((c, i) => [c.uci.slice(0, 2), c.uci.slice(2, 4), c.uci === tr.pick ? 'pick' : c.kind === 'check' ? 'check' : c.kind === 'capture' ? 'capture' : c.kind === 'threat' ? 'threat' : 'out', String(i + 1)]),
+      t: `The course way looks at a short list and calculates only the forcing lines. **Deep calculation** is how an engine works: Adam searched **every** legal move, ${tr.searchDepth} moves deep plus all checks and captures after that (${(tr.searchNodes || 0).toLocaleString()} positions in ${((tr.searchMs || 0) / 1000).toFixed(1)} s), and gives each one a number.\n\n` +
+        top.map((c, i) => `${i + 1}. ${nm(0, c.san)} (${KINDW[c.kind] || c.kind}) → ${vw(c.calc)}${c.uci === courseUci ? ' ← the course\'s move' : ''}`).join('\n') +
+        (rank.length > 6 ? `\n… and ${rank.length - 6} more moves, all weaker.` : '') });
+    const walk = (c, g, lab) => {
+      if (!window.Chess) return;
+      const ch = new Chess(fullFen(fen0)); let mv;
+      try { mv = ch.move({ from: c.uci.slice(0, 2), to: c.uci.slice(2, 4), promotion: c.uci[4] || 'q' }); } catch (e) { mv = null; }
+      if (!mv) return;
+      const reps = (c.replies || []).slice().sort((a, b) => a.v - b.v).slice(0, 3);
+      const rsan = u => { try { const x = new Chess(ch.fen()); const m = x.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); return m ? m.san : u; } catch (e) { return u; } };
+      const nRep = ch.moves().length;
+      steps.push({ g, h: `${lab}: ${nm(0, mv.san)} → ${wordOf(c.calc)}`, fen: short(ch), mv: c.uci, sq: [],
+        ar: [[c.uci.slice(0, 2), c.uci.slice(2, 4), 'pick', '']].concat(reps.map((r, i) => [r.uci.slice(0, 2), r.uci.slice(2, 4), i ? 'out' : 'his', String(i + 1)])),
+        t: `${nm(0, mv.san)} is a ${KINDW[c.kind] || c.kind}${mv.san.includes('+') ? ` and he has ${nRep} repl${nRep === 1 ? 'y' : 'ies'}` : ''}. ` +
+          (reps.length ? `**All his answers were searched**; the toughest: ${reps.map((r, i) => `${i + 1}. ${rsan(r.uci)} → ${hero} ${vw(r.v)}`).join('; ')}.` : (c.mate ? '**Checkmate.**' : 'He has no answer to search.')) +
+          (c.line && c.line.length ? `\n\nThe deep line: **${c.line.map((m, i) => nm(i + 1, m.san)).join(' ').replace(/ (\d+)\.\.\./g, ' ')}**` : '') });
+      (c.line || []).slice(0, 12).forEach((m, i) => {
+        let r; try { r = ch.move({ from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci[4] || 'q' }); } catch (e) { r = null; }
+        if (!r) return;
+        const his = (i % 2) === 0, last = i === Math.min(c.line.length, 12) - 1;
+        steps.push({ g, h: `${nm(i + 1, r.san)} ${his ? 'his move' : 'our move'}`, fen: short(ch), mv: m.uci, sq: [], ar: [[m.uci.slice(0, 2), m.uci.slice(2, 4), his ? 'his' : 'pick', '']],
+          t: (ch.isCheckmate && ch.isCheckmate() || ch.in_checkmate && ch.in_checkmate() ? '**Checkmate.** ' : r.san.includes('+') ? 'Check. ' : '') + (r.captured ? `Takes the ${({ p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' })[r.captured]} on ${r.to}. ` : '') +
+            (last ? `\n\nThe search stops here: **${hero} ${vw(c.calc)}**.${c.line.length > 12 ? ` (The line goes on for ${c.line.length - 12} more moves.)` : ''}` : (his ? 'His best reply in the deep search.' : 'Our best move in the deep search.')) });
+      });
+    };
+    calcd.slice(0, 3).forEach((c, i) => walk(c, 'd' + (i + 1), `Line ${i + 1}`));
+    const cc = C.find(c => c.uci === courseUci);
+    if (cc && !calcd.slice(0, 3).includes(cc)) walk(cc, 'dc', 'The course\'s move');
+    const pk = C.find(c => c.uci === tr.pick) || calcd[0];
+    const same = pk && pk.uci === courseUci;
+    steps.push({ g: 'dverdict', h: 'Course way and deep calculation side by side', fen: st0, sq: [],
+      ar: [].concat(pk ? [[pk.uci.slice(0, 2), pk.uci.slice(2, 4), 'pick', 'D']] : []).concat(cc && !same ? [[cc.uci.slice(0, 2), cc.uci.slice(2, 4), 'his', 'C']] : []),
+      t: (pk ? `Deep calculation picks **${nm(0, pk.san)}**: ${hero} ${vw(pk.calc)}. ` : '') +
+        (same ? 'The course plays the same move: the short, forcing calculation found what the deep search found.' :
+          cc ? `The course plays **${nm(0, cc.san)}** — deep search: ${vw(cc.calc)}. Compare the words, not the numbers (U136): when both are the same word, the course's move is just as good and easier to calculate.` : 'The course\'s move was not on the deep list.') +
+        '\n\nThe numbers come from Adam\'s own evaluation, so they can differ from the one-word verdicts of the course way (those come from Stockfish).' });
+    return steps;
+  }
+  function short0(f) { return f.split(' ').slice(0, 2).join(' '); }
+  function loadDeep() {
+    if (!Wc) return;
+    const key = id, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
+    if (DEEP[key] && !DEEP[key].then) return showDeep(key);
+    if (!DEEP[key]) {
+      if (!window.Engines) { DEEP[key] = { err: 'The engine is not loaded.' }; return showDeep(key); }
+      DEEP[key] = Engines.bestMove('adam', fullFen(fen0), { method: 'engine', trace: true, all: true, level: 4 })
+        .then(r => { DEEP[key] = r && r.trace ? { steps: deepSteps(fen0, r.trace, mv0) } : { err: 'Adam gave no calculation for this position.' }; })
+        .catch(e => { DEEP[key] = { err: 'Adam could not calculate this position: ' + (e && e.message || e) }; })
+        .then(() => { if (id === key && mode === 'deep') showDeep(key); });
+    }
+    W = { steps: [{ g: 'dstart', h: 'Deep calculation…', fen: fen0, ar: [], sq: [], t: 'Adam is searching every move of this position, deep. This takes a few seconds the first time.' }] }; step = 0; draw();
+  }
+  function showDeep(key) {
+    const d = DEEP[key];
+    W = d.steps ? { steps: d.steps } : { steps: [{ g: 'dstart', h: 'Deep calculation', fen: Wc.steps[0].fen, ar: [], sq: [], t: d.err || 'Not available.' }] };
+    step = 0; draw();
+  }
+  function setMode(m) {
+    if (m === mode || !Wc) return;
+    mode = m;
+    if (m === 'deep') loadDeep(); else { W = Wc; step = 0; draw(); }
+  }
+
   /* ---------- the sheet ---------- */
   function legend(st) {
     const used = new Set((st.ar || []).map(a => a[2])), m = new Set((st.sq || []).map(a => a[1]));
@@ -75,7 +169,8 @@
     const groups = []; steps.forEach((s, i) => { if (!groups.length || groups[groups.length - 1][0] !== s.g) groups.push([s.g, i]); });
     const chips = groups.map(([k, i]) => `<button class="cwchip ${st.g === k ? 'on' : ''}" data-cwgo="${i}">${(GROUPS[k] || ['•'])[0]} ${(GROUPS[k] || ['', k])[1]}</button>`).join('');
     return `<div class="cwsheet" role="dialog" aria-modal="true" aria-label="Calculate it step by step">
-      <div class="cwhead"><div><span class="eyebrow green">Calculate it the course way</span><b>${esc(title)}</b></div><button class="cwx" data-cwx aria-label="Close">✕</button></div>
+      <div class="cwhead"><div><span class="eyebrow green">${mode === 'deep' ? 'Deep calculation' : 'Calculate it the course way'}</span><b>${esc(title)}</b></div><button class="cwx" data-cwx aria-label="Close">✕</button></div>
+      <div class="cwmode" role="tablist"><button class="${mode === 'course' ? 'on' : ''}" data-cwmode="course" role="tab">🧮 Course way</button><button class="${mode === 'deep' ? 'on' : ''}" data-cwmode="deep" role="tab">🔭 Deep calculation</button></div>
       <div class="cwchips">${chips}</div>
       ${boardHTML(st)}
       ${legend(st)}
@@ -95,7 +190,7 @@
     document.body.appendChild(ov); document.body.classList.add('cwopen');
     load(U).then(d => {
       if (!ov) return;
-      W = d[x]; id = x; step = 0;
+      W = Wc = d[x]; id = x; step = 0; mode = 'course';
       if (!W) { ov.innerHTML = '<div class="cwsheet"><p class="muted">This example has no position to calculate on the board.</p><button class="btn ghost wide" data-cwx>Close</button></div>'; return; }
       flip = W.steps[0].fen.split(' ')[1] === 'b';
       title = t || x;
@@ -115,7 +210,8 @@
     if (!ov || !ov.contains(e.target)) return;
     if (e.target === ov || e.target.closest('[data-cwx]')) { close(); return; }
     const s = e.target.closest('[data-cwstep]'); if (s) { go(step + +s.dataset.cwstep); return; }
-    const c = e.target.closest('[data-cwgo]'); if (c) go(+c.dataset.cwgo);
+    const c = e.target.closest('[data-cwgo]'); if (c) { go(+c.dataset.cwgo); return; }
+    const md2 = e.target.closest('[data-cwmode]'); if (md2) setMode(md2.dataset.cwmode);
   }, true);
   document.addEventListener('keydown', e => {
     if (!ov || !W) return;

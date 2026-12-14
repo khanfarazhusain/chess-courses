@@ -91,7 +91,9 @@ It opens the example on its own board (2D/3D, your theme and pieces) and walks t
 5. **Stop at a quiet position and judge it** (U121, U136): if the end of the line still has a check, a winning capture or a hanging piece, one more move is shown; then the material count and the judgement in one word (winning, better, equal, worse, losing, mates).
 6. **The idea** in the course's words.
 
-The moves are the course's own Line and variations, read by the same reader that checks every example (`unified-course/tools/check_examples.py`), so the board shows exactly what the course says. Stockfish is only used when building, to give the one-word judgements and name his toughest defence.
+**🔭 Deep calculation** (the switch at the top of the walkthrough): Adam, the app's built-in engine, searches the same position with its deep method (`Engines.bestMove('adam', fen, {method:'engine', trace:true, all:true, level:4})`, a few seconds on the phone, no download). It shows every move ranked with a one-word verdict, the best lines move by move with all his answers searched, the course's move if the deep search ranks it lower, and the two methods side by side. The course way is the short, forcing calculation a person can do at the board; the deep calculation is how an engine looks at the same position.
+
+The course-way moves are the course's own Line and variations, read by the same reader that checks every example (`unified-course/tools/check_examples.py`), so the board shows exactly what the course says. Stockfish is only used when building, to give the one-word judgements and name his toughest defence.
 
 ```
 python3 app/tools/build_calc.py --engine path/to/stockfish [--nodes 120000] [--jobs 4] [--lesson U116 U123]
