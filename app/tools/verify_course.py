@@ -88,6 +88,13 @@ def main():
         d = json.loads(jf.read_text())
         jl, jb = json_lines(d)
         ml, mb = md_lines(path)
+        if d.get('simple'):
+            # the theory of this lesson is shown in the simple edition: its points and section headings are
+            # checked against the lesson file by unified-course/tools/verify_simple.py; everything else is checked here
+            theory = lambda x: re.match(r'^(?:\d+\. |## (?!Examples$|Where each part comes from))', x) or not re.match(r'^(?:#|\*|- |\|)', x)
+            ml = [x for x in ml if not theory(x)]
+            jl = [x for x in jl if not theory(x)]
+            n['lessons in the simple edition'] += 1
         miss = collections.Counter(ml) - collections.Counter(jl)
         extra = collections.Counter(jl) - collections.Counter(ml)
         for x in miss:

@@ -334,3 +334,12 @@ code{font-size:.9em;background:var(--surface2);border-radius:6px;padding:0 4px}
 .sfoot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 4px;text-align:center}
 .sfoot .sflogo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;font-size:24px}
 .sfoot b{font-size:15px}.sfoot small{color:var(--muted);font-size:12.5px}
+/* simple-edition points: a lead line, then bullets or numbered steps */
+.plead{margin:0 0 4px;font-weight:600;font-size:inherit;color:inherit}
+.ptl{margin:4px 0 0;padding-left:20px}
+.ptl li{margin:3px 0}
+ol.ptl li::marker{font-weight:700;color:#3B7A3B}
+.reader .rpt .rpx{display:inline-block;vertical-align:top;width:calc(100% - 28px)}
+.reader .rpt .rpx .plead{display:inline;font-size:15px;color:inherit}
+.readbox .plead,.reader .plead{font-size:inherit!important;line-height:inherit}
+.plead.cont{opacity:.6}
