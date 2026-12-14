@@ -167,3 +167,6 @@
 .lptg{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px}
 .lptg input{width:18px;height:18px;accent-color:var(--accent)}
 .lpwait{text-align:center;padding:20px 0}
+.lpans{font-weight:700;margin:6px 0;padding:6px 10px;border-radius:10px;background:var(--surface)}
+.lpans.good{color:#1E7A45}.lpans.bad{color:#B3261E;background:#FDECEC}
+.lpb li.muted{color:var(--muted)}
