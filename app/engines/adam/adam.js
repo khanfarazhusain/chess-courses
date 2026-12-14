@@ -19,6 +19,7 @@
   const isNode = typeof module !== 'undefined' && module.exports;
   const C = root.AdamCore || (isNode ? require('./adam-core.js') : null);
   const RULES = root.AdamRules || (isNode ? require('./adam-rules.js') : null);
+  const MOT = root.AdamMotifs || (isNode ? require('./adam-motifs.js') : null);
   const ChessLib = () => root.Chess || (isNode ? global.Chess : null);
   const { VAL, MATE, NAME, opp, sqName, sqIdx, fileOf, rankOf, relRank, dist, centreDist, lightSq, fromChess, kingSq, attacksFrom,
     attackers, inCheck, pinned, see, loosePieces, bestCapture, make, legal, gen, pieceSum, pawnFiles, isPassed, undeveloped,
@@ -81,6 +82,22 @@
     }
     if (T) T.line = reply ? [reply, ...line] : [];
     return { v: worst, reply };
+  }
+
+  // U013-U017: against a bare king the mating side's quiet moves matter, so every move is looked at to a fixed depth
+  function fullWidth(a, c, depth, alpha, beta, ply, N) {
+    N.n++;
+    const ms = legal(a, c);
+    if (!ms.length) return inCheck(a, c) ? -MATE + ply : 0;
+    if (depth <= 0 || N.n > N.max) return judge(a, c, c);
+    ms.sort((x, y) => mvv(y) - mvv(x));
+    let best = -INF;
+    for (const m of ms) {
+      const v = -fullWidth(make(a, m), opp(c), depth - 1, -beta, -Math.max(alpha, best), ply + 1, N);
+      if (v > best) best = v;
+      if (best >= beta) break;
+    }
+    return best;
   }
 
   /* ---------- helpers for the loop ---------- */
@@ -146,7 +163,16 @@
   function think(fen, opts = {}) {
     const t0 = Date.now(), Chess = ChessLib();
     const ch = new Chess(fen), me = ch.turn(), o = opp(me);
-    const lv = LEVELS[opts.level || 3] || LEVELS[3];
+    // U132/U231: the clock chooses the depth. Short of time, Adam calculates less and plays the safe move.
+    const clock = opts.clock && opts.clock.me != null ? opts.clock : null;
+    let level = opts.level || 3, timeLow = false, timeNote = null;
+    if (clock) {
+      const ms = clock.me, cap = ms < 15000 ? 1 : ms < 30000 ? 2 : ms < 60000 ? 3 : 4;
+      timeLow = ms < 30000 || (clock.him != null && ms < 60000 && ms < clock.him / 3);
+      if (cap < level) { timeNote = `${Math.round(ms / 1000)} s left: level ${level} becomes level ${cap}`; level = cap; }
+      else if (timeLow) timeNote = `${Math.round(ms / 1000)} s left: time trouble, play safe`;
+    }
+    const lv = LEVELS[level] || LEVELS[3];
     const roots = ch.moves({ verbose: true });
     if (!roots.length) return { bestmove: null, san: null, why: ch.in_checkmate() ? 'checkmate' : 'stalemate' };
     const a = fromChess(ch), castling = fen.split(' ')[2] || '-', fullmove = +(fen.split(' ')[5] || 1);
@@ -286,7 +312,8 @@
         const floor = bestSoFar > -INF ? bestSoFar - 260 : -INF;
         const n0 = N.n;
         c.T = opts.trace ? { depth, checks, floor: floor > -INF ? floor : null, bestBefore: bestSoFar > -INF ? bestSoFar : null } : null;
-        const r = replyValue(c.b, me, floor, depth, checks, N, c.T);
+        const bareMate = lv.depth > 0 && context(a, me).bare[o] && context(a, me).mating[me];
+        const r = bareMate ? { v: -fullWidth(c.b, o, Math.min(3, lv.depth), -INF, INF, 1, N), reply: null, stalemate: false } : replyValue(c.b, me, floor, depth, checks, N, c.T);
         c.calc = r.v; c.reply = r.reply; c.stalemate = r.stalemate; c.nodes = N.n - n0;
       }
       if (c.draw && judgeNow > -60) c.calc -= 25;                // U233: play every game for a win (no cheap repetition)
@@ -317,7 +344,7 @@
       found: spiced.length ? spiced.slice(0, 5).map(c => `${c.m.san}: ${c.spices.join(', ')}`) : ['no forcing move with a spice'] });
 
     /* PHASE RULES: every rule of the room, on every candidate that the calculation keeps */
-    const roomRules = phase.name === 'opening' ? RULES.OPENING : phase.name === 'middlegame' ? RULES.MIDDLEGAME.concat(RULES.TRANSITION) : RULES.ENDGAME.concat(RULES.TRANSITION);
+    const roomRules = (phase.name === 'opening' ? RULES.OPENING.concat(RULES.STRUCTURE) : phase.name === 'middlegame' ? RULES.MIDDLEGAME.concat(RULES.STRUCTURE, RULES.TRANSITION) : RULES.ENDGAME.concat(RULES.TRANSITION)).concat(RULES.ALWAYS);
     const GATE = 70;                                                // U230: tactics first; a rule never pays for lost material
     const files = { w: pawnFiles(a, 'w'), b: pawnFiles(a, 'b') };
     const castlingMine = castling.split('').filter(ch2 => (me === 'w' ? 'KQ' : 'kq').includes(ch2)).length > 0;
@@ -348,6 +375,42 @@
     const ahead = mat >= 200, behind = mat <= -200;
     const myKingWeaker = myZoneHitsByHim > zoneHits;
     const wasAttackedSet = new Set(); for (let s = 0; s < 64; s++) if (a[s] && a[s].c === me && a[s].t !== 'k' && attackers(a, s, o).length && (see(a, s, o) > 0 || attackers(a, s, o).some(q => VAL[a[q].t] < VAL[a[s].t]))) wasAttackedSet.add(s);
+
+    /* the names of things (adam-motifs.js): structure, centre, chain, wings, colour complex, book, the three-move plan */
+    const struct = MOT.structures(a), centre = MOT.centreType(a), chain = MOT.chainPoint(a, me);
+    const wingsMe = MOT.wings(a, me), wingsHim = MOT.wings(a, o);
+    const roleP = (c0, n) => { const q = c0 === 'w' ? sqIdx(n) : (7 - rankOf(sqIdx(n))) * 8 + fileOf(sqIdx(n)); return a[q] && a[q].t === 'p' && a[q].c === c0; };
+    const botvinnik = roleP(me, 'c4') && roleP(me, 'e4') && !roleP(me, 'd4') && !files[me][3].some(s0 => relRank(s0, me) >= 3);
+    let weakColour = null;
+    { const hb = [], mb = []; for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].t === 'b') (a[s0].c === me ? mb : hb).push(lightSq(s0));
+      if (hb.length === 1 && mb.includes(!hb[0])) weakColour = !hb[0]; }
+    let kbnCorner = null;
+    if (ctxA.bare[o]) { let bsq = -1, nn = 0, oth = 0; for (let s0 = 0; s0 < 64; s0++) { const p0 = a[s0]; if (!p0 || p0.c !== me || p0.t === 'k') continue; if (p0.t === 'b') bsq = s0; else if (p0.t === 'n') nn++; else oth++; }
+      if (bsq >= 0 && nn === 1 && !oth) kbnCorner = lightSq(bsq) ? 'h1 / a8 (light)' : 'a1 / h8 (dark)'; }
+    const raceTargets = [];
+    if (!ctxA.pts[me] && !ctxA.pts[o]) { for (const p0 of passersOf(a, me)) raceTargets.push(me === 'w' ? 56 + fileOf(p0) : fileOf(p0)); for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].t === 'p' && a[s0].c === me) raceTargets.push(s0); }
+    const fortressBand = judgeNow <= -150 && judgeNow >= -300;
+    const book = new Map(phase.name === 'opening' ? MOT.bookMoves(fen).map(q => [q.uci, q]) : []);
+    const lastMv = last ? { f: last.f, t: last.t, captured: last.captured } : null;
+    for (const c of cands) {
+      c.motifs = MOT.tactics(a, c.b, c.x, me, { mateThreat: c.mateThreat, calcGain: c.calc - judgeNow, kind: c.kind, last: lastMv });
+      if (c.mate) c.mateName = MOT.matePattern(c.b, me);
+    }
+    // U198: the three-move plan: improve the worst piece, the pawn break, the target; written before the rules run
+    const keptPre = cands.filter(c => !(c.calc < bestSoFar - GATE || c.calc <= -MATE + 1000));
+    const plan = [];
+    {
+      const safeOf = c => see(c.b, c.x.t, o) <= 0;
+      if (worstSq != null) { const w = keptPre.filter(c => c.x.f === worstSq && safeOf(c)).map(c => ({ c, g: H.mobility(c.b, c.x.t) - worstMob })).filter(q => q.g > 0).sort((p, q) => q.g - p.g)[0];
+        plan.push({ what: 'Improve the worst piece', move: w ? w.c.m.san : null, mv: w ? w.c : null, why: w ? `my ${NAME[a[worstSq].t]} on ${S(worstSq)} has ${worstMob} squares; on ${S(w.c.x.t)} it has ${worstMob + w.g}` : `my ${NAME[a[worstSq].t]} on ${S(worstSq)} (${worstMob} squares) has no better safe square yet` }); }
+      const br = keptPre.filter(c => a[c.x.f].t === 'p' && !c.m.captured && attacksFrom(c.b, c.x.t).some(t => c.b[t] && c.b[t].c === o && c.b[t].t === 'p') && safeOf(c))[0];
+      const bases = MOT.chainBase(a, o);
+      plan.push({ what: 'The pawn break', move: br ? br.m.san : null, mv: br || null, why: br ? `${br.m.san} attacks his pawn${bases.length ? `; the base of his chain is ${bases.map(S).join(', ')}` : ''}` : 'no safe pawn break yet: prepare one' });
+      const tgt = looseHim.length ? looseHim[0].sq : hisWeak.set.size ? [...hisWeak.set][0] : null;
+      const tg = tgt != null ? keptPre.filter(c => attackers(c.b, tgt, me).length > attackers(a, tgt, me).length && safeOf(c))[0] : null;
+      plan.push({ what: 'The target', move: tg ? tg.m.san : null, mv: tg || null, why: tgt != null ? `his ${NAME[a[tgt].t]} on ${S(tgt)}${tg ? `: ${tg.m.san} adds an attacker` : ': no safe move adds an attacker yet'}` : 'no target yet: his king and the centre' });
+    }
+    const planMoves = new Set(plan.filter(q => q.mv).map(q => q.mv.x.f * 64 + q.mv.x.t));
 
     const ruleTrace = {};
     for (const c of cands) {
@@ -382,6 +445,8 @@
         hisBare: ctxA.bare[o], hisKingMoves0, stalemates: !!c.stalemate, leadsToKnownDraw: drawish(b, context(b, o)) < 1,
         waiting: phase.name === 'endgame' && !c.m.captured && !c.check && pt !== 'p' && c.calc > judgeNow + 30 && !ctxA.pts[me] && !ctxA.pts[o],
         myBishopLight: bishopsMe === 1 && myBishop != null ? lightSq(myBishop) : null,
+        kind: c.kind, motifs: c.motifs, struct, centre, chain, wingsMe, wingsHim, weakColour, planMoves, botvinnik, kbnCorner, raceTargets,
+        fortressBand, myLooseAfter: fortressBand ? loosePieces(b, me).length > 0 : false, timeLow, book: book.get(c.m.from + c.m.to + (c.m.promotion || '')) || null,
       };
       let sum = 0;
       for (const r of roomRules) {
@@ -409,13 +474,14 @@
       found: [rep ? `his best answer: ${sqName(rep.f)}-${sqName(rep.t)}${rep.cap ? ' (takes ' + NAME[rep.cap] + ')' : ''}; after it the position is ${word(pick.calc)} for me` : pick.mate ? 'none: it is mate' : 'none',
         pick.stalemate ? 'stalemate checked: this move stalemates' : 'stalemate checked'],
       marks: { sq: [], ar: [[pick.m.from, pick.m.to, 'pick']].concat(rep ? [[S(rep.f), S(rep.t), 'threat']] : []) } });
-    loop.push({ step: 8, name: 'Play', lessons: ['U229'], found: [`${pick.m.san}`], marks: { sq: [], ar: [[pick.m.from, pick.m.to, 'pick']] } });
+    loop.push({ step: 8, name: 'Play', lessons: ['U229'], found: [`${pick.m.san}`].concat(pick.mateName ? [`${pick.mateName.name}: ${pick.mateName.why}`] : [], (pick.motifs || []).map(q => `${q.name}: ${q.why}`)), marks: { sq: [], ar: [[pick.m.from, pick.m.to, 'pick']] } });
 
     const verdict = word(pick.calc >= MATE - 1000 ? 1000 : pick.calc);
     const mode = verdict === 'winning' ? 'convert: trade pieces and strip his counterplay' : verdict === 'better' ? 'squeeze: fix one weakness, open a second'
       : verdict === 'equal' ? 'create imbalance and ask questions' : 'defend actively: activity, refuse his trades, look for a fortress';
     const reasons = [];
-    if (pick.mate) reasons.push('checkmate');
+    if (pick.mate) reasons.push(pick.mateName ? `checkmate: ${pick.mateName.name} (${pick.mateName.lessons[0]})` : 'checkmate');
+    if (pick.motifs && pick.motifs.length) reasons.push(pick.motifs.map(q => `${q.name} (${q.lessons[0]})`).join(', '));
     if (pick.kind !== 'safe') reasons.push(`${pick.kind}${pick.spices.length ? ' with spice: ' + pick.spices.join(', ') : ''}`);
     if (pick.gainRaw >= 100) reasons.push(`the calculation wins about ${(pick.gainRaw / 100).toFixed(1)}`);
     for (const r of pick.rules.filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 4)) reasons.push(`${r.why} (${r.id})`);
@@ -427,8 +493,9 @@
       reasons, loop, rules: Object.values(ruleTrace), keyMoment,
       candidates: cands.slice().sort((p, q) => (q.out ? -INF : q.total) - (p.out ? -INF : p.total)).slice(0, opts.all ? 999 : 6).map(c => ({
         uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, total: c.out ? null : c.total,
-        out: !!c.out, spices: c.spices })),
-      nodes: N.n, ms: Date.now() - t0, level: opts.level || 3,
+        out: !!c.out, spices: c.spices, motifs: (c.motifs || []).map(q => q.name), mate: c.mateName ? c.mateName.name : null })),
+      nodes: N.n, ms: Date.now() - t0, level, clock: timeNote,
+      structure: struct.map(q => q.name), centre: centre.type, plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why })),
     };
     if (opts.trace) out.trace = traceOf();
     return out;
@@ -460,22 +527,37 @@
         ['iqpStop', iqpStop != null, iqpStop != null ? `he has an isolated queen pawn: ${S(iqpStop)} is the blockade square` : ''],
         ['hisPasserNotCaught', hisPasserNotCaught, 'his passed pawn is outside the square of my king'],
         ['myKingWeaker', myKingWeaker, 'my king is under more pressure than his'],
+        ['structure', struct.length > 0, struct.map(q => `pawn structure: ${q.name} (${q.lessons[0]}): ${q.why}; I am the ${q.owner === me ? 'side the structure belongs to' : 'other side'}`).join(' · ')],
+        ['centre', true, `the centre is ${centre.type} (U173): ${centre.why}`],
+        ['chain', !!chain, `my pawn chain points at the ${chain === 'k' ? 'kingside' : 'queenside'}: play there (U171)`],
+        ['weakColour', weakColour != null, `he has no ${weakColour ? 'light' : 'dark'}-squared bishop and I have one: the ${weakColour ? 'light' : 'dark'} squares are his weak colour complex (U146)`],
+        ['botvinnik', botvinnik, 'my pawns stand on c4 and e4 without d4: the Botvinnik setup (U203): knight to d5, f4 break'],
+        ['kbn', !!kbnCorner, `bishop and knight against the king: drive it to the ${kbnCorner} corner, the W manoeuvre (U017)`],
+        ['fortress', fortressBand, 'I am a little worse (-1.5 to -3): fortress mode, keep it closed and protected (U196)'],
+        ['book', book.size > 0, `the course's book knows this position: ${[...book.values()].map(q => q.uci).join(' ')} (U113)`],
+        ['clock', !!timeNote, `the clock: ${timeNote} (U132, U231)`],
         ['worstPiece', worstSq != null, worstSq != null ? `my worst piece: ${NAME[a[worstSq].t]} ${S(worstSq)} (${worstMob} squares)` : ''],
       ].filter(f => f[1]).map(f => ({ id: f[0], text: f[2] }));
-      const room = phase.name === 'opening' ? [['Opening rules', RULES.OPENING]] : phase.name === 'middlegame' ? [['Middlegame rules', RULES.MIDDLEGAME], ['Transition rules', RULES.TRANSITION]] : [['Endgame rules', RULES.ENDGAME], ['Transition rules', RULES.TRANSITION]];
+      const room = (phase.name === 'opening' ? [['Opening rules', RULES.OPENING], ['Pawn-structure plans', RULES.STRUCTURE]] : phase.name === 'middlegame' ? [['Middlegame rules', RULES.MIDDLEGAME], ['Pawn-structure plans', RULES.STRUCTURE], ['Transition rules', RULES.TRANSITION]] : [['Endgame rules', RULES.ENDGAME], ['Transition rules', RULES.TRANSITION]]).concat([['Rules of every room', RULES.ALWAYS]]);
       return {
         fen, me, level: opts.level || 3, depth: lv.depth, checks: lv.checks, extra, keyMoment, judgeNow, gate: GATE, best: bestSoFar,
         sets: room.map(([n, L]) => ({ name: n, rules: L.map(r => ({ id: r.id, title: r.title, guide: r.guide, lessons: r.lessons })) })),
-        facts, checks: detailChecks(),
+        facts, checks: detailChecks(), clock: timeNote, structure: struct.map(q => ({ name: q.name, lessons: q.lessons, why: q.why, mine: q.owner === me })), centre,
+        plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why, ar: q.mv ? [[q.mv.m.from, q.mv.m.to, 'kept']] : [] })),
         cands: cands.map(c => {
           const T = c.T || {};
           const line = c.mate || c.draw || c.stalemate && !c.reply ? [] : sanLine(c.b ? afterFen(c.m) : fen, T.line || []);
+          // the line names: decoy and deflection need his expected reply; a line that ends in mate gets its pattern
+          const mot = T.line && T.line.length ? MOT.tactics(a, c.b, c.x, me, { mateThreat: c.mateThreat, calcGain: c.calc - judgeNow, kind: c.kind, last: lastMv, line: T.line }) : (c.motifs || []);
+          let lineMate = null;
+          if (!c.mate && T.line && T.line.length && c.calc >= MATE - 1000) { let bb = c.b; for (const m2 of T.line) bb = make(bb, m2); lineMate = MOT.matePattern(bb, me); }
           return {
             uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, order: c.order, calc: c.calc, word: word(c.calc),
             mate: !!c.mate, stalemate: !!c.stalemate, draw: !!c.draw, out: c.out || null, nodes: c.nodes || 0, spices: c.spices,
             depth: T.depth, checks: T.checks, floor: T.floor, bestBefore: T.bestBefore, total: T.total || 0, cut: T.cut || null,
             line, replies: (T.replies || []).map(r => ({ uci: U(r.m), v: r.v, bound: r.bound, better: r.better, nodes: r.nodes })),
             rules: c.rules || [], ruleSum: c.ruleSum || 0, score: c.out ? null : c.total, gain: c.gainRaw,
+            motifs: mot.map(q => ({ id: q.id, name: q.name, lessons: q.lessons, why: q.why, sq: q.sq, ar: q.ar })), mateName: c.mateName || null, lineMate, book: book.get(c.m.from + c.m.to + (c.m.promotion || '')) || null,
           };
         }),
         pick: pick.m.from + pick.m.to + (pick.m.promotion || ''),

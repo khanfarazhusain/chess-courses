@@ -289,7 +289,16 @@
       }
     }
     // U013-U017: mating a lone king: drive it to the edge, bring your own king
-    if (ctx.bare[o] && ctx.mating[c] && hisKing >= 0 && myKing >= 0) sc += centreDist(hisKing) * 40 + (7 - dist(hisKing, myKing)) * 12 + 300;
+    if (ctx.bare[o] && ctx.mating[c] && hisKing >= 0 && myKing >= 0) {
+      // U017: bishop and knight: the W manoeuvre drives the king to a corner of the bishop's colour (a1/h8 dark, h1/a8 light)
+      let bs = -1, ns = -1, other = 0;
+      for (let s = 0; s < 64; s++) { const p = a[s]; if (!p || p.c !== c || p.t === 'k') continue; if (p.t === 'b') bs = s; else if (p.t === 'n' && ns < 0) ns = s; else other++; }
+      if (bs >= 0 && ns >= 0 && !other) {
+        const corners = lightSq(bs) ? [7, 56] : [0, 63];
+        const md = q => Math.abs(fileOf(hisKing) - fileOf(q)) + Math.abs(rankOf(hisKing) - rankOf(q));
+        sc += 300 + (14 - Math.min(md(corners[0]), md(corners[1]))) * 50 + centreDist(hisKing) * 8 + (7 - dist(hisKing, myKing)) * 20 + (7 - dist(hisKing, ns)) * 4;
+      } else sc += centreDist(hisKing) * 40 + (7 - dist(hisKing, myKing)) * 12 + 300;
+    }
     // U099 development while the opening lasts
     if (ctx.opening) sc -= undeveloped(a, c) * 12;
     return sc;

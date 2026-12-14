@@ -162,6 +162,18 @@
         <ul class="lprl">${s.rules.map(x => `<li class="${fired.has(x.id) ? 'on' : ''}"><b>${esc(x.id)}</b> ${esc(x.title)} <small>${esc(x.guide || '')} ${esc((x.lessons || []).join(' '))}</small></li>`).join('')}</ul></details>`).join('')}
       <p class="small"><b>Facts the rules read in this position</b></p>${tr.facts.length ? li(tr.facts.map(f => esc(f.text))) : '<p class="muted small">nothing special</p>'}`);
 
+    // the structure, the centre and the three-move plan (U198), and the clock (U132, U231)
+    {
+      const st = tr.structure || [], cen = tr.centre, pl = tr.plan || [];
+      add('plan', 'Structure and plan', `<p class="lpq">Before the candidates: what kind of position is this, and what is my plan? A plan is a count of what each side can exploit, two or three moves long (U198).</p>
+        ${st.length ? st.map(q => `<p>${chip('kept', 'Structure')} <b>${esc(q.name)}</b> <small>${esc(q.lessons.join(' '))}</small><br><span class="small">${esc(q.why)}. I am ${q.mine ? 'the side this structure belongs to' : 'the other side'}.</span></p>`).join('') : '<p class="small">No named pawn structure (Maroczy, Stonewall, Benoni, Caro-Kann/Slav, French, Sicilian, Alekhine) on the board.</p>'}
+        ${cen ? `<p class="small"><b>The centre is ${esc(cen.type)}</b> (U173): ${esc(cen.why)}.</p>` : ''}
+        ${tr.clock ? `<p class="small">⏱ <b>Clock</b>: ${esc(tr.clock)} (U132, U231).</p>` : ''}
+        <table class="lpt"><tr><th>Plan</th><th>Move</th><th>Why</th></tr>${pl.map((q, i) => `<tr><td>${i + 1}. ${esc(q.what)}</td><td><b>${esc(q.move || '—')}</b></td><td>${esc(q.why)}</td></tr>`).join('')}</table>
+        <p class="muted small">Rule M34 gives the plan's moves a small bonus, so the moves keep one direction.</p>`,
+        { ar: pl.flatMap((q, i) => (q.ar || []).map(a => [a[0], a[1], 'kept', String(i + 1)])) });
+    }
+
     const s4 = L(4), groups = ['check', 'capture', 'threat', 'safe'].map(k => [k, C.filter(c => c.kind === k)]);
     const safeAr = S.safe ? C.filter(c => c.kind === 'safe').map(c => [c.uci.slice(0, 2), c.uci.slice(2, 4), 'safe']) : [];
     add('cands', 'Step 4 · Candidates', `<p class="lpq">Every legal move goes on the list, in a fixed order: checks, then captures, then threats, then safe moves.${lessons(s4.lessons)}</p>
@@ -203,6 +215,21 @@
       if (det === 'ply' && line.length) line.forEach((x, i) => add('calc', `Step 6 · ${c.san}: ply ${i + 1} of ${line.length}`,
         `<p>${i % 2 ? 'His reply' : i ? 'My next move' : 'My candidate'}: <b>${esc(x.san)}</b></p><p class="small">Line so far: ${line.slice(0, i + 1).map(y => esc(y.san)).join(' ')}</p>${i === line.length - 1 ? `<p>Quiet position. Judged <b>${fmtV(c.calc)}</b> (${word(c.calc)}) for ${side(me)}.</p>` : ''}`,
         { fen: x.fen, mv: x.uci, ar: [[x.uci.slice(0, 2), x.uci.slice(2, 4), i % 2 ? 'his' : 'mine', String(i + 1)]], sub: true, ply: true }));
+    }
+    // the names of the tactics each move creates (part 04) and of the mates (part 05)
+    {
+      const named = C.filter(c => (c.motifs || []).length || c.mateName || c.lineMate || c.book);
+      const tag = c => [].concat(c.mateName ? [`mate: ${c.mateName.name}`] : [], c.lineMate ? [`the line ends in ${c.lineMate.name}`] : [], (c.motifs || []).map(q => q.name), c.book ? [`book move (${c.book.n}× in the course, ${c.book.src})`] : []);
+      add('calc', 'Step 6 · Name the tactics', `<p class="lpq">What pattern does each move make? Fork, pin, skewer, x-ray, discovered attack, back rank, removing the guard, overload, trapped piece, decoy, deflection, intermediate move, quiet move, promotion, threat of mate (lessons U026-U057); and which mate (U058-U096).</p>
+        ${named.length ? `<table class="lpt"><tr><th>Move</th><th>Pattern</th></tr>${named.map(c => `<tr class="${c.out ? 'out' : ''}"><td><b>${esc(c.san)}</b></td><td>${esc(tag(c).join(' · '))}</td></tr>`).join('')}</table>` : '<p class="small">No move here makes a named pattern.</p>'}`,
+        { ar: named.filter(c => !c.out).map(c => [c.uci.slice(0, 2), c.uci.slice(2, 4), 'spice']) });
+      if (det !== 'summary') for (const c of named) {
+        const items = (c.motifs || []).map(q => ({ n: q.name, w: q.why, l: q.lessons, sq: q.sq || [], ar: q.ar || [] }));
+        if (c.mateName) items.unshift({ n: c.mateName.name, w: c.mateName.why, l: c.mateName.lessons, sq: [], ar: [] });
+        if (c.lineMate) items.push({ n: c.lineMate.name, w: 'at the end of the expected line: ' + c.lineMate.why, l: c.lineMate.lessons, sq: [], ar: [] });
+        items.forEach(q => add('calc', `Step 6 · ${c.san}: ${q.n}`, `<p>${chip('spice', q.n)} <b>${esc(c.san)}</b></p><p>${esc(q.w)}.</p><p class="small">${lessons(q.l)}</p>`,
+          { ar: [[c.uci.slice(0, 2), c.uci.slice(2, 4), 'spice']].concat(q.ar), sq: q.sq, sub: true }));
+      }
     }
     const kept = C.filter(c => !c.out), out = C.filter(c => c.out);
     const valRows = C.slice().sort((a, b) => b.calc - a.calc);
@@ -274,7 +301,7 @@
   }
 
   /* ---------- the card ---------- */
-  const GROUPS = [['start', '▶', 'Start'], ['read', '👁', 'Read 1-3'], ['room', '🚪', 'Room'], ['rules', '📜', 'Rule sets'], ['cands', '🎯', 'Candidates'], ['spice', '🌶', 'Spices'],
+  const GROUPS = [['start', '▶', 'Start'], ['read', '👁', 'Read 1-3'], ['room', '🚪', 'Room'], ['rules', '📜', 'Rule sets'], ['plan', '🗺', 'Plan'], ['cands', '🎯', 'Candidates'], ['spice', '🌶', 'Spices'],
     ['calc', '🧮', 'Calculate'], ['gate', '🚧', 'Gate'], ['rules2', '⚖', 'Rules fired'], ['choose', '🏁', 'Ranking'], ['safety', '🛡', 'Safety'], ['play', '♟', 'Play']];
   function html() {
     if (!S.on) return '';

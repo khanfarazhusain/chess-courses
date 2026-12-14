@@ -143,6 +143,7 @@
 .lpl{margin:4px 0;padding-left:18px}.lpl li{margin:2px 0}
 .lpbad{color:#B3261E}.lpgood{color:#1E7A45}.lpbig{font-size:20px;font-family:var(--f-display)}
 .lpk{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;color:#fff;background:#8A949A}
+.lpk.k-spice{background:#B08D00}.lpk.k-kept{background:#2A9D5C}
 .lpk.k-check{background:#D7263D}.lpk.k-capture{background:#F08C1A}.lpk.k-threat{background:#3B6FD8}.lpk.k-pick{background:#0E7A3E}
 .lpt{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0;background:var(--surface);border-radius:10px;overflow:hidden}
 .lpt th,.lpt td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -171,3 +172,9 @@
 .lpans.good{color:#1E7A45}.lpans.bad{color:#B3261E;background:#FDECEC}
 .lpb li.muted{color:var(--muted)}
 .lpwhy{font-size:13px;color:#3D4A43;background:#FFF8E1;border-radius:10px;padding:6px 10px;margin:6px 0}
+/* the clock */
+.ptc{grid-template-columns:repeat(3,1fr)}
+.ptch{margin:10px 0 6px}
+.pclk{font:800 15px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);border-radius:8px;padding:5px 8px;margin-left:6px;min-width:52px;text-align:center}
+.pclk.run{background:var(--surface);box-shadow:inset 0 0 0 2px #2A9D5C}
+.pclk.low{color:#fff;background:#D7263D}

@@ -361,6 +361,224 @@
     }),
   ];
 
+
+  /* ================= ADDED RULES (the leftover rules of RULES-NOT-FOLLOWED.md that a board can check) ================= */
+  const sq = n => (n.charCodeAt(1) - 49) * 8 + (n.charCodeAt(0) - 97);
+  const roleSq = (n, W) => (W === 'w' ? sq(n) : (7 - rankOf(sq(n))) * 8 + fileOf(sq(n)));   // a square in White's words, for the side W
+  const isRole = (s, names, W) => names.some(n => roleSq(n, W) === s);
+  const piecesOnLine = (b, s, df, dr) => { const out = []; let f = fileOf(s) + df, r = rankOf(s) + dr; while (f >= 0 && f < 8 && r >= 0 && r < 8) { const q = r * 8 + f; if (b[q]) out.push(q); f += df; r += dr; } return out; };
+
+  // the opening book (U113): the lines the course quotes; it only chooses between moves the calculation keeps
+  OPENING.push(
+    R('O19', 'opening', '0 / 3.1', ['U113', 'U098'], 'Play the repertoire: the opening lines the course quotes, as long as the calculation keeps them', x => {
+      if (!x.book) return null;
+      return [Math.min(40, 20 + 4 * Math.log2(1 + x.book.n)), `a book move: the course plays it here (${x.book.n} time${x.book.n === 1 ? '' : 's'}, first in ${x.book.src})`];
+    }));
+
+  // the named structures of part 09 and their plans: every rule checks whose side of the structure I am on
+  const STRUCTURE = [
+    R('S1', 'structure', '5.5', ['U174'], 'The Maroczy bind: the binder keeps the pieces on and breaks with f4 or c5; the defender trades and breaks with ...b5, ...d5 or ...f5', x => {
+      const s = x.struct.find(q => q.id === 'maroczy'); if (!s) return null;
+      if (x.me === s.W) {
+        if (x.pt === 'p' && !x.cap && isRole(x.to, ['f4', 'c5'], s.W) && x.toSafe) return [10, `the bind's break ${sqName(x.to)}`];
+        if (trades(x) && x.cap !== 'q') return [-8, 'trades a piece: the bind needs pieces on the board'];
+        return null;
+      }
+      if (trades(x)) return [6, 'trades a piece: simplification is the answer to the bind'];
+      if (x.pt === 'p' && isRole(x.to, ['b5', 'd5', 'f5'], s.W) && x.toSafe) return [12, `breaks the bind with ${sqName(x.to)}`];
+      return null;
+    }),
+    R('S2', 'structure', '5.5', ['U175'], 'The Stonewall: its owner puts a knight on e5 and swings queen and rook to the kingside; the other side occupies e4 and trades the good bishop', x => {
+      const s = x.struct.find(q => q.id === 'stonewall'); if (!s) return null;
+      if (x.me === s.W) {
+        if (x.pt === 'n' && x.to === roleSq('e5', s.W) && x.toSafe) return [12, 'the Stonewall knight on its outpost'];
+        if (x.pt === 'r' && isRole(x.to, ['f3', 'g3', 'h3'], s.W) && relRank(x.from, x.me) === 0) return [10, 'the Stonewall rook lift'];
+        if (x.pt === 'q' && isRole(x.to, ['f3', 'g3', 'h3', 'h4', 'e1'], s.W) && x.undevMe === 0) return [5, 'the queen swings to the kingside'];
+        return null;
+      }
+      if (x.pt === 'n' && x.to === roleSq('e4', s.W) && x.toSafe) return [12, 'a knight on the hole in front of the Stonewall'];
+      if (x.pt === 'b' && x.cap === 'b' && Math.abs(x.see) <= 50) return [6, 'trades bishops: the Stonewall\'s light squares get weaker'];
+      return null;
+    }),
+    R('S3', 'structure', '5.5', ['U176'], 'Benoni structures: White breaks with e5 (count two attackers) or f4; Black with ...b5 or ...f5', x => {
+      const s = x.struct.find(q => q.id === 'benoni'); if (!s || x.pt !== 'p' || !x.toSafe) return null;
+      const n = attackers(x.b, x.to, x.me).length;
+      if (x.me === s.W && isRole(x.to, ['e5'], s.W)) return n >= 2 ? [12, 'the e5 break with two pieces behind it'] : [-5, 'the e5 break without two attackers'];
+      if (x.me === s.W && isRole(x.to, ['f4'], s.W)) return [8, 'f4: prepares the e5 break'];
+      if (x.me === s.B && isRole(x.to, ['b5', 'f5'], s.W)) return n >= 1 ? [12, `the Benoni break ${sqName(x.to)}`] : [4, `the Benoni break ${sqName(x.to)}, not yet supported`];
+      return null;
+    }),
+    R('S4', 'structure', '5.5', ['U177'], 'Caro-Kann and Slav: Black breaks with ...c5 or ...e5; White with d5 or e4', x => {
+      const s = x.struct.find(q => q.id === 'caro-slav'); if (!s || x.pt !== 'p' || !x.toSafe) return null;
+      if (x.me === s.B && isRole(x.to, ['c5'], s.W)) return [20, 'the ...c5 break against his d-pawn'];
+      if (x.me === s.B && isRole(x.to, ['e5'], s.W)) return [8, 'the ...e5 break'];
+      if (x.me === s.W && isRole(x.to, ['e4', 'd5'], s.W)) return [8, `the central break ${sqName(x.to)}`];
+      return null;
+    }),
+    R('S5', 'structure', '5.5', ['U178', 'U171'], 'The French chain: Black hits the base with ...c5 and the head with ...f6; White plays on the kingside with f4-f5', x => {
+      const s = x.struct.find(q => q.id === 'french'); if (!s || x.pt !== 'p' || !x.toSafe) return null;
+      if (x.me === s.B && isRole(x.to, ['c5'], s.W)) return [20, '...c5: hits the base of his chain (d4)'];
+      if (x.me === s.B && isRole(x.to, ['f6'], s.W)) return [8, '...f6: hits the head of his chain (e5)'];
+      if (x.me === s.W && isRole(x.to, ['f4', 'f5'], s.W)) return [10, 'f4-f5: plays on the side the chain points at'];
+      return null;
+    }),
+    R('S6', 'structure', '5.5', ['U179'], 'Sicilian structures: Black breaks with ...d5 and plays on the c-file and with ...b5; White storms the kingside and takes d5', x => {
+      const s = x.struct.find(q => q.id === 'sicilian'); if (!s) return null;
+      if (x.me === s.B) {
+        if (x.pt === 'p' && isRole(x.to, ['d5'], s.W) && x.toSafe) return [20, 'the freeing ...d5 break'];
+        if (x.pt === 'p' && isRole(x.to, ['b5'], s.W) && x.toSafe) return [8, '...b5: queenside space'];
+        if (x.pt === 'r' && fileOf(x.to) === 2 && !x.files[x.me][2].length) return [8, 'a rook on the half-open c-file'];
+        return null;
+      }
+      if (x.pt === 'n' && x.to === roleSq('d5', s.W) && x.toSafe) return [12, 'a knight on d5, the hole of the Sicilian'];
+      if (x.pt === 'p' && !x.cap && isRole(x.to, ['f4', 'f5', 'g4', 'g5'], s.W) && x.toSafe && x.castledMe) return [6, 'the kingside pawn storm'];
+      return null;
+    }),
+    R('S7', 'structure', '5.5', ['U180'], 'The Alekhine: White keeps the big centre supported; Black hits it with ...d6, ...c5 and captures on e5 and d4', x => {
+      const s = x.struct.find(q => q.id === 'alekhine'); if (!s || x.pt !== 'p') return null;
+      if (x.me === s.B && x.cap && isRole(x.to, ['e5', 'd4', 'd5'], s.W)) return [10, 'takes a pawn of his overextended centre'];
+      if (x.me === s.B && !x.cap && isRole(x.to, ['d6', 'c5'], s.W) && x.toSafe) return [8, `${sqName(x.to)} hits his centre`];
+      if (x.me === s.W && !x.cap && isRole(x.to, ['c4', 'f4'], s.W) && x.toSafe) return [6, `${sqName(x.to)} supports the big centre`];
+      return null;
+    }),
+  ];
+
+  MIDDLEGAME.push(
+    R('M28', 'middlegame', '5.4.2', ['U150'], 'Rook lift: a rook goes up the board and swings across to his king', x => {
+      if (x.pt !== 'r' || !x.hisCastled || !x.queensOn) return null;
+      const rr0 = relRank(x.from, x.me), rr = relRank(x.to, x.me);
+      if (rr0 !== 0 || (rr !== 2 && rr !== 3) || fileOf(x.from) !== fileOf(x.to)) return null;
+      const hkF = fileOf(kingSq(x.b, x.o));
+      const across = attacksFrom(x.b, x.to).some(t => rankOf(t) === rankOf(x.to) && Math.abs(fileOf(t) - hkF) <= 1);
+      return across ? [12, `a rook lift to ${sqName(x.to)}: it can swing across to his king's file`] : null;
+    }),
+    R('M29', 'middlegame', '5.2.3', ['U189', 'U184'], 'Batteries: double the heavy pieces on a file (the Alekhine gun: queen behind two rooks); queen and bishop on a diagonal at his king', x => {
+      if (!'rqb'.includes(x.pt)) return null;
+      const dirs = x.pt === 'b' ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : x.pt === 'r' ? [[0, 1], [0, -1]] : [[0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+      for (const [df, dr] of dirs) {
+        const fwd = piecesOnLine(x.b, x.to, df, dr), back = piecesOnLine(x.b, x.to, -df, -dr);
+        const stack = [x.to]; for (const q of back) { if (x.b[q].c === x.me && (dr && !df ? 'rq' : 'bq').includes(x.b[q].t)) stack.push(q); else break; }
+        for (const q of fwd) { if (x.b[q].c === x.me && (dr && !df ? 'rq' : 'bq').includes(x.b[q].t)) stack.push(q); else break; }
+        if (stack.length < 2) continue;
+        if (!df) {                                                   // a file battery
+          const f = fileOf(x.to); if (x.files[x.me][f].length) continue;
+          const types = stack.map(q => x.b[q].t).sort().join('');
+          if (stack.length >= 3 && types.includes('q')) return [15, `the Alekhine gun on the ${'abcdefgh'[f]}-file (queen behind the rooks)`];
+          return [8, `a battery on the ${'abcdefgh'[f]}-file (${stack.map(q => NAME[x.b[q].t]).join(' + ')})`];
+        }
+        if (!stack.some(q => x.b[q].t === 'q') || !stack.some(q => x.b[q].t === 'b')) continue;
+        const zone = new Set(kingZone(x.b, x.o));
+        let aimed = false;
+        for (const [ef, er] of [[df, dr], [-df, -dr]]) { let f = fileOf(x.to) + ef, r = rankOf(x.to) + er;
+          while (f >= 0 && f < 8 && r >= 0 && r < 8) { const q = r * 8 + f; if (zone.has(q)) { aimed = true; break; } if (x.b[q] && x.b[q].c === x.o) break; f += ef; r += er; } }
+        if (aimed) return [10, 'a queen and bishop battery aimed at his king'];
+      }
+      return null;
+    }),
+    R('M30', 'middlegame', '5.2.2', ['U187', 'U188'], 'Demolish the pawn shield: take or lever the pawns in front of his castled king', x => {
+      if (!x.hisCastled || !x.queensOn) return null;
+      const k = kingSq(x.a, x.o), shield = s => x.a[s] && x.a[s].c === x.o && x.a[s].t === 'p' && Math.abs(fileOf(s) - fileOf(k)) <= 1 && relRank(s, x.o) >= 1 && relRank(s, x.o) <= 2;
+      if (x.cap === 'p' && shield(x.to) && x.calcGain >= -30) return [x.attackOn ? 18 : 10, `breaks his pawn shield on ${sqName(x.to)}`];
+      if (x.pt === 'p' && !x.cap && x.attackOn && attacksFrom(x.b, x.to).some(shield) && x.toSafe) return [10, 'a lever against his pawn shield'];
+      return null;
+    }),
+    R('M31', 'middlegame', '5.4.3', ['U172', 'U171', 'U170'], 'Minority attack; and play on the wing your pawn chain points at', x => {
+      if (x.pt !== 'p' || x.cap) return null;
+      const f = fileOf(x.to), wing = f <= 2 ? 'q' : f >= 5 ? 'k' : 'c';
+      if (wing === 'q' && x.wingsMe.q >= 1 && x.wingsMe.q < x.wingsHim.q && relRank(x.to, x.me) >= 3 && x.toSafe) return [10, 'the minority attack: fewer pawns attack more, to leave him a weakness'];
+      if (x.chain && wing === x.chain && x.toSafe) return [6, `plays on the ${wing === 'k' ? 'kingside' : 'queenside'}, where my pawn chain points`];
+      if (x.chain && wing !== 'c' && wing !== x.chain && x.centre.type === 'closed') return [-6, 'a pawn move on the wing my chain does not point at'];
+      return null;
+    }),
+    R('M32', 'middlegame', '5.4.1', ['U173', 'U143'], 'Open or closed centre: in a closed centre knights beat bishops and play goes to the wings; in an open one the bishops and rooks rule', x => {
+      if (x.centre.type === 'closed') {
+        if (x.pt === 'b' && x.cap === 'n' && Math.abs(x.see) <= 50) return [6, 'closed centre: a bishop for a knight is fine'];
+        if (x.pt === 'p' && !x.cap && (fileOf(x.to) === 3 || fileOf(x.to) === 4) && !x.lever) return [-5, 'closed centre: the play is on the wings'];
+      }
+      if (x.centre.type === 'open') {
+        if (x.pt === 'b' && x.cap === 'n' && Math.abs(x.see) <= 50) return [-8, 'open centre: the bishop is worth more than the knight'];
+        if (x.pt === 'r' && !x.files.w[fileOf(x.to)].length && !x.files.b[fileOf(x.to)].length && !(x.a[x.from] && !x.files.w[fileOf(x.from)].length && !x.files.b[fileOf(x.from)].length)) return [6, 'open centre: a rook takes an open file'];
+      }
+      return null;
+    }),
+    R('M33', 'middlegame', '5.4.2', ['U146', 'U145', 'U204'], 'Colour complexes: use the squares his missing bishop left; keep the bishop that has no counterpart', x => {
+      if (x.weakColour == null) return null;
+      if (x.pt === 'b' && x.cap && Math.abs(x.see) <= 50 && lightSq(x.from) === x.weakColour) return [-10, 'trades the bishop that has no counterpart (it rules his weak colour)'];
+      const zone = kingZone(x.b, x.o);
+      if (x.pt !== 'p' && x.pt !== 'k' && lightSq(x.to) === x.weakColour && (zone.includes(x.to) || zone.some(z => attacksFrom(x.b, x.to).includes(z) && lightSq(z) === x.weakColour)) && x.toSafe)
+        return [8, `uses the ${x.weakColour ? 'light' : 'dark'} squares round his king (he has no bishop for them)`];
+      return null;
+    }),
+    R('M34', 'middlegame', '5.4.6', ['U198', 'U199'], 'Follow the written plan: one advantage after another, in the same direction', x => (x.planMoves && x.planMoves.has(x.from * 64 + x.to) ? [6, 'a move of the three-move plan'] : null)),
+    R('M35', 'middlegame', '5.5', ['U203', 'U174'], 'The Botvinnik setup (c4, e4, no d4): put a knight on d5, keep the bind, break with f4', x => {
+      if (!x.botvinnik) return null;
+      if (x.pt === 'n' && x.to === roleSq('d5', x.me) && x.toSafe) return [10, 'the Botvinnik knight on d5'];
+      if (x.pt === 'p' && !x.cap && x.to === roleSq('f4', x.me) && x.toSafe) return [6, 'the f4 break of the Botvinnik setup'];
+      if (x.pt === 'p' && !x.cap && x.to === roleSq('d4', x.me)) return [-6, 'd4 gives up the Botvinnik bind'];
+      return null;
+    }),
+  );
+
+  ENDGAME.push(
+    R('E17', 'endgame', '7.5', ['U217'], 'Vancura: against a rook pawn, the defending rook attacks the pawn from the side', x => {
+      if (x.pt !== 'r' || x.myPts !== 5 || x.hisPts !== 5) return null;
+      const hp = []; for (let s = 0; s < 64; s++) if (x.a[s] && x.a[s].c === x.o && x.a[s].t === 'p') hp.push(s);
+      if (hp.length !== 1 || (fileOf(hp[0]) !== 0 && fileOf(hp[0]) !== 7) || relRank(hp[0], x.o) < 4) return null;
+      if (rankOf(x.to) === rankOf(hp[0]) && Math.abs(fileOf(x.to) - fileOf(hp[0])) >= 3) return [25, 'Vancura: my rook attacks the rook pawn from the side'];
+      return null;
+    }),
+    R('E18', 'endgame', '7.5', ['U017'], 'Bishop and knight: the W manoeuvre drives the king to a corner of the bishop\'s colour', x => {
+      if (!x.kbnCorner) return null;
+      const d0 = kingMoves(x.a, x.o), d1 = kingMoves(x.b, x.o);
+      if (d1 < d0) return [Math.min(15, 5 * (d0 - d1)), `takes squares from his king on the way to the ${x.kbnCorner} corner`];
+      return null;
+    }),
+    R('E19', 'endgame', '7.4', ['U211', 'U210'], 'Shouldering: put your king between his king and where it wants to go', x => {
+      if (x.pt !== 'k' || x.myPts || x.hisPts || !x.raceTargets.length) return null;
+      const hk = kingSq(x.b, x.o);
+      for (const T of x.raceTargets) {
+        const closer = s => s >= 0 && dist(s, T) < dist(hk, T) && !(x.b[s] && x.b[s].c === x.o);
+        const nb = attacksFrom(x.b, hk).filter(closer);
+        const free0 = nb.filter(s => !attackers(x.a, s, x.me).length).length, free1 = nb.filter(s => !attackers(x.b, s, x.me).length && s !== x.to).length;
+        if (nb.length && free1 < free0 && free1 === 0) return [12, `shoulders his king away from ${sqName(T)}`];
+      }
+      return null;
+    }),
+    R('E20', 'endgame', '7.8', ['U196', 'U222'], 'The fortress band: when a little worse (-1.5 to -3), keep the position closed and the pieces protected; do not trade pawns', x => {
+      if (!x.fortressBand) return null;
+      if (x.cap === 'p' && x.pt !== 'p' && Math.abs(x.see) <= 50) return [-8, 'trades pawns: a fortress needs pawns on the board'];
+      if (x.pt === 'p' && x.lever) return [-8, 'opens lines: the fortress stays closed'];
+      if (!x.myLooseAfter && x.hisMobAfter <= x.hisMobBefore) return [6, 'holds the fortress: nothing loose, his pieces get no more squares'];
+      return null;
+    }),
+    R('E21', 'endgame', '7.3', ['U204', 'U168'], 'Two pawns against one on a wing make a passed pawn: push the majority, the candidate first', x => {
+      if (x.pt !== 'p' || x.cap || !x.toSafe) return null;
+      const f = fileOf(x.to), wing = f <= 2 ? 'q' : f >= 5 ? 'k' : 'c';
+      if (x.wingsMe[wing] > x.wingsHim[wing] && x.wingsHim[wing] >= 0) {
+        const files = x.files[x.o], open = !files[f].length;
+        return [open ? 10 : 6, `pushes the ${wing === 'q' ? 'queenside' : wing === 'k' ? 'kingside' : 'central'} majority${open ? ' (the candidate pawn: no pawn of his in front)' : ''}`];
+      }
+      return null;
+    }),
+  );
+
+  // rules of every room: name the tactic a move creates, and keep it simple when the clock is short
+  const ALWAYS = [
+    R('X1', 'every room', '1.1 / 5.1', ['U026', 'U027', 'U028', 'U030', 'U034', 'U036', 'U039', 'U042', 'U048', 'U051'], 'Make the tactic: a move that creates a fork, pin, skewer, discovered attack, overload or trapped piece asks him a question', x => {
+      const m = (x.motifs || []).filter(q => q.weight > 0);
+      if (!m.length || x.calcGain < -30) return null;
+      const v = Math.min(20, m.reduce((n, q) => n + q.weight, 0) * 0.6);
+      return [Math.round(v), `tactic created: ${m.map(q => q.name).join(', ')}`];
+    }),
+    R('X2', 'every room', '1.4', ['U132', 'U231'], 'The clock: in time trouble play the safe move, trade when ahead, and do not sacrifice', x => {
+      if (!x.timeLow) return null;
+      if (!x.toSafe && !x.check && x.pt !== 'p') return [-20, 'time trouble: no unclear sacrifices'];
+      if (x.ahead && trades(x)) return [12, 'time trouble and ahead: trade and simplify'];
+      if (x.kind === 'safe' && x.toSafe) return [4, 'time trouble: a safe, simple move'];
+      return null;
+    }),
+  ];
+
   // can his pawns ever attack square s (any pawn of his on an adjacent file behind s, from his side)?
   function hisPawnsCanEverHit(a, s, me) {
     const o = opp(me), dr = o === 'w' ? 1 : -1;
@@ -371,7 +589,7 @@
     return false;
   }
 
-  const Rules = { OPENING, MIDDLEGAME, TRANSITION, ENDGAME, helpers: { focalSquares, mobility, kingMoves, pawnCanHit, centreHits, isCentre, hisPawnsCanEverHit } };
-  Rules.ALL = [].concat(OPENING, MIDDLEGAME, TRANSITION, ENDGAME);
+  const Rules = { OPENING, MIDDLEGAME, TRANSITION, ENDGAME, STRUCTURE, ALWAYS, helpers: { focalSquares, mobility, kingMoves, pawnCanHit, centreHits, isCentre, hisPawnsCanEverHit } };
+  Rules.ALL = [].concat(OPENING, MIDDLEGAME, STRUCTURE, TRANSITION, ENDGAME, ALWAYS);
   if (typeof module !== 'undefined' && module.exports) module.exports = Rules; else root.AdamRules = Rules;
 })(typeof self !== 'undefined' ? self : this);

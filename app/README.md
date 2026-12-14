@@ -120,6 +120,10 @@ instead of always the most likely one).
 The board: tap a piece then a square, or drag it. Legal moves are dotted, the last move and a king in check are
 coloured, and a pawn reaching the last rank asks which piece to take. All rules come from chess.js: castling,
 en passant, promotion, check, mate, stalemate, the 50-move rule, threefold repetition and insufficient material.
+**Clock**: None, 1+0, 3+2, 5+0, 10+0 or 15+10 (minutes + seconds added per move), in both modes. The clocks show in the
+player bars, the running one is outlined and turns red under 20 seconds, and whoever runs out of time loses (a draw if
+the other side has no mating material). In computer vs computer a clock runs only while that engine thinks. Adam adapts
+to its clock (see Adam's README).
 Buttons: Undo (takes back your move and the engine's reply), Flip, Resign, New game; after the game Play again,
 Change and Copy PGN. If the opponent is not downloaded yet, Start shows the download prompt with its size.
 The engine always thinks in its own worker, so the screen never freezes. The game in progress is saved and comes back
@@ -154,6 +158,7 @@ move of the game it shows, on its own board (2D or 3D, the app's board), how **A
 5. The calculation of **every** candidate: all of his replies with their values (and which were proved good enough and
    cut short by the search), the expected line drawn as numbered arrows, the value in one word, kept or dropped.
    With detail "Every ply" each move of each line is its own step on the board.
+5b. **Structure and plan**: the named pawn structure, the kind of centre, the clock, and Adam's written three-move plan (worst piece, pawn break, target) as arrows. **Name the tactics**: every move's tactic and mating pattern (and book moves), then one step per name with its squares on the board.
 6. The 0.7-pawn gate (kept and dropped moves), every rule that fired on every kept move with its points, the ranking,
    his best answer (step 7) and the move (step 8). For a move by you or another engine, the last step compares it
    with Adam's choice (its value, rank and the rules it followed or broke).
@@ -170,7 +175,8 @@ the same position in its worker. It is all built in and works offline. Adam's tr
 Engines.bestMove('adam', fen, {level, moves, fens, trace: true, all: true})
 // -> {...the usual result, loop[i].marks (squares and arrows per step), phase.detail.tests,
 //     trace: {fen, me, depth, checks, extra, keyMoment, gate, best, sets, facts, pick,
-//             cands: [{uci, san, kind, order, calc, line, replies, cut, out, rules, ruleSum, score, spices, nodes}]}}
+//             cands: [{uci, san, kind, order, calc, line, replies, cut, out, rules, ruleSum, score, spices, nodes, motifs, mateName, lineMate, book}],
+//             structure, centre, plan, clock}}
 ```
 
 ## Chess engines (`app/engines/`)
