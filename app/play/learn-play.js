@@ -4,7 +4,8 @@
  *   reading his last move (step 1), loose pieces (2), targets (3), which room (phase) it is in and why,
  *   the rule sets of that room and the facts they read, the candidate list (4), the spices (5),
  *   the calculation of every candidate with his replies, the expected line and what was cut short (6),
- *   the 0.7-pawn gate, every rule that fired on every kept move, the ranking, his best answer (7) and the move (8).
+ *   the gate and the safety check, every rule and every weighted judgement term on every kept move, the ranking,
+ *   his best answer (7) and the move (8).
  * Each step is drawn on its own board (the app's 2D/3D board) with arrows and marked squares.
  *
  * The trace comes from Adam itself: Engines.bestMove('adam', fen, {trace:true, all:true, ...}) (engines/adam/adam.js).
