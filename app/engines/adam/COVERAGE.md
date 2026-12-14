@@ -2,17 +2,17 @@
 
 Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), and what Adam does with it. Built by `tools/build_rule_map.py`, which fails if any lesson or rule line has no entry. The line-by-line map is `rule-map.json`.
 
-**full**: Adam checks it on every move of its phase · **partial**: part of it is checked · **calc**: no named check, Adam finds it only through its calculation (tactics and mates within its depth) · **human**: cannot be mechanized · **example**: a game score or drill position, not a rule.
+**full**: Adam checks it on every move of its phase · **partial**: part of it is checked · **calc**: no named check, Adam finds it only through its calculation (tactics and mates within its depth) · **judged**: a judgement rule, weighed by a term of `adam-judgment.js` whose weight was fitted on the course examples · **human**: cannot be mechanized · **example**: a game score or drill position, not a rule.
 
-| Phase file | full | partial | calc | human | example | lines |
-|---|---|---|---|---|---|---|
-| 0-before-the-game | 0 | 18 | 0 | 2 | 0 | 20 |
-| 1-every-move | 420 | 294 | 51 | 101 | 29 | 895 |
-| 2-opening | 167 | 22 | 3 | 0 | 56 | 248 |
-| 3-middlegame | 418 | 204 | 51 | 35 | 154 | 862 |
-| 4-endgame | 138 | 51 | 37 | 52 | 5 | 283 |
-| 5-after-the-game | 0 | 4 | 0 | 0 | 13 | 17 |
-| **all** | **1143** | **593** | **142** | **190** | **257** | **2325** |
+| Phase file | full | partial | calc | judged | human | example | lines |
+|---|---|---|---|---|---|---|---|
+| 0-before-the-game | 0 | 18 | 0 | 0 | 2 | 0 | 20 |
+| 1-every-move | 420 | 294 | 51 | 101 | 0 | 29 | 895 |
+| 2-opening | 167 | 22 | 3 | 0 | 0 | 56 | 248 |
+| 3-middlegame | 418 | 204 | 51 | 35 | 0 | 154 | 862 |
+| 4-endgame | 138 | 51 | 37 | 52 | 0 | 5 | 283 |
+| 5-after-the-game | 0 | 4 | 0 | 0 | 0 | 13 | 17 |
+| **all** | **1143** | **593** | **142** | **188** | **2** | **257** | **2325** |
 
 ## By lesson
 
@@ -128,9 +128,9 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U134 | 1-every-move | 1 | partial | REVIEW | Adam.review shows the step of the loop that failed |
 | U135 | 1-every-move | 2 | full | L6 | every candidate is calculated, not only the first good one |
 | U136 | 1-every-move | 26 | full | KM L6 | few candidates first, then the safe move: forcing moves get extra depth at key moments |
-| U137 | 1-every-move | 65 | human | - | drill banks: positions for training, not rules |
-| U138 | 1-every-move | 13 | human | - | drill banks: positions for training, not rules |
-| U139 | 1-every-move | 37 | human | - | drill banks: positions for training, not rules |
+| U137 | 1-every-move | 65 | judged | J3 J4 J5 SAFE L6 | drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation |
+| U138 | 1-every-move | 13 | judged | J3 J4 J5 SAFE L6 | drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation |
+| U139 | 1-every-move | 37 | judged | J3 J4 J5 SAFE L6 | drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation |
 | U228 | 1-every-move | 16 | full | PHASE | three rooms: the room is found by condition every move |
 | U229 | 1-every-move | 17 | full | L1 L2 L3 L4 L5 L6 L7 L8 |  |
 | U230 | 1-every-move | 6 | full | COL | tactics first (a move that loses material is never kept for a rule), then king safety, initiative, endgame, static rules; the move that asks more breaks ties |
@@ -149,8 +149,8 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U107 | 2-opening | 26 | full | O13 M26 |  |
 | U108 | 2-opening | 5 | full | O11 |  |
 | U109 | 2-opening | 13 | full | O12 |  |
-| U110 | 2-opening | 22 | partial | O12 L6 | gambits: Adam accepts or declines a pawn by calculation; it does not play gambits on purpose |
-| U111 | 2-opening | 9 | human | - | Morphy's model games: examples to study |
+| U110 | 2-opening | 22 | partial | O12 L6 J2 | gambits: Adam accepts or declines a pawn by calculation; it offers a pawn only when J2 finds the development and lines the lesson asks for |
+| U111 | 2-opening | 9 | judged | O1 O4 O12 J2 J14 | Morphy's model games: their positions are in the training set of the judgement terms; development, the open line and the gambit for development are the opening rules and J2/J14 |
 | U112 | 2-opening | 5 | calc | L6 L7 | traps work by pins and check forks: step 7 refuses a move that walks into one within the calculation |
 | U114 | 2-opening | 6 | partial | O17 J-badbishop |  |
 | U115 | 2-opening | 23 | partial | M20 J-pawns | opening structures: judged by the pawn-structure terms |
@@ -161,7 +161,7 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U144 | 3-middlegame | 10 | full | M12 J-pair |  |
 | U145 | 3-middlegame | 22 | full | M13 E10 J-badbishop |  |
 | U146 | 3-middlegame | 10 | partial | M33 O17 J-badbishop | colour complexes: when he has lost a bishop, Adam uses that colour round his king and keeps the bishop that rules it |
-| U147 | 3-middlegame | 5 | partial | T2 J-drawish |  |
+| U147 | 3-middlegame | 5 | partial | T2 J-drawish J11 |  |
 | U148 | 3-middlegame | 9 | full | M14 J-rooks |  |
 | U149 | 3-middlegame | 4 | full | M14 J-rooks |  |
 | U150 | 3-middlegame | 5 | full | M28 M14 S2 | the rook lift to the third or fourth rank that can swing to his king |
@@ -172,8 +172,8 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U155 | 3-middlegame | 34 | full | M19 |  |
 | U156 | 3-middlegame | 23 | full | M19 |  |
 | U157 | 3-middlegame | 39 | full | M23 E16 |  |
-| U158 | 3-middlegame | 28 | human | - | positional sacrifices: Adam gives material only when its calculation gets it back; long-term compensation cannot be counted by rule |
-| U159 | 3-middlegame | 20 | human | - | positional sacrifices: Adam gives material only when its calculation gets it back; long-term compensation cannot be counted by rule |
+| U158 | 3-middlegame | 28 | judged | J1 J2 J13 J14 SAFE | positional sacrifices are weighed, not counted: J1 (the exchange) and J2 (a pawn) measure the compensation the lessons name (no file for his rooks, a post or colour complex, his broken pawns, his king, his lost squares, a passer); the safety check plays such a sacrifice only when half of that is there, and never gives a queen or a piece for compensation |
+| U159 | 3-middlegame | 20 | judged | J1 J2 J13 J14 SAFE | positional sacrifices are weighed, not counted: J1 (the exchange) and J2 (a pawn) measure the compensation the lessons name (no file for his rooks, a post or colour complex, his broken pawns, his king, his lost squares, a passer); the safety check plays such a sacrifice only when half of that is there, and never gives a queen or a piece for compensation |
 | U160 | 3-middlegame | 6 | full | M24 |  |
 | U161 | 3-middlegame | 13 | full | M20 J-pawns |  |
 | U162 | 3-middlegame | 39 | full | O7 O15 M25 |  |
@@ -246,10 +246,10 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U221 | 4-endgame | 5 | calc | L6 J-material |  |
 | U222 | 4-endgame | 3 | partial | E13 | known fortresses: opposite bishops, the wrong rook pawn and too little material; other fortresses are not recognised |
 | U223 | 4-endgame | 15 | full | T3 |  |
-| U224 | 4-endgame | 24 | human | - | model endings: master games to study; their rules are carried by E1-E16 |
-| U225 | 4-endgame | 12 | human | - | model endings: master games to study; their rules are carried by E1-E16 |
-| U226 | 4-endgame | 4 | human | - | model endings: master games to study; their rules are carried by E1-E16 |
-| U227 | 4-endgame | 12 | human | - | model endings: master games to study; their rules are carried by E1-E16 |
+| U224 | 4-endgame | 24 | judged | E1-E16 J6 J7 J8 J9 J10 J11 J12 J16 | model endings: their positions are in the training set; the judgements they teach are weighted terms: the active rook (J6), the king first (J7), trade when ahead (J8), fragment his pawns (J9), bishop or knight (J10), opposite bishops (J11), the passed pawns (J12), look at the pawn ending first (J16) |
+| U225 | 4-endgame | 12 | judged | E1-E16 J6 J7 J8 J9 J10 J11 J12 J16 | model endings: their positions are in the training set; the judgements they teach are weighted terms: the active rook (J6), the king first (J7), trade when ahead (J8), fragment his pawns (J9), bishop or knight (J10), opposite bishops (J11), the passed pawns (J12), look at the pawn ending first (J16) |
+| U226 | 4-endgame | 4 | judged | E1-E16 J6 J7 J8 J9 J10 J11 J12 J16 | model endings: their positions are in the training set; the judgements they teach are weighted terms: the active rook (J6), the king first (J7), trade when ahead (J8), fragment his pawns (J9), bishop or knight (J10), opposite bishops (J11), the passed pawns (J12), look at the pawn ending first (J16) |
+| U227 | 4-endgame | 12 | judged | E1-E16 J6 J7 J8 J9 J10 J11 J12 J16 | model endings: their positions are in the training set; the judgements they teach are weighted terms: the active rook (J6), the king first (J7), trade when ahead (J8), fragment his pawns (J9), bishop or knight (J10), opposite bishops (J11), the passed pawns (J12), look at the pawn ending first (J16) |
 | U234 | 5-after-the-game | 17 | partial | REVIEW | Adam.review names the step of the move loop that was skipped (one conclusion); the training plan is human |
 
 ## What the check names mean
@@ -257,4 +257,5 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 - **L1-L8**: the eight steps of the move loop (guide section 1). **KM**: the key-moment protocol (section 2). **COL**: the collision order (section 8). **PHASE**: the room, found by condition.
 - **O1-O18**: opening rules (section 3). **M1-M27**: middlegame rules (section 5). **T1-T3**: the transition (section 6). **E1-E16**: endgame rules (section 7). They are in `adam-rules.js`, each with its guide section and lessons.
 - **J-…**: terms of the one-word judgement in `adam-core.js` (material, mobility, king, pawns, passers, the square, key squares, known draws, mate drive).
+- **J1-J16**: the weighted judgement terms in `adam-judgment.js`, with their weights in `adam-weights.js` (fitted by `tools/tune_judgment.js`). **SAFE**: the safety check (no material given without a forced return).
 - **SEE**: the exchange count. **LEGAL**: chess.js. **BG1**: play for a win (no cheap repetition). **MODE**: the hat chosen from the verdict. **LEVELS**: calculation depth. **REVIEW**: `Adam.review` after the game.

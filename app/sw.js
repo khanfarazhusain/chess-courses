@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v16';
+const C = 'chess-course-v17';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -9,7 +9,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
   'play/play.js', 'play/play.css', 'play/learn-play.js',
   // Adam, the built-in rule-based engine and coach (no download)
-  'engines/adam/adam-engine.js', 'engines/adam/adam-worker.js', 'engines/adam/adam-core.js', 'engines/adam/adam-rules.js', 'engines/adam/adam-book.js', 'engines/adam/adam-motifs.js', 'engines/adam/adam.js', 'board/board.js', 'board/board.css',
+  'engines/adam/adam-engine.js', 'engines/adam/adam-worker.js', 'engines/adam/adam-core.js', 'engines/adam/adam-rules.js', 'engines/adam/adam-book.js', 'engines/adam/adam-motifs.js', 'engines/adam/adam-search.js', 'engines/adam/adam-weights.js', 'engines/adam/adam-judgment.js', 'engines/adam/adam.js', 'board/board.js', 'board/board.css',
   // board pieces: every 2D style and the 3D pieces
   ...['classic', 'heavy', 'flat', 'royal', 'glass'].flatMap(s => ['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/${s}/${c}${t}.svg`))),
   ...['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/3d/${c}${t}.webp`)),

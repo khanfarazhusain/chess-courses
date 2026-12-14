@@ -20,12 +20,17 @@
   const C = root.AdamCore || (isNode ? require('./adam-core.js') : null);
   const RULES = root.AdamRules || (isNode ? require('./adam-rules.js') : null);
   const MOT = root.AdamMotifs || (isNode ? require('./adam-motifs.js') : null);
+  const SEARCH = root.AdamSearch || (isNode ? require('./adam-search.js') : null);
+  const JUDG = root.AdamJudgment || (isNode ? require('./adam-judgment.js') : null);
   const ChessLib = () => root.Chess || (isNode ? global.Chess : null);
   const { VAL, MATE, NAME, opp, sqName, sqIdx, fileOf, rankOf, relRank, dist, centreDist, lightSq, fromChess, kingSq, attacksFrom,
     attackers, inCheck, pinned, see, loosePieces, bestCapture, make, legal, gen, pieceSum, pawnFiles, isPassed, undeveloped,
     castledLike, kingZone, context, judge, word, drawish } = C;
   const H = RULES.helpers;
   const INF = 1e9;
+  // U230: tactics first. Only moves whose calculated value is within GATE centipawns of the best go on to the rules
+  // and the judgement terms, so no rule or judgement can pay for lost material.
+  const GATE = 50;
 
   /* ---------- calculation (step 6): to a quiet position, then judge ---------- */
   const mvv = m => (m.cap ? VAL[m.cap] * 10 : 0) + (m.promo ? 800 : 0);
@@ -33,73 +38,6 @@
     for (const m of legal(a, c)) { const b = make(a, m); if (inCheck(b, opp(c)) && !legal(b, opp(c)).length) return m; }
     return null;
   }
-  // pv (only when the trace is asked for): filled with the line the calculation expects from here
-  function quiet(a, c, alpha, beta, depth, checks, ply, N, pv) {
-    N.n++;
-    if (inCheck(a, c)) {                                       // a check must be answered: every reply is looked at
-      const ms = legal(a, c);
-      if (!ms.length) return -MATE + ply;
-      if (depth <= 0 || N.n > N.max) return judge(a, c, c);
-      ms.sort((x, y) => mvv(y) - mvv(x));
-      let best = -INF;
-      for (const m of ms) {
-        const cp = pv ? [] : null;
-        const v = -quiet(make(a, m), opp(c), -beta, -Math.max(alpha, best), depth - 1, checks, ply + 1, N, cp);
-        if (v > best) { best = v; if (pv) { pv.length = 0; pv.push(m, ...cp); } }
-        if (best >= beta) break;
-      }
-      return best;
-    }
-    const stand = judge(a, c, c);
-    if (depth <= 0 || N.n > N.max) return stand + Math.round(0.9 * bestCapture(a, c).gain);
-    if (stand >= beta) return stand;
-    if (stand > alpha) alpha = stand;
-    const pins = pinned(a, opp(c));
-    let ms = legal(a, c, true).filter(m => m.promo || VAL[m.cap] >= VAL[a[m.f].t] || see(a, m.t, c, pins) >= 0);
-    if (checks > 0) for (const m of legal(a, c)) if (!m.cap && !m.promo && inCheck(make(a, m), opp(c))) ms.push(m);
-    ms.sort((x, y) => mvv(y) - mvv(x));
-    for (const m of ms) {
-      const cp = pv ? [] : null;
-      const v = -quiet(make(a, m), opp(c), -beta, -alpha, depth - 1, checks - 1, ply + 1, N, cp);
-      if (v > alpha) { alpha = v; if (pv) { pv.length = 0; pv.push(m, ...cp); } if (alpha >= beta) break; }
-    }
-    return alpha;
-  }
-  // U131/U024: after my move, list ALL his answers and assume the best one
-  // with T (the trace): every reply he has, what each one gave, the expected line, and where the list was cut short
-  function replyValue(b, me, floor, depth, checks, N, T) {
-    const o = opp(me), rs = legal(b, o);
-    if (!rs.length) return { v: inCheck(b, o) ? MATE - 1 : 0, reply: null, mate: inCheck(b, o), stalemate: !inCheck(b, o) };
-    rs.sort((x, y) => mvv(y) - mvv(x));
-    let worst = INF, reply = null, line = [];
-    if (T) { T.replies = []; T.total = rs.length; }
-    for (let i = 0; i < rs.length; i++) {
-      const r = rs[i], n0 = N.n, cp = T ? [] : null;
-      const v = quiet(make(b, r), me, floor, worst, depth, checks, 2, N, cp);
-      if (T) T.replies.push({ m: r, v, bound: v >= worst, better: v < worst, nodes: N.n - n0, line: cp });
-      if (v < worst) { worst = v; reply = r; if (T) line = cp; }
-      if (worst <= floor) { if (T) T.cut = { after: i + 1, left: rs.length - i - 1 }; break; }
-    }
-    if (T) T.line = reply ? [reply, ...line] : [];
-    return { v: worst, reply };
-  }
-
-  // U013-U017: against a bare king the mating side's quiet moves matter, so every move is looked at to a fixed depth
-  function fullWidth(a, c, depth, alpha, beta, ply, N) {
-    N.n++;
-    const ms = legal(a, c);
-    if (!ms.length) return inCheck(a, c) ? -MATE + ply : 0;
-    if (depth <= 0 || N.n > N.max) return judge(a, c, c);
-    ms.sort((x, y) => mvv(y) - mvv(x));
-    let best = -INF;
-    for (const m of ms) {
-      const v = -fullWidth(make(a, m), opp(c), depth - 1, -beta, -Math.max(alpha, best), ply + 1, N);
-      if (v > best) best = v;
-      if (best >= beta) break;
-    }
-    return best;
-  }
-
   /* ---------- helpers for the loop ---------- */
   const keyOf = fen => fen.split(' ').slice(0, 4).join(' ');
   const toMove = (m, a) => {                                   // chess.js verbose move -> Adam move on the array
@@ -158,7 +96,8 @@
   }
 
   /* ---------- the move loop ---------- */
-  const LEVELS = { 1: { depth: 0, checks: 0, nodes: 20000 }, 2: { depth: 2, checks: 0, nodes: 60000 }, 3: { depth: 4, checks: 1, nodes: 150000 }, 4: { depth: 6, checks: 2, nodes: 400000 } };
+  // each level: how long Adam may calculate (ms), how deep at most, and how deep at least even when time is short
+  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4 } };
 
   function think(fen, opts = {}) {
     const t0 = Date.now(), Chess = ChessLib();
@@ -172,17 +111,17 @@
       if (cap < level) { timeNote = `${Math.round(ms / 1000)} s left: level ${level} becomes level ${cap}`; level = cap; }
       else if (timeLow) timeNote = `${Math.round(ms / 1000)} s left: time trouble, play safe`;
     }
-    const lv = LEVELS[level] || LEVELS[3];
+    const lv = Object.assign({}, LEVELS[level] || LEVELS[3], opts.ms ? { ms: opts.ms } : {});
     const roots = ch.moves({ verbose: true });
     if (!roots.length) return { bestmove: null, san: null, why: ch.in_checkmate() ? 'checkmate' : 'stalemate' };
     const a = fromChess(ch), castling = fen.split(' ')[2] || '-', fullmove = +(fen.split(' ')[5] || 1);
-    const N = { n: 0, max: lv.nodes * 40 };
     const loop = [];
 
     // history: earlier positions (repetition) and the game's moves (step 1 and "same piece twice")
     const seen = new Map();
     (opts.fens || []).forEach(f => { const k = keyOf(f); seen.set(k, (seen.get(k) || 0) + 1); });
     const moves = opts.moves || [];
+    const histFromMoves = [];
     let prev = null, last = null;
     if (moves.length) {
       try {
@@ -194,7 +133,7 @@
           const m = c2.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
           if (m && keyOf(c2.fen()) === keyOf(fen)) last = { f: sqIdx(m.from), t: sqIdx(m.to), san: m.san, piece: m.piece, captured: m.captured }; else prev = null;
         }
-        if (!opts.fens) { const c3 = new Chess(opts.startFen || undefined); seen.set(keyOf(c3.fen()), 1); for (const u of moves.slice(0, -1)) { c3.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); const k = keyOf(c3.fen()); seen.set(k, (seen.get(k) || 0) + 1); } }
+        if (!opts.fens) { const c3 = new Chess(opts.startFen || undefined); seen.set(keyOf(c3.fen()), 1); histFromMoves.push(c3.fen()); for (const u of moves.slice(0, -1)) { c3.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); const k = keyOf(c3.fen()); seen.set(k, (seen.get(k) || 0) + 1); histFromMoves.push(c3.fen()); } }
       } catch (e) { prev = null; last = null; }
     }
     const myPrevMoves = moves.filter((_, i) => (moves.length - 1 - i) % 2 === 1);
@@ -264,7 +203,7 @@
     /* PHASE: which room am I in? */
     const phase = phaseOf(a, me, castling);
     const ctxA = context(a, me);
-    const judgeNow = judge(a, me, me);
+    const judgeNow = SEARCH.evaluate(new SEARCH.Pos(fen));          // the judgement now, on the same scale as the calculation
     const mat = material(a, me);
 
     /* STEP 4 + 6 + 7: every legal move is a candidate in the fixed order; each one is calculated and verified */
@@ -274,7 +213,7 @@
     if (hisThreatNow.gain >= 100 || hisMate) keyMoment.push('a threat exists against me');
     if (hisPins.size || pinned(a, me).size) keyMoment.push('a piece is pinned (aligned)');
     if (last && (last.captured || last.piece === 'p')) keyMoment.push('the position just changed');
-    const extra = keyMoment.length && lv.depth ? 2 : 0;           // U136/U118: a key moment deserves more calculation
+    const extra = keyMoment.length ? 1 : 0;                     // U136/U118: a key moment deserves more calculation (40% more time)
 
     const myThreatBefore = bestCapture(a, me).gain;
     const cands = [];
@@ -298,6 +237,13 @@
       marks: { sq: [], ar: cands.filter(c => c.kind !== 'safe').map(c => [c.m.from, c.m.to, c.kind]) },
       found: ['check', 'capture', 'threat', 'safe'].map(k => { const l = cands.filter(c => c.kind === k); return `${l.length} ${k}${l.length === 1 ? '' : k === 'safe' ? ' moves' : k === 'capture' ? 's' : k === 'check' ? 's' : 's'}${l.length && k !== 'safe' ? ': ' + l.slice(0, 8).map(c => c.m.san).join(' ') : ''}`; }) });
 
+    /* STEP 6: calculate. Every candidate, every reply, every next move, several moves deep (iterative deepening),
+       then the captures and checks until the position is quiet (adam-search.js). A move within the gate of the
+       best gets an exact value; the others are proved worse and get an upper bound. */
+    const histFens = opts.fens ? opts.fens.slice() : [...histFromMoves];
+    const SA = SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
+    const byUci = new Map(SA.moves.map(x => [x.uci, x]));
+    const fromUci = u => ({ f: sqIdx(u.slice(0, 2)), t: sqIdx(u.slice(2, 4)), promo: u[4] || null });
     let bestSoFar = -INF;
     for (const c of cands) {
       ch.move(c.m);
@@ -306,18 +252,24 @@
       else if (ch.in_stalemate()) { c.calc = 0; c.stalemate = true; }
       else if (ch.in_draw() || (seen.get(k) || 0) >= 1) { c.calc = 0; c.draw = true; }
       ch.undo();
+      const sr = byUci.get(c.m.from + c.m.to + (c.m.promotion || ''));
+      c.exact = c.mate || c.stalemate || c.draw || !!(sr && sr.exact);
       if (c.calc == null) {
-        const forcing = c.kind !== 'safe';
-        const depth = lv.depth + (forcing ? extra : 0), checks = lv.checks + (forcing && lv.depth ? 1 : 0);
-        const floor = bestSoFar > -INF ? bestSoFar - 260 : -INF;
-        const n0 = N.n;
-        c.T = opts.trace ? { depth, checks, floor: floor > -INF ? floor : null, bestBefore: bestSoFar > -INF ? bestSoFar : null } : null;
-        const bareMate = lv.depth > 0 && context(a, me).bare[o] && context(a, me).mating[me];
-        const r = bareMate ? { v: -fullWidth(c.b, o, Math.min(3, lv.depth), -INF, INF, 1, N), reply: null, stalemate: false } : replyValue(c.b, me, floor, depth, checks, N, c.T);
-        c.calc = r.v; c.reply = r.reply; c.stalemate = r.stalemate; c.nodes = N.n - n0;
+        c.calc = sr ? sr.v : -MATE;
+        if (sr && !sr.exact) c.calc = Math.min(c.calc, SA.value - (opts.exactGate || GATE) - 1);   // proved worse: only an upper bound
       }
+      if (sr) { c.pv = sr.pv; c.leafMat = sr.leafMat; c.startMat = sr.startMat; c.reply = sr.pv[1] ? fromUci(sr.pv[1]) : null; }
+      c.nodes = 0;
+      c.T = opts.trace ? { depth: SA.depth, checks: 0, floor: null, bestBefore: null, line: sr ? sr.pv.slice(1).map(fromUci) : [], replies: [] } : null;
       if (c.draw && judgeNow > -60) c.calc -= 25;                // U233: play every game for a win (no cheap repetition)
       if (c.calc > bestSoFar) bestSoFar = c.calc;
+    }
+    // the trace (Learn while playing) shows his replies to the kept moves, each judged by a short calculation
+    if (opts.trace) for (const c of cands) if (c.exact && !c.mate && !c.draw && c.calc >= bestSoFar - GATE) {
+      const fenB = (() => { ch.move(c.m); const f2 = ch.fen(); ch.undo(); return f2; })();
+      const rs = SEARCH.replies(fenB, { timeMs: 25, history: histFens.concat([fen]) });
+      c.T.replies = rs.map(r => ({ m: fromUci(r.uci), v: -r.v, bound: false, better: false, nodes: r.nodes }));
+      c.T.total = rs.length;
     }
 
     /* STEP 5: spices of each forcing move (U124-U128, U043) */
@@ -345,7 +297,7 @@
 
     /* PHASE RULES: every rule of the room, on every candidate that the calculation keeps */
     const roomRules = (phase.name === 'opening' ? RULES.OPENING.concat(RULES.STRUCTURE) : phase.name === 'middlegame' ? RULES.MIDDLEGAME.concat(RULES.STRUCTURE, RULES.TRANSITION) : RULES.ENDGAME.concat(RULES.TRANSITION)).concat(RULES.ALWAYS);
-    const GATE = 70;                                                // U230: tactics first; a rule never pays for lost material
+    /* GATE: see the top of the file */
     const files = { w: pawnFiles(a, 'w'), b: pawnFiles(a, 'b') };
     const castlingMine = castling.split('').filter(ch2 => (me === 'w' ? 'KQ' : 'kq').includes(ch2)).length > 0;
     const canCastleNow = roots.some(m => m.flags.includes('k') || m.flags.includes('q'));
@@ -422,7 +374,12 @@
       const recap = c.m.captured ? (() => { let best = null, bv = 1e9; for (const s of attackers(b, x.t, o)) { const v = VAL[b[s].t] + (b[s].t === 'k' ? 5000 : 0); if (v < bv) { bv = v; best = s; } } return best; })() : null;
       let afterTrade = b; if (recap != null) afterTrade = make(b, { f: recap, t: x.t });
       const ctxT = context(afterTrade, me);
+      // the board after his expected reply (from the calculation), for the judgement terms
+      const rB = c.reply ? make(b, c.reply) : b;
+      c.given = c.startMat != null && c.leafMat != null ? c.startMat - c.leafMat : 0;
+      const noPieces = !rB.some(q => q && 'nbrq'.includes(q.t));
       const X = {
+        r: rB, given: c.given, phaseName: phase.name, judgeNow, pawnEndingEval: noPieces ? SEARCH.evalArray(rB, me) : null,
         me, o, a, b, from: x.f, to: x.t, pt, cap: c.m.captured || null, promo: c.m.promotion || null, san: c.m.san,
         castle: c.m.flags.includes('k') || c.m.flags.includes('q'), check: c.check, mate: !!c.mate, threat: c.threat,
         canCastle: castlingMine, canCastleNow, hisCastled, castledMe, fullmove, kingCentral, hisKingCentral, queensOn: ctxA.queens,
@@ -454,7 +411,43 @@
         if (res) { c.rules.push({ id: r.id, v: Math.round(res[0]), why: res[1] }); sum += res[0]; }
       }
       c.ruleSum = Math.round(sum);
-      c.total = c.calc + c.ruleSum + (c.kind === 'safe' ? 0 : 3);        // U230: of two equal moves, the one that asks more
+      // the judgement terms: each one measured on the board and weighted (adam-judgment.js, adam-weights.js)
+      c.judg = JUDG.run(X);
+      c.judgSum = c.judg.reduce((n, q) => n + q.v, 0);
+      c.comp = Math.max(0, ...c.judg.filter(q => q.id === 'J1' || q.id === 'J2').map(q => q.f));
+      c.total = c.calc + c.ruleSum + c.judgSum + (c.kind === 'safe' ? 0 : 3);   // U230: of two equal moves, the one that asks more
+    }
+    /* THE SAFETY CHECK (U158, U159, U230): never give material away without a concrete, forced return.
+       A move whose expected line (my move, his best answers, then the captures until it is quiet) ends with me
+       1.5 pawns or more down, and does not end in mate, is a sacrifice. It is played only when
+       - it is a positional sacrifice of a pawn or the exchange (2.6 pawns at most) and the judgement terms J1/J2 find
+         at least half of the compensation the course asks for (no file for his rooks, a post, his pawns, his king), or
+       - every other move is 2 pawns worse (then giving material is the lesser evil, e.g. to stop a mate).
+       A queen or a piece is never given for "compensation". */
+    const safety = { checked: 0, blocked: [], allowed: [], forced: false };
+    const isSac = c => !c.mate && c.calc < MATE - 1000 && (c.given || 0) >= 150;
+    for (const c of cands) {
+      if (c.out || !isSac(c)) continue;
+      safety.checked++;
+      if (c.given <= 260 && c.comp >= 0.5) { c.sac = 'judged'; safety.allowed.push(`${c.m.san}: gives ${(c.given / 100).toFixed(1)}, compensation ${Math.round(c.comp * 100)}%`); continue; }
+      c.out = 'unsafe'; c.sac = 'blocked';
+      safety.blocked.push(`${c.m.san}: the line ${(c.pv || []).slice(0, 6).join(' ')} leaves me ${(c.given / 100).toFixed(1)} down with no forced return`);
+    }
+    if (!cands.some(c => !c.out) && safety.blocked.length) {
+      // every kept move was a sacrifice: calculate the other moves exactly and take the best one that keeps the material
+      const others = cands.filter(c => c.out === 'gate' && !c.mate);
+      if (others.length) {
+        const SB = SEARCH.analyse(fen, { timeMs: Math.max(80, lv.ms / 2), maxDepth: lv.maxDepth, minDepth: 1, gate: 200, history: histFens, only: others.map(c => c.m.from + c.m.to + (c.m.promotion || '')) });
+        const sacBest = Math.max(...cands.filter(c => c.sac === 'blocked').map(c => c.calc));
+        for (const q of SB.moves) {
+          const c = others.find(z => z.m.from + z.m.to + (z.m.promotion || '') === q.uci); if (!c || !q.exact) continue;
+          const given = q.startMat - q.leafMat;
+          if (given >= 150 || q.v < sacBest - 200) continue;
+          c.calc = q.v; c.pv = q.pv; c.out = null; c.total = c.calc + (c.kind === 'safe' ? 0 : 3); c.rules = c.rules || []; c.judg = []; c.judgSum = 0; c.ruleSum = 0;
+          c.reply = q.pv[1] ? fromUci(q.pv[1]) : null;
+        }
+      }
+      if (!cands.some(c => !c.out)) { safety.forced = true; for (const c of cands) if (c.sac === 'blocked') { c.out = null; c.sac = 'forced'; } }
     }
     const kept = cands.filter(c => !c.out);
     // tactics end the discussion: a mate is played at once (U230 order 1)
@@ -466,8 +459,9 @@
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
 
     loop.push({ step: 6, name: 'Calculate to a quiet position, judge in one word', lessons: ['U116', 'U121', 'U131', 'U136', 'U135', 'U132'],
-      found: [`${cands.length} moves calculated (${N.n} positions${extra ? ', key moment: ' + keyMoment.join(', ') : ''})`,
-        `best line value ${(bestSoFar / 100).toFixed(2)}: ${word(bestSoFar)}`, `${kept.length} moves keep that value within ${GATE / 100} pawn; the room's rules choose among them`],
+      found: [`${cands.length} moves calculated ${SA.depth} moves deep plus captures and checks (${SA.nodes} positions${extra ? ', key moment: ' + keyMoment.join(', ') + ', so 40% more time' : ''})`,
+        `best line value ${(bestSoFar / 100).toFixed(2)}: ${word(bestSoFar)}`, `${kept.length} moves keep that value within ${GATE / 100} pawn; the room's rules and the judgement terms choose among them`]
+        .concat(safety.blocked.length ? [`safety check refused: ${safety.blocked.join('; ')}`] : [], safety.allowed.length ? [`positional sacrifice judged sound: ${safety.allowed.join('; ')}`] : []),
       marks: { sq: [], ar: kept.map(c => [c.m.from, c.m.to, 'kept']) } });
     const rep = pick.reply;
     loop.push({ step: 7, name: 'His checks, captures and threats against my move', lessons: ['U024', 'U229', 'U045', 'U012'],
@@ -485,6 +479,9 @@
     if (pick.kind !== 'safe') reasons.push(`${pick.kind}${pick.spices.length ? ' with spice: ' + pick.spices.join(', ') : ''}`);
     if (pick.gainRaw >= 100) reasons.push(`the calculation wins about ${(pick.gainRaw / 100).toFixed(1)}`);
     for (const r of pick.rules.filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 4)) reasons.push(`${r.why} (${r.id})`);
+    for (const q of (pick.judg || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 2)) reasons.push(`judgement: ${q.why} (${q.id}, ${q.v > 0 ? '+' : ''}${q.v})`);
+    if (pick.sac === 'judged') reasons.push(`a positional sacrifice of ${(pick.given / 100).toFixed(1)}, judged sound by J1/J2 (U158, U159)`);
+    if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
     const out = {
@@ -492,11 +489,14 @@
       phase, verdict, mode, score: { cp: Math.max(-9999, Math.min(9999, pick.calc >= MATE - 1000 ? 9999 : pick.calc)) },
       reasons, loop, rules: Object.values(ruleTrace), keyMoment,
       candidates: cands.slice().sort((p, q) => (q.out ? -INF : q.total) - (p.out ? -INF : p.total)).slice(0, opts.all ? 999 : 6).map(c => ({
-        uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, total: c.out ? null : c.total,
+        uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, judg: c.judg || [], sac: c.sac || null, total: c.out ? null : c.total,
         out: !!c.out, spices: c.spices, motifs: (c.motifs || []).map(q => q.name), mate: c.mateName ? c.mateName.name : null })),
-      nodes: N.n, ms: Date.now() - t0, level, clock: timeNote,
+      nodes: SA.nodes, depth: SA.depth, ms: Date.now() - t0, level, clock: timeNote,
       structure: struct.map(q => q.name), centre: centre.type, plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why })),
     };
+    out.safety = safety;
+    if (opts.raw) out.raw = cands.map(c => ({ uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, calc: c.calc, out: c.out || null, mate: !!c.mate,
+      base: c.out ? null : c.calc + (c.ruleSum || 0) + (c.kind === 'safe' ? 0 : 3), judg: (c.judg || []).map(q => [q.id, q.f]), sac: c.sac || null }));
     if (opts.trace) out.trace = traceOf();
     return out;
 
@@ -541,7 +541,9 @@
       const room = (phase.name === 'opening' ? [['Opening rules', RULES.OPENING], ['Pawn-structure plans', RULES.STRUCTURE]] : phase.name === 'middlegame' ? [['Middlegame rules', RULES.MIDDLEGAME], ['Pawn-structure plans', RULES.STRUCTURE], ['Transition rules', RULES.TRANSITION]] : [['Endgame rules', RULES.ENDGAME], ['Transition rules', RULES.TRANSITION]]).concat([['Rules of every room', RULES.ALWAYS]]);
       return {
         fen, me, level: opts.level || 3, depth: lv.depth, checks: lv.checks, extra, keyMoment, judgeNow, gate: GATE, best: bestSoFar,
-        sets: room.map(([n, L]) => ({ name: n, rules: L.map(r => ({ id: r.id, title: r.title, guide: r.guide, lessons: r.lessons })) })),
+        sets: room.map(([n, L]) => ({ name: n, rules: L.map(r => ({ id: r.id, title: r.title, guide: r.guide, lessons: r.lessons })) }))
+          .concat([{ name: 'Judgement terms (weighted)', judgement: true, rules: JUDG.TERMS.map(t => ({ id: t.id, title: t.title, guide: `weight ${JUDG.weights()[t.id]}`, lessons: t.lessons, w: JUDG.weights()[t.id] })) }]),
+        safety, searchDepth: SA.depth, searchNodes: SA.nodes, searchMs: SA.ms,
         facts, checks: detailChecks(), clock: timeNote, structure: struct.map(q => ({ name: q.name, lessons: q.lessons, why: q.why, mine: q.owner === me })), centre,
         plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why, ar: q.mv ? [[q.mv.m.from, q.mv.m.to, 'kept']] : [] })),
         cands: cands.map(c => {
@@ -556,7 +558,7 @@
             mate: !!c.mate, stalemate: !!c.stalemate, draw: !!c.draw, out: c.out || null, nodes: c.nodes || 0, spices: c.spices,
             depth: T.depth, checks: T.checks, floor: T.floor, bestBefore: T.bestBefore, total: T.total || 0, cut: T.cut || null,
             line, replies: (T.replies || []).map(r => ({ uci: U(r.m), v: r.v, bound: r.bound, better: r.better, nodes: r.nodes })),
-            rules: c.rules || [], ruleSum: c.ruleSum || 0, score: c.out ? null : c.total, gain: c.gainRaw,
+            rules: c.rules || [], ruleSum: c.ruleSum || 0, judg: c.judg || [], judgSum: c.judgSum || 0, sac: c.sac || null, given: c.given || 0, exact: !!c.exact, score: c.out ? null : c.total, gain: c.gainRaw,
             motifs: mot.map(q => ({ id: q.id, name: q.name, lessons: q.lessons, why: q.why, sq: q.sq, ar: q.ar })), mateName: c.mateName || null, lineMate, book: book.get(c.m.from + c.m.to + (c.m.promotion || '')) || null,
           };
         }),
@@ -678,7 +680,7 @@
 
   /* ---------- the coach: how Adam judges one move ---------- */
   function explainMove(fen, uci, opts = {}) {
-    const r = think(fen, Object.assign({}, opts, { all: true }));
+    const r = think(fen, Object.assign({ exactGate: 400 }, opts, { all: true }));
     const c = r.candidates.find(x => x.uci === uci || x.uci.slice(0, 4) === uci.slice(0, 4));
     if (!c) return { ok: false, why: 'not a legal move' };
     const best = r.candidates[0];
@@ -693,7 +695,7 @@
     moves.forEach((u, i) => {
       const fen = ch.fen();
       if (ch.turn() === color) {
-        const r = think(fen, { moves: moves.slice(0, i), fens: fens.slice(0, -1), level, all: true, startFen: opts.startFen });
+        const r = think(fen, { moves: moves.slice(0, i), fens: fens.slice(0, -1), level, all: true, startFen: opts.startFen, exactGate: 400 });
         const mine = r.candidates.find(c => c.uci === u) || r.candidates.find(c => c.uci.slice(0, 4) === u.slice(0, 4));
         const best = r.candidates.filter(c => !c.out).sort((p, q) => q.calc - p.calc)[0] || r.candidates[0];
         if (mine && best) {

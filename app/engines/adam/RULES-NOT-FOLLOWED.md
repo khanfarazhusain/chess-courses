@@ -1,16 +1,18 @@
 # Rules Adam does not follow: every rule line
 
-Out of **2,325 rule lines** in how-to-play/rules: Adam checks **1,143** fully on every move, **593** only in part, **142** only through its calculation (it does not name the motif), and **190** not at all. The other 257 lines are example games or drill positions, not rules.
+Out of **2,325 rule lines** in how-to-play/rules: Adam checks **1,143** fully on every move, **593** only in part, **142** only through its calculation (it does not name the motif), and **188** are judgement rules that Adam now **weighs** instead of skipping. Only **2** lines are left that no move can follow (U002, how the course is built). The other 257 lines are example games or drill positions, not rules.
 
-## Why Adam cannot follow some rules
+## The judgement rules: weighed, not skipped
 
-- **Practice material, not rules.** Drill banks (U137-U139) and master games to study (U111, U224-U227) are positions for a person to train on. There is no move for an engine to apply.
-- **Judgement that cannot be counted.** A positional sacrifice (U158, U159) pays off in the long term, and no rule can turn that into points. Adam gives up material only when its calculation wins it back within its depth.
-- **Things for the player, not the board.** Sleep, nerves, opponent study, repertoire and training plans.
-- **Depth limit.** Adam now names the tactic a move creates (fork, pin, skewer, x-ray, discovered attack, back rank, removing the guard, overload, trapped piece, decoy, deflection and others) and the mating pattern (19 of the 37 named mates), but it still finds them only when they fall inside its calculation depth. Bishop-and-knight mates are still too deep for it.
-- **Structures and plans are partial.** The seven named structures (U174-U180) are recognised from the pawns and their main breaks get a bonus, but the game-by-game lessons stay examples.
+These lines were once marked "cannot be mechanized": drill banks (U137-U139), Morphy's games (U111), positional sacrifices (U158, U159) and model endings (U224-U227). A strong player does not follow them as yes-or-no rules; he weighs them. Adam now does the same:
 
-## A. Rules Adam does not follow at all (190 lines)
+- **Sixteen judgement terms** (`adam-judgment.js`, J1-J16). Each measures one thing on the board after the move and his expected reply, usually from -1 to 1, and multiplies it by its weight: the exchange sacrifice that leaves his rooks without a file (J1, U158), the pawn for development and lines (J2, U159), the capture that breaks his king's wall (J3, U137), the check that locks his king or lets him regroup (J4, U137/U138), the quiet threat (J5, U139), the active rook (J6, U224), the king first in the ending (J7, U227), trade when ahead (J8), fragment his pawns (J9), bishop or knight (J10, U225), opposite-coloured bishops (J11, U226), passed and connected pawns (J12, U227), his counterplay (J13, U159), his king as the target (J14, U159), the defender (J15, U225), the pawn ending first (J16, U224).
+- **The weights were fitted on the course's own worked examples** (`tools/tune_judgment.js`, report in `tools/judgment-fit.json`): every lesson example that the example check verified with Stockfish is a training position, and its answer is the lesson's move (or Stockfish's correction). The drill-bank positions of U137-U139 and the model-ending positions of U224-U227 are among them, so Adam is trained to solve them.
+- **The safety check** (`adam.js`): a sacrifice is played only when it is a pawn or the exchange and J1/J2 find the compensation the lessons ask for, or when every other move is two pawns worse. A queen or a piece is never given for compensation.
+
+The lists below keep every one of those lines, with the reason they were once left out.
+
+## A. The judgement rules, now weighed (190 lines: 188 weighed by J1-J16, 2 with no move to make)
 
 ### U002 · How this course is built and how to use it (Before the game, 2 lines)
 
