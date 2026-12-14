@@ -93,10 +93,44 @@
     const pickAfter = fenAfter(fen, [tr.pick])[0];
     const pieceTbl = rows => `<table class="lpt"><tr><th>Piece</th><th>Attackers</th><th>Defenders</th><th></th></tr>${rows.map(x => `<tr class="${x.loose ? 'neg' : ''}"><td>${esc(PN[x.piece])} ${x.sq}</td><td>${x.attackers}</td><td>${x.defenders}</td><td>${x.loose ? '<b class="lpbad">loose</b>' : x.hanging ? 'undefended' : ''}</td></tr>`).join('')}</table>`;
     const ans = c => `<p class="lpans ${c.ok === true ? 'good' : c.ok === false ? 'bad' : ''}">${c.ok === true ? '✓ ' : c.ok === false ? '⚠ ' : '→ '}${esc(c.a)}</p>`;
+    // why Adam asks each question, and what the answer means for the move (from the guide, section 1 and 2)
+    const WHY = [
+      [/attack now/, 'A move changes what is attacked. If his piece now hits one of mine, that piece must be moved, defended, or the attack answered with something bigger.'],
+      [/stop defending/, 'A piece that moved left squares and pieces behind. Whatever it stopped guarding is the first target to look at (the weakness of the last move, U125).'],
+      [/line did it open/, 'Moving a piece can uncover a bishop, rook or queen behind it. A newly opened line onto my pieces is a hidden threat.'],
+      [/line of mine did it close/, 'His piece may now block one of my long-range pieces. Lines I lost change which of my moves still work.'],
+      [/new squares/, 'The squares his piece controls now. My pieces should not go there without a reason, and his next move may use them.'],
+      [/capture something/, 'After a capture, first check whether I can take back, and whether the count of material changed.'],
+      [/mate in one/, 'Before anything else: if he threatens mate, every candidate that does not stop it is out.'],
+      [/win material next move/, 'His best capture if I do nothing. A candidate that ignores it must win more than it loses.'],
+      [/Trace his long-range/, 'Pieces standing on the same line as his bishop, rook or queen can be pinned or skewered, even through other pieces that may later move away.'],
+      [/pawns attack/, 'A square his pawn attacks is no place for my knight, bishop, rook or queen: the pawn takes it for free.'],
+      [/intruder/, 'A piece of his in my camp is a focal square waiting to happen. Drive it away first (U182).'],
+      [/Count the material/, 'The starting point of every judgement: who is ahead, and by how much.'],
+      [/my pieces: attackers/, 'A piece with more attackers than real defenders (or none) is loose and can drop off. Loose pieces must be fixed before any plan.'],
+      [/his pieces: attackers/, 'His loose pieces are my first targets: a capture or a double attack can win them.'],
+      [/Which pieces are pinned/, 'A pinned piece cannot move without losing something bigger, so it defends nothing. Adam does not count it as a defender.'],
+      [/queen on a line/, 'Two pieces on one line of his long-range piece is a fork and a skewer in one. Move one of them before he uses it.'],
+      [/squares each of my pieces/, 'A piece is worth the squares it has. My piece with the fewest squares is the one to improve.'],
+      [/no attacker and no defender/, 'An undefended piece is a target for a double attack: one move can hit it and something else.'],
+      [/equal attackers and defenders/, 'One more attacker, or removing one defender, wins this piece.'],
+      [/loose pieces \(more/, 'These hang right now: Adam looks for a move that takes them.'],
+      [/target his king/, 'When my pieces hit his king zone more often than he defends it, the attack rules switch on.'],
+      [/wrong with his pieces/, 'Loose, pinned or far-away pieces are the resources tactics are made from.'],
+      [/resources/, 'The number of checks, captures and threats: these are calculated first in step 6.'],
+      [/weak pawns/, 'Isolated and doubled pawns cannot be defended by other pawns. They are long-term targets for the plan.'],
+      [/checks after my move/, 'A check forces my answer and can win a tempo or a piece. A move that allows a strong check is not yet a move.'],
+      [/captures after my move/, 'If he can take something safely after my move, my move hangs that piece.'],
+      [/threats after my move/, 'His quiet moves that would win material next. My move must leave an answer to each.'],
+      [/best answer/, 'The reply the calculation expects. Adam judges every move by the position after his best answer, never his worst.'],
+      [/what does it give him/, 'A capture can help him: his recapture may develop a piece or open a file for him.'],
+      [/Stalemate/, 'When I am winning, a move that leaves him no legal move throws the win away.'],
+    ];
+    const whyOf = q => { const w = WHY.find(([re]) => re.test(q)); return w ? `<p class="lpwhy">💡 ${esc(w[1])}</p>` : ''; };
     const addChecks = (key, g, prefix) => {
       if (det === 'summary') return;
       const list = CK[key] || [];
-      list.forEach((c, i) => add(g, `${prefix}.${i + 1} · ${c.q}`, `<p class="lpq">Question ${i + 1} of ${list.length}${lessons(c.lessons)}</p>${ans(c)}${c.table ? pieceTbl(c.table) : ''}`,
+      list.forEach((c, i) => add(g, `${prefix}.${i + 1} · ${c.q}`, `<p class="lpq">Question ${i + 1} of ${list.length}${lessons(c.lessons)}</p>${ans(c)}${whyOf(c.q)}${c.table ? pieceTbl(c.table) : ''}`,
         { sq: c.sq, ar: c.ar, sub: true, fen: c.fen === 'after' && pickAfter ? pickAfter.fen : fen, mv: c.fen === 'after' && pickAfter ? pickAfter.uci : prev }));
     };
 
