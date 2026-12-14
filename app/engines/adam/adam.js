@@ -466,7 +466,7 @@
       return {
         fen, me, level: opts.level || 3, depth: lv.depth, checks: lv.checks, extra, keyMoment, judgeNow, gate: GATE, best: bestSoFar,
         sets: room.map(([n, L]) => ({ name: n, rules: L.map(r => ({ id: r.id, title: r.title, guide: r.guide, lessons: r.lessons })) })),
-        facts,
+        facts, checks: detailChecks(),
         cands: cands.map(c => {
           const T = c.T || {};
           const line = c.mate || c.draw || c.stalemate && !c.reply ? [] : sanLine(c.b ? afterFen(c.m) : fen, T.line || []);
@@ -480,6 +480,116 @@
         }),
         pick: pick.m.from + pick.m.to + (pick.m.promotion || ''),
       };
+    }
+    /* every question of every step of the move loop (guide section 1 and 2), each with its answer and what to mark
+       on the board, including the questions whose answer is "nothing": Learn while playing shows them one by one */
+    function detailChecks() {
+      const P = s => `${NAME[a[s].t]} ${S(s)}`, list = L => L.length ? L.join(', ') : 'none';
+      const out = {}, ck = (st, q, ans, o2 = {}) => (out[st] = out[st] || []).push(Object.assign({ q, a: ans, sq: [], ar: [], ok: null, lessons: [] }, o2));
+      const RAYS = { b: [[1, 1], [1, -1], [-1, 1], [-1, -1]], r: [[1, 0], [-1, 0], [0, 1], [0, -1]] };
+      RAYS.q = RAYS.b.concat(RAYS.r);
+      const behind = (b0, s0, c0) => {                   // pieces of the other side on the lines of c0's long-range piece, through blockers
+        const p0 = b0[s0], hits = [];
+        for (const [df, dr] of RAYS[p0.t] || []) { let f = fileOf(s0) + df, r = rankOf(s0) + dr; const line = [];
+          while (f >= 0 && f < 8 && r >= 0 && r < 8) { const q = r * 8 + f; if (b0[q] && b0[q].c !== c0) line.push(q); f += df; r += dr; }
+          if (line.length) hits.push(line); }
+        return hits;
+      };
+      /* step 1: his move, the five things a move changes, his long-range pieces, his pawns, intruders */
+      if (last && prev) {
+        const nowHits = attacksFrom(a, last.t).filter(t => a[t] && a[t].c === me);
+        ck(1, `What does his ${NAME[last.piece]} on ${S(last.t)} attack now?`, nowHits.length ? nowHits.map(P).join(', ') : 'none of my pieces',
+          { ok: !nowHits.length, ar: [[S(last.f), S(last.t), 'his']].concat(nowHits.map(t => [S(last.t), S(t), 'threat'])), lessons: ['U024'] });
+        ck(1, 'What did it stop defending? (the weakness of the last move)', lastWeak.size ? [...lastWeak].map(P).join(', ') : 'nothing',
+          { ok: lastWeak.size ? true : null, sq: [...lastWeak].map(t => [S(t), 'weak']), lessons: ['U125'] });
+        const opened = [], closed = [];
+        for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === me) { const now = attackers(a, s0, o).filter(x => x !== last.t), was = attackers(prev, s0, o); if (now.some(x => !was.includes(x))) opened.push(s0); }
+        for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === me && 'brq'.includes(a[s0].t)) { const was = attacksFrom(prev, s0), now = new Set(attacksFrom(a, s0)); if (was.some(t => !now.has(t))) closed.push(s0); }
+        ck(1, 'Which line did it open onto my pieces?', opened.length ? opened.map(P).join(', ') : 'none', { ok: !opened.length, sq: opened.map(t => [S(t), 'danger']), lessons: ['U024'] });
+        ck(1, 'Which line of mine did it close?', closed.length ? closed.map(t => `my ${P(t)} sees less now`).join(', ') : 'none', { ok: !closed.length, sq: closed.map(t => [S(t), 'weak']), lessons: ['U024'] });
+        const before = new Set(attacksFrom(prev, last.f)), fresh = attacksFrom(a, last.t).filter(t => !before.has(t) && t !== last.f);
+        ck(1, 'Which new squares did it take?', fresh.length ? fresh.map(S).join(' ') : 'none', { sq: fresh.map(t => [S(t), 'zone']), lessons: ['U024'] });
+        ck(1, 'Did it capture something?', last.captured ? `yes, my ${NAME[last.captured]}` : 'no', { ok: !last.captured });
+      } else ck(1, 'What did his move do?', moves.length ? 'no earlier position was given' : 'nothing yet: first move of the game');
+      ck(1, 'What does it prepare? Does he threaten mate in one?', hisMate ? `YES: ${S(hisMate.f)}-${S(hisMate.t)} is mate` : 'no', { ok: !hisMate, ar: hisMate ? [[S(hisMate.f), S(hisMate.t), 'threat']] : [], lessons: ['U059', 'U024'] });
+      ck(1, 'Can he win material next move?', hisThreatNow.gain >= 100 ? `yes, about ${(hisThreatNow.gain / 100).toFixed(1)} on ${S(hisThreatNow.sq)}` : 'no', { ok: hisThreatNow.gain < 100, sq: hisThreatNow.gain >= 100 ? [[S(hisThreatNow.sq), 'danger']] : [], lessons: ['U023'] });
+      const traced = []; const trAr = [];
+      for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === o && 'brq'.includes(a[s0].t)) for (const line of behind(a, s0, o)) { traced.push(`his ${P(s0)} → ${line.map(P).join(' → ')}`); trAr.push([S(s0), S(line[line.length - 1]), 'his']); }
+      ck(1, 'Trace his long-range pieces along their lines (through pieces): what of mine stands on them?', traced.length ? traced.join('; ') : 'nothing', { ar: trAr, lessons: ['U024', 'U182'] });
+      const pawnSq = new Set(); for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === o && a[s0].t === 'p') attacksFrom(a, s0).forEach(t => pawnSq.add(t));
+      ck(1, 'Which squares do his pawns attack? (my pieces worth more than a pawn cannot stand there)', [...pawnSq].map(S).join(' ') || 'none', { sq: [...pawnSq].map(t => [S(t), 'zone']), lessons: ['U024'] });
+      ck(1, 'Is a piece of his in my camp (an intruder to drive away)?', intruders.length ? intruders.map(P).join(', ') : 'no', { ok: !intruders.length, sq: intruders.map(t => [S(t), 'intruder']), lessons: ['U182'] });
+
+      /* step 2: material, every piece with its attackers and defenders, pins, alignments, the squares each piece has */
+      const cnt = { w: {}, b: {} }; for (const pc of a) if (pc && pc.t !== 'k') cnt[pc.c][pc.t] = (cnt[pc.c][pc.t] || 0) + 1;
+      const row = c => ['q', 'r', 'b', 'n', 'p'].map(t => `${cnt[c][t] || 0} ${NAME[t]}${(cnt[c][t] || 0) === 1 ? '' : 's'}`).join(', ');
+      ck(2, 'Count the material (pawn 1, knight 3, bishop 3, rook 5, queen 9)', `me: ${row(me)} · him: ${row(o)} · balance ${(material(a, me) / 100).toFixed(0)} for me`, { lessons: ['U019'] });
+      const pinsMe = pinned(a, me);
+      const tab = c => { const L = []; for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === c && a[s0].t !== 'k') { const pinsAtt = c === me ? hisPins : pinsMe, pinsDef = c === me ? pinsMe : hisPins;
+        const at = attackers(a, s0, opp(c), pinsAtt).length, df = attackers(a, s0, c, pinsDef).length; L.push({ sq: S(s0), piece: a[s0].t, attackers: at, defenders: df, loose: !!(at && (!df || at > df)), hanging: !at && !df }); } return L; };
+      const tMe = tab(me), tHim = tab(o);
+      ck(2, 'Every one of my pieces: attackers and real defenders', `${tMe.filter(x => x.loose).length} loose`, { table: tMe, sq: tMe.filter(x => x.loose).map(x => [x.sq, 'danger']).concat(tMe.filter(x => x.hanging).map(x => [x.sq, 'weak'])), lessons: ['U023', 'U022'] });
+      ck(2, 'Every one of his pieces: attackers and real defenders', `${tHim.filter(x => x.loose).length} loose`, { table: tHim, sq: tHim.filter(x => x.loose).map(x => [x.sq, 'target']).concat(tHim.filter(x => x.hanging).map(x => [x.sq, 'weak'])), lessons: ['U023', 'U022'] });
+      ck(2, 'Which pieces are pinned (they defend nothing)?', `mine: ${list([...pinsMe].map(P))} · his: ${list([...hisPins].map(P))}`, { sq: [...pinsMe, ...hisPins].map(t => [S(t), 'pin']), lessons: ['U032'] });
+      const align = []; const alAr = [];
+      for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === o && 'brq'.includes(a[s0].t)) for (const line of behind(a, s0, o)) {
+        const vals = line.filter(q => a[q].t !== 'p');
+        if (vals.length >= 2 || vals.some(q => a[q].t === 'q' && a[s0].t !== 'q') || vals.some(q => a[q].t === 'k')) { align.push(`${list(vals.map(P))} on the line of his ${P(s0)}`); alAr.push([S(s0), S(line[line.length - 1]), 'threat']); } }
+      ck(2, 'Is my queen on a line of his rook or bishop, or two of my pieces on one of his lines? (fork and skewer in one)', align.length ? align.join('; ') : 'no', { ok: !align.length, ar: alAr, lessons: ['U182', 'U034'] });
+      const mob = []; for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === me && a[s0].t !== 'p' && a[s0].t !== 'k') mob.push(`${P(s0)} ${H.mobility(a, s0)}`);
+      ck(2, 'Correct the count by the squares each of my pieces really has', mob.join(', ') || 'no pieces', { sq: worstSq != null ? [[S(worstSq), 'weak']] : [], lessons: ['U020'] });
+
+      /* step 3: targets and the three questions */
+      const noAD = tHim.filter(x => x.hanging), eq = tHim.filter(x => x.attackers && x.attackers === x.defenders);
+      ck(3, 'His pieces with no attacker and no defender', list(noAD.map(x => `${NAME[x.piece]} ${x.sq}`)), { sq: noAD.map(x => [x.sq, 'target']), lessons: ['U130'] });
+      ck(3, 'His pieces with equal attackers and defenders', list(eq.map(x => `${NAME[x.piece]} ${x.sq}`)), { sq: eq.map(x => [x.sq, 'target']), lessons: ['U130'] });
+      ck(3, 'His loose pieces (more attackers than defenders)', list(looseHim.map(x => P(x.sq))), { sq: looseHim.map(x => [S(x.sq), 'target']), lessons: ['U023'] });
+      const openToKing = []; for (let f = Math.max(0, fileOf(hk) - 1); f <= Math.min(7, fileOf(hk) + 1); f++) if (!files[o][f].length) openToKing.push('abcdefgh'[f]);
+      ck(3, 'Can I target his king? (zone attacks against defence, open files next to it)', `my pieces hit his king zone ${zoneHits} times, he defends it ${zoneDef} times; open files by his king: ${list(openToKing)}`,
+        { ok: zoneHits > zoneDef ? true : null, sq: kingZone(a, o).map(z => [S(z), 'zone']), lessons: ['U229', 'U130'] });
+      const far = []; for (let s0 = 0; s0 < 64; s0++) if (a[s0] && a[s0].c === o && 'nbrq'.includes(a[s0].t) && dist(s0, hk) >= 5) far.push(s0);
+      ck(3, 'Is anything wrong with his pieces? (loose, pinned, far from his king)', `loose: ${list(looseHim.map(x => P(x.sq)))} · pinned: ${list([...hisPins].map(P))} · far from his king: ${list(far.map(P))}`,
+        { sq: far.map(t => [S(t), 'weak']).concat([...hisPins].map(t => [S(t), 'pin'])), lessons: ['U229'] });
+      const nCh = cands.filter(c => c.kind === 'check').length, nCa = cands.filter(c => c.kind === 'capture').length;
+      ck(3, 'What resources do I have? (checks, captures, threats)', `${nCh} check${nCh === 1 ? '' : 's'}, ${nCa} capture${nCa === 1 ? '' : 's'}, ${cands.filter(c => c.kind === 'threat').length} threats`, { lessons: ['U229'] });
+      ck(3, 'His weak pawns (isolated or doubled)', list([...hisWeak.set].map(S)), { sq: [...hisWeak.set].map(t => [S(t), 'weak']), lessons: ['U129', 'U155'] });
+
+      /* key moment: the triggers of section 2 */
+      const tr = [['several captures exist', myCaps >= 2], ['a threat exists against me', hisThreatNow.gain >= 100 || !!hisMate],
+        ['a piece is aligned or pinned', hisPins.size > 0 || pinsMe.size > 0], ['the position just changed (a capture or a pawn move)', !!(last && (last.captured || last.piece === 'p'))]];
+      tr.forEach(([q, y]) => ck('key', `Key-moment trigger: ${q}?`, y ? 'yes' : 'no', { ok: y ? true : null, lessons: ['U136', 'U118'] }));
+
+      /* step 4: why each candidate is in its group */
+      for (const c of cands) {
+        let why = '';
+        if (c.kind === 'check') why = 'gives check';
+        else if (c.kind === 'capture') { const sv = see(c.b, c.x.t, o); why = `takes a ${NAME[c.m.captured]}; ${sv > 0 ? `he can win back about ${(sv / 100).toFixed(1)}` : 'the recapture does not win anything back'} (U025: forcing only if the recapture is bad)`; }
+        else if (c.kind === 'threat') why = c.mateThreat ? 'threatens mate in one next move' : `threatens to win about ${(bestCapture(c.b, me).gain / 100).toFixed(1)} next move`;
+        else why = 'no check, capture or threat';
+        ck(4, `${c.m.san}`, why, { kind: c.kind, ar: [[c.m.from, c.m.to, c.kind === 'threat' ? 'tq' : c.kind]] });
+      }
+      /* step 5: each spice on each forcing move, yes or no */
+      for (const c of cands) if (c.kind !== 'safe') {
+        const names = ['weakness of the last move', 'common square', 'liberation', 'interference', 'lock'];
+        const has = names.map(n => c.spices.find(x => x.startsWith(n)) || null);
+        ck(5, `${c.m.san}: spices`, names.map((n, i) => `${n}: ${has[i] ? 'yes' : 'no'}`).join(' · '), { ok: has.some(Boolean) ? true : null, ar: [[c.m.from, c.m.to, 'spice']], spices: c.spices });
+      }
+      if (!cands.some(c => c.kind !== 'safe')) ck(5, 'No forcing move', 'no spice to look for: the quiet moves are judged by the room\'s rules (U054)');
+      /* step 7: his checks, captures and threats against the chosen move */
+      if (!pick.mate) {
+        const b = pick.b, rs = legal(b, o), my0 = bestCapture(b, o).gain;
+        const chk = [], cap = [], thr = [];
+        for (const r of rs) { const b2 = make(b, r); if (inCheck(b2, me)) chk.push(r); else if (r.cap) cap.push(r); else if (bestCapture(b2, o).gain > my0 + 50 || mateInOne(b2, o)) thr.push(r); }
+        const U2 = r => S(r.f) + '-' + S(r.t);
+        ck(7, 'His checks after my move', list(chk.map(U2)), { ok: !chk.length ? true : null, ar: chk.map(r => [S(r.f), S(r.t), 'check']), fen: 'after', lessons: ['U024'] });
+        ck(7, 'His captures after my move', list(cap.map(r => `${U2(r)} (takes ${NAME[r.cap]})`)), { ok: !cap.length ? true : null, ar: cap.map(r => [S(r.f), S(r.t), 'capture']), fen: 'after', lessons: ['U024'] });
+        ck(7, 'His threats after my move', list(thr.map(U2)), { ok: !thr.length ? true : null, ar: thr.map(r => [S(r.f), S(r.t), 'threat']), fen: 'after', lessons: ['U024', 'U229'] });
+        const rep2 = pick.reply;
+        ck(7, 'His best answer (from the calculation)', rep2 ? `${U2(rep2)}; then the position is ${word(pick.calc)} for me` : 'none', { ar: rep2 ? [[S(rep2.f), S(rep2.t), 'his']] : [], fen: 'after', lessons: ['U131'] });
+        if (pick.m.captured) ck(7, 'Before a capture: what does it give him? (a developing move, an open file, a tempo)', pick.rules.some(r => r.why === 'the recapture develops one of his pieces') ? 'his recapture develops a piece' : 'nothing the rules see', { lessons: ['U228', 'U045'] });
+        ck(7, 'Stalemate check', pick.stalemate ? 'THIS MOVE STALEMATES' : 'no stalemate', { ok: !pick.stalemate, lessons: ['U012', 'U206'] });
+      }
+      return out;
     }
     function afterFen(m) { const c2 = new Chess(fen); c2.move(m.san); return c2.fen(); }
   }

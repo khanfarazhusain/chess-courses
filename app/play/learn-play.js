@@ -88,6 +88,51 @@
     const pick = byU(tr.pick), isAdam = !!W.adamLevel;
     const det = S.detail;
     const L = n => loop.find(x => x.step === n) || { found: [], lessons: [], marks: { sq: [], ar: [] } };
+    // every question Adam asks inside a step, one step each, with its answer on the board (detail "Every move" and "Every ply")
+    const CK = (tr.checks || {});
+    const pickAfter = fenAfter(fen, [tr.pick])[0];
+    const pieceTbl = rows => `<table class="lpt"><tr><th>Piece</th><th>Attackers</th><th>Defenders</th><th></th></tr>${rows.map(x => `<tr class="${x.loose ? 'neg' : ''}"><td>${esc(PN[x.piece])} ${x.sq}</td><td>${x.attackers}</td><td>${x.defenders}</td><td>${x.loose ? '<b class="lpbad">loose</b>' : x.hanging ? 'undefended' : ''}</td></tr>`).join('')}</table>`;
+    const ans = c => `<p class="lpans ${c.ok === true ? 'good' : c.ok === false ? 'bad' : ''}">${c.ok === true ? '✓ ' : c.ok === false ? '⚠ ' : '→ '}${esc(c.a)}</p>`;
+    // why Adam asks each question, and what the answer means for the move (from the guide, section 1 and 2)
+    const WHY = [
+      [/attack now/, 'A move changes what is attacked. If his piece now hits one of mine, that piece must be moved, defended, or the attack answered with something bigger.'],
+      [/stop defending/, 'A piece that moved left squares and pieces behind. Whatever it stopped guarding is the first target to look at (the weakness of the last move, U125).'],
+      [/line did it open/, 'Moving a piece can uncover a bishop, rook or queen behind it. A newly opened line onto my pieces is a hidden threat.'],
+      [/line of mine did it close/, 'His piece may now block one of my long-range pieces. Lines I lost change which of my moves still work.'],
+      [/new squares/, 'The squares his piece controls now. My pieces should not go there without a reason, and his next move may use them.'],
+      [/capture something/, 'After a capture, first check whether I can take back, and whether the count of material changed.'],
+      [/mate in one/, 'Before anything else: if he threatens mate, every candidate that does not stop it is out.'],
+      [/win material next move/, 'His best capture if I do nothing. A candidate that ignores it must win more than it loses.'],
+      [/Trace his long-range/, 'Pieces standing on the same line as his bishop, rook or queen can be pinned or skewered, even through other pieces that may later move away.'],
+      [/pawns attack/, 'A square his pawn attacks is no place for my knight, bishop, rook or queen: the pawn takes it for free.'],
+      [/intruder/, 'A piece of his in my camp is a focal square waiting to happen. Drive it away first (U182).'],
+      [/Count the material/, 'The starting point of every judgement: who is ahead, and by how much.'],
+      [/my pieces: attackers/, 'A piece with more attackers than real defenders (or none) is loose and can drop off. Loose pieces must be fixed before any plan.'],
+      [/his pieces: attackers/, 'His loose pieces are my first targets: a capture or a double attack can win them.'],
+      [/Which pieces are pinned/, 'A pinned piece cannot move without losing something bigger, so it defends nothing. Adam does not count it as a defender.'],
+      [/queen on a line/, 'Two pieces on one line of his long-range piece is a fork and a skewer in one. Move one of them before he uses it.'],
+      [/squares each of my pieces/, 'A piece is worth the squares it has. My piece with the fewest squares is the one to improve.'],
+      [/no attacker and no defender/, 'An undefended piece is a target for a double attack: one move can hit it and something else.'],
+      [/equal attackers and defenders/, 'One more attacker, or removing one defender, wins this piece.'],
+      [/loose pieces \(more/, 'These hang right now: Adam looks for a move that takes them.'],
+      [/target his king/, 'When my pieces hit his king zone more often than he defends it, the attack rules switch on.'],
+      [/wrong with his pieces/, 'Loose, pinned or far-away pieces are the resources tactics are made from.'],
+      [/resources/, 'The number of checks, captures and threats: these are calculated first in step 6.'],
+      [/weak pawns/, 'Isolated and doubled pawns cannot be defended by other pawns. They are long-term targets for the plan.'],
+      [/checks after my move/, 'A check forces my answer and can win a tempo or a piece. A move that allows a strong check is not yet a move.'],
+      [/captures after my move/, 'If he can take something safely after my move, my move hangs that piece.'],
+      [/threats after my move/, 'His quiet moves that would win material next. My move must leave an answer to each.'],
+      [/best answer/, 'The reply the calculation expects. Adam judges every move by the position after his best answer, never his worst.'],
+      [/what does it give him/, 'A capture can help him: his recapture may develop a piece or open a file for him.'],
+      [/Stalemate/, 'When I am winning, a move that leaves him no legal move throws the win away.'],
+    ];
+    const whyOf = q => { const w = WHY.find(([re]) => re.test(q)); return w ? `<p class="lpwhy">💡 ${esc(w[1])}</p>` : ''; };
+    const addChecks = (key, g, prefix) => {
+      if (det === 'summary') return;
+      const list = CK[key] || [];
+      list.forEach((c, i) => add(g, `${prefix}.${i + 1} · ${c.q}`, `<p class="lpq">Question ${i + 1} of ${list.length}${lessons(c.lessons)}</p>${ans(c)}${whyOf(c.q)}${c.table ? pieceTbl(c.table) : ''}`,
+        { sq: c.sq, ar: c.ar, sub: true, fen: c.fen === 'after' && pickAfter ? pickAfter.fen : fen, mv: c.fen === 'after' && pickAfter ? pickAfter.uci : prev }));
+    };
 
     add('start', `Move ${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${side(me)} to move`,
       `<p>${isAdam ? `<b>Adam</b> (level ${tr.level}) is playing ${side(me)} here. This is the thinking that chose its move.`
@@ -97,11 +142,14 @@
     const s1 = L(1);
     add('read', 'Step 1 · What did his move do?', `<p class="lpq">Before anything else: read the opponent's last move.${lessons(s1.lessons)}</p>${li(s1.found.map(f => f.startsWith('THREAT') ? `<b class="lpbad">${esc(f)}</b>` : esc(f)))}`,
       { sq: s1.marks.sq, ar: s1.marks.ar });
+    addChecks(1, 'read', 'Step 1');
     const s2 = L(2), tbl = (rows, cls) => rows.length ? `<table class="lpt ${cls}"><tr><th>Piece</th><th>Attackers</th><th>Defenders</th><th>Loses</th></tr>${rows.map(x => `<tr><td>${esc(PN[x.piece])} ${x.sq}</td><td>${x.attackers}</td><td>${x.defenders}</td><td>${x.loss ? (x.loss / 100).toFixed(1) : '–'}</td></tr>`).join('')}</table>` : '<p class="muted small">none</p>';
     add('read', 'Step 2 · Loose pieces, both sides', `<p class="lpq">Which pieces hang? A pinned piece does not count as a defender.${lessons(s2.lessons)}</p>
       <p class="small">${esc(s2.found[0] || '')}</p><b class="small">Mine</b>${tbl(s2.looseMe || [], 'mine')}<b class="small">His</b>${tbl(s2.looseHim || [], 'his')}`, { sq: s2.marks.sq });
+    addChecks(2, 'read', 'Step 2');
     const s3 = L(3);
     add('read', 'Step 3 · Targets', `<p class="lpq">Targets before moves: his king zone, his loose and pinned pieces, his weak pawns.${lessons(s3.lessons)}</p>${li(s3.found.map(esc))}`, { sq: s3.marks.sq });
+    addChecks(3, 'read', 'Step 3');
 
     const ph = r.phase, d = ph.detail || { tests: [] };
     add('room', `Room · ${ph.name}`, `<p class="lpq">Which room am I in? Found by condition, not by move number (U228).</p>
@@ -120,8 +168,15 @@
       ${groups.map(([k, l]) => `<p class="small">${chip(k, KIND[k] + 's')} <b>${l.length}</b>${l.length ? ': ' + l.map(c => esc(c.san)).join(' ') : ''}</p>`).join('')}
       <p class="muted small">Arrows: red checks, orange captures, blue threats${S.safe ? ', grey safe moves' : ' (turn on "safe moves" to see those too)'}.</p>`,
       { ar: s4.marks.ar.map(([f, t, k]) => [f, t, k === 'threat' ? 'tq' : k]).concat(safeAr) });
+    if (det !== 'summary') {
+      const c4 = CK[4] || [], forcing = c4.filter(c => c.kind !== 'safe'), quiet = c4.filter(c => c.kind === 'safe');
+      forcing.forEach((c, i) => add('cands', `Step 4.${i + 1} · ${KIND[c.kind]}: ${c.q}`, `<p>${chip(c.kind, KIND[c.kind])} <b>${esc(c.q)}</b></p><p>Why it is in this group: ${esc(c.a)}.</p>`, { ar: c.ar, sub: true }));
+      if (quiet.length) add('cands', `Step 4.${forcing.length + 1} · Safe moves (${quiet.length})`, `<p>No check, capture or threat: ${quiet.map(c => esc(c.q)).join(' ')}</p><p class="muted small">They are still calculated in step 6: every legal move is on the list.</p>`,
+        { ar: quiet.map(c => [c.ar[0][0], c.ar[0][1], 'safe']), sub: true });
+    }
     const s5 = L(5);
     add('spice', 'Step 5 · Spices', `<p class="lpq">Each forcing move gets a closer look: does it hit the weakness of his last move, a common square next to his king, free a blocked piece, interfere with a defender, or lock his king in?${lessons(s5.lessons)}</p>${li(s5.found.map(esc))}`, { ar: s5.marks.ar });
+    if (det !== 'summary') (CK[5] || []).forEach((c, i) => add('spice', `Step 5.${i + 1} · ${c.q}`, `<ul class="lpl">${c.a.split(' · ').map(x => `<li class="${/yes$/.test(x) ? 'lpgood' : 'muted'}">${esc(x)}</li>`).join('')}</ul>${(c.spices || []).length ? `<p class="small">${esc(c.spices.join('; '))}</p>` : ''}`, { ar: c.ar, sub: true }));
 
     // step 6: the calculation
     const s6 = L(6);
@@ -130,6 +185,7 @@
         tr.extra ? `<b>Key moment</b> (${esc(tr.keyMoment.join(', '))}): forcing moves get ${tr.extra} extra plies` : 'Not a key moment: no extra depth',
         'For each candidate Adam lists <b>all</b> of his replies and assumes the best one for him',
         `The position now is judged ${fmtV(tr.judgeNow)} (${word(tr.judgeNow)}) for ${side(me)}`])}`);
+    if (det !== 'summary' && (CK.key || []).length) add('calc', 'Step 6 · Is this a key moment? (guide section 2)', `<p class="lpq">A key moment deserves more calculation. Adam asks each trigger:</p>${(CK.key || []).map(ans).join('')}<p>${tr.extra ? `→ <b>Key moment</b>: forcing moves get ${tr.extra} more plies.` : '→ Not a key moment (or level 1): normal depth.'}</p>`, { sub: true });
     const calcList = det === 'summary' ? [] : C;
     for (const c of calcList) {
       const line = fenAfter(fen, [c.uci].concat(c.line.map(x => x.uci)));
@@ -146,7 +202,7 @@
       add('calc', `Step 6 · Calculate ${c.san}`, body, { ar, cand: c.uci });
       if (det === 'ply' && line.length) line.forEach((x, i) => add('calc', `Step 6 · ${c.san}: ply ${i + 1} of ${line.length}`,
         `<p>${i % 2 ? 'His reply' : i ? 'My next move' : 'My candidate'}: <b>${esc(x.san)}</b></p><p class="small">Line so far: ${line.slice(0, i + 1).map(y => esc(y.san)).join(' ')}</p>${i === line.length - 1 ? `<p>Quiet position. Judged <b>${fmtV(c.calc)}</b> (${word(c.calc)}) for ${side(me)}.</p>` : ''}`,
-        { fen: x.fen, mv: x.uci, ar: [[x.uci.slice(0, 2), x.uci.slice(2, 4), i % 2 ? 'his' : 'mine', String(i + 1)]], sub: true }));
+        { fen: x.fen, mv: x.uci, ar: [[x.uci.slice(0, 2), x.uci.slice(2, 4), i % 2 ? 'his' : 'mine', String(i + 1)]], sub: true, ply: true }));
     }
     const kept = C.filter(c => !c.out), out = C.filter(c => c.out);
     const valRows = C.slice().sort((a, b) => b.calc - a.calc);
@@ -169,6 +225,7 @@
       { ar: ranked.slice(0, 3).map((c, i) => [c.uci.slice(0, 2), c.uci.slice(2, 4), i ? 'kept' : 'pick', String(i + 1)]) });
     const s7 = L(7);
     add('safety', 'Step 7 · His checks, captures and threats against my move', `<p class="lpq">Before letting go: what is his best answer?${lessons(s7.lessons)}</p>${li(s7.found.map(esc))}`, { ar: s7.marks.ar });
+    addChecks(7, 'safety', 'Step 7');
     const ph8 = `<p>${chip('pick', 'Adam plays')} <b class="lpbig">${esc(r.san)}</b></p>${li(r.reasons.map(esc))}
       <p class="small">Verdict: <b>${esc(r.verdict)}</b> · plan: ${esc(r.mode)}</p>`;
     let cmp = '';
@@ -257,7 +314,7 @@
     const legend = `<div class="lplg"><span class="a-mine">my move</span><span class="a-his">his move</span><span class="a-check">check</span><span class="a-capture">capture</span><span class="a-tq">threat (candidate)</span><span class="a-threat">his threat</span><span class="a-kept">kept</span><span class="a-out">dropped</span><span class="a-pick">chosen</span></div>`;
     let body;
     if (S.view === 'full') {
-      body = `<div class="lpfull">${steps.map((s, i) => `<div class="lpst ${i === step ? 'on' : ''} ${s.sub ? 'sub' : ''}" data-lp="go" data-i="${i}"><h3><i>${i + 1}</i>${esc(s.t)}</h3>${i === step || !s.sub ? `<div class="lpb">${s.h}</div>` : ''}</div>`).join('')}</div>`;
+      body = `<div class="lpfull">${steps.map((s, i) => `<div class="lpst ${i === step ? 'on' : ''} ${s.sub ? 'sub' : ''}" data-lp="go" data-i="${i}"><h3><i>${i + 1}</i>${esc(s.t)}</h3>${i === step || !s.ply ? `<div class="lpb">${s.h}</div>` : ''}</div>`).join('')}</div>`;
     } else body = `<div class="lpst on"><h3><i>${step + 1}</i>${esc(st.t)}</h3><div class="lpb">${st.h}</div></div>`;
     void gi;
     return head + moveNav + `<div class="lpbw">${boardHTML(st)}</div>${legend}` + stepNav + groupNav + body + opts;

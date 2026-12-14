@@ -147,10 +147,10 @@ are listed under "Computer games".
 `play/learn-play.js`. Turn it on in the Play setup or with the 🎓 button under the game board, in either mode. For every
 move of the game it shows, on its own board (2D or 3D, the app's board), how **Adam** thinks about that position:
 
-1. Step 1-3 of the move loop: what his last move did, loose pieces of both sides (attackers, defenders, loss), targets.
+1. Step 1-3 of the move loop, one question per step on the board: what his moved piece attacks, what it stopped defending, which line it opened or closed, the new squares it took, his mate and material threats, his long-range pieces traced through pieces, the squares his pawns attack, intruders; the material count, every piece of both sides with attackers and real defenders, pins, alignments, the squares each piece has; his undefended, equally attacked and loose pieces, his king zone and open files, what is wrong with his pieces, my resources, his weak pawns.
 2. The room (opening, middlegame, endgame): every test Adam asks and its answer.
 3. The rule sets of the room with every rule, which ones fire on some move, and the facts of the position the rules read.
-4. The candidates in their fixed order (checks, captures, threats, safe moves) as arrows, then the spices.
+4. The candidates in their fixed order, each forcing move with why it is in its group, then each forcing move's five spices (yes or no), then the key-moment triggers of section 2, and in step 7 his checks, captures and threats against the chosen move one by one.
 5. The calculation of **every** candidate: all of his replies with their values (and which were proved good enough and
    cut short by the search), the expected line drawn as numbered arrows, the value in one word, kept or dropped.
    With detail "Every ply" each move of each line is its own step on the board.
