@@ -49,19 +49,20 @@ Every level runs the whole move loop, every rule of the room, the judgement term
 
 ## Strength
 
-Matches against Stockfish 16 (native, 100 ms per move, `tools/match_vs_stockfish.js`), 20 games each, colours alternating:
+Matches with `tools/match.js` (Adam level 3, 0.7 s per move; Stockfish 16 native at 100 ms per move; Maia-3 23M at the given rating, its most likely move), colours alternating, from 16 common openings. "Before" is Adam as it was before the new calculation (December 2026, #16). Drops = Adam's moves after which it was 3+ points of material down two plies later and still six plies later; queen = those where the queen went.
 
-| Adam | Stockfish | Adam's score |
-|---|---|---|
-| level 3 | Skill 0 | 9 / 20 (45%) |
-| level 3 | Skill 1 | 11.5 / 20 (58%) |
-| level 3 | Skill 2 | 7 / 20 (35%) |
-| level 3 | Skill 3 | 2 / 20 (10%) |
-| level 3 | Skill 5 | 0 / 20 (0%) |
-| level 3 | UCI_Elo 1320 | 13 / 20 (65%) |
-| level 1 | Skill 0 | 5 / 20 (25%) |
+| Opponent | Games | Before | After | Drops before → after | Queen lost before → after |
+|---|---|---|---|---|---|
+| Maia-3, 1500 | 16 | 2 W, 6 D, 8 L (31%) | **16 W, 0 D, 0 L (100%)** | 29 → 3 | 5 → 0 |
+| Maia-3, 1900 | 8 | 1 W, 3 D, 4 L (31%) | 6 W, 1 D, 1 L (81%) | | |
+| Stockfish Skill 0 | 16 | 12 W, 0 D, 4 L (75%) | 15 W, 0 D, 1 L (94%) | 17 → 7 | 3 → 2 |
+| Stockfish Skill 3 | 16 | 2 W, 0 D, 14 L (13%) | 14 W, 1 D, 1 L (91%) | 26 → 9 | 4 → 0 |
+| Stockfish Skill 5 | 16 | 1 W, 1 D, 14 L (9%) | 8 W, 1 D, 7 L (53%) | 31 → 26 | 5 → 4 |
+| Stockfish UCI_Elo 1500 | 8 | | 7 W, 0 D, 1 L (88%) | | |
 
-So Adam at level 3 is about as strong as Stockfish Skill 0-2 and clearly weaker from Skill 3 up. Stockfish's own 1320 Elo setting is calibrated at longer time controls, so the 65% against it at 100 ms is not an Elo of 1320 or more; Adam has no measured Elo and games against it do not change your rating. Twenty games per setting is a small sample (about ±20%).
+Illegal moves: 0 in every match. The queen losses that remain are mating sacrifices that won, or a tactic deeper than Adam's calculation against the stronger settings, not a queen given away for compensation. Stockfish's Elo setting is calibrated at longer time controls and 8-16 games is a small sample (about ±15-25%), so these are not an Elo; Adam still has no measured rating and games against it do not change yours.
+
+**The course's own examples** (`tools/tune_judgment.js`, 2,839 Stockfish-verified lesson positions): the old Adam played the lesson's move (or Stockfish's correction) in 53% of them, the new calculation alone in 70%, and with the fitted judgement terms in 71% (72% on the half the weights were fitted on, 70% on the half they never saw: the judgement terms help a little, the calculation does most of the work). The lessons of the judgement rules (U111, U137-U139, U158-U159, U224-U227): 70%, per lesson in `tools/judgment-fit.json`.
 
 ## What cannot be mechanized, and how it is handled
 
