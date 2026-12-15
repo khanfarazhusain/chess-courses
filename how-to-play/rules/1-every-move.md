@@ -718,6 +718,7 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 - A pattern is a position you have seen before and recognise at once: one researcher puts an expert's store near one thousand patterns, and a grandmaster stores many more, from ten thousand up; the count grows with strength, which is why strong players see the move in seconds. `[C5 L16, C8 L7]`
 - A puzzle gives you the advantage already: the work is to finish it, a different skill from building it. `[C8 L23]`
+- A move you understand is not a move you will find: study each tactic twice, why it works and which observation on the board starts the search; understanding an answer afterwards is not the same as finding it. `[C14 L7]`
 
 ## [U121](../../unified-course/lessons/part-07/U121-calc-when-eval.md) Evaluate at the right moment: quiet positions and the horizon
 
@@ -844,6 +845,7 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 - Lecture 222: three checks: the knight check on h4, the queen check on h3 and the knight check on e1. `[C8 L222]`
 - Lecture 225: there were no checks at first, so the captures came first: the queen capture on g6, the bishop capture on c4 and the rook capture on c4. `[C8 L225]`
 - Lecture 240: the knight check on f2 was dropped (Black had the rook capture on f2 and the follow-up did not exist); the queen capture on b3 was dropped too (it lost the queen and gave Black free answers); the queen capture on e4 was kept: it took a pawn that guarded f2 (a weakness of the last move), and the queen also left f3, so f1 became weak: one capture made two weak squares. `[C8 L240]`
+- A mate square belongs on the target list: a square where a check would mate is a target even when no piece stands on it yet, a target with no value printed on it. `[C14 L11]`
 
 ## [U125](../../unified-course/lessons/part-07/U125-last-move.md) The weakness of the last move
 
@@ -893,6 +895,8 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 - Lecture 314: Qh4+ Kxg6 Qg4+ Kf7 (or Kh6 Bg7#) Qg7+ mates. Qh4+ locks out king escape squares (the king must take); a candidate killer square (g7) is visible (the bishop scans g7); Qg4+ liberates the g-file (access to g7); Bg7 or Qg7 mates; liberation and killer common squares work together. `[C8 L314]`
 - Lecture 316: Bg6+ Kxg6 Qxg5+ Kf7 Qe7+ mates. Bg6+ is a double check (king must move) and double checks take priority; a candidate killer square (g5) is visible; Qxg5+ liberates the g-file; Qe7+ is the final blow. `[C8 L316]`
 - Lecture 406: Rh6+ Kxh6 Qxf6+ Kh7 Rh3+ Kg8 Qe6+ Rf7 Qe8+ Kg7 Qh8+ Kg6 Qh6++ mates; Rh6+ is a check that creates a weakness, Qh6++ the final blow; the opponent resigned. `[C8 L406]`
+- Use a short target list before you make a check list: in a complex position the checks are too many to test, and a check that hits no target only wastes the tempo. `[C14 L3]`
+- Name the kind of target you need before you look for a move: with a queen against a queen and no attack, the targets are the squares your checks need. `[C14 L14]`
 
 ## [U127](../../unified-course/lessons/part-07/U127-liberation.md) Liberation: free the blocked piece
 
@@ -994,12 +998,17 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 - The soft spots are f7 and f2, the squares in front of the king and his rook. `[C5 L142]`
 - 19...Qd7 offers the queen trade, and 20.Qxd7 Rxd7 leaves Black with the better structure (the lecture calls it the point of 19...Qd7); 12...Ne4, 13...Nb4 and 14...f6 provoke 15.Nd3 Nxd3 16.Bxd3, which takes the knight off f3; 16...Rfd8 puts a rook on the d-file and covers f5; 17...g6, 18...Rac8 and 19...Qd7 keep the rooks on the c- and d-files; 23...Rf8, 24...Rd5 and 25...Rfd8 pile both rooks on the d-file; 26...g5 ... `[C6 L95]`
 - Passive defence has a price: the side that only defends loses the initiative. `[C2 L20]`
+- Write the threat in one sentence before you list a move: which piece lands where, and what it wins; a threat named in one line is the anchor of the survey, and every later look at the position is made against it. `[C14 L1]`
+- Sort every piece, yours and his, into three piles: safe, in trouble now, in trouble later; mark the last two and forget the first, so the whole board fits on one page. `[C14 L13]`
 
 ## [U130](../../unified-course/lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first
 
 - A combination is easier to find from the end: picture the mate, then find the moves that reach it. `[C5 L37]`
 - A combination needs a good position under it; Fischer said it in one line: tactics flow from superior positions. `[C8 L24]`
-- Start from the target, not from the move: a combination needs a target that already exists on the board, so name the target before you name a move. `[C13 L1]`
+- Start from the target, not from the move (a check, capture and threat search has no starting filter: it makes a long list and hides the quiet move that often wins, and many tactics need one; a check is a means, not a reason, and still needs a target, so do not list every check, list every target, then the moves that touch them): a combination needs a target that already exists on the board, so name the target before ... `[C13 L1, C14 L15]`
+- Put the squares next to the enemy king on the target list with their counts: write each square with two numbers, the attackers and the defenders (count the king as a defender of the squares next to it, and say the count as a fraction: one one, two two); the squares where the two numbers are equal are the ones most players never look at. `[C14 L5]`
+- Name the likely end of the line before the candidate moves: a tactic ends in mate or in a won piece, so start at the end and work back to the start, and ask at every fork "which end point does this move get nearer to?". `[C14 L8]`
+- List every hanging piece before you move: a piece with more attackers than defenders is on fire, and you must see all of them before you choose; count the enemy's loose pieces and your own in the same pass. `[C14 L9]`
 
 ## [U131](../../unified-course/lessons/part-07/U131-opp-best.md) Assume the opponent's best reply; play the opponent and his counterplay
 
@@ -1009,12 +1018,15 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 - Lecture 91: three checks existed: the capture on f1 was dropped (the queen recapture defended h3); the queen capture on h3 was dropped (the king had squares and nothing followed); the rook capture on h3 was kept: the defender had one reply, on h2, which left f1 weak; the rook capture on f1 was then a check and the rook took back with mate. `[C8 L91]`
 - Lecture 148: three checks existed; the queen check on f7 looked best because the rook reply won an exchange, but the defender does not have to play that: the queen could take on f7 and the position was a knight down (the transcript calls it a cold shower move); the queen checks on f8 and h8 were also unconvincing; the rook check on g7 forced the reply, opened the file for our rook, and the rook reached e8 with ... `[C8 L148]`
 - Lecture 192: the position was already good: the enemy king was in a cage and many escape squares were covered; the task was to make it decisive. `[C8 L192]`
+- List every piece of yours that can be taken before you look at a move: a piece with one enemy attacker and no defender is on fire, and two such pieces set the size of the problem. `[C14 L2]`
+- Count threats as a ledger, with one column for each side: write your own threats on one line and the enemy threats on the other before any move, then write the score under the columns (for example one one). `[C14 L12]`
 
 ## [U132](../../unified-course/lessons/part-07/U132-calc-depth-clock.md) Choose the depth by the clock; know when to stop
 
 - Some positions are like a penalty: you must score cleanly. Several downsides exist at once (a pin, a king away from his pieces, an open line), and there are checks and checks: only one is best, so find it; the pieces watch from afar (the lecture notes the spectators); the combination is evident (he calls it an open goal), but calculate, do not guess: precision is the whole lesson, and the reward is the game, one ... `[C5 L254]`
 - When the mate is two moves away, play it and stop looking: a short mate is easier to check and harder to get wrong, and the shortest line also saves clock time, which is part of the game. `[C8 L47]`
 - Two checks exist: the first wins material and the game, and the second wins faster. `[C8 L64]`
+- Use the target list as the stop-and-go signal, not as a first hint: count the targets again after every move you calculate, and say the count after each move, not only at the start. `[C14 L10]`
 
 ## [U133](../../unified-course/lessons/part-07/U133-calc-plan.md) Calculate in service of the plan; positional calculation
 
@@ -1023,7 +1035,9 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U134](../../unified-course/lessons/part-07/U134-calc-learn.md) Learn from the line that failed; debug the variation
 
-- A failed line is information: ask what it lacked, not only that it failed. `[C8 L29]`
+- A failed line is information: ask what it lacked, not only that it failed; use the first candidate as information, not as a promise. `[C8 L29, C14 L6]`
+- A candidate that almost works is not a dead candidate: write down the one square or the one piece where it breaks, and make that point the next target. `[C14 L4]`
+- When the first candidate nearly works, the exact reason it fails names the job the position needs. `[C14 L6]`
 
 ## [U135](../../unified-course/lessons/part-07/U135-strong-better.md) When you see a good move, look for a better one
 
@@ -1058,6 +1072,8 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 - Black to move, FEN 2r4k/pp1P4/7b/4p2B/8/2Q1p1P1/PP3q2/3K3R Key: 1...e2+. The pawn on the seventh rank is stronger than the queen. 1...e2+ 2.Bxe2 Qd4+ 3.Ke1 Rxc3 4.Rxh6+ Kg7 5.bxc3. `[C9 P6]`
 - White to move, FEN 1n1q1r1k/r3p1bp/1pp1b1p1/p3Np2/2pP4/1P4P1/PB1QPPBP/2RR2K1 Key: 1.d5. `[C9 P6]`
 - Black to move, FEN r1bQ1nk1/bp3ppp/p7/P2B4/1P6/4P1P1/2P4P/q1B2RK1 Key: 1...Bxe3+. White must take, and 2...Qxf1+ follows. 1...Bxe3+ 2.Bxe3 Qxf1+ 3.Kxf1 Bh3+ 4.Kf2 Rxd8. `[C9 P6]`
+- Stage 0 - set up: write the enemy threat in one sentence (which piece lands where, and what it wins); count your own loose pieces, attacked and undefended; look at your own king (open lines toward it, bare squares next to it, pinned pieces). `[C14 L16]`
+- The one-page checklist: 1. their threat, in one sentence; 2. my loose pieces and my king; 3. three piles, both sides; 4. the enemy king box, squares and guards; 5. two numbers on every enemy piece and on every square that matters; 6. score, mine against theirs, mate above material; 7. candidates: two targets, a smaller box, a quiet move, a sacrifice; 8. every enemy reply, answered; 9. targets and box counted again, ... `[C14 L16]`
 
 ## [U137](../../unified-course/lessons/part-07/U137-calc-capture-spices.md) Captures that make weaknesses and open lines, and drill bank B: positions opened by a capture
 

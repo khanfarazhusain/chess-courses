@@ -27,7 +27,7 @@ MERGED = MG.load()
 SRC = json.loads((ROOT / "data/sources.json").read_text())
 ASSIGN = json.loads((ROOT / "data/assign.json").read_text())["assign"]
 
-COURSE_RANK = ["C1", "P37", "C12", "C5", "C10", "C7", "C3", "C4", "C6", "C2", "C8", "C11", "C9", "C13"]
+COURSE_RANK = ["C1", "P37", "C12", "C5", "C10", "C7", "C3", "C4", "C6", "C2", "C8", "C11", "C9", "C13", "C14"]
 COURSE_NAME = {c["code"]: c["name"] for c in SRC["courses"]}
 COURSE_FILE = {c["code"]: c["file"] for c in SRC["courses"]}
 

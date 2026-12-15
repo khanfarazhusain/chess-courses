@@ -37,7 +37,8 @@
    "C11.PRE",
    "C9.PRE",
    "C9.X809",
-   "C13.PRE"
+   "C13.PRE",
+   "C14.PRE"
   ],
   "builds_on": [
    "U001"
@@ -14586,7 +14587,8 @@
   "units": [
    "C5.L16",
    "C8.L7",
-   "C8.L23"
+   "C8.L23",
+   "C14.L7"
   ],
   "builds_on": [
    "U001",
@@ -14639,6 +14641,30 @@
    [
     "Recognition speeds the search but does not replace it",
     "C5 L16"
+   ],
+   [
+    "A move you understand is not a move you will find",
+    "C14 L7"
+   ],
+   [
+    "Start from the static features, not from moves",
+    "C14 L7"
+   ],
+   [
+    "The trigger must be cheap",
+    "C14 L7"
+   ],
+   [
+    "Spend the time only after a reason arrives",
+    "C14 L7"
+   ],
+   [
+    "Chain the observations with no jump",
+    "C14 L7"
+   ],
+   [
+    "A move that goes backwards is normal when it hits two targets",
+    "C14 L7"
    ]
   ]
  },
@@ -15224,13 +15250,15 @@
    "C8.L217",
    "C8.L222",
    "C8.L225",
-   "C8.L240"
+   "C8.L240",
+   "C14.L11"
   ],
   "builds_on": [
    "U001",
    "U003",
    "U010",
    "U022",
+   "U023",
    "U025",
    "U027",
    "U028",
@@ -15287,7 +15315,32 @@
   "terms": [
    "spice"
   ],
-  "leads": []
+  "leads": [
+   [
+    "A mate square belongs on the target list",
+    "C14 L11"
+   ],
+   [
+    "A balanced piece is one move from hanging",
+    "C14 L11"
+   ],
+   [
+    "Hit targets of different kinds with one move",
+    "C14 L11"
+   ],
+   [
+    "The piece that guards the mate square is often the real target",
+    "C14 L11"
+   ],
+   [
+    "Count the enemy's replies, not your threats",
+    "C14 L11"
+   ],
+   [
+    "When the position looks complicated, list the targets before any move",
+    "C14 L11"
+   ]
+  ]
  },
  {
   "U": "U125",
@@ -15444,20 +15497,26 @@
    "C8.L305",
    "C8.L314",
    "C8.L316",
-   "C8.L406"
+   "C8.L406",
+   "C14.L3",
+   "C14.L14"
   ],
   "builds_on": [
    "U001",
    "U003",
    "U010",
+   "U023",
    "U025",
    "U026",
+   "U028",
+   "U030",
    "U032",
    "U035",
    "U037",
    "U043",
    "U051",
    "U054",
+   "U057",
    "U058",
    "U059",
    "U095",
@@ -15576,6 +15635,54 @@
    [
     "Do not list patterns",
     "C5 L194"
+   ],
+   [
+    "Use a short target list before you make a check list",
+    "C14 L3"
+   ],
+   [
+    "Treat an empty square as a target of its own",
+    "C14 L3"
+   ],
+   [
+    "Build the list from two things only",
+    "C14 L3"
+   ],
+   [
+    "Every enemy answer to a check must come from the same short list",
+    "C14 L3"
+   ],
+   [
+    "When your piece is pinned and attacked, look for a check on the pin line",
+    "C14 L3"
+   ],
+   [
+    "Count the king's squares before you count the fork squares",
+    "C14 L3"
+   ],
+   [
+    "Name the kind of target you need before you look for a move",
+    "C14 L14"
+   ],
+   [
+    "Write a set of squares, not one square",
+    "C14 L14"
+   ],
+   [
+    "The set is either complete or worth nothing",
+    "C14 L14"
+   ],
+   [
+    "The missing square is often the one both queens want",
+    "C14 L14"
+   ],
+   [
+    "A move that takes the square from the enemy and keeps it for you is the move",
+    "C14 L14"
+   ],
+   [
+    "Finding the move in a puzzle proves nothing",
+    "C14 L14"
    ]
   ]
  },
@@ -15821,7 +15928,9 @@
    "C5.L142",
    "C5.L245",
    "C6.L95",
-   "C2.L20"
+   "C2.L20",
+   "C14.L1",
+   "C14.L13"
   ],
   "builds_on": [
    "U001",
@@ -15831,19 +15940,26 @@
    "U022",
    "U023",
    "U025",
+   "U026",
    "U030",
    "U032",
    "U042",
    "U051",
+   "U054",
    "U058",
    "U101",
    "U112",
-   "U116"
+   "U116",
+   "U122"
   ],
   "forward": [
    [
     "outpost",
     "U142"
+   ],
+   [
+    "rook lift",
+    "U150"
    ],
    [
     "two weaknesses",
@@ -15864,6 +15980,10 @@
    [
     "bind",
     "U174"
+   ],
+   [
+    "key square",
+    "U209"
    ]
   ],
   "terms": [
@@ -16098,6 +16218,54 @@
    [
     "Earn the advance",
     "C2 L20"
+   ],
+   [
+    "Write the threat in one sentence before you list a move",
+    "C14 L1"
+   ],
+   [
+    "A list built from the threat alone holds only normal moves",
+    "C14 L1"
+   ],
+   [
+    "Mark each piece as keeping its job or not",
+    "C14 L1"
+   ],
+   [
+    "Count the problems before you count the moves",
+    "C14 L1"
+   ],
+   [
+    "Count attackers against defenders on the key square",
+    "C14 L1"
+   ],
+   [
+    "A defender that holds two jobs holds one of them",
+    "C14 L1"
+   ],
+   [
+    "Sort every piece into three piles",
+    "C14 L13"
+   ],
+   [
+    "A queen that is attacked but cannot be taken is a later problem",
+    "C14 L13"
+   ],
+   [
+    "The later pile is where the moves come from",
+    "C14 L13"
+   ],
+   [
+    "A piece that gains a defender stays in the later pile while the count is equal",
+    "C14 L13"
+   ],
+   [
+    "Two reasons for a missed tactic",
+    "C14 L13"
+   ],
+   [
+    "When the count is equal and your own pieces are safe, the next move is a new attacker",
+    "C14 L13"
    ]
   ]
  },
@@ -16110,7 +16278,11 @@
   "units": [
    "C5.L37",
    "C8.L24",
-   "C13.L1"
+   "C13.L1",
+   "C14.L5",
+   "C14.L8",
+   "C14.L9",
+   "C14.L15"
   ],
   "builds_on": [
    "U001",
@@ -16120,10 +16292,17 @@
    "U023",
    "U025",
    "U026",
+   "U028",
    "U039",
+   "U040",
+   "U042",
+   "U051",
    "U054",
    "U058",
+   "U059",
+   "U101",
    "U116",
+   "U122",
    "U129"
   ],
   "forward": [
@@ -16195,6 +16374,102 @@
    [
     "A target list finds quiet moves",
     "C13 L1"
+   ],
+   [
+    "Put the squares next to the enemy king on the target list with their counts",
+    "C14 L5"
+   ],
+   [
+    "A balanced square is not a safe square",
+    "C14 L5"
+   ],
+   [
+    "Count before you judge",
+    "C14 L5"
+   ],
+   [
+    "Hit a balanced square with a check when you can",
+    "C14 L5"
+   ],
+   [
+    "Count the square again when the piece arrives",
+    "C14 L5"
+   ],
+   [
+    "A square with no defender is a target at once",
+    "C14 L5"
+   ],
+   [
+    "Name the likely end of the line before the candidate moves",
+    "C14 L8"
+   ],
+   [
+    "A target is a piece with as many attackers as defenders",
+    "C14 L8"
+   ],
+   [
+    "Count attackers and defenders on the same square and write the pair",
+    "C14 L8"
+   ],
+   [
+    "Do not count a defender that can be taken on the next move",
+    "C14 L8"
+   ],
+   [
+    "When two candidate moves look equal, take the one with more contact with a target",
+    "C14 L8"
+   ],
+   [
+    "Count the targets again after every move",
+    "C14 L8"
+   ],
+   [
+    "List every hanging piece before you move",
+    "C14 L9"
+   ],
+   [
+    "Then list the pieces under potential threat",
+    "C14 L9"
+   ],
+   [
+    "Then list the squares",
+    "C14 L9"
+   ],
+   [
+    "A piece with two jobs cannot do both",
+    "C14 L9"
+   ],
+   [
+    "Order the moves so that the enemy capture gives no check",
+    "C14 L9"
+   ],
+   [
+    "Count again after every exchange",
+    "C14 L9"
+   ],
+   [
+    "A check, capture and threat search has no starting filter",
+    "C14 L15"
+   ],
+   [
+    "Ask the precondition question",
+    "C14 L15"
+   ],
+   [
+    "For a win of material the precondition is a piece with as many attackers as defenders",
+    "C14 L15"
+   ],
+   [
+    "For a mate the precondition is an open line to the king and a square that the enemy cannot cover in time",
+    "C14 L15"
+   ],
+   [
+    "A defender that only cancels your attacker is not protection",
+    "C14 L15"
+   ],
+   [
+    "The best move is often quiet",
+    "C14 L15"
    ]
   ]
  },
@@ -16211,15 +16486,21 @@
    "C8.L79",
    "C8.L91",
    "C8.L148",
-   "C8.L192"
+   "C8.L192",
+   "C14.L2",
+   "C14.L12"
   ],
   "builds_on": [
    "U001",
    "U003",
    "U010",
    "U022",
+   "U023",
    "U025",
+   "U028",
    "U036",
+   "U047",
+   "U051",
    "U054",
    "U058",
    "U059",
@@ -16229,7 +16510,8 @@
    "U124",
    "U126",
    "U127",
-   "U128"
+   "U128",
+   "U130"
   ],
   "forward": [
    [
@@ -16298,6 +16580,54 @@
    [
     "Say the effect out loud in your head",
     "C5 L78"
+   ],
+   [
+    "List every piece of yours that can be taken before you look at a move",
+    "C14 L2"
+   ],
+   [
+    "When two of your pieces are attacked, one move cannot save both",
+    "C14 L2"
+   ],
+   [
+    "A move that leaves the attacked square and makes a threat pays for the other piece",
+    "C14 L2"
+   ],
+   [
+    "Count attackers and defenders on the enemy entry square before you call a back rank weak",
+    "C14 L2"
+   ],
+   [
+    "An undefended enemy piece is the target for your saving move",
+    "C14 L2"
+   ],
+   [
+    "A saving move that also threatens mate ends the position at once",
+    "C14 L2"
+   ],
+   [
+    "Count threats as a ledger, with one column for each side",
+    "C14 L12"
+   ],
+   [
+    "The score decides the move",
+    "C14 L12"
+   ],
+   [
+    "Defend and threaten with the same move",
+    "C14 L12"
+   ],
+   [
+    "When you are ahead on the ledger, expect the counter",
+    "C14 L12"
+   ],
+   [
+    "At an equal score, the side to move has the tempo",
+    "C14 L12"
+   ],
+   [
+    "Make the new threat on the soft targets",
+    "C14 L12"
    ]
   ]
  },
@@ -16310,20 +16640,24 @@
   "units": [
    "C5.L254",
    "C8.L47",
-   "C8.L64"
+   "C8.L64",
+   "C14.L10"
   ],
   "builds_on": [
    "U001",
    "U003",
    "U010",
+   "U023",
    "U025",
    "U028",
    "U030",
    "U054",
    "U058",
    "U112",
+   "U122",
    "U126",
-   "U129"
+   "U129",
+   "U130"
   ],
   "forward": [],
   "terms": [],
@@ -16355,6 +16689,26 @@
    [
     "The reward is the game",
     "C5 L254"
+   ],
+   [
+    "Use the target list as the stop-and-go signal, not as a first hint",
+    "C14 L10"
+   ],
+   [
+    "Continue the line while new targets appear",
+    "C14 L10"
+   ],
+   [
+    "Stop when the targets run out",
+    "C14 L10"
+   ],
+   [
+    "Turn a balanced piece into a loose one in two ways only",
+    "C14 L10"
+   ],
+   [
+    "Calculate the line that creates the most targets first",
+    "C14 L10"
    ]
   ]
  },
@@ -16414,18 +16768,74 @@
   "part": "7",
   "path": "lessons/part-07/U134-calc-learn.md",
   "units": [
-   "C8.L29"
+   "C8.L29",
+   "C14.L4",
+   "C14.L6"
   ],
   "builds_on": [
    "U001",
    "U003",
    "U010",
+   "U025",
+   "U054",
    "U058",
-   "U129"
+   "U059",
+   "U129",
+   "U130"
   ],
-  "forward": [],
+  "forward": [
+   [
+    "open file",
+    "U148"
+   ]
+  ],
   "terms": [],
-  "leads": []
+  "leads": [
+   [
+    "A candidate that almost works is not a dead candidate",
+    "C14 L4"
+   ],
+   [
+    "Name the failure point before you name a new move",
+    "C14 L4"
+   ],
+   [
+    "Fix the failure point with a move that also makes a second threat",
+    "C14 L4"
+   ],
+   [
+    "Count the guards before you count the flight squares",
+    "C14 L4"
+   ],
+   [
+    "Count two kinds of covered square",
+    "C14 L4"
+   ],
+   [
+    "Run the same count at the next rung",
+    "C14 L4"
+   ],
+   [
+    "Use the first candidate as information, not as a promise",
+    "C14 L6"
+   ],
+   [
+    "When one piece is the only obstacle, force it to give up one job",
+    "C14 L6"
+   ],
+   [
+    "Count the king squares first",
+    "C14 L6"
+   ],
+   [
+    "Order the checks from the outside in",
+    "C14 L6"
+   ],
+   [
+    "Keep the facts a failed try gave you",
+    "C14 L6"
+   ]
+  ]
  },
  {
   "U": "U135",
@@ -16481,7 +16891,8 @@
    "C9.P2",
    "C9.P4",
    "C9.P5",
-   "C9.P6"
+   "C9.P6",
+   "C14.L16"
   ],
   "builds_on": [
    "U001",
@@ -16490,6 +16901,7 @@
    "U006",
    "U010",
    "U011",
+   "U013",
    "U022",
    "U023",
    "U025",
@@ -16500,6 +16912,7 @@
    "U042",
    "U051",
    "U054",
+   "U057",
    "U058",
    "U097",
    "U100",
@@ -16508,7 +16921,8 @@
    "U118",
    "U121",
    "U122",
-   "U128"
+   "U128",
+   "U130"
   ],
   "forward": [
    [

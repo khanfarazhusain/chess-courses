@@ -34,6 +34,7 @@ COURSES = [
     ("C11", "chess course 11 (The Complete Guide to Chess Endgames).txt", "Course 11: endgames"),
     ("C12", "chess course 12 (sharpen your tactics with GM).txt", "Course 12: sharpen your tactics"),
     ("C13", "chess course 13 (not only cct).txt", "Course 13: not only CCT"),
+    ("C14", "chess course 14 (new calculation course).txt", "Course 14: new calculation course"),
 ]
 
 RULE = re.compile(r"^[=\-]{20,}\s*$")

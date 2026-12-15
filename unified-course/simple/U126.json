@@ -358,6 +358,110 @@
      ]
     }
    ]
+  },
+  {
+   "h": "Empty squares as targets",
+   "pts": [
+    {
+     "n": 40,
+     "x": "Use a short target list before you make a check list.",
+     "sub": [
+      "In a complex position the checks are too many to test, and a check that hits no target only wastes the tempo.",
+      "Treat an empty square as a target of its own: a square where your queen checks the king and hits a loose piece is worth as much as the piece, so put it on the list.",
+      "Build the list from two things only, the loose enemy piece and the enemy king; squares that touch only one of the two are not on the list.",
+      "Every enemy answer to a check must come from the same short list: a check that lands on a target square gives you the tempo for the next step, and the enemy cannot guard the target in the same move.",
+      "When your piece is pinned and attacked, look for a check on the pin line: a check that puts a piece on the pin line frees the pinned piece, and the pinned piece then takes a big target.",
+      "Count the king's squares before you count the fork squares: a check that leaves the king five squares buys nothing, so take the check that cuts most of them."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "What to do at the board:",
+     "steps": [
+      "Mark each enemy piece that has no defender.",
+      "Write the square of the enemy king.",
+      "For each unguarded piece write every empty square where your queen would both check the king and hit that piece.",
+      "Cross out every square you cannot reach with a check in one move.",
+      "Play the first check, write the king's new square and run the same list again from it.",
+      "When one of your pieces is pinned and attacked, test the squares on the pin line first, before any retreat."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "Keep the list short, since a square that does not check the king is not on it.",
+      "Say the two needs out loud: check, and hits the loose piece.",
+      "Write the squares on paper or point at them, do not hold them in your head.",
+      "When the list is empty the piece is not a target, so look for another one.",
+      "When a loose enemy piece and the enemy king stand on reachable lines: list the fork squares before you look at any check.",
+      "When your queen has no useful check: move her one step nearer a listed square and say which square that is.",
+      "When one of your pieces is pinned and attacked: test the pin line for a check that frees it.",
+      "When the king has many escape squares: take the check that cuts the most of them."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "Where it fails:",
+     "sub": [
+      "The list fails when the enemy has no loose piece, because there is then no target to build it from.",
+      "It also fails when the enemy can answer the check by taking the checking piece.",
+      "A fork square on the same file as the loose rook fails at once, because the rook takes the checking queen.",
+      "And a check that works only because a pawn blocks one escape square stops working when that pawn is gone, since the king steps out and the fork is gone."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Target sets for a perpetual check",
+   "pts": [
+    {
+     "n": 44,
+     "x": "Name the kind of target you need before you look for a move.",
+     "sub": [
+      "With a queen against a queen and no attack, the targets are the squares your checks need.",
+      "Write a set of squares, not one square: a repetition needs a set, for example e8 together with e4, or c8 together with f5.",
+      "The set is either complete or worth nothing: one square missing from a set gives no repetition, however good the other squares are.",
+      "The missing square is often the one both queens want: find the square the enemy can also use, because that is the square that is incomplete.",
+      "A move that takes the square from the enemy and keeps it for you is the move, and a pawn push can do that job cheaply.",
+      "Finding the move in a puzzle proves nothing: only the same process, used again in a game where nobody says a solution exists, proves the skill."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write every check your queen can give and the king's answer to each.",
+      "Group the squares into sets that repeat and write each set on one line.",
+      "Mark the set that is one square short.",
+      "Name the piece that can take or block that square for the enemy.",
+      "Look for a cheap move that covers the square, including a pawn move.",
+      "Play the move and check that the enemy's capture leaves your set open."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "A pawn move is often the cheapest way to deny a square to a queen.",
+      "Write the set as a pair or a triple, since a set of three is easier to complete.",
+      "Check what the enemy gains when the capture opens a new set for you.",
+      "Judge the line by the checks, not by the material count.",
+      "When your queen has no attack but many checks: write the repetition sets before any candidate move.",
+      "When one square holds two sets together: spend the move on that square.",
+      "When the enemy queen stands on the only square that blocks a set: look for the move that makes it choose.",
+      "When you find the answer at once in a puzzle: write the process down, because the puzzle gave you a hint that a game never gives."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the enemy has a perpetual check or a mate of its own, because the drawing set then never arrives.",
+      "It also fails when the pawn move that covers the square opens a new weakness, such as a passed pawn or a check on your own king, and the checks then stop."
+     ]
+    }
+   ]
   }
  ],
  "confirm": [

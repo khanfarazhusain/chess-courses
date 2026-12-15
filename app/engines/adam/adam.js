@@ -199,6 +199,21 @@
     const hisWeak = weakPawnSet(a, o);
     hisWeak.set.forEach(t => s3.marks.sq.push([S(t), 'weak']));
     if (hisWeak.set.size) s3.found.push(`his weak pawns: ${[...hisWeak.set].map(sqName).join(', ')}`);
+    // the full calculation system (U136, U129, U130, U131): the king alone is not a defender; the enemy king box;
+    // three piles for my pieces; the two-threats ledger
+    const myPins = pinned(a, me);
+    const realDef = (b, s, c, pins) => attackers(b, s, c, pins).filter(x => b[x].t !== 'k').length;
+    const kingOnly = [];
+    for (let s = 0; s < 64; s++) if (a[s] && a[s].c === o && a[s].t !== 'k' && a[s].t !== 'p' && attackers(a, s, o, hisPins).length && !realDef(a, s, o, hisPins)) kingOnly.push(s);
+    kingOnly.forEach(t => s3.marks.sq.push([S(t), 'target']));
+    if (kingOnly.length) s3.found.push(`held only by his king (a zero against zero target): ${kingOnly.map(t => NAME[a[t].t] + ' ' + sqName(t)).join(', ')}`);
+    const boxNow = H.kingMoves(a, o);
+    s3.found.push(`his king box: ${boxNow} free square${boxNow === 1 ? '' : 's'} from ${sqName(hk)}${boxNow <= 1 ? ' (a net is close: look at checks and at moves that take a square)' : ''}`);
+    const laterMe = [];
+    for (let s = 0; s < 64; s++) if (a[s] && a[s].c === me && a[s].t !== 'k' && !looseMe.some(x => x.sq === s)) { const at = attackers(a, s, o, hisPins).length; if (at && at >= realDef(a, s, me, myPins)) laterMe.push(s); }
+    s3.found.push(`three piles, mine: in trouble now ${looseMe.length ? looseMe.map(x => NAME[x.piece.t] + ' ' + sqName(x.sq)).join(', ') : 'none'}; in trouble later ${laterMe.length ? laterMe.map(t => NAME[a[t].t] + ' ' + sqName(t)).join(', ') : 'none'}; the rest safe`);
+    const myThreats = looseHim.length + (mateInOne(a, me) ? 1 : 0), hisThreats = looseMe.length + (hisMate ? 1 : 0);
+    s3.found.push(`threats ledger: mine ${myThreats}, his ${hisThreats}${hisMate ? ' (his is a mate: answer it first)' : myThreats >= 2 && !hisThreats ? ' (two against zero: play it)' : myThreats === hisThreats && myThreats ? ' (equal: answer his and make a new one in the same move)' : ''}`);
     loop.push(s3);
 
     /* PHASE: which room am I in? */
@@ -234,9 +249,24 @@
     const ORDER = { check: 0, capture: 1, threat: 2, safe: 3 };
     cands.sort((p, q) => ORDER[p.kind] - ORDER[q.kind] || mvv(q.x) - mvv(p.x));
     cands.forEach((c, i) => { c.order = i; });
+    // U136 (the full system, stage 5 and the quiet key rule): a quiet move does not come from a list of forcing moves,
+    // so write my own quiet candidates: a safe quiet move that touches two targets, or that shrinks his king box
+    // (U130 two targets, U124 different kinds, U120 a backwards move is normal when it hits two targets)
+    const isTarget = (b, s) => { const at = attackers(b, s, me).length, df = attackers(b, s, o).filter(x => b[x].t !== 'k').length; return at > 0 && (df === 0 || at > df); };
+    const box0 = H.kingMoves(a, o);
+    for (const c of cands) if (c.kind === 'safe') {
+      const b = c.b, t = c.x.t;
+      if (attackers(b, t, o).length > attackers(b, t, me).length || (attackers(b, t, o).length && VAL[b[t].t] > 100)) continue;   // the moved piece must stand safe
+      const hits = attacksFrom(b, t).filter(s => b[s] && b[s].c === o && b[s].t !== 'k' && isTarget(b, s));
+      const box = H.kingMoves(b, o);
+      if (hits.length >= 2) c.quietKey = `quiet move that touches two targets: ${hits.map(s => NAME[b[s].t] + ' ' + sqName(s)).join(', ')}`;
+      else if (box < box0 && box <= 1) c.quietKey = `quiet move that shrinks his king box from ${box0} to ${box}`;
+    }
+    const quietKeys = cands.filter(c => c.quietKey).slice(0, 3);
     loop.push({ step: 4, name: 'Candidates: checks, then captures, then threats, then safe moves', lessons: ['U122', 'U123', 'U025'],
       marks: { sq: [], ar: cands.filter(c => c.kind !== 'safe').map(c => [c.m.from, c.m.to, c.kind]) },
-      found: ['check', 'capture', 'threat', 'safe'].map(k => { const l = cands.filter(c => c.kind === k); return `${l.length} ${k}${l.length === 1 ? '' : k === 'safe' ? ' moves' : k === 'capture' ? 's' : k === 'check' ? 's' : 's'}${l.length && k !== 'safe' ? ': ' + l.slice(0, 8).map(c => c.m.san).join(' ') : ''}`; }) });
+      found: ['check', 'capture', 'threat', 'safe'].map(k => { const l = cands.filter(c => c.kind === k); return `${l.length} ${k}${l.length === 1 ? '' : k === 'safe' ? ' moves' : k === 'capture' ? 's' : k === 'check' ? 's' : 's'}${l.length && k !== 'safe' ? ': ' + l.slice(0, 8).map(c => c.m.san).join(' ') : ''}`; })
+        .concat(quietKeys.length ? [`my own quiet candidates, proved first: ${quietKeys.map(c => `${c.m.san} (${c.quietKey})`).join('; ')}`] : []) });
 
     /* STEP 6: calculate. Every candidate, every reply, every next move, several moves deep (iterative deepening),
        then the captures and checks until the position is quiet (adam-search.js). A move within the gate of the
@@ -246,7 +276,7 @@
     // (checks, captures, threats and one safe move; all his answers; my forcing moves only; to a quiet position)
     const course = opts.method === 'course';
     const SA = course
-      ? SEARCH.analyseCourse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci) })
+      ? SEARCH.analyseCourse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci), quiet: quietKeys.map(c => c.m.from + c.m.to + (c.m.promotion || '')) })
       : SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
     const byUci = new Map(SA.moves.map(x => [x.uci, x]));
     const fromUci = u => ({ f: sqIdx(u.slice(0, 2)), t: sqIdx(u.slice(2, 4)), promo: u[4] || null });

@@ -1630,7 +1630,24 @@
   "C12.L63": "combination",
   "C12.L64": "what-tactic",
   "C13.PRE": "course-frame",
-  "C13.L1": "targets-first"
+  "C13.L1": "targets-first",
+  "C14.PRE": "course-frame",
+  "C14.L1": "downsides",
+  "C14.L2": "opp-best",
+  "C14.L3": "common-squares",
+  "C14.L4": "calc-learn",
+  "C14.L5": "targets-first",
+  "C14.L6": "calc-learn",
+  "C14.L7": "calc-patterns",
+  "C14.L8": "targets-first",
+  "C14.L9": "targets-first",
+  "C14.L10": "calc-depth-clock",
+  "C14.L11": "spices",
+  "C14.L12": "opp-best",
+  "C14.L13": "downsides",
+  "C14.L14": "common-squares",
+  "C14.L15": "targets-first",
+  "C14.L16": "calc-loop"
  },
  "top3": {
   "C1.L1": [

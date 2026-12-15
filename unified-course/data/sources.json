@@ -83,6 +83,12 @@
    "file": "chess course 13 (not only cct).txt",
    "name": "Course 13: not only CCT",
    "chars": 5673
+  },
+  {
+   "code": "C14",
+   "file": "chess course 14 (new calculation course).txt",
+   "name": "Course 14: new calculation course",
+   "chars": 74326
   }
  ],
  "units": [
@@ -228311,6 +228317,2503 @@
       {
        "id": "C13.L1.7.0",
        "text": "  Position:  Christiansen - Karpov, Wijk aan Zee 1993. The moves 1.d4 Nf6 2.c4\n             e6 3.Nf3 b6 4.a3 Ba6 5.Qc2 Bb7 6.Nc3 c5 7.e4 cxd4 8.Nxd4 Nc6\n             9.Nxc6 Bxc6 10.Bf4 Nh5 11.Be3 Bd6 leave White with two targets:\n             the knight on h5 and the bishop on d6, neither of them defended.\n             White to move.\n  Line:      12.Qd1, and Black resigned. The queen attacks both targets from\n             d1, so Black cannot save both pieces. A search for checks and\n             captures does not produce a queen retreat to its own first square.\n  Idea:      A quiet move becomes natural once the two targets are named, and it\n             stays invisible when the search starts with forcing moves.\n  Source:    Chessgames.com game 1069116 and the chess.com article \"The Tactic\n             That Catches World Champions\"; the move order agrees in both."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.PRE",
+   "course": "C14",
+   "uid": "PRE",
+   "title": "PREAMBLE AND INDEX",
+   "line": 1,
+   "sections": [
+    {
+     "name": "BODY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.PRE.0.0",
+       "text": " CHESS COURSE 14 (NEW CALCULATION COURSE)\n This course is about chess calculation.\n The course is independent, with no link to any other course file.\n Lessons are numbered from L1 inside this file only."
+      }
+     ]
+    },
+    {
+     "name": "INDEX",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.PRE.1.0",
+       "text": "  L1 Context before candidates.................................  2026-12-14\n  L2 Loose pieces and the saving threat........................  2026-12-14\n  L3 Empty squares as targets..................................  2026-12-14\n  L4 Fixing the near miss......................................  2026-12-14\n  L5 Balanced squares near the king............................  2026-12-14\n  L6 Use the first try as information..........................  2026-12-14\n  L7 The trigger before the move...............................  2026-12-14\n  L8 Work the line from both ends..............................  2026-12-14\n  L9 The full target list......................................  2026-12-14\n  L10 How deep to calculate....................................  2026-12-14\n  L11 Pieces and mate squares together.........................  2026-12-14\n  L12 The two threats ledger...................................  2026-12-14\n  L13 Three piles: safe, now, later............................  2026-12-14\n  L14 Target sets for a perpetual check........................  2026-12-14\n  L15 Preconditions before the move list.......................  2026-12-14\n  L16 The full system: one checklist...........................  2026-12-14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L1",
+   "course": "C14",
+   "uid": "L1",
+   "title": "CONTEXT BEFORE CANDIDATE MOVES",
+   "line": 28,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L1.0.0",
+       "text": "  One video lesson on how to find brilliant moves in chess, transcript and two\n  board diagrams supplied by the user. The video gives no move order and no FEN\n  string. Each diagram shows only the pieces that matter for its point, and the\n  pieces do not agree with the narration, so no exact position could be read\n  from them. Both examples below are schematics built for this lesson."
+      },
+      {
+       "id": "C14.L1.0.1",
+       "text": "  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Example 1 is removed: with the pawn on g7 the knight check on f6 is met by\n  ...gxf6, and after 1...Kh8 the knight on f6 still hits the queen on e4, so\n  the king step does not answer the threat; 1...Qh4+ wins the knight.\n  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Example 2 is removed: after 1.Qg4 black plays 1...Rxe1 mate, because the\n  queen has left the first rank and nothing guards e1."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L1.1.0",
+       "text": "  1. WRITE THE THREAT IN ONE SENTENCE BEFORE YOU LIST A MOVE. A threat named in\n     one line is the anchor of the survey, and every later look at the position\n     is made against it."
+      },
+      {
+       "id": "C14.L1.1.1",
+       "text": "  2. A LIST BUILT FROM THE THREAT ALONE HOLDS ONLY NORMAL MOVES. If every move\n     on your list touches the attacked piece, the list is too narrow: it holds\n     the moves the threat suggested, not the moves the board allows."
+      },
+      {
+       "id": "C14.L1.1.2",
+       "text": "  3. MARK EACH PIECE AS KEEPING ITS JOB OR NOT. A piece that holds a square,\n     defends a key point or covers the king keeps its job. Such a piece is a\n     fixed point, and the move should not touch it."
+      },
+      {
+       "id": "C14.L1.1.3",
+       "text": "  4. COUNT THE PROBLEMS BEFORE YOU COUNT THE MOVES. When the survey leaves one\n     problem and every other piece stands well, the whole move goes to removing\n     that one problem."
+      },
+      {
+       "id": "C14.L1.1.4",
+       "text": "  5. COUNT ATTACKERS AGAINST DEFENDERS ON THE KEY SQUARE. A square held two\n     against two holds only while both defenders stay free and unmoved."
+      },
+      {
+       "id": "C14.L1.1.5",
+       "text": "  6. A DEFENDER THAT HOLDS TWO JOBS HOLDS ONE OF THEM. Hit that defender and\n     take the job that stands further from your own king."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L1.2.0",
+       "text": "  1. Write the opponent's next move as one sentence: which piece lands where,\n     and what it wins."
+      },
+      {
+       "id": "C14.L1.2.1",
+       "text": "  2. Walk your pieces one by one and write \"keeps\" or \"loose\" for each, with\n     one reason."
+      },
+      {
+       "id": "C14.L1.2.2",
+       "text": "  3. Write the problem list. When it holds one line, stop looking at moves of\n     the pieces that keep their job."
+      },
+      {
+       "id": "C14.L1.2.3",
+       "text": "  4. Count attackers and defenders on each square that the threat touches."
+      },
+      {
+       "id": "C14.L1.2.4",
+       "text": "  5. Add to the move list the quiet moves of the pieces marked \"keeps\": the\n     king step, the rook lift, the pawn push."
+      },
+      {
+       "id": "C14.L1.2.5",
+       "text": "  6. Check three answers for the opponent: defend the point, run with the\n     piece, or take the attacker."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L1.3.0",
+       "text": "  - Say the threat out loud in one sentence before you look at any move."
+      },
+      {
+       "id": "C14.L1.3.1",
+       "text": "  - Name the defender with two jobs. That defender is the target."
+      },
+      {
+       "id": "C14.L1.3.2",
+       "text": "  - Keep the survey short: one word and one reason per piece."
+      },
+      {
+       "id": "C14.L1.3.3",
+       "text": "  - If the move list holds only the attacked piece, start the list again from\n    the king."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L1.4.0",
+       "text": "  - When one threat hits one piece and your other pieces stand well, look at\n    the quiet moves first."
+      },
+      {
+       "id": "C14.L1.4.1",
+       "text": "  - When a piece must go to a square that two enemy pieces already cover,\n    count the defenders before you add a third attacker."
+      },
+      {
+       "id": "C14.L1.4.2",
+       "text": "  - When one defender guards two duties, hit it with the piece you would not\n    move."
+      },
+      {
+       "id": "C14.L1.4.3",
+       "text": "  - When the survey leaves two or more problems, do not use this lesson;\n    calculate the lines."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L1.5.0",
+       "text": "  The survey is a filter, not a search. It fails when the position holds a\n  forced line, because \"every piece is happy\" says nothing about a tactic that\n  wins material in two moves. It also fails when two problems stand at once:\n  then one move must meet both, and only a calculation finds it. In Example 2\n  the passive reply ...Qc6 keeps the black position together, so the win is\n  smaller than the first look suggests."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L2",
+   "course": "C14",
+   "uid": "L2",
+   "title": "LOOSE PIECES AND THE SAVING THREAT",
+   "line": 101,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L2.0.0",
+       "text": "  One video lesson on how strong players avoid blunders, transcript and one\n  board diagram supplied by the user. The video gives no FEN and no move order,\n  and the diagram leaves out most pieces, so both examples below are\n  schematics."
+      },
+      {
+       "id": "C14.L2.0.1",
+       "text": "  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Example 1 is removed: black has a forced mate that starts with 1...Ra1+, so\n  the saving move 1...Qa5 is not the point of the position."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L2.1.0",
+       "text": "  1. LIST EVERY PIECE OF YOURS THAT CAN BE TAKEN BEFORE YOU LOOK AT A MOVE. A\n     piece with one enemy attacker and no defender is on fire, and two such\n     pieces set the size of the problem."
+      },
+      {
+       "id": "C14.L2.1.1",
+       "text": "  2. WHEN TWO OF YOUR PIECES ARE ATTACKED, ONE MOVE CANNOT SAVE BOTH. Count\n     them first: you save one, and you buy the time to save the other."
+      },
+      {
+       "id": "C14.L2.1.2",
+       "text": "  3. A MOVE THAT LEAVES THE ATTACKED SQUARE AND MAKES A THREAT PAYS FOR THE\n     OTHER PIECE. Only a real threat makes the enemy answer, and that answer is\n     your free move."
+      },
+      {
+       "id": "C14.L2.1.3",
+       "text": "  4. COUNT ATTACKERS AND DEFENDERS ON THE ENEMY ENTRY SQUARE BEFORE YOU CALL A\n     BACK RANK WEAK. One attacker against one defender is not a weakness yet;\n     an entry square with no defender is."
+      },
+      {
+       "id": "C14.L2.1.4",
+       "text": "  5. AN UNDEFENDED ENEMY PIECE IS THE TARGET FOR YOUR SAVING MOVE. If the enemy\n     queen must answer, it cannot take your other piece."
+      },
+      {
+       "id": "C14.L2.1.5",
+       "text": "  6. A SAVING MOVE THAT ALSO THREATENS MATE ENDS THE POSITION AT ONCE. Save and\n     threaten in one move, and the enemy never gets the free move that takes\n     the second piece."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L2.2.0",
+       "text": "  1. Write down each of your pieces that an enemy piece attacks, and mark\n     whether that piece has a defender."
+      },
+      {
+       "id": "C14.L2.2.1",
+       "text": "  2. Write down the enemy squares held by one attacker against one defender,\n     and the enemy squares with no defender at all."
+      },
+      {
+       "id": "C14.L2.2.2",
+       "text": "  3. Mark the enemy pieces with no defender that stand on a line your queen or\n     your rook can reach."
+      },
+      {
+       "id": "C14.L2.2.3",
+       "text": "  4. Look for one move that leaves the attacked square and hits a marked point."
+      },
+      {
+       "id": "C14.L2.2.4",
+       "text": "  5. Test the enemy's three answers to the threat: block the line, capture the\n     piece that makes the threat, or guard the point. If the enemy has a free\n     move that does none of these, the threat is not real."
+      },
+      {
+       "id": "C14.L2.2.5",
+       "text": "  6. Save the second piece on your next move, while the enemy is busy."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L2.3.0",
+       "text": "  - Count your loose pieces before you count candidate moves."
+      },
+      {
+       "id": "C14.L2.3.1",
+       "text": "  - A saving move with no threat is half a move: the enemy gets a free move too."
+      },
+      {
+       "id": "C14.L2.3.2",
+       "text": "  - Look at the enemy entry square on the back rank before you look at checks."
+      },
+      {
+       "id": "C14.L2.3.3",
+       "text": "  - Say out loud which piece you save and which one you leave."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L2.4.0",
+       "text": "  - When two of your pieces are attacked and no single move guards both, look\n    for the saving move that also makes a threat."
+      },
+      {
+       "id": "C14.L2.4.1",
+       "text": "  - When the enemy back rank shows a square with no defender, look for a saving\n    move that lands on that rank."
+      },
+      {
+       "id": "C14.L2.4.2",
+       "text": "  - When an enemy piece stands with no defender, aim your saving move at it."
+      },
+      {
+       "id": "C14.L2.4.3",
+       "text": "  - When every saving move you find is quiet, calculate: the position may need\n    a defensive move instead."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L2.5.0",
+       "text": "  The method fails when the enemy has a forcing move that ignores your threat.\n  A check or a capture that comes first makes your threat weightless, and the\n  second piece falls. It also fails when your own king is open: with an unsafe\n  king the saving move is a king move, not a threat."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the saving move that mates",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L2.6.0",
+       "text": "  Position:  White: king g1, queen b6, rook a3, pawns f2 g2 h2. Black: king\n             g8, rook c7, queen d7, pawns f7 g7 h7. Black to move. The white\n             queen attacks the rook on c7, and white has no defender on the\n             first rank.\n  Line:      1...Rc1 mate. The rook leaves the attacked square and lands on the\n             first rank, where the king on g1 is held in by its own pawns on\n             f2, g2 and h2.\n  Idea:      A saving move that also mates ends the position at once, so the\n             second piece never needs a rescue.\n  Source:    schematic, built for this lesson from the video's point about the\n             back rank."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L3",
+   "course": "C14",
+   "uid": "L3",
+   "title": "EMPTY SQUARES AS TARGETS",
+   "line": 178,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L3.0.0",
+       "text": "  One video lesson on solving complex tactics, transcript and one board diagram\n  supplied by the user. The video gives no FEN. The diagram does not agree with\n  the narration (the queen stands on f6, and 1.Qc8+ cannot be played from f6),\n  so both examples below are schematics built for this lesson."
+      },
+      {
+       "id": "C14.L3.0.1",
+       "text": "  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Example 1 is removed: the white king on g1 is in check from the rook on d1,\n  so the position is illegal with white to move, and a queen check on d8 can\n  always be met by ...Rxd8 down the same file. Example 2 was confirmed:\n  1.Qf1+ wins the queen (about +5)."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L3.1.0",
+       "text": "  1. USE A SHORT TARGET LIST BEFORE YOU MAKE A CHECK LIST. In a complex\n     position the checks are too many to test, and a check that hits no target\n     only wastes the tempo."
+      },
+      {
+       "id": "C14.L3.1.1",
+       "text": "  2. TREAT AN EMPTY SQUARE AS A TARGET OF ITS OWN. A square where your queen\n     checks the king and hits a loose piece is worth as much as the piece, so\n     put it on the list."
+      },
+      {
+       "id": "C14.L3.1.2",
+       "text": "  3. BUILD THE LIST FROM TWO THINGS ONLY: THE LOOSE ENEMY PIECE AND THE ENEMY\n     KING. Squares that touch only one of the two are not on the list."
+      },
+      {
+       "id": "C14.L3.1.3",
+       "text": "  4. EVERY ENEMY ANSWER TO A CHECK MUST COME FROM THE SAME SHORT LIST. A check\n     that lands on a target square gives you the tempo for the next step, and\n     the enemy cannot guard the target in the same move."
+      },
+      {
+       "id": "C14.L3.1.4",
+       "text": "  5. WHEN YOUR PIECE IS PINNED AND ATTACKED, LOOK FOR A CHECK ON THE PIN LINE.\n     A check that puts a piece on the pin line frees the pinned piece, and the\n     pinned piece then takes a big target."
+      },
+      {
+       "id": "C14.L3.1.5",
+       "text": "  6. COUNT THE KING'S SQUARES BEFORE YOU COUNT THE FORK SQUARES. A check that\n     leaves the king five squares buys nothing; take the check that cuts most\n     of them."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L3.2.0",
+       "text": "  1. Mark each enemy piece that has no defender."
+      },
+      {
+       "id": "C14.L3.2.1",
+       "text": "  2. Write the square of the enemy king."
+      },
+      {
+       "id": "C14.L3.2.2",
+       "text": "  3. For each unguarded piece, write every empty square where your queen would\n     both check the king and hit that piece."
+      },
+      {
+       "id": "C14.L3.2.3",
+       "text": "  4. Cross out every square you cannot reach with a check in one move."
+      },
+      {
+       "id": "C14.L3.2.4",
+       "text": "  5. Play the first check, write the king's new square, and run the same list\n     again from the new king square."
+      },
+      {
+       "id": "C14.L3.2.5",
+       "text": "  6. When one of your pieces is pinned and attacked, test the squares on the\n     pin line first, before any retreat."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L3.3.0",
+       "text": "  - Keep the list short: a square that does not check the king is not on it."
+      },
+      {
+       "id": "C14.L3.3.1",
+       "text": "  - Say the two needs out loud: check, and hits the loose piece."
+      },
+      {
+       "id": "C14.L3.3.2",
+       "text": "  - Write the squares on paper or point at them; do not hold them in your head."
+      },
+      {
+       "id": "C14.L3.3.3",
+       "text": "  - When the list is empty, the piece is not a target; look for another one."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L3.4.0",
+       "text": "  - When a loose enemy piece and the enemy king stand on reachable lines, list\n    the fork squares before you look at any check."
+      },
+      {
+       "id": "C14.L3.4.1",
+       "text": "  - When your queen has no useful check, move her one step nearer a listed\n    square and say which square that is."
+      },
+      {
+       "id": "C14.L3.4.2",
+       "text": "  - When one of your pieces is pinned and attacked, test the pin line for a\n    check that frees it."
+      },
+      {
+       "id": "C14.L3.4.3",
+       "text": "  - When the king has many escape squares, take the check that cuts the most\n    of them."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L3.5.0",
+       "text": "  The list fails when the enemy has no loose piece, because there is then no\n  target to build it from. It also fails when the enemy can answer the check by\n  taking the checking piece. In Example 1 the first check works only because\n  the black pawn on g7 blocks one escape square; take that pawn away and the\n  king steps out, and the fork is gone."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the check that frees the pinned piece",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L3.6.0",
+       "text": "  Position:  White: king g1, queen b5, bishop e1, pawns g2 h2. Black: king f6,\n             queen h4, rook d1, pawns g7 h6. White to move. The rook on d1\n             attacks the bishop, which is pinned on the first rank, so the\n             bishop cannot take the black queen on h4.\n  Line:      1.Qf1+ check on the f file. The queen now stands on the pin line\n             between the bishop and the king, so the bishop is free. Black must\n             answer the check with the king or with 1...Qf4, and either way\n             2.Bxh4 wins the black queen.\n  Idea:      A check on the pin line changes the job of the pinned piece, and\n             the piece set free takes the big target.\n  Source:    schematic, built for this lesson from the video's point about the\n             check on f1."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L4",
+   "course": "C14",
+   "uid": "L4",
+   "title": "FIXING THE NEAR MISS",
+   "line": 259,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L4.0.0",
+       "text": "  One video lesson on the most common calculation mistake, transcript and one\n  board diagram supplied by the user. The diagram holds only the pieces that\n  matter, and a test of that position shows escapes the narration does not\n  allow, so both examples below are schematics. Every move in both lines was\n  checked against a chess library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L4.1.0",
+       "text": "  1. A CANDIDATE THAT ALMOST WORKS IS NOT A DEAD CANDIDATE. Write down the one\n     square or the one piece where it breaks, and make that point the next\n     target."
+      },
+      {
+       "id": "C14.L4.1.1",
+       "text": "  2. NAME THE FAILURE POINT BEFORE YOU NAME A NEW MOVE. A net of squares fails\n     on one point at a time, and the name of the point is the whole answer."
+      },
+      {
+       "id": "C14.L4.1.2",
+       "text": "  3. FIX THE FAILURE POINT WITH A MOVE THAT ALSO MAKES A SECOND THREAT. A quiet\n     fix gives the enemy one free move, and the net slips away."
+      },
+      {
+       "id": "C14.L4.1.3",
+       "text": "  4. COUNT THE GUARDS BEFORE YOU COUNT THE FLIGHT SQUARES. Two guards and one\n     move to hit them means the idea waits; one guard and one hit means the net\n     closes."
+      },
+      {
+       "id": "C14.L4.1.4",
+       "text": "  5. COUNT TWO KINDS OF COVERED SQUARE: HELD BY A PIECE, AND REFUSED BECAUSE A\n     PIECE THERE WOULD BE FORKED. Both stop the enemy piece, and both belong on\n     the same list."
+      },
+      {
+       "id": "C14.L4.1.5",
+       "text": "  6. RUN THE SAME COUNT AT THE NEXT RUNG. After the enemy answers, the position\n     is new; repeat the square count before you repeat the idea."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L4.2.0",
+       "text": "  1. Play the candidate out in your head to the point where it stops working."
+      },
+      {
+       "id": "C14.L4.2.1",
+       "text": "  2. Write the failure point as one square or one piece."
+      },
+      {
+       "id": "C14.L4.2.2",
+       "text": "  3. Ask what move hits that point and makes a second threat at the same time."
+      },
+      {
+       "id": "C14.L4.2.3",
+       "text": "  4. Count the guards on the failure point; if there are two and you can hit\n     only one, park the idea and look at another move."
+      },
+      {
+       "id": "C14.L4.2.4",
+       "text": "  5. When the guard falls, count the flight squares again from the new position."
+      },
+      {
+       "id": "C14.L4.2.5",
+       "text": "  6. Write down why the idea failed, so the next try starts from a fact."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L4.3.0",
+       "text": "  - Say the failure point out loud: \"the rook on f8\", not \"it just fails\"."
+      },
+      {
+       "id": "C14.L4.3.1",
+       "text": "  - A fix without a threat is one move behind: the enemy answers it for free."
+      },
+      {
+       "id": "C14.L4.3.2",
+       "text": "  - Keep the near-miss on the list; a parked idea comes back in most games."
+      },
+      {
+       "id": "C14.L4.3.3",
+       "text": "  - Count guards, not attackers: the second guard is the one you forget."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L4.4.0",
+       "text": "  - When a candidate works except for one square, look for a move that hits\n    that square and gives check at the same time."
+      },
+      {
+       "id": "C14.L4.4.1",
+       "text": "  - When two enemy pieces guard the entry square, park the idea and improve a\n    piece first."
+      },
+      {
+       "id": "C14.L4.4.2",
+       "text": "  - When the enemy piece has one flight square, aim the second threat at the\n    piece, not at the square."
+      },
+      {
+       "id": "C14.L4.4.3",
+       "text": "  - When the net closes on the first try, count the squares once more before\n    you play, to be sure no flight square was missed."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L4.5.0",
+       "text": "  The method fails when the failure point cannot be repaired in one move, and\n  the second try then only loses time. Example 2 shows that case: two guards\n  hold the entry square, and each hit on one guard leaves the other. It also\n  fails when the enemy has a check of its own, because a threat that comes\n  second never gets played."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the guard that can be hit",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L4.6.0",
+       "text": "  Position:  White: king g1, queen b3, rook e1, pawns f2 g2 h2. Black: king h8,\n             rook f8, pawns f7 g7 h7. White to move. The black king is boxed in\n             by its own pawns, and the rook on f8 holds the eighth rank.\n  Line:      1.Re8? Rxe8, and the idea stops at the guard. 1.Qxf7! hits the\n             guard itself and takes the pawn. If 1...Rxf7, then 2.Re8+ Rf8\n             3.Rxf8 mate. If the rook leaves the eighth rank, white is a pawn\n             up and the rook is shut out.\n  Idea:      The near miss named its own failure point, and the second try\n             attacked that point with a second threat.\n  Source:    schematic, built for this lesson; every move in the line checked\n             against a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - two guards, no repair",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L4.7.0",
+       "text": "  Position:  White: king g1, queen b3, rook e1, pawns f2 g2 h2. Black: king h8,\n             queen d8, rook f8, pawns f7 g7 h7. White to move. Two black pieces\n             guard the eighth rank.\n  Line:      1.Qxf7+ Rxf7 and now 2.Re8+ Qxe8. The pawn falls, the entry square\n             does not, and black keeps the game.\n  Idea:      Count the guards first. One hit against two guards buys a pawn and\n             nothing more, so the net must wait for another move.\n  Source:    schematic, built for this lesson; every move in the line checked\n             against a chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L5",
+   "course": "C14",
+   "uid": "L5",
+   "title": "BALANCED SQUARES NEAR THE KING",
+   "line": 342,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L5.0.0",
+       "text": "  One video lesson on finding targets, transcript and one board diagram of the\n  game supplied by the user. The diagram is the game position and the numbers\n  in the narration match it: h2 has one attacker and one defender, f1 has two\n  of each. All pieces of the diagram are set up exactly, and every move below\n  was checked against a chess library. No move order beyond the shown line is\n  claimed."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L5.1.0",
+       "text": "  1. PUT THE SQUARES NEXT TO THE ENEMY KING ON THE TARGET LIST WITH THEIR\n     COUNTS. Write each square with two numbers: the attackers and the\n     defenders. The squares where the two numbers are equal are the ones most\n     players never look at."
+      },
+      {
+       "id": "C14.L5.1.1",
+       "text": "  2. A BALANCED SQUARE IS NOT A SAFE SQUARE. The attacker can take, and the\n     defender must come onto the square; after that the square holds a real\n     piece, and a real piece can be attacked."
+      },
+      {
+       "id": "C14.L5.1.2",
+       "text": "  3. COUNT BEFORE YOU JUDGE: ONE AGAINST ONE, TWO AGAINST TWO. One against two\n     is not a target, and three against two is a weakness you take at once."
+      },
+      {
+       "id": "C14.L5.1.3",
+       "text": "  4. HIT A BALANCED SQUARE WITH A CHECK WHEN YOU CAN. A check takes the enemy's\n     free move away, so the fork inside the check does two jobs at one time."
+      },
+      {
+       "id": "C14.L5.1.4",
+       "text": "  5. COUNT THE SQUARE AGAIN WHEN THE PIECE ARRIVES. One defender and one\n     attacker on the new piece means deflect the defender; no defender at all\n     means take the piece."
+      },
+      {
+       "id": "C14.L5.1.5",
+       "text": "  6. A SQUARE WITH NO DEFENDER IS A TARGET AT ONCE. Do not wait for a count to\n     balance; an unprotected piece is the plainest target on the board."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L5.2.0",
+       "text": "  1. Write each square next to the enemy king with its two numbers."
+      },
+      {
+       "id": "C14.L5.2.1",
+       "text": "  2. Mark the squares where the numbers are equal."
+      },
+      {
+       "id": "C14.L5.2.2",
+       "text": "  3. Look for one move that hits a marked square and gives check."
+      },
+      {
+       "id": "C14.L5.2.3",
+       "text": "  4. Play it in your head, then count the square again after the enemy answer."
+      },
+      {
+       "id": "C14.L5.2.4",
+       "text": "  5. If the piece that arrived has one defender, look for a check that moves\n     that defender away; if it has none, take it."
+      },
+      {
+       "id": "C14.L5.2.5",
+       "text": "  6. Write the square on the list for the next position, because the same shape\n     comes back."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L5.3.0",
+       "text": "  - Count the king as a defender of the squares next to it."
+      },
+      {
+       "id": "C14.L5.3.1",
+       "text": "  - Say the count as a fraction: one one, two two."
+      },
+      {
+       "id": "C14.L5.3.2",
+       "text": "  - Put the target list before the candidate list, every time."
+      },
+      {
+       "id": "C14.L5.3.3",
+       "text": "  - A square with more attackers than defenders needs no trick."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L5.4.0",
+       "text": "  - When a square next to the enemy king shows the same number of attackers and\n    defenders, look for a check that lands on it."
+      },
+      {
+       "id": "C14.L5.4.1",
+       "text": "  - When your rook can reach the square with check and fork a piece, play it\n    before you calculate anything else."
+      },
+      {
+       "id": "C14.L5.4.2",
+       "text": "  - When the enemy piece has one defender, look for a check that pulls that\n    defender away."
+      },
+      {
+       "id": "C14.L5.4.3",
+       "text": "  - When the enemy has two guards on the square, park the square and play a\n    move that adds a third attacker."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L5.5.0",
+       "text": "  The method fails when the enemy can answer the check with the king and keep\n  the guard, because the piece on the square then never becomes loose. It also\n  fails when the attacker is a piece you cannot spare: a deflection that costs a\n  rook gains a queen only when the exchange is fair or better."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the square with two and two",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L5.6.0",
+       "text": "  Position:  White: king g1, queen d1, bishops e3 and e4, rook b3, pawns d4,\n             g2, g5, h6. Black: king g8, queen a6, bishop d6, knight b4, rook\n             f8, pawns a7, b7, e6, h7. Black to move. The square f1 has two\n             black attackers, the rook f8 and the queen a6, and two white\n             defenders, the queen d1 and the king g1.\n  Line:      1...Rf1+ uses the square. The rook forks the queen on d1, and\n             2.Qxf1 is the only legal white move, because every king square is\n             covered. The white queen now stands on f1 with one attacker, the\n             queen a6, and one defender, the king g1.\n  Idea:      A square with an even count is a target: the attacker forces the\n             defender onto the square, and the square turns into a piece.\n  Engine:    Stockfish 19 gives 1...Rf1+ 0.00, so the line wins the material\n             back to equality; it is not a win.\n  Source:    position from the diagram supplied by the user; the count of f1\n             and h2 checked with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - the defender of the new piece",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L5.7.0",
+       "text": "  Position:  The same position after 1...Rf1+ 2.Qxf1, black to move. The white\n             queen on f1 has one attacker, the queen a6, and one defender, the\n             king g1.\n  Line:      3...Bh2+ takes the only defender off the square. If 4.Kxh2, then\n             5.Qxf1 and the queen falls with no defender left. If 4.Kf2, then\n             5.Qxf1+ trades the rook for the queen. If 4.Kh1, the queen on f1\n             is again undefended.\n  Idea:      Count the same square a second time. One attacker against one\n             defender invites a deflection; no defender invites a free capture.\n  Source:    reused from Example 1, same position; moves checked against a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L6",
+   "course": "C14",
+   "uid": "L6",
+   "title": "USE THE FIRST TRY AS INFORMATION",
+   "line": 433,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L6.0.0",
+       "text": "  One video lesson on calculation and move order, transcript and one board\n  diagram supplied by the user. The diagram is set up with all of its pieces\n  and the lines were checked against a chess library. One point of the video is\n  not reproduced by the diagram: there, 1.Rf8+ first and 1.Ng6+ first reach the\n  same mate, so the diagram does not prove that one order is needed. The mating\n  pattern itself holds and is used below."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L6.1.0",
+       "text": "  1. USE THE FIRST CANDIDATE AS INFORMATION, NOT AS A PROMISE. When it nearly\n     works, the exact reason it fails names the job the position needs."
+      },
+      {
+       "id": "C14.L6.1.1",
+       "text": "  2. ASK \"COULD THIS HAVE BEEN DONE EARLIER?\" BEFORE YOU FORCE THE LINE. The\n     answer is often a move on the first turn, before the enemy commits."
+      },
+      {
+       "id": "C14.L6.1.2",
+       "text": "  3. WHEN ONE PIECE IS THE ONLY OBSTACLE, FORCE IT TO GIVE UP ONE JOB. A piece\n     cannot hold two duties at one time, so make it choose and then use the\n     other line."
+      },
+      {
+       "id": "C14.L6.1.3",
+       "text": "  4. COUNT THE KING SQUARES FIRST. A king with every square held needs only one\n     check, so every move in the line must be a check."
+      },
+      {
+       "id": "C14.L6.1.4",
+       "text": "  5. ORDER THE CHECKS FROM THE OUTSIDE IN. The check that removes the blocker\n     comes first; the check that mates comes last."
+      },
+      {
+       "id": "C14.L6.1.5",
+       "text": "  6. KEEP THE FACTS A FAILED TRY GAVE YOU. An open file, a committed defender\n     and a frozen king stay true, even when the move itself was wrong."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L6.2.0",
+       "text": "  1. Play the first candidate to the point where it stops working, and write\n     that point down."
+      },
+      {
+       "id": "C14.L6.2.1",
+       "text": "  2. Ask what the position needed there, in one sentence: an open file, a\n     committed defender, a free bishop."
+      },
+      {
+       "id": "C14.L6.2.2",
+       "text": "  3. Ask whether an earlier move could give you that thing for free."
+      },
+      {
+       "id": "C14.L6.2.3",
+       "text": "  4. Count the enemy king squares; if all are held, keep every move a check."
+      },
+      {
+       "id": "C14.L6.2.4",
+       "text": "  5. Order the checks so that the one that clears the blocker comes first."
+      },
+      {
+       "id": "C14.L6.2.5",
+       "text": "  6. Check the enemy's two answers: the king move and the capture, and run the\n     same pattern in both."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L6.3.0",
+       "text": "  - Say why the first try failed before you look at another move."
+      },
+      {
+       "id": "C14.L6.3.1",
+       "text": "  - Count the checks in the line; a quiet move in a mating net wastes a turn."
+      },
+      {
+       "id": "C14.L6.3.2",
+       "text": "  - When a defender takes a piece, ask what it can no longer defend."
+      },
+      {
+       "id": "C14.L6.3.3",
+       "text": "  - Keep the failed line on paper; the facts come back in the next position."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L6.4.0",
+       "text": "  - When a candidate fails on one piece, look for the move that makes that\n     piece move first."
+      },
+      {
+       "id": "C14.L6.4.1",
+       "text": "  - When the enemy king is frozen, look only at checks, and order them from the\n     outside in."
+      },
+      {
+       "id": "C14.L6.4.2",
+       "text": "  - When a defender must choose between two jobs, force the choice with a\n     check."
+      },
+      {
+       "id": "C14.L6.4.3",
+       "text": "  - When a try fails, write the fact it gave you, then start the search again\n     from the first move."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L6.5.0",
+       "text": "  The method fails when the first candidate is wrong in its idea and not in its\n  order, because a better order then saves nothing. It also fails when time is\n  short: a line that needs three exact checks is not a line to play without the\n  count of the king squares behind it."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the king steps away",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L6.6.0",
+       "text": "  Position:  White: king d1, rooks f3 and h1, knight e5, bishop g2, pawns b5,\n             g4, h5. Black: king h8, rooks a2 and c2, bishop c5, knight d4,\n             pawns b6, g7, h7. White to move. The black king is held by its own\n             pawns on g7 and h7, and the white rook on f3 blocks the bishop\n             from d5.\n  Line:      1.Rf8+ Bxf8 2.Ng6+ Kg8 3.Bd5+ Ne6 4.Bxe6 mate. The rook gives\n             itself on f8, and the bishop on f8 can no longer go to d5.\n             The order matters: 1.Ng6+ first loses to 1...hxg6, and the king then\n             reaches h7.\n  Idea:      One check opens the file, the next one clears the blocker, and the\n             bishop gives mate on e6.\n  Source:    position from the diagram supplied by the user; every move checked\n             against a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - the pawn takes the knight",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L6.7.0",
+       "text": "  Position:  The same position as Example 1, white to move, after 1.Rf8+ Bxf8\n             2.Ng6+. Black has a second answer to the knight check.\n  Line:      2...hxg6 3.hxg6+ Kg8 4.Bd5+ Ne6 5.Bxe6 mate. The h file opens on\n             the way, and the king still has no square.\n  Idea:      Both enemy answers run into the same pattern, but only after the\n             rook goes first. The order of the two checks is the lesson.\n  Source:    reused from Example 1, same position; every move checked against a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L7",
+   "course": "C14",
+   "uid": "L7",
+   "title": "THE TRIGGER BEFORE THE MOVE",
+   "line": 517,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L7.0.0",
+       "text": "  One video lesson on why players do not improve, transcript and two board\n  diagrams supplied by the user. Both diagrams are turned or incomplete, and the\n  moves of the video cannot be played on them, so both examples below are\n  schematics. The moves and the counts were checked with a chess library."
+      },
+      {
+       "id": "C14.L7.0.1",
+       "text": "  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Examples 1 and 2 are removed: the black rook on a8 stands on the open\n  a-file in front of the white queen on a1, so 1.Qxa8+ wins a whole rook at\n  once, and 1.Qd1 is not among the good moves."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L7.1.0",
+       "text": "  1. A MOVE YOU UNDERSTAND IS NOT A MOVE YOU WILL FIND. Study each tactic twice:\n     why it works, and which observation on the board starts the search."
+      },
+      {
+       "id": "C14.L7.1.1",
+       "text": "  2. START FROM THE STATIC FEATURES, NOT FROM MOVES. List the pieces with no\n     defender, the squares with no defender, and the colour of each bishop."
+      },
+      {
+       "id": "C14.L7.1.2",
+       "text": "  3. THE TRIGGER MUST BE CHEAP. One look at the board gives it: a bishop with no\n     rival on its colour, a rook with no defender, a knight on a bare square."
+      },
+      {
+       "id": "C14.L7.1.3",
+       "text": "  4. SPEND THE TIME ONLY AFTER A REASON ARRIVES. \"This move makes two threats\"\n     is reason enough to buy one more minute of calculation."
+      },
+      {
+       "id": "C14.L7.1.4",
+       "text": "  5. CHAIN THE OBSERVATIONS WITH NO JUMP: two loose targets, then one move that\n     hits both, then the calculation."
+      },
+      {
+       "id": "C14.L7.1.5",
+       "text": "  6. A MOVE THAT GOES BACKWARDS IS NORMAL WHEN IT HITS TWO TARGETS. A queen\n     that returns to its own first rank looks wrong and wins a piece."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L7.2.0",
+       "text": "  1. Write the static features before any move: loose pieces on both sides, bare\n     squares, the colour of each bishop."
+      },
+      {
+       "id": "C14.L7.2.1",
+       "text": "  2. Name the enemy pieces with no defender and the ones with no good square."
+      },
+      {
+       "id": "C14.L7.2.2",
+       "text": "  3. Ask for one move that hits two of them at the same time."
+      },
+      {
+       "id": "C14.L7.2.3",
+       "text": "  4. Calculate only now, and count the enemy answers that save both pieces."
+      },
+      {
+       "id": "C14.L7.2.4",
+       "text": "  5. When the enemy can save both, go back to step 1 with the next feature."
+      },
+      {
+       "id": "C14.L7.2.5",
+       "text": "  6. Write the trigger in one line, so the same shape comes back in your next\n     game."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L7.3.0",
+       "text": "  - The trigger is one sentence; the calculation comes after it."
+      },
+      {
+       "id": "C14.L7.3.1",
+       "text": "  - Understanding an answer afterwards is not the same as finding it."
+      },
+      {
+       "id": "C14.L7.3.2",
+       "text": "  - Write triggers in your notebook, not moves."
+      },
+      {
+       "id": "C14.L7.3.3",
+       "text": "  - A piece with no defender is a target before it is anything else."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L7.4.0",
+       "text": "  - When two enemy pieces stand with no defender, look for one move that hits\n    both before you look at checks."
+      },
+      {
+       "id": "C14.L7.4.1",
+       "text": "  - When your queen has a choice of direction, test the square that touches the\n    most loose pieces, even if it is behind your own line."
+      },
+      {
+       "id": "C14.L7.4.2",
+       "text": "  - When one side owns the only bishop of a colour, treat that bishop as the main\n    attacker and look for the squares of that colour near the enemy king."
+      },
+      {
+       "id": "C14.L7.4.3",
+       "text": "  - When nothing looks loose, count the defenders again before you move."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L7.5.0",
+       "text": "  The method fails when the list of features is empty, because there is then\n  nothing to start from and only a calculation can help. It also fails when your\n  own king is not safe: two loose enemy pieces mean nothing if you are mated in\n  one."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L8",
+   "course": "C14",
+   "uid": "L8",
+   "title": "WORK THE LINE FROM BOTH ENDS",
+   "line": 575,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L8.0.0",
+       "text": "  One video lesson on guessing the best move, transcript and one board diagram\n  supplied by the user. The diagram is turned, with the ranks running the wrong\n  way, and the moves of the video cannot be played on it, so both examples are\n  schematics. The counts and the moves were checked with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L8.1.0",
+       "text": "  1. NAME THE LIKELY END OF THE LINE BEFORE THE CANDIDATE MOVES. A tactic ends\n     in mate or in a won piece, so start at the end and work back to the start."
+      },
+      {
+       "id": "C14.L8.1.1",
+       "text": "  2. A TARGET IS A PIECE WITH AS MANY ATTACKERS AS DEFENDERS. Add one attacker,\n     or take one defender away, and the piece is yours."
+      },
+      {
+       "id": "C14.L8.1.2",
+       "text": "  3. COUNT ATTACKERS AND DEFENDERS ON THE SAME SQUARE AND WRITE THE PAIR. A\n     piece with zero on both sides is the plainest target on the board."
+      },
+      {
+       "id": "C14.L8.1.3",
+       "text": "  4. DO NOT COUNT A DEFENDER THAT CAN BE TAKEN ON THE NEXT MOVE. A piece held\n     only by a piece you can win stays loose in your count."
+      },
+      {
+       "id": "C14.L8.1.4",
+       "text": "  5. WHEN TWO CANDIDATE MOVES LOOK EQUAL, TAKE THE ONE WITH MORE CONTACT WITH A\n     TARGET. A check that also looks at the enemy queen touches more end points."
+      },
+      {
+       "id": "C14.L8.1.5",
+       "text": "  6. COUNT THE TARGETS AGAIN AFTER EVERY MOVE. Each capture changes the count,\n     and the new count is the filter for the next candidate."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L8.2.0",
+       "text": "  1. Write the two or three pieces that a winning line would end with."
+      },
+      {
+       "id": "C14.L8.2.1",
+       "text": "  2. Count attackers and defenders for each of them and write the pair."
+      },
+      {
+       "id": "C14.L8.2.2",
+       "text": "  3. Cross out any defender that can be taken on the coming move."
+      },
+      {
+       "id": "C14.L8.2.3",
+       "text": "  4. Name the squares from which a new attacker would hit a target."
+      },
+      {
+       "id": "C14.L8.2.4",
+       "text": "  5. Play the move that takes the loose piece, and count the targets again."
+      },
+      {
+       "id": "C14.L8.2.5",
+       "text": "  6. At each fork in the line, keep the move that touches the most targets."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L8.3.0",
+       "text": "  - Write the target list first, before any candidate move."
+      },
+      {
+       "id": "C14.L8.3.1",
+       "text": "  - Count the value of the exchange: a bishop for a rook is a win."
+      },
+      {
+       "id": "C14.L8.3.2",
+       "text": "  - A piece held only by a piece you can win is loose, not safe."
+      },
+      {
+       "id": "C14.L8.3.3",
+       "text": "  - Ask \"which end point does this move get nearer to?\" at every fork."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L8.4.0",
+       "text": "  - When a piece counts zero attackers and zero defenders, take it before you\n    calculate anything else."
+      },
+      {
+       "id": "C14.L8.4.1",
+       "text": "  - When a defender can be taken next move, recount the piece it defends before\n    you trust it."
+      },
+      {
+       "id": "C14.L8.4.2",
+       "text": "  - When two checks are equal in value, take the one that also touches a loose\n    enemy piece."
+      },
+      {
+       "id": "C14.L8.4.3",
+       "text": "  - When the line stops making progress, count the targets again and look for\n    the square that reaches two of them."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L8.5.0",
+       "text": "  The method fails when the end of the line is not a piece at all, because a\n  mating net or a draw has no loose piece to count. It also fails when the count\n  is wrong: a defender you forget, such as a king or a pawn, turns a winning\n  capture into a loss."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the piece held by nothing",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L8.6.0",
+       "text": "  Position:  White: king g1, rook e1, knight e2, pawns f2, h2. Black: king g8,\n             bishop b4, rook b8, pawns f7, g7, h7. Black to move. The rook on e1\n             has one black attacker, the bishop b4, and no defender at all.\n  Line:      1...Bxe1 wins a rook for a bishop. Nothing on the white side\n             recaptures on e1, because the knight on e2 does not cover that\n             square and the king on g1 cannot reach it.\n  Idea:      A piece with no defender is the end point of the line, and the\n             count on the square shows it before any calculation.\n  Source:    schematic, built for this lesson; the counts and the move checked\n             with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - the count after the capture",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L8.7.0",
+       "text": "  Position:  The same position after 1...Bxe1, white to move. The rook on e1 was\n             the only defender of the knight on e2.\n  Line:      Black counts the knight on e2 again: no attacker and one defender\n             before, no attacker and no defender now. White has to spend a move\n             on the knight, and the legal ones are Nc3, Nc1, Nd4, Nf4 and Ng3.\n  Idea:      Take the piece, then count again. A defender that leaves the board\n             changes the target list for the next move.\n  Source:    reused from Example 1, same position; the replies checked with a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L9",
+   "course": "C14",
+   "uid": "L9",
+   "title": "THE FULL TARGET LIST",
+   "line": 651,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L9.0.0",
+       "text": "  One video lesson on how strong players calculate, transcript and one board\n  diagram supplied by the user. The diagram is turned, with the files running\n  the wrong way, and the moves of the game cannot be played on it, so both\n  examples are schematics. The counts and the moves were checked with a chess\n  library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L9.1.0",
+       "text": "  1. LIST EVERY HANGING PIECE BEFORE YOU MOVE. A piece with more attackers than\n     defenders is on fire, and you must see all of them before you choose."
+      },
+      {
+       "id": "C14.L9.1.1",
+       "text": "  2. THEN LIST THE PIECES UNDER POTENTIAL THREAT. A piece held once, with a\n     second enemy attacker one move away, is barely holding and belongs on the\n     list too."
+      },
+      {
+       "id": "C14.L9.1.2",
+       "text": "  3. THEN LIST THE SQUARES. A square with one attacker and one defender can be\n     the real target when a mate sits behind it, and a piece that must hold that\n     square is not a real attacker of anything else."
+      },
+      {
+       "id": "C14.L9.1.3",
+       "text": "  4. A PIECE WITH TWO JOBS CANNOT DO BOTH. Take it off one square and the count\n     changes on both squares, so count with the job list, not the piece list."
+      },
+      {
+       "id": "C14.L9.1.4",
+       "text": "  5. ORDER THE MOVES SO THAT THE ENEMY CAPTURE GIVES NO CHECK. A capture with\n     check buys the enemy a free tempo, and the mate then arrives too late."
+      },
+      {
+       "id": "C14.L9.1.5",
+       "text": "  6. COUNT AGAIN AFTER EVERY EXCHANGE. Each pair of traded pieces changes which\n     enemy pieces are loose, and the next move is chosen from the new list."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L9.2.0",
+       "text": "  1. Mark each piece with more attackers than defenders."
+      },
+      {
+       "id": "C14.L9.2.1",
+       "text": "  2. Mark each piece held once that you can attack a second time."
+      },
+      {
+       "id": "C14.L9.2.2",
+       "text": "  3. Mark each square with one attacker and one defender, and look behind it for\n     a mate or a fork."
+      },
+      {
+       "id": "C14.L9.2.3",
+       "text": "  4. Write which enemy piece holds two jobs, and which square it must keep."
+      },
+      {
+       "id": "C14.L9.2.4",
+       "text": "  5. Choose the move that wins on the marked points and keeps the enemy capture\n     free of check."
+      },
+      {
+       "id": "C14.L9.2.5",
+       "text": "  6. Count the list again after each exchange, then choose the next move."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L9.3.0",
+       "text": "  - Count the enemy's loose pieces and your own in the same pass."
+      },
+      {
+       "id": "C14.L9.3.1",
+       "text": "  - A square can be a target even when no piece stands on it yet."
+      },
+      {
+       "id": "C14.L9.3.2",
+       "text": "  - A defender that must hold the back rank is worth less than its value."
+      },
+      {
+       "id": "C14.L9.3.3",
+       "text": "  - Say which job the defender will drop before you play the move."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L9.4.0",
+       "text": "  - When a piece is attacked twice and held once, look for the capture with the\n    cheaper piece before anything else."
+      },
+      {
+       "id": "C14.L9.4.1",
+       "text": "  - When an enemy piece has two jobs, attack the square it can no longer hold."
+      },
+      {
+       "id": "C14.L9.4.2",
+       "text": "  - When an enemy capture would come with check, change the order of the moves\n    or the square of the first move."
+      },
+      {
+       "id": "C14.L9.4.3",
+       "text": "  - When an exchange is finished, count the loose pieces again before you decide\n    the next move."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L9.5.0",
+       "text": "  The method fails when the target list is long and the position gives you no\n  move that hits two of them, because the list then only shows how much work is\n  left. It also fails when a defender you count as overloaded can in fact do\n  both jobs, and the attack on the second square then loses time."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - a piece held once, attacked twice",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L9.6.0",
+       "text": "  Position:  White: king g1, rook d1, bishop d5, pawns f2, g2, h2. Black: king\n             g8, rook d8, pawn e6, pawns f7, g7, h7. Black to move. The bishop\n             on d5 has two black attackers, the pawn e6 and the rook d8, and one\n             white defender, the rook d1.\n  Line:      1...exd5 wins the bishop for nothing. If 2.Rxd5, then 2...Rxd5\n             and black is a rook against nothing. If white declines, black is\n             a pawn up (white had the extra piece before the capture).\n  Engine:    Stockfish 16 gives 1...exd5 about +0.5 (a sound extra pawn).\n  Idea:      Two attackers against one defender is a real target, not a hint;\n             the count on the square decides the move before any calculation.\n  Source:    schematic, built for this lesson; the counts and the line checked\n             with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - the count after the exchange",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L9.7.0",
+       "text": "  Position:  The same position after 1...exd5 2.Rxd5 Rxd5, white to move. The\n             two rooks have left the board and the pawn has reached d5.\n  Line:      White has king moves and pawn moves only, and the old target list\n             is empty because the bishop has gone. Black counts the new loose\n             pieces from the new position.\n  Idea:      The list is not fixed. After every exchange, count again; the next\n             loose piece is often one that was safe a move earlier.\n  Source:    reused from Example 1, same position; the move list checked with a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L10",
+   "course": "C14",
+   "uid": "L10",
+   "title": "HOW DEEP TO CALCULATE",
+   "line": 733,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L10.0.0",
+       "text": "  One video lesson on the depth of calculation, transcript and two board\n  diagrams supplied by the user. Both diagrams are turned, with the files and\n  ranks running the wrong way, and the moves of the video cannot be played on\n  them, so both examples are schematics. The counts and the lines were checked\n  with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L10.1.0",
+       "text": "  1. USE THE TARGET LIST AS THE STOP-AND-GO SIGNAL, NOT AS A FIRST HINT. Count\n     the targets again after every move you calculate."
+      },
+      {
+       "id": "C14.L10.1.1",
+       "text": "  2. CONTINUE THE LINE WHILE NEW TARGETS APPEAR. A loose piece or a balanced\n     piece that shows up after the enemy reply is the evidence you need."
+      },
+      {
+       "id": "C14.L10.1.2",
+       "text": "  3. STOP WHEN THE TARGETS RUN OUT. When no piece and no square is loose or\n     balanced, reject the line; one more move of search finds nothing."
+      },
+      {
+       "id": "C14.L10.1.3",
+       "text": "  4. DO NOT ASK \"DID IT WORK?\" ASK \"WHAT IS LOOSE NOW?\" A check that is blocked\n     often wins on the next move."
+      },
+      {
+       "id": "C14.L10.1.4",
+       "text": "  5. TURN A BALANCED PIECE INTO A LOOSE ONE IN TWO WAYS ONLY: ADD AN ATTACKER OR\n     TAKE ONE DEFENDER AWAY. No other change makes a piece hang."
+      },
+      {
+       "id": "C14.L10.1.5",
+       "text": "  6. CALCULATE THE LINE THAT CREATES THE MOST TARGETS FIRST. Order the\n     candidates by how many new targets each of them makes."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L10.2.0",
+       "text": "  1. Write the loose pieces and the balanced pieces before the first move."
+      },
+      {
+       "id": "C14.L10.2.1",
+       "text": "  2. Play the candidate move and the enemy's most testing answer."
+      },
+      {
+       "id": "C14.L10.2.2",
+       "text": "  3. Count the targets again in the new position."
+      },
+      {
+       "id": "C14.L10.2.3",
+       "text": "  4. When the list is longer or equal, continue the line; when it is empty, stop."
+      },
+      {
+       "id": "C14.L10.2.4",
+       "text": "  5. When a piece is balanced, ask which of the two changes you can make: a new\n     attacker, or one defender removed."
+      },
+      {
+       "id": "C14.L10.2.5",
+       "text": "  6. Between two candidates, calculate first the one that makes more targets."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L10.3.0",
+       "text": "  - Say the count after each move, not only at the start."
+      },
+      {
+       "id": "C14.L10.3.1",
+       "text": "  - A line that ends with no target has ended for good, not for now."
+      },
+      {
+       "id": "C14.L10.3.2",
+       "text": "  - Depth is not the skill; the count is the skill."
+      },
+      {
+       "id": "C14.L10.3.3",
+       "text": "  - Write the change you need: one more attacker, or one less defender."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L10.4.0",
+       "text": "  - When the enemy blocks your check, count the blocker and continue."
+      },
+      {
+       "id": "C14.L10.4.1",
+       "text": "  - When a piece is balanced, look for the move that removes its defender."
+      },
+      {
+       "id": "C14.L10.4.2",
+       "text": "  - When two candidate moves look equal, take the one that makes more targets."
+      },
+      {
+       "id": "C14.L10.4.3",
+       "text": "  - When the target list is empty at the end of a line, reject it and start the\n    next candidate."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L10.5.0",
+       "text": "  The rule fails when the targets keep appearing for both sides, because then a\n  deep line may be winning for the enemy. It also fails when the real point is a\n  kingside attack with no loose piece at all, and a mate net then needs a\n  different test than the target count."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the block becomes the target",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L10.6.0",
+       "text": "  Position:  White: king g1, rook e5, bishop h3, pawns f2, g2, h2. Black: king\n             g8, queen a7, pawns f7, g7, h7. Black to move. The rook on e5 has\n             no attacker and no defender, and the point f2 is held by the king\n             only.\n  Line:      1...Qa1+ check. The only white reply is 2.Re1, because f1 and h1\n             are covered and the pawns block the rest. Then 2...Qxe1 is mate: the\n             bishop on h3 does not guard e1, and nothing recaptures.\n  Idea:      The blocked check did not fail. The block put a new loose piece on\n             the board, and that piece is the win.\n  Source:    schematic, built for this lesson; the counts and the line checked\n             with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - two checks, one target",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L10.7.0",
+       "text": "  Position:  The same position as Example 1, black to move. Black has a second\n             check.\n  Line:      1...Qxf2+ looks natural, but the square f2 is defended by the king\n             on g1, and 2.Kxf2 wins the black queen for a pawn. The check on\n             a1 makes no new target for white and is the line to calculate.\n  Idea:      Choose the first line by the target count, not by the look of the\n             move. One check creates targets for you; the other creates one for\n             the enemy.\n  Source:    reused from Example 1, same position; the line checked with a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L11",
+   "course": "C14",
+   "uid": "L11",
+   "title": "PIECES AND MATE SQUARES TOGETHER",
+   "line": 810,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L11.0.0",
+       "text": "  One video lesson on clear calculation, transcript and one board diagram\n  supplied by the user. The diagram is turned, with the files running the wrong\n  way, so the moves of the puzzle cannot be played on it. Both examples are\n  schematics, and the counts and the replies were checked with a chess library."
+      },
+      {
+       "id": "C14.L11.0.1",
+       "text": "  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Examples 1 and 2 are removed: the black queen on e8 already attacks the\n  rook on b5 along e8-d7-c6-b5, so 1...Qxb5 simply wins the rook and the\n  double attack 1...Qd7 is not needed."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L11.1.0",
+       "text": "  1. A MATE SQUARE BELONGS ON THE TARGET LIST. A square where a check would mate\n     is a target even when no piece stands on it yet."
+      },
+      {
+       "id": "C14.L11.1.1",
+       "text": "  2. A BALANCED PIECE IS ONE MOVE FROM HANGING. Add one attacker, or remove one\n     defender, and the piece is lost."
+      },
+      {
+       "id": "C14.L11.1.2",
+       "text": "  3. HIT TARGETS OF DIFFERENT KINDS WITH ONE MOVE. A move that attacks a piece\n     and covers or threatens a mate square cannot be answered by one reply."
+      },
+      {
+       "id": "C14.L11.1.3",
+       "text": "  4. THE PIECE THAT GUARDS THE MATE SQUARE IS OFTEN THE REAL TARGET. When it has\n     to leave its post, the piece it also guarded is lost."
+      },
+      {
+       "id": "C14.L11.1.4",
+       "text": "  5. COUNT THE ENEMY'S REPLIES, NOT YOUR THREATS. One reply covers one threat;\n     two threats of different kinds need two replies, and rarely exist."
+      },
+      {
+       "id": "C14.L11.1.5",
+       "text": "  6. WHEN THE POSITION LOOKS COMPLICATED, LIST THE TARGETS BEFORE ANY MOVE.\n     Complexity is the reason for the list, not the excuse to skip it."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L11.2.0",
+       "text": "  1. Write the loose pieces on both sides."
+      },
+      {
+       "id": "C14.L11.2.1",
+       "text": "  2. Write the balanced pieces, with the count on each of them."
+      },
+      {
+       "id": "C14.L11.2.2",
+       "text": "  3. Write the mate squares, and note which enemy piece holds each of them."
+      },
+      {
+       "id": "C14.L11.2.3",
+       "text": "  4. Look for one move that touches two of these points of different kinds."
+      },
+      {
+       "id": "C14.L11.2.4",
+       "text": "  5. Count the enemy replies that meet both threats at once."
+      },
+      {
+       "id": "C14.L11.2.5",
+       "text": "  6. When the count is zero, play the move; when it is one, look for a better\n     square for the same piece."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L11.3.0",
+       "text": "  - A mate square is a target with no value printed on it."
+      },
+      {
+       "id": "C14.L11.3.1",
+       "text": "  - Say which enemy piece guards the mate square before you choose a move."
+      },
+      {
+       "id": "C14.L11.3.2",
+       "text": "  - Two threats of the same kind are often met by one reply."
+      },
+      {
+       "id": "C14.L11.3.3",
+       "text": "  - When the list is long, the first move is usually cheap to find."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L11.4.0",
+       "text": "  - When you see a mate square now, attack the piece that guards it."
+      },
+      {
+       "id": "C14.L11.4.1",
+       "text": "  - When two loose pieces stand on different lines, look for the one square that\n    hits both."
+      },
+      {
+       "id": "C14.L11.4.2",
+       "text": "  - When the enemy has one defender for two jobs, play the move that makes the\n    choice."
+      },
+      {
+       "id": "C14.L11.4.3",
+       "text": "  - When the position is complicated, write the target list before any candidate\n    move."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L11.5.0",
+       "text": "  The method fails when the enemy can meet both threats with one move, such as a\n  check of its own, because then the double attack never lands. It also fails\n  when the mate square looks free but an enemy piece you have not counted can\n  cover it, so the count must include the king and the pawns."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L12",
+   "course": "C14",
+   "uid": "L12",
+   "title": "THE TWO THREATS LEDGER",
+   "line": 867,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L12.0.0",
+       "text": "  One video lesson on making a complex position simple, transcript and one board\n  diagram supplied by the user. The diagram is set up with all of its pieces and\n  one fact of the video is confirmed by it: black threatens mate on f1. The\n  video's counted move 1.Qe2 is legal here and defends f1, and it wins no piece\n  in one move, so the examples claim only what the diagram shows. Moves checked\n  with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L12.1.0",
+       "text": "  1. COUNT THREATS AS A LEDGER, WITH ONE COLUMN FOR EACH SIDE. Write your own\n     threats on one line and the enemy threats on the other before any move."
+      },
+      {
+       "id": "C14.L12.1.1",
+       "text": "  2. THE SCORE DECIDES THE MOVE. Two threats against zero cannot both be met;\n     one against one needs a move that changes the score."
+      },
+      {
+       "id": "C14.L12.1.2",
+       "text": "  3. DEFEND AND THREATEN WITH THE SAME MOVE. The move that answers the enemy\n     threat and makes a new one takes the score from one one to one zero."
+      },
+      {
+       "id": "C14.L12.1.3",
+       "text": "  4. WHEN YOU ARE AHEAD ON THE LEDGER, EXPECT THE COUNTER. The enemy will try to\n     save one piece and make a threat, and the score returns to one one."
+      },
+      {
+       "id": "C14.L12.1.4",
+       "text": "  5. AT AN EQUAL SCORE, THE SIDE TO MOVE HAS THE TEMPO. That side can add a\n     threat first, so in practice count a half point for the move."
+      },
+      {
+       "id": "C14.L12.1.5",
+       "text": "  6. MAKE THE NEW THREAT ON THE SOFT TARGETS. The pieces with one defender or\n     none are where the second threat comes from."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L12.2.0",
+       "text": "  1. Write your threats in one column and the enemy threats in the other."
+      },
+      {
+       "id": "C14.L12.2.1",
+       "text": "  2. Write the score, for example one one, under the columns."
+      },
+      {
+       "id": "C14.L12.2.2",
+       "text": "  3. When your score is not higher, look for a move that meets their threat and\n     makes a new one."
+      },
+      {
+       "id": "C14.L12.2.3",
+       "text": "  4. Test the new threat on a soft target, and count the enemy replies that meet\n     both threats."
+      },
+      {
+       "id": "C14.L12.2.4",
+       "text": "  5. After the enemy reply, write the score again before the next move."
+      },
+      {
+       "id": "C14.L12.2.5",
+       "text": "  6. Play on while the score moves toward one zero; stop when it does not."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L12.3.0",
+       "text": "  - Write the ledger on paper; the score is easy to lose in the head."
+      },
+      {
+       "id": "C14.L12.3.1",
+       "text": "  - A threat against a piece with two defenders is not a threat yet."
+      },
+      {
+       "id": "C14.L12.3.2",
+       "text": "  - Their reply usually makes a threat of its own: expect it and count it."
+      },
+      {
+       "id": "C14.L12.3.3",
+       "text": "  - Two threats of the same kind are weaker than two of different kinds."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L12.4.0",
+       "text": "  - When the position looks messy, write the two columns before any candidate."
+      },
+      {
+       "id": "C14.L12.4.1",
+       "text": "  - When the score is one one and their threat is a mate, look first for a move\n    that defends the mate square and hits one of their pieces."
+      },
+      {
+       "id": "C14.L12.4.2",
+       "text": "  - When your score is one zero, look for the enemy's counter threat and answer\n    it in the same move."
+      },
+      {
+       "id": "C14.L12.4.3",
+       "text": "  - When no move changes the score, improve the position of one piece instead."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L12.5.0",
+       "text": "  The ledger fails when a threat cannot be seen from the pieces on the board, as\n  with a quiet pawn move that prepares a fork two moves later. It also fails\n  when one enormous threat outweighs two small ones, because a mate ends the\n  game before the material count can be settled."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the enemy threat",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L12.6.0",
+       "text": "  Position:  White: king h1, queen e6, rook c4, knight b3, pawns a2, b2, g2,\n             h2. Black: king g7, queen b6, rook f3, bishop c1, pawns a7, b7, d6,\n             g6, h7. White to move. Black has one threat: 1...Rf1 is mate, since\n             the king on h1 is held by its own pawns.\n  Line:      A quiet move allows 1...Rf1 mate. The ledger is one threat to black\n             and none to white, so white must answer the mate square first.\n  Idea:      Write the enemy threat down before your own. The mate on f1 is the\n             line that must be answered in the next move.\n  Source:    position from the diagram supplied by the user; the mate checked\n             with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - one move, two jobs",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L12.7.0",
+       "text": "  Position:  The same position as Example 1, white to move. The mate square f1\n             is defended by nothing.\n  Line:      1.Qe2 defends f1 along the diagonal and attacks the rook on f3 at\n             the same time. The mate is gone, the rook is attacked by the queen\n             and by the pawn g2, and the ledger turns from one one to one zero.\n  Engine:    Stockfish 19 prefers 1.gxf3 at 20 plies, so 1.Qe2 shows the method\n             and is not the best move in the position.\n  Idea:      One move that answers the enemy threat and makes your own takes\n             the score to one zero, and black must answer on your terms.\n  Source:    reused from Example 1, same position; the defence of f1 and the\n             attack on f3 checked with a chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L13",
+   "course": "C14",
+   "uid": "L13",
+   "title": "THREE PILES: SAFE, NOW, LATER",
+   "line": 947,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L13.0.0",
+       "text": "  One video lesson on spotting the moves most people miss, transcript and one\n  board diagram supplied by the user. The diagram is turned, with the files\n  running the wrong way, so the moves of the game cannot be played on it. Both\n  examples are schematics, and the counts were checked with a chess library."
+      },
+      {
+       "id": "C14.L13.0.1",
+       "text": "  Engine check (Stockfish 16, depth 22, every line played with python-chess):\n  Examples 1 and 2 are removed: the rook on a1 already attacks the black\n  bishop on a4 down the a-file, so black is losing a piece and 1...Ne3 is not\n  a good move (white is about +5.6)."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L13.1.0",
+       "text": "  1. SORT EVERY PIECE INTO THREE PILES: SAFE, IN TROUBLE NOW, IN TROUBLE LATER.\n     Mark the last two and forget the first, so the whole board fits on one page."
+      },
+      {
+       "id": "C14.L13.1.1",
+       "text": "  2. A QUEEN THAT IS ATTACKED BUT CANNOT BE TAKEN IS A LATER PROBLEM. Check the\n     one reason it cannot be taken, then move your eyes off the square."
+      },
+      {
+       "id": "C14.L13.1.2",
+       "text": "  3. THE LATER PILE IS WHERE THE MOVES COME FROM. A piece there is one attacker\n     away, or one defender away, from being broken."
+      },
+      {
+       "id": "C14.L13.1.3",
+       "text": "  4. A PIECE THAT GAINS A DEFENDER STAYS IN THE LATER PILE WHILE THE COUNT IS\n     EQUAL. Do not drop a target because it was defended once more."
+      },
+      {
+       "id": "C14.L13.1.4",
+       "text": "  5. TWO REASONS FOR A MISSED TACTIC: TOO MUCH TIME ON ONE SQUARE, OR TOO\n     LITTLE ON ONE PIECE. The three piles answer both of them."
+      },
+      {
+       "id": "C14.L13.1.5",
+       "text": "  6. WHEN THE COUNT IS EQUAL AND YOUR OWN PIECES ARE SAFE, THE NEXT MOVE IS A\n     NEW ATTACKER. Nothing more is needed to start the calculation."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L13.2.0",
+       "text": "  1. Walk the pieces and put each one in one of the three piles."
+      },
+      {
+       "id": "C14.L13.2.1",
+       "text": "  2. Write the reason next to each piece in the first two piles."
+      },
+      {
+       "id": "C14.L13.2.2",
+       "text": "  3. Check the pieces you put in the safe pile once more, because a hidden\n     attacker is the usual mistake."
+      },
+      {
+       "id": "C14.L13.2.3",
+       "text": "  4. Find the move that adds an attacker to a piece in the later pile."
+      },
+      {
+       "id": "C14.L13.2.4",
+       "text": "  5. After the enemy reply, sort the pieces again; the piles change with every\n     move."
+      },
+      {
+       "id": "C14.L13.2.5",
+       "text": "  6. Stop when every piece on both sides is safe or the game is decided."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L13.3.0",
+       "text": "  - Mark the piles by hand; the picture is easier to trust than a list."
+      },
+      {
+       "id": "C14.L13.3.1",
+       "text": "  - A piece in the later pile is a plan, not a win."
+      },
+      {
+       "id": "C14.L13.3.2",
+       "text": "  - Count your own later pile before you move, or the reply will surprise you."
+      },
+      {
+       "id": "C14.L13.3.3",
+       "text": "  - Do not spend two moves on the same square when the count is already clear."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L13.4.0",
+       "text": "  - When one piece pulls your eyes again and again, write it in the later pile\n    and move on to the rest of the board."
+      },
+      {
+       "id": "C14.L13.4.1",
+       "text": "  - When the enemy adds a defender to a counted piece, count the square again\n    before you give the idea up."
+      },
+      {
+       "id": "C14.L13.4.2",
+       "text": "  - When your own pieces are all safe, spend the move on a new attacker."
+      },
+      {
+       "id": "C14.L13.4.3",
+       "text": "  - When the game looks too busy, sort the three piles before any candidate move."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L13.5.0",
+       "text": "  The method fails when the piles hide a forcing line, because a check or a mate\n  threat outranks any count of attackers. It also fails when a piece looks safe\n  but is tied to a duty, such as guarding a mate square, and the count on the\n  square then says nothing about the real weakness."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L14",
+   "course": "C14",
+   "uid": "L14",
+   "title": "TARGET SETS FOR A PERPETUAL CHECK",
+   "line": 1004,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L14.0.0",
+       "text": "  One video lesson on organising targets into sets, transcript and one board\n  diagram supplied by the user. The diagram is upright and legal, and all pieces\n  of it are set up. One fact of the video is confirmed: the square e4 is\n  contested, because the black queen on c2 can take a white queen there. The\n  long repetition is not verified, so the example claims only the checks that\n  are on the board. Moves checked with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L14.1.0",
+       "text": "  1. NAME THE KIND OF TARGET YOU NEED BEFORE YOU LOOK FOR A MOVE. With a queen\n     against a queen and no attack, the targets are the squares your checks\n     need."
+      },
+      {
+       "id": "C14.L14.1.1",
+       "text": "  2. WRITE A SET OF SQUARES, NOT ONE SQUARE. A repetition needs a set, for\n     example e8 together with e4, or c8 together with f5."
+      },
+      {
+       "id": "C14.L14.1.2",
+       "text": "  3. THE SET IS EITHER COMPLETE OR WORTH NOTHING. One square missing from a set\n     gives no repetition, however good the other squares are."
+      },
+      {
+       "id": "C14.L14.1.3",
+       "text": "  4. THE MISSING SQUARE IS OFTEN THE ONE BOTH QUEENS WANT. Find the square that\n     the enemy can also use, because that is the square that is incomplete."
+      },
+      {
+       "id": "C14.L14.1.4",
+       "text": "  5. A MOVE THAT TAKES THE SQUARE FROM THE ENEMY AND KEEPS IT FOR YOU IS THE\n     MOVE. A pawn push can do that job cheaply."
+      },
+      {
+       "id": "C14.L14.1.5",
+       "text": "  6. FINDING THE MOVE IN A PUZZLE PROVES NOTHING. Only the same process, used\n     again in a game where nobody says a solution exists, proves the skill."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L14.2.0",
+       "text": "  1. Write every check your queen can give and the king's answer to each."
+      },
+      {
+       "id": "C14.L14.2.1",
+       "text": "  2. Group the squares into sets that repeat, and write each set on one line."
+      },
+      {
+       "id": "C14.L14.2.2",
+       "text": "  3. Mark the set that is one square short."
+      },
+      {
+       "id": "C14.L14.2.3",
+       "text": "  4. Name the piece that can take or block that square for the enemy."
+      },
+      {
+       "id": "C14.L14.2.4",
+       "text": "  5. Look for a cheap move that covers the square, including a pawn move."
+      },
+      {
+       "id": "C14.L14.2.5",
+       "text": "  6. Play the move and check that the enemy's capture leaves your set open."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L14.3.0",
+       "text": "  - A pawn move is often the cheapest way to deny a square to a queen."
+      },
+      {
+       "id": "C14.L14.3.1",
+       "text": "  - Write the set as a pair or a triple; a set of three is easier to complete."
+      },
+      {
+       "id": "C14.L14.3.2",
+       "text": "  - Check what the enemy gains when the capture opens a new set for you."
+      },
+      {
+       "id": "C14.L14.3.3",
+       "text": "  - Judge the line by the checks, not by the material count."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L14.4.0",
+       "text": "  - When your queen has no attack but many checks, write the repetition sets\n    before any candidate move."
+      },
+      {
+       "id": "C14.L14.4.1",
+       "text": "  - When one square holds two sets together, spend the move on that square."
+      },
+      {
+       "id": "C14.L14.4.2",
+       "text": "  - When the enemy queen stands on the only square that blocks a set, look for\n    the move that makes it choose."
+      },
+      {
+       "id": "C14.L14.4.3",
+       "text": "  - When you find the answer at once in a puzzle, write the process down, because\n    the puzzle gave you a hint that a game never gives."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L14.5.0",
+       "text": "  The method fails when the enemy has a perpetual check or a mate of its own,\n  because the drawing set then never arrives. It also fails when the pawn move\n  that covers the square opens a new weakness, such as a passed pawn or a check\n  on your own king, and the checks then stop."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the set that is one square short",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L14.6.0",
+       "text": "  Position:  White: king h3, queen e6, pawns d2, e3, g2. Black: king h8, queen\n             c2, pawns b2, e4, g7, h6. White to move. White has checks on c8,\n             e8 and f5, and the square e4 is shared by both queens.\n  Line:      1.d3 attacks e4 with the pawn and keeps the e4 check for white. If\n             black takes with 1...Qxd3, the black queen leaves c2 and the checks\n             on c8 and f5 are open. If the black queen stays, white has 2.Qe8+\n             and then 3.Qe4+ with the pawn guarding e4.\n  Idea:      The target was a set of squares, and the missing square was the one\n             the enemy queen also used.\n  Engine:    Stockfish 16 gives 1.d3 as the best move, but white is still worse\n             (about -1.1): the checks are white's best try, not a proven draw.\n  Source:    position from the diagram supplied by the user; the checks and the\n             capture checked with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - the black queen takes the pawn",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L14.7.0",
+       "text": "  Position:  The same position after 1.d3 Qxd3, white to move. The black queen\n             has left c2 and stands on d3.\n  Line:      2.Qc8+ forces the king to h7, and 3.Qf5+ gives check again. The\n             black king is on h7 with the checks coming from c8 and f5, which is\n             the second set of the lesson.\n  Idea:      Count the enemy's capture as part of your own plan: the capture can\n             open the set you needed.\n  Source:    reused from Example 1, same position; every move checked with a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L15",
+   "course": "C14",
+   "uid": "L15",
+   "title": "PRECONDITIONS BEFORE THE MOVE LIST",
+   "line": 1085,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L15.0.0",
+       "text": "  One video lesson on why checks, captures and threats is not enough, plus four\n  board diagrams supplied by the user. All four diagrams are turned, with the\n  files running the wrong way, so none of the puzzle positions could be read from\n  them. Both examples are schematics, and the counts and replies were checked\n  with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "WHAT IT SAYS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L15.1.0",
+       "text": "  1. A CHECK, CAPTURE AND THREAT SEARCH HAS NO STARTING FILTER. It makes a long\n     list, and it hides the quiet move that often wins."
+      },
+      {
+       "id": "C14.L15.1.1",
+       "text": "  2. ASK THE PRECONDITION QUESTION: WHAT HAD TO BE TRUE ONE MOVE BEFORE THE WIN?\n     The answer names the target, and the target names the move."
+      },
+      {
+       "id": "C14.L15.1.2",
+       "text": "  3. FOR A WIN OF MATERIAL THE PRECONDITION IS A PIECE WITH AS MANY ATTACKERS AS\n     DEFENDERS. Add one attacker, or take one defender away, and the piece falls."
+      },
+      {
+       "id": "C14.L15.1.3",
+       "text": "  4. FOR A MATE THE PRECONDITION IS AN OPEN LINE TO THE KING AND A SQUARE THAT\n     THE ENEMY CANNOT COVER IN TIME."
+      },
+      {
+       "id": "C14.L15.1.4",
+       "text": "  5. A DEFENDER THAT ONLY CANCELS YOUR ATTACKER IS NOT PROTECTION. It is a\n     working place, because one more attacker or one less defender breaks it."
+      },
+      {
+       "id": "C14.L15.1.5",
+       "text": "  6. THE BEST MOVE IS OFTEN QUIET. A search that starts with forcing moves can\n     never produce it, and many tactics need one."
+      }
+     ]
+    },
+    {
+     "name": "PROCESS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L15.2.0",
+       "text": "  1. Write the two or three pieces that could be won in this position."
+      },
+      {
+       "id": "C14.L15.2.1",
+       "text": "  2. Count attackers and defenders on each of them and write the pair."
+      },
+      {
+       "id": "C14.L15.2.2",
+       "text": "  3. Ask what has to change for the piece to fall: one attacker more, or one\n     defender less."
+      },
+      {
+       "id": "C14.L15.2.3",
+       "text": "  4. Look for the move that makes that change, quiet or forcing."
+      },
+      {
+       "id": "C14.L15.2.4",
+       "text": "  5. When no piece has an equal count, look at the lines to the enemy king and\n     at the pawns in front of it."
+      },
+      {
+       "id": "C14.L15.2.5",
+       "text": "  6. In your own analysis, ask whether the process could have produced the move\n     before you knew the answer."
+      }
+     ]
+    },
+    {
+     "name": "TIPS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L15.3.0",
+       "text": "  - The pair of numbers is the whole precondition; write it down."
+      },
+      {
+       "id": "C14.L15.3.1",
+       "text": "  - A check is a means, not a reason; it still needs a target."
+      },
+      {
+       "id": "C14.L15.3.2",
+       "text": "  - Do not list every check; list every target, then the moves that touch them."
+      },
+      {
+       "id": "C14.L15.3.3",
+       "text": "  - When you explain a move after the game, test the explanation against a\n     position you have not solved."
+      }
+     ]
+    },
+    {
+     "name": "BEST USE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L15.4.0",
+       "text": "  - When you meet a puzzle, write the target list before any candidate move."
+      },
+      {
+       "id": "C14.L15.4.1",
+       "text": "  - When two loose pieces stand on different lines, look for one move that hits\n     both, even if that move does nothing forcing."
+      },
+      {
+       "id": "C14.L15.4.2",
+       "text": "  - When a piece is defended once, look for the move that removes the defender\n     instead of adding a third attacker."
+      },
+      {
+       "id": "C14.L15.4.3",
+       "text": "  - When your own game analysis feels obvious, treat that as a warning and check\n     the process again."
+      }
+     ]
+    },
+    {
+     "name": "CONTRARY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L15.5.0",
+       "text": "  The method fails when the position holds a forced mate, because a mate does\n  not wait for a target to become loose. It also fails when the target list is\n  long and flat, since the list then tells you what to attack but not which of\n  the attacks is fastest."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - two pieces with no defender",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L15.6.0",
+       "text": "  Position:  White: king h1, bishops f4 and d3, pawns a2, b2, h2. Black: king\n             g8, queen h5, pawns f7, h7. Black to move. Both white bishops stand\n             with no attacker and no defender.\n  Line:      1...Qf3 gives check along the long diagonal and attacks both\n             bishops at the same time. White has one legal reply, 2.Kg1, and\n             then black takes the bishop it prefers.\n  Idea:      The targets were two pieces with an equal count of zero and zero;\n             the move came from the count, not from a list of forcing moves.\n  Source:    schematic, built for this lesson; the counts and the replies checked\n             with a chess library."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 2 - the piece that cannot be saved twice",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L15.7.0",
+       "text": "  Position:  The same position after 1...Qf3+ 2.Kg1, black to move. Both bishops\n             are attacked and neither has a defender.\n  Line:      Black takes on f4 or on d3. The other bishop still has no defender,\n             so the second one can follow when the position allows it.\n  Idea:      One attacker against zero defenders is already a win; no second\n             threat is needed to make it real.\n  Source:    reused from Example 1, same position; the counts checked with a\n             chess library."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C14.L16",
+   "course": "C14",
+   "uid": "L16",
+   "title": "THE FULL SYSTEM: ONE CHECKLIST",
+   "line": 1164,
+   "sections": [
+    {
+     "name": "SOURCE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.0.0",
+       "text": "  Built from L1 to L15 of this file, then tested three times: on nine positions,\n  on thirteen, and on twelve fresh ones, with Stockfish 19 as the judge. The\n  records are in \"L16 system test.txt\" and \"L16 system v2 test.txt\". This is\n  version 4, built from the findings of those tests. Both files keep the record\n  of every change."
+      }
+     ]
+    },
+    {
+     "name": "HOW TO USE THIS LESSON",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.1.0",
+       "text": "  Run the twelve stages in order on every position, in a puzzle or in a game.\n  Stop at the first stage that gives one good move, then run stage 10 before\n  you play it. A full pass over a normal position takes about one minute."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 0 - SET UP",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.2.0",
+       "text": "  1. Write the enemy threat in one sentence: which piece lands where, and what\n     it wins (L1)."
+      },
+      {
+       "id": "C14.L16.2.1",
+       "text": "  2. Count your own loose pieces: attacked and undefended (L2)."
+      },
+      {
+       "id": "C14.L16.2.2",
+       "text": "  3. Look at your own king: open lines toward it, bare squares next to it,\n     pinned pieces (L2, L11).\n  Stop rule: when a forced mate is against you, only the moves that answer that\n  mate are worth a look (L1, L2, L12)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 1 - THREE PILES, BOTH SIDES",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.3.0",
+       "text": "  safe | in trouble now | in trouble later (L13).\n  A piece that gains one defender stays in the later pile (L13)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 2 - THE ENEMY KING BOX",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.4.0",
+       "text": "  Write the king's square. Write every square it can move to next move, and\n  every square that keeps it in place. Write who guards each one (L5, L11).\n  Ask two questions: can I make a guard leave, and can I take a square away?\n  The box comes first, because mate ends the game before any count of material\n  matters (L11)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 3 - THE MATERIAL BOARD",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.5.0",
+       "text": "  For every enemy piece write attackers and defenders (L5, L9).\n  Rule: the king alone is not a defender. A piece held only by its king is a\n  zero against zero target, because the king cannot hold it and stay safe (L15).\n  Add three more kinds of target: empty squares where a check also hits a loose\n  piece (L3); entry squares on the enemy back rank (L2); the sets of squares a\n  perpetual check needs (L14).\n  A defender that can be taken next move does not count (L8). A defender with\n  two jobs counts once (L1, L9)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 4 - SCORE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.6.0",
+       "text": "  A mate threat beats a material threat, always (L12).\n  Two threats against zero: play it.\n  One against one: answer theirs and make a new one in the same move (L12).\n  Zero against zero: improve a piece, or go back to stage 2 and look for a net.\n  Rule for every check you think about: a check is only as good as the threat it\n  stops. Ask what the enemy does after the forced answer. If the enemy's own\n  mate is still there, the check bought nothing (test case T3).\n  Value order, from best to worst: mate, then a forced win of material, then a\n  draw, then a quiet improvement. A check that only reaches a draw is worse than\n  a quiet move that wins, however forcing it looks (T3)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 5 - MAKE THE CANDIDATE FROM FOUR SOURCES",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.7.0",
+       "text": "  a. A move that touches two targets (L3, L5, L9, L11).\n  b. A move that shrinks the king box or takes a square in it (L11).\n  c. A quiet move that removes a square, guards a weak point, or frees a piece\n     (L1, L14, L15).\n  d. A sacrifice, of one of three kinds (L1, L2, L6):\n     S1 pull a defender off a target, and the defender may be the king;\n     S2 open a line for the piece that stands behind the sacrificed piece;\n     S3 take a piece next to the king, or a piece the king holds alone, with\n        check.\n  Do not start with a list of checks (L7, L15). A move that goes backwards is\n  normal when it reaches a target (L7)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 6 - TEST EVERY ENEMY REPLY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.8.0",
+       "text": "  Order the candidates, then prove the first three in order and stop at the\n  first proof. The coded part of this system found the answer first in 13 of 25\n  test cases and in the top three in 19, so the first three are the right place\n  to look. Never play the top move because it is the top move: a score orders\n  moves, it does not decide.\n  Quiet key rule: a move that is not a check and not a capture will not come\n  from a score. When the position may have a quiet key, write your own quiet\n  candidates and prove them before the checking ones (N7, N10, N11).\n  Tie rule: when two candidates both mate, count the enemy replies in each line\n  and take the one with fewer; if the counts are equal, take the shorter line\n  (V1, V2).\n  Mate count: rank two mating lines by their length. A mate in three beats a\n  mate in six, and a plain score treats the two as equal (N7).\n  For a check or a mate: play every legal enemy reply and answer each one. The\n  key is proven only when every reply is answered.\n  For a quiet move: test take, block, guard, and the enemy's own forcing move.\n  For a sacrifice: count the enemy replies, the guards on the target, and the\n  lines into the king box.\n  A sacrifice is real when one of those three changed in your favour. If none\n  changed, the move is a loss (L4)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 7 - CONTINUE OR STOP THE LINE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.9.0",
+       "text": "  Recount the king box and the targets after every move (L10).\n  One legal enemy reply means the net is closing, so continue (L11).\n  A new target means continue (L10). No new target and no smaller box means\n  stop the line (L10)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 8 - WHEN THE LINE ALMOST WORKS",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.10.0",
+       "text": "  Name the exact failure: one square, one piece, one guard (L4).\n  Then look for the move that hits that point and makes a second threat (L4).\n  Two guards and one hit means the idea waits (L4). One guard and one hit means\n  the net closes (L4)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 9 - ORDER THE MOVES",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.11.0",
+       "text": "  The check that clears the blocker comes first (L6).\n  The capture that gives no check to the enemy comes first (L9).\n  The quiet move that frees a piece comes before the forcing moves (L1, L15)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 10 - AUDIT BEFORE YOU PLAY",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.12.0",
+       "text": "  Is the strong move quiet? Then check it twice (L15).\n  Is one of your pieces pinned and attacked? Look for a check on the pin line\n  (L3).\n  Did your move leave one of your own pieces loose? Count them again (L2, L13)."
+      }
+     ]
+    },
+    {
+     "name": "STAGE 11 - RECORD AND JUDGE",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.13.0",
+       "text": "  Write the trigger in one line, not the move (L7).\n  In review ask: could this process have found the move before I knew the\n  answer? If not, the explanation is hindsight (L15).\n  Practise the process, not the puzzle count (L6, L7, L15).\n  Keep a short log: for each position you miss, write the stage you skipped.\n  After twenty positions the log shows your own weak stage, and that is the one\n  to train (finding from the tests: a miss is nearly always a skipped stage).\n  Check every new example with an engine before it enters a lesson. This rule\n  found a wrong move order in L6 and a weak key in L12."
+      }
+     ]
+    },
+    {
+     "name": "THE ONE-PAGE CHECKLIST",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.14.0",
+       "text": "  1. Their threat, in one sentence."
+      },
+      {
+       "id": "C14.L16.14.1",
+       "text": "  2. My loose pieces and my king."
+      },
+      {
+       "id": "C14.L16.14.2",
+       "text": "  3. Three piles, both sides."
+      },
+      {
+       "id": "C14.L16.14.3",
+       "text": "  4. The enemy king box: squares and guards."
+      },
+      {
+       "id": "C14.L16.14.4",
+       "text": "  5. Two numbers on every enemy piece and on every square that matters."
+      },
+      {
+       "id": "C14.L16.14.5",
+       "text": "  6. Score: mine against theirs, mate above material."
+      },
+      {
+       "id": "C14.L16.14.6",
+       "text": "  7. Candidates: two targets, a smaller box, a quiet move, a sacrifice."
+      },
+      {
+       "id": "C14.L16.14.7",
+       "text": "  8. Every enemy reply, answered."
+      },
+      {
+       "id": "C14.L16.14.8",
+       "text": "  9. Targets and box counted again, after every move."
+      },
+      {
+       "id": "C14.L16.14.9",
+       "text": "  10. Order and audit, then play."
+      }
+     ]
+    },
+    {
+     "name": "WHEN TO STOP THINKING",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.15.0",
+       "text": "  - Your score is two against zero: play the move (L12)."
+      },
+      {
+       "id": "C14.L16.15.1",
+       "text": "  - The enemy has one legal reply: the net is closing, continue (L11)."
+      },
+      {
+       "id": "C14.L16.15.2",
+       "text": "  - No new target and no smaller box: stop the line (L10)."
+      },
+      {
+       "id": "C14.L16.15.3",
+       "text": "  - The enemy has a check that comes first: stop the line (L2)."
+      },
+      {
+       "id": "C14.L16.15.4",
+       "text": "  - Only quiet improving moves remain: play one, do not force a tactic (L15)."
+      }
+     ]
+    },
+    {
+     "name": "EXAMPLE 1 - the full system on one position, 1.Rxg7+",
+     "kind": "example",
+     "items": [
+      {
+       "id": "C14.L16.16.0",
+       "text": "  Position:  White: king d8, queen g4, rook g5, knight f1, bishop a8. Black:\n             king g8, knight c4, pawns f7, g7, h7. White to move.\n  Stage 0:   black has no threat. White has no loose piece.\n  Stage 1:   every white piece is safe; black holds f7, g7 and h7 with pawns.\n  Stage 2:   the black king box is f8, g8 and h8, and g8 is the only square it\n             still stands on. The guards of the box are the pawns f7, g7, h7\n             and the knight c4 covers nothing near the king.\n  Stage 3:   g7 has two defenders, the king and the pawn h7, so a plain count\n             hides it. But the king alone holds nothing here, and f7 and h7 are\n             held by the king alone.\n  Stage 4:   white has a mate in reach, black has nothing: mate outranks\n             material.\n  Stage 5:   source d, sacrifice kind S3: take the pawn next to the king with\n             check. 1.Rxg7+ gives the rook for a pawn.\n  Stage 6:   black has two replies, 1...Kf8 and 1...Kh8. Both are answered by\n             2.Rg8 mate, because the rook on g8 is guarded by the queen g4 down\n             the g-file, and after 1...Kf8 the white king on d8 covers e7.\n  Stage 7:   one target and one square left in the box: continue, and the box\n             is empty after the second move.\n  Stage 8:   not needed.\n  Stage 9:   the check comes first, and the capture clears the g-file.\n  Stage 10:  1.Rxg7+ is forcing, so no quiet audit is needed; no white piece is\n             pinned; no white piece is left loose.\n  Stage 11:  the trigger, in one line: a king with three squares and two pawns\n             that hold only each other."
+      }
+     ]
+    },
+    {
+     "name": "WHAT THIS SYSTEM DOES NOT DO",
+     "kind": "text",
+     "items": [
+      {
+       "id": "C14.L16.17.0",
+       "text": "  A checklist finds candidates; it does not prove a win. Stage 6 is the proof\n  step, and it only works when you play the replies yourself.\n  The coded part of stages 2 to 5 was tested three times, with keys proven by\n  Stockfish 19.\n  Old set of thirteen: answer first in 7 cases, in the top three in 10.\n  Fresh set of twelve, built after the rules were fixed: first in 6, in the top\n  three in 9. The two sets agree within one case, so there is no sign that the\n  old number came from tuning.\n  The fresh set showed the blind spot. Keys that check came first in 6 of 7.\n  Keys that do not check came first in 0 of 5, and in the top two in 1 of 5:\n  a quiet mate net (N7), a defensive move (N10), a promotion (N11). This is why\n  stage 6 now starts with the quiet candidates you write yourself.\n  Still untested, so treat both with care:\n    a plan of ten moves;\n    a position where the answer comes from play, not from a problem.\n  Only two of the twenty-five test positions come from a real game. That is the\n  next test to build."
       }
      ]
     }

@@ -1,205 +1,823 @@
 {
-  "id": "U129",
-  "secs": [
+ "id": "U129",
+ "secs": [
+  {
+   "h": "His weakness meets your strength",
+   "pts": [
     {
-      "h": "His weakness meets your strength",
-      "pts": [
-        {"n": 1, "x": "A combination exists where his weakness meets your strength.", "sub": [
-          "One weakness alone is not enough; the sum is what makes the line work.",
-          "Call his weaknesses downsides: a loose piece, a weak king, a pinned piece, a badly placed piece. Any fault counts, even a slight one (bad coordination, a slow piece, a weak square).",
-          "Use the word downside: it is easier to see in a game than \"motive\". Look for it on every move.",
-          "A loose piece is the commonest downside in club play. Most games are decided on an undefended bishop or rook.",
-          "Solving puzzles builds your feel for these weak points."
-        ]},
-        {"n": 2, "x": "The differential is the sum of both sides.", "sub": [
-          "Add your active pieces and subtract his liabilities. The gap is the space a combination needs.",
-          "Hit his negatives (a back-rank weakness, a boxed king, a loose piece) with your strengths. Combinations use the difference.",
-          "Two faults at once make a combination: one fault is often defended, two together usually are not.",
-          "Small downsides add up: ten small points can equal one big one.",
-          "A weakness without pressure is nothing: you need the force to use it.",
-          "The two skills that matter: see the small downsides, and calculate the forcing moves."
-        ]},
-        {"n": 3, "x": "The match is not automatic: calculate it.", "sub": [
-          "When your strength meets his fault, the line works. When they do not meet, nothing does.",
-          "Calculate the strongest version of his defence.",
-          "A weakness you do not calculate is only a guess. The line proves if the downside is real or protected after all."
-        ]},
-        {"n": 4, "x": "How to use the differential:", "steps": [
-          "List the weak points in his camp. Name his faults and the pieces of yours that can reach them.",
-          "List your strong pieces and their targets.",
-          "Count how many faults you can reach at once.",
-          "Recheck the forcing moves you rejected in this position.",
-          "Calculate the forcing line and confirm the mate or the gain.",
-          "Play the line that uses two faults and leaves no defence."
-        ]},
-        {"n": 5, "x": "When to use it:", "sub": [
-          "You see a loose piece: count your checks and captures on it before any plan.",
-          "No piece of yours can reach his weakness: improve a piece first.",
-          "You name a downside: test it with one forcing line.",
-          "Your own piece is loose: cover it. That removes his differential.",
-          "His king loses its shelter: recalculate the checks. One fault is defended twice: look for a second.",
-          "A move nearly worked: keep it on your list. A check that was harmless a move ago can win now, and studying rejected moves teaches you the power of your pieces.",
-          "His best defence holds: go back to the survey. Also use it when you study puzzles, his king is exposed, you have more active pieces, or a weakness has no defender."
-        ]},
-        {"n": 6, "x": "Limit: a downside you cannot reach is not a downside.", "sub": [
-          "If his knight is loose but no piece of yours attacks it in one move, the differential is small and the combination does not exist yet.",
-          "Matching without calculation is wishful thinking.",
-          "Two faults that cannot be hit in the same line are worth no more than one.",
-          "A weakness you cannot reach is only a fact. Do not plan an attack on it without the pieces to carry it."
-        ]},
-        {"n": 7, "x": "A combination rests on leverage: his downside or your upside. Name which one the line uses before the first move.", "sub": [
-          "A passed pawn is an upside: not his fault but your strength. It can be the whole basis of a line.",
-          "A passed pawn near the eighth rank outweighs material. Give material to reach that rank when the pawn cannot be stopped.",
-          "Two upsides at once make the line stronger: a passed pawn plus a tempo gain on his queen is more than either alone.",
-          "Trade the passed pawn away and the upside is gone. A capture that removes your runner needs another reason.",
-          "A pawn break is an upside you can create: two connected pawns that can advance give a combination a target on a full board."
-        ]},
-        {"n": 8, "x": "When to use your upside:", "sub": [
-          "You have a passed pawn: count the moves to the eighth rank before you trade pieces.",
-          "A capture removes your passed pawn: ask what replaces it.",
-          "Two pawns can advance together: look at the break before a piece move.",
-          "His queen is loose and your pawn is near the rank: use both.",
-          "Limit: a passed pawn with a rook in front of it is worth one point again, and the upside is gone. The pawn must be able to move, or the leverage is only on paper."
-        ]}
-      ]
+     "n": 1,
+     "x": "A combination exists where his weakness meets your strength.",
+     "sub": [
+      "One weakness alone is not enough; the sum is what makes the line work.",
+      "Call his weaknesses downsides: a loose piece, a weak king, a pinned piece, a badly placed piece. Any fault counts, even a slight one (bad coordination, a slow piece, a weak square).",
+      "Use the word downside: it is easier to see in a game than \"motive\". Look for it on every move.",
+      "A loose piece is the commonest downside in club play. Most games are decided on an undefended bishop or rook.",
+      "Solving puzzles builds your feel for these weak points."
+     ]
     },
     {
-      "h": "Survey first, and see both sides",
-      "pts": [
-        {"n": 9, "x": "Survey his position before you calculate one line.", "sub": [
-          "The survey costs no moves, takes seconds and saves minutes. It tells you where to look, so do it every move.",
-          "The survey is the plan and the lines are the bricks: choose the house before the bricks.",
-          "A downside is any fault, even a slight one. Name each one in your own words, out loud (king, loose piece, weak square, slow piece). A named fault is easier to aim at than a feeling.",
-          "Look at the whole position, not the last move: a rook lined up with the king is a downside even if the last move was quiet.",
-          "Do not calculate during the survey; only list. Keep it to two or three real faults.",
-          "The survey points to the forcing moves to calculate and narrows the short list without costing a line."
-        ]},
-        {"n": 10, "x": "How to survey:", "steps": [
-          "Look at his king and count its shelter.",
-          "Look at each of his pieces: is it loose, slow or overloaded?",
-          "Name the two or three faults your pieces can reach.",
-          "Calculate the forcing moves that touch them."
-        ]},
-        {"n": 11, "x": "When to survey, and its limit:", "sub": [
-          "The position is quiet: spend a minute on the survey before any line.",
-          "A piece of his is loose: put it first.",
-          "A rook and king share a line: treat that line as a downside.",
-          "The survey names a fault your pieces cannot reach: drop it.",
-          "Limit: a survey that lists ten faults is useless, because none guides the calculation. Keep only the faults your pieces can touch in one or two moves."
-        ]},
-        {"n": 12, "x": "A position has more than one side, so do not decide too early.", "sub": [
-          "A fault for him can be a fault for you on the next move. List the sides both ways: his pinned knight and your pinned pawn can be on the board together.",
-          "A relative pin can work against you: the pawn you push may unguard the square his bishop needs.",
-          "The obvious capture often leaves him a resource. Take it only when the resource is gone.",
-          "A sacrifice works when it also makes a new threat (one move, two jobs).",
-          "Be open, not proud: if you assume your attack must work, you miss the defence. The truth is on the board; a line that only looks good in your head is no proof.",
-          "Say both sides: what he attacks, what you attack. Before a capture, ask which of your squares it unguards. When his defence looks forced, look for the move that makes a second threat."
-        ]},
-        {"n": 13, "x": "How to weigh both sides:", "steps": [
-          "Write down his two best defensive resources.",
-          "Write down your two attacking resources.",
-          "Find the move that removes one of his and keeps both of yours.",
-          "Play it only when the line survives his best answer."
-        ]},
-        {"n": 14, "x": "When to weigh both sides, and its limit:", "sub": [
-          "You have a pin: check which of your own pieces it also stops.",
-          "A capture looks free: look for the check it allows him.",
-          "He has one resource: make a second threat and take it away.",
-          "A line fails: keep the piece and look again.",
-          "Limit: looking at every side can freeze you. Once two sides are clear and one line wins, play it. The survey is a habit, not a ritual."
-        ]}
-      ]
+     "n": 2,
+     "x": "The differential is the sum of both sides.",
+     "sub": [
+      "Add your active pieces and subtract his liabilities. The gap is the space a combination needs.",
+      "Hit his negatives (a back-rank weakness, a boxed king, a loose piece) with your strengths. Combinations use the difference.",
+      "Two faults at once make a combination: one fault is often defended, two together usually are not.",
+      "Small downsides add up: ten small points can equal one big one.",
+      "A weakness without pressure is nothing: you need the force to use it.",
+      "The two skills that matter: see the small downsides, and calculate the forcing moves."
+     ]
     },
     {
-      "h": "Small faults",
-      "pts": [
-        {"n": 15, "x": "A small fault can be enough when the position is sharp: one overloaded piece can decide the game.", "sub": [
-          "A king that guards a piece has two jobs. That makes it a target and a tempo loss at once.",
-          "The expensive piece must not guard the cheap one: every attack on the cheap piece pulls the king out of shelter.",
-          "A king that guards a rook or queen is overloaded: take the guarded piece, and the king must answer.",
-          "A king move is a liability, not only a square weakness: it hands you a tempo, because a check forces an answer.",
-          "A king on d2 or d7 is a target in the middlegame: the queen can reach it from more squares than a castled king."
-        ]},
-        {"n": 16, "x": "Small faults point your calculation.", "sub": [
-          "You do not need to list the 40 tactical motifs; you need the one fault on the board.",
-          "Thinking about small faults may take time, and that time cuts the calculation later. Spend a minute on them before the forcing moves.",
-          "The urgency of the position sets the price: under attack, a small fault is the only thing you have time for.",
-          "Ask if his king is doing a job a piece should do. Count the pawns in front of his king: each is a square to take."
-        ]},
-        {"n": 17, "x": "How to use a small fault:", "steps": [
-          "Look at his king and list what it guards.",
-          "Look at his queen and count the pieces it holds together.",
-          "Take the cheap piece the big one guards.",
-          "Follow the checks while the king is out of shelter."
-        ]},
-        {"n": 18, "x": "When to look for small faults, and the limit:", "sub": [
-          "His king guards a rook: take the rook and count the checks.",
-          "His queen defends two pieces: attack both.",
-          "You are under pressure: keep to the smallest fault you can hit.",
-          "The fault is tiny: check that it still forces an answer.",
-          "Limit: a micro fault is not a plan when your own king is open. Fix your own shelter first, or you never get to use the small fault."
-        ]}
-      ]
+     "n": 3,
+     "x": "The match is not automatic: calculate it.",
+     "sub": [
+      "When your strength meets his fault, the line works. When they do not meet, nothing does.",
+      "Calculate the strongest version of his defence.",
+      "A weakness you do not calculate is only a guess. The line proves if the downside is real or protected after all."
+     ]
     },
     {
-      "h": "The soft spots f7 and f2",
-      "pts": [
-        {"n": 19, "x": "The soft spots are f7 and f2, the squares in front of the king and his rook.", "sub": [
-          "The king is their only guard: he defends f7 himself, so a check there pulls him off his square.",
-          "The diagonal is the road: the bishop on the long diagonal points at f7 all game long.",
-          "Castling does not cure it: the spots stay soft after the king goes to the corner.",
-          "Every game has these squares. Look at f7 and f2 before other moves, and count the guards of the spot first.",
-          "Guard your own: move a pawn near your king only when it is safe, or you make your own soft spot.",
-          "Use it when his f-pawn has moved, your bishop points at f7, his king has castled short, and your own king is safe.",
-          "Limit: a check on f7 that only drives his king to a safe square helps him. Count his guards before you give the piece."
-        ]},
-        {"n": 20, "x": "How to use a soft spot:", "steps": [
-          "Find the soft spot near his king.",
-          "Count the pieces that guard it.",
-          "Give the check that drags the king out: one check brings him forward.",
-          "Bring your other pieces to the open king."
-        ]}
-      ]
+     "n": 4,
+     "x": "How to use the differential:",
+     "steps": [
+      "List the weak points in his camp. Name his faults and the pieces of yours that can reach them.",
+      "List your strong pieces and their targets.",
+      "Count how many faults you can reach at once.",
+      "Recheck the forcing moves you rejected in this position.",
+      "Calculate the forcing line and confirm the mate or the gain.",
+      "Play the line that uses two faults and leaves no defence."
+     ]
     },
     {
-      "h": "Two weaknesses in a game",
-      "pts": [
-        {"n": 21, "x": "In one game, Black counted two downsides, the bishop on a6 and the break g5, and both won material.", "sub": [
-          "19...Qd7 offers the queen trade; after 20.Qxd7 Rxd7 Black has the better structure. That is the point of 19...Qd7.",
-          "12...Ne4, 13...Nb4 and 14...f6 provoke 15.Nd3 Nxd3 16.Bxd3, which takes the knight off f3.",
-          "16...Rfd8 puts a rook on the d-file and covers f5. 17...g6, 18...Rac8 and 19...Qd7 keep the rooks on the c- and d-files.",
-          "23...Rf8, 24...Rd5 and 25...Rfd8 pile both rooks on the d-file.",
-          "26...g5 wins the bishop or the knight. 27.g3 does not save the piece: 27...gxh4 shuts the bishop out of the game. Keep the bishop on b7 on the long diagonal.",
-          "Use it when his knight on f3 is the only defender of his king, his bishop has no retreat, and a queen trade leaves your structure better.",
-          "Limit: a trap needs a real weakness. If he answers the queen trade with a developing move and keeps the knight on f3, the bishop on b7 has nothing to attack, and g5 only weakens your own king."
-        ]},
-        {"n": 22, "x": "How to build two weaknesses:", "steps": [
-          "Look for the trade that improves your structure.",
-          "Provoke a pawn move in front of his king.",
-          "Take the knight that guards the squares you need.",
-          "Put your rooks on the file that leads to his loose piece.",
-          "Count two weaknesses before you calculate."
-        ]},
-        {"n": 23, "x": "Passive defence has a price: the side that only defends loses the initiative.", "sub": [
-          "Two downsides in one move: he cannot fix both. Count two weaknesses before you commit to a plan: one can be defended, two cannot be defended by the same pieces.",
-          "Make the second weakness with a forcing move: Bh6 hit nothing but still gained a tempo and pushed the bishop to h8.",
-          "The pivot move clamps one square and empties another.",
-          "Keep the tension; do not grab the outpost before it is ready. The outpost should also attack: on c5 the knight held back c6 and joined the attack, so it was never only a defender.",
-          "Earn the advance: drive his knight away before pushing h4-h5.",
-          "Cash the position in for whatever mates: the exchange went for the h-file, not for a \"correct\" material balance.",
-          "Limit: the bind is slow. If he plays for a win, 19.e5 and 23.h4 give him queenside counterplay with ...b4 and ...c5 while White spends three moves on the h-pawn. It works only because the c5 pawn is fixed, Black has no piece to change the structure, and there is no second front."
-        ]}
-      ]
+     "n": 5,
+     "x": "When to use it:",
+     "sub": [
+      "You see a loose piece: count your checks and captures on it before any plan.",
+      "No piece of yours can reach his weakness: improve a piece first.",
+      "You name a downside: test it with one forcing line.",
+      "Your own piece is loose: cover it. That removes his differential.",
+      "His king loses its shelter: recalculate the checks. One fault is defended twice: look for a second.",
+      "A move nearly worked: keep it on your list. A check that was harmless a move ago can win now, and studying rejected moves teaches you the power of your pieces.",
+      "His best defence holds: go back to the survey. Also use it when you study puzzles, his king is exposed, you have more active pieces, or a weakness has no defender."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "Limit: a downside you cannot reach is not a downside.",
+     "sub": [
+      "If his knight is loose but no piece of yours attacks it in one move, the differential is small and the combination does not exist yet.",
+      "Matching without calculation is wishful thinking.",
+      "Two faults that cannot be hit in the same line are worth no more than one.",
+      "A weakness you cannot reach is only a fact. Do not plan an attack on it without the pieces to carry it."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "A combination rests on leverage: his downside or your upside. Name which one the line uses before the first move.",
+     "sub": [
+      "A passed pawn is an upside: not his fault but your strength. It can be the whole basis of a line.",
+      "A passed pawn near the eighth rank outweighs material. Give material to reach that rank when the pawn cannot be stopped.",
+      "Two upsides at once make the line stronger: a passed pawn plus a tempo gain on his queen is more than either alone.",
+      "Trade the passed pawn away and the upside is gone. A capture that removes your runner needs another reason.",
+      "A pawn break is an upside you can create: two connected pawns that can advance give a combination a target on a full board."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "When to use your upside:",
+     "sub": [
+      "You have a passed pawn: count the moves to the eighth rank before you trade pieces.",
+      "A capture removes your passed pawn: ask what replaces it.",
+      "Two pawns can advance together: look at the break before a piece move.",
+      "His queen is loose and your pawn is near the rank: use both.",
+      "Limit: a passed pawn with a rook in front of it is worth one point again, and the upside is gone. The pawn must be able to move, or the leverage is only on paper."
+     ]
     }
-  ],
-  "cover": {
-    "U129.p1": [["combination where his weakness meets your strength; one weakness not enough, sum works", 1], ["downsides: loose piece, weak king, pinned piece, badly placed piece; any fault incl slight (coordination, slow piece, weak square)", 1], ["word downside easier than motive; look every move", 1], ["loose piece commonest downside in club play; undefended bishop/rook decides most games", 1], ["puzzles build intuition for weak points", 1], ["differential = sum; add active pieces subtract liabilities; gap is space for combination", 2], ["hit negatives (back rank, boxed king, loose piece) with strengths; combinations exploit difference", 2], ["two faults at once are a combination; one defended, two usually not", 2], ["small downsides add up: ten small = one big", 2], ["weakness without pressure is nothing; need force", 2], ["two skills: see small downsides, calculate forcing moves", 2], ["match works when they meet, else nothing; not automatic; calculate strongest defence", 3], ["uncalculated weakness is a guess; line proves real or protected", 3], ["procedure: list weak points, strong pieces/targets, calculate forcing line, confirm; name faults and reaching pieces, count reachable, recheck rejected forced moves, play two-fault line", 4], ["use when: loose piece count checks/captures; cannot reach improve piece; name downside test with forcing line", 5], ["own piece loose cover it, removes his differential; king loses shelter recalc; fault defended twice look for second", 5], ["nearly worked keep on list; harmless check can win now; rejected-move analysis teaches power", 5], ["best defence holds back to survey; puzzles, exposed king, more active pieces, undefended weakness", 5], ["limit: unreachable downside is not one; loose knight not attacked in one move: small differential, no combination yet", 6], ["matching engine without calculation wishful thinking; two faults not in same line worth one", 6], ["unreachable weakness only a fact; do not plan without pieces", 6], ["source lecture list in heading", "ref"]],
-    "U129.p2": [["leverage: his downside or your upside; name which before first move", 7], ["passed pawn is upside, your strength; can be whole basis", 7], ["passed pawn near eighth outweighs material; give material when unstoppable", 7], ["two upsides stronger: passer + tempo on queen", 7], ["trading passer removes upside; capture removing runner needs other reason", 7], ["pawn break is creatable upside; two connected pawns give target on full board", 7], ["use: count moves to eighth before trades; capture removes passer ask replacement; two pawns advance look at break first; loose queen + pawn near rank use both", 8], ["limit: rook in front makes passer one point again; pawn must move or leverage on paper", 8]],
-    "U129.p3": [["survey before calculating; costs no moves; tells where to look", 9], ["downside any fault incl slight", 9], ["survey is plan, lines are bricks; house before bricks", 9], ["name each downside in own words; named fault easier than feeling", 9], ["survey points at forcing moves, narrows short list without costing a line", 9], ["whole position not last move: rook lined with king is downside", 9], ["cheap, every move, seconds save minutes", 9], ["say faults out loud; do not calculate, only list; two or three real faults", 9], ["procedure: king shelter, each piece loose/slow/overloaded, name two or three reachable faults, calculate forcing moves touching them", 10], ["use: quiet position minute on survey; loose piece first; rook and king share line = downside; unreachable fault drop", 11], ["limit: ten faults useless; keep faults touchable in one or two moves", 11]],
-    "U129.p4": [["more than one side; do not decide early; his fault can be yours next move", 12], ["list both directions: his pinned knight and your pinned pawn", 12], ["relative pin against you: pushed pawn unguards square his bishop needs", 12], ["obvious capture leaves resource; take only when gone", 12], ["sacrifice works when it makes new threat (one move two jobs)", 12], ["open not proud; assuming attack works misses defence; truth on board, head line not evidence", 12], ["say both sides; before capture ask which square it unguards; forced-looking defence: second threat", 12], ["procedure: his two resources, your two, move removing one of his keeping yours, play when survives best answer", 13], ["use: pin check own pieces stopped; free capture check allowed; one resource make second threat; failed line keep piece look again", 14], ["limit: every side freezes; two sides clear one line wins play it; habit not ritual", 14]],
-    "U129.p5": [["small fault enough when sharp; one overloaded piece decides", 15], ["king guarding a piece two jobs: target and tempo loss", 15], ["expensive must not guard cheap; attacks pull king out", 15], ["king guarding rook/queen overloaded; take guarded piece, king must answer", 15], ["no need to list 40 motifs; the one fault", 16], ["thinking small faults takes time, reduces calculation later", 16], ["urgency decides price; under attack small fault only time", 16], ["king move liability, hands tempo; check forces answer", 15], ["king on d2/d7 target in middlegame; queen reaches from more squares than castled king", 15], ["ask if king does a piece's job; count pawns in front, each a square; minute on small faults before forcing moves", 16], ["procedure: list what king guards, count pieces queen holds, take cheap piece, follow checks", 17], ["use: king guards rook take and count checks; queen defends two attack both; under pressure smallest fault; tiny fault check it forces", 18], ["limit: micro fault not plan when own king open; fix shelter first", 18]],
-    "U129.p6": [["soft spots f7 and f2 in front of king and rook", 19], ["king only guard; check pulls him off", 19], ["diagonal is the road; bishop on long diagonal points at f7", 19], ["castling does not cure", 19], ["drag king out: one check brings him forward, pieces follow", 20], ["every game; look first; guard your own; move pawn only when safe", 19], ["look at f7/f2 first, count guards first, pawn near king with care", 19], ["procedure: find spot, count guards, check pulling king, bring pieces", 20], ["use: f-pawn moved, bishop at f7, castled short, own king safe", 19], ["limit: check driving king to safe square helps him; count guards", 19], ["source lecture in heading", "ref"]],
-    "U129.p7": [["19...Qd7 offers trade; 20.Qxd7 Rxd7 better structure; point of Qd7", 21], ["12...Ne4, 13...Nb4, 14...f6 provoke 15.Nd3 Nxd3 16.Bxd3 removing knight f3", 21], ["16...Rfd8 d-file, covers f5; 17...g6, 18...Rac8, 19...Qd7 keep rooks on c/d files", 21], ["23...Rf8, 24...Rd5, 25...Rfd8 pile rooks on d-file", 21], ["26...g5 wins bishop or knight; 27.g3 no save, 27...gxh4 shuts bishop out", 21], ["keep bishop b7 on long diagonal", 21], ["two downsides: bishop a6 and break g5, both win material", 21], ["the lecture calls / counts (source wording)", "ref"], ["procedure: trade improving structure, provoke pawn move, take knight guarding squares, rooks on file to loose piece, count two weaknesses", 22], ["use: knight f3 only defender, bishop no retreat, queen trade better structure", 21], ["limit: trap needs real weakness; developing move keeps Nf3; Bb7 nothing to attack, g5 weakens own king", 21]],
-    "U129.p8": [["passive defence price: loses initiative", 23], ["two downsides in one move, cannot fix both", 23], ["pivot move clamps one square empties another", 23], ["keep tension, do not grab outpost early", 23], ["outpost should attack: knight on c5 restrained c6 and joined attack", 23], ["earn advance: drive knight before h4-h5", 23], ["count two weaknesses before plan; one defended, two not by same pieces", 23], ["second weakness by forcing move: Bh6 tempo, bishop to h8", 23], ["cash for whatever mates: exchange for h-file not correct balance", 23], ["limit: bind slow; 19.e5 and 23.h4 give counterplay ...b4 ...c5 while three moves on h-pawn", 23], ["works only because c5 fixed, no piece to change structure, no second front", 23], ["source notes L10 p.5, L1 p.11", "ref"]]
+   ]
+  },
+  {
+   "h": "Survey first, and see both sides",
+   "pts": [
+    {
+     "n": 9,
+     "x": "Survey his position before you calculate one line.",
+     "sub": [
+      "The survey costs no moves, takes seconds and saves minutes. It tells you where to look, so do it every move.",
+      "The survey is the plan and the lines are the bricks: choose the house before the bricks.",
+      "A downside is any fault, even a slight one. Name each one in your own words, out loud (king, loose piece, weak square, slow piece). A named fault is easier to aim at than a feeling.",
+      "Look at the whole position, not the last move: a rook lined up with the king is a downside even if the last move was quiet.",
+      "Do not calculate during the survey; only list. Keep it to two or three real faults.",
+      "The survey points to the forcing moves to calculate and narrows the short list without costing a line."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "How to survey:",
+     "steps": [
+      "Look at his king and count its shelter.",
+      "Look at each of his pieces: is it loose, slow or overloaded?",
+      "Name the two or three faults your pieces can reach.",
+      "Calculate the forcing moves that touch them."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "When to survey, and its limit:",
+     "sub": [
+      "The position is quiet: spend a minute on the survey before any line.",
+      "A piece of his is loose: put it first.",
+      "A rook and king share a line: treat that line as a downside.",
+      "The survey names a fault your pieces cannot reach: drop it.",
+      "Limit: a survey that lists ten faults is useless, because none guides the calculation. Keep only the faults your pieces can touch in one or two moves."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "A position has more than one side, so do not decide too early.",
+     "sub": [
+      "A fault for him can be a fault for you on the next move. List the sides both ways: his pinned knight and your pinned pawn can be on the board together.",
+      "A relative pin can work against you: the pawn you push may unguard the square his bishop needs.",
+      "The obvious capture often leaves him a resource. Take it only when the resource is gone.",
+      "A sacrifice works when it also makes a new threat (one move, two jobs).",
+      "Be open, not proud: if you assume your attack must work, you miss the defence. The truth is on the board; a line that only looks good in your head is no proof.",
+      "Say both sides: what he attacks, what you attack. Before a capture, ask which of your squares it unguards. When his defence looks forced, look for the move that makes a second threat."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "How to weigh both sides:",
+     "steps": [
+      "Write down his two best defensive resources.",
+      "Write down your two attacking resources.",
+      "Find the move that removes one of his and keeps both of yours.",
+      "Play it only when the line survives his best answer."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "When to weigh both sides, and its limit:",
+     "sub": [
+      "You have a pin: check which of your own pieces it also stops.",
+      "A capture looks free: look for the check it allows him.",
+      "He has one resource: make a second threat and take it away.",
+      "A line fails: keep the piece and look again.",
+      "Limit: looking at every side can freeze you. Once two sides are clear and one line wins, play it. The survey is a habit, not a ritual."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Small faults",
+   "pts": [
+    {
+     "n": 15,
+     "x": "A small fault can be enough when the position is sharp: one overloaded piece can decide the game.",
+     "sub": [
+      "A king that guards a piece has two jobs. That makes it a target and a tempo loss at once.",
+      "The expensive piece must not guard the cheap one: every attack on the cheap piece pulls the king out of shelter.",
+      "A king that guards a rook or queen is overloaded: take the guarded piece, and the king must answer.",
+      "A king move is a liability, not only a square weakness: it hands you a tempo, because a check forces an answer.",
+      "A king on d2 or d7 is a target in the middlegame: the queen can reach it from more squares than a castled king."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "Small faults point your calculation.",
+     "sub": [
+      "You do not need to list the 40 tactical motifs; you need the one fault on the board.",
+      "Thinking about small faults may take time, and that time cuts the calculation later. Spend a minute on them before the forcing moves.",
+      "The urgency of the position sets the price: under attack, a small fault is the only thing you have time for.",
+      "Ask if his king is doing a job a piece should do. Count the pawns in front of his king: each is a square to take."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "How to use a small fault:",
+     "steps": [
+      "Look at his king and list what it guards.",
+      "Look at his queen and count the pieces it holds together.",
+      "Take the cheap piece the big one guards.",
+      "Follow the checks while the king is out of shelter."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "When to look for small faults, and the limit:",
+     "sub": [
+      "His king guards a rook: take the rook and count the checks.",
+      "His queen defends two pieces: attack both.",
+      "You are under pressure: keep to the smallest fault you can hit.",
+      "The fault is tiny: check that it still forces an answer.",
+      "Limit: a micro fault is not a plan when your own king is open. Fix your own shelter first, or you never get to use the small fault."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The soft spots f7 and f2",
+   "pts": [
+    {
+     "n": 19,
+     "x": "The soft spots are f7 and f2, the squares in front of the king and his rook.",
+     "sub": [
+      "The king is their only guard: he defends f7 himself, so a check there pulls him off his square.",
+      "The diagonal is the road: the bishop on the long diagonal points at f7 all game long.",
+      "Castling does not cure it: the spots stay soft after the king goes to the corner.",
+      "Every game has these squares. Look at f7 and f2 before other moves, and count the guards of the spot first.",
+      "Guard your own: move a pawn near your king only when it is safe, or you make your own soft spot.",
+      "Use it when his f-pawn has moved, your bishop points at f7, his king has castled short, and your own king is safe.",
+      "Limit: a check on f7 that only drives his king to a safe square helps him. Count his guards before you give the piece."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "How to use a soft spot:",
+     "steps": [
+      "Find the soft spot near his king.",
+      "Count the pieces that guard it.",
+      "Give the check that drags the king out: one check brings him forward.",
+      "Bring your other pieces to the open king."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Two weaknesses in a game",
+   "pts": [
+    {
+     "n": 21,
+     "x": "In one game, Black counted two downsides, the bishop on a6 and the break g5, and both won material.",
+     "sub": [
+      "19...Qd7 offers the queen trade; after 20.Qxd7 Rxd7 Black has the better structure. That is the point of 19...Qd7.",
+      "12...Ne4, 13...Nb4 and 14...f6 provoke 15.Nd3 Nxd3 16.Bxd3, which takes the knight off f3.",
+      "16...Rfd8 puts a rook on the d-file and covers f5. 17...g6, 18...Rac8 and 19...Qd7 keep the rooks on the c- and d-files.",
+      "23...Rf8, 24...Rd5 and 25...Rfd8 pile both rooks on the d-file.",
+      "26...g5 wins the bishop or the knight. 27.g3 does not save the piece: 27...gxh4 shuts the bishop out of the game. Keep the bishop on b7 on the long diagonal.",
+      "Use it when his knight on f3 is the only defender of his king, his bishop has no retreat, and a queen trade leaves your structure better.",
+      "Limit: a trap needs a real weakness. If he answers the queen trade with a developing move and keeps the knight on f3, the bishop on b7 has nothing to attack, and g5 only weakens your own king."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "How to build two weaknesses:",
+     "steps": [
+      "Look for the trade that improves your structure.",
+      "Provoke a pawn move in front of his king.",
+      "Take the knight that guards the squares you need.",
+      "Put your rooks on the file that leads to his loose piece.",
+      "Count two weaknesses before you calculate."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "Passive defence has a price: the side that only defends loses the initiative.",
+     "sub": [
+      "Two downsides in one move: he cannot fix both. Count two weaknesses before you commit to a plan: one can be defended, two cannot be defended by the same pieces.",
+      "Make the second weakness with a forcing move: Bh6 hit nothing but still gained a tempo and pushed the bishop to h8.",
+      "The pivot move clamps one square and empties another.",
+      "Keep the tension; do not grab the outpost before it is ready. The outpost should also attack: on c5 the knight held back c6 and joined the attack, so it was never only a defender.",
+      "Earn the advance: drive his knight away before pushing h4-h5.",
+      "Cash the position in for whatever mates: the exchange went for the h-file, not for a \"correct\" material balance.",
+      "Limit: the bind is slow. If he plays for a win, 19.e5 and 23.h4 give him queenside counterplay with ...b4 and ...c5 while White spends three moves on the h-pawn. It works only because the c5 pawn is fixed, Black has no piece to change the structure, and there is no second front."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Context before candidate moves",
+   "pts": [
+    {
+     "n": 24,
+     "x": "Write the threat in one sentence before you list a move.",
+     "sub": [
+      "Which piece lands where, and what it wins; a threat named in one line is the anchor of the survey, and every later look at the position is made against it.",
+      "A list built from the threat alone holds only normal moves: if every move on your list touches the attacked piece, the list is too narrow, because it holds the moves the threat suggested, not the moves the board allows.",
+      "Mark each piece as keeping its job or not: a piece that holds a square, defends a key point or covers the king keeps its job, is a fixed point, and the move should not touch it.",
+      "Count the problems before you count the moves: when the survey leaves one problem and every other piece stands well, the whole move goes to removing that one problem.",
+      "Count attackers against defenders on the key square: a square held two against two holds only while both defenders stay free and unmoved.",
+      "A defender that holds two jobs holds one of them: hit that defender and take the job that stands further from your own king."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write the opponent's next move as one sentence (which piece lands where, and what it wins).",
+      "Walk your pieces one by one and write \"keeps\" or \"loose\" for each, with one reason.",
+      "Write the problem list, and when it holds one line stop looking at moves of the pieces that keep their job.",
+      "Count attackers and defenders on each square that the threat touches.",
+      "Add to the move list the quiet moves of the pieces marked \"keeps\" (the king step, the rook lift, the pawn push).",
+      "Check three answers for the opponent: defend the point, run with the piece, or take the attacker."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "Say the threat out loud in one sentence before you look at any move.",
+      "Name the defender with two jobs, because that defender is the target.",
+      "Keep the survey short, one word and one reason per piece.",
+      "If the move list holds only the attacked piece, start the list again from the king.",
+      "When one threat hits one piece and your other pieces stand well: look at the quiet moves first.",
+      "When a piece must go to a square that two enemy pieces already cover: count the defenders before you add a third attacker.",
+      "When one defender guards two duties: hit it with the piece you would not move.",
+      "When the survey leaves two or more problems, do not use this method: calculate the lines."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "Where it fails:",
+     "sub": [
+      "The survey is a filter, not a search.",
+      "It fails when the position holds a forced line, because \"every piece is happy\" says nothing about a tactic that wins material in two moves.",
+      "It fails when two problems stand at once, because then one move must meet both and only a calculation finds it.",
+      "A passive reply that keeps the position together (such as ...Qc6 guarding e8) makes the win smaller than the first look suggests."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Three piles: safe, now, later",
+   "pts": [
+    {
+     "n": 28,
+     "x": "Sort every piece, yours and his, into three piles.",
+     "sub": [
+      "Safe, in trouble now, in trouble later; mark the last two and forget the first, so the whole board fits on one page.",
+      "A queen that is attacked but cannot be taken is a later problem: check the one reason it cannot be taken, then move your eyes off the square.",
+      "The later pile is where the moves come from: a piece there is one attacker away, or one defender away, from being broken.",
+      "A piece that gains a defender stays in the later pile while the count is equal: do not drop a target because it was defended once more.",
+      "A tactic is missed for two reasons, too much time on one square or too little on one piece, and the three piles answer both.",
+      "When the count is equal and your own pieces are safe, the next move is a new attacker; nothing more is needed to start the calculation."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "What to do at the board:",
+     "steps": [
+      "Walk the pieces and put each one in one of the three piles.",
+      "Write the reason next to each piece in the first two piles.",
+      "Check the pieces you put in the safe pile once more, because a hidden attacker is the usual mistake.",
+      "Find the move that adds an attacker to a piece in the later pile.",
+      "After the enemy reply sort the pieces again, since the piles change with every move.",
+      "Stop when every piece on both sides is safe or the game is decided."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "Mark the piles by hand, because the picture is easier to trust than a list.",
+      "A piece in the later pile is a plan, not a win.",
+      "Count your own later pile before you move, or the reply will surprise you.",
+      "Do not spend two moves on the same square when the count is already clear.",
+      "When one piece pulls your eyes again and again: write it in the later pile and move on to the rest of the board.",
+      "When the enemy adds a defender to a counted piece: count the square again before you give the idea up.",
+      "When your own pieces are all safe: spend the move on a new attacker.",
+      "When the game looks too busy: sort the three piles before any candidate move."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "Where it fails:",
+     "sub": [
+      "The piles can hide a forcing line, because a check or a mate threat outranks any count of attackers.",
+      "And a piece that looks safe may be tied to a duty, such as guarding a mate square, so the count on the square then says nothing about the real weakness."
+     ]
+    }
+   ]
   }
+ ],
+ "cover": {
+  "U129.p1": [
+   [
+    "combination where his weakness meets your strength; one weakness not enough, sum works",
+    1
+   ],
+   [
+    "downsides: loose piece, weak king, pinned piece, badly placed piece; any fault incl slight (coordination, slow piece, weak square)",
+    1
+   ],
+   [
+    "word downside easier than motive; look every move",
+    1
+   ],
+   [
+    "loose piece commonest downside in club play; undefended bishop/rook decides most games",
+    1
+   ],
+   [
+    "puzzles build intuition for weak points",
+    1
+   ],
+   [
+    "differential = sum; add active pieces subtract liabilities; gap is space for combination",
+    2
+   ],
+   [
+    "hit negatives (back rank, boxed king, loose piece) with strengths; combinations exploit difference",
+    2
+   ],
+   [
+    "two faults at once are a combination; one defended, two usually not",
+    2
+   ],
+   [
+    "small downsides add up: ten small = one big",
+    2
+   ],
+   [
+    "weakness without pressure is nothing; need force",
+    2
+   ],
+   [
+    "two skills: see small downsides, calculate forcing moves",
+    2
+   ],
+   [
+    "match works when they meet, else nothing; not automatic; calculate strongest defence",
+    3
+   ],
+   [
+    "uncalculated weakness is a guess; line proves real or protected",
+    3
+   ],
+   [
+    "procedure: list weak points, strong pieces/targets, calculate forcing line, confirm; name faults and reaching pieces, count reachable, recheck rejected forced moves, play two-fault line",
+    4
+   ],
+   [
+    "use when: loose piece count checks/captures; cannot reach improve piece; name downside test with forcing line",
+    5
+   ],
+   [
+    "own piece loose cover it, removes his differential; king loses shelter recalc; fault defended twice look for second",
+    5
+   ],
+   [
+    "nearly worked keep on list; harmless check can win now; rejected-move analysis teaches power",
+    5
+   ],
+   [
+    "best defence holds back to survey; puzzles, exposed king, more active pieces, undefended weakness",
+    5
+   ],
+   [
+    "limit: unreachable downside is not one; loose knight not attacked in one move: small differential, no combination yet",
+    6
+   ],
+   [
+    "matching engine without calculation wishful thinking; two faults not in same line worth one",
+    6
+   ],
+   [
+    "unreachable weakness only a fact; do not plan without pieces",
+    6
+   ],
+   [
+    "source lecture list in heading",
+    "ref"
+   ]
+  ],
+  "U129.p2": [
+   [
+    "leverage: his downside or your upside; name which before first move",
+    7
+   ],
+   [
+    "passed pawn is upside, your strength; can be whole basis",
+    7
+   ],
+   [
+    "passed pawn near eighth outweighs material; give material when unstoppable",
+    7
+   ],
+   [
+    "two upsides stronger: passer + tempo on queen",
+    7
+   ],
+   [
+    "trading passer removes upside; capture removing runner needs other reason",
+    7
+   ],
+   [
+    "pawn break is creatable upside; two connected pawns give target on full board",
+    7
+   ],
+   [
+    "use: count moves to eighth before trades; capture removes passer ask replacement; two pawns advance look at break first; loose queen + pawn near rank use both",
+    8
+   ],
+   [
+    "limit: rook in front makes passer one point again; pawn must move or leverage on paper",
+    8
+   ]
+  ],
+  "U129.p3": [
+   [
+    "survey before calculating; costs no moves; tells where to look",
+    9
+   ],
+   [
+    "downside any fault incl slight",
+    9
+   ],
+   [
+    "survey is plan, lines are bricks; house before bricks",
+    9
+   ],
+   [
+    "name each downside in own words; named fault easier than feeling",
+    9
+   ],
+   [
+    "survey points at forcing moves, narrows short list without costing a line",
+    9
+   ],
+   [
+    "whole position not last move: rook lined with king is downside",
+    9
+   ],
+   [
+    "cheap, every move, seconds save minutes",
+    9
+   ],
+   [
+    "say faults out loud; do not calculate, only list; two or three real faults",
+    9
+   ],
+   [
+    "procedure: king shelter, each piece loose/slow/overloaded, name two or three reachable faults, calculate forcing moves touching them",
+    10
+   ],
+   [
+    "use: quiet position minute on survey; loose piece first; rook and king share line = downside; unreachable fault drop",
+    11
+   ],
+   [
+    "limit: ten faults useless; keep faults touchable in one or two moves",
+    11
+   ]
+  ],
+  "U129.p4": [
+   [
+    "more than one side; do not decide early; his fault can be yours next move",
+    12
+   ],
+   [
+    "list both directions: his pinned knight and your pinned pawn",
+    12
+   ],
+   [
+    "relative pin against you: pushed pawn unguards square his bishop needs",
+    12
+   ],
+   [
+    "obvious capture leaves resource; take only when gone",
+    12
+   ],
+   [
+    "sacrifice works when it makes new threat (one move two jobs)",
+    12
+   ],
+   [
+    "open not proud; assuming attack works misses defence; truth on board, head line not evidence",
+    12
+   ],
+   [
+    "say both sides; before capture ask which square it unguards; forced-looking defence: second threat",
+    12
+   ],
+   [
+    "procedure: his two resources, your two, move removing one of his keeping yours, play when survives best answer",
+    13
+   ],
+   [
+    "use: pin check own pieces stopped; free capture check allowed; one resource make second threat; failed line keep piece look again",
+    14
+   ],
+   [
+    "limit: every side freezes; two sides clear one line wins play it; habit not ritual",
+    14
+   ]
+  ],
+  "U129.p5": [
+   [
+    "small fault enough when sharp; one overloaded piece decides",
+    15
+   ],
+   [
+    "king guarding a piece two jobs: target and tempo loss",
+    15
+   ],
+   [
+    "expensive must not guard cheap; attacks pull king out",
+    15
+   ],
+   [
+    "king guarding rook/queen overloaded; take guarded piece, king must answer",
+    15
+   ],
+   [
+    "no need to list 40 motifs; the one fault",
+    16
+   ],
+   [
+    "thinking small faults takes time, reduces calculation later",
+    16
+   ],
+   [
+    "urgency decides price; under attack small fault only time",
+    16
+   ],
+   [
+    "king move liability, hands tempo; check forces answer",
+    15
+   ],
+   [
+    "king on d2/d7 target in middlegame; queen reaches from more squares than castled king",
+    15
+   ],
+   [
+    "ask if king does a piece's job; count pawns in front, each a square; minute on small faults before forcing moves",
+    16
+   ],
+   [
+    "procedure: list what king guards, count pieces queen holds, take cheap piece, follow checks",
+    17
+   ],
+   [
+    "use: king guards rook take and count checks; queen defends two attack both; under pressure smallest fault; tiny fault check it forces",
+    18
+   ],
+   [
+    "limit: micro fault not plan when own king open; fix shelter first",
+    18
+   ]
+  ],
+  "U129.p6": [
+   [
+    "soft spots f7 and f2 in front of king and rook",
+    19
+   ],
+   [
+    "king only guard; check pulls him off",
+    19
+   ],
+   [
+    "diagonal is the road; bishop on long diagonal points at f7",
+    19
+   ],
+   [
+    "castling does not cure",
+    19
+   ],
+   [
+    "drag king out: one check brings him forward, pieces follow",
+    20
+   ],
+   [
+    "every game; look first; guard your own; move pawn only when safe",
+    19
+   ],
+   [
+    "look at f7/f2 first, count guards first, pawn near king with care",
+    19
+   ],
+   [
+    "procedure: find spot, count guards, check pulling king, bring pieces",
+    20
+   ],
+   [
+    "use: f-pawn moved, bishop at f7, castled short, own king safe",
+    19
+   ],
+   [
+    "limit: check driving king to safe square helps him; count guards",
+    19
+   ],
+   [
+    "source lecture in heading",
+    "ref"
+   ]
+  ],
+  "U129.p7": [
+   [
+    "19...Qd7 offers trade; 20.Qxd7 Rxd7 better structure; point of Qd7",
+    21
+   ],
+   [
+    "12...Ne4, 13...Nb4, 14...f6 provoke 15.Nd3 Nxd3 16.Bxd3 removing knight f3",
+    21
+   ],
+   [
+    "16...Rfd8 d-file, covers f5; 17...g6, 18...Rac8, 19...Qd7 keep rooks on c/d files",
+    21
+   ],
+   [
+    "23...Rf8, 24...Rd5, 25...Rfd8 pile rooks on d-file",
+    21
+   ],
+   [
+    "26...g5 wins bishop or knight; 27.g3 no save, 27...gxh4 shuts bishop out",
+    21
+   ],
+   [
+    "keep bishop b7 on long diagonal",
+    21
+   ],
+   [
+    "two downsides: bishop a6 and break g5, both win material",
+    21
+   ],
+   [
+    "the lecture calls / counts (source wording)",
+    "ref"
+   ],
+   [
+    "procedure: trade improving structure, provoke pawn move, take knight guarding squares, rooks on file to loose piece, count two weaknesses",
+    22
+   ],
+   [
+    "use: knight f3 only defender, bishop no retreat, queen trade better structure",
+    21
+   ],
+   [
+    "limit: trap needs real weakness; developing move keeps Nf3; Bb7 nothing to attack, g5 weakens own king",
+    21
+   ]
+  ],
+  "U129.p8": [
+   [
+    "passive defence price: loses initiative",
+    23
+   ],
+   [
+    "two downsides in one move, cannot fix both",
+    23
+   ],
+   [
+    "pivot move clamps one square empties another",
+    23
+   ],
+   [
+    "keep tension, do not grab outpost early",
+    23
+   ],
+   [
+    "outpost should attack: knight on c5 restrained c6 and joined attack",
+    23
+   ],
+   [
+    "earn advance: drive knight before h4-h5",
+    23
+   ],
+   [
+    "count two weaknesses before plan; one defended, two not by same pieces",
+    23
+   ],
+   [
+    "second weakness by forcing move: Bh6 tempo, bishop to h8",
+    23
+   ],
+   [
+    "cash for whatever mates: exchange for h-file not correct balance",
+    23
+   ],
+   [
+    "limit: bind slow; 19.e5 and 23.h4 give counterplay ...b4 ...c5 while three moves on h-pawn",
+    23
+   ],
+   [
+    "works only because c5 fixed, no piece to change structure, no second front",
+    23
+   ],
+   [
+    "source notes L10 p.5, L1 p.11",
+    "ref"
+   ]
+  ],
+  "U129.p9": [
+   [
+    "Context before candidate moves: every rule, step, tip, use and limit",
+    [
+     24,
+     25,
+     26,
+     27
+    ]
+   ]
+  ],
+  "U129.p10": [
+   [
+    "Three piles: safe, now, later: every rule, step, tip, use and limit",
+    [
+     28,
+     29,
+     30,
+     31
+    ]
+   ]
+  ]
+ }
 }

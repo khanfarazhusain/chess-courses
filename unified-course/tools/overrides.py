@@ -65,4 +65,15 @@ put("development", "P37.X521")
 put("early-queen", "P37.X1132")
 put("king-active", "P37.X1238")
 put("early-queen", "P37.Q27")
+
+# Course 14 (new calculation course): each lesson joins the calculation lesson that teaches the same idea.
+put("downsides", "C14.L1", "C14.L13")
+put("opp-best", "C14.L2", "C14.L12")
+put("common-squares", "C14.L3", "C14.L14")
+put("calc-learn", "C14.L4", "C14.L6")
+put("targets-first", "C14.L5", "C14.L8", "C14.L9", "C14.L15")
+put("calc-patterns", "C14.L7")
+put("calc-depth-clock", "C14.L10")
+put("spices", "C14.L11")
+put("calc-loop", "C14.L16")
 OVERRIDES = O
