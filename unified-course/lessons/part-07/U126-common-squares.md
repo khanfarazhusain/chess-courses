@@ -2,11 +2,11 @@
 
 *Part 7: Calculation and evaluation*
 
-**Builds on:** [U001](../part-01/U001-glossary.md) First words: a glossary of every term in the course, [U003](../part-01/U003-board.md) The board, the pieces and the starting position, [U010](../part-01/U010-check-mate.md) Check, the three defences, and checkmate, [U025](../part-03/U025-forcing-moves.md) Forcing moves: checks, captures and threats, [U026](../part-04/U026-what-tactic.md) What a tactic is, and why tactics decide games, [U032](../part-04/U032-pin-defence.md) Defending against pins: the pinned piece defends nothing, illusory and self-pins, [U035](../part-04/U035-xray.md) The X-ray, [U037](../part-04/U037-discovered-check.md) Discovered check and double check, [U043](../part-04/U043-interference.md) Interference: put a piece in the way, [U051](../part-04/U051-back-rank.md) The back rank, [U054](../part-04/U054-quiet-move.md) The quiet move: no check, no capture, no mercy, [U058](../part-05/U058-combination.md) Combinations: chains of motifs, and the sacrifice that forces, [U059](../part-05/U059-mating-net.md) Building the mating net: take the escape squares, [U095](../part-05/U095-mate-support.md) The support mate and the common-square mate, [U101](../part-06/U101-threats-opening.md) Make threats: the move that costs him a move, [U116](U116-calc-eval-one.md) Calculation and evaluation are one skill, [U122](U122-candidate-order.md) The candidate order: checks, then captures, then threats, [U124](U124-spices.md) The spices of a forcing move: what a forcing move must also gain, [U125](U125-last-move.md) The weakness of the last move
+**Builds on:** [U001](../part-01/U001-glossary.md) First words: a glossary of every term in the course, [U003](../part-01/U003-board.md) The board, the pieces and the starting position, [U010](../part-01/U010-check-mate.md) Check, the three defences, and checkmate, [U023](../part-03/U023-loose-pieces.md) Loose pieces drop off: the unprotected-piece scan, [U025](../part-03/U025-forcing-moves.md) Forcing moves: checks, captures and threats, [U026](../part-04/U026-what-tactic.md) What a tactic is, and why tactics decide games, [U028](../part-04/U028-fork.md) The fork: knight forks, check forks and triple forks, [U030](../part-04/U030-pin.md) The pin: absolute and relative, [U032](../part-04/U032-pin-defence.md) Defending against pins: the pinned piece defends nothing, illusory and self-pins, [U035](../part-04/U035-xray.md) The X-ray, [U037](../part-04/U037-discovered-check.md) Discovered check and double check, [U043](../part-04/U043-interference.md) Interference: put a piece in the way, [U051](../part-04/U051-back-rank.md) The back rank, [U054](../part-04/U054-quiet-move.md) The quiet move: no check, no capture, no mercy, [U057](../part-04/U057-drawing-tactics.md) Saving lost games: stalemate tricks and perpetual check, [U058](../part-05/U058-combination.md) Combinations: chains of motifs, and the sacrifice that forces, [U059](../part-05/U059-mating-net.md) Building the mating net: take the escape squares, [U095](../part-05/U095-mate-support.md) The support mate and the common-square mate, [U101](../part-06/U101-threats-opening.md) Make threats: the move that costs him a move, [U116](U116-calc-eval-one.md) Calculation and evaluation are one skill, [U122](U122-candidate-order.md) The candidate order: checks, then captures, then threats, [U124](U124-spices.md) The spices of a forcing move: what a forcing move must also gain, [U125](U125-last-move.md) The weakness of the last move
 
 **Terms met here before their full lesson** (their basic meaning is in [U001](../part-01/U001-glossary.md), the glossary): *liberation* → [U127](U127-liberation.md); *lock* → [U128](U128-lock-king.md); *downside* → [U129](U129-downsides.md); *battery* → [U148](../part-08/U148-rook-files.md); *passed pawn* → [U168](../part-09/U168-passed-pawns.md).
 
-**Merges 26 source lessons:** C5 L46 *Killer Common Squares*; C5 L70 *Batteries And The Common Square*; C5 L194 *The Common Square Mate*; C8 L17 *Common Squares Are Team Squares*; C8 L37 *A Common Square Is A Mating Square*; C8 L38 *X-Rays Count As Common Squares*; C8 L42 *Liberation Makes The Common Square*; C8 L51 *Order The Checks By The Common Square*; C8 L70 *Amplify The Common Square You Have*; C8 L99 *The Rook On The Shared Square*; C8 L143 *Do Not Give The Opponent A Shared Square*; C8 L209 *The Pawn Makes The Killer Square*; C8 L234 *The Square The Rook And Queen Share*; C8 L269 *The Bishop That Takes On C6*; C8 L272 *The Rook That Opens E8*; C8 L273 *The Rook Check On H5*; C8 L275 *The Bishop Check On E6*; C8 L276 *The Rook Capture On C5*; C8 L289 *The Queen Check On E7*; C8 L290 *The Rook Check On C3*; C8 L293 *The Rook Check On G1*; C8 L295 *The Knight Move To F6*; C8 L305 *The Rook Check On A2*; C8 L314 *The Queen Check On H4*; C8 L316 *The Bishop Check On G6*; C8 L406 *The Rook Check On H6*
+**Merges 28 source lessons:** C5 L46 *Killer Common Squares*; C5 L70 *Batteries And The Common Square*; C5 L194 *The Common Square Mate*; C8 L17 *Common Squares Are Team Squares*; C8 L37 *A Common Square Is A Mating Square*; C8 L38 *X-Rays Count As Common Squares*; C8 L42 *Liberation Makes The Common Square*; C8 L51 *Order The Checks By The Common Square*; C8 L70 *Amplify The Common Square You Have*; C8 L99 *The Rook On The Shared Square*; C8 L143 *Do Not Give The Opponent A Shared Square*; C8 L209 *The Pawn Makes The Killer Square*; C8 L234 *The Square The Rook And Queen Share*; C8 L269 *The Bishop That Takes On C6*; C8 L272 *The Rook That Opens E8*; C8 L273 *The Rook Check On H5*; C8 L275 *The Bishop Check On E6*; C8 L276 *The Rook Capture On C5*; C8 L289 *The Queen Check On E7*; C8 L290 *The Rook Check On C3*; C8 L293 *The Rook Check On G1*; C8 L295 *The Knight Move To F6*; C8 L305 *The Rook Check On A2*; C8 L314 *The Queen Check On H4*; C8 L316 *The Bishop Check On G6*; C8 L406 *The Rook Check On H6*; C14 L3 *Empty Squares As Targets*; C14 L14 *Target Sets For A Perpetual Check*
 
 *Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
@@ -40,6 +40,14 @@
 23. Lecture 314: Qh4+ Kxg6 Qg4+ Kf7 (or Kh6 Bg7#) Qg7+ mates. Qh4+ locks out king escape squares (the king must take); a candidate killer square (g7) is visible (the bishop scans g7); Qg4+ liberates the g-file (access to g7); Bg7 or Qg7 mates; liberation and killer common squares work together. Limit: a check that locks escapes only works if the mating square is really covered; if the king can find another square the check only spends time; the second example shows a locked-king check that looked winning but the opponent escaped. `[C8 L314]`
 24. Lecture 316: Bg6+ Kxg6 Qxg5+ Kf7 Qe7+ mates. Bg6+ is a double check (king must move) and double checks take priority; a candidate killer square (g5) is visible; Qxg5+ liberates the g-file; Qe7+ is the final blow. Limit: a double check only works if the killer square really mates; if the king can escape or cover the square the check only spends time; the second example shows a double check that looked winning but the opponent escaped. `[C8 L316]`
 25. Lecture 406: Rh6+ Kxh6 Qxf6+ Kh7 Rh3+ Kg8 Qe6+ Rf7 Qe8+ Kg7 Qh8+ Kg6 Qh6++ mates; Rh6+ is a check that creates a weakness, Qh6++ the final blow; the opponent resigned. Limit: a check that creates a weakness only works if the weakness is exploitable; if the opponent can cover the square or give a check first the check only spends time; the second example shows a check that looked like it created a weakness but the opponent escaped. `[C8 L406]`
+
+## Empty squares as targets (course 14, lecture 3)
+
+26. Use a short target list before you make a check list: in a complex position the checks are too many to test, and a check that hits no target only wastes the tempo. Treat an empty square as a target of its own: a square where your queen checks the king and hits a loose piece is worth as much as the piece, so put it on the list. Build the list from two things only, the loose enemy piece and the enemy king; squares that touch only one of the two are not on the list. Every enemy answer to a check must come from the same short list: a check that lands on a target square gives you the tempo for the next step, and the enemy cannot guard the target in the same move. When your piece is pinned and attacked, look for a check on the pin line: a check that puts a piece on the pin line frees the pinned piece, and the pinned piece then takes a big target. Count the king's squares before you count the fork squares: a check that leaves the king five squares buys nothing, so take the check that cuts most of them. Procedure: mark each enemy piece that has no defender; write the square of the enemy king; for each unguarded piece write every empty square where your queen would both check the king and hit that piece; cross out every square you cannot reach with a check in one move; play the first check, write the king's new square and run the same list again from it; when one of your pieces is pinned and attacked, test the squares on the pin line first, before any retreat. Tips: keep the list short, since a square that does not check the king is not on it; say the two needs out loud: check, and hits the loose piece; write the squares on paper or point at them, do not hold them in your head; when the list is empty the piece is not a target, so look for another one. Use it when a loose enemy piece and the enemy king stand on reachable lines (list the fork squares before you look at any check), your queen has no useful check (move her one step nearer a listed square and say which square that is), one of your pieces is pinned and attacked (test the pin line for a check that frees it), the king has many escape squares (take the check that cuts the most of them). Limit: the list fails when the enemy has no loose piece, because there is then no target to build it from, and when the enemy can answer the check by taking the checking piece; a fork square on the same file as the loose rook fails at once, because the rook takes the checking queen; and a check that works only because a pawn blocks one escape square stops working when that pawn is gone, since the king steps out and the fork is gone. `[C14 L3]`
+
+## Target sets for a perpetual check (course 14, lecture 14)
+
+27. Name the kind of target you need before you look for a move: with a queen against a queen and no attack, the targets are the squares your checks need. Write a set of squares, not one square: a repetition needs a set, for example e8 together with e4, or c8 together with f5. The set is either complete or worth nothing: one square missing from a set gives no repetition, however good the other squares are. The missing square is often the one both queens want: find the square the enemy can also use, because that is the square that is incomplete. A move that takes the square from the enemy and keeps it for you is the move, and a pawn push can do that job cheaply. Finding the move in a puzzle proves nothing: only the same process, used again in a game where nobody says a solution exists, proves the skill. Procedure: write every check your queen can give and the king's answer to each; group the squares into sets that repeat and write each set on one line; mark the set that is one square short; name the piece that can take or block that square for the enemy; look for a cheap move that covers the square, including a pawn move; play the move and check that the enemy's capture leaves your set open. Tips: a pawn move is often the cheapest way to deny a square to a queen; write the set as a pair or a triple, since a set of three is easier to complete; check what the enemy gains when the capture opens a new set for you; judge the line by the checks, not by the material count. Use it when your queen has no attack but many checks (write the repetition sets before any candidate move), one square holds two sets together (spend the move on that square), the enemy queen stands on the only square that blocks a set (look for the move that makes it choose), you find the answer at once in a puzzle (write the process down, because the puzzle gave you a hint that a game never gives). Limit: the method fails when the enemy has a perpetual check or a mate of its own, because the drawing set then never arrives, and when the pawn move that covers the square opens a new weakness, such as a passed pawn or a check on your own king, and the checks then stop. `[C14 L14]`
 
 ## Examples
 
@@ -573,6 +581,55 @@
 ```
 
 - Example 2 - The Queen On B3 `[C8 L406]` is the same position and line as U031 Example 57 ([U031](../part-04/U031-pin-exploit.md)).
+### Example 38 · the check that frees the pinned piece `[C14 L3]`
+
+```text
+  Position:  White: king g1, queen b5, bishop e1, pawns g2 h2. Black: king f6,
+             queen h4, rook d1, pawns g7 h6. White to move. The rook on d1
+             attacks the bishop, which is pinned on the first rank, so the
+             bishop cannot take the black queen on h4.
+  Line:      1.Qf1+ check on the f file. The queen now stands on the pin line
+             between the bishop and the king, so the bishop is free. Black must
+             answer the check with the king or with 1...Qf4, and either way
+             2.Bxh4 wins the black queen.
+  Idea:      A check on the pin line changes the job of the pinned piece, and
+             the piece set free takes the big target.
+  Source:    schematic, built for this lesson from the video's point about the
+             check on f1.
+```
+
+### Example 39 · the set that is one square short `[C14 L14]`
+
+```text
+  Position:  White: king h3, queen e6, pawns d2, e3, g2. Black: king h8, queen
+             c2, pawns b2, e4, g7, h6. White to move. White has checks on c8,
+             e8 and f5, and the square e4 is shared by both queens.
+  Line:      1.d3 attacks e4 with the pawn and keeps the e4 check for white. If
+             black takes with 1...Qxd3, the black queen leaves c2 and the checks
+             on c8 and f5 are open. If the black queen stays, white has 2.Qe8+
+             and then 3.Qe4+ with the pawn guarding e4.
+  Idea:      The target was a set of squares, and the missing square was the one
+             the enemy queen also used.
+  Engine:    Stockfish 16 gives 1.d3 as the best move, but white is still worse
+             (about -1.1): the checks are white's best try, not a proven draw.
+  Source:    position from the diagram supplied by the user; the checks and the
+             capture checked with a chess library.
+```
+
+### Example 40 · the black queen takes the pawn `[C14 L14]`
+
+```text
+  Position:  The same position after 1.d3 Qxd3, white to move. The black queen
+             has left c2 and stands on d3.
+  Line:      2.Qc8+ forces the king to h7, and 3.Qf5+ gives check again. The
+             black king is on h7 with the checks coming from c8 and f5, which is
+             the second set of the lesson.
+  Idea:      Count the enemy's capture as part of your own plan: the capture can
+             open the set you needed.
+  Source:    reused from Example 1, same position; every move checked with a
+             chess library.
+```
+
 
 ## Where each part comes from
 
@@ -602,4 +659,7 @@
 - `[C8 L314]` Transcript: the lecture on queen h4, killer common square g7 and bishop g7 mate, sent 10.12.2026. The user gave puzzle id 8999, and Example 1 is that puzzle.
 - `[C8 L316]` Transcript: the lecture on bishop g6 check, killer common square g5 and queen e7, sent 10.12.2026. The user gave puzzle id 9008, and Example 1 is that puzzle.
 - `[C8 L406]` Transcript: the lecture on rook h6, queen f6 and the killer common square, sent 10.12.2026. The user gave puzzle id 241, and Example 1 is that puzzle.
+- `[C14 L3]` One video lesson on solving complex tactics, transcript and one board diagram supplied by the user. The video gives no FEN. The diagram does not agree with the narration (the queen stands on f6, and 1.Qc8+ cannot be played from f6), so both examples below are schematics built for this lesson.
+- `[C14 L3]` Engine check (Stockfish 16, depth 22, every line played with python-chess): Example 1 is removed: the white king on g1 is in check from the rook on d1, so the position is illegal with white to move, and a queen check on d8 can always be met by ...Rxd8 down the same file. Example 2 was confirmed: 1.Qf1+ wins the queen (about +5).
+- `[C14 L14]` One video lesson on organising targets into sets, transcript and one board diagram supplied by the user. The diagram is upright and legal, and all pieces of it are set up. One fact of the video is confirmed: the square e4 is contested, because the black queen on c2 can take a white queen there. The long repetition is not verified, so the example claims only the checks that are on the board. Moves checked with a chess library.
 

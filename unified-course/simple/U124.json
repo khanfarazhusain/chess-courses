@@ -391,6 +391,53 @@
      ]
     }
    ]
+  },
+  {
+   "h": "Pieces and mate squares together",
+   "pts": [
+    {
+     "n": 44,
+     "x": "A mate square belongs on the target list.",
+     "sub": [
+      "A square where a check would mate is a target even when no piece stands on it yet, a target with no value printed on it.",
+      "A balanced piece is one move from hanging: add one attacker, or remove one defender, and the piece is lost.",
+      "Hit targets of different kinds with one move: a move that attacks a piece and covers or threatens a mate square cannot be answered by one reply, while two threats of the same kind are often met by one reply.",
+      "The piece that guards the mate square is often the real target: when it has to leave its post, the piece it also guarded is lost, so say which enemy piece guards the mate square before you choose a move.",
+      "Count the enemy's replies, not your threats: one reply covers one threat, and two threats of different kinds need two replies, which rarely exist.",
+      "When the position looks complicated, list the targets before any move: complexity is the reason for the list, not the excuse to skip it, and when the list is long the first move is usually cheap to find."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write the loose pieces on both sides.",
+      "Write the balanced pieces with the count on each.",
+      "Write the mate squares and note which enemy piece holds each of them.",
+      "Look for one move that touches two of these points of different kinds.",
+      "Count the enemy replies that meet both threats at once.",
+      "When the count is zero play the move, when it is one look for a better square for the same piece."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "When you see a mate square now: attack the piece that guards it.",
+      "When two loose pieces stand on different lines: look for the one square that hits both.",
+      "When the enemy has one defender for two jobs: play the move that makes the choice.",
+      "When the position is complicated: write the target list before any candidate move."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the enemy can meet both threats with one move, such as a check of its own, because then the double attack never lands.",
+      "It also fails when the mate square looks free but an enemy piece you have not counted can cover it, so the count must include the king and the pawns."
+     ]
+    }
+   ]
   }
  ],
  "confirm": [

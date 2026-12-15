@@ -97,6 +97,55 @@
      ]
     }
    ]
+  },
+  {
+   "h": "The trigger before the move",
+   "pts": [
+    {
+     "n": 12,
+     "x": "A move you understand is not a move you will find.",
+     "sub": [
+      "Study each tactic twice, why it works and which observation on the board starts the search; understanding an answer afterwards is not the same as finding it.",
+      "Start from the static features, not from moves: list the pieces with no defender (a piece with no defender is a target before it is anything else), the squares with no defender, and the colour of each bishop.",
+      "The trigger must be cheap: one look at the board gives it, such as a bishop with no rival on its colour, a rook with no defender, a knight on a bare square.",
+      "Spend the time only after a reason arrives: \"this move makes two threats\" is reason enough to buy one more minute of calculation.",
+      "Chain the observations with no jump: two loose targets, then one move that hits both, then the calculation.",
+      "A move that goes backwards is normal when it hits two targets: a queen that returns to its own first rank looks wrong and wins a piece."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write the static features before any move (loose pieces on both sides, bare squares, the colour of each bishop).",
+      "Name the enemy pieces with no defender and the ones with no good square.",
+      "Ask for one move that hits two of them at the same time.",
+      "Calculate only now, and count the enemy answers that save both pieces.",
+      "When the enemy can save both, go back to the first step with the next feature.",
+      "Write the trigger in one line, so the same shape comes back in your next game."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "The trigger is one sentence and the calculation comes after it.",
+      "Write triggers in your notebook, not moves.",
+      "When two enemy pieces stand with no defender: look for one move that hits both before you look at checks.",
+      "When your queen has a choice of direction: test the square that touches the most loose pieces, even if it is behind your own line.",
+      "When one side owns the only bishop of a colour: treat that bishop as the main attacker and look for the squares of that colour near the enemy king.",
+      "When nothing looks loose, count the defenders again before you move."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the list of features is empty, because there is then nothing to start from and only a calculation can help.",
+      "It also fails when your own king is not safe: two loose enemy pieces mean nothing if you are mated in one."
+     ]
+    }
+   ]
   }
  ],
  "confirm": []

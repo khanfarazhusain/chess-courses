@@ -486,6 +486,188 @@
      ]
     }
    ]
+  },
+  {
+   "h": "The full system: one checklist",
+   "pts": [
+    {
+     "n": 45,
+     "x": "How to use this lesson:",
+     "sub": [
+      "Run the twelve stages in order on every position, in a puzzle or in a game.",
+      "Stop at the first stage that gives one good move, then run the audit stage before you play it.",
+      "A full pass over a normal position takes about one minute."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "Stage 0 - set up:",
+     "sub": [
+      "Write the enemy threat in one sentence (which piece lands where, and what it wins).",
+      "Count your own loose pieces, attacked and undefended.",
+      "Look at your own king (open lines toward it, bare squares next to it, pinned pieces).",
+      "Stop rule: when a forced mate is against you, only the moves that answer that mate are worth a look."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "Stage 1 - three piles, both sides:",
+     "sub": [
+      "Safe, in trouble now, in trouble later.",
+      "A piece that gains one defender stays in the later pile."
+     ]
+    },
+    {
+     "n": 48,
+     "x": "Stage 2 - the enemy king box:",
+     "sub": [
+      "Write the king's square, every square it can move to next move and every square that keeps it in place, and who guards each one.",
+      "Ask two questions: can I make a guard leave, and can I take a square away?",
+      "The box comes first, because mate ends the game before any count of material matters."
+     ]
+    },
+    {
+     "n": 49,
+     "x": "Stage 3 - the material board:",
+     "sub": [
+      "For every enemy piece write attackers and defenders.",
+      "The king alone is not a defender: a piece held only by its king is a zero against zero target, because the king cannot hold it and stay safe.",
+      "Add three more kinds of target: empty squares where a check also hits a loose piece, entry squares on the enemy back rank, and the sets of squares a perpetual check needs.",
+      "A defender that can be taken next move does not count, and a defender with two jobs counts once."
+     ]
+    },
+    {
+     "n": 50,
+     "x": "Stage 4 - score:",
+     "sub": [
+      "A mate threat beats a material threat, always.",
+      "Two threats against zero: play it.",
+      "One against one: answer theirs and make a new one in the same move.",
+      "Zero against zero: improve a piece, or go back to stage 2 and look for a net.",
+      "A check is only as good as the threat it stops: ask what the enemy does after the forced answer, and if the enemy's own mate is still there, the check bought nothing.",
+      "Value order, from best to worst: mate, then a forced win of material, then a draw, then a quiet improvement.",
+      "A check that only reaches a draw is worse than a quiet move that wins, however forcing it looks."
+     ]
+    },
+    {
+     "n": 51,
+     "x": "Stage 5 - make the candidate from four sources:",
+     "sub": [
+      "A move that touches two targets.",
+      "A move that shrinks the king box or takes a square in it.",
+      "A quiet move that removes a square, guards a weak point, or frees a piece.",
+      "A sacrifice of one of three kinds: S1 pull a defender off a target (the defender may be the king), S2 open a line for the piece that stands behind the sacrificed piece, S3 take a piece next to the king, or a piece the king holds alone, with check.",
+      "Do not start with a list of checks.",
+      "A move that goes backwards is normal when it reaches a target."
+     ]
+    },
+    {
+     "n": 52,
+     "x": "Stage 6 - test every enemy reply:",
+     "sub": [
+      "Order the candidates, then prove the first three in order and stop at the first proof (the coded part of this system found the answer first in 13 of 25 test cases and in the top three in 19, so the first three are the right place to look).",
+      "Never play the top move because it is the top move: a score orders moves, it does not decide.",
+      "Quiet key rule: a move that is not a check and not a capture will not come from a score, so when the position may have a quiet key, write your own quiet candidates and prove them before the checking ones.",
+      "Tie rule: when two candidates both mate, count the enemy replies in each line and take the one with fewer.",
+      "If the counts are equal, take the shorter line.",
+      "Mate count: rank two mating lines by their length.",
+      "A mate in three beats a mate in six, and a plain score treats the two as equal.",
+      "For a check or a mate, play every legal enemy reply and answer each one: the key is proven only when every reply is answered.",
+      "For a quiet move, test take, block, guard, and the enemy's own forcing move.",
+      "For a sacrifice, count the enemy replies, the guards on the target and the lines into the king box: the sacrifice is real when one of those three changed in your favour, and if none changed the move is a loss."
+     ]
+    },
+    {
+     "n": 53,
+     "x": "Stage 7 - continue or stop the line:",
+     "sub": [
+      "Recount the king box and the targets after every move.",
+      "One legal enemy reply means the net is closing, so continue.",
+      "A new target means continue.",
+      "No new target and no smaller box means stop the line."
+     ]
+    },
+    {
+     "n": 54,
+     "x": "Stage 8 - when the line almost works:",
+     "sub": [
+      "Name the exact failure (one square, one piece, one guard), then look for the move that hits that point and makes a second threat.",
+      "Two guards and one hit means the idea waits, one guard and one hit means the net closes."
+     ]
+    },
+    {
+     "n": 55,
+     "x": "Stage 9 - order the moves:",
+     "sub": [
+      "The check that clears the blocker comes first.",
+      "The capture that gives no check to the enemy comes first.",
+      "The quiet move that frees a piece comes before the forcing moves."
+     ]
+    },
+    {
+     "n": 56,
+     "x": "Stage 10 - audit before you play:",
+     "sub": [
+      "Is the strong move quiet?",
+      "Then check it twice.",
+      "Is one of your pieces pinned and attacked?",
+      "Look for a check on the pin line.",
+      "Did your move leave one of your own pieces loose?",
+      "Count them again."
+     ]
+    },
+    {
+     "n": 57,
+     "x": "Stage 11 - record and judge:",
+     "sub": [
+      "Write the trigger in one line, not the move.",
+      "In review ask whether this process could have found the move before you knew the answer, and if not, the explanation is hindsight.",
+      "Practise the process, not the puzzle count.",
+      "Keep a short log, writing for each position you miss the stage you skipped, and after twenty positions the log shows your own weak stage, the one to train (a miss is nearly always a skipped stage).",
+      "Check every new example with an engine before it enters a lesson (this rule found a wrong move order and a weak key in the course's own examples)."
+     ]
+    },
+    {
+     "n": 58,
+     "x": "The one-page checklist:",
+     "sub": [
+      "1. their threat, in one sentence.",
+      "2. my loose pieces and my king.",
+      "3. three piles, both sides.",
+      "4. the enemy king box, squares and guards.",
+      "5. two numbers on every enemy piece and on every square that matters.",
+      "6. score, mine against theirs, mate above material.",
+      "7. candidates: two targets, a smaller box, a quiet move, a sacrifice.",
+      "8. every enemy reply, answered.",
+      "9. targets and box counted again, after every move.",
+      "10. order and audit, then play."
+     ]
+    },
+    {
+     "n": 59,
+     "x": "When to stop thinking:",
+     "sub": [
+      "Your score is two against zero, so play the move.",
+      "The enemy has one legal reply, so the net is closing and you continue.",
+      "No new target and no smaller box, so stop the line.",
+      "The enemy has a check that comes first, so stop the line.",
+      "Only quiet improving moves remain, so play one and do not force a tactic."
+     ]
+    },
+    {
+     "n": 60,
+     "x": "What this system does not do:",
+     "sub": [
+      "A checklist finds candidates, it does not prove a win.",
+      "Stage 6 is the proof step, and it only works when you play the replies yourself.",
+      "The coded part of stages 2 to 5 was tested three times, with keys proven by Stockfish 19: on an old set of thirteen it put the answer first in 7 cases and in the top three in 10.",
+      "On a fresh set of twelve, built after the rules were fixed, first in 6 and in the top three in 9, so the two sets agree within one case and there is no sign that the old number came from tuning.",
+      "The fresh set showed the blind spot: keys that check came first in 6 of 7, keys that do not check came first in 0 of 5 and in the top two in 1 of 5 (a quiet mate net, a defensive move, a promotion), which is why stage 6 starts with the quiet candidates you write yourself.",
+      "Still untested, so treat both with care: a plan of ten moves, and a position where the answer comes from play, not from a problem.",
+      "Only two of the twenty-five test positions come from a real game, and that is the next test to build."
+     ]
+    }
+   ]
   }
  ],
  "confirm": [

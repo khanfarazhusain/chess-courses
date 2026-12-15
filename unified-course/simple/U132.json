@@ -68,6 +68,54 @@
      ]
     }
    ]
+  },
+  {
+   "h": "How deep to calculate",
+   "pts": [
+    {
+     "n": 8,
+     "x": "Use the target list as the stop-and-go signal, not as a first hint.",
+     "sub": [
+      "Count the targets again after every move you calculate, and say the count after each move, not only at the start.",
+      "Continue the line while new targets appear: a loose piece or a balanced piece that shows up after the enemy reply is the evidence you need.",
+      "Stop when the targets run out: when no piece and no square is loose or balanced, reject the line, because one more move of search finds nothing; a line that ends with no target has ended for good, not for now.",
+      "Do not ask \"did it work?\", ask \"what is loose now?\": a check that is blocked often wins on the next move, because the block puts a new loose piece on the board.",
+      "Turn a balanced piece into a loose one in two ways only, add an attacker or take one defender away; no other change makes a piece hang, so write the change you need: one more attacker, or one less defender.",
+      "Calculate the line that creates the most targets first: order the candidates by how many new targets each makes, and choose the first line by the target count, not by the look of the move (one check can create targets for you while another creates one for the enemy).",
+      "Depth is not the skill; the count is the skill."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write the loose pieces and the balanced pieces before the first move.",
+      "Play the candidate move and the enemy's most testing answer.",
+      "Count the targets again in the new position.",
+      "When the list is longer or equal continue the line, when it is empty stop.",
+      "When a piece is balanced ask which of the two changes you can make, a new attacker or one defender removed.",
+      "Between two candidates calculate first the one that makes more targets."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "When the enemy blocks your check: count the blocker and continue.",
+      "When a piece is balanced: look for the move that removes its defender.",
+      "When two candidate moves look equal: take the one that makes more targets.",
+      "When the target list is empty at the end of a line: reject it and start the next candidate."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Where it fails:",
+     "sub": [
+      "The rule fails when the targets keep appearing for both sides, because then a deep line may be winning for the enemy.",
+      "It also fails when the real point is a kingside attack with no loose piece at all, where a mate net needs a different test than the target count."
+     ]
+    }
+   ]
   }
  ],
  "confirm": []

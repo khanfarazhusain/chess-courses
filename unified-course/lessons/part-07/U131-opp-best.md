@@ -2,11 +2,11 @@
 
 *Part 7: Calculation and evaluation*
 
-**Builds on:** [U001](../part-01/U001-glossary.md) First words: a glossary of every term in the course, [U003](../part-01/U003-board.md) The board, the pieces and the starting position, [U010](../part-01/U010-check-mate.md) Check, the three defences, and checkmate, [U022](../part-03/U022-exchange-count.md) Judging an exchange: attackers, defenders and the last recapture, [U025](../part-03/U025-forcing-moves.md) Forcing moves: checks, captures and threats, [U036](../part-04/U036-discovered.md) The discovered attack, [U054](../part-04/U054-quiet-move.md) The quiet move: no check, no capture, no mercy, [U058](../part-05/U058-combination.md) Combinations: chains of motifs, and the sacrifice that forces, [U059](../part-05/U059-mating-net.md) Building the mating net: take the escape squares, [U101](../part-06/U101-threats-opening.md) Make threats: the move that costs him a move, [U112](../part-06/U112-opening-traps.md) Opening traps, [U122](U122-candidate-order.md) The candidate order: checks, then captures, then threats, [U124](U124-spices.md) The spices of a forcing move: what a forcing move must also gain, [U126](U126-common-squares.md) Common squares: the squares your pieces share, [U127](U127-liberation.md) Liberation: free the blocked piece, [U128](U128-lock-king.md) Lock the king: cages and locking moves
+**Builds on:** [U001](../part-01/U001-glossary.md) First words: a glossary of every term in the course, [U003](../part-01/U003-board.md) The board, the pieces and the starting position, [U010](../part-01/U010-check-mate.md) Check, the three defences, and checkmate, [U022](../part-03/U022-exchange-count.md) Judging an exchange: attackers, defenders and the last recapture, [U023](../part-03/U023-loose-pieces.md) Loose pieces drop off: the unprotected-piece scan, [U025](../part-03/U025-forcing-moves.md) Forcing moves: checks, captures and threats, [U028](../part-04/U028-fork.md) The fork: knight forks, check forks and triple forks, [U036](../part-04/U036-discovered.md) The discovered attack, [U047](../part-04/U047-counter-threat.md) The counter-threat: answer with a bigger threat, [U051](../part-04/U051-back-rank.md) The back rank, [U054](../part-04/U054-quiet-move.md) The quiet move: no check, no capture, no mercy, [U058](../part-05/U058-combination.md) Combinations: chains of motifs, and the sacrifice that forces, [U059](../part-05/U059-mating-net.md) Building the mating net: take the escape squares, [U101](../part-06/U101-threats-opening.md) Make threats: the move that costs him a move, [U112](../part-06/U112-opening-traps.md) Opening traps, [U122](U122-candidate-order.md) The candidate order: checks, then captures, then threats, [U124](U124-spices.md) The spices of a forcing move: what a forcing move must also gain, [U126](U126-common-squares.md) Common squares: the squares your pieces share, [U127](U127-liberation.md) Liberation: free the blocked piece, [U128](U128-lock-king.md) Lock the king: cages and locking moves, [U130](U130-targets-first.md) Targets before moves; dream the final position first
 
 **Terms met here before their full lesson** (their basic meaning is in [U001](../part-01/U001-glossary.md), the glossary): *initiative* → [U160](../part-08/U160-initiative.md); *key square* → [U209](../part-12/U209-key-squares.md).
 
-**Merges 7 source lessons:** C5 L47 *The In-Effect Clause*; C5 L78 *The In-Effect Clause*; C8 L26 *Play The Opponent, Not The Position*; C8 L79 *One Reply Means One Line*; C8 L91 *The Forced Reply Tells The Next Check*; C8 L148 *Assume The Opponent'S Best Move*; C8 L192 *Every Answer Still Loses*
+**Merges 9 source lessons:** C5 L47 *The In-Effect Clause*; C5 L78 *The In-Effect Clause*; C8 L26 *Play The Opponent, Not The Position*; C8 L79 *One Reply Means One Line*; C8 L91 *The Forced Reply Tells The Next Check*; C8 L148 *Assume The Opponent'S Best Move*; C8 L192 *Every Answer Still Loses*; C14 L2 *Loose Pieces And The Saving Threat*; C14 L12 *The Two Threats Ledger*
 
 *Merged edition: the points of every source lesson are rewritten into single statements. Each statement keeps every detail of the source points listed in its tag; `traceability/merged.csv` maps every source point to its statement.*
 
@@ -24,6 +24,14 @@
 4. Lecture 91: three checks existed: the capture on f1 was dropped (the queen recapture defended h3); the queen capture on h3 was dropped (the king had squares and nothing followed); the rook capture on h3 was kept: the defender had one reply, on h2, which left f1 weak; the rook capture on f1 was then a check and the rook took back with mate. The forced reply names the next square, so read it before you calculate; a check that takes a pawn also opens the file for the rooks. Procedure: list the checks, drop the ones whose reply defends the key square, play the check with one reply, name the square that reply weakens, play the check on that square. Tips: one reply tells you where the weakness is; a forced block weakens the square it leaves; two checks can be enough. Limit: a forced reply can also give the defender a good square and the follow-up check may be guarded; the transcript's lines are forced mates; when the reply improves the defence the first check gains only a tempo. `[C8 L91]`
 5. Lecture 148: three checks existed; the queen check on f7 looked best because the rook reply won an exchange, but the defender does not have to play that: the queen could take on f7 and the position was a knight down (the transcript calls it a cold shower move); the queen checks on f8 and h8 were also unconvincing; the rook check on g7 forced the reply, opened the file for our rook, and the rook reached e8 with check; one reply, a queen block, allowed the capture on f8 and the rook was won. Calculate the defender's best move, not the move that suits you: write down the defender's best reply for each check, drop the checks that fail against it, keep the check that forces the reply, use the opened file, win the material. Tips: the best reply is the one that hurts you; a line that needs a bad reply is a work of fiction; a forcing check leaves one reply; the opened file is the gain. Limit: assuming the best reply costs time and in a fast game the practical move may be the shorter line; the transcript's line wins a rook by force; count the reply before you commit. `[C8 L148]`
 6. Lecture 192: the position was already good: the enemy king was in a cage and many escape squares were covered; the task was to make it decisive. Four checks were listed: the queen checks on b7, c6 and b8 and the bishop check on c6; Qb8 had no follow-up, Qb7 could be taken by the bishop or the knight, Qc6 lost material, so all were dropped; the bishop check on c6 was the move: it opened the d-file for the rook, so the rook on d1 could join the attack; every answer then lost: the knight takes and the queen mates on b7; the knight blocks and the queen takes on b7; the bishop takes and the queen takes on c6 and mates on c8. Follow the spices: a lock, a killer square and a liberation. Procedure: name the spice already in the position (the cage, the squares you cover), list every check and test the replies, drop the checks the enemy can take with a free piece, play the check that also frees a piece behind it, check every enemy answer (not only the first), take the mate each answer allows. Tips: a good position needs one move, not many; one check can work for three different answers; a check that opens a file brings in another piece; follow the spice trail (each move makes the next). Limit: one line is longer than the transcript says; when the enemy bishop takes on c6 there is no mate in one: the queen takes, and the mate comes on c8 after two more checks; the win is there, but count the moves. `[C8 L192]`
+
+## Loose pieces and the saving threat (course 14, lecture 2)
+
+7. List every piece of yours that can be taken before you look at a move: a piece with one enemy attacker and no defender is on fire, and two such pieces set the size of the problem. When two of your pieces are attacked, one move cannot save both: count them first, save one, and buy the time to save the other. A move that leaves the attacked square and makes a threat pays for the other piece: only a real threat makes the enemy answer, and that answer is your free move. Count attackers and defenders on the enemy entry square before you call a back rank weak: one attacker against one defender is not a weakness yet, an entry square with no defender is. An undefended enemy piece is the target for your saving move: if the enemy queen must answer, it cannot take your other piece. A saving move that also threatens mate ends the position at once: save and threaten in one move, and the enemy never gets the free move that takes the second piece. Procedure: write down each of your pieces that an enemy piece attacks and mark whether it has a defender; write down the enemy squares held by one attacker against one defender, and the enemy squares with no defender at all; mark the enemy pieces with no defender that stand on a line your queen or your rook can reach; look for one move that leaves the attacked square and hits a marked point; test the enemy's three answers to the threat (block the line, capture the piece that makes the threat, or guard the point), and if the enemy has a free move that does none of these the threat is not real; save the second piece on your next move, while the enemy is busy. Tips: count your loose pieces before you count candidate moves; a saving move with no threat is half a move, since the enemy gets a free move too; look at the enemy entry square on the back rank before you look at checks; say out loud which piece you save and which one you leave. Use it when two of your pieces are attacked and no single move guards both (look for the saving move that also makes a threat), the enemy back rank shows a square with no defender (look for a saving move that lands on that rank), an enemy piece stands with no defender (aim your saving move at it); when every saving move you find is quiet, calculate, because the position may need a defensive move instead. Limit: the method fails when the enemy has a forcing move that ignores your threat (a check or a capture that comes first makes your threat weightless, and the second piece falls), and when your own king is open (with an unsafe king the saving move is a king move, not a threat). `[C14 L2]`
+
+## The two threats ledger (course 14, lecture 12)
+
+8. Count threats as a ledger, with one column for each side: write your own threats on one line and the enemy threats on the other before any move, then write the score under the columns (for example one one). The score decides the move: two threats against zero cannot both be met; one against one needs a move that changes the score. Defend and threaten with the same move: the move that answers the enemy threat and makes a new one takes the score from one one to one zero. When you are ahead on the ledger, expect the counter: the enemy will try to save one piece and make a threat, and the score returns to one one. At an equal score the side to move has the tempo, because it can add a threat first, so in practice count a half point for the move. Make the new threat on the soft targets: the pieces with one defender or none are where the second threat comes from. Procedure: write your threats in one column and the enemy threats in the other; write the score; when your score is not higher, look for a move that meets their threat and makes a new one; test the new threat on a soft target and count the enemy replies that meet both threats; after the enemy reply write the score again before the next move; play on while the score moves toward one zero, and stop when it does not. Tips: write the ledger on paper, since the score is easy to lose in the head; a threat against a piece with two defenders is not a threat yet; their reply usually makes a threat of its own, so expect it and count it; two threats of the same kind are weaker than two of different kinds. Use it when the position looks messy (write the two columns before any candidate), the score is one one and their threat is a mate (look first for a move that defends the mate square and hits one of their pieces), your score is one zero (look for the enemy's counter threat and answer it in the same move); when no move changes the score, improve the position of one piece instead. Limit: the ledger fails when a threat cannot be seen from the pieces on the board, as with a quiet pawn move that prepares a fork two moves later, and when one enormous threat outweighs two small ones, because a mate ends the game before the material count can be settled. `[C14 L12]`
 
 ## Examples
 
@@ -206,6 +214,53 @@
 ```
 
 - Example 2 - The Queen On H2 `[C8 L192]` is the same position and line as U024 Example 29 ([U024](../part-03/U024-safety-check.md)).
+### Example 14 · the saving move that mates `[C14 L2]`
+
+```text
+  Position:  White: king g1, queen b6, rook a3, pawns f2 g2 h2. Black: king
+             g8, rook c7, queen d7, pawns f7 g7 h7. Black to move. The white
+             queen attacks the rook on c7, and white has no defender on the
+             first rank.
+  Line:      1...Rc1 mate. The rook leaves the attacked square and lands on the
+             first rank, where the king on g1 is held in by its own pawns on
+             f2, g2 and h2.
+  Idea:      A saving move that also mates ends the position at once, so the
+             second piece never needs a rescue.
+  Source:    schematic, built for this lesson from the video's point about the
+             back rank.
+```
+
+### Example 15 · the enemy threat `[C14 L12]`
+
+```text
+  Position:  White: king h1, queen e6, rook c4, knight b3, pawns a2, b2, g2,
+             h2. Black: king g7, queen b6, rook f3, bishop c1, pawns a7, b7, d6,
+             g6, h7. White to move. Black has one threat: 1...Rf1 is mate, since
+             the king on h1 is held by its own pawns.
+  Line:      A quiet move allows 1...Rf1 mate. The ledger is one threat to black
+             and none to white, so white must answer the mate square first.
+  Idea:      Write the enemy threat down before your own. The mate on f1 is the
+             line that must be answered in the next move.
+  Source:    position from the diagram supplied by the user; the mate checked
+             with a chess library.
+```
+
+### Example 16 · one move, two jobs `[C14 L12]`
+
+```text
+  Position:  The same position as Example 1, white to move. The mate square f1
+             is defended by nothing.
+  Line:      1.Qe2 defends f1 along the diagonal and attacks the rook on f3 at
+             the same time. The mate is gone, the rook is attacked by the queen
+             and by the pawn g2, and the ledger turns from one one to one zero.
+  Engine:    Stockfish 19 prefers 1.gxf3 at 20 plies, so 1.Qe2 shows the method
+             and is not the best move in the position.
+  Idea:      One move that answers the enemy threat and makes your own takes
+             the score to one zero, and black must answer on your terms.
+  Source:    reused from Example 1, same position; the defence of f1 and the
+             attack on f3 checked with a chess library.
+```
+
 
 ## Where each part comes from
 
@@ -216,4 +271,7 @@
 - `[C8 L91]` Transcript: the lecture on the checks on h3 and the capture on f1, sent 10.12.2026. Its position has no board image and no FEN, so it is not used. Example 1 repeats puzzle 9006, first used in L51. Example 2 repeats puzzle 825, first used in L69.
 - `[C8 L148]` Transcript: the lecture on the queen checks on f7, f8 and h8 and the cold shower move, sent 10.12.2026. Its position has no board image and no FEN, so it is not used. Example 1 repeats puzzle 6695, first used in L76. Example 2 repeats puzzle 14155, first used in L82.
 - `[C8 L192]` Transcript: the lecture on the checks on b7, c6 and b8, sent 10.12.2026. The board image sent with it gave the position, which was checked with python-chess. Example 2 repeats puzzle 1389, first used in L56.
+- `[C14 L2]` One video lesson on how strong players avoid blunders, transcript and one board diagram supplied by the user. The video gives no FEN and no move order, and the diagram leaves out most pieces, so both examples below are schematics.
+- `[C14 L2]` Engine check (Stockfish 16, depth 22, every line played with python-chess): Example 1 is removed: black has a forced mate that starts with 1...Ra1+, so the saving move 1...Qa5 is not the point of the position.
+- `[C14 L12]` One video lesson on making a complex position simple, transcript and one board diagram supplied by the user. The diagram is set up with all of its pieces and one fact of the video is confirmed by it: black threatens mate on f1. The video's counted move 1.Qe2 is legal here and defends f1, and it wins no piece in one move, so the examples claim only what the diagram shows. Moves checked with a chess library.
 

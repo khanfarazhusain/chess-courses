@@ -1,13 +1,13 @@
 # The unified chess course
 
-One course, from the rules of the game to master technique, built from the 14 course files in the root of this repository (about 1,600 lessons). Start at **[SYLLABUS.md](SYLLABUS.md)**, then read [U001](lessons/part-01/U001-glossary.md) and [U002](lessons/part-01/U002-course-frame.md).
+One course, from the rules of the game to master technique, built from the 15 course files in the root of this repository (about 1,600 lessons). Start at **[SYLLABUS.md](SYLLABUS.md)**, then read [U001](lessons/part-01/U001-glossary.md) and [U002](lessons/part-01/U002-course-frame.md).
 
 | | |
 |---|---|
 | Unified lessons | 234, ids `U001` to `U234`, in 13 parts |
-| Source lessons merged | 1,631 (every lesson, principle, rule block and file introduction) |
-| Source points kept | 34,657 (each one printed, or merged into a point that contains all its words) |
-| Source examples kept | 3,449 (3,118 printed whole; 331 were the same position and line used twice, printed once and pointed to) |
+| Source lessons merged | 1,648 (every lesson, principle, rule block and file introduction) |
+| Source points kept | 35,048 (each one printed, or merged into a point that contains all its words) |
+| Source examples kept | 3,470 (3,139 printed whole; 331 were the same position and line used twice, printed once and pointed to) |
 | Verification | [VERIFICATION.md](VERIFICATION.md), all checks pass |
 
 ## The merged edition
@@ -48,7 +48,7 @@ Every lesson now prints its points as merged statements (`merged/U###.md`), and 
 | `lessons/part-NN/U###-slug.md` | the lessons |
 | `traceability/SOURCE_TO_UNIFIED.md` | every source lesson, in its file's order, with the unified lesson that holds it |
 | `traceability/units.csv` | the same map as a table |
-| `traceability/items.csv` | every source point and example (34,657 rows) with its unified lesson, section and status |
+| `traceability/items.csv` | every source point and example (35,048 rows) with its unified lesson, section and status |
 | `VERIFICATION.md` | the coverage and order report |
 | `tools/` | the scripts: `parse_sources.py` → `classify.py` (with `taxonomy.py`, `overrides.py`) → `build.py` (with `glossary.py`, `intro.md`) → `verify.py` |
 | `data/` | the parsed sources and the build output used by the checks |

@@ -1703,3 +1703,25 @@ Every lesson of every source file, in the source file's own order, with the unif
 |---|---|---|
 | PRE | Preamble And Index | [U002](../lessons/part-01/U002-course-frame.md) How this course is built and how to use it |
 | L1 | Targets Before Moves | [U130](../lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first |
+
+## C14: chess course 14 (new calculation course).txt
+
+| Source | Title | Unified lesson |
+|---|---|---|
+| PRE | Preamble And Index | [U002](../lessons/part-01/U002-course-frame.md) How this course is built and how to use it |
+| L1 | Context Before Candidate Moves | [U129](../lessons/part-07/U129-downsides.md) Downsides and the differential: match his faults to your strengths |
+| L2 | Loose Pieces And The Saving Threat | [U131](../lessons/part-07/U131-opp-best.md) Assume the opponent's best reply; play the opponent and his counterplay |
+| L3 | Empty Squares As Targets | [U126](../lessons/part-07/U126-common-squares.md) Common squares: the squares your pieces share |
+| L4 | Fixing The Near Miss | [U134](../lessons/part-07/U134-calc-learn.md) Learn from the line that failed; debug the variation |
+| L5 | Balanced Squares Near The King | [U130](../lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first |
+| L6 | Use The First Try As Information | [U134](../lessons/part-07/U134-calc-learn.md) Learn from the line that failed; debug the variation |
+| L7 | The Trigger Before The Move | [U120](../lessons/part-07/U120-calc-patterns.md) Use patterns you already know |
+| L8 | Work The Line From Both Ends | [U130](../lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first |
+| L9 | The Full Target List | [U130](../lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first |
+| L10 | How Deep To Calculate | [U132](../lessons/part-07/U132-calc-depth-clock.md) Choose the depth by the clock; know when to stop |
+| L11 | Pieces And Mate Squares Together | [U124](../lessons/part-07/U124-spices.md) The spices of a forcing move: what a forcing move must also gain |
+| L12 | The Two Threats Ledger | [U131](../lessons/part-07/U131-opp-best.md) Assume the opponent's best reply; play the opponent and his counterplay |
+| L13 | Three Piles: Safe, Now, Later | [U129](../lessons/part-07/U129-downsides.md) Downsides and the differential: match his faults to your strengths |
+| L14 | Target Sets For A Perpetual Check | [U126](../lessons/part-07/U126-common-squares.md) Common squares: the squares your pieces share |
+| L15 | Preconditions Before The Move List | [U130](../lessons/part-07/U130-targets-first.md) Targets before moves; dream the final position first |
+| L16 | The Full System: One Checklist | [U136](../lessons/part-07/U136-calc-loop.md) The calculation loop: few candidates, then try to break them |

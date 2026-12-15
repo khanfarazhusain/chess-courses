@@ -10,6 +10,7 @@
      "x": "",
      "sub": [
       "A **failed line is information**: ask what it lacked, not only that it failed.",
+      "Use the first candidate as information, not as a promise.",
       "The missing ingredient is often one piece on one square, or one piece left unprotected; **\"if only\" is a clue** because it names the missing ingredient.",
       "Change the **move order** and the **placement** (e.g. what if the queen checked from another square?); work backwards from the mating picture, not forwards from the first move."
      ]
@@ -29,6 +30,106 @@
      "sub": [
       "Use it when the sacrifice nearly works (name the missing piece), you need one more attacker (work back from the mate), the check fails because the queen is loose (protect it first), or the position has changed (try the old line again).",
       "Limit: not every failed line has a hidden win; some positions are simply bad and looking for a missing ingredient can waste clock on a hope; the failed line still teaches the downsides of the position even when no win exists."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Fixing the near miss",
+   "pts": [
+    {
+     "n": 4,
+     "x": "A candidate that almost works is not a dead candidate.",
+     "sub": [
+      "Write down the one square or the one piece where it breaks, and make that point the next target.",
+      "Name the failure point before you name a new move: a net of squares fails on one point at a time, and the name of the point is the whole answer (\"the rook on f8\", not \"it just fails\").",
+      "Fix the failure point with a move that also makes a second threat: a quiet fix gives the enemy one free move, and the net slips away.",
+      "Count the guards before you count the flight squares: two guards and one move to hit them means the idea waits (park it and improve a piece first); one guard and one hit means the net closes.",
+      "Count two kinds of covered square, held by a piece and refused because a piece there would be forked: both stop the enemy piece and both belong on the same list.",
+      "Run the same count at the next rung: after the enemy answers the position is new, so repeat the square count before you repeat the idea."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "What to do at the board:",
+     "steps": [
+      "Play the candidate out in your head to the point where it stops working.",
+      "Write the failure point as one square or one piece.",
+      "Ask what move hits that point and makes a second threat at the same time.",
+      "Count the guards on the failure point, and if there are two and you can hit only one, park the idea and look at another move.",
+      "When the guard falls, count the flight squares again from the new position.",
+      "Write down why the idea failed, so the next try starts from a fact."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "A fix without a threat is one move behind, because the enemy answers it for free.",
+      "Keep the near miss on the list, since a parked idea comes back in most games.",
+      "Count guards, not attackers, because the second guard is the one you forget.",
+      "When a candidate works except for one square: look for a move that hits that square and gives check at the same time.",
+      "When two enemy pieces guard the entry square: park the idea and improve a piece first.",
+      "When the enemy piece has one flight square: aim the second threat at the piece, not at the square.",
+      "When the net closes on the first try: count the squares once more before you play, to be sure no flight square was missed."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the failure point cannot be repaired in one move, and the second try then only loses time (two guards hold the entry square and each hit on one guard leaves the other).",
+      "It also fails when the enemy has a check of its own, because a threat that comes second never gets played."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Use the first try as information",
+   "pts": [
+    {
+     "n": 8,
+     "x": "When the first candidate nearly works, the exact reason it fails names the job the position needs.",
+     "sub": [
+      "Ask \"could this have been done earlier?\" before you force the line: the answer is often a move on the first turn, before the enemy commits.",
+      "When one piece is the only obstacle, force it to give up one job: a piece cannot hold two duties at one time, so make it choose and then use the other line.",
+      "Count the king squares first: a king with every square held needs only one check, so every move in the line must be a check, and a quiet move in a mating net wastes a turn.",
+      "Order the checks from the outside in: the check that removes the blocker comes first and the check that mates comes last.",
+      "Keep the facts a failed try gave you: an open file, a committed defender and a frozen king stay true even when the move itself was wrong."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "What to do at the board:",
+     "steps": [
+      "Play the first candidate to the point where it stops working and write that point down.",
+      "Ask what the position needed there, in one sentence (an open file, a committed defender, a free bishop).",
+      "Ask whether an earlier move could give you that thing for free.",
+      "Count the enemy king squares and, if all are held, keep every move a check.",
+      "Order the checks so that the one that clears the blocker comes first.",
+      "Check the enemy's two answers, the king move and the capture, and run the same pattern in both."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "Say why the first try failed before you look at another move.",
+      "Count the checks in the line.",
+      "When a defender takes a piece, ask what it can no longer defend.",
+      "Keep the failed line on paper, because the facts come back in the next position.",
+      "When a candidate fails on one piece: look for the move that makes that piece move first.",
+      "When the enemy king is frozen: look only at checks, ordered from the outside in.",
+      "When a defender must choose between two jobs: force the choice with a check.",
+      "When a try fails: write the fact it gave you, then start the search again from the first move."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the first candidate is wrong in its idea and not in its order, because a better order then saves nothing.",
+      "It also fails when time is short: a line that needs three exact checks is not a line to play without the count of the king squares behind it."
      ]
     }
    ]

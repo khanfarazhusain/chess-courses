@@ -4,11 +4,11 @@ Each lesson's theory is rewritten as short points in easy words (`unified-course
 
 Lessons rewritten: **233 of 234**. Errors: **0**.
 
-Totals: 3229 original points → 4338 new points; 18440 ideas mapped; 12006 hard facts checked; 1,887,119 → 1,832,929 characters.
+Totals: 3259 original points → 4413 new points; 18744 ideas mapped; 12021 hard facts checked; 1,928,514 → 1,875,951 characters.
 
 | Lesson | Title | Original points | New points | Ideas mapped | Hard facts | Characters before → after | Check |
 |---|---|---:|---:|---:|---:|---|---|
-| U002 | How this course is built and how to use it | 7 | 7 | 52 | 21 | 6,073 → 2,800 | pass |
+| U002 | How this course is built and how to use it | 7 | 7 | 52 | 21 | 6,227 → 2,800 | pass |
 | U003 | The board, the pieces and the starting position | 2 | 5 | 18 | 23 | 1,973 → 1,940 | pass |
 | U004 | How the pawn moves and captures | 2 | 8 | 23 | 15 | 3,288 → 3,313 | pass |
 | U005 | Pawn promotion | 1 | 4 | 10 | 5 | 1,495 → 1,412 | pass |
@@ -126,23 +126,23 @@ Totals: 3229 original points → 4338 new points; 18440 ideas mapped; 12006 hard
 | U117 | Do not panic: calculate | 9 | 9 | 70 | 23 | 7,983 → 7,286 | pass |
 | U118 | Lower the stakes of your errors; know when the position is critical | 10 | 11 | 78 | 4 | 8,741 → 8,363 | pass |
 | U119 | See the whole line in your head | 8 | 24 | 99 | 101 | 10,429 → 10,273 | pass |
-| U120 | Use patterns you already know | 5 | 11 | 36 | 2 | 4,031 → 4,074 | pass |
+| U120 | Use patterns you already know | 6 | 15 | 55 | 3 | 6,264 → 6,406 | pass |
 | U121 | Evaluate at the right moment: quiet positions and the horizon | 10 | 22 | 77 | 18 | 8,696 → 8,657 | pass |
 | U122 | The candidate order: checks, then captures, then threats | 30 | 43 | 313 | 133 | 34,392 → 35,260 | pass |
 | U123 | Choosing the best check, and drill bank A: positions opened by a check | 66 | 112 | 529 | 153 | 47,472 → 48,380 | pass |
-| U124 | The spices of a forcing move: what a forcing move must also gain | 16 | 43 | 208 | 73 | 20,478 → 18,459 | pass |
+| U124 | The spices of a forcing move: what a forcing move must also gain | 17 | 47 | 222 | 73 | 22,508 → 20,594 | pass |
 | U125 | The weakness of the last move | 18 | 30 | 164 | 84 | 14,419 → 13,851 | pass |
-| U126 | Common squares: the squares your pieces share | 25 | 39 | 217 | 68 | 18,748 → 17,259 | pass |
+| U126 | Common squares: the squares your pieces share | 27 | 47 | 256 | 70 | 23,519 → 22,248 | pass |
 | U127 | Liberation: free the blocked piece | 41 | 47 | 261 | 113 | 21,688 → 20,237 | pass |
 | U128 | Lock the king: cages and locking moves | 43 | 53 | 289 | 79 | 24,447 → 23,023 | pass |
-| U129 | Downsides and the differential: match his faults to your strengths | 8 | 23 | 98 | 46 | 12,360 → 12,148 | pass |
-| U130 | Targets before moves; dream the final position first | 3 | 14 | 47 | 1 | 5,490 → 5,355 | pass |
-| U131 | Assume the opponent's best reply; play the opponent and his counterplay | 6 | 18 | 86 | 17 | 7,816 → 7,497 | pass |
-| U132 | Choose the depth by the clock; know when to stop | 3 | 7 | 32 | 4 | 3,323 → 3,450 | pass |
+| U129 | Downsides and the differential: match his faults to your strengths | 10 | 31 | 100 | 51 | 17,261 → 17,231 | pass |
+| U130 | Targets before moves; dream the final position first | 6 | 29 | 106 | 2 | 13,791 → 14,130 | pass |
+| U131 | Assume the opponent's best reply; play the opponent and his counterplay | 8 | 26 | 124 | 17 | 12,624 → 12,511 | pass |
+| U132 | Choose the depth by the clock; know when to stop | 4 | 11 | 48 | 6 | 5,541 → 5,775 | pass |
 | U133 | Calculate in service of the plan; positional calculation | 2 | 6 | 28 | 11 | 2,550 → 2,581 | pass |
-| U134 | Learn from the line that failed; debug the variation | 1 | 3 | 12 | 1 | 1,433 → 1,406 | pass |
+| U134 | Learn from the line that failed; debug the variation | 3 | 11 | 49 | 5 | 6,080 → 6,265 | pass |
 | U135 | When you see a good move, look for a better one | 3 | 8 | 36 | 8 | 3,788 → 3,152 | pass |
-| U136 | The calculation loop: few candidates, then try to break them | 34 | 44 | 194 | 456 | 21,980 → 20,388 | pass |
+| U136 | The calculation loop: few candidates, then try to break them | 50 | 60 | 274 | 456 | 29,312 → 27,898 | pass |
 | U137 | Captures that make weaknesses and open lines, and drill bank B: positions opened by a capture | 65 | 23 | 247 | 179 | 16,478 → 17,678 | pass |
 | U138 | Sacrifices that lock, drag and open: the queen and rook offers | 13 | 17 | 179 | 47 | 10,863 → 11,369 | pass |
 | U139 | Drill bank C: positions opened by a quiet piece move | 37 | 11 | 74 | 113 | 4,938 → 6,003 | pass |
@@ -246,7 +246,7 @@ Totals: 3229 original points → 4338 new points; 18440 ideas mapped; 12006 hard
 
 These stay in the lesson files and the source data; the app does not show them.
 
-- U002 · U002.para: course joins the fourteen source files
+- U002 · U002.para: course joins the fifteen source files
 - U002 · U002.para: built with three rules
 - U002 · U002.para: course codes used in the tags
 - U002 · U002.para: a reference inside a point names source and unified lesson
@@ -257,7 +257,7 @@ These stay in the lesson files and the source data; the app does not show them.
 - U002 · U002.p2: lessons run in strict numbered order
 - U002 · U002.p3: every source example appears once in full with its source tag
 - U002 · U002.p3: same position in two sources: second points to first
-- U002 · U002.s2p1: fourteen independent source courses, each numbered from its own first lesson
+- U002 · U002.s2p1: fifteen independent source courses, each numbered from its own first lesson
 - U002 · U002.s2p1: course 1 general course and its 37-principles reference notes
 - U002 · U002.s2p1: 37 principles collected from 'Understanding chess principles'
 - U002 · U002.s2p1: courses 2 to 4 independent, how they were written and checked

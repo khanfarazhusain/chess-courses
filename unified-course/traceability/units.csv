@@ -1630,3 +1630,20 @@ C9.P11,chess course 9(GM technique).txt,P11,BUILD YOUR LONG-TERM TRAINING PLAN,U
 C9.X809,chess course 9(GM technique).txt,X809,PRACTICAL PART,U002,How this course is built and how to use it
 C13.L1,chess course 13 (not only cct).txt,L1,TARGETS BEFORE MOVES,U130,Targets before moves; dream the final position first
 C13.PRE,chess course 13 (not only cct).txt,PRE,PREAMBLE AND INDEX,U002,How this course is built and how to use it
+C14.L1,chess course 14 (new calculation course).txt,L1,CONTEXT BEFORE CANDIDATE MOVES,U129,Downsides and the differential: match his faults to your strengths
+C14.L2,chess course 14 (new calculation course).txt,L2,LOOSE PIECES AND THE SAVING THREAT,U131,Assume the opponent's best reply; play the opponent and his counterplay
+C14.L3,chess course 14 (new calculation course).txt,L3,EMPTY SQUARES AS TARGETS,U126,Common squares: the squares your pieces share
+C14.L4,chess course 14 (new calculation course).txt,L4,FIXING THE NEAR MISS,U134,Learn from the line that failed; debug the variation
+C14.L5,chess course 14 (new calculation course).txt,L5,BALANCED SQUARES NEAR THE KING,U130,Targets before moves; dream the final position first
+C14.L6,chess course 14 (new calculation course).txt,L6,USE THE FIRST TRY AS INFORMATION,U134,Learn from the line that failed; debug the variation
+C14.L7,chess course 14 (new calculation course).txt,L7,THE TRIGGER BEFORE THE MOVE,U120,Use patterns you already know
+C14.L8,chess course 14 (new calculation course).txt,L8,WORK THE LINE FROM BOTH ENDS,U130,Targets before moves; dream the final position first
+C14.L9,chess course 14 (new calculation course).txt,L9,THE FULL TARGET LIST,U130,Targets before moves; dream the final position first
+C14.L10,chess course 14 (new calculation course).txt,L10,HOW DEEP TO CALCULATE,U132,Choose the depth by the clock; know when to stop
+C14.L11,chess course 14 (new calculation course).txt,L11,PIECES AND MATE SQUARES TOGETHER,U124,The spices of a forcing move: what a forcing move must also gain
+C14.L12,chess course 14 (new calculation course).txt,L12,THE TWO THREATS LEDGER,U131,Assume the opponent's best reply; play the opponent and his counterplay
+C14.L13,chess course 14 (new calculation course).txt,L13,"THREE PILES: SAFE, NOW, LATER",U129,Downsides and the differential: match his faults to your strengths
+C14.L14,chess course 14 (new calculation course).txt,L14,TARGET SETS FOR A PERPETUAL CHECK,U126,Common squares: the squares your pieces share
+C14.L15,chess course 14 (new calculation course).txt,L15,PRECONDITIONS BEFORE THE MOVE LIST,U130,Targets before moves; dream the final position first
+C14.L16,chess course 14 (new calculation course).txt,L16,THE FULL SYSTEM: ONE CHECKLIST,U136,"The calculation loop: few candidates, then try to break them"
+C14.PRE,chess course 14 (new calculation course).txt,PRE,PREAMBLE AND INDEX,U002,How this course is built and how to use it
