@@ -668,7 +668,11 @@
     for (const u of opts.prefer || []) { const x = cls.find(y => y.kind === 'safe' && uciOf(y.m) === u && y.safeV != null); if (x && x.safeV >= safeV - 30) { safe = x; break; } }
     S.nodes = 0; S.stop = false;
     const ORDER = { check: 0, capture: 1, threat: 2, safe: 3 };
-    const cands = cls.filter(x => x.kind !== 'safe' || x === safe).sort((p, q) => ORDER[p.kind] - ORDER[q.kind]);
+    // U136, the quiet key rule: the quiet candidates written by hand (opts.quiet: a quiet move that touches two
+    // targets or shrinks his king box) are candidates too, and they are proved before the checking ones
+    const quiet = new Set(opts.quiet || []);
+    const rank = x => x.kind === 'safe' && quiet.has(uciOf(x.m)) ? -1 : ORDER[x.kind];
+    const cands = cls.filter(x => x.kind !== 'safe' || x === safe || quiet.has(uciOf(x.m))).sort((p, q) => rank(p) - rank(q));
     const maxMine = opts.maxMine || 3, minMine = Math.min(opts.minMine || 1, maxMine);
     let done = null, depthDone = 0;
     for (let mine = 0; mine <= maxMine; mine++) {

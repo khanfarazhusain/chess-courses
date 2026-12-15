@@ -7,7 +7,7 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 
 ## [U002](../../unified-course/lessons/part-01/U002-course-frame.md) How this course is built and how to use it
 
-- The source material is fourteen independent courses, each numbered from L1 inside its own file with no shared lesson numbers or cross-references: course 1, the general chess course (every lecture written up, newest at the bottom, with the closed reference notes "37 vital chess principles.txt"); the 37 vital chess principles, collected from the course "Understanding chess principles"; course 2, a course of its own ... `[C1 PRE, P37 PRE, C12 PRE, C5 PRE, C10 PRE, C7 PRE, C3 PRE, C4 PRE, C6 PRE, C2 PRE, C8 PRE, C11 PRE, C9 PRE, C9 X809, C13 PRE]`
+- The source material is fifteen independent courses, each numbered from L1 inside its own file with no shared lesson numbers or cross-references: course 1, the general chess course (every lecture written up, newest at the bottom, with the closed reference notes "37 vital chess principles.txt"); the 37 vital chess principles, collected from the course "Understanding chess principles"; course 2, a course of its own ... `[C1 PRE, P37 PRE, C12 PRE, C5 PRE, C10 PRE, C7 PRE, C3 PRE, C4 PRE, C6 PRE, C2 PRE, C8 PRE, C11 PRE, C9 PRE, C9 X809, C13 PRE, C14 PRE]`
 - The opening course has three core sections in thinking order: king safety, then central control, then development, development being the tool; read them in that order when you want a study order. `[C10 L15]`
 
 ## [U113](../../unified-course/lessons/part-06/U113-repertoire.md) Building a repertoire: tabiyas, plans and surprises

@@ -7,12 +7,12 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | Phase file | full | partial | calc | judged | human | example | lines |
 |---|---|---|---|---|---|---|---|
 | 0-before-the-game | 0 | 18 | 0 | 0 | 2 | 0 | 20 |
-| 1-every-move | 420 | 294 | 51 | 101 | 0 | 29 | 895 |
+| 1-every-move | 432 | 297 | 52 | 101 | 0 | 29 | 911 |
 | 2-opening | 167 | 22 | 3 | 0 | 0 | 56 | 248 |
 | 3-middlegame | 418 | 204 | 51 | 35 | 0 | 154 | 862 |
 | 4-endgame | 138 | 51 | 37 | 52 | 0 | 5 | 283 |
 | 5-after-the-game | 0 | 4 | 0 | 0 | 0 | 13 | 17 |
-| **all** | **1143** | **593** | **142** | **188** | **2** | **257** | **2325** |
+| **all** | **1155** | **596** | **143** | **188** | **2** | **257** | **2341** |
 
 ## By lesson
 
@@ -111,23 +111,23 @@ Every rule line of [how-to-play/rules/](../../../how-to-play/rules/README.md), a
 | U117 | 1-every-move | 7 | full | L6 | calculate to a quiet position, judge in one word (winning, better, equal, worse, losing) |
 | U118 | 1-every-move | 5 | full | KM COL | key moments get deeper calculation; irreversible trades are judged by the transition rules |
 | U119 | 1-every-move | 7 | full | L6 | calculate to a quiet position, judge in one word (winning, better, equal, worse, losing) |
-| U120 | 1-every-move | 2 | calc | L6 | patterns: by calculation |
+| U120 | 1-every-move | 3 | calc | L6 | patterns: by calculation |
 | U121 | 1-every-move | 6 | full | L6 | calculate to a quiet position, judge in one word (winning, better, equal, worse, losing) |
 | U122 | 1-every-move | 26 | full | L4 | checks, then captures, then threats, then safe moves; every check is tested |
 | U123 | 1-every-move | 66 | full | L4 | checks, then captures, then threats, then safe moves; every check is tested |
-| U124 | 1-every-move | 16 | full | L5 |  |
+| U124 | 1-every-move | 17 | full | L5 |  |
 | U125 | 1-every-move | 18 | full | L5 |  |
-| U126 | 1-every-move | 25 | full | L5 |  |
+| U126 | 1-every-move | 27 | full | L5 |  |
 | U127 | 1-every-move | 41 | full | L5 |  |
 | U128 | 1-every-move | 43 | full | L5 |  |
-| U129 | 1-every-move | 8 | full | L3 |  |
-| U130 | 1-every-move | 3 | full | L3 |  |
-| U131 | 1-every-move | 6 | full | L6 L7 | every one of his replies is listed and the best one assumed |
-| U132 | 1-every-move | 3 | partial | CLOCK LEVELS X2 | with a clock, Adam lowers its level as its time runs down (under 60, 30 and 15 seconds); without a clock its level sets the depth |
+| U129 | 1-every-move | 10 | full | L3 |  |
+| U130 | 1-every-move | 6 | full | L3 |  |
+| U131 | 1-every-move | 8 | full | L6 L7 | every one of his replies is listed and the best one assumed |
+| U132 | 1-every-move | 4 | partial | CLOCK LEVELS X2 | with a clock, Adam lowers its level as its time runs down (under 60, 30 and 15 seconds); without a clock its level sets the depth |
 | U133 | 1-every-move | 2 | partial | COL | calculation serves the plan through the room's rules choosing among safe moves |
-| U134 | 1-every-move | 1 | partial | REVIEW | Adam.review shows the step of the loop that failed |
+| U134 | 1-every-move | 3 | partial | REVIEW | Adam.review shows the step of the loop that failed |
 | U135 | 1-every-move | 2 | full | L6 | every candidate is calculated, not only the first good one |
-| U136 | 1-every-move | 26 | full | KM L6 | few candidates first, then the safe move: forcing moves get extra depth at key moments |
+| U136 | 1-every-move | 28 | full | KM L6 | few candidates first, then the safe move: forcing moves get extra depth at key moments |
 | U137 | 1-every-move | 65 | judged | J3 J4 J5 SAFE L6 | drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation |
 | U138 | 1-every-move | 13 | judged | J3 J4 J5 SAFE L6 | drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation |
 | U139 | 1-every-move | 37 | judged | J3 J4 J5 SAFE L6 | drill banks: their positions are in the training set of the judgement terms (tools/tune_judgment.js); the wall capture (J3), the check that locks or lets him regroup (J4) and the quiet threat (J5) are weighted terms; the combinations themselves are found by the calculation |

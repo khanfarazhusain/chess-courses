@@ -5,7 +5,7 @@ Every rule stated in the unified course (and so in the 14 source courses), sorte
 | Phase | Lessons | Rules |
 |---|---|---|
 | [Before the game](0-before-the-game.md) | 4 | 20 |
-| [Every move, in every phase](1-every-move.md) | 113 | 895 |
+| [Every move, in every phase](1-every-move.md) | 113 | 911 |
 | [Room one: the opening](2-opening.md) | 19 | 248 |
 | [Room two: the middlegame](3-middlegame.md) | 65 | 862 |
 | [Room three: the endgame](4-endgame.md) | 31 | 283 |
@@ -26,5 +26,5 @@ Every rule stated in the unified course (and so in the 14 source courses), sorte
 **After the game:** [U234](../../unified-course/lessons/part-13/U234-training.md) Training: active, deep, one topic; analysing your games
 
 
-**Check:** 233 of 233 lessons placed in a phase; 10,251 of 10,251 rule points present. All present ✅
+**Check:** 233 of 233 lessons placed in a phase; 10,355 of 10,355 rule points present. All present ✅
 
