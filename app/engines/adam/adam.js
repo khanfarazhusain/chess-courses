@@ -494,13 +494,33 @@
     // tactics end the discussion: a mate is played at once (U230 order 1)
     let pick = kept.find(c => c.calc >= MATE - 1000) || null;
     if (!pick) pick = kept.slice().sort((p, q) => q.total - p.total)[0] || cands.slice().sort((p, q) => q.calc - p.calc)[0];
+    /* step 7, proved (U024, U230): before the move is played, every reply of his is calculated in full, quiet ones too
+     * (a pin, a trap, a fork next move). A move that is clearly worse than the best one (0.8 pawn or more: a piece left
+     * to be taken, a free piece not taken) is not played, whatever the rules of the room say. */
+    let sound = null;
+    if (!pick.mate) {
+      const V = SEARCH.analyse(fen, { timeMs: timeLow ? 200 : Math.max(600, lv.ms * 2), maxDepth: 64, minDepth: timeLow ? 2 : 4, gate: 80, history: histFens });
+      const best = Math.max(...V.moves.filter(q => q.exact).map(q => q.v));
+      sound = new Set(V.moves.filter(q => q.exact && q.v >= best - 80).map(q => q.uci));
+      const uciC = c => c.m.from + c.m.to + (c.m.promotion || '');
+      if (!sound.has(uciC(pick))) {
+        const lost = pick.m.san;
+        let ok = kept.filter(c => sound.has(uciC(c)));
+        if (!ok.length) ok = cands.filter(c => sound.has(uciC(c)));
+        if (ok.length) {
+          pick = ok.slice().sort((p, q) => (q.total ?? q.calc) - (p.total ?? p.calc))[0];
+          pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null;
+          safety.blocked.push(`${lost}: his best answer wins material or worse; not played`);
+        }
+      }
+    }
     if (opts.varied && !pick.mate) {                                 // optional: pick among moves within 15 points, for variety
-      const near = kept.filter(c => c.total >= pick.total - 15); pick = near[Math.floor(Math.random() * near.length)] || pick;
+      const near = kept.filter(c => c.total >= pick.total - 15 && (!sound || sound.has(c.m.from + c.m.to + (c.m.promotion || '')))); pick = near[Math.floor(Math.random() * near.length)] || pick;
     }
     // the opening chosen in Play: its line is played while the position is in it, gambits included
     const rep0 = opts.opening && !pick.mate && MOT.repMove(opts.opening, fen);
     const repC = rep0 && cands.find(c => c.m.from + c.m.to + (c.m.promotion || '') === rep0.uci);
-    if (repC) { pick = repC; pick.rules = pick.rules || []; }
+    if (repC && (!sound || sound.has(rep0.uci))) { pick = repC; pick.rules = pick.rules || []; }
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
 
     loop.push({ step: 6, name: 'Calculate to a quiet position, judge in one word', lessons: ['U116', 'U121', 'U131', 'U136', 'U135', 'U132'],
@@ -527,7 +547,7 @@
     for (const q of (pick.judg || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 2)) reasons.push(`judgement: ${q.why} (${q.id}, ${q.v > 0 ? '+' : ''}${q.v})`);
     if (pick.sac === 'judged') reasons.push(`a positional sacrifice of ${(pick.given / 100).toFixed(1)}, judged sound by J1/J2 (U158, U159)`);
     if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
-    if (repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
+    if (repC && pick === repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
     /* the same move told with the app course's routine: G-S-R-A-I-M (M151-M159) or, in the endgame, T-C-P-K-P-M (M184) */

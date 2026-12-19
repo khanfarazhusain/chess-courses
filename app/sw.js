@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v249';
+const C = 'chess-course-v251';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -37,7 +37,9 @@ self.addEventListener('fetch', e => {
   const path = new URL(r.url).pathname;
   if (/\/engines\/(stockfish|ort|patricia|lc0|dsc)\/|\/engines\/(maia|lc0|patricia|dsc|autocomplete)-worker\.js$/.test(path)) {
     // big engine files: from the engine cache when downloaded, else straight from the network (never into the app cache)
-    e.respondWith(caches.open(ENG).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r)));
+    e.respondWith(caches.open(ENG).then(c => c.match(r, { ignoreSearch: true })).then(m => m || fetch(r))
+      // a module is only run with a script type; some local servers (Python on Windows) send .mjs as text/plain
+      .then(m => path.endsWith('.mjs') && m.ok ? new Response(m.body, { status: 200, headers: { 'Content-Type': 'text/javascript' } }) : m));
     return;
   }
   e.respondWith(fetch(r, { cache: 'no-cache' })

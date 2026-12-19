@@ -659,7 +659,8 @@
       pos.make(x.m); let worst = INF;
       for (const r of pos.legalMoves(false)) { pos.make(r); const v = S.qs(-INF, INF, 2, 0); pos.unmake(); if (v < worst) worst = v; if (worst <= safeV) break; }
       pos.unmake();
-      if (worst === INF) worst = pos.inCheck(me) ? 0 : 0;
+      if (S.stop && safe) break;                 // the clock ran out inside this move: its value is not to be trusted
+      if (worst === INF) worst = 0;
       x.safeV = worst;
       if (worst > safeV) { safeV = worst; safe = x; }
     }
