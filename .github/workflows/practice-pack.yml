@@ -3,8 +3,7 @@ name: Practice puzzle pack
 # database (CC0, https://database.lichess.org/#puzzles), with every theme the lessons use.
 on:
   workflow_dispatch:
-  push:
-    paths: ['app/practice/tools/build_pack.py', 'app/practice/themes.json', '.github/workflows/practice-pack.yml']
+  # manual only: a rebuild deletes every saved pack, including the lesson packs (cc_*) that are not in the Lichess database
 permissions:
   contents: write
 jobs:
