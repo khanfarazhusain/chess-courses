@@ -514,6 +514,24 @@
         }
       }
     }
+    /* the development race (B13): in the opening each move brings out a new piece or makes the king safe. Unless the
+     * move captures, is a book move or a centre pawn, a sound developing move is played instead of it. */
+    let devNote = null;
+    if (phase.name === 'opening' && !pick.mate && sound) {
+      const home = me === 'w' ? [1, 6, 2, 5] : [57, 62, 58, 61];          // knights first, then bishops
+      const uciD = c => c.m.from + c.m.to + (c.m.promotion || '');
+      const castles = c => a[c.x.f] && a[c.x.f].t === 'k' && Math.abs(fileOf(c.x.t) - fileOf(c.x.f)) === 2;
+      const develops = c => castles(c) || (home.includes(c.x.f) && a[c.x.f] && (a[c.x.f].t === 'n' || a[c.x.f].t === 'b'));
+      const centrePawn = c => a[c.x.f] && a[c.x.f].t === 'p' && [2, 3, 4].includes(fileOf(c.x.f)) && relRank(c.x.f, me) === 1 && fullmove <= 4;
+      if (!develops(pick) && !pick.m.captured && !book.get(pick.m.from + pick.m.to) && !centrePawn(pick)) {
+        const value = c => (castles(c) ? 60 : a[c.x.f].t === 'n' ? 20 : 10) + (c.total ?? c.calc);
+        const best = cands.filter(c => develops(c) && sound.has(uciD(c))).sort((p, q) => value(q) - value(p))[0];
+        if (best) {
+          devNote = `the development race: ${best.m.san} instead of ${pick.m.san} (B13)`;
+          pick = best; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null;
+        }
+      }
+    }
     if (opts.varied && !pick.mate) {                                 // optional: pick among moves within 15 points, for variety
       const near = kept.filter(c => c.total >= pick.total - 15 && (!sound || sound.has(c.m.from + c.m.to + (c.m.promotion || '')))); pick = near[Math.floor(Math.random() * near.length)] || pick;
     }
@@ -548,6 +566,7 @@
     if (pick.sac === 'judged') reasons.push(`a positional sacrifice of ${(pick.given / 100).toFixed(1)}, judged sound by J1/J2 (U158, U159)`);
     if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
     if (repC && pick === repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
+    if (devNote) reasons.unshift(devNote);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
     /* the same move told with the app course's routine: G-S-R-A-I-M (M151-M159) or, in the endgame, T-C-P-K-P-M (M184) */
