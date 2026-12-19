@@ -1,0 +1,334 @@
+=== 15|M162|The Endgame and the Active King|pawnEndgame
+L Is there little material and no mating attack?
+L Can my king leave its shelter?
+L How many points are their pieces worth?
+L Who has a passed pawn or can make one?
+C What makes it an endgame|Little material;The king can fight;Pawns can become queens;Special methods apply|8/5pk1/6p1/8/8/1P4P1/5PK1/8 ~ Kf3 Kf6 Ke4 Ke6 Kd4 Kd6 ~ No pieces are left: both kings walk to the centre, and the pawns are the game.
+C The king is a fighting piece|Centralise it once mate is no longer a danger;It attacks pawns and escorts yours|e_king
+C The 10-point rule|Their pieces worth 10 or less: activate the king;More than 10: pieces first|e_king
+T the king goes first, the pawn follows|A pawn that runs ahead alone is lost|8/3k4/8/8/8/4K3/4P3/8 w ~ Ke4 Ke6 e3 ... ~ The kings decide this. Watch how each king fights for the squares in front of the pawn.
+F with queens on, do not rush the king|Checks can still punish it|e_queen
+Q When should the king come forward?|When the attacking pieces are few|On move one|Never|Only when losing
+Q The new hero of the endgame is?|The pawn that can queen|The bishop pair|Castling|The centre pawn at move one
+Q The 10-point rule counts?|Their pieces without pawns|All pawns|Your own king|The clock
+
+=== 15|M163|The Rule of the Square|pawnEndgame
+L Where is the queening square?
+L How many moves does the pawn need?
+L Is the defending king inside the square?
+L Is the pawn still on its starting rank?
+C Draw the square|As many files as the pawn has ranks to go;King outside: the pawn queens|8/8/8/P4k2/8/8/8/7K b ~ Ke6 a6 Kd7 a7 Kc7 a8=Q ~ The black king is outside the square of the a-pawn, even with Black to move.
+C The king steps into the square|Then it catches the pawn|8/8/8/8/P4k2/8/8/7K b ~ Ke5{The king steps into the square.} a5 Kd6 a6 Kc7 a7 Kb7 a8=Q+ Kxa8 ~ Black to move can step inside the square, so the pawn is caught.
+C A pawn on its starting rank|It can jump two squares;Count the square from the next rank|8/8/8/8/6k1/8/P7/7K w ~ a4{The double step.} Kf5 a5 Ke6 a6 Kd7 a7 Kc7 a8=Q ~ Count the two-square jump before judging the square.
+T a diagonal step counts the same|The king is as fast diagonally as straight|7K/8/k1P5/7p/8/8/8/8 w ~ Kg7 h4 Kf6 Kb6 Ke5 h3 Kd6 h2 c7 ~ The famous Reti idea: by walking diagonally the white king chases one pawn and supports the other at once.
+F check the square before a queen trade|If your king is outside, keep the queens on|e_passpush
+Q The king is outside the square. Result?|The pawn queens|The pawn falls|Stalemate|Draw by rule
+Q A pawn on its second rank counts as?|From the third rank|From the first rank|From the fifth|It cannot move
+Q A diagonal king move is?|As fast as a straight one|Slower|Illegal|Twice as slow
+
+=== 15|M164|Key Squares|pawnEndgame
+L Where is my pawn?
+L Which three squares are its key squares?
+L Can my king reach one first?
+L Is it a rook pawn?
+C The key squares|Pawn not past the fourth rank: three squares two ranks ahead;King reaches one: the pawn queens|8/4k3/8/8/4K3/4P3/8/8 w ~ Kd5 ... ~ Pawn on e3: the key squares are d5, e5 and f5. The white king takes one of them.
+C King in front on the sixth rank|This wins no matter who moves|4k3/8/4K3/4P3/8/8/8/8 w ~ Kd6 ... ~ The white king is on the sixth rank in front of its pawn.
+C The king leads, the pawn waits|Take the square, then push|8/8/4k3/8/4K3/8/4P3/8 b ~ Kd6 Kf5 ... ~ Black has to give way first, and the white king steps forward before the pawn moves.
+T defending: stay in front|Keep the opposition and the draw holds|8/4k3/8/8/4P3/4K3/8/8 b ~ Ke6 Kd4 Kd6 e5+ Ke6 Ke4 Ke7 Kd5 Kd7 e6+ ... ~ Black holds by staying in front of the pawn and taking the opposition.
+F the rook pawn is different|If the defending king reaches the corner, it is a draw|7k/8/6K1/7P/8/8/8/8 w ~ h6 Kg8 h7+ Kh8 Kh6 ~ The defender sits in the corner: there is no key square to take.
+Q Key squares of a pawn on e3?|d5, e5, f5|e4 only|d4, e4, f4|a5, b5, c5
+Q King on the sixth in front of its pawn?|Wins|Draws|Loses|Stalemate
+Q A rook pawn with the defender in the corner?|Draw|Win|Loss|Checkmate
+
+=== 15|M165|The Opposition|pawnEndgame
+L Do the kings face each other?
+L One, three or five squares between?
+L Who has to move?
+C Direct opposition|One square between;The side to move must give way|8/8/4k3/8/4K3/4P3/8/8 b ~ Kd6 Kf5 ... ~ Black to move must step aside and the white king goes forward.
+C The same position, other side to move|Now White cannot make progress|8/8/4k3/8/4K3/4P3/8/8 w ~ ... ~ White to move does not have the opposition and has no waiting pawn move. Compare with the board before.
+C Distant opposition|Three or five squares between also counts;Step so the number stays odd|4k3/8/8/8/8/4K3/4P3/8 w ~ Ke4 Ke7 Ke5 ... ~ White takes the distant opposition first, then turns it into the direct one.
+T use a spare pawn move|A waiting move hands the opposition to you|4k3/8/4K3/8/4P3/8/8/8 w ~ e5 Kf8 Kd7 ... ~ White's king is already on the sixth: every pawn move is a useful tempo.
+F opposition is a tool, not the goal|Sometimes reaching a key square matters more|8/4k3/8/8/4K3/4P3/8/8 w ~ Kf5 ... ~ White leaves the opposition to go to a key square.
+Q Direct opposition means?|Kings face with one square between|Kings touch|Pawns face|Rooks face
+Q Who gains from the opposition?|The side that does not have to move|The side to move|Nobody|Always White
+Q Distant opposition needs?|An odd number of squares between|An even number|Two pawns|A rook
+
+=== 15|M166|Triangulation and Zugzwang|zugzwang
+L Would I like it to be their turn?
+L Which squares can my king use?
+L Which squares can their king use?
+C Zugzwang|Every legal move makes the position worse|4k3/8/4K3/4P3/8/8/8/8 b ~ Kd8 Kf7 Kd7 e6+ Kd8 e7+ ... ~ Black would love to pass, but must move, and the white king gets in.
+C Losing a move on purpose|Walk a triangle to return with them to move|8/1p1k4/1P6/2PK4/8/8/8/8 w ~ ... ~ The white king uses more squares than the black king and finds the move order that puts Black in zugzwang.
+T it needs one square more than they have|Count usable squares first|8/2k5/8/1PK5/1P6/8/8/8 w ~ ... ~ Watch the white king manoeuvre until the black king has to step away.
+F not every waiting move is safe|A careless one gives the draw back|7k/8/5K2/6P1/8/8/8/8 w ~ ... ~ White chooses the move that keeps the black king able to move until the pawn is safe.
+T corresponding squares|Each square for your king has a partner for theirs;Step to yours after they step to theirs|8/1p1k4/1P6/2PK4/8/8/8/8 w ~ ... ~ Note which square each king takes: the squares come in pairs.
+Q Zugzwang means?|Any move makes things worse|A double check|A draw offer|A pawn race
+Q Triangulation is for?|Passing the move to them|Winning a rook|Castling|Promotion only
+Q It works when?|Your king has more squares to use|Their king has more|There are no kings|Queens are on
+
+=== 15|M167|Shouldering and Outflanking|pawnEndgame
+L Where does their king want to go?
+L Can my king stand in that road?
+L Can I go round the side?
+C Shouldering|Your king blocks their king's road while it walks to the goal|8/8/8/8/1p6/1k6/5K2/7R w ~ ... ~ Watch both kings: each one tries to bar the other's road.
+C The road that does two jobs|A diagonal walk can chase and support at once|7K/8/k1P5/7p/8/8/8/8 w ~ Kg7 h4 Kf6 h3 Ke7{The king now helps its own pawn.} h2 c7 Kb7 Kd7 ~ Two threats from one king route.
+C Outflanking|Go round their king and attack from the side|8/8/3k4/8/3K4/8/3P4/8 b ~ Ke6 Kc5 Ke5 d4+ Ke6 Kc6 ... ~ The white king goes round the side of the black king.
+T lead with the king, push later|Pawns follow one square behind|8/8/8/4k3/8/5K2/6PP/8 w ~ ... ~ The king takes the squares first and the pawns follow safely.
+F a shoulder that is too far fails|The blocking king must be close enough|8/8/8/P4k2/8/8/8/7K b ~ Ke6 a6 Kd7 a7 Kc7 a8=Q ~ Here no king can block anything: count moves instead.
+Q Shouldering uses?|Your king to block theirs|A rook to check|A bishop to pin|A knight to fork
+Q Outflanking means?|Going round the side|Resigning|Retreating home|Trading kings
+Q Pawns should usually?|Follow the king|Run first|Never move|Go backwards
+
+=== 15|M168|Passed Pawns and the Breakthrough|pawnEndgame
+L Can a pawn move force a passer?
+L Which passer is far from the rest?
+L Are two passers connected?
+C The breakthrough|Offer pawns to force one through|7k/ppp5/8/PPP5/8/8/8/7K w ~ b6{Offer a pawn to split the wall.} axb6 c6{The second offer lures the guard away.} bxc6 a6 c5 a7 c4 a8=Q+ ~ Three against three with the kings far away.
+C The other capture loses too|Prepare a reply to each capture|7k/ppp5/8/PPP5/8/8/8/7K w ~ b6 cxb6 a6 bxa6 c6 a5 c7 a4 c8=Q+ ~ The same idea mirrored when Black takes the other way.
+C The outside passed pawn|It drags their king away from the other wing|e_distant
+C Connected passers|Each guards the other's road|e_connected
+T push the pawn furthest from their king|It gains the most time|e_passpush
+T stop theirs early|Block it or cover the square in front|e_stoppass
+F an unsupported passer is a target|Count the defenders before pushing|e_promote
+C Freezing pawns|One pawn can hold two back;Freeze them first, then the king walks over|e_blockade
+Q A breakthrough is?|A pawn sacrifice that forces a passer|A king march|A rook trade|A draw
+Q An outside passer mainly?|Pulls their king away|Protects your king|Trades queens|Does nothing
+Q Connected passers are on?|Neighbouring files|The same file|Far files|One diagonal only
+
+=== 16|M169|The Active Rook|rookEndgame
+L Is my rook attacking or only defending?
+L Can it get behind a passed pawn?
+L Can it cut their king off or reach the seventh?
+C Activity first|An active rook is often worth more than a pawn|e_active
+C The rook behind the passed pawn|Behind yours it pushes;Behind theirs it stops it|r7/6k1/P7/8/8/8/6K1/R7 b ~ Kf7 Kf3 Ke7 Ke4 Kd6 Kd4 ... ~ White's rook stands behind the a-pawn; Black's rook is stuck in front of it.
+C The seventh rank|It attacks pawns and locks the king in|e_seventh
+T cut the king off|Keep their king away from the pawn|8/8/1k6/8/4PK2/8/7r/3R4 w ~ ... ~ The white rook on the d-file holds the black king away while the pawn advances.
+F a pawn on the seventh can tie a rook|Then use the king, do not hurry to queen|e_passpush
+Q The best place for a rook with a passer?|Behind it|In front|On the first rank only|Anywhere
+Q A passive rook?|Only defends|Gives checks|Attacks pawns|Cuts the king off
+Q The rook on the seventh?|Attacks pawns and traps the king|Is lost|Does nothing|Must be traded
+
+=== 16|M170|The Lucena Position: Building a Bridge|rookEndgame
+L Is my pawn on the seventh with my king in front?
+L Is their king cut off by a file?
+L Is my rook free to go to the fourth rank?
+C The winning shape|King in front of the pawn;Their king cut off;Their rook checking from the side|1K6/1P1k4/8/8/8/8/r7/2R5 w ~ Rd1+{First push the king one file further.} Ke7 Rd4{The bridge: the rook goes to the fourth rank.} Ra1 Kc7 Rc1+ Kb6 Rb1+ Kc6 Rc1+ Kb5 Rb1+ Rb4{The rook blocks the checks.} ~ The classic Lucena position.
+T check first when needed|It improves their king's square for you|3K4/3P4/4k3/8/8/8/2r5/3R4 w ~ Ke8 ... ~ Count their checks before you queen.
+F the bridge can be built at once|The order of moves can differ|1K6/1P1k4/8/8/8/8/r7/2R5 w ~ Rc4 ... ~ Another move order: the rook goes to the fourth rank at once.
+Q Lucena is?|A winning method with rook and pawn|A drawing defence|A mate with queen|An opening
+Q The rook goes to which rank to build the bridge?|The fourth|The first|The eighth|The second
+Q The king starts?|In front of its own pawn|Behind the enemy king|In the corner always|On the h-file
+
+=== 16|M171|The Philidor Defence|rookEndgame
+L Is my king in front of their pawn?
+L Is their pawn not yet on the sixth?
+L Can my rook hold my third rank?
+C Hold the third rank|Their king cannot come to the sixth|4k3/7R/1r6/4P3/3K4/8/8/8 b ~ Ra6 Rg7 Rb6 e6{Once the pawn advances, the rook goes to the back.} Rb1 ... ~ Black keeps the rook on the sixth rank until the pawn moves.
+C Then check from behind|The advanced pawn takes away their shelter|4k3/R7/4P3/3K4/8/8/8/1r6 b ~ Rd1+ Ke5 Re1+ ... ~ The pawn is on the sixth, so the checks cannot be blocked by it.
+T frontal checks when the pawn is on the fourth|Check from far behind|8/4k3/8/8/3KP3/8/7R/r7 b ~ ... ~ The black rook checks from a long way off.
+F too late when their king is on the sixth|The back-rank threat decides|4k3/8/4K3/4P3/8/8/r7/7R w ~ Rh8+ ... ~ White's king already stands on the sixth rank.
+Q Philidor is?|A drawing method|A winning method|A knight fork|A pawn break
+Q The defending rook waits on?|Its third rank|Its first rank|The corner|The seventh file
+Q When the pawn reaches the sixth?|Check from behind|Keep waiting|Resign|Trade kings
+
+=== 16|M172|Short Side, Long Side and Vancura|rookEndgame
+L Which side of the pawn is shorter?
+L Where is my king, where is my rook?
+L Is their pawn a rook pawn?
+C King short, rook long|The long side gives the rook room to check|8/6k1/8/3KP3/8/8/r7/4R3 b ~ ... ~ The black king takes the short side and the rook keeps distance.
+C Vancura against a rook pawn|Attack the pawn from the side|R7/6k1/P4r2/1K6/8/8/8/8 b ~ Rf5+ Kc4 Rf6 ... ~ The black rook watches the a-pawn sideways from the sixth rank.
+T timing decides Vancura|With White to move the set-up is not ready|R7/6k1/P4r2/1K6/8/8/8/8 w ~ ... ~ White moves first and breaks the defence before the checks start.
+F Vancura is only for the rook pawn|A centre pawn needs another method|8/6k1/R7/3Pr3/2K5/8/8/8 w ~ ... ~ With a centre pawn the same set-up is judged again.
+Q The defending king goes to?|The short side|The long side|The middle of the pawn's file always|Anywhere
+Q Vancura is used against?|A rook pawn|A centre pawn|Two bishops|A queen
+Q The rook wants?|Distance for checks|To stand next to the king|To block passively|To be traded at once
+
+=== 16|M173|Saavedra and Rook against Pawn|rookEndgame
+L Can their rook still check?
+L Where can my king walk to stop checks?
+L Should I promote to a queen or a rook?
+C Walk toward the checks|The king goes to the square where checks stop|8/8/1KP5/3r4/8/8/8/k7 w ~ c7 Rd6+ Kb5 Rd5+ Kb4 Rd4+ Kb3 Rd3+ Kc2 Rd4{A stalemate trap: c8=Q is met by Rc4+.} c8=R{Underpromotion wins.} Ra4 Kb3 ~ The Saavedra position.
+T rook against pawn: bring the king|The rook alone cannot do it from the front|8/8/8/2K5/8/8/2kp4/7R w ~ ... ~ Watch whether king and rook arrive in time.
+F choose the piece with care|Check for stalemate before promoting|8/2P5/8/8/8/2K5/r7/k7 w ~ ... ~ Look at the defender's stalemate ideas before choosing the piece.
+Q In Saavedra White promotes to?|A rook|A queen|A knight|A bishop
+Q The king walks?|Toward the checking rook|Away from the pawn|To the corner first|Nowhere
+Q Before queening check?|Stalemate tricks|The clock only|Castling|Nothing
+
+=== 16|M174|Rook against a Minor Piece|endgame
+L Is the knight close to its king?
+L Which colour is the bishop, which corner is near?
+L Who has the move?
+C Against a bishop: the right corner saves|Go to the corner the bishop does not cover|6bk/R7/6K1/8/8/8/8/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+C Against a bishop: the wrong corner loses|Same colour corner lets the rook mate|5bk1/8/6K1/8/8/8/8/R7 w ~ ... ~ The king is in a corner of the bishop's colour.
+C Against a knight: keep them together|A knight next to its king holds|8/8/8/3k4/3n4/8/8/R3K3 w ~ ... ~ The knight stays beside its king.
+T hunt a knight that is apart|Cut its squares with the rook and king|7k/8/8/8/8/1n3K2/8/R7 w ~ ... ~ The knight is far from its own king.
+F without pawns it is often a draw|Judge before trading into it|e_rook
+Q Rook against bishop, defender goes to?|The corner of the other colour|The same colour corner|The centre|Any corner
+Q A knight is safest?|Next to its king|Far from its king|In a corner|On the rim alone
+Q Rook against minor without pawns?|Often drawn|Always won|Always lost|Stalemate
+
+=== 17|M175|Queen against Pawn|queenEndgame
+L Which file is the pawn on?
+L Is it on the seventh rank?
+L Is my king close?
+C Centre or knight pawn: the queen wins|Check until their king blocks the pawn, then bring your king closer|8/K7/8/8/8/8/3pk3/7Q w ~ ... ~ Every time the black king is forced in front of its pawn, White's king comes one step nearer.
+C The bishop pawn draws|Stalemate appears when their king goes to the corner|8/K7/8/8/8/8/5pk1/1Q6 w ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+C The rook pawn draws|Their king in the corner is stalemated|8/K7/8/8/8/8/pk6/7Q w ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+T with your king close you still win|Count how near the king is|8/8/8/8/8/4K3/5pk1/1Q6 w ~ ... ~ Now the white king is close enough to help.
+F a queen can spoil it with stalemate|Always leave a legal move|k7/8/2K5/8/8/8/8/1Q6 w ~ Qb7# ~ Qb6 would be stalemate; Qb7 is mate.
+Q Queen against a centre pawn on the seventh?|Usually wins|Always draws|Loses|Stalemate at once
+Q Which pawns draw with a far king?|Rook and bishop pawns|Centre pawns|Knight pawns only|None
+Q The winning plan is?|Check, then bring the king|Only checks forever|Push your king away|Trade
+
+=== 17|M176|Knight against Pawn|knightEndgame
+L Is it a rook pawn?
+L Which squares must the knight reach?
+L Can their king take those squares?
+C The knight can hold|It blocks in front or checks the king away|7n/6k1/8/8/P7/3K4/8/8 b ~ ... ~ The knight races back to stop the a-pawn.
+C The king takes the knight's squares|Then the pawn runs|7n/6k1/2K5/8/P7/8/8/8 w ~ ... ~ The white king takes the squares the knight needs.
+T knight with pawns: use forks|A fork often saves a tempo|e_knight
+F far pawns are hard for a knight|It needs several moves to cross|e_distant
+Q A knight's weakness?|A far-away passed pawn|A blocked centre|Forks|Jumping
+Q Against a rook pawn the knight needs?|Squares to block or check|A bishop|The queen|Nothing
+Q The king helps the pawn by?|Taking the knight's squares|Staying home|Trading itself|Moving backwards
+
+=== 17|M177|Bishop Endings and the Wrong Bishop|bishopEndgame
+L Is my pawn a rook pawn?
+L Does my bishop cover the queening corner?
+L Can their king reach the corner?
+C The wrong bishop draws|Rook pawn and a bishop of the other colour: the corner holds|7k/8/6K1/7P/4B3/8/8/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+C The right bishop wins|It drives the king out of the corner|7k/8/5K2/7P/8/4B3/8/8 w ~ ... ~ This bishop covers the queening square.
+T cut their king off from the corner|Then even the wrong bishop wins|4k3/8/8/4K2P/4B3/8/8/8 w ~ ... ~ Keep the black king away before it arrives.
+T same-coloured bishops: push theirs off the diagonal|Then the pawn goes through|e_bishop
+F a lone bishop cannot mate|Do not trade your last pawn|8/8/4k3/8/8/4K3/3B4/8 w ~ Bc3 Kd5 Kd3 ~ There is no way to force anything: not enough material to mate.
+F a blockade on the right diagonal can hold|The defending bishop needs only one diagonal to watch|e_blockade
+Q The wrong bishop means?|It cannot control the queening square|A bad move|A bishop on b1|Two bishops
+Q King and bishop against king?|Draw|Win|Loss|Mate in three
+Q With the wrong bishop defend by?|Going to the corner|Running away|Trading kings|Resigning
+
+=== 17|M178|Opposite Bishops and Knight against Bishop|bishopEndgame
+L Are the bishops on different colours?
+L Are pawns on one wing or both?
+L Are the pawns on the colour of a bishop?
+C Opposite bishops tend to draw|Even a pawn or two may not be enough|e_ocb
+C The attacker's plan|Pawns on the colour their bishop does not control;Passers on both wings|e_ocb
+C Knight against bishop|Both wings open: bishop;Closed with fixed pawns: knight|e_nvb
+T fix the pawns on the bishop's colour|The bishop then has nothing to attack|e_nvb
+F one blockade can hold everything|A bishop on the right diagonal is enough|8/4k3/4b3/8/3PPK2/8/2B5/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+Q Opposite bishops in a pawn ending?|Drawish|Always won|Always lost|Impossible
+Q Pawns on both wings favour?|The bishop|The knight|Neither ever|The king only
+Q A closed position favours?|The knight|The bishop|The rook|The queen
+
+=== 17|M179|Queen Endings|queenEndgame
+L Where is my queen: centre or edge?
+L Which king can be checked?
+L Whose passed pawn is further?
+C Centralise the queen|From the centre it attacks and defends|e_queen
+C Checks and tempo|Use checks to improve the queen and win pawns|e_queen
+T a passed pawn with queen support|The queen clears the road|e_passpush
+F perpetual check saves many games|Hide your king before you push|8/6qk/6p1/7p/7P/6P1/5Q2/6K1 w ~ Qf4 Qa1+ Kg2 ~ Look at the checks Black keeps before White pushes anything.
+Q The queen belongs?|In the centre|In the corner|At home|Behind rooks always
+Q The great danger when winning?|Perpetual check|Castling|A bishop pair|No pawns
+Q Before pushing a passer?|Secure your king from checks|Trade the king|Move fast|Ignore checks
+
+=== 17|M180|The Fortress|endgame
+L Can their king or pieces get in?
+L Which square would they need?
+L Can my pieces hold it for ever?
+C A fortress draws against more material|No road into your camp means no win|7k/8/6K1/7P/4B3/8/8/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+C The corner fortress against a rook|The bishop and corner of the other colour|6bk/R7/6K1/8/8/8/8/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+T set it up early|Get king and rook to their posts before the pawn runs|8/8/6k1/8/6P1/5K2/r7/6R1 b ~ ... ~ Black keeps the rook active and the king in front, and nothing gets through.
+F one open road breaks it|If a pawn can move, the wall may fall|7k/8/5K2/7P/8/4B3/8/8 b ~ ... ~ The same corner, but now the bishop can push the king out.
+Q A fortress is?|A position the stronger side cannot enter|A castle move|A rook lift|A pawn chain only
+Q It is used when?|You have less material|You have more|On move one|Never
+Q It fails when?|There is one way in|It is closed|Kings are active|Pawns are blocked
+
+=== 18|M181|Transitions: Trading into the Right Ending|endgame
+L What ending will this trade give?
+L Who has the better king, pawns and pieces?
+L Do I know its result?
+C A trade is a decision|Look at the board with the pieces already gone|e_queenoff
+C Weak pawns grow weaker|Fewer defenders are left|e_isolated
+T when ahead, trade pieces not pawns|The extra man speaks louder|e_queenoff
+F know the result first|A rook pawn or opposite bishops may hold|7k/8/6K1/7P/4B3/8/8/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+Q Before a trade?|Judge the ending you get|Count the clock only|Always accept|Never trade
+Q When ahead trade?|Pieces|All pawns|Your king|Nothing
+Q In an ending, weak pawns are?|More serious|Harmless|Promoted|Gone
+
+=== 18|M182|Converting an Advantage|endgame
+L Where is the second weakness?
+L Can I make an outside passer?
+L Is their king or rook tied?
+C Make a passed pawn|Use the majority where their king is absent|e_majority
+C Stretch the defender|Two wings and one defender: one must fall|e_distant
+C Support it with the king|Then the pieces are free|e_passpush
+T protected and connected passers last|They hold themselves|e_protected
+T use the active king|Walk to the weak pawns|e_king
+F do not rush pawns|A pushed pawn cannot come back|e_backward
+T fix, restrict, then trade their defender|Fix a pawn before you attack it;Take away their moves;Trade the one piece that holds everything|e_isolated
+Q The usual second step after winning a pawn?|Activate and make a passer|Trade all pawns|Push every pawn|Offer a draw
+Q Two weaknesses help because?|One defender cannot cover both|They give checks|They castle|They end the game
+Q Pawn moves in the ending?|Cannot be taken back|Are free|Never matter|Are reversible
+
+=== 18|M183|Defending a Worse Ending|endgame
+L What is their winning plan?
+L Is there a theoretical draw to steer for?
+L Can my pieces become active?
+C Activity saves|A passive wait usually loses|e_active
+C Stop the passer early|Block it with a piece or the king|e_blockade
+C Steer to a known draw|Wrong bishop, Philidor, fortress|4k3/7R/1r6/4P3/3K4/8/8/8 b ~ Ra6 Rg7 Rb6 e6 Rb1 ... ~ A pawn down, Black reaches a known drawing set-up.
+T trade pawns when behind|Fewer pawns, fewer winning chances for them|e_rook
+F do not resign too early|Stalemate and fortress chances remain|8/4k3/8/8/4P3/4K3/8/8 b ~ Ke6 Kd4 Kd6 e5+ Ke6 Ke4 Ke7 Kd5 Kd7 e6+ ... ~ A pawn down and still a draw.
+Q When worse you usually want to trade?|Pawns|All your active pieces|Your king|Nothing ever
+Q Best defence is often?|Activity|Waiting passively|Random checks|Resigning
+Q Aim for?|A known drawn position|A longer game only|A faster loss|A queen trade always
+
+=== 19|M184|The Routine for Every Endgame Move|endgame
+L 1 Tactics: theirs first, then mine
+L 2 Count: how many points are their pieces?
+L 3 Passed pawns: theirs and mine
+L 4 King: where should it go?
+L 5 Pieces and trades
+L 6 Move: safe, and no stalemate
+C T-C-P-K-P-M|Say six words before each move: Tactics, Count, Passers, King, Pieces, Move;Always in this order: a later step never cancels an earlier one;If one step finds something forcing, calculate it first;After their reply the board has changed: start again from Tactics;In quiet positions the whole check takes less than a minute|e_king
+C Tactics come first|Look at their last move: what does it attack or threaten;Look for their checks, promotions and forks, then for yours;In rook endings watch for checks from behind and the skewer;In pawn endings look for a breakthrough for both sides;One missed tactic throws away a whole endgame of good moves|e_active
+C Count decides king or pieces first|Add their pieces without pawns: queen 9, rook 5, bishop 3, knight 3;10 or less: bring the king forward now;More than 10: activate pieces first and keep the king safe;Count material: ahead means trade pieces, behind means trade pawns;Count again after every exchange|e_queen
+C Passers are the plan|List every passed pawn, yours and theirs;For theirs: can your king enter the square or a piece blockade it;For yours: who escorts it and who can stop it;No passer yet: find the majority that can make one;The passer furthest from their king is the strongest|e_passpush
+T calculate to the end|In endings the count is exact: play the line to the very end;Count moves to queen for both sides before a pawn race;Check whether the new queen arrives with check;Look for stalemate and under-promotion at the end;If you cannot finish the count, choose the safer move|e_promote
+F the routine does not replace known positions|First recognise the position: square, Lucena, Philidor, Vancura, wrong bishop;When you know the result, play the method, not the routine;Before a trade, name the known position it leads to;A rook pawn and opposite bishops often change the result|e_rook
+Q The first step is?|Tactics|King|Trade|Move
+Q With few enemy pieces?|King first|King stays home|Trade your king|Push all pawns
+Q Before your move check?|Stalemate and safety|Castling|The opening|Nothing
+
+=== 19|M185|Key Takeaways from the Advanced Endgames|endgame
+L Pawn endings: square, key squares, opposition
+L Rook endings: activity, Lucena, Philidor
+L Minor and queen endings: colour, corner, stalemate
+L Converting: passer, second weakness
+C Pawn endings are exact|Draw the square before running a pawn or before trading into the ending;Pawn not past the fourth rank: key squares are three squares two ranks ahead;King in front of its pawn on the sixth wins (not the rook pawn);Opposition: kings one square apart, the side to move gives way;Zugzwang and triangulation: pass the move to them with one extra king step;Keep a spare pawn move for the critical moment|8/4k3/8/8/4K3/4P3/8/8 w ~ Kd5 ... ~ Key square first, then the pawn.
+C Rook endings are about activity|An active rook is often worth more than a pawn;Put the rook behind the passed pawn, yours or theirs;Cut their king off by a file or rank before pushing;Winning with rook and pawn: king in front, then build the bridge (Lucena);Defending: hold the third rank, check from behind when the pawn advances (Philidor);King goes to the short side, the rook takes the long side|1K6/1P1k4/8/8/8/8/r7/2R5 w ~ Rd1+ Ke7 Rd4 Ra1 Kc7 Rc1+ Kb6 Rb1+ Kc6 Rc1+ Kb5 Rb1+ Rb4 ~ The bridge once more.
+C Colour and corner decide minor pieces|Rook pawn with a bishop that misses the queening corner is a draw;Opposite bishops draw often, even a pawn or two down;Knight likes closed positions and one wing, bishop likes two wings;A knight struggles against a far rook pawn;Rook against bishop: run to the corner the bishop does not cover;Rook against knight: keep the knight next to the king|7k/8/6K1/7P/4B3/8/8/8 b ~ ... ~ Watch why the stronger side cannot make progress, or how it does.
+C Queen endings are about checks|Put the queen in the centre: it attacks and defends at once;Before pushing a passer, hide your king from checks;Perpetual check is the defender's main weapon;Queen against a pawn on the seventh: wins against centre and knight pawns;Rook and bishop pawns can draw by stalemate if your king is far|e_queen
+C Convert with a passer|One weakness can be defended, two cannot;Make a passed pawn with the majority, led by the pawn with no opposer;Support it with the king so the pieces are free to attack;Use the outside passer to drag their king away;Do not rush: improve every piece before the last push|e_majority
+T when unsure, make your king and rook active|When no plan is clear, improve the least active piece;A central king helps both wings;A rook gets to an open file or behind a passer;Make moves that can be taken back before pawn moves|e_active
+F rules bend to concrete positions|Every rule has exceptions: stalemate, under-promotion, a checking resource;When a forcing line exists, calculate it instead of using a rule;Check the final position of the line, not only the first moves|e_promote
+Q The side that usually wins pawn endings?|The one with the better king|The one that moves first always|The one with more time|Black
+Q Rook ending draw method?|Philidor|Lucena|Saavedra|Reti
+Q Wrong bishop and rook pawn?|Draw|Win|Loss|Mate
+
+=== 19|M186|Takeaway: the Endgame Checklist|endgame
+L Tactics: any check, fork or breakthrough?
+L Count: king first or pieces first?
+L Passers: can they be stopped or pushed?
+L King: centre and the weak pawns
+L Trades: is the ending after it good?
+L Move: safe square, no stalemate
+C On reaching the ending, read once|Note the material and who has the better king;Mark every passed pawn and every weak pawn;Check for a known position you can reach;Decide your aim now: win, or hold the draw;Choose one plan for the next few moves and recheck after each reply|e_king
+C Every move, T-C-P-K-P-M|Tactics: their threat, then your forcing moves;Count: their piece points decide how bold the king can be;Passers: stop theirs, push yours;King: towards the centre or the weak pawns;Pieces: activate or trade;Move: safe square, no stalemate, best reply checked|e_passpush
+C If nothing fits|Walk the king towards the centre;Then improve the piece that does the least;Protect loose pawns;Fix their pawns on squares your king or bishop can attack;Do not move pawns without a reason|e_king
+T ahead: trade pieces and make a passer|Trade pieces, keep pawns;Stop their counterplay before you push;Activate the king;Make a passer and then a second weakness;Never allow a stalemate or a perpetual|e_queenoff
+T behind: activity and known draws|Keep your pieces active, especially the rook;Trade pawns, not your active pieces;Aim for Philidor, the wrong-bishop corner, opposite bishops or a fortress;Look for stalemate chances;Make them prove the win move by move|e_active
+F never move a pawn in a hurry|A pushed pawn never comes back and leaves squares behind;Ask what squares the pawn stops guarding;Keep spare pawn moves for zugzwang;Push only when the king or a piece can support it|e_backward
+Q The order is?|Tactics Count Passers King Pieces Move|Move King Tactics|Pieces only|Count only
+Q If nothing is forcing?|Improve the king or worst piece|Push any pawn|Offer mate|Stop thinking
+Q Ahead you trade?|Pieces|Pawns|Kings|Nothing

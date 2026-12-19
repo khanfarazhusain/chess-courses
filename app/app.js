@@ -128,7 +128,7 @@ function vHome() {
   main.innerHTML = h;
 }
 
-/* ================= LEARN: see learn.js (course, study, quizzes, revision). The level path is drawn here. ================= */
+/* ================= LEARN: see learn.js (course, study, examples, revision). The level path is drawn here. ================= */
 function pathHTML(groups, stars, curIdx, allOpen) {
   let y = 20, k = 0, nodes = [], h = ''; const ROW = 124, BAN = 84;
   groups.forEach((g, gi) => {
@@ -152,7 +152,7 @@ function homeLearnCard() {
   return `<section class="card hlearn"><div class="chead"><h2>📘 Your course</h2><span>${cs.pass}/${cs.total} lessons</span></div>
     <div class="hl-row"><div><b>${due}</b><small>cards to revise today</small></div><div><b>${fmt(cs.solid)}</b><small>cards solid</small></div><div><b>${S.n.rev ? Math.round(100 * S.n.ok / S.n.rev) : 0}%</b><small>recall rate</small></div></div>
     ${due ? `<button class="btn main wide" data-review="due">🔁 Start today's revision</button>` : ''}
-    ${cur ? `<button class="btn ${due ? 'ghost' : 'main'} wide" data-study="${cur}">▶ ${passed(cur) ? '' : (P.learn[cur] || {}).pos ? 'Continue' : 'Next'}: ${cur} ${esc(META[cur].title)}</button>` : ''}</section>`;
+    ${cur ? `<button class="btn ${due ? 'ghost' : 'main'} wide" data-study="${cur}">▶ ${passed(cur) ? '' : (P.learn[cur] || {}).pos ? 'Continue' : 'Next'}: ${esc(META[cur].title)}</button>` : ''}${cur && !passed(cur) && (P.learn[cur] || {}).pos ? `<button class="btn ghost wide" data-restart="${cur}">Restart lesson</button>` : ''}</section>`;
 }
 
 /* ================= SETTINGS (Practice is in practice/practice.js, Play is in play/play.js) ================= */
@@ -170,10 +170,10 @@ function vSettings() {
   <section class="sgrp sg-peach">${head('🎓', 'Learning', 'Revision and how lessons unlock', 'sg-learn', '#7E57C2')}
     <div class="srow"><span>🔁 Cards per revision round<small>Smaller rounds fit a busy day; the schedule stays the same.</small></span></div>
     <div class="sseg wide4">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div>
-    <label class="srow stog"><span>Unlock all lessons<small>Open any lesson without passing the one before it. Stars, tests and revision work the same.</small></span>
+    <label class="srow stog"><span>Unlock all lessons<small>Open any lesson without passing the one before it. Stars and revision work the same.</small></span>
       <input type="checkbox" id="unlockall" ${P.unlockAll ? 'checked' : ''}><i aria-hidden="true"></i></label></section>
   <section class="sgrp sg-mint">${head('📶', 'Offline', 'Study without internet', 'sg-off', '#2A7A51')}
-    <p class="sp">Lessons are saved on the phone when you open them. Save all 234 now (about 6 MB) to study and revise without internet.</p>
+    <p class="sp">Lessons are saved on the phone when you open them. Save the whole course now to study and revise without internet.</p>
     <button class="btn ghost wide" data-set="offline">Save the whole course offline</button><p class="sp" id="offmsg"></p></section>
   <section class="sgrp sg-sand">${head('💾', 'Backup your progress', 'Progress lives only on this device', 'sg-data', '#D9A21B')}
     <p class="sp">Save a backup file now and then, and load it on a new phone.</p>
@@ -187,7 +187,7 @@ function vSettings() {
     <p class="sp">${window.EngineUI ? EngineUI.licenceHtml('') : ''} Board pieces and move sounds come from the 64 Squares app.</p></section>
   <section class="sgrp sg-danger">${head('⚠️', 'Danger zone', 'This cannot be undone. Save a backup first.', 'sg-reset', '#C0492F')}
     <button class="btn ghost wide" data-set="reset">Reset all progress</button></section>
-  <div class="sfoot"><span class="sflogo">♞</span><b>Chess Course: Learn &amp; Play Chess</b><small>Progress is saved on this device.</small></div></div>`;
+  <div class="sfoot"><span class="sflogo">♞</span><b>fhk chess trainer</b><small>Progress is saved on this device.</small></div></div>`;
   if (window.EngineUI) EngineUI.mount(document.getElementById('engines'));
   document.getElementById('pname').addEventListener('change', e => { P.name = e.target.value.trim().slice(0, 24); save(); });
   document.getElementById('unlockall').addEventListener('change', e => { P.unlockAll = e.target.checked; save(); toast(P.unlockAll ? 'All lessons are open' : 'Lessons open in order again'); });
@@ -235,6 +235,7 @@ function go(h, push = true) {
   const key = [t, ...learnRoute].join('/'), changed = key !== lastKey; lastKey = key; tab = t;
   if (push && location.hash !== '#' + h) history.pushState(null, '', '#' + (VIEWS[parts[0]] ? h : t));
   render();
+  if (window.Board) Board.apply();                 // 3D only in Play; courses stay 2D
   if (changed) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });

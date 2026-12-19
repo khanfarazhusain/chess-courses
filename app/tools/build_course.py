@@ -463,6 +463,42 @@ def first_move_uci(fen, line):
     return [move.uci(), b.san(move)]
 
 
+def split_part1(lessons):
+    """Section 1: one lesson per point. part1_split.json gives each small lesson its title.
+    Every point keeps its text word for word. The new practical examples (part1_practice_data.py)
+    are attached after the split."""
+    cfg = json.loads((Path(__file__).parent / 'part1_split.json').read_text())
+    out = []
+    for les in lessons:
+        c = cfg.get(les['id'])
+        if not c:
+            out.append(les)
+            continue
+        assert not les['refs'], les['id']
+        pts, exs = {}, {}
+        for s in les['secs']:
+            for it in s['items']:
+                assert it['k'] == 'pt', (les['id'], it['k'])
+                pts[it['n']] = (s['h'], it)
+        for e in les['ex']:
+            exs[str(e['n'])] = e
+        used_p, used_e = set(), set()
+        for sub in c['lessons']:
+            U = les['id'] + sub['suffix']
+            sec_h, pt = pts[sub['point']]
+            used_p.add(sub['point'])
+            item = {k: v for k, v in pt.items() if k not in ('ch', 'cz')}
+            item['id'] = f'{U}.p1'
+            item['n'] = 1
+            new = {'id': U, 'title': sub['title'], 'part': les['part'], 'head': list(les['head']),
+                   'secs': [{'h': sec_h, 'items': [item]}], 'ex': [], 'refs': [], 'src': list(les['src'])}
+            if les.get('simple'):
+                new['simple'] = True
+            out.append(new)
+        assert used_p == set(pts), (les['id'], 'points not all used')
+    return out
+
+
 def main():
     build = json.loads((SRC / 'data/build.json').read_text())
     syl = re.findall(r'^- \*\*\[(U\d{3}[a-z]?)\]\(lessons/(part-\d+)/[^)]*\)\*\* (.*?) ·', (SRC / 'SYLLABUS.md').read_text(), re.M)
@@ -482,6 +518,20 @@ def main():
         st = add_boards(les)
         lessons.append(les)
         total['board'] += st['board']
+    lessons = split_part1(lessons)
+    from part1_walk_data import WALK as PART1_WALK
+    from part1_practice_data import PRACTICE as PART1_PRACTICE
+    walked = 0
+    for les in lessons:
+        if les['id'] in PART1_WALK:
+            les['walk'] = PART1_WALK[les['id']]; walked += 1
+        if les['id'] in PART1_PRACTICE:
+            les['ex'] = [dict(t, id=f"{les['id']}.e{i}", n=str(i)) for i, t in enumerate(PART1_PRACTICE[les['id']], 1)]
+            les['refs'] = []
+    assert walked == len(PART1_WALK), 'a Section 1 lesson has no board walkthrough'
+    assert sum(1 for les in lessons if les['id'] in PART1_PRACTICE) == len(PART1_PRACTICE), 'a Section 1 lesson has no practical tasks'
+    total['board'] = sum(1 for les in lessons for e in les['ex'] if 'fen' in e)
+    total['simple'] = sum(1 for l in lessons if l.get('simple'))
     # answer pools for fill-the-blank options
     pools = {'term': sorted({t['term'] for t in GLOSS}), 'sq': sq_pool(), 'num': NUM_WORDS}
     allmoves = set()
@@ -529,6 +579,8 @@ def main():
         total['mv'] += sum(1 for e in les['ex'] if 'mv' in e)
         total['src'] += len(les['src'])
         (OUT / f"{les['id']}.json").write_text(json.dumps(les, ensure_ascii=False, separators=(',', ':')))
+        if les['id'] in ('U001', 'U002'):
+            continue  # glossary (readable list) and course guide: not lessons
         p = les['part']
         if not index['parts'] or index['parts'][-1]['n'] != p:
             index['parts'].append({'n': p, 'title': part_titles[str(p)], 'lessons': []})
@@ -537,6 +589,7 @@ def main():
             'pts': sum(1 for s in les['secs'] for it in s['items'] if it['k'] in ('pt', 'gl')),
             'ex': len(les['ex']),
             'kb': round((OUT / f"{les['id']}.json").stat().st_size / 1024)})
+    index['glossary'] = {'id': 'U001', 'title': 'Glossary'}
     index['totals'] = total
     (OUT / 'index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')))
     print(json.dumps(total))

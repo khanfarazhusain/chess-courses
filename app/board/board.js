@@ -22,12 +22,14 @@
   if (!SETS.some(t => t[0] === S.pieces)) S.pieces = DEF.pieces;
   if (!['s', 'm', 'l'].includes(S.psize)) S.psize = 'm';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
+  /* the 3D board is allowed only in Play (and the Settings preview); lessons and courses always stay flat 2D */
+  const allow3D = () => /^(play|settings)(\/|$)/.test(location.hash.replace(/^#\/?/, ''));
 
   function apply() {
     const b = document.body; if (!b) return;
     [...b.classList].forEach(c => { if (/^(bt|ps|pz)-/.test(c)) b.classList.remove(c); });
     b.classList.add('bt-' + S.theme, 'ps-' + S.pieces, 'pz-' + S.psize);
-    b.classList.toggle('b3d', S.mode === '3d');
+    b.classList.toggle('b3d', S.mode === '3d' && allow3D());
     b.classList.toggle('bnocoord', !S.coords);
     const t = Math.max(10, Math.min(55, +S.tilt || 30));
     b.style.setProperty('--tilt', t + 'deg');
@@ -53,7 +55,8 @@
   }
 
   /* the small 2D/3D switch shown beside a board */
-  const switchHTML = () => `<button type="button" class="b3dsw" data-bmode aria-label="${S.mode === '3d' ? 'Show the board flat (2D)' : 'Show the board in 3D'}">${S.mode === '3d' ? '2D' : '3D'}</button>`;
+  const switchHTML = () => !/^play(\/|$)/.test(location.hash.replace(/^#\/?/, '')) ? ''
+    : `<button type="button" class="b3dsw" data-bmode aria-label="${S.mode === '3d' ? 'Show the board flat (2D)' : 'Show the board in 3D'}">${S.mode === '3d' ? '2D' : '3D'}</button>`;
 
   /* ---------- move animation ----------
      A board that shows a move carries data-mv="e2e4" and data-pos (the position after it).
@@ -130,6 +133,7 @@
     const prev = window.boardHTML ? boardHTML('r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', { label: 'Preview', from: 'f1', to: 'c4', sel: 'g8', dots: ['f6', 'h6', 'e7'], noswitch: true }) : '';
     return `<section class="sgrp sg-blue">${head('🎨', 'Look and board', '2D/3D board, pieces and themes', 'sg-look', '#E07A5F')}
       ${row('♟ Board style', seg('mode', [['2d', '2D'], ['3d', '3D']]))}
+      <p class="small muted">The 3D board is used in Play only. Lessons, courses and the walkthrough animations always use the flat 2D board.</p>
       <div class="btilt ${S.mode === '3d' ? '' : 'off'}"><label class="pslider"><span>3D tilt <b id="btiltv">${S.tilt}°</b></span>
         <input type="range" min="15" max="50" step="1" value="${S.tilt}" id="btilt" aria-label="3D tilt"></label></div>
       <div class="bprev">${prev}</div>
@@ -168,6 +172,7 @@
     S.tilt = +e.target.value; apply(); save(); const v = document.getElementById('btiltv'); if (v) v.textContent = S.tilt + '°';
   });
 
+  addEventListener('hashchange', apply); addEventListener('popstate', apply);
   if (document.body) apply(); else document.addEventListener('DOMContentLoaded', apply);
   window.Board = { get: () => Object.assign({}, S), set, apply, piece, pieceName, legalTargets, switchHTML, settingsHTML, skipAnim(on = true) { skipNext = on; }, sound, moveSound, say, THEMES, SETS };
 })();

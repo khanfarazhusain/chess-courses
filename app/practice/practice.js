@@ -1,8 +1,7 @@
 'use strict';
 /* Practice tab: exercises linked to the unified course.
 
-   Only lessons you have PASSED in the Learn tab unlock their practice, so new practice appears as you
-   complete lessons.
+   Every lesson's practice is open, grouped by phase: Basics, Opening, Middlegame, Endgame.
    - DAILY PRACTICE: a fresh set every day: course examples that are due again, new examples from the
      lessons you passed most recently, and puzzles on the same themes.
    - COURSE PRACTICE, per lesson, two sections:
@@ -33,15 +32,23 @@ const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { cons
 
 /* ---------- data: Section 1 list, themes, offline pack ---------- */
 let PX = null, PT = null, PK = null, PX_ERR = false;
+let TAC = [];                                        // Tactics gym: [{id, title, theme, look[]}] (practice/tactics.json)
 const PACK = {};                                     // theme -> offline puzzles [id, fen, uci, rating]
 function prLoad() {
   if (PX && PT && PK && IDX) return Promise.resolve();
   const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-  return Promise.all([j('practice/course-ex.json'), j('practice/themes.json'), j('practice/lichess/index.json').catch(() => ({ themes: {} })), loadIndex()])
-    .then(([a, b, c]) => { PX = a; PT = b; PK = c; }).catch(e => { PX_ERR = true; throw e; });
+  return Promise.all([j('practice/course-ex.json'), j('practice/themes.json'), j('practice/lichess/index.json').catch(() => ({ themes: {} })), loadIndex(), j('practice/tactics.json').catch(() => []), j('practice/drill/index.json').catch(() => ({}))])
+    .then(([a, b, c, , d, dr]) => { DRILL = dr || {}; PX = a; PT = b; PK = c; TAC = d || []; for (const [k, g] of Object.entries(GYMS)) PT[k] = { themes: [...new Set(gymList(k).map(x => x.theme))], rating: [400, 1800] }; }).catch(e => { PX_ERR = true; throw e; });
 }
 const lessonEx = U => (PX && PX.lessons[U]) || [];
 const doneLessons = () => ORDER.filter(U => passed(U));
+/* daily practice follows the passed lessons; before the first pass it starts from the beginning */
+const dailyLessons = () => { const d = doneLessons(); return d.length ? d : ORDER.slice(0, 6); };
+const PHASES = [['basics', '♙ Basics', n => n === 1], ['opening', '♞ Opening', n => n >= 2 && n <= 5], ['middle', '⚔️ Middlegame', n => n >= 6 && n < 15], ['end', '♔ Endgame', n => n >= 15]];
+const phaseOf = n => (PHASES.find(x => x[2](n)) || PHASES[0])[0];
+let DRILL = {};                                      // lesson -> number of line-move exercises
+const DL = {};                                       // lesson -> [[fen, [uci], title]]
+const loadDrill = U => DL[U] ? Promise.resolve(DL[U]) : fetch(`practice/drill/${U}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(a => (DL[U] = a));
 const exRec = id => PR.ex[id];
 const exState = id => { const r = exRec(id); return !r ? 'new' : r[3] && !r[2] ? 'miss' : r[4] === 1 ? 'ok' : 'miss'; };
 function findEx(id) { const d = LES[id.split('.')[0]]; return d && d.ex.find(e => e.id === id); }
@@ -60,13 +67,14 @@ function gradeEx(id, ok) {
 /* ---------- daily practice ---------- */
 const DAILY_EX = 10, DAILY_PZ = 5;
 function lessonsByRecent() {
-  return doneLessons().slice().sort((a, b) => String(P.learn[b].pass).localeCompare(String(P.learn[a].pass)) || ORDER.indexOf(b) - ORDER.indexOf(a));
+  const when = U => String((P.learn[U] || {}).pass || '');
+  return dailyLessons().slice().sort((a, b) => when(b).localeCompare(when(a)) || ORDER.indexOf(b) - ORDER.indexOf(a));
 }
 function buildDaily() {
-  const t = prDay(), done = doneLessons(), seenIds = new Set();
+  const t = prDay(), done = dailyLessons(), seenIds = new Set();
   const items = [];
   // 1. examples that are due again (oldest due first), from passed lessons only
-  const due = Object.keys(PR.ex).filter(id => PR.ex[id][1] <= t && done.includes(id.split('.')[0]))
+  const due = Object.keys(PR.ex).filter(id => !/\.d\d/.test(id) && PR.ex[id][1] <= t && done.includes(id.split('.')[0]))
     .sort((a, b) => PR.ex[a][1] - PR.ex[b][1]).slice(0, Math.ceil(DAILY_EX / 2));
   due.forEach(id => { seenIds.add(id); items.push({ t: 'ex', id, U: id.split('.')[0] }); });
   // 2. new examples, newest passed lesson first, a few per lesson so lessons mix
@@ -122,6 +130,7 @@ function fromApi(x) {
   return null;
 }
 function fetchOnline(theme) {
+  if (/^cc_/.test(theme)) return Promise.reject(new Error('saved pack only'));
   if (!navigator.onLine || onlineBad >= 2) return Promise.reject(new Error('offline'));
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const tm = setTimeout(() => ctl && ctl.abort(), 8000);
@@ -155,8 +164,9 @@ function pickOffline(themes, rr) {
   });
 }
 function lessonThemes(U) { const t = (PT && PT[U]) || { themes: ['mix'] }; return t; }
-function nextPuzzle(U) {
-  const T = lessonThemes(U);
+function nextPuzzle(U, th) {
+  const LT = lessonThemes(U);
+  const T = th ? { themes: [th], rating: LT.rating } : LT;
   const order = shuf(T.themes);
   const theme = order[0];
   const fromBuf = th => { const b = BUF[th] || []; while (b.length) { const p = b.shift(); if (!PR.pz.seen[p.id]) return p; } return null; };
@@ -175,6 +185,7 @@ function nextPuzzle(U) {
 function ratePuzzle(p, ok) {
   const e = 1 / (1 + Math.pow(10, (p.r - PR.pz.r) / 400)), k = PR.pz.n < 20 ? 40 : 20;
   PR.pz.r = Math.max(400, Math.min(3000, Math.round(PR.pz.r + k * ((ok ? 1 : 0) - e))));
+  if (p.helped) { PR.pz.seen[p.id] = 1; if (p.U) { const s = PR.pz.by[p.U] || (PR.pz.by[p.U] = [0, 0]); s[0]++; if (ok) s[1]++; } savePr(); return; }   // solved with help: counted, no rating change, no XP
   PR.pz.n++; if (ok) PR.pz.ok++;
   PR.pz.seen[p.id] = ok ? 1 : 2;
   if (p.U) { const s = PR.pz.by[p.U] || (PR.pz.by[p.U] = [0, 0]); s[0]++; if (ok) s[1]++; }
@@ -182,7 +193,7 @@ function ratePuzzle(p, ok) {
 }
 
 /* ---------- screen state ---------- */
-let PV = { v: 'home' };                // home | lesson | run
+let PV = { v: 'home' };                // home | lesson | gym | run
 let RUN = null;                        // { items:[], i, kind:'daily'|'lesson'|'more', U, cur }
 let LESSON_TAB = 1;
 
@@ -191,60 +202,130 @@ function vPracticeCourse() {
   if (PX_ERR) { main.innerHTML = h + emptyCard('📡', 'Could not load practice', 'Open the app once with internet so the course can be saved on this phone.') + '</div>'; return; }
   if (!PX || !PT || !IDX) { main.innerHTML = h + `<p class="muted center">Loading…</p></div>`; prLoad().then(() => { if (tab === 'practice') render(); }).catch(() => { if (tab === 'practice') render(); }); return; }
   if (PV.v === 'run' && RUN) return runView(`<div class="stack prac">`);
-  if (PV.v === 'lesson') return lessonView(h, PV.U);
-  const done = doneLessons();
-  if (!done.length) {
-    main.innerHTML = h + emptyCard('🔒', 'Pass your first lesson', 'Practice opens lesson by lesson: pass a lesson in the Learn tab and its examples and puzzles appear here.') +
-      `<button class="btn main" data-pa="go-learn">Go to Learn</button></div>`;
-    return;
+  if (PV.v === 'gym') return gymView(h, PV.U);
+  if (PV.v === 'lesson') {
+    if (PV.err) { main.innerHTML = h + emptyCard('📡', 'Could not load the lesson', 'Check the internet once, then try again.') + `<button class="btn ghost back" data-pa="home">‹ All practice</button></div>`; return; }
+    if (!LES[PV.U]) {
+      main.innerHTML = h + `<p class="muted center">Loading lesson…</p></div>`;
+      loadLesson(PV.U).then(() => { if (tab === 'practice') render(); }).catch(() => { PV.err = 1; if (tab === 'practice') render(); });
+      return;
+    }
+    return lessonView(h, PV.U);
   }
+  const phase = PR.phase || 'basics';
   const D = daily(), nd = D.res.length, nt = D.items.length, ok = D.res.filter(Boolean).length;
   h += `<section class="card pday"><div class="chead"><h2>📅 Daily practice</h2><span>${nd}/${nt}</span></div>
     <p class="muted">${nd >= nt ? `Done for today: ${ok} of ${nt} right. Come back tomorrow for a new set, or keep going below.` :
-      `Today: ${D.items.filter(x => x.t === 'ex').length} course examples and ${D.items.filter(x => x.t === 'pz').length} puzzles from your ${done.length} passed lesson${done.length > 1 ? 's' : ''}.`}</p>
+      `Today: ${D.items.filter(x => x.t === 'ex').length} course examples and ${D.items.filter(x => x.t === 'pz').length} puzzles.`}</p>
     <div class="bar"><i style="width:${nt ? Math.round(100 * nd / nt) : 0}%"></i></div>
     ${nd < nt ? `<button class="btn main" data-pa="daily">${nd ? 'Continue' : 'Start'} daily practice</button>` : ''}</section>`;
-  const totalEx = done.reduce((s, U) => s + lessonEx(U).filter(e => e.length === 3).length, 0);
-  const practised = done.reduce((s, U) => s + lessonEx(U).filter(e => e.length === 3 && PR.ex[e[0]]).length, 0);
-  h += `<section class="card"><div class="chead"><h2>📘 Course practice</h2><span>${done.length}/${ORDER.length} lessons</span></div>
-    <div class="pstats"><div><b>${practised}/${totalEx}</b><small>examples tried</small></div><div><b>${PR.pz.ok}</b><small>puzzles solved</small></div><div><b>${PR.pz.r}</b><small>puzzle rating</small></div></div>
-    <div class="plist">${lessonsByRecent().slice().sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(U => {
+  h += `<div class="ptabs" role="tablist">${PHASES.map(x => `<button role="tab" aria-selected="${phase === x[0]}" class="${phase === x[0] ? 'on' : ''}" data-pa="phase" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  h += gymCard(phase);
+  h += `<div class="pstats"><div><b>${Object.keys(PR.ex).length}</b><small>examples tried</small></div><div><b>${PR.pz.ok}</b><small>puzzles solved</small></div><div><b>${PR.pz.r}</b><small>puzzle rating</small></div></div>`;
+  IDX.parts.filter(part => phaseOf(part.n) === phase).forEach(part => {
+    const ids = part.lessons.map(l => l.id).filter(U => META[U]);
+    const total = ids.reduce((s, U) => s + lessonEx(U).length + (DRILL[U] || 0), 0);
+    h += `<section class="card"><div class="chead"><h2>📘 ${esc(part.title)}</h2><span>${ids.length} lessons · ${total} exercises</span></div>
+    <div class="plist">${ids.map(U => {
       const ex = lessonEx(U), own = ex.length, tried = ex.filter(e => PR.ex[e[0]]).length, s = PR.pz.by[U] || [0, 0];
-      return `<button class="plrow" data-pa="lesson" data-u="${U}"><span class="plid">${U}</span><span class="pltx"><b>${esc(META[U].title)}</b><small>${own ? `${tried}/${own} examples` : 'no examples'} · ${s[1]} puzzles solved</small></span><span class="plgo">›</span></button>`;
-    }).join('')}</div>
-    ${done.length < ORDER.length ? `<p class="muted small">🔒 ${ORDER.length - done.length} more lessons unlock as you pass them in Learn.</p>` : ''}</section>`;
+      return `<button class="plrow" data-pa="lesson" data-u="${U}"><span class="pltx"><b>${esc(META[U].title)}</b><small>${own ? `${tried}/${own} examples` : 'puzzles'}${DRILL[U] ? ` · ${DRILL[U]} line moves` : ''} · ${s[1]} puzzles solved</small></span><span class="plgo">›</span></button>`;
+    }).join('')}</div></section>`;
+  });
   main.innerHTML = h + '</div>';
+}
+
+/* ---------- Tactics gym: every tactic, always open, unlimited puzzles, with a help ladder ---------- */
+const tacOf = themes => TAC.find(x => (themes || []).includes(x.theme));
+const GYMS = {
+  GYM: { part: 7, name: 'Tactics', one: 'tactic', icon: '🎯', say: 'forks, pins, skewers and more' },
+  MGYM: { part: 8, name: 'Checkmates', one: 'mate pattern', icon: '♚', say: 'smothered, back rank patterns, Arabian, Anastasia and more' },
+  CGYM: { part: 9, name: 'Calculation', one: 'skill', icon: '🧮', say: 'the seven-step method on real positions' },
+  PGYM: { part: 10, name: 'Positional Chess', one: 'idea', icon: '🧱', say: 'outposts, files, bishops, space and plans' },
+  SGYM: { part: 11, name: 'Pawn Structure', one: 'structure', icon: '🛡', say: 'weak pawns, passers, chains, breaks and structures' },
+  AGYM: { part: 12, name: 'Attack', one: 'attacking idea', icon: '🗺', say: 'king attacks, sacrifices and defence' },
+  LGYM: { part: 13, name: 'Planning', one: 'plan', icon: '🏁', say: 'targets, worst piece, small edges and conversion' },
+  HGYM: { part: 14, name: 'Middlegame Routine', one: 'move', icon: '🎓', say: 'the six steps to run on every middlegame move' },
+  EGYM: { part: 15, name: 'King and Pawn Endings', one: 'idea', icon: '♔', say: 'square, key squares, opposition, breakthroughs' },
+  RGYM: { part: 16, name: 'Rook Endings', one: 'method', icon: '♜', say: 'activity, Lucena, Philidor and more' },
+  NGYM: { part: 17, name: 'Minor Pieces and Queens', one: 'ending', icon: '♝', say: 'knights, bishops, queens and fortresses' },
+  VGYM: { part: 18, name: 'Converting and Defending', one: 'skill', icon: '🔁', say: 'trading, converting and holding' },
+  ZGYM: { part: 19, name: 'Endgame Routine', one: 'move', icon: '✅', say: 'the steps to run on every endgame move' }
+};
+const gymList = k => TAC.filter(x => (x.part || 7) === GYMS[k].part);
+const gymKey = id => GYMS[id] ? id : (Object.keys(GYMS).find(k => gymList(k).some(x => x.id === id)) || 'GYM');
+function gymCard(phase) {
+  return Object.entries(GYMS).filter(([, g]) => phaseOf(g.part) === phase).map(([k, g]) => {
+    const list = gymList(k); if (!list.length) return '';
+    const tot = list.reduce((s, x) => s + ((PR.pz.by[x.id] || [0, 0])[1]), 0);
+    return `<section class="card pgym"><div class="chead"><h2>${g.icon} ${g.name} gym</h2><span>${list.length} ${g.one}s</span></div>
+    <p class="muted">Pick any ${g.one} and train it with unlimited puzzles: ${g.say}. Always open. ${tot} solved so far.</p>
+    <button class="btn main" data-pa="gym-open" data-u="${k}">Open the gym</button></section>`;
+  }).join('');
+}
+function gymView(h, id) {
+  if (!id || GYMS[id]) {
+    const k = id || 'GYM', g = GYMS[k];
+    const rows = gymList(k).map(x => { const s = PR.pz.by[x.id] || [0, 0]; return `<button class="plrow" data-pa="gym-open" data-u="${x.id}"><span class="pltx"><b>${esc(x.title)}</b><small>${s[1]} solved · ${s[0] - s[1]} missed</small></span><span class="plgo">›</span></button>`; }).join('');
+    main.innerHTML = h + `<button class="btn ghost back" data-pa="home">‹ All practice</button><section class="card"><span class="eyebrow">${g.name} gym</span><h2 class="pltitle">Train a ${g.one}</h2>
+      <p class="muted">Every ${g.one} you learn in Part ${g.part} is here with unlimited puzzles from the saved Lichess packs, plus online ones where Lichess has the same theme. Use the help ladder when you are stuck, or hide it to test yourself.</p>
+      <button class="btn main" data-pa="gym-start" data-u="${k}">∞ Mixed ${g.name.toLowerCase()}</button><div class="plist" style="margin-top:12px">${rows}</div></section></div>`;
+    return;
+  }
+  const x = TAC.find(y => y.id === id); if (!x) { PV = { v: 'gym' }; return gymView(h, null); }
+  const s = PR.pz.by[x.id] || [0, 0];
+  main.innerHTML = h + `<button class="btn ghost back" data-pa="gym-open" data-u="${gymKey(x.id)}">‹ All ${GYMS[gymKey(x.id)].name.toLowerCase()}</button><section class="card"><span class="eyebrow">${GYMS[gymKey(x.id)].name} gym</span><h2 class="pltitle">${esc(x.title)}</h2>
+    <div class="pstats"><div><b>${s[1]}</b><small>solved</small></div><div><b>${s[0] - s[1]}</b><small>missed</small></div><div><b>${PR.pz.r}</b><small>puzzle rating</small></div></div>
+    ${x.look.length ? `<div class="readbox"><b>How to find it</b><ul class="plook">${x.look.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+    <p class="muted small">Puzzles you solved are not shown again. With help on, the ladder shows the pattern, then the piece, then the move. Hide help to find the pattern yourself.</p>
+    <button class="btn main" data-pa="gym-start" data-u="${x.id}">∞ Start ${esc(x.title)} puzzles</button>
+    <button class="btn ghost" data-pa="gym-hide">${PR.nohelp ? 'Help is hidden: show it' : 'Help is on: hide it'}</button>
+    <button class="btn ghost" data-pa="lesson-open" data-u="${x.id}">Open the lesson</button></section></div>`;
 }
 
 function lessonView(h, U) {
   const ex = lessonEx(U), T = lessonThemes(U), s = PR.pz.by[U] || [0, 0];
   h += `<button class="btn ghost back" data-pa="home">‹ All practice</button>
-    <section class="card"><span class="eyebrow">${U} · Part ${META[U].part}</span><h2 class="pltitle">${esc(META[U].title)}</h2>
+    <section class="card"><span class="eyebrow">Part ${META[U].part}</span><h2 class="pltitle">${esc(META[U].title)}</h2>
     <div class="ptabs" role="tablist"><button role="tab" aria-selected="${LESSON_TAB === 1}" class="${LESSON_TAB === 1 ? 'on' : ''}" data-pa="tab" data-n="1">1 · Course examples<small>${ex.length}</small></button>
-    <button role="tab" aria-selected="${LESSON_TAB === 2}" class="${LESSON_TAB === 2 ? 'on' : ''}" data-pa="tab" data-n="2">2 · More like this<small>∞</small></button></div>`;
+    <button role="tab" aria-selected="${LESSON_TAB === 2}" class="${LESSON_TAB === 2 ? 'on' : ''}" data-pa="tab" data-n="2">2 · More like this<small>∞</small></button>
+    <button role="tab" aria-selected="${LESSON_TAB === 3}" class="${LESSON_TAB === 3 ? 'on' : ''}" data-pa="tab" data-n="3">3 · By point<small>∞</small></button></div>`;
   if (LESSON_TAB === 1) {
+    if (DRILL[U]) h += `<p class="muted">Line moves: every other move of this lesson's lines as "find the move". ${DRILL[U]} positions.</p><button class="btn main" data-pa="drill">♟ Practise line moves</button>`;
     if (!ex.length) h += `<p class="muted">This lesson has no examples. Try section 2 for puzzles on its theme.</p>`;
     else {
       const right = ex.filter(e => exState(e[0]) === 'ok').length;
       h += `<p class="muted">Every example of the lesson, as an exercise. ${right}/${ex.length} right last time.</p>
         <div class="prow"><button class="btn main" data-pa="ex-all">${right && right < ex.length ? 'Practise the rest' : 'Practise all'}</button>${right ? `<button class="btn ghost" data-pa="ex-again">Start again</button>` : ''}</div>
         <ol class="exlist">${ex.map((e, i) => { const st = exState(e[0]);
-          return `<li><button class="exrow ${st}" data-pa="ex-one" data-i="${i}"><span class="exst">${st === 'ok' ? '✓' : st === 'miss' ? '✗' : '·'}</span><span class="exn">${esc(e[2])}<small>${esc(e[0].replace('.e', ' · Example '))}${e[3] ? ' (same position as there)' : ''} · ${e[1] === 'm' ? '♟ find the move' : e[1] === 'b' ? '▦ board' : '¶ think and check'}</small></span></button></li>`; }).join('')}</ol>`;
+          return `<li><button class="exrow ${st}" data-pa="ex-one" data-i="${i}"><span class="exst">${st === 'ok' ? '✓' : st === 'miss' ? '✗' : '·'}</span><span class="exn">${esc(e[2])}<small>${esc('Example ' + e[0].split('.e')[1])}${e[3] ? ' (same position as there)' : ''} · ${e[1] === 'm' ? '♟ find the move' : e[1] === 'b' ? '▦ board' : '¶ think and check'}</small></span></button></li>`; }).join('')}</ol>`;
     }
-  } else {
+  } else if (LESSON_TAB === 2) {
     h += `<p class="muted">Unlimited puzzles of the same idea from the Lichess puzzle database (free, CC0). With internet new ones keep coming from lichess.org; offline, the puzzles saved in the app are used. Puzzles you did are not shown again.</p>
       <p class="themes">${T.themes.map(t => `<span>${esc(themeName(t))}</span>`).join('')}</p>
       <div class="pstats"><div><b>${s[1]}</b><small>solved here</small></div><div><b>${s[0] - s[1]}</b><small>missed</small></div><div><b>${PR.pz.r}</b><small>puzzle rating</small></div></div>
       <button class="btn main" data-pa="more">Start puzzles</button>`;
+  } else {
+    const d = LES[U] || { secs: [] }, pts = d.secs.flatMap(sc => sc.items.filter(it => it.k === 'pt'));
+    if (!pts.length) h += `<p class="muted">This lesson has no points yet.</p>`;
+    else {
+      h += `<p class="muted">Every point of this lesson: do its board tasks again and again, and play unlimited puzzles on its theme.</p><ol class="exlist">` +
+        pts.map(it => {
+          const te = ex.filter(x => { const e = findEx(x[0]); return e && e.pt === it.n; });
+          const t = String(it.x || '').split('\n')[0].replace(/\*\*/g, '');
+          const th = it.th && it.th !== 'mix' ? it.th : '';
+          return `<li><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span class="exn">${esc(t)}<small>Point ${it.n} · ${te.length} board task${te.length === 1 ? '' : 's'} · ${(it.bds || []).length} board step${(it.bds || []).length === 1 ? '' : 's'}${th ? ' · ' + esc(themeName(th)) : ''}</small></span>` +
+            `<span style="display:flex;gap:6px;flex-wrap:wrap">${te.length ? `<button class="btn main" data-pa="pt-run" data-pt="${it.n}">Practice ∞</button>` : ''}${th ? `<button class="btn ghost" data-pa="pt-pz" data-pt="${it.n}">Puzzles ∞</button>` : ''}</span></div></li>`;
+        }).join('') + `</ol>`;
+    }
   }
   main.innerHTML = h + '</section></div>';
 }
-const THEME_NAMES = { mix: 'Mixed', mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', mateIn4: 'Mate in 4', xRayAttack: 'X-ray', attackingF2F7: 'Attacking f2/f7', intermezzo: 'Intermezzo', capturingDefender: 'Capture the defender' };
-const themeName = t => THEME_NAMES[t] || t.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase()).replace(/ Mate$/, ' mate');
+const THEME_NAMES = { mix: 'Mixed', mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', mateIn4: 'Mate in 4', xRayAttack: 'X-ray', attackingF2F7: 'Attacking f2/f7', intermezzo: 'Intermezzo', capturingDefender: 'Capture the defender', cc_anson: 'Long diagonal support mate', cc_bannister: 'Queen and bishop mate', cc_blackburne: 'Bishops and knight mate', cc_damiano: "Damiano's mate", cc_pawn: 'Pawn mate', cc_diag: 'Queen diagonal mate', cc_greco: 'h-file mate with bishop', cc_legal: 'Minor piece mate', cc_lolli: "Lolli's mate", cc_maxlange: 'Queen and bishop support', cc_mayet: 'Rook and bishop on the edge', cc_ladder: 'Ladder mate', cc_reti: 'Double check mate', cc_fitted: 'Tricycle mate', cc_stair: 'Staircase mate', cc_crossbow: 'Crossbow mate', cc_coffin: 'Box mate', cc_kingrook: 'King and rook mate', cc_support: 'Support mate', cc_xray: 'X-ray mate' };
+const themeName = t => THEME_NAMES[t] || (t.startsWith('cc_pos') ? 'Lesson idea' : '') || t.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase()).replace(/ Mate$/, ' mate');
 
 /* ---------- runner: one exercise at a time ---------- */
-function startRun(kind, items, U) {
-  RUN = { kind, items, i: 0, U, cur: null, right: 0 };
+function startRun(kind, items, U, th) {
+  RUN = { kind, items, base: items.slice(), i: 0, U, th: th || null, cur: null, right: 0 };
   if (kind === 'daily') RUN.i = PR.day.res.length;
   PV = { v: 'run', U: U || PV.U };
   openItem();
@@ -253,12 +334,18 @@ function openItem() {
   const it = RUN.items[RUN.i];
   RUN.cur = null;
   if (!it) { render(); return; }
-  if (it.t === 'ex') {
+  if (it.t === 'drill') {
+    const d = it.d, black = d[0].split(' ')[1] === 'b';
+    loadLesson(it.U).catch(() => {}).then(() => {
+      RUN.cur = { t: 'ex', U: it.U, e: { id: it.U + '.d' + it.n, n: it.n, t: d[2], kind: 'move', fen: d[0], ans: d[1], task: (black ? 'Black' : 'White') + ' to move. Play the move of the course line.', hint: 'Think of the plan of this line.', why: 'This is the move the lesson plays here.' } };
+      render();
+    });
+  } else if (it.t === 'ex') {
     loadLesson(it.id.split('.')[0]).then(() => { const e = findEx(it.id); RUN.cur = e ? { t: 'ex', e, U: it.U || it.id.split('.')[0] } : { t: 'err', msg: 'Example not found: ' + it.id }; render(); })
       .catch(() => { RUN.cur = { t: 'err', msg: 'Could not load the lesson. Check the internet once and try again.' }; render(); });
   } else {
     RUN.cur = { t: 'wait' }; render();
-    nextPuzzle(it.U).then(p => {
+    nextPuzzle(it.U, it.th).then(p => {
       if (!p) { RUN.cur = { t: 'err', msg: 'No puzzles for this theme offline. Connect to the internet for new Lichess puzzles.' }; render(); return; }
       p.U = it.U; const c = new Chess(p.fen);
       RUN.cur = { t: 'pz', p, c, step: 0, sel: null, from: null, to: null, bad: null, done: false, ok: false, wrong: false, promo: null };
@@ -270,12 +357,13 @@ function openItem() {
 function finishItem(ok) {
   if (RUN.kind === 'daily') { PR.day.res.push(ok ? 1 : 0); if (PR.day.res.length === PR.day.items.length && !PR.day.bonus) { PR.day.bonus = 1; prXP(20); prToast('Daily practice done! +20 XP'); } savePr(); }
   if (ok) RUN.right++;
-  if (RUN.kind === 'more') { RUN.items.push({ t: 'pz', U: RUN.U }); }
+  if (RUN.kind === 'more' || RUN.kind === 'ptpz') { RUN.items.push({ t: 'pz', U: RUN.U, th: RUN.th }); }
+  if (RUN.kind === 'point' && RUN.base && RUN.base.length) { RUN.items.push(Object.assign({}, RUN.base[RUN.items.length % RUN.base.length])); }
   RUN.i++; openItem();
 }
 function runView(h) {
-  const it = RUN.items[RUN.i], cur = RUN.cur, total = RUN.kind === 'more' ? null : RUN.items.length;
-  const title = RUN.kind === 'daily' ? '📅 Daily practice' : RUN.kind === 'more' ? `∞ More like this · ${RUN.U}` : `📘 Course examples · ${RUN.U}`;
+  const it = RUN.items[RUN.i], cur = RUN.cur, total = (RUN.kind === 'more' || RUN.kind === 'point' || RUN.kind === 'ptpz') ? null : RUN.items.length;
+  const title = RUN.gym ? '🎯 ' + (GYMS[RUN.gym] ? 'Mixed ' + GYMS[RUN.gym].name.toLowerCase() : (TAC.find(x => x.id === RUN.gym) || {}).title) : RUN.kind === 'daily' ? '📅 Daily practice' : RUN.kind === 'more' ? '∞ More like this' : RUN.kind === 'point' ? '∞ Point practice' : RUN.kind === 'ptpz' ? '∞ Point puzzles' : '📘 Course examples';
   h += `<div class="prun-head"><button class="btn ghost back" data-pa="exit">‹ Back</button><span>${title}</span><b>${total ? `${Math.min(RUN.i + 1, total)}/${total}` : `${RUN.right} solved`}</b></div>`;
   if (!it) {
     h += `<section class="card center"><div class="eic">🎉</div><h3>Set finished</h3><p>${RUN.right} of ${RUN.items.length} right.</p><button class="btn main" data-pa="exit">Done</button></section>`;
@@ -289,44 +377,84 @@ function runView(h) {
 
 /* course example */
 function exHTML(c) {
-  const e = c.e, U = e.id.split('.')[0], pos = (e.f.find(f => f[0] === 'Position') || ['', ''])[1];
-  let h = `<div class="qctx">${U} · ${esc(META[U] ? META[U].title : '')} · Example ${esc(e.n)}${c.U !== U ? ` <span class="muted">(also in ${c.U})</span>` : ''}</div><h3 class="extitle">${esc(e.t)}</h3>`;
-  if (e.fen && e.mv) {
-    const black = e.fen.split(' ')[1] === 'b', [uci, san] = e.mv;
+  const e = c.e, U = e.id.split('.')[0], pos = ((e.f || []).find(f => f[0] === 'Position') || ['', ''])[1];
+  const task = !!(e.fen && (e.kind === 'move' || e.kind === 'tap' || e.kind === 'tapset'));
+  const oldMove = !!(e.fen && e.mv);
+  const black = !!(e.fen && e.fen.split(' ')[1] === 'b');
+  let h = `<div class="qctx">${esc(META[U] ? META[U].title : '')} · ${task ? 'Practice' : 'Example'} ${esc(e.n || '')}${c.U !== U ? ` <span class="muted">(also in ${esc(META[c.U] ? META[c.U].title : 'another lesson')})</span>` : ''}</div><h3 class="extitle">${esc(e.t)}</h3>`;
+  if (task) {
+    const a0 = (e.ans && e.ans[0]) || '';
+    h += `<p class="qhint">${c.done ? (c.ok ? '✓ Right! That is the answer' : 'Here is the answer') : md(e.task || '')}</p>`;
+    const good = c.done ? (e.kind === 'move' ? [a0.slice(2, 4)] : e.ans) : (c.got || []);
+    h += boardHTML(e.fen, { flip: black, tap: !c.done, sel: c.done ? null : (c.sel || null), play: c.done && e.kind === 'move' ? a0 : null, good, bad: c.done ? null : c.bad, label: c.done ? e.t : (black ? 'Black to move' : 'White to move'), from: c.done && e.kind === 'move' ? a0.slice(0, 2) : null, to: c.done && e.kind === 'move' ? a0.slice(2, 4) : null, dots: [] });
+    if (!c.done) {
+      if (c.tries) h += `<div class="fb no">Not quite. ${md(e.hint || 'Try again.')}</div>`;
+      h += `<button class="btn ghost" data-pa="giveup">I don't know, show me</button>`;
+    }
+  } else if (oldMove) {
+    const [uci, san] = e.mv;
     h += `<p class="qhint">${c.done ? (c.ok ? '✓ Right, that is the move' : `The move was <b>${esc(san)}</b>`) : `${black ? 'Black' : 'White'} to move. Find the move: tap a piece, then its square`}</p>`;
     h += boardHTML(e.fen, { label: c.done ? 'Position before the move' : null, flip: black, tap: !c.done, sel: c.sel, from: c.done ? uci.slice(0, 2) : null, to: c.done ? uci.slice(2, 4) : null, bad: c.bad });
     h += `<details class="posd"><summary>Position in words</summary><p class="exf">${md(pos)}</p></details>`;
     if (!c.done) h += `<button class="btn ghost" data-pa="giveup">I don't know, show me</button>`;
   } else {
-    h += `<p class="qhint">Think it through first: what is the move or the plan here?</p>` + (e.fen && !e.bk ? boardHTML(e.fen, { flip: e.fen.split(' ')[1] === 'b' }) : '') + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
+    h += `<p class="qhint">Think it through first: what is the move or the plan here?</p>` + (e.fen && !e.bk ? boardHTML(e.fen, { flip: black }) : '') + `<p class="exf"><b>Position:</b> ${md(pos)}</p>`;
     if (!c.done) h += `<button class="btn main" data-pa="show">Show the answer</button>`;
   }
   if (c.done) {
-    h += `<div class="readbox">${exAnswer(e)}</div>`;
-    if (c.graded) h += `<button class="btn main" data-pa="next">Next</button>`;
-    else if (e.fen && e.mv && c.ok) h += `<button class="btn main" data-pa="grade" data-ok="1">Next</button>`;
-    else if (e.fen && e.mv) h += `<div class="grades two"><button class="btn g1" data-pa="grade" data-ok="0">I missed it</button><button class="btn g3" data-pa="grade" data-ok="1">My move works too</button></div>`;
-    else h += `<p class="qhint center">Did you get it?</p><div class="grades two"><button class="btn g1" data-pa="grade" data-ok="0">No, I missed it</button><button class="btn g4" data-pa="grade" data-ok="1">Yes, I had it</button></div>`;
+    if (task) {
+      h += `<div class="readbox"><p>${md(e.why || '')}</p>${exAnswer(e)}</div>`;
+      if (c.graded || c.ok) h += `<button class="btn main" data-pa="next">Next</button>`;
+      else h += `<div class="grades two"><button class="btn g1" data-pa="grade" data-ok="0">I missed it</button><button class="btn g3" data-pa="grade" data-ok="1">I got it</button></div>`;
+    } else {
+      h += `<div class="readbox">${exAnswer(e)}</div>`;
+      if (c.graded) h += `<button class="btn main" data-pa="next">Next</button>`;
+      else if (oldMove && c.ok) h += `<button class="btn main" data-pa="grade" data-ok="1">Next</button>`;
+      else if (oldMove) h += `<div class="grades two"><button class="btn g1" data-pa="grade" data-ok="0">I missed it</button><button class="btn g3" data-pa="grade" data-ok="1">My move works too</button></div>`;
+      else h += `<p class="qhint center">Did you get it?</p><div class="grades two"><button class="btn g1" data-pa="grade" data-ok="0">No, I missed it</button><button class="btn g4" data-pa="grade" data-ok="1">Yes, I had it</button></div>`;
+    }
   }
   return h;
 }
 function exTap(c, s) {
-  const B = fenBoard(c.e.fen), white = c.e.fen.split(' ')[1] === 'w', mine = p => p && (p === p.toUpperCase()) === white;
+  const e = c.e;
+  if (c.done) return;
+  if (e.kind === 'tap' || e.kind === 'tapset') {
+    if (e.ans.includes(s)) {
+      if (e.kind === 'tap') { c.done = true; c.ok = true; c.bad = null; }
+      else {
+        c.got = c.got || [];
+        if (!c.got.includes(s)) c.got.push(s);
+        c.bad = null;
+        if (c.got.length === e.ans.length) { c.done = true; c.ok = true; }
+      }
+    } else { c.bad = s; c.tries = (c.tries || 0) + 1; }
+    return;
+  }
+  const B = fenBoard(e.fen), white = e.fen.split(' ')[1] === 'w', mine = p => p && (p === p.toUpperCase()) === white;
   if (!c.sel) { if (mine(B[s])) c.sel = s; return; }
   if (s === c.sel) { c.sel = null; return; }
   if (mine(B[s])) { c.sel = s; return; }
-  c.done = true; c.ok = c.sel + s === c.e.mv[0].slice(0, 4); if (!c.ok) c.bad = s;
+  if (e.kind === 'move') {
+    const u = c.sel + s;
+    if (e.ans.some(x => x.slice(0, 4) === u)) { c.done = true; c.ok = true; c.sel = null; c.bad = null; }
+    else { c.bad = s; c.tries = (c.tries || 0) + 1; c.sel = null; }
+    return;
+  }
+  c.done = true; c.ok = c.sel + s === e.mv[0].slice(0, 4); if (!c.ok) c.bad = s;
 }
 
 /* Lichess puzzle */
 function pzHTML(c) {
   const p = c.p, me = p.fen.split(' ')[1], black = me === 'b', fen = c.c.fen();
   const last = c.lastMove;
-  let h = `<div class="qctx">Puzzle · ${p.themes.slice(0, 3).map(t => esc(themeName(t))).join(', ')} · rating ${p.r}${p.general ? ' · general practice' : ''}</div>`;
-  h += `<p class="qhint">${c.done ? (c.ok ? '✓ Solved!' : 'Solution shown') : c.wrong ? '✗ Not that one. Try again, or see the solution.' : `${black ? 'Black' : 'White'} to move: find the best move`}</p>`;
-  h += boardHTML(fen, { label: c.done ? (c.ok ? 'Solved' : 'Solution') : null, flip: black, tap: !c.done, sel: c.sel, from: last ? last.from : null, to: last ? last.to : null, bad: c.bad });
+  const tac = (RUN.gym && TAC.find(x => x.id === RUN.gym)) || tacOf(p.themes), hide = !!PR.nohelp, lvl = c.help || 0, want = c.p.sol[c.step];
+  let h = `<div class="qctx">Puzzle · ${hide && !c.done ? 'find the tactic yourself' : p.themes.slice(0, 3).map(t => esc(themeName(t))).join(', ')} · rating ${p.r}${p.general ? ' · general practice' : ''}</div>`;
+  h += `<p class="qhint">${c.done ? (c.ok ? (c.helped ? '✓ Solved with help' : '✓ Solved!') : 'Solution shown') : c.wrong ? '✗ Not that one. Try again, or see the solution.' : `${black ? 'Black' : 'White'} to move: find the best move`}</p>`;
+  h += boardHTML(fen, { label: c.done ? (c.ok ? 'Solved' : 'Solution') : null, flip: black, tap: !c.done, sel: c.sel, from: lvl >= 3 && !c.done && want ? want.slice(0, 2) : (last ? last.from : null), to: lvl >= 3 && !c.done && want ? want.slice(2, 4) : (last ? last.to : null), good: lvl === 2 && !c.done && want ? [want.slice(0, 2)] : null, bad: c.bad });
+  if (!c.done && !hide && lvl) h += `<div class="phelp"><b>💡 Help ${lvl}/3</b><p>${lvl === 1 ? `Pattern: <b>${esc(tac ? tac.title : p.themes.slice(0, 2).map(themeName).join(', '))}</b>.${tac && tac.look.length ? `<ul class="plook">${tac.look.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}` : lvl === 2 ? 'The glowing piece is the one that moves.' : 'The marked squares are the move: from the first square to the second.'}</p></div>`;
   if (c.promo) h += `<div class="promo">${['q', 'r', 'b', 'n'].map(x => `<button class="btn" data-pa="promo" data-p="${x}">${GLYPH[x]}</button>`).join('')}</div>`;
-  if (!c.done) h += `<div class="prow"><button class="btn ghost" data-pa="pz-show">Show the solution</button>${c.wrong ? `<button class="btn ghost" data-pa="pz-retry">Try again</button>` : ''}</div>`;
+  if (!c.done) h += `<div class="prow">${hide || lvl >= 3 ? '' : `<button class="btn ghost" data-pa="help">💡 Help${lvl ? ' (' + lvl + '/3)' : ''}</button>`}<button class="btn ghost" data-pa="pz-show">Show the solution</button><button class="btn ghost" data-pa="gym-hide">${hide ? 'Show help' : 'Hide help'}</button>${c.wrong ? `<button class="btn ghost" data-pa="pz-retry">Try again</button>` : ''}</div>`;
   else {
     h += `<p class="muted small">Solution: ${esc(c.sanLine || '')}</p>`;
     h += `<p class="muted small">${p.src === 'offline' ? 'Saved puzzle' : 'New puzzle'} from the Lichess puzzle database (CC0)${p.url ? ` · <a href="${p.url}" target="_blank" rel="noopener">open on lichess.org</a>` : ''}${p.recycled ? ' · every saved puzzle of this theme is done, so they repeat; connect to the internet for new ones' : ''}</p>`;
@@ -353,7 +481,7 @@ function pzTry(c, from, to, promo) {
   if (!c.wrong) { c.wrong = true; c.firstWrong = true; }
 }
 function pzDone(c, ok) {
-  c.done = true; c.ok = ok && !c.wrong; c.sanLine = sanLine(c.p);
+  c.done = true; c.ok = ok && !c.wrong; c.sanLine = sanLine(c.p); c.p.helped = !!c.helped;
   if (!c.rated) { c.rated = true; ratePuzzle(c.p, c.ok); }
   render();
 }
@@ -380,7 +508,7 @@ function practiceClick(e) {
   const a = e.target.closest('[data-pa]'), sq = e.target.closest('[data-sq]');
   const cur = RUN && RUN.cur;
   if (sq && PV.v === 'run' && cur && !a) {
-    if (cur.t === 'ex' && cur.e.fen && cur.e.mv && !cur.done) exTap(cur, sq.dataset.sq);
+    if (cur.t === 'ex' && cur.e.fen && (cur.e.mv || cur.e.kind) && !cur.done) exTap(cur, sq.dataset.sq);
     else if (cur.t === 'pz' && !cur.done) pzTap(cur, sq.dataset.sq);
     render(); return true;
   }
@@ -388,7 +516,18 @@ function practiceClick(e) {
   const act = a.dataset.pa;
   if (act === 'go-learn') { go('learn'); return; }
   if (act === 'home') { PV = { v: 'home' }; render(); scrollTo(0, 0); return; }
+  if (act === 'gym-open') { PV = { v: 'gym', U: a.dataset.u || null }; render(); scrollTo(0, 0); return; }
+  if (act === 'gym-hide') { PR.nohelp = !PR.nohelp; savePr(); render(); return; }
+  if (act === 'gym-start') { const id = a.dataset.u, x = TAC.find(y => y.id === id); startRun('more', [{ t: 'pz', U: id, th: x ? x.theme : null }], id, x ? x.theme : null); RUN.gym = id; render(); return; }
+  if (act === 'lesson-open') { go('learn'); return; }
+  if (act === 'help') { if (cur && cur.t === 'pz') { cur.help = Math.min(3, (cur.help || 0) + 1); cur.helped = true; render(); } return; }
   if (act === 'lesson') { PV = { v: 'lesson', U: a.dataset.u }; LESSON_TAB = 1; render(); scrollTo(0, 0); return; }
+  if (act === 'phase') { PR.phase = a.dataset.n; savePr(); render(); return; }
+  if (act === 'drill') {
+    const U = PV.U;
+    loadDrill(U).then(list => startRun('lesson', shuf(list.map((d, i) => ({ t: 'drill', d, U, n: i + 1 }))), U)).catch(() => prToast('Could not load. Check the internet once.'));
+    return;
+  }
   if (act === 'tab') { LESSON_TAB = +a.dataset.n; render(); return; }
   if (act === 'daily') { startRun('daily', PR.day.items); return; }
   if (act === 'ex-all' || act === 'ex-again') {
@@ -397,12 +536,26 @@ function practiceClick(e) {
   }
   if (act === 'ex-one') { const ex = lessonEx(PV.U); startRun('lesson', ex.slice(+a.dataset.i).map(x => ({ t: 'ex', id: x[0], U: PV.U })), PV.U); return; }
   if (act === 'more') { startRun('more', [{ t: 'pz', U: PV.U }], PV.U); return; }
-  if (act === 'exit') { PV = RUN && RUN.kind !== 'daily' ? { v: 'lesson', U: RUN.U } : { v: 'home' }; RUN = null; render(); scrollTo(0, 0); return; }
+  if (act === 'pt-run') {
+    const n = +a.dataset.pt;
+    const items = lessonEx(PV.U).filter(x => { const e = findEx(x[0]); return e && e.pt === n; }).map(x => ({ t: 'ex', id: x[0], U: PV.U }));
+    if (items.length) startRun('point', items, PV.U);
+    return;
+  }
+  if (act === 'pt-pz') {
+    const n = +a.dataset.pt, d = LES[PV.U];
+    const p = d ? d.secs.flatMap(s => s.items).find(x => x.k === 'pt' && x.n === n) : null;
+    const th = p && p.th && p.th !== 'mix' ? p.th : ((lessonThemes(PV.U).themes || [])[0] || 'mix');
+    startRun('ptpz', [{ t: 'pz', U: PV.U, th }], PV.U, th);
+    return;
+  }
+  if (act === 'exit') { PV = RUN && RUN.gym ? { v: 'gym', U: RUN.gym } : RUN && RUN.kind !== 'daily' ? { v: 'lesson', U: RUN.U } : { v: 'home' }; RUN = null; render(); scrollTo(0, 0); return; }
   if (act === 'skip') { RUN.i++; openItem(); return; }
   if (!cur) return;
   if (act === 'giveup' || act === 'show') { cur.done = true; cur.ok = false; render(); return; }
-  if (act === 'grade') { cur.graded = true; gradeEx(cur.e.id, a.dataset.ok === '1'); finishItem(a.dataset.ok === '1'); scrollTo(0, 0); return; }
-  if (act === 'next') { finishItem(cur.ok); scrollTo(0, 0); return; }
+  if (act === 'retry') { cur.bad = null; cur.sel = null; cur.got = []; cur.tries = 0; render(); return; }
+  if (act === 'grade') { cur.graded = true; if (!/\.d\d/.test(cur.e.id)) gradeEx(cur.e.id, a.dataset.ok === '1'); finishItem(a.dataset.ok === '1'); scrollTo(0, 0); return; }
+  if (act === 'next') { if (cur.t === 'ex' && !cur.graded) { cur.graded = true; if (cur.e.kind && !/\.d\d/.test(cur.e.id)) gradeEx(cur.e.id, !!cur.ok); } finishItem(cur.ok); scrollTo(0, 0); return; }
   if (act === 'promo') { const pr = cur.promo; cur.promo = null; pzTry(cur, pr.from, pr.to, a.dataset.p); render(); return; }
   if (act === 'pz-show') { pzShow(cur); return; }
   if (act === 'pz-retry') { cur.bad = null; render(); return true; }

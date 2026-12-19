@@ -30,6 +30,8 @@ src = {}          # U -> list of (id, repeat?)
 titles = {}
 for fn in sorted(glob.glob(os.path.join(ROOT, 'unified-course', 'lessons', 'part-*', 'U*.md'))):
     U = re.match(r'(U\d{3}[a-z]?)', os.path.basename(fn)).group(1)
+    if U in ('U001', 'U002'):
+        continue  # glossary and course guide are not lessons in the app
     lst = []
     for line in open(fn, encoding='utf-8'):
         m = re.match(r'### Example (\d+) · (.*?)(?: `\[[^\]]*\]`)?\s*$', line)
@@ -40,6 +42,18 @@ for fn in sorted(glob.glob(os.path.join(ROOT, 'unified-course', 'lessons', 'part
         if m:
             lst.append((f'{m.group(1)}.e{m.group(2)}', 1))
     src[U] = lst
+# Section 1 is split into one lesson per point (same split as app/tools/part1_split.json).
+split = json.load(open(os.path.join(APP, 'tools', 'part1_split.json')))
+for base, c in split.items():
+    src.pop(base, None)
+    for sub in c['lessons']:
+        nb = base + sub['suffix']
+        lst = []
+        for i, en in enumerate(sub.get('examples', []), 1):
+            oid, nid = f'{base}.e{en}', f'{nb}.e{i}'
+            titles[nid] = titles[oid]
+            lst.append((nid, 0))
+        src[nb] = lst
 n_ex = sum(1 for v in src.values() for _, r in v if not r)
 n_ref = sum(1 for v in src.values() for _, r in v if r)
 

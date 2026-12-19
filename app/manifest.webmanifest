@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Chess Course: Learn & Play",
-  "short_name": "Chess Course",
+  "name": "fhk chess trainer",
+  "short_name": "fhk chess trainer",
   "description": "Learn and practise chess. Progress (streak, ELO, XP, badges) is saved on this phone.",
   "start_url": "./",
   "scope": "./",

@@ -191,14 +191,18 @@ def main():
     ids = [x['U'] for x in build]
     missing = [u for u in ids if u not in MAP]
     assert not missing, 'lessons without themes: %s' % missing
+    # Section 1 is split into one lesson per point; each small lesson takes its parent's themes.
+    split = json.load(open(os.path.join(root, 'app', 'tools', 'part1_split.json')))
     out = {}
     for u in ids:
         th, rr = MAP[u]
         bad = [t for t in th if t != 'mix' and t not in LICHESS]
         assert not bad, (u, bad)
-        out[u] = {'themes': th}
-        if rr:
-            out[u]['rating'] = list(rr)
+        targets = [u + s['suffix'] for s in split[u]['lessons']] if u in split else [u]
+        for v in targets:
+            out[v] = {'themes': th}
+            if rr:
+                out[v]['rating'] = list(rr)
     dst = os.path.join(root, 'app', 'practice', 'themes.json')
     with open(dst, 'w') as f:
         json.dump(out, f, separators=(',', ':'))
