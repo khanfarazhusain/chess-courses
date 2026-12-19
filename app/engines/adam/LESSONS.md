@@ -1,6 +1,6 @@
 # What Adam does with every lesson
 
-Built by `tools/build_lessons.py`. 406 lessons are used by name, 45 are not (Adam still calculates the position, but has no check for that lesson).
+Built by `tools/build_lessons.py`. 411 lessons are used by name, 40 are not (Adam still calculates the position, but has no check for that lesson).
 
 | Lesson | Title | What Adam does |
 |---|---|---|
@@ -18,7 +18,7 @@ Built by `tools/build_lessons.py`. 406 lessons are used by name, 45 are not (Ada
 | B12 | The Three Phases of the Game: Opening, Middlegame and Endgame | checks: E1 E14 O13 O3 |
 | B13 | The Opening: Centre, Development, Piece Safety and King Safety | opening book (plays its lines); checks: M2 O1 O10 O11 O12 O16 O19 O2 O3 O4 O5 O6 O7 O8 O9 |
 | B14 | The Middlegame: Plans, Centre, Tactics and Trades | — not applied by name |
-| B15 | The Endgame: King Activity, Passed Pawns and Winning Technique | checks: E18 E8 |
+| B15 | The Endgame: King Activity, Passed Pawns and Winning Technique | checks: E18 E8 K7 |
 | B16 | A Whole Game Explained: Morphy's Pawn Promotion Mate | opening book (plays its lines) |
 | O01 | Italian Game (Opening) | opening book (plays its lines) |
 | O01V1 | Italian Game: Giuoco Piano (Variation) | opening book (plays its lines) |
@@ -426,9 +426,9 @@ Built by `tools/build_lessons.py`. 406 lessons are used by name, 45 are not (Ada
 | M156 | Step 4 - Aim: Choose One Target | in its move loop; the routine it explains with |
 | M157 | Step 5 - Improve and Trade Wisely | checks: O14; the routine it explains with |
 | M158 | Step 6 - Move, Check and Judge | checks: M23 O18 O6; the routine it explains with |
-| M159 | Ahead, Equal or Behind | — not applied by name |
-| M160 | Key Takeaways from the Advanced Parts | — not applied by name |
-| M161 | Takeaway: the Middlegame Checklist | — not applied by name |
+| M159 | Ahead, Equal or Behind | checks: K1 K2 |
+| M160 | Key Takeaways from the Advanced Parts | checks: K5 |
+| M161 | Takeaway: the Middlegame Checklist | checks: K1 K3 K4 K5 |
 | M162 | The Endgame and the Active King | checks: E1 E10 E11 E2 E3 E5 |
 | M163 | The Rule of the Square | checks: E6 |
 | M164 | Key Squares | checks: E7 |
@@ -452,6 +452,6 @@ Built by `tools/build_lessons.py`. 406 lessons are used by name, 45 are not (Ada
 | M182 | Converting an Advantage | checks: E9 |
 | M183 | Defending a Worse Ending | — not applied by name |
 | M184 | The Routine for Every Endgame Move | the routine it explains with |
-| M185 | Key Takeaways from the Advanced Endgames | — not applied by name |
-| M186 | Takeaway: the Endgame Checklist | — not applied by name |
+| M185 | Key Takeaways from the Advanced Endgames | checks: K6 |
+| M186 | Takeaway: the Endgame Checklist | checks: K1 K2 K3 K7 |
 | U001 | Glossary | — not applied by name |

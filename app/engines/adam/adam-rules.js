@@ -569,6 +569,39 @@
 
   // rules of every room: name the tactic a move creates, and keep it simple when the clock is short
   const ALWAYS = [
+    /* the key takeaways of the app course, applied to the move itself (B13, M159, M160, M161, M185, M186) */
+    R('K1', 'every room', 'takeaway', ['M159', 'M161', 'M186'], 'Ahead: trade pieces, keep pawns', x => {
+      if (!x.ahead) return null;
+      if (trades(x)) return [18, 'takeaway: ahead, so trade pieces (M159)'];
+      if (x.cap === 'p' && x.pt === 'p' && x.phaseName === 'endgame') return [-8, 'takeaway: ahead, keep pawns on (M186)'];
+      return null;
+    }),
+    R('K2', 'every room', 'takeaway', ['M159', 'M186'], 'Behind: keep pieces active, trade pawns not pieces', x => {
+      if (!x.behind) return null;
+      if (trades(x)) return [-18, 'takeaway: behind, do not trade pieces (M159)'];
+      if (x.phaseName === 'endgame' && x.pt === 'p' && x.cap === 'p') return [10, 'takeaway: behind, so trade pawns (M186)'];
+      return null;
+    }),
+    R('K3', 'every room', 'takeaway', ['M161', 'M186'], 'Do not push a pawn just to make a move', x => {
+      if (x.phaseName === 'opening' || x.pt !== 'p' || x.cap || x.check || x.threat || x.passerPush || x.lever || x.promo) return null;
+      return [-8, 'takeaway: a pawn move that neither passes, breaks nor threatens; it never comes back (M161)'];
+    }),
+    R('K4', 'every room', 'takeaway', ['M161'], 'Do not trade your active piece for their passive one', x => {
+      if (!trades(x) || x.ahead || x.pt === 'p' || x.pt === 'k') return null;
+      return mobility(x.a, x.from) >= mobility(x.a, x.to) + 4 ? [-10, 'takeaway: gives an active piece for a passive one (M161)'] : null;
+    }),
+    R('K5', 'every room', 'takeaway', ['M160', 'M161'], 'Guard the king: do not loosen the pawns in front of it', x => {
+      if (x.phaseName !== 'middlegame' || x.pt !== 'p' || x.cap || x.check || x.threat) return null;
+      const k = kingSq(x.a, x.me);
+      return relRank(k, x.me) <= 1 && (fileOf(k) <= 2 || fileOf(k) >= 5) && Math.abs(fileOf(x.from) - fileOf(k)) <= 1 && relRank(x.from, x.me) === 1 && relRank(x.to, x.me) === 3
+        ? [-12, 'takeaway: opens squares in front of my own king (M160)'] : null;
+    }),
+    R('K6', 'every room', 'takeaway', ['M185'], 'Queen endings: the queen in the centre attacks and defends at once', x => (
+      x.phaseName === 'endgame' && x.pt === 'q' && !x.cap && isCentre(x.to) && !isCentre(x.from) ? [8, 'takeaway: centralises the queen (M185)'] : null)),
+    R('K7', 'every room', 'takeaway', ['B15', 'M186'], 'Endgame with little material: walk the king towards the centre', x => {
+      if (x.phaseName !== 'endgame' || x.pt !== 'k' || x.hisPts > 10) return null;
+      return centreDist(x.to) < centreDist(x.from) ? [8, 'takeaway: the king walks to the centre (B15)'] : null;
+    }),
     R('X1', 'every room', '1.1 / 5.1', ['U026', 'U027', 'U028', 'U030', 'U034', 'U036', 'U039', 'U042', 'U048', 'U051'], 'Make the tactic: a move that creates a fork, pin, skewer, discovered attack, overload or trapped piece asks him a question', x => {
       const m = (x.motifs || []).filter(q => q.weight > 0);
       if (!m.length || x.calcGain < -30) return null;
