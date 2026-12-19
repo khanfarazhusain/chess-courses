@@ -33,7 +33,7 @@
     { id: 'adam', name: 'Adam', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
       note: 'Adam plays by the course\'s own rules: every move it runs the move loop (his move, loose pieces, targets, checks-captures-threats, spices, calculation, safety check) and every rule of the room it is in, and it tells you why it played its move. No download, no neural network. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
       def: { level: 3, method: 'engine' },
-      opts: (s, G) => ({ level: s.level, method: s.method || 'engine', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
+      opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
@@ -155,9 +155,9 @@
   function newCvc() {
     const sides = {}; for (const c of ['w', 'b']) sides[c] = { eng: D.set.cvc[c].eng, s: Object.assign({}, sideStrength(c)) };
     G = D.game = { mode: 'cvc', sides, color: 'w', moves: [], fens: [START], flip: false, undos: 0, result: null, why: '', rated: false, oppElo: null,
-      start: Date.now(), paused: false, speed: D.set.speed || 'normal', clock: mkClock() };
+      start: Date.now(), paused: D.set.speed === 'next', speed: D.set.speed || 'normal', clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
-    rebuild(); saveP(); learnGame(); view = 'game'; draw(); think();
+    rebuild(); saveP(); learnGame(); view = 'game'; draw(); if (!G.paused) think();
   }
 
   function play(uci, byEngine) {
@@ -272,7 +272,15 @@
       if (!uci) { engErr = `${eng.name} gave no legal move (${r.bestmove || 'none'}).`; draw(); return; }
     }
     stats.engineMoves++;
-    G.why2 = r.reasons ? { san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop } : null;
+    G.why2 = r.reasons ? { san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
+    // Next mode: another engine's move is explained too, through what Adam would do in the same position
+    if (cvc() && G.speed === 'next' && pl.eng !== 'adam') {
+      const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
+      thinking = true; draw();
+      try { const t = await Engines.adam.explain(before, uci, { level: 2 }); if (t.ok) G.why2 = { by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
+      if (my !== tok) return;
+      thinking = false;
+    }
     if (r.trace && window.LearnPlay) LearnPlay.got(ply, r);
     play(uci, true);
   }
@@ -427,20 +435,23 @@
     const sp = G.speed || 'normal';
     return `<div class="pbtns pcvc">
       ${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
+        : sp === 'next' ? `<button class="btn main" data-pa="step1" ${thinking ? 'disabled' : ''}>${thinking ? 'Thinking…' : 'Next move ▶'}</button>`
         : `<button class="btn ${G.paused ? 'main' : 'ghost'}" data-pa="pause">${G.paused ? '▶ Play' : '⏸ Pause'}</button>
            <button class="btn ghost" data-pa="step1" ${G.paused && !thinking ? '' : 'disabled'}>⏭ One move</button>`}
       <button class="btn ghost" data-pa="flip">⇅ Flip</button>
       ${over ? '' : `<button class="btn ghost" data-pa="new">＋ New</button>`}
     </div>
-    <div class="seg three pspeed" role="group" aria-label="Speed">${[['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>`;
+    <div class="seg pspeed" role="group" aria-label="Speed">${[['next', '👆 Next'], ['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>`;
   }
   // Adam explains its last move: the room it is in, the reasons, and the eight steps of the move loop
+  const lk = h => window.AdamLessons ? AdamLessons.link(h) : h;
   function whyHTML() {
-    const w = G.why2; if (!w || !(cvc() ? G.sides.w.eng === 'adam' || G.sides.b.eng === 'adam' : G.eng === 'adam')) return '';
-    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Why Adam played ${escp(w.san)}</h2><span>${escp(w.phase.name)}</span></div>
-      <ul class="pwl">${w.reasons.map(r => `<li>${escp(r)}</li>`).join('')}</ul>
+    const w = G.why2; if (!w || !(cvc() ? w.by || G.sides.w.eng === 'adam' || G.sides.b.eng === 'adam' : G.eng === 'adam')) return '';
+    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · Adam would play ${escp(w.adam)}` : `Why Adam played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
+      <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
+      ${w.routine ? `<details class="ploop" open><summary>The course routine: ${w.routine.code} ${lk(w.routine.lesson)}</summary><ol>${w.routine.steps.map(st => `<li><b>${escp(st.k)}</b> <small>${lk(st.lesson)}</small><br>${st.found.map(f => lk(escp(f))).join('<br>')}</li>`).join('')}</ol></details>` : ''}
       <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). Adam's verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p>
-      <details class="ploop"><summary>Show the move loop</summary><ol>${w.loop.map(st => `<li><b>${escp(st.name)}</b> <small class="muted">${escp(st.lessons.join(' '))}</small><br>${st.found.map(escp).join('<br>')}</li>`).join('')}</ol></details></section>`;
+      <details class="ploop"><summary>Show the move loop</summary><ol>${w.loop.map(st => `<li><b>${escp(st.name)}</b> <small class="muted">${lk(escp(st.lessons.join(' · ')))}</small><br>${st.found.map(f => lk(escp(f))).join('<br>')}</li>`).join('')}</ol></details></section>`;
   }
   // after the game: Adam names the step of the move loop that was skipped (U234: one conclusion)
   function reviewHTML() {
@@ -481,6 +492,8 @@
     else h += slider('elo', 1000, 2500, 100, s.elo, 'Copies players rated');
     if ('varied' in s) h += `<label class="tgl ptgl"><span><b>Varied moves</b><small>Picks moves at random in proportion to how likely a human is to play them (temperature 1), instead of always the most likely move. More human, usually weaker and different every game.</small></span>
       <input type="checkbox" data-pvar ${s.varied ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
+    if (id === 'adam' && window.AdamBook) h += `<label class="pval-open"><span><b>Opening Adam plays</b></span><select class="popen" data-popen><option value="">Adam decides</option>${[['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']].map(([l, t]) => `<optgroup label="${t}">${Object.entries(AdamBook.reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${s.opening === k ? 'selected' : ''}>${escp(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <p class="muted small">Pick an opening for the colour Adam plays. Adam follows it as long as the game stays in its lines.</p>`;
     if (id === 'patricia') h += `<p class="muted small">Patricia uses its nearest level: ${patLevel(s.elo)}.</p>`;
     if (cv) h += '';
     else if (e.eloOf(s) == null) h += `<p class="pwarn small">ℹ Games against this setting do not change your Elo, because it is not a measured Elo. You still get XP.</p>`;
@@ -507,7 +520,7 @@
       ${modeHTML()}
       ${cvcSideHTML('w')}${cvcSideHTML('b')}
       <section class="card"><div class="chead"><h2>▶ Watch</h2></div>
-        <div class="seg three pspeed">${[['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${(D.set.speed || 'normal') === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>
+        <div class="seg pspeed">${[['next', '👆 Next'], ['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${(D.set.speed || 'normal') === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>
         ${clockHTML()}
         ${learnToggleHTML()}
         <button class="btn main wide pstart" data-pa="start">▶ Start the game</button>
@@ -579,7 +592,7 @@
     }
     else if (a === 'learn') { if (window.LearnPlay) { LearnPlay.on = !LearnPlay.on; draw(); if (LearnPlay.on) { LearnPlay.moved(); const l = document.getElementById('lp'); if (l) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } }
     else if (a === 'pause') { if (!G.paused) clockStop(); G.paused = !G.paused; saveP(); tok++; thinking = false; draw(); if (!G.paused) think(); }
-    else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = false; draw(); if (cvc()) think(); }
+    else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = G.speed === 'next'; draw(); if (cvc() && !G.paused) think(); }
     else if (a === 'setup') { view = 'setup'; D.set.mode = cvc() ? 'cvc' : 'human'; cachedInfo = null; draw(); }
     else if (a === 'again') {
       if (cvc()) { for (const c of ['w', 'b']) { D.set.cvc[c].eng = G.sides[c].eng; D.set.cvc[c].ss[G.sides[c].eng] = Object.assign({}, G.sides[c].s); } D.set.mode = 'cvc'; newCvc(); }
@@ -618,11 +631,13 @@
     const se = e.target.closest('[data-pseng]'); if (se && sd) { D.set.cvc[sd].eng = se.dataset.pseng; saveP(); draw(); return; }
     const ms = e.target.closest('[data-pmodesel]'); if (ms) { D.set.mode = ms.dataset.pmodesel; saveP(); draw(); return; }
     const tcb = e.target.closest('[data-ptc]'); if (tcb) { D.set.tc = tcb.dataset.ptc; saveP(); draw(); return; }
-    const sp = e.target.closest('[data-pspeed]'); if (sp) { D.set.speed = sp.dataset.pspeed; if (G && cvc() && view === 'game') G.speed = D.set.speed; saveP(); draw(); return; }
+    const sp = e.target.closest('[data-pspeed]'); if (sp) { D.set.speed = sp.dataset.pspeed; if (G && cvc() && view === 'game') { G.speed = D.set.speed; if (G.speed === 'next') { clockStop(); G.paused = true; } else if (G.paused) { G.paused = false; tok++; thinking = false; saveP(); draw(); think(); return; } } saveP(); draw(); return; }
   }
   function onInput(e) {
     if (typeof tab !== 'undefined' && tab !== 'play') return;
     const sdEl = e.target.closest('[data-pside]'), sd = sdEl ? sdEl.dataset.pside : null;
+    const op = e.target.closest('[data-popen]');
+    if (op) { strengthOf(sd).opening = op.value; saveP(); return; }
     const r = e.target.closest('[data-ps]');
     if (r) { strengthOf(sd)[r.dataset.ps] = +r.value; saveP(); const v = r.closest('.pslider').querySelector('.pval'); if (v) v.textContent = r.value;
       if (e.type === 'change') draw(); return; }

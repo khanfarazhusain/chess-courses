@@ -497,6 +497,10 @@
     if (opts.varied && !pick.mate) {                                 // optional: pick among moves within 15 points, for variety
       const near = kept.filter(c => c.total >= pick.total - 15); pick = near[Math.floor(Math.random() * near.length)] || pick;
     }
+    // the opening chosen in Play: its line is played while the position is in it, gambits included
+    const rep0 = opts.opening && !pick.mate && MOT.repMove(opts.opening, fen);
+    const repC = rep0 && cands.find(c => c.m.from + c.m.to + (c.m.promotion || '') === rep0.uci);
+    if (repC) { pick = repC; pick.rules = pick.rules || []; }
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
 
     loop.push({ step: 6, name: 'Calculate to a quiet position, judge in one word', lessons: ['U116', 'U121', 'U131', 'U136', 'U135', 'U132'],
@@ -523,12 +527,35 @@
     for (const q of (pick.judg || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 2)) reasons.push(`judgement: ${q.why} (${q.id}, ${q.v > 0 ? '+' : ''}${q.v})`);
     if (pick.sac === 'judged') reasons.push(`a positional sacrifice of ${(pick.given / 100).toFixed(1)}, judged sound by J1/J2 (U158, U159)`);
     if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
+    if (repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
+
+    /* the same move told with the app course's routine: G-S-R-A-I-M (M151-M159) or, in the endgame, T-C-P-K-P-M (M184) */
+    const names = L => L.length ? L.map(s => `${NAME[a[s].t]} ${sqName(s)}`).join(', ') : 'none';
+    const n = k => cands.filter(c => c.kind === k).length;
+    const forcing = `${n('check')} check(s), ${n('capture')} capture(s), ${n('threat')} threat(s) to calculate first`;
+    const why = pick.rules.filter(q => q.v > 0).map(q => q.why).slice(0, 3);
+    const moveText = `${pick.m.san}: ${loop[6].found.join('; ')}; verdict ${verdict}`;
+    const step = (k, lesson, ...found) => ({ k, lesson, found: found.filter(Boolean) });
+    const centreNow = MOT.centreType ? MOT.centreType(a) : null;
+    const routine = phase.name === 'endgame' ? { code: 'T-C-P-K-P-M', lesson: 'U205', steps: [
+      step('Tactics', 'U025', ...loop[0].found.slice(0, 2), forcing),
+      step('Count', 'U207', `his pieces: ${ctxA.pts[o]} points, mine: ${ctxA.pts[me]} points`),
+      step('Passers', 'U208', `mine: ${names(passersOf(a, me))}`, `his: ${names(passersOf(a, o))}`),
+      step('King', 'U206', `my king ${sqName(kingSq(a, me))}, his king ${sqName(kingSq(a, o))}`),
+      step('Pieces', 'U227', ...(why.length ? why : ['no special piece rule fired: keep the pieces active'])),
+      step('Move', 'U230', moveText)] } : { code: 'G-S-R-A-I-M', lesson: 'U229', steps: [
+      step('Guard', 'U024', ...loop[0].found.slice(0, 2), loop[1].found[1]),
+      step('Strike', 'U122', forcing, loop[1].found[2]),
+      step('Read', 'U161', loop[1].found[0], `room: ${phase.name}`, centreNow && `the centre is ${centreNow.type}`, loop[2].found.find(f => f.startsWith('his weak pawns'))),
+      step('Aim', 'U130', ...loop[2].found.filter(f => !f.startsWith('three piles') && !f.startsWith('threats ledger')).slice(0, 3)),
+      step('Improve', 'U199', ...(why.length ? why : ['no improving rule fired: the calculation decides'])),
+      step('Move', 'U230', moveText)] };
 
     const out = {
       bestmove: pick.m.from + pick.m.to + (pick.m.promotion || ''), san: pick.m.san, engine: 'adam',
       phase, verdict, mode, score: { cp: Math.max(-9999, Math.min(9999, pick.calc >= MATE - 1000 ? 9999 : pick.calc)) },
-      reasons, loop, rules: Object.values(ruleTrace), keyMoment,
+      reasons, loop, routine, rules: Object.values(ruleTrace), keyMoment,
       candidates: cands.slice().sort((p, q) => (q.out ? -INF : q.total) - (p.out ? -INF : p.total)).slice(0, opts.all ? 999 : 6).map(c => ({
         uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, judg: c.judg || [], sac: c.sac || null, total: c.out ? null : c.total,
         out: !!c.out, spices: c.spices, motifs: (c.motifs || []).map(q => q.name), mate: c.mateName ? c.mateName.name : null })),
@@ -725,7 +752,7 @@
     const c = r.candidates.find(x => x.uci === uci || x.uci.slice(0, 4) === uci.slice(0, 4));
     if (!c) return { ok: false, why: 'not a legal move' };
     const best = r.candidates[0];
-    return { ok: true, move: c, adam: { san: r.san, uci: r.bestmove }, phase: r.phase, loop: r.loop,
+    return { ok: true, move: c, adam: { san: r.san, uci: r.bestmove }, phase: r.phase, loop: r.loop, routine: r.routine, verdict: r.verdict, mode: r.mode, reasons: r.reasons,
       lost: Math.max(0, best.calc - c.calc), followed: c.rules.filter(x => x.v > 0), broke: c.rules.filter(x => x.v < 0) };
   }
 

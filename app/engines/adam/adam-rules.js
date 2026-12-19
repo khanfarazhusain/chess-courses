@@ -324,6 +324,11 @@
       const hk = kingSq(x.b, x.o), sameFile = fileOf(hk) === fileOf(x.to), sameRank = rankOf(hk) === rankOf(x.to);
       const gap = sameFile ? Math.abs(rankOf(hk) - rankOf(x.to)) : sameRank ? Math.abs(fileOf(hk) - fileOf(x.to)) : 0;
       if (gap === 2) return [15, 'takes the opposition'];
+      for (const p of x.passers[x.me]) {                       // key squares of my pawn (not a rook pawn)
+        const f = fileOf(p), r = relRank(p, x.me), kr = relRank(x.to, x.me);
+        if (f === 0 || f === 7 || Math.abs(fileOf(x.to) - f) > 1) continue;
+        if (r <= 3 ? kr === r + 2 : kr === r + 1 || kr === r + 2) return [20, 'puts the king on a key square of my pawn'];
+      }
       return null;
     }),
     R('E8', 'endgame', '7.5', ['U013', 'U014', 'U015', 'U016', 'U017'], 'The basic mates: shrink the box, bring the king, never stalemate', x => {

@@ -178,3 +178,8 @@
 .pclk{font:800 15px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--surface2);border-radius:8px;padding:5px 8px;margin-left:6px;min-width:52px;text-align:center}
 .pclk.run{background:var(--surface);box-shadow:inset 0 0 0 2px #2A9D5C}
 .pclk.low{color:#fff;background:#D7263D}
+
+.pspeed{display:flex}.pspeed button{flex:1}
+.pval-open{display:block;margin:.6em 0 .2em}
+.popen{display:block;width:100%;margin-top:.3em;padding:.55em;border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#ccc)}
+.ulink{text-decoration:underline}

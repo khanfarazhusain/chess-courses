@@ -84,7 +84,7 @@
     const tr = r.trace, me = tr.me, fen = tr.fen, played = G.moves[p], W = who(p);
     const prev = p > 0 ? G.moves[p - 1].slice(0, 4) : '';
     const loop = r.loop, steps = [];
-    const add = (g, t, h, o = {}) => steps.push(Object.assign({ g, t, h, fen, mv: prev, sq: [], ar: [] }, o));
+    const add = (g, t, h, o = {}) => steps.push(Object.assign({ g, t, h: window.AdamLessons ? AdamLessons.link(h) : h, fen, mv: prev, sq: [], ar: [] }, o));
     const C = tr.cands, byU = u => C.find(c => c.uci === u) || C.find(c => c.uci.slice(0, 4) === u.slice(0, 4));
     const pick = byU(tr.pick), isAdam = !!W.adamLevel;
     const det = S.detail;
@@ -141,6 +141,7 @@
        <p>Every move Adam runs the <b>move loop</b> (8 steps, in this order), finds the <b>room</b> (opening, middlegame or endgame) and runs every <b>rule of that room</b>. Press <b>Next</b> to follow it.</p>`);
 
     const s1 = L(1);
+    if (r.routine) add('read', `The course routine: ${r.routine.code}`, `<p class="lpq">${esc(r.routine.lesson)}</p>${li(r.routine.steps.map(st => `<b>${esc(st.k)}</b> <small>${esc(st.lesson)}</small> ${st.found.map(esc).join('; ')}`))}`);
     add('read', 'Step 1 · What did his move do?', `<p class="lpq">Before anything else: read the opponent's last move.${lessons(s1.lessons)}</p>${li(s1.found.map(f => f.startsWith('THREAT') ? `<b class="lpbad">${esc(f)}</b>` : esc(f)))}`,
       { sq: s1.marks.sq, ar: s1.marks.ar });
     addChecks(1, 'read', 'Step 1');

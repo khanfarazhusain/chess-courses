@@ -315,6 +315,8 @@
   const bookKey = fen => fen.split(' ').slice(0, 4).join(' ');
   function bookMoves(fen) { return BOOK && BOOK.pos[bookKey(fen)] ? BOOK.pos[bookKey(fen)].map(([uci, n, src]) => ({ uci, n, src })) : []; }
 
-  const Motifs = { tactics, matePattern, mateInOne, structures, centreType, chainPoint, chainBase, wings, bookMoves, bookKey, ray };
+  // the move of the opening the player chose for Adam, when the position is one of its lines
+  function repMove(id, fen) { const r = BOOK && BOOK.reps && BOOK.reps[id]; return r && r.pos[bookKey(fen)] ? { uci: r.pos[bookKey(fen)], name: r.name } : null; }
+  const Motifs = { repMove, tactics, matePattern, mateInOne, structures, centreType, chainPoint, chainBase, wings, bookMoves, bookKey, ray };
   if (typeof module !== 'undefined' && module.exports) module.exports = Motifs; else root.AdamMotifs = Motifs;
 })(typeof self !== 'undefined' ? self : this);
