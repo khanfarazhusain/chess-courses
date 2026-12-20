@@ -28,5 +28,5 @@
     explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }),
   };
   E.sources.adam = 'https://github.com/khanfarazhusain/chess-courses/tree/main/app/engines/adam';
-  E.licences.push(() => `<b>Adam</b>, this app's own rule-based engine and coach, built from the course's guide <i>How to really play a chess game</i>; part of this app (AGPL v3).`);
+  E.licences.push(() => `<b>Adam</b>, this app's own rule-based engine and coach, built from this app's course lessons; part of this app (AGPL v3).`);
 })();

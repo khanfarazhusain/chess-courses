@@ -450,7 +450,9 @@
     const ph = CourseExplain.of(w.phase.name), f = CourseExplain.found(w);
     return `<details class="ploop" open><summary>The course way: ${ph.code} ${lk(ph.lesson)}</summary><ol>${ph.steps.map(st => `<li><b>${escp(st.name)}</b> <small>${lk(st.lesson)}</small><br>${(f[st.key] || ['nothing special in this step']).map(x => lk(escp(x))).join('<br>')}</li>`).join('')}</ol></details>`;
   }
-  function whyHTML() {
+  const ref = h => window.CourseExplain ? CourseExplain.ref(h) : h;
+  function whyHTML() { return ref(whyCard()); }
+  function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(x => /^adam/.test(x)) : /^adam/.test(G.eng))) return '';
     return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · Adam would play ${escp(w.adam)}` : `Why Adam played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
@@ -458,7 +460,8 @@
       <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). Adam's verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p></section>`;
   }
   // after the game: Adam names the step of the move loop that was skipped (U234: one conclusion)
-  function reviewHTML() {
+  function reviewHTML() { return ref(reviewCard()); }
+  function reviewCard() {
     if (!G.result) return '';
     const v = G.review;
     if (!v) return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Adam's review</h2></div><p class="muted small">${G.reviewing ? 'Adam is reading your game…' : 'Too short to review.'}</p></section>`;
@@ -483,7 +486,7 @@
         <p class="muted small"><b>How Adam calculates</b></p>
         <div class="seg two">${[['engine', 'Deep (strongest)'], ['course', 'Course method']].map(([m, t]) => `<button class="${(s.method || 'engine') === m ? 'on' : ''}" data-pmethod="${m}">${t}</button>`).join('')}</div>
         <p class="muted small">${(s.method || 'engine') === 'course'
-          ? 'Course method, exactly as the guide teaches (U122, U131, U121): checks, captures, threats and one safe move; all his answers to each; then only my forcing moves, up to the level (1-4 forcing moves), until the position is quiet; the moves are compared by their one-word verdict. Weaker than Deep, but every line is one you could calculate yourself.'
+          ? 'Course method, as the lessons teach (M154 Strike, M86 Their Best Reply, M87 Evaluate at the End of the Line): checks, captures, threats and one safe move; all his answers to each; then only my forcing moves, up to the level (1-4 forcing moves), until the position is quiet; the moves are compared by their one-word verdict. Weaker than Deep, but every line is one you could calculate yourself.'
           : 'Deep: every move and every answer, as deep as the time allows (level 1: 2 moves; 2: up to 4; 3: 0.7 s, usually 5-7 moves; 4: 2 s).'} Every level runs the whole move loop, every rule of the phase, the weighted judgement terms and the safety check.</p>`;
     } else if (id === 'stockfish') {
       h += `<div class="seg two">${[['elo', 'Elo 1320-3190'], ['skill', 'Skill 0-20']].map(([m, t]) => `<button class="${s.mode === m ? 'on' : ''}" data-pmode="${m}">${t}</button>`).join('')}</div>`;

@@ -20,8 +20,8 @@
  * Settings are saved in localStorage['chesscourse.learnplay.v1'].
  */
 (function () {
-  const KEY = 'chesscourse.learnplay.v1';
-  const DEF = { on: false, detail: 'detailed', view: 'steps', speed: 1, level: 3, method: 'course', hold: true, marks: true, auto: false, safe: false };
+  const KEY = 'chesscourse.learnplay.v2';
+  const DEF = { on: false, detail: 'course', view: 'steps', speed: 1, level: 3, method: 'course', hold: true, marks: true, auto: false, safe: false };
   let S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -94,7 +94,7 @@
     const pickAfter = fenAfter(fen, [tr.pick])[0];
     const pieceTbl = rows => `<table class="lpt"><tr><th>Piece</th><th>Attackers</th><th>Defenders</th><th></th></tr>${rows.map(x => `<tr class="${x.loose ? 'neg' : ''}"><td>${esc(PN[x.piece])} ${x.sq}</td><td>${x.attackers}</td><td>${x.defenders}</td><td>${x.loose ? '<b class="lpbad">loose</b>' : x.hanging ? 'undefended' : ''}</td></tr>`).join('')}</table>`;
     const ans = c => `<p class="lpans ${c.ok === true ? 'good' : c.ok === false ? 'bad' : ''}">${c.ok === true ? '✓ ' : c.ok === false ? '⚠ ' : '→ '}${esc(c.a)}</p>`;
-    // why Adam asks each question, and what the answer means for the move (from the guide, section 1 and 2)
+    // why Adam asks each question, and what the answer means for the move (from the course)
     const WHY = [
       [/attack now/, 'A move changes what is attacked. If his piece now hits one of mine, that piece must be moved, defended, or the attack answered with something bigger.'],
       [/stop defending/, 'A piece that moved left squares and pieces behind. Whatever it stopped guarding is the first target to look at (the weakness of the last move, U125).'],
@@ -154,14 +154,14 @@
     addChecks(3, 'read', 'Step 3');
 
     const ph = r.phase, d = ph.detail || { tests: [] };
-    add('room', `Room · ${ph.name}`, `<p class="lpq">Which room am I in? Found by condition, not by move number (U228).</p>
+    add('room', `Phase: ${ph.name}`, `<p class="lpq">Which phase is it? Found by the position, not by move number (U228).</p>
       <table class="lpt"><tr><th>Question</th><th>Answer</th></tr>${d.tests.map(t => `<tr><td>${esc(t.q)}</td><td class="${t.yes ? 'lpyes' : 'lpno'}">${esc(t.a)}</td></tr>`).join('')}</table>
       <p>→ <b>${esc(ph.name)}</b>: ${esc(ph.why)}.</p>`);
 
     const fired = new Set(); C.forEach(c => (c.rules || []).concat(c.judg || []).forEach(x => fired.add(x.id)));
-    add('rules', 'Rule sets of this room', `<p class="lpq">Every rule of the room is run on every candidate that survives the calculation. The judgement rules, which a machine cannot answer with yes or no, are weighted terms: each measures one thing on the board and multiplies it by its weight, fitted on the course's worked examples.</p>
+    add('rules', 'Points checked in this phase', `<p class="lpq">Every rule of the room is run on every candidate that survives the calculation. The judgement rules, which a machine cannot answer with yes or no, are weighted terms: each measures one thing on the board and multiplies it by its weight, fitted on the course's worked examples.</p>
       ${tr.sets.map(s => `<details class="lpd" ${S.view === 'steps' ? 'open' : ''}><summary><b>${esc(s.name)}</b> · ${s.rules.length} rules · ${s.rules.filter(x => fired.has(x.id)).length} fire on some move</summary>
-        <ul class="lprl">${s.rules.map(x => `<li class="${fired.has(x.id) ? 'on' : ''}"><b>${esc(x.id)}</b> ${esc(x.title)} <small>${esc(x.guide || '')} ${esc((x.lessons || []).join(' '))}</small></li>`).join('')}</ul></details>`).join('')}
+        <ul class="lprl">${s.rules.map(x => `<li class="${fired.has(x.id) ? 'on' : ''}">${esc(x.title)} <small>${esc((x.lessons || []).join(' '))}</small></li>`).join('')}</ul></details>`).join('')}
       <p class="small"><b>Facts the rules read in this position</b></p>${tr.facts.length ? li(tr.facts.map(f => esc(f.text))) : '<p class="muted small">nothing special</p>'}`);
 
     // the structure, the centre and the three-move plan (U198), and the clock (U132, U231)
@@ -172,13 +172,13 @@
         ${cen ? `<p class="small"><b>The centre is ${esc(cen.type)}</b> (U173): ${esc(cen.why)}.</p>` : ''}
         ${tr.clock ? `<p class="small">⏱ <b>Clock</b>: ${esc(tr.clock)} (U132, U231).</p>` : ''}
         <table class="lpt"><tr><th>Plan</th><th>Move</th><th>Why</th></tr>${pl.map((q, i) => `<tr><td>${i + 1}. ${esc(q.what)}</td><td><b>${esc(q.move || '—')}</b></td><td>${esc(q.why)}</td></tr>`).join('')}</table>
-        <p class="muted small">Rule M34 gives the plan's moves a small bonus, so the moves keep one direction.</p>`,
+        <p class="muted small">A rule gives the plan's moves a small bonus, so the moves keep one direction.</p>`,
         { ar: pl.flatMap((q, i) => (q.ar || []).map(a => [a[0], a[1], 'kept', String(i + 1)])) });
     }
 
     const s4 = L(4), groups = ['check', 'capture', 'threat', 'safe'].map(k => [k, C.filter(c => c.kind === k)]);
     const safeAr = S.safe ? C.filter(c => c.kind === 'safe').map(c => [c.uci.slice(0, 2), c.uci.slice(2, 4), 'safe']) : [];
-    add('cands', 'Step 4 · Candidates', `<p class="lpq">Every legal move goes on the list, in a fixed order: checks, then captures, then threats, then safe moves.${lessons(s4.lessons)}</p>
+    add('cands', 'Candidate moves', `<p class="lpq">Every legal move goes on the list, in a fixed order: checks, then captures, then threats, then safe moves.${lessons(s4.lessons)}</p>
       ${groups.map(([k, l]) => `<p class="small">${chip(k, KIND[k] + 's')} <b>${l.length}</b>${l.length ? ': ' + l.map(c => esc(c.san)).join(' ') : ''}</p>`).join('')}
       <p class="muted small">Arrows: red checks, orange captures, blue threats${S.safe ? ', grey safe moves' : ' (turn on "safe moves" to see those too)'}.</p>`,
       { ar: s4.marks.ar.map(([f, t, k]) => [f, t, k === 'threat' ? 'tq' : k]).concat(safeAr) });
@@ -189,19 +189,19 @@
         { ar: quiet.map(c => [c.ar[0][0], c.ar[0][1], 'safe']), sub: true });
     }
     const s5 = L(5);
-    add('spice', 'Step 5 · Spices', `<p class="lpq">Each forcing move gets a closer look: does it hit the weakness of his last move, a common square next to his king, free a blocked piece, interfere with a defender, or lock his king in?${lessons(s5.lessons)}</p>${li(s5.found.map(esc))}`, { ar: s5.marks.ar });
+    add('spice', 'The five spices (M83)', `<p class="lpq">Each forcing move gets a closer look: does it hit the weakness of his last move, a common square next to his king, free a blocked piece, interfere with a defender, or lock his king in?${lessons(s5.lessons)}</p>${li(s5.found.map(esc))}`, { ar: s5.marks.ar });
     if (det !== 'summary') (CK[5] || []).forEach((c, i) => add('spice', `Step 5.${i + 1} · ${c.q}`, `<ul class="lpl">${c.a.split(' · ').map(x => `<li class="${/yes$/.test(x) ? 'lpgood' : 'muted'}">${esc(x)}</li>`).join('')}</ul>${(c.spices || []).length ? `<p class="small">${esc(c.spices.join('; '))}</p>` : ''}`, { ar: c.ar, sub: true }));
 
     // step 6: the calculation
     const s6 = L(6);
-    add('calc', 'Step 6 · How deep to calculate', `<p class="lpq">Calculate every candidate to a quiet position and judge it in one word.${lessons(s6.lessons)}</p>
+    add('calc', 'How deep to calculate', `<p class="lpq">Calculate every candidate to a quiet position and judge it in one word.${lessons(s6.lessons)}</p>
       ${li([tr.method === 'course'
-        ? `<b>The course's method</b> (guide 1.4-1.7, section 2): the candidates are the checks, the captures, the threats and <b>one safe move</b>${tr.safeMove ? ` (${esc(tr.safeMove)}, the safest quiet move, or the book's move when it is as safe)` : ''}. For each one Adam lists <b>all</b> his answers (U131), then continues only with <b>my forcing moves</b> (checks and captures), up to <b>${tr.searchDepth}</b> of them, and stops only at a <b>quiet position</b> (U121). ${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms.`
+        ? `<b>The course's method</b> (M154, M86, M87): the candidates are the checks, the captures, the threats and <b>one safe move</b>${tr.safeMove ? ` (${esc(tr.safeMove)}, the safest quiet move, or the book's move when it is as safe)` : ''}. For each one Adam lists <b>all</b> his answers (U131), then continues only with <b>my forcing moves</b> (checks and captures), up to <b>${tr.searchDepth}</b> of them, and stops only at a <b>quiet position</b> (U121). ${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms.`
         : `Level ${tr.level}: every candidate, every reply and every next move, <b>${tr.searchDepth || tr.depth} moves deep</b>, then the captures and checks until the position is quiet (${tr.searchNodes || 0} positions in ${tr.searchMs || 0} ms)`,
         tr.extra ? `<b>Key moment</b> (${esc(tr.keyMoment.join(', '))}): 40% more time to calculate` : 'Not a key moment: normal time',
         'For each candidate Adam lists <b>all</b> of his replies and assumes the best one for him',
         `The position now is judged ${fmtV(tr.judgeNow)} (${word(tr.judgeNow)}) for ${side(me)}`])}`);
-    if (det !== 'summary' && (CK.key || []).length) add('calc', 'Step 6 · Is this a key moment? (guide section 2)', `<p class="lpq">A key moment deserves more calculation. Adam asks each trigger:</p>${(CK.key || []).map(ans).join('')}<p>${tr.extra ? `→ <b>Key moment</b>: forcing moves get ${tr.extra} more plies.` : '→ Not a key moment (or level 1): normal depth.'}</p>`, { sub: true });
+    if (det !== 'summary' && (CK.key || []).length) add('calc', 'Step 6 · Is this a key moment? (M88)', `<p class="lpq">A key moment deserves more calculation. Adam asks each trigger:</p>${(CK.key || []).map(ans).join('')}<p>${tr.extra ? `→ <b>Key moment</b>: forcing moves get ${tr.extra} more plies.` : '→ Not a key moment (or level 1): normal depth.'}</p>`, { sub: true });
     const calcList = det === 'summary' ? [] : tr.method === 'course' ? C.filter(c => c.out !== 'notcand') : C;
     for (const c of calcList) {
       const line = fenAfter(fen, [c.uci].concat(c.line.map(x => x.uci)));
@@ -226,7 +226,7 @@
     {
       const named = C.filter(c => (c.motifs || []).length || c.mateName || c.lineMate || c.book);
       const tag = c => [].concat(c.mateName ? [`mate: ${c.mateName.name}`] : [], c.lineMate ? [`the line ends in ${c.lineMate.name}`] : [], (c.motifs || []).map(q => q.name), c.book ? [`book move (${c.book.n}× in the course, ${c.book.src})`] : []);
-      add('calc', 'Step 6 · Name the tactics', `<p class="lpq">What pattern does each move make? Fork, pin, skewer, x-ray, discovered attack, back rank, removing the guard, overload, trapped piece, decoy, deflection, intermediate move, quiet move, promotion, threat of mate (lessons U026-U057); and which mate (U058-U096).</p>
+      add('calc', 'Step 6 · Name the tactics', `<p class="lpq">What pattern does each move make? Fork, pin, skewer, x-ray, discovered attack, back rank, removing the guard, overload, trapped piece, decoy, deflection, intermediate move, quiet move, promotion, threat of mate (the Tactics lessons), and which mate (the Checkmates lessons).</p>
         ${named.length ? `<table class="lpt"><tr><th>Move</th><th>Pattern</th></tr>${named.map(c => `<tr class="${c.out ? 'out' : ''}"><td><b>${esc(c.san)}</b></td><td>${esc(tag(c).join(' · '))}</td></tr>`).join('')}</table>` : '<p class="small">No move here makes a named pattern.</p>'}`,
         { ar: named.filter(c => !c.out).map(c => [c.uci.slice(0, 2), c.uci.slice(2, 4), 'spice']) });
       if (det !== 'summary') for (const c of named) {
@@ -253,13 +253,13 @@
     // the room's rules on each kept move
     const ranked = kept.slice().sort((a, b) => b.score - a.score);
     const ruleList = det === 'summary' ? ranked.slice(0, 4) : ranked;
-    const ruleTxt = c => ((c.rules || []).length ? `<table class="lpt"><tr><th>Rule</th><th>Points</th><th>Why</th></tr>${c.rules.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td><b>${esc(x.id)}</b></td><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No rule of the room fired on this move.</p>')
-      + ((c.judg || []).length ? `<p class="small"><b>Judgement terms</b> (measure × weight = points)</p><table class="lpt"><tr><th>Term</th><th>Measure</th><th>Weight</th><th>Points</th><th>Why</th></tr>${c.judg.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td><b>${esc(x.id)}</b></td><td>${x.f}</td><td>${x.w}</td><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No judgement term measured anything on this move.</p>');
+    const ruleTxt = c => ((c.rules || []).length ? `<table class="lpt"><tr><th>Points</th><th>Why</th></tr>${c.rules.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No rule of the room fired on this move.</p>')
+      + ((c.judg || []).length ? `<p class="small"><b>Judgement terms</b> (measure × weight = points)</p><table class="lpt"><tr><th>Measure</th><th>Weight</th><th>Points</th><th>Why</th></tr>${c.judg.slice().sort((a, b) => b.v - a.v).map(x => `<tr class="${x.v > 0 ? 'pos' : x.v < 0 ? 'neg' : ''}"><td>${x.f}</td><td>${x.w}</td><td>${x.v > 0 ? '+' : ''}${x.v}</td><td>${esc(x.why)}</td></tr>`).join('')}</table>` : '<p class="muted small">No judgement term measured anything on this move.</p>');
     ruleList.forEach((c, i) => add('rules2', `Rules on ${c.san} (${i + 1}/${ruleList.length})`,
       `<p class="small">Calculated ${fmtV(c.calc)} · rules ${c.ruleSum >= 0 ? '+' : ''}${(c.ruleSum / 100).toFixed(2)} · judgement ${(c.judgSum || 0) >= 0 ? '+' : ''}${((c.judgSum || 0) / 100).toFixed(2)}${c.kind !== 'safe' ? ' · +0.03 because it asks a question (forcing)' : ''} = <b>${fmtV(c.score)}</b></p>${ruleTxt(c)}`,
       { ar: [[c.uci.slice(0, 2), c.uci.slice(2, 4), c.uci === tr.pick ? 'pick' : 'kept']] }));
     const mateFirst = pick && pick.mate;
-    add('choose', 'When rules collide: the ranking', `<p class="lpq">Order of the guide (section 8): tactics first${mateFirst ? ' — a mate is played at once' : ''}; then the room's rules choose. Of two equal moves, the one that asks more wins.</p>
+    add('choose', 'When rules collide: the ranking', `<p class="lpq">Order of the course (M152): tactics first${mateFirst ? ' — a mate is played at once' : ''}; then the room's rules choose. Of two equal moves, the one that asks more wins.</p>
       <table class="lpt"><tr><th>#</th><th>Move</th><th>Calc</th><th>Rules</th><th>Judgement</th><th>Total</th></tr>${ranked.slice(0, det === 'summary' ? 6 : 12).map((c, i) => `<tr class="${c.uci === tr.pick ? 'pick' : ''}"><td>${i + 1}</td><td>${esc(c.san)}</td><td>${fmtV(c.calc)}</td><td>${c.ruleSum >= 0 ? '+' : ''}${(c.ruleSum / 100).toFixed(2)}</td><td>${(c.judgSum || 0) >= 0 ? '+' : ''}${((c.judgSum || 0) / 100).toFixed(2)}</td><td><b>${fmtV(c.score)}</b></td></tr>`).join('')}</table>`,
       { ar: ranked.slice(0, 3).map((c, i) => [c.uci.slice(0, 2), c.uci.slice(2, 4), i ? 'kept' : 'pick', String(i + 1)]) });
     const s7 = L(7);
@@ -274,28 +274,57 @@
       const rank = mine && !mine.out ? ranked.findIndex(c => c.uci === mine.uci) + 1 : 0;
       cmp = same ? `<p class="lpgood"><b>${esc(W.name)} played the same move.</b></p>`
         : mine ? `<p><b>${esc(W.name)}</b> played <b>${esc(mine.san)}</b>: calculated ${fmtV(mine.calc)} (${word(mine.calc)})${mine.out ? `, <b class="lpbad">dropped by Adam's gate</b>` : `, Adam's #${rank} of ${ranked.length}`}. Difference: ${((pick.calc - mine.calc) / 100).toFixed(2)} pawns.</p>
-          ${(mine.rules || []).length ? `<p class="small">Rules on that move: ${mine.rules.map(x => `${esc(x.id)} ${x.v > 0 ? '+' : ''}${x.v}`).join(' · ')}</p>` : ''}` : '';
+          ${(mine.rules || []).length ? `<p class="small">Rules on that move: ${mine.rules.map(x => `${esc(x.why)} ${x.v > 0 ? '+' : ''}${x.v}`).join(' · ')}</p>` : ''}` : '';
     }
     add('play', 'Step 8 · Play', ph8 + cmp, { ar: [[tr.pick.slice(0, 2), tr.pick.slice(2, 4), 'pick']].concat(!isAdam && played && played.slice(0, 4) !== tr.pick.slice(0, 4) ? [[played.slice(0, 2), played.slice(2, 4), 'played']] : []) });
     // the move on the board
     const after = fenAfter(fen, [played])[0];
     if (after) add('play', `Played: ${after.san}`, `<p><b>${esc(W.name)}</b> played <b>${esc(after.san)}</b>.</p>`, { fen: after.fen, mv: after.uci });
-    stepsCache[ck] = courseOrder(steps, r);
+    stepsCache[ck] = S.detail === 'course' ? courseSteps(courseOrder(steps, r), r, p) : courseOrder(steps, r);
     return stepsCache[ck];
   }
 
   /* ---------- the same thinking, in the order the course teaches it (play/course-explain.js) ---------- */
   function courseOrder(steps, r) {
     const ph = CourseExplain.of(r.phase.name), found = CourseExplain.found(r);
-    const keyOf = s => CourseExplain.key(r.phase.name, s.k || s.g);
+    const keyOf = s => CourseExplain.key(r.phase.name, s.k || s.g, r.san);
     const out = steps.filter(s => s.g === 'start');
     ph.steps.forEach((cs, i) => {
       const mine = steps.filter(s => s.g !== 'start' && keyOf(s) === cs.key), first = mine[0] || { fen: r.trace.fen, mv: '', sq: [], ar: [] };
-      out.push({ g: 'c-' + cs.key, t: `${i + 1}. ${cs.name}`, fen: first.fen, mv: first.mv, sq: first.sq, ar: first.ar,
+      out.push({ card: true, g: 'c-' + cs.key, t: /^Step \d/.test(cs.name) ? cs.name : `${i + 1}. ${cs.name}`, fen: first.fen, mv: first.mv, sq: first.sq, ar: first.ar,
         h: window.AdamLessons ? AdamLessons.link(`<p class="lpq">The course teaches (${esc(cs.lesson)}):</p>${li(cs.lines.map(esc))}<p class="small"><b>What Adam found here</b></p>${found[cs.key] ? li(found[cs.key].map(esc)) : '<p class="muted small">nothing special in this step</p>'}`) : li(cs.lines.map(esc)) });
       mine.forEach(s => out.push(Object.assign(s, { g: 'c-' + cs.key, t: s.t.replace(/^Step \d+(\.\d+)? · /, '') })));
     });
     return out.concat(steps.filter(s => s.g !== 'start' && !ph.steps.some(cs => cs.key === keyOf(s))));
+  }
+
+  /* "Course steps": only what the course says to do on every move, one step each, with the answer in this position.
+     The opening starts with the five basic questions of B13. */
+  function courseSteps(all, r, p) {
+    const cards = all.filter(s => s.g === 'start' || /^c-/.test(s.g) && s.card);
+    const played = all.filter(s => /^Played: /.test(s.t)).slice(-1).map(s => Object.assign({}, s, { g: cards[cards.length - 1].g }));
+    if (CourseExplain.of(r.phase.name) !== CourseExplain.of('opening')) return cards.concat(played);
+    const ask = CourseExplain.of('opening').steps[0], at = cards.findIndex(s => s.g === 'c-' + ask.key), base = cards[at];
+    const answers = askAnswers(r, p);
+    const qs = ask.lines.map((q, i) => Object.assign({}, base, { t: `Question ${i + 1} of ${ask.lines.length}`,
+      h: `<p class="lpq">Before every move (B13):</p><p><b>${esc(q)}</b></p><p class="lpans">→ ${esc(answers[i] || '')}</p>` }));
+    return cards.slice(0, at).concat(qs, cards.slice(at + 1), played);
+  }
+  function askAnswers(r, p) {
+    const fen = r.trace.fen, me = r.trace.me, rights = fen.split(' ')[2], c = new Chess(fen);
+    const sides = col => [[col === 'w' ? 'K' : 'k', 'king side'], [col === 'w' ? 'Q' : 'q', 'queen side']].filter(x => rights.includes(x[0])).map(x => x[1]).join(' and ');
+    const home = col => (col === 'w' ? ['b1:n', 'g1:n', 'c1:b', 'f1:b'] : ['b8:n', 'g8:n', 'c8:b', 'f8:b']).filter(x => { const [q, t] = x.split(':'), pc = c.get(q); return pc && pc.color === col && pc.type === t; }).length;
+    const other = me === 'w' ? 'b' : 'w', loop2 = (r.loop.find(x => x.step === 2) || { found: [] }).found;
+    let from = r.trace.pick.slice(0, 2), again = false;
+    for (let i = p - 2; i >= 0; i -= 2) if (G.moves[i].slice(2, 4) === from) { again = true; break; }
+    const pc = c.get(from), name = pc ? PN[pc.type] : 'piece';
+    return [
+      sides(me) ? `I may still castle on the ${sides(me)}.` : 'I have no castling right left (castled already, or the king or rooks moved).',
+      !loop2[1] || loop2[1] === 'mine: none' ? 'Nothing of mine is loose.' : 'Loose / attacked, ' + loop2[1],
+      sides(other) ? `He may still castle on the ${sides(other)}.` : 'He has no castling right left.',
+      `Knights and bishops still on their starting squares: mine ${home(me)}, his ${home(other)}.`,
+      again ? `Yes: the ${name} on ${from} has moved before, and ${r.san} moves it again.` : `No: with ${r.san} the ${name} moves for the first time${p < 2 ? '' : ' from its square'}.`,
+    ];
   }
 
   /* ---------- the board with marks ---------- */
@@ -327,13 +356,14 @@
   }
 
   /* ---------- the card ---------- */
-  const ICON = { guard: '🛡', strike: '⚔', read: '👁', aim: '🎯', improve: '♞', move: '♟', tactics: '⚔', count: '🔢', passers: '♙', king: '♔', pieces: '♜', safety: '🛡', centre: '🏰', force: '⚔', choose: '♞' };
-  const groupsFor = r => [['start', '▶', 'Start']].concat(CourseExplain.of(r.phase.name).steps.map(s => ['c-' + s.key, ICON[s.key] || '•', s.name.split(/[:,]/)[0]]));
+  const ICON = { guard: '🛡', strike: '⚔', read: '👁', aim: '🎯', improve: '♞', move: '♟', tactics: '⚔', count: '🔢', passers: '♙', king: '♔', pieces: '♜', ask: '❓', centre: '🏰', knights: '♞', bishops: '♝' };
+  const groupsFor = r => [['start', '▶', 'Start']].concat(CourseExplain.of(r.phase.name).steps.map(s => ['c-' + s.key, ICON[s.key] || '•', (/^Step \d/.test(s.name) ? s.name.split(': ')[1] : s.name.split(/[:,]/)[0])]));
   function html() {
     if (!S.on) return '';
     return `<section class="card lp" id="lp">${inner()}</section>`;
   }
-  function inner() {
+  function inner() { return CourseExplain.ref(card()); }
+  function card() {
     const head = `<div class="chead"><h2>🎓 Learn while playing</h2><button class="lpx" data-lp="off" aria-label="Turn off Learn while playing">Off</button></div>`;
     if (!G || !G.moves.length) return head + '<p class="muted small">Adam\'s thinking appears here after the first move.</p>';
     if (ply < 0 || ply > lastPly()) ply = lastPly();
@@ -359,7 +389,7 @@
       <label class="lpscrub"><span>Step <b>${step + 1}</b> / ${steps.length}</span><input type="range" min="1" max="${steps.length}" value="${step + 1}" data-lp="scrub" aria-label="Go to step"></label>`;
     const opts = `<details class="lpopt"><summary>⚙ Options</summary>
       <div class="lpo"><span>View</span>${seg('view', [['steps', 'Step by step'], ['full', 'Full list']])}</div>
-      <div class="lpo"><span>Detail</span>${seg('detail', [['summary', 'Summary'], ['detailed', 'Every move'], ['ply', 'Every ply']])}</div>
+      <div class="lpo"><span>Detail</span>${seg('detail', [['course', 'Course steps'], ['summary', 'Summary'], ['detailed', 'Every move'], ['ply', 'Every ply']])}</div>
       <div class="lpo"><span>Autoplay speed</span>${seg('speed', [[0.5, '0.5×'], [1, '1×'], [2, '2×'], [4, '4×']])}</div>
       <div class="lpo"><span>Adam's level for other players' moves</span>${seg('level', [[1, '1'], [2, '2'], [3, '3'], [4, '4']])}</div>
       <div class="lpo"><span>How Adam calculates other players' moves</span>${seg('method', [['course', 'Course method'], ['engine', 'Deep']])}</div>
