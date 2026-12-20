@@ -47,12 +47,14 @@
     G = g; if (w) who = w;
     if (G && ply < 0 && G.moves.length) ply = G.moves.length - 1;
   }
-  const lastPly = () => (G ? G.moves.length - 1 : -1);
+  // live game (G.hold): when it is the player's turn the newest "ply" is the position on the board, not yet played: Adam's suggestion for it
+  const pending = () => !!(G && G.hold && !G.result && G.fens[G.moves.length] && G.fens[G.moves.length].split(' ')[1] === G.color);
+  const lastPly = () => (G ? G.moves.length - 1 + (pending() ? 1 : 0) : -1);
 
   /* ---------- getting Adam's thinking for a ply ---------- */
-  function got(p, r) { if (r && r.trace) { T[p] = r; delete stepsCache[p + S.detail + S.safe]; if (p === ply) render(); } }
+  function got(p, r) { if (r && r.trace) { T[p] = r; for (const x in stepsCache) if (x.startsWith(p + S.detail)) delete stepsCache[x]; if (p === ply) render(); } }
   async function ensure(p) {
-    if (!S.on || !G || p < 0 || p >= G.moves.length || T[p] || busy[p] || !window.Engines) return;
+    if (!S.on || !G || p < 0 || p > lastPly() || T[p] || busy[p] || !window.Engines) return;
     const k = gameKey; busy[p] = true; render();
     const lv = who(p).adamLevel || S.level, method = who(p).adamLevel ? (who(p).adamMethod || 'engine') : (S.method || 'course');
     try {
@@ -66,10 +68,10 @@
   function moved() {
     if (!S.on || !G) return;
     const lp = lastPly();
+    // a live game (Lichess): the real board stays clean; the explanation is Adam's thinking about the position on the board
+    if (G.hold && !G.result && lp >= 0) { if (lp !== seen) { seen = lp; live = true; peek = true; playing = false; stop(); ply = lp; step = 0; ensure(ply); } render(); return; }
     // against the computer: wait for its answer, then explain that new move
     if (G.mode !== 'cvc' && !G.result && lp >= 0 && G.fens[lp].split(' ')[1] === G.color) { if (lp !== seen) { seen = lp; stop(); peek = true; render(); } return; }
-    // a live game (Lichess): the real board stays clean, with his move on it; arrows come only when a step button is pressed
-    if (G.hold && !G.result && lp >= 0) { if (lp !== seen) { seen = lp; live = true; peek = true; playing = false; stop(); ply = lp; step = 0; ensure(ply); } render(); return; }
     if (lp !== seen) { seen = lp; live = true; peek = false; ply = lp; step = 0; if (S.auto) playing = true; ensure(ply); render(); if (playing) tick(true); return; }
     if (live && lp !== ply) { ply = lp; step = 0; }
     ensure(ply); render();
@@ -86,10 +88,10 @@
   const chip = (k, t) => `<span class="lpk k-${k}">${esc(t)}</span>`;
 
   function build(p) {
-    const ck = p + S.detail + S.safe; if (stepsCache[ck]) return stepsCache[ck];
+    const ck = p + S.detail + S.safe + (G.moves[p] || ''); if (stepsCache[ck]) return stepsCache[ck];
     const r = T[p]; if (!r || !r.trace) return null;
     const tr = r.trace, me = tr.me, fen = tr.fen, played = G.moves[p], W = who(p);
-    const prev = p > 0 ? G.moves[p - 1].slice(0, 4) : '';
+    const prev = p > 0 ? G.moves[p - 1].slice(0, 4) : '', mine = !played;   // mine: the live position, Adam's suggestion for the player
     const loop = r.loop, steps = [];
     const add = (g, t, h, o = {}) => steps.push(Object.assign({ g, t, h: window.AdamLessons ? AdamLessons.link(h) : h, fen, mv: prev, sq: [], ar: [] }, o));
     const C = tr.cands, byU = u => C.find(c => c.uci === u) || C.find(c => c.uci.slice(0, 4) === u.slice(0, 4));
@@ -144,7 +146,7 @@
     };
 
     add('start', `Move ${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${side(me)} to move`,
-      `<p>${isAdam ? `<b>Adam</b> (level ${tr.level}) is playing ${side(me)} here. This is the thinking that chose its move.`
+      mine ? `<p><b>Adam</b> (level ${tr.level}) suggests a move for you here. This is the thinking behind it: your move is still to be played.</p>` : `<p>${isAdam ? `<b>Adam</b> (level ${tr.level}) is playing ${side(me)} here. This is the thinking that chose its move.`
         : `<b>${esc(W.name)}</b> plays ${side(me)} here. Adam (level ${tr.level}) thinks about the same position, the way the course teaches, and at the end we compare its choice with the move that was played.`}</p>
        <p>The explanation follows the course: <b>${esc(CourseExplain.of(r.phase.name).code)}</b> (${esc(CourseExplain.of(r.phase.name).lesson)}), ${esc(CourseExplain.of(r.phase.name).title)}. Press <b>Next</b> to go through it step by step.</p>`,
       // the opponent's move that was just played is shown on the board: the first step starts from the position after it
@@ -287,7 +289,7 @@
     }
     add('play', 'Step 8 · Play', ph8 + cmp, { ar: [[tr.pick.slice(0, 2), tr.pick.slice(2, 4), 'pick']].concat(!isAdam && played && played.slice(0, 4) !== tr.pick.slice(0, 4) ? [[played.slice(0, 2), played.slice(2, 4), 'played']] : []) });
     // the move on the board
-    const after = fenAfter(fen, [played])[0];
+    const after = played ? fenAfter(fen, [played])[0] : null;
     if (after) add('play', `Played: ${after.san}`, `<p><b>${esc(W.name)}</b> played <b>${esc(after.san)}</b>.</p>`, { fen: after.fen, mv: after.uci });
     stepsCache[ck] = S.detail === 'course' ? courseSteps(courseOrder(steps, r), r, p) : courseOrder(steps, r);
     return stepsCache[ck];
@@ -380,7 +382,7 @@
     const moveNav = `<div class="lpmv">
       <button data-lp="m0" aria-label="First move" ${ply <= 0 ? 'disabled' : ''}>⏮</button>
       <button data-lp="m-" aria-label="Previous move" ${ply <= 0 ? 'disabled' : ''}>⏪</button>
-      <span class="lpmn"><b>${Math.floor(ply / 2) + 1}${ply % 2 ? '…' : '.'} ${esc(sanOf(ply))}</b><small>${esc(W.name)} · move ${ply + 1} of ${lastPly() + 1}</small></span>
+      <span class="lpmn"><b>${ply >= G.moves.length ? 'Your move: Adam suggests' : Math.floor(ply / 2) + 1 + (ply % 2 ? '… ' : '. ') + esc(sanOf(ply))}</b><small>${ply >= G.moves.length ? 'the position on the board' : esc(W.name) + ' · move ' + (ply + 1) + ' of ' + (lastPly() + 1)}</small></span>
       <button data-lp="m+" aria-label="Next move" ${ply >= lastPly() ? 'disabled' : ''}>⏩</button>
       <button data-lp="mlive" class="${live ? 'on' : ''}" aria-label="Latest move, follow the game">${live ? '● Live' : '⏭ Live'}</button></div>`;
     if (!r) { ensure(ply); return head + moveNav + `<p class="muted small lpwait">Adam is thinking about this position…</p>`; }
@@ -480,7 +482,7 @@
     else if (a === 'm-') { stop(); live = false; goMove(ply - 1); }
     else if (a === 'm+') { stop(); live = false; goMove(ply + 1); }
     else if (a === 'm0') { stop(); live = false; goMove(0); }
-    else if (a === 'mlive') { live = true; goMove(lastPly()); }
+    else if (a === 'mlive') { live = true; goMove(lastPly()); if (G && G.hold) { stop(); peek = true; render(); } }   // back to the position on the board
     else if (a === 'play') { playing = !playing; if (playing) { const s = stepsNow(); if (s && step >= s.length - 1 && ply >= lastPly()) step = 0; tick(true); } else stop(); render(); }
     else if (a === 'g') { stop(); const s = stepsNow(); if (s) { const i = s.findIndex(x => x.g === el.dataset.g); if (i >= 0) step = i; } render(); }
     else if (a === 'go') { stop(); step = +el.dataset.i; render(); }
