@@ -165,10 +165,10 @@
       }
       s.send('isready'); await s.wait(l => l === 'readyok');
       s.send(`position fen ${fen}`);
-      let score = null, depth = 0;
+      let score = null, depth = 0, pv = [];
       const info = line => {
         const m = line.match(/^info .*?\bdepth (\d+).*?\bscore (cp|mate) (-?\d+)/);
-        if (m && !/ lowerbound| upperbound/.test(line)) { depth = +m[1]; score = { [m[2]]: +m[3] }; }
+        if (m && !/ lowerbound| upperbound/.test(line)) { depth = +m[1]; score = { [m[2]]: +m[3] }; const p = line.match(/ pv (.+)$/); if (p) pv = p[1].trim().split(' '); }
       };
       s.listeners.push(info);
       const t0 = performance.now();
@@ -181,7 +181,7 @@
         const ch = new Chess(fen), mv = ch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
         san = mv && mv.san;
       }
-      return { bestmove: uci === '(none)' ? null : uci, san, score, depth, ms: Math.round(performance.now() - t0) };
+      return { bestmove: uci === '(none)' ? null : uci, san, score, depth, pv, ms: Math.round(performance.now() - t0) };
     });
     s.queue = job.catch(() => {});
     return job;

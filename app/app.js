@@ -220,7 +220,7 @@ function settingsClick(e) {
 }
 
 /* ================= header chips, tabs and routing ================= */
-const VIEWS = { home: vHome, learn: vLearn, practice: vPracticeCourse, play: vPlay, settings: vSettings };
+const VIEWS = { home: vHome, learn: vLearn, practice: vPracticeCourse, play: vPlay, settings: vSettings, study: () => Study.view(main, learnRoute) };
 let tab = 'home';
 function render() {
   document.getElementById('chips').innerHTML = `<span class="chip" title="Day streak">🔥 ${liveStreak()}d</span><span class="chip" title="XP">⭐ ${fmt(P.xp)}</span>`;
@@ -231,7 +231,7 @@ let lastKey = '';
 function go(h, push = true) {
   const parts = String(h || '').split('/'); let t = parts[0];
   if (!VIEWS[t]) t = 'home';
-  learnRoute = t === 'learn' ? parts.slice(1) : [];
+  learnRoute = t === 'learn' || t === 'study' ? parts.slice(1) : [];
   const key = [t, ...learnRoute].join('/'), changed = key !== lastKey; lastKey = key; tab = t;
   if (push && location.hash !== '#' + h) history.pushState(null, '', '#' + (VIEWS[parts[0]] ? h : t));
   render();
@@ -242,6 +242,7 @@ document.getElementById('tabs').addEventListener('click', e => { const b = e.tar
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-badge]'); if (b) { openBadge = openBadge === b.dataset.badge ? null : b.dataset.badge; render(); return; }
   if ((tab === 'learn' || tab === 'home') && learnClick(e)) return;
+  if (tab === 'study') Study.click(e);
   if (tab === 'settings') settingsClick(e);
   if (tab === 'practice') practiceClick(e);
 });
