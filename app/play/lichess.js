@@ -139,7 +139,7 @@
       if (game !== g) return;
       if (ev.type === 'gameFull') { g.full = ev; onState(ev.state); }
       else if (ev.type === 'gameState') onState(ev);
-    }, { signal: g.ac.signal }).catch(fail);
+    }, { signal: g.ac.signal }).catch(fail).then(() => { if (game === g && !g.ac.signal.aborted && !over()) { msg = 'The connection to Lichess was lost. Press Reconnect, or go back to the lobby.'; draw(); } });
     clearInterval(clock); clock = setInterval(drawClocks, 250);
   }
   const over = () => !!(game && game.state && game.state.status !== 'started' && game.state.status !== 'created');
@@ -262,26 +262,28 @@
     }
     return h;
   }
-  function bar(color) {
+  function bar(color, first) {
     const p = color === 'w' ? game.full.white : game.full.black;
     const name = p.aiLevel ? 'Lichess AI level ' + p.aiLevel : (p.title ? p.title + ' ' : '') + (p.name || '?');
     const t = times();
-    return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b><small>${p.rating ? 'Elo ' + p.rating : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span></div>`;
+    return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b><small>${p.rating ? 'Elo ' + p.rating : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span>${first ? `${msg ? '<button class="pback" data-l="reconnect" aria-label="Reconnect to the game">↻</button>' : ''}<button class="pback" data-l="lobby" aria-label="Back to the Lichess lobby">←</button>` : ''}</div>`;
   }
   const learnToggle = () => `<label class="tgl ptgl plt"><span><b>🎓 Learn while playing</b><small>Against the Lichess computer: live, with Adam's move on your turn. Against a friend: live only if you tick the box under "Play a friend". Against anyone else: after the game.</small></span>
     <input type="checkbox" data-llearn ${CF.learn ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
   function gameHTML() {
-    if (!game.full || !game.pos) return `<div class="stack"><section class="card"><p class="muted">Opening the game…</p><button class="btn ghost" data-l="lobby">Back</button></section></div>`;
+    if (!game.full || !game.pos) return `<div class="stack"><section class="card"><p class="muted">Opening the game…</p>${msg ? `<p class="perr">${esc(msg)}</p><button class="btn main" data-l="reconnect">↻ Reconnect</button> ` : ''}<button class="btn ghost" data-l="lobby">← Back</button></section></div>`;
     const mc = myColor(), s = game.state, top = mc === 'w' ? 'b' : 'w';
     const offer = (mc === 'w' ? s.bdraw : s.wdraw) && !over();
     const result = !over() ? '' : `<div class="pres"><b>${s.winner ? (s.winner[0] === mc ? '🏆 You won!' : '😔 You lost') : '🤝 ' + (STATUS[s.status] || 'Draw')}</b><span>${esc(STATUS[s.status] || s.status)}</span></div>`;
     const promo = game.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to"><span>Promote to</span>${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${mc} p-${x.toUpperCase()}" data-lpromo="${x}" aria-label="${x}"></button>`).join('')}</div>` : '';
+    const nav = msg ? `<div class="pbtns"><button class="btn ghost" data-l="lobby">← Lobby</button><button class="btn main" data-l="reconnect">↻ Reconnect</button></div>` : '';
     return `<div class="stack play"><div class="pgame">
-      ${bar(top)}
+      ${bar(top, true)}
       <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
       ${bar(mc)}
       ${result || `<p class="pst">${game.pos.c.in_check() ? '⚠ Check! ' : ''}${myTurn() ? 'Your move' : 'Waiting for your opponent…'}</p>`}
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
+      ${nav}
       <div class="pbtns">${over()
         ? `${game.pos.moves.length ? '<button class="btn main" data-l="learn">🎓 Explain this game</button>' : ''}<a class="btn ghost" href="${LICHESS}/${esc(game.id)}" target="_blank" rel="noopener">Open on Lichess</a><button class="btn ghost" data-l="lobby">New game</button>`
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
@@ -353,6 +355,7 @@
     else if (a === 'accept') post(`/api/challenge/${id}/accept`).then(() => { challenges = challenges.filter(c => c.id !== id); }).catch(fail);
     else if (a === 'decline') post(`/api/challenge/${id}/decline`).then(() => { challenges = challenges.filter(c => c.id !== id); draw(); }).catch(fail);
     else if (a === 'lobby') { if (game && game.ac) game.ac.abort(); game = null; msg = ''; clearInterval(clock); draw(); refresh(); }
+    else if (a === 'reconnect' && game) { const id = game.id; msg = ''; join(id); }
     else if (a === 'learn') learn();
     else if (a === 'resign') { if (b.dataset.sure) act('resign'); else { b.dataset.sure = '1'; b.textContent = 'Sure?'; } }
     else if (a === 'abort') act('abort');

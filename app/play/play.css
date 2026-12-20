@@ -227,3 +227,6 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 .lhint b{font-size:17px}.lhint ul{margin:4px 0 0;padding-left:18px;font-size:13px}
 .lp>.lhint{order:0!important}
 .pboard .sq.lsqhint{box-shadow:inset 0 0 0 4px #0E7A3E}
+
+/* Lichess game: back to the lobby / reconnect, in the top player bar so it stays visible in the phone layout */
+.pback{flex:none;border:0;border-radius:10px;min-width:36px;height:30px;margin-left:6px;background:var(--surface2);color:var(--fg);font-size:17px;font-weight:800;cursor:pointer}
