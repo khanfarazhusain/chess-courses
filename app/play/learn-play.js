@@ -333,7 +333,7 @@
   }
 
   /* ---------- the board with marks ---------- */
-  const flipped = () => G && ((G.mode === 'cvc' ? 'w' : G.color) === 'b') !== !!G.flip;
+  const flipped = () => G && ((G.persp || (G.mode === 'cvc' ? 'w' : G.color)) === 'b') !== !!G.flip;   // G.persp: the side at the bottom of the game board, when it is not the player's colour
   function boardHTML(st) {
     const fl = flipped(), files = 'abcdefgh', rows = st.fen.split(' ')[0].split('/');
     const grid = rows.map(r => { const o = []; for (const ch of r) { if (/\d/.test(ch)) for (let i = 0; i < +ch; i++) o.push(null); else o.push(ch); } return o; });

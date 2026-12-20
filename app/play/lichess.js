@@ -190,8 +190,8 @@
      The check is on the opponent being Lichess's AI; a game against a person never reaches the engine while it runs. */
   const vsComputer = () => { const f = game && game.full; return !!(f && (myColor() === 'w' ? f.black : f.white).aiLevel); };
   /* a friend challenged from this screen, with the box ticked that the friend knows and agrees (the player's own risk with Lichess) */
-  const assisted = () => true;
-  const record = mode => ({ start: 'lichess:' + game.id, fens: game.pos.fens.slice(), moves: game.pos.moves.slice(), mode, color: myColor(), flip: false, result: over() ? game.state.status : null });
+  const assisted = () => vsComputer() || !!(game && game.friend);
+  const record = mode => ({ start: 'lichess:' + game.id, fens: game.pos.fens.slice(), moves: game.pos.moves.slice(), mode, color: myColor(), persp: myColor(), flip: false, result: over() ? game.state.status : null });
   const who = p => { const f = game.full, x = p % 2 ? f.black : f.white; return { name: x.aiLevel ? 'Lichess AI level ' + x.aiLevel : x.name || '?', adamLevel: null }; };
   function coach() {
     if (!window.LearnPlay || !game.pos || over() || !assisted()) return;
