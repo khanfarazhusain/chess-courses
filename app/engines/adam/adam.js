@@ -539,6 +539,18 @@
     const rep0 = opts.opening && !pick.mate && MOT.repMove(opts.opening, fen);
     const repC = rep0 && cands.find(c => c.m.from + c.m.to + (c.m.promotion || '') === rep0.uci);
     if (repC && (!sound || sound.has(rep0.uci))) { pick = repC; pick.rules = pick.rules || []; }
+    /* free material (the player's rule): a pawn or piece that can be taken with no recapture is taken, when the capture
+     * passed the calculation gate and the safety check. A mate, or a move that wins as much or more, still comes first. */
+    let freeTaken = null;
+    if (!pick.mate) {
+      const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+      const gain = c => (c.m.captured ? VAL[c.m.captured] || 0 : 0);
+      const free = c => { if (!gain(c)) return false; const g = new Chess(fen); if (!g.move({ from: c.m.from, to: c.m.to, promotion: c.m.promotion })) return false; return !g.moves({ verbose: true }).some(m => m.to === c.m.to); };
+      const best = cands.filter(c => !c.out && (!sound || sound.has(c.m.from + c.m.to + (c.m.promotion || ''))) && free(c))
+        .sort((p, q) => gain(q) - gain(p) || q.total - p.total)[0];
+      if (best && best !== pick && gain(best) > gain(pick) && !pick.m.promotion) { pick = best; pick.rules = pick.rules || []; freeTaken = best; }
+      else if (best === pick) freeTaken = best;
+    }
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
 
     loop.push({ step: 6, name: 'Calculate to a quiet position, judge in one word', lessons: ['U116', 'U121', 'U131', 'U136', 'U135', 'U132'],
@@ -567,6 +579,7 @@
     if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
     if (repC && pick === repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
     if (devNote) reasons.unshift(devNote);
+    if (freeTaken) reasons.unshift(`free ${({ p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' })[freeTaken.m.captured]}: he cannot take back, so take it`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
     /* the same move told with the app course's routine: G-S-R-A-I-M (M151-M159) or, in the endgame, T-C-P-K-P-M (M184) */

@@ -565,6 +565,7 @@
 
   let shown = '';
   function draw() {
+    if (window.Lichess && Lichess.active) return Lichess.draw();
     if (typeof tab !== 'undefined' && tab !== 'play') return;
     const main = document.getElementById('main');
     const vk = view + (G ? G.start : '');
@@ -573,6 +574,7 @@
       // a move must not move the page: keep the scroll position and the opened details through the redraw
       const y = scrollY, open = [...main.querySelectorAll('.pwhy details')].map(d => d.open), h = main.offsetHeight;
       main.style.minHeight = h + 'px';
+      learnGame();
       main.innerHTML = gameHTML();
       main.querySelectorAll('.pwhy details').forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
       if (window.LearnPlay) LearnPlay.paint();
@@ -581,6 +583,7 @@
       requestAnimationFrame(() => { main.style.minHeight = ''; });
     } else {
       main.innerHTML = setupHTML();
+      main.insertAdjacentHTML('afterbegin', '<button class="btn main wide" data-lichess>🌐 Play a real person online (Lichess)</button>');
       if (!cachedInfo) Engines.info().then(i => { cachedInfo = i; if (view === 'setup') draw(); }).catch(() => {});
     }
   }
@@ -695,7 +698,7 @@
   }
   function cancel() { if (drag && drag.ghost) drag.ghost.remove(); drag = null; paint(); }
 
-  function vPlayTab() { draw(); if (G && view === 'game') think(); }
+  function vPlayTab() { if (window.Lichess && Lichess.active) return Lichess.open(); draw(); if (G && view === 'game') think(); }
   // when the game is loaded and Learn while playing is on, say where the game is
   if (window.LearnPlay && G) LearnPlay.moved();
 
