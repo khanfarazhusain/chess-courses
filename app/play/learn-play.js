@@ -144,7 +144,9 @@
     add('start', `Move ${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${side(me)} to move`,
       `<p>${isAdam ? `<b>Adam</b> (level ${tr.level}) is playing ${side(me)} here. This is the thinking that chose its move.`
         : `<b>${esc(W.name)}</b> plays ${side(me)} here. Adam (level ${tr.level}) thinks about the same position, the way the course teaches, and at the end we compare its choice with the move that was played.`}</p>
-       <p>The explanation follows the course: <b>${esc(CourseExplain.of(r.phase.name).code)}</b> (${esc(CourseExplain.of(r.phase.name).lesson)}), ${esc(CourseExplain.of(r.phase.name).title)}. Press <b>Next</b> to go through it step by step.</p>`);
+       <p>The explanation follows the course: <b>${esc(CourseExplain.of(r.phase.name).code)}</b> (${esc(CourseExplain.of(r.phase.name).lesson)}), ${esc(CourseExplain.of(r.phase.name).title)}. Press <b>Next</b> to go through it step by step.</p>`,
+      // the opponent's move that was just played is shown on the board: the first step starts from the position after it
+      G.mode !== 'cvc' && !G.result && p === G.moves.length - 1 && G.fens[p + 1] ? { fen: G.fens[p + 1], mv: played.slice(0, 4), ar: [[played.slice(0, 2), played.slice(2, 4), 'his']] } : {});
 
     const s1 = L(1);
     add('read', 'Step 1 · What did his move do?', `<p class="lpq">Before anything else: read the opponent's last move.${lessons(s1.lessons)}</p>${li(s1.found.map(f => f.startsWith('THREAT') ? `<b class="lpbad">${esc(f)}</b>` : esc(f)))}`,

@@ -195,10 +195,19 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 /* Phone: Learn while playing is one screen. The board stays at the top, the explanation scrolls under it and the
    play / pause buttons sit at the bottom, so nothing has to be scrolled to follow along. "Off" goes back. */
 @media (max-width:899px){
-  .stack.play:has(>.lp .lpmv){--lpb:min(calc(100vw - 16px),46dvh);--lpt:env(safe-area-inset-top,0px);--lpn:calc(var(--nav-h) + env(safe-area-inset-bottom,0px))}
-  .stack.play:has(>.lp .lpmv)::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--lpt) + var(--lpb) + 12px);background:var(--bg);z-index:7}
-  .stack.play:has(>.lp .lpmv) .pbwrap{position:fixed;top:calc(var(--lpt) + 6px);left:0;right:0;width:var(--lpb);max-width:none;margin:0 auto;z-index:8}
-  .stack.play:has(>.lp .lpmv)>.lp{position:fixed;left:0;right:0;top:calc(var(--lpt) + var(--lpb) + 12px);bottom:calc(var(--lpn) + 60px);margin:0;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;z-index:8;padding:8px 12px;animation:none;transform:none}
+  /* --lpc: one player bar (name and clock) above and one under the board, so the clock stays in sight */
+  .stack.play:has(>.lp .lpmv){--lpc:34px;--lpb:min(calc(100vw - 16px),calc(46dvh - 2 * var(--lpc)));--lpt:env(safe-area-inset-top,0px);--lpn:calc(var(--nav-h) + env(safe-area-inset-bottom,0px))}
+  .stack.play:has(>.lp .lpmv)::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--lpt) + var(--lpb) + 2 * var(--lpc) + 18px);background:var(--bg);z-index:7}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar{position:fixed;left:0;right:0;width:var(--lpb);margin:0 auto;z-index:8;height:var(--lpc);min-height:0;padding:0 8px;border-radius:10px;box-shadow:none;background:var(--surface)}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar:first-child{top:calc(var(--lpt) + 4px)}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbwrap+.pbar{top:calc(var(--lpt) + var(--lpc) + var(--lpb) + 12px)}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar.on{box-shadow:inset 0 0 0 2px var(--accent)}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar .pnm{display:flex;align-items:baseline;gap:6px}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar .pnm b{font-size:13px}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar .pnm small{font-size:11px;white-space:nowrap}
+  .stack.play:has(>.lp .lpmv)>.pgame>.pbar .pclk{padding:4px 7px;font-size:14px}
+  .stack.play:has(>.lp .lpmv) .pbwrap{position:fixed;top:calc(var(--lpt) + var(--lpc) + 8px);left:0;right:0;width:var(--lpb);max-width:none;margin:0 auto;z-index:8}
+  .stack.play:has(>.lp .lpmv)>.lp{position:fixed;left:0;right:0;top:calc(var(--lpt) + var(--lpb) + 2 * var(--lpc) + 18px);bottom:var(--lpn);margin:0;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;z-index:8;padding:8px 12px 0;animation:none;transform:none}
   .stack.play:has(>.lp .lpmv)>.lp>*{flex:none;order:5}
   .lp>.chead{order:0!important;margin-bottom:6px}.lp>.chead h2{font-size:15px}
   .lp>.lpmv{order:1!important}
@@ -206,7 +215,9 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
   .lp>.lpfull{max-height:none;overflow:visible}
   .lp>.lpscrub{order:3!important}
   .lp>.lpgr{order:4!important}
-  .stack.play:has(>.lp .lpmv)>.lp>.lpsn{position:fixed;left:0;right:0;bottom:var(--lpn);height:60px;margin:0;padding:0 10px;gap:10px;align-items:center;background:var(--surface);border-top:1px solid var(--line);z-index:9}
+  /* the step buttons stick to the bottom of the explanation card. Not position:fixed: iPhone Safari clips a fixed
+     element inside a scrolling box, which hid these buttons */
+  .stack.play:has(>.lp .lpmv)>.lp>.lpsn{order:99!important;position:sticky;bottom:0;flex:none;margin:auto -12px 0;height:60px;min-height:60px;padding:0 10px;gap:10px;align-items:center;background:var(--surface);border-top:1px solid var(--line);z-index:9}
   .stack.play:has(>.lp .lpmv)>.lp>.lpsn button{flex:1;max-width:72px;height:44px}
   .stack.play:has(>.lp .lpmv)>.lp>.lpsn .lpplay{flex:1.6;max-width:130px;font-size:20px}
 }
