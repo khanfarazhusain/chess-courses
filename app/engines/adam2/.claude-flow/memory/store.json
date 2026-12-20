@@ -1,0 +1,32 @@
+{
+  "entries": {
+    "cmd-1797790294119": {
+      "key": "cmd-1797790294119",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-20T18:11:34.119Z",
+      "lastAccessed": "2026-12-20T18:11:34.119Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-19T18:11:34.119Z"
+    },
+    "cmd-1797790876534": {
+      "key": "cmd-1797790876534",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-20T18:21:16.534Z",
+      "lastAccessed": "2026-12-20T18:21:16.534Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-19T18:21:16.534Z"
+    },
+    "cmd-1797791161708": {
+      "key": "cmd-1797791161708",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-20T18:26:01.708Z",
+      "lastAccessed": "2026-12-20T18:26:01.708Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-19T18:26:01.708Z"
+    }
+  },
+  "version": "3.0.0"
+}
