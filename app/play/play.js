@@ -98,7 +98,7 @@
   /* ---------- the game ---------- */
   let G = D.game, ch = null;          // G: {eng, s, color, moves:[uci], fens:[...], flip, undos, result, why, rated, oppElo, start}
   if (G) G.reviewing = false;          // a review cut off when the app closed starts again
-  let view = G ? 'game' : 'setup';
+  let view = 'setup';                 // always open on the setup screen; an unfinished game waits behind "Back to your game"
   let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, sure = null;
   const stats = { illegal: 0, engineMoves: 0 };     // read by the tests
 
