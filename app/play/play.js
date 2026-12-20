@@ -563,15 +563,14 @@
     const vk = view + (G ? G.start : '');
     if (vk !== shown) { shown = vk; scrollTo(0, 0); }          // a new screen starts at the top
     if (view === 'game' && G) {
+      // a move must not move the page: keep the scroll position and the opened details through the redraw
+      const y = scrollY, open = [...main.querySelectorAll('.pwhy details')].map(d => d.open), h = main.offsetHeight;
+      main.style.minHeight = h + 'px';
       main.innerHTML = gameHTML();
+      main.querySelectorAll('.pwhy details').forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
       const mv = document.getElementById('pmoves'); if (mv) mv.scrollTop = mv.scrollHeight;
-      // when it is your move, make sure the whole board is in view (not under the header or the tab bar)
-      if (myTurn()) {
-        const b = document.getElementById('pboard').getBoundingClientRect(), top = document.querySelector('.top'), nav = document.querySelector('.tabs');
-        const hb = top ? top.getBoundingClientRect().bottom : 0, nt = nav ? nav.getBoundingClientRect().top : innerHeight;
-        if (b.top < hb + 4) scrollBy(0, b.top - hb - 60);
-        else if (b.bottom > nt - 4 && b.height < nt - hb) scrollBy(0, b.bottom - nt + 8);
-      }
+      scrollTo(scrollX, y);
+      requestAnimationFrame(() => { main.style.minHeight = ''; });
     } else {
       main.innerHTML = setupHTML();
       if (!cachedInfo) Engines.info().then(i => { cachedInfo = i; if (view === 'setup') draw(); }).catch(() => {});

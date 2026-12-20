@@ -183,3 +183,6 @@
 .pval-open{display:block;margin:.6em 0 .2em}
 .popen{display:block;width:100%;margin-top:.3em;padding:.55em;border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit;border:1px solid var(--line,#ccc)}
 .ulink{text-decoration:underline}
+
+/* the board must not shift sideways when the page grows long enough to need a scrollbar */
+html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
