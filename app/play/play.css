@@ -186,3 +186,8 @@
 
 /* the board must not shift sideways when the page grows long enough to need a scrollbar */
 html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
+.pbwrap{position:relative}
+#pbover{position:absolute;inset:0;z-index:4;pointer-events:none}
+#pbover:empty{display:none}
+#pbover .lpboard{width:100%;height:100%;max-width:none;margin:0;pointer-events:none}
+@media (min-width:900px){.stack.play:has(>.lp):has(>.pgame){grid-template-columns:minmax(0,420px) minmax(300px,1fr)}}

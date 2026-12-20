@@ -408,7 +408,7 @@
     return `<div class="stack play">
       <div class="pgame">
         ${barHTML(top, top !== G.color)}
-        <div class="pbwrap"><div class="board tap pboard ${myTurn() && !promo ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
+        <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() && !promo ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
         ${barHTML(bot, bot !== G.color)}
         <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
         ${cvc() ? cvcBtns(over) : `<div class="pbtns">
@@ -575,6 +575,7 @@
       main.style.minHeight = h + 'px';
       main.innerHTML = gameHTML();
       main.querySelectorAll('.pwhy details').forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
+      if (window.LearnPlay) LearnPlay.paint();
       const mv = document.getElementById('pmoves'); if (mv) mv.scrollTop = mv.scrollHeight;
       scrollTo(scrollX, y);
       requestAnimationFrame(() => { main.style.minHeight = ''; });
@@ -657,6 +658,7 @@
   function down(e) {
     const s = e.target.closest && e.target.closest('#pboard [data-sq]');
     if (!s || !myTurn() || promo || (e.button != null && e.button !== 0)) return;
+    if (window.LearnPlay) LearnPlay.touch();
     e.preventDefault();
     const sq = s.dataset.sq, p = ch.get(sq);
     const own = p && p.color === G.color;

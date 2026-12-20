@@ -235,6 +235,7 @@ window.CourseExplain = (function () {
   }
   /* nothing on screen points outside the course: old guide codes become the lesson that teaches them, rule numbers are dropped */
   const ref = h => String(h)
+    .replace(/\s*\(U\d{3} safe move\)/g, '')
     .replace(/\s*\((?:[OMTESKXJ][1-9]\d?)(?:, [+\-−]?\d+)?\)/g, '')
     .replace(/\bJ1\/J2\b/g, 'the judgement terms')
     .replace(/\bU\d{3}[a-z]?\b/g, u => (window.AdamLessons && AdamLessons.MAP[u] ? AdamLessons.link(u) : ''));

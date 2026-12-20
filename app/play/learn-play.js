@@ -20,8 +20,8 @@
  * Settings are saved in localStorage['chesscourse.learnplay.v1'].
  */
 (function () {
-  const KEY = 'chesscourse.learnplay.v2';
-  const DEF = { on: false, detail: 'course', view: 'steps', speed: 1, level: 3, method: 'course', hold: true, marks: true, auto: false, safe: false };
+  const KEY = 'chesscourse.learnplay.v3';
+  const DEF = { on: false, detail: 'course', view: 'steps', speed: 1, level: 3, method: 'course', hold: true, marks: true, auto: true, safe: false };
   let S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -38,11 +38,12 @@
   const T = {};                 // ply -> Adam's think() result with .trace
   const busy = {};              // ply -> waiting for Adam
   let ply = -1, step = 0, live = true, timer = null, playing = false, gameKey = '';
+  let peek = false, seen = -1;   // peek: the player touched the board, show the real position; seen: the last move already played through
   const stepsCache = {};        // ply + detail -> steps
 
   function game(g, w) {
     const k = g ? String(g.start) : '';
-    if (k !== gameKey) { gameKey = k; for (const x in T) delete T[x]; for (const x in busy) delete busy[x]; for (const x in stepsCache) delete stepsCache[x]; ply = -1; step = 0; live = true; stop(); }
+    if (k !== gameKey) { gameKey = k; for (const x in T) delete T[x]; for (const x in busy) delete busy[x]; for (const x in stepsCache) delete stepsCache[x]; ply = -1; step = 0; live = true; seen = -1; peek = false; stop(); }
     G = g; if (w) who = w;
     if (G && ply < 0 && G.moves.length) ply = G.moves.length - 1;
   }
@@ -64,7 +65,11 @@
   }
   function moved() {
     if (!S.on || !G) return;
-    if (live) { const lp = lastPly(); if (lp !== ply) { ply = lp; step = 0; } }
+    const lp = lastPly();
+    // against the computer: wait for its answer, then explain that new move
+    if (G.mode !== 'cvc' && !G.result && lp >= 0 && G.fens[lp].split(' ')[1] === G.color) { if (lp !== seen) { seen = lp; stop(); peek = true; render(); } return; }
+    if (lp !== seen) { seen = lp; live = true; peek = false; ply = lp; step = 0; if (S.auto) playing = true; ensure(ply); render(); if (playing) tick(true); return; }
+    if (live && lp !== ply) { ply = lp; step = 0; }
     ensure(ply); render();
   }
 
@@ -400,7 +405,7 @@
     if (S.view === 'full') {
       body = `<div class="lpfull">${steps.map((s, i) => `<div class="lpst ${i === step ? 'on' : ''} ${s.sub ? 'sub' : ''}" data-lp="go" data-i="${i}"><h3><i>${i + 1}</i>${esc(s.t)}</h3>${i === step || !s.ply ? `<div class="lpb">${s.h}</div>` : ''}</div>`).join('')}</div>`;
     } else body = `<div class="lpst on"><h3><i>${step + 1}</i>${esc(st.t)}</h3><div class="lpb">${st.h}</div></div>`;
-    return head + moveNav + `<div class="lpbw">${boardHTML(st)}</div>${legend}` + stepNav + groupNav + body + opts;
+    return head + moveNav + stepNav + groupNav + body + legend + opts;
   }
   const seg = (k, L) => `<div class="lpseg">${L.map(([v, t]) => `<button data-lp="set" data-k="${k}" data-v="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const tog = (k, t) => `<label class="lptg"><input type="checkbox" data-lp="tog" data-k="${k}" ${S[k] ? 'checked' : ''}><span>${esc(t)}</span></label>`;
@@ -410,7 +415,16 @@
     return m ? m.san : u;
   }
 
+  /* one board only: the step's position, arrows and marks are laid over the game board. It is taken away when the
+     explanation has finished or the player touches the board, so the move is made on the real position. */
+  function paint() {
+    const o = document.getElementById('pbover'); if (!o) return;
+    const s = S.on && !peek && stepsNow(), st = s && s[step];
+    const rest = st && !playing && ply === lastPly() && step === s.length - 1;
+    o.innerHTML = st && !rest ? boardHTML(st) : '';
+  }
   function render() {
+    paint();
     const el = document.getElementById('lp'); if (!el) return;
     const sy = el.querySelector('.lpfull') ? el.querySelector('.lpfull').scrollTop : 0;
     const openOpt = el.querySelector('.lpopt') && el.querySelector('.lpopt').open;
@@ -451,6 +465,7 @@
   function stop() { playing = false; clearTimeout(timer); timer = null; }
 
   function act(a, el) {
+    peek = false;
     if (a === 'off') { S.on = false; save(); stop(); if (window.Play && Play.redraw) Play.redraw(); return; }
     if (a === 's+') { stop(); next(); }
     else if (a === 's-') { stop(); prev(); }
@@ -479,7 +494,7 @@
   document.addEventListener('input', e => {
     const r = e.target.closest && e.target.closest('#lp [data-lp="scrub"]'); if (!r) return;
     stop(); step = +r.value - 1; const lb = r.parentNode.querySelector('b'); if (lb) lb.textContent = r.value;
-    clearTimeout(scrubT); scrubT = setTimeout(render, 60);
+    peek = false; clearTimeout(scrubT); scrubT = setTimeout(render, 60);
   });
   let scrubT = null;
   document.addEventListener('change', e => {
@@ -494,17 +509,16 @@
     else if (e.key === 'ArrowDown' && e.shiftKey) { stop(); live = false; goMove(ply + 1); e.preventDefault(); }
   });
 
-  // a new move arrived and "Autoplay each new move" is on: play its explanation
-  function autoNew() { if (S.on && S.auto && live && !playing) { playing = true; step = 0; tick(true); } }
 
   window.LearnPlay = {
     html, game, got, ensure,
-    moved() { moved(); autoNew(); },
+    moved, paint,
+    touch() { if (!S.on) return; peek = true; stop(); render(); },
     holding, idle,
     get on() { return S.on; }, set on(v) { S.on = !!v; save(); if (!v) stop(); else moved(); },
     settings: () => Object.assign({}, S),
     state: () => ({ ply, step, live, playing, steps: stepsNow() ? stepsNow().length : 0, title: stepsNow() ? stepsNow()[step].t : null, have: Object.keys(T).map(Number) }),
-    go(p, s) { stop(); live = false; ply = p; step = s || 0; ensure(p); render(); },   // for tests
+    go(p, s) { stop(); live = false; peek = false; ply = p; step = s || 0; ensure(p); render(); },   // for tests
     act,
   };
 })();
