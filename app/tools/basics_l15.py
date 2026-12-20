@@ -179,3 +179,6 @@ LESSON = {
 
 # Last slide: takeaway notes, no board.
 LESSON['walk'][-1]['notes'] = LESSON['pts'][-1].split('\n', 1)[1]
+
+from basics_more import add, B15_PTS, B15_WALK  # noqa: E402
+add(LESSON, B15_PTS, B15_WALK)

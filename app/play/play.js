@@ -35,11 +35,6 @@
       def: { level: 3, method: 'engine' },
       opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
-    { id: 'adam2', name: 'Adam 2.0', ic: '🎓', tag: 'Course student · built in · explains every detail',
-      note: 'Adam 2.0 plays the way a student who finished the course would: it follows the lines of the opening you pick and the course takeaways, takes free pieces, and lists every point and every legal move after each move. It has opening, middlegame and endgame parts. It has no measured Elo, so games do not change your rating.',
-      def: { opening: '' },
-      opts: (s, G) => ({ opening: s.opening || '', moves: G.moves.slice() }),
-      level: s => { const o = window.Adam2Book && Adam2Book[s.opening]; return o ? o.name : 'Any opening'; }, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
       def: { mode: 'elo', elo: 1500, skill: 5 },
@@ -87,7 +82,7 @@
 
   /* ---------- saved data ---------- */
   function loadP() {
-    try { const j = JSON.parse(localStorage.getItem(PKEY)); if (j && j.v === 1) return Object.assign({ set: {}, game: null, hist: [] }, j); } catch (e) { /* start fresh */ }
+    try { const j = JSON.parse(String(localStorage.getItem(PKEY)).replace(/"adam2"/g, '"adam"')); /* Adam 2.0 was removed */ if (j && j.v === 1) return Object.assign({ set: {}, game: null, hist: [] }, j); } catch (e) { /* start fresh */ }
     return { v: 1, set: {}, game: null, hist: [] };
   }
   let D = loadP();
@@ -277,7 +272,7 @@
       if (!uci) { engErr = `${eng.name} gave no legal move (${r.bestmove || 'none'}).`; draw(); return; }
     }
     stats.engineMoves++;
-    G.why2 = r.reasons ? { san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine, points: !!r.points } : null;
+    G.why2 = r.reasons ? { san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
     if (cvc() && G.speed === 'next' && pl.eng !== 'adam') {
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
@@ -450,13 +445,17 @@
   }
   // Adam explains its last move: the room it is in, the reasons, and the eight steps of the move loop
   const lk = h => window.AdamLessons ? AdamLessons.link(h) : h;
+  function courseHTML(w) {
+    if (!window.CourseExplain) return '';
+    const ph = CourseExplain.of(w.phase.name), f = CourseExplain.found(w);
+    return `<details class="ploop" open><summary>The course way: ${ph.code} ${lk(ph.lesson)}</summary><ol>${ph.steps.map(st => `<li><b>${escp(st.name)}</b> <small>${lk(st.lesson)}</small><br>${(f[st.key] || ['nothing special in this step']).map(x => lk(escp(x))).join('<br>')}</li>`).join('')}</ol></details>`;
+  }
   function whyHTML() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(x => /^adam/.test(x)) : /^adam/.test(G.eng))) return '';
-    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · Adam would play ${escp(w.adam)}` : `Why ${w.points ? 'Adam 2.0' : 'Adam'} played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
+    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · Adam would play ${escp(w.adam)}` : `Why Adam played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
-      ${w.routine ? `<details class="ploop" open><summary>The course routine: ${w.routine.code} ${lk(w.routine.lesson)}</summary><ol>${w.routine.steps.map(st => `<li><b>${escp(st.k)}</b> <small>${lk(st.lesson)}</small><br>${st.found.map(f => lk(escp(f))).join('<br>')}</li>`).join('')}</ol></details>` : ''}
-      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). Adam's verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p>
-      <details class="ploop"><summary>${w.points ? 'Show every detail' : 'Show the move loop'}</summary><ol>${w.loop.map(st => `<li><b>${escp(st.name)}</b> <small class="muted">${lk(escp(st.lessons.join(' · ')))}</small><br>${st.found.map(f => lk(escp(f))).join('<br>')}</li>`).join('')}</ol></details></section>`;
+      ${courseHTML(w)}
+      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). Adam's verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p></section>`;
   }
   // after the game: Adam names the step of the move loop that was skipped (U234: one conclusion)
   function reviewHTML() {
@@ -479,10 +478,7 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (id === 'adam2') {
-      h += `<label class="pval-open"><span><b>Opening</b></span><select class="popen" data-popen><option value="">Any opening</option>${['Openings', 'Opening Systems', 'Gambits'].map(t => `<optgroup label="${t}">${Object.entries(window.Adam2Book || {}).filter(([, r]) => r.kind === t).map(([k, r]) => `<option value="${k}" ${s.opening === k ? 'selected' : ''}>${escp(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-        <p class="muted small">Adam 2.0 plays this opening for as long as the position allows.</p>`;
-    } else if (id === 'adam') {
+    if (id === 'adam') {
       h += `<div class="seg four">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How Adam calculates</b></p>
         <div class="seg two">${[['engine', 'Deep (strongest)'], ['course', 'Course method']].map(([m, t]) => `<button class="${(s.method || 'engine') === m ? 'on' : ''}" data-pmethod="${m}">${t}</button>`).join('')}</div>

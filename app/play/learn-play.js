@@ -129,28 +129,28 @@
     ];
     const whyOf = q => { const w = WHY.find(([re]) => re.test(q)); return w ? `<p class="lpwhy">💡 ${esc(w[1])}</p>` : ''; };
     const addChecks = (key, g, prefix) => {
+      const k = key === 2 ? 'loose' : key === 3 ? 'targets' : undefined;
       if (det === 'summary') return;
       const list = CK[key] || [];
       list.forEach((c, i) => add(g, `${prefix}.${i + 1} · ${c.q}`, `<p class="lpq">Question ${i + 1} of ${list.length}${lessons(c.lessons)}</p>${ans(c)}${whyOf(c.q)}${c.table ? pieceTbl(c.table) : ''}`,
-        { sq: c.sq, ar: c.ar, sub: true, fen: c.fen === 'after' && pickAfter ? pickAfter.fen : fen, mv: c.fen === 'after' && pickAfter ? pickAfter.uci : prev }));
+        { k, sq: c.sq, ar: c.ar, sub: true, fen: c.fen === 'after' && pickAfter ? pickAfter.fen : fen, mv: c.fen === 'after' && pickAfter ? pickAfter.uci : prev }));
     };
 
     add('start', `Move ${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${side(me)} to move`,
       `<p>${isAdam ? `<b>Adam</b> (level ${tr.level}) is playing ${side(me)} here. This is the thinking that chose its move.`
         : `<b>${esc(W.name)}</b> plays ${side(me)} here. Adam (level ${tr.level}) thinks about the same position, the way the course teaches, and at the end we compare its choice with the move that was played.`}</p>
-       <p>Every move Adam runs the <b>move loop</b> (8 steps, in this order), finds the <b>room</b> (opening, middlegame or endgame) and runs every <b>rule of that room</b>. Press <b>Next</b> to follow it.</p>`);
+       <p>The explanation follows the course: <b>${esc(CourseExplain.of(r.phase.name).code)}</b> (${esc(CourseExplain.of(r.phase.name).lesson)}), ${esc(CourseExplain.of(r.phase.name).title)}. Press <b>Next</b> to go through it step by step.</p>`);
 
     const s1 = L(1);
-    if (r.routine) add('read', `The course routine: ${r.routine.code}`, `<p class="lpq">${esc(r.routine.lesson)}</p>${li(r.routine.steps.map(st => `<b>${esc(st.k)}</b> <small>${esc(st.lesson)}</small> ${st.found.map(esc).join('; ')}`))}`);
     add('read', 'Step 1 · What did his move do?', `<p class="lpq">Before anything else: read the opponent's last move.${lessons(s1.lessons)}</p>${li(s1.found.map(f => f.startsWith('THREAT') ? `<b class="lpbad">${esc(f)}</b>` : esc(f)))}`,
       { sq: s1.marks.sq, ar: s1.marks.ar });
     addChecks(1, 'read', 'Step 1');
     const s2 = L(2), tbl = (rows, cls) => rows.length ? `<table class="lpt ${cls}"><tr><th>Piece</th><th>Attackers</th><th>Defenders</th><th>Loses</th></tr>${rows.map(x => `<tr><td>${esc(PN[x.piece])} ${x.sq}</td><td>${x.attackers}</td><td>${x.defenders}</td><td>${x.loss ? (x.loss / 100).toFixed(1) : '–'}</td></tr>`).join('')}</table>` : '<p class="muted small">none</p>';
     add('read', 'Step 2 · Loose pieces, both sides', `<p class="lpq">Which pieces hang? A pinned piece does not count as a defender.${lessons(s2.lessons)}</p>
-      <p class="small">${esc(s2.found[0] || '')}</p><b class="small">Mine</b>${tbl(s2.looseMe || [], 'mine')}<b class="small">His</b>${tbl(s2.looseHim || [], 'his')}`, { sq: s2.marks.sq });
+      <p class="small">${esc(s2.found[0] || '')}</p><b class="small">Mine</b>${tbl(s2.looseMe || [], 'mine')}<b class="small">His</b>${tbl(s2.looseHim || [], 'his')}`, { k: 'loose', sq: s2.marks.sq });
     addChecks(2, 'read', 'Step 2');
     const s3 = L(3);
-    add('read', 'Step 3 · Targets', `<p class="lpq">Targets before moves: his king zone, his loose and pinned pieces, his weak pawns.${lessons(s3.lessons)}</p>${li(s3.found.map(esc))}`, { sq: s3.marks.sq });
+    add('read', 'Step 3 · Targets', `<p class="lpq">Targets before moves: his king zone, his loose and pinned pieces, his weak pawns.${lessons(s3.lessons)}</p>${li(s3.found.map(esc))}`, { k: 'targets', sq: s3.marks.sq });
     addChecks(3, 'read', 'Step 3');
 
     const ph = r.phase, d = ph.detail || { tests: [] };
@@ -280,8 +280,22 @@
     // the move on the board
     const after = fenAfter(fen, [played])[0];
     if (after) add('play', `Played: ${after.san}`, `<p><b>${esc(W.name)}</b> played <b>${esc(after.san)}</b>.</p>`, { fen: after.fen, mv: after.uci });
-    stepsCache[ck] = steps;
-    return steps;
+    stepsCache[ck] = courseOrder(steps, r);
+    return stepsCache[ck];
+  }
+
+  /* ---------- the same thinking, in the order the course teaches it (play/course-explain.js) ---------- */
+  function courseOrder(steps, r) {
+    const ph = CourseExplain.of(r.phase.name), found = CourseExplain.found(r);
+    const keyOf = s => CourseExplain.key(r.phase.name, s.k || s.g);
+    const out = steps.filter(s => s.g === 'start');
+    ph.steps.forEach((cs, i) => {
+      const mine = steps.filter(s => s.g !== 'start' && keyOf(s) === cs.key), first = mine[0] || { fen: r.trace.fen, mv: '', sq: [], ar: [] };
+      out.push({ g: 'c-' + cs.key, t: `${i + 1}. ${cs.name}`, fen: first.fen, mv: first.mv, sq: first.sq, ar: first.ar,
+        h: window.AdamLessons ? AdamLessons.link(`<p class="lpq">The course teaches (${esc(cs.lesson)}):</p>${li(cs.lines.map(esc))}<p class="small"><b>What Adam found here</b></p>${found[cs.key] ? li(found[cs.key].map(esc)) : '<p class="muted small">nothing special in this step</p>'}`) : li(cs.lines.map(esc)) });
+      mine.forEach(s => out.push(Object.assign(s, { g: 'c-' + cs.key, t: s.t.replace(/^Step \d+(\.\d+)? · /, '') })));
+    });
+    return out.concat(steps.filter(s => s.g !== 'start' && !ph.steps.some(cs => cs.key === keyOf(s))));
   }
 
   /* ---------- the board with marks ---------- */
@@ -313,8 +327,8 @@
   }
 
   /* ---------- the card ---------- */
-  const GROUPS = [['start', '▶', 'Start'], ['read', '👁', 'Read 1-3'], ['room', '🚪', 'Room'], ['rules', '📜', 'Rule sets'], ['plan', '🗺', 'Plan'], ['cands', '🎯', 'Candidates'], ['spice', '🌶', 'Spices'],
-    ['calc', '🧮', 'Calculate'], ['gate', '🚧', 'Gate'], ['rules2', '⚖', 'Rules fired'], ['choose', '🏁', 'Ranking'], ['safety', '🛡', 'Safety'], ['play', '♟', 'Play']];
+  const ICON = { guard: '🛡', strike: '⚔', read: '👁', aim: '🎯', improve: '♞', move: '♟', tactics: '⚔', count: '🔢', passers: '♙', king: '♔', pieces: '♜', safety: '🛡', centre: '🏰', force: '⚔', choose: '♞' };
+  const groupsFor = r => [['start', '▶', 'Start']].concat(CourseExplain.of(r.phase.name).steps.map(s => ['c-' + s.key, ICON[s.key] || '•', s.name.split(/[:,]/)[0]]));
   function html() {
     if (!S.on) return '';
     return `<section class="card lp" id="lp">${inner()}</section>`;
@@ -334,7 +348,7 @@
     if (r.error) return head + moveNav + `<p class="perr">Adam could not explain this move: ${esc(r.error)}</p>`;
     if (!r.trace) return head + moveNav + '<p class="muted small">No thinking for this move (the game was over).</p>';
     const steps = build(ply); if (step >= steps.length) step = steps.length - 1; if (step < 0) step = 0;
-    const st = steps[step], gi = GROUPS.findIndex(g => g[0] === st.g);
+    const st = steps[step], GROUPS = groupsFor(r);
     const groupNav = `<div class="lpgr" role="tablist">${GROUPS.filter(g => steps.some(s => s.g === g[0])).map(g => `<button data-lp="g" data-g="${g[0]}" class="${g[0] === st.g ? 'on' : ''}" title="${esc(g[2])}">${g[1]}<small>${esc(g[2])}</small></button>`).join('')}</div>`;
     const stepNav = `<div class="lpsn">
       <button data-lp="s0" aria-label="First step" ${step === 0 ? 'disabled' : ''}>⏮</button>
@@ -356,7 +370,6 @@
     if (S.view === 'full') {
       body = `<div class="lpfull">${steps.map((s, i) => `<div class="lpst ${i === step ? 'on' : ''} ${s.sub ? 'sub' : ''}" data-lp="go" data-i="${i}"><h3><i>${i + 1}</i>${esc(s.t)}</h3>${i === step || !s.ply ? `<div class="lpb">${s.h}</div>` : ''}</div>`).join('')}</div>`;
     } else body = `<div class="lpst on"><h3><i>${step + 1}</i>${esc(st.t)}</h3><div class="lpb">${st.h}</div></div>`;
-    void gi;
     return head + moveNav + `<div class="lpbw">${boardHTML(st)}</div>${legend}` + stepNav + groupNav + body + opts;
   }
   const seg = (k, L) => `<div class="lpseg">${L.map(([v, t]) => `<button data-lp="set" data-k="${k}" data-v="${v}" class="${String(S[k]) === String(v) ? 'on' : ''}">${t}</button>`).join('')}</div>`;
