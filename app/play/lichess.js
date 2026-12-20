@@ -12,10 +12,10 @@
   const load = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.getItem(k)) || {}); } catch (e) { return d; } };
   const store = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) { /* storage full */ } };
   let T = load(TOK, {});
-  const CF = load(CFK, { tc: '10+5', rated: false, ai: 3, friend: '', learn: true });
+  const CF = load(CFK, { tc: '10+5', rated: false, ai: 3, friend: '', learn: true, friendOK: false });
   const token = () => (T.tok && T.exp > Date.now() ? T.tok : null);
 
-  let active = false, me = null, msg = '', waiting = null, events = null, seek = null, game = null, challenges = [], ongoing = [], clock = null;
+  let pendingFriend = false, active = false, me = null, msg = '', waiting = null, events = null, seek = null, game = null, challenges = [], ongoing = [], clock = null;
   const onPage = () => active && location.hash.replace('#', '').split('/')[0] === 'play';
 
   /* ---------- login ---------- */
@@ -83,7 +83,7 @@
     if (events || !token()) return;
     const ac = events = new AbortController();
     stream('/api/stream/event', ev => {
-      if (ev.type === 'gameStart') { if (seek) { seek.abort(); seek = null; } waiting = null; const id = ev.game.gameId || ev.game.id; if (!game || (game.id !== id && (!game.state || over()))) { active = true; join(id); } }
+      if (ev.type === 'gameStart') { if (seek) { seek.abort(); seek = null; } pendingFriend = !!(waiting && waiting.user && waiting.agreed); waiting = null; const id = ev.game.gameId || ev.game.id; if (!game || (game.id !== id && (!game.state || over()))) { active = true; join(id); } }
       else if (ev.type === 'challenge') { const c = ev.challenge; if (c.challenger && me && c.challenger.id !== me.id && !challenges.some(x => x.id === c.id)) { challenges.push(c); draw(); } }
       else if (ev.type === 'challengeCanceled' || ev.type === 'challengeDeclined') { challenges = challenges.filter(x => x.id !== ev.challenge.id); if (waiting && waiting.id === ev.challenge.id) { waiting = null; msg = ev.type === 'challengeDeclined' ? 'The challenge was declined.' : 'The challenge was cancelled.'; } draw(); }
     }, { signal: ac.signal }).catch(fail).then(() => { if (events === ac) { events = null; if (!ac.signal.aborted) setTimeout(startEvents, 5000); } });
@@ -116,7 +116,7 @@
     startEvents();
     try {
       const j = await (await post('/api/challenge/' + encodeURIComponent(user), Object.assign({ rated: CF.rated }, clockParams()))).json(), c = j.challenge || j;
-      waiting = { id: c.id, label: `Challenge sent to ${user}. Waiting for an answer…`, url: c.url }; msg = ''; draw();
+      waiting = { id: c.id, user, agreed: CF.friendOK, label: `Challenge sent to ${user}. Waiting for an answer…`, url: c.url }; msg = ''; draw();
     } catch (e) { fail(e); }
   }
   async function playComputer() {
@@ -131,8 +131,8 @@
   /* ---------- the game ---------- */
   function join(id) {
     if (game && game.ac) game.ac.abort();
-    const g = game = { id, ac: new AbortController(), full: null, state: null, at: Date.now(), sel: null, promo: null, sending: false, learning: false, pos: null };
-    waiting = null; msg = '';
+    const g = game = { friend: pendingFriend, id, ac: new AbortController(), full: null, state: null, at: Date.now(), sel: null, promo: null, sending: false, learning: false, pos: null };
+    pendingFriend = false; waiting = null; msg = '';
     if (window.LearnPlay) LearnPlay.game(null);
     draw();
     stream('/api/board/game/stream/' + id, ev => {
@@ -189,10 +189,12 @@
   /* ---------- the Lichess computer only: explanation of each move as it is played, and Adam's move on your turn ----------
      The check is on the opponent being Lichess's AI; a game against a person never reaches the engine while it runs. */
   const vsComputer = () => { const f = game && game.full; return !!(f && (myColor() === 'w' ? f.black : f.white).aiLevel); };
+  /* a friend challenged from this screen, with the box ticked that the friend knows and agrees (the player's own risk with Lichess) */
+  const assisted = () => vsComputer() || !!(game && game.friend);
   const record = mode => ({ start: 'lichess:' + game.id, fens: game.pos.fens.slice(), moves: game.pos.moves.slice(), mode, color: myColor(), flip: false, result: over() ? game.state.status : null });
   const who = p => { const f = game.full, x = p % 2 ? f.black : f.white; return { name: x.aiLevel ? 'Lichess AI level ' + x.aiLevel : x.name || '?', adamLevel: null }; };
   function coach() {
-    if (!window.LearnPlay || !game.pos || over() || !vsComputer()) return;
+    if (!window.LearnPlay || !game.pos || over() || !assisted()) return;
     if (!CF.learn) { game.learning = false; game.hint = null; return; }
     game.learning = true;
     LearnPlay.game(record('human'), who);
@@ -266,7 +268,7 @@
     const t = times();
     return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b><small>${p.rating ? 'Elo ' + p.rating : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span></div>`;
   }
-  const learnToggle = () => `<label class="tgl ptgl plt"><span><b>🎓 Learn while playing</b><small>Against the Lichess computer: live, with Adam's move on your turn. Against a real person: after the game, because help during it is against Lichess's fair play rules.</small></span>
+  const learnToggle = () => `<label class="tgl ptgl plt"><span><b>🎓 Learn while playing</b><small>Against the Lichess computer: live, with Adam's move on your turn. Against a friend: live only if you tick the box under "Play a friend". Against anyone else: after the game.</small></span>
     <input type="checkbox" data-llearn ${CF.learn ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
   function gameHTML() {
     if (!game.full || !game.pos) return `<div class="stack"><section class="card"><p class="muted">Opening the game…</p><button class="btn ghost" data-l="lobby">Back</button></section></div>`;
@@ -285,7 +287,7 @@
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
       ${over() ? '' : learnToggle()}
       </div>
-      ${game.learning && window.LearnPlay && (over() || vsComputer()) ? (over() ? LearnPlay.html() : LearnPlay.html().replace('</div>', '</div>' + hintHTML())) : ''}
+      ${game.learning && window.LearnPlay && (over() || assisted()) ? (over() ? LearnPlay.html() : LearnPlay.html().replace('</div>', '</div>' + hintHTML())) : ''}
       <section class="card"><div class="chead"><h2>📝 Moves</h2></div><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></section>
     </div>`;
   }
@@ -304,12 +306,12 @@
       <div class="seg two">${[[false, 'Casual'], [true, 'Rated']].map(([v, t]) => `<button class="${CF.rated === v ? 'on' : ''}" data-lrated="${v}">${t}</button>`).join('')}</div>
       ${learnToggle()}
       <button class="btn main wide" data-l="seek">Find an opponent</button>
-      <p class="small"><b>Play a friend</b></p><input data-lfriend placeholder="Friend's Lichess username" value="${esc(CF.friend)}" autocomplete="off"><button class="btn ghost wide" data-l="friend">Send challenge</button>
+      <p class="small"><b>Play a friend</b></p><input data-lfriend placeholder="Friend's Lichess username" value="${esc(CF.friend)}" autocomplete="off"><label class="tgl ptgl"><span><b>My friend knows and agrees</b><small>Adam then helps me live in this game. Lichess's fair play rules can close an account for this: it is my own risk. Never tick it for someone who does not know.</small></span><input type="checkbox" data-lfok ${CF.friendOK ? 'checked' : ''}><i aria-hidden="true"></i></label><button class="btn ghost wide" data-l="friend">Send challenge</button>
       <p class="small"><b>Or the Lichess computer</b></p><div class="seg four">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button class="${CF.ai === n ? 'on' : ''}" data-lai="${n}">${n}</button>`).join('')}</div><button class="btn ghost wide" data-l="ai">Play computer level ${CF.ai}</button>
     </section></div>`;
   }
   document.addEventListener('learnplay:render', () => {
-    if (!onPage() || !game || !game.hint || over() || !vsComputer()) return;
+    if (!onPage() || !game || !game.hint || over() || !assisted()) return;
     const head = document.querySelector('#lp .chead');
     if (head && !document.querySelector('#lp .lhint')) head.insertAdjacentHTML('afterend', hintHTML());
   });
@@ -358,7 +360,8 @@
     else if (a === 'drawno') act('draw/no');
   });
   document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-lfriend]')) { CF.friend = e.target.value; store(CFK, CF); } });
-  document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-llearn]')) { CF.learn = e.target.checked; store(CFK, CF); if (game && game.full) { coach(); draw(); } } });
+  document.addEventListener('change', e => {
+    if (e.target.matches && e.target.matches('[data-lfok]')) { CF.friendOK = e.target.checked; store(CFK, CF); } if (e.target.matches && e.target.matches('[data-llearn]')) { CF.learn = e.target.checked; store(CFK, CF); if (game && game.full) { coach(); draw(); } } });
 
   window.Lichess = { get active() { return active; }, open, close, draw, state: () => ({ active, game, waiting, msg }) };
   comeBack();
