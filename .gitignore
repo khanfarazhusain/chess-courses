@@ -1,1 +1,3 @@
 app/engines/adam/tools/.judgment-cache.json
+.claude-flow/
+.swarm/

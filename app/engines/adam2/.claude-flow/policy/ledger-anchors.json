@@ -1,5 +1,0 @@
-{"version":1,"entries":[
-{"seq":0,"length":1,"headHash":"sha256:ad4218ef8143ed744311e348d19e88764d5b10f9e39743799b936ff631abac02","prevAnchorHash":null,"ts":1797790294098,"event":"append","hash":"4d8f09940e9292ed0640f15bb7a2800585229aae6bfaa7cdce3fbb6a5d5cc6d4"},
-{"seq":1,"length":2,"headHash":"sha256:12f3f13e03140519d0ceda6ac9727eb35c17c3d536bae5be005a3e5c7280081d","prevAnchorHash":"4d8f09940e9292ed0640f15bb7a2800585229aae6bfaa7cdce3fbb6a5d5cc6d4","ts":1797790876507,"event":"append","hash":"97c048f3a7b74271ec5fe5dff140dff3366335cfdbe450f2eb8439cb55fb5a43"},
-{"seq":2,"length":3,"headHash":"sha256:cb9c59fbe7cf5b4dac1074a03603a722636c835ea946213c04b68b11f2b3d155","prevAnchorHash":"97c048f3a7b74271ec5fe5dff140dff3366335cfdbe450f2eb8439cb55fb5a43","ts":1797791161687,"event":"append","hash":"b3c3a3e94a3856ca611348a71a86484fc0489644a20a6bc9c8d2d9be8cbe5dc8"}
-]}
