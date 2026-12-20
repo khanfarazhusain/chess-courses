@@ -191,3 +191,22 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 #pbover:empty{display:none}
 #pbover .lpboard{width:100%;height:100%;max-width:none;margin:0;pointer-events:none}
 @media (min-width:900px){.stack.play:has(>.lp):has(>.pgame){grid-template-columns:minmax(0,420px) minmax(300px,1fr)}}
+
+/* Phone: Learn while playing is one screen. The board stays at the top, the explanation scrolls under it and the
+   play / pause buttons sit at the bottom, so nothing has to be scrolled to follow along. "Off" goes back. */
+@media (max-width:899px){
+  .stack.play:has(>.lp .lpmv){--lpb:min(calc(100vw - 16px),46dvh);--lpt:env(safe-area-inset-top,0px);--lpn:calc(var(--nav-h) + env(safe-area-inset-bottom,0px))}
+  .stack.play:has(>.lp .lpmv)::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--lpt) + var(--lpb) + 12px);background:var(--bg);z-index:7}
+  .stack.play:has(>.lp .lpmv) .pbwrap{position:fixed;top:calc(var(--lpt) + 6px);left:0;right:0;width:var(--lpb);max-width:none;margin:0 auto;z-index:8}
+  .stack.play:has(>.lp .lpmv)>.lp{position:fixed;left:0;right:0;top:calc(var(--lpt) + var(--lpb) + 12px);bottom:calc(var(--lpn) + 60px);margin:0;border-radius:18px 18px 0 0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;z-index:8;padding:8px 12px;animation:none;transform:none}
+  .stack.play:has(>.lp .lpmv)>.lp>*{flex:none;order:5}
+  .lp>.chead{order:0!important;margin-bottom:6px}.lp>.chead h2{font-size:15px}
+  .lp>.lpmv{order:1!important}
+  .lp>.lpst,.lp>.lpfull,.lp>.lpwait{order:2!important;margin-top:8px}
+  .lp>.lpfull{max-height:none;overflow:visible}
+  .lp>.lpscrub{order:3!important}
+  .lp>.lpgr{order:4!important}
+  .stack.play:has(>.lp .lpmv)>.lp>.lpsn{position:fixed;left:0;right:0;bottom:var(--lpn);height:60px;margin:0;padding:0 10px;gap:10px;align-items:center;background:var(--surface);border-top:1px solid var(--line);z-index:9}
+  .stack.play:has(>.lp .lpmv)>.lp>.lpsn button{flex:1;max-width:72px;height:44px}
+  .stack.play:has(>.lp .lpmv)>.lp>.lpsn .lpplay{flex:1.6;max-width:130px;font-size:20px}
+}
