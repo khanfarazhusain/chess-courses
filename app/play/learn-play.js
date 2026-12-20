@@ -68,6 +68,8 @@
     const lp = lastPly();
     // against the computer: wait for its answer, then explain that new move
     if (G.mode !== 'cvc' && !G.result && lp >= 0 && G.fens[lp].split(' ')[1] === G.color) { if (lp !== seen) { seen = lp; stop(); peek = true; render(); } return; }
+    // a live game (Lichess): the real board stays clean, with his move on it; arrows come only when a step button is pressed
+    if (G.hold && !G.result && lp >= 0) { if (lp !== seen) { seen = lp; live = true; peek = true; playing = false; stop(); ply = lp; step = 0; ensure(ply); } render(); return; }
     if (lp !== seen) { seen = lp; live = true; peek = false; ply = lp; step = 0; if (S.auto) playing = true; ensure(ply); render(); if (playing) tick(true); return; }
     if (live && lp !== ply) { ply = lp; step = 0; }
     ensure(ply); render();
@@ -468,7 +470,8 @@
   function stop() { playing = false; clearTimeout(timer); timer = null; }
 
   function act(a, el) {
-    peek = false;
+    const wasPeek = peek; peek = false;
+    if (wasPeek && a === 's+' && G && G.hold) { stop(); render(); return; }   // first press only brings the explanation board back
     if (a === 'off') { S.on = false; save(); stop(); if (window.Play && Play.redraw) Play.redraw(); return; }
     if (a === 's+') { stop(); next(); }
     else if (a === 's-') { stop(); prev(); }
