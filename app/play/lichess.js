@@ -255,7 +255,7 @@
       if (last.slice(2, 4) === sq) cls.push('hto');
       if (game.sel === sq) cls.push('sel');
       const hint = game.hint && game.hint.uci;
-      if (hint && !game.sel && (hint.slice(0, 2) === sq || hint.slice(2, 4) === sq)) cls.push('lsug');
+      if (hint && !game.sel && (hint.slice(0, 2) === sq || hint.slice(2, 4) === sq)) cls.push('lsqhint');
       if (tg.includes(sq)) cls.push(p ? 'tcap' : 'tdot');
       const co = (f === 0 ? `<em class="rk">${rank}</em>` : '') + (r === 7 ? `<em class="fl">${file}</em>` : '');
       h += `<button class="${cls.join(' ')}" data-lsq="${sq}" aria-label="${sq}">${co}${p ? `<span class="pc ${p.color} p-${p.type.toUpperCase()}" aria-hidden="true"></span>` : ''}</button>`;
