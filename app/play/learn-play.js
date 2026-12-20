@@ -429,6 +429,7 @@
     const sy = el.querySelector('.lpfull') ? el.querySelector('.lpfull').scrollTop : 0;
     const openOpt = el.querySelector('.lpopt') && el.querySelector('.lpopt').open;
     el.innerHTML = inner();
+    document.dispatchEvent(new Event('learnplay:render'));
     if (openOpt) { const o = el.querySelector('.lpopt'); if (o) o.open = true; }
     const f = el.querySelector('.lpfull'); if (f) { f.scrollTop = sy; const on = f.querySelector('.lpst.on'); if (on && (on.offsetTop < f.scrollTop || on.offsetTop > f.scrollTop + f.clientHeight - 40)) f.scrollTop = on.offsetTop - 8; }
   }
