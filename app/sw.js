@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v278';
+const C = 'chess-course-v294';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -8,11 +8,13 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'practice/practice.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json', 'practice/tactics.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
   'study/study.js', 'study/study.css', 'study/data/meta.json', 'engines/adam/adam-core.js', 'engines/adam/adam-motifs.js',
-  'play/play.js', 'play/play.css', 'play/learn-play.js', 'play/lichess.js', 'play/course-explain.js',
+  'play/play.js', 'play/play.css', 'play/coach.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',
   // Adam, the built-in rule-based engine and coach (no download)
-  'engines/adam/adam-engine.js', 'engines/adam/adam-lessons.js', 'engines/adam/adam-worker.js', 'engines/adam/adam-core.js', 'engines/adam/adam-rules.js', 'engines/adam/adam-book.js', 'engines/adam/adam-motifs.js', 'engines/adam/adam-search.js', 'engines/adam/adam-weights.js', 'engines/adam/adam-judgment.js', 'engines/adam/adam.js', 'board/board.js', 'board/board.css',
+  'engines/adam/adam-engine.js', 'engines/adam/adam-lessons.js', 'engines/adam/adam-worker.js', 'engines/adam/adam-core.js', 'engines/adam/adam-rules.js', 'engines/adam/adam-book.js', 'engines/adam/adam-motifs.js', 'engines/adam/adam-search.js', 'engines/adam/adam-weights.js', 'engines/adam/adam-judgment.js', 'engines/adam/adam.js',
+  'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',
+  'board/board.js', 'board/board.css',
   // board pieces: every 2D style and the 3D pieces
   ...['classic', 'heavy', 'flat', 'royal', 'glass'].flatMap(s => ['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/${s}/${c}${t}.svg`))),
   ...['w', 'b'].flatMap(c => [...'KQRBNP'].map(t => `board/pieces/3d/${c}${t}.webp`)),

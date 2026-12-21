@@ -7,7 +7,7 @@
  * The engines run in their own Web Workers (engines/engines.js), so the screen never freezes while they think.
  *
  * Two modes: you vs computer, and computer vs computer (pick the engine and strength of each side and watch,
- * with pause, one move at a time, speed and a new game). "Learn while playing" (play/learn-play.js) shows Adam's
+ * with pause, one move at a time, speed and a new game). "Play with coach" (play/coach.js) shows Adam's
  * thinking for every move, step by step, on its own board.
  *
  * Saved on the phone in localStorage['chesscourse.play.v1']:
@@ -77,12 +77,16 @@
     const me = clamp(myElo(), 1000, 2500), eng = s.elo;
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
+  // Adam 2.0: its own copy of the engine (engines/adam2/), same settings as Adam
+  ENG.splice(1, 0, Object.assign({}, ENG[0], { id: 'adam2', name: 'Adam 2.0', tag: 'Copy of Adam · built in · its own rules can change',
+    note: 'A separate copy of Adam. Today it plays by the same rules; changes made to Adam 2.0 do not touch Adam. Level = how far it calculates. It has no measured Elo, so games do not change your rating.' }));
+  const isAdam = id => id === 'adam' || id === 'adam2';
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
 
   /* ---------- saved data ---------- */
   function loadP() {
-    try { const j = JSON.parse(String(localStorage.getItem(PKEY)).replace(/"adam2"/g, '"adam"')); /* Adam 2.0 was removed */ if (j && j.v === 1) return Object.assign({ set: {}, game: null, hist: [] }, j); } catch (e) { /* start fresh */ }
+    try { const j = JSON.parse(localStorage.getItem(PKEY)); if (j && j.v === 1) return Object.assign({ set: {}, game: null, hist: [] }, j); } catch (e) { /* start fresh */ }
     return { v: 1, set: {}, game: null, hist: [] };
   }
   let D = loadP();
@@ -115,10 +119,14 @@
   // who plays colour c: {eng, s} for an engine, null for you
   const player = c => (cvc() ? G.sides[c] : c === G.color ? null : { eng: G.eng, s: G.s });
   const pname = c => { const pl = player(c); return pl ? `${E(pl.eng).name} (${E(pl.eng).level(pl.s)})` : 'You'; };
-  // for Learn while playing: who made move number ply, and Adam's level when Adam made it
-  const whoPly = p => { const c = p % 2 ? 'b' : 'w', pl = player(c); return { name: pl ? E(pl.eng).name : 'You', adamLevel: pl && pl.eng === 'adam' ? pl.s.level : null, adamMethod: pl && pl.eng === 'adam' ? (pl.s.method || 'engine') : null }; };
-  const learnGame = () => { if (window.LearnPlay) LearnPlay.game(G, whoPly); };
-  learnGame();
+  const hasAdam2 = () => !!G && ['w', 'b'].some(c => (player(c) || {}).eng === 'adam2');
+  const coachOn = () => !!(window.Coach && Coach.on && G && !cvc());          // Play with coach: you against an engine
+  function coachUpdate() {
+    if (!window.Coach) return;
+    if (!coachOn() || view !== 'game') { Coach.controls = null; Coach.update(null); return; }
+    Coach.controls = () => `<div class="pbtns">${humanBtns(!!G.result)}</div>`;
+    Coach.update({ key: 'play:' + G.start, fens: G.fens.slice(), moves: G.moves.slice(), me: G.color, source: 'engine', over: !!G.result, clock: !!G.clock, flip: flipped() });
+  }
 
   /* ---------- the clock (U132, U231): base minutes + increment seconds; whoever runs out of time loses ---------- */
   const TC = { none: null, '1+0': [60, 0], '3+2': [180, 2], '5+0': [300, 0], '10+0': [600, 0], '15+10': [900, 10] };
@@ -150,14 +158,14 @@
     G = D.game = { eng: id, s, color, moves: [], fens: [START], flip: false, undos: 0, result: null, why: '',
       rated: oppElo != null, oppElo, start: Date.now(), clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
-    rebuild(); if (myTurn()) clockStart(); saveP(); learnGame(); view = 'game'; draw(); think();
+    rebuild(); if (myTurn()) clockStart(); saveP(); view = 'game'; draw(); think();
   }
   function newCvc() {
     const sides = {}; for (const c of ['w', 'b']) sides[c] = { eng: D.set.cvc[c].eng, s: Object.assign({}, sideStrength(c)) };
     G = D.game = { mode: 'cvc', sides, color: 'w', moves: [], fens: [START], flip: false, undos: 0, result: null, why: '', rated: false, oppElo: null,
       start: Date.now(), paused: D.set.speed === 'next', speed: D.set.speed || 'normal', clock: mkClock() };
     sel = promo = engErr = lastMs = null; sure = null; tok++; thinking = false;
-    rebuild(); saveP(); learnGame(); view = 'game'; draw(); if (!G.paused) think();
+    rebuild(); saveP(); view = 'game'; draw(); if (!G.paused) think();
   }
 
   function play(uci, byEngine) {
@@ -171,7 +179,6 @@
     sel = promo = null;
     if (window.Board) { Board.moveSound(m, ch.in_check()); if (byEngine) Board.say(m, ch.in_check(), ch.in_checkmate()); }
     checkEnd(); saveP(); draw();
-    if (window.LearnPlay) LearnPlay.moved();
     if (cvc()) { if (!G.result && !G.paused) { const g = G, t = tok; setTimeout(() => { if (G === g && t === tok) think(); }, SPEED[G.speed] || 700); } }
     else if (!byEngine) think();
     else clockStart();                                  // your clock runs from the moment the engine has moved
@@ -230,20 +237,21 @@
   }
 
   /* ---------- the engine's turn (in a worker, never blocks the screen) ---------- */
+  // computer vs computer, "Play next move": exactly one move
+  function nextMove() {
+    if (!G || G.result || !cvc() || thinking || view !== 'game') return;
+    const g = G; G.paused = false;
+    think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
+  }
+
   async function think() {
     if (!engTurn() || thinking) return;
     const my = ++tok, pl = player(ch.turn()), eng = E(pl.eng), ply = G.moves.length;
-    // computer vs computer with Learn while playing: wait until the last move's explanation has played
-    if (cvc() && window.LearnPlay && LearnPlay.holding()) {
-      thinking = true; draw(); await LearnPlay.idle(); thinking = false;
-      if (my !== tok || !engTurn()) { draw(); return; }
-    }
     thinking = true; engErr = null; clockStart(); draw();
     const t0 = performance.now();
     let r;
     try {
       const o = eng.opts(pl.s, G);
-      if (pl.eng === 'adam' && window.LearnPlay && LearnPlay.on) { o.trace = true; o.all = true; }   // the thinking itself, for Learn while playing
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
     } catch (e) {
@@ -272,16 +280,16 @@
       if (!uci) { engErr = `${eng.name} gave no legal move (${r.bestmove || 'none'}).`; draw(); return; }
     }
     stats.engineMoves++;
-    G.why2 = r.reasons ? { san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
+    G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
-    if (cvc() && G.speed === 'next' && pl.eng !== 'adam') {
+    if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
+      const coach = hasAdam2() ? 'adam2' : 'adam';
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
-      try { const t = await Engines.adam.explain(before, uci, { level: 2 }); if (t.ok) G.why2 = { by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
+      try { const t = await Engines[coach].explain(before, uci, { level: 2 }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     }
-    if (r.trace && window.LearnPlay) LearnPlay.got(ply, r);
     play(uci, true);
   }
 
@@ -295,7 +303,7 @@
     return true;
   }
   function tapSquare(sq) {
-    if (!myTurn() || promo) return;
+    if (!myTurn() || promo || shownN() !== G.moves.length) return;
     if (sel && sel !== sq && tryMove(sel, sq)) return;
     const p = ch.get(sq);
     sel = p && p.color === G.color && sel !== sq ? sq : null;
@@ -318,14 +326,30 @@
   const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const flipped = () => (G.color === 'b') !== !!G.flip;
 
+  /* looking back through the game: at = how many moves are shown, null = the live position. Nothing in the game changes. */
+  let at = null, atGame = null;
+  const shownN = () => { if (atGame !== G.start || at >= G.moves.length) at = null; return at == null ? G.moves.length : at; };
+  const shownPos = () => { const n = shownN(); if (at == null) return ch; const c = new Chess(); G.moves.slice(0, n).forEach(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); return c; };
+  function goTo(n) {
+    if (!G) return;
+    n = Math.max(0, Math.min(G.moves.length, n));
+    atGame = G.start; at = n === G.moves.length ? null : n; sel = promo = null; draw();
+  }
+  const navHTML = () => {
+    const n = shownN(), end = G.moves.length;
+    const b = (a, label, text, off) => `<button class="btn ghost" data-pa="${a}" aria-label="${label}" ${off ? 'disabled' : ''}>${text}</button>`;
+    return `<div class="pnav">${b('nav-first', 'First position', '⏮', !n)}${b('nav-prev', 'Previous move', '◀ Previous', !n)}${b('nav-next', 'Next move', 'Next ▶', n === end)}${b('nav-last', 'Current position', '⏭', n === end)}</div>` +
+      (n === end ? '' : `<p class="muted small center">Looking back: ${n} of ${end} half-moves. ⏭ returns to the game.</p>`);
+  };
+
   function squaresHTML() {
-    const fl = flipped(), files = 'abcdefgh', last = G.moves[G.moves.length - 1];
+    const pos = shownPos(), n = shownN(), fl = flipped(), files = 'abcdefgh', last = G.moves[n - 1];
     const tg = sel ? targets(sel).map(m => m.to) : [];
     let king = null;
-    if (ch.in_check()) { const B = ch.board(); B.forEach((row, r) => row.forEach((p, f) => { if (p && p.type === 'k' && p.color === ch.turn()) king = files[f] + (8 - r); })); }
+    if (pos.in_check()) { const B = pos.board(); B.forEach((row, r) => row.forEach((p, f) => { if (p && p.type === 'k' && p.color === pos.turn()) king = files[f] + (8 - r); })); }
     let h = '';
     for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-      const file = fl ? files[7 - f] : files[f], rank = fl ? r + 1 : 8 - r, sq = file + rank, p = ch.get(sq);
+      const file = fl ? files[7 - f] : files[f], rank = fl ? r + 1 : 8 - r, sq = file + rank, p = pos.get(sq);
       const cls = ['sq', (f + r) % 2 ? 'dk' : 'lt'];
       if (last && (last.slice(0, 2) === sq)) cls.push('hfrom');
       if (last && (last.slice(2, 4) === sq)) cls.push('hto');
@@ -339,7 +363,7 @@
     return h;
   }
   // the last move and the position, so board/board.js can slide the piece once
-  const lastAttrs = () => { const last = G.moves[G.moves.length - 1]; return last ? { mv: last.slice(0, 4), pos: ch.fen().split(' ')[0] } : { mv: '', pos: '' }; };
+  const lastAttrs = () => { const last = G.moves[shownN() - 1]; return last ? { mv: last.slice(0, 4), pos: shownPos().fen().split(' ')[0] } : { mv: '', pos: '' }; };
   function paint() {
     const b = document.getElementById('pboard'); if (!b) return;
     const a = lastAttrs(); b.dataset.mv = a.mv; b.dataset.pos = a.pos; b.innerHTML = squaresHTML();
@@ -395,34 +419,38 @@
     G.moves.forEach((u, i) => {
       const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
       if (i % 2 === 0) h += `<span class="mn">${i / 2 + 1}.</span>`;
-      h += `<span class="mv ${i === G.moves.length - 1 ? 'last' : ''}">${escp(m ? m.san : u)}</span>`;
+      h += `<span class="mv ${i === shownN() - 1 ? 'last' : ''}" data-pgo="${i + 1}">${escp(m ? m.san : u)}</span>`;
     });
     return h || '<span class="muted">No moves yet.</span>';
   }
 
+  function humanBtns(over) {
+    return `${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
+      : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
+         <button class="btn ghost" data-pa="flip">⇅ Flip</button>
+         <button class="btn ${sure === 'resign' ? 'danger' : 'ghost'}" data-pa="resign" ${G.moves.length < 1 ? 'disabled' : ''}>${sure === 'resign' ? 'Sure?' : '🏳 Resign'}</button>
+         <button class="btn ${sure === 'new' ? 'danger' : 'ghost'}" data-pa="new">${sure === 'new' ? 'Sure?' : '＋ New'}</button>`}
+      ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>` : ''}`;
+  }
+
   function gameHTML() {
+    if (coachOn()) at = null;
     const fl = flipped(), top = fl ? 'w' : 'b', bot = fl ? 'b' : 'w';
     const promoBox = promo ? `<div class="ppromo" role="dialog" aria-label="Promote to"><span>Promote to</span>${['q', 'r', 'b', 'n'].map(x =>
       `<button class="pc ${G.color} p-${x.toUpperCase()}" data-pa="promo" data-p="${x}" aria-label="${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[x]}"></button>`).join('')}<button class="pcx" data-pa="promo-x" aria-label="Cancel">✕</button></div>` : '';
     const over = !!G.result;
     return `<div class="stack play">
+      <button class="btn ghost pback" data-pa="back">← Back</button>
       <div class="pgame">
         ${barHTML(top, top !== G.color)}
-        <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() && !promo ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
+        <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() && !promo && shownN() === G.moves.length ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
         ${barHTML(bot, bot !== G.color)}
+        ${coachOn() ? '' : navHTML()}
         <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
-        ${cvc() ? cvcBtns(over) : `<div class="pbtns">
-          ${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
-            : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
-               <button class="btn ghost" data-pa="flip">⇅ Flip</button>
-               <button class="btn ${sure === 'resign' ? 'danger' : 'ghost'}" data-pa="resign" ${G.moves.length < 1 ? 'disabled' : ''}>${sure === 'resign' ? 'Sure?' : '🏳 Resign'}</button>
-               <button class="btn ${sure === 'new' ? 'danger' : 'ghost'}" data-pa="new">${sure === 'new' ? 'Sure?' : '＋ New'}</button>`}
-          ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>` : ''}
-        </div>`}
-        <button class="btn ${window.LearnPlay && LearnPlay.on ? 'main' : 'ghost'} plearn" data-pa="learn" aria-pressed="${window.LearnPlay && LearnPlay.on ? 'true' : 'false'}">🎓 Learn while playing${window.LearnPlay && LearnPlay.on ? ': on' : ''}</button>
+        ${coachOn() ? '' : cvc() ? cvcBtns(over) : `<div class="pbtns">${humanBtns(over)}</div>`}
       </div>
-      ${window.LearnPlay ? LearnPlay.html() : ''}
-      ${window.LearnPlay && LearnPlay.on ? '' : whyHTML()}
+      ${coachOn() ? Coach.html() : ''}
+      ${whyHTML()}
       ${cvc() ? '' : reviewHTML()}
       <section class="card"><div class="chead"><h2>📝 Moves</h2><span>${Math.ceil(G.moves.length / 2)}</span></div>
         <div class="pmoves" id="pmoves">${movesHTML()}</div>
@@ -453,26 +481,27 @@
   const ref = h => window.CourseExplain ? CourseExplain.ref(h) : h;
   function whyHTML() { return ref(whyCard()); }
   function whyCard() {
-    const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(x => /^adam/.test(x)) : /^adam/.test(G.eng))) return '';
-    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · Adam would play ${escp(w.adam)}` : `Why Adam played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
+    const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : isAdam(G.eng))) return '';
+    const who = escp(w.who || 'Adam');
+    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
       ${courseHTML(w)}
-      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). Adam's verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p></section>`;
+      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). ${who}'s verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p></section>`;
   }
   // after the game: Adam names the step of the move loop that was skipped (U234: one conclusion)
   function reviewHTML() { return ref(reviewCard()); }
   function reviewCard() {
     if (!G.result) return '';
-    const v = G.review;
-    if (!v) return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Adam's review</h2></div><p class="muted small">${G.reviewing ? 'Adam is reading your game…' : 'Too short to review.'}</p></section>`;
-    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 Adam's review</h2><span>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</span></div>
+    const v = G.review, who = G.eng === 'adam2' ? 'Adam 2.0' : 'Adam';
+    if (!v) return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${who}'s review</h2></div><p class="muted small">${G.reviewing ? who + ' is reading your game…' : 'Too short to review.'}</p></section>`;
+    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${who}'s review</h2><span>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</span></div>
       <p><b>${escp(v.conclusion)}</b></p>
-      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (Adam: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}</section>`;
+      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}</section>`;
   }
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam || G.moves.length < 6 || cvc()) return;
-    const g = G; g.reviewing = true; draw();
-    try { g.review = await Engines.adam.review(g.moves.slice(), { color: g.color, level: 1 }); } catch (e) { g.review = { moments: [], conclusion: 'Adam could not review this game: ' + (e.message || e) }; }
+    const g = G, coach = g.eng === 'adam2' ? 'adam2' : 'adam'; g.reviewing = true; draw();
+    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: 1 }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; saveP(); if (G === g) draw();
   }
 
@@ -481,9 +510,9 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (id === 'adam') {
+    if (isAdam(id)) {
       h += `<div class="seg four">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
-        <p class="muted small"><b>How Adam calculates</b></p>
+        <p class="muted small"><b>How ${e.name} calculates</b></p>
         <div class="seg two">${[['engine', 'Deep (strongest)'], ['course', 'Course method']].map(([m, t]) => `<button class="${(s.method || 'engine') === m ? 'on' : ''}" data-pmethod="${m}">${t}</button>`).join('')}</div>
         <p class="muted small">${(s.method || 'engine') === 'course'
           ? 'Course method, as the lessons teach (M154 Strike, M86 Their Best Reply, M87 Evaluate at the End of the Line): checks, captures, threats and one safe move; all his answers to each; then only my forcing moves, up to the level (1-4 forcing moves), until the position is quiet; the moves are compared by their one-word verdict. Weaker than Deep, but every line is one you could calculate yourself.'
@@ -499,8 +528,8 @@
     else h += slider('elo', 1000, 2500, 100, s.elo, 'Copies players rated');
     if ('varied' in s) h += `<label class="tgl ptgl"><span><b>Varied moves</b><small>Picks moves at random in proportion to how likely a human is to play them (temperature 1), instead of always the most likely move. More human, usually weaker and different every game.</small></span>
       <input type="checkbox" data-pvar ${s.varied ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
-    if (id === 'adam' && window.AdamBook) h += `<label class="pval-open"><span><b>Opening Adam plays</b></span><select class="popen" data-popen><option value="">Adam decides</option>${[['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']].map(([l, t]) => `<optgroup label="${t}">${Object.entries(AdamBook.reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${s.opening === k ? 'selected' : ''}>${escp(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
-      <p class="muted small">Pick an opening for the colour Adam plays. Adam follows it as long as the game stays in its lines.</p>`;
+    if (isAdam(id) && window.AdamBook) h += `<label class="pval-open"><span><b>Opening ${e.name} plays</b></span><select class="popen" data-popen><option value="">${e.name} decides</option>${[['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']].map(([l, t]) => `<optgroup label="${t}">${Object.entries(AdamBook.reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${s.opening === k ? 'selected' : ''}>${escp(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+      <p class="muted small">Pick an opening for the colour ${e.name} plays. ${e.name} follows it as long as the game stays in its lines.</p>`;
     if (id === 'patricia') h += `<p class="muted small">Patricia uses its nearest level: ${patLevel(s.elo)}.</p>`;
     if (cv) h += '';
     else if (e.eloOf(s) == null) h += `<p class="pwarn small">ℹ Games against this setting do not change your Elo, because it is not a measured Elo. You still get XP.</p>`;
@@ -519,8 +548,6 @@
       <p class="pnote small">${escp(e.tag)}${i && !i.builtin ? (i.cached ? ' · ✓ saved' : ` · needs a one-time download of about ${i.mb} MB`) : ''}</p>
       ${strengthHTML(x.eng, sd)}</section>`;
   }
-  const learnToggleHTML = () => `<label class="tgl ptgl plt"><span><b>🎓 Learn while playing</b><small>On every move, see step by step how Adam (the human-like rule engine) thinks: what it reads, which room and rules, which candidates, the calculation on the board, and its choice.</small></span>
-      <input type="checkbox" data-plearn ${window.LearnPlay && LearnPlay.on ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
   function setupCvcHTML() {
     const cv = D.hist.filter(r => r.mode === 'cvc');
     return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Computer vs computer', 'Pick an engine and a strength for each side, then watch') + `
@@ -529,7 +556,6 @@
       <section class="card"><div class="chead"><h2>▶ Watch</h2></div>
         <div class="seg pspeed">${[['next', '👆 Next'], ['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${(D.set.speed || 'normal') === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>
         ${clockHTML()}
-        ${learnToggleHTML()}
         <button class="btn main wide pstart" data-pa="start">▶ Start the game</button>
         <p class="muted small center">No rating and no XP: the computers play each other.</p>
         ${G && !G.result && G.mode === 'cvc' ? `<button class="btn ghost wide" data-pa="resume">↩ Back to the game</button>` : ''}</section>
@@ -553,7 +579,7 @@
       <section class="card"><div class="chead"><h2>♟ Your colour</h2></div>
         <div class="seg three">${[['w', '♔ White'], ['r', '🎲 Random'], ['b', '♚ Black']].map(([c, t]) => `<button class="${D.set.color === c ? 'on' : ''}" data-pcol="${c}">${t}</button>`).join('')}</div>
         ${clockHTML()}
-        ${learnToggleHTML()}
+        ${window.Coach ? Coach.switchHTML() : ''}
         <button class="btn main wide pstart" data-pa="start">▶ Start game</button>
         ${inf[id] && !inf[id].cached ? `<p class="muted small center">${escp(e.name)} needs a one-time download of about ${inf[id].mb} MB first.</p>` : ''}
         ${G && !G.result && G.mode !== 'cvc' ? `<button class="btn ghost wide" data-pa="resume">↩ Back to your game</button>` : ''}</section>
@@ -574,11 +600,11 @@
       // a move must not move the page: keep the scroll position and the opened details through the redraw
       const y = scrollY, open = [...main.querySelectorAll('.pwhy details')].map(d => d.open), h = main.offsetHeight;
       main.style.minHeight = h + 'px';
-      learnGame();
+      coachUpdate();
       main.innerHTML = gameHTML();
       main.querySelectorAll('.pwhy details').forEach((d, i) => { if (open[i] != null) d.open = open[i]; });
-      if (window.LearnPlay) LearnPlay.paint();
-      const mv = document.getElementById('pmoves'); if (mv) mv.scrollTop = mv.scrollHeight;
+      if (coachOn()) Coach.paint();
+      const mv = document.getElementById('pmoves'); if (mv && at == null) mv.scrollTop = mv.scrollHeight;
       scrollTo(scrollX, y);
       requestAnimationFrame(() => { main.style.minHeight = ''; });
     } else {
@@ -588,9 +614,24 @@
     }
   }
 
+  // Back: leave the game for the Play menu. A running game is lost (and, with two or more moves, recorded as resigned)
+  function leaveGame() {
+    if (!G) return;
+    if (!G.result) {
+      if (!confirm(cvc() ? 'This game will be lost. Leave it?' : 'Your game will be lost. Leave it?')) return;
+      tok++; thinking = false; clockStop();
+      if (!cvc() && G.moves.length >= 2) finish(G.color === 'w' ? '0-1' : '1-0', 'resigned');
+    }
+    tok++; thinking = false; engErr = null; sel = promo = null; sure = null;
+    D.set.mode = cvc() ? 'cvc' : 'human';
+    G = D.game = null; ch = null; rebuild(); saveP(); view = 'setup'; cachedInfo = null; draw();
+  }
+
   /* ---------- clicks ---------- */
   async function act(a, el) {
     if (a !== 'resign' && a !== 'new') sure = null;
+    if (a === 'back') return leaveGame();
+    if (a.startsWith('nav-')) return goTo(a === 'nav-first' ? 0 : a === 'nav-last' ? G.moves.length : shownN() + (a === 'nav-prev' ? -1 : 1));
     if (a === 'start') {
       const ids = D.set.mode === 'cvc' ? [...new Set([D.set.cvc.w.eng, D.set.cvc.b.eng])] : [D.set.eng];
       for (const id of ids) if (!(await Engines.isCached(id))) {
@@ -600,7 +641,7 @@
       }
       if (D.set.mode === 'cvc') newCvc(); else newGame();
     }
-    else if (a === 'learn') { if (window.LearnPlay) { LearnPlay.on = !LearnPlay.on; draw(); if (LearnPlay.on) { LearnPlay.moved(); const l = document.getElementById('lp'); if (l) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } }
+    else if (a === 'skip') nextMove();
     else if (a === 'pause') { if (!G.paused) clockStop(); G.paused = !G.paused; saveP(); tok++; thinking = false; draw(); if (!G.paused) think(); }
     else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = G.speed === 'next'; draw(); if (cvc() && !G.paused) think(); }
     else if (a === 'setup') { view = 'setup'; D.set.mode = cvc() ? 'cvc' : 'human'; cachedInfo = null; draw(); }
@@ -631,6 +672,7 @@
   function onClick(e) {
     if (typeof tab !== 'undefined' && tab !== 'play') return;
     const a = e.target.closest('[data-pa]'); if (a) { act(a.dataset.pa, a); return; }
+    const go = e.target.closest('[data-pgo]'); if (go) { goTo(+go.dataset.pgo); return; }
     const en = e.target.closest('[data-peng]'); if (en) { D.set.eng = en.dataset.peng; saveP(); draw(); return; }
     const c = e.target.closest('[data-pcol]'); if (c) { D.set.color = c.dataset.pcol; saveP(); draw(); return; }
     const sdEl = e.target.closest('[data-pside]'), sd = sdEl ? sdEl.dataset.pside : null;
@@ -652,7 +694,6 @@
     if (r) { strengthOf(sd)[r.dataset.ps] = +r.value; saveP(); const v = r.closest('.pslider').querySelector('.pval'); if (v) v.textContent = r.value;
       if (e.type === 'change') draw(); return; }
     const v = e.target.closest('[data-pvar]'); if (v) { strengthOf(sd).varied = v.checked; saveP(); draw(); return; }
-    const lt = e.target.closest('[data-plearn]'); if (lt && e.type === 'change' && window.LearnPlay) { LearnPlay.on = lt.checked; }
   }
 
   /* ---------- tap or drag on the board ---------- */
@@ -660,8 +701,7 @@
   const sqAt = (x, y) => { const el = document.elementFromPoint(x, y); const s = el && el.closest && el.closest('#pboard [data-sq]'); return s ? s.dataset.sq : null; };
   function down(e) {
     const s = e.target.closest && e.target.closest('#pboard [data-sq]');
-    if (!s || !myTurn() || promo || (e.button != null && e.button !== 0)) return;
-    if (window.LearnPlay) LearnPlay.touch();
+    if (!s || !myTurn() || shownN() !== G.moves.length || promo || (e.button != null && e.button !== 0)) return;
     e.preventDefault();
     const sq = s.dataset.sq, p = ch.get(sq);
     const own = p && p.color === G.color;
@@ -699,8 +739,12 @@
   function cancel() { if (drag && drag.ghost) drag.ghost.remove(); drag = null; paint(); }
 
   function vPlayTab() { if (window.Lichess && Lichess.active) return Lichess.open(); draw(); if (G && view === 'game') think(); }
-  // when the game is loaded and Learn while playing is on, say where the game is
-  if (window.LearnPlay && G) LearnPlay.moved();
+  // arrow keys: back and forward through the moves
+  document.addEventListener('keydown', e => {
+    if (view !== 'game' || !G || (typeof tab !== 'undefined' && tab !== 'play') || (window.Lichess && Lichess.active) || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || coachOn()) return;
+    if (e.key === 'ArrowLeft') goTo(shownN() - 1); else if (e.key === 'ArrowRight') goTo(shownN() + 1); else return;
+    e.preventDefault();
+  });
 
   const host = () => document.getElementById('main');
   function bind() {
@@ -715,7 +759,7 @@
   }
   bind();
 
-  window.Play = { view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
+  window.Play = { nextMove, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
     history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };
 })();
 

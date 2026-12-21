@@ -1,0 +1,246 @@
+'use strict';
+/* Play with Coach (play/coach.js). On each of the player's moves the coach puts a question and its answer, step by step.
+ * It knows nothing about the opponent: play.js and lichess.js hand it the position through Coach.update(ctx).
+ *   ctx = { key, fens, moves, me, source: 'engine'|'lichess-ai'|'lichess-other', over, clock, flip }
+ * FAIR PLAY: a game against a person or a bot account ('lichess-other') gets no help while it runs. The rule is
+ * allowed() below; think() and explain() are the only calls to the engine and both check it. */
+(function () {
+  const KEY = 'chesscourse.coach.v1';
+  const COACHES = { adam: 'Adam', adam2: 'Adam 2.0' };
+  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
+  let S = { on: false, speed: null, level: 3, eng: 'adam2' };
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
+  if (!COACHES[S.eng]) S.eng = 'adam2';
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const allowed = ctx => !!ctx && (ctx.over === true || LIVE_SOURCES.includes(ctx.source));
+
+  let ctx = null, ply = -1, step = 0, data = null, verdict = null, picks = [], marking = false, from = null, token = 0, review = null;
+
+  const STEPS = [
+    { id: 1, q: 'What did his last move change?' },
+    { id: 2, q: 'What is hanging? Is there a mate threat?' },
+    { id: 3, q: 'Name up to 3 candidate moves. Press "Mark my moves" and tap them on the board.' },
+    { id: 4, q: 'You have chosen a move. What is his best reply to it?' },
+    { id: 5, q: 'Which move do you play, and is the position better, equal or worse?' },
+  ];
+  const speed = () => S.speed || (ctx && ctx.clock ? 'quick' : 'full');
+  const steps = () => (speed() === 'quick' ? STEPS.filter(s => s.id === 2 || s.id === 5) : STEPS);
+
+  const ply0 = () => (ctx.fens[0].split(' ')[1] === 'w' ? 'w' : 'b');
+  const turnAt = p => ctx.fens[p].split(' ')[1];
+  function reset() { token++; step = 0; data = null; picks = []; marking = false; from = null; }
+
+  /* ---------- the engine, always behind allowed() ---------- */
+  const history = p => ({ moves: ctx.moves.slice(0, p), fens: ctx.fens.slice(0, p) });
+  async function think() {
+    if (!S.on || !allowed(ctx) || data) return;
+    const my = ++token, p = ply, fen = ctx.fens[p];
+    data = { wait: true };
+    try {
+      const r = await Engines.bestMove(S.eng, fen, Object.assign({ level: S.level, method: 'course', all: true }, history(p)));
+      if (my !== token || !allowed(ctx)) return;
+      let reply = null;
+      if (r.bestmove) {
+        const c = new Chess(fen), u = r.bestmove;
+        if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
+          const q = await Engines.bestMove(S.eng, c.fen(), { level: 2, method: 'course', moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) });
+          if (my !== token || !allowed(ctx)) return;
+          reply = { uci: q.bestmove, san: q.san };
+        }
+      }
+      data = { r, reply };
+    } catch (e) { if (my !== token) return; data = { error: String((e && e.message) || e) }; }
+    render();
+  }
+  async function explain(p) {
+    if (!S.on || !allowed(ctx)) return;
+    const key = ctx.key, u = ctx.moves[p], eng = S.eng;
+    verdict = { p, wait: true };
+    try {
+      // the deep calculation here: the course method leaves quiet moves off its candidate list and cannot value them
+      const t = await Engines[eng].explain(ctx.fens[p], u, Object.assign({ level: 3, method: 'engine' }, history(p)));
+      if (!ctx || ctx.key !== key || !verdict || verdict.p !== p || eng !== S.eng || !allowed(ctx)) return;
+      verdict = { p, t };
+    } catch (e) { verdict = null; }
+    render();
+  }
+
+  /* ---------- the game tells the coach where it is ---------- */
+  function update(next) {
+    const before = ctx;
+    ctx = next;
+    if (!ctx) { reset(); verdict = null; review = null; ply = -1; return; }
+    const same = before && before.key === ctx.key && before.moves.length === ctx.moves.length && before.over === ctx.over;
+    if (!before || before.key !== ctx.key) { verdict = null; review = null; }
+    if (before && before.key === ctx.key && ctx.moves.length < before.moves.length) verdict = null;      // taken back
+    if (same) return;
+    const last = ctx.moves.length - 1;
+    const mineJustPlayed = before && before.key === ctx.key && last >= 0 && ctx.moves.length > before.moves.length;
+    reset();
+    if (ctx.over) { ply = review == null ? firstMine() : review; review = ply; verdict = null; }
+    else {
+      ply = ctx.moves.length;
+      if (mineJustPlayed) for (let p = last; p >= before.moves.length; p--) if (turnAt(p) === ctx.me) { explain(p); break; }
+    }
+    if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+  }
+  const myPlies = () => ctx.moves.map((m, i) => i).filter(i => turnAt(i) === ctx.me);
+  const firstMine = () => { const l = myPlies(); return l.length ? l[0] : -1; };
+  function reviewMove(d) {
+    const l = myPlies(), i = l.indexOf(ply) + d;
+    if (i < 0 || i >= l.length) return;
+    reset(); ply = review = l[i]; think(); render();
+  }
+
+  /* ---------- the card ---------- */
+  const sanAt = (p, u) => { const c = new Chess(ctx.fens[p]); const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return m ? m.san : u; };
+  function answer(id) {
+    const r = data.r, loop = n => (r.loop.find(x => x.step === n) || { found: [] }).found;
+    const list = a => (a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Nothing special.</p>');
+    if (id === 1) return ply === 0 ? '<p>This is the first move.</p>' : `<p>He played <b>${esc(sanAt(ply - 1, ctx.moves[ply - 1]))}</b>.</p>${list(loop(1))}`;
+    if (id === 2) return list(loop(1).filter(x => x.startsWith('THREAT')).concat(loop(2)));
+    if (id === 3) {
+      const top = r.candidates.filter(c => !c.out).slice(0, 3).map(c => c.san);
+      return `<p>Coach's candidates: <b>${esc(top.join(', '))}</b></p><p>Yours: ${picks.length ? `<b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b>` : 'none marked'}</p>`;
+    }
+    if (id === 4) {
+      if (!data.reply) return '<p>He has no reply.</p>';
+      return `<p>After <b>${esc(r.san)}</b> his best reply is <b>${esc(data.reply.san)}</b>.</p>`;
+    }
+    const c = r.candidates.find(x => x.uci === r.bestmove) || { rules: [] };
+    const word = r.score.cp >= 250 ? 'winning' : r.score.cp >= 60 ? 'better' : r.score.cp > -60 ? 'equal' : r.score.cp > -250 ? 'worse' : 'losing';
+    const kept = c.rules.filter(x => x.v > 0).map(x => `${x.id}: ${x.why}`), broke = c.rules.filter(x => x.v < 0).map(x => `${x.id}: ${x.why}`);
+    return `<p class="cbig">Play <b>${esc(r.san)}</b> (${word})</p>${list(r.reasons.slice(0, 3))}${kept.length ? `<p class="cok">Rules kept</p>${list(kept)}` : ''}${broke.length ? `<p class="cbad">Rules broken</p>${list(broke)}` : ''}`;
+  }
+  function verdictHTML() {
+    if (!verdict || ctx.over) return '';
+    if (verdict.wait) return '<p class="cverdict">Looking at your move…</p>';
+    const t = verdict.t;
+    if (!t.ok) return '';
+    const mated = t.lost > 5000, bad = t.lost >= 80, broke = t.broke.filter(x => x.v <= -20).map(x => x.why);
+    const text = mated ? `⚠ This allows mate or misses one. ${esc(t.adam.san)} was better.` : bad ? `⚠ This gives up about ${(t.lost / 100).toFixed(1)} pawns. ${esc(t.adam.san)} was better.` : broke.length ? `Playable, but: ${esc(broke.join('; '))}.` : '✓ Good move.';
+    const back = bad && ctx.source === 'engine' ? '<button class="btn ghost" data-pa="undo">↶ Take back</button>' : '';
+    return `<div class="cverdict ${bad ? 'bad' : ''}"><span>${esc(sanAt(verdict.p, ctx.moves[verdict.p]))}: ${text}</span>${back}</div>`;
+  }
+  function body() {
+    if (!allowed(ctx)) return '<p class="coff">The coach is off in this game: you are playing a person or a bot on Lichess, and help during the game is not fair play. It explains every move after the game.</p>';
+    if (ply < 0 || (!ctx.over && turnAt(ply) !== ctx.me)) return `${verdictHTML()}<p class="muted">Waiting for your opponent…</p>`;
+    const list = steps(); if (step >= list.length) step = list.length - 1;
+    const s = list[step];
+    let nav = '';
+    if (ctx.over) {
+      const l = myPlies(), i = l.indexOf(ply);
+      nav = `<div class="cmv"><button class="btn ghost" data-coach="prev" ${i <= 0 ? 'disabled' : ''}>◀</button><span>Your move ${i + 1} of ${l.length}: you played <b>${esc(sanAt(ply, ctx.moves[ply]))}</b></span><button class="btn ghost" data-coach="next" ${i >= l.length - 1 ? 'disabled' : ''}>▶</button></div>`;
+    }
+    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${answer(s.id)}</div>`;
+    const mark = s.id === 3 ? `<button class="btn ${marking ? 'main' : 'ghost'}" data-coach="mark">${marking ? 'Done marking' : 'Mark my moves'}</button>` : '';
+    return `${verdictHTML()}${nav}<p class="cstep">Step ${step + 1} of ${list.length}</p><p class="cq">${esc(s.q)}</p>
+      ${s.id === 3 && picks.length ? `<p class="small">Marked: <b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b></p>` : ''}${ans}
+      <div class="cbtns">${mark}
+        <button class="btn main" data-coach="step" ${step >= list.length - 1 ? 'disabled' : ''}>Next ▶</button></div>`;
+  }
+  const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
+  function inner() {
+    const sp = speed();
+    return `<div class="chead"><h2>🧑‍🏫 Coach</h2><div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Off</button></div></div>
+      ${allowed(ctx) ? engSeg() : ''}
+      ${body()}${window.Coach.controls ? window.Coach.controls() : ''}`;
+  }
+  const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
+
+  /* ---------- marks on the game board (one board only) ---------- */
+  function paint() {
+    const old = document.getElementById('cmarks'); if (old) old.remove();
+    const wrap = document.querySelector('.play .pbwrap');
+    if (!S.on || !ctx || !wrap || !allowed(ctx)) return;
+    const fl = !!ctx.flip, past = ctx.over && ply >= 0;
+    const xy = q => { const f = q.charCodeAt(0) - 97, rk = +q[1] - 1; return fl ? [7 - f, rk] : [f, 7 - rk]; };
+    const ar = [], sq = [];
+    const add = (u, k) => ar.push([u.slice(0, 2), u.slice(2, 4), k]);
+    if (data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) {
+      const s = steps()[step], r = data.r, m = n => (r.loop.find(x => x.step === n) || {}).marks || { sq: [], ar: [] };
+      if (s.id === 1 && ply > 0) { add(ctx.moves[ply - 1], 'his'); m(1).ar.forEach(a => ar.push([a[0], a[1], 'warn'])); }
+      if (s.id === 2) m(2).sq.forEach(x => sq.push(x));
+      if (s.id === 3) r.candidates.filter(c => !c.out).slice(0, 3).forEach(c => add(c.uci, 'mine'));
+      if (s.id === 4 && data.reply) { add(r.bestmove, 'mine'); add(data.reply.uci, 'his'); }
+      if (s.id === 5) add(r.bestmove, 'mine');
+    }
+    picks.forEach(u => add(u, 'pick'));
+    let g = '';
+    sq.forEach(([q, k]) => { const [x, y] = xy(q); g += `<rect class="cs-${esc(k)}" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; });
+    if (from) { const [x, y] = xy(from); g += `<rect class="cs-from" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; }
+    ar.forEach(([a, b, k]) => {
+      const [x1, y1] = xy(a).map(v => v + 0.5), [x2, y2] = xy(b).map(v => v + 0.5), d = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const ex = x2 - (x2 - x1) / d * 0.34, ey = y2 - (y2 - y1) / d * 0.34;
+      g += `<g class="ca-${k}"><line x1="${x1}" y1="${y1}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" marker-end="url(#cah-${k})"/></g>`;
+    });
+    const defs = `<defs>${['his', 'warn', 'mine', 'pick'].map(k => `<marker id="cah-${k}" class="ca-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>`;
+    let pieces = '';
+    if (past) {                                            // reviewing: show that move's position over the board
+      const rows = ctx.fens[ply].split(' ')[0].split('/'), grid = rows.map(r => r.replace(/\d/g, n => ' '.repeat(+n)));
+      for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+        const R = fl ? 7 - r : r, F = fl ? 7 - f : f, p = grid[R][F];
+        pieces += `<div class="sq ${(f + r) % 2 ? 'dk' : 'lt'}">${p !== ' ' ? `<span class="pc ${p === p.toUpperCase() ? 'w' : 'b'} p-${p.toUpperCase()}"></span>` : ''}</div>`;
+      }
+      pieces = `<div class="board cpast">${pieces}</div>`;
+    }
+    wrap.insertAdjacentHTML('beforeend', `<div id="cmarks">${pieces}<svg viewBox="0 0 8 8" aria-hidden="true">${defs}${g}</svg></div>`);
+  }
+  function render() {
+    const el = document.getElementById('coach'); if (el && ctx) el.innerHTML = inner();
+    paint();
+  }
+
+  /* ---------- clicks ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-coach]'); if (!b) return;
+    const a = b.dataset.coach;
+    if (a === 'eng') {                                       // which Adam coaches: from the setup screen or during a game
+      if (S.eng === b.dataset.v) return;
+      S.eng = b.dataset.v; save(); reset(); verdict = null;
+      if (!ctx) return redraw();
+      if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+      return render();
+    }
+    if (!ctx) return;
+    if (a === 'off') { S.on = false; save(); reset(); redraw(); return; }
+    if (a === 'speed') { S.speed = b.dataset.v; save(); step = 0; marking = false; }
+    else if (a === 'step') { step++; marking = false; from = null; }
+    else if (a === 'mark') { marking = !marking; from = null; }
+    else if (a === 'prev') return reviewMove(-1);
+    else if (a === 'next') return reviewMove(1);
+    render();
+  });
+  /* while marking candidates, a tap on the board marks a move and never plays it */
+  const boardSquare = e => { const s = e.target.closest && e.target.closest('.play .pboard [data-sq], .play .pboard [data-lsq]'); return s ? s.dataset.sq || s.dataset.lsq : null; };
+  function intercept(e) {
+    if (!marking || !S.on) return;
+    const q = boardSquare(e); if (!q) return;
+    e.stopPropagation(); e.preventDefault();
+    if (e.type !== 'click') return;
+    const c = new Chess(ctx.fens[ply]), own = c.get(q);
+    if (own && own.color === ctx.me) from = q;
+    else if (from) {
+      const m = c.move({ from, to: q, promotion: 'q' });
+      if (m) { const u = m.from + m.to + (m.promotion || ''); if (!picks.includes(u) && picks.length < 3) picks.push(u); }
+      from = null;
+    }
+    render();
+  }
+  for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
+
+  const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}` : ''}`;
+  document.addEventListener('change', e => {
+    if (!e.target.matches || !e.target.matches('[data-coachsw]')) return;
+    S.on = e.target.checked; save(); reset(); ctx = null; redraw();
+  });
+
+  window.Coach = {
+    update, html, paint, switchHTML, controls: null, allowed,
+    get on() { return S.on; }, set on(v) { S.on = !!v; save(); reset(); ctx = null; },
+    state: () => ({ ply, step, source: ctx && ctx.source, thought: !!(data && data.r), verdict: !!(verdict && verdict.t), picks: picks.slice() }),
+  };
+})();
