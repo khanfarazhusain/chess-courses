@@ -8,7 +8,7 @@
   const KEY = 'chesscourse.coach.v1';
   const COACHES = { adam: 'Adam', adam2: 'Adam 2.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
-  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
+  const LIVE_SOURCES = ['engine', 'lichess-ai', 'lichess-other'];       // a source is live only when it is listed here
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   if (!COACHES[S.eng]) S.eng = 'adam2';
