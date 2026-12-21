@@ -9,7 +9,7 @@
   const COACHES = { adam: 'Adam', adam2: 'Adam 2.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
-  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course' };
+  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   if (!COACHES[S.eng]) S.eng = 'adam2';
   if (!METHODS[S.method]) S.method = 'course';
@@ -41,7 +41,7 @@
     const my = ++token, p = ply, fen = ctx.fens[p];
     data = { wait: true };
     try {
-      const r = await Engines.bestMove(S.eng, fen, Object.assign({ level: S.level, method: S.method, all: true }, history(p)));
+      const r = await Engines.bestMove(S.eng, fen, Object.assign({ level: S.level, method: S.method, opening: S.opening, all: true }, history(p)));
       if (my !== token || !allowed(ctx)) return;
       let reply = null;
       if (r.bestmove) {
@@ -62,7 +62,7 @@
     verdict = { p, wait: true };
     try {
       // the deep calculation here: the course method leaves quiet moves off its candidate list and cannot value them
-      const t = await Engines[eng].explain(ctx.fens[p], u, Object.assign({ level: 3, method: 'engine' }, history(p)));
+      const t = await Engines[eng].explain(ctx.fens[p], u, Object.assign({ level: 3, method: 'engine', opening: S.opening }, history(p)));
       if (!ctx || ctx.key !== key || !verdict || verdict.p !== p || eng !== S.eng || !allowed(ctx)) return;
       verdict = { p, t };
     } catch (e) { verdict = null; }
@@ -98,9 +98,30 @@
 
   /* ---------- the card ---------- */
   const sanAt = (p, u) => { const c = new Chess(ctx.fens[p]); const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); return m ? m.san : u; };
+  /* ---------- which part of the course is in use ---------- */
+  const lessons = codes => {                                   // course codes -> lesson links, each lesson once
+    const L = window.AdamLessons; if (!L) return [];
+    const seen = new Set();
+    return codes.filter(u => L.MAP[u] && !seen.has(L.MAP[u][0]) && seen.add(L.MAP[u][0])).map(u => L.link(u));
+  };
+  const text = s => { const h = esc(s); return window.CourseExplain ? CourseExplain.ref(h) : h; };
+  const ruleHTML = x => {                                      // one rule: what it saw, what the course's rule says, its lessons
+    const d = ((window.CoachRules || {})[S.eng] || {})[x.id], l = d ? lessons(d[1]).slice(0, 2) : [];
+    return `<li><b>${esc(x.id)}</b>: ${text(x.why)}${d ? `<small class="crule">Course rule: ${esc(d[0])}${l.length ? ' · ' + l.join(', ') : ''}</small>` : ''}</li>`;
+  };
+  const PART = { 1: ['read', [1]], 2: ['loose', [1, 2]], 3: ['cands', [3, 4]], 4: ['safety', [7]], 5: ['choose', [8]] };
+  function courseHTML(id) {
+    const r = data.r, C = window.CourseExplain; if (!C || !r.phase) return '';
+    const [part, loopSteps] = PART[id], ph = C.of(r.phase.name), st = ph.steps.find(x => x.key === C.key(r.phase.name, part, r.san));
+    if (!st) return '';
+    const used = lessons(loopSteps.flatMap(n => (r.loop.find(x => x.step === n) || {}).lessons || [])).slice(0, 4);
+    return `<div class="ccourse"><p>📚 <b>${esc(ph.code)}</b>: ${esc(st.name)} · ${lessons([st.lesson]).join('') || esc(st.lesson)}</p>
+      <details><summary>What the course says here</summary><ul>${st.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+      ${used.length ? `<p class="small">Lessons used: ${used.join(', ')}</p>` : ''}</div>`;
+  }
   function answer(id) {
     const r = data.r, loop = n => (r.loop.find(x => x.step === n) || { found: [] }).found;
-    const list = a => (a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Nothing special.</p>');
+    const list = a => (a.length ? `<ul>${a.map(x => `<li>${text(x)}</li>`).join('')}</ul>` : '<p>Nothing special.</p>');
     if (id === 1) return ply === 0 ? '<p>This is the first move.</p>' : `<p>He played <b>${esc(sanAt(ply - 1, ctx.moves[ply - 1]))}</b>.</p>${list(loop(1))}`;
     if (id === 2) return list(loop(1).filter(x => x.startsWith('THREAT')).concat(loop(2)));
     if (id === 3) {
@@ -112,17 +133,18 @@
       return `<p>After <b>${esc(r.san)}</b> his best reply is <b>${esc(data.reply.san)}</b>.</p>`;
     }
     const c = r.candidates.find(x => x.uci === r.bestmove) || { rules: [] };
+    const book = r.reasons.some(x => /^your chosen opening/.test(x));      // a book move is played without being valued
     const word = r.score.cp >= 250 ? 'winning' : r.score.cp >= 60 ? 'better' : r.score.cp > -60 ? 'equal' : r.score.cp > -250 ? 'worse' : 'losing';
-    const kept = c.rules.filter(x => x.v > 0).map(x => `${x.id}: ${x.why}`), broke = c.rules.filter(x => x.v < 0).map(x => `${x.id}: ${x.why}`);
-    return `<p class="cbig">Play <b>${esc(r.san)}</b> (${word})</p>${list(r.reasons.slice(0, 3))}${kept.length ? `<p class="cok">Rules kept</p>${list(kept)}` : ''}${broke.length ? `<p class="cbad">Rules broken</p>${list(broke)}` : ''}`;
+    const kept = c.rules.filter(x => x.v > 0), broke = c.rules.filter(x => x.v < 0), rules = a => `<ul>${a.map(ruleHTML).join('')}</ul>`;
+    return `<p class="cbig">Play <b>${esc(r.san)}</b> (${book ? 'opening move' : word})</p>${list(r.reasons.slice(0, 3))}${kept.length ? `<p class="cok">Rules kept</p>${rules(kept)}` : ''}${broke.length ? `<p class="cbad">Rules broken</p>${rules(broke)}` : ''}`;
   }
   function verdictHTML() {
     if (!verdict || ctx.over) return '';
     if (verdict.wait) return '<p class="cverdict">Looking at your move…</p>';
     const t = verdict.t;
     if (!t.ok) return '';
-    const mated = t.lost > 5000, bad = t.lost >= 80, broke = t.broke.filter(x => x.v <= -20).map(x => x.why);
-    const text = mated ? `⚠ This allows mate or misses one. ${esc(t.adam.san)} was better.` : bad ? `⚠ This gives up about ${(t.lost / 100).toFixed(1)} pawns. ${esc(t.adam.san)} was better.` : broke.length ? `Playable, but: ${esc(broke.join('; '))}.` : '✓ Good move.';
+    const mated = t.lost > 5000, bad = t.lost >= 80, broke = t.broke.filter(x => x.v <= -20);
+    const text = mated ? `⚠ This allows mate or misses one. ${esc(t.adam.san)} was better.` : bad ? `⚠ This gives up about ${(t.lost / 100).toFixed(1)} pawns. ${esc(t.adam.san)} was better.` : broke.length ? `Playable, but: <ul>${broke.map(ruleHTML).join('')}</ul>` : '✓ Good move.';
     const back = bad && ctx.source === 'engine' ? '<button class="btn ghost" data-pa="undo">↶ Take back</button>' : '';
     return `<div class="cverdict ${bad ? 'bad' : ''}"><span>${esc(sanAt(verdict.p, ctx.moves[verdict.p]))}: ${text}</span>${back}</div>`;
   }
@@ -136,7 +158,7 @@
       const l = myPlies(), i = l.indexOf(ply);
       nav = `<div class="cmv"><button class="btn ghost" data-coach="prev" ${i <= 0 ? 'disabled' : ''}>◀</button><span>Your move ${i + 1} of ${l.length}: you played <b>${esc(sanAt(ply, ctx.moves[ply]))}</b></span><button class="btn ghost" data-coach="next" ${i >= l.length - 1 ? 'disabled' : ''}>▶</button></div>`;
     }
-    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${answer(s.id)}</div>`;
+    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${answer(s.id)}${courseHTML(s.id)}</div>`;
     const mark = s.id === 3 ? `<button class="btn ${marking ? 'main' : 'ghost'}" data-coach="mark">${marking ? 'Done marking' : 'Mark my moves'}</button>` : '';
     return `${verdictHTML()}${nav}<p class="cstep">Step ${step + 1} of ${list.length}</p><p class="cq">${esc(s.q)}</p>
       ${s.id === 3 && picks.length ? `<p class="small">Marked: <b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b></p>` : ''}${ans}
@@ -145,10 +167,15 @@
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
+  function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
+    const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
+    const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
+    return `<label class="pval-open copen"><span><b>Coach's opening</b></span><select class="popen" data-copen><option value="">Coach decides</option>${group('O', 'Openings')}${group('S', 'Systems')}${group('G', 'Gambits')}</select></label>`;
+  }
   function inner() {
     const sp = speed();
     return `<div class="chead"><h2>🧑‍🏫 Coach</h2><div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Off</button></div></div>
-      ${allowed(ctx) ? engSeg() + methodSeg() : ''}
+      ${allowed(ctx) ? engSeg() + methodSeg() + openingHTML() : ''}
       ${body()}${window.Coach.controls ? window.Coach.controls() : ''}`;
   }
   const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
@@ -235,8 +262,13 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>${openingHTML()}` : ''}`;
   document.addEventListener('change', e => {
+    if (e.target.matches && e.target.matches('[data-copen]')) {
+      S.opening = e.target.value; save(); reset(); verdict = null;
+      if (ctx && S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+      return render();
+    }
     if (!e.target.matches || !e.target.matches('[data-coachsw]')) return;
     S.on = e.target.checked; save(); reset(); ctx = null; redraw();
   });
