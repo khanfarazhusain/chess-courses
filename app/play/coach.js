@@ -7,10 +7,12 @@
 (function () {
   const KEY = 'chesscourse.coach.v1';
   const COACHES = { adam: 'Adam', adam2: 'Adam 2.0' };
-  const LIVE_SOURCES = ['engine', 'lichess-ai', 'lichess-other'];// a source is live only when it is listed here
-  let S = { on: false, speed: null, level: 3, eng: 'adam2' };
+  const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
+  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
+  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   if (!COACHES[S.eng]) S.eng = 'adam2';
+  if (!METHODS[S.method]) S.method = 'course';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -39,13 +41,13 @@
     const my = ++token, p = ply, fen = ctx.fens[p];
     data = { wait: true };
     try {
-      const r = await Engines.bestMove(S.eng, fen, Object.assign({ level: S.level, method: 'course', all: true }, history(p)));
+      const r = await Engines.bestMove(S.eng, fen, Object.assign({ level: S.level, method: S.method, all: true }, history(p)));
       if (my !== token || !allowed(ctx)) return;
       let reply = null;
       if (r.bestmove) {
         const c = new Chess(fen), u = r.bestmove;
         if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
-          const q = await Engines.bestMove(S.eng, c.fen(), { level: 2, method: 'course', moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) });
+          const q = await Engines.bestMove(S.eng, c.fen(), { level: 2, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) });
           if (my !== token || !allowed(ctx)) return;
           reply = { uci: q.bestmove, san: q.san };
         }
@@ -142,10 +144,11 @@
         <button class="btn main" data-coach="step" ${step >= list.length - 1 ? 'disabled' : ''}>Next ▶</button></div>`;
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
+  const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
   function inner() {
     const sp = speed();
     return `<div class="chead"><h2>🧑‍🏫 Coach</h2><div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Off</button></div></div>
-      ${allowed(ctx) ? engSeg() : ''}
+      ${allowed(ctx) ? engSeg() + methodSeg() : ''}
       ${body()}${window.Coach.controls ? window.Coach.controls() : ''}`;
   }
   const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
@@ -197,9 +200,9 @@
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-coach]'); if (!b) return;
     const a = b.dataset.coach;
-    if (a === 'eng') {                                       // which Adam coaches: from the setup screen or during a game
-      if (S.eng === b.dataset.v) return;
-      S.eng = b.dataset.v; save(); reset(); verdict = null;
+    if (a === 'eng' || a === 'method') {                      // which Adam coaches and how: from the setup screen or during a game
+      if (S[a] === b.dataset.v) return;
+      S[a] = b.dataset.v; save(); reset(); if (a === 'eng') verdict = null;
       if (!ctx) return redraw();
       if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();
@@ -232,7 +235,7 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>` : ''}`;
   document.addEventListener('change', e => {
     if (!e.target.matches || !e.target.matches('[data-coachsw]')) return;
     S.on = e.target.checked; save(); reset(); ctx = null; redraw();
