@@ -7,7 +7,7 @@
 (function () {
   const KEY = 'chesscourse.coach.v1';
   const COACHES = { adam: 'Adam', adam2: 'Adam 2.0' };
-  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
+  const LIVE_SOURCES = ['engine', 'lichess-ai', 'lichess-other'];// a source is live only when it is listed here
   let S = { on: false, speed: null, level: 3, eng: 'adam2' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   if (!COACHES[S.eng]) S.eng = 'adam2';
@@ -232,7 +232,7 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}` : ''}`;
   document.addEventListener('change', e => {
     if (!e.target.matches || !e.target.matches('[data-coachsw]')) return;
     S.on = e.target.checked; save(); reset(); ctx = null; redraw();
