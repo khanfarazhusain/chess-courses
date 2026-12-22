@@ -8,7 +8,7 @@
   const KEY = 'chesscourse.coach.v1';
   const COACHES = { adam2: 'Adam 2.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
-  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
+  const LIVE_SOURCES = ['engine', 'lichess-ai', 'lichess-other'];       // a source is live only when it is listed here
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const syncLevel = () => { S.level = Engines.adam2.level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
