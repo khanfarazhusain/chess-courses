@@ -19,7 +19,7 @@
 #cmarks .cpast{position:absolute;inset:0;margin:0}
 #cmarks line{stroke:currentColor;stroke-width:.14;opacity:.85}
 #cmarks marker path{fill:currentColor}
-.ca-his{color:#2D6CDF}.ca-warn{color:#E5483A}.ca-mine{color:#1E9E5A}.ca-pick{color:#E0A800}
+.ca-his{color:#2D6CDF}.ca-warn{color:#E5483A}.ca-mine{color:#1E9E5A}.ca-pick{color:#E0A800}.ca-quick{color:#F2C200}.ca-final{color:#1E9E5A}
 #cmarks rect{fill:rgba(229,72,58,.25);stroke:#E5483A;stroke-width:.06}
 #cmarks rect.cs-target{fill:rgba(42,157,92,.2);stroke:#2A9D5C}
 #cmarks rect.cs-from{fill:rgba(240,190,0,.3);stroke:#E0A800}

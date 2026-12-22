@@ -32,6 +32,53 @@
   // and the judgement terms, so no rule or judgement can pay for lost material.
   const GATE = 50;
 
+  /* M187 Noah's Ark trap, checked with legal moves: is m the c-pawn push that wins his bishop on b3 (b6)? */
+  function noahsArk(fen, m) {
+    const Chess = ChessLib(), g = new Chess(fen), me = g.turn(), bsq = me === 'b' ? 'b3' : 'b6';
+    const b = g.get(bsq), from = g.get(m.from);
+    if (!b || b.type !== 'b' || b.color === me || !from || from.type !== 'p' || m.from[0] !== 'c') return false;
+    const stuck = x => x.moves({ square: bsq, verbose: true }).every(q => {
+      x.move(q); const lost = x.moves({ verbose: true }).some(r => r.to === q.to); x.undo();
+      return lost && (!q.captured || q.captured === 'p');
+    });
+    if (m.to === (me === 'b' ? 'c4' : 'c5')) {                        // the last push: his bishop is attacked with no way out
+      return !!g.move({ from: m.from, to: m.to }) && g.moves({ verbose: true }).length > 0 && !g.in_check() && stuck(g);
+    }
+    if (m.to !== (me === 'b' ? 'c5' : 'c4') || !g.move({ from: m.from, to: m.to })) return false;
+    const next = me === 'b' ? 'c4' : 'c5';
+    const flip = x => { const f = x.fen().split(' '); f[1] = me; f[3] = '-'; return new Chess(f.join(' ')); };
+    if (!flip(g).moves({ verbose: true }).some(q => q.from === m.to && g.get(q.to) && g.get(q.to).type === 'q')) return false;      // the push must hit the queen
+    const retreats = g.moves({ verbose: true }).filter(q => {          // his safe queen moves: the queen has to go
+      if (q.piece !== 'q') return false;
+      g.move(q); const hit = g.moves({ verbose: true }).some(r => r.to === q.to); g.undo();
+      return !hit;
+    });
+    return retreats.length > 0 && retreats.every(reply => {
+      g.move(reply);
+      let trapped = false;
+      if (g.move({ from: m.to, to: next })) {
+        trapped = !!g.get(bsq) && g.moves({ square: bsq, verbose: true }).every(q => {
+          g.move(q); const lost = g.moves({ verbose: true }).some(r => r.to === q.to); g.undo();
+          return lost && (!q.captured || q.captured === 'p');
+        });
+        g.undo();
+      }
+      g.undo();
+      return trapped;
+    });
+  }
+
+  /* the start of the same trap: I take on d4 (d5), his queen takes back, and then the c-pawn push works */
+  function arkSetup(fen, m) {
+    const Chess = ChessLib(), g = new Chess(fen), me = g.turn(), d = me === 'b' ? 'd4' : 'd5';
+    if (m.to !== d || !m.captured || !g.move({ from: m.from, to: m.to })) return false;
+    const take = g.moves({ verbose: true }).find(q => q.to === d && q.piece === 'q');
+    if (!take) return false;
+    g.move(take);
+    const after = g.fen();
+    return g.moves({ verbose: true }).some(q => q.piece === 'p' && q.from[0] === 'c' && noahsArk(after, { from: q.from, to: q.to }));
+  }
+
   /* ---------- calculation (step 6): to a quiet position, then judge ---------- */
   const mvv = m => (m.cap ? VAL[m.cap] * 10 : 0) + (m.promo ? 800 : 0);
   function mateInOne(a, c) {                       // U059/U122: a mate in one for colour c, if there is one
@@ -98,7 +145,7 @@
   /* ---------- the move loop ---------- */
   // each level: how long Adam may calculate (ms), how deep at most, and how deep at least even when time is short
   // mine: for the course method, how many of my forcing moves a line may have (two or three, plus one more: U119, U132)
-  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1, mine: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2, mine: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3, mine: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4, mine: 4 } };
+  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1, mine: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2, mine: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3, mine: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4, mine: 4 }, 5: { ms: 5000, maxDepth: 64, minDepth: 5, mine: 5 } };
 
   function think(fen, opts = {}) {
     const t0 = Date.now(), Chess = ChessLib();
@@ -107,7 +154,7 @@
     const clock = opts.clock && opts.clock.me != null ? opts.clock : null;
     let level = opts.level || 3, timeLow = false, timeNote = null;
     if (clock) {
-      const ms = clock.me, cap = ms < 15000 ? 1 : ms < 30000 ? 2 : ms < 60000 ? 3 : 4;
+      const ms = clock.me, cap = ms < 15000 ? 1 : ms < 30000 ? 2 : ms < 60000 ? 3 : 5;
       timeLow = ms < 30000 || (clock.him != null && ms < 60000 && ms < clock.him / 3);
       if (cap < level) { timeNote = `${Math.round(ms / 1000)} s left: level ${level} becomes level ${cap}`; level = cap; }
       else if (timeLow) timeNote = `${Math.round(ms / 1000)} s left: time trouble, play safe`;
@@ -504,6 +551,13 @@
       }
       if (!cands.some(c => !c.out)) { safety.forced = true; for (const c of cands) if (c.sac === 'blocked') { c.out = null; c.sac = 'forced'; } }
     }
+    /* M33: if a queen wins cleanly, take the queen. A line of the calculation only promotes to a queen, so a rook or
+     * bishop looked just as good; they stay only when they mate or when the queen would stalemate. */
+    for (const c of cands) {
+      if (c.out || c.mate || (c.m.promotion !== 'r' && c.m.promotion !== 'b')) continue;
+      const q = cands.find(z => z.m.from === c.m.from && z.m.to === c.m.to && z.m.promotion === 'q');
+      if (q && !q.out && !q.stalemate) c.out = 'gate';
+    }
     const kept = cands.filter(c => !c.out);
     // tactics end the discussion: a mate is played at once (U230 order 1)
     let pick = kept.find(c => c.calc >= MATE - 1000) || null;
@@ -607,6 +661,78 @@
       if (best && best !== pick && gain(best) > gain(pick) && !pick.m.promotion) { pick = best; pick.rules = pick.rules || []; freeTaken = best; }
       else if (best === pick) freeTaken = best;
     }
+    /* M25 Zwischenzug: after his capture, do not recapture by habit. Checks, captures and threats are calculated much
+     * longer against the chosen move; one that is clearly better (0.6 pawn) is played first. */
+    let between = null;
+    const lastUci = (opts.moves || [])[(opts.moves || []).length - 1];
+    if (lastUci && !pick.mate && !timeLow && level >= 3 && pick.m.captured && sqName(pick.x.t) === lastUci.slice(2, 4)) {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || '');
+      const set = cands.filter(c => c === pick || ((c.kind === 'check' || c.kind === 'capture' || c.kind === 'threat') && c.out !== 'unsafe'));
+      const W = SEARCH.analyse(fen, { timeMs: 3000, maxDepth: 64, minDepth: 5, gate: 1500, history: histFens, only: set.map(id) });
+      const val = c => { const q = W.moves.find(m => m.uci === id(c) && m.exact); return q ? q.v : null; };
+      const base = val(pick);
+      const better = base == null ? null : set.filter(c => c !== pick && val(c) != null && val(c) >= base + 60).sort((p, q) => val(q) - val(p))[0];
+      if (better) { between = `before taking back (${pick.m.san}), ${better.m.san} is stronger: the in-between move (M25)`; pick = better; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
+    }
+    /* M158, course mode: "when you see a good move, look for a better one". Every move, quiet ones too, is calculated
+     * once more; a move at least 0.4 pawn better than the chosen one is played instead. */
+    let second = null, lazy = null, lazyWhy = null, wake = [], lookV = null;
+    // M88: is this a moment to stop and think? (the same signs the student is taught)
+    const critical = [];
+    if (cands.filter(c => c.kind === 'capture').length >= 2) critical.push('several captures are possible');
+    if (hisThreatNow.gain >= 100 || hisMate) critical.push('their move left a threat');
+    if (cands.some(c => c.kind === 'check')) critical.push('I can give check');
+    if (cands.some(c => c.out === 'unsafe')) critical.push('there is a sacrifice to check');
+    const think = critical.length >= 2 || critical.includes('there is a sacrifice to check');
+    if (course && !pick.mate && !between && !timeLow && level >= 3 && !(repC && pick === repC) && !(freeTaken && pick === freeTaken)) {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || '');
+      const W = SEARCH.analyse(fen, { timeMs: think && !opts.clock ? 10000 : 2500, maxDepth: 64, minDepth: 4, gate: 120, history: histFens });
+      const exact = W.moves.filter(q => q.exact), top = exact.slice().sort((p, q) => q.v - p.v)[0];
+      const mine = exact.find(q => q.uci === id(pick));
+      lookV = new Map(exact.map(q => [q.uci, q]));
+      const c = top && cands.find(z => id(z) === top.uci);
+      // a long look at a key moment may also take back a "refused" sacrifice, if it is clearly better
+      const proved = think && !opts.clock && mine && top && top.v >= mine.v + 60;
+      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + 40)) {
+        second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
+        pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = top.v; pick.pv = top.pv;
+      }
+    }
+    /* M187 Noah's Ark: my c-pawn hits his queen and, whatever he answers, the next push leaves his b3/b6 bishop no square */
+    /* M189: no attacking move that wins anything? Then wake up my least active piece.
+     * Activity = the squares the piece controls in his half, his men it attacks counting double. */
+    {
+      const far = sq => (me === 'w' ? (sq >> 3) >= 4 : (sq >> 3) <= 3);
+      const work = (b, sq) => attacksFrom(b, sq).reduce((n, t) => n + (far(t) ? 1 : 0) + (b[t] && b[t].c === o ? 2 : 0), 0);
+      let worst = null;
+      for (let q = 0; q < 64; q++) if (a[q] && a[q].c === me && 'nbr'.includes(a[q].t)) {
+        const v = [work(a, q), H.mobility(a, q)];
+        if (!worst || v[0] < worst.v[0] || (v[0] === worst.v[0] && v[1] < worst.v[1])) worst = { q, v };
+      }
+      if (worst && worst.v[0] <= 1) {                                       // a piece that already works is not "lazy"
+        lazy = { square: sqName(worst.q), piece: NAME[a[worst.q].t], moves: [] };
+        wake = cands.filter(c => c.x.f === worst.q && c.out !== 'unsafe' && see(c.b, c.x.t, o) <= 0 && work(c.b, c.x.t) > worst.v[0]);
+        lazy.moves = wake.map(c => c.m.from + c.m.to);
+      }
+    }
+    if (course && lazy && lookV && !pick.mate && !between && !(repC && pick === repC) && (pick.kind === 'safe' || pick.kind === 'threat')) {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || '');
+      if (wake.includes(pick)) lazyWhy = `it wakes up my least active piece, the ${lazy.piece} on ${lazy.square} (M189)`;
+      else {
+        const mine = lookV.get(id(pick));
+        const good = mine && wake.map(c => ({ c, q: lookV.get(id(c)) })).filter(z => z.q && z.q.v >= mine.v - 35).sort((x, y) => y.q.v - x.q.v)[0];
+        if (good) {
+          lazyWhy = `no attack that wins anything, so I wake up my least active piece, the ${lazy.piece} on ${lazy.square}: ${good.c.m.san} (M189)`;
+          pick = good.c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = good.q.v; pick.pv = good.q.pv; second = null;
+        }
+      }
+    }
+    let ark = null;
+    if (!pick.mate) {
+      const found = cands.filter(c => c.out !== 'unsafe' && (noahsArk(fen, c.m) || arkSetup(fen, c.m)) && c.calc >= pick.calc - 300)[0];
+      if (found) { ark = `Noah's Ark trap (M187): ${found.m.san} closes the pawn net around his bishop`; pick = found; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
+    }
+
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
 
     loop.push({ step: 6, name: 'Calculate to a quiet position, judge in one word', lessons: ['U116', 'U121', 'U131', 'U136', 'U135', 'U132'],
@@ -635,6 +761,10 @@
     if (safety.blocked.length) reasons.push(`safety check: ${safety.blocked.length} move${safety.blocked.length > 1 ? 's' : ''} that give material without a forced return were refused`);
     if (repC && pick === repC) reasons.unshift(`your chosen opening: ${rep0.name} (${opts.opening})`);
     if (devNote) reasons.unshift(devNote);
+    if (between) reasons.unshift(between);
+    if (ark) reasons.unshift(ark);
+    else if (second) reasons.unshift(second);
+    if (lazyWhy) reasons.unshift(lazyWhy);
     if (freeTaken) reasons.unshift(`free ${({ p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' })[freeTaken.m.captured]}: he cannot take back, so take it`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
@@ -663,10 +793,10 @@
     const out = {
       bestmove: pick.m.from + pick.m.to + (pick.m.promotion || ''), san: pick.m.san, engine: 'adam',
       phase, verdict, mode, score: { cp: Math.max(-9999, Math.min(9999, pick.calc >= MATE - 1000 ? 9999 : pick.calc)) },
-      reasons, loop, routine, rules: Object.values(ruleTrace), keyMoment,
+      reasons, loop, routine, rules: Object.values(ruleTrace), keyMoment, critical: { think, signs: critical }, lazy,
       candidates: cands.slice().sort((p, q) => (q.out ? -INF : q.total) - (p.out ? -INF : p.total)).slice(0, opts.all ? 999 : 6).map(c => ({
-        uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, judg: c.judg || [], sac: c.sac || null, total: c.out ? null : c.total,
-        out: !!c.out, spices: c.spices, motifs: (c.motifs || []).map(q => q.name), mate: c.mateName ? c.mateName.name : null })),
+        pv: (c.pv || []).slice(0, 6), uci: c.m.from + c.m.to + (c.m.promotion || ''), san: c.m.san, kind: c.kind, calc: c.calc, rules: c.rules, judg: c.judg || [], sac: c.sac || null, total: c.out ? null : c.total,
+        out: !!c.out, why: c.out || null, quiet: c.quietKey || null, ruleSum: c.ruleSum || 0, judgSum: c.judgSum || 0, spices: c.spices, motifs: (c.motifs || []).map(q => q.name), mate: c.mateName ? c.mateName.name : null })),
       nodes: SA.nodes, depth: SA.depth, method: course ? 'course' : 'engine', ms: Date.now() - t0, level, clock: timeNote,
       structure: struct.map(q => q.name), centre: centre.type, plan: plan.map(q => ({ what: q.what, move: q.move, why: q.why })),
     };

@@ -257,14 +257,14 @@
     const pawnsF = [new Int8Array(8), new Int8Array(8)];
     const minA = [new Int8Array(8).fill(9), new Int8Array(8).fill(9)];     // lowest absolute rank of a pawn per file
     const maxA = [new Int8Array(8).fill(-1), new Int8Array(8).fill(-1)];   // highest absolute rank of a pawn per file
-    const bishops = [0, 0], nonPawn = [0, 0], pawnCount = [0, 0];
+    const bishops = [0, 0], nonPawn = [0, 0], pawnCount = [0, 0], minors = [0, 0], rooks = [0, 0];
     for (let s = 0; s < 64; s++) {
       const p = b[s]; if (!p) continue;
       const c = colourOf(p), t = p & 7, i = c ? mir(s) : s;
       mg[c] += VALS[t] + PST.mg[t][i]; eg[c] += VALS[t] + PST.eg[t][i];
       phase += PHASEW[t];
       if (t === P) { const f = s & 7, r = s >> 3; pawnsF[c][f]++; pawnCount[c]++; if (r < minA[c][f]) minA[c][f] = r; if (r > maxA[c][f]) maxA[c][f] = r; }
-      else if (t !== K) { nonPawn[c] += VALS[t]; if (t === B) bishops[c]++; }
+      else if (t !== K) { nonPawn[c] += VALS[t]; if (t === B) bishops[c]++; if (t === B || t === N) minors[c]++; else if (t === R) rooks[c]++; }
     }
     if (phase > 24) phase = 24;
     // can a pawn of colour pc on file ff still come to attack square s (it stands behind s from its own side)?
@@ -295,6 +295,8 @@
     for (let c = 0; c < 2; c++) {
       const them = c ^ 1;
       if (bishops[c] >= 2) { mg[c] += 30; eg[c] += 45; }                    // U144 the bishop pair
+      // two minor pieces are stronger than a rook and a pawn (M188)
+      if (minors[c] - minors[c ^ 1] >= 2 && rooks[c ^ 1] > rooks[c]) { mg[c] += 130; eg[c] += 90; }
       // pawns: U165 doubled, U166 isolated, U168 passed (by rank), U169 protected
       for (let f = 0; f < 8; f++) {
         const n = pawnsF[c][f]; if (!n) continue;
@@ -722,8 +724,55 @@
     return { best: done ? uciOf(done.best) : uciOf(cands[0].m), value: done ? done.value : 0, depth: depthDone, nodes: S.nodes, ms: Date.now() - t0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
   }
 
-  /* ---------- the root: every candidate gets a value ---------- */
+  /* ---------- the same search in WebAssembly (wasm/adam-search.c), a few times faster ----------
+     The time limits above this file were set for the JavaScript search; the faster one gets the same work done in
+     a fraction of the time, so its clock is divided by SPEED. If WebAssembly cannot start, the JavaScript runs. */
+  const SPEED = 2.5;
+  let fast;                                                                   // undefined: not tried yet, null: none
+  function wasm() {
+    if (fast !== undefined) return fast;
+    fast = null;
+    try {
+      const b64 = root.ADAM_WASM || (typeof require === 'function' ? require('./adam-search-wasm.js').ADAM_WASM || root.ADAM_WASM : null);
+      const text = typeof b64 === 'string' ? (typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary')) : null;
+      if (text) {
+        const bytes = Uint8Array.from(text, ch => ch.charCodeAt(0));
+        fast = new WebAssembly.Instance(new WebAssembly.Module(bytes), { env: { now: () => Date.now() } }).exports;
+      }
+    } catch (e) { fast = null; }
+    return fast;
+  }
   function analyse(fen, opts = {}) {
+    const W = opts.js ? null : wasm();
+    if (!W) return analyseJS(fen, opts);
+    const t0 = Date.now(), pos = new Pos(fen), me = pos.stm;
+    const input = new Int32Array(W.memory.buffer, W.input(), 1400);
+    input.set(pos.b); input[64] = pos.stm; input[65] = pos.castle; input[66] = pos.ep; input[67] = pos.half;
+    let n = 0;
+    for (const f of opts.history || []) { try { const h = new Pos(f).h1; if (n < 1000) input[69 + n++] = h | 0; } catch (e) { /* ignore */ } }
+    input[68] = n;
+    let only = null;
+    if (opts.only) { const keep = new Set(opts.only); only = pos.legalMoves(true).filter(m => keep.has(uciOf(m))); }
+    input[1100] = only ? only.length : -1;
+    if (only) input.set(only, 1101);
+    const at = W.analyse((opts.timeMs || 400) / (opts.speed || SPEED), opts.nodes || 1e15, opts.gate == null ? 70 : opts.gate, opts.maxDepth || 64, Math.min(opts.minDepth || 2, opts.maxDepth || 64)) >> 2;
+    const o = new Int32Array(W.memory.buffer);
+    const best = o[at], value = o[at + 1], depth = o[at + 2], nodes = o[at + 3], count = o[at + 4];
+    if (!count) return { best: null, value, depth: 0, nodes: 0, moves: [] };
+    const startMat = pos.material(me), moves = [];
+    let i = at + 5;
+    for (let k = 0; k < count; k++) {
+      const m = o[i], v = o[i + 1], exact = !!o[i + 2], mat = [o[i + 3], o[i + 4]], len = o[i + 5];
+      const pv = []; for (let j = 0; j < len; j++) pv.push(uciOf(o[i + 6 + j]));
+      i += 6 + len;
+      moves.push({ uci: uciOf(m), m, v, exact, pv, leafMat: mat[me], startMat });
+    }
+    moves.sort((p, q) => q.v - p.v);
+    return { best: best ? uciOf(best) : moves[0].uci, value: best ? value : moves[0].v, depth, nodes, ms: Date.now() - t0, moves };
+  }
+
+  /* ---------- the root: every candidate gets a value ---------- */
+  function analyseJS(fen, opts = {}) {
     const t0 = Date.now();
     const pos = new Pos(fen);
     const rep = [];
@@ -811,7 +860,7 @@
     return evaluate(new Pos(fen + ' ' + stm + ' - - 0 1'));
   }
 
-  const API = { analyse, analyseCourse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
+  const API = { hasWasm: () => !!wasm(), analyse, analyseCourse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
     // material after a line of uci moves, for the safety check (colour c: 0 white, 1 black)
     lineMaterial(fen, ucis) { const pos = new Pos(fen); const c = pos.stm; let n = 0; for (const u of ucis) { const m = pos.legalMoves(true).find(x => uciOf(x) === u); if (!m) break; pos.make(m); n++; } return { mat: pos.material(c), plies: n }; },
   };
