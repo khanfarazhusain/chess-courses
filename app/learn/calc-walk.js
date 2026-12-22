@@ -135,14 +135,14 @@
   function short0(f) { return f.split(' ').slice(0, 2).join(' '); }
   function loadDeep() {
     if (!Wc) return;
-    const key = id, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
+    const at = id, lvl = Engines.adam2 ? Engines.adam2.level() : 5, key = at + '|' + lvl, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
     if (DEEP[key] && !DEEP[key].then) return showDeep(key);
     if (!DEEP[key]) {
       if (!window.Engines) { DEEP[key] = { err: 'The engine is not loaded.' }; return showDeep(key); }
-      DEEP[key] = Engines.bestMove('adam2', fullFen(fen0), { method: 'engine', trace: true, all: true, level: 4 })
+      DEEP[key] = Engines.bestMove('adam2', fullFen(fen0), { method: 'engine', trace: true, all: true, level: lvl })
         .then(r => { DEEP[key] = r && r.trace ? { steps: deepSteps(fen0, r.trace, mv0) } : { err: 'Adam gave no calculation for this position.' }; })
         .catch(e => { DEEP[key] = { err: 'Adam could not calculate this position: ' + (e && e.message || e) }; })
-        .then(() => { if (id === key && mode === 'deep') showDeep(key); });
+        .then(() => { if (id === at && mode === 'deep') showDeep(key); });
     }
     W = { steps: [{ g: 'dstart', h: 'Deep calculation…', fen: fen0, ar: [], sq: [], t: 'Adam is searching every move of this position, deep. This takes a few seconds the first time.' }] }; step = 0; draw();
   }

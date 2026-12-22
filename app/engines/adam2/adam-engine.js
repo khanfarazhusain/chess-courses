@@ -22,7 +22,11 @@
   });
   E.sources.adam2 = 'https://github.com/khanfarazhusain/chess-courses/tree/main/app/engines/adam';
   E.licences.push(() => `<b>Adam 2.0</b>, this app's own rule-based engine and coach, built from this app's course lessons; part of this app (AGPL v3).`);
+  /* How deep Adam 2.0 analyses (coach, game review, Puzzle Lab, Calculation Lab): 1-5, chosen by the user. */
+  const LKEY = 'chesscourse.adam2.level';
   E.adam2 = {
+    level: () => { let n = 5; try { n = +localStorage.getItem(LKEY) || 5; } catch (e) { /* no storage */ } return Math.min(5, Math.max(1, n)); },
+    setLevel: n => { try { localStorage.setItem(LKEY, String(n)); } catch (e) { /* storage full */ } },
     review: (moves, opts) => call({ type: 'review', moves, opts }, 'adam2check'),
     explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }, 'adam2check'),
   };

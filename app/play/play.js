@@ -28,7 +28,7 @@
      kind: 'elo'   = a real playing-strength setting (Elo) from the engine itself
            'nodes' = search size (Lc0), not an Elo
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
-  const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep']];
+  const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep'], [5, 'Max']];
   const ENG = [
     { id: 'adam2', name: 'Adam 2.0', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
       note: 'Adam 2.0 plays by the course\'s own rules and explains every move. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
@@ -295,7 +295,7 @@
       const coach = 'adam2';
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
-      try { const t = await Engines[coach].explain(before, uci, { level: 4 }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
+      try { const t = await Engines[coach].explain(before, uci, { level: Engines.adam2.level() }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     }
@@ -511,7 +511,7 @@
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
     const g = G, coach = 'adam2'; g.reviewing = true; draw();
-    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: 4 }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
+    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines.adam2.level() }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; saveP(); if (G === g) draw();
   }
 
@@ -521,7 +521,7 @@
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
     if (isAdam(id)) {
-      h += `<div class="seg four">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
+      h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>
         <div class="seg two">${[['engine', 'Deep (strongest)'], ['course', 'Course method']].map(([m, t]) => `<button class="${(s.method || 'engine') === m ? 'on' : ''}" data-pmethod="${m}">${t}</button>`).join('')}</div>
         <p class="muted small">${(s.method || 'engine') === 'course'

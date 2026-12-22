@@ -145,7 +145,7 @@
   /* ---------- the move loop ---------- */
   // each level: how long Adam may calculate (ms), how deep at most, and how deep at least even when time is short
   // mine: for the course method, how many of my forcing moves a line may have (two or three, plus one more: U119, U132)
-  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1, mine: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2, mine: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3, mine: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4, mine: 4 } };
+  const LEVELS = { 1: { ms: 60, maxDepth: 2, minDepth: 1, mine: 1 }, 2: { ms: 200, maxDepth: 4, minDepth: 2, mine: 2 }, 3: { ms: 700, maxDepth: 64, minDepth: 3, mine: 3 }, 4: { ms: 2000, maxDepth: 64, minDepth: 4, mine: 4 }, 5: { ms: 5000, maxDepth: 64, minDepth: 5, mine: 5 } };
 
   function think(fen, opts = {}) {
     const t0 = Date.now(), Chess = ChessLib();
@@ -154,7 +154,7 @@
     const clock = opts.clock && opts.clock.me != null ? opts.clock : null;
     let level = opts.level || 3, timeLow = false, timeNote = null;
     if (clock) {
-      const ms = clock.me, cap = ms < 15000 ? 1 : ms < 30000 ? 2 : ms < 60000 ? 3 : 4;
+      const ms = clock.me, cap = ms < 15000 ? 1 : ms < 30000 ? 2 : ms < 60000 ? 3 : 5;
       timeLow = ms < 30000 || (clock.him != null && ms < 60000 && ms < clock.him / 3);
       if (cap < level) { timeNote = `${Math.round(ms / 1000)} s left: level ${level} becomes level ${cap}`; level = cap; }
       else if (timeLow) timeNote = `${Math.round(ms / 1000)} s left: time trouble, play safe`;

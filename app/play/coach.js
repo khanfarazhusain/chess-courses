@@ -11,7 +11,7 @@
   const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
-  S.level = 4;                                                  // the coach always analyses at level 4 (Deep)
+  const syncLevel = () => { S.level = Engines.adam2.level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
   if (!METHODS[S.method]) S.method = 'course';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -46,6 +46,7 @@
   const fastGame = () => allowed(ctx);
   async function think() {
     if (!S.on || !allowed(ctx) || data) return;
+    syncLevel();
     const my = ++token, p = ply, fen = ctx.fens[p];
     const id = [S.eng, S.level, S.method, S.opening, ...ctx.fens.slice(0, p + 1)].join('|');
     if (memo.has(id)) { data = memo.get(id); return render(); }
@@ -87,6 +88,7 @@
   }
   async function explain(p) {
     if (!S.on || !allowed(ctx)) return;
+    syncLevel();
     const key = ctx.key, u = ctx.moves[p], eng = S.eng;
     verdict = { p, wait: true };
     try {
@@ -200,6 +202,7 @@
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
+  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines.adam2.level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
@@ -208,7 +211,7 @@
   function inner() {
     const sp = speed();
     return `<div class="chead"><h2>🧑‍🏫 Coach</h2><div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Off</button></div></div>
-      ${allowed(ctx) ? engSeg() + methodSeg() + openingHTML() : ''}
+      ${allowed(ctx) ? engSeg() + methodSeg() + levelSeg() + openingHTML() : ''}
       ${body()}${window.Coach.controls ? window.Coach.controls() : ''}`;
   }
   const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
@@ -297,6 +300,12 @@
     if (a === 'eng' || a === 'method') {                      // which Adam coaches and how: from the setup screen or during a game
       if (S[a] === b.dataset.v) return;
       S[a] = b.dataset.v; save(); reset(); if (a === 'eng') verdict = null;
+      if (!ctx) return redraw();
+      if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+      return render();
+    }
+    if (a === 'level') {                                       // how deep the coach analyses
+      Engines.adam2.setLevel(+b.dataset.v); reset();
       if (!ctx) return redraw();
       if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();
