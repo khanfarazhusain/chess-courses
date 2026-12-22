@@ -724,8 +724,55 @@
     return { best: done ? uciOf(done.best) : uciOf(cands[0].m), value: done ? done.value : 0, depth: depthDone, nodes: S.nodes, ms: Date.now() - t0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
   }
 
-  /* ---------- the root: every candidate gets a value ---------- */
+  /* ---------- the same search in WebAssembly (wasm/adam-search.c), a few times faster ----------
+     The time limits above this file were set for the JavaScript search; the faster one gets the same work done in
+     a fraction of the time, so its clock is divided by SPEED. If WebAssembly cannot start, the JavaScript runs. */
+  const SPEED = 2.5;
+  let fast;                                                                   // undefined: not tried yet, null: none
+  function wasm() {
+    if (fast !== undefined) return fast;
+    fast = null;
+    try {
+      const b64 = root.ADAM_WASM || (typeof require === 'function' ? require('./adam-search-wasm.js').ADAM_WASM || root.ADAM_WASM : null);
+      const text = typeof b64 === 'string' ? (typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary')) : null;
+      if (text) {
+        const bytes = Uint8Array.from(text, ch => ch.charCodeAt(0));
+        fast = new WebAssembly.Instance(new WebAssembly.Module(bytes), { env: { now: () => Date.now() } }).exports;
+      }
+    } catch (e) { fast = null; }
+    return fast;
+  }
   function analyse(fen, opts = {}) {
+    const W = opts.js ? null : wasm();
+    if (!W) return analyseJS(fen, opts);
+    const t0 = Date.now(), pos = new Pos(fen), me = pos.stm;
+    const input = new Int32Array(W.memory.buffer, W.input(), 1400);
+    input.set(pos.b); input[64] = pos.stm; input[65] = pos.castle; input[66] = pos.ep; input[67] = pos.half;
+    let n = 0;
+    for (const f of opts.history || []) { try { const h = new Pos(f).h1; if (n < 1000) input[69 + n++] = h | 0; } catch (e) { /* ignore */ } }
+    input[68] = n;
+    let only = null;
+    if (opts.only) { const keep = new Set(opts.only); only = pos.legalMoves(true).filter(m => keep.has(uciOf(m))); }
+    input[1100] = only ? only.length : -1;
+    if (only) input.set(only, 1101);
+    const at = W.analyse((opts.timeMs || 400) / (opts.speed || SPEED), opts.nodes || 1e15, opts.gate == null ? 70 : opts.gate, opts.maxDepth || 64, Math.min(opts.minDepth || 2, opts.maxDepth || 64)) >> 2;
+    const o = new Int32Array(W.memory.buffer);
+    const best = o[at], value = o[at + 1], depth = o[at + 2], nodes = o[at + 3], count = o[at + 4];
+    if (!count) return { best: null, value, depth: 0, nodes: 0, moves: [] };
+    const startMat = pos.material(me), moves = [];
+    let i = at + 5;
+    for (let k = 0; k < count; k++) {
+      const m = o[i], v = o[i + 1], exact = !!o[i + 2], mat = [o[i + 3], o[i + 4]], len = o[i + 5];
+      const pv = []; for (let j = 0; j < len; j++) pv.push(uciOf(o[i + 6 + j]));
+      i += 6 + len;
+      moves.push({ uci: uciOf(m), m, v, exact, pv, leafMat: mat[me], startMat });
+    }
+    moves.sort((p, q) => q.v - p.v);
+    return { best: best ? uciOf(best) : moves[0].uci, value: best ? value : moves[0].v, depth, nodes, ms: Date.now() - t0, moves };
+  }
+
+  /* ---------- the root: every candidate gets a value ---------- */
+  function analyseJS(fen, opts = {}) {
     const t0 = Date.now();
     const pos = new Pos(fen);
     const rep = [];
@@ -813,7 +860,7 @@
     return evaluate(new Pos(fen + ' ' + stm + ' - - 0 1'));
   }
 
-  const API = { analyse, analyseCourse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
+  const API = { hasWasm: () => !!wasm(), analyse, analyseCourse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
     // material after a line of uci moves, for the safety check (colour c: 0 white, 1 black)
     lineMaterial(fen, ucis) { const pos = new Pos(fen); const c = pos.stm; let n = 0; for (const u of ucis) { const m = pos.legalMoves(true).find(x => uciOf(x) === u); if (!m) break; pos.make(m); n++; } return { mat: pos.material(c), plies: n }; },
   };
