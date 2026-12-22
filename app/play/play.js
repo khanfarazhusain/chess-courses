@@ -295,7 +295,7 @@
       const coach = 'adam2';
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
-      try { const t = await Engines[coach].explain(before, uci, { level: 2 }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
+      try { const t = await Engines[coach].explain(before, uci, { level: 4 }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     }
@@ -511,7 +511,7 @@
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
     const g = G, coach = 'adam2'; g.reviewing = true; draw();
-    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: 1 }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
+    try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: 4 }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; saveP(); if (G === g) draw();
   }
 

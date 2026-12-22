@@ -4,24 +4,26 @@
  */
 (function () {
   const E = window.Engines, { abs, W } = E.internals;
-  function start() {
+  /* Separate workers ("lanes") so that one job does not wait behind another: the opponent's move (adam2),
+   * the coach's suggestion (adam2coach), and checking moves already played (adam2check). Same engine in each. */
+  function start(key) {
     const w = new Worker(abs('adam2/adam-worker.js'));
     const s = { worker: w, n: 0, wait: {} };
     w.onmessage = e => { const d = e.data, p = s.wait[d.id]; if (!p) return; delete s.wait[d.id]; d.ok ? p.res(d.r) : p.rej(new Error(d.error)); };
-    w.onerror = e => { Object.values(s.wait).forEach(p => p.rej(new Error(e.message || 'Adam 2.0 stopped'))); s.wait = {}; E.stop('adam2'); };
+    w.onerror = e => { Object.values(s.wait).forEach(p => p.rej(new Error(e.message || 'Adam 2.0 stopped'))); s.wait = {}; E.stop(key); };
     s.call = msg => new Promise((res, rej) => { const id = ++s.n; s.wait[id] = { res, rej }; w.postMessage({ ...msg, id }); });
     return s;
   }
-  const call = msg => (W.adam2 || (W.adam2 = start())).call(msg);
+  const call = (msg, key = 'adam2') => (W[key] || (W[key] = start(key))).call(msg);
   E.register('adam2', {
     label: 'Adam 2.0 (rule-based coach)', builtin: true, files: [],
     note: 'Built into the app: no download. Plays by the rules of the course and explains every move.',
-    move: (fen, o = {}) => call({ type: 'think', fen, opts: o }),
+    move: (fen, o = {}) => { const { lane, ...opts } = o; return call({ type: 'think', fen, opts }, lane ? 'adam2' + lane : 'adam2'); },
   });
   E.sources.adam2 = 'https://github.com/khanfarazhusain/chess-courses/tree/main/app/engines/adam';
   E.licences.push(() => `<b>Adam 2.0</b>, this app's own rule-based engine and coach, built from this app's course lessons; part of this app (AGPL v3).`);
   E.adam2 = {
-    review: (moves, opts) => call({ type: 'review', moves, opts }),
-    explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }),
+    review: (moves, opts) => call({ type: 'review', moves, opts }, 'adam2check'),
+    explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }, 'adam2check'),
   };
 })();

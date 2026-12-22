@@ -164,7 +164,7 @@ function info(){
   $('info').innerHTML=h;
 }
 let testing=0,frames=[],fi=0,cur_m=null,asked=0;
-const think=(fen,method,history)=>new Promise(res=>{const w=new Worker('../engines/adam2/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:3,method,all:true},history)})});
+const think=(fen,method,history)=>new Promise(res=>{const w=new Worker('../engines/adam2/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:4,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const METHOD={
