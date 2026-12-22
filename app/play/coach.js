@@ -6,9 +6,9 @@
  * allowed() below; think() and explain() are the only calls to the engine and both check it. */
 (function () {
   const KEY = 'chesscourse.coach.v1';
-  const COACHES = { adam: 'Adam', adam2: 'Adam 2.0' };
+  const COACHES = { adam2: 'Adam 2.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
-  const LIVE_SOURCES = ['engine', 'lichess-ai', 'lichess-other'];       // a source is live only when it is listed here
+  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   if (!COACHES[S.eng]) S.eng = 'adam2';
@@ -36,11 +36,26 @@
 
   /* ---------- the engine, always behind allowed() ---------- */
   const history = p => ({ moves: ctx.moves.slice(0, p), fens: ctx.fens.slice(0, p) });
+  /* Fast answer: a quick look is shown first, the full calculation replaces it. (Only where allowed() gives help.) */
+  const fastGame = () => allowed(ctx);
   async function think() {
     if (!S.on || !allowed(ctx) || data) return;
     const my = ++token, p = ply, fen = ctx.fens[p];
     data = { wait: true };
+    let quick = null;
     try {
+      if (fastGame() && S.level > 2) {
+        const f = await Engines.bestMove(S.eng, fen, Object.assign({ level: 2, method: S.method, opening: S.opening, all: true }, history(p)));
+        if (my !== token || !allowed(ctx)) return;
+        const after = new Chess(fen), u = f.bestmove;
+        let back = null;
+        if (u && after.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !after.game_over()) {
+          const q = await Engines.bestMove(S.eng, after.fen(), { level: 1, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) });
+          if (my !== token || !allowed(ctx)) return;
+          back = { uci: q.bestmove, san: q.san };
+        }
+        quick = f; data = { r: f, reply: back, quick: true }; render();
+      }
       const r = await Engines.bestMove(S.eng, fen, Object.assign({ level: S.level, method: S.method, opening: S.opening, all: true }, history(p)));
       if (my !== token || !allowed(ctx)) return;
       let reply = null;
@@ -52,7 +67,7 @@
           reply = { uci: q.bestmove, san: q.san };
         }
       }
-      data = { r, reply };
+      data = { r, reply, changed: quick && quick.bestmove !== r.bestmove ? quick.san : null };
     } catch (e) { if (my !== token) return; data = { error: String((e && e.message) || e) }; }
     render();
   }
@@ -158,9 +173,10 @@
       const l = myPlies(), i = l.indexOf(ply);
       nav = `<div class="cmv"><button class="btn ghost" data-coach="prev" ${i <= 0 ? 'disabled' : ''}>◀</button><span>Your move ${i + 1} of ${l.length}: you played <b>${esc(sanAt(ply, ctx.moves[ply]))}</b></span><button class="btn ghost" data-coach="next" ${i >= l.length - 1 ? 'disabled' : ''}>▶</button></div>`;
     }
-    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${answer(s.id)}${courseHTML(s.id)}</div>`;
+    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${data.quick ? '<p class="muted">⚡ Quick answer. Checking deeper…</p>' : data.changed ? `<p class="perr">Deeper look: <b>${esc(data.r.san)}</b> is better than ${esc(data.changed)}.</p>` : ''}${answer(s.id)}${courseHTML(s.id)}</div>`;
     const mark = s.id === 3 ? `<button class="btn ${marking ? 'main' : 'ghost'}" data-coach="mark">${marking ? 'Done marking' : 'Mark my moves'}</button>` : '';
-    return `${verdictHTML()}${nav}<p class="cstep">Step ${step + 1} of ${list.length}</p><p class="cq">${esc(s.q)}</p>
+    const calcBtn = canShowCalc() && s.id >= 3 ? '<button class="btn ghost" data-coach="calc">▶ Show the calculation</button><p class="small" id="calcout"></p>' : '';
+    return `${calcBtn}${verdictHTML()}${nav}<p class="cstep">Step ${step + 1} of ${list.length}</p><p class="cq">${esc(s.q)}</p>
       ${s.id === 3 && picks.length ? `<p class="small">Marked: <b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b></p>` : ''}${ans}
       <div class="cbtns">${mark}
         <button class="btn main" data-coach="step" ${step >= list.length - 1 ? 'disabled' : ''}>Next ▶</button></div>`;
@@ -181,6 +197,34 @@
   const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
 
   /* ---------- marks on the game board (one board only) ---------- */
+  /* ---------- show the calculation: the coach's three best lines, one arrow at a time ---------- */
+  let calcRun = 0;
+  const canShowCalc = () => !!(ctx && data && data.r && allowed(ctx) && (ctx.source !== 'lichess-other' || ctx.over));   // never against a person while the game runs
+  function showCalc() {
+    if (!canShowCalc()) return;
+    const my = ++calcRun, key = ctx.key, at = ply, lines = data.r.candidates.filter(c => !c.out && c.pv && c.pv.length).slice(0, 3);
+    const fl = !!ctx.flip, xy = q => { const f = q.charCodeAt(0) - 97, r = +q[1]; return fl ? [7 - f + .5, r - .5] : [f + .5, 8 - r + .5]; };
+    let i = 0, n = 0;
+    paint();
+    const tick = () => {
+      const out = document.getElementById('calcout'), svg = document.querySelector('#cmarks svg');
+      if (my !== calcRun || !ctx || ctx.key !== key || ply !== at || !canShowCalc() || !svg || !out || i >= lines.length) return;
+      const l = lines[i]; n++;
+      const c = new Chess(ctx.fens[at]), san = [];
+      let h = '';
+      l.pv.slice(0, n).forEach((u, k) => {
+        const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (!m) return;
+        san.push(m.san);
+        const [a, b] = xy(u.slice(0, 2)), [d, e] = xy(u.slice(2, 4)), col = k % 2 ? '#d03b3b' : '#1a8f3c';
+        h += `<line x1="${a}" y1="${b}" x2="${d}" y2="${e}" stroke="${col}" stroke-width=".13" stroke-linecap="round" opacity=".85"/><circle cx="${d}" cy="${e}" r=".27" fill="${col}"/><text x="${d}" y="${e + .11}" font-size=".32" text-anchor="middle" fill="#fff">${k + 1}</text>`;
+      });
+      svg.innerHTML = h;
+      out.textContent = `Line ${i + 1} of ${lines.length}: ${san.join('  ')} (value ${(l.calc / 100).toFixed(1)})`;
+      if (n >= l.pv.length) { i++; n = 0; }
+      setTimeout(tick, n ? 900 : 1800);
+    };
+    tick();
+  }
   function paint() {
     const old = document.getElementById('cmarks'); if (old) old.remove();
     const wrap = document.querySelector('.play .pbwrap');
@@ -235,6 +279,7 @@
       return render();
     }
     if (!ctx) return;
+    if (a === 'calc') return showCalc();
     if (a === 'off') { S.on = false; save(); reset(); redraw(); return; }
     if (a === 'speed') { S.speed = b.dataset.v; save(); step = 0; marking = false; }
     else if (a === 'step') { step++; marking = false; from = null; }
