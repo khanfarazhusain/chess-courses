@@ -727,7 +727,7 @@
   /* ---------- the same search in WebAssembly (wasm/adam-search.c), a few times faster ----------
      The time limits above this file were set for the JavaScript search; the faster one gets the same work done in
      a fraction of the time, so its clock is divided by SPEED. If WebAssembly cannot start, the JavaScript runs. */
-  const SPEED = 2.5;
+  const SPEED = 4;
   let fast;                                                                   // undefined: not tried yet, null: none
   function wasm() {
     if (fast !== undefined) return fast;

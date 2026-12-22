@@ -14,6 +14,11 @@ static const int PHASEW[7] = {0, 0, 1, 1, 2, 4, 0};
 
 static int KN[64][8], KNn[64], KG[64][8], KGn[64], RAY[8][64][7], RAYn[8][64];
 static u32 ZP1[1024], ZP2[1024], ZC1[16], ZC2[16], ZE1[8], ZE2[8], ZS1, ZS2;
+typedef unsigned long long u64;
+static u64 occ[2], pawnBB[2], knightBB[2], kingBB[2], rqBB[2], bqBB[2];      /* kept in step with bd[] */
+static u64 KNm[64], KGm[64], RAYm[8][64], PAWNm[2][64];                       /* PAWNm[c][s]: squares a c pawn attacks s from */
+#define BIT(s) (1ULL << (s))
+#define LSB(x) __builtin_ctzll(x)
 static int PSTmg[7][64], PSTeg[7][64], CASTLE_MASK[64];
 
 static int iabs(int x) { return x < 0 ? -x : x; }
@@ -37,6 +42,14 @@ static void init(void) {
     for (int i = 0; i < 8; i++) { int ff = f + JMP[i][0], rr = r + JMP[i][1]; if (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) KN[s][KNn[s]++] = rr * 8 + ff; }
     for (int i = 0; i < 8; i++) { int ff = f + DIRS[i][0], rr = r + DIRS[i][1]; if (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) KG[s][KGn[s]++] = rr * 8 + ff; }
     for (int d = 0; d < 8; d++) { int ff = f + DIRS[d][0], rr = r + DIRS[d][1]; while (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) { RAY[d][s][RAYn[d][s]++] = rr * 8 + ff; ff += DIRS[d][0]; rr += DIRS[d][1]; } }
+  }
+  for (int s = 0; s < 64; s++) {
+    for (int i = 0; i < KNn[s]; i++) KNm[s] |= BIT(KN[s][i]);
+    for (int i = 0; i < KGn[s]; i++) KGm[s] |= BIT(KG[s][i]);
+    for (int d = 0; d < 8; d++) for (int i = 0; i < RAYn[d][s]; i++) RAYm[d][s] |= BIT(RAY[d][s][i]);
+    int f = s & 7;
+    if (s >= 8) { if (f > 0) PAWNm[0][s] |= BIT(s - 9); if (f < 7) PAWNm[0][s] |= BIT(s - 7); }
+    if (s < 56) { if (f > 0) PAWNm[1][s] |= BIT(s + 7); if (f < 7) PAWNm[1][s] |= BIT(s + 9); }
   }
   for (int i = 0; i < 1024; i++) { ZP1[i] = rnd(); ZP2[i] = rnd(); }
   for (int i = 0; i < 16; i++) { ZC1[i] = rnd(); ZC2[i] = rnd(); }
@@ -71,6 +84,20 @@ static int bd[64], stm, castle, ep, half_, ksq[2], sp;
 static u32 h1_, h2_;
 static Undo st[2048];
 
+static void flip(int p, int s) {                                              /* put or take piece p on square s */
+  int c = colourOf(p), t = p & 7; u64 b = BIT(s);
+  occ[c] ^= b;
+  if (t == P) pawnBB[c] ^= b;
+  else if (t == N) knightBB[c] ^= b;
+  else if (t == K) kingBB[c] ^= b;
+  else { if (t == R || t == Q) rqBB[c] ^= b; if (t == B || t == Q) bqBB[c] ^= b; }
+}
+/* the squares a slider on s sees in direction d, up to and including the first piece */
+static inline u64 ray(int d, int s, u64 all) {
+  u64 m = RAYm[d][s], x = m & all;
+  if (x) { int up = d == 0 || d == 2 || d == 4 || d == 6; int first = up ? LSB(x) : 63 - __builtin_clzll(x); m ^= RAYm[d][first]; }
+  return m;
+}
 static void rehash(void) {
   u32 a = 0, b = 0;
   for (int s = 0; s < 64; s++) if (bd[s]) { a ^= ZP1[bd[s] * 64 + s]; b ^= ZP2[bd[s] * 64 + s]; }
@@ -80,18 +107,10 @@ static void rehash(void) {
   h1_ = a; h2_ = b;
 }
 static int attacked(int s, int by) {
-  int base = by ? BLACK : 0, pf = s & 7;
-  if (by == 0) { if (s >= 8) { if (pf > 0 && bd[s - 9] == (P | base)) return 1; if (pf < 7 && bd[s - 7] == (P | base)) return 1; } }
-  else { if (s < 56) { if (pf > 0 && bd[s + 7] == (P | base)) return 1; if (pf < 7 && bd[s + 9] == (P | base)) return 1; } }
-  for (int i = 0; i < KNn[s]; i++) if (bd[KN[s][i]] == (N | base)) return 1;
-  for (int i = 0; i < KGn[s]; i++) if (bd[KG[s][i]] == (K | base)) return 1;
-  for (int d = 0; d < 8; d++) {
-    for (int i = 0; i < RAYn[d][s]; i++) {
-      int p = bd[RAY[d][s][i]]; if (!p) continue;
-      if (colourOf(p) == by) { int t = p & 7; if (t == Q || (d < 4 ? t == R : t == B)) return 1; }
-      break;
-    }
-  }
+  if ((PAWNm[by][s] & pawnBB[by]) | (KNm[s] & knightBB[by]) | (KGm[s] & kingBB[by])) return 1;
+  u64 all = occ[0] | occ[1];
+  if (rqBB[by]) for (int d = 0; d < 4; d++) if (ray(d, s, all) & rqBB[by]) return 1;
+  if (bqBB[by]) for (int d = 4; d < 8; d++) if (ray(d, s, all) & bqBB[by]) return 1;
   return 0;
 }
 static int inCheck(int c) { return ksq[c] >= 0 && attacked(ksq[c], c ^ 1); }
@@ -105,9 +124,8 @@ static int inCheck(int c) { return ksq[c] >= 0 && attacked(ksq[c], c ^ 1); }
 static int gen(int *out, int capsOnly, int allPromos) {
   int n = 0, c = stm, them = c ^ 1;
   int fwd = c ? -8 : 8, startR = c ? 6 : 1, lastR = c ? 0 : 7;
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p || colourOf(p) != c) continue;
-    int t = p & 7;
+  for (u64 mine = occ[c]; mine; mine &= mine - 1) {
+    int s = LSB(mine), t = bd[s] & 7;
     if (t == P) {
       int one = s + fwd, f = s & 7;
       int promo = (one >> 3) == lastR;
@@ -161,12 +179,14 @@ static void make(int m) {
   u32 a = h1_, b = h2_;
   a ^= ZC1[castle]; b ^= ZC2[castle];
   if (ep >= 0) { a ^= ZE1[ep & 7]; b ^= ZE2[ep & 7]; }
-  if (cap) { bd[capSq] = 0; a ^= ZP1[cap * 64 + capSq]; b ^= ZP2[cap * 64 + capSq]; }
+  if (cap) { flip(cap, capSq); bd[capSq] = 0; a ^= ZP1[cap * 64 + capSq]; b ^= ZP2[cap * 64 + capSq]; }
   bd[f] = 0; a ^= ZP1[p * 64 + f]; b ^= ZP2[p * 64 + f];
   int np = pr ? (pr | (c ? BLACK : 0)) : p;
+  flip(p, f); flip(np, t);
   bd[t] = np; a ^= ZP1[np * 64 + t]; b ^= ZP2[np * 64 + t];
   if (fl == 3) {
     int rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1, rp = bd[rf];
+    flip(rp, rf); flip(rp, rt);
     bd[rf] = 0; bd[rt] = rp; a ^= ZP1[rp * 64 + rf] ^ ZP1[rp * 64 + rt]; b ^= ZP2[rp * 64 + rf] ^ ZP2[rp * 64 + rt];
   }
   if ((p & 7) == K) ksq[c] = t;
@@ -183,10 +203,12 @@ static void unmake(void) {
   Undo u = st[--sp]; int m = u.m, f = mvFrom(m), t = mvTo(m), fl = mvFlag(m), pr = mvPromo(m);
   stm ^= 1;
   int c = stm, p = bd[t];
+  flip(p, t);
   if (pr) p = P | (c ? BLACK : 0);
+  flip(p, f);
   bd[f] = p; bd[t] = 0;
-  if (u.cap) bd[u.capSq] = u.cap;
-  if (fl == 3) { int rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1; bd[rf] = bd[rt]; bd[rt] = 0; }
+  if (u.cap) { bd[u.capSq] = u.cap; flip(u.cap, u.capSq); }
+  if (fl == 3) { int rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1; flip(bd[rt], rt); flip(bd[rt], rf); bd[rf] = bd[rt]; bd[rt] = 0; }
   if ((p & 7) == K) ksq[c] = f;
   castle = u.castle; ep = u.ep; half_ = u.half; h1_ = u.h1; h2_ = u.h2;
 }
@@ -210,19 +232,14 @@ static int material(int c) {
 }
 
 /* ---------- the judgement ---------- */
-static int pawnAttacks(int s, int c) {
-  int f = s & 7;
-  if (c == 0) { if (s < 8) return 0; return (f > 0 && bd[s - 9] == P) || (f < 7 && bd[s - 7] == P); }
-  if (s > 55) return 0;
-  return (f > 0 && bd[s + 7] == (P | BLACK)) || (f < 7 && bd[s + 9] == (P | BLACK));
-}
 static int evaluate(void) {
   int mg[2] = {0, 0}, eg[2] = {0, 0}, phase = 0;
   int pawnsF[2][8] = {{0}}, minA[2][8], maxA[2][8];
   for (int c = 0; c < 2; c++) for (int f = 0; f < 8; f++) { minA[c][f] = 9; maxA[c][f] = -1; }
   int bishops[2] = {0, 0}, nonPawn[2] = {0, 0}, pawnCount[2] = {0, 0}, minors[2] = {0, 0}, rooks[2] = {0, 0};
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue;
+  u64 all = occ[0] | occ[1];
+  for (u64 it = all; it; it &= it - 1) {
+    int s = LSB(it), p = bd[s];
     int c = colourOf(p), t = p & 7, i = c ? (7 - (s >> 3)) * 8 + (s & 7) : s;
     mg[c] += VALS[t] + PSTmg[t][i]; eg[c] += VALS[t] + PSTeg[t][i];
     phase += PHASEW[t];
@@ -231,16 +248,20 @@ static int evaluate(void) {
   }
   if (phase > 24) phase = 24;
 #define CANCHASE(pc, ff, r) (pawnsF[pc][ff] > 0 && ((pc) == 1 ? maxA[1][ff] > (r) : minA[0][ff] < (r)))
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue;
-    int t = p & 7; if (t == P || t == K) continue;
+  u64 att[2];                                                                 /* squares the pawns of each colour attack */
+  att[0] = ((pawnBB[0] & ~0x0101010101010101ULL) << 7) | ((pawnBB[0] & ~0x8080808080808080ULL) << 9);
+  att[1] = ((pawnBB[1] & ~0x0101010101010101ULL) >> 9) | ((pawnBB[1] & ~0x8080808080808080ULL) >> 7);
+  for (u64 it = all & ~(pawnBB[0] | pawnBB[1] | kingBB[0] | kingBB[1]); it; it &= it - 1) {
+    int s = LSB(it), p = bd[s], t = p & 7;
     int c = colourOf(p), them = c ^ 1, mob = 0;
     if (t == N) {
-      for (int i = 0; i < KNn[s]; i++) { int to = KN[s][i], q = bd[to]; if (q && colourOf(q) == c) continue; if (!pawnAttacks(to, them)) mob++; }
+      mob = __builtin_popcountll(KNm[s] & ~occ[c] & ~att[them]);
       mg[c] += (mob - 4) * 4; eg[c] += (mob - 4) * 4;
     } else {
+      u64 see = 0;
       int d0 = t == B ? 4 : 0, d1 = t == R ? 4 : 8;
-      for (int d = d0; d < d1; d++) for (int k = 0; k < RAYn[d][s]; k++) { int to = RAY[d][s][k], q = bd[to]; if (q && colourOf(q) == c) break; if (!pawnAttacks(to, them)) mob++; if (q) break; }
+      for (int d = d0; d < d1; d++) see |= ray(d, s, all);
+      mob = __builtin_popcountll(see & ~occ[c] & ~att[them]);
       if (t == B) { mg[c] += (mob - 6) * 4; eg[c] += (mob - 6) * 4; }
       else if (t == R) { mg[c] += (mob - 7) * 2; eg[c] += (mob - 7) * 4; }
       else { mg[c] += (mob - 13); eg[c] += (mob - 13) * 2; }
@@ -251,7 +272,7 @@ static int evaluate(void) {
     }
     if (t == N) {
       int r = s >> 3, rr = c ? 7 - r : r, f = s & 7;
-      if (rr >= 3 && rr <= 5 && pawnAttacks(s, c) && !(f > 0 && CANCHASE(them, f - 1, r)) && !(f < 7 && CANCHASE(them, f + 1, r))) { mg[c] += 20; eg[c] += 10; }
+      if (rr >= 3 && rr <= 5 && (att[c] & BIT(s)) && !(f > 0 && CANCHASE(them, f - 1, r)) && !(f < 7 && CANCHASE(them, f + 1, r))) { mg[c] += 20; eg[c] += 10; }
     }
   }
   static const int BMG[8] = {0, 5, 8, 14, 24, 40, 70, 0}, BEG[8] = {0, 12, 18, 32, 55, 90, 140, 0};
@@ -449,7 +470,7 @@ static int search(int depth, int alpha, int beta, int ply, int nullOk) {
     }
   }
   if (nullOk && !isPv && !check && depth >= 3) {
-    int pieces = 0; for (int s = 0; s < 64; s++) { int p = bd[s]; if (p && colourOf(p) == c && (p & 7) != P && (p & 7) != K) pieces++; }
+    int pieces = (occ[c] & ~(pawnBB[c] | kingBB[c])) != 0;
     if (pieces && evaluate() >= beta) {
       makeNull();
       int v = -search(depth - 3, -beta, -beta + 1, ply + 1, 0);
@@ -535,6 +556,8 @@ EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxD
   stm = in[64]; castle = in[65]; ep = in[66]; half_ = in[67]; sp = 0;
   ksq[0] = ksq[1] = -1;
   for (int s = 0; s < 64; s++) if ((bd[s] & 7) == K) ksq[colourOf(bd[s])] = s;
+  for (int c = 0; c < 2; c++) occ[c] = pawnBB[c] = knightBB[c] = kingBB[c] = rqBB[c] = bqBB[c] = 0;
+  for (int s = 0; s < 64; s++) if (bd[s]) flip(bd[s], s);
   rehash();
   nrep = in[68] > 1000 ? 1000 : in[68];
   for (int i = 0; i < nrep; i++) reps[i] = (u32)in[69 + i];
