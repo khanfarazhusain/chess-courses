@@ -122,6 +122,41 @@
   async function playComputer() {
     try { const j = await (await post('/api/challenge/ai', Object.assign({ level: CF.ai }, clockParams()))).json(); join(j.id); } catch (e) { fail(e); }
   }
+  /* Rematch: Lichess's API has no rematch button, so it is a new challenge to the same player, same clock, colours swapped. */
+  const opponent = () => { const f = game && game.full; return f ? (myColor() === 'w' ? f.black : f.white) : null; };
+  const rematchFrom = () => { const o = opponent(); return o && o.id ? challenges.find(c => c.challenger && c.challenger.id === o.id) : null; };
+  async function rematch() {
+    const g = game, f = g.full, o = opponent(); if (!o || g.re) return;
+    const color = myColor() === 'w' ? 'black' : 'white';
+    const clk = f.clock ? { 'clock.limit': Math.round(f.clock.initial / 1000), 'clock.increment': Math.round(f.clock.increment / 1000) } : clockParams();
+    startEvents(); msg = '';
+    if (o.aiLevel) {
+      try { const j = await (await post('/api/challenge/ai', Object.assign({ level: o.aiLevel, color }, clk))).json(); join(j.id); } catch (e) { fail(e); }
+      return;
+    }
+    const re = g.re = { ac: new AbortController(), id: null, name: o.name }; draw();
+    const gone = text => { if (g.re !== re) return; g.re = null; if (text) msg = text; if (game === g) draw(); };
+    try {
+      // the challenge stays open while this connection does
+      await stream('/api/challenge/' + encodeURIComponent(o.name), ev => {
+        const c = ev.challenge || ev; if (c.id) re.id = c.id;
+        if (ev.done === 'declined') gone(o.name + ' declined the rematch.');
+        else if (ev.done === 'canceled') gone('The rematch was cancelled.');
+      }, form(Object.assign({ rated: !!f.rated, color, keepAliveStream: true }, clk), re.ac.signal));
+    } catch (e) { if (g.re === re) { g.re = null; fail(e); } return; }
+    setTimeout(() => { if (game === g) gone(''); }, 3000);           // accepted: the new game opens by itself
+  }
+  function cancelRematch() {
+    const re = game && game.re; if (!re) return;
+    game.re = null; re.ac.abort(); if (re.id) post(`/api/challenge/${re.id}/cancel`).catch(() => {}); draw();
+  }
+  function rematchHTML() {
+    if (!over() || !opponent() || (game.state.status === 'aborted')) return '';
+    const inc = rematchFrom();
+    if (inc) return `<p><b>${esc(inc.challenger.name)}</b> wants a rematch</p><div class="pbtns"><button class="btn main" data-l="accept" data-id="${esc(inc.id)}">Accept</button><button class="btn ghost" data-l="decline" data-id="${esc(inc.id)}">Decline</button></div>`;
+    if (game.re) return `<p class="pst">Rematch sent to ${esc(game.re.name)}. Waiting for an answer…</p><div class="pbtns"><button class="btn ghost" data-l="norematch">Cancel rematch</button></div>`;
+    return `<div class="pbtns"><button class="btn main" data-l="rematch">↻ Rematch</button></div>`;
+  }
   function cancelWait() {
     if (seek) { seek.abort(); seek = null; }
     if (waiting && waiting.id) post(`/api/challenge/${waiting.id}/cancel`).catch(() => {});
@@ -159,8 +194,15 @@
   function onState(s) {
     game.state = s; game.at = Date.now(); game.sending = false; game.sel = game.promo = null;
     game.pos = replay(game.full && game.full.initialFen, (s.moves || '').split(' ').filter(Boolean));
-    if (over()) clearInterval(clock);
+    if (over()) { clearInterval(clock); record(); }
     draw();
+  }
+  function record() {
+    try {
+      const f = game.full || {}, s = game.state, who = p => (p ? p.name || (p.aiLevel ? 'Lichess computer ' + p.aiLevel : 'Anonymous') : '?') + (p && p.rating ? ` (${p.rating})` : '');
+      if (!window.Games || s.status === 'aborted' || (f.initialFen && f.initialFen !== 'startpos') || (f.variant && f.variant.key !== 'standard')) return;
+      Games.save({ id: 'li_' + game.id, t: f.createdAt || Date.now(), src: 'lichess', white: who(f.white), black: who(f.black), result: s.winner ? (s.winner === 'white' ? '1-0' : '0-1') : '1/2-1/2', why: s.status, me: myColor(), moves: game.pos.moves.slice() });
+    } catch (e) { /* a record must never stop the game */ }
   }
   const myTurn = () => !!(game && game.pos && !over() && !game.sending && game.pos.c.turn() === myColor());
   async function send(from, to, promotion) {
@@ -242,6 +284,7 @@
       ${result || `<p class="pst">${game.pos.c.in_check() ? '⚠ Check! ' : ''}${myTurn() ? 'Your move' : 'Waiting for your opponent…'}</p>`}
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
       ${nav}
+      ${rematchHTML()}
       <div class="pbtns">${over()
         ? `<a class="btn ghost" href="${LICHESS}/${esc(game.id)}" target="_blank" rel="noopener">Open on Lichess</a><button class="btn ghost" data-l="lobby">New game</button>`
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
@@ -296,7 +339,9 @@
     if ((b = e.target.closest('[data-lai]'))) { CF.ai = +b.dataset.lai; store(CFK, CF); return draw(); }
     if (!(b = e.target.closest('[data-l]'))) return;
     const a = b.dataset.l, id = b.dataset.id, act = path => post(`/api/board/game/${game.id}/${path}`).catch(fail);
-    if (a === 'back') { cancelWait(); close(); }
+    if (a === 'rematch') rematch();
+    else if (a === 'norematch') cancelRematch();
+    else if (a === 'back') { cancelWait(); cancelRematch(); close(); }
     else if (a === 'connect') connect();
     else if (a === 'logout') { const old = token(); if (events) events.abort(); events = null; me = null; T = {}; store(TOK, null); if (old) fetch(LICHESS + '/api/token', { method: 'DELETE', headers: { Authorization: 'Bearer ' + old } }).catch(() => {}); draw(); }
     else if (a === 'seek') findOpponent();
@@ -306,7 +351,7 @@
     else if (a === 'resume') join(id);
     else if (a === 'accept') post(`/api/challenge/${id}/accept`).then(() => { challenges = challenges.filter(c => c.id !== id); }).catch(fail);
     else if (a === 'decline') post(`/api/challenge/${id}/decline`).then(() => { challenges = challenges.filter(c => c.id !== id); draw(); }).catch(fail);
-    else if (a === 'lobby') { if (game && game.ac) game.ac.abort(); game = null; msg = ''; clearInterval(clock); draw(); refresh(); }
+    else if (a === 'lobby') { cancelRematch(); if (game && game.ac) game.ac.abort(); game = null; msg = ''; clearInterval(clock); draw(); refresh(); }
     else if (a === 'reconnect' && game) { const id = game.id; msg = ''; join(id); }
     else if (a === 'resign') { if (b.dataset.sure) act('resign'); else { b.dataset.sure = '1'; b.textContent = 'Sure?'; } }
     else if (a === 'abort') act('abort');

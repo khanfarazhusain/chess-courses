@@ -229,6 +229,7 @@
     const m = G.moves[G.ply - 1];
     return boardHTML(G.fens[G.ply], { flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
       `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div>
+       <div class="stchips"><button data-addpz>➕ Add this position to puzzles</button></div>
        <div class="stmoves">${G.moves.map((x, k) => `${k % 2 ? '' : `<i>${k / 2 + 1}.</i>`}<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${h(x.san)}</button>`).join('')}</div>`;
   }
   function vGame(i) {
@@ -312,6 +313,10 @@
     if (d.go) go(d.go);
     else if (d.f) { F[d.f] = +d.v; F.shown = PAGE; redraw(); }
     else if ('more' in d) { F.shown += PAGE; redraw(); }
+    else if ('addpz' in d && G) {                        // the position on the board is saved in the Puzzle Lab
+      const g = meta.games[G.i], q = new URLSearchParams({ save: 1, fen: G.fens[G.ply], name: `${meta.players[g[2]]} v ${meta.players[g[3]]}, move ${Math.floor(G.ply / 2) + 1}` });
+      window.open('puzzle-lab/#' + q, '_blank');
+    }
     else if (d.ply && G) step(+d.ply);
     else if ('flip' in d && G) { G.flip = !G.flip; if (window.Board) Board.skipAnim(); paint(); }
     else if (d.line && G) showLine(d.line);

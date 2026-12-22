@@ -257,14 +257,14 @@
     const pawnsF = [new Int8Array(8), new Int8Array(8)];
     const minA = [new Int8Array(8).fill(9), new Int8Array(8).fill(9)];     // lowest absolute rank of a pawn per file
     const maxA = [new Int8Array(8).fill(-1), new Int8Array(8).fill(-1)];   // highest absolute rank of a pawn per file
-    const bishops = [0, 0], nonPawn = [0, 0], pawnCount = [0, 0];
+    const bishops = [0, 0], nonPawn = [0, 0], pawnCount = [0, 0], minors = [0, 0], rooks = [0, 0];
     for (let s = 0; s < 64; s++) {
       const p = b[s]; if (!p) continue;
       const c = colourOf(p), t = p & 7, i = c ? mir(s) : s;
       mg[c] += VALS[t] + PST.mg[t][i]; eg[c] += VALS[t] + PST.eg[t][i];
       phase += PHASEW[t];
       if (t === P) { const f = s & 7, r = s >> 3; pawnsF[c][f]++; pawnCount[c]++; if (r < minA[c][f]) minA[c][f] = r; if (r > maxA[c][f]) maxA[c][f] = r; }
-      else if (t !== K) { nonPawn[c] += VALS[t]; if (t === B) bishops[c]++; }
+      else if (t !== K) { nonPawn[c] += VALS[t]; if (t === B) bishops[c]++; if (t === B || t === N) minors[c]++; else if (t === R) rooks[c]++; }
     }
     if (phase > 24) phase = 24;
     // can a pawn of colour pc on file ff still come to attack square s (it stands behind s from its own side)?
@@ -295,6 +295,8 @@
     for (let c = 0; c < 2; c++) {
       const them = c ^ 1;
       if (bishops[c] >= 2) { mg[c] += 30; eg[c] += 45; }                    // U144 the bishop pair
+      // two minor pieces are stronger than a rook and a pawn (M188)
+      if (minors[c] - minors[c ^ 1] >= 2 && rooks[c ^ 1] > rooks[c]) { mg[c] += 130; eg[c] += 90; }
       // pawns: U165 doubled, U166 isolated, U168 passed (by rank), U169 protected
       for (let f = 0; f < 8; f++) {
         const n = pawnsF[c][f]; if (!n) continue;

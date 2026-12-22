@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle Lab: Adam 2.0 vs Lichess</title>
+<style>
+:root{--bg:#f4f5f0;--card:#fff;--ink:#17201a;--soft:#66736a;--line:#dfe3da;--green:#2a7a4f;--red:#c23b3b}
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+header{display:flex;gap:14px;align-items:center;padding:12px 20px;background:#14211a;color:#fff}header a{color:#9fe0b8;text-decoration:none}header h1{font-size:18px;margin:0}
+main{padding:14px 20px;max-width:1500px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;margin:8px 0;font-size:14px}td,th{border:1px solid var(--line);padding:3px 10px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+select,button{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}button:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:210px auto minmax(320px,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.row{grid-template-columns:1fr}}
+#list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:#dcefe3}
+#boardwrap{position:relative;width:min(600px,72vh,92vw);aspect-ratio:1}#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
+#board div{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.l{background:#eeeed2}.d{background:#769656}#board img{width:92%}
+#arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nav{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}.card p{margin:6px 0}
+#calc .now{font-size:17px;font-weight:600}#calc ul{margin:6px 0;padding-left:20px}
+ol.steps{margin:8px 0;padding-left:22px}ol.steps li{margin:4px 0;padding:2px 6px;border-radius:6px}ol.steps li.on{background:#fff1c2}
+.g{color:var(--green);font-weight:600}.r{color:var(--red);font-weight:600}.muted{color:var(--soft);font-size:13px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
+<main>
+<details><summary>Scores</summary><div id="scores"></div><p class="muted">A puzzle counts as solved only if every move of the line is right.</p></details>
+<div class="bar">
+<select id="set"><option value="tune">Practice set</option><option value="hidden">Hidden set</option><option value="quiet">Quiet-move set</option><option value="mine">My puzzles</option></select>
+<select id="run"></select>
+<select id="phase"><option value="">All phases</option><option>opening</option><option>middlegame</option><option>endgame</option></select>
+<select id="filter"></select>
+<button id="test">▶ Test these puzzles</button> <b id="testout"></b>
+</div>
+<details id="addbox"><summary>➕ Add my own puzzle</summary>
+<div class="nav"><input id="afen" placeholder="FEN of the position (the side to move solves)" style="flex:1;min-width:320px;font:inherit;padding:7px 10px"></div>
+<div class="nav"><input id="asol" placeholder="Solution moves, e.g. Qxf7+ Kd8 Qf8#  (can be left empty)" style="flex:1;min-width:320px;font:inherit;padding:7px 10px"><input id="aname" placeholder="Name" style="font:inherit;padding:7px 10px"><button id="asave" class="main">Save puzzle</button><button id="adel">Delete selected</button><span id="amsg"></span></div>
+</details>
+<details id="gamebox"><summary>♟ Add a position from a game</summary>
+<div class="nav"><textarea id="gtext" rows="3" placeholder="Paste a Lichess game link, or the PGN of any game" style="flex:1;min-width:320px;font:inherit;padding:7px 10px"></textarea></div>
+<div class="nav"><button id="gload" class="main">Load game</button><button id="gfirst" disabled>⏮</button><button id="gprev" disabled>◀ Move</button><button id="gnext" disabled>Move ▶</button><button id="gadd" disabled>➕ Add this position to puzzles</button><span id="gmsg" class="muted"></span></div>
+</details>
+<div class="row">
+<div id="list"></div>
+<div><div id="boardwrap"><div id="board"></div><svg id="arrows" viewBox="0 0 8 8"></svg></div>
+<div class="nav"><button id="prev">◀ Back</button><button id="next">Solution move ▶</button><span id="step" class="muted"></span></div></div>
+<div>
+<div class="card" id="calc">
+<div class="nav" style="margin-top:0"><button class="main" id="start">🧮 Show calculation</button><button id="method">📋 Method</button><button id="loose">🔍 Loose pieces</button></div>
+<div class="nav"><button id="cprev" disabled>◀ Back</button><button id="cnext" class="main" disabled>Next ▶</button><button id="cskip" disabled>Next group ⏭</button><span id="ccount" class="muted"></span></div>
+<div id="cbody"><p class="muted">Press “Show calculation”, then “Next” to see one step at a time.</p></div>
+<div id="methodbox" hidden></div>
+</div>
+<div class="card" id="info"></div>
+</div>
+</div>
+</main>
+<script src="../practice/chess.js"></script>
+<script>
+const CFG=[['adam2:course','Adam 2.0 · Course'],['adam2:engine','Adam 2.0 · Strong']];
+const COL={'adam2:course':'#d03b3b','adam2:engine':'#e08a00','adam:course':'#8a4fd0','adam:engine':'#2a78d6'};
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+let SETS={},RUNS=[],cur=null,ply=0;
+const mv=(c,u)=>u?c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}):null;   // own puzzles have no opponent move first
+const mine=()=>{try{const L=JSON.parse(localStorage.getItem('lab_mine'))||[];
+  if(L.some(p=>!p.phase)){for(const p of L)p.phase=p.phase||phaseOfFen(p.fen);localStorage.setItem('lab_mine',JSON.stringify(L))}return L}catch(e){return []}};
+const own=(id,fen,sol,name)=>({id,fen,moves:[''].concat(sol),phase:phaseOfFen(fen),rating:name||'',themes:[],own:true});
+// text -> puzzle moves (accepts Qxf7+ or d1f7); throws a plain message
+// opening, middlegame or endgame, read from the board
+function phaseOfFen(fen){
+  const rows=fen.split(' ')[0].split('/').map(r=>r.replace(/[1-8]/g,d=>'.'.repeat(+d))),V={n:3,b:3,r:5,q:9};
+  const points=[...rows.join('').toLowerCase()].reduce((n,x)=>n+(V[x]||0),0);
+  if(points<=26)return 'endgame';
+  const home=(row,set)=>[...row].filter((x,i)=>set[i]===x).length;   // knights, bishops, queen still at home
+  return home(rows[0],'.nbq.bn.')+home(rows[7],'.NBQ.BN.')>=5?'opening':'middlegame';
+}
+const posKey=fen=>fen.split(' ').slice(0,2).join(' ');
+function findSame(fen){
+  const k=posKey(fen);
+  for(const [set,name] of [['mine','My puzzles'],['tune','Practice set'],['hidden','Hidden set'],['quiet','Quiet-move set']])
+    for(const p of SETS[set]){const c=new Chess(p.fen);mv(c,p.moves[0]);if(posKey(c.fen())===k)return name}
+  return null;
+}
+function parsePuzzle(fen,text){
+  const f=fen.trim().split(/\s+/);if(f.length<2)throw 'That is not a full FEN.';
+  while(f.length<6)f.push(['-','-','0','1'][f.length-2]);fen=f.join(' ');
+  let c;try{c=new Chess(fen)}catch(e){throw 'That FEN is not valid.'}
+  if(!c.moves().length||(f[0].match(/K/g)||[]).length!==1||(f[0].match(/k/g)||[]).length!==1)throw 'That FEN is not a playable position.';
+  const sol=[];
+  for(const t of text.trim().split(/\s+/).filter(t=>t&&!/^\d+\.+$/.test(t))){
+    const w=t.replace(/^\d+\.+/,''),u=/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(w);let m=null;try{m=u?mv(c,w):c.move(w)}catch(e){}
+    if(!m)throw `Move "${t}" is not legal there.`;sol.push(m.from+m.to+(m.promotion||''));
+  }
+  return {fen,sol};
+}
+async function load(){
+  SETS={mine:mine().map(p=>own(p.id,p.fen,p.sol,p.name)),tune:await get('tune.json')||[],hidden:await get('hidden.json')||[],quiet:await get('quiet.json')||[]};
+  for(const r of await get('runs.json')||[]){
+    const data={};for(const k of ['tune','hidden','quiet']){const a=await get(r.files[k]||'none')||[];data[k]=new Map(a.map(o=>[o.id+o.cfg,o]))}
+    RUNS.push({name:r.name,data});
+  }
+  $('run').innerHTML=RUNS.map((r,i)=>`<option value="${i}">Show: ${esc(r.name)}</option>`).join('');$('run').value=RUNS.length-1;
+  $('filter').innerHTML='<option value="">All puzzles</option>'+CFG.map(c=>`<option value="${c[0]}">Missed by ${c[1]}</option>`).join('');
+  scores();list();
+}
+function scores(){
+  let h='<table><tr><th>Run</th><th>Engine</th><th>Opening</th><th>Middlegame</th><th>Endgame</th><th>Total</th></tr>';
+  const set=$('set').value;
+  for(const r of RUNS)for(const [c,label] of CFG){
+    const cell=ph=>{const p=SETS[set].filter(x=>!ph||x.phase===ph),done=p.map(x=>r.data[set]&&r.data[set].get(x.id+c)).filter(Boolean);return done.length?`${done.filter(o=>o.solved).length}/${done.length}`:'–'};
+    h+=`<tr><td>${esc(r.name)}</td><td>${label}</td><td>${cell('opening')}</td><td>${cell('middlegame')}</td><td>${cell('endgame')}</td><td><b>${cell('')}</b></td></tr>`;
+  }
+  $('scores').innerHTML=h+'</table>';
+}
+const res=(p,c)=>{const r=RUNS[$('run').value];const d=r&&r.data[$('set').value];return d&&!p.own?d.get(p.id+c):undefined};
+function list(){
+  const f=$('filter').value,ph=$('phase').value;
+  const L=SETS[$('set').value].filter(p=>(!ph||p.phase===ph)&&(!f||(res(p,f)&&!res(p,f).solved)));
+  $('list').innerHTML='';
+  for(const p of L){const d=document.createElement('div');
+    d.innerHTML=p.own?`${esc(p.rating||p.id)} · ${p.phase}`:`${esc(p.id)} · ${esc(p.rating)} · ${esc(p.phase)}<br>`+CFG.map(([c])=>{if(p.own)return '';const o=res(p,c);return o?`<span style="color:${COL[c]}">${o.solved?'✓':'✗'}</span>`:'·'}).join(' ');
+    d.onclick=()=>{cur=p;ply=0;[...$('list').children].forEach(e=>e.classList.remove('on'));d.classList.add('on');show()};$('list').appendChild(d)}
+  if(L.length)$('list').firstChild.click();else{cur=null;$('info').textContent='No puzzles here.';$('board').innerHTML='';$('arrows').innerHTML=''}
+}
+function position(n){const c=new Chess(cur.fen);mv(c,cur.moves[0]);for(let i=1;i<=n;i++)mv(c,cur.moves[i]);return c}
+const canCalc=()=>cur&&(ply+1<cur.moves.length||cur.moves.length===1);
+function drawBoard(c){
+  const flip=position(0).turn()==='b',F='abcdefgh';
+  let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++){const s=F[flip?7-x:x]+(flip?y+1:8-y),q=c.get(s);
+    h+=`<div data-s="${s}" class="${(x+y)%2?'d':'l'}">${q?`<img alt="${q.color}${q.type}" src="../board/pieces/classic/${q.color}${q.type.toUpperCase()}.svg">`:''}</div>`}
+  $('board').innerHTML=h;
+}
+function show(){
+  const c=position(ply),flip=position(0).turn()==='b',F='abcdefgh';
+  drawBoard(c);
+  const xy=s=>{const f=F.indexOf(s[0]),r=+s[1];return flip?[7-f+.5,r-.5]:[f+.5,8-r+.5]};
+  const arrow=(u,col,w)=>{const [a,b]=xy(u.slice(0,2)),[d,e]=xy(u.slice(2,4));return `<g stroke="${col}" fill="${col}" opacity=".8"><line x1="${a}" y1="${b}" x2="${d}" y2="${e}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${d}" cy="${e}" r="${w*1.6}"/></g>`};
+  let svg='';const solver=!!cur.moves[ply+1]&&ply%2===0,want=cur.moves[ply+1];
+  if(solver){svg+=arrow(want,'#1a8f3c',.18);for(const [k] of CFG){const o=res(cur,k);if(o&&!o.solved&&o.at===ply/2&&o.got[o.at])svg+=arrow(o.got[o.at].u,COL[k],.09)}}
+  $('arrows').innerHTML=svg;
+  looseShow();
+  clearCalc();
+  $('step').textContent=`${c.turn()==='w'?'White':'Black'} to move · step ${ply+1} of ${Math.max(1,cur.moves.length)}`;
+  info(c);
+}
+const sanOf=(n,u)=>{const m=mv(position(n),u);return m?m.san:u};
+function info(){
+  if(cur.review){const i=cur.review.i,m=cur.review.moves[i];
+    $('info').innerHTML=`<p><b>${esc(cur.review.title)}</b></p><p>Move ${Math.floor(i/2)+1}: ${m.color==='w'?'White':'Black'} played <span class="g">${esc(m.san)}</span> (green arrow).</p><p class="muted">“Show calculation” explains the position step by step, ending with what was played against what Adam 2.0 would play.</p>`;return}
+  if(cur.own){const line=[];for(let i=1,c=position(0);i<cur.moves.length;i++)line.push(mv(c,cur.moves[i]).san);
+    $('info').innerHTML=`<p><b>${esc(cur.rating||cur.id)}</b></p><p>${line.length?`Solution: <span class="g">${esc(line.join(' '))}</span>`:'No solution given: press “Show calculation” to see what Adam 2.0 plays.'}</p>`;
+    if(!line.length&&SETS.mine.some(p=>p.id===cur.id)){$('info').insertAdjacentHTML('beforeend','<button id="useadam">✔ Use Adam 2.0’s move as the solution</button><p class="muted">Then it also appears in Practice. Check the move first: Adam can be wrong.</p>');$('useadam').onclick=useAdam}
+    return}
+  const line=[];for(let i=1,c=position(0);i<cur.moves.length;i++)line.push(mv(c,cur.moves[i]).san);
+  let h=`<p><a href="https://lichess.org/training/${encodeURIComponent(cur.id)}" target="_blank" rel="noopener">Puzzle ${esc(cur.id)} on Lichess</a><br><span class="muted">${esc(cur.themes.join(', '))}</span></p><p>Lichess solution: <span class="g">${esc(line.join(' '))}</span></p>`;
+  for(const [c,label] of CFG){const o=res(cur,c);h+=`<p><b style="color:${COL[c]}">${label}</b>: `;
+    if(!o){h+='not run yet</p>';continue}
+    if(o.solved)h+='<span class="g">solved</span></p>';
+    else if(o.err)h+='could not run</p>';
+    else h+=`<span class="r">played ${esc(o.got[o.at].san)}</span> instead of ${esc(sanOf(o.at*2,cur.moves[o.at*2+1]))}<br><span class="muted">Why: ${esc(o.cause)}. ${esc((o.reason||[]).join(' · '))}</span></p>`}
+  $('info').innerHTML=h;
+}
+let testing=0,frames=[],fi=0,cur_m=null,asked=0;
+const think=(fen,method,history)=>new Promise(res=>{const w=new Worker('../engines/adam2/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:3,method,all:true},history)})});
+const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const METHOD={
+ 'G-S-R-A-I-M':[['Guard','What did their move attack or stop guarding? Any mate threat?'],['Strike','Find the targets first, then my checks, captures and threats.'],['Read','Material, kings, centre, weak pawns.'],['Aim','Choose one target.'],['Improve','No real attack? Wake up my least active piece.'],['Move','Check the square and their best reply.']],
+ 'T-C-P-K-P-M':[['Tactics','Targets first, then checks, promotions and forks.'],['Count','Count pieces: king forward or pieces first?'],['Passers','List every passed pawn.'],['King','Where should both kings go?'],['Pieces','No real attack? Wake up my least active piece.'],['Move','Calculate to the end, then move.']]};
+const CALC=['Candidates: every check, capture, threat and a safe move','For each one, find their best reply','Follow checks and captures until the position is quiet','Say one word: winning, better, equal, worse or losing','Second look (M158): is there a better move, a quiet one too?'];
+function methodHTML(code,on){
+  return `<p><b>How candidates are chosen</b></p><ol class="steps"><li>Targets first: their pieces with equal attackers and defenders (0-0, 1-1, 2-2) and open lines to their king</li><li>All checks</li><li>All captures</li><li>All threats</li><li>A safe quiet move: one that hits two targets or boxes in the king comes first</li><li>Reject moves that get mated or give material away, then compare scores and course rules</li><li>No attack that wins anything (M189)? Move my least active rook, knight or bishop to a better square</li></ol><p><b>Method: Course method${code?' · '+code:''}</b></p><ol class="steps">`+(METHOD[code]||METHOD['G-S-R-A-I-M']).map(x=>`<li class="${on===x[0]?'on':''}"><b>${x[0]}</b>: ${x[1]}</li>`).join('')+`</ol><p><b>How each move is calculated</b></p><ol class="steps">`+CALC.map((x,i)=>`<li class="${on==='calc'&&i<4||on==='Move'&&i===4?'on':''}">${x}</li>`).join('')+'</ol>';
+}
+function svgLines(list,mine){
+  const flip=position(0).turn()==='b',xy=q=>{const f='abcdefgh'.indexOf(q[0]),n=+q[1];return flip?[7-f+.5,n-.5]:[f+.5,8-n+.5]};
+  const used=[];let lines='',badges='';
+  for(const [u,k] of list){
+    const [a,b]=xy(u.slice(0,2)),[x,y]=xy(u.slice(2,4)),col=mine?(k%2?'#666666':mine):(k%2?'#c23b3b':'#1a8f3c');
+    const g=Math.atan2(y-b,x-a),h=d=>`${x-.36*Math.cos(g+d)},${y-.36*Math.sin(g+d)}`;
+    lines+=`<g opacity=".8"><line x1="${a}" y1="${b}" x2="${x-.22*Math.cos(g)}" y2="${y-.22*Math.sin(g)}" stroke="${col}" stroke-width=".11" stroke-linecap="round"/><polygon points="${x},${y} ${h(.5)} ${h(-.5)}" fill="${col}"/></g>`;
+    // the number sits on the shaft, away from the head, and not on top of another number
+    let p;for(const t of [.4,.55,.25,.68,.12]){p=[a+(x-a)*t,b+(y-b)*t];if(used.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>.4))break}
+    used.push(p);
+    badges+=`<circle cx="${p[0]}" cy="${p[1]}" r=".18" fill="${col}" stroke="#fff" stroke-width=".035"/><text x="${p[0]}" y="${p[1]+.08}" font-size=".23" font-weight="700" text-anchor="middle" fill="#fff">${k+1}</text>`;
+  }
+  return lines+badges;
+}
+const ACOL={check:'#d62828',capture:'#1a8f3c',threat:'#f08c00',safe:'#1565c0',spice:'#8a3fc2',his:'#555555',kept:'#00838f',mine:'#00838f'};
+const THEIR='#666666';
+const SQCOL={weak:'#e08a00',danger:'#c23b3b',intruder:'#c23b3b',zone:'#8a3fc2',target:'#1565c0',pin:'#8a3fc2',king:'#1565c0'};
+const KEY={check:'red = check',capture:'green = capture',threat:'orange = threat',safe:'blue = safe quiet move',his:'grey = their last move',spice:'purple = tactic',kept:'teal = moves kept',mine:'teal = my move'};
+function svgMarks(f){
+  const flip=position(0).turn()==='b',xy=q=>{const x='abcdefgh'.indexOf(q[0]),n=+q[1];return flip?[7-x+.5,n-.5]:[x+.5,8-n+.5]};
+  const sq=(f.sq||[]).map(([q,k])=>{const [x,y]=xy(q);return `<circle cx="${x}" cy="${y}" r=".45" fill="none" stroke="${SQCOL[k]||'#1565c0'}" stroke-width=".09"/>`}).join('');
+  const ar=(f.ar||[]).map(([a,b,k,off])=>{const [x1,y1]=xy(a),[x2,y2]=xy(b),c=ACOL[k]||'#1a8f3c',g=Math.atan2(y2-y1,x2-x1),h=d=>`${x2-.38*Math.cos(g+d)},${y2-.38*Math.sin(g+d)}`;
+    return `<g opacity=".85"><line x1="${x1}" y1="${y1}" x2="${x2-.22*Math.cos(g)}" y2="${y2-.22*Math.sin(g)}" stroke="${c}" stroke-width=".13" stroke-linecap="round"${off?' stroke-dasharray=".22 .18"':''}/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${c}"/></g>`}).join('');
+  return sq+ar;
+}
+function stepMarks(r,k){
+  const L=r.loop,m=i=>(L[i]&&L[i].marks)||{sq:[],ar:[]},join=(...i)=>({ar:[].concat(...i.map(x=>m(x).ar)),sq:[].concat(...i.map(x=>m(x).sq))});
+  const best=[r.bestmove.slice(0,2),r.bestmove.slice(2,4),'mine'];
+  let v={Guard:()=>join(0,1),Strike:()=>join(3),Tactics:()=>join(3),Read:()=>join(1,2),Aim:()=>join(2),Improve:()=>join(6),Pieces:()=>join(6),Move:()=>({ar:[best],sq:[]})}[k];
+  v=v?v():{ar:[],sq:[]};
+  if(k==='King'){const c=position(ply);for(const f of 'abcdefgh')for(let n=1;n<=8;n++){const p=c.get(f+n);if(p&&p.type==='k')v.sq.push([f+n,'king'])}}
+  if(!v.ar.length)v.ar=m(0).ar.filter(a=>a[2]==='his');
+  if(!v.ar.length&&!v.sq.length)v.ar=[best];
+  return v;
+}
+const arr=(c,k)=>[c.uci.slice(0,2),c.uci.slice(2,4),k];
+const PC={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},VAL={p:1,n:3,b:3,r:5,q:9,k:0};
+const wordOf=v=>v>90000?'winning (mate)':v<-90000?'losing (mate)':v>=250?'winning':v>=80?'better':v>-80?'equal':v>-250?'worse':'losing';
+const GROUPS=[['check','Checks','Can I give a check?'],['capture','Captures','What can I capture?'],['threat','Threats','Which move makes a threat?'],['safe','Safe quiet moves','No force needed: which safe move helps my worst piece?']];
+// play a line and tell it the way a student would say it
+function story(c){
+  const g=position(ply),me=g.turn(),text=[],line=[],won=[],lost=[];let mate=false;
+  c.pv.forEach((u,k)=>{const m=mv(g,u);if(!m)return;line.push([u,k]);
+    const mine=m.color===me,takes=m.captured?` and take ${mine?'their':'my'} ${PC[m.captured]}`:'',chk=m.san.includes('#')?', checkmate':m.san.includes('+')?', check':'';
+    if(m.captured)(mine?won:lost).push(m.captured);if(m.san.includes('#')&&mine)mate=true;
+    text.push(`${k===0?'I play':k===1?'Their best answer is':mine?'Then I play':'They play'} ${m.san}${takes}${chk}`)});
+  const net=won.reduce((n,p)=>n+VAL[p],0)-lost.reduce((n,p)=>n+VAL[p],0),list=a=>a.map(p=>PC[p]).join(' + ');
+  const material=mate?'This is checkmate.':!won.length&&!lost.length?'Nothing is won or lost.':net>0?`I win material: I get ${list(won)}${lost.length?', they get '+list(lost):''}.`:net<0?`I lose material: they get ${list(lost)}${won.length?', I get only '+list(won):''}.`:'The pieces are traded evenly.';
+  return {text,line,material};
+}
+function verdictOf(c,r){
+  if(c.uci===r.bestmove)return ['ok','✅ SELECTED'];
+  if(!c.out)return ['ok',`🟡 Good, keep it in mind. But ${r.san} is stronger.`];
+  const why={mated:'they can checkmate me',unsafe:'I give material away and get nothing back (never give a piece for free)',word:`my position is only “${wordOf(c.calc)}”, and there is a better move`,gate:`clearly weaker than ${r.san}`};
+  return ['no','❌ REJECTED: '+(why[c.why]||why.word)];
+}
+function groupFrames(r){
+  const F=[],L=r.candidates.filter(c=>c.why!=='notcand');
+  GROUPS.forEach(([kind,name,ask],n)=>{
+    const G=L.filter(c=>c.kind===kind).sort((p,q)=>(q.uci===r.bestmove)-(p.uci===r.bestmove)||!!p.out-!!q.out||q.calc-p.calc),grp=name;
+    const head={on:'calc',grp,title:`${n+1}. ${name}: ${ask}`,lines:[]};
+    if(!G.length){F.push(Object.assign(head,{items:[`No ${name.toLowerCase()} here. Go to the next group.`],ar:[]}));return}
+    F.push(Object.assign(head,{items:[`I found ${G.length}: ${G.map(c=>c.san).join(', ')}`,'Now I look at them one by one.'],ar:G.map(c=>arr(c,kind))}));
+    G.forEach((c,i)=>{const t=story(c),v=verdictOf(c,r);
+      F.push({on:'calc',grp,title:`${name} ${i+1} of ${G.length}: ${c.san}`,items:t.text.concat(t.material,v[1]),lines:t.line,kind,ar:[arr(c,kind)]})});
+    const kept=G.filter(c=>!c.out),out=G.filter(c=>c.out);
+    F.push({on:'calc',grp,title:`${name}: result`,items:[`Selected or kept: ${kept.map(c=>c.san).join(', ')||'none'}`,`Rejected: ${out.map(c=>c.san).join(', ')||'none'}`,'On the board: full arrow = kept, dashed arrow = rejected'],lines:[],ar:out.map(c=>arr(c,kind).concat(true)).concat(kept.map(c=>arr(c,kind)))});
+  });
+  return F;
+}
+const plain=t=>t.replace(/\s*\((?:[A-Z]\d+[^)]*|[^)]*[+-]\d[^)]*)\)/g,'');
+// M189: which of my pieces is doing nothing, and where could it go?
+function lazyStep(r){
+  const z=r.lazy,names=z?r.candidates.filter(c=>z.moves.includes(c.uci)).map(c=>c.san):[];
+  return {on:'Improve',title:'💤 Least active piece',items:z?[`My ${z.piece} on ${z.square} is doing nothing in their half.`,names.length?`Safe moves that wake it up: ${names.join(', ')}`:'It has no safe better square right now.','I use this when there is no real attack that wins something.']:['All my rooks, knights and bishops already have a job.'],
+    lines:[],sq:z?[[z.square,'target']]:[],ar:z?z.moves.map(u=>[u.slice(0,2),u.slice(2,4),'mine']):[]};
+}
+function whyStep(r){
+  const c=r.candidates.find(x=>x.uci===r.bestmove),items=c?[`After the best answer my position is “${wordOf(c.calc)}”.`]
+    .concat(c.rules.filter(q=>q.v).map(q=>`${q.v>0?'👍 For this move':'⚠ Against it'}: ${plain(q.why)}`)):[];
+  const why=r.reasons.filter(t=>!/^(judgement:|the calculation)/.test(t)).map(plain);
+  return {on:'Move',title:`Final choice: ${r.san}`,items:items.concat(why),lines:[],ar:c?[arr(c,c.kind)]:[]};
+}
+// Targets first: their pieces whose attackers and defenders are equal (0-0, 1-1, 2-2)
+function hitters(c,sq,col){
+  const F='abcdefgh',x=F.indexOf(sq[0]),y=+sq[1],out=[];
+  const at=(i,j)=>i>=0&&i<8&&j>=1&&j<=8?c.get(F[i]+j):null;
+  const add=(i,j,types)=>{const p=at(i,j);if(p&&p.color===col&&types.includes(p.type))out.push(F[i]+j)};
+  const d=col==='w'?-1:1;add(x-1,y+d,'p');add(x+1,y+d,'p');
+  for(const [a,b] of [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]])add(x+a,y+b,'n');
+  for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+    add(x+a,y+b,'k');
+    for(let i=x+a,j=y+b;i>=0&&i<8&&j>=1&&j<=8;i+=a,j+=b){const p=at(i,j);if(p){add(i,j,a&&b?'bq':'rq');break}}
+  }
+  return out;
+}
+function findTargets(c){
+  const me=c.turn(),them=me==='w'?'b':'w',T=[];
+  for(const f of 'abcdefgh')for(let n=1;n<=8;n++){const p=c.get(f+n);if(!p||p.color!==them||p.type==='k')continue;
+    const a=hitters(c,f+n,me),d=hitters(c,f+n,them);
+    if(a.length===d.length&&(p.type!=='p'||a.length))T.push({sq:f+n,type:p.type,a,d})}
+  return T.sort((p,q)=>VAL[q.type]-VAL[p.type]);
+}
+function targetStep(r){
+  const c=position(ply),me=c.turn(),T=findTargets(c);
+  const items=T.length?T.map(t=>`${PC[t.type]} on ${t.sq}: ${t.a.length} attacker${t.a.length===1?'':'s'}, ${t.d.length} defender${t.d.length===1?'':'s'}`):['No piece of theirs is loose or only just defended.'];
+  const checks=r.candidates.filter(x=>x.kind==='check').map(x=>x.san);
+  items.push(checks.length?`Their king: I have checks (${checks.join(', ')}).`:'Their king: no check right now.');
+  // which of my candidate moves presses two targets, or hits a defender of one?
+  const hits=[];
+  for(const x of r.candidates){if(x.why==='notcand'||x.out)continue;const g=position(ply);if(!mv(g,x.uci))continue;
+    const to=x.uci.slice(2,4),more=T.filter(t=>t.sq!==to&&hitters(g,t.sq,me).length>t.a.length),
+      guard=T.filter(t=>t.d.some(q=>q!==to&&hitters(g,q,me).includes(to)));
+    if(more.length>1)hits.push(`${x.san} presses two targets: ${more.map(t=>t.sq).join(' and ')}`);
+    else if(guard.length)hits.push(`${x.san} attacks the defender of ${guard[0].sq}`)}
+  if(T.length)items.push(...(hits.length?hits.slice(0,4):['No move presses two of them or hits a defender yet. Go on to checks, captures and threats.']));
+  return {on:'calc',title:'🎯 Targets first: what can fall?',items,lines:[],sq:T.map(t=>[t.sq,'target']),ar:[].concat(...T.map(t=>t.a.map(q=>[q,t.sq,'capture'])))};
+}
+function build(r){
+  const F=[],code=r.routine.code;
+  if(r.critical)F.push(Object.assign({on:'Guard',title:r.critical.think?'⏱ Key moment: stop and think':'🟢 Quiet position: a good safe move is enough',
+    items:r.critical.signs.length?r.critical.signs.map(x=>'Sign: '+x):['No capture choice, no threat, no check.'],lines:[]},stepMarks(r,'Guard')));
+  for(const st of r.routine.steps.slice(0,-1)){
+    F.push(Object.assign({on:st.k,title:st.k,items:st.found.map(plain),lines:[]},stepMarks(r,st.k)));
+    if(st.k==='Strike'||st.k==='Tactics')F.push(targetStep(r),...groupFrames(r),lazyStep(r));
+  }
+  F.push(whyStep(r));
+  if(cur&&cur.review)F.push(playedStep(r));
+  return {F,code};
+}
+// the move of the game next to Adam's move
+function playedStep(r){
+  const u=cur.moves[1],m=cur.review.moves[cur.review.i],c=r.candidates.find(x=>x.uci===u),best=r.candidates.find(x=>x.uci===r.bestmove),items=[`Played in the game: ${m.san}`,`Adam 2.0 would play: ${r.san}`];
+  if(u===r.bestmove)items.push('✅ The same move. Well played.');
+  else if(c&&c.why!=='notcand'){const t=story(c),lost=best&&c.calc!=null&&best.calc!=null?best.calc-c.calc:0;
+    items.push(...t.text,t.material,c.calc<-90000?`❌ A big mistake: it lets them checkmate. ${r.san} avoids that.`:best&&best.calc>90000?`❌ ${r.san} leads to checkmate. This move misses it.`:lost>150?`❌ A big mistake: about ${(lost/100).toFixed(1)} pawns worse than ${r.san}.`:lost>60?`⚠ Weaker than ${r.san}, by about ${(lost/100).toFixed(1)} pawns.`:`🟡 A reasonable move. ${r.san} is Adam's choice.`);
+    if(c.out)items.push(verdictOf(c,r)[1].replace('❌ REJECTED: ','Why Adam rejects it: '))}
+  else items.push('Adam 2.0 did not even list this move: it is not a check, capture, threat or a safe candidate.');
+  return {on:'Move',keytext:'grey = the move played in the game · teal = Adam 2.0’s move',title:'🆚 In the game',items,lines:[],ar:[[u.slice(0,2),u.slice(2,4),'his'],[r.bestmove.slice(0,2),r.bestmove.slice(2,4),'mine']]};
+}
+// pieces that can fall: no defender (red), or more attackers than defenders (orange)
+let looseOn=false;
+function looseShow(){
+  if(!looseOn||!cur)return;
+  const c=position(ply),flip=position(0).turn()==='b',out=[];
+  for(const f of 'abcdefgh')for(let n=1;n<=8;n++){const p=c.get(f+n);if(!p||p.type==='k')continue;
+    const d=hitters(c,f+n,p.color).length,a=hitters(c,f+n,p.color==='w'?'b':'w').length;
+    if(!d&&(p.type!=='p'||a))out.push([f+n,'#d62828']);else if(a>d)out.push([f+n,'#e08a00'])}
+  $('arrows').insertAdjacentHTML('afterbegin',out.map(([q,col])=>{const x='abcdefgh'.indexOf(q[0]),y=+q[1]-1;return `<rect x="${(flip?7-x:x)+.04}" y="${(flip?y:7-y)+.04}" width=".92" height=".92" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width=".07"/>`}).join(''));
+}
+// opened from the Play page: puzzle-lab/#game=<id>
+let review=null;
+function openGame(id){
+  let g;try{g=(JSON.parse(localStorage.getItem('played_games'))||[]).find(x=>x.id===id)}catch(e){}
+  if(!g){$('info').textContent='That game is not saved on this computer.';return}
+  const c=new Chess(),moves=[],fens=[];
+  for(const u of g.moves){const fen=c.fen(),m=mv(c,u);if(!m)break;fens.push(fen);moves.push(m)}
+  review={g,moves,fens,title:`${g.white} v ${g.black} · ${g.result}`};
+  document.querySelector('main>details').hidden=true;document.querySelector('main>.bar').hidden=true;$('addbox').hidden=$('gamebox').hidden=true;
+  document.querySelector('header h1').textContent='🔍 Game review: '+review.title;
+  document.querySelector('header a').setAttribute('href','../#play');
+  $('prev').textContent='◀ Previous move';$('next').textContent='Next move ▶';
+  $('list').innerHTML='';
+  moves.forEach((m,i)=>{const d=document.createElement('div');d.textContent=`${Math.floor(i/2)+1}${i%2?'…':'.'} ${m.san}`;d.onclick=()=>pickMove(i);$('list').appendChild(d)});
+  pickMove(g.me==='b'&&moves.length>1?1:0);
+}
+function pickMove(i){
+  if(!review||i<0||i>=review.moves.length)return;
+  const m=review.moves[i];cur=own('game'+i,review.fens[i],[m.from+m.to+(m.promotion||'')],'');cur.review=Object.assign({i},review);ply=0;
+  [...$('list').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('list').children[i].scrollIntoView({block:'nearest'});
+  show();$('step').textContent=`Move ${Math.floor(i/2)+1}: ${m.color==='w'?'White':'Black'} to move`;
+}
+// Strike step: show all forcing moves, or one kind at a time
+function strikeFilter(f){
+  const box=document.createElement('div');box.className='nav';
+  const out=document.createElement('p');
+  const san=a=>{const m=position(ply).move({from:a[0],to:a[1],promotion:'q'});return m?m.san:a[0]+'-'+a[1]};
+  const pick=(k,btn)=>{const ar=f.ar.filter(a=>k==='all'?true:a[2]===k);$('arrows').innerHTML=svgMarks({ar,sq:[]});
+    [...box.children].forEach(x=>x.classList.toggle('main',x===btn));
+    out.textContent=ar.length?ar.map(a=>san(a)).join(', '):'None in this position.'};
+  for(const [k,label,col] of [['all','All'],['check','Checks',ACOL.check],['capture','Captures',ACOL.capture],['threat','Threats',ACOL.threat]]){
+    const b=document.createElement('button'),n=f.ar.filter(a=>k==='all'||a[2]===k).length;
+    if(col){const dot=document.createElement('span');dot.textContent='● ';dot.style.color=col;b.appendChild(dot)}
+    b.appendChild(document.createTextNode(`${label} (${n})`));b.onclick=()=>pick(k,b);box.appendChild(b)}
+  $('cbody').append(box,out);pick('all',box.firstChild);
+}
+// play one candidate line on the board: arrow first, then the piece moves
+let anim=null;
+function stopAnim(){if(!anim)return;anim=null;if(cur)drawBoard(position(ply))}
+function animate(f){
+  const A=anim={k:0,run:0},n=f.lines.length,items=[...$('cbody').querySelectorAll('li')];
+  const box=document.createElement('div');box.className='nav';
+  const btn=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.appendChild(b);return b};
+  const back=btn('◀ Move',()=>jump(A.k-1)),play=btn('⏸ Pause',()=>{if(A.playing){A.playing=false;A.run++;draw()}else{if(A.k>=n)A.k=0;start()}}),fwd=btn('Move ▶',()=>jump(A.k+1));
+  $('cbody').querySelector('ul').before(box);
+  items.slice(n).forEach(li=>li.style.visibility='hidden');   // result and verdict appear at the end of the line
+  const alive=run=>anim===A&&A.run===run;
+  const boardAt=k=>{const g=position(ply);for(let i=0;i<k;i++)mv(g,f.lines[i][0]);return g};
+  const mark=i=>items.slice(0,n).forEach((li,j)=>li.style.fontWeight=j===i?'700':'');
+  const labels=()=>{play.textContent=A.playing?'⏸ Pause':A.k>=n?'↻ Replay':'▶ Play';back.disabled=A.k<=0;fwd.disabled=A.k>=n};
+  const reveal=()=>items.slice(n).forEach(li=>li.style.visibility='');
+  function draw(){
+    drawBoard(boardAt(A.k));$('arrows').innerHTML=A.k<n?svgLines([f.lines[A.k]],ACOL[f.kind]):svgLines([f.lines[n-1]],ACOL[f.kind]);
+    mark(A.k<n?A.k:n-1);if(A.k>=n)reveal();labels();
+  }
+  function jump(k){A.playing=false;A.run++;A.k=Math.max(0,Math.min(n,k));draw()}
+  async function start(){
+    const run=++A.run;A.playing=true;
+    while(A.k<n){
+      draw();await wait(1500);if(!alive(run))return;
+      const u=f.lines[A.k][0],q=s=>$('board').querySelector(`[data-s="${s}"]`),from=q(u.slice(0,2)),to=q(u.slice(2,4)),img=from&&from.querySelector('img');
+      if(img){const r=from.getBoundingClientRect(),t=to.getBoundingClientRect();img.style.position='relative';img.style.zIndex=2;img.style.transition='transform 1.3s ease-in-out';img.style.transform=`translate(${t.left-r.left}px,${t.top-r.top}px)`}
+      await wait(1400);if(!alive(run))return;
+      A.k++;drawBoard(boardAt(A.k));
+      await wait(900);if(!alive(run))return;
+    }
+    mark(n-1);await wait(1800);if(!alive(run))return;
+    A.playing=false;drawBoard(position(ply));$('arrows').innerHTML=svgLines([f.lines[0]],ACOL[f.kind]);mark(-1);reveal();labels();   // back to the real position
+  }
+  // "Arrows only": the whole line stands on the real position, nothing moves
+  const still=()=>{A.playing=false;A.run++;drawBoard(position(ply));$('arrows').innerHTML=svgLines(f.lines,ACOL[f.kind]);mark(-1);reveal()};
+  const mode=document.createElement('div');mode.className='nav';
+  const only=()=>localStorage.getItem('lab_view')==='arrows';
+  const opts=[['anim','🎬 Animation'],['arrows','➡ Arrows only']].map(([v,label])=>{const b=document.createElement('button');b.textContent=label;
+    b.onclick=()=>{localStorage.setItem('lab_view',v);apply(true)};mode.appendChild(b);return b});
+  box.before(mode);
+  function apply(clicked){
+    opts.forEach((b,i)=>b.classList.toggle('main',(i===1)===only()));box.hidden=only();
+    if(only())still();else{if(clicked){items.slice(n).forEach(li=>li.style.visibility='hidden')}A.k=0;start()}
+  }
+  apply(false);
+}
+function frame(){
+  stopAnim();
+  const f=frames[fi];$('arrows').innerHTML=f.lines.length?svgLines(f.lines,ACOL[f.kind]):svgMarks(f);
+  const key=f.lines.length?`${KEY[f.kind].split(' = ')[0]} = my moves (${f.kind==='safe'?'safe move':f.kind} line), grey = their replies; numbers show the order`:[...new Set((f.ar||[]).map(a=>KEY[a[2]]).filter(Boolean))].concat((f.sq||[]).length?['circles = squares to watch']:[]).join(' · ');
+  $('cbody').innerHTML=`<p class="now">${esc(f.title)}</p><ul>${f.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="muted">${f.keytext||key}</p>`;
+  if(!f.grp&&(f.on==='Strike'||f.on==='Tactics'))strikeFilter(f);
+  if(f.lines.length)animate(f);
+  $('ccount').textContent=`step ${fi+1} of ${frames.length}`;$('cprev').disabled=!fi;$('cnext').disabled=fi>=frames.length-1;$('cskip').disabled=$('cnext').disabled;
+  if(looseOn&&!f.lines.length)looseShow();
+  if(!$('methodbox').hidden)$('methodbox').innerHTML=methodHTML(cur_m,f.on);
+}
+function clearCalc(){stopAnim();asked++;frames=[];cur_m=null;fi=0;$('cprev').disabled=$('cnext').disabled=$('cskip').disabled=true;$('ccount').textContent='';$('cbody').innerHTML='<p class="muted">Press “Show calculation”, then “Next” to see one step at a time.</p>';if(!$('methodbox').hidden)$('methodbox').innerHTML=methodHTML()}
+async function startCalc(){
+  if(!canCalc())return;
+  clearCalc();const my=asked;$('cbody').innerHTML='<p>Adam 2.0 is calculating…</p>';
+  const r=await think(position(ply).fen(),'course',hist(ply));if(my!==asked)return;
+  if(!r){$('cbody').textContent='Adam 2.0 could not calculate. Is the app running from run-app.bat?';return}
+  const b=build(r);frames=b.F;cur_m=b.code;fi=0;frame();
+}
+async function liveTest(){
+  if(testing){testing=0;$('test').textContent='▶ Test these puzzles';return}
+  const my=testing=Date.now();$('test').textContent='■ Stop test';let done=0,ok=0;
+  const items=[...$('list').children],from=Math.max(0,items.findIndex(e=>e.classList.contains('on')));
+  for(const d of items.slice(from)){
+    if(testing!==my)return;d.click();d.scrollIntoView({block:'nearest'});let good=true;const p=cur;
+    if(p.moves.length<2)continue;
+    for(let at=0;at+1<p.moves.length;at+=2){
+      if(testing!==my||cur!==p)return;ply=at;show();$('cbody').innerHTML='<p>Testing…</p>';
+      const r=await think(position(at).fen(),'course',hist(at));if(testing!==my||cur!==p)return;
+      if(!r){good=false;break}
+      const right=r.bestmove===p.moves[at+1];$('arrows').innerHTML=svgLines([[r.bestmove,right?0:1]]);$('cbody').innerHTML=`<p class="now ${right?'g':'r'}">Adam 2.0 plays ${esc(r.san)} ${right?'✓':'✗'}</p>`;await wait(1500);
+      if(!right){good=false;break}
+    }
+    done++;if(good)ok++;$('testout').textContent=`${ok}/${done} solved`;
+  }
+  testing=0;$('test').textContent='▶ Test these puzzles';
+}
+$('loose').onclick=()=>{looseOn=!looseOn;$('loose').classList.toggle('main',looseOn);if(!cur)return;if(looseOn)looseShow();else if(frames.length)frame();else show()};
+$('prev').onclick=()=>{if(review)return pickMove(cur.review.i-1);if(cur&&ply>0){ply--;show()}};
+$('next').onclick=()=>{if(review)return pickMove(cur.review.i+1);if(cur&&ply+1<cur.moves.length){ply++;show()}};
+for(const id of ['set','run','phase','filter'])$(id).onchange=()=>{if(id==='set'||id==='run')scores();list()};
+$('test').onclick=liveTest;
+$('asave').onclick=()=>{const say=(t,ok)=>{$('amsg').textContent=t;$('amsg').className=ok?'g':'r'};
+  try{const {fen,sol}=parsePuzzle($('afen').value,$('asol').value),L=mine(),same=findSame(fen);if(same)throw `Rejected: this position is already in “${same}”.`;
+    const id='my'+Date.now().toString(36),phase=phaseOfFen(fen),name=$('aname').value.trim()||'My puzzle '+(L.length+1);
+    L.unshift({id,fen,sol,name,phase});localStorage.setItem('lab_mine',JSON.stringify(L));SETS.mine=L.map(p=>own(p.id,p.fen,p.sol,p.name));
+    $('set').value='mine';$('phase').value='';$('filter').value='';scores();list();$('afen').value=$('asol').value=$('aname').value='';say(`Saved ✓ (${phase}). `+(sol.length?`It is now in Practice, ${phase} tab.`:'Add solution moves if you want it in Practice too.'),true)}
+  catch(e){say(String(e),false)}};
+$('adel').onclick=()=>{if($('set').value!=='mine'||!cur){$('amsg').textContent='Pick a puzzle in “My puzzles” first.';return}
+  if(!confirm('Delete this puzzle?'))return;const L=mine().filter(p=>p.id!==cur.id);localStorage.setItem('lab_mine',JSON.stringify(L));SETS.mine=L.map(p=>own(p.id,p.fen,p.sol,p.name));list()};
+$('start').onclick=startCalc;
+$('cnext').onclick=()=>{if(fi<frames.length-1){fi++;frame()}};
+$('cskip').onclick=()=>{const g=frames[fi].grp;let i=fi+1;while(g&&i<frames.length-1&&frames[i].grp===g)i++;if(i<frames.length){fi=i;frame()}};
+$('cprev').onclick=()=>{if(fi>0){fi--;frame()}};
+$('method').onclick=()=>{const m=$('methodbox');m.hidden=!m.hidden;if(!m.hidden)m.innerHTML=methodHTML(cur_m,frames.length?frames[fi].on:null)};
+// save a position (from a game or from another page of the app) into "My puzzles"
+function savePosition(fen,name){
+  const {fen:f}=parsePuzzle(fen,''),same=findSame(f);if(same)return {ok:false,text:`Rejected: this position is already in “${same}”.`};
+  const L=mine(),id='my'+Date.now().toString(36),phase=phaseOfFen(f);
+  L.unshift({id,fen:f,sol:[],name:name||'My puzzle '+(L.length+1),phase});localStorage.setItem('lab_mine',JSON.stringify(L));
+  SETS.mine=L.map(p=>own(p.id,p.fen,p.sol,p.name));$('set').value='mine';$('phase').value='';$('filter').value='';scores();list();
+  return {ok:true,text:`Saved ✓ in ${phase}. Add solution moves later to use it in Practice.`};
+}
+let game=null,gat=0;
+function gamePos(n){const c=game.start?new Chess(game.start):new Chess();for(let i=0;i<n;i++)c.move(game.moves[i]);return c}
+function gameShow(){
+  clearCalc();cur=null;$('info').innerHTML='';[...$('list').children].forEach(e=>e.classList.remove('on'));
+  // the board helpers read the side to move from the current puzzle
+  cur=own('game',gamePos(gat).fen(),[],'From a game');ply=0;drawBoard(position(0));$('arrows').innerHTML='';
+  const c=position(0);$('step').textContent=`${c.turn()==='w'?'White':'Black'} to move · after ${gat} of ${game.moves.length} half-moves${gat?' · last: '+game.moves[gat-1].san:''}`;
+  $('gfirst').disabled=$('gprev').disabled=!gat;$('gnext').disabled=gat>=game.moves.length;$('gadd').disabled=false;
+}
+function readPgn(text){
+  const start=(text.match(/\[FEN\s+"([^"]+)"\]/)||[])[1]||null,names=[1,2].map((_,i)=>(text.match(new RegExp('\\['+['White','Black'][i]+'\\s+"([^"]*)"'))||[])[1]||['White','Black'][i]);
+  let body=text.replace(/\[[^\]"]*"[^"]*"\]/g,' ').replace(/\{[^}]*\}/g,' ').replace(/;[^\n]*/g,' ');
+  while(/\([^()]*\)/.test(body))body=body.replace(/\([^()]*\)/g,' ');
+  const c=start?new Chess(start):new Chess(),moves=[];
+  for(let t of body.split(/\s+/)){t=t.replace(/^\d+\.+/,'').replace(/[!?]+$/,'');if(!t||/^(1-0|0-1|1\/2-1\/2|\*|\$\d+)$/.test(t))continue;
+    const m=c.move(t,{sloppy:true});if(!m)throw `I could not read the move “${t}”.`;moves.push(m)}
+  if(!moves.length)throw 'No moves found. Paste the whole PGN.';
+  return {start,moves,names};
+}
+async function gameLoad(){
+  const say=(t,bad)=>{$('gmsg').textContent=t;$('gmsg').className=bad?'r':'muted'};
+  let text=$('gtext').value.trim();
+  try{
+    const link=text.match(/lichess\.org\/([A-Za-z0-9]{8})/);
+    if(link&&!/\b1\./.test(text)){say('Getting the game from Lichess…');
+      const r=await fetch(`https://lichess.org/game/export/${link[1]}?clocks=false&evals=false`,{headers:{Accept:'application/x-chess-pgn'}});
+      if(!r.ok)throw 'Lichess did not give that game. Check the link, or paste the PGN.';text=await r.text();
+      if(/\[Result "\*"\]/.test(text))throw 'That game is still being played. Add it after it ends.'}
+    game=readPgn(text);gat=0;gameShow();say(`${game.names[0]} v ${game.names[1]}: use “Move ▶” to reach your position.`);
+  }catch(e){say(typeof e==='string'?e:'Could not get the game. Check the internet, or paste the PGN.',true)}
+}
+$('gload').onclick=gameLoad;
+$('gfirst').onclick=()=>{gat=0;gameShow()};
+$('gprev').onclick=()=>{if(gat>0){gat--;gameShow()}};
+$('gnext').onclick=()=>{if(gat<game.moves.length){gat++;gameShow()}};
+$('gadd').onclick=()=>{try{const g=game,n=gat,r=savePosition(gamePos(n).fen(),`${g.names[0]} v ${g.names[1]}, move ${Math.floor(n/2)+1}`);$('gmsg').textContent=r.text;$('gmsg').className=r.ok?'g':'r'}catch(e){$('gmsg').textContent=String(e);$('gmsg').className='r'}};
+// a saved position without a solution: take Adam 2.0's move as the solution
+async function useAdam(){
+  const p=cur,btn=$('useadam');btn.disabled=true;btn.textContent='Adam 2.0 is thinking…';
+  const r=await think(p.fen,'course',{moves:[],fens:[]});if(cur!==p)return;
+  if(!r){btn.textContent='Adam 2.0 could not calculate.';return}
+  const L=mine(),x=L.find(z=>z.id===p.id);if(!x)return;x.sol=[r.bestmove];localStorage.setItem('lab_mine',JSON.stringify(L));
+  SETS.mine=L.map(z=>own(z.id,z.fen,z.sol,z.name));const i=SETS.mine.findIndex(z=>z.id===p.id);list();const d=$('list').children[i];if(d)d.click();
+}
+// opened from the Practice page: puzzle-lab/#fen=...&sol=...
+load().then(()=>{
+  const q=new URLSearchParams(location.hash.slice(1));if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
+  if(q.get('save')){history.replaceState(null,'',location.pathname);$('gamebox').open=true;
+    try{const r=savePosition(q.get('fen'),q.get('name'));$('gmsg').textContent=r.text;$('gmsg').className=r.ok?'g':'r'}catch(e){$('gmsg').textContent=String(e);$('gmsg').className='r'}return}
+  try{const {fen,sol}=parsePuzzle(q.get('fen'),q.get('sol')||''),p=own(q.get('id')||'practice',fen,sol,'From Practice');
+    $('list').innerHTML='';const d=document.createElement('div');d.className='on';d.textContent='From Practice';$('list').appendChild(d);cur=p;ply=0;show();startCalc()}
+  catch(e){$('info').textContent='Could not open that puzzle: '+e}
+});
+</script></body></html>

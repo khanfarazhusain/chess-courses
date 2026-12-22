@@ -18,6 +18,8 @@
     note: 'Built into the app: no download. Plays by the rules of the course and explains every move.',
     move: (fen, o = {}) => call({ type: 'think', fen, opts: o }),
   });
+  E.sources.adam2 = 'https://github.com/khanfarazhusain/chess-courses/tree/main/app/engines/adam';
+  E.licences.push(() => `<b>Adam 2.0</b>, this app's own rule-based engine and coach, built from this app's course lessons; part of this app (AGPL v3).`);
   E.adam2 = {
     review: (moves, opts) => call({ type: 'review', moves, opts }),
     explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }),

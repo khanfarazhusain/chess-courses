@@ -30,8 +30,8 @@
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
   const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep']];
   const ENG = [
-    { id: 'adam', name: 'Adam', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
-      note: 'Adam plays by the course\'s own rules: every move it runs the move loop (his move, loose pieces, targets, checks-captures-threats, spices, calculation, safety check) and every rule of the room it is in, and it tells you why it played its move. No download, no neural network. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
+    { id: 'adam2', name: 'Adam 2.0', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
+      note: 'Adam 2.0 plays by the course\'s own rules and explains every move. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
       def: { level: 3, method: 'engine' },
       opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
@@ -77,10 +77,7 @@
     const me = clamp(myElo(), 1000, 2500), eng = s.elo;
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
-  // Adam 2.0: its own copy of the engine (engines/adam2/), same settings as Adam
-  ENG.splice(1, 0, Object.assign({}, ENG[0], { id: 'adam2', name: 'Adam 2.0', tag: 'Copy of Adam · built in · its own rules can change',
-    note: 'A separate copy of Adam. Today it plays by the same rules; changes made to Adam 2.0 do not touch Adam. Level = how far it calculates. It has no measured Elo, so games do not change your rating.' }));
-  const isAdam = id => id === 'adam' || id === 'adam2';
+  const isAdam = id => id === 'adam2';
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
 
@@ -90,10 +87,14 @@
     return { v: 1, set: {}, game: null, hist: [] };
   }
   let D = loadP();
-  D.set = Object.assign({ eng: 'adam', color: 'w', s: {}, mode: 'human', speed: 'normal' }, D.set);
-  D.set.cvc = Object.assign({ w: { eng: 'adam', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } }, D.set.cvc || {});
+  D.set = Object.assign({ eng: 'adam2', color: 'w', s: {}, mode: 'human', speed: 'normal' }, D.set);
+  D.set.cvc = Object.assign({ w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } }, D.set.cvc || {});
+  // the first Adam is no longer in the app: saved settings and a saved game move to Adam 2.0
+  const toAdam2 = o => { if (o && o.eng === 'adam') o.eng = 'adam2'; };
+  [D.set, D.set.cvc.w, D.set.cvc.b, D.game, D.game && D.game.sides && D.game.sides.w, D.game && D.game.sides && D.game.sides.b].concat(D.hist).forEach(toAdam2);
+  if (window.Games) Games.importOld(D.hist);
   const SPEED = { slow: 2000, normal: 700, fast: 80 };
-  const saveP = () => { try { localStorage.setItem(PKEY, JSON.stringify(D)); } catch (e) { /* storage full */ } };
+  const saveP = () => { record(); try { localStorage.setItem(PKEY, JSON.stringify(D)); } catch (e) { /* storage full */ } };
   const strength = id => (D.set.s[id] = Object.assign({}, E(id).def, D.set.s[id] || {}));
   // computer vs computer: each side has its own engine and its own strength for every engine
   const sideStrength = sd => { const x = D.set.cvc[sd]; return (x.ss[x.eng] = Object.assign({}, E(x.eng).def, x.ss[x.eng] || {})); };
@@ -230,6 +231,14 @@
     setTimeout(runReview, 600);
   }
 
+  // every game goes to "Played games" (play/games.js), also one that was left half way
+  function record() {
+    try {
+      const G = D.game; if (!window.Games || !G || !G.moves || G.moves.length < 2) return;
+      const c = G.mode === 'cvc', who = x => (c ? pname(x) : x === G.color ? 'You' : `${E(G.eng).name} (${E(G.eng).level(G.s)})`);
+      Games.save({ id: 'g' + G.start, t: G.start, src: c ? 'cvc' : 'engine', white: who('w'), black: who('b'), result: G.result || '*', why: G.why || '', me: c ? null : G.color, moves: G.moves.slice() });
+    } catch (e) { /* a record must never stop the game */ }
+  }
   function pgnOf() {
     const c = new Chess(); const out = [];
     G.moves.forEach((u, i) => { const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (i % 2 === 0) out.push(`${i / 2 + 1}.`); out.push(m ? m.san : u); });
@@ -283,7 +292,7 @@
     G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
     if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
-      const coach = hasAdam2() ? 'adam2' : 'adam';
+      const coach = 'adam2';
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
       try { const t = await Engines[coach].explain(before, uci, { level: 2 }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
@@ -454,6 +463,7 @@
       ${cvc() ? '' : reviewHTML()}
       <section class="card"><div class="chead"><h2>📝 Moves</h2><span>${Math.ceil(G.moves.length / 2)}</span></div>
         <div class="pmoves" id="pmoves">${movesHTML()}</div>
+        <button class="btn ghost wide" data-pa="addpz">➕ Add this position to puzzles</button>
         ${over ? `<button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}</section>
     </div>`;
   }
@@ -499,8 +509,8 @@
       ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}</section>`;
   }
   async function runReview() {
-    if (!G || !G.result || G.review || G.reviewing || !Engines.adam || G.moves.length < 6 || cvc()) return;
-    const g = G, coach = g.eng === 'adam2' ? 'adam2' : 'adam'; g.reviewing = true; draw();
+    if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
+    const g = G, coach = 'adam2'; g.reviewing = true; draw();
     try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: 1 }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; saveP(); if (G === g) draw();
   }
@@ -609,6 +619,7 @@
       requestAnimationFrame(() => { main.style.minHeight = ''; });
     } else {
       main.innerHTML = setupHTML();
+      if (window.Games) (main.querySelector('.stack') || main).insertAdjacentHTML('beforeend', Games.html());
       main.insertAdjacentHTML('afterbegin', '<button class="btn main wide" data-lichess>🌐 Play a real person online (Lichess)</button>');
       if (!cachedInfo) Engines.info().then(i => { cachedInfo = i; if (view === 'setup') draw(); }).catch(() => {});
     }
@@ -631,6 +642,10 @@
   async function act(a, el) {
     if (a !== 'resign' && a !== 'new') sure = null;
     if (a === 'back') return leaveGame();
+    if (a === 'addpz') {                                  // the position on the board is saved in the Puzzle Lab
+      const q = new URLSearchParams({ save: 1, fen: shownPos().fen(), name: `${pname('w')} v ${pname('b')}, move ${Math.floor(shownN() / 2) + 1}` });
+      window.open('puzzle-lab/#' + q, '_blank'); return;
+    }
     if (a.startsWith('nav-')) return goTo(a === 'nav-first' ? 0 : a === 'nav-last' ? G.moves.length : shownN() + (a === 'nav-prev' ? -1 : 1));
     if (a === 'start') {
       const ids = D.set.mode === 'cvc' ? [...new Set([D.set.cvc.w.eng, D.set.cvc.b.eng])] : [D.set.eng];
@@ -760,7 +775,7 @@
   bind();
 
   window.Play = { nextMove, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
-    history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };
+    history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };
 })();
 
 function vPlay() { Play.view(); }
