@@ -76,9 +76,9 @@ window.CourseExplain = (function () {
     "lines": [
      "Move: check the square, their best reply, then judge",
      "Check the square: Count attackers and defenders after the move",
-     "Imagine their best reply: Checks and captures first",
+     "Imagine their best reply: Checks and captures first, then their best quiet move",
      "Judge after the line: Material with the take-back, king safety, activity",
-     "when you see a good move, look for a better one: Run step 2 once more"
+     "when you see a good move, look for a better one: Run step 2 once more, and play the better one even if it is only a little better"
     ]
    }
   ]

@@ -641,6 +641,17 @@
     const rep = [];
     for (const f of opts.history || []) { try { rep.push(new Pos(f).h1); } catch (e) { /* ignore */ } }
     const S = new Searcher(pos, { deadline: t0 + (opts.timeMs || 400), nodes: opts.nodes || Infinity, rep });
+    /* one line after my candidate and his answer: in WebAssembly when it is there (with its newer judgement), else here */
+    const F = opts.js ? null : wasm();
+    const line = F ? (mine, worst) => {
+      const input = putPos(F, pos), st = pos.stack;
+      let n = 0; const put = h => { if (n < 1000) input[69 + n++] = h | 0; };
+      for (const u of st) put(u.h1); for (const h of rep) put(h);
+      input[68] = n;
+      const at = F.courseLine(mine, Math.min(worst, INF), Math.max(0, Math.min(S.deadline - Date.now(), 1e9)), me) >> 2, o = new Int32Array(F.memory.buffer, at * 4, 260);
+      S.nodes += o[2]; if (!o[0]) S.stop = true;
+      return { v: o[1], pv: Array.from(o.subarray(4, 4 + o[3])) };
+    } : (mine, worst) => { const v = mine < 0 ? S.qs(-INF, worst, 2, 0) : S.courseNode(mine, -INF, worst, 2, me); return { v, pv: S.pv[2].slice() }; };
     const all = pos.legalMoves(true);
     if (!all.length) return { best: null, value: pos.inCheck(me) ? -MATE : 0, depth: 0, nodes: 0, moves: [], method: 'course' };
     // 1.4: checks, captures, threats, then one safe move
@@ -662,7 +673,7 @@
     for (const x of cls) if (x.kind === 'safe') {
       if (S.stop && safe) break;
       pos.make(x.m); let worst = INF;
-      for (const r of pos.legalMoves(false)) { pos.make(r); const v = S.qs(-INF, INF, 2, 0); pos.unmake(); if (v < worst) worst = v; if (worst <= safeV) break; }
+      for (const r of pos.legalMoves(false)) { pos.make(r); const v = line(-1, INF).v; pos.unmake(); if (v < worst) worst = v; if (worst <= safeV) break; }
       pos.unmake();
       if (S.stop && safe) break;                 // the clock ran out inside this move: its value is not to be trusted
       if (worst === INF) worst = 0;
@@ -687,7 +698,7 @@
       const res = new Map(); let bestV = -INF, bestM = 0, broke = false;
       for (const x of cands) {                                            // the most forcing first (section 2.4)
         pos.make(x.m);
-        let worst = INF, reply = 0, line = [];
+        let worst = INF, reply = 0, his = [];
         const replies = [];
         const rs = S.order(pos.gen([], false, false), 0, 1);
         let n = 0;
@@ -696,18 +707,17 @@
           for (const r of rs) {
             pos.make(r); if (pos.inCheck(pos.stm ^ 1)) { pos.unmake(); continue; }
             n++;
-            const v = S.courseNode(mine, -INF, worst, 2, me);
-            const pvr = S.pv[2].slice();
+            const { v, pv: pvr } = line(mine, worst);
             pos.unmake();
             if (S.stop) break;
             replies.push({ uci: uciOf(r), v, bound: v >= worst });
-            if (v < worst) { worst = v; reply = r; line = pvr; }
+            if (v < worst) { worst = v; reply = r; his = pvr; }
           }
           if (!n) worst = pos.inCheck(pos.stm) ? MATE - 1 : 0;
         }
         pos.unmake();
         if (S.stop && mine > 0) { broke = true; break; }
-        res.set(x.m, { v: worst, replies, pv: [x.m].concat(reply ? [reply] : [], line) });
+        res.set(x.m, { v: worst, replies, pv: [x.m].concat(reply ? [reply] : [], his) });
         if (worst > bestV) { bestV = worst; bestM = x.m; }
       }
       if (broke) break;
@@ -727,7 +737,9 @@
     return { best: done ? uciOf(done.best) : uciOf(cands[0].m), value: done ? done.value : 0, depth: depthDone, nodes: S.nodes, ms: Date.now() - t0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
   }
 
-  /* ---------- the same search in WebAssembly (wasm/adam-search.c), a few times faster ----------
+  /* ---------- the same search in WebAssembly (wasm/adam-search.c), much faster and deeper ----------
+     The C search has its own, newer judgement (weights in wasm/eval-weights.h, fitted by tools/tune_eval.c) and looks
+     deeper at the moves that matter. The JavaScript search above is only the fallback, with the older judgement.
      The time limits above this file were set for the JavaScript search; the faster one gets the same work done in
      a fraction of the time, so its clock is divided by SPEED. If WebAssembly cannot start, the JavaScript runs. */
   const SPEED = 4;
@@ -745,12 +757,18 @@
     } catch (e) { fast = null; }
     return fast;
   }
+  function putPos(W, pos) {
+    const input = new Int32Array(W.memory.buffer, W.input(), 1400);
+    input.set(pos.b); input[64] = pos.stm; input[65] = pos.castle; input[66] = pos.ep; input[67] = pos.half;
+    return input;
+  }
+  // the judgement on the scale of the search that runs (WebAssembly's when it is there)
+  const judgePos = pos => { const W = wasm(); if (!W) return evaluate(pos); putPos(W, pos); return W.evalpos(); };
   function analyse(fen, opts = {}) {
     const W = opts.js ? null : wasm();
     if (!W) return analyseJS(fen, opts);
     const t0 = Date.now(), pos = new Pos(fen), me = pos.stm;
-    const input = new Int32Array(W.memory.buffer, W.input(), 1400);
-    input.set(pos.b); input[64] = pos.stm; input[65] = pos.castle; input[66] = pos.ep; input[67] = pos.half;
+    const input = putPos(W, pos);
     let n = 0;
     for (const f of opts.history || []) { try { const h = new Pos(f).h1; if (n < 1000) input[69 + n++] = h | 0; } catch (e) { /* ignore */ } }
     input[68] = n;
@@ -860,10 +878,10 @@
   function evalArray(a, stm) {
     let fen = '';
     for (let r = 7; r >= 0; r--) { let e = 0; for (let f = 0; f < 8; f++) { const p = a[r * 8 + f]; if (!p) { e++; continue; } if (e) { fen += e; e = 0; } fen += p.c === 'w' ? p.t.toUpperCase() : p.t; } if (e) fen += e; if (r) fen += '/'; }
-    return evaluate(new Pos(fen + ' ' + stm + ' - - 0 1'));
+    return judgePos(new Pos(fen + ' ' + stm + ' - - 0 1'));
   }
 
-  const API = { hasWasm: () => !!wasm(), analyse, analyseCourse, replies, evalArray, Pos, evaluate, seeMove, uciOf, MATE, ttClear,
+  const API = { hasWasm: () => !!wasm(), analyse, analyseCourse, replies, evalArray, Pos, evaluate: judgePos, seeMove, uciOf, MATE, ttClear,
     // material after a line of uci moves, for the safety check (colour c: 0 white, 1 black)
     lineMaterial(fen, ucis) { const pos = new Pos(fen); const c = pos.stm; let n = 0; for (const u of ucis) { const m = pos.legalMoves(true).find(x => uciOf(x) === u); if (!m) break; pos.make(m); n++; } return { mat: pos.material(c), plies: n }; },
   };
