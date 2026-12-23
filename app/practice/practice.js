@@ -197,6 +197,7 @@ function ratePuzzle(p, ok) {
 let PV = { v: 'home' };                // home | lesson | gym | run
 let RUN = null;                        // { items:[], i, kind:'daily'|'lesson'|'more', U, cur }
 let LESSON_TAB = 1;
+let SEC = 'ex';                        // inside Course & Gym: 'ex' course examples | 'gym'
 
 function vPracticeCourse() {
   let h = `<div class="stack prac">` + tabHero('t-practice', '◎', 'Course practice', 'Practice', 'Exercises from the lessons you have passed');
@@ -205,8 +206,9 @@ function vPracticeCourse() {
   if (PV.v === 'rush') return Rush.view();
   if (PV.v === 'run' && RUN) return runView(`<div class="stack prac">`);
   if (PV.v === 'gym') return gymView(h, PV.U);
+  if (PV.v === 'sec') return secView(h);
   if (PV.v === 'lesson') {
-    if (PV.err) { main.innerHTML = h + emptyCard('📡', 'Could not load the lesson', 'Check the internet once, then try again.') + `<button class="btn ghost back" data-pa="home">‹ All practice</button></div>`; return; }
+    if (PV.err) { main.innerHTML = h + emptyCard('📡', 'Could not load the lesson', 'Check the internet once, then try again.') + `<button class="btn ghost back" data-pa="sec">‹ Course &amp; Gym</button></div>`; return; }
     if (!LES[PV.U]) {
       main.innerHTML = h + `<p class="muted center">Loading lesson…</p></div>`;
       loadLesson(PV.U).then(() => { if (tab === 'practice') render(); }).catch(() => { PV.err = 1; if (tab === 'practice') render(); });
@@ -216,20 +218,32 @@ function vPracticeCourse() {
   }
   h += Rush.card();
   h += mistakeCard();
-  const phase = PR.phase || 'basics';
   const D = daily(), nd = D.res.length, nt = D.items.length, ok = D.res.filter(Boolean).length;
   h += `<section class="card pday"><div class="chead"><h2>📅 Daily practice</h2><span>${nd}/${nt}</span></div>
     <p class="muted">${nd >= nt ? `Done for today: ${ok} of ${nt} right. Come back tomorrow for a new set, or keep going below.` :
       `Today: ${D.items.filter(x => x.t === 'ex').length} course examples and ${D.items.filter(x => x.t === 'pz').length} puzzles.`}</p>
     <div class="bar"><i style="width:${nt ? Math.round(100 * nd / nt) : 0}%"></i></div>
     ${nd < nt ? `<button class="btn main" data-pa="daily">${nd ? 'Continue' : 'Start'} daily practice</button>` : ''}</section>`;
-  h += `<div class="ptabs" role="tablist">${PHASES.map(x => `<button role="tab" aria-selected="${phase === x[0]}" class="${phase === x[0] ? 'on' : ''}" data-pa="phase" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>`;
-  if (phase === 'middle') h += `<section class="card"><div class="chead"><h2>🎲 Middlegame Mix</h2><span>∞</span></div>
-    <p class="muted">Lichess puzzles of every middlegame kind, mixed. The theme stays hidden until you solve it, like in a real game.</p>
-    <button class="btn main" data-pa="mix">Start</button></section>`;
-  h += gymCard(phase);
-  h += labCard(phase);
+  h += `<section class="card pent"><button class="plrow" data-pa="sec"><span class="pltx"><b>📘 Course &amp; Gym</b><small>Course examples and tactic gyms</small></span><span class="plgo">›</span></button></section>`;
   h += `<div class="pstats"><div><b>${Object.keys(PR.ex).length}</b><small>examples tried</small></div><div><b>${PR.pz.ok}</b><small>puzzles solved</small></div><div><b>${PR.pz.r}</b><small>puzzle rating</small></div></div>`;
+  main.innerHTML = h + '</div>';
+}
+
+/* ---------- Course & Gym: the course examples and the gyms, each on its own side ---------- */
+function secView(h) {
+  h += `<div class="phead"><button class="btn ghost back" data-pa="home">‹</button><h2>Course &amp; Gym</h2></div>
+    <div class="ptabs psec" role="tablist">${[['ex', '📘 Course examples'], ['gym', '🎯 Gym']].map(([k, t]) => `<button role="tab" aria-selected="${SEC === k}" class="${SEC === k ? 'on' : ''}" data-pa="sec-tab" data-n="${k}">${t}</button>`).join('')}</div>`;
+  if (SEC === 'gym') {
+    h += `<section class="card gsec"><div class="plist"><button class="plrow" data-pa="mix"><span class="pltx"><b>🎲 Middlegame Mix</b><small>every kind, theme hidden</small></span><span class="plgo">›</span></button></div></section>`;
+    PHASES.forEach(([ph, name]) => {
+      const rows = gymRows(ph);
+      if (rows) h += `<section class="card gsec"><div class="chead"><h2>${name}</h2></div><div class="plist">${rows}</div></section>`;
+    });
+    main.innerHTML = h + '</div>'; return;
+  }
+  const phase = PR.phase || 'basics';
+  h += `<div class="ptabs" role="tablist">${PHASES.map(x => `<button role="tab" aria-selected="${phase === x[0]}" class="${phase === x[0] ? 'on' : ''}" data-pa="phase" data-n="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  if (LABPH[phase]) h += labCard(phase);
   IDX.parts.filter(part => phaseOf(part.n) === phase).forEach(part => {
     const ids = part.lessons.map(l => l.id).filter(U => META[U]);
     const total = ids.reduce((s, U) => s + lessonEx(U).length + (DRILL[U] || 0), 0);
@@ -329,20 +343,18 @@ function labCard(phase) {
     <p class="muted">The same puzzles Adam 2.0 is tested on, quiet-move puzzles included. Quiet moves about equal? Toward the centre, or a piece nearer to their king (<a href="#learn/M34">M34</a>).${own ? ` Your own puzzles here: <b>${own}</b>.` : ''}</p>
     <button class="btn main" data-pa="lab">Practise</button> <a class="btn ghost" href="puzzle-lab/">Open Puzzle Lab (Adam's answers)</a></section>`;
 }
-function gymCard(phase) {
+function gymRows(phase) {
   return Object.entries(GYMS).filter(([, g]) => phaseOf(g.part) === phase).map(([k, g]) => {
     const list = gymList(k); if (!list.length) return '';
     const tot = list.reduce((s, x) => s + ((PR.pz.by[x.id] || [0, 0])[1]), 0);
-    return `<section class="card pgym"><div class="chead"><h2>${g.icon} ${g.name} gym</h2><span>${list.length} ${g.one}s</span></div>
-    <p class="muted">Pick any ${g.one} and train it with unlimited puzzles: ${g.say}. Always open. ${tot} solved so far.</p>
-    <button class="btn main" data-pa="gym-open" data-u="${k}">Open the gym</button></section>`;
+    return `<button class="plrow" data-pa="gym-open" data-u="${k}"><span class="pltx"><b>${g.icon} ${g.name} gym</b><small>${list.length} ${g.one}s · ${tot} solved</small></span><span class="plgo">›</span></button>`;
   }).join('');
 }
 function gymView(h, id) {
   if (!id || GYMS[id]) {
     const k = id || 'GYM', g = GYMS[k];
     const rows = gymList(k).map(x => { const s = PR.pz.by[x.id] || [0, 0]; return `<button class="plrow" data-pa="gym-open" data-u="${x.id}"><span class="pltx"><b>${esc(x.title)}</b><small>${s[1]} solved · ${s[0] - s[1]} missed</small></span><span class="plgo">›</span></button>`; }).join('');
-    main.innerHTML = h + `<button class="btn ghost back" data-pa="home">‹ All practice</button><section class="card"><span class="eyebrow">${g.name} gym</span><h2 class="pltitle">Train a ${g.one}</h2>
+    main.innerHTML = h + `<button class="btn ghost back" data-pa="sec">‹ Course &amp; Gym</button><section class="card"><span class="eyebrow">${g.name} gym</span><h2 class="pltitle">Train a ${g.one}</h2>
       <p class="muted">Every ${g.one} you learn in Part ${g.part} is here with unlimited puzzles from the saved Lichess packs, plus online ones where Lichess has the same theme. Use the help ladder when you are stuck, or hide it to test yourself.</p>
       <button class="btn main" data-pa="gym-start" data-u="${k}">∞ Mixed ${g.name.toLowerCase()}</button><div class="plist" style="margin-top:12px">${rows}</div></section></div>`;
     return;
@@ -362,7 +374,7 @@ function gymView(h, id) {
 
 function lessonView(h, U) {
   const ex = lessonEx(U), T = lessonThemes(U), s = PR.pz.by[U] || [0, 0];
-  h += `<button class="btn ghost back" data-pa="home">‹ All practice</button>
+  h += `<button class="btn ghost back" data-pa="sec">‹ Course &amp; Gym</button>
     <section class="card"><span class="eyebrow">Part ${META[U].part}</span><h2 class="pltitle">${esc(META[U].title)}</h2>
     <div class="ptabs" role="tablist"><button role="tab" aria-selected="${LESSON_TAB === 1}" class="${LESSON_TAB === 1 ? 'on' : ''}" data-pa="tab" data-n="1">1 · Course examples<small>${ex.length}</small></button>
     <button role="tab" aria-selected="${LESSON_TAB === 2}" class="${LESSON_TAB === 2 ? 'on' : ''}" data-pa="tab" data-n="2">2 · More like this<small>∞</small></button>
@@ -623,6 +635,8 @@ function practiceClick(e) {
   const act = a.dataset.pa;
   if (act === 'go-learn') { go('learn'); return; }
   if (act === 'home') { PV = { v: 'home' }; render(); scrollTo(0, 0); return; }
+  if (act === 'sec') { SEC = PV.v === 'gym' ? 'gym' : PV.v === 'lesson' ? 'ex' : SEC; PV = { v: 'sec' }; render(); scrollTo(0, 0); return; }
+  if (act === 'sec-tab') { SEC = a.dataset.n; render(); return; }
   if (act === 'gym-open') { PV = { v: 'gym', U: a.dataset.u || null }; render(); scrollTo(0, 0); return; }
   if (act === 'gym-ex') { const U = a.dataset.u; startRun('lesson', lessonEx(U).map(x => ({ t: 'ex', id: x[0], U })), U); RUN.gym = U; render(); return; }
   if (act === 'xt') { const gym = PV.v === 'gym' ? a.dataset.u : null; xtStart(a.dataset.u, a.dataset.n); RUN.gym = gym; render(); return; }
@@ -666,7 +680,7 @@ function practiceClick(e) {
     startRun('ptpz', [{ t: 'pz', U: PV.U, th }], PV.U, th);
     return;
   }
-  if (act === 'exit') { PV = RUN && RUN.mix ? { v: 'home' } : RUN && RUN.gym ? { v: 'gym', U: RUN.gym } : RUN && RUN.kind !== 'daily' && RUN.kind !== 'mist' ? { v: 'lesson', U: RUN.U } : { v: 'home' }; RUN = null; render(); scrollTo(0, 0); return; }
+  if (act === 'exit') { PV = RUN && RUN.mix && !RUN.drill ? { v: 'sec' } : RUN && RUN.mix ? { v: 'home' } : RUN && RUN.gym ? { v: 'gym', U: RUN.gym } : RUN && RUN.kind !== 'daily' && RUN.kind !== 'mist' ? { v: 'lesson', U: RUN.U } : { v: 'home' }; RUN = null; render(); scrollTo(0, 0); return; }
   if (act === 'skip') { RUN.i++; openItem(); return; }
   if (!cur) return;
   if (act === 'giveup' || act === 'show') { cur.done = true; cur.ok = false; render(); return; }

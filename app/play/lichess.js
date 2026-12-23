@@ -341,6 +341,7 @@
   }
   function open() { active = true; draw(); refresh(); }
   function close() { active = false; if (window.Play) Play.redraw(); }
+  function leave() { if (!waiting) active = false; }                        // Play tapped in the menu: the lobby and game wait
 
   /* ---------- clicks ---------- */
   document.addEventListener('click', e => {
@@ -378,6 +379,6 @@
     else if (a === 'drawno') act('draw/no');
   });
   document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-lfriend]')) { CF.friend = e.target.value; store(CFK, CF); } });
-  window.Lichess = { get active() { return active; }, open, close, draw, state: () => ({ active, game, waiting, msg }) };
+  window.Lichess = { leave, get active() { return active; }, open, close, draw, state: () => ({ active, game, waiting, msg }) };
   comeBack();
 })();

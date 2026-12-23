@@ -675,7 +675,7 @@
     }
     else if (a === 'skip') nextMove();
     else if (a === 'pause') { if (!G.paused) clockStop(); G.paused = !G.paused; saveP(); tok++; thinking = false; draw(); if (!G.paused) think(); }
-    else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = G.speed === 'next'; draw(); if (cvc() && !G.paused) think(); }
+    else if (a === 'step1') { if (G.paused && !thinking) { G.paused = false; const g = G; think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); }); } } else if (a === 'resume') { view = 'game'; if (cvc()) G.paused = G.speed === 'next'; else if (!G.result && myTurn()) clockStart(); draw(); if (cvc() ? !G.paused : engTurn()) think(); }
     else if (a === 'setup') { view = 'setup'; D.set.mode = cvc() ? 'cvc' : 'human'; cachedInfo = null; draw(); }
     else if (a === 'again') {
       if (cvc()) { for (const c of ['w', 'b']) { D.set.cvc[c].eng = G.sides[c].eng; D.set.cvc[c].ss[G.sides[c].eng] = Object.assign({}, G.sides[c].s); } D.set.mode = 'cvc'; newCvc(); }
@@ -771,6 +771,12 @@
   }
   function cancel() { if (drag && drag.ghost) drag.ghost.remove(); drag = null; paint(); }
 
+  /* Play tapped in the menu: show the choices; a running game waits behind "Back to your game". */
+  function menu() {
+    if (view !== 'game') return;
+    if (G && !G.result) { if (cvc()) G.paused = true; else { tok++; thinking = false; } clockStop(); saveP(); }
+    view = 'setup'; section = null; cachedInfo = null;
+  }
   function vPlayTab() { if (window.Lichess && Lichess.active) return Lichess.open(); section = null; draw(); if (G && view === 'game') think(); }
   // arrow keys: back and forward through the moves
   document.addEventListener('keydown', e => {
@@ -792,7 +798,7 @@
   }
   bind();
 
-  window.Play = { nextMove, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
+  window.Play = { nextMove, menu, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
     history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };
 })();
 

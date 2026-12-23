@@ -229,7 +229,7 @@ function go(h, push = true) {
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-badge]'); if (b) { openBadge = openBadge === b.dataset.badge ? null : b.dataset.badge; render(); return; }
-  const q = tab === 'home' && e.target.closest('.quick [data-go]'); if (q) { go(q.dataset.go); return; }
+  const q = tab === 'home' && e.target.closest('.quick [data-go]'); if (q) { const n = q.dataset.go === 'play' && document.querySelector('#shnav [data-id=play]'); if (n) n.click(); else go(q.dataset.go); return; }
   if ((tab === 'learn' || tab === 'home') && learnClick(e)) return;
   if (tab === 'study') Study.click(e);
   if (tab === 'settings') settingsClick(e);
