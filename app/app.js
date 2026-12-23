@@ -158,7 +158,7 @@ function vSettings() {
     <div class="sseg wide4">${[10, 20, 30, 50].map(n => `<button class="${n === r ? 'on' : ''}" data-round="${n}">${n}</button>`).join('')}</div>
     <label class="srow stog"><span>Unlock all lessons<small>Open any lesson without passing the one before it. Stars and revision work the same.</small></span>
       <input type="checkbox" id="unlockall" ${P.unlockAll ? 'checked' : ''}><i aria-hidden="true"></i></label></section>
-  <section class="sgrp sg-mint">${head('📶', 'Offline', 'Study without internet', 'sg-off', '#2A7A51')}
+  <section class="sgrp sg-mint">${head('📶', 'Offline', 'Study without internet', 'sg-off', '#5B45E0')}
     <p class="sp">Lessons are saved on the phone when you open them. Save the whole course now to study and revise without internet.</p>
     <button class="btn ghost wide" data-set="offline">Save the whole course offline</button><p class="sp" id="offmsg"></p></section>
   <section class="sgrp sg-sand">${head('💾', 'Backup your progress', 'Progress lives only on this device', 'sg-data', '#D9A21B')}
