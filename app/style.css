@@ -536,3 +536,14 @@ div.bsets>*,div.bthemes>*{flex:1 0 76px;white-space:nowrap}
   nav.tabs button.on svg{transform:none}
   nav.tabs button::before{inset:0 2px;border-radius:10px}
 }
+
+/* phone: the name bar at the top as low as it can be */
+@media (max-width:899px){
+  .top .wrap{min-height:32px;gap:8px}
+  .brand{gap:6px}
+  .brand .logo{width:22px;height:22px;border-radius:7px;font-size:14px}
+  .brand .bname{font-size:14px}
+  .brand .bname small{display:none}
+  .chip{padding:1px 8px;font-size:12px}
+  main{padding-top:6px}
+}

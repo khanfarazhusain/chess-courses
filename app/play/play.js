@@ -390,7 +390,7 @@
     return `<span class="pcap ${opp}">${took}</span>${pts > 0 ? `<b class="plead">+${pts}</b>` : ''}`;
   }
 
-  function barHTML(color, isEng) {
+  function barHTML(color, isEng, first) {
     const pl = player(color), e = pl ? E(pl.eng) : null;
     isEng = !!pl;
     const name = isEng ? `${e.ic} ${e.name}` : '🙂 You', sub = isEng ? e.level(pl.s) : `Elo ${myElo()}`;
@@ -398,7 +398,8 @@
     const st = isEng && thinking ? '<span class="pthink">thinking<i>.</i><i>.</i><i>.</i></span>'
       : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s</span>` : '';
     const l = G.clock ? left(color) : null, clk = G.clock ? `<span class="pclk ${turn && G.clock.since != null ? 'run' : ''} ${l < 20000 ? 'low' : ''}" data-clk="${color}">${fmtClock(l)}</span>` : '';
-    return `<div class="pbar ${turn ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b> <small>(${escp(sub)})</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
+    const back = first ? '<button class="lback pback" data-pa="back" aria-label="Back">←</button>' : '';
+    return `<div class="pbar ${turn ? 'on' : ''}">${back}<i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b> <small>(${escp(sub)})</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
   }
 
   function statusText() {
@@ -449,9 +450,8 @@
       `<button class="pc ${G.color} p-${x.toUpperCase()}" data-pa="promo" data-p="${x}" aria-label="${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[x]}"></button>`).join('')}<button class="pcx" data-pa="promo-x" aria-label="Cancel">✕</button></div>` : '';
     const over = !!G.result;
     return `<div class="stack play">
-      <button class="btn ghost pback" data-pa="back">← Back</button>
       <div class="pgame">
-        ${barHTML(top, top !== G.color)}
+        ${barHTML(top, top !== G.color, true)}
         <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() && !promo && shownN() === G.moves.length ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
         ${barHTML(bot, bot !== G.color)}
         ${coachOn() ? '' : navHTML()}
