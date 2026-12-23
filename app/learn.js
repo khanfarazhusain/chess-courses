@@ -796,6 +796,7 @@ function studyStepHTML() {
   } else if (s.t === 'done') {
     const nc = cardCount(ST.U), pi = META[ST.U].i, nu = ORDER[pi + 1];
     h += `<div class="donebig">🏆</div><h2 class="stitle center">Lesson passed!</h2><p class="center muted">${nc === 1 ? 'This card is now in your revision. It comes back tomorrow, then after 3 days, then later and later.' : `All ${nc} cards from this lesson are now in your revision. They come back tomorrow, then after 3 days, then later and later.`}</p>
+      <button class="btn ghost wide" data-practise="${ST.U}">🎯 Practise this idea with puzzles</button>
       <div class="snav"><button class="btn ghost" data-act="exit">Back to the course</button>${nu ? `<a class="btn main" href="#learn/${nu}/study">Next lesson →</a>` : '<span></span>'}</div>`;
     return h + '</section>';
   }
