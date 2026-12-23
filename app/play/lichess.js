@@ -268,7 +268,7 @@
     const p = color === 'w' ? game.full.white : game.full.black;
     const name = p.aiLevel ? 'Lichess AI level ' + p.aiLevel : (p.title ? p.title + ' ' : '') + (p.name || '?');
     const t = times();
-    return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b><small>${p.rating ? 'Elo ' + p.rating : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span>${first ? `${msg ? '<button class="lback" data-l="reconnect" aria-label="Reconnect to the game">↻</button>' : ''}<button class="lback" data-l="lobby" aria-label="Back to the Lichess lobby">←</button>` : ''}</div>`;
+    return `<div class="pbar ${!over() && game.pos.c.turn() === color ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${esc(name)}</b> <small>${p.rating ? '(Elo ' + p.rating + ')' : ''}</small></div><span class="pclk" id="lclk-${color}">${t ? fmt(t[color]) : ''}</span>${first ? `${msg ? '<button class="lback" data-l="reconnect" aria-label="Reconnect to the game">↻</button>' : ''}<button class="lback" data-l="lobby" aria-label="Back to the Lichess lobby">←</button>` : ''}</div>`;
   }
   function gameHTML() {
     if (!game.full || !game.pos) return `<div class="stack"><section class="card"><p class="muted">Opening the game…</p>${msg ? `<p class="perr">${esc(msg)}</p><button class="btn main" data-l="reconnect">↻ Reconnect</button> ` : ''}<button class="btn ghost" data-l="lobby">← Back</button></section></div>`;

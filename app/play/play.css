@@ -26,11 +26,12 @@
 
 /* game */
 .pgame{display:flex;flex-direction:column;gap:8px}
-.pbar{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:8px 10px;box-shadow:var(--sh);min-height:52px}
+.pbar{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:3px 8px;box-shadow:var(--sh);min-height:30px;line-height:1.2}
 .pbar.on{box-shadow:inset 0 0 0 2px var(--accent),var(--sh)}
 .pdot{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #222}
 .pdot.w{background:#fff}.pdot.b{background:#222}
-.pnm{min-width:0;flex:1}.pnm b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pnm small{color:var(--muted);font-size:12px}
+.pnm{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pnm b{font-size:13.5px}.pnm small{color:var(--muted);font-size:12px}
+.pbar .pclk{padding:3px 7px}
 .pmat{display:flex;align-items:center;gap:4px;max-width:42%;overflow:hidden}
 .pcap{font-size:15px;letter-spacing:-3px;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .pcap.w{color:#fff;-webkit-text-stroke:.8px #222}.pcap.b{color:#222}
@@ -235,7 +236,7 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 .lp .plp{margin:0 0 10px;flex-wrap:wrap}
 
 /* Lichess game: back to the lobby / reconnect, in the top player bar so it stays visible in the phone layout */
-.lback{flex:none;border:0;border-radius:10px;min-width:36px;height:30px;margin-left:6px;background:var(--surface2);color:var(--fg);font-size:17px;font-weight:800;cursor:pointer}
+.lback{flex:none;border:0;border-radius:10px;min-width:32px;height:24px;margin-left:6px;background:var(--surface2);color:var(--fg);font-size:17px;font-weight:800;cursor:pointer}
 
 /* the first screen of Play: three separate ways to play */
 .play .pmenu{display:flex;flex-direction:column;gap:12px;grid-column:1/-1}
