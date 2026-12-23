@@ -421,7 +421,7 @@
     if (engErr) return `<div class="perr">⚠ ${escp(engErr)} <button class="btn main" data-pa="retry">Try again</button></div>`;
     if (cvc() && G.paused) return `<p class="pst">⏸ Paused · ${ch.turn() === 'w' ? 'White' : 'Black'} to move</p>`;
     if (thinking) { const pl = player(ch.turn()); return `<p class="pst">${escp(pl ? E(pl.eng).name : '')}${cvc() ? ` (${ch.turn() === 'w' ? 'White' : 'Black'})` : ''} is thinking…</p>`; }
-    return `<p class="pst">${ch.in_check() ? '⚠ Check! ' : ''}${myTurn() ? 'Your move' : ''}</p>`;
+    return ch.in_check() ? '<p class="pst">⚠ Check!</p>' : '';
   }
 
   function movesHTML() {
@@ -461,10 +461,9 @@
       ${coachOn() ? Coach.html() : ''}
       ${whyHTML()}
       ${cvc() ? '' : reviewHTML()}
-      <section class="card"><div class="chead"><h2>📝 Moves</h2><span>${Math.ceil(G.moves.length / 2)}</span></div>
-        <div class="pmoves" id="pmoves">${movesHTML()}</div>
+      ${fold('mv', `📝 Moves <small>${Math.ceil(G.moves.length / 2)}</small>`, `<div class="pmoves" id="pmoves">${movesHTML()}</div>
         <button class="btn ghost wide" data-pa="addpz">➕ Add this position to puzzles</button>
-        ${over ? `<button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}</section>
+        ${over ? `<button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}`)}
     </div>`;
   }
 
@@ -489,24 +488,27 @@
     return `<details class="ploop" open><summary>The course way: ${ph.code} ${lk(ph.lesson)}</summary><ol>${ph.steps.map(st => `<li><b>${escp(st.name)}</b> <small>${lk(st.lesson)}</small><br>${(f[st.key] || ['nothing special in this step']).map(x => lk(escp(x))).join('<br>')}</li>`).join('')}</ol></details>`;
   }
   const ref = h => window.CourseExplain ? CourseExplain.ref(h) : h;
+  // the cards under the board are closed drop downs, so the page stays short; what was opened stays open
+  const folds = {};
+  const fold = (k, title, body, cls = '') => `<details class="card pfold ${cls}" data-fold="${k}" ${folds[k] ? 'open' : ''}><summary>${title}</summary><div class="pfbody">${body}</div></details>`;
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.fold; if (k) folds[k] = e.target.open; }, true);
   function whyHTML() { return ref(whyCard()); }
   function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : isAdam(G.eng))) return '';
     const who = escp(w.who || 'Adam');
-    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`}</h2><span>${escp(w.phase.name)}</span></div>
+    return fold('why', `🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`} <small>${escp(w.phase.name)}</small>`, `
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
       ${courseHTML(w)}
-      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). ${who}'s verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p></section>`;
+      <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). ${who}'s verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p>`, 'pwhy');
   }
   // after the game: Adam names the step of the move loop that was skipped (U234: one conclusion)
   function reviewHTML() { return ref(reviewCard()); }
   function reviewCard() {
     if (!G.result) return '';
     const v = G.review, who = G.eng === 'adam2' ? 'Adam 2.0' : 'Adam';
-    if (!v) return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${who}'s review</h2></div><p class="muted small">${G.reviewing ? who + ' is reading your game…' : 'Too short to review.'}</p></section>`;
-    return `<section class="card pwhy"><div class="chead"><h2>🧑‍🏫 ${who}'s review</h2><span>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</span></div>
-      <p><b>${escp(v.conclusion)}</b></p>
-      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}</section>`;
+    if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `<p class="muted small">${G.reviewing ? who + ' is reading your game…' : 'Too short to review.'}</p>`, 'pwhy');
+    return fold('rev', `🧑‍🏫 ${who}'s review <small>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</small>`, `<p><b>${escp(v.conclusion)}</b></p>
+      ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}`, 'pwhy');
   }
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;

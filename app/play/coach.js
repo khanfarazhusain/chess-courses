@@ -179,29 +179,22 @@
     const t = verdict.t;
     if (!t.ok) return '';
     const mated = t.lost > 5000, bad = t.lost >= 80, broke = t.broke.filter(x => x.v <= -20);
-    const text = mated ? `⚠ This allows mate or misses one. ${esc(t.adam.san)} was better.` : bad ? `⚠ This gives up about ${(t.lost / 100).toFixed(1)} pawns. ${esc(t.adam.san)} was better.` : broke.length ? `Playable, but: <ul>${broke.map(ruleHTML).join('')}</ul>` : '✓ Good move.';
+    const text = mated ? `⚠ This allows mate or misses one. ${esc(t.adam.san)} was better.` : bad ? `⚠ This gives up about ${(t.lost / 100).toFixed(1)} pawns. ${esc(t.adam.san)} was better.` : broke.length ? `<details><summary>Playable, but a course rule was broken</summary><ul>${broke.map(ruleHTML).join('')}</ul></details>` : '✓ Good move.';
     const back = bad && ctx.source === 'engine' ? '<button class="btn ghost" data-pa="undo">↶ Take back</button>' : '';
     return `<div class="cverdict ${bad ? 'bad' : ''}"><span>${esc(sanAt(verdict.p, ctx.moves[verdict.p]))}: ${text}</span>${back}</div>`;
   }
   function body() {
-    if (!allowed(ctx)) return '<p class="coff">The coach is off in this game: you are playing a person or a bot on Lichess, and help during the game is not fair play. It explains every move after the game.</p>';
-    if (ply < 0 || (!ctx.over && turnAt(ply) !== ctx.me)) return `${verdictHTML()}<p class="muted">Waiting for your opponent…</p>`;
     const list = steps(); if (step >= list.length) step = list.length - 1;
     const quick = speed() === 'quick';                        // quick: no questions to step through, the move is shown at once
     const s = quick ? list[list.length - 1] : list[step];
-    let nav = '';
-    if (ctx.over) {
-      const l = myPlies(), i = l.indexOf(ply);
-      nav = `<div class="cmv"><button class="btn ghost" data-coach="prev" ${i <= 0 ? 'disabled' : ''}>◀</button><span>Your move ${i + 1} of ${l.length}: you played <b>${esc(sanAt(ply, ctx.moves[ply]))}</b></span><button class="btn ghost" data-coach="next" ${i >= l.length - 1 ? 'disabled' : ''}>▶</button></div>`;
-    }
     const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${data.quick ? `<p class="muted">⚡ Quick answer (yellow arrow). Checking deeper…</p>` : data.changed ? `<p class="perr">Deeper look: <b>${esc(data.r.san)}</b> is better than ${esc(data.changed)}.</p>` : ''}${quick ? answer(5) + answer(2) + courseHTML(5) : answer(s.id) + courseHTML(s.id)}</div>`;
     const mark = s.id === 3 ? `<button class="btn ${marking ? 'main' : 'ghost'}" data-coach="mark">${marking ? 'Done marking' : 'Mark my moves'}</button>` : '';
     const calcBtn = canShowCalc() && s.id >= 3 ? '<button class="btn ghost" data-coach="calc">▶ Show the calculation</button><p class="small" id="calcout"></p>' : '';
-    if (quick) return `${calcBtn}${verdictHTML()}${nav}${ans}`;
-    return `${calcBtn}${verdictHTML()}${nav}<p class="cstep">Step ${step + 1} of ${list.length}</p><p class="cq">${esc(s.q)}</p>
+    if (quick) return `${ans}${calcBtn}`;
+    return `<p class="cstep">Step ${step + 1} of ${list.length}</p><p class="cq">${esc(s.q)}</p>
       ${s.id === 3 && picks.length ? `<p class="small">Marked: <b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b></p>` : ''}${ans}
       <div class="cbtns">${mark}
-        <button class="btn main" data-coach="step" ${step >= list.length - 1 ? 'disabled' : ''}>Next ▶</button></div>`;
+        <button class="btn main" data-coach="step" ${step >= list.length - 1 ? 'disabled' : ''}>Next ▶</button></div>${calcBtn}`;
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
@@ -211,12 +204,35 @@
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
     return `<label class="pval-open copen"><span><b>Coach's opening</b></span><select class="popen" data-copen><option value="">Coach decides</option>${group('O', 'Openings')}${group('S', 'Systems')}${group('G', 'Gambits')}</select></label>`;
   }
-  function inner() {
-    const sp = speed();
-    return `<div class="chead"><h2>🧑‍🏫 Coach</h2><div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Off</button></div></div>
-      ${allowed(ctx) ? engSeg() + methodSeg() + levelSeg() + openingHTML() : ''}
-      ${body()}${window.Coach.controls ? window.Coach.controls() : ''}`;
+  /* the card, smallest first: the coach's move on top, then the explanation and the settings as closed drop downs */
+  const open = { why: false, set: false };
+  const myMove = () => ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
+  function moveHTML() {
+    if (!myMove()) return '';
+    if (!data || data.wait) return '<p class="cmove muted">🧑‍🏫 Coach is thinking…</p>';
+    if (data.error) return `<p class="perr">The coach could not think: ${esc(data.error)}</p>`;
+    const r = data.r, cp = r.score.cp;
+    const word = r.reasons.some(x => /^your chosen opening/.test(x)) ? 'opening move' : cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing';
+    const note = data.quick ? '⚡ checking deeper…' : data.changed ? `better than ${esc(data.changed)}` : word;
+    return `<p class="cmove">🧑‍🏫 Coach: <b>${esc(r.san)}</b> <small>${note}</small></p>`;
   }
+  function navRow() {
+    if (!ctx.over) return '';
+    const l = myPlies(), i = l.indexOf(ply);
+    return ply < 0 ? '' : `<div class="cmv"><button class="btn ghost" data-coach="prev" ${i <= 0 ? 'disabled' : ''}>◀</button><span>Move ${i + 1}/${l.length}: you played <b>${esc(sanAt(ply, ctx.moves[ply]))}</b></span><button class="btn ghost" data-coach="next" ${i >= l.length - 1 ? 'disabled' : ''}>▶</button></div>`;
+  }
+  const drop = (k, title, h) => `<details class="cdrop" data-cdrop="${k}" ${open[k] ? 'open' : ''}><summary>${title}</summary>${h}</details>`;
+  function inner() {
+    const sp = speed(), can = allowed(ctx);
+    const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Coach off</button></div>
+      ${can ? methodSeg() + levelSeg() + openingHTML() : ''}`;
+    return `${can ? navRow() + moveHTML() : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
+      ${can ? verdictHTML() : ''}
+      ${window.Coach.controls ? window.Coach.controls() : ''}
+      ${can && myMove() ? drop('why', '📖 Explanation', body()) : ''}
+      ${drop('set', '⚙ Coach settings', settings)}`;
+  }
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.cdrop; if (k) open[k] = e.target.open; }, true);
   const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
 
   /* ---------- marks on the game board (one board only) ---------- */
