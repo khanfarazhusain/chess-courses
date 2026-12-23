@@ -247,6 +247,9 @@
     PST.mg[K][s] = r === 0 ? [10, 22, 14, -6, -10, -4, 24, 14][f] : r === 1 ? [-6, -6, -14, -24, -24, -14, -6, -6][f] : -40 - r * 4;
     PST.eg[K][s] = (3 - cd) * 14 - (cd === 3 ? 10 : 0);
   }
+  // evaluation weights fitted to Lichess game results (piece values here are for judging only, not for exchanges)
+  const EVMG = [0, 45, 231, 290, 338, 860, 0], EVEG = [0, 155, 458, 452, 792, 1381, 0];
+  for (let t = 1; t <= 6; t++) for (let s = 0; s < 64; s++) { PST.mg[t][s] = Math.round(PST.mg[t][s] * [0, 0.705, 1.034, 0.664, 1.922, 1.254, 1.0][t]); PST.eg[t][s] = Math.round(PST.eg[t][s] * [0, 0.915, 2.176, 2.318, 2.471, 1.831, 1.782][t]); }
   const mir = s => (7 - (s >> 3)) * 8 + (s & 7);
   const PHASEW = [0, 0, 1, 1, 2, 4, 0];                                    // 24 = all pieces on
 
@@ -261,7 +264,7 @@
     for (let s = 0; s < 64; s++) {
       const p = b[s]; if (!p) continue;
       const c = colourOf(p), t = p & 7, i = c ? mir(s) : s;
-      mg[c] += VALS[t] + PST.mg[t][i]; eg[c] += VALS[t] + PST.eg[t][i];
+      mg[c] += EVMG[t] + PST.mg[t][i]; eg[c] += EVEG[t] + PST.eg[t][i];
       phase += PHASEW[t];
       if (t === P) { const f = s & 7, r = s >> 3; pawnsF[c][f]++; pawnCount[c]++; if (r < minA[c][f]) minA[c][f] = r; if (r > maxA[c][f]) maxA[c][f] = r; }
       else if (t !== K) { nonPawn[c] += VALS[t]; if (t === B) bishops[c]++; if (t === B || t === N) minors[c]++; else if (t === R) rooks[c]++; }
@@ -275,40 +278,40 @@
       const t = p & 7; if (t === P || t === K) continue;
       const c = colourOf(p), them = c ^ 1;
       let mob = 0;
-      if (t === N) { for (const to of KN[s]) { const q = b[to]; if (q && colourOf(q) === c) continue; if (!pawnAttacks(b, to, them)) mob++; } mg[c] += (mob - 4) * 4; eg[c] += (mob - 4) * 4; }
+      if (t === N) { for (const to of KN[s]) { const q = b[to]; if (q && colourOf(q) === c) continue; if (!pawnAttacks(b, to, them)) mob++; } mg[c] += (mob - 4) * 6; eg[c] += (mob - 4) * 6; }
       else {
         const d0 = t === B ? 4 : 0, d1 = t === R ? 4 : 8;
         for (let d = d0; d < d1; d++) { const ray = RAYS[d][s]; for (let k = 0; k < ray.length; k++) { const q = b[ray[k]]; if (q && colourOf(q) === c) break; if (!pawnAttacks(b, ray[k], them)) mob++; if (q) break; } }
-        if (t === B) { mg[c] += (mob - 6) * 4; eg[c] += (mob - 6) * 4; }
-        else if (t === R) { mg[c] += (mob - 7) * 2; eg[c] += (mob - 7) * 4; }
-        else { mg[c] += (mob - 13); eg[c] += (mob - 13) * 2; }
+        if (t === B) { mg[c] += (mob - 6) * 9; eg[c] += (mob - 6) * 7; }
+        else if (t === R) { mg[c] += (mob - 7) * 3; eg[c] += (mob - 7) * 7; }
+        else { mg[c] += (mob - 13) * 3; eg[c] += (mob - 13) * 2; }
       }
       if (t === R) {
         const f = s & 7;
-        if (!pawnsF[c][f]) { const open = !pawnsF[them][f]; mg[c] += open ? 22 : 10; eg[c] += open ? 12 : 6; }
+        if (!pawnsF[c][f]) { const open = !pawnsF[them][f]; mg[c] += open ? 43 : 19; eg[c] += open ? 16 : 8; }
       }
       if (t === N) {                                                        // U142: an outpost no pawn can chase away
         const r = s >> 3, rr = c ? 7 - r : r, f = s & 7;
-        if (rr >= 3 && rr <= 5 && pawnAttacks(b, s, c) && !(f > 0 && canChase(them, f - 1, r)) && !(f < 7 && canChase(them, f + 1, r))) { mg[c] += 20; eg[c] += 10; }
+        if (rr >= 3 && rr <= 5 && pawnAttacks(b, s, c) && !(f > 0 && canChase(them, f - 1, r)) && !(f < 7 && canChase(them, f + 1, r))) { mg[c] += 42; eg[c] += 14; }
       }
     }
     for (let c = 0; c < 2; c++) {
       const them = c ^ 1;
-      if (bishops[c] >= 2) { mg[c] += 30; eg[c] += 45; }                    // U144 the bishop pair
+      if (bishops[c] >= 2) { mg[c] += 28; eg[c] += 91; }                    // U144 the bishop pair
       // two minor pieces are stronger than a rook and a pawn (M188)
       if (minors[c] - minors[c ^ 1] >= 2 && rooks[c ^ 1] > rooks[c]) { mg[c] += 130; eg[c] += 90; }
       // pawns: U165 doubled, U166 isolated, U168 passed (by rank), U169 protected
       for (let f = 0; f < 8; f++) {
         const n = pawnsF[c][f]; if (!n) continue;
-        if (n > 1) { mg[c] -= 10 * (n - 1); eg[c] -= 20 * (n - 1); }
+        if (n > 1) { mg[c] += (-7) * (n - 1); eg[c] += (-21) * (n - 1); }
         const iso = (f === 0 || !pawnsF[c][f - 1]) && (f === 7 || !pawnsF[c][f + 1]);
-        if (iso) { mg[c] -= 10 * n; eg[c] -= 14 * n; }
+        if (iso) { mg[c] += (-14) * n; eg[c] += (-22) * n; }
         // passed: no pawn of his ahead of my most advanced pawn on this file or the two next to it
         const R0 = c ? minA[1][f] : maxA[0][f], rr = c ? 7 - R0 : R0;
         let passed = true;
         for (let ff = f - 1; ff <= f + 1 && passed; ff++) { if (ff < 0 || ff > 7 || !pawnsF[them][ff]) continue; if (c === 0 ? maxA[1][ff] > R0 : minA[0][ff] < R0) passed = false; }
         if (passed) {
-          const bonusMg = [0, 5, 8, 14, 24, 40, 70, 0][rr], bonusEg = [0, 12, 18, 32, 55, 90, 140, 0][rr];
+          const bonusMg = [0, 5, 7, 11, 28, 52, 76, 0][rr], bonusEg = [0, 10, 12, 40, 88, 145, 219, 0][rr];
           mg[c] += bonusMg; eg[c] += bonusEg;
           // U208 the rule of the square: no pieces left for him, his king outside the square
           if (nonPawn[them] === 0) {
@@ -325,14 +328,14 @@
         if (kr <= 1) {
           for (let f = Math.max(0, kf - 1); f <= Math.min(7, kf + 1); f++) {
             const r0 = !pawnsF[c][f] ? 9 : c ? 7 - maxA[1][f] : minA[0][f];
-            if (r0 > 2) mg[c] -= r0 === 9 ? 22 : 12;                        // no pawn in front, or it is far up
-            if (!pawnsF[them][f] && !pawnsF[c][f]) mg[c] -= 10;              // an open file at the king
+            if (r0 > 2) mg[c] += r0 == 9 ? (-35) : (-9);                        // no pawn in front, or it is far up
+            if (!pawnsF[them][f] && !pawnsF[c][f]) mg[c] += (-14);              // an open file at the king
           }
         }
         // attackers near the king
         let near = 0;
         for (const z of KG[k]) if (pos.attacked(z, them)) near++;
-        mg[c] -= near * 6;
+        mg[c] += (-23) * near;
       }
     }
     // U013-U017 mating a bare king: drive it to the edge, bring my king
@@ -361,7 +364,7 @@
       if (lw !== lb) v *= 0.5;
     }
     v = Math.round(v);
-    return (pos.stm === 0 ? v : -v) + 10;                                   // the move is a tempo
+    return (pos.stm === 0 ? v : -v) + 4;                                   // the move is a tempo
   }
   function pawnAttacks(b, s, c) {                                           // is s attacked by a pawn of colour c?
     const f = s & 7;

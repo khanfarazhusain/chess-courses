@@ -232,6 +232,8 @@ static int material(int c) {
 }
 
 /* ---------- the judgement ---------- */
+static const int EVMG[7] = {0, 45, 231, 290, 338, 860, 0}, EVEG[7] = {0, 155, 458, 452, 792, 1381, 0};
+static const double PSMG[7] = {0, 0.705, 1.034, 0.664, 1.922, 1.254, 1.0}, PSEG[7] = {0, 0.915, 2.176, 2.318, 2.471, 1.831, 1.782};
 static int evaluate(void) {
   int mg[2] = {0, 0}, eg[2] = {0, 0}, phase = 0;
   int pawnsF[2][8] = {{0}}, minA[2][8], maxA[2][8];
@@ -241,7 +243,7 @@ static int evaluate(void) {
   for (u64 it = all; it; it &= it - 1) {
     int s = LSB(it), p = bd[s];
     int c = colourOf(p), t = p & 7, i = c ? (7 - (s >> 3)) * 8 + (s & 7) : s;
-    mg[c] += VALS[t] + PSTmg[t][i]; eg[c] += VALS[t] + PSTeg[t][i];
+    mg[c] += EVMG[t] + (int)__builtin_floor(PSTmg[t][i] * PSMG[t] + 0.5); eg[c] += EVEG[t] + (int)__builtin_floor(PSTeg[t][i] * PSEG[t] + 0.5);
     phase += PHASEW[t];
     if (t == P) { int f = s & 7, r = s >> 3; pawnsF[c][f]++; pawnCount[c]++; if (r < minA[c][f]) minA[c][f] = r; if (r > maxA[c][f]) maxA[c][f] = r; }
     else if (t != K) { nonPawn[c] += VALS[t]; if (t == B) bishops[c]++; if (t == B || t == N) minors[c]++; else if (t == R) rooks[c]++; }
@@ -256,35 +258,35 @@ static int evaluate(void) {
     int c = colourOf(p), them = c ^ 1, mob = 0;
     if (t == N) {
       mob = __builtin_popcountll(KNm[s] & ~occ[c] & ~att[them]);
-      mg[c] += (mob - 4) * 4; eg[c] += (mob - 4) * 4;
+      mg[c] += (mob - 4) * 6; eg[c] += (mob - 4) * 6;
     } else {
       u64 see = 0;
       int d0 = t == B ? 4 : 0, d1 = t == R ? 4 : 8;
       for (int d = d0; d < d1; d++) see |= ray(d, s, all);
       mob = __builtin_popcountll(see & ~occ[c] & ~att[them]);
-      if (t == B) { mg[c] += (mob - 6) * 4; eg[c] += (mob - 6) * 4; }
-      else if (t == R) { mg[c] += (mob - 7) * 2; eg[c] += (mob - 7) * 4; }
-      else { mg[c] += (mob - 13); eg[c] += (mob - 13) * 2; }
+      if (t == B) { mg[c] += (mob - 6) * 9; eg[c] += (mob - 6) * 7; }
+      else if (t == R) { mg[c] += (mob - 7) * 3; eg[c] += (mob - 7) * 7; }
+      else { mg[c] += (mob - 13) * 3; eg[c] += (mob - 13) * 2; }
     }
     if (t == R) {
       int f = s & 7;
-      if (!pawnsF[c][f]) { int open = !pawnsF[them][f]; mg[c] += open ? 22 : 10; eg[c] += open ? 12 : 6; }
+      if (!pawnsF[c][f]) { int open = !pawnsF[them][f]; mg[c] += open ? 43 : 19; eg[c] += open ? 16 : 8; }
     }
     if (t == N) {
       int r = s >> 3, rr = c ? 7 - r : r, f = s & 7;
-      if (rr >= 3 && rr <= 5 && (att[c] & BIT(s)) && !(f > 0 && CANCHASE(them, f - 1, r)) && !(f < 7 && CANCHASE(them, f + 1, r))) { mg[c] += 20; eg[c] += 10; }
+      if (rr >= 3 && rr <= 5 && (att[c] & BIT(s)) && !(f > 0 && CANCHASE(them, f - 1, r)) && !(f < 7 && CANCHASE(them, f + 1, r))) { mg[c] += 42; eg[c] += 14; }
     }
   }
-  static const int BMG[8] = {0, 5, 8, 14, 24, 40, 70, 0}, BEG[8] = {0, 12, 18, 32, 55, 90, 140, 0};
+  static const int BMG[8] = {0, 5, 7, 11, 28, 52, 76, 0}, BEG[8] = {0, 10, 12, 40, 88, 145, 219, 0};
   for (int c = 0; c < 2; c++) {
     int them = c ^ 1;
-    if (bishops[c] >= 2) { mg[c] += 30; eg[c] += 45; }
+    if (bishops[c] >= 2) { mg[c] += 28; eg[c] += 91; }
     if (minors[c] - minors[them] >= 2 && rooks[them] > rooks[c]) { mg[c] += 130; eg[c] += 90; }
     for (int f = 0; f < 8; f++) {
       int n = pawnsF[c][f]; if (!n) continue;
-      if (n > 1) { mg[c] -= 10 * (n - 1); eg[c] -= 20 * (n - 1); }
+      if (n > 1) { mg[c] += (-7) * (n - 1); eg[c] += (-21) * (n - 1); }
       int iso = (f == 0 || !pawnsF[c][f - 1]) && (f == 7 || !pawnsF[c][f + 1]);
-      if (iso) { mg[c] -= 10 * n; eg[c] -= 14 * n; }
+      if (iso) { mg[c] += (-14) * n; eg[c] += (-22) * n; }
       int R0 = c ? minA[1][f] : maxA[0][f], rr = c ? 7 - R0 : R0, passed = 1;
       for (int ff = f - 1; ff <= f + 1 && passed; ff++) { if (ff < 0 || ff > 7 || !pawnsF[them][ff]) continue; if (c == 0 ? maxA[1][ff] > R0 : minA[0][ff] < R0) passed = 0; }
       if (passed) {
@@ -302,13 +304,13 @@ static int evaluate(void) {
       if (kr <= 1) {
         for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) {
           int r0 = !pawnsF[c][f] ? 9 : c ? 7 - maxA[1][f] : minA[0][f];
-          if (r0 > 2) mg[c] -= r0 == 9 ? 22 : 12;
-          if (!pawnsF[them][f] && !pawnsF[c][f]) mg[c] -= 10;
+          if (r0 > 2) mg[c] += r0 == 9 ? (-35) : (-9);
+          if (!pawnsF[them][f] && !pawnsF[c][f]) mg[c] += (-14);
         }
       }
       int near = 0;
       for (int i = 0; i < KGn[k]; i++) if (attacked(KG[k][i], them)) near++;
-      mg[c] -= near * 6;
+      mg[c] += (-23) * near;
     }
   }
   for (int c = 0; c < 2; c++) {
@@ -334,7 +336,7 @@ static int evaluate(void) {
     if (lw != lb) v *= 0.5;
   }
   int iv = (int)__builtin_floor(v + 0.5);
-  return (stm == 0 ? iv : -iv) + 10;
+  return (stm == 0 ? iv : -iv) + 4;
 }
 
 /* ---------- the exchange count ---------- */
