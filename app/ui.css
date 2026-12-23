@@ -165,3 +165,71 @@ details.card.fold[open]>summary{margin-bottom:8px}
   main>.stack.play:has(>.pgame){grid-template-columns:minmax(0,calc(100vh - 130px)) minmax(300px,420px);max-width:none;justify-content:center}
   main>.stack.play>.pgame>.pbwrap{max-width:none;width:100%}
 }
+
+/* ---------- minimum heights: every control is one low line ---------- */
+main .btn,.pbar .lback,.play .lbtns button,.pbtns .btn{min-height:28px!important;padding:3px 10px!important;font-size:13px;border-radius:8px;line-height:1.2}
+main .btn:not(.ghost){box-shadow:0 2px 0 rgba(0,0,0,.2)}
+main select,main input:not([type=checkbox]):not([type=range]):not([type=file]),.nav input,.nav select,.popen{min-height:28px!important;height:28px;padding:2px 8px!important;font-size:13px!important;border-radius:8px!important;margin-bottom:0}
+main .seg,.play .seg,.lich .lseg,.prac .ptabs{padding:2px;border-radius:9px;gap:2px;margin-bottom:6px}
+main .seg button,.lich .lseg button,.prac .ptabs button,.prac .seg.one button{min-height:26px;height:26px;padding:0 6px;border-radius:7px;font-size:12.5px;white-space:nowrap}
+.play .seg.four button small,.prac .ptabs small{display:inline;font-size:11px;margin-left:4px}
+.iconbtn{width:28px;height:28px;border-radius:8px}
+.snav .btn,.sbar .btn{min-height:30px!important}
+
+/* lists: one line per row */
+.strow,.strow.big{padding:5px 10px;min-height:32px;display:flex;align-items:center;gap:8px;flex-direction:row;text-align:left}
+.strow>*,.strow.big>*{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.25}
+.strow small{font-size:11.5px;flex:1}
+.pmode{padding:6px 10px;gap:8px}.pmode .pet{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
+.pmode .pet b{font-size:14px}.pmode .pet small{overflow:hidden;text-overflow:ellipsis}.pmode .pei{font-size:17px}
+.prac .plrow,.prac .exrow{padding:3px 8px;min-height:32px}
+.prac .pltx,.prac .exn{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.prac .pltx small,.prac .exn small{overflow:hidden;text-overflow:ellipsis}
+.grow{padding:2px 0;min-height:30px}.grow>span{display:flex;align-items:baseline;gap:6px}.grow small{overflow:hidden;text-overflow:ellipsis}
+.play .peng{min-height:30px;padding:2px 8px}
+
+/* lesson sections and lesson map: rows instead of tall tiles */
+.sects button{padding:3px 8px;min-height:30px;border-radius:9px;display:flex;align-items:center;gap:6px;box-shadow:none}
+.sects button b{font-size:13px}
+.pmap{height:auto!important;display:flex;flex-direction:column;gap:3px;background:none;margin:0;border-radius:0}
+.pmap>svg,.pmap>:not(.pnode){display:none}
+.pmap .pnode{position:static;transform:none;width:100%;flex-direction:row;align-items:center;gap:8px;min-height:32px;padding:2px 8px;background:var(--surface);border-radius:9px;text-align:left}
+.pmap .pcirc,.pmap .pnode.cur .pcirc{flex:none;width:26px;height:24px;font-size:12px;box-shadow:none;border-radius:8px;outline-offset:1px}
+.pmap .plk{display:none}
+.pmap .pgo{position:static;transform:none;animation:none;order:3;flex:none;font-size:10.5px;padding:1px 6px;margin:0}
+.pmap .pgo::after{display:none}
+.pmap .pstars{order:4;flex:none;font-size:11px;margin:0;display:flex}
+.pmap .plab{order:2;flex:1;min-width:0;width:auto;max-width:none;margin:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+
+/* badges, settings pickers */
+.badges .badge{flex-direction:row;gap:6px;text-align:left}
+.badges .badge .bic{width:28px;height:28px;font-size:14px;flex:none}
+.settings .bps,.settings .bth{padding:3px 6px;min-height:0;display:flex;flex-direction:row;align-items:center;gap:5px;white-space:nowrap}
+.settings .bps *,.settings .bth *{margin:0}
+.settings .bps>:first-child,.settings .bth>:first-child{zoom:.5}
+
+/* Lichess lobby */
+.lich .lhead{gap:8px}.lich .lhead h2{font-size:16px}.lich .lhead small{display:none}
+.lich .lav{width:28px;height:28px;font-size:14px}
+.lich .lich-row{gap:8px}.lich .lich-row+.lich-row{margin-top:4px}
+.lich .lich-row .btn{min-height:28px}
+.lich .lich-row span{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.lich .lich-row small{overflow:hidden;text-overflow:ellipsis}
+.lich .lrts{margin-top:6px;gap:5px}.lich .lrts div{padding:2px 6px;border-radius:8px;display:flex;justify-content:center;align-items:baseline;gap:5px}
+.lich .lrts b{font-size:14px}
+.lich .lwho,.lich .ltcs{gap:5px}
+.lich .lwho button,.lich .ltcs button{min-height:30px;padding:2px 3px;border-radius:8px;display:flex;justify-content:center;align-items:center;gap:4px;white-space:nowrap}
+.lich .lwho span{font-size:15px}.lich .lwho b{font-size:12px}
+.lich .ltcs{margin-bottom:6px}.lich .ltcs b{font-size:13.5px}.lich .ltcs small{font-size:10.5px}
+.home .hlearn .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:center}
+.prac .plrow,.strow.big{height:32px}
+.strow b,.strow span{white-space:nowrap}
+.pmode{height:32px}.pmode .pet{align-items:center}.pmode .pet b,.pmode .pet small{margin:0;line-height:1.2}
+.play .peng{height:30px;overflow:hidden}.play .peng .pet b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.play .peng .pet{min-width:0;overflow:hidden}
+.nav input{height:28px!important}
+.snav .btn,.sbar .btn{min-height:28px!important;height:28px}
+
+/* (i): explanations open only when asked */
+.itext:not(.open){display:none!important}
+.ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;vertical-align:middle;border:1.5px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:italic 700 12px/1 Georgia,serif;cursor:pointer;flex:none}
+.ibtn[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:#fff}
