@@ -13,7 +13,7 @@
 .stmoves{display:flex;flex-wrap:wrap;gap:2px 4px;max-height:96px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
 .stmoves i{font-style:normal;color:var(--muted);align-self:center;font-size:13px}
 .stmoves button{background:none;border:0;border-radius:6px;padding:2px 6px}
-.stmoves button.on,.stline b.on{background:var(--hl);color:#19162E}
+.stmoves button.on,.stline b.on{background:var(--hl);color:color-mix(in srgb,var(--p) 23%,#000)}
 .stline b{padding:2px 6px;border-radius:6px}
 .stcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .stcard h3{font-size:16px;margin-bottom:4px}
@@ -21,6 +21,6 @@
 .stlesson{padding:4px 10px;font-size:13px;color:var(--accent)}
 .steval{font-weight:800}
 .sttag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--surface2)}
-.sttag.best{background:#D3CBFF;color:#2A1F78}
+.sttag.best{background:color-mix(in srgb,var(--p) 24%,#fff);color:color-mix(in srgb,var(--p) 52%,#000)}
 .sttag.soft{background:#FBE6AE;color:#5C4400}
 .sttag.bad{background:#F6C4BC;color:#6E1608}
