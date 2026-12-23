@@ -80,8 +80,7 @@
 .pwhy .ploop li{margin:6px 0}
 
 /* ---------- modes: you vs computer, computer vs computer ---------- */
-.play .pmodes{margin:0}
-.play .pmodes button{font-size:14px}
+.play .pmodes{margin:0;justify-self:start;align-self:flex-start;width:auto}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
 .pchip{border:0;border-radius:999px;padding:7px 11px;background:var(--surface2);color:var(--fg);font-weight:700;font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer}
 .pchip.on{background:#E4F2EA;box-shadow:inset 0 0 0 2px var(--accent)}
@@ -237,3 +236,44 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 
 /* Lichess game: back to the lobby / reconnect, in the top player bar so it stays visible in the phone layout */
 .lback{flex:none;border:0;border-radius:10px;min-width:36px;height:30px;margin-left:6px;background:var(--surface2);color:var(--fg);font-size:17px;font-weight:800;cursor:pointer}
+
+/* the first screen of Play: three separate ways to play */
+.play .pmenu{display:flex;flex-direction:column;gap:12px;grid-column:1/-1}
+.pmode{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:var(--surface);box-shadow:var(--sh);border-radius:18px;padding:18px 16px;color:var(--fg);cursor:pointer}
+.pmode .pet b{font-size:17px}
+.pgo{font-size:24px;color:var(--muted)}
+.play .chead h2{white-space:nowrap}
+
+/* Play online (play/lichess.js) */
+.play.lich{display:flex;flex-direction:column;width:100%;max-width:640px;margin-inline:auto}
+.lich .lhead{display:flex;align-items:center;gap:12px}
+.lich .lhead .btn{width:auto;min-height:40px;padding:8px 14px}
+.lich .lhead h2{margin:0;font-size:22px}
+.lich .lhead small,.lich .lich-row small{display:block;color:var(--muted);font-size:12.5px}
+.lich .lich-row{display:flex;align-items:center;gap:10px}
+.lich .lich-row+.lich-row{margin-top:10px}
+.lich .lich-row span{flex:1;min-width:0}
+.lich .lich-row .btn{width:auto;min-height:36px;margin:0;padding:6px 12px;font-size:13px;white-space:nowrap}
+.lich .lav{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font:800 20px var(--f-body);font-style:normal}
+.lich .lrts,.lich .lwho,.lich .ltcs{display:grid;gap:8px}
+.lich .lrts{grid-template-columns:repeat(3,1fr);margin-top:12px}
+.lich .lrts div{background:var(--surface2);border-radius:12px;padding:8px;text-align:center}
+.lich .lrts b{display:block;font-size:18px}.lich .lrts small{color:var(--muted);font-size:12px}
+.lich .lwho{grid-template-columns:repeat(3,1fr)}
+.lich .lwho button,.lich .ltcs button{border:0;background:var(--surface2);border-radius:14px;padding:10px 4px;color:var(--fg);cursor:pointer}
+.lich .lwho span{display:block;font-size:24px}.lich .lwho b{font-size:12.5px}
+.lich .ltcs{grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.lich .ltcs b{display:block;font-size:17px}.lich .ltcs small{color:var(--muted);font-size:11.5px}
+.lich .lwho button.on,.lich .ltcs button.on{background:#E4F2EA;box-shadow:inset 0 0 0 2px var(--accent);color:#13422B}
+.lich .ltcs button.on small{color:#13422B}
+.lich .lseg{display:flex;gap:4px;background:var(--surface2);border-radius:14px;padding:4px;margin-bottom:10px}
+.lich .lseg button{flex:1;min-width:0;border:0;background:none;border-radius:11px;padding:9px 2px;font-weight:800;color:var(--fg);cursor:pointer}
+.lich .lseg button.on{background:var(--surface);box-shadow:var(--sh)}
+.lich input[data-lfriend],.play input[data-gname]{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;margin-bottom:8px}
+.play .prow input[data-gname]{flex:1;min-width:0;width:auto;margin:0}
+.lich .lgo:disabled{opacity:.45}
+.lich .lcon{text-align:center}.lich .lcon h3{margin:6px 0}.lich .lbig{font-size:44px}
+.lich .lcon ul{text-align:left;display:inline-block;margin:6px 0 12px;line-height:1.8}
+.lich .lwait{text-align:center}
+.lspin{width:44px;height:44px;margin:8px auto;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:lspin .9s linear infinite}
+@keyframes lspin{to{transform:rotate(360deg)}}

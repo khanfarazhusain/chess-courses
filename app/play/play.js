@@ -574,9 +574,22 @@
         ${cv.slice(0, 5).map(r => `<div class="phist"><b>${r.result}</b><span>${escp(r.white || '')} v ${escp(r.black || '')} · ${escp(r.why)}</span><small>${r.date} · ${Math.ceil(r.moves / 2)} moves</small></div>`).join('') || '<p class="muted small">No games yet.</p>'}
       </section></div>`;
   }
-  const modeHTML = () => `<div class="seg two pmodes" role="tablist">${[['human', '🙂 You vs computer'], ['cvc', '🤖 Computer vs computer']].map(([k, t]) => `<button class="${D.set.mode === k ? 'on' : ''}" data-pmodesel="${k}">${t}</button>`).join('')}</div>`;
+  // the Play page first asks which of the three ways to play; only then does it show that way's options
+  let section = null;                                   // null = the choice, 'human' or 'cvc'
+  const modeHTML = () => '<button class="btn ghost pmodes" data-pmodesel="">‹ All ways to play</button>';
+  function menuHTML() {
+    const card = (attr, ic, title, text) => `<button class="pmode" ${attr}><span class="pei">${ic}</span><span class="pet"><b>${title}</b><small>${text}</small></span><span class="pgo">›</span></button>`;
+    const run = G && !G.result;
+    return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Play', 'Choose how you want to play') + `
+      <div class="pmenu">${run ? '<button class="btn main wide" data-pa="resume">↩ Back to your game</button>' : ''}
+        ${card('data-pmodesel="human"', '🙂', 'You vs computer', 'Pick an opponent, strength, colour and clock')}
+        ${card('data-pmodesel="cvc"', '🤖', 'Computer vs computer', 'Pick two engines and watch them play')}
+        ${card('data-lichess', '🌐', 'Play a real person', 'Play online on Lichess')}
+      </div></div>`;
+  }
   function setupHTML() {
-    if (D.set.mode === 'cvc') return setupCvcHTML();
+    if (!section) return menuHTML();
+    if (section === 'cvc') return setupCvcHTML();
     const id = D.set.eng, e = E(id), inf = cachedInfo || {};
     const rec = D.hist.filter(r => r.eng === id && r.mode !== 'cvc'), w = rec.filter(r => r.score === 1).length, d = rec.filter(r => r.score === 0.5).length;
     return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Play vs computer', 'Pick an opponent, set its strength, and play') + `
@@ -608,6 +621,7 @@
     const vk = view + (G ? G.start : '');
     if (vk !== shown) { shown = vk; scrollTo(0, 0); }          // a new screen starts at the top
     if (view === 'game' && G) {
+      section = cvc() ? 'cvc' : 'human';
       // a move must not move the page: keep the scroll position and the opened details through the redraw
       const y = scrollY, open = [...main.querySelectorAll('.pwhy details')].map(d => d.open), h = main.offsetHeight;
       main.style.minHeight = h + 'px';
@@ -620,8 +634,7 @@
       requestAnimationFrame(() => { main.style.minHeight = ''; });
     } else {
       main.innerHTML = setupHTML();
-      if (window.Games) (main.querySelector('.stack') || main).insertAdjacentHTML('beforeend', Games.html());
-      main.insertAdjacentHTML('afterbegin', '<button class="btn main wide" data-lichess>🌐 Play a real person online (Lichess)</button>');
+      if (!section && window.Games) (main.querySelector('.stack') || main).insertAdjacentHTML('beforeend', Games.html());
       if (!cachedInfo) Engines.info().then(i => { cachedInfo = i; if (view === 'setup') draw(); }).catch(() => {});
     }
   }
@@ -697,7 +710,7 @@
     const lv = e.target.closest('[data-plevel]'); if (lv) { strengthOf(sd).level = +lv.dataset.plevel; saveP(); draw(); return; }
     const pm = e.target.closest('[data-pmethod]'); if (pm) { strengthOf(sd).method = pm.dataset.pmethod; saveP(); draw(); return; }
     const se = e.target.closest('[data-pseng]'); if (se && sd) { D.set.cvc[sd].eng = se.dataset.pseng; saveP(); draw(); return; }
-    const ms = e.target.closest('[data-pmodesel]'); if (ms) { D.set.mode = ms.dataset.pmodesel; saveP(); draw(); return; }
+    const ms = e.target.closest('[data-pmodesel]'); if (ms) { section = ms.dataset.pmodesel || null; if (section) D.set.mode = section; saveP(); scrollTo(0, 0); draw(); return; }
     const tcb = e.target.closest('[data-ptc]'); if (tcb) { D.set.tc = tcb.dataset.ptc; saveP(); draw(); return; }
     const sp = e.target.closest('[data-pspeed]'); if (sp) { D.set.speed = sp.dataset.pspeed; if (G && cvc() && view === 'game') { G.speed = D.set.speed; if (G.speed === 'next') { clockStop(); G.paused = true; } else if (G.paused) { G.paused = false; tok++; thinking = false; saveP(); draw(); think(); return; } } saveP(); draw(); return; }
   }
@@ -754,7 +767,7 @@
   }
   function cancel() { if (drag && drag.ghost) drag.ghost.remove(); drag = null; paint(); }
 
-  function vPlayTab() { if (window.Lichess && Lichess.active) return Lichess.open(); draw(); if (G && view === 'game') think(); }
+  function vPlayTab() { if (window.Lichess && Lichess.active) return Lichess.open(); section = null; draw(); if (G && view === 'game') think(); }
   // arrow keys: back and forward through the moves
   document.addEventListener('keydown', e => {
     if (view !== 'game' || !G || (typeof tab !== 'undefined' && tab !== 'play') || (window.Lichess && Lichess.active) || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || coachOn()) return;
