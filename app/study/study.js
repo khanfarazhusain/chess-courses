@@ -34,8 +34,9 @@
 
   function vHome() {
     const due = dueCards().length;
-    return `<div class="stack"><h2>Study &amp; Analyze</h2><p class="muted">${meta.games.length.toLocaleString()} grandmaster games. Open one and step through it: each move is analysed for you.</p>
-      <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>Pick an opening, see every game that started with it</small></span><em>›</em></button>
+    return `<div class="stack"><h2>Study &amp; Analyze</h2>
+      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with Adam 2.0</b><small>A game, a PGN or a position</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>${meta.games.length.toLocaleString()} grandmaster games by opening</small></span><em>›</em></button>
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
   }
@@ -229,7 +230,7 @@
     const m = G.moves[G.ply - 1];
     return boardHTML(G.fens[G.ply], { flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
       `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div>
-       <div class="stchips"><button data-addpz>➕ Add this position to puzzles</button></div>
+       <div class="stchips"><button data-adam>🔍 Analyze with Adam</button><button data-addpz>➕ Add to puzzles</button></div>
        <div class="stmoves">${G.moves.map((x, k) => `${k % 2 ? '' : `<i>${k / 2 + 1}.</i>`}<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${h(x.san)}</button>`).join('')}</div>`;
   }
   function vGame(i) {
@@ -300,6 +301,7 @@
   /* ---------- view and events ---------- */
   function view(el, r) {
     main = el;
+    if (r[0] === 'analyze') { route = r.slice(); return Analyze.view(el, r.slice(1)); }
     if (r.join('/') !== route.join('/')) { F.shown = PAGE; if (r[0] !== 'game') { F.res = -1; F.color = -1; F.variation = -1; } if (r[0] !== 'revise') quiz = null; if (G) G.line = null; }
     route = r.slice();
     if (!meta) { el.innerHTML = '<p class="muted">Loading the game library…</p>'; load(); return; }
@@ -308,6 +310,7 @@
       : page === 'player' ? vPlayer(+n) : page === 'game' ? vGame(+n) : page === 'revise' ? vRevise() : vHome();
   }
   function click(e) {
+    if (route[0] === 'analyze') return Analyze.click(e);
     const t = e.target.closest('button'); if (!t) return;
     const d = t.dataset;
     if (d.go) go(d.go);
@@ -317,6 +320,7 @@
       const g = meta.games[G.i], q = new URLSearchParams({ save: 1, fen: G.fens[G.ply], name: `${meta.players[g[2]]} v ${meta.players[g[3]]}, move ${Math.floor(G.ply / 2) + 1}` });
       window.open('puzzle-lab/#' + q, '_blank');
     }
+    else if ('adam' in d && G) { const g = meta.games[G.i]; Analyze.open({ moves: G.moves.map(uciOf), white: meta.players[g[2]], black: meta.players[g[3]] }); }
     else if (d.ply && G) step(+d.ply);
     else if ('flip' in d && G) { G.flip = !G.flip; if (window.Board) Board.skipAnim(); paint(); }
     else if (d.line && G) showLine(d.line);

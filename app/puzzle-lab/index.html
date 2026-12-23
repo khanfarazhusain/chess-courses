@@ -29,6 +29,17 @@ ol.steps{margin:8px 0;padding-left:22px}ol.steps li{margin:4px 0;padding:2px 6px
 .nav:has(>#start),.nav:has(>#cprev){flex-wrap:nowrap;gap:5px}
 .nav:has(>#start)>button,.nav:has(>#cprev)>button{flex:1 1 auto;white-space:nowrap;padding-inline:4px;font-size:12.5px;min-width:0}
 #ccount{white-space:nowrap;font-size:12px}
+/* compact: low header, buttons and cards; on the phone the board comes first */
+header{padding:5px 12px;gap:10px}header h1{font-size:15px}
+main{padding:8px 10px}
+select,button{padding:4px 10px;font-size:13.5px}
+details{padding:4px 10px;margin-bottom:6px}
+.bar{margin-bottom:6px;gap:5px}
+.card{padding:8px 10px;margin-bottom:8px}
+.nav{margin-top:6px;gap:5px}
+.row{gap:8px}
+@media(max-width:1000px){#list{order:3;height:150px}#boardwrap{margin:0 auto}}
+@media(min-width:1001px){#boardwrap{width:min(600px,calc(100vh - 215px),44vw)}#list{height:calc(100vh - 200px)}}
 </style></head><body>
 <header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
 <main>
