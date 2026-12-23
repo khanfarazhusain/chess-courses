@@ -512,7 +512,8 @@
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
     const g = G, coach = 'adam2'; g.reviewing = true; draw();
     try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines.adam2.level() }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
-    g.reviewing = false; saveP(); if (G === g) draw();
+    g.reviewing = false; saveP();
+    try { if (window.Games) Games.addMistakes(g.moves, g.review && g.review.moments); } catch (e) { /* the review still shows */ } if (G === g) draw();
   }
 
   function strengthHTML(id, sd) {

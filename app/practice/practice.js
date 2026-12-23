@@ -183,6 +183,7 @@ function nextPuzzle(U, th) {
     });
 }
 function ratePuzzle(p, ok) {
+  if (p.mist) { Games.gradeMistake(p.mist, ok && !p.helped); return; }
   const e = 1 / (1 + Math.pow(10, (p.r - PR.pz.r) / 400)), k = PR.pz.n < 20 ? 40 : 20;
   PR.pz.r = Math.max(400, Math.min(3000, Math.round(PR.pz.r + k * ((ok ? 1 : 0) - e))));
   if (p.helped) { PR.pz.seen[p.id] = 1; if (p.U) { const s = PR.pz.by[p.U] || (PR.pz.by[p.U] = [0, 0]); s[0]++; if (ok) s[1]++; } savePr(); return; }   // solved with help: counted, no rating change, no XP
@@ -212,6 +213,7 @@ function vPracticeCourse() {
     }
     return lessonView(h, PV.U);
   }
+  h += mistakeCard();
   const phase = PR.phase || 'basics';
   const D = daily(), nd = D.res.length, nt = D.items.length, ok = D.res.filter(Boolean).length;
   h += `<section class="card pday"><div class="chead"><h2>📅 Daily practice</h2><span>${nd}/${nt}</span></div>
@@ -422,6 +424,10 @@ function openItem() {
     const [id, fen, sol, r, sq, text, from] = it.q;
     RUN.cur = { t: 'pz', p: { id, fen, sol: sol.split(' '), r, themes: [], url: 'https://lichess.org/training/' + id, src: 'offline', U: it.U, sign: { sq, text, from, group: it.g.k, title: it.g.title, ask: it.g.ask } }, c: new Chess(fen), step: 0, sel: null, from: null, to: null, bad: null, done: false, ok: false, wrong: false, promo: null };
     render();
+  } else if (it.t === 'mist') {
+    const q = it.q, c = new Chess(q.fen), m = c.move({ from: q.opp.slice(0, 2), to: q.opp.slice(2, 4), promotion: q.opp[4] });
+    RUN.cur = { t: 'pz', p: { id: 'mistake', mist: q.id, fen: c.fen(), sol: [q.best], r: 'your puzzle', themes: [], url: null, src: 'offline', U: null }, c, step: 0, sel: null, from: null, to: null, lastMove: m, bad: null, done: false, ok: false, wrong: false, promo: null };
+    render();
   } else if (it.t === 'lab') {
     const q = it.q, c = new Chess(q.fen), u = q.moves[0];
     const m = u ? c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) : null, fen = c.fen();
@@ -449,7 +455,7 @@ function finishItem(ok) {
 }
 function runView(h) {
   const it = RUN.items[RUN.i], cur = RUN.cur, total = (RUN.kind === 'more' || RUN.kind === 'point' || RUN.kind === 'ptpz') ? null : RUN.items.length;
-  const title = RUN.mix ? '🎲 Middlegame Mix' : RUN.kind === 'sign' ? '📚 More examples' : RUN.kind === 'lab' ? '🧪 Lichess lab puzzles' : RUN.gym ? '🎯 ' + (GYMS[RUN.gym] ? 'Mixed ' + GYMS[RUN.gym].name.toLowerCase() : (TAC.find(x => x.id === RUN.gym) || {}).title) : RUN.kind === 'daily' ? '📅 Daily practice' : RUN.kind === 'more' ? '∞ More like this' : RUN.kind === 'point' ? '∞ Point practice' : RUN.kind === 'ptpz' ? '∞ Point puzzles' : '📘 Course examples';
+  const title = RUN.drill ? '🎯 Drill: ' + RUN.drill : RUN.mix ? '🎲 Middlegame Mix' : RUN.kind === 'sign' ? '📚 More examples' : RUN.kind === 'mist' ? '🔁 My mistakes' : RUN.kind === 'lab' ? '🧪 Lichess lab puzzles' : RUN.gym ? '🎯 ' + (GYMS[RUN.gym] ? 'Mixed ' + GYMS[RUN.gym].name.toLowerCase() : (TAC.find(x => x.id === RUN.gym) || {}).title) : RUN.kind === 'daily' ? '📅 Daily practice' : RUN.kind === 'more' ? '∞ More like this' : RUN.kind === 'point' ? '∞ Point practice' : RUN.kind === 'ptpz' ? '∞ Point puzzles' : '📘 Course examples';
   h += `<div class="prun-head"><button class="btn ghost back" data-pa="exit">‹ Back</button><span>${title}</span><b>${total ? `${Math.min(RUN.i + 1, total)}/${total}` : `${RUN.right} solved`}</b></div>`;
   if (!it) {
     h += `<section class="card center"><div class="eic">🎉</div><h3>Set finished</h3><p>${RUN.right} of ${RUN.items.length} right.</p><button class="btn main" data-pa="exit">Done</button></section>`;
@@ -618,6 +624,8 @@ function practiceClick(e) {
   if (act === 'gym-ex') { const U = a.dataset.u; startRun('lesson', lessonEx(U).map(x => ({ t: 'ex', id: x[0], U })), U); RUN.gym = U; render(); return; }
   if (act === 'xt') { const gym = PV.v === 'gym' ? a.dataset.u : null; xtStart(a.dataset.u, a.dataset.n); RUN.gym = gym; render(); return; }
   if (act === 'mix') { startRun('more', [{ t: 'pz', U: 'MIX', th: 'middlegame' }], 'MIX', 'middlegame'); RUN.mix = true; render(); return; }
+  if (act === 'mist') { startRun('mist', Games.dueMistakes().slice(0, 10).map(q => ({ t: 'mist', q })), 'mist'); return; }
+  if (act === 'mist-drill') { const x = Games.commonMistake(); if (x) { startRun('more', [{ t: 'pz', U: 'MIX', th: x.theme }], 'MIX', x.theme); RUN.mix = true; RUN.drill = x.title; render(); } return; }
   if (act === 'gym-hide') { PR.nohelp = !PR.nohelp; savePr(); render(); return; }
   if (act === 'gym-start') { const id = a.dataset.u, x = TAC.find(y => y.id === id); startRun('more', [{ t: 'pz', U: id, th: x ? x.theme : null }], id, x ? x.theme : null); RUN.gym = id; render(); return; }
   if (act === 'lesson-open') { go('learn'); return; }
@@ -655,7 +663,7 @@ function practiceClick(e) {
     startRun('ptpz', [{ t: 'pz', U: PV.U, th }], PV.U, th);
     return;
   }
-  if (act === 'exit') { PV = RUN && RUN.mix ? { v: 'home' } : RUN && RUN.gym ? { v: 'gym', U: RUN.gym } : RUN && RUN.kind !== 'daily' ? { v: 'lesson', U: RUN.U } : { v: 'home' }; RUN = null; render(); scrollTo(0, 0); return; }
+  if (act === 'exit') { PV = RUN && RUN.mix ? { v: 'home' } : RUN && RUN.gym ? { v: 'gym', U: RUN.gym } : RUN && RUN.kind !== 'daily' && RUN.kind !== 'mist' ? { v: 'lesson', U: RUN.U } : { v: 'home' }; RUN = null; render(); scrollTo(0, 0); return; }
   if (act === 'skip') { RUN.i++; openItem(); return; }
   if (!cur) return;
   if (act === 'giveup' || act === 'show') { cur.done = true; cur.ok = false; render(); return; }
@@ -666,6 +674,20 @@ function practiceClick(e) {
   if (act === 'pz-show') { pzShow(cur); return; }
   if (act === 'pz-retry') { cur.bad = null; render(); return true; }
   return true;
+}
+
+/* "Practise this idea" at the end of a lesson */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-practise]'); if (!b) return;
+  PV = { v: 'lesson', U: b.dataset.practise }; RUN = null; LESSON_TAB = 2; go('practice'); scrollTo(0, 0);
+});
+function mistakeCard() {
+  if (!window.Games) return '';
+  const all = Games.mistakes().length, due = Games.dueMistakes().length, x = Games.commonMistake();
+  return `<section class="card"><div class="chead"><h2>🔁 My mistakes</h2><span>${all}</span></div>
+    <p class="muted small">${all ? 'Positions you got wrong in your games. They come back the next day, then later and later.' : 'Finish a game on the Play page. The big mistakes Adam finds come back here the next day.'}</p>
+    ${due ? `<button class="btn main" data-pa="mist">Practise ${Math.min(10, due)} due today</button>` : ''}
+    ${x ? `<p class="small">Your most common mistake: <b>${esc(x.title)}</b> (${x.n})</p><button class="btn ghost" data-pa="mist-drill">🎯 Drill this</button>` : ''}</section>`;
 }
 
 window.Practice = { get: () => JSON.parse(JSON.stringify(PR)), reset() { PR = freshPr(); savePr(); render(); } };

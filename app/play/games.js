@@ -84,5 +84,48 @@
     else if (a === 'fetch') return void fetchLichess(document.querySelector('[data-gname]').value.trim());
     redraw();
   });
-  window.Games = { START, list, save, importOld, html };
+  /* ---------- my mistakes: positions from Adam's review come back the next day, then later and later ---------- */
+  const MK = 'chesscourse.mistakes', GAP = [1, 3, 7, 14, 30];
+  const KINDS = { mate: ['Missed mates', 'mateIn2'], loose: ['Pieces left loose', 'hangingPiece'], missed: ['Missed captures and attacks', 'fork'], threat: ['Missed threats', 'defensiveMove'], other: ['Other mistakes', 'middlegame'] };
+  const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const mistakes = () => { try { return JSON.parse(localStorage.getItem(MK)) || []; } catch (e) { return []; } };
+  const keep = L => { try { localStorage.setItem(MK, JSON.stringify(L.slice(-200))); } catch (e) { /* storage full */ } };
+  const uci = m => m.from + m.to + (m.promotion || '');
+  const move = (c, u) => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+  function kindOf(c, played, best, step) {                 // c: the position before my move
+    if (best.san.includes('#')) return 'mate';
+    const t = new Chess(c.fen()), m = move(t, played);
+    if (m && t.moves().some(x => x.includes('#'))) return 'threat';
+    if (m && t.moves({ verbose: true }).some(r => r.to === m.to && r.captured && (() => { const u = new Chess(t.fen()); u.move(r); return !u.moves({ verbose: true }).some(x => x.to === m.to); })())) return 'loose';
+    if (best.captured || best.san.includes('+')) return 'missed';
+    return step === 1 ? 'threat' : 'other';
+  }
+  function addMistakes(moves, moments) {
+    const L = mistakes();
+    (moments || []).forEach(x => {
+      if (x.lost < 150 || x.ply < 1) return;
+      const c = new Chess();
+      for (let i = 0; i < x.ply - 1; i++) move(c, moves[i]);
+      const fen = c.fen(), opp = moves[x.ply - 1]; move(c, opp);
+      const best = c.moves({ verbose: true }).find(m => m.san === x.best);
+      if (!best || uci(best) === moves[x.ply]) return;
+      const id = c.fen().split(' ').slice(0, 4).join(' ');
+      if (!L.some(m => m.id === id)) L.push({ id, fen, opp, best: uci(best), kind: kindOf(c, moves[x.ply], best, x.step), box: 0, due: today() + 1 });
+    });
+    keep(L);
+  }
+  function gradeMistake(id, ok) {
+    const L = mistakes(), i = L.findIndex(m => m.id === id); if (i < 0) return;
+    const m = L[i]; m.box = ok ? m.box + 1 : 0;
+    if (m.box >= GAP.length) L.splice(i, 1); else m.due = today() + GAP[m.box];
+    keep(L);
+  }
+  const dueMistakes = () => mistakes().filter(m => m.due <= today());
+  function commonMistake() {
+    const n = {}; mistakes().forEach(m => { n[m.kind] = (n[m.kind] || 0) + 1; });
+    const k = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    return k ? { title: KINDS[k][0], theme: KINDS[k][1], n: n[k] } : null;
+  }
+
+  window.Games = { START, list, save, importOld, html, addMistakes, gradeMistake, dueMistakes, mistakes, commonMistake };
 })();
