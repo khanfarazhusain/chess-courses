@@ -152,6 +152,7 @@ function vSettings() {
   const head = (ic, t, sub, id, c) => `<div class="sgh" id="${id}"><span class="sgi" style="background:${c}">${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
   main.innerHTML = `<div class="stack settings">
   <label class="card sname"><span>♞ Name</span><input id="pname" maxlength="24" placeholder="Your name" value="${esc(P.name || '')}" autocomplete="off"></label>
+  ${window.Palette ? Palette.html() : ''}
   ${window.Board ? Board.settingsHTML() : ''}
   <section class="sgrp sg-peach">${head('🎓', 'Learning', 'Revision and how lessons unlock', 'sg-learn', '#7E57C2')}
     <div class="srow"><span>🔁 Cards per revision round<small>Smaller rounds fit a busy day; the schedule stays the same.</small></span></div>

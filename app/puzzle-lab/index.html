@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Puzzle Lab: Adam 2.0 vs Lichess</title>
+<script src="../palette.js?v=1"></script>
 <style>
-:root{--bg:#F4F2FB;--card:#fff;--ink:#1C1838;--soft:#6E698A;--line:#E1DDF2;--green:#5B45E0;--red:#c23b3b}
+:root{--bg:color-mix(in srgb,var(--p) 8%,#fff);--card:#fff;--ink:color-mix(in srgb,var(--p) 27%,#000);--soft:color-mix(in srgb,var(--p) 18%,#7A7A7A);--line:color-mix(in srgb,var(--p) 22%,#fff);--green:color-mix(in srgb,var(--p) 100%,#fff);--red:#c23b3b}
 *{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
-header{display:flex;gap:14px;align-items:center;padding:12px 20px;background:#1C1838;color:#fff}header a{color:#BFB3FF;text-decoration:none}header h1{font-size:18px;margin:0}
+header{display:flex;gap:14px;align-items:center;padding:12px 20px;background:color-mix(in srgb,var(--p) 27%,#000);color:#fff}header a{color:color-mix(in srgb,var(--p) 35%,#fff);text-decoration:none}header h1{font-size:18px;margin:0}
 main{padding:14px 20px;max-width:1500px;margin:0 auto}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
 table{border-collapse:collapse;margin:8px 0;font-size:14px}td,th{border:1px solid var(--line);padding:3px 10px;text-align:center}
@@ -13,7 +14,7 @@ select,button{font:inherit;padding:7px 12px;border:1px solid var(--line);border-
 button.main{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}button:disabled{opacity:.4;cursor:default}
 .row{display:grid;grid-template-columns:210px auto minmax(320px,1fr);gap:16px;align-items:start}
 @media(max-width:1000px){.row{grid-template-columns:1fr}}
-#list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:#E6E2FF}
+#list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:color-mix(in srgb,var(--p) 13%,#fff)}
 #boardwrap{position:relative;width:min(600px,72vh,92vw);aspect-ratio:1}#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
 #board div{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.l{background:#eeeed2}.d{background:#769656}#board img{width:92%}
 #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -42,7 +43,7 @@ details{padding:4px 10px;margin-bottom:6px}
 @media(min-width:1001px){#boardwrap{width:min(600px,calc(100vh - 215px),44vw)}#list{height:calc(100vh - 200px)}}
 .nav input,.nav select{height:28px!important;min-height:0!important;padding:2px 6px!important}
 .itext:not(.open){display:none!important}
-.ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid #736E92;border-radius:50%;background:none;color:#736E92;font:italic 700 12px/1 Georgia,serif}
+.ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid color-mix(in srgb,var(--p) 18%,#808080);border-radius:50%;background:none;color:color-mix(in srgb,var(--p) 18%,#808080);font:italic 700 12px/1 Georgia,serif}
 </style></head><body>
 <header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
 <main>
