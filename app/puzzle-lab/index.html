@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Puzzle Lab: Adam 2.0 vs Lichess</title>
-<script src="../palette.js?v=1"></script>
+<script src="../palette.js?v=2"></script>
 <style>
 :root{--bg:color-mix(in srgb,var(--p) 8%,#fff);--card:#fff;--ink:color-mix(in srgb,var(--p) 27%,#000);--soft:color-mix(in srgb,var(--p) 18%,#7A7A7A);--line:color-mix(in srgb,var(--p) 22%,#fff);--green:color-mix(in srgb,var(--p) 100%,#fff);--red:#c23b3b}
 *{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
@@ -14,14 +14,14 @@ select,button{font:inherit;padding:7px 12px;border:1px solid var(--line);border-
 button.main{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}button:disabled{opacity:.4;cursor:default}
 .row{display:grid;grid-template-columns:210px auto minmax(320px,1fr);gap:16px;align-items:start}
 @media(max-width:1000px){.row{grid-template-columns:1fr}}
-#list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:color-mix(in srgb,var(--p) 13%,#fff)}
+#list{height:min(640px,76vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}#list div{padding:6px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}#list div.on{background:color-mix(in srgb,var(--p) 13%,var(--base))}
 #boardwrap{position:relative;width:min(600px,72vh,92vw);aspect-ratio:1}#board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%;border-radius:8px;overflow:hidden}
 #board div{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.l{background:#eeeed2}.d{background:#769656}#board img{width:92%}
 #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nav{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}.card p{margin:6px 0}
 #calc .now{font-size:17px;font-weight:600}#calc ul{margin:6px 0;padding-left:20px}
-ol.steps{margin:8px 0;padding-left:22px}ol.steps li{margin:4px 0;padding:2px 6px;border-radius:6px}ol.steps li.on{background:#fff1c2}
+ol.steps{margin:8px 0;padding-left:22px}ol.steps li{margin:4px 0;padding:2px 6px;border-radius:6px}ol.steps li.on{background:color-mix(in srgb,#fff1c2 var(--lt),var(--base))}
 .g{color:var(--green);font-weight:600}.r{color:var(--red);font-weight:600}.muted{color:var(--soft);font-size:13px}
 [hidden]{display:none!important}
 /* rows of controls stay on one line; the picker row scrolls sideways when it is too long */
@@ -43,7 +43,10 @@ details{padding:4px 10px;margin-bottom:6px}
 @media(min-width:1001px){#boardwrap{width:min(600px,calc(100vh - 215px),44vw)}#list{height:calc(100vh - 200px)}}
 .nav input,.nav select{height:28px!important;min-height:0!important;padding:2px 6px!important}
 .itext:not(.open){display:none!important}
-.ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid color-mix(in srgb,var(--p) 18%,#808080);border-radius:50%;background:none;color:color-mix(in srgb,var(--p) 18%,#808080);font:italic 700 12px/1 Georgia,serif}
+.ibtn{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1.5px solid color-mix(in srgb,var(--p) 18%,#808080);border-radius:50%;background:none;color:color-mix(in srgb,color-mix(in srgb,var(--p) 18%,#808080) var(--dk),#fff);font:italic 700 12px/1 Georgia,serif}
+html[data-mode=dark]{color-scheme:dark;--base:#1B1D24;--lt:18%;--dk:30%;--bg:#101116;--card:#1B1D24;--ink:#ECEDF3;--soft:#A6AAB9;--line:#343844}
+:root{--base:#fff;--lt:100%;--dk:100%}
+html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 </style></head><body>
 <header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
 <main>

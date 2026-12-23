@@ -8,7 +8,7 @@
   const KEY = 'chesscourse.coach.v1';
   const COACHES = { adam2: 'Adam 2.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
-  const LIVE_SOURCES = ['engine', 'lichess-ai'];       // a source is live only when it is listed here
+  const LIVE_SOURCES = ['engine', 'lichess-ai', 'free'];      // 'free' is the study board: no opponent       // a source is live only when it is listed here
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const syncLevel = () => { S.level = Engines.adam2.level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
@@ -19,6 +19,7 @@
 
   const allowed = ctx => !!ctx && (ctx.over === true || LIVE_SOURCES.includes(ctx.source));
 
+  const on = () => S.on || !!(ctx && ctx.force);
   let ctx = null, ply = -1, step = 0, data = null, verdict = null, picks = [], marking = false, from = null, token = 0, review = null;
 
   const STEPS = [
@@ -62,7 +63,7 @@
     throw err || new Error('no move found');
   }
   async function think() {
-    if (!S.on || !allowed(ctx) || (data && !data.error) || ply < 0 || !ctx.fens[ply]) return;
+    if (!on() || !allowed(ctx) || (data && !data.error) || ply < 0 || !ctx.fens[ply]) return;
     syncLevel();
     const my = ++token, p = ply, fen = ctx.fens[p];
     if (new Chess(fen).game_over()) return;
@@ -101,14 +102,14 @@
   /* Safety net: on your move the arrows must be on the board. If anything removed or lost them, put them back. */
   let tries = 0, triedAt = '';
   setInterval(() => {
-    if (!S.on || !ctx || !allowed(ctx) || ply < 0 || (!ctx.over && turnAt(ply) !== ctx.me) || !document.querySelector('.play .pbwrap') || document.querySelector('#cmarks line, #cmarks circle')) return;
+    if (!on() || !ctx || !allowed(ctx) || ply < 0 || (!ctx.over && turnAt(ply) !== ctx.me) || !document.querySelector('.play .pbwrap') || document.querySelector('#cmarks line, #cmarks circle')) return;
     if (data && data.r) return paint();
     if (busy) return;
     const k = ctx.key + ply; if (k !== triedAt) { triedAt = k; tries = 0; }
     if (tries++ < 3) { data = null; think(); }
   }, 1500);
   async function explain(p) {
-    if (!S.on || !allowed(ctx)) return;
+    if (!on() || !allowed(ctx)) return;
     syncLevel();
     const key = ctx.key, u = ctx.moves[p], eng = S.eng;
     verdict = { p, wait: true };
@@ -129,16 +130,17 @@
     const same = before && before.key === ctx.key && before.moves.length === ctx.moves.length && before.over === ctx.over;
     if (!before || before.key !== ctx.key) { verdict = null; review = null; }
     if (before && before.key === ctx.key && ctx.moves.length < before.moves.length) verdict = null;      // taken back
-    if (same) { if (S.on && allowed(ctx) && !busy && !data && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think(); return; }
+    if (same) { if (on() && allowed(ctx) && !busy && !data && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think(); return; }
     const last = ctx.moves.length - 1;
     const mineJustPlayed = before && before.key === ctx.key && last >= 0 && ctx.moves.length > before.moves.length;
     reset();
     if (ctx.over) { ply = review == null ? firstMine() : review; review = ply; verdict = null; }
     else {
       ply = ctx.moves.length;
-      if (mineJustPlayed) for (let p = last; p >= before.moves.length; p--) if (turnAt(p) === ctx.me) { explain(p); break; }
+      if (ctx.sides) { verdict = null; if (mineJustPlayed && ctx.sides[turnAt(last)]) explain(last); }
+      else if (mineJustPlayed) for (let p = last; p >= before.moves.length; p--) if (turnAt(p) === ctx.me) { explain(p); break; }
     }
-    if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+    if (on() && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
   }
   const myPlies = () => ctx.moves.map((m, i) => i).filter(i => turnAt(i) === ctx.me);
   const firstMine = () => { const l = myPlies(); return l.length ? l[0] : -1; };
@@ -253,7 +255,7 @@
   const drop = (k, title, h) => `<details class="cdrop" data-cdrop="${k}" ${open[k] ? 'open' : ''}><summary>${title}</summary>${h}</details>`;
   function inner() {
     const sp = speed(), can = allowed(ctx);
-    const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}<button data-coach="off" aria-label="Turn the coach off">Coach off</button></div>
+    const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}${ctx.force ? '' : '<button data-coach="off" aria-label="Turn the coach off">Coach off</button>'}</div>
       ${can ? `<div class="cml">${methodSeg()}${levelSeg()}</div>` + openingHTML() : ''}`;
     const broke = can ? brokeRules() : [];
     const why = can && myMove() ? body() : '';
@@ -264,7 +266,7 @@
       ${drop('set', '⚙ Coach settings', settings)}`;
   }
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.cdrop; if (k) open[k] = e.target.open; }, true);
-  const html = () => (S.on && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
+  const html = () => (on() && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
 
   /* ---------- marks on the game board (one board only) ---------- */
   /* ---------- show the calculation: the coach's three best lines, one arrow at a time ---------- */
@@ -298,7 +300,7 @@
   function paint() {
     const old = document.getElementById('cmarks'); if (old) old.remove();
     const wrap = document.querySelector('.play .pbwrap');
-    if (!S.on || !ctx || !wrap || !allowed(ctx)) return;
+    if (!on() || !ctx || !wrap || !allowed(ctx)) return;
     const fl = !!ctx.flip, past = ctx.over && ply >= 0;
     const xy = q => { const f = q.charCodeAt(0) - 97, rk = +q[1] - 1; return fl ? [7 - f, rk] : [f, 7 - rk]; };
     const ar = [], sq = [];
@@ -354,13 +356,13 @@
       if (S[a] === b.dataset.v) return;
       S[a] = b.dataset.v; save(); reset(); if (a === 'eng') verdict = null;
       if (!ctx) return redraw();
-      if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+      if (on() && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();
     }
     if (a === 'level') {                                       // how deep the coach analyses
       Engines.adam2.setLevel(+b.dataset.v); reset();
       if (!ctx) return redraw();
-      if (S.on && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+      if (on() && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();
     }
     if (!ctx) return;
@@ -377,7 +379,7 @@
   /* while marking candidates, a tap on the board marks a move and never plays it */
   const boardSquare = e => { const s = e.target.closest && e.target.closest('.play .pboard [data-sq], .play .pboard [data-lsq]'); return s ? s.dataset.sq || s.dataset.lsq : null; };
   function intercept(e) {
-    if (!marking || !S.on) return;
+    if (!marking || !on()) return;
     const q = boardSquare(e); if (!q) return;
     e.stopPropagation(); e.preventDefault();
     if (e.type !== 'click') return;
@@ -392,7 +394,7 @@
   }
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
-  const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
+  const redraw = () => { if (ctx && ctx.redraw) return ctx.redraw(); if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
   const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<div class="cml">${methodSeg()}${levelSeg()}</div>${openingHTML()}` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-copen]')) {
@@ -406,6 +408,7 @@
 
   window.Coach = {
     update, html, paint, switchHTML, controls: null, allowed,
+    release(prefix) { if (ctx && ctx.key.startsWith(prefix)) update(null); },
     get on() { return S.on; }, set on(v) { S.on = !!v; save(); reset(); ctx = null; },
     state: () => ({ ply, step, source: ctx && ctx.source, thought: !!(data && data.r), verdict: !!(verdict && verdict.t), picks: picks.slice() }),
   };

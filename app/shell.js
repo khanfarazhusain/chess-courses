@@ -1,12 +1,12 @@
 /* The app frame: one top bar (back + page name), a phone bar with five places, a PC side menu with groups. */
 (function () {
   const main = document.getElementById('main'), top = document.querySelector('.top .wrap'), chips = document.getElementById('chips');
-  const I = { home: '🏠', learn: '🎓', practice: '🎯', play: '♞', more: '☰', analyze: '🔍', games: '📚', gm: '📖', lab: '🧪', settings: '⚙' };
+  const I = { home: '🏠', learn: '🎓', practice: '🎯', play: '♞', more: '☰', analyze: '🔍', games: '📚', gm: '📖', board: '♟', lab: '🧪', settings: '⚙' };
   /* id, name, where it goes, shown on the phone bar */
   const GROUPS = [
     ['Train', [['home', 'Home', 'home', 1], ['learn', 'Learn', 'learn', 1], ['practice', 'Practice', 'practice', 1], ['lab', 'Puzzle Lab', 'puzzle-lab/']]],
     ['Play', [['play', 'Play', 'play', 1], ['games', 'My games', 'games']]],
-    ['Study', [['analyze', 'Analyze', 'study/analyze/now'], ['gm', 'Library', 'study']]],
+    ['Study', [['analyze', 'Analyze', 'study/analyze/now'], ['board', 'Free board', 'study/board'], ['gm', 'Library', 'study']]],
     ['', [['settings', 'Settings', 'settings']]],
   ];
   const item = ([id, name, to, phone], k) => `<button data-sh="${to}" data-id="${id}" class="${phone ? 'p' : 'x'}"><span>${I[id]}</span><em>${name}</em></button>`;
@@ -35,7 +35,7 @@
   });
   main.addEventListener('pointerdown', () => more(false));
   document.addEventListener('keydown', e => {                       // PC: number keys change the page
-    if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || !/^[1-8]$/.test(e.key) || innerWidth < 900) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || !/^[1-9]$/.test(e.key) || innerWidth < 900) return;
     const b = nav.querySelectorAll('button:not(.more)')[+e.key - 1]; if (b) b.click();
   });
 
@@ -53,7 +53,7 @@
     back.hidden = !target;
     const dup = main.querySelector('.stack > h2');
     if (dup && /^Study/.test(dup.textContent)) dup.classList.add('sh-gone');
-    const at = games ? 'games' : page === 'study' ? (sub === 'analyze' ? 'analyze' : 'gm') : page;
+    const at = games ? 'games' : page === 'study' ? (sub === 'analyze' ? 'analyze' : sub === 'board' ? 'board' : 'gm') : page;
     nav.querySelectorAll('button[data-id]').forEach(b => b.classList.toggle('on', b.dataset.id === at));
     const m = nav.querySelector('.more'); m.classList.toggle('on', !nav.querySelector('button.p.on:not(.more)'));
   }

@@ -36,6 +36,7 @@
     const due = dueCards().length;
     return `<div class="stack"><h2>Study &amp; Analyze</h2>
       <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with Adam 2.0</b><small>A game, a PGN or a position</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam as coach</small></span><em>›</em></button>
       <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>${meta.games.length.toLocaleString()} grandmaster games by opening</small></span><em>›</em></button>
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
@@ -302,6 +303,7 @@
   function view(el, r) {
     main = el;
     if (r[0] === 'analyze') { route = r.slice(); return Analyze.view(el, r.slice(1)); }
+    if (r[0] === 'board') { route = r.slice(); return FreeBoard.view(el); }
     if (r.join('/') !== route.join('/')) { F.shown = PAGE; if (r[0] !== 'game') { F.res = -1; F.color = -1; F.variation = -1; } if (r[0] !== 'revise') quiz = null; if (G) G.line = null; }
     route = r.slice();
     if (!meta) { el.innerHTML = '<p class="muted">Loading the game library…</p>'; load(); return; }
@@ -311,6 +313,7 @@
   }
   function click(e) {
     if (route[0] === 'analyze') return Analyze.click(e);
+    if (route[0] === 'board') { if (FreeBoard.click(e)) return true; const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return true; } return false; }
     const t = e.target.closest('button'); if (!t) return;
     const d = t.dataset;
     if (d.go) go(d.go);
