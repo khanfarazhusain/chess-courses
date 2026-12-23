@@ -1042,6 +1042,7 @@ Back to [the guide](../HOW_TO_PLAY_A_GAME.md) · [all phases](README.md)
 ## [U135](../../unified-course/lessons/part-07/U135-strong-better.md) When you see a good move, look for a better one
 
 - When you find a strong move, pause and search for a stronger one before you play it; if none exists, play the good one. `[P37 G37]`
+- With time on the clock, a move that is only a little better is worth choosing too. Adam's own test: with this rule it scored 62.5% over 200 games against the same Adam without it. `[Adam matches, December 2026]`
 - Course 8, lecture 97: the checks revealed little, so the captures came next; most gained nothing; the knight capture on e6 was different: it took a pawn and opened a diagonal, and it made a shared square on f8, and the bishop mate on g6 followed. `[C8 L97]`
 
 ## [U136](../../unified-course/lessons/part-07/U136-calc-loop.md) The calculation loop: few candidates, then try to break them

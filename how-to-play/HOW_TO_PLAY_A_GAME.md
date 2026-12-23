@@ -77,11 +77,12 @@ Unsure of a word? Every term is defined in [U001](../unified-course/lessons/part
 - Do not panic, calculate ([U117](../unified-course/lessons/part-07/U117-calc-calm.md)). See the whole line in your head, one more move than feels necessary ([U119](../unified-course/lessons/part-07/U119-calc-visualise.md)).
 - Assume his best reply; list all his answers before you calculate one ([U131](../unified-course/lessons/part-07/U131-opp-best.md)).
 - Stop only at a **quiet position**, never at the horizon; then judge it in one word: winning, better, equal, worse. Compare the words, not the moves ([U121](../unified-course/lessons/part-07/U121-calc-when-eval.md), [U136](../unified-course/lessons/part-07/U136-calc-loop.md)).
-- When you see a good move, look for a better one ([U135](../unified-course/lessons/part-07/U135-strong-better.md)).
+- When you see a good move, look for a better one ([U135](../unified-course/lessons/part-07/U135-strong-better.md)). Compare the two and, when you have time, play the better one even if it is only a little better.
 - Calculate in service of your plan: a line that wins nothing for the plan is rejected even if it is forcing ([U133](../unified-course/lessons/part-07/U133-calc-plan.md)).
 
 ### 1.7 Verify before you let go ([U024](../unified-course/lessons/part-03/U024-safety-check.md))
 - His checks, then his captures, then his threats against the move you chose; which aggressive answer does he have? A move that meets a counter-blow is not yet a move ([U024](../unified-course/lessons/part-03/U024-safety-check.md), [U229](../unified-course/lessons/part-13/U229-thinking-system.md)).
+- Then his best **quiet** answer: a piece that joins the attack on something pinned or badly guarded, or one move with two threats. In 366 mistakes from Adam's lost games (December 2026), the best answer was quiet in 247.
 - Before every capture ask what it gives him: a developing move, an open file, a tempo ([U228](../unified-course/lessons/part-13/U228-three-rooms.md), [U045](../unified-course/lessons/part-04/U045-intermediate.md)).
 - Check for stalemate before every capture or king move next to his last pieces ([U206](../unified-course/lessons/part-12/U206-king-active.md), [U012](../unified-course/lessons/part-01/U012-stalemate-rule.md), [U057](../unified-course/lessons/part-04/U057-drawing-tactics.md)).
 

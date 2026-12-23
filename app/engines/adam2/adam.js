@@ -31,6 +31,8 @@
   // U230: tactics first. Only moves whose calculated value is within GATE centipawns of the best go on to the rules
   // and the judgement terms, so no rule or judgement can pay for lost material.
   const GATE = 50;
+  // M158/M189: how much better (centipawns) another move must be in the second look before it is played instead
+  const LOOK = 15;
 
   /* M187 Noah's Ark trap, checked with legal moves: is m the c-pawn push that wins his bishop on b3 (b6)? */
   function noahsArk(fen, m) {
@@ -675,7 +677,8 @@
       if (better) { between = `before taking back (${pick.m.san}), ${better.m.san} is stronger: the in-between move (M25)`; pick = better; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
     }
     /* M158, course mode: "when you see a good move, look for a better one". Every move, quiet ones too, is calculated
-     * once more; a move at least 0.4 pawn better than the chosen one is played instead. */
+     * once more; the better move is played instead, even when it is only a little better (LOOK). A capture of free
+     * material gives way only to a move at least 0.4 pawn better. */
     let second = null, lazy = null, lazyWhy = null, wake = [], lookV = null;
     // M88: is this a moment to stop and think? (the same signs the student is taught)
     const critical = [];
@@ -684,7 +687,7 @@
     if (cands.some(c => c.kind === 'check')) critical.push('I can give check');
     if (cands.some(c => c.out === 'unsafe')) critical.push('there is a sacrifice to check');
     const think = critical.length >= 2 || critical.includes('there is a sacrifice to check');
-    if (course && !pick.mate && !between && !timeLow && level >= 3 && !(repC && pick === repC) && !(freeTaken && pick === freeTaken)) {
+    if (course && !pick.mate && !between && !timeLow && level >= 3 && !(repC && pick === repC)) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       const W = SEARCH.analyse(fen, { timeMs: think && !opts.clock ? 10000 : 2500, maxDepth: 64, minDepth: 4, gate: 120, history: histFens });
       const exact = W.moves.filter(q => q.exact), top = exact.slice().sort((p, q) => q.v - p.v)[0];
@@ -693,7 +696,7 @@
       const c = top && cands.find(z => id(z) === top.uci);
       // a long look at a key moment may also take back a "refused" sacrifice, if it is clearly better
       const proved = think && !opts.clock && mine && top && top.v >= mine.v + 60;
-      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + 40)) {
+      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + (pick === freeTaken ? 40 : LOOK))) {
         second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
         pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = top.v; pick.pv = top.pv;
       }
@@ -720,7 +723,7 @@
       if (wake.includes(pick)) lazyWhy = `it wakes up my least active piece, the ${lazy.piece} on ${lazy.square} (M189)`;
       else {
         const mine = lookV.get(id(pick));
-        const good = mine && wake.map(c => ({ c, q: lookV.get(id(c)) })).filter(z => z.q && z.q.v >= mine.v - 35).sort((x, y) => y.q.v - x.q.v)[0];
+        const good = mine && wake.map(c => ({ c, q: lookV.get(id(c)) })).filter(z => z.q && z.q.v >= mine.v - LOOK).sort((x, y) => y.q.v - x.q.v)[0];
         if (good) {
           lazyWhy = `no attack that wins anything, so I wake up my least active piece, the ${lazy.piece} on ${lazy.square}: ${good.c.m.san} (M189)`;
           pick = good.c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = good.q.v; pick.pv = good.q.pv; second = null;
@@ -729,7 +732,7 @@
     }
     let ark = null;
     if (!pick.mate) {
-      const found = cands.filter(c => c.out !== 'unsafe' && (noahsArk(fen, c.m) || arkSetup(fen, c.m)) && c.calc >= pick.calc - 300)[0];
+      const found = cands.filter(c => c.out !== 'unsafe' && (noahsArk(fen, c.m) || arkSetup(fen, c.m)) && c.calc >= pick.calc - 300 && !(lookV && lookV.get(c.m.from + c.m.to) && lookV.get(pick.m.from + pick.m.to) && lookV.get(c.m.from + c.m.to).v < lookV.get(pick.m.from + pick.m.to).v - 60))[0];
       if (found) { ark = `Noah's Ark trap (M187): ${found.m.san} closes the pawn net around his bishop`; pick = found; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
     }
 

@@ -1,6 +1,6 @@
-/* Adam 2.0: the full-width search of ../adam-search.js (analyse), ported to C for WebAssembly.
- * A line-by-line port: same move order, same judgement, same table, so that at the same depth it gives the same
- * moves, values, node counts and lines as the JavaScript. Change both together. Build: ./build.sh
+/* Adam 2.0: the calculation, in C for WebAssembly. It holds the board, the judgement of a quiet position (weights in
+ * eval-weights.h, fitted by ../tools/tune_eval.c), the full-width search (analyse) and the lines of the course's own
+ * method (courseLine). ../adam-search.js calls it, and keeps an older JavaScript search as the fallback. Build: ./build.sh
  */
 typedef unsigned int u32;
 __attribute__((import_module("env"), import_name("now"))) extern double now(void);
@@ -10,7 +10,6 @@ enum { P = 1, N = 2, B = 3, R = 4, Q = 5, K = 6, BLACK = 8 };
 #define INF 1000000000
 static const int VALS[7] = {0, 100, 300, 300, 500, 900, 0};
 static const int SEEV[7] = {0, 100, 300, 300, 500, 900, 20000};
-static const int PHASEW[7] = {0, 0, 1, 1, 2, 4, 0};
 
 static int KN[64][8], KNn[64], KG[64][8], KGn[64], RAY[8][64][7], RAYn[8][64];
 static u32 ZP1[1024], ZP2[1024], ZC1[16], ZC2[16], ZE1[8], ZE2[8], ZS1, ZS2;
@@ -231,146 +230,201 @@ static int material(int c) {
   return n;
 }
 
-/* ---------- the judgement ---------- */
-static const int EVMG[7] = {0, 45, 231, 290, 338, 860, 0}, EVEG[7] = {0, 155, 458, 452, 792, 1381, 0};
-static const double PSMG[7] = {0, 0.705, 1.034, 0.664, 1.922, 1.254, 1.0}, PSEG[7] = {0, 0.915, 2.176, 2.318, 2.471, 1.831, 1.782};
-static int evaluate(void) {
+/* ---------- the judgement ----------
+ * Every term has a middlegame and an ending weight (eval-weights.h, fitted by tools/tune_eval.c on the results of
+ * Lichess games). T(c, i, n) counts term i n times for colour c. */
+enum {
+  W_MAT = 0,                 /* P N B R Q */
+  W_PST = 5,                 /* 6 pieces x 32 squares (the board folded on the d/e line) */
+  W_MOBN = 197, W_MOBB = 206, W_MOBR = 220, W_MOBQ = 235,
+  W_BPAIR = 263, W_ROPEN, W_RSEMI, W_OUTN, W_OUTB, W_DOUBLED, W_ISO, W_BACKW, W_IMBAL, W_UNSTOP, W_RBEHIND, W_KOPEN,
+  W_THRPM, W_THRPR, W_THRPQ, W_THRMR, W_THRMQ, W_THRRQ, W_HANG, W_TEMPO,
+  W_PHAL = 283, W_PROT = 291, W_PASS = 299, W_PBLOCK = 307, W_PCONN = 315, W_KDOWN = 323, W_KDTHEM = 331,
+  W_SHELT = 339,             /* 4 file classes x 8 (rank of my nearest pawn, 0 = none) */
+  W_STORM = 371,             /* rank of his nearest pawn, from my side, 0 = none */
+  W_KATT = 379,              /* 2 (his queen off / on) x 32 units of attack on my king zone */
+  W_SCHK = 443,              /* safe checks N B R Q */
+  W_N = 447
+};
+#include "eval-weights.h"
+#ifdef TRACE
+static int trace_[W_N], tracePhase;   /* white count minus black count */
+#define TR(c, i, n) (trace_[i] += (c) ? -(n) : (n))
+#else
+#define TR(c, i, n) ((void)0)
+#endif
+#define T(c, i, n) (mg[c] += WMG[i] * (n), eg[c] += WEG[i] * (n), TR(c, i, n))
+#define FA 0x0101010101010101ULL
+#define FH 0x8080808080808080ULL
+#define POP(x) __builtin_popcountll(x)
+static u64 fileM[8], adjM[8], aheadM[2][64], spanM[2][64], zoneM[2][64];       /* aheadM: same file in front; spanM: the three files in front */
+static int lmr_[64][64];
+static double ln_(double x) { double k = 0; while (x > 1.5) { x /= 2.718281828459045; k++; } double y = (x - 1) / (x + 1), z = y * y; return k + 2 * y * (1 + z / 3 + z * z / 5 + z * z * z / 7); }
+static void initEval(void) {
+  static int done = 0; if (done) return; done = 1;
+  for (int f = 0; f < 8; f++) fileM[f] = FA << f;
+  for (int f = 0; f < 8; f++) adjM[f] = (f ? fileM[f - 1] : 0) | (f < 7 ? fileM[f + 1] : 0);
+  for (int s = 0; s < 64; s++) for (int c = 0; c < 2; c++) {
+    u64 a = 0; for (int r = (s >> 3) + (c ? -1 : 1); r >= 0 && r < 8; r += c ? -1 : 1) a |= 0xffULL << (8 * r);
+    aheadM[c][s] = a & fileM[s & 7]; spanM[c][s] = a & (fileM[s & 7] | adjM[s & 7]);
+    u64 z = KGm[s] | BIT(s); zoneM[c][s] = z | (c ? z >> 8 : z << 8);
+  }
+  for (int d = 1; d < 64; d++) for (int m = 1; m < 64; m++) lmr_[d][m] = (int)(0.4 + ln_(d) * ln_(m) / 2.1);
+}
+static inline int fold(int c, int s) { int f = s & 7, r = c ? 7 - (s >> 3) : s >> 3; return r * 4 + (f > 3 ? 7 - f : f); }
+static u64 bishopAtt(int s, u64 all) { return ray(4, s, all) | ray(5, s, all) | ray(6, s, all) | ray(7, s, all); }
+static u64 rookAtt(int s, u64 all) { return ray(0, s, all) | ray(1, s, all) | ray(2, s, all) | ray(3, s, all); }
+static u64 pawnAtt(int c, u64 p) { return c ? ((p & ~FA) >> 9) | ((p & ~FH) >> 7) : ((p & ~FA) << 7) | ((p & ~FH) << 9); }
+
+/* the judgement for white, in centipawns, before the move bonus */
+static int evalWhite(void) {
   int mg[2] = {0, 0}, eg[2] = {0, 0}, phase = 0;
-  int pawnsF[2][8] = {{0}}, minA[2][8], maxA[2][8];
-  for (int c = 0; c < 2; c++) for (int f = 0; f < 8; f++) { minA[c][f] = 9; maxA[c][f] = -1; }
-  int bishops[2] = {0, 0}, nonPawn[2] = {0, 0}, pawnCount[2] = {0, 0}, minors[2] = {0, 0}, rooks[2] = {0, 0};
-  u64 all = occ[0] | occ[1];
-  for (u64 it = all; it; it &= it - 1) {
-    int s = LSB(it), p = bd[s];
-    int c = colourOf(p), t = p & 7, i = c ? (7 - (s >> 3)) * 8 + (s & 7) : s;
-    mg[c] += EVMG[t] + (int)__builtin_floor(PSTmg[t][i] * PSMG[t] + 0.5); eg[c] += EVEG[t] + (int)__builtin_floor(PSTeg[t][i] * PSEG[t] + 0.5);
-    phase += PHASEW[t];
-    if (t == P) { int f = s & 7, r = s >> 3; pawnsF[c][f]++; pawnCount[c]++; if (r < minA[c][f]) minA[c][f] = r; if (r > maxA[c][f]) maxA[c][f] = r; }
-    else if (t != K) { nonPawn[c] += VALS[t]; if (t == B) bishops[c]++; if (t == B || t == N) minors[c]++; else if (t == R) rooks[c]++; }
+  u64 all = occ[0] | occ[1], pa[2], att[2], attM[2], attR[2], safe[2], passed[2] = {0, 0};
+  int units[2] = {0, 0}, np[2] = {0, 0}, cnt[2][7];
+  u64 kn[2] = {0, 0}, bi[2] = {0, 0}, ro[2] = {0, 0}, qu[2] = {0, 0};
+  for (int c = 0; c < 2; c++) {
+    pa[c] = pawnAtt(c, pawnBB[c]); att[c] = pa[c] | KGm[ksq[c]]; attM[c] = attR[c] = 0;
+    u64 q = rqBB[c] & bqBB[c];
+    cnt[c][P] = POP(pawnBB[c]); cnt[c][N] = POP(knightBB[c]); cnt[c][B] = POP(bqBB[c] & ~q); cnt[c][R] = POP(rqBB[c] & ~q); cnt[c][Q] = POP(q); cnt[c][K] = 1;
+    np[c] = 300 * (cnt[c][N] + cnt[c][B]) + 500 * cnt[c][R] + 900 * cnt[c][Q];
+    phase += cnt[c][N] + cnt[c][B] + 2 * cnt[c][R] + 4 * cnt[c][Q];
   }
   if (phase > 24) phase = 24;
-#define CANCHASE(pc, ff, r) (pawnsF[pc][ff] > 0 && ((pc) == 1 ? maxA[1][ff] > (r) : minA[0][ff] < (r)))
-  u64 att[2];                                                                 /* squares the pawns of each colour attack */
-  att[0] = ((pawnBB[0] & ~0x0101010101010101ULL) << 7) | ((pawnBB[0] & ~0x8080808080808080ULL) << 9);
-  att[1] = ((pawnBB[1] & ~0x0101010101010101ULL) >> 9) | ((pawnBB[1] & ~0x8080808080808080ULL) >> 7);
-  for (u64 it = all & ~(pawnBB[0] | pawnBB[1] | kingBB[0] | kingBB[1]); it; it &= it - 1) {
-    int s = LSB(it), p = bd[s], t = p & 7;
-    int c = colourOf(p), them = c ^ 1, mob = 0;
-    if (t == N) {
-      mob = __builtin_popcountll(KNm[s] & ~occ[c] & ~att[them]);
-      mg[c] += (mob - 4) * 6; eg[c] += (mob - 4) * 6;
-    } else {
-      u64 see = 0;
-      int d0 = t == B ? 4 : 0, d1 = t == R ? 4 : 8;
-      for (int d = d0; d < d1; d++) see |= ray(d, s, all);
-      mob = __builtin_popcountll(see & ~occ[c] & ~att[them]);
-      if (t == B) { mg[c] += (mob - 6) * 9; eg[c] += (mob - 6) * 7; }
-      else if (t == R) { mg[c] += (mob - 7) * 3; eg[c] += (mob - 7) * 7; }
-      else { mg[c] += (mob - 13) * 3; eg[c] += (mob - 13) * 2; }
-    }
-    if (t == R) {
-      int f = s & 7;
-      if (!pawnsF[c][f]) { int open = !pawnsF[them][f]; mg[c] += open ? 43 : 19; eg[c] += open ? 16 : 8; }
-    }
-    if (t == N) {
-      int r = s >> 3, rr = c ? 7 - r : r, f = s & 7;
-      if (rr >= 3 && rr <= 5 && (att[c] & BIT(s)) && !(f > 0 && CANCHASE(them, f - 1, r)) && !(f < 7 && CANCHASE(them, f + 1, r))) { mg[c] += 42; eg[c] += 14; }
-    }
-  }
-  static const int BMG[8] = {0, 5, 7, 11, 28, 52, 76, 0}, BEG[8] = {0, 10, 12, 40, 88, 145, 219, 0};
   for (int c = 0; c < 2; c++) {
-    int them = c ^ 1;
-    if (bishops[c] >= 2) { mg[c] += 28; eg[c] += 91; }
-    if (minors[c] - minors[them] >= 2 && rooks[them] > rooks[c]) { mg[c] += 130; eg[c] += 90; }
-    for (int f = 0; f < 8; f++) {
-      int n = pawnsF[c][f]; if (!n) continue;
-      if (n > 1) { mg[c] += (-7) * (n - 1); eg[c] += (-21) * (n - 1); }
-      int iso = (f == 0 || !pawnsF[c][f - 1]) && (f == 7 || !pawnsF[c][f + 1]);
-      if (iso) { mg[c] += (-14) * n; eg[c] += (-22) * n; }
-      int R0 = c ? minA[1][f] : maxA[0][f], rr = c ? 7 - R0 : R0, passed = 1;
-      for (int ff = f - 1; ff <= f + 1 && passed; ff++) { if (ff < 0 || ff > 7 || !pawnsF[them][ff]) continue; if (c == 0 ? maxA[1][ff] > R0 : minA[0][ff] < R0) passed = 0; }
-      if (passed) {
-        mg[c] += BMG[rr]; eg[c] += BEG[rr];
-        if (nonPawn[them] == 0) {
-          int s = R0 * 8 + f, promo = c ? f : 56 + f;
-          int toGo = 7 - rr - (rr == 1 ? 1 : 0), kd = DIST(ksq[them], promo) - (stm == them ? 1 : 0);
-          if (kd > toGo) eg[c] += 400;
-          eg[c] += (DIST(ksq[them], s) - DIST(ksq[c], s)) * 6;
+    int them = c ^ 1, up = c ? -8 : 8;
+    safe[c] = ~occ[c] & ~pa[them];
+    u64 zone = zoneM[them][ksq[them]];
+    for (u64 it = occ[c]; it; it &= it - 1) {
+      int s = LSB(it), t = bd[s] & 7, f = s & 7, rr = c ? 7 - (s >> 3) : s >> 3;
+      if (t < K) T(c, W_MAT + t - 1, 1);
+      T(c, W_PST + (t - 1) * 32 + fold(c, s), 1);
+      u64 a;
+      if (t == P) {
+        int phal = !!(pawnBB[c] & adjM[f] & (0xffULL << (s & 56))), prot = !!(pa[c] & BIT(s));
+        if (phal) T(c, W_PHAL + rr, 1);
+        if (prot) T(c, W_PROT + rr, 1);
+        if (pawnBB[c] & aheadM[c][s]) T(c, W_DOUBLED, 1);
+        if (!(pawnBB[c] & adjM[f])) T(c, W_ISO, 1);
+        else if (!phal && !prot && !(pawnBB[c] & spanM[them][s] & adjM[f]) && (pa[them] & BIT(s + up))) T(c, W_BACKW, 1);
+        if (!(pawnBB[them] & spanM[c][s]) && !(pawnBB[c] & aheadM[c][s])) {
+          passed[c] |= BIT(s);
+          T(c, W_PASS + rr, 1);
+          if (phal || prot) T(c, W_PCONN + rr, 1);
+          if (occ[them] & BIT(s + up)) T(c, W_PBLOCK + rr, 1);
+          if (rr >= 3) { T(c, W_KDOWN + DIST(ksq[c], s + up), 1); T(c, W_KDTHEM + DIST(ksq[them], s + up), 1); }
+          if (np[them] == 0) {                                                 /* U208 the rule of the square */
+            int promo = c ? f : 56 + f, toGo = 7 - rr - (rr == 1), kd = DIST(ksq[them], promo) - (stm == them);
+            if (kd > toGo && !(aheadM[c][s] & all)) T(c, W_UNSTOP, 1);
+          }
+          if ((rqBB[c] & ~bqBB[c]) & aheadM[them][s]) T(c, W_RBEHIND, 1);
         }
+        continue;
       }
-    }
-    if (nonPawn[them] >= 1300) {
-      int k = ksq[c], kf = k & 7, kr = c ? 7 - (k >> 3) : k >> 3;
-      if (kr <= 1) {
-        for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) {
-          int r0 = !pawnsF[c][f] ? 9 : c ? 7 - maxA[1][f] : minA[0][f];
-          if (r0 > 2) mg[c] += r0 == 9 ? (-35) : (-9);
-          if (!pawnsF[them][f] && !pawnsF[c][f]) mg[c] += (-14);
-        }
+      if (t == K) continue;
+      if (t == N) {
+        a = KNm[s]; kn[c] |= a; attM[c] |= a; T(c, W_MOBN + POP(a & safe[c]), 1);
+        if (rr >= 3 && rr <= 5 && (pa[c] & BIT(s)) && !(pawnBB[them] & spanM[c][s] & adjM[f])) T(c, W_OUTN, 1);
+      } else if (t == B) {
+        a = bishopAtt(s, all ^ (bqBB[c] & ~BIT(s))); bi[c] |= a; attM[c] |= a; T(c, W_MOBB + POP(a & safe[c]), 1);
+        if (rr >= 3 && rr <= 5 && (pa[c] & BIT(s)) && !(pawnBB[them] & spanM[c][s] & adjM[f])) T(c, W_OUTB, 1);
+      } else if (t == R) {
+        a = rookAtt(s, all ^ (rqBB[c] & ~BIT(s))); ro[c] |= a; attR[c] |= a; T(c, W_MOBR + POP(a & safe[c]), 1);
+        if (!(pawnBB[c] & fileM[f])) T(c, pawnBB[them] & fileM[f] ? W_RSEMI : W_ROPEN, 1);
+      } else {
+        a = bishopAtt(s, all) | rookAtt(s, all); qu[c] |= a; T(c, W_MOBQ + POP(a & safe[c]), 1);
       }
-      int near = 0;
-      for (int i = 0; i < KGn[k]; i++) if (attacked(KG[k][i], them)) near++;
-      mg[c] += (-23) * near;
+      att[c] |= a;
+      if (a & zone) units[c] += (t == Q ? 3 : 2) + POP(a & zone);
     }
+    if (cnt[c][B] >= 2) T(c, W_BPAIR, 1);                                      /* U144 */
+    if (cnt[c][N] + cnt[c][B] - cnt[them][N] - cnt[them][B] >= 2 && cnt[them][R] > cnt[c][R]) T(c, W_IMBAL, 1);   /* M188 */
   }
   for (int c = 0; c < 2; c++) {
+    int them = c ^ 1, k = ksq[c], kf = k & 7, kr = k >> 3;
+    /* threats: what I attack that is worth more, and what nobody defends */
+    u64 qT = rqBB[them] & bqBB[them], rT = rqBB[them] & ~qT, mT = knightBB[them] | (bqBB[them] & ~qT);
+    if (pa[c] & (occ[them] & ~pawnBB[them])) {
+      T(c, W_THRPM, POP(pa[c] & mT)); T(c, W_THRPR, POP(pa[c] & rT)); T(c, W_THRPQ, POP(pa[c] & qT));
+    }
+    T(c, W_THRMR, POP(attM[c] & rT)); T(c, W_THRMQ, POP(attM[c] & qT)); T(c, W_THRRQ, POP(attR[c] & qT));
+    T(c, W_HANG, POP(att[c] & occ[them] & ~kingBB[them] & ~att[them]));
+    /* king safety (U098, U181): the pawns in front of my king, his pawns coming, his pieces around it */
+    u64 fr = c ? (kr < 7 ? (BIT(k + 8 - kf) - 1) : ~0ULL) : (~0ULL << (k - kf));     /* my king's rank and the ranks in front */
+    for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) {
+      u64 mine = pawnBB[c] & fileM[f] & fr, his = pawnBB[them] & fileM[f] & fr;
+      int rm = !mine ? 0 : c ? 7 - ((63 - __builtin_clzll(mine)) >> 3) : LSB(mine) >> 3;
+      int rh = !his ? 0 : c ? 7 - ((63 - __builtin_clzll(his)) >> 3) : LSB(his) >> 3;
+      T(c, W_SHELT + imin(f, 7 - f) * 8 + rm, 1); T(c, W_STORM + rh, 1);
+      if (!((pawnBB[0] | pawnBB[1]) & fileM[f])) T(c, W_KOPEN, 1);
+    }
+    T(c, W_KATT + (cnt[them][Q] ? 32 : 0) + imin(units[them], 31), 1);
+    u64 ok = ~occ[them] & ~att[c], ba = bishopAtt(k, all), ra = rookAtt(k, all);
+    if (KNm[k] & kn[them] & ok) T(c, W_SCHK, 1);
+    if (ba & bi[them] & ok) T(c, W_SCHK + 1, 1);
+    if (ra & ro[them] & ok) T(c, W_SCHK + 2, 1);
+    if ((ba | ra) & qu[them] & ok) T(c, W_SCHK + 3, 1);
+  }
+  T(stm, W_TEMPO, 1);
+#ifdef TRACE
+  tracePhase = phase;
+#endif
+  for (int c = 0; c < 2; c++) {                                                /* U013-U017 mating a bare king */
     int them = c ^ 1;
-    if (pawnCount[them] == 0 && nonPawn[them] == 0 && nonPawn[c] >= 500) {
+    if (cnt[them][P] == 0 && np[them] == 0 && np[c] >= 500) {
       eg[c] += CDIST(ksq[them]) * 30 + (7 - DIST(ksq[0], ksq[1])) * 12;
-      int bs = -1, nn = 0, other = 0;
-      for (int s = 0; s < 64; s++) { int p = bd[s]; if (!p || colourOf(p) != c) continue; int t = p & 7; if (t == B) bs = s; else if (t == N) nn++; else if (t != K) other++; }
-      if (bs >= 0 && nn == 1 && !other && !pawnCount[c]) {
-        int light = ((bs & 7) + (bs >> 3)) % 2 == 1, c0 = light ? 7 : 0, c1 = light ? 56 : 63, k = ksq[them];
+      if (cnt[c][B] == 1 && cnt[c][N] == 1 && np[c] == 600 && !cnt[c][P]) {    /* U017 the corner of the bishop's colour */
+        int bs = LSB(bqBB[c]), light = ((bs & 7) + (bs >> 3)) % 2 == 1, c0 = light ? 7 : 0, c1 = light ? 56 : 63, k = ksq[them];
         int m0 = iabs((k & 7) - (c0 & 7)) + iabs((k >> 3) - (c0 >> 3)), m1 = iabs((k & 7) - (c1 & 7)) + iabs((k >> 3) - (c1 >> 3));
         eg[c] += (14 - imin(m0, m1)) * 25;
       }
     }
   }
-  double v = (double)((mg[0] - mg[1]) * phase + (eg[0] - eg[1]) * (24 - phase)) / 24;
-  if (!pawnCount[0] && !pawnCount[1] && nonPawn[0] <= 300 && nonPawn[1] <= 300) v = 0;
-  else if (v > 0 && !pawnCount[0] && nonPawn[0] <= 300) v = v * 0.05;
-  else if (v < 0 && !pawnCount[1] && nonPawn[1] <= 300) v = v * 0.05;
-  else if (nonPawn[0] == 300 && nonPawn[1] == 300 && bishops[0] == 1 && bishops[1] == 1) {
-    int lw = -1, lb = -1;
-    for (int s = 0; s < 64; s++) { int p = bd[s]; if ((p & 7) == B) { int l = ((s & 7) + (s >> 3)) % 2; if (colourOf(p)) lb = l; else lw = l; } }
-    if (lw != lb) v *= 0.5;
+  int v = ((mg[0] - mg[1]) * phase + (eg[0] - eg[1]) * (24 - phase)) / 24;
+  /* known draws (U220/U226) */
+  int st_ = v > 0 ? 0 : 1, wk = st_ ^ 1;
+  if (!cnt[0][P] && !cnt[1][P] && np[0] <= 300 && np[1] <= 300) v = 0;
+  else if (!cnt[st_][P] && np[st_] <= 300) v /= 20;
+  else if (!cnt[st_][P] && cnt[st_][N] == 2 && np[st_] == 600) v /= 20;
+  else if (!cnt[st_][P] && np[st_] - np[wk] <= 300) v /= 4;
+  else if (cnt[0][B] == 1 && cnt[1][B] == 1) {
+    int b0 = LSB(bqBB[0] & ~rqBB[0]), b1 = LSB(bqBB[1] & ~rqBB[1]);
+    if ((((b0 & 7) + (b0 >> 3)) ^ ((b1 & 7) + (b1 >> 3))) & 1) v = np[0] == 300 && np[1] == 300 ? v / 2 : v * 7 / 8;
   }
-  int iv = (int)__builtin_floor(v + 0.5);
-  return (stm == 0 ? iv : -iv) + 4;
+  return v;
 }
+static int evaluate(void) {
+  initEval();
+  int v = evalWhite();
+  return stm ? -v : v;
+}
+/* nearer to the fifty-move draw, an advantage is worth less */
+static int fade(int v) { return v * (220 - imin(half_, 100)) / 220; }
 
 /* ---------- the exchange count ---------- */
-static int leastAttacker(const int *b, int s, int c) {
-  int best = -1, bv = INF, base = c ? BLACK : 0, f = s & 7;
-  if (c == 0) { if (s >= 8) { if (f > 0 && b[s - 9] == P) return s - 9; if (f < 7 && b[s - 7] == P) return s - 7; } }
-  else if (s < 56) { if (f > 0 && b[s + 7] == (P | BLACK)) return s + 7; if (f < 7 && b[s + 9] == (P | BLACK)) return s + 9; }
-  for (int i = 0; i < KNn[s]; i++) if (b[KN[s][i]] == (N | base)) return KN[s][i];
-  for (int d = 0; d < 8; d++) {
-    for (int i = 0; i < RAYn[d][s]; i++) {
-      int p = b[RAY[d][s][i]]; if (!p) continue;
-      if (colourOf(p) == c) { int t = p & 7; if ((t == Q || (d < 4 ? t == R : t == B)) && SEEV[t] < bv) { bv = SEEV[t]; best = RAY[d][s][i]; } }
-      break;
-    }
-  }
-  if (best >= 0) return best;
-  for (int i = 0; i < KGn[s]; i++) if (b[KG[s][i]] == (K | base)) return KG[s][i];
-  return -1;
-}
 static int seeMove(int m) {
-  int b[64], gain[40], d = 0, f = mvFrom(m), t = mvTo(m);
-  for (int i = 0; i < 64; i++) b[i] = bd[i];
-  gain[0] = mvFlag(m) == 2 ? 100 : SEEV[b[t] & 7];
-  int piece = b[f], side = stm;
-  if (mvFlag(m) == 2) b[t + (side ? 8 : -8)] = 0;
-  b[f] = 0;
+  int gain[40], d = 0, f = mvFrom(m), t = mvTo(m), side = stm, pt = bd[f] & 7;
+  u64 o = (occ[0] | occ[1]) ^ BIT(f);
+  gain[0] = mvFlag(m) == 2 ? 100 : SEEV[bd[t] & 7];
+  if (mvFlag(m) == 2) o ^= BIT(t + (side ? 8 : -8));
+  u64 bq = bqBB[0] | bqBB[1], rq = rqBB[0] | rqBB[1];
+  u64 at = (PAWNm[0][t] & pawnBB[0]) | (PAWNm[1][t] & pawnBB[1]) | (KNm[t] & (knightBB[0] | knightBB[1])) | (KGm[t] & (kingBB[0] | kingBB[1])) | (bishopAtt(t, o) & bq) | (rookAtt(t, o) & rq);
   for (;;) {
     d++;
-    gain[d] = SEEV[piece & 7] - gain[d - 1];
-    b[t] = piece; side ^= 1;
-    int at = leastAttacker(b, t, side);
-    if (at < 0) break;
-    if ((piece & 7) == K) { gain[d] = -20000; break; }
-    piece = b[at]; b[at] = 0;
+    gain[d] = SEEV[pt] - gain[d - 1];
+    side ^= 1;
+    at &= o;
+    u64 mine = at & occ[side], x;
+    if (!mine) break;
+    if (pt == K) { gain[d] = -20000; break; }
+    if ((x = mine & pawnBB[side])) pt = P;
+    else if ((x = mine & knightBB[side])) pt = N;
+    else if ((x = mine & bqBB[side] & ~rqBB[side])) pt = B;
+    else if ((x = mine & rqBB[side] & ~bqBB[side])) pt = R;
+    else if ((x = mine & rqBB[side])) pt = Q;
+    else { x = mine; pt = K; }
+    o ^= x & -x;
+    if (pt == P || pt == B || pt == Q) at |= bishopAtt(t, o) & bq;
+    if (pt == R || pt == Q) at |= rookAtt(t, o) & rq;
     if (d > 30) break;
   }
   while (--d > 0) gain[d - 1] = -imax(-gain[d - 1], gain[d]);
@@ -379,38 +433,70 @@ static int seeMove(int m) {
 
 /* ---------- the search ---------- */
 #define TT_SIZE (1 << 20)
-#define TT_MASK (TT_SIZE - 1)
 #define EXACT 1
 #define LOWER 2
 #define UPPER 3
-static u32 ttKey[TT_SIZE]; static int ttMove[TT_SIZE], ttVal[TT_SIZE]; static signed char ttDepth[TT_SIZE]; static unsigned char ttFlag[TT_SIZE];
+#define NOEV -32000
+typedef struct { u32 key; int move, val; short ev; signed char depth; unsigned char fl; } TT;     /* fl: flag | age << 2 */
+static TT tt[TT_SIZE];
+static int age_;
 static double nodes, maxNodes, deadline;
-static int stop_, killers[128][2], hist_[4096], pv[162][200], pvn[162], nrep;
+static int stop_, killers[162][2], hist_[2][4096], pv[162][200], pvn[162], nrep, evs[162], cur_[162], rootDepth, noStop;
+static short cont_[16 * 64][16 * 64], capH[16 * 64][8];
+static int counter_[16 * 64];
 static u32 reps[1100];
 
-static void checkTime(void) { if (((long long)nodes & 1023) == 0 && (now() > deadline || nodes > maxNodes)) stop_ = 1; }
+static void checkTime(void) { if (((long long)nodes & 1023) == 0 && !noStop && (now() > deadline || nodes > maxNodes)) stop_ = 1; }
 static int isRep(void) {
   int lim = imin(sp, half_);
-  for (int i = sp - 2; i >= sp - lim && i >= 0; i -= 2) if (st[i].h1 == h1_) return 1;
+  for (int i = sp - 2; i >= sp - lim && i >= 0; i -= 2) if (st[i].h1 == h1_ && st[i].h2 == h2_) return 1;
   if (half_ >= lim) for (int i = 0; i < nrep; i++) if (reps[i] == h1_) return 1;
   return 0;
 }
-static void order(int *ms, int n, int ttm, int ply) {
-  int k0 = ply < 128 ? killers[ply][0] : 0, k1 = ply < 128 ? killers[ply][1] : 0, sc[256];
+static TT *probe(int *hit) {
+  TT *e = &tt[h1_ & (TT_SIZE - 2)];
+  for (int i = 0; i < 2; i++) if (e[i].key == h2_ && e[i].fl) { *hit = 1; return e + i; }
+  *hit = 0;
+  int s0 = (e[0].fl >> 2) == age_ ? e[0].depth + 100 : e[0].depth, s1 = (e[1].fl >> 2) == age_ ? e[1].depth + 100 : e[1].depth;
+  return s0 <= s1 ? e : e + 1;
+}
+static int fromTT(int v, int ply) { return v >= MATE - 1000 ? v - ply : v <= -MATE + 1000 ? v + ply : v; }
+static int toTT(int v, int ply) { return v >= MATE - 1000 ? v + ply : v <= -MATE + 1000 ? v - ply : v; }
+static void store(int m, int v, int ev, int depth, int fl, int ply) {
+  int hit; TT *e = probe(&hit);
+  if (hit && !m) m = e->move;
+  if (hit && fl != EXACT && depth + 3 < e->depth && (e->fl >> 2) == age_) return;
+  e->key = h2_; e->move = m; e->val = toTT(v, ply); e->ev = (short)ev; e->depth = (signed char)depth; e->fl = (unsigned char)(fl | age_ << 2);
+}
+static void bump(int *h, int b) { *h += b - *h * iabs(b) / 16384; }
+static void bumpS(short *h, int b) { *h = (short)(*h + b - *h * iabs(b) / 16384); }
+/* a score for every move: the table's move, winning captures, killers, then quiet moves by their history, losing captures last */
+static int quietScore(int m, int ply) {
+  int pt = bd[mvFrom(m)] * 64 + mvTo(m), s = hist_[stm][m & 4095];
+  if (ply >= 1 && cur_[ply - 1]) s += cont_[cur_[ply - 1]][pt];
+  if (ply >= 2 && cur_[ply - 2]) s += cont_[cur_[ply - 2]][pt];
+  return s;
+}
+static void score(const int *ms, int *sc, int n, int ttm, int ply) {
+  int cm = ply >= 1 && cur_[ply - 1] ? counter_[cur_[ply - 1]] : 0;
   for (int i = 0; i < n; i++) {
-    int m = ms[i], s;
-    if (m == ttm) s = 10000000;
-    else {
-      int cap = bd[mvTo(m)] & 7, pr = mvPromo(m);
-      if (cap || mvFlag(m) == 2) s = 1000000 + (cap ? VALS[cap] : 100) * 10 - VALS[bd[mvFrom(m)] & 7] / 10;
-      else if (pr == Q) s = 900000;
-      else if (m == k0) s = 800000; else if (m == k1) s = 700000;
-      else s = hist_[mvFrom(m) * 64 + mvTo(m)];
-    }
-    int j = i - 1;                                        /* stable insertion sort, best first */
-    while (j >= 0 && sc[j] < s) { sc[j + 1] = sc[j]; ms[j + 1] = ms[j]; j--; }
-    sc[j + 1] = s; ms[j + 1] = m;
+    int m = ms[i], cap = bd[mvTo(m)] & 7, pr = mvPromo(m);
+    if (m == ttm) sc[i] = 100000000;
+    else if (cap || mvFlag(m) == 2) {
+      if (!cap) cap = P;
+      int at = bd[mvFrom(m)] & 7, bad = VALS[cap] < VALS[at] && seeMove(m) < 0;
+      sc[i] = (bad ? -10000000 : 10000000) + VALS[cap] * 32 - VALS[at] / 4 + capH[bd[mvFrom(m)] * 64 + mvTo(m)][cap] / 8 + (pr == Q ? 30000 : 0);
+    } else if (pr) sc[i] = pr == Q ? 9000000 : -9000000;
+    else if (m == killers[ply][0]) sc[i] = 8000000;
+    else if (m == killers[ply][1]) sc[i] = 7000000;
+    else if (m == cm) sc[i] = 6000000;
+    else sc[i] = quietScore(m, ply);
   }
+}
+static int pickNext(int *ms, int *sc, int i, int n) {
+  int b = i; for (int j = i + 1; j < n; j++) if (sc[j] > sc[b]) b = j;
+  int m = ms[b], s = sc[b]; ms[b] = ms[i]; sc[b] = sc[i]; ms[i] = m; sc[i] = s;
+  return m;
 }
 static void setPv(int ply, int m) {
   if (ply >= 159) return;
@@ -418,104 +504,183 @@ static void setPv(int ply, int m) {
   pv[ply][0] = m; for (int i = 0; i < n; i++) pv[ply][i + 1] = pv[ply + 1][i];
   pvn[ply] = n + 1;
 }
-static int qs(int alpha, int beta, int ply, int qply) {
+static int qs(int alpha, int beta, int ply) {
   nodes++; checkTime(); if (stop_) return 0;
   if (ply < 159) pvn[ply] = 0;
-  int c = stm, check = inCheck(c), best = -INF;
+  if (ply >= 155) return evaluate();
+  int c = stm, check = inCheck(c), best = -INF, ev = NOEV, isPv = beta - alpha > 1, a0 = alpha, bestM = 0;
+  int hit; TT *e = probe(&hit); int ttm = 0;
+  if (hit) {
+    ttm = e->move;
+    int v = fromTT(e->val, ply), fl = e->fl & 3;
+    if (!isPv && (fl == EXACT || (fl == LOWER && v >= beta) || (fl == UPPER && v <= alpha))) return v;
+  }
   if (!check) {
-    int stand = evaluate();
+    ev = hit && e->ev != NOEV ? e->ev : evaluate();
+    int stand = fade(ev);
     if (stand >= beta) return stand;
     if (stand > alpha) alpha = stand;
     best = stand;
-    if (qply > 8) return stand;
   }
-  int ms[256], n = gen(ms, !check, 0);
-  order(ms, n, 0, imin(ply, 127));
-  int legal = 0;
+  int ms[256], sc[256], n = gen(ms, !check, 0), legal = 0;
+  if (ttm && !check && !(bd[mvTo(ttm)] || mvPromo(ttm) || mvFlag(ttm) == 2)) ttm = 0;
+  score(ms, sc, n, ttm, ply);
   for (int i = 0; i < n; i++) {
-    int m = ms[i];
+    int m = pickNext(ms, sc, i, n);
     if (!check) {
       int cap = bd[mvTo(m)] & 7;
-      if (!cap && mvPromo(m) != Q && mvFlag(m) != 2) continue;
-      if (cap && VALS[cap] < VALS[bd[mvFrom(m)] & 7] && seeMove(m) < 0) continue;
-    }
+      if (sc[i] < 0) break;                                                    /* a losing capture is not a capture */
+      if (mvPromo(m) != Q && best > -MATE + 1000 && fade(ev) + (cap ? VALS[cap] : 100) + 180 <= alpha) continue;
+    } else if (legal && sc[i] < 6000000 && best > -MATE + 1000) break;          /* in check: one quiet answer is enough once not mated */
     make(m);
     if (inCheck(c)) { unmake(); continue; }
     legal++;
-    int v = -qs(-beta, -alpha, ply + 1, qply + 1);
+    cur_[ply] = bd[mvTo(m)] * 64 + mvTo(m);
+    int v = -qs(-beta, -alpha, ply + 1);
     unmake();
     if (stop_) return 0;
-    if (v > best) { best = v; if (v > alpha) { alpha = v; setPv(ply, m); if (v >= beta) return v; } }
+    if (v > best) { best = v; if (v > alpha) { alpha = v; bestM = m; setPv(ply, m); if (v >= beta) break; } }
   }
   if (check && !legal) return -MATE + ply;
+  store(bestM, best, ev, 0, best >= beta ? LOWER : best > a0 && isPv ? EXACT : UPPER, ply);
   return best;
 }
-static int search(int depth, int alpha, int beta, int ply, int nullOk) {
+static int directCheck(int m) {
+  int t = mvTo(m), k = ksq[stm ^ 1];
+  switch (bd[mvFrom(m)] & 7) {
+    case P: return !!(PAWNm[stm][k] & BIT(t));
+    case N: return !!(KNm[k] & BIT(t));
+    case B: return !!(bishopAtt(k, occ[0] | occ[1]) & BIT(t));
+    case R: return !!(rookAtt(k, occ[0] | occ[1]) & BIT(t));
+    case Q: return !!((bishopAtt(k, occ[0] | occ[1]) | rookAtt(k, occ[0] | occ[1])) & BIT(t));
+  }
+  return 0;
+}
+static int search(int depth, int alpha, int beta, int ply, int nullOk, int cut, int excl) {
   int c = stm;
   if (ply < 159) pvn[ply] = 0;
-  if (ply > 0) {
-    if (half_ >= 100 || isRep()) return 0;
-    int ma = imax(alpha, -MATE + ply), mb = imin(beta, MATE - ply - 1);
-    if (ma >= mb) return ma;
-  }
+  if (half_ >= 100 || isRep()) return 0;
+  int ma = imax(alpha, -MATE + ply), mb = imin(beta, MATE - ply - 1);
+  if (ma >= mb) return ma;
   int check = inCheck(c);
-  if (check) depth++;
-  if (depth <= 0 || ply >= 150) return qs(alpha, beta, ply, 0);
+  if (check && ply < 2 * rootDepth + 10 && !excl) depth++;                       /* a check must be answered: look one move further */
+  if (depth <= 0 || ply >= 150) return qs(alpha, beta, ply);
   nodes++; checkTime(); if (stop_) return 0;
   int isPv = beta - alpha > 1;
-  int slot = h1_ & TT_MASK, ttm = 0;
-  if (ttKey[slot] == h2_ && ttFlag[slot]) {
-    ttm = ttMove[slot];
-    if (!isPv && ttDepth[slot] >= depth && ply > 0) {
-      int raw = ttVal[slot], v = raw >= MATE - 1000 ? raw - ply : raw <= -MATE + 1000 ? raw + ply : raw, fl = ttFlag[slot];
-      if (fl == EXACT || (fl == LOWER && v >= beta) || (fl == UPPER && v <= alpha)) return v;
-    }
+  int hit; TT *e = probe(&hit);
+  int ttm = 0, ttv = 0, ttd = -1, ttf = 0;
+  if (hit) { ttm = e->move; ttv = fromTT(e->val, ply); ttd = e->depth; ttf = e->fl & 3; }
+  if (hit && !isPv && !excl && ttd >= depth && (ttf == EXACT || (ttf == LOWER && ttv >= beta) || (ttf == UPPER && ttv <= alpha))) return ttv;
+  int raw = NOEV, ev = -INF;
+  if (!check) {
+    raw = hit && e->ev != NOEV ? e->ev : evaluate();
+    ev = fade(raw);
+    if (hit && !excl && (ttf == EXACT || (ttf == LOWER && ttv > ev) || (ttf == UPPER && ttv < ev)) && iabs(ttv) < MATE - 1000) ev = ttv;
   }
-  if (nullOk && !isPv && !check && depth >= 3) {
-    int pieces = (occ[c] & ~(pawnBB[c] | kingBB[c])) != 0;
-    if (pieces && evaluate() >= beta) {
+  evs[ply] = check ? -INF : ev;
+  int improving = !check && ply >= 2 && evs[ply - 2] != -INF && ev > evs[ply - 2];
+  if (!isPv && !check && !excl) {
+    /* so far ahead (or behind) that a shallow look decides */
+    if (depth <= 7 && ev - 60 * (depth - improving) >= beta && iabs(beta) < MATE - 1000 && ev < MATE - 1000) return ev;
+    if (depth <= 3 && ev + 220 * depth + 80 < alpha) { int v = qs(alpha, alpha + 1, ply); if (stop_) return 0; if (v <= alpha) return v; }
+    /* null move: if even passing keeps me above beta, this position is good enough (pieces on the board) */
+    if (nullOk && depth >= 3 && ev >= beta && (occ[c] & ~(pawnBB[c] | kingBB[c]))) {
+      int R_ = 3 + depth / 4 + imin(3, (ev - beta) / 180);
+      cur_[ply] = 0;
       makeNull();
-      int v = -search(depth - 3, -beta, -beta + 1, ply + 1, 0);
+      int v = -search(depth - R_, -beta, -beta + 1, ply + 1, 0, !cut, 0);
       unmakeNull();
       if (stop_) return 0;
-      if (v >= beta && v < MATE - 1000) return beta;
+      if (v >= beta) {
+        if (v >= MATE - 1000) v = beta;
+        if (depth < 10) return v;
+        int w = search(depth - R_, beta - 1, beta, ply, 0, 0, 0);                /* deep in the tree: prove it without passing (zugzwang) */
+        if (stop_) return 0;
+        if (w >= beta) return v;
+      }
     }
   }
-  int ms[256], n = gen(ms, 0, 0);
-  order(ms, n, ttm, ply);
-  int best = -INF, bestM = 0, legal = 0, a0 = alpha;
+  if (!ttm && depth >= 4 && (isPv || cut) && !excl) depth--;
+  int ms[256], sc[256], n = gen(ms, 0, 0);
+  score(ms, sc, n, ttm, ply);
+  if (ply + 2 < 162) killers[ply + 1][0] = killers[ply + 1][1] = 0;
+  int best = -INF, bestM = 0, legal = 0, a0 = alpha, tried[64], nt = 0, caps[32], nc = 0, skipQ = 0;
   for (int i = 0; i < n; i++) {
-    int m = ms[i];
-    int quietMove = !bd[mvTo(m)] && !mvPromo(m) && mvFlag(m) != 2;
+    int m = pickNext(ms, sc, i, n);
+    if (m == excl) continue;
+    int capt = bd[mvTo(m)] & 7, quiet = !capt && !mvPromo(m) && mvFlag(m) != 2, sci = sc[i];
+    int from = bd[mvFrom(m)] * 64 + mvTo(m);
+    int h = quiet ? (sci >= 6000000 ? quietScore(m, ply) : sci) : 0;
+    int red = lmr_[imin(depth, 63)][imin(legal + 1, 63)];
+    if (best > -MATE + 1000 && (occ[c] & ~(pawnBB[c] | kingBB[c]))) {
+      int ld = imax(depth - 1 - red + (h > 8000) - (h < -8000), 0);
+      if (quiet && !check) {
+        if (skipQ && !directCheck(m)) continue;
+        if (!isPv && legal >= (3 + depth * depth) / (improving ? 1 : 2) * 2 / 3 + 2) skipQ = 1;
+        if (ld <= 6 && ev + 110 + 85 * ld <= alpha && !directCheck(m)) { skipQ = 1; continue; }
+        if (ld <= 3 && h < -4000 * (ld + 1)) continue;
+        if (ld <= 6 && seeMove(m) < -25 * ld * ld - 20) continue;
+      } else if (!quiet && depth <= 6 && sci < 0 && seeMove(m) < -90 * depth) continue;
+    }
+    int ext = 0;
+    if (m == ttm && depth >= 7 && !excl && ttd >= depth - 3 && ttf != UPPER && iabs(ttv) < MATE - 1000 && ply < 2 * rootDepth) {
+      int sb = ttv - 2 * depth;                                                 /* is this the only good move? then look further */
+      int v = search((depth - 1) / 2, sb - 1, sb, ply, 0, cut, m);
+      if (stop_) return 0;
+      if (v < sb) ext = 1; else if (sb >= beta) return sb; else if (ttv >= beta) ext = -1;
+      pvn[ply] = 0;
+    }
     make(m);
     if (inCheck(c)) { unmake(); continue; }
     legal++;
-    int v;
-    if (legal == 1) v = -search(depth - 1, -beta, -alpha, ply + 1, 1);
+    cur_[ply] = from;
+    int v, nd = depth - 1 + ext;
+    if (legal == 1) v = -search(nd, -beta, -alpha, ply + 1, 1, isPv ? 0 : !cut, 0);
     else {
-      int red = 0;
-      if (depth >= 3 && quietMove && !check && legal > 3 && !inCheck(stm)) red = legal > 8 ? 2 : 1;
-      v = -search(depth - 1 - red, -alpha - 1, -alpha, ply + 1, 1);
-      if (!stop_ && v > alpha && red) v = -search(depth - 1, -alpha - 1, -alpha, ply + 1, 1);
-      if (!stop_ && v > alpha && v < beta) v = -search(depth - 1, -beta, -alpha, ply + 1, 1);
+      int r = 0;
+      if (depth >= 3 && legal > 1 + isPv && (quiet || sci < 0)) {
+        r = red - isPv + !improving + cut - (sci >= 6000000) - h / 9000;
+        if (check || inCheck(stm)) r--;
+        if (!quiet) r--;
+        r = imax(0, imin(r, nd - 1));
+      }
+      v = -search(nd - r, -alpha - 1, -alpha, ply + 1, 1, 1, 0);
+      if (!stop_ && v > alpha && r) v = -search(nd, -alpha - 1, -alpha, ply + 1, 1, !cut, 0);
+      if (!stop_ && v > alpha && v < beta) v = -search(nd, -beta, -alpha, ply + 1, 1, 0, 0);
     }
     unmake();
     if (stop_) return 0;
     if (v > best) {
-      best = v; bestM = m;
+      best = v;
       if (v > alpha) {
-        alpha = v;
+        alpha = v; bestM = m;
         setPv(ply, m);
         if (v >= beta) {
-          if (quietMove && ply < 128) { if (killers[ply][0] != m) { killers[ply][1] = killers[ply][0]; killers[ply][0] = m; } hist_[mvFrom(m) * 64 + mvTo(m)] += depth * depth; }
+          int b = imin(depth * depth * 12 + 60 * depth, 2400);
+          if (quiet) {
+            if (killers[ply][0] != m) { killers[ply][1] = killers[ply][0]; killers[ply][0] = m; }
+            if (ply >= 1 && cur_[ply - 1]) counter_[cur_[ply - 1]] = m;
+            bump(&hist_[c][m & 4095], b);
+            for (int k = 1; k <= 2; k++) if (ply >= k && cur_[ply - k]) bumpS(&cont_[cur_[ply - k]][from], b);
+            for (int j = 0; j < nt; j++) {
+              int q = tried[j], qf = bd[mvFrom(q)] * 64 + mvTo(q);
+              bump(&hist_[c][q & 4095], -b);
+              for (int k = 1; k <= 2; k++) if (ply >= k && cur_[ply - k]) bumpS(&cont_[cur_[ply - k]][qf], -b);
+            }
+          } else bumpS(&capH[from][capt ? capt : P], b);
+          for (int j = 0; j < nc; j++) { int q = caps[j], qc = bd[mvTo(q)] & 7; bumpS(&capH[bd[mvFrom(q)] * 64 + mvTo(q)][qc ? qc : P], -b); }
           break;
         }
       }
     }
+    if (quiet) { if (nt < 64) tried[nt++] = m; } else if (nc < 32) caps[nc++] = m;
   }
-  if (!legal) return check ? -MATE + ply : 0;
-  ttKey[slot] = h2_; ttMove[slot] = bestM; ttVal[slot] = best >= MATE - 1000 ? best + ply : best <= -MATE + 1000 ? best - ply : best; ttDepth[slot] = (signed char)depth;
-  ttFlag[slot] = best >= beta ? LOWER : best > a0 ? EXACT : UPPER;
+  if (best == -INF) {
+    if (excl) return alpha;
+    if (!legal) { int k = 0; for (int i = 0; i < n && !k; i++) { make(ms[i]); if (!inCheck(c)) k = 1; unmake(); } if (!k) return check ? -MATE + ply : 0; }
+    return alpha;
+  }
+  if (!excl) store(bestM, best, raw, depth, best >= beta ? LOWER : best > a0 ? EXACT : UPPER, ply);
   return best;
 }
 
@@ -551,9 +716,8 @@ static int pvLine(int first, const int *rest, int n, int *dst, int *mat0, int *m
   return len;
 }
 
-EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxDepth, int minDepth) {
-  init();
-  double t0 = now();
+/* the judgement of the position in the input, from the side to move (the JavaScript asks for it, so both use one scale) */
+static void setup(void) {
   for (int s = 0; s < 64; s++) bd[s] = in[s];
   stm = in[64]; castle = in[65]; ep = in[66]; half_ = in[67]; sp = 0;
   ksq[0] = ksq[1] = -1;
@@ -561,10 +725,21 @@ EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxD
   for (int c = 0; c < 2; c++) occ[c] = pawnBB[c] = knightBB[c] = kingBB[c] = rqBB[c] = bqBB[c] = 0;
   for (int s = 0; s < 64; s++) if (bd[s]) flip(bd[s], s);
   rehash();
+}
+EXPORT(evalpos) int evalpos(void) { init(); setup(); return evaluate(); }
+EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxDepth, int minDepth) {
+  init(); initEval();
+  double t0 = now();
+  setup();
   nrep = in[68] > 1000 ? 1000 : in[68];
   for (int i = 0; i < nrep; i++) reps[i] = (u32)in[69 + i];
   nodes = 0; stop_ = 0; deadline = t0 + timeMs; maxNodes = nodeLimit;
-  __builtin_memset(killers, 0, sizeof killers); __builtin_memset(hist_, 0, sizeof hist_); __builtin_memset(pvn, 0, sizeof pvn);
+  __builtin_memset(killers, 0, sizeof killers); __builtin_memset(pvn, 0, sizeof pvn); __builtin_memset(cur_, 0, sizeof cur_);
+  __builtin_memset(counter_, 0, sizeof counter_);
+  for (int c = 0; c < 2; c++) for (int i = 0; i < 4096; i++) hist_[c][i] /= 4;
+  for (int i = 0; i < 1024; i++) for (int j = 0; j < 1024; j++) cont_[i][j] /= 4;
+  for (int i = 0; i < 1024; i++) for (int j = 0; j < 8; j++) capH[i][j] /= 4;
+  age_ = (age_ + 1) & 63;
 
   static int roots[256], val[256], exact_[256], ord[256], cv[256], cx[256], seen[256];
   int nr = legalMoves(roots, 1);
@@ -574,23 +749,38 @@ EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxD
     nr = k;
   }
   if (!nr) { out[0] = 0; out[1] = inCheck(stm) ? -MATE : 0; out[2] = 0; out[3] = 0; out[4] = 0; return out; }
-  order(roots, nr, 0, 0);
+  { static int sc[256]; int hit; TT *e = probe(&hit); score(roots, sc, nr, hit ? e->move : 0, 0); for (int i = 0; i < nr; i++) pickNext(roots, sc, i, nr); }
   for (int i = 0; i < nr; i++) { ord[i] = i; val[i] = -INF; exact_[i] = 0; lineN[i] = 0; }
   int haveDone = 0, doneBest = 0, doneValue = 0, depthDone = 0;
   for (int depth = 1; depth <= maxDepth; depth++) {
+    rootDepth = depth; noStop = depth <= minDepth && now() < t0 + timeMs * 8;
+    evs[0] = inCheck(stm) ? -INF : fade(evaluate());
     int best = -INF, bestI = -1, size = 0;
     for (int i = 0; i < nr; i++) seen[i] = 0;
     for (int i = 0; i < nr; i++) {
       int r = ord[i], m = roots[r];
+      int from = bd[mvFrom(m)] * 64 + mvTo(m);
       make(m);
+      cur_[0] = from;
       int v, rep0 = half_ >= 100;
       if (!rep0) for (int x = 0; x < nrep; x++) if (reps[x] == h1_) { rep0 = 1; break; }
       if (rep0) v = 0;
-      else if (i == 0) v = -search(depth - 1, -INF, INF, 1, 1);
-      else {
+      else if (i == 0) {
+        /* start with a narrow window round the last value and open it only when the answer falls outside */
+        int d = 25, lo = depth >= 5 ? val[r] - d : -INF, hi = depth >= 5 ? val[r] + d : INF;
+        for (;;) {
+          v = -search(depth - 1, -hi, -lo, 1, 1, 0, 0);
+          if (stop_) break;
+          if (v <= lo && lo > -INF) lo = d > 400 ? -INF : v - d; else if (v >= hi && hi < INF) hi = d > 400 ? INF : v + d; else break;
+          d *= 3;
+        }
+      } else {
         int lo = best - gate;
-        v = -search(depth - 1, -lo - 1, -lo, 1, 1);
-        if (!stop_ && v > lo) v = -search(depth - 1, -INF, -lo, 1, 1);
+        v = -search(depth - 1, -lo - 1, -lo, 1, 1, 1, 0);
+        if (!stop_ && v > lo) {                                                 /* inside the gate: an exact value */
+          int d = 30, hi = imax(best, v) + d;
+          for (;;) { v = -search(depth - 1, -hi, -lo, 1, 1, 0, 0); if (stop_ || v < hi || hi >= INF) break; d *= 4; hi = d > 400 ? INF : v + d; }
+        }
       }
       unmake();
       if (stop_ && depth > minDepth) break;
@@ -624,5 +814,50 @@ EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxD
     for (int k = 0; k < len; k++) out[o++] = tmp[k];
   }
   out[0] = haveDone ? roots[doneBest] : 0; out[1] = haveDone ? doneValue : -INF; out[2] = depthDone; out[3] = (int)nodes; out[4] = nr;
+  return out;
+}
+
+/* ---------- one line of the course's own method (analyseCourse in ../adam-search.js) ----------
+ * The position in the input comes after my candidate move and one of his answers. I go on only with checks and captures
+ * (or stop), he always gets every answer, and the line ends at a quiet position. mine < 0: only the captures. */
+static int courseNode(int mine, int alpha, int beta, int ply, int me) {
+  int c = stm, best = -INF, check;
+  if (ply < 159) pvn[ply] = 0;
+  if (half_ >= 100 || isRep()) return 0;
+  nodes++; checkTime(); if (stop_) return 0;
+  check = inCheck(c);
+  if (ply > 30 || (c == me ? !check && mine <= 0 : mine < 0)) return qs(alpha, beta, ply);
+  if (c == me && !check) {
+    int stand = evaluate();                                                    /* I may stop here: the position is judged */
+    if (stand >= beta) return stand;
+    best = stand; if (stand > alpha) alpha = stand;
+  }
+  int ms[256], sc[256], n = gen(ms, 0, 0), legal = 0;
+  score(ms, sc, n, 0, ply);
+  for (int i = 0; i < n; i++) {
+    int m = pickNext(ms, sc, i, n), forcing = bd[mvTo(m)] || mvPromo(m) || mvFlag(m) == 2, from = bd[mvFrom(m)] * 64 + mvTo(m);
+    make(m);
+    if (inCheck(c)) { unmake(); continue; }
+    legal++;
+    if (c == me && !check && !forcing && !inCheck(stm)) { unmake(); continue; }
+    cur_[ply] = from;
+    int v = -courseNode(c == me ? mine - 1 : mine, -beta, -alpha, ply + 1, me);
+    unmake();
+    if (stop_) return 0;
+    if (v > best) { best = v; if (v > alpha) { alpha = v; setPv(ply, m); if (v >= beta) break; } }
+  }
+  if (!legal) return check ? -MATE + ply : 0;
+  return best;
+}
+/* out: finished, value, nodes, length of the line, the line */
+EXPORT(courseLine) int *courseLine(int mine, int beta, double timeMs, int me) {
+  init(); initEval(); setup();
+  nrep = in[68] > 1000 ? 1000 : in[68];
+  for (int i = 0; i < nrep; i++) reps[i] = (u32)in[69 + i];
+  nodes = 0; stop_ = 0; noStop = 0; deadline = now() + timeMs; maxNodes = 3e6; rootDepth = 30;
+  for (int i = 0; i < 162; i++) cur_[i] = pvn[i] = 0;
+  int v = mine < 0 ? qs(-INF, beta, 2) : courseNode(mine, -INF, beta, 2, me);
+  out[0] = !stop_; out[1] = v; out[2] = (int)nodes; out[3] = pvn[2];
+  for (int i = 0; i < pvn[2]; i++) out[4 + i] = pv[2][i];
   return out;
 }
