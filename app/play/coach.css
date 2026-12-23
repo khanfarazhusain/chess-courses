@@ -30,3 +30,23 @@
 .ccourse p{margin:0 0 4px}.ccourse summary{cursor:pointer;font-weight:800}
 .crule{display:block;color:var(--muted)}
 .cverdict>span{min-width:0}
+
+/* compact card */
+.coach{padding:8px}
+.cmove{margin:0;font-size:17px;font-weight:800}
+.cmove b{font-size:21px;color:var(--accent)}
+.cmove small{font-size:12.5px;color:var(--muted)}
+.coach>.pbtns,.coach>.cverdict,.coach>.cmv{margin:6px 0 0}
+.coach>.pbtns{gap:5px}
+.coach .btn{min-height:30px;padding:4px 8px;font-size:13px;margin-top:0;border-radius:10px}
+.coach .cmv .btn{width:auto;flex:none}
+.cverdict details{margin:0}.cverdict summary{cursor:pointer}
+.cdrop{margin-top:6px;background:var(--surface2);border-radius:10px;padding:0 10px}
+.cdrop>summary{cursor:pointer;font-weight:800;font-size:13.5px;line-height:30px}
+.cdrop[open]{padding-bottom:8px}
+.cdrop .cspeed{flex-wrap:wrap}
+.cdrop .cspeed button{background:var(--surface)}
+.cdrop .cspeed button.on{background:var(--accent)}
+.cdrop .ccourse{background:var(--surface)}
+.cdrop>:not(summary){max-width:100%}
+.cdrop[open]{max-height:44vh;overflow-y:auto}

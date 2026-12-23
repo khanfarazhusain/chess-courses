@@ -281,7 +281,7 @@
       ${bar(top, true)}
       <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
       ${bar(mc)}
-      ${result || `<p class="pst">${game.pos.c.in_check() ? '⚠ Check! ' : ''}${myTurn() ? 'Your move' : 'Waiting for your opponent…'}</p>`}
+      ${result || (game.pos.c.in_check() ? '<p class="pst">⚠ Check!</p>' : '')}
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
       ${nav}
       ${rematchHTML()}
@@ -291,9 +291,11 @@
       ${over() && !coachOn() && window.Coach ? Coach.switchHTML() : ''}
       </div>
       ${coachOn() ? Coach.html() : ''}
-      <section class="card"><div class="chead"><h2>📝 Moves</h2></div><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></section>
+      <details class="card pfold" data-lfold ${movesOpen ? 'open' : ''}><summary>📝 Moves</summary><div class="pfbody"><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></div></details>
     </div>`;
   }
+  let movesOpen = false;
+  document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('[data-lfold]')) movesOpen = e.target.open; }, true);
   const TCS = ['3+2', '5+0', '10+0', '10+5', '15+10', '30+0', '30+20'];
   const kind = t => { const [m, i] = t.split('+').map(Number), n = m * 60 + 40 * i; return n < 479 ? 'Blitz' : n < 1499 ? 'Rapid' : 'Classical'; };
   const WHO = [['seek', '🌍', 'Random player'], ['friend', '🤝', 'A friend'], ['ai', '🤖', 'Lichess computer']];
