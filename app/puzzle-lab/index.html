@@ -152,11 +152,22 @@ function list(){
 }
 function position(n){const c=new Chess(cur.fen);mv(c,cur.moves[0]);for(let i=1;i<=n;i++)mv(c,cur.moves[i]);return c}
 const canCalc=()=>cur&&(ply+1<cur.moves.length||cur.moves.length===1);
+// the piece pictures are kept and moved, never rebuilt, so they do not blink while a line is played
+const SPARE={};
 function drawBoard(c){
-  const flip=position(0).turn()==='b',F='abcdefgh';
-  let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++){const s=F[flip?7-x:x]+(flip?y+1:8-y),q=c.get(s);
-    h+=`<div data-s="${s}" class="${(x+y)%2?'d':'l'}">${q?`<img alt="${q.color}${q.type}" src="../board/pieces/classic/${q.color}${q.type.toUpperCase()}.svg">`:''}</div>`}
-  $('board').innerHTML=h;
+  const flip=position(0).turn()==='b',F='abcdefgh',B=$('board');
+  const spare=im=>{im.remove();(SPARE[im.alt]=SPARE[im.alt]||[]).push(im)};
+  if(!B.firstChild||B.firstChild.dataset.s!==(flip?'h1':'a8')){
+    B.querySelectorAll('img').forEach(spare);
+    let h='';for(let y=0;y<8;y++)for(let x=0;x<8;x++)h+=`<div data-s="${F[flip?7-x:x]+(flip?y+1:8-y)}" class="${(x+y)%2?'d':'l'}"></div>`;
+    B.innerHTML=h;
+  }
+  const want=d=>{const q=c.get(d.dataset.s);return q?q.color+q.type:''},cells=[...B.children];
+  for(const d of cells){const im=d.firstChild;if(!im)continue;im.style.cssText='';if(im.alt!==want(d))spare(im)}
+  for(const d of cells){const k=want(d);if(!k||d.firstChild)continue;
+    let im=(SPARE[k]||[]).pop();
+    if(!im){im=new Image();im.decoding='sync';im.alt=k;im.src=`../board/pieces/classic/${k[0]}${k[1].toUpperCase()}.svg`}
+    im.style.cssText='';d.appendChild(im)}
 }
 function show(){
   const c=position(ply),flip=position(0).turn()==='b',F='abcdefgh';
