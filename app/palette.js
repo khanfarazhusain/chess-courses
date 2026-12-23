@@ -1,5 +1,7 @@
 /* The app's colour, chosen in Settings. Every shade in the styles is mixed from --p. */
 (function () {
+  // the PC app is served from this computer: pc.css applies there only
+  if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) document.documentElement.classList.add('pcapp');
   const KEY = 'chesscourse.theme', MKEY = 'chesscourse.mode';
   const LIST = [['teal', 'Teal', '#0E8A83'], ['ocean', 'Ocean', '#1769D2'], ['emerald', 'Emerald', '#1F8A54'], ['crimson', 'Crimson', '#BE2F4C'],
     ['sunset', 'Sunset', '#C9580E'], ['rose', 'Rose', '#C2338A'], ['wood', 'Coffee', '#8A5A36'], ['slate', 'Graphite', '#46566B'], ['indigo', 'Indigo', '#5B45E0']];
