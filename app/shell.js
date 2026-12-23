@@ -22,6 +22,7 @@
   const click = s => { const e = main.querySelector(s); if (e) e.click(); return !!e; };
   function open(to) {
     if (to === 'puzzle-lab/') { location.href = to; return; }
+    if (to === 'games' || to === 'play') { if (window.Lichess) Lichess.leave(); Play.menu(); }
     if (to === 'games') { go('play'); if (!click('[data-pmodesel=games]')) { click('.pmodes'); click('[data-pmodesel=games]'); } return; }
     if (to === 'play') { go('play'); click('.pmodes'); return; }
     go(to);
@@ -44,7 +45,7 @@
     const [t = 'home', sub] = location.hash.slice(1).split('/'), page = NAMES[t] ? t : 'home';
     document.body.dataset.page = page;
     const games = !!main.querySelector('.gtabs');
-    const h = main.querySelector('.lhead h2, .phead h2, .pltitle, .thero h1');
+    const h = main.querySelector('.lhead h2, .phead h2') || main.querySelector('.pltitle, .thero h1');
     const name = games ? 'My games' : h && h.textContent.trim() ? h.textContent.trim() : NAMES[page];
     if (title.textContent !== name) title.textContent = name;
     target = main.querySelector(BACK);

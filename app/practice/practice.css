@@ -72,3 +72,5 @@
 .prac .ptabs{display:flex}
 .prac .ptabs button{flex:1 0 auto;white-space:nowrap;font-size:12.5px}
 .prac .ptabs{overflow-x:auto;scrollbar-width:none}
+.prac .pent{padding:6px}.prac .psec{margin:0}
+@media (min-width:900px){body.shell main>.stack.prac>.gsec{grid-column:1/-1!important}body.shell .prac .gsec .plist{grid-template-columns:repeat(3,minmax(0,1fr))!important;display:grid}}
