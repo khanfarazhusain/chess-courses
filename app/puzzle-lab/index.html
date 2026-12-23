@@ -23,6 +23,12 @@ button.main{background:var(--green);border-color:var(--green);color:#fff;font-we
 ol.steps{margin:8px 0;padding-left:22px}ol.steps li{margin:4px 0;padding:2px 6px;border-radius:6px}ol.steps li.on{background:#fff1c2}
 .g{color:var(--green);font-weight:600}.r{color:var(--red);font-weight:600}.muted{color:var(--soft);font-size:13px}
 [hidden]{display:none!important}
+/* rows of controls stay on one line; the picker row scrolls sideways when it is too long */
+.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bar>*{flex:0 0 auto}
+.nav:has(>#start),.nav:has(>#cprev){flex-wrap:nowrap;gap:5px}
+.nav:has(>#start)>button,.nav:has(>#cprev)>button{flex:1 1 auto;white-space:nowrap;padding-inline:4px;font-size:12.5px;min-width:0}
+#ccount{white-space:nowrap;font-size:12px}
 </style></head><body>
 <header><a href="../#practice">← Back to the app</a><h1>🧪 Puzzle Lab</h1></header>
 <main>
