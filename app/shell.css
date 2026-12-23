@@ -9,14 +9,14 @@ body.shell nav.tabs{display:none}
 .shell .thero,.shell .lhead,.shell .phead,.shell .sh-gone,.shell .prac .pltitle{display:none!important}
 .shell main.wrap{padding-top:8px}
 
-#shnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;padding:3px 6px calc(3px + env(safe-area-inset-bottom,0px));background:#122019}
+#shnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;padding:3px 6px calc(3px + env(safe-area-inset-bottom,0px));background:#17132F}
 #shnav h4{display:none}
-#shnav button{border:0;background:none;color:#9DB3A6;cursor:pointer;font:700 11px var(--f-body);border-radius:9px}
+#shnav button{border:0;background:none;color:#ADA7DA;cursor:pointer;font:700 11px var(--f-body);border-radius:9px}
 #shnav button span{font-size:16px;line-height:18px}#shnav button em{font-style:normal}
-#shnav button.on{background:#1F3A2B;color:#7BE0A8}
+#shnav button.on{background:#342C66;color:#C4B8FF}
 #shnav .p{flex:1;display:flex;flex-direction:column;align-items:center;padding:2px 0}
 #shnav .x{display:none}
-#shnav.open .x{display:flex;align-items:center;gap:10px;position:absolute;right:6px;width:190px;height:36px;padding:0 12px;background:#122019;font-size:13.5px;bottom:calc(var(--sy) * 36px + 48px);border-radius:0}
+#shnav.open .x{display:flex;align-items:center;gap:10px;position:absolute;right:6px;width:190px;height:36px;padding:0 12px;background:#17132F;font-size:13.5px;bottom:calc(var(--sy) * 36px + 48px);border-radius:0}
 #shnav [data-id=lab]{--sy:4}#shnav [data-id=games]{--sy:3}#shnav [data-id=analyze]{--sy:2}#shnav [data-id=gm]{--sy:1}#shnav [data-id=settings]{--sy:0}
 #shnav.open [data-id=lab]{border-radius:12px 12px 0 0}#shnav.open [data-id=settings]{border-radius:0 0 12px 12px}
 
@@ -32,10 +32,10 @@ body.shell nav.tabs{display:none}
   .shell main.wrap{padding:56px 20px 20px;margin-left:var(--nav-w);max-width:none}
   #shnav{top:0;bottom:0;right:auto;width:var(--nav-w);flex-direction:column;gap:1px;padding:10px 8px;overflow-y:auto}
   #shnav::before{content:"♞  fhk chess trainer";color:#fff;font:800 14px var(--f-display);padding:2px 8px 8px}
-  #shnav h4{display:block;margin:10px 8px 3px;font:800 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#5F7A6B}
+  #shnav h4{display:block;margin:10px 8px 3px;font:800 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#7D76B0}
   #shnav .p,#shnav .x{display:flex;flex:none;flex-direction:row;align-items:center;gap:10px;height:30px;padding:0 10px;font-size:13.5px;text-align:left}
   #shnav .more{display:none}
-  #shnav button:hover{background:#1A2C22}
+  #shnav button:hover{background:#262048}
   #shnav [data-id=settings]{margin-top:auto}
   body.shell main.wrap>.stack{max-width:1180px;margin-inline:auto}
   body.shell main>.stack.play:not(:has(.pgame)):not(.lich){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;max-width:980px}

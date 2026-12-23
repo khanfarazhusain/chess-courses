@@ -1,0 +1,62 @@
+/* Indigo & gold: the app's look (loaded last). */
+:root{--sh:0 1px 2px rgba(40,28,100,.07),0 8px 22px rgba(64,48,160,.10);--gold:#FFC44D}
+body{background:radial-gradient(1200px 500px at 100% -10%,#EAE4FF 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#FFF0D6 0,transparent 55%),#F6F4FD;background-attachment:fixed}
+.shell .top{background:rgba(246,244,253,.86);backdrop-filter:blur(10px)}
+.card,.sgrp,.strow,.stcard{border:1px solid rgba(91,69,224,.09);border-radius:14px}
+main .btn:not(.ghost){background:linear-gradient(135deg,#6D55F0,#4B36CC);color:#fff;box-shadow:0 3px 10px rgba(75,54,204,.32)}
+main .btn.ghost{background:#fff;box-shadow:inset 0 0 0 1px #DCD6F6;color:#3B2BB0}
+main .seg button.on,.prac .ptabs button.on,.lich .lseg button.on,.gtabs button.on{background:#fff;color:#3B2BB0;box-shadow:0 2px 8px rgba(64,48,160,.18)}
+.prac .seg.one button.on,.sects button.on{background:linear-gradient(135deg,#6D55F0,#4B36CC);color:#fff}
+.card .chead h2{color:#2A2163}
+#shtitle{color:#231B5C}
+#shnav{background:linear-gradient(180deg,#221B4D,#14102E)}
+#shnav button.on{background:linear-gradient(135deg,#6D55F0,#4B36CC);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#shnav.open .x{background:#221B4D}
+.plrow,.grow,.strow{transition:background .15s,transform .15s}
+.home .hero{background:linear-gradient(135deg,#3A2A9E,#5B45E0 55%,#8E5BE8)}
+.home .quick button{padding:9px 2px;border-radius:14px}
+.home .quick button:nth-child(1){background:linear-gradient(150deg,#fff,#ECE9FF)}
+.home .quick button:nth-child(2){background:linear-gradient(150deg,#fff,#FFEFD2)}
+.home .quick button:nth-child(3){background:linear-gradient(150deg,#fff,#DDF3FF)}
+.home .quick button:nth-child(4){background:linear-gradient(150deg,#fff,#FFE5EF)}
+
+/* Play: four picture cards */
+.play .pmenu{display:grid;grid-template-columns:1fr;gap:12px}
+.play .pmenu>.btn{grid-column:1/-1;min-height:40px!important}
+.play .pmode{position:relative;overflow:hidden;height:auto;min-height:118px;display:flex;align-items:center;gap:16px;padding:16px 18px;border:0;border-radius:20px;color:#fff;text-align:left;box-shadow:0 10px 24px rgba(40,28,100,.24);transition:transform .15s,box-shadow .15s}
+.play .pmode:hover{transform:translateY(-3px);filter:none;box-shadow:0 16px 32px rgba(40,28,100,.32)}
+.play .pmode:active{transform:scale(.98)}
+.play .pmode::after{position:absolute;right:-6px;bottom:-26px;font:130px/1 serif;color:rgba(255,255,255,.16);pointer-events:none}
+.play .pmode:nth-of-type(1){background:linear-gradient(130deg,#6D55F0,#3A27B8)}.play .pmode:nth-of-type(1)::after{content:"♞"}
+.play .pmode:nth-of-type(2){background:linear-gradient(130deg,#12A5B8,#0B5C86)}.play .pmode:nth-of-type(2)::after{content:"♜"}
+.play .pmode:nth-of-type(3){background:linear-gradient(130deg,#FF8A5B,#D63A6A)}.play .pmode:nth-of-type(3)::after{content:"♛"}
+.play .pmode:nth-of-type(4){background:linear-gradient(130deg,#F2B134,#C46A12)}.play .pmode:nth-of-type(4)::after{content:"♝"}
+.play .pmode .pei{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.2);font-size:30px}
+.play .pmode .pet{display:block;flex:1;white-space:normal;position:relative;z-index:1}
+.play .pmode .pet b{display:block;font:800 19px/1.2 var(--f-display);color:#fff}
+.play .pmode .pet small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.88);white-space:normal}
+.play .pmode>em,.play .pmode .pmarrow{position:relative;z-index:1;color:#fff;font-size:24px}
+@media (min-width:900px){
+  body.shell main>.stack.play:has(>.pmenu){display:block!important;max-width:860px}
+  .play .pmenu{grid-template-columns:1fr 1fr;gap:18px}
+  .play .pmode{min-height:180px;padding:22px}
+  .play .pmode .pet b{font-size:23px}
+  #shnav button:hover:not(.on){background:#2C2460}
+}
+
+/* Learn: the four course sections as colour tiles, their parts as chips; all visible, nothing to scroll sideways */
+.shell .sects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+.shell .sects button{--c1:#6D55F0;--c2:#3A27B8;min-height:46px;padding:6px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:0;border-radius:14px;
+  background:#fff;box-shadow:inset 4px 0 0 var(--c1),0 4px 12px rgba(64,48,160,.10);color:#231B5C;text-align:left;transition:transform .15s}
+.shell .sects button:nth-child(2){--c1:#12A5B8;--c2:#0B5C86}.shell .sects button:nth-child(3){--c1:#FF7A6B;--c2:#C9316C}.shell .sects button:nth-child(4){--c1:#F2A72E;--c2:#C46A12}
+.shell .sects button b{font-size:13.5px;line-height:1.2}.shell .sects button small{font-size:11px;line-height:1.1;color:#736E92}
+.shell .sects button.on{background:linear-gradient(130deg,var(--c1),var(--c2));color:#fff;box-shadow:0 6px 16px rgba(40,28,100,.28)}
+.shell .sects button.on small{color:rgba(255,255,255,.85)}
+.shell .sects button:active,.shell .parts button:active{transform:scale(.97)}
+.shell .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:6px;overflow:visible;background:none;padding:0}
+.shell .parts button{min-width:0;min-height:40px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:#fff;
+  box-shadow:inset 0 0 0 1px #E1DDF2,0 2px 8px rgba(64,48,160,.07);color:#231B5C;text-align:center;white-space:normal;transition:transform .15s}
+.shell .parts button b{font:800 12.5px/1.15 var(--f-display)}.shell .parts button small{font-size:10.5px;line-height:1;color:#736E92;font-weight:700}
+.shell .parts button.on{background:linear-gradient(130deg,#6D55F0,#4B36CC);color:#fff;box-shadow:0 5px 14px rgba(75,54,204,.35)}
+.shell .parts button.on small{color:rgba(255,255,255,.85)}
+.pbanner.c2{background:#E6F4FA}
