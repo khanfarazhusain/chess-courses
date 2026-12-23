@@ -60,3 +60,4 @@ body.shell nav.tabs{display:none}
 }
 /* the app's name is for Home only */
 @media (min-width:900px){body:not([data-page=home]) #shnav::before{display:none}}
+@media (min-width:900px){body.shell[data-page=learn] main>.stack:has(>.pmap)>.pmap{max-width:600px;justify-self:center}}

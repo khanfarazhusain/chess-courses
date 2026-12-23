@@ -121,19 +121,19 @@ function vHome() {
 
 /* ================= LEARN: see learn.js (course, study, examples, revision). The level path is drawn here. ================= */
 function pathHTML(groups, stars, curIdx, allOpen) {
-  let y = 20, k = 0, nodes = [], h = ''; const ROW = 124, BAN = 84;
+  let y = 10, k = 0, nodes = [], h = ''; const ROW = 96, BAN = 50;
   groups.forEach((g, gi) => {
-    if (gi) y += 26;
+    if (gi) y += 10;
     h += `<div class="pbanner ${g.cls || ''}" style="top:${y}px"><span>${g.ic}</span><div><b>${esc(g.title)}</b><small>${esc(g.sub || '')}</small></div></div>`; y += BAN;
     g.levels.forEach(l => {
       const x = 50 + 27 * Math.sin(k * 1.05), s = stars(l.id), state = s ? 'done' : k === curIdx ? 'cur' : (k < curIdx || allOpen) ? 'open' : 'lock';
-      nodes.push([x, y + 38]);
-      h += `<button class="pnode ${state}" style="left:${x}%;top:${y}px" data-level="${esc(l.id)}"><span class="pcirc">${state === 'done' ? '✓' : state === 'lock' ? `${k + 1}<i class="plk">🔒</i>` : k + 1}</span>${state === 'cur' ? '<span class="pgo">You are here</span>' : ''}<span class="pstars">${[1, 2, 3].map(j => `<i class="${j <= s ? 'on' : ''}">★</i>`).join('')}</span><span class="plab">${esc(l.title)}</span></button>`;
+      nodes.push([x, y + 20]);
+      h += `<button class="pnode ${state}" style="left:${x}%;top:${y}px" data-level="${esc(l.id)}"><span class="pcirc">${state === 'done' ? '✓' : state === 'lock' ? `${k + 1}<i class="plk">🔒</i>` : k + 1}</span>${state === 'cur' ? '<span class="pgo">Here</span>' : ''}<span class="pstars">${[1, 2, 3].map(j => `<i class="${j <= s ? 'on' : ''}">★</i>`).join('')}</span><span class="plab">${esc(l.title)}</span></button>`;
       y += ROW; k++;
     });
   });
   const curve = pts => pts.map(([x, yy], i) => { if (!i) return `M${x} ${yy}`; const [px, py] = pts[i - 1], my = (py + yy) / 2; return ` C${px} ${my},${x} ${my},${x} ${yy}`; }).join('');
-  const H = y + 6;
+  const H = y + 4;
   return `<div class="pmap" style="height:${H}px"><svg class="ppath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${curve(nodes)}" class="pbase" vector-effect="non-scaling-stroke"/>${curIdx > 0 ? `<path d="${curve(nodes.slice(0, curIdx + 1))}" class="pdone" vector-effect="non-scaling-stroke"/>` : ''}</svg>${h}</div>`;
 }
 

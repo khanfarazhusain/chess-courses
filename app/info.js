@@ -1,6 +1,6 @@
 /* Explanations stay out of the way: each one becomes a small (i) button beside its heading; tap it to read. */
 (function () {
-  const PICK = 'p.muted, p.sp, p.pnote, p.pwarn, .srow small, .tgl small';
+  const PICK = 'p.muted:not(.lhint), p.sp, p.pnote, p.pwarn, .srow small, .tgl small';
   const SKIP = '.cans, .cdrop, .lp, .walk, .rsay, .qctx, .readbox, .an, .stcard, .lwait, .lcon, #offmsg, [data-noinfo]';
   const BUSY = /loading|thinking|opening the game|could not|no games|nothing is due|no positions|type your/i;
   function fold(el) {
