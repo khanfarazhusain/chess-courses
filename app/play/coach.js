@@ -64,12 +64,13 @@
           if (my !== token || !allowed(ctx)) return;
           back = { uci: q.bestmove, san: q.san };
         }
-        quick = f; data = { r: f, reply: back, quick: true }; render();
+        quick = f; data = { r: f, reply: back, quick: true, first: f.bestmove }; render();
       }
       const r = await Engines.bestMove(S.eng, fen, Object.assign({ lane: 'coach', level: S.level, method: S.method, opening: S.opening, all: true }, history(p)));
       if (my !== token || !allowed(ctx)) return;
       const changed = quick && quick.bestmove !== r.bestmove ? quick.san : null;
-      data = { r, reply: undefined, changed }; render();          // show the move at once; his best reply follows
+      const first = (quick || r).bestmove;
+      data = { r, reply: undefined, changed, first }; render();          // show the move at once; his best reply follows
       let reply = null;
       if (r.bestmove) {
         const c = new Chess(fen), u = r.bestmove;
@@ -79,11 +80,11 @@
           reply = { uci: q.bestmove, san: q.san };
         }
       }
-      data = { r, reply, changed };
+      data = { r, reply, changed, first };
       busy = false;
       memo.set(id, data);
       if (memo.size > 200) memo.delete(memo.keys().next().value);
-    } catch (e) { if (my !== token) return; busy = false; data = { error: String((e && e.message) || e) }; }
+    } catch (e) { if (my !== token) return; busy = false; data = quick ? Object.assign({}, data, { quick: false, reply: data.reply || null }) : { error: String((e && e.message) || e) }; }   // the deep look failed: keep the quick answer
     render();
   }
   async function explain(p) {
@@ -191,7 +192,7 @@
       const l = myPlies(), i = l.indexOf(ply);
       nav = `<div class="cmv"><button class="btn ghost" data-coach="prev" ${i <= 0 ? 'disabled' : ''}>◀</button><span>Your move ${i + 1} of ${l.length}: you played <b>${esc(sanAt(ply, ctx.moves[ply]))}</b></span><button class="btn ghost" data-coach="next" ${i >= l.length - 1 ? 'disabled' : ''}>▶</button></div>`;
     }
-    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${data.quick ? `<p class="muted">⚡ Quick answer${quick ? ' (yellow arrow)' : ''}. Checking deeper…</p>` : data.changed ? `<p class="perr">Deeper look: <b>${esc(data.r.san)}</b> is better than ${esc(data.changed)}.</p>` : ''}${quick ? answer(5) + answer(2) + courseHTML(5) : answer(s.id) + courseHTML(s.id)}</div>`;
+    const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${data.quick ? `<p class="muted">⚡ Quick answer (yellow arrow). Checking deeper…</p>` : data.changed ? `<p class="perr">Deeper look: <b>${esc(data.r.san)}</b> is better than ${esc(data.changed)}.</p>` : ''}${quick ? answer(5) + answer(2) + courseHTML(5) : answer(s.id) + courseHTML(s.id)}</div>`;
     const mark = s.id === 3 ? `<button class="btn ${marking ? 'main' : 'ghost'}" data-coach="mark">${marking ? 'Done marking' : 'Mark my moves'}</button>` : '';
     const calcBtn = canShowCalc() && s.id >= 3 ? '<button class="btn ghost" data-coach="calc">▶ Show the calculation</button><p class="small" id="calcout"></p>' : '';
     if (quick) return `${calcBtn}${verdictHTML()}${nav}${ans}`;
@@ -254,18 +255,19 @@
     const ar = [], sq = [];
     const add = (u, k) => ar.push([u.slice(0, 2), u.slice(2, 4), k]);
     const shown = data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
-    if (shown && speed() === 'quick') {                        // the coach's move straight on the board: yellow = quick look, green = final
-      if (ctx.source !== 'lichess-other' || ctx.over) {       // never against a person while the game runs
-        ((data.r.loop.find(x => x.step === 2) || {}).marks || { sq: [] }).sq.forEach(x => sq.push(x));
-        if (data.r.bestmove) add(data.r.bestmove, data.quick ? 'quick' : 'final');
-      }
+    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, green = final
+    if (shown && (ctx.source !== 'lichess-other' || ctx.over)) {   // never against a person while the game runs
+      if (data.first) add(data.first, 'quick');
+      if (!data.quick && data.r.bestmove) add(data.r.bestmove, 'final');
+    }
+    if (shown && speed() === 'quick') {
+      ((data.r.loop.find(x => x.step === 2) || {}).marks || { sq: [] }).sq.forEach(x => sq.push(x));
     } else if (shown) {
       const s = steps()[step], r = data.r, m = n => (r.loop.find(x => x.step === n) || {}).marks || { sq: [], ar: [] };
       if (s.id === 1 && ply > 0) { add(ctx.moves[ply - 1], 'his'); m(1).ar.forEach(a => ar.push([a[0], a[1], 'warn'])); }
       if (s.id === 2) m(2).sq.forEach(x => sq.push(x));
-      if (s.id === 3) r.candidates.filter(c => !c.out).slice(0, 3).forEach(c => add(c.uci, 'mine'));
-      if (s.id === 4 && data.reply) { add(r.bestmove, 'mine'); add(data.reply.uci, 'his'); }
-      if (s.id === 5) add(r.bestmove, 'mine');
+      if (s.id === 3) r.candidates.filter(c => !c.out).slice(0, 3).filter(c => c.uci !== r.bestmove).forEach(c => add(c.uci, 'mine'));
+      if (s.id === 4 && data.reply) add(data.reply.uci, 'his');
     }
     picks.forEach(u => add(u, 'pick'));
     let g = '';
