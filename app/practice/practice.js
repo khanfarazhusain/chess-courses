@@ -202,6 +202,7 @@ function vPracticeCourse() {
   let h = `<div class="stack prac">` + tabHero('t-practice', '◎', 'Course practice', 'Practice', 'Exercises from the lessons you have passed');
   if (PX_ERR) { main.innerHTML = h + emptyCard('📡', 'Could not load practice', 'Open the app once with internet so the course can be saved on this phone.') + '</div>'; return; }
   if (!PX || !PT || !IDX) { main.innerHTML = h + `<p class="muted center">Loading…</p></div>`; prLoad().then(() => { if (tab === 'practice') render(); }).catch(() => { if (tab === 'practice') render(); }); return; }
+  if (PV.v === 'rush') return Rush.view();
   if (PV.v === 'run' && RUN) return runView(`<div class="stack prac">`);
   if (PV.v === 'gym') return gymView(h, PV.U);
   if (PV.v === 'lesson') {
@@ -213,6 +214,7 @@ function vPracticeCourse() {
     }
     return lessonView(h, PV.U);
   }
+  h += Rush.card();
   h += mistakeCard();
   const phase = PR.phase || 'basics';
   const D = daily(), nd = D.res.length, nt = D.items.length, ok = D.res.filter(Boolean).length;
@@ -611,6 +613,7 @@ function pzTap(c, s) {
 function practiceClick(e) {
   const a = e.target.closest('[data-pa]'), sq = e.target.closest('[data-sq]');
   const cur = RUN && RUN.cur;
+  if (Rush.click(e)) return true;
   if (sq && PV.v === 'run' && cur && !a) {
     if (cur.t === 'ex' && cur.e.fen && (cur.e.mv || cur.e.kind) && !cur.done) exTap(cur, sq.dataset.sq);
     else if (cur.t === 'pz' && !cur.done) pzTap(cur, sq.dataset.sq);

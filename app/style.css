@@ -506,3 +506,21 @@ ol.ptl li::marker{font-weight:700;color:#3B7A3B}
 .wkcount{font-weight:700;min-width:58px;text-align:center}
 .wktext .pstep{white-space:pre-line}
 .wkwrap:has(.wkmanual){max-width:min(460px,56vh);margin-inline:auto}
+
+/* ---------- one line: rows of tabs, chips and buttons never wrap; a row that is too long scrolls sideways ---------- */
+nav.tabs .wrap{grid-template-columns:repeat(7,minmax(0,1fr))}
+nav.tabs button em{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sects,div.bsets,div.bthemes,.seg.ptc{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.sects>*{flex:1 0 auto;white-space:nowrap}
+div.bsets>*,div.bthemes>*{flex:1 0 76px;white-space:nowrap}
+.seg.ptc>*{flex:1 0 auto;min-width:48px}
+.seg button,.lbtns button,.snav button,.pbtns button{white-space:nowrap}
+.lbtns{display:flex;gap:8px}
+.lbtns>*{flex:1;margin-top:0!important;min-width:0;padding-inline:8px}
+@media (max-width:420px){
+  nav.tabs button em{font-size:9.5px}
+  .seg button{font-size:12px;padding-inline:4px}
+}
+@media (min-width:900px){
+  nav.tabs .wrap{display:flex}
+}
