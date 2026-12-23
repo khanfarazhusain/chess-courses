@@ -201,6 +201,10 @@ Engines.bestMove('adam', fen, {level, moves, fens, trace: true, all: true})
 //             structure, centre, plan, clock}}
 ```
 
+In course mode Adam 2.0 (`engines/adam2/`) also returns `quietTie`: the quiet moves about as good as the one it played,
+as `[{uci, san, v, hints}]` with the played move first, or `null`. The hints are those of lesson M34. Puzzle Lab, the coach
+and the Why card in Play show them.
+
 ## Chess engines (`app/engines/`)
 
 These engines and bots run on the phone, each in its own Web Worker, started only when first asked for a move:

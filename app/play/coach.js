@@ -158,7 +158,8 @@
     if (id === 2) return list(loop(1).filter(x => x.startsWith('THREAT')).concat(loop(2)));
     if (id === 3) {
       const top = r.candidates.filter(c => !c.out).slice(0, 3).map(c => c.san);
-      return `<p>Coach's candidates: <b>${esc(top.join(', '))}</b></p><p>Yours: ${picks.length ? `<b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b>` : 'none marked'}</p>`;
+      const tie = r.quietTie, why = tie ? `<p>🤫 About equal quiet moves (${lessons(['M34']).join('') || 'M34'}):</p><ul>${tie.map((x, i) => `<li><b>${esc(x.san)}</b>: ${x.hints.length ? esc(x.hints.join(', and ')) : i ? 'no hint for it' : 'no hint, but the calculation chose it first'}</li>`).join('')}</ul>` : '';
+      return `${why}<p>Coach's candidates: <b>${esc(top.join(', '))}</b></p><p>Yours: ${picks.length ? `<b>${esc(picks.map(u => sanAt(ply, u)).join(', '))}</b>` : 'none marked'}</p>`;
     }
     if (id === 4) {
       if (data.reply === undefined) return '<p class="muted">Calculating his best reply…</p>';
@@ -169,7 +170,8 @@
     const book = r.reasons.some(x => /^your chosen opening/.test(x));      // a book move is played without being valued
     const word = r.score.cp >= 250 ? 'winning' : r.score.cp >= 60 ? 'better' : r.score.cp > -60 ? 'equal' : r.score.cp > -250 ? 'worse' : 'losing';
     const kept = c.rules.filter(x => x.v > 0), broke = c.rules.filter(x => x.v < 0), rules = a => `<ul>${a.map(ruleHTML).join('')}</ul>`;
-    return `<p class="cbig">Play <b>${esc(r.san)}</b> (${book ? 'opening move' : word})</p>${list(r.reasons.slice(0, 3))}${kept.length ? `<p class="cok">Rules kept</p>${rules(kept)}` : ''}${broke.length ? `<p class="cbad">Rules broken</p>${rules(broke)}` : ''}`;
+    const lk = r.secondLook, look = lk && lk.moves.length ? `<p>🔎 Second look (${lessons(['M158']).join('') || 'M158'}): first <b>${esc(lk.first.san)}</b>, then I calculated all moves again. Best: ${lk.moves.slice(0, 3).map(x => `<b>${esc(x.san)}</b>`).join(', ')}.${lk.changed ? ' So I changed my mind.' : lk.first.uci === r.bestmove ? ' Nothing clearly better, so I kept it.' : ''}</p>` : '';
+    return `<p class="cbig">Play <b>${esc(r.san)}</b> (${book ? 'opening move' : word})</p>${look}${list(r.reasons.filter(x => !look || !/^second look/.test(x)).slice(0, 3))}${kept.length ? `<p class="cok">Rules kept</p>${rules(kept)}` : ''}${broke.length ? `<p class="cbad">Rules broken</p>${rules(broke)}` : ''}`;
   }
   function verdictHTML() {
     if (!verdict || ctx.over) return '';
@@ -203,7 +205,7 @@
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines.adam2.level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Coach level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines.adam2.level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
@@ -341,7 +343,7 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>${openingHTML()}` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>${levelSeg()}<p class="muted small">Higher = the coach calculates deeper and takes longer. You can change it during the game too.</p>${openingHTML()}` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-copen]')) {
       S.opening = e.target.value; save(); reset(); verdict = null;

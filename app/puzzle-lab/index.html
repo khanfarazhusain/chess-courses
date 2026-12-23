@@ -174,9 +174,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const METHOD={
  'G-S-R-A-I-M':[['Guard','What did their move attack or stop guarding? Any mate threat?'],['Strike','Find the targets first, then my checks, captures and threats.'],['Read','Material, kings, centre, weak pawns.'],['Aim','Choose one target.'],['Improve','No real attack? Wake up my least active piece.'],['Move','Check the square and their best reply.']],
  'T-C-P-K-P-M':[['Tactics','Targets first, then checks, promotions and forks.'],['Count','Count pieces: king forward or pieces first?'],['Passers','List every passed pawn.'],['King','Where should both kings go?'],['Pieces','No real attack? Wake up my least active piece.'],['Move','Calculate to the end, then move.']]};
-const CALC=['Candidates: every check, capture, threat and a safe move','For each one, find their best reply','Follow checks and captures until the position is quiet','Say one word: winning, better, equal, worse or losing','Second look (M158): is there a better move, a quiet one too?'];
+const CALC=['Candidates: every check, capture, threat and a safe move','For each one, find their best reply','Follow checks and captures until the position is quiet','Say one word: winning, better, equal, worse or losing','Second look (M158): is there a better move, a quiet one too? Spend most of your time here. A rule only chooses between moves that calculate about equal','Two quiet moves about equal (M34)? Toward the centre, or a piece nearer to their king'];
 function methodHTML(code,on){
-  return `<p><b>How candidates are chosen</b></p><ol class="steps"><li>Targets first: their pieces with equal attackers and defenders (0-0, 1-1, 2-2) and open lines to their king</li><li>All checks</li><li>All captures</li><li>All threats</li><li>A safe quiet move: one that hits two targets or boxes in the king comes first</li><li>Reject moves that get mated or give material away, then compare scores and course rules</li><li>No attack that wins anything (M189)? Move my least active rook, knight or bishop to a better square</li></ol><p><b>Method: Course method${code?' · '+code:''}</b></p><ol class="steps">`+(METHOD[code]||METHOD['G-S-R-A-I-M']).map(x=>`<li class="${on===x[0]?'on':''}"><b>${x[0]}</b>: ${x[1]}</li>`).join('')+`</ol><p><b>How each move is calculated</b></p><ol class="steps">`+CALC.map((x,i)=>`<li class="${on==='calc'&&i<4||on==='Move'&&i===4?'on':''}">${x}</li>`).join('')+'</ol>';
+  return `<p><b>How candidates are chosen</b></p><ol class="steps"><li>Targets first: their pieces with equal attackers and defenders (0-0, 1-1, 2-2) and open lines to their king</li><li>All checks</li><li>All captures</li><li>All threats</li><li>A safe quiet move: one that hits two targets or boxes in the king comes first</li><li>Reject moves that get mated or give material away, then compare scores and course rules</li><li>No attack that wins anything (M189)? Move my least active rook, knight or bishop to a better square</li><li>Two quiet moves about equal (M34)? Take the one toward the centre, then a piece nearer to their king. Both kings castled kingside: a piece nearer to my own king. Kings on opposite sides: a protected square. A step back counts too</li></ol><p><b>Method: Course method${code?' · '+code:''}</b></p><ol class="steps">`+(METHOD[code]||METHOD['G-S-R-A-I-M']).map(x=>`<li class="${on===x[0]?'on':''}"><b>${x[0]}</b>: ${x[1]}</li>`).join('')+`</ol><p><b>How each move is calculated</b></p><ol class="steps">`+CALC.map((x,i)=>`<li class="${on==='calc'&&i<4||on==='Move'&&i>=4?'on':''}">${x}</li>`).join('')+'</ol>';
 }
 function svgLines(list,mine){
   const flip=position(0).turn()==='b',xy=q=>{const f='abcdefgh'.indexOf(q[0]),n=+q[1];return flip?[7-f+.5,n-.5]:[f+.5,8-n+.5]};
@@ -255,6 +255,20 @@ function lazyStep(r){
   return {on:'Improve',title:'💤 Least active piece',items:z?[`My ${z.piece} on ${z.square} is doing nothing in their half.`,names.length?`Safe moves that wake it up: ${names.join(', ')}`:'It has no safe better square right now.','I use this when there is no real attack that wins something.']:['All my rooks, knights and bishops already have a job.'],
     lines:[],sq:z?[[z.square,'target']]:[],ar:z?z.moves.map(u=>[u.slice(0,2),u.slice(2,4),'mine']):[]};
 }
+// M158: most of the thinking time goes here, all moves are calculated once more
+function lookStep(r){
+  const k=r.secondLook;if(!k||!k.moves.length)return null;
+  const others=k.moves.filter(x=>x.uci!==k.first.uci&&x.uci!==r.bestmove).slice(0,2),A=(x,c)=>[x.uci.slice(0,2),x.uci.slice(2,4),c],end={uci:r.bestmove};
+  return {on:'Move',title:'🔎 Second look: is there a better move?',items:[`My first choice: ${k.first.san}${k.first.v==null?' (weaker than the best)':` (${wordOf(k.first.v)})`}`]
+    .concat(k.moves.map((x,i)=>`${i+1}. ${x.san}: ${wordOf(x.v)}, ${!i?'the best of all moves':k.moves[0].v-x.v<=15?'about equal to the best':'a little weaker'}`),k.changed?`I change my mind and play ${r.san}.`:r.bestmove===k.first.uci?'Nothing clearly better. I keep my first choice.':`I play ${r.san}.`,'Most of my time goes here. A rule only chooses between moves that calculate about equal (M158).'),
+    lines:[],ar:others.map(x=>A(x,'safe')).concat(k.first.uci!==r.bestmove?[A(k.first,'threat')]:[],[A(end,'mine')])};
+}
+// M34: quiet moves that calculate about equal, and the hint that chooses between them
+function quietStep(r){
+  const q=r.quietTie;if(!q)return null;
+  return {on:'Move',title:'🤫 Quiet moves about equal: which one?',items:q.map((x,i)=>`${i?'🟡':'✅'} ${x.san}: ${x.hints.length?plain(x.hints.join(', and ')):i?'no hint for it':'no hint, but my calculation chose it first'}`).concat('First I calculate. The hints only choose between moves that are about equal (M34).'),
+    lines:[],ar:q.slice(1).map(x=>[x.uci.slice(0,2),x.uci.slice(2,4),'safe']).concat([[q[0].uci.slice(0,2),q[0].uci.slice(2,4),'mine']])};
+}
 function whyStep(r){
   const c=r.candidates.find(x=>x.uci===r.bestmove),items=c?[`After the best answer my position is “${wordOf(c.calc)}”.`]
     .concat(c.rules.filter(q=>q.v).map(q=>`${q.v>0?'👍 For this move':'⚠ Against it'}: ${plain(q.why)}`)):[];
@@ -304,6 +318,8 @@ function build(r){
     F.push(Object.assign({on:st.k,title:st.k,items:st.found.map(plain),lines:[]},stepMarks(r,st.k)));
     if(st.k==='Strike'||st.k==='Tactics')F.push(targetStep(r),...groupFrames(r),lazyStep(r));
   }
+  const lk=lookStep(r);if(lk)F.push(lk);
+  const tie=quietStep(r);if(tie)F.push(tie);
   F.push(whyStep(r));
   if(cur&&cur.review)F.push(playedStep(r));
   return {F,code};

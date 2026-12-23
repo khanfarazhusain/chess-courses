@@ -3,12 +3,20 @@
 //   for example: node app/engines/adam2/tools/match_adam.js app/engines/adam2 app/engines/adam 200 3 3
 // Each engine runs in its own thread with its own globals, and only one of the two thinks at a time.
 // METHOD=course plays the course method (default: the deep engine method). TSCALE=0.25 gives both sides a quarter of the time.
+// The second one can also be another engine of the app, for example: ... app/engines/adam2 stockfish 200 (see opponents.js).
 // Prints A's wins, draws and losses, the Elo difference with its 95% range, and the average time per move.
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const path = require('path'), fs = require('fs');
+const OPP = require('./opponents.js');
 const CHESS = path.join(__dirname, '../../../practice/chess.js');
 
-if (!isMainThread) {                                                // one engine
+if (!isMainThread && OPP.is(workerData.dir)) {                      // another engine of the app
+  const move = OPP.open(workerData.dir);
+  parentPort.on('message', async q => { const t = Date.now(); parentPort.postMessage({ u: await move(q), ms: Date.now() - t }); });
+} else if (!isMainThread && workerData.dir.includes('search:')) {   // Adam's calculation alone, without the course's rules: search:<dir>
+  const S = require(path.resolve(workerData.dir.split('search:')[1], 'adam-search.js')), ms = 8000 * (+process.env.TSCALE || 1);
+  parentPort.on('message', ({ fen, opts }) => { const t = Date.now(), r = S.analyse(fen, { timeMs: ms, minDepth: 4, gate: 0, history: opts.fens }); parentPort.postMessage({ u: r.best, ms: Date.now() - t, calc: r.value }); });
+} else if (!isMainThread) {                                         // one Adam
   global.window = global; require(CHESS);
   const Adam = require(path.join(workerData.dir, 'adam.js'));
   const S = require(path.join(workerData.dir, 'adam-search.js')), scale = +process.env.TSCALE || 1;
@@ -16,10 +24,10 @@ if (!isMainThread) {                                                // one engin
   parentPort.on('message', ({ fen, opts }) => { const t = Date.now(), r = Adam.think(fen, opts); parentPort.postMessage({ u: r.bestmove, ms: Date.now() - t, calc: r.candidates && r.candidates[0] && r.candidates[0].calc }); });
 } else {
   global.window = global; require(CHESS);
-  const [dirA, dirB, nGames, lvl, nWork] = [path.resolve(process.argv[2]), path.resolve(process.argv[3]), +process.argv[4] || 200, +process.argv[5] || 3, +process.argv[6] || 3];
+  const [dirA, dirB, nGames, lvl, nWork] = [path.resolve(process.argv[2]), OPP.is(process.argv[3]) || process.argv[3].startsWith('search:') ? process.argv[3] : path.resolve(process.argv[3]), +process.argv[4] || 200, +process.argv[5] || 3, +process.argv[6] || 3];
   const openings = JSON.parse(fs.readFileSync(path.join(__dirname, 'match_openings.json'), 'utf8'));
   const tot = { w: 0, d: 0, l: 0, illegal: 0, msA: 0, nA: 0, msB: 0, nB: 0 }, log = [];
-  const first = (+process.env.SHARD || 0) * nGames;                // a match can be split over several machines
+  const first = +process.env.FIRST || (+process.env.SHARD || 0) * nGames;                // a match can be split over several machines
   let next = 0;
   const elo = p => (p <= 0 ? -999 : p >= 1 ? 999 : -400 * Math.log10(1 / p - 1));
   const summary = () => {

@@ -124,12 +124,15 @@
     if (cc && !calcd.slice(0, 3).includes(cc)) walk(cc, 'dc', 'The course\'s move');
     const pk = C.find(c => c.uci === tr.pick) || calcd[0];
     const same = pk && pk.uci === courseUci;
+    // M34: two quiet moves about equal, so the hints choose, not a deeper calculation
+    const quiet = c => c && (c.kind === 'safe' || c.kind === 'quiet');
+    const tieText = !same && quiet(pk) && quiet(cc) && Math.abs(pk.calc - cc.calc) <= 15 ? `\n\nBoth are quiet moves and about equal, so the hints of lesson M34 choose: toward the centre, or a piece nearer to ${hero === 'White' ? 'Black' : 'White'}'s king; with both kings castled kingside, a piece nearer to its own king; with kings on opposite sides, a protected square.` : '';
     steps.push({ g: 'dverdict', h: 'Course way and deep calculation side by side', fen: st0, sq: [],
       ar: [].concat(pk ? [[pk.uci.slice(0, 2), pk.uci.slice(2, 4), 'pick', 'D']] : []).concat(cc && !same ? [[cc.uci.slice(0, 2), cc.uci.slice(2, 4), 'his', 'C']] : []),
       t: (pk ? `Deep calculation picks **${nm(0, pk.san)}**: ${hero} ${vw(pk.calc)}. ` : '') +
         (same ? 'The course plays the same move: the short, forcing calculation found what the deep search found.' :
-          cc ? `The course plays **${nm(0, cc.san)}** — deep search: ${vw(cc.calc)}. Compare the words, not the numbers (U136): when both are the same word, the course's move is just as good and easier to calculate.` : 'The course\'s move was not on the deep list.') +
-        '\n\nThe numbers come from Adam\'s own evaluation, so they can differ from the one-word verdicts of the course way (those come from Stockfish).' });
+          cc ? `The course plays **${nm(0, cc.san)}** — deep search: ${vw(cc.calc)}. Compare the words, not the numbers (U136): when both are the same word, the course's move is just as good and easier to calculate. In your own games do the same after the course way: take a second look at the whole board for a better move (M158).` : 'The course\'s move was not on the deep list.') +
+        tieText + '\n\nThe numbers come from Adam\'s own evaluation, so they can differ from the one-word verdicts of the course way (those come from Stockfish).' });
     return steps;
   }
   function short0(f) { return f.split(' ').slice(0, 2).join(' '); }
