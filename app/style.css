@@ -524,3 +524,15 @@ div.bsets>*,div.bthemes>*{flex:1 0 76px;white-space:nowrap}
 @media (min-width:900px){
   nav.tabs .wrap{display:flex}
 }
+
+/* phone: the bottom menu as low as it can be */
+@media (max-width:899px){
+  :root{--nav-h:42px}
+  nav.tabs{border-radius:12px 12px 0 0}
+  nav.tabs .wrap{padding:2px 4px}
+  nav.tabs button{gap:1px;padding:3px 0 2px;border-radius:10px}
+  nav.tabs button .ti{height:18px;font-size:14px;line-height:1}
+  nav.tabs button svg{width:18px;height:18px}
+  nav.tabs button.on svg{transform:none}
+  nav.tabs button::before{inset:0 2px;border-radius:10px}
+}

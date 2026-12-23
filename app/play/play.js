@@ -398,7 +398,7 @@
     const st = isEng && thinking ? '<span class="pthink">thinking<i>.</i><i>.</i><i>.</i></span>'
       : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s</span>` : '';
     const l = G.clock ? left(color) : null, clk = G.clock ? `<span class="pclk ${turn && G.clock.since != null ? 'run' : ''} ${l < 20000 ? 'low' : ''}" data-clk="${color}">${fmtClock(l)}</span>` : '';
-    return `<div class="pbar ${turn ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b><small>${escp(sub)}</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
+    return `<div class="pbar ${turn ? 'on' : ''}"><i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b> <small>(${escp(sub)})</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
   }
 
   function statusText() {
