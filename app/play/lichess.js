@@ -233,7 +233,7 @@
     if (!coachOn() || !game || !game.full || !game.pos) { if (window.Coach && game) Coach.update(null); return; }
     Coach.controls = null;
     Coach.update({ key: 'lichess:' + game.id, fens: game.pos.fens.slice(), moves: game.pos.moves.slice(), me: myColor(),
-      source: vsComputer() ? 'lichess-ai' : 'lichess-other', over: over(), clock: !!game.full.clock, flip: myColor() === 'b' });
+      source: 'lichess-ai', over: over(), clock: !!game.full.clock, flip: myColor() === 'b' });
   }
   /* ---------- drawing ---------- */
   const STATUS = { mate: 'Checkmate', resign: 'Resigned', stalemate: 'Stalemate', timeout: 'Left the game', draw: 'Draw', outoftime: 'Time out', aborted: 'Aborted', noStart: 'The game did not start' };
