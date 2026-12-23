@@ -17,7 +17,7 @@ body.shell nav.tabs{display:none}
 #shnav .p{flex:1;display:flex;flex-direction:column;align-items:center;padding:2px 0}
 #shnav .x{display:none}
 #shnav.open .x{display:flex;align-items:center;gap:10px;position:absolute;right:6px;width:190px;height:36px;padding:0 12px;background:color-mix(in srgb,var(--p) 23%,#000);font-size:13.5px;bottom:calc(var(--sy) * 36px + 48px);border-radius:0}
-#shnav [data-id=lab]{--sy:4}#shnav [data-id=games]{--sy:3}#shnav [data-id=analyze]{--sy:2}#shnav [data-id=gm]{--sy:1}#shnav [data-id=settings]{--sy:0}
+#shnav [data-id=lab]{--sy:5}#shnav [data-id=games]{--sy:4}#shnav [data-id=analyze]{--sy:3}#shnav [data-id=board]{--sy:2}#shnav [data-id=gm]{--sy:1}#shnav [data-id=settings]{--sy:0}
 #shnav.open [data-id=lab]{border-radius:12px 12px 0 0}#shnav.open [data-id=settings]{border-radius:0 0 12px 12px}
 
 .home .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}

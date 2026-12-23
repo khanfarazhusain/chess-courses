@@ -89,7 +89,7 @@ details.card.fold[open]>summary{margin-bottom:8px}
 .anboard{position:relative;width:100%;max-width:min(560px,calc(100vh - 210px));margin:0 auto}
 .anboard .bwrap{width:100%;max-width:none;margin:0}
 .anboard .bturn{display:none}
-.anarrow{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;pointer-events:none;color:#1E9E5A}
+.anarrow{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;pointer-events:none;color:color-mix(in srgb,#1E9E5A var(--dk),#fff)}
 .anarrow line{stroke:currentColor;stroke-width:.15;opacity:.85}.anarrow path{fill:#1E9E5A}
 .annav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .an .annav .btn{min-height:30px;margin:0}
