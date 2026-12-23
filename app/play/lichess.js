@@ -295,23 +295,38 @@
     </div>`;
   }
   const TCS = ['3+2', '5+0', '10+0', '10+5', '15+10', '30+0', '30+20'];
+  const kind = t => { const [m, i] = t.split('+').map(Number), n = m * 60 + 40 * i; return n < 479 ? 'Blitz' : n < 1499 ? 'Rapid' : 'Classical'; };
+  const WHO = [['seek', '🌍', 'Random player'], ['friend', '🤝', 'A friend'], ['ai', '🤖', 'Lichess computer']];
+  const seg = (items, on, attr) => `<div class="lseg">${items.map(([v, t]) => `<button class="${String(on) === String(v) ? 'on' : ''}" ${attr}="${v}">${t}</button>`).join('')}</div>`;
+  const times2 = () => `<div class="ltcs">${TCS.map(t => `<button class="${CF.tc === t ? 'on' : ''}" data-ltc="${t}"><b>${t}</b><small>${kind(t)}</small></button>`).join('')}</div>`;
+  function ratingsHTML() {
+    const p = (me && me.perfs) || {};
+    return `<div class="lrts">${['blitz', 'rapid', 'classical'].map(k => { const r = p[k]; return `<div><b>${r && r.games ? r.rating + (r.prov ? '?' : '') : '—'}</b><small>${k[0].toUpperCase() + k.slice(1)}</small></div>`; }).join('')}</div>`;
+  }
   function lobbyHTML() {
-    const head = `<div class="chead"><h2>🌐 Lichess online</h2><button class="btn ghost" data-l="back">← Back</button></div>`;
-    if (!token()) return `<div class="stack play"><section class="card">${head}<p>Play real people on Lichess from here.</p><p class="muted small">You type your password only on Lichess's own page. The app keeps the login on this device.</p>
-      <button class="btn main wide" data-l="connect">Connect Lichess</button>${msg ? `<p class="perr">${esc(msg)}</p>` : ''}</section></div>`;
-    if (waiting) return `<div class="stack play"><section class="card">${head}<p><b>${esc(waiting.label)}</b></p>${waiting.url ? `<p class="small">${esc(waiting.url)}</p>` : ''}<button class="btn ghost wide" data-l="cancel">Cancel</button></section></div>`;
-    return `<div class="stack play"><section class="card">${head}
-      <p class="muted small">${me ? 'Connected as <b>' + esc(me.username) + '</b>' : 'Connecting…'} · <button class="btn ghost" data-l="logout">Disconnect</button></p>
-      ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
-      ${ongoing.map(g => `<button class="btn main wide" data-l="resume" data-id="${esc(g.gameId)}">Continue your game against ${esc(g.opponent && g.opponent.username)}</button>`).join('')}
-      ${challenges.map(c => `<p><b>${esc(c.challenger && c.challenger.name)}</b> challenges you (${esc((c.timeControl && c.timeControl.show) || c.speed)}) <button class="btn main" data-l="accept" data-id="${esc(c.id)}">Accept</button> <button class="btn ghost" data-l="decline" data-id="${esc(c.id)}">Decline</button></p>`).join('')}
-      <p class="small"><b>Time</b></p><div class="seg four">${TCS.map(t => `<button class="${CF.tc === t ? 'on' : ''}" data-ltc="${t}">${t}</button>`).join('')}</div>
-      <div class="seg two">${[[false, 'Casual'], [true, 'Rated']].map(([v, t]) => `<button class="${CF.rated === v ? 'on' : ''}" data-lrated="${v}">${t}</button>`).join('')}</div>
-      ${window.Coach ? Coach.switchHTML() : ''}
-      <button class="btn main wide" data-l="seek">Find an opponent</button>
-      <p class="small"><b>Play a friend</b></p><input data-lfriend placeholder="Friend's Lichess username" value="${esc(CF.friend)}" autocomplete="off"><button class="btn ghost wide" data-l="friend">Send challenge</button>
-      <p class="small"><b>Or the Lichess computer</b></p><div class="seg four">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<button class="${CF.ai === n ? 'on' : ''}" data-lai="${n}">${n}</button>`).join('')}</div><button class="btn ghost wide" data-l="ai">Play computer level ${CF.ai}</button>
-    </section></div>`;
+    const head = `<div class="lhead"><button class="btn ghost" data-l="back">‹ Back</button><div><h2>Play online</h2><small>Real games on Lichess</small></div></div>`;
+    const page = body => `<div class="stack play lich">${head}${msg ? `<p class="perr" role="alert">${esc(msg)}</p>` : ''}${body}</div>`;
+    if (!token()) return page(`<section class="card lcon"><div class="lbig">🌐</div><h3>Play real people</h3>
+      <ul><li>Random opponents, casual or rated</li><li>Challenge a friend by username</li><li>Your games are saved for review</li></ul>
+      <button class="btn main wide" data-l="connect">Connect Lichess</button>
+      <p class="muted small">A free Lichess account is needed. You type your password only on Lichess's own page; this device keeps the login.</p></section>`);
+    if (waiting) return page(`<section class="card lwait"><div class="lspin" aria-hidden="true"></div><p><b>${esc(waiting.label)}</b></p>${waiting.url ? `<p class="small muted">Your friend can also open ${esc(waiting.url)}</p>` : ''}<button class="btn ghost wide" data-l="cancel">Cancel</button></section>`);
+    const name = me ? me.username : '';
+    const alerts = ongoing.map(g => `<div class="lich-row"><span><b>Game in progress</b><small>against ${esc(g.opponent && g.opponent.username)}</small></span><button class="btn main" data-l="resume" data-id="${esc(g.gameId)}">Continue</button></div>`).join('')
+      + challenges.map(c => `<div class="lich-row"><span><b>${esc(c.challenger && c.challenger.name)}</b><small>challenges you · ${esc((c.timeControl && c.timeControl.show) || c.speed)}</small></span><button class="btn main" data-l="accept" data-id="${esc(c.id)}">Accept</button><button class="btn ghost" data-l="decline" data-id="${esc(c.id)}">Decline</button></div>`).join('');
+    const who = CF.who || 'seek', blitz = kind(CF.tc) === 'Blitz';
+    const rated = seg([[false, 'Casual'], [true, 'Rated']], CF.rated, 'data-lrated');
+    const go = who === 'seek' ? `${rated}${blitz ? '<p class="muted small">Lichess does not let an app find random opponents for blitz. Choose 10+0 or slower.</p>' : ''}
+        <button class="btn main wide lgo" data-l="seek" ${blitz ? 'disabled' : ''}>Find an opponent · ${CF.tc}</button>`
+      : who === 'friend' ? `${rated}<input data-lfriend aria-label="Friend's Lichess username" placeholder="Friend's Lichess username" value="${esc(CF.friend)}" autocomplete="off">
+        <button class="btn main wide lgo" data-l="friend">Send challenge · ${CF.tc}</button>`
+      : `<p class="small"><b>Level</b></p>${seg([1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, n]), CF.ai, 'data-lai')}<button class="btn main wide lgo" data-l="ai">Play level ${CF.ai} · ${CF.tc}</button>`;
+    return page(`<section class="card lme"><div class="lich-row"><i class="lav">${esc(name.slice(0, 1).toUpperCase() || '…')}</i><span><b>${esc(name || 'Connecting…')}</b><small>${me ? '● Connected to Lichess' : ''}</small></span><button class="btn ghost" data-l="logout">Disconnect</button></div>${ratingsHTML()}</section>
+      ${alerts ? `<section class="card">${alerts}</section>` : ''}
+      <section class="card"><div class="chead"><h2>Opponent</h2></div>
+        <div class="lwho">${WHO.map(([k, ic, t]) => `<button class="${who === k ? 'on' : ''}" data-lwho="${k}"><span>${ic}</span><b>${t}</b></button>`).join('')}</div></section>
+      <section class="card"><div class="chead"><h2>Time</h2></div>${times2()}${go}</section>
+      ${window.Coach ? `<section class="card">${Coach.switchHTML()}</section>` : ''}`);
   }
   function draw() {
     if (!onPage()) return;
@@ -334,6 +349,7 @@
     let b;
     if ((b = e.target.closest('[data-lsq]'))) return tap(b.dataset.lsq);
     if ((b = e.target.closest('[data-lpromo]'))) return send(game.promo.from, game.promo.to, b.dataset.lpromo);
+    if ((b = e.target.closest('[data-lwho]'))) { CF.who = b.dataset.lwho; msg = ''; store(CFK, CF); return draw(); }
     if ((b = e.target.closest('[data-ltc]'))) { CF.tc = b.dataset.ltc; store(CFK, CF); return draw(); }
     if ((b = e.target.closest('[data-lrated]'))) { CF.rated = b.dataset.lrated === 'true'; store(CFK, CF); return draw(); }
     if ((b = e.target.closest('[data-lai]'))) { CF.ai = +b.dataset.lai; store(CFK, CF); return draw(); }
