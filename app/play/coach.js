@@ -196,7 +196,6 @@
       <div class="cbtns">${mark}
         <button class="btn main" data-coach="step" ${step >= list.length - 1 ? 'disabled' : ''}>Next ▶</button></div>${calcBtn}`;
   }
-  const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
   const levelSeg = () => `<div class="cspeed ceng"><span class="small">Coach level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines.adam2.level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
@@ -359,7 +358,7 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>Which coach?</b></p>${engSeg()}<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>${levelSeg()}<p class="muted small">Higher = the coach calculates deeper and takes longer. You can change it during the game too.</p>${openingHTML()}` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<p class="small"><b>How it calculates</b></p>${methodSeg()}<p class="muted small">Course: the course's way of thinking. Strong: deeper calculation.</p>${levelSeg()}<p class="muted small">Higher = the coach calculates deeper and takes longer. You can change it during the game too.</p>${openingHTML()}` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-copen]')) {
       S.opening = e.target.value; save(); reset(); verdict = null;
