@@ -1,6 +1,6 @@
 # What Adam does with every lesson
 
-Built by `tools/build_lessons.py`. 411 lessons are used by name, 40 are not (Adam still calculates the position, but has no check for that lesson).
+Built by `tools/build_lessons.py`. 411 lessons are used by name, 43 are not (Adam still calculates the position, but has no check for that lesson).
 
 | Lesson | Title | What Adam does |
 |---|---|---|
@@ -296,6 +296,9 @@ Built by `tools/build_lessons.py`. 411 lessons are used by name, 40 are not (Ada
 | M26 | Desperado | — not applied by name |
 | M27 | Counter-Threat | — not applied by name |
 | M28 | Trapping a Piece | checks: X1 |
+| M187 | The Noah's Ark Trap | — not applied by name |
+| M188 | Calculate with Arrows | — not applied by name |
+| M189 | Attack First, Then Your Sleeping Piece | — not applied by name |
 | M29 | Undermining | in its move loop |
 | M30 | Annihilation of Defence | — not applied by name |
 | M31 | Back-Rank Weakness and Luft | checks: M8 X1 |

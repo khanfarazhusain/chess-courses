@@ -30,10 +30,10 @@ for pair in MAP.split():
     u, new = pair.split(':'); assert new in titles, new
     m['U%03d' % int(u)] = [new, re.sub(r' \((Opening|Variation|System|Gambit)\)$', '', titles[new])]
 used = set()
-for f in list(ADAM.glob('adam*.js')) + [APP / 'play/play.js', APP / 'play/learn-play.js']:
+for f in list(ADAM.glob('adam*.js')) + [APP / 'play/play.js']:
     if f.name != 'adam-lessons.js': used |= set(re.findall(r'U\d{3}', f.read_text(encoding='utf-8')))
 # rules written for the app course carry its own lesson ids
-for own in ('B13', 'B14', 'B15', 'M146', 'M147', 'M152', 'M159', 'M160', 'M161', 'M183', 'M184', 'M185', 'M186'):
+for own in ('B13', 'B14', 'B15', 'M146', 'M147', 'M152', 'M158', 'M159', 'M160', 'M161', 'M183', 'M184', 'M185', 'M186', 'M189', 'M34'):
     m[own] = [own, titles[own]]
 missing = sorted(used - set(m))
 assert not missing, missing
@@ -41,7 +41,7 @@ assert not missing, missing
 (function (root) {
   const MAP = %s;
   // in already-escaped HTML, turn every code into a link to its lesson
-  const link = h => String(h).replace(/\\b(?:U\\d{3}|M1[4-8]\\d|B1[345])\\b/g, u => MAP[u] ? `<a class="ulink" href="#learn/${MAP[u][0]}" title="${MAP[u][1].replace(/"/g, '&quot;')}">${MAP[u][0]} ${MAP[u][1].replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a>` : u);
+  const link = h => String(h).replace(/\\b(?:U\\d{3}|M1[4-9]\\d|M34|B1[345])\\b/g, u => MAP[u] ? `<a class="ulink" href="#learn/${MAP[u][0]}" title="${MAP[u][1].replace(/"/g, '&quot;')}">${MAP[u][0]} ${MAP[u][1].replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a>` : u);
   root.AdamLessons = { MAP, link };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.AdamLessons;
 })(typeof self !== 'undefined' ? self : this);

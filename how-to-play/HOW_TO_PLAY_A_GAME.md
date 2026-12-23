@@ -77,7 +77,16 @@ Unsure of a word? Every term is defined in [U001](../unified-course/lessons/part
 - Do not panic, calculate ([U117](../unified-course/lessons/part-07/U117-calc-calm.md)). See the whole line in your head, one more move than feels necessary ([U119](../unified-course/lessons/part-07/U119-calc-visualise.md)).
 - Assume his best reply; list all his answers before you calculate one ([U131](../unified-course/lessons/part-07/U131-opp-best.md)).
 - Stop only at a **quiet position**, never at the horizon; then judge it in one word: winning, better, equal, worse. Compare the words, not the moves ([U121](../unified-course/lessons/part-07/U121-calc-when-eval.md), [U136](../unified-course/lessons/part-07/U136-calc-loop.md)).
-- When you see a good move, look for a better one ([U135](../unified-course/lessons/part-07/U135-strong-better.md)). Compare the two and, when you have time, play the better one even if it is only a little better.
+- When you see a good move, look for a better one ([U135](../unified-course/lessons/part-07/U135-strong-better.md)). Compare the two and, when you have time, play the better one even if it is only a little better. Spend most of your thinking time here, not on the first idea. A rule only chooses between moves that calculate about equal (Adam's test games, December 2026; app lesson M158).
+- **Two quiet moves calculate about equal?** Then, and only then, use these hints (app lesson M34), in this order:
+  1. The move that goes toward the centre, above all before both kings have castled.
+  2. The piece move that comes nearer to his king.
+  3. Both kings castled kingside: the piece that comes nearer to your own king.
+  4. Kings castled on opposite sides: the move to a square your own men protect.
+  5. Kings not yet castled: rather a move in your own half than one into his half.
+
+  Kingside or queenside, and pawn or piece, made no difference. Each hint is small: they come from 71,798 fast games Adam played against itself in December 2026.
+- Look at one move **backward** too. In games Adam did not win against stronger engines, the better quiet move was a step back in 87 of 351 cases; Adam stepped back in 53.
 - Calculate in service of your plan: a line that wins nothing for the plan is rejected even if it is forcing ([U133](../unified-course/lessons/part-07/U133-calc-plan.md)).
 
 ### 1.7 Verify before you let go ([U024](../unified-course/lessons/part-03/U024-safety-check.md))

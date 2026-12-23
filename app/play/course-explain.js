@@ -78,7 +78,9 @@ window.CourseExplain = (function () {
      "Check the square: Count attackers and defenders after the move",
      "Imagine their best reply: Checks and captures first, then their best quiet move",
      "Judge after the line: Material with the take-back, king safety, activity",
-     "when you see a good move, look for a better one: Run step 2 once more, and play the better one even if it is only a little better"
+     "when you see a good move, look for a better one: Run step 2 once more, and play the better one even if it is only a little better",
+     "Spend most of the time on a second look for a better move; a rule only chooses between about equal moves (M158)",
+     "Two quiet moves about equal: toward the centre, or a piece nearer to their king (M34)"
     ]
    }
   ]
@@ -238,6 +240,7 @@ window.CourseExplain = (function () {
     .replace(/\s*\(U\d{3} safe move\)/g, '')
     .replace(/\s*\((?:[OMTESKXJ][1-9]\d?)(?:, [+\-−]?\d+)?\)/g, '')
     .replace(/\bJ1\/J2\b/g, 'the judgement terms')
-    .replace(/\bU\d{3}[a-z]?\b/g, u => (window.AdamLessons && AdamLessons.MAP[u] ? AdamLessons.link(u) : ''));
+    .replace(/\bU\d{3}[a-z]?\b/g, u => (window.AdamLessons && AdamLessons.MAP[u] ? AdamLessons.link(u) : ''))
+    .replace(/(?<![#/>\w])(?:M1[4-9]\d|M34|B1[345])\b(?! [A-Z])/g, u => (window.AdamLessons && AdamLessons.MAP[u] ? AdamLessons.link(u) : u));
   return { ref, of, found, key: (phase, g, san) => { const s = MAP[PHASES[phase] ? phase : 'middlegame'][g]; return s === '*' ? openStep(san) : s; } };
 })();

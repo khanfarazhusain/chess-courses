@@ -324,7 +324,7 @@ function labCard(phase) {
   const all = ownPuzzles().concat(LAB).filter(p => p.phase === ph), own = all.filter(p => p.own).length, done = all.filter(p => (PR.lab || {})[p.id]).length;
   if (!all.length) return '';
   return `<section class="card"><div class="chead"><h2>🧪 Lichess ${ph} puzzles</h2><span>${done}/${all.length} done</span></div>
-    <p class="muted">The same puzzles Adam 2.0 is tested on, quiet-move puzzles included.${own ? ` Your own puzzles here: <b>${own}</b>.` : ''}</p>
+    <p class="muted">The same puzzles Adam 2.0 is tested on, quiet-move puzzles included. Quiet moves about equal? Toward the centre, or a piece nearer to their king (<a href="#learn/M34">M34</a>).${own ? ` Your own puzzles here: <b>${own}</b>.` : ''}</p>
     <button class="btn main" data-pa="lab">Practise</button> <a class="btn ghost" href="puzzle-lab/">Open Puzzle Lab (Adam's answers)</a></section>`;
 }
 function gymCard(phase) {
@@ -473,7 +473,7 @@ function labLink(cur) {
   if (!fen) return '';
   const sol = cur.t === 'pz' ? p.sol : e.mv ? [e.mv[0]] : e.kind === 'move' && e.ans && e.ans[0] ? [e.ans[0]] : [];
   const q = new URLSearchParams({ fen, sol: sol.join(' '), id: cur.t === 'pz' ? p.id : e.id });
-  return `<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="puzzle-lab/#${esc(q.toString())}">🧮 Solve with Adam 2.0</a>`;
+  return `<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="puzzle-lab/#${esc(q.toString())}">🧮 Solve with Adam 2.0</a><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
 }
 
 /* course example */

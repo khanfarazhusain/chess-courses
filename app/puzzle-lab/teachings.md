@@ -14,3 +14,14 @@
 
 ## Teaching Adam has but does not apply
 **Before you recapture, look for a stronger check or threat (M25).**
+
+## Added December 2026: choosing between quiet moves (lesson M34)
+From 71,798 fast games of Adam against itself (tools/quiet_study.js) and 351 quiet mistakes in games against stronger engines.
+Calculate first. When two quiet moves are about equal: toward the centre, then a piece nearer to their king. Both kings castled
+kingside: a piece nearer to your own king. Kings castled on opposite sides: a protected square. A step back is a normal candidate.
+Puzzle Lab shows it as the step "Quiet moves about equal: which one?".
+
+## Added December 2026: first calculate, then the rules (lesson M158)
+Adam played much better when most of its thinking time went to the second look over all moves instead of the first course calculation.
+Spend a short time on the first idea and its safety, most of the time on "is there a better move?". A course rule only chooses
+between moves that calculate about equal.
