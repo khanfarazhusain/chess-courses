@@ -90,41 +90,30 @@ function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good mor
 let openBadge = null;
 function vHome() {
   const st = liveStreak(), L = levelInfo(P.xp), rk = rankOf(P.elo), got = BADGES.filter(b => P.badges[b.id]).length;
-  const date = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
   const t = today(), wk = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i);
     const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     return P.streak.days.includes(k); });
-  let h = `<div class="stack">
-  <section class="hero"><div class="deco" aria-hidden="true"></div>
-    <div class="htop"><span class="ava" aria-hidden="true">♞</span><div>
-      <span class="eyebrow date">${esc(date)}</span><h1>${greeting()} 👋</h1>
-      <span class="rank">${rk[1]} ${esc(rk[2])} · ${fmt(P.elo)}</span></div></div>
-    <p class="sub">Let's sharpen your chess mind today.</p>
+  let h = `<div class="stack home">
+  <section class="hero">
+    <div class="htop"><span class="ava" aria-hidden="true">♞</span><div><h1>${greeting()} 👋</h1><span class="rank">${rk[1]} ${esc(rk[2])}</span></div></div>
     <div class="stats">
-      <div class="stat"><b>🔥 ${st}</b><small>day streak</small></div>
+      <div class="stat"><b>🔥 ${st}</b><small>streak · best ${P.streak.best}</small></div>
       <div class="stat"><b>${fmt(P.elo)}</b><small>ELO</small></div>
       <div class="stat"><b>${fmt(P.xp)}</b><small>XP</small></div>
-      <div class="stat"><b>${got}/${BADGES.length}</b><small>badges</small></div>
+      <div class="stat"><b>Lv ${L.lv}</b><small>${L.into}/${L.need}</small></div>
     </div>
-    <div class="xpbox"><div class="row">Lv ${L.lv}<span>${L.into} / ${L.need} XP</span></div>
-      <div class="bar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.into}"><i style="width:${Math.round(100 * L.into / L.need)}%"></i></div>
-      <small>${L.need - L.into} XP to reach level ${L.lv + 1}</small></div>
+    <div class="bar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.into}"><i style="width:${Math.round(100 * L.into / L.need)}%"></i></div>
+    <div class="week" aria-label="Last 7 days">${wk.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>
   </section>
 
   ${homeLearnCard()}
 
-  <div class="duo">
-    <section class="mini m-streak"><span class="eyebrow">🔥 Streak</span><b>${st}</b><small>${st === 1 ? 'day' : 'days'} in a row · best ${P.streak.best}</small>
-      <div class="week" aria-label="Last 7 days">${wk.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div></section>
-    <section class="mini m-elo"><span class="eyebrow">📈 ELO</span><b>${fmt(P.elo)}</b><small>${rk[1]} ${esc(rk[2])}</small></section>
-  </div>
-
-  <section class="card"><div class="chead"><h2>🏅 Badges</h2><span>${got} of ${BADGES.length}</span></div>
+  <details class="card fold" ${openBadge ? 'open' : ''}><summary>🏅 Badges <small>${got} of ${BADGES.length}</small></summary>
     <div class="badges">${BADGES.map(b => { const on = !!P.badges[b.id];
       return `<button class="badge ${on ? '' : 'lock'}" data-badge="${b.id}" aria-label="${esc(b.name)}${on ? ', earned' : ', locked'}"><span class="bic">${on ? b.ic : '🔒'}</span><small>${esc(b.name)}</small></button>`; }).join('')}</div>`;
   const ob = BADGES.find(b => b.id === openBadge);
   if (ob) h += `<div class="bdetail"><b>${ob.ic} ${esc(ob.name)}</b>${P.badges[ob.id] ? `Earned on ${esc(P.badges[ob.id])}.` : esc(ob.how)}</div>`;
-  h += `</section></div>`;
+  h += `</details></div>`;
   main.innerHTML = h;
 }
 
@@ -157,15 +146,10 @@ function homeLearnCard() {
 
 /* ================= SETTINGS (Practice is in practice/practice.js, Play is in play/play.js) ================= */
 function vSettings() {
-  const r = S.opt.round || 20, rk = rankOf(P.elo);
+  const r = S.opt.round || 20;
   const head = (ic, t, sub, id, c) => `<div class="sgh" id="${id}"><span class="sgi" style="background:${c}">${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
-  const jumps = [['sg-look', '🎨', 'Look'], ['sg-sound', '🔊', 'Sound'], ['sg-learn', '🎓', 'Learning'], ['sg-off', '📶', 'Offline'], ['sg-data', '💾', 'Backup'], ['sg-eng', '♟', 'Engines']];
   main.innerHTML = `<div class="stack settings">
-  <section class="sprof"><div class="sptop"><span class="spav">♞</span><div class="spnm">
-      <input id="pname" maxlength="24" placeholder="Your name" value="${esc(P.name || '')}" aria-label="Your name" autocomplete="off">
-      <span class="rank">${rk[1]} ${esc(rk[2])} · ~${fmt(P.elo)}</span></div></div>
-    <div class="spbtn"><button data-go="home">📊 My progress</button><button data-go="play">♟ Play a game</button></div></section>
-  <div class="sjump">${jumps.map(([id, ic, t]) => `<button data-jump="${id}">${ic} ${t}</button>`).join('')}</div>
+  <label class="card sname"><span>♞ Name</span><input id="pname" maxlength="24" placeholder="Your name" value="${esc(P.name || '')}" autocomplete="off"></label>
   ${window.Board ? Board.settingsHTML() : ''}
   <section class="sgrp sg-peach">${head('🎓', 'Learning', 'Revision and how lessons unlock', 'sg-learn', '#7E57C2')}
     <div class="srow"><span>🔁 Cards per revision round<small>Smaller rounds fit a busy day; the schedule stays the same.</small></span></div>
@@ -188,6 +172,7 @@ function vSettings() {
   <section class="sgrp sg-danger">${head('⚠️', 'Danger zone', 'This cannot be undone. Save a backup first.', 'sg-reset', '#C0492F')}
     <button class="btn ghost wide" data-set="reset">Reset all progress</button></section>
   <div class="sfoot"><span class="sflogo">♞</span><b>fhk chess trainer</b><small>Progress is saved on this device.</small></div></div>`;
+  main.querySelectorAll('.sgrp').forEach(g => { const t = g.querySelector('.sgh'); if (t) g.classList.toggle('shut', !openSets.has(t.id)); });
   if (window.EngineUI) EngineUI.mount(document.getElementById('engines'));
   document.getElementById('pname').addEventListener('change', e => { P.name = e.target.value.trim().slice(0, 24); save(); });
   document.getElementById('unlockall').addEventListener('change', e => { P.unlockAll = e.target.checked; save(); toast(P.unlockAll ? 'All lessons are open' : 'Lessons open in order again'); });
@@ -197,8 +182,9 @@ function vSettings() {
     localStorage.setItem(KEY, JSON.stringify(j.progress)); localStorage.setItem(SRS_KEY, JSON.stringify(j.srs));
     P = load(); S = loadSrs(); toast('Backup loaded'); render(); }).catch(() => toast('That file is not a Chess Course backup')); });
 }
+const openSets = new Set();                  // settings groups stay shut until tapped
 function settingsClick(e) {
-  const j = e.target.closest('[data-jump]'); if (j) { const el = document.getElementById(j.dataset.jump); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); return true; }
+  const sh = e.target.closest('.sgh'); if (sh) { const g = sh.closest('.sgrp'); openSets[g.classList.toggle('shut') ? 'delete' : 'add'](sh.id); return true; }
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return true; }
   const r = e.target.closest('[data-round]'); if (r) { S.opt.round = +r.dataset.round; saveSrs(); render(); return true; }
   const s = e.target.closest('[data-set]'); if (!s) return false;

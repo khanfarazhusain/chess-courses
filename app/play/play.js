@@ -435,7 +435,7 @@
   }
 
   function humanBtns(over) {
-    return `${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
+    return `${over ? `<button class="btn main" data-pa="analyze">🔍 Analyze</button><button class="btn ghost" data-pa="again">↻ Again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
       : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
          <button class="btn ghost" data-pa="flip">⇅ Flip</button>
          <button class="btn ${sure === 'resign' ? 'danger' : 'ghost'}" data-pa="resign" ${G.moves.length < 1 ? 'disabled' : ''}>${sure === 'resign' ? 'Sure?' : '🏳 Resign'}</button>
@@ -463,7 +463,7 @@
       ${cvc() ? '' : reviewHTML()}
       ${fold('mv', `📝 Moves <small>${Math.ceil(G.moves.length / 2)}</small>`, `<div class="pmoves" id="pmoves">${movesHTML()}</div>
         <button class="btn ghost wide" data-pa="addpz">➕ Add this position to puzzles</button>
-        ${over ? `<button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}`)}
+        ${over ? `<button class="btn main wide" data-pa="analyze">🔍 Analyze with Adam</button><button class="btn ghost wide" data-pa="pgn">Copy PGN</button>` : ''}`)}
     </div>`;
   }
 
@@ -471,7 +471,7 @@
   function cvcBtns(over) {
     const sp = G.speed || 'normal';
     return `<div class="pbtns pcvc">
-      ${over ? `<button class="btn main" data-pa="again">↻ Play again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
+      ${over ? `<button class="btn main" data-pa="analyze">🔍 Analyze</button><button class="btn ghost" data-pa="again">↻ Again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
         : sp === 'next' ? `<button class="btn main" data-pa="step1" ${thinking ? 'disabled' : ''}>${thinking ? 'Thinking…' : 'Next move ▶'}</button>`
         : `<button class="btn ${G.paused ? 'main' : 'ghost'}" data-pa="pause">${G.paused ? '▶ Play' : '⏸ Pause'}</button>
            <button class="btn ghost" data-pa="step1" ${G.paused && !thinking ? '' : 'disabled'}>⏭ One move</button>`}
@@ -578,19 +578,21 @@
   }
   // the Play page first asks which of the three ways to play; only then does it show that way's options
   let section = null;                                   // null = the choice, 'human' or 'cvc'
-  const modeHTML = () => '<button class="btn ghost pmodes" data-pmodesel="">‹ All ways to play</button>';
+  const modeHTML = () => '<button class="btn ghost pmodes" data-pmodesel="" aria-label="All ways to play">← Play</button>';
   function menuHTML() {
-    const card = (attr, ic, title, text) => `<button class="pmode" ${attr}><span class="pei">${ic}</span><span class="pet"><b>${title}</b><small>${text}</small></span><span class="pgo">›</span></button>`;
+    const card = (attr, ic, title, text) => `<button class="pmode" ${attr}><span class="pei">${ic}</span><span class="pet"><b>${title}</b><small>${text}</small></span><span class="pmarrow">›</span></button>`;
     const run = G && !G.result;
     return `<div class="stack play">` + tabHero('t-play', '♚', 'Play a game', 'Play', 'Choose how you want to play') + `
       <div class="pmenu">${run ? '<button class="btn main wide" data-pa="resume">↩ Back to your game</button>' : ''}
         ${card('data-pmodesel="human"', '🙂', 'You vs computer', 'Pick an opponent, strength, colour and clock')}
         ${card('data-pmodesel="cvc"', '🤖', 'Computer vs computer', 'Pick two engines and watch them play')}
         ${card('data-lichess', '🌐', 'Play a real person', 'Play online on Lichess')}
+        ${card('data-pmodesel="games"', '📚', 'My games', 'Played and Lichess games, analyze with Adam')}
       </div></div>`;
   }
   function setupHTML() {
     if (!section) return menuHTML();
+    if (section === 'games') return `<div class="stack play"><div class="phead">${modeHTML()}<h2>My games</h2></div>${window.Games ? Games.html() : ''}</div>`;
     if (section === 'cvc') return setupCvcHTML();
     const id = D.set.eng, e = E(id), inf = cachedInfo || {};
     const rec = D.hist.filter(r => r.eng === id && r.mode !== 'cvc'), w = rec.filter(r => r.score === 1).length, d = rec.filter(r => r.score === 0.5).length;
@@ -636,7 +638,6 @@
       requestAnimationFrame(() => { main.style.minHeight = ''; });
     } else {
       main.innerHTML = setupHTML();
-      if (!section && window.Games) (main.querySelector('.stack') || main).insertAdjacentHTML('beforeend', Games.html());
       if (!cachedInfo) Engines.info().then(i => { cachedInfo = i; if (view === 'setup') draw(); }).catch(() => {});
     }
   }
@@ -694,6 +695,7 @@
     } else if (a === 'retry') { engErr = null; think(); }
     else if (a === 'promo') { const { from, to } = promo; promo = null; play(from + to + el.dataset.p); }
     else if (a === 'promo-x') { promo = null; sel = null; draw(); }
+    else if (a === 'analyze') Analyze.open({ moves: G.moves.slice(), white: pname('w'), black: pname('b'), me: cvc() ? null : G.color });
     else if (a === 'pgn') {
       const t = `[White "${pname('w')}"]\n[Black "${pname('b')}"]\n[Result "${G.result}"]\n\n${pgnOf()} ${G.result}`;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('PGN copied'), () => toast('Could not copy'));
@@ -712,7 +714,7 @@
     const lv = e.target.closest('[data-plevel]'); if (lv) { strengthOf(sd).level = +lv.dataset.plevel; saveP(); draw(); return; }
     const pm = e.target.closest('[data-pmethod]'); if (pm) { strengthOf(sd).method = pm.dataset.pmethod; saveP(); draw(); return; }
     const se = e.target.closest('[data-pseng]'); if (se && sd) { D.set.cvc[sd].eng = se.dataset.pseng; saveP(); draw(); return; }
-    const ms = e.target.closest('[data-pmodesel]'); if (ms) { section = ms.dataset.pmodesel || null; if (section) D.set.mode = section; saveP(); scrollTo(0, 0); draw(); return; }
+    const ms = e.target.closest('[data-pmodesel]'); if (ms) { section = ms.dataset.pmodesel || null; if (section && section !== 'games') D.set.mode = section; saveP(); scrollTo(0, 0); draw(); return; }
     const tcb = e.target.closest('[data-ptc]'); if (tcb) { D.set.tc = tcb.dataset.ptc; saveP(); draw(); return; }
     const sp = e.target.closest('[data-pspeed]'); if (sp) { D.set.speed = sp.dataset.pspeed; if (G && cvc() && view === 'game') { G.speed = D.set.speed; if (G.speed === 'next') { clockStop(); G.paused = true; } else if (G.paused) { G.paused = false; tok++; thinking = false; saveP(); draw(); think(); return; } } saveP(); draw(); return; }
   }

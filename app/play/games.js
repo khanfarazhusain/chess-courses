@@ -1,5 +1,5 @@
 /* Every game played in the app, kept for review with Adam 2.0: against an engine, computer v computer and finished
- * Lichess games. Play page shows them; "Review" opens the game in the Puzzle Lab (puzzle-lab/#game=<id>). */
+ * Lichess games. Play page shows them; a tap opens the game in Adam's analysis (#study/analyze/<id>). */
 (function () {
   const KEY = 'played_games', START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', MAX = 600;
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -59,28 +59,24 @@
   }
 
   /* ---------- the two sections on the Play page ---------- */
-  let tabName = 'all', shownA = 10, shownB = 10;
+  let tabName = 'all', shown = 20;
   const redraw = () => { if (window.Play) Play.redraw(); };
   const day = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); };
-  const row = g => `<div class="phist"><b>${E(g.result === '*' ? '…' : g.result)}</b><span>${E(g.white)} v ${E(g.black)}<small> · ${Math.ceil(g.moves.length / 2)} moves · ${day(g.t)}</small></span><a class="btn ghost" href="puzzle-lab/#game=${encodeURIComponent(g.id)}">🔍 Review</a></div>`;
+  const short = n => String(n || '').replace(/ \(.*/, '');
+  // one row per game; a tap opens it in Adam's analysis
+  const row = g => `<a class="grow" href="#study/analyze/${encodeURIComponent(g.id)}"><b>${E(g.result === '*' ? '…' : g.result === '1/2-1/2' ? '½-½' : g.result)}</b><span>${E(short(g.white))} – ${E(short(g.black))}<small>${Math.ceil(g.moves.length / 2)} moves · ${day(g.t)}</small></span><em>🔍</em></a>`;
   function html() {
-    const L = list(), local = L.filter(g => g.src !== 'lichess'), li = L.filter(g => g.src === 'lichess');
-    const A = local.filter(g => tabName === 'all' || g.src === tabName);
-    const more = (n, total, k) => (total > n ? `<button class="btn ghost wide" data-games="more" data-k="${k}">Show more (${total - n})</button>` : '');
+    const A = list().filter(g => tabName === 'all' || g.src === tabName);
     let name = ''; try { name = localStorage.getItem('lichess_name') || ''; } catch (e) { /* none */ }
-    return `<section class="card" id="played"><div class="chead"><h2>🎮 Played games</h2><span>${local.length}</span></div>
-      <div class="seg">${[['all', 'All'], ['engine', 'You v computer'], ['cvc', 'Computer v computer']].map(([k, t]) => `<button class="${tabName === k ? 'on' : ''}" data-games="tab" data-k="${k}">${t}</button>`).join('')}</div>
-      ${A.length ? A.slice(0, shownA).map(row).join('') : '<p class="muted small">No games here yet. Every game you play is saved.</p>'}${more(shownA, A.length, 'a')}</section>
-    <section class="card"><div class="chead"><h2>🌐 Lichess games</h2><span>${li.length}</span></div>
-      <p class="muted small">Games finished in this app are saved by themselves. Older ones: type your username and press Get.</p>
-      <div class="prow"><input data-gname placeholder="Lichess username" value="${E(name)}" autocomplete="off"><button class="btn main" data-games="fetch" ${busy ? 'disabled' : ''}>⬇ Get my games</button></div>
-      ${note ? `<p class="small">${E(note)}</p>` : ''}${li.slice(0, shownB).map(row).join('')}${more(shownB, li.length, 'b')}</section>`;
+    const get = tabName !== 'lichess' ? '' : `<div class="prow"><input data-gname aria-label="Lichess username" placeholder="Lichess username" value="${E(name)}" autocomplete="off"><button class="btn main" data-games="fetch" ${busy ? 'disabled' : ''}>⬇ Get games</button></div>${note ? `<p class="small">${E(note)}</p>` : ''}`;
+    return `<div class="seg gtabs">${[['all', 'All'], ['engine', 'vs Comp'], ['cvc', 'Comp v Comp'], ['lichess', 'Lichess']].map(([k, t]) => `<button class="${tabName === k ? 'on' : ''}" data-games="tab" data-k="${k}">${t}</button>`).join('')}</div>
+      ${get}<section class="card glist">${A.length ? A.slice(0, shown).map(row).join('') : `<p class="muted small">${tabName === 'lichess' ? 'Type your Lichess username and press Get games.' : 'No games here yet. Every game you play is saved.'}</p>`}${A.length > shown ? `<button class="btn ghost wide" data-games="more">Show more (${A.length - shown})</button>` : ''}</section>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-games]'); if (!b) return;
     const a = b.dataset.games, k = b.dataset.k;
-    if (a === 'tab') { tabName = k; shownA = 10; }
-    else if (a === 'more') { if (k === 'a') shownA += 20; else shownB += 20; }
+    if (a === 'tab') { tabName = k; shown = 20; }
+    else if (a === 'more') shown += 30;
     else if (a === 'fetch') return void fetchLichess(document.querySelector('[data-gname]').value.trim());
     redraw();
   });

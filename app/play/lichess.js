@@ -286,7 +286,7 @@
       ${nav}
       ${rematchHTML()}
       <div class="pbtns">${over()
-        ? `<a class="btn ghost" href="${LICHESS}/${esc(game.id)}" target="_blank" rel="noopener">Open on Lichess</a><button class="btn ghost" data-l="lobby">New game</button>`
+        ? `<button class="btn main" data-l="analyze">🔍 Analyze</button><a class="btn ghost" href="${LICHESS}/${esc(game.id)}" target="_blank" rel="noopener">Open on Lichess</a><button class="btn ghost" data-l="lobby">New game</button>`
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
       ${over() && !coachOn() && window.Coach ? Coach.switchHTML() : ''}
       </div>
@@ -361,6 +361,7 @@
     else if (a === 'norematch') cancelRematch();
     else if (a === 'back') { cancelWait(); cancelRematch(); close(); }
     else if (a === 'connect') connect();
+    else if (a === 'analyze' && game && over()) Analyze.open({ moves: game.pos.moves.slice(), white: game.full.white.name || 'Lichess computer', black: game.full.black.name || 'Lichess computer', me: myColor() });
     else if (a === 'logout') { const old = token(); if (events) events.abort(); events = null; me = null; T = {}; store(TOK, null); if (old) fetch(LICHESS + '/api/token', { method: 'DELETE', headers: { Authorization: 'Bearer ' + old } }).catch(() => {}); draw(); }
     else if (a === 'seek') findOpponent();
     else if (a === 'friend') challengeFriend();
