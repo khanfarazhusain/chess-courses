@@ -1,0 +1,62 @@
+/* one top bar, one menu */
+body.shell nav.tabs{display:none}
+.shell .top{height:auto}
+.shell .top .wrap{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:38px;padding-block:4px}
+.shell .top .brand{display:none}
+#shtitle{flex:1;min-width:0;margin:0;font:800 16px/28px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shback{flex:none;width:30px;height:28px;border:0;border-radius:8px;background:var(--surface);box-shadow:var(--sh);font-size:20px;line-height:1;color:var(--fg);cursor:pointer}
+#shback[hidden]{display:none}
+.shell .thero,.shell .lhead,.shell .phead,.shell .sh-gone,.shell .prac .pltitle{display:none!important}
+.shell main.wrap{padding-top:8px}
+
+#shnav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;padding:3px 6px calc(3px + env(safe-area-inset-bottom,0px));background:#122019}
+#shnav h4{display:none}
+#shnav button{border:0;background:none;color:#9DB3A6;cursor:pointer;font:700 11px var(--f-body);border-radius:9px}
+#shnav button span{font-size:16px;line-height:18px}#shnav button em{font-style:normal}
+#shnav button.on{background:#1F3A2B;color:#7BE0A8}
+#shnav .p{flex:1;display:flex;flex-direction:column;align-items:center;padding:2px 0}
+#shnav .x{display:none}
+#shnav.open .x{display:flex;align-items:center;gap:10px;position:absolute;right:6px;width:190px;height:36px;padding:0 12px;background:#122019;font-size:13.5px;bottom:calc(var(--sy) * 36px + 48px);border-radius:0}
+#shnav [data-id=lab]{--sy:4}#shnav [data-id=games]{--sy:3}#shnav [data-id=analyze]{--sy:2}#shnav [data-id=gm]{--sy:1}#shnav [data-id=settings]{--sy:0}
+#shnav.open [data-id=lab]{border-radius:12px 12px 0 0}#shnav.open [data-id=settings]{border-radius:0 0 12px 12px}
+
+.home .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.home .quick button{border:0;background:var(--surface);box-shadow:var(--sh);border-radius:10px;padding:6px 2px;font:700 12px var(--f-body);color:var(--fg);cursor:pointer;white-space:nowrap}
+.home .quick span{display:block;font-size:18px}
+
+/* ---------- PC: side menu with groups, toolbar, panels ---------- */
+@media (min-width:900px){
+  .shell .top{position:fixed;left:var(--nav-w);right:0;top:0;width:auto;height:44px;padding:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:6}
+  .shell .top .wrap{max-width:none;min-height:43px;padding:0 20px;margin:0;border:0;flex-wrap:nowrap;align-items:center}
+  .shell .top .chip{background:var(--surface2);box-shadow:none;color:var(--fg)}
+  .shell main.wrap{padding:56px 20px 20px;margin-left:var(--nav-w);max-width:none}
+  #shnav{top:0;bottom:0;right:auto;width:var(--nav-w);flex-direction:column;gap:1px;padding:10px 8px;overflow-y:auto}
+  #shnav::before{content:"♞  fhk chess trainer";color:#fff;font:800 14px var(--f-display);padding:2px 8px 8px}
+  #shnav h4{display:block;margin:10px 8px 3px;font:800 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#5F7A6B}
+  #shnav .p,#shnav .x{display:flex;flex:none;flex-direction:row;align-items:center;gap:10px;height:30px;padding:0 10px;font-size:13.5px;text-align:left}
+  #shnav .more{display:none}
+  #shnav button:hover{background:#1A2C22}
+  #shnav [data-id=settings]{margin-top:auto}
+  body.shell main.wrap>.stack{max-width:1180px;margin-inline:auto}
+  body.shell main>.stack.play:not(:has(.pgame)):not(.lich){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;max-width:980px}
+  body.shell main>.stack.play:not(:has(.pgame)):not(.lich)>:is(.gtabs,.glist,.prow,p){grid-column:1/-1}
+  body.shell main>.stack.lich{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;max-width:980px}
+  body.shell main>.stack.lich>:is(.lme,.perr,.lcon,.lwait){grid-column:1/-1}
+  body.shell[data-page=learn] main>.stack:has(>.pmap){display:grid!important;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:8px 16px;align-items:start;align-content:start;max-width:1180px}
+  body.shell[data-page=learn] main>.stack:has(>.pmap)>*{grid-column:1;max-width:none;margin-inline:0}
+  body.shell[data-page=learn] main>.stack:has(>.pmap)>.pmap{grid-column:2;grid-row:1/span 30;width:100%}
+  .home .quick{grid-column:1/-1}
+}
+.play>.card.glist>p.muted.small{display:block!important;padding:8px 0}
+.shell .settings .sgrp{background:var(--surface)!important;box-shadow:var(--sh)}
+.shell .settings .sgi{width:24px;height:24px;font-size:13px}.shell .settings .sgh b{font-size:14px}
+.shell .settings .sgrp{padding:6px 10px}.shell .settings .sgrp.shut>.sgh{margin:0;padding:0;border:0}
+.prac .plist>*,.prac .card{min-width:0}
+@media (min-width:900px){
+  .prac .card .plist{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .shell .top .wrap{flex-direction:row!important}
+  .shell .top #shtitle{display:block;color:var(--fg)}
+  .shell .top .chips{margin:0 0 0 auto;width:auto;flex:none}
+}
+/* the app's name is for Home only */
+@media (min-width:900px){body:not([data-page=home]) #shnav::before{display:none}}

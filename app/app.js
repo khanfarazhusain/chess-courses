@@ -106,6 +106,8 @@ function vHome() {
     <div class="week" aria-label="Last 7 days">${wk.map(x => `<i class="${x ? 'on' : ''}"></i>`).join('')}</div>
   </section>
 
+  <div class="quick"><button data-go="play"><span>♞</span>Play</button><button data-go="practice"><span>⚡</span>Puzzle Rush</button><button data-go="study/analyze/now"><span>🔍</span>Analyze</button><button data-go="learn"><span>🎓</span>Lessons</button></div>
+
   ${homeLearnCard()}
 
   <details class="card fold" ${openBadge ? 'open' : ''}><summary>🏅 Badges <small>${got} of ${BADGES.length}</small></summary>
@@ -227,6 +229,7 @@ function go(h, push = true) {
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-badge]'); if (b) { openBadge = openBadge === b.dataset.badge ? null : b.dataset.badge; render(); return; }
+  const q = tab === 'home' && e.target.closest('.quick [data-go]'); if (q) { go(q.dataset.go); return; }
   if ((tab === 'learn' || tab === 'home') && learnClick(e)) return;
   if (tab === 'study') Study.click(e);
   if (tab === 'settings') settingsClick(e);
