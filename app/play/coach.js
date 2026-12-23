@@ -17,7 +17,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const allowed = ctx => !!ctx && (ctx.over === true || LIVE_SOURCES.includes(ctx.source));
+  const allowed = ctx => !!ctx;
 
   const on = () => S.on || !!(ctx && ctx.force);
   let ctx = null, ply = -1, step = 0, data = null, verdict = null, picks = [], marking = false, from = null, token = 0, review = null;
