@@ -1,0 +1,33 @@
+/* Learn like Adam: the lessons outside the 100 rules. want: how many positions; fit(p, G): is this position good for the lesson. */
+const END = p => p.ph === 'endgame';
+const has = (G, p, step, n) => G.scenes(p, { level: 'beginner' }).filter(s => s.s === step && s.v >= 1.4 && s.k !== 'play').length >= n;
+const six = (n, id, t, intro) => ({ id, part: 'steps', t, step: n, max: 2, want: 9, intro, fit: (p, G) => has(G, p, n - 1, 2) });
+const deep = (G, p, d) => G.scenes(p, { level: 'beginner', depth: d }).filter(s => s.k === 'calc' && s.ask >= d * 2).length >= 2;
+/* his best answer must be clearly the best, or there is nothing to compare */
+const clear = (G, p, c) => { const v = G.answers(p, c).counted.map(x => x.v); return v.length > 2 && v[1] - v[0] >= 60 && Math.abs(v[0]) < 900 && G.answerScenes(p, c).length === 3; };
+const clash = p => { const a = p.cands.find(c => c.u === p.b), b = p.cands.filter(c => c.u !== p.b && c.sum[0] > 0 && c.c != null && c.r.some(x => x[1] > 0)).sort((x, y) => y.sum[0] - x.sum[0])[0]; return a && b && a.c != null && b.sum[0] > a.sum[0] + 4 ? { a, b, gap: a.c - b.c } : null; };
+module.exports = [
+  { id: 'b1', part: 'brain', t: 'One whole move', want: 1, pace: 'full', fit: p => !END(p) && p.label === 'Rule move' && p.cands.length > 5 && p.cands.length < 11 && p.cands.some(c => c.k === 'check'),
+    intro: [['Adam asks the same six questions on every move', ['Guard: what can he do to me? Strike: what can I force? Read: what kind of position is it?', 'Aim: what is my target? Improve: which move helps most? Move: calculate, then play.', 'You will go through one whole move now. Take your time.']]] },
+  { id: 'b2', part: 'brain', t: 'What comes first', want: 6, kind: 'clash', fit: p => { const c = clash(p); return !!c; },
+    intro: [['The order that never changes', ['1. Mate and winning material by force. 2. Not losing something. 3. The calculated count. 4. The rules.', 'A rule chooses only between moves that are safe and about equal. It can never save a bad move.']]] },
+  six(1, 's1', 'Guard', [['Guard: what can he do to me?', ['Look at his last move before you look at yours. What does it attack? What does it leave alone?', 'Then find your men without a guard. That is where his next tactic lands.']]]),
+  six(2, 's2', 'Strike', [['Strike: what can I force?', ['List every check, every capture and every threat. Only list them. Judge them later.', 'Many good moves are missed because nobody looked at them.']]]),
+  six(3, 's3', 'Read', [['Read: what kind of position is it?', ['Count the pieces. Name the phase. Look at the centre and at the weak pawns.', 'This tells you which rules count today.']]]),
+  six(4, 's4', 'Aim', [['Aim: what is my target?', ['A target is something he cannot guard easily: his king, a weak pawn, a loose piece.', 'No target? Then this move improves your position.']]]),
+  six(5, 's5', 'Improve', [['Improve: which move helps most?', ['Find the piece with the fewest squares. Give it a better place.', 'When several moves are safe, Adam adds up the points of his rules.']]]),
+  { id: 's6', part: 'steps', t: 'Move', step: 6, max: 3, want: 8, intro: [['Move: calculate, then play', ['Take each candidate move. Find his best answer. See what changed hands. Say one word: winning, better, equal, worse or losing.', 'Play the move with the best word. If two are equal, the rules choose.']]], fit: p => p.cands.length > 4 },
+  { id: 'c1', part: 'clash', t: 'Tactics beat rules', want: 6, kind: 'clash', rank: -2, intro: [], fit: p => { const c = clash(p); return !!(c && c.b.o); } },
+  { id: 'c2', part: 'clash', t: 'A better count beats a nice rule', want: 8, kind: 'clash', intro: [], fit: p => { const c = clash(p); return !!(c && !c.b.o && c.gap >= 25); } },
+  { id: 'c3', part: 'clash', t: 'About equal: all rules together', want: 6, kind: 'clash', intro: [], fit: p => { const a = p.cands.find(c => c.u === p.b), b = p.cands.filter(c => c.u !== p.b && c.sum[0] > 0 && c.c != null && c.r.some(x => x[1] > 0)).sort((x, y) => y.sum[0] - x.sum[0])[0]; return !!(a && b && !b.o && Math.abs(a.c - b.c) < 25 && a.sum[2] > b.sum[2]); } },
+  { id: 'c4', part: 'clash', t: 'Rules against rules in the endgame', want: 6, kind: 'clash', intro: [], fit: p => END(p) && !!clash(p) },
+  { id: 'k0', part: 'calc', t: 'How to find his best answer', want: 10, kind: 'answer', rank: -1, fit: (p, G) => G.pickCands(p, 6).some(c => clear(G, p, c)),
+    intro: [['Play for him, and play well', ['After my move I turn the board in my head. Now I am him, and I want to hurt me.', 'If I count with a weak answer of his, my whole calculation is wrong.']],
+      ['Four questions, always in this order', ['1. Can he give check? I must answer a check, so it comes first.', '2. What can he take? First the piece I just moved, then everything that lost its guard.', '3. Must he save an attacked man, or can he attack something bigger of mine?', '4. Only then: which quiet move does he want?']],
+      ['Then compare the answers', ['Take each answer one by one. Can I take back? What is left on the board?', 'Give each one a word: winning, better, equal, worse, losing. His best answer is the one with the worst word for me.', 'My move is worth exactly that word. Not the word after the answer I hope for.']]] },
+  { id: 'k1', part: 'calc', t: 'One move deep', want: 7, kind: 'calc', depth: 1, intro: [['One move deep', ['My move, his best answer, stop. If he takes something, look one more time: can I take back?']]], fit: (p, G) => deep(G, p, 1) },
+  { id: 'k2', part: 'calc', t: 'Two moves deep', want: 7, kind: 'calc', depth: 2, intro: [['Two moves deep', ['My move, his best answer, my best move, his best answer.', 'After every move the board is new. Ask the same questions again: checks, captures, threats.']]], fit: (p, G) => deep(G, p, 2) },
+  { id: 'k3', part: 'calc', t: 'Three moves deep', want: 7, kind: 'calc', depth: 3, intro: [['Three moves deep', ['Go on until nothing can be taken any more. Then stop and judge.', 'Most of the time one line is enough. Go deep only where captures and checks go on.']]], fit: (p, G) => deep(G, p, 3) },
+  { id: 'k4', part: 'calc', t: 'In your head', want: 7, kind: 'calc', depth: 2, blind: true, intro: [['In your head', ['Now the pieces do not move. You see the position before the first move all the time.', 'Say every move to yourself: which square is empty now, which square is taken?', 'Tap from and to on the squares as they are in your head.']]], fit: (p, G) => deep(G, p, 2) },
+  { id: 't1', part: 'test', t: 'Final test', want: 12, pace: 'smart', intro: [], fit: p => p.cands.length > 4 },
+];

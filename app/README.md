@@ -111,6 +111,23 @@ The lines are in `learn/train/<ID>.json`, built from the course by `python3 tool
 with `--engine` when a line was changed or added: Stockfish then checks the new moves (`tools/trainer_mistakes.json`), so a move that loses
 is never taught as a good one but asked as "avoid the trap".
 
+## Learn like Adam (`learn/adam-course.js`, route `#learn/adam`)
+
+A course in which the player finds Adam's moves. Every move goes through his six steps: Guard, Strike, Read, Aim, Improve, Move.
+
+- 48 lessons in 7 parts: one whole move, each step alone, the 100 rules (20 lessons, 10 or more boards for each rule), rules that disagree,
+  calculation (how to find his best answer, then 1, 2 and 3 moves deep, then without moving the pieces), 10 grandmaster games, a final test.
+- A whole game against any bot of the Play page, with Adam's questions on every move; today's practice (10 questions on the step missed most);
+  Adam's thoughts on every move of an old game; three levels. Any rule can be tapped for its meaning, a board and its lesson.
+- Practice without end (`#learn/adam/practice`): positions of every recorded game that Adam played (`Games.list()`, his side; in Lichess games
+  the player's side). New games join by themselves, also the games played inside this course. The other source is the grandmaster library.
+- `learn/adam-gen.js` turns an answer of Adam 2.0 into questions. It works on any position, also in a live game, and changes nothing in the engine.
+- Saved in `P.adam` (`lv` level, `pace`, `les` lessons done, `st` right/asked for each step, `miss`, `day`, `game`, `set`, `test`, `prac` practice without end).
+
+The data is in `learn/adam/*.json`, built by `node tools/build_adam_course.js` from `tools/adam_course/`: `rules.js` (the rules in plain words),
+`boards.json` (boards for the rules, checked with Stockfish), `positions.json` (Adam's own answers), `lessons.js`, `games.json`.
+When Adam's method or the course changes, change `rules.js` too, make `positions.json` again with `AdamGen.pack`, and build.
+
 ## Practice tab
 
 Code in `practice/`, loaded after `learn.js` (it reuses `loadLesson`, `passed`, `boardHTML`, ...). Only lessons you have **passed** in Learn (`P.learn[U].pass`) open their practice, so practice grows as lessons are completed.
