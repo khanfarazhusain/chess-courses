@@ -1,0 +1,37 @@
+/* Builds learn/adam/*.json for the course "Learn like Adam". Run: node tools/build_adam_course.js
+   Input (tools/adam_course/):
+     rules.js        the 100 rules in plain words, in 20 lessons
+     boards.json     for each rule real boards: { rule: [{ f, k, u, s, a, w, b, bs, x, n, m }] }, each one checked with Stockfish
+     positions.json  positions of grandmaster games with Adam's own answer (AdamGen.pack), used by the other lessons
+     lessons.js      which positions a lesson needs; games.json: the ten model games
+   Output: course.json (lessons + positions), rules.json, games.json. When Adam's rules or questions change, build the positions again. */
+const fs = require('fs'), path = require('path');
+global.window = global; require('../practice/chess.js');
+const G = require('../learn/adam-gen.js'), { LESSONS, HAND } = require('./adam_course/rules.js'), PLAN = require('./adam_course/lessons.js'), MAP = require('../engines/adam2/adam-lessons.js').MAP, RULES = require('../engines/adam2/adam-rules.js').ALL;
+const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'adam_course', f))), OUT = path.join(__dirname, '..', 'learn', 'adam');
+const write = (f, d) => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, f), JSON.stringify(d)); console.log(f, Math.round(fs.statSync(path.join(OUT, f)).size / 1024) + ' KB'); };
+const legal = (f, u) => new Chess(f).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
+
+/* rules */
+const boards = read('boards.json'), r = {};
+for (const [, , l] of LESSONS) for (const [id, t, w, h] of l) {
+  const rule = RULES.find(x => x.id === id), ids = [];
+  rule.lessons.forEach(c => { const m = MAP[c] || (/^[MBT]\d+$/.test(c) && [c, null]); if (m && !ids.some(x => x[0] === m[0])) ids.push([m[0], m[1] || (Object.values(MAP).find(x => x[0] === m[0]) || [0, 'Lesson ' + m[0]])[1]]); });
+  const hand = HAND[id] ? [{ f: HAND[id][0], k: 'good', u: HAND[id][1], s: legal(HAND[id][0], HAND[id][1]).san, n: HAND[id][2], x: [HAND[id][3], legal(HAND[id][0], HAND[id][3]).san], a: [HAND[id][1]] }] : [];
+  const ex = hand.concat(boards[id] || []).filter((e, i, a) => a.findIndex(y => y.f === e.f) === i);
+  for (const e of ex) { const m = legal(e.f, e.u); if (!m || m.san !== e.s) throw new Error(`${id}: ${e.s} is not legal in ${e.f}`); if (e.b && !legal(e.f, e.b)) throw new Error(`${id}: ${e.b} ${e.f}`); }
+  if (ex.length < 10) console.log(`${id}: only ${ex.length} boards`);
+  r[id] = { t, w, h, l: ids, ex };
+}
+write('rules.json', { lessons: LESSONS.map(([t, phase, l], i) => ({ id: 'r' + (i + 1), t, phase, r: l.map(x => x[0]) })), r });
+
+/* the other lessons: every position is used once, except in the first whole move */
+const all = read('positions.json'), used = new Set(), packs = [], lessons = [];
+for (const L of PLAN.slice().sort((a, b) => (a.rank || 0) - (b.rank || 0))) {
+  const items = [];
+  for (const [i, p] of all.entries()) { if (items.length >= L.want) break; if (used.has(i) || !L.fit(p, G)) continue; used.add(i); items.push(packs.push(p) - 1); }
+  if (items.length < L.want) console.log(`${L.id} ${L.t}: ${items.length} of ${L.want}`);
+  const { fit, want, rank, ...rest } = L; lessons.push(Object.assign(rest, { items }));
+}
+write('course.json', { lessons: PLAN.map(p => lessons.find(l => l.id === p.id)), packs });
+write('games.json', read('games.json'));
