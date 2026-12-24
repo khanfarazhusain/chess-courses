@@ -194,7 +194,7 @@
       say: [['A line does not end at the first man', ['Adam follows every bishop, rook and queen to the edge of the board, right through all men.', 'What stands there is safe today. Tomorrow, when one man moves, it is attacked.']],
         ['Every move changes four things', ['1. What does his piece attack now? 2. What did it leave without a guard? 3. Which line did it open behind it? 4. Which line of mine did it shut?']],
         ['His pawns own squares', ['A square that a pawn of his looks at is closed for my pieces.', 'So I see at once where my knight can go, and where it cannot.']]] },
-    { id: 'tactics2', t: 'Seven more tactics', q: 'No fork, no pin. What else is there?', icon: '🪄',
+    { id: 'tactics2', t: 'More tactics', q: 'No fork, no pin. What else is there?', icon: '🪄',
       say: [['These work with lines and guards', ['1. A guard with two jobs: it can do only one. 2. Cut the line: my man stands between his piece and the thing it guards.', '3. Make room: my own man leaves a square or a line, best with check. 4. X-ray: my piece works through another man.']],
         ['These work with pawns', ['1. Bring the pawn through: a pawn on the seventh rank is worth a piece. 2. Not a queen: sometimes only a knight or a rook wins.', '3. En passant: it opens a line that nobody was looking at.']]] },
     { id: 'opening', t: 'The first ten moves', q: 'I know no opening here. What do I play?', icon: '🚀',
