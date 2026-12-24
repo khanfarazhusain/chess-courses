@@ -11,7 +11,7 @@
   const PACES = [['full', 'Full', 'Every step on every move'], ['smart', 'Smart', 'A few questions, more on a critical move'], ['quick', 'Quick', 'Only what matters most']];
   const COL = { check: '#d62828', capture: '#1a8f3c', threat: '#e07b00', safe: '#1565c0', mine: '#00838f', his: '#555' }, RING = { danger: '#d62828', target: '#1565c0', zone: '#8a3fc2' };
   const DB = {};                                              // loaded files
-  let failed = false, loading = null, R = null, S = null, drag = null, serial = 0, sheet = null, busy = '', err = '', sure = '', form = null, V = null, fold = {};
+  let failed = false, loading = null, R = null, S = null, drag = null, serial = 0, sheet = null, busy = '', err = '', sure = '', form = null, V = null, W = null, fold = {};
 
   /* ---------- saved progress ---------- */
   const st = () => (P.adam = Object.assign({ lv: 'beginner', pace: 'smart', les: {}, st: {}, miss: [], day: null, game: null, set: null, test: 0 }, P.adam));
@@ -28,7 +28,7 @@
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
   function record(s, ok) {                                    // the first answer to a question counts
-    const T = st(), x = T.st[s.step] = T.st[s.step] || [0, 0]; x[0] = +(x[0] * .97 + (ok ? 1 : 0)).toFixed(3); x[1] = +(x[1] * .97 + 1).toFixed(3);
+    if (!s.step) return; const T = st(), x = T.st[s.step] = T.st[s.step] || [0, 0]; x[0] = +(x[0] * .97 + (ok ? 1 : 0)).toFixed(3); x[1] = +(x[1] * .97 + 1).toFixed(3);
     if (['tap', 'pick', 'find', 'calc'].includes(s.k)) {
       const key = s.fen + s.id; T.miss = T.miss.filter(m => m.fen + m.id !== key);
       if (!ok) { T.miss.unshift(Object.assign({}, s, { back: undefined })); T.miss = T.miss.slice(0, 40); }
@@ -77,12 +77,39 @@
     S = { s, g: new Chess(s.fen), sel: null, bad: '', ok: [], no: [], found: [], msg: null, done: false, first: null, ph: 'line', ply: 1, his: [], ar: [], sq: [], last: '', n: ++serial, promo: null };
     S.me = s.side || S.g.turn();
     const p = item().p; if (s.last) S.last = s.last; else if (p && p.last && s.k !== 'calc') S.last = p.last[0] + p.last[1];
-    if (s.k === 'calc') { const m = play(S.g, s.line[0][0]); S.last = m.from + m.to; if (s.blind) S.last = ''; S.slide = !s.blind; }
+    if (s.k === 'calc') { const m = play(S.g, s.line[0][0]); if (s.blind) { S.last = ''; S.ar = [mark(s, 0)]; } else { S.last = m.from + m.to; showMoves(s.fen, [0]); } }
     if (s.open && s.ar) S.ar = s.ar;
-    if (s.k === 'card') { S.done = true; S.ar = s.ar || []; S.sq = s.sq || []; }
+    if (s.k === 'card') { S.done = true; S.ar = s.ar || []; S.sq = s.sq || []; if (s.line) { const x = s.line; W = { own: S, ply: 0, fen: s.fen, me: S.me, frames: [calcFrame(Object.assign({}, x, { fen: s.fen }))], fi: 0, k: 0, run: 0 }; setTimeout(() => { if (W && W.own === S && !W.playing && !W.k) { frame(); paint(); } }, 60); } }
   }
   const good = ok => { if (S.first === null && !R.watch) { S.first = ok; if (S.s.k !== 'play') { R.asked++; if (ok) R.right++; record(S.s, ok); } } };
-  function done() { const s = S.s; S.done = true; S.sel = null; S.bad = ''; if (s.sq) S.sq = s.sq; if (s.ar) S.ar = s.ar; }
+  const mark = (s, i, fade) => [s.line[i][0].slice(0, 2), s.line[i][0].slice(2, 4), i % 2 ? 'his' : s.kind, i + 1, fade];
+  function done() {                                           // after every answer the board shows what the explanation is about
+    const s = S.s, p = item() && item().p; S.done = true; S.sel = null; S.bad = ''; if (s.sq) S.sq = s.sq; if (s.ar) S.ar = s.ar;
+    if (p && s.fen === p.f && !(s.sq || []).length && !(s.ar || []).length && s.k === 'pick') { const q = G.stepQs(p).flatMap(x => x.qs).filter(x => x.ids.includes(s.id)); S.sq = q.flatMap(x => x.sq); S.ar = q.flatMap(x => x.ar); }
+  }
+  /* the questions of a step, each on its own line; a tap shows the answer on the board */
+  const asked = (it, q, n) => it.sc.some((x, i) => (i < n || (i === n && S.done)) && q.ids.some(id => x.id === id || (id === 'calc' && x.k === 'calc')));
+  function stepList(p, step, o = {}) {
+    const all = G.stepQs(p), k = all.findIndex(x => x.step === step), x = all[k]; if (!x) return '';
+    return `<ol class="acqs">${x.qs.map((q, i) => { const st = o.state ? o.state(q) : 'open'; return `<li class="${st}">${st === 'open' || st === 'ok' ? `<button data-ac="q" data-v="${k}-${i}"><b>${esc(q.q)}</b><span>${esc(q.a)}</span></button>` : `<b>${esc(q.q)}</b>`}</li>`; }).join('')}</ol>`;
+  }
+  function stepBox(it, s) {                                   // under a question: where am I in this step?
+    const p = it.p, last = it.sc.map(x => x.step).lastIndexOf(s.step), over = R.n > last || (R.n === last && S.done), n = (G.stepQs(p).find(x => x.step === s.step) || { qs: [] }).qs.length; if (!n || s.k === 'play') return '';
+    const state = q => (asked(it, q, R.n) ? 'ok' : q.ids.some(id => id === s.id || (id === 'calc' && s.k === 'calc')) ? 'now' : over ? 'open' : 'later');
+    return `<details class="acmore" data-fold="qs" ${fold.qs === false ? '' : 'open'}><summary>${s.step}: ${plural(n, 'question')} in this step</summary>${stepList(p, s.step, { state })}${over ? '<p class="acnote">Tap a question to see its answer on the board.</p>' : ''}</details>`;
+  }
+  const allSteps = p => `<details class="acmore" data-fold="all" ${fold.all || (V && !S && fold.all !== false) ? 'open' : ''}><summary>All six steps, question by question</summary>${G.stepQs(p).map((x, i) => `<h4>${i + 1}. ${x.step}: ${esc(G.ASKS[x.step] || '')}</h4>${stepList(p, x.step)}`).join('')}</details>`;
+  const questionFrames = p => G.stepQs(p).flatMap((x, k) => x.qs.map((q, i) => ({ g: x.step, id: `${k}-${i}`, t: q.q, pre: `${x.step}, question ${i + 1} of ${x.qs.length}`, items: [q.a], line: [], sq: q.sq, ar: q.ar })));
+  /* text of a page: numbered points and rows of questions each get a line of their own */
+  function rich(l) {
+    let out = '', open = ''; const shut = () => { if (open) out += `</${open}>`; open = ''; }, li = (tag, t, v) => { if (open !== tag) { shut(); out += `<${tag} class="acul">`; open = tag; } out += `<li${v ? ` value="${v}"` : ''}>${esc(t)}</li>`; };
+    for (const x of [].concat(l)) for (const part of String(x).split(/(?=\b\d\. )/)) {
+      const m = part.match(/^(\d)\. ([\s\S]*)$/); if (m) { li('ol', m[2].trim(), m[1]); continue; }
+      const sent = part.match(/[^.?!]+[.?!]+["”]?\s*/g) || [part]; if (sent.filter(z => /\?["”]?\s*$/.test(z)).length > 1) { sent.forEach(z => li('ul', z.trim())); continue; }
+      shut(); out += `<p>${esc(part.trim())}</p>`;
+    }
+    shut(); return out;
+  }
   function finish() {
     if (R.end) return; R.end = true; S = null;
     if (R.onEnd) R.onEnd();
@@ -91,7 +118,7 @@
 
   /* ---------- answers ---------- */
   function tapSquare(q) {
-    if (!S || S.done || busy || S.demo) return; const s = S.s;
+    if (S && S.nap) { S.hurry = true; S.nap(); return; } if (!S || S.done || busy || S.demo) return; const s = S.s;
     if (s.k === 'tap') {
       if (s.want.includes(q) || (s.also || []).includes(q)) {
         if (!S.ok.includes(q)) S.ok.push(q); S.bad = ''; S.msg = null;
@@ -137,7 +164,16 @@
   function ruleMove(m) {                                      // a rule's board example: play the move the rule asks for
     const s = S.s, u = uciOf(m);
     if (s.acc.includes(u)) { good(true); S.g.move(m.san); S.last = m.from + m.to; S.slide = true; S.n = ++serial; S.msg = null; done(); S.sq = []; redraw(); return; }
+    if (s.quiet) return void quietWrong(m);
     good(false); S.bad = m.to; S.tries = (S.tries || 0) + 1; S.msg = ['bad', `Not ${m.san}.`, S.tries > 1 || level() === 'beginner' ? s.h : 'Read the rule again.']; redraw();
+  }
+
+  async function quietWrong(m) {
+    const s = S.s, u = uciOf(m), me = S; good(false); S.bad = m.to; busy = 'Adam checks your move'; redraw();
+    let a = null; try { a = (await allMoves(S.g.fen())).m[u]; } catch (e) { /* no engine: only the hint */ } busy = ''; if (S !== me) return;
+    const kind = /[+#]/.test(m.san) ? 'It is a check, and here it does not win.' : m.captured ? 'It is a capture, and here it does not win.' : 'It is quiet, but it does not win.', pv = a && a.pv && a.pv[1];
+    if (!pv) { S.msg = ['bad', `Not ${m.san}.`, `${kind} ${s.h}`]; redraw(); return; }
+    await demo([u, pv], g => { const h = g.history(); return [`${h[1]}!`, `${s.quiet === 'force' ? '' : kind + ' '}${level() === 'expert' ? 'Try again.' : s.h}`]; });
   }
 
   /* calculation: his best answer, then mine, as deep as the level says; then what changed hands and one word */
@@ -157,28 +193,123 @@
   }
   const hintOf = s => (level() === 'expert' ? 'Try again.' : S.ply === 1 ? s.h : 'Look for checks and captures first.');
   function calcStep(u, m, want) {
-    const s = S.s; S.msg = u !== want ? ['good', `${m.san} is about as good.`, `Adam’s line goes on with ${s.line[S.ply][1]}.`] : null;
-    const x = play(S.g, want); S.ply++; S.last = s.blind ? '' : x.from + x.to; S.slide = !s.blind; S.n = ++serial;
-    if (S.ply >= s.ask) { for (; S.ply < s.line.length; S.ply++) play(S.g, s.line[S.ply][0]); S.ph = 'gain'; S.no = []; if (S.ply > s.ask) { const h = S.g.history({ verbose: true }).pop(); if (!s.blind) S.last = h.from + h.to; } }
+    const s = S.s, from = S.ply; S.msg = u !== want ? ['good', `${m.san} is about as good.`, `Adam’s line goes on with ${s.line[S.ply][1]}.`] : null;
+    const fen = S.g.fen(); let x = play(S.g, want); S.ply++; S.slide = !s.blind; S.n = ++serial; if (!s.blind) { S.last = x.from + x.to; S.ar = [mark(s, from, 'trail')]; }
+    if (S.ply >= s.ask) {
+      const rest = []; const mid = S.g.fen(); for (; S.ply < s.line.length; S.ply++) { rest.push(S.ply); x = play(S.g, s.line[S.ply][0]); } S.ph = 'gain'; S.no = [];
+      if (rest.length && !s.blind) { S.demo = new Chess(mid); redraw(); const me = S; setTimeout(() => { if (S === me) { S.last = x.from + x.to; showMoves(mid, rest); } }, 500); return; }
+    } else if (u !== want && !s.blind) { S.slide = false; showMoves(fen, [from]); return; }
     redraw();
   }
   /* play some moves on the board, explain, then put the pieces back */
   async function demo(moves, text) {
     const me = S, fen = S.g.fen(), keep = { last: S.last, ar: S.ar, sq: S.sq }; S.demo = new Chess(fen); S.sq = []; S.ar = []; S.sel = null; S.msg = null;
     for (const [i, u] of moves.entries()) {
-      if (S !== me) return; const m = play(S.demo, u); if (!m) break;
-      S.last = m.from + m.to; S.slide = true; S.n = ++serial; if (i === moves.length - 1 || i === 0) S.msg = ['bad', ...(i ? text(S.demo) : [`${m.san}?`, moves.length > 1 ? 'Watch the answer.' : ''])];
+      if (S !== me) return;
+      if (i) { S.ar = [[u.slice(0, 2), u.slice(2, 4), S.demo.turn() === S.me ? 'mine' : 'his', i + 1]]; S.slide = false; redraw(); await wait(700); if (S !== me) return; glide(u, 600); await wait(620); if (S !== me) return; }
+      const m = play(S.demo, u); if (!m) break;
+      S.last = m.from + m.to; S.slide = !i; S.n = ++serial; if (i === moves.length - 1 || i === 0) S.msg = ['bad', ...(i ? text(S.demo) : [`${m.san}?`, moves.length > 1 ? 'Watch the answer.' : ''])];
       redraw(); await wait(1150);
     }
     if (S !== me) return; S.msg = ['bad', ...text(S.demo)]; redraw(); await wait(900);
     if (S !== me) return; S.demoEnd = () => { Object.assign(S, keep, { demo: null, demoEnd: null, slide: false, n: ++serial }); }; redraw();
   }
-  async function replay() {
-    const me = S, s = S.s, fen = s.fen; S.demo = new Chess(fen); S.ar = []; S.sq = []; S.last = ''; S.slide = false; S.n = ++serial; redraw();
-    for (const l of s.line) { await wait(850); if (S !== me || !S.demo) return; const m = play(S.demo, l[0]); S.last = m.from + m.to; S.slide = true; S.n = ++serial; redraw(); }
-    await wait(1200); if (S !== me) return; S.demo = null; lineArrows(); S.n = ++serial; S.slide = false; redraw();
+
+  /* ---------- the calculation, shown the way Puzzle Lab shows it ----------
+     First the arrow with its number, then the piece moves, then the next move. W is the line on the board now:
+     { own: the question (S) or the game (V) it belongs to, frames, fi, k: moves played, playing, end }.
+     A frame: { t, items: a text for every move, after: shown at the end, line: [[uci, san]], kind, ar, sq, fen }. */
+  const KEYS = { check: 'red: a check', capture: 'green: a capture', threat: 'orange: a threat', safe: 'blue: a safe quiet move', mine: 'teal: my move' };
+  const onlyArrows = () => st().view === 'arrows', still = () => Board.get().anim === false || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const walking = own => W && own && W.own === own && (own !== V || W.ply === V.ply) ? W : null;
+  function glide(u, ms) {                                     // the piece on the big board goes to its new square
+    const bd = main.querySelector('.acleft .board'), sq = q => bd && bd.querySelector(`[data-sq="${q}"]`), a = u.slice(0, 2), b = u.slice(2, 4), king = sq(a) && sq(a).querySelector('.p-K'); if (still()) return;
+    const run = (x, y) => { const f = sq(x), t = sq(y), pc = f && f.querySelector('.pc'); if (!pc || !t) return; pc.style.zIndex = 8; pc.animate([{ translate: '0 0' }, { translate: `${t.offsetLeft - f.offsetLeft}px ${t.offsetTop - f.offsetTop}px` }], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }); };
+    run(a, b); if (king && Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) === 2) run((b[0] === 'g' ? 'h' : 'a') + a[1], (b[0] === 'g' ? 'f' : 'd') + a[1]);
   }
-  function lineArrows() { const s = S.s; S.g = new Chess(s.fen); S.last = ''; S.sq = []; S.ar = s.line.slice(0, 6).map((l, i) => [l[0].slice(0, 2), l[0].slice(2, 4), i % 2 ? 'his' : s.kind, i + 1]); }
+  const moveSound = (g, m) => m && Board.moveSound(m, g.in_check());
+  /* inside a question: play these moves of the line; a tap on the board skips the waiting */
+  async function showMoves(fen, l) {
+    const me = S, s = S.s, nap = ms => new Promise(r => { if (me.hurry) return r(); me.nap = r; setTimeout(r, ms); }); S.demo = new Chess(fen); S.sq = []; S.hurry = false; S.slide = false; const last = S.last; S.last = '';
+    for (const i of l) {
+      S.ar = [mark(s, i)]; S.at = i; redraw(); await nap(900); if (S !== me) return;
+      if (!S.hurry) glide(s.line[i][0], 800); await nap(840); if (S !== me) return;
+      const m = play(S.demo, s.line[i][0]); S.last = m.from + m.to; S.ar = [mark(s, i, 'trail')]; moveSound(S.demo, m); redraw(); await nap(i === l[l.length - 1] ? 60 : 500); if (S !== me) return;
+    }
+    S.demo = null; S.nap = null; S.last = last; S.n = ++serial; redraw();
+  }
+  function openWalk(own, fen, me, frames, fi = 0) {
+    W = { own, ply: V && own === V ? V.ply : 0, fen, me, frames, fi, k: 0, run: 0, playing: false, end: false }; frame(); redraw();
+    const b = main.querySelector('.acleft'), top = b && b.getBoundingClientRect().top; if (b && (top < 0 || top > innerHeight / 3)) b.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  function frame() { const w = W, f = w.frames[w.fi]; w.k = 0; w.run++; w.playing = false; w.end = !f.line.length || onlyArrows(); if (!w.end) walkOn(); }
+  const walkGame = (w, k) => { const f = w.frames[w.fi], g = new Chess(f.fen || w.fen); for (let i = 0; i < k; i++) play(g, f.line[i][0]); return g; };
+  function walkBoard(w, still) {
+    const f = w.frames[w.fi], n = f.line.length, k = w.end ? 0 : w.k, g = walkGame(w, k), first = (f.fen || w.fen).split(' ')[1] === w.me ? 0 : 1, prev = k ? f.line[k - 1][0].slice(0, 4) : '';
+    const arrow = (i, fade) => [f.line[i][0].slice(0, 2), f.line[i][0].slice(2, 4), (i + first) % 2 ? 'his' : f.kind, i + 1, fade];
+    return boardHTML(g, w.me === 'b', { last: prev, still, ar: !n ? f.ar || [] : w.end ? f.line.map((x, i) => arrow(i)) : k < n ? [arrow(k)] : [arrow(n - 1, 'trail')], sq: n ? [] : f.sq || [] });
+  }
+  function walkHTML(w) {
+    const f = w.frames[w.fi], n = f.line.length, many = w.frames.length > 1, all = w.end || w.k >= n, on = w.end || !n ? -1 : Math.min(w.k, n - 1), b = (ac, t, off, cls = 'ghost', v = '') => `<button class="btn ${cls}" data-ac="${ac}" data-v="${v}" ${off ? 'disabled' : ''}>${t}</button>`;
+    const key = n ? `${KEYS[f.kind] || KEYS.mine}. Grey: his answers. The numbers show the order.` : [...new Set((f.ar || []).map(a => KEYS[a[2]]).filter(Boolean))].join('. ');
+    return `<div class="acwalk">${many ? `<div class="acwn">${b('wprev', '‹ Back', !w.fi)}${b('wnext', 'Next ›', w.fi >= w.frames.length - 1, 'main')}${b('wskip', 'Next group', !w.frames.slice(w.fi).some(x => x.g !== f.g))}</div>` : ''}<p class="acwt"><b>${esc(f.t)}</b>${many ? `<span>${w.fi + 1} / ${w.frames.length}</span>` : ''}</p>
+      ${n ? `<div class="seg acseg">${[['anim', 'Animation'], ['arrows', 'Arrows only']].map(([k, t]) => `<button class="${(k === 'arrows') === onlyArrows() ? 'on' : ''}" data-ac="wview" data-v="${k}">${t}</button>`).join('')}</div>${onlyArrows() ? '' : `<div class="acwn">${b('wback', '‹ Move', w.end || !w.k)}${b('wplay', w.playing ? 'Pause' : w.end || w.k >= n ? 'Replay' : 'Play')}${b('wfwd', 'Move ›', w.end || w.k >= n)}</div>`}` : ''}
+      ${f.pre ? `<p class="acnote">${esc(f.pre)}</p>` : ''}<ol class="acwl ${n ? '' : 'plain'}">${f.items.map((x, i) => `<li class="${i === on ? 'on' : ''}">${esc(x)}</li>`).join('')}</ol>${(f.after || []).map(x => `<p class="acwa ${all ? '' : 'hide'}">${esc(x)}</p>`).join('')}${f.stamp ? `<p class="${all ? '' : 'hide'}"><span class="acstamp ${f.stamp[0]}">${f.stamp[1]}</span> ${esc(f.stamp[2] || '')}</p>` : ''}
+      ${key ? `<p class="acnote">${cap(key)}</p>` : ''}${w.close === false ? '' : '<button class="aclink" data-ac="wclose">Close the calculation</button>'}</div>`;
+  }
+  function paint() {                                          // only the board and the line change, the page stays where it is
+    const w = W, bd = main.querySelector('.acleft .bwrap'), el = main.querySelector('.acwalk'); if (!here()) return; if (!w || !bd || !el) { redraw(); return; }
+    bd.outerHTML = walkBoard(w, V && w.own === V); el.outerHTML = walkHTML(w);
+  }
+  async function walkOn() {
+    const w = W, run = ++w.run, l = w.frames[w.fi].line, ok = () => W === w && w.run === run && here() && walking(S || V) === w; w.playing = true; w.end = false;
+    while (w.k < l.length) {
+      paint(); await wait(1300); if (!ok()) return;
+      glide(l[w.k][0], 1100); await wait(1150); if (!ok()) return;
+      w.k++; const g = walkGame(w, w.k - 1); moveSound(g, play(g, l[w.k - 1][0])); paint(); await wait(700); if (!ok()) return;
+    }
+    await wait(1500); if (!ok()) return; w.playing = false; w.end = true; paint();   // back to the real position, with every arrow
+  }
+  const jump = k => { W.run++; W.playing = false; W.end = false; W.k = Math.max(0, Math.min(W.frames[W.fi].line.length, k)); paint(); };
+  function walkAct(ac, v) {
+    const w = W; if (!w) return;
+    if (ac === 'wprev' || ac === 'wnext') { w.fi = Math.max(0, Math.min(w.frames.length - 1, w.fi + (ac === 'wnext' ? 1 : -1))); frame(); paint(); }
+    else if (ac === 'wskip') { const g = w.frames[w.fi].g, i = w.frames.findIndex((x, j) => j > w.fi && x.g !== g); if (i > 0) w.fi = i; frame(); paint(); }
+    else if (ac === 'wview') { st().view = v; save(); frame(); paint(); }
+    else if (ac === 'wplay') { if (w.playing) { w.run++; w.playing = false; paint(); } else { if (w.end || w.k >= w.frames[w.fi].line.length) w.k = 0; walkOn(); } }
+    else if (ac === 'wback') jump(w.k - 1); else if (ac === 'wfwd') jump(w.k + 1);
+    else if (ac === 'wclose') { W = null; redraw(); }
+  }
+  /* a line in words, the way I would say it */
+  function tell(fen, line, me) {
+    const g = new Chess(fen); return line.map(([u], i) => { const m = play(g, u), mine = m.color === me, takes = m.captured ? ` and ${mine ? 'take his' : 'takes my'} ${G.NAME[m.captured]}` : '', chk = g.in_checkmate() ? ', checkmate' : g.in_check() ? ', check' : '';
+      return `${mine ? (i > 1 ? 'Then I play' : 'I play') : i === 1 ? 'His best answer is' : 'He plays'} ${m.san}${mine || !m.captured ? takes : `: he takes my ${G.NAME[m.captured]}`}${chk}.`; });
+  }
+  const calcFrame = s => ({ t: `The line of ${s.san}`, items: tell(s.fen, s.line, S.me), after: [`${s.gain}. My position is ${s.word}.`], line: s.line, kind: s.kind });
+  const swapText = (fen, line) => { const g = new Chess(fen); let mate = false; const m = G.material(line.map(([u]) => { const x = play(g, u); if (g.in_checkmate()) mate = true; return [u, x.san, x.captured || '', x.promotion || '']; })); return mate ? 'It ends in checkmate.' : `${G.gainText(m.netGet, m.netGive)}.`; };
+  /* everything Adam calculated on this move: checks, captures, threats, safe moves, one by one, then his choice */
+  function calcFrames(p) {
+    const LS = G.candList(p), whyOn = u => { const x = LS.all.find(y => y.u === u); return x ? x.why : ''; }, out = LS.group('out');
+    const me = p.f.split(' ')[1], F = [], arr = (c, k, fade) => [c.u.slice(0, 2), c.u.slice(2, 4), k, 0, fade], list = p.cands.filter(c => c.c != null && G.isOn(c));
+    const why = { mated: 'He can checkmate me.', unsafe: 'I give material away and get nothing for it.', gate: `It is clearly weaker than ${p.s}.` };
+    F.push({ g: 'list', t: 'My list of moves', items: [`${LS.all.length} moves are legal. ${LS.on.length} go on my list.`, ...G.GROUPS.slice(0, 5).map(([k, n]) => `${n}: ${LS.group(k).map(x => x.s).join(', ') || 'none'}.`), out.length ? `Left out: ${out.length} quiet moves, for example ${out[0].s}: ${out[0].why}.` : 'Nothing is left out.'], line: [], ar: listArrows(LS.on) });
+    [['check', 'Checks', 'can I give a check?'], ['capture', 'Captures', 'what can I take?'], ['threat', 'Threats', 'which quiet move makes a threat?'], ['safe', 'Safe quiet moves', 'which safe move improves my position?']].forEach(([k, name, ask], n) => {
+      const l = list.filter(c => c.k === k).sort((x, y) => (y.u === p.b) - (x.u === p.b) || !!x.o - !!y.o || y.c - x.c), t = `${n + 1}. ${name}: ${ask}`;
+      if (!l.length) { F.push({ g: k, t, items: ['Nothing here. I go to the next group.'], line: [], ar: [] }); return; }
+      F.push({ g: k, t, items: [`I found ${l.length}: ${l.map(c => c.s).join(', ')}.`, 'Now I calculate them one by one.'], line: [], ar: l.map(c => arr(c, k)) });
+      l.forEach((c, i) => { const line = G.lineOf(p, c, 3).all; F.push({ g: k, u: c.u, t: `${name} ${i + 1} of ${l.length}: ${c.s}`, pre: whyOn(c.u) && `On the list: ${whyOn(c.u)}.`, items: tell(p.f, line, me), line, kind: k, after: [swapText(p.f, line)],
+        stamp: c.u === p.b ? ['k', 'Adam plays it', ''] : c.o ? ['', 'Reject', why[c.o] || `My position is only “${G.wordOf(c.c)}”, and there is better.`] : ['k', 'Keep it', `${cap(G.wordOf(c.c))}, but ${p.s} is stronger.`] }); });
+      const no = l.filter(c => c.o), yes = l.filter(c => !c.o); F.push({ g: k, t: `${name}: the result`, items: [`Kept: ${yes.map(c => c.s).join(', ') || 'none'}.`, `Rejected: ${no.map(c => c.s).join(', ') || 'none'}.`, 'Full arrow: kept. Dashed arrow: rejected.'], line: [], ar: no.map(c => arr(c, k, 'off')).concat(yes.map(c => arr(c, k))) });
+    });
+    const a = p.cands.find(c => c.u === p.b), eq = list.filter(c => !c.o && a && c.u !== a.u && c.c >= a.c - 15).slice(0, 3);
+    F.push({ g: 'end', t: `The choice: ${p.s}`, items: [a && a.c != null ? `After his best answer my position is ${G.wordOf(a.c)}.` : `${p.s} comes from the opening lines.`, eq.length ? `About equal: ${eq.map(c => c.s).join(', ')}. Here the rules decide.` : 'No other move calculates as well.', ...(a ? a.r.filter(x => x[1] > 0).slice(0, 2).map(x => `For ${p.s}: ${x[2]}.`) : [])], line: [], ar: eq.map(c => arr(c, 'safe')).concat([[p.b.slice(0, 2), p.b.slice(2, 4), 'mine']]) });
+    return F;
+  }
+  /* one of his answers, from the table */
+  function answerFrame(r, s) {
+    const after = s.k !== 'calc', fen = s.fen, line = r === s.answers[0] && !after ? s.line : after ? [[r[4], r[0]]] : [s.line[0], [r[4], r[0]]];
+    return { t: `If he answers ${r[0]}`, items: tell(fen, line, S.me).map((x, i) => (!after && i === 1 && r !== s.answers[0] ? x.replace('His best answer is', 'He answers') : x)), after: [`${r[0]}: ${r[1]}. ${r[2] ? `Then I am ${r[2].replace(/^I am /, '')}.` : ''}`], line, kind: s.kind && !after ? s.kind : 'mine' };
+  }
 
   /* the move of the position: judged against Adam's own numbers, or quickly calculated when he did not look at it */
   async function playMove(m) {
@@ -208,7 +339,7 @@
     if (s.k === 'tap') S.ok = s.want.slice(); if (s.k === 'find') { S.found = s.m.slice(0, Math.max(s.need, 6)); }
     if (s.k === 'move') { const m = play(S.g, s.acc[0]); S.last = m.from + m.to; S.slide = true; S.n = ++serial; }
     if (s.k === 'play') { const p = item().p, m = play(new Chess(p.f), p.b); S.mine = p.b; S.mineSan = m.san; S.j = { pts: 0, shown: true }; S.first = false; record({ step: 'Move', k: 'play' }, false); play(S.g, p.b); S.last = m.from + m.to; S.slide = true; S.n = ++serial; S.done = true; R.max = (R.max || 0) + 3; if (R.onPlay) R.onPlay(p, p.b, m.san, S.j); redraw(); return; }
-    done(); if (s.k === 'calc') { S.ph = 'end'; S.sq = []; replay(); return; } if (s.k === 'move') S.sq = []; redraw();
+    done(); if (s.k === 'calc') { S.ph = 'end'; S.sq = []; S.g = new Chess(s.fen); S.last = ''; S.ar = []; openWalk(S, s.fen, S.me, [calcFrame(s)]); return; } if (s.k === 'move') S.sq = []; redraw();
   }
 
   /* ---------- the board ---------- */
@@ -216,9 +347,10 @@
   function overlay(ar, sq, flip) {
     if (!ar.length && !sq.length) return '';
     const rings = sq.map(([q, k]) => { const [x, y] = xy(q, flip); return `<circle cx="${x}" cy="${y}" r=".44" fill="none" stroke="${RING[k] || k}" stroke-width=".09"/>`; }).join('');
-    const arrows = ar.filter(a => a[0] && a[1]).map(([a, b, k, n]) => {
-      const [x1, y1] = xy(a, flip), [x2, y2] = xy(b, flip), c = COL[k] || k, t = Math.atan2(y2 - y1, x2 - x1), h = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, mx = x1 + (x2 - x1) * .42, my = y1 + (y2 - y1) * .42;
-      return `<g opacity=".88"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${c}" stroke-width=".13" stroke-linecap="round"/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${c}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".2" fill="${c}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .09}" font-size=".26" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join('');
+    const used = [];
+    const arrows = ar.filter(a => a[0] && a[1]).map(([a, b, k, n, fade]) => {
+      const [x1, y1] = xy(a, flip), [x2, y2] = xy(b, flip), c = COL[k] || k, t = Math.atan2(y2 - y1, x2 - x1), h = d => `${x2 - .42 * Math.cos(t + d)},${y2 - .42 * Math.sin(t + d)}`, [mx, my] = [.42, .56, .28, .68, .14].map(z => [x1 + (x2 - x1) * z, y1 + (y2 - y1) * z]).find((p, i) => i === 4 || used.every(z => Math.hypot(z[0] - p[0], z[1] - p[1]) > .42)); if (n) used.push([mx, my]);
+      return `<g opacity="${fade === 'trail' ? .42 : .88}"><line x1="${x1}" y1="${y1}" x2="${x2 - .25 * Math.cos(t)}" y2="${y2 - .25 * Math.sin(t)}" stroke="${c}" stroke-width=".13" stroke-linecap="round"${fade === 'off' ? ' stroke-dasharray=".22 .2"' : ''}/><polygon points="${x2},${y2} ${h(.5)} ${h(-.5)}" fill="${c}"/>${n ? `<circle cx="${mx}" cy="${my}" r=".2" fill="${c}" stroke="#fff" stroke-width=".04"/><text x="${mx}" y="${my + .09}" font-size=".26" font-weight="700" text-anchor="middle" fill="#fff">${n}</text>` : ''}</g>`; }).join('');
     return `<svg viewBox="0 0 8 8" aria-hidden="true">${rings}${arrows}</svg>`;
   }
   function boardHTML(c, flip, o = {}) {
@@ -232,7 +364,7 @@
     }
     return `<div class="bwrap"><div class="board tap ${o.still ? '' : 'acboard'}" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="ac${o.n}"` : ''}>${out}</div>${overlay(o.ar || [], o.sq || [], flip)}${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${c.turn()} p-${x.toUpperCase()}" data-ac="promo" data-v="${x}" aria-label="${G.NAME[x]}"></button>`).join('')}</div>` : ''}</div>`;
   }
-  const sceneBoard = () => { const s = S.s, blind = s.k === 'calc' && s.blind && !S.demo && !(S.done), c = S.demo || (blind ? new Chess(s.fen) : S.g); return boardHTML(c, S.me === 'b', { last: S.last, slide: S.slide, n: S.n, sel: S.sel, bad: S.bad, ok: S.ok, ar: S.ar, sq: S.sq, promo: S.promo, blind }); };
+  const sceneBoard = () => { if (walking(S)) return walkBoard(W); const s = S.s, blind = s.k === 'calc' && s.blind && !S.demo && !(S.done), c = S.demo || (blind ? new Chess(s.fen) : S.g); return boardHTML(c, S.me === 'b', { last: S.last, slide: S.slide, n: S.n, sel: S.sel, bad: S.bad, ok: S.ok, ar: S.ar, sq: S.sq, promo: S.promo, blind }); };
 
   /* ---------- the panel ---------- */
   const say = m => (m ? `<p class="tmsg ${m[0]}" role="status"><b>${esc(m[1])}</b> ${esc(m[2] || '')}</p>` : '');
@@ -248,7 +380,7 @@
     if (s.k === 'pick') h += options(s.o, s.a, 'opt');
     if (s.k === 'tap' && !D && s.want.length > 1) h += `<p class="acnote">${lv === 'beginner' ? `Found ${S.ok.length} of ${s.want.length}.` : `Found ${S.ok.length}.`}</p>`;
     if (s.k === 'find') h += `<div class="acchips">${S.found.map(x => `<span>${esc(x)}</span>`).join('')}${!D ? (lv === 'beginner' ? '<i>?</i>'.repeat(Math.max(0, s.need - S.found.length)) : '<i>?</i>') : ''}</div>${D ? '' : `<p class="acnote">Tap the piece, then the square. The piece goes back: this is only a list.</p>${lv === 'beginner' ? '' : '<button class="btn ghost" data-ac="all">That is all of them</button>'}`}`;
-    if (s.k === 'calc') h += calcBody(s);
+    if (s.k === 'calc') { if (s.on && S.ph === 'line' && !S.done) h += `<p class="acnote">On my list because ${/^(it|his|he|next|the|Adam)/.test(s.on) ? '' : 'it is '}${esc(s.on.replace(/^the best/, 'it is the best'))}.</p>`; h += calcBody(s); }
     if (s.k === 'move' && !D) h += `<p class="acnote">${esc(s.how)}</p>`;
     if (s.k === 'play') h += D ? afterMove() : '<p class="acnote">No help now. Use what you found.</p>';
     if (lv === 'beginner' && !D && s.h && ['tap', 'pick'].includes(s.k) && !S.msg) h += `<details class="achint"><summary>Hint</summary>${esc(s.h)}</details>`;
@@ -256,32 +388,37 @@
     if (D && s.w) h += `<p class="tmsg good"><b>Adam:</b> ${esc(s.w)}</p>`;
     if (D && s.answers && s.answers.length > 1) h += answersHTML(s.answers, s.id === 'his-best');
     if (D && s.table) h += `<table class="actab"><tr><th>My piece</th><th>Squares</th></tr>${s.table.map((r, i) => `<tr class="${i ? '' : 'me'}"><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+    if (D && s.walk && !walking(S)) h += '<button class="btn ghost wide" data-ac="qwalk">Show the line on the board</button>';
     if (D && s.rules) h += ruleRows(s.rules);
+    if (D && /^find-|^safe-one/.test(s.id) && item().p) h += `<details class="acmore" data-fold="list" ${fold.list ? 'open' : ''}><summary>How Adam makes his whole list</summary>${listHTML(item().p)}</details>`;
     return h;
   }
   /* his answers side by side: Adam counts each one and keeps the worst one for me */
-  const answersHTML = (l, open) => `<details class="acmore" data-fold="ans" ${open || fold.ans ? 'open' : ''}><summary>How Adam compared his answers</summary><table class="actab"><tr><th>His answer</th><th>What it does</th><th>I am</th></tr>${l.map((r, i) => `<tr class="${i ? '' : 'me'}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])} ${esc(r[3])}</td></tr>`).join('')}</table><p class="acnote">The top one hurts me most, so Adam counts with it.</p></details>`;
+  const answersHTML = (l, open) => `<details class="acmore" data-fold="ans" ${open || fold.ans ? 'open' : ''}><summary>How Adam compared his answers</summary><table class="actab"><tr><th>His answer</th><th>What it does</th><th>I am</th></tr>${l.map((r, i) => `<tr class="${i ? '' : 'me'}"><td><button class="acsee" data-ac="answer" data-v="${i}">${esc(r[0])}</button></td><td>${esc(r[1])}</td><td>${esc(r[2])} ${esc(r[3])}</td></tr>`).join('')}</table><p class="acnote">The top one hurts me most, so Adam counts with it. Tap an answer to see it on the board.</p></details>`;
   const fourHTML = s => { const [c, k, m, v] = s.ask4, row = (n, q, a) => `<li><b>${q}</b> ${level() === 'beginner' ? a : ''}</li>`;
     return `<details class="acmore" data-fold="four" ${level() === 'beginner' && fold.four !== false || fold.four ? 'open' : ''}><summary>How to find his best answer</summary><ol class="acfour">${row(1, 'Can he give check?', c ? `Yes, ${c}.` : 'No.')}${row(2, 'What can he take? First the piece I just moved.', k ? `${plural(k, 'capture')}${m ? `, ${m} of them take${m === 1 ? 's' : ''} that piece` : ', none on that piece'}.` : 'Nothing.')}${row(3, 'Must he save an attacked man, or can he threaten something?', v ? 'He has a man to save.' : 'Nothing of his hangs.')}${row(4, 'Compare: which answer is worst for me?', 'Count with that one.')}</ol></details>`; };
   function calcBody(s) {
-    const n = S.ph === 'end' || S.done ? s.line.length : S.ply, chips = s.line.slice(0, n).map((l, i) => `<span class="${i % 2 ? 'his' : ''}">${i % 2 ? '' : `${i / 2 + 1}. `}${esc(l[1])}</span>`).join('') + (S.ph === 'line' && !S.done ? `<span class="${n % 2 ? 'his' : ''}">?</span>` : '');
+    const n = S.ph === 'end' || S.done ? s.line.length : S.demo && S.at != null && !S.demoEnd && S.nap ? S.at + 1 : S.ply, chips = s.line.slice(0, n).map((l, i) => `<span class="${i % 2 ? 'his' : ''}">${i % 2 ? '' : `${i / 2 + 1}. `}${esc(l[1])}</span>`).join('') + (S.ph === 'line' && !S.done ? `<span class="${n % 2 ? 'his' : ''}">?</span>` : '');
     const PH = [['line', s.ask > 2 ? `The line, ${s.ask / 2} moves deep` : 'His best answer'], ['gain', 'What changed hands'], ['word', 'One word']], at = S.done ? 3 : PH.findIndex(x => x[0] === S.ph);
-    let h = `<div class="acph">${PH.map((x, i) => `<span class="${at > i ? 'ok' : at === i ? 'on' : ''}">${x[1]}</span>`).join('')}</div><div class="acline">${chips}</div>`;
+    let h = `<div class="acph">${PH.map((x, i) => `<span class="${at > i ? 'ok' : at === i ? 'on' : ''}">${x[1]}</span>`).join('')}</div>${walking(S) ? '' : `<div class="acline">${chips}</div>`}`;
+    if (S.nap && S.demo) return h + `<p><b>${S.at ? 'The line goes on until it is quiet.' : `I play ${esc(s.line[0][1])}.`}</b> ${S.at ? 'Watch the last moves.' : 'Watch the board: his answer comes next.'}</p>`;
     if (!S.done && S.ph === 'line') h += `<p><b>${n % 2 ? 'Now play for him: his best answer.' : 'Now my best move.'}</b> ${s.blind ? 'The pieces stay where they are. See the moves in your head, then tap from and to.' : ''}${level() === 'beginner' && n === 1 ? ' ' + esc(s.h) : ''}</p>${n === 1 && s.ask4 && level() !== 'expert' ? fourHTML(s) : ''}`;
     if (!S.done && S.ph === 'gain') h += `<p>Compare the start and the end of the line.</p>${options(s.opts, -1, 'gain')}`;
     if (S.ph === 'word' || S.done) { const o = S.me === 'w' ? 'b' : 'w'; h += `<div class="acswap"><div>I take<span>${men(s.get, o)}</span></div><div>He takes<span>${men(s.give, S.me)}</span></div></div>`; }
     if (!S.done && S.ph === 'word') h += `<p>Judge my whole position after this line in one word.</p><div class="topts acw">${G.WORDS.map((w, i) => `<button class="opt ${S.no.includes(i) ? 'wrong' : ''}" data-ac="word" data-v="${i}" ${S.no.includes(i) ? 'disabled' : ''}>${w}</button>`).join('')}</div>`;
-    if (S.done) h += `<p>My position is <b>${s.word}</b>.</p><div class="acrow"><span class="acstamp ${s.keep ? 'k' : ''}">${s.keep ? 'Keep it' : 'Reject'}</span><button class="btn ghost" data-ac="replay" ${S.demo ? 'disabled' : ''}>Play the line again</button></div>`;
+    if (S.done) h += `<p>My position is <b>${s.word}</b>.</p><div class="acrow"><span class="acstamp ${s.keep ? 'k' : ''}">${s.keep ? 'Keep it' : 'Reject'}</span>${walking(S) ? '' : '<button class="btn ghost" data-ac="replay">Show the line on the board</button>'}</div>`;
     return h;
   }
   /* after the move: Adam's move, why, his rules and his numbers */
   function thoughts(p) {
     const a = p.cands.find(c => c.u === p.b), sum = a && a.sum[2] != null ? `<div class="acsum"><span>${a.c}<small>calculation</small></span>${a.sum[0] ? `<span>${a.sum[0] > 0 ? '+' : ''}${a.sum[0]}<small>rules</small></span>` : ''}${a.sum[1] ? `<span>${a.sum[1] > 0 ? '+' : ''}${a.sum[1]}<small>judgment</small></span>` : ''}</div>` : '';
     const look = p.look && p.look.moves.length > 1 ? (() => { const v = p.look.moves.slice(0, 4), lo = Math.min(...v.map(x => x[1])) - 15, hi = Math.max(...v.map(x => x[1])); return `<h4>Second look at the quiet moves</h4><div class="acbars">${v.map(([m, x]) => `<div><span>${esc(m)}</span><u><i style="width:${Math.round(100 * (x - lo) / (hi - lo || 1))}%"></i></u><span>${(x / 100).toFixed(2)}</span></div>`).join('')}</div>`; })() : '';
-    const list = p.cands.filter(c => c.c != null).sort((x, y) => (y.u === p.b) - (x.u === p.b) || !!x.o - !!y.o || y.c - x.c).slice(0, 8);
-    return `<p class="aclabel"><b>${esc(p.label)}.</b> ${esc(G.LABEL[p.label] || '')}</p>
+    const list = p.cands.filter(c => c.c != null && G.isOn(c)).sort((x, y) => (y.u === p.b) - (x.u === p.b) || !!x.o - !!y.o || y.c - x.c).slice(0, 8);
+    const q = play(new Chess(p.f), p.b), thr = a && a.k === 'threat', quiet = G.isQuiet(q) ? `<p class="acnote"><b>${esc(p.s)} is a quiet move.</b> No check, no capture. ${thr ? 'It makes a threat that he must answer.' : 'It improves my position.'}</p>` : '';
+    return `<p class="aclabel"><b>${esc(p.label)}.</b> ${esc(G.LABEL[p.label] || '')}</p>${quiet}
       ${ruleRows(a ? a.r.filter(x => x[1] > 0) : []) || '<p class="acnote">No special rule speaks for it: the calculation decides.</p>'}
-      <details class="acmore" data-fold="num" ${fold.num ? 'open' : ''}><summary>Adam’s numbers and the other moves</summary>${sum}${look}<table class="actab"><tr><th>Move</th><th>His best answer</th><th>Result</th></tr>${list.map(c => `<tr class="${c.u === p.b ? 'me' : ''}"><td>${esc(c.s)}</td><td>${esc(answerSan(p, c))}</td><td>${Math.abs(c.c) > 20000 ? (c.c > 0 ? 'mate' : 'gets mated') : G.wordOf(c.c)}${c.o ? ', rejected' : ''}</td></tr>`).join('')}</table>${p.why.length ? `<p class="acnote">Adam’s own note: ${esc(p.why[0].replace(/\s*\([UM]\d+[^)]*\)/g, ''))}</p>` : ''}</details>`;
+      ${walking(S || V) ? '' : '<button class="btn ghost wide" data-ac="walk">Show Adam’s calculation on the board</button>'}
+      <details class="acmore" data-fold="num" ${fold.num ? 'open' : ''}><summary>Adam’s numbers and the other moves</summary>${sum}${look}<table class="actab"><tr><th>Move</th><th>His best answer</th><th>Result</th></tr>${list.map(c => `<tr class="${c.u === p.b ? 'me' : ''}"><td><button class="acsee" data-ac="walk" data-v="${c.u}">${esc(c.s)}</button></td><td>${esc(answerSan(p, c))}</td><td>${Math.abs(c.c) > 20000 ? (c.c > 0 ? 'mate' : 'gets mated') : G.wordOf(c.c)}${c.o ? ', rejected' : ''}</td></tr>`).join('')}</table>${p.why.length ? `<p class="acnote">Adam’s own note: ${esc(p.why[0].replace(/\s*\([UM]\d+[^)]*\)/g, ''))}</p>` : ''}</details>${listFold(p)}${allSteps(p)}`;
   }
   const answerSan = (p, c) => { if (!c.pv[1]) return '–'; const g = new Chess(p.f); play(g, c.u); const m = play(g, c.pv[1]); return m ? m.san : '–'; };
   function afterMove() {
@@ -302,7 +439,7 @@
     const choose = R.kind === 'game' && s.k === 'play' && S.done && S.j.pts !== 3 && !S.j.shown;
     const next = S.demoEnd ? '<button class="btn main" data-ac="try">Try again</button>' : S.done && !choose ? `<button class="btn main" data-ac="next" ${S.demo ? 'disabled' : ''}>${R.nextText ? R.nextText() : at === total ? 'Finish' : 'Next'}</button>` : !S.done ? `<button class="btn ghost" data-ac="show" ${busy || S.demo ? 'disabled' : ''}>Show me</button>` : '';
     main.innerHTML = page(R.title, R.back, `${rail}<div class="acgrid"><div class="acleft">${sceneBoard()}<p class="acturn"><span>I am ${sideName(S.me)}</span><span>${it.head ? esc(it.head) : ''}</span></p></div>
-      <section class="card acpanel" aria-live="polite"><p class="actop"><span>${s.step ? `${s.step}: ${esc(G.ASKS[s.step] || '')}` : esc(s.top || '')}</span><span>${R.kind === 'game' || R.kind === 'guess' ? `${R.n + 1} / ${it.sc.length}` : `${at} / ${total}`}</span></p><h3>${esc(s.t)}</h3>${busy ? `<p class="acbusy">${esc(busy)}…</p>` : ''}${body()}<div class="tnav acnav">${next}</div>${R.foot ? R.foot() : ''}</section></div>`, 'acrun');
+      <section class="card acpanel" aria-live="polite"><p class="actop"><span>${s.step ? `${s.step}: ${esc(G.ASKS[s.step] || '')}` : esc(s.top || '')}</span><span>${R.kind === 'game' || R.kind === 'guess' ? `${R.n + 1} / ${it.sc.length}` : `${at} / ${total}`}</span></p><h3>${esc(s.t)}</h3>${busy ? `<p class="acbusy">${esc(busy)}…</p>` : ''}${walking(S) ? walkHTML(W) : ''}${body()}${it.p && s.step && s.fen === it.p.f ? stepBox(it, s) : ''}<div class="tnav acnav">${next}</div>${R.foot ? R.foot() : ''}</section></div>`, 'acrun');
     if (S.done && !choose) { const b = main.querySelector('[data-ac=next]'); if (b && !matchMedia('(pointer:coarse)').matches) b.focus({ preventScroll: true }); }
   }
   const stepBars = src => { const l = Object.entries(src).filter(([, v]) => v[1] > 0); return l.length ? `<div class="acbars">${l.map(([k, v]) => `<div><span>${k}</span><u><i style="width:${Math.round(100 * v[0] / v[1])}%"></i></u><span>${Math.round(100 * v[0] / v[1])}%</span></div>`).join('')}</div>` : ''; };
@@ -315,7 +452,7 @@
 
   /* ---------- lessons ---------- */
   const PARTS = [['brain', 'Adam’s brain', 'How Adam thinks on every move, and what wins when ideas disagree.'], ['steps', 'One step at a time', 'Each step alone, on many boards, until it is a habit.'], ['rules', 'Adam’s 100 rules', 'Every rule in plain words with real boards.'],
-    ['clash', 'When rules disagree', 'Two good ideas, one move. Which one wins?'], ['calc', 'Calculate like Adam', 'One, two and three moves deep, then in your head.'], ['games', 'Whole games', 'Guess every move of a grandmaster game with Adam beside you.'], ['test', 'Final test', 'New positions, no help.']];
+    ['cand', 'Which moves do I calculate?', 'How the list of candidate moves is made: what goes on it, what stays out, and why.'], ['clash', 'When rules disagree', 'Two good ideas, one move. Which one wins?'], ['calc', 'Calculate like Adam', 'One, two and three moves deep, then in your head.'], ['quiet', 'Quiet moves', 'No check, no capture, and still the best move. What they are and how to find them.'], ['games', 'Whole games', 'Guess every move of a grandmaster game with Adam beside you.'], ['test', 'Final test', 'New positions, no help.']];
   const lessonsOf = part => (part === 'rules' ? DB.rules.lessons.map(l => ({ id: l.id, t: l.t, n: l.r.length + ' rules' })) : part === 'games' ? DB.games.map(g => ({ id: g.id, t: `${g.w} – ${g.b}`, n: `${g.y} · you are ${sideName(g.me)}` })) : DB.course.lessons.filter(l => l.part === part));
   const order = () => PARTS.flatMap(p => lessonsOf(p[0]).map(l => l.id));
   const packOf = i => { const p = DB.course.packs[i]; return p; };
@@ -326,14 +463,19 @@
     const lv = level(), rl = DB.rules.lessons.find(l => l.id === id);
     if (rl) return rl.r.flatMap(r => { const x = DB.rules.r[r], ex = x.ex; return [{ sc: [ruleCard(r)] }, ...spread(ex, lv === 'beginner' ? 2 : 3).map(e => ({ sc: [ruleScene(r, e)] }))]; });
     const L = DB.course.lessons.find(l => l.id === id); if (!L) return null;
-    const intro = (L.intro || []).map(c => ({ sc: [card(c[0], c[1].map(x => `<p>${esc(x)}</p>`).join(''), { top: L.t, fen: c[2] || (L.items.length ? packOf(L.items[0]).f : START_FEN) })] }));
+    const intro = (L.intro || []).map(c => ({ sc: [card(c[0], rich(c[1]), { top: L.t, fen: c[2] || (L.items.length ? packOf(L.items[0]).f : START_FEN) })] }));
+    if (L.step || L.id === 'b1' || EXAMPLE[L.kind]) shown(L, intro);
+    if (L.kind === 'quiet') return intro.map((x, i) => quietCard(L, x, i)).concat(quietItems(L));
+    if (L.kind === 'list') return intro.concat(listItems(L));
+    if (L.kind === 'centre') return intro.concat(centreItems(L));
+    if (L.kind === 'look') return intro.concat(...L.items.map((i, n) => lookItems(packOf(i), n)));
     const items = L.items.map(i => {
       const p = packOf(i); let sc;
       if (L.kind === 'clash') sc = [clashScene(p)].filter(Boolean);
       else if (L.kind === 'answer') { const gap = c => { const v = G.answers(p, c).counted.map(x => x.v); return v.length > 2 && Math.abs(v[0]) < 900 ? v[1] - v[0] : 0; }, list = G.pickCands(p, 6).filter(c => gap(c) >= 60 && G.answerScenes(p, c).length === 3).sort((a, b) => gap(b) - gap(a)); sc = list.length ? G.answerScenes(p, list[0]) : []; return { p: null, sc }; }
       else {
         const all = G.scenes(p, { level: L.blind ? 'expert' : lv, pace: L.pace || 'full', depth: L.depth });
-        sc = L.step ? all.filter(s => s.s === L.step - 1 && (L.step < 6 || s.k === 'play' || s.k === 'calc')).sort((a, b) => b.v - a.v).slice(0, L.max || 2).sort((a, b) => a.s - b.s || (a.k === 'play') - (b.k === 'play')) : L.kind === 'calc' ? all.filter(s => s.k === 'calc' && s.ask >= L.depth * 2).slice(0, 2) : all;
+        if (L.kind === 'better') sc = all.filter(s => ['worst', 'rule', 'play'].includes(s.id)); else sc = L.step ? all.filter(s => s.s === L.step - 1 && (L.step < 6 || s.k === 'play' || s.k === 'calc')).sort((a, b) => b.v - a.v).slice(0, L.max || 2).sort((a, b) => a.s - b.s || (a.k === 'play') - (b.k === 'play')) : L.kind === 'calc' ? all.filter(s => s.k === 'calc' && s.ask >= L.depth * 2).slice(0, 2) : all;
         if (L.kind === 'calc') sc = sc.map(s => Object.assign(s, { blind: !!L.blind }));
       }
       return { p, sc: withFen(sc, p) };
@@ -341,6 +483,81 @@
     return intro.concat(items);
   }
   const spread = (l, n) => l.slice(0, n);
+  /* every explanation is shown on a real board: a board that this lesson does not ask about */
+  const EXAMPLE = {
+    clash: p => { const s = clashScene(p); return s && { text: s.w, ar: s.ar, sq: s.sq }; },
+    list: (p, L) => { const s = L.ask === 'show' || L.ask === 'whole' ? null : G.listScenes(p, L.ask)[0], C = G.candList(p); return s ? { text: s.w, ar: s.ar, sq: s.sq } : { text: `${C.all.length} legal moves, ${C.on.length} on the list: ${C.on.map(x => x.s).join(', ')}.`, ar: listArrows(C.on) }; },
+    calc: (p, L) => { const s = G.scenes(p, { level: 'beginner', depth: L.depth }).find(x => x.k === 'calc' && x.ask >= L.depth * 2); return s && { text: `${s.san}, calculated ${plural(L.depth, 'move')} deep.`, line: s }; },
+    answer: p => { const c = G.pickCands(p, 6).find(c => G.answerScenes(p, c).length === 3), s = c && G.answerScenes(p, c)[2]; return s && { text: `I played ${c.s}. ${s.w}`, fen: s.fen, last: s.last, ar: s.ar }; },
+  };
+  function shown(L, intro) {
+    if (L.step || L.id === 'b1') {                            // the questions of the step, one by one
+      const p = L.items.map(packOf).find(x => x.ph !== 'endgame') || packOf(L.items[0]), o = { fen: p.f, side: p.f.split(' ')[1] }, all = G.stepQs(p), want = L.step ? [all[L.step - 1]] : all;
+      const show = want.flatMap(x => x.qs).filter(q => q.sq.length || q.ar.length);
+      intro.forEach((x, i) => { const q = show[i % show.length], c = x.sc[0]; Object.assign(c, o); if (q) { c.sq = q.sq; c.ar = q.ar; c.html += `<p class="acon"><b>On the board:</b> ${esc(q.q)} ${esc(q.a)}</p>`; } });
+      want.forEach((x, k) => { const n = L.step ? L.step - 1 : k; intro.push({ p, sc: [card(`${x.step}: ${plural(x.qs.length, 'question')}`, `<p class="acnote">${esc(G.ASKS[x.step] || '')} Tap a question to see its answer on the board.</p>${stepList(p, x.step)}`, Object.assign({ id: 'qs' + n, top: L.t }, o))] });
+        if (L.step) x.qs.forEach((q, i) => intro.push({ sc: [card(q.q, `<p>${esc(q.a)}</p>`, Object.assign({ id: 'q' + i, top: `${x.step}, question ${i + 1} of ${x.qs.length}`, sq: q.sq, ar: q.ar }, o))] })); });
+      return;
+    }
+    const own = L.items.map(packOf), f = EXAMPLE[L.kind], ex = []; for (const p of DB.course.packs) { if (ex.length >= intro.length) break; if (own.includes(p)) continue; const e = f(p, L); if (e && e.text) ex.push([p, e]); }
+    intro.forEach((x, i) => { const [p, e] = ex[i] || []; if (!p) return; const c = x.sc[0]; Object.assign(c, { fen: e.fen || p.f, side: p.f.split(' ')[1], ar: e.ar || [], sq: e.sq || [], last: e.last || '', line: e.line }); c.html += `<p class="acon"><b>On the board:</b> ${esc(e.text)}</p>`; });
+  }
+  /* a look at the whole board: one card for each of the seven looks, or the questions and then all looks together */
+  const lookHTML = l => `<div class="aclook">${l.map(x => `<div><b>${esc(x.t)}</b><p>${esc(x.here)}</p><p class="acso">So: ${esc(x.so)}</p></div>`).join('')}</div>`;
+  function lookItems(p, n) {
+    const l = G.reading(p), side = p.f.split(' ')[1], o = { top: 'Read: what kind of position is it?', fen: p.f, side };
+    if (!n) return l.map((x, i) => ({ sc: [card(i < 7 ? `${i + 1}. ${x.t}` : x.t, `<p class="acnote">${esc(x.how)}</p><p>${esc(x.here)}</p><p class="acso">So: ${esc(x.so)}</p>`, Object.assign({ sq: x.sq }, o))] }));
+    const sc = withFen(G.scenes(p, { level: level() }).filter(s => s.step === 'Read' || s.id === 'worst'), p);
+    return [{ p, sc: sc.concat([card('The whole board, read by Adam', lookHTML(l), o)]) }];
+  }
+  /* the list of candidate moves: one board group by group, or the questions about it */
+  const listArrows = l => l.map(x => [x.from, x.to, x.k === 'key' || x.k === 'out' ? 'safe' : x.k]);
+  const listRow = (x, on) => `<li>${on ? `<button class="acsee" data-ac="walk" data-v="${x.u}">${esc(x.s)}</button>` : `<b>${esc(x.s)}</b>`}: ${esc(x.why)}</li>`;
+  function listHTML(p, tap) {                                 // all groups of one board
+    const L = G.candList(p); return `<p class="acnote">${plural(L.all.length, 'legal move')}. ${L.on.length} on the list.</p>${G.GROUPS.map(([k, n]) => { const l = L.group(k), few = l.slice(0, k === 'out' ? 4 : 12); return `<div class="aclist ${k}"><b>${n}: ${l.length || 'none'}</b>${l.length ? `<ul>${few.map(x => listRow(x, tap && x.c)).join('')}</ul>${l.length > few.length ? `<p class="acnote">And ${l.length - few.length} more.</p>` : ''}` : ''}</div>`; }).join('')}`;
+  }
+  const listFold = p => `<details class="acmore" data-fold="list" ${fold.list ? 'open' : ''}><summary>How Adam chose the moves to calculate</summary>${listHTML(p, true)}</details>`;
+  function listCards(p) {
+    const L = G.candList(p), o = { top: 'My list of moves', fen: p.f, side: p.f.split(' ')[1] };
+    return [card(`${plural(L.all.length, 'legal move')}. Which ones do I calculate?`, `<p>I cannot calculate ${L.all.length} moves. So I ask six questions, always in the same order. Each move goes into the first group that fits.</p>`, o),
+      ...G.GROUPS.map(([k, n, ask, rule], i) => { const l = L.group(k), few = l.slice(0, 5); return card(`${i + 1}. ${n}`, `<p><b>${esc(ask)}</b></p>${l.length ? `<ul class="acul">${few.map(x => listRow(x)).join('')}</ul>${l.length > 5 ? `<p class="acnote">And ${l.length - 5} more.</p>` : ''}` : '<p>None on this board. I go to the next question.</p>'}<p class="acso">${esc(rule)}</p>`, Object.assign({ ar: k === 'out' ? listArrows(few).map(a => [a[0], a[1], '#777', 0, 'off']) : listArrows(l), sq: few.length < 3 ? few.flatMap(x => x.sq) : [] }, o)); }),
+      card(`My list: ${L.on.length} of ${L.all.length} moves`, `<p>${L.on.map(x => `<b>${esc(x.s)}</b>`).join(', ')}.</p><p>Now I calculate only these. For each one I look for his best answer. The bad ones go out, the best one stays.</p>`, Object.assign({ ar: listArrows(L.on) }, o)),
+      card('The second look', `<p>The list was quick. So before I play, I look once more at every move, the quiet ones too. If one of them is clearly better, I play that one.</p><p>${p.look && p.look.changed ? `Here that happened: <b>${esc(p.s)}</b> came from the second look.` : `Here nothing better came up. I play <b>${esc(p.s)}</b>.`}</p>${p.look ? `<p class="acnote">Best in the second look: ${esc(p.look.moves.map(x => x[0]).join(', '))}.</p>` : ''}`, Object.assign({ ar: [[p.b.slice(0, 2), p.b.slice(2, 4), 'mine']] }, o))].map(c => ({ sc: [c] }));
+  }
+  function listItems(L) {
+    return L.items.map(packOf).flatMap((p, i) => {
+      if (L.ask === 'show') return i ? [{ p, sc: withFen(G.scenes(p, { level: level() }).filter(s => /^find-|^safe-one/.test(s.id)), p).concat([card('The whole list', listHTML(p), { top: 'My list of moves', fen: p.f, side: p.f.split(' ')[1], ar: listArrows(G.candList(p).on) })]) }] : listCards(p);
+      if (L.ask === 'whole') return [{ p, sc: withFen(G.scenes(p, { level: level() }).filter(s => /^find-|^safe-one|^play/.test(s.id)), p) }];
+      return [{ p: null, sc: G.listScenes(p, L.ask) }];
+    }).filter(x => x.sc.length);
+  }
+  function centreItems(L) {
+    const l = L.items.map(packOf), kinds = Object.keys(G.CENTRE).filter(k => l.some(p => p.centre === k)), marks = p => G.reading(p).find(x => x.id === 'centre');
+    const cards = kinds.map(k => { const p = l.find(p => p.centre === k), C = G.CENTRE[k], r = marks(p); return { sc: [card(`${C[0]} centre`, `<p>${esc(C[1])}</p><p>${esc(r.here)}</p><p class="acso">What to do: ${esc(C[2])}</p>`, { top: 'The five kinds of centre', fen: p.f, side: p.f.split(' ')[1], sq: r.sq })] }; });
+    const rest = G.shuffle(l.filter((p, i) => l.findIndex(q => q.centre === p.centre) !== i), 'centre');
+    return cards.concat(rest.map(p => {
+      const s = G.scenes(p, { level: level() }).find(s => s.id === 'centre'), C = G.CENTRE[p.centre], o = G.shuffle([C[2], ...G.shuffle(kinds.filter(k => k !== p.centre), p.f).slice(0, 2).map(k => G.CENTRE[k][2])], p.f + 'x');
+      return { p, sc: withFen([s, { id: 'centre-plan', k: 'pick', s: s.s, step: 'Read', t: `The centre is ${C[0].toLowerCase()}. What do I do with that?`, o, a: o.indexOf(C[2]), w: C[2], h: C[1] }], p) };
+    }));
+  }
+  /* quiet moves: a lesson has more boards than one visit shows, the next visit goes on with the next ones */
+  function quietList(L) {
+    const at = (st().turn || {})[L.id] || 0, idx = {}, out = [];
+    for (let i = 0; out.length < L.want; i++) { const k = L.sets[i % L.sets.length], l = DB.quiet[k], n = Math.ceil(L.want / L.sets.length); idx[k] = idx[k] || 0; const off = L.ask === 'full' ? 9 : L.ask === 'name' ? 3 : L.ask === 'choose' ? 20 : 0; out.push([k, l[(off + at * n * L.sets.filter(x => x === k).length + idx[k]++) % l.length]]); }
+    return L.ask === 'choose' ? G.shuffle(out, 'c' + at) : out;
+  }
+  function quietItems(L) {
+    return quietList(L).map(([k, e], i) => ({ p: null, sc: L.ask === 'name' ? [(i < 5 && G.quietNames(k, e)) || G.quietDoes(k, e) || G.quietNames(k, e)].filter(Boolean) : L.ask === 'choose' ? G.forceScene(k === 'force' ? e : Object.assign({}, e, { k: '' })).concat(k === 'force' ? forced(e) : G.quietScenes(k, e, { plain: 1, short: 1 })) : G.quietScenes(k, e, { full: L.ask === 'full' }) })).filter(x => x.sc.length);
+  }
+  /* a quiet move on the board: what it threatens, then the whole line */
+  function quietFrames(s) {
+    const x = s.walk, F = [], me = S.me; if (x.thr) { const g = new Chess(s.fen); play(g, x.line[0][0]); F.push({ g: 1, t: `What ${x.line[0][1]} threatens`, fen: g.fen(), items: [`I played ${x.line[0][1]}. It is his turn.`, `If he does nothing, I play ${x.thr[1]}.`], line: [], ar: [[x.thr[0].slice(0, 2), x.thr[0].slice(2, 4), 'threat']] }); }
+    F.push({ g: 2, t: x.t || 'The whole line', items: tell(s.fen, x.line, me), after: [x.after || swapText(s.fen, x.line)], line: x.line, kind: x.kind || 'safe' }); return F;
+  }
+  const forced = e => [{ id: 'q-win', k: 'move', s: 0, step: '', top: 'Quiet moves', fen: e.f, last: e.last.slice(0, 4), quiet: 'force', t: 'Play it.', how: 'This time force wins.', acc: [e.u], h: e.k === 'check' ? 'It is a check.' : 'It is a capture.', w: `${e.line.map(x => x[1]).join(' ')}. Force works here, so there is no need for a quiet move.`, walk: { line: e.line, kind: e.k }, ar: [[e.u.slice(0, 2), e.u.slice(2, 4), e.k]] }];
+  function quietCard(L, x, i) {                               // every page of the introduction shows a real board with its quiet move
+    const k = L.sets[i % L.sets.length], l = DB.quiet[k === 'force' ? 'mate' : k], e = l[l.length - 1 - i], c = x.sc[0]; Object.assign(c, { fen: e.f, side: e.f.split(' ')[1], ar: [[e.u.slice(0, 2), e.u.slice(2, 4), 'mine']] }); c.html += `<p class="acnote">On the board: ${esc(e.s)}, a quiet move. ${esc(G.QUIET[k === 'force' ? 'mate' : k][0])}.</p>`; return x;
+  }
   function clashScene(p) {
     const a = p.cands.find(c => c.u === p.b), b = p.cands.filter(c => c.u !== p.b && c.sum[0] > 0 && c.c != null && c.r.some(x => x[1] > 0)).sort((x, y) => y.sum[0] - x.sum[0])[0]; if (!a || !b) return null;
     const rb = b.r.filter(x => x[1] > 0).sort((x, y) => y[1] - x[1])[0], ra = a.r.filter(x => x[1] > 0).sort((x, y) => y[1] - x[1])[0], opts = G.shuffle([a.s, b.s], p.f), gap = a.c - b.c;
@@ -360,7 +577,7 @@
   }
   function lessonDone(id) {
     const T = st(), was = T.les[id], score = R.asked + (R.max ? 0 : 0); T.les[id] = [Math.max(R.right, was && was[1] === score ? was[0] : 0), score, dayNo()];
-    if (id === 't1') T.test = Math.max(T.test || 0, pct()); save(); if (!was) Progress.addXP(10);
+    if ((DB.course.lessons.find(l => l.id === id) || {}).kind === 'quiet') { T.turn = T.turn || {}; T.turn[id] = (T.turn[id] || 0) + 1; } if (id === 't1') T.test = Math.max(T.test || 0, pct()); save(); if (!was) Progress.addXP(10);
   }
   const pct = () => Math.round(100 * (R.right + (R.pts || 0)) / Math.max(1, R.asked + (R.max || 0)));
   function openLesson(id) {
@@ -560,13 +777,12 @@
     const off = v.start.split(' ')[1] === 'b' ? 1 : 0, chips = san.map((s, i) => `${(i + off) % 2 === 0 || i === 0 ? `<i>${Math.floor((i + off) / 2) + 1}.</i>` : ''}<button class="${i === v.ply ? 'on' : ''} ${v.j && v.j[i] ? 'p' + v.j[i].pts : ''}" data-ac="goto" data-v="${i}">${esc(s)}</button>`).join('');
     let ar = []; if (p) ar = [[p.b.slice(0, 2), p.b.slice(2, 4), 'mine']].concat(v.moves[v.ply] !== p.b ? [[v.moves[v.ply].slice(0, 2), v.moves[v.ply].slice(2, 4), 'threat']] : []);
     const who = `${sideName(turnOf)} to move`, head = p ? (j.pts === 3 ? `${san[v.ply]}: the same move as Adam.` : j.pts === 2 ? `${san[v.ply]} is about as good as Adam’s ${p.s}.` : j.pts === 1 ? `${san[v.ply]} is a little worse than Adam’s ${p.s}.` : `${san[v.ply]} is a mistake. Adam plays ${p.s}.`) : '';
-    main.innerHTML = page(`${v.white} – ${v.black}`, START + '/mine', `<div class="acgrid"><div class="acleft">${boardHTML(c, flip, { last: last ? last.from + last.to : '', slide: v.fwd, n: `v${v.n}-${v.ply}`, ar, still: 1 })}<div class="tnav"><button class="btn ghost" data-ac="prev" ${v.ply ? '' : 'disabled'}>‹ Back</button><button class="btn ghost" data-ac="flip">Turn board</button><button class="btn main" data-ac="fwd" ${end ? 'disabled' : ''}>Next ›</button></div></div>
+    main.innerHTML = page(`${v.white} – ${v.black}`, START + '/mine', `<div class="acgrid"><div class="acleft">${walking(V) ? walkBoard(W, 1) : boardHTML(c, flip, { last: last ? last.from + last.to : '', slide: v.fwd, n: `v${v.n}-${v.ply}`, ar, still: 1 })}<div class="tnav"><button class="btn ghost" data-ac="prev" ${v.ply ? '' : 'disabled'}>‹ Back</button><button class="btn ghost" data-ac="flip">Turn board</button><button class="btn main" data-ac="fwd" ${end ? 'disabled' : ''}>Next ›</button></div></div>
       <section class="card acpanel" aria-live="polite">${v.stop ? `<p class="tmsg bad">I could read the game only up to “${esc(v.stop)}”.</p>` : ''}
-      ${end ? `<h3>End of the game</h3><p>${esc(result(c) || 'No more moves.')}</p>` : p ? `<p class="actop"><span>${who}</span><span>Move ${Math.floor((v.ply + off) / 2) + 1}</span></p><h3>Adam plays ${esc(p.s)}</h3><p class="tmsg ${j.pts >= 2 ? 'good' : j.pts === 1 ? '' : 'bad'}"><b>${esc(head)}</b></p><div class="acsteps">${(p.found || []).map(([k, f]) => `<div><b>${k}</b><span>${esc(clean(f.slice(0, 2).join('. ')))}</span></div>`).join('')}</div>${thoughts(p)}<button class="btn ghost wide" data-ac="train">Train this move step by step</button>` : err ? `<p class="tmsg bad">${esc(err)}</p>` : `<p class="acbusy">Adam looks at the position…</p>`}
+      ${end ? `<h3>End of the game</h3><p>${esc(result(c) || 'No more moves.')}</p>` : p ? `<p class="actop"><span>${who}</span><span>Move ${Math.floor((v.ply + off) / 2) + 1}</span></p><h3>Adam plays ${esc(p.s)}</h3><p class="tmsg ${j.pts >= 2 ? 'good' : j.pts === 1 ? '' : 'bad'}"><b>${esc(head)}</b></p>${walking(V) ? walkHTML(W) : ''}${thoughts(p)}<button class="btn ghost wide" data-ac="train">Train this move step by step</button>` : err ? `<p class="tmsg bad">${esc(err)}</p>` : `<p class="acbusy">Adam looks at the position…</p>`}
       <div class="tmoves acgm">${chips}</div></section></div>`, 'acrun');
     const on = main.querySelector('.acgm .on'); if (on) { const b = on.parentElement; b.scrollTop = on.offsetTop - b.offsetTop - 40; }
   }
-  const clean = t => t.replace(/\s*\([^()]*U\d+[^()]*\)/g, '').replace(/\bnone\b: ?/g, '').replace(/(\d+) (\w+)\(s\)/g, (_, n, w) => `${n === '0' ? 'no' : n} ${w}${n === '1' ? '' : 's'}`).replace(/ \(a zero against zero target\)/g, '').replace(/about 1\.0 pawns/g, 'about 1 pawn').replace(/(\d)\.0 pawns/g, '$1 pawns').replace(/: none; /g, ': ').replace(/; stalemate checked|stalemate checked; /g, '').replace(/\broom: /g, 'phase: ').replace(/\bmine: none\b/gi, 'no loose man of mine').replace(/\. his: none\b/g, '. He has none').replace(/\. his: /g, '. His: ').split(/(?<=[^.\d]\.|[a-h][1-8]\.) (?=[a-z])/).map(x => (/^[a-h](x[a-h])?[1-8]/.test(x) ? x : cap(x))).join(' ');
   function trainMove() {
     const v = V, p = v.p[v.ply];
     begin({ route: 'one', title: `Move ${Math.floor(v.ply / 2) + 1}, step by step`, back: START + '/mine', kind: 'one', items: [{ p, sc: withFen(G.scenes(p, { level: level(), pace: 'full' }), p) }], done: 'Move finished' }); if (learnRoute[2] === 'one') redraw(); else go(`${START}/one`);
@@ -608,9 +824,9 @@
   function view(r) {
     const [a, b] = r, h = r.join('/');
     if (failed) { failed = false; main.innerHTML = page('Learn like Adam', 'learn', emptyCard('📡', 'Course not loaded', 'Open it once with internet so it can be saved on this device.')); return; }
-    if (!DB.course || !DB.rules || !DB.games) {
+    if (!DB.course || !DB.rules || !DB.games || !DB.quiet) {
       main.innerHTML = page('Learn like Adam', 'learn', '<p class="muted center">Loading…</p>');
-      if (!loading) loading = Promise.all(['course', 'rules', 'games'].map(load)).catch(() => { failed = true; }).then(() => { loading = null; redraw(); });
+      if (!loading) loading = Promise.all(['course', 'rules', 'games', 'quiet'].map(load)).catch(() => { failed = true; }).then(() => { loading = null; redraw(); });
       return;
     }
     const focus = document.activeElement && document.activeElement.closest('.acboard') ? document.activeElement.dataset.sq : '';
@@ -630,14 +846,19 @@
     const v = a.dataset.v, w = a.dataset.ac, T = st(); if (w !== 'resign') sure = '';
     if (w === 'opt') { const s = S.s, i = +v; if (i === s.a) { good(true); S.msg = null; done(); } else { good(false); S.no.push(i); S.msg = ['bad', 'Not this one.', level() === 'beginner' ? s.h || 'Look at the board and try again.' : 'Look at the board and try again.']; if (s.id === 'clash' || s.o.length === 2) { S.msg = null; done(); } } }
     else if (w === 'gain') { const s = S.s; if (s.opts[+v] === s.gain) { S.ph = 'word'; S.no = []; S.msg = null; } else { good(false); S.no.push(+v); S.msg = ['bad', 'Count again.', 'Which men left the board in this line?']; } }
-    else if (w === 'word') { const s = S.s, x = G.WORDS[+v]; if (s.words.includes(x)) { good(true); S.msg = null; S.no = []; S.ph = 'end'; done(); lineArrows(); } else { good(false); S.no.push(+v); S.msg = ['bad', 'Not that word.', level() === 'expert' ? 'Compare the pieces on both sides.' : G.WORDS.indexOf(s.word) > +v ? 'My position is worse than that.' : 'My position is better than that.']; } }
+    else if (w === 'word') { const s = S.s, x = G.WORDS[+v]; if (s.words.includes(x)) { good(true); S.msg = null; S.no = []; S.ph = 'end'; done(); S.g = new Chess(s.fen); S.last = ''; openWalk(S, s.fen, S.me, [calcFrame(s)]); return; } else { good(false); S.no.push(+v); S.msg = ['bad', 'Not that word.', level() === 'expert' ? 'Compare the pieces on both sides.' : G.WORDS.indexOf(s.word) > +v ? 'My position is worse than that.' : 'My position is better than that.']; } }
     else if (w === 'all') { const s = S.s; if (s.kind !== 'threat' && S.found.length < s.need) { good(false); S.msg = ['bad', 'There is more.', `I found ${S.found.length}. Look at every piece.`]; } else if (!S.found.length) { good(false); S.msg = ['bad', 'There is one.', 'Look at every piece.']; } else { good(true); done(); } }
     else if (w === 'next') { if (R.kind === 'game' && S.s.k === 'play') return commit(R.choice); if (R.kind === 'guess' && S.s.k === 'play') { R.ply++; return void guessTurn(); } if (R.kind === 'endless' && R.n + 1 >= item().sc.length) return void endlessTurn(); if (S.demoEnd) S.demoEnd(); nextScene(); }
     else if (w === 'keep') return commit(S.mine);
     else if (w === 'take') return commit(item().p.b);
     else if (w === 'try') { S.demoEnd(); S.bad = ''; }
     else if (w === 'show') { showAnswer(); return; }
-    else if (w === 'replay') { replay(); return; }
+    else if (w === 'replay') { openWalk(S, S.s.fen, S.me, [calcFrame(S.s)]); return; }
+    else if (w === 'walk') { const p = S ? item().p : V.p[V.ply], F = calcFrames(p); openWalk(S || V, p.f, p.f.split(' ')[1], F, Math.max(0, F.findIndex(x => x.u === v))); return; }
+    else if (w === 'q') { const p = S ? item().p : V.p[V.ply], F = questionFrames(p); openWalk(S || V, p.f, p.f.split(' ')[1], F, F.findIndex(x => x.id === v)); return; }
+    else if (w === 'answer') { openWalk(S, S.s.fen, S.me, S.s.answers.map(r => answerFrame(r, S.s)), +v); return; }
+    else if (w === 'qwalk') { openWalk(S, S.s.fen, S.me, quietFrames(S.s)); return; }
+    else if (/^w(prev|next|skip|view|play|back|fwd|close)$/.test(w)) { walkAct(w, v); return; }
     else if (w === 'promo') { const p = S.promo; S.promo = null; if (p) tryMove(p.from, p.to, v); return; }
     else if (w === 'rule') sheet = { id: v, n: 0, at: learnRoute.slice(1).join('/') };
     else if (w === 'moreex') sheet.n++;
@@ -697,7 +918,7 @@
   window.AdamCourse = {
     view, click,
     card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">🧑‍🏫</span><span class="tn"><b>Learn like Adam</b><small>${P.adam && P.adam.game && !P.adam.game.over && P.adam.game.moves.length ? '<em>Your game with Adam is waiting</em>' : 'Find Adam’s moves yourself, step by step'}</small></span><span class="tst">›</span></a>`,
-    files: ['learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json'],
+    files: ['learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json', 'learn/adam/quiet.json'],
     state: () => ({ R, S, V, DB, busy, err, sheet }),         // read by the tests
   };
 })();

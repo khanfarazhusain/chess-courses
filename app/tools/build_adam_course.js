@@ -3,10 +3,11 @@
      rules.js        the 100 rules in plain words, in 20 lessons
      boards.json     for each rule real boards: { rule: [{ f, k, u, s, a, w, b, bs, x, n, m }] }, each one checked with Stockfish
      positions.json  positions of grandmaster games with Adam's own answer (AdamGen.pack), used by the other lessons
+     quiet.json      quiet moves that win, sorted by what they do, and boards where force wins; checked with Stockfish
      lessons.js      which positions a lesson needs; games.json: the ten model games
-   Output: course.json (lessons + positions), rules.json, games.json. When Adam's rules or questions change, build the positions again. */
+   Output: course.json (lessons + positions), rules.json, games.json, quiet.json. When Adam's rules or questions change, build the positions again. */
 const fs = require('fs'), path = require('path');
-global.window = global; require('../practice/chess.js');
+global.window = global; require('../practice/chess.js'); global.AdamCore = require('../engines/adam2/adam-core.js');
 const G = require('../learn/adam-gen.js'), { LESSONS, HAND } = require('./adam_course/rules.js'), PLAN = require('./adam_course/lessons.js'), MAP = require('../engines/adam2/adam-lessons.js').MAP, RULES = require('../engines/adam2/adam-rules.js').ALL;
 const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, 'adam_course', f))), OUT = path.join(__dirname, '..', 'learn', 'adam');
 const write = (f, d) => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, f), JSON.stringify(d)); console.log(f, Math.round(fs.statSync(path.join(OUT, f)).size / 1024) + ' KB'); };
@@ -26,12 +27,17 @@ for (const [, , l] of LESSONS) for (const [id, t, w, h] of l) {
 write('rules.json', { lessons: LESSONS.map(([t, phase, l], i) => ({ id: 'r' + (i + 1), t, phase, r: l.map(x => x[0]) })), r });
 
 /* the other lessons: every position is used once, except in the first whole move */
-const all = read('positions.json'), used = new Set(), packs = [], lessons = [];
+const all = read('positions.json'), used = new Set(), lists = new Set(), packs = [], lessons = [];
 for (const L of PLAN.slice().sort((a, b) => (a.rank || 0) - (b.rank || 0))) {
-  const items = [];
-  for (const [i, p] of all.entries()) { if (items.length >= L.want) break; if (used.has(i) || !L.fit(p, G)) continue; used.add(i); items.push(packs.push(p) - 1); }
-  if (items.length < L.want) console.log(`${L.id} ${L.t}: ${items.length} of ${L.want}`);
-  const { fit, want, rank, ...rest } = L; lessons.push(Object.assign(rest, { items }));
+  const items = [], mine = L.kind === 'list' ? lists : used;      // the lessons about the list may show a board of another lesson again
+  if (L.fit) for (const [i, p] of all.entries()) { if (items.length >= L.want) break; if (mine.has(i) || !L.fit(p, G)) continue; if (L.each && items.filter(j => packs[j].centre === p.centre).length >= L.each) continue; mine.add(i); items.push(packs.push(p) - 1); }
+  if (L.fit && items.length < L.want) console.log(`${L.id} ${L.t}: ${items.length} of ${L.want}`);
+  const { fit, want, rank, each, ...rest } = L; if (!fit) rest.want = want; lessons.push(Object.assign(rest, { items }));
 }
 write('course.json', { lessons: PLAN.map(p => lessons.find(l => l.id === p.id)), packs });
 write('games.json', read('games.json'));
+
+/* quiet moves: only legal moves, and every question must have its answer */
+const quiet = read('quiet.json');
+for (const k in quiet) for (const e of quiet[k]) { const m = legal(e.f, e.u); if (!m || m.san !== e.s || (k !== 'force' && !G.isQuiet(m))) throw new Error(`quiet ${k}: ${e.s} ${e.f}`); }
+write('quiet.json', quiet);
