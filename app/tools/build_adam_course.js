@@ -5,7 +5,8 @@
      positions.json  positions of grandmaster games with Adam's own answer (AdamGen.pack), used by the other lessons
      quiet.json      quiet moves that win, sorted by what they do, and boards where force wins; checked with Stockfish
      lessons.js      which positions a lesson needs; games.json: the ten model games
-     more.json       boards for Adam's tools (learn/adam-more.js, learn/adam-deep.js, learn/adam-plans.js); open, noah, plans, zug, zugno and the new endings were checked with Stockfish
+     spots.json      where in the 31,000 grandmaster games (study/data/moves) a move did a job: (file * 1000 + game) * 200 + move; learn/adam-live.js makes new boards from them
+     more.json       boards for Adam's tools (learn/adam-more.js, learn/adam-deep.js, learn/adam-plans.js, learn/adam-extra.js); open, noah, plans, zug, zugno and the new endings were checked with Stockfish
    Output: course.json (lessons + positions), rules.json, games.json, quiet.json, more.json. When Adam's rules or questions change, build the positions again. */
 const fs = require('fs'), path = require('path');
 global.window = global; require('../practice/chess.js'); global.AdamCore = require('../engines/adam2/adam-core.js');
@@ -54,8 +55,8 @@ for (const [f, u, , good, bad] of more.open) for (const x of [u, ...good, ...bad
 for (const [f, u, line] of more.noah) { const g = new Chess(f); if (line[0] !== u) throw new Error(`noah: ${f}`); for (const x of line) if (!g.move({ from: x.slice(0, 2), to: x.slice(2, 4), promotion: x[4] || 'q' })) throw new Error(`noah: ${x} ${f}`); }
 for (const [f, u, good, his] of more.zug) { for (const x of good) if (!legal(f, x)) throw new Error(`zug: ${x} ${f}`); const g = new Chess(f); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: 'q' }); for (const [x] of his) if (!legal(g.fen(), x)) throw new Error(`zug: ${x} ${f}`); }
 for (const [f, , plan] of more.boards) for (const [, san] of plan) if (san && !new Chess(f).move(san)) throw new Error(`plan ${san}: ${f}`);
-const X = require('../learn/adam-plans.js');
-for (const job in X.plans.JOBS) for (const [f, kind, u, good, also, bad] of more.plans[job]) {      // the plans: the move must really do its job, and nothing is listed twice
+const X = require('../learn/adam-extra.js');
+for (const job in X.plans.JOBS) for (const [f, kind, u, good, also, bad] of more.plans[job] || []) {      // the plans: the move must really do its job, and nothing is listed twice
   if (!good.includes(u) || !X.plans.jobs(f, job).some(q => q.kind === kind && q.m.from + q.m.to === u.slice(0, 4))) throw new Error(`plan ${job}.${kind}: ${u} ${f}`); const all = [...good, ...also, ...bad.map(b => b[0])];
   if (new Set(all).size !== all.length) throw new Error(`plan ${job}: a move twice, ${f}`); for (const x of all) if (!legal(f, x)) throw new Error(`plan ${job}: ${x} ${f}`);
 }
@@ -76,4 +77,19 @@ for (const k in more.plans.rare) for (const [id, f, line] of more.plans.rare[k])
 for (const [f, u, , l] of more.plans.only) for (const x of [u, ...l]) if (!legal(f, x)) throw new Error(`only: ${x} ${f}`);
 for (const [f, , , u, good, bad] of more.plans.heavy) { for (const x of [u, ...good]) if (!legal(f, x)) throw new Error(`heavy: ${x} ${f}`); for (const [x, y] of bad) if (good.includes(x) || !legal(at(f, x), y)) throw new Error(`heavy: ${x} ${y} ${f}`); }
 for (const e of X.ENDS) if (!e.open && !(more.ends[e.board || e.id] || []).length) throw new Error(`no board to play out: ${e.id}`);
+/* the lists of adam-extra.js */
+for (const k in more.plans.best) for (const [f, , u, good, bad] of more.plans.best[k]) { if (!good.includes(u) || bad.length < 2) throw new Error(`best ${k}: ${f}`); for (const x of good) if (!legal(f, x)) throw new Error(`best ${k}: ${x} ${f}`); for (const [x, y] of bad) if (good.includes(x) || !legal(f, x) || !legal(at(f, x), y)) throw new Error(`best ${k}: ${x} ${y} ${f}`); }
+for (const k in more.plans.ask) for (const [f, u, yes, v] of more.plans.ask[k]) if (!legal(f, u) || (v && !legal(k === 'shift' && !yes ? f : at(f, u), v))) throw new Error(`ask ${k}: ${u} ${v} ${f}`);
+for (const [f, u, line, good] of more.plans.tri) { const g = new Chess(f); if (line[0] !== u || !good.includes(u)) throw new Error(`triangle: ${f}`); for (const x of line.slice(0, 5)) if (!g.move({ from: x.slice(0, 2), to: x.slice(2, 4), promotion: 'q' })) throw new Error(`triangle: ${x} ${f}`); if (g.fen().split(' ')[0] !== f.split(' ')[0]) throw new Error(`triangle does not come back: ${f}`); }
+for (const [f, , v, u, good, bad] of more.plans.dash) for (const x of [u, ...good, ...bad.map(b => b[0])]) if (v < 0 || !legal(f, x)) throw new Error(`race: ${x} ${f}`);
+for (const k of ['rep', 'greater']) for (const [f, u, , v] of more.plans[k]) if (!legal(f, u) || (k === 'rep' && !legal(f, v))) throw new Error(`${k}: ${u} ${f}`);
+for (const [f, u, b, a] of more.plans.greater) if (!legal(f, b) || (a && !legal(at(f, b), a))) throw new Error(`better: ${b} ${u} ${f}`);
+for (const [f, v, u] of more.plans.deal) if (!legal(f, u) || Math.abs(v) < 110) throw new Error(`draw offer: ${f}`);
+for (const [f, w, u] of more.plans.minor) if (!legal(f, u) || !'bn'.includes(w)) throw new Error(`bishop or knight: ${f}`);
+/* the big packs of Lichess puzzles, one for each skill: learn/adam/puz/<skill>-<number>.json */
+const PUZ = path.join(OUT, 'puz'), pz = {}; for (const f of fs.readdirSync(PUZ)) { const m = f.match(/^(.+)-(\d+)\.json$/); if (!X.DRILLS.some(d => d.id === m[1] && d.src === 'puz')) throw new Error(`pack without a skill: ${f}`); pz[m[1]] = Math.max(pz[m[1]] || 0, +m[2] + 1); for (const [id, fen, line] of JSON.parse(fs.readFileSync(path.join(PUZ, f)))) if (!legal(fen, line.split(' ')[0])) throw new Error(`puzzle ${id}`); }
+for (const k in pz) for (let i = 0; i < pz[k]; i++) if (!fs.existsSync(path.join(PUZ, `${k}-${i}.json`))) throw new Error(`pack ${k}-${i} is missing`);
+for (const d of X.DRILLS) if (d.src === 'puz' && !pz[d.id]) throw new Error(`no puzzles for ${d.id}`);
+more.packs = pz;
+const JOB = Object.entries(X.plans.JOBS).flatMap(([j, v]) => Object.keys(v.kinds).map(k => `${j}.${k}`)), spots = read('spots.json'); for (const k in spots) if (!JOB.includes(k) && !['ask.gift', 'best.queenodd', 'minor', 'rep'].includes(k)) throw new Error(`spots: ${k}`); write('spots.json', spots);
 write('more.json', more);
