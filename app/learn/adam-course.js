@@ -65,7 +65,7 @@
 
   /* ---------- a run: positions, each with its questions ----------
      R = { route, title, back, items: [{ p, sc, head, info }], i, n, right, asked, kind, end } */
-  function begin(o) { R = Object.assign({ i: 0, n: -1, right: 0, asked: 0, run: ++serial, end: false }, o); nextScene(); }
+  function begin(o) { R = Object.assign({ i: 0, n: -1, right: 0, asked: 0, pts: 0, run: ++serial, end: false }, o); nextScene(); }
   const item = () => R && R.items[R.i];
   function nextScene() {
     const it = item(); if (!it) return finish();
@@ -412,7 +412,7 @@
   function openGame() {
     const T = st(), g = T.game; if (!g) { R = null; drawSetup(); return; }
     if (!R || R.route !== 'game') {
-      R = { route: 'game', kind: 'game', title: `You and Adam against ${bot(g.eng).name}`, back: START, items: [], i: 0, n: -1, right: 0, asked: 0, end: !!g.over, run: ++serial, endHTML: () => gameReport(g), nextText: () => (S.s.k === 'play' ? 'Next move' : 'Next'),
+      R = { route: 'game', kind: 'game', title: `You and Adam against ${bot(g.eng).name}`, back: START, items: [], i: 0, n: -1, right: 0, asked: 0, pts: 0, end: !!g.over, run: ++serial, endHTML: () => gameReport(g), nextText: () => (S.s.k === 'play' ? 'Next move' : 'Next'),
         board: () => { const x = position(g.moves); return boardHTML(x.c, g.color === 'b', { last: x.last ? x.last.from + x.last.to : '', slide: true, n: 'g' + g.moves.length, still: 1 }); },
         foot: () => `<p class="acmoves">${movesText(g.moves)}</p><div class="acfoot"><span>${plural(g.log.reduce((n, x) => n + x[1], 0), 'point')} · ${g.log.filter(x => x[1] === 3).length} of ${g.log.length} like Adam</span><button class="aclink" data-ac="resign">${sure === 'resign' ? 'Tap again to stop' : 'Stop the game'}</button></div>`,
         onPlay: (p, u, san, j) => { const b = p.cands.find(c => c.u === p.b); R.turn = [g.moves.length, j.shown ? 0 : j.pts, j.shown ? '' : san, p.s, p.label, Math.max(0, Math.round(j.lost || 0)), b ? b.c : 0]; if (j.pts === 3) R.choice = u; else if (j.shown) R.choice = p.b; } };
@@ -489,7 +489,7 @@
   function openEndless() {
     const T = st(), n = practiceCount(); T.prac = T.prac || { n: 0, same: 0, pts: 0, seen: [] };
     const src = T.src === 'gm' || !n ? 'gm' : 'adam'; ahead = null;
-    R = { route: 'practice', kind: 'endless', title: 'Practice without end', back: START, items: [], i: 0, n: -1, right: 0, asked: 0, end: false, run: ++serial, src, seen: {}, done: 'Good work', count: 0, same: 0,
+    R = { route: 'practice', kind: 'endless', title: 'Practice without end', back: START, items: [], i: 0, n: -1, right: 0, asked: 0, pts: 0, end: false, run: ++serial, src, seen: {}, done: 'Good work', count: 0, same: 0,
       nextText: () => (R.n + 1 >= item().sc.length ? 'Next position' : 'Next'),
       foot: () => `<div class="seg acseg">${[['adam', 'Adam’s games'], ['gm', 'Grandmasters']].map(([k, t]) => `<button class="${src === k ? 'on' : ''}" aria-pressed="${src === k}" data-ac="source" data-v="${k}" ${k === 'adam' && !n ? 'disabled' : ''}>${t}</button>`).join('')}</div><p class="acnote">${n ? `${plural(n, 'position')} from ${plural(adamGames().length, 'recorded game')}. Every new game adds more.` : 'No game of Adam is recorded on this device yet. Play one, and its positions come here.'}</p><div class="acfoot"><span>${plural(T.prac.n, 'position')} done · ${T.prac.same} like Adam</span><button class="aclink" data-ac="enough">Stop here</button></div>`,
       onPlay: (p, u, san, j) => { const k = T.prac; k.n++; R.count++; if (j.pts === 3 && !j.shown) { k.same++; R.same++; } k.pts += j.shown ? 0 : j.pts; save(); },
@@ -510,7 +510,7 @@
 
   /* ---------- model games: guess every move ---------- */
   function openGuess(g) {
-    R = { route: 'l/' + g.id, kind: 'guess', id: g.id, title: `${g.w} – ${g.b}`, back: START, items: [], i: 0, n: -1, right: 0, asked: 0, end: false, run: ++serial, ply: g.from, game: g, seen: {}, done: 'Game finished', nextText: () => (S.s.k === 'play' ? 'Next move' : 'Next'), onEnd: () => lessonDone(g.id),
+    R = { route: 'l/' + g.id, kind: 'guess', id: g.id, title: `${g.w} – ${g.b}`, back: START, items: [], i: 0, n: -1, right: 0, asked: 0, pts: 0, end: false, run: ++serial, ply: g.from, game: g, seen: {}, done: 'Game finished', nextText: () => (S.s.k === 'play' ? 'Next move' : 'Next'), onEnd: () => lessonDone(g.id),
       board: () => { const x = position(g.m.slice(0, R.ply)); return boardHTML(x.c, g.me === 'b', { last: x.last ? x.last.from + x.last.to : '', slide: true, n: g.id + R.ply, still: 1 }); }, foot: () => `<p class="acmoves">${movesText(g.m.slice(0, R.ply))}</p>` };
     S = null; guessTurn();
   }
