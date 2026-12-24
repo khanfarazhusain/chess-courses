@@ -262,6 +262,6 @@
   X.TOPICS.push(...TOPICS.map(({ ch, at, ...t }) => t)); X.DRILLS.push(...DRILLS); X.ENDS.push(...ENDS.map(([id, goal, t, m, how, tip, topic, o]) => Object.assign({ id, goal, t, n: m, how, tip, topic }, o)));
   for (const t of TOPICS) { const c = X.CHAPTERS.find(q => q.id === t.ch); c.l.splice(c.l.indexOf(t.at) + 1, 0, t.id); }
   X.TOPICS.forEach(t => { t.ch = X.CHAPTERS.find(c => c.l.includes(t.id)); }); { const all = X.CHAPTERS.flatMap(c => c.l); X.TOPICS.sort((p, q) => all.indexOf(p.id) - all.indexOf(q.id)); }
-  X.extra = { pins, keyPawn, giftFacts, queenOdd, lockedN, blockedB, islands, backward, reachers, endName, TRAPS };
+  X.extra = { pins, keyPawn, giftFacts, queenOdd, lockedN, blockedB, islands, backward, reachers, endName, TRAPS, kit: { best, bestOwn, line, kindOf, rnd, cap } };
   if (node) module.exports = X;
 })(typeof self !== 'undefined' ? self : this);

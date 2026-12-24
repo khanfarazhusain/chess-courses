@@ -6,7 +6,7 @@
      AdamLive.add(key, more, tools)    -> looks at one position; true when a new board was added to `more`
    tools: { ask(fen, depth) -> Promise<[best move, value for the side to move, line]>, game() -> Promise<{ moves: [uci] }>, spot(key) -> Promise<{ moves } or null> (a place where a master did this job) } */
 (function (root) {
-  const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-extra.js') : root.AdamMore, K = node ? require('../engines/adam2/adam-core.js') : root.AdamCore, C = () => (node ? global.Chess : root.Chess);
+  const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-round.js') : root.AdamMore, K = node ? require('../engines/adam2/adam-core.js') : root.AdamCore, C = () => (node ? global.Chess : root.Chess);
   const Y = X.plans, { after, load, men, any, uci } = X.deep.kit, idx = K.sqIdx, n = K.sqName, F = K.fileOf, rnd = k => Math.floor(Math.random() * k), other = c => (c === 'w' ? 'b' : 'w'), rel = K.relRank, up = c => (c === 'w' ? 8 : -8);
   const mix = l => l.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), quiet = m => !m.captured && !m.promotion && !/[+#O]/.test(m.san), legal = f => load(f).g.moves({ verbose: true });
   /* how the side to move may stand on a board for this job, in hundredths of a pawn */
@@ -184,9 +184,27 @@
     const o = await values(T, f, L.map(uci), 14), ok = [u1, ...o.filter(q => q.u !== u1 && Math.abs(q.v) < 6).map(q => q.u)], bad = []; if (o.some(q => q.v > 5) || ok.length > 3) return null; for (const q of o.filter(x => x.v < -400 && x.a).slice(0, 4)) { const [w, a, x] = await value(T, f, q.u, 14); bad.push([q.u, [a, ...(x || []).slice(1, 2)], w]); } return bad.length > 1 ? [f, u1, l1.slice(0, still ? 2 : 8), ok, bad, kind] : null;
   }
 
+  /* ---------- boards for adam-round.js ---------- */
+  /* who stands better: the value and the things that speak for it must agree: [fen, value, best move] */
+  async function judge(T, f) {
+    const z = Y.look(f); if (K.bestCapture(z.a, z.me).gain > 40) return null; const l = X.round.facts(z).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])), sum = l.reduce((k, q) => k + q[1], 0), c = l.length && Math.abs(sum) > 120 ? Math.sign(sum) : 0; if (c && Math.sign(l[0][1]) !== c) return null; if (!c && l.some(q => Math.abs(q[1]) > 90)) return null;
+    const ok = v => (c ? v * c >= 130 && v * c < 900 : Math.abs(v) <= 30), [, v0] = await T.ask(f, 10); if (!ok(v0)) return null; const [u, v] = await T.ask(f, 17); return ok(v) && u.length < 5 ? [f, v, u] : null;
+  }
+  /* a rook ending: only kings, rooks and pawns */
+  async function rookEnd(T, x) {
+    const s = await T.spot('best.rookend'); if (s) { const g = at(s.moves, s.moves.length); return g && !g.in_check() ? best(T, g.fen(), '', -300, 700) : null; }
+    const g = new (C())(), l = []; x.moves.forEach((u, i) => { if (i > 40 && !g.in_check()) { const a = K.fromChess(g); if (men(a, 'w', 'nbq').length + men(a, 'b', 'nbq').length === 0 && men(a, 'w', 'r').length === 1 && men(a, 'b', 'r').length === 1) l.push(g.fen()); } g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); });
+    for (const f of mix(l).slice(0, 4)) { const r = await best(T, f, '', -300, 700); if (r) return r; } return null;
+  }
+  /* my rook against two pawns: [fen, 'r', result, move, good moves, [[bad move, his answer]]] */
+  async function pairs(T) {
+    const c = rnd(8), d = Math.random() < .7 ? Math.min(7, c + 1) : rnd(8), p = (1 + rnd(4)) * 8 + c, q = (1 + rnd(4)) * 8 + d; if (c === d) return null; const f = board([[p, 'p'], [q, 'p'], [near(p, 3), 'k'], [rnd(64), 'K'], [rnd(64), 'R']], 'w'); if (!f || K.bestCapture(load(f).a, 'w').gain > 90) return null;
+    const r = await small(T, f, 'r', v => (v > 420 ? 1 : Math.abs(v) < 26 ? 0 : v < -420 ? -1 : null), 18); return r && r[4].length && (r[2] < 0 || r[5].length > 1) ? r : null;
+  }
+
   /* ---------- which lists a drill reads ---------- */
   const MORE = { 't-want': ['stop'], 't-need': ['stop'], 't-pick': ['stop'], 't-find': ['stop'], 'w-his': ['stopahead'], 'b-keep': ['keep'], 'q-go': ['go'], 'tb-ways': ['back', 'twop'], 'tb-mid': ['twop'], 'tb-pawns': ['back', 'twop'], 'tb-wait': ['mid', 'back'], 'tb-pick': ['back'], 'tb-find': ['back'], 'qu-trade': ['qt'], 'qu-why': ['qt'], 'gv-cost': ['give.rook', 'give.pawn'], 'gv-gain': ['give.rook', 'give.pawn'], 'gv-yes': ['give.rook', 'give.pawn', 'giveno'], 'wk-who': ['who'], 'sg-rook': ['single'], 'sg-knight': ['single'], 'sg-pick': ['single'], 'sg-find': ['single'], 'hv-corner': ['heavy'], 'hv-which': ['heavy'], 'hv-hold': ['heavy'], 'sh-pick': ['shoulder'], 'sh-find': ['shoulder'], 'k-only': ['only'], 'w-pick': ['won'], 'w-find': ['won'], 'g-pick': ['shield'], 'g-find': ['shield'], 'e-kpk': ['kpk'],
-    'sl-now': ['best.slip'], 'sl-first': ['best.slip'], 'sl-pick': ['best.slip'], 'sl-find': ['best.slip'], 'of-take': ['ask.offer'], 'of-pick': ['best.offer'], 'of-find': ['best.offer'], 'gf-miss': ['ask.gift'], 'gf-yes': ['ask.gift'], 'dw-take': ['deal'], 'dw-rep': ['rep'], 'un-queen': ['best.queenodd'], 'un-qfind': ['best.queenodd'], 'b-or': ['minor'], 'r-which': ['ask.shift'], 'k-better': ['greater'], 'e-run': ['dash'],
+    'sl-now': ['best.slip'], 'sl-first': ['best.slip'], 'sl-pick': ['best.slip'], 'sl-find': ['best.slip'], 'of-take': ['ask.offer'], 'of-pick': ['best.offer'], 'of-find': ['best.offer'], 'gf-miss': ['ask.gift'], 'gf-yes': ['ask.gift'], 'dw-take': ['deal'], 'dw-rep': ['rep'], 'un-queen': ['best.queenodd'], 'un-qfind': ['best.queenodd'], 'b-or': ['minor'], 'r-which': ['ask.shift'], 'k-better': ['greater'], 'e-run': ['dash'], 'jd-who': ['judge'], 'jd-why': ['judge'], 'jd-plan': ['judge'], 'r-actp': ['best.rookend'], 'r-act': ['best.rookend'], 'sg-duo': ['pairs'], 'sg-duof': ['pairs'],
     'r-end': ['kpk'], 'hv-queen': ['heavyq'], 'c-sound': ['nosac'], 'o-best': ['open'], 'o-rule': ['open'], 'o-find': ['open'], 'z-any': ['zug'], 'z-pick': ['zug'], 'z-find': ['zug'], 'l-stale': ['save.stale'], 'l-perp': ['save.perp'], 'l-which': ['save.stale', 'save.perp'], 'pr-must': ['press.ask'], 'pr-what': ['press.ask'], 'm-when': ['minority.step', 'minority.hit'], 'ps-yes': ['step.run', 'step.free', 'step.lever', 'step.hit'], 'rv-judge': ['step.free', 'space.take', 'wake.small', 'hold.guard', 'passed.push', 'rooks.file', 'better.post'] };
   const STR = ['maroczy', 'stonewall', 'benoni', 'caro-slav', 'french', 'sicilian', 'alekhine'];
   function keys(d) {
@@ -196,11 +214,11 @@
   /* the position before move i of a game, and the move before it */
   function at(moves, i) { const g = new (C())(); for (const u of moves.slice(0, i)) if (!g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) return null; return g; }
   const WAY = { stop: (T, f) => stop(T, f), stopahead: (T, f) => stop(T, f, true), keep, go: run, qt, giveno: giveNo, who, only, won: (T, f) => result(T, f, true), shield: (T, f) => result(T, f, false) }, TAKE = ['back', 'mid', 'twop'], LIST = { stopahead: 'stop' };
-  Object.assign(WAY, { 'best.slip': slip, 'ask.shift': shift, greater, deal, minor, 'best.queenodd': odd, 'ask.gift': gift });
+  Object.assign(WAY, { 'best.slip': slip, 'ask.shift': shift, greater, deal, minor, 'best.queenodd': odd, 'ask.gift': gift, judge });
   const RARE = { 'ask.gift': f => giftAt(f), 'best.queenodd': f => X.extra.queenOdd(Y.look(f).a), minor: f => minorBoard(Y.look(f)) };        // seen in few games: every position of the game is looked at
   async function add(key, more, T) {
     const has = (l, f) => l.some(r => (Array.isArray(r) ? r[0] : r) === f), put = (l, r) => { if (!r || has(l, r[0])) return false; l.push(r); return true; }, P = more.plans;
-    if (['single', 'heavy', 'shoulder', 'dash'].includes(key)) { for (let i = 0; i < 40; i++) { const r = await { single, heavy, shoulder, dash }[key](T); if (r) return put(P[key], r); } return false; }
+    if (['single', 'heavy', 'shoulder', 'dash', 'pairs'].includes(key)) { for (let i = 0; i < 40; i++) { const r = await { single, heavy, shoulder, dash, pairs }[key](T); if (r) return put(P[key], r); } return false; }
     if (key === 'zug') { for (let i = 0; i < 60; i++) { const r = await zug(T); if (r) { if (r.no && !more.zugno.some(q => q[0] === r.no[0])) more.zugno.push(r.no); return put(more.zug, r.yes); } } return false; }
     if (key === 'heavyq') { for (let i = 0; i < 40; i++) { const r = await heavyQ(T); if (r) return put(P.heavy, r); } return false; }
     if (key.startsWith('save.')) { for (let i = 0; i < 4000; i++) { const r = await save(T, key.slice(5)); if (r) return put(more.save, r); if (i % 40 === 0) await new Promise(q => setTimeout(q)); } return false; }
@@ -212,6 +230,7 @@
     if (TAKE.includes(key)) { const g = new (C())(), c = []; x.moves.forEach((u, i) => { const m = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (m && m.captured && i > 8 && i < x.moves.length - 1 && !g.in_check()) c.push(i + 1); }); if (!c.length) return false; const i = any(c); return put(P[key], await back(T, at(x.moves, i).fen(), x.moves[i - 1], key)); }
     const NEW = { best: 1, ask: 1 }, into = NEW[j] ? (P[j][k] = P[j][k] || []) : null;
     if (key === 'rep') return put(P.rep, await rep(T, x));
+    if (key === 'best.rookend') { const r = await rookEnd(T, x); return r ? put(into, r) : false; }
     if (key === 'ask.offer' || key === 'best.offer') { for (let t = 0; t < 8; t++) { const r = x.moves.length > 24 && await (key === 'ask.offer' ? offer : offerBest)(T, x, 14 + rnd(x.moves.length - 16)); if (r) return put(into, r); } return false; }
     if (RARE[key]) { const s = await T.spot(key), l = []; if (s) { const g = at(s.moves, s.moves.length); if (g && !g.in_check()) l.push(g.fen()); } else { const g = new (C())(); for (let i = 0; i < x.moves.length; i++) { if (i > 14 && !g.in_check()) { const f = g.fen(); if (RARE[key](f)) l.push(f); } if (i % 8 === 0) await new Promise(r => setTimeout(r)); const u = x.moves[i]; g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } } if (!l.length) return false; return put(into || P[key], await WAY[key](T, any(l))); }
     if (key === 'open') { for (let t = 0; t < 5; t++) { const g = at(x.moves, 3 + rnd(14)); if (!g || g.in_check()) continue; const r = await open(T, g.fen()); if (r) return put(more.open, r); } return false; }
