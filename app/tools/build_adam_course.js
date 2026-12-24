@@ -66,6 +66,7 @@ for (const [f, sq, , , , last] of more.plans.twop) if (new Chess(f).moves({ verb
 for (const [f, sq, u, his, back] of more.plans.mid) if (!legal(f, u) || !legal(at(f, u), his) || !legal(f, back) || back.slice(2, 4) !== sq || u.slice(2, 4) === sq) throw new Error(`in between: ${u} ${f}`);
 for (const [f, u, , better] of more.plans.qt) if (!legal(f, u) || !legal(f, better)) throw new Error(`queen trade: ${u} ${f}`);
 for (const [f, u, good, bad] of more.plans.shoulder) for (const x of [u, ...good, ...bad.map(b => b[0])]) if (!legal(f, x)) throw new Error(`shoulder: ${x} ${f}`);
+for (const [f, kind, u, rest] of more.plans.who) { const l = X.plans.jobs(f, 'wake'); for (const [k, x] of [[kind, u], ...rest]) if (!l.some(q => q.kind === k && q.m.from + q.m.to === x.slice(0, 4))) throw new Error(`who: ${k} ${x} ${f}`); }
 for (const k in more.plans.look) for (const f of more.plans.look[k]) if (!new Chess(f).moves().length) throw new Error(`look ${k}: ${f}`);
 for (const k of ['keep', 'go']) for (const [f, u] of more.plans[k]) if (!legal(f, u)) throw new Error(`${k}: ${u} ${f}`);
 for (const e of X.ENDS) if (!e.open && !(more.ends[e.board || e.id] || []).length) throw new Error(`no board to play out: ${e.id}`);
