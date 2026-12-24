@@ -5,7 +5,8 @@
      positions.json  positions of grandmaster games with Adam's own answer (AdamGen.pack), used by the other lessons
      quiet.json      quiet moves that win, sorted by what they do, and boards where force wins; checked with Stockfish
      lessons.js      which positions a lesson needs; games.json: the ten model games
-   Output: course.json (lessons + positions), rules.json, games.json, quiet.json. When Adam's rules or questions change, build the positions again. */
+     more.json       boards for Adam's twelve tools (learn/adam-more.js)
+   Output: course.json (lessons + positions), rules.json, games.json, quiet.json, more.json. When Adam's rules or questions change, build the positions again. */
 const fs = require('fs'), path = require('path');
 global.window = global; require('../practice/chess.js'); global.AdamCore = require('../engines/adam2/adam-core.js');
 const G = require('../learn/adam-gen.js'), { LESSONS, HAND } = require('./adam_course/rules.js'), PLAN = require('./adam_course/lessons.js'), MAP = require('../engines/adam2/adam-lessons.js').MAP, RULES = require('../engines/adam2/adam-rules.js').ALL;
@@ -41,3 +42,13 @@ write('games.json', read('games.json'));
 const quiet = read('quiet.json');
 for (const k in quiet) for (const e of quiet[k]) { const m = legal(e.f, e.u); if (!m || m.san !== e.s || (k !== 'force' && !G.isQuiet(m))) throw new Error(`quiet ${k}: ${e.s} ${e.f}`); }
 write('quiet.json', quiet);
+
+/* Adam's twelve tools: boards of the seven structures, attacks from grandmaster games, endings to play out (made with Stockfish) */
+const more = read('more.json');
+for (const k in more.structures) for (const f of more.structures[k]) if (!new Chess(f).moves().length) throw new Error(`structure ${k}: ${f}`);
+for (const a of more.attacks) for (const [f, u, also] of a.l) for (const x of [u, ...also]) if (!legal(f, x)) throw new Error(`attack ${a.g[0]}: ${x} ${f}`);
+for (const k of ['won', 'shield', 'save']) for (const [f, u, , ok, bad] of more[k]) for (const x of [u, ...ok, ...bad.map(b => b[0])]) if (!legal(f, x)) throw new Error(`${k}: ${x} ${f}`);
+for (const [f, u] of more.nosac) if (!legal(f, u)) throw new Error(`nosac: ${u} ${f}`);
+for (const k in more.ends) for (const f of more.ends[k]) if (!new Chess(f).moves().length) throw new Error(`ending ${k}: ${f}`);
+for (const [f, , plan] of more.boards) for (const [, san] of plan) if (san && !new Chess(f).move(san)) throw new Error(`plan ${san}: ${f}`);
+write('more.json', more);
