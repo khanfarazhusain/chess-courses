@@ -279,6 +279,6 @@
   ].map(([id, goal, t, k, how, tip, topic, o]) => Object.assign({ id, goal, t, n: k, how, tip, topic }, o));
 
   X.TOPICS.splice(X.TOPICS.findIndex(t => t.id === 'review'), 0, ...TOPICS); X.DRILLS.push(...DRILLS); X.ENDS.push(...ENDS);
-  X.deep = { signs, forcing, left, before, note, report, load, SIGN, kit: { tools, load, after, lineOf, men, P, plural, arr, puz, any, uci, go, game } };      // kit: for adam-plans.js
+  X.deep = { KNOW, signs, forcing, left, before, note, report, load, SIGN, kit: { tools, load, after, lineOf, men, P, plural, arr, puz, any, uci, go, game } };      // kit: for adam-plans.js
   if (node) module.exports = X;
 })(typeof self !== 'undefined' ? self : this);
