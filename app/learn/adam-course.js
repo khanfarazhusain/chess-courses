@@ -5,7 +5,8 @@
    Bot game, model games and the player's own games ask Adam live (lanes 'coach' and 'check', the same workers the coach uses).
    Saved in the course progress as P.adam:
      lv: level, pace: questions per move, les: { lesson: [right at first try, questions, day] }, st: { step: [right, asked] } (older answers count less),
-     miss: questions missed lately, day: { d, n, r } today's practice, game: the bot game, set: last bot settings, test: best score */
+     miss: questions missed lately, day: { d, n, r } today's practice, game: the bot game, set: last bot settings, test: best score,
+     exam: { run: the open final exam, last: the last result, past: [[time, right, questions]] } */
 (() => {
   const START = 'learn/adam', G = window.AdamGen, B = window.AdamBasics, X = window.AdamMore, FILES = 'abcdefgh', START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const LEVELS = [['beginner', 'Beginner', 'Hints on. Calculate 1 move deep.'], ['middle', 'Middle', 'Hints only after a mistake. 2 moves deep.'], ['expert', 'Expert', 'No hints. 3 moves deep, in your head.']];
@@ -16,7 +17,7 @@
 
   /* ---------- saved progress ---------- */
   const st = () => (P.adam = Object.assign({ lv: 'beginner', pace: 'smart', les: {}, st: {}, miss: [], day: null, game: null, set: null, test: 0 }, P.adam));
-  const level = () => st().lv;
+  const level = () => (R && R.exam ? 'expert' : st().lv);              // no hints in the final exam
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const here = () => tab === 'learn' && learnRoute[0] === 'adam';
   const redraw = () => { if (here()) view(learnRoute.slice(1)); };
@@ -83,7 +84,10 @@
     if (s.open && s.ar) S.ar = s.ar;
     if (s.k === 'card') { S.done = true; S.ar = s.ar || []; S.sq = s.sq || []; if (s.line) { const x = s.line; W = { own: S, ply: 0, fen: s.fen, me: S.me, frames: [calcFrame(Object.assign({}, x, { fen: s.fen }))], fi: 0, k: 0, run: 0 }; setTimeout(() => { if (W && W.own === S && !W.playing && !W.k) { frame(); paint(); } }, 60); } }
   }
-  const good = ok => { if (S.first === null && !R.watch) { S.first = ok; if (S.s.k !== 'play') { R.asked++; if (ok) R.right++; record(S.s, ok); } if (R.onFirst) R.onFirst(ok, Date.now() - S.t0); } };
+  const good = ok => { if (S.first === null && !R.watch) { S.first = ok; if (S.s.k !== 'play') { R.asked++; if (ok) R.right++; record(S.s, ok); } if (R.onFirst) R.onFirst(ok, Date.now() - S.t0); if (R.exam && !ok) reveal(); } };
+  function reveal() {                                         // the final exam: one try, then the answer
+    const me = S; setTimeout(() => { if (S !== me) return; const why = S.msg ? S.msg[1] : 'Not known.'; if (!S.done) showAnswer(); S.msg = ['bad', why, 'This is the answer.']; redraw(); }, 0);
+  }
   const mark = (s, i, fade) => [s.line[i][0].slice(0, 2), s.line[i][0].slice(2, 4), i % 2 ? 'his' : s.kind, i + 1, fade];
   function done() {                                           // after every answer the board shows what the explanation is about
     const s = S.s, p = item() && item().p; S.done = true; S.sel = null; S.bad = ''; if (s.sq) S.sq = s.sq; if (s.ar) S.ar = s.ar;
@@ -166,7 +170,9 @@
   function ruleMove(m) {                                      // a rule's board example: play the move the rule asks for
     const s = S.s, u = uciOf(m);
     if (s.acc.includes(u)) { good(true); S.g.move(m.san); S.last = m.from + m.to; S.slide = true; S.n = ++serial; S.msg = null; done(); S.sq = []; redraw(); return; }
-    if (s.quiet || s.refute) return void quietWrong(m);
+    const w = s.why && s.why[u]; if (Array.isArray(w) && !R.exam) { S.bad = m.to; S.msg = ['info', `${m.san}:`, w[0]]; redraw(); return; }      // a good move, but not the job of this question: no mistake
+    if (w && !R.exam) { good(false); S.bad = m.to; S.msg = ['bad', `Not ${m.san}.`, `${[].concat(w)[0]}${level() === 'beginner' ? ` ${s.h}` : ''}`]; redraw(); return; }
+    if ((s.quiet || s.refute) && !R.exam) return void quietWrong(m);
     good(false); S.bad = m.to; S.tries = (S.tries || 0) + 1; S.msg = ['bad', `Not ${m.san}.`, S.tries > 1 || level() === 'beginner' ? s.h : 'Read the rule again.']; redraw();
   }
 
@@ -186,7 +192,7 @@
     let A = null; try { A = await allMoves(S.g.fen()); } catch (e) { /* no engine: only Adam's line counts */ } busy = ''; if (S !== me) return;
     const mine = A && A.m[u], best = A && A.m[want];
     if (mine && best && mine.c >= best.c - 35 && !mine.out) { calcStep(u, m, want); return; }
-    good(false); S.bad = m.to;
+    good(false); S.bad = m.to; if (R.exam) { S.msg = ['bad', `Not ${m.san}.`]; return; }
     const line = mine ? mine.pv.slice(1, 2) : [];
     await demo([u, ...line], g => {                          // show on the board why this answer is worse
       const last = g.history({ verbose: true }).pop();
@@ -378,7 +384,7 @@
   }
   const ruleName = id => { const r = DB.rules && DB.rules.r[id]; return r ? r.t : id; };
   function body() {
-    const s = S.s, D = S.done, lv = level(); let h = '';
+    const s = S.s, D = S.done, lv = level(); let h = s.limit ? clockHTML() : '';
     if (s.k === 'card') return `${s.html}${s.rule ? `<button class="btn ghost" data-ac="rule" data-v="${s.rule}">Lesson and more boards</button>` : ''}`;
     if (s.k === 'pick') h += options(s.o, s.a, 'opt');
     if (s.k === 'say') h += sayBody(s);
@@ -442,9 +448,9 @@
     const rail = names && steps.length > 1 ? `<div class="acrail" aria-label="Steps">${names.map((n, k) => { const l = it.sc.filter(x => x.step === n), i = l.filter(x => it.sc.indexOf(x) < R.n || (x === s && S.done)).length; return `<span class="${k === on ? 'on' : ''} ${l.length ? '' : 'none'}" ${k === on ? 'aria-current="step"' : ''}>${n}<i style="width:${l.length ? 100 * i / l.length : 0}%"></i></span>`; }).join('')}</div>` : '';
     const total = R.items.reduce((n, x) => n + x.sc.length, 0), at = R.items.slice(0, R.i).reduce((n, x) => n + x.sc.length, 0) + R.n + 1;
     const choose = R.kind === 'game' && s.k === 'play' && S.done && S.j.pts !== 3 && !S.j.shown;
-    const next = S.demoEnd ? '<button class="btn main" data-ac="try">Try again</button>' : S.done && !choose ? `<button class="btn main" data-ac="next" ${S.demo ? 'disabled' : ''}>${R.nextText ? R.nextText() : at === total ? 'Finish' : 'Next'}</button>` : !S.done ? `<button class="btn ghost" data-ac="show" ${busy || S.demo ? 'disabled' : ''}>Show me</button>` : '';
+    const next = S.demoEnd ? '<button class="btn main" data-ac="try">Try again</button>' : S.done && !choose ? `<button class="btn main" data-ac="next" ${S.demo ? 'disabled' : ''}>${R.nextText ? R.nextText() : at === total ? 'Finish' : 'Next'}</button>` : !S.done ? `<button class="btn ghost" data-ac="show" ${busy || S.demo ? 'disabled' : ''}>${R.exam ? 'I do not know' : 'Show me'}</button>` : '';
     main.innerHTML = page(R.title, R.back, `${rail}<div class="acgrid"><div class="acleft">${sceneBoard()}<p class="acturn"><span>I am ${sideName(S.me)}</span><span>${it.head ? esc(it.head) : ''}</span></p></div>
-      <section class="card acpanel" aria-live="polite"><p class="actop"><span>${s.step ? `${s.step}: ${esc(G.ASKS[s.step] || '')}` : esc(s.top || '')}</span><span>${R.kind === 'out' && s.k === 'out' ? `Move ${R.o.n + 1}` : R.kind === 'game' || R.kind === 'guess' ? `${R.n + 1} / ${it.sc.length}` : R.count != null && s.k !== 'card' && R.kind !== 'endless' ? `No. ${R.count + 1}` : `${at} / ${total}`}</span></p><h3>${esc(s.t)}</h3>${busy ? `<p class="acbusy">${esc(busy)}…</p>` : ''}${walking(S) ? walkHTML(W) : ''}${body()}${it.p && s.step && s.fen === it.p.f ? stepBox(it, s) : ''}<div class="tnav acnav">${next}</div>${R.foot ? R.foot() : ''}</section></div>`, 'acrun');
+      <section class="card acpanel" aria-live="polite"><p class="actop"><span>${R.exam ? esc(S.done ? it.where : 'Final exam') : s.step ? `${s.step}: ${esc(G.ASKS[s.step] || '')}` : esc(s.top || '')}</span><span>${R.kind === 'out' && s.k === 'out' ? `Move ${R.o.n + 1}` : R.kind === 'game' || R.kind === 'guess' ? `${R.n + 1} / ${it.sc.length}` : R.count != null && s.k !== 'card' && R.kind !== 'endless' ? `No. ${R.count + 1}` : `${at} / ${total}`}</span></p><h3>${esc(s.t)}</h3>${busy ? `<p class="acbusy">${esc(busy)}…</p>` : ''}${walking(S) ? walkHTML(W) : ''}${body()}${it.p && s.step && s.fen === it.p.f ? stepBox(it, s) : ''}<div class="tnav acnav">${next}</div>${R.foot ? R.foot() : ''}</section></div>`, 'acrun');
     if (S.done && !choose) { const b = main.querySelector('[data-ac=next]'); if (b && !matchMedia('(pointer:coarse)').matches) b.focus({ preventScroll: true }); }
   }
   const stepBars = src => { const l = Object.entries(src).filter(([, v]) => v[1] > 0); return l.length ? `<div class="acbars">${l.map(([k, v]) => `<div><span>${k}</span><u><i style="width:${Math.round(100 * v[0] / v[1])}%"></i></u><span>${Math.round(100 * v[0] / v[1])}%</span></div>`).join('')}</div>` : ''; };
@@ -840,17 +846,18 @@
     if (!d.src || d.live) for (const i of packOrder(d.id)) { if (ex.length > 2) break; const p = DB.course.packs[i]; if (d.when && !d.when(new Chess(p.f))) continue; const s = [].concat(makeOf(d, p) || [])[0]; if (s) ex.push([p, s]); }
     return [['What it is', `<p>${esc(d.what)}</p>`], ['How to look', `<ol class="acul">${d.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`], ['Shortcuts for speed', `<ul class="acul">${d.fast.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`]].map(([t, h], i) => {
       const [p, s] = ex[i % (ex.length || 1)] || []; if (!s) return { sc: [card(`${d.t}: ${t.toLowerCase()}`, h, { top: topOf(d) })] };
-      const line = s.k === 'calc' ? s : null, ans = s.k === 'pick' ? s.o[s.a] : s.k === 'tap' ? G.list(s.want) : s.k === 'find' ? G.list(s.m.slice(0, 6)) : s.k === 'move' ? play(new Chess(s.fen), s.acc[0]).san : '', extra = s.w && !s.w.startsWith(ans) ? ' ' + s.w : s.w ? ' ' + s.w.slice(ans.length).replace(/^[.: ]+/, '') : '';
+      const line = s.k === 'calc' ? s : null, ans = s.k === 'pick' ? s.o[s.a] : s.k === 'tap' ? G.list(s.want) : s.k === 'find' ? G.list(s.m.slice(0, 6)) : s.k === 'move' ? play(new Chess(s.fen), s.acc[0]).san : '', extra = s.w && !s.w.startsWith(ans) ? ' ' + s.w : s.w ? ' ' + s.w.slice(ans.length).replace(/^[.: ]+/, '').replace(/^[a-z](?![1-8x])/, c => c.toUpperCase()) : '';
       return { p: p || null, sc: [card(t, `${h}<p class="acon"><b>On the board:</b> ${esc(s.t)}\n<b>${esc(ans)}</b>${ans && !/[.?!]$/.test(ans) ? '.' : ''}${esc(extra)}</p>`, { top: d.t, fen: s.fen, side: s.side, sq: s.sq || [], ar: s.ar || [], last: s.last || (p && p.last && s.fen === p.f ? p.last[0] + p.last[1] : ''), line })] };
     });
   }
   async function light(fen, moves, fens) {                     // the facts of a board without the long calculation
     const r = await Engines.bestMove('adam2', fen, { level: 1, method: 'course', trace: true, all: true, lane: 'coach', moves, fens }); return G.pack(fen, moves, r, fens[fens.length - 1]);
   }
+  const liveSkill = run => { let d = run.pickSkill(); for (let i = 0; i < 60 && d.src && !d.live; i++) d = run.pickSkill(); return d; };      // a skill whose boards come from games
   async function drillBoard(run) {                             // one new question from a grandmaster game or from a game of Adam
     const mine = adamGames(), same = run.kinds.slice(-2);
     for (let t = 0; t < 400 && R === run; t++) {
-      const d = run.pickSkill(), x = mine.length && Math.random() < .3 ? any(mine) : await libraryGame(), l = plies(x).filter(i => !d.late || i > x.g.moves.length * .6), at = any(l); if (at == null) continue;
+      const d = liveSkill(run), x = mine.length && Math.random() < .3 ? any(mine) : await libraryGame(), l = plies(x).filter(i => !d.late || i > x.g.moves.length * .6), at = any(l); if (at == null) continue;
       const m = x.g.moves.slice(0, at), { c, fens } = position(m); if (c.game_over() || (d.when && !d.when(c))) continue;
       const p = await (d.deep ? adam : light)(c.fen(), m, fens.slice(0, -1)), s = makeOf(d, p); if (!s) continue;
       const k = kindOf(s); if (k && t < 14 && same.length > 1 && same.every(z => z === k)) continue;
@@ -859,7 +866,7 @@
     return null;
   }
   function packBoard(run) {                                     // the boards of the course come at once, while the next ones are prepared
-    const d = run.pickSkill(), same = run.kinds.slice(-2); run.packs[d.id] = run.packs[d.id] || packOrder(d.id);
+    const d = liveSkill(run), same = run.kinds.slice(-2); run.packs[d.id] = run.packs[d.id] || packOrder(d.id);
     for (let t = 0, l = run.packs[d.id]; l.length; t++) { const p = DB.course.packs[l.pop()]; if (d.when && !d.when(new Chess(p.f))) continue; const s = makeOf(d, p); if (!s) continue; const k = kindOf(s); if (k && t < 25 && same.length > 1 && same.every(z => z === k)) continue; return { p, s, k, d, head: 'Grandmaster game' }; }
     return null;
   }
@@ -897,33 +904,100 @@
   async function drillTurn() {
     const run = R; let x = null; const d = run.pickSkill();
     if (d.src && (!d.live || Math.random() < .5)) x = ownBoard(run, d);
-    if (!x) x = run.queue.shift() || packBoard(run); fill(run); if (!x && run.noLive) { finish(); return; }
+    if (!x) x = run.queue.shift() || packBoard(run) || (d.src && ownBoard(run, d)) || null; fill(run); if (!x && run.noLive) { finish(); return; }
     if (!x) { S = null; busy = 'The next board is coming'; redraw(); await new Promise(r => { run.wake = r; }); run.wake = null; if (R !== run || run.end) return; busy = ''; x = run.queue.shift(); if (!x) { err = 'The grandmaster games need internet the first time. Try again.'; redraw(); return; } }
     err = ''; busy = ''; run.count = run.asked; if (/^b\/mix/.test(run.route)) run.drill = x.d; run.kinds.push(x.k); if (run.kinds.length > 9) run.kinds.shift();
     run.items = [{ p: x.p, sc: [].concat(x.s), head: x.head }]; run.i = 0; run.n = -1; nextScene(); if (!S.last && x.p && x.p.last && S.s.fen === x.p.f && S.s.k !== 'calc') S.last = x.p.last[0] + x.p.last[1]; redraw();
   }
+  /* ---------- the final exam: every part of the course in one test ----------
+     A question: { sec: its part ('Steps', 'Basics', 'Rules' or the id of a topic), id: the step, skill or rule, s: the scene }.
+     The questions are made once and saved with the answers, so the exam can be left and continued. */
+  const PASS = 80, exam = () => { const T = st(); return (T.exam = T.exam || { run: null, last: null, past: [] }); };
+  const examTopics = () => X.TOPICS.filter(t => toolsOf(t.id).length), examSize = () => Math.max(60, 18 + examTopics().length), examPart = q => (X.TOPICS.find(t => t.id === q.sec) || { t: { Steps: 'The six steps', Basics: 'Basics', Rules: 'Adam’s 100 rules' }[q.sec] }).t;
+  const examName = q => (q.sec === 'Rules' ? DB.rules.r[q.id].t : q.sec === 'Steps' ? q.id : drillOf(q.id).t), examWhere = q => `${examPart(q)}${/\?$/.test(examPart(q)) ? '' : ':'} ${examName(q)}`;
+  function examPlan() {
+    const mix = l => G.shuffle(l, String(Math.random())), two = l => { const a = mix(l)[0], b = mix(l.filter(d => d !== a && (d.group || '') !== (a.group || '')))[0] || mix(l.filter(d => d !== a))[0] || a; return [a, b]; };
+    return mix([...G.MID.map(id => ({ sec: 'Steps', id })), ...mix(B.DRILLS).slice(0, 4).map(d => ({ sec: 'Basics', id: d.id })), ...mix(RULES()).slice(0, 8).map((id, i) => ({ sec: 'Rules', id, name: i < 3 })), ...mix(examTopics()).flatMap((t, i) => two(toolsOf(t.id)).slice(0, i < examSize() - 18 - examTopics().length ? 2 : 1).map(d => ({ sec: t.id, id: d.id })))]);
+  }
+  function examScene(q) {
+    if (q.sec === 'Steps') { for (const i of packOrder(q.id)) { const p = DB.course.packs[i], s = any(G.scenes(p, { level: 'middle', pace: 'full' }).filter(s => s.step === q.id && ['tap', 'pick', 'find', 'calc'].includes(s.k) && s.v >= 1)); if (s) return withFen([s], p)[0]; } return null; }
+    if (q.sec === 'Rules') { serial++; if (q.name) return memScene(q.id, Math.random() < .5 ? 0 : 1); const s = ruleScene(q.id, any(DB.rules.r[q.id].ex)); return Object.assign(s, { t: `${s.top}. ${s.t}` }); }
+    const d = drillOf(q.id), one = { kinds: [], packs: {}, pickSkill: () => d }, x = (d.src && ownBoard(one, d)) || (!d.src || d.live ? packBoard(one) : null); if (!x) return null;
+    const s = Object.assign({}, [].concat(x.s)[0]); s.t = s.t.replace(/^Part 1\. /, ''); if (['tactics', 'tactics2'].includes(q.sec) && s.k === 'move') { s.t = 'Find the best move.'; s.w = `${d.t}. ${s.w}`; } return s;
+  }
+  async function buildExam() {                                 // [questions]; a skill without a board on this device gives its place to another one
+    const run = R, plan = examPlan(), out = []; await Promise.all([load('more'), loadThemes(plan.map(q => drillOf(q.id)).filter(Boolean)).catch(() => {})]);
+    for (const q of plan) {
+      if (R !== run) return null; busy = `Question ${out.length + 1} of ${plan.length} is made`; redraw(); await wait(0);
+      const spare = q.sec === 'Steps' || q.sec === 'Rules' ? [] : G.shuffle((q.sec === 'Basics' ? B.DRILLS : toolsOf(q.sec)).filter(d => d.id !== q.id && !themesOf([d]).length), q.id).map(d => d.id);
+      for (const id of [q.id, ...spare]) { let s = null; try { s = examScene(Object.assign(q, { id })); } catch (e) { /* the next skill */ } if (s) { out.push({ sec: q.sec, id, s }); break; } }
+    }
+    return out;
+  }
+  async function openExam() {
+    const E = exam(); R = { route: 'exam/go', kind: 'exam', title: 'Final exam', back: START + '/exam', items: [], i: 0, n: -1, end: false, run: ++serial, turn: openExam }; S = null; err = '';
+    if (!E.run) {
+      const run = R; busy = 'The exam is made'; redraw(); let q = null; try { q = await buildExam(); } catch (e) { q = []; } if (R !== run) return; busy = '';
+      if (!q || q.length < 40) { err = 'The exam needs internet the first time. Try again.'; redraw(); return; } E.run = { q, r: [], ms: 0 }; save();
+    }
+    const run = E.run, foot = () => '<p class="acnote">One try for each question. Every answer is saved: you can stop and go on later.</p>';
+    if (run.r.length >= run.q.length) { examOver(); go(START + '/exam'); return; }
+    begin({ route: 'exam/go', kind: 'exam', exam: true, title: 'Final exam', back: START + '/exam', items: run.q.map(q => ({ p: null, where: examWhere(q), sc: [q.s] })), i: run.r.length, foot, onFirst: (ok, ms) => { run.r.push(ok ? 1 : 0); run.ms += Math.min(ms, 300000); save(); }, onEnd: examOver, endHTML: examHTML }); redraw();
+  }
+  function examOver() {
+    const E = exam(), { q, r, ms } = E.run, sec = {}, right = r.filter(Boolean).length, clean = id => endState(id)[1], one = f => any(X.ENDS.filter(f)).id;
+    q.forEach((x, i) => { const z = sec[x.sec] = sec[x.sec] || [0, 0]; z[0] += r[i]; z[1]++; });
+    const first = !E.past.some(x => 100 * x[1] >= PASS * x[2]); E.last = { right, n: q.length, ms, sec, bad: q.filter((x, i) => !r[i]), play: [one(e => e.goal === 'win' && !e.open), one(e => e.goal !== 'win' && !e.open), one(e => e.open)].map(id => [id, clean(id)]) };
+    E.past = [[Date.now(), right, q.length]].concat(E.past).slice(0, 10); E.run = null; save(); Progress.addXP(first && 100 * right >= PASS * q.length ? 50 : 10);
+  }
+  const examWeak = q => (q.sec === 'Rules' ? `rule/${q.id}` : q.sec === 'Steps' ? `l/${(DB.course.lessons.find(l => l.step === G.MID.indexOf(q.id) + 1) || { id: 'b1' }).id}` : `b/${q.id}`);
+  function examHTML() {
+    const E = exam(), L = E.last, p = Math.floor(100 * L.right / L.n), ok = p >= PASS, played = L.play.filter(([id, n]) => endState(id)[1] > n).length, part = Object.entries(L.sec).map(([sec, [a, b]]) => ({ sec, a, b, t: examPart({ sec }) })).sort((x, y) => x.a / x.b - y.a / y.b || y.b - x.b);
+    const weak = L.bad.filter((q, i) => L.bad.findIndex(x => x.sec === q.sec && x.id === q.id) === i);
+    return `<section class="card tend"><span class="tbig">${ok ? (played === L.play.length ? '🏆' : '✅') : '💪'}</span><h3>${ok ? (played === L.play.length ? 'You think like Adam' : 'Exam passed') : 'Not passed yet'}</h3><p>${L.right} of ${L.n} right: ${p}%. You need ${PASS}%.</p><p class="acnote">Your thinking time: ${plural(Math.max(1, Math.round(L.ms / 60000)), 'minute')}.${E.past.length > 1 ? ` Best of your last ${E.past.length} exams: ${Math.max(...E.past.map(x => Math.floor(100 * x[1] / x[2])))}%.` : ''}</p></section>
+      <section class="card acpart"><b>Second part: play it out</b><p class="acnote">Against an engine, without help and without taking a move back. ${played} of ${L.play.length} done.</p><div>${L.play.map(([id, n]) => { const e = X.ENDS.find(x => x.id === id); return `<a class="acles" href="#${START}/end/${id}"><i>${endState(id)[1] > n ? '✓' : ''}</i><span>${esc(e.t)}<small>${e.open ? 'From the first move of a game' : e.goal === 'win' ? 'Win it' : 'Hold the draw'}</small></span><em>›</em></a>`; }).join('')}</div></section>
+      ${weak.length ? `<section class="card acpart"><b>Train these first</b><p class="acnote">You missed a question here.</p><div>${weak.slice(0, 10).map(q => `<a class="acles" href="#${START}/${examWeak(q)}"><i></i><span>${esc(examName(q))}<small>${esc(examPart(q))}</small></span><em>›</em></a>`).join('')}</div>${weak.length > 10 ? `<p class="acnote">And ${weak.length - 10} more.</p>` : ''}<a class="btn ghost wide" href="#${START}/exam/miss">See my ${plural(L.bad.length, 'mistake')} again</a></section>` : ''}
+      <section class="card acpart"><b>Every part</b><div class="acbars acexam">${part.map(x => `<div><span>${esc(x.t)}</span><u><i style="width:${100 * x.a / x.b}%"></i></u><span>${x.a} of ${x.b}</span></div>`).join('')}</div></section>
+      <a class="btn main wide" href="#${START}/exam/go">${ok ? 'New exam, new boards' : 'Try again with new boards'}</a><a class="btn ghost wide" href="#${START}">Back to the course</a>`;
+  }
+  function drawExam() {
+    const E = exam(), run = E.run, n = examSize();
+    main.innerHTML = page('Final exam', START, `<section class="card achero"><h3>${run ? 'Your exam is open' : 'The whole course in one test'}</h3>${run ? `${bar(run.r.length, run.q.length)}<p class="acnote">${run.r.length} of ${run.q.length} answered.</p><a class="btn main wide" href="#${START}/exam/go">Go on</a>` : `<p>${n} questions from every part: the six steps, the basics, the 100 rules and all of Adam’s tools. In any order, like in a real game.</p><ul class="acul"><li>One try for each question, no hints.</li><li>After each answer you see the right one.</li><li>You can stop and go on later.</li><li>${PASS}% right is a pass.</li><li>Then three boards to play out against an engine.</li></ul>${E.last ? '' : `<a class="btn main wide" href="#${START}/exam/go">Start the exam</a>`}`}</section>${E.last && !run ? examHTML() : ''}`, 'achome');
+  }
+  function openMisses() {                                      // the missed questions once more, now with hints
+    const L = exam().last; if (!L || !L.bad.length) { location.hash = `#${START}/exam`; return; }
+    begin({ route: 'exam/miss', kind: 'lesson', title: 'My mistakes in the exam', back: START + '/exam', items: L.bad.map(q => ({ p: null, sc: [q.s] })), done: 'All mistakes seen' });
+  }
+  function examCard() {
+    const E = exam(), best = Math.max(0, ...E.past.map(x => Math.floor(100 * x[1] / x[2])));
+    return `<section class="card acpart"><b>Final exam</b><div><a class="acles" href="#${START}/exam"><i>${best >= PASS ? '✓' : '🎓'}</i><span>The whole course in one test<small>${E.run ? `${E.run.r.length} of ${E.run.q.length} answered` : 'Every step, rule and tool, no hints'}</small></span><em>${best ? best + '%' : '›'}</em></a></div></section>`;
+  }
+
   const topOf = d => (d.topic ? X.TOPICS.find(t => t.id === d.topic).t : 'Basics');
 
   /* ---------- Adam's tools: a page for each topic, and its pages on the board ---------- */
-  const TBASE = { defend: ['attack', 'last', 'exchange'], tactics: ['hisloose', 'pin', 'checks'], attack: ['attackking', 'kingwalk', 'checks'], plan: ['worst', 'target', 'centre'], square: ['worst', 'safe'], structures: ['centre', 'weak'], sac: ['exchange', 'calc'], trade: ['exchange', 'count'], key: ['captures', 'checks'], checks: ['checks', 'kingwalk'], won: ['count', 'last'], shield: ['attack', 'kingwalk'], save: ['checks'] };
+  const TBASE = { defend: ['attack', 'last', 'exchange'], tactics: ['hisloose', 'pin', 'checks'], attack: ['attackking', 'kingwalk', 'checks'], plan: ['worst', 'target', 'centre'], square: ['worst', 'safe'], structures: ['centre', 'weak'], sac: ['exchange', 'calc'], trade: ['exchange', 'count'], key: ['captures', 'checks'], checks: ['checks', 'kingwalk'], signs: ['last', 'checks', 'kingwalk'], lines: ['last', 'attack', 'pin'], tactics2: ['pin', 'exchange', 'checks'], opening: ['last', 'centre', 'safe'], pieces: ['count'], zug: ['kingwalk'], clock: ['hisloose', 'safe', 'attack'], won: ['count', 'last'], race: ['calc', 'attackking'], iqp: ['weak', 'exchange'], stop: ['last', 'attack'], minority: ['weak', 'count'], colours: ['worst'], rooks: ['worst', 'safe'], passed: ['count', 'safe'], two: ['weak', 'target'], pair: ['exchange'], space: ['centre', 'worst'], centre: ['kingwalk', 'attackking'], takeback: ['exchange', 'weak'], queen: ['safe', 'attack'], facing: ['attackking'], uneven: ['count', 'exchange'], shield: ['attack', 'kingwalk'], save: ['checks'] };
   const toolsOf = id => X.DRILLS.filter(d => d.topic === id), endsOf = id => X.ENDS.filter(e => e.topic === id), endState = id => (st().ends || {})[id] || [0, 0, 0];
   const topicDone = t => [toolsOf(t.id).filter(d => ready(d.id)).length + endsOf(t.id).filter(e => endState(e.id)[1] > 0).length, toolsOf(t.id).length + endsOf(t.id).length];
+  const topicOK = t => { const [a, b] = topicDone(t); return b > 0 && a === b; }, topicRows = l => l.map(t => { const [a, b] = topicDone(t); return `<a class="acles" href="#${START}/t/${t.id}"><i>${topicOK(t) ? '✓' : t.icon}</i><span>${esc(t.t)}<small>${esc(t.q)}</small></span><em>${b ? `${a}/${b}` : '›'}</em></a>`; }).join('');
   const loadPage = (title, back) => { main.innerHTML = page(title, back, '<p class="muted center">Loading…</p>'); };
   /* the files a page needs; true when they are here, otherwise the page is drawn again when they are */
   function have(l, title, back) {
     const miss = themesOf(l); if (DB.more && !miss.length) return true; loadPage(title, back);
     if (!have.on) { have.on = true; Promise.all([load('more'), loadThemes(l)]).catch(() => { failed = true; }).then(() => { have.on = false; redraw(); }); } return false;
   }
-  const endRows = l => l.map(e => { const [n, clean, best] = endState(e.id); return `<a class="acles" href="#${START}/end/${e.id}"><i>${clean ? '✓' : ''}</i><span>${esc(e.t)}<small>${e.goal === 'win' ? `Win it${e.n ? `, goal ${e.n} moves` : ''}` : 'Hold the draw'}${best && e.goal === 'win' ? `. Best: ${plural(best, 'move')}` : ''}</small></span><em>${clean ? 'Done' : n ? 'With help' : 'New'}</em></a>`; }).join('');
+  const endRows = l => l.map(e => { const [n, clean, best] = endState(e.id); return `<a class="acles" href="#${START}/end/${e.id}"><i>${clean ? '✓' : ''}</i><span>${esc(e.t)}<small>${e.open ? 'Against an engine, from many first moves' : e.goal === 'win' ? `Win it${e.n ? `, goal ${e.n} moves` : ''}` : 'Hold the draw'}${best && e.goal === 'win' ? `. Best: ${plural(best, 'move')}` : ''}</small></span><em>${clean ? 'Done' : n ? 'With help' : 'New'}</em></a>`; }).join('');
   function drawTopic(id) {
     const t = X.TOPICS.find(x => x.id === id); if (!t) { location.hash = '#' + START; return; } if (id === 'review') { drawReview(); return; }
-    const l = toolsOf(id), E = endsOf(id), groups = [...new Set(l.map(d => d.group || ''))], need = (TBASE[id] || []).filter(x => !ready(x)), [n, all] = topicDone(t), nx = nextSkill(l.map(d => d.id));
-    main.innerHTML = page(t.t, START, `<section class="card achero"><h3>${t.icon} ${esc(t.q)}</h3>${bar(n, all)}<p class="acnote">${n} of ${all} ready.</p><a class="btn main wide" href="#${START}/how/${id}">How Adam does it, on the board</a>${nx ? `<a class="btn ghost wide" href="#${START}/b/${nx}">Practice: ${esc(X.byId(nx).t)}</a>` : ''}${l.length > 2 ? `<a class="btn ghost wide" href="#${START}/b/mix-${id}">Mix this topic</a>` : ''}</section>
-      ${need.length ? `<section class="card acpart"><b>Helps you first</b><div>${skillRows(need.map(B.byId))}</div></section>` : ''}
+    const l = toolsOf(id), E = endsOf(id), groups = [...new Set(l.map(d => d.group || ''))], need = (TBASE[id] || []).filter(x => !ready(x)), [n, all] = topicDone(t), nx = nextSkill(l.map(d => d.id)), i = X.TOPICS.indexOf(t), to = X.TOPICS[i + 1], first = t.first.map(k => X.TOPICS.find(x => x.id === k)).filter(x => !topicOK(x));
+    main.innerHTML = page(t.t, START, `<section class="card achero"><p class="acnote">Tools, part ${X.CHAPTERS.indexOf(t.ch) + 1}: ${esc(t.ch.t)}</p><h3>${t.icon} ${esc(t.q)}</h3>${bar(n, all)}<p class="acnote">${n} of ${all} ready.</p><a class="btn main wide" href="#${START}/how/${id}">How Adam does it, on the board</a>${nx ? `<a class="btn ghost wide" href="#${START}/b/${nx}">Practice: ${esc(X.byId(nx).t)}</a>` : ''}${l.length > 2 ? `<a class="btn ghost wide" href="#${START}/b/mix-${id}">Mix this topic</a>` : ''}</section>
+      ${need.length || first.length ? `<section class="card acpart"><b>Helps you first</b><div>${topicRows(first)}${skillRows(need.map(B.byId))}</div></section>` : ''}
       ${id === 'attack' ? `<section class="card"><b>Whole attacks, move by move</b><p>You lead a grandmaster’s attack from the first move to the end. Every move has a job.</p><a class="btn main wide" href="#${START}/attack/next">${Object.keys(st().atk || {}).length ? 'Next attack' : 'Start an attack'}</a><p class="acnote">${Object.keys(st().atk || {}).length} played.</p></section>` : ''}
       ${E.length ? `<section class="card acpart"><b>Play it to the end</b><p class="acnote">Against an engine. A move that throws the result away comes back, and you see why. The boards never end.</p><div>${endRows(E)}</div></section>` : ''}
       ${groups.map(g => { const k = l.filter(d => (d.group || '') === g); return k.length ? `<section class="card acpart"><b>${esc(g || 'Practice without end')}</b><div>${skillRows(k)}</div></section>` : ''; }).join('')}
-      <section class="card">${t.say.map(([h, x]) => `<h4>${esc(h)}</h4>${rich(x)}`).join('')}</section>`, 'achome');
+      <section class="card">${t.say.map(([h, x]) => `<h4>${esc(h)}</h4>${rich(x)}`).join('')}</section>
+      ${t.rules.length ? `<section class="card acpart"><b>Adam’s rules for this</b><div>${t.rules.map(k => `<a class="acles" href="#${START}/rule/${k}"><i>📜</i><span>${esc(DB.rules.r[k].t)}<small>${esc(DB.rules.r[k].w)}</small></span><em>›</em></a>`).join('')}</div></section>` : ''}
+      ${to ? `<section class="card acpart"><b>After this</b><div>${topicRows([to])}</div></section>` : ''}`, 'achome');
   }
   function openHow(id) {                                         // the explanation of a topic: every page with a solved board
     const t = X.TOPICS.find(x => x.id === id), l = toolsOf(id).filter(d => !d.group).length ? toolsOf(id).filter(d => !d.group) : toolsOf(id), pages = [];
@@ -931,11 +1005,11 @@
     t.say.forEach(([h, x], i) => { const c = l.length ? solved(l[i % l.length]) : null; pages.push(c ? Object.assign(c, { t: h, top: t.t, html: rich(x) + (c.html.match(/<p class="acon">[\s\S]*$/) || [''])[0] }) : card(h, rich(x), Object.assign({ top: t.t }, endBoard(id, i)))); });
     if (id === 'structures') Object.entries(X.STRUCT).forEach(([k, z]) => { const c = solved(X.byId('x-' + k)), f = DB.more.structures[k][0]; const pawns = (z.see.match(/\b[a-h][1-8]\b/g) || []).filter(q => { const p = new Chess(f).get(q); return p && p.type === 'p'; }).map(q => [q, 'target']); pages.push(Object.assign(c, { t: z.t, top: t.t, fen: f, side: 'w', last: '', ar: [], line: null, sq: pawns, html: `<p>${esc(z.see)}</p><p><b>White</b></p><p>${esc(z.W)}.</p><p><b>Black</b></p><p>${esc(z.B)}.</p>` })); });
     else l.forEach(d => pages.push(...drillCards(d).slice(0, 2).map((x, i) => Object.assign(x.sc[0], { t: i ? `${d.t}: how to look` : d.t, top: t.t }))));
-    if (id === 'endings') X.ENDS.filter(e => e.topic === id).forEach(e => pages.push(card(e.t, `${howList(e)}<p class="acso">${esc(e.tip)}</p>`, Object.assign({ top: t.t }, endBoard(id, 0, e)))));
+    if (l.length) X.ENDS.filter(e => e.topic === id).forEach(e => pages.push(card(e.t, `${howList(e)}<p class="acso">${esc(e.tip)}</p>`, Object.assign({ top: t.t }, endBoard(id, 0, e)))));
     begin({ route: 'how/' + id, kind: 'how', title: t.t, back: `${START}/t/${id}`, items: pages.map(c => ({ p: null, sc: [c] })), done: 'Now practise it', after: [`${START}/t/${id}`, 'To the practice'] });
   }
   const howList = e => `<ol class="acul">${e.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
-  const endBoard = (id, i, e = endsOf(id)[i] || endsOf(id)[0]) => { if (!e) return {}; const f = DB.more.ends[e.id][0]; return { fen: f, side: f.split(' ')[1] }; };
+  const endBoard = (id, i, e = endsOf(id)[i] || endsOf(id)[0]) => { if (!e) return {}; const f = DB.more.ends[e.board || e.id][0]; return { fen: f, side: f.split(' ')[1] }; };
 
   /* ---------- a whole attack, move by move ---------- */
   function openAttack(n) {
@@ -952,24 +1026,37 @@
   }
   function openEnd(id) {
     const e = X.ENDS.find(x => x.id === id), first = !endState(id)[0]; let fen = X.endFen(e, DB.more); const T = st(), old = (T.endAt || {})[id]; if (fen === old) fen = X.endFen(e, DB.more); T.endAt = Object.assign({}, T.endAt, { [id]: fen });
-    const me = fen.split(' ')[1], s = { id: 'out', k: 'out', step: '', top: e.t, t: e.goal === 'win' ? (id === 'wonmid' ? 'I am ahead. Bring it home.' : 'Win this ending.') : 'Hold this position.', fen, side: me };
-    begin({ route: 'end/' + id, kind: 'out', title: e.t, back: `${START}/t/${e.topic}`, items: (first ? [{ p: null, sc: [card(e.t, `<p>${e.goal === 'win' ? 'I win this.' : 'I am weaker here, but it is a draw.'}</p>${howList(e)}<p class="acso">${esc(e.tip)}</p>`, { top: X.TOPICS.find(t => t.id === e.topic).t, fen, side: me })] }] : []).concat({ p: null, sc: [s] }),
-      o: { e, me, n: 0, back: 0, help: 0, v: e.goal === 'win' ? 900 : 0, best: null, keys: {} }, endHTML: () => outEnd(), foot: () => (S && S.s.k === 'out' ? `<details class="acmore" data-fold="how" ${fold.how ? 'open' : ''}><summary>How to play it</summary>${howList(e)}<p class="acso">${esc(e.tip)}</p></details><div class="acfoot"><span>${plural(R.o.back, 'move')} taken back${R.o.help ? `, ${R.o.help} shown` : ''}</span><button class="aclink" data-ac="outnew">Another board</button></div>` : '') });
+    const me = fen.split(' ')[1], s = { id: 'out', k: 'out', step: '', top: e.t, t: e.open ? 'Play ten good moves.' : e.goal === 'win' ? (/won/.test(id) ? 'I am ahead. Bring it home.' : 'Win this ending.') : 'Hold this position.', fen, side: me };
+    begin({ route: 'end/' + id, kind: 'out', title: e.t, back: `${START}/t/${e.topic}`, items: (first ? [{ p: null, sc: [card(e.t, `<p>${e.open ? 'I play the first moves of a game. After ten good ones the job is done.' : e.goal === 'win' ? 'I win this.' : 'I am weaker here, but it is a draw.'}${e.clock ? ` My clock shows ${e.clock} seconds for all my moves. It stops while he thinks.` : ''}</p>${howList(e)}<p class="acso">${esc(e.tip)}</p>`, { top: X.TOPICS.find(t => t.id === e.topic).t, fen, side: me })] }] : []).concat({ p: null, sc: [s] }),
+      o: { e, me, n: 0, back: 0, help: 0, v: e.goal === 'win' ? 900 : 0, best: null, keys: {}, left: e.clock ? e.clock * 1000 : 0 }, endHTML: () => outEnd(), foot: () => (S && S.s.k === 'out' ? `<details class="acmore" data-fold="how" ${fold.how ? 'open' : ''}><summary>How to play it</summary>${howList(e)}<p class="acso">${esc(e.tip)}</p></details><div class="acfoot"><span>${plural(R.o.back, 'move')} taken back${R.o.help ? `, ${R.o.help} shown` : ''}</span><button class="aclink" data-ac="outnew">Another board</button></div>` : '') });
     const run = R; if (sfAsked) { outAhead(); return; } sfAsked = true;   // Stockfish is a small download: asked once, without it Adam himself defends
     R.o.best = new Promise(res => { Engines.isCached('stockfish').then(y => y || EngineUI.askDownload('stockfish')).catch(() => false).then(() => { if (R !== run) return res(null); outAhead(); run.o.best.then(res); }); });
   }
   let sfAsked = false;
-  function outAhead() { const o = R.o, fen = (o.g || new Chess(R.items[R.items.length - 1].sc[0].fen)).fen(); o.at = fen; o.best = judge(fen, /^k(bb|bn|r)k$/.test(o.e.id) ? 22 : 15).then(([u, v]) => { if (o.at === fen) o.v = v; return u; }).catch(() => null); }
+  /* the clocks: a limit for one question (scene.limit), or one clock for all my moves of an ending (R.o.left) */
+  const thinking = () => S && !S.done && !S.demo && !S.promo && !busy && !W && !sheet && !document.hidden;
+  const clockLeft = () => (!S || !R ? null : S.s.limit ? (S.first !== null ? null : Math.max(0, S.s.limit * 1000 - (S.spent || 0))) : S.s.k === 'out' && R.o && R.o.e.clock ? Math.max(0, R.o.left) : null);
+  const clockHTML = () => { const v = clockLeft(); if (v == null) return ''; const all = (S.s.limit || R.o.e.clock) * 1000; return `<div class="acclock${v < Math.min(5000, all * .3) ? ' low' : ''}" role="timer"><b>${v >= 60000 ? `${Math.floor(v / 60000)}:${String(Math.floor(v % 60000 / 1000)).padStart(2, '0')}` : sec(v)}</b><u><i style="width:${(100 * v / all).toFixed(1)}%"></i></u></div>`; };
+  let tickAt = 0;
+  setInterval(() => {
+    const now = Date.now(), gone = Math.min(500, now - tickAt); tickAt = now; if (!R || !S || R.end || clockLeft() == null || !thinking() || learnRoute[0] !== 'adam') return;
+    if (S.s.limit) S.spent = (S.spent || 0) + gone; else R.o.left -= gone; const v = clockLeft(), e = main.querySelector('.acclock');
+    if (v > 0) { if (e) e.outerHTML = clockHTML(); return; }
+    if (S.s.limit) { good(false); S.msg = ['bad', 'Time is over.', 'This one does not count. Find the answer now, without the clock.']; redraw(); }
+    else { R.o.fail = 'My time is over.'; outDone('', S.g); }
+  }, 100);
+  function outAhead() { const o = R.o, fen = (o.g || new Chess(R.items[R.items.length - 1].sc[0].fen)).fen(); o.at = fen; o.best = judge(fen, /^k(bb|bn|r)k$/.test(o.e.board || o.e.id) ? 22 : 15).then(([u, v]) => { if (o.at === fen) o.v = v; return u; }).catch(() => null); }
   function outBody() {
-    const o = R.o, l = S.g.history(), e = o.e, goal = e.goal === 'win' ? (e.n ? `Goal: mate in ${e.n} moves or fewer.` : e.id === 'wonmid' ? 'Goal: win so much that he can resign.' : e.id === 'qvp' ? 'Goal: win the pawn, or mate.' : 'Goal: a new queen that he cannot take, or mate.') : `Goal: a draw, or ${e.n || 15} good moves.`;
-    return `<p class="acnote">${goal}</p>${l.length ? `<p class="acmoves">${esc(l.slice(-8).join(' '))}</p>` : ''}`;
+    const o = R.o, l = S.g.history(), e = o.e, goal = e.open ? `Goal: ${e.n} moves, and he does not stand better.` : e.goal === 'win' ? (e.n ? `Goal: mate in ${e.n} moves or fewer.` : e.far || (e.board || e.id) === 'wonmid' ? 'Goal: win so much that he can resign.' : e.id === 'qvp' ? 'Goal: win the pawn, or mate.' : 'Goal: a new queen that he cannot take, or mate.') : `Goal: a draw, or ${e.n || 15} good moves.`;
+    return `${clockHTML()}<p class="acnote">${goal}</p>${l.length ? `<p class="acmoves">${esc(l.slice(-8).join(' '))}</p>` : ''}`;
   }
   const points = (g, c) => g.board().flat().reduce((n, p) => n + (p ? G.PTS[p.type] * (p.color === c ? 1 : -1) : 0), 0);
   function outWon(o, g, v) {                                      // is the job done? a reason, or ''
     const men = g.board().flat().filter(Boolean), him = o.me === 'w' ? 'b' : 'w', q = c => men.some(p => p.color === c && p.type === 'q');
-    if (g.in_checkmate()) return g.turn() !== o.me ? 'Checkmate.' : 'mated';
+    if (g.in_checkmate()) return g.turn() !== o.me ? 'Checkmate.' : 'mated'; if (o.e.open) return o.n >= o.e.n ? `Ten good moves. ${X.deep.report(g, o.me)}` : '';
     if (o.e.goal === 'hold') return g.in_stalemate() ? 'Stalemate: it is a draw.' : g.insufficient_material() ? 'He has nothing left to win with. Draw.' : g.in_threefold_repetition() || o.keys[g.fen().split(' ').slice(0, 4).join(' ')] > 2 ? 'The position came three times. Draw.' : o.n >= (o.e.n || 15) && v > -150 ? `${o.n} good moves. He cannot get in: a draw.` : '';
-    if (o.e.id === 'wonmid') return v > 1500 || (points(g, o.me) >= 9 && v > 900) ? 'I am so far ahead that he can resign.' : '';
+    if (o.e.far) return (points(g, o.me) >= 4 && v > 900) || (points(g, o.me) >= 1 && v > 2500) ? 'I am so far ahead that he can resign.' : '';
+    if ((o.e.board || o.e.id) === 'wonmid') return v > 1500 || (points(g, o.me) >= 9 && v > 900) ? 'I am so far ahead that he can resign.' : '';
     if (o.e.id === 'qvp') return !men.some(p => p.type === 'p') && q(o.me) && !q(him) ? 'The pawn is gone. The rest is king and queen against king.' : '';
     return !o.e.n && q(o.me) && !q(him) && v > 500 ? 'I have a new queen, and he cannot take her. The rest is easy.' : '';
   }
@@ -979,9 +1066,9 @@
     const hold = o.e.goal === 'hold', dead = t.in_stalemate() || t.insufficient_material(); let reply = null, v = 0;
     S.demo = t; S.last = m.from + m.to; S.slide = true; S.n = ++serial; S.msg = null; S.bad = ''; S.ar = []; S.sq = []; busy = 'He thinks'; redraw();
     if (!dead) try { const [b, x] = await judge(t.fen()); reply = b; v = -x; } catch (e) { busy = ''; if (S === me) { S.demo = null; S.msg = ['bad', 'The engine did not answer.', 'Play the move again.']; redraw(); } return; }
-    busy = ''; if (R !== run || S !== me) return; S.demo = null; const lim = hold ? -150 : 150, bad = dead ? !hold : (v < lim && was - v > 100) || v < (hold ? -400 : 50);
+    busy = ''; if (R !== run || S !== me) return; S.demo = null; const lim = o.e.open ? -60 : hold ? -150 : 150, bad = dead ? !hold : (v < lim && was - v > (o.e.open ? 50 : 100)) || v < (hold ? -400 : 50);
     if (bad) {
-      o.back++; S.first = false; S.last = ''; const why = dead ? 'That is a draw. He has no legal move, or I have too little left.' : hold ? 'After this answer I am lost.' : v < -150 ? 'Now he is even better.' : 'Now it is only a draw.';
+      o.back++; S.first = false; S.last = ''; const why = dead ? 'That is a draw. He has no legal move, or I have too little left.' : o.e.open ? 'After this he stands better.' : hold ? 'After this answer I am lost.' : v < -150 ? 'Now he is even better.' : 'Now it is only a draw.';
       if (!reply) { S.msg = ['bad', `Not ${m.san}.`, why]; redraw(); return; }
       await demo([u, reply], g => { const h = g.history(); return [`${h[1] || m.san}!`, `${g.in_checkmate() ? 'It is mate.' : why} I take the move back. ${o.e.tip}`]; }); return;
     }
@@ -990,7 +1077,7 @@
     redraw(); await wait(350); if (R !== run || S !== me) return; const x = play(S.g, reply); key(S.g); S.last = x.from + x.to; S.slide = true; S.n = ++serial; moveSound(S.g, x);
     done1 = outWon(o, S.g, v); if (done1) { outDone(done1, S.g); return; }
     if (!hold && (S.g.insufficient_material() || o.n >= 60)) { o.fail = o.n >= 60 ? 'Sixty moves are played. That is too slow, so it is a draw.' : 'It is a draw: too little is left to win.'; outDone('', S.g); return; }
-    S.msg = ['', `He plays ${x.san}.`, S.g.in_check() ? 'I am in check.' : '']; outAhead(); redraw();
+    const slip = o.e.open && X.deep.note(before, m, o.me); S.msg = ['', `He plays ${x.san}.`, S.g.in_check() ? 'I am in check.' : slip ? `About ${m.san}: ${slip.replace(/^./, c => c.toLowerCase())}. It works here, but a new piece is better.` : '']; outAhead(); redraw();
   }
   async function outShow() {                                      // "Show me": a good move, drawn as an arrow; I play it myself
     const o = R.o, me = S, n = o.n; busy = 'Looking for a good move'; redraw(); const u = await o.best; busy = ''; if (S !== me || o.n !== n) return; if (!u) { S.msg = ['bad', 'The engine did not answer.', '']; outAhead(); redraw(); return; }
@@ -1008,7 +1095,7 @@
   }
 
   /* ---------- after the game: which step was forgotten? ---------- */
-  const STEPS7 = { 1: ['His move and his threats', 'Guard', ['defend', 'shield']], 4: ['Checks, captures, threats', 'Strike', ['tactics', 'sac']], 7: ['The last safety check', 'Move', ['defend', 'checks']], opening: ['Opening rules', 'Aim', ['plan']], middlegame: ['Middlegame rules', 'Improve', ['plan', 'square', 'structures']], endgame: ['Endgame rules', 'Improve', ['endings', 'won']] };
+  const STEPS7 = { 1: ['His move and his threats', 'Guard', ['defend', 'stop', 'shield', 'lines']], 4: ['Checks, captures, threats', 'Strike', ['signs', 'tactics', 'tactics2', 'sac']], 7: ['The last safety check', 'Move', ['defend', 'checks']], opening: ['Opening rules', 'Aim', ['opening', 'takeback', 'centre']], middlegame: ['Middlegame rules', 'Improve', ['plan', 'square', 'space', 'rooks', 'structures']], endgame: ['Endgame rules', 'Improve', ['passed', 'endings', 'pieces', 'zug', 'won']] };
   let Q = null;                                                  // the game that is being looked at
   function drawReview() {
     const t = X.TOPICS.find(x => x.id === 'review'), L = window.Games ? Games.list().filter(g => g.moves && g.moves.length > 9).slice(0, 30) : [];
@@ -1027,9 +1114,18 @@
     main.innerHTML = page('After the game', START, `<section class="card achero"><h3>${l.length ? `Work on this: ${esc((STEPS7[l[0][0]] || [''])[0])}` : 'No big mistake found'}</h3><p>${head}. I played ${sideName(me)}.</p><p>${l.length ? 'Change only this one step, and hold it for about three weeks.' : 'No step was forgotten in a way that Adam can see.'}</p>${l.length ? `<div class="acbars">${l.map(([k, x]) => `<div><span>${esc((STEPS7[k] || [k, k])[1])}</span><u><i style="width:${Math.round(100 * x.length / Math.max(...l.map(y => y[1].length)))}%"></i></u><span>${x.length}</span></div>`).join('')}</div>` : ''}</section>
       ${l.map(([k, x]) => { const z = STEPS7[k] || [String(k), 'Move', ['plan']]; return `<section class="card acpart"><b>${esc(z[0])}</b><p class="acnote">Step ${z[1]}. Forgotten ${x.length === 1 ? 'once' : `${x.length} times`}.</p><div>${x.map(m => `<button class="acles" data-ac="qsee" data-v="${m.ply}"><i></i><span>${no(m)} ${esc(m.move)}<small>${esc(cap(String(m.note || '').replace(/ \([A-Z]\d+\)/g, '').replace(/^you missed/, 'I missed').replace(/^your move allows/, 'my move allows')))}.${m.best && m.best !== m.move ? ` Better: ${esc(m.best)}.` : ''}</small></span><em>Look ›</em></button>`).join('')}</div><p class="acnote">Train it:</p><div>${z[2].map(id => X.TOPICS.find(t => t.id === id)).map(t => `<a class="acles" href="#${START}/t/${t.id}"><i>${t.icon}</i><span>${esc(t.t)}</span><em>›</em></a>`).join('')}</div></section>`; }).join('')}${back}`, 'achome');
   }
-  function toolCards() {
-    const T = X.TOPICS, n = T.filter(t => { const [a, b] = topicDone(t); return b && a === b; }).length;
-    return `<section class="card acpart"><b>Adam’s tools</b><p class="acnote">What he does after he has seen something. Each one with practice that never ends. ${n ? `${n} of ${T.length - 1} finished.` : ''}</p><div>${T.map(t => { const [a, b] = topicDone(t); return `<a class="acles" href="#${START}/t/${t.id}"><i>${t.icon}</i><span>${esc(t.t)}<small>${esc(t.q)}</small></span><em>${b ? `${a}/${b}` : '›'}</em></a>`; }).join('')}</div></section>`;
+  const part = (id, open, head, sub, count, rows) => `<details class="card acpart" data-fold="${id}" ${(fold[id] !== undefined ? fold[id] : open) ? 'open' : ''}><summary><span><b>${head}</b><small>${sub}</small></span><em>${count}</em></summary>${rows}</details>`;
+  const nextTopic = () => X.TOPICS.find(t => topicDone(t)[1] && !topicOK(t));
+  function toolCards() {                                         // the topics in the order in which they are learned, part by part
+    const to = nextTopic();
+    return X.CHAPTERS.map((c, i) => { const l = c.l.map(k => X.TOPICS.find(t => t.id === k)), z = l.filter(t => topicDone(t)[1]); return part('tools-' + c.id, to ? l.includes(to) : !i, `${i + 1}. ${esc(c.t)}`, esc(c.q), `${z.filter(topicOK).length}/${z.length}`, topicRows(l)); }).join('');
+  }
+  /* the whole course as one path: what is done, what comes next */
+  function pathCard(lessons, seq, nx) {
+    const T = st(), to = nextTopic(), all = X.TOPICS.filter(t => topicDone(t)[1]), E = exam(), best = Math.max(0, ...E.past.map(x => Math.floor(100 * x[1] / x[2]))), b = B.DRILLS.filter(d => ready(d.id)).length, L = lessons.find(l => l.id === nx);
+    const P = [['Basics', 'See the board without thinking', b, B.DRILLS.length, '/basics', ''], ['Lessons', 'The six steps, on every move', seq.filter(id => T.les[id]).length, seq.length, '/l/' + nx, L ? L.t : ''], ['Tools', 'One tool for each kind of position', all.filter(topicOK).length, all.length, to ? '/t/' + to.id : '/t/' + X.TOPICS[0].id, to ? to.t : ''], ['100 rules by heart', 'A few minutes every day', memCount(), 100, '/mem', ''], ['Final exam', `${PASS}% to pass`, best, 100, '/exam', '']];
+    const now = P.findIndex(p => p[2] < (p[0] === 'Final exam' ? PASS : p[3]));
+    return `<section class="card acpart acpath"><b>My way through the course</b><p class="acnote">From top to bottom. Everything is open, but in this order it is easiest.</p><div>${P.map(([t, s, a, n, h, x], i) => `<a class="acles${i === now ? ' on' : ''}" href="#${START}${h}"><i>${a >= (i === 4 ? PASS : n) ? '✓' : i + 1}</i><span>${esc(t)}<small>${esc(i <= 2 && x && a < n ? `Next: ${x}` : s)}</small></span><em>${i === 4 ? (a ? a + '%' : '›') : `${a}/${n}`}</em></a>`).join('')}</div></section>`;
   }
   function nextOf() { const b = main.querySelector('[data-ac=next]'); if (b) act(b); else redraw(); }
 
@@ -1086,7 +1182,7 @@
   function home() {
     const T = st(), seq = order(), nx = seq.find(id => !T.les[id]) || seq[0], all = PARTS.flatMap(p => lessonsOf(p[0])), L = all.find(l => l.id === nx), n = seq.filter(id => T.les[id]).length, today = T.day && T.day.d === dayNo(), w = weakest(), g = T.game;
     main.innerHTML = page('Learn like Adam', 'learn', `<section class="card achero"><h3>Find Adam’s move with your own eyes</h3><p>Six steps on every move: Guard, Strike, Read, Aim, Improve, Move.</p>${bar(n, seq.length)}<p class="acnote">${n} of ${seq.length} lessons done</p><a class="btn main wide" href="#${START}/l/${nx}">${n ? 'Next' : 'Start'}: ${esc(L.t)}</a></section>
-      <div class="acways ac2"><a class="card" href="#${START}/basics"><span>🧱</span><b>Basics first</b><small>${B.DRILLS.filter(d => ready(d.id)).length} of ${B.DRILLS.length} skills ready. Practice without end, with shortcuts.</small></a><a class="card" href="#${START}/mem"><span>🦜</span><b>100 rules by heart</b><small>${memCount()} of 100 by heart. A few minutes every day.</small></a></div>
+      ${pathCard(all, seq, nx)}
       <section class="card"><b>My level</b><div class="seg acseg3">${LEVELS.map(([k, t]) => `<button class="${T.lv === k ? 'on' : ''}" aria-pressed="${T.lv === k}" data-ac="level" data-v="${k}">${t}</button>`).join('')}</div><p class="acnote">${LEVELS.find(x => x[0] === T.lv)[2]}</p></section>
       <div class="acways">
         <a class="card" href="#${START}/game"><span>♞</span><b>Whole game with Adam</b><small>${g && !g.over && g.moves.length ? `Continue against ${esc(bot(g.eng).name)}, move ${Math.floor(g.moves.length / 2) + 1}` : 'Against any bot, step by step'}</small></a>
@@ -1094,9 +1190,13 @@
         <a class="card" href="#${START}/practice"><span>♾️</span><b>Practice without end</b><small>${(n => (n ? `${plural(n, 'position')} from Adam’s games` : 'New positions, one after another'))(practiceCount())}</small></a>
         <a class="card" href="#${START}/mine"><span>🔍</span><b>Adam on your game</b><small>His thoughts on every move</small></a>
         <a class="card" href="#${START}/rules"><span>📜</span><b>100 rules</b><small>${plural(Object.values(DB.rules.r).reduce((a, r) => a + r.ex.length, 0), 'board')}</small></a></div>
+      <h3 class="achead">Lessons<small>How Adam thinks on every move</small></h3>
+      ${PARTS.map(([id, t, d], i) => { const l = lessonsOf(id), k = l.filter(x => T.les[x.id]).length; return part(id, l.some(x => x.id === nx), `${i + 1}. ${t}`, d, `${k}/${l.length}`, l.map(x => `<a class="acles" href="#${START}/l/${x.id}"><i>${T.les[x.id] ? '✓' : ''}</i><span>${esc(x.t)}${x.n ? `<small>${esc(x.n)}</small>` : ''}</span><em>${T.les[x.id] && T.les[x.id][1] ? `${T.les[x.id][0]}/${T.les[x.id][1]}` : '›'}</em></a>`).join('')); }).join('')}
+      <h3 class="achead">Tools<small>What he does after he has seen something, with practice that never ends</small></h3>
       ${toolCards()}
-      ${Object.values(T.st).some(v => v[1] >= 1) ? `<section class="card"><b>My steps</b>${stepBars(T.st)}</section>` : ''}
-      ${PARTS.map(([id, t, d], i) => { const l = lessonsOf(id), k = l.filter(x => T.les[x.id]).length, open = fold[id] !== undefined ? fold[id] : l.some(x => x.id === nx); return `<details class="card acpart" data-fold="${id}" ${open ? 'open' : ''}><summary><span><b>${i + 1}. ${t}</b><small>${d}</small></span><em>${k}/${l.length}</em></summary>${l.map(x => `<a class="acles" href="#${START}/l/${x.id}"><i>${T.les[x.id] ? '✓' : ''}</i><span>${esc(x.t)}${x.n ? `<small>${esc(x.n)}</small>` : ''}</span><em>${T.les[x.id] && T.les[x.id][1] ? `${T.les[x.id][0]}/${T.les[x.id][1]}` : '›'}</em></a>`).join('')}</details>`; }).join('')}`, 'achome');
+      <h3 class="achead">The test<small>When you know the lessons and the tools</small></h3>
+      ${examCard()}
+      ${Object.values(T.st).some(v => v[1] >= 1) ? `<section class="card"><b>My steps</b>${stepBars(T.st)}</section>` : ''}`, 'achome');
   }
 
   /* ---------- pages ---------- */
@@ -1113,10 +1213,10 @@
     if (a !== 'mine' && a !== 'one') V = null; if (R && R.route !== h) { R = null; S = null; busy = ''; } if (a !== 't' && a !== 'mine' && a !== 'one') Q = null;
     const T = b && String(b).startsWith('mix-') ? String(b).slice(4) : b, tool = !R && a === 'b' ? X.DRILLS.filter(d => d.id === b || (T !== b && d.topic === T)) : a === 'how' && !R ? toolsOf(b).filter(d => !d.group) : null, back = START + (tool && tool[0] ? '/t/' + tool[0].topic : '');
     if (((tool && tool.length) || (['end', 'attack', 'how'].includes(a) && !R)) && !have(tool || [], 'Learn like Adam', back)) return;
-    if (!a) home(); else if (a === 't') drawTopic(b); else if (a === 'rules') drawRules(); else if (a === 'mine') openMine(); else if (a === 'game') openGame(); else if (a === 'practice' && !R) openEndless(); else if (a === 'basics') drawBasics(); else if (a === 'mem') drawMem();
+    if (!a) home(); else if (a === 't') drawTopic(b); else if (a === 'rules') drawRules(); else if (a === 'mine') openMine(); else if (a === 'game') openGame(); else if (a === 'practice' && !R) openEndless(); else if (a === 'basics') drawBasics(); else if (a === 'mem') drawMem(); else if (a === 'exam' && b !== 'go' && b !== 'miss') drawExam();
     else if (a === 'l' && gate(b) && !R) drawGate(b);
     else if (a === 'one' && !R) { location.hash = '#' + START; return; }
-    else { if (!R) { if (a === 'l') openLesson(b); else if (a === 'rule') openRule(b); else if (a === 'daily') openDaily(); else if (a === 'b' && (b === 'mix' || drillOf(b) || X.TOPICS.some(t => 'mix-' + t.id === b))) openDrill(b); else if (a === 'how' && X.TOPICS.some(t => t.id === b)) openHow(b); else if (a === 'end' && X.ENDS.some(e => e.id === b)) openEnd(b); else if (a === 'attack') openAttack(b); else if (a === 'by-heart') openMem(b === 'quiz'); else { location.hash = '#' + START; return; } } if (R && !R.drawn) drawRun(); }
+    else { if (!R) { if (a === 'l') openLesson(b); else if (a === 'rule') openRule(b); else if (a === 'daily') openDaily(); else if (a === 'b' && (b === 'mix' || drillOf(b) || X.TOPICS.some(t => 'mix-' + t.id === b))) openDrill(b); else if (a === 'how' && X.TOPICS.some(t => t.id === b)) openHow(b); else if (a === 'end' && X.ENDS.some(e => e.id === b)) openEnd(b); else if (a === 'attack') openAttack(b); else if (a === 'exam') { if (b === 'miss') openMisses(); else { openExam(); return; } } else if (a === 'by-heart') openMem(b === 'quiz'); else { location.hash = '#' + START; return; } } if (R && !R.drawn) drawRun(); }
     if (err && R && !S && !R.end) main.querySelector('.acpanel, .acr').insertAdjacentHTML('beforeend', `<p class="tmsg bad">${esc(err)}</p><div class="tnav"><button class="btn main" data-ac="retry">Try again</button>${R.kind === 'game' ? '<button class="btn ghost" data-ac="newgame">Choose another bot</button>' : ''}</div>`);
     drawSheet();
     if (h !== view.at) { view.at = h; window.scrollTo(0, 0); }
