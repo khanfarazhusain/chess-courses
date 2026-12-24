@@ -72,5 +72,8 @@ for (const k of ['keep', 'go']) for (const [f, u] of more.plans[k]) if (!legal(f
 for (const [f, u, , better, his] of more.plans.giveno) if (!legal(f, u) || !legal(f, better) || !legal(at(f, u), his)) throw new Error(`no gift: ${u} ${f}`);
 for (const [f, , , u, good, bad] of more.plans.single) { for (const x of [u, ...good]) if (!legal(f, x)) throw new Error(`one pawn: ${x} ${f}`); for (const [x, y] of bad) if (good.includes(x) || !legal(f, x) || !legal(at(f, x), y)) throw new Error(`one pawn: ${x} ${y} ${f}`); }
 for (const k in more.plans.rare) for (const [id, f, line] of more.plans.rare[k]) { let x = f; for (const u of line.split(' ')) { if (!legal(x, u)) throw new Error(`${k} ${id}: ${u}`); x = at(x, u); } }
+{ const l = X.DRILLS.map(d => d.id), two = l.filter((id, i) => l.indexOf(id) !== i); if (two.length) throw new Error(`two drills with one id: ${two}`); }
+for (const [f, u, , l] of more.plans.only) for (const x of [u, ...l]) if (!legal(f, x)) throw new Error(`only: ${x} ${f}`);
+for (const [f, , , u, good, bad] of more.plans.heavy) { for (const x of [u, ...good]) if (!legal(f, x)) throw new Error(`heavy: ${x} ${f}`); for (const [x, y] of bad) if (good.includes(x) || !legal(at(f, x), y)) throw new Error(`heavy: ${x} ${y} ${f}`); }
 for (const e of X.ENDS) if (!e.open && !(more.ends[e.board || e.id] || []).length) throw new Error(`no board to play out: ${e.id}`);
 write('more.json', more);
