@@ -122,7 +122,7 @@
   }
   function answerRows(p, c, n) {                               // [his move, what it does, what it leaves me with]; his best one first
     const A = answers(p, c), rest = A.counted.filter(x => A.best && x.u !== A.best.u); if (!A.best) return [];
-    return [A.best, ...rest].slice(0, n || 5).map(x => [x.s, x.why, x.v == null ? '' : Math.abs(x.v) > 20000 ? (x.v < 0 ? 'I am mated' : 'I mate') : wordOf(x.v), x.v == null || Math.abs(x.v) > 20000 ? '' : (x.v / 100).toFixed(1)]);
+    return [A.best, ...rest].slice(0, n || 5).map(x => [x.s, x.why, x.v == null ? '' : Math.abs(x.v) > 20000 ? (x.v < 0 ? 'I am mated' : 'I mate') : wordOf(x.v), x.v == null || Math.abs(x.v) > 20000 ? '' : (x.v / 100).toFixed(1), x.u]);
   }
   /* the search for his best answer as questions of its own: his checks, his captures, then compare */
   function answerScenes(p, c) {
@@ -140,6 +140,60 @@
         w: `${A.best.s}: ${A.best.why}. After it I am ${Math.abs(A.best.v) > 20000 ? 'mated' : wordOf(A.best.v)}. I always count with the answer that is worst for me, not with the one I hope for.` }, base));
     }
     return out;
+  }
+
+  const CENTRE = { open: ['Open', 'The centre pawns are gone. Bishops and rooks are strong, and speed matters.', 'Speed first: bring out every piece, put the rooks on the open files, keep both bishops.'], closed: ['Closed', 'The centre pawns are locked. Knights are strong and play goes to the wings.', 'Look where my pawns point: I play on that side. Knights before bishops. Prepare one pawn break.'], fluid: ['Undecided', 'The centre pawns can still take or push. I watch that tension before every move.', 'Before each move I ask: what if he takes, what if he pushes? I keep the tension while it helps me.'], 'semi-open': ['Half open', 'One centre pawn is gone on one side. Rooks want the half-open file.', 'The side with the open line attacks along it. The side with the extra centre pawn has more space.'], 'semi-closed': ['Nearly closed', 'Some centre pawns are locked. A pawn break will open a line for one side.', 'Find the pawn break of each side. The side that breaks at the right moment gets the open line.'] };
+  const JOBS = { 'create imbalance and ask questions': ['Improve my pieces and set him problems', 'The position is about equal. No rush: a better piece, a better square, a question for him.'], 'defend actively: activity, refuse his trades, look for a fortress': ['Defend, but keep my pieces active', 'I am worse. Passive moves lose slowly, so I look for counterplay and avoid trades that help him.'],
+      'squeeze: fix one weakness, open a second': ['Press: attack one weakness, then a second', 'I am better. He can guard one weak point, but not two.'], 'convert: trade pieces and strip his counterplay': ['Trade pieces and take away his chances', 'I am winning. Fewer pieces means fewer accidents.'] };
+
+  /* ---------- how Adam makes his list of candidate moves ----------
+     The same tests as in engines/adam2 (adam.js step 4, analyseCourse): every legal move goes into the first group that fits.
+     check, capture, threat: all of them are on the list. Quiet moves: the ones that hit two targets or shut in his king (key),
+     and one safe move, the best after all his answers. The rest is not calculated (out). */
+  const GROUPS = [['check', 'Checks', 'Can I give a check?', 'All of them go on the list. He must answer a check, so I must know what happens.'], ['capture', 'Captures', 'What can I take?', 'All of them go on the list, also the ones that look bad. A sacrifice looks bad at first.'],
+    ['threat', 'Threats', 'If I could move twice, what would I win?', 'A quiet move that lets me win something or give mate next. It counts only if my threat is bigger than what he threatens now.'], ['key', 'Strong quiet moves', 'Does a safe quiet move hit two targets, or leave his king one square or none?', 'At most three of them go on the list.'],
+    ['safe', 'One safe move', 'Nothing by force? Which quiet move leaves me best after all his answers?', 'Only the best one goes on the list. It is there if the forcing moves fail.'], ['out', 'Not on the list', 'What do I leave out?', 'All other quiet moves. I do not spend time on them.']];
+  const isOn = c => !(c.c != null && c.c <= -97000 && c.pv.length < 2);   // Adam marks a move that he never calculated this way
+  const listed = new WeakMap();
+  function candList(p) {
+    if (listed.has(p)) return listed.get(p);
+    const K = C(), g = game(p.f), me = g.turn(), him = other(me), a = K.fromChess(g), cap0 = K.bestCapture(a, me).gain, loss0 = K.bestCapture(a, him).gain, sq = K.sqName;
+    const box = b => { const k = K.kingSq(b, him); return K.attacksFrom(b, k).filter(t => !(b[t] && b[t].c === him) && !K.attackers(b, t, me).length).length; }, box0 = box(a);
+    const target = (b, t) => { const n = K.attackers(b, t, me).length, d = K.attackers(b, t, him).filter(x => b[x].t !== 'k').length; return n > 0 && (d === 0 || n > d); };
+    const rows = g.moves({ verbose: true }).filter(m => !m.promotion || m.promotion === 'q').map(m => {
+      const u = m.from + m.to + (m.promotion || ''), c = p.cands.find(x => x.u === u && isOn(x)) || null, h = game(p.f); h.move(m.san); const b = K.fromChess(h), t = K.sqIdx(m.to), x = { u, s: m.san, from: m.from, to: m.to, c, sq: [] };
+      if (/[+#]/.test(m.san)) return Object.assign(x, { k: 'check', why: `it gives ${m.san.includes('#') ? 'mate' : 'check'}${m.captured ? ` and takes the ${NAME[m.captured]}` : ''}` });
+      if (m.captured || m.promotion) return Object.assign(x, { k: 'capture', why: m.captured ? `it takes the ${NAME[m.captured]} on ${m.to}` : 'the pawn becomes a queen' });
+      const mate = K.legal(b, me).find(z => { const e = K.make(b, z); return K.inCheck(e, him) && !K.legal(e, him).length; }), win = K.bestCapture(b, me);
+      if (mate && c) return Object.assign(x, { k: 'threat', mate: 1, next: [sq(mate.f), sq(mate.t)], sq: [[sq(mate.t), 'danger']], why: `next I give mate on ${sq(mate.t)}` });
+      if (win.gain > cap0 + 50 && c) return Object.assign(x, { k: 'threat', at: sq(win.sq), sq: [[sq(win.sq), 'target']], why: `next I can win the ${NAME[b[win.sq].t]} on ${sq(win.sq)}` });
+      const lose = K.bestCapture(b, him), stand = K.attackers(b, t, him).length, safe = stand <= K.attackers(b, t, me).length && !(stand && b[t].t !== 'p');
+      const hits = safe ? K.attacksFrom(b, t).filter(z => b[z] && b[z].c === him && b[z].t !== 'k' && target(b, z)).map(sq) : [], b1 = box(b);
+      const key = hits.length > 1 ? 'two' : safe && b1 < box0 && b1 <= 1 ? 'box' : '';
+      if (key && c) return Object.assign(x, { k: 'key', key, hits, sq: hits.map(z => [z, 'target']), why: key === 'two' ? `it hits two targets: ${list(hits.map(z => `${NAME[b[K.sqIdx(z)].t]} ${z}`))}` : `his king had ${box0} free square${box0 === 1 ? '' : 's'}, now ${b1 || 'none'}` });
+      if (c) return Object.assign(x, u === p.b && p.look && p.look.changed ? { k: 'safe', why: 'Adam found it in his second look at all moves' } : { k: 'safe', one: 1, why: 'the best quiet move after all his answers' });
+      return Object.assign(x, { k: 'out', lose: lose.gain >= loss0 + 100 ? sq(lose.sq) : '', small: win.gain > cap0 + 50 && loss0, why: lose.gain >= loss0 + 100 ? `he can win the ${NAME[b[lose.sq].t]} on ${sq(lose.sq)}` : win.gain > cap0 + 50 ? `it attacks the ${NAME[b[win.sq].t]} on ${sq(win.sq)}, but ${loss0 >= win.gain - 50 ? 'his own threat is as big or bigger' : 'it is slower than the moves on my list'}` : 'no check, no capture, no threat, and another quiet move is better' });
+    });
+    const one = rows.filter(x => x.one); if (one.length > 1) one.forEach(x => { x.one = 0; x.why = 'another quiet move that Adam calculated here'; });
+    const o = { all: rows, on: rows.filter(x => x.k !== 'out'), group: k => rows.filter(x => x.k === k) }; listed.set(p, o); return o;
+  }
+  const GROUP = { check: 'A check', capture: 'A capture', threat: 'A threat', safe: 'Only a quiet move' };
+  /* the questions of the lessons about the list; ask: group | threat | key | safe | cut */
+  function listScenes(p, ask) {
+    const L = candList(p), side = p.f.split(' ')[1], base = { s: 0, step: '', top: 'My list of moves', fen: p.f, side }, ar = (x, k) => [x.from, x.to, k || (x.k === 'key' || x.k === 'out' ? 'safe' : x.k)], mk = o => Object.assign(o, base);
+    const pickOne = (id, t, right, wrong, w, x) => { const o = shuffle([right, ...wrong], p.f + id); return mk(Object.assign({ id, k: 'pick', t, o, a: o.indexOf(right), w }, x)); };
+    if (ask === 'group') {                                      // one move from each group, the arrow has no colour of the group yet
+      return shuffle(['threat', 'capture', 'check', 'out'].map(k => shuffle(L.group(k).filter(x => k !== 'out' || !/attacks/.test(x.why)), p.f)[0]).filter(Boolean), p.f + 'g').slice(0, 3).map(x => pickOne('grp-' + x.u, `What kind of move is ${x.s}? The first group that fits counts.`.replace(/[+#]/g, ''), x.k === 'out' ? GROUP.safe : GROUP[x.k], Object.keys(GROUP).filter(k => k !== (x.k === 'out' ? 'safe' : x.k)).map(k => GROUP[k]),
+        x.k === 'out' ? `${x.s} gives no check, takes nothing and makes no threat. It is not on the list.` : `${x.s}: ${x.why}. So it goes on the list.`, { ar: [[x.from, x.to, 'mine']], open: 1, sq: x.sq, h: 'Ask in this order: check? capture? If I could move again, would I win something?' }));
+    }
+    if (ask === 'threat') { const l = L.group('threat').filter(x => x.at); if (!l.length) return []; const x = l.find(y => y.u === p.b) || shuffle(l, p.f)[0];
+      return [mk({ id: 'thr-' + x.u, k: 'tap', t: `I play ${x.s}. If I could move again at once, what would I win? Tap it.`, want: [x.at], sq: x.sq, ar: [ar(x)], open: 1, w: `${cap1(x.why)}. That is a threat, so ${x.s} is on the list.`, h: 'What does the moved piece attack now? Which line did it open?' })]; }
+    if (ask === 'key') { const x = L.group('key').find(y => y.key === 'two' && y.hits.length === 2); return x ? [mk({ id: 'key-' + x.u, k: 'tap', t: `${x.s} takes nothing, but it hits two targets. Tap both.`, want: x.hits, sq: x.sq, ar: [ar(x)], open: 1, w: `${cap1(x.why)}. He can often save only one, so this quiet move is on the list.`, h: 'A target has no guard, or I attack it more often than he guards it.' })] : []; }
+    if (ask === 'safe') { const x = L.group('safe').find(y => y.one), no = shuffle(L.group('out').filter(y => y.lose), p.f).slice(0, 2); if (!x || no.length < 2) return [];
+      return [pickOne('safe-' + x.u, 'Only one quiet move joins the list as my safe move. Which one?', x.s, no.map(y => y.s), `${x.s}: ${x.why}. ${no.map(y => `After ${y.s} ${y.why}`).join('. ')}.`, { ar: [x, ...no].map(y => ar(y, 'mine')), open: 1, h: 'After each one ask: what can he take now?' })]; }
+    if (ask === 'cut') { const v = c => c.c, ok = L.on.filter(x => x.c && x.c.c != null), bad = ok.filter(x => ['mated', 'unsafe'].includes(x.c.o)), good = ok.filter(x => !x.c.o); if (!bad.length || good.length < 2) return []; const x = shuffle(bad, p.f)[0], two = good.sort((a, b) => v(b.c) - v(a.c)).slice(0, 2), h = x.c.pv[1] && (() => { const g = game(p.f); uciMove(g, x.u); const m = uciMove(g, x.c.pv[1]); return m && m.san; })();
+      return [pickOne('cut-' + x.u, 'These three are on my list. I calculate them. Which one do I throw out?', x.s, two.map(y => y.s), `${x.s} is out: ${h ? `he answers ${h}, and ` : ''}${x.c.o === 'mated' ? 'I am mated' : 'I have given material for nothing'}. The other two stay.`, { ar: [x, ...two].map(y => ar(y)), open: 1, walk: x.c.pv.length > 1 ? { line: lineOf(p, x.c, 2).all, kind: x.k, t: `Why ${x.s} is out` } : null, h: 'Play his best answer to each one. Where do I lose something?' })]; }
+    return [];
   }
 
   /* ---------- the questions ---------- */
@@ -188,6 +242,8 @@
     if (threats.length) find('threat', threats, 1.8, `Find ${threats.length > 1 ? 'two quiet moves that make a threat' : 'the quiet move that makes a threat'}.`, `Moves with a threat: ${list(threats.map(m => m.san).slice(0, 5))}. He must answer, so I choose what happens next.`);
     if (!checks.length && !caps.length) pick('noforce', 'strike', 1, 'Which forcing moves do I have?', threats.length ? 'Only threats' : 'None at all', ['A check', 'A capture', threats.length ? 'None at all' : 'Only threats'], 'I have no check and no capture here. So this is a position for a good quiet move.');
 
+    { const x = listScenes(p, 'safe')[0]; if (x) add('safe-one', 'strike', 1.3, { k: 'pick', t: x.t, o: x.o, a: x.a, w: x.w, ar: x.ar, open: 1, h: x.h }); }
+
     /* 3. the kind of position */
     const sum = c => { let n = 0; for (const q of c === me ? p.me : p.him) n += PTS[q[1]]; return n; }, diff = sum(me) - sum(him), units = n => (Math.abs(n) === 1 ? 'one pawn' : `${Math.abs(n)} points`);
     pick('count', 'read', Math.abs(diff) > 0 ? 1.5 : 1, 'Count the pieces: pawn 1, knight and bishop 3, rook 5, queen 9. Who has more?', diff > 0 ? `I have more, by ${units(diff)}` : diff < 0 ? `He has more, by ${units(diff)}` : 'It is equal',
@@ -195,8 +251,14 @@
     pick('phase', 'read', .6, 'Which phase is this?', cap1(endgame ? 'endgame' : p.ph === 'opening' ? 'opening' : 'middlegame'), ['Opening', 'Middlegame', 'Endgame'].filter(x => x.toLowerCase() !== (endgame ? 'endgame' : p.ph === 'opening' ? 'opening' : 'middlegame')),
       endgame ? 'Few pieces are left, so the king comes out and passed pawns decide.' : p.ph === 'opening' ? 'Not everything is ready yet: minor pieces out, king safe, rooks connected. Until then I develop.' : 'My minor pieces are out, my king is safe and there are many pieces left. Now I need a plan.');
     if (!endgame && p.centre) {
-      const T = { open: ['Open', 'The centre pawns are gone. Bishops and rooks are strong, and speed matters.'], closed: ['Closed', 'The centre pawns are locked. Knights are strong and play goes to the wings.'], fluid: ['Not decided yet', 'The centre pawns can still take or push. I watch that tension before every move.'], 'semi-open': ['Half open', 'One centre pawn is gone on one side. Rooks want the half-open file.'], 'semi-closed': ['Nearly closed', 'Some centre pawns are locked. A pawn break will open a line for one side.'] }, x = T[p.centre];
+      const T = CENTRE, x = T[p.centre];
       if (x) pick('centre', 'read', 1.2, 'Look at the pawns on the d and e files. What is the centre like?', x[0], Object.values(T).map(y => y[0]).filter(y => y !== x[0] && !(/^(Half|Nearly)/.test(y))), x[1], { sq: [['d4', 'zone'], ['e4', 'zone'], ['d5', 'zone'], ['e5', 'zone']] });
+    }
+    if (!endgame) {
+      const has = (l, f) => l.some(x => x[1] === 'p' && x[0][0] === f), op = [...'abcdefgh'].filter(f => !has(p.me, f) && !has(p.him, f));
+      if (op.length === 1 || !op.length) pick('files', 'read', 1, 'Which file has no pawns at all?', op.length ? `The ${op[0]}-file` : 'None: every file has a pawn', shuffle([...'abcdefgh'].filter(f => !op.includes(f)), p.f).slice(0, 2).map(f => `The ${f}-file`).concat(op.length ? 'None: every file has a pawn' : []), op.length ? `The ${op[0]}-file is open. A rook or the queen belongs there, because nothing stands in the way.` : 'No file is open yet, so the rooks must wait for a pawn move that opens a line.', { h: 'Go from the a-file to the h-file. Look only at pawns.' });
+      const kr = reading(p).find(x => x.id === 'kings'), KS = ['His king is still in the middle. I look for ways to open the centre.', 'My king is still in the middle. Its safety comes before my plans.', 'The kings are on different sides. Both sides can attack with pawns, so speed counts.', 'His king has less cover. That is a possible target.', 'My king has less cover. I watch checks and open lines first.', 'Both kings have the same cover. I do not push the pawns in front of mine without a reason.'];
+      if (kr) pick('kings', 'read', 1.1, 'Compare the two kings. What is true?', kr.so, shuffle(KS.filter(x => x !== kr.so), p.f).slice(0, 2), kr.here, { sq: kr.sq, h: 'Where do they stand, and how many pawns are in front of each?' });
     }
     const weak = p.weak.filter(q => g.get(q));
     if (weak.length && weak.length < 5) add('weak', endgame ? 'pass' : 'read', 1.5, { k: 'tap', t: weak.length > 1 ? 'Find his weak pawns: alone on their file, or doubled.' : 'One of his pawns is weak: alone, with no pawn beside it to help, or doubled. Tap it.', want: weak, sq: weak.map(q => [q, 'target']), w: `Weak: ${list(weak)}. No pawn can guard ${weak.length > 1 ? 'them' : 'it'}, so his pieces must. That ties them down.`, h: 'A pawn is weak when no pawn stands on the files beside it.' });
@@ -214,8 +276,7 @@
       pick('attack-king', 'aim', yes ? 2.2 : 1, 'Can I attack his king now?', yes ? 'Yes: I have more pieces there than he has guards' : 'No: he has more guards there than I have attackers', [yes ? 'No: he has more guards there than I have attackers' : 'Yes: I have more pieces there than he has guards'],
         `Around ${hk} I count ${p.zone[0]} hits for me and ${p.zone[1]} for him${/none/.test(p.zone[2]) ? '' : `, and the ${p.zone[2]} file is open`}. ${yes ? 'The count is on my side, so an attack is real.' : 'An attack now would fail. First bring more pieces.'}`, { sq: z.map(q => [q, 'zone']) });
     }
-    const JOB = { 'create imbalance and ask questions': ['Improve my pieces and set him problems', 'The position is about equal. No rush: a better piece, a better square, a question for him.'], 'defend actively: activity, refuse his trades, look for a fortress': ['Defend, but keep my pieces active', 'I am worse. Passive moves lose slowly, so I look for counterplay and avoid trades that help him.'],
-      'squeeze: fix one weakness, open a second': ['Press: attack one weakness, then a second', 'I am better. He can guard one weak point, but not two.'], 'convert: trade pieces and strip his counterplay': ['Trade pieces and take away his chances', 'I am winning. Fewer pieces means fewer accidents.'] }, job = JOB[p.mode];
+    const JOB = JOBS, job = JOB[p.mode];
     if (job) pick('job', 'aim', 1.3, 'What is the job of my next move?', job[0], Object.values(JOB).map(x => x[0]).filter(x => x !== job[0]), job[1]);
     if (p.target && g.get(p.target) && g.get(p.target).color === him) add('goal', 'aim', 1.7, { k: 'tap', t: 'Which of his men is the best target for my plan?', want: [p.target], also: weak.concat(free), sq: [[p.target, 'target']], w: `His ${on(p.target)}. ${hits(p.target, him).length ? `It has ${hits(p.target, him).length} guard${hits(p.target, him).length > 1 ? 's' : ''}, and I have ${hits(p.target, me).length} attacker${hits(p.target, me).length === 1 ? '' : 's'}.` : 'It has no guard.'} My plan is to add attackers.`, h: 'Look for a pawn or piece that is hard to guard.' });
 
@@ -240,7 +301,7 @@
       const m = material(L.all), right = gainText(m.netGet, m.netGive), w = wordOf(c.c), wi = WORDS.indexOf(w), near = [w];
       for (const d of [-35, 35]) { const x = wordOf(c.c + d); if (!near.includes(x)) near.push(x); }
       const best = c.pv[1], bv = (c.rp.find(x => x[0] === best) || [0, c.c])[1], acc = [best, ...c.rp.filter(x => x[1] <= bv + 25).map(x => x[0])], keep = !c.o;
-      add('calc-' + c.u, 'move', 2 + (4 - i) * .01, { k: 'calc', t: `Calculate ${c.s}`, u: c.u, san: c.s, kind: c.k, line: L.all, ask: L.ask, acc, gain: right, opts: gainOptions(right, m, p.f + c.u), get: m.get, give: m.give, word: w, words: near, keep, blind, answers: answerRows(p, c, 5), ask4: (A => [A.checks.length, A.caps.length, A.caps.filter(x => x.moved).length, A.saves.length])(answers(p, c)),
+      add('calc-' + c.u, 'move', 2 + (4 - i) * .01, { k: 'calc', on: (candList(p).all.find(x => x.u === c.u) || { why: '' }).why, t: `Calculate ${c.s}`, u: c.u, san: c.s, kind: c.k, line: L.all, ask: L.ask, acc, gain: right, opts: gainOptions(right, m, p.f + c.u), get: m.get, give: m.give, word: w, words: near, keep, blind, answers: answerRows(p, c, 5), ask4: (A => [A.checks.length, A.caps.length, A.caps.filter(x => x.moved).length, A.saves.length])(answers(p, c)),
         w: verdict(p, c, m, w, wi, diff), h: L.all[1][2] ? 'Look at what he can take.' : /[+#]/.test(L.all[1][1]) ? 'He has a check.' : /[+#]/.test(c.s) ? 'My move is a check. How does he get out of it best?' : `Look at his ${NAME[pieceAt(p.f, c.u, best)] || 'pieces'}.` });
     });
     add('play', 'move', 9, { k: 'play', t: 'Now play my move.', w: '' });
@@ -273,6 +334,158 @@
     return { pts: c.o === 'mated' || c.o === 'unsafe' ? 0 : lost <= 35 ? 2 : lost <= 90 ? 1 : 0, lost, c };
   }
 
-  const Gen = { pack, scenes, answers, answerRows, answerScenes, toExtend, extend, endOf, pickCands, lineOf, material, gainText, judge, wordOf, shuffle, hash, list, LABEL, MID, END, ASKS, WORDS, NAME, PTS, DEPTH };
+  /* ---------- "what kind of position is it": the seven looks, each with what is on the board and what it asks of me ----------
+     [{ id, t: what I look at, how: how to look, here: what I see, so: what follows, sq: marked squares }] */
+  function reading(p) {
+    const K = C(), g = game(p.f), me = g.turn(), him = other(me), a = K.fromChess(g), end = p.ph === 'endgame', F = 'abcdefgh', out = [];
+    const men = c => (c === me ? p.me : p.him), of = (c, t) => men(c).filter(x => x[1] === t).map(x => x[0]), sum = c => men(c).reduce((n, x) => n + PTS[x[1]], 0);
+    const add = (id, t, how, here, so, sq = []) => out.push({ id, t, how, here, so, sq });
+    const count = c => list(['q', 'r', 'b', 'n', 'p'].map(t => { const n = of(c, t).length; return n ? `${n} ${NAME[t]}${n > 1 ? 's' : ''}` : ''; }).filter(Boolean)) || 'only the king';
+    const at = q => `${NAME[(g.get(q) || {}).type]} ${q}`, col = q => (F.indexOf(q[0]) + +q[1]) % 2;
+    /* 1. pieces */
+    const d = sum(me) - sum(him), mb = of(me, 'b'), hb = of(him, 'b'), mn = of(me, 'n'), hn = of(him, 'n'), noQ = !of(me, 'q').length && !of(him, 'q').length;
+    const kind = mb.length === 1 && hb.length === 1 && !mn.length && !hn.length && col(mb[0]) !== col(hb[0]) ? 'The bishops stand on different colours.' : mb.length === 2 && hb.length < 2 ? 'I have both bishops, he does not.' : hb.length === 2 && mb.length < 2 ? 'He has both bishops, I do not.' : noQ && !end ? 'The queens are gone.' : '';
+    const kindSo = /different/.test(kind) ? ' With bishops of different colours the attacker is stronger while queens are on, and an endgame is often a draw.' : /^I have both/.test(kind) ? ' Two bishops like open lines.' : /^He has both/.test(kind) ? ' I keep lines closed or trade one bishop.' : /queens/.test(kind) ? ' Without queens the kings are safer and can come out earlier.' : '';
+    add('pieces', 'The pieces', 'Count both sides: pawn 1, knight and bishop 3, rook 5, queen 9. Then look at which pieces are left.', `Me: ${count(me)}. Him: ${count(him)}. ${d ? `${d > 0 ? 'I am' : 'He is'} ${Math.abs(d)} point${Math.abs(d) === 1 ? '' : 's'} ahead.` : 'The points are equal.'}${kind ? ' ' + kind : ''}`,
+      (d >= 2 ? 'I am ahead, so I trade pieces and keep pawns.' : d <= -2 ? 'I am behind, so I keep pieces and look for activity.' : 'Nobody is clearly ahead, so better placed pieces decide.') + kindSo);
+    /* 2. phase */
+    const home = c => { const r = c === 'w' ? '1' : '8'; return ['b', 'g'].filter(f => { const x = g.get(f + r); return x && x.type === 'n' && x.color === c; }).concat(['c', 'f'].filter(f => { const x = g.get(f + r); return x && x.type === 'b' && x.color === c; })).map(f => f + r); };
+    const hm = home(me), hh = home(him), n = l => `${l.length} minor piece${l.length === 1 ? '' : 's'}`;
+    add('phase', 'The phase', 'Ask three things: are the pieces out, are the kings safe, how many pieces are left?', end ? `Few pieces are left: ${sumNoPawn(p.me)} points of pieces for me, ${sumNoPawn(p.him)} for him. This is an endgame.` : p.ph === 'opening' ? `${hm.length ? `I still have ${n(hm)} at home` : 'My minor pieces are out'}, ${hh.length ? `he has ${n(hh)} at home` : 'his are out'}. ${hm.length || hh.length ? '' : 'Some opening jobs are not finished: a safe king and connected rooks. '}This is still the opening.` : 'The pieces are out and the kings have their places. This is the middlegame.',
+      end ? 'The king comes out, passed pawns run, rooks get active.' : p.ph === 'opening' ? (hm.length > hh.length ? 'He is faster. I bring pieces out and keep the centre closed.' : hm.length < hh.length ? 'I am faster. I look for a way to open lines before he catches up.' : 'I finish: pieces out, king safe, rooks connected.') : 'Now I need a target and a plan, not only free developing moves.', p.ph === 'opening' ? hm.map(q => [q, 'target']).concat(hh.map(q => [q, 'zone'])) : []);
+    /* 3. kings */
+    const kq = c => K.sqName(K.kingSq(a, c)), mk = kq(me), hk = kq(him), wing = q => ('abc'.includes(q[0]) ? 'queenside' : 'gh'.includes(q[0]) ? 'kingside' : 'centre');
+    const shield = (c, q) => { let k = 0; const up = c === 'w' ? 1 : -1; for (const f of [-1, 0, 1]) for (const r of [1, 2]) { const x = F[F.indexOf(q[0]) + f], y = +q[1] + up * r; if (x && y > 0 && y < 9) { const z = g.get(x + y); if (z && z.type === 'p' && z.color === c) { k++; break; } } } return k; };
+    const ms = shield(me, mk), hs = shield(him, hk), pw = k => `${k || 'no'} pawn${k === 1 ? '' : 's'}`;
+    if (end) { const cd = q => Math.max(Math.abs(F.indexOf(q[0]) - 3.5), Math.abs(+q[1] - 4.5)) - .5; const x = cd(mk) - cd(hk);
+      add('kings', 'The kings', 'In an endgame the king is a fighting piece. Which king is nearer to the centre?', `My king is on ${mk}, his on ${hk}. ${x < 0 ? 'Mine is nearer to the centre.' : x > 0 ? 'His is nearer to the centre.' : 'Both are equally near.'}`, x < 0 ? 'My king is the better one. I use it at once.' : x > 0 ? 'I bring my king closer before I do anything slow.' : 'The next king move can decide who gets in first.', [[mk, 'target'], [hk, 'danger']]);
+    } else {
+      const same = wing(mk) === wing(hk);
+      add('kings', 'The kings', 'Where does each king stand? Count the pawns in front of it. Fewer pawns means less safety.', `My king is on ${mk} with ${pw(ms)} in front, his is on ${hk} with ${pw(hs)}.`,
+        wing(hk) === 'centre' && wing(mk) !== 'centre' ? 'His king is still in the middle. I look for ways to open the centre.' : wing(mk) === 'centre' && wing(hk) !== 'centre' ? 'My king is still in the middle. Its safety comes before my plans.' : !same ? 'The kings are on different sides. Both sides can attack with pawns, so speed counts.' : hs < ms ? 'His king has less cover. That is a possible target.' : ms < hs ? 'My king has less cover. I watch checks and open lines first.' : 'Both kings have the same cover. I do not push the pawns in front of mine without a reason.', [[mk, 'target'], [hk, 'danger']]);
+    }
+    /* 4. centre */
+    const cen = CENTRE[p.centre], cp = ['d', 'e'].flatMap(f => [1, 2, 3, 4, 5, 6, 7, 8].map(r => f + r)).filter(q => { const x = g.get(q); return x && x.type === 'p'; });
+    if (!end && cen) { const w = c => cp.filter(q => g.get(q).color === c); add('centre', 'The centre', 'Look only at the pawns on the d and e files. Are they gone, are they locked, or can they still take?', `${w(me).length ? `Mine: ${list(w(me))}` : 'I have none'}. ${w(him).length ? `His: ${list(w(him))}` : 'He has none'}. The centre is ${cen[0].toLowerCase()}.`, cen[1], cp.map(q => [q, g.get(q).color === me ? 'target' : 'danger'])); }
+    /* 5. pawns */
+    const weakOf = c => { const l = of(c, 'p'); return l.filter(q => { const i = F.indexOf(q[0]); return l.some(z => z !== q && z[0] === q[0]) || !l.some(z => Math.abs(F.indexOf(z[0]) - i) === 1); }); }, pass = c => of(c, 'p').filter(q => K.isPassed(a, K.sqIdx(q), c));
+    const mw = weakOf(me), hw = weakOf(him), mp = pass(me), hp = pass(him), sayP = (w, v, ps) => [w.length ? `weak ${list(w)}` : '', ps.length ? `passed ${list(ps)}` : ''].filter(Boolean).join(', ') || `nothing ${v}`;
+    add('pawns', 'The pawns', 'Look for pawns that are alone or doubled: they are weak. Then look for pawns with no enemy pawn in front or beside: they are passed.', `Mine: ${sayP(mw, 'special', mp)}. His: ${sayP(hw, 'special', hp)}.`,
+      mp.length && !hp.length ? 'I have a passed pawn. I support it and push it at the right moment.' : hp.length && !mp.length ? 'He has a passed pawn. I put a piece in front of it.' : hw.length > mw.length ? `His pawns are weaker. ${cap1(at(hw[0]))} can be a target for my pieces.` : mw.length > hw.length ? 'My pawns are weaker. I stay active, so that I do not have to guard them all day.' : 'The pawns give no side a clear target. The pieces matter more.', hw.map(q => [q, 'target']).concat(mw.map(q => [q, 'danger']), mp.concat(hp).map(q => [q, 'zone'])));
+    /* 6. files */
+    const has = (c, f) => of(c, 'p').some(q => q[0] === f), open = [...F].filter(f => !has(me, f) && !has(him, f)), mine = [...F].filter(f => !has(me, f) && has(him, f)), big = c => of(c, 'r').concat(of(c, 'q')), onF = (c, l) => big(c).filter(q => l.includes(q[0]));
+    if (big(me).length + big(him).length) { const mo = onF(me, open), ho = onF(him, open);
+      const who = `${mo.length ? `My ${list(mo.map(at))} ${mo.length > 1 ? 'stand' : 'stands'} there` : 'I have nothing there'}, ${ho.length ? `${mo.length ? 'and' : 'but'} his ${list(ho.map(at))} ${ho.length > 1 ? 'stand' : 'stands'} there${mo.length ? ' too' : ''}` : mo.length ? 'he has nothing there' : 'and he has nothing there'}.`;
+      add('files', 'The files', 'A file without pawns is open. A file with only his pawn is half open for me. Rooks belong there.', `${open.length ? `Open: ${list(open.map(f => f + '-file'))}. ${who}` : 'No file is open.'}${mine.length ? ` Half open for me: ${list(mine.map(f => f + '-file'))}.` : ''}`,
+        open.length ? (mo.length && !ho.length ? 'The open file is mine. I keep it and look for a way in.' : ho.length && !mo.length ? 'He owns the open file. I put a rook against his.' : mo.length ? 'Both sides fight for the open file.' : of(me, 'r').length ? 'Nobody took the open file yet. A rook move there is a good idea.' : 'The open file belongs to the side with a rook or queen on it.') : mine.length && of(me, 'r').length ? 'A rook on my half-open file attacks his pawn.' : 'Rooks have to wait. A pawn move must open a line first.', open.concat(mine).flatMap(f => [1, 2, 3, 4, 5, 6, 7, 8].map(r => [f + r, 'zone']))); }
+    /* 7. activity */
+    const mob = p.mob.filter(x => g.get(x[0])).sort((x, y) => x[2] - y[2]);
+    if (mob.length > 1) { const lo = mob[0], hi = mob[mob.length - 1]; add('active', 'The working pieces', 'Count the squares each of my pieces can go to. A piece with few squares is not working.', `My best piece is the ${hi[1]} on ${hi[0]} with ${hi[2]} squares. The ${lo[1]} on ${lo[0]} has only ${lo[2]}.`, `When there is nothing to win, I make the ${lo[1]} on ${lo[0]} better.`, [[lo[0], 'danger'], [hi[0], 'target']]); }
+    const job = JOBS[p.mode]; if (job) add('sum', 'All together', 'Now say it in one sentence: who is better, and what does the position ask of me?', `${cap1(p.ph)}, ${d ? `${d > 0 ? 'I am' : 'he is'} ahead in points` : 'equal points'}${!end && cen ? `, centre ${cen[0].toLowerCase()}` : ''}.`, `${job[0]}. ${job[1]}`);
+    return out;
+  }
+  const sumNoPawn = l => l.reduce((n, x) => n + (x[1] === 'p' ? 0 : PTS[x[1]]), 0);
+
+  /* ---------- quiet moves: boards of tools/adam_course/quiet.json, checked with Stockfish ----------
+     e = { f, u, s, last, line, thr: my threat if he passes, n: his legal moves, fl: free squares of his king before, fl1: after, fail: [kind, san, uci, his answer, uci, count, his legal answers], his: his threat, back } */
+  const QUIET = {
+    mate: ['It threatens mate', 'Find the quiet move that threatens mate.', 'Which square next to his king could my queen or rook reach?'],
+    net: ['It takes the last squares from his king', 'Find the quiet move that takes a square away from his king.', 'Which free square of his king can I cover?'],
+    piece: ['It attacks a piece that cannot be saved', 'Find the quiet move that attacks something he cannot save.', 'Which of his pieces is pinned, tied down or badly guarded?'],
+    stop: ['It is quicker than his threat', 'He has a threat. Find the quiet move that still wins.', 'What does he want? Can one move answer it and threaten something too?'],
+    push: ['It lets a pawn run', 'Find the quiet pawn move that wins.', 'Which pawn can he not catch?'],
+    zug: ['It leaves him without a good move', 'Find the quiet move after which every move of his is bad.', 'Which squares must his king keep? Take them, and let him move.'],
+  };
+  const isQuiet = m => !!m && !m.captured && !m.promotion && !/[+#]/.test(m.san);
+  const quietWhy = (k, e) => {
+    const thr = e.thr[1], gone = (e.fl || []).filter(q => !(e.fl1 || []).includes(q));
+    const t = { mate: `It threatens ${thr}, and that is mate. He has ${e.n} legal move${e.n === 1 ? '' : 's'}, and none of them is good enough.`, net: `It takes ${list(gone.slice(0, 4))} away from his king, and now ${thr} would be mate.`, piece: `The threat is ${thr}. He cannot save everything.`, stop: `He wanted ${e.his && e.his[1]}. Now my threat ${thr} comes first.`, push: `The pawn comes closer to promotion. Next comes ${thr}, and he is too slow.`, zug: 'He must move, and every move makes his position worse. If he could pass, I would not be winning.' }[k];
+    return `${e.s} gives no check and takes nothing. ${t}${e.back ? ' It goes backwards, so it is easy to miss.' : ''}`;
+  };
+  const failWhy = (e, n) => { const c = e.fail[5], end = c <= -150 ? 'I gave too much and I am worse' : c < 100 ? 'nothing follows and the win is gone' : 'I am a little better, but the big win is gone'; return `${e.fail[1]} looks strong, but he answers ${e.fail[3]} and ${end}.${n ? ' When the forcing moves do not work, I look for a quiet move.' : ''}`; };
+  const failReply = e => { const g = game(e.f); uciMove(g, e.fail[2]); const m = g.move(e.fail[3]); return m.from + m.to + (m.promotion || ''); };   // his answer to my forcing move
+  function quietScenes(k, e, o = {}) {
+    const g = game(e.f), me = g.turn(), base = { s: 0, step: '', top: 'Quiet moves', fen: e.f, side: me, last: e.last.slice(0, 4), quiet: k }, out = [], Q = QUIET[k], ar = u => [u.slice(0, 2), u.slice(2, 4), 'mine'], x = Object.assign;
+    if (o.full && e.fail && e.fail[6].length > 1) { const opt = shuffle([e.fail[3], ...shuffle(e.fail[6].filter(z => z !== e.fail[3]), e.f).slice(0, 2)], e.u + e.f); out.push(x({ id: 'q-force', k: 'pick', t: `First the forcing moves. My best ${e.fail[0]} is ${e.fail[1]}. What does he answer?`, o: opt, a: opt.indexOf(e.fail[3]), w: failWhy(e, 1), ar: [[e.fail[2].slice(0, 2), e.fail[2].slice(2, 4), e.fail[0]]], open: 1, walk: { line: [[e.fail[2]], [failReply(e)]], kind: e.fail[0], t: `Why ${e.fail[1]} does not win`, after: failWhy(e) }, h: 'Play for him. What hurts me most?' }, base)); }
+    if ((k === 'net' || (k === 'mate' && o.full)) && e.fl.length && e.fl.length < 5) out.push(x({ id: 'q-squares', k: 'tap', t: e.fl.length > 1 ? 'If it were his turn: where could his king go? Tap every square.' : 'If it were his turn: his king could go to only one square. Tap it.', want: e.fl, sq: e.fl.map(q => [q, 'target']), w: `Free: ${list(e.fl)}. ${k === 'net' ? 'My quiet move should take a square like this away.' : 'If I also threaten mate, these squares are his only way out.'}`, h: 'Look at every square next to his king. Which ones do I not attack?' }, base));
+    if (k === 'stop' && e.his) { const h = game(e.f.replace(/ [wb] (\S+) \S+ /, (_, c) => ` ${other(me)} ${c} - `)), l = h.moves(); if (l.length > 1 && l.includes(e.his[1])) { const opt = shuffle([e.his[1], ...shuffle(l.filter(z => z !== e.his[1]), e.f).slice(0, 2)], e.f + e.u), hu = e.his[0]; out.push(x({ id: 'q-his', k: 'pick', t: 'Before I look for my move: what would he play if I did nothing?', o: opt, a: opt.indexOf(e.his[1]), w: `He wants ${e.his[1]}. A quiet move that forgets this loses.`, ar: [[hu.slice(0, 2), hu.slice(2, 4), 'his']], h: 'Look at his checks and captures.' }, base)); } }
+    out.push(x({ id: 'q-move', k: 'move', t: o.plain ? 'Play the move that wins.' : Q[1], how: o.plain ? 'It can be a check, a capture or a quiet move.' : 'No check and no capture.', acc: [e.u], h: o.plain ? 'Do the checks and captures work? If not, look for a quiet move.' : Q[2], w: quietWhy(k, e), walk: { line: e.line, thr: k === 'zug' ? null : e.thr }, ar: [ar(e.u)] }, base));
+    if (e.line.length > 2 && !o.short) {                       // his answer is on the board: go on
+      const c = game(e.f); uciMove(c, e.line[0][0]); const h = uciMove(c, e.line[1][0]), want = e.line[2], fen = c.fen(), acc = c.moves({ verbose: true }).filter(m => m.san.endsWith('#') && want[1].endsWith('#')).map(m => m.from + m.to + (m.promotion || ''));
+      if (h) out.push(x({}, base, { id: 'q-next', k: 'move', t: `He answers ${h.san}. ${want[1].endsWith('#') ? 'Finish it.' : 'What now?'}`, how: 'The quiet move prepared this.', fen, last: h.from + h.to, acc: acc.length ? acc : [want[0]], h: want[1].endsWith('#') ? 'There is a mate in one.' : /[+x]/.test(want[1]) ? 'Look at checks and captures now.' : 'Another quiet move.', w: `${want[1]}${want[1].endsWith('#') ? ' is mate' : ''}. The quiet move did the work, this move only collects.`, ar: [ar(want[0])] })); }
+    return out;
+  }
+  /* which of three moves is quiet; what does this quiet move do */
+  function quietNames(k, e) {
+    const g = game(e.f), l = g.moves({ verbose: true }), ch = l.find(m => /[+#]/.test(m.san)), cp = l.find(m => m.captured && !/[+#]/.test(m.san)), all = [e.s, ch && ch.san, cp && cp.san].filter(Boolean), o = shuffle(all, e.f); if (all.length < 3) return null;
+    return { id: 'q-name', k: 'pick', s: 0, step: '', top: 'Quiet moves', fen: e.f, last: e.last.slice(0, 4), t: 'Which of these moves is quiet?', o, a: o.indexOf(e.s), open: 1, ar: [[e.u.slice(0, 2), e.u.slice(2, 4), 'mine'], [ch.from, ch.to, 'check'], [cp.from, cp.to, 'capture']], w: `${e.s} is quiet. ${ch.san} is a check and ${cp.san} is a capture.`, h: 'A plus sign means check. An x means capture.' };
+  }
+  function quietDoes(k, e) {
+    const keys = ['mate', 'piece', 'push', 'zug'], right = k === 'net' ? 'mate' : k; if (!keys.includes(right)) return null; const o = shuffle([right, ...shuffle(keys.filter(x => x !== right), e.f).slice(0, 2)].map(x => QUIET[x][0]), e.u + e.f);
+    return { id: 'q-does', k: 'pick', s: 0, step: '', top: 'Quiet moves', fen: e.f, last: e.last.slice(0, 4), t: `${e.s} is a quiet move, and it wins. What does it do?`, o, a: o.indexOf(QUIET[right][0]), open: 1, ar: [[e.u.slice(0, 2), e.u.slice(2, 4), 'mine']], w: quietWhy(k, e), h: 'Imagine that he does nothing. What would I play next?' };
+  }
+  function forceScene(e) {
+    const o = ['A check or a capture', 'A quiet move'];
+    return [{ id: 'q-kind', k: 'pick', s: 0, step: '', top: 'Quiet moves', fen: e.f, last: e.last.slice(0, 4), t: 'Look at every check and capture. What wins here?', o, a: e.fail === undefined && e.k ? 0 : 1, w: e.k ? `${e.s} works at once, so I do not need a quiet move.` : e.fail ? failWhy(e, 1) : 'No check and no capture wins here, so I look for a quiet move.', h: 'Calculate the strongest check and the strongest capture first.' }];
+  }
+
+  /* ---------- the questions inside the six steps ----------
+     [{ step, qs: [{ q, a: Adam's answer on this board, ids: the scenes that ask it, sq, ar: what shows it on the board }] }] */
+  function stepQs(p) {
+    const K = C(), g = game(p.f), me = g.turn(), him = other(me), a = K.fromChess(g), end = p.ph === 'endgame', L = candList(p), read = reading(p), row = id => read.find(x => x.id === id);
+    const is = (q, c) => g.get(q) && g.get(q).color === c, on = q => `${NAME[g.get(q).type]} ${q}`, nm = l => list(l.map(on)), hits = (q, c) => K.attackers(a, K.sqIdx(q), c).map(K.sqName), kq = c => K.sqName(K.kingSq(a, c));
+    const mark = (l, k) => l.map(q => [q, k]), arrows = k => L.group(k).map(x => [x.from, x.to, k === 'key' ? 'safe' : k]), names = k => list(L.group(k).slice(0, 6).map(x => x.s)) + (L.group(k).length > 6 ? ` and ${L.group(k).length - 6} more` : ''), Q = (q, a, ids, sq = [], ar = []) => ({ q, a, ids, sq, ar });
+    const G1 = [], S1 = [], A1 = [], I1 = [], M1 = [], l = p.last, back = l ? [[l[0], l[1], 'his']] : [];
+    /* what he can do */
+    if (g.in_check()) G1.push(Q('Am I in check?', `Yes. I have ${g.moves().length} legal move${g.moves().length === 1 ? '' : 's'}: take the checking piece, block the line, or move the king.`, ['check'], [[kq(me), 'danger']], hits(kq(me), him).map(q => [q, kq(me), 'his'])));
+    if (l && g.get(l[1])) {
+      const hit = p.att.filter(q => is(q, me) && g.get(q).type !== 'k'), stop = p.stop.filter(q => is(q, him) && g.get(q).type !== 'k'), open = p.open.filter(q => is(q, me));
+      G1.push(Q(`What does his last move, ${l[2]}, attack?`, hit.length ? `My ${nm(hit)}.` : 'None of my men.', ['attack'], mark(hit, 'danger'), hit.length ? hit.map(q => [l[1], q, 'his']) : back));
+      G1.push(Q('What does it leave without a guard?', stop.length ? `His ${nm(stop)}: the ${NAME[l[3]]} guarded ${stop.length > 1 ? 'them' : 'it'} from ${l[0]}.` : 'Nothing.', ['last'], mark(stop, 'target'), back));
+      G1.push(Q('Which line does it open against me?', open.length ? `A line onto my ${nm(open)}.` : 'None.', ['last'], mark(open, 'danger'), back));
+    }
+    if (!g.in_check()) {
+      const w = p.win[1] && is(p.win[1], me) ? p.win[1] : '';
+      G1.push(Q('Does he threaten mate?', p.mate.length ? `Yes: ${p.mate[0]} to ${p.mate[1]}. I must stop it.` : 'No.', ['threat'], p.mate.length ? [] : [[kq(me), 'zone']], p.mate.length ? [[p.mate[0], p.mate[1], 'his']] : []));
+      G1.push(Q('Can he win something next move?', w ? `Yes, my ${on(w)}.` : 'No capture of his wins anything.', ['threat'], w ? [[w, 'danger']] : [], w && hits(w, him).length ? [[hits(w, him)[0], w, 'his']] : []));
+    }
+    const bare = p.me.filter(x => !x[3] && x[1] !== 'k').map(x => x[0]), pin = p.pin.filter(q => is(q, me));
+    G1.push(Q('Which of my men have no guard?', bare.length ? `${cap1(nm(bare))}.` : 'None: every man is guarded.', ['loose'], mark(bare, 'danger')));
+    G1.push(Q('Is one of my men pinned?', pin.length ? `Yes: ${nm(pin)}. A pinned man guards nothing.` : 'No.', ['pin'], mark(pin, 'danger')));
+    /* what I can force */
+    const free = p.him.filter(x => !x[3] && x[1] !== 'k').map(x => x[0]);
+    S1.push(Q('Which of his men have no guard?', free.length ? `${cap1(nm(free))}.` : 'None.', ['target'], mark(free, 'target')));
+    S1.push(Q('Which checks do I have?', L.group('check').length ? `${names('check')}.` : 'None.', ['find-check', 'noforce'], [], arrows('check')));
+    S1.push(Q('Which captures do I have?', L.group('capture').length ? `${names('capture')}.` : 'None.', ['find-capture', 'noforce'], [], arrows('capture')));
+    S1.push(Q('Which quiet moves make a threat?', L.group('threat').length ? L.group('threat').slice(0, 4).map(x => `${x.s}: ${x.why}.`).join('\n') : 'None that is bigger than his own threat.', ['find-threat'], [], arrows('threat')));
+    S1.push(Q('Does a quiet move hit two targets or shut in his king?', L.group('key').length ? L.group('key').slice(0, 3).map(x => `${x.s}: ${x.why}.`).join('\n') : 'No.', [], L.group('key').flatMap(x => x.sq), arrows('key')));
+    { const x = L.group('safe').find(y => y.one); S1.push(Q('Which one safe move goes on my list?', x ? `${x.s}: ${x.why}.` : 'None is needed: the other moves are enough.', ['safe-one'], [], x ? [[x.from, x.to, 'safe']] : [])); }
+    /* the kind of position */
+    const RQ = { pieces: ['Who has more, and which pieces are left?', ['count']], phase: ['Which phase is it?', ['phase']], kings: [end ? 'Which king is nearer to the centre?' : 'Which king is safer?', ['kings']], centre: ['Is the centre open or closed?', ['centre', 'centre-plan']], pawns: ['Which pawns are weak, which are passed?', ['weak', 'passers', 'nopass']], files: ['Which files are open for a rook?', ['files']], active: ['Which of my pieces works, which does not?', []], sum: ['What does the position ask of me?', []] };
+    const R1 = ids => ids.map(row).filter(Boolean).map(r => Q(RQ[r.id][0], `${r.here}\nSo: ${r.so}`, RQ[r.id][1], r.id === 'pieces' && !r.sq.length ? mark(p.me.filter(x => !'pk'.includes(x[1])).map(x => x[0]), 'target').concat(mark(p.him.filter(x => !'pk'.includes(x[1])).map(x => x[0]), 'danger')) : r.sq));
+    /* my target */
+    const pts = p.him.filter(x => x[1] !== 'p').reduce((n, x) => n + PTS[x[1]], 0), weak = p.weak.filter(q => is(q, him));
+    if (end) A1.push(Q('Can my king come out now?', pts <= 10 ? `Yes. He has only ${pts} points in pieces, too few to mate me.` : `Not yet. He has ${pts} points in pieces, and my limit is 10.`, ['king'], [[kq(me), 'target']]));
+    else if (p.zone[0] + p.zone[1]) A1.push(Q('Can I attack his king?', `Around ${kq(him)} I count ${p.zone[0]} hits for me and ${p.zone[1]} for him. ${p.zone[0] > p.zone[1] ? 'Yes, an attack is real.' : 'Not yet, I need more pieces there.'}`, ['attack-king'], K.kingZone(a, him).map(K.sqName).map(q => [q, 'zone'])));
+    if (!end) A1.push(Q('Does he have a weak pawn?', weak.length ? `Yes: ${list(weak)}. No pawn of his can guard ${weak.length > 1 ? 'them' : 'it'}.` : 'No.', [], mark(weak, 'target')));
+    A1.push(Q('Which of his men is my best target?', p.target && is(p.target, him) ? `His ${on(p.target)}: ${hits(p.target, him).length} guard${hits(p.target, him).length === 1 ? '' : 's'}, ${hits(p.target, me).length} attacker${hits(p.target, me).length === 1 ? '' : 's'} of mine.` : 'No clear target yet. So I improve my position first.', ['goal'], p.target && is(p.target, him) ? [[p.target, 'target']] : [], p.target && is(p.target, him) ? hits(p.target, me).map(q => [q, p.target, 'mine']) : []));
+    const job = JOBS[p.mode]; if (job) A1.push(Q('What is the job of my next move?', `${job[0]}. ${job[1]}`, ['job'], p.target && is(p.target, him) ? [[p.target, 'target']] : [[kq(him), 'zone']]));
+    /* my pieces */
+    const mob = p.mob.filter(x => g.get(x[0])).sort((x, y) => x[2] - y[2]), ways = q => g.moves({ square: q, verbose: true }).filter(m => !m.captured).slice(0, 8);
+    if (mob.length) { const w = mob.find(x => x[0] === p.worst && x[2] === mob[0][2]) || mob[0], go = ways(w[0]); I1.push(Q('Which of my pieces does the least?', `The ${w[1]} on ${w[0]}: ${w[2]} square${w[2] === 1 ? '' : 's'}.`, ['worst'], [[w[0], 'danger']]));
+      I1.push(Q('Where could it go?', go.length ? `${list(go.map(m => m.to))}.` : 'Nowhere yet. Another piece or a pawn must make room first.', [], [], go.map(m => [m.from, m.to, 'safe']))); }
+    const like = p.cands.filter(c => !c.o && c.c != null && isOn(c) && c.r.some(x => x[1] > 0)).sort((x, y) => y.sum[0] - x.sum[0])[0];
+    I1.push(Q('Which safe move do the rules like best?', like ? `${like.s}: ${list(like.r.filter(x => x[1] > 0).slice(0, 3).map(x => x[2]))}.` : 'The rules have no favourite here. The calculation decides.', ['rule'], [], like ? [[like.u.slice(0, 2), like.u.slice(2, 4), 'mine']] : []));
+    /* the move */
+    const real = p.cands.filter(c => c.c != null && isOn(c)), out = real.filter(c => c.o), ok = real.filter(c => !c.o).sort((x, y) => y.c - x.c), ar = (c, k, z) => [c.u.slice(0, 2), c.u.slice(2, 4), k, 0, z], best = p.cands.find(c => c.u === p.b), ans = best && best.pv[1] && (() => { const h = game(p.f); uciMove(h, best.u); const m = uciMove(h, best.pv[1]); return m && m.san; })();
+    M1.push(Q('Which moves are on my list?', `${list(L.on.map(x => x.s))}.`, [], [], L.on.map(x => [x.from, x.to, x.k === 'key' ? 'safe' : x.k])));
+    M1.push(Q('Which ones do I throw out?', out.length ? `${out.slice(0, 5).map(c => `${c.s}: ${c.o === 'mated' ? 'I get mated' : c.o === 'unsafe' ? 'it gives material for nothing' : `only “${wordOf(c.c)}”`}`).join('\n')}` : 'None: all of them hold.', ['calc'], [], out.map(c => ar(c, 'his', 'off'))));
+    M1.push(Q('Which ones are left?', ok.length ? `${ok.slice(0, 5).map(c => `${c.s}: ${wordOf(c.c)}`).join('\n')}` : `Only ${p.s}.`, ['calc'], [], ok.map(c => ar(c, c.k))));
+    M1.push(Q('Is there something better in a second look?', p.look ? (p.look.changed ? `Yes: ${p.s}.` : 'No, my first choice stays.') : 'Not needed here.', [], [], [[p.b.slice(0, 2), p.b.slice(2, 4), 'mine']]));
+    M1.push(Q('What do I play, and what is his best answer?', `${p.s}.${ans ? ` His best answer is ${ans}.` : ''}\n${p.label}: ${LABEL[p.label] || ''}`, ['play'], [], [[p.b.slice(0, 2), p.b.slice(2, 4), 'mine']].concat(ans ? [[best.pv[1].slice(0, 2), best.pv[1].slice(2, 4), 'his']] : [])));
+    const all = end ? [G1.concat(S1), R1(['pieces', 'phase', 'files', 'sum']), R1(['pawns']), R1(['kings']).concat(A1), I1, M1] : [G1, S1, R1(['pieces', 'phase', 'kings', 'centre', 'pawns', 'files', 'active', 'sum']), A1, I1, M1];
+    return (end ? END : MID).map((step, i) => ({ step, qs: all[i] }));
+  }
+  const Gen = { stepQs, candList, listScenes, GROUPS, isOn, reading, isQuiet, QUIET, quietScenes, quietNames, quietDoes, forceScene, CENTRE, pack, scenes, answers, answerRows, answerScenes, toExtend, extend, endOf, pickCands, lineOf, material, gainText, judge, wordOf, shuffle, hash, list, LABEL, MID, END, ASKS, WORDS, NAME, PTS, DEPTH };
   if (node) module.exports = Gen; else root.AdamGen = Gen;
 })(typeof self !== 'undefined' ? self : this);
