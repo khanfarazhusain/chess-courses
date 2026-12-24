@@ -100,6 +100,17 @@ python3 app/tools/build_calc.py --engine path/to/stockfish [--nodes 120000] [--j
 ```
 writes `app/course/calc/U###.json` (one file per lesson, loaded when a walkthrough is opened, saved by "Save the whole course offline") and `app/course/calc/index.json` (which examples have one). The step format is described at the top of `build_calc.py`; the player is `learn/calc-walk.js` and `learn/calc-walk.css`.
 
+## Opening Trainer (`learn/trainer.js`, route `#learn/trainer`)
+
+Learns one opening until every course line of it is remembered. Pick any of the 87 openings, as White or Black:
+1 understand the main line, 2 play it from memory 3 times, 3 learn every line, 4 traps and plans, 5 exam. After the exam each line
+comes back after 1, 3, 7 and 21 days; a forgotten line starts again from 1 day. When every line has passed the 21-day revision the opening gets 🏆.
+Lines can be switched off. Saved in `P.trainer['O13b']` (opening + side); the fields are described at the top of `trainer.js`.
+
+The lines are in `learn/train/<ID>.json`, built from the course by `python3 tools/build_trainer.py`. Run it after `build_opening.py`,
+with `--engine` when a line was changed or added: Stockfish then checks the new moves (`tools/trainer_mistakes.json`), so a move that loses
+is never taught as a good one but asked as "avoid the trap".
+
 ## Practice tab
 
 Code in `practice/`, loaded after `learn.js` (it reuses `loadLesson`, `passed`, `boardHTML`, ...). Only lessons you have **passed** in Learn (`P.learn[U].pass`) open their practice, so practice grows as lessons are completed.

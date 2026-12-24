@@ -197,7 +197,7 @@ function settingsClick(e) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `chess-course-backup-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   } else if (what === 'offline') {
     const msg = document.getElementById('offmsg'); s.disabled = true;
-    loadIndex().then(() => { let done = 0; const all = ORDER.slice();
+    Promise.all([loadIndex(), Trainer.files().then(l => Promise.all(l.map(f => fetch(f))))]).then(() => { let done = 0; const all = ORDER.slice();
       const next = () => { if (!all.length) { msg.textContent = `✓ All ${done} lessons saved.`; s.disabled = false; return; }
         const U = all.shift(); return fetch(`course/${U}.json`).then(() => window.CalcWalk && CalcWalk.hasLesson(U) ? fetch(`course/calc/${U}.json`) : null).then(() => { done++; msg.textContent = `Saving… ${done}/${ORDER.length}`; }).catch(() => {}).then(next); };
       return next(); }).catch(() => { msg.textContent = 'No internet right now.'; s.disabled = false; });
