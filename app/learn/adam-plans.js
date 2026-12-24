@@ -211,7 +211,7 @@
   /* ---------- questions from the checked boards ---------- */
   const turnU = u => u && X.flip.sq(u.slice(0, 2)) + X.flip.sq(u.slice(2, 4)) + (u[4] || ''), S = (f, u) => after(f, u).m.san, low = t => t.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
   const row = (x, l) => { const r = any(l || []); return !r || (x.seen && x.seen.includes(r[0])) ? null : r; }, half = () => Math.random() < .5;
-  const worse = (f, [m, a], end = 'and I stand worse') => { const x = after(f, m), y = after(x.g.fen(), a), t = idx(y.m.to); return `After ${x.m.san} he plays ${y.m.san}${y.m.san.endsWith('#') ? ', and it is mate' : y.m.captured && K.see(x.b, t, y.m.color) > 80 ? ` and wins ${y.m.captured === 'p' ? 'a pawn' : 'material'}` : `, ${end}`}`; };
+  const worse = (f, [m, a], end = 'and I stand worse') => { const x = after(f, m), y = after(x.g.fen(), a), t = idx(y.m.to); return `After ${x.m.san} he plays ${y.m.san}${y.m.san.endsWith('#') ? ', and it is mate' : y.m.captured && K.see(x.b, t, y.m.color) - (x.m.captured ? K.VAL[x.m.captured] : 0) > 80 ? ` and wins ${y.m.captured === 'p' ? 'a pawn' : 'material'}` : `, ${end}`}`; };
   function planOwn(d, x) {
     const job = any(d.jobs), r = row(x, x.more.plans[job]); if (!r || (d.kinds && !d.kinds.includes(r[1]))) return null; let [f, kind, u, good, also, bad] = r; const key = f;
     if (half()) { f = X.flip(f); u = turnU(u); good = good.map(turnU); also = also.map(turnU); bad = bad.map(z => z.map(turnU)); }

@@ -1,9 +1,11 @@
 /* Learn like Adam: the words of chess, added to AdamMore after adam-skill.js. The course speaks in plain words; books, videos and other players use these names.
    WORDS[name] = meaning. SEEN[name](look) = the marked squares when this thing stands on the board, so the board questions never run out.
+   The topic `touch`: two pawns that can take each other. Take, push or leave? plans.touch in more.json = [board, 'take' | 'push' | 'keep', best move, good moves, [[a move of another kind, his answer]]].
+   plans.fort in more.json = [board, 'w' wrong or 'r' right bishop, result for the side to move, best move, all good moves, [bad move, his answer]], from ending tables.
    Two single drills for older topics too: think back from the mate, and two orders of moves that meet in one position (transposition). */
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-skill.js') : root.AdamMore, G = node ? require('./adam-gen.js') : root.AdamGen, K = node ? require('../engines/adam2/adam-core.js') : root.AdamCore;
-  const Y = X.plans, { see, own, D, T1 } = Y.kit, { tools, men, load, after, lineOf, puz, uci } = X.deep.kit, { look, passers, pair } = Y, { backward } = X.extra;
+  const Y = X.plans, { see, own, D, T1, S, row, half, worse, turnU, name } = Y.kit, { tools, men, load, after, lineOf, puz, uci } = X.deep.kit, { look, passers, pair } = Y, { backward } = X.extra;
   const n = K.sqName, F = K.fileOf, R = K.rankOf, rel = K.relRank, START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
   const WORDS = {
@@ -70,6 +72,10 @@
     Transposition: 'The same position comes from another order of moves',
     Compensation: 'What I have in return for lost material',
     Repertoire: 'The openings that I play',
+    Provocation: 'I invite him to step forward or attack, because it leaves him a weak point',
+    Overextension: 'His pawns have gone too far, and his pieces cannot guard them any more',
+    Tension: 'Two pawns can take each other, and nobody takes yet',
+    Counterplay: 'I stand worse, but I make my own threats somewhere else',
     'Time trouble': 'Only a little time is left for many moves',
   };
   /* words that mean nearly the same: never offered against each other */
@@ -116,6 +122,33 @@
     const g2 = play(s2); if (!g2 || s2.join() === s1.join() || (k3(g2.fen()) === k3(w.f)) !== yes) return null; const txt = l => l.map((m, i) => (i % 2 ? m : `${i / 2 + 1}. ${m}`)).join(' '), extra = s2.filter(m => !s1.includes(m)); if (!yes && !extra.length) return null;
     return tools(d, w.f, w.f.split(' ')[1], w.f).pick(`On the board: ${txt(s1)}. Another game: ${txt(s2)}. Is it the same position?`, yes ? 'Yes' : 'No', [yes ? 'No' : 'Yes'], yes ? 'Yes. The same moves in another order. This is a transposition, and everything that I know about the position is still right.' : `No. In the other game ${G.list(extra)} was played, and this move is not in the first one.`, { bk: yes ? 'y' : 'n', h: 'First all moves of White, then all moves of Black. Are they the same?' });
   }
+  /* ---------- two pawns that can take each other ---------- */
+  const pawnHits = (a, c) => men(a, c, 'p').flatMap(s => K.attacksFrom(a, s).filter(t => a[t] && a[t].c !== c && a[t].t === 'p').map(t => [s, t]));
+  /* one such pair on the board, and the moves of my pawn: { s, t, take, push } */
+  function touching(f) { const z = look(f), l = pawnHits(z.a, z.me); if (l.length !== 1) return null; const [s, t] = l[0], L = z.g.moves({ verbose: true }), take = L.find(m => m.from === n(s) && m.to === n(t) && !m.promotion), push = L.find(m => m.from === n(s) && !m.captured && !m.promotion); return take ? { z, s, t, take, push } : null; }
+  function touchSee(d, f, key) {
+    const z = look(f), l = pawnHits(z.a, z.me), sq = [...new Set(l.flat())]; if (!l.length || sq.length > 5) return null; return tools(d, f, z.me, key).tap('Which pawns can take each other? Tap all of them, mine and his.', sq, `${G.list(l.map(([a, b]) => `${n(a)} and ${n(b)}`))}. Before every move I ask here: what if he takes, what if he steps forward?`, { h: 'A pawn takes one square forward to the side.' });
+  }
+  const TOUCH = { take: 'I take', push: 'I step past him', keep: 'I leave them there' };
+  function touchOwn(d, x) {
+    const id = d.id.slice(3), k0 = ['take', 'push', 'keep'][Math.floor(Math.random() * 3)], l = (x.more.plans.touch || []).filter(q => q[1] === k0), r = row(x, l); if (!r) return null; let [f, kind, u, good, bad] = r; const key = f; if (half()) { f = X.flip(f); u = turnU(u); good = good.map(turnU); bad = bad.map(q => q.map(turnU)); }
+    const P = touching(f); if (!P) return null; const { z, s, t, push } = P, T = tools(d, f, z.me, key), e = after(f, u), to = K.sqIdx(e.m.to), of = m => (m.slice(0, 2) !== n(s) ? 'keep' : m.slice(2, 4) === n(t) ? 'take' : 'push'); let why;
+    if (kind === 'take') { const got = Y.gains(z.a, Y.takenBack(e.b, to, z.him), z.me); why = got.length ? Y.GAIN[got[0]] : men(e.b, z.me, 'p').some(q => F(q) === F(s)) ? 'His pawn is gone from this place' : `The ${'abcdefgh'[F(s)]}-file is free of my pawns, so my rooks can use it`; }
+    else if (kind === 'push') { const hit = K.attacksFrom(e.b, to), big = hit.find(q => e.b[q] && e.b[q].c === z.him && e.b[q].t !== 'p'); why = big != null ? `The pawn hits the ${G.NAME[e.b[big].t]} on ${n(big)}` : `The pawn takes ${G.list(hit.map(n))} from his pieces`; }
+    else why = `The pawns stay, and ${S(f, u)} does something more useful first`;
+    const no = bad.filter(q => of(q[0]) !== kind).slice(0, 2).map(q => `${{ take: 'Taking', push: 'Stepping past', keep: 'Leaving it' }[of(q[0])]} is worse: ${low(worse(f, q, 'and he stands better than before'))}.`).join(' '), base = { sq: [T1(s), T1(t, 'danger')], bk: kind, h: 'Three ways: take, step past, or leave. What does he do after each one?' };
+    if (id === 'what') return T.pick(`My pawn on ${n(s)} and his pawn on ${n(t)} can take each other. What is best?`, TOUCH[kind], Object.keys(TOUCH).filter(k => k !== kind && (k !== 'push' || push)).map(k => TOUCH[k]), `${TOUCH[kind]}${kind === 'keep' ? '' : `: ${S(f, u)}`}. ${why}. ${no}`, base);
+    const w = {}; bad.forEach(q => { w[q[0]] = `${worse(f, q, 'and he stands better than before')}.`; }); return T.move(`My pawn on ${n(s)} and his pawn on ${n(t)} can take each other. Find my move.`, good, `${S(f, u)}. ${why}. ${no}`, Object.assign(base, { why: w, refute: 1, open: 1 }));
+  }
+  /* ---------- bishop and edge pawn against the bare king: does the corner save him? ---------- */
+  const RES = { 1: 'I win', 0: 'It is a draw', '-1': 'I lose' };
+  function cornerOwn(d, x) {
+    const ask = d.id === 'l-corner', want = Math.random(), l = (x.more.plans.fort || []).filter(q => (ask ? (want < .5 ? q[2] === 0 : q[2] && (want < .8 ? q[1] === 'w' : q[1] === 'r')) : q[1] === 'w' && q[2] >= 0 && q[4].length < 4 && q[5].length > 1)), r = row(x, l); if (!r) return null; let [f, kind, v, u, good, bad] = r; const key = f; if (half()) { f = X.flip(f); u = turnU(u); good = good.map(turnU); bad = bad.map(q => q.map(turnU)); }
+    const z = look(f), T = tools(d, f, z.me, key), att = men(z.a, z.me, 'p').length ? z.me : z.him, mine = att === z.me, p = men(z.a, att, 'p')[0], corner = (att === 'w' ? 56 : 0) + F(p), hold = mine ? z.hk : z.mk, far = K.dist(hold, corner), who = mine ? ['My', 'his'] : ['His', 'my'], place = far ? `${who[1]} king is ${far} step${far > 1 ? 's' : ''} away from it` : `${who[1]} king stands in it`, tone = kind === 'w' ? `${who[0]} bishop never touches the corner ${n(corner)}, and ${place}` : `${who[0]} bishop controls the corner ${n(corner)}, so ${who[1]} king finds no safe place there`, o = { sq: [T1(corner, 'zone')] };
+    const end = kind === 'r' ? 'The pawn comes through.' : v ? `${mine ? 'He' : 'I'} cannot get into the corner in time.` : `${mine ? 'He gets' : 'I get'} into the corner, or to the pawn, and nobody can drive ${mine ? 'him' : 'me'} away.`;
+    if (ask) return T.pick(`${mine ? 'I have' : 'He has'} a bishop and an edge pawn. I move. What is the result?`, RES[v], [1, 0, -1].filter(q => q !== v && q !== (mine ? -1 : 1)).map(q => RES[q]), `${RES[v]}. ${tone}. ${end} Best is ${S(f, u)}.`, Object.assign(o, { bk: `${kind}${v}`, h: `Which colour has the corner ${n(corner)}? Which colour has the bishop?` }));
+    const why = {}; bad.forEach(q => { why[q[0]] = `${worse(f, q, v ? 'and he reaches the draw' : 'and I am too late')}.`; }); return T.move(v ? 'My bishop has the wrong colour. Find the move that still wins.' : 'His bishop has the wrong colour. Find the move that draws.', good, `${S(f, u)}. ${tone}. ${end}`, Object.assign(o, { why, refute: 1, bk: String(v), h: v ? `His king must not reach ${n(corner)}.` : `My king wants to reach ${n(corner)}.` }));
+  }
   const say = l => l.map(w => `${w}: ${low(WORDS[w])}.`);
   const WL = ['queen', 'castle', 'space', 'passed', 'rooks', 'pair', 'colours', 'facing', 'far', 'strike'], TOPIC = { id: 'words', t: 'The words of chess', q: 'Tempo, outpost, zugzwang: what do they mean?', icon: '💬', first: ['read'], rules: ['M11', 'M21'],
     say: [['Why I learn them', ['This course uses plain words. Books, videos and other players use names.', 'With the name I find an idea faster, in a book and in my head.']], ['Pawns', say(['Passed pawn', 'Isolated pawn', 'Doubled pawns', 'Backward pawn', 'Pawn chain'])], ['Places and lines', say(['Open file', 'Outpost', 'Battery', 'Fianchetto', 'Seventh rank'])], ['Time and plans', say(['Tempo', 'Initiative', 'Prophylaxis', 'Zugzwang', 'Compensation'])]] };
@@ -126,9 +159,21 @@
     D('words', 'wd-tap', 'Find it on the board', 12, 'I get a name and tap the squares.', ['What must I look for: a pawn, a line, a piece?'], ['Look at both sides.'], see(WL, wordSee, () => true)),
     D('combo', 'cb-back', 'Think back from the mate', 18, 'I see the last picture first, then the move before it.', ['On which square would I give mate?', 'Which man can come there?', 'Which check brings his king into this picture?'], ['Queen near his king: she gives mate most often.'], { src: 'puz', themes: ['mateIn2'], own: backSee }),
     D('book', 'bk-same', 'Same position, other order', 18, 'Two games, two orders of moves. Do they meet?', ['White’s moves: the same ones?', 'Black’s moves: the same ones?'], ['The order does not matter, the set of moves does.'], own(sameOwn)),
+    D('touch', 'tn-tap', 'Which pawns touch?', 9, 'I find every pair of pawns that can take each other.', ['Each pawn of mine: what stands one step forward to the side?'], ['Look at the centre first.'], see(WL, touchSee, z => pawnHits(z.a, z.me).length > 0)),
+    D('touch', 'tn-what', 'Take, push or leave?', 22, 'Two pawns touch. I choose one of three ways.', ['I take: who takes back, and which line opens?', 'I step past: which squares do I win, and what can he hit then?', 'I leave: can he take with profit?'], ['No clear reason to take? I leave it and bring a piece.'], own(touchOwn)),
+    D('touch', 'tn-find', 'Two pawns touch: my move', 32, 'Nobody tells me which way. I find the move.', ['Take, push, leave: his answer to each.', 'If I leave it: which move is most useful?'], ['The side with more pieces out is happy when lines open.'], own(touchOwn)),
+    D('save', 'l-corner', 'Bishop and edge pawn: win or draw?', 14, 'A bishop and a pawn on the edge against a king alone. Often it is only a draw.', ['Which colour has the corner where the pawn wants to go?', 'Does the bishop have this colour?', 'Who is first at the corner?'], ['Wrong colour and the king in the corner: draw, always.'], own(cornerOwn)),
+    D('save', 'l-cornerf', 'The race to the safe corner', 22, 'I find the king move that gets the draw, or the move that shuts him out.', ['Where is the corner?', 'Which way is the shortest?', 'Which squares does the bishop take?'], ['Two ways are equally long? Take the one the bishop cannot shut.'], own(cornerOwn)),
   ];
-  X.TOPICS.push(TOPIC); X.DRILLS.push(...DRILLS); { const c = X.CHAPTERS.find(q => q.id === 'see'); c.l.splice(c.l.indexOf('judge') + 1, 0, 'words'); }
+  const MORE = {
+    save: [['Fortress: he cannot come in', ['A fortress is a place where I stand safely with less material. He can move for ever, but nothing changes.', 'Three to know: 1. His pawn on the edge and the wrong bishop: my king in the corner. 2. Bishops of opposite colours: my king and bishop stop the pawns on my colour. 3. Two knights without pawns cannot force mate.']], ['How I look for one', ['1. Which of his men could break it? 2. Can that man reach the square? If not, I stop everything else and build it.', 'I go for it early. One move later the door is often shut.']]],
+    colours: [['Invite his pawns forward', ['A bishop or queen near his king asks his pawns to step. Every step can chase my piece, but it leaves a hole behind it.', 'I only do it when my piece has a good square to go back to.']]],
+  };
+  for (const k in MORE) X.TOPICS.find(t => t.id === k).say.push(...MORE[k]);
+  const TOUCHING = { id: 'touch', t: 'Two pawns that can take', q: 'Our pawns touch. Do I take, push or leave them?', icon: '🤝', first: ['step'], rules: ['O15', 'M21'],
+    say: [['Three ways', ['My pawn and his pawn can take each other. Players call this tension.', '1. I take, and lines open. 2. I step past, and the place is shut. 3. I leave it, and he has to think about all three.']], ['Leave it, if nothing speaks for more', ['When I take, he often takes back with a piece or pawn that gets a better place. I have helped him.', 'So I ask first: who is happy about the open line? If it is him, I wait.']], ['When I take', ['My pieces are out and his are not. Or his pawns become weak. Or I win time because he must take back.']], ['When I step past', ['The pawn takes good squares from his pieces, or it hits a piece. But I look what he can hit then: the lowest pawn of my chain.']], ['On every move', ['Each move can change the answer. So while pawns touch, I ask again: what if he takes now?']]] };
+  X.TOPICS.push(TOPIC, TOUCHING); X.DRILLS.push(...DRILLS); X.CHAPTERS.find(q => q.id === 'pawns').l.splice(1, 0, 'touch'); { const c = X.CHAPTERS.find(q => q.id === 'see'); c.l.splice(c.l.indexOf('judge') + 1, 0, 'words'); }
   X.TOPICS.forEach(t => { t.ch = X.CHAPTERS.find(c => c.l.includes(t.id)); }); { const all = X.CHAPTERS.flatMap(c => c.l); X.TOPICS.sort((p, q) => all.indexOf(p.id) - all.indexOf(q.id)); }
-  X.words = { WORDS, SEEN };
+  X.words = { WORDS, SEEN, touching };
   if (node) module.exports = X;
 })(typeof self !== 'undefined' ? self : this);
