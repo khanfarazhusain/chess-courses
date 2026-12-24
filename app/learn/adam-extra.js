@@ -165,21 +165,37 @@
     ['Legal’s mate', 'e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#', 8, 'The pin was not real. The queen goes, and three small pieces give mate.'],
     ['Blackburne’s trap', 'e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#', 7, 'He took the free pawn on e5. The queen hits the knight and the g-pawn at once.'],
     ['Lasker’s trap', 'd4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+', 9, 'The pawn runs on, and at the end a new knight gives check.'],
-    ['Elephant trap', 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8', 11, 'The knight was not pinned at all. After the check I get the queen back and keep a piece more.'],
-    ['Siberian trap', 'e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3 Nd4 hxg4 Nxf3+ Qxf3 Qh2#', 17, 'The knight on f3 guards h2. When it is hit, the mate on h2 is there.'],
+    ['Elephant trap', 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8', 11, 'The knight was not pinned at all. After the check I get the queen back and keep a piece more.', { 15: 'Kxd8' }],
+    ['Siberian trap', 'e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3 Nd4 Nxd4 Qh2#', 17, 'The knight on f3 guards h2. When it leaves, the mate on h2 is there. If it stays, his queen is lost.'],
     ['Budapest mate', 'd4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 Nd3#', 15, 'The e-pawn is pinned by the queen, so the knight on d3 is safe. His own men lock the king in.'],
     ['Caro-Kann mate', 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6#', 10, 'The e-pawn is pinned by the queen. His own men stand around his king.'],
-    ['Fried liver', 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3', 10, 'The knight pulls the king out, and the queen checks and hits the knight on d5.'],
+    ['Fried liver', 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3', 10, 'The knight pulls the king out, and the queen checks and hits the knight on d5.', { 10: 'd4' }],
     ['Englund trap', 'd4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#', 11, 'His bishop is pinned to the king. In the end the queen mates on c1.'],
     ['Scholar’s mate', 'e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#', 6, 'Queen and bishop look at f7, and only the king guards it.'],
     ['Fool’s mate', 'f3 e5 g4 Qh4#', 3, 'Two pawn moves opened the line to his king.'],
     ['Fishing pole', 'e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5 hxg4 hxg4 Ne1 Qh4', 11, 'He took the knight, and the h-file is open. The queen comes to h4 and nobody can stop the mate.'],
     ['Cambridge trap', 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Bd3 Ne4 O-O Nxg5 Nxg5 dxc4', 17, 'The pawn takes, and it opens the fifth rank: bishop and knight are hit at the same time.'],
-    ['Damiano’s mistake', 'e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+', 4, 'The pawn on f6 guards nothing. The queen comes to h5 with check.'],
+    ['Damiano’s mistake', 'e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ Ke7 Qxe5+ Kf7 Bc4+', 6, 'The pawn on f6 guards nothing. The queen comes to h5 with check.', { 10: 'Qd5+' }],
+    ['Rubinstein trap', 'd4 d5 Nf3 Nf6 c4 e6 Nc3 Nbd7 Bg5 Be7 e3 O-O Rc1 Re8 Qc2 a6 cxd5 exd5 Bd3 c6 O-O Ne4 Bf4 f5 Nxd5 cxd5 Bc7', 24, 'The knight takes on d5, and when he takes back, the bishop on c7 shuts his queen in.'],
+    ['Magnus Smith trap', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bc4 g6 Nxc6 bxc6 e5 dxe5 Bxf7+ Kxf7 Qxd8', 16, 'His king is the only guard of the queen. The check on f7 pulls it away.'],
+    ['Halosar trap', 'd4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qb4 O-O-O Bg4 Nb5 Bxf3 Nxc7#', 14, 'My queen stands under attack, but the mate on c7 is faster.'],
+    ['Marshall trap', 'e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6 O-O O-O c4 Bg4 cxd5 f5 Re1 Bxh2+ Kxh2 Nxf2 Qe2 Nxd3 Qxd3 Bxf3 Qxf3 Qh4+', 19, 'The check brings his king to h2. In the end the queen hits king and rook at the same time.'],
+    ['Petrov trap', 'e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+', 8, 'The knight steps off the e-file: check from the queen, and the knight hits his queen.'],
+    ['Stafford trap', 'e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Bg5 Nxe4 Bxd8 Bxf2+ Ke2 Bg4#', 11, 'The pin was not real. He takes the queen, and two bishops and a knight give mate.'],
+    ['French queen trap', 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+', 16, 'The bishop leaves the d-file with check, and my queen takes his queen next.'],
+    ['Smothered in the Sicilian', 'e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nf5 Nge7 Nd6#', 10, 'His own men stand around his king. The knight needs only one check.'],
+    ['King’s Gambit check', 'e4 e5 f4 Bc5 fxe5 Qh4+ g3 Qxe4+', 5, 'The f-pawn is gone, so the diagonal to his king is open. The second check wins the rook in the corner.'],
+    ['Scandinavian pin', 'e4 d5 exd5 Qxd5 Nc3 Qc6 Bb5', 6, 'The queen stands in front of her own king. The bishop pins her, and the knight guards the bishop.'],
+    ['Greedy bishop', 'e4 b6 d4 Bb7 Bd3 f5 exf5 Bxg2 Qh5+ g6 fxg6 Nf6 gxh7+ Nxh5 Bg6#', 8, 'He takes on g2 and wants the rook. The check opens his king. In the end I give the queen, and the bishop mates.'],
+    ['Tennison trap', 'e4 d5 Nf3 dxe4 Ng5 Nf6 d3 exd3 Bxd3 h6 Nxf7 Kxf7 Bg6+ Kxg6 Qxd8', 10, 'Knight and bishop pull his king away from the queen. Then the d-file is open.'],
+    ['Dutch trap', 'd4 f5 Bg5 h6 Bh4 g5 Bg3 f4 e3 h5 Bd3 Rh6 Qxh5+ Rxh5 Bg6#', 12, 'All his pawns near the king have moved. The queen pulls the rook away, and the bishop mates.'],
+    ['Noah’s Ark', 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4', 15, 'My pawns win time on his queen, and then they shut his bishop in on b3.', { 21: 'Be6' }],
+    ['Sea-cadet mate', 'e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Nxc3 d6 Bc4 Bg4 O-O Ne5 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#', 14, 'Again the pin was not real. I give the queen, and three small pieces give mate.'],
+    ['From’s mate', 'f4 e5 fxe5 d6 exd6 Bxd6 Nc3 Qh4+ g3 Qxg3+ hxg3 Bxg3#', 7, 'The f-pawn is gone and his king has no way out. I give the queen, and the bishop mates.', { 9: 'Bxg3+' }],
   ];
   function trapOwn(d, x) {
     const r = any(TRAPS), g = load('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1').g, mv = r[1].split(' '), U = []; const at = []; for (const w of mv) { at.push(g.fen()); const m = g.move(w); if (!m) return null; U.push(uci(m)); } const l = []; for (let i = r[2]; i < mv.length; i += 2) l.push(i); const i = any(l), key = r[0] + i; if (x.seen && x.seen.includes(key)) return null; const L = lineOf(at[i], U.slice(i));
-    return tools(d, at[i], at[i].split(' ')[1], key).move(`${r[0]}. ${i ? `He played ${mv[i - 1]}. ` : ''}Find the move.`, [U[i], ...load(at[i]).g.moves({ verbose: true }).filter(m => m.san.endsWith('#') && uci(m) !== U[i]).map(uci)], `${L.map(q => q[1]).join(' ')}. ${r[3]}`, { last: i ? U[i - 1].slice(0, 4) : undefined, refute: 1, walk: { line: L, kind: kindOf(after(at[i], U[i]).m) }, h: d.how[0] });
+    return tools(d, at[i], at[i].split(' ')[1], key).move(`${r[0]}. ${i ? `He played ${mv[i - 1]}. ` : ''}Find the move.`, [U[i], ...load(at[i]).g.moves({ verbose: true }).filter(m => (m.san.endsWith('#') || m.san === (r[4] || {})[i]) && uci(m) !== U[i]).map(uci)], `${L.map(q => q[1]).join(' ')}. ${r[3]}`, { last: i ? U[i - 1].slice(0, 4) : undefined, refute: 1, walk: { line: L, kind: kindOf(after(at[i], U[i]).m) }, h: d.how[0] });
   }
 
   /* ---------- topics ---------- */
@@ -249,7 +265,7 @@
     D('endings', 'e-run', 'Win the race', 26, 'Both sides have a runner. I find the move.', ['Count first.', 'Can my king do two things at once?'], ['A pawn that queens with check wins a move.'], own(raceOwn)),
     D('endings', 'e-short', 'The short side', 8, 'Rook ending, I defend. I know where my king goes.', ['Count the files from the pawn to both edges.'], ['King short, rook long.'], own(sideOwn)),
     D('endings', 'e-long', 'The long side', 8, 'I know from where my rook gives checks.', ['Which edge is further away?'], ['Three files between rook and king.'], own(sideOwn)),
-    D('opening', 'o-known', 'Famous traps', 20, 'Fourteen traps with a name. I know the move that punishes.', ['What did his last move leave?', 'Which check is there?'], ['Many of them hit f7 or f2.'], { src: 'pln', own: trapOwn }),
+    D('opening', 'o-known', 'Famous traps', 20, 'Thirty traps with a name. I know the move that punishes.', ['What did his last move leave?', 'Which check is there?'], ['Many of them hit f7 or f2.'], { src: 'pln', own: trapOwn }),
     D('opening', 'o-trap', 'Punish the opening mistake', 28, 'Real games, first moves. He made a mistake, and I win something.', ['Is his king still in the middle?', 'Which of his men has no guard?'], ['Checks on the open diagonal to his king come first.'], { src: 'puz', themes: ['opening', 'x-open'], own: line('He made a mistake in the opening. Find the move.', 'I win something, and the opening is mine.') }),
   ];
   const ENDS = [
