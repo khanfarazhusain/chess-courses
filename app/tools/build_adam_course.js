@@ -55,7 +55,7 @@ for (const [f, u, , good, bad] of more.open) for (const x of [u, ...good, ...bad
 for (const [f, u, line] of more.noah) { const g = new Chess(f); if (line[0] !== u) throw new Error(`noah: ${f}`); for (const x of line) if (!g.move({ from: x.slice(0, 2), to: x.slice(2, 4), promotion: x[4] || 'q' })) throw new Error(`noah: ${x} ${f}`); }
 for (const [f, u, good, his] of more.zug) { for (const x of good) if (!legal(f, x)) throw new Error(`zug: ${x} ${f}`); const g = new Chess(f); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: 'q' }); for (const [x] of his) if (!legal(g.fen(), x)) throw new Error(`zug: ${x} ${f}`); }
 for (const [f, , plan] of more.boards) for (const [, san] of plan) if (san && !new Chess(f).move(san)) throw new Error(`plan ${san}: ${f}`);
-const X = require('../learn/adam-round.js');
+const X = require('../learn/adam-skill.js');
 for (const job in X.plans.JOBS) for (const [f, kind, u, good, also, bad] of more.plans[job] || []) {      // the plans: the move must really do its job, and nothing is listed twice
   if (!good.includes(u) || !X.plans.jobs(f, job).some(q => q.kind === kind && q.m.from + q.m.to === u.slice(0, 4))) throw new Error(`plan ${job}.${kind}: ${u} ${f}`); const all = [...good, ...also, ...bad.map(b => b[0])];
   if (new Set(all).size !== all.length) throw new Error(`plan ${job}: a move twice, ${f}`); for (const x of all) if (!legal(f, x)) throw new Error(`plan ${job}: ${x} ${f}`);
@@ -89,10 +89,12 @@ for (const [f, w, u] of more.plans.minor) if (!legal(f, u) || !'bn'.includes(w))
 /* the lists of adam-round.js */
 for (const [f, v, u] of more.plans.judge) if (!legal(f, u) || !(Math.abs(v) <= 30 || Math.abs(v) >= 130)) throw new Error(`who is better: ${f}`);
 for (const [f, , v, u, good, bad] of more.plans.pairs) { if (!good.includes(u) || (v >= 0 && bad.length < 2)) throw new Error(`rook and two pawns: ${f}`); for (const x of good) if (!legal(f, x)) throw new Error(`rook and two pawns: ${x} ${f}`); for (const [x, y] of bad) if (good.includes(x) || !legal(at(f, x), y)) throw new Error(`rook and two pawns: ${x} ${y} ${f}`); }
+for (const k of ['rookend', 'pawnend', 'queenend', 'bishend', 'knightend']) for (const [f] of more.plans.best[k]) if (!X.pure(require('../engines/adam2/adam-core.js').fromChess(new Chess(f)), k)) throw new Error(`${k}: ${f}`);
+for (const [f, kind, v, u, good, bad] of more.plans.verdict) { if (!['qp', 'bp', 'pp'].includes(kind) || !good.includes(u)) throw new Error(`win or draw: ${f}`); for (const x of good) if (!legal(f, x)) throw new Error(`win or draw: ${x} ${f}`); for (const [x, y] of bad) if (good.includes(x) || !legal(at(f, x), y)) throw new Error(`win or draw: ${x} ${y} ${f}`); }
 /* the big packs of Lichess puzzles, one for each skill: learn/adam/puz/<skill>-<number>.json */
 const PUZ = path.join(OUT, 'puz'), pz = {}; for (const f of fs.readdirSync(PUZ)) { const m = f.match(/^(.+)-(\d+)\.json$/); if (!X.DRILLS.some(d => d.id === m[1] && d.src === 'puz')) throw new Error(`pack without a skill: ${f}`); pz[m[1]] = Math.max(pz[m[1]] || 0, +m[2] + 1); for (const [id, fen, line] of JSON.parse(fs.readFileSync(path.join(PUZ, f)))) if (!legal(fen, line.split(' ')[0])) throw new Error(`puzzle ${id}`); }
 for (const k in pz) for (let i = 0; i < pz[k]; i++) if (!fs.existsSync(path.join(PUZ, `${k}-${i}.json`))) throw new Error(`pack ${k}-${i} is missing`);
 for (const d of X.DRILLS) if (d.src === 'puz' && !pz[d.id]) throw new Error(`no puzzles for ${d.id}`);
 more.packs = pz;
-const JOB = Object.entries(X.plans.JOBS).flatMap(([j, v]) => Object.keys(v.kinds).map(k => `${j}.${k}`)), spots = read('spots.json'); for (const k in spots) if (!JOB.includes(k) && !['ask.gift', 'best.queenodd', 'minor', 'rep', 'best.rookend'].includes(k)) throw new Error(`spots: ${k}`); write('spots.json', spots);
+const JOB = Object.entries(X.plans.JOBS).flatMap(([j, v]) => Object.keys(v.kinds).map(k => `${j}.${k}`)), spots = read('spots.json'); for (const k in spots) if (!JOB.includes(k) && !['ask.gift', 'best.queenodd', 'minor', 'rep', 'best.rookend', 'best.pawnend', 'best.queenend', 'best.bishend', 'best.knightend'].includes(k)) throw new Error(`spots: ${k}`); write('spots.json', spots);
 write('more.json', more);
