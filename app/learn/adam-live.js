@@ -6,7 +6,7 @@
      AdamLive.add(key, more, tools)    -> looks at one position; true when a new board was added to `more`
    tools: { ask(fen, depth) -> Promise<[best move, value for the side to move, line]>, game() -> Promise<{ moves: [uci] }>, spot(key) -> Promise<{ moves } or null> (a place where a master did this job) } */
 (function (root) {
-  const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-skill.js') : root.AdamMore, K = node ? require('../engines/adam2/adam-core.js') : root.AdamCore, C = () => (node ? global.Chess : root.Chess);
+  const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-words.js') : root.AdamMore, K = node ? require('../engines/adam2/adam-core.js') : root.AdamCore, C = () => (node ? global.Chess : root.Chess);
   const Y = X.plans, { after, load, men, any, uci } = X.deep.kit, idx = K.sqIdx, n = K.sqName, F = K.fileOf, rnd = k => Math.floor(Math.random() * k), other = c => (c === 'w' ? 'b' : 'w'), rel = K.relRank, up = c => (c === 'w' ? 8 : -8);
   const mix = l => l.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), quiet = m => !m.captured && !m.promotion && !/[+#O]/.test(m.san), legal = f => load(f).g.moves({ verbose: true });
   /* how the side to move may stand on a board for this job, in hundredths of a pawn */
