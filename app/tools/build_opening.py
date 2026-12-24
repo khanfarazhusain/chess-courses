@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Build the Opening Phase course (parts 2-5) into app/course and app-pc/course.
+"""Build the opening lessons (parts 2, 3 and 4) into app/course.
 
     python app/tools/build_opening.py
 
 Reads opening_data_o.py (openings O01-O42), opening_data_s.py (systems S01-S12),
-opening_data_g.py (gambits G01-G28) and opening_t.py (training T01-T08), validates
-every slide, task and quiz with python-chess, writes the lesson JSON files and
-updates course/index.json in both app folders (Part 1 stays as it is).
+opening_data_g.py (gambits G01-G28) and opening_new_vars.py (openings O43-O47 and the extra
+variation lessons V3, V4, ...). Validates every slide, task and quiz with python-chess, writes the
+O*/S*/G* lesson files and updates parts 2-4 and the totals in course/index.json.
+All other lessons and parts stay as they are.
+After this run practice/tools/build_practice.py and practice/tools/build_drill.py.
 """
 import json
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -20,8 +23,7 @@ import chess  # noqa: E402
 from build_basics import validate_walk, validate_tasks, build_quiz, chunks  # noqa: E402
 
 ROOT = HERE.parents[1]
-APPS = [ROOT / 'app', ROOT / 'app-pc']
-PASS_PCT = 60
+COURSE = ROOT / 'app' / 'course'
 PARTS = [
     (2, 'Openings', 'opening_data_o'),
     (3, 'Opening Systems', 'opening_data_s'),
@@ -223,6 +225,7 @@ def quiz_for(E, allE, rnd):
 import variation_extra as VX  # noqa: E402
 import variation_fix as VF  # noqa: E402
 import parent_fix as PF  # noqa: E402
+import opening_new_vars as NV  # noqa: E402
 
 _ALL_LINES = None
 
@@ -243,12 +246,65 @@ def all_lines():
     return _ALL_LINES
 
 
+def own_lines(E):
+    """Lines of one opening, used for the new openings O43-O47."""
+    return ([(E['line'], E['idea'])] + [(v[1], v[2]) for v in E['vars']] + [(E['trap'][1], E['trap'][2])]
+            + [(r[1], r[2]) for r in E['replies']])
+
+
+def reply_line(main, reply):
+    """'6.Bg5 e6 ...' replaces the main line from White's move 6 on. Returns (all moves, first new ply)."""
+    m = re.match(r'(\d+)(\.\.\.|\.)(.+)', reply)
+    ply = 2 * (int(m[1]) - 1) + (m[2] == '...')
+    return main[:ply] + m[3].split(), ply
+
+
+def add_new_vars(E):
+    """E['more'] = the extra variations of this opening from opening_new_vars.py."""
+    E['more'] = []
+    for parent, name, line, idea, wp, bp, more, replies in NV.NEW:
+        if parent != E['id']:
+            continue
+        main = line.split()
+        reps = []
+        for r in replies:
+            moves, ply = reply_line(main, r[0])
+            side = 'White' if ply % 2 == 0 else 'Black'
+            tag = f" ({r[2]})" if len(r) > 2 else ''
+            reps.append((f"If {side} plays {move_no(ply)}{moves[ply]}{tag}", ' '.join(moves), r[1]))
+        E['more'].append({'name': name, 'line': line, 'note': idea, 'wp': wp, 'bp': bp,
+                          'expert': f"{line} {more}", 'replies': reps})
+
+
+def var_data(E, vi):
+    """Name, line, note, plans, replies and expert line of variation number vi (0 = V1)."""
+    old = len(E['vars'])
+    if vi >= old:
+        return E['more'][vi - old]
+    name, line, note = E['vars'][vi]
+    wp, bp = VX.PLANS[(E['id'], vi)]
+    return {'name': name, 'line': line, 'note': note, 'wp': wp, 'bp': bp,
+            'expert': longest_cont(line.split(), own_lines(E) if E.get('new') else all_lines()) or line,
+            'replies': var_replies(E, vi, line)}
+
+
+def var_entry(E, vi):
+    """The variation as an entry, for the quiz."""
+    v = var_data(E, vi)
+    return {'id': f"{E['id']}V{vi + 1}", 't': f"{E['t']}: {v['name']}", 'kind': 'Variation', 'line': v['line'],
+            'idea': v['note'], 'wp': v['wp'], 'bp': v['bp'],
+            'key': f"Key squares and structure in the {v['name']}: {v['note']}", 'expert': v['expert'],
+            'vars': [tuple(r[:3]) for r in v['replies'][:2]], 'trap': (v['name'], v['line'], v['note']),
+            'replies': v['replies']}
+
+
 def var_replies(E, vi, vline):
     """Own replies for a variation: lines from the course that share its start and branch later."""
+    pool = own_lines(E) if E.get('new') else all_lines()
     vl = vline.split()
     reps, seen = [], set()
     for kmin in (5, 4, 3, 2):
-        for l2, note in all_lines():
+        for l2, note in pool:
             if l2 == vline:
                 continue
             ml = l2.split()
@@ -268,47 +324,6 @@ def var_replies(E, vi, vline):
         if r[1] not in {x[1] for x in reps}:
             reps.append(r)
     return reps[:4]
-
-
-def build_subs(E):
-    """Sub-lessons: every variation gets its own lesson with own idea, plans, key line and replies."""
-    U = E['id']
-    subs = []
-    for vi, (vname, vline, vnote) in enumerate(E['vars']):
-        vmain = vline.split()
-        sid = f"{U}-v{vi + 1}"
-        wp, bp = VX.PLANS[(U, vi)]
-        bds = line_bds(vmain, vname)
-        key_bd = [pos_board(vmain, 'Position of the variation', False)]
-        last_bd = [pos_board(vmain, vname)]
-        reps = var_replies(E, vi, vline)
-        pts = [
-            (f"{vname}\n- Moves: {san_str(vmain)}\n- Idea: {vnote}", bds),
-            (f"White's plan\n- {wp}", key_bd),
-            (f"Black's plan\n- {bp}", key_bd),
-            (f"Key line: {vname}\n- Moves: {san_str(vmain)}\n- Why: {vnote}", last_bd),
-        ]
-        for rname, rline, rwhy in reps:
-            pts.append((f"{rname}\n- {san_str(rline.split())}\n- {rwhy}", [pos_board(rline.split(), rname)]))
-        pts.append(("Rule for all other moves\n- If the opponent plays a move not listed here, follow the opening principles: take the centre, develop a new piece, castle, and punish any loose piece.", key_bd))
-        pts.append((f"Model line: {vname}\n- {san_str(vmain)}\n- Watch: {vnote}", last_bd))
-        nr = len(reps)
-        cuts = [
-            ('Level 1 - Main line', 0, 1),
-            ('Level 2 - Plans', 1, 3),
-            ('Level 3 - Key line', 3, 4),
-            ('Level 4 - All opponent replies', 4, 5 + nr),
-            ('Level 5 - Model line', 5 + nr, len(pts)),
-        ]
-        secs, n = [], 0
-        for h, a, b in cuts:
-            items = []
-            for x, bd in pts[a:b]:
-                n += 1
-                items.append({'k': 'pt', 'id': f'{sid}.p{n}', 'n': n, 'x': x, 'ch': chunks(x), 'bds': bd})
-            secs.append({'h': h, 'items': items})
-        subs.append({'id': sid, 'name': vname, 'parent': U, 'secs': secs})
-    return subs
 
 
 def build_lesson(E, allE, part, rnd):
@@ -350,23 +365,23 @@ def build_lesson(E, allE, part, rnd):
         pts.append((f"{vname}\n- Moves: {san_str(vmain)}\n- Note: {vnote}", line_bds(vmain, vname)))
     tn, tl, tw = E['trap']
     pts.append((f"Key line: {tn}\n- Moves: {san_str(tl.split())}\n- Why: {tw}", line_bds(tl.split(), tn)))
-    pts.append((f"Model game 1 (main line)\n- {san_str(main)}\n- Watch: {E['idea']}", main_bds))
+    pts.append((f"Model line 1 (main line)\n- {san_str(main)}\n- Watch: {E['idea']}", main_bds))
     pts.append((f"Expert theory\n- {san_str(E['expert'].split())}\n- This line goes deeper into theory. Follow the plans from Level 2: {E['wp']}", line_bds(E['expert'].split(), 'Expert line')))
     pts.append(("Move orders and transpositions\n- Many lines reach the same position by a different move order. Check the pawn structure and the piece placement, not only the move order.", main_bds))
     replies = list(E['replies'])
     seen_lines = {E['line'], E['expert'], E['trap'][1]} | {r[1] for r in replies}
     for vname, vline, vnote in E['vars']:
         if vline not in seen_lines:
-            replies.append((f"If the opponent chooses the {vname} line", vline, vnote))
+            replies.append((f"If the opponent chooses the {vname[:-5] if vname.endswith(' line') else vname} line", vline, vnote))
             seen_lines.add(vline)
     if E['trap'][1] not in {E['line'], E['expert']} and E['trap'][1] not in {r[1] for r in replies}:
         replies.append((f"If the opponent plays into the {tn[:-5] if tn.endswith(' line') else tn} line", E['trap'][1], tw))
     for rname, rline, rwhy in replies:
         pts.append((f"{rname}\n- {san_str(rline.split())}\n- {rwhy}", line_bds(rline.split(), rname)))
     pts.append(("Rule for all other moves\n- If the opponent plays a move not listed here, follow the opening principles: take the centre, develop a new piece, castle, and punish any loose piece.", main_bds))
-    pts.append((f"Model game 1 - main line\n- {san_str(main)}\n- Watch: {E['idea']}", main_bds))
-    pts.append((f"Model game 2 - expert line\n- {san_str(E['expert'].split())}\n- Watch: how each piece finds an active square.", line_bds(E['expert'].split(), 'Expert line')))
-    pts.append((f"Model game 3 - key line\n- {san_str(tl.split())}\n- Watch: {tw}", line_bds(tl.split(), tn)))
+    pts.append((f"Model line 1 - main line\n- {san_str(main)}\n- Watch: {E['idea']}", main_bds))
+    pts.append((f"Model line 2 - expert line\n- {san_str(E['expert'].split())}\n- Watch: how each piece finds an active square.", line_bds(E['expert'].split(), 'Expert line')))
+    pts.append((f"Model line 3 - key line\n- {san_str(tl.split())}\n- Watch: {tw}", line_bds(tl.split(), tn)))
 
     # section boundaries: L1 = 3 pts, L2 = 4 pts, L3 = vars, L4 = 2, L5 = 2, L6 = replies+1, L7 = 3
     nv = len(E['vars'])
@@ -375,10 +390,10 @@ def build_lesson(E, allE, part, rnd):
         ('Level 1 - Main line', 0, 3),
         ('Level 2 - Plans', 3, 7),
         ('Level 3 - Variations', 7, 7 + nv),
-        ('Level 4 - Key line and model game', 7 + nv, 9 + nv),
+        ('Level 4 - Key line and model line', 7 + nv, 9 + nv),
         ('Level 5 - Expert theory', 9 + nv, 11 + nv),
         ('Level 6 - All opponent replies', 11 + nv, 12 + nv + nr),
-        ('Level 7 - Model games', 12 + nv + nr, len(pts)),
+        ('Level 7 - Model lines', 12 + nv + nr, len(pts)),
     ]
     secs = []
     n = 0
@@ -391,6 +406,12 @@ def build_lesson(E, allE, part, rnd):
     if nv and len(secs) > 2:
         for j, it in enumerate(secs[2]['items']):
             it['vlesson'] = f"{U}V{j + 1}"
+    # extra variations: numbered after the old points, so saved progress on the old points stays valid
+    for j, v in enumerate(E['more']):
+        n += 1
+        x = f"{v['name']}\n- Moves: {san_str(v['line'].split())}\n- Note: {v['note']}"
+        secs[2]['items'].append({'k': 'pt', 'id': f'{U}.p{n}', 'n': n, 'x': x, 'ch': chunks(x),
+                                 'bds': line_bds(v['line'].split(), v['name']), 'vlesson': f"{U}V{nv + j + 1}"})
 
     for i, e in enumerate(ex, 1):
         e['id'] = f'{U}.e{i}'
@@ -402,9 +423,9 @@ def build_lesson(E, allE, part, rnd):
     return d
 
 
-def longest_cont(vmain):
+def longest_cont(vmain, pool):
     best = ''
-    for l2, _ in all_lines():
+    for l2, _ in pool:
         ml = l2.split()
         if len(ml) > len(vmain) and ml[:len(vmain)] == vmain and len(ml) > len(best.split()):
             best = l2
@@ -413,16 +434,10 @@ def longest_cont(vmain):
 
 def build_variation_lesson(E, vi, part, evs, rnd):
     """A full 7-level lesson for one variation, with its own idea, plans, key line and replies."""
-    vname, vline, vnote = E['vars'][vi]
-    U = f"{E['id']}V{vi + 1}"
-    title = f"{E['t']}: {vname}"
+    EV = var_entry(E, vi)
+    U, title, vline, vnote, wp, bp = (EV[k] for k in ('id', 't', 'line', 'idea', 'wp', 'bp'))
+    vname, key, reps, exp = EV['trap'][0], EV['key'], EV['replies'], EV['expert']
     vmain = vline.split()
-    wp, bp = VX.PLANS[(E['id'], vi)]
-    reps = var_replies(E, vi, vline)
-    exp = longest_cont(vmain) or vline
-    key = f"Key squares and structure in the {vname}: {vnote}"
-    EV = {'id': U, 't': title, 'kind': 'Variation', 'line': vline, 'idea': vnote, 'wp': wp, 'bp': bp, 'key': key,
-          'expert': exp, 'vars': [(r[0], r[1], r[2]) for r in reps[:2]], 'trap': (vname, vline, vnote), 'replies': reps}
     walk = []
     walk += slides_from(vmain, vname, 10)
     if reps:
@@ -452,24 +467,24 @@ def build_variation_lesson(E, vi, part, evs, rnd):
     for rname, rline, rwhy in reps:
         pts.append((f"{rname}\n- Moves: {san_str(rline.split())}\n- Note: {rwhy}", line_bds(rline.split(), rname)))
     pts.append((f"Key line: {vname}\n- Moves: {san_str(vmain)}\n- Why: {vnote}", bds))
-    pts.append((f"Model game 1 (main line)\n- {san_str(vmain)}\n- Watch: {vnote}", bds))
+    pts.append((f"Model line 1 (main line)\n- {san_str(vmain)}\n- Watch: {vnote}", bds))
     pts.append((f"Expert theory\n- {san_str(exp.split())}\n- This line goes deeper into theory. Follow the plans from Level 2: {wp}", line_bds(exp.split(), 'Expert line')))
     pts.append(("Move orders and transpositions\n- Many lines reach the same position by a different move order. Check the pawn structure and the piece placement, not only the move order.", bds))
     for rname, rline, rwhy in reps:
         pts.append((f"{rname}\n- {san_str(rline.split())}\n- {rwhy}", line_bds(rline.split(), rname)))
     pts.append(("Rule for all other moves\n- If the opponent plays a move not listed here, follow the opening principles: take the centre, develop a new piece, castle, and punish any loose piece.", pos))
-    pts.append((f"Model game 2 - expert line\n- {san_str(exp.split())}\n- Watch: how each piece finds an active square.", line_bds(exp.split(), 'Expert line')))
-    pts.append((f"Model game 3 - key line\n- {san_str(vmain)}\n- Watch: {vnote}", bds))
+    pts.append((f"Model line 2 - expert line\n- {san_str(exp.split())}\n- Watch: how each piece finds an active square.", line_bds(exp.split(), 'Expert line')))
+    pts.append((f"Model line 3 - key line\n- {san_str(vmain)}\n- Watch: {vnote}", bds))
     nv = len(reps)
     nr = len(reps)
     cuts = [
         ('Level 1 - Main line', 0, 3),
         ('Level 2 - Plans', 3, 7),
         ('Level 3 - Variations', 7, 7 + nv),
-        ('Level 4 - Key line and model game', 7 + nv, 9 + nv),
+        ('Level 4 - Key line and model line', 7 + nv, 9 + nv),
         ('Level 5 - Expert theory', 9 + nv, 11 + nv),
         ('Level 6 - All opponent replies', 11 + nv, 12 + nv + nr),
-        ('Level 7 - Model games', 12 + nv + nr, len(pts)),
+        ('Level 7 - Model lines', 12 + nv + nr, len(pts)),
     ]
     secs, n = [], 0
     for h, a, b in cuts:
@@ -487,126 +502,74 @@ def build_variation_lesson(E, vi, part, evs, rnd):
             'secs': secs, 'ex': ex, 'refs': [], 'src': [], 'walk': walk, 'quiz': quiz}
 
 
+def patch(E):
+    """Apply the corrections from parent_fix.py and variation_fix.py."""
+    E.update(PF.FIX.get(E['id'], {}))
+    for vi in range(len(E['vars'])):
+        fx = VF.FIX.get(f"{E['id']}-{vi}")
+        if fx:
+            E['vars'][vi] = tuple(fx[:3])
+            VX.PLANS[(E['id'], vi)] = (fx[3], fx[4])
+
+
+def index_item(d):
+    return {'id': d['id'], 'title': d['title'], 'pts': sum(len(s['items']) for s in d['secs']),
+            'ex': len(d['ex']), 'qz': len(d['quiz']),
+            'kb': round(len(json.dumps(d, ensure_ascii=False, separators=(',', ':'))) / 1024),
+            'lv': [s['h'].split(' - ')[0] for s in d['secs']]}
+
+
+def build_part(part_no, modname):
+    """All lessons of one part. Old lessons draw their quiz options only from old lessons, so they stay stable."""
+    old = __import__(modname).ENTRIES
+    for E in old:
+        patch(E)
+        add_new_vars(E)
+    new = []
+    if modname == 'opening_data_o':
+        keys = ('id', 't', 'kind', 'line', 'idea', 'wp', 'bp', 'key', 'vars', 'trap', 'expert', 'replies')
+        new = [dict(zip(keys, o), kind='Opening', more=[], new=True) for o in NV.NEW_OPENINGS]
+        VX.PLANS.update(NV.NEW_PLANS)
+    old_vars = [var_entry(E, vi) for E in old for vi in range(len(E['vars']))]
+    all_vars = old_vars + [var_entry(E, len(E['vars']) + j) for E in old for j in range(len(E['more']))]
+    all_vars += [var_entry(E, vi) for E in new for vi in range(len(E['vars']))]
+    out = []
+    for E in old + new:
+        out.append(build_lesson(E, old + new if E.get('new') else old, part_no, random.Random(E['id'])))
+        for vi in range(len(E['vars']) + len(E['more'])):
+            pool = old_vars if vi < len(E['vars']) and not E.get('new') else all_vars
+            out.append(build_variation_lesson(E, vi, part_no, pool, random.Random(f"{E['id']}V{vi + 1}")))
+    return out
+
+
 def build():
-    idx_path = APPS[0] / 'course' / 'index.json'
-    old_idx = json.loads(idx_path.read_text(encoding='utf-8'))
-    part1 = old_idx['parts'][0]
-    totals = old_idx.get('totals', {'pt': 0, 'gl': 0, 'para': 0, 'ex': 0, 'ref': 0, 'src': 0, 'board': 0, 'mv': 0, 'cloze': 0, 'simple': 0})
-    # reset opening totals from part 1 base (keep old part 1 totals)
-    base = {'pt': 0, 'gl': 0, 'para': 0, 'ex': 0, 'ref': 0, 'src': 0, 'board': 0, 'mv': 0, 'cloze': 0, 'simple': 0}
-    for l in part1['lessons']:
-        # part 1 totals are the saved totals minus nothing; use the saved totals for part 1
-        pass
-    # safer: too hard to rebuild part1 totals exactly, so add new counts to the saved part1 values
-    new_parts = []
-    built = []
-    add = {'pt': 0, 'ex': 0, 'board': 0, 'mv': 0, 'simple': 0}
-    seen = set()
+    idx = json.loads((COURSE / 'index.json').read_text(encoding='utf-8'))
+    parts = {p['n']: p for p in idx['parts']}
+    built, seen = [], set()
     for part_no, ptitle, modname in PARTS:
-        mod = __import__(modname)
-        entries = mod.ENTRIES
-        for E in entries:
-            pf = PF.FIX.get(E['id'])
-            if pf:
-                E.update(pf)
-            for vi in range(len(E['vars'])):
-                fx = VF.FIX.get(f"{E['id']}-{vi}")
-                if fx:
-                    E['vars'][vi] = (fx[0], fx[1], fx[2])
-                    VX.PLANS[(E['id'], vi)] = (fx[3], fx[4])
-        allE = entries
-        evs = []
-        for E in entries:
-            for vi, (vname, vline, vnote) in enumerate(E['vars']):
-                wp, bp = VX.PLANS[(E['id'], vi)]
-                evs.append({'id': f"{E['id']}V{vi + 1}", 't': f"{E['t']}: {vname}", 'kind': 'Variation', 'line': vline,
-                            'idea': vnote, 'wp': wp, 'bp': bp,
-                            'key': f"Key squares and structure in the {vname}: {vnote}",
-                            'vars': [(r[0], r[1], r[2]) for r in var_replies(E, vi, vline)[:2]],
-                            'trap': (vname, vline, vnote), 'replies': var_replies(E, vi, vline)})
-        les = []
-        all_les = []
-        for E in entries:
-            U = E['id']
-            assert U not in seen, U
-            seen.add(U)
-            les.append(build_lesson(E, allE, part_no, random.Random(U)))
-            for vi in range(len(E['vars'])):
-                vd = build_variation_lesson(E, vi, part_no, evs, random.Random(f"{U}V{vi + 1}"))
-                assert vd['id'] not in seen, vd['id']
-                seen.add(vd['id'])
-                les.append(vd)
-        # cross-entry quiz needs all entries of the same part only
-        for d in les:
-            U = d['id']
-            validate_walk(U, d['walk'])
-            validate_tasks(U, d['ex'])
-            assert len(d['quiz']) >= 5, (U, 'quiz < 5')
-            kb = round(len(json.dumps(d, ensure_ascii=False, separators=(',', ':'))) / 1024)
-            built.append(d)
-            item = {'id': U, 'title': d['title'], 'pts': sum(len(s['items']) for s in d['secs']),
-                    'ex': len(d['ex']), 'qz': len(d['quiz']), 'kb': kb,
-                    'lv': [s['h'].split(' - ')[0] for s in d['secs']]}
-            all_les.append(item)
-            add['pt'] += item['pts']
-            add['ex'] += item['ex']
-            add['board'] += item['ex']
-            add['mv'] += sum(1 for e in d['ex'] if e['kind'] == 'move')
-            add['simple'] += 1
-        new_parts.append({'n': part_no, 'title': ptitle, 'lessons': all_les})
-        print(f"Part {part_no} {ptitle}: {len(all_les)} lessons")
-
-    # Part 5 - training lessons (hand written in opening_t.py)
-    import opening_t
-    t_les = []
-    for les in opening_t.LESSONS:
-        U = les['id']
-        assert U not in seen, U
-        seen.add(U)
-        d = {'id': U, 'title': les['title'], 'part': 5, 'head': [], 'simple': True, 'tw': True,
-             'secs': [{'h': les['sec'], 'items': [{'k': 'pt', 'id': f'{U}.p{i}', 'n': i, 'x': x, 'ch': chunks(x)}
-                                                  for i, x in enumerate(les['pts'], 1)]}],
-             'ex': [], 'refs': [], 'src': [], 'walk': les['walk'],
-             'quiz': build_quiz(U, les['quiz'], random.Random(U + 'quiz'))}
-        for i, e in enumerate(les['ex'], 1):
-            d['ex'].append(dict(e, id=f'{U}.e{i}', n=str(i)))
-        validate_walk(U, d['walk'])
-        validate_tasks(U, d['ex'])
-        assert len(d['quiz']) >= 5, (U, 'quiz < 5')
-        built.append(d)
-        item = {'id': U, 'title': d['title'], 'pts': len(d['secs'][0]['items']),
-                'ex': len(d['ex']), 'qz': len(d['quiz']),
-                'kb': round(len(json.dumps(d, ensure_ascii=False, separators=(',', ':'))) / 1024),
-                'lv': [s['h'].split(' - ')[0] for s in d['secs']]}
-        t_les.append(item)
-        add['pt'] += item['pts']
-        add['ex'] += item['ex']
-        add['board'] += item['ex']
-        add['mv'] += sum(1 for e in d['ex'] if e['kind'] == 'move')
-        add['simple'] += 1
-    new_parts.append({'n': 5, 'title': 'Opening Training', 'lessons': t_les})
-    print(f"Part 5 Opening Training: {len(t_les)} lessons")
-
-    # totals: old totals included part 1 only (opening part was empty)
-    totals['pt'] += add['pt']
-    totals['ex'] += add['ex']
-    totals['board'] += add['board']
-    totals['mv'] += add['mv']
-    totals['simple'] += add['simple']
-
-    idx = {'v': 1, 'parts': [part1] + new_parts,
-           'glossary': old_idx.get('glossary', {'id': 'U001', 'title': 'Glossary'}),
-           'totals': totals}
-    for app in APPS:
-        out = app / 'course'
-        out.mkdir(parents=True, exist_ok=True)
-        for pat in ('O*.json', 'S*.json', 'G*.json', 'T*.json'):
-            for old in out.glob(pat):
-                old.unlink()
-        for d in built:
-            (out / f"{d['id']}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-        (out / 'index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    print(f"OK: {len(built)} lessons written to app/course and app-pc/course")
+        lessons = build_part(part_no, modname)
+        for d in lessons:
+            assert d['id'] not in seen, d['id']
+            seen.add(d['id'])
+            validate_walk(d['id'], d['walk'])
+            validate_tasks(d['id'], d['ex'])
+        items = [index_item(d) for d in lessons]
+        was = parts[part_no]['lessons']
+        t = idx['totals']
+        t['pt'] += sum(i['pts'] for i in items) - sum(i['pts'] for i in was)
+        more_ex = sum(i['ex'] for i in items) - sum(i['ex'] for i in was)
+        for k in ('ex', 'board', 'mv'):  # every opening example is a move on a board
+            t[k] += more_ex
+        t['simple'] += len(items) - len(was)
+        parts[part_no]['lessons'] = items
+        built += lessons
+        print(f"Part {part_no} {ptitle}: {len(items)} lessons ({len(items) - len(was)} new)")
+    gone = {p.stem for pat in ('O*.json', 'S*.json', 'G*.json') for p in COURSE.glob(pat)} - seen
+    assert not gone, ('lessons without data', gone)
+    for d in built:
+        (COURSE / f"{d['id']}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    (COURSE / 'index.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f"OK: {len(built)} lessons written to app/course")
 
 
 if __name__ == '__main__':

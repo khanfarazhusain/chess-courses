@@ -18,7 +18,7 @@ FIX = {
         'wp': 'Develop with d3, Bg5 and Nf3; castle short and play Nd5.',
         'bp': 'Play ...Nc6 and ...Bb4 to pin; castle short and free the game with ...d6.',
         'trap': ('Vienna Gambit trap',
-                 'e4 e5 Nc3 Nf6 f4 exf4 Nf3 g5 h4 g4 Ng5 h6 Nxf7 Kxf7',
+                 'e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 d3 Qh4+ g3 Nxg3 Nf3 Qh5 Nxd5',
                  'Trap: if Black plays ...g5 and ...h6, White can sacrifice with Nxf7; ...d5 is the sound defence.'),
         'expert': 'e4 e5 Nc3 Nf6 Bc4 Nc6 d3 Bb4 Bg5 d6 Nf3 Na5 Bb3 h6 Bd2 O-O O-O Nxb3 axb3',
     },
@@ -76,7 +76,7 @@ FIX = {
         'line': 'c4 Nf6 Nc3 e6 Nf3 Bb4 Qc2 O-O e4 d6 d4 e5 a3 Bxc3+ bxc3 exd4 cxd4',
         'wp': 'Build the centre with e4 and d4; use the space and castle fast.',
         'bp': 'Hit the centre with ...d6 and ...e5, and trade the pieces.',
-        'trap': ('English Four Knights main line',
+        'trap': ('Nimzo-English main line',
                  'c4 Nf6 Nc3 e6 Nf3 Bb4 Qc2 O-O e4 d6 d4 e5 a3 Bxc3+ bxc3 exd4 cxd4',
                  'White gains space with e4 and d4; Black must free the game.'),
         'expert': 'c4 Nf6 Nc3 e6 Nf3 Bb4 Qc2 O-O e4 d6 d4 e5 a3 Bxc3+ bxc3 exd4 cxd4 Nxe4 Bd3 Nf6 O-O Bg4 Ng5',
@@ -110,9 +110,9 @@ FIX = {
         'expert': 'e4 c5 b4 cxb4 a3 bxa3 Bxa3 Nc6 d4 d5 exd5 Qxd5 Nf3 Nf6 Be2 e6 Bxf8 Kxf8 c4 Qd6 O-O',
     },
     'G08': {
-        'trap': ('Vienna trap: Nxf7',
-                 'e4 e5 Nc3 Nf6 f4 exf4 Nf3 g5 h4 g4 Ng5 h6 Nxf7 Kxf7',
-                 'Trap: if Black plays ...g5 and ...h6, White can sacrifice with Nxf7; ...d5 or ...Be6 is safer.'),
+        'trap': ('Vienna trap: early ...Qh4+',
+                 'e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 d3 Qh4+ g3 Nxg3 Nf3 Qh5 Nxd5',
+                 'Trap: Black checks too early and takes on g3. White jumps to d5 and hits c7; the safer move is 5...Nxc3.'),
     },
     'G09': {
         'trap': ('Urusov model line: Bg5',
@@ -168,9 +168,9 @@ FIX = {
         'idea': 'Black plays the Englund trap with ...Qb4+ and ...Qxb2, but White develops with Nc3 and keeps a big edge.',
         'wp': 'Play Nc3 and Nd5; use the lead in development and keep the king safe.',
         'bp': 'Win the b-pawn but develop fast; castle soon.',
-        'trap': ('Englund main line: Qb4+',
-                 'd4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 Rb1 Qa3',
-                 'Black grabs b2, but White develops with Nc3 and keeps a big edge.'),
+        'trap': ('Englund trap: 6.Bc3',
+                 'd4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#',
+                 'White attacks the queen with the wrong piece and is mated. The right move is 6.Nc3.'),
         'expert': 'd4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 Rb1 Qa3 Nd5 Bxd2+ Qxd2 Kd8 Qg5+ Nge7',
     },
     'G25': {
@@ -212,7 +212,7 @@ FIX.update({
         'expert': 'e4 e5 Nf3 Nc6 Bc4 f5 d3 fxe4 dxe4 Nf6 Ng5 d5 exd5 h6 dxc6 Qxd1+ Kxd1 hxg5',
     },
     'G12': {
-        'idea': 'White gives the e-pawn, then chases the black queen with Ng5 for fast development; objectively Black is better if accurate.',
+        'idea': 'White gives the e-pawn, then attacks the e4 pawn with Ng5 for fast development; objectively Black is better if accurate.',
         'trap': ('Tennison model line: Qe2', 'e4 d5 Nf3 dxe4 Ng5 Nf6 Nc3 Bf5 Bc4 e6 Qe2 Be7 Ngxe4 Nxe4 Nxe4 Nc6 Bb5', 'White returns the pawn with Ngxe4 and develops fast, but the Tennison is unsound and objectively Black is better.'),
     },
     'G21': {
