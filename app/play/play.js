@@ -458,7 +458,7 @@
         <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
         ${coachOn() ? '' : cvc() ? cvcBtns(over) : `<div class="pbtns">${humanBtns(over)}</div>`}
       </div>
-      ${coachOn() ? Coach.html() : ''}
+      ${coachOn() ? Coach.html() : window.Coach && !cvc() ? `<section class="card">${Coach.switchHTML()}</section>` : ''}
       ${whyHTML()}
       ${cvc() ? '' : reviewHTML()}
       ${fold('mv', `📝 Moves <small>${Math.ceil(G.moves.length / 2)}</small>`, `<div class="pmoves" id="pmoves">${movesHTML()}</div>
