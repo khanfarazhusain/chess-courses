@@ -847,10 +847,11 @@
   async function light(fen, moves, fens) {                     // the facts of a board without the long calculation
     const r = await Engines.bestMove('adam2', fen, { level: 1, method: 'course', trace: true, all: true, lane: 'coach', moves, fens }); return G.pack(fen, moves, r, fens[fens.length - 1]);
   }
+  const liveSkill = run => { let d = run.pickSkill(); for (let i = 0; i < 60 && d.src && !d.live; i++) d = run.pickSkill(); return d; };      // a skill whose boards come from games
   async function drillBoard(run) {                             // one new question from a grandmaster game or from a game of Adam
     const mine = adamGames(), same = run.kinds.slice(-2);
     for (let t = 0; t < 400 && R === run; t++) {
-      const d = run.pickSkill(), x = mine.length && Math.random() < .3 ? any(mine) : await libraryGame(), l = plies(x).filter(i => !d.late || i > x.g.moves.length * .6), at = any(l); if (at == null) continue;
+      const d = liveSkill(run), x = mine.length && Math.random() < .3 ? any(mine) : await libraryGame(), l = plies(x).filter(i => !d.late || i > x.g.moves.length * .6), at = any(l); if (at == null) continue;
       const m = x.g.moves.slice(0, at), { c, fens } = position(m); if (c.game_over() || (d.when && !d.when(c))) continue;
       const p = await (d.deep ? adam : light)(c.fen(), m, fens.slice(0, -1)), s = makeOf(d, p); if (!s) continue;
       const k = kindOf(s); if (k && t < 14 && same.length > 1 && same.every(z => z === k)) continue;
@@ -859,7 +860,7 @@
     return null;
   }
   function packBoard(run) {                                     // the boards of the course come at once, while the next ones are prepared
-    const d = run.pickSkill(), same = run.kinds.slice(-2); run.packs[d.id] = run.packs[d.id] || packOrder(d.id);
+    const d = liveSkill(run), same = run.kinds.slice(-2); run.packs[d.id] = run.packs[d.id] || packOrder(d.id);
     for (let t = 0, l = run.packs[d.id]; l.length; t++) { const p = DB.course.packs[l.pop()]; if (d.when && !d.when(new Chess(p.f))) continue; const s = makeOf(d, p); if (!s) continue; const k = kindOf(s); if (k && t < 25 && same.length > 1 && same.every(z => z === k)) continue; return { p, s, k, d, head: 'Grandmaster game' }; }
     return null;
   }
@@ -897,7 +898,7 @@
   async function drillTurn() {
     const run = R; let x = null; const d = run.pickSkill();
     if (d.src && (!d.live || Math.random() < .5)) x = ownBoard(run, d);
-    if (!x) x = run.queue.shift() || packBoard(run); fill(run); if (!x && run.noLive) { finish(); return; }
+    if (!x) x = run.queue.shift() || packBoard(run) || (d.src && ownBoard(run, d)) || null; fill(run); if (!x && run.noLive) { finish(); return; }
     if (!x) { S = null; busy = 'The next board is coming'; redraw(); await new Promise(r => { run.wake = r; }); run.wake = null; if (R !== run || run.end) return; busy = ''; x = run.queue.shift(); if (!x) { err = 'The grandmaster games need internet the first time. Try again.'; redraw(); return; } }
     err = ''; busy = ''; run.count = run.asked; if (/^b\/mix/.test(run.route)) run.drill = x.d; run.kinds.push(x.k); if (run.kinds.length > 9) run.kinds.shift();
     run.items = [{ p: x.p, sc: [].concat(x.s), head: x.head }]; run.i = 0; run.n = -1; nextScene(); if (!S.last && x.p && x.p.last && S.s.fen === x.p.f && S.s.k !== 'calc') S.last = x.p.last[0] + x.p.last[1]; redraw();
