@@ -12,7 +12,7 @@ module.exports = [
   { id: 'b2', part: 'brain', t: 'What comes first', want: 6, kind: 'clash', fit: p => { const c = clash(p); return !!c; },
     intro: [['The order that never changes', ['1. Mate and winning material by force. 2. Not losing something. 3. The calculated count. 4. The rules.', 'A rule chooses only between moves that are safe and about equal. It can never save a bad move.']]] },
   six(1, 's1', 'Guard', [['Guard: what can he do to me?', ['Look at his last move before you look at yours. What does it attack? What does it leave alone?', 'Then find your men without a guard. That is where his next tactic lands.']]]),
-  six(2, 's2', 'Strike', [['Strike: what can I force?', ['List every check, every capture and every threat. Only list them. Judge them later.', 'Many good moves are missed because nobody looked at them.']]]),
+  Object.assign(six(2, 's2', 'Strike', [['Strike: what can I force?', ['1. Every check. 2. Every capture. 3. Every threat.', 'Only list them. Judge them later. Many good moves are missed because nobody looked at them.']]]), { max: 6 }),
   { id: 's3a', part: 'steps', t: 'Read: what do I look at?', want: 4, kind: 'look', rank: -3,
     intro: [['Read: what kind of position is it?', ['The question means: what is special on this board, and what does it ask of me?', 'I do not calculate here. I look at seven things, always in the same order.']],
       ['The seven looks', ['1. The pieces: who has more, and which pieces are left? 2. The phase: opening, middlegame or endgame?', '3. The kings: which one is safer? 4. The centre: open, closed or half open?', '5. The pawns: which are weak, which are passed? 6. The files: where can a rook work? 7. My pieces: which one does nothing?']],
