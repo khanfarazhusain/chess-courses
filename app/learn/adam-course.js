@@ -5,7 +5,8 @@
    Bot game, model games and the player's own games ask Adam live (lanes 'coach' and 'check', the same workers the coach uses).
    Saved in the course progress as P.adam:
      lv: level, pace: questions per move, les: { lesson: [right at first try, questions, day] }, st: { step: [right, asked] } (older answers count less),
-     miss: questions missed lately, day: { d, n, r } today's practice, game: the bot game, set: last bot settings, test: best score */
+     miss: questions missed lately, day: { d, n, r } today's practice, game: the bot game, set: last bot settings, test: best score,
+     exam: { run: the open final exam, last: the last result, past: [[time, right, questions]] } */
 (() => {
   const START = 'learn/adam', G = window.AdamGen, B = window.AdamBasics, X = window.AdamMore, FILES = 'abcdefgh', START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const LEVELS = [['beginner', 'Beginner', 'Hints on. Calculate 1 move deep.'], ['middle', 'Middle', 'Hints only after a mistake. 2 moves deep.'], ['expert', 'Expert', 'No hints. 3 moves deep, in your head.']];
@@ -16,7 +17,7 @@
 
   /* ---------- saved progress ---------- */
   const st = () => (P.adam = Object.assign({ lv: 'beginner', pace: 'smart', les: {}, st: {}, miss: [], day: null, game: null, set: null, test: 0 }, P.adam));
-  const level = () => st().lv;
+  const level = () => (R && R.exam ? 'expert' : st().lv);              // no hints in the final exam
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const here = () => tab === 'learn' && learnRoute[0] === 'adam';
   const redraw = () => { if (here()) view(learnRoute.slice(1)); };
@@ -83,7 +84,10 @@
     if (s.open && s.ar) S.ar = s.ar;
     if (s.k === 'card') { S.done = true; S.ar = s.ar || []; S.sq = s.sq || []; if (s.line) { const x = s.line; W = { own: S, ply: 0, fen: s.fen, me: S.me, frames: [calcFrame(Object.assign({}, x, { fen: s.fen }))], fi: 0, k: 0, run: 0 }; setTimeout(() => { if (W && W.own === S && !W.playing && !W.k) { frame(); paint(); } }, 60); } }
   }
-  const good = ok => { if (S.first === null && !R.watch) { S.first = ok; if (S.s.k !== 'play') { R.asked++; if (ok) R.right++; record(S.s, ok); } if (R.onFirst) R.onFirst(ok, Date.now() - S.t0); } };
+  const good = ok => { if (S.first === null && !R.watch) { S.first = ok; if (S.s.k !== 'play') { R.asked++; if (ok) R.right++; record(S.s, ok); } if (R.onFirst) R.onFirst(ok, Date.now() - S.t0); if (R.exam && !ok) reveal(); } };
+  function reveal() {                                         // the final exam: one try, then the answer
+    const me = S; setTimeout(() => { if (S !== me) return; const why = S.msg ? S.msg[1] : 'Not known.'; if (!S.done) showAnswer(); S.msg = ['bad', why, 'This is the answer.']; redraw(); }, 0);
+  }
   const mark = (s, i, fade) => [s.line[i][0].slice(0, 2), s.line[i][0].slice(2, 4), i % 2 ? 'his' : s.kind, i + 1, fade];
   function done() {                                           // after every answer the board shows what the explanation is about
     const s = S.s, p = item() && item().p; S.done = true; S.sel = null; S.bad = ''; if (s.sq) S.sq = s.sq; if (s.ar) S.ar = s.ar;
@@ -166,7 +170,7 @@
   function ruleMove(m) {                                      // a rule's board example: play the move the rule asks for
     const s = S.s, u = uciOf(m);
     if (s.acc.includes(u)) { good(true); S.g.move(m.san); S.last = m.from + m.to; S.slide = true; S.n = ++serial; S.msg = null; done(); S.sq = []; redraw(); return; }
-    if (s.quiet || s.refute) return void quietWrong(m);
+    if ((s.quiet || s.refute) && !R.exam) return void quietWrong(m);
     good(false); S.bad = m.to; S.tries = (S.tries || 0) + 1; S.msg = ['bad', `Not ${m.san}.`, S.tries > 1 || level() === 'beginner' ? s.h : 'Read the rule again.']; redraw();
   }
 
@@ -186,7 +190,7 @@
     let A = null; try { A = await allMoves(S.g.fen()); } catch (e) { /* no engine: only Adam's line counts */ } busy = ''; if (S !== me) return;
     const mine = A && A.m[u], best = A && A.m[want];
     if (mine && best && mine.c >= best.c - 35 && !mine.out) { calcStep(u, m, want); return; }
-    good(false); S.bad = m.to;
+    good(false); S.bad = m.to; if (R.exam) { S.msg = ['bad', `Not ${m.san}.`]; return; }
     const line = mine ? mine.pv.slice(1, 2) : [];
     await demo([u, ...line], g => {                          // show on the board why this answer is worse
       const last = g.history({ verbose: true }).pop();
@@ -442,9 +446,9 @@
     const rail = names && steps.length > 1 ? `<div class="acrail" aria-label="Steps">${names.map((n, k) => { const l = it.sc.filter(x => x.step === n), i = l.filter(x => it.sc.indexOf(x) < R.n || (x === s && S.done)).length; return `<span class="${k === on ? 'on' : ''} ${l.length ? '' : 'none'}" ${k === on ? 'aria-current="step"' : ''}>${n}<i style="width:${l.length ? 100 * i / l.length : 0}%"></i></span>`; }).join('')}</div>` : '';
     const total = R.items.reduce((n, x) => n + x.sc.length, 0), at = R.items.slice(0, R.i).reduce((n, x) => n + x.sc.length, 0) + R.n + 1;
     const choose = R.kind === 'game' && s.k === 'play' && S.done && S.j.pts !== 3 && !S.j.shown;
-    const next = S.demoEnd ? '<button class="btn main" data-ac="try">Try again</button>' : S.done && !choose ? `<button class="btn main" data-ac="next" ${S.demo ? 'disabled' : ''}>${R.nextText ? R.nextText() : at === total ? 'Finish' : 'Next'}</button>` : !S.done ? `<button class="btn ghost" data-ac="show" ${busy || S.demo ? 'disabled' : ''}>Show me</button>` : '';
+    const next = S.demoEnd ? '<button class="btn main" data-ac="try">Try again</button>' : S.done && !choose ? `<button class="btn main" data-ac="next" ${S.demo ? 'disabled' : ''}>${R.nextText ? R.nextText() : at === total ? 'Finish' : 'Next'}</button>` : !S.done ? `<button class="btn ghost" data-ac="show" ${busy || S.demo ? 'disabled' : ''}>${R.exam ? 'I do not know' : 'Show me'}</button>` : '';
     main.innerHTML = page(R.title, R.back, `${rail}<div class="acgrid"><div class="acleft">${sceneBoard()}<p class="acturn"><span>I am ${sideName(S.me)}</span><span>${it.head ? esc(it.head) : ''}</span></p></div>
-      <section class="card acpanel" aria-live="polite"><p class="actop"><span>${s.step ? `${s.step}: ${esc(G.ASKS[s.step] || '')}` : esc(s.top || '')}</span><span>${R.kind === 'out' && s.k === 'out' ? `Move ${R.o.n + 1}` : R.kind === 'game' || R.kind === 'guess' ? `${R.n + 1} / ${it.sc.length}` : R.count != null && s.k !== 'card' && R.kind !== 'endless' ? `No. ${R.count + 1}` : `${at} / ${total}`}</span></p><h3>${esc(s.t)}</h3>${busy ? `<p class="acbusy">${esc(busy)}…</p>` : ''}${walking(S) ? walkHTML(W) : ''}${body()}${it.p && s.step && s.fen === it.p.f ? stepBox(it, s) : ''}<div class="tnav acnav">${next}</div>${R.foot ? R.foot() : ''}</section></div>`, 'acrun');
+      <section class="card acpanel" aria-live="polite"><p class="actop"><span>${R.exam ? esc(S.done ? it.where : 'Final exam') : s.step ? `${s.step}: ${esc(G.ASKS[s.step] || '')}` : esc(s.top || '')}</span><span>${R.kind === 'out' && s.k === 'out' ? `Move ${R.o.n + 1}` : R.kind === 'game' || R.kind === 'guess' ? `${R.n + 1} / ${it.sc.length}` : R.count != null && s.k !== 'card' && R.kind !== 'endless' ? `No. ${R.count + 1}` : `${at} / ${total}`}</span></p><h3>${esc(s.t)}</h3>${busy ? `<p class="acbusy">${esc(busy)}…</p>` : ''}${walking(S) ? walkHTML(W) : ''}${body()}${it.p && s.step && s.fen === it.p.f ? stepBox(it, s) : ''}<div class="tnav acnav">${next}</div>${R.foot ? R.foot() : ''}</section></div>`, 'acrun');
     if (S.done && !choose) { const b = main.querySelector('[data-ac=next]'); if (b && !matchMedia('(pointer:coarse)').matches) b.focus({ preventScroll: true }); }
   }
   const stepBars = src => { const l = Object.entries(src).filter(([, v]) => v[1] > 0); return l.length ? `<div class="acbars">${l.map(([k, v]) => `<div><span>${k}</span><u><i style="width:${Math.round(100 * v[0] / v[1])}%"></i></u><span>${Math.round(100 * v[0] / v[1])}%</span></div>`).join('')}</div>` : ''; };
@@ -903,6 +907,70 @@
     err = ''; busy = ''; run.count = run.asked; if (/^b\/mix/.test(run.route)) run.drill = x.d; run.kinds.push(x.k); if (run.kinds.length > 9) run.kinds.shift();
     run.items = [{ p: x.p, sc: [].concat(x.s), head: x.head }]; run.i = 0; run.n = -1; nextScene(); if (!S.last && x.p && x.p.last && S.s.fen === x.p.f && S.s.k !== 'calc') S.last = x.p.last[0] + x.p.last[1]; redraw();
   }
+  /* ---------- the final exam: every part of the course in one test ----------
+     A question: { sec: its part ('Steps', 'Basics', 'Rules' or the id of a topic), id: the step, skill or rule, s: the scene }.
+     The questions are made once and saved with the answers, so the exam can be left and continued. */
+  const PASS = 80, exam = () => { const T = st(); return (T.exam = T.exam || { run: null, last: null, past: [] }); };
+  const examTopics = () => X.TOPICS.filter(t => toolsOf(t.id).length), examPart = q => (X.TOPICS.find(t => t.id === q.sec) || { t: { Steps: 'The six steps', Basics: 'Basics', Rules: 'Adam’s 100 rules' }[q.sec] }).t;
+  const examName = q => (q.sec === 'Rules' ? DB.rules.r[q.id].t : q.sec === 'Steps' ? q.id : drillOf(q.id).t), examWhere = q => `${examPart(q)}${/\?$/.test(examPart(q)) ? '' : ':'} ${examName(q)}`;
+  function examPlan() {
+    const mix = l => G.shuffle(l, String(Math.random())), two = l => { const a = mix(l)[0], b = mix(l.filter(d => d !== a && (d.group || '') !== (a.group || '')))[0] || mix(l.filter(d => d !== a))[0] || a; return [a, b]; };
+    return mix([...G.MID.map(id => ({ sec: 'Steps', id })), ...mix(B.DRILLS).slice(0, 4).map(d => ({ sec: 'Basics', id: d.id })), ...mix(RULES()).slice(0, 8).map((id, i) => ({ sec: 'Rules', id, name: i < 3 })), ...examTopics().flatMap(t => two(toolsOf(t.id)).map(d => ({ sec: t.id, id: d.id })))]);
+  }
+  function examScene(q) {
+    if (q.sec === 'Steps') { for (const i of packOrder(q.id)) { const p = DB.course.packs[i], s = any(G.scenes(p, { level: 'middle', pace: 'full' }).filter(s => s.step === q.id && ['tap', 'pick', 'find', 'calc'].includes(s.k) && s.v >= 1)); if (s) return withFen([s], p)[0]; } return null; }
+    if (q.sec === 'Rules') { serial++; if (q.name) return memScene(q.id, Math.random() < .5 ? 0 : 1); const s = ruleScene(q.id, any(DB.rules.r[q.id].ex)); return Object.assign(s, { t: `${s.top}. ${s.t}` }); }
+    const d = drillOf(q.id), one = { kinds: [], packs: {}, pickSkill: () => d }, x = (d.src && ownBoard(one, d)) || (!d.src || d.live ? packBoard(one) : null); if (!x) return null;
+    const s = Object.assign({}, [].concat(x.s)[0]); s.t = s.t.replace(/^Part 1\. /, ''); if (['tactics', 'tactics2'].includes(q.sec) && s.k === 'move') { s.t = 'Find the best move.'; s.w = `${d.t}. ${s.w}`; } return s;
+  }
+  async function buildExam() {                                 // [questions]; a skill without a board on this device gives its place to another one
+    const run = R, plan = examPlan(), out = []; await Promise.all([load('more'), loadThemes(plan.map(q => drillOf(q.id)).filter(Boolean)).catch(() => {})]);
+    for (const q of plan) {
+      if (R !== run) return null; busy = `Question ${out.length + 1} of ${plan.length} is made`; redraw(); await wait(0);
+      const spare = q.sec === 'Steps' || q.sec === 'Rules' ? [] : G.shuffle((q.sec === 'Basics' ? B.DRILLS : toolsOf(q.sec)).filter(d => d.id !== q.id && !themesOf([d]).length), q.id).map(d => d.id);
+      for (const id of [q.id, ...spare]) { let s = null; try { s = examScene(Object.assign(q, { id })); } catch (e) { /* the next skill */ } if (s) { out.push({ sec: q.sec, id, s }); break; } }
+    }
+    return out;
+  }
+  async function openExam() {
+    const E = exam(); R = { route: 'exam/go', kind: 'exam', title: 'Final exam', back: START + '/exam', items: [], i: 0, n: -1, end: false, run: ++serial, turn: openExam }; S = null; err = '';
+    if (!E.run) {
+      const run = R; busy = 'The exam is made'; redraw(); let q = null; try { q = await buildExam(); } catch (e) { q = []; } if (R !== run) return; busy = '';
+      if (!q || q.length < 40) { err = 'The exam needs internet the first time. Try again.'; redraw(); return; } E.run = { q, r: [], ms: 0 }; save();
+    }
+    const run = E.run, foot = () => '<p class="acnote">One try for each question. Every answer is saved: you can stop and go on later.</p>';
+    if (run.r.length >= run.q.length) { examOver(); go(START + '/exam'); return; }
+    begin({ route: 'exam/go', kind: 'exam', exam: true, title: 'Final exam', back: START + '/exam', items: run.q.map(q => ({ p: null, where: examWhere(q), sc: [q.s] })), i: run.r.length, foot, onFirst: (ok, ms) => { run.r.push(ok ? 1 : 0); run.ms += Math.min(ms, 300000); save(); }, onEnd: examOver, endHTML: examHTML }); redraw();
+  }
+  function examOver() {
+    const E = exam(), { q, r, ms } = E.run, sec = {}, right = r.filter(Boolean).length, clean = id => endState(id)[1], one = f => any(X.ENDS.filter(f)).id;
+    q.forEach((x, i) => { const z = sec[x.sec] = sec[x.sec] || [0, 0]; z[0] += r[i]; z[1]++; });
+    const first = !E.past.some(x => 100 * x[1] >= PASS * x[2]); E.last = { right, n: q.length, ms, sec, bad: q.filter((x, i) => !r[i]), play: [one(e => e.goal === 'win' && !e.open), one(e => e.goal !== 'win' && !e.open), one(e => e.open)].map(id => [id, clean(id)]) };
+    E.past = [[Date.now(), right, q.length]].concat(E.past).slice(0, 10); E.run = null; save(); Progress.addXP(first && 100 * right >= PASS * q.length ? 50 : 10);
+  }
+  const examWeak = q => (q.sec === 'Rules' ? `rule/${q.id}` : q.sec === 'Steps' ? `l/${(DB.course.lessons.find(l => l.step === G.MID.indexOf(q.id) + 1) || { id: 'b1' }).id}` : `b/${q.id}`);
+  function examHTML() {
+    const E = exam(), L = E.last, p = Math.floor(100 * L.right / L.n), ok = p >= PASS, played = L.play.filter(([id, n]) => endState(id)[1] > n).length, part = Object.entries(L.sec).map(([sec, [a, b]]) => ({ sec, a, b, t: examPart({ sec }) })).sort((x, y) => x.a / x.b - y.a / y.b || y.b - x.b);
+    const weak = L.bad.filter((q, i) => L.bad.findIndex(x => x.sec === q.sec && x.id === q.id) === i);
+    return `<section class="card tend"><span class="tbig">${ok ? (played === L.play.length ? '🏆' : '✅') : '💪'}</span><h3>${ok ? (played === L.play.length ? 'You think like Adam' : 'Exam passed') : 'Not passed yet'}</h3><p>${L.right} of ${L.n} right: ${p}%. You need ${PASS}%.</p><p class="acnote">Your thinking time: ${plural(Math.max(1, Math.round(L.ms / 60000)), 'minute')}.${E.past.length > 1 ? ` Best of your last ${E.past.length} exams: ${Math.max(...E.past.map(x => Math.floor(100 * x[1] / x[2])))}%.` : ''}</p></section>
+      <section class="card acpart"><b>Second part: play it out</b><p class="acnote">Against an engine, without help and without taking a move back. ${played} of ${L.play.length} done.</p><div>${L.play.map(([id, n]) => { const e = X.ENDS.find(x => x.id === id); return `<a class="acles" href="#${START}/end/${id}"><i>${endState(id)[1] > n ? '✓' : ''}</i><span>${esc(e.t)}<small>${e.open ? 'From the first move of a game' : e.goal === 'win' ? 'Win it' : 'Hold the draw'}</small></span><em>›</em></a>`; }).join('')}</div></section>
+      ${weak.length ? `<section class="card acpart"><b>Train these first</b><p class="acnote">You missed a question here.</p><div>${weak.slice(0, 10).map(q => `<a class="acles" href="#${START}/${examWeak(q)}"><i></i><span>${esc(examName(q))}<small>${esc(examPart(q))}</small></span><em>›</em></a>`).join('')}</div>${weak.length > 10 ? `<p class="acnote">And ${weak.length - 10} more.</p>` : ''}<a class="btn ghost wide" href="#${START}/exam/miss">See my ${plural(L.bad.length, 'mistake')} again</a></section>` : ''}
+      <section class="card acpart"><b>Every part</b><div class="acbars acexam">${part.map(x => `<div><span>${esc(x.t)}</span><u><i style="width:${100 * x.a / x.b}%"></i></u><span>${x.a} of ${x.b}</span></div>`).join('')}</div></section>
+      <a class="btn main wide" href="#${START}/exam/go">${ok ? 'New exam, new boards' : 'Try again with new boards'}</a><a class="btn ghost wide" href="#${START}">Back to the course</a>`;
+  }
+  function drawExam() {
+    const E = exam(), run = E.run, n = 18 + 2 * examTopics().length;
+    main.innerHTML = page('Final exam', START, `<section class="card achero"><h3>${run ? 'Your exam is open' : 'The whole course in one test'}</h3>${run ? `${bar(run.r.length, run.q.length)}<p class="acnote">${run.r.length} of ${run.q.length} answered.</p><a class="btn main wide" href="#${START}/exam/go">Go on</a>` : `<p>${n} questions from every part: the six steps, the basics, the 100 rules and all of Adam’s tools. In any order, like in a real game.</p><ul class="acul"><li>One try for each question, no hints.</li><li>After each answer you see the right one.</li><li>You can stop and go on later.</li><li>${PASS}% right is a pass.</li><li>Then three boards to play out against an engine.</li></ul>${E.last ? '' : `<a class="btn main wide" href="#${START}/exam/go">Start the exam</a>`}`}</section>${E.last && !run ? examHTML() : ''}`, 'achome');
+  }
+  function openMisses() {                                      // the missed questions once more, now with hints
+    const L = exam().last; if (!L || !L.bad.length) { location.hash = `#${START}/exam`; return; }
+    begin({ route: 'exam/miss', kind: 'lesson', title: 'My mistakes in the exam', back: START + '/exam', items: L.bad.map(q => ({ p: null, sc: [q.s] })), done: 'All mistakes seen' });
+  }
+  function examCard() {
+    const E = exam(), best = Math.max(0, ...E.past.map(x => Math.floor(100 * x[1] / x[2])));
+    return `<section class="card acpart"><b>Final exam</b><div><a class="acles" href="#${START}/exam"><i>${best >= PASS ? '✓' : '🎓'}</i><span>The whole course in one test<small>${E.run ? `${E.run.r.length} of ${E.run.q.length} answered` : 'Every step, rule and tool, no hints'}</small></span><em>${best ? best + '%' : '›'}</em></a></div></section>`;
+  }
+
   const topOf = d => (d.topic ? X.TOPICS.find(t => t.id === d.topic).t : 'Basics');
 
   /* ---------- Adam's tools: a page for each topic, and its pages on the board ---------- */
@@ -1109,6 +1177,7 @@
         <a class="card" href="#${START}/mine"><span>🔍</span><b>Adam on your game</b><small>His thoughts on every move</small></a>
         <a class="card" href="#${START}/rules"><span>📜</span><b>100 rules</b><small>${plural(Object.values(DB.rules.r).reduce((a, r) => a + r.ex.length, 0), 'board')}</small></a></div>
       ${toolCards()}
+      ${examCard()}
       ${Object.values(T.st).some(v => v[1] >= 1) ? `<section class="card"><b>My steps</b>${stepBars(T.st)}</section>` : ''}
       ${PARTS.map(([id, t, d], i) => { const l = lessonsOf(id), k = l.filter(x => T.les[x.id]).length, open = fold[id] !== undefined ? fold[id] : l.some(x => x.id === nx); return `<details class="card acpart" data-fold="${id}" ${open ? 'open' : ''}><summary><span><b>${i + 1}. ${t}</b><small>${d}</small></span><em>${k}/${l.length}</em></summary>${l.map(x => `<a class="acles" href="#${START}/l/${x.id}"><i>${T.les[x.id] ? '✓' : ''}</i><span>${esc(x.t)}${x.n ? `<small>${esc(x.n)}</small>` : ''}</span><em>${T.les[x.id] && T.les[x.id][1] ? `${T.les[x.id][0]}/${T.les[x.id][1]}` : '›'}</em></a>`).join('')}</details>`; }).join('')}`, 'achome');
   }
@@ -1127,10 +1196,10 @@
     if (a !== 'mine' && a !== 'one') V = null; if (R && R.route !== h) { R = null; S = null; busy = ''; } if (a !== 't' && a !== 'mine' && a !== 'one') Q = null;
     const T = b && String(b).startsWith('mix-') ? String(b).slice(4) : b, tool = !R && a === 'b' ? X.DRILLS.filter(d => d.id === b || (T !== b && d.topic === T)) : a === 'how' && !R ? toolsOf(b).filter(d => !d.group) : null, back = START + (tool && tool[0] ? '/t/' + tool[0].topic : '');
     if (((tool && tool.length) || (['end', 'attack', 'how'].includes(a) && !R)) && !have(tool || [], 'Learn like Adam', back)) return;
-    if (!a) home(); else if (a === 't') drawTopic(b); else if (a === 'rules') drawRules(); else if (a === 'mine') openMine(); else if (a === 'game') openGame(); else if (a === 'practice' && !R) openEndless(); else if (a === 'basics') drawBasics(); else if (a === 'mem') drawMem();
+    if (!a) home(); else if (a === 't') drawTopic(b); else if (a === 'rules') drawRules(); else if (a === 'mine') openMine(); else if (a === 'game') openGame(); else if (a === 'practice' && !R) openEndless(); else if (a === 'basics') drawBasics(); else if (a === 'mem') drawMem(); else if (a === 'exam' && b !== 'go' && b !== 'miss') drawExam();
     else if (a === 'l' && gate(b) && !R) drawGate(b);
     else if (a === 'one' && !R) { location.hash = '#' + START; return; }
-    else { if (!R) { if (a === 'l') openLesson(b); else if (a === 'rule') openRule(b); else if (a === 'daily') openDaily(); else if (a === 'b' && (b === 'mix' || drillOf(b) || X.TOPICS.some(t => 'mix-' + t.id === b))) openDrill(b); else if (a === 'how' && X.TOPICS.some(t => t.id === b)) openHow(b); else if (a === 'end' && X.ENDS.some(e => e.id === b)) openEnd(b); else if (a === 'attack') openAttack(b); else if (a === 'by-heart') openMem(b === 'quiz'); else { location.hash = '#' + START; return; } } if (R && !R.drawn) drawRun(); }
+    else { if (!R) { if (a === 'l') openLesson(b); else if (a === 'rule') openRule(b); else if (a === 'daily') openDaily(); else if (a === 'b' && (b === 'mix' || drillOf(b) || X.TOPICS.some(t => 'mix-' + t.id === b))) openDrill(b); else if (a === 'how' && X.TOPICS.some(t => t.id === b)) openHow(b); else if (a === 'end' && X.ENDS.some(e => e.id === b)) openEnd(b); else if (a === 'attack') openAttack(b); else if (a === 'exam') { if (b === 'miss') openMisses(); else { openExam(); return; } } else if (a === 'by-heart') openMem(b === 'quiz'); else { location.hash = '#' + START; return; } } if (R && !R.drawn) drawRun(); }
     if (err && R && !S && !R.end) main.querySelector('.acpanel, .acr').insertAdjacentHTML('beforeend', `<p class="tmsg bad">${esc(err)}</p><div class="tnav"><button class="btn main" data-ac="retry">Try again</button>${R.kind === 'game' ? '<button class="btn ghost" data-ac="newgame">Choose another bot</button>' : ''}</div>`);
     drawSheet();
     if (h !== view.at) { view.at = h; window.scrollTo(0, 0); }
