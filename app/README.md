@@ -119,6 +119,10 @@ A course in which the player finds Adam's moves. Every move goes through his six
   calculation (how to find his best answer, then 1, 2 and 3 moves deep, then without moving the pieces), quiet moves (what they are, how to find them), 10 grandmaster games, a final test.
 - A whole game against any bot of the Play page, with Adam's questions on every move; today's practice (10 questions on the step missed most);
   Adam's thoughts on every move of an old game; three levels. Any rule can be tapped for its meaning, a board and its lesson.
+- Basics first (`#learn/adam/basics`, `learn/adam-basics.js`): the 31 small skills inside the six steps (my loose pieces, every check, every capture, the phase, my least active piece ...).
+  Each has an explanation, shortcuts and boards without end (`#learn/adam/b/<id>`, all together `b/mix`). A skill is ready when 18 of the last 20 answers are right at the first try.
+  A lesson shows the skills it needs first (`AdamBasics.needs`); "Start the lesson anyway" skips that.
+- 100 rules by heart (`#learn/adam/mem`): five new rules at a time, asked again after 0, 1, 3, 7 and 21 days, first as a choice and at the end aloud; the wake-up quiz asks 10 rules with 5 seconds each.
 - Practice without end (`#learn/adam/practice`): positions of every recorded game that Adam played (`Games.list()`, his side; in Lichess games
   the player's side). New games join by themselves, also the games played inside this course. The other source is the grandmaster library.
 - `AdamGen.reading(p)` reads a board in seven looks (pieces, phase, kings, centre, pawns, files, activity) and says what follows from each.
@@ -126,7 +130,7 @@ A course in which the player finds Adam's moves. Every move goes through his six
 - `AdamGen.stepQs(p)` holds all questions inside the six steps with Adam's answer and the arrows and rings that show it on the board.
 - The calculation is shown as in Puzzle Lab (`openWalk` in `adam-course.js`): numbered arrow, the piece moves, Play / Pause / Move, or arrows only.
 - `learn/adam-gen.js` turns an answer of Adam 2.0 into questions. It works on any position, also in a live game, and changes nothing in the engine.
-- Saved in `P.adam` (`lv` level, `pace`, `les` lessons done, `st` right/asked for each step, `miss`, `day`, `game`, `set`, `test`, `prac` practice without end).
+- Saved in `P.adam` (`lv` level, `pace`, `les` lessons done, `st` right/asked for each step, `miss`, `day`, `game`, `set`, `test`, `prac` practice without end, `bas` basics, `mem` rules by heart, `skip` lessons started without the basics).
 
 The data is in `learn/adam/*.json`, built by `node tools/build_adam_course.js` from `tools/adam_course/`: `rules.js` (the rules in plain words),
 `boards.json` (boards for the rules, checked with Stockfish), `positions.json` (Adam's own answers), `quiet.json` (quiet moves, checked with Stockfish), `lessons.js`, `games.json`.
