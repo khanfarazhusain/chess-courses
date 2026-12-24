@@ -1,4 +1,4 @@
-/* Learn like Adam: Adam's fifteen tools. What he does after he has seen something: stop a threat, use a tactic, attack the king, make a plan ...
+/* Learn like Adam: Adam's tools (seven more of them are in adam-deep.js). What he does after he has seen something: stop a threat, use a tactic, attack the king, make a plan ...
    AdamMore = { TOPICS, DRILLS, ENDS, STRUCT, make(id, p), own(d, x), attack(a), endFen(e, more), files(d) }.
    A topic: { id, t, q: the question it answers, say: pages of explanation, drills }. A drill looks like one of AdamBasics, plus
      topic, group: a heading in the list, src: where its boards come from ('puz' the puzzle pack of the Practice tab, 'str' structures, 'end' endings, 'brd' boards with Adam's plan, 'eng' boards checked with Stockfish; none: games; live: from games too).
@@ -200,7 +200,8 @@
 
   /* ---------- questions from a position ---------- */
   function make(id, p) {
-    const d = byId(id), K = C(), n = K.sqName, { g, a, me, him } = board(p.f), base = { id, step: '', top: d.t, fen: p.f, side: me }, seed = p.f + id;
+    const d = byId(id); if (d.make) return d.make(d, p);
+    const K = C(), n = K.sqName, { g, a, me, him } = board(p.f), base = { id, step: '', top: d.t, fen: p.f, side: me }, seed = p.f + id;
     const pick = (t, right, wrong, w, x) => { const o = G.shuffle([right, ...wrong], seed); return Object.assign({ k: 'pick', t, o, a: o.indexOf(right), w }, x, base); };
     const tap = (t, want, w, x) => Object.assign({ k: 'tap', t, want: want.map(n), sq: want.map(q => [n(q), 'target']), w }, x, base), arr = (f, t, k) => [n(f), n(t), k];
     const moves = () => g.moves({ verbose: true }).filter(m => !m.promotion || m.promotion === 'q').map(m => after(p.f, uci(m))), calm = x => !x.m.captured && !/[+#]/.test(x.m.san) && !x.m.promotion;
@@ -308,7 +309,8 @@
   const flipSq = q => q[0] + (9 - q[1]), flipU = u => flipSq(u.slice(0, 2)) + flipSq(u.slice(2, 4)) + (u[4] || ''), swap = s => s.replace(/[a-zA-Z]/g, c => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()));
   function flip(f) { const [b, t, c, e, h, m] = f.split(' '); return [swap(b.split('/').reverse().join('/')), other(t), c === '-' ? '-' : [...swap(c)].sort().join(''), e === '-' ? '-' : flipSq(e), h || 0, m || 1].join(' '); }
   const mirror = f => { const p = f.split(' '); p[0] = p[0].split('/').map(r => [...r].reverse().join('')).join('/'); return p.join(' '); };
-  const files = d => { const id = d.id, k = id.slice(2); return d.src !== 'puz' ? [] : id === 't-name' || id === 't-any' ? Object.values(TAC).flatMap(x => x[2]) : id === 'a-mate' ? ['mateIn1'] : id === 'a-mate2' ? ['mateIn2'] : id === 'a-name' ? [...new Set(Object.values(MATES).map(x => x[1][0]))] : id[0] === 'm' ? MATES[k][1] : id[0] === 'c' ? ['sacrifice'] : id === 'd-bigger' ? ['intermezzo'] : TAC[k] ? TAC[k][2] : LINES[k][1]; };
+  flip.sq = flipSq;
+  const files = d => { const id = d.id, k = id.slice(2); return d.themes ? d.themes : d.src !== 'puz' ? [] : id === 't-name' || id === 't-any' ? Object.values(TAC).flatMap(x => x[2]) : id === 'a-mate' ? ['mateIn1'] : id === 'a-mate2' ? ['mateIn2'] : id === 'a-name' ? [...new Set(Object.values(MATES).map(x => x[1][0]))] : id[0] === 'm' ? MATES[k][1] : id[0] === 'c' ? ['sacrifice'] : id === 'd-bigger' ? ['intermezzo'] : TAC[k] ? TAC[k][2] : LINES[k][1]; };
   function tags(f, u) { const K = C(), { a, me } = board(f), x = after(f, u); if (!x) return null; const L = M().tactics(a, x.b, { f: K.sqIdx(x.m.from), t: K.sqIdx(x.m.to), promo: x.m.promotion }, me, {}); return { x, L, me, a }; }
   const lineOf = (f, l) => { const g = game(f); return l.map(u => [u, go(g, u).san]); };
   const KIND = { spice: 'safe', check: 'check', threat: 'threat' }, sqs = l => l.map(([q, k]) => [q, k === 'pin' ? 'zone' : k === 'weak' ? 'danger' : 'target']), ars = l => l.map(([x, y, k]) => [x, y, KIND[k] || 'threat']);
@@ -393,7 +395,7 @@
     let [f, u, line] = any(x.more.nosac); const key = f; if (x.seen && x.seen.includes(key)) return null; if (Math.random() < .5) { f = flip(f); u = flipU(u); line = line.map(flipU); }
     const X = after(f, u), ln = lineOf(f, [u, ...line]); return { id: d.id, step: '', top: d.t, key, fen: f, side: X.m.color, k: 'pick', t: `I can give my ${N(X.m.piece)} with ${X.m.san}. Does it work?`, o: ['Yes, I get more back', 'No, it is just gone'], a: 1, w: `After ${ln[1][1]} I have nothing strong enough. The line: ${ln.map(z => z[1]).join(' ')}.`, open: 1, ar: [[X.m.from, X.m.to, X.m.captured ? 'capture' : 'check']], walk: { line: ln, kind: X.m.captured ? 'capture' : 'check' }, bk: 'n', h: 'He takes. Which check or capture do I have then?' };
   }
-  const own = (d, x) => (d.src === 'eng' ? checked(d, x) : d.id === 'c-sound' && Math.random() < .4 ? noSac(d, x) : d.src === 'brd' ? extra(d, x) : d.src === 'puz' ? puzzle(d, x) : d.src === 'str' ? structure(d, x) : ending(d, x));
+  const own = (d, x) => (d.own ? d.own(d, x) : d.src === 'eng' ? checked(d, x) : d.id === 'c-sound' && Math.random() < .4 ? noSac(d, x) : d.src === 'brd' ? extra(d, x) : d.src === 'puz' ? puzzle(d, x) : d.src === 'str' ? structure(d, x) : ending(d, x));
 
   /* ---------- a whole attack from a grandmaster game: every move with the job it does ---------- */
   function attack(A) {
@@ -408,7 +410,7 @@
         w: `In the game: ${m.san}. ${say[1]}${tac && job !== 'mate' ? ` ${PLAIN(tac.why)}` : ''}`, only: job === 'bring' || job === 'press' ? zone.map(z => [K.sqName(z), 'zone']) : [], sq: [], ar: [[m.from, m.to, 'mine']], game: 1 };
     });
   }
-  function endFen(e, more) { let f = any(more.ends[e.id]); if (f.split(' ')[2] === '-' && f.split(' ')[3] === '-' && Math.random() < .5) f = mirror(f); return Math.random() < .5 ? flip(f) : f; }
+  function endFen(e, more) { let f = any(more.ends[e.board || e.id]); if (e.keep) return f; if (f.split(' ')[2] === '-' && f.split(' ')[3] === '-' && Math.random() < .5) f = mirror(f); return Math.random() < .5 ? flip(f) : f; }
   const More = { TOPICS, DRILLS, ENDS, STRUCT, MATES, byId, make, own, files, attack, endFen, flip, mirror, reach };
   if (node) module.exports = More; else root.AdamMore = More;
 })(typeof self !== 'undefined' ? self : this);

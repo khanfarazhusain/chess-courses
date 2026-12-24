@@ -161,3 +161,7 @@
 /* Adam's tools */
 button.acles{width:100%;border-width:1px 0 0;background:none;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .acpanel .acmoves:empty{display:none}
+/* a clock for one question or for a whole ending */
+.acclock{display:flex;align-items:center;gap:10px}.acclock b{flex:none;min-width:54px;font-size:20px;font-variant-numeric:tabular-nums}
+.acclock u{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;text-decoration:none}.acclock i{display:block;height:100%;border-radius:4px;background:#2FA84F}
+.acclock.low b{color:#E5483A}.acclock.low i{background:#E5483A}

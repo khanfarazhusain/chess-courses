@@ -378,7 +378,7 @@
   }
   const ruleName = id => { const r = DB.rules && DB.rules.r[id]; return r ? r.t : id; };
   function body() {
-    const s = S.s, D = S.done, lv = level(); let h = '';
+    const s = S.s, D = S.done, lv = level(); let h = s.limit ? clockHTML() : '';
     if (s.k === 'card') return `${s.html}${s.rule ? `<button class="btn ghost" data-ac="rule" data-v="${s.rule}">Lesson and more boards</button>` : ''}`;
     if (s.k === 'pick') h += options(s.o, s.a, 'opt');
     if (s.k === 'say') h += sayBody(s);
@@ -840,7 +840,7 @@
     if (!d.src || d.live) for (const i of packOrder(d.id)) { if (ex.length > 2) break; const p = DB.course.packs[i]; if (d.when && !d.when(new Chess(p.f))) continue; const s = [].concat(makeOf(d, p) || [])[0]; if (s) ex.push([p, s]); }
     return [['What it is', `<p>${esc(d.what)}</p>`], ['How to look', `<ol class="acul">${d.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`], ['Shortcuts for speed', `<ul class="acul">${d.fast.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`]].map(([t, h], i) => {
       const [p, s] = ex[i % (ex.length || 1)] || []; if (!s) return { sc: [card(`${d.t}: ${t.toLowerCase()}`, h, { top: topOf(d) })] };
-      const line = s.k === 'calc' ? s : null, ans = s.k === 'pick' ? s.o[s.a] : s.k === 'tap' ? G.list(s.want) : s.k === 'find' ? G.list(s.m.slice(0, 6)) : s.k === 'move' ? play(new Chess(s.fen), s.acc[0]).san : '', extra = s.w && !s.w.startsWith(ans) ? ' ' + s.w : s.w ? ' ' + s.w.slice(ans.length).replace(/^[.: ]+/, '') : '';
+      const line = s.k === 'calc' ? s : null, ans = s.k === 'pick' ? s.o[s.a] : s.k === 'tap' ? G.list(s.want) : s.k === 'find' ? G.list(s.m.slice(0, 6)) : s.k === 'move' ? play(new Chess(s.fen), s.acc[0]).san : '', extra = s.w && !s.w.startsWith(ans) ? ' ' + s.w : s.w ? ' ' + s.w.slice(ans.length).replace(/^[.: ]+/, '').replace(/^[a-z](?![1-8x])/, c => c.toUpperCase()) : '';
       return { p: p || null, sc: [card(t, `${h}<p class="acon"><b>On the board:</b> ${esc(s.t)}\n<b>${esc(ans)}</b>${ans && !/[.?!]$/.test(ans) ? '.' : ''}${esc(extra)}</p>`, { top: d.t, fen: s.fen, side: s.side, sq: s.sq || [], ar: s.ar || [], last: s.last || (p && p.last && s.fen === p.f ? p.last[0] + p.last[1] : ''), line })] };
     });
   }
@@ -905,7 +905,7 @@
   const topOf = d => (d.topic ? X.TOPICS.find(t => t.id === d.topic).t : 'Basics');
 
   /* ---------- Adam's tools: a page for each topic, and its pages on the board ---------- */
-  const TBASE = { defend: ['attack', 'last', 'exchange'], tactics: ['hisloose', 'pin', 'checks'], attack: ['attackking', 'kingwalk', 'checks'], plan: ['worst', 'target', 'centre'], square: ['worst', 'safe'], structures: ['centre', 'weak'], sac: ['exchange', 'calc'], trade: ['exchange', 'count'], key: ['captures', 'checks'], checks: ['checks', 'kingwalk'], won: ['count', 'last'], shield: ['attack', 'kingwalk'], save: ['checks'] };
+  const TBASE = { defend: ['attack', 'last', 'exchange'], tactics: ['hisloose', 'pin', 'checks'], attack: ['attackking', 'kingwalk', 'checks'], plan: ['worst', 'target', 'centre'], square: ['worst', 'safe'], structures: ['centre', 'weak'], sac: ['exchange', 'calc'], trade: ['exchange', 'count'], key: ['captures', 'checks'], checks: ['checks', 'kingwalk'], signs: ['last', 'checks', 'kingwalk'], lines: ['last', 'attack', 'pin'], tactics2: ['pin', 'exchange', 'checks'], opening: ['last', 'centre', 'safe'], pieces: ['count'], zug: ['kingwalk'], clock: ['hisloose', 'safe', 'attack'], won: ['count', 'last'], shield: ['attack', 'kingwalk'], save: ['checks'] };
   const toolsOf = id => X.DRILLS.filter(d => d.topic === id), endsOf = id => X.ENDS.filter(e => e.topic === id), endState = id => (st().ends || {})[id] || [0, 0, 0];
   const topicDone = t => [toolsOf(t.id).filter(d => ready(d.id)).length + endsOf(t.id).filter(e => endState(e.id)[1] > 0).length, toolsOf(t.id).length + endsOf(t.id).length];
   const loadPage = (title, back) => { main.innerHTML = page(title, back, '<p class="muted center">Loading…</p>'); };
@@ -914,7 +914,7 @@
     const miss = themesOf(l); if (DB.more && !miss.length) return true; loadPage(title, back);
     if (!have.on) { have.on = true; Promise.all([load('more'), loadThemes(l)]).catch(() => { failed = true; }).then(() => { have.on = false; redraw(); }); } return false;
   }
-  const endRows = l => l.map(e => { const [n, clean, best] = endState(e.id); return `<a class="acles" href="#${START}/end/${e.id}"><i>${clean ? '✓' : ''}</i><span>${esc(e.t)}<small>${e.goal === 'win' ? `Win it${e.n ? `, goal ${e.n} moves` : ''}` : 'Hold the draw'}${best && e.goal === 'win' ? `. Best: ${plural(best, 'move')}` : ''}</small></span><em>${clean ? 'Done' : n ? 'With help' : 'New'}</em></a>`; }).join('');
+  const endRows = l => l.map(e => { const [n, clean, best] = endState(e.id); return `<a class="acles" href="#${START}/end/${e.id}"><i>${clean ? '✓' : ''}</i><span>${esc(e.t)}<small>${e.open ? 'Against an engine, from many first moves' : e.goal === 'win' ? `Win it${e.n ? `, goal ${e.n} moves` : ''}` : 'Hold the draw'}${best && e.goal === 'win' ? `. Best: ${plural(best, 'move')}` : ''}</small></span><em>${clean ? 'Done' : n ? 'With help' : 'New'}</em></a>`; }).join('');
   function drawTopic(id) {
     const t = X.TOPICS.find(x => x.id === id); if (!t) { location.hash = '#' + START; return; } if (id === 'review') { drawReview(); return; }
     const l = toolsOf(id), E = endsOf(id), groups = [...new Set(l.map(d => d.group || ''))], need = (TBASE[id] || []).filter(x => !ready(x)), [n, all] = topicDone(t), nx = nextSkill(l.map(d => d.id));
@@ -931,11 +931,11 @@
     t.say.forEach(([h, x], i) => { const c = l.length ? solved(l[i % l.length]) : null; pages.push(c ? Object.assign(c, { t: h, top: t.t, html: rich(x) + (c.html.match(/<p class="acon">[\s\S]*$/) || [''])[0] }) : card(h, rich(x), Object.assign({ top: t.t }, endBoard(id, i)))); });
     if (id === 'structures') Object.entries(X.STRUCT).forEach(([k, z]) => { const c = solved(X.byId('x-' + k)), f = DB.more.structures[k][0]; const pawns = (z.see.match(/\b[a-h][1-8]\b/g) || []).filter(q => { const p = new Chess(f).get(q); return p && p.type === 'p'; }).map(q => [q, 'target']); pages.push(Object.assign(c, { t: z.t, top: t.t, fen: f, side: 'w', last: '', ar: [], line: null, sq: pawns, html: `<p>${esc(z.see)}</p><p><b>White</b></p><p>${esc(z.W)}.</p><p><b>Black</b></p><p>${esc(z.B)}.</p>` })); });
     else l.forEach(d => pages.push(...drillCards(d).slice(0, 2).map((x, i) => Object.assign(x.sc[0], { t: i ? `${d.t}: how to look` : d.t, top: t.t }))));
-    if (id === 'endings') X.ENDS.filter(e => e.topic === id).forEach(e => pages.push(card(e.t, `${howList(e)}<p class="acso">${esc(e.tip)}</p>`, Object.assign({ top: t.t }, endBoard(id, 0, e)))));
+    if (['endings', 'opening', 'pieces', 'zug', 'clock'].includes(id)) X.ENDS.filter(e => e.topic === id).forEach(e => pages.push(card(e.t, `${howList(e)}<p class="acso">${esc(e.tip)}</p>`, Object.assign({ top: t.t }, endBoard(id, 0, e)))));
     begin({ route: 'how/' + id, kind: 'how', title: t.t, back: `${START}/t/${id}`, items: pages.map(c => ({ p: null, sc: [c] })), done: 'Now practise it', after: [`${START}/t/${id}`, 'To the practice'] });
   }
   const howList = e => `<ol class="acul">${e.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
-  const endBoard = (id, i, e = endsOf(id)[i] || endsOf(id)[0]) => { if (!e) return {}; const f = DB.more.ends[e.id][0]; return { fen: f, side: f.split(' ')[1] }; };
+  const endBoard = (id, i, e = endsOf(id)[i] || endsOf(id)[0]) => { if (!e) return {}; const f = DB.more.ends[e.board || e.id][0]; return { fen: f, side: f.split(' ')[1] }; };
 
   /* ---------- a whole attack, move by move ---------- */
   function openAttack(n) {
@@ -952,24 +952,37 @@
   }
   function openEnd(id) {
     const e = X.ENDS.find(x => x.id === id), first = !endState(id)[0]; let fen = X.endFen(e, DB.more); const T = st(), old = (T.endAt || {})[id]; if (fen === old) fen = X.endFen(e, DB.more); T.endAt = Object.assign({}, T.endAt, { [id]: fen });
-    const me = fen.split(' ')[1], s = { id: 'out', k: 'out', step: '', top: e.t, t: e.goal === 'win' ? (id === 'wonmid' ? 'I am ahead. Bring it home.' : 'Win this ending.') : 'Hold this position.', fen, side: me };
-    begin({ route: 'end/' + id, kind: 'out', title: e.t, back: `${START}/t/${e.topic}`, items: (first ? [{ p: null, sc: [card(e.t, `<p>${e.goal === 'win' ? 'I win this.' : 'I am weaker here, but it is a draw.'}</p>${howList(e)}<p class="acso">${esc(e.tip)}</p>`, { top: X.TOPICS.find(t => t.id === e.topic).t, fen, side: me })] }] : []).concat({ p: null, sc: [s] }),
-      o: { e, me, n: 0, back: 0, help: 0, v: e.goal === 'win' ? 900 : 0, best: null, keys: {} }, endHTML: () => outEnd(), foot: () => (S && S.s.k === 'out' ? `<details class="acmore" data-fold="how" ${fold.how ? 'open' : ''}><summary>How to play it</summary>${howList(e)}<p class="acso">${esc(e.tip)}</p></details><div class="acfoot"><span>${plural(R.o.back, 'move')} taken back${R.o.help ? `, ${R.o.help} shown` : ''}</span><button class="aclink" data-ac="outnew">Another board</button></div>` : '') });
+    const me = fen.split(' ')[1], s = { id: 'out', k: 'out', step: '', top: e.t, t: e.open ? 'Play ten good moves.' : e.goal === 'win' ? (/won/.test(id) ? 'I am ahead. Bring it home.' : 'Win this ending.') : 'Hold this position.', fen, side: me };
+    begin({ route: 'end/' + id, kind: 'out', title: e.t, back: `${START}/t/${e.topic}`, items: (first ? [{ p: null, sc: [card(e.t, `<p>${e.open ? 'I play the first moves of a game. After ten good ones the job is done.' : e.goal === 'win' ? 'I win this.' : 'I am weaker here, but it is a draw.'}${e.clock ? ` My clock shows ${e.clock} seconds for all my moves. It stops while he thinks.` : ''}</p>${howList(e)}<p class="acso">${esc(e.tip)}</p>`, { top: X.TOPICS.find(t => t.id === e.topic).t, fen, side: me })] }] : []).concat({ p: null, sc: [s] }),
+      o: { e, me, n: 0, back: 0, help: 0, v: e.goal === 'win' ? 900 : 0, best: null, keys: {}, left: e.clock ? e.clock * 1000 : 0 }, endHTML: () => outEnd(), foot: () => (S && S.s.k === 'out' ? `<details class="acmore" data-fold="how" ${fold.how ? 'open' : ''}><summary>How to play it</summary>${howList(e)}<p class="acso">${esc(e.tip)}</p></details><div class="acfoot"><span>${plural(R.o.back, 'move')} taken back${R.o.help ? `, ${R.o.help} shown` : ''}</span><button class="aclink" data-ac="outnew">Another board</button></div>` : '') });
     const run = R; if (sfAsked) { outAhead(); return; } sfAsked = true;   // Stockfish is a small download: asked once, without it Adam himself defends
     R.o.best = new Promise(res => { Engines.isCached('stockfish').then(y => y || EngineUI.askDownload('stockfish')).catch(() => false).then(() => { if (R !== run) return res(null); outAhead(); run.o.best.then(res); }); });
   }
   let sfAsked = false;
-  function outAhead() { const o = R.o, fen = (o.g || new Chess(R.items[R.items.length - 1].sc[0].fen)).fen(); o.at = fen; o.best = judge(fen, /^k(bb|bn|r)k$/.test(o.e.id) ? 22 : 15).then(([u, v]) => { if (o.at === fen) o.v = v; return u; }).catch(() => null); }
+  /* the clocks: a limit for one question (scene.limit), or one clock for all my moves of an ending (R.o.left) */
+  const thinking = () => S && !S.done && !S.demo && !S.promo && !busy && !W && !sheet && !document.hidden;
+  const clockLeft = () => (!S || !R ? null : S.s.limit ? (S.first !== null ? null : Math.max(0, S.s.limit * 1000 - (S.spent || 0))) : S.s.k === 'out' && R.o && R.o.e.clock ? Math.max(0, R.o.left) : null);
+  const clockHTML = () => { const v = clockLeft(); if (v == null) return ''; const all = (S.s.limit || R.o.e.clock) * 1000; return `<div class="acclock${v < Math.min(5000, all * .3) ? ' low' : ''}" role="timer"><b>${v >= 60000 ? `${Math.floor(v / 60000)}:${String(Math.floor(v % 60000 / 1000)).padStart(2, '0')}` : sec(v)}</b><u><i style="width:${(100 * v / all).toFixed(1)}%"></i></u></div>`; };
+  let tickAt = 0;
+  setInterval(() => {
+    const now = Date.now(), gone = Math.min(500, now - tickAt); tickAt = now; if (!R || !S || R.end || clockLeft() == null || !thinking() || learnRoute[0] !== 'adam') return;
+    if (S.s.limit) S.spent = (S.spent || 0) + gone; else R.o.left -= gone; const v = clockLeft(), e = main.querySelector('.acclock');
+    if (v > 0) { if (e) e.outerHTML = clockHTML(); return; }
+    if (S.s.limit) { good(false); S.msg = ['bad', 'Time is over.', 'This one does not count. Find the answer now, without the clock.']; redraw(); }
+    else { R.o.fail = 'My time is over.'; outDone('', S.g); }
+  }, 100);
+  function outAhead() { const o = R.o, fen = (o.g || new Chess(R.items[R.items.length - 1].sc[0].fen)).fen(); o.at = fen; o.best = judge(fen, /^k(bb|bn|r)k$/.test(o.e.board || o.e.id) ? 22 : 15).then(([u, v]) => { if (o.at === fen) o.v = v; return u; }).catch(() => null); }
   function outBody() {
-    const o = R.o, l = S.g.history(), e = o.e, goal = e.goal === 'win' ? (e.n ? `Goal: mate in ${e.n} moves or fewer.` : e.id === 'wonmid' ? 'Goal: win so much that he can resign.' : e.id === 'qvp' ? 'Goal: win the pawn, or mate.' : 'Goal: a new queen that he cannot take, or mate.') : `Goal: a draw, or ${e.n || 15} good moves.`;
-    return `<p class="acnote">${goal}</p>${l.length ? `<p class="acmoves">${esc(l.slice(-8).join(' '))}</p>` : ''}`;
+    const o = R.o, l = S.g.history(), e = o.e, goal = e.open ? `Goal: ${e.n} moves, and he does not stand better.` : e.goal === 'win' ? (e.n ? `Goal: mate in ${e.n} moves or fewer.` : e.far || (e.board || e.id) === 'wonmid' ? 'Goal: win so much that he can resign.' : e.id === 'qvp' ? 'Goal: win the pawn, or mate.' : 'Goal: a new queen that he cannot take, or mate.') : `Goal: a draw, or ${e.n || 15} good moves.`;
+    return `${clockHTML()}<p class="acnote">${goal}</p>${l.length ? `<p class="acmoves">${esc(l.slice(-8).join(' '))}</p>` : ''}`;
   }
   const points = (g, c) => g.board().flat().reduce((n, p) => n + (p ? G.PTS[p.type] * (p.color === c ? 1 : -1) : 0), 0);
   function outWon(o, g, v) {                                      // is the job done? a reason, or ''
     const men = g.board().flat().filter(Boolean), him = o.me === 'w' ? 'b' : 'w', q = c => men.some(p => p.color === c && p.type === 'q');
-    if (g.in_checkmate()) return g.turn() !== o.me ? 'Checkmate.' : 'mated';
+    if (g.in_checkmate()) return g.turn() !== o.me ? 'Checkmate.' : 'mated'; if (o.e.open) return o.n >= o.e.n ? `Ten good moves. ${X.deep.report(g, o.me)}` : '';
     if (o.e.goal === 'hold') return g.in_stalemate() ? 'Stalemate: it is a draw.' : g.insufficient_material() ? 'He has nothing left to win with. Draw.' : g.in_threefold_repetition() || o.keys[g.fen().split(' ').slice(0, 4).join(' ')] > 2 ? 'The position came three times. Draw.' : o.n >= (o.e.n || 15) && v > -150 ? `${o.n} good moves. He cannot get in: a draw.` : '';
-    if (o.e.id === 'wonmid') return v > 1500 || (points(g, o.me) >= 9 && v > 900) ? 'I am so far ahead that he can resign.' : '';
+    if (o.e.far) return (points(g, o.me) >= 4 && v > 900) || (points(g, o.me) >= 1 && v > 2500) ? 'I am so far ahead that he can resign.' : '';
+    if ((o.e.board || o.e.id) === 'wonmid') return v > 1500 || (points(g, o.me) >= 9 && v > 900) ? 'I am so far ahead that he can resign.' : '';
     if (o.e.id === 'qvp') return !men.some(p => p.type === 'p') && q(o.me) && !q(him) ? 'The pawn is gone. The rest is king and queen against king.' : '';
     return !o.e.n && q(o.me) && !q(him) && v > 500 ? 'I have a new queen, and he cannot take her. The rest is easy.' : '';
   }
@@ -979,9 +992,9 @@
     const hold = o.e.goal === 'hold', dead = t.in_stalemate() || t.insufficient_material(); let reply = null, v = 0;
     S.demo = t; S.last = m.from + m.to; S.slide = true; S.n = ++serial; S.msg = null; S.bad = ''; S.ar = []; S.sq = []; busy = 'He thinks'; redraw();
     if (!dead) try { const [b, x] = await judge(t.fen()); reply = b; v = -x; } catch (e) { busy = ''; if (S === me) { S.demo = null; S.msg = ['bad', 'The engine did not answer.', 'Play the move again.']; redraw(); } return; }
-    busy = ''; if (R !== run || S !== me) return; S.demo = null; const lim = hold ? -150 : 150, bad = dead ? !hold : (v < lim && was - v > 100) || v < (hold ? -400 : 50);
+    busy = ''; if (R !== run || S !== me) return; S.demo = null; const lim = o.e.open ? -60 : hold ? -150 : 150, bad = dead ? !hold : (v < lim && was - v > (o.e.open ? 50 : 100)) || v < (hold ? -400 : 50);
     if (bad) {
-      o.back++; S.first = false; S.last = ''; const why = dead ? 'That is a draw. He has no legal move, or I have too little left.' : hold ? 'After this answer I am lost.' : v < -150 ? 'Now he is even better.' : 'Now it is only a draw.';
+      o.back++; S.first = false; S.last = ''; const why = dead ? 'That is a draw. He has no legal move, or I have too little left.' : o.e.open ? 'After this he stands better.' : hold ? 'After this answer I am lost.' : v < -150 ? 'Now he is even better.' : 'Now it is only a draw.';
       if (!reply) { S.msg = ['bad', `Not ${m.san}.`, why]; redraw(); return; }
       await demo([u, reply], g => { const h = g.history(); return [`${h[1] || m.san}!`, `${g.in_checkmate() ? 'It is mate.' : why} I take the move back. ${o.e.tip}`]; }); return;
     }
@@ -990,7 +1003,7 @@
     redraw(); await wait(350); if (R !== run || S !== me) return; const x = play(S.g, reply); key(S.g); S.last = x.from + x.to; S.slide = true; S.n = ++serial; moveSound(S.g, x);
     done1 = outWon(o, S.g, v); if (done1) { outDone(done1, S.g); return; }
     if (!hold && (S.g.insufficient_material() || o.n >= 60)) { o.fail = o.n >= 60 ? 'Sixty moves are played. That is too slow, so it is a draw.' : 'It is a draw: too little is left to win.'; outDone('', S.g); return; }
-    S.msg = ['', `He plays ${x.san}.`, S.g.in_check() ? 'I am in check.' : '']; outAhead(); redraw();
+    const slip = o.e.open && X.deep.note(before, m, o.me); S.msg = ['', `He plays ${x.san}.`, S.g.in_check() ? 'I am in check.' : slip ? `About ${m.san}: ${slip.replace(/^./, c => c.toLowerCase())}. It works here, but a new piece is better.` : '']; outAhead(); redraw();
   }
   async function outShow() {                                      // "Show me": a good move, drawn as an arrow; I play it myself
     const o = R.o, me = S, n = o.n; busy = 'Looking for a good move'; redraw(); const u = await o.best; busy = ''; if (S !== me || o.n !== n) return; if (!u) { S.msg = ['bad', 'The engine did not answer.', '']; outAhead(); redraw(); return; }
@@ -1008,7 +1021,7 @@
   }
 
   /* ---------- after the game: which step was forgotten? ---------- */
-  const STEPS7 = { 1: ['His move and his threats', 'Guard', ['defend', 'shield']], 4: ['Checks, captures, threats', 'Strike', ['tactics', 'sac']], 7: ['The last safety check', 'Move', ['defend', 'checks']], opening: ['Opening rules', 'Aim', ['plan']], middlegame: ['Middlegame rules', 'Improve', ['plan', 'square', 'structures']], endgame: ['Endgame rules', 'Improve', ['endings', 'won']] };
+  const STEPS7 = { 1: ['His move and his threats', 'Guard', ['defend', 'shield', 'lines']], 4: ['Checks, captures, threats', 'Strike', ['signs', 'tactics', 'tactics2', 'sac']], 7: ['The last safety check', 'Move', ['defend', 'checks']], opening: ['Opening rules', 'Aim', ['opening', 'plan']], middlegame: ['Middlegame rules', 'Improve', ['plan', 'square', 'structures']], endgame: ['Endgame rules', 'Improve', ['endings', 'pieces', 'zug', 'won']] };
   let Q = null;                                                  // the game that is being looked at
   function drawReview() {
     const t = X.TOPICS.find(x => x.id === 'review'), L = window.Games ? Games.list().filter(g => g.moves && g.moves.length > 9).slice(0, 30) : [];
