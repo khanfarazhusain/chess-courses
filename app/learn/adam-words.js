@@ -1,6 +1,9 @@
 /* Learn like Adam: the words of chess, added to AdamMore after adam-skill.js. The course speaks in plain words; books, videos and other players use these names.
    WORDS[name] = meaning. SEEN[name](look) = the marked squares when this thing stands on the board, so the board questions never run out.
    The topic `touch`: two pawns that can take each other. Take, push or leave? plans.touch in more.json = [board, 'take' | 'push' | 'keep', best move, good moves, [[a move of another kind, his answer]]].
+   plans.reti = [board, best king step, good steps, [[bad move, his answer]]] (ending tables): the king runs after his pawn and to his own pawn at the same time.
+   plans.bait = [board, my move, the man he takes too fast, my answer, [two moves without a trap]]: I stand worse and set a trap that costs me nothing.
+   plans.both = [board, my result if I move, my result if he moves, my best move, his best move] (ending tables): zugzwang for both sides, or not.
    plans.fort in more.json = [board, 'w' wrong or 'r' right bishop, result for the side to move, best move, all good moves, [bad move, his answer]], from ending tables.
    Two single drills for older topics too: think back from the mate, and two orders of moves that meet in one position (transposition). */
 (function (root) {
@@ -74,6 +77,7 @@
     Repertoire: 'The openings that I play',
     Provocation: 'I invite him to step forward or attack, because it leaves him a weak point',
     Overextension: 'His pawns have gone too far, and his pieces cannot guard them any more',
+    'Réti’s idea': 'One king step that comes nearer to two goals at the same time',
     Tension: 'Two pawns can take each other, and nobody takes yet',
     Counterplay: 'I stand worse, but I make my own threats somewhere else',
     'Time trouble': 'Only a little time is left for many moves',
@@ -139,6 +143,25 @@
     const l = x.more.plans[d.jobs[Math.floor(Math.random() * d.jobs.length)]] || [], r = row(x, l.filter(q => q[3].length + q[4].length > 1 && q[5].length)); if (!r) return null; let f = r[0], ok = G.shuffle(r[3].concat(r[4]), r[0] + Math.random()).slice(0, 2), bad = r[5][Math.floor(Math.random() * r[5].length)]; const key = f; if (half()) { f = X.flip(f); ok = ok.map(turnU); bad = bad.map(turnU); }
     const z = look(f), T = tools(d, f, z.me, key), L = [bad[0], ...ok]; return T.pick('Two of these moves are fine, one is not. Which one do I cross out?', S(f, bad[0]), ok.map(u => S(f, u)), `I cross out ${S(f, bad[0])}. ${worse(f, bad, 'and he stands better than after the other two')}. ${S(f, ok[0])} and ${S(f, ok[1])} are both fine.`, { ar: L.map(u => [u.slice(0, 2), u.slice(2, 4), 'mine']), h: 'For each move: what is his best answer? One answer hurts.' });
   }
+  /* ---------- the king with two goals ---------- */
+  function twoGoals(d, x) {
+    const r = row(x, x.more.plans.reti); if (!r) return null; let [f, u, good, bad] = r; const key = f; if (half()) { f = X.flip(f); u = turnU(u); good = good.map(turnU); bad = bad.map(q => q.map(turnU)); }
+    const z = look(f), T = tools(d, f, z.me, key), mine = men(z.a, z.me, 'p')[0], his = men(z.a, z.him, 'p')[0], to = K.sqIdx(u.slice(2, 4)), goal = (s, c) => (c === 'w' ? 56 : 0) + F(s), own = K.dist(to, mine) < K.dist(z.mk, mine) ? `my own pawn on ${n(mine)}` : `${n(goal(mine, z.me))}, where my own pawn queens`, why = {}; bad.forEach(q => { why[q[0]] = `${worse(f, q, 'and I am too late')}.`; });
+    return T.move('My king is too far from his pawn. A king step still draws. Which one?', good, `${S(f, u)}. The king comes nearer to ${n(goal(his, z.him))}, where his pawn queens, and to ${own}. He cannot stop both, so it is a draw. A slanted step is often the answer: it brings the king two ways at once.`, { why, refute: 1, sq: [T1(his, 'danger'), T1(mine, 'zone')], ar: [], h: 'Which step helps against his pawn and also helps my own pawn?', bk: Math.abs(F(to) - F(z.mk)) && Math.abs(R(to) - R(z.mk)) ? 'slant' : 'straight' });
+  }
+  /* ---------- who is happy that it is his move? ---------- */
+  function bothOwn(d, x) {
+    const want = Math.random() < .55, r = row(x, (x.more.plans.both || []).filter(q => (q[1] < q[2]) === want)); if (!r) return null; let [f, a, b, u, v] = r; const key = f; if (half()) { f = X.flip(f); u = turnU(u); v = turnU(v); }
+    const p = f.split(' '), z = look(f), T = tools(d, f, z.me, key), f2 = [p[0], z.him, p[2], '-', p[4], p[5]].join(' '), res = q => RES[q].replace(/^It/, 'it').replace(/^I /, 'I '), O = ['He who must move gives something away', 'It makes no difference who moves'];
+    return T.pick('Look at both sides. What if I must move, and what if he must move?', O[want ? 0 : 1], [O[want ? 1 : 0]], `If I move, ${res(a)}: best is ${S(f, u)}. If he moves, ${res(b)}: his best is ${S(f2, v)}. ${want ? 'Nobody wants to move here. This is zugzwang for both sides, so I try to reach it when it is his move.' : 'The move changes nothing here.'}`, { bk: want ? 'both' : 'same', h: 'First my moves: do I have to give way? Then his moves: the same question.' });
+  }
+  /* ---------- a trap that costs me nothing ---------- */
+  function baitOwn(d, x) {
+    const r = row(x, x.more.plans.bait); if (!r) return null; let [f, u, c, a, rest] = r; const key = f; if (half()) { f = X.flip(f); u = turnU(u); c = turnU(c); a = turnU(a); rest = rest.map(turnU); }
+    const z = look(f), T = tools(d, f, z.me, key), e = after(f, u), g1 = e.g.fen(), y = after(g1, c), g2 = y.g.fen(), san = S(f, u), line = lineOf(f, [u, c, a]), end = after(g2, a), fin = end.m.san.endsWith('#') ? 'It is mate.' : end.m.captured ? `I take the ${G.NAME[end.m.captured]}, and now I stand better.` : 'Now I stand better.', tale = `After ${san} he can take the ${G.NAME[y.m.captured]} on ${y.m.to}, and it looks free. But ${S(g1, c)} is answered by ${S(g2, a)}. ${fin}`, walk = { line, kind: 'threat' };
+    if (d.id === 'wo-trap') return T.pick('I stand worse. Which move sets a trap and costs me nothing?', san, rest.map(q => S(f, q)), tale, { walk, h: 'After which move can he take something that he should not take?' });
+    return tools(d, g2, z.me, key).move(`He took on ${y.m.to}, and my trap is shut. Find my move.`, [a], `${S(g2, a)}. ${fin}`, { open: 1, h: 'What did his man guard before it went away? Which line is open now?' });
+  }
   /* ---------- two pawns that can take each other ---------- */
   const pawnHits = (a, c) => men(a, c, 'p').flatMap(s => K.attacksFrom(a, s).filter(t => a[t] && a[t].c !== c && a[t].t === 'p').map(t => [s, t]));
   /* one such pair on the board, and the moves of my pawn: { s, t, take, push } */
@@ -178,6 +201,10 @@
     D('book', 'bk-same', 'Same position, other order', 18, 'Two games, two orders of moves. Do they meet?', ['White’s moves: the same ones?', 'Black’s moves: the same ones?'], ['The order does not matter, the set of moves does.'], own(sameOwn)),
     D('pins', 'pn-kind', 'Two kinds of pin', 10, 'Is this man pinned, and what stands behind it?', ['Which of his long pieces looks at it?', 'What stands behind it on this line?', 'Is it the king?'], ['King behind: it stays. Queen or rook behind: it may go, if the prize is big enough.'], see(['usepin', 'unpin'].concat(WL), kindSee, z => linedUp(z.a, z.me).concat(linedUp(z.a, z.him)).length > 0)),
     D('key', 'k-out', 'Cross out the bad move', 26, 'Three moves. Two are fine, one is bad.', ['His checks after each move.', 'His captures after each move.', 'What does my move stop guarding?'], ['Finding the bad one is often faster than finding the best one.'], { src: 'pln', jobs: ['rooks', 'step', 'better', 'finish', 'wake', 'press', 'with', 'against'], own: outOwn }),
+    D('endings', 'e-two', 'The king with two goals', 22, 'My king is too late for one goal. So it goes for two.', ['Where does his pawn queen?', 'Where is my own pawn?', 'Which step comes nearer to both?'], ['Try the slanted step first.'], own(twoGoals)),
+    D('zug', 'z-both', 'Who wants to move here?', 18, 'I look at the board twice: once with my move, once with his.', ['What must I give up if I move?', 'What must he give up?'], ['Kings next to blocked pawns: he who moves away loses his pawn.'], own(bothOwn)),
+    D('worse', 'wo-trap', 'Set a trap that costs nothing', 26, 'I stand worse. I play a good move that also gives him a chance to go wrong.', ['Is the move good even when he sees the trap?', 'What will he want to take?', 'What do I play then?'], ['A trap that makes my position worse is only hope. I do not play it.'], own(baitOwn)),
+    D('worse', 'wo-bait', 'He took it: shut the trap', 22, 'He was too greedy. I find the answer.', ['Which guard went away?', 'Which line is open?', 'Checks first.'], ['Look at the square that his man left.'], own(baitOwn)),
     D('touch', 'tn-tap', 'Which pawns touch?', 9, 'I find every pair of pawns that can take each other.', ['Each pawn of mine: what stands one step forward to the side?'], ['Look at the centre first.'], see(WL, touchSee, z => pawnHits(z.a, z.me).length > 0)),
     D('touch', 'tn-what', 'Take, push or leave?', 22, 'Two pawns touch. I choose one of three ways.', ['I take: who takes back, and which line opens?', 'I step past: which squares do I win, and what can he hit then?', 'I leave: can he take with profit?'], ['No clear reason to take? I leave it and bring a piece.'], own(touchOwn)),
     D('touch', 'tn-find', 'Two pawns touch: my move', 32, 'Nobody tells me which way. I find the move.', ['Take, push, leave: his answer to each.', 'If I leave it: which move is most useful?'], ['The side with more pieces out is happy when lines open.'], own(touchOwn)),
@@ -185,6 +212,9 @@
     D('save', 'l-cornerf', 'The race to the safe corner', 22, 'I find the king move that gets the draw, or the move that shuts him out.', ['Where is the corner?', 'Which way is the shortest?', 'Which squares does the bishop take?'], ['Two ways are equally long? Take the one the bishop cannot shut.'], own(cornerOwn)),
   ];
   const MORE = {
+    zug: [['Zugzwang for both', ['Sometimes nobody wants to move. If I move, I lose something. If he moves, he does.', 'So I count before I go there: whose move will it be? If it will be mine, I lose a move first, with a spare pawn step or a triangle.']]],
+    worse: [['A trap that costs nothing', ['When I am worse, I look at two or three good moves. Then I ask: after which one can he go wrong most easily?', 'The move must be good even when he sees everything. Then I lose nothing by trying.', 'The best bait is something that he wants: a pawn, a trade, a quick win.']]],
+    endings: [['The king with two goals', ['My king cannot catch his pawn any more. But it can go toward his pawn and toward my own pawn with the same step.', 'He has time to stop only one of them. This is a famous idea of Richard Réti.']]],
     pins: [['Two kinds of pin', ['The king stands behind it: the man may only move on this line. That is the hard pin.', 'The queen or a rook stands behind it: the man may go, but then the big one falls. That is the soft pin.', 'A soft pin breaks when the man goes with check, with a mate threat, or takes something bigger. So before I trust my soft pin, I look at these three.']]],
     key: [['Choose by crossing out', ['Three moves look good, and I cannot say which is best. Then I look for the one with a hole and cross it out.', 'What remains needs less time. Two moves that are both fine? I take the one I understand better.']]],
     book: [['My own openings', ['I need only three things: one first move with White, one answer to e4, and one answer to d4.', 'I play the same ones for months. The plans come back again and again, and that teaches more than many openings.', 'After each game I look up only the first move where I left the line.']]],
