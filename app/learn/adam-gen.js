@@ -47,7 +47,7 @@
       mate: (String(find(1, 'What does it prepare').a).match(/YES: ([a-h][1-8])-([a-h][1-8])/) || []).slice(1), win: (String(find(1, 'Can he win material').a).match(/about ([\d.]+) on ([a-h][1-8])/) || []).slice(1),
       me: table('Every one of my'), him: table('Every one of his'), pin: squaresIn(pins[0]), mob, zone: [+zone[1], +zone[2], zone[3]], weak: squaresIn(find(3, 'His weak pawns').a), target: tq || '',
       worst: worst ? squaresIn(worst.text)[0] || '' : '', facts: (r.trace.facts || []).map(f => f.text).slice(0, 6), look: r.secondLook ? { moves: r.secondLook.moves.map(m => [m.san, m.v]), changed: !!r.secondLook.changed } : null,
-      label: labelOf(r, mine), cands };
+      plan: r.plan || [], label: labelOf(r, mine), cands };
   }
   /* why did this move win: a book move, a forced move, one that only calculation finds, or a rule among equals */
   function labelOf(r, mine) {
