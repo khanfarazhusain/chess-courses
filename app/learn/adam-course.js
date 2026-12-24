@@ -470,13 +470,18 @@
   const withFen = (l, p) => l.map(s => Object.assign({}, s, { fen: p.f }));
   const card = (t, html, o = {}) => Object.assign({ k: 'card', t, html, fen: START_FEN, id: 'card' }, o);
 
+  const tipList = l => `<ul class="acul">${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  /* the shortcuts of a lesson: one page before its questions */
+  const tipPage = (id, t, fen) => { const l = X.tips.LESSONS[id]; return l ? [{ sc: [card('Shortcuts for speed', tipList(l), { top: t, fen: fen || START_FEN })] }] : []; };
   function lessonItems(id) {
     const lv = level(), rl = DB.rules.lessons.find(l => l.id === id);
-    if (rl) return rl.r.flatMap(r => { const x = DB.rules.r[r], ex = x.ex; return [{ sc: [ruleCard(r)] }, ...spread(ex, lv === 'beginner' ? 2 : 3).map(e => ({ sc: [ruleScene(r, e)] }))]; });
+    if (rl) return tipPage(id, rl.t).concat(rl.r.flatMap(r => { const x = DB.rules.r[r], ex = x.ex; return [{ sc: [ruleCard(r)] }, ...spread(ex, lv === 'beginner' ? 2 : 3).map(e => ({ sc: [ruleScene(r, e)] }))]; }));
     const L = DB.course.lessons.find(l => l.id === id); if (!L) return null;
     const intro = (L.intro || []).map(c => ({ sc: [card(c[0], rich(c[1]), { top: L.t, fen: c[2] || (L.items.length ? packOf(L.items[0]).f : START_FEN) })] }));
     if (L.step || L.id === 'b1' || EXAMPLE[L.kind]) shown(L, intro);
-    if (L.kind === 'quiet') return intro.map((x, i) => quietCard(L, x, i)).concat(quietItems(L));
+    const tips = tipPage(id, L.t, L.items.length && L.kind !== 'quiet' ? packOf(L.items[0]).f : '');
+    if (L.kind === 'quiet') return intro.map((x, i) => quietCard(L, x, i)).concat(tips, quietItems(L));
+    intro.push(...tips);
     if (L.kind === 'list') return intro.concat(listItems(L));
     if (L.kind === 'centre') return intro.concat(centreItems(L));
     if (L.kind === 'look') return intro.concat(...L.items.map((i, n) => lookItems(packOf(i), n)));
@@ -746,7 +751,7 @@
   /* ---------- model games: guess every move ---------- */
   function openGuess(g) {
     R = { route: 'l/' + g.id, kind: 'guess', id: g.id, title: `${g.w} – ${g.b}`, back: START, items: [], i: 0, n: -1, right: 0, asked: 0, pts: 0, end: false, run: ++serial, ply: g.from, game: g, seen: {}, done: 'Game finished', nextText: () => (S.s.k === 'play' ? 'Next move' : 'Next'), onEnd: () => lessonDone(g.id),
-      board: () => { const x = position(g.m.slice(0, R.ply)); return boardHTML(x.c, g.me === 'b', { last: x.last ? x.last.from + x.last.to : '', slide: true, n: g.id + R.ply, still: 1 }); }, foot: () => `<p class="acmoves">${movesText(g.m.slice(0, R.ply))}</p>` };
+      board: () => { const x = position(g.m.slice(0, R.ply)); return boardHTML(x.c, g.me === 'b', { last: x.last ? x.last.from + x.last.to : '', slide: true, n: g.id + R.ply, still: 1 }); }, foot: () => `<details class="acmore" data-fold="how" ${fold.how ? 'open' : ''}><summary>Shortcuts for speed</summary>${tipList(X.tips.GAMES)}</details><p class="acmoves">${movesText(g.m.slice(0, R.ply))}</p>` };
     S = null; guessTurn();
   }
   async function guessTurn() {
@@ -840,6 +845,16 @@
   const nextSkill = (l = B.DRILLS.map(d => d.id)) => l.find(id => !ready(id));
   const drillOf = id => B.byId(id) || X.byId(id);
   const skillRows = l => l.map(d => `<a class="acles" href="#${START}/b/${d.id}"><i>${ready(d.id) ? '✓' : ''}</i><span>${esc(d.t)}${speedOf(d.id) ? `<small>${sec(speedOf(d.id))} s, goal ${d.goal} s</small>` : ''}</span><em>${skillState(d)}</em></a>`).join('');
+  /* the plan for more speed: right first, then quick, then with a clock; the list shows the ready skills that are still too slow */
+  function drawSpeed() {
+    const all = B.DRILLS.concat(X.DRILLS), ok = all.filter(d => ready(d.id)), slow = ok.filter(d => speedOf(d.id) > d.goal * 1000).sort((a, b) => speedOf(b.id) / b.goal - speedOf(a.id) / a.goal), quick = ok.length - slow.length, nx = nextSkill() || nextSkill(X.DRILLS.map(d => d.id)), go = slow[0] ? slow[0].id : nx, d = go && drillOf(go), first = B.DRILLS.filter(q => ready(q.id)).length;
+    const step = (i, t, text, n, h) => `<a class="acles" href="#${START}${h}"><i>${i}</i><span>${t}<small>${text}</small></span><em>${n}</em></a>`;
+    main.innerHTML = page('Speed plan', START, `<section class="card achero"><h3>First right, then fast</h3><p>Speed comes from pictures that I know, not from hurry. Every practice has a goal in seconds.</p>${bar(quick, all.length)}<p class="acnote">${ok.length} of ${all.length} practices ready, ${quick} of them ready and fast.</p>${d ? `<a class="btn main wide" href="#${START}/b/${go}">${slow[0] ? 'Make it faster' : 'Next'}: ${esc(d.t)}</a>` : ''}</section>
+      <section class="card acpart"><b>Four stages</b><div>${step(1, 'Right', `${NEED} of the last ${OF} answers right. The time does not matter yet.`, `${first}/${B.DRILLS.length}`, '/basics')}${step(2, 'Fast', 'The same practice again, until my normal time is under the goal.', `${quick}/${all.length}`, go ? '/b/' + go : '/basics')}${step(3, 'With a clock', 'Each question has a time limit.', '›', '/t/clock')}${step(4, 'In a game', 'All six steps in a whole game.', '›', '/game')}</div></section>
+      <section class="card acpart"><b>My slowest practices</b><div>${slow.length ? skillRows(slow.slice(0, 6)) : `<p class="acnote">${ok.length ? 'Every ready practice is under its goal.' : 'Nothing here yet. Make the first practice ready, then its time shows up here.'}</p>`}</div></section>
+      <section class="card"><b>My day: 20 minutes</b><ul class="acul">${X.tips.WEEK.map(([t, x]) => `<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul></section>
+      <section class="card"><b>Eight habits that save time</b><ol class="acul">${X.tips.HABITS.map(([t, x]) => `<li><b>${esc(t)}.</b> ${esc(x)}</li>`).join('')}</ol></section>`);
+  }
   function drawBasics() {
     const n = B.DRILLS.filter(d => ready(d.id)).length, nx = nextSkill();
     main.innerHTML = page('Basics first', START, `<section class="card achero"><h3>One small skill at a time</h3><p>Behind every question of the six steps is a small skill. When the skill is easy, the lesson is easy.</p>${bar(n, B.DRILLS.length)}<p class="acnote">${n} of ${B.DRILLS.length} ready. A skill is ready when ${NEED} of your last ${OF} answers are right at the first try. The boards never end.</p>${nx ? `<a class="btn main wide" href="#${START}/b/${nx}">${n ? 'Next' : 'Start'}: ${esc(B.byId(nx).t)}</a>` : ''}<a class="btn ghost wide" href="#${START}/b/mix">Mix all skills</a></section>
@@ -1269,6 +1284,7 @@
       <div class="acways">
         <a class="card" href="#${START}/game"><span>♞</span><b>Whole game with Adam</b><small>${g && !g.over && g.moves.length ? `Continue against ${esc(bot(g.eng).name)}, move ${Math.floor(g.moves.length / 2) + 1}` : 'Against any bot, step by step'}</small></a>
         <a class="card" href="#${START}/daily"><span>🎯</span><b>Today’s practice</b><small>${due ? `${plural(due, 'skill')} to look at again` : today ? `Done: ${T.day.r} of 10. Again?` : w ? `10 questions on ${w[0]}` : '10 questions'}</small></a>
+        <a class="card" href="#${START}/speed"><span>⚡</span><b>Speed plan</b><small>Get faster, step by step</small></a>
         <a class="card" href="#${START}/practice"><span>♾️</span><b>Practice without end</b><small>${(n => (n ? `${plural(n, 'position')} from Adam’s games` : 'New positions, one after another'))(practiceCount())}</small></a>
         <a class="card" href="#${START}/mine"><span>🔍</span><b>Adam on your game</b><small>His thoughts on every move</small></a>
         <a class="card" href="#${START}/rules"><span>📜</span><b>100 rules</b><small>${plural(Object.values(DB.rules.r).reduce((a, r) => a + r.ex.length, 0), 'board')}</small></a></div>
@@ -1295,7 +1311,7 @@
     if (a !== 'mine' && a !== 'one') V = null; if (R && R.route !== h) { R = null; S = null; busy = ''; } if (a !== 't' && a !== 'mine' && a !== 'one') Q = null;
     const T = b && String(b).startsWith('mix-') ? String(b).slice(4) : b, tool = !R && a === 'b' ? X.DRILLS.filter(d => d.id === b || (T !== b && d.topic === T)) : a === 'how' && !R ? toolsOf(b).filter(d => !d.group) : null, back = START + (tool && tool[0] ? '/t/' + tool[0].topic : '');
     if (((tool && tool.length) || (['end', 'attack', 'how'].includes(a) && !R)) && !have(tool || [], 'Learn like Adam', back)) return;
-    if (!a) home(); else if (a === 't') drawTopic(b); else if (a === 'rules') drawRules(); else if (a === 'mine') openMine(); else if (a === 'game') openGame(); else if (a === 'practice' && !R) openEndless(); else if (a === 'basics') drawBasics(); else if (a === 'mem') drawMem(); else if (a === 'exam' && b !== 'go' && b !== 'miss') drawExam();
+    if (!a) home(); else if (a === 't') drawTopic(b); else if (a === 'rules') drawRules(); else if (a === 'mine') openMine(); else if (a === 'game') openGame(); else if (a === 'practice' && !R) openEndless(); else if (a === 'basics') drawBasics(); else if (a === 'speed') drawSpeed(); else if (a === 'mem') drawMem(); else if (a === 'exam' && b !== 'go' && b !== 'miss') drawExam();
     else if (a === 'l' && gate(b) && !R) drawGate(b);
     else if (a === 'one' && !R) { location.hash = '#' + START; return; }
     else { if (!R) { if (a === 'l') openLesson(b); else if (a === 'rule') openRule(b); else if (a === 'daily') { openDaily(); return; } else if (a === 'test' && testOf(b)) { openTest(b); return; } else if (a === 'b' && (b === 'mix' || drillOf(b) || X.TOPICS.some(t => 'mix-' + t.id === b))) openDrill(b); else if (a === 'how' && X.TOPICS.some(t => t.id === b)) openHow(b); else if (a === 'end' && X.ENDS.some(e => e.id === b)) openEnd(b); else if (a === 'attack') openAttack(b); else if (a === 'exam') { if (b === 'miss') openMisses(); else { openExam(); return; } } else if (a === 'by-heart') openMem(b === 'quiz'); else { location.hash = '#' + START; return; } } if (R && !R.drawn) drawRun(); }
