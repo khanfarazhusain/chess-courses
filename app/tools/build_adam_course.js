@@ -55,7 +55,7 @@ for (const [f, u, , good, bad] of more.open) for (const x of [u, ...good, ...bad
 for (const [f, u, line] of more.noah) { const g = new Chess(f); if (line[0] !== u) throw new Error(`noah: ${f}`); for (const x of line) if (!g.move({ from: x.slice(0, 2), to: x.slice(2, 4), promotion: x[4] || 'q' })) throw new Error(`noah: ${x} ${f}`); }
 for (const [f, u, good, his] of more.zug) { for (const x of good) if (!legal(f, x)) throw new Error(`zug: ${x} ${f}`); const g = new Chess(f); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: 'q' }); for (const [x] of his) if (!legal(g.fen(), x)) throw new Error(`zug: ${x} ${f}`); }
 for (const [f, , plan] of more.boards) for (const [, san] of plan) if (san && !new Chess(f).move(san)) throw new Error(`plan ${san}: ${f}`);
-const X = require('../learn/adam-skill.js');
+const X = require('../learn/adam-words.js');
 for (const job in X.plans.JOBS) for (const [f, kind, u, good, also, bad] of more.plans[job] || []) {      // the plans: the move must really do its job, and nothing is listed twice
   if (!good.includes(u) || !X.plans.jobs(f, job).some(q => q.kind === kind && q.m.from + q.m.to === u.slice(0, 4))) throw new Error(`plan ${job}.${kind}: ${u} ${f}`); const all = [...good, ...also, ...bad.map(b => b[0])];
   if (new Set(all).size !== all.length) throw new Error(`plan ${job}: a move twice, ${f}`); for (const x of all) if (!legal(f, x)) throw new Error(`plan ${job}: ${x} ${f}`);
