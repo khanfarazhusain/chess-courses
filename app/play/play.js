@@ -452,13 +452,14 @@
     return `<div class="stack play">
       <div class="pgame">
         ${barHTML(top, top !== G.color, true)}
-        <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() && !promo && shownN() === G.moves.length ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
+        <div class="pbwrap">${window.EvalStrip ? EvalStrip.html(shownPos().fen()) : ''}<div id="pbover"></div><div class="board tap pboard ${myTurn() && !promo && shownN() === G.moves.length ? 'live' : ''}" id="pboard" role="grid" aria-label="Chess board" data-mv="${lastAttrs().mv}" data-pos="${lastAttrs().pos}">${squaresHTML()}</div>${promoBox}</div>
         ${barHTML(bot, bot !== G.color)}
         ${coachOn() ? '' : navHTML()}
         <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
         ${coachOn() ? '' : cvc() ? cvcBtns(over) : `<div class="pbtns">${humanBtns(over)}</div>`}
       </div>
-      ${coachOn() ? Coach.html() : window.Coach && !cvc() ? `<section class="card">${Coach.switchHTML()}</section>` : ''}
+      ${coachOn() ? Coach.html() : ''}
+      <section class="card">${window.Coach && !cvc() && !coachOn() ? Coach.switchHTML() : ''}${window.EvalStrip ? EvalStrip.switchHTML() : ''}</section>
       ${whyHTML()}
       ${cvc() ? '' : reviewHTML()}
       ${fold('mv', `📝 Moves <small>${Math.ceil(G.moves.length / 2)}</small>`, `<div class="pmoves" id="pmoves">${movesHTML()}</div>
@@ -607,7 +608,7 @@
       <section class="card"><div class="chead"><h2>♟ Your colour</h2></div>
         <div class="seg three">${[['w', '♔ White'], ['r', '🎲 Random'], ['b', '♚ Black']].map(([c, t]) => `<button class="${D.set.color === c ? 'on' : ''}" data-pcol="${c}">${t}</button>`).join('')}</div>
         ${clockHTML()}
-        ${window.Coach ? Coach.switchHTML() : ''}
+        ${window.Coach ? Coach.switchHTML() : ''}${window.EvalStrip ? EvalStrip.switchHTML() : ''}
         <button class="btn main wide pstart" data-pa="start">▶ Start game</button>
         ${inf[id] && !inf[id].cached ? `<p class="muted small center">${escp(e.name)} needs a one-time download of about ${inf[id].mb} MB first.</p>` : ''}
         ${G && !G.result && G.mode !== 'cvc' ? `<button class="btn ghost wide" data-pa="resume">↩ Back to your game</button>` : ''}</section>

@@ -300,3 +300,9 @@ html:has(.pgame){scrollbar-gutter:stable;overflow-anchor:none}
 .pfold>.pfbody{max-height:40vh;overflow-y:auto;padding-bottom:10px}
 .play .stack-gap{gap:6px}
 @media (max-width:899px){.stack.play:has(>.pgame){gap:6px}}
+
+/* the winning strip (play/strip.js): 4px in the gap above the board, so the board keeps its size and place */
+.evstrip{position:absolute;left:0;right:0;top:-4px;height:4px;background:#0B0B0B;box-shadow:0 0 0 .5px rgba(128,128,128,.8);z-index:2;pointer-events:none}
+.evstrip i{display:block;height:100%;background:#fff;transition:width .4s}
+.evstrip::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#F0A93A}
+@media (prefers-reduced-motion:reduce){.evstrip i{transition:none}}
