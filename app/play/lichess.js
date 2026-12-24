@@ -229,6 +229,8 @@
   /* Play with coach (play/coach.js). A person or a bot account is 'lichess-other': the coach gives nothing while
      that game runs (Coach.allowed), whatever else is ticked. */
   const coachOn = () => !!(window.Coach && Coach.on);
+  // the winning strip (play/strip.js) is engine help: never while a game against a person or a bot account is running
+  const stripOn = () => !!window.EvalStrip && (over() || vsComputer());
   function coachUpdate() {
     if (!coachOn() || !game || !game.full || !game.pos) { if (window.Coach && game) Coach.update(null); return; }
     Coach.controls = null;
@@ -279,7 +281,7 @@
     const nav = msg ? `<div class="pbtns"><button class="btn ghost" data-l="lobby">← Lobby</button><button class="btn main" data-l="reconnect">↻ Reconnect</button></div>` : '';
     return `<div class="stack play"><div class="pgame">
       ${bar(top, true)}
-      <div class="pbwrap"><div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
+      <div class="pbwrap">${stripOn() ? EvalStrip.html(game.pos.c.fen()) : ''}<div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
       ${bar(mc)}
       ${result || (game.pos.c.in_check() ? '<p class="pst">⚠ Check!</p>' : '')}
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
@@ -291,6 +293,7 @@
       ${over() && !coachOn() && window.Coach ? Coach.switchHTML() : ''}
       </div>
       ${coachOn() ? Coach.html() : ''}
+      ${stripOn() ? `<section class="card">${EvalStrip.switchHTML()}</section>` : ''}
       <details class="card pfold" data-lfold ${movesOpen ? 'open' : ''}><summary>📝 Moves</summary><div class="pfbody"><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></div></details>
     </div>`;
   }

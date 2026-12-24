@@ -211,6 +211,12 @@ even the same engine twice at different strengths, and watch. Buttons: Play / Pa
 (Slow, Normal, Fast), Flip and New; after the game Play again, Change and Copy PGN. No rating and no XP; the last results
 are listed under "Computer games".
 
+### Winning strip
+
+`play/strip.js`: a 4px white and black strip in the gap above the board shows who is winning (White's share from the left, orange tick = middle).
+Adam 2.0's search judges each position for 250 ms in its own worker. The switch is on the setup page and under the board, saved in `chesscourse.strip.v1`.
+On Lichess it shows only against the Lichess computer or after the game.
+
 ### Learn while playing
 
 `play/learn-play.js`. Turn it on in the Play setup or with the 🎓 button under the game board, in either mode. For every
