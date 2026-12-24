@@ -94,6 +94,8 @@
     boden: ['Boden’s mate', ['bodenMate', 'doubleBishopMate'], 'Two bishops cross on a king that castled long.'],
     morphy: ['Morphy’s mate', ['morphysMate'], 'The bishop checks along the long diagonal. A rook holds the file next to the king.'],
     pillsbury: ['Pillsbury’s mate', ['pillsburysMate', 'operaMate', 'cc_greco'], 'The rook checks along the file next to the corner. A bishop holds the diagonal.'],
+    opera: ['Opera mate', ['operaMate'], 'The rook mates on the last rank next to the king, and a bishop guards the rook.'],
+    'double-check-mate': ['Double-check mate', ['doubleCheck'], 'Two pieces give check at once. Only the king could answer, and it has no square.'],
   };
   const WAY = { take: 'I take the attacker', away: 'I move the man away', guard: 'I guard it', block: 'I put a man between' };
   const STRUCT = {
@@ -318,7 +320,8 @@
   const PLAIN = s => cap(s.replace(/ \(if it moves, .*\)$/, '').replace(/; he can save only one$/, '. He can save only one')).replace(/\.?$/, '.');
   const nameOf = id => Object.keys(TAC).find(k => TAC[k][1].includes(id));
   function puzzle(d, x) {
-    const id = d.id, k = id.slice(2), F = files(d), theme = any(F), row = any(x.lich[theme] || []); if (!row) return null; let f = row[1], l = row[2].split(' '); if (Math.random() < .5) { f = flip(f); l = l.map(flipU); }
+    const id = d.id, k = id.slice(2), F = files(d), theme = any(F), row = any(id === 'm-opera' ? x.more.opera : x.lich[theme] || []); if (!row) return null; let f = row[1], l = row[2].split(' ');
+    if (id === 'm-opera' && f.split(' ')[2] === '-' && Math.random() < .5) { f = mirror(f); l = l.map(u => u.replace(/[a-h]/g, c => 'abcdefgh'[7 - 'abcdefgh'.indexOf(c)])); }       // a rare mate: its few boards are shown from both sides if (Math.random() < .5) { f = flip(f); l = l.map(flipU); }
     const key = row[0]; if (x.seen && x.seen.includes(key)) return null; const base = { id, step: '', top: d.t, key }, K = C(), n = K.sqName;
     if (d.topic === 'attack') {
       if (id === 'a-mate2') {

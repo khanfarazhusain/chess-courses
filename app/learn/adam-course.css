@@ -155,7 +155,7 @@
 @media (min-width:900px){.acrun .acleft{margin:0;position:sticky;top:70px}}
 /* basics and the rules by heart */
 .acdots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.acdots i{height:8px;border-radius:4px;background:var(--line)}.acdots .y{background:#2FA84F}.acdots .n{background:#E5483A}
-.acways.ac2{grid-template-columns:1fr 1fr}.acr .acways.ac2 a{grid-column:auto}
+
 .acmem{margin:8px 0;padding-left:34px;display:grid;gap:5px}.acmem button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-radius:9px;background:var(--surface2);padding:9px 11px;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 .acmem em{flex:none;font-size:11px;letter-spacing:1px}.acmem .hid:not(.seen) span{filter:blur(7px)}
 /* Adam's tools */
@@ -166,3 +166,5 @@ button.acles{width:100%;border-width:1px 0 0;background:none;font:inherit;font-w
 .acclock u{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;text-decoration:none}.acclock i{display:block;height:100%;border-radius:4px;background:#2FA84F}
 .acclock.low b{color:#E5483A}.acclock.low i{background:#E5483A}
 .acbars.acexam div{grid-template-columns:minmax(0,1.3fr) 1fr 52px}
+.achead{margin:10px 2px 0;font-size:18px}.achead small{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:1.35}
+.acpath .on i{background:var(--p);color:#fff}
