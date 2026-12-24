@@ -519,8 +519,8 @@ def index_item(d):
             'lv': [s['h'].split(' - ')[0] for s in d['secs']]}
 
 
-def build_part(part_no, modname):
-    """All lessons of one part. Old lessons draw their quiz options only from old lessons, so they stay stable."""
+def load_entries(modname):
+    """The corrected entries of one part: (old ones, new openings O43-O47). Call once per module."""
     old = __import__(modname).ENTRIES
     for E in old:
         patch(E)
@@ -530,6 +530,12 @@ def build_part(part_no, modname):
         keys = ('id', 't', 'kind', 'line', 'idea', 'wp', 'bp', 'key', 'vars', 'trap', 'expert', 'replies')
         new = [dict(zip(keys, o), kind='Opening', more=[], new=True) for o in NV.NEW_OPENINGS]
         VX.PLANS.update(NV.NEW_PLANS)
+    return old, new
+
+
+def build_part(part_no, modname):
+    """All lessons of one part. Old lessons draw their quiz options only from old lessons, so they stay stable."""
+    old, new = load_entries(modname)
     old_vars = [var_entry(E, vi) for E in old for vi in range(len(E['vars']))]
     all_vars = old_vars + [var_entry(E, len(E['vars']) + j) for E in old for j in range(len(E['more']))]
     all_vars += [var_entry(E, vi) for E in new for vi in range(len(E['vars']))]

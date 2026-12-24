@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v339';
+const C = 'chess-course-v340';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -10,6 +10,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'study/study.js', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
   'play/play.js', 'play/play.css', 'play/coach.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
+  'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json',
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',
   // Adam, the built-in rule-based engine and coach (no download)
   'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-search-wasm.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',

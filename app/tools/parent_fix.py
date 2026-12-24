@@ -24,7 +24,7 @@ FIX = {
     },
     'O10': {
         'trap': ("Legal's mate trap",
-                 'e4 e5 Bc4 Nc6 Nf3 d6 Nc3 Bg4 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#',
+                 'e4 e5 Bc4 d6 Nf3 Bg4 Nc3 g6 Nxe5 Bxd1 Bxf7+ Ke7 Nd5#',
                  'Trap: if Black takes the queen with ...Bxd1, White mates with Bxf7+ and Nd5#; after 5...Nxe5 Black is fine.'),
         'expert': 'e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 O-O O-O Nc3 Bg4 h3 Bh5 g4 Bg6',
     },

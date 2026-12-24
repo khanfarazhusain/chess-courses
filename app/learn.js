@@ -993,6 +993,7 @@ function learnHome() {
       <div class="pct"><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div><span class="ptext">${cs.pass}/${cs.total} lessons passed · ${fmt(cs.solid)} cards solid</span>
       <button class="btn main wide" data-study="${cur}">${L.pos ? 'Continue lesson' : 'Start lesson'}</button>${L.pos ? `<button class="btn ghost wide" data-restart="${cur}">Restart lesson</button>` : ''}</section>`;
   } else h += `<section class="lnow"><b>🎉 Every lesson passed!</b><span class="ptext">Keep the daily revision going so nothing is forgotten.</span></section>`;
+  if (section !== 'opening' && window.Trainer) h += Trainer.card(false);
   const openTotal = openingParts.reduce((n, p) => n + p.lessons.length, 0);
   const openPassed = openingParts.reduce((n, p) => n + passedIn(p), 0);
   const midTotal = middleParts.reduce((n, p) => n + p.lessons.length, 0);
@@ -1011,6 +1012,7 @@ function learnHome() {
       const ls = p.lessons, d = passedIn(p);
       return `<button role="tab" class="${p.n === part ? 'on' : ''}" aria-selected="${p.n === part}" data-part="${p.n}"><b>${esc(p.title)}</b><small>${d}/${ls.length}</small></button>`; }).join('')}</div>`;
     if (section === 'opening') {
+      if (window.Trainer) h += Trainer.card(true);
       h += openingBar();
       if (openColor !== 'all') h += `<p class="opnote muted small">${openColor === 'white' ? "White's plans and White-to-move tasks come first." : "Black's plans and Black-to-move tasks come first."} Board: ${boardView === 'black' ? 'Black' : 'White'} at bottom.</p>`;
     }
@@ -1121,7 +1123,7 @@ function lessonPage(U) {
     if (!L.pass && L.pos) h += `<button class="btn ghost" data-restart="${U}">Restart lesson</button>`;
     if (L.pass) h += `<button class="btn ghost" data-review="lesson" data-u="${U}">Revise this lesson now</button>`;
   }
-  h += `<a class="btn ghost" href="#learn/${U}/read">Read the whole lesson</a></div>`;
+  h += `<a class="btn ghost" href="#learn/${U}/read">Read the whole lesson</a>${window.Trainer ? Trainer.button(U) : ''}</div>`;
   const lv = m.lv || [];
   if (lv.length) h += `<div class="lvsel"><b>Choose a level</b><div class="lvbtns">${lv.map((t, i) => ok ? `<a class="lvbtn" href="#learn/${U}/level/${i + 1}"><span>${esc(t)}</span></a>` : `<span class="lvbtn off"><span>${esc(t)}</span></span>`).join('')}</div></div>`;
   const pi = m.i, pu = ORDER[pi - 1], nu = ORDER[pi + 1];
@@ -1248,6 +1250,7 @@ let learnRoute = [];
 function vLearn() {
   const r = learnRoute;
   const wrapH = inner => `<div class="stack">${inner}</div>`;
+  if (r[0] === 'trainer') { Trainer.view(r.slice(1)); return; }
   if (r[0] === 'review') {
     if (!RV) { location.hash = '#learn'; return; }
     main.innerHTML = wrapH(reviewHTML()); return;
@@ -1287,6 +1290,7 @@ function vLearn() {
 function renderLearn() { if (tab === 'learn') vLearn(); }
 function learnClick(e) {
   const t = e.target;
+  if (learnRoute[0] === 'trainer') return Trainer.click(e);
   if (learnRoute[0] === 'review' && reviewClick(t)) return true;
   if (learnRoute[1] === 'study' && ST && studyClick(t)) return true;
   const of = t.closest('[data-ofilter]');

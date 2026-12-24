@@ -798,7 +798,10 @@
   }
   bind();
 
-  window.Play = { nextMove, menu, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
+  /* a new game against Adam 2.0 that starts with one opening (Opening Trainer) */
+  function startOpening(id, color) { D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength('adam2').opening = id; section = null; newGame(); }
+
+  window.Play = { nextMove, menu, startOpening, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
     history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };
 })();
 
