@@ -281,7 +281,7 @@
     const nav = msg ? `<div class="pbtns"><button class="btn ghost" data-l="lobby">← Lobby</button><button class="btn main" data-l="reconnect">↻ Reconnect</button></div>` : '';
     return `<div class="stack play"><div class="pgame">
       ${bar(top, true)}
-      <div class="pbwrap">${EvalStrip.html(game.pos.c.fen()) : ''}<div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
+      <div class="pbwrap">${EvalStrip.html(game.pos.c.fen())}<div id="pbover"></div><div class="board tap pboard ${myTurn() ? 'live' : ''}" role="grid" aria-label="Chess board">${boardHTML()}</div>${promo}</div>
       ${bar(mc)}
       ${result || (game.pos.c.in_check() ? '<p class="pst">⚠ Check!</p>' : '')}
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
