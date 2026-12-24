@@ -55,11 +55,17 @@ for (const [f, u, line] of more.noah) { const g = new Chess(f); if (line[0] !== 
 for (const [f, u, good, his] of more.zug) { for (const x of good) if (!legal(f, x)) throw new Error(`zug: ${x} ${f}`); const g = new Chess(f); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: 'q' }); for (const [x] of his) if (!legal(g.fen(), x)) throw new Error(`zug: ${x} ${f}`); }
 for (const [f, , plan] of more.boards) for (const [, san] of plan) if (san && !new Chess(f).move(san)) throw new Error(`plan ${san}: ${f}`);
 const X = require('../learn/adam-plans.js');
-for (const job in X.plans.JOBS) for (const [f, kind, u, good, also, bad] of more.plans[job]) {      // nine plans: the move must really do its job, and nothing is listed twice
+for (const job in X.plans.JOBS) for (const [f, kind, u, good, also, bad] of more.plans[job]) {      // the plans: the move must really do its job, and nothing is listed twice
   if (!good.includes(u) || !X.plans.jobs(f, job).some(q => q.kind === kind && q.m.from + q.m.to === u.slice(0, 4))) throw new Error(`plan ${job}.${kind}: ${u} ${f}`); const all = [...good, ...also, ...bad.map(b => b[0])];
   if (new Set(all).size !== all.length) throw new Error(`plan ${job}: a move twice, ${f}`); for (const x of all) if (!legal(f, x)) throw new Error(`plan ${job}: ${x} ${f}`);
 }
 for (const [f, w, u, good, bad] of more.plans.stop) for (const x of [...(u ? [u] : []), ...good, ...bad.map(b => b[0])]) if (!legal(f, x) || !legal(f.replace(/ ([wb]) (\S+) \S+ /, (_, c, k) => ` ${c === 'w' ? 'b' : 'w'} ${k} - `), w)) throw new Error(`stop: ${x} ${f}`);
+const at = (f, u) => { const g = new Chess(f); g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); return g.fen(); };
+for (const [f, sq, u, good, bad] of more.plans.back) { for (const x of [u, ...good, ...bad.map(b => b[0])]) if (!legal(f, x) || x.slice(2, 4) !== sq) throw new Error(`take back: ${x} ${f}`); for (const [x, y] of bad) if (!legal(at(f, x), y)) throw new Error(`take back: ${x} ${y} ${f}`); }
+for (const [f, sq, , , , last] of more.plans.twop) if (new Chess(f).moves({ verbose: true }).filter(m => m.to === sq && m.piece === 'p').length !== 2 || last.slice(2, 4) !== sq) throw new Error(`two pawns: ${f}`);
+for (const [f, sq, u, his, back] of more.plans.mid) if (!legal(f, u) || !legal(at(f, u), his) || !legal(f, back) || back.slice(2, 4) !== sq || u.slice(2, 4) === sq) throw new Error(`in between: ${u} ${f}`);
+for (const [f, u, , better] of more.plans.qt) if (!legal(f, u) || !legal(f, better)) throw new Error(`queen trade: ${u} ${f}`);
+for (const [f, u, good, bad] of more.plans.shoulder) for (const x of [u, ...good, ...bad.map(b => b[0])]) if (!legal(f, x)) throw new Error(`shoulder: ${x} ${f}`);
 for (const k in more.plans.look) for (const f of more.plans.look[k]) if (!new Chess(f).moves().length) throw new Error(`look ${k}: ${f}`);
 for (const k of ['keep', 'go']) for (const [f, u] of more.plans[k]) if (!legal(f, u)) throw new Error(`${k}: ${u} ${f}`);
 for (const e of X.ENDS) if (!e.open && !(more.ends[e.board || e.id] || []).length) throw new Error(`no board to play out: ${e.id}`);
