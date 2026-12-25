@@ -38,12 +38,14 @@
   const WAKE = 5;                        // M189: how much (centipawns) waking up the least active piece may cost
   /* Course mode, where the thinking time goes (ms per level): a short course calculation, a short safety check, and most
    * of it for the second look: key moment, calm position, game with a clock. Against the older split (most time before
-   * the rules) this scored about 75% at level 3, at the same time per move. */
-  const COURSE_MS = { 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 600, check: 1000, look: [20000, 15000, 13000] } };
+   * the rules) this scored about 75% at level 3, at the same time per move. Level 2 (the coach's first arrow) has a short
+   * second look too: without it, it showed moves that the longer look then refused (195 games, 16 of 20 shown mistakes). */
+  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 600, check: 1000, look: [20000, 15000, 13000] } };
   /* M34, the quiet move when two calculate about equal (tools/quiet_study.js, 71,798 games of Adam against itself):
    * toward the centre, a piece nearer to his king; both castled kingside: a piece nearer to my king; castled on
    * opposite sides: a protected square. Each hint is worth this many centipawns, so it only ever breaks a tie. */
   const HINT = 5;
+  const WASTE = 40;                      // O8: how much (centipawns) another opening move may cost when the chosen piece would be chased straight back
 
   /* M187 Noah's Ark trap, checked with legal moves: is m the c-pawn push that wins his bishop on b3 (b6)? */
   function noahsArk(fen, m) {
@@ -94,6 +96,32 @@
 
   /* ---------- calculation (step 6): to a quiet position, then judge ---------- */
   const mvv = m => (m.cap ? VAL[m.cap] * 10 : 0) + (m.promo ? 800 : 0);
+  /* O8, no wasted move: after the quiet piece move m, can he hit the piece with a safe quiet move of a cheaper man so
+   * that it has to go back at once? (Bd3, then ...c4 and Be2.) Returns [his move, the squares it has left], or null. */
+  function chasedBack(fen, m) {
+    const Chess = ChessLib(), g = new Chess(fen), me = g.turn();
+    if (!'nbrq'.includes(m.piece) || m.captured || !g.move({ from: m.from, to: m.to }) || g.in_check()) return null;
+    const mine = VAL[m.piece], pass = x => { const f = x.fen().split(' '); f[1] = me; f[3] = '-'; return f.join(' '); };
+    for (const r of g.moves({ verbose: true })) {
+      if (r.captured || r.promotion || VAL[r.piece] >= mine - 20 || r.piece === 'k') continue;
+      // ...h6 or ...a6 costs him a move too and loosens his own side (Stockfish: no loss for me), so only a step that helps him counts
+      if (r.piece === 'p' && 'ah'.includes(r.to[0])) continue;
+      const quiet = !r.san.includes('+');
+      g.move(r);
+      const b = fromChess(g), at = sqIdx(m.to), hit = attacksFrom(b, sqIdx(r.to)).includes(at);
+      let out = null;
+      if (hit && quiet && see(b, sqIdx(r.to), me) <= 0) {                // his man is safe there
+        const mv = new Chess(pass(g)).moves({ square: m.to, verbose: true });
+        const safe = mv.filter(q => see(make(b, { f: at, t: sqIdx(q.to) }), sqIdx(q.to), opp(me)) <= 0);
+        // a capture, a check or a safe step forward is no retreat
+        if (!safe.some(q => q.captured || q.san.includes('+') || relRank(sqIdx(q.to), me) > relRank(at, me))) out = [r.san, safe.map(q => q.to)];
+      }
+      g.undo();
+      if (out) return out;
+    }
+    return null;
+  }
+
   function mateInOne(a, c) {                       // U059/U122: a mate in one for colour c, if there is one
     for (const m of legal(a, c)) { const b = make(a, m); if (inCheck(b, opp(c)) && !legal(b, opp(c)).length) return m; }
     return null;
@@ -699,7 +727,7 @@
     if (cands.some(c => c.kind === 'check')) critical.push('I can give check');
     if (cands.some(c => c.out === 'unsafe')) critical.push('there is a sacrifice to check');
     const think = critical.length >= 2 || critical.includes('there is a sacrifice to check');
-    if (course && !pick.mate && !between && !timeLow && level >= 3 && !(repC && pick === repC)) {
+    if (course && !pick.mate && !between && !timeLow && level >= 2 && !(repC && pick === repC)) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       const W = SEARCH.analyse(fen, { timeMs: split.look[opts.clock ? 2 : think ? 0 : 1], maxDepth: 64, minDepth: 4, gate: LOOK_GATE, history: histFens });
       const step = (s, t) => Math.max(Math.abs((s & 7) - (t & 7)), Math.abs((s >> 3) - (t >> 3))), hisK = kingSq(a, o), myK = kingSq(a, me);
@@ -764,6 +792,24 @@
         }
       }
     }
+    /* O8, no wasted move in the opening: the second look may have chosen a piece move that he answers with a pawn (or a
+     * cheaper piece), and the piece has to go back. Another sound move that is about as good is played instead. */
+    let wasteWhy = null;
+    if (phase.name === 'opening' && !pick.mate && !between && !freeTaken && !pick.m.captured && !pick.check && !book.get(pick.m.from + pick.m.to) && !(repC && pick === repC)) {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || ''), back = chasedBack(fen, pick.m);
+      // a piece that is attacked now has to move anyway
+      if (back && see(a, pick.x.f, o) <= 0) {
+        const val = c => { const q = lookV && lookV.get(id(c)); return q ? q.v : lookV ? null : (!sound || sound.has(id(c))) && c.out !== 'unsafe' ? c.calc : null; };
+        const mine = val(pick) ?? pick.calc;
+        const other = cands.filter(c => c !== pick && !c.stalemate && val(c) != null && val(c) >= mine - WASTE).sort((p, q) => val(q) - val(p)).find(c => !chasedBack(fen, c.m));
+        if (other) {
+          wasteWhy = `no wasted move: after ${pick.m.san} he plays ${back[0]} and the ${NAME[pick.m.piece]} has to move again, so ${other.m.san} (O8)`;
+          const v = val(other), q = lookV && lookV.get(id(other));
+          pick = other; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = v; if (q) pick.pv = q.pv;
+          second = null; lazyWhy = null;
+        }
+      }
+    }
     if (tie) {                                                 // the quiet moves about as good as the one played, for the student (M34)
       const pickId = pick.m.from + pick.m.to + (pick.m.promotion || ''), mine = tie.find(q => q.uci === pickId);
       const near = mine ? tie.filter(q => Math.abs(q.v - mine.v) <= TIE).sort((p, q) => (q === mine) - (p === mine) || q.v - p.v).slice(0, 4) : [];
@@ -808,6 +854,7 @@
     else if (second) reasons.unshift(second);
     if (tie && !ark && tie[0].hints.length) reasons.push(`about equal quiet moves (${tie.map(q => q.san).join(', ')}): ${pick.m.san} ${tie[0].hints[0]} (M34)`);
     if (lazyWhy) reasons.unshift(lazyWhy);
+    if (wasteWhy) reasons.unshift(wasteWhy);
     if (freeTaken) reasons.unshift(`free ${({ p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' })[freeTaken.m.captured]}: he cannot take back, so take it`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
