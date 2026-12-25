@@ -29,6 +29,27 @@ function features(g, m, mat) {
     for (const [dx, dy] of dirs[m.piece]) for (let i = 1; i < 8; i++) { const p = at(fx + dx * i, fy + dy * i); if (p === undefined) break; if (p) { if (p.color === c && p.type !== 'k') guarded = true; break; } if (m.piece === 'n' || m.piece === 'k') break; }
     if (guarded) out.push('the moved piece was a guard');
   }
+  // the user's course rules: targets and loose pieces, before and after the move
+  const count = (o) => { // pieces of colour o that can be won: no defender, or a cheaper attacker
+    const f = g.fen().split(' '); f[1] = o === 'w' ? 'b' : 'w'; f[3] = '-'; const h = new Chess(), t = new Set();
+    if (!h.load(f.join(' '))) return t;
+    for (const x of h.moves({ verbose: true })) { if (!x.captured || x.captured === 'k') continue; h.move(x); const back = h.moves({ verbose: true }).some(z => z.to === x.to); h.undo(); if (V[x.captured] > (back ? V[x.piece] : 0)) t.add(x.to); }
+    return t;
+  };
+  if (!g.in_check()) {
+    const them = c === 'w' ? 'b' : 'w', mineBefore = count(c), hisBefore = count(them);
+    if (mineBefore.size) out.push('I already had a piece that could be won');
+    if (hisBefore.size) out.push('he had a piece that could be won');
+    if (hisBefore.size && !hisBefore.has(m.to)) out.push('he had one and I did not take it');
+    g.move(m);
+    if (!g.in_check()) {
+      const mine = count(c), his = count(them);
+      if ([...mine].some(q => !mineBefore.has(q))) out.push('my move leaves a new piece that can be won');
+      else if (mine.size) out.push('my move ignores a piece that can be won'); else out.push('after my move nothing of mine can be won');
+      if (his.size > hisBefore.size) out.push('my move makes a new target');
+    }
+    g.undo();
+  }
   return out;
 }
 const n = {}, bad = {}; let t0 = Date.now();
