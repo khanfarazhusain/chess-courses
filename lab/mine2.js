@@ -67,7 +67,7 @@ for (const f of files.sort().filter((_, i) => i % 4 === part)) {
         const v = +mv[i][1], drop = (turn === 'w' ? 1 : -1) * (v - +mv[i + 1][1]);
         if (Math.abs(v) < 300 && (drop >= 100 || drop < 30)) {
           const q = g.moves({ square: u.slice(0, 2), verbose: true }).find(z => z.to === u.slice(2, 4));
-          if (q) { feat = features(g, q, turn === 'w' ? mat : -mat); for (const k of feat) { n[k] = (n[k] || 0) + 1; if (drop >= 100) bad[k] = (bad[k] || 0) + 1; } }
+          if (q) { feat = features(g, q, turn === 'w' ? mat : -mat); for (const k of feat.concat(feat.map(x => feat[1] + ' | ' + x))) { n[k] = (n[k] || 0) + 1; if (drop >= 100) bad[k] = (bad[k] || 0) + 1; } }
         }
       }
       const r = g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
