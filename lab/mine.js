@@ -19,10 +19,10 @@ function hits(fen, color) {
 function kind(g, uci) {
   const before = hits(g.fen(), g.turn()), m = g.move(U(uci));
   if (!m) return null;
+  if (g.in_check()) { g.undo(); return 'check'; }   // never flip the turn while a king is in check: it could be "captured"
   let k;
   const after = hits(g.fen(), m.color), fresh = [...after].filter(([t]) => !before.has(t));
-  if (g.in_check()) k = 'check';
-  else if (m.captured) k = 'capture';
+  if (m.captured) k = 'capture';
   else if (m.piece === 'p' && fresh.some(([, from]) => from === m.to)) k = 'pawn hits a piece';
   else if ('nb'.includes(m.piece) && [...after].filter(([, from]) => from === m.to).length >= 2) k = 'knight/bishop hits two';
   else if (fresh.some(([, from]) => from !== m.to)) k = 'line opens behind';
@@ -36,7 +36,7 @@ for (const f of files.sort().filter((_, i) => i % 4 === part)) {
     const a = line.split(' '); if (a.length < 4) continue;
     const first = +a[1], mv = a.slice(2).map(s => s.split(','));
     games++; positions += mv.length - first;
-    if (Date.now() - t0 > (+process.env.MINE_MIN || 30) * 60e3) continue;
+    if (Date.now() - t0 > (+process.env.MINE_MIN || 8) * 60e3) continue;
     const g = new Chess();
     for (let i = 0; i < mv.length - 1; i++) {
       if (i >= first) {

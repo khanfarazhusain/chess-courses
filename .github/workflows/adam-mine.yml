@@ -18,7 +18,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: out-*, path: /tmp/run1, run-id: 51791348460, github-token: '${{ github.token }}' }
       - run: |
-          for p in 0 1 2 3; do timeout 19000 node lab/mine.js /tmp/run1 $p > /tmp/mine$p.json & done; wait
+          for p in 0 1 2 3; do timeout 19000 node lab/mine.js /tmp/run1 $p > /tmp/mine$p.json & pids="$pids $!"; done; for i in $pids; do wait $i; done
           mkdir -p lab/results && cat /tmp/mine?.json > lab/results/mine.jsonl
       - run: |
           git config user.name "github-actions" && git config user.email "actions@users.noreply.github.com"
