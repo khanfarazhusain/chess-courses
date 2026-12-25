@@ -201,6 +201,8 @@ Change and Copy PGN. If the opponent is not downloaded yet, Start shows the down
 The engine always thinks in its own worker, so the screen never freezes. The game in progress is saved and comes back
 after closing the app.
 
+**My games** (`play/games.js`) has a **Download all … games (PGN)** button: one PGN file with every saved game of the open tab (All, vs Comp, Comp v Comp or Lichess).
+
 After a game (10 plies or more): +20 XP for a win, +10 for a draw, +5 for a loss. Games against an opponent with a real
 Elo setting and without takebacks change the Home ELO (Elo formula, K = 24). The last 100 results are kept in
 `localStorage['chesscourse.play.v1'].hist`. Hook for other features:
