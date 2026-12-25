@@ -31,7 +31,7 @@
   }
 
   /* ---------- Lichess: fetch finished games ---------- */
-  let note = '', busy = false;
+  let note = '', busy = false, making = false;
   async function fetchLichess(name) {
     if (busy) return; busy = true; note = 'Getting your games from Lichess…'; redraw();
     try {
@@ -58,6 +58,36 @@
     busy = false; redraw();
   }
 
+  /* ---------- download the saved games as one PGN file ---------- */
+  const inTab = () => list().filter(g => tabName === 'all' || g.src === tabName);
+  function pgnOf(g) {
+    const c = new Chess(), out = [], two = n => String(n).padStart(2, '0');
+    for (const u of g.moves) { const m = move(c, u); if (!m) break; if (m.color === 'w') out.push(Math.ceil((out.length + 1) / 3) + '.'); out.push(m.san); }
+    const d = new Date(g.t), dated = g.t > 864e5 && !isNaN(d), li = g.src === 'lichess', tags = [];
+    const tag = (k, v) => tags.push(`[${k} "${String(v).replace(/\s+/g, ' ').replace(/[\\"]/g, '\\$&')}"]`);
+    // a Lichess name is stored as "name (rating)": the rating gets its own tag
+    const side = n => { const m = li && /^(.*) \((\d+)\)$/.exec(n || ''); return m ? [m[1], m[2]] : [n || '?', '']; };
+    const [w, we] = side(g.white), [b, be] = side(g.black), res = g.result || '*';
+    tag('Event', li ? 'Lichess game' : g.src === 'cvc' ? 'Computer v computer' : 'Game against the computer');
+    tag('Site', li ? 'https://lichess.org/' + g.id.replace(/^li_/, '') : 'fhk chess trainer');
+    tag('Date', dated ? `${d.getFullYear()}.${two(d.getMonth() + 1)}.${two(d.getDate())}` : '????.??.??');
+    tag('Round', '-'); tag('White', w); tag('Black', b); tag('Result', res);
+    if (we) tag('WhiteElo', we); if (be) tag('BlackElo', be); if (g.why) tag('Termination', g.why);
+    const lines = ['']; out.concat(res).forEach(t => { const i = lines.length - 1; if (lines[i] && lines[i].length + t.length > 78) lines.push(t); else lines[i] += (lines[i] ? ' ' : '') + t; });
+    return tags.join('\n') + '\n\n' + lines.join('\n') + '\n';
+  }
+  async function downloadPgn() {
+    if (making) return; const L = inTab(), k = tabName; if (!L.length) return;
+    making = true; redraw();
+    try {
+      const out = [];
+      for (let i = 0; i < L.length; i++) { out.push(pgnOf(L[i])); if (i % 10 === 9) await new Promise(r => setTimeout(r)); }   // the screen stays alive with many games
+      const d = new Date(), day = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([out.join('\n')], { type: 'application/x-chess-pgn' }));
+      a.download = `my-games-${k}-${day}.pgn`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } finally { making = false; redraw(); }
+  }
+
   /* ---------- the two sections on the Play page ---------- */
   let tabName = 'all', shown = 20;
   const redraw = () => { if (window.Play) Play.redraw(); };
@@ -66,17 +96,18 @@
   // one row per game; a tap opens it in Adam's analysis
   const row = g => `<a class="grow" href="#study/analyze/${encodeURIComponent(g.id)}"><b>${E(g.result === '*' ? '…' : g.result === '1/2-1/2' ? '½-½' : g.result)}</b><span>${E(short(g.white))} – ${E(short(g.black))}<small>${Math.ceil(g.moves.length / 2)} moves · ${day(g.t)}</small></span><em>🔍</em></a>`;
   function html() {
-    const A = list().filter(g => tabName === 'all' || g.src === tabName);
+    const A = inTab();
     let name = ''; try { name = localStorage.getItem('lichess_name') || ''; } catch (e) { /* none */ }
     const get = tabName !== 'lichess' ? '' : `<div class="prow"><input data-gname aria-label="Lichess username" placeholder="Lichess username" value="${E(name)}" autocomplete="off"><button class="btn main" data-games="fetch" ${busy ? 'disabled' : ''}>⬇ Get games</button></div>${note ? `<p class="small">${E(note)}</p>` : ''}`;
     return `<div class="seg gtabs">${[['all', 'All'], ['engine', 'vs Comp'], ['cvc', 'Comp v Comp'], ['lichess', 'Lichess']].map(([k, t]) => `<button class="${tabName === k ? 'on' : ''}" data-games="tab" data-k="${k}">${t}</button>`).join('')}</div>
-      ${get}<section class="card glist">${A.length ? A.slice(0, shown).map(row).join('') : `<p class="muted small">${tabName === 'lichess' ? 'Type your Lichess username and press Get games.' : 'No games here yet. Every game you play is saved.'}</p>`}${A.length > shown ? `<button class="btn ghost wide" data-games="more">Show more (${A.length - shown})</button>` : ''}</section>`;
+      ${get}${A.length ? `<div class="prow"><button class="btn ghost" data-games="pgn" ${making ? 'disabled' : ''}>${making ? 'Making the file…' : `⬇ Download ${A.length === 1 ? '1 game' : `all ${A.length} games`} (PGN)`}</button></div>` : ''}<section class="card glist">${A.length ? A.slice(0, shown).map(row).join('') : `<p class="muted small">${tabName === 'lichess' ? 'Type your Lichess username and press Get games.' : 'No games here yet. Every game you play is saved.'}</p>`}${A.length > shown ? `<button class="btn ghost wide" data-games="more">Show more (${A.length - shown})</button>` : ''}</section>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-games]'); if (!b) return;
     const a = b.dataset.games, k = b.dataset.k;
     if (a === 'tab') { tabName = k; shown = 20; }
     else if (a === 'more') shown += 30;
+    else if (a === 'pgn') return void downloadPgn();
     else if (a === 'fetch') return void fetchLichess(document.querySelector('[data-gname]').value.trim());
     redraw();
   });
