@@ -35,7 +35,7 @@
     { id: 'last', t: 'The last look', q: 'I like a move. What do I check before I let go?', icon: '🛑', ch: 'safe', at: 'stop', first: ['stop'], rules: ['M1', 'M6'],
       say: [['Where real games are lost', ['These boards come from 195 real games. Two of three big mistakes there have one of four reasons.', '1. I did not see what he attacks. 2. My piece went to a square where he wins it. 3. He had a quiet answer that hits two things. 4. I missed a check or a capture of mine.']],
         ['Four questions, always the same', ['1. What does his last move attack? 2. Who can take on my new square? 3. Which pawn step or quiet move of his hits two of my men? 4. Did I look at all my own checks and captures?']],
-        ['A free pawn is a question', ['Before I take it I look at his checks. In one of these games White was winning and took a pawn. Black gave a knight check, and it was mate a few moves later.', 'No good check for him: then I take.']],
+        ['A free pawn is a question', ['Before I take it I look at his checks. In one of these games White was winning and took a pawn. Black gave a knight check, and it was mate a few moves later.', 'No good check for him: then I take.', 'My queen wants the pawn on b2 or b7 in the opening? Then I also ask: what does she guard now, who hits her next, and how does she get home?']],
         ['When I am winning', ['One mistake in five was made in a won position. When I am ahead, the safe move is enough. The last look counts double here.']]] },
   ];
   const DRILLS = [
