@@ -45,6 +45,10 @@
    * toward the centre, a piece nearer to his king; both castled kingside: a piece nearer to my king; castled on
    * opposite sides: a protected square. Each hint is worth this many centipawns, so it only ever breaks a tie. */
   const HINT = 5;
+  // M154, the poisoned pawn: how long a pawn grab by the queen in the opening is checked (fast level, the others), how much
+  // better another move must be (centipawns), and how much less that is when my queen would be chased around, or when his
+  // knight answers with a jump at c7/c2 and I have won nothing clear
+  const POISON_MS = [8000, 12000], POISON = 20, HUNTED = 20, FORKED = 120;
   const WASTE = 40;                      // O8: how much (centipawns) another opening move may cost when the chosen piece would be chased straight back
 
   /* M187 Noah's Ark trap, checked with legal moves: is m the c-pawn push that wins his bishop on b3 (b6)? */
@@ -763,6 +767,32 @@
         pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = top.v; pick.pv = top.pv;
       }
     }
+    /* M154, the poisoned pawn: in the opening my queen wants to take a pawn far from home. The pawn is free, but the
+     * queen may be shut in, or he develops with threats while she runs. The grab is calculated once more, longer, against
+     * the best other moves, and has to be better by itself: "free" is no reason any more. */
+    let poison = null;
+    if (course && phase.name === 'opening' && !pick.mate && !between && !timeLow && level >= 2 && lookV && !(repC && pick === repC) && pick.m.piece === 'q' && pick.m.captured === 'p') {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || ''), grab = pick;
+      const seen = c => { const q = lookV.get(id(c)); return q ? q.v : c.calc - 1000; };          // moves the second look did not finish come last
+      const rest = cands.filter(c => c !== grab && !c.stalemate && c.out !== 'unsafe').sort((p, q) => seen(q) - seen(p)).slice(0, 4);
+      // ...Qxb2, Nb5: the queen has left the c7 square alone, and the knight wants to fork king and rook there
+      const c7 = sqIdx(me === 'w' ? 'c2' : 'c7'), home = kingSq(a, me) === sqIdx(me === 'w' ? 'e1' : 'e8');
+      const jumps = pv => { const u = pv && pv[1]; if (!u || !home) return false; const f = sqIdx(u.slice(0, 2)), t = sqIdx(u.slice(2, 4)); return !!a[f] && a[f].t === 'n' && attacksFrom(make(a, { f, t }), t).includes(c7); };
+      // from level 3 on the second look is long enough for the rest (606 positions: no gain), so only this fork is checked again
+      if (rest.length && (level < 3 || jumps((lookV.get(id(grab)) || {}).pv))) {
+        const W = SEARCH.analyse(fen, { timeMs: level >= 3 ? POISON_MS[1] : POISON_MS[0], maxDepth: 64, minDepth: 6, gate: 1500, history: histFens, only: [grab, ...rest].map(id) });
+        const val = c => { const q = W.moves.find(m => m.uci === id(c) && m.exact); return q ? q : null; };
+        const mine = val(grab), other = rest.filter(val).sort((p, q) => val(q).v - val(p).v)[0];
+        let runs = 0, at = grab.m.to;                                    // how often does she have to move again in the main line?
+        if (mine) mine.pv.slice(1, 10).forEach((u, k) => { if (k % 2 && u.slice(0, 2) === at) { runs++; at = u.slice(2, 4); } });
+        const fork = !!mine && jumps(mine.pv) && mine.v < 30;
+        if (mine && other && val(other).v >= mine.v + POISON - (fork ? FORKED : runs >= 2 ? HUNTED : 0) && (fork || level < 3)) {
+          poison = `the pawn on ${grab.m.to} is poisoned: ${fork ? `after ${grab.m.san} his knight jumps at ${me === 'w' ? 'c2' : 'c7'} and wants to fork king and rook` : 'my queen goes too far from home'}, so ${other.m.san} instead of ${grab.m.san} (M154)`;
+          pick = other; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = val(other).v; pick.pv = val(other).pv;
+          freeTaken = null; second = null;
+        }
+      }
+    }
     /* M187 Noah's Ark: my c-pawn hits his queen and, whatever he answers, the next push leaves his b3/b6 bishop no square */
     /* M189: no attacking move that wins anything? Then wake up my least active piece.
      * Activity = the squares the piece controls in his half, his men it attacks counting double. */
@@ -855,6 +885,7 @@
     if (tie && !ark && tie[0].hints.length) reasons.push(`about equal quiet moves (${tie.map(q => q.san).join(', ')}): ${pick.m.san} ${tie[0].hints[0]} (M34)`);
     if (lazyWhy) reasons.unshift(lazyWhy);
     if (wasteWhy) reasons.unshift(wasteWhy);
+    if (poison) reasons.unshift(poison);
     if (freeTaken) reasons.unshift(`free ${({ p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' })[freeTaken.m.captured]}: he cannot take back, so take it`);
     if (!reasons.length) reasons.push('the safest move: nothing better was found and nothing is lost (U136 safe move)');
 
