@@ -83,6 +83,21 @@ static int bd[64], stm, castle, ep, half_, ksq[2], sp;
 static u32 h1_, h2_;
 static Undo st[2048];
 
+/* ---------- the learned judgement ----------
+ * A small network (lab name: 768 -> NETH x 2 -> 8), taught by Adam's own games with Stockfish as the judge of every
+ * position. Its numbers come from ../adam-net.js (loadNet); without them evalWhite() below judges alone. The first layer is
+ * kept up to date move by move: dirty[i] says which pieces changed with move i, acc[i] is filled only when it is asked for. */
+#ifndef NETH
+#define NETH 256
+#endif
+static short netFW[768][NETH] __attribute__((aligned(64))), netFB[NETH] __attribute__((aligned(64))), netOW[8][2 * NETH] __attribute__((aligned(64)));
+static int netOB[8], useNet;
+typedef struct { signed char n, cross; unsigned char p[4], s[4]; signed char add[4]; } Dirty;
+static Dirty dirty[2050];
+static short acc[2050][2][NETH] __attribute__((aligned(64)));
+static unsigned char accOk[2050][2];
+#define DIRTY(pc, sq, a) { int k_ = D->n++; D->p[k_] = (pc); D->s[k_] = (sq); D->add[k_] = (a); }
+
 static void flip(int p, int s) {                                              /* put or take piece p on square s */
   int c = colourOf(p), t = p & 7; u64 b = BIT(s);
   occ[c] ^= b;
@@ -175,6 +190,7 @@ static void make(int m) {
   int cap = bd[t], capSq = t;
   if (fl == 2) { capSq = t + (c ? 8 : -8); cap = bd[capSq]; }
   st[sp++] = (Undo){m, cap, capSq, castle, ep, half_, h1_, h2_};
+  Dirty *D = &dirty[sp]; D->n = 0; D->cross = (p & 7) == K && ((f ^ t) & 4) ? 1 + c : 0; accOk[sp][0] = accOk[sp][1] = 0;
   u32 a = h1_, b = h2_;
   a ^= ZC1[castle]; b ^= ZC2[castle];
   if (ep >= 0) { a ^= ZE1[ep & 7]; b ^= ZE2[ep & 7]; }
@@ -182,10 +198,11 @@ static void make(int m) {
   bd[f] = 0; a ^= ZP1[p * 64 + f]; b ^= ZP2[p * 64 + f];
   int np = pr ? (pr | (c ? BLACK : 0)) : p;
   flip(p, f); flip(np, t);
+  DIRTY(p, f, 0) DIRTY(np, t, 1) if (cap) DIRTY(cap, capSq, 0)
   bd[t] = np; a ^= ZP1[np * 64 + t]; b ^= ZP2[np * 64 + t];
   if (fl == 3) {
     int rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1, rp = bd[rf];
-    flip(rp, rf); flip(rp, rt);
+    flip(rp, rf); flip(rp, rt); DIRTY(rp, rf, 0) DIRTY(rp, rt, 1)
     bd[rf] = 0; bd[rt] = rp; a ^= ZP1[rp * 64 + rf] ^ ZP1[rp * 64 + rt]; b ^= ZP2[rp * 64 + rf] ^ ZP2[rp * 64 + rt];
   }
   if ((p & 7) == K) ksq[c] = t;
@@ -213,6 +230,7 @@ static void unmake(void) {
 }
 static void makeNull(void) {
   st[sp++] = (Undo){0, 0, 0, castle, ep, half_, h1_, h2_};
+  dirty[sp].n = dirty[sp].cross = 0; accOk[sp][0] = accOk[sp][1] = 0;
   u32 a = h1_, b = h2_;
   if (ep >= 0) { a ^= ZE1[ep & 7]; b ^= ZE2[ep & 7]; }
   a ^= ZS1; b ^= ZS2; h1_ = a; h2_ = b;
@@ -392,8 +410,52 @@ static int evalWhite(void) {
   }
   return v;
 }
+static inline int feat(int c, int x, int p, int s) { return ((colourOf(p) ^ c) * 6 + (p & 7) - 1) * 64 + (s ^ x); }
+static void refresh(int c) {                                                   /* my first layer for the position at sp */
+  int x = (c ? 56 : 0) ^ ((ksq[c] & 7) > 3 ? 7 : 0), i = sp;
+  short *restrict a = acc[sp][c];
+  while (i > 0 && !accOk[i][c] && dirty[i].cross != 1 + c && sp - i < 8) i--;
+  if (accOk[i][c]) {
+    const short *restrict b = acc[i][c];
+    for (int j = 0; j < NETH; j++) a[j] = b[j];
+    for (i++; i <= sp; i++) for (int k = 0; k < dirty[i].n; k++) {
+      const short *restrict w = netFW[feat(c, x, dirty[i].p[k], dirty[i].s[k])];
+      if (dirty[i].add[k]) for (int j = 0; j < NETH; j++) a[j] += w[j]; else for (int j = 0; j < NETH; j++) a[j] -= w[j];
+    }
+  } else {
+    for (int j = 0; j < NETH; j++) a[j] = netFB[j];
+    for (u64 o = occ[0] | occ[1]; o; o &= o - 1) { int s = LSB(o); const short *restrict w = netFW[feat(c, x, bd[s], s)]; for (int j = 0; j < NETH; j++) a[j] += w[j]; }
+  }
+  accOk[sp][c] = 1;
+}
+#ifdef __wasm_simd128__
+#include <wasm_simd128.h>
+static int half(const short *a, const short *w) {
+  v128_t z = wasm_i16x8_const_splat(0), q = wasm_i16x8_const_splat(255), t = wasm_i32x4_const_splat(0);
+  for (int j = 0; j < NETH; j += 8) { v128_t v = wasm_i16x8_min(wasm_i16x8_max(wasm_v128_load(a + j), z), q); t = wasm_i32x4_add(t, wasm_i32x4_dot_i16x8(wasm_i16x8_mul(v, wasm_v128_load(w + j)), v)); }
+  return wasm_i32x4_extract_lane(t, 0) + wasm_i32x4_extract_lane(t, 1) + wasm_i32x4_extract_lane(t, 2) + wasm_i32x4_extract_lane(t, 3);
+}
+#else
+static int half(const short *a, const short *w) {
+  int t = 0;
+  for (int j = 0; j < NETH; j++) { short v = a[j] < 0 ? 0 : a[j] > 255 ? 255 : a[j], u = (short)(v * w[j]); t += (int)u * v; }
+  return t;
+}
+#endif
+static int evalNet(void) {                                                     /* for the side to move, in centipawns */
+  for (int c = 0; c < 2; c++) if (!accOk[sp][c]) refresh(c);
+  int b = (POP(occ[0] | occ[1]) - 1) / 4;
+  long long t = half(acc[sp][stm], netOW[b]) + (long long)half(acc[sp][stm ^ 1], netOW[b] + NETH);
+  return (int)((t / 255 + netOB[b]) * 272 / (255 * 64));
+}
 static int evaluate(void) {
   initEval();
+  if (useNet) {
+    u64 all = occ[0] | occ[1], pw = pawnBB[0] | pawnBB[1];
+    if (POP(all) > 6) return imax(-9000, imin(9000, evalNet()));
+    if (occ[0] != kingBB[0] && occ[1] != kingBB[1] && pw) return imax(-9000, imin(9000, evalNet()));
+    /* few men, or no pawns left: the exact knowledge of evalWhite (mating a bare king, known draws) */
+  }
   int v = evalWhite();
   return stm ? -v : v;
 }
@@ -724,7 +786,19 @@ static void setup(void) {
   for (int s = 0; s < 64; s++) if ((bd[s] & 7) == K) ksq[colourOf(bd[s])] = s;
   for (int c = 0; c < 2; c++) occ[c] = pawnBB[c] = knightBB[c] = kingBB[c] = rqBB[c] = bqBB[c] = 0;
   for (int s = 0; s < 64; s++) if (bd[s]) flip(bd[s], s);
-  rehash();
+  rehash(); accOk[0][0] = accOk[0][1] = 0; dirty[0].n = dirty[0].cross = 0;
+}
+/* the network's numbers: JavaScript writes them (int16) into netInput(), then calls loadNet() */
+static short netIn[769 * NETH + 16 * NETH + 16];
+EXPORT(netInput) short *netInput(void) { return netIn; }
+EXPORT(loadNet) int loadNet(int on) {
+  const short *q = netIn;
+  if (on) {
+    __builtin_memcpy(netFW, q, sizeof netFW); q += 768 * NETH; __builtin_memcpy(netFB, q, sizeof netFB); q += NETH;
+    __builtin_memcpy(netOW, q, sizeof netOW); q += 16 * NETH;
+    for (int i = 0; i < 8; i++) netOB[i] = (int)((q[2 * i] & 0xffff) | ((u32)(q[2 * i + 1] & 0xffff) << 16));
+  }
+  useNet = on; return (int)sizeof netIn;
 }
 EXPORT(evalpos) int evalpos(void) { init(); setup(); return evaluate(); }
 EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxDepth, int minDepth) {
