@@ -14,8 +14,8 @@ if (!isMainThread && OPP.is(workerData.dir)) {                      // another e
   const move = OPP.open(workerData.dir);
   parentPort.on('message', async q => { const t = Date.now(); parentPort.postMessage({ u: await move(q), ms: Date.now() - t }); });
 } else if (!isMainThread && workerData.dir.includes('search:')) {   // Adam's calculation alone, without the course's rules: search:<dir>
-  const S = require(path.resolve(workerData.dir.split('search:')[1], 'adam-search.js')), ms = (+process.env.SEARCH_MS || 8000) * (+process.env.TSCALE || 1);
-  parentPort.on('message', ({ fen, opts }) => { const t = Date.now(), mine = +process.env.MINE || 0, r = mine ? S.analyseCourse(fen, { timeMs: 2000, maxMine: mine, history: opts.fens }) : S.analyse(fen, { timeMs: ms, minDepth: 4, gate: 0, history: opts.fens }); /* MINE=2: only the course lines, as a student calculates */ parentPort.postMessage({ u: r.best, ms: Date.now() - t, calc: r.value }); });
+  const S = require(path.resolve(workerData.dir.split('search:')[1], 'adam-search.js')), ms = 8000 * (+process.env.TSCALE || 1);
+  parentPort.on('message', ({ fen, opts }) => { const t = Date.now(), r = S.analyse(fen, { timeMs: ms, minDepth: 4, gate: 0, history: opts.fens }); parentPort.postMessage({ u: r.best, ms: Date.now() - t, calc: r.value }); });
 } else if (!isMainThread) {                                         // one Adam
   global.window = global; require(CHESS);
   const Adam = require(path.join(workerData.dir, 'adam.js'));

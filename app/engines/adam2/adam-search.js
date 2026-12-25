@@ -753,21 +753,9 @@
       if (text) {
         const bytes = Uint8Array.from(text, ch => ch.charCodeAt(0));
         fast = new WebAssembly.Instance(new WebAssembly.Module(bytes), { env: { now: () => Date.now() } }).exports;
-        loadNet(fast);
       }
     } catch (e) { fast = null; }
     return fast;
-  }
-  /* the learned judgement (adam-net.js): base64 of int16 numbers. Without the file the weights of eval-weights.h judge. */
-  function loadNet(W) {
-    let net = root.ADAM_NET || null;
-    if (!net && typeof require === 'function') { try { net = require('./adam-net.js').ADAM_NET || root.ADAM_NET; } catch (e) { net = null; } }
-    if (!net) return;
-    const text = typeof atob === 'function' ? atob(net) : Buffer.from(net, 'base64').toString('binary'), size = W.loadNet(0);
-    if (text.length !== size) return;
-    const to = new Uint8Array(W.memory.buffer, W.netInput(), size);
-    for (let i = 0; i < size; i++) to[i] = text.charCodeAt(i);
-    W.loadNet(1);
   }
   function putPos(W, pos) {
     const input = new Int32Array(W.memory.buffer, W.input(), 1400);
