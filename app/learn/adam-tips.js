@@ -1,7 +1,7 @@
 /* Learn like Adam: shortcuts for every lesson, and the plan for more speed (AdamMore.tips).
    LESSONS = { lesson id: [shortcuts] }, GAMES = the shortcuts for the lessons with whole games, HABITS = [[name, text]] for the page "Speed plan", WEEK = [[time, what to do]] */
 (function (root) {
-  const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-words.js') : root.AdamMore;
+  const node = typeof module !== 'undefined' && module.exports, X = node ? require('./adam-games.js') : root.AdamMore;
   const LESSONS = {
     b1: ['Say six words on every move: Guard, Strike, Read, Aim, Improve, Move.', 'Quiet board, no contact? Guard and Strike take two seconds each. Use the time for Improve.', 'Pieces hit each other? Guard and Strike get nearly all the time.'],
     b2: ['Ask one question first: is anything of mine or his hanging? Rules come only after a no.', 'A forced win ends the search. I check it once more and play it.'],

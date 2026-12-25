@@ -43,6 +43,12 @@ B13_PTS = [
           "- Knights before bishops is the usual order.",
           "- But a bishop that pins a knight to the queen or king can go out first.",
           "- The pinned knight cannot help in the centre while the pin lasts."),
+    # in course/B13.json this point also has a board and the id B13.p20
+    lines("Do not waste a move: can he chase my piece straight back?",
+          "- Before a piece goes out, ask: which pawn of his can hit this square with one step?",
+          "- If it must go back home, I made two moves and he made one good move.",
+          "- Choose a square where no pawn can hit it, or bring out another piece first.",
+          "- A step back is fine only when I can say what I got for it."),
 ]
 B13_WALK = [
     slide('A check that wins nothing: 3.Bb5+ is blocked by c6, and the bishop must move again.',

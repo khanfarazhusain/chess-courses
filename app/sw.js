@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v361';
+const C = 'chess-course-v362';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -12,7 +12,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
   'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json',
   // Learn like Adam: the course, its positions, the 100 rules with their boards and the model games
-  'learn/adam-gen.js', 'learn/adam-basics.js', 'learn/adam-more.js', 'learn/adam-deep.js', 'learn/adam-plans.js', 'learn/adam-extra.js', 'learn/adam-round.js', 'learn/adam-skill.js', 'learn/adam-words.js', 'learn/adam-tips.js', 'learn/adam-live.js', 'learn/adam-course.js', 'learn/adam-course.css', 'learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json', 'learn/adam/quiet.json', 'learn/adam/more.json', 'learn/adam/spots.json',
+  'learn/adam-gen.js', 'learn/adam-basics.js', 'learn/adam-more.js', 'learn/adam-deep.js', 'learn/adam-plans.js', 'learn/adam-extra.js', 'learn/adam-round.js', 'learn/adam-skill.js', 'learn/adam-words.js', 'learn/adam-games.js', 'learn/adam-tips.js', 'learn/adam-live.js', 'learn/adam-course.js', 'learn/adam-course.css', 'learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json', 'learn/adam/quiet.json', 'learn/adam/more.json', 'learn/adam/spots.json',
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',
   // Adam, the built-in rule-based engine and coach (no download)
   'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-search-wasm.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',
