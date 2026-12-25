@@ -33,7 +33,11 @@
   const GATE = 50;
   // M158/M189: how much better (centipawns) another move must be in the second look before it is played instead
   const LOOK = 5;
-  const LOOK_GATE = 40;                  // moves this close to the best get an exact value in the second look
+  const LOOK_GATE = 15;                  // moves this close to the best get an exact value in the second look
+  /* The last word: whatever the rules chose, a move that the second look finds more than this many centipawns worse than
+   * the best is not played. The rules choose among moves that are about equal, and explain them. Before this limit the
+   * rules cost Adam about 160 Elo in course mode and 320 in engine mode (1,200 games against its own calculation). */
+  const LAST_WORD = 12;
   const TIE = 15;                        // M34: quiet moves this close to the played one are shown as about equal
   const WAKE = 5;                        // M189: how much (centipawns) waking up the least active piece may cost
   /* Course mode, where the thinking time goes (ms per level): a short course calculation, a short safety check, and most
@@ -41,6 +45,8 @@
    * the rules) this scored about 75% at level 3, at the same time per move. Level 2 (the coach's first arrow) has a short
    * second look too: without it, it showed moves that the longer look then refused (195 games, 16 of 20 shown mistakes). */
   const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 600, check: 1000, look: [20000, 15000, 13000] } };
+  // the same for the engine method, from level 3 on
+  const ENGINE_MS = { 3: { calc: 150, check: 150, look: [2000, 1900, 1900] }, 4: { calc: 250, check: 250, look: [6000, 5500, 5500] }, 5: { calc: 500, check: 500, look: [15000, 14000, 14000] } };
   /* M34, the quiet move when two calculate about equal (tools/quiet_study.js, 71,798 games of Adam against itself):
    * toward the centre, a piece nearer to his king; both castled kingside: a piece nearer to my king; castled on
    * opposite sides: a protected square. Each hint is worth this many centipawns, so it only ever breaks a tie. */
@@ -367,10 +373,10 @@
     // two methods: the engine's deep search (default), or the course's own method exactly as the guide teaches it
     // (checks, captures, threats and one safe move; all his answers; my forcing moves only; to a quiet position)
     const course = opts.method === 'course';
-    const split = course ? COURSE_MS[level] || (level > 5 ? COURSE_MS[5] : null) : null, calcMs = split ? split.calc : lv.ms;
+    const TIMES = course ? COURSE_MS : ENGINE_MS, split = !course && opts.ms ? null : TIMES[level] || (level > 5 ? TIMES[5] : null), calcMs = split ? split.calc : lv.ms;
     const SA = course
       ? SEARCH.analyseCourse(fen, { timeMs: Math.round(calcMs * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci), quiet: quietKeys.map(c => c.m.from + c.m.to + (c.m.promotion || '')) })
-      : SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
+      : SEARCH.analyse(fen, { timeMs: Math.round(calcMs * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });
     const byUci = new Map(SA.moves.map(x => [x.uci, x]));
     const fromUci = u => ({ f: sqIdx(u.slice(0, 2)), t: sqIdx(u.slice(2, 4)), promo: u[4] || null });
     let bestSoFar = -INF;
@@ -711,7 +717,8 @@
      * longer against the chosen move; one that is clearly better (0.6 pawn) is played first. */
     let between = null;
     const lastUci = (opts.moves || [])[(opts.moves || []).length - 1];
-    if (lastUci && !pick.mate && !timeLow && level >= 3 && pick.m.captured && sqName(pick.x.t) === lastUci.slice(2, 4)) {
+    const takesBack = !!lastUci && !!pick.m.captured && sqName(pick.x.t) === lastUci.slice(2, 4);
+    if (!split && lastUci && !pick.mate && !timeLow && level >= 3 && pick.m.captured && sqName(pick.x.t) === lastUci.slice(2, 4)) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       const set = cands.filter(c => c === pick || ((c.kind === 'check' || c.kind === 'capture' || c.kind === 'threat') && c.out !== 'unsafe'));
       const W = SEARCH.analyse(fen, { timeMs: 3000, maxDepth: 64, minDepth: 5, gate: 1500, history: histFens, only: set.map(id) });
@@ -731,7 +738,7 @@
     if (cands.some(c => c.kind === 'check')) critical.push('I can give check');
     if (cands.some(c => c.out === 'unsafe')) critical.push('there is a sacrifice to check');
     const think = critical.length >= 2 || critical.includes('there is a sacrifice to check');
-    if (course && !pick.mate && !between && !timeLow && level >= 2 && !(repC && pick === repC)) {
+    if (split && !pick.mate && !between && !timeLow && level >= 2 && !(repC && pick === repC)) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       const W = SEARCH.analyse(fen, { timeMs: split.look[opts.clock ? 2 : think ? 0 : 1], maxDepth: 64, minDepth: 4, gate: LOOK_GATE, history: histFens });
       const step = (s, t) => Math.max(Math.abs((s & 7) - (t & 7)), Math.abs((s >> 3) - (t >> 3))), hisK = kingSq(a, o), myK = kingSq(a, me);
@@ -751,7 +758,7 @@
         const c = q.exact && cands.find(z => id(z) === q.uci);
         if (!c || c.check || c.m.captured || c.m.promotion || Math.abs(q.v) > 1000 || (a[c.x.f].t === 'k' && Math.abs(c.x.f - c.x.t) === 2)) continue;
         const hints = hintsOf(c); quiets.push({ uci: q.uci, san: c.m.san, v: q.v, hints: hints.filter(h => h[0] > 0).map(h => h[1]) });
-        q.v += HINT * hints.reduce((n, h) => n + h[0], 0);
+        q.raw = q.v; q.v += HINT * hints.reduce((n, h) => n + h[0], 0);
       }
       const exact = W.moves.filter(q => q.exact), top = exact.slice().sort((p, q) => q.v - p.v)[0];
       const mine = exact.find(q => q.uci === id(pick));
@@ -763,7 +770,8 @@
       look = { first: { uci: id(pick), san: pick.m.san, v: mine ? mine.v : null }, moves: exact.slice().sort((p, q) => q.v - p.v).slice(0, 4).map(tell) };   // for the student
       const proved = W.depth == null || W.depth >= 6;
       if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + (pick === freeTaken ? 40 : LOOK))) {
-        second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
+        if (takesBack && c.kind !== 'safe' && c.x.t !== pick.x.t && top.v >= (mine ? mine.v : top.v - 100) + 60) between = `before taking back (${pick.m.san}), ${c.m.san} is stronger: the in-between move (M25)`;
+        else second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
         pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = top.v; pick.pv = top.pv;
       }
     }
@@ -849,6 +857,17 @@
     if (!pick.mate) {
       const found = cands.filter(c => c.out !== 'unsafe' && (noahsArk(fen, c.m) || arkSetup(fen, c.m)) && c.calc >= pick.calc - 300 && !(lookV && lookV.get(c.m.from + c.m.to) && lookV.get(pick.m.from + pick.m.to) && lookV.get(c.m.from + c.m.to).v < lookV.get(pick.m.from + pick.m.to).v - 60))[0];
       if (found) { ark = `Noah's Ark trap (M187): ${found.m.san} closes the pawn net around his bishop`; pick = found; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
+    }
+
+    /* the last word (LAST_WORD, top of the file) */
+    if (lookV && !pick.mate && !poison && !(repC && pick === repC)) {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || ''), raw = q => (q.raw == null ? q.v : q.raw);
+      const top = [...lookV.values()].sort((p, q) => raw(q) - raw(p))[0], mine = lookV.get(id(pick)), c = top && cands.find(z => id(z) === top.uci);
+      if (c && c !== pick && (!mine || raw(mine) < raw(top) - LAST_WORD)) {
+        second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
+        pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = raw(top); pick.pv = top.pv;
+        ark = null; lazyWhy = null; wasteWhy = null; between = null; devNote = null; if (freeTaken !== pick) freeTaken = null;
+      }
     }
 
     for (const r of roomRules) ruleTrace[r.id] = { id: r.id, title: r.title, guide: r.guide, lessons: r.lessons, fired: pick.rules.find(q => q.id === r.id) || null };
