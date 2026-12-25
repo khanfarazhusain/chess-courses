@@ -2,6 +2,7 @@
 const END = p => p.ph === 'endgame';
 const has = (G, p, step, n) => G.scenes(p, { level: 'beginner' }).filter(s => s.s === step && s.v >= 1.4 && s.k !== 'play').length >= n;
 const six = (n, id, t, intro) => ({ id, part: 'steps', t, step: n, max: 2, want: 9, intro, fit: (p, G) => has(G, p, n - 1, 2) });
+const DEEP = require('./deep.json'), isDeep = (p, lo, hi) => DEEP.some(e => e.f === p.f && e.d >= lo && e.d <= hi);
 const deep = (G, p, d) => G.scenes(p, { level: 'beginner', depth: d }).filter(s => s.k === 'calc' && s.ask >= d * 2).length >= 2;
 /* his best answer must be clearly the best, or there is nothing to compare */
 const clear = (G, p, c) => { const v = G.answers(p, c).counted.map(x => x.v); return v.length > 2 && v[1] - v[0] >= 60 && Math.abs(v[0]) < 900 && G.answerScenes(p, c).length === 3; };
@@ -54,6 +55,22 @@ module.exports = [
   { id: 'k2', part: 'calc', t: 'Two moves deep', want: 7, kind: 'calc', depth: 2, intro: [['Two moves deep', ['My move, his best answer, my best move, his best answer.', 'After every move the board is new. Ask the same questions again: checks, captures, threats.']]], fit: (p, G) => deep(G, p, 2) },
   { id: 'k3', part: 'calc', t: 'Three moves deep', want: 7, kind: 'calc', depth: 3, intro: [['Three moves deep', ['Go on until nothing can be taken any more. Then stop and judge.', 'Most of the time one line is enough. Go deep only where captures and checks go on.']]], fit: (p, G) => deep(G, p, 3) },
   { id: 'k4', part: 'calc', t: 'In your head', want: 7, kind: 'calc', depth: 2, blind: true, intro: [['In your head', ['Now the pieces do not move. You see the position before the first move all the time.', 'Say every move to yourself: which square is empty now, which square is taken?', 'Tap from and to on the squares as they are in your head.']]], fit: (p, G) => deep(G, p, 2) },
+  // deeper than three moves: only boards whose replies Stockfish 17.1 has checked (deep.json); they pick after all other lessons (rank 1)
+  { id: 'k5', part: 'calc', t: 'Think deeper: the method', want: 6, kind: 'calc', depth: 3, rank: 1, intro: [
+    ['Why go deeper', ['Many mistakes cannot be seen one or two moves ahead. The damage comes later.', 'Going deeper is not looking at more moves. It is looking further along very few moves.']],
+    ['Step 1: take only a few moves', ['Choose two or three moves: a check, a capture, a threat or one safe move.', 'Every extra move costs you depth. Leave the rest.']],
+    ['Step 2: one line to the end', ['Take one move. Play his best answer, then your best move, again and again.', 'Do not jump to another move in the middle. Finish this line first.']],
+    ['Step 3: at every turn ask again', ['Can he give check? What can he take? What does he threaten? Then my turn: the same three questions.', 'Checks, captures and threats first: they leave the fewest answers, so you can see far.']],
+    ['Step 4: see the new board', ['After each move say it to yourself: this square is now empty, this piece now stands there.', 'A taken piece is gone. A line may have opened. Do not count the old board.']],
+    ['Step 5: stop only when it is quiet', ['Stop when there is no check, no capture and no big threat left.', 'Then count the pieces and say one word: winning, better, equal, worse or losing.']],
+    ['Step 6: compare and look once more', ['Put the words of your two or three moves side by side. Play the best word.', 'Before you touch the piece, look once more for his surprise on the first move.']]],
+    fit: p => isDeep(p, 3, 3) },
+  { id: 'k6', part: 'calc', t: 'Four moves deep', want: 5, kind: 'calc', depth: 4, rank: 1, intro: [
+    ['Four moves deep', ['Keep the same six steps. Go move by move and do not hurry.', 'If you lose the picture, go back to the start of the line and walk it again.']]],
+    fit: p => isDeep(p, 4, 4) },
+  { id: 'k7', part: 'calc', t: 'Five moves deep', want: 2, kind: 'calc', depth: 5, rank: 2, intro: [
+    ['Five moves deep', ['Only forcing lines go this far. Checks and captures show you the way.', 'Count at the end, not in the middle.']]],
+    fit: p => isDeep(p, 5, 5) },
   { id: 'q1', part: 'quiet', t: 'What is a quiet move?', kind: 'quiet', sets: ['mate', 'piece', 'push', 'zug', 'net'], ask: 'name', want: 10,
     intro: [['A quiet move', ['A check attacks the king. A capture takes something. A quiet move does neither of these.', 'It only puts a piece or a pawn on a better square. But the best quiet moves leave him without a good answer.']],
       ['Why we miss them', ['The eye goes to checks and captures, because something happens at once.', 'After a quiet move nothing happens yet. It happens on the next move, and then he cannot stop it.']],
