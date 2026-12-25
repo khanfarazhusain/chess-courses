@@ -12,7 +12,7 @@ const LESSONS = [
     ['O5', 'Keep the queen home at first', 'He attacks an early queen with small pieces and develops for free.', 'Bring the queen out late, unless it wins something or answers a real threat.'],
     ['O7', 'Few pawn moves', 'Pawn moves do not develop pieces. Pawns on the edge can wait.', 'Move a pawn to hold the centre or to free a bishop. Nothing else until you have castled.'],
     ['O9', 'No empty checks', 'A check that wins nothing often helps him: he blocks it and develops a piece.', 'Before a check ask: what do I have after he answers it?'],
-    ['O8', 'Threaten with development', 'A move that develops and attacks something wins time, because he must answer.', 'Prefer the developing move that also asks a question. Do not chase with a piece that will be chased back.']]],
+    ['O8', 'Threaten with development', 'A move that develops and attacks something wins time, because he must answer.', 'Prefer the developing move that also asks a question. Before a piece goes out: can a pawn of his chase it straight back? Then I choose another square.']]],
   ['Centre and king', 'opening', [
     ['O2', 'Keep the centre closed while your king is in it', 'Open lines in the middle lead straight to your king.', 'Castle first. Then open the centre.'],
     ['O13', 'Punish a king in the centre', 'When his king has not castled, every open line there is dangerous for him.', 'Open lines, attack quickly and stop him from castling.'],
