@@ -191,24 +191,9 @@
     return out;
   }
 
-  /* level 5, the last step: look three moves of my own ahead (the first two: every move; the third: checks,
-   * captures and threats), then captures until quiet, and count.
-   * Moves that count the same: first the better one after one move, then the one that leaves them the fewest good
-   * answers, then the one nearest the centre. One rule for every phase. */
+  /* level 5, the last step: look three moves of my own ahead, every move of both sides, then captures and checks until
+   * quiet, and count. It takes longer in busy positions; after 60 seconds the one-move look stands. */
   const captureValue = (pos, m) => pos.b[to(m)] & 7;
-  /* a capture, a check, or a threat to win something bigger next move */
-  function sharp(pos, m) {
-    if (takes(pos, m)) return true;
-    pos.make(m);
-    let x = pos.inCheck(pos.stm);
-    if (!x) {
-      pos.makeNull();
-      x = pos.legalMoves(false).some(q => takes(pos, q) && (pos.b[to(q)] & 7) > (pos.b[q & 63] & 7));
-      pos.unmakeNull();
-    }
-    pos.unmake();
-    return x;
-  }
   /* speed only, never changes a value: the answer that refuted an earlier line at this depth is tried first */
   const killer = [];
   const first = (list, m) => { const i = list.indexOf(m); if (i > 0) { list.splice(i, 1); list.unshift(m); } return list; };
@@ -227,12 +212,6 @@
     let all = pos.legalMoves(false);
     if (!all.length) return check ? -MATE + ply : 0;
     let best = -INF;
-    if (n === 1 && !check) {                              // my third move: only checks, captures and threats
-      best = quiet(pos, a, b, ply, [0, 0]);
-      if (best >= b) return best;
-      if (best > a) a = best;
-      all = all.filter(m => sharp(pos, m));
-    }
     all.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
     for (const m of all) {
       pos.make(m);
@@ -270,7 +249,7 @@
   }
 
   function tiePick(fen, chosen, opts = {}) {
-    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 30000);
+    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 60000);
     let top = [], best = -INF;
     try {
       for (const m of one.moves) {

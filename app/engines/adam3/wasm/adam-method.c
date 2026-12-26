@@ -56,34 +56,12 @@ static int quiet3(int alpha, int beta, int ply, int *checks) {
   }
   return best;
 }
-static int sharp3(int m) {
-  if (takes3(m)) return 1;
-  make(m);
-  int x = inCheck(stm);
-  if (!x) {
-    makeNull();
-    int ms[256], n = legalMoves(ms, 0);
-    for (int i = 0; i < n && !x; i++) x = takes3(ms[i]) && (bd[mvTo(ms[i])] & 7) > (bd[mvFrom(ms[i])] & 7);
-    unmakeNull();
-  }
-  unmake();
-  return x;
-}
 static void byCapture(int *ms, int n) { int key[256]; for (int i = 0; i < n; i++) key[i] = bd[mvTo(ms[i])] & 7; sortDown(ms, key, n); }
 static int deep3(int n, int a, int b, int ply) {
   if (n == 0) { int checks[2] = {1, 1}; return quiet3(a, b, ply, checks); }
   if (out3 || (!(++ticks & 63) && now() > end3)) { out3 = 1; return 0; }
   int check = inCheck(stm), all[256], cnt = legalMoves(all, 0), best = -INF;
   if (!cnt) return check ? -MATE + ply : 0;
-  if (n == 1 && !check) {
-    int none[2] = {0, 0};
-    best = quiet3(a, b, ply, none);
-    if (best >= b) return best;
-    if (best > a) a = best;
-    int k = 0;
-    for (int i = 0; i < cnt; i++) if (sharp3(all[i])) all[k++] = all[i];
-    cnt = k;
-  }
   byCapture(all, cnt);
   for (int i = 0; i < cnt; i++) {
     make(all[i]);
