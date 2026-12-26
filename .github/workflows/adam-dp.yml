@@ -1,0 +1,17 @@
+name: adam3 depth
+on:
+  push:
+    branches: [claude/project-thread-qioy1x]
+    paths: ['lab/dp/**']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [A, B]
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node lab/dp/dp.js app ${{ matrix.v }} ${{ matrix.shard }} 10
