@@ -408,7 +408,7 @@
         if (!late && !S.stop) {
           top = near.filter((m, k) => v3[k] === b3);
           const nearer = near.filter((m, k) => v3[k] >= b3 - NEARER).sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]).slice(0, 8);
-          if (nearer.length > 1) { const deeper = await stage(nearer, 4 + more); if (!late && !S.stop) top = deeper; }
+          if (false) { const deeper = []; if (!late && !S.stop) top = deeper; }
         }
         const two = m => got[order.indexOf(m)], first2 = Math.max(...top.map(two));     // still equal: better in the shorter look
         top = top.filter(m => two(m) === first2);
@@ -453,7 +453,7 @@
             const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - NEARER, 3 + more, end); if (w > b3) b3 = w; return w; });
             top = near.filter((q, i) => v3[i] === b3);
             const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER).sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]).slice(0, 8);
-            if (nearer.length > 1) top = stage(nearer, 4 + more, []);
+            
             const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
             top = top.filter(q => vals[order.indexOf(q)] === first2);
           }
