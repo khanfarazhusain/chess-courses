@@ -23,13 +23,17 @@
   E.sources.adam2 = 'https://github.com/khanfarazhusain/chess-courses/tree/main/app/engines/adam';
   E.licences.push(() => `<b>Adam 2.0</b>, this app's own rule-based engine and coach, built from this app's course lessons; part of this app (AGPL v3).`);
   /* How deep Adam 2.0 analyses (coach, game review, Puzzle Lab, Calculation Lab): 1-5, chosen by the user. */
-  /* Adam 3.0: the same rules, but it calculates only the way the course teaches (engines/adam3/). No level and no clock. */
+  /* Adam 3.0: the same rules, but it calculates only the way the course teaches (engines/adam3/). A level adds one step
+   * of the method; no clock. */
   E.register('adam3', {
     label: 'Adam 3.0 (course method only)', builtin: true, files: [],
     note: 'Built into the app. Calculates only by the course method, so you can repeat every step. Weaker than Adam 2.0.',
     move: (fen, o = {}) => { const { lane, ...opts } = o; return call({ type: 'think', fen, opts }, 'adam3' + (lane || '')); },
   });
+  const LKEY3 = 'chesscourse.adam3.level';
   E.adam3 = {
+    level: () => { let n = 5; try { n = +localStorage.getItem(LKEY3) || 5; } catch (e) { /* no storage */ } return Math.min(5, Math.max(1, n)); },
+    setLevel: n => { try { localStorage.setItem(LKEY3, String(n)); } catch (e) { /* storage full */ } },
     review: (moves, opts) => call({ type: 'review', moves, opts }, 'adam3check'),
     explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }, 'adam3check'),
   };

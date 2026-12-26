@@ -119,9 +119,9 @@
       <div class="anright">
       <section class="card">${msg ? `<p class="perr">${h(msg)}</p>` : ''}${verdictHTML()}</section>
       <section class="card">${reportHTML()}<div class="anlist anmoves">${movesHTML()}</div></section>
-      <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${ver === 'adam3' ? 'Adam 3.0' : 'Adam 2.0, level ' + level}</summary>
+      <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${ver === 'adam3' ? 'Adam 3.0, level ' + level : 'Adam 2.0, level ' + level}</summary>
         <textarea data-an-text rows="3" placeholder="Paste a PGN, moves (e4 e5 Nf3) or a FEN" aria-label="PGN or FEN"></textarea>
-        <div class="anrow"><select data-an-ver aria-label="Which Adam"><option value="adam2" ${ver === 'adam2' ? 'selected' : ''}>Adam 2.0</option><option value="adam3" ${ver === 'adam3' ? 'selected' : ''}>Adam 3.0</option></select><select data-an-level aria-label="Adam level">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select><button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
+        <div class="anrow"><select data-an-ver aria-label="Which Adam"><option value="adam2" ${ver === 'adam2' ? 'selected' : ''}>Adam 2.0</option><option value="adam3" ${ver === 'adam3' ? 'selected' : ''}>Adam 3.0</option></select><select data-an-level aria-label="Adam level">${(ver === 'adam3' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]).map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select><button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
     </div>`;
   }
   function paint() {

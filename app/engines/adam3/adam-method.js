@@ -6,6 +6,12 @@
  *   4 Judge by counting: pawn 1, knight and bishop 3, rook 5, queen 9, or mate.
  *   5 Second look: every move once more, the quiet ones too, calculated the same way.
  *   6 Moves that count the same are chosen by the course's rules (M34 and the rest, in adam2/adam.js).
+ * Levels (S.step, default 5), one more step of the method at each:
+ *   1 candidates and their sharpest reply (a capture or check, and my recapture)
+ *   2 every reply of theirs
+ *   3 checks and captures followed until quiet
+ *   4 second look
+ *   5 the quiet-move rules for moves that count about the same (M34)
  * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
 (function (root) {
   'use strict';
@@ -14,7 +20,7 @@
   const INF = 1e9, CHECKS = 2;                      // how many of my own checking moves a line may follow on each side
   const to = m => (m >> 6) & 63, promo = m => (m >> 12) & 7, flag = m => (m >> 15) & 3;
   const takes = (pos, m) => !!pos.b[to(m)] || flag(m) === 2 || !!promo(m);
-  let nodes = 0;
+  let nodes = 0, course = null;
 
   /* captures and checks until quiet, judged by counting; checks: [left for white, left for black] */
   function quiet(pos, alpha, beta, ply, checks) {
@@ -47,6 +53,17 @@
     return best;
   }
 
+  const step = () => S.step || 5;
+  const checked = (pos, m) => { pos.make(m); const x = pos.inCheck(pos.stm); pos.unmake(); return x; };
+  /* levels 1 and 2: after their reply I only take back on that square (or get out of check), then count */
+  function short(pos, to0) {
+    const c = pos.stm, inCheck = pos.inCheck(c), moves = pos.legalMoves(false);
+    if (!moves.length) return inCheck ? -MATE + 2 : 0;
+    let best = inCheck ? -INF : pos.material(c);
+    for (const m of moves) if (inCheck || (to0 >= 0 && to(m) === to0)) { pos.make(m); best = Math.max(best, -pos.material(pos.stm)); pos.unmake(); }
+    return best;
+  }
+
   /* my move m, then every answer of theirs, then quiet. Returns my value, their best answer and every answer. */
   function look(pos, m, history, all) {
     pos.make(m);
@@ -54,10 +71,13 @@
     const replies = [];
     if (pos.half >= 100 || history.has(pos.h1)) worst = 0;
     else {
-      const rs = pos.legalMoves(false);
-      for (const r of rs) {
+      const rs = pos.legalMoves(false), lv = step();
+      const sharp = lv === 1 ? rs.filter(r => takes(pos, r) || checked(pos, r)) : rs;
+      if (rs.length && !sharp.length) worst = -pos.material(pos.stm);       // level 1, nothing sharp to answer: count now
+      for (const r of sharp) {
+        const taken = takes(pos, r) ? to(r) : -1;
         pos.make(r);
-        const v = quiet(pos, -INF, all ? INF : worst, 2, [CHECKS, CHECKS]);
+        const v = lv < 3 ? short(pos, taken) : quiet(pos, -INF, all ? INF : worst, 2, [CHECKS, CHECKS]);
         pos.unmake();
         replies.push({ uci: uciOf(r), v, bound: !all && v >= worst });
         if (v < worst) { worst = v; reply = r; }
@@ -74,6 +94,10 @@
 
   /* step 5, the second look: every move (or the ones asked for), calculated the same way */
   function analyse(fen, opts = {}) {
+    if (step() < 4 && !opts.only) {                  // no second look below level 4: only the candidates
+      const c = course && course.fen === fen && course.step === step() ? course.res : analyseCourse(fen, opts);
+      return Object.assign({}, c, { moves: c.moves.filter(m => !m.notCandidate) });
+    }
     const pos = new Pos(fen), history = seen(opts.history), startMat = pos.material(pos.stm);
     nodes = 0;
     let roots = pos.legalMoves(true);
@@ -111,7 +135,9 @@
     const moves = kinds.map(x => res.has(x) ? Object.assign(entry(pos, x.m, res.get(x), startMat), { kind: x.kind })
       : { uci: uciOf(x.m), m: x.m, v: -INF, exact: false, notCandidate: true, kind: x.kind, pv: [uciOf(x.m)], leafMat: null, startMat, replies: [] })
       .sort((p, q) => q.v - p.v);
-    return { best: moves[0].uci, value: moves[0].v, depth: 3, nodes, ms: 0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
+    const out = { best: moves[0].uci, value: moves[0].v, depth: 3, nodes, ms: 0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
+    course = { fen, step: step(), res: out };
+    return out;
   }
 
   function replies(fen, opts = {}) {

@@ -57,7 +57,7 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 <select id="phase"><option value="">All phases</option><option>opening</option><option>middlegame</option><option>endgame</option></select>
 <select id="filter"></select>
 <select id="adamver" title="Which Adam calculates"><option value="adam2">Adam 2.0</option><option value="adam3">Adam 3.0 (course method only)</option></select>
-<select id="level" title="How deep Adam 2.0 analyses"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
+<select id="level" title="Level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
 <button id="test">▶ Test these puzzles</button> <b id="testout"></b>
 </div>
 <details id="addbox"><summary>➕ Add my own puzzle</summary>
@@ -202,13 +202,14 @@ function info(){
 }
 let testing=0,frames=[],fi=0,cur_m=null,asked=0;
 const LKEY='chesscourse.adam2.level';   // shared with the app's coach
-$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(LKEY)||5)));
-$('level').onchange=()=>localStorage.setItem(LKEY,$('level').value);
+const lkey=()=>$('adamver').value==='adam3'?'chesscourse.adam3.level':LKEY;
+const syncLv=()=>{$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(lkey())||5)))};
+$('level').onchange=()=>localStorage.setItem(lkey(),$('level').value);
 const VKEY='chesscourse.adamver';
 $('adamver').value=localStorage.getItem(VKEY)==='adam3'?'adam3':'adam2';
 const adamName=()=>$('adamver').value==='adam3'?'Adam 3.0':'Adam 2.0';
-$('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);$('level').disabled=$('adamver').value==='adam3';clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
-$('level').disabled=$('adamver').value==='adam3';
+$('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
+syncLv();
 const think=(fen,method,history)=>new Promise(res=>{const w=new Worker('../engines/'+$('adamver').value+'/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
