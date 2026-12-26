@@ -2,6 +2,18 @@
  * The board and the move generator are Adam 2.0's (included below). Build: ./build.sh */
 #include "../../adam2/wasm/adam-search.c"
 
+/* legality without playing the move when that is certain (speed only): not in check, not the king, not en passant and
+ * not on a line with my king, so it cannot be pinned */
+static int aligned3(int a, int b) { int x = (a & 7) - (b & 7), y = (a >> 3) - (b >> 3); return !x || !y || x == y || x == -y; }
+static inline int sure3(int m, int check, int k) { int f = mvFrom(m); return !check && k >= 0 && f != k && mvFlag(m) != 2 && !aligned3(k, f); }
+static int fast3(int *out, int all) {
+  int ms[256], c = stm, n = 0, cnt = gen(ms, 0, all), check = inCheck(c), k = ksq[c];
+  for (int i = 0; i < cnt; i++) {
+    if (sure3(ms[i], check, k)) { out[n++] = ms[i]; continue; }
+    make(ms[i]); if (!inCheck(c)) out[n++] = ms[i]; unmake();
+  }
+  return n;
+}
 static int lv5 = 1, out3, killer3[64];
 static double end3;
 static int depth4;
@@ -24,10 +36,14 @@ static int count3(int c) {
 }
 /* level 5: every square next to a king that the other side attacks counts 0.6 */
 static int ring3(int c) {
-  int n = 0, k = ksq[c];
+  int k = ksq[c], by = c ^ 1;
   if (k < 0) return 0;
-  for (int i = 0; i < KGn[k]; i++) n += attacked(KG[k][i], c ^ 1);
-  return n;
+  u64 ring = KGm[k], all = occ[0] | occ[1], seen = pawnAtt(by, pawnBB[by]);
+  for (u64 x = knightBB[by]; x; x &= x - 1) seen |= KNm[LSB(x)];
+  for (u64 x = kingBB[by]; x; x &= x - 1) seen |= KGm[LSB(x)];
+  for (u64 x = rqBB[by]; x && (ring & ~seen); x &= x - 1) seen |= rookAtt(LSB(x), all);
+  for (u64 x = bqBB[by]; x && (ring & ~seen); x &= x - 1) seen |= bishopAtt(LSB(x), all);
+  return __builtin_popcountll(ring & seen);
 }
 static int passed3(int i, int side) {
   int step = side ? -8 : 8;
@@ -64,14 +80,21 @@ static int quiet3(int alpha, int beta, int ply, int *checks) {
     if (best >= beta || ply > 16) return best;
     if (best > alpha) alpha = best;
   } else if (ply > 24) return count3(c);
-  int ms[256], f[256], key[256], n = legalMoves(ms, 0), k = 0;
-  if (!n) return check ? -MATE + ply : 0;
+  /* a move is tried for legality only when it is needed (speed only) */
+  int ms[256], f[256], key[256], n = gen(ms, 0, 0), k = 0, any = 0;
   for (int i = 0; i < n; i++) {
-    int m = ms[i], take = check || takes3(m);
+    int m = ms[i], take = check || takes3(m), maybe = 0;
     if (!take && lv5 && (bd[mvFrom(m)] & 7) == P && (mvTo(m) >> 3) == (c ? 1 : 6)) take = 1;
-    if (!take && checks[c] > 0) { make(m); take = inCheck(stm); unmake(); }
+    if (!take && checks[c] > 0) maybe = 1;
+    if (!take && !maybe) continue;
+    if (!maybe && sure3(m, check, ksq[c])) { any = 1; f[k] = m; key[k] = (bd[mvTo(m)] & 7) * 10 - (bd[mvFrom(m)] & 7) + (mvPromo(m) ? 50 : 0); k++; continue; }
+    make(m);
+    if (!inCheck(c)) { any = 1; if (maybe) take = inCheck(stm); } else take = 0;
+    unmake();
     if (take) { f[k] = m; key[k] = (bd[mvTo(m)] & 7) * 10 - (bd[mvFrom(m)] & 7) + (mvPromo(m) ? 50 : 0); k++; }
   }
+  for (int i = 0; i < n && !any; i++) { if (sure3(ms[i], check, ksq[c])) { any = 1; break; } make(ms[i]); any = !inCheck(c); unmake(); }
+  if (!any) return check ? -MATE + ply : 0;
   sortDown(f, key, k);
   for (int i = 0; i < k; i++) {
     int m = f[i], quietCheck = !check && !takes3(m) && !(lv5 && (bd[mvFrom(m)] & 7) == P);
@@ -91,7 +114,7 @@ static int sharp3(int m) {
   int x = inCheck(stm);
   if (!x) {
     makeNull();
-    int ms[256], n = legalMoves(ms, 0);
+    int ms[256], n = fast3(ms, 0);
     for (int i = 0; i < n && !x; i++) x = takes3(ms[i]) && (bd[mvTo(ms[i])] & 7) > (bd[mvFrom(ms[i])] & 7);
     unmakeNull();
   }
@@ -120,7 +143,7 @@ static int deep3(int n, int a, int b, int ply) {
 static int deepRaw(int n, int a, int b, int ply) {
   if (n == 0) { int checks[2] = {2, 2}; return quiet3(a, b, ply, checks); }
   if (out3 || (!(++ticks & 63) && now() > end3)) { out3 = 1; return 0; }
-  int check = inCheck(stm), all[256], cnt = legalMoves(all, 0), best = -INF;
+  int check = inCheck(stm), all[256], cnt = fast3(all, 0), best = -INF;
   if (!cnt) return check ? -MATE + ply : 0;
   if (n == 1 && depth4 && !check) {
     int none[2] = {0, 0};
@@ -134,7 +157,7 @@ static int deepRaw(int n, int a, int b, int ply) {
   byCapture(all, cnt);
   for (int i = 0; i < cnt; i++) {
     make(all[i]);
-    int worst = INF, beta = b, rs[256], nr = legalMoves(rs, 0);
+    int worst = INF, beta = b, rs[256], nr = fast3(rs, 0);
     if (!nr) worst = inCheck(stm) ? MATE - ply : 0;
     else {
       byCapture(rs, nr);
