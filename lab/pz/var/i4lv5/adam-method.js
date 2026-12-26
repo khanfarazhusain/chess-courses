@@ -15,7 +15,6 @@
  * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
 (function (root) {
   'use strict';
-  { const S0 = root.AdamSearch; if (S0) { S0.moveOnly = 0; S0.cloop = 0; } }
   const S = root.AdamSearch || require('../adam2/adam-search.js');
   const { Pos, MATE, seeMove, uciOf } = S;
   const INF = 1e9, CHECKS = 2, CHECKS5 = 3;                      // how many of my own checking moves a line may follow on each side
@@ -318,14 +317,6 @@
   /* after move m: the worst the other side can leave me, n more moves of mine ahead. Exact when it is at least floor */
   function worstOf(pos, m, floor, n, end) {
     pos.make(m);
-    const W = S.cloop && wasm();
-    if (W) {
-      putPos(W, pos);
-      const v = W.worstLine(n, floor, 3, Math.max(0, end - Date.now()), step() >= 5 ? 1 : 0);
-      pos.unmake();
-      if (v === -2147483648) throw deep;
-      return v;
-    }
     const rs = pos.legalMoves(false);
     let worst = INF;
     if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;

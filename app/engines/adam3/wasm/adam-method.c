@@ -115,6 +115,27 @@ static void sortDown(int *ms, int *key, int n) {                               /
     ms[j + 1] = m; key[j + 1] = k;
   }
 }
+/* captures and promotions, then only the quiet moves that can give check */
+static int genChk(int *out) {
+  int c = stm, n = gen(out, 1, 0), k = ksq[c ^ 1];
+  u64 all = occ[0] | occ[1], empty = ~all;
+  u64 rl = rookAtt(k, all), bl = bishopAtt(k, all);
+  for (u64 x = occ[c]; x; x &= x - 1) {
+    int s = LSB(x), p = bd[s] & 7, dis = aligned3(k, s);
+    if (p == P) {
+      int t = s + (c ? -8 : 8), last = c ? 0 : 7;
+      if ((t >> 3) == last || bd[t]) continue;
+      if (mayCheck3(MK(s, t, 0, 0)) || lv5) out[n++] = MK(s, t, 0, 0);
+      if ((s >> 3) == (c ? 6 : 1) && !bd[t + (c ? -8 : 8)]) out[n++] = MK(s, t + (c ? -8 : 8), 0, 1);
+      continue;
+    }
+    u64 to = p == N ? KNm[s] : p == K ? KGm[s] : p == B ? bishopAtt(s, all) : p == R ? rookAtt(s, all) : rookAtt(s, all) | bishopAtt(s, all);
+    to &= empty;
+    if (!dis) to &= p == N ? KNm[k] : p == K ? 0 : p == B ? bl : p == R ? rl : rl | bl;
+    for (; to; to &= to - 1) out[n++] = MK(s, LSB(to), 0, 0);
+  }
+  return n;
+}
 static int quiet3(int alpha, int beta, int ply, int *checks) {
   int c = stm, check = inCheck(c), best = -INF;
   if (!check) {
@@ -128,8 +149,10 @@ static int quiet3(int alpha, int beta, int ply, int *checks) {
   /* a move is tried for legality only when it is needed (speed only) */
   /* with no quiet check left to try, only captures, promotions and pawns to the seventh are needed */
   int few = !check && checks[c] <= 0;
-  int ms[256], f[256], key[256], n = gen(ms, few, 0), k = 0, any = 0;
-  if (few && lv5) for (u64 x = pawnBB[c] & (c ? 0x0000000000ff0000ULL : 0x0000ff0000000000ULL); x; x &= x - 1) { int s = LSB(x), t = s + (c ? -8 : 8); if (!bd[t]) ms[n++] = MK(s, t, 0, 0); }
+  int ms[256], f[256], key[256], n, k = 0, any = 0;
+  if (!check && !few && k >= 0 && ksq[c ^ 1] >= 0 && !(castle & (c ? 12 : 3))) { n = genChk(ms); few = 2; }
+  else n = gen(ms, few, 0);
+  if (few == 1 && lv5) for (u64 x = pawnBB[c] & (c ? 0x0000000000ff0000ULL : 0x0000ff0000000000ULL); x; x &= x - 1) { int s = LSB(x), t = s + (c ? -8 : 8); if (!bd[t]) ms[n++] = MK(s, t, 0, 0); }
   for (int i = 0; i < n; i++) {
     int m = ms[i], take = check || takes3(m), maybe = 0;
     if (!take && lv5 && (bd[mvFrom(m)] & 7) == P && (mvTo(m) >> 3) == (c ? 1 : 6)) take = 1;

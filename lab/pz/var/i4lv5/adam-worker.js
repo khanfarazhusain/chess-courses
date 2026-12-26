@@ -27,11 +27,22 @@ function canShare() {
     return true;
   } catch (e) { broken = true; return false; }
 }
-const answer = d => d.type === 'review' ? Adam.review(d.moves, fixed(d.opts))
+/* the move alone (opts.moveOnly): the deep look decides it, so the words about it are left for a second request.
+ * null where the method decides otherwise (lower levels, a chosen opening) */
+function moveAlone(d) {
+  const o = d.type === 'think' && d.opts && d.opts.moveOnly ? fixed(d.opts) : null;
+  if (!o || AdamSearch.step < 5 || o.opening || o.only) return null;
+  const t = Date.now();
+  if (!(AdamSearch.pre && AdamSearch.pre.fen === d.fen)) AdamSearch.pre = null;
+  const best = AdamSearch.tiePick(d.fen, null, { history: [] });
+  if (!best) return null;
+  if (!AdamSearch.pre && AdamSearch.tied) AdamSearch.pre = { fen: d.fen, step: AdamSearch.step, top: AdamSearch.tied };   // for the second request
+  return { bestmove: best, ms: Date.now() - t };
+}
+const answer = d => moveAlone(d) || (d.type === 'review' ? Adam.review(d.moves, fixed(d.opts))
   : d.type === 'explain' ? Adam.explainMove(d.fen, d.uci, fixed(d.opts))
   : d.type === 'value' ? (AdamSearch.step = 5, AdamSearch.analyse(d.fen).value)
-  : AdamSearch.moveOnly && (fixed(d.opts), AdamSearch.step >= 5) ? { bestmove: (AdamSearch.pre = null, AdamSearch.tiePick(d.fen, null, { history: [] })) }
-  : Adam.think(d.fen, fixed(d.opts));
+  : Adam.think(d.fen, fixed(d.opts)));
 async function think(d) {                              // a move to find: the deep look first, shared out, then the rest
   const o = fixed(d.opts), had = AdamSearch.pre;
   if (!(had && had.fen === d.fen)) AdamSearch.pre = null;          // already worked out while they were thinking

@@ -258,6 +258,15 @@
     think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
   }
 
+  // Adam 3.0: the reasons for the move just played, worked out once it is on the board
+  function explainAfter(eng, fen, o, g, ply) {
+    Engines.bestMove(eng, fen, o).then(r => {
+      if (G !== g || g.moves.length !== ply + 1 || !r.reasons) return;
+      g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine };
+      saveP(); draw();
+    }).catch(() => { /* the game goes on without the reasons */ });
+  }
+
   async function think() {
     if (!engTurn() || thinking) return;
     const my = ++tok, pl = player(ch.turn()), eng = E(pl.eng), ply = G.moves.length;
@@ -267,7 +276,9 @@
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
+      if (pl.eng === 'adam3') o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
+      if (pl.eng === 'adam3' && !r.reasons) explainAfter(pl.eng, ch.fen(), Object.assign({}, o, { moveOnly: false }), G, ply);
     } catch (e) {
       if (my !== tok) return;
       thinking = false; clockStop();
