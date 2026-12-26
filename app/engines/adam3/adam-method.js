@@ -186,6 +186,9 @@
     pos.unmake();
     return x;
   }
+  /* speed only, never changes a value: the answer that refuted an earlier line at this depth is tried first */
+  const killer = [];
+  const first = (list, m) => { const i = list.indexOf(m); if (i > 0) { list.splice(i, 1); list.unshift(m); } return list; };
   function deep(pos, n, a, b, ply, end) {
     if (n === 0) return quiet(pos, a, b, ply, [1, 1]);
     if (Date.now() > end) throw deep;
@@ -206,12 +209,12 @@
       const rs = pos.legalMoves(false);
       if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE - ply : 0;
       else {
-        rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+        first(rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x)), killer[ply]);
         for (const r of rs) {
           pos.make(r);
           const v = deep(pos, n - 1, a, beta, ply + 2, end);
           pos.unmake();
-          if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) break; }
+          if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { killer[ply] = r; break; } }
         }
       }
       pos.unmake();
