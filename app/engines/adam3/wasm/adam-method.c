@@ -126,6 +126,19 @@ static void byCapture(int *ms, int n) { int key[256]; for (int i = 0; i < n; i++
 typedef struct { u32 k1, k2; int v, info; } Seen3;
 #define SEEN3 (1 << 19)
 static Seen3 seen3[SEEN3];
+/* try the moves that cut off before, first (speed only) */
+static int hist3[2][4096]; static int mine3[128][2], theirs3[128][2];
+static void order3(int *ms, int n, int *kill) {
+  int key[256];
+  for (int i = 0; i < n; i++) { int m = ms[i], v = bd[mvTo(m)] & 7;
+    key[i] = v ? (1 << 30) + v * 16 - (bd[mvFrom(m)] & 7) : m == kill[0] ? 1 << 29 : m == kill[1] ? 1 << 28 : hist3[stm][(mvFrom(m) << 6) | mvTo(m)]; }
+  sortDown(ms, key, n);
+}
+static void good3(int m, int n, int *kill) {
+  if (bd[mvTo(m)] & 7) return;
+  if (kill[0] != m) { kill[1] = kill[0]; kill[0] = m; }
+  int *h = &hist3[stm][(mvFrom(m) << 6) | mvTo(m)]; *h += 1 << (2 * (n & 7)); if (*h > (1 << 24)) *h >>= 1;
+}
 static int deepRaw(int n, int a, int b, int ply);
 static int deep3(int n, int a, int b, int ply) {
   if (out3) return 0;
@@ -154,24 +167,23 @@ static int deepRaw(int n, int a, int b, int ply) {
     for (int i = 0; i < cnt; i++) if (sharp3(all[i])) all[k++] = all[i];
     cnt = k;
   }
-  byCapture(all, cnt);
+  order3(all, cnt, mine3[ply]);
   for (int i = 0; i < cnt; i++) {
     make(all[i]);
     int worst = INF, beta = b, rs[256], nr = fast3(rs, 0);
     if (!nr) worst = inCheck(stm) ? MATE - ply : 0;
     else {
-      byCapture(rs, nr);
-      for (int j = 1; j < nr; j++) if (rs[j] == killer3[ply]) { int r = rs[j]; for (; j > 0; j--) rs[j] = rs[j - 1]; rs[0] = r; break; }
+      order3(rs, nr, theirs3[ply]);
       for (int j = 0; j < nr; j++) {
         make(rs[j]);
         int v = deep3(n - 1, a, beta, ply + 2);
         unmake();
-        if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { killer3[ply] = rs[j]; break; } }
+        if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { good3(rs[j], n, theirs3[ply]); break; } }
       }
     }
     unmake();
     if (out3) return 0;
-    if (worst > best) { best = worst; if (worst > a) a = worst; if (worst >= b) break; }
+    if (worst > best) { best = worst; if (worst > a) a = worst; if (worst >= b) { good3(all[i], n, mine3[ply]); break; } }
   }
   return best;
 }
