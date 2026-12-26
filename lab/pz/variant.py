@@ -19,7 +19,9 @@ static int flight3(int c) {  /* squares the king of c could step to */
 static void sortDown(int *ms, int *key, int n) {'''
 sub('static void sortDown(int *ms, int *key, int n) {',helpers)
 old='best = count3(c) + (lv5 ? 60 * (ring3(c ^ 1) - ring3(c)) : 0);'
-extra={'ring90':'90 * (ring3(c ^ 1) - ring3(c))',
+extra={'fl10':'60 * (ring3(c ^ 1) - ring3(c)) + 10 * (flight3(c) - flight3(c ^ 1))',
+ 'fl15':'60 * (ring3(c ^ 1) - ring3(c)) + 15 * (flight3(c) - flight3(c ^ 1))',
+ 'ring90':'90 * (ring3(c ^ 1) - ring3(c))',
  'flight':'60 * (ring3(c ^ 1) - ring3(c)) + 30 * (flight3(c) - flight3(c ^ 1))',
  'loose':'60 * (ring3(c ^ 1) - ring3(c)) + 40 * (loose3(c ^ 1) - loose3(c))',
  'nofl':'60 * (ring3(c ^ 1) - ring3(c)) + (flight3(c ^ 1) == 0 ? 80 : 0) - (flight3(c) == 0 ? 80 : 0)'}[sys.argv[1]]
