@@ -317,6 +317,7 @@
   function tiePick(fen, chosen, opts = {}) {
     const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 90000);
     let top = [], best = -INF;
+    const more = pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 0 : 2;   // only kings and pawns: look deeper
     try {
       for (const m of one.moves) {
         pos.make(m.m);
@@ -327,7 +328,7 @@
           rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
           for (const r of rs) {
             pos.make(r);
-            const v = deep(pos, 2, best - 1, worst, 3, end);
+            const v = deep(pos, 2 + more, best - 1, worst, 3, end);
             pos.unmake();
             if (v < worst) { worst = v; if (v < best) break; }
           }
@@ -346,7 +347,7 @@
             rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
             for (const r of rs) {
               pos.make(r);
-              const v = deep(pos, 3, b4 - 1, worst, 3, end);
+              const v = deep(pos, 3 + more, b4 - 1, worst, 3, end);
               pos.unmake();
               if (v < worst) { worst = v; if (v < b4) break; }
             }
