@@ -35,6 +35,10 @@
       def: { level: 3, method: 'engine' },
       opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
+    { id: 'adam3', name: 'Adam 3.0', ic: '🎓', tag: 'Course method only · you can repeat every step',
+      note: 'Adam 3.0 calculates only the way the course teaches: checks, captures, threats and one safe move, their every reply, checks and captures until quiet, then a second look. It is weaker than Adam 2.0. It has no level, and games do not change your rating.',
+      def: {}, opts: (s, G) => ({ opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
+      level: () => 'Course method', eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
       def: { mode: 'elo', elo: 1500, skill: 5 },
@@ -77,7 +81,7 @@
     const me = clamp(myElo(), 1000, 2500), eng = s.elo;
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
-  const isAdam = id => id === 'adam2';
+  const isAdam = id => id === 'adam2' || id === 'adam3';
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
 
@@ -120,7 +124,7 @@
   // who plays colour c: {eng, s} for an engine, null for you
   const player = c => (cvc() ? G.sides[c] : c === G.color ? null : { eng: G.eng, s: G.s });
   const pname = c => { const pl = player(c); return pl ? `${E(pl.eng).name} (${E(pl.eng).level(pl.s)})` : 'You'; };
-  const hasAdam2 = () => !!G && ['w', 'b'].some(c => (player(c) || {}).eng === 'adam2');
+  const hasAdam2 = () => !!G && ['w', 'b'].some(c => isAdam((player(c) || {}).eng));
   const coachOn = () => !!(window.Coach && Coach.on && G && !cvc());          // Play with coach: you against an engine
   function coachUpdate() {
     if (!window.Coach) return;
@@ -506,14 +510,14 @@
   function reviewHTML() { return ref(reviewCard()); }
   function reviewCard() {
     if (!G.result) return '';
-    const v = G.review, who = G.eng === 'adam2' ? 'Adam 2.0' : 'Adam';
+    const v = G.review, who = isAdam(G.eng) ? E(G.eng).name : 'Adam';
     if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `<p class="muted small">${G.reviewing ? who + ' is reading your game…' : 'Too short to review.'}</p>`, 'pwhy');
     return fold('rev', `🧑‍🏫 ${who}'s review <small>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</small>`, `<p><b>${escp(v.conclusion)}</b></p>
       ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}`, 'pwhy');
   }
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
-    const g = G, coach = 'adam2'; g.reviewing = true; draw();
+    const g = G, coach = g.eng === 'adam3' ? 'adam3' : 'adam2'; g.reviewing = true; draw();
     try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines.adam2.level() }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; saveP();
     try { if (window.Games) Games.addMistakes(g.moves, g.review && g.review.moments); } catch (e) { /* the review still shows */ } if (G === g) draw();
@@ -524,7 +528,8 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (isAdam(id)) {
+    if (id === 'adam3') h += `<p class="muted small">${e.note}</p>`;
+    else if (id === 'adam2') {
       h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>
         <div class="seg two">${[['engine', 'Deep (strongest)'], ['course', 'Course method']].map(([m, t]) => `<button class="${(s.method || 'engine') === m ? 'on' : ''}" data-pmethod="${m}">${t}</button>`).join('')}</div>

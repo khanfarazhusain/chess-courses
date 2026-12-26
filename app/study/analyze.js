@@ -5,6 +5,7 @@
   const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', NOW = 'analyze_now';
   const h = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let main = null, G = null, key = '', token = 0, level = 3, msg = '';
+  let ver = localStorage.getItem('chesscourse.adamver') === 'adam3' ? 'adam3' : 'adam2';    // which Adam analyses
   const uciOf = m => m.from + m.to + (m.promotion || '');
   const mk = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
   const on = () => /^#?study\/analyze/.test(location.hash.replace(/^#\/?/, '#'));
@@ -42,11 +43,11 @@
   async function think(g, p) {
     if (g.best[p]) return g.best[p];
     const c = new Chess(g.fens[p]); if (c.game_over()) return (g.best[p] = { over: c.in_checkmate() ? 'Checkmate' : 'Draw' });
-    return (g.best[p] = await Engines.bestMove('adam2', g.fens[p], Object.assign({ lane: 'coach', level, method: 'engine', all: true }, history(g, p))));
+    return (g.best[p] = await Engines.bestMove(ver, g.fens[p], Object.assign({ lane: 'coach', level, method: 'engine', all: true }, history(g, p))));
   }
   async function judge(g, p) {                              // the move that led to position p
     if (p < 1) return null;
-    return g.verdict[p] || (g.verdict[p] = await Engines.adam2.explain(g.fens[p - 1], g.moves[p - 1], Object.assign({ level, method: 'engine' }, history(g, p - 1))));
+    return g.verdict[p] || (g.verdict[p] = await Engines[ver].explain(g.fens[p - 1], g.moves[p - 1], Object.assign({ level, method: 'engine' }, history(g, p - 1))));
   }
   async function look() {
     const g = G, p = g.ply, my = ++token;
@@ -118,9 +119,9 @@
       <div class="anright">
       <section class="card">${msg ? `<p class="perr">${h(msg)}</p>` : ''}${verdictHTML()}</section>
       <section class="card">${reportHTML()}<div class="anlist anmoves">${movesHTML()}</div></section>
-      <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · Adam level ${level}</summary>
+      <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${ver === 'adam3' ? 'Adam 3.0' : 'Adam 2.0, level ' + level}</summary>
         <textarea data-an-text rows="3" placeholder="Paste a PGN, moves (e4 e5 Nf3) or a FEN" aria-label="PGN or FEN"></textarea>
-        <div class="anrow"><select data-an-level aria-label="Adam level">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select><button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
+        <div class="anrow"><select data-an-ver aria-label="Which Adam"><option value="adam2" ${ver === 'adam2' ? 'selected' : ''}>Adam 2.0</option><option value="adam3" ${ver === 'adam3' ? 'selected' : ''}>Adam 3.0</option></select><select data-an-level aria-label="Adam level">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select><button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
     </div>`;
   }
   function paint() {
@@ -171,6 +172,7 @@
   }
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.androp; if (k && G) G[k === 'why' ? 'openWhy' : 'openLoad'] = e.target.open; }, true);
   document.addEventListener('change', e => {
+    if (e.target.matches && e.target.matches('[data-an-ver]') && G) { ver = e.target.value; localStorage.setItem('chesscourse.adamver', ver); G.best = {}; G.verdict = {}; G.report = null; G.running++; paint(); look(); return; }
     if (!e.target.matches || !e.target.matches('[data-an-level]') || !G) return;
     level = +e.target.value; G.best = {}; G.verdict = {}; G.report = null; G.running++; paint(); look();
   });

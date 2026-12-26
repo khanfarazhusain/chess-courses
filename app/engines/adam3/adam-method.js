@@ -1,0 +1,125 @@
+/* Adam 3.0: Adam's rules (engines/adam2/) with the calculation done only the way the course teaches it, so that
+ * a student can repeat every step, and the same position gives the same move on every device (no clock).
+ *   1 Candidates: every check, capture, threat and one safe move.
+ *   2 For each one, their best reply: every reply is looked at.
+ *   3 Follow checks and captures until the position is quiet.
+ *   4 Judge by counting: pawn 1, knight and bishop 3, rook 5, queen 9, or mate.
+ *   5 Second look: every move once more, the quiet ones too, calculated the same way.
+ *   6 Moves that count the same are chosen by the course's rules (M34 and the rest, in adam2/adam.js).
+ * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
+(function (root) {
+  'use strict';
+  const S = root.AdamSearch || require('../adam2/adam-search.js');
+  const { Pos, MATE, seeMove, uciOf } = S;
+  const INF = 1e9, CHECKS = 2;                      // how many of my own checking moves a line may follow on each side
+  const to = m => (m >> 6) & 63, promo = m => (m >> 12) & 7, flag = m => (m >> 15) & 3;
+  const takes = (pos, m) => !!pos.b[to(m)] || flag(m) === 2 || !!promo(m);
+  let nodes = 0;
+
+  /* captures and checks until quiet, judged by counting; checks: [left for white, left for black] */
+  function quiet(pos, alpha, beta, ply, checks) {
+    nodes++;
+    const c = pos.stm, inCheck = pos.inCheck(c);
+    let best = -INF;
+    if (!inCheck) {
+      best = pos.material(c);                                    // I do not have to take or check: I may stop here
+      if (best >= beta || ply > 16) return best;
+      if (best > alpha) alpha = best;
+    } else if (ply > 24) return pos.material(c);
+    const moves = pos.legalMoves(false), forcing = [];
+    if (!moves.length) return inCheck ? -MATE + ply : 0;
+    for (const m of moves) {
+      if (inCheck || takes(pos, m)) { forcing.push(m); continue; }
+      if (checks[c] > 0) { pos.make(m); const check = pos.inCheck(pos.stm); pos.unmake(); if (check) forcing.push(m); }
+    }
+    const worth = m => (pos.b[to(m)] & 7) * 10 - (pos.b[m & 63] & 7) + (promo(m) ? 50 : 0);
+    forcing.sort((p, q) => worth(q) - worth(p));                 // the biggest capture first
+    for (const m of forcing) {
+      const quietCheck = !inCheck && !takes(pos, m);
+      if (!inCheck && !quietCheck && !promo(m) && seeMove(pos, m) < 0) continue;   // a capture that loses material is not followed
+      if (quietCheck) checks[c]--;
+      pos.make(m);
+      const v = -quiet(pos, -beta, -alpha, ply + 1, checks);
+      pos.unmake();
+      if (quietCheck) checks[c]++;
+      if (v > best) { best = v; if (v > alpha) alpha = v; if (v >= beta) break; }
+    }
+    return best;
+  }
+
+  /* my move m, then every answer of theirs, then quiet. Returns my value, their best answer and every answer. */
+  function look(pos, m, history, all) {
+    pos.make(m);
+    let worst = INF, reply = 0;
+    const replies = [];
+    if (pos.half >= 100 || history.has(pos.h1)) worst = 0;
+    else {
+      const rs = pos.legalMoves(false);
+      for (const r of rs) {
+        pos.make(r);
+        const v = quiet(pos, -INF, all ? INF : worst, 2, [CHECKS, CHECKS]);
+        pos.unmake();
+        replies.push({ uci: uciOf(r), v, bound: !all && v >= worst });
+        if (v < worst) { worst = v; reply = r; }
+      }
+      if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE - 1 : 0;
+    }
+    pos.unmake();
+    return { v: worst, reply, replies };
+  }
+
+  const seen = list => new Set((list || []).map(f => new Pos(f).h1));
+  const material = (pos, m, reply) => { pos.make(m); if (reply) pos.make(reply); const x = pos.material(pos.stm ^ (reply ? 0 : 1)); if (reply) pos.unmake(); pos.unmake(); return x; };
+  const entry = (pos, m, r, startMat) => ({ uci: uciOf(m), m, v: r.v, exact: true, pv: r.reply ? [uciOf(m), uciOf(r.reply)] : [uciOf(m)], leafMat: material(pos, m, r.reply), startMat, replies: r.replies });
+
+  /* step 5, the second look: every move (or the ones asked for), calculated the same way */
+  function analyse(fen, opts = {}) {
+    const pos = new Pos(fen), history = seen(opts.history), startMat = pos.material(pos.stm);
+    nodes = 0;
+    let roots = pos.legalMoves(true);
+    if (opts.only) { const keep = new Set(opts.only); roots = roots.filter(m => keep.has(uciOf(m))); }
+    if (!roots.length) return { best: null, value: pos.inCheck(pos.stm) ? -MATE : 0, depth: 0, nodes: 0, ms: 0, moves: [] };
+    const moves = roots.map(m => entry(pos, m, look(pos, m, history, false), startMat)).sort((p, q) => q.v - p.v);
+    return { best: moves[0].uci, value: moves[0].v, depth: 2 * 3, nodes, ms: 0, moves };
+  }
+
+  /* steps 1-3: the candidates */
+  function analyseCourse(fen, opts = {}) {
+    const pos = new Pos(fen), me = pos.stm, history = seen(opts.history), startMat = pos.material(me);
+    nodes = 0;
+    const all = pos.legalMoves(true);
+    if (!all.length) return { best: null, value: pos.inCheck(me) ? -MATE : 0, depth: 0, nodes: 0, ms: 0, moves: [], method: 'course' };
+    const threat = () => { let g = 0; for (const m of pos.legalMoves(false)) if (takes(pos, m)) g = Math.max(g, seeMove(pos, m)); return g; };
+    const mateInOne = () => pos.legalMoves(false).some(m => { pos.make(m); const x = pos.inCheck(pos.stm) && !pos.legalMoves(false).length; pos.unmake(); return x; });
+    pos.makeNull(); const before = threat(); pos.unmakeNull();
+    const kinds = all.map(m => {
+      pos.make(m);
+      let kind = pos.inCheck(pos.stm) ? 'check' : pos.stack[pos.stack.length - 1].cap || promo(m) ? 'capture' : null;
+      if (!kind) { pos.makeNull(); kind = threat() > before + 50 || mateInOne() ? 'threat' : 'safe'; pos.unmakeNull(); }
+      pos.unmake();
+      return { m, kind };
+    });
+    // one safe move: the safest quiet one; the course's book or rules name it when it is as safe (opts.prefer)
+    const prefer = new Set(opts.prefer || []), quietKeys = new Set(opts.quiet || []), res = new Map();
+    let safe = null;
+    for (const x of kinds) if (x.kind === 'safe') {
+      const r = look(pos, x.m, history, false); x.safeV = r.v;
+      if (!safe || r.v > safe.safeV || (r.v === safe.safeV && prefer.has(uciOf(x.m)) && !prefer.has(uciOf(safe.m)))) safe = x;
+    }
+    const cands = new Set(kinds.filter(x => x.kind !== 'safe' || x === safe || quietKeys.has(uciOf(x.m))));
+    for (const x of cands) res.set(x, look(pos, x.m, history, true));
+    const moves = kinds.map(x => res.has(x) ? Object.assign(entry(pos, x.m, res.get(x), startMat), { kind: x.kind })
+      : { uci: uciOf(x.m), m: x.m, v: -INF, exact: false, notCandidate: true, kind: x.kind, pv: [uciOf(x.m)], leafMat: null, startMat, replies: [] })
+      .sort((p, q) => q.v - p.v);
+    return { best: moves[0].uci, value: moves[0].v, depth: 3, nodes, ms: 0, moves, method: 'course', safe: safe ? uciOf(safe.m) : null };
+  }
+
+  function replies(fen, opts = {}) {
+    const pos = new Pos(fen);
+    return pos.legalMoves(true).map(m => { nodes = 0; pos.make(m); const v = -quiet(pos, -INF, INF, 1, [CHECKS, CHECKS]); pos.unmake(); return { uci: uciOf(m), v, nodes }; }).sort((p, q) => q.v - p.v);
+  }
+
+  const evaluate = pos => pos.material(pos.stm);
+  const evalArray = (a, stm) => { let n = 0; const V = { p: 100, n: 300, b: 300, r: 500, q: 900, k: 0 }; for (const p of a) if (p) n += p.c === stm ? V[p.t] : -V[p.t]; return n; };
+  Object.assign(S, { analyse, analyseCourse, replies, evaluate, evalArray });
+})(typeof self !== 'undefined' ? self : this);
