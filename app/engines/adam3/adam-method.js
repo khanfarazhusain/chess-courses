@@ -249,6 +249,36 @@
     return mate;
   }
 
+  /* how often my pieces attack the squares around their king (and its own square), after my move */
+  function ringAttackers(pos, move) {
+    pos.make(move.m);
+    const them = pos.stm, me = them ^ 1, b = pos.b;
+    let k = -1;
+    for (let i = 0; i < 64; i++) if ((b[i] & 7) === 6 && (b[i] & 8 ? 1 : 0) === them) k = i;
+    let n = 0;
+    for (let s = 0; s < 64; s++) {
+      if (k < 0 || Math.abs((s & 7) - (k & 7)) > 1 || Math.abs((s >> 3) - (k >> 3)) > 1) continue;
+      const x = s & 7, y = s >> 3, is = (f, r, types) => {
+        if (f < 0 || f > 7 || r < 0 || r > 7) return 0;
+        const p = b[r * 8 + f];
+        return p && (p & 8 ? 1 : 0) === me && types.includes(p & 7) ? 1 : 0;
+      };
+      const dy = me ? 1 : -1;
+      n += is(x - 1, y + dy, [1]) + is(x + 1, y + dy, [1]);
+      for (const [a, c] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) n += is(x + a, y + c, [2]);
+      for (const [a, c] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        n += is(x + a, y + c, [6]);
+        for (let i = 1; i < 8; i++) {
+          const f = x + a * i, r = y + c * i;
+          if (f < 0 || f > 7 || r < 0 || r > 7) break;
+          if (b[r * 8 + f]) { n += is(f, r, a && c ? [3, 5] : [4, 5]); break; }
+        }
+      }
+    }
+    pos.unmake();
+    return n;
+  }
+
   function tiePick(fen, chosen, opts = {}) {
     const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 90000);
     let top = [], best = -INF;
@@ -295,11 +325,12 @@
       if (e !== deep) throw e;
       if (!top.length) return chosen;                                  // too long for this position: the one-move look stands
     }
-    /* moves that count the same: the one that leaves the fewest replies, then the one that goes farthest forward, then one
+    /* moves that count the same: the one that attacks the squares around their king most, then the one that leaves the
+     * fewest replies, then the one that goes farthest forward, then one
      * that threatens mate, then the better one-move count, the fewest good replies, the nearest to the centre */
     S.tied = top.map(m => m.uci);                      // the moves that count the same (the tests read this)
     const up = pos.stm ? -1 : 1, fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
-    for (const key of [m => -allReplies(pos, m), m => up * (+m.uci[3] - +m.uci[1]), m => threatensMate(pos, m),
+    for (const key of [m => ringAttackers(pos, m), m => -allReplies(pos, m), m => up * (+m.uci[3] - +m.uci[1]), m => threatensMate(pos, m),
       m => m.v, m => -m.replies.filter(r => r.v <= m.v).length, m => -fromCentre(m.uci)]) {
       if (top.length < 2) break;
       const k = new Map(top.map(m => [m, key(m)])), most = Math.max(...k.values());
