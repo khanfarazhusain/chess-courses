@@ -6,6 +6,15 @@
  * not on a line with my king, so it cannot be pinned */
 static int aligned3(int a, int b) { int x = (a & 7) - (b & 7), y = (a >> 3) - (b >> 3); return !x || !y || x == y || x == -y; }
 static inline int sure3(int m, int check, int k) { int f = mvFrom(m); return !check && k >= 0 && f != k && mvFlag(m) != 2 && !aligned3(k, f); }
+/* 0 only when the move certainly gives no check, so it need not be played to find out (speed only) */
+static int mayCheck3(int m) {
+  int f = mvFrom(m), t = mvTo(m), c = stm, k = ksq[c ^ 1], p = bd[f] & 7;
+  if (k < 0 || mvFlag(m) > 1 || mvPromo(m) || aligned3(k, f)) return 1;
+  if (p == P) return (t >> 3) == (k >> 3) + (c ? 1 : -1) && ((t & 7) - (k & 7) == 1 || (k & 7) - (t & 7) == 1);
+  if (p == K) return 0;
+  if ((KNm[k] >> t) & 1) return p != B && p != R && p != Q;
+  return p != P && aligned3(k, t) && p >= B && p <= Q;
+}
 static int fast3(int *out, int all) {
   int ms[256], c = stm, n = 0, cnt = gen(ms, 0, all), check = inCheck(c), k = ksq[c];
   for (int i = 0; i < cnt; i++) {
@@ -85,7 +94,7 @@ static int quiet3(int alpha, int beta, int ply, int *checks) {
   for (int i = 0; i < n; i++) {
     int m = ms[i], take = check || takes3(m), maybe = 0;
     if (!take && lv5 && (bd[mvFrom(m)] & 7) == P && (mvTo(m) >> 3) == (c ? 1 : 6)) take = 1;
-    if (!take && checks[c] > 0) maybe = 1;
+    if (!take && checks[c] > 0) maybe = mayCheck3(m);
     if (!take && !maybe) continue;
     if (!maybe && sure3(m, check, ksq[c])) { any = 1; f[k] = m; key[k] = (bd[mvTo(m)] & 7) * 10 - (bd[mvFrom(m)] & 7) + (mvPromo(m) ? 50 : 0); k++; continue; }
     make(m);
