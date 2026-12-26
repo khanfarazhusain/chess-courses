@@ -12,7 +12,7 @@ const {Pos,MATE,uciOf}=S,INF=1e9,to=m=>(m>>6)&63,promo=m=>(m>>12)&7,flag=m=>(m>>
 const takes=(p,m)=>!!p.b[to(m)]||flag(m)===2||!!promo(m);
 const [DEPTH,K]={A:[2,0],B:[2,1],C:[3,2],D:[3,1],E:[4,2],F:[3,0]}[V];
 const ONLY=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'fails.json'))));
-let end=0,WANT=null,WV=0,OV=0;
+let TOPS=[],end=0,WANT=null,WV=0,OV=0;
 // WHY=1: exact value of the solution's move against the best other move
 const EXACT=!!process.env.WHY;const OUT=Symbol();
 const sharp=(p,m)=>{if(takes(p,m))return true;p.make(m);let x=p.inCheck(p.stm);if(!x){p.makeNull();x=p.legalMoves(false).some(q=>takes(p,q)&&(p.b[to(q)]&7)>(p.b[q&63]&7));p.unmakeNull()}p.unmake();return x};
@@ -42,13 +42,14 @@ function pick(fen,hist){
       p.unmake();if(WANT){if(uciOf(m.m)===WANT)WV=w;if(uciOf(m.m)!==WANT&&w>OV)OV=w}
       if(w>best){best=w;top=[m]}else if(w===best)top.push(m)}}
   catch(e){if(e!==OUT)throw e;return {u:S.tiePick(fen,sh.best,{history:hist}),out:1}}
+  TOPS=top.map(m=>[m.uci,m.v,m.replies.filter(r=>r.v<=m.v).length]);
   const sv=Math.max(...top.map(m=>m.v));top=top.filter(m=>m.v===sv);
   const good=m=>-m.replies.filter(r=>r.v<=m.v).length,g=Math.max(...top.map(good));top=top.filter(m=>good(m)===g);
   const c=m=>Math.max(Math.abs(m.uci.charCodeAt(2)-100.5),Math.abs(+m.uci[3]-4.5));top.sort((x,y)=>c(x)-c(y));
   return {u:top[0].uci};
 }
-const L=['tune','hidden','quiet'].flatMap(s=>JSON.parse(fs.readFileSync(path.join(dir,`puzzle-lab/${s}.json`))).map(p=>Object.assign(p,{set:s}))).filter(p=>ONLY.has(p.set+':'+p.id)).filter((p,i)=>i%+shards===+shard&&p.moves.length>1);
+const L=['tune','hidden','quiet'].flatMap(s=>JSON.parse(fs.readFileSync(path.join(dir,`puzzle-lab/${s}.json`))).map(p=>Object.assign(p,{set:s}))).filter((p,i)=>i%+shards===+shard&&p.moves.length>1);
 const mv=(c,u)=>c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
-for(const p of L){const c=new Chess(p.fen),fens=[];let ok=1,out=0;const t=Date.now();
-  for(let i=0;i<p.moves.length;i++){if(i%2){WANT=EXACT?p.moves[i]:null;WV=-INF;OV=-INF;const r=pick(c.fen(),fens.slice());out+=r.out||0;if(r.u!==p.moves[i]){const x=new Chess(c.fen());mv(x,r.u);if(!x.in_checkmate()){ok=0;if(EXACT)console.log('W',p.set+':'+p.id,i>1?'later':'first',WV-OV,WV,r.out||0)}break}}fens.push(c.fen());mv(c,p.moves[i])}
-  console.log('D',p.set+':'+p.id,ok,out,((Date.now()-t)/1000).toFixed(1))}
+for(const p of L){const c=new Chess(p.fen),fens=[];let ok=1,out=0,P=[];const t=Date.now();
+  for(let i=0;i<p.moves.length;i++){if(i%2){TOPS=[];const r=pick(c.fen(),fens.slice());out+=r.out||0;P.push({want:p.moves[i],got:r.u,top:TOPS});if(r.u!==p.moves[i]){const x=new Chess(c.fen());mv(x,r.u);if(!x.in_checkmate())ok=0;else P[P.length-1].mate=1}}fens.push(c.fen());mv(c,p.moves[i])}
+  console.log('T',JSON.stringify({k:p.set+':'+p.id,P}));console.log('D',p.set+':'+p.id,ok,out,((Date.now()-t)/1000).toFixed(1))}
