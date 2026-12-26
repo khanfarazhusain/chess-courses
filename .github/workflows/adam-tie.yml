@@ -1,0 +1,23 @@
+name: adam3 tie data
+on:
+  push:
+    branches: [claude/project-thread-qioy1x]
+    paths: ['lab/tie/**', '.github/workflows/adam-tie.yml']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          mkdir out
+          for c in 2 3 4; do node lab/tie/tie.js "$PWD/app" ${{ matrix.shard }} 20 $c & done
+          for j in $(jobs -p); do wait $j; done
+      - uses: actions/upload-artifact@v4
+        with: {name: tie-${{ matrix.shard }}, path: out, retention-days: 3}
