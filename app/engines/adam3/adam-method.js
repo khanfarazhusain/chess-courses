@@ -11,7 +11,7 @@
  *   2 every reply of theirs
  *   3 checks and captures followed until quiet
  *   4 second look
- *   5 passed pawns count extra, pawn pushes to the 7th and a third check are followed, and one rule for moves that count the same (tiePick), used in every phase
+ *   5 passed pawns count extra, pawn pushes to the 7th and a third check are followed, and a look two moves ahead and one rule for moves that count the same (tiePick), used in every phase
  * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
 (function (root) {
   'use strict';
@@ -168,29 +168,67 @@
     return out;
   }
 
-  /* level 5, one rule for every phase, when several moves count the same: 1 the move that leaves them the fewest
-   * good answers, 2 the move that threatens mate, 3 the move nearest the centre */
-  function threatensMate(pos, m) {
-    pos.make(m);
-    let x = false;
-    if (!pos.inCheck(pos.stm)) {
-      pos.makeNull();
-      x = pos.legalMoves(false).some(q => { pos.make(q); const mate = pos.inCheck(pos.stm) && !pos.legalMoves(false).length; pos.unmake(); return mate; });
-      pos.unmakeNull();
+  /* level 5, the last step: look two moves of my own ahead (every move), then captures until quiet, and count.
+   * Moves that count the same: first the better one after one move, then the one that leaves them the fewest good
+   * answers, then the one nearest the centre. One rule for every phase. */
+  const captureValue = (pos, m) => pos.b[to(m)] & 7;
+  function deep(pos, n, a, b, ply, end) {
+    if (n === 0) return quiet(pos, a, b, ply, [1, 1]);
+    if (Date.now() > end) throw deep;
+    const all = pos.legalMoves(false);
+    if (!all.length) return pos.inCheck(pos.stm) ? -MATE + ply : 0;
+    all.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+    let best = -INF;
+    for (const m of all) {
+      pos.make(m);
+      let worst = INF, beta = b;
+      const rs = pos.legalMoves(false);
+      if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE - ply : 0;
+      else {
+        rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+        for (const r of rs) {
+          pos.make(r);
+          const v = deep(pos, n - 1, a, beta, ply + 2, end);
+          pos.unmake();
+          if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) break; }
+        }
+      }
+      pos.unmake();
+      if (worst > best) { best = worst; if (worst > a) a = worst; if (worst >= b) break; }
     }
-    pos.unmake();
-    return x;
+    return best;
   }
   function tiePick(fen, chosen, opts = {}) {
-    const all = analyse(fen, opts), pos = new Pos(fen);
-    const fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
-    let top = all.moves.filter(m => m.v >= all.value);
-    for (const key of [m => -m.replies.filter(r => r.v <= m.v).length, m => +threatensMate(pos, m.m), m => -fromCentre(m.uci)]) {
-      if (top.length < 2) break;
-      const k = new Map(top.map(m => [m, key(m)])), best = Math.max(...k.values());
-      top = top.filter(m => k.get(m) === best);
+    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 20000);
+    let top = [], best = -INF;
+    try {
+      for (const m of one.moves) {
+        pos.make(m.m);
+        const rs = pos.legalMoves(false);
+        let worst = INF;
+        if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
+        else {
+          rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+          for (const r of rs) {
+            pos.make(r);
+            const v = deep(pos, 1, best - 1, worst, 3, end);
+            pos.unmake();
+            if (v < worst) { worst = v; if (v < best) break; }
+          }
+        }
+        pos.unmake();
+        if (worst > best) { best = worst; top = [m]; } else if (worst === best) top.push(m);
+      }
+    } catch (e) {
+      if (e !== deep) throw e;
+      return chosen;                                  // too long for this position: the one-move look stands
     }
-    return (top.find(m => m.uci === chosen) || top[0] || {}).uci || chosen;
+    const fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
+    for (const key of [m => m.v, m => -m.replies.filter(r => r.v <= m.v).length, m => -fromCentre(m.uci)]) {
+      const k = new Map(top.map(m => [m, key(m)])), most = Math.max(...k.values());
+      top = top.filter(m => k.get(m) === most);
+    }
+    return top.length ? top[0].uci : chosen;
   }
 
   function replies(fen, opts = {}) {
