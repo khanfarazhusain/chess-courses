@@ -222,6 +222,22 @@
     }
     return best;
   }
+  const allReplies = (pos, m) => { pos.make(m.m); const n = pos.legalMoves(false).length; pos.unmake(); return n; };
+  function threatensMate(pos, m) {                                  // if they did nothing, could I mate next?
+    pos.make(m.m);
+    let mate = 0;
+    if (!pos.inCheck(pos.stm)) {
+      pos.makeNull();
+      for (const q of pos.legalMoves(false)) {
+        pos.make(q); mate = +(pos.inCheck(pos.stm) && !pos.legalMoves(false).length); pos.unmake();
+        if (mate) break;
+      }
+      pos.unmakeNull();
+    }
+    pos.unmake();
+    return mate;
+  }
+
   function tiePick(fen, chosen, opts = {}) {
     const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 30000);
     let top = [], best = -INF;
@@ -247,8 +263,12 @@
       if (e !== deep) throw e;
       return chosen;                                  // too long for this position: the one-move look stands
     }
-    const fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
-    for (const key of [m => m.v, m => -m.replies.filter(r => r.v <= m.v).length, m => -fromCentre(m.uci)]) {
+    /* moves that count the same: the one that leaves the fewest replies, then the one that goes farthest forward, then one
+     * that threatens mate, then the better one-move count, the fewest good replies, the nearest to the centre */
+    const up = pos.stm ? -1 : 1, fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
+    for (const key of [m => -allReplies(pos, m), m => up * (+m.uci[3] - +m.uci[1]), m => threatensMate(pos, m),
+      m => m.v, m => -m.replies.filter(r => r.v <= m.v).length, m => -fromCentre(m.uci)]) {
+      if (top.length < 2) break;
       const k = new Map(top.map(m => [m, key(m)])), most = Math.max(...k.values());
       top = top.filter(m => k.get(m) === most);
     }
