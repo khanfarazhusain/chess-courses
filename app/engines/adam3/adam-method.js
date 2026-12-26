@@ -11,22 +11,22 @@
  *   2 every reply of theirs
  *   3 checks and captures followed until quiet
  *   4 second look
- *   5 one rule for moves that count the same (tiePick), used in every phase
+ *   5 passed pawns count extra, pawn pushes to the 7th and a third check are followed, and one rule for moves that count the same (tiePick), used in every phase
  * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
 (function (root) {
   'use strict';
   const S = root.AdamSearch || require('../adam2/adam-search.js');
   const { Pos, MATE, seeMove, uciOf } = S;
-  const INF = 1e9, CHECKS = 2;                      // how many of my own checking moves a line may follow on each side
+  const INF = 1e9, CHECKS = 2, CHECKS5 = 3;                      // how many of my own checking moves a line may follow on each side
   const to = m => (m >> 6) & 63, promo = m => (m >> 12) & 7, flag = m => (m >> 15) & 3;
   const takes = (pos, m) => !!pos.b[to(m)] || flag(m) === 2 || !!promo(m);
   let nodes = 0, course = null;
 
-  /* the count. S.pp (on trial): a passed pawn counts more the farther it is: 5th rank +0.5, 6th +1.5, 7th +3.5 */
+  /* the count. Level 5: a passed pawn counts more the farther it is: 5th rank +0.5, 6th +1.5, 7th +3.5 */
   const PP = [0, 0, 0, 0, 50, 150, 350, 0];
   function count(pos, c) {
     let v = pos.material(c);
-    if (!S.pp) return v;
+    if (step() < 5) return v;
     for (let i = 8; i < 56; i++) {
       const p = pos.b[i];
       if ((p & 7) !== 1) continue;
@@ -54,13 +54,13 @@
     if (!moves.length) return inCheck ? -MATE + ply : 0;
     for (const m of moves) {
       if (inCheck || takes(pos, m)) { forcing.push(m); continue; }
-      if (S.push && (pos.b[m & 63] & 7) === 1 && (to(m) >> 3) === (c ? 1 : 6)) { forcing.push(m); continue; }
+      if (step() >= 5 && (pos.b[m & 63] & 7) === 1 && (to(m) >> 3) === (c ? 1 : 6)) { forcing.push(m); continue; }
       if (checks[c] > 0) { pos.make(m); const check = pos.inCheck(pos.stm); pos.unmake(); if (check) forcing.push(m); }
     }
     const worth = m => (pos.b[to(m)] & 7) * 10 - (pos.b[m & 63] & 7) + (promo(m) ? 50 : 0);
     forcing.sort((p, q) => worth(q) - worth(p));                 // the biggest capture first
     for (const m of forcing) {
-      const quietCheck = !inCheck && !takes(pos, m) && !(S.push && (pos.b[m & 63] & 7) === 1);
+      const quietCheck = !inCheck && !takes(pos, m) && !(step() >= 5 && (pos.b[m & 63] & 7) === 1);
       if (!inCheck && !quietCheck && !promo(m) && seeMove(pos, m) < 0) continue;   // a capture that loses material is not followed
       if (quietCheck) checks[c]--;
       pos.make(m);
@@ -73,6 +73,7 @@
   }
 
   const step = () => S.step || 5;
+  const checksNow = () => step() >= 5 ? [CHECKS5, CHECKS5] : [CHECKS, CHECKS];
   const checked = (pos, m) => { pos.make(m); const x = pos.inCheck(pos.stm); pos.unmake(); return x; };
   /* levels 1 and 2: after their reply I only take back on that square (or get out of check), then count */
   function short(pos, to0) {
@@ -96,7 +97,7 @@
       for (const r of sharp) {
         const taken = takes(pos, r) ? to(r) : -1;
         pos.make(r);
-        const v = lv < 3 ? short(pos, taken) : quiet(pos, -INF, all ? INF : worst, 2, [CHECKS, CHECKS]);
+        const v = lv < 3 ? short(pos, taken) : quiet(pos, -INF, all ? INF : worst, 2, checksNow());
         pos.unmake();
         replies.push({ uci: uciOf(r), v, bound: !all && v >= worst });
         if (v < worst) { worst = v; reply = r; }
@@ -194,7 +195,7 @@
 
   function replies(fen, opts = {}) {
     const pos = new Pos(fen);
-    return pos.legalMoves(true).map(m => { nodes = 0; pos.make(m); const v = -quiet(pos, -INF, INF, 1, [CHECKS, CHECKS]); pos.unmake(); return { uci: uciOf(m), v, nodes }; }).sort((p, q) => q.v - p.v);
+    return pos.legalMoves(true).map(m => { nodes = 0; pos.make(m); const v = -quiet(pos, -INF, INF, 1, checksNow()); pos.unmake(); return { uci: uciOf(m), v, nodes }; }).sort((p, q) => q.v - p.v);
   }
 
   const evaluate = pos => pos.material(pos.stm);

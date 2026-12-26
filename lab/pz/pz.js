@@ -1,9 +1,9 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const [dir,lv,shard,shards]=process.argv.slice(2);
 const ctx={console};ctx.self=ctx;let out;ctx.postMessage=m=>out=m;vm.createContext(ctx);
-ctx.importScripts=(...a)=>a.forEach(f=>vm.runInContext(fs.readFileSync(path.join(dir,'engines/adam3',f),'utf8').replace('CHECKS = 2',/ch3/.test(process.env.V||'')?'CHECKS = 3':'CHECKS = 2'),ctx,{filename:f}));
+ctx.importScripts=(...a)=>a.forEach(f=>vm.runInContext(fs.readFileSync(path.join(dir,'engines/adam3',f),'utf8'),ctx,{filename:f}));
 vm.runInContext(fs.readFileSync(path.join(dir,'engines/adam3/adam-worker.js'),'utf8'),ctx);
-const V=process.env.V||'base';if(V.includes('pp'))ctx.AdamSearch.pp=true;if(V.includes('push'))ctx.AdamSearch.push=true;
+const V=process.env.V||'base';
 global.window=global;require(path.join(dir,'practice/chess.js'));
 const L=['tune','hidden','quiet'].flatMap(s=>JSON.parse(fs.readFileSync(path.join(dir,`puzzle-lab/${s}.json`))).map(p=>Object.assign(p,{set:s}))).filter((p,i)=>i%+shards===+shard);const R={},fail=[];const t=Date.now();
 const mv=(c,u)=>c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
