@@ -20,4 +20,7 @@ jobs:
           for c in 2 3 4; do node lab/tie/tie.js "$PWD/app" ${{ matrix.shard }} 20 $c & done
           for j in $(jobs -p); do wait $j; done
       - uses: actions/upload-artifact@v4
-        with: {name: tie-${{ matrix.shard }}, path: out, retention-days: 3}
+        with:
+          name: tie-${{ matrix.shard }}
+          path: out
+          retention-days: 3
