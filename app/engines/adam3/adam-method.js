@@ -297,6 +297,7 @@
     }
     /* moves that count the same: the one that leaves the fewest replies, then the one that goes farthest forward, then one
      * that threatens mate, then the better one-move count, the fewest good replies, the nearest to the centre */
+    S.tied = top.map(m => m.uci);                      // the moves that count the same (the tests read this)
     const up = pos.stm ? -1 : 1, fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
     for (const key of [m => -allReplies(pos, m), m => up * (+m.uci[3] - +m.uci[1]), m => threatensMate(pos, m),
       m => m.v, m => -m.replies.filter(r => r.v <= m.v).length, m => -fromCentre(m.uci)]) {
