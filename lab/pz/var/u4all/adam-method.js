@@ -339,7 +339,7 @@
   }
   /* at most two pieces (and kings and pawns): two moves deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
-  const CLOSE = 250;                                  // "close to the best": within 1.2 pawns
+  const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
   const margin = () => (S.margin === undefined ? 500 : S.margin);
@@ -437,9 +437,14 @@
           let best = -INF;
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - CLOSE, 2 + more, end); if (w > best) best = w; return w; });
           top = order.filter((m, i) => vals[i] === best);
-          const near = order.filter((m, i) => vals[i] >= best - CLOSE);
+          const near = order.filter((m, i) => vals[i] >= best - CLOSE).sort((p, q) => vals[order.indexOf(q)] - vals[order.indexOf(p)]);
           if (near.length > 1) {
-            top = stage(near, 3 + more, []);
+            let b3 = -INF;
+            const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - 60, 3 + more, end); if (w > b3) b3 = w; return w; });
+            top = near.filter((q, i) => v3[i] === b3);
+            const nearer = near.filter((q, i) => v3[i] >= b3 - 20);
+            nearer.sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]);
+            if (nearer.length > 1) top = stage(nearer, 4 + more, []);
             const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
             top = top.filter(q => vals[order.indexOf(q)] === first2);
           }
