@@ -336,7 +336,7 @@
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
-  const margin = () => (S.margin === undefined ? 1e9 : S.margin);
+  const margin = () => (S.margin === undefined ? 500 : S.margin);
   const screened = (list, vals) => {
     const best = Math.max(...vals);
     return list.map((m, i) => i).filter(i => vals[i] >= best - margin()).sort((p, q) => vals[q] - vals[p] || p - q).map(i => list[i]);
@@ -351,7 +351,7 @@
       const got = new Array(list.length);
       let best = -INF, next = 0;
       const lane = async i => {
-        while (!late && next < list.length) {
+        while (!late && !S.stop && next < list.length) {
           const k = next++, w = await run(i, { fen, m: list[k].m, floor: best, n, end, step: step() });
           if (w === null) late = true; else { got[k] = w; if (w > best) best = w; }
         }
@@ -367,7 +367,7 @@
           if (v === null) late = true; else if (v < worst) worst = v;
         };
         if (rs.length) await one(0);
-        await Promise.all(Array.from({ length: lanes }, async (_, i) => { while (!late && at < rs.length) await one(i); }));
+        await Promise.all(Array.from({ length: lanes }, async (_, i) => { while (!late && !S.stop && at < rs.length) await one(i); }));
         next = 1;
         if (!late) { got[0] = worst; best = worst; }
       }
@@ -379,7 +379,7 @@
       const vals = new Array(order.length).fill(-INF);
       let best = -INF, next = 0;
       await Promise.all(Array.from({ length: lanes }, async (_, i) => {
-        while (!late && next < order.length) {
+        while (!late && !S.stop && next < order.length) {
           const k = next++, w = await run(i, { fen, m: order[k].m, floor: best - margin(), n: 1 + more, end, step: step() });
           if (w === null) late = true; else { vals[k] = w; if (w > best) best = w; }
         }
@@ -389,7 +389,7 @@
     let top = await stage(order, 2 + more);
     top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
     if (!late && top.length > 1) { const deeper = await stage(top, 3 + more); if (!late) top = deeper; }
-    S.pre = { fen, step: step(), top: top.map(m => m.uci) };
+    if (!S.stop) S.pre = { fen, step: step(), top: top.map(m => m.uci) };      // stopped half way: nothing to keep
   }
 
   function tiePick(fen, chosen, opts = {}) {

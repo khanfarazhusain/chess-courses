@@ -13,10 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [m300, m500, m900]
+        v: [app]
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - run: |
-          m=${{ matrix.v }}; sed -i "s/S.margin === undefined ? 1e9 : S.margin/S.margin === undefined ? ${m#m} : S.margin/" app/engines/adam3/adam-method.js
           V=${{ matrix.v }} node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 20
