@@ -315,19 +315,18 @@
   }
 
   /* after move m: the worst the other side can leave me, n more moves of mine ahead. Exact when it is at least floor */
-  let refute = 0;
   function worstOf(pos, m, floor, n, end) {
     pos.make(m);
     const rs = pos.legalMoves(false);
     let worst = INF;
     if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
     else {
-      first(rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x)), refute);
+      rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
       for (const r of rs) {
         pos.make(r);
         const v = deep(pos, n, floor - 1, worst, 3, end);
         pos.unmake();
-        if (v < worst) { worst = v; if (v < floor) { refute = r; break; } }
+        if (v < worst) { worst = v; if (v < floor) break; }
       }
     }
     pos.unmake();
@@ -413,6 +412,7 @@
         for (const m of list) {
           const worst = worstOf(pos, m.m, best, n, end);
           if (worst > best) { best = worst; into.length = 0; into.push(m); } else if (worst === best) into.push(m);
+          if (worst >= MATE - 1000) break;
         }
         return into;
       };
