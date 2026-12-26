@@ -455,7 +455,7 @@
             const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER);
             if (nearer.length > 1) {
               let v4;
-              W.setRing(30); try { v4 = nearer.map(q => worstOf(pos, q.m, -INF, 3 + more, end)); } finally { W.setRing(60); }
+              wasm().setRing(30); try { v4 = nearer.map(q => worstOf(pos, q.m, -INF, 3 + more, end)); } finally { wasm().setRing(60); }
               const sum = nearer.map((q, i) => v3[near.indexOf(q)] + v4[i]), most = Math.max(...sum);
               top = nearer.filter((q, i) => sum[i] === most);
             }

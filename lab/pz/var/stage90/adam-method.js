@@ -453,7 +453,7 @@
             const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - NEARER, 3 + more, end); if (w > b3) b3 = w; return w; });
             top = near.filter((q, i) => v3[i] === b3);
             const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER);
-            if (nearer.length > 1) { W.setRing(90); try { top = stage(nearer, 4 + more, []); } finally { W.setRing(60); } }
+            if (nearer.length > 1) { wasm().setRing(90); try { top = stage(nearer, 4 + more, []); } finally { wasm().setRing(60); } }
             const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
             top = top.filter(q => vals[order.indexOf(q)] === first2);
           }
