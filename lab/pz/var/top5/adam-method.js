@@ -402,12 +402,12 @@
       /* every move that comes within CLOSE of the best gets one more move of looking */
       const got = await sweep(order, 2 + more, CLOSE), most = Math.max(...got);
       top = order.filter((m, k) => got[k] === most);
-      const near = order.filter((m, k) => got[k] >= most - CLOSE);
+      const near = order.filter((m, k) => got[k] >= most - CLOSE).sort((p, q) => got[order.indexOf(q)] - got[order.indexOf(p)]).slice(0, 5);
       if (!late && !S.stop && near.length > 1) {
         const v3 = await sweep(near, 3 + more, NEARER), b3 = Math.max(...v3);
         if (!late && !S.stop) {
           top = near.filter((m, k) => v3[k] === b3);
-          const nearer = near.filter((m, k) => v3[k] >= b3 - NEARER);
+          const nearer = near.filter((m, k) => v3[k] >= b3 - NEARER).sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]).slice(0, 5);
           if (nearer.length > 1) { const deeper = await stage(nearer, 4 + more); if (!late && !S.stop) top = deeper; }
         }
         const two = m => got[order.indexOf(m)], first2 = Math.max(...top.map(two));     // still equal: better in the shorter look
@@ -447,18 +447,13 @@
           let best = -INF;
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - CLOSE, 2 + more, end); if (w > best) best = w; return w; });
           top = order.filter((m, i) => vals[i] === best);
-          const near = order.filter((m, i) => vals[i] >= best - CLOSE);
+          const near = order.filter((m, i) => vals[i] >= best - CLOSE).sort((p, q) => vals[order.indexOf(q)] - vals[order.indexOf(p)]).slice(0, 5);
           if (near.length > 1) {
             let b3 = -INF;
             const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - NEARER, 3 + more, end); if (w > b3) b3 = w; return w; });
             top = near.filter((q, i) => v3[i] === b3);
-            const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER);
-            if (nearer.length > 1) {
-              let v4;
-              wasm().setRing(30); try { v4 = nearer.map(q => worstOf(pos, q.m, -INF, 3 + more, end)); } finally { wasm().setRing(60); }
-              const sum = nearer.map((q, i) => v3[near.indexOf(q)] + v4[i]), most = Math.max(...sum);
-              top = nearer.filter((q, i) => sum[i] === most);
-            }
+            const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER).sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]).slice(0, 5);
+            if (nearer.length > 1) top = stage(nearer, 4 + more, []);
             const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
             top = top.filter(q => vals[order.indexOf(q)] === first2);
           }
