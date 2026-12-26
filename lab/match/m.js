@@ -22,7 +22,7 @@ const V = process.env.V || 'base';
 function load(eng) {
   const ctx = { console, atob, setTimeout, clearTimeout, performance }; ctx.self = ctx; let out; ctx.postMessage = m => out = m; vm.createContext(ctx);
   const at = f => path.join(dir, 'engines', eng, f), run = f => {
-    let src = fs.readFileSync(at(f), 'utf8');
+    let src = fs.readFileSync(eng === 'adam3' && f === 'adam-method-wasm.js' && process.env.WASM ? path.join(__dirname, '../new/var', process.env.WASM, f) : at(f), 'utf8');
     if ((V === 'r2' || V === 'r3' || V === 'r5') && f === 'adam-method.js') { const a = 'top = near.filter((q, i) => v3[i] === b3);'; if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, 'S.safe = near.filter((q, i) => v3[i] >= b3 - NEARER).map(q => q.uci); ' + a); }
     if (eng === 'adam3' && f.endsWith('adam2/adam.js')) for (const [a, b] of VARIANTS[V]) { if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, b); }
     vm.runInContext(src, ctx, { filename: at(f) });
