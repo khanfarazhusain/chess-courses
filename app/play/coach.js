@@ -6,12 +6,12 @@
  * allowed() below; think() and explain() are the only calls to the engine and both check it. */
 (function () {
   const KEY = 'chesscourse.coach.v1';
-  const COACHES = { adam2: 'Adam 2.0' };
+  const COACHES = { adam2: 'Adam 2.0', adam3: 'Adam 3.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
-  const syncLevel = () => { S.level = Engines.adam2.level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
+  const syncLevel = () => { S.level = Engines[S.eng === 'adam3' ? 'adam3' : 'adam2'].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
   if (!METHODS[S.method]) S.method = 'course';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -228,8 +228,9 @@
       <div class="cbtns">${mark}
         ${step >= list.length - 1 ? '' : '<button class="btn main" data-coach="step">Next ▶</button>'}</div>${calcBtn}`;
   }
+  const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines.adam2.level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
@@ -256,7 +257,7 @@
   function inner() {
     const sp = speed(), can = allowed(ctx);
     const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}${ctx.force ? '' : '<button data-coach="off" aria-label="Turn the coach off">Coach off</button>'}</div>
-      ${can ? `<div class="cml">${methodSeg()}${levelSeg()}</div>` + openingHTML() : ''}`;
+      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam3' ? '' : methodSeg()}${levelSeg()}</div>` + openingHTML() : ''}`;
     const broke = can ? brokeRules() : [];
     const why = can && myMove() ? body() : '';
     return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
@@ -360,7 +361,7 @@
       return render();
     }
     if (a === 'level') {                                       // how deep the coach analyses
-      Engines.adam2.setLevel(+b.dataset.v); reset();
+      Engines[S.eng].setLevel(+b.dataset.v); reset();
       if (!ctx) return redraw();
       if (on() && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();

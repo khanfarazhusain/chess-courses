@@ -56,7 +56,8 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 <select id="run"></select>
 <select id="phase"><option value="">All phases</option><option>opening</option><option>middlegame</option><option>endgame</option></select>
 <select id="filter"></select>
-<select id="level" title="How deep Adam 2.0 analyses"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
+<select id="adamver" title="Which Adam calculates"><option value="adam2">Adam 2.0</option><option value="adam3">Adam 3.0 (course method only)</option></select>
+<select id="level" title="Level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
 <button id="test">▶ Test these puzzles</button> <b id="testout"></b>
 </div>
 <details id="addbox"><summary>➕ Add my own puzzle</summary>
@@ -201,9 +202,15 @@ function info(){
 }
 let testing=0,frames=[],fi=0,cur_m=null,asked=0;
 const LKEY='chesscourse.adam2.level';   // shared with the app's coach
-$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(LKEY)||5)));
-$('level').onchange=()=>localStorage.setItem(LKEY,$('level').value);
-const think=(fen,method,history)=>new Promise(res=>{const w=new Worker('../engines/adam2/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
+const lkey=()=>$('adamver').value==='adam3'?'chesscourse.adam3.level':LKEY;
+const syncLv=()=>{$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(lkey())||5)))};
+$('level').onchange=()=>localStorage.setItem(lkey(),$('level').value);
+const VKEY='chesscourse.adamver';
+$('adamver').value=localStorage.getItem(VKEY)==='adam3'?'adam3':'adam2';
+const adamName=()=>$('adamver').value==='adam3'?'Adam 3.0':'Adam 2.0';
+$('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
+syncLv();
+const think=(fen,method,history)=>new Promise(res=>{const w=new Worker('../engines/'+$('adamver').value+'/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const METHOD={
@@ -475,9 +482,9 @@ function frame(){
 function clearCalc(){stopAnim();asked++;frames=[];cur_m=null;fi=0;$('cprev').disabled=$('cnext').disabled=$('cskip').disabled=true;$('ccount').textContent='';$('cbody').innerHTML='<p class="muted">Press “Show calculation”, then “Next” to see one step at a time.</p>';if(!$('methodbox').hidden)$('methodbox').innerHTML=methodHTML()}
 async function startCalc(){
   if(!canCalc())return;
-  clearCalc();const my=asked;$('cbody').innerHTML='<p>Adam 2.0 is calculating…</p>';
+  clearCalc();const my=asked;$('cbody').innerHTML=`<p>${adamName()} is calculating…</p>`;
   const r=await think(position(ply).fen(),'course',hist(ply));if(my!==asked)return;
-  if(!r){$('cbody').textContent='Adam 2.0 could not calculate. Is the app running from run-app.bat?';return}
+  if(!r){$('cbody').textContent=adamName()+' could not calculate. Is the app running from run-app.bat?';return}
   const b=build(r);frames=b.F;cur_m=b.code;fi=0;frame();
 }
 async function liveTest(){
@@ -491,7 +498,7 @@ async function liveTest(){
       if(testing!==my||cur!==p)return;ply=at;show();$('cbody').innerHTML='<p>Testing…</p>';
       const r=await think(position(at).fen(),'course',hist(at));if(testing!==my||cur!==p)return;
       if(!r){good=false;break}
-      const right=r.bestmove===p.moves[at+1];$('arrows').innerHTML=svgLines([[r.bestmove,right?0:1]]);$('cbody').innerHTML=`<p class="now ${right?'g':'r'}">Adam 2.0 plays ${esc(r.san)} ${right?'✓':'✗'}</p>`;await wait(1500);
+      const right=r.bestmove===p.moves[at+1];$('arrows').innerHTML=svgLines([[r.bestmove,right?0:1]]);$('cbody').innerHTML=`<p class="now ${right?'g':'r'}">${adamName()} plays ${esc(r.san)} ${right?'✓':'✗'}</p>`;await wait(1500);
       if(!right){good=false;break}
     }
     done++;if(good)ok++;$('testout').textContent=`${ok}/${done} solved`;
@@ -562,9 +569,9 @@ $('gnext').onclick=()=>{if(gat<game.moves.length){gat++;gameShow()}};
 $('gadd').onclick=()=>{try{const g=game,n=gat,r=savePosition(gamePos(n).fen(),`${g.names[0]} v ${g.names[1]}, move ${Math.floor(n/2)+1}`);$('gmsg').textContent=r.text;$('gmsg').className=r.ok?'g':'r'}catch(e){$('gmsg').textContent=String(e);$('gmsg').className='r'}};
 // a saved position without a solution: take Adam 2.0's move as the solution
 async function useAdam(){
-  const p=cur,btn=$('useadam');btn.disabled=true;btn.textContent='Adam 2.0 is thinking…';
+  const p=cur,btn=$('useadam');btn.disabled=true;btn.textContent=adamName()+' is thinking…';
   const r=await think(p.fen,'course',{moves:[],fens:[]});if(cur!==p)return;
-  if(!r){btn.textContent='Adam 2.0 could not calculate.';return}
+  if(!r){btn.textContent=adamName()+' could not calculate.';return}
   const L=mine(),x=L.find(z=>z.id===p.id);if(!x)return;x.sol=[r.bestmove];localStorage.setItem('lab_mine',JSON.stringify(L));
   SETS.mine=L.map(z=>own(z.id,z.fen,z.sol,z.name));const i=SETS.mine.findIndex(z=>z.id===p.id);list();const d=$('list').children[i];if(d)d.click();
 }

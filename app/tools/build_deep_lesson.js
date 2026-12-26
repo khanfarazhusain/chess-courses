@@ -41,16 +41,16 @@ function board(b) {
   steps.push([b.mate ? 'Checkmate: the line is over' : 'Count and judge: winning material', '', [], 'mid', null, null, b.mate ? `STOP AND COUNT\nIt is checkmate. No count is needed.\nOne word: WINNING.` : `STOP AND COUNT\nYou won material: +${b.gain} points in this line.\nOne word for the end position: ${b.gain >= 3 ? 'WINNING' : 'BETTER'}.`]);
   return { h: `Press Next step. ${SIDE[b.me]} to move.`, fen: b.f, a, m: [], real: true, anim: { manual: true, ms: 1200, steps } };
 }
-const POINTS = [
-  'Why go deeper\n- Many mistakes cannot be seen one or two moves ahead\n- Deeper does not mean more moves: it means further along very few moves',
-  'Step 1: take only two or three moves\n- A check, a capture, a threat or one safe move\n- Every extra move costs you depth',
-  'Step 2: finish one line before the next\n- Your move, his best answer, your best move, and again\n- Do not jump to another move in the middle',
-  'Step 3: at every turn ask again\n- Can he give check? What can he take? What does he threaten?\n- Then the same three questions for you\n- Forcing moves leave few answers, so you can see far',
-  'Step 4: see the new board\n- Say it: this square is empty now, this piece stands there now\n- A taken piece is gone, and a line may have opened',
-  'Step 5: stop only when it is quiet\n- No check, no capture and no big threat left\n- Count, then say one word: winning, better, equal, worse or losing',
-  'Step 6: compare and look once more\n- Put the words of your moves side by side and play the best\n- Before you touch the piece, look once more for his surprise\n- Practise: first 2 moves deep, then 3, then 4, then 5'];
+const POINTS = [   // the order of the Puzzle Lab's calculation method (CALC), with seeing further added
+  'Step 1: list the candidates\n- Targets first, then every check, capture, threat and a safe move\n- Many mistakes show only several moves later, so calculate, do not guess',
+  'Step 2: for each one, find their best reply\n- Check, capture, threat: ask these for him first\n- Then your move, his reply, and again',
+  'Step 3: follow checks and captures until the position is quiet\n- Finish one line before you start the next\n- This is where you see further: not more moves, the same line longer',
+  'See the new board at every turn\n- Say it: this square is empty now, this piece stands there now\n- A taken piece is gone, and a line may have opened',
+  'Step 4: say one word\n- Winning, better, equal, worse or losing\n- Count only when the position is quiet',
+  'Step 5: second look (M158)\n- Is there a better move, a quiet one too? Spend most of your time here\n- A rule only chooses between moves that calculate about equal',
+  'Step 6: two quiet moves about equal (M34)?\n- Toward the centre, or a piece nearer to their king\n- Practise: first 2 moves deep, then 3, then 4, then 5'];
 const QUIZ = [
-  ['What makes your calculation deeper?', ['Looking at every legal move', 'Following only two or three moves further', 'Moving faster', 'Counting only your own moves'], 1, 'Fewer moves leave you more depth.'],
+  ['What makes your calculation deeper?', ['Looking at every legal move', 'Following a line until the position is quiet', 'Moving faster', 'Counting only your own moves'], 1, 'Stop only at a quiet position.'],
   ['In the middle of a line you see another nice move. What now?', ['Jump to it', 'Finish this line first', 'Play it at once', 'Forget both'], 1, 'Jumping between lines loses the picture.'],
   ['When do you stop a line?', ['After your own move', 'After the first capture', 'When no check, capture or big threat is left', 'After two moves every time'], 2, 'Judge only a quiet position.'],
   ['At every turn in the line, what do you look at first?', ['Pawn moves', 'Checks, captures and threats', 'King moves', 'The clock'], 1, 'Forcing moves have few answers.']];

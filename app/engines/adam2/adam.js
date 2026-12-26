@@ -731,7 +731,7 @@
     if (cands.some(c => c.kind === 'check')) critical.push('I can give check');
     if (cands.some(c => c.out === 'unsafe')) critical.push('there is a sacrifice to check');
     const think = critical.length >= 2 || critical.includes('there is a sacrifice to check');
-    if (course && !pick.mate && !between && !timeLow && level >= 2 && !(repC && pick === repC)) {
+    if (course && !pick.mate && !between && !timeLow && level >= 2 && !(SEARCH.step < 4) && !(repC && pick === repC)) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       const W = SEARCH.analyse(fen, { timeMs: split.look[opts.clock ? 2 : think ? 0 : 1], maxDepth: 64, minDepth: 4, gate: LOOK_GATE, history: histFens });
       const step = (s, t) => Math.max(Math.abs((s & 7) - (t & 7)), Math.abs((s >> 3) - (t >> 3))), hisK = kingSq(a, o), myK = kingSq(a, me);
@@ -739,6 +739,7 @@
       const wing = (k, c) => ((c === 'w' ? k >> 3 : 7 - (k >> 3)) > 1 ? '' : (k & 7) >= 5 ? 'K' : (k & 7) <= 2 ? 'Q' : ''), mw = wing(myK, me), hw = wing(hisK, o);
       const queens = a.some(p => p && p.t === 'q');
       const hintsOf = c => {
+        if (SEARCH.step) return [];                     // Adam 3.0 has its own single rule (adam-method.js tiePick)
         const { f, t } = c.x, ty = a[f].t, L = [], add = (n, text) => { if (n) L.push([n, text]); };
         add(Math.sign(toMid(f) - toMid(t)), 'goes toward the centre');
         if (ty !== 'p') add(Math.sign(step(f, hisK) - step(t, hisK)), 'comes nearer to his king');
@@ -839,6 +840,12 @@
           second = null; lazyWhy = null;
         }
       }
+    }
+    /* Adam 3.0 level 5: one rule, in every phase, among the moves that count the most */
+    if (SEARCH.step >= 5 && !pick.mate && !(repC && pick === repC)) {
+      const id = c => c.m.from + c.m.to + (c.m.promotion || ''), u = SEARCH.tiePick(fen, id(pick), { history: histFens });
+      const c = u !== id(pick) && cands.find(x => id(x) === u);
+      if (c) { pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; }
     }
     if (tie) {                                                 // the quiet moves about as good as the one played, for the student (M34)
       const pickId = pick.m.from + pick.m.to + (pick.m.promotion || ''), mine = tie.find(q => q.uci === pickId);
