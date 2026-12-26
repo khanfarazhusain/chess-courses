@@ -7,20 +7,20 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions: {contents: write}
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: |
-          mkdir out
-          for c in 2 3 4; do node lab/tie/tie.js "$PWD/app" ${{ matrix.shard }} 20 $c & done
-          for j in $(jobs -p); do wait $j; done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tie-${{ matrix.shard }}
-          path: out
-          retention-days: 3
+          mkdir out lab/results/tie -p
+          push() {
+            gzip -f out/c$1_*.json; cp out/c$1_*.json.gz lab/results/tie/
+            git add lab/results/tie; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "lab: tie data c$1 [skip ci]"
+            for i in $(seq 1 15); do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 8 + 2)); done
+          }
+          for c in 2 3; do timeout 600 node lab/tie/tie.js "$PWD/app" ${{ matrix.shard }} 14 $c && push $c; done
