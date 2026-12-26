@@ -198,10 +198,13 @@ typedef struct { u32 k1, k2; int v, info; } Seen3;
 static Seen3 seen3[SEEN3];
 /* try the moves that cut off before, first (speed only) */
 static int hist3[2][4096]; static int mine3[128][2], theirs3[128][2];
+#define HM (1 << 18)
+static u32 hmk[HM]; static int hmm[HM];
+static void keep3(int m) { hmk[h1_ & (HM - 1)] = h2_; hmm[h1_ & (HM - 1)] = m; }
 static void order3(int *ms, int n, int *kill) {
-  int key[256];
+  int key[256], first = hmk[h1_ & (HM - 1)] == h2_ ? hmm[h1_ & (HM - 1)] : 0;
   for (int i = 0; i < n; i++) { int m = ms[i], v = bd[mvTo(m)] & 7;
-    key[i] = v ? (1 << 30) + v * 16 - (bd[mvFrom(m)] & 7) : m == kill[0] ? 1 << 29 : m == kill[1] ? 1 << 28 : hist3[stm][(mvFrom(m) << 6) | mvTo(m)]; }
+    key[i] = m == first ? 0x7fffffff : v ? (1 << 30) + v * 16 - (bd[mvFrom(m)] & 7) : m == kill[0] ? 1 << 29 : m == kill[1] ? 1 << 28 : hist3[stm][(mvFrom(m) << 6) | mvTo(m)]; }
   sortDown(ms, key, n);
 }
 static void good3(int m, int n, int *kill) {
@@ -252,12 +255,12 @@ static int deepRaw(int n, int a, int b, int ply) {
           if (v < beta && v > a && !out3) v = deep3(n - 1, a, beta, ply + 2);
         } else v = deep3(n - 1, a, beta, ply + 2);
         unmake();
-        if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { good3(rs[j], n, theirs3[ply]); break; } }
+        if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { good3(rs[j], n, theirs3[ply]); keep3(rs[j]); break; } }
       }
     }
     unmake();
     if (out3) return 0;
-    if (worst > best) { best = worst; if (worst > a) a = worst; if (worst >= b) { good3(all[i], n, mine3[ply]); break; } }
+    if (worst > best) { best = worst; if (worst > a) a = worst; if (worst >= b) { good3(all[i], n, mine3[ply]); keep3(all[i]); break; } }
   }
   return best;
 }
