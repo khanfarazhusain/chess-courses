@@ -11,7 +11,7 @@
  *   2 every reply of theirs
  *   3 checks and captures followed until quiet
  *   4 second look
- *   5 the quiet-move rules for moves that count about the same (M34)
+ *   5 one rule for moves that count the same (tiePick), used in every phase
  * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
 (function (root) {
   'use strict';
@@ -92,8 +92,16 @@
   const material = (pos, m, reply) => { pos.make(m); if (reply) pos.make(reply); const x = pos.material(pos.stm ^ (reply ? 0 : 1)); if (reply) pos.unmake(); pos.unmake(); return x; };
   const entry = (pos, m, r, startMat) => ({ uci: uciOf(m), m, v: r.v, exact: true, pv: r.reply ? [uciOf(m), uciOf(r.reply)] : [uciOf(m)], leafMat: material(pos, m, r.reply), startMat, replies: r.replies });
 
-  /* step 5, the second look: every move (or the ones asked for), calculated the same way */
+  /* step 5, the second look: every move (or the ones asked for), calculated the same way. It is asked for several
+   * times while one move is chosen, so the last few positions are kept. */
+  const kept = new Map();
   function analyse(fen, opts = {}) {
+    const key = [step(), fen, (opts.only || []).join(), (opts.history || []).join(';')].join('|');
+    let r = kept.get(key);
+    if (!r) { r = analyseNow(fen, opts); kept.set(key, r); if (kept.size > 8) kept.delete(kept.keys().next().value); }
+    return Object.assign({}, r, { moves: r.moves.slice() });
+  }
+  function analyseNow(fen, opts) {
     if (step() < 4 && !opts.only) {                  // no second look below level 4: only the candidates
       const c = course && course.fen === fen && course.step === step() ? course.res : analyseCourse(fen, opts);
       return Object.assign({}, c, { moves: c.moves.filter(m => !m.notCandidate) });
@@ -140,6 +148,31 @@
     return out;
   }
 
+  /* level 5, one rule for every phase, when several moves count the same: 1 the move that leaves them the fewest
+   * good answers, 2 the move that threatens mate, 3 the move nearest the centre */
+  function threatensMate(pos, m) {
+    pos.make(m);
+    let x = false;
+    if (!pos.inCheck(pos.stm)) {
+      pos.makeNull();
+      x = pos.legalMoves(false).some(q => { pos.make(q); const mate = pos.inCheck(pos.stm) && !pos.legalMoves(false).length; pos.unmake(); return mate; });
+      pos.unmakeNull();
+    }
+    pos.unmake();
+    return x;
+  }
+  function tiePick(fen, chosen, opts = {}) {
+    const all = analyse(fen, opts), pos = new Pos(fen);
+    const fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
+    let top = all.moves.filter(m => m.v >= all.value);
+    for (const key of [m => -m.replies.filter(r => r.v <= m.v).length, m => +threatensMate(pos, m.m), m => -fromCentre(m.uci)]) {
+      if (top.length < 2) break;
+      const k = new Map(top.map(m => [m, key(m)])), best = Math.max(...k.values());
+      top = top.filter(m => k.get(m) === best);
+    }
+    return (top.find(m => m.uci === chosen) || top[0] || {}).uci || chosen;
+  }
+
   function replies(fen, opts = {}) {
     const pos = new Pos(fen);
     return pos.legalMoves(true).map(m => { nodes = 0; pos.make(m); const v = -quiet(pos, -INF, INF, 1, [CHECKS, CHECKS]); pos.unmake(); return { uci: uciOf(m), v, nodes }; }).sort((p, q) => q.v - p.v);
@@ -147,5 +180,5 @@
 
   const evaluate = pos => pos.material(pos.stm);
   const evalArray = (a, stm) => { let n = 0; const V = { p: 100, n: 300, b: 300, r: 500, q: 900, k: 0 }; for (const p of a) if (p) n += p.c === stm ? V[p.t] : -V[p.t]; return n; };
-  Object.assign(S, { analyse, analyseCourse, replies, evaluate, evalArray });
+  Object.assign(S, { analyse, analyseCourse, tiePick, replies, evaluate, evalArray });
 })(typeof self !== 'undefined' ? self : this);
