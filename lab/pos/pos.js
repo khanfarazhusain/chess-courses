@@ -36,12 +36,16 @@ const [mode, ...a] = process.argv.slice(2);
   } else if (mode === 'think') {
     const fens = JSON.parse(fs.readFileSync(a[1])), res = new Array(fens.length); let next = 0; const t = Date.now();
     await Promise.all([0, 1, 2, 3].map(() => new Promise(done => {
-      const w = fork(__filename, ['child', path.resolve(a[0]), a[3] || '3']); let i;
-      const feed = () => { if (next >= fens.length) { w.kill(); return done(); } i = next++; w.send(fens[i]); };
-      w.on('message', u => { res[i] = u; feed(); }); feed();
+      const feed = () => {                                   // a fresh process per position: nothing is carried over
+        if (next >= fens.length) return done(); const i = next++;
+        const w = fork(__filename, ['child', path.resolve(a[0]), a[3] || '3']);
+        w.on('message', u => { res[i] = u; w.kill(); feed(); }); w.send(fens[i]); };
+      feed();
     })));
     fs.writeFileSync(a[2], JSON.stringify(res)); console.log('thought', fens.length, Math.round((Date.now() - t) / 1000) + 's');
   } else if (mode === 'child') {
+    // TICK=<ms>: the clock moves only when Adam looks at it, so the same position always gets the same search
+    if (process.env.TICK) { let t = 1e12; Date.now = () => (t += +process.env.TICK); }
     global.window = global; require(path.join(a[0], 'app/practice/chess.js')); const Adam = require(path.join(a[0], 'app/engines/adam2/adam.js'));
     process.on('message', fen => process.send(Adam.think(fen, { moves: [], fens: [], level: +a[1], method: 'course' }).bestmove || ''));
   } else if (mode === 'judge') {

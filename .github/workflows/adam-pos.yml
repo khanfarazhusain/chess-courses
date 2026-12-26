@@ -22,7 +22,7 @@ jobs:
           git fetch -q --depth 1 origin main
           mkdir v out && git archive FETCH_HEAD app/engines/adam2 app/practice/chess.js | tar x -C v
           [ ${{ matrix.idea }} = base ] || python3 lab/pos/ideas.py ${{ matrix.idea }} v/app/engines/adam2/adam.js
-          node lab/pos/pos.js think v lab/pos/positions.json out/${{ matrix.idea }}.json
+          TICK=1 node lab/pos/pos.js think v lab/pos/positions.json out/${{ matrix.idea }}.json
       - uses: actions/upload-artifact@v4
         with: { name: 't${{ matrix.idea }}', path: out, retention-days: 7 }
   judge:
