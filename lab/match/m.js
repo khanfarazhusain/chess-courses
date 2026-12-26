@@ -2,16 +2,31 @@
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const [dir, shard, shards] = process.argv.slice(2);
 global.window = global; require(path.join(dir, 'practice/chess.js'));
+/* how Adam 3.0 picks: base = the deep look alone; r1 = the course's rules choose among the moves the deep look finds
+ * equal; rules = no deep look, the course's calculation and rules only */
+const PICK = 'const c = u !== id(pick) && cands.find(x => id(x) === u);';
+const sum = x => '((' + x + '.ruleSum || 0) + (' + x + '.judgSum || 0))';
+const VARIANTS = {
+  base: [],
+  r1: [[PICK, 'const eq = cands.filter(x => (SEARCH.tied || []).includes(id(x))).sort((p, q) => ' + sum('q') + ' - ' + sum('p') + '); const c = eq.length ? eq[0] !== pick && eq[0] : u !== id(pick) && cands.find(x => id(x) === u);']],
+  rules: [['if (SEARCH.step >= 5 && !pick.mate &&', 'if (false &&']],
+};
+const V = process.env.V || 'base';
 function load(eng) {
   const ctx = { console, atob, setTimeout, clearTimeout, performance }; ctx.self = ctx; let out; ctx.postMessage = m => out = m; vm.createContext(ctx);
-  const at = f => path.join(dir, 'engines', eng, f), run = f => vm.runInContext(fs.readFileSync(at(f), 'utf8'), ctx, { filename: at(f) });
+  const at = f => path.join(dir, 'engines', eng, f), run = f => {
+    let src = fs.readFileSync(at(f), 'utf8');
+    if (eng === 'adam3' && f.endsWith('adam2/adam.js')) for (const [a, b] of VARIANTS[V]) { if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, b); }
+    vm.runInContext(src, ctx, { filename: at(f) });
+  };
   ctx.importScripts = (...a) => a.forEach(run); run('adam-worker.js');
   return d => { if (ctx.AdamSearch) ctx.AdamSearch.tied = null; ctx.onmessage({ data: d }); if (!out.ok) throw new Error(out.error); return out.r.bestmove; };
 }
 const mv = (c, u) => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
 const open = fs.readFileSync(path.join(__dirname, 'openings.txt'), 'utf8').trim().split('\n');
-for (let g = 0; g < open.length * 2; g++) {
-  if (g % +shards !== +shard) continue;
+const games = [...Array(open.length * 2).keys()].filter(g => !((g >> 1) % +(process.env.EVERY || 1)));
+for (const [k, g] of games.entries()) {
+  if (k % +shards !== +shard) continue;
   const E = { adam3: load('adam3'), adam2: load('adam2') }, white = g % 2 ? 'adam2' : 'adam3', black = g % 2 ? 'adam3' : 'adam2';
   const c = new Chess(), moves = [], fens = [], ms = { adam3: 0, adam2: 0 }, n = { adam3: 0, adam2: 0 };
   const push = x => { fens.push(c.fen()); if (!x(c)) throw new Error('illegal ' + g); const h = c.history({ verbose: true }).pop(); moves.push(h.from + h.to + (h.promotion || '')); };
@@ -23,5 +38,5 @@ for (let g = 0; g < open.length * 2; g++) {
   }
   const end = c.in_checkmate() ? 'mate' : c.in_stalemate() ? 'stalemate' : c.in_threefold_repetition() ? 'repetition' : c.insufficient_material() ? 'material' : c.in_draw() ? 'fifty' : 'length';
   const res = end !== 'mate' ? 'draw' : (c.turn() === 'w' ? black : white) === 'adam3' ? 'win' : 'loss';
-  console.log('GAME ' + JSON.stringify({ g, white, res, end, plies: moves.length, avg3: +(ms.adam3 / n.adam3 / 1000).toFixed(2), avg2: +(ms.adam2 / n.adam2 / 1000).toFixed(2), fen: c.fen(), moves: moves.join(' ') }));
+  console.log('GAME ' + JSON.stringify({ v: V, g, white, res, end, plies: moves.length, avg3: +(ms.adam3 / n.adam3 / 1000).toFixed(2), avg2: +(ms.adam2 / n.adam2 / 1000).toFixed(2), fen: c.fen(), moves: moves.join(' ') }));
 }
