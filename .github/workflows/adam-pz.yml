@@ -9,12 +9,12 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        v: [hang150, ring15, ring40, both]
-        shard: [0,1,2,3,4]
+        v: [ring40, ring25, ring60]
+        shard: [0,1,2,3,4,5,6,7,8,9]
     steps:
       - uses: actions/checkout@v4
-      - run: sh lab/pz/variant.sh ${{ matrix.v }} && FAILS=1 V=${{ matrix.v }} node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 5
+      - run: sh lab/pz/variant.sh ${{ matrix.v }} && V=${{ matrix.v }} node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 10

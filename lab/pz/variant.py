@@ -28,7 +28,7 @@ static int extra3(int c) {
 }
 '''
 name=sys.argv[1]
-H,R={'hang150':(150,0),'ring15':(0,15),'ring40':(0,40),'both':(150,15)}[name]
+H,R={'ring25':(0,25),'ring40':(0,40),'ring60':(0,60)}[name]
 s=s.replace(a,f'#define HANG {H}\n#define RING {R}\n'+helpers+a)
 b='    best = count3(c);\n'
 assert b in s
