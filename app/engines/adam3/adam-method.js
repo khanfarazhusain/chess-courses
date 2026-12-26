@@ -335,6 +335,12 @@
   /* at most two pieces (and kings and pawns): two moves deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
   const deadline = () => Date.now() + (S.lookMs || 90000);
+  /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
+  const margin = () => (S.margin === undefined ? 1e9 : S.margin);
+  const screened = (list, vals) => {
+    const best = Math.max(...vals);
+    return list.map((m, i) => i).filter(i => vals[i] >= best - margin()).sort((p, q) => vals[q] - vals[p] || p - q).map(i => list[i]);
+  };
 
   /* The two stages (every move, then only the tied ones one move deeper) spread over several processors.
    * run(job) works out worstOf in a helper. The result is the same tied moves as tiePick finds on one processor. */
@@ -368,7 +374,20 @@
       await Promise.all(Array.from({ length: lanes }, (_, i) => lane(i)));
       return list.filter((m, k) => got[k] === best);
     };
-    let top = await stage(one.moves, 2 + more);
+    let order = one.moves;
+    if (order.length > 1) {
+      const vals = new Array(order.length).fill(-INF);
+      let best = -INF, next = 0;
+      await Promise.all(Array.from({ length: lanes }, async (_, i) => {
+        while (!late && next < order.length) {
+          const k = next++, w = await run(i, { fen, m: order[k].m, floor: best - margin(), n: 1 + more, end, step: step() });
+          if (w === null) late = true; else { vals[k] = w; if (w > best) best = w; }
+        }
+      }));
+      if (!late) order = screened(order, vals);
+    }
+    let top = await stage(order, 2 + more);
+    top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
     if (!late && top.length > 1) { const deeper = await stage(top, 3 + more); if (!late) top = deeper; }
     S.pre = { fen, step: step(), top: top.map(m => m.uci) };
   }
@@ -391,7 +410,14 @@
         return into;
       };
       try {
-        stage(one.moves, 2 + more, top);
+        let order = one.moves;
+        if (order.length > 1) {
+          let best = -INF;
+          const vals = order.map(m => { const w = worstOf(pos, m.m, best - margin(), 1 + more, end); if (w > best) best = w; return w; });
+          order = screened(order, vals);
+        }
+        stage(order, 2 + more, top);
+        top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
         if (top.length > 1) top = stage(top, 3 + more, []);      // second stage: only the tied moves, one move deeper
       } catch (e) {
         if (e !== deep) throw e;
