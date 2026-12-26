@@ -9,6 +9,12 @@ const sum = x => '((' + x + '.ruleSum || 0) + (' + x + '.judgSum || 0))';
 const VARIANTS = {
   base: [],
   r1: [[PICK, 'const eq = cands.filter(x => (SEARCH.tied || []).includes(id(x))).sort((p, q) => ' + sum('q') + ' - ' + sum('p') + '); const c = eq.length ? eq[0] !== pick && eq[0] : u !== id(pick) && cands.find(x => id(x) === u);']],
+  /* r2: the rules name the move, the calculation only checks it: it stands unless it counts clearly worse (more than 0.6)
+   * at the third step; then the rules' best among the moves that pass the check */
+  r2: [['const id = c => c.m.from + c.m.to + (c.m.promotion || \'\'), u =', 'SEARCH.safe = null; const id = c => c.m.from + c.m.to + (c.m.promotion || \'\'), u ='],
+    [PICK, 'const ok = SEARCH.safe || SEARCH.tied || []; const eq = cands.filter(x => ok.includes(id(x))).sort((p, q) => ' + sum('q') + ' - ' + sum('p') + '); const c = ok.includes(id(pick)) ? false : eq[0] || (u !== id(pick) && cands.find(x => id(x) === u));']],
+  r3: [['const id = c => c.m.from + c.m.to + (c.m.promotion || \'\'), u =', 'SEARCH.safe = null; const id = c => c.m.from + c.m.to + (c.m.promotion || \'\'), u ='],
+    [PICK, 'const ok = SEARCH.safe || SEARCH.tied || []; const pts = x => roomScore(Chess, fen, id(x), opts.moves || []); const eq = cands.filter(x => ok.includes(id(x))).sort((p, q) => pts(q) - pts(p)); const c = eq[0] ? eq[0] !== pick && eq[0] : u !== id(pick) && cands.find(x => id(x) === u);']],
   rules: [['if (SEARCH.step >= 5 && !pick.mate &&', 'if (false &&']],
 };
 const V = process.env.V || 'base';
@@ -16,10 +22,12 @@ function load(eng) {
   const ctx = { console, atob, setTimeout, clearTimeout, performance }; ctx.self = ctx; let out; ctx.postMessage = m => out = m; vm.createContext(ctx);
   const at = f => path.join(dir, 'engines', eng, f), run = f => {
     let src = fs.readFileSync(at(f), 'utf8');
+    if ((V === 'r2' || V === 'r3') && f === 'adam-method.js') { const a = 'top = near.filter((q, i) => v3[i] === b3);'; if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, 'S.safe = near.filter((q, i) => v3[i] >= b3 - NEARER).map(q => q.uci); ' + a); }
     if (eng === 'adam3' && f.endsWith('adam2/adam.js')) for (const [a, b] of VARIANTS[V]) { if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, b); }
     vm.runInContext(src, ctx, { filename: at(f) });
   };
   ctx.importScripts = (...a) => a.forEach(run); run('adam-worker.js');
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'rooms.js'), 'utf8'), ctx);
   return d => { if (ctx.AdamSearch) ctx.AdamSearch.tied = null; ctx.onmessage({ data: d }); if (!out.ok) throw new Error(out.error); return out.r.bestmove; };
 }
 const mv = (c, u) => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
@@ -35,6 +43,7 @@ for (const [k, g] of games.entries()) {
     const who = c.turn() === 'w' ? white : black, t = Date.now();
     const u = E[who]({ id: 1, type: 'think', fen: c.fen(), opts: { level: who === 'adam3' ? 5 : 3, method: 'course', clock: null, varied: false, moves: moves.slice(), fens: fens.slice() } });
     ms[who] += Date.now() - t; n[who]++; push(c => mv(c, u));
+    if (process.env.SHOW) console.log('MOVE ' + moves.length + ' ' + who + ' ' + c.history().pop() + ' ' + ((Date.now() - t) / 1000).toFixed(1) + 's');
   }
   const end = c.in_checkmate() ? 'mate' : c.in_stalemate() ? 'stalemate' : c.in_threefold_repetition() ? 'repetition' : c.insufficient_material() ? 'material' : c.in_draw() ? 'fifty' : 'length';
   const res = end !== 'mate' ? 'draw' : (c.turn() === 'w' ? black : white) === 'adam3' ? 'win' : 'loss';
