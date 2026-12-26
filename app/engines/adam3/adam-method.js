@@ -339,6 +339,7 @@
   }
   /* at most two pieces (and kings and pawns): two moves deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
+  const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
   const margin = () => (S.margin === undefined ? 500 : S.margin);
@@ -397,9 +398,12 @@
     const stage = async (list, n) => { const got = await sweep(list, n, 0), best = Math.max(...got); return list.filter((m, k) => got[k] === best); };
     let top = order;
     if (order.length > 1) {                                // only one move left: nothing more to work out
-      top = await stage(order, 2 + more);
+      /* every move that comes within CLOSE of the best gets one more move of looking */
+      const got = await sweep(order, 2 + more, CLOSE), most = Math.max(...got);
+      top = order.filter((m, k) => got[k] === most);
+      const near = order.filter((m, k) => got[k] >= most - CLOSE);
+      if (!late && !S.stop && near.length > 1) { const deeper = await stage(near, 3 + more); if (!late) top = deeper; }
       top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
-      if (!late && top.length > 1) { const deeper = await stage(top, 3 + more); if (!late) top = deeper; }
     }
     if (!S.stop) S.pre = { fen, step: step(), top: top.map(m => m.uci) };      // stopped half way: nothing to keep
   }
@@ -428,9 +432,15 @@
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - margin(), 1 + more, end); if (w > best) best = w; return w; });
           order = screened(order, vals);
         }
-        if (order.length === 1) top = order; else stage(order, 2 + more, top);      // one move left: nothing more to work out
+        if (order.length === 1) top = order;                     // one move left: nothing more to work out
+        else {                                                   // every move close to the best: one move deeper
+          let best = -INF;
+          const vals = order.map(m => { const w = worstOf(pos, m.m, best - CLOSE, 2 + more, end); if (w > best) best = w; return w; });
+          top = order.filter((m, i) => vals[i] === best);
+          const near = order.filter((m, i) => vals[i] >= best - CLOSE);
+          if (near.length > 1) top = stage(near, 3 + more, []);
+        }
         top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
-        if (top.length > 1) top = stage(top, 3 + more, []);      // second stage: only the tied moves, one move deeper
       } catch (e) {
         if (e !== deep) throw e;
         if (!top.length) return chosen;                                // too long for this position: the one-move look stands
