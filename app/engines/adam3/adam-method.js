@@ -339,6 +339,7 @@
   }
   /* at most two pieces (and kings and pawns): two moves deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
+  const NEARER = 60;                                  // and for the step after that: within 0.6
   const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
@@ -402,7 +403,16 @@
       const got = await sweep(order, 2 + more, CLOSE), most = Math.max(...got);
       top = order.filter((m, k) => got[k] === most);
       const near = order.filter((m, k) => got[k] >= most - CLOSE);
-      if (!late && !S.stop && near.length > 1) { const deeper = await stage(near, 3 + more); if (!late) top = deeper; }
+      if (!late && !S.stop && near.length > 1) {
+        const v3 = await sweep(near, 3 + more, NEARER), b3 = Math.max(...v3);
+        if (!late && !S.stop) {
+          top = near.filter((m, k) => v3[k] === b3);
+          const nearer = near.filter((m, k) => v3[k] >= b3 - NEARER);
+          if (nearer.length > 1) { const deeper = await stage(nearer, 4 + more); if (!late && !S.stop) top = deeper; }
+        }
+        const two = m => got[order.indexOf(m)], first2 = Math.max(...top.map(two));     // still equal: better in the shorter look
+        top = top.filter(m => two(m) === first2);
+      }
       top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
     }
     if (!S.stop) S.pre = { fen, step: step(), top: top.map(m => m.uci) };      // stopped half way: nothing to keep
@@ -438,7 +448,15 @@
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - CLOSE, 2 + more, end); if (w > best) best = w; return w; });
           top = order.filter((m, i) => vals[i] === best);
           const near = order.filter((m, i) => vals[i] >= best - CLOSE);
-          if (near.length > 1) top = stage(near, 3 + more, []);
+          if (near.length > 1) {
+            let b3 = -INF;
+            const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - NEARER, 3 + more, end); if (w > b3) b3 = w; return w; });
+            top = near.filter((q, i) => v3[i] === b3);
+            const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER);
+            if (nearer.length > 1) top = stage(nearer, 4 + more, []);
+            const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
+            top = top.filter(q => vals[order.indexOf(q)] === first2);
+          }
         }
         top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
       } catch (e) {

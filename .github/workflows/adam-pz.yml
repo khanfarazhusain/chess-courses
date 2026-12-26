@@ -13,11 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [u1near, u2order, u3sharp, u4all]
+        v: [app]
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cp lab/pz/var/${{ matrix.v }}/* app/engines/adam3/
-          sed -i "s/S.lookMs || 90000/S.lookMs || 600000/" app/engines/adam3/adam-method.js
           V=${{ matrix.v }} node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 30

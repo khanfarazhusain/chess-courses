@@ -271,7 +271,7 @@ EXPORT(quietLine) int quietLine(int alpha, int beta, int ply, int checksEach, in
 /* n moves of mine ahead; INT_MIN when the time (ms from now) ran out */
 EXPORT(deepLine) int deepLine(int n, int alpha, int beta, int ply, double ms, int level5) {
   init(); setup(); diag3(); lv5 = level5; out3 = 0; end3 = now() + ms;
-  depth4 = n == 3;
+  depth4 = n >= 3;                              /* from the third step on, the last move is checks, captures and threats only */
   int v = deep3(n, alpha, beta, ply);
   return out3 ? -2147483647 - 1 : v;
 }
