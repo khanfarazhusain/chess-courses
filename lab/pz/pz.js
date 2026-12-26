@@ -14,3 +14,4 @@ for(const p of L){if(p.moves.length<2)continue;const r=R[p.set]=R[p.set]||[0,0];
 console.log('RESULT '+JSON.stringify({lv:lv+' '+V,R,fail,sec:(Date.now()-t)/1000}))
 // combined run
 // two moves ahead
+// three moves ahead

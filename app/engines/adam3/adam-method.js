@@ -11,7 +11,7 @@
  *   2 every reply of theirs
  *   3 checks and captures followed until quiet
  *   4 second look
- *   5 passed pawns count extra, pawn pushes to the 7th and a third check are followed, and a look two moves ahead and one rule for moves that count the same (tiePick), used in every phase
+ *   5 passed pawns count extra, pawn pushes to the 7th and a third check are followed, and a look three moves ahead and one rule for moves that count the same (tiePick), used in every phase
  * This file replaces the functions of AdamSearch; load it after adam-search.js and before adam.js. */
 (function (root) {
   'use strict';
@@ -168,17 +168,38 @@
     return out;
   }
 
-  /* level 5, the last step: look two moves of my own ahead (every move), then captures until quiet, and count.
+  /* level 5, the last step: look three moves of my own ahead (the first two: every move; the third: checks,
+   * captures and threats), then captures until quiet, and count.
    * Moves that count the same: first the better one after one move, then the one that leaves them the fewest good
    * answers, then the one nearest the centre. One rule for every phase. */
   const captureValue = (pos, m) => pos.b[to(m)] & 7;
+  /* a capture, a check, or a threat to win something bigger next move */
+  function sharp(pos, m) {
+    if (takes(pos, m)) return true;
+    pos.make(m);
+    let x = pos.inCheck(pos.stm);
+    if (!x) {
+      pos.makeNull();
+      x = pos.legalMoves(false).some(q => takes(pos, q) && (pos.b[to(q)] & 7) > (pos.b[q & 63] & 7));
+      pos.unmakeNull();
+    }
+    pos.unmake();
+    return x;
+  }
   function deep(pos, n, a, b, ply, end) {
     if (n === 0) return quiet(pos, a, b, ply, [1, 1]);
     if (Date.now() > end) throw deep;
-    const all = pos.legalMoves(false);
-    if (!all.length) return pos.inCheck(pos.stm) ? -MATE + ply : 0;
-    all.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+    const check = pos.inCheck(pos.stm);
+    let all = pos.legalMoves(false);
+    if (!all.length) return check ? -MATE + ply : 0;
     let best = -INF;
+    if (n === 1 && !check) {                              // my third move: only checks, captures and threats
+      best = quiet(pos, a, b, ply, [0, 0]);
+      if (best >= b) return best;
+      if (best > a) a = best;
+      all = all.filter(m => sharp(pos, m));
+    }
+    all.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
     for (const m of all) {
       pos.make(m);
       let worst = INF, beta = b;
@@ -199,7 +220,7 @@
     return best;
   }
   function tiePick(fen, chosen, opts = {}) {
-    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 20000);
+    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 30000);
     let top = [], best = -INF;
     try {
       for (const m of one.moves) {
@@ -211,7 +232,7 @@
           rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
           for (const r of rs) {
             pos.make(r);
-            const v = deep(pos, 1, best - 1, worst, 3, end);
+            const v = deep(pos, 2, best - 1, worst, 3, end);
             pos.unmake();
             if (v < worst) { worst = v; if (v < best) break; }
           }

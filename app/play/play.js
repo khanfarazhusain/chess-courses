@@ -29,7 +29,7 @@
            'nodes' = search size (Lc0), not an Elo
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
   const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep'], [5, 'Max']];
-  const ADAM3_LV = [[1, 'Sharp reply'], [2, 'All replies'], [3, 'Until quiet'], [4, 'Second look'], [5, 'Two moves ahead']];
+  const ADAM3_LV = [[1, 'Sharp reply'], [2, 'All replies'], [3, 'Until quiet'], [4, 'Second look'], [5, 'Three moves ahead']];
   const ENG = [
     { id: 'adam2', name: 'Adam 2.0', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
       note: 'Adam 2.0 plays by the course\'s own rules and explains every move. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
