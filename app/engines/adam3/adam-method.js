@@ -315,18 +315,23 @@
   }
 
   /* after move m: the worst the other side can leave me, n more moves of mine ahead. Exact when it is at least floor */
+  /* speed only: the reply that was worst for this move a level less deep is tried first */
+  const hardest = new Map();
+  const moveKey = (pos, m) => pos.h1 + ':' + pos.h2 + ':' + m;
+  const note = (key, r) => { if (hardest.size > 5000) hardest.clear(); hardest.set(key, r); };
   function worstOf(pos, m, floor, n, end) {
+    const key = moveKey(pos, m);
     pos.make(m);
     const rs = pos.legalMoves(false);
     let worst = INF;
     if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
     else {
-      rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+      first(rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x)), hardest.get(key));
       for (const r of rs) {
         pos.make(r);
         const v = deep(pos, n, floor - 1, worst, 3, end);
         pos.unmake();
-        if (v < worst) { worst = v; if (v < floor) break; }
+        if (v < worst) { worst = v; note(key, r); if (v < floor) break; }
       }
     }
     pos.unmake();
@@ -354,11 +359,12 @@
       const got = new Array(list.length).fill(-INF);
       let best = -INF;
       const st = list.map(m => {
+        const key = moveKey(pos, m.m);
         pos.make(m.m);
-        const rs = pos.legalMoves(false).sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+        const rs = first(pos.legalMoves(false).sort((x, y) => captureValue(pos, y) - captureValue(pos, x)), hardest.get(key));
         const worst = rs.length ? INF : pos.inCheck(pos.stm) ? MATE : 0;
         pos.unmake();
-        return { rs, at: 0, done: 0, worst, dead: false };
+        return { key, rs, at: 0, done: 0, worst, dead: false };
       });
       const settle = k => { const x = st[k]; if (!x.dead && x.done === x.rs.length) { x.dead = true; got[k] = x.worst; if (x.worst > best) best = x.worst; } };
       st.forEach((x, k) => settle(k));
@@ -377,7 +383,7 @@
           x.done++;
           if (v === null) late = true;
           else if (!x.dead) {
-            if (v < x.worst) x.worst = v;
+            if (v < x.worst) { x.worst = v; note(x.key, r); }
             if (x.worst < best - slack) x.dead = true; else settle(k);
           }
           sleepers.splice(0).forEach(res => res());
