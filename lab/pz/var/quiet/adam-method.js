@@ -337,8 +337,8 @@
     pos.unmake();
     return worst;
   }
-  /* at most two pieces (and kings and pawns): two moves deeper */
-  const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? (pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 2 : 5) : 0);
+  /* at most two pieces (and kings and pawns): two moves deeper; only kings and pawns: four deeper */
+  const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? (pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 2 : 4) : 0);
   const NEARER = 60;                                  // and for the step after that: within 0.6
   const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
@@ -469,7 +469,7 @@
      * that threatens mate, then the better one-move count, the fewest good replies, the nearest to the centre */
     S.tied = top.map(m => m.uci);                      // the moves that count the same (the tests read this)
     const up = pos.stm ? -1 : 1, fromCentre = u => Math.max(Math.abs(u.charCodeAt(2) - 100.5), Math.abs(+u[3] - 4.5));
-    for (const key of [m => ringAttackers(pos, m), m => -allReplies(pos, m), m => up * (+m.uci[3] - +m.uci[1]), m => threatensMate(pos, m),
+    for (const key of [m => -captureValue(pos, m.m), m => { pos.make(m.m); const c = pos.inCheck(pos.stm); pos.unmake(); return c ? 0 : 1; }, m => ringAttackers(pos, m), m => -allReplies(pos, m), m => up * (+m.uci[3] - +m.uci[1]), m => threatensMate(pos, m),
       m => m.v, m => -m.replies.filter(r => r.v <= m.v).length, m => -fromCentre(m.uci)]) {
       if (top.length < 2) break;
       const k = new Map(top.map(m => [m, key(m)])), most = Math.max(...k.values());
