@@ -2,7 +2,7 @@ name: adam3 puzzles
 on:
   push:
     branches: [claude/project-thread-qioy1x]
-    paths: ['lab/pz/**', 'app/engines/**']
+    paths: ['lab/pz/**']
 concurrency:
   group: adam-pz
   cancel-in-progress: true
@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        v: [pp, pp-push, ch3]
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
-      - run: node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 20
+      - run: V=${{ matrix.v }} node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 20

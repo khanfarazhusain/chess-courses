@@ -22,26 +22,45 @@
   const takes = (pos, m) => !!pos.b[to(m)] || flag(m) === 2 || !!promo(m);
   let nodes = 0, course = null;
 
+  /* the count. S.pp (on trial): a passed pawn counts more the farther it is: 5th rank +0.5, 6th +1.5, 7th +3.5 */
+  const PP = [0, 0, 0, 0, 50, 150, 350, 0];
+  function count(pos, c) {
+    let v = pos.material(c);
+    if (!S.pp) return v;
+    for (let i = 8; i < 56; i++) {
+      const p = pos.b[i];
+      if ((p & 7) !== 1) continue;
+      const side = p & 8 ? 1 : 0, r = side ? 7 - (i >> 3) : i >> 3, step = side ? -8 : 8;
+      if (r < 4) continue;
+      let passed = true;
+      for (let j = i + step; passed && j >= 0 && j < 64; j += step)
+        for (let d = -1; d <= 1; d++) { const q = pos.b[j + d]; if (((j & 7) + d) >= 0 && ((j & 7) + d) < 8 && (q & 7) === 1 && (q & 8 ? 1 : 0) !== side) passed = false; }
+      if (passed) v += side === c ? PP[r] : -PP[r];
+    }
+    return v;
+  }
+
   /* captures and checks until quiet, judged by counting; checks: [left for white, left for black] */
   function quiet(pos, alpha, beta, ply, checks) {
     nodes++;
     const c = pos.stm, inCheck = pos.inCheck(c);
     let best = -INF;
     if (!inCheck) {
-      best = pos.material(c);                                    // I do not have to take or check: I may stop here
+      best = count(pos, c);                                        // I do not have to take or check: I may stop here
       if (best >= beta || ply > 16) return best;
       if (best > alpha) alpha = best;
-    } else if (ply > 24) return pos.material(c);
+    } else if (ply > 24) return count(pos, c);
     const moves = pos.legalMoves(false), forcing = [];
     if (!moves.length) return inCheck ? -MATE + ply : 0;
     for (const m of moves) {
       if (inCheck || takes(pos, m)) { forcing.push(m); continue; }
+      if (S.push && (pos.b[m & 63] & 7) === 1 && (to(m) >> 3) === (c ? 1 : 6)) { forcing.push(m); continue; }
       if (checks[c] > 0) { pos.make(m); const check = pos.inCheck(pos.stm); pos.unmake(); if (check) forcing.push(m); }
     }
     const worth = m => (pos.b[to(m)] & 7) * 10 - (pos.b[m & 63] & 7) + (promo(m) ? 50 : 0);
     forcing.sort((p, q) => worth(q) - worth(p));                 // the biggest capture first
     for (const m of forcing) {
-      const quietCheck = !inCheck && !takes(pos, m);
+      const quietCheck = !inCheck && !takes(pos, m) && !(S.push && (pos.b[m & 63] & 7) === 1);
       if (!inCheck && !quietCheck && !promo(m) && seeMove(pos, m) < 0) continue;   // a capture that loses material is not followed
       if (quietCheck) checks[c]--;
       pos.make(m);
@@ -59,8 +78,8 @@
   function short(pos, to0) {
     const c = pos.stm, inCheck = pos.inCheck(c), moves = pos.legalMoves(false);
     if (!moves.length) return inCheck ? -MATE + 2 : 0;
-    let best = inCheck ? -INF : pos.material(c);
-    for (const m of moves) if (inCheck || (to0 >= 0 && to(m) === to0)) { pos.make(m); best = Math.max(best, -pos.material(pos.stm)); pos.unmake(); }
+    let best = inCheck ? -INF : count(pos, c);
+    for (const m of moves) if (inCheck || (to0 >= 0 && to(m) === to0)) { pos.make(m); best = Math.max(best, -count(pos, pos.stm)); pos.unmake(); }
     return best;
   }
 
@@ -73,7 +92,7 @@
     else {
       const rs = pos.legalMoves(false), lv = step();
       const sharp = lv === 1 ? rs.filter(r => takes(pos, r) || checked(pos, r)) : rs;
-      if (rs.length && !sharp.length) worst = -pos.material(pos.stm);       // level 1, nothing sharp to answer: count now
+      if (rs.length && !sharp.length) worst = -count(pos, pos.stm);       // level 1, nothing sharp to answer: count now
       for (const r of sharp) {
         const taken = takes(pos, r) ? to(r) : -1;
         pos.make(r);
@@ -89,7 +108,7 @@
   }
 
   const seen = list => new Set((list || []).map(f => new Pos(f).h1));
-  const material = (pos, m, reply) => { pos.make(m); if (reply) pos.make(reply); const x = pos.material(pos.stm ^ (reply ? 0 : 1)); if (reply) pos.unmake(); pos.unmake(); return x; };
+  const material = (pos, m, reply) => { pos.make(m); if (reply) pos.make(reply); const x = count(pos, pos.stm ^ (reply ? 0 : 1)); if (reply) pos.unmake(); pos.unmake(); return x; };
   const entry = (pos, m, r, startMat) => ({ uci: uciOf(m), m, v: r.v, exact: true, pv: r.reply ? [uciOf(m), uciOf(r.reply)] : [uciOf(m)], leafMat: material(pos, m, r.reply), startMat, replies: r.replies });
 
   /* step 5, the second look: every move (or the ones asked for), calculated the same way. It is asked for several
@@ -106,7 +125,7 @@
       const c = course && course.fen === fen && course.step === step() ? course.res : analyseCourse(fen, opts);
       return Object.assign({}, c, { moves: c.moves.filter(m => !m.notCandidate) });
     }
-    const pos = new Pos(fen), history = seen(opts.history), startMat = pos.material(pos.stm);
+    const pos = new Pos(fen), history = seen(opts.history), startMat = count(pos, pos.stm);
     nodes = 0;
     let roots = pos.legalMoves(true);
     if (opts.only) { const keep = new Set(opts.only); roots = roots.filter(m => keep.has(uciOf(m))); }
@@ -117,7 +136,7 @@
 
   /* steps 1-3: the candidates */
   function analyseCourse(fen, opts = {}) {
-    const pos = new Pos(fen), me = pos.stm, history = seen(opts.history), startMat = pos.material(me);
+    const pos = new Pos(fen), me = pos.stm, history = seen(opts.history), startMat = count(pos, me);
     nodes = 0;
     const all = pos.legalMoves(true);
     if (!all.length) return { best: null, value: pos.inCheck(me) ? -MATE : 0, depth: 0, nodes: 0, ms: 0, moves: [], method: 'course' };
