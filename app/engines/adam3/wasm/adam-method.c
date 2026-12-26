@@ -99,8 +99,26 @@ static int sharp3(int m) {
   return x;
 }
 static void byCapture(int *ms, int n) { int key[256]; for (int i = 0; i < n; i++) key[i] = bd[mvTo(ms[i])] & 7; sortDown(ms, key, n); }
+/* positions already counted are remembered (speed only): same position, same depth and ply give the same value */
+typedef struct { u32 k1, k2; int v, info; } Seen3;
+#define SEEN3 (1 << 19)
+static Seen3 seen3[SEEN3];
+static int deepRaw(int n, int a, int b, int ply);
 static int deep3(int n, int a, int b, int ply) {
-  if (n == 0) { int checks[2] = {1, 1}; return quiet3(a, b, ply, checks); }
+  if (out3) return 0;
+  u32 k1 = h1_, k2 = h2_;
+  int tag = (n << 10) | (ply << 4) | (depth4 << 3) | (lv5 << 2);
+  Seen3 *e = &seen3[(k1 ^ (u32)tag * 2654435761u) & (SEEN3 - 1)];
+  if (e->k1 == k1 && e->k2 == k2 && (e->info & ~3) == tag) {
+    int f = e->info & 3;
+    if (f == 3 || (f == 1 && e->v >= b) || (f == 2 && e->v <= a)) return e->v;
+  }
+  int v = deepRaw(n, a, b, ply);
+  if (!out3) *e = (Seen3){k1, k2, v, tag | (v >= b ? 1 : v <= a ? 2 : 3)};
+  return v;
+}
+static int deepRaw(int n, int a, int b, int ply) {
+  if (n == 0) { int checks[2] = {2, 2}; return quiet3(a, b, ply, checks); }
   if (out3 || (!(++ticks & 63) && now() > end3)) { out3 = 1; return 0; }
   int check = inCheck(stm), all[256], cnt = legalMoves(all, 0), best = -INF;
   if (!cnt) return check ? -MATE + ply : 0;

@@ -242,7 +242,7 @@
     return v;
   }
   function deepJS(pos, n, a, b, ply, end) {
-    if (n === 0) return quiet(pos, a, b, ply, [1, 1]);
+    if (n === 0) return quiet(pos, a, b, ply, [2, 2]);
     if (Date.now() > end) throw deep;
     const check = pos.inCheck(pos.stm);
     let all = pos.legalMoves(false);
