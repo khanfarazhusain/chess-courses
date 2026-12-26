@@ -317,7 +317,7 @@
   function tiePick(fen, chosen, opts = {}) {
     const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 90000);
     let top = [], best = -INF;
-    const more = pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 0 : 2;   // only kings and pawns: look deeper
+    const np = pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length, more = np <= 2 ? 2 : 0;   // at most two pieces (and kings and pawns): two moves deeper
     try {
       for (const m of one.moves) {
         pos.make(m.m);
