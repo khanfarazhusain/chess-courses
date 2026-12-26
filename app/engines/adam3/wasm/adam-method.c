@@ -22,6 +22,13 @@ static int count3(int c) {
   }
   return v;
 }
+/* level 5: every square next to a king that the other side attacks counts 0.6 */
+static int ring3(int c) {
+  int n = 0, k = ksq[c];
+  if (k < 0) return 0;
+  for (int i = 0; i < KGn[k]; i++) n += attacked(KG[k][i], c ^ 1);
+  return n;
+}
 static void sortDown(int *ms, int *key, int n) {                               /* stable, biggest key first */
   for (int i = 1; i < n; i++) {
     int m = ms[i], k = key[i], j = i - 1;
@@ -32,7 +39,7 @@ static void sortDown(int *ms, int *key, int n) {                               /
 static int quiet3(int alpha, int beta, int ply, int *checks) {
   int c = stm, check = inCheck(c), best = -INF;
   if (!check) {
-    best = count3(c);
+    best = count3(c) + (lv5 ? 60 * (ring3(c ^ 1) - ring3(c)) : 0);
     if (best >= beta || ply > 16) return best;
     if (best > alpha) alpha = best;
   } else if (ply > 24) return count3(c);

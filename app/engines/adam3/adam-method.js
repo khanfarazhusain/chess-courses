@@ -58,6 +58,19 @@
     return v;
   }
 
+  /* level 5: every square next to a king that the other side attacks counts 0.6 */
+  function kingSquares(pos, c) {
+    if (step() < 5) return 0;
+    const attackedRound = side => {
+      let k = -1, n = 0;
+      for (let i = 0; i < 64; i++) if ((pos.b[i] & 7) === 6 && (pos.b[i] & 8 ? 1 : 0) === side) k = i;
+      for (let s = 0; k >= 0 && s < 64; s++)
+        if (s !== k && Math.abs((s & 7) - (k & 7)) <= 1 && Math.abs((s >> 3) - (k >> 3)) <= 1 && pos.attacked(s, side ^ 1)) n++;
+      return n;
+    };
+    return 60 * (attackedRound(c ^ 1) - attackedRound(c));
+  }
+
   /* captures and checks until quiet, judged by counting; checks: [left for white, left for black] */
   function quiet(pos, alpha, beta, ply, checks) {
     const W = checks[0] === checks[1] && wasm();
@@ -69,7 +82,7 @@
     const c = pos.stm, inCheck = pos.inCheck(c);
     let best = -INF;
     if (!inCheck) {
-      best = count(pos, c);                                        // I do not have to take or check: I may stop here
+      best = count(pos, c) + kingSquares(pos, c);                  // I do not have to take or check: I may stop here
       if (best >= beta || ply > 16) return best;
       if (best > alpha) alpha = best;
     } else if (ply > 24) return count(pos, c);
