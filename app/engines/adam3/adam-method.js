@@ -337,8 +337,8 @@
     pos.unmake();
     return worst;
   }
-  /* at most two pieces (and kings and pawns): two moves deeper */
-  const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
+  /* at most two pieces (and kings and pawns): two moves deeper; only kings and pawns: four deeper */
+  const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? (pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 2 : 4) : 0);
   const NEARER = 60;                                  // and for the step after that: within 0.6
   const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
