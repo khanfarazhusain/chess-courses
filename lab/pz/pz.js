@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const [dir,lv,shard,shards]=process.argv.slice(2);
-const ctx={console};ctx.self=ctx;let out;ctx.postMessage=m=>out=m;vm.createContext(ctx);
+const ctx={console,atob};ctx.self=ctx;let out;ctx.postMessage=m=>out=m;vm.createContext(ctx);
 ctx.importScripts=(...a)=>a.forEach(f=>vm.runInContext(fs.readFileSync(path.join(dir,'engines/adam3',f),'utf8'),ctx,{filename:f}));
 vm.runInContext(fs.readFileSync(path.join(dir,'engines/adam3/adam-worker.js'),'utf8'),ctx);
 const V=process.env.V||'base';

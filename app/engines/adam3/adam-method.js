@@ -22,6 +22,24 @@
   const takes = (pos, m) => !!pos.b[to(m)] || flag(m) === 2 || !!promo(m);
   let nodes = 0, course = null;
 
+  let fast;
+  function wasm() {                                       // the counting in C (wasm/adam-method.c); null: JavaScript
+    if (fast !== undefined) return fast;
+    fast = null;
+    try {
+      const b64 = root.ADAM3_WASM || (typeof require === 'function' && require('./adam-method-wasm.js') && root.ADAM3_WASM);
+      if (b64) {
+        const bytes = Uint8Array.from(typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary'), ch => ch.charCodeAt(0));
+        fast = new WebAssembly.Instance(new WebAssembly.Module(bytes), { env: { now: () => Date.now() } }).exports;
+      }
+    } catch (e) { fast = null; }
+    return fast;
+  }
+  function putPos(W, pos) {
+    const input = new Int32Array(W.memory.buffer, W.input(), 68);
+    input.set(pos.b); input[64] = pos.stm; input[65] = pos.castle; input[66] = pos.ep; input[67] = pos.half;
+  }
+
   /* the count. Level 5: a passed pawn counts more the farther it is: 5th rank +0.5, 6th +1.5, 7th +3.5 */
   const PP = [0, 0, 0, 0, 50, 150, 350, 0];
   function count(pos, c) {
@@ -42,6 +60,11 @@
 
   /* captures and checks until quiet, judged by counting; checks: [left for white, left for black] */
   function quiet(pos, alpha, beta, ply, checks) {
+    const W = checks[0] === checks[1] && wasm();
+    if (W) { putPos(W, pos); return W.quietLine(Math.max(alpha, -INF), Math.min(beta, INF), ply, checks[0], step() >= 5 ? 1 : 0); }
+    return quietJS(pos, alpha, beta, ply, checks);
+  }
+  function quietJS(pos, alpha, beta, ply, checks) {
     nodes++;
     const c = pos.stm, inCheck = pos.inCheck(c);
     let best = -INF;
@@ -64,7 +87,7 @@
       if (!inCheck && !quietCheck && !promo(m) && seeMove(pos, m) < 0) continue;   // a capture that loses material is not followed
       if (quietCheck) checks[c]--;
       pos.make(m);
-      const v = -quiet(pos, -beta, -alpha, ply + 1, checks);
+      const v = -quietJS(pos, -beta, -alpha, ply + 1, checks);
       pos.unmake();
       if (quietCheck) checks[c]++;
       if (v > best) { best = v; if (v > alpha) alpha = v; if (v >= beta) break; }
@@ -190,6 +213,14 @@
   const killer = [];
   const first = (list, m) => { const i = list.indexOf(m); if (i > 0) { list.splice(i, 1); list.unshift(m); } return list; };
   function deep(pos, n, a, b, ply, end) {
+    const W = wasm();
+    if (!W) return deepJS(pos, n, a, b, ply, end);
+    putPos(W, pos);
+    const v = W.deepLine(n, a, b, ply, Math.max(0, end - Date.now()), step() >= 5 ? 1 : 0);
+    if (v === -2147483648) throw deep;
+    return v;
+  }
+  function deepJS(pos, n, a, b, ply, end) {
     if (n === 0) return quiet(pos, a, b, ply, [1, 1]);
     if (Date.now() > end) throw deep;
     const check = pos.inCheck(pos.stm);
@@ -212,7 +243,7 @@
         first(rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x)), killer[ply]);
         for (const r of rs) {
           pos.make(r);
-          const v = deep(pos, n - 1, a, beta, ply + 2, end);
+          const v = deepJS(pos, n - 1, a, beta, ply + 2, end);
           pos.unmake();
           if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { killer[ply] = r; break; } }
         }
