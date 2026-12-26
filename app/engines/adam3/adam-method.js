@@ -192,7 +192,8 @@
   }
 
   /* level 5, the last step: look three moves of my own ahead, every move of both sides, then captures and checks until
-   * quiet, and count. It takes longer in busy positions; after 60 seconds the one-move look stands. */
+   * quiet, and count. It takes longer in busy positions; Moves still tied after
+   * that get a fourth move of mine (only checks, captures and threats). After 90 seconds the best found so far stands. */
   const captureValue = (pos, m) => pos.b[to(m)] & 7;
   /* speed only, never changes a value: the answer that refuted an earlier line at this depth is tried first */
   const killer = [];
@@ -249,7 +250,7 @@
   }
 
   function tiePick(fen, chosen, opts = {}) {
-    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 60000);
+    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 90000);
     let top = [], best = -INF;
     try {
       for (const m of one.moves) {
@@ -269,9 +270,30 @@
         pos.unmake();
         if (worst > best) { best = worst; top = [m]; } else if (worst === best) top.push(m);
       }
+      if (top.length > 1) {                              // second stage: only the tied moves, one move deeper
+        let b4 = -INF; const top4 = [];
+        for (const m of top) {
+          pos.make(m.m);
+          const rs = pos.legalMoves(false);
+          let worst = INF;
+          if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
+          else {
+            rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+            for (const r of rs) {
+              pos.make(r);
+              const v = deep(pos, 3, b4 - 1, worst, 3, end);
+              pos.unmake();
+              if (v < worst) { worst = v; if (v < b4) break; }
+            }
+          }
+          pos.unmake();
+          if (worst > b4) { b4 = worst; top4.length = 0; top4.push(m); } else if (worst === b4) top4.push(m);
+        }
+        top = top4;
+      }
     } catch (e) {
       if (e !== deep) throw e;
-      return chosen;                                  // too long for this position: the one-move look stands
+      if (!top.length) return chosen;                                  // too long for this position: the one-move look stands
     }
     /* moves that count the same: the one that leaves the fewest replies, then the one that goes farthest forward, then one
      * that threatens mate, then the better one-move count, the fewest good replies, the nearest to the centre */

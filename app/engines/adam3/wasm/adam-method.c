@@ -4,6 +4,7 @@
 
 static int lv5 = 1, out3, killer3[64];
 static double end3;
+static int depth4;
 static unsigned ticks;
 static int takes3(int m) { return bd[mvTo(m)] || mvFlag(m) == 2 || mvPromo(m); }
 static const int PP3[8] = {0, 0, 0, 0, 50, 150, 350, 0};
@@ -56,12 +57,34 @@ static int quiet3(int alpha, int beta, int ply, int *checks) {
   }
   return best;
 }
+static int sharp3(int m) {
+  if (takes3(m)) return 1;
+  make(m);
+  int x = inCheck(stm);
+  if (!x) {
+    makeNull();
+    int ms[256], n = legalMoves(ms, 0);
+    for (int i = 0; i < n && !x; i++) x = takes3(ms[i]) && (bd[mvTo(ms[i])] & 7) > (bd[mvFrom(ms[i])] & 7);
+    unmakeNull();
+  }
+  unmake();
+  return x;
+}
 static void byCapture(int *ms, int n) { int key[256]; for (int i = 0; i < n; i++) key[i] = bd[mvTo(ms[i])] & 7; sortDown(ms, key, n); }
 static int deep3(int n, int a, int b, int ply) {
   if (n == 0) { int checks[2] = {1, 1}; return quiet3(a, b, ply, checks); }
   if (out3 || (!(++ticks & 63) && now() > end3)) { out3 = 1; return 0; }
   int check = inCheck(stm), all[256], cnt = legalMoves(all, 0), best = -INF;
   if (!cnt) return check ? -MATE + ply : 0;
+  if (n == 1 && depth4 && !check) {
+    int none[2] = {0, 0};
+    best = quiet3(a, b, ply, none);
+    if (best >= b) return best;
+    if (best > a) a = best;
+    int k = 0;
+    for (int i = 0; i < cnt; i++) if (sharp3(all[i])) all[k++] = all[i];
+    cnt = k;
+  }
   byCapture(all, cnt);
   for (int i = 0; i < cnt; i++) {
     make(all[i]);
@@ -92,6 +115,7 @@ EXPORT(quietLine) int quietLine(int alpha, int beta, int ply, int checksEach, in
 /* n moves of mine ahead; INT_MIN when the time (ms from now) ran out */
 EXPORT(deepLine) int deepLine(int n, int alpha, int beta, int ply, double ms, int level5) {
   init(); setup(); lv5 = level5; out3 = 0; end3 = now() + ms;
+  depth4 = n == 3;
   int v = deep3(n, alpha, beta, ply);
   return out3 ? -2147483647 - 1 : v;
 }
