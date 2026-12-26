@@ -29,6 +29,27 @@ static int ring3(int c) {
   for (int i = 0; i < KGn[k]; i++) n += attacked(KG[k][i], c ^ 1);
   return n;
 }
+static int passed3(int i, int side) {
+  int step = side ? -8 : 8;
+  for (int j = i + step; j >= 0 && j < 64; j += step)
+    for (int d = -1; d <= 1; d++) { if ((j & 7) + d < 0 || (j & 7) + d > 7) continue; int q = bd[j + d]; if ((q & 7) == P && colourOf(q) != side) return 0; }
+  return 1;
+}
+/* the rule of the square: a passed pawn their bare king cannot catch */
+static int square3(int c) {
+  int v = 0;
+  for (int i = 8; i < 56; i++) {
+    int p = bd[i];
+    if ((p & 7) != P) continue;
+    int side = colourOf(p), them = side ^ 1;
+    if (knightBB[them] | rqBB[them] | bqBB[them] || ksq[them] < 0 || !passed3(i, side)) continue;
+    int to = (side ? 0 : 56) + (i & 7), d = side ? i >> 3 : 7 - (i >> 3);
+    if (d == 6) d = 5;
+    if (bd[i + (side ? -8 : 8)]) continue;
+    if (DIST(ksq[them], to) - (c == them) > d) v += side == c ? 500 : -500;
+  }
+  return v;
+}
 static void sortDown(int *ms, int *key, int n) {                               /* stable, biggest key first */
   for (int i = 1; i < n; i++) {
     int m = ms[i], k = key[i], j = i - 1;
@@ -39,7 +60,7 @@ static void sortDown(int *ms, int *key, int n) {                               /
 static int quiet3(int alpha, int beta, int ply, int *checks) {
   int c = stm, check = inCheck(c), best = -INF;
   if (!check) {
-    best = count3(c) + (lv5 ? 60 * (ring3(c ^ 1) - ring3(c)) : 0);
+    best = count3(c) + (lv5 ? 60 * (ring3(c ^ 1) - ring3(c)) + square3(c) : 0);
     if (best >= beta || ply > 16) return best;
     if (best > alpha) alpha = best;
   } else if (ply > 24) return count3(c);

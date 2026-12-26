@@ -71,6 +71,28 @@
     return 60 * (attackedRound(c ^ 1) - attackedRound(c));
   }
 
+  /* level 5, the rule of the square: a passed pawn their bare king cannot catch counts 5 more */
+  function squareRule(pos, c) {
+    if (step() < 5) return 0;
+    const b = pos.b, col = p => (p & 8 ? 1 : 0);
+    let v = 0;
+    for (let i = 8; i < 56; i++) {
+      if ((b[i] & 7) !== 1) continue;
+      const side = col(b[i]), up = side ? -8 : 8, them = side ^ 1;
+      if (b[i + up] || b.some(p => p && col(p) === them && (p & 7) !== 1 && (p & 7) !== 6)) continue;
+      let passed = true;
+      for (let j = i + up; passed && j >= 0 && j < 64; j += up)
+        for (let d = -1; d <= 1; d++) { const f = (j & 7) + d, q = b[j + d]; if (f >= 0 && f < 8 && (q & 7) === 1 && col(q) !== side) passed = false; }
+      if (!passed) continue;
+      let k = -1;
+      for (let s = 0; s < 64; s++) if ((b[s] & 7) === 6 && col(b[s]) === them) k = s;
+      const file = i & 7, last = side ? 0 : 7, left = Math.min(5, side ? i >> 3 : 7 - (i >> 3));
+      const dist = Math.max(Math.abs((k & 7) - file), Math.abs((k >> 3) - last));
+      if (k >= 0 && dist - (c === them ? 1 : 0) > left) v += side === c ? 500 : -500;
+    }
+    return v;
+  }
+
   /* captures and checks until quiet, judged by counting; checks: [left for white, left for black] */
   function quiet(pos, alpha, beta, ply, checks) {
     const W = checks[0] === checks[1] && wasm();
@@ -82,7 +104,7 @@
     const c = pos.stm, inCheck = pos.inCheck(c);
     let best = -INF;
     if (!inCheck) {
-      best = count(pos, c) + kingSquares(pos, c);                  // I do not have to take or check: I may stop here
+      best = count(pos, c) + kingSquares(pos, c) + squareRule(pos, c);                  // I do not have to take or check: I may stop here
       if (best >= beta || ply > 16) return best;
       if (best > alpha) alpha = best;
     } else if (ply > 24) return count(pos, c);
