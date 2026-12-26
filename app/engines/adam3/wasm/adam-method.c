@@ -118,7 +118,10 @@ static void sortDown(int *ms, int *key, int n) {                               /
 static int quiet3(int alpha, int beta, int ply, int *checks) {
   int c = stm, check = inCheck(c), best = -INF;
   if (!check) {
-    best = count3(c) + (lv5 ? 60 * (ring3(c ^ 1) - ring3(c)) + square3(c) : 0);
+    best = count3(c) + (lv5 ? square3(c) : 0);
+    /* the king squares can change the count by at most 8 x 60: skip them when that cannot matter */
+    if (lv5 && best - 480 >= beta) return best - 480;
+    if (lv5) best += 60 * (ring3(c ^ 1) - ring3(c));
     if (best >= beta || ply > 16) return best;
     if (best > alpha) alpha = best;
   } else if (ply > 24) return count3(c);
@@ -220,7 +223,11 @@ static int deepRaw(int n, int a, int b, int ply) {
       order3(rs, nr, theirs3[ply]);
       for (int j = 0; j < nr; j++) {
         make(rs[j]);
-        int v = deep3(n - 1, a, beta, ply + 2);
+        int v;
+        if (j && n > 1 && beta < INF && beta - a > 1) {                        /* first only ask: is it lower than the worst so far? */
+          v = deep3(n - 1, beta - 1, beta, ply + 2);
+          if (v < beta && v > a && !out3) v = deep3(n - 1, a, beta, ply + 2);
+        } else v = deep3(n - 1, a, beta, ply + 2);
         unmake();
         if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { good3(rs[j], n, theirs3[ply]); break; } }
       }

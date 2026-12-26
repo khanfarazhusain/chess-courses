@@ -347,48 +347,54 @@
   async function deepAsync(fen, opts, run, lanes) {
     const one = analyse(fen, opts), pos = new Pos(fen), end = deadline(), more = extra(pos);
     let late = false;
-    const stage = async (list, n) => {
-      const got = new Array(list.length);
-      let best = -INF, next = 0;
-      const lane = async i => {
-        while (!late && !S.stop && next < list.length) {
-          const k = next++, w = await run(i, { fen, m: list[k].m, floor: best, n, end, step: step() });
-          if (w === null) late = true; else { got[k] = w; if (w > best) best = w; }
-        }
-      };
-      if (list.length) {                                  // the first move, its replies shared out: it sets the mark for the others
-        const m = list[0].m;
-        pos.make(m);
+    /* every move of the list against every reply. The unit of work is one reply, so no helper stands idle: a move's
+     * first reply goes alone (it often settles the move), then its other replies together. got[k] is set for the moves
+     * whose worst reply is within slack of the best */
+    const sweep = async (list, n, slack) => {
+      const got = new Array(list.length).fill(-INF);
+      let best = -INF;
+      const st = list.map(m => {
+        pos.make(m.m);
         const rs = pos.legalMoves(false).sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
-        let worst = rs.length ? INF : pos.inCheck(pos.stm) ? MATE : 0, at = 0;
+        const worst = rs.length ? INF : pos.inCheck(pos.stm) ? MATE : 0;
         pos.unmake();
-        const one = async i => {
-          const r = rs[at++], v = await run(i, { fen, m, r, beta: worst, floor: best, n, end, step: step() });
-          if (v === null) late = true; else if (v < worst) worst = v;
-        };
-        if (rs.length) await one(0);
-        await Promise.all(Array.from({ length: lanes }, async (_, i) => { while (!late && !S.stop && at < rs.length) await one(i); }));
-        next = 1;
-        if (!late) { got[0] = worst; best = worst; }
-      }
-      await Promise.all(Array.from({ length: lanes }, (_, i) => lane(i)));
-      return list.filter((m, k) => got[k] === best);
+        return { rs, at: 0, done: 0, worst, dead: false };
+      });
+      const settle = k => { const x = st[k]; if (!x.dead && x.done === x.rs.length) { x.dead = true; got[k] = x.worst; if (x.worst > best) best = x.worst; } };
+      st.forEach((x, k) => settle(k));
+      const next = () => st.findIndex(x => !x.dead && x.at < x.rs.length && (x.at === 0 || x.done > 0));
+      let sleepers = [];
+      await Promise.all(Array.from({ length: lanes }, async (_, i) => {
+        while (!late && !S.stop) {
+          const k = next();
+          if (k < 0) {
+            if (!st.some(x => !x.dead && x.done < x.at)) break;            // nothing running that could open more work
+            await new Promise(res => sleepers.push(res));
+            continue;
+          }
+          const x = st[k], r = x.rs[x.at++];
+          const v = await run(i, { fen, m: list[k].m, r, beta: x.worst, floor: best - slack, n, end, step: step() });
+          x.done++;
+          if (v === null) late = true;
+          else if (!x.dead) {
+            if (v < x.worst) x.worst = v;
+            if (x.worst < best - slack) x.dead = true; else settle(k);
+          }
+          sleepers.splice(0).forEach(res => res());
+        }
+        sleepers.splice(0).forEach(res => res());
+      }));
+      return got;
     };
     let order = one.moves;
-    if (order.length > 1) {
-      const vals = new Array(order.length).fill(-INF);
-      let best = -INF, next = 0;
-      await Promise.all(Array.from({ length: lanes }, async (_, i) => {
-        while (!late && !S.stop && next < order.length) {
-          const k = next++, w = await run(i, { fen, m: order[k].m, floor: best - margin(), n: 1 + more, end, step: step() });
-          if (w === null) late = true; else { vals[k] = w; if (w > best) best = w; }
-        }
-      }));
-      if (!late) order = screened(order, vals);
+    if (order.length > 1) { const vals = await sweep(order, 1 + more, margin()); if (!late && !S.stop) order = screened(order, vals); }
+    const stage = async (list, n) => { const got = await sweep(list, n, 0), best = Math.max(...got); return list.filter((m, k) => got[k] === best); };
+    let top = order;
+    if (order.length > 1) {                                // only one move left: nothing more to work out
+      top = await stage(order, 2 + more);
+      top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
+      if (!late && top.length > 1) { const deeper = await stage(top, 3 + more); if (!late) top = deeper; }
     }
-    let top = await stage(order, 2 + more);
-    top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
-    if (!late && top.length > 1) { const deeper = await stage(top, 3 + more); if (!late) top = deeper; }
     if (!S.stop) S.pre = { fen, step: step(), top: top.map(m => m.uci) };      // stopped half way: nothing to keep
   }
 
@@ -416,7 +422,7 @@
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - margin(), 1 + more, end); if (w > best) best = w; return w; });
           order = screened(order, vals);
         }
-        stage(order, 2 + more, top);
+        if (order.length === 1) top = order; else stage(order, 2 + more, top);      // one move left: nothing more to work out
         top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
         if (top.length > 1) top = stage(top, 3 + more, []);      // second stage: only the tied moves, one move deeper
       } catch (e) {
