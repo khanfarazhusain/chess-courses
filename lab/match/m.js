@@ -15,6 +15,7 @@ const VARIANTS = {
     [PICK, 'const ok = SEARCH.safe || SEARCH.tied || []; const eq = cands.filter(x => ok.includes(id(x))).sort((p, q) => ' + sum('q') + ' - ' + sum('p') + '); const c = ok.includes(id(pick)) ? false : eq[0] || (u !== id(pick) && cands.find(x => id(x) === u));']],
   r3: [['const id = c => c.m.from + c.m.to + (c.m.promotion || \'\'), u =', 'SEARCH.safe = null; const id = c => c.m.from + c.m.to + (c.m.promotion || \'\'), u ='],
     [PICK, 'const ok = SEARCH.safe || SEARCH.tied || []; const pts = x => roomScore(Chess, fen, id(x), opts.moves || []); const eq = cands.filter(x => ok.includes(id(x))).sort((p, q) => pts(q) - pts(p)); const c = eq[0] ? eq[0] !== pick && eq[0] : u !== id(pick) && cands.find(x => id(x) === u);']],
+  get r5() { return this.r3.map(([a, b]) => [a, b.replace("roomScore(Chess, fen, id(x), opts.moves || [])", "roomScore(Chess, fen, id(x), opts.moves || []) + roomTactics(Chess, fen, id(x))")]); },   // r3 and the tactics check
   rules: [['if (SEARCH.step >= 5 && !pick.mate &&', 'if (false &&']],
 };
 const V = process.env.V || 'base';
@@ -22,7 +23,7 @@ function load(eng) {
   const ctx = { console, atob, setTimeout, clearTimeout, performance }; ctx.self = ctx; let out; ctx.postMessage = m => out = m; vm.createContext(ctx);
   const at = f => path.join(dir, 'engines', eng, f), run = f => {
     let src = fs.readFileSync(at(f), 'utf8');
-    if ((V === 'r2' || V === 'r3') && f === 'adam-method.js') { const a = 'top = near.filter((q, i) => v3[i] === b3);'; if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, 'S.safe = near.filter((q, i) => v3[i] >= b3 - NEARER).map(q => q.uci); ' + a); }
+    if ((V === 'r2' || V === 'r3' || V === 'r5') && f === 'adam-method.js') { const a = 'top = near.filter((q, i) => v3[i] === b3);'; if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, 'S.safe = near.filter((q, i) => v3[i] >= b3 - NEARER).map(q => q.uci); ' + a); }
     if (eng === 'adam3' && f.endsWith('adam2/adam.js')) for (const [a, b] of VARIANTS[V]) { if (!src.includes(a)) throw new Error('variant text not found'); src = src.replace(a, b); }
     vm.runInContext(src, ctx, { filename: at(f) });
   };
