@@ -1,18 +1,36 @@
-# runner only: try one idea on top of the app (python3 lab/pz/variant.py <name>)
+# runner only: a better count (python3 lab/pz/variant.py <name>)
 import sys
-def ed(f,a,b):
-    s=open(f).read(); assert s.count(a)==1,(f,a); open(f,'w').write(s.replace(a,b))
-j='app/engines/adam3/adam-method.js'; c='app/engines/adam3/wasm/adam-method.c'
-def near(w):   # moves within w of the best (not only equal) get the deeper look
-    ed(j,'    let top = [], best = -INF;\n    try {\n      for (const m of one.moves) {','    let top = [], best = -INF; const vals = [];\n    try {\n      for (const m of one.moves) {')
-    ed(j,'const v = deep(pos, 2, best - 1, worst, 3, end);',f'const v = deep(pos, 2, best - {w+1}, worst, 3, end);')
-    ed(j,'if (v < worst) { worst = v; if (v < best) break; }',f'if (v < worst) {{ worst = v; if (v < best - {w}) break; }}')
-    ed(j,'if (worst > best) { best = worst; top = [m]; } else if (worst === best) top.push(m);',f'vals.push([m, worst]); if (worst > best) best = worst;\n        top = vals.filter(x => x[1] >= best - {w}).map(x => x[0]);')
-v=sys.argv[1]
-if v=='near100': near(100)
-if v=='near200': near(200)
-if v=='leaf2': ed(c,'int checks[2] = {1, 1};','int checks[2] = {2, 2};')
-if v=='five':
-    ed(c,'if (n == 1 && depth4 && !check) {','if (n <= 2 && depth4 && !check) {')
-    ed(c,'depth4 = n == 3;','depth4 = n == 4;')
-    ed(j,'const v = deep(pos, 3, b4 - 1, worst, 3, end);','const v = deep(pos, 4, b4 - 1, worst, 3, end);')
+c='app/engines/adam3/wasm/adam-method.c'
+s=open(c).read()
+a='static void sortDown(int *ms, int *key, int n) {'
+assert a in s
+helpers='''/* my pieces (not pawns, not king) that are attacked and undefended, or attacked by a pawn */
+static int hanging3(int c) {
+  int n = 0;
+  for (int s = 0; s < 64; s++) {
+    int p = bd[s];
+    if (!p || colourOf(p) != c || (p & 7) == P || (p & 7) == K) continue;
+    if ((PAWNm[c ^ 1][s] & pawnBB[c ^ 1]) || (attacked(s, c ^ 1) && !attacked(s, c))) n++;
+  }
+  return n;
+}
+/* squares around the king of c that the other side attacks */
+static int ring3(int c) {
+  int n = 0, k = ksq[c];
+  for (int i = 0; i < KGn[k]; i++) n += attacked(KG[k][i], c ^ 1);
+  return n;
+}
+static int extra3(int c) {
+  int v = 0;
+  if (HANG && hanging3(c) >= 2) v -= HANG;
+  if (RING) v += RING * (ring3(c ^ 1) - ring3(c));
+  return v;
+}
+'''
+name=sys.argv[1]
+H,R={'hang150':(150,0),'ring15':(0,15),'ring40':(0,40),'both':(150,15)}[name]
+s=s.replace(a,f'#define HANG {H}\n#define RING {R}\n'+helpers+a)
+b='    best = count3(c);\n'
+assert b in s
+s=s.replace(b,'    best = count3(c) + extra3(c);\n')
+open(c,'w').write(s)

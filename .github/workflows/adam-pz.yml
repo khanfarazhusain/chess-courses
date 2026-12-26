@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [near100, near200, leaf2, five]
+        v: [hang150, ring15, ring40, both]
         shard: [0,1,2,3,4]
     steps:
       - uses: actions/checkout@v4
