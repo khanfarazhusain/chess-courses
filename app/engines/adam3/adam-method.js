@@ -217,7 +217,7 @@
       if (!safe || r.v > safe.safeV || (r.v === safe.safeV && prefer.has(uciOf(x.m)) && !prefer.has(uciOf(safe.m)))) safe = x;
     }
     const cands = new Set(kinds.filter(x => x.kind !== 'safe' || x === safe || quietKeys.has(uciOf(x.m))));
-    for (const x of cands) res.set(x, look(pos, x.m, history, true));
+    for (const x of cands) res.set(x, look(pos, x.m, history, false));
     const moves = kinds.map(x => res.has(x) ? Object.assign(entry(pos, x.m, res.get(x), startMat), { kind: x.kind })
       : { uci: uciOf(x.m), m: x.m, v: -INF, exact: false, notCandidate: true, kind: x.kind, pv: [uciOf(x.m)], leafMat: null, startMat, replies: [] })
       .sort((p, q) => q.v - p.v);
