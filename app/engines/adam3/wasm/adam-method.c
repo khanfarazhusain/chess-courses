@@ -1,6 +1,43 @@
 /* Adam 3.0's counting in C: the same steps as quiet() and deep() in ../adam-method.js, only faster.
  * The board and the move generator are Adam 2.0's (included below). Build: ./build.sh */
 #include "../../adam2/wasm/adam-search.c"
+/* the same answers as playing the move and asking, worked out without playing it (speed only) */
+static u64 DG[64];                                                            /* the diagonals through a square */
+static inline u64 ortho3(int s) { return (0x0101010101010101ULL << (s & 7)) | (0xffULL << (s & 56)); }
+static inline u64 rooks3(int s, u64 all, u64 who) { return (who & ortho3(s)) ? rookAtt(s, all) & who : 0; }
+static inline u64 bishops3(int s, u64 all, u64 who) { return (who & DG[s]) ? bishopAtt(s, all) & who : 0; }
+static int material3(int c) {
+  int v[2];
+  for (int i = 0; i < 2; i++) v[i] = VALS[P] * __builtin_popcountll(pawnBB[i]) + VALS[N] * __builtin_popcountll(knightBB[i]) + VALS[B] * __builtin_popcountll(bqBB[i] & ~rqBB[i])
+    + VALS[R] * __builtin_popcountll(rqBB[i] & ~bqBB[i]) + VALS[Q] * __builtin_popcountll(rqBB[i] & bqBB[i]) + VALS[K] * __builtin_popcountll(kingBB[i]);
+  return v[c] - v[c ^ 1];
+}
+static inline int inCheck3(int c) {
+  int k = ksq[c], by = c ^ 1;
+  if (k < 0) return 0;
+  if ((PAWNm[by][k] & pawnBB[by]) | (KNm[k] & knightBB[by]) | (KGm[k] & kingBB[by])) return 1;
+  u64 all = occ[0] | occ[1];
+  return (rooks3(k, all, rqBB[by]) | bishops3(k, all, bqBB[by])) != 0;
+}
+#define inCheck inCheck3
+static int legal3(int m) {                                                    /* my king is safe after m */
+  int f = mvFrom(m), t = mvTo(m), c = stm, by = c ^ 1, fl = mvFlag(m);
+  if (fl == 3) { make(m); int ok = !inCheck(c); unmake(); return ok; }
+  int k = f == ksq[c] ? t : ksq[c];
+  if (k < 0) return 1;
+  u64 gone = fl == 2 ? BIT(t + (c ? 8 : -8)) : 0, keep = ~(BIT(t) | gone);
+  u64 all = ((occ[0] | occ[1]) & ~(BIT(f) | gone)) | BIT(t);
+  return !(((PAWNm[by][k] & pawnBB[by]) | (KNm[k] & knightBB[by]) | (KGm[k] & kingBB[by]) | rooks3(k, all, rqBB[by] & keep) | bishops3(k, all, bqBB[by] & keep)) & keep);
+}
+static int gives3(int m) {                                                    /* m checks their king */
+  int f = mvFrom(m), t = mvTo(m), c = stm, fl = mvFlag(m), k = ksq[c ^ 1], p = bd[f] & 7;
+  if (k < 0) return 0;
+  if (fl > 1 || mvPromo(m)) { make(m); int x = inCheck(stm); unmake(); return x; }
+  u64 F = ~BIT(f), T = BIT(t), all = ((occ[0] | occ[1]) & F) | T;
+  u64 pw = (pawnBB[c] & F) | (p == P ? T : 0), kn = (knightBB[c] & F) | (p == N ? T : 0);
+  u64 rq = (rqBB[c] & F) | (p == R || p == Q ? T : 0), bq = (bqBB[c] & F) | (p == B || p == Q ? T : 0);
+  return ((PAWNm[c][k] & pw) | (KNm[k] & kn) | rooks3(k, all, rq) | bishops3(k, all, bq)) != 0;
+}
 
 /* legality without playing the move when that is certain (speed only): not in check, not the king, not en passant and
  * not on a line with my king, so it cannot be pinned */
@@ -19,7 +56,7 @@ static int fast3(int *out, int all) {
   int ms[256], c = stm, n = 0, cnt = gen(ms, 0, all), check = inCheck(c), k = ksq[c];
   for (int i = 0; i < cnt; i++) {
     if (sure3(ms[i], check, k)) { out[n++] = ms[i]; continue; }
-    make(ms[i]); if (!inCheck(c)) out[n++] = ms[i]; unmake();
+    if (legal3(ms[i])) out[n++] = ms[i];
   }
   return n;
 }
@@ -29,18 +66,15 @@ static int depth4;
 static unsigned ticks;
 static int takes3(int m) { return bd[mvTo(m)] || mvFlag(m) == 2 || mvPromo(m); }
 static const int PP3[8] = {0, 0, 0, 0, 50, 150, 350, 0};
+static int passed3(int i, int side);
 static int count3(int c) {
-  int v = material(c);
+  int v = material3(c);
   if (!lv5) return v;
-  for (int i = 8; i < 56; i++) {
-    int p = bd[i];
-    if ((p & 7) != P) continue;
-    int side = colourOf(p), r = side ? 7 - (i >> 3) : i >> 3, step = side ? -8 : 8, passed = 1;
-    if (r < 4) continue;
-    for (int j = i + step; passed && j >= 0 && j < 64; j += step)
-      for (int d = -1; d <= 1; d++) { if ((j & 7) + d < 0 || (j & 7) + d > 7) continue; int q = bd[j + d]; if ((q & 7) == P && colourOf(q) != side) passed = 0; }
-    if (passed) v += side == c ? PP3[r] : -PP3[r];
-  }
+  for (int side = 0; side < 2; side++)
+    for (u64 x = pawnBB[side] & (side ? 0x00000000ffffffffULL : 0xffffffff00000000ULL); x; x &= x - 1) {
+      int i = LSB(x), r = side ? 7 - (i >> 3) : i >> 3;
+      if (r < 7 && passed3(i, side)) v += side == c ? PP3[r] : -PP3[r];
+    }
   return v;
 }
 /* level 5: every square next to a king that the other side attacks counts 0.6 */
@@ -55,17 +89,16 @@ static int ring3(int c) {
   return __builtin_popcountll(ring & seen);
 }
 static int passed3(int i, int side) {
-  int step = side ? -8 : 8;
-  for (int j = i + step; j >= 0 && j < 64; j += step)
-    for (int d = -1; d <= 1; d++) { if ((j & 7) + d < 0 || (j & 7) + d > 7) continue; int q = bd[j + d]; if ((q & 7) == P && colourOf(q) != side) return 0; }
-  return 1;
+  u64 files = 0x0101010101010101ULL << (i & 7);
+  files |= ((files << 1) & ~0x0101010101010101ULL) | ((files >> 1) & ~0x8080808080808080ULL);
+  u64 ahead = side ? BIT(i & ~7) - 1 : (i >> 3) == 7 ? 0 : ~0ULL << ((i | 7) + 1);
+  return !(pawnBB[side ^ 1] & files & ahead);
 }
 /* the rule of the square: a passed pawn their bare king cannot catch */
 static int square3(int c) {
   int v = 0;
-  for (int i = 8; i < 56; i++) {
-    int p = bd[i];
-    if ((p & 7) != P) continue;
+  for (u64 x = pawnBB[0] | pawnBB[1]; x; x &= x - 1) {
+    int i = LSB(x), p = bd[i];
     int side = colourOf(p), them = side ^ 1;
     if (knightBB[them] | rqBB[them] | bqBB[them] || ksq[them] < 0 || !passed3(i, side)) continue;
     int to = (side ? 0 : 56) + (i & 7), d = side ? i >> 3 : 7 - (i >> 3);
@@ -90,19 +123,21 @@ static int quiet3(int alpha, int beta, int ply, int *checks) {
     if (best > alpha) alpha = best;
   } else if (ply > 24) return count3(c);
   /* a move is tried for legality only when it is needed (speed only) */
-  int ms[256], f[256], key[256], n = gen(ms, 0, 0), k = 0, any = 0;
+  /* with no quiet check left to try, only captures, promotions and pawns to the seventh are needed */
+  int few = !check && checks[c] <= 0;
+  int ms[256], f[256], key[256], n = gen(ms, few, 0), k = 0, any = 0;
+  if (few && lv5) for (u64 x = pawnBB[c] & (c ? 0x0000000000ff0000ULL : 0x0000ff0000000000ULL); x; x &= x - 1) { int s = LSB(x), t = s + (c ? -8 : 8); if (!bd[t]) ms[n++] = MK(s, t, 0, 0); }
   for (int i = 0; i < n; i++) {
     int m = ms[i], take = check || takes3(m), maybe = 0;
     if (!take && lv5 && (bd[mvFrom(m)] & 7) == P && (mvTo(m) >> 3) == (c ? 1 : 6)) take = 1;
     if (!take && checks[c] > 0) maybe = mayCheck3(m);
     if (!take && !maybe) continue;
     if (!maybe && sure3(m, check, ksq[c])) { any = 1; f[k] = m; key[k] = (bd[mvTo(m)] & 7) * 10 - (bd[mvFrom(m)] & 7) + (mvPromo(m) ? 50 : 0); k++; continue; }
-    make(m);
-    if (!inCheck(c)) { any = 1; if (maybe) take = inCheck(stm); } else take = 0;
-    unmake();
+    if (legal3(m)) { any = 1; if (maybe) take = gives3(m); } else take = 0;
     if (take) { f[k] = m; key[k] = (bd[mvTo(m)] & 7) * 10 - (bd[mvFrom(m)] & 7) + (mvPromo(m) ? 50 : 0); k++; }
   }
-  for (int i = 0; i < n && !any; i++) { if (sure3(ms[i], check, ksq[c])) { any = 1; break; } make(ms[i]); any = !inCheck(c); unmake(); }
+  for (int i = 0; i < n && !any; i++) { any = sure3(ms[i], check, ksq[c]) || legal3(ms[i]); }
+  if (!any && few) { int all2[256]; n = gen(all2, 0, 0); for (int i = 0; i < n && !any; i++) any = legal3(all2[i]); }
   if (!any) return check ? -MATE + ply : 0;
   sortDown(f, key, k);
   for (int i = 0; i < k; i++) {
@@ -196,15 +231,16 @@ static int deepRaw(int n, int a, int b, int ply) {
   }
   return best;
 }
+static void diag3(void) { if (!DG[0]) for (int i = 0; i < 64; i++) DG[i] = RAYm[4][i] | RAYm[5][i] | RAYm[6][i] | RAYm[7][i]; }
 /* the position is in input(). quietLine: captures and checks only */
 EXPORT(quietLine) int quietLine(int alpha, int beta, int ply, int checksEach, int level5) {
-  init(); setup(); lv5 = level5;
+  init(); setup(); diag3(); lv5 = level5;
   int checks[2] = {checksEach, checksEach};
   return quiet3(alpha, beta, ply, checks);
 }
 /* n moves of mine ahead; INT_MIN when the time (ms from now) ran out */
 EXPORT(deepLine) int deepLine(int n, int alpha, int beta, int ply, double ms, int level5) {
-  init(); setup(); lv5 = level5; out3 = 0; end3 = now() + ms;
+  init(); setup(); diag3(); lv5 = level5; out3 = 0; end3 = now() + ms;
   depth4 = n == 3;
   int v = deep3(n, alpha, beta, ply);
   return out3 ? -2147483647 - 1 : v;
