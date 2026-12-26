@@ -315,18 +315,21 @@
   }
 
   /* after move m: the worst the other side can leave me, n more moves of mine ahead. Exact when it is at least floor */
+  const hardest = new Map();
+  let refute = 0;
   function worstOf(pos, m, floor, n, end) {
+    const key = pos.h1 + ':' + pos.h2 + ':' + m;
     pos.make(m);
     const rs = pos.legalMoves(false);
     let worst = INF;
     if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
     else {
-      rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+      first(rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x)), hardest.get(key) || refute);
       for (const r of rs) {
         pos.make(r);
         const v = deep(pos, n, floor - 1, worst, 3, end);
         pos.unmake();
-        if (v < worst) { worst = v; if (v < floor) break; }
+        if (v < worst) { worst = v; hardest.set(key, r); if (v < floor) { refute = r; break; } }
       }
     }
     pos.unmake();
@@ -398,13 +401,6 @@
     if (!S.stop) S.pre = { fen, step: step(), top: top.map(m => m.uci) };      // stopped half way: nothing to keep
   }
 
-  function forcing(pos, m) {                                  // a check, a capture or a threat to win material
-    if (takes(pos, m) || checked(pos, m)) return true;
-    pos.make(m); pos.makeNull();
-    const x = pos.legalMoves(false).some(q => takes(pos, q) && seeMove(pos, q) > 0);
-    pos.unmakeNull(); pos.unmake();
-    return x;
-  }
   function tiePick(fen, chosen, opts = {}) {
     const ready = S.pre && S.pre.fen === fen && S.pre.step === step() ? S.pre : null;
     const one = analyse(fen, opts), pos = new Pos(fen), end = deadline();
@@ -420,7 +416,6 @@
           const worst = worstOf(pos, m.m, best, n, end);
           if (worst > best) { best = worst; into.length = 0; into.push(m); } else if (worst === best) into.push(m);
         }
-        into.best = best;
         return into;
       };
       try {
@@ -430,12 +425,7 @@
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - margin(), 1 + more, end); if (w > best) best = w; return w; });
           order = screened(order, vals);
         }
-        if (order.length === 1) top = order;
-        else {
-          const have = count(pos, pos.stm), loud = order.filter(x => forcing(pos, x.m));
-          if (loud.length) stage(loud, 2 + more, top);
-          if (!(top.length && top.best >= have + 200)) { top = []; stage(order, 2 + more, top); }
-        }      // one move left: nothing more to work out
+        if (order.length === 1) top = order; else stage(order, 2 + more, top);      // one move left: nothing more to work out
         top.sort((p, q) => one.moves.indexOf(p) - one.moves.indexOf(q));
         if (top.length > 1) top = stage(top, 3 + more, []);      // second stage: only the tied moves, one move deeper
       } catch (e) {
