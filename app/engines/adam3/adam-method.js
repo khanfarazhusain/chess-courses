@@ -314,52 +314,89 @@
     return n;
   }
 
-  function tiePick(fen, chosen, opts = {}) {
-    const one = analyse(fen, opts), pos = new Pos(fen), end = Date.now() + (S.lookMs || 90000);
-    let top = [], best = -INF;
-    const np = pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length, more = np <= 2 ? 2 : 0;   // at most two pieces (and kings and pawns): two moves deeper
-    try {
-      for (const m of one.moves) {
-        pos.make(m.m);
-        const rs = pos.legalMoves(false);
-        let worst = INF;
-        if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
-        else {
-          rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
-          for (const r of rs) {
-            pos.make(r);
-            const v = deep(pos, 2 + more, best - 1, worst, 3, end);
-            pos.unmake();
-            if (v < worst) { worst = v; if (v < best) break; }
-          }
-        }
+  /* after move m: the worst the other side can leave me, n more moves of mine ahead. Exact when it is at least floor */
+  function worstOf(pos, m, floor, n, end) {
+    pos.make(m);
+    const rs = pos.legalMoves(false);
+    let worst = INF;
+    if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
+    else {
+      rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+      for (const r of rs) {
+        pos.make(r);
+        const v = deep(pos, n, floor - 1, worst, 3, end);
         pos.unmake();
-        if (worst > best) { best = worst; top = [m]; } else if (worst === best) top.push(m);
+        if (v < worst) { worst = v; if (v < floor) break; }
       }
-      if (top.length > 1) {                              // second stage: only the tied moves, one move deeper
-        let b4 = -INF; const top4 = [];
-        for (const m of top) {
-          pos.make(m.m);
-          const rs = pos.legalMoves(false);
-          let worst = INF;
-          if (!rs.length) worst = pos.inCheck(pos.stm) ? MATE : 0;
-          else {
-            rs.sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
-            for (const r of rs) {
-              pos.make(r);
-              const v = deep(pos, 3 + more, b4 - 1, worst, 3, end);
-              pos.unmake();
-              if (v < worst) { worst = v; if (v < b4) break; }
-            }
-          }
-          pos.unmake();
-          if (worst > b4) { b4 = worst; top4.length = 0; top4.push(m); } else if (worst === b4) top4.push(m);
+    }
+    pos.unmake();
+    return worst;
+  }
+  /* at most two pieces (and kings and pawns): two moves deeper */
+  const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? 2 : 0);
+  const deadline = () => Date.now() + (S.lookMs || 90000);
+
+  /* The two stages (every move, then only the tied ones one move deeper) spread over several processors.
+   * run(job) works out worstOf in a helper. The result is the same tied moves as tiePick finds on one processor. */
+  async function deepAsync(fen, opts, run, lanes) {
+    const one = analyse(fen, opts), pos = new Pos(fen), end = deadline(), more = extra(pos);
+    let late = false;
+    const stage = async (list, n) => {
+      const got = new Array(list.length);
+      let best = -INF, next = 0;
+      const lane = async i => {
+        while (!late && next < list.length) {
+          const k = next++, w = await run(i, { fen, m: list[k].m, floor: best, n, end, step: step() });
+          if (w === null) late = true; else { got[k] = w; if (w > best) best = w; }
         }
-        top = top4;
+      };
+      if (list.length) {                                  // the first move, its replies shared out: it sets the mark for the others
+        const m = list[0].m;
+        pos.make(m);
+        const rs = pos.legalMoves(false).sort((x, y) => captureValue(pos, y) - captureValue(pos, x));
+        let worst = rs.length ? INF : pos.inCheck(pos.stm) ? MATE : 0, at = 0;
+        pos.unmake();
+        const one = async i => {
+          const r = rs[at++], v = await run(i, { fen, m, r, beta: worst, floor: best, n, end, step: step() });
+          if (v === null) late = true; else if (v < worst) worst = v;
+        };
+        if (rs.length) await one(0);
+        await Promise.all(Array.from({ length: lanes }, async (_, i) => { while (!late && at < rs.length) await one(i); }));
+        next = 1;
+        if (!late) { got[0] = worst; best = worst; }
       }
-    } catch (e) {
-      if (e !== deep) throw e;
-      if (!top.length) return chosen;                                  // too long for this position: the one-move look stands
+      await Promise.all(Array.from({ length: lanes }, (_, i) => lane(i)));
+      return list.filter((m, k) => got[k] === best);
+    };
+    let top = await stage(one.moves, 2 + more);
+    if (!late && top.length > 1) { const deeper = await stage(top, 3 + more); if (!late) top = deeper; }
+    S.pre = { fen, step: step(), top: top.map(m => m.uci) };
+  }
+
+  function tiePick(fen, chosen, opts = {}) {
+    const ready = S.pre && S.pre.fen === fen && S.pre.step === step() ? S.pre : null;
+    const one = analyse(fen, opts), pos = new Pos(fen), end = deadline();
+    let top = [];
+    if (ready) {
+      top = ready.top.map(u => one.moves.find(m => m.uci === u)).filter(Boolean);
+      if (!top.length) return chosen;
+    } else {
+      const more = extra(pos);
+      const stage = (list, n, into) => {
+        let best = -INF;
+        for (const m of list) {
+          const worst = worstOf(pos, m.m, best, n, end);
+          if (worst > best) { best = worst; into.length = 0; into.push(m); } else if (worst === best) into.push(m);
+        }
+        return into;
+      };
+      try {
+        stage(one.moves, 2 + more, top);
+        if (top.length > 1) top = stage(top, 3 + more, []);      // second stage: only the tied moves, one move deeper
+      } catch (e) {
+        if (e !== deep) throw e;
+        if (!top.length) return chosen;                                // too long for this position: the one-move look stands
+      }
     }
     /* moves that count the same: the one that attacks the squares around their king most, then the one that leaves the
      * fewest replies, then the one that goes farthest forward, then one
@@ -382,5 +419,15 @@
 
   const evaluate = pos => pos.material(pos.stm);
   const evalArray = (a, stm) => { let n = 0; const V = { p: 100, n: 300, b: 300, r: 500, q: 900, k: 0 }; for (const p of a) if (p) n += p.c === stm ? V[p.t] : -V[p.t]; return n; };
-  Object.assign(S, { analyse, analyseCourse, tiePick, replies, evaluate, evalArray });
+  /* a helper's job; null when the time ran out */
+  function job(d) {
+    S.step = d.step;
+    const pos = new Pos(d.fen);
+    try {
+      if (d.r === undefined) return worstOf(pos, d.m, d.floor, d.n, d.end);
+      pos.make(d.m); pos.make(d.r);                                   // one reply only
+      return deep(pos, d.n, d.floor - 1, d.beta, 3, d.end);
+    } catch (e) { if (e !== deep) throw e; return null; }
+  }
+  Object.assign(S, { deepAsync, job, analyse, analyseCourse, tiePick, replies, evaluate, evalArray });
 })(typeof self !== 'undefined' ? self : this);

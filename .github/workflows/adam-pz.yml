@@ -13,10 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [app, all1]
+        v: [app]
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ "${{ matrix.v }}" = all1 ]; then sed -i 's/more = np <= 2 ? 2 : 0;/more = np <= 2 ? 2 : 1;/;s/(S.lookMs || 90000)/(S.lookMs || 180000)/' app/engines/adam3/adam-method.js; fi
           V=${{ matrix.v }} node lab/pz/pz.js "$PWD/app" 5 ${{ matrix.shard }} 20
