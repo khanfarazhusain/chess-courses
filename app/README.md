@@ -113,18 +113,24 @@ is never taught as a good one but asked as "avoid the trap".
 
 ## Opening Repertoire (`learn/repertoire.js`, route `#learn/repertoire`)
 
-One main line, and White's answer to **every** legal Black move at each step of it (pilot: the Italian Game, 192 Black moves in 6 steps).
-Black moves with the same answer stand together with one short reason, so there are few things to remember: free pieces, "nobody guards e5",
-and one usual answer per step. The lesson shows every answer on the board; the drill plays any Black move and asks for the answer.
+87 openings, for White or Black. Each has one main line, and an answer to **every** legal move of the other side at each step of it (17,496 answers).
+The moves played most in real games come first ("Learn these first", shares from Lichess games rated 1000 to 2000).
+Moves with the same answer stand together with one short reason, so there are few things to remember: free pieces, "nobody guards e5",
+and one usual answer per step. The lesson shows every answer on the board; the drill plays any of these moves and asks for the answer.
 After the answer both show how the game can go on (three more moves of each side, with a reason for each).
-An answer is known after 2 right in a row. Saved in `P.rep['O01']`.
+An answer is known after 2 right in a row. Saved in `P.rep[id]`.
 
-The answers come from Stockfish 18 on GitHub Actions (`.github/workflows/opening-replies.yml`, 20 shards, `tools/opening_replies/engine.py`);
+The Italian Game is written by hand. Its answers come from Stockfish 18 on GitHub Actions (`.github/workflows/opening-replies.yml`, 20 shards, `tools/opening_replies/engine.py`);
 its merged report is saved as `tools/opening_replies/replies.json`. The groups and reasons are written by hand in `tools/opening_replies/italian.py`.
 `python3 app/tools/opening_replies/build.py` checks them against the report and writes `learn/repertoire/O01.json`. It stops when a legal
 Black move has no answer, or when an answer is more than 0.4 of a pawn below the engine's best move.
 
 The lines after the answers are the engine's own lines from the report; `lines.py` plays out the few that were cut short (`lines.json`).
+
+All other openings are built by `tools/opening_replies/build_all.py --replies DIR --counts DIR` from two runs on GitHub Actions:
+`opening-replies-all.yml` (Stockfish, `engine_all.py`) and `opening-counts.yml` (how often each move is played, `count.py`). Download the artifacts of both
+runs into two folders first. It shares one answer between moves when that costs at most 0.4 of a pawn, writes the reasons from the board, links a move that
+leads into another opening, and adds counts and plan to `O01.json`. A main-line move the engine likes much less (mostly gambits) keeps its place and says so.
 
 ## Learn like Adam (`learn/adam-course.js`, route `#learn/adam`)
 

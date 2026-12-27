@@ -157,7 +157,10 @@ def build(op, title, side, line, rep, freq, train, links):
             item[m] = {'row': [m, a, own, ok, ev.get(a), round(w, 2), ' '.join(cont[1:]), ix, share, to], 'free': free}
         order = sorted(item, key=lambda m: (-(item[m]['row'][8] or 0), -item[m]['row'][5]))
         n = Counter(item[m]['row'][1] for m in order if not item[m]['free'])
-        usual = nxt if nxt and n[nxt] >= max(n.values()) * .5 else n.most_common(1)[0][0]
+        if not n:                                         # few legal moves, and each one gives something
+            usual = item[san]['row'][1]
+        else:
+            usual = nxt if nxt and n[nxt] >= max(n.values()) * .5 else n.most_common(1)[0][0]
         groups, special = [], []
 
         def add(ans, head, moves):
@@ -170,7 +173,8 @@ def build(op, title, side, line, rep, freq, train, links):
                     row[2] = ''
                 rows_.append(row)
             groups.append({'a': ans, 'h': head, 'r': r, 'm': rows_})
-        add(usual, 'The usual answer', [m for m in order if item[m]['row'][1] == usual and not item[m]['free']])
+        if n:
+            add(usual, 'The usual answer', [m for m in order if item[m]['row'][1] == usual and not item[m]['free']])
         if san in item and item[san]['row'][1] != usual and not item[san]['free']:
             a = item[san]['row'][1]
             add(a, 'The main line', [m for m in order if item[m]['row'][1] == a and not item[m]['free']])
@@ -191,7 +195,7 @@ def build(op, title, side, line, rep, freq, train, links):
             add('', 'Special answers', sorted(special, key=order.index))
             groups[-1]['r'] = 'These moves need their own answer.'
         top = [[m, item[m]['row'][8]] for m in order if (item[m]['row'][8] or 0) >= 5][:6]
-        steps.append({'ply': ply, 'lead': f'Usual answer: {usual}', 'ready': reason(after[groups[0]['m'][0][0]], usual), 'top': top, 'groups': groups})
+        steps.append({'ply': ply, 'lead': f'Usual answer: {usual}', 'ready': reason(after[groups[0]['m'][0][0] if n else san], usual), 'top': top, 'groups': groups})
         b.push_san(san)
     d = {'id': op, 't': title, 'side': side, 'line': line, 'ask': ASK, 'why': list(says), 'steps': steps}
     d.update(extra(train, side))
