@@ -3,7 +3,7 @@
 
     curl .../lichess_db_standard_rated_YYYY-MM.pgn.zst | zstd -dc | python count.py --seconds 300 --out counts.json
 
-Reads PGN from stdin for a fixed time. Rated blitz, rapid and classical games, both players 1000-2000, starting with 1.e4.
+Reads PGN from stdin for a fixed time. Rated blitz, rapid and classical games, both players 1000-2000.
 Writes {"games": n, "seq": {"e4 e5 Nf3": games that began like this}} for the first PLIES half-moves, rare ones left out.
 """
 import argparse
@@ -21,7 +21,7 @@ SPEED = re.compile(r'\[Event "Rated (Blitz|Rapid|Classical)')
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seconds', type=int, default=300)
-    ap.add_argument('--least', type=int, default=5)
+    ap.add_argument('--least', type=int, default=8)
     ap.add_argument('--out', required=True)
     A = ap.parse_args()
     end, seq, games, n, ok, elo = time.time() + A.seconds, Counter(), 0, 0, False, []
@@ -33,7 +33,7 @@ def main():
         elif ln.startswith(('[WhiteElo', '[BlackElo')):
             v = ln.split('"')[1]
             elo.append(int(v) if v.isdigit() else 0)
-        elif ln.startswith('1. e4') and ok and len(elo) == 2 and all(1000 <= e <= 2000 for e in elo):
+        elif ln.startswith('1. ') and ok and len(elo) == 2 and all(1000 <= e <= 2000 for e in elo):
             mv = CLEAN.sub(' ', ln[:1200]).split()[:PLIES]
             games += 1
             for i in range(1, len(mv) + 1):
