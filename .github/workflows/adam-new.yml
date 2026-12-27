@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [pphi, pplo, pp3]
+        v: [tie5, two5, all4]
         set: [old, new, new2]
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
