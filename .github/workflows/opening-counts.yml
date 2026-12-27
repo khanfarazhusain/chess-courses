@@ -2,9 +2,6 @@ name: Opening counts
 # How often people play each opening move (app/tools/opening_replies/count.py): the first games of 20 Lichess months in parallel.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['app/tools/opening_replies/count.py']
 permissions:
   contents: read
 jobs:

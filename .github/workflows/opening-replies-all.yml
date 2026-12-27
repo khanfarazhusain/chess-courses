@@ -2,9 +2,6 @@ name: Opening replies, all openings
 # The student's best answer to every legal opponent move along every opening's main line (app/tools/opening_replies/engine_all.py).
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['app/tools/opening_replies/engine_all.py']
 permissions:
   contents: read
 jobs:
