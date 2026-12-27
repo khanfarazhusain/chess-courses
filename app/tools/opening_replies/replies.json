@@ -1,0 +1,15764 @@
+[
+{
+"op": "O01",
+"ply": 1,
+"black": "Na6",
+"fen": "r1bqkbnr/pppppppp/n7/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+"depth": 22,
+"threat": [
+81,
+"c5 Nf3 e6 Nc3 Nc7"
+],
+"best": [
+[
+"Nc3",
+113,
+"Nc3 c6 Bxa6 bxa6 Nf3 d5 O-O e6 d4"
+],
+[
+"Nf3",
+108,
+"Nf3 e6 Nc3 d5 d4 Bb4 Bd2 Nb8 e5"
+],
+[
+"d4",
+95,
+"d4 c6 Nc3 Nc7 Bd3 g6 Nf3 Bg7 O-O"
+],
+[
+"Be2",
+82,
+"Be2 d6 Nc3 c5 Nf3 e5 Bxa6 bxa6 d3"
+],
+[
+"a3",
+79,
+"a3 c6 Bxa6 bxa6 d4 d5 e5 a5 Nf3"
+],
+[
+"h3",
+79,
+"h3 e6 d4 d5 Nd2 c5 Ngf3 cxd4 exd5"
+],
+[
+"c3",
+78,
+"c3 d6 d4 Nf6 Bd3 g6 Nf3 Bg7 O-O"
+],
+[
+"Bc4",
+77,
+"Bc4"
+],
+[
+"h4",
+75,
+"h4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 a3"
+],
+[
+"Bxa6",
+74,
+"Bxa6 bxa6 Nc3 Bb7 d4 e6 Nge2 Nf6 Qd3"
+],
+[
+"b3",
+70,
+"b3 d5 Bb2 dxe4 Bb5+ Bd7 Bxa6 bxa6 Qe2"
+],
+[
+"d3",
+67,
+"d3 c5 c3 e6 Nf3 d5 e5 Bd7 d4"
+],
+[
+"Qf3",
+61,
+"Qf3 e6 d4 d5 exd5 Qxd5 a3 Bd7 Be3"
+],
+[
+"f4",
+56,
+"f4 d5 exd5 Qxd5 Nf3 Nh6 Nc3 Qe6+ Be2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "Nc6",
+"fen": "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+"depth": 22,
+"threat": [
+-37,
+"Nf6"
+],
+"best": [
+[
+"d4",
+59,
+"d4 d5 e5 Bf5 Be2 f6 f4 e6 c3"
+],
+[
+"Nf3",
+30,
+"Nf3 e5 Bc4 Nf6 d3 Bc5 O-O d6 c3"
+],
+[
+"Nc3",
+19,
+"Nc3 e5"
+],
+[
+"Bb5",
+10,
+"Bb5 d5 e5 Bd7 Bxc6 bxc6 Nf3 e6 b3"
+],
+[
+"h3",
+7,
+"h3 Nf6 Nc3 e5 Nf3 Bb4 Bd3 O-O O-O"
+],
+[
+"a3",
+-1,
+"a3 Nf6 Nc3 d5 exd5 Nxd5 Nf3 e5 Bb5"
+],
+[
+"d3",
+-8,
+"d3 e5 Nf3 Nf6 g3 d5 exd5 Nxd5 Bg2"
+],
+[
+"Be2",
+-20,
+"Be2 Nf6 Nc3 d5 exd5 Nxd5 Nf3 Nf4 Bf1"
+],
+[
+"Bd3",
+-24,
+"Bd3 d5 exd5 Qxd5 Nf3 Bg4 Nc3 Qe6+ Qe2"
+],
+[
+"Bc4",
+-28,
+"Bc4 e6 Nf3 d5 exd5 exd5 Bb5 a6 Qe2+"
+],
+[
+"c3",
+-29,
+"c3 d5 d3 e5 Nf3 dxe4 dxe4 Qxd1+ Kxd1"
+],
+[
+"f4",
+-30,
+"f4 d5 exd5 Qxd5 Nc3 Qe6+ Qe2 Nd4 Qxe6"
+],
+[
+"c4",
+-33,
+"c4 e5 Nf3 Bc5 d3 d6 Be3 Nf6 Be2"
+],
+[
+"Ne2",
+-43,
+"Ne2 Nf6 d4 Nxe4 d5 Nb8 g4 e6 Bg2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "Nf6",
+"fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+"depth": 24,
+"threat": [
+-144,
+"Nxe4 Nf3 d5 d4 g6"
+],
+"best": [
+[
+"e5",
+70,
+"e5 Nd5 d4 d6 c4 Nb6 exd6 exd6 Nc3"
+],
+[
+"Nc3",
+29,
+"Nc3"
+],
+[
+"d3",
+11,
+"d3 c5 f4 Nc6 Be2 d6 Nf3 g6 O-O"
+],
+[
+"Qe2",
+-27,
+"Qe2 Nc6 e5 Nd5 Qe4 e6 Nf3 f5 Qe2"
+],
+[
+"Bd3",
+-30,
+"Bd3 e5 Nc3 Bc5 Nf3 O-O O-O Re8 Bc4"
+],
+[
+"Qf3",
+-60,
+"Qf3 Nc6 Nc3 e5 Bd3 Nd4 Qg3 d6 Nge2"
+],
+[
+"f3",
+-67,
+"f3 e5 d4 exd4 Qxd4 Nc6 Qf2 d5 Nc3"
+],
+[
+"Nf3",
+-80,
+"Nf3 Nxe4 d4 g6 Bd3 Nf6 O-O Bg7 c4"
+],
+[
+"d4",
+-83,
+"d4 Nxe4 Nf3 g6 Bd3 Nf6 c4 Bg7 Nc3"
+],
+[
+"Bc4",
+-91,
+"Bc4 Nxe4 Bxf7+ Kxf7 Qh5+ Kg8 Qd5+ e6 Qxe4"
+],
+[
+"Be2",
+-100,
+"Be2 Nxe4 Nf3 g6 c4 d6 d3 Nf6 d4"
+],
+[
+"c4",
+-105,
+"c4 Nxe4 Qc2 Nf6 d4 g6 Nc3 Bg7 Nf3"
+],
+[
+"c3",
+-110,
+"c3 Nxe4 d4 d6 Nf3 g6 Bd3 Nf6 O-O"
+],
+[
+"h3",
+-115,
+"h3 Nxe4 d3 Nf6 d4 d5 Nf3 Bf5 c4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "Nh6",
+"fen": "rnbqkb1r/pppppppp/7n/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+"depth": 22,
+"threat": [
+49,
+"c5 Ne2"
+],
+"best": [
+[
+"Nc3",
+128,
+"Nc3 c5 Nf3 Ng8 d4 cxd4 Nxd4 Nc6 Be3"
+],
+[
+"d4",
+122,
+"d4 c6 Nc3 d5 Bf4 dxe4 Nxe4 Nf5 Nf3"
+],
+[
+"Nf3",
+111,
+"Nf3 c6 Nc3 g6 d4 Bg7 Bf4 d5 Qd2"
+],
+[
+"h3",
+88,
+"h3 c6 c4 d5 cxd5 cxd5 exd5 Qxd5 Nc3"
+],
+[
+"Be2",
+85,
+"Be2 c6 d4 d5 Nc3 g6 Nf3 Bg7 a4"
+],
+[
+"c3",
+83,
+"c3 d5 exd5 g6 d4 Bg7 Nf3 Qxd5 Nbd2"
+],
+[
+"Bc4",
+77,
+"Bc4 e6 Nc3 c5 Nf3 a6 d4 b5 Bd3"
+],
+[
+"a3",
+71,
+"a3 c5"
+],
+[
+"c4",
+73,
+"c4 Nc6 d4 e5 dxe5 d6 exd6 Qxd6 Qxd6"
+],
+[
+"Ne2",
+69,
+"Ne2 d5 exd5 Qxd5 Nbc3 Qa5 d4 g6 Bf4"
+],
+[
+"a4",
+68,
+"a4 c5 d4 cxd4 Nf3 Nc6 Nxd4 g6 Be3"
+],
+[
+"d3",
+60,
+"d3 d5 exd5 Qxd5 Nc3 Qa5 Bd2 Nf5 Nf3"
+],
+[
+"h4",
+54,
+"h4 d5 exd5 c6 c4 cxd5 cxd5 e6 d4"
+],
+[
+"b3",
+42,
+"b3 e6 d4 d5 Bd3 c5 Nf3 dxe4 Bxe4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "a5",
+"fen": "rnbqkbnr/1ppppppp/8/p7/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+14,
+"e5 Nf3 Nc6 Bb5 Nf6"
+],
+"best": [
+[
+"d4",
+94,
+"d4 e6 Bd3 d5 Nc3 a4 a3 Nf6 e5"
+],
+[
+"Nc3",
+94,
+"Nc3 e6 d4 d5 Bd3 a4 a3 Nf6 e5"
+],
+[
+"a3",
+79,
+"a3 e5 Nf3 Nf6 Nc3 d6 d4 exd4 Qxd4"
+],
+[
+"Nf3",
+77,
+"Nf3 e6 d4 d5 Nc3 Bb4 e5 h6 h4"
+],
+[
+"c3",
+60,
+"c3 d6 d4 Nf6 Bd3 g6 f4 Bg7 Nf3"
+],
+[
+"Be2",
+57,
+"Be2 e5 Nf3 Nf6 d4 Nxe4 dxe5 d5 O-O"
+],
+[
+"a4",
+55,
+"a4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 h3"
+],
+[
+"h3",
+48,
+"h3 e5 d4 exd4 Qxd4 Nc6 Qe3 Bd6 e5"
+],
+[
+"e5",
+44,
+"e5 d6 f4 c5 d4 cxd4 Qxd4 Nc6 Qf2"
+],
+[
+"Bc4",
+40,
+"Bc4 c6 d4 d5 exd5 cxd5 Be2 Nc6 Na3"
+],
+[
+"g3",
+42,
+"g3 e5 Nf3 Nf6 Nc3 Bb4 Nxe5 O-O Nc4"
+],
+[
+"c4",
+40,
+"c4 e5 Ne2 Bb4 a3 Bc5 d4 exd4 Nxd4"
+],
+[
+"Ne2",
+36,
+"Ne2 e6 d4 d5 Nbc3 Nf6 e5 Nfd7 Be3"
+],
+[
+"f4",
+29,
+"f4 c6 Nf3 d5 d3 e6 Be3 Be7 Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "a6",
+"fen": "rnbqkbnr/1ppppppp/p7/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+6,
+"c5 Nf3 d6 d4 cxd4"
+],
+"best": [
+[
+"d4",
+67,
+"d4 e6 Nc3 d5 Nf3 Nf6 e5 Nfd7 Ne2"
+],
+[
+"Nf3",
+58,
+"Nf3 c5 c3 d5 exd5 Qxd5 d4 Nf6 Be3"
+],
+[
+"Be2",
+40,
+"Be2 c5 c3 e6 d4 d5 e5 Ne7 Nf3"
+],
+[
+"Nc3",
+34,
+"Nc3 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Be3"
+],
+[
+"c3",
+27,
+"c3"
+],
+[
+"c4",
+31,
+"c4 e5"
+],
+[
+"d3",
+29,
+"d3 e5 Nc3 Nc6 f4 d6 g3 g6 Nf3"
+],
+[
+"h3",
+25,
+"h3 c5 Nf3 Nc6 Nc3 b5 d4 cxd4 Nxd4"
+],
+[
+"Ne2",
+23,
+"Ne2 c5 d4 cxd4 Nxd4 Nf6 Bd3 Nc6 Nxc6"
+],
+[
+"f4",
+15,
+"f4 e6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3"
+],
+[
+"a3",
+13,
+"a3 c5 Nc3 d6 Nge2 Nf6 d4 cxd4 Nxd4"
+],
+[
+"Bd3",
+10,
+"Bd3 c5 Nf3 g6 c3 Nc6 Be2 Nf6 e5"
+],
+[
+"a4",
+7,
+"a4 c5 Nc3 Nc6 Nf3 Nf6 d4 cxd4 Nxd4"
+],
+[
+"h4",
+2,
+"h4 d5 exd5 c6 d4 cxd5 c3 Nf6 Nf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "b5",
+"fen": "rnbqkbnr/p1pppppp/8/1p6/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 23,
+"threat": [
+28,
+"Bb7 Bxb5 Bxe4 Nf3 c6"
+],
+"best": [
+[
+"Bxb5",
+161,
+"Bxb5 Bb7 d3 c5 Nf3 e6 O-O Nf6 c4"
+],
+[
+"d4",
+107,
+"d4 a6 a4 b4 Nd2 e6 Bd3 d5 Ngf3"
+],
+[
+"Qf3",
+76,
+"Qf3 a6 a4 b4 d4 e6 Bd3 Bb7 Nh3"
+],
+[
+"Nf3",
+76,
+"Nf3 Bb7 Bxb5 Bxe4 O-O c6 Be2 d5 d4"
+],
+[
+"e5",
+69,
+"e5 a6 a4 Bb7 Nf3 b4 d4 e6 Nbd2"
+],
+[
+"Ne2",
+67,
+"Ne2 Bb7 Ng3 a6 d4 d5 Nc3 Nf6 e5"
+],
+[
+"a3",
+57,
+"a3 Bb7 Bxb5 Bxe4 Nf3 c6 Ba4 e6 O-O"
+],
+[
+"c3",
+57,
+"c3 Bb7 f3 b4 a3 bxc3 Nxc3 c5 Nge2"
+],
+[
+"Qe2",
+49,
+"Qe2 Bb7"
+],
+[
+"a4",
+50,
+"a4 Bb7 e5 b4 d4 c5 dxc5 Qc7 Bf4"
+],
+[
+"Bd3",
+41,
+"Bd3 Bb7 Nf3 c5 c3 e6 O-O a6 a4"
+],
+[
+"h4",
+40,
+"h4 Bb7 e5 c5 Nf3 Bxf3 Qxf3 Nc6 Bxb5"
+],
+[
+"Be2",
+37,
+"Be2 Bb7 d3 e6 Nf3 c5 O-O Nc6 c3"
+],
+[
+"d3",
+37,
+"d3 c5 c3 e6 a4 b4 cxb4 cxb4 Be3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "b6",
+"fen": "rnbqkbnr/p1pppppp/1p6/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+19,
+"Bb7 Nc3 e6 d4 Bb4"
+],
+"best": [
+[
+"d4",
+95,
+"d4 Bb7 Bd3 e6 Nf3 d6 O-O Nd7 Qe2"
+],
+[
+"Nc3",
+76,
+"Nc3 c5 Nge2 e6 d4 cxd4 Nxd4 a6 Bd3"
+],
+[
+"Nf3",
+73,
+"Nf3 Bb7 Nc3 e6 d4 Bb4 Bd3 Nf6 Nd2"
+],
+[
+"h4",
+54,
+"h4"
+],
+[
+"a3",
+50,
+"a3 c5"
+],
+[
+"Ne2",
+49,
+"Ne2 d5 e5 d4 c3 Nc6 Nxd4 Nxd4 cxd4"
+],
+[
+"b3",
+41,
+"b3 e6 Bb2 Bb7 Nc3 a6 d4 Bb4 Qf3"
+],
+[
+"c4",
+34,
+"c4 e5 Nf3 Nc6 Nc3 Nf6 g3 Bc5 Bg2"
+],
+[
+"g3",
+30,
+"g3 Bb7 Bg2 Nf6 d3 c5 Nh3 g6 O-O"
+],
+[
+"Be2",
+24,
+"Be2 Bb7 Bf3 c5 c3 e6 d4 d5 exd5"
+],
+[
+"e5",
+24,
+"e5 c5 d4 cxd4 Nf3 Bb7 Nxd4 e6 Nd2"
+],
+[
+"Bc4",
+20,
+"Bc4 Bb7 Nf3 e6 Qe2 Bxe4 Qxe4 d5 Qe2"
+],
+[
+"Bd3",
+19,
+"Bd3 Bb7 Nf3 e6 O-O c5 Re1 Nc6 Bf1"
+],
+[
+"d3",
+18,
+"d3 Bb7 Nf3 c5 Nc3 e6 d4 cxd4 Nxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "c5",
+"fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+-31,
+"g6 d4 cxd4 Nf3 Bg7"
+],
+"best": [
+[
+"Nf3",
+35,
+"Nf3 Nc6 Nc3 e5 Bc4 Be7 d3 d6 O-O"
+],
+[
+"Nc3",
+34,
+"Nc3 Nc6 Nf3 e5 Bc4 Be7 d3 d6 Nd2"
+],
+[
+"c3",
+23,
+"c3 Nf6 e5 Nd5 Nf3 d6 d4 cxd4 cxd4"
+],
+[
+"Be2",
+16,
+"Be2 Nc6 Nf3 Nf6 Nc3 d5 exd5 Nxd5 O-O"
+],
+[
+"d4",
+13,
+"d4 cxd4 Nf3 e5 c3 Nc6 cxd4 exd4 Nxd4"
+],
+[
+"h3",
+9,
+"h3 g6 Nf3 Bg7 c3 Nf6 e5 Nd5 Qb3"
+],
+[
+"c4",
+3,
+"c4 Nc6 Ne2 Nf6 Nbc3 e6 d4 d5 cxd5"
+],
+[
+"Ne2",
+1,
+"Ne2 Nf6 Nbc3 d5 exd5 Nxd5 Nxd5 Qxd5 d4"
+],
+[
+"Na3",
+0,
+"Na3 Nc6 Bb5 e6 Bxc6 bxc6 e5 Qg5 Nf3"
+],
+[
+"Bc4",
+-7,
+"Bc4 Nf6 e5 d5 Bb5+ Bd7 Be2 Ng8 c3"
+],
+[
+"a4",
+-7,
+"a4 Nc6 Nc3 g6 Nf3 Bg7 Bb5 Nf6 h3"
+],
+[
+"g3",
+-8,
+"g3 d5"
+],
+[
+"d3",
+-14,
+"d3 Nc6 g3 Nf6 Bg2 d5 exd5 Nxd5 Ne2"
+],
+[
+"f4",
+-14,
+"f4 e6 Nf3 d5 Bb5+ Nd7 Nc3 d4 Ne2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "c6",
+"fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 23,
+"threat": [
+4,
+"d5 e5 c5 c3 Nc6"
+],
+"best": [
+[
+"d4",
+33,
+"d4 d5 e5 Bf5 Be2 e6 Nf3 c5 O-O"
+],
+[
+"Nf3",
+31,
+"Nf3 d5 e5 Bf5 Be2 c5 d4 e6 O-O"
+],
+[
+"c3",
+31,
+"c3 d5 e5 Bf5 Nf3 e6 d4 c5 Be2"
+],
+[
+"Be2",
+30,
+"Be2 d5 e5 c5 Nf3 Nc6 O-O a6 c3"
+],
+[
+"Nc3",
+30,
+"Nc3 d5 Nf3 Bg4 d4 Nf6 h3 Bxf3 gxf3"
+],
+[
+"c4",
+29,
+"c4 d5 exd5 cxd5 d4 Nf6 Nc3 Nc6 Nf3"
+],
+[
+"d3",
+27,
+"d3 d5 Nf3 dxe4 dxe4 Qxd1+ Kxd1 Nf6 Nbd2"
+],
+[
+"a3",
+24,
+"a3 d5 e5 c5 c3 Bf5 d4 e6 Nf3"
+],
+[
+"f3",
+20,
+"f3 c5 Nc3 Nc6 Nge2 Nd4 Na4 e5 c3"
+],
+[
+"h3",
+11,
+"h3 d5 exd5 cxd5 d4 Nc6 c4 e6 cxd5"
+],
+[
+"h4",
+4,
+"h4 d5 e5 c5 c3 Nc6 d4 Bf5 Bb5"
+],
+[
+"e5",
+1,
+"e5 d6 exd6 exd6 d4 d5 Nf3 Bd6 Bd3"
+],
+[
+"f4",
+-3,
+"f4 d5 d3 dxe4 dxe4 Qxd1+ Kxd1 Nf6 e5"
+],
+[
+"Qe2",
+-12,
+"Qe2 d5 d3 dxe4 dxe4 e5 g3 Bb4+ Bd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "d5",
+"fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+-132,
+"dxe4 Nc3 Nf6 d4 Bf5"
+],
+"best": [
+[
+"exd5",
+72,
+"exd5 Qxd5 Nc3 Qa5 Nf3 Nf6 d4 Bf5 Ne5"
+],
+[
+"e5",
+8,
+"e5 c5 c3 Nc6 d4 a6 Be2 Bf5 Nf3"
+],
+[
+"d3",
+-4,
+"d3 dxe4 dxe4 Qxd1+ Kxd1 Nc6 Nf3 Nf6 Nbd2"
+],
+[
+"Bd3",
+-39,
+"Bd3 dxe4 Bxe4 e5 Qf3 c6 Ne2 g6 d4"
+],
+[
+"Nc3",
+-46,
+"Nc3 d4 Nb1 Nf6 e5 Nd5 c4 Nb4 d3"
+],
+[
+"Qf3",
+-63,
+"Qf3 dxe4 Qxe4 Nf6 Qd3 Bd7 Nf3 Nc6 Qe3"
+],
+[
+"d4",
+-68,
+"d4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bf4"
+],
+[
+"Qe2",
+-71,
+"Qe2 dxe4 Qxe4 Nf6 Qd3 Bd7 Nf3 Nc6 Qe3"
+],
+[
+"Bb5+",
+-71,
+"Bb5+ c6 Bd3 e5 exd5 cxd5 Bb5+ Nc6 d4"
+],
+[
+"h3",
+-78,
+"h3 dxe4 Nc3 Nf6 d4 exd3 Bxd3 Nc6 Nf3"
+],
+[
+"f3",
+-84,
+"f3 e5 d4 dxe4 dxe5 Qxd1+ Kxd1 Nc6 fxe4"
+],
+[
+"a3",
+-98,
+"a3 dxe4 Nc3 Nf6 d4 Bf5 f3 e6 Bg5"
+],
+[
+"Nf3",
+-101,
+"Nf3 dxe4 Ng5 e5 d3 exd3 Bxd3 Be7 Nf3"
+],
+[
+"Ne2",
+-107,
+"Ne2 dxe4 Ng3 Nf6 Nc3 Nc6 h3 e5 d3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "d6",
+"fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 23,
+"threat": [
+-15,
+"Nf6 Nc3 c5 Nf3 Nc6"
+],
+"best": [
+[
+"d4",
+61,
+"d4"
+],
+[
+"Nf3",
+41,
+"Nf3 c5 d4 Nf6 Nc3 cxd4 Nxd4 a6 f3"
+],
+[
+"Nc3",
+39,
+"Nc3 c5 Nge2 e5 Nd5 Nf6 Nec3 Nxd5 Nxd5"
+],
+[
+"Ne2",
+38,
+"Ne2 Nf6 Nbc3 e6 d4 b5 a3 Bb7 d5"
+],
+[
+"g3",
+30,
+"g3 d5 exd5 Qxd5 Nf3 Bg4 Bg2 Nc6 d3"
+],
+[
+"Be2",
+20,
+"Be2 Nf6 Nc3 c5 Nf3 e5 Bc4 Be7 d3"
+],
+[
+"c3",
+20,
+"c3 Nf6 Qc2 e5 d4 d5 Nf3 Nxe4 Nxe5"
+],
+[
+"Bb5+",
+18,
+"Bb5+ c6 Be2 Nf6 Nc3 c5 Nf3 e5 Bc4"
+],
+[
+"c4",
+14,
+"c4 c5 Ne2 e5 Nbc3 Nc6 d3 g6 g3"
+],
+[
+"a3",
+12,
+"a3 c5 Nf3 Nf6 Nc3 Nc6 d4 cxd4 Nxd4"
+],
+[
+"f4",
+12,
+"f4 c5 Nf3 Nc6 Nc3 g6 Bb5 Bd7 O-O"
+],
+[
+"f3",
+9,
+"f3 c5 d4 cxd4 Qxd4 Nf6 Nc3 Nc6 Qf2"
+],
+[
+"h3",
+8,
+"h3 Nf6 Nc3 c5 Nf3 Nc6 d4 cxd4 Nxd4"
+],
+[
+"a4",
+5,
+"a4 Nf6 Nc3 c5 Nf3 Nc6 d4 cxd4 Nxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "e5",
+"fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+-27,
+"Nf6 Nc3 Bb4 Nf3 O-O"
+],
+"best": [
+[
+"Nf3",
+37,
+"Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5"
+],
+[
+"Nc3",
+21,
+"Nc3 Nf6 Nf3 Nc6 d4 exd4 Nxd4 Bb4 Nxc6"
+],
+[
+"Bc4",
+14,
+"Bc4 Nf6 Nc3 Bc5 Nf3 d6 d4 exd4 Nxd4"
+],
+[
+"a3",
+1,
+"a3 Nf6 Nc3 d5 exd5 Nxd5 Nf3 Nxc3 bxc3"
+],
+[
+"d3",
+-2,
+"d3 Nc6 Nf3 Nf6 g3 Bc5 Bg2 d6 O-O"
+],
+[
+"h3",
+-9,
+"h3 Nf6 Nc3 Bb4 a3 Ba5 Nf3 O-O Be2"
+],
+[
+"d4",
+-11,
+"d4 exd4"
+],
+[
+"Ne2",
+-11,
+"Ne2 Bc5 d4 exd4 Nxd4 Nf6 Nb3 Nxe4 Nxc5"
+],
+[
+"Be2",
+-13,
+"Be2 Nc6 Nf3 Nf6 Nc3 d5 exd5 Nxd5 Bb5"
+],
+[
+"a4",
+-22,
+"a4 Nf6 Nc3 Bb4 Nd5 Nxd5 exd5 O-O c3"
+],
+[
+"c3",
+-24,
+"c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bf5 Be2"
+],
+[
+"Qf3",
+-25,
+"Qf3 Nf6 Bc4 c6 Nc3 b5 Bb3 a5 a3"
+],
+[
+"Bd3",
+-27,
+"Bd3 Nf6 Nc3 Bc5 Nf3 O-O O-O Re8 Bc4"
+],
+[
+"Bb5",
+-39,
+"Bb5 Nf6 d4 exd4 e5 Qe7 Qxd4 Nc6 Bxc6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "e6",
+"fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+-26,
+"d5"
+],
+"best": [
+[
+"d4",
+50,
+"d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3"
+],
+[
+"Nc3",
+49,
+"Nc3 d5 d4 Nf6 e5 Nfd7 f4 c5 Nf3"
+],
+[
+"Nf3",
+25,
+"Nf3 d5 exd5 exd5 d4 Nf6 Bd3 Bd6 O-O"
+],
+[
+"h3",
+16,
+"h3 d5 exd5 exd5 d4 Bd6 Nf3 Nf6 Bd3"
+],
+[
+"d3",
+8,
+"d3 d5 Nf3 dxe4 dxe4 Qxd1+ Kxd1 Nd7 Ke1"
+],
+[
+"c3",
+7,
+"c3 d5 e5 d4 Nf3 Nc6 cxd4 Nge7 d5"
+],
+[
+"Be2",
+-2,
+"Be2 d5 exd5 exd5 d4 Bd6 Nf3 h6 O-O"
+],
+[
+"g3",
+-4,
+"g3"
+],
+[
+"a3",
+-4,
+"a3 d5 exd5 exd5 d4 Nf6 Nc3 c6 Bd3"
+],
+[
+"Ne2",
+-2,
+"Ne2 d5 exd5 exd5 d4 Nf6 Nbc3 Be7 Ng3"
+],
+[
+"Qe2",
+-8,
+"Qe2 Be7 g3 d5 d3 Nf6 Bg2 b5 Nf3"
+],
+[
+"c4",
+-9,
+"c4 d5 exd5 exd5 d4 Nf6 Nc3 Bb4 Bd3"
+],
+[
+"a4",
+-14,
+"a4 d5 exd5 exd5 d4 Nf6 Nf3 Bd6 Bd3"
+],
+[
+"Bd3",
+-20,
+"Bd3 d5 exd5 exd5 Nf3 Nf6 O-O Be7 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "f5",
+"fen": "rnbqkbnr/ppppp1pp/8/5p2/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+-56,
+"fxe4 d3 exd3 Nf3 Nf6"
+],
+"best": [
+[
+"exf5",
+168,
+"exf5 Nf6 d4 d5 Bd3 e6 Nf3 exf5 O-O"
+],
+[
+"e5",
+69,
+"e5 d6 Nf3 Nc6 Bb5 dxe5 Nxe5 Qd5 Bxc6+"
+],
+[
+"Nc3",
+54,
+"Nc3 fxe4 Nxe4 Nf6 Nxf6+ exf6 d4 Qe7+ Be2"
+],
+[
+"d3",
+46,
+"d3 d6"
+],
+[
+"d4",
+18,
+"d4 fxe4 Nc3 Nf6 Bg5 g6 d5 Bg7 Qd2"
+],
+[
+"Nh3",
+15,
+"Nh3 fxe4 d3 Nf6 dxe4 e5 Ng5 h6 Nf3"
+],
+[
+"f3",
+8,
+"f3 c5 d4 cxd4 exf5 Nc6 Bd3 e5 fxe6"
+],
+[
+"h4",
+0,
+"h4 fxe4 d3 exd3 Bxd3 Nf6 Nf3 d5 Ng5"
+],
+[
+"Nf3",
+0,
+"Nf3 fxe4 Ng5 Nf6 d3 h6 Nxe4 e6 Be2"
+],
+[
+"a3",
+-10,
+"a3 fxe4 d3 Nf6 dxe4 Nxe4 Bd3 Nf6 Bg5"
+],
+[
+"Qh5+",
+-17,
+"Qh5+ g6 Qh4 e6 Qxd8+ Kxd8 exf5 gxf5 d4"
+],
+[
+"Bd3",
+-17,
+"Bd3 fxe4 Bxe4 Nf6 Nc3 Nxe4 Nxe4 Nc6 d4"
+],
+[
+"c3",
+-26,
+"c3 fxe4 d3 exd3 Bxd3 Nf6 Nf3 g6 h4"
+],
+[
+"c4",
+-32,
+"c4 fxe4 d3 Nf6 dxe4 e5 a3 Bc5 Nf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "f6",
+"fen": "rnbqkbnr/ppppp1pp/5p2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 21,
+"threat": [
+81,
+"Nc6 Nc3"
+],
+"best": [
+[
+"d4",
+139,
+"d4 e6 Nc3 Nc6 d5 Ne5 f4 Nf7 Bd2"
+],
+[
+"Nc3",
+134,
+"Nc3 Nc6 d4 e6 d5 Ne5 Bd2 Nf7 Qf3"
+],
+[
+"Nf3",
+130,
+"Nf3 Nh6 d4 Nf7 a3 e6 Be3 Be7 c4"
+],
+[
+"a3",
+126,
+"a3 e5 Bc4 Bc5 Nc3 Nc6 b4 Bd4 Nge2"
+],
+[
+"Be2",
+106,
+"Be2 e6 d4 d5 Nd2 Bd6 Bd3 Nc6 Ngf3"
+],
+[
+"Ne2",
+105,
+"Ne2 Nh6 d4 Nf7 Nbc3 c6 d5 Na6 Be3"
+],
+[
+"Bc4",
+101,
+"Bc4 Nc6"
+],
+[
+"h3",
+99,
+"h3 e6 d4 d5 Bd3 dxe4 Bxe4 f5 Bd3"
+],
+[
+"a4",
+97,
+"a4 Nc6 Nc3 e6 d4 d5 Nf3 Bb4 Bd3"
+],
+[
+"c3",
+95,
+"c3 e5 d4 d5 Bd3 Ne7 Nf3 Nbc6 O-O"
+],
+[
+"Nh3",
+92,
+"Nh3 g6 Bc4 d6 Nf4 e5 Ne6 Bxe6 Bxe6"
+],
+[
+"f4",
+90,
+"f4 e6 Nc3 d5 exd5 exd5 Qh5+ g6 Qxd5"
+],
+[
+"Bb5",
+84,
+"Bb5 c6 Ba4 e6 d4 d5 Nd2 Nh6 c3"
+],
+[
+"h4",
+84,
+"h4 Nc6 Nc3 e5 Bc4 Bc5 a4 a6 Nge2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "g5",
+"fen": "rnbqkbnr/pppppp1p/8/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 21,
+"threat": [
+82,
+"Bg7 Nc3 c5 h4 gxh4"
+],
+"best": [
+[
+"Nc3",
+175,
+"Nc3 h6 d4 d6 h4 gxh4 Nf3 Bg7 Be3"
+],
+[
+"d4",
+175,
+"d4 h6 Nc3 d6 h4 gxh4 Nf3 Nf6 Rxh4"
+],
+[
+"Bc4",
+148,
+"Bc4 c5 d4 Bg7 c3 Nc6 Ne2 h6 O-O"
+],
+[
+"h4",
+144,
+"h4 gxh4 Nc3 Bg7 d4 d5 exd5 c6 dxc6"
+],
+[
+"a3",
+140,
+"a3 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Nc3"
+],
+[
+"Ne2",
+140,
+"Ne2 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 Nbc3"
+],
+[
+"d3",
+135,
+"d3 e6 Nc3 d5 exd5 exd5 Qe2+ Be6 Qe5"
+],
+[
+"c4",
+117,
+"c4 e5 d4 exd4 Qxd4 Qf6 Qe3 Bb4+ Nc3"
+],
+[
+"c3",
+111,
+"c3 Nf6 Qc2 e5 d4 h6 h4 gxh4 Nf3"
+],
+[
+"a4",
+109,
+"a4 Bg7 d4 d5 e5 g4 h3 h5 hxg4"
+],
+[
+"Be2",
+108,
+"Be2 Bg7 d4 d5 exd5 Qxd5 Nf3 g4 Nc3"
+],
+[
+"h3",
+107,
+"h3 Bg7 d4 d5 exd5 Qxd5 Be3 Nf6 Nc3"
+],
+[
+"Na3",
+90,
+"Na3 d5 exd5 Qxd5 d4 a6 Be3 Nh6 c4"
+],
+[
+"Nf3",
+78,
+"Nf3 g4 Ne5 h5 Nc3 d6 Nc4 a6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "g6",
+"fen": "rnbqkbnr/pppppp1p/6p1/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+-21,
+"c5 Nf3"
+],
+"best": [
+[
+"d4",
+58,
+"d4 Bg7 Nc3 d5 exd5 Nf6 Bc4 Nbd7 Bb3"
+],
+[
+"Nc3",
+53,
+"Nc3 c5 d4 cxd4 Qxd4 Nf6 Be3 Nc6 Qd2"
+],
+[
+"Nf3",
+50,
+"Nf3 c5 c4 Nc6 d4 cxd4 Nxd4 Nf6 Nc3"
+],
+[
+"c3",
+40,
+"c3 d5 e5 f6 d4 Bg7 f4 c5 Nf3"
+],
+[
+"Bc4",
+38,
+"Bc4 Bg7 d4 c5 c3 cxd4 cxd4 d5 exd5"
+],
+[
+"c4",
+31,
+"c4 e5 d4 Nf6 Nf3 exd4 e5 Bb4+ Bd2"
+],
+[
+"Ne2",
+30,
+"Ne2 Bg7 Nbc3 c6 d4 d5 h4 h5 e5"
+],
+[
+"Be2",
+24,
+"Be2 c5 c3 d5 exd5 Qxd5 Nf3 Bg7 O-O"
+],
+[
+"h4",
+23,
+"h4 c5 h5 Nc6 Nc3 Nf6 hxg6 fxg6 Bc4"
+],
+[
+"a4",
+13,
+"a4 c5"
+],
+[
+"Na3",
+15,
+"Na3 c5"
+],
+[
+"g3",
+11,
+"g3 c5 Bg2 Bg7 Ne2 Nc6 O-O e5 d3"
+],
+[
+"h3",
+6,
+"h3 c5 c3 Nf6 e5 Nd5 d4 cxd4 Qb3"
+],
+[
+"d3",
+5,
+"d3 c5 g3 Bg7 Bg2 Nc6 Ne2 e6 c4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "h5",
+"fen": "rnbqkbnr/ppppppp1/8/7p/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+49,
+"c5 Nf3 d6 d4 Nf6"
+],
+"best": [
+[
+"d4",
+116,
+"d4 c6 c4 d5 exd5 cxd5 cxd5 Nf6 Nf3"
+],
+[
+"Nf3",
+111,
+"Nf3 c5 c3 d5 exd5 Qxd5 d4 Nc6 Be2"
+],
+[
+"Nc3",
+86,
+"Nc3 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3"
+],
+[
+"Be2",
+84,
+"Be2 c5 Nf3 e6 O-O Nc6 d4 cxd4 Nxd4"
+],
+[
+"h3",
+76,
+"h3 c5 Nf3 Nc6 Nc3 e6 d4 cxd4 Nxd4"
+],
+[
+"c4",
+75,
+"c4 e5 Nf3 Nc6 Nc3 d6 d4 Bg4 d5"
+],
+[
+"a4",
+65,
+"a4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3"
+],
+[
+"a3",
+56,
+"a3 c5 Nf3 Nc6 Bb5 g6 O-O Bg7 d3"
+],
+[
+"Bc4",
+53,
+"Bc4 e6 d4 d5 exd5 exd5 Be2 Nf6 Nf3"
+],
+[
+"d3",
+52,
+"d3 c5 Nf3 Nc6 g3 d6 Bg2 e5 Nc3"
+],
+[
+"c3",
+50,
+"c3 d5 exd5 Qxd5 d4 e5 Nf3 Nc6 Nbd2"
+],
+[
+"Ne2",
+49,
+"Ne2 c6 d4 d5 Nd2 dxe4 Nxe4 h4 h3"
+],
+[
+"b3",
+38,
+"b3"
+],
+[
+"f4",
+36,
+"f4 d5 exd5 Qxd5 Nf3 Bg4 Be2 Nh6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 1,
+"black": "h6",
+"fen": "rnbqkbnr/ppppppp1/7p/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+"depth": 22,
+"threat": [
+10,
+"e5 Nf3 Nf6 d4 exd4"
+],
+"best": [
+[
+"d4",
+83,
+"d4 e6 Bd3 d5 Nc3 Nc6 Nf3 Nb4 Bb5+"
+],
+[
+"Nc3",
+70,
+"Nc3 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Be3"
+],
+[
+"Nf3",
+62,
+"Nf3 c5 c3 Nf6 e5 Nd5 Bc4 e6 O-O"
+],
+[
+"Be2",
+45,
+"Be2 c5 Nf3 d6 O-O Nf6 e5 dxe5 Nxe5"
+],
+[
+"a3",
+42,
+"a3 c5"
+],
+[
+"c4",
+37,
+"c4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6"
+],
+[
+"h3",
+34,
+"h3 e6 d4 d5 e5 c5 c3 Nc6 Nf3"
+],
+[
+"c3",
+32,
+"c3 d5 exd5 Qxd5 Nf3 e5 d4 exd4 cxd4"
+],
+[
+"Ne2",
+30,
+"Ne2 e6 d4 d5 Ng3 dxe4 Nxe4 Nf6 Nxf6+"
+],
+[
+"d3",
+25,
+"d3 c5 g3 Nc6 Bg2 Nf6 Ne2 e6 O-O"
+],
+[
+"b3",
+22,
+"b3 e6 d4 d5 Nd2 c5 Bb2 Nc6 Ngf3"
+],
+[
+"f4",
+21,
+"f4 e5 Ne2 d6 d4 Nf6 Nbc3 Be7 Be3"
+],
+[
+"a4",
+19,
+"a4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bd6 O-O"
+],
+[
+"Bd3",
+13,
+"Bd3 e5 Nf3 Nc6 Nc3 g6 O-O Bg7 Bc4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Ba3",
+"fen": "rnbqk1nr/pppp1ppp/8/4p3/4P3/b4N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+104,
+"Bd6 d4 Nc6 d5 Nce7"
+],
+"best": [
+[
+"Nxa3",
+474,
+"Nxa3 f5 exf5 e4 Ne5 Nf6 d4 d6 Bg5"
+],
+[
+"bxa3",
+430,
+"bxa3 Nf6 Nc3 d5 d4 O-O dxe5 Nxe4 Nxe4"
+],
+[
+"Nxe5",
+267,
+"Nxe5 Qe7 Nxa3 Qxe5 f3 d5 d4 Qe7 Bd3"
+],
+[
+"d4",
+225,
+"d4 Be7 dxe5 d6 Nc3 dxe5 Qxd8+ Bxd8 Nxe5"
+],
+[
+"Bc4",
+202,
+"Bc4 Bd6 d4 exd4 c3 d3 e5 Bc5 Qb3"
+],
+[
+"Nc3",
+154,
+"Nc3 Bb4 Nd5 Nc6 Nxe5 Nxe5 Nxb4 Ng6 d3"
+],
+[
+"h3",
+143,
+"h3 Bd6 d4 Nc6 c3 Nf6 Bd3 O-O O-O"
+],
+[
+"c3",
+131,
+"c3 Be7"
+],
+[
+"Bb5",
+126,
+"Bb5 Bf8 d4 exd4 O-O Nc6 c3 d3 Qxd3"
+],
+[
+"Be2",
+121,
+"Be2 Bd6 d4 exd4 Nxd4 Ne7 Nc3 O-O a3"
+],
+[
+"Qe2",
+112,
+"Qe2 Bd6 d4 exd4 Nxd4 Be5 Nf3 d6 Nxe5"
+],
+[
+"d3",
+108,
+"d3 Bd6 Nbd2 c5 Nc4 Bc7 Ncxe5 Nf6 Nc4"
+],
+[
+"h4",
+102,
+"h4 Bd6 d4 exd4 Nxd4 Nc6 Nc3 Be5 Be3"
+],
+[
+"g3",
+96,
+"g3 Bd6 Bg2 Ne7 O-O O-O c3 c6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Bb4",
+"fen": "rnbqk1nr/pppp1ppp/8/4p3/1b2P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 23,
+"threat": [
+37,
+"d6"
+],
+"best": [
+[
+"a3",
+132,
+"a3 Ba5 Nxe5 Qe7 Nc4 Qxe4+ Be2 Qxg2 Bf3"
+],
+[
+"c3",
+131,
+"c3 Be7 Bc4 Nf6 Nxe5 O-O d3 c5 O-O"
+],
+[
+"Nxe5",
+110,
+"Nxe5 Qe7 a3 Qxe5 axb4 Qxe4+ Qe2 Qxe2+ Bxe2"
+],
+[
+"Bc4",
+94,
+"Bc4 Nf6 c3 d5 exd5 Bd6 d3 O-O O-O"
+],
+[
+"h3",
+66,
+"h3 d5 exd5 e4 Qe2 Nf6 Qb5+ c6 Qxb4"
+],
+[
+"Bd3",
+49,
+"Bd3 Nc6 Nc3 Bxc3 dxc3 d6 Qe2 Qe7 Nd2"
+],
+[
+"Be2",
+40,
+"Be2 d5 a3 Bc5 Nxe5 dxe4 O-O Nf6 d3"
+],
+[
+"Nc3",
+39,
+"Nc3 Bxc3 bxc3 Nf6 d4 Nxe4 Nxe5 d6 Qf3"
+],
+[
+"a4",
+38,
+"a4 d5 c3 dxe4 Nxe5 Bd6 Nc4 Nf6 d4"
+],
+[
+"h4",
+28,
+"h4 Nf6 Nxe5 d5 exd5 O-O a3 Ba5 b4"
+],
+[
+"g3",
+23,
+"g3 d5 exd5 e4 Qe2 Qxd5 Nc3 Bxc3 dxc3"
+],
+[
+"Bb5",
+22,
+"Bb5 c6 Ba4 d5 O-O dxe4 Nxe5 Nf6 d4"
+],
+[
+"Qe2",
+9,
+"Qe2 Nc6 c3 Be7 d4 exd4 cxd4 d5 e5"
+],
+[
+"b3",
+1,
+"b3 d6 c3 Ba5 d4 exd4 b4 Bb6 cxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Bc5",
+"fen": "rnbqk1nr/pppp1ppp/8/2b1p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 23,
+"threat": [
+-4,
+"Nc6 Bc4 Nf6 d3 O-O"
+],
+"best": [
+[
+"Nxe5",
+166,
+"Nxe5 Nc6 Nf3 Qe7 d4 Qxe4+ Be3 Bb6 Nc3"
+],
+[
+"c3",
+62,
+"c3 Nf6 Nxe5 Nxe4 d4 Be7 Bd3 Nf6 O-O"
+],
+[
+"Nc3",
+37,
+"Nc3 d6 Na4 Nf6 Nxc5 dxc5 d3 Nc6 Be3"
+],
+[
+"Bc4",
+28,
+"Bc4 Nc6 O-O Nf6 Re1 O-O d3 d6 c3"
+],
+[
+"h3",
+24,
+"h3 Nc6 Bc4 Nf6 d3 d6 c3 h6 Nbd2"
+],
+[
+"Be2",
+23,
+"Be2 d5 Nxe5 dxe4 O-O Nf6 d3 O-O dxe4"
+],
+[
+"Bb5",
+16,
+"Bb5 c6 Ba4 Nf6 Nxe5 Nxe4 d4 O-O O-O"
+],
+[
+"a4",
+15,
+"a4 Nc6 Bc4 Nf6 d3 a5 c3 h6 O-O"
+],
+[
+"d4",
+5,
+"d4 exd4"
+],
+[
+"d3",
+5,
+"d3 d6 Be2 Nf6 c3 O-O O-O h6 b4"
+],
+[
+"b4",
+1,
+"b4 Bxb4 c3 Be7 Nxe5 d5 d4 Nf6 Nd2"
+],
+[
+"a3",
+-2,
+"a3 d6 d4 exd4 Nxd4 Nf6 Nc3 O-O Nb3"
+],
+[
+"Bd3",
+-5,
+"Bd3 Nc6 Bc4 Nf6 d3 d5 exd5 Nxd5 O-O"
+],
+[
+"g3",
+-22,
+"g3 d5 exd5 e4 Ng5 Qxd5 Nc3 Qxg5 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Bd6",
+"fen": "rnbqk1nr/pppp1ppp/3b4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+28,
+"Nc6 Bc4 Nf6 O-O O-O"
+],
+"best": [
+[
+"d4",
+105,
+"d4 Nc6 c3 exd4 cxd4 Bb4+ Nc3 d5 exd5"
+],
+[
+"Bc4",
+75,
+"Bc4 Nc6 c3 Nf6 d4 O-O O-O Be7 Re1"
+],
+[
+"Nc3",
+73,
+"Nc3 c5 Bc4 Nc6 d3 h6 Nd2 Be7 Nf1"
+],
+[
+"c3",
+63,
+"c3 Nf6"
+],
+[
+"a4",
+55,
+"a4 Nc6 Bc4 Nf6 O-O O-O d3 Be7 c3"
+],
+[
+"Bb5",
+49,
+"Bb5 Ne7 Nc3 O-O d4 exd4 Nxd4 Nbc6 Be3"
+],
+[
+"g3",
+49,
+"g3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Qf6 Qd3"
+],
+[
+"a3",
+48,
+"a3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Nf6 Nc3"
+],
+[
+"h3",
+46,
+"h3 Nc6 Bc4 Nf6 O-O O-O Re1 Re8 c3"
+],
+[
+"d3",
+35,
+"d3 Nc6 a3 Nf6 c4 a5 Nc3 O-O Be2"
+],
+[
+"Be2",
+30,
+"Be2 Nc6 d4 exd4 Nxd4 Nf6 Nf5 Bb4+ c3"
+],
+[
+"h4",
+30,
+"h4 Nc6 d4 exd4 Nxd4 Nf6 Nf5 Bb4+ c3"
+],
+[
+"c4",
+26,
+"c4 c5 Nc3 Nc6 g3 Be7 Bg2 d6 h3"
+],
+[
+"Bd3",
+18,
+"Bd3 Nf6 O-O O-O Nc3 Nc6 Re1 Re8 Nd5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Be7",
+"fen": "rnbqk1nr/ppppbppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+15,
+"Nf6"
+],
+"best": [
+[
+"Nxe5",
+127,
+"Nxe5 Nf6 Nc3 O-O d4 d5 exd5 Nxd5 Bd3"
+],
+[
+"Nc3",
+69,
+"Nc3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 dxc6 Qxd8+"
+],
+[
+"d4",
+57,
+"d4 Nf6 dxe5 Nxe4 Qd5 Nc5 Be3 c6 Qd2"
+],
+[
+"Be2",
+57,
+"Be2 Nf6 Nc3 d6 d4 exd4 Nxd4 O-O Bf4"
+],
+[
+"c4",
+47,
+"c4 Nc6 d4 Bb4+ Bd2 Bxd2+ Qxd2 d6 Nc3"
+],
+[
+"Bc4",
+34,
+"Bc4 d6 d4 exd4 Nxd4 Nf6 Nc3 O-O O-O"
+],
+[
+"h3",
+33,
+"h3 Nf6 Nc3 Nc6 d4 exd4 Nxd4 O-O Nxc6"
+],
+[
+"a3",
+30,
+"a3 d6 d4 exd4 Nxd4 Nf6 Bd3 O-O O-O"
+],
+[
+"c3",
+19,
+"c3 Nf6"
+],
+[
+"Bd3",
+21,
+"Bd3 Nc6 O-O Nf6 Re1 O-O Nc3 d6 h3"
+],
+[
+"d3",
+15,
+"d3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6"
+],
+[
+"a4",
+12,
+"a4 Nf6 Nc3 Nc6 Bb5 a6 Bxc6 dxc6 Nxe5"
+],
+[
+"g3",
+11,
+"g3 d5 Nxe5 dxe4 d4 Nd7 Qe2 Ngf6 Nc3"
+],
+[
+"Bb5",
+9,
+"Bb5 Nf6 d4 Nxe4 Nxe5 O-O Nd2 Nxd2 Bxd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Ke7",
+"fen": "rnbq1bnr/ppppkppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQ - 2 3",
+"depth": 22,
+"threat": [
+153,
+"Nc6 d4 exd4 Bc4 Ke8"
+],
+"best": [
+[
+"Nxe5",
+296,
+"Nxe5 d6 Nf3 Ke8 d4 Nf6 Nc3 c6 Bd3"
+],
+[
+"d4",
+226,
+"d4 exd4 Bg5+ f6 Bf4 Nc6 Nxd4 d6 Nc3"
+],
+[
+"Bc4",
+212,
+"Bc4 d6 d4 exd4 Bg5+ f6 Bf4 Bg4 c3"
+],
+[
+"Nc3",
+195,
+"Nc3 Nc6 d4 exd4 Nxd4 Ke8 Bc4 d6 Be3"
+],
+[
+"h3",
+194,
+"h3 d6 d4 Nc6 Nc3 Ke8 Be3 Nf6 Qd2"
+],
+[
+"c3",
+185,
+"c3 d6 d4 Nc6 Bb5 Bd7 O-O Ke8 Qb3"
+],
+[
+"a3",
+181,
+"a3 d6 d4 exd4 Nxd4 Ke8 Nc3 Be7 Be3"
+],
+[
+"Bb5",
+180,
+"Bb5 Ke8 d4 exd4 Nxd4 Bc5 Nf5 Kf8 Be3"
+],
+[
+"a4",
+178,
+"a4 d6 d4 Nc6 Bg5+ Nf6 Nc3 h6 Bxf6+"
+],
+[
+"Be2",
+174,
+"Be2 d6 d4 Nd7 Bc4 Ke8 O-O exd4 Nxd4"
+],
+[
+"h4",
+167,
+"h4 d6 d4 Nc6 Nc3 Nf6 Bg5 h6 Bxf6+"
+],
+[
+"g3",
+167,
+"g3 d6 d4 Nd7 Bg2 Ke8 a4 Be7 a5"
+],
+[
+"d3",
+158,
+"d3 Nc6 d4 exd4 Bg5+ f6 Bf4 d5 Nxd4"
+],
+[
+"b3",
+157,
+"b3 Nc6 Bb2 d6 Bb5 Ke8 d4 f6 Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Na6",
+"fen": "r1bqkbnr/pppp1ppp/n7/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+93,
+"Nc5 Nxe5 Nxe4 Qe2 Ngf6"
+],
+"best": [
+[
+"Nxe5",
+172,
+"Nxe5 d6 Nf3 Nc5 Nc3 Nf6 Qe2 Ne6 d4"
+],
+[
+"Nc3",
+158,
+"Nc3 d6 Bxa6 bxa6 d4 Bb7 Qd3 exd4 Nxd4"
+],
+[
+"Bxa6",
+153,
+"Bxa6 bxa6 Nc3 Bb7 O-O d6 d4 Ne7 dxe5"
+],
+[
+"d4",
+125,
+"d4 exd4 Nxd4 Nc5 Nc3 c6 Be3 Nf6 e5"
+],
+[
+"Bc4",
+120,
+"Bc4 d6 d4 exd4 Qxd4 Nc5 Bg5 Ne7 Nc3"
+],
+[
+"a3",
+112,
+"a3 Nc5 Nxe5 Nxe4 Qe2 d6 Qxe4 dxe5 Qxe5+"
+],
+[
+"a4",
+104,
+"a4 Nc5 Nxe5 Nxe4 Qe2 d5 d3 Qe7 dxe4"
+],
+[
+"h3",
+104,
+"h3 Nc5 Nc3 d6 d4 exd4 Nxd4 Nf6 Qf3"
+],
+[
+"d3",
+104,
+"d3 c6 Nbd2 d6 d4 exd4 Bxa6 bxa6 Nxd4"
+],
+[
+"h4",
+99,
+"h4 Nc5 Nc3 d6 d4 exd4 Nxd4 Nf6 Qe2"
+],
+[
+"Qe2",
+87,
+"Qe2 Nf6 d4 exd4 e5 d3 Qxd3 Nc5 Qe2"
+],
+[
+"c3",
+85,
+"c3 Nc5 Nxe5 Nxe4 Qe2 Ngf6 f3 Qe7 d4"
+],
+[
+"Be2",
+72,
+"Be2 Nc5 Nxe5 Nxe4 O-O Be7 Re1 Ngf6 d3"
+],
+[
+"b3",
+70,
+"b3 Nc5 Nc3 Nf6 Nxe5 Qe7 d4 Ncxe4 Nxe4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Nc6",
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+-24,
+"Nf6 Nc3 d5 exd5 Nxd5"
+],
+"best": [
+[
+"Bc4",
+30,
+"Bc4 Bc5 c3 Nf6 d3 d6 O-O a6 a4"
+],
+[
+"Bb5",
+29,
+"Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1"
+],
+[
+"Nc3",
+21,
+"Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3"
+],
+[
+"d4",
+21,
+"d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3"
+],
+[
+"h3",
+11,
+"h3 Nf6 Nc3 Bb4 Nd5 Nxd5 exd5 e4 dxc6"
+],
+[
+"a4",
+11,
+"a4 Nf6 Nc3 Bb4 Bb5 O-O O-O Bxc3 dxc3"
+],
+[
+"g3",
+0,
+"g3 Nf6 d3 d5 exd5 Qxd5 Nc3 Bb4 Bg2"
+],
+[
+"d3",
+-1,
+"d3 Nf6 g3 d5 exd5 Nxd5 Bg2 Bg4 h3"
+],
+[
+"a3",
+-2,
+"a3 Nf6 Nc3 d5 exd5 Nxd5 Bb5 Nxc3 bxc3"
+],
+[
+"Be2",
+-7,
+"Be2 Nf6 d3 d5 exd5 Nxd5 O-O Bf5 a3"
+],
+[
+"c3",
+-20,
+"c3 d5 Qa4 f6 d3 Be6 Be3 Ne7 Nbd2"
+],
+[
+"Bd3",
+-20,
+"Bd3 Nf6 O-O Bc5 Nc3 d6 Bb5 O-O Bxc6"
+],
+[
+"h4",
+-36,
+"h4 Nf6"
+],
+[
+"b3",
+-51,
+"b3 f5 d4 exd4 e5 Bb4+ Bd2 Bxd2+ Nbxd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Ne7",
+"fen": "rnbqkb1r/ppppnppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 21,
+"threat": [
+-12,
+"d5"
+],
+"best": [
+[
+"Nxe5",
+131,
+"Nxe5 d5 exd5 Qxd5 Nf3 Nbc6 Be2 g5 Nc3"
+],
+[
+"Nc3",
+113,
+"Nc3 Nec6 d4 exd4 Nxd4 Bb4 Ne2 O-O a3"
+],
+[
+"Bc4",
+101,
+"Bc4 Nbc6 Nc3 Ng6 h4 Be7 h5 Nh4 Nxh4"
+],
+[
+"d4",
+87,
+"d4 exd4 Qxd4 Nbc6 Qa4 g6 h4 h6 Bd2"
+],
+[
+"Be2",
+58,
+"Be2 Nbc6 d4 d5 exd5 Nxd5 Nxe5 Nxe5 dxe5"
+],
+[
+"Bb5",
+47,
+"Bb5 c6 Be2 d5 Nxe5 dxe4 Nc3 Qd4 Nc4"
+],
+[
+"c4",
+41,
+"c4 Nbc6 Nc3 d6 d4 Bg4 d5 Nd4 Be3"
+],
+[
+"a3",
+38,
+"a3 d5 exd5 Nxd5 Nxe5 Qe7 Qe2 Nf4 Qe3"
+],
+[
+"c3",
+37,
+"c3 Nbc6 Bb5 d5 Nxe5 dxe4 Qe2 Be6 Nxc6"
+],
+[
+"a4",
+36,
+"a4 d5 exd5 e4 Ng5 Nxd5 Nxe4 Qe7 Bb5+"
+],
+[
+"d3",
+35,
+"d3 Nbc6 d4 d5 exd5 Nxd5 Bb5 exd4 O-O"
+],
+[
+"b3",
+34,
+"b3 Nbc6 Bb2 d5 exd5 Nxd5 Bb5 Bd6 Bxe5"
+],
+[
+"h4",
+27,
+"h4 d5 exd5 Nxd5 Nxe5 Bd6 d4 O-O Bc4"
+],
+[
+"Bd3",
+17,
+"Bd3 Nbc6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Nf6",
+"fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+-36,
+"Nxe4 d3 Nf6 Nxe5 d5"
+],
+"best": [
+[
+"Nxe5",
+36,
+"Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bf5 O-O"
+],
+[
+"d4",
+32,
+"d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nc3 Nxe5 dxe5"
+],
+[
+"Nc3",
+17,
+"Nc3 Nc6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3"
+],
+[
+"d3",
+8,
+"d3 Nc6 g3 Bc5 Bg2 d6 O-O a5 h3"
+],
+[
+"Be2",
+-10,
+"Be2 Nc6 Nc3 d5 exd5 Nxd5 Bb5 Nxc3 bxc3"
+],
+[
+"g3",
+-17,
+"g3 d5"
+],
+[
+"h3",
+-18,
+"h3 Nxe4 d3 Nf6 Nxe5 d5 d4 Bd6 Bd3"
+],
+[
+"c3",
+-5,
+"c3 Nxe4"
+],
+[
+"a3",
+-10,
+"a3 Nxe4 Nxe5 d5 d4 Bd6 Nd2 O-O Nxe4"
+],
+[
+"a4",
+-38,
+"a4 Nxe4 d3 Nf6 Nxe5 d5 Be2 Bd6 d4"
+],
+[
+"Bb5",
+-39,
+"Bb5 Nxe4 d4 exd4 Qxd4 Nf6 O-O Be7 Nc3"
+],
+[
+"Qe2",
+-53,
+"Qe2 Bc5 Nxe5 O-O c3 d5 d4 Bd6 exd5"
+],
+[
+"h4",
+-53,
+"h4 Nxe4 d3 Nf6 Nxe5 d5 d4 Bd6 Nc3"
+],
+[
+"Bc4",
+-61,
+"Bc4 Nxe4 Nxe5 d5 Be2 Bd6 Nf3 O-O O-O"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Nh6",
+"fen": "rnbqkb1r/pppp1ppp/7n/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+63,
+"Ng4 Bc4 d6 Nc3 Be7"
+],
+"best": [
+[
+"Nxe5",
+183,
+"Nxe5 Nc6 Nxc6 dxc6 d4 Bg4 Qd3 Qe7 Nd2"
+],
+[
+"d4",
+158,
+"d4 d6 dxe5 Nc6 Bg5 Be7 Bxh6 gxh6 Bb5"
+],
+[
+"Nc3",
+134,
+"Nc3 Nc6 h3 Ng8 d4 exd4 Nxd4 Nf6 e5"
+],
+[
+"h3",
+129,
+"h3 d5 exd5 Qxd5 Nc3 Qc5 Bb5+ c6 Ba4"
+],
+[
+"Bc4",
+119,
+"Bc4 d6 d4 exd4 Bxh6 gxh6 Qxd4 Rg8 Nc3"
+],
+[
+"a3",
+107,
+"a3 d5 exd5 Qxd5 Nc3 Qe6 Bb5+ c6 Ba4"
+],
+[
+"a4",
+99,
+"a4 Nc6 Bc4 Be7 d4 exd4 Bxh6 gxh6 Nxd4"
+],
+[
+"g3",
+99,
+"g3 Nc6 d4 exd4 Nxd4 Qf6 Nb5 Bb4+ N1c3"
+],
+[
+"Be2",
+92,
+"Be2 d5 d4 dxe4 Nxe5 Nd7 O-O Nxe5 dxe5"
+],
+[
+"c3",
+91,
+"c3 d5 Nxe5 dxe4 Qa4+ Nd7 Nxd7 Bxd7 Qxe4+"
+],
+[
+"d3",
+89,
+"d3 Nc6 Bg5 Be7 Bxh6 gxh6 Nc3 d6 Nd5"
+],
+[
+"Bb5",
+79,
+"Bb5 c6 Ba4 f5 d4 fxe4 Nxe5 Qh4 Bxh6"
+],
+[
+"Bd3",
+71,
+"Bd3 Nc6 Bc4 Bc5 c3 Qf6 O-O d6 b4"
+],
+[
+"c4",
+54,
+"c4 Nc6 Nc3 Ng4 h3 Nf6 d4 exd4 Nxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Qe7",
+"fen": "rnb1kbnr/ppppqppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 22,
+"threat": [
+28,
+"d5 exd5 e4 Nd4 Qe5"
+],
+"best": [
+[
+"Nc3",
+101,
+"Nc3 Nf6 Bc4 c6 Bb3 d6 d4 h6 h3"
+],
+[
+"Bc4",
+99,
+"Bc4 Nf6 Nc3 c6 Bb3 d6 d4 Be6 d5"
+],
+[
+"d4",
+96,
+"d4"
+],
+[
+"Be2",
+81,
+"Be2 Nf6 d4 d6 Nc3 c6 Be3 Qc7 d5"
+],
+[
+"a4",
+70,
+"a4 d5 exd5 e4 Nd4 Nf6 Nc3 Qe5 Bb5+"
+],
+[
+"a3",
+69,
+"a3 f5 d4 fxe4 Nxe5 Nf6 Bc4 d6 Bf7+"
+],
+[
+"Bb5",
+66,
+"Bb5 Nf6 O-O c6 Be2 Nxe4 Re1 d5 d3"
+],
+[
+"c3",
+65,
+"c3 Nf6 d4 Nxe4 Bd3 d5 c4 Be6 O-O"
+],
+[
+"h3",
+64,
+"h3 Nf6 Bc4 Nxe4 O-O c6 d4 d5 Bd3"
+],
+[
+"g3",
+60,
+"g3 Nf6 Nc3 g6 Bg2 d6 d4 Bg7 O-O"
+],
+[
+"d3",
+57,
+"d3 Nf6 Nc3 g6 Be2 Bg7 Bg5 c6 d4"
+],
+[
+"Bd3",
+52,
+"Bd3 d6 O-O Nf6 Re1 g6 Bf1 Bg7 c3"
+],
+[
+"c4",
+50,
+"c4 c5 b4 Nc6 b5 Nd4 Nc3 d6 Nd5"
+],
+[
+"h4",
+45,
+"h4 Nf6 Nc3 d5 exd5 e4 Nd4 Qe5 Nde2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Qf6",
+"fen": "rnb1kbnr/pppp1ppp/5q2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 20,
+"threat": [
+32,
+"Bc5 c3 Nc6 b4 Bb6"
+],
+"best": [
+[
+"Nc3",
+115,
+"Nc3 Nc6 Bc4 d6 O-O Bg4 Nd5 Qd8 c3"
+],
+[
+"Bc4",
+113,
+"Bc4 d6 d4 Bg4 Nc3 Bxf3 gxf3 exd4 Nb5"
+],
+[
+"d4",
+102,
+"d4 exd4 c3 dxc3 Nxc3 Nc6 Bd2 Bb4 Nd5"
+],
+[
+"c3",
+100,
+"c3 Qe7 d4 d6 Bd3 g6 a4 Nf6 O-O"
+],
+[
+"a4",
+86,
+"a4 Nc6 Nc3 Nd4 Nb5 Nxf3+ gxf3 Qd8 d4"
+],
+[
+"a3",
+86,
+"a3 Bc5 Nc3 Ne7 d4 Bxd4 Nxd4 exd4 Nb5"
+],
+[
+"g3",
+81,
+"g3 Bc5 c3 d6 Bg2 a6 d4 Ba7 Be3"
+],
+[
+"Bb5",
+78,
+"Bb5 Bc5 c3 Bxf2+ Kxf2 Qb6+ d4 Qxb5 a4"
+],
+[
+"Be2",
+73,
+"Be2 Bc5 Nc3 Ne7 d4 exd4 e5 Qc6 Nb5"
+],
+[
+"d3",
+58,
+"d3 Nc6 c3 d6 d4 Qg6 Nbd2 Nf6 d5"
+],
+[
+"h3",
+46,
+"h3 Bc5 c3 Nc6 b4 Bb6 b5 Na5 d4"
+],
+[
+"Bd3",
+44,
+"Bd3 Bc5 c3 d6 Be2 Nc6 b4 Bb6 a4"
+],
+[
+"h4",
+38,
+"h4 Bc5 c3 Nc6 a4 a6 d4 exd4 e5"
+],
+[
+"Qe2",
+34,
+"Qe2 Bc5 Nc3 Ne7 Nb5 Bb6 d4 exd4 e5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Qg5",
+"fen": "rnb1kbnr/pppp1ppp/8/4p1q1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 21,
+"threat": [
+98,
+"Qe7 d4 exd4 Be2 Nc6"
+],
+"best": [
+[
+"Nxg5",
+711,
+"Nxg5 h6 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Be3"
+],
+[
+"d4",
+210,
+"d4 Qg4 Be2 d6 O-O exd4 Nxd4 Qd7 Nc3"
+],
+[
+"Nc3",
+203,
+"Nc3 Qe7 Nd5 Qd8 Nxe5 d6 Nf3 c6 Nc3"
+],
+[
+"Bc4",
+147,
+"Bc4 Qe7 Nc3 d6 d4 Nf6 O-O c6 h3"
+],
+[
+"c4",
+131,
+"c4 Qg6 Nc3 Nc6 Nd5 Kd8 Be2 Bc5 d4"
+],
+[
+"a4",
+130,
+"a4 Qe7 Nc3 Nf6 Bc4 d6 O-O Bg4 h3"
+],
+[
+"a3",
+130,
+"a3 Qe7 d4 d6 Nc3 Nf6 Bc4 exd4 Nxd4"
+],
+[
+"Be2",
+129,
+"Be2 Qe7 d4 d6 c4 Nd7 Nc3 c6 d5"
+],
+[
+"Bb5",
+113,
+"Bb5 Qe7 d4 c6 Bc4 d5 exd5 exd4+ Be2"
+],
+[
+"h3",
+102,
+"h3 Qg6"
+],
+[
+"d3",
+109,
+"d3 Qe7 d4 d6 Nc3 Nf6 Bc4 c6 Be3"
+],
+[
+"Qe2",
+102,
+"Qe2 Qe7 d4 d6 Nc3 Nf6 Be3 c6 O-O-O"
+],
+[
+"Bd3",
+102,
+"Bd3 Qe7 Bc4 Nf6 Nc3 c6 O-O d6 d4"
+],
+[
+"c3",
+100,
+"c3 Qe7 d4 d6 Bd3 g6 O-O Bg7 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "Qh4",
+"fen": "rnb1kbnr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+"depth": 21,
+"threat": [
+32,
+"Qxe4+ Be2 Qf5 Nc3 e4"
+],
+"best": [
+[
+"Nxh4",
+693,
+"Nxh4 Nc6 d3 Nf6 Nc3 Nd4 Bg5 c6 Be2"
+],
+[
+"Nc3",
+204,
+"Nc3 Qe7 Nd5 Qd8 Nxe5 d6 Nf3 Nf6 Nxf6+"
+],
+[
+"d4",
+152,
+"d4 Qxe4+ Be2 Qf5 Nxe5 d6 Nf3 Be7 Bd3"
+],
+[
+"Be2",
+126,
+"Be2 Qe7 d4 d6 c4 Nf6 O-O Nbd7 Nc3"
+],
+[
+"Qe2",
+112,
+"Qe2 Qf6 Nc3 Nc6 Nd5 Qd8 Qc4 d6 d4"
+],
+[
+"d3",
+104,
+"d3 Qe7 d4 exd4 Be2 Nc6 O-O Nf6 Re1"
+],
+[
+"Bd3",
+94,
+"Bd3 Qe7 Bc4 Nf6 O-O d6 d4 c6 c3"
+],
+[
+"c4",
+73,
+"c4 Qxe4+ Be2 Be7 O-O d6 Nc3 Qg6 Nd5"
+],
+[
+"g4",
+61,
+"g4 Qe7 h3 h5 g5 d5 exd5 e4 Nd4"
+],
+[
+"a3",
+49,
+"a3 Qxe4+"
+],
+[
+"h3",
+47,
+"h3 Qxe4+ Be2 Nc6 Nc3 Qg6 d4 e4 Ng5"
+],
+[
+"a4",
+35,
+"a4 Qxe4+ Be2 Qf5 O-O Nc6 Nc3 Be7 Nd5"
+],
+[
+"g3",
+26,
+"g3 Qxe4+ Be2 Qf5 d4 d6 Nc3 Nf6 h3"
+],
+[
+"Bc4",
+22,
+"Bc4 Qxe4+ Be2 Qf5 Nc3 e4 Nh4 Qf6 g3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "a5",
+"fen": "rnbqkbnr/1ppp1ppp/8/p3p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+17,
+"Nc6 Bb5 Nd4 Nxd4 exd4"
+],
+"best": [
+[
+"Nxe5",
+148,
+"Nxe5 Qe7 d4 d6 Ng4 Qxe4+ Ne3 Qe7 Nc3"
+],
+[
+"Nc3",
+110,
+"Nc3 d6 d4 Nd7 g4 c6 Be3 a4 a3"
+],
+[
+"a3",
+82,
+"a3 Nf6 Nc3 d6 d4 exd4 Qxd4 Nc6 Qd3"
+],
+[
+"d4",
+82,
+"d4 exd4 Nxd4 Bb4+ Nc3 d6 Bd3 Bc5 Nb3"
+],
+[
+"Bc4",
+67,
+"Bc4 Nc6 O-O Be7 d4 d6 dxe5 dxe5 Qxd8+"
+],
+[
+"Be2",
+58,
+"Be2 Nf6 d4 Nxe4 dxe5 d5 O-O Be6 Nc3"
+],
+[
+"c3",
+57,
+"c3 d5 exd5 Qxd5 d4 Nc6 Be2 e4 Nfd2"
+],
+[
+"a4",
+51,
+"a4 Nc6 Bb5 Nf6 O-O Be7 Re1 d6 d4"
+],
+[
+"c4",
+39,
+"c4 Nc6 Nc3 Nf6 a3 Be7 d4 Nxd4 Nxd4"
+],
+[
+"Bd3",
+36,
+"Bd3 Nc6 O-O Bc5 Bb5 Nd4 Nxd4 Bxd4 c3"
+],
+[
+"g3",
+35,
+"g3 Nf6 Nc3 Nc6 Bg2 Bb4 Nd5 Nxe4 c3"
+],
+[
+"h3",
+34,
+"h3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4"
+],
+[
+"d3",
+33,
+"d3 Nc6 Be2 Nf6 O-O d5 exd5 Qxd5 Re1"
+],
+[
+"Bb5",
+29,
+"Bb5 c6 Be2 Nf6 d4 Nxe4 dxe5 d5 O-O"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "a6",
+"fen": "rnbqkbnr/1ppp1ppp/p7/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+3,
+"Nc6 Nc3 Nf6 d4 exd4"
+],
+"best": [
+[
+"Nxe5",
+133,
+"Nxe5 Qe7 d4 d6 Nf3 Qxe4+ Be2 Bf5 O-O"
+],
+[
+"Nc3",
+77,
+"Nc3 Nc6 d4 exd4 Nxd4 Nf6 Bf4 Bb4 Nxc6"
+],
+[
+"d4",
+75,
+"d4 exd4 Nxd4 Nc6 Nc3 Nf6 Bf4 Bb4 Nxc6"
+],
+[
+"Bc4",
+60,
+"Bc4 d6 d4 exd4 c3 d3 O-O Nc6 Bxd3"
+],
+[
+"a3",
+49,
+"a3 d6 d4 exd4 Nxd4 Be7 Nc3 Nf6 g3"
+],
+[
+"g3",
+49,
+"g3 Nf6 Nc3 Nc6 Bg2 d6 h3 Be7 O-O"
+],
+[
+"c3",
+48,
+"c3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 f4"
+],
+[
+"Be2",
+46,
+"Be2 d5 d4 exd4 exd5 Bc5 O-O Nf6 Nxd4"
+],
+[
+"h3",
+36,
+"h3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxe4 Nxe4"
+],
+[
+"h4",
+30,
+"h4 Nf6 Nxe5 Qe7 d4 Nc6 Bf4 Nxe5 dxe5"
+],
+[
+"a4",
+29,
+"a4 Nc6 Bc4 Nf6 d3 Bc5 O-O d6 Re1"
+],
+[
+"c4",
+26,
+"c4 Nc6"
+],
+[
+"d3",
+13,
+"d3 Nc6 g3 Bc5 Bg2 Ba7 O-O Nf6 Nc3"
+],
+[
+"Bd3",
+7,
+"Bd3 Nc6 Bc4 Nf6 d3 Bc5 O-O O-O a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "b5",
+"fen": "rnbqkbnr/p1pp1ppp/8/1p2p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+124,
+"Nf6 Bxb5 c6 Be2 d5"
+],
+"best": [
+[
+"Nxe5",
+223,
+"Nxe5 a6 d4 Bb7 a4 Nf6 axb5 axb5 Rxa8"
+],
+[
+"Bxb5",
+209,
+"Bxb5 c6 Ba4 d6 Nc3 Nf6 d4 Qa5 O-O"
+],
+[
+"d4",
+203,
+"d4 exd4 Bxb5 Bc5 Nxd4 Nf6 e5 Ne4 Qg4"
+],
+[
+"a4",
+180,
+"a4 b4 Nxe5 Qe7 d4 Nc6 Nxc6 Qxe4+ Be2"
+],
+[
+"Be2",
+160,
+"Be2 Nf6 Nxe5 a6 d3 Be7 a4 Bb7 O-O"
+],
+[
+"Bd3",
+154,
+"Bd3 a6 a4 Bd6 axb5 Bb7 Nc3 Nf6 O-O"
+],
+[
+"c3",
+155,
+"c3 c6 Nxe5 Nf6 a4 b4 Bc4 d5 exd5"
+],
+[
+"h3",
+144,
+"h3 a6 a4 Bb7 Nxe5 Nf6 axb5 Nxe4 d4"
+],
+[
+"a3",
+143,
+"a3 a6 Nxe5 Nf6 a4 Bb7 d4 d6 Ng4"
+],
+[
+"h4",
+127,
+"h4 Nf6 Nxe5 Qe7 d4 Nc6 Bf4 Qb4+ Nd2"
+],
+[
+"b3",
+124,
+"b3 Nf6 Nxe5 a6 a4 Bb7 Bb2 Nxe4 axb5"
+],
+[
+"g3",
+115,
+"g3 a6 a4 b4 Nxe5 Qe7 d4 d6 Nf3"
+],
+[
+"c4",
+112,
+"c4 bxc4 Bxc4 Nc6 Nc3 Bc5 d4 Bxd4 Nxd4"
+],
+[
+"Nc3",
+110,
+"Nc3 b4 Nd5 c6 Ne3 Nf6 d4 Nxe4 dxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "b6",
+"fen": "rnbqkbnr/p1pp1ppp/1p6/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 21,
+"threat": [
+64,
+"Nc6 Bc4 Nf6 O-O Be7"
+],
+"best": [
+[
+"Nxe5",
+186,
+"Nxe5 Qe7 d4 f6 Nc4 Qxe4+ Ne3 Nc6 c3"
+],
+[
+"Bc4",
+131,
+"Bc4 d6 O-O Be7 d4 exd4 c3 Nf6 cxd4"
+],
+[
+"d4",
+123,
+"d4 exd4 Bc4 Ba6 Bxa6 Nxa6 O-O Nc5 Nxd4"
+],
+[
+"Nc3",
+107,
+"Nc3 Nc6 Bc4 Bc5 O-O Nf6 Nd5 O-O c3"
+],
+[
+"c3",
+98,
+"c3 Bb7 Nxe5 Qe7 d4 Nc6 Nf3 Qxe4+ Be3"
+],
+[
+"a4",
+91,
+"a4 Nc6 Bc4 Nf6 d4 d6 d5 Ne7 Nc3"
+],
+[
+"h3",
+84,
+"h3 Nc6 Bc4 Nf6 O-O Be7 d4 d6 c3"
+],
+[
+"Be2",
+82,
+"Be2 Nc6 O-O Bb7 Bc4 d6 d4 Be7 d5"
+],
+[
+"g3",
+82,
+"g3 Nc6 Nc3 Nf6 Bg2 Be7 d4 d6 d5"
+],
+[
+"Bb5",
+77,
+"Bb5 c6 Ba4 Qc7 O-O d6 c4 Nf6 Nc3"
+],
+[
+"a3",
+71,
+"a3 Nc6 d4 Nxd4 Nxe5 Ne6 Be3 Qf6 Nc4"
+],
+[
+"b3",
+66,
+"b3 Nc6 Bc4 Nf6 O-O Be7 d4 d6 Bb5"
+],
+[
+"Bd3",
+65,
+"Bd3 Nc6 O-O g6 c3 Bg7 Bc2 Nf6 d4"
+],
+[
+"h4",
+48,
+"h4 Nc6 Bc4 Nf6 d4 Nxd4 Nxd4 exd4 Qxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "c5",
+"fen": "rnbqkbnr/pp1p1ppp/8/2p1p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 23,
+"threat": [
+22,
+"d6 Bc4 Nf6 d3 Be7"
+],
+"best": [
+[
+"Nxe5",
+166,
+"Nxe5 Nf6 Bc4 Qe7 d4 cxd4 Qxd4 Nc6 Nxc6"
+],
+[
+"Bc4",
+54,
+"Bc4 Nc6 O-O Be7 c3 Nf6 d4 cxd4 cxd4"
+],
+[
+"c3",
+49,
+"c3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 d4"
+],
+[
+"Nc3",
+35,
+"Nc3 d6 Bc4 Be7 d3 Nc6 Nd2 Nf6 Nf1"
+],
+[
+"a4",
+34,
+"a4 Nc6 Bc4 Be7 d3 d6 Nc3 Nf6 Bg5"
+],
+[
+"h3",
+31,
+"h3 d6 Bb5+ Bd7 a4 Nc6 d3 Nf6 Bc4"
+],
+[
+"Bb5",
+23,
+"Bb5 a6 Bc4 Nc6 a4 Be7 Nc3 Nf6 d3"
+],
+[
+"a3",
+22,
+"a3 Nc6 Bc4 Be7 d3 Nf6 Nc3 d6 O-O"
+],
+[
+"Bd3",
+20,
+"Bd3 Nc6 Bc4 Be7 Nc3 Nf6 d3 d6 Bg5"
+],
+[
+"Be2",
+20,
+"Be2 Nc6 Bc4 h6 O-O Nf6 Nc3 d6 d3"
+],
+[
+"d4",
+11,
+"d4 cxd4 c3 Nc6 Bc4 Nf6 Ng5 d5 exd5"
+],
+[
+"h4",
+11,
+"h4 d6 Bc4 Bg4 d3 h6 Nc3 Nf6 Nd5"
+],
+[
+"g3",
+6,
+"g3 Nc6 d3 g6 Nc3 Bg7 Bg2 Nge7 Nd2"
+],
+[
+"d3",
+2,
+"d3 Nc6 Nc3 d6 Nd5 Nf6 Bg5 Be7 Bxf6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "c6",
+"fen": "rnbqkbnr/pp1p1ppp/2p5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+22,
+"Nf6 Nxe5 d6 Nc4 Nxe4"
+],
+"best": [
+[
+"d4",
+134,
+"d4 exd4 Qxd4 Nf6 Nc3 Qb6 Bf4 Qxd4 Nxd4"
+],
+[
+"Nxe5",
+111,
+"Nxe5 Nf6 Bc4 d5 exd5 Bd6 d4 cxd5 Bb3"
+],
+[
+"Nc3",
+67,
+"Nc3 d6 d4 Qc7 h3 Nf6 g4 h6 a4"
+],
+[
+"c4",
+63,
+"c4 Nf6 Nc3 Bb4 Nxe5 O-O Be2 Bxc3 dxc3"
+],
+[
+"a3",
+51,
+"a3 Nf6 Nc3 Qa5 Be2 d6 O-O Be7 d4"
+],
+[
+"Be2",
+49,
+"Be2 Nf6 d4 Nxe4 dxe5 d5 O-O Be7 c4"
+],
+[
+"Bd3",
+42,
+"Bd3 d6 c3 Bg4 h3 Bh5 Bc2 Nd7 d4"
+],
+[
+"c3",
+42,
+"c3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 O-O"
+],
+[
+"Qe2",
+33,
+"Qe2 d6 d4 Nf6 c3 Qe7 Nbd2 g6 Nc4"
+],
+[
+"a4",
+32,
+"a4 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 Ra3"
+],
+[
+"h3",
+31,
+"h3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2 Qe7 d3"
+],
+[
+"d3",
+31,
+"d3 Nf6 Nbd2 d6 c3 Be7 d4 exd4 cxd4"
+],
+[
+"Bc4",
+29,
+"Bc4 d5 Bb3 a5 a4 Nf6 Nc3 Bb4 Nxe5"
+],
+[
+"g3",
+22,
+"g3 Nf6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "d5",
+"fen": "rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 23,
+"threat": [
+-142,
+"dxe4 Nxe5 Qe7 Nc4 Nc6"
+],
+"best": [
+[
+"exd5",
+106,
+"exd5"
+],
+[
+"Nxe5",
+78,
+"Nxe5 Bd6 d4 dxe4 Bc4 Bxe5 Qh5 Qe7 Qxe5"
+],
+[
+"d4",
+42,
+"d4 exd4 Qxd4 Nc6 Qxd5 Qxd5 exd5 Nb4 Bb5+"
+],
+[
+"Qe2",
+8,
+"Qe2 dxe4 Nxe5 Nf6 Nc3 Be7 d3 Qd4 Nc4"
+],
+[
+"d3",
+-1,
+"d3 dxe4 Nxe5 Nf6 Be2 exd3 Bxd3 Bd6 Nc4"
+],
+[
+"Be2",
+-18,
+"Be2 dxe4 Nxe5 Qd4 Nc4 Be6 c3 Qd5 O-O"
+],
+[
+"Nc3",
+-35,
+"Nc3 d4 Nb1 Bd6 Bc4 h6 d3 Ne7 a4"
+],
+[
+"Bb5+",
+-36,
+"Bb5+ c6 Be2 dxe4 Nxe5 Qg5 Ng4 f5 d4"
+],
+[
+"c3",
+-63,
+"c3 dxe4 Nxe5 Qe7 Nc4 Nc6 Be2 Bf5 O-O"
+],
+[
+"h4",
+-99,
+"h4 dxe4 Ng5 Be7 Nxe4 Nc6 Bc4 h5 d3"
+],
+[
+"h3",
+-105,
+"h3 dxe4 Nxe5 Qe7 Nc4 Nc6 Ne3 f5 Nc3"
+],
+[
+"a3",
+-108,
+"a3 dxe4 Nxe5 Qe7 Nc4 Nc6 Ne3 f5 Nc3"
+],
+[
+"a4",
+-111,
+"a4 dxe4 Nxe5 Qe7 Nc4 Nc6 b4 Nxb4 Ba3"
+],
+[
+"g3",
+-139,
+"g3 dxe4 Nxe5 Qe7 Ng4 Nc6 Ne3 Be6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "d6",
+"fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 24,
+"threat": [
+-6,
+"f5 exf5 Bxf5 Nc3 Be7"
+],
+"best": [
+[
+"d4",
+65,
+"d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2"
+],
+[
+"Nc3",
+36,
+"Nc3 c5 Bc4 Be7 d3 Nc6 a4 Nf6 Bg5"
+],
+[
+"Bc4",
+32,
+"Bc4 Nf6 Nc3 Be7 d4 exd4 Nxd4 O-O O-O"
+],
+[
+"h3",
+26,
+"h3 Nf6 d4 exd4 Qxd4 Nc6 Bb5 Bd7 Bxc6"
+],
+[
+"a4",
+25,
+"a4 Nf6 Nc3 g6 Bc4 Bg7 h3 O-O O-O"
+],
+[
+"c3",
+24,
+"c3 Nf6 Qc2 d5 d4 Nxe4 Nxe5 Nd7 Nd2"
+],
+[
+"Be2",
+21,
+"Be2 Nf6 Nc3 c5 Bc4 Be7 d3 O-O Bg5"
+],
+[
+"a3",
+21,
+"a3 Nf6 Nc3 g6 Bc4 Bg7 O-O O-O h3"
+],
+[
+"g3",
+15,
+"g3 Nf6 d3 c5 Bg2 g6 c4 Nc6 Nc3"
+],
+[
+"Bb5+",
+14,
+"Bb5+ c6 Be2 Nf6 Nc3 Be7 d4 Nbd7 O-O"
+],
+[
+"Bd3",
+3,
+"Bd3 Nf6 O-O Be7 Re1 O-O c3 c5 h3"
+],
+[
+"d3",
+1,
+"d3 c5 Nc3 Ne7 g3 Nbc6 Bg2 g6 Nd2"
+],
+[
+"c4",
+0,
+"c4 c5 Nc3 Nc6 d3 g6 g3 Nge7 Bg2"
+],
+[
+"h4",
+-4,
+"h4 Nf6 Nc3 Be7 d4 Nbd7 g3 c6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "f5",
+"fen": "rnbqkbnr/pppp2pp/8/4pp2/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 21,
+"threat": [
+-24,
+"fxe4"
+],
+"best": [
+[
+"Nxe5",
+129,
+"Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 f3"
+],
+[
+"Nc3",
+122,
+"Nc3 fxe4 Nxe5 Nf6 Ng4 Be7 Nxf6+ Bxf6 Nxe4"
+],
+[
+"exf5",
+113,
+"exf5 e4 Nd4 Qf6 Nb5 Qe5 Qe2 Kd8 N5c3"
+],
+[
+"d4",
+65,
+"d4 fxe4 Nfd2 Qe7 Qh5+ g6 Qxe5 Qxe5 dxe5"
+],
+[
+"h3",
+39,
+"h3 fxe4 Nxe5 Nf6 d4 d5 c4 Bd6 Nc3"
+],
+[
+"d3",
+28,
+"d3 Nc6 d4 fxe4 Nxe5 Qf6 Nc3 Bb4 Nxc6"
+],
+[
+"Be2",
+23,
+"Be2 fxe4 Nxe5 d6 Ng4 Nc6 O-O Be6 Re1"
+],
+[
+"Bc4",
+10,
+"Bc4 fxe4"
+],
+[
+"c3",
+14,
+"c3 fxe4 Nxe5 Nf6 Ng4 d5 Nxf6+ Qxf6 Qh5+"
+],
+[
+"Qe2",
+7,
+"Qe2 fxe4 Qxe4 d6 Nc3 Nf6 Qh4 c5 Bc4"
+],
+[
+"c4",
+5,
+"c4 fxe4 Nxe5 Nf6 Ng4 Nc6 Nc3 Nxg4 Qxg4"
+],
+[
+"a3",
+-5,
+"a3 fxe4 Nxe5 Nf6 Be2 d6 Ng4 d5 O-O"
+],
+[
+"a4",
+-19,
+"a4 fxe4 Nxe5 Nf6 Be2 d6 Ng4 d5 O-O"
+],
+[
+"h4",
+-29,
+"h4 fxe4 Nxe5 d6 Ng4 Be6 d4 exd3 Bxd3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "f6",
+"fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+58,
+"d5"
+],
+"best": [
+[
+"Nxe5",
+164,
+"Nxe5 Qe7 Nf3 d5 d3 dxe4 dxe4 Qxe4+ Be2"
+],
+[
+"Bc4",
+162,
+"Bc4 d6 d4 Nc6 O-O g6 h3 Na5 Be2"
+],
+[
+"d4",
+149,
+"d4 d5 exd5 e4 Qe2 f5 Nc3 Nf6 Bd2"
+],
+[
+"Nc3",
+119,
+"Nc3 Nc6 Bc4 Bc5 Nd5 Na5 Be2 c6 Ne3"
+],
+[
+"Be2",
+113,
+"Be2 d5 exd5 e4 Nh4 f5 g3 Qxd5 Nc3"
+],
+[
+"a3",
+109,
+"a3 d5 exd5 Qxd5 Nc3 Qf7 d4 Nc6 dxe5"
+],
+[
+"a4",
+106,
+"a4 d5 exd5 Qxd5 Nc3 Qe6 Be2 c5 O-O"
+],
+[
+"h3",
+100,
+"h3 d5 exd5 Qxd5 Nc3 Qf7 d4 Nc6 dxe5"
+],
+[
+"Bb5",
+95,
+"Bb5 c6 Ba4 Na6 d4 exd4 Nxd4 Nc5 Bb3"
+],
+[
+"Nh4",
+88,
+"Nh4 g6 Bc4 Nc6 O-O d6 f4 Na5 Bb5+"
+],
+[
+"b3",
+85,
+"b3 Nc6 Bc4 Nge7 d4 exd4 O-O Ng6 Nxd4"
+],
+[
+"c3",
+73,
+"c3 d5 exd5 Qxd5 d4 Nc6 Nbd2 exd4 Bc4"
+],
+[
+"h4",
+73,
+"h4 d5 exd5 Qxd5 Nc3 Qe6 Be2 c5 O-O"
+],
+[
+"c4",
+71,
+"c4 Nc6 a3 Bc5 b4 Bd4 Ra2 a6 b5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "g5",
+"fen": "rnbqkbnr/pppp1p1p/8/4p1p1/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 21,
+"threat": [
+92,
+"d6 h3 h6 d4 exd4"
+],
+"best": [
+[
+"d4",
+232,
+"d4 h6 h4 Bg7 Be3 gxh4 Nxe5 Nc6 Nxc6"
+],
+[
+"Nxe5",
+192,
+"Nxe5 Bg7 d4 d6 Nc4 Nc6 d5 Ne5 Nc3"
+],
+[
+"h4",
+178,
+"h4 gxh4 d4 d6 Nc3 Nc6 Bb5 a6 Bxc6+"
+],
+[
+"d3",
+161,
+"d3 Nc6 Bxg5 Be7 Bxe7 Ngxe7 d4 d5 Nc3"
+],
+[
+"Bc4",
+145,
+"Bc4 d6 d4 h6 dxe5 Nc6 exd6 Qxd6 Qxd6"
+],
+[
+"h3",
+127,
+"h3 Nc6 d4 exd4 Bxg5 Be7 Bf4 Nf6 Nbd2"
+],
+[
+"Bb5",
+121,
+"Bb5 c6 Bc4 d5 Bb3 a5 a4 f6 d4"
+],
+[
+"Nc3",
+116,
+"Nc3 d6"
+],
+[
+"Be2",
+112,
+"Be2 d6 h3 h6 d4 exd4 Nxd4 c5 Nf5"
+],
+[
+"a3",
+111,
+"a3 d6 h3 h6 d4 exd4 Nxd4 Bg7 Nc3"
+],
+[
+"a4",
+110,
+"a4 d6 h3 Nc6 d4 h6 Nc3 Bg7 Be3"
+],
+[
+"c3",
+90,
+"c3 d6 h3 Bg7 d4 h6 Be3 exd4 cxd4"
+],
+[
+"g3",
+73,
+"g3 d6 d4 g4 Nh4 exd4 Qxd4 Qf6 Qa4+"
+],
+[
+"b3",
+63,
+"b3 Nc6 d4 exd4 Bc4 h6 Nxd4 Bg7 Be3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "g6",
+"fen": "rnbqkbnr/pppp1p1p/6p1/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+-3,
+"Bg7 Nc3 Nc6 Bc4 d6"
+],
+"best": [
+[
+"d4",
+170,
+"d4 exd4 Qxd4 Nf6 Bg5 Be7 Nc3 h6 Bf4"
+],
+[
+"Nxe5",
+147,
+"Nxe5 Bg7 d4 Nf6 Nc3 d6 Nf3 O-O Bd3"
+],
+[
+"Nc3",
+93,
+"Nc3 Bg7 d4 exd4 Nxd4 Ne7 Bf4 Nbc6 Nxc6"
+],
+[
+"Bc4",
+60,
+"Bc4 Bg7 d4 exd4 Bg5 Ne7 Nxd4 h6 Be3"
+],
+[
+"c3",
+43,
+"c3 Bg7 d4 exd4 cxd4 d5 e5 Ne7 Be2"
+],
+[
+"h4",
+39,
+"h4 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+"
+],
+[
+"h3",
+32,
+"h3 Bg7 Bc4 Ne7 d4 exd4 Nxd4 Nbc6 Nxc6"
+],
+[
+"Be2",
+30,
+"Be2 Bg7 d4 exd4 Nxd4 d5 Nb3 c6 Nc3"
+],
+[
+"Bb5",
+25,
+"Bb5 Bg7 O-O Ne7 c3 c6 Ba4 O-O d4"
+],
+[
+"a4",
+25,
+"a4 Bg7 Bc4 d6 d3 Nf6 Nc3 O-O h3"
+],
+[
+"a3",
+15,
+"a3 Bg7 Bc4 Ne7 Nc3 Nbc6 h4 h6 h5"
+],
+[
+"c4",
+14,
+"c4 Nc6 d4 exd4 Nxd4 Bg7 Nxc6 bxc6 Nc3"
+],
+[
+"d3",
+8,
+"d3 Nc6 Be2 Nf6 c4 d6 Nc3 Bg7 Be3"
+],
+[
+"Na3",
+0,
+"Na3 Bg7 c3 Ne7 d4 exd4 Nxd4 O-O Bd3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "h5",
+"fen": "rnbqkbnr/pppp1pp1/8/4p2p/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 21,
+"threat": [
+53,
+"Nf6"
+],
+"best": [
+[
+"Nxe5",
+167,
+"Nxe5 Qe7 d4 Nc6 Nc3 Nxe5 Nd5 Qd8 dxe5"
+],
+[
+"Nc3",
+127,
+"Nc3 Nc6 d4 exd4 Nxd4 Bb4 Be2 Nf6 Bg5"
+],
+[
+"Bc4",
+126,
+"Bc4 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Qf3"
+],
+[
+"d4",
+125,
+"d4 exd4 Bc4 Nc6 O-O d6 Nxd4 Nf6 Nxc6"
+],
+[
+"Be2",
+97,
+"Be2 Nf6 Nc3 Nc6 d4 exd4 Nxd4 Bc5 Be3"
+],
+[
+"c3",
+95,
+"c3 d5 Nxe5 Bd6 d4 dxe4 Nc4 Nf6 Bg5"
+],
+[
+"a3",
+90,
+"a3 Nf6 Nc3 Nc6 d4 d5 Nxe5 Nxe4 Nxe4"
+],
+[
+"h3",
+85,
+"h3 Nf6 Nxe5 Nxe4 d4 Qf6 Qe2 d5 Nd2"
+],
+[
+"Bb5",
+82,
+"Bb5 c6 Ba4 Nf6 d4 Nxe4 O-O exd4 c4"
+],
+[
+"c4",
+72,
+"c4 Nc6 Nc3 Nf6 Be2 d6 d4 Bg4 d5"
+],
+[
+"a4",
+70,
+"a4 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6 d4"
+],
+[
+"Bd3",
+67,
+"Bd3 d6 Bc4 Be7 O-O g5 d4 g4 Ne1"
+],
+[
+"d3",
+63,
+"d3 Nc6"
+],
+[
+"g3",
+60,
+"g3 d6 d4 Bg4 Be2 Nf6 Nc3 c6 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 3,
+"black": "h6",
+"fen": "rnbqkbnr/pppp1pp1/7p/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+"depth": 22,
+"threat": [
+16,
+"Nc6 d4 exd4 Nxd4 Bc5"
+],
+"best": [
+[
+"Nxe5",
+140,
+"Nxe5 Qe7 d4 d6 Ng4 Qxe4+ Ne3 c6 Nc3"
+],
+[
+"d4",
+71,
+"d4 exd4 Nxd4 Nc6 Nxc6 bxc6 Qd4 d6 Nc3"
+],
+[
+"Nc3",
+69,
+"Nc3 d6 d4 Nd7 b3 c6 Qd2 Ngf6 Bb2"
+],
+[
+"Bc4",
+65,
+"Bc4 Nc6 O-O Nf6 d4 exd4 e5 d5 Bb5"
+],
+[
+"a3",
+55,
+"a3 Nf6 Nc3 d6 d4 Nbd7 h3 a6 a4"
+],
+[
+"Be2",
+39,
+"Be2 Nf6 Nxe5 d6 Ng4 Nxe4 d3 Bxg4 Bxg4"
+],
+[
+"g3",
+48,
+"g3 Nf6 Nc3 Nc6 Bg2 Bb4 Nd5 O-O c3"
+],
+[
+"h3",
+40,
+"h3 Nc6 Nc3 Nf6 d4 Bb4 d5 Nb8 Bd3"
+],
+[
+"c3",
+38,
+"c3 d5 Nxe5 Bd6 d4 dxe4 Bb5+ c6 Bc4"
+],
+[
+"c4",
+36,
+"c4 Nc6 d4 exd4 Nxd4 Qf6 Nc2 Bc5 f3"
+],
+[
+"b3",
+26,
+"b3 Nc6 Bb2 Bd6 Bb5 Nge7 O-O O-O d4"
+],
+[
+"a4",
+21,
+"a4 Nc6 Nc3 Nf6 Bb5 Bd6 O-O O-O d3"
+],
+[
+"Bb5",
+19,
+"Bb5 c6 Ba4 Nf6 d4 Nxe4 Nxe5 d6 Qe2"
+],
+[
+"Bd3",
+16,
+"Bd3 Nc6 O-O Nf6 Bb5 Nxe4 Re1 Nd6 Nxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Ba3",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/b4N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+27,
+"Bc5 d3 Nf6 c3 O-O"
+],
+"best": [
+[
+"Nxa3",
+462,
+"Nxa3 Nf6 O-O O-O d3 d5 exd5 Nxd5 d4"
+],
+[
+"bxa3",
+376,
+"bxa3 Nf6 O-O Nxe4 Bd5 Nf6 Bxc6 dxc6 Nxe5"
+],
+[
+"d4",
+211,
+"d4 Bb4+ c3 Bd6 O-O h6 Bb3 Nge7 Nxe5"
+],
+[
+"c3",
+145,
+"c3 Bd6 d4 Nf6 Bd5 Nxd5 exd5 e4 Ng5"
+],
+[
+"Bxf7+",
+123,
+"Bxf7+ Kxf7 Nxa3 d5 d3 h6 O-O Nf6 exd5"
+],
+[
+"Nxe5",
+112,
+"Nxe5 Nxe5 Nxa3 Nxc4 Nxc4 d5 exd5 Ne7 O-O"
+],
+[
+"O-O",
+88,
+"O-O Be7 d4 d6 d5 Nb8 Bd3 a5 c4"
+],
+[
+"Nc3",
+69,
+"Nc3 Bc5 Nd5 Nf6 c3 O-O d3 Be7 Nxe7+"
+],
+[
+"d3",
+61,
+"d3 Be7 c3 Nf6 O-O d6 Re1 Na5 Bb5+"
+],
+[
+"Qe2",
+60,
+"Qe2 Be7 c3 Nf6 d4 d6 d5 Nb8 Bb3"
+],
+[
+"Bb3",
+56,
+"Bb3 Be7 O-O Nf6 Re1 d6 h3 h6 d4"
+],
+[
+"h3",
+56,
+"h3 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5"
+],
+[
+"Bb5",
+55,
+"Bb5 Be7 Nc3 Nf6 O-O O-O Bxc6 dxc6 Nxe5"
+],
+[
+"Bd5",
+41,
+"Bd5 Be7 O-O d6 Re1 Nf6 Bb3 Bg4 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Bb4",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/1bB1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 23,
+"threat": [
+10,
+"Nf6 c3 Be7 d3 d5"
+],
+"best": [
+[
+"c3",
+134,
+"c3 Ba5 d4 exd4 O-O Bb6 cxd4 d6 Nc3"
+],
+[
+"O-O",
+72,
+"O-O Nf6 d4 exd4 e5 d5 Bb5 Ne4 Nxd4"
+],
+[
+"h3",
+53,
+"h3 Nf6 c3 Be7 d3 d5 exd5 Nxd5 O-O"
+],
+[
+"Bb3",
+36,
+"Bb3 Nf6 c3 Be7 d3 d5 Nbd2 O-O O-O"
+],
+[
+"a3",
+32,
+"a3 Ba5 O-O d6 d4 exd4 Nxd4 Nf6 Nxc6"
+],
+[
+"Nc3",
+31,
+"Nc3 Nf6 Nd5 Nxe4 O-O O-O d3 Nf6 Nxb4"
+],
+[
+"Qe2",
+29,
+"Qe2 d6 c3 Bc5 b4 Bb6 a4 a6 a5"
+],
+[
+"Bd5",
+27,
+"Bd5 Nge7 c3 Ba5 O-O O-O a4 Bb6 Na3"
+],
+[
+"Bb5",
+15,
+"Bb5 Nge7 c3 Ba5 O-O O-O d3 a6 Bc4"
+],
+[
+"a4",
+0,
+"a4 f5 c3 fxe4 Nxe5 Nxe5 Qh5+ Ng6 Bxg8"
+],
+[
+"h4",
+-13,
+"h4 Nf6 c3 Ba5 a4 a6 d3 Bb6 a5"
+],
+[
+"Be2",
+-19,
+"Be2 f5 c3 fxe4 Nxe5 Nxe5 cxb4 Qh4 Nc3"
+],
+[
+"b3",
+-26,
+"b3 Nf6 a3 Be7 d3 d5 exd5 Nxd5 O-O"
+],
+[
+"g3",
+-36,
+"g3 Nf6 c3 Ba5 a4 Bb6 d3 a6 Qe2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Bc5",
+"fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+-11,
+"Nf6 d3"
+],
+"best": [
+[
+"d3",
+30,
+"d3 Nf6 c3 d6 O-O O-O h3 a6 Re1"
+],
+[
+"h3",
+29,
+"h3 Nf6 d3 d6 c3 a5 Nbd2 O-O O-O"
+],
+[
+"O-O",
+28,
+"O-O Nf6 d3 d6 c3 O-O h3 h6 Re1"
+],
+[
+"c3",
+27,
+"c3 Nf6 d3 d6 O-O O-O h3 h6 Re1"
+],
+[
+"Nc3",
+22,
+"Nc3 Nf6 d3 h6 O-O O-O a3 Re8 Be3"
+],
+[
+"a4",
+16,
+"a4 Nf6 d3 a5 Be3 Bxe3 fxe3 d6 Qe2"
+],
+[
+"Bb3",
+13,
+"Bb3 Nf6 d3 O-O O-O d5 exd5 Nxd5 Nbd2"
+],
+[
+"a3",
+7,
+"a3 Nf6 d3 d6 Nc3 a5 Be3 Nd4 h3"
+],
+[
+"b4",
+-11,
+"b4 Bxb4 c3 Ba5 d4 d6 Qb3 Qd7 O-O"
+],
+[
+"Qe2",
+-12,
+"Qe2 Nf6 d3 O-O O-O Na5 Nxe5 d5 exd5"
+],
+[
+"Bb5",
+-14,
+"Bb5 Nge7 O-O O-O Nxe5 Nxe5 d4 c6 Ba4"
+],
+[
+"Bd5",
+-25,
+"Bd5 d6 d3 Nge7 Bb3 O-O c3 Qe8 Be3"
+],
+[
+"d4",
+-27,
+"d4 Nxd4 Nxe5 Qe7 Bxf7+ Kf8 Bxg8 Kxg8 Nc4"
+],
+[
+"Be2",
+-32,
+"Be2 Nf6 d3 d5 exd5 Nxd5 O-O O-O Nxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Bd6",
+"fen": "r1bqk1nr/pppp1ppp/2nb4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+31,
+"Nf6 O-O"
+],
+"best": [
+[
+"c3",
+89,
+"c3 Nf6 d4 O-O O-O exd4 Re1 Re8 cxd4"
+],
+[
+"O-O",
+86,
+"O-O Be7 d4 d6 d5 Nb8 Bd3 h6 Be3"
+],
+[
+"d4",
+81,
+"d4"
+],
+[
+"a4",
+55,
+"a4 Nf6 O-O O-O Re1 Re8 Ng5 Rf8 c3"
+],
+[
+"Bb3",
+51,
+"Bb3 Nf6 O-O O-O Re1 Bc5 c3 d6 d4"
+],
+[
+"d3",
+51,
+"d3 Nf6 O-O O-O a4 Be7 c3 d6 Re1"
+],
+[
+"h3",
+46,
+"h3 Nf6 O-O O-O Re1 Bc5 d3 Bb6 c3"
+],
+[
+"Nc3",
+36,
+"Nc3 Nf6 d3 O-O h3 Bc5 Bb3 d6 Bg5"
+],
+[
+"a3",
+27,
+"a3 Nf6 d3 Bc5 O-O d6 c3 O-O h3"
+],
+[
+"Qe2",
+16,
+"Qe2 Nf6 O-O O-O d4 h6 Rd1 Qe7 d5"
+],
+[
+"Bb5",
+7,
+"Bb5 Nf6 O-O O-O Re1 a6 Bxc6 dxc6 d4"
+],
+[
+"Be2",
+6,
+"Be2 Nf6 d3 O-O O-O Re8 Be3 Ne7 c4"
+],
+[
+"b3",
+0,
+"b3 Nf6 O-O O-O Re1 Bc5 Nc3 Ng4 Rf1"
+],
+[
+"Bd5",
+-9,
+"Bd5 Nf6 O-O O-O Re1 Nxd5 exd5 Nd4 Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Be7",
+"fen": "r1bqk1nr/ppppbppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+-12,
+"Nf6 d3 d5 exd5 Nxd5"
+],
+"best": [
+[
+"O-O",
+46,
+"O-O Nf6 d4 exd4 Nxd4 d6 Nc3 O-O h3"
+],
+[
+"d4",
+44,
+"d4 exd4 Nxd4 d6 Nxc6 bxc6 e5 Qd7 Bf4"
+],
+[
+"Nc3",
+42,
+"Nc3 Nf6 d4 Nxe4 Nxe4 d5 Bb5 dxe4 Nxe5"
+],
+[
+"d3",
+32,
+"d3 Nf6 O-O O-O a4 a5 h3 d6 Nc3"
+],
+[
+"a4",
+31,
+"a4 Nf6 d3 d5 exd5 Nxd5 O-O Be6 Nbd2"
+],
+[
+"h3",
+29,
+"h3 Nf6 d3 d5 exd5 Nxd5 O-O Nb6 Bb3"
+],
+[
+"c3",
+27,
+"c3 Nf6 d4 Nxe4 dxe5 d6 Qe2 d5 O-O"
+],
+[
+"Bb3",
+21,
+"Bb3 Nf6 d3 a5 Ba4 d6 O-O O-O c3"
+],
+[
+"Qe2",
+10,
+"Qe2 Nf6 d3 O-O O-O d6 a4 h6 h3"
+],
+[
+"a3",
+0,
+"a3 Nf6 d3 d5 exd5 Nxd5 O-O O-O h3"
+],
+[
+"Bd5",
+-4,
+"Bd5 Nf6 O-O Nxe4 d4 Nf6 dxe5 Nxd5 Qxd5"
+],
+[
+"Bb5",
+-10,
+"Bb5 f5"
+],
+[
+"b3",
+-19,
+"b3 Nf6 Nc3 Nxe4 Nxe4 d5 Bd3 Nb4 Nc3"
+],
+[
+"Be2",
+-42,
+"Be2 Nf6 d3 d5 Nbd2 a5 O-O a4 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Ke7",
+"fen": "r1bq1bnr/ppppkppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQ - 4 4",
+"depth": 20,
+"threat": [
+148,
+"Ke8 d4 exd4 O-O d6"
+],
+"best": [
+[
+"d4",
+225,
+"d4 exd4 Bg5+ f6 Bf4 d6 Nxd4 Qe8 Nc3"
+],
+[
+"Nc3",
+204,
+"Nc3 d6 d4 exd4 Nxd4 Ke8 h3 Nf6 O-O"
+],
+[
+"h3",
+196,
+"h3 Ke8 d4 exd4 Nxd4 Nf6 Nc3 Bc5 Nxc6"
+],
+[
+"O-O",
+194,
+"O-O d6 d4 Ke8 c3 Qe7 Ng5 Nd8 f4"
+],
+[
+"c3",
+186,
+"c3 Nf6 d4 d6 O-O h6 b4 Ke8 Nbd2"
+],
+[
+"a4",
+183,
+"a4 d6 d4 h6 Be3 Nf6 Nc3 Ke8 Qe2"
+],
+[
+"b4",
+177,
+"b4 d6 c3 Ke8 d4 Qf6 O-O Bg4 Nbd2"
+],
+[
+"Ng5",
+177,
+"Ng5 Nh6 c3 Ke8 d4 Qe7 O-O f6 Nf3"
+],
+[
+"a3",
+175,
+"a3 Ke8 d4 exd4 Nxd4 Ne5 Be2 c5 Nf3"
+],
+[
+"d3",
+171,
+"d3 Ke8 O-O Be7 c3 d6 Qb3 Kf8 Bxf7"
+],
+[
+"b3",
+163,
+"b3 d6 d4 Nf6 Ng5 Bg4 f3 Bh5 d5"
+],
+[
+"Bb3",
+158,
+"Bb3 d6 d4 Nf6 h3 Ke8 O-O Be7 Nc3"
+],
+[
+"Bd5",
+151,
+"Bd5 d6 d4 Nxd4 Nxd4 exd4 Bb3 Ke8 Qxd4"
+],
+[
+"Qe2",
+132,
+"Qe2 d6 c3 Nf6 d4 Bg4 h3 Bxf3 Qxf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Na5",
+"fen": "r1bqkbnr/pppp1ppp/8/n3p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+-351,
+"Nxc4 Qe2 Nb6 Nxe5 d5"
+],
+"best": [
+[
+"Nxe5",
+78,
+"Nxe5 Nxc4 Nxc4 Nf6 d3 d5 exd5 Nxd5 O-O"
+],
+[
+"Be2",
+61,
+"Be2 d5 d4 dxe4 Nxe5 Nf6 O-O Bd6 c4"
+],
+[
+"Bb3",
+48,
+"Bb3"
+],
+[
+"Bxf7+",
+50,
+"Bxf7+ Kxf7"
+],
+[
+"Bd3",
+41,
+"Bd3 Nc6 O-O Nf6 Nc3 Bc5 Bb5 O-O Nxe5"
+],
+[
+"Qe2",
+34,
+"Qe2 Nxc4 Qxc4 c6 O-O d6 d4 Nf6 Qe2"
+],
+[
+"Bb5",
+28,
+"Bb5 a6 Be2 d5 d4 dxe4 Nxe5 c5 dxc5"
+],
+[
+"Bf1",
+23,
+"Bf1 Nc6 Bc4 Nf6 d3 Bc5 O-O a6 c3"
+],
+[
+"Bd5",
+9,
+"Bd5 c6 Bb3 Nxb3 axb3 Nf6 Nc3 d6 d4"
+],
+[
+"d3",
+-1,
+"d3 Nxc4 dxc4 Nf6 Qe2 c6 h3 Be7 Nc3"
+],
+[
+"b3",
+-12,
+"b3 Nxc4 bxc4 d6 Nc3 Ne7 a4 c6 d4"
+],
+[
+"Na3",
+-136,
+"Na3 Bxa3 Bxf7+ Kxf7 Nxe5+ Kf8 Qf3+ Nf6 Qxa3+"
+],
+[
+"d4",
+-295,
+"d4 Nxc4 O-O exd4 Qxd4 Nb6 a4 d6 Rd1"
+],
+[
+"Nc3",
+-297,
+"Nc3 Nxc4 Qe2 Nb6 d4 exd4 Nxd4 Bc5 Nf5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nb4",
+"fen": "r1bqkbnr/pppp1ppp/8/4p3/1nB1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+27,
+"d5 Bxd5 Nxd5 exd5 Ne7"
+],
+"best": [
+[
+"O-O",
+175,
+"O-O Nc6 c3 d6 d4 a6 dxe5 dxe5 Qxd8+"
+],
+[
+"d4",
+170,
+"d4 exd4 O-O d6 c3 dxc3 Qb3 Qd7 Qxb4"
+],
+[
+"Nxe5",
+150,
+"Nxe5 Qg5 Bxf7+ Kd8 Nf3 Nxc2+ Kf1 Qb5+ d3"
+],
+[
+"c3",
+148,
+"c3 d5 exd5 e4 cxb4 exf3 Qxf3 Bd6 Nc3"
+],
+[
+"Nc3",
+129,
+"Nc3 d6 d4 exd4 Nxd4 Nf6 Qe2 Be7 Bf4"
+],
+[
+"Bb3",
+123,
+"Bb3 d6 d4 exd4 Ng5 Nh6 Qxd4 Nc6 Qc3"
+],
+[
+"d3",
+114,
+"d3 Nc6 c3 d6 d4 Qe7 O-O g6 b4"
+],
+[
+"a3",
+102,
+"a3 Nc6 d4 exd4 O-O d6 Nxd4 Nf6 Nxc6"
+],
+[
+"h3",
+82,
+"h3 d5 Bxd5 Nxd5 exd5 e4 Qe2 Ne7 Qxe4"
+],
+[
+"Bb5",
+71,
+"Bb5 c6 Ba4 Nf6 O-O Na6 Bb3 Nxe4 Nxe5"
+],
+[
+"Be2",
+61,
+"Be2 d5 a3 dxe4 Nxe5 Qg5 axb4 Qxe5 c3"
+],
+[
+"a4",
+60,
+"a4 d5 Bxd5 Nxd5 exd5 Ne7 O-O Bg4 Nc3"
+],
+[
+"Na3",
+44,
+"Na3 d5 exd5 e4 Qe2 Qe7 Nd4 Nf6 O-O"
+],
+[
+"h4",
+32,
+"h4 d5 Bxd5 Nxd5 exd5 Nf6 Nxe5 Bd6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nb8",
+"fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+85,
+"d6 d4 exd4 c3 d3"
+],
+"best": [
+[
+"Nxe5",
+307,
+"Nxe5 Nh6 d4 d6 Nf3 Be7 Bxh6 gxh6 Nc3"
+],
+[
+"d4",
+211,
+"d4 d6 dxe5 Nc6 Bf4 Bg4 exd6 Bxd6 Bxd6"
+],
+[
+"O-O",
+176,
+"O-O Nc6 c3 d6 d4 a6 dxe5 dxe5 Qxd8+"
+],
+[
+"c3",
+144,
+"c3 d6 d4 Qe7 O-O h6 b4 Nf6 a4"
+],
+[
+"Nc3",
+134,
+"Nc3 d6 d4 exd4 Nxd4 Nf6 Bf4 Be7 Qe2"
+],
+[
+"h3",
+122,
+"h3 d6"
+],
+[
+"Bb3",
+119,
+"Bb3 d6 d4 exd4 Ng5 Nh6 Qxd4 Nc6 Qc3"
+],
+[
+"d3",
+111,
+"d3 d6 c3 h6 d4 Qe7 O-O Nf6 Re1"
+],
+[
+"b3",
+106,
+"b3 Nc6 d4 exd4 O-O d6 Nxd4 Nf6 Nxc6"
+],
+[
+"a3",
+104,
+"a3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4"
+],
+[
+"h4",
+103,
+"h4 Nc6 Nc3 Be7 d4 d6 h5 Nf6 Bb5"
+],
+[
+"a4",
+99,
+"a4 d6 d4 exd4 c3 Nf6 Qb3 d5 exd5"
+],
+[
+"Qe2",
+98,
+"Qe2 Nc6 c3 Be7 d4 d6 O-O Nf6 Rd1"
+],
+[
+"Bd5",
+74,
+"Bd5 d6 d4 exd4 Qxd4 Nf6 Nc3 Be7 Bf4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nce7",
+"fen": "r1bqkbnr/ppppnppp/8/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+93,
+"d6"
+],
+"best": [
+[
+"Nxe5",
+263,
+"Nxe5 Nh6 d4 d6 Nd3 d5 exd5 Nhf5 Nc3"
+],
+[
+"d4",
+174,
+"d4 exd4 O-O Ng6 Qxd4 d6 Bg5 Be7 Qxg7"
+],
+[
+"O-O",
+172,
+"O-O Nc6 c3 d6 d4 Qe7 Ng5 Nh6 f4"
+],
+[
+"c3",
+162,
+"c3 d5 exd5 Ng6 O-O Bd6 d4 exd4 Qxd4"
+],
+[
+"Nc3",
+160,
+"Nc3 d6 d4 exd4 Nxd4 Ng6 Qe2 Nf6 Bb3"
+],
+[
+"Bb3",
+133,
+"Bb3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4 Qf6 e5"
+],
+[
+"h3",
+128,
+"h3 Nc6 c3 Nf6 Ng5 d5 exd5 Nxd5 d4"
+],
+[
+"a3",
+122,
+"a3 d6 d4 exd4 Nxd4 Nf6 Nc3 Nc6 Bf4"
+],
+[
+"d3",
+106,
+"d3 c6"
+],
+[
+"a4",
+115,
+"a4 d6 O-O Nf6 Nc3 Be6 Bxe6 fxe6 d4"
+],
+[
+"b3",
+111,
+"b3 Nc6 d4 exd4 O-O Nf6 Ng5 Ne5 Qxd4"
+],
+[
+"Qe2",
+102,
+"Qe2 Nc6 O-O d6 c3 Be7 Rd1 Nf6 d4"
+],
+[
+"h4",
+100,
+"h4 Nc6 Nc3 d6 d4 Be7 h5 Nf6 h6"
+],
+[
+"g3",
+76,
+"g3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nd4",
+"fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+40,
+"Nxf3+ Qxf3"
+],
+"best": [
+[
+"Nxd4",
+108,
+"Nxd4 exd4 O-O c6 Re1 d6 c3 Be7 cxd4"
+],
+[
+"O-O",
+95,
+"O-O Nxf3+ Qxf3 Qf6 Qc3 c6 d3 Nh6 Bb3"
+],
+[
+"a4",
+73,
+"a4 Nxf3+ Qxf3 Qf6 Qg3 d6 Nc3 c6 d4"
+],
+[
+"h3",
+58,
+"h3 Nxf3+"
+],
+[
+"Nc3",
+57,
+"Nc3 c6 O-O Nxf3+ Qxf3 Nf6 d4 exd4 Ne2"
+],
+[
+"c3",
+53,
+"c3 Nxf3+ Qxf3 Nf6 d4 d6 O-O Be7 Be3"
+],
+[
+"Bb3",
+51,
+"Bb3 Nxb3 axb3 Nf6 Nc3 Bb4 Nxe5 O-O Nd3"
+],
+[
+"d3",
+51,
+"d3 Nxf3+ Qxf3 Nf6 Nc3 d6 Rg1 Bg4 Qg3"
+],
+[
+"a3",
+48,
+"a3 Bc5 Nxd4 Bxd4 c3 Bb6 d4 Qe7 a4"
+],
+[
+"b3",
+45,
+"b3 Nxf3+ Qxf3 Qf6 Qg3 d6 Nc3 c6 Bb2"
+],
+[
+"Be2",
+29,
+"Be2 Nxf3+ Bxf3 Bc5 c3 Qf6 a4 a6 O-O"
+],
+[
+"Na3",
+13,
+"Na3 d5 Bxd5 Nf6 Nxd4 exd4 Bb3 Bxa3 bxa3"
+],
+[
+"Bd5",
+-2,
+"Bd5 Nf6 O-O Nxf3+ Qxf3 Bc5 Bb3 a5 Nc3"
+],
+[
+"h4",
+-10,
+"h4 Nf6 Nxd4 exd4 d3 d5 exd5 Be7 Bg5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nf6",
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 22,
+"threat": [
+-109,
+"Nxe4 Bd5 Nf6 Bxc6 dxc6"
+],
+"best": [
+[
+"d3",
+32,
+"d3 Bc5 c3 d6 O-O a5 Re1 h6 Nbd2"
+],
+[
+"Ng5",
+27,
+"Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3"
+],
+[
+"d4",
+13,
+"d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6"
+],
+[
+"Qe2",
+-1,
+"Qe2 Bc5 O-O O-O d3 Na5 Nxe5 d5 exd5"
+],
+[
+"Nc3",
+-3,
+"Nc3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Bd6 d4"
+],
+[
+"O-O",
+-29,
+"O-O Nxe4 Bd5 Nc5 Re1 Be7 Bxc6 dxc6 Nxe5"
+],
+[
+"Bd5",
+-45,
+"Bd5 Nxd5 exd5 e4 dxc6 exf3 Qxf3 dxc6 Nc3"
+],
+[
+"Bb5",
+-48,
+"Bb5 Nxe4 O-O Nd6 Bxc6 dxc6 Nxe5 Be7 d3"
+],
+[
+"h3",
+-67,
+"h3 Nxe4 O-O d6 Bb5 Be7 d4 O-O Qe2"
+],
+[
+"c3",
+-77,
+"c3 Nxe4"
+],
+[
+"Bb3",
+-86,
+"Bb3 Nxe4 O-O d5 Qe1 Be7 d3 Nf6 Nxe5"
+],
+[
+"a4",
+-87,
+"a4 Nxe4 Bd5 Nf6 Bxc6 dxc6 Nxe5 Bd6 d4"
+],
+[
+"Bd3",
+-96,
+"Bd3 Nxe4 Bxe4 d5 Bd3 e4 Bb5 exf3 Qxf3"
+],
+[
+"a3",
+-99,
+"a3 Nxe4 Bd5 Nf6 Bxc6 dxc6 Nxe5 Bd6 Nf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nge7",
+"fen": "r1bqkb1r/ppppnppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+14,
+"d5 exd5 Nxd5 O-O Bg4"
+],
+"best": [
+[
+"Nc3",
+103,
+"Nc3 Ng6 h4 Be7 h5 Nh4 Nxh4 Bxh4 h6"
+],
+[
+"O-O",
+100,
+"O-O Ng6 d4 exd4 Nxd4 Bc5 Nf5 O-O Qh5"
+],
+[
+"d4",
+70,
+"d4 exd4 O-O d6 Nxd4 Nxd4 Qxd4 Be6 Bd5"
+],
+[
+"d3",
+57,
+"d3 d5 exd5 Nxd5 O-O Be7 Re1 f6 d4"
+],
+[
+"Bb3",
+56,
+"Bb3 d5 exd5 Nxd5 O-O Be7 Re1 Bg4 h3"
+],
+[
+"h3",
+46,
+"h3 Na5 Nxe5 Nxc4 Nxc4 d5 exd5 Qxd5 Ne3"
+],
+[
+"a4",
+38,
+"a4 d5 exd5 Nxd5 O-O Be7 Re1 Bg4 h3"
+],
+[
+"c3",
+32,
+"c3 d5 exd5 Nxd5 O-O Be7 Re1 Bg4 h3"
+],
+[
+"a3",
+29,
+"a3 d5"
+],
+[
+"Ng5",
+27,
+"Ng5 d5 exd5 Na5 d3 f6 Ne4 f5 Nec3"
+],
+[
+"b3",
+23,
+"b3 d5 exd5 Nxd5 O-O Be7 Re1 O-O Bb2"
+],
+[
+"Qe2",
+13,
+"Qe2 Ng6 O-O Be7 c3 Na5 Bb5 a6 Ba4"
+],
+[
+"b4",
+0,
+"b4 d5 exd5 Nxd5 b5 Nd4 Nxd4 Nf4 Nc6"
+],
+[
+"Bb5",
+-8,
+"Bb5 a6 Ba4 d5 Nxe5 b5 Nxc6 Nxc6 Bb3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Nh6",
+"fen": "r1bqkb1r/pppp1ppp/2n4n/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+68,
+"d6 O-O f5 exf5 Nxf5"
+],
+"best": [
+[
+"Nc3",
+105,
+"Nc3 d6 h3 Be7 d4 exd4 Nxd4 Bg5 Nf3"
+],
+[
+"d4",
+102,
+"d4 exd4 Nxd4 Bc5 Nb3 Bb6 Bxh6 Qh4 Bxf7+"
+],
+[
+"O-O",
+102,
+"O-O d6 d4 exd4 Bb5 a6 Bxc6+ bxc6 Qxd4"
+],
+[
+"c3",
+93,
+"c3 d6 d4 Be7 Bxh6 gxh6 dxe5 Nxe5 Nxe5"
+],
+[
+"h3",
+88,
+"h3 Na5 Bd3 d6 O-O Be7 b4 Nc6 b5"
+],
+[
+"d3",
+84,
+"d3"
+],
+[
+"a4",
+83,
+"a4 d6 Nc3 Be7 O-O Ng4 h3 Nf6 d4"
+],
+[
+"a3",
+79,
+"a3 Bc5 d3 Ng4 Bxf7+ Kxf7 Ng5+ Kg8 Qxg4"
+],
+[
+"Bb3",
+73,
+"Bb3 Bc5 d3 d6 h3 Ng8 Ng5 Nh6 Nc3"
+],
+[
+"Bd5",
+68,
+"Bd5 Ng4 O-O d6 Re1 Be7 c3 Nf6 d4"
+],
+[
+"Qe2",
+60,
+"Qe2 Bc5 d3 Ng8 Be3 Bxe3 fxe3 Nf6 Nc3"
+],
+[
+"h4",
+51,
+"h4 Bc5 d4 exd4 c3 Qf6 O-O Ne5 Nxe5"
+],
+[
+"Bb5",
+46,
+"Bb5 f5 d4 Nf7 Nc3 exd4 Nxd4 fxe4 Nxe4"
+],
+[
+"b3",
+40,
+"b3 Bc5 O-O d6 c3 Bb6 d4 O-O h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Qe7",
+"fen": "r1b1kbnr/ppppqppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+59,
+"d6 O-O Nf6 Re1 Bg4"
+],
+"best": [
+[
+"d4",
+109,
+"d4 Nxd4 Nxd4 Qc5 Qe2 exd4 O-O d6 b4"
+],
+[
+"O-O",
+106,
+"O-O Nf6 Nc3 d6 d4 Bg4 Bb5 exd4 Nd5"
+],
+[
+"Nc3",
+103,
+"Nc3 Nf6 O-O d6 d4 Bg4 Bb5 a6 Bxc6+"
+],
+[
+"c3",
+85,
+"c3 g6 O-O Nf6 a4 d6 Re1 Bg4 a5"
+],
+[
+"a4",
+84,
+"a4 d6 a5 Nf6 O-O Be6 Bb5 a6 Ba4"
+],
+[
+"h3",
+80,
+"h3 g6 O-O Bg7 d4 Nf6 Re1 O-O d5"
+],
+[
+"Bb3",
+73,
+"Bb3 Nf6 O-O d6 d4 Nxd4 Nxd4 exd4 Qxd4"
+],
+[
+"d3",
+71,
+"d3 Nf6 O-O d6 a4 Be6 Nc3 Qd7 a5"
+],
+[
+"a3",
+67,
+"a3 d6 Nc3 Bg4 Nd5 Qd7 c3 Nf6 d3"
+],
+[
+"b3",
+62,
+"b3 d6 Nc3 Bg4 Bb5 Nf6 O-O O-O-O Bxc6"
+],
+[
+"Bb5",
+50,
+"Bb5 Nf6 O-O a6 Ba4 g6 d4 Bg7 Re1"
+],
+[
+"Qe2",
+44,
+"Qe2 g6"
+],
+[
+"Bd5",
+46,
+"Bd5 d6 O-O g5 d4 g4 Bxc6+ bxc6 Ne1"
+],
+[
+"Na3",
+45,
+"Na3 f5 d3 f4 d4 d6 Bb5 Bd7 d5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Qf6",
+"fen": "r1b1kbnr/pppp1ppp/2n2q2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+21,
+"Bc5 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"Nc3",
+121,
+"Nc3 d6 d4 Nxd4 Nxd4 exd4 Nb5 Qe7 O-O"
+],
+[
+"O-O",
+106,
+"O-O d6 Nc3 Nge7 Nb5 Kd8 d4 Bg4 Be2"
+],
+[
+"a4",
+78,
+"a4 Bc5 c3 a6 b4 Ba7 O-O d6 b5"
+],
+[
+"Qe2",
+68,
+"Qe2 Qg6 Nc3 Nd4 Nxd4 exd4 Nd5 Qxg2 Rf1"
+],
+[
+"d4",
+67,
+"d4 Nxd4 Nxd4 exd4 O-O Ne7 c3 Nc6 cxd4"
+],
+[
+"c3",
+64,
+"c3 Qg6 O-O Be7 d4 d6 Bb5 Bh3 Ne1"
+],
+[
+"d3",
+46,
+"d3 Bc5 c3 d6 b4 Bb6 a4 a6 O-O"
+],
+[
+"h3",
+40,
+"h3 Bc5 Nc3 Nge7 O-O O-O Ne2 Bb6 d4"
+],
+[
+"a3",
+35,
+"a3 Bc5 b4 Bb6 O-O Nge7 a4 a6 a5"
+],
+[
+"h4",
+33,
+"h4 Bc5 Nc3 Nge7 Qe2 d6 Nd5 Nxd5 exd5"
+],
+[
+"Be2",
+18,
+"Be2 Bc5 c3 a6 b4 Bb6 a4 Nge7 d3"
+],
+[
+"b3",
+17,
+"b3 Bc5 c3 d6 b4 Bb6 O-O Nge7 a4"
+],
+[
+"Bb5",
+9,
+"Bb5 Bc5 c3 Nge7 O-O O-O Bc4 a5 a4"
+],
+[
+"Bb3",
+0,
+"Bb3 Bc5 Nc3 Nge7 d3 d6 Nb5 Kd8 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Qg5",
+"fen": "r1b1kbnr/pppp1ppp/2n5/4p1q1/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 20,
+"threat": [
+51,
+"Qg6 O-O d6 d4 Bg4"
+],
+"best": [
+[
+"Nxg5",
+724,
+"Nxg5 Nh6 Nc3 Bc5 Nd5 O-O c3 d6 d4"
+],
+[
+"Bxf7+",
+656,
+"Bxf7+ Kxf7 Nxg5+ Ke8 Nc3 Be7 d4 Nxd4 Nd5"
+],
+[
+"d4",
+178,
+"d4 Qf6 Nc3 Bb4 O-O Bxc3 bxc3 h6 Nxe5"
+],
+[
+"Nc3",
+170,
+"Nc3 Qd8 d4 exd4 Nxd4 d6 O-O Nxd4 Qxd4"
+],
+[
+"O-O",
+164,
+"O-O Qg6 d4 d6 Ng5 Nh6 Nc3 Nxd4 Nd5"
+],
+[
+"d3",
+106,
+"d3 Qg6 O-O Be7 Nc3 d6 Nd5 Bd8 Ng5"
+],
+[
+"a4",
+89,
+"a4 Qg6 Nc3 d6 O-O Bg4 Be2 Nf6 a5"
+],
+[
+"h4",
+87,
+"h4 Qe7 Ng5 Nd8 d4 exd4 O-O d6 Re1"
+],
+[
+"Qe2",
+72,
+"Qe2 Qg6 Nc3 Nd4 Nxd4 exd4 Nd5 Qxg2 Rf1"
+],
+[
+"c3",
+71,
+"c3 Qg6 d4 Qxe4+ Be3 d5 Nbd2 Qg6 Bxd5"
+],
+[
+"Na3",
+70,
+"Na3 Qd8 d4 Bxa3 bxa3 Qe7 O-O d6 Ng5"
+],
+[
+"g3",
+68,
+"g3 Qg6 Nc3 d6 Be2 Bg4 Nd5 O-O-O d3"
+],
+[
+"h3",
+67,
+"h3 Qg6 Nc3 Bc5 O-O d6 Kh2 Nge7 Nd5"
+],
+[
+"a3",
+60,
+"a3 Qg6 Nc3 Bc5 O-O d6 Ng5 Nh6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Qh4",
+"fen": "r1b1kbnr/pppp1ppp/2n5/4p3/2B1P2q/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+"depth": 21,
+"threat": [
+-135,
+"Qxe4+ Be2 Qf5 d4 e4"
+],
+"best": [
+[
+"Nxh4",
+693,
+"Nxh4 Nge7 d3 Ng6 Nf3 Bc5 h4 Nd4 h5"
+],
+[
+"Bxf7+",
+593,
+"Bxf7+ Kxf7 Nxh4 Nf6 d3 d5 exd5 Nxd5 Nc3"
+],
+[
+"Nc3",
+311,
+"Nc3"
+],
+[
+"O-O",
+152,
+"O-O Qxe4 Bxf7+ Kd8 Re1 Qf5 Bd5 Nge7 Be4"
+],
+[
+"d3",
+112,
+"d3 Qd8 c3 d6 d4 Qe7 a4 g6 O-O"
+],
+[
+"Qe2",
+93,
+"Qe2 Qh5 Nc3 d6 Nd5 Kd8 Ne3 Bd7 h3"
+],
+[
+"Bd3",
+56,
+"Bd3 Qd8 O-O Nf6 Nc3 d6 Bb5 a6 Bxc6+"
+],
+[
+"Bd5",
+45,
+"Bd5 Qh5 Nc3 d6 Bxc6+ bxc6 d4 Bg4 Qd3"
+],
+[
+"Be2",
+42,
+"Be2 Qxe4 Nc3 Qg6 d4 exd4 Nb5 Bb4+ Bd2"
+],
+[
+"g4",
+-1,
+"g4 Qxg4 Nc3 d5 Bxd5 Qh5 Rg1 Bg4 Bxc6+"
+],
+[
+"Kf1",
+-12,
+"Kf1 Qxe4 Bxf7+ Kd8 Nc3 Qf5 Bxg8 Rxg8 d4"
+],
+[
+"d4",
+-87,
+"d4 Qxe4+ Be3 exd4 Bxf7+ Ke7 Bxg8 dxe3 Nc3"
+],
+[
+"c3",
+-94,
+"c3 Qxe4+ Be2 Qf5 d4 e4 Nh4 Qf6 g3"
+],
+[
+"a3",
+-114,
+"a3 Qxe4+ Be2 Qg6 Nc3 Be7 O-O e4 Ne1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "Rb8",
+"fen": "1rbqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQk - 4 4",
+"depth": 21,
+"threat": [
+19,
+"Nf6 d3"
+],
+"best": [
+[
+"d4",
+96,
+"d4 exd4 O-O d6 c3 d3 Bf4 Be6 Bxd3"
+],
+[
+"O-O",
+90,
+"O-O d6 d4 exd4 c3 d3 Bf4 Be6 Bxd3"
+],
+[
+"c3",
+75,
+"c3 b5 Bd5 Bd6 O-O Nge7 d4 O-O Bg5"
+],
+[
+"Nc3",
+70,
+"Nc3 Bc5 O-O d6 Nd5 Nge7 c3 Nxd5 exd5"
+],
+[
+"a3",
+64,
+"a3 Nf6 Ng5 d5 exd5 Na5 Ba2 h6 Nxf7"
+],
+[
+"Bb3",
+60,
+"Bb3 Nf6 O-O Nxe4 d4 d5 dxe5 Be6 Qe2"
+],
+[
+"d3",
+56,
+"d3 Nf6 c3 b5 Bb3 Be7 O-O d6 d4"
+],
+[
+"a4",
+53,
+"a4 Nf6 Ng5 d5 exd5 Na5 Ba2 h6 Nf3"
+],
+[
+"h3",
+48,
+"h3 Bc5 O-O Nf6 Re1 O-O Bb3 d6 c3"
+],
+[
+"Qe2",
+45,
+"Qe2 d6 c3 g6 O-O Bg7 d4 exd4 Nxd4"
+],
+[
+"Bb5",
+38,
+"Bb5 Nf6 O-O Nxe4 Re1 Nd6 Bf1 Be7 Nxe5"
+],
+[
+"Bd5",
+30,
+"Bd5 Nf6 O-O d6 Re1 Nxd5 exd5 Ne7 d4"
+],
+[
+"b3",
+2,
+"b3 Nf6 Ng5 d5 exd5 Nxd5 O-O Qxg5 Bxd5"
+],
+[
+"Bd3",
+-16,
+"Bd3 Nf6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "a5",
+"fen": "r1bqkbnr/1ppp1ppp/2n5/p3p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 22,
+"threat": [
+7,
+"Nf6 d3 Bc5 O-O d6"
+],
+"best": [
+[
+"c3",
+73,
+"c3 Be7 d4 d6 dxe5 dxe5 Qb3 a4 Bxf7+"
+],
+[
+"d4",
+63,
+"d4 exd4 O-O Nf6 Re1 d6 Nxd4 Be7 Nxc6"
+],
+[
+"O-O",
+62,
+"O-O Be7 d4 d6 dxe5 dxe5 Qe2 Nf6 h3"
+],
+[
+"a3",
+53,
+"a3"
+],
+[
+"h3",
+36,
+"h3 Nf6 Ng5 d5 exd5 b5 Be2 Nd4 Nf3"
+],
+[
+"Qe2",
+35,
+"Qe2 Be7 O-O d6 c3 Nf6 d4 O-O Rd1"
+],
+[
+"Nc3",
+31,
+"Nc3 Bc5 d3 Nf6 Be3 Bxe3 fxe3 d6 Qe2"
+],
+[
+"d3",
+29,
+"d3 Bc5 Be3 Bxe3 fxe3 Nf6 Nc3 O-O Qe2"
+],
+[
+"Bb5",
+23,
+"Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 b5 Be2"
+],
+[
+"a4",
+16,
+"a4 Bc5 d3 Nf6 Be3 Bxe3 fxe3 O-O Qe2"
+],
+[
+"Bd5",
+7,
+"Bd5 d6 O-O Be7 Re1 Nf6 Bxc6+ bxc6 d4"
+],
+[
+"b3",
+1,
+"b3 Bc5 O-O d6 c3 Nf6 d4 Ba7 dxe5"
+],
+[
+"h4",
+-9,
+"h4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Kf1"
+],
+[
+"Be2",
+-26,
+"Be2 Nf6 Nc3 Bb4 O-O O-O d3 d5 exd5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "a6",
+"fen": "r1bqkbnr/1ppp1ppp/p1n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 23,
+"threat": [
+-6,
+"Nf6 d3 d5 exd5 Nxd5"
+],
+"best": [
+[
+"d4",
+73,
+"d4 exd4 O-O d6 Nxd4 Bd7 Nc3 Nf6 Nf5"
+],
+[
+"O-O",
+71,
+"O-O Be7"
+],
+[
+"c3",
+57,
+"c3 Nf6 d4 exd4 O-O Nxe4 Qb3 Nd6 Bd3"
+],
+[
+"a3",
+42,
+"a3 d6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Nc3"
+],
+[
+"Bb3",
+37,
+"Bb3 Nf6 Nc3 Be7 d4 d6 dxe5 dxe5 Qxd8+"
+],
+[
+"Nc3",
+35,
+"Nc3 Bc5 Nd5 d6 c3 h6 d4 exd4 cxd4"
+],
+[
+"Bd5",
+31,
+"Bd5 Be7 Nc3 Bf6 a3 Nge7 Ba2 d6 d3"
+],
+[
+"a4",
+28,
+"a4 Nf6 d3 Bc5 c3 Ba7 O-O d6 Re1"
+],
+[
+"d3",
+28,
+"d3 Bc5 c3 Nf6 a4 Ba7 O-O d6 Re1"
+],
+[
+"Qe2",
+25,
+"Qe2 d6 c3 Na5 Bd5 Nf6 O-O Be7 b4"
+],
+[
+"h3",
+25,
+"h3 Nf6 d3 Bc5 a4 h6 Nbd2 Ba7 c3"
+],
+[
+"Be2",
+-23,
+"Be2 Nf6 d3 d5 exd5 Nxd5 O-O Bd6 a3"
+],
+[
+"b3",
+-33,
+"b3 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4 Bg5"
+],
+[
+"h4",
+-42,
+"h4 Nf6 Nc3 Bc5 d3 d6 Bg5 Na5 h5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "b5",
+"fen": "r1bqkbnr/p1pp1ppp/2n5/1p2p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 22,
+"threat": [
+-440,
+"bxc4 b3 Nf6 O-O Bc5"
+],
+"best": [
+[
+"Bxb5",
+183,
+"Bxb5 Rb8 Ba4 Nge7 h4 h6 h5 Ng8 d3"
+],
+[
+"Bb3",
+93,
+"Bb3 Nf6 O-O Be7 d4 d6 dxe5 Nxe5 Nxe5"
+],
+[
+"Bd5",
+90,
+"Bd5 Nf6 O-O Bc5 d3 Nxd5 exd5 Ne7 Nxe5"
+],
+[
+"Be2",
+76,
+"Be2 a6 O-O Bb7 a4 b4 Re1 Nf6 d4"
+],
+[
+"Bd3",
+46,
+"Bd3 a6 Nc3 Bc5 a4 b4 Nd5 d6 O-O"
+],
+[
+"Bf1",
+39,
+"Bf1 a6 a4 b4 d4 exd4 Nxd4 Nxd4 Qxd4"
+],
+[
+"Bxf7+",
+-202,
+"Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+ g6 Qxe5 Nf6 Qxb5"
+],
+[
+"d4",
+-263,
+"d4 bxc4 d5 Nce7 Nxe5 Ng6 Nxg6 hxg6 Nc3"
+],
+[
+"Nxe5",
+-330,
+"Nxe5 bxc4 Nxc6 dxc6 Qe2 Qd4 Nc3 Bb4 O-O"
+],
+[
+"Na3",
+-366,
+"Na3 bxc4 Nxc4 d5 Ncxe5 Nxe5 Nxe5 dxe4 d4"
+],
+[
+"b3",
+-383,
+"b3 bxc4 bxc4 d6 Nc3 Be7 Nd5 Nf6 O-O"
+],
+[
+"O-O",
+-384,
+"O-O bxc4 b3 Bc5 c3 d6 b4 Bb6 a4"
+],
+[
+"Nc3",
+-389,
+"Nc3 bxc4 O-O Nf6 b3 Ba6 Nd5 Be7 Re1"
+],
+[
+"b4",
+-400,
+"b4 bxc4 b5 Nd4 Nxd4 exd4 O-O a6 d3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "b6",
+"fen": "r1bqkbnr/p1pp1ppp/1pn5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 21,
+"threat": [
+65,
+"Nf6 O-O Be7 d4 d6"
+],
+"best": [
+[
+"d4",
+136,
+"d4 exd4 O-O g6 Nxd4 Bb7 Nc3 Bg7 Nxc6"
+],
+[
+"O-O",
+131,
+"O-O Na5 Be2 Nc6 d4 exd4 Bc4 g6 Nxd4"
+],
+[
+"Nc3",
+116,
+"Nc3 Bc5 O-O Nf6 d4 Bxd4 Nxd4 exd4 Nd5"
+],
+[
+"c3",
+101,
+"c3 Nf6 d4 Nxe4 dxe5 Nc5 O-O Bb7 b4"
+],
+[
+"d3",
+87,
+"d3 d6 d4 Nf6 c3 Qe7 O-O Nd8 Na3"
+],
+[
+"a4",
+86,
+"a4 d6 d4 Nf6 d5 Ne7 Nc3 a6 Bg5"
+],
+[
+"Qe2",
+85,
+"Qe2 Nge7 a4 h6 c3 g5 d4 Ng6 Na3"
+],
+[
+"h3",
+74,
+"h3 Nf6 O-O Be7 d4 d6 d5 Nb8 Nc3"
+],
+[
+"a3",
+73,
+"a3 Nf6 O-O Be7 d4 d6 d5 Nb8 Nc3"
+],
+[
+"Bb3",
+71,
+"Bb3 Nf6 d4 d6 c3 Be7 O-O O-O Nbd2"
+],
+[
+"b3",
+69,
+"b3 Nf6 O-O Be7 d4 d6 d5 Nb8 Nc3"
+],
+[
+"Bd5",
+57,
+"Bd5 Nf6 O-O Bc5 c3 Nxd5 exd5 Ne7 Nxe5"
+],
+[
+"h4",
+40,
+"h4 Nf6 O-O Be7 d4 d6 dxe5 dxe5 Qxd8+"
+],
+[
+"Bb5",
+37,
+"Bb5 a6 Ba4 Nf6 O-O b5 Bb3 Bb7 Re1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "d5",
+"fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 23,
+"threat": [
+-482,
+"dxc4 O-O Bd6 b3 f5"
+],
+"best": [
+[
+"exd5",
+131,
+"exd5 Nd4 Nxd4 exd4 O-O Bd6 d3 Qh4 g3"
+],
+[
+"Bxd5",
+118,
+"Bxd5 Nge7 Bb3 Ng6 d3 Be7 c3 O-O Bd5"
+],
+[
+"Bd3",
+-37,
+"Bd3 dxe4"
+],
+[
+"Bb5",
+-200,
+"Bb5 dxe4 Nxe5 Qg5 d4 Qxg2 Rf1 a6 Bxc6+"
+],
+[
+"d4",
+-266,
+"d4 dxc4 d5 Na5 Bd2 b6 Bxa5 bxa5 Nxe5"
+],
+[
+"Bb3",
+-302,
+"Bb3 dxe4 Ng1 Qg5 Kf1 Qg6 Nc3 Bf5 f3"
+],
+[
+"Be2",
+-303,
+"Be2 dxe4 Ng1 Bc5 d3 Qd4 Be3 Qxb2 Nd2"
+],
+[
+"Bf1",
+-306,
+"Bf1 dxe4 Ng1 Bf5 d3 Bb4+ c3 Bc5 b4"
+],
+[
+"Nxe5",
+-333,
+"Nxe5 dxc4 Nxc6 bxc6 b3 Qd4 Nc3 Bb4 Bb2"
+],
+[
+"Na3",
+-399,
+"Na3 dxc4 Nxc4 Be6 Ne3 Nf6 d3 Bc5 O-O"
+],
+[
+"O-O",
+-426,
+"O-O dxc4 b3 Bg4 h3 Bxf3 Qxf3 Nf6 bxc4"
+],
+[
+"b3",
+-427,
+"b3 dxc4 O-O Bg4 h3 Bxf3 Qxf3 Nf6 bxc4"
+],
+[
+"Qe2",
+-444,
+"Qe2 dxc4 Qxc4 Nf6 h3 Bd6 Qe2 O-O d3"
+],
+[
+"Nc3",
+-444,
+"Nc3 dxc4 b3 cxb3 O-O Bg4 d4 Nxd4 axb3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "d6",
+"fen": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 23,
+"threat": [
+19,
+"Bg4 h3 Bh5 Nc3 Nf6"
+],
+"best": [
+[
+"c3",
+52,
+"c3 h6 d4 Nf6 Qb3 Qe7 O-O g5 Bb5"
+],
+[
+"d4",
+51,
+"d4"
+],
+[
+"O-O",
+49,
+"O-O Be7 d4 exd4 Nxd4 Nf6 Nc3 O-O a4"
+],
+[
+"Nc3",
+38,
+"Nc3 Na5 Bb5+ c6 Bd3 Be6 O-O Be7 a3"
+],
+[
+"a4",
+33,
+"a4 Be6 Bxe6 fxe6 d3 Nf6 O-O Be7 c3"
+],
+[
+"h3",
+30,
+"h3 Be6 Bxe6 fxe6 c3 Nf6 d3 a5 O-O"
+],
+[
+"a3",
+28,
+"a3 g6 d4 exd4 c3 d3 Qxd3 Bg7 Bf4"
+],
+[
+"Bb3",
+27,
+"Bb3 Nf6 d3 h6 O-O g6 c3 Bg7 Re1"
+],
+[
+"Bb5",
+25,
+"Bb5 Ne7 d4 a6 Bc4 exd4 Nxd4 Nxd4 Qxd4"
+],
+[
+"d3",
+14,
+"d3 Na5 Bd5 c6 Bxf7+ Kxf7 b4 Nf6 O-O"
+],
+[
+"Qe2",
+9,
+"Qe2 Be7 a4 Nf6 d3 O-O O-O Re8 a5"
+],
+[
+"b3",
+-7,
+"b3 g6 d3 Na5 Bd5 Nf6 b4 Nc6 Bxc6+"
+],
+[
+"Na3",
+-19,
+"Na3 Nf6 d3 Na5 O-O Be7 Bd2 Nxc4 Nxc4"
+],
+[
+"Bd5",
+-20,
+"Bd5 Nf6 d4 Nxd4 Nxd4 exd4 Qxd4 Be7 Bc4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "f5",
+"fen": "r1bqkbnr/pppp2pp/2n5/4pp2/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 22,
+"threat": [
+-332,
+"fxe4 Ng1 d5 Bb3 Qg5"
+],
+"best": [
+[
+"d3",
+125,
+"d3 Nf6 O-O Bc5 Nc3 fxe4 dxe4 d6 Bg5"
+],
+[
+"d4",
+121,
+"d4 fxe4 Nxe5 d5 Bb5 Qd6 c4 a6 Bxc6+"
+],
+[
+"exf5",
+11,
+"exf5 e4 Nd4 Nf6 Nxc6 dxc6 d3 Bxf5 O-O"
+],
+[
+"Bxg8",
+0,
+"Bxg8 Rxg8 d4 exd4 Nxd4 fxe4 O-O d5 Nxc6"
+],
+[
+"Qe2",
+-126,
+"Qe2 fxe4 Qxe4 Nf6 Qe2 d5 Bb5 Bd6 Nxe5"
+],
+[
+"b4",
+-147,
+"b4 fxe4 b5 exf3 Qxf3 Nf6 bxc6 bxc6 Qc3"
+],
+[
+"Nc3",
+-158,
+"Nc3 fxe4 Bxg8 exf3 Bd5 fxg2 Bxg2 Qh4 O-O"
+],
+[
+"O-O",
+-177,
+"O-O fxe4 Ne1 Nf6 Bb3 d5 h3 a5 c4"
+],
+[
+"Ng1",
+-192,
+"Ng1 fxe4 d3 d5 Bb5 exd3 Bxc6+ bxc6 Qh5+"
+],
+[
+"Bb5",
+-213,
+"Bb5 fxe4"
+],
+[
+"Bd5",
+-235,
+"Bd5 fxe4 Ng1 Nf6 Nc3 Bc5 Nge2 Nb4 Bb3"
+],
+[
+"h3",
+-238,
+"h3 fxe4 Nh2 d5 Bb5 Qg5 Ng4 h5 d3"
+],
+[
+"Nxe5",
+-244,
+"Nxe5 Nxe5 Bxg8 Rxg8 d4 Ng4 Nc3 d5 h3"
+],
+[
+"h4",
+-245,
+"h4 fxe4 Bxg8 Rxg8 Ng5 h6 Nxe4 d5 Ng3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "f6",
+"fen": "r1bqkbnr/pppp2pp/2n2p2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 21,
+"threat": [
+82,
+"Na5 Be2 d5 exd5 e4"
+],
+"best": [
+[
+"O-O",
+160,
+"O-O d6 d4 g6 h3 Na5 Be2 Nc6 Nc3"
+],
+[
+"d4",
+159,
+"d4 d6 O-O g6 h3 Na5 Bb5+ Bd7 a4"
+],
+[
+"a4",
+154,
+"a4 d6 a5 a6 d4 g6 Nc3 Bg4 O-O"
+],
+[
+"Nc3",
+125,
+"Nc3 Bc5 Nd5 d6 Nh4 g6 O-O a6 a4"
+],
+[
+"c3",
+117,
+"c3 Nge7"
+],
+[
+"h3",
+111,
+"h3 Na5"
+],
+[
+"a3",
+114,
+"a3 Bc5 c3 d6 d4 Bb6 a4 a5 O-O"
+],
+[
+"d3",
+94,
+"d3 Nge7 d4 exd4 Nxd4 Nxd4 Qxd4 Nc6 Qd1"
+],
+[
+"b3",
+82,
+"b3 Nge7 d4 exd4 O-O Ng6 Nxd4 Nge5 Nf5"
+],
+[
+"Qe2",
+77,
+"Qe2 Nge7 d4 Nxd4 Nxd4 exd4 c3 Nc6 O-O"
+],
+[
+"Bb3",
+76,
+"Bb3 Na5 Ba4 c6 c3 d5 Qe2 dxe4 Qxe4"
+],
+[
+"h4",
+76,
+"h4 Nge7 d4 exd4 Nxd4 Nxd4 Qxd4 Nc6 Qd1"
+],
+[
+"Nh4",
+60,
+"Nh4 Nge7 Nc3 Na5 Bd3 g6 O-O Bg7 b4"
+],
+[
+"g3",
+56,
+"g3 Bc5 c3 d6 d4 Bb6 a4 a6 O-O"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "g5",
+"fen": "r1bqkbnr/pppp1p1p/2n5/4p1p1/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 22,
+"threat": [
+-1,
+"g4 Ng1 Na5 d3 Nxc4"
+],
+"best": [
+[
+"d4",
+208,
+"d4 exd4 Bxg5 Be7 Bxe7 Qxe7 O-O Qf6 e5"
+],
+[
+"h3",
+120,
+"h3 d6 d4 Nxd4 Nxd4 exd4 Qxd4 Qf6 Qe3"
+],
+[
+"O-O",
+91,
+"O-O g4 Ne1 d6 f4 Nf6 Nc3 Bg7 d3"
+],
+[
+"d3",
+67,
+"d3 h6 Nc3 d6 a4 Bg7 a5 a6 Be3"
+],
+[
+"h4",
+59,
+"h4 g4 Ng5 Nh6 f4 gxf3 Qxf3 Qe7 c3"
+],
+[
+"Nc3",
+54,
+"Nc3 g4 Ng1 h5 Nge2 Bg7 O-O Na5 Bb3"
+],
+[
+"a4",
+45,
+"a4 g4 Ng1 d6 d3 f5 Nc3 h5 a5"
+],
+[
+"Ng1",
+40,
+"Ng1 Nf6 Nc3 Rg8 d3 Na5 Bb3 Bb4 Nf3"
+],
+[
+"b4",
+37,
+"b4 Bxb4 c3 g4 cxb4 gxf3 Qxf3 Qf6 Qxf6"
+],
+[
+"a3",
+35,
+"a3 g4 Ng1 d6 Nc3 h5 h3 gxh3 Nxh3"
+],
+[
+"Bb3",
+22,
+"Bb3 g4 Ng1 Bc5 Ne2 d6 Nbc3 Qh4 O-O"
+],
+[
+"g3",
+-15,
+"g3 g4 Nh4 Be7 Nf5 d6 Qxg4 Nf6 Qg7"
+],
+[
+"Bd5",
+-29,
+"Bd5 g4 Ng1 h5 Ne2 h4 d4 h3 g3"
+],
+[
+"g4",
+-39,
+"g4 h5 d4 exd4 Bxg5 f6 Bf4 Qe7 gxh5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "g6",
+"fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 22,
+"threat": [
+7,
+"Bg7 O-O Nge7 c3 O-O"
+],
+"best": [
+[
+"d4",
+75,
+"d4 exd4 Nxd4 Bg7 Nxc6 bxc6 O-O d6 Nc3"
+],
+[
+"d3",
+75,
+"d3 Bg7 Ng5 Nh6 a4 f6 Nf3 Nf7 Nc3"
+],
+[
+"c3",
+54,
+"c3 f5"
+],
+[
+"h4",
+56,
+"h4 Bg7 h5 d6 d3 Bg4 h6 Bf6 c3"
+],
+[
+"O-O",
+52,
+"O-O Bg7 c3 Nf6 d4 d6 dxe5 Nxe5 Nxe5"
+],
+[
+"a4",
+33,
+"a4 Bg7 d3 h6 Be3 Nge7 Nc3 d6 d4"
+],
+[
+"h3",
+31,
+"h3 Bg7 O-O Nge7 c3 Na5 Be2 d5 d4"
+],
+[
+"Nc3",
+24,
+"Nc3 Bg7 d3 h6 Be3 Nd4 a4 d6 h3"
+],
+[
+"a3",
+19,
+"a3 Bg7 O-O Nge7 c3 O-O d4 exd4 cxd4"
+],
+[
+"Bb3",
+14,
+"Bb3 Bg7 O-O Nge7 c3 O-O d4 exd4 cxd4"
+],
+[
+"Qe2",
+8,
+"Qe2 d6 c3 Bh6 O-O Qf6 d4 Bg4 Nbd2"
+],
+[
+"Na3",
+-6,
+"Na3 Bg7 O-O d6 c3 Nf6 Re1 O-O d4"
+],
+[
+"b4",
+-18,
+"b4 Nf6 b5 Na5 Nxe5 Nxc4 Nxc4 Bg7 Bb2"
+],
+[
+"b3",
+-28,
+"b3 Bg7 O-O d6 Re1 Nf6 Bf1 O-O d3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "h5",
+"fen": "r1bqkbnr/pppp1pp1/2n5/4p2p/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 21,
+"threat": [
+71,
+"Nf6 d3 Na5 Nxe5 Nxc4"
+],
+"best": [
+[
+"d4",
+132,
+"d4 exd4 O-O d6 Nxd4 Nxd4 Qxd4 Be6 Nc3"
+],
+[
+"O-O",
+125,
+"O-O d6 d4 Nxd4 Nxd4 exd4 Qxd4 Be6 Nc3"
+],
+[
+"Nc3",
+109,
+"Nc3 d6 d4 Bg4 Bb5 exd4 Qxd4 Ne7 Qe3"
+],
+[
+"h3",
+108,
+"h3 Nf6 d3 Na5 Nxe5 Nxc4 Nxc4 d5 exd5"
+],
+[
+"a4",
+105,
+"a4 d6 d3 Be7 a5 g5 a6 g4 axb7"
+],
+[
+"c3",
+104,
+"c3 d6 d4 Be7 O-O Nf6 Re1 Bg4 d5"
+],
+[
+"d3",
+101,
+"d3 Be7 a4 d6 a5 g5 a6 g4 axb7"
+],
+[
+"a3",
+85,
+"a3 Be7 d4 exd4 Nxd4 Bf6 Nxc6 dxc6 Nd2"
+],
+[
+"Bb3",
+72,
+"Bb3 d6 d4 Bg4 c3 Nf6 Ba4 a6 O-O"
+],
+[
+"h4",
+59,
+"h4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nbd2"
+],
+[
+"Qe2",
+58,
+"Qe2 d6 c3 Bg4 h3 Bxf3 Qxf3 Qf6 Qe2"
+],
+[
+"b3",
+55,
+"b3 d6 Nc3 g6 d3 Nd4 Nxd4 exd4 Ne2"
+],
+[
+"Bd5",
+46,
+"Bd5 Qf6 d3 Bc5 O-O d6 Ng5 Nh6 h3"
+],
+[
+"Bb5",
+44,
+"Bb5 a6 Ba4 Nf6 O-O Nxe4 Re1 Nc5 Bxc6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 5,
+"black": "h6",
+"fen": "r1bqkbnr/pppp1pp1/2n4p/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+"depth": 22,
+"threat": [
+4,
+"Nf6"
+],
+"best": [
+[
+"d4",
+53,
+"d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Nc3 Bb4 e5"
+],
+[
+"O-O",
+52,
+"O-O Nf6 d4 exd4 e5 d5 Bb5 Nd7 Bxc6"
+],
+[
+"Bb3",
+38,
+"Bb3 Nf6 d4 exd4 O-O Be7 Nxd4 O-O Nc3"
+],
+[
+"d3",
+33,
+"d3 Nf6 c3 Bc5 b4 Bb6 a4 a6 O-O"
+],
+[
+"c3",
+33,
+"c3 Nf6 d3 Bc5 b4 Bb6 a4 a6 O-O"
+],
+[
+"Nc3",
+28,
+"Nc3 Bc5"
+],
+[
+"a4",
+21,
+"a4 Nf6 d3 Bc5 c3 a5 Nbd2 d6 O-O"
+],
+[
+"Bb5",
+15,
+"Bb5 a6 Ba4 Nf6 O-O Bc5 c3 Ba7 d4"
+],
+[
+"Qe2",
+15,
+"Qe2 g5 O-O d6 c3 Bg7 d4 g4 Ne1"
+],
+[
+"Bd5",
+14,
+"Bd5 Nf6 O-O Be7 Re1 d6 c3 Nxd5 exd5"
+],
+[
+"h3",
+13,
+"h3 Nf6 d3 Bc5 a4 d6 a5 a6 c3"
+],
+[
+"a3",
+12,
+"a3 Nf6 d3 Bc5 Nc3 a6 Be3 d6 Bxc5"
+],
+[
+"b3",
+-9,
+"b3 Nf6 d3 d6 a4 Na5 O-O Be7 Nbd2"
+],
+[
+"Be2",
+-34,
+"Be2 Nf6 Nc3 d5 exd5 Nxd5 O-O Nxc3 bxc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Ba3",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/b4N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+76,
+"Be7 d4 d6 dxe5 dxe5"
+],
+"best": [
+[
+"Nxa3",
+486,
+"Nxa3 d6 d4 Bg4 c3 Nf6 Re1 O-O Nc2"
+],
+[
+"bxa3",
+437,
+"bxa3 d6 d4 Bg4 dxe5 Nxe5 Bb5+ c6 Be2"
+],
+[
+"d4",
+272,
+"d4 Bd6 dxe5 Bxe5 Bxf7+ Kxf7 Qd5+ Ke8 Nxe5"
+],
+[
+"Bxf7+",
+206,
+"Bxf7+ Kxf7 Nxa3 Nf6 d4 d6 Ng5+ Kg6 f4"
+],
+[
+"c3",
+191,
+"c3 Bf8"
+],
+[
+"Nxe5",
+170,
+"Nxe5 Nxe5 Nxa3 Nxc4 Nxc4 Ne7 b3 O-O Ba3"
+],
+[
+"Nc3",
+144,
+"Nc3 Be7 d4 d6 Bb5 exd4 Qxd4 Bf6 Bxc6+"
+],
+[
+"Ng5",
+123,
+"Ng5 Qxg5 Nxa3 d6 d4 Qd8 Qh5 Qe7 d5"
+],
+[
+"Bb5",
+121,
+"Bb5 Bd6 d4 exd4 Bc4 Be7 c3 Na5 Be2"
+],
+[
+"h3",
+118,
+"h3 Be7 d4 d6 dxe5 dxe5 Bd5 Bd7 Qe2"
+],
+[
+"Qe2",
+107,
+"Qe2 Be7 d4 exd4 Rd1 d6 Nxd4 Ne5 Bb3"
+],
+[
+"Bb3",
+103,
+"Bb3 Be7 d4 d6 d5 Nb8 c4 Nf6 Nc3"
+],
+[
+"Bd5",
+97,
+"Bd5 Be7 d4 exd4 e5 d6 Bxc6+ bxc6 Qxd4"
+],
+[
+"Re1",
+89,
+"Re1 Be7 d4 d6 d5 Nb8 Bd3 Nf6 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Bb4",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/1bB1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+69,
+"Nf6"
+],
+"best": [
+[
+"d4",
+195,
+"d4 exd4 c3 dxc3 a3 Bf8 Qb3 Qe7 Nxc3"
+],
+[
+"c3",
+192,
+"c3 Bf8 d4 d6 a4 a6 a5 Qe7 Ng5"
+],
+[
+"a3",
+128,
+"a3 Be7 d4 d6 dxe5 dxe5 Bd5 Bd6 c4"
+],
+[
+"Bb3",
+97,
+"Bb3 Be7 d4 d6 d5 Nb8 c4 Nf6 Nc3"
+],
+[
+"Nc3",
+97,
+"Nc3 Bxc3 bxc3 d6 d4 Bg4 h3 Bxf3 Qxf3"
+],
+[
+"Re1",
+92,
+"Re1 Be7 d4 d6 Bb5 Bd7 Nc3 Nxd4 Nxd4"
+],
+[
+"Qe2",
+91,
+"Qe2 d6 c3 Bc5 Rd1 Bg4 b4 Bb6 a4"
+],
+[
+"Bd5",
+90,
+"Bd5 Be7 d4 exd4 e5 d6 Bxc6+ bxc6 Qxd4"
+],
+[
+"a4",
+85,
+"a4 Nf6 d4 exd4 e5 d5 Bb5 Nd7 Bg5"
+],
+[
+"h3",
+82,
+"h3 Nf6 d4 exd4 a3 Be7 e5 Ne4 Bd5"
+],
+[
+"d3",
+68,
+"d3 Nf6 c3 Be7 Re1 O-O d4 d6 h3"
+],
+[
+"b3",
+61,
+"b3 Nf6 d4 exd4 e5 Ng4 Qe2 O-O a3"
+],
+[
+"Bb5",
+58,
+"Bb5 Nge7 c3 Ba5 Qa4 Bb6 d4 Ng6 Nbd2"
+],
+[
+"Kh1",
+56,
+"Kh1 Nf6 c3 Be7 Qe2 a5 d4 d6 Rd1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Bb6",
+"fen": "r1bqk1nr/pppp1ppp/1bn5/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 23,
+"threat": [
+13,
+"Nf6 d3 O-O h3 d5"
+],
+"best": [
+[
+"d4",
+55,
+"d4 exd4 c3 d6 cxd4 Nf6 h3 Nxe4 Re1"
+],
+[
+"d3",
+44,
+"d3 h6 Nc3 d6 Nd5 Nf6 a4 Bc5 c3"
+],
+[
+"Nc3",
+42,
+"Nc3 d6 Nd5 Nf6 a4 Nxe4 d3 Nf6 Bg5"
+],
+[
+"a4",
+40,
+"a4 d6 Nc3 Nf6 d3 h6 Nd5 Bc5 c3"
+],
+[
+"b4",
+32,
+"b4 d6 a4 a6 c3 Nf6 d3 h6 Nbd2"
+],
+[
+"Re1",
+28,
+"Re1"
+],
+[
+"h3",
+27,
+"h3 Nf6 Nc3 d6 d3 O-O Bg5 h6 Bh4"
+],
+[
+"c3",
+24,
+"c3 Nf6 Re1 O-O Bb3 d6 h3 Re8 d3"
+],
+[
+"Bb3",
+19,
+"Bb3 d6 d3 h6 c3 Qf6 Nbd2 Nge7 a4"
+],
+[
+"Na3",
+19,
+"Na3 Nf6 d3 d6 c3 h6 Bb3 O-O Nc4"
+],
+[
+"a3",
+18,
+"a3 Nf6 Nc3 d6 h3 Be6 Bxe6 fxe6 d3"
+],
+[
+"Kh1",
+11,
+"Kh1 Nf6 d3 h6 Nc3 d6 a4 a6 h3"
+],
+[
+"Qe2",
+8,
+"Qe2 d6 d3 Nf6 a4 h6 Nc3 Bg4 Bb5"
+],
+[
+"Bd5",
+2,
+"Bd5 Nge7 a4 O-O d3 d6 c3 h6 Ba2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Bd4",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/2BbP3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+56,
+"Bb6"
+],
+"best": [
+[
+"c3",
+135,
+"c3 Bb6 d4 exd4 cxd4 d6 h3 h6 Nc3"
+],
+[
+"a4",
+131,
+"a4 d6 c3 Bb6 d4 exd4 cxd4 Nf6 h3"
+],
+[
+"Nxd4",
+121,
+"Nxd4 exd4 d3 d6 c3 Nge7 cxd4 Nxd4 Nc3"
+],
+[
+"h3",
+95,
+"h3 d6 c3 Bb6 d4 Nf6 Re1 O-O a4"
+],
+[
+"Nc3",
+94,
+"Nc3 Nf6 Nd5 d6 c3 Bb6 a4 h6 Re1"
+],
+[
+"Re1",
+90,
+"Re1 Bb6 Nc3 Nf6 Nd5 d6 a4 O-O c3"
+],
+[
+"Bb5",
+89,
+"Bb5 Nge7 c3 Bb6 d4 Ng6 a4 a6 Bxc6"
+],
+[
+"d3",
+88,
+"d3 d6 Nxd4 Nxd4 f4 Nf6 fxe5 dxe5 Bg5"
+],
+[
+"Bd5",
+59,
+"Bd5 Nge7 Nxd4 Nxd4 c3 Ne6 d4 d6 Be3"
+],
+[
+"a3",
+55,
+"a3 d6 d3 Nf6 Nxd4 Nxd4 c3 Ne6 Re1"
+],
+[
+"Kh1",
+55,
+"Kh1 Nf6 Nxd4 exd4 d3 d5 exd5 Nxd5 Nd2"
+],
+[
+"Na3",
+49,
+"Na3 Bb6 c3 Nf6 Re1 O-O Bb3 d6 h3"
+],
+[
+"Bb3",
+46,
+"Bb3 Bb6 c3 Nf6 d4 d6 h3 O-O a4"
+],
+[
+"Qe2",
+38,
+"Qe2 d6 Nc3 a6 Nd5 Ba7 c3 Na5 Bd3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Bd6",
+"fen": "r1bqk1nr/pppp1ppp/2nb4/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 21,
+"threat": [
+90,
+"Be7 d4 d6 d5 Nb8"
+],
+"best": [
+[
+"d4",
+174,
+"d4 Nf6 Re1 O-O Bg5 Re8 c3 Bf8 Qb3"
+],
+[
+"c3",
+150,
+"c3 Nf6 d4 O-O Re1 h6 Nbd2 Re8 Qb3"
+],
+[
+"Nc3",
+118,
+"Nc3 Nf6 d4 O-O Nb5 Be7 dxe5 Nxe4 Re1"
+],
+[
+"a4",
+111,
+"a4 Nf6 d4 O-O Re1 Re8 Ng5 Rf8 c3"
+],
+[
+"h3",
+109,
+"h3 Be7 d4 d6 dxe5 dxe5 Bd5 Bd7 Qe2"
+],
+[
+"Qe2",
+105,
+"Qe2 Nf6 d4 O-O Bg5 h6 Bh4 Be7 dxe5"
+],
+[
+"Bb3",
+100,
+"Bb3 Be7 d4 d6 d5 Na5 Ba4+ Bd7 Bxd7+"
+],
+[
+"a3",
+97,
+"a3 Nf6 d4 O-O Re1 Re8 d5 Nb8 h3"
+],
+[
+"Re1",
+96,
+"Re1 Be7 d4 d6 dxe5 dxe5 Bd5 Bd6 Ng5"
+],
+[
+"Bb5",
+83,
+"Bb5 a6 Ba4 b5 Bb3 Nf6 d4 Bb7 c3"
+],
+[
+"b4",
+83,
+"b4 Nf6 d4 O-O c3 exd4 b5 Na5 Bd3"
+],
+[
+"d3",
+76,
+"d3 Nf6 d4 O-O c3 Be7 dxe5 Nxe4 Re1"
+],
+[
+"Bd5",
+69,
+"Bd5 Nf6 c3 Nxd5 exd5 Ne7 d4 exd4 Qxd4"
+],
+[
+"Kh1",
+68,
+"Kh1 Nf6 Ng5 O-O f4 Qe7 Nc3 Nd4 Nf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Be3",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/4bN2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+53,
+"Bb6 d4 exd4 c3 d6"
+],
+"best": [
+[
+"fxe3",
+482,
+"fxe3 d6 d4 Nf6 dxe5 Nxe5 Nxe5 dxe5 Qxd8+"
+],
+[
+"dxe3",
+424,
+"dxe3 g5 Nc3 d6 b3 g4 Ne1 h5 f4"
+],
+[
+"Bxf7+",
+273,
+"Bxf7+ Kxf7 fxe3 Ke8 d4 d6 dxe5 dxe5 Qxd8+"
+],
+[
+"Nc3",
+132,
+"Nc3 Bh6 d4 exd4 Nxd4 Bxc1 Rxc1 Nh6 Nf5"
+],
+[
+"Bd5",
+112,
+"Bd5 Bb6 Bxc6 bxc6 Nxe5 Ne7 a4 d6 Nf3"
+],
+[
+"Bb5",
+105,
+"Bb5 Bb6 Bxc6 bxc6 Nxe5 Ne7 a4 d6 Nf3"
+],
+[
+"h3",
+88,
+"h3 Bh6 Nc3 Nge7 d4 Bxc1 Rxc1 exd4 Nxd4"
+],
+[
+"b4",
+87,
+"b4 Bb6 d4 exd4 a4 a6 c3 d6 a5"
+],
+[
+"Re1",
+86,
+"Re1 Bh6 d4 Bxc1 Qxc1 d6 dxe5 Nxe5 Nxe5"
+],
+[
+"c3",
+85,
+"c3 Bh6 Na3 d6 d4 Bxc1 Rxc1 Bg4 h3"
+],
+[
+"a4",
+79,
+"a4 Bf4 Nc3 d6 Nd5 Bh6 c3 Nf6 Re1"
+],
+[
+"a3",
+57,
+"a3 Bb6"
+],
+[
+"d4",
+59,
+"d4 Bxc1 Qxc1 d6 Ng5 Nh6 dxe5 Nxe5 Bb3"
+],
+[
+"Na3",
+59,
+"Na3 Bb6 Re1 d6 c3 Nf6 Bb5 O-O Nc4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Be7",
+"fen": "r1bqk1nr/ppppbppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 23,
+"threat": [
+47,
+"Nf6 d4 exd4 Nxd4 d6"
+],
+"best": [
+[
+"d4",
+88,
+"d4 d6 d5 Nb8 Bd3 Bg4 h3 Bh5 Be3"
+],
+[
+"Re1",
+73,
+"Re1 d6 Nc3 Nf6 Nd5 O-O Nxe7+ Nxe7 d4"
+],
+[
+"c3",
+69,
+"c3 Nf6 d4 d6 Bd3 h6 d5 Nb8 c4"
+],
+[
+"Nc3",
+68,
+"Nc3 Nf6 Re1 d6 Nd5 O-O Nxe7+ Qxe7 h3"
+],
+[
+"h3",
+65,
+"h3 Nf6 d4 exd4 Nxd4 O-O Nc3 Nxd4 Qxd4"
+],
+[
+"a4",
+63,
+"a4 Nf6 d4 exd4 Nxd4 O-O Nc3 d6 a5"
+],
+[
+"Qe2",
+60,
+"Qe2 d6 c3 Nf6 d4 O-O d5 Nb8 Bd3"
+],
+[
+"Bb3",
+57,
+"Bb3 d6 c3 Nf6 Re1 Bg4 d3 O-O h3"
+],
+[
+"a3",
+50,
+"a3 d6 d4 exd4 Nxd4 Nf6 Nc3 O-O Bf4"
+],
+[
+"d3",
+49,
+"d3 d6 c3 Nf6 Re1 O-O Bb3 h6 Nbd2"
+],
+[
+"Kh1",
+41,
+"Kh1 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 O-O Nc3"
+],
+[
+"Bb5",
+35,
+"Bb5 a6 Ba4 Nf6 Re1 b5 Bb3 O-O c3"
+],
+[
+"Bd5",
+35,
+"Bd5 d6 Re1 Nf6 Bb3 Nd7 c3 g5 d3"
+],
+[
+"Na3",
+33,
+"Na3 d6 c3 Nf6 Re1 O-O Bb3 Be6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Bf8",
+"fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 21,
+"threat": [
+76,
+"Be7 d4 d6 dxe5 dxe5"
+],
+"best": [
+[
+"c3",
+167,
+"c3 d6 d4 a6 dxe5 dxe5 Qxd8+ Nxd8 Nxe5"
+],
+[
+"d4",
+156,
+"d4 exd4 c3 dxc3 Nxc3 d6 Qb3 Qd7 Qc2"
+],
+[
+"Nc3",
+145,
+"Nc3 d6 d4 Bg4 h3 Bxf3 Qxf3 Nf6 Ne2"
+],
+[
+"h3",
+123,
+"h3 d6 d4 Be7 dxe5 dxe5 Bd5 Bd7 Qe2"
+],
+[
+"a3",
+119,
+"a3 d6 d4 exd4 Nxd4 Bd7 Nc3 Nf6 f4"
+],
+[
+"a4",
+106,
+"a4 Be7 d4 d6 dxe5 dxe5 Bd5 Bd6 Ng5"
+],
+[
+"Re1",
+99,
+"Re1 Be7 Nc3 d6 Nd5 Nf6 Nxe7 Qxe7 h3"
+],
+[
+"Qe2",
+93,
+"Qe2 Nf6 d4 d6 c3 Be7 Rd1 Bd7 b4"
+],
+[
+"b4",
+92,
+"b4 Bxb4 d4 d6 c3 Ba5 Qb3 Qd7 Nbd2"
+],
+[
+"Bb5",
+91,
+"Bb5 Nge7 d4 exd4 Bc4 Na5 Be2 c5 Re1"
+],
+[
+"Bb3",
+85,
+"Bb3 d6 c3 Be7 Re1 Nf6 h3 O-O d4"
+],
+[
+"b3",
+78,
+"b3 d6"
+],
+[
+"d3",
+78,
+"d3 Be7 d4 d6 dxe5 dxe5 Bd5 Bd6 Ng5"
+],
+[
+"Kh1",
+70,
+"Kh1 Be7 d4 d6 dxe5 dxe5 Bd5 Bd7 Qd3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Bxf2+",
+"fen": "r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1bPP/RNBQ1RK1 w kq - 0 5",
+"depth": 24,
+"threat": null,
+"best": [
+[
+"Rxf2",
+454,
+"Rxf2 Nf6 Nc3 d6 h3 h6 d4 exd4 Nxd4"
+],
+[
+"Kxf2",
+416,
+"Kxf2 Nf6 d3 Qe7 Nc3 Qc5+ Ke1 h6 Qe2"
+],
+[
+"Kh1",
+251,
+"Kh1 Bb6 Bxf7+ Kxf7 Nxe5+ Ke8 Nxc6 Qh4 Ne5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Ke7",
+"fen": "r1bq2nr/ppppkppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w - - 6 5",
+"depth": 20,
+"threat": [
+115,
+"d6 c3 Nf6 b4 Bb6"
+],
+"best": [
+[
+"b4",
+228,
+"b4 Bxb4 c3 Bd6 d4 Ke8 a4 Qf6 Ng5"
+],
+[
+"d4",
+226,
+"d4 Bxd4 Nxd4 exd4 c3 d3 Bxd3 d6 c4"
+],
+[
+"a4",
+216,
+"a4 d6 c3 Bb6 d4 exd4 b4 a6 cxd4"
+],
+[
+"c3",
+209,
+"c3 Bb6 d4 d6 a4 exd4 cxd4 Bg4 h3"
+],
+[
+"Nc3",
+196,
+"Nc3 Kf8 Ng5 Nh6 Qh5 Qf6 Nd5 Qg6 Qxg6"
+],
+[
+"Ng5",
+183,
+"Ng5 Nh6 c3 d6 Nf3 a6 d4 Ba7 dxe5"
+],
+[
+"h3",
+178,
+"h3 Kf8 Re1 d6 c3 Bb6 d4 Qf6 a4"
+],
+[
+"Re1",
+164,
+"Re1 d6 c3 Bb6 h3 h6 d4 Nf6 Bb5"
+],
+[
+"a3",
+157,
+"a3 d6 Ng5 Nh6 h3 a5 Nc3 Nd4 d3"
+],
+[
+"d3",
+157,
+"d3 d6 Ng5 Nh6 Qh5 Qf8 Nc3 f6 Nd5+"
+],
+[
+"Kh1",
+156,
+"Kh1 Kf8 a4 h6 c3 Be7 d4 d6 b4"
+],
+[
+"Bb5",
+145,
+"Bb5 d6 c3 Bg4 h3 Bxf3 Qxf3 Kf8 b4"
+],
+[
+"Bd5",
+142,
+"Bd5 d6 c3 Nf6 b4 Bb6 d4 a6 Bg5"
+],
+[
+"Bb3",
+131,
+"Bb3 d6 c3 Bg4 h3 Bxf3 Qxf3 Nf6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Kf8",
+"fen": "r1bq1knr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w - - 6 5",
+"depth": 20,
+"threat": [
+100,
+"Nf6 d3 d6 c3 h6"
+],
+"best": [
+[
+"c3",
+171,
+"c3 Be7 d4 d6 b4 h5 Na3 h4 h3"
+],
+[
+"a4",
+156,
+"a4 Nf6 d3 h6 c3 Be7 b4 d6 Nbd2"
+],
+[
+"Nc3",
+137,
+"Nc3 Nf6 Nd5 Nxd5 Bxd5 d6 c3 Bb6 d4"
+],
+[
+"d3",
+132,
+"d3 h6 c3 d6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"d4",
+121,
+"d4 exd4 Ng5 Nh6 c3 d6 h3 a5 Kh1"
+],
+[
+"Re1",
+121,
+"Re1"
+],
+[
+"Ng5",
+120,
+"Ng5 Qxg5 d4 Qe7 dxc5 Nf6 b3 Nxe4 Ba3"
+],
+[
+"Bd5",
+115,
+"Bd5 d6 c3 Bg4 b4 Bb6 a4 a6 h3"
+],
+[
+"h3",
+110,
+"h3 Nf6 Re1 h6 c3 Nxe4 d4 exd4 b4"
+],
+[
+"a3",
+107,
+"a3 d6 b4 Bb6 c3 a6 a4 Bg4 h3"
+],
+[
+"Kh1",
+104,
+"Kh1 Nf6 d3 d6 c3 h6 b4 Bb6 Nbd2"
+],
+[
+"b3",
+97,
+"b3 Nf6 d3 h6 c3 Bb6 b4 a6 Nbd2"
+],
+[
+"Be2",
+93,
+"Be2 Nf6 Nxe5 Nxe4 Nf3 d5 d4 Be7 c4"
+],
+[
+"Qe2",
+80,
+"Qe2 d6 c3 Qf6 b4 Bb6 a4 a6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Na5",
+"fen": "r1bqk1nr/pppp1ppp/8/n1b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+-305,
+"Nxc4 d3 Nb6 Nxe5 Be7"
+],
+"best": [
+[
+"Nxe5",
+162,
+"Nxe5 Nxc4 Nxc4 a6 d3 Ne7 Be3 Bxe3 Nxe3"
+],
+[
+"Be2",
+153,
+"Be2 d6 d4 Bxd4 Nxd4 exd4 Qxd4 Nf6 f3"
+],
+[
+"Bd5",
+124,
+"Bd5 c6 Bxf7+ Kxf7 Nxe5+ Kf8 Qh5 Qe7 d3"
+],
+[
+"Bb5",
+108,
+"Bb5 a6 Be2 f6 d4 exd4 Nxd4 Ne7 c3"
+],
+[
+"Bxf7+",
+81,
+"Bxf7+ Kxf7 Nxe5+ Kf8 Nf7 Kxf7 Qh5+ g6 Qxc5"
+],
+[
+"d4",
+81,
+"d4 exd4 b4 Bxb4 Qxd4 Nxc4 Qxc4 c5 a3"
+],
+[
+"Bd3",
+67,
+"Bd3 Nc6 c3 Nf6 b4 d5 bxc5 dxe4 Bxe4"
+],
+[
+"b4",
+56,
+"b4 Bxb4 Bxf7+ Kxf7 Nxe5+ Kf8 Nd3 Nc6 Nxb4"
+],
+[
+"Bb3",
+47,
+"Bb3 Nxb3 axb3 d6 d4 exd4 b4 Bb6 Nxd4"
+],
+[
+"Qe2",
+41,
+"Qe2 d6 Bb5+ Nc6 c3 a6 Bxc6+ bxc6 d4"
+],
+[
+"b3",
+8,
+"b3 Nxc4 bxc4 Ne7 c3 Ng6 d4 Be7 Nxe5"
+],
+[
+"Na3",
+-31,
+"Na3 Bxa3 Bxf7+ Kxf7 Nxe5+ Kf8 Qf3+ Nf6 Qxa3+"
+],
+[
+"d3",
+-32,
+"d3 Nxc4 dxc4 d6 Nc3 Ne7 Nh4 O-O Qd3"
+],
+[
+"c3",
+-251,
+"c3 Nxc4 Qb3 Na5 Qb5 Bb6 Qxe5+ Kf8 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nb4",
+"fen": "r1bqk1nr/pppp1ppp/8/2b1p3/1nB1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 21,
+"threat": [
+138,
+"Nc6 c3 Bb6 d4 exd4"
+],
+"best": [
+[
+"Nxe5",
+341,
+"Nxe5 d5 exd5 Bf5 d4 Bd6 Bb3 Ne7 Nc3"
+],
+[
+"c3",
+262,
+"c3 Nc6 d4 Bb6 Nxe5 Nxe5 dxe5 Ne7 a4"
+],
+[
+"d4",
+232,
+"d4 d5 dxc5 dxc4 Qxd8+ Kxd8 Nxe5 Be6 Na3"
+],
+[
+"a4",
+200,
+"a4 d5 exd5 Ne7 Nxe5 O-O d4 Bd6 Nc3"
+],
+[
+"Re1",
+192,
+"Re1 Nc6 c3 d6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"h3",
+180,
+"h3 d6 c3 Nc6 d4 Bb6 dxe5 dxe5 Qxd8+"
+],
+[
+"a3",
+156,
+"a3 Nc6 b4 Be7 d4 exd4 c3 Nf6 cxd4"
+],
+[
+"Nc3",
+154,
+"Nc3"
+],
+[
+"Kh1",
+141,
+"Kh1 d5 exd5 e4 Ng5 Nf6 d4 exd3 Re1+"
+],
+[
+"b3",
+137,
+"b3 Nc6 d4 Bxd4 Nxd4 exd4 c3 Nge7 Re1"
+],
+[
+"d3",
+130,
+"d3 d6 c3 Nc6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"Bb5",
+125,
+"Bb5 a6 Ba4 b5 d4 exd4 Bb3 d6 c3"
+],
+[
+"Na3",
+113,
+"Na3 d6 c3 Nc6 d4 Bxa3 bxa3 Nf6 dxe5"
+],
+[
+"Qe2",
+88,
+"Qe2 d6 c3 Nc6 Rd1 Bg4 b4 Bb6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nb8",
+"fen": "rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+112,
+"d6 c3 Bb6 d4 Qe7"
+],
+"best": [
+[
+"Nxe5",
+413,
+"Nxe5 Nh6 d4 d6 Nxf7 Nxf7 dxc5 O-O cxd6"
+],
+[
+"d4",
+395,
+"d4 d5 Bxd5 exd4 Ne5 Nf6 Nxf7 Qxd5 exd5"
+],
+[
+"b4",
+268,
+"b4 Bd6 d4 Nc6 c3 Nh6 dxe5 Nxe5 Nxe5"
+],
+[
+"c3",
+257,
+"c3 d5 exd5 Nf6 Nxe5 Nbd7 Nxd7 Qxd7 d4"
+],
+[
+"a4",
+219,
+"a4 d6 c3 a6 d4 Ba7 dxe5 Nc6 Bf4"
+],
+[
+"Re1",
+187,
+"Re1 Nc6 c3 d6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"Kh1",
+154,
+"Kh1 Nc6 c3 Bb6 d4 exd4 cxd4 d6 Nc3"
+],
+[
+"h3",
+150,
+"h3 d6 c3 Nd7 d4 Bb6 a4 a5 Ng5"
+],
+[
+"Nc3",
+148,
+"Nc3 d6 d4 exd4 b4 dxc3 bxc5 Nc6 Qd3"
+],
+[
+"Bb3",
+145,
+"Bb3 d6 c3 Nc6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"a3",
+126,
+"a3 d6 d4 Bxd4 Nxd4 exd4 Qxd4 Nf6 Nc3"
+],
+[
+"b3",
+125,
+"b3 d6 c3 Bb6 d4 exd4 cxd4 h6 a4"
+],
+[
+"d3",
+118,
+"d3 d6 c3 Bb6 d4 Nd7 a4 a5 Ng5"
+],
+[
+"Ng5",
+113,
+"Ng5 Qxg5 d4 Qe7 dxc5 Nf6 Be3 Nxe4 Qf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nce7",
+"fen": "r1bqk1nr/ppppnppp/8/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 20,
+"threat": [
+90,
+"d6 c3 Nf6 d4 exd4"
+],
+"best": [
+[
+"Nxe5",
+287,
+"Nxe5 d5 exd5 Nf6 d4 Bd6 Nc3 O-O Bg5"
+],
+[
+"c3",
+188,
+"c3 d5 exd5 Bg4 d4 exd4 cxd4 Bb6 a4"
+],
+[
+"d4",
+186,
+"d4 exd4 Ng5 d5 exd5 Nh6 Ne4 Ng4 h3"
+],
+[
+"a4",
+150,
+"a4 Ng6 c3 N8e7 d4 d5 exd5 exd4 cxd4"
+],
+[
+"b4",
+148,
+"b4 d5 exd5 Bd6 Bb2 Nf6 Bxe5 Bxe5 Nxe5"
+],
+[
+"Nc3",
+134,
+"Nc3 d6 Na4 Ng6 d4 Bxd4 Nxd4 exd4 Qxd4"
+],
+[
+"Re1",
+132,
+"Re1 d6 d4 exd4 c3 Nf6 cxd4 Bb6 Bg5"
+],
+[
+"h3",
+98,
+"h3 Ng6"
+],
+[
+"Bb3",
+107,
+"Bb3 d6 c3 Nf6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"Kh1",
+105,
+"Kh1 d6 c3 Nf6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"Ng5",
+104,
+"Ng5 Nh6 d4 Bxd4 Nf3 d5 Bxd5 Nxd5 exd5"
+],
+[
+"a3",
+97,
+"a3 d6 d4 exd4 c3 Nf6 cxd4 Bb6 Nc3"
+],
+[
+"d3",
+92,
+"d3 d6 d4 exd4 c3 Nf6 cxd4 Bb6 Nc3"
+],
+[
+"b3",
+77,
+"b3 d6 d4 exd4 c3 Bb6 cxd4 Nf6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nd4",
+"fen": "r1bqk1nr/pppp1ppp/8/2b1p3/2BnP3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+15,
+"Nxf3+ Qxf3 Nf6 Qg3 O-O"
+],
+"best": [
+[
+"Nxe5",
+226,
+"Nxe5 Qe7 Nxf7 d5 c3 dxc4 cxd4 Qxf7 dxc5"
+],
+[
+"b4",
+149,
+"b4 Bd6"
+],
+[
+"Nxd4",
+134,
+"Nxd4 Bxd4 c3 Bb6 d4 exd4 a4 a5 Qb3"
+],
+[
+"Nc3",
+50,
+"Nc3 d6 Nxd4 Bxd4 Qh5 Qd7 Qg5 Qg4 Qxg4"
+],
+[
+"c3",
+47,
+"c3 Nxf3+ Qxf3 Qf6 Qe2 d6 Kh1 Bb6 a4"
+],
+[
+"Kh1",
+45,
+"Kh1 Nxf3 Qxf3 Nf6 Qg3 O-O d3 d6 Bg5"
+],
+[
+"h3",
+44,
+"h3 Nxf3+ Qxf3 Qf6 Qg3 d6 Nc3 Qg6 Qxg6"
+],
+[
+"d3",
+37,
+"d3 Nxf3+ Qxf3 Nf6 Qg3 Qe7 Nc3 c6 a4"
+],
+[
+"a4",
+37,
+"a4 Nxf3+ Qxf3 Nf6 Qg3 O-O Nc3 c6 Qxe5"
+],
+[
+"Na3",
+30,
+"Na3 Nxf3+ Qxf3 Nf6 b4 Bb6 Bb3 d6 Nc4"
+],
+[
+"a3",
+30,
+"a3 Nxf3+ Qxf3 Nf6 Qg3 O-O Nc3 c6 Be2"
+],
+[
+"Bb3",
+24,
+"Bb3 Nxf3+ Qxf3 Nf6 Nc3 c6 Qg3 Qe7 Na4"
+],
+[
+"Be2",
+23,
+"Be2 Nxf3+ Bxf3 Ne7 c3 O-O d4 Bb6 Bg5"
+],
+[
+"Re1",
+7,
+"Re1 Nxf3+ Qxf3 Qf6 Qxf6 Nxf6 a4 a5 d3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nf6",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+-83,
+"Nxe4 Bd5 Nf6 Bxc6 dxc6"
+],
+"best": [
+[
+"d3",
+28,
+"d3 d6 c3 a5 Re1 O-O h3 h6 Bb3"
+],
+[
+"Re1",
+20,
+"Re1 O-O"
+],
+[
+"Nc3",
+20,
+"Nc3 O-O d3 h6 h3 a6 a4 d6 Ne2"
+],
+[
+"Qe2",
+-7,
+"Qe2 O-O d3 Re8 a4 h6 Nc3 Nb4 Be3"
+],
+[
+"Qe1",
+-19,
+"Qe1 O-O d3 Re8 a3 d5 exd5 Nd4 Nxd4"
+],
+[
+"Bd5",
+-22,
+"Bd5 d6 Bxc6+ bxc6 d3 O-O h3 Re8 Nc3"
+],
+[
+"Bb3",
+-27,
+"Bb3 Nxe4 d3 Nf6 Nxe5 Nxe5 d4 Bxd4 Qxd4"
+],
+[
+"d4",
+-27,
+"d4 Bxd4 Nxd4 Nxd4 Be3 Nc6 f4 Qe7 Bd5"
+],
+[
+"h3",
+-31,
+"h3 Nxe4 Nc3 Nf6 Re1 O-O Nxe5 Nxe5 Rxe5"
+],
+[
+"Bd3",
+-34,
+"Bd3 O-O Nc3 Re8 Nd5 Nxd5 exd5 e4 Bxe4"
+],
+[
+"Bb5",
+-34,
+"Bb5 Nxe4 Bxc6 dxc6 d3 Nf6 Re1 O-O Rxe5"
+],
+[
+"c3",
+-39,
+"c3 Nxe4 d4 exd4 cxd4 d5 dxc5 dxc4 Qe2"
+],
+[
+"Ng5",
+-46,
+"Ng5 O-O Nc3 Nd4 Nf3 Re8 d3 c6 Nxd4"
+],
+[
+"a3",
+-50,
+"a3 Nxe4 Nc3 Nxc3 dxc3 f6 b4 Bb6 b5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nge7",
+"fen": "r1bqk2r/ppppnppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+-5,
+"O-O Nc3 d6 a4 a5"
+],
+"best": [
+[
+"c3",
+115,
+"c3 Ng6 d4 Be7 d5 Nb8 d6 cxd6 Na3"
+],
+[
+"Ng5",
+96,
+"Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Ba4"
+],
+[
+"b4",
+73,
+"b4 Bxb4 c3 Ba5 Ng5 d5 Nxf7 Kxf7 Qf3+"
+],
+[
+"Bb3",
+63,
+"Bb3 Ng6 c3 Be7 d4 d6 a4 O-O a5"
+],
+[
+"d3",
+34,
+"d3 O-O Be3 Bxe3 fxe3 d5 exd5 Nxd5 Qe1"
+],
+[
+"h3",
+30,
+"h3 O-O c3 Bb6 a4 h6 Na3 d6 b4"
+],
+[
+"a4",
+28,
+"a4 O-O c3 d5 exd5 Nxd5 d3 Nb6 Bb5"
+],
+[
+"a3",
+23,
+"a3 O-O b4 Bb6 Nc3 d6 Na4 Qe8 Re1"
+],
+[
+"Re1",
+22,
+"Re1 O-O"
+],
+[
+"Nc3",
+23,
+"Nc3 O-O Na4 Bd6 d4 exd4 Nxd4 a6 Nc3"
+],
+[
+"d4",
+23,
+"d4 exd4 c3 dxc3 Ng5 d5 exd5 c2 Qxc2"
+],
+[
+"Qe2",
+8,
+"Qe2 O-O d3 Ng6 a4 a5 c3 d6 Bg5"
+],
+[
+"Na3",
+2,
+"Na3 O-O d4 exd4 Nb5 Bb6 Nbxd4 Nxd4 Nxd4"
+],
+[
+"Kh1",
+0,
+"Kh1 O-O Nc3 d6 Na4 Bb6 c3 Bg4 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Nh6",
+"fen": "r1bqk2r/pppp1ppp/2n4n/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 21,
+"threat": [
+55,
+"d6 c3 O-O d4 Bb6"
+],
+"best": [
+[
+"c3",
+137,
+"c3 Be7 d4 d6 Bb5 exd4 cxd4 O-O Nc3"
+],
+[
+"a4",
+117,
+"a4 O-O c3 Be7 d4 d6 a5 a6 Re1"
+],
+[
+"d4",
+109,
+"d4 Nxd4 Bxh6 gxh6 Nxe5 d6 Qh5 Qg5 Qxf7+"
+],
+[
+"h3",
+101,
+"h3 O-O c3 Qf6 b4 Bb6 a4 a6 Ra3"
+],
+[
+"d3",
+90,
+"d3 O-O c3 Be7 Bd5 d6 Bxh6 gxh6 d4"
+],
+[
+"Bd5",
+84,
+"Bd5 d6 c3 Qf6 Bxc6+ bxc6 d4 exd4 cxd4"
+],
+[
+"Nc3",
+83,
+"Nc3 O-O d3 Ng4 Nd5 Nf6 c3 Be7 a4"
+],
+[
+"Kh1",
+67,
+"Kh1 Ng4"
+],
+[
+"a3",
+63,
+"a3 d6 b4 Bb6 b5 Na5 Ba2 Ng4 Nc3"
+],
+[
+"Be2",
+61,
+"Be2 d6 c3 O-O d4 Bb6 dxe5 Nxe5 Bxh6"
+],
+[
+"Bb5",
+59,
+"Bb5 Nd4 Nxd4 Bxd4 c3 Bb6 d4 exd4 cxd4"
+],
+[
+"b3",
+48,
+"b3 d6 c3 O-O d4 Bb6 h3 Qf6 d5"
+],
+[
+"Qe2",
+42,
+"Qe2 O-O d3 Ng4 c3 Nf6 b4 Bb6 a4"
+],
+[
+"Bb3",
+36,
+"Bb3 d6 d3 Bg4 h3 Bh5 c3 a5 Kh1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Qe7",
+"fen": "r1b1k1nr/ppppqppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+38,
+"Nf6 c3 Bb6 d4 d6"
+],
+"best": [
+[
+"c3",
+103,
+"c3 Nf6 b4 Bb6 d4 d6 a4 a6 Re1"
+],
+[
+"b4",
+98,
+"b4 Bxb4"
+],
+[
+"Nc3",
+97,
+"Nc3 Nf6 Nd5 Nxd5 exd5 Nd4 Nxe5 O-O Nf3"
+],
+[
+"h3",
+87,
+"h3 a6 c3 Ba7 d4 d6 Re1 Qf6 Be3"
+],
+[
+"a4",
+80,
+"a4 Nf6 c3 a5 d4 Bb6 d5 Nb8 Bd3"
+],
+[
+"Re1",
+72,
+"Re1 Nf6 c3 Bxf2+ Kxf2 Qc5+ d4 Qxc4 Na3"
+],
+[
+"d3",
+54,
+"d3 Nf6 Nc3 Nd4 Nxd4 Bxd4 Bg5 Bxc3 bxc3"
+],
+[
+"Bd5",
+47,
+"Bd5 Nd4 Nxd4 Bxd4 c3 Bb6 d4 d6 a4"
+],
+[
+"a3",
+42,
+"a3 d6 c3 Nf6 d4 Bb6 d5 Nb8 Bd3"
+],
+[
+"Kh1",
+39,
+"Kh1 Nf6 Nc3 O-O d3 Na5 Bg5 c6 Nh4"
+],
+[
+"Ng5",
+37,
+"Ng5 Qxg5 d4 Qe7 dxc5 Nf6 Nc3 Qxc5 Bb3"
+],
+[
+"b3",
+36,
+"b3 d6 c3 Bg4 h3 Bh5 d3 Nf6 Nbd2"
+],
+[
+"Bb3",
+29,
+"Bb3 d6 Ba4 Nf6 c3 O-O d3 Kh8 b4"
+],
+[
+"Qe2",
+27,
+"Qe2 Nf6 c3 d6 b4 Bb6 a4 a5 b5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Qf6",
+"fen": "r1b1k1nr/pppp1ppp/2n2q2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 22,
+"threat": [
+16,
+"Nge7 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"Nc3",
+159,
+"Nc3 Nge7 Nd5 Nxd5 exd5 e4 Qe2 O-O Qxe4"
+],
+[
+"a4",
+70,
+"a4 Nge7 Nc3 d6 Nd5 Nxd5 exd5 Nd4 Nxd4"
+],
+[
+"c3",
+51,
+"c3"
+],
+[
+"Ng5",
+40,
+"Ng5 Qxg5 d4 Qe7 dxc5 Nf6 Qd3 Qxc5 Be3"
+],
+[
+"a3",
+37,
+"a3 Nge7 b4 Bb6 a4 a6 a5 Ba7 Nc3"
+],
+[
+"h3",
+36,
+"h3 Nge7 Nc3 O-O Ne2 d6 d4 Bxd4 Bg5"
+],
+[
+"d3",
+34,
+"d3 d6 a4 a6 c3 Ba7 b4 h6 Be3"
+],
+[
+"b4",
+27,
+"b4 Bxb4 c3 Be7 d4 d6 Bb5 a6 Bxc6+"
+],
+[
+"Re1",
+26,
+"Re1 Nd4 Nxd4 Bxd4 Rf1 Ne7 c3 Bb6 a4"
+],
+[
+"Kh1",
+26,
+"Kh1 Nge7 c3 d6 b4 Bb6 a4 a6 Na3"
+],
+[
+"d4",
+15,
+"d4 Nxd4 Nxd4 Bxd4 a4 Ne7 Ra3 d5 exd5"
+],
+[
+"Be2",
+13,
+"Be2 Nge7 d3 a6 c3 Ba7 b4 d6 a4"
+],
+[
+"Qe1",
+13,
+"Qe1 Nge7 d3 d6 Be3 O-O c3 Bxe3 fxe3"
+],
+[
+"Qe2",
+8,
+"Qe2 Nge7 c3 d6 b4 Bb6 a4 a5 b5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Qg5",
+"fen": "r1b1k1nr/pppp1ppp/2n5/2b1p1q1/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 21,
+"threat": [
+60,
+"Qg6"
+],
+"best": [
+[
+"Nxg5",
+683,
+"Nxg5 Nf6 Nc3 h6 Nxf7 Rf8 d3 d6 Be3"
+],
+[
+"Bxf7+",
+622,
+"Bxf7+ Kxf7 Nxg5+ Ke8 d4 exd4 c3 d3 Be3"
+],
+[
+"d4",
+497,
+"d4 Qe7 dxc5 Qxc5 b3 Nf6 a4 Qe7 Nc3"
+],
+[
+"b4",
+424,
+"b4 Qh5 bxc5 d6 cxd6 Bg4 d7+ Bxd7 d4"
+],
+[
+"Re1",
+177,
+"Re1 Qg6 Nc3 d6 Nd5 Bb6 a4 Bh3 Bf1"
+],
+[
+"Nc3",
+174,
+"Nc3 Qd8 Nd5 Nf6 d4 exd4 Bg5 h6 Bh4"
+],
+[
+"c3",
+167,
+"c3 Qe7 d4 Bb6 a4 a5 Na3 Nf6 Bb5"
+],
+[
+"a4",
+163,
+"a4 Qh5 c3 Be7 d4 d6 Re1 a6 Nbd2"
+],
+[
+"Kh1",
+127,
+"Kh1 Qg6 Nc3 Nf6 Nd5 O-O Nxc7 Rb8 d3"
+],
+[
+"a3",
+116,
+"a3 Qh5 Nc3 Nf6 Be2 O-O Nd5 Nxd5 exd5"
+],
+[
+"d3",
+92,
+"d3 Qh5 Nc3 Nf6 Ne2 d6 Ng3 Qg6 c3"
+],
+[
+"Qe2",
+82,
+"Qe2 Qe7 Nc3 Nf6 Re1 d6 Nd5 Nxd5 exd5"
+],
+[
+"Be2",
+78,
+"Be2 Qf6 c3 Nge7 b4 Bb6 d4 exd4 Bg5"
+],
+[
+"h4",
+68,
+"h4 Qh5 Be2 d6 Nc3 Bg4 Nd5 Bb6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Qh4",
+"fen": "r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P2q/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5",
+"depth": 20,
+"threat": [
+98,
+"Qh5 Be2 Qg6 Nc3 d6"
+],
+"best": [
+[
+"Nxh4",
+667,
+"Nxh4 Nf6 d3 d6 h3 h5 c3 Bg4 Nf3"
+],
+[
+"Bxf7+",
+568,
+"Bxf7+ Kxf7 Nxh4 Nf6 b4 Bb6 Kh1 Rf8 d3"
+],
+[
+"d4",
+500,
+"d4 Qh5 dxc5 Nf6 Nc3 d6 Ng5 Qxd1 Rxd1"
+],
+[
+"b4",
+430,
+"b4 Qh5 bxc5 d6 cxd6 Bg4 d7+ Bxd7 Nc3"
+],
+[
+"Nc3",
+168,
+"Nc3 Qd8"
+],
+[
+"c3",
+166,
+"c3 Qe7 d4 Bb6 a4 a5 Nbd2 Nf6 Nxe5"
+],
+[
+"a4",
+150,
+"a4 Qh5 Be2 Qg6 Nc3 Nge7 Nb5 O-O Nxc7"
+],
+[
+"Kh1",
+138,
+"Kh1 Qh5 Be2 Nf6 d4 exd4 Ng5 Qg6 e5"
+],
+[
+"a3",
+128,
+"a3 Qh5 Be2 Qg6 b4 Bb6 a4 a6 a5"
+],
+[
+"b3",
+115,
+"b3 Qd8 d4 Bxd4 Nxd4 exd4 c3 Nge7 cxd4"
+],
+[
+"h3",
+102,
+"h3 Qh5 Be2 Qg6 Nc3 d6 Nd5 Bxh3 Ne1"
+],
+[
+"d3",
+94,
+"d3 Qh5 Nc3 Nf6 Bg5 Nd4 Nxd4 Qxg5 Nf3"
+],
+[
+"Qe2",
+90,
+"Qe2 Qe7 Nc3 Nf6 Re1 Nd4 Nxd4 Bxd4 Nd5"
+],
+[
+"Bb5",
+77,
+"Bb5 Qf6 Nc3 Nge7 Nd5 Nxd5 exd5 Nd4 Nxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "Rb8",
+"fen": "1rbqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w k - 6 5",
+"depth": 21,
+"threat": [
+20,
+"Nf6 d3 O-O a4 a6"
+],
+"best": [
+[
+"c3",
+135,
+"c3 b5 Bb3 d6 d4 exd4 cxd4 Bb6 Nc3"
+],
+[
+"d4",
+123,
+"d4 Bxd4 Nxd4 exd4 c3 b5 Bb3 Qf6 cxd4"
+],
+[
+"Re1",
+86,
+"Re1 d6 c3 Bb6 h3 Nf6 d4 O-O a4"
+],
+[
+"b4",
+83,
+"b4 Bxb4 c3 Be7 d4 Na5 Be2 d6 Qa4+"
+],
+[
+"a4",
+80,
+"a4 Nf6 Re1 O-O c3 Be7 d4 exd4 Nxd4"
+],
+[
+"Nc3",
+70,
+"Nc3 d6 Nd5 Nf6 c3 Nxd5 exd5 Ne7 d4"
+],
+[
+"h3",
+51,
+"h3 Nf6 Re1 O-O Bb3 d6 c3 Re8 d4"
+],
+[
+"a3",
+47,
+"a3 d6 b4 Bb6 a4 a6 b5 axb5 axb5"
+],
+[
+"Ng5",
+46,
+"Ng5 Qxg5 d4 Qe7 dxc5 Qxc5 Qg4 Kf8 Qe2"
+],
+[
+"d3",
+41,
+"d3 d6"
+],
+[
+"Bb5",
+43,
+"Bb5 d6 c3 a6 Bxc6+ bxc6 d4 exd4 cxd4"
+],
+[
+"Bd5",
+40,
+"Bd5 d6 c3 Nf6 d4 exd4 cxd4 Bb6 Bxc6+"
+],
+[
+"Bb3",
+38,
+"Bb3 d6 c3 Qf6 d3 Nge7 h3 a6 Kh1"
+],
+[
+"Qe2",
+35,
+"Qe2 Nf6 c3 O-O b4 Bb6 a4 a6 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "a5",
+"fen": "r1bqk1nr/1ppp1ppp/2n5/p1b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 23,
+"threat": [
+3,
+"Nf6 d3 d6 h3 h6"
+],
+"best": [
+[
+"c3",
+126,
+"c3 Be7 d4 d6 dxe5 dxe5 Qb3 a4 Bxf7+"
+],
+[
+"d4",
+121,
+"d4"
+],
+[
+"Re1",
+49,
+"Re1 d6 c3 Bg4 h3 Bxf3 Qxf3 Qf6 Qxf6"
+],
+[
+"d3",
+39,
+"d3 Nf6 Be3 Bxe3 fxe3 O-O Nc3 d6 d4"
+],
+[
+"Bb5",
+36,
+"Bb5 Nd4 Nxd4 exd4 Bc4 d6 a4 Nf6 d3"
+],
+[
+"h3",
+27,
+"h3 Nf6 Re1 O-O d3 d6 c3 h6 Nbd2"
+],
+[
+"Ng5",
+22,
+"Ng5 Nh6 d3 d6 Nf3 Ng4 Nc3 Nf6 Be3"
+],
+[
+"Nc3",
+22,
+"Nc3 d6 d3 Nf6 Be3 Nd4 h3 O-O Bxd4"
+],
+[
+"a4",
+14,
+"a4 Nf6 d3 d6 c3 h6 Re1 O-O h3"
+],
+[
+"Na3",
+11,
+"Na3 d6 c3 Nf6 d4 Bxa3 bxa3 O-O Re1"
+],
+[
+"Bd5",
+11,
+"Bd5 d6 c3 Nf6 d4 Bb6 Bxc6+ bxc6 Re1"
+],
+[
+"Be2",
+10,
+"Be2 d6 c3 Ba7 d4 Nf6 Be3 O-O dxe5"
+],
+[
+"a3",
+3,
+"a3 Nf6 d3 d6 h3 O-O a4 Be6 Bxe6"
+],
+[
+"b3",
+0,
+"b3 d6 c3 Nf6 d3 Bg4 Nbd2 Bh5 Bb2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "a6",
+"fen": "r1bqk1nr/1ppp1ppp/p1n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 23,
+"threat": [
+12,
+"Nf6 d3 h6 a4 O-O"
+],
+"best": [
+[
+"c3",
+95,
+"c3 Ba7"
+],
+[
+"d4",
+68,
+"d4 Bxd4 Nxd4 exd4 c3 Qf6 cxd4 Qxd4 Qb3"
+],
+[
+"Re1",
+46,
+"Re1 d6 c3 Bg4 h3 Bh5 d4 Ba7 Nbd2"
+],
+[
+"a4",
+36,
+"a4 Nf6 d3 d6 c3 O-O Re1 Ng4 Re2"
+],
+[
+"b4",
+35,
+"b4 Bb6 c3 Nf6 d3 d6 a4 O-O Nbd2"
+],
+[
+"h3",
+34,
+"h3 d6 c3 Qf6 b4 Ba7 a4 g5 d4"
+],
+[
+"d3",
+32,
+"d3 Nf6 a4 d6 c3 O-O Re1 Ng4 Re2"
+],
+[
+"Bb3",
+24,
+"Bb3 d6 d3 Qf6 Ng5 Nd8 Nc3 c6 h3"
+],
+[
+"Ng5",
+22,
+"Ng5 Qxg5 d4 Qe7 dxc5 Nf6 Nc3 Qxc5 Nd5"
+],
+[
+"Nc3",
+18,
+"Nc3 d6 Nd5 Nf6 d3 h6 c3 Nxd5 Bxd5"
+],
+[
+"a3",
+16,
+"a3 Nf6 d3 d6 b4 Ba7 Be3 Bxe3 fxe3"
+],
+[
+"Bd5",
+15,
+"Bd5 d6 c3 Nge7 d4 Ba7 Bb3 O-O h3"
+],
+[
+"Kh1",
+8,
+"Kh1 Nf6 d3 d6 a4 h6 Be3 Bxe3 fxe3"
+],
+[
+"Qe2",
+7,
+"Qe2 Nf6 d3 O-O a4 d6 h3 Be6 Bxe6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "b5",
+"fen": "r1bqk1nr/p1pp1ppp/2n5/1pb1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 22,
+"threat": [
+-428,
+"bxc4 d4 cxd3 Nc3 d6"
+],
+"best": [
+[
+"Bxb5",
+162,
+"Bxb5 Nd4 Nxd4 Bxd4 c3 Bb6 Na3 Qf6 Nc4"
+],
+[
+"Be2",
+127,
+"Be2 Bb6 Bxb5 Nge7 a4 O-O Nc3 a6 Bc4"
+],
+[
+"d4",
+84,
+"d4 bxc4 dxc5 Nge7 Na3 O-O Re1 Ba6 c3"
+],
+[
+"Bb3",
+80,
+"Bb3 d6 Nc3 Rb8 Nd5 Nf6 c3 Nxd5 exd5"
+],
+[
+"Bd5",
+74,
+"Bd5 Nf6 d3 Nxd5 exd5 Ne7 Nxe5 O-O c4"
+],
+[
+"Bd3",
+60,
+"Bd3 a6 c3 Nf6 a4 b4 Bc2 bxc3 bxc3"
+],
+[
+"b4",
+28,
+"b4 bxc4 bxc5 Nge7 d4 cxd3 Qxd3 O-O Nc3"
+],
+[
+"Nxe5",
+-165,
+"Nxe5 Nxe5 Bxb5 Ng6 d4 Bb6 c3 N8e7 f4"
+],
+[
+"Bxf7+",
+-179,
+"Bxf7+ Kxf7 a4 b4 d4 exd4 c3 d5 cxd4"
+],
+[
+"c3",
+-313,
+"c3 bxc4"
+],
+[
+"Na3",
+-351,
+"Na3 bxc4 Nxc4 Ba6 b3 Nf6 c3 Nxe4 d4"
+],
+[
+"d3",
+-354,
+"d3 bxc4 Nxe5 Nxe5 d4 Bb6 dxe5 d6 Qd5"
+],
+[
+"Nc3",
+-373,
+"Nc3 bxc4 Nd5 Nf6 d4 cxd3 Bg5 Be7 Nxe7"
+],
+[
+"Qe2",
+-388,
+"Qe2 bxc4 Qxc4 Bb6 Nc3 Nge7 d4 Nxd4 Nxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "b6",
+"fen": "r1bqk1nr/p1pp1ppp/1pn5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 21,
+"threat": [
+97,
+"Nf6"
+],
+"best": [
+[
+"c3",
+217,
+"c3 Bd6 d4 Qe7 Nbd2 a5 Re1 f6 Bd5"
+],
+[
+"Re1",
+148,
+"Re1 Nge7 Ng5 d5 exd5 Na5 Bf1 O-O Ne4"
+],
+[
+"d4",
+123,
+"d4 exd4 c3 dxc3 Nxc3 Nge7 Nd5 O-O Bg5"
+],
+[
+"h4",
+118,
+"h4 Nf6 c3 O-O d4 Bd6 Re1 h6 Nbd2"
+],
+[
+"Qe2",
+117,
+"Qe2 Nge7 b4 Nxb4 c3 Nbc6 Ng5 d5 exd5"
+],
+[
+"a3",
+115,
+"a3 Nf6 c3 Nxe4 d4 exd4 cxd4 Be7 d5"
+],
+[
+"Nc3",
+112,
+"Nc3 Nf6 Nd5 O-O c3 Na5 Bd3 Bd6 Re1"
+],
+[
+"d3",
+102,
+"d3 Nf6"
+],
+[
+"h3",
+111,
+"h3 Nf6 c3 Be7 d4 Nxe4 Re1 Nd6 Bd5"
+],
+[
+"Bb3",
+111,
+"Bb3 Ba6 d3 Nf6 Nc3 O-O Nd5 Nxd5 Bxd5"
+],
+[
+"g3",
+100,
+"g3 Nf6 c3 Be7 d4 Nxe4 Re1 Nd6 Bd5"
+],
+[
+"b3",
+90,
+"b3 Nf6 c3 Be7 Re1 O-O d4 d6 Nbd2"
+],
+[
+"a4",
+82,
+"a4 Nf6 c3 Be7 d4 d6 Re1 O-O h3"
+],
+[
+"b4",
+77,
+"b4 Bxb4 c3 Be7 d4 Na5 Bd3 d6 dxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "d5",
+"fen": "r1bqk1nr/ppp2ppp/2n5/2bpp3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 21,
+"threat": [
+-465,
+"dxc4 c3 a6 b3 Nf6"
+],
+"best": [
+[
+"exd5",
+265,
+"exd5 Nd4 Nxe5 Bd6 c3 Bxe5 Re1 Ne7 Rxe5"
+],
+[
+"Bxd5",
+139,
+"Bxd5 Nge7 Bc4 Ng6 c3 O-O a4 Kh8 d3"
+],
+[
+"Bb5",
+19,
+"Bb5 Bg4 exd5 Qxd5 Nc3 Bxf3 Nxd5 Bxd1 Rxd1"
+],
+[
+"d4",
+-3,
+"d4 dxc4 dxc5 Qxd1 Rxd1 Nf6 Nc3 Bg4 Be3"
+],
+[
+"Bd3",
+-18,
+"Bd3 Bg4 exd5 Qxd5 Nc3 Qe6 h3 h5 Ne4"
+],
+[
+"b4",
+-77,
+"b4 dxc4 bxc5 Bg4 Bb2 Nf6 h3 Bh5 d3"
+],
+[
+"Bb3",
+-178,
+"Bb3 dxe4 d4 Bg4 dxc5 exf3 h3 fxg2 Qxd8+"
+],
+[
+"Be2",
+-196,
+"Be2 dxe4 Ne1 Nf6 d3 O-O dxe4 Nxe4 Nd3"
+],
+[
+"Nxe5",
+-319,
+"Nxe5 dxc4 Nxf7 Qh4 d4 Kxf7 dxc5 Qxe4 Nc3"
+],
+[
+"Na3",
+-370,
+"Na3 dxc4 Nxc4 Bg4 h3 Bxf3 Qxf3 Nf6 b4"
+],
+[
+"c3",
+-402,
+"c3 dxc4 b4 Bb6 b5 Na5 Nxe5 Qf6 d4"
+],
+[
+"Nc3",
+-424,
+"Nc3 dxc4 d4 cxd3 b4 Nxb4 Nxe5 Nf6 cxd3"
+],
+[
+"Qe2",
+-437,
+"Qe2 dxc4 Qxc4 Bb6 Qc3 f6 a4 a5 d3"
+],
+[
+"b3",
+-440,
+"b3 dxc4 Na3 c3 dxc3 Qxd1 Rxd1 Bxa3 Bxa3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "d6",
+"fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 22,
+"threat": [
+0,
+"Nf6 d3 Ne7 c3 Bb6"
+],
+"best": [
+[
+"c3",
+31,
+"c3 Nf6 b4 Bb6 a4 a5 b5 Ne7 Re1"
+],
+[
+"d3",
+29,
+"d3 Nf6 c3 a6 a4 O-O Nbd2 Ba7 h3"
+],
+[
+"Re1",
+26,
+"Re1 Bg4 c3 Qf6 Be2 Nge7 b4 Bb6 Na3"
+],
+[
+"h3",
+25,
+"h3 Nf6 d3 h6 c3 g5 d4 Bb6 a4"
+],
+[
+"a4",
+17,
+"a4 Nf6 d3 a5 Be3 Bxe3 fxe3 O-O Nbd2"
+],
+[
+"Nc3",
+10,
+"Nc3 Nf6"
+],
+[
+"a3",
+1,
+"a3 Nf6 d3 O-O h3 a5 a4 Ne7 c3"
+],
+[
+"Qe2",
+-2,
+"Qe2 Nf6 a4 O-O d3 Re8 c3 a5 Re1"
+],
+[
+"Bb5",
+-11,
+"Bb5 Nf6 c3 O-O d3 Bb6 Ba4 Ne7 Nbd2"
+],
+[
+"Bb3",
+-13,
+"Bb3 Qf6 Nc3 Nge7 Nd5 Nxd5 exd5 Nd4 Nxd4"
+],
+[
+"b3",
+-18,
+"b3 Nf6 d3 a6 a4 O-O c3 Ba7 b4"
+],
+[
+"Be2",
+-20,
+"Be2 f5 exf5 e4 Ne1 Nf6 c3 Bxf5 d4"
+],
+[
+"Bd5",
+-21,
+"Bd5 Qf6 d3 Nge7 Bxc6+ bxc6 Be3 Bb6 Nbd2"
+],
+[
+"Qe1",
+-25,
+"Qe1 Bg4 Be2 f5 exf5 Nf6 d4 Nxd4 Nxd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "f5",
+"fen": "r1bqk1nr/pppp2pp/2n5/2b1pp2/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 21,
+"threat": [
+-5,
+"fxe4"
+],
+"best": [
+[
+"d4",
+246,
+"d4 fxe4 Nxe5 Nxe5 dxe5 d5 Qxd5 Qxd5 Bxd5"
+],
+[
+"Nc3",
+152,
+"Nc3 d6 Re1 f4 Nd5 a6 c3 Ba7 d4"
+],
+[
+"Bxg8",
+134,
+"Bxg8 Rxg8 Nxe5 Nxe5 d4 Bxd4 Qxd4 Qf6 Qc3"
+],
+[
+"d3",
+119,
+"d3 Nf6 Nc3 d6 Bg5 Na5 Bxf6 Qxf6 b4"
+],
+[
+"Nxe5",
+118,
+"Nxe5 Nxe5 Bxg8 Rxg8 d4 Bxd4 Qxd4 Qf6 Qc3"
+],
+[
+"b4",
+101,
+"b4 Bxb4 d4 Nf6 c3 Be7 Nxe5 Nxe5 dxe5"
+],
+[
+"exf5",
+89,
+"exf5 d5 Bb3 Bxf5 Nxe5 Qf6 Nxc6 bxc6 Nc3"
+],
+[
+"Re1",
+71,
+"Re1 fxe4 d4 d5 dxc5 dxc4 Qxd8+ Kxd8 Rxe4"
+],
+[
+"Bd5",
+53,
+"Bd5 fxe4"
+],
+[
+"h3",
+51,
+"h3 fxe4 Nxe5 d5 Bb5 Ne7 d4 Bd6 Bg5"
+],
+[
+"Bb3",
+28,
+"Bb3 d6 Nc3 Nf6 exf5 Bxf5 Na4 Qe7 Nxc5"
+],
+[
+"Kh1",
+25,
+"Kh1 fxe4 Nxe5 d5 Nxc6 bxc6 Qh5+ Kd7 Be2"
+],
+[
+"c3",
+17,
+"c3 fxe4 Nxe5 d5 Nxc6 bxc6 Qh5+ Kf8 d4"
+],
+[
+"b3",
+14,
+"b3 Nf6 d4 exd4 e5 Ne4 Bb2 d5 exd6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "f6",
+"fen": "r1bqk1nr/pppp2pp/2n2p2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 21,
+"threat": [
+98,
+"d6 c3 a6 d4 Ba7"
+],
+"best": [
+[
+"c3",
+153,
+"c3 Bb6 b4 d6 a4 a6 d4 Bg4 h3"
+],
+[
+"a4",
+140,
+"a4 a6 c3 d6 d4 Ba7 Be3 Nge7 Nbd2"
+],
+[
+"h3",
+139,
+"h3 a6 c3 Ba7 d4 d6 a4 Nge7 Na3"
+],
+[
+"b4",
+118,
+"b4 Bxb4 c3 Be7 d4 d6 a4 Kf8 a5"
+],
+[
+"Nh4",
+114,
+"Nh4 Nge7 c3 d6 b4 Bb6 a4 a6 d4"
+],
+[
+"d4",
+120,
+"d4 Bxd4 Nxd4 Nxd4 f4 d6 f5 h5 a4"
+],
+[
+"Nc3",
+117,
+"Nc3 d6 Nd5 Nge7 c3 Nxd5 Bxd5 a6 d4"
+],
+[
+"Re1",
+116,
+"Re1 d6 c3 a6 d4 Ba7 Be3 Nge7 a4"
+],
+[
+"Kh1",
+111,
+"Kh1 d6 c3 a6 d4 Ba7 Nh4 Qe7 Nf5"
+],
+[
+"d3",
+101,
+"d3 d6 a4 a6 h3 h5 c3 g5 b4"
+],
+[
+"a3",
+99,
+"a3 d6 b4 Bb6 a4 a6 c3 Bg4 h3"
+],
+[
+"b3",
+96,
+"b3 d6 c3 a6 d4 Ba7 h3 Nge7 b4"
+],
+[
+"Bb3",
+94,
+"Bb3 d6 c3 Bg4 Ba4 a6 h3 Bxf3 Qxf3"
+],
+[
+"Qe2",
+93,
+"Qe2 d6 c3 Bg4 b4 Bb6 h3 Bh5 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "g5",
+"fen": "r1bqk1nr/pppp1p1p/2n5/2b1p1p1/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 21,
+"threat": [
+57,
+"g4 d4 exd4 Ne1 d6"
+],
+"best": [
+[
+"d4",
+308,
+"d4 g4 Nxe5 Nxe5 dxe5 Ne7 Nc3 d6 Bg5"
+],
+[
+"Nxg5",
+207,
+"Nxg5 Qxg5 d4 Qg6 dxc5 b6 f4 Bb7 fxe5"
+],
+[
+"b4",
+194,
+"b4 Bxb4 d4 Qf6 Bxg5 Qg7 dxe5 b6 c3"
+],
+[
+"Bd5",
+175,
+"Bd5 Qf6 Nxg5 Nh6 c3 Qg7 d4 exd4 Nf3"
+],
+[
+"Nc3",
+162,
+"Nc3 h6 d4 exd4 Nd5 a5 c3 dxc3 Be3"
+],
+[
+"Kh1",
+157,
+"Kh1 h6 d4 exd4 c3 dxc3 Nxc3 g4 Nd2"
+],
+[
+"c3",
+149,
+"c3 g4 Ng5 Qxg5 d4 Qe7 dxc5 Qxc5 Na3"
+],
+[
+"Na3",
+131,
+"Na3 Bxa3 bxa3 g4 Ne1 Qe7 d3 f5 f4"
+],
+[
+"h3",
+130,
+"h3 g4 d4 exd4 hxg4 d6 b4 Nxb4 c3"
+],
+[
+"d3",
+129,
+"d3 h6 d4 exd4 c3 d3 b4 Bb6 a4"
+],
+[
+"a4",
+129,
+"a4 g4 d4 gxf3 dxc5 fxg2 Re1 h5 Nc3"
+],
+[
+"Bb5",
+127,
+"Bb5 Qf6 Nc3 Nge7 Bxc6 dxc6 d4 Bxd4 Bxg5"
+],
+[
+"Bb3",
+81,
+"Bb3 d6 Nxg5 Qxg5 d4 Qg6 dxc5 Nf6 cxd6"
+],
+[
+"Ne1",
+76,
+"Ne1 d6 c3 Bb6 a4 Qf6 b4 a5 b5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "g6",
+"fen": "r1bqk1nr/pppp1p1p/2n3p1/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 21,
+"threat": [
+110,
+"Nf6 d4 exd4 e5 Nh5"
+],
+"best": [
+[
+"d4",
+199,
+"d4 Bxd4 Nxd4 exd4 c3 d3 Bxd3 d5 Qb3"
+],
+[
+"c3",
+179,
+"c3 d6 d4 Bb6 a4 a5 dxe5 dxe5 Qxd8+"
+],
+[
+"h3",
+166,
+"h3 Nf6 d4 exd4 e5 Nh5 c3 d3 Qxd3"
+],
+[
+"Nc3",
+157,
+"Nc3 d6 Nd5 a6 c3 Ba7 h3 Nce7 d4"
+],
+[
+"a4",
+150,
+"a4 Nf6 Nc3 h6 Nd5 Bf8 d4 d6 dxe5"
+],
+[
+"Ng5",
+148,
+"Ng5 Nh6 Nf3 Bf8 d4 exd4 Bg5 f6 Bh4"
+],
+[
+"d3",
+138,
+"d3 d6 c3 Bb6 a4 Nf6 Bh6 Ng4 Bg5"
+],
+[
+"b4",
+138,
+"b4 Bxb4 d4 exd4 c3 Bf8 Qb3 Nh6 cxd4"
+],
+[
+"Bd5",
+128,
+"Bd5 Qf6 c3 Nge7 d4 exd4 Bg5 Qg7 Bxc6"
+],
+[
+"Re1",
+124,
+"Re1 d6 c3 Bg4 b4 Bb6 a4 a6 a5"
+],
+[
+"a3",
+117,
+"a3 d6 c3 Bb6 a4 Nf6 d4 exd4 h3"
+],
+[
+"Na3",
+106,
+"Na3 d6 c3 Bxa3 bxa3 h6 d4 Qf6 Bb5"
+],
+[
+"b3",
+105,
+"b3 d6 c3 Bb6 a4 a6 b4 Nf6 d3"
+],
+[
+"Qe2",
+99,
+"Qe2 Nf6 c3 O-O d3 Re8 Ng5 Rf8 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "h5",
+"fen": "r1bqk1nr/pppp1pp1/2n5/2b1p2p/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 20,
+"threat": [
+43,
+"d6"
+],
+"best": [
+[
+"c3",
+146,
+"c3 d6 d4 Bb6 a4 exd4 cxd4 Bg4 Nbd2"
+],
+[
+"a4",
+129,
+"a4 a6 c3 d6 d4 Ba7 Be3 Nf6 Re1"
+],
+[
+"Nc3",
+127,
+"Nc3 d6 Nd5 a6 c3 Ba7 a4 Nf6 h3"
+],
+[
+"h3",
+111,
+"h3 d6 d3 f6 c3 Bb6 d4 g5 a4"
+],
+[
+"d3",
+104,
+"d3 d6 h3 f6 c3 Bb6 d4 g5 a4"
+],
+[
+"d4",
+103,
+"d4 Bxd4 Nxd4 Nxd4 f4 Nc6 Qd5 Qe7 fxe5"
+],
+[
+"b4",
+82,
+"b4 Bxb4 d4 d6 c3 Ba5 Qb3 Nh6 Bxh6"
+],
+[
+"Re1",
+80,
+"Re1 d6 c3 Bg4 b4 Bb6 a4 a6 a5"
+],
+[
+"Bb5",
+75,
+"Bb5 Nge7 Nxe5 Nxe5 d4 a6 Ba4 Bb6 dxe5"
+],
+[
+"a3",
+73,
+"a3 d6 b4 Bb6 b5 Na5 Ba2 Qf6 d3"
+],
+[
+"Kh1",
+63,
+"Kh1 d6 c3 Bg4 a4 a5 d3 Bb6 Na3"
+],
+[
+"Be2",
+59,
+"Be2 Nf6 Nxe5 Nxe4 Nf3 d5 d3 Nd6 d4"
+],
+[
+"Bd5",
+55,
+"Bd5 Qf6"
+],
+[
+"Na3",
+55,
+"Na3 Nf6 d3 d6 Ng5 O-O h3 a6 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 7,
+"black": "h6",
+"fen": "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 5",
+"depth": 22,
+"threat": [
+8,
+"Nf6 d3 O-O a4 a5"
+],
+"best": [
+[
+"d4",
+111,
+"d4 exd4 c3 Bb6 cxd4 d6 Nc3 Nf6 h3"
+],
+[
+"c3",
+108,
+"c3 Bb6 d4 exd4 cxd4 d6 Nc3 Nf6 h3"
+],
+[
+"b4",
+50,
+"b4 Bxb4 c3 Bd6 d4 Nge7 Nxe5 Bxe5 dxe5"
+],
+[
+"Re1",
+33,
+"Re1 Nf6 c3 Bb6 d3 d6 Nbd2 O-O h3"
+],
+[
+"d3",
+30,
+"d3 d6 c3 Nf6 Nbd2 O-O Re1 Bb6 b4"
+],
+[
+"Nc3",
+26,
+"Nc3 d6 Na4 Qf6 c3 Nge7 b4 Bb6 Nxb6"
+],
+[
+"h3",
+26,
+"h3 Nf6 Re1 d6 c3 Bb6 Na3 O-O Bb3"
+],
+[
+"Bb5",
+22,
+"Bb5 d6"
+],
+[
+"a4",
+27,
+"a4 Nf6 Re1 a5 c3 d6 d4 Ba7 Be3"
+],
+[
+"Bb3",
+19,
+"Bb3 d6 d3 Nge7 Be3 Bb6 Na3 O-O Nc4"
+],
+[
+"Qe2",
+14,
+"Qe2 d6 c3 a6 a4 Ba7 d3 Nge7 Be3"
+],
+[
+"a3",
+11,
+"a3 d6 d3 Nf6 Nc3 a6 Be3 Bxe3 fxe3"
+],
+[
+"Bd5",
+0,
+"Bd5 d6 c3 Nf6 d4 Bb6 Bxc6+ bxc6 dxe5"
+],
+[
+"Be2",
+-6,
+"Be2 Nf6 Nxe5 Nxe4 Nxc6 dxc6 d3 Nf6 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Ba3",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/2B1P3/b2P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 22,
+"threat": [
+50,
+"Bc5 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"Nxa3",
+476,
+"Nxa3 d6 Bb5 Bg4 Nc4 Nd7 Ne3 h5 c3"
+],
+[
+"bxa3",
+432,
+"bxa3 d6 Be3 Bg4 Nbd2 Qd7 Qb1 Na5 Bb5"
+],
+[
+"Ng5",
+416,
+"Ng5 Bc5 Nxf7 Qe7 Nxh8 d5 Bxd5 Bg4 Bxc6+"
+],
+[
+"Nxe5",
+211,
+"Nxe5 Nxe5 Nxa3 O-O Bb3 d5 f4 Nc6 e5"
+],
+[
+"d4",
+182,
+"d4 Bd6 Bb5 Qe7 Re1 O-O c3 a6 Bd3"
+],
+[
+"Bxf7+",
+154,
+"Bxf7+ Kxf7 Nxa3 Rf8 d4 d6 dxe5 dxe5 h3"
+],
+[
+"Bb5",
+135,
+"Bb5 Be7 Bxc6 bxc6 Nxe5 O-O Nc3 Re8 Re1"
+],
+[
+"Bd5",
+127,
+"Bd5 Bd6 Nbd2 O-O Nc4 Ne7 Nxd6 cxd6 c4"
+],
+[
+"c3",
+99,
+"c3 Be7"
+],
+[
+"Re1",
+71,
+"Re1 Be7 h3 d6 c3 O-O d4 h6 Bb3"
+],
+[
+"h3",
+70,
+"h3 Be7 Re1 d6 c3 O-O d4 h6 Bb3"
+],
+[
+"Nc3",
+66,
+"Nc3 Be7 a4 d6 a5 O-O h3 Be6 Nd5"
+],
+[
+"Bb3",
+65,
+"Bb3 Be7 c3 d6 Re1 h6 Nbd2 O-O d4"
+],
+[
+"Nbd2",
+63,
+"Nbd2 Be7 c3 O-O Bb3 d6 Re1 Na5 Ba4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Bb4",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/1bB1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+53,
+"O-O c3 Be7 a4 a6"
+],
+"best": [
+[
+"c3",
+72,
+"c3 Be7 Re1 h6 d4 d6 h3 O-O Bd3"
+],
+[
+"a4",
+70,
+"a4 O-O c3 Be7 a5 a6 Re1 d6 Qb3"
+],
+[
+"d4",
+69,
+"d4 exd4 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6"
+],
+[
+"Bb5",
+68,
+"Bb5 d6 c3 Ba5 Bg5 Bb6 Nbd2 O-O a4"
+],
+[
+"h3",
+68,
+"h3 Be7 c3 h6 Re1 O-O d4 d6 Bd3"
+],
+[
+"a3",
+63,
+"a3 Be7 c3 d6 Re1 O-O Nbd2 a5 h3"
+],
+[
+"Nbd2",
+50,
+"Nbd2 Bxd2 Bxd2 d6 h3 h6 Re1 O-O a4"
+],
+[
+"Bb3",
+53,
+"Bb3 d6 c3 Bc5 Re1 h6 Nbd2 Nh7 Ba4"
+],
+[
+"Bg5",
+41,
+"Bg5 h6 Bh4 Be7 Bg3 d6 c3 Nd7 Nbd2"
+],
+[
+"Bd5",
+41,
+"Bd5 d6 c3 Bc5 b4 Bb6 Bb3 a6 Nbd2"
+],
+[
+"Kh1",
+41,
+"Kh1 O-O a4 a5 c3 Bc5 d4 Bb6 Bg5"
+],
+[
+"Qe2",
+40,
+"Qe2 O-O c3 Bc5 b4 Bb6 a4 a6 h3"
+],
+[
+"Be3",
+39,
+"Be3 O-O c3 Be7 Bb5 d6 h3 a6 Ba4"
+],
+[
+"Nc3",
+36,
+"Nc3 Bxc3 bxc3 d6 h3 h6 Nh2 Be6 Bb3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Bb6",
+"fen": "r1bqk2r/pppp1ppp/1bn2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 24,
+"threat": [
+9,
+"O-O"
+],
+"best": [
+[
+"a4",
+47,
+"a4 a6 Nc3 h6 a5 Ba7 Be3 d6 Bxa7"
+],
+[
+"Nc3",
+39,
+"Nc3 d6 a4 h6 Nd5 Bc5 Be3 O-O Bxc5"
+],
+[
+"h3",
+30,
+"h3 d6 Nc3 h6 a4 a5 Be3 Bxe3 fxe3"
+],
+[
+"Bb3",
+30,
+"Bb3 d6 c3 O-O Na3 h6 Nc4 Ne7 Re1"
+],
+[
+"Nbd2",
+28,
+"Nbd2 d6 Bb3 O-O c3 Ne7 Nc4 Ng6 Bc2"
+],
+[
+"c3",
+26,
+"c3 d6 Bb3 O-O Na3 h6 Nc4 Na5 Nxb6"
+],
+[
+"b4",
+22,
+"b4 O-O a4 a5 b5 Nd4 Nxd4 Bxd4 c3"
+],
+[
+"Na3",
+22,
+"Na3 d6 c3 h6 Bb3 a5 Nc4 Ba7 Ba4"
+],
+[
+"Re1",
+20,
+"Re1 d6 c3 O-O h3 a5 Nbd2 h6 a4"
+],
+[
+"Qe1",
+19,
+"Qe1 d6 a4 a5 Be3 Bxe3 fxe3 Be6 Na3"
+],
+[
+"Bd2",
+17,
+"Bd2 O-O a4 a5 Bb3 d6 Na3 h6 Nc4"
+],
+[
+"Be3",
+13,
+"Be3 d6 a4 h6 c3 O-O Nbd2 Re8 Re1"
+],
+[
+"a3",
+11,
+"a3 d6 a4 O-O Nbd2 h6 c3 a5 Bb3"
+],
+[
+"Kh1",
+7,
+"Kh1 d6 Nc3 h6 a4 a5 Be3 Bxe3 fxe3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Bd4",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/2BbP3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 22,
+"threat": [
+43,
+"Bc5 c3 d6 h3 O-O"
+],
+"best": [
+[
+"Nxd4",
+116,
+"Nxd4 Nxd4 c3 Nc6 f4 d6 Bb3 h6 Bc2"
+],
+[
+"Bd5",
+111,
+"Bd5 O-O Bxc6 dxc6 c3 Bc5 Nxe5 Re8 Nf3"
+],
+[
+"Bb5",
+107,
+"Bb5 O-O Bxc6 dxc6 c3 Bc5 Nxe5 Re8 Nf3"
+],
+[
+"a4",
+76,
+"a4 d6 Nxd4 Nxd4 c3 Nc6 a5 O-O Bg5"
+],
+[
+"h3",
+73,
+"h3 Bb6 a4 d6 Nc3 h6 Nd5 Bc5 c3"
+],
+[
+"Re1",
+66,
+"Re1 Bb6 Nc3 d6 Nd5 h6 a4 Bc5 a5"
+],
+[
+"c3",
+48,
+"c3 Bb6 Nbd2 h6 b4 a6 a4 O-O h3"
+],
+[
+"Nbd2",
+46,
+"Nbd2 Bb6 b4 d6 c3 a6 a4 h6 h3"
+],
+[
+"Bb3",
+46,
+"Bb3 Bb6 Nbd2 h6 Nc4 d6 c3 O-O Re1"
+],
+[
+"a3",
+45,
+"a3"
+],
+[
+"Kh1",
+42,
+"Kh1 d6 Nxd4 Nxd4 c3 Ne6 Kg1 c6 Re1"
+],
+[
+"Qd2",
+41,
+"Qd2 d6 Nxd4 Nxd4 c3 Ne6 f3 h5 d4"
+],
+[
+"Nc3",
+39,
+"Nc3 Bxc3 bxc3 d6 h3 h6 Nh2 Be6 Bb3"
+],
+[
+"Qe1",
+27,
+"Qe1 d6 Nxd4 Nxd4 Na3 Be6 Qd1 h6 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Bd6",
+"fen": "r1bqk2r/pppp1ppp/2nb1n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 22,
+"threat": [
+50,
+"Bc5 c3 Bb6 b4 d6"
+],
+"best": [
+[
+"d4",
+97,
+"d4 O-O c3 Be7 dxe5 Nxe4 Re1 Ng5 Bf4"
+],
+[
+"a4",
+72,
+"a4 Be7 a5 O-O Re1 d6 c3 a6 Qb3"
+],
+[
+"Re1",
+68,
+"Re1 Be7 d4 d6 d5 Nb8 Bd3 a5 a3"
+],
+[
+"h3",
+67,
+"h3 O-O Re1 Be7 a4 a5 c3 h6 d4"
+],
+[
+"c3",
+66,
+"c3 Be7 a4 a5 h3 O-O Re1 d6 Qb3"
+],
+[
+"Bb3",
+62,
+"Bb3 Be7 Re1 d6 c3 O-O h3 h6 d4"
+],
+[
+"Nbd2",
+62,
+"Nbd2 O-O c3 Be7 h3 d6 Bb3 Na5 Bc2"
+],
+[
+"Nc3",
+59,
+"Nc3 O-O a4 h6 h3 a6 Be3 Bb4 Nd5"
+],
+[
+"a3",
+55,
+"a3 Be7"
+],
+[
+"Be3",
+57,
+"Be3 O-O h3 Re8 Bb3 h6 c4 Bf8 Nc3"
+],
+[
+"Ng5",
+54,
+"Ng5 O-O f4 Qe7 Nc3 exf4 Nf3 b6 a3"
+],
+[
+"Bg5",
+46,
+"Bg5 O-O a4 Be7 Re1 d6 a5 h6 Bd2"
+],
+[
+"Bb5",
+38,
+"Bb5 a6 Ba4 O-O c3 Re8 Re1 h6 Nbd2"
+],
+[
+"Kh1",
+36,
+"Kh1 O-O a4 Be7 Re1 a6 c3 d6 Kg1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Be3",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/2B1P3/3PbN2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+-7,
+"Bxc1"
+],
+"best": [
+[
+"Bxe3",
+484,
+"Bxe3 d5 exd5 Nxd5 Re1 Nxe3 Rxe3 O-O Nbd2"
+],
+[
+"fxe3",
+451,
+"fxe3 Na5 Nxe5 Nxc4 Nxc4 d6 b3 h5 Bb2"
+],
+[
+"Nxe5",
+211,
+"Nxe5 Bxf2+ Rxf2 Nxe5 Bb3 d6 d4 Bg4 Qe1"
+],
+[
+"Bxf7+",
+191,
+"Bxf7+ Kxf7 Bxe3 Rf8 Nc3 Kg8 d4 d6 dxe5"
+],
+[
+"Ng5",
+37,
+"Ng5 Bxc1 Nxf7 Qe7 Qxc1 Rf8 Ng5 Nh5 Kh1"
+],
+[
+"Nbd2",
+37,
+"Nbd2 Bf4 Re1 O-O c3 d6 b4 a6 Bb3"
+],
+[
+"Nc3",
+31,
+"Nc3 Bxc1 Rxc1 d6 h3 Na5 Bb3 c5 Ba4+"
+],
+[
+"Bd2",
+30,
+"Bd2 Bxd2 Nbxd2 d6 a4 Na5 d4 Nxc4 Nxc4"
+],
+[
+"c3",
+30,
+"c3 Bxc1 Qxc1 O-O Re1 d6 d4 h6 h3"
+],
+[
+"Re1",
+29,
+"Re1 Bxc1 Qxc1 d6 c3 O-O d4 h6 h3"
+],
+[
+"h3",
+25,
+"h3 Bxc1 Qxc1 d6 Qe3 O-O Nc3 a6 Rad1"
+],
+[
+"Bb5",
+23,
+"Bb5 Bxc1 Qxc1 d6 d4 Bd7 Bxc6 Bxc6 dxe5"
+],
+[
+"a4",
+21,
+"a4 Bxc1 Qxc1 d6 Re1 O-O c3 Be6 Nbd2"
+],
+[
+"Bb3",
+20,
+"Bb3 Bxc1 Qxc1 O-O Nc3 d6 h3 Be6 Ba4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Be7",
+"fen": "r1bqk2r/ppppbppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+27,
+"O-O Nbd2 d6 a4 Na5"
+],
+"best": [
+[
+"a4",
+52,
+"a4 d6 c3 O-O h3 Be6 Bxe6 fxe6 b4"
+],
+[
+"h3",
+52,
+"h3 d6 c3 O-O a4 Be6 Bxe6 fxe6 b4"
+],
+[
+"Re1",
+50,
+"Re1 d6 c3 O-O Bb3 Be6 Bc2 d5 exd5"
+],
+[
+"c3",
+49,
+"c3 d6 a4 O-O h3 Be6 Bxe6 fxe6 b4"
+],
+[
+"Bb3",
+47,
+"Bb3 d6 c3 O-O Re1 Be6 Bc2 d5 exd5"
+],
+[
+"d4",
+46,
+"d4 exd4 Nxd4 d6 Nc3 O-O h3 Nxd4 Qxd4"
+],
+[
+"Nbd2",
+44,
+"Nbd2 d6 a4 O-O c3 a5 Re1 Be6 Bxe6"
+],
+[
+"Nc3",
+43,
+"Nc3 O-O a4 d6 a5 a6 Re1 Nb4 d4"
+],
+[
+"a3",
+39,
+"a3 O-O Re1 d6 c3 h6 Nbd2 Be6 Bxe6"
+],
+[
+"Bb5",
+35,
+"Bb5 d6 c3 a6 Ba4 O-O Re1 Re8 h3"
+],
+[
+"Bd2",
+32,
+"Bd2 d6 a4 Bg4 h3 Bh5 c3 a6 a5"
+],
+[
+"Bd5",
+33,
+"Bd5 d6 Bb3 O-O c3 d5 Nbd2 dxe4 dxe4"
+],
+[
+"Qe2",
+31,
+"Qe2 O-O c3 d6 a4 a6 Re1 h6 h3"
+],
+[
+"Be3",
+29,
+"Be3 d5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Bf8",
+"fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+42,
+"Bc5 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"Ng5",
+207,
+"Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Ba4"
+],
+[
+"d4",
+163,
+"d4 exd4 Ng5 Ne5 Bb3 h6 f4 Nc4 e5"
+],
+[
+"Nc3",
+75,
+"Nc3 Be7 d4 d6 d5 Nb8 Be3 O-O h3"
+],
+[
+"c3",
+70,
+"c3 Be7 h3 d6 Re1 O-O d4 h6 Bd3"
+],
+[
+"h3",
+70,
+"h3 Be7 c3 d6 Re1 O-O d4 h6 Bd3"
+],
+[
+"a4",
+69,
+"a4 Be7 a5 O-O h3 a6 Re1 d6 Nc3"
+],
+[
+"Re1",
+69,
+"Re1 Be7 d4 d6 c3 O-O h3 h6 Bd3"
+],
+[
+"Bb3",
+69,
+"Bb3 Be7 c3 O-O Re1 d6 h3 Re8 d4"
+],
+[
+"Nbd2",
+64,
+"Nbd2 Be7 c3 O-O h3 d6 Bb3 Na5 Bc2"
+],
+[
+"Bb5",
+63,
+"Bb5 d6 d4 Bd7 Nc3 Be7 Bxc6 Bxc6 Re1"
+],
+[
+"a3",
+60,
+"a3 Be7 c3 d6 Re1 O-O Nbd2 Be6 Bb5"
+],
+[
+"Be3",
+56,
+"Be3 Be7 Nc3 O-O h3 d6 d4 exd4 Nxd4"
+],
+[
+"Bd5",
+51,
+"Bd5 d6 Bb3 h6 c3 Be7 Re1 a5 Nbd2"
+],
+[
+"Bd2",
+51,
+"Bd2 Be7 Nc3 O-O h3 h6 a3 d6 b4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Bxf2+",
+"fen": "r1bqk2r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2bPP/RNBQ1RK1 w kq - 0 6",
+"depth": 25,
+"threat": null,
+"best": [
+[
+"Rxf2",
+428,
+"Rxf2 h6 Nc3 d6 a4 O-O Bd2 Na5 Ba2"
+],
+[
+"Kxf2",
+407,
+"Kxf2 Qe7 Nc3 Qc5+ Ke1 h6 Qe2 O-O a3"
+],
+[
+"Kh1",
+71,
+"Kh1 Bc5 Ng5 d5 Bxd5 O-O Bxc6 bxc6 Nf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Ke7",
+"fen": "r1bq3r/ppppkppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+"depth": 20,
+"threat": [
+77,
+"d6 c3"
+],
+"best": [
+[
+"b4",
+207,
+"b4 Bxb4 c3 Ba5 d4 d6 dxe5 Ng4 exd6+"
+],
+[
+"Nc3",
+169,
+"Nc3 d6 Bg5 Kf8 Nd5 h6 Bxf6 gxf6 c3"
+],
+[
+"c3",
+163,
+"c3 d6 b4 Bb6 a4 a6 Ba3 Bg4 Nbd2"
+],
+[
+"Bg5",
+145,
+"Bg5 h6 Bxf6+ Kxf6 c3 d6 b4 Bb6 a4"
+],
+[
+"Be3",
+140,
+"Be3 d6 Nc3 Bg4 h3 Bxf3 Qxf3 Kf8 a4"
+],
+[
+"h3",
+132,
+"h3 d6 c3 a6 b4 Ba7 a4 Be6 Bxe6"
+],
+[
+"a4",
+131,
+"a4 d6 c3 a5 Qb3 Qe8 Na3 Kf8 Nb5"
+],
+[
+"Kh1",
+126,
+"Kh1 d6 c3 h6 b4 Bb6 a4 a6 Ba3"
+],
+[
+"Nbd2",
+107,
+"Nbd2 d6 c3 a5 a4 Be6 Bb5 h6 Re1"
+],
+[
+"a3",
+105,
+"a3"
+],
+[
+"Re1",
+102,
+"Re1 d6 Nc3 Nd4 Nxd4 Bxd4 Nd5+ Nxd5 exd5"
+],
+[
+"Bd2",
+97,
+"Bd2 d6 Nc3 Bg4 h3 Bxf3 Qxf3 Nd4 Qd1"
+],
+[
+"Ng5",
+97,
+"Ng5 Rf8 Nc3 h6 Nf3 Re8 Be3 Bb6 Nd5+"
+],
+[
+"Qe1",
+95,
+"Qe1 d6 Be3 Bb6 a4 Be6 Bxe6 fxe6 a5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Kf8",
+"fen": "r1bq1k1r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+"depth": 20,
+"threat": [
+97,
+"d6 Ng5 Bg4 Nxf7 Bxd1"
+],
+"best": [
+[
+"Ng5",
+163,
+"Ng5 d5 exd5 b5 dxc6 bxc4 dxc4 Qe8 Be3"
+],
+[
+"c3",
+155,
+"c3 Be7 Ng5 d5 exd5 Nxd5 Qf3 Bxg5 Bxd5"
+],
+[
+"a4",
+141,
+"a4 h6 c3 Be7 b4 d6 Nbd2 a6 Bb2"
+],
+[
+"Nc3",
+138,
+"Nc3 h6 Be3 Bxe3 fxe3 d6 d4 Bg4 Qd2"
+],
+[
+"Re1",
+120,
+"Re1 d6 c3 Bb6 b4 h6 a4 a6 Nbd2"
+],
+[
+"Bb3",
+118,
+"Bb3 d6 Ng5 Bg4 Nxf7 Bxd1 Nxd8 Bxc2 Ne6+"
+],
+[
+"Nbd2",
+110,
+"Nbd2 h6 c3 a5 Bb5 d6 d4 exd4 Bxc6"
+],
+[
+"Be3",
+102,
+"Be3 Qe7 Nc3 d6 Bg5 Be6 Nd5 Bxd5 exd5"
+],
+[
+"b4",
+94,
+"b4 Bxb4"
+],
+[
+"h3",
+109,
+"h3 h6"
+],
+[
+"Kh1",
+108,
+"Kh1 h6 c3 Bb6 b4 d6 Nbd2 g5 Bb3"
+],
+[
+"b3",
+100,
+"b3 h6 c3 Bb6 b4 d6 a4 a6 Nbd2"
+],
+[
+"a3",
+97,
+"a3 h6 b4 Bb6 Nbd2 d6 c3 a6 a4"
+],
+[
+"Bd2",
+73,
+"Bd2 d6 c3 h6 b4 Bb6 a4 a5 b5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Na5",
+"fen": "r1bqk2r/pppp1ppp/5n2/n1b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+-38,
+"Nxc4"
+],
+"best": [
+[
+"Nxe5",
+134,
+"Nxe5 Nxc4 dxc4 d6 Nd3 Bd4 a4 a6 Re1"
+],
+[
+"Bd5",
+45,
+"Bd5 d6 c3 Nc6 b4 Bb6 Bb3 O-O Nbd2"
+],
+[
+"Nc3",
+26,
+"Nc3 Nxc4 dxc4 d6 Bg5 h6 Bxf6 Qxf6 Nd5"
+],
+[
+"Bb5",
+18,
+"Bb5 a6 d4 axb5 dxc5 d6 Bg5 b4 cxd6"
+],
+[
+"Bb3",
+14,
+"Bb3 Nxb3 axb3 d6 Nc3 a6 h3 h6 Qe2"
+],
+[
+"Nbd2",
+13,
+"Nbd2 Nxc4 Nxc4 d6 c3 b5 Ne3 O-O a4"
+],
+[
+"d4",
+8,
+"d4 Bxd4"
+],
+[
+"b3",
+-10,
+"b3 Nxc4 bxc4 O-O a4 Re8 h3 c6 Bb2"
+],
+[
+"Qe2",
+-19,
+"Qe2 Nxc4 dxc4 d6 Nc3 Qe7 Bg5 c6 Rfd1"
+],
+[
+"Nfd2",
+-19,
+"Nfd2 d6 Qe1 O-O a4 Nxc4 Nxc4 a6 Be3"
+],
+[
+"Bxf7+",
+-20,
+"Bxf7+ Kxf7 d4 Bxd4 Nxd4 exd4 e5 Nc6 exf6"
+],
+[
+"b4",
+-22,
+"b4 Bxb4 Nxe5 Nxc4 dxc4 d6 Nd3 Ba5 Bd2"
+],
+[
+"a3",
+-30,
+"a3 Nxc4 dxc4 d6 Nc3 Bb6 Qe2 O-O Be3"
+],
+[
+"h3",
+-33,
+"h3 Nxc4 dxc4 d6 Nc3 Be6 Qe2 O-O Na4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Nb4",
+"fen": "r1bqk2r/pppp1ppp/5n2/2b1p3/1nB1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 22,
+"threat": [
+48,
+"Nc6 c3 Bb6 b4 d6"
+],
+"best": [
+[
+"c3",
+245,
+"c3 Nc6 d4 Bd6 Ng5 O-O f4 exf4 Nxf7"
+],
+[
+"Nxe5",
+209,
+"Nxe5 d5 Bb3 O-O c3 Nc6 Nxc6 bxc6 e5"
+],
+[
+"a4",
+107,
+"a4 Nc6 c3 Be7 a5 O-O Re1 a6 h3"
+],
+[
+"d4",
+99,
+"d4 d5 a3 dxc4 axb4 Bxd4 c3 Bb6 Qxd8+"
+],
+[
+"a3",
+97,
+"a3 Nc6 b4 Be7 b5 Na5 Ba2 d6 Qe1"
+],
+[
+"h3",
+94,
+"h3 Nc6 c3 Be7 a4 O-O a5 a6 Re1"
+],
+[
+"Re1",
+89,
+"Re1"
+],
+[
+"Bg5",
+70,
+"Bg5 Nc6 Nc3 Be7 d4 d6 h3 O-O Re1"
+],
+[
+"Nbd2",
+69,
+"Nbd2 Nc6 c3 d6 b4 Bb6 Bb3 O-O Re1"
+],
+[
+"Nc3",
+61,
+"Nc3 d6 h3 h6 Na4 Bb6 d4 exd4 Nxb6"
+],
+[
+"Bb3",
+59,
+"Bb3 d6 c3 Nc6 Re1 Bb6 h3 h6 d4"
+],
+[
+"Bb5",
+55,
+"Bb5 a6 Ba4 b5 Bb3 d6 a4 Rb8 c3"
+],
+[
+"Kh1",
+53,
+"Kh1 d6 Bg5 h6 Bh4 Nc6 c3 a5 d4"
+],
+[
+"Be3",
+53,
+"Be3 Bxe3 fxe3 d6 Nc3 O-O a3 Nc6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Nb8",
+"fen": "rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+37,
+"d6 Nbd2 O-O h3 Bb6"
+],
+"best": [
+[
+"Nxe5",
+313,
+"Nxe5 d5 exd5 O-O d4 Bb6 Nc3 h6 Be3"
+],
+[
+"d4",
+225,
+"d4 Bxd4 Nxd4 exd4 e5 d5 exf6 dxc4 Qe1+"
+],
+[
+"c3",
+158,
+"c3 d6 d4 exd4 cxd4 Bb6 Qc2 Be6 e5"
+],
+[
+"a4",
+99,
+"a4 Nc6 c3 Be7 a5 O-O Re1 d6 d4"
+],
+[
+"b4",
+87,
+"b4 Bxb4 Nxe5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 e5"
+],
+[
+"Nc3",
+84,
+"Nc3 d6 Na4 Bb6 Nxb6 axb6 d4 exd4 Nxd4"
+],
+[
+"Re1",
+82,
+"Re1 Nc6 c3 d6 b4 Bb6 a4 a6 Bg5"
+],
+[
+"h3",
+71,
+"h3 d6 c3 Bb6 d4 O-O dxe5 Nxe4 Nbd2"
+],
+[
+"Bg5",
+71,
+"Bg5 d6 c3 h6 Bh4 Nc6 b4 Bb6 Nbd2"
+],
+[
+"Nbd2",
+66,
+"Nbd2 d6 c3 Bb6 b4 O-O h3 c6 a4"
+],
+[
+"Bb3",
+61,
+"Bb3 d6 c3 Nc6 Re1 h6 Nbd2 Bb6 Nf1"
+],
+[
+"Bb5",
+53,
+"Bb5 a6 Ba4 b5 Bb3 d6 a4 b4 c3"
+],
+[
+"Kh1",
+52,
+"Kh1 d6 Ng5 O-O f4 h6 Nf3 exf4 Bxf4"
+],
+[
+"a3",
+52,
+"a3 d6 c3 Bb6 Bg5 h6 Bh4 O-O Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Nd4",
+"fen": "r1bqk2r/pppp1ppp/5n2/2b1p3/2BnP3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+10,
+"d6 Nxd4 Bxd4 c3 Bb6"
+],
+"best": [
+[
+"Nxe5",
+217,
+"Nxe5 O-O Nxf7 Rxf7 Bxf7+ Kxf7 c3 Ne6 d4"
+],
+[
+"Be3",
+37,
+"Be3 Nxf3+ Qxf3 Bxe3 Qxe3 O-O Nd2 d6 f4"
+],
+[
+"Nxd4",
+35,
+"Nxd4 Bxd4 c3 Bb6 a4 c6 Bg5 O-O Nd2"
+],
+[
+"Nc3",
+34,
+"Nc3 Nxf3+ Qxf3 c6 Qg3 Qe7 Kh1 d6 Bg5"
+],
+[
+"a4",
+32,
+"a4 Nxf3+"
+],
+[
+"Nbd2",
+24,
+"Nbd2 Nxf3+ Nxf3 d6 Bg5 O-O Bh4 Be6 Bb3"
+],
+[
+"Bg5",
+19,
+"Bg5 Nxf3+ Qxf3 h6 Be3 Bxe3 Qxe3 O-O Nd2"
+],
+[
+"h3",
+15,
+"h3 Nxf3+ Qxf3 d6 Nc3 c6 a4 Be6 Ne2"
+],
+[
+"Kh1",
+15,
+"Kh1 d5 exd5 Bg4 Nbd2 O-O c3 Nxf3 Nxf3"
+],
+[
+"a3",
+12,
+"a3 d6 Nbd2 O-O c3 Nxf3+ Nxf3 h6 h3"
+],
+[
+"Re1",
+12,
+"Re1 Nxf3+ Qxf3 d6 Be3 Bxe3 Qxe3 Be6 a4"
+],
+[
+"c3",
+7,
+"c3 Nxf3+ Qxf3 O-O Qg3 d6 Bg5 Kh8 Qh4"
+],
+[
+"Bb3",
+3,
+"Bb3 Nxb3 axb3 d6 Nc3 a6 h3 h6 Qe2"
+],
+[
+"Na3",
+-5,
+"Na3 Nxf3+ Qxf3 O-O c3 c6 Bg5 h6 Bxf6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Nd5",
+"fen": "r1bqk2r/pppp1ppp/2n5/2bnp3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 21,
+"threat": [
+50,
+"Nf6 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"exd5",
+503,
+"exd5 Na5 d4 Nxc4 dxc5 d6 b3 Bg4 h3"
+],
+[
+"Bxd5",
+481,
+"Bxd5 d6 Be3 Bxe3 fxe3 h5 Nc3 Qe7 Bb3"
+],
+[
+"d4",
+399,
+"d4 Nxd4 Bxd5 c6 Nxd4 Bxd4 Bb3 d6 Nd2"
+],
+[
+"Ng5",
+314,
+"Ng5 Nf4 Nxf7 Qh4 Bxf4 exf4 Nxh8 d5 exd5"
+],
+[
+"b4",
+298,
+"b4 Ndxb4 a3 Na6 Ng5 d5 Bxd5 Rf8 Nxh7"
+],
+[
+"Nxe5",
+285,
+"Nxe5"
+],
+[
+"c3",
+114,
+"c3 Nb6 Bb5 Be7 Bxc6 bxc6 Nxe5 O-O Bf4"
+],
+[
+"Bb3",
+103,
+"Bb3 Nf6 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 f4"
+],
+[
+"h3",
+95,
+"h3 Nf6 c3 d6 d4 Bb6 Re1 O-O a4"
+],
+[
+"a4",
+93,
+"a4 Nf6 c3 Be7 a5 O-O Re1 d6 h3"
+],
+[
+"Re1",
+89,
+"Re1 Nb6 Bb3 d6 c3 Bg4 h3 Bxf3 Qxf3"
+],
+[
+"a3",
+81,
+"a3 Nb6 Ba2 Be7 b4 d6 Be3 a6 h3"
+],
+[
+"Bg5",
+77,
+"Bg5 Nf6 Nc3 Be7 d4 d6 h3 O-O Re1"
+],
+[
+"Nbd2",
+75,
+"Nbd2 Nf6 c3 d6 b4 Bb6 a4 a6 Bb3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Ne7",
+"fen": "r1bqk2r/ppppnppp/5n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 23,
+"threat": [
+-5,
+"d6 c3 Bb6 Nbd2 O-O"
+],
+"best": [
+[
+"Nxe5",
+179,
+"Nxe5 d5 exd5 Nfxd5 Nc3 O-O Nxd5 Nxd5 d4"
+],
+[
+"d4",
+104,
+"d4 exd4 e5 Ne4 Nbd2 Nxd2 Bxd2 h6 b4"
+],
+[
+"c3",
+86,
+"c3 d6"
+],
+[
+"a4",
+75,
+"a4 d6 c3 a5 d4 exd4 cxd4 Bb4 Bd3"
+],
+[
+"Bg5",
+69,
+"Bg5 Nc6 Nc3 Be7 d4 d6 dxe5 Nxe5 Nxe5"
+],
+[
+"Nc3",
+60,
+"Nc3 d6 Na4 Bb6 d4 Nxe4 Bd3 d5 dxe5"
+],
+[
+"Nbd2",
+39,
+"Nbd2 d6 c3 Bb6 a4 c6 d4 exd4 cxd4"
+],
+[
+"h3",
+37,
+"h3 d6 c3 Bb6 Re1 O-O d4 Ng6 a4"
+],
+[
+"Re1",
+33,
+"Re1 d6 c3 Bb6 d4 Ng6 a4 c6 h3"
+],
+[
+"Bb3",
+32,
+"Bb3 d6 a4 c6 a5 O-O c3 a6 h3"
+],
+[
+"Qe2",
+25,
+"Qe2 d6 c3 Ng6 d4 Bb6 a4 a5 Be3"
+],
+[
+"b4",
+25,
+"b4 Bxb4 Nxe5 d5 exd5 Nfxd5 Bd2 O-O Re1"
+],
+[
+"a3",
+23,
+"a3 d6 Nc3 Ng6 Na4 Bb6 Nxb6 axb6 d4"
+],
+[
+"Qe1",
+15,
+"Qe1 d6 a4 a5 Be3 Bxe3 Qxe3 O-O Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Ng4",
+"fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P1n1/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 21,
+"threat": [
+46,
+"h6 c3 Bb6 a4 d6"
+],
+"best": [
+[
+"Bxf7+",
+111,
+"Bxf7+ Kxf7 Ng5+ Kg8 Qxg4 d6 Qh5 g6 Qd1"
+],
+[
+"Ng5",
+110,
+"Ng5 Nh6 Qh5 O-O Nc3 d6 Na4 Na5 Nxc5"
+],
+[
+"c3",
+84,
+"c3 d6 b4 Bb6 a4 a6 Bg5 Nf6 Nbd2"
+],
+[
+"Nc3",
+80,
+"Nc3 O-O Nd5 Nf6 h3 Be7 Re1 d6 Nxe7+"
+],
+[
+"a4",
+74,
+"a4 d6 Bg5 Nf6 Nc3 Bg4 h3 Bxf3 Qxf3"
+],
+[
+"h3",
+73,
+"h3 Nf6 c3 Bb6 b4 a6 a4 d6 Nbd2"
+],
+[
+"Nbd2",
+72,
+"Nbd2 d6 h3 Nf6 c3 O-O b4 Bb6 a4"
+],
+[
+"a3",
+61,
+"a3 d6 Bg5 Nf6 Nc3 Bg4 h3 Bxf3 Qxf3"
+],
+[
+"Bb3",
+54,
+"Bb3 d6 h3 Nf6 c3 O-O Re1 h6 Nbd2"
+],
+[
+"Bg5",
+53,
+"Bg5 Be7 Bxe7 Qxe7 h3 Nf6 Re1 O-O d4"
+],
+[
+"Bb5",
+45,
+"Bb5 d6 c3 O-O h3 Nf6 Re1 h6 Nbd2"
+],
+[
+"Bd5",
+43,
+"Bd5 d6 c3 Nf6 b4 Bb6 Bb3 h6 a4"
+],
+[
+"Bd2",
+36,
+"Bd2 O-O"
+],
+[
+"b3",
+44,
+"b3 d6 h3 Nf6 c3 a6 d4 Ba7 dxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Ng8",
+"fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 21,
+"threat": [
+47,
+"Nf6 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"d4",
+133,
+"d4 exd4 c3 d6 cxd4 Bb6 h3 h6 Nc3"
+],
+[
+"c3",
+129,
+"c3 d6 d4 exd4 cxd4 Bb6 h3 h6 Nc3"
+],
+[
+"b4",
+111,
+"b4 Bxb4 c3 Bd6 d4 Nf6 Bd5 Nxd5 exd5"
+],
+[
+"Ng5",
+103,
+"Ng5 Nh6 Nc3 O-O Qh5 d6 Na4 Nd4 Nxc5"
+],
+[
+"a4",
+101,
+"a4 Nf6 c3 Be7 a5 O-O Re1 a6 Bb3"
+],
+[
+"a3",
+100,
+"a3 d6 Ng5 Nh6 Nc3 a5 Kh1 O-O f4"
+],
+[
+"Re1",
+88,
+"Re1 Nf6 c3 Be7 d4 d6 h3 O-O a3"
+],
+[
+"Nc3",
+85,
+"Nc3 Nf6 Be3 Be7 d4 d6 h3 O-O Re1"
+],
+[
+"h3",
+85,
+"h3 Nf6 c3 Be7 Re1 d6 d4 O-O Bb3"
+],
+[
+"Be3",
+71,
+"Be3 Bxe3 fxe3 Nh6 d4 d6 h3 O-O Nc3"
+],
+[
+"Nbd2",
+68,
+"Nbd2 d6"
+],
+[
+"Bd2",
+70,
+"Bd2 Nf6 b4 Bxb4 Nxe5 Nxe5 Bxb4 a5 Ba3"
+],
+[
+"Bg5",
+60,
+"Bg5 Be7 Bxe7 Qxe7 Nc3 d6 d4 Nf6 Nd5"
+],
+[
+"Bb3",
+59,
+"Bb3 d6 c3 Nf6 Re1 O-O Nbd2 h6 Nf1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Nh5",
+"fen": "r1bqk2r/pppp1ppp/2n5/2b1p2n/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 22,
+"threat": [
+45,
+"Nf6 c3 d6 b4 Bb6"
+],
+"best": [
+[
+"Ng5",
+371,
+"Ng5 Nf4 Nxf7 Qh4 Bxf4 exf4 Nxh8 d5 exd5"
+],
+[
+"Bxf7+",
+313,
+"Bxf7+ Kxf7 Nxe5+ Nxe5 Qxh5+ Ke6 b4 Bxb4 Qf5+"
+],
+[
+"b4",
+307,
+"b4 d5 Bxd5 Nxb4 Bxf7+ Kxf7 Nxe5+ Kg8 Qxh5"
+],
+[
+"d4",
+291,
+"d4 exd4 Ng5 Nf6 Nxf7 Qe7 Nxh8 Ne5 Be2"
+],
+[
+"c3",
+191,
+"c3 O-O d4 exd4 cxd4 Be7 d5 Nb8 Nd4"
+],
+[
+"Nxe5",
+166,
+"Nxe5 Nxe5 Qxh5 d6 Bg5 Qd7 Bb3 a5 a4"
+],
+[
+"Bd5",
+144,
+"Bd5 Nf6 Bxc6 dxc6 Nxe5 Qe7 Nf3 Bg4 h3"
+],
+[
+"Bb5",
+126,
+"Bb5 Qe7 c3 a6 Bxc6 dxc6 Nxe5 Qxe5 d4"
+],
+[
+"Bb3",
+122,
+"Bb3 Nf6 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Nc3"
+],
+[
+"a3",
+117,
+"a3 Nf6 b4 Be7 b5 Na5 Ba2 d6 Bd2"
+],
+[
+"Be3",
+105,
+"Be3 Bxe3 fxe3 O-O d4 d6 dxe5 Bg4 exd6"
+],
+[
+"a4",
+99,
+"a4 Nf6 c3 Be7 a5 O-O a6 d6 axb7"
+],
+[
+"Nc3",
+89,
+"Nc3 Nf6 Be3 Bxe3 fxe3 Qe7 Nh4 d6 Nf5"
+],
+[
+"h3",
+89,
+"h3 Nf6 c3 Be7 d4 d6 Bd3 a5 Be3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Nxe4",
+"fen": "r1bqk2r/pppp1ppp/2n5/2b1p3/2B1n3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 22,
+"threat": [
+-129,
+"Nf6 Bb5 Nd4 Nxd4 exd4"
+],
+"best": [
+[
+"dxe4",
+406,
+"dxe4 O-O Bg5 Be7 Bxe7 Qxe7 Nc3 Kh8 Nd5"
+],
+[
+"b4",
+104,
+"b4 Nxf2 Qe2 Nh3+ Kh1 d5 Bb3 Nf2+ Rxf2"
+],
+[
+"Bxf7+",
+76,
+"Bxf7+ Kxf7 dxe4 Kg6 Bg5 Be7 Bxe7 Qxe7 Nc3"
+],
+[
+"Bb3",
+0,
+"Bb3 Nf6 Nxe5 Nxe5 d4 Bxd4 Qxd4 d6 Bf4"
+],
+[
+"Bd5",
+-40,
+"Bd5 Nf6 Bxc6 dxc6 Re1 O-O Rxe5 Bd6 Re1"
+],
+[
+"Bb5",
+-41,
+"Bb5 Nxf2 Rxf2 Bxf2+ Kxf2 O-O Kg1 d6 d4"
+],
+[
+"Nxe5",
+-41,
+"Nxe5 Nxe5 dxe4 Qh4 Be2 d6 Nc3 Be6 Nd5"
+],
+[
+"c3",
+-44,
+"c3 Nxf2 Rxf2 Bxf2+ Kxf2 O-O Bb3 d5 Be3"
+],
+[
+"Qe1",
+-47,
+"Qe1 Nf6 d4 Bxd4 Nxd4 Nxd4 Qxe5+ Ne6 Nc3"
+],
+[
+"Qe2",
+-49,
+"Qe2 Nf6 d4 Nxd4 Qxe5+ Qe7 Qxc7 Nxf3+ gxf3"
+],
+[
+"h3",
+-50,
+"h3 Nf6 Re1 O-O Nxe5 Nxe5 Rxe5 d5 Bb3"
+],
+[
+"a4",
+-80,
+"a4 d5 Bb3 Nf6 Nxe5 Nxe5 d4 Ned7 dxc5"
+],
+[
+"Nc3",
+-90,
+"Nc3 Nxc3 bxc3 O-O Bd5 Ne7 Bb3 Ng6 d4"
+],
+[
+"a3",
+-92,
+"a3 Nf6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "O-O",
+"fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w - - 1 6",
+"depth": 23,
+"threat": [
+-14,
+"d5 exd5 Nxd5 h3 Be6"
+],
+"best": [
+[
+"Re1",
+28,
+"Re1 d6 c3 a5 h3 Bb6 Nbd2 Be6 Bb5"
+],
+[
+"Nbd2",
+27,
+"Nbd2 d6 c3 a5 Re1 Bb6 h3 Be6 Bb5"
+],
+[
+"a4",
+24,
+"a4 a5 Be3 Bxe3 fxe3 d6 Nbd2 Ne7 Nh4"
+],
+[
+"c3",
+23,
+"c3 d6 Nbd2 a5 Re1 Bb6 h3 h6 Bb5"
+],
+[
+"h3",
+22,
+"h3 d6 c3 a5 Re1 Bb6 Nbd2 Be6 Bb5"
+],
+[
+"Nc3",
+17,
+"Nc3 h6 h3 a6 Be3 Bxe3 fxe3 d6 Nd5"
+],
+[
+"Bg5",
+16,
+"Bg5 h6 Bh4 g5 Bg3 d6 c3 a5 a4"
+],
+[
+"Be3",
+14,
+"Be3"
+],
+[
+"Bb3",
+13,
+"Bb3 d5 exd5 Nxd5 Nbd2 a5 Ne4 Ba7 Re1"
+],
+[
+"a3",
+5,
+"a3 d6 c3 a5 a4 h6 Re1 Ng4 Re2"
+],
+[
+"Bd2",
+-5,
+"Bd2 d6 a4 a5 Be3 Bxe3 fxe3 Ne7 Qe1"
+],
+[
+"Qe2",
+-16,
+"Qe2 Na5 Nxe5 d5 exd5 Re8 Qd2 Nxc4 Nxc4"
+],
+[
+"Bd5",
+-18,
+"Bd5 Nxd5 exd5 Ne7 Nxe5 Nxd5 c4 d6 Nf3"
+],
+[
+"Kh1",
+-21,
+"Kh1 d5 exd5 Nxd5 a4 Kh8 Nbd2 a6 c3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Qe7",
+"fen": "r1b1k2r/ppppqppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 1 6",
+"depth": 22,
+"threat": [
+10,
+"Na5 Bb3 Nxb3 axb3 d6"
+],
+"best": [
+[
+"Re1",
+54,
+"Re1 Nd4 Nxd4 Bxd4 c3 Bb6 d4 d6 a4"
+],
+[
+"Nc3",
+50,
+"Nc3 Nd4 Nxd4 Bxd4 Kh1 d6 Ne2 Be6 Bb3"
+],
+[
+"c3",
+48,
+"c3 d6 Re1 O-O a4 a5 h3 Bb6 b3"
+],
+[
+"Bg5",
+43,
+"Bg5 h6 Bxf6 Qxf6 Nc3 Ne7 d4 Bxd4 Nxd4"
+],
+[
+"Bb3",
+42,
+"Bb3 d6 c3 h6 Re1 Ng4 Re2 Nf6 d4"
+],
+[
+"Nbd2",
+39,
+"Nbd2 d6 c3 a6 Bb3 Be6 Ba4 b5 Bc2"
+],
+[
+"a4",
+38,
+"a4 d6 c3 a6 b4 Ba7 Re1 Be6 Bxe6"
+],
+[
+"h3",
+37,
+"h3 Na5 Bb3 Nxb3 axb3 O-O Nc3 Bb6 Na4"
+],
+[
+"Bd5",
+27,
+"Bd5 d6 c3 O-O b4 Bb6 Bb3 Bg4 Nbd2"
+],
+[
+"a3",
+26,
+"a3 d6 h3 Nd4 Nbd2 h6 Nxd4 Bxd4 c3"
+],
+[
+"b3",
+25,
+"b3 a6 c3 d6 a4 Ba7 Nbd2 Nh5 b4"
+],
+[
+"Bd2",
+15,
+"Bd2 d6 Nc3 Nd4 Nxd4 Bxd4 a4 a5 Kh1"
+],
+[
+"Kh1",
+13,
+"Kh1 Na5 Bb5 a6 Ba4 b5 Qe1 Bb6 Bd2"
+],
+[
+"Qe2",
+12,
+"Qe2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Rb8",
+"fen": "1rbqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w k - 1 6",
+"depth": 23,
+"threat": [
+14,
+"O-O a4 d6 c3 a5"
+],
+"best": [
+[
+"c3",
+59,
+"c3 b5"
+],
+[
+"a4",
+44,
+"a4 d6 c3 a5 h3 O-O Re1 h6 Nbd2"
+],
+[
+"h3",
+37,
+"h3 d6 a4 Be6 Bxe6 fxe6 a5 O-O c3"
+],
+[
+"Bb3",
+33,
+"Bb3 d6 c3 O-O Re1 b5 Nbd2 Bb6 Nf1"
+],
+[
+"Re1",
+33,
+"Re1 d6 c3 b5 Bb3 O-O Nbd2 Bb6 Nf1"
+],
+[
+"a3",
+32,
+"a3 a5 c3 b5 Bd5 Nxd5 exd5 Ne7 Nxe5"
+],
+[
+"Bg5",
+31,
+"Bg5 h6 Bh4 d6 a4 a5 c3 O-O Nbd2"
+],
+[
+"Nc3",
+28,
+"Nc3 d6 a4 h6 Ne2 O-O c3 Bb6 Ng3"
+],
+[
+"Nbd2",
+28,
+"Nbd2 d6 a4 a6 c3 b5 Ba2 b4 Nc4"
+],
+[
+"Be3",
+16,
+"Be3 Bxe3 fxe3 d6 a4 O-O h3 Ne7 Nc3"
+],
+[
+"Qe2",
+15,
+"Qe2 O-O c3 d6 h3 h6 a4 a5 Rd1"
+],
+[
+"Bb5",
+14,
+"Bb5 Nd4 Nxd4 Bxd4 c3 Bb6 d4 O-O a4"
+],
+[
+"Bd2",
+13,
+"Bd2 d6 Nc3 a6 h3 h6 a4 g5 Nh2"
+],
+[
+"Qe1",
+9,
+"Qe1 d6 a4 a6 Be3 O-O h3 Bxe3 fxe3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Rf8",
+"fen": "r1bqkr2/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w q - 1 6",
+"depth": 20,
+"threat": [
+119,
+"d6 c3 a6 b4 Ba7"
+],
+"best": [
+[
+"c3",
+161,
+"c3 d6 a4 a6 b4 Ba7 Re1 h6 d4"
+],
+[
+"a4",
+147,
+"a4 a6 c3 d6 b4 Ba7 Re1 h6 d4"
+],
+[
+"Re1",
+141,
+"Re1 d6 c3 Ng4 Re2 f5 Bg5 Ne7 d4"
+],
+[
+"Nbd2",
+138,
+"Nbd2 d6 c3 a6 a4 Ba7 b4 g5 b5"
+],
+[
+"Nc3",
+135,
+"Nc3 d6 Nd5 Nd4 Nxd4 Nxd5 exd5 Bxd4 c3"
+],
+[
+"a3",
+123,
+"a3 d6 c3 Be6 Nbd2 a6 b4 Ba7 a4"
+],
+[
+"b3",
+122,
+"b3 d6 c3 Bg4 Nbd2 g5 b4 Bb6 Bb3"
+],
+[
+"Bg5",
+119,
+"Bg5 d6 Nc3 h6 Bxf6 Qxf6 Nd5 Qd8 c3"
+],
+[
+"Qe2",
+116,
+"Qe2 d6 c3 Qe7 a4 a5 Na3 Rh8 Bb5"
+],
+[
+"Kh1",
+114,
+"Kh1 d6 c3 a5 d4 Ba7 Re1 h6 Na3"
+],
+[
+"h3",
+107,
+"h3 d6 c3 h6 Bb5 Bd7 Nbd2 a6 Bxc6"
+],
+[
+"Be3",
+99,
+"Be3 Bxe3 fxe3 d6 Qe1 Ne7 Nc3 Ng6 a4"
+],
+[
+"Bb3",
+105,
+"Bb3 d6 c3 a6 a4 Ba7 Nbd2 Qe7 Ba2"
+],
+[
+"Bb5",
+97,
+"Bb5 Nd4 Nxd4 Bxd4 c3 Bb6 d4 c6 dxe5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "Rg8",
+"fen": "r1bqk1r1/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w q - 1 6",
+"depth": 21,
+"threat": [
+90,
+"d6 c3 a6 b4 Ba7"
+],
+"best": [
+[
+"b4",
+171,
+"b4 Bxb4 c3 Be7 Qb3 Rf8 Ng5 d5 exd5"
+],
+[
+"c3",
+156,
+"c3 d6 b4 Bb6 a4 a6 a5 Ba7 Qb3"
+],
+[
+"a4",
+133,
+"a4 d6 c3 a6 b4 Ba7 Na3 h6 b5"
+],
+[
+"Nc3",
+131,
+"Nc3 d6 Nd5 Nxd5 exd5 Nd4 Nxd4 Bxd4 c3"
+],
+[
+"Ng5",
+123,
+"Ng5 Rf8 c3 d6 b4 Bb6 a4 a5 b5"
+],
+[
+"Re1",
+122,
+"Re1 a6 c3 d6 b4 Ba7 a4 h6 d4"
+],
+[
+"Bb5",
+116,
+"Bb5 d6 c3 Bd7 d4 Bb6 a4 a6 Bxc6"
+],
+[
+"Nbd2",
+108,
+"Nbd2 d6 Bb5 Bd7 c3 a6 Bxc6 Bxc6 d4"
+],
+[
+"Be3",
+107,
+"Be3 Bb6 Nc3 d6 a4 Bxe3 fxe3 Be6 Bd5"
+],
+[
+"Qe2",
+103,
+"Qe2 d6 c3 Bb6 a4 Bg4 h3 Bh5 g4"
+],
+[
+"Kh1",
+102,
+"Kh1 d6 c3 Qe7 Nbd2 a5 Bb5 Bd7 Nc4"
+],
+[
+"a3",
+90,
+"a3 d6 b4 Bb6 b5 Na5 Ba2 Bg4 h3"
+],
+[
+"Bd5",
+87,
+"Bd5 d6 Nbd2 Rh8 Bxc6+ bxc6 c3 Nd7 Re1"
+],
+[
+"Bb3",
+87,
+"Bb3 d6 c3 a6 d4 Ba7 Be3 Ng4 Bg5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "a5",
+"fen": "r1bqk2r/1ppp1ppp/2n2n2/p1b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 23,
+"threat": [
+7,
+"d6 c3"
+],
+"best": [
+[
+"Be3",
+29,
+"Be3 Bxe3 fxe3 O-O Nc3 d6 d4 Bg4 Qd3"
+],
+[
+"Re1",
+26,
+"Re1 d6 c3 O-O h3 h6 Nbd2 Be6 Bb5"
+],
+[
+"Nc3",
+23,
+"Nc3 d6"
+],
+[
+"c3",
+21,
+"c3 d6 Nbd2 O-O h3 h6 Re1 Be6 Bb5"
+],
+[
+"Nbd2",
+24,
+"Nbd2 d6 c3 O-O h3 Be6 Bb5 h6 Re1"
+],
+[
+"a4",
+21,
+"a4 O-O Be3 Bxe3 fxe3 d6 h3 Ne7 Nc3"
+],
+[
+"h3",
+21,
+"h3 d6 Be3 Bxe3 fxe3 O-O Nc3 Be6 Bxe6"
+],
+[
+"Qe2",
+17,
+"Qe2 d6 Be3 Bxe3 fxe3 O-O Nc3 Ne7 Rad1"
+],
+[
+"a3",
+13,
+"a3 d6 Be3 Bxe3 fxe3 O-O Ba2 Ne7 c4"
+],
+[
+"Bg5",
+8,
+"Bg5 d6 h3 Be6 Nbd2 h6 Be3 Bxe3 fxe3"
+],
+[
+"Qe1",
+6,
+"Qe1 O-O a4 Re8 Be3 Bf8 Ng5 Re7 Nc3"
+],
+[
+"Kh1",
+0,
+"Kh1 d6 Nc3 h6 Be3 Bxe3 fxe3 Be6 Nh4"
+],
+[
+"Bd2",
+0,
+"Bd2 d6 a4 Be6 Bxe6 fxe6 c3 d5 Qc2"
+],
+[
+"b3",
+-4,
+"b3 O-O Be3 Qe7 h3 d6 Bxc5 dxc5 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "a6",
+"fen": "r1bqk2r/1ppp1ppp/p1n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 24,
+"threat": [
+12,
+"O-O a4 h6 Be3 d6"
+],
+"best": [
+[
+"Re1",
+30,
+"Re1 d6 a4 O-O c3 Ba7 h3 Re8 b4"
+],
+[
+"c3",
+27,
+"c3 d6 a4 Ba7 h3 O-O Re1 Re8 Nbd2"
+],
+[
+"h3",
+27,
+"h3 d6 c3 Ba7 a4 O-O Re1 Re8 b4"
+],
+[
+"Nbd2",
+26,
+"Nbd2 d6 a4 O-O c3 Ba7 h3 Re8 b4"
+],
+[
+"a4",
+26,
+"a4 d6 c3 Ba7 h3 O-O Re1 Re8 Nbd2"
+],
+[
+"Bb3",
+22,
+"Bb3 d6 c3 h6 Nbd2 O-O h3 Re8 Re1"
+],
+[
+"Be3",
+20,
+"Be3 d6 a4 O-O h3 Rb8 Nc3 Bxe3 fxe3"
+],
+[
+"Nc3",
+19,
+"Nc3"
+],
+[
+"Qe2",
+13,
+"Qe2 O-O a4 d6 h3 Ne7 Be3 Bxe3 fxe3"
+],
+[
+"a3",
+10,
+"a3 d6 c3 h6 Nbd2 Ba7 Bb3 Be6 Re1"
+],
+[
+"Bd2",
+7,
+"Bd2 d6 a4 O-O Be3 h6 Nbd2 b6 c3"
+],
+[
+"Bg5",
+7,
+"Bg5 h6 Be3 d6 a4 O-O Nbd2 b6 c3"
+],
+[
+"Qe1",
+3,
+"Qe1 O-O Be3 d6 a4 Rb8 h3 b6 Nc3"
+],
+[
+"Kh1",
+-2,
+"Kh1 O-O Nc3 h6 Nd5 d6 c3 Ba7 Nxf6+"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "b5",
+"fen": "r1bqk2r/p1pp1ppp/2n2n2/1pb1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 23,
+"threat": [
+-397,
+"bxc4 Nxe5 Nxe5 d4 d5"
+],
+"best": [
+[
+"Bxb5",
+182,
+"Bxb5 Nd4 Nxd4 Bxd4 Nd2 Qe7 Nc4 O-O c3"
+],
+[
+"Bd5",
+80,
+"Bd5 Nxd5 exd5 Ne7 Nxe5 O-O c4 d6 Nf3"
+],
+[
+"Bb3",
+44,
+"Bb3 d6 Nc3 Rb8 Nd5 Nxd5 exd5 Ne7 d4"
+],
+[
+"b4",
+26,
+"b4 bxc4 bxc5 O-O Nc3 cxd3 cxd3 d6 cxd6"
+],
+[
+"d4",
+-83,
+"d4 Nxd4 Nxd4 bxc4 Nf5 O-O Bg5 d6 Nc3"
+],
+[
+"Bxf7+",
+-242,
+"Bxf7+ Kxf7 c3 Bb6 a4 bxa4 Qxa4 Re8 Nbd2"
+],
+[
+"Be3",
+-298,
+"Be3 Bxe3 Bxf7+ Kxf7 fxe3 Rf8 Nxe5+ Nxe5 Qh5+"
+],
+[
+"c3",
+-318,
+"c3 bxc4 d4 exd4 cxd4 Be7 d5 Nb4 Nbd2"
+],
+[
+"Nxe5",
+-321,
+"Nxe5 bxc4 Nxc4 d5 exd5 Nxd5 Re1+ Be6 c3"
+],
+[
+"Nc3",
+-331,
+"Nc3 bxc4 Nxe5 O-O Nf3 cxd3 e5 Ng4 cxd3"
+],
+[
+"Bg5",
+-349,
+"Bg5 bxc4 Nxe5 Nxe5 d4 h6 Bxf6 Qxf6 dxc5"
+],
+[
+"Bh6",
+-362,
+"Bh6 bxc4 Bxg7 Rg8 Bxf6 Qxf6 Nc3 Ne7 dxc4"
+],
+[
+"Nbd2",
+-367,
+"Nbd2 bxc4 Nxc4 d5 exd5 Qxd5 Bg5 Bg4 Ne3"
+],
+[
+"Na3",
+-370,
+"Na3 bxc4 Nxc4 d5 exd5 Qxd5 Bg5 Bg4 Ne3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "b6",
+"fen": "r1bqk2r/p1pp1ppp/1pn2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 21,
+"threat": [
+60,
+"O-O c3 d5 exd5 Nxd5"
+],
+"best": [
+[
+"Bb5",
+109,
+"Bb5 Qe7 c3 a6 Bc4 O-O a4 Rb8 b4"
+],
+[
+"c3",
+94,
+"c3 Be7 d4 Nxe4 dxe5 Nc5 Bd5 Bb7 Be3"
+],
+[
+"Nc3",
+89,
+"Nc3 O-O Nd5 Be7 c3 d6 d4 Bg4 Ba6"
+],
+[
+"h3",
+87,
+"h3 O-O Nc3 h6 Nd5 Bd6 a4 Nxd5 Bxd5"
+],
+[
+"Nbd2",
+84,
+"Nbd2 O-O c3 a6 Bb3 Be7 Re1 Re8 Nf1"
+],
+[
+"Bd5",
+84,
+"Bd5 Nxd5 exd5 Ne7 Nxe5 O-O c4 c6 d4"
+],
+[
+"Re1",
+80,
+"Re1 O-O Nc3 Bb4 Bg5 Bxc3 bxc3 h6 Bh4"
+],
+[
+"a4",
+75,
+"a4 O-O Nc3 Be7 Nd5 d6 b4 Nxd5 Bxd5"
+],
+[
+"a3",
+72,
+"a3 O-O Nc3 h6 Nd5 Be7 b4 d6 Bb2"
+],
+[
+"Bg5",
+66,
+"Bg5 Be7 d4 d6 Nc3 O-O d5 Nb8 h3"
+],
+[
+"Bd2",
+65,
+"Bd2 O-O Nc3 Bb4 Bg5 Be7 d4 d6 d5"
+],
+[
+"Qe2",
+64,
+"Qe2 O-O c3 a5 Rd1 Re8 Bg5 h6 Bh4"
+],
+[
+"Bb3",
+64,
+"Bb3 O-O c3 d5 exd5 Nxd5 Nbd2 Nf6 Ba4"
+],
+[
+"Kh1",
+48,
+"Kh1 O-O Nc3 Bb7 a3 Be7 Ba2 d6 Ng1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "d5",
+"fen": "r1bqk2r/ppp2ppp/2n2n2/2bpp3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 23,
+"threat": [
+-487,
+"dxc4 Be3 Be7 Nc3 cxd3"
+],
+"best": [
+[
+"exd5",
+77,
+"exd5"
+],
+[
+"Bxd5",
+-7,
+"Bxd5 Nxd5 exd5 Qxd5 Be3 Qd6 Nc3 Bb4 Nb5"
+],
+[
+"Bb5",
+-10,
+"Bb5 dxe4 Nxe5 O-O Bxc6 bxc6 dxe4 Nxe4 Qxd8"
+],
+[
+"b4",
+-54,
+"b4 dxc4 bxc5 Bg4 Na3 cxd3 cxd3 O-O h3"
+],
+[
+"Bb3",
+-95,
+"Bb3 dxe4 Ng5 O-O Nxe4 Nxe4 dxe4 Qh4 Nd2"
+],
+[
+"Be3",
+-111,
+"Be3 Bxe3 exd5 Nxd5 Bxd5 Bxf2+ Rxf2 Qxd5 Nc3"
+],
+[
+"d4",
+-123,
+"d4 Nxd4 exd5 Bg4 Nbd2 e4 h3 Nxf3+ Nxf3"
+],
+[
+"Nxe5",
+-320,
+"Nxe5 Nxe5 Bxd5 Nxd5 exd5 Ng6 Re1+ Be7 c4"
+],
+[
+"Nbd2",
+-347,
+"Nbd2 dxc4 Nxc4 Bg4 h3 Bxf3 Qxf3 O-O c3"
+],
+[
+"Na3",
+-360,
+"Na3 dxc4 Nxc4 Bg4 h3 Bxf3 Qxf3 O-O c3"
+],
+[
+"Bf4",
+-374,
+"Bf4 dxc4 Nxe5 Nxe5 Bxe5 cxd3 cxd3 O-O d4"
+],
+[
+"b3",
+-407,
+"b3 dxc4 bxc4 Bg4 Nbd2 Bh5 h3 O-O g4"
+],
+[
+"c3",
+-424,
+"c3 dxc4 b4 Be7 b5 Na5 d4 O-O Nxe5"
+],
+[
+"Nc3",
+-429,
+"Nc3 dxc4 dxc4 Qxd1 Rxd1 Be6 Bg5 Nd7 Nd5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "d6",
+"fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 23,
+"threat": [
+0,
+"Na5 Bb5+ c6 d4 exd4"
+],
+"best": [
+[
+"c3",
+31,
+"c3 O-O Re1 a5 h3 h6 d4 Bb6 Be3"
+],
+[
+"Nc3",
+24,
+"Nc3 a6 Nd5 h6 c3 O-O a4 Nxd5 Bxd5"
+],
+[
+"Nbd2",
+23,
+"Nbd2 Na5 Bd5 Nc6 Re1 O-O Bb3 a5 c3"
+],
+[
+"Bb3",
+21,
+"Bb3 a5 c3 h6 Re1 O-O d4 Bb6 h3"
+],
+[
+"a4",
+21,
+"a4"
+],
+[
+"Re1",
+20,
+"Re1 Nd4 a4 Nxf3+ Qxf3 c6 a5 O-O Be3"
+],
+[
+"h3",
+16,
+"h3 h6"
+],
+[
+"Be3",
+9,
+"Be3 Bxe3 fxe3 O-O Qe1 Ne7 a4 Ng6 a5"
+],
+[
+"Qe2",
+8,
+"Qe2 O-O a4 a5 h3 h6 Be3 Nd4 Nxd4"
+],
+[
+"a3",
+2,
+"a3 O-O c3 Bb6 a4 a5 Nbd2 Ne7 Re1"
+],
+[
+"Bg5",
+0,
+"Bg5 h6 Bxf6 Qxf6 Nc3 a6 Nd5 Qd8 c3"
+],
+[
+"Bd2",
+-3,
+"Bd2 a5 c3 O-O h3 h6 a4 Qe7 Na3"
+],
+[
+"Bb5",
+-12,
+"Bb5 O-O c3 Bb6 a4 a5 Nbd2 Ne7 d4"
+],
+[
+"Kh1",
+-17,
+"Kh1 Na5 Bb3 Nxb3 axb3 c6 Nc3 Bg4 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "g5",
+"fen": "r1bqk2r/pppp1p1p/2n2n2/2b1p1p1/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 22,
+"threat": [
+66,
+"h6 Be3"
+],
+"best": [
+[
+"Nxg5",
+264,
+"Nxg5 Rf8 Kh1 d6 Nc3 h6 Nxf7 Rxf7 Bxf7+"
+],
+[
+"Bxg5",
+236,
+"Bxg5 Be7 d4 d6 d5 Nb8 Nc3 a6 Bd2"
+],
+[
+"d4",
+179,
+"d4 Nxd4 Nxe5 Qe7 Nd3 d6 Nxc5 dxc5 Nc3"
+],
+[
+"b4",
+174,
+"b4 Bxb4 Nxg5 O-O Kh1 d5 exd5 Nxd5 f4"
+],
+[
+"Be3",
+170,
+"Be3 Bxe3 fxe3 h6 Nc3 O-O Nd5 Nxd5 exd5"
+],
+[
+"Bb3",
+142,
+"Bb3 g4 Nxe5 Nxe5 d4 d6 dxc5 dxc5 Qxd8+"
+],
+[
+"Bd5",
+138,
+"Bd5 g4 Nxe5 Nxe5 d4 d6 dxc5 dxc5 Bg5"
+],
+[
+"Bb5",
+126,
+"Bb5 g4 Nxe5 Nxe5 d4 Bd6 dxe5 Bxe5 f4"
+],
+[
+"c3",
+123,
+"c3 g4 Ng5 O-O b4 Bb6 Kh1 h6 Nxf7"
+],
+[
+"a4",
+123,
+"a4 h6 c3 g4 Ne1 a6 Nc2 d5 exd5"
+],
+[
+"Nc3",
+120,
+"Nc3 h6 Nd5 d6 c3 Bg4 b4 Bb6 a4"
+],
+[
+"a3",
+110,
+"a3 g4 Ng5 Rf8 Kh1 h6 Nxf7 Rxf7 Bxf7+"
+],
+[
+"Bd2",
+100,
+"Bd2 g4 Ng5 Rf8 b4 Bd4 c3 Bb6 Kh1"
+],
+[
+"Qe1",
+88,
+"Qe1 h6 Be3 Be7 d4 d6 d5 Nb8 Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "g6",
+"fen": "r1bqk2r/pppp1p1p/2n2np1/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 21,
+"threat": [
+80,
+"d6 c3 a6 d4 Ba7"
+],
+"best": [
+[
+"Nc3",
+139,
+"Nc3 h6 d4 Bxd4 Nxd4 Nxd4 f4 d6 Be3"
+],
+[
+"Re1",
+128,
+"Re1 d6 c3 Bb6 a4 h6 d4 g5 Nbd2"
+],
+[
+"c3",
+128,
+"c3 d6 Re1 a6 a4 Ba7 b4 Be6 Bxe6"
+],
+[
+"a4",
+124,
+"a4 d6 Bh6 Be6 Bxe6 fxe6 c3 a5 d4"
+],
+[
+"Bh6",
+119,
+"Bh6 Bf8 Bxf8 Kxf8 Nc3 Qe7 Qd2 d6 Ng5"
+],
+[
+"d4",
+118,
+"d4 exd4 e5 Nh5 c3 d5 exd6 O-O cxd4"
+],
+[
+"a3",
+112,
+"a3 a6 Bh6 d6 h3 Qe7 c3 Ba7 Nbd2"
+],
+[
+"Nbd2",
+108,
+"Nbd2 d6 c3 a5 Re1 Ba7 a4 Be6 Bb5"
+],
+[
+"h3",
+104,
+"h3 h6 c3 d6 d4 Bb6 a4 a6 Bd5"
+],
+[
+"Bb5",
+100,
+"Bb5 Nd4 Nxd4 Bxd4 c3 Bb6 Qf3 Nh5 Bh6"
+],
+[
+"Be3",
+96,
+"Be3 Bxe3 fxe3 d5 exd5 Nxd5 Qe1 O-O Nc3"
+],
+[
+"Kh1",
+96,
+"Kh1 d6 Nc3 h6 Nd5 Nxd5 exd5 Nd4 c3"
+],
+[
+"Qe2",
+90,
+"Qe2 O-O c3 Re8 Ng5 Rf8 b4 Be7 Nf3"
+],
+[
+"Bd5",
+89,
+"Bd5 d6 c3 Bb6 a4 a5 Bb3 h6 Na3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "h5",
+"fen": "r1bqk2r/pppp1pp1/2n2n2/2b1p2p/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 21,
+"threat": [
+92,
+"a6 c3 Ba7 Bg5 Qe7"
+],
+"best": [
+[
+"a4",
+132,
+"a4 d6 Ng5 O-O h3 a5 Kh1 Qe7 Nc3"
+],
+[
+"Ng5",
+132,
+"Ng5 O-O h3 d5 exd5 Na5 Nc3 Bf5 Re1"
+],
+[
+"h3",
+128,
+"h3 d6 Ng5 O-O a4 g6 Kh1 d5 exd5"
+],
+[
+"c3",
+131,
+"c3 Be7 a4 a6 Ng5 O-O a5 Ng4 Nf3"
+],
+[
+"a3",
+121,
+"a3 d6 Ng5 O-O h3 Nd4 Nd2 Ne6 Ndf3"
+],
+[
+"Nc3",
+119,
+"Nc3 d6 Ng5 O-O h3 Nd4 Nd5 Nxd5 Bxd5"
+],
+[
+"Nbd2",
+114,
+"Nbd2 Nh7 c3 O-O h3 a5 Nh2 g6 Ndf3"
+],
+[
+"Be3",
+100,
+"Be3 Bxe3 fxe3 d6 Ng5 Rf8 Nc3 Qe7 d4"
+],
+[
+"Bg5",
+93,
+"Bg5 Be7 a4 d6 a5 a6 Nc3 Be6 Re1"
+],
+[
+"Bd2",
+93,
+"Bd2 d6 Ng5 O-O h3 a5 Kh1 Nd4 a4"
+],
+[
+"Qe2",
+90,
+"Qe2 d6 c3 Nh7 b4 Bb6 a4 a6 Kh1"
+],
+[
+"Re1",
+81,
+"Re1 Ng4 Rf1 Na5 Bb5 a6 Ba4 b5 Bd2"
+],
+[
+"Bb3",
+78,
+"Bb3 d6 Ng5 O-O c3 Bg4 Qd2 Nh7 Nxh7"
+],
+[
+"Qe1",
+77,
+"Qe1 O-O a4 a5 Bg5 Be7 h3 d6 Nc3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 9,
+"black": "h6",
+"fen": "r1bqk2r/pppp1pp1/2n2n1p/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 w kq - 0 6",
+"depth": 23,
+"threat": [
+5,
+"O-O a4 a5 h3 d6"
+],
+"best": [
+[
+"Nbd2",
+26,
+"Nbd2 O-O c3 d6 Re1 Bb6 b4 Ne7 d4"
+],
+[
+"c3",
+24,
+"c3 d6 Nbd2 O-O b4 Bb6 Re1 Ne7 d4"
+],
+[
+"Re1",
+23,
+"Re1 d6 c3 O-O Nbd2 Bb6 h3 a5 Bb5"
+],
+[
+"Be3",
+17,
+"Be3 Bxe3 fxe3 O-O Bb3 d5 exd5 Nxd5 Qe2"
+],
+[
+"a4",
+21,
+"a4 d6 a5 a6 c3 O-O h3 Be6 Bxe6"
+],
+[
+"Bb3",
+17,
+"Bb3 a5 c3 d6 Re1 Ba7 a4 Be6 Na3"
+],
+[
+"Nc3",
+17,
+"Nc3 O-O a3 a6 h3 d6 Ne2 Be6 Bxe6"
+],
+[
+"a3",
+11,
+"a3 d6 Nc3 a6 Be3 O-O Ba2 Bxe3 fxe3"
+],
+[
+"h3",
+4,
+"h3 d6 Nc3 Na5 Bb3 Nxb3 axb3 a6 Be3"
+],
+[
+"Bb5",
+0,
+"Bb5 Nd4 Ba4 Nxf3+ Qxf3 c6 Bb3 d6 Be3"
+],
+[
+"Bd2",
+-2,
+"Bd2 d6 a4 O-O h3 Be6 Bxe6 fxe6 Be3"
+],
+[
+"Bd5",
+-3,
+"Bd5 d6 Bb3 a5 c3 O-O a4 d5 exd5"
+],
+[
+"Qe2",
+-9,
+"Qe2 O-O Be3 Bb6 Nc3 d6 h3 Be6 Bb3"
+],
+[
+"Qe1",
+-15,
+"Qe1 O-O Be3 Bb4 c3 Be7 Bb5 d5 Bxc6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Ba3",
+"fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/2B1P3/b1PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 20,
+"threat": [
+47,
+"Bc5 b4 Bb6 a4 a6"
+],
+"best": [
+[
+"Nxa3",
+444,
+"Nxa3 Bg4 Re1 Qd7 d4 O-O-O d5 Ne7 Bb5"
+],
+[
+"bxa3",
+420,
+"bxa3 Bg4 Re1 Na5 Nbd2 Qd7 d4 Nxc4 Nxc4"
+],
+[
+"d4",
+409,
+"d4 Bxb2 Bxb2 Nxe4 dxe5 O-O Re1 Bf5 Nbd2"
+],
+[
+"Ng5",
+326,
+"Ng5 Bg4 Qd2 Bc5 b4 Bb6 Nxf7 Qd7 Nxh8"
+],
+[
+"Bb5",
+310,
+"Bb5 Bc5 d4 Bb6 d5 O-O dxc6 Nxe4 Nbd2"
+],
+[
+"Qa4",
+284,
+"Qa4 Bc5 d4 Nxe4 Qc2 Bf5 Bd3 d5 dxc5"
+],
+[
+"Qb3",
+227,
+"Qb3 Bc5 Bxf7+ Kf8 Bd5 a5 d4 Bb6 Nbd2"
+],
+[
+"Nxe5",
+208,
+"Nxe5 Nxe5 Nxa3 Nxc4 Nxc4 d5 Ne3 dxe4 dxe4"
+],
+[
+"Bxf7+",
+186,
+"Bxf7+ Kxf7 Qb3+ Ke8 Nxa3 b6 d4 Qe7 Bg5"
+],
+[
+"Re1",
+79,
+"Re1 Bc5 b4 Bb6 a4 a6 Bg5 h6 Bh4"
+],
+[
+"h3",
+74,
+"h3 Bc5 b4 Bb6 a4 a6 d4 O-O Bg5"
+],
+[
+"Nbd2",
+73,
+"Nbd2 Bc5 b4 Bb6 a4 a6 Bb3 h6 h3"
+],
+[
+"Bb3",
+55,
+"Bb3 Bc5 Re1 Bb6 Nbd2 h6 h3 g5 d4"
+],
+[
+"Qc2",
+46,
+"Qc2 Bc5 b4 Bb6 a4 a6 h3 O-O Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bb4",
+"fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/1bB1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+49,
+"Bc5 b4 Bb6 a4 a6"
+],
+"best": [
+[
+"cxb4",
+449,
+"cxb4 Bg4 Be3 Nxb4 Nbd2 O-O h3 Bh5 a3"
+],
+[
+"a4",
+365,
+"a4 a5 cxb4 axb4 Be3 Na5 Nbd2 h6 d4"
+],
+[
+"Ng5",
+357,
+"Ng5 Bg4 f3 Bc5+ d4 exd4 fxg4 Qe7 Kh1"
+],
+[
+"Qb3",
+232,
+"Qb3 Bc5 Bxf7+ Kf8 Bd5 Qe8 Bxc6 bxc6 d4"
+],
+[
+"Bxf7+",
+189,
+"Bxf7+ Kxf7 Qb3+ Ke8 cxb4 Bg4 b5 Na5 Qd1"
+],
+[
+"Qa4",
+166,
+"Qa4 Ba5 d4 exd4 cxd4 Bd7 Qa3 Bb6 e5"
+],
+[
+"d4",
+165,
+"d4 Ba5 Qa4 exd4 cxd4 Bd7 Qa3 Bb6 e5"
+],
+[
+"Nxe5",
+141,
+"Nxe5 dxe5"
+],
+[
+"h3",
+95,
+"h3 Bc5 d4 Bb6 Re1 O-O a4 a5 Bg5"
+],
+[
+"Re1",
+85,
+"Re1 Ba5 a4 a6 h3 O-O Bg5 h6 Bh4"
+],
+[
+"Bg5",
+83,
+"Bg5 Bc5 b4 Bb6 Nbd2 O-O Bb3 a5 b5"
+],
+[
+"Bb5",
+77,
+"Bb5 Ba5 Bg5 Bb6 Nbd2 O-O a4 Ne7 a5"
+],
+[
+"Nbd2",
+72,
+"Nbd2 Bc5 b4 Bb6 a4 a6 h3 O-O Bb3"
+],
+[
+"Bb3",
+67,
+"Bb3 Bc5 Nbd2 O-O Re1 Be6 Bxe6 fxe6 b4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bb6",
+"fen": "r1bqk2r/ppp2ppp/1bnp1n2/4p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 23,
+"threat": [
+-1,
+"Ne7"
+],
+"best": [
+[
+"Bb3",
+31,
+"Bb3 h6 Nbd2 a6 a4 O-O h3 Be6 Nc4"
+],
+[
+"Na3",
+30,
+"Na3 h6 Bb3 a6 Nc4 Ba7 h3 Be6 Be3"
+],
+[
+"Re1",
+28,
+"Re1 O-O h3 a5 Nbd2 h6 Bb5 Be6 Nc4"
+],
+[
+"Nbd2",
+25,
+"Nbd2 O-O Bb3 Ne7 Nc4 Ng6 Re1 Be6 d4"
+],
+[
+"a4",
+24,
+"a4 a5 Bg5 h6 Bh4 g5 Bg3 Ne7 Nbd2"
+],
+[
+"h3",
+20,
+"h3 h6 a4 O-O b4 a5 b5 Ne7 Nbd2"
+],
+[
+"Bg5",
+18,
+"Bg5 h6 Bh4 g5 Bg3 Ne7 Nbd2 Ng6 a4"
+],
+[
+"b4",
+12,
+"b4 O-O Nbd2 Ne7 Bb3 c6 a4 a5 Nc4"
+],
+[
+"Be3",
+0,
+"Be3 O-O Bb3 Ne7 Bxb6 axb6 Re1 Ng6 Nbd2"
+],
+[
+"a3",
+-1,
+"a3"
+],
+[
+"Kh1",
+-5,
+"Kh1 O-O a4 h6 Nbd2 a5 Bb3 Re8 Nc4"
+],
+[
+"Qc2",
+-7,
+"Qc2 O-O a4 a5 Bb3 Ne7 Nbd2 c6 h3"
+],
+[
+"Qe2",
+-9,
+"Qe2 O-O a4 a5 h3 Kh8 Re1 Bd7 Nbd2"
+],
+[
+"Qe1",
+-14,
+"Qe1 O-O a4 h6 Nbd2 a5 Bb3 Re8 Nc4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bd4",
+"fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/2BbP3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 23,
+"threat": [
+27,
+"Bb6 Re1"
+],
+"best": [
+[
+"cxd4",
+416,
+"cxd4 Bg4 dxe5 Nxe5 Nbd2 O-O h3 Bh5 Re1"
+],
+[
+"Ng5",
+309,
+"Ng5 Bg4 Qd2 O-O cxd4 Nxd4 Nc3 h6 f3"
+],
+[
+"Bxf7+",
+176,
+"Bxf7+ Kxf7 cxd4 Nxd4 Nxd4 exd4 Bg5 Re8 f4"
+],
+[
+"Nxd4",
+156,
+"Nxd4 exd4 Bg5 h6 Bh4 g5 Bg3 Qe7 Bb5"
+],
+[
+"Qb3",
+147,
+"Qb3 Bb6 Bxf7+ Kf8 a4 Na5 Qa2 Qe7 Bd5"
+],
+[
+"Bg5",
+55,
+"Bg5 Bb6 Nbd2 h6 Bh4 g5 Bg3 Bg4 h3"
+],
+[
+"Re1",
+50,
+"Re1 Bb6 Nbd2 h6 Bb3 O-O h3 Re8 Nc4"
+],
+[
+"Bb3",
+50,
+"Bb3 Bb6 Nbd2 O-O Nc4 h6 h3 Re8 Re1"
+],
+[
+"Nbd2",
+49,
+"Nbd2 Bb6 Bb3 O-O Nc4 h6 h3 Re8 Re1"
+],
+[
+"h3",
+46,
+"h3 Bb6 b4 a6 a4 O-O Nbd2 h6 Re1"
+],
+[
+"b4",
+46,
+"b4 Bb6 a4 a6 Bb3 h6 h3 O-O a5"
+],
+[
+"a4",
+44,
+"a4 Bb6 Bg5 O-O Nbd2 a5 Kh1 h6 Bh4"
+],
+[
+"Na3",
+38,
+"Na3 Bb6 Bb3 a6 Nc4 Ba7 a4 Be6 Be3"
+],
+[
+"Nxe5",
+36,
+"Nxe5 dxe5 cxd4 Nxd4 Be3 O-O Nd2 Bg4 f3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bd7",
+"fen": "r2qk2r/pppb1ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+8,
+"a5 Re1 h6 Bb3 Ba7"
+],
+"best": [
+[
+"b4",
+53,
+"b4 Bb6 a4 a6 Nbd2 O-O h3 h6 Re1"
+],
+[
+"h3",
+50,
+"h3 Bb6 Nbd2 O-O Bb3 h6 Nc4 Re8 Re1"
+],
+[
+"Re1",
+42,
+"Re1 a6 d4 Ba7 h3 h6 a4 O-O a5"
+],
+[
+"Nbd2",
+36,
+"Nbd2 a5 Re1 a4 Bb5 O-O Nf1 Ng4 Re2"
+],
+[
+"a4",
+27,
+"a4 a5 Re1 h6 Nbd2 O-O h3 Be6 b3"
+],
+[
+"Bb3",
+27,
+"Bb3 a5 Re1 O-O h3 Re8 Bc2 h6 d4"
+],
+[
+"d4",
+19,
+"d4 Bb6 h3 O-O a4 a5 Re1 Re8 Ng5"
+],
+[
+"a3",
+14,
+"a3 a5 Re1 h6 a4 O-O h3 Be6 Bxe6"
+],
+[
+"Bg5",
+14,
+"Bg5 h6 Bh4 a5 d4 Ba7 Nbd2 exd4 cxd4"
+],
+[
+"b3",
+10,
+"b3 a6 b4 Ba7 a4 O-O Re1 Ne7 Nbd2"
+],
+[
+"Bd2",
+11,
+"Bd2 O-O a4 a5 Na3 h6 Bb3 Bxa3 Rxa3"
+],
+[
+"Qe2",
+2,
+"Qe2 a5 a4 O-O h3 h6 Bb3 Ba7 Be3"
+],
+[
+"Bb5",
+2,
+"Bb5 O-O Ba4 h6 h3 a5 Re1 Re8 Nbd2"
+],
+[
+"Qe1",
+2,
+"Qe1 a5 a4 O-O h3 Ne7 Qd1 Ng6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Be3",
+"fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/2B1P3/2PPbN2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 21,
+"threat": [
+2,
+"Bxc1 Qxc1"
+],
+"best": [
+[
+"Bxe3",
+480,
+"Bxe3 Bg4 Nbd2 Qd7 d4 exd4 cxd4 d5 Bb5"
+],
+[
+"fxe3",
+383,
+"fxe3 Qe7 Bb3 h5 c4 h4 Nc3 h3 g3"
+],
+[
+"Bxf7+",
+152,
+"Bxf7+ Kxf7 Bxe3 h6 c4 Rf8 h3 Kg8 Nc3"
+],
+[
+"Nxe5",
+90,
+"Nxe5 Bxf2+ Rxf2 Nxe5 Bb3 Be6 d4 Bxb3 axb3"
+],
+[
+"Qb3",
+67,
+"Qb3 Bxc1 Bxf7+ Ke7 Rxc1 Rf8 Bd5 Nh5 Nbd2"
+],
+[
+"Ng5",
+49,
+"Ng5 Bxc1 Nxf7 Qe7 Qxc1 Rf8 Ng5 Nh5 Qe3"
+],
+[
+"Nbd2",
+43,
+"Nbd2 Bf4 Re1 O-O Nf1 Bxc1 Rxc1 Ne7 d4"
+],
+[
+"Re1",
+31,
+"Re1 Bxc1 Qxc1 O-O d4 Re8 Nbd2 exd4 cxd4"
+],
+[
+"b4",
+24,
+"b4 Bxc1 Qxc1 O-O Re1 Nh5 Qe3 Be6 Bxe6"
+],
+[
+"a4",
+24,
+"a4 Bxc1 Qxc1 O-O a5 a6 Re1 Be6 Nbd2"
+],
+[
+"Bd2",
+24,
+"Bd2 Bb6 a4 O-O h3 a5 Re1 h6 Na3"
+],
+[
+"d4",
+21,
+"d4 Bxc1 Qxc1 O-O Re1 Re8 Bd3 Bd7 h3"
+],
+[
+"Na3",
+5,
+"Na3 Bxc1"
+],
+[
+"Qe2",
+13,
+"Qe2 Bxc1 Rxc1 Nh5 g3 O-O Nbd2 Nf6 d4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Be6",
+"fen": "r2qk2r/ppp2ppp/2npbn2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 23,
+"threat": [
+-153,
+"Bxc4 dxc4 Nxe4 b4 Bxf2+"
+],
+"best": [
+[
+"Bxe6",
+66,
+"Bxe6 fxe6 b4 Bb6 a4 a6 Qb3 Qd7 Ba3"
+],
+[
+"b3",
+35,
+"b3 Bxc4 bxc4 Bb6 Nbd2 O-O Nb3 h6 Re1"
+],
+[
+"Bb3",
+23,
+"Bb3 a5 Ba4 Ba7 h3 O-O Nbd2 Ne7 d4"
+],
+[
+"Nbd2",
+21,
+"Nbd2 a5 Bb5 O-O Re1 Ba7 Nf1 Ne7 d4"
+],
+[
+"Bb5",
+14,
+"Bb5 Bb6 d4 Bd7 Re1 O-O Bg5 h6 Bh4"
+],
+[
+"b4",
+12,
+"b4 Bxc4 dxc4 Bb6 Nbd2 a6 a4 Qc8 Re1"
+],
+[
+"Qa4",
+12,
+"Qa4 Bxc4 Qxc4 Bb6 b4 O-O Qb3 h6 Nbd2"
+],
+[
+"Qb3",
+10,
+"Qb3 Bxc4 Qxc4 Bb6 b4 O-O Qb3 h6 Nbd2"
+],
+[
+"Nfd2",
+-25,
+"Nfd2 d5"
+],
+[
+"Na3",
+-29,
+"Na3 Bxa3 Bxe6 fxe6 bxa3 O-O Re1 Qe8 Rb1"
+],
+[
+"Re1",
+-32,
+"Re1 Bxc4 dxc4 a5 Nbd2 O-O Nf1 Qe8 b3"
+],
+[
+"Bg5",
+-38,
+"Bg5 Bxc4 dxc4 a5 Ne1 h6 Bxf6 Qxf6 Nd3"
+],
+[
+"Qc2",
+-44,
+"Qc2 Bxc4 dxc4 a5 Nbd2 O-O Re1 Qe8 Nf1"
+],
+[
+"Qe2",
+-47,
+"Qe2 Bxc4 dxc4 a5 Nbd2 O-O Re1 Ng4 Rf1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bf5",
+"fen": "r2qk2r/ppp2ppp/2np1n2/2b1pb2/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+38,
+"Bg6 Nbd2 O-O b4 Bb6"
+],
+"best": [
+[
+"exf5",
+435,
+"exf5 a6 Bb3 Ba7 Be3 Bxe3 fxe3 g5 Qe1"
+],
+[
+"b4",
+399,
+"b4 Bxb4 exf5 Ba5 Bb5 O-O Bxc6 bxc6 Bg5"
+],
+[
+"d4",
+260,
+"d4 Nxe4 dxc5 Nxc5 Ng5 Bg6 f4 exf4 Bxf4"
+],
+[
+"a4",
+213,
+"a4 d5 exd5 Ne7 Nxe5 Nfxd5 Qh5 O-O d4"
+],
+[
+"Qb3",
+176,
+"Qb3 Bg4 Bxf7+ Ke7 Nbd2 Na5 Qc2 Kxf7 b4"
+],
+[
+"Bxf7+",
+170,
+"Bxf7+ Kxf7 Ng5+ Ke7 exf5 Qd7 a4 a6 Qf3"
+],
+[
+"Nxe5",
+126,
+"Nxe5 Nxe5 exf5 Nxc4 dxc4 O-O Bg5 h6 Bh4"
+],
+[
+"Nbd2",
+64,
+"Nbd2 Bd7 b4 Bb6 a4 a6 h3 O-O Bb3"
+],
+[
+"Re1",
+64,
+"Re1 Be6 Bxe6 fxe6 b4 Bb6 a4 a6 Nbd2"
+],
+[
+"Bg5",
+58,
+"Bg5 Bg4 h3 Bh5 Nbd2 h6 Bxf6 Qxf6 Bb5"
+],
+[
+"h3",
+53,
+"h3 Be6 Bxe6 fxe6 b4 Bb6 a4 a6 Nbd2"
+],
+[
+"a3",
+43,
+"a3 Bd7 b4 Bb6 Nbd2 a6 Re1 O-O a4"
+],
+[
+"Na3",
+42,
+"Na3 Bd7 b4 Bb6 Bb3 O-O Nc4 h6 a4"
+],
+[
+"Kh1",
+36,
+"Kh1 Bd7 b4 Bb6 a4 a6 Bg5 h6 Bh4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bg4",
+"fen": "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P1b1/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 21,
+"threat": [
+35,
+"a6 h3"
+],
+"best": [
+[
+"h3",
+60,
+"h3 Bh5 Re1 a5 Nbd2 O-O Nf1 h6 g4"
+],
+[
+"Re1",
+58,
+"Re1 O-O h3 Be6 Bxe6 fxe6 b4 Bb6 a4"
+],
+[
+"Nbd2",
+51,
+"Nbd2 a5 Re1 O-O h3 Be6 Bb5 Nd7 Nf1"
+],
+[
+"b4",
+50,
+"b4 Bb6 Nbd2 Bh5 Re1 Ng4 Re2 Nf6 h3"
+],
+[
+"a4",
+46,
+"a4 a6 b4 Ba7 h3 Be6 Bxe6 fxe6 Ra2"
+],
+[
+"a3",
+40,
+"a3 Bh5 h3 h6 Nbd2 g5 Bb5 Qd7 Qa4"
+],
+[
+"Bb3",
+32,
+"Bb3 Bh5 h3 h6 Be3 Bxe3 fxe3 Nb8 Qe1"
+],
+[
+"Bb5",
+30,
+"Bb5 O-O h3 Bh5 Re1 Ne7 Bg5 Nd7 Nbd2"
+],
+[
+"Qe2",
+22,
+"Qe2 O-O h3 Bd7 Re1 a5 a4 Be6 b3"
+],
+[
+"Kh1",
+21,
+"Kh1 a6"
+],
+[
+"Bg5",
+23,
+"Bg5 h6"
+],
+[
+"Bd2",
+21,
+"Bd2 h6 h3 Bh5 a4 Bb6 g4 Bg6 Nh4"
+],
+[
+"Be3",
+12,
+"Be3 Bxe3 fxe3 Na5 Bb5+ c6 Ba4 O-O h3"
+],
+[
+"b3",
+9,
+"b3 O-O h3 Bxf3 Qxf3 Nd4 Qd1 b5 Bb2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bh3",
+"fen": "r2qk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N1b/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 21,
+"threat": [
+50,
+"Bd7 b4"
+],
+"best": [
+[
+"gxh3",
+359,
+"gxh3 Qd7 Kh1 Qxh3 Ng1 Qd7 Qf3 Na5 Nd2"
+],
+[
+"d4",
+356,
+"d4 Qd7 gxh3 Bb6 dxe5 Nxe4 Qd5 Nc5 b4"
+],
+[
+"b4",
+355,
+"b4 Bxg2 Kxg2 Bb6 Kh1 a5 a4 Ne7 Rg1"
+],
+[
+"a4",
+316,
+"a4 Qd7 gxh3 Qxh3 Ng5 Qh4 Qf3 h6 Nh3"
+],
+[
+"Bxf7+",
+180,
+"Bxf7+ Kxf7 Ng5+ Ke8 Nxh3 d5 Nd2 dxe4 dxe4"
+],
+[
+"Qb3",
+175,
+"Qb3 Bg4 Bxf7+ Ke7 Nbd2 Na5 Qc2 Kxf7 b4"
+],
+[
+"Bg5",
+71,
+"Bg5 Bd7"
+],
+[
+"Nbd2",
+70,
+"Nbd2 Bd7 b4 Bb6 a4 a6 Re1 O-O Bb3"
+],
+[
+"Ng5",
+62,
+"Ng5 Bg4 Bxf7+ Ke7 Qb3 Qd7 Nd2 h6 Ngf3"
+],
+[
+"Re1",
+59,
+"Re1 Be6 Bb5 a6 Bxc6+ bxc6 d4 Bb6 Bg5"
+],
+[
+"Bb3",
+55,
+"Bb3 Bd7 Nbd2 a5 h3 Qb8 a4 h6 Nc4"
+],
+[
+"a3",
+50,
+"a3 Bd7 b4 Bb6 Re1 O-O a4 a6 h3"
+],
+[
+"Na3",
+47,
+"Na3 Bd7 b4 Bb6 Bb3 h6 Nc4 O-O h3"
+],
+[
+"Qc2",
+46,
+"Qc2 Bg4 Nbd2 a6 b4 Ba7 a4 O-O h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Bxf2+",
+"fen": "r1bqk2r/ppp2ppp/2np1n2/4p3/2B1P3/2PP1N2/PP3bPP/RNBQ1RK1 w kq - 0 7",
+"depth": 24,
+"threat": null,
+"best": [
+[
+"Rxf2",
+392,
+"Rxf2 Na5 Bb3 Nxb3 axb3 h6 c4 O-O h3"
+],
+[
+"Kxf2",
+374,
+"Kxf2 Na5 Bb3 Nxb3 axb3 O-O Kg1 c6 Be3"
+],
+[
+"Kh1",
+97,
+"Kh1 Bb6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Kd7",
+"fen": "r1bq3r/pppk1ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 1 7",
+"depth": 21,
+"threat": [
+145,
+"Ke8 b4 Bb6 a4 a6"
+],
+"best": [
+[
+"d4",
+319,
+"d4 Bb6 dxe5 Ng4 Bf4 Ke8 exd6 Qf6 Bg3"
+],
+[
+"a4",
+266,
+"a4 a6 d4 Ba7 dxe5 Ng4 Bf4 Qe7 exd6"
+],
+[
+"Bxf7",
+222,
+"Bxf7 Rf8 Bd5 Ke8 d4 Bb6 Re1 Bg4 Nbd2"
+],
+[
+"b4",
+217,
+"b4 Bb6 a4 a6 Bxf7 Rf8 Ba2 Ke8 a5"
+],
+[
+"Bb5",
+190,
+"Bb5 Bb6 d4 Ke7 a4 a6 Bxc6 bxc6 Nbd2"
+],
+[
+"Nbd2",
+187,
+"Nbd2 Ke8 b4 Bb6 a4 a6 Re1 g5 Ba2"
+],
+[
+"h3",
+183,
+"h3 Ke7 b4 Bb6 a4 a6 d4 h6 Ba3"
+],
+[
+"Re1",
+177,
+"Re1 Ke8 d4 Bb6 h3 a6 a4 h6 Bd5"
+],
+[
+"Kh1",
+171,
+"Kh1 Ke8 b4 Bb6 Ng5 Rf8 a4 a6 f4"
+],
+[
+"Ng5",
+168,
+"Ng5 Qe7 a4 a5 d4 Ba7 Na3 h6 Nxf7"
+],
+[
+"a3",
+145,
+"a3 Ke8 b4 Bb6 a4 a6 Nbd2 h6 Re1"
+],
+[
+"Qb3",
+143,
+"Qb3 Ke7 Nbd2 Na5 Qc2 Nxc4 Nxc4 b5 Na5"
+],
+[
+"Qc2",
+137,
+"Qc2 Ke8 b4 Bb6 Ng5 Rf8 a4 a6 Nd2"
+],
+[
+"b3",
+136,
+"b3 Ke8 b4 Bb6 a4 a6 Re1 h6 Qb3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Ke7",
+"fen": "r1bq3r/ppp1kppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 1 7",
+"depth": 21,
+"threat": [
+75,
+"a6 b4 Ba7 Nbd2 Re8"
+],
+"best": [
+[
+"b4",
+154,
+"b4 Bb6 a4 a6 Nbd2 Re8 Qb3 Be6 Ng5"
+],
+[
+"a4",
+136,
+"a4 a5 Qb3 Qe8 Na3 Bg4 Nh4 Be6 Qxb7"
+],
+[
+"h3",
+129,
+"h3 Bb6 b4 a6 a4 Be6 Nbd2 Re8 Bxe6"
+],
+[
+"d4",
+126,
+"d4 Bb6 a4 a5 Qb3 Bg4 Nbd2 Bh5 Ng5"
+],
+[
+"Kh1",
+126,
+"Kh1 a6 Ng5 Bg4 Qe1 Bh5 f4 h6 Nh3"
+],
+[
+"Nbd2",
+118,
+"Nbd2 a5 a4 h6 Qb3 Qe8 Bb5 Kf8 Re1"
+],
+[
+"Bg5",
+102,
+"Bg5 Bb6 a4 Kf8 b4 a6 Bc1 h6 Nbd2"
+],
+[
+"Re1",
+99,
+"Re1 a6 h3 Ba7 d4 h6 Be3 Re8 Nbd2"
+],
+[
+"b3",
+96,
+"b3 Bb6 b4 Re8 a4 a6 Qb3 Be6 Bxe6"
+],
+[
+"Bd5",
+94,
+"Bd5 Re8 a4 a6 d4 Ba7 Qb3 Kf8 Bxf7"
+],
+[
+"Qc2",
+86,
+"Qc2 a6 a4 Ba7 b4 Re8 Ng5 h6 Nxf7"
+],
+[
+"a3",
+86,
+"a3 a6 b4 Ba7 Nbd2 Re8 Qb3 Be6 Bxe6"
+],
+[
+"Bb5",
+82,
+"Bb5 Bb6 Na3 Re8 Bg5 a6 Ba4 h6 Bxf6+"
+],
+[
+"Qe2",
+77,
+"Qe2 Re8 b4 Bb6 a4 a6 Qa2 Be6 Bxe6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Kf8",
+"fen": "r1bq1k1r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 1 7",
+"depth": 21,
+"threat": [
+100,
+"h6 b4 Bb6 Nbd2 a6"
+],
+"best": [
+[
+"b4",
+218,
+"b4 Bb6 Ng5 d5 exd5 Ne7 a4 a5 d6"
+],
+[
+"a4",
+180,
+"a4 a6 b4 Ba7 Ng5 Bg4 Nxf7 Bxd1 Nxd8"
+],
+[
+"Ng5",
+178,
+"Ng5 Bg4 Nxf7 Bxd1 Nxd8 Be2 Ne6+ Ke7 Nxc7"
+],
+[
+"Nbd2",
+133,
+"Nbd2 h6 b4 Bb6 a4 a6 Bb2 g5 Bb3"
+],
+[
+"d4",
+125,
+"d4 Bb6 dxe5 dxe5 Nbd2 h6 b4 a6 Qb3"
+],
+[
+"b3",
+120,
+"b3 h6 d4 Bb6 dxe5 Nxe4 Qd5 Be6 Qxe4"
+],
+[
+"Re1",
+115,
+"Re1 Bb6 b4 h6 a4 a6 Nbd2 Kg8 Bb2"
+],
+[
+"Qc2",
+109,
+"Qc2 a5 Ng5 Qd7 Nd2 Nd8 d4 Ba7 Ngf3"
+],
+[
+"Kh1",
+108,
+"Kh1 a5 Ng5 Bg4 Qe1 Bh5 f4 h6 Nf3"
+],
+[
+"h3",
+105,
+"h3 h6 Re1 Bb6 d4 Bd7 b4 g5 a4"
+],
+[
+"a3",
+98,
+"a3 h6 b4 Bb6 Nbd2 g5 Bb3 Ne7 Nc4"
+],
+[
+"Bb5",
+89,
+"Bb5 h6 d4 Bb6 Re1 exd4 Bxc6 bxc6 cxd4"
+],
+[
+"Qe1",
+86,
+"Qe1 h6 b4 Bb6 a4 a6 a5 Ba7 Be3"
+],
+[
+"Bb3",
+81,
+"Bb3 a5 Ba4 h6 d4 Ba7 Qd3 Qe7 Re1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Na5",
+"fen": "r1bqk2r/ppp2ppp/3p1n2/n1b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 24,
+"threat": [
+-66,
+"Nxc4 Qa4+ c6 Qxc4 O-O"
+],
+"best": [
+[
+"Bb5+",
+173,
+"Bb5+ c6 Ba4 b5 b4 bxa4 bxc5 Bg4 cxd6"
+],
+[
+"Qa4+",
+159,
+"Qa4+ c6 b4 b5 Bxb5 cxb5 Qxb5+ Bd7 Qxa5"
+],
+[
+"Bxf7+",
+101,
+"Bxf7+ Kxf7 b4 Nc6 bxc5 d5 Re1 h6 exd5"
+],
+[
+"b4",
+68,
+"b4 Nxc4 bxc5 Na5 cxd6 cxd6 c4 O-O Nc3"
+],
+[
+"Bd5",
+45,
+"Bd5 Nc6 Bb3 O-O Re1 Re8 h3 h6 Nbd2"
+],
+[
+"d4",
+38,
+"d4 Nxc4 Qa4+ Qd7 Qxc4 Bb6 a4 a6 dxe5"
+],
+[
+"Nbd2",
+18,
+"Nbd2 Nxc4 Nxc4 b5 Ne3 O-O a4 bxa4 Qxa4"
+],
+[
+"Bb3",
+12,
+"Bb3 Nxb3 axb3 O-O b4 Bb6 Nbd2 Be6 Qe2"
+],
+[
+"Ba6",
+-13,
+"Ba6 bxa6 Qa4+ Nd7 b4 Nb7 bxc5 Nxc5 Qc2"
+],
+[
+"b3",
+-25,
+"b3 Nxc4 bxc4 Bb6 Re1 O-O Nbd2 Be6 h3"
+],
+[
+"Nfd2",
+-33,
+"Nfd2 Nxc4 Nxc4 b5 d4 Be6 Na5 Bb6 Nc6"
+],
+[
+"a4",
+-44,
+"a4 Nxc4 b4 Bb6 a5 a6 axb6 Nxb6 h3"
+],
+[
+"Re1",
+-46,
+"Re1 Nxc4 Qa4+ c6 Qxc4 O-O Qb3 Bb6 h3"
+],
+[
+"Qc2",
+-72,
+"Qc2 Nxc4 b4 Bb6 dxc4 O-O a4 a6 Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nb4",
+"fen": "r1bqk2r/ppp2ppp/3p1n2/2b1p3/1nB1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 21,
+"threat": [
+47,
+"Nc6"
+],
+"best": [
+[
+"cxb4",
+433,
+"cxb4 Bb6 Be3 c6 Nbd2 O-O Bb3 Re8 Nc4"
+],
+[
+"d4",
+391,
+"d4 exd4 cxb4 Bb6 Bg5 a5 e5 dxe5 Nxe5"
+],
+[
+"a4",
+367,
+"a4 Nxd3 Qxd3 a5 Be3 Bxe3 Qxe3 O-O Rd1"
+],
+[
+"Bb5+",
+299,
+"Bb5+ Nc6 d4 Bb6 d5 Nxe4 dxc6 O-O Nbd2"
+],
+[
+"Ng5",
+290,
+"Ng5 Bg4 Qd2 d5 cxb4 dxc4 bxc5 h6 Nh3"
+],
+[
+"Qb3",
+229,
+"Qb3 Nc6 Bxf7+ Kf8 a4 a6 a5 Qe7 Bd5"
+],
+[
+"Qa4+",
+211,
+"Qa4+ Bd7 Qb3 Nc6 Bxf7+ Kf8 a4 a6 Bd5"
+],
+[
+"Bxf7+",
+171,
+"Bxf7+ Kxf7 cxb4 Bb6 a4 a6 Qb3+ Ke7 Nc3"
+],
+[
+"Nxe5",
+140,
+"Nxe5 dxe5 cxb4 Bb6 Nd2 O-O h3 Qe7 Nf3"
+],
+[
+"Re1",
+85,
+"Re1 Nc6 b4 Bb6 a4 a6 Bg5 O-O Nbd2"
+],
+[
+"Bg5",
+74,
+"Bg5 Nc6 b4 Bb6 Nbd2 O-O Bb3 h6 Bh4"
+],
+[
+"Na3",
+68,
+"Na3 Nc6 b4 Bb6 Bb3 h6 Nc4 Be6 a4"
+],
+[
+"Nbd2",
+68,
+"Nbd2 Nc6 b4 Bb6 a4 a6 Re1 O-O h3"
+],
+[
+"h3",
+65,
+"h3 Nc6 b4 Bb6 a4 a6 Re1 O-O Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nb8",
+"fen": "rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 23,
+"threat": [
+44,
+"Bb6 Bg5"
+],
+"best": [
+[
+"d4",
+165,
+"d4"
+],
+[
+"a4",
+135,
+"a4 a5 d4 exd4 cxd4 Bb6 e5 dxe5 Qb3"
+],
+[
+"Ng5",
+101,
+"Ng5 O-O d4 exd4 cxd4 Bb6 e5 dxe5 Nxf7"
+],
+[
+"Re1",
+75,
+"Re1 Bb6 d4 O-O h3 Nbd7 Nbd2 c6 b4"
+],
+[
+"Bg5",
+75,
+"Bg5 Bb6 Nbd2 Nbd7 d4 O-O Bh4 h6 a4"
+],
+[
+"h3",
+73,
+"h3 Bb6 Re1 O-O d4 Nbd7 Nbd2 c6 b4"
+],
+[
+"Nbd2",
+71,
+"Nbd2 Bb6 Re1 O-O h3 h6 b4 c6 d4"
+],
+[
+"b4",
+65,
+"b4 Bb6 a4 a5 h3 axb4 cxb4 O-O a5"
+],
+[
+"Bb3",
+65,
+"Bb3 Nc6 Re1 h6 Nbd2 Bb6 Nf1 O-O h3"
+],
+[
+"a3",
+47,
+"a3 Nc6 b4 Bb6 Nbd2 O-O Re1 a6 Bb2"
+],
+[
+"b3",
+46,
+"b3 O-O d4 exd4 cxd4 Bb6 Nbd2 Bg4 Bb2"
+],
+[
+"Kh1",
+44,
+"Kh1 Bb6 Bg5 h6 Bh4 c6 Nbd2 Bc7 d4"
+],
+[
+"Qc2",
+42,
+"Qc2 Nc6 b4 Bb6 Nbd2 O-O a4 a6 Bb3"
+],
+[
+"Bd2",
+38,
+"Bd2 Nc6 a4 a5 Bg5 h6 Bh4 g5 Bg3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nd4",
+"fen": "r1bqk2r/ppp2ppp/3p1n2/2b1p3/2BnP3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 24,
+"threat": [
+-4,
+"Nxf3+ Qxf3"
+],
+"best": [
+[
+"cxd4",
+413,
+"cxd4 exd4 Nbd2 c6 a4 O-O Ba2 Re8 Re1"
+],
+[
+"Nxd4",
+175,
+"Nxd4 exd4 cxd4 Bb6 e5 dxe5 dxe5 Nd5 Nc3"
+],
+[
+"Bxf7+",
+172,
+"Bxf7+ Kxf7 cxd4 Bxd4 Nxd4 exd4 Bg5 Rf8 f4"
+],
+[
+"Nbd2",
+28,
+"Nbd2 Nxf3+ Nxf3 Bb6 a4 a5 h3 O-O Re1"
+],
+[
+"Nxe5",
+26,
+"Nxe5 dxe5 cxd4 Qxd4 Be3 Qd6 Nd2 O-O Qb3"
+],
+[
+"Ng5",
+21,
+"Ng5 Bg4 Qd2 Ne6 Nxe6 Bxe6 Bxe6 fxe6 Qd1"
+],
+[
+"a4",
+21,
+"a4 Nxf3+ Qxf3 a5 Be3 Bxe3 Qxe3 O-O Nd2"
+],
+[
+"b4",
+20,
+"b4 Nxf3+ Qxf3 Bb6 a4 a5 b5 O-O Bg5"
+],
+[
+"Be3",
+16,
+"Be3 Nxf3+ Qxf3 Bxe3 Qxe3 Ng4 Qd2 O-O f3"
+],
+[
+"Na3",
+13,
+"Na3 Nxf3+ Qxf3 c6 Nc2 O-O d4 Bb6 Bg5"
+],
+[
+"h3",
+10,
+"h3 Nxf3+"
+],
+[
+"Re1",
+6,
+"Re1 Nxf3+ Qxf3 O-O Be3 Bxe3 Qxe3 Re8 a4"
+],
+[
+"a3",
+3,
+"a3 Nxf3+ Qxf3 h6 b4 Bb6 a4 a5 Be3"
+],
+[
+"Kh1",
+0,
+"Kh1 Nxf3 Qxf3 a5 Qg3 Nh5 Qf3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nd5",
+"fen": "r1bqk2r/ppp2ppp/2np4/2bnp3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+43,
+"Nf6 b4 Bb6 a4 a6"
+],
+"best": [
+[
+"exd5",
+465,
+"exd5 Ne7 d4 Bb6 a4 a5 dxe5 O-O Bg5"
+],
+[
+"Bxd5",
+464,
+"Bxd5 Ne7 d4 Bb6 dxe5 Nxd5 exd5 O-O Be3"
+],
+[
+"d4",
+376,
+"d4 Nb6 Bb5 Nd7 dxc5 Nxc5 Nbd2 a6 Be2"
+],
+[
+"a4",
+344,
+"a4 Nb6 Bb5 d5 Nxe5 O-O Nxc6 bxc6 Bxc6"
+],
+[
+"b4",
+321,
+"b4 Ndxb4 Bg5 Qd7 cxb4 Bxb4 Bd2 Bxd2 Qxd2"
+],
+[
+"Ng5",
+299,
+"Ng5 h6 exd5 hxg5 dxc6 d5 d4 exd4 Bb5"
+],
+[
+"Bb5",
+296,
+"Bb5 Nf6 d4 Bb6 d5 O-O dxc6 Nxe4 Nbd2"
+],
+[
+"Qb3",
+241,
+"Qb3 Nf6 Bxf7+ Kf8 a4 Qd7 Bd5 a5 Na3"
+],
+[
+"Nxe5",
+169,
+"Nxe5 dxe5 exd5 Ne7 Qh5 O-O Qxe5 Nf5 Qf4"
+],
+[
+"h3",
+87,
+"h3 Nf6 d4 Bb6 Re1 a5 Be3 O-O Nbd2"
+],
+[
+"Re1",
+84,
+"Re1 Nf6 d4 Bb6 h3 a5 Be3 O-O Nbd2"
+],
+[
+"Bg5",
+84,
+"Bg5 Nf6 b4 Bb6 Nbd2 Ne7 Bb3 Ng6 Nh4"
+],
+[
+"Nbd2",
+72,
+"Nbd2 Nf6 b4 Bb6 a4 a6 h3 O-O Re1"
+],
+[
+"Bb3",
+61,
+"Bb3 Nf6 Re1 O-O h3 h6 Nbd2 Be6 Ba4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nd7",
+"fen": "r1bqk2r/pppn1ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+48,
+"Nf6 b4"
+],
+"best": [
+[
+"Ng5",
+254,
+"Ng5 Qe7 b4 Bb6 Bxf7+ Kf8 Bb3 Nf6 a4"
+],
+[
+"b4",
+213,
+"b4 Bb6 Ng5 Qf6 Bxf7+ Ke7 Bb3 h6 Nf3"
+],
+[
+"a4",
+210,
+"a4 a5 Ng5 Qe7 Bxf7+ Kf8 Bc4 Nf6 Nf3"
+],
+[
+"d4",
+139,
+"d4 exd4 cxd4 Bb6 Nc3 h6 h3 O-O Re1"
+],
+[
+"Bg5",
+83,
+"Bg5 Nf6 b4 Bb6 Nbd2 O-O a4 a6 Re1"
+],
+[
+"Re1",
+73,
+"Re1 Bb6 Bg5 Nf6 a4 a5 Bh4 O-O Nbd2"
+],
+[
+"Nbd2",
+71,
+"Nbd2 O-O b4 Bb6 a4 a6 Bb3 h6 Re1"
+],
+[
+"h3",
+69,
+"h3 h6 b4 Bb6 a4 a6 Re1 O-O Nbd2"
+],
+[
+"Bb3",
+64,
+"Bb3 O-O Re1 h6 Nbd2 a5 h3 Ba7 Bc2"
+],
+[
+"b3",
+52,
+"b3 h6 b4 Bb6 a4 a6 Re1 O-O h3"
+],
+[
+"a3",
+50,
+"a3 Nf6 Re1 O-O h3 h6 b4 Bb6 Nbd2"
+],
+[
+"Qe2",
+46,
+"Qe2 Nf6 b4 Bb6 a4 a6 Re1 O-O h3"
+],
+[
+"Qc2",
+43,
+"Qc2 Nf6"
+],
+[
+"Bb5",
+43,
+"Bb5 a6 Ba4 Ba7 Re1 O-O Bc2 Nf6 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Ne7",
+"fen": "r1bqk2r/ppp1nppp/3p1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+-2,
+"Bb6 Re1 O-O Nbd2 c6"
+],
+"best": [
+[
+"d4",
+83,
+"d4 exd4 cxd4 Bb6 a4 c6 Nc3 O-O Bd3"
+],
+[
+"a4",
+66,
+"a4 c6 d4 Bb6 a5 Bc7 dxe5 Nxe4 Nbd2"
+],
+[
+"Bg5",
+47,
+"Bg5 Bb6 Bxf6 gxf6 Nbd2 Ng6 d4 c6 Re1"
+],
+[
+"Re1",
+39,
+"Re1 O-O d4 Bb6 a4 a5 h3 h6 Bd3"
+],
+[
+"Nbd2",
+39,
+"Nbd2 Bb6 a4 c6 d4 exd4 cxd4 O-O Bd3"
+],
+[
+"Qc2",
+38,
+"Qc2 Bb6 d4 Nc6 Be3 O-O h3 h6 Bb3"
+],
+[
+"h3",
+35,
+"h3 Bb6 Re1 Ng6 d4 O-O Bf1 c6 Nbd2"
+],
+[
+"Qe2",
+27,
+"Qe2 Bb6 d4 Ng6 a4 a5 Be3 c6 dxe5"
+],
+[
+"Bb3",
+22,
+"Bb3 Bb6 Re1 O-O Nbd2 Ng6 Nf1 h6 Ng3"
+],
+[
+"Qa4+",
+21,
+"Qa4+ Bd7 Qc2 b5 Bb3 Bb6 d4 Ng6 a4"
+],
+[
+"b4",
+14,
+"b4 Bb6 Re1 O-O Nbd2 c6 a4 a5 bxa5"
+],
+[
+"Nh4",
+5,
+"Nh4 Bg4 Qe1 Qd7 a4 a5 Be3 Bxe3 Qxe3"
+],
+[
+"Kh1",
+1,
+"Kh1 Ng6"
+],
+[
+"a3",
+0,
+"a3 Bb6 Nbd2 O-O Re1 Ng6 d4 c6 Bd3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Ng4",
+"fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/2B1P1n1/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+46,
+"Nf6 b4 Bb6 a4 a6"
+],
+"best": [
+[
+"b4",
+86,
+"b4 Bb6 a4 a6 Bg5 Nf6 Nbd2 O-O Re1"
+],
+[
+"Bg5",
+84,
+"Bg5"
+],
+[
+"h3",
+71,
+"h3 Nf6 b4 Bb6 a4 a6 Nbd2 O-O Bb3"
+],
+[
+"Nbd2",
+69,
+"Nbd2 a6 h3 Nf6 Re1 O-O Bb3 Be6 Bc2"
+],
+[
+"d4",
+63,
+"d4 Bb6 b4 Nf6 a4 a6 h3 O-O Re1"
+],
+[
+"a4",
+61,
+"a4 a5 Bg5 Nf6 Bh4 h6 Re1 O-O d4"
+],
+[
+"Bb3",
+53,
+"Bb3 O-O h3 Nf6 Re1 h6 Nbd2 Be6 Ba4"
+],
+[
+"a3",
+48,
+"a3 Bb6 b4 Nf6 a4 a6 h3 O-O Re1"
+],
+[
+"Qc2",
+44,
+"Qc2 Bb6 b4 a6 a4 O-O h3 Nf6 Re1"
+],
+[
+"Bd5",
+44,
+"Bd5 O-O d4 Bb6 Bg5 Nf6 Bxc6 bxc6 Nbd2"
+],
+[
+"Bb5",
+42,
+"Bb5 Bb6 a4 a6 Bxc6+ bxc6 d4 O-O Nbd2"
+],
+[
+"b3",
+41,
+"b3 a6 h3 Nf6 a4 Ba7 Re1 h6 b4"
+],
+[
+"Qe2",
+39,
+"Qe2 Nf6 b4 Bb6 a4 a6 Rd1 O-O h3"
+],
+[
+"Bd2",
+30,
+"Bd2 h6 b4 Bb6 a4 a5 b5 Ne7 Bc1"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Ng8",
+"fen": "r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 21,
+"threat": [
+54,
+"Nf6 b4 Bb6 a4 a6"
+],
+"best": [
+[
+"a4",
+140,
+"a4 Bb6 Ng5 Nh6 Kh1 O-O f4 exf4 Bxf4"
+],
+[
+"d4",
+138,
+"d4 exd4 cxd4 Bb6 h3 Nf6 Re1 h6 Nc3"
+],
+[
+"Ng5",
+100,
+"Ng5 Nh6 b4 Bb6 a4 a6 h3 O-O Qh5"
+],
+[
+"b4",
+98,
+"b4 Bb6 a4 a6 a5 Ba7 Qb3 Qe7 d4"
+],
+[
+"h3",
+84,
+"h3 Nf6 d4 Bb6 Re1 h6 dxe5 Nxe5 Nxe5"
+],
+[
+"Re1",
+84,
+"Re1 Bb6 a4 a5 d4 Nf6 h3 h6 dxe5"
+],
+[
+"Bg5",
+83,
+"Bg5 Nf6 b4 Bb6 Nbd2 h6 Bh4 g5 Bg3"
+],
+[
+"Qb3",
+73,
+"Qb3 Qe7 Bb5 Bd7 d4 exd4 Bxc6 bxc6 cxd4"
+],
+[
+"Nbd2",
+67,
+"Nbd2 Nf6 b4 Bb6 Bb3 a6 a4 O-O h3"
+],
+[
+"Bb3",
+60,
+"Bb3 Nf6 Nbd2 h6 Re1 Bb6 Nf1 Be6 Bc2"
+],
+[
+"Bb5",
+54,
+"Bb5 a6 Ba4 Bg4 d4 Bxf3 gxf3 Ba7 dxe5"
+],
+[
+"a3",
+53,
+"a3 Nf6 Re1 Bb6 Nbd2 h6 b4 Ng4 Re2"
+],
+[
+"Kh1",
+49,
+"Kh1 Nf6"
+],
+[
+"b3",
+53,
+"b3 Nf6 b4 Bb6 a4 a6 Re1 h6 Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nh5",
+"fen": "r1bqk2r/ppp2ppp/2np4/2b1p2n/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 21,
+"threat": [
+44,
+"Qf6 d4 Bb6 a4 a5"
+],
+"best": [
+[
+"d4",
+359,
+"d4 exd4 cxd4 Bb6 Ng5 g6 Nxf7 Qf6 Nxh8"
+],
+[
+"Ng5",
+351,
+"Ng5 Nf4 Nxf7 Qh4 Bxf4 exf4 d4 Rf8 dxc5"
+],
+[
+"b4",
+273,
+"b4 Bb6 a4 a6 Ng5 Nf4 Bxf7+ Kf8 Bxf4"
+],
+[
+"a4",
+272,
+"a4 Bb6 Ng5 Nf4 Bxf4 exf4 Bxf7+ Kf8 Ne6+"
+],
+[
+"Bg5",
+87,
+"Bg5 Nf6 b4 Bb6 Nbd2 O-O Bb3 h6 Bh4"
+],
+[
+"h3",
+84,
+"h3 Qf6 d4 Bb6 a4 a6 a5 Ba7 Ng5"
+],
+[
+"Bb5",
+81,
+"Bb5 O-O d4 Bb6 a4 a5 dxe5 dxe5 Nbd2"
+],
+[
+"Na3",
+73,
+"Na3 O-O b4 Bb6 Bb3 Qf6 Nc4 Bg4 a4"
+],
+[
+"Nbd2",
+73,
+"Nbd2 O-O b4 Bb6 Bb3 Qf6 Nc4 Bg4 a4"
+],
+[
+"Re1",
+63,
+"Re1 Qf6 a4 a5 d4 Bb6 d5 Nb8 Bb5+"
+],
+[
+"Bb3",
+59,
+"Bb3 Qf6 d4 Bb6 a4 a5 Nbd2 Ba7 Nxe5"
+],
+[
+"Kh1",
+57,
+"Kh1 Nf6 b4 Bb6 a4 a6 Bg5 h6 Bh4"
+],
+[
+"Bd5",
+47,
+"Bd5 Nf6 b4 Bb6 Bb3 a6 a4 O-O Nbd2"
+],
+[
+"a3",
+46,
+"a3 Nf6 b4 Bb6 Re1 a6 a4 h6 h3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Nxe4",
+"fen": "r1bqk2r/ppp2ppp/2np4/2b1p3/2B1n3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 22,
+"threat": [
+-70,
+"Nxf2"
+],
+"best": [
+[
+"dxe4",
+373,
+"dxe4 O-O b4 Bb6 a4 a5 b5 Nb8 Nbd2"
+],
+[
+"b4",
+35,
+"b4 Nxf2 Qe2 Nh3+ Kh1 Nf2+ Rxf2 Bxf2 Qxf2"
+],
+[
+"Qb3",
+30,
+"Qb3 Nf6 Bxf7+ Kf8 Bc4 Na5 Qa4 Bb6 Nbd2"
+],
+[
+"Qe2",
+14,
+"Qe2 Nf6 d4 Bb6 dxe5 dxe5 Nxe5 O-O Nxc6"
+],
+[
+"Qa4",
+0,
+"Qa4 Nf6 d4 e4 dxc5 exf3 Re1+ Be6 Bxe6"
+],
+[
+"Bb3",
+-14,
+"Bb3 Nxf2 Rxf2 Bxf2+ Kxf2 O-O Kg1 d5 Be3"
+],
+[
+"Bxf7+",
+-25,
+"Bxf7+ Kxf7"
+],
+[
+"h3",
+-28,
+"h3 Nxf2 Rxf2 Bxf2+ Kxf2 d5 Bb3 f6 c4"
+],
+[
+"Qe1",
+-37,
+"Qe1 Nf6 d4 Bb6 dxe5 dxe5 Nxe5 O-O Nxc6"
+],
+[
+"a4",
+-41,
+"a4 Nxf2 Rxf2 Bxf2+ Kxf2 O-O Kg1 h6 Be3"
+],
+[
+"d4",
+-43,
+"d4 d5 Nxe5 Nxe5 Bb3 Bb6 dxe5 Qh4 Qe1"
+],
+[
+"Bb5",
+-54,
+"Bb5 Nxf2 Rxf2 Bxf2+ Kxf2 O-O Kg1 Ne7 Ba4"
+],
+[
+"a3",
+-60,
+"a3 Nxf2 Rxf2 Bxf2+ Kxf2 O-O Kg1 d5 Ba2"
+],
+[
+"Qc2",
+-67,
+"Qc2 Nf6 d4 Bb6 dxe5 Nxe5 Nxe5 dxe5 Bg5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "O-O",
+"fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 1 7",
+"depth": 22,
+"threat": [
+7,
+"Ne7 a4"
+],
+"best": [
+[
+"Re1",
+24,
+"Re1 a5 h3 h6 Nbd2 Be6 Bb5 Nd7 Nf1"
+],
+[
+"h3",
+23,
+"h3 a5 Re1 h6 Nbd2 Be6 Bb5 Nd7 Nf1"
+],
+[
+"Nbd2",
+22,
+"Nbd2 a5 h3 h6 Re1 Be6 Bb5 Bb6 Nc4"
+],
+[
+"Bb3",
+16,
+"Bb3 h6 h3 a5 Re1 Re8 Nbd2 b5 a4"
+],
+[
+"Bg5",
+14,
+"Bg5 a5 Re1 Ba7 Na3 h6 Bh4 g5 Bg3"
+],
+[
+"a4",
+10,
+"a4 a5 Re1 Be6 Bxe6 fxe6 Be3 Bxe3 Rxe3"
+],
+[
+"b4",
+10,
+"b4 Bb6 a4 a5 b5 Ne7 Nbd2 Ng6 Ba3"
+],
+[
+"a3",
+1,
+"a3 Bb6 a4 a5 h3 Ne7 Re1 Ng6 Bb3"
+],
+[
+"Qe2",
+-7,
+"Qe2 a5 a4 Ba7 Be3 Bxe3 fxe3 Ne7 Nbd2"
+],
+[
+"Qc2",
+-8,
+"Qc2 a5 a4 Bg4 Qe2 d5 exd5 Nxd5 h3"
+],
+[
+"Bb5",
+-10,
+"Bb5 Ne7 h3 c6 Ba4 Ng6 Re1 Bb6 Nbd2"
+],
+[
+"Qe1",
+-14,
+"Qe1 Bb6 a4 h6 h3 Re8 Nbd2 Be6 Bxe6"
+],
+[
+"b3",
+-19,
+"b3 a6 a4 Ba7 b4 Ne7 a5 Ng6 Be3"
+],
+[
+"Kh1",
+-22,
+"Kh1 a5 h3 h6 a4 d5 exd5 Nxd5 Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Qd7",
+"fen": "r1b1k2r/pppq1ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+35,
+"a6"
+],
+"best": [
+[
+"d4",
+185,
+"d4 Bb6 Bb5 Nxe4 d5 O-O Be3 Rb8 Bxb6"
+],
+[
+"Re1",
+76,
+"Re1 Bb6 b4 O-O a4 a6 Bg5 Kh8 Bb3"
+],
+[
+"b4",
+74,
+"b4 Bb6 a4 a6 Re1 h6 Nbd2 O-O Bb3"
+],
+[
+"h3",
+72,
+"h3 Bb6 b4 a6 a4 Qd8 Re1 O-O Nbd2"
+],
+[
+"a4",
+67,
+"a4 a6 Re1 Ba7 b4 O-O h3 Ne7 d4"
+],
+[
+"Nbd2",
+65,
+"Nbd2 a6 Re1 Ba7 a4 Qg4 Nf1 Qg6 b4"
+],
+[
+"Bg5",
+65,
+"Bg5 Qg4 Re1 Bb6 a4 a6 d4 O-O Bf1"
+],
+[
+"a3",
+48,
+"a3 a6 Re1 Ba7 Nbd2 Qg4 Nf1 Qg6 Be3"
+],
+[
+"Bb3",
+44,
+"Bb3 Qg4 d4 Bb6 a4 O-O h3 Qh5 Re1"
+],
+[
+"Bb5",
+39,
+"Bb5 a6 Ba4 Ba7 Nbd2 Qg4 Re1 O-O Nf1"
+],
+[
+"b3",
+34,
+"b3 a6 b4 Ba7 Re1 Qe7 a4 O-O Bg5"
+],
+[
+"Qc2",
+32,
+"Qc2 a6 b4 Ba7 a4 O-O h3 h6 Re1"
+],
+[
+"Kh1",
+29,
+"Kh1 h6 b4 Bb6 a4 a6 Nbd2 O-O Bb3"
+],
+[
+"Qe2",
+25,
+"Qe2 a6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Qe7",
+"fen": "r1b1k2r/ppp1qppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 1 7",
+"depth": 22,
+"threat": [
+27,
+"a6 b4"
+],
+"best": [
+[
+"b4",
+42,
+"b4 Bb6"
+],
+[
+"Bb3",
+45,
+"Bb3 h6 Re1 Ng4 Re2 Nf6 Nbd2 Nh7 Bd5"
+],
+[
+"Re1",
+45,
+"Re1 a6"
+],
+[
+"h3",
+40,
+"h3 Bb6 a4 a6 b4 h6 Nbd2 O-O Re1"
+],
+[
+"Nbd2",
+39,
+"Nbd2 a6 Bb3 Be6 Ba4 b5 Bc2 h6 Nb3"
+],
+[
+"a4",
+31,
+"a4 a6 Re1 Ba7 Nbd2 O-O h3 Be6 Bb3"
+],
+[
+"d4",
+30,
+"d4 Bb6 d5 Nb8 Bd3 c6 c4 Na6 Nc3"
+],
+[
+"Bg5",
+24,
+"Bg5 h6 Bh4 g5 Bg3 a6 b4 Ba7 a4"
+],
+[
+"Bb5",
+23,
+"Bb5 a6 Bxc6+ bxc6 Re1 O-O Nbd2 Re8 Nf1"
+],
+[
+"Bd5",
+21,
+"Bd5 a5 Re1 Ba7 d4 h6 Bxc6+ bxc6 Nbd2"
+],
+[
+"b3",
+21,
+"b3 a6 Re1 Ba7 a4 O-O h3 h6 Nbd2"
+],
+[
+"a3",
+21,
+"a3 a6 Nbd2 Ba7 Re1 Be6 b4 O-O h3"
+],
+[
+"Bd2",
+8,
+"Bd2 a5 Na3 Be6 Bb5 O-O Nc2 Na7 Ba4"
+],
+[
+"Qe1",
+6,
+"Qe1 a5 Qd1 h6 Re1 Ng4 Re2 Nf6 a4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Rb8",
+"fen": "1rbqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w k - 1 7",
+"depth": 22,
+"threat": [
+12,
+"b5"
+],
+"best": [
+[
+"b4",
+63,
+"b4 Bb6 Nbd2 O-O a4 a6 h3 h6 Re1"
+],
+[
+"a4",
+37,
+"a4 a5 Re1 h6 Nbd2 O-O Nf1 Be6 b3"
+],
+[
+"Bb3",
+35,
+"Bb3 O-O Nbd2 b5 Re1 Bb6 h3 Na5 Bc2"
+],
+[
+"d4",
+32,
+"d4 Bb6 h3 O-O a4 a5 Bg5 h6 Bh4"
+],
+[
+"Bg5",
+32,
+"Bg5 h6 Bh4 b5 Bb3 g5 Bg3 O-O Nbd2"
+],
+[
+"Re1",
+32,
+"Re1 b5 Bb3 O-O Nbd2 Bb6 h3 Na5 Bc2"
+],
+[
+"h3",
+30,
+"h3 b5 Bb3 O-O Nbd2 Bb6 Re1 Na5 Bc2"
+],
+[
+"Nbd2",
+27,
+"Nbd2 b5 Bb3 a5 d4 Ba7 dxe5 Nxe5 Nxe5"
+],
+[
+"Qe2",
+16,
+"Qe2 O-O h3 h6 a4 a5 Re1 Be6 Bb5"
+],
+[
+"a3",
+15,
+"a3 b5 Bb3 O-O h3 h6 Re1 Bb6 Nbd2"
+],
+[
+"Bb5",
+14,
+"Bb5 O-O Nbd2 a6 Bxc6 bxc6 d4 exd4 cxd4"
+],
+[
+"Qa4",
+0,
+"Qa4 a6"
+],
+[
+"Ng5",
+-3,
+"Ng5 O-O a4 a6 b4 Ba7 Re1 Ne7 Qb3"
+],
+[
+"Kh1",
+-5,
+"Kh1 b5 Bb3 O-O Bg5 h6 Bh4 g5 Bg3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Rf8",
+"fen": "r1bqkr2/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w q - 1 7",
+"depth": 20,
+"threat": [
+125,
+"a6 b4 Ba7 a4 Be6"
+],
+"best": [
+[
+"d4",
+165,
+"d4 Bb6 a4 a6 Re1 Rh8 Nbd2 Bd7 h3"
+],
+[
+"Nbd2",
+152,
+"Nbd2 a6 b4 Ba7 a4 g5 b5 Na5 Ba2"
+],
+[
+"b4",
+144,
+"b4 Bb6 Nbd2 a5 b5 Ne7 d4 Ng6 dxe5"
+],
+[
+"a4",
+143,
+"a4 a6 b4 Ba7 Re1 h6 d4 exd4 cxd4"
+],
+[
+"Qc2",
+141,
+"Qc2 Qe7 Nbd2 a5 Bb5 Bd7 Nc4 Rh8 Re1"
+],
+[
+"Re1",
+140,
+"Re1 Ng4 Re2 f5 Bg5 Ne7 d4 fxe4 Rxe4"
+],
+[
+"a3",
+122,
+"a3 a6 a4 Ba7 b4 h6 Nbd2 Be6 Rb1"
+],
+[
+"b3",
+122,
+"b3 a6 b4 Ba7 a4 h6 Nbd2 Be6 Qc2"
+],
+[
+"Bb5",
+115,
+"Bb5 a6 Bxc6+ bxc6 d4 Bb6 Qa4 Bb7 dxe5"
+],
+[
+"Qe2",
+115,
+"Qe2 Bd7 a4 a5 Na3 h6 Nc2 Qe7 Re1"
+],
+[
+"h3",
+110,
+"h3 h6 d4 Bb6 Nbd2 g5 Bb5 g4 hxg4"
+],
+[
+"Kh1",
+108,
+"Kh1 a5 d4 Ba7 Re1 h6 Na3 g5 Qe2"
+],
+[
+"Bd2",
+100,
+"Bd2 a6 b4 Ba7 a4 h6 Na3 Ne7 Re1"
+],
+[
+"Bb3",
+96,
+"Bb3 a6 Nbd2 Ba7 Nc4 Be6 d4 Bxc4 Bxc4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "Rg8",
+"fen": "r1bqk1r1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w q - 1 7",
+"depth": 20,
+"threat": [
+91,
+"Bb6 a4 Bg4 Nbd2 g5"
+],
+"best": [
+[
+"d4",
+153,
+"d4 Bb6 a4 a6 b4 exd4 a5 Ba7 b5"
+],
+[
+"b4",
+152,
+"b4 Bb6 a4 a6 a5 Ba7 d4 exd4 b5"
+],
+[
+"a4",
+122,
+"a4 a6"
+],
+[
+"Ng5",
+122,
+"Ng5 Rf8 b4 Bb6 a4 a5 b5 Nb8 d4"
+],
+[
+"Re1",
+116,
+"Re1 a6 b4 Ba7 a4 h6 d4 g5 g3"
+],
+[
+"Nbd2",
+115,
+"Nbd2 g5 b4 Bb6 a4 a6 Kh1 g4 Ne1"
+],
+[
+"Qc2",
+108,
+"Qc2 Bb6 a4 a5 Na3 Bg4 Nd2 Nh5 Bd5"
+],
+[
+"Kh1",
+107,
+"Kh1 Bb6 a4 Bg4 Nbd2 Bh5 b4 a5 Qb3"
+],
+[
+"Bb5",
+104,
+"Bb5 Bd7 Nbd2 a6 Bxc6 Bxc6 d4 Ba7 dxe5"
+],
+[
+"Bd5",
+103,
+"Bd5 Nxd5 exd5 Ne7 Re1 Kf8 Nbd2 Nxd5 d4"
+],
+[
+"Qb3",
+99,
+"Qb3 Qd7 a4 Bb6 Na3 g5 Kh1 h6 Qc2"
+],
+[
+"Qe2",
+86,
+"Qe2 Bg4 b4 Bb6 Be3 Bxe3 fxe3 a5 h3"
+],
+[
+"a3",
+84,
+"a3 Bb6 a4 Bg4 Nbd2 g5 d4 a5 Bb5"
+],
+[
+"Bb3",
+83,
+"Bb3 h6 d4 Bb6 a4 g5 dxe5 g4 Nd4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "a5",
+"fen": "r1bqk2r/1pp2ppp/2np1n2/p1b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 22,
+"threat": [
+9,
+"O-O h3"
+],
+"best": [
+[
+"Nbd2",
+33,
+"Nbd2 O-O h3 Be6 Bb5 h6 Re1 Nd7 Nf1"
+],
+[
+"Re1",
+33,
+"Re1 O-O h3 Bb6 Nbd2 Be6 Bb5 Ne7 d4"
+],
+[
+"h3",
+27,
+"h3 O-O Re1 Be6 Bb5 Ba7 d4 Bd7 Ba4"
+],
+[
+"Bb5",
+22,
+"Bb5 O-O h3 Bb6 Nbd2 Ne7 Ba4 Ng6 Re1"
+],
+[
+"Bb3",
+18,
+"Bb3 h6 Re1 O-O h3 Re8 a4 Ba7 Na3"
+],
+[
+"Bg5",
+17,
+"Bg5 h6 Bh4 g5 Bg3 Ba7 Na3 Qe7 Nc2"
+],
+[
+"a3",
+13,
+"a3 O-O h3 Be6 Nbd2 h6 Bb5 Ba7 Re1"
+],
+[
+"a4",
+9,
+"a4 O-O Re1 h6 Nbd2 Be6 h3 Bxc4 Nxc4"
+],
+[
+"b3",
+5,
+"b3 Bg4"
+],
+[
+"d4",
+9,
+"d4 Ba7 Re1 h6 h3 g5 dxe5 Nxe5 Be3"
+],
+[
+"Qe2",
+-3,
+"Qe2 O-O a4 Qe7 Na3 h6 h3 Be6 Bxe6"
+],
+[
+"Bd2",
+-4,
+"Bd2 O-O h3 h6 a4 Bb6 Na3 Ne7 Re1"
+],
+[
+"Na3",
+-10,
+"Na3 O-O Re1 h6 Nc2 a4 Be3 Bxe3 Nxe3"
+],
+[
+"Be3",
+-12,
+"Be3 Bxe3 fxe3 O-O h3 Ne7 Bb3 c6 c4"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "a6",
+"fen": "r1bqk2r/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 23,
+"threat": [
+8,
+"Ba7"
+],
+"best": [
+[
+"a4",
+30,
+"a4 Ba7 b4 O-O Nbd2 h6 h3 Re8 Re1"
+],
+[
+"Nbd2",
+28,
+"Nbd2 Ba7 b4 O-O a4 h6 h3 Re8 Re1"
+],
+[
+"b4",
+27,
+"b4 Ba7 a4 O-O Nbd2 h6 h3 Re8 Re1"
+],
+[
+"h3",
+27,
+"h3 Ba7 a4 O-O Re1 h6 Nbd2 Re8 b4"
+],
+[
+"Re1",
+27,
+"Re1 Ba7 a4 O-O h3 h6 Nbd2 Re8 b4"
+],
+[
+"Bg5",
+24,
+"Bg5 h6 Bh4 Ba7 Nbd2 g5 Bg3 O-O a4"
+],
+[
+"Bb3",
+21,
+"Bb3 h6 Re1 O-O h3 Be6 Ba4 b5 Bc2"
+],
+[
+"a3",
+13,
+"a3 h6 Bb3 O-O h3 Kh8 Be3 Bxe3 fxe3"
+],
+[
+"Qe2",
+7,
+"Qe2 O-O"
+],
+[
+"d4",
+0,
+"d4 Ba7 h3 O-O Re1 Re8 Ng5 Rf8"
+],
+[
+"Qe1",
+-13,
+"Qe1 b5 Bb3 O-O Be3 Bxe3 Qxe3 Na5 Bc2"
+],
+[
+"Bd2",
+-15,
+"Bd2 O-O a4 Ne7 Re1 Ng6 d4 Ba7 Be3"
+],
+[
+"Kh1",
+-16,
+"Kh1 h6 a4 O-O h3 Re8 a5 Ne7 d4"
+],
+[
+"Qc2",
+-17,
+"Qc2 b5 Bb3 h6 a4 Bd7 Qd1 Bb6 Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "b5",
+"fen": "r1bqk2r/p1p2ppp/2np1n2/1pb1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 22,
+"threat": [
+-423,
+"bxc4 d4 Bb6 Re1 O-O"
+],
+"best": [
+[
+"Bxb5",
+241,
+"Bxb5 Bd7 d4 Bb6 Qa4 Nb8 dxe5 dxe5 Nxe5"
+],
+[
+"Bb3",
+38,
+"Bb3 O-O a4 b4 a5 bxc3 bxc3 Rb8 Nbd2"
+],
+[
+"d4",
+12,
+"d4 bxc4 dxc5 O-O Bg5 h6 Bxf6 Qxf6 cxd6"
+],
+[
+"Bd5",
+-23,
+"Bd5 Nxd5 exd5 Ne7 b4 Bb6 a4 bxa4 c4"
+],
+[
+"b4",
+-33,
+"b4 bxc4 bxc5 cxd3 cxd6 O-O Re1 cxd6 Qxd3"
+],
+[
+"Nxe5",
+-213,
+"Nxe5 dxe5 Bxb5 Bd7 Nd2 Ne7 Ba6 O-O b4"
+],
+[
+"Bxf7+",
+-247,
+"Bxf7+ Kxf7 a4 bxa4 Qxa4 Qe8 b4 Bb6 Qb3+"
+],
+[
+"Nd4",
+-303,
+"Nd4 exd4 Bxb5 Bd7 Bg5 h6 Bh4 Ne7 Bxf6"
+],
+[
+"Na3",
+-326,
+"Na3 bxc4 Nxc4 a5 Bg5 h6 Bh4 g5 Bg3"
+],
+[
+"Nbd2",
+-327,
+"Nbd2 bxc4 Nxc4 a5 Bg5 h6 Bh4 g5 Bg3"
+],
+[
+"Re1",
+-347,
+"Re1 bxc4 d4 Bb6 h3 O-O Bg5 Ne7 dxe5"
+],
+[
+"h3",
+-351,
+"h3 bxc4 d4 Bb6 Re1 O-O Bg5 Ne7 dxe5"
+],
+[
+"Bg5",
+-358,
+"Bg5 bxc4 d4 Bb6 Nbd2 h6 Bh4 g5 Bg3"
+],
+[
+"Be3",
+-375,
+"Be3 bxc4 Bxc5 dxc5 Qa4 Qd7 Qxc4 Qd6 Nbd2"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "b6",
+"fen": "r1bqk2r/p1p2ppp/1pnp1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 22,
+"threat": [
+180,
+"Na5 b4 Nxc4 dxc4 Nxe4"
+],
+"best": [
+[
+"b4",
+393,
+"b4 a6 bxc5 dxc5 a4 Bb7 Qe2 Qe7 Bg5"
+],
+[
+"d4",
+383,
+"d4 Qd7 dxc5 Nxe4 b4 O-O Re1 Nf6 cxd6"
+],
+[
+"Bb5",
+340,
+"Bb5 Bd7 Bxc6 Bxc6 b4 Qe7 bxc5 dxc5 c4"
+],
+[
+"Bg5",
+271,
+"Bg5 Ne7 d4 b5 Bxb5+ c6 dxc5 cxb5 cxd6"
+],
+[
+"Bd5",
+254,
+"Bd5 Nxd5 exd5 Ne7 d4 h6 dxc5 bxc5 Ne1"
+],
+[
+"Qe2",
+238,
+"Qe2 b5 Bxb5 Bd7 Ba6 Bb6 a4 Na5 Bg5"
+],
+[
+"Re1",
+233,
+"Re1 b5"
+],
+[
+"a4",
+229,
+"a4 a5 d4 exd4 cxd4 Bb4 e5 dxe5 Bb5"
+],
+[
+"a3",
+222,
+"a3 Ne7 d4 b5 Bxb5+ c6 dxc5 cxb5 Qxd6"
+],
+[
+"Ng5",
+208,
+"Ng5 O-O b4 Nxb4 cxb4 Bd4 Nxf7 Rxf7 Bxf7+"
+],
+[
+"Qc2",
+205,
+"Qc2 a5 d4 exd4 Bb5 Bd7 Bxc6 Bxc6 cxd4"
+],
+[
+"h3",
+197,
+"h3 Na5 Bb5+ c6 Ba4 b5 b4 bxa4 bxc5"
+],
+[
+"Qa4",
+178,
+"Qa4 Bd7 Bb5 Nb8 d4 c6 Be2 exd4 cxd4"
+],
+[
+"b3",
+172,
+"b3 Na5 b4 Nxc4 dxc4 Nxe4 Qd5 Bf5 bxc5"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "d5",
+"fen": "r1bqk2r/ppp2ppp/2n2n2/2bpp3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 23,
+"threat": [
+-430,
+"dxc4 b4 Be7 d4 O-O"
+],
+"best": [
+[
+"exd5",
+201,
+"exd5 Ne7 Nxe5 Nfxd5 Re1 O-O d4 Bd6 Nd2"
+],
+[
+"Bb5",
+-3,
+"Bb5 dxe4 Nxe5 O-O Bxc6 bxc6 d4 Bd6 Nd2"
+],
+[
+"Bxd5",
+-50,
+"Bxd5 Nxd5 exd5 Qxd5 Be3 Bxe3 fxe3 e4 Nd4"
+],
+[
+"Bb3",
+-127,
+"Bb3 dxe4 dxe4 Qxd1 Bxd1 Nxe4 b4 Bb6 a4"
+],
+[
+"Be3",
+-141,
+"Be3 dxc4 Bxc5 Qxd3 Qxd3 cxd3 Nbd2 b6 Be3"
+],
+[
+"d4",
+-154,
+"d4 dxc4 dxc5 Qxd1 Rxd1 Nxe4 Re1 Nxc5 Nxe5"
+],
+[
+"b4",
+-231,
+"b4 dxc4 bxc5 Qxd3 Qxd3 cxd3 Nbd2 Be6 Re1"
+],
+[
+"Na3",
+-302,
+"Na3 dxc4 Nxc4 Bg4 b4 b5 Na3 Be7 Nxb5"
+],
+[
+"Nbd2",
+-310,
+"Nbd2 dxc4 Nxc4 Bg4 b4 b5 Na3 Be7 Nxb5"
+],
+[
+"Nxe5",
+-310,
+"Nxe5 Nxe5 Bb3 d4 h3 dxc3 Nxc3 O-O Bf4"
+],
+[
+"h3",
+-376,
+"h3 dxc4 d4 exd4 cxd4 Nxd4 Nc3 Ne6 Qe2"
+],
+[
+"Bg5",
+-380,
+"Bg5 dxc4 d4 Be7 Re1 h6 Bh4 exd4 cxd4"
+],
+[
+"Qa4",
+-391,
+"Qa4 dxc4 b4 Be7 b5 Nb8 d4 O-O Re1"
+],
+[
+"Re1",
+-405,
+"Re1 dxc4 b4 Be7 b5 Na5 Nxe5 cxd3 Nxd3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "g5",
+"fen": "r1bqk2r/ppp2p1p/2np1n2/2b1p1p1/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 20,
+"threat": [
+50,
+"h6 b4"
+],
+"best": [
+[
+"Bxg5",
+241,
+"Bxg5 Rg8 Bh4 Bb6 Nbd2 Bg4 Kh1 Rg6 h3"
+],
+[
+"d4",
+236,
+"d4 Bb6 Bxg5 Rg8 Bh4 Bg4 d5 Nb8 Nbd2"
+],
+[
+"a4",
+234,
+"a4 a5 Bxg5 Rg8 Bh4 Bg4 Kh1 Qe7 Nbd2"
+],
+[
+"b4",
+225,
+"b4 Bb6 Bxg5 Rg8 Nbd2 Qe7 a4 a5 Bb5"
+],
+[
+"Nxg5",
+176,
+"Nxg5 Bg4 Qe1 Qd7 Be3 Bh5 Bxc5 dxc5 f3"
+],
+[
+"Qb3",
+134,
+"Qb3 h6 Bxf7+ Kf8 a4 Kg7 Be6 Bxe6 Qxe6"
+],
+[
+"Bb5",
+131,
+"Bb5 g4 Ne1 a6 Bxc6+ bxc6 Bg5 Ba7 d4"
+],
+[
+"Nbd2",
+94,
+"Nbd2 h6 b4 Bb6 Bb3 a5 b5 Ne7 d4"
+],
+[
+"Na3",
+77,
+"Na3 g4 Ng5 Rf8 Nxf7 Rxf7 Bxf7+ Kxf7 b4"
+],
+[
+"Bd5",
+73,
+"Bd5 g4 Nfd2 Ne7 d4 Nexd5 exd5 Bb6 dxe5"
+],
+[
+"Qe2",
+70,
+"Qe2 h6 a4 a5 Na3 Bg4 Nc2 Bh5 Ne3"
+],
+[
+"Kh1",
+65,
+"Kh1 h6 b4 Bb6 Nbd2 a5 b5 Ne7 d4"
+],
+[
+"Qc2",
+63,
+"Qc2 h6 b4 Bb6 a4 a6 Bb3 Ba7 Nbd2"
+],
+[
+"a3",
+53,
+"a3 h6"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "g6",
+"fen": "r1bqk2r/ppp2p1p/2np1np1/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 20,
+"threat": [
+93,
+"a6 b4 Bb6 a4 h6"
+],
+"best": [
+[
+"d4",
+139,
+"d4 Bb6 a4 exd4 Bb5 a6 Bxc6+ bxc6 cxd4"
+],
+[
+"b4",
+133,
+"b4 Bb6 a4 a6 Ba2 Be6 Bxe6 fxe6 Nbd2"
+],
+[
+"a4",
+133,
+"a4 a6 Bh6 Ng4 Bg5 f6 Bc1 Ba7 d4"
+],
+[
+"Bh6",
+133,
+"Bh6 Ng4 Bc1 Nf6 d4 Bb6 a4 exd4 Bb5"
+],
+[
+"Re1",
+128,
+"Re1 h6 d4 Bb6 a4 g5 Nbd2 g4 Nh4"
+],
+[
+"h3",
+113,
+"h3 h6 d4 Bb6 a4 a5 Bb5 Bd7 Nbd2"
+],
+[
+"Bb5",
+103,
+"Bb5 Bd7 d4 Bb6 Re1 a6 Ba4 Qe7 Na3"
+],
+[
+"Nbd2",
+101,
+"Nbd2 a5 a4 h6 Bb5 Kf8 Re1 Kg7 b3"
+],
+[
+"Qe2",
+92,
+"Qe2 Qe7 a4 a5 Bh6 Ng4 Bd2 h6 Bb5"
+],
+[
+"Bd5",
+84,
+"Bd5 Bb6 Re1 O-O Bb3 Ng4 Re2 Kh8 h3"
+],
+[
+"Bb3",
+83,
+"Bb3 a6 a4 Ba7 Na3 h6 Nc4 Be6 Re1"
+],
+[
+"Ng5",
+82,
+"Ng5 O-O b4 Bb6 Nf3 Kg7 a4 a6 h3"
+],
+[
+"b3",
+82,
+"b3 a6 b4 Ba7 a4 h6 Nbd2 O-O Re1"
+],
+[
+"a3",
+82,
+"a3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "h5",
+"fen": "r1bqk2r/ppp2pp1/2np1n2/2b1p2p/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 20,
+"threat": [
+110,
+"Qe7 Bg5 a6 Nbd2 Ba7"
+],
+"best": [
+[
+"Ng5",
+154,
+"Ng5 O-O b4 Bb6 a4 a5 b5 Ne7 h3"
+],
+[
+"b4",
+149,
+"b4 Bb6 a4 a5 Ng5 O-O b5 Ne7 h3"
+],
+[
+"Bg5",
+139,
+"Bg5 Be6 Bxe6 fxe6 b4 Bb6 a4 a6 Nbd2"
+],
+[
+"a4",
+127,
+"a4 a5 Ng5 O-O h3 Qe7 Nd2 g6 Ndf3"
+],
+[
+"a3",
+113,
+"a3 Bg4 h3 Qd7 b4 Bb6 a4 a6 Na3"
+],
+[
+"Nbd2",
+110,
+"Nbd2 Nh7 b4 Bb6 a4 a6 Ba2 O-O h3"
+],
+[
+"h3",
+104,
+"h3 Nh7 d4 Bb6 dxe5 g5 exd6 g4 Nd4"
+],
+[
+"Re1",
+100,
+"Re1 Nh7 d4 Bb6 a4 a5 Na3 O-O h3"
+],
+[
+"d4",
+99,
+"d4 Bb6 Qd3 Bg4 Ng5 O-O h3 Bd7 Be3"
+],
+[
+"Kh1",
+94,
+"Kh1 Bg4 a4 a5 Nbd2 Qe7 Qb3 Nd8 d4"
+],
+[
+"b3",
+89,
+"b3 Qe7 Bg5 a6 Nbd2 Ba7 b4 Be6 a4"
+],
+[
+"Bb5",
+86,
+"Bb5 a6 Bxc6+ bxc6 d4 Bb6 Re1 Nd7 Na3"
+],
+[
+"Qe2",
+79,
+"Qe2 Nh7 d4 Bb6 dxe5 dxe5 a4 Qf6 Bd5"
+],
+[
+"Qe1",
+78,
+"Qe1 Nh7 b4 Bb6 a4 a6 a5 Ba7 Be3"
+]
+]
+},
+{
+"op": "O01",
+"ply": 11,
+"black": "h6",
+"fen": "r1bqk2r/ppp2pp1/2np1n1p/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 7",
+"depth": 23,
+"threat": [
+16,
+"O-O h3 Ne7 Re1 Bb6"
+],
+"best": [
+[
+"Re1",
+32,
+"Re1 a6 Nbd2 Ba7 a4 O-O h3 Ne7 b4"
+],
+[
+"Nbd2",
+27,
+"Nbd2 O-O Re1 a6 h3 Ba7 a4 Ne7 b4"
+],
+[
+"b4",
+24,
+"b4 Bb6 Nbd2 Ne7 d4 exd4 cxd4 d5 exd5"
+],
+[
+"h3",
+19,
+"h3 Bb6 b4 g5 a4 a5 Be3 g4 hxg4"
+],
+[
+"Bb3",
+16,
+"Bb3 a5 Re1 O-O h3 Re8 a4 Bb6 Nbd2"
+],
+[
+"a4",
+10,
+"a4 a5 Nbd2 O-O Re1 Be6 h3 Bxc4 Nxc4"
+],
+[
+"a3",
+8,
+"a3 a5 a4 O-O h3 Be6 Bxe6 fxe6 Be3"
+],
+[
+"Qc2",
+4,
+"Qc2 O-O b4 Bb6 Nbd2 a5 b5 Ne7 Re1"
+],
+[
+"Qe2",
+2,
+"Qe2 O-O a4 Bb6 h3 Re8 Re1 a6 Nbd2"
+],
+[
+"Bb5",
+-4,
+"Bb5 O-O h3 a6 Bxc6 bxc6 d4 Bb6 Re1"
+],
+[
+"Bd2",
+-5,
+"Bd2 O-O a4 a6 h3 Ne7 Re1 Ba7 Be3"
+],
+[
+"Qe1",
+-11,
+"Qe1 O-O a4 Bb6 h3 Re8 Nbd2 a6 Qd1"
+],
+[
+"Be3",
+-11,
+"Be3 Bxe3 fxe3 O-O a4 Ne7 Nbd2 Ng6 Qe1"
+],
+[
+"b3",
+-18,
+"b3 O-O Nbd2 a6 b4 Ba7 Bb3 Ne7 h3"
+]
+]
+}
+]

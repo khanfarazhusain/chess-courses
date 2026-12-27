@@ -1,0 +1,50 @@
+name: Opening replies
+# White's best answer to every legal Black move along an opening's main line (app/tools/opening_replies/engine.py).
+# Stockfish 18 in 20 parallel shards. The merged report is the artifact "replies"; build.py makes the app file from it.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['app/tools/opening_replies/engine.py', '.github/workflows/opening-replies.yml']
+permissions:
+  contents: read
+jobs:
+  replies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - name: Stockfish 18
+        run: |
+          curl -sSL --retry 4 -o sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf sf.tar
+      - run: python app/tools/opening_replies/engine.py --engine stockfish/stockfish-ubuntu-x86-64-avx2 --shard ${{ matrix.shard }}/20 --out shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+  merge:
+    needs: replies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: shards, merge-multiple: true }
+      - run: |
+          python - <<'EOF'
+          import glob, json
+          res = [r for f in glob.glob('shards/*.json') for r in json.load(open(f))]
+          res.sort(key=lambda r: (r['op'], r['ply'], r['black']))
+          json.dump(res, open('replies.json', 'w'), indent=0)
+          print(len(res), 'positions')
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replies
+          path: replies.json

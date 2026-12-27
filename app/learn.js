@@ -1014,6 +1014,7 @@ function learnHome() {
       return `<button role="tab" class="${p.n === part ? 'on' : ''}" aria-selected="${p.n === part}" data-part="${p.n}"><b>${esc(p.title)}</b><small>${d}/${ls.length}</small></button>`; }).join('')}</div>`;
     if (section === 'opening') {
       if (window.Trainer) h += Trainer.card(true);
+      if (window.Repertoire) h += Repertoire.card();
       h += openingBar();
       if (openColor !== 'all') h += `<p class="opnote muted small">${openColor === 'white' ? "White's plans and White-to-move tasks come first." : "Black's plans and Black-to-move tasks come first."} Board: ${boardView === 'black' ? 'Black' : 'White'} at bottom.</p>`;
     }
@@ -1252,6 +1253,7 @@ function vLearn() {
   const r = learnRoute;
   const wrapH = inner => `<div class="stack">${inner}</div>`;
   if (r[0] === 'trainer') { Trainer.view(r.slice(1)); return; }
+  if (r[0] === 'repertoire') { Repertoire.view(r.slice(1)); return; }
   if (r[0] === 'adam') { AdamCourse.view(r.slice(1)); return; }
   if (r[0] === 'review') {
     if (!RV) { location.hash = '#learn'; return; }
@@ -1293,6 +1295,7 @@ function renderLearn() { if (tab === 'learn') vLearn(); }
 function learnClick(e) {
   const t = e.target;
   if (learnRoute[0] === 'trainer') return Trainer.click(e);
+  if (learnRoute[0] === 'repertoire') return Repertoire.click(e);
   if (learnRoute[0] === 'adam') return AdamCourse.click(e);
   if (learnRoute[0] === 'review' && reviewClick(t)) return true;
   if (learnRoute[1] === 'study' && ST && studyClick(t)) return true;

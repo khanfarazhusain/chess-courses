@@ -270,7 +270,7 @@
     }
     return out;
   }
-  const boardHTML = (c, side, o) => `<div class="bwrap"><div class="board tap trboard" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="t${o.n}"` : ''}>${squares(c, side === 'b', o)}</div>${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${side} p-${x.toUpperCase()}" data-tr="promo" data-v="${x}" aria-label="${Board.pieceName(side, x)}"></button>`).join('')}</div>` : ''}</div>`;
+  const boardHTML = (c, side, o) => `<div class="bwrap"><div class="board tap ${o.cls || 'trboard'}" role="grid" aria-label="Chess board" ${o.slide && o.last ? `data-mv="${o.last}" data-pos="t${o.n}"` : ''}>${squares(c, side === 'b', o)}</div>${o.promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${side} p-${x.toUpperCase()}" data-tr="promo" data-v="${x}" aria-label="${Board.pieceName(side, x)}"></button>`).join('')}</div>` : ''}</div>`;
 
   /* ---------- pages ---------- */
   function view(r) {
@@ -467,6 +467,7 @@
   const parentOf = U => String(U).replace(/V\d+$/, '');
   window.Trainer = {
     view, click, due: dueAll,
+    boardHTML,                                                // also draws the Opening Repertoire board
     /* the button on an opening's lesson page */
     button: U => (/^[OSG]\d+(V\d+)?$/.test(U) ? `<a class="btn ghost" href="#${START}/${parentOf(U)}">🎯 Master this opening</a>` : ''),
     /* the card on the Learn page: always in the opening phase, elsewhere only when lines are due */
