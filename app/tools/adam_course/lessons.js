@@ -57,13 +57,13 @@ module.exports = [
   { id: 'k4', part: 'calc', t: 'In your head', want: 7, kind: 'calc', depth: 2, blind: true, intro: [['In your head', ['Now the pieces do not move. You see the position before the first move all the time.', 'Say every move to yourself: which square is empty now, which square is taken?', 'Tap from and to on the squares as they are in your head.']]], fit: (p, G) => deep(G, p, 2) },
   // deeper than three moves: only boards whose replies Stockfish 17.1 has checked (deep.json); they pick after all other lessons (rank 1)
   { id: 'k5', part: 'calc', t: 'Think deeper: the method', want: 6, kind: 'calc', depth: 3, rank: 1, intro: [
-    ['Why go deeper', ['Many mistakes cannot be seen one or two moves ahead. The damage comes later.', 'Going deeper is not looking at more moves. It is looking further along very few moves.']],
-    ['Step 1: take only a few moves', ['Choose two or three moves: a check, a capture, a threat or one safe move.', 'Every extra move costs you depth. Leave the rest.']],
-    ['Step 2: one line to the end', ['Take one move. Play his best answer, then your best move, again and again.', 'Do not jump to another move in the middle. Finish this line first.']],
-    ['Step 3: at every turn ask again', ['Can he give check? What can he take? What does he threaten? Then my turn: the same three questions.', 'Checks, captures and threats first: they leave the fewest answers, so you can see far.']],
-    ['Step 4: see the new board', ['After each move say it to yourself: this square is now empty, this piece now stands there.', 'A taken piece is gone. A line may have opened. Do not count the old board.']],
-    ['Step 5: stop only when it is quiet', ['Stop when there is no check, no capture and no big threat left.', 'Then count the pieces and say one word: winning, better, equal, worse or losing.']],
-    ['Step 6: compare and look once more', ['Put the words of your two or three moves side by side. Play the best word.', 'Before you touch the piece, look once more for his surprise on the first move.']]],
+    ['Why go deeper', ['Many mistakes cannot be seen one or two moves ahead. The damage comes later.', 'The method is the one from the Puzzle Lab. Here I only follow each line further.']],
+    ['Step 1: the candidates', ['Targets first. Then every check, capture, threat and a safe move.']],
+    ['Step 2: his best reply', ['For each candidate I find his best answer: check, capture, threat first. Then my move, his answer, and again.']],
+    ['Step 3: until it is quiet', ['I follow checks and captures until nothing more can be taken. I finish one line before the next.', 'After each move I say it: this square is empty now, this piece stands there now.']],
+    ['Step 4: one word', ['Winning, better, equal, worse or losing.']],
+    ['Step 5: the second look', ['Is there a better move, a quiet one too? Most of my time goes here. A rule only chooses between moves that calculate about equal.']],
+    ['Step 6: two quiet moves about equal?', ['Toward the centre, or a piece nearer to his king.']]],
     fit: p => isDeep(p, 3, 3) },
   { id: 'k6', part: 'calc', t: 'Four moves deep', want: 5, kind: 'calc', depth: 4, rank: 1, intro: [
     ['Four moves deep', ['Keep the same six steps. Go move by move and do not hurry.', 'If you lose the picture, go back to the start of the line and walk it again.']]],
