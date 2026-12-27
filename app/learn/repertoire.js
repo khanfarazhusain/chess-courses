@@ -1,27 +1,22 @@
-/* Opening Repertoire: one main line of each opening, and your answer to EVERY legal move of the other side on the way (route learn/repertoire).
-   learn/repertoire/index.json: [[id, title, side, answers]]. learn/repertoire/<ID>.json, made by tools/opening_replies from a Stockfish report:
-     { id, t, side, plan, their, key, line: [san], ask: [the questions to go through], steps: [{ ply, ready, lead, top: [[move, %]], groups: [{ a, h, r, m: [[black, answer, why, also good, eval, plausible, line after the answer, why of each move in it,
-       % of real games or null, opening it leads to or '']] }] }], why: [sentences] }
-   ply is the other side's half-move in the main line. Groups put the moves with the same answer together; the first group is the usual answer.
-   Lesson: read each step and tap any move to see the answer. Drill: the app plays any move, common ones more often, you answer.
+/* Opening Repertoire: one main line, and White's answer to EVERY legal Black move on the way (route learn/repertoire).
+   Pilot: the Italian Game. The data is learn/repertoire/<ID>.json, made by tools/opening_replies/build.py from a Stockfish report:
+     { id, t, line: [san], ask: [the questions to go through], steps: [{ ply, ready, lead, groups: [{ a, h, r, m: [[black, answer, why, also good, eval, plausible, line after the answer, why of each move in it]] }] }], why: [sentences] }
+   ply is Black's half-move in the main line. Groups put the Black moves with the same answer together; the first group is the usual answer.
+   Lesson: read each step and tap any Black move to see the answer. Drill: the app plays any Black move, you answer.
    Saved in the course progress as P.rep['O01'] = { r: { step: 1 when read }, m: { 'step:black move': times right in a row (2 = known, 0 = missed) } } */
 (() => {
   const START = 'learn/repertoire', KNOWN = 2, ROUND = 10;
+  const LIST = [['O01', 'Italian Game', 'You play White. An answer to every Black move of the main line.']];
   const DATA = {};
-  let LIST = null, query = '';
   let loading = '', failed = false, serial = 0;
   let L = null;                                               // lesson page: { id, k, pick, c, last }
   let D = null;                                               // drill: { route, id, queue, q, c, last, sel, bad, say, over, fix, right, missed }
   let drag = null;
 
-  const loadList = () => fetch('learn/repertoire/index.json').then(r => { if (!r.ok) throw new Error('index'); return r.json(); }).then(j => { LIST = j; });
-  const sideName = s => (s === 'w' ? 'White' : 'Black');
-  const other = s => (s === 'w' ? 'Black' : 'White');
-  const titleOf = id => { const x = LIST.find(y => y[0] === id); return x ? x[1] : ''; };
   const load = id => fetch(`learn/repertoire/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { DATA[id] = d; });
   const saved = id => (P.rep && P.rep[id]) || { r: {}, m: {} };
   const state = id => { P.rep = P.rep || {}; return (P.rep[id] = P.rep[id] || { r: {}, m: {} }); };
-  const movesOf = s => s.groups.flatMap(g => g.m.map(m => ({ g, b: m[0], a: m[1], why: m[2] || g.r, ok: m[3], ev: m[4], w: m[5], line: m[6] ? m[6].split(' ') : [], y: m[7] || [], pc: m[8], to: m[9] || '' })));
+  const movesOf = s => s.groups.flatMap(g => g.m.map(m => ({ g, b: m[0], a: m[1], why: m[2] || g.r, ok: m[3], ev: m[4], w: m[5], line: m[6] ? m[6].split(' ') : [], y: m[7] || [] })));
   const total = d => d.steps.reduce((n, s) => n + movesOf(s).length, 0);
   const known = (id, k) => Object.keys(saved(id).m).filter(x => saved(id).m[x] >= KNOWN && (k === undefined || x.startsWith(k + ':'))).length;
   const page = (title, back, inner, cls = '') => `<div class="stack trn rep ${cls}"><div class="phead"><a class="btn back ghost" href="#${back}">‹ Back</a><h2>${esc(title)}</h2></div>${inner}</div>`;
@@ -29,13 +24,12 @@
   const redraw = () => { if (tab === 'learn' && learnRoute[0] === 'repertoire') view(learnRoute.slice(1)); };
   const chessAt = (d, ply) => { const c = new Chess(); let m = null; for (let i = 0; i < ply; i++) m = c.move(d.line[i]); return { c, last: m ? m.from + m.to : '' }; };
   const no = (ply, san) => `${Math.floor(ply / 2) + 1}${ply % 2 ? '...' : '.'}${san}`;
-  const after = (d, s) => (s.ply ? `After ${no(s.ply - 1, d.line[s.ply - 1])}` : 'The first move');
-  /* the size of your advantage in words */
-  const words = ev => (ev == null ? '' : ev >= 300 ? 'You are winning.' : ev >= 150 ? 'You are much better.' : ev >= 70 ? 'You are better.' : ev >= 30 ? 'You are a little better.' : ev > -60 ? 'About equal.' : ev > -150 ? 'You are a little worse.' : 'You are worse. Be careful.');
-  const board = (c, d, o) => Trainer.boardHTML(c, d.side, Object.assign({ cls: 'rpboard' }, o));
+  /* the size of White's advantage in words */
+  const words = ev => (ev >= 300 ? 'White is winning' : ev >= 150 ? 'White is much better' : ev >= 70 ? 'White is better' : ev >= 30 ? 'White is a little better' : 'About equal');
+  const board = (c, o) => Trainer.boardHTML(c, 'w', Object.assign({ cls: 'rpboard' }, o));
 
   /* how the game can go on after the answer: X is the lesson or the drill, X.at counts the moves shown after the answer */
-  const OTHER = 'If something else comes, ask the questions again. Nothing special? Bring out a new piece, castle, keep your centre pawns.';
+  const OTHER = 'If Black plays something else, ask the 4 questions again. Nothing special? Bring out a new piece, castle, keep your centre pawns.';
   function lineHTML(X, d, s, q) {
     const at = X.at || 0, ply = i => s.ply + 2 + i;
     if (!q.line.length) return '';
@@ -55,42 +49,33 @@
   function view(r) {
     const [id, what, k] = r;
     if (failed) { failed = false; main.innerHTML = page('Opening Repertoire', 'learn', emptyCard('📡', 'Not loaded', 'Open it once with internet so it can be saved on this device.')); return; }
-    if (!LIST || (LIST.some(x => x[0] === id) && !DATA[id])) {
-      main.innerHTML = page('Opening Repertoire', LIST ? START : 'learn', '<p class="muted center">Loading…</p>');
-      const h = LIST ? id : 'index'; if (loading !== h) { loading = h; (LIST ? load(id) : loadList()).catch(() => { failed = true; }).then(() => { loading = ''; redraw(); }); }
+    if (!LIST.some(x => x[0] === id)) { hub(); return; }
+    if (!DATA[id]) {
+      main.innerHTML = page('Opening Repertoire', START, '<p class="muted center">Loading…</p>');
+      if (loading !== id) { loading = id; load(id).catch(() => { failed = true; }).then(() => { loading = ''; redraw(); }); }
       return;
     }
-    if (!LIST.some(x => x[0] === id)) { hub(); return; }
     const step = /^\d+$/.test(k || '') && DATA[id].steps[+k] ? +k : -1;
     if (what === 'read' && step >= 0) lesson(id, step);
     else if (what === 'drill') drill(id, step);
     else { L = D = null; opening(id); }
   }
   function hub() {
-    L = D = null; const mine = LIST.filter(x => P.rep && P.rep[x[0]] && (known(x[0]) || Object.keys(saved(x[0]).r).length));
-    main.innerHTML = page('Opening Repertoire', 'learn', `<section class="card tintro"><b>An answer to every move</b><p>Learn one main line. Then, at every step, learn what to play against each move the other side can make.</p></section>
-      ${mine.length ? `<section class="tsec"><h3 class="tgh">My openings</h3>${mine.map(([id, t, s, n]) => `<a class="card trow" href="#${START}/${id}"><span class="tpc">${s === 'w' ? '♔' : '♚'}</span><span class="tn"><b>${esc(t)}</b><small>${sideName(s)} · ${known(id)} / ${n} answers known</small>${bar(known(id), n)}</span><span class="tst">›</span></a>`).join('')}</section>` : ''}
-      <section class="tsec"><input class="linput" id="rpq" type="search" placeholder="Search ${LIST.length} openings…" aria-label="Search openings" autocomplete="off" spellcheck="false" value="${esc(query)}"><div id="rplist">${listHTML()}</div></section>`, 'thub');
-    document.getElementById('rpq').addEventListener('input', e => { query = e.target.value; document.getElementById('rplist').innerHTML = listHTML(); });
+    L = D = null;
+    main.innerHTML = page('Opening Repertoire', 'learn', `<section class="card tintro"><b>An answer to every move</b><p>Learn one main line. Then, at every step, learn what to play against each move Black can make.</p></section>
+      ${LIST.map(([id, t, s]) => `<a class="card trow" href="#${START}/${id}"><span class="tpc">♔</span><span class="tn"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="tst">›</span></a>`).join('')}`, 'thub');
   }
-  function listHTML() {
-    const q = query.trim().toLowerCase(), hit = LIST.filter(x => !q || x[1].toLowerCase().includes(q) || x[0].toLowerCase() === q);
-    return [['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']].map(([g, t]) => [t, hit.filter(x => x[0][0] === g)]).filter(x => x[1].length)
-      .map(([t, l]) => `<h3 class="tgh">${t}</h3><div class="tgrid">${l.map(x => `<a class="tcell" href="#${START}/${x[0]}"><b>${esc(x[1])}</b><small>You play ${sideName(x[2])} · ${x[3]} answers</small></a>`).join('')}</div>`).join('') || '<p class="center">No opening with this name.</p>';
-  }
-  const planHTML = d => `<section class="card repg"><p class="rept"><b>After the opening: your plan</b></p><p class="repl">${esc(d.plan)}</p><p class="rept"><b>Their plan</b></p><p class="repl">${esc(d.their)}</p><p class="rept"><b>Watch</b></p><p class="repl">${esc(d.key)}</p>
-    <div class="tnav"><a class="btn ghost" href="#learn/${d.id}">Open the lesson</a><a class="btn ghost" href="#${'learn/trainer'}/${d.id}/${d.side}">All lines (Trainer)</a></div></section>`;
   function opening(id) {
     const d = DATA[id], all = total(d), n = known(id), T = saved(id);
     const next = d.steps.findIndex((s, i) => !T.r[i]);
-    main.innerHTML = page(d.t, START, `<section class="card thead"><p class="tline"><b>${n} / ${all} answers known</b><span>You play ${sideName(d.side)}</span></p>${bar(n, all)}
+    main.innerHTML = page(d.t, START, `<section class="card thead"><p class="tline"><b>${n} / ${all} answers known</b><span>You play White</span></p>${bar(n, all)}
         <p class="repr">Main line: ${d.line.map((s, i) => (i % 2 ? '' : `${i / 2 + 1}.`) + esc(s)).join(' ')}</p></section>
-      <section class="card repask"><b>Ask these after every move of ${other(d.side)}</b><ol>${d.ask.map(([q, a]) => `<li><b>${esc(q)}</b> ${esc(a)}</li>`).join('')}</ol></section>
+      <section class="card repask"><b>Ask these after every Black move</b><ol>${d.ask.map(([q, a]) => `<li><b>${esc(q)}</b> ${esc(a)}</li>`).join('')}</ol></section>
       <a class="btn main wide" href="#${START}/${id}/${next < 0 ? 'drill' : 'read/' + next}">${next < 0 ? '🎯 Drill all steps' : next ? 'Continue the lesson' : 'Start the lesson'}</a>
       ${next < 0 ? '' : `<a class="btn ghost wide" href="#${START}/${id}/drill">🎯 Drill all steps</a>`}
       <h3 class="tgh">The steps</h3>
       <section class="tsteps">${d.steps.map((s, i) => { const m = movesOf(s).length, kn = known(id, i);
-      return `<div class="tstep ${kn === m ? 'done' : i === next ? 'now' : ''}"><span class="tic">${kn === m ? '✓' : i + 1}</span><a class="tn" href="#${START}/${id}/read/${i}"><b>${esc(after(d, s))}</b><small>${esc(s.lead)}</small><small>${kn} / ${m} answers known</small></a><a class="tgo" href="#${START}/${id}/drill/${i}">Drill</a></div>`; }).join('')}</section>${planHTML(d)}`, 'topen');
+      return `<div class="tstep ${kn === m ? 'done' : i === next ? 'now' : ''}"><span class="tic">${kn === m ? '✓' : i + 1}</span><a class="tn" href="#${START}/${id}/read/${i}"><b>After ${esc(no(s.ply - 1, d.line[s.ply - 1]))}</b><small>${esc(s.lead)}</small><small>${kn} / ${m} answers known</small></a><a class="tgo" href="#${START}/${id}/drill/${i}">Drill</a></div>`; }).join('')}</section>`, 'topen');
   }
 
   /* the lesson: the usual answer first, then the exceptions; tap a Black move to see it on the board */
@@ -98,12 +83,12 @@
     const d = DATA[id], s = d.steps[k]; D = null;
     if (!L || L.id !== id || L.k !== k) { L = { id, k, pick: null, n: ++serial }; Object.assign(L, chessAt(d, s.ply)); L.slide = true; }
     const p = L.pick;
-    main.innerHTML = page(after(d, s), `${START}/${id}`, `${board(L.c, d, { last: L.last, slide: L.slide, n: 'r' + L.n })}
-      <section class="card tsay" aria-live="polite">${p ? `<b>${esc(no(s.ply, p.b))} ${L.shown ? '→ ' + esc(no(s.ply + 1, p.a)) : ''}</b><p>${L.shown ? esc(p.why) : 'What would you play?'}</p>${L.shown ? `<p class="repr">${words(p.ev)}</p>${p.to ? `<p class="repl">This can become the <a href="#learn/${p.to}">${esc(titleOf(p.to))}</a>.</p>` : ''}` : ''}` : `<b>${esc(s.lead)}</b><p>${esc(s.ready)}</p>${s.top && s.top.length ? `<p class="repl"><b>Learn these first</b> (played most in real games): ${s.top.map(([m, n]) => `${esc(m)} ${Math.round(n)}%`).join(', ')}.</p>` : ''}<p class="repr">${other(d.side)} has ${movesOf(s).length} moves here. Tap one to see the answer on the board.</p>`}</section>
+    main.innerHTML = page(`After ${no(s.ply - 1, d.line[s.ply - 1])}`, `${START}/${id}`, `${board(L.c, { last: L.last, slide: L.slide, n: 'r' + L.n })}
+      <section class="card tsay" aria-live="polite">${p ? `<b>${esc(no(s.ply, p.b))} ${L.shown ? '→ ' + esc(no(s.ply + 1, p.a)) : ''}</b><p>${L.shown ? esc(p.why) : 'What would you play?'}</p>${L.shown ? `<p class="repr">${words(p.ev)}.</p>` : ''}` : `<b>${esc(s.lead)}</b><p>${esc(s.ready)}</p><p class="repr">Black has ${movesOf(s).length} moves here. Tap one to see the answer on the board.</p>`}</section>
       ${p && L.shown ? lineHTML(L, d, s, p) : ''}
-      ${s.groups.map((g, gi) => `<section class="card repg"><p class="rept"><b>${esc(g.h)}</b>${g.a ? `<em class="ttag">${esc(g.a)}</em>` : ''}</p><p class="repr">${esc(g.r)}</p><div class="repm">${g.m.map((m, mi) => `<button class="${p && p.b === m[0] ? 'on' : m[8] >= 5 ? 'often' : ''}" data-rp="show" data-v="${gi}:${mi}">${esc(m[0])}${g.a ? '' : ` <i>→ ${esc(m[1])}</i>`}</button>`).join('')}</div></section>`).join('')}
+      ${s.groups.map((g, gi) => `<section class="card repg"><p class="rept"><b>${esc(g.h)}</b>${g.a ? `<em class="ttag">${esc(g.a)}</em>` : ''}</p><p class="repr">${esc(g.r)}</p><div class="repm">${g.m.map((m, mi) => `<button class="${p && p.b === m[0] ? 'on' : ''}" data-rp="show" data-v="${gi}:${mi}">${esc(m[0])}${g.a ? '' : ` <i>→ ${esc(m[1])}</i>`}</button>`).join('')}</div></section>`).join('')}
       <a class="btn main wide" data-rp="read" href="#${START}/${id}/drill/${k}">🎯 Drill this step</a>
-      ${k + 1 < d.steps.length ? `<a class="btn ghost wide" data-rp="read" href="#${START}/${id}/read/${k + 1}">Next step: ${esc(no(s.ply, d.line[s.ply]))} ${esc(no(s.ply + 1, d.line[s.ply + 1]))} ›</a>` : planHTML(d)}`, 'trun');
+      ${k + 1 < d.steps.length ? `<a class="btn ghost wide" data-rp="read" href="#${START}/${id}/read/${k + 1}">Next step: ${esc(no(s.ply, d.line[s.ply]))} ${esc(no(s.ply + 1, d.steps[k + 1] ? d.line[s.ply + 1] : ''))} ›</a>` : ''}`, 'trun');
   }
   function show(gi, mi) {
     const d = DATA[L.id], s = d.steps[L.k], g = s.groups[gi], b = g.m[mi][0];
@@ -159,10 +144,10 @@
       return;
     }
     const q = D.q, s = d.steps[q.k], hint = D.fix && !D.over ? new Chess(D.c.fen()).move(q.a) : null, left = D.queue.length + (D.over ? 0 : 1);
-    main.innerHTML = page('Drill', back, `<p class="trtop"><span><b>${s.ply ? esc(no(s.ply - 1, d.line[s.ply - 1])) : ''} ${D.ready ? esc(s.ply % 2 ? q.b : no(s.ply, q.b)) : '…'}</b><small>${esc(d.t)} · you play ${sideName(d.side)}</small></span><em class="ttag">Step ${q.k + 1}</em></p>
-      ${board(D.c, d, { last: D.last, slide: D.slide, n: 'd' + D.n, sel: D.sel, bad: D.bad, hint })}
+    main.innerHTML = page('Drill', back, `<p class="trtop"><span><b>${esc(no(s.ply - 1, d.line[s.ply - 1]))} ${D.ready ? esc(q.b) : '…'}</b><small>${esc(d.t)} · you play White</small></span><em class="ttag">Step ${q.k + 1}</em></p>
+      ${board(D.c, { last: D.last, slide: D.slide, n: 'd' + D.n, sel: D.sel, bad: D.bad, hint })}
       ${bar(D.right, D.right + left)}<p class="muted small center">${D.right} right · ${left} left</p>
-      <section class="card tsay" aria-live="polite">${D.say ? `<p class="tmsg ${D.say.k}">${esc(D.say.t)}</p>` : ''}${D.over ? `<p class="repr">${words(q.ev)}</p>` : `<b>${D.ready ? `${other(d.side)} played ${esc(q.b)}. Your move.` : `${other(d.side)} is moving…`}</b>`}</section>
+      <section class="card tsay" aria-live="polite">${D.say ? `<p class="tmsg ${D.say.k}">${esc(D.say.t)}</p>` : ''}${D.over ? `<p class="repr">${words(q.ev)}.</p>` : `<b>${D.ready ? `Black played ${esc(q.b)}. Your move.` : 'Black is moving…'}</b>`}</section>
       ${D.over ? '<button class="btn main wide" data-rp="next">Next question →</button>' + lineHTML(D, d, s, q) : `<div class="tnav"><button class="btn ghost" data-rp="tell" ${D.ready && !D.fix ? '' : 'disabled'}>💡 Show me</button></div>`}`, 'trun');
     if (D.over && !D.at && !matchMedia('(pointer:coarse)').matches) main.querySelector('[data-rp=next]').focus({ preventScroll: true });
   }
@@ -180,7 +165,7 @@
   }
   function tap(q) {
     if (!canMove()) return;
-    const p = D.c.get(q), own = p && p.color === DATA[D.id].side;
+    const p = D.c.get(q), own = p && p.color === 'w';
     if (D.sel && D.sel !== q && !own && answer(D.sel, q)) return;
     D.sel = own && D.sel !== q ? q : null; D.bad = null; redraw();
   }
@@ -191,7 +176,7 @@
   }
   document.addEventListener('pointerdown', e => {
     drag = null; const s = e.target.closest('.rpboard [data-sq]'); if (!s || e.button || !canMove()) return;
-    const p = D.c.get(s.dataset.sq); if (p && p.color === DATA[D.id].side) drag = { q: s.dataset.sq, x: e.clientX, y: e.clientY, id: e.pointerId, p, ghost: null, used: false };
+    const p = D.c.get(s.dataset.sq); if (p && p.color === 'w') drag = { q: s.dataset.sq, x: e.clientX, y: e.clientY, id: e.pointerId, p, ghost: null, used: false };
   });
   addEventListener('pointermove', e => {
     if (!drag || drag.used || e.pointerId !== drag.id) return;
@@ -199,7 +184,7 @@
       if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8 || !canMove()) return;
       D.sel = drag.q; D.bad = null; redraw();
       const g = document.createElement('div'); drag.size = main.querySelector('.rpboard').getBoundingClientRect().width / 8 * 1.15;
-      g.className = `pghost pc ${drag.p.color} p-${drag.p.type.toUpperCase()}`; g.style.width = g.style.height = drag.size + 'px'; document.body.appendChild(g); drag.ghost = g;
+      g.className = `pghost pc w p-${drag.p.type.toUpperCase()}`; g.style.width = g.style.height = drag.size + 'px'; document.body.appendChild(g); drag.ghost = g;
       const pc = main.querySelector(`.rpboard [data-sq="${drag.q}"] .pc`); if (pc) pc.style.opacity = '.25';
     }
     e.preventDefault(); drag.ghost.style.transform = `translate(${e.clientX - drag.size / 2}px,${e.clientY - drag.size / 2}px)`;
@@ -217,8 +202,8 @@
 
   window.Repertoire = {
     view, click,
-    card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every move, in 87 openings</small></span><span class="tst">›</span></a>`,
-    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.map(x => `learn/repertoire/${x[0]}.json`)]),
+    card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every Black move. First: the Italian Game</small></span><span class="tst">›</span></a>`,
+    files: () => LIST.map(x => `learn/repertoire/${x[0]}.json`),
     state: () => ({ D, L, DATA }),                            // read by the tests
   };
 })();
