@@ -1,6 +1,6 @@
 /* Opening Trainer: learn one opening until every line of it is remembered (route learn/trainer).
    The lines come from learn/train/<ID>.json, built from the course by tools/build_trainer.py.
-   Five steps, each one opens the next: 1 understand, 2 main line from memory, 3 every line, 4 traps and plans, 5 exam.
+   Five steps, all open from the start (best in this order): 1 understand, 2 main line from memory, 3 every line, 4 traps and plans, 5 exam.
    After the exam every line comes back after 1, 3, 7 and 21 days; a forgotten line starts again from 1 day.
    Saved in the course progress as P.trainer['O13b'] (opening + side):
      s: steps passed, c: clean main-line runs, x: exam lines already right, off: lines switched off, won: day of the trophy,
@@ -290,7 +290,7 @@
       const k = id + (side === 'w' || side === 'b' ? side : info(id)[2]);
       if (step === 'weak') runPage(k + 'weak', () => start(k + 'weak', 'weak', 0, weakQueue(k), `${START}/${id}/${k.slice(-1)}`, k));
       else if (step === '1') understand(k);
-      else if (/^[2-5]$/.test(step || '') && open(k, +step)) runPage(k + step, () => {
+      else if (/^[2-5]$/.test(step || '')) runPage(k + step, () => {
         let q = buildQueue(k, +step);
         if (!q.length && step === '2') q = [playItem(k, active(k)[0], 0)];                       // passed before: one more run
         if (!q.length && step === '3') { const seen = []; for (const l of active(k)) { q.push(playItem(k, l, startAfter(l, seen, 0), { trap: null })); seen.push(l); } }   // all known: every line again from memory
@@ -301,7 +301,6 @@
     }
     if (focus) { const b = main.querySelector(`.trboard [data-sq="${focus}"]`); if (b) b.focus({ preventScroll: true }); }
   }
-  const open = (k, step) => step === 1 || !!saved(k).s[step - 2];
 
   function row(k) {
     const [id, side] = split(k), T = saved(k), n = count(k), due = dueOf(k).length;
@@ -325,9 +324,9 @@
     const [id, side] = split(k), T = saved(k), d = DATA[id], n = count(k), due = dueOf(k), weak = forgotten(k), lines = linesOf(id, side), next = T.s.findIndex(x => !x);
     const sub = i => (i === 1 && !T.s[1] && T.c ? `${T.c} of ${CLEAN} clean runs` : i === 2 && T.s[1] ? `${n.learned} / ${n.total} lines learned` : i === 4 && T.s[3] ? `${active(k).filter(l => T.x[l.id]).length} / ${n.total} lines right` : STEPS[i][2]);
     const steps = STEPS.map(([ic, name], i) => {
-      const ok = open(k, i + 1), more = i === 2 && T.s[2] && n.learned < n.total, done = T.s[i] && !more;
-      const inner = `<span class="tic">${done ? '✓' : ok ? ic : '🔒'}</span><span class="tn"><b>${i + 1}. ${name}</b><small>${esc(sub(i))}</small></span>${ok ? `<span class="tgo">${done ? 'Again' : 'Start'}</span>` : ''}`;
-      return ok ? `<a class="tstep ${done ? 'done' : 'now'}" href="#${START}/${id}/${side}/${i + 1}">${inner}</a>` : `<div class="tstep off">${inner}</div>`;
+      const more = i === 2 && T.s[2] && n.learned < n.total, done = T.s[i] && !more;
+      const inner = `<span class="tic">${done ? '✓' : ic}</span><span class="tn"><b>${i + 1}. ${name}</b><small>${esc(sub(i))}</small></span><span class="tgo">${done ? 'Again' : 'Start'}</span>`;
+      return `<a class="tstep ${done ? 'done' : i === next ? 'now' : ''}" href="#${START}/${id}/${side}/${i + 1}">${inner}</a>`;
     }).join('');
     const weakHTML = weak.length ? `<section class="card"><b>Moves you keep forgetting</b><ul class="tweak">${weak.slice(0, 5).map(m => { const [lid, ply] = m.split(':'), l = lines.find(x => x.id === lid); return l ? `<li><b>${esc(moveText(l.mv, Math.max(0, +ply - 1), +ply + 1))}</b> <small>${esc(l.n)} · ${T.mv[m]} times</small></li>` : ''; }).join('')}</ul><a class="btn ghost" href="#${START}/${id}/${side}/weak">Practise these moves</a></section>` : '';
     const mark = l => (T.off.includes(l.id) ? 'off' : level(T, l.id) >= 4 ? '🏆' : level(T, l.id) >= 0 ? `revise ${level(T, l.id) + 1}/4` : learned(T, l.id) ? 'learned' : 'new');
