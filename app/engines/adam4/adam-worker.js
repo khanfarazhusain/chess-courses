@@ -1,4 +1,4 @@
-/* Adam 3.0 in its own Web Worker: the files of Adam 2.0, with the calculation replaced by adam-method.js.
+/* Adam 4.0 in its own Web Worker: the files of Adam 2.0, with the calculation replaced by adam-method.js.
  * Same messages as adam2/adam-worker.js. */
 self.window = self;                                   // chess.js puts Chess on window
 importScripts('../../practice/chess.js', '../adam2/adam-core.js', '../adam2/adam-rules.js', '../adam2/adam-book.js', '../adam2/adam-motifs.js',

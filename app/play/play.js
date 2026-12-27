@@ -36,8 +36,8 @@
       def: { level: 3, method: 'engine' },
       opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
-    { id: 'adam3', name: 'Adam 3.0', ic: '🎓', tag: 'Course method only · you can repeat every step',
-      note: 'Adam 3.0 calculates only the way the course teaches: checks, captures, threats and one safe move, their every reply, checks and captures until quiet, then a second look. It is weaker than Adam 2.0. Each level adds one step of the method. Games do not change your rating.',
+    { id: 'adam4', name: 'Adam 4.0', ic: '🎓', tag: 'Course method only · you can repeat every step',
+      note: 'Adam 4.0 calculates only the way the course teaches: checks, captures, threats and one safe move, their every reply, checks and captures until quiet, then a second look. It is weaker than Adam 2.0. Each level adds one step of the method. Games do not change your rating.',
       def: { level: 5 }, opts: (s, G) => ({ level: s.level || 5, opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level || 5} · ${ADAM3_LV[(s.level || 5) - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
@@ -82,7 +82,7 @@
     const me = clamp(myElo(), 1000, 2500), eng = s.elo;
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
-  const isAdam = id => id === 'adam2' || id === 'adam3';
+  const isAdam = id => id === 'adam2' || id === 'adam4';
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
 
@@ -258,7 +258,7 @@
     think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
   }
 
-  // Adam 3.0: the reasons for the move just played, worked out once it is on the board
+  // Adam 4.0: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
     Engines.bestMove(eng, fen, o).then(r => {
       if (G !== g || g.moves.length !== ply + 1 || !r.reasons) return;
@@ -276,9 +276,9 @@
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
-      if (pl.eng === 'adam3') o.moveOnly = true;                                 // the move first, the reasons after it
+      if (pl.eng === 'adam4') o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
-      if (pl.eng === 'adam3' && !r.reasons) explainAfter(pl.eng, ch.fen(), Object.assign({}, o, { moveOnly: false }), G, ply);
+      if (pl.eng === 'adam4' && !r.reasons) explainAfter(pl.eng, ch.fen(), Object.assign({}, o, { moveOnly: false }), G, ply);
     } catch (e) {
       if (my !== tok) return;
       thinking = false; clockStop();
@@ -308,7 +308,7 @@
     G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
     if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
-      const coach = D.set.eng === 'adam3' ? 'adam3' : 'adam2';
+      const coach = D.set.eng === 'adam4' ? 'adam4' : 'adam2';
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
       try { const t = await Engines[coach].explain(before, uci, { level: Engines[coach].level() }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
@@ -529,7 +529,7 @@
   }
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
-    const g = G, coach = g.eng === 'adam3' ? 'adam3' : 'adam2'; g.reviewing = true; draw();
+    const g = G, coach = g.eng === 'adam4' ? 'adam4' : 'adam2'; g.reviewing = true; draw();
     try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines[coach].level() }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
     g.reviewing = false; saveP();
     try { if (window.Games) Games.addMistakes(g.moves, g.review && g.review.moments); } catch (e) { /* the review still shows */ } if (G === g) draw();
@@ -540,7 +540,7 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (id === 'adam3') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM3_LV.map(([n, t]) => `<button class="${(s.level || 5) === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
+    if (id === 'adam4') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM3_LV.map(([n, t]) => `<button class="${(s.level || 5) === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
     else if (id === 'adam2') {
       h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>
@@ -817,7 +817,7 @@
   bind();
 
   /* a new game against Adam 2.0 that starts with one opening (Opening Trainer) */
-  function startOpening(id, color) { if (D.set.eng !== 'adam3') D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength(D.set.eng).opening = id; section = null; newGame(); }
+  function startOpening(id, color) { if (D.set.eng !== 'adam4') D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength(D.set.eng).opening = id; section = null; newGame(); }
 
   window.Play = { nextMove, menu, startOpening, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
     history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };

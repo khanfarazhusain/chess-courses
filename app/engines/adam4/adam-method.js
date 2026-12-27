@@ -1,4 +1,4 @@
-/* Adam 3.0: Adam's rules (engines/adam2/) with the calculation done only the way the course teaches it, so that
+/* Adam 4.0: Adam's rules (engines/adam2/) with the calculation done only the way the course teaches it, so that
  * a student can repeat every step, and the same position gives the same move on every device (no clock).
  *   1 Candidates: every check, capture, threat and one safe move.
  *   2 For each one, their best reply: every reply is looked at.
@@ -339,7 +339,7 @@
   }
   /* at most two pieces (and kings and pawns): two moves deeper; only kings and pawns: four deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? (pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 2 : 4) : 0);
-  const NEARER = 150;                                  // and for the step after that: within 0.6
+  const NEARER = 60;                                  // and for the step after that: within 0.6
   const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
@@ -453,9 +453,7 @@
             const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - NEARER, 3 + more, end); if (w > b3) b3 = w; return w; });
             top = near.filter((q, i) => v3[i] === b3);
             const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER).sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]).slice(0, 3);
-            if (near.length > 1) top = stage(near, 4 + more, []);
-            if (near.length > 1 && top.length > 1) top = stage(top.slice(), 5 + more, []);
-            if (near.length > 1 && top.length > 1) top = stage(top.slice(), 6 + more, []);
+            if (nearer.length > 1) top = stage(nearer, 4 + more, []);
             const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
             top = top.filter(q => vals[order.indexOf(q)] === first2);
           }

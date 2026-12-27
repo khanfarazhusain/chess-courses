@@ -1,6 +1,6 @@
 /* Adam 3.0's counting in C: the same steps as quiet() and deep() in ../adam-method.js, only faster.
  * The board and the move generator are Adam 2.0's (included below). Build: ./build.sh */
-#include "../../adam2/wasm/adam-search.c"
+#include "adam-search.c"
 /* the same answers as playing the move and asking, worked out without playing it (speed only) */
 static u64 DG[64];                                                            /* the diagonals through a square */
 static inline u64 ortho3(int s) { return (0x0101010101010101ULL << (s & 7)) | (0xffULL << (s & 56)); }
@@ -68,6 +68,7 @@ static int takes3(int m) { return bd[mvTo(m)] || mvFlag(m) == 2 || mvPromo(m); }
 static const int PP3[8] = {0, 0, 0, 0, 50, 150, 350, 0};
 static int passed3(int i, int side);
 static int count3(int c) {
+  return c == stm ? evaluate() : -evaluate();      /* Adam 4.0: Adam 2.0's own judgement, all of its numbers */
   int v = material3(c);
   if (!lv5) return v;
   for (int side = 0; side < 2; side++)
@@ -139,11 +140,9 @@ static int genChk(int *out) {
 static int quiet3(int alpha, int beta, int ply, int *checks) {
   int c = stm, check = inCheck(c), best = -INF;
   if (!check) {
-    best = count3(c) + (lv5 ? square3(c) : 0);
+    best = count3(c);
     /* the king squares can change the count by at most 8 x 60: skip them when that cannot matter */
-    if (lv5 && best - 480 >= beta) return best - 480;
-    if (lv5) best += 60 * (ring3(c ^ 1) - ring3(c));
-    if (best >= beta || ply > 16) return best;
+            if (best >= beta || ply > 16) return best;
     if (best > alpha) alpha = best;
   } else if (ply > 24) return count3(c);
   /* a move is tried for legality only when it is needed (speed only) */
@@ -232,7 +231,7 @@ static int deepRaw(int n, int a, int b, int ply) {
   int check = inCheck(stm), all[256], cnt = fast3(all, 0), best = -INF;
   if (!cnt) return check ? -MATE + ply : 0;
   if (n == 1 && depth4 && !check) {
-    int none[2] = {1, 1};
+    int none[2] = {0, 0};
     best = quiet3(a, b, ply, none);
     if (best >= b) return best;
     if (best > a) a = best;
@@ -244,17 +243,16 @@ static int deepRaw(int n, int a, int b, int ply) {
   for (int i = 0; i < cnt; i++) {
     make(all[i]);
     int worst = INF, beta = b, rs[256], nr = fast3(rs, 0);
-    int m = n - 1 + (inCheck(stm) && (ply <= 5));
     if (!nr) worst = inCheck(stm) ? MATE - ply : 0;
     else {
       order3(rs, nr, theirs3[ply]);
       for (int j = 0; j < nr; j++) {
         make(rs[j]);
-        int v, w = m + (inCheck(stm) && ply <= 7 && m == n - 1);
-        if (j && w > 0 && beta < INF && beta - a > 1) {                        /* first only ask: is it lower than the worst so far? */
-          v = deep3(w, beta - 1, beta, ply + 2);
-          if (v < beta && v > a && !out3) v = deep3(w, a, beta, ply + 2);
-        } else v = deep3(w, a, beta, ply + 2);
+        int v;
+        if (j && n > 1 && beta < INF && beta - a > 1) {                        /* first only ask: is it lower than the worst so far? */
+          v = deep3(n - 1, beta - 1, beta, ply + 2);
+          if (v < beta && v > a && !out3) v = deep3(n - 1, a, beta, ply + 2);
+        } else v = deep3(n - 1, a, beta, ply + 2);
         unmake();
         if (v < worst) { worst = v; if (v < beta) beta = v; if (v <= a) { good3(rs[j], n, theirs3[ply]); keep3(rs[j]); break; } }
       }

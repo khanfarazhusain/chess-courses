@@ -739,7 +739,7 @@
       const wing = (k, c) => ((c === 'w' ? k >> 3 : 7 - (k >> 3)) > 1 ? '' : (k & 7) >= 5 ? 'K' : (k & 7) <= 2 ? 'Q' : ''), mw = wing(myK, me), hw = wing(hisK, o);
       const queens = a.some(p => p && p.t === 'q');
       const hintsOf = c => {
-        if (SEARCH.step) return [];                     // Adam 3.0 has its own single rule (adam-method.js tiePick)
+        if (SEARCH.step) return [];                     // Adam 4.0 has its own single rule (adam-method.js tiePick)
         const { f, t } = c.x, ty = a[f].t, L = [], add = (n, text) => { if (n) L.push([n, text]); };
         add(Math.sign(toMid(f) - toMid(t)), 'goes toward the centre');
         if (ty !== 'p') add(Math.sign(step(f, hisK) - step(t, hisK)), 'comes nearer to his king');
@@ -841,7 +841,7 @@
         }
       }
     }
-    /* Adam 3.0 level 5: one rule, in every phase, among the moves that count the most */
+    /* Adam 4.0 level 5: one rule, in every phase, among the moves that count the most */
     if (SEARCH.step >= 5 && !pick.mate && !(repC && pick === repC)) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || ''), u = SEARCH.tiePick(fen, id(pick), { history: histFens });
       const c = u !== id(pick) && cands.find(x => id(x) === u);

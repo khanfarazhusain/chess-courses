@@ -6,12 +6,12 @@
  * allowed() below; think() and explain() are the only calls to the engine and both check it. */
 (function () {
   const KEY = 'chesscourse.coach.v1';
-  const COACHES = { adam2: 'Adam 2.0', adam3: 'Adam 3.0' };
+  const COACHES = { adam2: 'Adam 2.0', adam4: 'Adam 4.0' };
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
-  const syncLevel = () => { S.level = Engines[S.eng === 'adam3' ? 'adam3' : 'adam2'].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
+  const syncLevel = () => { S.level = Engines[S.eng === 'adam4' ? 'adam4' : 'adam2'].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
   if (!METHODS[S.method]) S.method = 'course';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -257,7 +257,7 @@
   function inner() {
     const sp = speed(), can = allowed(ctx);
     const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}${ctx.force ? '' : '<button data-coach="off" aria-label="Turn the coach off">Coach off</button>'}</div>
-      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam3' ? '' : methodSeg()}${levelSeg()}</div>` + openingHTML() : ''}`;
+      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam4' ? '' : methodSeg()}${levelSeg()}</div>` + openingHTML() : ''}`;
     const broke = can ? brokeRules() : [];
     const why = can && myMove() ? body() : '';
     return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
