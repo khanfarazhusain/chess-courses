@@ -20,7 +20,7 @@ TEXT[1] = {
 TEXT[3] = {
     'lead': 'Ask first: is e5 guarded?', 'ready': 'Your knight attacks the pawn on e5. If nobody guards it, take it. If somebody guards it, attack it again with d4.',
     'groups': [
-        ('e5', 'Nxe5', 'Nobody guards e5', 'Take the pawn. If ...Qe7 attacks your knight, play d4 and then go back to f3.',
+        ('e5', 'Nxe5', 'Nobody guards e5', 'Take the pawn. If ...Qe7 attacks your knight, guard it with d4. When a pawn attacks the knight, move it away, usually back to f3.',
          ['a6', 'a5', 'b6', 'b5', 'c5', 'c6', 'f5', 'g6', 'h6', 'h5', 'Na6', 'Nh6', 'Be7', 'Bb4', 'Ke7',
           ('Ne7', 'Take the pawn. The knight on e7 does not guard e5.'),
           ('Bc5', 'Take the pawn. The bishop on c5 does not guard e5.'),

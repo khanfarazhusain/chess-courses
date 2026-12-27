@@ -116,12 +116,15 @@ is never taught as a good one but asked as "avoid the trap".
 One main line, and White's answer to **every** legal Black move at each step of it (pilot: the Italian Game, 192 Black moves in 6 steps).
 Black moves with the same answer stand together with one short reason, so there are few things to remember: free pieces, "nobody guards e5",
 and one usual answer per step. The lesson shows every answer on the board; the drill plays any Black move and asks for the answer.
+After the answer both show how the game can go on (three more moves of each side, with a reason for each).
 An answer is known after 2 right in a row. Saved in `P.rep['O01']`.
 
 The answers come from Stockfish 18 on GitHub Actions (`.github/workflows/opening-replies.yml`, 20 shards, `tools/opening_replies/engine.py`);
 its merged report is saved as `tools/opening_replies/replies.json`. The groups and reasons are written by hand in `tools/opening_replies/italian.py`.
 `python3 app/tools/opening_replies/build.py` checks them against the report and writes `learn/repertoire/O01.json`. It stops when a legal
 Black move has no answer, or when an answer is more than 0.4 of a pawn below the engine's best move.
+
+The lines after the answers are the engine's own lines from the report; `lines.py` plays out the few that were cut short (`lines.json`).
 
 ## Learn like Adam (`learn/adam-course.js`, route `#learn/adam`)
 
