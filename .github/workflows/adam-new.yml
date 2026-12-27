@@ -13,11 +13,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        v: [wall, wring]
+        v: [ring40, ppmild, mild]
         set: [old, new, new2]
-        shard: [0,1,2,3,4,5,6,7,8,9]
+        shard: [0,1,2,3]
     steps:
       - uses: actions/checkout@v4
       - run: |
           cp lab/new/var/${{ matrix.v }}/* app/engines/adam3/
-          V=${{ matrix.v }}_${{ matrix.set }} SET=${{ matrix.set }} node lab/new/pz.js "$PWD/app" 5 ${{ matrix.shard }} 10
+          FAILS=1 V=${{ matrix.v }}_${{ matrix.set }} SET=${{ matrix.set }} node lab/new/pz.js "$PWD/app" 5 ${{ matrix.shard }} 4
