@@ -1,0 +1,21 @@
+name: adam3 match
+on:
+  push:
+    paths: ['lab/match/**']
+concurrency:
+  group: adam-match
+  cancel-in-progress: true
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [hybrid, four]
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          if [ ${{ matrix.v }} = four ]; then export WASM=four V=base; else export V=hybrid; fi; node lab/match/m.js "$PWD/app" ${{ matrix.shard }} 10
