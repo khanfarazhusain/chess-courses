@@ -2,22 +2,12 @@ name: adam4 elo
 on:
   push:
     branches: [claude/project-thread-qioy1x]
-    paths: ['lab/elo/**', '.github/workflows/adam-elo.yml']
+    paths: ['.github/workflows/adam-elo.yml']
 concurrency:
   group: adam-elo
   cancel-in-progress: true
 jobs:
-  play:
+  stop:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        v: [v3, v4]
-        elo: [1600, 2000]
-        shard: [0,1,2,3,4]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node lab/elo/m4.js ${{ matrix.v }} ${{ matrix.elo }} ${{ matrix.shard }} 10
+      - run: echo stopped
