@@ -19,4 +19,4 @@ jobs:
         with: { node-version: 22 }
       - run: |
           if [ ${{ matrix.v }} = search ]; then A=search:app/engines/adam2; export TSCALE=0.175; else A=app/engines/adam2; fi
-          SHARD=${{ matrix.shard }} node app/engines/adam2/tools/match_adam.js $A stockfish:${{ matrix.elo }} 20 3 2 2>&1 | grep '^{' | tail -1 | sed "s/^/RESULT ${{ matrix.v }} ${{ matrix.elo }} /"
+          SHARD=${{ matrix.shard }} node app/engines/adam2/tools/match_adam.js $A stockfish:${{ matrix.elo }} 10 3 2 2>&1 | grep '^{' | tail -1 | sed "s/^/RESULT ${{ matrix.v }} ${{ matrix.elo }} /"
