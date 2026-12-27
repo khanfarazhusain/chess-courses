@@ -1,22 +1,23 @@
-name: adam2 elo
+name: adam4 elo
 on:
   push:
     branches: [claude/project-thread-qioy1x]
     paths: ['lab/elo/**', '.github/workflows/adam-elo.yml']
+concurrency:
+  group: adam-elo
+  cancel-in-progress: true
 jobs:
   play:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        v: [rules, search]
-        elo: [2000, 2400]
+        v: [v3, v4]
+        elo: [1600, 2000]
         shard: [0,1,2,3,4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: |
-          if [ ${{ matrix.v }} = search ]; then A=search:app/engines/adam2; export TSCALE=0.175; else A=app/engines/adam2; fi
-          SHARD=${{ matrix.shard }} node app/engines/adam2/tools/match_adam.js $A stockfish:${{ matrix.elo }} 10 3 2 2>&1 | grep '^{' | tail -1 | sed "s/^/RESULT ${{ matrix.v }} ${{ matrix.elo }} /"
+      - run: node lab/elo/m4.js ${{ matrix.v }} ${{ matrix.elo }} ${{ matrix.shard }} 10
