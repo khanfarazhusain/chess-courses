@@ -111,6 +111,18 @@ The lines are in `learn/train/<ID>.json`, built from the course by `python3 tool
 with `--engine` when a line was changed or added: Stockfish then checks the new moves (`tools/trainer_mistakes.json`), so a move that loses
 is never taught as a good one but asked as "avoid the trap".
 
+## Opening Repertoire (`learn/repertoire.js`, route `#learn/repertoire`)
+
+One main line, and White's answer to **every** legal Black move at each step of it (pilot: the Italian Game, 192 Black moves in 6 steps).
+Black moves with the same answer stand together with one short reason, so there are few things to remember: free pieces, "nobody guards e5",
+and one usual answer per step. The lesson shows every answer on the board; the drill plays any Black move and asks for the answer.
+An answer is known after 2 right in a row. Saved in `P.rep['O01']`.
+
+The answers come from Stockfish 18 on GitHub Actions (`.github/workflows/opening-replies.yml`, 20 shards, `tools/opening_replies/engine.py`);
+its merged report is saved as `tools/opening_replies/replies.json`. The groups and reasons are written by hand in `tools/opening_replies/italian.py`.
+`python3 app/tools/opening_replies/build.py` checks them against the report and writes `learn/repertoire/O01.json`. It stops when a legal
+Black move has no answer, or when an answer is more than 0.4 of a pawn below the engine's best move.
+
 ## Learn like Adam (`learn/adam-course.js`, route `#learn/adam`)
 
 A course in which the player finds Adam's moves. Every move goes through his six steps: Guard, Strike, Read, Aim, Improve, Move.
