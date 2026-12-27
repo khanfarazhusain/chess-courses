@@ -339,8 +339,8 @@
   }
   /* at most two pieces (and kings and pawns): two moves deeper; only kings and pawns: four deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? (pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 2 : 4) : 0);
-  const NEARER = 100;                                  // and for the step after that: within 0.6
-  const CLOSE = 90;                                  // "close to the best": within 1.2 pawns
+  const NEARER = 250;                                  // and for the step after that: within 0.6
+  const CLOSE = 120;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
   const margin = () => (S.margin === undefined ? 500 : S.margin);

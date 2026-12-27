@@ -339,8 +339,8 @@
   }
   /* at most two pieces (and kings and pawns): two moves deeper; only kings and pawns: four deeper */
   const extra = pos => (pos.b.filter(p => p && (p & 7) > 1 && (p & 7) < 6).length <= 2 ? (pos.b.some(p => p && (p & 7) > 1 && (p & 7) < 6) ? 2 : 4) : 0);
-  const NEARER = 100;                                  // and for the step after that: within 0.6
-  const CLOSE = 150;                                  // "close to the best": within 1.2 pawns
+  const NEARER = 150;                                  // and for the step after that: within 0.6
+  const CLOSE = 90;                                  // "close to the best": within 1.2 pawns
   const deadline = () => Date.now() + (S.lookMs || 90000);
   /* first a look one move less deep at every move: the clearly worse ones are dropped, the rest are taken best first */
   const margin = () => (S.margin === undefined ? 500 : S.margin);
@@ -402,7 +402,7 @@
       /* every move that comes within CLOSE of the best gets one more move of looking */
       const got = await sweep(order, 2 + more, CLOSE), most = Math.max(...got);
       top = order.filter((m, k) => got[k] === most);
-      const near = order.filter((m, k) => got[k] >= most - CLOSE).sort((p, q) => got[order.indexOf(q)] - got[order.indexOf(p)]).slice(0, 12);
+      const near = order.filter((m, k) => got[k] >= most - CLOSE).sort((p, q) => got[order.indexOf(q)] - got[order.indexOf(p)]).slice(0, 8);
       if (!late && !S.stop && near.length > 1) {
         const v3 = await sweep(near, 3 + more, NEARER), b3 = Math.max(...v3);
         if (!late && !S.stop) {
@@ -447,7 +447,7 @@
           let best = -INF;
           const vals = order.map(m => { const w = worstOf(pos, m.m, best - CLOSE, 2 + more, end); if (w > best) best = w; return w; });
           top = order.filter((m, i) => vals[i] === best);
-          const near = order.filter((m, i) => vals[i] >= best - CLOSE).sort((p, q) => vals[order.indexOf(q)] - vals[order.indexOf(p)]).slice(0, 12);
+          const near = order.filter((m, i) => vals[i] >= best - CLOSE).sort((p, q) => vals[order.indexOf(q)] - vals[order.indexOf(p)]).slice(0, 8);
           if (near.length > 1) {
             let b3 = -INF;
             const v3 = near.map(q => { const w = worstOf(pos, q.m, b3 - NEARER, 3 + more, end); if (w > b3) b3 = w; return w; });
