@@ -3,9 +3,6 @@ name: Opening replies
 # Stockfish 18 in 20 parallel shards. The merged report is the artifact "replies"; build.py makes the app file from it.
 on:
   workflow_dispatch:
-  push:
-    branches-ignore: [main]
-    paths: ['app/tools/opening_replies/engine.py', '.github/workflows/opening-replies.yml']
 permissions:
   contents: read
 jobs:
