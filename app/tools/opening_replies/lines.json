@@ -1,0 +1,14 @@
+{
+"1 d6": "d4 Nf6 Nc3 e5 Nf3 Nbd7 h3",
+"11 Nb8": "d4 exd4 cxd4 Bb6 Qc2 Be6 e5",
+"11 Qe7": "Re1 a6 d4 Bb6 a4 exd4 a5",
+"3 Qe7": "d4 exd4 Be2 Nc6 O-O Nf6 Re1",
+"3 a5": "Nxe5 Qe7 d4 d6 Nf3 Qxe4+ Be2",
+"3 d5": "exd5 e4 Qe2 Nf6 d3 Qxd5 Nc3",
+"3 h6": "Nxe5 Qe7 d4 d6 Nf3 Qxe4+ Be3",
+"5 Bd6": "d4 Nxd4 Nxd4 exd4 O-O Ne7 Qxd4",
+"5 d6": "d4 exd4 Nxd4 Nf6 Nc3 Be7 O-O",
+"7 a6": "c3 Ba7 d4 d6 dxe5 dxe5 Qxd8+",
+"9 Rb8": "c3 b5 Bd5 Nxd5 exd5 Ne7 Nxe5",
+"9 d5": "exd5 Nxd5 Re1 Be6 Bb5 O-O Bxc6"
+}

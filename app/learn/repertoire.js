@@ -1,6 +1,6 @@
 /* Opening Repertoire: one main line, and White's answer to EVERY legal Black move on the way (route learn/repertoire).
    Pilot: the Italian Game. The data is learn/repertoire/<ID>.json, made by tools/opening_replies/build.py from a Stockfish report:
-     { id, t, line: [san], ask: [the questions to go through], steps: [{ ply, ready, lead, groups: [{ a, h, r, m: [[black, answer, why, also good, eval, plausible]] }] }] }
+     { id, t, line: [san], ask: [the questions to go through], steps: [{ ply, ready, lead, groups: [{ a, h, r, m: [[black, answer, why, also good, eval, plausible, line after the answer, why of each move in it]] }] }], why: [sentences] }
    ply is Black's half-move in the main line. Groups put the Black moves with the same answer together; the first group is the usual answer.
    Lesson: read each step and tap any Black move to see the answer. Drill: the app plays any Black move, you answer.
    Saved in the course progress as P.rep['O01'] = { r: { step: 1 when read }, m: { 'step:black move': times right in a row (2 = known, 0 = missed) } } */
@@ -16,7 +16,7 @@
   const load = id => fetch(`learn/repertoire/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { DATA[id] = d; });
   const saved = id => (P.rep && P.rep[id]) || { r: {}, m: {} };
   const state = id => { P.rep = P.rep || {}; return (P.rep[id] = P.rep[id] || { r: {}, m: {} }); };
-  const movesOf = s => s.groups.flatMap(g => g.m.map(m => ({ g, b: m[0], a: m[1], why: m[2] || g.r, ok: m[3], ev: m[4], w: m[5] })));
+  const movesOf = s => s.groups.flatMap(g => g.m.map(m => ({ g, b: m[0], a: m[1], why: m[2] || g.r, ok: m[3], ev: m[4], w: m[5], line: m[6] ? m[6].split(' ') : [], y: m[7] || [] })));
   const total = d => d.steps.reduce((n, s) => n + movesOf(s).length, 0);
   const known = (id, k) => Object.keys(saved(id).m).filter(x => saved(id).m[x] >= KNOWN && (k === undefined || x.startsWith(k + ':'))).length;
   const page = (title, back, inner, cls = '') => `<div class="stack trn rep ${cls}"><div class="phead"><a class="btn back ghost" href="#${back}">‹ Back</a><h2>${esc(title)}</h2></div>${inner}</div>`;
@@ -27,6 +27,23 @@
   /* the size of White's advantage in words */
   const words = ev => (ev >= 300 ? 'White is winning' : ev >= 150 ? 'White is much better' : ev >= 70 ? 'White is better' : ev >= 30 ? 'White is a little better' : 'About equal');
   const board = (c, o) => Trainer.boardHTML(c, 'w', Object.assign({ cls: 'rpboard' }, o));
+
+  /* how the game can go on after the answer: X is the lesson or the drill, X.at counts the moves shown after the answer */
+  const OTHER = 'If Black plays something else, ask the 4 questions again. Nothing special? Bring out a new piece, castle, keep your centre pawns.';
+  function lineHTML(X, d, s, q) {
+    const at = X.at || 0, ply = i => s.ply + 2 + i;
+    if (!q.line.length) return '';
+    return `<section class="card repg"><p class="rept"><b>How the game can go on</b></p>
+      <div class="tmoves"><button class="${at ? '' : 'on'}" data-rp="go" data-v="0">${esc(no(s.ply + 1, q.a))}</button>${q.line.map((m, i) => `${ply(i) % 2 ? '' : `<i>${ply(i) / 2 + 1}.</i>`}<button class="${at === i + 1 ? 'on' : ''}" data-rp="go" data-v="${i + 1}">${esc(m)}</button>`).join('')}</div>
+      ${at ? `<p class="repl" aria-live="polite"><b>${esc(no(ply(at - 1), q.line[at - 1]))}</b> ${esc(d.why[q.y[at - 1]])}</p>` : ''}
+      <div class="tnav"><button class="btn ghost" data-rp="go" data-v="${at - 1}" ${at ? '' : 'disabled'}>‹ Back</button><button class="btn ghost" data-rp="go" data-v="${at + 1}" ${at < q.line.length ? '' : 'disabled'}>Next move ›</button></div>
+      <p class="repr">${OTHER}</p></section>`;
+  }
+  function goLine(X, q, s, n) {
+    const d = DATA[X.id], fwd = n === (X.at || 0) + 1, all = [...d.line.slice(0, s.ply), q.b, q.a, ...q.line.slice(0, n)];
+    const c = new Chess(); let m = null; for (const x of all) m = c.move(x);
+    Object.assign(X, { c, last: m.from + m.to, at: n, slide: fwd, n: ++serial }); redraw();
+  }
 
   /* ---------- pages ---------- */
   function view(r) {
@@ -68,13 +85,14 @@
     const p = L.pick;
     main.innerHTML = page(`After ${no(s.ply - 1, d.line[s.ply - 1])}`, `${START}/${id}`, `${board(L.c, { last: L.last, slide: L.slide, n: 'r' + L.n })}
       <section class="card tsay" aria-live="polite">${p ? `<b>${esc(no(s.ply, p.b))} ${L.shown ? '→ ' + esc(no(s.ply + 1, p.a)) : ''}</b><p>${L.shown ? esc(p.why) : 'What would you play?'}</p>${L.shown ? `<p class="repr">${words(p.ev)}.</p>` : ''}` : `<b>${esc(s.lead)}</b><p>${esc(s.ready)}</p><p class="repr">Black has ${movesOf(s).length} moves here. Tap one to see the answer on the board.</p>`}</section>
+      ${p && L.shown ? lineHTML(L, d, s, p) : ''}
       ${s.groups.map((g, gi) => `<section class="card repg"><p class="rept"><b>${esc(g.h)}</b>${g.a ? `<em class="ttag">${esc(g.a)}</em>` : ''}</p><p class="repr">${esc(g.r)}</p><div class="repm">${g.m.map((m, mi) => `<button class="${p && p.b === m[0] ? 'on' : ''}" data-rp="show" data-v="${gi}:${mi}">${esc(m[0])}${g.a ? '' : ` <i>→ ${esc(m[1])}</i>`}</button>`).join('')}</div></section>`).join('')}
       <a class="btn main wide" data-rp="read" href="#${START}/${id}/drill/${k}">🎯 Drill this step</a>
       ${k + 1 < d.steps.length ? `<a class="btn ghost wide" data-rp="read" href="#${START}/${id}/read/${k + 1}">Next step: ${esc(no(s.ply, d.line[s.ply]))} ${esc(no(s.ply + 1, d.steps[k + 1] ? d.line[s.ply + 1] : ''))} ›</a>` : ''}`, 'trun');
   }
   function show(gi, mi) {
     const d = DATA[L.id], s = d.steps[L.k], g = s.groups[gi], b = g.m[mi][0];
-    Object.assign(L, chessAt(d, s.ply)); L.pick = movesOf(s).find(x => x.b === b); L.shown = false; L.slide = true; L.n = ++serial;
+    Object.assign(L, chessAt(d, s.ply)); L.pick = movesOf(s).find(x => x.b === b); L.shown = false; L.at = 0; L.slide = true; L.n = ++serial;
     const m = L.c.move(b), me = L, n = L.n; L.last = m.from + m.to; redraw();
     const bd = main.querySelector('.rpboard'); if (bd && bd.getBoundingClientRect().top < 60) bd.scrollIntoView({ block: 'start', behavior: 'smooth' });
     setTimeout(() => {
@@ -97,7 +115,7 @@
     drawDrill();
   }
   function nextQ() {
-    const q = D.q = D.queue.shift(); D.over = D.fix = false; D.sel = D.bad = D.say = null; D.n = ++serial;
+    const q = D.q = D.queue.shift(); D.over = D.fix = false; D.at = 0; D.sel = D.bad = D.say = null; D.n = ++serial;
     if (!q) { if (D.right + D.missed) { D.end = true; } return; }
     const s = DATA[D.id].steps[q.k]; Object.assign(D, chessAt(DATA[D.id], s.ply)); D.ready = false; D.slide = false;
     const me = D, n = D.n;
@@ -130,8 +148,8 @@
       ${board(D.c, { last: D.last, slide: D.slide, n: 'd' + D.n, sel: D.sel, bad: D.bad, hint })}
       ${bar(D.right, D.right + left)}<p class="muted small center">${D.right} right · ${left} left</p>
       <section class="card tsay" aria-live="polite">${D.say ? `<p class="tmsg ${D.say.k}">${esc(D.say.t)}</p>` : ''}${D.over ? `<p class="repr">${words(q.ev)}.</p>` : `<b>${D.ready ? `Black played ${esc(q.b)}. Your move.` : 'Black is moving…'}</b>`}</section>
-      ${D.over ? '<button class="btn main wide" data-rp="next">Next →</button>' : `<div class="tnav"><button class="btn ghost" data-rp="tell" ${D.ready && !D.fix ? '' : 'disabled'}>💡 Show me</button></div>`}`, 'trun');
-    if (D.over && !matchMedia('(pointer:coarse)').matches) main.querySelector('[data-rp=next]').focus({ preventScroll: true });
+      ${D.over ? '<button class="btn main wide" data-rp="next">Next question →</button>' + lineHTML(D, d, s, q) : `<div class="tnav"><button class="btn ghost" data-rp="tell" ${D.ready && !D.fix ? '' : 'disabled'}>💡 Show me</button></div>`}`, 'trun');
+    if (D.over && !D.at && !matchMedia('(pointer:coarse)').matches) main.querySelector('[data-rp=next]').focus({ preventScroll: true });
   }
 
   /* ---------- clicks and dragging ---------- */
@@ -139,6 +157,7 @@
     const what = a.dataset.rp;
     if (what === 'show') show(...a.dataset.v.split(':').map(Number));
     else if (what === 'read') { state(L.id).r[L.k] = 1; save(); return false; }                 // the link itself moves on
+    else if (what === 'go') { const X = L || D, q = L ? L.pick : D.q; goLine(X, q, DATA[X.id].steps[L ? L.k : q.k], +a.dataset.v); }
     else if (what === 'next') { nextQ(); if (D.end) Progress.addXP(5); else redraw(); }
     else if (what === 'again') { D = null; redraw(); }
     else if (what === 'tell' && canMove()) { const T = state(D.id); D.missed++; T.m[D.q.key] = 0; save(); D.queue.splice(Math.min(3, D.queue.length), 0, D.q); D.fix = true; D.say = { k: 'info', t: `Play ${D.q.a}. ${D.q.why}` }; redraw(); }

@@ -15,9 +15,14 @@ import chess
 
 from engine import LINES
 
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from build_trainer import why as move_why      # one short true sentence about a move, from the board alone
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / 'learn' / 'repertoire'
 LIMIT = 40                 # centipawns: an answer may be this much below the engine's first choice (simple beats perfect)
+CONT = 7                   # half-moves shown from the answer on: the answer and three more moves of each side
+DEEP = 'Re1 a6 Bb3 Ba7 Nbd2 Ne7 Nf1'          # how the course goes on after the main line (lesson O01, expert line)
 GOOD = 20                  # other moves this close to the best are called "good too" in the drill, not wrong
 
 ASK = [['Can I take something for free?', 'A piece, or a pawn that nobody guards. Look at the square Black just moved to first.'],
@@ -40,6 +45,9 @@ def main():
     rep = {(r['ply'], r['black']): r for r in json.loads(src.read_text())}
     line = LINES['O01'].split()
     steps, bad, note, count = [], [], [], {}
+    extra = json.loads((HERE / 'lines.json').read_text())
+    full = line + DEEP.split()
+    says = {}
     b = chess.Board()
     for ply, san in enumerate(line):
         if b.turn == chess.WHITE:
@@ -72,10 +80,18 @@ def main():
                     bad.append(f'{ply} {blk}: {a} is only {ev.get(a)}')
                 if ply >= 3 and kind != 'free' and a != 'Nxe5' and p.piece_at(chess.E5) and not defenders(p, chess.E5):
                     note.append(f"{ply} {blk}: e5 is not guarded, but the answer is {a} {ev.get(a)}, not Nxe5 {ev.get('Nxe5')}")
-                p.push_san(a)
+                # the line after the answer: the course's own line behind a main-line move, else the engine's
+                cont = full[ply + 1:ply + 1 + CONT] if blk == line[ply] else (extra.get(f'{ply} {blk}') or next((x[2] for x in r['best'] if x[0] == a), a)).split()[:CONT]
+                if cont[0] != a or len(cont) < CONT:
+                    bad.append(f'{ply} {blk}: line after {a} is {cont}')
+                ix = []
+                for s in cont:
+                    mv = p.parse_san(s)
+                    ix.append(says.setdefault(move_why(p, mv), len(says)))
+                    p.push(mv)
                 loss = max(0, top - min(x['best'][0][1] for x in rep.values() if x['ply'] == ply))
                 ok = [x[0] for x in r['best'] if x[0] != a and top - x[1] <= GOOD]
-                row.append([blk, a, own, ok, ev.get(a, 0), round(1 / (1 + loss / 60), 2) if blk != line[ply] else 1.5])
+                row.append([blk, a, own, ok, ev.get(a, 0), round(1 / (1 + loss / 60), 2) if blk != line[ply] else 1.5, ' '.join(cont[1:]), ix[1:]])
                 count[kind or 'usual'] = count.get(kind or 'usual', 0) + 1
             groups.append({'a': ans or '', 'h': head, 'r': why, 'm': row})
         for x in sorted(left):
@@ -88,7 +104,7 @@ def main():
     if bad:
         sys.exit(1)
     OUT.mkdir(parents=True, exist_ok=True)
-    d = {'id': 'O01', 't': 'Italian Game', 'line': line, 'ask': ASK, 'steps': steps}
+    d = {'id': 'O01', 't': 'Italian Game', 'line': line, 'ask': ASK, 'why': list(says), 'steps': steps}
     (OUT / 'O01.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
 

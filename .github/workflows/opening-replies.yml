@@ -4,6 +4,7 @@ name: Opening replies
 on:
   workflow_dispatch:
   push:
+    branches-ignore: [main]
     paths: ['app/tools/opening_replies/engine.py', '.github/workflows/opening-replies.yml']
 permissions:
   contents: read
