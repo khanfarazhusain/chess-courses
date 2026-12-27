@@ -454,6 +454,7 @@
             top = near.filter((q, i) => v3[i] === b3);
             const nearer = near.filter((q, i) => v3[i] >= b3 - NEARER).sort((p, q) => v3[near.indexOf(q)] - v3[near.indexOf(p)]).slice(0, 3);
             if (near.length > 1) top = stage(near, 4 + more, []);
+            if (near.length > 1) top = stage(near.slice(), 5 + more, []);
             const first2 = Math.max(...top.map(q => vals[order.indexOf(q)]));
             top = top.filter(q => vals[order.indexOf(q)] === first2);
           }
