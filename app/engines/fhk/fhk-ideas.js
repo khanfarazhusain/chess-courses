@@ -9,7 +9,7 @@
 (function (root) {
   'use strict';
   const node = typeof module !== 'undefined' && module.exports;
-  const C = root.AdamCore || (node ? require('../adam2/adam-core.js') : null), M = root.AdamMotifs || (node ? require('../adam2/adam-motifs.js') : null);
+  const C = root.AdamCore || (node ? require('../adam2/adam-core.js') : null), M = root.AdamMotifs || (node ? require('../adam2/adam-motifs.js') : null), X = root.FHKMore || (node ? require('./fhk-more.js') : null);
   const { VAL, NAME, opp, sqName: S, sqIdx, fileOf, rankOf, relRank, dist, centreDist, attacksFrom, attackers, inCheck, pinned, see, kingSq, kingZone, make, pawnFiles, isPassed, loosePieces, undeveloped, castledLike, step } = C;
   const F = 'abcdefgh', P = (a, s) => `${NAME[a[s].t]} on ${S(s)}`, list = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
   const all = (a, c, t) => { const o = []; for (let s = 0; s < 64; s++) if (a[s] && a[s].c === c && (!t || t.includes(a[s].t))) o.push(s); return o; };
@@ -196,6 +196,7 @@
       if (v > -100 && v === max && second <= v - 200) add('R:only-safe', null, `every other move loses at least ${Math.round((v - second) / 100)} more by simple counting`, ['U023', 'U024']);
     }
     M.tactics(a, b, mv, me, extra).forEach(x => add('T:' + x.id, x.name[0].toUpperCase() + x.name.slice(1), x.why, x.lessons));
+    X.tactics(a, b, mv, me, extra).forEach(x => add('N:' + x.id, x.name[0].toUpperCase() + x.name.slice(1), x.why, x.lessons));
     const ch = changes(a, b, mv, me);
     ch.filter(c => c.good).forEach(c => add('C:' + c.id, null, c.text, c.lessons));
     plans(a, me).slice(0, 3).forEach(p => { if (p.fits(mv, b)) add('P:' + p.id, 'Plan: ' + p.name, p.text, p.lessons); });
