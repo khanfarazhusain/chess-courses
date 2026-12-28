@@ -1,0 +1,19 @@
+name: fhk-v-adam-course
+on:
+  push:
+    branches: ['lab-adam-course*']
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: METHOD=course SHARD=${{ matrix.shard }} OUT=c-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js app/engines/adam2 fhk:3000 6 4 3 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'c-${{ matrix.shard }}', path: 'c-*.json' }
