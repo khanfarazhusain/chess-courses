@@ -55,6 +55,8 @@ Progress.reset();          // clear all progress
 
 ## The course in Learn
 
+Middlegame lessons B14A to B14G (Basics, after Lesson 14): written in `tools/basics_rooms.py`, checked with `tools/check_basics_rooms.py <stockfish>`, built with `python3 app/tools/build_basics_rooms.py`. Run that last one again after `build_basics.py`, which deletes B*.json and rewrites part 1.
+
 The lessons come from `unified-course/lessons/` (the merged edition). A script turns them into app data:
 
 ```

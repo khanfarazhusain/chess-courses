@@ -734,7 +734,7 @@ function studyStepHTML() {
       return h + '</section>';
     }
     h += `${step}${walkBoard(w, openFlip(ST.U), boardOptPart(ST.U))}
-      <div class="wktext"><h2 class="stitle">${esc(w.h)}</h2></div>
+      <div class="wktext"><h2 class="stitle">${esc(w.h)}</h2>${w.anim && w.anim.manual ? '<p class="plead"><b class="pstep"></b></p>' : ''}</div>
       ${nav}`;
     return h + '</section>';
   } else if (s.t === 'intro') {
