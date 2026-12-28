@@ -21,7 +21,7 @@ async function run([name, hash, clicks], width) {
   try {
     for (const c of clicks) { const l = p.locator(c).filter({ visible: true }).first(); await l.click({ timeout: 8000 }); }
     await p.locator('.board:visible, #board > div').first().waitFor({ timeout: 12000 }); await p.waitForTimeout(700);
-  } catch (e) { errs.push('no board: ' + (await p.evaluate(() => (document.querySelector('#main') || document.body).innerText.replace(/\s+/g, ' ').slice(0, 260)))); }
+  } catch (e) { errs.push(String(e).replace(/\s+/g, ' ').slice(0, 500) + ' no board: ' + (await p.evaluate(() => (document.querySelector('#main') || document.body).innerText.replace(/\s+/g, ' ').slice(0, 260)))); }
   const s = await p.evaluate(() => {
     const vis = e => e.getClientRects().length > 0, boards = [...document.querySelectorAll('.board:not(.cpast), #board')].filter(vis), btns = [...document.querySelectorAll('[data-cm]')].filter(vis);
     const b = boards[0]; let pcs = b && b.id === 'board' ? [...b.children].filter(x => x.firstChild).map(x => x.dataset.s + x.firstChild.alt[0] + x.firstChild.alt[1].toUpperCase()) : b ? [...b.querySelectorAll('.sq')].filter(x => x.querySelector('.pc')).map(x => { const m = x.querySelector('.pc').className.match(/pc (w|b) p-(\w)/); return (x.dataset.sq || x.dataset.lsq) + m[1] + m[2]; }) : [];
