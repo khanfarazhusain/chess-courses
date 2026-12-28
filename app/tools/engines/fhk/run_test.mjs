@@ -1,5 +1,5 @@
 // Runs app/engines/fhk/test.html in Chromium and saves the result.
-//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play|coach|lab|analysis> <out.json>
+//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play|coach|lab|analysis|course> <out.json>
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 const [base, part, out] = process.argv.slice(2);
@@ -33,6 +33,18 @@ if (part === 'play') {                                     // the real Play tab:
   for (const k of ['you', 'why']) await page.locator(`[data-cdrop="${k}"] > summary`).click();
   await page.screenshot({ path: out.replace('.json', '-game.png'), fullPage: true });
   r = { card: await page.evaluate(() => document.getElementById('coach').innerText) }; r.ok = /costs [0-9.]+ pawns/.test(r.card) && /PLAN/i.test(r.card) && /HIS THREAT/i.test(r.card);
+} else if (part === 'course') {                            // the course's own examples: the card names the idea and links to its lesson, and the lesson opens
+  await page.goto(new URL('#play', base).href); await page.waitForFunction(() => window.FHKView && window.Chess && window.AdamLessons && Engines.fhk);
+  const want = [['1k2r3/1q1r1p1p/1P6/1QR2p2/4b3/3P2PB/2PK1P1P/8 w - - 0 1', 'interference', 'M23'], ['r1b2rk1/ppp2ppp/3p1n2/8/3q4/3B4/PPP2PPP/R1BQ1RK1 w - - 0 1', 'Greek gift', 'M133'], ['2r2r2/ppb4k/2p3p1/2Pp3p/1P2P3/P4NqP/2Q3P1/4RRK1 b - - 0 1', 'exchange sacrifice', 'M108'],
+    ['4r2k/1b1n1rp1/pp1qp1Rp/2p2p2/2PP4/2NB3R/PP1Q1PPP/6K1 w - - 0 1', 'Triangle mate', 'M68'], ['8/K7/8/8/8/8/3pk3/7Q w - - 0 1', 'Queen against pawn', 'M175'], ['1. e4 e5 2. Nf3 Nc6 3. Bc4', 'Italian Game', 'O01']];
+  const got = []; for (const [at, name, id] of want) got.push(await page.evaluate(async ([at, name, id]) => {
+    const c = new Chess(), fens = []; let fen = at; if (at[1] === '.') { const g = new Chess(); g.load_pgn(at); g.history().forEach(m => { fens.push(c.fen()); c.move(m); }); fen = c.fen(); }
+    const r = await Engines.fhk.coach(fen, { level: 5, fens }), d = document.createElement('div'); d.innerHTML = FHKView.card(r); d.id = 'fhkcourse'; const old = document.getElementById('fhkcourse'); if (old) old.remove(); document.body.prepend(d); d.querySelectorAll('details').forEach(x => { x.open = true; });
+    return { id, move: r.san, named: d.textContent.includes(name), linked: !!d.querySelector(`a[href="#learn/${id}"]`), method: /How to find this move/.test(d.textContent), bad: /undefined|NaN/.test(d.textContent) }; }, [at, name, id]));
+  await page.locator('#fhkcourse').screenshot({ path: out.replace('.json', '-card.png') });
+  const lessons = []; for (const [, , id] of want) { await page.goto(new URL('#learn/' + id, base).href); await page.waitForTimeout(1500); lessons.push(await page.evaluate(() => (document.body.innerText.match(/([^\n]+)\s+(?:★+\s+)?\d+ points/) || [])[1] || '')); }
+  await page.screenshot({ path: out.replace('.json', '-lesson.png') });
+  r = { got, lessons, ok: got.every(g => g.named && g.linked && g.method && !g.bad) && lessons.every(Boolean) };
 } else if (part === 'lab') {                               // Puzzle Lab with FHK: every step of its calculation, and the first 12 puzzles
   await page.addInitScript(() => localStorage.setItem('chesscourse.adamver', 'fhk'));
   await page.goto(new URL('puzzle-lab/', base).href); await page.waitForSelector('#board img'); await page.click('#start');

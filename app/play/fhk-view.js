@@ -16,7 +16,7 @@
     const shown = c.ideas.filter(i => i.rule), hints = c.ideas.filter(i => !i.rule && !(i.id.startsWith('C:') && i.pct == null));
     const idea = i => row(i.rule ? '✓' : '•', i.rule ? 'ok' : '', `<b>${esc(i.title)}</b>: ${esc(i.why)}`, i.lessons, badge(i));
     return `<div class="fcard"><p class="flead">${r.reasons.map(esc).join(' ')}</p>${c.quiet ? `<p class="fquiet"><b>Quiet move: ${esc(c.quiet.label)}</b> ${c.quiet.text === c.lead ? '' : esc(c.quiet.text)} ${link(c.quiet.lessons)}</p>` : ''}
-      ${c.opening ? part('Opening', row('📖', '', `<b>${esc(c.opening.name)}</b>${c.opening.now ? c.opening.next ? ': this move stays in the course line' : ': the course line ends here or goes another way' : ': the game has left the course line'}`, [`${c.opening.id}|${c.opening.name}`])) : ''}
+      ${c.opening ? part('Opening', row('📖', '', `<b>${esc(c.opening.name)}</b>${c.opening.now ? c.opening.next ? ': this move stays in the course line' : ': the course line ends here or goes another way' : ': the game has left the course line'}`, c.opening.lessons)) : ''}
       ${c.threat ? part('His threat', row(c.threat.real || c.threat.check ? '!' : '•', c.threat.real || c.threat.check ? 'no' : '', esc(c.threat.text), c.threat.real ? c.threat.lessons : [])) : ''}
       ${part('Rules behind the move', shown.map(idea).join(''))}
       ${part('Plan', c.plans.slice(0, 2).map(p => row(p.now ? '▶' : '•', p.now ? 'ok' : '', `<b>${esc(p.name)}</b>${p.now ? ' (this move helps it)' : ''}: ${esc(p.text)}`, p.lessons)).join(''))}

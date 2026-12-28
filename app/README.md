@@ -332,7 +332,7 @@ with the SHA-256 of every file and the small changes to three of them. It runs i
 To update: copy the files again, repeat the changes, renew `VERSION.json`, raise the version in `sw.js`, and run the
 "FHK engine test" workflow (or open `engines/fhk/test.html`). `positions.json` and `examples.json` are only used by the test so far.
 
-**FHK as coach** (`engines/fhk/fhk-ideas.js`, `fhk-coach.js`; card: `play/fhk-view.js`). `Engines.fhk.coach(fen)` gives the move, his threat (null-move test),
+**FHK as coach** (`engines/fhk/fhk-ideas.js`, `fhk-more.js` (tactics, sacrifices, mate patterns and endings that Adam 2.0's list lacks, and "How to find this move"), `fhk-openings.js` (position -> opening lesson; rebuild with `node tools/engines/fhk/build_openings.js` after changing an O lesson), `fhk-coach.js`; card: `play/fhk-view.js`). `Engines.fhk.coach(fen)` gives the move, his threat (null-move test),
 the plan, the tactics by name, the pawn structure with advice, what the move changed, the kind of quiet move, the course rules with links to the lessons, and the
 search depth by depth. `Engines.fhk.explain(fen, move)` says what a played move costs and which rule it broke. `Engines.fhk.review(moves)` reads a whole game.
 As a coach FHK always uses its highest level (3 seconds for the main search). `play/coach-pick.js` is the one choice of coach (Adam 2.0, Adam 4.0, FHK) for the game analysis,

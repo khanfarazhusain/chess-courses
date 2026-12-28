@@ -158,7 +158,7 @@ var FHKCoach = (function () {
     const reply = pv[1] ? { uci: pv[1], san: sanLine(d.fen, pv)[1] } : null;
     return { bestmove: uci, san: w.san, eval: x.main.score, score: { cp: mine.calc }, evalText: MEExplain.scoreText(x.main.score), depth: x.main.depth, nodes: x.main.nodes, pv, line: sanLine(d.fen, pv), core: FHKW.ok() ? 'wasm-net' : 'js',
       reasons, candidates: L, phase: x.rules.phase, last: x.last && { san: x.last.san, sq: [SQ(x.last.f), SQ(x.last.t)], did: lastDid(x) }, reply,
-      coach: { lead, threat, ideas, changes: best.changes, plans, quiet, pawns: I.pawns(x.a, x.me), board: I.board(x.a, x.me), line, kept, broke, deep: deepOf(x), opening: opening && Object.assign(opening, { next: !!(next && next.id.slice(0, 3) === opening.id.slice(0, 3)) }), endings, method, sources: V.about || null },
+      coach: { lead, threat, ideas, changes: best.changes, plans, quiet, pawns: I.pawns(x.a, x.me), board: I.board(x.a, x.me), line, kept, broke, deep: deepOf(x), opening: opening && Object.assign(opening, { next: !!(next && next.now && next.ids.some(q => opening.ids.some(w => w.slice(0, 3) === q.slice(0, 3)))), lessons: opening.ids.map(q => q + '|' + FHKOpenings.NAMES[q]) }), endings, method, sources: V.about || null },
       ms: Date.now() - t0 };
   }
   // what his last move did, in the words of "what changed"
