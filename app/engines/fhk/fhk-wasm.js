@@ -1,12 +1,12 @@
 /* FHK Engine fast core: our own C engine (tools/fhk-engine.c) compiled to WebAssembly, with FHK-Net,
  * our own neural evaluation trained on public games + FHK self-play. Used for 'play'; falls back to JS. */
 var FHKW = (function () {
-  var X = null, failed = false;
+  var X = null, failed = false, onIter = null;   // chess-courses: onIter sees every finished depth of a search
   function load(url) { var x = new XMLHttpRequest(); x.open('GET', url, false); x.responseType = 'arraybuffer'; x.send(); if (x.status !== 200 && x.status !== 0) throw new Error('load ' + url); return x.response; }
   function init() {
     if (X || failed) return X;
     try {
-      var inst = new WebAssembly.Instance(new WebAssembly.Module(load('fhk.wasm')), { env: { host_now: function () { return Date.now(); }, host_iter: function () {} } });
+      var inst = new WebAssembly.Instance(new WebAssembly.Module(load('fhk.wasm')), { env: { host_now: function () { return Date.now(); }, host_iter: function (d, s, n, l) { if (onIter) onIter({ depth: d, score: s, nodes: n, pv: Array.prototype.slice.call(new Int32Array(X.memory.buffer, X.ptr_pv(), l)) }); } } });
       X = inst.exports; var mem = X.memory.buffer;
       var a = new Int32Array(mem, X.ptr_pst_mg(), 16 * 120), b = new Int32Array(mem, X.ptr_pst_eg(), 16 * 120);
       for (var p = 0; p < 16; p++) for (var s = 0; s < 120; s++) { a[p * 120 + s] = MEEngine.PST_MG[p][s]; b[p * 120 + s] = MEEngine.PST_EG[p][s]; }
@@ -28,7 +28,7 @@ var FHKW = (function () {
     new Int8Array(mem, E.ptr_board(), 120).set(pos.b);
     var rf = opts.moves || []; if (rf.length) new Int32Array(mem, E.ptr_rootFilter(), rf.length).set(rf);
     E.set_state(pos.side, pos.castle, pos.ep, pos.half, hs.length, rf.length);
-    var mv = E.go(opts.time || 1000, opts.depth || 0, opts.nodes || 0); if (!mv) return null;
+    onIter = opts.onIter || null; var mv = E.go(opts.time || 1000, opts.depth || 0, opts.nodes || 0); onIter = null; if (!mv) return null;
     var l = E.res_pvlen(); var pv = Array.prototype.slice.call(new Int32Array(E.memory.buffer, E.ptr_pv(), l));
     return { move: mv, score: E.res_score(), depth: E.res_depth(), pv: pv, nodes: E.res_nodes() };
   }

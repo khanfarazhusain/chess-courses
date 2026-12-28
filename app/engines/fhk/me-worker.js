@@ -2,6 +2,12 @@
  * Messages out: {id, ok, result} */
 importScripts('me-engine.js', 'me-explain.js', 'me-rules.js', 'fhk-wasm.js', 'fhk-analyze.js');
 const S = new MEEngine.Searcher(19);
+// chess-courses: the coach (fhk-coach.js) and the course files it reads, loaded the first time they are asked for
+function coachReady() {
+  if (typeof FHKCoach !== 'undefined') return;
+  self.window = self;                                // chess.js puts Chess on window
+  importScripts('../../practice/chess.js', ...['core', 'rules', 'book', 'motifs', 'search-wasm', 'search', 'weights', 'judgment'].map(f => '../adam2/adam-' + f + '.js'), '../adam2/adam.js', 'fhk-ideas.js', 'fhk-verified.js', 'fhk-coach.js');
+}
 onmessage = function (e) {
   const d = e.data || {};
   try {
@@ -15,6 +21,8 @@ onmessage = function (e) {
     else if (d.cmd === 'newgame') { S.clear(); FHKW.clear(); result = true; }
     else if (d.cmd === 'core') result = FHKW.ok() ? 'wasm-net' : 'js';
     else if (d.cmd === 'think') result = FHKAnalyze.think(d, S); // chess-courses: fhk-analyze.js
+    else if (d.cmd === 'coach') { coachReady(); result = FHKCoach.coach(d, S); }
+    else if (d.cmd === 'explain') { coachReady(); result = FHKCoach.explain(d, S); }
     postMessage({ id: d.id, ok: true, result });
   } catch (err) { postMessage({ id: d.id, ok: false, error: String(err && err.message || err) }); }
 };

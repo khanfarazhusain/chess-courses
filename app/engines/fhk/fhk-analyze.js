@@ -8,6 +8,14 @@ var FHKAnalyze = (function () {
   let last = null;                                         // the last search, so the reasons asked for next need no second one
   const before = fens => (fens || []).map(f => { const p = new E.Position(f); return { b: p.b, side: p.side, castle: p.castle, ep: p.ep, half: p.half }; });
   const go = (pos, S, o) => FHKW.go(pos, o) || S.go(pos, { time: o.time, depth: o.depth, moves: o.moves });
+  // the main search of a position; asked again (for the reasons, for the coach) it is not repeated
+  function search(d, S, pos, prev) {
+    const key = JSON.stringify([d.fen, d.fens || [], d.time || 0, d.depth || 0]);
+    if (last && last.key === key) return last.main;
+    const deep = [], main = go(pos, S, { time: d.time || 1000, depth: d.depth || 0, prev, onIter: x => deep.push(x) });
+    last = { key, main: Object.assign({ deep }, main) };
+    return last.main;
+  }
   const scoreOf = s => (Math.abs(s) > E.MATE_BOUND ? { mate: s > 0 ? Math.ceil((E.MATE - s) / 2) : -Math.ceil((E.MATE + s) / 2) } : { cp: s });
 
   function reasonsFor(pos, S, main, prev) {
@@ -34,14 +42,12 @@ var FHKAnalyze = (function () {
       return { bestmove: null, san: null, eval: mated ? -E.MATE : 0, score: mated ? { mate: 0 } : { cp: 0 }, evalText: mated ? 'checkmate' : 'stalemate',
         depth: 0, nodes: 0, pv: [], line: [], core, ms: 0, reasons: [mated ? 'Checkmate: koi chaal nahi bachi.' : 'Stalemate: koi chaal nahi bachi, game draw hai.'] };
     }
-    const key = JSON.stringify([d.fen, d.fens || [], d.time || 0, d.depth || 0]);
-    const main = last && last.key === key ? last.main : go(pos, S, { time: d.time || 1000, depth: d.depth || 0, prev });
-    last = { key, main };
+    const main = search(d, S, pos, prev);
     const r = { bestmove: pos.uci(main.move), san: pos.san(main.move), eval: main.score, score: scoreOf(main.score), evalText: X.scoreText(main.score),
       depth: main.depth, nodes: main.nodes, pv: main.pv.map(m => pos.uci(m)), line: X.sanLine(pos, main.pv.slice(0, 8)), core };
     if (d.reasons) r.reasons = reasonsFor(pos, S, main, prev);
     r.ms = Date.now() - t0;
     return r;
   }
-  return { think };
+  return { think, search, go, before, scoreOf };
 })();
