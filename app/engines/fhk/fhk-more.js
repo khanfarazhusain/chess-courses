@@ -37,6 +37,7 @@
     crossbow: ['Crossbow mate', 'M72|Crossbow Mate', "the queen stands a knight's move away and takes four squares, the bishop gives the check"],
     bannister: ["Bannister's mate", 'M45|Queen and Bishop (Bannister)', 'the bishop gives the check and the queen takes the escape squares'],
     swine: ['Blind swine mate', 'M47|Two Rooks on the Seventh (Blind Swine)', 'two rooks on the seventh rank mate the king behind his own pawns'],
+    tworooks: ['Two-rook mate', 'M47|Two Rooks on the Seventh (Blind Swine)', 'one rook gives the check, the other protects it or takes the escape squares'],
     killbox: ['Kill box mate', 'M57|Kill Box Mate', 'the rook checks next to the king; the queen protects it and closes the box'],
     vukovic: ["Vukovic's mate", 'M69|Vukovic Mate', 'the protected rook checks next to the king; the knight takes the squares it cannot reach'],
     mayet: ["Mayet's mate", "M61|Mayet's Mate (Rook and Bishop)", 'the rook lands next to the king, protected by a bishop from far away'],
@@ -66,6 +67,7 @@
     }
     if (t === 'r') {
       if (relRank(c0, me) === 6 && mine('r').filter(s => relRank(s, me) === 6).length > 1) has('swine');
+      else if (mine('r').some(s => s !== c0 && (sup.includes(s) || free.some(z => covers(s, z))))) has('tworooks');
       if (near && !diag) {
         if (sup.some(s => b[s].t === 'q')) has('killbox');
         if (mine('n').some(s => free.some(z => covers(s, z))) && sup.length) has('vukovic');
