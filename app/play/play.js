@@ -43,7 +43,7 @@
       level: s => `Level ${s.level || 5} · ${ADAM3_LV[(s.level || 5) - 1][1]}`, eloOf: () => null },
     { id: 'fhk', name: 'FHK', ic: '🚀', tag: 'Own engine · built in · strong, and says why',
       note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons (in Hinglish). It has no measured Elo here, so games do not change your rating.',
-      def: { level: 2 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
+      def: { level: 5 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${FHK_LV[s.level - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
@@ -103,6 +103,8 @@
   // the first Adam is no longer in the app: saved settings and a saved game move to Adam 2.0
   const toAdam2 = o => { if (o && o.eng === 'adam') o.eng = 'adam2'; };
   [D.set, D.set.cvc.w, D.set.cvc.b, D.game, D.game && D.game.sides && D.game.sides.w, D.game && D.game.sides && D.game.sides.b].concat(D.hist).forEach(toAdam2);
+  // FHK used to start at level 2 (only 4 half-moves deep). A saved level 2 goes to full strength once; a level chosen after that stays.
+  if (!D.set.fhkFull) { D.set.fhkFull = 1; [D.set.s, D.set.cvc.w.ss, D.set.cvc.b.ss].forEach(s => { if (s && s.fhk && s.fhk.level === 2) s.fhk.level = 5; }); }
   if (window.Games) Games.importOld(D.hist);
   const SPEED = { slow: 2000, normal: 700, fast: 80 };
   const saveP = () => { record(); try { localStorage.setItem(PKEY, JSON.stringify(D)); } catch (e) { /* storage full */ } };
@@ -115,7 +117,7 @@
   let G = D.game, ch = null;          // G: {eng, s, color, moves:[uci], fens:[...], flip, undos, result, why, rated, oppElo, start}
   if (G) G.reviewing = false;          // a review cut off when the app closed starts again
   let view = 'setup';                 // always open on the setup screen; an unfinished game waits behind "Back to your game"
-  let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, sure = null;
+  let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, lastDepth = '', sure = null;
   const stats = { illegal: 0, engineMoves: 0 };     // read by the tests
 
   function rebuild() {
@@ -326,7 +328,7 @@
     // keep the move on screen for at least a moment so the player sees it happen
     const wait = 250 - (performance.now() - t0); if (wait > 0) await new Promise(res => setTimeout(res, wait));
     if (my !== tok) return;
-    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0);
+    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0); lastDepth = pl.eng === 'fhk' && r.depth ? `depth ${r.depth}${r.core === 'js' ? ' · slow mode' : ''}` : '';
     // match the engine's answer to a legal move (a promotion without a piece letter becomes a queen)
     const all = ch.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
     const fit = u => u && (all.includes(u) ? u : all.includes(u.slice(0, 4) + 'q') ? u.slice(0, 4) + 'q' : null);
@@ -453,7 +455,7 @@
     const name = isEng ? `${e.ic} ${e.name}` : '🙂 You', sub = isEng ? e.level(pl.s) : `Elo ${myElo()}`;
     const turn = !G.result && ch.turn() === color;
     const st = isEng && thinking ? '<span class="pthink">thinking<i>.</i><i>.</i><i>.</i></span>'
-      : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s</span>` : '';
+      : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s${lastDepth ? ' · ' + lastDepth : ''}</span>` : '';
     const l = G.clock ? left(color) : null, clk = G.clock ? `<span class="pclk ${turn && G.clock.since != null ? 'run' : ''} ${l < 20000 ? 'low' : ''}" data-clk="${color}">${fmtClock(l)}</span>` : '';
     const back = first ? '<button class="lback pback" data-pa="back" aria-label="Back">←</button>' : '';
     return `<div class="pbar ${turn ? 'on' : ''}">${back}<i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b> <small>(${escp(sub)})</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
