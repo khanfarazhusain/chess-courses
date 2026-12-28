@@ -370,6 +370,7 @@ function buildF(r){
   const add=(on,title,items,o)=>F.push(Object.assign({on,title,items,lines:[],ar:[],sq:[]},o));
   const t=c.threat,mate=v=>Math.abs(v)>90000,num=v=>mate(v)?(v>0?'mate for me':'mate for them'):(v>=0?'+':'')+(v/100).toFixed(2);
   add('Threat','⚠ What does he want?',(r.last?[`His last move: ${r.last.san}${r.last.did.length?': '+r.last.did.join('; '):''}`]:[]).concat(t?[t.text]:[],t&&t.line&&t.real?[`His idea: ${t.line.join(' ')}`]:[]),{ar:(r.last?[[...r.last.sq,'his']]:[]).concat(t&&t.uci?[au(t.uci,'threat')]:[])});
+  (c.endings||[]).forEach(e=>add('Ending','🏁 '+e.name,[e.text],{grp:'Board'}));
   add('Tactics','🎯 Tactics on the board now',c.board.length?c.board.map(b=>`${b.side==='mine'?'For me':'Against me'}: ${b.name}. ${b.why}`):['No hanging piece, no pin, no weak back rank.'],{grp:'Board',sq:[].concat(...c.board.map(b=>b.sq.map(q=>[q,b.side==='mine'?'target':'danger'])))});
   const P=c.pawns.filter(p=>p.sq.length||p.kind==='structure'||p.kind==='centre');
   add('Pawns','♟ Pawn structure',P.map(p=>`${p.text}. ${p.advice}`),{sq:[].concat(...P.map(p=>p.sq.map(q=>[q,p.side==='mine'?'weak':'target'])))});
@@ -382,8 +383,8 @@ function buildF(r){
   if(D.length)add('Calculate',`🔬 Deeper and deeper: ${r.depth} half-moves`,[`FHK looked at ${r.nodes.toLocaleString('en')} positions.`,'It calculates everything 1 half-move deep, then 2, then 3 … Each step below is one of them.',`Its choice changed ${D.filter(d=>d.changed).length} time${D.filter(d=>d.changed).length===1?'':'s'} on the way.`],{grp:'Depth'});
   D.forEach(d=>{add('Calculate',`Depth ${d.depth}: ${d.san} (${num(d.v)})`,[d.changed?`🔄 Looking ${d.depth} half-moves ahead, ${d.san} is better than ${was}.`:was?`Still ${d.san}.`:`First idea: ${d.san}.`,`Line: ${d.line.join(' ')}`,`${d.nodes.toLocaleString('en')} positions so far`],{grp:'Depth',kind:'mine',keytext:KEYF,lines:d.pv.slice(0,8).map((u,k)=>[u,k])});was=d.san});
   // the main line, told move by move, to the end of the calculation
-  const g=position(ply),told=[],tac=new Map(c.line.map(x=>[x.i,x]));
-  r.pv.forEach((u,k)=>{const m=mv(g,u);if(!m)return;const x=tac.get(k);told.push([`${m.color===me?'I play':'They play'} ${m.san}${m.captured?`, taking the ${PC[m.captured]}`:''}${x?` → ${x.name}: ${x.why}`:''}`,u,k])});
+  const g=position(ply),told=[],tac=new Map();c.line.forEach(x=>tac.set(x.i,(tac.get(x.i)||[]).concat(x)));
+  r.pv.forEach((u,k)=>{const m=mv(g,u);if(!m)return;const x=tac.get(k);told.push([`${m.color===me?'I play':'They play'} ${m.san}${m.captured?`, taking the ${PC[m.captured]}`:''}${x?` → ${x.map(q=>`${q.name}: ${q.why}`).join('; ')}`:''}`,u,k])});
   for(let i=0;i<told.length;i+=4)add('Calculate',`📏 The main line, half-moves ${i+1} to ${Math.min(i+4,told.length)} of ${told.length}`,told.slice(i,i+4).map(x=>x[0]),{grp:'Line',kind:'mine',keytext:KEYF,lines:told.slice(0,i+4).map(x=>[x[1],x[2]])});
   add('Move',`Final choice: ${r.san}`,r.reasons.concat(c.quiet?[`Quiet move: ${c.quiet.label}. ${c.quiet.text}`]:[],c.ideas.map(i=>`${i.rule?'✅':'🟡'} ${i.title}${r.reasons[0].includes(i.why)?'':': '+i.why}${pc(i)}`),c.changes.filter(x=>!x.good).map(x=>`➖ ${x.text}`)),{ar:[au(r.bestmove,'mine')]});
   if(cur&&cur.review)F.push(playedStep(r));

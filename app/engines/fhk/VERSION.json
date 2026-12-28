@@ -10,6 +10,8 @@
   "fhk-coach.js",
   "fhk-engine.js",
   "fhk-ideas.js",
+  "fhk-more.js",
+  "fhk-openings.js",
   "fhk-verified.js",
   "test.html",
   "test.js",
@@ -30,8 +32,8 @@
   },
   "me-worker.js": {
    "upstream_sha256": "a6716a3521736fa0c0916d51a3c8a797d57d8c604229a64245504ea56f2d58d4",
-   "here_sha256": "4228052942114671dbf04d7e243584f9b5d00630405b4b436ee4b32f81004707",
-   "changed": "loads fhk-analyze.js and, for the coach, fhk-ideas.js and fhk-coach.js; three more commands ('think', 'coach', 'explain')"
+   "here_sha256": "c9ad6d54e2316fea09380d6442790c086ad2a7e18f59cec38b1a8006c9c8a4ac",
+   "changed": "loads fhk-analyze.js and, for the coach, fhk-more.js, fhk-openings.js, fhk-ideas.js and fhk-coach.js; three more commands ('think', 'coach', 'explain')"
   },
   "fhk.wasm": {
    "upstream_sha256": "47bc78b1f6c9a078d958e6b6a00dad8412676e784144c97f8528252eb4b5471b"

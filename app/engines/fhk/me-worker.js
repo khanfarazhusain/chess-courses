@@ -6,7 +6,7 @@ const S = new MEEngine.Searcher(19);
 function coachReady() {
   if (typeof FHKCoach !== 'undefined') return;
   self.window = self;                                // chess.js puts Chess on window
-  importScripts('../../practice/chess.js', ...['core', 'rules', 'book', 'motifs', 'search-wasm', 'search', 'weights', 'judgment'].map(f => '../adam2/adam-' + f + '.js'), '../adam2/adam.js', 'fhk-ideas.js', 'fhk-verified.js', 'fhk-coach.js');
+  importScripts('../../practice/chess.js', ...['core', 'rules', 'book', 'motifs', 'search-wasm', 'search', 'weights', 'judgment'].map(f => '../adam2/adam-' + f + '.js'), '../adam2/adam.js', 'fhk-more.js', 'fhk-openings.js', 'fhk-ideas.js', 'fhk-verified.js', 'fhk-coach.js');
 }
 onmessage = function (e) {
   const d = e.data || {};

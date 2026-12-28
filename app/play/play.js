@@ -266,12 +266,36 @@
 
   // Adam 4.0 and FHK: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
-    (eng === 'fhk' ? Engines.fhk.coach(fen, Object.assign({}, o, { uci: g.moves[ply], level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
-      if (G !== g || g.moves.length !== ply + 1 || !r.reasons) return;
+    const uci = g.moves[ply];
+    (eng === 'fhk' ? Engines.fhk.coach(fen, Object.assign({}, o, { uci, level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
+      if (!r.reasons || g.moves[ply] !== uci) return;       // taken back meanwhile
+      if (eng === 'fhk') (g.whys = g.whys || {})[ply] = { uci, san: r.san, reasons: r.reasons };   // the reason of every FHK move stays with the game
+      if (G !== g) return saveP();
+      if (g.moves.length !== ply + 1) { saveP(); draw(); return; }
       g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine, coach: r.coach, line: r.line, depth: r.depth };
-      saveP(); draw();
+      saveP(); draw(); if (eng === 'fhk') fillWhys();
     }).catch(() => { /* the game goes on without the reasons */ });
   }
+
+  // FHK moves without a reason yet (engine games run faster than the reasons, or the page was closed): one after another, newest first
+  let filling = false;
+  async function fillWhys() {
+    if (filling || !G) return; filling = true;
+    const g = G, by = p => (g.mode === 'cvc' ? g.sides[(START_TURN(g) === 'w') === (p % 2 === 0) ? 'w' : 'b'].eng : (p % 2 === 0) === (START_TURN(g) === g.color) ? null : g.eng), bad = new Set();
+    try {
+      while (G === g) {
+        let p = g.moves.length - 1; while (p >= 0 && (by(p) !== 'fhk' || bad.has(p + g.moves[p]) || ((g.whys || {})[p] || {}).uci === g.moves[p])) p--;
+        if (p < 0) break;
+        const uci = g.moves[p], cut = g.mode === 'cvc';
+        try {
+          const r = await Engines.fhk.coach(g.fens[p], Object.assign({ uci, moves: g.moves.slice(0, p), fens: g.fens.slice(0, p) }, cut ? { level: 5, time: 500 } : { level: 5 }));
+          if (g.moves[p] === uci && r.reasons) { (g.whys = g.whys || {})[p] = { uci, san: r.san, reasons: r.reasons }; saveP(); if (G === g) draw(); } else bad.add(p + uci);
+        } catch (e) { bad.add(p + uci); }
+      }
+    } finally { filling = false; }
+    if (G && G !== g) fillWhys();
+  }
+  const START_TURN = g => g.fens[0].split(' ')[1];
 
   async function think() {
     if (!engTurn() || thinking) return;
@@ -329,7 +353,9 @@
       if (my !== tok) return;
       thinking = false;
     }
+    if (cvc() && pl.eng === 'fhk' && G.why2 && G.why2.own) (G.whys = G.whys || {})[ply] = { uci, san: G.why2.san, reasons: G.why2.reasons };
     play(uci, true);
+    if (cvc() && pl.eng === 'fhk') fillWhys();
     if (why) why();                                 // FHK is quick: asked earlier, the reasons could come before the move is on the board
   }
 
@@ -491,7 +517,7 @@
       </div>
       ${coachOn() ? Coach.html() : ''}
       <section class="card">${window.Coach && !cvc() && !coachOn() ? Coach.switchHTML() : ''}${window.EvalStrip ? EvalStrip.switchHTML() : ''}</section>
-      ${whyHTML()}
+      ${whyHTML()}${whysHTML()}
       ${cvc() ? '' : reviewHTML()}
       ${fold('mv', `📝 Moves <small>${Math.ceil(G.moves.length / 2)}</small>`, `<div class="pmoves" id="pmoves">${movesHTML()}</div>
         <button class="btn ghost wide" data-pa="addpz">➕ Add this position to puzzles</button>
@@ -525,6 +551,11 @@
   const fold = (k, title, body, cls = '') => `<details class="card pfold ${cls}" data-fold="${k}" ${folds[k] ? 'open' : ''}><summary>${title}</summary><div class="pfbody">${body}</div></details>`;
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.fold; if (k) folds[k] = e.target.open; }, true);
   function whyHTML() { return ref(whyCard()); }
+  // every move FHK played in this game, each with its reasons
+  function whysHTML() {
+    const L = Object.entries(G.whys || {}).filter(([p, w]) => G.moves[p] === w.uci).sort((a, b) => b[0] - a[0]); if (!L.length) return '';
+    return fold('whys', `🧑‍🏫 Why FHK played each move <small>${L.length}</small>`, L.map(([p, w]) => `<p class="small"><b>${Math.floor(p / 2) + 1}${p % 2 ? '…' : '.'} ${escp(w.san)}</b> ${w.reasons.map(escp).join(' ')}</p>`).join(''), 'pwhy');
+  }
   function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : explains(G.eng))) return '';
     const who = escp(w.who || 'Adam');

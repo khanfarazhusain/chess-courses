@@ -5,7 +5,7 @@
  * the course rules of Adam 2.0 (../adam2/adam-rules.js): FHK decides which move is good, the course says why.
  * Each idea carries the share of cases in which Stockfish agreed with it (fhk-verified.js): 90% or more is a rule, less is a pattern. */
 var FHKCoach = (function () {
-  const E = MEEngine, C = AdamCore, M = AdamMotifs, I = FHKIdeas, { search, go, before, scoreOf } = FHKAnalyze;
+  const E = MEEngine, C = AdamCore, M = AdamMotifs, I = FHKIdeas, N = FHKMore, { search, go, before, scoreOf } = FHKAnalyze;
   const { NAME, VAL, sqName: SQ, opp } = C, V = (typeof FHKVerified !== 'undefined' && FHKVerified) || { ideas: {} };
   const MATE = 100000, val = s => (s > E.MATE_BOUND ? MATE - (E.MATE - s) : s < -E.MATE_BOUND ? -MATE + (E.MATE + s) : s);   // the app counts mate as 100000 - moves
   const split = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
@@ -60,15 +60,18 @@ var FHKCoach = (function () {
   }
   // patterns in the line, named move by move
   // the motif texts are written for the side that moves; a move of the other side is told from my side: my <-> his, I <-> he
+  const S3 = v => (/(s|ch|sh)$/.test(v) ? v + 'es' : v + 's'), VERBS = 'give get destroy threaten attack move take play need see answer win open'.split(' '), ONE = Object.fromEntries(VERBS.map(v => [v, S3(v)])), MANY = Object.fromEntries(VERBS.map(v => [S3(v), v]));
   const SWAP = { my: 'his', his: 'my', i: 'he', he: 'I', me: 'him', him: 'me', mine: 'his' };
-  const swap = s => s.replace(/\b(I|he) (am|is|has|have|moves|takes|move|take|play|plays)\b/g, (_, p, v) => (p === 'I' ? 'he ' + ({ am: 'is', have: 'has', move: 'moves', take: 'takes', play: 'plays' }[v] || v) : 'I ' + ({ is: 'am', has: 'have', moves: 'move', takes: 'take', plays: 'play' }[v] || v)).replace(/^(\w+)/, '$1\u0001')).replace(/\b(my|his|I|he|me|him|mine)\b(?!\u0001)/g, w => SWAP[w.toLowerCase()]).replace(/\u0001/g, '');
-  function inLine(fen, pv, me = new Chess(fen).turn()) {
-    const c = new Chess(fen), out = [];
-    pv.slice(0, 8).forEach((u, i) => {
-      const a = C.fromChess(c), who = c.turn(), m = c.move(split(u)); if (!m) return;
-      const mv = boardMove(m, who), b = C.make(a, mv);
-      if (c.in_checkmate()) { const p = M.matePattern(b, who); out.push({ i, san: m.san, name: p ? p.name : 'checkmate', why: p ? p.why : 'mate', lessons: p ? p.lessons : ['U060'] }); return; }
-      M.tactics(a, b, mv, who).slice(0, 1).forEach(t => out.push({ i, san: m.san, name: t.name, why: who === me ? t.why : swap(t.why), lessons: t.lessons }));
+  const swap = s => s.replace(/\b(I|he) ([a-z]+)\b/g, (_, p, v) => (p === 'I' ? 'he\u0001 ' + ({ am: 'is', have: 'has', do: 'does' }[v] || ONE[v] || v) : 'I\u0001 ' + ({ is: 'am', has: 'have', does: 'do' }[v] || MANY[v] || v))).replace(/\b(my|his|I|he|me|him|mine)\b(?!\u0001)/g, w => SWAP[w.toLowerCase()]).replace(/\u0001/g, '');
+  function inLine(fen, pv, me = new Chess(fen).turn(), value) {
+    const c = new Chess(fen), out = [], steps = [], told = new Set();
+    for (const u of pv.slice(0, 12)) { const a = C.fromChess(c), who = c.turn(), m = c.move(split(u)); if (!m) break; const mv = boardMove(m, who); steps.push({ a, b: C.make(a, mv), mv, who, san: m.san, mate: c.in_checkmate() }); }
+    steps.forEach((z, i) => {
+      const say = t => { if (!told.has(t.name + z.who)) { told.add(t.name + z.who); out.push({ i, san: z.san, name: t.name, why: z.who === me ? t.why : swap(t.why), lessons: t.lessons }); } };
+      if (z.mate) { const p = M.matePattern(z.b, z.who), l = N.mates(z.b, z.who).slice(0, p ? 2 : 3); if (p) say(p); l.forEach(say); if (!p && !l.length) say({ name: 'checkmate', why: 'the king is attacked and has no square', lessons: ['U060'] }); return; }
+      if (i > 7) return;
+      const all = N.tactics(z.a, z.b, z.mv, z.who, { line: steps.slice(i), value: i ? undefined : value }).concat(M.tactics(z.a, z.b, z.mv, z.who).filter(t => t.id !== 'sacrifice'));
+      all.slice(0, i ? 2 : 6).forEach(say);                 // the move itself: everything; later moves: the two main things
     });
     return out;
   }
@@ -78,7 +81,7 @@ var FHKCoach = (function () {
     if (x.ch.in_check()) return { check: true, text: 'I am in check: I must answer that first.', lessons: ['U024'] };
     const f = pass(x.d.fen), p = new E.Position(f); if (!p.legalMoves().length) return null;
     const r = go(p, S0(x), { time: x.quick, prev: [] }), v = val(r.score), uci = p.uci(r.move), size = Math.abs(x.root) > MATE / 2 || Math.abs(v) > MATE / 2 ? 0 : v + x.root;
-    const san = p.san(r.move), t = inLine(f, r.pv.map(m => p.uci(m)), x.me)[0];
+    const san = p.san(r.move), t = inLine(f, r.pv.map(m => p.uci(m)), x.me).find(z => z.i === 0) || null;
     // about half a pawn is the normal worth of one free move
     const real = size >= 130 || (v > MATE / 2 && x.root > -MATE / 2);
     return { uci, san, v, size, real, tactic: t && t.i === 0 ? t : null, line: sanLine(f, r.pv.slice(0, 5).map(m => p.uci(m))), lessons: ['U023', 'U154'],
@@ -137,21 +140,37 @@ var FHKCoach = (function () {
     const uci = x.pos.uci(x.main.move), pv = x.main.pv.map(m => x.pos.uci(m)), L = candidates(x), mine = L[0], second = L[1];
     const best = look(x, uci), threat = threatOf(x);
     const plans = I.plans(x.a, x.me).slice(0, 3).map(p => ({ id: p.id, name: p.name, text: p.text, lessons: p.lessons, sq: p.sq, now: p.fits(best.mv, best.b), ...verified('P:' + p.id) }));
-    const quiet = quietOf(x, best, threat, plans), line = inLine(d.fen, pv);
+    const quiet = quietOf(x, best, threat, plans), line = inLine(d.fen, pv, x.me, mine.calc);
     const kept = mine.rules.filter(r => r.v > 0).map(r => ({ ...r, ...verified(r.id) })), broke = mine.rules.filter(r => r.v < 0);
     const lost = second ? mine.calc - second.calc : 0;
     const ideas = best.list.sort((p, q) => q.rule - p.rule || (q.pct || 0) - (p.pct || 0));
+    // no threat, plan or tactic: say what the move does on the board, and never only "a waiting move"
+    if (quiet && quiet.label === 'waiting move') {
+      const good = best.changes.filter(c => c.good).slice(0, 2).map(c => c.text), rule = kept[0], safe = L.filter(q => q !== mine && q.loss < 30).slice(0, 2).map(q => q.san);
+      quiet.text = good.length ? good.join(' ') : rule ? `${rule.why[0].toUpperCase() + rule.why.slice(1)}.` : safe.length ? `${best.m.san} changes little on purpose: nothing of mine becomes loose, and he has to show his plan.`
+        : `${best.m.san} keeps everything protected. ${second ? `Other moves give something away, for example ${second.san}.` : ''}`.trim();
+    }
     // the main reason in one sentence
     const w = best.m, T = i => ideas.find(z => z.id === 'T:' + i);
     const lead = T('checkmate') ? 'It is checkmate.' : mine.calc > MATE / 2 ? `It leads to mate in ${Math.ceil((MATE - mine.calc) / 2)}.` : L.length === 1 ? 'It is the only legal move.'
       : quiet && ['prophylaxis', 'threat'].includes(quiet.label) ? quiet.text : T('wins-material') ? `It wins material: ${T('wins-material').why}.` : ideas.find(z => z.id.startsWith('T:')) ? (z => `${z.title}: ${z.why}.`)(ideas.find(z => z.id.startsWith('T:')))
       : ideas.find(z => z.id === 'R:only-safe') ? (z => `It is the only move that loses nothing: ${z.why}.`)(ideas.find(z => z.id === 'R:only-safe'))
-      : line.find(z => z.i % 2 === 0 && z.i) ? (z => `It prepares ${z.san} (${z.name}).`)(line.find(z => z.i % 2 === 0 && z.i)) : quiet ? quiet.text : kept[0] ? kept[0].why[0].toUpperCase() + kept[0].why.slice(1) + '.' : ideas[0] ? ideas[0].why : 'The calculation finds nothing better.';
-    const reasons = [lead]; if (lost >= 100 && L.length > 1) reasons.push(`The next best move, ${second.san}, is ${lost > MATE / 2 ? 'much worse' : `about ${(lost / 100).toFixed(1)} worse`}.`);
+      : line.find(z => z.i % 2 === 0 && z.i) ? (z => `It prepares ${z.san} (${z.name}): ${z.why}.`)(line.find(z => z.i % 2 === 0 && z.i)) : quiet ? quiet.text : kept[0] ? kept[0].why[0].toUpperCase() + kept[0].why.slice(1) + '.' : ideas[0] ? ideas[0].why : 'The calculation finds nothing better.';
+    const reasons = [lead], ends = q => (q.pv && q.pv[1] ? `he answers ${sanLine(d.fen, q.pv)[1]}` : '');
+    // and why not another move
+    if (second && !T('checkmate')) {
+      const r = lost >= 30 ? second : L.slice(1).find(q => q.loss >= 50 && q.kind !== 'safe') || null, near = L.slice(1).filter(q => q.loss < 30).slice(0, 2).map(q => q.san);
+      if (r) { const a = ends(r); reasons.push(`Why not ${r.san}? ${r.calc < -MATE / 2 ? `${a ? a[0].toUpperCase() + a.slice(1) + ' and' : 'Then he'} mates me.` : r.loss > MATE / 2 ? 'It misses the mate.' : `${a ? a[0].toUpperCase() + a.slice(1) + ', and it' : 'It'} is about ${(r.loss / 100).toFixed(1)} worse.`}`); }
+      if (lost < 30 && near.length) reasons.push(`${near.join(' and ')} ${near.length > 1 ? 'are' : 'is'} about as good.`);
+    }
+    const opening = FHKOpenings.find([...(d.fens || []), d.fen]), next = FHKOpenings.find([best.after]), endings = I.isEnd(x.a) ? N.ending(x.a, x.me, mine.calc) : [];
+    const signs = I.board(x.a, x.me).map(q => q.name), end = mine.calc > MATE / 2 ? 'It ends in checkmate.' : mine.calc < -MATE / 2 ? 'I get mated, so this only holds out longest.' : `After the last capture I am ${Math.abs(mine.calc) < 50 ? 'about equal' : `${mine.calc > 0 ? 'better' : 'worse'} by about ${(Math.abs(mine.calc) / 100).toFixed(1)}`}.`;
+    const lazy = plans.find(p => p.id === 'improve');
+    const method = N.method({ last: x.last ? `He played ${x.last.san}. What did it attack, and what did it leave alone?` : '', signs: [...new Set(signs)], forcing: L.filter(q => q.kind !== 'safe').slice(0, 6).map(q => q.san), isForcing: mine.kind !== 'safe', san: w.san, sleeping: lazy ? lazy.text : '', reply: pv[1] ? sanLine(d.fen, pv)[1] : '', line: pv.length > 2 ? sanLine(d.fen, pv).slice(0, 8).join(' ') : '', end, value: mine.calc });
     const reply = pv[1] ? { uci: pv[1], san: sanLine(d.fen, pv)[1] } : null;
     return { bestmove: uci, san: w.san, eval: x.main.score, score: { cp: mine.calc }, evalText: MEExplain.scoreText(x.main.score), depth: x.main.depth, nodes: x.main.nodes, pv, line: sanLine(d.fen, pv), core: FHKW.ok() ? 'wasm-net' : 'js',
       reasons, candidates: L, phase: x.rules.phase, last: x.last && { san: x.last.san, sq: [SQ(x.last.f), SQ(x.last.t)], did: lastDid(x) }, reply,
-      coach: { lead, threat, ideas, changes: best.changes, plans, quiet, pawns: I.pawns(x.a, x.me), board: I.board(x.a, x.me), line, kept, broke, deep: deepOf(x), sources: V.about || null },
+      coach: { lead, threat, ideas, changes: best.changes, plans, quiet, pawns: I.pawns(x.a, x.me), board: I.board(x.a, x.me), line, kept, broke, deep: deepOf(x), opening: opening && Object.assign(opening, { next: !!(next && next.now && next.ids.some(q => opening.ids.some(w => w.slice(0, 3) === q.slice(0, 3)))), lessons: opening.ids.map(q => q + '|' + FHKOpenings.NAMES[q]) }), endings, method, sources: V.about || null },
       ms: Date.now() - t0 };
   }
   // what his last move did, in the words of "what changed"
