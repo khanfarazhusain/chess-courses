@@ -278,14 +278,15 @@
     const my = ++tok, pl = player(ch.turn()), eng = E(pl.eng), ply = G.moves.length;
     thinking = true; engErr = null; clockStart(); draw();
     const t0 = performance.now();
-    let r;
+    let r, why = null;
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
       const later = pl.eng === 'adam4' || (pl.eng === 'fhk' && !cvc());
       if (later || pl.eng === 'fhk') o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
-      if (later && !r.reasons) explainAfter(pl.eng, ch.fen(), Object.assign({}, o, { moveOnly: false }), G, ply);
+      if (later && !r.reasons) { const g = G, fen = ch.fen(); why = () => explainAfter(pl.eng, fen, Object.assign({}, o, { moveOnly: false }), g, ply); }
+      if (why && pl.eng === 'adam4') { why(); why = null; }                    // he needs long: he starts at once
     } catch (e) {
       if (my !== tok) return;
       thinking = false; clockStop();
@@ -323,6 +324,7 @@
       thinking = false;
     }
     play(uci, true);
+    if (why) why();                                 // FHK is quick: asked earlier, the reasons could come before the move is on the board
   }
 
   /* ---------- player moves ---------- */
