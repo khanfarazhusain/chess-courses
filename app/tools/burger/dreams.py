@@ -17,7 +17,7 @@ a = vars(ap.parse_args())
 kind, rnd = a['class'], random.Random(a['class'])
 tb = chess.syzygy.open_tablebase(a['tb'])
 eng = chess.engine.SimpleEngine.popen_uci(a['engine'])
-eng.configure({'Threads': 1 if kind != 'cards' else 4, 'Hash': 256, 'SyzygyPath': a['tb']})
+eng.configure({'Threads': 1, 'Hash': 256, 'SyzygyPath': a['tb']} if kind != 'cards' else {'Threads': 4, 'Hash': 256})
 won = lambda b: tb.probe_wdl(b) * (1 if b.turn == chess.WHITE else -1)
 FILES = range(8)
 
@@ -58,7 +58,9 @@ if kind == 'cards':
             continue
         id_, fen = l.split(None, 1)
         b = chess.Board(fen)
-        r, pv = line(b, 25)
+        if not b.is_valid():
+            raise SystemExit(f'{id_}: not a legal position')
+        r, pv = line(b, 12)
         w = won(b) if chess.popcount(b.occupied) <= 5 else None
         out.append([id_, fen.strip(), w, str(r['score'].white()), pv])
         print(*out[-1], flush=True)
