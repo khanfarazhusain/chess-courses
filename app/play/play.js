@@ -117,7 +117,7 @@
   let G = D.game, ch = null;          // G: {eng, s, color, moves:[uci], fens:[...], flip, undos, result, why, rated, oppElo, start}
   if (G) G.reviewing = false;          // a review cut off when the app closed starts again
   let view = 'setup';                 // always open on the setup screen; an unfinished game waits behind "Back to your game"
-  let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, lastDepth = 0, sure = null;
+  let sel = null, promo = null, thinking = false, tok = 0, engErr = null, lastMs = null, lastDepth = '', sure = null;
   const stats = { illegal: 0, engineMoves: 0 };     // read by the tests
 
   function rebuild() {
@@ -328,7 +328,7 @@
     // keep the move on screen for at least a moment so the player sees it happen
     const wait = 250 - (performance.now() - t0); if (wait > 0) await new Promise(res => setTimeout(res, wait));
     if (my !== tok) return;
-    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0); lastDepth = pl.eng === 'fhk' ? r.depth || 0 : 0;
+    thinking = false; lastMs = r.ms != null ? r.ms : Math.round(performance.now() - t0); lastDepth = pl.eng === 'fhk' && r.depth ? `depth ${r.depth}${r.core === 'js' ? ' · slow mode' : ''}` : '';
     // match the engine's answer to a legal move (a promotion without a piece letter becomes a queen)
     const all = ch.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || ''));
     const fit = u => u && (all.includes(u) ? u : all.includes(u.slice(0, 4) + 'q') ? u.slice(0, 4) + 'q' : null);
@@ -455,7 +455,7 @@
     const name = isEng ? `${e.ic} ${e.name}` : '🙂 You', sub = isEng ? e.level(pl.s) : `Elo ${myElo()}`;
     const turn = !G.result && ch.turn() === color;
     const st = isEng && thinking ? '<span class="pthink">thinking<i>.</i><i>.</i><i>.</i></span>'
-      : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s${lastDepth ? ` · depth ${lastDepth}` : ''}</span>` : '';
+      : isEng && lastMs != null && !turn ? `<span class="pms">${(lastMs / 1000).toFixed(1)} s${lastDepth ? ' · ' + lastDepth : ''}</span>` : '';
     const l = G.clock ? left(color) : null, clk = G.clock ? `<span class="pclk ${turn && G.clock.since != null ? 'run' : ''} ${l < 20000 ? 'low' : ''}" data-clk="${color}">${fmtClock(l)}</span>` : '';
     const back = first ? '<button class="lback pback" data-pa="back" aria-label="Back">←</button>' : '';
     return `<div class="pbar ${turn ? 'on' : ''}">${back}<i class="pdot ${color}"></i><div class="pnm"><b>${escp(name)}</b> <small>(${escp(sub)})</small></div>${st}<div class="pmat">${material(color)}</div>${clk}</div>`;
