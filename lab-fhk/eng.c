@@ -838,7 +838,7 @@ i32 go(double timeMs, i32 maxDepthIn, i32 nodeLim) {
       if (!smpId) host_iter(d, s, nodes, r_pvlen);
     }
     if (stop) break;
-    if (iabs(s) > MATE_BOUND && d > 6) break;
+    if (iabs(s) > MATE_BOUND && d > 6 && d >= MATE - iabs(s)) break; // stop only when the whole mate has been searched; a mate further away may still get shorter
 #ifdef TMX
     if (!smpId && !maxDepthIn) {
       static TL i32 lastBest, stab, prevS; i32 bm = r_move;
