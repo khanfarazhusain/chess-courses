@@ -1,0 +1,28 @@
+name: Burger course test
+# Plays every lesson, trainer and the Burger Lab in a browser, with right and wrong answers (app/tools/burger/test.mjs).
+on:
+  pull_request:
+    paths: ['app/burger/**', 'app/burger-lab/**', 'app/tools/burger/test.mjs', '.github/workflows/burger-test.yml']
+  push:
+    branches: ['claude/**']
+    paths: ['app/burger/**', 'app/burger-lab/**', 'app/tools/burger/test.mjs', '.github/workflows/burger-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 -d app >/dev/null 2>&1 & sleep 2; mkdir shots
+          node app/tools/burger/test.mjs http://127.0.0.1:8000/ ${{ matrix.part }}/10 shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ matrix.part }}', path: shots }

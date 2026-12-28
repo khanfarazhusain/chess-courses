@@ -10,7 +10,7 @@ const PLACES = [
   ['rush', 'practice', ['[data-pa="rush-start"]']], ['daily', 'practice', ['[data-pa="daily"]']],
   ['play', 'play', ['[data-pmodesel="human"]', '[data-pa="start"]']], ['computers', 'play', ['[data-pmodesel="cvc"]', '[data-pside="b"] [data-pseng="adam2"]', '[data-pa="start"]', '[data-pa="pause"]']], ['play-coach', 'play', ['[data-pmodesel="human"]', '[data-pa="start"]', '#main .card button[role="switch"], #main [data-coachsw], #main .card input[type=checkbox]']],
   ['analyze', 'study/analyze/new', []], ['free-board', 'study/board', []], ['library-game', 'study/game/17797', []],
-  ['puzzle-lab', null, []],
+  ['puzzle-lab', null, []], ['burger-lesson', 'learn/burger/l/m1', []], ['burger-count', 'learn/burger/count', []],
 ];
 const browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {});
 let bad = 0;
