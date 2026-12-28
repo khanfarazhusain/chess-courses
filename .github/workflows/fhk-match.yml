@@ -1,0 +1,28 @@
+name: FHK v Adam 2.0 match
+# Many games on 20 machines (app/engines/adam2/tools/match_adam.js): every opening twice, colours swapped.
+#   fast: Adam level 3 against FHK, about 0.7 s a move each      slow: Adam level 5 against FHK, 5 s a move each
+on:
+  workflow_dispatch:
+  push:
+    branches: ['lab-fhk*']
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fast games (20)
+        run: SHARD=${{ matrix.shard }} OUT=fast-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js app/engines/adam2 fhk 20 3 3 2>/dev/null
+      - name: Slow games (6)
+        run: SHARD=${{ matrix.shard }} OUT=slow-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js app/engines/adam2 fhk:5000 6 5 3 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'match-${{ matrix.shard }}', path: '*-${{ matrix.shard }}.json' }

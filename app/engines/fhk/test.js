@@ -1,6 +1,6 @@
 /* FHK checks (test.html): the same page runs in the PC app, on GitHub Pages and on GitHub Actions
  * (app/tools/engines/fhk/run_test.mjs). Every engine runs through the app's own Engines, in its worker.
- *   FHKTest.files() | perft() | positions() | game({white:'fhk'|'adam4', fhkLevel, adamLevel, maxPlies, onMove}) */
+ *   FHKTest.files() | perft() | positions() | game({adam:'adam2'|'adam4', white:'fhk'|'adam2'|'adam4', fhkLevel, adamLevel, maxPlies, onMove}) */
 window.FHKTest = (function () {
   const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -54,7 +54,7 @@ window.FHKTest = (function () {
 
   // a whole game through the same calls as the Play tab. gap = the longest time the page itself stood still.
   async function game(o = {}) {
-    const white = o.white || 'fhk', side = { w: white, b: white === 'fhk' ? 'adam4' : 'fhk' }, c = new Chess(), fens = [c.fen()], moves = [], ms = { fhk: [], adam4: [] };
+    const adam = o.adam || 'adam2', white = o.white || 'fhk', side = { w: white, b: white === 'fhk' ? adam : 'fhk' }, c = new Chess(), fens = [c.fen()], moves = [], ms = { fhk: [], [adam]: [] };
     let illegal = 0, gap = 0, at = performance.now(); const tick = setInterval(() => { const n = performance.now(); gap = Math.max(gap, n - at); at = n; }, 20);
     while (!c.game_over() && moves.length < (o.maxPlies || 400)) {
       const id = side[c.turn()], t = performance.now();
@@ -66,7 +66,7 @@ window.FHKTest = (function () {
     const result = c.in_checkmate() ? (c.turn() === 'w' ? '0-1' : '1-0') : c.game_over() ? '1/2-1/2' : '*', avg = l => Math.round(l.reduce((a, b) => a + b, 0) / (l.length || 1));
     const why = c.in_checkmate() ? 'checkmate' : c.in_stalemate() ? 'stalemate' : c.insufficient_material() ? 'not enough pieces' : c.in_threefold_repetition() ? 'repetition' : c.in_draw() ? '50 moves' : illegal ? 'illegal move' : 'stopped';
     return { ok: !illegal && result !== '*', white: side.w, black: side.b, fhkLevel: o.fhkLevel || 4, adamLevel: o.adamLevel || 5, result, why, plies: moves.length, illegal,
-      avgMs: { fhk: avg(ms.fhk), adam4: avg(ms.adam4) }, longestPageStallMs: Math.round(gap), pgn: c.pgn(), fen: c.fen() };
+      avgMs: { fhk: avg(ms.fhk), [adam]: avg(ms[adam]) }, longestPageStallMs: Math.round(gap), pgn: c.pgn(), fen: c.fen() };
   }
   return { files, perft, positions, game };
 })();

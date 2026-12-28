@@ -1,5 +1,5 @@
 // Runs app/engines/fhk/test.html in Chromium and saves the result.
-//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game-white|game-black|play> <out.json>
+//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play> <out.json>
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 const [base, part, out] = process.argv.slice(2);
@@ -26,7 +26,7 @@ if (part === 'play') {                                     // the real Play tab:
   r.ok = r.controlled && r.offline.core === 'wasm-net' && r.offline.move === 'Rd8#' && /Why FHK played/.test(r.why);
 } else {
   await page.goto(new URL('engines/fhk/test.html', base).href);
-  r = await page.evaluate(p => (p.startsWith('game') ? FHKTest.game({ white: p === 'game-white' ? 'fhk' : 'adam4' }) : FHKTest[p]()), part);
+  r = await page.evaluate(p => FHKTest[p](), part);
 }
 r.part = part; r.base = base; r.errors = errors; r.ok = r.ok && !errors.length;
 writeFileSync(out, JSON.stringify(r, null, 1) + '\n'); console.log(JSON.stringify(r, null, 1));
