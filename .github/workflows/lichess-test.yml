@@ -1,0 +1,23 @@
+name: Lichess connection test
+# The Play page against a pretend Lichess; nothing is sent to lichess.org. By hand: give another address to test that copy.
+on:
+  pull_request:
+    paths: ['app/play/lichess.js', 'app/tools/lichess/**', '.github/workflows/lichess-test.yml']
+  workflow_dispatch:
+    inputs: { base: { description: 'Address of the app (empty: this branch)', required: false } }
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - env:
+          BASE: ${{ inputs.base }}
+        run: |
+          if [ -z "$BASE" ]; then python3 -m http.server 8000 -d app >/dev/null 2>&1 & BASE=http://127.0.0.1:8000/; sleep 2; fi
+          node app/tools/lichess/test_stream.mjs "$BASE"
