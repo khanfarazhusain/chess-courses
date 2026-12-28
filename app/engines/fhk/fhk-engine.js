@@ -21,7 +21,7 @@
     const time = c ? Math.max(50, Math.min(l.time, c.me / 25 + (c.inc || 0) * 0.8)) : l.time;
     return call({ cmd: 'think', fen, fens: o.fens || [], depth: l.depth || 0, time, reasons: !o.moveOnly });
   }
-  const limits = o => { const l = LEVELS[Math.min(5, Math.max(1, o.level || 4)) - 1]; return { depth: l.depth || 0, time: l.time }; };
+  const limits = o => { const l = LEVELS[Math.min(5, Math.max(1, o.level || 4)) - 1]; return { depth: l.depth || 0, time: o.time || l.time }; };
   const coach = (fen, o = {}) => call({ cmd: 'coach', fen, fens: o.fens || [], moves: o.moves || [], uci: o.uci || null, ...limits(o) }, 'fhkcoach' + (o.own || ''));
   /* Moves already played are checked by several workers at once, so a whole game does not take minutes. */
   const LANES = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));

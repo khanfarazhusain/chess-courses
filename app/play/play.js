@@ -273,9 +273,29 @@
       if (G !== g) return saveP();
       if (g.moves.length !== ply + 1) { saveP(); draw(); return; }
       g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine, coach: r.coach, line: r.line, depth: r.depth };
-      saveP(); draw();
+      saveP(); draw(); if (eng === 'fhk') fillWhys();
     }).catch(() => { /* the game goes on without the reasons */ });
   }
+
+  // FHK moves without a reason yet (engine games run faster than the reasons, or the page was closed): one after another, newest first
+  let filling = false;
+  async function fillWhys() {
+    if (filling || !G) return; filling = true;
+    const g = G, by = p => (g.mode === 'cvc' ? g.sides[(START_TURN(g) === 'w') === (p % 2 === 0) ? 'w' : 'b'].eng : (p % 2 === 0) === (START_TURN(g) === g.color) ? null : g.eng), bad = new Set();
+    try {
+      while (G === g) {
+        let p = g.moves.length - 1; while (p >= 0 && (by(p) !== 'fhk' || bad.has(p + g.moves[p]) || ((g.whys || {})[p] || {}).uci === g.moves[p])) p--;
+        if (p < 0) break;
+        const uci = g.moves[p], cut = g.mode === 'cvc';
+        try {
+          const r = await Engines.fhk.coach(g.fens[p], Object.assign({ uci, moves: g.moves.slice(0, p), fens: g.fens.slice(0, p) }, cut ? { level: 5, time: 500 } : { level: 5 }));
+          if (g.moves[p] === uci && r.reasons) { (g.whys = g.whys || {})[p] = { uci, san: r.san, reasons: r.reasons }; saveP(); if (G === g) draw(); } else bad.add(p + uci);
+        } catch (e) { bad.add(p + uci); }
+      }
+    } finally { filling = false; }
+    if (G && G !== g) fillWhys();
+  }
+  const START_TURN = g => g.fens[0].split(' ')[1];
 
   async function think() {
     if (!engTurn() || thinking) return;
@@ -286,7 +306,7 @@
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
-      const later = pl.eng === 'adam4' || (pl.eng === 'fhk' && !(cvc() && G.speed === 'next'));
+      const later = pl.eng === 'adam4' || (pl.eng === 'fhk' && !cvc());
       if (later || pl.eng === 'fhk') o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
       if (later && !r.reasons) { const g = G, fen = ch.fen(); why = () => explainAfter(pl.eng, fen, Object.assign({}, o, { moveOnly: false }), g, ply); }
@@ -335,6 +355,7 @@
     }
     if (cvc() && pl.eng === 'fhk' && G.why2 && G.why2.own) (G.whys = G.whys || {})[ply] = { uci, san: G.why2.san, reasons: G.why2.reasons };
     play(uci, true);
+    if (cvc() && pl.eng === 'fhk') fillWhys();
     if (why) why();                                 // FHK is quick: asked earlier, the reasons could come before the move is on the board
   }
 
