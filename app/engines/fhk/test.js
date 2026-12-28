@@ -41,7 +41,7 @@ window.FHKTest = (function () {
     const all = (await (await fetch('positions.json')).json()).positions, sf = judge(), rows = []; await sf.ready;
     for (let i = 0; i < 20; i++) {                         // 20 fixed ones: every 14th of the 290
       const p = all[i * 14]; await Engines.fhk.newGame();
-      const r = await Engines.fhk.analyze(p.fen, { depth: 12, time: 60000 });      // fixed depth: the same answer on every machine
+      const r = await Engines.fhk.analyze(p.fen, { depth: 12, time: 60000 });      // fixed depth, so a slow machine looks as far as a fast one
       const legal = !!new Chess(p.fen).move(norm(r.bestMove));
       const best = await sf.ask(['ucinewgame', `position fen ${p.fen}`, 'go depth 16'], 'bestmove'), sfMove = best.line.split(' ')[1];
       const mine = sfMove === r.bestMove ? best : await sf.ask([`position fen ${p.fen}`, `go depth 16 searchmoves ${r.bestMove}`], 'bestmove');
