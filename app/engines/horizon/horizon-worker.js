@@ -1,7 +1,7 @@
 /* Horizon's Web Worker. The search is horizon-engine.js; the explanations are the coach layer FHK uses too
  * (engines/fhk/fhk-coach.js and the course rules), fed with Horizon's own moves, values and lines.
  *   in: {id, cmd:'think'|'coach'|'explain'|'newgame'|'core', fen, fens, moves, uci, time, depth, book}    out: {id, ok, result} */
-importScripts('horizon-engine.js', '../fhk/me-engine.js', '../fhk/me-explain.js', 'horizon-core.js', '../fhk/fhk-analyze.js', '../adam2/adam-book.js');
+importScripts('horizon-engine.js', '../fhk/me-engine.js', '../fhk/me-explain.js', 'horizon-core.js', '../fhk/fhk-analyze.js', '../adam2/adam-book.js', 'horizon-book.js');
 function coachReady() {
   if (typeof FHKCoach !== 'undefined') return;
   self.window = self;                                      // chess.js puts Chess on window
@@ -9,9 +9,17 @@ function coachReady() {
     ...['more', 'openings', 'ideas', 'verified', 'coach'].map(f => '../fhk/fhk-' + f + '.js'));
 }
 /* The course's opening book, as in Horizon's own app: one of its two most frequent moves. The course also shows mistakes,
- * so a move is only taken when Horizon itself finds it less than half a pawn worse than its best move. */
+ * so a move is only taken when Horizon itself finds it less than half a pawn worse than its best move. That was checked
+ * beforehand (horizon-book.js), so a book move is played at once. */
+let bookAt = null;
 function bookMove(d, any) {
   const L = AdamBook.pos[d.fen.split(' ').slice(0, 4).join(' ')]; if (!L) return null;
+  if (HorizonBook.lines === AdamBook.lines) {
+    if (!bookAt) bookAt = new Map(Object.keys(AdamBook.pos).map((k, i) => [k, HorizonBook.v[i]]));
+    const v = bookAt.get(d.fen.split(' ').slice(0, 4).join(' ')), ok = L.slice(0, 2).map((x, i) => [x, v[i]]).filter(x => x[1] !== null); if (!ok.length) return null;
+    const [[uci, times, lesson], score] = ok[any ? Math.floor(Math.random() * ok.length) : 0]; return { uci, times, lesson, score };
+  }
+  // another book than the one that was checked: check the moves now
   const pos = new MEEngine.Position(d.fen), prev = FHKAnalyze.before(d.fens), main = FHKAnalyze.go(pos, null, { time: 150, prev });
   const good = L.slice(0, 2).filter(([u]) => { const m = pos.parseUci(u); return m && (m === main.move || main.score - FHKAnalyze.go(pos, null, { time: 150, moves: [m], prev }).score < 50); });
   if (!good.length) return null;

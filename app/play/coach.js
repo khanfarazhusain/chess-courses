@@ -77,8 +77,9 @@
     let quick = null;
     try {
       // yellow first, at every level
-      quick = await sure(my, fen, [[base(Math.min(2, S.level), S.method), 20000], [base(1, 'engine'), 20000], [{ lane: 'coach', level: 1, method: 'engine', all: true }, 20000]]);
+      quick = await sure(my, fen, [[base(Engines[S.eng].fast ? S.level : Math.min(isF() ? 3 : 2, S.level), S.method), 20000], [base(1, 'engine'), 20000], [{ lane: 'coach', level: 1, method: 'engine', all: true }, 20000]]);
       if (my !== token || !allowed(ctx)) return;
+      if (Engines[S.eng].fast) { data = { r: quick, reply: quick.reply, changed: null, first: quick.bestmove }; busy = false; memo.set(id, data); return render(); }   // its first answer is already its full answer
       data = { r: quick, reply: speed() === 'quick' ? undefined : null, quick: true, first: quick.bestmove }; render();
       // then green: if the chosen setting fails, a simpler one answers
       const r = await sure(my, fen, [[base(S.level, S.method), 90000], [base(Math.min(3, S.level), 'engine'), 45000], [base(1, 'engine'), 20000]]).catch(() => quick);
@@ -235,7 +236,7 @@
   }
   const engSeg = () => `<div class="cspeed ceng cengs">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => isF() ? `<p class="muted small">${COACHES[S.eng]} always coaches at its highest level (3 seconds for the main search).${S.eng === 'horizon' ? ' FHK calculates deeper and plays better.' : ''}</p>` : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => isF() ? `<p class="muted small">${S.eng === 'horizon' ? 'Horizon is the fast coach: it answers in about a second. FHK calculates deeper and plays better.' : `${COACHES[S.eng]} always coaches at its highest level (3 seconds for the main search).`}</p>` : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
@@ -251,7 +252,7 @@
     const r = data.r, cp = r.score.cp;
     const word = r.reasons.some(x => /^your chosen opening/.test(x)) ? 'opening move' : cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing';
     const note = data.quick ? '⚡ checking deeper…' : data.changed ? `better than ${esc(data.changed)}` : word;
-    return `<p class="cmove">🧑‍🏫 Coach: <b>${esc(r.san)}</b> <small>${note}</small></p>`;
+    return `<p class="cmove">🧑‍🏫 ${data.quick ? 'First look' : 'Coach'}: <b>${esc(r.san)}</b> <small>${note}</small></p>`;
   }
   function navRow() {
     if (!ctx.over) return '';
@@ -313,9 +314,9 @@
     const ar = [], sq = [];
     const add = (u, k) => ar.push([u.slice(0, 2), u.slice(2, 4), k]);
     const shown = data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
-    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, green = final
+    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, only until the final move (green) is there
     if (shown && (ctx.source !== 'lichess-other' || ctx.over)) {   // never against a person while the game runs
-      if (data.first) add(data.first, 'quick');
+      if (data.quick && data.first) add(data.first, 'quick');
       if (!data.quick && data.r.bestmove) add(data.r.bestmove, 'final');
     }
     try {

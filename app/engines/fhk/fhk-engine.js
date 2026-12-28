@@ -6,7 +6,7 @@
  * Horizon (../horizon/horizon.js) is built by the same own(): one worker per lane, the same commands and the same answers. */
 (function () {
   const E = window.Engines, { abs, W } = E.internals;
-  E.own = function (ID, { name, file, levels: LEVELS, start: extra = {} }) {
+  E.own = function (ID, { name, file, levels: LEVELS, start: extra = {}, coach: fast = null }) {
   function start(key) {
     const w = new Worker(abs(file)), s = { worker: w, n: 0, wait: {} };
     w.onmessage = e => { const d = e.data, p = s.wait[d.id]; if (!p) return; delete s.wait[d.id]; d.ok ? p.res(d.result) : p.rej(new Error(d.error)); };
@@ -21,7 +21,8 @@
     const time = c ? Math.max(50, Math.min(l.time, c.me / 25 + (c.inc || 0) * 0.8)) : l.time;
     return call({ cmd: 'think', fen, fens: o.fens || [], depth: l.depth || 0, time, reasons: !o.moveOnly, ...extra });
   }
-  const limits = o => { const l = LEVELS[Math.min(5, Math.max(1, o.level || 4)) - 1]; return { depth: l.depth || 0, time: o.time || l.time }; };
+  // fast: an engine that coaches with fixed short times (quick = for each side question); FHK takes its highest level
+  const limits = o => { if (fast) return { ...fast, ...(o.time ? { time: Math.min(o.time, fast.time) } : {}) }; const l = LEVELS[Math.min(5, Math.max(1, o.level || 4)) - 1]; return { depth: l.depth || 0, time: o.time || l.time }; };
   const coach = (fen, o = {}) => call({ cmd: 'coach', fen, fens: o.fens || [], moves: o.moves || [], uci: o.uci || null, ...limits(o) }, ID + 'coach' + (o.own || ''));
   /* Moves already played are checked by several workers at once, so a whole game does not take minutes. */
   const LANES = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
@@ -43,7 +44,7 @@
     move: (fen, o = {}) => (o.lane === 'coach' ? coach(fen, o) : move(fen, o)),
     analyze: async (fen, o = {}) => { const r = await call({ cmd: 'think', fen, fens: o.fens || [], time: o.time || 1000, depth: o.depth || 0, reasons: true }); return { bestMove: r.bestmove, ...r }; },
     coach,                                                 // the move with everything a student can learn from it (fhk-coach.js)
-    explain, review, freeLanes, drop, LANES,
+    explain, review, freeLanes, drop, LANES, fast: !!fast,
     level: () => 5, setLevel: () => {},                    // as a coach it always uses its highest level
     value: async (fen, ms) => { const r = await call({ cmd: 'think', fen, time: ms }, ID + 'strip'); return r.score.mate != null ? Math.sign(r.score.mate) * (100000 - Math.abs(r.score.mate)) : r.score.cp; },   // play/strip.js
     core: () => call({ cmd: 'core' }),                     // FHK: 'wasm-net' = full strength, 'js' = the slower fallback

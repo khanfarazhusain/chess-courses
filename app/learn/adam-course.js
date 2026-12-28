@@ -612,10 +612,12 @@
       busy = 'The practice is made'; redraw(); await Promise.all([load('more'), loadThemes(back.map(drillOf))]).catch(() => {}); if (R !== run) return; busy = '';
       for (const id of back) { let s = null; try { s = skillScene(drillOf(id)); } catch (e) { /* no board on this device */ } if (s) again.push({ p: null, sk: id, sc: [Object.assign(s, { top: `Look again: ${drillOf(id).t}` })] }); }
     }
-    const pool = DB.course.packs.flatMap((p, i) => G.scenes(p, { level: lv, pace: 'full' }).filter(s => s.step === step && s.k !== 'play' && s.v >= 1).map(s => Object.assign(s, { fen: p.f, pi: i })));
-    const fresh = G.shuffle(pool, day + step + (T.day && T.day.d === day ? T.day.n : 0)).filter((s, i, l) => l.findIndex(x => x.pi === s.pi && x.id === s.id) === i && !old.some(o => o.fen === s.fen && o.id === s.id));
+    // one question from each position, position after position, only until there are enough: making them for the whole course took seconds
+    const seed = day + step + (T.day && T.day.d === day ? T.day.n : 0), need = Math.max(0, 10 - again.length - old.length), turns = G.shuffle(DB.course.packs, seed);
+    const from = (n, ask, not) => { const out = []; for (const p of turns) { if (out.length >= n) break; const l = ask(p).filter(s => !not(p, s)); if (l.length) out.push(Object.assign(G.shuffle(l, seed + p.f)[0], { fen: p.f })); } return out; };
+    const fresh = from(need, p => G.scenes(p, { level: lv, pace: 'full' }).filter(s => s.step === step && s.k !== 'play' && s.v >= 1), (p, s) => old.some(o => o.fen === p.f && o.id === s.id));
     const sc = old.concat(fresh).slice(0, 10 - again.length), rest = 10 - again.length - sc.length;
-    if (rest > 0) sc.push(...G.shuffle(DB.course.packs.flatMap(p => withFen(G.scenes(p, { level: lv }).filter(s => ['tap', 'find'].includes(s.k)), p)), String(day)).slice(0, rest));
+    if (rest > 0) sc.push(...from(rest, p => withFen(G.scenes(p, { level: lv }).filter(s => ['tap', 'find'].includes(s.k)), p), (p, s) => sc.some(o => o.fen === p.f && o.id === s.id)));
     begin({ route: 'daily', title: again.length ? `Today’s practice: ${plural(again.length, 'skill')} again, then ${step}` : `Today’s practice: ${step}`, back: START, kind: 'daily', items: again.concat(sc.map(s => ({ p: null, sc: [s] }))), done: 'Practice done for today',
       onFirst: ok => { const id = item().sk; if (id) { reviewed(id, ok); if (!skill(id).ok) R.lost = (R.lost || []).concat(id); save(); } },
       onEnd: () => { const t = T.day && T.day.d === day ? T.day : { d: day, n: 0, r: 0 }, left = dueSkills().length; T.day = { d: day, n: t.n + 1, r: R.right }; save(); if (t.n === 0) Progress.addXP(10); if (R.lost) { R.after = [`${START}/b/${R.lost[0]}`, `Train again: ${drillOf(R.lost[0]).t}`]; R.note = `${plural(R.lost.length, 'skill')} to train again.`; } else if (left) R.note = `${plural(left, 'more skill')} to look at again today.`; } }); redraw();

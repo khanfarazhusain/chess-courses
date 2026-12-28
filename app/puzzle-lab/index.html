@@ -214,14 +214,14 @@ $('adamver').value=['adam4','fhk','horizon'].includes(localStorage.getItem(VKEY)
 const adamName=()=>isF()?OWN[$('adamver').value][0]:$('adamver').value==='adam4'?'Adam 4.0':'Adam 2.0';
 $('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
 syncLv();
-// FHK and Horizon always work at their highest level here; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
-const FLV={time:3000};
+// FHK works at its highest level here, Horizon with the short times of ../engines/horizon/horizon.js; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
+const FLV={time:3000},HLV={time:300,quick:15};
 const fw={};let fn=0;
 const thinkF=(fen,h)=>new Promise(res=>{
   const by=$('adamver').value;if(!fw[by])fw[by]=new Worker(OWN[by][1]);
   const id=++fn,w=fw[by];w.addEventListener('message',function on(m){if(m.data.id!==id)return;w.removeEventListener('message',on);res(m.data.ok?m.data.result:null)});
   w.onerror=()=>{delete fw[by];res(null)};
-  w.postMessage(Object.assign({id,cmd:'coach',fen},h,FLV))});
+  w.postMessage(Object.assign({id,cmd:'coach',fen},h,by==='horizon'?HLV:FLV))});
 const think=(fen,method,history)=>isF()?thinkF(fen,history):new Promise(res=>{const w=new Worker('../engines/'+$('adamver').value+'/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));

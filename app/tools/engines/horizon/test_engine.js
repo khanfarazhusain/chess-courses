@@ -22,4 +22,9 @@ ok('coach explains', k.by === 'Horizon' && k.reasons.length > 1 && k.coach.plans
 const n = k.coach.count, sum = n.end.mat + n.end.sq; ok('the count at the end of the line is close to the value of the move', Math.abs(sum - k.eval) <= 60, `${sum} ${k.eval}`);
 const t = call({ cmd: 'coach', fen: 'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1', time: 1000 }).coach.count; ok('captures in its order, worst piece named', t.order[0].san === 'Bxa6' && n.worst && n.worst.piece === 'knight', JSON.stringify([t.order.map(q => q.san), n.worst]));
 const x = call({ cmd: 'explain', fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', uci: 'd1a1', time: 500 }); ok('a missed mate is named', x.ok && x.lost > 5000 && x.adam.san === 'Rd8#', String(x.lost));
+{ // fast, as in Lightning Chess: a book move at once, the coach in about a second (twice that is allowed here, for a slow test machine)
+  let t0 = Date.now(); for (let i = 0; i < 20; i++) call({ cmd: 'think', fen: START, time: 300, book: true }); let ms = (Date.now() - t0) / 20; ok('a book move takes no time', ms < 25, ms + ' ms');
+  const src = fs.readFileSync(path.join(dir, 'horizon.js'), 'utf8').match(/coach: \{ time: (\d+), quick: (\d+) \}/), o = { time: +src[1], quick: +src[2] }, T = [F, 'r2q1rk1/pp2bppp/2n1bn2/3p4/3N4/2N1B3/PPPQBPPP/R4RK1 w - - 0 11', '8/5pk1/3p2p1/2pP4/2P1P3/5KP1/8/8 w - - 0 40'].map(f => { call({ cmd: 'newgame' }); t0 = Date.now(); call({ cmd: 'coach', fen: f, ...o }); return Date.now() - t0; });
+  ok('the coach answers fast', Math.max(...T) < 2000, T.join(', ') + ' ms');
+}
 ok('no text says FHK', !/FHK/.test(JSON.stringify([k, x]))); process.exit(bad ? 1 : 0);
