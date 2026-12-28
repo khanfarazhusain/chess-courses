@@ -55,7 +55,7 @@ var FHKCoach = (function () {
     if (!x.nets) { const l = x.ch.moves({ verbose: true }), n = I.nets(l.map(q => { const z = boardMove(q, x.me); return [C.make(x.a, z), z]; }), x.me); x.nets = { ...n, by: new Map(l.map((q, i) => [q.from + q.to + (q.promotion || ''), n.v[i]])) }; }
     const r = I.ideas(x.a, b, mv, x.me, Object.assign({ last: x.last, mate: c.in_checkmate(), nets: { v: x.nets.by.get(uci), max: x.nets.max, second: x.nets.second } }, extra));
     const own = (x.rules.candidates.find(q => q.uci === uci) || { rules: [] }).rules, both = r.safe ? pairsOf(r.list, own) : [];
-    return { m, mv, b, after: c.fen(), over: c.game_over(), check: c.in_check(), list: both.concat(r.list.map(i => Object.assign(i, verified(i.id), r.safe || c.in_checkmate() ? {} : { rule: false }))),   // the check against Stockfish was made with safe moves only
+    return { m, mv, b, after: c.fen(), over: c.game_over(), check: c.in_check(), list: both.concat(r.list.map(i => Object.assign(i, verified(i.id), r.safe || c.in_checkmate() || I.TWO.includes(i.id) ? {} : { rule: false }))),   // the check against Stockfish was made with safe moves only
       changes: c.in_check() ? r.changes.filter(q => q.id !== 'leaves-loose') : r.changes };      // after a check he has no time to take
   }
   // patterns in the line, named move by move
