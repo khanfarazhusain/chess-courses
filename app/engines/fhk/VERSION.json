@@ -3,7 +3,7 @@
  "source": "https://github.com/khanfarazhusain/minds-eye-chess/tree/edee4dd13dbe48ba03d1c4d4aaaede1802abaa7d/engine",
  "commit": "edee4dd13dbe48ba03d1c4d4aaaede1802abaa7d",
  "commit_date": "2026-12-14",
- "engine_core": "v147 (fhk.wasm and fhk-net.bin, last changed in ca9def8, 2026-11-15)",
+ "engine_core": "tuned engine of the engine-lab branch with its newest network (2026-11), built from app/tools/engines/fhk/source; replaces v147",
  "copied": "2026-12-28",
  "own_files": [
   "fhk-analyze.js",
@@ -36,7 +36,9 @@
    "changed": "loads fhk-analyze.js and, for the coach, fhk-more.js, fhk-openings.js, fhk-ideas.js and fhk-coach.js; three more commands ('think', 'coach', 'explain')"
   },
   "fhk.wasm": {
-   "upstream_sha256": "47bc78b1f6c9a078d958e6b6a00dad8412676e784144c97f8528252eb4b5471b"
+   "upstream_sha256": "47bc78b1f6c9a078d958e6b6a00dad8412676e784144c97f8528252eb4b5471b",
+   "here_sha256": "0d2fd10c91d4cda1162a2b54e70a255b532cf5efdaea4edc2966c52589809643",
+   "changed": "the tuned engine of minds-eye-chess, branch engine-lab; it keeps thinking when it sees a mate that is still far away. Source and build: app/tools/engines/fhk/source"
   },
   "fhk-wasm.js": {
    "upstream_sha256": "357976ccc51efffa8fa88e60ff9841a7bbff9923d10c0d2ef086beb203543b64",
@@ -44,7 +46,9 @@
    "changed": "go() takes onIter, which is called after every finished depth, so the calculation can be shown"
   },
   "fhk-net.bin": {
-   "upstream_sha256": "c8aa7869757f31ecfe9d0ca604b47c3d1d56e424e93ad14fa2be86f841efdf09"
+   "upstream_sha256": "c8aa7869757f31ecfe9d0ca604b47c3d1d56e424e93ad14fa2be86f841efdf09",
+   "here_sha256": "8d5ae738c2a9b411d20c393a02e1841692c1d15f825e3c434ae0f8b9b66804f6",
+   "changed": "the newest network of the engine-lab branch (tools/lab/nets/current.bin), same size as before"
   },
   "sf-worker.js": {
    "upstream_sha256": "74c98e5e8c334eb37f82ebc27b170985f599f31fca7e0b2a0850d4314331a101",
