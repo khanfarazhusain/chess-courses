@@ -63,5 +63,5 @@ var FHKW = (function () {
     return { move: l.pv[0], score: scoreOf(score, l), depth: done, pv: l.pv, nodes: n };
   }
   const clear = () => [ttHashHi, ttHashLo, ttDepth, ttFlag, ttScore, ttMove].forEach(t => t.fill(0));
-  return { go, clear, ok: () => true };
+  return { go, clear, ok: () => true, convert, limit, uciOf };
 })();

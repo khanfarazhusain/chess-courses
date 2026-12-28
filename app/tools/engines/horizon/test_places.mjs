@@ -15,14 +15,14 @@ async function part(name, before, f) {
   const tap = async l => { for (const [k, v] of l) await page.locator(`[data-${k}="${v}"]`).filter({ visible: true }).first().click(); };
   const move = async (a, b) => { await page.locator(`[data-sq="${a}"]`).first().click(); await page.waitForTimeout(250); await page.locator(`[data-sq="${b}"]`).first().click(); };
   const ready = () => page.waitForFunction(() => { const t = (document.getElementById('coach') || {}).innerText || ''; return /Coach:/.test(t) && !/checking deeper|thinking/.test(t); });
-  try { await f({ page, open, fits, tap, move, ready, shot: () => page.screenshot({ path: `${out}/${name}-${W}.png`, fullPage: true }) }); } catch (e) { ok(name, false, e); await page.screenshot({ path: `${out}/${name}-failed.png` }).catch(() => {}); }
+  try { await f({ page, open, fits, tap, move, ready, shot: (n = '') => page.screenshot({ path: `${out}/${name}${n}-${W}.png`, fullPage: true }) }); } catch (e) { ok(name, false, e); await page.screenshot({ path: `${out}/${name}-failed.png` }).catch(() => {}); }
   ok(name + ': no script error', !errors.length, errors); await page.context().close();
 }
 const set = o => `for (const [k, v] of Object.entries(${JSON.stringify(o)})) if (localStorage.getItem(k) == null) localStorage.setItem(k, v)`, coachOn = set({ 'chesscourse.coach.v1': JSON.stringify({ on: true, speed: 'full', eng: 'horizon', method: 'course', opening: '' }) });
 
 await part('play', null, async ({ page, open, fits, tap, move, shot }) => {
   await open('#play'); await tap(START.slice(0, 2)); ok('play: five levels', await page.locator('[data-plevel]').count() === 5); await fits(); await tap(START.slice(2)); await page.waitForTimeout(600); await move('e2', 'e4');
-  await page.locator('[data-fold="why"]').waitFor(); const w = await page.locator('[data-fold="why"] summary').innerText(); ok('play: why Horizon played it', /Why Horizon played/.test(w), w);
+  await page.locator('[data-fold="why"]').waitFor(); const w = await page.locator('[data-fold="why"] > summary').innerText(); ok('play: why Horizon played it', /Why Horizon played/.test(w), w);
   await tap([['fold', 'why']]).catch(() => {}); ok('play: the reasons are kept', await page.evaluate(() => Object.values(JSON.parse(localStorage['chesscourse.play.v1']).game.whys).some(x => x.eng === 'horizon' && x.reasons.length))); await fits(); await shot();
 });
 await part('coach', coachOn, async ({ page, open, fits, tap, move, ready, shot }) => {
@@ -51,7 +51,7 @@ await part('strip', set({ 'chesscourse.strip.eng': 'horizon' }), async ({ page, 
 });
 await part('lab', null, async ({ page, open, fits, shot }) => {
   await open('puzzle-lab/#fen=' + encodeURIComponent('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1') + '&sol=d1d8&id=x&eng=horizon'); await page.waitForSelector('#board img'); ok('lab: Horizon chosen by the link', await page.locator('#adamver').inputValue() === 'horizon');
-  await page.click('#start'); await page.waitForFunction(() => /step 1 of/.test(document.getElementById('ccount').textContent)); await fits(); await shot(); let last = ''; while (!(await page.locator('#cnext').isDisabled())) { await page.click('#cnext'); last = await page.locator('#cbody .now').innerText(); } ok('lab: every step, to the move', /Final choice: Rd8#/.test(last), last);
+  await page.click('#start'); await page.waitForFunction(() => /step 1 of/.test(document.getElementById('ccount').textContent)); ok('lab: Horizon’s own method', await (async () => { await page.click('#method'); const t = await page.locator('#methodbox').innerText(); return /Horizon’s method/.test(t) && /Order/.test(t); })()); await fits(); await shot(); const seen = []; let last = ''; while (!(await page.locator('#cnext').isDisabled())) { await page.click('#cnext'); last = await page.locator('#cbody .now').innerText(); seen.push(last); if (/^⚖/.test(last)) await shot('-count'); } ok('lab: order and count are shown', seen.some(s => /Which move first/.test(s)) && seen.some(s => /Count: pieces/.test(s))); ok('lab: every step, to the move', /Final choice: Rd8#/.test(last), last);
 });
 await part('walk', set({ 'chesscourse.adamver': 'horizon' }), async ({ page, open, fits, shot }) => {   // the walkthrough data is made up here: the app has none at the moment
   await page.route('**/course/calc/U022.json*', r => r.fulfill({ json: { 'U022.1': { steps: [{ g: 'start', h: 'x', t: 'x', sq: [], ar: [], fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w' }, { g: 'verdict', h: 'x', t: 'x', sq: [], ar: [], mv: 'h5f7', fen: 'r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b' }] } } }));

@@ -19,5 +19,7 @@ const ep = call({ cmd: 'think', fen: 'rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNB
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', b = call({ cmd: 'think', fen: START, time: 300, book: true }); ok('opening book', b.book && ['e2e4', 'd2d4'].includes(b.bestmove), b.san);
 const F = 'r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 0 7', k = call({ cmd: 'coach', fen: F, time: 1000 });
 ok('coach explains', k.by === 'Horizon' && k.reasons.length > 1 && k.coach.plans.length && k.coach.deep.length > 2 && k.pv.length > 2 && k.reply, k.san + ': ' + k.reasons[0]);
+const n = k.coach.count, sum = n.end.mat + n.end.sq; ok('the count at the end of the line is close to the value of the move', Math.abs(sum - k.eval) <= 60, `${sum} ${k.eval}`);
+const t = call({ cmd: 'coach', fen: 'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1', time: 1000 }).coach.count; ok('captures in its order, worst piece named', t.order[0].san === 'Bxa6' && n.worst && n.worst.piece === 'knight', JSON.stringify([t.order.map(q => q.san), n.worst]));
 const x = call({ cmd: 'explain', fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', uci: 'd1a1', time: 500 }); ok('a missed mate is named', x.ok && x.lost > 5000 && x.adam.san === 'Rd8#', String(x.lost));
 ok('no text says FHK', !/FHK/.test(JSON.stringify([k, x]))); process.exit(bad ? 1 : 0);
