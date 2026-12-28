@@ -34,6 +34,7 @@
     reti: ["Reti's mate", "M66|Reti's Mate", 'bishop and rook give check together: only the king may move, and it cannot'],
     legal: ["Legal's mate", "M58|Legal's Mate", 'a knight mates while the bishop on f7 takes the last squares'],
     blackburne: ["Blackburne's mate", 'M46|Bishop Pair and Knight (Blackburne)', 'one bishop mates; the other bishop and the knight take the squares'],
+    minor: ['Minor-piece mate', 'M46|Bishop Pair and Knight (Blackburne)', 'bishops and knights mate on their own: one checks, the other takes the escape squares'],
     crossbow: ['Crossbow mate', 'M72|Crossbow Mate', "the queen stands a knight's move away and takes four squares, the bishop gives the check"],
     bannister: ["Bannister's mate", 'M45|Queen and Bishop (Bannister)', 'the bishop gives the check and the queen takes the escape squares'],
     swine: ['Blind swine mate', 'M47|Two Rooks on the Seventh (Blind Swine)', 'two rooks on the seventh rank mate the king behind his own pawns'],
@@ -59,6 +60,9 @@
     if (ch.length > 1) { if (ch.some(s => b[s].t === 'b') && ch.some(s => 'rq'.includes(b[s].t))) has('reti'); return out; }
     if (t === 'p') has('pawn');
     if (t === 'n' && mine('b').some(s => dist(s, k) === 1 && relRank(s, me) === 6)) has('legal');
+    // only bishops and knights take part
+    { const help = all(b, me, 'nb').filter(s => s !== c0 && (sup.includes(s) || free.some(z => covers(s, z))));
+      if ('nb'.includes(t) && help.length) has('minor'); }
     if (t === 'b') {
       if (mine('b').length > 1 && helps(mine('n')) && helps(mine('b').filter(s => s !== c0))) has('blackburne');
       const q = mine('q').filter(s => free.some(z => covers(s, z)) || !free.length);
@@ -88,7 +92,7 @@
   function tactics(a, b, mv, me, x = {}) {
     const o = opp(me), out = [], p = b[mv.t], line = x.line || [], k = kingSq(a, o), check = inCheck(b, o), cap = mv.cap ? VAL[mv.cap] : 0;
     const add = (id, name, lesson, why, sq = []) => out.push({ id, name, why, lessons: [lesson], sq: [S(mv.t), ...sq.map(S)] });
-    const sound = x.value == null || x.value >= -50, lost = hanging(b, mv.t), net = lost - cap, end = line.length ? line[line.length - 1].b : null, won = end ? mat(end, me) - mat(a, me) : 0;
+    const sound = x.value == null || x.value >= -50, lost = legal(b, o).some(q => q.t === mv.t) ? hanging(b, mv.t) : 0, net = lost - cap, end = line.length ? line[line.length - 1].b : null, won = end ? mat(end, me) - mat(a, me) : 0;
     const mated = end && inCheck(end, o) && !legal(end, o).length, rel = me === 'w' ? S(mv.t) : S(mv.t)[0] + (9 - +S(mv.t)[1]);
 
     /* sacrifices: he can take more than I took, and the calculation says that it works (its value, or the rest of the line) */
@@ -97,13 +101,15 @@
       const kh = k >= 0 && dist(k, mv.t) <= 2;
       if (p.t === 'b' && rel === 'h7' && mv.cap === 'p' && k >= 0 && dist(k, mv.t) === 1) add('greek-gift', 'Greek gift', 'M133|The Greek Gift', `the bishop takes on ${S(mv.t)} so that the king must come out; ${back}`);
       else if (kh && ['f7', 'g7', 'h7', 'h6'].includes(rel)) add('sac-' + rel, `sacrifice on ${S(mv.t)}`, 'M132|Sacrifices on g7, h7, f7 and h6', `I give the ${NAME[p.t]} to open his king; ${back}`);
+      else if ((kh || check) && p.t !== 'q') add('king-sacrifice', 'sacrifice against the king', 'M132|Sacrifices on g7, h7, f7 and h6', `I give the ${NAME[p.t]} next to his king to pull a defender away; ${back}`);
       if (p.t === 'q') add('queen-sacrifice', 'queen sacrifice', 'M140|Queen Sacrifices and Clearing Obstacles', `I give the queen; ${back}`);
       if (p.t === 'r' && 'nb'.includes(mv.cap || '-')) add('exchange-sacrifice', 'exchange sacrifice', 'M108|The Exchange Sacrifice', `my rook takes a ${NAME[mv.cap]} that matters more than the rook; ${back}`);
+      else if (p.t === 'r' && attackers(b, mv.t, o).some(s => 'nb'.includes(b[s].t))) add('exchange-sacrifice', 'exchange sacrifice', 'M108|The Exchange Sacrifice', `he may take my rook on ${S(mv.t)} with a bishop or knight; ${back}`);
       if (kh && mv.cap && (mated || won > 0)) add('annihilation', 'annihilation of the defence', 'M30|Annihilation of Defence', `the ${NAME[mv.cap]} on ${S(mv.t)} guards his king, so I destroy it; ${back}`);
-      if (!mated && won < 0 && line.length >= 5) add('positional-sacrifice', 'positional sacrifice', 'M109|Positional Sacrifices', 'no mate and no material back at once: I give it for open lines, squares or active pieces');
+      if (!mated && won < 0 && line.length >= 3) add('positional-sacrifice', 'positional sacrifice', 'M109|Positional Sacrifices', 'no mate and no material back at once: I give it for open lines, squares or active pieces');
     }
     /* desperado: the piece is lost anyway, so it takes something first */
-    if (mv.cap && p.t !== 'p' && p.t !== 'k' && !mv.promo && hanging(a, mv.f) >= 100 && lost > 0 && attackers(a, mv.f, o).some(s => s !== mv.t) && net < VAL[p.t] && net >= 0) add('desperado', 'desperado', 'M26|Desperado', `the ${NAME[p.t]} on ${S(mv.f)} is lost anyway, so it takes the ${NAME[mv.cap]} on ${S(mv.t)} first`);
+    if (mv.cap && p.t !== 'p' && p.t !== 'k' && !mv.promo && hanging(a, mv.f) >= 100 && lost > 0 && net < VAL[p.t]) add('desperado', 'desperado', 'M26|Desperado', `the ${NAME[p.t]} on ${S(mv.f)} is lost anyway, so it takes the ${NAME[mv.cap]} on ${S(mv.t)} first`);
     /* interference: my piece lands between his long-range piece and what it guards */
     for (const s of all(a, o, slides)) {
       if (s === mv.t || !b[s]) continue;
@@ -122,6 +128,9 @@
     { const my = line.filter((z, i) => i % 2 === 0); let n = 0, disc = 0, took = 0;
       for (const z of my) { if (!inCheck(z.b, o)) break; const kk = kingSq(z.b, o), by = attackers(z.b, kk, me); n++; if (by.some(s => s !== z.mv.t)) disc++; if (z.mv.cap) took++; }
       const same = my.slice(0, 3).every((z, i, l) => !i || z.mv.f === l[i - 1].mv.t);
+      const nx = line[2], front = check && attackers(b, kingSq(b, o), me).some(s => s !== mv.t);
+      if (n >= 3 && disc && same && took) { /* the full windmill, below */ }
+      else if ((n >= 2 && disc) || (front && !mated && (mv.cap || (nx && nx.mv.f === mv.t && nx.mv.cap)))) add('windmill-start', 'windmill idea', 'M18|Windmill', front ? 'the check comes from the piece behind, so the piece in front is free to take something' : 'a direct and a discovered check follow each other: he has no time for anything else');
       if (n >= 3 && disc && same && took) add('windmill', 'windmill', 'M18|Windmill', 'direct and discovered checks take turns: every discovered check lets the front piece take something'); }
     /* two pins at once, or one piece pinned on two lines */
     { const A = pins(a, me), B = pins(b, me), fresh = B.filter(q => !A.some(r => r[0] === q[0] && r[1] === q[1] && r[2] === q[2])), f = fresh.find(q => VAL[b[q[1]].t] > 100 || b[q[2]].t === 'k');
@@ -130,9 +139,9 @@
         else if (two) add('double-pin', 'double pin', 'M13|Double Pin, Cross Pin, Situational Pin', `his ${P(b, f[1])} and his ${P(b, two[1])} are both pinned: his defence is stretched`, [f[1], two[1]]); } }
     /* counter-threat: something of mine is attacked, and I answer with something bigger */
     { const sore = all(b, me, 'nbrq').filter(s => hanging(b, s) >= 200 && (s === mv.t ? false : hanging(a, s) >= 200)), moved = p.t !== 'k' && p.t !== 'p' && hanging(a, mv.f) >= 200 && lost <= 0;
-      if ((sore.length || moved) && sound && !mv.cap && !mated) {
+      if ((sore.length || moved) && sound && !mated && (!mv.cap || (sore.length && (check || cap >= Math.max(...sore.map(s => hanging(b, s))))))) {
         const big = Math.max(0, ...all(b, o, 'nbrq').filter(q => q !== mv.t).map(q => see(b, q, me))), m1 = !check && M.mateInOne(b, me), risk = sore.length ? Math.max(...sore.map(s => hanging(b, s))) : hanging(a, mv.f);
-        const why = m1 ? 'I threaten mate' : check ? 'I give check' : big > (sore.length ? risk : 200) ? `I attack something worth about ${Math.round(big / 100)}` : '';
+        const why = m1 ? 'I threaten mate' : mv.cap && cap >= risk ? `I take the ${NAME[mv.cap]}` : check ? 'I give check' : big > (sore.length ? risk : 200) ? `I attack something worth about ${Math.round(big / 100)}` : '';
         if (why) add('counter-threat', 'counter-threat', 'M27|Counter-Threat', `my ${sore.length ? P(b, sore[0]) : P(a, mv.f)} is attacked, but ${why} first`, sore.slice(0, 1)); } }
     /* Noah's Ark: my pawns close the last door on his bishop */
     if (p.t === 'p') for (const q of attacksFrom(b, mv.t)) if (b[q] && b[q].c === o && b[q].t === 'b' && [0, 1, 6, 7].includes(fileOf(q))) {

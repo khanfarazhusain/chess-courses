@@ -172,11 +172,20 @@
   // what a move wins at once minus what he can take back anywhere on the board
   const net = (b, mv, me) => (mv.cap ? VAL[mv.cap] : 0) + (mv.promo ? VAL[mv.promo] - 100 : 0) - loss(b, me);
   /* all moves together: which one wins most, and is one of them the only one that loses nothing? moves = [[b, mv], ...] */
+  // two moves deep, as a student can count it: what is left for me after his best answer and my best capture (mate = 20000 and more)
+  function after(b, mv, me) {
+    const o = opp(me), got = (mv.cap ? VAL[mv.cap] : 0) + (mv.promo ? VAL[mv.promo] - 100 : 0), R = C.legal(b, o); let low = 1e6;
+    for (const r of R) {
+      const c = C.make(b, r), v = got - (r.cap ? VAL[r.cap] : 0) - (r.promo ? VAL[r.promo] - 100 : 0) + (inCheck(c, o) ? 0 : loss(c, o));
+      if (v < low) { low = v; if (low < 100) return low; }
+    }
+    return R.length ? low : inCheck(b, o) ? 30000 : 0;
+  }
   function nets(moves, me) { const v = moves.map(([b, mv]) => net(b, mv, me)), s = v.slice().sort((p, q) => q - p); return { v, max: s[0], second: s.length > 1 ? s[1] : -20000 }; }
 
   /* ---------- all ideas of one move, by name ---------- */
   const TITLE = {
-    'R:best-win': 'Win the most, after counting what he can take', 'R:big-win': 'Win a piece or more, after counting what he can take', 'R:only-safe': 'Play the only move that loses nothing', 'R:win-check': 'Win material with check',
+    'R:best-win': 'Win the most, after counting what he can take', 'R:big-win': 'Win a piece or more, after counting what he can take', 'R:only-safe': 'Play the only move that loses nothing', 'R:win-check': 'Win material with check', 'R:mate-next': 'Mate next move against every answer', 'R:check-wins': 'A check that wins a piece against every answer', 'R:wins-anyway': 'Win a piece against every answer',
     'T:checkmate': 'Checkmate ends the game', 'T:wins-material': 'Take a piece that costs nothing', 'T:recapture': 'Take back at once',
     'C:castle': 'Castle', 'C:piece-up': 'Give a piece more squares', 'C:lines-open': 'Open lines for my pieces', 'C:restrict': 'Take squares away from his pieces', 'C:king-hits-up': 'Point one more piece at his king', 'C:king-safer': 'Take attackers away from my king',
     'C:saves': 'Save the piece that hangs', 'C:attacks-loose': 'Attack a piece that is not protected', 'C:new-passer': 'Make a passed pawn', 'C:his-pawns-worse': 'Spoil his pawns', 'C:centre-up': 'Control the centre more', 'C:rook-file': 'Rook to an open file', 'C:seventh': 'Rook or queen to the seventh rank',
@@ -195,6 +204,11 @@
       if (v >= 100 && v === max && inCheck(b, o)) add('R:win-check', null, 'the capture gives check, so he has no time to take back elsewhere', ['U122', 'U022']);
       if (v > -100 && v === max && second <= v - 200) add('R:only-safe', null, `every other move loses at least ${Math.round((v - second) / 100)} more by simple counting`, ['U023', 'U024']);
     }
+    const two = after(b, mv, me);
+    if (!extra.mate) {
+      if (two >= 10000) add('R:mate-next', null, 'whatever he answers, I have mate on the next move', ['U060', 'U139']);
+      else if (two >= 300) add(inCheck(b, o) ? 'R:check-wins' : 'R:wins-anyway', null, `by simple counting I win about ${Math.round(two / 100)} on the next move, whatever he answers`, ['U023', 'U024']);
+    }
     M.tactics(a, b, mv, me, extra).forEach(x => add('T:' + x.id, x.name[0].toUpperCase() + x.name.slice(1), x.why, x.lessons));
     X.tactics(a, b, mv, me, extra).forEach(x => add('N:' + x.id, x.name[0].toUpperCase() + x.name.slice(1), x.why, x.lessons));
     const ch = changes(a, b, mv, me);
@@ -202,6 +216,7 @@
     plans(a, me).slice(0, 3).forEach(p => { if (p.fits(mv, b)) add('P:' + p.id, 'Plan: ' + p.name, p.text, p.lessons); });
     return { list: out, safe: extra.nets ? extra.nets.v > -100 : safe && !ch.some(c => c.id === 'leaves-loose'), changes: ch };
   }
-  const API = { nets, loss, pawns, plans, changes, board, ideas, flaws, holes, material, squares, kingHits, isEnd, TITLE };
+  const TWO = ['R:mate-next', 'R:check-wins', 'R:wins-anyway'];      // counted two moves deep, so his answer is already in them
+  const API = { TWO, nets, loss, after, pawns, plans, changes, board, ideas, flaws, holes, material, squares, kingHits, isEnd, TITLE };
   if (node) module.exports = API; else root.FHKIdeas = API;
 })(typeof self !== 'undefined' ? self : this);
