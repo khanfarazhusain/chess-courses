@@ -1,0 +1,17 @@
+name: build-exe
+on:
+  push:
+    branches: ['lab-build-exe*']
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q clang lld gcc-mingw-w64-x86-64-posix >/dev/null
+          cd lab-fhk
+          F="-DNNH=512 -DPARTIAL -DHLMR=5000 -DSE=8 -DIMPR1 -DHNEG=5000 -DCMOVE -DBBATT -DSEEBB -DGENBB -DIIR=4 -DTTEV -DRAZOR=250 -DQTTS"
+          clang --target=x86_64-w64-windows-gnu --sysroot=/usr/x86_64-w64-mingw32 -O3 -march=x86-64-v3 -DNATIVE -DTTB=22 $F uci.c -static -lpthread -fuse-ld=lld -L/usr/lib/gcc/x86_64-w64-mingw32/13-posix -lm -o fhk.exe
+          ls -l fhk.exe
+      - uses: actions/upload-artifact@v4
+        with: { name: exe, path: lab-fhk/fhk.exe }
