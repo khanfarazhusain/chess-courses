@@ -31,7 +31,8 @@ var FHKCoach = (function () {
   /* everything both commands need: the main search, the board, and the candidates with their course rules */
   function setup(d, S) {
     const pos = new E.Position(d.fen), prev = before(d.fens), ch = new Chess(d.fen), me = ch.turn(), a = C.fromChess(ch);
-    let main = search(d, S, pos, prev);
+    const told = d.quick && d.cmd === 'coach' && d.uci && pos.legalMoves().find(q => pos.uci(q) === d.uci), all = [];      // Horizon's book move: no search for another move first
+    let main = told ? Object.assign({ deep: all }, go(pos, S, { time: d.time, depth: d.depth, moves: [told], prev, onIter: z => all.push(z) })) : search(d, S, pos, prev);
     if (d.cmd === 'coach' && d.uci && pos.uci(main.move) !== d.uci) {   // the move is already played: that one is explained
       const m = pos.legalMoves().find(q => pos.uci(q) === d.uci), deep = []; if (m) main = Object.assign({ deep }, go(pos, S, { time: d.time, depth: d.depth, moves: [m], prev, onIter: z => deep.push(z) }));
     }
@@ -112,7 +113,7 @@ var FHKCoach = (function () {
 
   // the candidates, valued by FHK
   function candidates(x) {
-    const main = x.pos.uci(x.main.move), all = x.rules.candidates, n = all.length, t = Math.max(8, Math.min(60, x.quick * 6 / n));
+    const main = x.pos.uci(x.main.move), all = x.rules.candidates, n = all.length, t = Math.max(x.d.quick ? 4 : 8, Math.min(60, x.quick * 6 / n));
     const L = all.map(c => { const forced = c.kind !== 'safe', r = value(x, c.uci, { time: forced || !c.out ? t * 1.6 : t }); return { uci: c.uci, san: c.san, kind: c.kind, rules: c.rules, calc: r.v, depth: r.depth, pv: r.pv.slice(0, 8) }; });
     const best = L.find(c => c.uci === main), top = best.calc;
     L.filter(c => c !== best).sort((p, q) => q.calc - p.calc).slice(0, 4).forEach(c => { const r = value(x, c.uci, { time: x.quick }); c.calc = r.v; c.depth = r.depth; c.pv = r.pv.slice(0, 8); });   // the rivals once more, deeper
@@ -136,7 +137,7 @@ var FHKCoach = (function () {
   function coach(d, S) {
     const t0 = Date.now(), x0 = new Chess(d.fen);
     if (!x0.moves().length) return FHKAnalyze.think(d, S);
-    const x = setup(d, S); x.S = S; x.quick = Math.max(60, Math.min(300, (d.time || 1000) / 5)); if (d.depth) x.quick = 60;
+    const x = setup(d, S); x.S = S; x.quick = Math.max(60, Math.min(300, (d.time || 1000) / 5)); if (d.depth) x.quick = 60; if (d.quick) x.quick = d.quick;
     const uci = x.pos.uci(x.main.move), pv = x.main.pv.map(m => x.pos.uci(m)), L = candidates(x), mine = L[0], second = L[1];
     const best = look(x, uci), threat = threatOf(x);
     const plans = I.plans(x.a, x.me).slice(0, 3).map(p => ({ id: p.id, name: p.name, text: p.text, lessons: p.lessons, sq: p.sq, now: p.fits(best.mv, best.b), ...verified('P:' + p.id) }));
@@ -185,10 +186,10 @@ var FHKCoach = (function () {
 
   /* the student's move */
   function explain(d, S) {
-    const x = setup(d, S); x.S = S; x.quick = Math.max(80, Math.min(500, (d.time || 1000) / 3)); if (d.depth) x.quick = 80;
+    const x = setup(d, S); x.S = S; x.quick = Math.max(80, Math.min(500, (d.time || 1000) / 3)); if (d.depth) x.quick = 80; if (d.quick) x.quick = d.quick;
     const uci = x.pos.uci(x.main.move), all = x.rules.candidates, c = all.find(q => q.uci === d.uci) || all.find(q => q.uci.slice(0, 4) === d.uci.slice(0, 4));
     if (!c) return { ok: false, why: 'not a legal move' };
-    const same = c.uci === uci, r = value(x, c.uci, { time: Math.max(300, (d.time || 1000) / 2) }), lost = same ? 0 : Math.max(0, x.root - r.v);
+    const same = c.uci === uci, r = value(x, c.uci, { time: d.quick ? d.time : Math.max(300, (d.time || 1000) / 2) }), lost = same ? 0 : Math.max(0, x.root - r.v);
     const you = look(x, c.uci), best = look(x, uci), line = sanLine(d.fen, r.pv), broke = c.rules.filter(q => q.v < 0).map(q => ({ ...q, ...verified(q.id) }));
     const missed = same ? [] : best.list.filter(i => !you.list.some(j => j.id === i.id)).sort((p, q) => q.rule - p.rule || (q.pct || 0) - (p.pct || 0));
     const punish = inLine(d.fen, r.pv).find(t => t.i % 2 === 1);
