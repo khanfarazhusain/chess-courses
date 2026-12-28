@@ -133,11 +133,20 @@
         <div class="anrow">${F() ? '' : `<select data-an-level aria-label="Level">${(ver === 'adam4' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]).map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select>`}<button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
     </div>`;
   }
+  /* The coach's answers redraw the page at any moment. That must not swallow a button that is being pressed, close a box
+   * that was just opened, or interrupt typing. */
+  let held = false, due = false;
+  document.addEventListener('pointerdown', e => { held = !!(main && main.contains(e.target)); }, true);
+  ['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, () => setTimeout(() => { held = false; if (due) paint(); }, 50), true));
   function paint() {
     if (!on() || !main) return;
-    const y = scrollY, t = main.querySelector('[data-an-text]'), typed = t ? t.value : '';
+    if (held) { due = true; return; }
+    due = false;
+    const y = scrollY, t = main.querySelector('[data-an-text]'), typed = t ? t.value : '', at = t && document.activeElement === t ? [t.selectionStart, t.selectionEnd] : null;
+    main.querySelectorAll('[data-androp]').forEach(e => { G[e.dataset.androp === 'why' ? 'openWhy' : 'openLoad'] = e.open; });
     main.innerHTML = html();
-    if (typed) main.querySelector('[data-an-text]').value = typed;
+    const n = main.querySelector('[data-an-text]'); if (typed) n.value = typed;
+    if (at) { n.focus({ preventScroll: true }); n.setSelectionRange(...at); }
     const list = main.querySelector('.anmoves'), cur = list && list.querySelector('.on');
     if (cur) list.scrollTop = cur.offsetTop - list.offsetTop - 30;
     scrollTo(0, y);
@@ -162,7 +171,7 @@
     main.innerHTML = html(); look();
   }
   function click(e) {
-    const t = e.target.closest('button'); if (!t || !G) return;
+    held = false; const t = e.target.closest('button'); if (!t || !G) return;
     const d = t.dataset;
     if (d.sq) {
       const c = new Chess(G.fens[G.ply]), p = c.get(d.sq);
@@ -177,10 +186,10 @@
       const g = paste(main.querySelector('[data-an-text]').value);
       if (!g) { msg = 'That is not a PGN, move list or FEN I can read.'; return paint(); }
       main.querySelector('[data-an-text]').value = '';
-      G = make(g); msg = ''; paint(); look();
+      main.querySelector('[data-androp="load"]').open = false; G = make(g); msg = ''; paint(); look();
     }
   }
-  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.androp; if (k && G) G[k === 'why' ? 'openWhy' : 'openLoad'] = e.target.open; }, true);
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.androp; if (k && G && e.target.isConnected) G[k === 'why' ? 'openWhy' : 'openLoad'] = e.target.open; }, true);
   document.addEventListener('change', e => {
     if (!e.target.matches || !e.target.matches('[data-an-level]') || !G) return;
     level = +e.target.value; G.best = {}; G.verdict = {}; G.report = null; G.running++; paint(); look();
