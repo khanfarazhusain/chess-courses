@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v404';
+const C = 'chess-course-v405';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -19,6 +19,8 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   // FHK, the app's own engine with its neural network (no download; about 0.95 MB)
   ...['fhk-engine.js', 'me-worker.js', 'me-engine.js', 'me-explain.js', 'me-rules.js', 'fhk-wasm.js', 'fhk-analyze.js', 'fhk-coach.js', 'fhk-ideas.js', 'fhk-more.js', 'fhk-openings.js', 'fhk-verified.js', 'fhk.wasm', 'fhk-net.bin'].map(f => 'engines/fhk/' + f),
   'board/board.js', 'board/board.css', 'board/calc.js', 'board/calc.css',
+  // Burger Technique: the course, its lab page and what the lessons need; the big puzzle files are saved when they are used
+  'burger-lab/', ...['scan', 'patterns', 'burger', 'depth', 'cards', 'course', 'lab'].map(f => 'burger/' + f + '.js'), 'burger/burger.css', ...['index', 'examples', 'positions', 'depth', 'games', 'dreams'].map(f => 'burger/data/' + f + '.json'),
   // Puzzle Lab: its page, puzzles and saved results
   'puzzle-lab/', ...['tune', 'hidden', 'quiet', 'runs', 'before.tune', 'before.hidden', 'before.quiet', 'after.tune', 'after.hidden', 'after2.tune', 'after2.hidden', 'after2.quiet', 'after3.tune', 'after3.hidden', 'after3.quiet'].map(f => `puzzle-lab/${f}.json`),
   // board pieces: every 2D style and the 3D pieces

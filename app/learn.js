@@ -1004,6 +1004,7 @@ function learnHome() {
   } else h += `<section class="lnow"><b>🎉 Every lesson passed!</b><span class="ptext">Keep the daily revision going so nothing is forgotten.</span></section>`;
   if (section !== 'opening' && window.Trainer) h += Trainer.card(false);
   if (window.AdamCourse) h += AdamCourse.card();
+  if (window.BurgerCourse) h += BurgerCourse.card();
   const openTotal = openingParts.reduce((n, p) => n + p.lessons.length, 0);
   const openPassed = openingParts.reduce((n, p) => n + passedIn(p), 0);
   const midTotal = middleParts.reduce((n, p) => n + p.lessons.length, 0);
@@ -1264,6 +1265,7 @@ function vLearn() {
   if (r[0] === 'trainer') { Trainer.view(r.slice(1)); return; }
   if (r[0] === 'repertoire') { Repertoire.view(r.slice(1)); return; }
   if (r[0] === 'adam') { AdamCourse.view(r.slice(1)); return; }
+  if (r[0] === 'burger') { BurgerCourse.view(r.slice(1)); return; }
   if (r[0] === 'review') {
     if (!RV) { location.hash = '#learn'; return; }
     main.innerHTML = wrapH(reviewHTML()); return;
@@ -1306,6 +1308,7 @@ function learnClick(e) {
   if (learnRoute[0] === 'trainer') return Trainer.click(e);
   if (learnRoute[0] === 'repertoire') return Repertoire.click(e);
   if (learnRoute[0] === 'adam') return AdamCourse.click(e);
+  if (learnRoute[0] === 'burger') return BurgerCourse.click(e);
   if (learnRoute[0] === 'review' && reviewClick(t)) return true;
   if (learnRoute[1] === 'study' && ST && studyClick(t)) return true;
   const of = t.closest('[data-ofilter]');
