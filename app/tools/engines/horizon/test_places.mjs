@@ -41,6 +41,12 @@ await part('review', set({ 'chesscourse.adamver': 'horizon' }), async ({ page, o
 });
 await part('analyze', set({ 'chesscourse.adamver': 'horizon' }), async ({ page, open, fits, shot }) => {
   await open('#study/analyze/new'); await page.waitForSelector('[data-an-text]', { state: 'attached' }); await page.evaluate(() => { document.querySelector('[data-androp="load"]').open = true; });
+  { // the coach's answers redraw the page: typing goes on, and a pressed button still works
+    const redraw = () => page.evaluate(() => { document.querySelector('.an [data-coachpick]').dispatchEvent(new Event('change', { bubbles: true })); }), text = page.locator('[data-an-text]');
+    await redraw(); await text.click(); await page.keyboard.type('d4 '); await redraw(); await page.keyboard.type('d5'); ok('analyze: typing survives a redraw', await text.inputValue() === 'd4 d5');
+    const b = page.locator('[data-an="load"]'); await b.scrollIntoViewIfNeeded(); const r = await b.boundingBox(); await page.mouse.move(r.x + 9, r.y + 9); await page.mouse.down(); await redraw(); await page.mouse.up(); await page.waitForTimeout(300);
+    ok('analyze: Load works during a redraw', await page.locator('.anmoves [data-ply]').count() === 2); await page.evaluate(() => { document.querySelector('[data-androp="load"]').open = true; });
+  }
   await page.fill('[data-an-text]', 'e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#'); await page.click('[data-an="load"]'); for (let i = 1; i < 10; i++) await page.click(`.anmoves [data-ply="${i}"]`);
   await page.waitForFunction(() => /Horizon plays/.test(document.querySelector('.anright').innerText)); await page.click('[data-an="report"]'); await page.waitForSelector('.antab'); ok('analyze: report marks Be2??', /Be2\?\?/.test(await page.locator('.anmoves').innerText())); await fits(); await shot();
 });
