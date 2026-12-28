@@ -1,5 +1,5 @@
 name: Coaches on the burger puzzles
-# How often do Adam 2.0, Adam 4.0 and FHK find the first move of a Burger puzzle? (app/tools/burger/bench.js) 20 machines, 4 processes each.
+# How often do Adam 2.0, Adam 4.0, FHK and Horizon find the first move of a Burger puzzle? (app/tools/burger/bench.js) 20 machines, 4 processes each.
 on:
   workflow_dispatch:
   push:
@@ -20,6 +20,6 @@ jobs:
         with: { node-version: 22 }
       - run: |
           go() { for i in 0 1 2 3; do s=$((${{ matrix.shard }} * 4 + i)); node app/tools/burger/bench.js $1 $s/80 $2 $1-$s.json & done; wait; }
-          go adam4 1; go adam2 5; go fhk 10
+          go adam4 10; go adam2 10; go fhk 20; go horizon 10
       - uses: actions/upload-artifact@v4
         with: { name: 'bench-${{ matrix.shard }}', path: '*-*.json' }
