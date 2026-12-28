@@ -234,7 +234,7 @@
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => isF() ? '<p class="muted small">FHK always coaches at its highest level (3 seconds for the main search).</p>' : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;

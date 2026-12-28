@@ -30,7 +30,7 @@
     if (san === t.adam.san || t.lost < 15) return `<p class="fyou ok">✓ ${esc(san)}${san === t.adam.san ? ': the same move as FHK.' : `: as good as ${esc(t.adam.san)}.`}</p>`;
     const cost = t.lost > 5000 ? 'allows or misses mate' : `costs ${(t.lost / 100).toFixed(2)} pawns`;
     return `<div class="fyou ${t.lost >= 80 ? 'no' : ''}"><p><b>${esc(san)}</b> ${cost}. FHK: <b>${esc(t.adam.san)}</b>.${t.costs ? ' ' + esc(t.costs) : ''}</p>
-      ${t.missed.map(i => row('✗', 'no', `Missed: <b>${esc(i.title)}</b>. ${esc(i.why)}`, i.lessons, badge(i))).join('')}${t.bad.map(b => row('−', 'no', esc(b.text), b.lessons)).join('')}${t.broke.map(b => row('✗', 'no', `Course rule broken: ${esc(b.why)}`)).join('')}</div>`;
+      ${t.missed.map(i => row('✗', 'no', `Missed: <b>${esc(i.title)}</b>${i.why ? ': ' + esc(i.why) : ''}`, i.lessons, badge(i))).join('')}${t.bad.map(b => row('−', 'no', esc(b.text), b.lessons)).join('')}${t.broke.map(b => row('✗', 'no', `Course rule broken: ${esc(b.why)}`)).join('')}</div>`;
   }
   window.FHKView = { card, verdict };
 })();

@@ -327,10 +327,19 @@ accuracy against human games, not playing strength. `engines/test.html` has a ch
 through the phone's copy of DSC and chess-autocomplete and compares the answers with the original Python code
 (`engines/tools/*.vectors.json`, made by `engines/tools/dsc_to_onnx.py` and the upstream encoder).
 **FHK** (`engines/fhk/`) is the owner's own engine from `minds-eye-chess/engine`; `VERSION.json` says which commit it was copied from,
-with the SHA-256 of every file and the two small changes. It runs in its own worker and needs no download:
+with the SHA-256 of every file and the small changes to three of them. It runs in its own worker and needs no download:
 `await Engines.fhk.analyze(fen, {time: 1000})` gives `{bestMove, eval, reasons: [...]}` (`eval` in centipawns for the side to move).
-To update: copy the files again, repeat the two changes, renew `VERSION.json`, raise the version in `sw.js`, and run the
+To update: copy the files again, repeat the changes, renew `VERSION.json`, raise the version in `sw.js`, and run the
 "FHK engine test" workflow (or open `engines/fhk/test.html`). `positions.json` and `examples.json` are only used by the test so far.
+
+**FHK as coach** (`engines/fhk/fhk-ideas.js`, `fhk-coach.js`; card: `play/fhk-view.js`). `Engines.fhk.coach(fen)` gives the move, his threat (null-move test),
+the plan, the tactics by name, the pawn structure with advice, what the move changed, the kind of quiet move, the course rules with links to the lessons, and the
+search depth by depth. `Engines.fhk.explain(fen, move)` says what a played move costs and which rule it broke. `Engines.fhk.review(moves)` reads a whole game.
+As a coach FHK always uses its highest level (3 seconds for the main search). `play/coach-pick.js` is the one choice of coach (Adam 2.0, Adam 4.0, FHK) for the game analysis,
+the review after a game, "Next" mode, Puzzle Lab, Learn like Adam's game review and the deep calculation of an example; the coach in Play and the winning strip have their own switch.
+`engines/fhk/fhk-verified.js` says how often Stockfish 19 (depth 12) agreed with each idea: an idea is shown as a **rule** only at 90% or more
+(at least 100 moves, in both halves of the test; pairs of ideas need 300), everything else as a **pattern** with its percentage. "Agreed" = the move was at most half a pawn worse than
+Stockfish's best. The positions come from engine games, not from students' games. To repeat the check: the "FHK coach v Stockfish" workflow, then `tools/engines/fhk/verify_merge.js`.
 
 Try the engines at `engines/test.html` (Settings → Test the engines). Licences: `engines/NOTICE.md`; the app is
 AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.

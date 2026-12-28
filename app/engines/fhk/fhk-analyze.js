@@ -7,7 +7,19 @@ var FHKAnalyze = (function () {
   const E = MEEngine, X = MEExplain;
   let last = null;                                         // the last search, so the reasons asked for next need no second one
   const before = fens => (fens || []).map(f => { const p = new E.Position(f); return { b: p.b, side: p.side, castle: p.castle, ep: p.ep, half: p.half }; });
-  const go = (pos, S, o) => FHKW.go(pos, o) || S.go(pos, { time: o.time, depth: o.depth, moves: o.moves });
+  const raw = (pos, S, o) => FHKW.go(pos, o) || S.go(pos, { time: o.time, depth: o.depth, moves: o.moves });
+  /* The value of one single move. The core stops at depth 4 when only one move is allowed at the root, which is far too shallow
+   * to judge a move. So the move is played and the position after it is searched, for the full time. */
+  function go(pos, S, o, deep = 0) {
+    const m = o.moves && o.moves.length === 1 ? o.moves[0] : null;
+    if (!m || deep > 6 || o.depth === 1) return raw(pos, S, o);
+    const c = new E.Position(pos.fen()); if (!c.make(m)) return raw(pos, S, o);
+    const p = new E.Position(c.fen()), l = p.legalMoves(), up = s => (s > E.MATE_BOUND ? 1 - s : s < -E.MATE_BOUND ? -s - 1 : -s);
+    if (!l.length) return raw(pos, S, o);                   // mate or stalemate: depth 4 is enough
+    const turn = r => Object.assign({}, r, { move: m, score: up(r.score), depth: r.depth + 1, pv: [m, ...r.pv] });
+    const prev = (o.prev || []).concat({ b: pos.b.slice(), side: pos.side, castle: pos.castle, ep: pos.ep, half: pos.half });
+    return turn(go(p, S, { time: o.time, depth: o.depth ? o.depth - 1 : 0, prev, moves: l.length === 1 ? l : undefined, onIter: o.onIter && (z => o.onIter(turn(z))) }, deep + 1));
+  }
   // the main search of a position; asked again (for the reasons, for the coach) it is not repeated
   function search(d, S, pos, prev) {
     const key = JSON.stringify([d.fen, d.fens || [], d.time || 0, d.depth || 0]);

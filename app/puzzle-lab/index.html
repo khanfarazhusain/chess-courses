@@ -186,10 +186,10 @@ function show(){
 const sanOf=(n,u)=>{const m=mv(position(n),u);return m?m.san:u};
 function info(){
   if(cur.review){const i=cur.review.i,m=cur.review.moves[i];
-    $('info').innerHTML=`<p><b>${esc(cur.review.title)}</b></p><p>Move ${Math.floor(i/2)+1}: ${m.color==='w'?'White':'Black'} played <span class="g">${esc(m.san)}</span> (green arrow).</p><p class="muted">“Show calculation” explains the position step by step, ending with what was played against what Adam 2.0 would play.</p>`;return}
+    $('info').innerHTML=`<p><b>${esc(cur.review.title)}</b></p><p>Move ${Math.floor(i/2)+1}: ${m.color==='w'?'White':'Black'} played <span class="g">${esc(m.san)}</span> (green arrow).</p><p class="muted">“Show calculation” explains the position step by step, ending with what was played against what ${adamName()} would play.</p>`;return}
   if(cur.own){const line=[];for(let i=1,c=position(0);i<cur.moves.length;i++)line.push(mv(c,cur.moves[i]).san);
-    $('info').innerHTML=`<p><b>${esc(cur.rating||cur.id)}</b></p><p>${line.length?`Solution: <span class="g">${esc(line.join(' '))}</span>`:'No solution given: press “Show calculation” to see what Adam 2.0 plays.'}</p>`;
-    if(!line.length&&SETS.mine.some(p=>p.id===cur.id)){$('info').insertAdjacentHTML('beforeend','<button id="useadam">✔ Use Adam 2.0’s move as the solution</button><p class="muted">Then it also appears in Practice. Check the move first: Adam can be wrong.</p>');$('useadam').onclick=useAdam}
+    $('info').innerHTML=`<p><b>${esc(cur.rating||cur.id)}</b></p><p>${line.length?`Solution: <span class="g">${esc(line.join(' '))}</span>`:'No solution given: press “Show calculation” to see what the engine plays.'}</p>`;
+    if(!line.length&&SETS.mine.some(p=>p.id===cur.id)){$('info').insertAdjacentHTML('beforeend','<button id="useadam">✔ Use the engine’s move as the solution</button><p class="muted">Then it also appears in Practice. Check the move first: an engine can be wrong.</p>');$('useadam').onclick=useAdam}
     return}
   const line=[];for(let i=1,c=position(0);i<cur.moves.length;i++)line.push(mv(c,cur.moves[i]).san);
   let h=`<p><a href="https://lichess.org/training/${encodeURIComponent(cur.id)}" target="_blank" rel="noopener">Puzzle ${esc(cur.id)} on Lichess</a><br><span class="muted">${esc(cur.themes.join(', '))}</span></p><p>Lichess solution: <span class="g">${esc(line.join(' '))}</span></p>`;
@@ -203,22 +203,22 @@ function info(){
 let testing=0,frames=[],fi=0,cur_m=null,asked=0;
 const LKEY='chesscourse.adam2.level';   // shared with the app's coach
 const isF=()=>$('adamver').value==='fhk';
-const lkey=()=>isF()?'chesscourse.fhk.level':$('adamver').value==='adam4'?'chesscourse.adam4.level':LKEY;
-const syncLv=()=>{$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(lkey())||(isF()?4:5))))};
+const lkey=()=>$('adamver').value==='adam4'?'chesscourse.adam4.level':LKEY;
+const syncLv=()=>{$('level').hidden=isF();$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(lkey())||5)))};
 $('level').onchange=()=>localStorage.setItem(lkey(),$('level').value);
 const VKEY='chesscourse.adamver';
 $('adamver').value=['adam4','fhk'].includes(localStorage.getItem(VKEY))?localStorage.getItem(VKEY):'adam2';
 const adamName=()=>isF()?'FHK':$('adamver').value==='adam4'?'Adam 4.0':'Adam 2.0';
 $('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
 syncLv();
-// FHK: the same levels as in Play; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
-const FLV=[{depth:2,time:5000},{depth:4,time:5000},{time:300},{time:1000},{time:3000}];
+// FHK always works at its highest level here; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
+const FLV={time:3000};
 let fw=null,fn=0;
 const thinkF=(fen,h)=>new Promise(res=>{
   if(!fw)fw=new Worker('../engines/fhk/me-worker.js');
   const id=++fn,w=fw;w.addEventListener('message',function on(m){if(m.data.id!==id)return;w.removeEventListener('message',on);res(m.data.ok?m.data.result:null)});
   w.onerror=()=>{fw=null;res(null)};
-  w.postMessage(Object.assign({id,cmd:'coach',fen},h,FLV[+$('level').value-1]))});
+  w.postMessage(Object.assign({id,cmd:'coach',fen},h,FLV))});
 const think=(fen,method,history)=>isF()?thinkF(fen,history):new Promise(res=>{const w=new Worker('../engines/'+$('adamver').value+'/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -615,7 +615,7 @@ async function useAdam(){
 }
 // opened from the Practice page: puzzle-lab/#fen=...&sol=...
 load().then(()=>{
-  const q=new URLSearchParams(location.hash.slice(1));if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
+  const q=new URLSearchParams(location.hash.slice(1));if(['adam2','adam4','fhk'].includes(q.get('eng'))){$('adamver').value=q.get('eng');syncLv()}if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
   if(q.get('save')){history.replaceState(null,'',location.pathname);$('gamebox').open=true;
     try{const r=savePosition(q.get('fen'),q.get('name'));$('gmsg').textContent=r.text;$('gmsg').className=r.ok?'g':'r'}catch(e){$('gmsg').textContent=String(e);$('gmsg').className='r'}return}
   try{const {fen,sol}=parsePuzzle(q.get('fen'),q.get('sol')||''),p=own(q.get('id')||'practice',fen,sol,'From Practice');

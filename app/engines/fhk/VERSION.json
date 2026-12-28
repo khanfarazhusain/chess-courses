@@ -7,7 +7,10 @@
  "copied": "2026-12-28",
  "own_files": [
   "fhk-analyze.js",
+  "fhk-coach.js",
   "fhk-engine.js",
+  "fhk-ideas.js",
+  "fhk-verified.js",
   "test.html",
   "test.js",
   "VERSION.json"
@@ -27,14 +30,16 @@
   },
   "me-worker.js": {
    "upstream_sha256": "a6716a3521736fa0c0916d51a3c8a797d57d8c604229a64245504ea56f2d58d4",
-   "here_sha256": "a9fb5d693d6b9074f1d4bd91a9e2e13f76c9522e9343000b382ad47090b311d3",
-   "changed": "one more script (fhk-analyze.js) and one more command ('think')"
+   "here_sha256": "4228052942114671dbf04d7e243584f9b5d00630405b4b436ee4b32f81004707",
+   "changed": "loads fhk-analyze.js and, for the coach, fhk-ideas.js and fhk-coach.js; three more commands ('think', 'coach', 'explain')"
   },
   "fhk.wasm": {
    "upstream_sha256": "47bc78b1f6c9a078d958e6b6a00dad8412676e784144c97f8528252eb4b5471b"
   },
   "fhk-wasm.js": {
-   "upstream_sha256": "357976ccc51efffa8fa88e60ff9841a7bbff9923d10c0d2ef086beb203543b64"
+   "upstream_sha256": "357976ccc51efffa8fa88e60ff9841a7bbff9923d10c0d2ef086beb203543b64",
+   "here_sha256": "7d04f235460f20cd04aefa1229aceb993d236fafb11b7ce7750616f47d622f8a",
+   "changed": "go() takes onIter, which is called after every finished depth, so the calculation can be shown"
   },
   "fhk-net.bin": {
    "upstream_sha256": "c8aa7869757f31ecfe9d0ca604b47c3d1d56e424e93ad14fa2be86f841efdf09"

@@ -35,8 +35,8 @@
   function vHome() {
     const due = dueCards().length;
     return `<div class="stack"><h2>Study &amp; Analyze</h2>
-      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with Adam 2.0</b><small>A game, a PGN or a position</small></span><em>›</em></button>
-      <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam as coach</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with a coach</b><small>Adam 2.0, Adam 4.0 or FHK: a game, a PGN or a position</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam or FHK as coach</small></span><em>›</em></button>
       <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>${meta.games.length.toLocaleString()} grandmaster games by opening</small></span><em>›</em></button>
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
@@ -231,7 +231,7 @@
     const m = G.moves[G.ply - 1];
     return boardHTML(G.fens[G.ply], { flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
       `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div>
-       <div class="stchips"><button data-adam>🔍 Analyze with Adam</button><button data-addpz>➕ Add to puzzles</button></div>
+       <div class="stchips"><button data-adam>🔍 Analyze with a coach</button><button data-addpz>➕ Add to puzzles</button></div>
        <div class="stmoves">${G.moves.map((x, k) => `${k % 2 ? '' : `<i>${k / 2 + 1}.</i>`}<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${h(x.san)}</button>`).join('')}</div>`;
   }
   function vGame(i) {

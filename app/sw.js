@@ -8,7 +8,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'practice/practice.js', 'practice/rush.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json', 'practice/tactics.json', 'practice/examples/M78.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
   'study/study.js', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
-  'play/play.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
+  'play/play.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
   'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire/index.json', 'learn/repertoire/O01.json',
   // Learn like Adam: the course, its positions, the 100 rules with their boards and the model games

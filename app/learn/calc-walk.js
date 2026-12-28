@@ -21,7 +21,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\b(U\d{3})\b/g, '<span class="cwu">$1</span>');
   const GROUPS = { start: ['▶', 'Start'], look: ['👁', 'Look'], cands: ['🎯', 'Candidates'], reply: ['🛡', 'His answers'], calc: ['🧮', 'Calculate'], judge: ['⚖', 'Judge'], idea: ['💡', 'Idea'],
-    dstart: ['🔭', 'Deep search'], d1: ['①', 'Line 1'], d2: ['②', 'Line 2'], d3: ['③', 'Line 3'], dc: ['★', 'Course move'], dverdict: ['⚖', 'Verdict'] };
+    dstart: ['🔭', 'Deep search'], d1: ['①', 'Line 1'], d2: ['②', 'Line 2'], d3: ['③', 'Line 3'], dc: ['★', 'Course move'], dverdict: ['⚖', 'Verdict'], fsee: ['👁', 'Read the board'], fdeep: ['🔬', 'Deeper and deeper'] };
   const KINDS = ['his', 'threat', 'check', 'capture', 'out', 'pick'];
   let IDX = null;                          // lesson -> list of example ids with a walkthrough
   const DATA = {};                         // lesson -> { id: walk }
@@ -136,18 +136,47 @@
     return steps;
   }
   function short0(f) { return f.split(' ').slice(0, 2).join(' '); }
+  /* FHK's calculation: the board first, then its three best moves, then how the choice grew with the depth */
+  function deepStepsF(fen0, r, courseUci) {
+    const hero = fen0.split(' ')[1] === 'b' ? 'Black' : 'White', black = hero === 'Black', st0 = short0(fen0), c = r.coach, steps = [];
+    const nm = (i, san) => { const p = i + (black ? 1 : 0); return `${Math.floor(p / 2) + 1}${p % 2 ? '...' : '.'}${san}`; }, ar = (u, k, l = '') => [u.slice(0, 2), u.slice(2, 4), k, l];
+    const L = r.candidates, forced = L.filter(x => x.kind !== 'safe').length;
+    steps.push({ g: 'dstart', h: `FHK's calculation: ${r.depth} half-moves deep`, fen: st0, sq: [], ar: L.slice(0, 5).map((x, i) => ar(x.uci, i ? 'out' : 'pick', String(i + 1))),
+      t: `FHK looked at ${r.nodes.toLocaleString('en')} positions. There are ${forced} checks, captures and threats. Its best moves, for ${hero}:\n` + L.slice(0, 5).map((x, i) => `${i + 1}. ${nm(0, x.san)} (${KINDW[x.kind] || x.kind}) → ${vw(x.calc)}${x.uci === courseUci ? ' ← the course\'s move' : ''}`).join('\n') });
+    const see = (h, t, sq = [], a = []) => t && steps.push({ g: 'fsee', h, fen: st0, sq, ar: a, t });
+    if (c.threat) see('What does he want?', c.threat.text, [], c.threat.uci ? [ar(c.threat.uci, 'threat')] : []);
+    see('Tactics on the board', c.board.map(b => `**${b.name}**: ${b.why}.`).join('\n'), [].concat(...c.board.map(b => b.sq.map(q => [q, b.side === 'mine' ? 'target' : 'danger']))));
+    see('Pawns', c.pawns.map(p => `**${p.text}.** ${p.advice}`).join('\n'), [].concat(...c.pawns.map(p => p.sq.map(q => [q, p.side === 'mine' ? 'danger' : 'target']))));
+    see('The plan', c.plans.map((p, i) => `${i + 1}. **${p.name}**: ${p.text}`).join('\n'), [].concat(...c.plans.map(p => p.sq.map(q => [q, 'target']))));
+    const walk = (x, g, lab) => {
+      const ch = new Chess(fullFen(fen0));
+      x.pv.forEach((u, i) => { const m = ch.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (!m) return; const his = i % 2 === 1;
+        steps.push({ g, h: i ? `${nm(i, m.san)} ${his ? 'his move' : 'our move'}` : `${lab}: ${nm(0, m.san)} → ${wordOf(x.calc)}`, fen: short(ch), mv: u, sq: [], ar: [ar(u, his ? 'his' : 'pick')],
+          t: `${ch.in_checkmate() ? '**Checkmate.** ' : m.san.includes('+') ? 'Check. ' : ''}${m.captured ? `Takes the ${({ p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen' })[m.captured]} on ${m.to}. ` : ''}${i === x.pv.length - 1 ? `The line stops here: **${hero} ${vw(x.calc)}**.` : his ? 'His best answer.' : i ? 'Our best move.' : `${nm(0, m.san)} is a ${KINDW[x.kind] || x.kind}.`}` }); });
+    };
+    const main = Object.assign({}, L[0], { pv: r.pv.slice(0, 12) }), cc = L.find(x => x.uci === courseUci);
+    walk(main, 'd1', 'Line 1'); L.slice(1, 3).forEach((x, i) => walk(x, 'd' + (i + 2), `Line ${i + 2}`)); if (cc && L.indexOf(cc) > 2) walk(cc, 'dc', 'The course\'s move');
+    c.deep.forEach((d, i) => steps.push({ g: 'fdeep', h: `${d.depth} half-move${d.depth > 1 ? 's' : ''} deep: ${nm(0, d.san)} → ${wordOf(d.v)}`, fen: st0, sq: [], ar: d.pv.slice(0, 4).map((u, k) => ar(u, k % 2 ? 'his' : 'pick', String(k + 1))),
+      t: `${!i ? 'The first idea.' : d.changed ? `**The choice changes** from ${c.deep[i - 1].san} to ${d.san}.` : 'The same move.'} ${d.line.slice(0, 10).join(' ')}\n\n${d.nodes.toLocaleString('en')} positions so far.` }));
+    const same = main.uci === courseUci;
+    steps.push({ g: 'dverdict', h: 'Course way and FHK side by side', fen: st0, sq: [], ar: [ar(main.uci, 'pick', 'F')].concat(cc && !same ? [ar(cc.uci, 'his', 'C')] : []),
+      t: `FHK picks **${nm(0, main.san)}**: ${hero} ${vw(main.calc)}. ${r.reasons[0]}\n\n${same ? 'The course plays the same move.' : cc ? `The course plays **${nm(0, cc.san)}**: ${vw(cc.calc)}. When both are the same word, the course's move is just as good and easier to calculate.` : ''}` });
+    return steps;
+  }
+  if (window.CoachPick) CoachPick.onChange((v, el) => { if (ov && ov.contains(el) && mode === 'deep') loadDeep(); });
+  const picked = () => CoachPick.get(['adam2', 'fhk']);
   function loadDeep() {
     if (!Wc) return;
-    const at = id, lvl = Engines.adam2 ? Engines.adam2.level() : 5, key = at + '|' + lvl, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
+    const by = picked(), at = id, lvl = by === 'fhk' ? 5 : Engines.adam2 ? Engines.adam2.level() : 5, key = at + '|' + by + lvl, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
     if (DEEP[key] && !DEEP[key].then) return showDeep(key);
     if (!DEEP[key]) {
       if (!window.Engines) { DEEP[key] = { err: 'The engine is not loaded.' }; return showDeep(key); }
-      DEEP[key] = Engines.bestMove('adam2', fullFen(fen0), { method: 'engine', trace: true, all: true, level: lvl })
-        .then(r => { DEEP[key] = r && r.trace ? { steps: deepSteps(fen0, r.trace, mv0) } : { err: 'Adam gave no calculation for this position.' }; })
-        .catch(e => { DEEP[key] = { err: 'Adam could not calculate this position: ' + (e && e.message || e) }; })
-        .then(() => { if (id === at && mode === 'deep') showDeep(key); });
+      DEEP[key] = (by === 'fhk' ? Engines.fhk.coach(fullFen(fen0), { level: 5 }) : Engines.bestMove('adam2', fullFen(fen0), { method: 'engine', trace: true, all: true, level: lvl }))
+        .then(r => { DEEP[key] = r && r.coach ? { steps: deepStepsF(fen0, r, mv0) } : r && r.trace ? { steps: deepSteps(fen0, r.trace, mv0) } : { err: CoachPick.name(by) + ' gave no calculation for this position.' }; })
+        .catch(e => { DEEP[key] = { err: CoachPick.name(by) + ' could not calculate this position: ' + (e && e.message || e) }; })
+        .then(() => { if (id === at && mode === 'deep' && by === picked()) showDeep(key); });
     }
-    W = { steps: [{ g: 'dstart', h: 'Deep calculation…', fen: fen0, ar: [], sq: [], t: 'Adam is searching every move of this position, deep. This takes a few seconds the first time.' }] }; step = 0; draw();
+    W = { steps: [{ g: 'dstart', h: 'Deep calculation…', fen: fen0, ar: [], sq: [], t: CoachPick.name(by) + ' is searching this position, deep. This takes a few seconds the first time.' }] }; step = 0; draw();
   }
   function showDeep(key) {
     const d = DEEP[key];
@@ -173,7 +202,7 @@
     const chips = groups.map(([k, i]) => `<button class="cwchip ${st.g === k ? 'on' : ''}" data-cwgo="${i}">${(GROUPS[k] || ['•'])[0]} ${(GROUPS[k] || ['', k])[1]}</button>`).join('');
     return `<div class="cwsheet" role="dialog" aria-modal="true" aria-label="Calculate it step by step">
       <div class="cwhead"><div><span class="eyebrow green">${mode === 'deep' ? 'Deep calculation' : 'Calculate it the course way'}</span><b>${esc(title)}</b></div><button class="cwx" data-cwx aria-label="Close">✕</button></div>
-      <div class="cwmode" role="tablist"><button class="${mode === 'course' ? 'on' : ''}" data-cwmode="course" role="tab">🧮 Course way</button><button class="${mode === 'deep' ? 'on' : ''}" data-cwmode="deep" role="tab">🔭 Deep calculation</button></div>
+      <div class="cwmode" role="tablist"><button class="${mode === 'course' ? 'on' : ''}" data-cwmode="course" role="tab">🧮 Course way</button><button class="${mode === 'deep' ? 'on' : ''}" data-cwmode="deep" role="tab">🔭 Deep calculation</button></div>${mode === 'deep' && window.CoachPick ? CoachPick.select(['adam2', 'fhk']) : ''}
       <div class="cwchips">${chips}</div>
       ${boardHTML(st)}
       ${legend(st)}

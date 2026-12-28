@@ -266,7 +266,7 @@
 
   // Adam 4.0 and FHK: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
-    (eng === 'fhk' ? Engines.fhk.coach(fen, o) : Engines.bestMove(eng, fen, o)).then(r => {
+    (eng === 'fhk' ? Engines.fhk.coach(fen, Object.assign({}, o, { uci: g.moves[ply], level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
       if (G !== g || g.moves.length !== ply + 1 || !r.reasons) return;
       g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine, coach: r.coach, line: r.line, depth: r.depth };
       saveP(); draw();
@@ -316,15 +316,16 @@
     G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
     if (cvc() && G.speed === 'next' && pl.eng === 'fhk') {      // FHK explains its own move
-      const o = Object.assign(eng.opts(pl.s, G), { moves: G.moves.slice() }); thinking = true; draw();
-      try { const q = await Engines.fhk.coach(ch.fen(), o); G.why2 = q.bestmove === uci ? { who: 'FHK', by: 'FHK', own: true, san: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
+      const o = Object.assign(eng.opts(pl.s, G), { moves: G.moves.slice(), level: 5 }); thinking = true; draw();
+      try { const q = await Engines.fhk.coach(ch.fen(), Object.assign(o, { uci })); G.why2 = q.coach ? { who: 'FHK', by: 'FHK', own: true, san: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     } else if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
-      const coach = D.set.eng === 'adam4' ? 'adam4' : 'adam2';
+      const coach = CoachPick.get();
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
-      try { const t = await Engines[coach].explain(before, uci, { level: Engines[coach].level() }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
+      if (coach === 'fhk') try { const q = await Engines.fhk.coach(before, { level: 5, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }); G.why2 = q.coach ? { who: 'FHK', by: eng.name, san, adam: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
+      else try { const t = await Engines[coach].explain(before, uci, { level: Engines[coach].level() }); if (t.ok) G.why2 = { who: E(coach).name, by: eng.name, san, adam: t.adam.san, phase: t.phase, verdict: t.verdict, mode: t.mode, reasons: t.reasons, loop: t.loop, routine: t.routine }; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
       thinking = false;
     }
@@ -527,9 +528,10 @@
   function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : explains(G.eng))) return '';
     const who = escp(w.who || 'Adam');
-    if (w.coach && window.FHKView) return fold('why', `🧑‍🏫 Why FHK played ${escp(w.san)}`, '<p class="muted small">FHK speaks here: “I” is FHK, “he” is the other side.</p>' + FHKView.card(w), 'pwhy');
+    if (w.coach && window.FHKView) return fold('why', w.adam ? `🧑‍🏫 ${escp(w.by)} played ${escp(w.san)} · FHK would play ${escp(w.adam)}` : `🧑‍🏫 Why FHK played ${escp(w.san)}`, (w.adam ? CoachPick.select() : '') + '<p class="muted small">FHK speaks here: “I” is FHK, “he” is the other side.</p>' + FHKView.card(w), 'pwhy');
     if (!w.phase) return fold('why', `${E(G.eng).ic} Why ${who} played ${escp(w.san)}`, `<ul class="pwl">${w.reasons.map(r => `<li>${escp(r)}</li>`).join('')}</ul>`, 'pwhy');
-    return fold('why', `🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`} <small>${escp(w.phase.name)}</small>`, `
+    const pick = w.by ? CoachPick.select() : '';
+    return fold('why', `🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`} <small>${escp(w.phase.name)}</small>`, `${pick}
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
       ${courseHTML(w)}
       <p class="muted small">Room: <b>${escp(w.phase.name)}</b> (${escp(w.phase.why)}). ${who}'s verdict: <b>${escp(w.verdict)}</b> · plan: ${escp(w.mode)}.</p>`, 'pwhy');
@@ -538,18 +540,21 @@
   function reviewHTML() { return ref(reviewCard()); }
   function reviewCard() {
     if (!G.result) return '';
-    const v = G.review, who = isAdam(G.eng) ? E(G.eng).name : 'Adam';
-    if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `<p class="muted small">${G.reviewing ? who + ' is reading your game…' : 'Too short to review.'}</p>`, 'pwhy');
-    return fold('rev', `🧑‍🏫 ${who}'s review <small>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</small>`, `<p><b>${escp(v.conclusion)}</b></p>
+    const v = G.review, id = G.reviewer || CoachPick.get(), who = CoachPick.name(id), pick = cvc() || G.moves.length < 6 ? '' : CoachPick.select(undefined, id);
+    if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `${pick}<p class="muted small">${G.reviewing ? who + ' is reading your game…' + (id === 'fhk' ? ' It looks at every move at its highest level, so a long game takes a minute or two.' : '') : 'Too short to review.'}</p>`, 'pwhy');
+    return fold('rev', `🧑‍🏫 ${who}'s review <small>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</small>`, `${pick}<p><b>${escp(v.conclusion)}</b></p>
       ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}`, 'pwhy');
   }
   async function runReview() {
     if (!G || !G.result || G.review || G.reviewing || !Engines.adam2 || G.moves.length < 6 || cvc()) return;
-    const g = G, coach = g.eng === 'adam4' ? 'adam4' : 'adam2'; g.reviewing = true; draw();
+    const g = G, coach = g.reviewer = CoachPick.get(); g.reviewing = true; draw();
     try { g.review = await Engines[coach].review(g.moves.slice(), { color: g.color, level: Engines[coach].level() }); } catch (e) { g.review = { moments: [], conclusion: E(coach).name + ' could not review this game: ' + (e.message || e) }; }
-    g.reviewing = false; saveP();
+    g.reviewing = false; if (g.reviewer !== CoachPick.get()) { g.review = null; if (G === g) runReview(); return; }   // another coach was chosen meanwhile
+    saveP();
     try { if (window.Games) Games.addMistakes(g.moves, g.review && g.review.moments); } catch (e) { /* the review still shows */ } if (G === g) draw();
   }
+
+  CoachPick.onChange((v, el) => { if (!G || !el.closest('.play')) return; if (el.closest('[data-fold="rev"]') && !G.reviewing) { G.review = null; runReview(); } else draw(); });
 
   function strengthHTML(id, sd) {
     const e = E(id), s = strengthOf(sd), cv = !!sd;

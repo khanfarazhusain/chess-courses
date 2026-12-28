@@ -30,7 +30,11 @@ var FHKCoach = (function () {
 
   /* everything both commands need: the main search, the board, and the candidates with their course rules */
   function setup(d, S) {
-    const pos = new E.Position(d.fen), prev = before(d.fens), main = search(d, S, pos, prev), ch = new Chess(d.fen), me = ch.turn(), a = C.fromChess(ch);
+    const pos = new E.Position(d.fen), prev = before(d.fens), ch = new Chess(d.fen), me = ch.turn(), a = C.fromChess(ch);
+    let main = search(d, S, pos, prev);
+    if (d.cmd === 'coach' && d.uci && pos.uci(main.move) !== d.uci) {   // the move is already played: that one is explained
+      const m = pos.legalMoves().find(q => pos.uci(q) === d.uci), deep = []; if (m) main = Object.assign({ deep }, go(pos, S, { time: d.time, depth: d.depth, moves: [m], prev, onIter: z => deep.push(z) }));
+    }
     const short = (o, p = pos, h = prev) => go(p, S, Object.assign({ prev: h }, o));
     const rules = Adam.think(d.fen, { level: 1, method: 'engine', all: true, moves: d.moves || [], fens: d.fens });
     return { d, pos, prev, main, ch, me, a, short, rules, last: lastMove(d), root: val(main.score) };
@@ -41,22 +45,30 @@ var FHKCoach = (function () {
     const r = m === x.main.move ? x.main : x.short(Object.assign({ moves: [m] }, o));
     return { v: val(r.score), pv: r.pv.map(q => x.pos.uci(q)), depth: r.depth };
   }
+  // two ideas in the same move: together they are right more often than each alone (verify_merge.js, pairs)
+  const PAIR = { 'R:big-win + R:only-safe': 'It wins a piece or more, and every other move loses something: play it', 'R:big-win + X1': 'It is a tactic, and after counting what he can take I still win a piece or more: play it', 'R:only-safe + X1': 'It is a tactic, and every other move loses something: play it' };
+  const pairsOf = (list, rules) => { const has = new Set([...list.map(i => i.id), ...rules.filter(r => r.v > 0).map(r => r.id)]);
+    return Object.keys(V.pairs || {}).filter(k => PAIR[k] && k.split(' + ').every(i => has.has(i))).slice(0, 1).map(k => ({ id: k, title: PAIR[k], why: (list.find(i => k.startsWith(i.id)) || {}).why || '', lessons: ['U022', 'U023', 'U024'], pct: V.pairs[k].pct, n: V.pairs[k].n, rule: true })); };
   // the ideas of one move, with its board before and after
   function look(x, uci, extra) {
     const c = new Chess(x.d.fen), m = c.move(split(uci)), mv = boardMove(m, x.me), b = C.make(x.a, mv);
     if (!x.nets) { const l = x.ch.moves({ verbose: true }), n = I.nets(l.map(q => { const z = boardMove(q, x.me); return [C.make(x.a, z), z]; }), x.me); x.nets = { ...n, by: new Map(l.map((q, i) => [q.from + q.to + (q.promotion || ''), n.v[i]])) }; }
     const r = I.ideas(x.a, b, mv, x.me, Object.assign({ last: x.last, mate: c.in_checkmate(), nets: { v: x.nets.by.get(uci), max: x.nets.max, second: x.nets.second } }, extra));
-    return { m, mv, b, after: c.fen(), over: c.game_over(), check: c.in_check(), list: r.list.map(i => Object.assign(i, verified(i.id), r.safe || c.in_checkmate() ? {} : { rule: false })),   // the check against Stockfish was made with safe moves only
+    const own = (x.rules.candidates.find(q => q.uci === uci) || { rules: [] }).rules, both = r.safe ? pairsOf(r.list, own) : [];
+    return { m, mv, b, after: c.fen(), over: c.game_over(), check: c.in_check(), list: both.concat(r.list.map(i => Object.assign(i, verified(i.id), r.safe || c.in_checkmate() ? {} : { rule: false }))),   // the check against Stockfish was made with safe moves only
       changes: c.in_check() ? r.changes.filter(q => q.id !== 'leaves-loose') : r.changes };      // after a check he has no time to take
   }
   // patterns in the line, named move by move
-  function inLine(fen, pv) {
+  // the motif texts are written for the side that moves; a move of the other side is told from my side: my <-> his, I <-> he
+  const SWAP = { my: 'his', his: 'my', i: 'he', he: 'I', me: 'him', him: 'me', mine: 'his' };
+  const swap = s => s.replace(/\b(I|he) (am|is|has|have|moves|takes|move|take|play|plays)\b/g, (_, p, v) => (p === 'I' ? 'he ' + ({ am: 'is', have: 'has', move: 'moves', take: 'takes', play: 'plays' }[v] || v) : 'I ' + ({ is: 'am', has: 'have', moves: 'move', takes: 'take', plays: 'play' }[v] || v)).replace(/^(\w+)/, '$1\u0001')).replace(/\b(my|his|I|he|me|him|mine)\b(?!\u0001)/g, w => SWAP[w.toLowerCase()]).replace(/\u0001/g, '');
+  function inLine(fen, pv, me = new Chess(fen).turn()) {
     const c = new Chess(fen), out = [];
     pv.slice(0, 8).forEach((u, i) => {
       const a = C.fromChess(c), who = c.turn(), m = c.move(split(u)); if (!m) return;
       const mv = boardMove(m, who), b = C.make(a, mv);
       if (c.in_checkmate()) { const p = M.matePattern(b, who); out.push({ i, san: m.san, name: p ? p.name : 'checkmate', why: p ? p.why : 'mate', lessons: p ? p.lessons : ['U060'] }); return; }
-      M.tactics(a, b, mv, who).slice(0, 1).forEach(t => out.push({ i, san: m.san, name: t.name, why: t.why, lessons: t.lessons }));
+      M.tactics(a, b, mv, who).slice(0, 1).forEach(t => out.push({ i, san: m.san, name: t.name, why: who === me ? t.why : swap(t.why), lessons: t.lessons }));
     });
     return out;
   }
@@ -66,7 +78,7 @@ var FHKCoach = (function () {
     if (x.ch.in_check()) return { check: true, text: 'I am in check: I must answer that first.', lessons: ['U024'] };
     const f = pass(x.d.fen), p = new E.Position(f); if (!p.legalMoves().length) return null;
     const r = go(p, S0(x), { time: x.quick, prev: [] }), v = val(r.score), uci = p.uci(r.move), size = Math.abs(x.root) > MATE / 2 || Math.abs(v) > MATE / 2 ? 0 : v + x.root;
-    const san = p.san(r.move), t = inLine(f, r.pv.map(m => p.uci(m)))[0];
+    const san = p.san(r.move), t = inLine(f, r.pv.map(m => p.uci(m)), x.me)[0];
     // about half a pawn is the normal worth of one free move
     const real = size >= 130 || (v > MATE / 2 && x.root > -MATE / 2);
     return { uci, san, v, size, real, tactic: t && t.i === 0 ? t : null, line: sanLine(f, r.pv.slice(0, 5).map(m => p.uci(m))), lessons: ['U023', 'U154'],
@@ -121,7 +133,7 @@ var FHKCoach = (function () {
   function coach(d, S) {
     const t0 = Date.now(), x0 = new Chess(d.fen);
     if (!x0.moves().length) return FHKAnalyze.think(d, S);
-    const x = setup(d, S); x.S = S; x.quick = Math.max(60, Math.min(500, (d.time || 1000) / 4)); if (d.depth) x.quick = 60;
+    const x = setup(d, S); x.S = S; x.quick = Math.max(60, Math.min(300, (d.time || 1000) / 5)); if (d.depth) x.quick = 60;
     const uci = x.pos.uci(x.main.move), pv = x.main.pv.map(m => x.pos.uci(m)), L = candidates(x), mine = L[0], second = L[1];
     const best = look(x, uci), threat = threatOf(x);
     const plans = I.plans(x.a, x.me).slice(0, 3).map(p => ({ id: p.id, name: p.name, text: p.text, lessons: p.lessons, sq: p.sq, now: p.fits(best.mv, best.b), ...verified('P:' + p.id) }));
@@ -162,7 +174,11 @@ var FHKCoach = (function () {
     const missed = same ? [] : best.list.filter(i => !you.list.some(j => j.id === i.id)).sort((p, q) => q.rule - p.rule || (q.pct || 0) - (p.pct || 0));
     const punish = inLine(d.fen, r.pv).find(t => t.i % 2 === 1);
     const costs = lost < 50 ? null : r.v < -MATE / 2 ? `It lets him mate: ${line.slice(1, 6).join(' ')}` : `He answers ${line[1] || 'well'}${punish && punish.i === 1 ? ` (${punish.name}: ${punish.why})` : ''}.`;
-    return { ok: true, move: Object.assign({}, c, { calc: r.v }), adam: { san: x.pos.san(x.main.move), uci }, lost, broke, followed: c.rules.filter(q => q.v > 0), missed: missed.slice(0, 3), bad: you.changes.filter(q => !q.good), costs, line, phase: x.rules.phase };
+    // which step of the move loop was skipped (the same steps as in Adam 2.0's review)
+    const bc = all.find(q => q.uci === uci), threat = lost >= 80 ? threatOf(x) : null, seen = threat && threat.real && r.pv[1] === threat.uci;
+    const step = lost < 80 ? null : seen ? 1 : bc && bc.kind !== 'safe' ? 4 : lost >= 150 || (punish && punish.i === 1) ? 7 : x.rules.phase.name;
+    const note = lost < 80 ? '' : seen ? `you missed his threat: ${threat.san}${threat.tactic ? ` (${threat.tactic.name})` : ''}` : step === 4 ? `${bc.san} was there (a ${bc.kind})${best.list[0] ? `: ${best.list[0].why}` : ''}` : (costs || '').replace(/\.$/, '') || `it costs about ${(lost / 100).toFixed(1)}`;
+    return { ok: true, step, note, move: Object.assign({}, c, { calc: r.v }), adam: { san: x.pos.san(x.main.move), uci }, lost, broke, followed: c.rules.filter(q => q.v > 0), missed: missed.slice(0, 3), bad: you.changes.filter(q => !q.good), costs, line, phase: x.rules.phase };
   }
   return { coach, explain, boardMove };
 })();

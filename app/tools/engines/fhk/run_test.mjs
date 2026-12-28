@@ -1,5 +1,5 @@
 // Runs app/engines/fhk/test.html in Chromium and saves the result.
-//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play|coach|lab> <out.json>
+//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play|coach|lab|analysis> <out.json>
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 const [base, part, out] = process.argv.slice(2);
@@ -40,6 +40,18 @@ if (part === 'play') {                                     // the real Play tab:
   const steps = []; for (;;) { steps.push(await page.locator('#cbody .now').innerText()); if (await page.locator('#cnext').isDisabled()) break; await page.click('#cnext'); if (/^Depth 6/.test(steps[steps.length - 1])) await page.screenshot({ path: out.replace('.json', '-depth.png'), fullPage: true }); }
   await page.click('#test'); await page.waitForFunction(() => /\/12 solved/.test(document.getElementById('testout').textContent), null, { timeout: 400000 });
   r = { steps, solved: await page.locator('#testout').innerText() }; r.ok = steps.some(s => /What does he want/.test(s)) && steps.some(s => /^Depth 8/.test(s)) && steps.some(s => /main line/.test(s)) && /^Final choice/.test(steps[steps.length - 1]);
+} else if (part === 'analysis') {                          // the coach chooser in the game analysis: FHK, its report, then Adam 2.0; and FHK's review of a game
+  await page.addInitScript(() => { if (!localStorage.getItem('chesscourse.adamver')) localStorage.setItem('chesscourse.adamver', 'fhk'); });
+  await page.goto(new URL('#study/analyze/new', base).href); await page.waitForSelector('[data-an-text]', { state: 'attached' });
+  const says = async re => { await page.waitForFunction(s => new RegExp(s).test(document.querySelector('.anright').innerText), re, { timeout: 120000 }); return page.locator('.anright section').first().innerText(); };
+  await page.evaluate(() => { document.querySelector('[data-androp="load"]').open = true; });
+  await page.fill('[data-an-text]', 'e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#'); await page.click('[data-an="load"]');
+  for (let i = 1; i < 10; i++) await page.click(`.anmoves [data-ply="${i}"]`);
+  r = { fhk: await says('FHK plays') }; await page.locator('[data-androp="why"] > summary').click(); await page.screenshot({ path: out.replace('.json', '-fhk.png'), fullPage: true });
+  await page.click('[data-an="report"]'); await page.waitForSelector('.antab', { timeout: 120000 }); r.report = await page.locator('.antab').innerText(); r.marks = await page.locator('.anmoves').innerText();
+  await page.selectOption('.an [data-coachpick]', 'adam2'); r.adam2 = await says('Adam 2.0 plays');
+  r.review = await page.evaluate(() => Engines.fhk.review('e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5 d8g5 e5f7 g5g2 h1f1 g2e4 c4e2 d4f3'.split(' '), { color: 'w' }));
+  r.ok = /Nxf7\?\?/.test(r.marks) && /Be2\?\?/.test(r.marks) && r.review.moments.some(m => m.move === 'Be2');
 } else {
   await page.goto(new URL('engines/fhk/test.html', base).href);
   r = await page.evaluate(p => FHKTest[p](), part);
