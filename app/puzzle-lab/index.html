@@ -215,7 +215,7 @@ const adamName=()=>isF()?OWN[$('adamver').value][0]:$('adamver').value==='adam4'
 $('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
 syncLv();
 // FHK works at its highest level here, Horizon with the short times of ../engines/horizon/horizon.js; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
-const FLV={time:3000},HLV={time:300,quick:15};
+const FLV={time:3000},HLV={time:1500,quick:15};
 const fw={};let fn=0;
 const thinkF=(fen,h)=>new Promise(res=>{
   const by=$('adamver').value;if(!fw[by])fw[by]=new Worker(OWN[by][1]);
