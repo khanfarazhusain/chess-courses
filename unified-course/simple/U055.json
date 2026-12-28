@@ -1,0 +1,578 @@
+{
+ "id": "U055",
+ "secs": [
+  {
+   "h": "The idea",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Zugzwang: the side to move would rather not move at all.",
+     "sub": [
+      "Every legal move makes his position worse, and the rules do not let him pass.",
+      "The turn itself is the weakness: he must give something up. So a move that passes the turn to him can win.",
+      "It needs two things: he has no useful waiting move and you have one (or he must move and you do not). It is always a comparison of spare tempi.",
+      "If every one of his moves loses, the zugzwang is already there.",
+      "He must move somewhere: a rook or king move then loses at once, and every move leaves something behind (the last-move weakness)."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "It lives in the endgame, where with few pieces one square decides.",
+     "sub": [
+      "A king move that wins the race is zugzwang in practice.",
+      "The king is the usual victim: he steps aside and leaves a square or a pawn.",
+      "The opposition is its simplest form: kings face to face, and the one who must move steps aside and loses the square war.",
+      "A knight that takes squares from the king leaves him only losing moves."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "In bishop against knight it is decisive.",
+     "sub": [
+      "The bishop loses a tempo by sliding along its diagonal and keeps almost the same squares. The knight loses its squares every time it moves.",
+      "So the bishop side can shuffle for ever, the knight side must give ground, and these endings are often won by zugzwang, not material.",
+      "Knight against bad bishop: put the knight where the bishop cannot reach, with the bishop on the colour of its own pawns. Every bishop move loses a square; every waiting move of yours wins one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The tools: the waiting move and the triangle",
+   "pts": [
+    {
+     "n": 4,
+     "x": "The waiting move: play a move that changes nothing for you, and let him move first.",
+     "sub": [
+      "It must not change the piece's job: the rook stays on its rank and still cuts the king off.",
+      "It wastes nothing. It is often the fastest route, because he must then leave the square he wanted.",
+      "When his king has no good move, every waiting move wins something.",
+      "A rook shuffle along a safe rank is the cheapest waiting move in the game.",
+      "The winning move is often small and quiet: it takes his last good square and does nothing else."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "Triangulation and the check.",
+     "sub": [
+      "Triangulation: the king takes three moves in a triangle to reach a square it could reach in one. The extra move gives the move back to him.",
+      "Keep the check for the last move: an early check sends his king to a square you did not choose."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "How to use it",
+   "pts": [
+    {
+     "n": 6,
+     "x": "First take away his waiting moves.",
+     "sub": [
+      "Fix his pawns and control the squares his pieces could shuffle on.",
+      "Fix or trade harmless pawn moves like a6 and h6 before you squeeze.",
+      "Keep one pawn move of your own for the last tempo.",
+      "Restrict him to one square, then wait. Do not hurry: he is the one who must move."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "It wins material, and it mates.",
+     "sub": [
+      "Material: put a piece where the only answer to your threat drops a defence. Example: a rook on c8, and the bishop it guarded falls, because he has no free move.",
+      "Mate: take his last escape square with a pawn move, and every move walks into mate. A bishop shuffle that changes nothing can be the strongest move.",
+      "Check for stalemate before you take his last piece: it is the standard way to throw away a won zugzwang."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "Steps at the board:",
+     "steps": [
+      "Ask: would the position be better with him to move?",
+      "List his legal moves (king or army) and judge each. Count his king's squares.",
+      "Find a move that gives nothing away, keeps every piece on its job and spoils his good moves. Take a square, not a piece.",
+      "Check that it allows no check and no stalemate.",
+      "Play it; every answer should lose. Let him choose the square, and keep waiting until the box shrinks by itself.",
+      "When he must move, take the pawn or material, or mate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Tips",
+   "pts": [
+    {
+     "n": 9,
+     "x": "Count waiting moves before pawns.",
+     "sub": [
+      "In a quiet endgame the side with one extra pawn move often wins without a plan.",
+      "In a king and pawn ending, count squares, moves and pace, not material.",
+      "A spare pawn move can win or lose a game: keep one in reserve.",
+      "Do not fix all your pawns. Two pawns on one file that can still move are tempi in the bank; traded, they are tempi lost."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "In king-and-pawn endings and the basic mates, use it on purpose.",
+     "sub": [
+      "Give him the move to put his king in opposition, or keep the tempo to take the opposition yourself.",
+      "In a close pawn ending, count the moves. When your king can lose a tempo, use the triangle.",
+      "The box and the ladder work because his king runs out of squares and must step back.",
+      "A knight check that also takes squares is the endgame squeeze."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "As a tactic, look for the position where he has exactly one legal move.",
+     "sub": [
+      "Then you control his move; the only question is which square it gives up.",
+      "Ask if he has a good move left, and take his last good square.",
+      "Use it when his king has one or two legal squares, when few pieces are left and the pawns are blocked, and when your pieces can take squares without giving anything.",
+      "When his pieces have no good square, wait."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "With the rook:",
+     "sub": [
+      "The rook has many waiting squares on one rank: keep the rank. A waiting move that loosens your grip is not a waiting move.",
+      "The king can wait too, but only on a square it would choose anyway.",
+      "His king has one square and no useful move: wait.",
+      "You want a check but the king will run: wait first, check later.",
+      "Your rook already does its job: move it along the same line.",
+      "His king is in the corner: a rook wait gives the opposition."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 13,
+     "x": "Zugzwang is a narrow weapon.",
+     "sub": [
+      "It needs a position where nothing is happening and every candidate truly loses something. With pawn breaks and piece play, \"he has to move\" is worth nothing.",
+      "If he has one good move or one waiting move (or can pass, or push a pawn), it is not zugzwang. Find that move for him first.",
+      "A false zugzwang costs a tempo, and in the endgame a tempo is the whole game. Count his moves, then choose your quiet move.",
+      "A waiting move is not free. If the rook leaves the line that cuts the king off, the king escapes. If his king has no legal move and no check, it is a draw. Count both.",
+      "If you have only one legal move, check whether it loses before you are pleased with it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Model game: a Catalan waiting move",
+   "pts": [
+    {
+     "n": 14,
+     "x": "In one game, White won with a waiting move in the Catalan.",
+     "sub": [
+      "3.g3, 4.Bg2, 5.O-O is the Catalan; the bishop on g2 is the piece the plans serve.",
+      "After 6.d4 Nbd7, 7...dxc4 and 8...c6 signal ...b5, so 9.a4 (9...a5) stops it.",
+      "10.Qe2 and 11.Rd1 put queen and rook on the key files.",
+      "12.Ne5 Qe7 13.Be3 Bd7: 13.Be3 was the key waiting move. 14.Nxc4 at once lets 14...e5 free his bishop.",
+      "14.Nxc4 Nxc4 15.Qxc4 b5 was the mistake (15...e5 held).",
+      "17.axb5 cxb5 18.e5 Ne8 19.d5 give White a passed pawn and open lines.",
+      "19...exd5 20.Nxd5 (winning because the c8 bishop is still on c8) Qxe5 21.Nxb4 axb4 22.Rxd7 wins a piece, and Black resigned."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "The plan:",
+     "steps": [
+      "Stop his b5 before it comes.",
+      "Put the bishop on g2 and keep it.",
+      "Wait with a useful move instead of taking at once.",
+      "Open the centre while his c8 bishop is shut in.",
+      "Take the piece that has no square."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "When to use it, and its limit:",
+     "sub": [
+      "Use it when his c8 bishop is shut in by his own pawns, you can open the centre with e5 and d5, and his queenside can be fixed with a5.",
+      "The g2 bishop is strong only while the centre stays closed. If he can play e5 or c5 and trade it, it has nothing to look at."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U055.p1": [
+   [
+    "side to move would rather not move",
+    1
+   ],
+   [
+    "every legal move worsens, cannot pass",
+    1
+   ],
+   [
+    "move is the weakness, must give something up",
+    1
+   ],
+   [
+    "sometimes want opponent to move; passing the turn can win",
+    1
+   ],
+   [
+    "needs two things: he has no waiting move and you have one / he must move, you not",
+    1
+   ],
+   [
+    "comparison of spare tempi",
+    1
+   ],
+   [
+    "count enemy moves: all lose = zugzwang already there",
+    1
+   ],
+   [
+    "must move; rook or king move loses at once; every move leaves something (last-move weakness)",
+    1
+   ]
+  ],
+  "U055.p2": [
+   [
+    "lives in endgame, one square decides",
+    2
+   ],
+   [
+    "decides endgames; king move winning the race is zugzwang in practice",
+    2
+   ],
+   [
+    "king usual victim, steps aside leaving square or pawn",
+    2
+   ],
+   [
+    "opposition simplest form: face to face, mover loses square war",
+    2
+   ],
+   [
+    "squeeze with pieces: knight takes squares, king only losing moves",
+    2
+   ]
+  ],
+  "U055.p3": [
+   [
+    "B vs N decisive for structural reason",
+    3
+   ],
+   [
+    "bishop loses tempo sliding, same squares",
+    3
+   ],
+   [
+    "knight loses covered squares each move",
+    3
+   ],
+   [
+    "bishop shuffles for ever, knight gives ground; won by zugzwang not material",
+    3
+   ],
+   [
+    "reverse: knight vs bad bishop, knight on unreachable square, bishop on own pawn colour",
+    3
+   ],
+   [
+    "every bishop move loses a square, every waiting move wins one",
+    3
+   ]
+  ],
+  "U055.p4": [
+   [
+    "waiting move is the tool: changes nothing, enemy moves first",
+    4
+   ],
+   [
+    "must not change piece's job; rook same rank still cuts king",
+    4
+   ],
+   [
+    "does not waste a move, often fastest; he must leave wanted square",
+    4
+   ],
+   [
+    "king has no good move: every waiting move wins something",
+    4
+   ],
+   [
+    "rook shuffle along safe rank cheapest waiting move",
+    4
+   ],
+   [
+    "quiet move can make zugzwang; winning move small, takes last good square",
+    4
+   ],
+   [
+    "triangulation: three moves for one, extra move gives move back",
+    5
+   ],
+   [
+    "keep check for last move; early check sends king to unchosen square",
+    5
+   ]
+  ],
+  "U055.p5": [
+   [
+    "take away his waiting moves: fix pawns, control shuffle squares",
+    6
+   ],
+   [
+    "keep one pawn move in reserve for last tempo",
+    6
+   ],
+   [
+    "exhaust his pawn tempos first, fix or trade a6/h6 before squeezing",
+    6
+   ],
+   [
+    "restrict to one square then wait",
+    6
+   ],
+   [
+    "do not hurry, enemy must move",
+    6
+   ]
+  ],
+  "U055.p6": [
+   [
+    "wins material: piece where only answer abandons a defence; rook c8, guarded bishop falls, no free move",
+    7
+   ],
+   [
+    "mates: pawn move removes last escape square, every move walks into mate",
+    7
+   ],
+   [
+    "bishop shuffle can be strongest move",
+    7
+   ],
+   [
+    "check stalemate before last piece taken; standard way to throw won zugzwang",
+    7
+   ]
+  ],
+  "U055.p7": [
+   [
+    "ask if better with opponent to move",
+    8
+   ],
+   [
+    "list legal moves king or army, judge each",
+    8
+   ],
+   [
+    "count king's squares before waiting",
+    8
+   ]
+  ],
+  "U055.p8": [
+   [
+    "move that gives nothing away, keeps every piece on job",
+    8
+   ],
+   [
+    "spoils his good moves",
+    8
+   ],
+   [
+    "short of moves by taking a square not a piece",
+    8
+   ]
+  ],
+  "U055.p9": [
+   [
+    "check no check or stalemate",
+    8
+   ],
+   [
+    "play it, see every answer loses, let him choose square",
+    8
+   ],
+   [
+    "keep waiting until box shrinks",
+    8
+   ]
+  ],
+  "U055.p10": [
+   [
+    "take pawn/material or mate when he must move",
+    8
+   ]
+  ],
+  "U055.p11": [
+   [
+    "count waiting moves before pawns; extra pawn move wins without plan in quiet endgame",
+    9
+   ],
+   [
+    "K+P ending: count squares, moves, pace, not material",
+    9
+   ],
+   [
+    "spare pawn move wins or loses; keep one in reserve",
+    9
+   ],
+   [
+    "do not fix all own pawns; two movable pawns on a file = tempi in bank; traded = lost",
+    9
+   ]
+  ],
+  "U055.p12": [
+   [
+    "K+P endings deliberately: give move for opposition or keep tempo to take it",
+    10
+   ],
+   [
+    "close pawn ending: count moves; king can lose tempo: triangle",
+    10
+   ],
+   [
+    "engine of mating techniques: box and ladder, king runs out of squares, steps back",
+    10
+   ],
+   [
+    "mating techniques lesson range",
+    "ref"
+   ],
+   [
+    "knight check taking squares = endgame squeeze",
+    10
+   ]
+  ],
+  "U055.p13": [
+   [
+    "tactic: exactly one legal move; you control his move; which square it gives up",
+    11
+   ],
+   [
+    "ask if good move left, take last good square",
+    11
+   ],
+   [
+    "use when king has one or two squares",
+    11
+   ],
+   [
+    "few pieces and blocked pawns",
+    11
+   ],
+   [
+    "pieces take squares without giving anything",
+    11
+   ],
+   [
+    "his pieces have no good square: wait",
+    11
+   ]
+  ],
+  "U055.p14": [
+   [
+    "rook many waiting squares on one rank; keep rank",
+    12
+   ],
+   [
+    "waiting move loosening grip is not waiting move",
+    12
+   ],
+   [
+    "king can wait only on square it would choose anyway",
+    12
+   ],
+   [
+    "king one square, no useful move: wait",
+    12
+   ],
+   [
+    "want check but king runs: wait first, check later",
+    12
+   ],
+   [
+    "rook already doing job: move along same line",
+    12
+   ],
+   [
+    "king in corner: rook wait gives opposition",
+    12
+   ]
+  ],
+  "U055.p15": [
+   [
+    "narrow weapon: nothing happening, every candidate loses",
+    13
+   ],
+   [
+    "open position with breaks and piece play: he has to move worthless",
+    13
+   ],
+   [
+    "not zugzwang with one good/waiting move, pass, pawn push; find it before relying",
+    13
+   ],
+   [
+    "false zugzwang costs a tempo; tempo is the whole game; count moves first then quiet move",
+    13
+   ],
+   [
+    "waiting move not free: rook leaves cutting line, king escapes",
+    13
+   ],
+   [
+    "no legal move and no check: draw; count both",
+    13
+   ],
+   [
+    "you can be the victim: only one legal move, check it loses",
+    13
+   ]
+  ],
+  "U055.p16": [
+   [
+    "3.g3 4.Bg2 5.O-O Catalan; Bg2 piece plans serve",
+    14
+   ],
+   [
+    "6.d4 Nbd7, 7...dxc4 8...c6 signal b5; 9.a4 (9...a5) stops it",
+    14
+   ],
+   [
+    "10.Qe2 11.Rd1 queen and rook on files",
+    14
+   ],
+   [
+    "12.Ne5 Qe7 13.Be3 Bd7 hold knight and wait; Be3 key waiting move; 14.Nxc4 at once lets 14...e5",
+    14
+   ],
+   [
+    "the lecture says",
+    "ref"
+   ],
+   [
+    "14.Nxc4 Nxc4 15.Qxc4 b5 mistake; 15...e5 held",
+    14
+   ],
+   [
+    "17.axb5 cxb5 18.e5 Ne8 19.d5 passed pawn and open lines",
+    14
+   ],
+   [
+    "19...exd5 20.Nxd5 (c8 bishop still on c8) Qxe5 21.Nxb4 axb4 22.Rxd7 wins piece, resigned",
+    14
+   ],
+   [
+    "procedure: stop b5, bishop g2 keep, wait useful move, open centre while c8 shut, take piece with no square",
+    15
+   ],
+   [
+    "use when c8 bishop shut in, open centre e5 d5, queenside fixed with a5",
+    16
+   ],
+   [
+    "limit: Catalan bishop strong only while centre closed; e5 or c5 trade, g2 bishop nothing to look at",
+    16
+   ]
+  ]
+ }
+}

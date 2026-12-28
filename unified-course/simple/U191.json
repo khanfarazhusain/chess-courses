@@ -1,0 +1,168 @@
+{
+ "id": "U191",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Attacking the long-castled king",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Castling long** puts more pawns in front of the king, so the target is bigger and his plan has more squares to use.",
+      "After 8.O-O-O the White king has more pawns in front of it than the Black king, and each one is a target.",
+      "A king on a1 with the pawn on b2 has only b1 to go to.",
+      "The **back rank** is a plan: a mate on c1 decides the game when his rook must stay at home.",
+      "A queen that stands in front of the castled king is a **target**, and the moves that hit it also gain time."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "9...g5 gains time on the queen that stands on c3.",
+      "Keep the tension; exchanging first does the opponent a favour.",
+      "A knight on d4 or b4 works with the queen on f5, because together they take the king's squares.",
+      "A knight on d4 attacks c2 and b3, the squares the White queen needs.",
+      "**Check every check**: the knight check that takes a square wins the queen; the one that only gives check wins nothing."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Procedure: count the pawns in front of his king and pick the file or diagonal.",
+      "Trade the piece that defends the squares in front of it.",
+      "Bring the queen to the line that hits those squares.",
+      "Put the knight on d4 or b4, where it attacks two of them.",
+      "Look at the back rank before the last combination."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when he castles long: count the pawns in front of him and choose the file.",
+      "When his queen stands on the third rank, trade the bishop that hits it.",
+      "When a knight can reach d4 with tempo, play it before the quiet move.",
+      "When his rook must guard the back rank, count your checks.",
+      "Limit: castling long is not a weakness when the centre stays closed and no file opens."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Then the extra pawns stand in front of the king without a target, and the king is as safe as the other one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opposite-side castling is a race",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Opposite-side castling is a race**: count the moves each attack needs, and count them before you start.",
+      "A plan can be defensive: **14...h5** would have stopped g5 and slowed White by two moves.",
+      "The second trick is the trade on f3: after Bxf3,...g5 answers h5, and your battering ram has no target.",
+      "**Open the h-file with the pawn**, not with the pieces: gxh6, then h5 and h6.",
+      "Bring the rook to g1 before the pawns go, so every file that opens gives you a tempo."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "In a winning position, **check every check**, even the wild ones; Nxf7 came before the quiet moves.",
+      "Procedure: castle to the side away from his pawns.",
+      "Start the pawn that opens the file to his king.",
+      "Put the rook behind that pawn before you trade.",
+      "When he finds a trick that slows you, look for the move that keeps the file open."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "When you are winning, calculate the checks before the quiet move.",
+      "Game moves: **12.g4** starts the attack before Black can play...h5.",
+      "15.gxh6 g6 16.Rhg1 Kh7 17.h4 opens the h-file for the rook.",
+      "19.Ng5+ Kh8 20.Nce4 brings the second knight into the attack.",
+      "22.hxg6 fxg6 opens the f-file for the queen on c3."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Use it when you castle long and he castles short.",
+      "Use it when his queen has no square near his own king.",
+      "Use it when his h-pawn has not moved and your g-pawn has.",
+      "Limit: the race is lost when his attack needs fewer moves than yours.",
+      "It is also lost when you move the pawns in front of your own king first."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A slow move near your king costs two tempi, and in opposite-side castling two tempi are the game."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opposite castling: tempi, not material",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Opposite castling makes the game a **race**: count **tempi**, not material.",
+      "Every quiet move is a tempo for him.",
+      "Choose **f4 over f3** when you want the f3 square.",
+      "**Attack with pawns, score with pieces**.",
+      "**Attack two downsides**, not one."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The **rook lift is the third attacker**.",
+      "The moment the kings go to opposite wings, count moves to the opening of a file, not pawns.",
+      "If you are behind in that count, defend on the wing he must open and attack on the other.",
+      "In the open Sicilian with opposite castling, prefer f4 and keep f3 for the queen unless you need f3 for the pawn break e5.",
+      "Before capturing on g4 or g7, ask which pawn move fixes his structure."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**h6 and h5** are usually worth more than the capture.",
+      "On the defending side, put the king on a file he is not attacking.",
+      "Find the knight that can reach the attacking wing in two moves.",
+      "The race is only a race if both attacks are real.",
+      "A slow attacking plan can be punished at once: in one game Black's plan with ...Nb4 was slow, and the punishment was immediate."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The same slow-move mistake can happen in different positions: in another game ...a6 was the same mistake.",
+      "The attacking side has the harder job.",
+      "In that game, after fxe4 or g4 at the wrong moment, Black's ...Qxa2+ and ...Rxa2 turn the race round.",
+      "There ...Ra6 or ...Rb7, instead of the slow move, would have left Black better.",
+      "Opposite castling does not guarantee an attack; it guarantees that whoever is slower gets mated."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

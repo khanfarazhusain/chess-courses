@@ -1,0 +1,34 @@
+{
+  "id": "U010",
+  "secs": [
+    {"h": "Check, the three defences and mate", "pts": [
+      {"n": 1, "x": "The whole game points at the king: attack him, leave him no defence, and the game is over.", "sub": [
+        "A game ends in checkmate, a draw or resignation. Resignation ends it at once, and the player who resigns loses.",
+        "Two bare kings is the one draw you know so far."
+      ]},
+      {"n": 2, "x": "Check = an enemy man attacks the king's square. The king can never be captured, so a check must be answered. There are only three defences:", "sub": [
+        "Capture the attacker, with the king or any other man. It removes the threat and a piece, so look at it first.",
+        "Move the king to a square that is not in check. All the king rules apply: his own men, attacked squares and the enemy king's opposition take squares away.",
+        "Block: put a man on the line of the check. A knight check can never be blocked: there is no square between."
+      ]},
+      {"n": 3, "x": "Choosing a defence:", "sub": [
+        "Sometimes all three exist, sometimes two or one. No method is best in the abstract: a queen block that gets captured is worse than a king step.",
+        "Blocking most often loses material, because you put a piece on the line of the strongest attacker.",
+        "So prefer capture, then escape. Block when the blocker is cheap or when the capture loses more."
+      ]},
+      {"n": 4, "x": "Checkmate = check with no defence. No mate without check. Test every check, yours or his, in this order, without skipping a step:", "steps": [
+        "Can I capture the attacker?",
+        "Can I block?",
+        "Can the king step somewhere safe?",
+        "Three noes = mate. Otherwise it is only a check: never resign a position that is only a check."
+      ]},
+      {"n": 5, "x": "Before you give a check, ask the same three questions for him.", "sub": [
+        "A check he answers with a developing move, or with a capture of your piece, was a gift.",
+        "Count his king's escapes before the material: a queen check on an open board is usually just a check; with the king's own pawns in the way it is usually mate."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U010.p1": [["whole game points at king; attack, no defence, game over", 1], ["ends in mate, draw or resignation; resign ends at once, resigner loses", 1], ["two bare kings one draw known so far", 1], ["enemy man attacks king's square = check; never captured so must answer", 2], ["three defences: capture (king or any man; removes threat and piece; first to look at)", 2], ["move king to square not in check; king rules: own men, attacked squares, enemy king opposition strike squares off", 2], ["block on the line; knight check never blocked, no square between", 2], ["sometimes three, two or one; no method best in abstract; queen block captured worse than king step", 3], ["blocking most often loses material, piece on line of strongest attacker; prefer capture, escape; block when cheap or capture loses more", 3], ["mate = check with no defence; no mate without check", 4], ["test in order: capture, block, king step; three noes mate; every check, yours or theirs, no skipping; never resign what is only a check", 4], ["before giving check ask same three for opponent; answered by developing move or capture of your piece was a gift", 5], ["count escapes before material; queen check open board usually just check; king's own pawns in the way usually mate", 5], ["references L5, L6, L9; the knight comes later; lecture exercises", "ref"]]
+  }
+}

@@ -1,0 +1,138 @@
+{
+ "id": "U233",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Preparing for the opponent",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Preparation's base idea: **know yourself first**, then compare your strengths with the opponent's weaknesses.",
+      "Find opponent games through the **player list**, not a name search: spellings differ and some databases reverse names.",
+      "Read the profile: country, title, rating, birth year, number of games, rating chart.",
+      "How often and how recently he plays tells how much theory he can know.",
+      "Analyze two groups: **newest games** and **lost games**; players repeat mistakes and newest games show present form."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Build a **six-point portrait:** attacker or defender.",
+      "Type of center he handles.",
+      "Strategical skill.",
+      "Tactical skill.",
+      "Endgame skill."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Opening repertoire.",
+      "Choose the opening on three grounds: what you play well, what is unpleasant for him, line statistics for him; also check what he plays with the other color.",
+      "Prepare a **novelty:** a new line, or a new move in a line you have played before.",
+      "A novelty makes his computer preparation useless; he knows the new position no better than you.",
+      "Procedure: open the player list; collect every game, checking the name in both orders."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Read profile and rating chart; note how often he plays.",
+      "Put newest and lost games in one file; read them; write the six-point portrait in a few lines.",
+      "Choose the line by your strength, his weakness and the statistics.",
+      "Prepare one novelty: most likely reply deeply, the rest briefly.",
+      "Tips: one or two tournaments a year means little new theory — a modern main line is strong against him."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Plays very often means little study time — expect a trick line.",
+      "Unstable rating chart points to nerves — a sharp new line suits you.",
+      "Deep work on the likely line, notes only on the others.",
+      "Use: next opponent known — start with his lost and newest games.",
+      "Small repertoire — take the line where his results are worst."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "He prepares with a computer — put a novelty on the board early.",
+      "Three hours available — prepare one line deeply, not five lines.",
+      "**Limit:** method fails with few or only old opponent games; then the portrait is a guess.",
+      "In that case prepare your own sound line and drop the guesswork.",
+      "General remarks about young players, women and older men are only generalities: treat them as guesses about a person, not as facts."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Preparing for the tournament",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Pre-tournament training aim: bring you to **top condition**; a few weeks change form, not strength.",
+      "Preparation has three parts: **physical, psychological, chess**; skip one and the other two lose value.",
+      "Modern tournaments strain the body: three to four hours of play and several hours of preparation daily.",
+      "Run and swim steadily; rest in the last days before the event.",
+      "**Play every game for a win:** playing for a draw vs a stronger opponent makes you passive and hands him the initiative."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "**Play every tournament for first place:** draws to secure a prize cost first place; the winner takes it all.",
+      "Keep a calm view of results: a loss is a lesson; never trying a sharp line means never learning one.",
+      "Chess preparation has three parts: tactics, openings, practice.",
+      "Solve puzzles; refresh openings with recent strong games; play training games with tournament time control.",
+      "Procedure: fix the weeks-before plan — three parts, three time slots."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Start physical work now, lightly and daily; stop it in the last days.",
+      "Solve tactical puzzles daily, because tactical vision fades without tournament games.",
+      "Refresh openings from recent strong games; save useful lines in one file.",
+      "Prepare one sharp line for weaker opponents and one sound line for games where a draw is enough.",
+      "Play training games with tournament time control in the last days, and nothing else."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Tips: training-game time control should match the tournament.",
+      "Rest in the last days is part of preparation, not a break from it.",
+      "A late draw can cost first place; the prize is not the aim.",
+      "Write two or three concrete goals for the tournament before round one.",
+      "Use: several weeks before — start the physical routine."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Tactics feel slow — solve puzzles daily until round one.",
+      "Weaker opponent early — use the sharp prepared line.",
+      "Pressure about the result — return to quality of the game.",
+      "**Limit:** \"play every game for a win\" fails when a draw already wins the tournament, e.g. last round when a draw keeps first place.",
+      "There the calm draw is correct and the aggressive line is the mistake; the rule assumes you are not already in front."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

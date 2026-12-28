@@ -1,0 +1,600 @@
+{
+ "id": "U156",
+ "secs": [
+  {
+   "h": "Two weaknesses on two wings",
+   "pts": [
+    {
+     "n": 1,
+     "x": "One weakness is almost always holdable. Fix it, then open a second one on the other wing.",
+     "sub": [
+      "Fixing it glues his pieces to it.",
+      "Fix before you switch: the first weakness must be unable to move or trade itself off. Otherwise it walks away while you are busy elsewhere.",
+      "Name the first weakness and the piece that must guard it. That piece is what you are really attacking.",
+      "Only count real weaknesses: a hole you cannot enter and a pawn you cannot attack are not fronts."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "Space decides the race.",
+     "sub": [
+      "With more space you switch wings in two or three moves; the cramped defender needs four or five. That gap is the whole plan.",
+      "Count the moves each side needs to switch before you commit. If his king is nearer the second wing than yours, open on the other side instead."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "How to run the plan:",
+     "sub": [
+      "Open the second front with a pawn break, not a piece: g4-g5 or a4-a5 on the opposite wing opens lines that cannot close again. One such break beats a beautiful piece manoeuvre.",
+      "Keep the heavy pieces on: rooks and queens change wings in one move. In a pure knight ending the switch takes three moves and the plan dies.",
+      "Keep one rook flexible rather than doubling: the rook that can go both ways punishes the overload.",
+      "Patience, then the blow: while he is tied to the first weakness, walk your king and rooks to their best squares. Only then strike on the second front."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "The same law works in defence: give him one problem at a time. If two of your weaknesses can be attacked at once, trade a piece to remove one attacker."
+    },
+    {
+     "n": 5,
+     "x": "Some positions allow no second front. In a symmetrical, locked structure there is nothing to open, and chasing a second front just weakens your king. Then play against the single weakness, patiently, aiming for the endgame."
+    }
+   ]
+  },
+  {
+   "h": "The second front costs one pawn move",
+   "pts": [
+    {
+     "n": 6,
+     "x": "Before you open a second front, count his pieces on the wing you are not attacking.",
+     "sub": [
+      "If his knights, bishops and rooks are all tied to one wing, the other wing has no defenders, and a break there costs one move.",
+      "Count the moves each piece needs to reach the other wing. If it is three or more, break there.",
+      "In one game, at move 26, Black's knight on b6, bishop on d8, knight on e8 and rook on c6 all watched a5 and d6 on the queenside. None could reach g7 in two moves.",
+      "So at move 27 White chose 27.f4, a kingside front, over more queenside pressure on a5 and d6 with 26.Nb5 or 25.Qd1.",
+      "The rule fails when his pieces are central, not committed: a rook on a rank that reaches both wings, or a knight on e7 that reaches every square. Then the same pieces meet the second front and your pawn move is wasted. Count the pieces that can reach both wings first."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "The break must attack something, so his reply is forced and your next move is free.",
+     "sub": [
+      "27.f4 hit e5, and Black had to answer 27...Bf6. The pawn took on e5 at move 28 and the f-file was open.",
+      "His answer may put a piece where you can hit it: 28.fxe5 Bxe5 29.Nbd4 attacked the bishop on e5, gaining a move while opening the file.",
+      "When his reply puts a piece where your knight can reach it, take the tempo and keep the file open."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "How the game was won:",
+     "sub": [
+      "Two pawns against one is the count that pays: 31.Nf4 Bxf4 32.gxf4 traded knight for bishop. White had the only rook on the f-file and a pawn on f4 that could go to f5.",
+      "The piece that mates is the one he never moved: 33.Ng5 held f7, and 43.Qxf7 was mate because that knight covered the queen's square.",
+      "The fixed pawns on a5 and d6 were never taken. The win came from the wing his pieces had left, as the count at move 26 predicted.",
+      "Keep the fixed pawns fixed: they are why his pieces never came back. The wing you left is the one that decides."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "One weakness is a target, two are a plan",
+   "pts": [
+    {
+     "n": 9,
+     "x": "One weakness is a target; two are a plan. He can defend one of them, not both.",
+     "sub": [
+      "When he has one weakness you cannot use yet, name it, then find one on the other wing.",
+      "Add the second with a pawn move he must answer: 17.b4 opens a second front on the queenside.",
+      "Keep the position closed while you add it. Open it only when your pieces are ready.",
+      "A second weakness costs moves and pawns. If the first is not real, the second only loosens your position: keep it closed and wait for his next pawn move."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "Do not castle just because the rules say so.",
+     "sub": [
+      "While the h file is closed, the rook on h1 is worth more than a king in the corner. Delay castling while it has work on its first square.",
+      "9.Be3 keeps the rook on h1 at home: the h file is the plan."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "A bishop with no squares is not a defender. When his bishop has no open diagonal, attack the wing where it cannot work.",
+     "sub": [
+      "14.Bg5 puts your bishop on the diagonal his bishop cannot use."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "A move that threatens two things makes him choose.",
+     "sub": [
+      "Rc1 threatened Nd5 and kept every other weakness alive. Lift the rook to the file that hits both.",
+      "A plan that gains a move each time ends in a panic move.",
+      "When he covers both, find the forcing move: Nf5, and the queen follows. 22...Qe7 lost to 23.Nf5, which hits the queen and g7."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A second plan against the king",
+   "pts": [
+    {
+     "n": 13,
+     "x": "First freeze the pawn he has to defend.",
+     "sub": [
+      "In one game White blockaded the isolated queen's pawn on d4 and tied Black's pieces to it.",
+      "The knights were better than the bishops here, so White traded the knight that challenged d4. Trade the piece that challenges your blockading square: here the knight on d4 is the piece to trade.",
+      "Qc5 and Bf3 put the pieces on their best (optimal) squares before the next plan started."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Then start a second plan against his king: g4.",
+     "sub": [
+      "It hits the king while his pieces are busy with the pawn, so he must defend both.",
+      "g5 was an inaccuracy: it weakens f5, and his queen can go there. h4 was better: it keeps f5 covered and prepares Rh3 or Rg3.",
+      "Check that your new pawn move gives him no square. If it gives his queen a square in your position, he solves both problems with one move.",
+      "Use it when his pieces are tied to one weakness, your pieces are on their best squares, and his king has no defender near it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "King in the centre plus a loose piece",
+   "pts": [
+    {
+     "n": 15,
+     "x": "Look at his king before your own plan. An uncastled king is the first clue; an unprotected piece is the second.",
+     "sub": [
+      "In one game White played 4.Qc2, avoiding 4.Qb3. 6...Qd6 and 7...Ne4 were slight inaccuracies: 7...O-O was safer, because the king on e8 gives White the diagonals.",
+      "8...Qg6 9.Qb3 9...c5 10.f3 10...Nxc3 11.bxc3 gave White the open b-file and a target on d5.",
+      "11...Ba5 kept the bishop active but left it no retreat. Count the pieces he leaves without a defender, above all one with no escape square."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "Trade the defender before you take the target.",
+     "sub": [
+      "12.Bxb8 12...Rxb8 13.Qb5+ 13...Bd7 14.Qxa5 wins the bishop, a piece, and ends the game.",
+      "12.Qa4+ first fails to 12...Nc6, which saves the bishop. So the knight goes first.",
+      "Use it when a trade removes the only defender of that piece. Check with the queen on the diagonal that hits his king, take the material and keep your king safe.",
+      "If his king can castle and a developing move defends the loose piece, the checks only lose time and your queen ends where his pieces attack her."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A capture that makes two weaknesses",
+   "pts": [
+    {
+     "n": 17,
+     "x": "When the checks fail, look for a capture that makes two weaknesses:",
+     "steps": [
+      "List the checks. Drop the ones that free him: opening his cage is a loss.",
+      "List the captures and count the weaknesses each one makes.",
+      "Keep the capture that makes two.",
+      "Before you take, count his replies: he may still have a resource, and the pinned piece may not stay pinned."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "In one position both checks were dropped: the king could take, and the weakness they made could not be used.",
+     "sub": [
+      "Most captures gained nothing, and one gave him a cage to unlock.",
+      "The capture of the knight was the move. It took a defender, pinned the rook and weakened d1: two weaknesses from one move. A pin is a weakness.",
+      "When a capture takes a defender and pins a piece, play it: two weaknesses in one move are enough.",
+      "The bishop already looked at d1, so the weakness was ready before the move. A bishop that looks at a square makes the weakness usable.",
+      "The rook check on b1 forced the rook onto d1, and the capture on d1 mated at once. When the rook must block, capture it."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U156.p1": [
+   [
+    "one weakness almost always holdable",
+    1
+   ],
+   [
+    "fix it, pieces glued; second on other wing",
+    1
+   ],
+   [
+    "fix before switch: cannot move or trade off, else walks away",
+    1
+   ],
+   [
+    "name weakness and guarding piece; that piece is real target",
+    1
+   ],
+   [
+    "refs",
+    "ref"
+   ]
+  ],
+  "U156.p2": [
+   [
+    "space decides race",
+    2
+   ],
+   [
+    "space side switches in two/three; cramped needs four/five; gap is plan",
+    2
+   ],
+   [
+    "count switching moves; his king nearer second wing: open other side",
+    2
+   ]
+  ],
+  "U156.p3": [
+   [
+    "second front with pawn break not piece; g4-g5 / a4-a5 lines cannot close",
+    3
+   ],
+   [
+    "single break worth more than beautiful manoeuvre",
+    3
+   ]
+  ],
+  "U156.p4": [
+   [
+    "keep heavy pieces; rooks/queens switch in one move; knight ending three moves, plan dies",
+    3
+   ],
+   [
+    "one rook flexible not doubled; punishes overload",
+    3
+   ]
+  ],
+  "U156.p5": [
+   [
+    "patience then blow: king and rooks to best squares while tied, then strike",
+    3
+   ],
+   [
+    "same law in defence: one problem at a time; trade piece to remove attacker",
+    4
+   ],
+   [
+    "two squares are two weaknesses only if both genuinely weak; hole not enterable, pawn not attackable not fronts",
+    1
+   ]
+  ],
+  "U156.p6": [
+   [
+    "needs position allowing second front; symmetrical locked nothing to open; chasing weakens own king",
+    5
+   ],
+   [
+    "then single weakness patiently, endgame target",
+    5
+   ]
+  ],
+  "U156.p7": [
+   [
+    "move 27: 27.f4 second front vs 26.Nb5 / 25.Qd1 pressure on a5 d6",
+    6
+   ],
+   [
+    "criterion: count pieces that can cross; all tied to one wing, other undefended, break costs one move",
+    6
+   ],
+   [
+    "move 26: Nb6, Bd8, Ne8, Rc6 on queenside watching a5 d6; none reach g7 in two moves",
+    6
+   ],
+   [
+    "count moves to reach other wing; three or more: break there",
+    6
+   ]
+  ],
+  "U156.p8": [
+   [
+    "second front costs one pawn move: 27.f4 hit e5, 27...Bf6 forced, took on e5 move 28, f-file open",
+    7
+   ],
+   [
+    "break must attack something so reply forced and next move free",
+    7
+   ]
+  ],
+  "U156.p9": [
+   [
+    "28.fxe5 Bxe5 29.Nbd4 hit bishop on e5, gained move opening file",
+    7
+   ],
+   [
+    "reply puts piece in knight reach: take tempo, keep file open",
+    7
+   ]
+  ],
+  "U156.p10": [
+   [
+    "two pawns vs one: 31.Nf4 Bxf4 32.gxf4 knight for bishop; only rook on f-file; f4 pawn can go f5",
+    8
+   ],
+   [
+    "mating piece one he never moved: 33.Ng5 held f7; 43.Qxf7 mate as knight covered square",
+    8
+   ]
+  ],
+  "U156.p11": [
+   [
+    "a5 d6 never taken; win on wing pieces left, as count at 26 predicted",
+    8
+   ],
+   [
+    "keep fixed pawns fixed; wing left decides; pawns why pieces never came back",
+    8
+   ]
+  ],
+  "U156.p12": [
+   [
+    "fails when pieces central not committed; rook on rank to both wings, knight e7 reaches all; pawn move wasted",
+    6
+   ],
+   [
+    "count pieces reaching both wings first",
+    6
+   ]
+  ],
+  "U156.p13": [
+   [
+    "one weakness target, two plan; defend one not both",
+    9
+   ],
+   [
+    "name first, find one other wing; when one weakness unusable",
+    9
+   ],
+   [
+    "add second with pawn move he must answer; 17.b4 queenside front",
+    9
+   ],
+   [
+    "keep closed while adding; open when pieces ready",
+    9
+   ]
+  ],
+  "U156.p14": [
+   [
+    "do not castle because rules say; Rh1 worth more than king in corner while h file closed",
+    10
+   ],
+   [
+    "delay castling while rook has work on first square",
+    10
+   ],
+   [
+    "9.Be3 keeps Rh1 home; h file plan",
+    10
+   ],
+   [
+    "use when rook stronger on first square",
+    10
+   ]
+  ],
+  "U156.p15": [
+   [
+    "bishop with no squares not defender",
+    11
+   ],
+   [
+    "attack wing where his bishop cannot work; 14.Bg5 diagonal his bishop cannot use",
+    11
+   ],
+   [
+    "when his bishop has no open diagonal",
+    11
+   ]
+  ],
+  "U156.p16": [
+   [
+    "move threatening two makes him choose: Rc1 threat Nd5, kept weaknesses alive",
+    12
+   ],
+   [
+    "rook lift to file hitting both",
+    12
+   ],
+   [
+    "plan gaining move each time ends in panic move",
+    12
+   ],
+   [
+    "covers both: forcing move Nf5, queen follows; 22...Qe7 lost to 23.Nf5 hits queen and g7",
+    12
+   ]
+  ],
+  "U156.p17": [
+   [
+    "second weakness costs moves and pawns; first not real: loosens own position",
+    9
+   ],
+   [
+    "then keep closed, wait for his pawn move",
+    9
+   ]
+  ],
+  "U156.p18": [
+   [
+    "blockade IQP on d4, tie pieces; freeze pawn he defends",
+    13
+   ],
+   [
+    "knights better than bishops; trade knight challenging d4; trade challenger of blockade square; knight on d4 to trade",
+    13
+   ],
+   [
+    "Qc5 and Bf3 optimal squares before next plan",
+    13
+   ]
+  ],
+  "U156.p19": [
+   [
+    "g4 second plan vs king while pieces busy with pawn; defend king and pawn",
+    14
+   ],
+   [
+    "g5 inaccuracy, weakens f5, queen goes there",
+    14
+   ],
+   [
+    "h4 better: keeps f5, prepares Rh3/Rg3",
+    14
+   ],
+   [
+    "check new pawn move gives no square",
+    14
+   ],
+   [
+    "the lecture says",
+    "ref"
+   ]
+  ],
+  "U156.p20": [
+   [
+    "use: pieces tied to one weakness; own pieces on best squares; king no defender near",
+    14
+   ]
+  ],
+  "U156.p21": [
+   [
+    "second plan can break first; pawn move gives queen a square, he solves both with one move",
+    14
+   ]
+  ],
+  "U156.p22": [
+   [
+    "4.Qc2 avoids 4.Qb3",
+    15
+   ],
+   [
+    "named as a famous player's choice",
+    "ref"
+   ],
+   [
+    "6...Qd6 7...Ne4 slight inaccuracies; should castle; 7...O-O safer; Ke8 gives diagonals",
+    15
+   ],
+   [
+    "king on e8 first clue, unprotected piece second",
+    15
+   ],
+   [
+    "look at his king before own plan; when not castled",
+    15
+   ]
+  ],
+  "U156.p23": [
+   [
+    "8...Qg6 9.Qb3 9...c5 10.f3 10...Nxc3 11.bxc3 open b-file, target d5",
+    15
+   ],
+   [
+    "11...Ba5 active but no retreat",
+    15
+   ],
+   [
+    "count pieces without defender; piece with no escape square",
+    15
+   ]
+  ],
+  "U156.p24": [
+   [
+    "12.Bxb8 Rxb8 13.Qb5+ Bd7 14.Qxa5 wins bishop/piece, ends game",
+    16
+   ],
+   [
+    "12.Qa4+ fails to 12...Nc6 saving bishop; knight first",
+    16
+   ],
+   [
+    "trade defender before taking target; when trade removes only defender",
+    16
+   ],
+   [
+    "queen check on diagonal to king; take material, keep king safe",
+    16
+   ]
+  ],
+  "U156.p25": [
+   [
+    "two weaknesses not always tactic; king can castle, loose piece defended by developing move: checks lose time, queen attacked",
+    16
+   ]
+  ],
+  "U156.p26": [
+   [
+    "two checks dropped: king could take, weakness unusable",
+    18
+   ],
+   [
+    "list checks, drop ones that free him",
+    17
+   ],
+   [
+    "freeing his cage is a loss; drop it",
+    17
+   ]
+  ],
+  "U156.p27": [
+   [
+    "captures next; most nothing, one gave cage to unlock",
+    18
+   ],
+   [
+    "list captures, count weaknesses each, keep capture with two",
+    17
+   ],
+   [
+    "capture can make two weaknesses",
+    17
+   ]
+  ],
+  "U156.p28": [
+   [
+    "knight capture: took defender, pinned rook, weakened d1; two from one move",
+    18
+   ],
+   [
+    "pin is a weakness",
+    18
+   ],
+   [
+    "capture taking defender and pinning: play it; two enough",
+    18
+   ]
+  ],
+  "U156.p29": [
+   [
+    "bishop already on d1 so weakness ready; looking bishop makes it usable",
+    18
+   ],
+   [
+    "rook check b1 forced rook to d1; capture on d1 mates",
+    18
+   ],
+   [
+    "play forced reply and check; rook must block: capture",
+    18
+   ]
+  ],
+  "U156.p30": [
+   [
+    "two-weakness capture can meet resource; pinned piece may not stay pinned",
+    17
+   ],
+   [
+    "line mates at once",
+    18
+   ],
+   [
+    "count replies before taking",
+    17
+   ]
+  ]
+ }
+}

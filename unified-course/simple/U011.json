@@ -1,0 +1,111 @@
+{
+ "id": "U011",
+ "secs": [
+  {
+   "h": "Castling",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Castling is a special move (not a must). It is the only move where two of your men move in one turn: king and rook.",
+     "sub": [
+      "Kingside (short): the king goes two squares toward the h-rook and the rook jumps to its other side: Kg1 and Rf1.",
+      "Queenside (long): the same with the a-rook: Kc1 and Rd1."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "How to castle on a real board:",
+     "steps": [
+      "In a real game, first say that you are castling, before you touch anything, so your opponent and the arbiter see what you mean.",
+      "Touch the king first, move it two squares and let go.",
+      "Then put the rook beside it. (Touching the rook first and putting it on f1 is a rook move, and it counts: touch rule.)"
+     ]
+    },
+    {
+     "n": 3,
+     "x": "Why castle: it does two jobs in one move.",
+     "sub": [
+      "The king goes behind an unbroken pawn wall.",
+      "The rook leaves the corner for the central files: it develops and defends at once.",
+      "Try to castle before move ten."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "The five conditions, checked in this order (you see the first two at a glance; the last two appear only in a real game):",
+     "steps": [
+      "The king has not moved.",
+      "That rook has not moved.",
+      "Every square between them is empty (the usual reason a beginner cannot castle).",
+      "The king is not in check.",
+      "The king does not pass through or land on an attacked square. Only the king's squares count: the rook may cross an attacked square."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "Losing the right:",
+     "sub": [
+      "The right is gone for good once the king or that rook moves, even if it comes back. So do not move them \"just to develop\" if you still want to castle that side.",
+      "Castling cannot answer a check. Deal with the check first; if only a king move does it, the right is gone."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "Castle for the position, not by habit: kingside if the h-rook's file will matter; queenside when you want the rook on d1 and the king out of the centre on the other wing."
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U011.p1": [
+   [
+    "special move, not mandatory; only move with two men, king and rook",
+    1
+   ],
+   [
+    "kingside short: king two toward h-rook, rook jumps other side, Kg1 Rf1",
+    1
+   ],
+   [
+    "queenside long: same with a-rook, Kc1 Rd1",
+    1
+   ],
+   [
+    "real board: touch king first, two squares, release, place rook; rook first to f1 = rook move, final under touch rule",
+    2
+   ],
+   [
+    "say castling before touching, opponent and arbiter see intention",
+    2
+   ],
+   [
+    "purpose two jobs: king behind unbroken pawn wall; rook leaves corner for central files, develops and defends; before move ten",
+    3
+   ],
+   [
+    "five restrictions in order: king not moved, rook not moved, squares between empty (usual beginner reason), not in check, not through or onto attacked square (only king squares; rook may cross)",
+    4
+   ],
+   [
+    "first two at a glance, last two only in real game",
+    4
+   ],
+   [
+    "right lost for good when king or that rook moves even if it returns; do not move them just to develop",
+    5
+   ],
+   [
+    "cannot answer a check; deal with it first; if only king move, right gone",
+    5
+   ],
+   [
+    "castle for the position not habit: kingside if h-rook file matters; queenside for rook d1 and king out of centre on other wing",
+    6
+   ],
+   [
+    "references K29, L9; notes",
+    "ref"
+   ]
+  ]
+ }
+}

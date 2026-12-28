@@ -1,0 +1,292 @@
+{
+ "id": "U176",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The Benoni-type structure after 1.e4 e6 2.d4 c5 3.d5 e5",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**1.e4 e6 2.d4 c5 3.d5 e5** is a French that turns into an old Benoni.",
+      "**3...e5** is already a mistake.",
+      "The pawn on e5 and the pawn on d6 make d6 weak.",
+      "They make the whole light complex weak.",
+      "So Black needs the light-square bishop."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "e5 made d6 a light-square target.",
+      "A **colour complex** is a weakness when the bishop of that colour is gone.",
+      "Do not give up the bishop that guards your weak squares.",
+      "Keep the bishop that guards your weak colour.",
+      "You have pawns on dark squares: keep the light bishop."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Your bishop is on c8: do not trade it on f3.",
+      "Do not push e5 in front of a Benoni bishop."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "In one game:",
+     "steps": [
+      "5.Nf3 Bg4 6.fxe5 Bxf3 7.Qxf3 dxe5 gave White the **bishop pair** and the light squares: Bxf3 gave the bishop pair away.",
+      "8.Bb5+ Nd7 9.Nc3 Nf6 10.Bg5 Be7 left an absolute pin on d7 and a relative pin on f6.",
+      "**11.d6** gave a pawn to keep both pins.",
+      "**12.0-0-0** was ready next.",
+      "13.Bxd7+ Qxd7 14.Bxf6 gxf6 15.Qxf6 Rg8 16.Rxd6 won material."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Bb5+** pinned d7. The enemy king is on e8: play Bb5+.",
+      "You can pin on d7: keep the pin.",
+      "d6 was a pawn sacrifice for the pins.",
+      "Trade a pawn to hold a pin on a light square: such a pin can be worth a pawn.",
+      "Castle long (O-O-O) when the centre is open.",
+      "Take on d7 with check and attack the pawns that the pins hold."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Limit: 3...e5 was already a mistake, and 4...d6 was played, so the weakness came early.",
+      "Limit: **exd5** would have been more solid, with White still better."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "White's central break: e5, Nf5, Bf4 or f4 against a lone central pawn",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Decisions for **e5**: White chose between e5, breaking the centre, and f4, Nf3 or Bg5, which keep the tension (at move 19 in two games, at moves 13 and 17 in two more).",
+      "Criterion for e5: count pieces that can use the e5 square and the d6 pawn.",
+      "Play e5 when White has a rook or bishop that can reach e5.",
+      "Play e5 when Black's pieces are tied to the defence of d6.",
+      "Decision for **Nf5**: White chose between Nf5, sacrificing a piece, and Nd2 or Bg5, which keep the material (at move 19 in two games)."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Criterion for Nf5: count pieces that can use the f5 square and the e6 pawn.",
+      "Play Nf5 when White has a bishop or rook that can reach f5.",
+      "Play Nf5 when Black's pieces are tied to the defence of e6.",
+      "Decision for **Bf4**: White chose between Bf4, hitting the centre, and Bg5 or Nf3, which keep the tension (at move 10 in one game, move 7 in another).",
+      "Criterion for Bf4: count pieces that can use the f4 square and the d5 pawn."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Play Bf4 when White has a knight or bishop that can reach f4.",
+      "Play Bf4 when Black's d5 pawn is the only thing holding the centre.",
+      "Decision for **f4**: White chose between f4, breaking the centre, and e5 or Bg5, which keep the tension (at move 14 in one game, move 13 in another).",
+      "Criterion for f4: count pieces that can use the f4 square and the e5 pawn.",
+      "Play f4 when White has a rook or bishop that can reach f4."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Play f4 when Black's pieces are tied to the defence of e5.",
+      "**The break opens the centre**: e5 removes the e-pawn and opens the e-file for a rook or queen.",
+      "The Nf5 sacrifice removes the knight and opens the f-file for a rook or queen.",
+      "F4 removes the f-pawn and opens the f-file for a rook or queen.",
+      "The Bf4 bishop hits the centre, attacking d6 and e5."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Bf4 keeps Black's pieces tied to the defence of d6.",
+      "**Count the attackers**: play e5 only when White has two pieces that can reach e5 or d6 in one move.",
+      "Play Nf5 only when White has two pieces that can reach f5 or e6 in one move.",
+      "Play Bf4 only when White has two pieces that can reach d6 or f4 in one move.",
+      "Play f4 only when White has two pieces that can reach f4 or e5 in one move."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use e5 when two pieces are aimed at e5 or d6.",
+      "Use Nf5 when two pieces are aimed at f5 or e6.",
+      "Use Bf4 when two pieces are aimed at d6 or f4.",
+      "Use f4 when two pieces are aimed at f4 or e5.",
+      "**The lone central pawn is the target**."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "If Black's d6 pawn is the only central pawn, e5 removes it and leaves Black with no centre.",
+      "If Black's e6 pawn is the only central pawn, Nf5 removes it.",
+      "If Black's d6 pawn is the only central pawn, Bf4 removes it.",
+      "If Black's e5 pawn is the only central pawn, f4 removes it.",
+      "Play the break when that pawn is Black's only central pawn."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**The bishop gets out**: after e5, Nf5, Bf4 and f4, the c1 bishop can work.",
+      "The c1 bishop can reach b2 or a3 without being blocked by its own pawns.",
+      "**Black's counter to e5 is...e6**: it stops the break and keeps the centre closed.",
+      "If...e6 is possible, the e5 break fails.",
+      "**Black's counter to Nf5 is...f6**: it stops the sacrifice and keeps the centre closed."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "If...f6 is possible, the Nf5 sacrifice fails.",
+      "**Black's counter to Bf4 is...e5**: it stops the Bf4 plan.",
+      "If...e5 is possible, the Bf4 plan fails.",
+      "**Black's counter to f4 is...f5**: it stops the f4 break.",
+      "If...f5 is possible, the f4 break fails."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "After e5, aim for e6 or d6 to keep the centre open.",
+      "After Nf5, aim for f6 or e6.",
+      "After Bf4, aim for e5 or d6.",
+      "After f4, aim for f5 or e5.",
+      "**The endgame decides**: if the king survives, the side with the extra space wins."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Count the resulting pawn structure.",
+      "Limit: the e5 break fails when Black has...e6 and...Bd6 ready.",
+      "Then e5 loses a pawn and Black's bishop takes it.",
+      "Limit: the Nf5 sacrifice fails when Black has...f6 and...Bd6 ready.",
+      "Then Nf5 loses a piece and Black's bishop takes it."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Limit: the Bf4 plan fails when Black has...e5 and...Bd6 ready.",
+      "Then Bf4 loses a pawn and Black's bishop takes it.",
+      "Limit: the f4 break fails when Black has...f5 and...Bd6 ready.",
+      "Then f4 loses a pawn and Black's bishop takes it.",
+      "In every case, count Black's central pawns before you strike."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Black's central breaks:...f5 and...b5",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Decision for **...f5**: Black chose between...f5, striking at the centre, and...e6 or...Nd7, which keep the pawn chain (at move 20 in one game, move 19 in another).",
+      "Criterion for...f5: count pieces that can use the f5 square and the e4 pawn.",
+      "Play...f5 when Black has a piece ready to take e4.",
+      "Play...f5 when White's e-pawn is the only thing holding the centre.",
+      "Decision for **...b5**: Black chose between...b5, striking at the centre, and...e6 or...Nd7 (at move 9 in one game, move 21 in another)."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Criterion for...b5: count pieces that can use the b5 square and the c4 pawn.",
+      "Play...b5 when Black has a piece ready to take c4.",
+      "Play...b5 when White's c-pawn is the only thing holding the centre.",
+      "**The break liberates**:...f5 attacks e4 and opens the f-file for the queen and rook.",
+      "...b5 attacks c4 and opens the b-file for the queen and rook."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "If Black's pieces are cramped, the break is worth a pawn.",
+      "**Count the attackers**: play...f5 only when Black has at least two pieces that can reach e4 or f5.",
+      "Play...b5 only when Black has at least two pieces that can reach c4 or b5.",
+      "Otherwise White simply takes and keeps the centre.",
+      "Play...f5 when Black has two pieces aimed at e4 or f5."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Play...b5 when two pieces are aimed at c4 or b5.",
+      "**The anchor**: if White's e-pawn is the only pawn in the centre,...f5 removes it.",
+      "Then White has no central pawn.",
+      "If White's c-pawn is the only pawn in the centre,...b5 removes it.",
+      "Play the break when that pawn is White's only central pawn."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "**Avoid symmetry**:...f5 and...b5 prevent the symmetrical structure.",
+      "Symmetry favours the side with the simpler position.",
+      "The break creates asymmetry.",
+      "**The bishop gets out**: after the break, the c8 bishop can work.",
+      "The c8 bishop can reach b7 or a6 without being blocked by its own pawns."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**White's counter to...f5 is e5**: Black recaptures with a piece and gains the e4 square.",
+      "**White's counter to...b5 is taking on b5**: Black recaptures with a piece and gains the c4 square.",
+      "Count the resulting pawn structure.",
+      "Recapture with a piece, not a pawn.",
+      "After...f5, aim for...g4 or...e4 to keep the centre open."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "After...b5, aim for...a6 or...c5.",
+      "Limit: the...f5 break fails when White has d5 and f4 ready.",
+      "Limit: the...b5 break fails when White has e5 and f4 ready.",
+      "Then the break opens lines for White's pieces and Black's king is exposed.",
+      "Count White's central pawns before you strike."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,316 @@
+{
+ "id": "U130",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Work backwards from the dream",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A combination is easier to find from the end: picture the mate, then find the moves that reach it.",
+      "The dream need not be legal (you may imagine pieces off the board to see what the mate would need), and it gives your calculation a **target**; without a target the lines wander.",
+      "Name the square the dream needs (if the mate needs f7, the plan is to clear f7); a clearing move is often a sacrifice, since removing the guard is the price of the dream."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The dream must survive his best answer, so test it against his best defence, not his careless one, before playing the first move.",
+      "It is a tool, not a prediction; if the picture cannot be reached go back to the survey.",
+      "Describe the final picture in one sentence before calculating and say which square must be cleared and by what.",
+      "Procedure: picture the mating position and name the mating square, list what stands in the way, find the move removing the obstacle even at a cost, check that his best reply still loses."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use it when checks lead nowhere (work backwards from mate), a defender sits on the mating square (look for the sacrifice on it), you imagine a piece away (note the square it frees), or the dream fails (return to the survey of downsides).",
+      "Limit: a dream can blind you to a simpler win; if the picture needs three sacrifices that do not force, the material win is the better choice."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A combination needs a good position under it",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A combination needs a good position under it; Fischer said tactics flow from superior positions.",
+      "Build the advantage first: better pieces, a weak square, a good bishop against a bad one, a pawn majority.",
+      "The signal to calculate is a downside in the opponent's position (a loose piece, a king that must defend, a weak square).",
+      "When your pieces are already placed well calculation pays; before that it costs time."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A quiet positional move can be better than a forcing line because it keeps the advantage; the Petrosian game shows the order: a solid opening, small gains, and only then a forced mate.",
+      "Ask what your worst piece needs and improve it with a quiet move, watch the opponent's downsides, and when every piece is placed well list the forcing moves.",
+      "Calculate the forcing line only from a real advantage; if the line is unclear take the quiet move that keeps the advantage."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Tips: build first, calculate second; a king defending a piece is a target; a good bishop against a bad bishop is an advantage to keep; nothing announces a combination in a real game.",
+      "Use it when your pieces are placed (look for the forcing move), your pieces are passive (improve one, do not force), the opponent's king must defend (look for the tactic), or a combination is unclear (keep the advantage with a quiet move)."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Limit: the advice can become an excuse to avoid calculation; always improving first can miss the moment when the advantage is already there, and a good position is lost by one slow move.",
+      "The combination celebrates the advantage; it does not replace it. The hard part is judging when the position is good enough."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Start from the target",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Start from the target, not from the move: a combination needs a target already on the board, so name the target before naming a move.",
+      "Three kinds of target exist: a piece with no attackers and no defenders, a piece with the same number of attackers and defenders, and an open line to the king; look for these three, not for a list of forcing moves."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Equal counts are enough: one attacker and one defender, or two and two, leave the piece one move away from hanging, because one added attacker or one removed defender wins it; the size of the numbers does not matter, so one-to-one is as loose as zero-to-zero.",
+      "Ask what must be true for material to be won in this position: the conditions you name are targets."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Tip the balance one of two ways: add an attacker or remove a defender; add only when the new attacker arrives with a threat, otherwise the owner moves the defended piece away and the added attacker gains nothing.",
+      "A target list finds quiet moves: a search starting with checks, captures and threats never reaches a quiet retreat, while a search starting with two loose pieces reaches it at once."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Procedure: list every piece with no defender, count attackers and defenders of every attacked piece, mark pieces where the counts are equal, ask whether one move attacks two marked pieces at once, if none exists look for a move removing a defender (that needs no slow buildup), check the opponent's best answer, then play it."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Tips: counting attackers is faster than calculating a line and often enough; keep quiet moves in the list while targets are still on the board; a long list of forcing moves with no result means the list has no order."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Use it in a tactical position (count defenders before calculating), when one move hits two pieces with no defender (look first, even if it is a retreat), when a defended piece is attacked once (remove the defender rather than add a second attacker), or when reviewing your own game (ask whether the idea could have been found before you knew the answer)."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: target hunting is the wrong tool inside a forcing sequence, where the king is already the target and each move is a check; in a mating attack the order of checks is the calculation and stopping to count defenders costs time.",
+      "Use the counts to find the start of a combination, not to replace the calculation that follows it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Balanced squares near the king",
+   "pts": [
+    {
+     "n": 15,
+     "x": "Put the squares next to the enemy king on the target list with their counts.",
+     "sub": [
+      "Write each square with two numbers, the attackers and the defenders (count the king as a defender of the squares next to it, and say the count as a fraction: one one, two two); the squares where the two numbers are equal are the ones most players never look at.",
+      "A balanced square is not a safe square: the attacker can take, and the defender must come onto the square; after that the square holds a real piece, and a real piece can be attacked.",
+      "Count before you judge: one against two is not a target, one against one and two against two are, and three against two is a weakness you take at once with no trick.",
+      "Hit a balanced square with a check when you can: a check takes the enemy's free move away, so the fork inside the check does two jobs at one time.",
+      "Count the square again when the piece arrives: one defender and one attacker on the new piece means deflect the defender; no defender at all means take the piece.",
+      "A square with no defender is a target at once: do not wait for a count to balance, an unprotected piece is the plainest target on the board."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write each square next to the enemy king with its two numbers.",
+      "Mark the squares where the numbers are equal.",
+      "Look for one move that hits a marked square and gives check.",
+      "Play it in your head, then count the square again after the enemy answer.",
+      "If the piece that arrived has one defender, look for a check that moves that defender away, and if it has none, take it.",
+      "Write the square on the list for the next position, because the same shape comes back."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "Put the target list before the candidate list, every time.",
+      "When a square next to the enemy king shows the same number of attackers and defenders: look for a check that lands on it.",
+      "When your rook can reach the square with check and fork a piece: play it before you calculate anything else.",
+      "When the enemy piece has one defender: look for a check that pulls that defender away.",
+      "When the enemy has two guards on the square: park the square and play a move that adds a third attacker."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the enemy can answer the check with the king and keep the guard, because the piece on the square then never becomes loose.",
+      "It also fails when the attacker is a piece you cannot spare: a deflection that costs a rook gains a queen only when the exchange is fair or better."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Work the line from both ends",
+   "pts": [
+    {
+     "n": 19,
+     "x": "Name the likely end of the line before the candidate moves.",
+     "sub": [
+      "A tactic ends in mate or in a won piece, so start at the end and work back to the start, and ask at every fork \"which end point does this move get nearer to?\".",
+      "A target is a piece with as many attackers as defenders: add one attacker, or take one defender away, and the piece is yours.",
+      "Count attackers and defenders on the same square and write the pair; a piece with zero on both sides is the plainest target on the board, so take it before you calculate anything else.",
+      "Do not count a defender that can be taken on the next move: a piece held only by a piece you can win stays loose in your count, not safe.",
+      "When two candidate moves look equal, take the one with more contact with a target: a check that also looks at the enemy queen or a loose enemy piece touches more end points.",
+      "Count the targets again after every move: each capture changes the count, a defender that leaves the board changes the target list, and the new count is the filter for the next candidate."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "What to do at the board:",
+     "steps": [
+      "Write the two or three pieces that a winning line would end with.",
+      "Count attackers and defenders for each and write the pair.",
+      "Cross out any defender that can be taken on the coming move.",
+      "Name the squares from which a new attacker would hit a target.",
+      "Play the move that takes the loose piece and count the targets again.",
+      "At each fork in the line keep the move that touches the most targets."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "Write the target list first, before any candidate move.",
+      "Count the value of the exchange (a bishop for a rook is a win).",
+      "When the line stops making progress: count the targets again and look for the square that reaches two of them."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the end of the line is not a piece at all, because a mating net or a draw has no loose piece to count.",
+      "It also fails when the count is wrong: a defender you forget, such as a king or a pawn, turns a winning capture into a loss."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The full target list",
+   "pts": [
+    {
+     "n": 23,
+     "x": "List every hanging piece before you move.",
+     "sub": [
+      "A piece with more attackers than defenders is on fire, and you must see all of them before you choose; count the enemy's loose pieces and your own in the same pass.",
+      "Then list the pieces under potential threat: a piece held once, with a second enemy attacker one move away, is barely holding and belongs on the list too.",
+      "Then list the squares: a square can be a target even when no piece stands on it yet, and a square with one attacker and one defender can be the real target when a mate or a fork sits behind it; a piece that must hold that square is not a real attacker of anything else, and a defender that must hold the back rank is worth less than its value.",
+      "A piece with two jobs cannot do both: take it off one square and the count changes on both squares, so count with the job list, not the piece list, and say which job the defender will drop before you play the move.",
+      "Order the moves so that the enemy capture gives no check: a capture with check buys the enemy a free tempo, and the mate then arrives too late.",
+      "Count again after every exchange: each pair of traded pieces changes which enemy pieces are loose, the next loose piece is often one that was safe a move earlier, and the next move is chosen from the new list."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "What to do at the board:",
+     "steps": [
+      "Mark each piece with more attackers than defenders.",
+      "Mark each piece held once that you can attack a second time.",
+      "Mark each square with one attacker and one defender and look behind it for a mate or a fork.",
+      "Write which enemy piece holds two jobs and which square it must keep.",
+      "Choose the move that wins on the marked points and keeps the enemy capture free of check.",
+      "Count the list again after each exchange, then choose the next move."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "Tips and when to use it:",
+     "sub": [
+      "When a piece is attacked twice and held once: look for the capture with the cheaper piece before anything else.",
+      "When an enemy piece has two jobs: attack the square it can no longer hold.",
+      "When an enemy capture would come with check: change the order of the moves or the square of the first move.",
+      "When an exchange is finished: count the loose pieces again before you decide the next move."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "Where it fails:",
+     "sub": [
+      "The method fails when the target list is long and the position gives you no move that hits two of them, because the list then only shows how much work is left.",
+      "It also fails when a defender you count as overloaded can in fact do both jobs, so the attack on the second square loses time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The precondition question",
+   "pts": [
+    {
+     "n": 27,
+     "x": "A check, capture and threat search has no starting filter.",
+     "sub": [
+      "It makes a long list and hides the quiet move that often wins, and many tactics need one.",
+      "A check is a means, not a reason: it still needs a target.",
+      "So do not list every check: list every target, then the moves that touch them. Start from the target, not from the move."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "Ask the precondition question: what had to be true one move before the win?",
+     "sub": [
+      "The answer names the target, and the target names the move.",
+      "For a win of material, the precondition is a piece with as many attackers as defenders. The pair of numbers is the whole precondition, so write it down.",
+      "For a mate, the precondition is an open line to the king and a square that the enemy cannot cover in time.",
+      "When no piece has an equal count, look at the lines to the enemy king and at the pawns in front of it.",
+      "A defender that only cancels your attacker is not protection but a working place: one more attacker or one less defender breaks it.",
+      "When a piece is defended once, look for the move that removes the defender instead of adding a third attacker."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "Use it in puzzles and in your own review.",
+     "sub": [
+      "When you meet a puzzle, write the target list before any candidate move.",
+      "When two loose pieces stand on different lines, look for one move that hits both, even if that move does nothing forcing.",
+      "When your own analysis feels obvious, treat that as a warning and check the process again.",
+      "When you explain a move after the game, test the explanation against a position you have not solved.",
+      "Where it fails: the method also fails when the position holds a forced mate, because a mate does not wait for a target to become loose.",
+      "It also fails when the target list is long and flat: the list then tells you what to attack, but not which of the attacks is fastest."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

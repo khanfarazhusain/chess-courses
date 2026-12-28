@@ -1,0 +1,39 @@
+{
+  "id": "U069",
+  "secs": [
+    {"h": "The knight mate", "pts": [
+      {"n": 1, "x": "The knight gives the final check; the rook or queen only takes the escape squares.", "sub": [
+        "Strong players see this pattern long before the combination. Train the pattern, then dream: it turns a distant idea into a plan.",
+        "A queen or rook sacrifice clears the path.",
+        "The pin is an illusion: a pawn that looks pinned still guards its squares.",
+        "Force the checks first: each one limits his replies and shows your next move.",
+        "Limit: it fails if his king can take the knight. Count the guards of the knight's square before the sacrifice."
+      ]},
+      {"n": 2, "x": "Use it when his king has no step to the g-file, a knight can reach his corner, a queen sacrifice clears the guard, and his pieces are crowded.", "steps": [
+        "Find the square the knight can mate from.",
+        "Remove its guard (take that piece's own guards away first).",
+        "Drive the king with checks, counting his replies.",
+        "Mate with the knight."
+      ]}
+    ]},
+    {"h": "Corner mate: rook, pawn and minor piece", "pts": [
+      {"n": 3, "x": "His king is in the corner. The rook guards the file or rank beside him, a pawn (even a small one) closes another square, and a knight or bishop mates.", "sub": [
+        "Ignore his queen: when mate is there, his threat to your queen does not matter.",
+        "Be aggressive by default: his threats are ordinary moves, not orders.",
+        "The mate is often one move: he expects your queen to move, and mate comes instead.",
+        "Limit: it fails if his king can step along the rank to freedom. Count the squares the rook and pawn really cover."
+      ]},
+      {"n": 4, "x": "Use it when his king is on a8, h8, a1 or h1, a pawn can close a square, your knight is near, and his queen attacks yours.", "steps": [
+        "Find the corner and count the king's squares.",
+        "Cover the file and the rank; close the last square with a pawn.",
+        "Mate with a minor piece."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U069.p1": [["knight is killer, final check from knight not heavy piece", 1], ["heavy piece takes squares, removes escapes", 1], ["mate from far; sees pattern long before combination", 1], ["train pattern then dream; recognition turns idea into plan", 1], ["sacrifice queen or rook clears path", 1], ["pin illusory: pinned-looking pawn still guards", 1], ["force checks first, each limits replies, shows next move", 1]],
+    "U069.p2": [["ask which square knight mates from", 2], ["remove guard, take its guards first", 2], ["drive king with checks counting replies", 2], ["mate with knight", 2], ["use when no step to g-file, knight reaches corner, queen sac clears guard, crowded", 2], ["limit: fails when king can take knight; count guards before sac", 1]],
+    "U069.p3": [["king in corner first condition", 3], ["rook takes one square, file or rank beside", 3], ["pawn takes another, even small pawn", 3], ["minor piece final check", 3], ["his queen can be ignored; threat on queen does not matter when mate", 3], ["aggressive by default; threats ordinary moves not orders", 3], ["often one move: he expects queen to move, mate instead", 3]],
+    "U069.p4": [["count corner king's squares, identify corner", 4], ["cover file and rank", 4], ["pawn closes last square", 4], ["mate with minor piece", 4], ["use when king a8 h8 a1 h1, pawn closes, knight near, his queen attacking yours", 4], ["limit: fails when king steps along rank; count squares rook and pawn cover", 3]]
+  }
+}

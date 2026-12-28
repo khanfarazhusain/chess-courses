@@ -1,0 +1,528 @@
+{
+ "id": "U223",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Queen trades as decisions about the endgame",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **queen trade is a decision about the endgame**: judge the ending you get, not the trade itself.",
+      "In one game: his king move allowed the trade and lost; look at the endgame before you trade queens.",
+      "Take with the rook first, then the queen, then the pawn: the order gives the trade on your terms, keeping your pawn structure.",
+      "**Breakthrough f5:** removes the e6 blockader, makes a passed pawn for White, opens the e-file for the king.",
+      "King then goes to f4 and protects the f5 pawn; put the king in front of the passed pawn."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A **protected passed pawn with the king near wins by itself**.",
+      "White king eats d4 and d5 while the pawn holds the seventh rank.",
+      "King on e5, rook on third rank mates; here the third rank is the mating rank.",
+      "**Use:** you have a queen trade offered — pick the endgame, not the material.",
+      "**Use:** his pawn blocks your pawn — break with yours."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Use:** you have a passed pawn — put the king in front of it.",
+      "**Use:** his king is on f8 — mate on the eighth with the rook.",
+      "**Limit:** the trade is bad when the endgame is worse; here it was good for White; keeping queens on would have left Black better.",
+      "In another game: trade queens only when **your pawns are the faster ones**; here White pawns could move, Black ones could not.",
+      "**Minority attack** also comes in the endgame: a minority of pawns attacks a majority to damage the structure."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Start it on the wing where he is stronger in pawns; aim at the pawn in front of his king.",
+      "Fix his queenside first: **a5** freezes it, then the whole game is on the other wing.",
+      "A frozen pawn cannot defend, but also cannot move to help.",
+      "**Rh5** is multi-purpose: attacks a pawn and defends a pawn at once.",
+      "Improve rooks on the wing where the pawns are; freezing one side and playing on the other is a general plan."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "His pieces cannot switch wings as fast as your pawns.",
+      "Breakthrough **d6** then comes; the c-pawn queens; break when his king cannot cover both wings.",
+      "**Central pawn mobility beats a pawn on the wing.**",
+      "**Use:** you have more space in the centre — trade queens.",
+      "**Use:** his pawns are on two wings — freeze one, attack the other."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Use:** you want a breakthrough — count his king's distance.",
+      "**Use (defence):** keep your rook active, never frozen.",
+      "**Limit:** the attack on one wing fails when his rook gets active on the other.",
+      "If his rook checks your king from behind, the frozen side is not frozen any more; here his rook never reached the white king.",
+      "In another game the position has two different assets: White has many pawns, Black has the bishop; the queen decides which asset wins."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Qe6 was the mistake:** with queens off, the bishop cannot hold six pawns.",
+      "**Kxg4, not Qxg4:** king take keeps queens on and the white king active.",
+      "King takes is often better than queen takes when the king is the asset.",
+      "With queens on, his queen has checks and the bishop has a blockading square; with them off, neither; **a queen without checks is only a spectator**.",
+      "Count pawns against the piece; trade queens if his checks are the defence; activate your king at once."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "**Two connected passed pawns are the plan:** pawn breaks on both wings beat a bishop.",
+      "**Shoulder his king away** from the pawns; shouldering is free, taking pawns can wait; then queen.",
+      "**Use:** many pawns against a piece — trade queens.",
+      "**Use:** your king can enter — let it enter.",
+      "**Use:** you have two pawn breaks — choose the one that makes a majority."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Use:** his king stands near your pawns — shoulder it away.",
+      "**Limit:** Qxg4 is not losing; it wins a pawn and keeps a playable game.",
+      "It is simply less good than the king capture, because the black queen then has checks.",
+      "In another game: the endgame can be planned in the **opening**.",
+      "The Ruy Lopez exchange gave White doubled pawns on purpose, because the endgame was good."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A **doubled pawn can be an endgame asset** if the structure favours you; read the structure before the trade.",
+      "**Bd7 was the losing move:** it allowed the queen trade into a knight and bishop ending White wins.",
+      "Offer a trade he cannot refuse, with a threat behind it: **Qe7 won the bishop or the queen**.",
+      "**g5 gave a protected passed pawn on f5** before the trade; a protected passed pawn on the fifth is worth a piece.",
+      "Put your pawns on the other colour from his bishop: **a3** did that, so the bishop has no targets."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Calculate, do not generalise:** a punishment existed for every attempt to take g4; only exact moves found it.",
+      "Every pawn grab by him needs a concrete answer, not a general one.",
+      "**Use:** the opening offers a structure — check the endgame it leads to.",
+      "**Use:** you can win a piece with a trade — take it.",
+      "**Use:** you have a protected passed pawn — keep it protected."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Use:** he can take a pawn — calculate before you allow it.",
+      "**Limit:** Qd6 kept the game playable for Black; the win came from one clear error, Bd7.",
+      "Lesson: keep queens on when the ending favours the other side.",
+      "In another game: **Qe2 offers the queen trade**, and two bishops vs bishop+knight is good for White; trade queens when the ending is yours.",
+      "Engine agrees; keeping queens on gave only a small edge."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**Be7 was strong:** take g5 with the bishop and plan the king walk; it left g5 so the king could walk on dark squares to g6.",
+      "A bishop move that leaves a square for the king is worth a pawn.",
+      "**b5 was his best try;** take the pawn that comes forward — without it the white king walks in and wins.",
+      "**Bc4 accepts the opposite-coloured bishop ending:** take such endings on their merits: pawn up, his pawns fixed, a5 weak.",
+      "Fix his pawns on the wing where you are stronger; fixed pawns on his side are targets on yours."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**Stretch him on both wings** with breaks c5 and b6: the standard way to win an opposite-bishop ending, making passed pawns on both wings.",
+      "**Two wings beat one bishop.** An opposite-bishop ending is drawn on paper, not on a board with many pawns.",
+      "**Use:** you have two bishops and he has bishop+knight — trade queens.",
+      "**Use:** your bishop can leave a square for your king — do it.",
+      "**Use:** he offers a pawn to free his knight — take and hold the extra pawn."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Use:** you need a win in an opposite-bishop ending — stretch both wings.",
+      "**Limit:** many players avoid these endings because they look drawn.",
+      "With many pawns on the board these endings are not in theory, so the better-placed player keeps all his chances.",
+      "In another game: **Qxe2 simplified**; trade queens when the extra pawn is enough; fewer pieces mean fewer accidents.",
+      "Qxa2 was also good, but left queens on and with them the accidents."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**Na4 won a pawn at once**.",
+      "**c4 was his best try:** keeps his pawns together and gives the king a way out.",
+      "**Nc4 gave the knight a fine square:** take the outpost square with your pawn; Nc4 covers a4, b6, d6 and e5 at once.",
+      "Plan is the **three against two majority** on the queenside, which wins only when the king comes to help; walk the king to the weak wing.",
+      "His pawns all stood on light squares, away from the bishop: pawns on the colour of his bishop are safe from it; that is a **dream position**."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "**Bc5+ trades the bishops** into a won king and pawn ending; trade the last pieces when the pawn ending is won.",
+      "**Use:** pawn up with a better king — trade queens.",
+      "**Use:** his pawns sit on your bishop's colour — keep them there.",
+      "**Use:** you can trade bishops into a won pawn ending — do it.",
+      "**Use:** you need squares for a knight — take them with a pawn."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**Limit:** with c4 the game was stubborn, because his pawns stayed together and his king became active.",
+      "The win came from **Kd2**, which let the knight take b2 in peace."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook and knight endings, fragmented pawns and liability pawns",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "In one game: **Qe4 offered the trade**, Qxe4 began rook+knight vs rook+knight ending.",
+      "The pawn majority looks like the plan; here it is a **trap** and needs calculation, not intuition.",
+      "A pawn majority is a target when the pawns are loose; count pawns before you push.",
+      "A majority should first be **made a passed pawn**.",
+      "**b4 was rash:** do not push a pawn that leaves your rook loose."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "**Nc3 then hits rook and a-pawn,** and the majority becomes a target.",
+      "Ne5 or Rd7 first would have kept the position even.",
+      "A knight forks in the ending too, in every phase; check every knight move against your rook.",
+      "Trade into the rook+pawn ending when the extra pawn is there/when you are better; that is the practical way to win.",
+      "A practical trade into a won rook ending beats a clever line."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Fragmented pawns make defence harder;** keep pawns together if you defend.",
+      "**Use:** you have a majority — make it a passed pawn first.",
+      "**Use:** your rook and his knight are near — check the fork.",
+      "**Use:** you can reach a won rook ending — take it.",
+      "**Use (defence):** keep pawns connected."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "**Limit:** the trade into the rook ending is not what engines prefer; Black has only a small edge there.",
+      "It won because White kept making the position worse; the ending was practical, not forced.",
+      "In another game: **Qxf4 was fair:** rook+knight ending is even, and so was Qd5; judge the trade before you take it.",
+      "**His d4 pawn is a liability**, a target in every ending; the whole ending turns on that pawn; find his liability pawn."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "**Rxe8 (rook takes e8) is the right idea:** going into the pawn ending wins, because your two connected pawns are better than his.",
+      "**Two connected centre pawns beat one passed pawn on the wing.**",
+      "**h6 made the d4 pawn a real liability:** do not weaken a pawn if it can be attacked later.",
+      "A rook on the fourth rank, king on e4 and d-pawn gone is a win; a king on the fourth rank with a pawn beside it wins games.",
+      "Take the king to the centre before the pawns move; push the e-pawn when his king is cut off."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**Fragmented pawns lose these endings,** so keep pawns connected.",
+      "**Use:** he has a weak pawn — aim the ending at it.",
+      "**Use:** you can enter the pawn ending — check pawn counts.",
+      "**Use:** your king is better — keep rooks on.",
+      "**Use:** your pawns are split — repair the structure first."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "**Limit:** with g5 and Rd8 the ending was even, and White's win needed two inaccuracies.",
+      "Capablanca also made one, with Ne5, and the game was still won."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Queen endings that look drawn",
+   "pts": [
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "In one game: a queen ending that looks drawn is **not drawn**.",
+      "**Qc4 was already a small inaccuracy; the queen belongs on e4: centralise the queen before anything else.**",
+      "On e4 it took d5 and looked at h7; a queen on d5 does the work of two pieces.",
+      "Do not agree the draw: he played on and the position was still a draw, so errors came later; a drawn queen ending still needs care from both sides.",
+      "The knight on the fourth rank can be a target: pawn breaks and checks win it back."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Play the pawn break that fixes his pawn; a trap on g4 costs him a pawn when he takes it.",
+      "Keep your king near his pawns; look for the mate threat — it forces a pawn move.",
+      "**Make the pawn ending won before you enter it:** one check does it; trade queens only into a won pawn ending; the last trade must lead to a won pawn ending.",
+      "The king in the centre takes escape squares from his king.",
+      "**Use:** his queen is passive — improve yours to the centre."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "**Use:** you can set a trap with a pawn — do it.",
+      "**Use:** his king stands on e4 — look for checks on the fifth rank.",
+      "**Use:** you can force a queen trade into a won pawn ending — take it.",
+      "**Limit:** this was nearly a draw; Qe4 instead of Qc4 and the position holds.",
+      "The win came from a little complacency rather than a big plan."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "In another game: **do not agree a draw in a queen ending**; Qd6 keeps the game going.",
+      "Do not agree the draw, ask for the position first; a queen ending that looks equal can still be won; playing on is good practice even when the draw is there.",
+      "The **h4 idea** sits in the background: h4 then g5 can make a passed pawn if his king is far away; use the spare pawn.",
+      "Qd2 was safe-looking and worse than Qe1.",
+      "**Keep his queen out of the position:** if it has no way in, the game is yours; a passive queen is a piece in jail."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Fix his pawns with one of yours.",
+      "A king on the edge loses; his king on the edge is the target; **Kb4 walked into a mate net**.",
+      "**Qe1 wins at once:** queen in the centre takes squares and makes mate threats; bring your king in and watch his king's squares.",
+      "**Use:** he offers a draw in a level queen ending — keep playing.",
+      "**Use:** his king is near the edge — look for the mate."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "**Use:** you can fix his pawns — do it.",
+      "**Use:** you have a spare pawn — make a passed pawn with h4 and g5.",
+      "**Limit:** with Kc6 and careful play the win is hard; the last mistake, Kb4, made it a finish.",
+      "Without that move it would be a long draw.",
+      "In another game: take the ending with the **extra passed pawn**: Bxf7+ (bishop takes f7 with check) won it, and the queen ending is won, not drawn; an extra outside passed pawn wins queen endings."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "**Qa5 was the stubborn defence, not Qa7:** the passive move made the win easy.",
+      "**g4 stops f5** and takes squares from his queen; shut his queen out with pawn moves.",
+      "**One pawn stops everything: c6** holds his c7 pawn and keeps the king off d6.",
+      "Push his king back with a **pawn check, not a queen check: g5+**; a pawn check is stronger than a queen check here.",
+      "**Use the hook squares:** pawns on c5 and b7 give the queen c8 and b7; the squares beside your pawn are the squares for your queen, and those squares end the game."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Trade queens into the won pawn ending.",
+      "**Use:** you can get a queen ending with an extra pawn — take it.",
+      "**Use:** his king can be pushed back — look at the pawn check.",
+      "**Use:** you have c5 and b7 — use c8 and b7.",
+      "**Use:** you can force the queen trade — do it."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "**Limit:** Qa5 keeps an eye on c7 and the win needs long calculation and a king walk.",
+      "Against Qa7 it was easy, which is why the passive move matters."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Choosing the ending over a dangerous middlegame, and tactics with the pieces on",
+   "pts": [
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "In one game: **Qe5 invites the queen trade** and is the best move; Capablanca went into two rooks+knight vs two rooks+bishop a pawn down.",
+      "Against a strong attacker, an ending a pawn less is better than a middlegame with a weak king.",
+      "**A pawn is cheap when the alternative is a weak king;** take the ending when the middlegame is dangerous; count pawns given up against safety gained.",
+      "Keep queens on and Nf5 becomes a threat; mate threats appear on the kingside."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "**e5 opens the bishop's diagonal and is a mistake here:** open lines for your bishop, not his.",
+      "**f3 was better,** to blunt the bishop.",
+      "Every pawn move in front of your king makes a hole.",
+      "**One freeing move can save the defender: Kh1** broke the attack on g2.",
+      "The defender must find the freeing move, so look for it first, before you attack."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "The **active rooks win the ending:** they come to the second rank and the bishop works with them.",
+      "Attack with both rooks and the bishop on the same squares; two rooks+bishop can attack even with few pawns.",
+      "**Use:** his attack is strong — trade queens into an ending you like.",
+      "**Use:** you have active rooks and his bishop is passive — keep rooks on.",
+      "**Use:** your king has a hole — give the pawn back and close it."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "**Use (defence):** find the move that takes his g2 attack away.",
+      "**Limit:** engines agree with Qe5, but Marshall had chances; with Kh1 the ending was only a small edge.",
+      "The win came from later errors, not from the transition alone.",
+      "In another game: **take on d4 and simplify: Rxd4 was strongest,** and the recapture is forced; simplify heavy pieces when pawn structure favours you.",
+      "A simplified position with heavy pieces is not a simple position."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "**Punish neglect of e2:** if he recaptures with the rook, Qf3 and Qxb2 fragment his pawns.",
+      "**Qc4 is the plan:** it prepares b3, which restrains his pieces; place the queen where it supports the pawn push.",
+      "Push the pawn to **b3**: a pawn on the third rank takes squares and can become a runner and a restraint.",
+      "Bring queen and rook to the first rank: together they make a **mating net**; take squares until he runs out of moves.",
+      "His king is safe on g6 because it holds h5: safety first, then the attack."
+     ]
+    },
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "**Use:** he is short of moves — keep pieces on and squeeze.",
+      "**Use:** your pawn can reach the third rank — push it.",
+      "**Use:** his queen must stay near his rook — use the pin.",
+      "**Use:** your king has no defender's job — keep it safe.",
+      "**Limit:** engines agree with Rxd4, but the win needed several white errors, and b3 was only one of two plans."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "The other plan was the queen coming to h1.",
+      "In another game: **take the pawn on a7: Qxa7** begins the attack on the white king; take the pawn, and keep the king safe.",
+      "**Be4 is the fine tactical move:** it offers the bishop to open the queen's diagonal; offer a piece to open your queen's line.",
+      "Take the bishop and lose: after Be4 the knight check wins the rook, and queening the a-pawn comes second."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "**f5 is the simple move:** it defends the bishop and attacks the queen at the same time; one pawn move can defend a piece and attack the queen.",
+      "Qxb6 needs a quiet answer: **Nxh4+** drives the king to the corner and mate follows.",
+      "Queen+knight mate a king on h1 together; drive his king with checks from the knight.",
+      "**Ba2 is accurate:** it cuts the checks and wins, even though his a-pawn is about to queen; cut the checks before you queen."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "A knight and bishop need coordination, not speed; king safety first, even when your pawn runs.",
+      "**Use:** you have queen+knight near his king — look for the mate.",
+      "**Use:** he attacks your bishop — defend it with a pawn that also hits his queen.",
+      "**Use:** your pawn is about to queen — check his checks first.",
+      "**Use:** you are asked to trade queens — take it if the ending is yours."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "**Limit:** the attack was not easy; Capablanca made an inaccuracy with Bb1.",
+      "Against Kh1 the a4 pawn was met by perpetual checks; the mate came because his defence helped.",
+      "In another game: watch for **passed pawn tactics**: the c6 pawn is one move from queening.",
+      "Look at the pawn one move from queening; a pawn on the sixth is a weapon in the middlegame too, and a passed pawn on the seventh wins material.",
+      "**Rd6 was the disaster:** it allowed a tactic that won the rook outright."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "**Qe5+ comes first:** take the piece that blocks its path, with check; a check before the capture is free.",
+      "The bishop covers f6, and the queen then takes d6.",
+      "**A queen with checks cannot stop a runner:** push the pawn when the queen cannot reach it, and the pawn queens.",
+      "A queen on d2 cannot stop a pawn on c7.",
+      "Even a queen cannot take the pawn, because the queen is then lost."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "Keep your own queen on the d-file: it protects the rook that wins the game.",
+      "**Use:** your pawn is on the sixth — count the tactics.",
+      "**Use:** he puts a rook in front of it — look for the check.",
+      "**Use:** you can win the rook with a check — do it.",
+      "**Use (defence):** keep his queen off the queening file."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "**Limit:** the pawn did the work only because Black made the blunder with the rook.",
+      "Without that move the position is level, so the lesson is the tactic, not the pawn."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,54 @@
+{
+ "id": "U066",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Bishop mates against the castled king",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Knight and bishop share the work: one takes the escape squares, the other mates, and the second bishop covers the square the first needs.",
+      "The bishops control the dark squares, one guarding the escapes; the knight comes to g5 to attack the squares they need.",
+      "The queen comes to h3 or h5, looking at the king's corner; a queen sacrifice there opens the diagonal for the bishop to strike through.",
+      "A sacrifice on h5 or h2 opens the file, because his own pawn must take."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "A rook offer that attacks his queen gains the tempo you need.",
+      "His own pawns block him, since he cannot move them back.",
+      "The mate is short and brutal, two or three checks.",
+      "He builds the position on purpose, choosing the opening for this mate, and it scores points in practice: he wins many fast games with it.",
+      "Know the pattern, not the opening: the **Jerome Gambit** is unsound, one of the worst openings, and the punishment, but you need no gambit to use the mate."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Procedure: fix the bishop on the dark diagonal and control the dark squares round his king; find the bishop's mating square; bring queen and knight near his king, the queen on the file in front of his pawns; sacrifice (a queen sacrifice) to open the diagonal or file; drive the king with check; check his king has no flight, using his own pawns as walls; mate with the bishop beside his king."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when his king is castled short, his h-pawn has not moved or he has moved the pawns in front of the king, your **bishops (the pair)** have open diagonals pointing at his king, a knight covers two escapes, you can offer a rook with tempo, and in fast games where he has no time to defend."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Limits: the mate is unsound when his king can step away from the diagonal, so count his squares before giving the queen; the plan fails when he can push the pawn in front of his king or trade one of your bishops, so watch for both before the sacrifice."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,527 @@
+{
+ "id": "U185",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The sacrifice on g7",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**g7 is pawn that keeps g-file shut:** while it stands, rooks have no way in.",
+      "Moment it is gone, file is open and attack writes itself.",
+      "**Opening move is a sacrifice on g7:** rook or bishop given on square, second attacker behind it.",
+      "Recapture opens everything.",
+      "**Double check is prize:** bishop and rook landing on file at same time, king must move."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "King driven to corner where other rook mates.",
+      "Aim bishop at g7 along long diagonal; put rook on g-file **before** sacrifice, so recapture is double check.",
+      "Expect corner: king goes to h8, rook or queen follows on h-file or eighth rank.",
+      "Second form starts with queen: she takes on g7 with check, king to corner, rook waiting on g-file mates.",
+      "Third form wins material, not mate: same sacrifice opens file, queen arrives, every check gains piece."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Such a line often ends with queen and rook for the price of a bishop.",
+      "**What makes it work is piece count:** four or five of your pieces point at his king, only two of his defend.",
+      "Then you need not calculate to mate; be willing to give material.",
+      "Count attackers and defenders of g7 first: two of yours against one of his already sacrifice worth making.",
+      "Do not fear giving two pieces: when king has no defenders left, material count stops mattering."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**g7 pawn often overloaded:** it guards h6, f6 and king at once.",
+      "Take it and something behind it always falls.",
+      "Limit: sacrifice on g7 with no second attacker is piece for pawn.",
+      "Limit: if h7 pawn and defender cover corner, king walks away from checks."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sacrifice on h7",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**h7 is weakest pawn** when king castles short: only king defends it.",
+      "Bishop on long diagonal points straight at it.",
+      "Check guard count on h7 before anything: king alone not enough when two of your pieces attack it.",
+      "In every version pieces line up on same two lines: long diagonal at h7 and h-file.",
+      "So always start by asking which of your pieces already aim there."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Five versions — 1. rook sacrifice:** Rxh7+ pulls king to h7, second rook arrives on h-file to mate.",
+      "**Version 2. double attack on pawn:** two attackers force block with piece, check on h8 wins that piece.",
+      "**Version 3. knight jump:** Nf6+ or Ne7+ with check; whichever way he recaptures, queen takes h7 mate, or queen given on h7 and rook mates behind her.",
+      "**Version 4. file first:** rook given on edge opens h-file, queen comes to h7 with check, second rook to third rank then h-file."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Version 5. positional:** same h7 pressure wins queen and knight by chain of checks; game decided by material.",
+      "**Pawn pushes are part of attack:** h4-h5 gains tempo opening h-file.",
+      "Pawn on h5 or h6 often covers square knight needs next.",
+      "Do not look only for sacrifices; pawn move is cheap way to same file.",
+      "Put bishop on diagonal and queen behind it: pawn then cannot be defended, only abandoned."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use knight as can-opener: check on f6 or e7 makes his recapture move opening h7.",
+      "Be ready to give queen for pawn: Qxh7+ with rook behind is standard price, mate forced.",
+      "Limit: with his bishop on long diagonal covering h7, or knight on f6 guarding it, sacrifice is lost material — remove defender first.",
+      "Limit: king with **luft** on g8/h8 escapes follow-up.",
+      "**Bishop on h7 is sound** when queen can reach g4 or h5 and king has no pawn on h6."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Then first check after sacrifice comes free.",
+      "Look for h7 bishop when queen can reach g4/h5 and h-pawn still on h7 without pawn on h6 in front.",
+      "**Pawn on f6 is trigger:** capturing on f6 and recapturing with g-pawn opens file rook needs.",
+      "Play Bxf6 first if it opens g-file for rook, even when bishop not otherwise doing much.",
+      "Rook goes to third rank then to file, one move each; lift worth more than bishop it costs."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "King driven to seventh rank, where file blocked by his own rook and eighth rank empty behind him.",
+      "**Bishop is not spent:** on h7 it covers g8 and takes squares from king.",
+      "It is worth more there than on original diagonal.",
+      "Keep bishop after sacrifice when it covers flight squares, instead of trading it for another pawn.",
+      "**Mate comes from other rook** arriving on empty back rank with check king cannot answer."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Bring second rook to back rank only after king committed to seventh rank.",
+      "Limit: bishop on h7 mistake when king still has g8 square and rook on f or g file.",
+      "Then sacrifice is pawn for piece, attack over before rook lift can be played.",
+      "Decision at move 12 after 11...cxd4: choose 12.Bxh7+ for mating attack, or 12.exd4 keeping material.",
+      "Criterion is defence of h7: play Bxh7+ only when Black g-pawn still on g7 and f-pawn on f7."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Then f6 knight is only defender of h7.",
+      "If Black played...g6, sacrifice fails; play 12.Ndf3 and 13.Bxe4.",
+      "**Knight is only defender:** with pawns f7 and g7, h7 defended only by f6 knight; no pawn covers square.",
+      "Sacrifice forces king to f8: 12.Bxh7+ Nxh7 13.Qh5 threatens 14.Qxh7#, so Black must play...Rfe8 and...Kf8.",
+      "Queen takes h7: after...Kf8 White plays 15.exd4; queen on h7 with knight on e5 keep king boxed in."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "After Bxh7+, follow with Qh5, exd4, rook lift.",
+      "**Centre pawn won:** 15.exd4 removes pawn that took on d4, leaves Black d5 pawn weak and king exposed.",
+      "**Rook lift finishes:** Rf3-Rh3 and Bd2 join attack; Black queen on c7 cannot defend both h7 and centre.",
+      "**If Black plays...g6, decline:**...g6 covers h7 and gives counterplay with...h5.",
+      "Play 12.Ndf3 and 13.Bxe4 instead."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: sacrifice fails when g-pawn moved to g6: h7 has pawn cover,...h5 and...Be7 give counterplay, Bxh7+ loses bishop.",
+      "Check g-pawn before you sacrifice."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The double sacrifice on g7 and h7",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Two pawns, two files:** g7 holds g-file, h7 holds h-file.",
+      "Take both and every major piece has road to his king.",
+      "**Order always h7 first, then g7.**",
+      "Bishop (or rook) given on h7, second bishop takes g7, so both files open in one wave.",
+      "Open file you can open first, second in same wave."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Second sacrifice nearly always accepted because mate threatened.",
+      "Count two pawns' defenders before starting: h7 usually king, g7 king and maybe knight.",
+      "Two pawns, four attackers is enough.",
+      "Do not calculate every line: count attackers, make sacrifice, read position after each check.",
+      "Queen follows on file, checking along h5-h8."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Every check pushes king onto square rooks already cover.",
+      "**Rook lift is finishing tool:** Rf3-e4-h4 or Rd4-h4 comes to h-file with check; last defender cannot hold.",
+      "**Defensive resource you must know:** his own queen comes down with check then to b1.",
+      "There she can block rook's check on h-file; that position is draw.",
+      "Order matters: give queen check first (Qh6+), only then lift rook."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Watch for his queen counter-checks and b1-style block.",
+      "When he does not take sacrificed bishop, mate even quicker: Qh5, king has no square queen does not cover.",
+      "If he has no light-squared bishop, plan still works: open g-file and rook on it replace bishop.",
+      "Same sacrifices open other file.",
+      "Limit: sacrifice on h7 with g-file still shut gives tempo for counter-attack on other wing."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Limit: blocking resource turns winning attack into draw if order wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sacrifice on f7 and h7",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "**f7 and h7 are two pawns only king defends** after castling.",
+      "They are knight's move apart — why fork square usually exists somewhere.",
+      "First sacrifice takes one pawn and forces recapture; second move takes other with check.",
+      "Whichever pawn he recaptures with, other falls.",
+      "Look at two pawns together: if one defended by piece and other only by king, take defended one first."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "His recapture forced, second pawn undefended.",
+      "**Rook on f7 or h7 is threat** making him recapture; sacrifice legal because mate next move.",
+      "Queen comes to file with check; bishop or rook finishes; same closing technique as h7 and g7+h7 attacks.",
+      "He can decline; then material is free.",
+      "If he pushes h5 or f5 to block, offered piece simply taken."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Attack continues with no sacrifice at all.",
+      "Watch declining move: when he blocks diagonal with f5, answer is **en passant**, file opens anyway.",
+      "Count worst case before starting, out loud: \"even in the worst case we come out a bishop up\".",
+      "**Passed pawn often appears** as by-product on g-file or e-file.",
+      "Count that passed pawn as part of the win, not a bonus."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Attack that does not mate still leaves runner on g-file or e-file.",
+      "Limit: if both pawns defended twice, neither sacrifice works; wait for defenders removed.",
+      "Limit: rook given on f7 with no second attacker is rook for pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sacrifice on h6",
+   "pts": [
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**h6 is a hook, not a wall:** pawn on h6 is square bishop can take.",
+      "Taking it opens h-file and diagonal at once.",
+      "Look for pawn on h6 whenever dark-squared bishop still on board.",
+      "Bxh6 is cheapest way to open two lines at once.",
+      "Sacrifice on h6 usually declined or accepted with piece, both answers lose."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "If he recaptures with g-pawn, g-file opens.",
+      "If he does not, bishop sits on h6 and queen comes to h-file.",
+      "Check recapture before taking: if gxh6 opens g-file for rook, sacrifice pays immediately.",
+      "Queen arrives on h6 or h5 with check; pawn on h6 also supports her.",
+      "That is why pawn is **hook** — it holds square queen needs."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Knight joins from g5 or f6; mating nets are knight-plus-queen on h-file with rook behind.",
+      "Follow with queen to h6/h5 and knight to g5/f6: h-file plus knight is mating net, not slow attack.",
+      "His best defence is pawn push blocking diagonal (f5 or g6).",
+      "Answers: en passant, rook lift to h-file, or taking on g6 and playing open file.",
+      "If he blocks with f5/g6, do not retreat: en passant or rook lift keeps file open."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "**Positional version wins without mate:** h6 pawn falls, king left without cover, pieces passive.",
+      "Lines end in queen and rook advantage with passed pawn.",
+      "Limit: if h6 pawn defended by two pieces and recapture does not open file, sacrifice just bishop for pawn.",
+      "Limit: with his queen able to reach h-file behind attack, mind counter-checks."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The f-pawn as an attacking weapon",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "**f-pawn is a weapon** when near his king: opens file, guards g-file.",
+      "It opens road: pawn on f5/f6 takes g6 and e6 squares from his pieces.",
+      "It takes two squares: pawn on f6 takes e6 and g6 from king and pieces.",
+      "Ask if f5/f6 helps your queen; ask which square f-pawn can take.",
+      "**It guards mating square:** pawn on f6/f5 covers g7, so queen can work there."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "It is guard for queen: queen mates on g7 when pawn holds square behind her.",
+      "**Pawn cannot be taken:** if his pieces cannot take it, they cannot use that square.",
+      "Pawn that cannot be taken is a guard; it dissuades him from using covered square.",
+      "Use it when you need guard for g7.",
+      "**It anchors attack:** pawn stays, pieces have square to stand on."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Pawn can stay quiet: not only for opening lines; waits and helps mate from its square.",
+      "Keep pawn near his king: pawn staying near king worth more than pawn that trades.",
+      "**It is slow, so start early:** push before attack begins.",
+      "Pawn can also take: when king must move, pawn check often strongest.",
+      "His own pawn can help you: when his pawn moves in front of king, your attack gets square."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Pawn is not a piece: cannot be taken back easily, count cost giving it up.",
+      "**Mate is goal:** pawn strong only because it closes roads to his king.",
+      "Pawn ends game: last move uses pawn or square it covers.",
+      "**Give rook to get there:** rook for mate always good trade, keeps pawn in place.",
+      "Pawn is cheap: costs one point, wins nine or game."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "Mate is forced: every check leaves him one answer only.",
+      "**Count his defenders:** one defender of mating square enough to stop you.",
+      "Count defenders on g7; one defender is too few — count pieces before giving material.",
+      "Count defenders on mating square.",
+      "Process: look at squares near his king, find f-pawn push taking one."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Put queen and rook on open squares; mate with pawn as guard.",
+      "See where king can still go; push f-pawn to take square; put queen on mating square.",
+      "Check his pieces cannot take pawn.",
+      "Find mating square near king; check pawn covers square he needs.",
+      "Give material clearing road; mate with queen or rook."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Use when: his king castled short; you have rook on g-file; his h-pawn moved.",
+      "Use when: his king in corner; his rook must guard own king; queen can reach g7/h7; his pieces stand on wrong squares.",
+      "Use when: mate two moves away; defender pinned or overloaded; rook sacrifice clears file; pawn guards last square.",
+      "Limit: pawn pushed too early, without support, becomes weakness; push when pieces ready.",
+      "Limit: pawn near his king can be weak: if he takes it with piece then attacking your queen, push costs game."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Limit: rook given for mate that does not come leaves rook down; calculate every check before giving it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Exchange sacrifice to expose the king",
+   "pts": [
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "**Exchange sacrifice sound** when rook takes only piece defending square beside his king, as f3 knight alone defended h2.",
+      "Before sacrificing exchange, name square sacrifice opens.",
+      "Count what attacks it once defender gone.",
+      "**Count attackers on that square before trade:** after knight gone, queen and bishop on g3 are two against none.",
+      "Pick defender that cannot be replaced; knight on f3 guarding h2 worth more than rook removing it."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "**Check must come at once:** waiting move lets him bring second rook across, sacrificed material simply lost.",
+      "Follow sacrifice with check on every move.",
+      "Use checks to bring last piece into attack.",
+      "**Compensation is his king walking:** every square he leaves taken by piece arriving with check.",
+      "**Second rook comes by file, not rank:** reaches e8, then takes on e4, king driven to first rank."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Sacrifice repaid in pieces, not pawns.",
+      "Last move finishing hunt takes rook and bishop for material given.",
+      "When you are defender, look for rook that can cover second rank, since king cannot cover it himself.",
+      "Limit: sacrifice fails when his queen or bishop can reach second rank first.",
+      "Limit: fails when king has flight square towards centre."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Then checks run out and exchange is piece for pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The knight sacrifice on e6",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Decision at move 15 after...dxe4: choose 15.Nxe6 (knight for e6 pawn and attack) or 15.Nf3 keeping knight.",
+      "Criterion is **e-file**: sacrifice when knight on e6 attacks queen on d8 and rook on f8.",
+      "Bishop on f7 cannot take without opening e-file to rook on e1 and queen on b3.",
+      "Keep knight when e-file blocked.",
+      "Knight on e6 hits d8 and f8: Black must answer threat."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "Bishop on f7 takes:...Bxe6 removes knight; if bishop moves, Nxf8 wins rook.",
+      "Count defenders of e6: bishop on f7 and queen on d8.",
+      "**Queen recaptures with check:** Qxe6+ puts queen on e6, checks king on e8.",
+      "Queen blocks on e7:...Qe7 blocks check; Rxe4 wins e4 pawn; queens opposed on e6/e7.",
+      "After Qxe6+ Qe7, play Rxe4 and keep queen on e6."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Black king stays in centre:...Kd8 leaves king on d8, rook h8 undeveloped; White queen and rook dominate e-file.",
+      "If knight retreats, Black consolidates: Nf3 Bg6 keeps bishop g6, king e8; White no attack.",
+      "If knight has no target on e6, retreat Nf3 and keep piece.",
+      "Limit: sacrifice fails when e-file blocked by White pawn or piece.",
+      "Fails when Black queen can cover e6 without blocking check; then knight lost for one pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: Black's attack against the h2 pawn and the king",
+   "pts": [
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "Plan: trade c-pawn so e-pawn can move: 9...dxc4 10.Bxc4 10...e5.",
+      "11...Bg4 gives centre and pin; put bishop g4 to pin knight f3.",
+      "12...Qe7, 14...e4, 15...Qe5 push towards h2: push e4 to open diagonal to h2.",
+      "16...Qh5 forces 17.Bxg4 17...Qxg4.",
+      "18.Kg2 was mistake; 18.Rd1 was safer."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "19...Be5, 20...Qg6, 21...Rfd8 put rooks on d-file behind bishop: lift rook behind bishop on open file.",
+      "24...Bxf4, 25...gxf6, 26...Qe2 leave White broken kingside: attack pawn covering king.",
+      "28...Rd6 and 29...Rg6+ lift rook to attack; file more important than pawn.",
+      "31...Ne7, 32...Nxf5, 33...Ng3 win material.",
+      "40...Qb2 ends game: White resigned; queen beats rook."
+     ]
+    },
+    {
+     "n": 45,
+     "x": "",
+     "sub": [
+      "Use when his king castled to side your pawns can open.",
+      "Use when his bishop pair has no target and your bishops have lines.",
+      "Use when you can trade into queen against rook.",
+      "Limit: e4 push wrong if it opens centre for his pieces.",
+      "If his rooks reach d-file first and king safe, pawn on e4 weak and attack on h2 never starts."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,683 @@
+{
+ "id": "U032",
+ "secs": [
+  {
+   "h": "Is the pin complete? Count the defenders",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Only the queen, bishop and rook pin. A knight never pins; its weapon is the fork."
+    },
+    {
+     "n": 2,
+     "x": "Before you call a pin complete, ask of every enemy piece (king, pawns, others): can it reach the pinned piece in one move? The pin wins only if none can.",
+     "sub": [
+      "Check the squares a piece reaches, not its distance. The king guards only squares next to it (from three squares away, nothing).",
+      "A pawn guards only its two forward diagonals: a pawn beside the pinned piece on the rank guards nothing. A knight two squares away often guards nothing.",
+      "Say the defender's name aloud before you take; it costs a second. Check his queen last: she most often is the defender.",
+      "A move that defends and unpins at once counts as a defender. Example: a queen that leaves the line and defends on a diagonal saves the piece."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "No defender: take the pinned piece at once. Waiting gives him the move to bring one.",
+     "sub": [
+      "One defender (or only his king): add a second attacker instead of taking.",
+      "Play the pin on the line that holds his king."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Using the pinned piece: its power is illusory",
+   "pts": [
+    {
+     "n": 4,
+     "x": "An absolute pin takes a piece out of the defence. It is the strongest pin: the piece may not move, and it stays on the board unable to work.",
+     "sub": [
+      "It really guards nothing: if it moves, the piece behind falls. Say \"the power of a pinned piece is illusory\", and treat it as not there: the squares around it are free.",
+      "So check the pin before the count: a piece that cannot move is worth less than the table says.",
+      "Pinned to the king: count the captures on that line. A pinned defender: ask which square it no longer covers."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "A pin is often a double attack: the pinned piece, the squares behind it and the squares it guarded are all targets. Count them as undefended.",
+     "sub": [
+      "It moves last, so attack the squares it cannot reach: point a second piece at them, or hit the far side of the pin.",
+      "Pinned knight: hit the knight itself or the king's squares. Pinned bishop: use its diagonal.",
+      "A sacrifice on the pinned line works: the piece that should take back may not."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "The pin often leads to mate. When you hold a pin, look for mate first, not only material.",
+     "sub": [
+      "A second pin makes the mate: pin the defender, then mate with the piece it guarded against.",
+      "Two guards on a square: pin one with a tempo move (one rook or one queen move). One guard is not enough; count the guards left on the mating square."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "You can create the pin, and you need not use it at once.",
+     "sub": [
+      "A check or a queen move can make it. If the queen move comes first, make it with a threat.",
+      "The paralysis lasts while the pin stands. When it breaks, use the squares you gained."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "How to use a pin:",
+     "steps": [
+      "Find the pins, absolute first, and the piece behind each.",
+      "List the squares the pinned piece cannot guard.",
+      "Attack one of them with a second piece.",
+      "Take the material or mate."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Limits:",
+     "sub": [
+      "A relative pin is not absolute: a piece pinned to the queen can move when the move wins more. Check the type before you count on it.",
+      "He can break a pin with a check or by taking the pinner; check both before you build on it.",
+      "A pinned piece can still block a check, and still take the checking piece from its square."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When your own piece is pinned",
+   "pts": [
+    {
+     "n": 10,
+     "x": "Cover the squares your pinned piece has stopped guarding. Moving the king makes a pin harmless: the piece no longer hangs on the line.",
+     "sub": [
+      "When your king stands on his queen's line, step off it before you attack.",
+      "Remove his counterplay first: stop the check on your back rank and count his checks. A preparing move can be worth more than the combination.",
+      "The last preparing move is often a rook lift or king step, not a tactic. Play a useful rook lift even if it is not a check.",
+      "But in a sharp position a quiet move can lose a tempo and the attack. Prepare only when his counterplay is real."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "A quiet move that attacks a piece that cannot be saved wins it: the threat is a forcing move.",
+     "sub": [
+      "A threat on two pieces needs one move that saves both, and he usually cannot find it. Look at such a quiet move before the forcing moves."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "A relative pin is not a law. If your king is not on the line, the pinned piece may move, and you may give it up.",
+     "sub": [
+      "Do not take back by habit; look for the other move. The pin costs him a move, and his pinning move can leave weak squares (the weakness of his last move).",
+      "His pin is relative: look for a check or capture. Your queen is pinned: look for a winning queen sacrifice. His pinner is loose: take it. Your king is on the line: stop, the pin is absolute.",
+      "Your king must be safe first. Count his replies and see the whole line: a wrong rebel move loses the piece for nothing. The pin is a warning, not an invitation.",
+      "Method: find the pinned piece and its line; check if your king is on it; if not, list the piece's moves and calculate the forcing line after the best one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Attacking while you are pinned",
+   "pts": [
+    {
+     "n": 13,
+     "x": "A pinned queen is not a lost attack. She can still defend and support, so count her and look at your other pieces. Do not panic.",
+     "sub": [
+      "In one game his pin stopped the queen checking, but the bishop check on h5 was there. The pawn block took the king's squares and took the pawn off h4; the queen took on h4 with mate.",
+      "A pawn that blocks opens the square behind it.",
+      "A pinned piece is a weak piece, and a check by another piece can leave it undefended. Here the line was forced; if the pin can be broken, make sure the attack is still safe.",
+      "Method: list the checks your other pieces can give; play the one that forces a pawn block; mate on the square the pawn left; check he cannot use the pin against you."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Look for an absolute pin in your own camp first. A pinned pawn is a weakness that cannot work for you; note it.",
+     "sub": [
+      "In one game his rook on e2 looked along the second rank: the white pawn on g2 had the king on h2 behind it, so g3 was impossible.",
+      "Qd8 failed: he blocked or pushed a pawn, the pawn stayed pinned, no follow-up.",
+      "Qe1 checked the king on h4 and hit the rook on e2, so the pin had to go. Rook takes the queen: g2 is free and g3 is mate. Rook to f2: the queen takes it with mate.",
+      "A queen can be given away when mate follows, but only when both replies lose. Otherwise the same check loses the queen."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "How to break a pin on you with a check:",
+     "steps": [
+      "Name your piece that cannot move.",
+      "Find the checks that also hit the pinning piece.",
+      "Play the one he must answer.",
+      "Watch the pin break and mate with the freed piece."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "Debug the line: a move that is not legal is a question, not an answer. Ask why it fails and how to repair it.",
+     "sub": [
+      "In one game the queen was pinned and could not go to d8, the move everyone wants.",
+      "The rook check on f8 and bishop check on b5 changed nothing (queen still pinned, king stepped back). Drop such checks at once.",
+      "The bishop check on h5 forced g6, and that pawn move took away the queen's defender: a pawn that must move can give up a square.",
+      "The bishop took the pawn, the rook checked on f7, and the queen mated on d8: the impossible move won.",
+      "One forced reply is enough to repair a line."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Traps built on a pin he trusts",
+   "pts": [
+    {
+     "n": 17,
+     "x": "He trusts the pin and takes the pawn. But the pin can break, so his capture breaks a principle: he attacks before his king is safe.",
+     "sub": [
+      "Answer his capture with a check that springs the trap at once. His queen, standing in the line, becomes the weakness.",
+      "These well-known traps are over a century old. Look for the trap before you trust a pin.",
+      "Never set a trap with your king in the centre. A trap that needs him to be careless is not a plan: play the position too.",
+      "Cues: he takes with the pinned piece, look at his king; his queen guards a check, hit the guard; you set a trap, watch your king; the trap works, keep the pin and the piece."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "How to spring the trap:",
+     "steps": [
+      "Note the pin he depends on.",
+      "Find the checker that breaks it.",
+      "Count his replies and keep material in hand.",
+      "Take the piece when the queen leaves."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pin with no home",
+   "pts": [
+    {
+     "n": 19,
+     "x": "A pin is a threat only when the pinning piece has a safe square.",
+     "sub": [
+      "In one game 14...Bb4 pinned a bishop defended twice, and the pinner had no square after the capture.",
+      "Before you pin, count the defenders and look for the capture that answers the pin.",
+      "14.Bxc3 takes the pawn that blocks the file, and the b4 bishop must move again.",
+      "A self-pin works only when the pinner cannot be taken and the pinned piece cannot move. Here the c3 bishop could take on c3 itself, so the pin wasted a move."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "Take the in-between check that wins a piece before a pawn that wins nothing.",
+     "sub": [
+      "In one game 13.exd7+ won the knight on d7 before Black could enjoy the knight he took on c3.",
+      "A pawn you win needs a move that keeps it: 12...dxc3 is the trigger, because the c3 pawn has no defender once the d7 knight is gone.",
+      "17...Qg5+ 18.Kh1 buys nothing: no second check, no target on the h-file.",
+      "18...b5 19.Qa5 Qf6 20.Bd5 O-O 21.Qxb5 wins b5, and Black resigned.",
+      "A queen on c3 or c2 aimed at g7 makes every b5 push a blunder.",
+      "Castle only when the pawn in front of your king is no longer a target."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Unpinning with a rook offer",
+   "pts": [
+    {
+     "n": 21,
+     "x": "In one game Black unpinned a pawn with a rook offer.",
+     "sub": [
+      "1.Bg5 is a provocation: it takes f3 from the pawn, so White cannot break the pressure on the diagonal to g2.",
+      "1...Be7 is better and leaves Black comfortable; 1...Nxe5 let the pawns open the g-file.",
+      "4.Qf4 was a big mistake (the queen had better squares). 4...Bb7 then threatens Qf2 mate in one.",
+      "5...Ne3 deflects the queen from g2; 6...Nxg2+ wins the pawn guarding the king. 7.Be4 blocks the queen from the knight; 8.Qxg2 is forced (a counter tactic).",
+      "8...Rc2 unpins the pawn on e3 and offers the rook. Taking on c2 is forced and loses the queen: 9.Qxc2 e3 takes the escape square e2, and 10.Kf1 Qh1+ 11.Ke2 Qf3+ 12.Kd3 Be4 mates. White resigned.",
+      "The pawn on e3 is worth more as a wall than as a capture."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "How to play it:",
+     "steps": [
+      "Provoke the pawn move that takes his break away.",
+      "Deflect the queen from the square that guards g2.",
+      "Give the rook to unpin the pawn.",
+      "Push the pawn to e3 to take the escape square.",
+      "Drive the king with checks to the mating square.",
+      "Use it when his queen must guard g2, your knight can reach e3 and his king must walk up the board. If his king can go to e1 instead of e2, or a piece can block the bishop on e4, the rook on c2 is wasted."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U032.p1": [
+   [
+    "only queen, bishop, rook pin",
+    1
+   ],
+   [
+    "knight never pins; its weapon is the fork",
+    1
+   ]
+  ],
+  "U032.p2": [
+   [
+    "list every enemy piece: can it reach pinned piece in one move; pin wins only if none",
+    2
+   ],
+   [
+    "squares reached, not distance",
+    2
+   ],
+   [
+    "king defends only adjacent; three squares away nothing",
+    2
+   ],
+   [
+    "pawn only forward diagonals; beside on rank nothing",
+    2
+   ],
+   [
+    "knight two squares away often nothing; unreachable defender is none",
+    2
+   ],
+   [
+    "say defender's name aloud, costs a second",
+    2
+   ],
+   [
+    "check queen last, most often works",
+    2
+   ]
+  ],
+  "U032.p3": [
+   [
+    "no defender: take at once; waiting lets defender come",
+    3
+   ],
+   [
+    "one defender or only king: add second attacker",
+    3
+   ],
+   [
+    "pin on line holding the king",
+    3
+   ]
+  ],
+  "U032.p4": [
+   [
+    "defender that also unpins: queen leaves line and defends on diagonal; counts as defender",
+    2
+   ]
+  ],
+  "U032.p5": [
+   [
+    "absolute pin takes piece out of defence; strongest; may not move; pin on king complete",
+    4
+   ],
+   [
+    "disabling: stays on board, cannot work",
+    4
+   ],
+   [
+    "pinned piece guards nothing; if it moves piece behind falls",
+    4
+   ],
+   [
+    "phrase power illusory; say it; treat as not on board; squares become free",
+    4
+   ],
+   [
+    "what does it defend: nothing",
+    4
+   ]
+  ],
+  "U032.p6": [
+   [
+    "pin often double attack: piece target, squares behind and guarded squares are attack squares, undefended",
+    5
+   ],
+   [
+    "pinned piece last to move; build attack on squares it cannot reach; second piece; far side",
+    5
+   ],
+   [
+    "pinned knight: hit knight or king squares; pinned bishop: use diagonal",
+    5
+   ]
+  ],
+  "U032.p7": [
+   [
+    "sacrifice on pinned line works, recapturer may not",
+    5
+   ],
+   [
+    "second pin makes mate: pin defender, mate with piece it guarded against",
+    6
+   ],
+   [
+    "tempo move (rook or queen) pin removes other defender; two guards become one; pin one, count guards on mating square",
+    6
+   ],
+   [
+    "mate follows at once; do not stop at material; look for mate first",
+    6
+   ]
+  ],
+  "U032.p8": [
+   [
+    "pin can be created by check or queen move; queen move with threat",
+    7
+   ],
+   [
+    "need not use at once; paralysis lasts",
+    7
+   ],
+   [
+    "when it breaks use squares gained",
+    7
+   ]
+  ],
+  "U032.p9": [
+   [
+    "check pin before count; immobile piece worth less than table",
+    4
+   ],
+   [
+    "pinned to king: count captures on line; pinned defender: which square not covered",
+    4
+   ]
+  ],
+  "U032.p10": [
+   [
+    "process: find pins absolute first, piece behind; list squares; attack with second piece; take or mate",
+    8
+   ]
+  ],
+  "U032.p11": [
+   [
+    "relative pin not absolute; piece pinned to queen moves when it wins more; check type",
+    9
+   ],
+   [
+    "break by check or taking pinner; check both",
+    9
+   ],
+   [
+    "pinned piece can block check and take checking piece from its square",
+    9
+   ]
+  ],
+  "U032.p12": [
+   [
+    "own piece pinned: cover squares it stopped guarding",
+    10
+   ],
+   [
+    "moving king makes pin harmless; king on his queen's line: step off before attacking",
+    10
+   ],
+   [
+    "preparatory move worth more; stop back rank check; attack starts when counterplay gone; count his checks; remove counterplay first",
+    10
+   ],
+   [
+    "last preparation often rook lift or king step; play rook lift even if not check",
+    10
+   ],
+   [
+    "quiet move in sharp position can lose tempo; preparation right only when counterplay real",
+    10
+   ]
+  ],
+  "U032.p13": [
+   [
+    "quiet move attacking piece that cannot be saved wins it; threat is forcing",
+    11
+   ],
+   [
+    "threat on two pieces needs one move saving both; look at it before forcing moves",
+    11
+   ]
+  ],
+  "U032.p14": [
+   [
+    "relative pin not a law; king not on line: piece may move, may be given up",
+    12
+   ],
+   [
+    "queen that seems lost can be a winning sacrifice",
+    12
+   ],
+   [
+    "open mind, do not recapture by habit, look for other move",
+    12
+   ],
+   [
+    "pin costs him a move; his piece guards nothing while you act; pinning move leaves weak squares, weakness of last move",
+    12
+   ],
+   [
+    "ask if pin touches your king; if not look for move ignoring it",
+    12
+   ],
+   [
+    "cues: relative -> check/capture; queen pinned -> queen sac; pinner loose -> take; king on line -> stop, absolute",
+    12
+   ]
+  ],
+  "U032.p15": [
+   [
+    "king safe first; relative pin a chance only when king not exposed",
+    12
+   ],
+   [
+    "calculate rebel move, count replies; wrong rebel loses piece; warning not invitation; see whole line",
+    12
+   ],
+   [
+    "process: pinned piece and line, king on it?, list moves, calculate forcing line",
+    12
+   ]
+  ],
+  "U032.p16": [
+   [
+    "pinned queen not lost attack; still defends and supports; count her; other pieces; no panic",
+    13
+   ],
+   [
+    "course 8 example: queen pinned could not check; bishop check h5; pawn block took king squares and pawn off h4; queen takes h4 mate",
+    13
+   ],
+   [
+    "block moving a pawn opens square behind",
+    13
+   ],
+   [
+    "process: list checks of other pieces, play one forcing pawn block, name square left, mate there, check pin not usable against you",
+    13
+   ],
+   [
+    "pinned piece is weak; check from another piece can leave it undefended; line forced, but if pin breakable attack must still be safe",
+    13
+   ]
+  ],
+  "U032.p17": [
+   [
+    "look for absolute pin in own camp first",
+    14
+   ],
+   [
+    "rook e2 on second rank, pawn g2 with king h2 behind; g3 impossible; pinned pawn own weakness, note it",
+    14
+   ],
+   [
+    "Qd8 fails: block or pawn push, pawn stays pinned, no follow-up",
+    14
+   ],
+   [
+    "Qe1 checks king h4 and hits rook e2; rook takes -> g2 free, g3 mate; rook f2 -> queen takes mate; both lose",
+    14
+   ],
+   [
+    "process: name piece, checks hitting pinner, play forced one, pin breaks, mate with freed piece",
+    15
+   ],
+   [
+    "queen given when mate follows, only when both replies lose",
+    14
+   ]
+  ],
+  "U032.p18": [
+   [
+    "debug the line; queen pinned cannot go d8; ask why it fails and repair; illegal move is a question",
+    16
+   ],
+   [
+    "Rf8 and Bb5 checks changed nothing; drop such checks",
+    16
+   ],
+   [
+    "Bh5 check forced g6, took queen's defender; pawn that must move gives up square",
+    16
+   ],
+   [
+    "bishop takes pawn, rook check f7, queen mates d8",
+    16
+   ],
+   [
+    "one forced reply repairs a line",
+    16
+   ],
+   [
+    "board note: puzzle 707 board belongs to 704, Example 1 uses it",
+    16
+   ]
+  ],
+  "U032.p19": [
+   [
+    "trap built on his belief in pin; he takes pawn; breaches principle, attacks before king safe",
+    17
+   ],
+   [
+    "pin not trusted: if it can break he cannot rely on it",
+    17
+   ],
+   [
+    "answer is a check, forcing, shows trap at once; his queen becomes liability in the line",
+    17
+   ],
+   [
+    "noted positions played over a century",
+    17
+   ],
+   [
+    "look for trap before trusting pin; answer capture with check",
+    17
+   ]
+  ],
+  "U032.p20": [
+   [
+    "traps need safe king; never with king in centre",
+    17
+   ],
+   [
+    "process: note pin, checker that breaks it, count replies keep material, take piece when queen leaves",
+    18
+   ],
+   [
+    "cues: pinned piece takes -> his king; queen guards check -> hit guard; set trap -> own king; trap works -> keep pin and piece",
+    17
+   ],
+   [
+    "trap needing carelessness not a plan; play position too",
+    17
+   ]
+  ],
+  "U032.p21": [
+   [
+    "pin a threat only when pinner has a home; 14...Bb4 pins bishop defended twice, no square after capture",
+    19
+   ],
+   [
+    "count defenders, look for capture answering pin; 14.Bxc3 takes blocking pawn, b4 bishop must move",
+    19
+   ],
+   [
+    "self-pin works only when pinner safe and pinned piece immobile; c3 bishop could take on c3, wasted move",
+    19
+   ],
+   [
+    "course 3 game heading",
+    "ref"
+   ]
+  ],
+  "U032.p22": [
+   [
+    "intermediate check first: 13.exd7+ wins d7 knight before c3 knight; check winning piece before pawn",
+    20
+   ],
+   [
+    "cashed pawn needs keeping move: 12...dxc3 trigger, c3 pawn undefended once d7 knight gone",
+    20
+   ],
+   [
+    "17...Qg5+ 18.Kh1 buys nothing",
+    20
+   ],
+   [
+    "18...b5 19.Qa5 Qf6 20.Bd5 O-O 21.Qxb5 wins b5, resigned",
+    20
+   ],
+   [
+    "queen on c3/c2 at g7 makes b5 push a blunder",
+    20
+   ],
+   [
+    "castle after pawn in front of king stopped being target",
+    20
+   ]
+  ],
+  "U032.p23": [
+   [
+    "1.Bg5 provocation takes f3, no break of diagonal to g2",
+    21
+   ],
+   [
+    "lecture prefers 1...Be7 comfortable; 1...Nxe5 opened g-file",
+    21
+   ],
+   [
+    "4.Qf4 big mistake; 4...Bb7 threatens Qf2 mate",
+    21
+   ],
+   [
+    "5...Ne3 deflects, 6...Nxg2+ wins guard pawn; 7.Be4 blocks; 8.Qxg2 forced, counter tactic",
+    21
+   ],
+   [
+    "8...Rc2 unpins e3 pawn, offers rook; 9.Qxc2 e3 takes e2; 10.Kf1 Qh1+ 11.Ke2 Qf3+ 12.Kd3 Be4 mate; resigned",
+    21
+   ],
+   [
+    "e3 pawn worth more as wall",
+    21
+   ],
+   [
+    "course 6 game heading",
+    "ref"
+   ]
+  ],
+  "U032.p24": [
+   [
+    "process: provoke, deflect from g2, give rook to unpin, push e3, drive king",
+    22
+   ],
+   [
+    "use when queen must guard g2, knight reaches e3, king walks up",
+    22
+   ],
+   [
+    "checks must end right; king to e1 instead of e2 or block on e4 -> rook on c2 buys nothing",
+    22
+   ]
+  ]
+ }
+}

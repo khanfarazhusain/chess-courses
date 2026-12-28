@@ -1,0 +1,101 @@
+{
+  "id": "U150",
+  "secs": [
+    {"h": "The rook lift", "pts": [
+      {"n": 1, "x": "In a rook lift the rook leaves the back rank, goes up to the third rank, then turns toward his king.", "sub": [
+        "The third rank is the road: when it is clear, the rook passes to the h-file or g-file.",
+        "It adds a third attacker: your queen and bishop need one more piece, and the rook is it. Count your attackers on his king.",
+        "It costs a tempo: the lift is quiet, so your attack must be strong enough to wait.",
+        "The mate is often on h7 or g7: the lifted rook arrives next to his king and mates there. Mate with the piece that arrives last.",
+        "Sacrifices often come first: the lift often follows a check or a queen sacrifice."
+      ]},
+      {"n": 2, "x": "How to lift:", "steps": [
+        "Check that the third rank is clear.",
+        "Bring the rook to the third rank. This is one quiet move.",
+        "Turn the rook to his king's file.",
+        "Give the check one move later."
+      ]},
+      {"n": 3, "x": "When to lift, and the limit:", "sub": [
+        "Use it when the third rank is empty, your queen and bishop already attack his king, his h-pawn has moved, and you need one more attacker.",
+        "Limit: a lift that meets a check on your back rank loses the game. Check your own king first."
+      ]}
+    ]},
+    {"h": "Counting moves and guards in a rook-lift attack", "pts": [
+      {"n": 4, "x": "A rook lift is a count of moves. In one game at move 14, White chose 14.Re3 (rook to the third rank) over 14.Re2 or 14.Bxf6 (rook stays).", "sub": [
+        "From e3 the rook reaches g3 in one move along the third rank; from e1 it needs two. From g3 it joins the g-file.",
+        "Count the moves a piece saves before you call a square too far away. Also count the rank it must cross: the third rank was empty, so 14.Re3 worked and 14.Re2 did not.",
+        "Take the long way only if the short way is blocked."
+      ]},
+      {"n": 5, "x": "An isolated pawn is a price paid for squares.", "sub": [
+        "With no c- or e-pawn beside your d4 pawn, e5 and c5 belong to your pieces. Count them.",
+        "Post a knight on e5 before you spend a move defending the pawn: White played 13.Ne5 and left d4 alone.",
+        "Limit: this fails when his pawn sits on e5. The outpost is his, your knight has no square, and the lift has no target. Black's pawn on e5 in a French or Nimzo chain is the type; there the isolated pawn is only weak."
+      ]},
+      {"n": 6, "x": "When he answers your threat with a pawn move, count that pawn. The pawn that saves him is often the one you can take.", "sub": [
+        "14...g6 stopped the Bxh7 sacrifice and put a pawn on g6 with two defenders, h7 and f7.",
+        "After 16.Bh6 left g5, three White pieces attacked g6: the bishop on b1, the knight on e5 and the rook on g3.",
+        "Three against two pays for a double sacrifice."
+      ]},
+      {"n": 7, "x": "A sacrifice is paid for by the line it opens. Count lines, not material.", "sub": [
+        "18.Nxg6 hxg6 19.Bxg6 fxg6 took both defenders off g6 and left a Black pawn there that three White pieces attacked.",
+        "Two pieces went for two pawns; the open g-file and b1-h7 diagonal were the goods.",
+        "The queen joins last, on a line already clear: 20.Qb1 aims along b1-c2-d3-e4-f5 at g6. This works because 12.Bb1 had emptied d3. Count the empty squares between the queen and its target."
+      ]},
+      {"n": 8, "x": "Before the last capture, count the guards on the square you land on.", "sub": [
+        "26.Qxg7 is mate because the rook on g3 defends the queen on g7.",
+        "The rook's file is clear only once the queen has left g6. Check the file the guard needs.",
+        "A queen on g7 is mate only if something defends her."
+      ]}
+    ]},
+    {"h": "Taking on c5 when the knight is protected", "pts": [
+      {"n": 9, "x": "In one game at move 28, after 27...bxc5, White chose 28.Rxc5 (taking the pawn) over 28.Rc2 (keeping the rook on the c-file).", "sub": [
+        "Criterion: is the knight on e6 protected? Take when the bishop on h3 covers e6 and both Black rooks are tied to the e-file.",
+        "Here it was: 28...Rxe6 29.Bxe6 wins the rook.",
+        "Black's rooks on e7 and e8 must recapture, and each recapture loses material. Count the rooks on the e-file before you take.",
+        "The c5 pawn is free: 28.Rxc5 wins it and attacks the knight on d5.",
+        "The rooks come off: after Rxc5, meet ...Rxe6 with Bxe6 and Rxe6. 28...Rxe6 29.Bxe6 Rxe6 30.Rxe6 leaves White the only rook and a winning position.",
+        "The queen check does not save Black: 30...Qd4+ 31.Qf2 Qd1+ 32.Re1 Qd3 33.Re8+ wins."
+      ]},
+      {"n": 10, "x": "If the knight is not protected, wait.", "sub": [
+        "If the knight is loose, keep the rook on c2 and improve the bishop: 28.Rc2 Rxe6 29.Bxe6 Rxe6 30.Rxe6 Qd4+ leaves Black the c5 pawn and counterplay.",
+        "Limit: if the knight on e6 is unprotected, or a Black rook can take e6 without being recaptured, Rxc5 loses a rook for a pawn."
+      ]}
+    ]},
+    {"h": "The rook pivot to the g-file", "pts": [
+      {"n": 11, "x": "In one game the Caro-Kann trade on d5 gave White a good version of the isolated queen's pawn.", "sub": [
+        "Take the pawn that gives him the isolated pawn.",
+        "7...dxc4 freed the bishop on c8 too early and helped White; ...O-O first was better.",
+        "White wrapped around d5 with Nb6, Bb3 and Ne5, and kept the bishop on d5. Put your pieces round the blockading square: Nb6, Bb3 and Ne5 aim at d5 and h7.",
+        "Qh5 and Bg3 built the attack. h4 was better than f4 while the bishop was on g5: choose the pawn move that does not block your bishop."
+      ]},
+      {"n": 12, "x": "The pivot: Rd4, then Rg4.", "sub": [
+        "Bring the rook to the fourth rank, then turn it to his king's file. Rd4 and Rg4 put it on the g-file, where it joins the attack.",
+        "Rxg7 decided: the queens faced each other on the g-file, and that x-ray made the sacrifice work.",
+        "Use it when the fourth rank is open for your rook, his king has castled short and your rook can turn, or the queens stand on the same file.",
+        "Limit: the pivot needs a square on the fourth rank his pawns cannot hit. If a pawn can hit the rook on d4 and the file behind it is closed, the rook only loses time."
+      ]}
+    ]},
+    {"h": "One rook on two files", "pts": [
+      {"n": 13, "x": "Keep the pressure on the pawn in front of his king, and trade the knight that defends it.", "sub": [
+        "11...c6 12...Ne4 12...Nxc3 13.Bxc3 13...Bd6 keep the pressure on d4. 13...Bd6 is the move: the bishop hits d4 and h2.",
+        "16...Bf8 17...Rc8 and 18...Rc7 put the rook on the c-file.",
+        "20.Nb1 20...Bc8 21.Ba3 21...Bf5 and 22...Bg7 regroup the bishops before the attack.",
+        "23...h5 and 24...Ne4 start the kingside plan; g5 and h4 follow.",
+        "31...Qxd4 32...Rxd4 wins the d4 pawn and forces the queen trade."
+      ]},
+      {"n": 14, "x": "One rook can work on two files: pivot it between defence and attack with one move.", "sub": [
+        "34...Rd2 35...Rd4 and 36...Rb4 do this; 36...Rb4 pivots the rook to the b-file.",
+        "37...R2xb3 wins a second pawn, and the two-to-one majority decides the ending. 44...e3 turns the 2-1 majority into 2-0. Turn the two-to-one majority into a win.",
+        "Use it when his queen must defend the pawn in front of her king, when one rook can work on two files, or when you have a 2-1 majority in the ending.",
+        "Limit: the pawn hunt is wrong if it gives him counterplay. If his bishop pair gets active and your king is open, the extra pawn costs tempi you do not have."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U150.p1": [["rook leaves back rank, third rank, turns to king side", 1], ["third rank road; clear -> h or g file", 1], ["check third rank clear, bring rook, turn to king's file", 2], ["lift is one move; check one move later; lift before final check", 2], ["adds third attacker to queen and bishop; count attackers", 1], ["costs a tempo; attack must wait", 1], ["mate often h7/g7; piece arriving last mates", 1], ["sacrifices often first: check or queen sac", 1], ["use: third rank empty, queen+bishop attack, h-pawn moved, need attacker", 3], ["limit: back-rank check loses; check own king", 3]],
+    "U150.p2": [["move 14: 14.Re3 vs 14.Re2 / 14.Bxf6", 4], ["count moves: e3 to g3 one, e1 two; g3 joins g-file; count moves saved", 4], ["isolated pawn price for squares: d4 without c/e pawns, e5 c5 yours; knight e5 before defending; 13.Ne5", 5], ["lift is a count: third rank empty so Re3 worked, Re2 not", 4], ["pawn answer: 14...g6 stops Bxh7, g6 defended by h7 f7; 16.Bh6 left g5, three attackers b1 e5 g3; three vs two pays double sac", 6], ["sac paid by line: 18.Nxg6 hxg6 19.Bxg6 fxg6, two pieces for two pawns, g-file and b1-h7 diagonal; count lines", 7], ["queen joins last: 20.Qb1 along b1-c2-d3-e4-f5 at g6, 12.Bb1 emptied d3; count empty squares", 7], ["guards on landing square: 26.Qxg7 mate, guarded by Rg3; file clear once queen left g6", 8], ["use: isolated pawn, knight on e5 first", 5], ["use: count moves from each square, long way only if short blocked", 4], ["use: his saving pawn often the one you can take", 6], ["use: queen on g7 mate only if defended", 8], ["limit: his pawn on e5 kills outpost and lift; French/Nimzo chain; isolated pawn only weak", 5]],
+    "U150.p3": [["move 28 after 27...bxc5: 28.Rxc5 vs 28.Rc2", 9], ["criterion knight e6 protected by Bh3, both rooks on e-file", 9], ["28...Rxe6 29.Bxe6 wins rook", 9], ["rooks e7 e8 recapture lose material; count rooks on e-file", 9], ["c5 free, attacks Nd5", 9], ["28...Rxe6 29.Bxe6 Rxe6 30.Rxe6 only rook, winning; meet ...Rxe6 with Bxe6, Rxe6", 9], ["30...Qd4+ 31.Qf2 Qd1+ 32.Re1 Qd3 33.Re8+", 9], ["not protected wait: 28.Rc2 line leaves c5 and counterplay; keep rook c2, improve bishop", 10], ["take c5 when knight protected by bishop", 9], ["limit: unprotected or rook takes e6 free, Rxc5 loses rook for pawn", 10], ["Sosonko-Hansen source name", "ref"]],
+    "U150.p4": [["Caro-Kann trade on d5 gives IQP, good version; take the pawn giving him IQP", 11], ["7...dxc4 releases Bc8 too early; ...O-O better; helps White", 11], ["wrap d5 with Nb6 Bb3 Ne5, keep bishop d5; aim at d5 and h7", 11], ["Qh5 Bg3; h4 over f4 while bishop on g5", 11], ["Rd4 pivot to g4; fourth rank then king's file", 12], ["Rxg7 wins: x-ray, queens on g-file", 12], ["use: fourth rank open, short castled king, queens same file", 12], ["limit: pawn can hit Rd4, file behind closed, loses time", 12], ["\"the lecture says\" attributions", "ref"]],
+    "U150.p5": [["11...c6 .. 13...Bd6 pressure d4; Bd6 hits d4 and h2; pressure pawn in front of king; trade defending knight", 13], ["16...Bf8 17...Rc8 18...Rc7 rook to c-file", 13], ["20.Nb1 .. 22...Bg7 regroup bishops", 13], ["23...h5 24...Ne4 kingside plan; g5 h4 follow", 13], ["31...Qxd4 32...Rxd4 wins pawn, forces queen trade", 13], ["34...Rd2 35...Rd4 36...Rb4 one rook two files; pivot defence/attack", 14], ["37...R2xb3 second pawn; two to one majority; 44...e3 2-1 to 2-0", 14], ["use: queen defends pawn in front of king; one rook two files; 2-1 ending", [13, 14]], ["limit: pawn hunt gives counterplay; bishop pair active, king open, tempi", 14]]
+  }
+}

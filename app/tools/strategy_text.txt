@@ -1,0 +1,550 @@
+=== 11|M111|Pawn Structure: the Backbone
+L How many pawn islands does each side have?
+L Which pawns can no pawn defend?
+L Where will the files open?
+C The structure decides the plan|Where pieces are strong;Which files open;Pawns do not move back|chain
+C Pawn islands|A group of pawns cut off by empty files;Fewer islands, fewer bases to guard|isl
+C Recapture toward the centre|Central pawns are worth more;It usually opens a file for your rook|recap
+T read the weak pawns first|Doubled, isolated and backward pawns are your map|isolated
+T trade pieces, keep the better structure|Fewer pieces, weaker pawns matter more|doubled
+F islands are only a guide|Ask whether the pawns can defend themselves|isl
+Q A pawn island is?|Pawns separated by empty files|A passed pawn|A doubled pawn|A pawn in front of the king
+Q Two pawns can recapture. Usually take?|Toward the centre|Away from the centre|Never|With the king
+Q Why is structure important?|Pawn moves cannot be undone|Pawns move back|It never matters|Only in the opening
+
+=== 11|M112|Pushing Pawns: the Power and the Price
+L What does this push gain?
+L Which squares will it never guard again?
+L Does it open my own king?
+C The price of a push|The pawn never comes back;Count the squares it stops guarding|pushcost
+C Push with a purpose|Space, a line, a break or an attack|ptempo
+C Gain time|A pawn that hits a piece makes it move|ptempo
+T count the squares before pushing|A square matters only if an enemy piece can sit there|pushcost
+T break after preparation|Rooks first, then the pawn|cbreak
+F leave your king's pawns alone|Every move there creates a hole|makeluft
+Q After a pawn push you can?|Never take it back|Move it back once|Undo it with the king|Swap it
+Q A push needs?|A purpose|Only speed|Nothing|A check
+Q The most dangerous pawns to push?|In front of your king|On the a-file always|Passed ones|None
+
+=== 11|M113|Doubled Pawns
+L Are the doubled pawns fixed?
+L What did the doubling open?
+L Which squares do they no longer cover?
+C Why they are weak|Two pawns on one file cannot defend each other;They rarely make a passer|doubled
+C The compensation|A half-open file, central control, or the bishop pair|semi
+C Recapture with a plan|Choose the recapture that opens a file you can use|recap
+T fix, then collect|Freeze them with your pawn first|doubled
+T count the lost squares|Put a knight on a square they no longer cover|outpost
+F not every doubled pawn is weak|If it cannot be reached it is only a price|doubled
+Q Doubled pawns are?|Two pawns of one side on a file|Two passers|Pawns side by side|Pawns on the seventh
+Q A common compensation?|An open file|A free queen|An extra move each turn|Nothing ever
+Q To punish them?|Fix first, then attack|Trade everything|Ignore them|Push your king
+
+=== 11|M114|The Isolated Pawn and the IQP
+L Is the d-pawn alone?
+L Who controls the square in front?
+L Are pieces still on?
+C The isolated pawn|No friendly pawn on either side file;Only pieces can defend it|isolated
+C The isolated queen pawn|It gives space, open lines and outposts beside it|iqp
+C Against it, blockade|A knight on the square in front|blockade
+T with the IQP, attack|Keep pieces on and use the open lines|iqp
+T against it, trade pieces|The ending favours the other side|even
+F the square in front decides|If you cannot use it, the pawn is not weak|isolated
+Q IQP with many pieces on favours?|Activity of its owner|Always the defender|Nobody|The longer king
+Q Best blockader?|A knight|A queen|A king at move ten|A rook
+Q An isolated pawn is defended by?|Pieces only|Pawns|The board edge|Nothing at all
+
+=== 11|M115|Backward Pawns and Holes
+L Which pawn cannot advance safely?
+L Is the file half-open?
+L Which square can no pawn cover?
+C The backward pawn|Left behind its neighbours;It cannot advance and no pawn helps it|backward
+C The hole|A square no pawn can ever guard;A piece there stays|phole
+C Two plans|Attack the pawn, or occupy the square|backward
+T rooks on its file|Pile up on the half-open file|semi
+T stop its advance first|Control the square in front|blockade
+F unreachable means harmless|A weakness counts only if you can use it|phole
+Q A backward pawn stands?|Behind its neighbours and cannot advance|Ahead of all|On the last rank|Doubled
+Q A hole is?|A square no enemy pawn can cover|An empty file|A missing king|A lost pawn
+Q Attack a backward pawn with?|Rooks on its file|The king first|Pawn pushes elsewhere only|Nothing
+
+=== 11|M116|Passed Pawns: Push Them
+L Is any pawn free of enemy pawns?
+L Is it supported?
+L How many squares to go?
+C What a passed pawn is|No enemy pawn on its file or next to it can stop it|passpush
+C Why it is dangerous|It can become a queen, so pieces must stop it|promote
+C Push with support|An unsupported runner is a target|protected
+T count its remaining moves|And every check they have on the way|promote
+T support from behind|A rook belongs behind the passer|passpush
+F a blocked pawn is not yet a passer|First remove the blocker|stoppass
+Q A passed pawn has?|No enemy pawn that can stop it|No friendly pawn|Two files|A check
+Q The rook belongs?|Behind the passed pawn|In front always|On the first rank only|Away
+Q Push a passer when?|It is supported|Always at once|Never|Only with a queen
+
+=== 11|M117|Stopping Passers; Connected and Outside Passers
+L Where can I block their pawn?
+L Are two passers side by side?
+L Is one pawn far from the rest?
+C Stop the enemy passer early|Block it on the square in front|stoppass
+C Connected passers|Each guards the other's road|connected
+C Protected passer|A pawn defends it, so it lasts|protected
+C Outside passer|It pulls their king away from the other pawns|distant
+T use the knight as blockader|It blocks and still attacks|blockade
+F one rook cannot stop two|Trade or give material back in time|connected
+Q Connected passers are?|Passed pawns on neighbouring files|Doubled pawns|Pawns on one diagonal only|Blocked pawns
+Q An outside passer mainly?|Draws the enemy away|Wins at once|Guards your king|Does nothing
+Q Stop a passer?|In front of it|From behind it only|By ignoring it|With a pawn on another wing
+
+=== 11|M118|Pawn Majorities and the Minority Attack
+L Where do I have more pawns?
+L Which of them is the candidate?
+L Can my fewer pawns damage their more?
+C The majority|More pawns on a wing can make a passer|majority
+C The minority attack|Fewer pawns advance to leave theirs weak|minority
+C Or break in the centre|Choose between the wing and the middle|cbreak
+T push the candidate first|The pawn with no enemy on its file leads|majority
+T rooks behind the push|The files open there|semi
+F a frozen majority is a target|Blockaded pawns win nothing|doubled
+Q A majority is for?|Making a passed pawn|Hiding the king|Trading queens|Nothing
+Q The minority attack is played by?|The side with fewer pawns there|The side with more|Only Black|The king
+Q Push first?|The candidate pawn|Any pawn|The king's pawn always|None
+
+=== 11|M119|Pawn Chains
+L Which way does the chain point?
+L Where is its base?
+L Which bishop is locked in?
+C Read the direction|Play on the side your chain points to|chain
+C Attack the base|The last pawn has no pawn defending it|chainbase
+C The head is for king attacks|Hit it only when the file leads to the king|cbreak
+T break next to the chain|A pawn lever opens it|wbreak
+T knights like chains|They jump over the wall|closedcentre
+F your own chain can cage your bishop|Get it outside first|bad
+Q Attack a chain at its?|Base|Head always|Middle only|Nowhere
+Q A chain shows?|Where to play|Who moves|The clock|Nothing
+Q The base is?|The pawn no pawn defends|The most advanced one|The king|A rook
+
+=== 11|M120|Pawn Breaks
+L Which pawn move can challenge theirs?
+L How many pieces cover the break square?
+L Who profits from the open lines?
+C The break is the point of the structure|Name yours early|cbreak
+C Wing breaks|Open a file or diagonal on the side|wbreak
+C Count before you break|Attackers and defenders of the square|cbreak
+T prepare, then break|Rooks to the file first|open
+T answer a wing push in the centre|Do not copy them|countercentre
+F a break can help them|If their pieces use the lines, wait|wbreak
+Q A pawn break is?|A pawn move that challenges a pawn|A pawn that is lost|A castled king|A draw
+Q Before breaking?|Count attackers and defenders|Push at once|Trade queens always|Ask nothing
+Q Against a wing attack?|Break in the centre|Push the same wing|Resign|Move the king forward
+
+=== 11|M121|Open and Closed Centres
+L Are there central pawns?
+L Are they locked?
+L Which pieces does that favour?
+C Open centre|Pieces rule: files, diagonals, speed|opencentre
+C Closed centre|Play moves to the wings|closedcentre
+C Knights and bishops|Closed favours knights, open favours bishops|closedcentre
+T open centre: rooks to the files|Development and king safety first|open
+T closed centre: prepare a wing break|There is time to manoeuvre|wbreak
+F one break can change everything|Watch the lever that opens the position|cbreak
+Q A closed centre moves play to?|The wings|The back rank only|Nowhere|The clock
+Q In open positions?|Bishops and rooks gain|Knights always win|Pawns are all|Kings attack at once
+Q Locked pawns are?|Pawns facing each other that cannot move|Passed pawns|Doubled|Lost
+
+=== 11|M122|The Maroczy Bind
+L Are there pawns on c4 and e4?
+L Which breaks can the other side play?
+L Trade or keep pieces?
+C The bind|Pawns on c4 and e4 grip d5|maroczy
+C With the bind, keep pieces|Squeeze and do not hurry|maroczy
+C Against it, trade and break|Exchanges give room;Then ...b5 or ...d5|maroczy
+T use the space|More squares, faster pieces|more
+T watch the breaks|f4 or c5 for the binder|cbreak
+F the bind can be overextended|Pawns without support become targets|overreach
+Q The bind uses pawns on?|c4 and e4|a4 and h4|d5 and f5|b2 and g2
+Q Cramped against it?|Trade pieces|Keep all pieces|Do nothing|Push the king
+Q It mainly controls?|d5|a1|h8|The back rank
+
+=== 11|M123|The Stonewall
+L Are pawns on d, e and f in the wall?
+L Which square does it hold, which does it give?
+L Which bishop is stuck?
+C The wall|Pawns on d4, e3, f4 or the mirror;A grip on e5|stonewall
+C The hole behind|The square in front of the e-pawn is weak|stonewall
+C The bad bishop|One bishop stays behind its pawns: trade it|bad
+T knight to the strong square|Then the rook lift|outpost
+T attack on the wing|With the centre fixed|storm
+F solid is not passive|Without a break the wall just waits|closedcentre
+Q The Stonewall gives a strong square on?|e5 for White|a3|h1|b8
+Q Its weakness is?|A hole behind the wall|No pawns|An open king always|Nothing
+Q The problem piece is?|The bishop behind its pawns|The queen|A rook on an open file|The knight on e5
+
+=== 11|M124|Benoni Structures
+L Is there a d5 wedge against c5 and d6?
+L Who breaks in the centre, who on the wing?
+L Which squares does the wedge give?
+C The shape|A d5 pawn against c5 and d6;The board is split|benoni
+C The two plans|A central e-break against a queenside b-break|benoni
+C The wedge gives space|Pieces behind it move freely|benoni
+T use the break|Play your lever first|cbreak
+T knights to the squares beside the wedge|Outposts appear there|outpost
+F the wedge can become a target|Support it or it falls|overreach
+Q The Benoni wedge is?|A pawn on d5 against c5 and d6|A doubled h-pawn|A passed a-pawn|A castled king
+Q Plans here are?|Break on different sides|Trade all pawns|Draw at once|Only king moves
+Q A central wedge gives?|Space|A free piece|Mate|Nothing
+
+=== 11|M125|Caro-Kann and Slav Structures
+L Is there a pawn on c6 against d4?
+L Can ...c5 or ...e5 be played?
+L What happens to the d-pawn?
+C The shape|A pawn on c6 against a centre pawn on d4|caro
+C The freeing breaks|...c5 and ...e5 hit the centre|cbreak
+C The semi-open files|Each side gets one to use|semi
+T break when your pieces are ready|Count the squares first|caro
+T exchange and simplify if cramped|Trades give room|even
+F a solid shape still needs activity|Without a break it stays passive|less
+Q The Slav pawn stands on?|c6 for Black|a7|g6|h5
+Q The main break?|...c5 or ...e5|...h5|...a5 only|None
+Q Cramped side should?|Trade some pieces|Keep all|Push the king|Stop developing
+
+=== 11|M126|The French Structure
+L Is there a wall on d-e against e6-d5?
+L Where is the base?
+L Can the f-pawn break?
+C The wall|Pawns on d4 and e5 against d5 and e6|french
+C Attack the base|d4 for one side, e6 for the other|chainbase
+C The f-break|It hits the head of the wall|wbreak
+T the shut bishop|Trade it or free it|bad
+T play where the chain points|White on the kingside, Black on the queenside|french
+F releasing the tension early|It often helps the opponent|french
+Q The French wall is?|d4-e5 against e6-d5|a2-a3|g6-h6|Doubled c-pawns
+Q A typical break?|The f-pawn|The h-pawn only|No break exists|The king
+Q The problem piece for Black?|The light bishop|The queen|A rook|The king knight always
+
+=== 11|M127|Sicilian Structures
+L Has the c-pawn been traded for the d-pawn?
+L Is there a bishop on g7?
+L Which king is stormed?
+C The shape|The c-file is half-open for one side, the d-file for the other|sicilian
+C The points|The d5 square and the d6 pawn|sicilian
+C The Dragon|A g7 bishop on the long diagonal against a pawn storm|sicilian
+T opposite castling is a race|Count moves|oppcastle
+T use the half-open file|Rooks there early|semi
+F a storm without the centre fails|Check the central break first|countercentre
+Q The Sicilian trades?|The c-pawn for the d-pawn|Both rook pawns|The queens at once|Nothing
+Q The Dragon bishop sits on?|g7|a1|d8|e2
+Q Key square?|d5|a8|h1|b1
+
+=== 11|M128|Provocation: the Alekhine Idea
+L Which of their pawns went too far?
+L Does another pawn support it?
+L What did it leave behind?
+C Invite the advance|A far pawn needs support|overreach
+C Attack what it created|The pawn, not the king|overreach
+C The squares left behind|They are yours now|phole
+T develop while they push|Each pawn move is not development|addatk
+T a quiet safety move first|Then the tactic|guardmate
+F if they refuse, do not force it|Take the better structure instead|more
+Q Provocation means?|Inviting a pawn advance to attack it|Offering a draw|Trading queens|Resigning
+Q Attack what?|The advanced pawn and its squares|Only the king|Nothing|Your own pawns
+Q An overreached pawn is?|Far forward without support|On its first square|Behind all|Promoted
+
+=== 12|M129|Preparing the Attack
+L Is my centre safe?
+L Is there a weakness near their king?
+L Are my pieces pointed there?
+C Secure the centre first|A wing attack with a loose centre fails|closedcentre
+C Bring every piece|Add attackers before you strike|addatk
+C Open lines|Pawns make the roads for your pieces|wbreak
+T look for checks even when attacked|One may remove a defender|active
+T trade their most active defender|Or push it back|guard
+F open lines work both ways|Open only where you are stronger|countercentre
+Q Before a wing attack?|Make the centre safe|Trade all pieces|Move your king up|Nothing
+Q An attack needs?|More attackers than defenders|One piece|A pawn up|A clock lead
+Q Lines are opened by?|Pawns|The king only|Draw offers|Castling
+
+=== 12|M130|Focal Squares
+L Which squares next to their king can I hit twice?
+L Attackers against defenders?
+L Can my next move add an attacker?
+C What a focal square is|Two or more of your pieces attack it|focal
+C Count it every move|Three against two wins|focal3
+C Add, do not replace|Every move brings a new attacker|addatk
+T queen last|Send the cheaper piece first|focal
+T equal count: remove a defender|Trade or deflect it|guard
+F your own safety first|Check their checks and your loose pieces|guardmate
+Q A focal square is?|A square two of your pieces attack|The centre|Your king's square|A pawn
+Q Attackers must be?|More than defenders|Fewer|Equal|Zero
+Q Each attacking move should?|Add an attacker|Retreat|Trade|Wait
+
+=== 12|M131|Keep the Pieces On; the Queen Leads
+L Does this trade remove my attacker or their defender?
+L Where does my queen do most?
+L Is the king exposed enough?
+C Do not trade while attacking|Each trade takes an attacker|keepall
+C The two exceptions|Removing the key defender, or winning material|guard
+C The queen goes first and in front|Only when their king is exposed|qfirst
+T after the attack, regroup|Your pieces are scattered|qdefend
+T cash it when it stalls|Turn it into material or an ending|queenoff
+F an early queen without targets|She only gets chased|qfirst
+Q While attacking you avoid?|Trades|Checks|Threats|Open files
+Q One good trade?|The key defender|Any queen|Your best attacker|All rooks
+Q The queen leads when?|The king is exposed|Always at move one|Never|In pawn endings
+
+=== 12|M132|Sacrifices on g7, h7, f7 and h6
+L Which pawn has only the king to defend it?
+L How many attackers do I have nearby?
+L Where does the king run?
+C g7|It keeps the g-file shut|g7
+C h7|The weakest pawn after short castling|h7
+C f7|The soft square|f7
+C h6|A hook that opens lines|h6
+T check first after the sacrifice|A free move for them ends it|shield
+F count the pieces|Without enough attackers it is just material lost|h7
+Q After short castling the weakest is usually?|h7|a2|c1|d8
+Q f7 is soft because?|Only the king guards it at the start|It is empty|It is defended twice|It cannot be hit
+Q After sacrificing?|Keep making forcing moves|Wait quietly|Offer a draw|Trade attackers
+
+=== 12|M133|The Greek Gift
+L Is h7 guarded only by the king?
+L Can my knight and queen follow?
+L Do they have a defender on that diagonal?
+C The sacrifice|Bishop takes h7, king must answer|greek
+C The follow-up|Knight check, then the queen joins|h7
+C When it fails|Their pieces cover the squares you need|greek
+T name the helpers first|Knight, queen, sometimes a rook|addatk
+F never on hope|Calculate the king walking forward|hunt
+Q The Greek gift is?|A bishop sacrifice on h7 or h2|A queen trade|A pawn push|A castle
+Q Who follows the bishop?|Knight and queen|Only pawns|The king|Nobody
+Q If the king walks up?|You need squares covered|You win anyway|Draw|Resign
+
+=== 12|M134|Demolishing the Pawn Shield
+L Which pawns stand in front of their king?
+L Which piece can remove one?
+L What can enter after?
+C The pawns are the wall|When it falls the king is open|shield
+C Take with check|Then there is no time to repair|shield
+C Lines after the sacrifice|Heavy pieces come in|open
+T queen check, then the last piece|Take squares first|qfirst
+F a piece for one pawn is expensive|Have three attackers ready|addatk
+Q The pawn shield is?|The pawns in front of the king|A rook battery|A passed pawn|The queen
+Q Sacrifice with check is?|Safer|Illegal|Always bad|A draw
+Q After the wall falls?|Bring heavy pieces|Retreat|Trade queens|Stop
+
+=== 12|M135|The Diagonal of Death
+L Which diagonal leads to their king?
+L Can a second piece join it?
+L Is something blocking it?
+C The long look|A bishop or queen aimed down a diagonal|diag
+C f7 and f2|The diagonal points at them early|f7
+C Clear the blocker|A sacrifice can open the line|obstacle
+T rook to the third rank|It joins the diagonal attack|lift
+F the king in the centre|Do not start slow plans before castling|kingstep
+Q Diagonal pieces are?|Bishop and queen|Rook and knight|King and pawn|Two knights
+Q The classic target?|f7|a1|d4|b8
+Q A blocked diagonal?|Clear the blocker|Give up|Castle again|Trade your bishop
+
+=== 12|M136|Batteries at the King: the Gun
+L Which file leads to the king?
+L Can I put two or three heavy pieces on it?
+L Can they contest it?
+C The battery|Heavy pieces in a line support each other|gun
+C The gun|Two rooks in front, queen behind|battery
+C Open the file first|Then double on it|open
+T choose the weakest file|Where their pieces cannot gather|gun
+F if the file stays shut|The battery only stares|closedcentre
+Q In the classic gun the queen stands?|Behind the rooks|In front|On another file|On the seventh
+Q A battery needs?|A line with targets|Pawns in front|Knights|No king
+Q First?|Open the line|Trade rooks|Move the king|Push away
+
+=== 12|M137|The Pawn Storm
+L Where is their king?
+L Which of my pawns can reach it?
+L Can they hit back in the centre?
+C Pawns go first|They open files at the king|storm
+C A fixed target helps|A pushed pawn near the king is a hook|h6
+C The f-pawn|It takes squares and opens the f-file|storm
+T keep your king away from the storm|Castle on the other side|oppcastle
+F a storm weakens you too|Check the centre before you push|countercentre
+Q A pawn storm aims to?|Open lines to the king|Promote at once|Defend|Draw
+Q It is safest when?|The centre is closed|Your king is behind those pawns|The centre is wide open|Queens are gone
+Q The hook is?|A pawn near their king you can hit|A knight|A file|A clock
+
+=== 12|M138|Opposite-Side Castling
+L Whose attack arrives first?
+L How many moves to open a file?
+L Can I defend with one move?
+C It is a race|Count tempi, not material|oppcastle
+C Pawns forward, pieces behind|Use the pawns that do not shelter your king|storm
+C Open files quickly|A pawn given to open is often good|open
+T a defensive move must also gain time|Otherwise attack|prophy
+F a slow move loses the race|Do not collect side pawns|oppcastle
+Q Opposite castling means?|Both sides storm each other|A draw|No attack|Only endgames
+Q Count?|Moves to open a file|Captured pawns|The clock only|Squares on your side
+Q A quiet move is?|A tempo for them|Always good|Free|Required
+
+=== 12|M139|The King Hunt and the King as a Piece
+L Can each check drive the king forward?
+L Which squares does it have next?
+L With few pieces, is my king active?
+C The hunt|Drive the king toward your pieces|hunt
+C Keep it forcing|One quiet move and it escapes|hunt
+C The king attacks in the ending|Bring it forward|kingatk
+T fewest replies first|Pick the check that leaves least choice|onlyc
+F do not leave your own king open|Check their replies|active
+Q In a king hunt?|Keep checking or threatening|Stop to take pawns|Trade queens|Castle
+Q The king is active when?|Few pieces remain|At move five|Queens are everywhere|Never
+Q Best check?|Fewest replies|The longest|Any|The flashiest
+
+=== 12|M140|Queen Sacrifices and Clearing Obstacles
+L Is every reply forced?
+L What stands in the way of the mate?
+L What do I get back?
+C The queen sacrifice|Only with a calculated finish|qsac
+C Remove the obstacle|Material is spent to clear a square or line|obstacle
+C They may decline|Check the line where they do not take|piecesac
+T write down every reply|If one is free, stop|qsac
+F a gamble is not a sacrifice|The obstacles must really be removable|obstacle
+Q A queen sacrifice needs?|A forced finish|Courage only|A draw offer|Nothing
+Q Sacrifice to?|Remove what blocks the attack|Lose time|Please the crowd|Castle
+Q They decline: you must?|Have checked that too|Resign|Repeat|Stop
+
+=== 12|M141|Answer a Wing Attack in the Centre
+L Are they pushing on a wing?
+L Can my centre pawn move?
+L Which squares did their attack leave?
+C The central counter|A wing attack needs a quiet centre|countercentre
+C An attack is a loan|Pieces gone forward leave squares behind|active
+C Hit the storm pawns|Unsupported ones can be taken|overreach
+T count their attackers, your defenders|If it favours you, strike elsewhere|countercentre
+F a locked centre cannot counter|Then defend on the wing|closedcentre
+Q Best answer to a flank attack?|A central break|Copy the flank|Resign|Castle twice
+Q This fails when?|The centre is locked|The centre is open|You have rooks|Never
+Q An attack leaves?|Weak squares behind|Nothing|Extra pawns|A new queen
+
+=== 12|M142|Defending a Worse Position
+L What is their winning plan?
+L Which piece does it need?
+L Do I have counterplay?
+C Active defence|A passive wait loses slowly|active
+C Survive the check well|Pick the safest reply|hold
+C Stop the mate first|Then count again|guardmate
+T trade their attackers|Fewer pieces, less danger|even
+T make them work|Block passers and use your rooks|stoppass
+F do not give up early|Many worse positions are saved|hold
+Q First question when worse?|What is their plan?|How to resign|Where is the clock?|Which opening was it?
+Q Good defence is?|Active|Motionless|Random|Fast only
+Q Against attack trade?|Their attackers|Your defenders|Nothing|Pawns in front of your king
+
+=== 12|M143|The Back Rank and Luft
+L Can their king leave the back rank?
+L Can mine?
+L Who has heavy pieces left?
+C No luft, mate threat|Pawns and men box the king in|noluft
+C Make your own square|One pawn move at the right time|makeluft
+C The same motif for you|Look for their boxed king|noluft
+T choose the safe escape pawn|Not where their bishop looks|makeluft
+F luft in time only|Make it while rooks are still on|hold
+Q Luft means?|An escape square for the king|A pawn race|A queen trade|A fork
+Q It matters most with?|Rooks or queen on the board|Only pawns|Only knights|No pieces
+Q The mate happens on?|The back rank|The centre|The a-file|Move one
+
+=== 13|M144|What a Plan Is
+L What can each side attack?
+L How many pieces can reach it?
+L Which wing is mine?
+C A plan is a count|Name a target and a square;Count attackers and defenders|countwing
+C Play where you have more|More pieces or more space on that wing|countwing
+C The chain shows the wing|Your pawns point the way|chain
+T evaluate first|Material, activity, king safety, structure|smalledge
+T keep it short|Two or three moves at a time|cash
+F a plan in a sharp position|Calculate instead|keep
+Q A plan starts with?|A count of targets and pieces|A random push|A trade|The clock
+Q Play on the wing where?|You have more|You have less|Nothing happens|Your king is
+Q Plan length?|A few moves|The whole game fixed|One hundred moves|None
+
+=== 13|M145|No Plan? Improve the Worst Piece
+L Which is my worst piece?
+L Which square would it like?
+L What stops it getting there?
+C The worst piece|The one that does least|worst
+C Give it squares|Move it where it works|good
+C Keep doing it|Improving moves add up|smalledge
+T check tactics first|A forcing move comes before a slow one|loose
+T answer their real threat|Then improve|prophy
+F no random pawn moves|They cannot be undone|pushcost
+Q With no plan?|Improve the worst piece|Push any pawn|Trade everything|Offer a draw
+Q Before improving?|Check for tactics and threats|Castle again|Resign|Nothing
+Q The worst piece is?|The one that does least|The queen always|A pawn|The king always
+
+=== 13|M146|Small Advantages
+L What small thing is better for me?
+L How do I keep it?
+L Can I add another?
+C Accumulate|Many gains, none decisive alone|smalledge
+C Fix the target|A pawn that cannot move|blockade
+C Do not trade the edge away|Trade the pieces that help them|even
+T refuse the unclear line|Take the clear small gain|smalledge
+T two weaknesses finish it|Add a second target|twowings
+F do not rush|A passive opponent is already a gain|keep
+Q Small edges are?|Added up|Ignored|Always drawn|Traded at once
+Q With an edge avoid?|Unclear complications|Improving moves|Thinking|Safe trades
+Q A second target?|Helps convert|Is a mistake|Loses|Is illegal
+
+=== 13|M147|Turning One Advantage into Another
+L What is my advantage worth now?
+L Is there a better form?
+L Which trade changes it in my favour?
+C Activity into material|Better pieces win something|cash
+C Attack into an ending|Trade queens when the ending favours you|queenoff
+C Material into safety|Give a little back to end the danger|even
+T a passed pawn as the currency|It ties their pieces|passpush
+T majority into passer|Push on your wing|majority
+F translate only to a known destination|Check the ending first|oppend
+Q An advantage is?|Worth the form it takes|Permanent always|Useless|Only material
+Q Trade queens when?|The ending favours you|Always|Never|You are attacking well
+Q Before converting?|See the new position|Close your eyes|Trade all|Move fast
+
+=== 13|M148|Fix, Restrain, Remove, Collect
+L Which pawn or square is the target?
+L Can it move?
+L What defends it?
+C Fix|Stop the pawn with a pawn or piece|blockade
+C Restrain|Its freeing move must be bad|restrict
+C Remove the protector|Attack the guard first|guard
+C Collect|Take it when nothing holds it|loose
+T overprotect the key square|The square can be stronger than the pawn is weak|outpost
+F do not collect too early|A half-defended target escapes|backward
+Q The order is?|Fix, restrain, remove, collect|Collect first|Remove, collect, fix|Any
+Q Fix means?|Stop it from moving|Take it at once|Defend it|Promote it
+Q Before taking?|Remove the defenders|Trade your attackers|Castle|Nothing
+
+=== 13|M149|Model Plans: the Bind
+L Which squares can I grip?
+L Which of their breaks must I stop?
+L Which piece keeps the grip?
+C Set the bind|Pawns that take their squares|maroczy
+C Keep it|Trade only what helps you|restrict
+C From bind to attack|Then move the pieces toward the king|addatk
+T break their bind early|Before they settle|cbreak
+T rooks on the files you control|The bind decides which|open
+F an overstretched bind|It becomes a set of targets|overreach
+Q A bind aims to?|Take away their breaks and squares|Win at once|Trade all|Open the centre
+Q Against a bind?|Break early|Wait forever|Trade no piece|Push the king
+Q After the bind?|Turn it into an attack|Give up space|Stop|Resign
+
+=== 13|M150|Model Plans: Count, Do Not Feel
+L Which two pawns against one?
+L Which pawn is furthest from their king?
+L Who reaches the seventh?
+C Two against one makes a passer|Push the wing where you are more|majority
+C The far pawn runs|Their king cannot cross in time|distant
+C Rook behind it|Each push gains time|passpush
+C The open king|One defender fewer on the seventh rank|seventh
+T choose captures by what they can occupy|A square given to a knight stays|outpost
+T spend a pawn to get in|If the rook reaches the seventh|psac
+F a rook for a knight needs an exposed king|Otherwise it is just material|exsac
+Q Two pawns against one can make?|A passed pawn|A new king|A stalemate only|Nothing
+Q The rook stands?|Behind the passer|In front|On another wing|At home
+Q Judge a plan by?|Counting|Feeling|Speed|Luck

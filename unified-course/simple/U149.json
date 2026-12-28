@@ -1,0 +1,99 @@
+{
+  "id": "U149",
+  "secs": [
+    {"h": "The seventh rank: where the rook is going", "pts": [
+      {"n": 1, "x": "The rook's goal is his seventh rank (your second rank if you are Black). The open file is only the road there.", "sub": [
+        "A rook on the seventh does two jobs in one move: it attacks the pawns on their base rank and cuts his king off on the eighth.",
+        "You develop pieces to attack something and win it. His pawns are almost always still on the seventh, because they never left. One rook hits several at once; they need guarding, so something falls.",
+        "His king usually lives on the back rank too, so the rook cuts it off and sometimes sets up a back-rank mate.",
+        "The pawns are the profit, not the point. The rook is strong even with no pawns there: the rank itself is the weapon."
+      ]},
+      {"n": 2, "x": "Two rooks on the seventh (\"pigs on the seventh\") is the \"absolute\" version.", "sub": [
+        "Every pawn on the rank is attacked at once, the king is locked on the eighth, and mating patterns come free.",
+        "With his king on the eighth and your rook on the seventh, a mate is usually one move away. Look for the second rook or a queen check before you eat pawns.",
+        "The standard winning pair is a rook on the seventh plus a rook on an open file: one eats, the other supports.",
+        "Anchor one rook on the seventh, then bring the second to the same rank (Re7 and Rd7-type doubling). Doubled rooks on the rank are what win the pawns.",
+        "Two rooks on the seventh win by force: the first takes the rank, the second protects it, and the pawns fall one by one.",
+        "One rook on the seventh already wins tempo when its targets are defended: the defenders are tied to the pawns and cannot attack."
+      ]},
+      {"n": 3, "x": "How you get there:", "sub": [
+        "An open file, a pawn trade that opens the rank, a sacrifice on the seventh (Rxb7 style), or an invasion while his pieces still guard the eighth.",
+        "A rook very rarely reaches the seventh by a detour. You take an open file, win it, then get in; that is why the other rook rules exist.",
+        "The file is worthless without an entry square: count c7, d7, e8 before you double.",
+        "Do not stop at \"I am on an open file, I am fine\". An open file with no way in is worth very little.",
+        "Before every rook move, ask which rank and which file. The seventh rank beats a beautiful but closed file."
+      ]},
+      {"n": 4, "x": "When he invades your second rank:", "sub": [
+        "Challenge the rook with your own on the same rank, guard the entry squares, or trade rooks before his second one arrives.",
+        "Do not leave both rooks guarding the back rank with nothing else to do.",
+        "Do not chase the rook with pawns. Block the rank, defend the pawns with pieces, and trade the intruder."
+      ]},
+      {"n": 5, "x": "Limits of the seventh rank:", "sub": [
+        "A rook on the seventh with nothing to attack and no support can be trapped by a bishop or a king. The seventh is a good square, not a safe one.",
+        "In the endgame the seventh is where the rook belongs: behind his pawns, in front of yours. But a rook behind the pawns (either side's) can be worth more. With a passed pawn on the board, that rule comes first.",
+        "Sometimes the right rank is the sixth: if the position is shifted a rank forward, the seventh is covered and the sixth holds the targets.",
+        "If the seventh is guarded and the rook would just be exchanged or trapped, it is not an invasion, it is a trade."
+      ]}
+    ]},
+    {"h": "Rook technique: file, seventh rank, passed pawn", "pts": [
+      {"n": 6, "x": "A rook works on an open file or on a rank the enemy has left. In the corner it is a spectator, and a spectator is a lost piece.", "sub": [
+        "The seventh rank is the main target: the rook cuts the king off and attacks the pawns still on their starting squares, at the base of the chain.",
+        "A rook belongs behind a passed pawn, yours or his. In front, it blocks the pawn it should support.",
+        "A rook is a long-range piece: it never needs to stand next to his king to attack it.",
+        "A rook on the same file as his queen makes her move again, for free.",
+        "The file that let you in once will let you in again, so keep it."
+      ]},
+      {"n": 7, "x": "How to bring the rooks in:", "steps": [
+        "Find the file with no pawn on it. If there is none, open one with a pawn break near his king.",
+        "Put the first rook on that file and the second rook on the same file.",
+        "Trade the piece that defends the entry square, not the rook.",
+        "Take the seventh rank with one rook.",
+        "Bring the second rook to the seventh, or to the file of his king.",
+        "Before the last rook leaves the corner, give your king a square on the second or third rank."
+      ]},
+      {"n": 8, "x": "Watch your own back rank. The rook that opens the door is the rook that loses to a back-rank mate.", "sub": [
+        "Look at his checks before you send the rook in: one check on the back rank costs the game.",
+        "If his king is on the eighth with no luft, take the seventh before you touch a pawn.",
+        "If he offers a rook trade on the seventh, take back with a pawn if that pawn then joins the attack.",
+        "If your rook has no file and no rank, improve another piece. An idle rook on a closed file is not a plan.",
+        "Limit: the seventh is not worth a pawn if his rooks then reach your second rank, and not worth a move if a check comes first.",
+        "Getting in is pointless against a king with luft and a rook on the file: he gives up the pawn and doubles on the open file himself. Look at his counter entry before you take his pawn."
+      ]}
+    ]},
+    {"h": "Reaching the seventh with checks", "pts": [
+      {"n": 9, "x": "A rook on the seventh attacks pawns from behind, so it is worth three checks to get there without losing a move.", "sub": [
+        "The checks are the transport: in one game 39.Rf3+, 40.Bf7+, 41.Ba2+, 42.Bf7+ and 43.Be6+ all led to 44.Rf7, with Black's king still on e8.",
+        "Work out the check sequence first. If three checks put the rook on the seventh, the manoeuvre is free.",
+        "The first pawn falls at once: Rxg7 comes before the rook has any help. A pawn on g7 cannot be defended once a rook is on the seventh, so take it before improving anything else.",
+        "The rook stays on the rank: Rh7, Rf7, Rh7 repeat, so the black king cannot leave e8 while the h-pawn comes.",
+        "The other rook goes behind the passed pawn: Rb6, Rd8 and Rb8 do this on the queenside while White's king walks to d5. Keep your rook behind his passed pawn, not in front.",
+        "The king follows the rook. A rook on the seventh only wins pawns; the king turns extra pawns into a queen."
+      ]},
+      {"n": 10, "x": "Defending, and the limit:", "sub": [
+        "Against a rook on the seventh, put your king on the eighth rank in front of the checks, and accept losing one pawn on the wing.",
+        "Limit: the seventh is empty ground when his king can reach it. With the king on g7 and no pawn to take on the rank, the rook has no target and must come back. So drive the king to the eighth rank first."
+      ]}
+    ]},
+    {"h": "From the c-file to the second rank", "pts": [
+      {"n": 11, "x": "The Grunfeld plan: hit the centre with ...c5 and ...e5, and take a weak pawn when the pieces get active.", "sub": [
+        "Open the c-file with ...cxd4 and put a knight on c4: 14...cxd4 15.cxd4 Nc4 puts the knight on the c-file.",
+        "A bishop on d5 avoids the lines where he takes and then takes on g7.",
+        "A piece on the c-file is a pivot: every queen move that hits it gains a tempo.",
+        "Drive his queen: 20...Bf8, 21...a6 and 22...e4 each hit the queen.",
+        "Take the bishop on a3 with tempo when you can: 23...Qc2 and 24...Bxa3."
+      ]},
+      {"n": 12, "x": "Files lead to ranks: a rook on b8 turns the file into the second rank.", "sub": [
+        "Check every check, even ones that look wrong, before the quiet move: the mate comes from the back rank.",
+        "The last move of the plan is often the smallest: 26...Rab8 is not a check, and it wins.",
+        "Use it when the c-file is half open and his queen stands on it; when his king has no escape square on the back rank; when his rook alone guards the second rank.",
+        "Limit: getting in fails when his king has air and he can trade the rooks. Without a second file or a loose piece, a queen on c2 is only a queen on c2."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U149.p1": [["rook on seventh attacks pawns on base rank and cuts king on eighth; two jobs one move", 1], ["destination is his seventh (second for Black); open file only road", 1], ["purpose of developing is to win something; pawns still on seventh; one rook hits several, something falls", 1], ["king on back rank cut off, sometimes back-rank mate", 1], ["pawns profit not point; rank itself the weapon", 1], ["two rooks = pigs on the seventh, absolute: all pawns attacked, king imprisoned, mate motifs free", 2], ["how to get there: open file, pawn trade opens rank, sac Rxb7, invasion while guarding eighth", 3], ["rarely by detour: take file, win it, penetrate; why other rook rules exist", 3], ["how to stop: challenge on rank, guard entry squares, trade before second arrives, not both rooks passive on back rank", 4], ["endgame: seventh, behind his pawns, in front of yours", 5], ["file worthless without entry square: count c7, d7, e8 before doubling", 3], ["ask which rank and file; seventh beats closed file", 3], ["rook on seventh + rook on open file standard pair; one eats one supports", 2], ["anchor one rook, bring second to rank, Re7/Rd7 doubling wins pawns", 2], ["not \"open file, I am fine\"; no penetration worth little", 3], ["invaded: no pawn chase; block rank, defend with pieces, trade intruder", 4], ["king imprisoned: mates one move away; look for second rook or queen check before eating", 2], ["limit: unsupported rook trapped by bishop or king; good not safe", 5], ["limit: endgame rook behind pawns may be worth more", 5], ["sometimes sixth rank when position shifted", 5], ["guarded seventh: trade not invasion", 5], ["passed pawn comes first", 5]],
+    "U149.p2": [["rook works on open file or rank enemy left; corner spectator lost piece", 6], ["seventh main target: cuts king, attacks pawns at base on starting squares", 6], ["two rooks on seventh win by force; second protects first; pawns fall", 2], ["one rook on seventh wins tempo when targets defended; defenders tied", 2], ["rook behind passed pawn, yours or his; in front blocks", 6], ["before last rook leaves back rank look at own first rank; back-rank mate", 8], ["procedure: file with no pawn or open one with break near king", 7], ["both rooks same file", 7], ["trade piece defending entry square, not rook", 7], ["take seventh with one rook", 7], ["second rook to seventh or king's file", 7], ["king square on second/third rank before last rook leaves corner", 7], ["long-range piece, need not stand next to king", 6], ["rook on queen's file makes her move again", 6], ["file let you in once will again; keep it", 6], ["look at his checks before sending rook; one back-rank check costs game", 8], ["king on eighth no luft: seventh before pawn", 8], ["rook trade on seventh: take with pawn if pawn joins attack", 8], ["no file no rank: improve another piece; idle rook not a plan", 8], ["limit: not worth a pawn if his rooks reach your second; not a move if check first", 8], ["entry pointless vs king with luft and rook on file; defender doubles; look at counter entry", 8]],
+    "U149.p3": [["seventh attacks from behind; worth three checks", 9], ["checks transport 39.Rf3+ .. 43.Be6+ to 44.Rf7, king e8", 9], ["calculate check sequence first; free", 9], ["first pawn at once: Rxg7 before help; g7 indefensible; take before improving", 9], ["rook stays: Rh7 Rf7 Rh7, king cannot leave e8, h-pawn comes", 9], ["other rook behind passed pawn: Rb6 Rd8 Rb8, king to d5; behind not in front", 9], ["king follows rook; king turns pawns into queen", 9], ["defence: king on eighth in front of checks, lose one pawn", 10], ["limit: king reaches seventh; Kg7 no target, rook comes back; drive king to eighth first", 10]],
+    "U149.p4": [["Grunfeld plan ...c5 ...e5, take weak pawn when active", 11], ["14...cxd4 15.cxd4 Nc4", 11], ["bishop on d5 avoids lines taking on g7", 11], ["piece on c-file pivot; queen moves gain tempo", 11], ["20...Bf8 21...a6 22...e4 hit queen", 11], ["23...Qc2 24...Bxa3 with tempo", 11], ["check the checks, mate from back rank", 12], ["rook on b8 turns file into second rank", 12], ["26...Rab8 quiet winner", 12], ["use: c-file half open with queen; no escape square; rook only defender of second rank", 12], ["limit: king has air and rook trade; no second file or loose piece, Qc2 only a queen", 12]]
+  }
+}

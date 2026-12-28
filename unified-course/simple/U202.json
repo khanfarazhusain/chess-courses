@@ -1,0 +1,147 @@
+{
+ "id": "U202",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The battle for one square: the French advance",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "White plays the French advance and overprotects e5; the pawn is weak but the **square** is strong, so name the square the opponent's plan depends on and attack the pawn that guards it.",
+      "Black's answer...Bc5 hits the a3 pawn and the d4 pawn at once; 5...cxd4 and 6...Bc5 put the bishop on the a7-g1 diagonal.",
+      "...f6 is the plan: it attacks the **head of the chain**; castling was possible but...f6 is more testing,...f6 attacks e5, and...fxe5 gives Black the h-file."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "When White takes on f6, the doubled pawns give Black the h-file and the g5-g4 lever.",
+      "...e5 wins the battle: take the square the whole game was about with a pawn when the guards are gone; the crushing move.",
+      "...d3 opens the dark bishop (open your bad bishop's diagonal with a pawn) and doubles White's pawns; the bishop then takes d2.",
+      "The plan ends with pieces, not pawns: take the piece that defended the square;...Bxd2 wins material because the rook is tied to the pawn."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Use it when his whole plan rests on one pawn or one square, when you can attack that pawn with a pawn, and when your bad bishop needs a diagonal opened by a pawn.",
+      "Limit: the battle for one square can be lost by winning it too early; if the pawn on e5 can be taken and your king is still in the centre, the open files help him and the square is not worth the pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Pressure on b6 and c7",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The dark bishops are traded early and Black's pawns stand on light squares, so the dark squares b6 and c7 are the targets; trade the bishop that covers the colour you want.",
+      "12.Rac1 hits c7 and b6 at once, so put your rook on the file that hits two pawns.",
+      "14.Qe2 probes the a6 pawn, and 15.Bf5 forces Black to weaken b6 with...g6; make him weaken the pawn with a bishop move.",
+      "16.Bh3 keeps pressure on b6 through the d7 pawn; it is the logical follow-up."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "19.Qb3 ties Black down; every white piece works on the same two squares, aiming queen and knight at the same pawn ties the black pieces to defence.",
+      "20.Ne5 and 23.Nxb6 win the pawn, after 22.dxe5; a pawn sacrifice on b5 also wins the exchange.",
+      "24.e6 deflects the rook, and 25.Nxa8 wins the exchange; the tactics come from the same squares, so break with a pawn when the defenders are tied down."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Use it when the dark bishops are gone and his pawns are on light squares, when one pawn needs two defenders, and when your rook can hit two pawns on one file.",
+      "Limit: pressure on one pawn is a plan only while the pawn cannot move; if he plays...b5 or...c5 and the pawns leave the squares, the pieces have nothing to aim at and the campaign must start again on another file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Pressing d5, accepting the isolated pawn",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "4.c4 and 5.Nc3 press d5 before any pawn break: press the central pawn with pawn and knight before you break.",
+      "6...dxc4 and 7.d5 win space and force 7...Ne5.",
+      "8...Nd3+ is an inaccuracy; 8...h6 was better, and 9.Bxd3 recaptures with the bishop and keeps the structure.",
+      "Accept the **isolated pawn** if it gives you the open file; leave his weak pawn on the board, since it blocks his bishop.",
+      "10.Nf3 leaves the pawn on d3 alone, and 10...g6 is a second concession; 10...h6 was better again."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "12...Qb6 was the big mistake; 12...Be7 would have held: 12...Be7 held, 12...Qb6 lost.",
+      "13.Rfe1+ keeps the king on d8: check his king with the rook before he can castle.",
+      "14.Qh4 15.Qh5 16.Qxf7 17.Qxh7 take the pawns, free once the king is on d8.",
+      "25.Rf1 prepares 26.f3 support; fix your own pawns only when the rook needs the file, and the rook endgame after 40.Kxd3 is won.",
+      "Use it when one central square is weak and you can add attackers, when his king cannot castle out of the centre, and when your leftover pawn still blocks his bishop."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: pressure on one square needs a target that cannot move; if he can play c5 or exchange the pawn, your pieces have nothing to press and the isolated pawn on d3 becomes your weakness."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Letting him have the big centre",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "7...cxb4 8.Nb5 and 9.axb4 give White the queenside; White can choose between 11.Bf4 and 11.exf6.",
+      "11.exf6 gxf6 leaves Black a mobile but fragile centre; 11.exf6 is plan B and is preferred to 11.Bf4.",
+      "Ask what his **big centre** is worth if it can be pushed: keep the tension, let his pawns come to you, and take on f6 to open the diagonal to his king.",
+      "12.Bd3 13.O-O and 14.Bh6 put the bishops on the long diagonal, and 14...Rf7 is forced because 14.Bh6 ties the rook to f7."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "15...e5 is the freeing break, and 16.dxe5 17.Nxe5 18.Nxc7 win the bishop on c7; punish the freeing break with a knight on the seventh.",
+      "19.Qg5+ 20.Qh5 and 21.Rae1 keep the initiative while his pieces stand on f7 and e6.",
+      "25.cxd5 exd3 and 26.Bb2+ open the long diagonal for the queen.",
+      "29.Rxg6+ starts the king hunt, and 34.Rc1+ threatens 35.Qc7 mate; trade into an ending only after the king hunt has run out."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use it when his centre is big but cannot move safely, when his king stands behind that centre, and when his rooks are tied to defending one pawn.",
+      "Limit: letting him have the centre is bad if he can hold it; if his pawns on d5 and e5 are safe with pieces behind them, the centre blocks your attack instead of giving you a road to his king."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "The lecture calls this the logical follow-up. 19.Qb3 ties Black down",
+   4
+  ],
+  [
+   "the lecture says 12...Be7 would have held (12...Be7 held",
+   8
+  ]
+ ]
+}

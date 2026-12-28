@@ -1,0 +1,133 @@
+{
+ "id": "U230",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Rules are shortcuts: the order of priority",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Rules are shortcuts, not laws**, and they have an order: tactics first; then king safety and his attack map; then the clock; then the initiative; then the endgame verdict; only then static principles.",
+      "**Tactics override everything:** mate in two or a hanging piece ends discussion about development, structure and space.",
+      "**King safety overrides material preferences:** a pawn or exchange given for the attack is the rule working, not breaking."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "When two principles pull opposite ways, score them on this order, not on which one you learned first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The exceptions and collisions",
+   "pts": [
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Twelve real exceptions:** bishop before knight when it pins.",
+      "Same piece twice when it is attacked.",
+      "Queen out early when it takes something free.",
+      "Castling later when the queens are off.",
+      "Pawn push in front of your king for **luft**."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Doubled pawns for a file or the bishop pair.",
+      "No trade into a drawn ending.",
+      "Rook not behind the passer in the **Vancura** and **Philidor** defences.",
+      "No prophylaxis when your own threat is faster.",
+      "No worst-piece move when a break must be played now."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "No deep calculation in time trouble.",
+      "Not the objectively best move when two moves are equal and one asks harder questions.",
+      "Exception list is a checklist, not a licence: each line has a condition, and only the condition lets you break the rule.",
+      "Write the exception next to the rule when you learn it; a rule whose exception you cannot state is a rule you will misapply.",
+      "**Collisions that actually happen:** develop against win material."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Castle against keep king in centre.",
+      "Trade when ahead against avoid the drawn ending.",
+      "Structure against activity.",
+      "Prophylaxis against your own attack.",
+      "Worst piece against the urgent break."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Pawn shield against luft.",
+      "Rook behind passer against the Vancura.",
+      "Deep search against the clock.",
+      "**Phase-5 breaks needing a line:** early g4/h4 storm against a fianchettoed king.",
+      "Rook development delayed to keep the tension."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Both are rule-breaking for a concrete reason, not a style."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Mode, choice and rating gate",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Match the mode to the score:** clearly better — convert, strip his counterplay, no adventures.",
+      "Slightly better: fix one weakness, open a second.",
+      "Equal: create imbalance and ask questions.",
+      "Slightly worse: active defence, trade his best attacker.",
+      "Clearly worse: fortress or chaos."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "When two moves are equal, choose the one that asks more: keep queens and knights on, keep tension, pose threat on both wings; do not liquidate into a dead draw by reflex.",
+      "In a sharp position, one candidate should be the quiet move — it is the one the rules are usually about.",
+      "**Do not break a rule by feeling:** early on follow rules; later break only with a concrete line or concrete compensation you can name.",
+      "**Elo gate:** 400–1200 follow strictly.",
+      "1200–1800 break one only with a two-to-four-ply tactical win."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "1800–2400 with concrete dynamic or static compensation.",
+      "2400–3000 may bend the objective move inside −0.2 to +0.3 for practical value.",
+      "**Limit:** two rules can both be right and the position still be decided by a third thing — his clock, his nerves, the score you need.",
+      "The priority stack orders the chess; it does not order the tournament.",
+      "Quoting exceptions before you can follow the rules is just vocabulary for blundering."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

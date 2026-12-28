@@ -1,0 +1,28 @@
+{
+  "id": "U005",
+  "secs": [
+    {"h": "Promotion", "pts": [
+      {"n": 1, "x": "The rule: a pawn that reaches the 8th rank (by a push or a capture) must at once become a queen, rook, bishop or knight of its colour.", "sub": [
+        "It is not optional and cannot be delayed.",
+        "Never a pawn (pawns do not go back) and never a second king.",
+        "Eight pawns can make eight queens, plus the first queen: nine in all (or ten rooks, ten bishops or ten knights)."
+      ]},
+      {"n": 2, "x": "Which piece to choose:", "sub": [
+        "Almost always a queen, 99.9% of the time. The piece values explain it: 9 beats 5, 3 and 3, and nothing else does so much work alone.",
+        "The other 0.1%: a knight, when the new knight gives a check and fork that a queen cannot; a rook or a bishop, when a queen would stalemate the bare king.",
+        "Habit is the queen; an exception needs a reason you can say out loud. Before you promote, look at the new piece's job: a queen that stalemates is worth less than a rook that wins."
+      ]},
+      {"n": 3, "x": "No spare queen in the set? A captured rook turned upside down is the new queen for the rest of the game.", "sub": [
+        "Older sets are like this; newer ones often include an extra queen.",
+        "On a real board, agree before the game what an upside-down rook means, so it never turns into an argument."
+      ]},
+      {"n": 4, "x": "Promotion is an endgame event.", "sub": [
+        "On the way up a pawn is usually blocked, exchanged or won. So judge pawns by their distance from the far rank, not by how many there are.",
+        "A pawn one square from promoting ties enemy pieces down even when it cannot move: the threat is the asset."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U005.p1": [["reaching 8th rank by push or capture must at once be replaced by Q R B N of its colour; not optional, not delayed", 1], ["never a pawn, never a second king", 1], ["almost always queen 99.9%; bank 9 beats 5, 3, 3; nothing else does so much alone", 2], ["0.1%: knight checks and forks what queen cannot; rook/bishop when queen stalemates", 2], ["habit queen; exception needs a reason said out loud; look at new piece's job; stalemating queen worth less than winning rook", 2], ["eight pawns -> eight queens + original = nine (or ten R/B/N)", 1], ["no spare queen: upside-down rook is the queen; older sets, newer include extra; agree before the game", 3], ["endgame event; pawn usually blocked, exchanged or won; judge by distance from far rank, not number", 4], ["pawn one square from promoting ties pieces down even when it cannot move; threat is the asset", 4], ["references P10, G33, P9; limit: no contradiction of notes id", "ref"]]
+  }
+}

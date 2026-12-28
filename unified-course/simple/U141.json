@@ -1,0 +1,195 @@
+{
+ "id": "U141",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Knights off the edge",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Keep knights off the edge of the board and, above all, out of the corners.",
+      "From f3, c3, e3 or d3 a knight controls eight squares; on the edge it controls four; in the corner two.",
+      "A knight on g1 controls only three, so Ng3 is an \"improvement\" to four and still bad.",
+      "The more squares a piece can go to, the more chances it has to pick a good one; strong engines use this to judge piece activity.",
+      "Opening with...Nf6...Nh5, as in the Norwegian Rat idea, is a deliberate exception by a world champion, not a model to copy."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Natural posts: White Nf3 + Nc3 (or Nd2 supporting e4) against Black Nf6 + Nc6, both knights on eight squares.",
+      "Before you place a knight, mentally count its squares: four or fewer means you have probably chosen the wrong square.",
+      "Limit: a rim square with a concrete purpose is fine — a knight blockading a passed pawn on a5/a6/b5, stopping a promotion, or needed for a specific check, fork or defence.",
+      "The rule is against voluntary restriction, not against every rim square."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A knight passing through the rim on its way to a good square, e.g. via d2 to c4 or b3, is not the same as a knight parked there."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A knight on c4",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A knight on c4 attacks b2, a3 and d2.",
+      "In a closed position where the b2 pawn is defended only by the a2 pawn, it is a target, not a piece.",
+      "The route takes four moves (...Na5,...Nc6,...Ne5, only then...Nc4), so the knight cannot be hurried to the square and it is not a plan in itself.",
+      "The square cannot be covered: only b3, a3 or a queen move drives the knight away, and each either weakens a pawn or costs a tempo."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The pawn is taken when the defender has no recapture: here the c1 rook cannot reach b2 and the b1 bishop defends it only as a pawn.",
+      "The knight comes back to c4 a second time after being dislodged: a piece that owns a square returns to it on the next opportunity.",
+      "The same knight ends the game from d1, where it checks the king on f2 and attacks the rook on b2 in one move.",
+      "Look for the check that also attacks a loose rook: the king is the tempo."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Steer a knight toward c4 when the b2 pawn is defended by the a2 pawn only, and count the moves it costs before starting.",
+      "Support it there with a pawn on b5 or a bishop on a6, so the b3 push does not simply win it.",
+      "Against the knight on c4 play b3 at once if the a2 pawn can be defended; do not wait for the d2 square to become useful to him.",
+      "Limit: c4 is worth nothing when the b2 pawn is defended by the rook on b1 and the bishop still covers c4 from b3."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Then the knight is a target on the edge and has to spend two moves coming back."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Five model games",
+   "pts": [
+    {
+     "n": 8,
+     "x": "Game 141: in one game, Black gave a pawn for the centre and put a knight on d3: the octopus.",
+     "sub": [
+      "8.Nb5 d6 9.c4 Nf6 10.N1c3 a6 11.Na3 d5: Black gives a pawn for central control.",
+      "12.cxd5 exd5 13.exd5 Nb4 14.Be2 Bc5: Black targets d5 and prepares Nd3.",
+      "15.0-0 0-0 16.Bf3 Bf5 was routine. 16.Bf3 kept the bishop on the diagonal, but 16.Be3 fought for the centre.",
+      "17...Nd3 and 18...b5 gave Black a knight on d3: an octopus that touches every square.",
+      "25...b4 26.Na4 Bd6 27.Bg3 Rc8 28.b3 g5 kept the pressure and the extra pawns.",
+      "39...Qa7+ 40.Kh1 Bxg2+ 41.Kxg2 Nd4+ won the queen and the game."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Lessons from the octopus game:",
+     "sub": [
+      "Give a pawn for the central squares, and put a knight on d3 where it touches everything.",
+      "Keep the rooks on the files that matter. Do not take the pawn on d5 if it frees the bishop. Cover the back rank.",
+      "Win the queen with a discovered check. Tips: Nd3 is the octopus; b5 and b4 fixed the wing; Be3 fought for the centre; Nd4+ won the queen.",
+      "Use it when you are offered d5 (think about the knight on d3), your knight can reach d3 (play it), you are a pawn down (take the centre), or the enemy king is on g1 (use the bishop on g2).",
+      "Key rules: central control can be worth a pawn; a knight on d3 touches every part of the board; routine development can miss the point of the position; a discovered check can win the queen.",
+      "Limit: 16.Be3 was found later and gives White a small edge, so the gambit is not sound with best play. Black won here because White castled and kept the extra pawn."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "Game 92: in one game, White built a Stonewall and won on a pin.",
+     "sub": [
+      "11.Rc1 and 12.a4 are positional moves: they stop 12...c5 and keep the structure.",
+      "14.Rfd1 and 15.Ne5 are the plan. The knight leaves f3 only when the trade helps; 15.Ne5 keeps the d4 and e3 pawns intact.",
+      "16...h6 17.Bh4 Nxe5 18.dxe5 opens the d-file and gives White the d6 square for a rook.",
+      "18.Bxe7 Rxe7 19.f4 and 20.Bb1 set up the Stonewall with the bishop on b1, outside the pawn chain.",
+      "21.Qc2 threatens mate on h7, so 21...g6 is forced and weakens the dark squares.",
+      "23.Rd4, 24.Rd6 and 25.h4 give White a firm grip.",
+      "29.Nxe6 wins on the pin: 29...Nxe6 30.Rxe6 31.Qd7+ 32.Qxe6. It works because the rook on e6 cannot be taken."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Lessons from the Stonewall game:",
+     "sub": [
+      "Do not push the pawns that hold your structure together.",
+      "Move the knight only to the square where the trade helps you. Keep the bishop outside the pawn chain.",
+      "Take the file that leads to his weakest pawn. Win the pinned piece when the defender has gone.",
+      "Use it when a pawn push would leave holes you cannot fill, his knight on f6 can be traded for your knight, or his king has a soft square on h7.",
+      "Limit: the quiet plan is slow. If he can open the centre while your knight still stands on f3, the pawns on d4 and e3 become targets and the bishop on b1 has no diagonal to use."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "Game 116: in one game, Black used the d4 square and made an outside passed pawn.",
+     "sub": [
+      "5.Nge2, 6.d3 and 8.Be3 keep the centre closed and give Black the foothold on d4.",
+      "8...Nd4 9.Qd2 d5 opens the centre before White is ready. It works because the knight on d4 holds the centre.",
+      "10.Nf4 dxe4 11.dxe4 gives Black the diagonal for the bishop on a6.",
+      "13...b6, 14...Ba6 and 16...Nxe2 take the knight and put the bishop on the long diagonal. 14...Ba6 aims at e2 and b2.",
+      "19...Bxb2, 20...Rd1+ and 21...Rxf1+ win a pawn and the exchange. 19...Bxb2 wins a pawn because d1 is loose.",
+      "24...Qe5, 25...Nxe5 and 26...f6 keep the extra pawn.",
+      "33...b5, 36...a5 and 37...Kb3 make the outside passed pawn, and White resigned."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "Lessons from the d4 game:",
+     "sub": [
+      "Keep a knight on d4 before anything else. Open the centre with d5 when his pieces are passive.",
+      "Trade the knight that guards his dark squares. Put the bishop on the diagonal to his king.",
+      "Take the b2 pawn when the back rank is loose.",
+      "Use it when his centre is closed and your knight has d4, his back rank has one defender, or you can make a passer on the a-file.",
+      "Limit: a knight on d4 needs support. If he can play e5 or c5 and take it, the outpost is gone, and your bishop on g7 has no diagonal."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Game 119: in one gambit game, White gave the exchange and hunted the king.",
+     "sub": [
+      "2.e4 fxe4 3.Ng5 Nf6 4.d3 e5 open the game and put the knight on g5.",
+      "5.dxe4 Bc5 6.Bc4 Qe7 and 7...Bxf2+ give the king a walk. 5...Bc5 was inaccurate (5...h6 was better); 6...Qe7 and 7...Bxf2+ take a huge risk.",
+      "9.Kg3 Qxc4 10.Rf1 O-O leave the white king in the open.",
+      "11.Rxf6 gxf6 12.Qh5 Rf7 13.Nxf7 Qxf7 give up the exchange for the attack: 11.Rxf6 is the sacrifice, and the pieces then go to the king.",
+      "14.Qg4+ Kh8 15.Nd5 Na6 16.Qh4 and 17.Bh6 bring the pieces to the king.",
+      "18.Qxf6+, 19.Nxf6, 20.Kh4 and 21.Kg5 bring the king up for the mate.",
+      "33.Bg1 Be6 and 34...Rf1 start the mating net, and 35...Rf4+, 36...Rf8 and 39...Rh5 mate end the game."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "Lessons from the gambit game:",
+     "sub": [
+      "Take the e4 pawn at once. Kick the knight on g5 before it gets support.",
+      "Give up the exchange for the attack. Bring the king to the mating net. Cover the escape squares with the bishop.",
+      "Use it when his king walks up the board and his rooks are passive, your bishop can reach h3, or every check drives him to a worse square.",
+      "Limit: a gambit is only strong while you have moves. If you spend them on the bishop and let his king walk, the attack comes at you; the game shows this from both sides."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "Game 52: in one game, an exchange sacrifice on a prepared file won.",
+     "sub": [
+      "An exchange sacrifice needs a target file, with the rook already on it.",
+      "Nf1 before castling keeps the rook on f1: play it when f1 is the knight's square and the rook belongs on the f-file.",
+      "The rook on f2 and Raf1 prepare the sacrifice without losing a tempo.",
+      "The sacrifice goes for the defender of the king. Make it only when the file is already open, or a pawn you control can open it.",
+      "The tempo move Bh5 keeps the pin and improves the bishop.",
+      "Count checks after the sacrifice: if every move is a check, it is sound.",
+      "Limit: the sacrifice was not free. 33.Bf3 would have allowed 33...R8b3 and 34...f5, and the position would have been only equal. The right order (Bh5 first) made it winning."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

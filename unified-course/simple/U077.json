@@ -1,0 +1,21 @@
+{
+  "id": "U077",
+  "secs": [
+    {"h": "The box and the rook", "pts": [
+      {"n": 1, "x": "His king sits in a box of four squares. The rook is the key: it checks on the edge of the box and mates, and the queen guards it.", "sub": [
+        "No clever move is needed: one check can be enough. It is also called the railroad pattern.",
+        "You can build the shape: recognise it, work backwards, and play towards the box before the end. The pattern shows you the aim.",
+        "Limit: it is not mate if his king can take the rook. Check the queen's guard first."
+      ]},
+      {"n": 2, "x": "Use it when his king is on the edge, your queen is near him, a rook can reach the box, and you want a simple finish.", "steps": [
+        "Find the box of four squares round his king.",
+        "Put the queen on a square of the box where she guards the rook's square.",
+        "Bring the rook to the checking square and mate, counting his replies."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U077.p1": [["box of four squares round king", 1], ["queen guards rook, key of box; rook mates checking on edge", 1], ["no clever move, one check enough", 1], ["railroad pattern, lecture links names", 1], ["shape can be built, play towards box, recognise and reverse-engineer, pattern shows aim", 1]],
+    "U077.p2": [["find and draw box", 2], ["queen on box square guarding rook's square", 2], ["rook to checking square, mate, count replies", 2], ["use when edge, queen near, rook reaches box, simple finish", 2], ["limit: king can take rook, check queen's guard", 1]]
+  }
+}

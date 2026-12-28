@@ -1,0 +1,30 @@
+{
+ "id": "U087",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The gridiron mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two diagonals form a triangle with the king between them: he has two walls, his own pieces making one and your piece the other, and the queen mates inside, checking on the square the walls leave.",
+      "It looks like a table (the French **gridiron** has a round top and two columns), is close to the **epaulette** (if the king stood one square back, the same pieces would be epaulettes), and the name comes from a real-life picture, which makes it easy to remember.",
+      "Count the walls, not the name: two walls and one check are enough."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: find the two diagonals (lines) that trap him, put your queen on the square between them (find the queen's mating square), clear it with a sacrifice, count his king's squares, then mate with the queen.",
+      "Use it when his king is on the edge, his own pieces block him, your queen is near his corner, and two lines cross near him.",
+      "Limit: one open square is enough for him to escape; count all of them before the sacrifice."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

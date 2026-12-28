@@ -1,0 +1,148 @@
+{
+ "id": "U226",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Opposite-coloured bishop endings: choosing, trading and the plan",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Opposite-coloured bishop endings often **drawish**; two extra pawns do not always win them.",
+      "Drawish only when pawns are **fixed and few**.",
+      "Not always draw: if stronger side has pawns on **both wings and king active**, bishops cannot cover them all.",
+      "In one game pawns were on one wing, which is why draw was near.",
+      "**Transition is choice**: Kxf6 (king takes f6) there gave rook+pawn ending clearly better for Black than opposite-bishop ending."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Since opposite-bishop endings usually drawish, clearer ending often right to choose; rook+pawn ending with better king clearer than bishop ending.",
+      "Rd1 was played instead, opposite-bishop ending began.",
+      "Do not go into opposite-bishop ending just because it looks drawish.",
+      "In another game **Qxf2 check (queen takes f2) probably mistake; keeping queens on better.**",
+      "**Procedure:** judge bishop ending before trade; judge ending before queen trade."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Procedure:** compare endings before you trade, choose clearer result.",
+      "**Take rooks off if bishop ending good for you**: Rc8 was his bet on draw, capture correct.",
+      "**Use:** you have better bishop — trade rooks.",
+      "**Use:** you choose ending — take clearer one.",
+      "**Use:** he offers queen trade — look at pawns first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Pawns on the colour his bishop does not control",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**Put your pawns on squares his bishop does not control**: here dark squares, away from his light-squared bishop.",
+      "Put pawns on colour your bishop does not use: dark pawns, light bishop, pawns safe, bishop free.",
+      "Put pawns on dark squares when his bishop is light-squared, then bishop has nothing to attack.",
+      "Keep pawns on colour his bishop does not use; fix pawns away from his bishop.",
+      "**Put king on colour his bishop does not use:** Kg7 did that."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**a4 was losing move in one game:** it made target on colour of his bishop, and was not needed.",
+      "Do not push pawn into bishop's line without reason.",
+      "Pawn on light square is target for light-squared bishop; **a4 often weakness, not space gain**.",
+      "**Use:** you see pawn on your bishop's colour — attack it.",
+      "**Use (defending):** keep pawns on other colour."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Use:** you have rooks+bishops — aim at his fixed pawns."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Making progress: fixing the target, b4 break, doubling, the bishop plan",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Once target exists, **fix it with a5** and passed pawn ties bishop down for rest of game.",
+      "Fix target with next pawn, attack it with king; king comes to b3 or c2 to take pawns.",
+      "You want progress: fix target with one pawn, take it with king.",
+      "In one game **b4 is way in:** takes squares, opens c-file; break with b4, open c-file; rook on c-file worth pawn.",
+      "**Doubling his pawns with g5 wins squares, not just pawn:** e5 square becomes yours."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Double his pawns to win e5 square; doubling takes squares from his pieces; you have spare pawn, double his pawns with it.",
+      "**Walk king in, then take pawns**.",
+      "In one game plan is to take squares with bishop, not push pawns: **Bh6 and Bg7 do work.**",
+      "Bishop on g7 takes last squares from his king, game ends there.",
+      "Improve bishop to squares his king needs; Bg7 is last move of plan."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Use:** you see his bishop on long diagonal — keep your king off it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Defence: the pawn sacrifice and the fortress",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Positional pawn sacrifice can be best defence**: giving another pawn can build fortress two extra pawns cannot break.",
+      "Give pawn if it builds fortress; fortress needs no pawn moves, only good squares.",
+      "Two extra pawns worthless if every entry square covered.",
+      "You are two pawns down: look for fortress; you can give pawn for squares, do it.",
+      "In one game best defence: give a6 pawn for freedom: sacrificing there makes position much easier to hold."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Giving pawn for freedom often best defence; his a-pawn stands alone, offer it or take it, but decide early.",
+      "Defender has real resource: giving a6 makes great simplification, position close to draw.",
+      "Win came because he missed that resource and then misplaced rook.",
+      "**Precision at end:** one careless rook move at move 76 gave whole game away.",
+      "**Limit:** fortress not for every position."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "With pawns on both wings his bishop cannot cover everything, extra pawns win by outside passed pawn.",
+      "Here every pawn stood on one side of board."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

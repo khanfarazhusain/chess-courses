@@ -1,0 +1,40 @@
+{
+  "id": "U074",
+  "secs": [
+    {"h": "The queen and a boxed king on a diagonal", "pts": [
+      {"n": 1, "x": "Fool's mate is a shape, not a move order: a queen and a boxed king on a diagonal.", "sub": [
+        "The queen needs no help: his own pieces take the escape squares.",
+        "The diagonal is the target. Any pawn move can open it; pawn moves near the king make a \"triangle of death\".",
+        "The victim is a king stuck in the centre. The Dutch Defence can allow it: a weak diagonal is enough.",
+        "Learn the shape on its own to use it in many games.",
+        "Limit: the queen alone fails if his king has one free square. Count his squares before the sacrifice."
+      ]},
+      {"n": 2, "x": "Use it when his king has not castled, his pawns block his own flight, a pawn move weakens a diagonal, and in fast games.", "steps": [
+        "Look along the diagonal to his king and find the pawn move that opens it. Watch pawn moves near his king.",
+        "Count the squares his own pieces block.",
+        "Bring the queen to the diagonal.",
+        "Mate, counting his replies."
+      ]}
+    ]},
+    {"h": "Scholar's mate on f7", "pts": [
+      {"n": 3, "x": "The queen takes the pawn on f7 with check and mates, supported by the bishop on c4.", "sub": [
+        "f7 is the soft spot: only the king guards it. Two pieces attack it.",
+        "The name means a novice (\"schoolchild\"). Other languages call it shepherd's mate or shoemaker's mate.",
+        "Pieces working together win games.",
+        "Strong players punish it: it is a lesson, not an opening plan.",
+        "Limit: it fails if his knight or queen guards f7. Then your queen is only a target."
+      ]},
+      {"n": 4, "x": "Aim at f7 when he has not castled: against a careless Nf6, as a bullet surprise, or to teach the weak f7 and how pieces combine.", "steps": [
+        "Bring the bishop to c4.",
+        "Count the defenders of f7.",
+        "Take on f7 and mate."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U074.p1": [["shape not move order; queen and boxed king not two-move mate", 1], ["queen needs no help, own pieces take escapes", 1], ["diagonal real target, any pawn move opens it", 1], ["king in centre victim, cannot castle out", 1], ["pawn moves create weaknesses, triangle of death", 1], ["Dutch Defence can allow it, weakened diagonal enough", 1], ["take pattern apart, independence, many games", 1]],
+    "U074.p2": [["look along diagonal, which pawn move opens", 2], ["count squares own pieces block", 2], ["watch pawn moves near king", 2], ["bring queen, mate, count replies", 2], ["use when not castled, pawns block flight, pawn move weakens diagonal, fast games", 2], ["limit: one free square, queen alone not enough; count before sac", 1]],
+    "U074.p3": [["mate on f7, queen takes pawn with check", 3], ["f7 soft spot, guarded by king alone", 3], ["bishop c4 supports, two pieces attack", 3], ["name means novice, schoolchild; shepherd's / shoemaker's mate", 3], ["combine and win, teaming pieces", 3], ["does not scale, strong players punish; not opening; lesson not plan", 3]],
+    "U074.p4": [["bishop to c4, count guards of f7, take and mate", 4], ["aim at f7 when not castled", 4], ["use vs careless Nf6, bullet surprise, teach weak f7, show pieces combine", 4], ["limit: knight or queen guards f7, queen only target", 3]]
+  }
+}

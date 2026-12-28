@@ -1,0 +1,165 @@
+{
+ "id": "U208",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Drawing the square",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Draw the **square** from the pawn to its promotion square, then across to his king.",
+      "The square is as wide as the pawn is far from queening: four squares forward, four across.",
+      "If his king is inside it on his turn, if the enemy king can step into that square, he catches the pawn.",
+      "If he is outside, the pawn queens and nothing else matters.",
+      "The rule replaces calculation: you need one look, not a line."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: find the pawn that can queen.",
+      "Count the squares to its queening square.",
+      "Draw the square of that size from the pawn, and look if the defending king is inside it.",
+      "If the king is outside, push; if it is inside, look for another plan.",
+      "A pawn on its starting rank is counted from the third, sixth for Black, not the second, because it can jump two squares."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Count the pawn's first move into the square.",
+      "Forgetting the two-square jump is the standard error.",
+      "A pawn on the second rank gives the king a bigger square to reach.",
+      "If the pawn moves first, shrink the square by one rank before counting: the move itself costs the pawn a step.",
+      "One wasted move can put the king inside the square, and then the win is gone."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Move the pawn first when the king is near the edge of the square.",
+      "If you have a spare move, check if it costs you the square.",
+      "Count in diagonals.",
+      "A king travels a diagonal at the same speed as a straight line, so the shortest diagonal path is the true distance.",
+      "Count the king's move as a diagonal step."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "It enters the square from a diagonal as easily as from a straight line; a king on the diagonal enters the square just as fast.",
+      "Your own king can **shoulder-block** his out of the square even when he is inside it, and that is often the only win.",
+      "If his king is inside the square, look for the shoulder-block or a tempo move before giving the race up.",
+      "Obstacles count: if your own pieces block your king's path into the square, the detour has to be calculated by hand."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The rule works for both sides, so it also tells a defender if the race is worth running.",
+      "It also tells you when to give the pawn up.",
+      "If the square is lost, the drawing plan is the king, not the pawn.",
+      "If you are defending, check the square before you chase.",
+      "Use the square on every pawn race before you calculate anything else."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "It removes half the candidate moves in five seconds.",
+      "If your pawn is running and his king is far, count once and push.",
+      "If two pawns run at once, use the rule on each.",
+      "The rule is a filter, not a verdict.",
+      "With another pawn or a piece on the board it settles only the race, not the game."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "In rook endings the same count decides whether to check from behind or run with the pawn.",
+      "Limit: the rule assumes a bare board.",
+      "A rook, a bishop or a second pawn changes every count, and a passed pawn that queens into a lost queen ending is not a win.",
+      "Draw the square, but do not confuse a race with a position.",
+      "The square rule fails with a second pawn or a blocked path."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "A pawn that is stopped by a piece, or a king that can use a pawn of its own as a shield, changes the count.",
+      "The rule is exact only for one pawn against one king on an open board; everywhere else it is a first estimate."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The square before a queen trade",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The square answers one question: after this trade, can my king reach the pawn?",
+      "If yes, the trade is safe.",
+      "Use it before a queen trade, when the checks would otherwise decide the game.",
+      "Find the pawn that will run after the trade.",
+      "Draw its square to the queening square, and put your king in the square, with the move it will have."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "If it enters, make the trade; if not, keep the pieces.",
+      "A trade is safe when the square is covered.",
+      "If the king is outside the square, keep the queens on and do not trade.",
+      "If your king is far and the pawn is fast, keep the queens on.",
+      "If he offers a queen trade with a passed pawn on the board, check the square first."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A king on the diagonal enters the square as fast as on a straight line.",
+      "Do not count the road, count the square.",
+      "Check the route once, since a diagonal step counts the same.",
+      "If his king looks far but stands on the diagonal, count it inside.",
+      "The rule also tells you when an ugly king route is good: if it enters the square, the route is fine."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "One look at the square can replace a long line of checks and replies.",
+      "If you want to trade into a won pawn ending, the square tells you it is won.",
+      "Draw the square with the move count of the pawn, not the king.",
+      "The king needs one move fewer than the square's side to enter it.",
+      "Check the square again after every pawn move."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: the square only counts a race between one pawn and one king.",
+      "With a rook or a bishop on the board, the pawn can be stopped from a distance, and the rule says nothing.",
+      "Read the pieces that can still move before you trust the count."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

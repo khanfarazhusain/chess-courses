@@ -1,0 +1,23 @@
+{
+  "id": "U067",
+  "secs": [
+    {"h": "Two rooks on the seventh", "pts": [
+      {"n": 1, "x": "Two rooks on the seventh are \"pigs on the seventh\": they eat the pawns. A pair that cannot mate is \"blind swine\".", "sub": [
+        "Mate is the point; the pawns are food on the way. One rook on the seventh is often enough.",
+        "The rooks check his king to the edge, where his own pawns block his escape.",
+        "Take the seventh when you can: it wins material and games.",
+        "Limit: they do nothing if his king has escape squares and his rooks defend the rank. Check the mate before you take pawns."
+      ]},
+      {"n": 2, "x": "Use it when he castled short, his seventh is weak, both rooks can reach it, and you want material and mate.", "steps": [
+        "Get one rook to the seventh, then the second to the same rank.",
+        "Eat the pawns, with checks when you can.",
+        "Drive his king to the edge and mate there."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U067.p1": [["called pigs on seventh because they eat pawns", 1], ["name from Janowski", "ref"], ["pair that could not mate = blind swine", 1], ["mate is the point, pawns food", 1], ["Fischer won many games with it", "ref"], ["one rook on seventh often enough", 1], ["rooks check to edge, no square; own pawns block escape", 1], ["take seventh when you can; instinct wins", 1]],
+    "U067.p2": [["one rook to seventh, second to same rank", 2], ["eat pawns with checks", 2], ["drive king to edge, mate on edge", 2], ["use when castled short, seventh weak, both rooks reach, material and mate", 2]],
+    "U067.p3": [["nothing when escape squares and his rooks defend rank", 1], ["check mate before taking pawns", 1]]
+  }
+}

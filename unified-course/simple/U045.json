@@ -1,0 +1,78 @@
+{
+  "id": "U045",
+  "secs": [
+    {"h": "The in-between move: the recapture can wait", "pts": [
+      {"n": 1, "x": "Before you recapture, look for one more move. A recapture is a duty you can put off, not a law.", "sub": [
+        "An automatic recapture is often the second-best move. It only restores the count: he gets the move and you take no square.",
+        "If you have a check, a capture or a big threat, play it first and recapture after. You get both: the trade and a tempo.",
+        "This is the zwischenzug (German for in-between move). Old books called it a finesse: the name is new, the idea is old."
+      ]},
+      {"n": 2, "x": "It must be forcing.", "sub": [
+        "Forcing means a check, a mate threat or a capture of something bigger. If not, he simply takes again and gets a free move.",
+        "If your candidate is quiet, do not interrupt. If the interruption fails, recapture."
+      ]},
+      {"n": 3, "x": "A check is the commonest and strongest form.", "sub": [
+        "He cannot ignore it, so it buys one free move and leaves him no time for his plan.",
+        "An unexpected check is the base of most combinations. That is why king safety is the price of not looking.",
+        "While his king is open, a check can be worth more than the piece. When he takes, look at his king first and list the checks before you take back.",
+        "Prefer the check to the recapture when his king is exposed.",
+        "Look for it when your king is safe and his is open. Give your king air before the tactic starts."
+      ]},
+      {"n": 4, "x": "Its value is surprise.", "sub": [
+        "Almost everybody recaptures at once. So he has not calculated the inserted move, and his analysed position becomes one he has never seen."
+      ]},
+      {"n": 5, "x": "The habit works both ways.", "sub": [
+        "Always look for your own in-between move, and ask whether his last capture hides one.",
+        "When your piece is being recaptured, make sure his recapture is really forced, or make your king safe first."
+      ]},
+      {"n": 6, "x": "Where to look, and why the order matters:", "sub": [
+        "The two places that pay most: a check that gains a tempo on a loose piece, and a capture that removes the piece that was going to recapture.",
+        "Ask what the captured piece was guarding: its square was doing a job.",
+        "The order is the whole tactic. The same moves in another order win nothing."
+      ]},
+      {"n": 7, "x": "The pattern often wins the queen.", "sub": [
+        "Two queens attack each other, and one is defended.",
+        "A rook gives itself on the back rank with check, on a square the enemy queen cannot reach.",
+        "He takes the rook, and only then is his queen taken. You give a rook and win a queen."
+      ]},
+      {"n": 8, "x": "It often comes with a sacrifice.", "sub": [
+        "After the sacrifice, only forcing moves keep the attack alive: follow it with checks.",
+        "If you are a piece down in the middle of the line, keep calculating. A count in the middle of a line is provisional; the count comes at the end.",
+        "Pair it with the exchange count: the in-between move often turns a -1 exchange into +2 without changing the exchange."
+      ]},
+      {"n": 9, "x": "Related ideas:", "sub": [
+        "Desperado: a doomed piece takes the most valuable thing on its way out.",
+        "Attack the attacker: answer a hit on your queen with a bigger threat."
+      ]},
+      {"n": 10, "x": "How to find it:", "steps": [
+        "See his capture and your natural recapture.",
+        "Ask what he does after it.",
+        "Find the check or threat that comes first.",
+        "Calculate the line after his forced reply, and count his replies.",
+        "Take the material at the end."
+      ]},
+      {"n": 11, "x": "Limits: it is a luxury you cannot always afford.", "sub": [
+        "If the attacked piece is your queen, or your king is in check, the recapture or defence comes first.",
+        "A \"forcing\" move that forces him to improve his position is not forcing.",
+        "The check must be real. If his queen can answer it or take your rook, the in-between move loses material.",
+        "Recapture when no forcing move exists and the material matters. A piece given for checks that lead nowhere leaves you a piece down."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U045.p1": [
+      ["look for one more move before recapturing; recapture postponable obligation not law", 1], ["automatic recapture often second best: restores count, gives him move, no square", 1], ["check/capture/big threat first, recapture after: trade + tempo", 1], ["zwischenzug German name; old books finesse; name new idea old", 1],
+      ["must be forcing: check, mate threat, capture of bigger, or free move for him", 2], ["quiet candidate: do not interrupt; interruption fails: recapture", 2],
+      ["check commonest and strongest: free move, cannot ignore, no time for plan", 3], ["unexpected check foundation of combinations; king safety price of not looking", 3], ["check worth more than piece while king open; look at king first, list checks before taking back", 3], ["prefer check when king exposed", 3], ["look when own king safe, his open; give air first", 3],
+      ["value is surprise; everybody recaptures; position he has never seen", 4],
+      ["both ways: look for yours, ask if his capture hides one", 5], ["being recaptured: make sure forced, or king safety first", 5],
+      ["two places: check gaining tempo on loose piece, capture removing recapturer", 6], ["what captured piece guarded", 6], ["order is the whole tactic", 6],
+      ["wins queen: queens attack each other, one defended; rook given on back rank with check where queen cannot reach; takes then queen taken; rook for queen", 7],
+      ["with sacrifice, only forcing moves, sacrifice followed by checks", 8], ["piece down mid-line keep calculating; count at end", 8], ["with exchange count: -1 into +2", 8],
+      ["desperado related", 9], ["attack the attacker related", 9],
+      ["method steps", 10],
+      ["luxury; queen attacked or king in check: recapture/defence first", 11], ["forcing move improving his position not forcing", 11], ["check must be real; his queen answers or takes rook: loses material", 11], ["recapture when no forcing move and material matters; checks to nowhere piece down", 11],
+      ["refs L22 L9 K29 G37 L30 L19 L27", "ref"]
+    ]
+  }
+}

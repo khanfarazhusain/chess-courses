@@ -1,0 +1,61 @@
+{
+ "id": "U084",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Pillsbury's mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two pieces, two jobs: the rook is the **hunter** and the bishop guards the two escape squares (on the h-side g7 and h8, on the queenside b7 and a8).",
+      "The bishop mates on g7 with the rook supporting her from the first rank: the rook comes to g1 after a deflection pulls his queen away from the mating square, and the bishop also cuts the king's flight.",
+      "Three pre-conditions: his pawn on g7 (b7) is gone, the file is open for your rook, and the king is shut in by his own two pawns and rook."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Finish is a short sequence: rook to the open file with check, he blocks with a queen or bishop, you take the blocker, and the same rook mates.",
+      "The bishop's square is the whole pattern: c6 (or the mirror) guards both squares; if it stands elsewhere, use the repositioning maneuver (check on b7, king goes back, Bxc6 arrives with tempo).",
+      "If his rook sits in the corner, the bishop takes the shorter diagonal (h6-f8 guarding g7 and g8, or a6-c8): one square of difference, same mate."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The file often has to be opened by sacrifice, a queen given on c6 to remove the guard, then the rook arrives.",
+      "The pattern came from analysis (Pillsbury did not play it in the game, it was found after), and he played blindfold, one of many games at the same time.",
+      "Check the queen's checks: a queen check is a high-priority move.",
+      "Procedure: look for it whenever his king is castled and the g-pawn (b-pawn) has traded; the two escape squares and the bishop's square are all that is left to check."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Put the bishop on c6 first, or find the maneuver that gets it there; the pattern is the bishop's square, not the check.",
+      "Find the bishop's mating square, deflect the queen guarding g7 (or the piece guarding it), bring the rook to the first rank (look at the first rank for a rook), then mate with the bishop.",
+      "Count the blockers he can interpose on the file: queen, then bishop, then rook; make sure your rook can take each in turn.",
+      "The corner variant is worth knowing cold.",
+      "Check every check, including checks on the queen."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Use it when his king has castled short, his queen guards g7, your rook can reach g1, and your bishop is near his corner.",
+      "Limits: if his king still has a flight square or the bishop is not on the guarding square, the checks run out and the sacrifices are wasted.",
+      "A rook arriving on the file before g7 is cleared gets taken.",
+      "The mate fails when his queen can return to g7 or take the bishop; pull her away with a real threat."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

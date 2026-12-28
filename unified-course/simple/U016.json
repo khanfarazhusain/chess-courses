@@ -1,0 +1,31 @@
+{
+  "id": "U016",
+  "secs": [
+    {"h": "Two bishops: the wall, the king and the corner", "pts": [
+      {"n": 1, "x": "Two bishops cover both colours, so his king cannot slip between their diagonals. That is the wall.", "sub": [
+        "It works only when they cover both colours. On the same colour (or on diagonals crossing the same squares) he walks through the gap. Check each bishop's colour before you call the wall built; if both are on one colour, move one before you push.",
+        "Two bishops can mate; one bishop and a king cannot. The second bishop takes the squares of the other colour.",
+        "A bishop never changes colour, so count the squares it can reach. An escape square of the other colour must be taken by your king or the other bishop."
+      ]},
+      {"n": 2, "x": "The plan:", "steps": [
+        "Build the wall first, so his king cannot cross the middle of the board (when he is central, make the wall before you walk).",
+        "Bring your king. The bishops hold squares; the king takes them, and it is the only piece that pushes. Your king must reach the sixth rank before mate is possible (on the fourth it is still two ranks away); until then the bishops only keep him in place.",
+        "Keep the bishops on their diagonals: only the two kings travel. Every bishop move must take a square away; check each one (force, do not guess). A bishop next to his king needs your king to protect it.",
+        "If he runs to the far side, keep the wall and follow.",
+        "Take the squares beside his king one at a time and drive him into the chosen corner. Keep him off the squares beside it that you need for the mate. When he has two squares, keep them; do not take both at once.",
+        "Mate: a bishop check along the diagonal that meets the corner square, with your king taking the squares beside it. Find that diagonal when he is in the corner."
+      ]},
+      {"n": 3, "x": "Stalemate is the main danger.", "sub": [
+        "With his king on a8, check a7 and b7 first: they are the key squares.",
+        "A quiet bishop move near a cornered king is the usual stalemate.",
+        "Count his legal squares before and after each move. When you can check or wait, count first, then choose.",
+        "Before the last move he must be in check with no square, or it is not mate.",
+        "The wall does not win by itself. The corner drive is where the win gets lost: a bishop move that takes the last square without check draws, and it is easy to play with seconds left. Counting saves you."
+      ]},
+      {"n": 4, "x": "Two bishops against a lone king is rare in practice. Learn it for the teamwork of three pieces with three jobs."}
+    ]}
+  ],
+  "cover": {
+    "U016.p1": [["two bishops cover both colours, king cannot slip between: the wall; works only when both colours", 1], ["same colour or same squares: walks through gap; check colours before calling wall built; one colour, move one before push", 1], ["two bishops mate, one bishop + king cannot; second takes other colour", 1], ["bishop never changes colour, count reachable squares; other-colour escape taken by king or other bishop", 1], ["build wall first so king cannot cross middle (central: wall before walk), then king; bishops hold, king takes, only piece that pushes", 2], ["king to sixth rank before mate possible; on fourth two ranks from work; until then bishops keep him in place", 2], ["bishops stay on diagonals, only kings travel; every bishop move takes a square (check each, force not guess)", 2], ["bishop next to his king needs your king to defend", 2], ["runs to far side: keep wall, follow", 2], ["take squares beside one at a time, drive to chosen corner, keep off squares needed; two squares: keep, not both at once", 2], ["mate: bishop check along diagonal meeting corner, king taking squares beside; find diagonal", 2], ["stalemate main danger: king a8, a7 and b7 key squares first; quiet bishop move near cornered king usual stalemate", 3], ["count legal squares before and after; check or wait: count then choose; last move must be check without square", 3], ["rare in practice; learn for coordination of three pieces three jobs", 4], ["limits: wall does not win by itself; corner drive where win lost; bishop takes last square without check draws, easy with seconds left; count saves", 3]]
+  }
+}

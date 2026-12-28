@@ -1,0 +1,151 @@
+{
+  "id": "U044",
+  "secs": [
+    {"h": "Clearance: your own piece is in the way", "pts": [
+      {"n": 1, "x": "Your own piece can block your own line. Look for this first.", "sub": [
+        "Before you look at the enemy, look at the squares between your own pieces.",
+        "Before any sacrifice, check if your own piece is the only thing that stops your attack.",
+        "Ask what the position would be without one piece, and say the move you would play then. That move is the goal.",
+        "Picture the mate and the mating square, then find your piece that covers that line."
+      ]},
+      {"n": 2, "x": "There are two kinds of clearance.", "sub": [
+        "Clearing a square: the knight needs f5 and your pawn stands on it. This is the commonest kind; the knight then lands there with a fork.",
+        "Clearing a line (a file, rank or diagonal): the battery needs the g-file and your own rook blocks it.",
+        "Clear the whole line, not only the square. Any piece on the road stops the attack."
+      ]},
+      {"n": 3, "x": "Which piece is usually the blocker:", "sub": [
+        "A knight, most often. It stands in the middle, exactly where your rook wants to look, and it has the most squares to jump to, most of them with check.",
+        "A bishop can block its own queen: a bishop on e5 with the queen on e2 hides the whole e-file.",
+        "A pawn is the cheapest blocker to move. One push opens a whole file or diagonal for the bishop or rook behind it.",
+        "Pawn clearance is a real weapon: a central push that opens the long diagonal for the fianchettoed bishop buys a whole piece's worth of scope.",
+        "But central clearance moves are usually pawn moves, and pawn moves are permanent. Check the squares they leave behind."
+      ]},
+      {"n": 4, "x": "The point is the piece behind.", "sub": [
+        "The blocker is not the attacker. The rook, queen or bishop behind it is.",
+        "Once the line opens, it often wins a whole piece.",
+        "Once a file opens, your rook enters on the seventh and eats the pawns. That is worth more than a pawn."
+      ]},
+      {"n": 5, "x": "Clear with tempo, and best of all take something.", "sub": [
+        "A check, a capture or a threat pays for the move.",
+        "A quiet clearance gives him a free move to plug the line or guard the square. That lost tempo kills the combination.",
+        "If the blocker has no square with a threat, first prepare the line with another piece.",
+        "The best clearance is a capture with check: it opens the line and wins a piece. The blocker often wins a piece on its way out; count that too.",
+        "No check? Hit the most valuable piece: the queen first, then the rook.",
+        "Two things at once (clear the road and hit something) beats one. A move that hits the queen and threatens mate wins at once."
+      ]},
+      {"n": 6, "x": "Sacrifice the blocker when your own piece stands in the mating line.", "sub": [
+        "Give it away with check, and the lane opens by force. The sacrifice is cheap if mate follows.",
+        "It must be forced. If he does not take, you are a piece down. If he refuses the sacrifice, the road is still open.",
+        "A queen sacrifice on the eighth rank often clears a diagonal and a square at once.",
+        "When one of his defenders blocks your battery, ask if you can drive it off with tempo instead of trading it."
+      ]},
+      {"n": 7, "x": "Move order and side effects:", "sub": [
+        "With two pieces in the way you need two moves. Start with the check.",
+        "Give up first the piece that keeps a check in reserve.",
+        "A clearance also opens or closes lines. The move that frees your line can shut his: a piece stepping onto his bishop's diagonal closes it for good."
+      ]},
+      {"n": 8, "x": "Habits:", "sub": [
+        "Look for the clearance before the sacrifice.",
+        "Before tactics, ask what your own knight blocks.",
+        "Look at the whole board: pieces and pawns block each other everywhere.",
+        "When he has just made a weak move, look for the strongest move, not the first good one.",
+        "Clearance and discovery are brothers: both use one piece to open a line for another."
+      ]},
+      {"n": 9, "x": "How to play a clearance:", "steps": [
+        "Find the line or square you want.",
+        "Name your piece that stands on it.",
+        "Move it with a check, a capture or an attack on a big piece.",
+        "Enter the line at once, before he can block it.",
+        "Keep checking until mate or material: every check takes squares and time.",
+        "Count the end position, not the first check.",
+        "Check the arrival square: he must not be able to take your incoming piece on the square your piece just left."
+      ]},
+      {"n": 10, "x": "When clearance does not work:", "sub": [
+        "It is a tactic only when the arriving piece does something decisive. An open road with no piece to use it, or a line to nowhere, is worth nothing and only weakens your structure. Have the attacker ready.",
+        "The pawn you push may be the one you needed in front of your king.",
+        "Do not clear a line you do not need: your open file is also his rook's file.",
+        "A quiet or unforced clearance gives him time to defend.",
+        "If he can put a piece back on the line in one move and keep the material, the line has not opened.",
+        "The check must be real: not one he can ignore, and not one that lets him take your piece.",
+        "Do not give up a piece your attack still needs. Count the mate first, the material second.",
+        "After his best answer, the line must win more than the blocker was worth."
+      ]}
+    ]},
+    {"h": "Square vacation: the strength of your last move", "pts": [
+      {"n": 11, "x": "Every move also empties a square, and another piece can use it.", "sub": [
+        "This is the strength of your last move, the other side of the weakness of the last move.",
+        "It is easy to forget. Before you play a move, name the square it leaves empty.",
+        "The free square is a new resource for a bishop or rook next move. The piece that arrives, far from the attack before, is often the winner.",
+        "An emptied square can also open a line: a pawn stepping aside frees the diagonal or file behind it.",
+        "A move that empties a square with a threat gains a tempo: he must answer, and your next piece reaches the square for free.",
+        "Limit: emptying a square can open a line for him too. Count his best reply before you give up the guard."
+      ]},
+      {"n": 12, "x": "How to use square vacation:", "steps": [
+        "Note the squares your pieces cannot use yet.",
+        "Find a move that frees one with a threat.",
+        "Check his reply first, then bring the second piece there with a threat.",
+        "Typical cases: free a file for a distant rook; move a pawn in front of a bishop; when two pieces need one square, move the first piece away; use a free square near his king at once."
+      ]}
+    ]},
+    {"h": "The colour plan and the clearing finish", "pts": [
+      {"n": 13, "x": "Find the colour his pawns left weak, and trade the bishop of that colour.", "sub": [
+        "In one game White's 15.f4 put his pawns on dark squares, so the light squares c4 and e4 became targets.",
+        "16...Bf5 was the logical plan: White has no light bishop to answer it.",
+        "Do not take at once: 17...Bxd3 releases the tension and helps White. 17...Be4 and 17...Ne4 keep it.",
+        "Keep the tension until the trade helps you: 18...Bxd3 and 19...Na5 are the right moment, and 20...Qxh3 is the zwischenzug that wins the queen.",
+        "When the first colour is used up, switch: 22...Bf8 and 25...Bd6 move the pressure from the light squares to the dark ones.",
+        "Limit: the trade is good only when it does not help him. If his bishop is bad and the trade gives him a good one, keep the tension and let the plan wait."
+      ]},
+      {"n": 14, "x": "The finish clears d5 for the queen: clear the central square your queen needs.", "sub": [
+        "40...Rxh3+ 41.gxh3 d4 and 43...Qg2#. His king has no escape square."
+      ]}
+    ]},
+    {"h": "A famous finish: clearance, then dragging the defender", "pts": [
+      {"n": 15, "x": "Two checks were on the board: the bishop takes on d7, or the queen takes on e6.", "sub": [
+        "The queen capture was dropped: the pawn takes the queen, and White just runs out of material. Drop a check that only trades.",
+        "The bishop capture on d7 was the move. The bishop left the b-file, so b8 became free for the queen.",
+        "A capture with check can open a file for your queen. When your bishop blocks your queen, move it with check, and note the square your own piece gains."
+      ]},
+      {"n": 16, "x": "How the mate followed:", "steps": [
+        "The knight had to take on d7. The other knight move lost to the queen check on e8, because that knight was pinned. When he must recapture, plan your next move now.",
+        "The queen check on b8 forced the knight to take her, which pulled it off d8 for good. Giving the queen can be the cheapest way to remove a defender of the mate square.",
+        "The rook took the empty d8 square with mate. The mate square was the one the defender had to leave."
+      ]},
+      {"n": 17, "x": "This is the Opera game: study the whole game.", "sub": [
+        "Limit: the mate needs Black to take on b8. Here the f6 knight had no other legal move, so the sacrifice was safe.",
+        "Always count his replies before you give your queen."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U044.p1": [
+      ["own piece can block own line", 1], ["look at squares between your pieces before the enemy", 1], ["before sacrifice check if own piece is only thing stopping attack", 1], ["ask position without one piece, say the move: that is the goal", 1], ["picture mate, mating square, find piece covering the line", 1],
+      ["two kinds", 2], ["clearing a square: knight needs f5, pawn on it, commonest, knight lands with fork", 2], ["clearing a line: battery needs g-file, own rook blocks", 2], ["clear line not only square; any piece on road stops attack", 2],
+      ["blocker usually knight: middle, where rook looks, most squares, most with check", 3], ["bishop e5 blocks queen e2, hides e-file", 3], ["pawn cheapest blocker; one push opens file/diagonal", 3], ["pawn clearance real weapon: central push opens long diagonal for fianchetto bishop, a piece's worth of scope", 3], ["central clearance usually pawn moves, permanent; check squares left behind", 3],
+      ["point is the piece behind; blocker not the attacker", 4], ["open line often wins whole piece", 4], ["open file: rook enters seventh, eats pawns, worth more than a pawn", 4],
+      ["clear with tempo: check, capture, threat pays", 5], ["quiet clearance gives free move to plug/guard; lost tempo kills combination", 5], ["blocker no square with threat: prepare line with another piece", 5], ["best clearance takes: capture with check opens line wins piece; blocker wins piece on way out, count it", 5], ["no check: hit queen first then rook", 5], ["two things at once beats one; hit queen + threaten mate wins at once", 5],
+      ["sacrifice blocker in mating line with check, lane opens by force; cheap if mate follows", 6], ["must be forced or piece down; if refused road still open", 6], ["queen sac on eighth clears diagonal and square at once", 6], ["defender blocks battery: drive off with tempo instead of trade", 6],
+      ["two pieces in way: two moves, start with check", 7], ["give up first the piece keeping check in reserve", 7], ["clearance opens or closes lines; frees yours shuts his bishop diagonal", 7],
+      ["clearance before sacrifice", 8], ["ask what own knight blocks before tactics", 8], ["whole board, pieces and pawns block everywhere", 8], ["after weak move look for strongest move not first good", 8], ["clearance and discovery brothers", 8],
+      ["method: find line/square, name piece, move with check/capture/attack, enter at once, keep checking, count end position", 9], ["verify arrival square not capturable on vacated square", 9],
+      ["tactic only when arriving piece decisive; road with no user or line to nowhere worthless, weakens structure; have attacker ready", 10], ["pushed pawn may be the one needed in front of king", 10], ["do not clear unneeded line; open file is also his rook's", 10], ["quiet/unforced clearance gives time", 10], ["he puts piece back on line in one move keeping material: not opened", 10], ["check must be real, not ignorable or letting him take", 10], ["do not give up piece attack needs; mate first, material second", 10], ["line must win more than blocker after best answer", 10],
+      ["course tags L96 L78 L50 L33 L22 L73 L35 L51", "ref"]
+    ],
+    "U044.p2": [
+      ["every move vacates a square free for another piece", 11], ["strength of last move, other side of weakness of last move", 11], ["easy to forget; name the square before playing", 11], ["free square resource for bishop/rook; arriving piece often winner", 11], ["vacated square can open a line (pawn steps aside)", 11], ["vacate with threat gains tempo, next piece arrives free", 11],
+      ["method: note unusable squares, free one with threat, bring second piece with threat, check reply first", 12], ["cases: file for distant rook, pawn in front of bishop, two pieces one square take one away first, free square near king use at once", 12],
+      ["limit: vacating opens line for him; count best reply before giving up guard", 11],
+      ["course 5 lecture 59 heading", "ref"]
+    ],
+    "U044.p3": [
+      ["15.f4 pawns on dark squares; c4, e4 light targets", 13], ["find weak colour, trade that bishop; 16...Bf5 logical, no light bishop", 13], ["17...Bxd3 releases tension helps White; 17...Be4 / 17...Ne4 keep it", 13], ["keep tension till trade helps: 18...Bxd3, 19...Na5; 20...Qxh3 zwischenzug wins queen", 13], ["22...Bf8, 25...Bd6 switch light to dark when first colour used up", 13],
+      ["finish clears d5 for queen: 40...Rxh3+ 41.gxh3 d4 43...Qg2#, no escape square", 14], ["clear central square queen needs", 14],
+      ["limit: trade good only if not helping him; bad bishop traded for good: keep tension, plan waits", 13]
+    ],
+    "U044.p4": [
+      ["two checks: Bxd7 and Qxe6", 15], ["queen capture dropped: pawn takes, White runs out of material; drop check that only trades", 15], ["Bxd7 liberated queen, bishop leaves b-file, b8 free", 15], ["capture with check opens file for queen; bishop blocks queen move with check; note square gained", 15],
+      ["knight must take d7; other knight move loses to Qe8 check, pinned; plan next move when he must recapture", 16], ["Qb8 check forces knight to take, pulled off d8; queen give cheapest way to remove mate-square defender", 16], ["rook takes empty d8 mate; mate square the one defender left", 16],
+      ["Opera game: study whole game", 17], ["limit: needs Black to take b8, f6 knight no other legal move, safe", 17], ["count enemy replies before giving queen", 17]
+    ]
+  }
+}

@@ -1,0 +1,238 @@
+{
+ "id": "U054",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The idea",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **quiet move** is the one you skip: the eye looks for checks and captures, so the strong quiet move stays hidden.",
+      "The forcing list is a way to start, not a law: a quiet move can win when every check fails, and is sometimes the only win. If the forcing moves do not win, stop and think quietly; the board is telling you the line is closed.",
+      "The killer move is often not a check: the last move of a combination is often quiet, and it wins."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "It is part of the calculation, so put the quiet move on your candidate list with the checks and captures.",
+      "What it does: it makes two threats, or one that cannot be met. A threat of mate is enough and forces him as much as a check (a move that threatens mate is a forcing move).",
+      "A quiet move adds a threat without making one, and wins when every reply leaves him worse than before. It is judged by his replies, not by what your move attacks: if every reply costs a square, it is the winning move."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "It usually defends or blocks and still threatens, and that double job is why it wins.",
+      "A blockade is a quiet pin: the blocked pawn cannot advance and the piece in front of it cannot be pushed away. The pattern is common in endgames and in attacks on the pawn fence, a blockade working on both wings.",
+      "The king is often the target: the move takes a square, not a piece. A quiet queen or rook move takes squares from the king before any check."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A move that takes an escape square can beat a check, because the mate needs the squares, not the check.",
+      "A check that lets his king step out of the net, or runs into a defensive resource, is a lost tempo and can be the mistake. Look for the quiet move before the check and find the resource first.",
+      "The hunt often starts with a check that drives the king so it has no way back; then one calm move ends the game."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "It is usually small (one square, file or rank), often a retreat to a square where the piece is safe and sees more. Your own king can do it, closing a square or giving a discovered check.",
+      "The check comes next: the quiet move prepares the mate, the mate itself is easy.",
+      "It needs a calm position for him: no check of his own and no good move."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The count comes first: his checks, his captures, then the number of his moves that do not lose something. A quiet move is worth nothing if he has a forcing reply, so count those before playing it.",
+      "The right setting is where his pieces are pinned or tied, since a piece that cannot move cannot answer a threat.",
+      "The final position is usually his zugzwang, not your combination: the game ends because he must move."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The moment feels slow, but in a sharp game a slow move is often best. Quiet moves are easy to doubt, so prove them by engine or by hand."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Procedure",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Drive the king with checks until it has no way back; calculate the forcing moves until one resource stops each of them, and ask what he can answer if you give a check.",
+      "Count the squares his king still has and find his last free (safe) square; name the resource and the square it uses.",
+      "Find the quiet move that takes his answers away: the one that takes that square, or blocks the resource and keeps your threat."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Check it is safe (nothing can take the piece), confirm he has no check or counter-check, name the threat and see if he has a defence, check his best reply.",
+      "Play it, check what he can do against the new threat, then give the check or mate on the next move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Tips and when to use it",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "When every check fails (each meets one defence, or lets him out), stop checking: name his defensive resource and look for the quiet move.",
+      "Ask what his king can still do and which square it still has; ask which square your quiet move takes, and take the escape square before you check.",
+      "A quiet move covering a flight square is worth more than a check."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Use it when: his king has one flight square left; your queen can cut off a rank or file without check; a knight needs one more square covered before the mate; or he is already in a net.",
+      "Look for the move that blocks a pawn or covers a square; when his pawn is the resource, blockade it; when the position is closed, accept the quiet move.",
+      "A quiet move that also makes a threat is the best kind. A mate threat is as strong as a check. The best quiet move is one the enemy cannot copy."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Look for the retreat (back is often stronger than forward) and at your own king moves too: use them when your king can close a square or join the attack.",
+      "Count his legal replies before any forcing move (and count his checks against you): if they are two or three and all bad, or all lose, the quiet move is right.",
+      "When his pieces are tied down a calm move wins; when the mate threat cannot be met the move is enough (and when you see a mate threat, play for it); when the king can walk back, check first."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "When your opponent is tied down, do not open the position: bring one more piece to the square he cannot defend, keeping the queen behind the rooks on a file and improving the worst piece, in that order.",
+      "When you are the one tied down, look for the pawn break or sacrifice that changes the position, because waiting loses."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A quiet move that does nothing is a lost tempo the enemy uses: in a sharp position it can lose the attack and gives him a free move.",
+      "If he can meet your threat with one move, or start a counter-threat, it was not worth it. It is correct only when every reply loses, or the mate follows whatever he plays.",
+      "Play it only when you can name the resource it stops or the square it takes, and he has no threat of his own."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "It is strong only when he is short of good moves. The rule is the count of his replies, not the beauty of the move.",
+      "In one game the same kind of waiting was played while Black still had a rook sacrifice forcing a draw, and the quiet move did nothing about it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Worked examples",
+   "pts": [
+    {
+     "n": 16,
+     "x": "**Checks first, then a quiet move:** in one game Rf3+ was dropped at once (nothing followed).",
+     "sub": [
+      "Rxg7 was kept: it exposed the king and opened squares like h7 (liberation spice).",
+      "Qf7+ came next, and after Kh6, Rf6+ won the queen.",
+      "If instead Kh8, the quiet Qh5 made a mate threat on h7, with the rook on the file that carried it.",
+      "If a pawn blocked with h6, the quiet Qf7 was a killer move: the mate threat on h7 could not be met.",
+      "If Kg5, Rf5+ made a killer square on h5 and Qh5 mated at once.",
+      "Tips: a quiet threat can beat a check; a mate in one is a major threat; a capture exposes the king and opens squares; look at the file your rook can reach; with no air for the king look at the quiet mate threat; with a piece hanging look at the mate first; if the king steps to g5 check on f5; the mate square is h5.",
+      "Limit: a quiet move can give him a tempo for a check, and the mate threat can meet a defence you missed. The line wins in each branch; count his checks first."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "**A quiet threat frees a square (Black to play):** in one game the checks were few (the only queen check, on g2, gave nothing) and the captures too (one lost the queen, the other a lost position). So major threats (a mate threat or an attack on the queen) were the only source.",
+     "sub": [
+      "Re2 was the major threat: h2 would be free when the queen moved away (liberation spice). The queen had to move, Qf3+ came, and Rh2 was mate: the quiet threat did the work.",
+      "Procedure: list checks and drop those giving nothing; list captures and drop those losing the queen; look for a mate threat or attack on the queen; note the square the enemy queen must leave; play the check that uses it; mate on that square.",
+      "Tips: a major threat can be an attack on the queen; the enemy queen can block a square you need, so attack it and use the square it leaves; look at the file behind the enemy queen; a quiet threat can win when checks do not; the mate is on the file, play it.",
+      "Limit: he may not move the queen at all, and the quiet threat may give a tempo for a counter-attack. The line mates at once; check the other replies first."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "**Fix the variation with a quiet move:** in one game the checks (Qg7+, Qxf8, Qxh7) were all dropped because the spice was not usable.",
+     "sub": [
+      "Qxh7 opened the h-file, but the rook was taken and Black had time to defend. White lacked the pieces.",
+      "Among major threats, Rh3 threatened mate, but the bishop could take on h3: the flaw.",
+      "Fixing it from the start, Ng4 interfered but was short-lived (Bxg4). Nf5 was the answer: it locked the bishop in and took h3 away from it (anti-liberation: closing a line for the enemy).",
+      "Then Rh3 worked, and Qxh7 and Qg7+ were both mate threats.",
+      "Tips: a flaw points to a new candidate; short-lived interference can be enough if forced; fix the variation, then run it again; if your threat has one defence, block it first; a bishop needs a diagonal, take it; two mates ready cannot both be met; a quiet move that helps the tactic, play it.",
+      "Limit: the blocking move can be taken and he may find another defence. The line wins in each branch; count the replies to the blocking move first."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "**No long calculation needed:** in one game there were three checks (Ra7+, Ng5+, Ne5+).",
+     "sub": [
+      "Ra7+ was dropped at once: too few pieces to follow up, and an attack without follow-up is not a candidate.",
+      "Ng5+ was played although the knight was attacked: do not defend before you look at your forcing moves.",
+      "Ng5+ made a killer square at once: if Kxf6, the rook took the killer square and the king had no escape; if Kf8, another killer square appeared and the rook took it with mate.",
+      "The right move came first and the killer squares did the work. Ne5+ was not clear, so the order of moves mattered.",
+      "Tips: an attacked knight can still be right (check with it anyway); killer squares save calculation; the order of the checks decides; if your rook checks but nothing follows, drop it; if the killer square is free, mate on it."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "**A quiet move that takes a square:** in one game the king was in a cage before any move, a spice already on the board.",
+     "sub": [
+      "Four checks were there, and each gave the king an escape square (checking all checks was counterproductive).",
+      "The captures failed: Rxd6 lost the rook and opened the cage; Rxc4 lost the rook and gave the king g5.",
+      "The win was a quiet move taking the last escape square and threatening mate in one: a major threat made by a quiet move.",
+      "Procedure: look at the cage first; test the checks for which opens the cage; drop captures that lose material for a square; find the quiet move taking the last escape square; name the mate in one.",
+      "Tips: a cage is worth more than a check; a check that frees the king is bad; the last escape square is the whole position; a quiet move can be the strongest on the board; if the king is caged do not check it; if all escapes are covered look for the mate in one; if a capture opens the cage drop it."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "**A quiet knight after the queen goes:** in one game there were two checks, one a sacrifice with a point.",
+     "sub": [
+      "Qxh2+ was kept: the king had to take and was pulled to h2. Rh4+ came next, and the king had to go to g1.",
+      "Two more checks were dropped, each freeing the king with no follow-up.",
+      "The win was the quiet Ng3, holding g1 and threatening Rh1 mate. White had no defence: every move lost to Rh1 mate. A pin can make it work.",
+      "Tips: a sacrifice with a point is forced, not a gamble; the quiet move often holds a square; a pin can make it work; when he has no answer the line is over; if the king has one square, hunt it; with mate in one near, find the quiet move first."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "Limit: no board image came with this lecture, so no example is taken from it",
+   "ref"
+  ],
+  [
+   "example 1 uses that position.",
+   "ref"
+  ]
+ ]
+}

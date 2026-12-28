@@ -1,0 +1,492 @@
+{
+ "id": "U162",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Pawn advances: purpose, price and recapture direction",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Pawn advances restrict him best**: every square a pawn takes is a square his pieces no longer have.",
+      "Price: **a push cannot be undone** — pawns do not go backwards.",
+      "A pawn far from its base is harder to defend; the further it goes, the longer its supply line and the easier to attack from side or front.",
+      "Every push leaves **weak squares beside it** that no pawn can ever cover again, where his pieces become unkickable.",
+      "Every push needs a purpose: gain space, open a line for a piece, prepare a break, or start an attack."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "\"It looked natural\" is not a purpose.",
+      "Before a pawn move, finish the sentence: \"this gains ___ / opens ___ / threatens ___\"; if empty, play a piece move instead.",
+      "Count the pawn's own defenders and his attackers, not its distance from home: defended twice on the fifth rank it is strong; defended once it is a target.",
+      "**Leave pawns in front of your king alone**: each that moves creates a weakness and opens lines and diagonals toward your own king."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Exception only for a real attacking plan — a pawn storm in a position you have studied — and not while still learning king safety.",
+      "Keep one pawn move in reserve near your king: h3 and g3 do nothing except when a specific piece needs the **luft**, and then they are worth a move.",
+      "**Central pawns are worth more than flank pawns**: they fight for squares that matter and give pieces mobility.",
+      "When two pawns can recapture, take with the one that ends **closer to the centre**."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Recapture direction is a habit: e.g. bxc3 over Qxc3, exd5 over cxd5 when the pawn lands nearer the middle, so the structure leans on the centre.",
+      "\"To take is a mistake\": keep the tension unless the capture improves your pieces or ruins his structure.",
+      "Prepare the break: rooks behind the file that will open, king safe, then push.",
+      "Break toward your stronger wing, where your pieces already stand."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Against a **backward pawn**: pile on it until he commits defenders, then attack the part of the board those defenders came from; tie him to the pawn, not to the square in front.",
+      "Against **hanging pawns**: pressure them until one must advance; the pair splits, the pawn left behind becomes backward, and the square beside the pushed pawn becomes a ready outpost for your knight.",
+      "Do not attack hanging pawns while they are still together and supported."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Limit: a push that creates a hole is fine if the hole cannot be reached, or if the space gained is what your plan needs now.",
+      "A weakness is only a weakness if he can use it.",
+      "Limit: king's pawns do move in real attacks — g4, h4, f4 storms — but those are plans with lines counted, not habits."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Keep the pawn cover in front of your castled king",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Keep pawn cover in front of your castled king intact; do not push those pawns without a concrete purpose.",
+      "If you must move one, use the rook's pawn: h3 after castling short, a3 after castling long.",
+      "Pawns are ideal king defenders because they are the cheapest men: if a more valuable piece attacks a pawn, the exchange is good for you.",
+      "Every pawn push leaves squares that can never be defended by a pawn again; near your king, those squares are where enemy pieces and mating attacks land."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Do not play g3/g4-type moves for no reason: g3 permanently gives the opponent f3 and h3 and loosens your king's cover.",
+      "Near your king, a pawn move is worth it only if it fixes something concrete.",
+      "Use h3 (or a3) when the purpose is real: it removes the g4 square from an enemy bishop/knight and gives your king an escape square against back-rank checks and mate.",
+      "H3 weakens g3, but g3 is still covered by the f2 pawn, so there is no permanent damage — as long as you do not follow with g4."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "H3/a3 are the only pawn moves near the king routinely fine, precisely because the weakened square stays defended by another pawn.",
+      "Limit: once heavy pieces are off, king's pawn cover matters far less and pushing those pawns for space becomes normal.",
+      "The rule expires with the heavy pieces; opening the centre in the endgame is the plan, because the king belongs in the centre."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Not an exception: pushing the f-pawn to kick a knight off your e5/e4 square (...f6, or f4 as White) weakens the diagonal toward your own king (e6/g6 for Black, e3/g3 for White) and is usually permanent.",
+      "Kick the knight with another pawn or a piece instead, or leave it there.",
+      "Pawn moves that kick an attacking queen near your king (...g6,...h6) are the same mistake in a more expensive form: the queen steps deeper and weakened squares (f6/h6, or f3/h3 for White) stay weak, often with a knight landing later."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: the rule is about opening lines toward your own king, not about opening the centre forever.",
+      "If you own the **bishop pair**, opening the centre is the plan: exchange pawns, open diagonals, let bishops work; get the king safe first, then open.",
+      "Corollary: when the centre is closed, an uncastled king is not actually exposed, and you can sometimes spend the castling move on an attack instead.",
+      "Ask what can open the centre before assuming castling is compulsory."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The pawn never comes back: count the squares it stops defending",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**The pawn never comes back**: every pawn move changes for the rest of the game which squares pawns guard and which they can never guard again.",
+      "**Count the squares the pawn stops defending**: a pawn that leaves hands its old duties to pieces, and those pieces may be busy elsewhere when the square is needed.",
+      "Before pushing a pawn, count the squares it stops defending and name the pieces that must cover them afterwards."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "After the pawn moves, the count is the position: files, diagonals and unguarded squares are what the position now is, and the pawn cannot undo any of it.",
+      "**A square is only a weakness if a piece can sit there**: an unguarded square matters when the opponent owns a piece that can stand on it and be defended there, and not before.",
+      "When he leaves a square no pawn can guard, put a piece there before anything else."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**Count a break before you play it**: count pieces that will bear on the square the pawn opens and pieces that defend it, and only then push.",
+      "Before a break, count attackers and defenders on the square the pawn opens, not on the moving pawn.",
+      "A pawn move that opens the diagonal to your own king costs more than the square it wins, because the king cannot move away from a diagonal as a piece can move off a file.",
+      "Before pushing a pawn near your king, look down the diagonal it opens before the square it gains."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Limit: the same push can be sound in a different position.",
+      "E.g. f5 with a knight on f6 and a bishop ready on d6 is a **Stonewall**, not a weakness.",
+      "The move is judged by who takes over the work the pawn gave up.",
+      "A break works when queen, bishop, rook and a pawn all arrive at the same square in the same move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opening the file against an uncastled king",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "**A pawn chain in front of his king protects him**: pawns on d5, e6, f5 are his king's shelter and your target at the same time.",
+      "Look at his pawns in front of his king first; if they are on the file his king stands behind, that file is your plan.",
+      "**The first opening move is a pawn offer**: e.g. e4 is given to the f5 pawn so the e-file and long diagonal open; the pawn is not the point.",
+      "Push the pawn that his own pawn can capture, so his recapture opens the line for you."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "**Count his tempi to castle against yours to open one file**: e.g. he needs three moves to castle, the file opens in two, so he loses the race.",
+      "Open the file he is behind and the diagonal his bishop covers, because both are closed by his own pawns and both cost him a piece to reopen.",
+      "**Piece sacrifices only pay while he cannot castle**: a check on e6 converts them into a queen on the sixth rank.",
+      "Count his king moves to safety before sacrificing anything; a sacrifice against a king who can still castle is a mistake."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "When he is undeveloped, take with check and keep taking, because every check gains a tempo he cannot answer.",
+      "**The finish needs his king to move**: once it steps to d8, every white piece with a check is worth more than the material it costs.",
+      "Limit: none of this works when his king is already castled and his pawns are on the other wing.",
+      "Limit: then opening the centre hands him the same files and diagonals, and the pawn offer simply loses a pawn."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Advanced pawns as liabilities and the outpost",
+   "pts": [
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "**A pawn pushed forward vacates the squares it defended**: e.g. b4 and b5 cost control of c4 and a5 before either square had a use.",
+      "Before pushing a pawn, name the squares it stops defending; if one is a square his knight wants, keep the pawn at home.",
+      "**The weak pawns are the ones left bare by the pushes**, e.g. a4 and b5 become targets that bishops and the rook on the seventh work against.",
+      "**The advanced pawn is a liability when blocked**: e.g. a b5 pawn must be defended by pieces that would rather do something else."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Take a pawn to b5 only when supported by a pawn on a4 and a rook that can reach the b-file, and when his knight has no c6 to go to.",
+      "**The outpost is worth a piece**: e.g. give a knight for the c4 bishop to put a rook on c4, where it stays for the next twenty moves.",
+      "Give a piece for the bishop that covers the outpost you want, then occupy it with a rook or knight that cannot be driven away by a pawn.",
+      "**Symmetry favours the better pieces**, not equal pawns: with queens off, the side with two bishops can still play."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**The ending is won by the king walking in**: two bishops and a rook take pawns one at a time while the enemy king is tied to b6.",
+      "In the ending, put the rook behind the passed pawn and use king and bishop to take everything else.",
+      "Limit: the push is right when it takes a square from his knight rather than from your own bishop.",
+      "E.g. b5 with a black knight on c6 and no a5 for it wins the initiative instead of losing it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The e5 push that takes the knight's squares",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Choice at move 22: between 22.e5, past Black's blockade of d4 and e6, and 22.f5, the immediate break on the other wing; the criterion is the count of squares the pawn takes from his pieces.",
+      "A pawn on e5 removes d6 and f6 from his knight; only then is the f-pawn break worth playing.",
+      "**Count the squares the pawn takes before it moves**: a pawn on e5 takes d6 and f6 from Black's knight and queen.",
+      "Black's knight stood on d7 with e5 as one of its four squares and f6 as another."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "When his pieces are cramped, push the pawn that takes their best squares rather than the pawn that opens a file you cannot use yet.",
+      "Before the break, count his pieces that could reach the square the pawn takes; two or more means the push gains on every one of them.",
+      "**The pawn pair is fixed already**: Black's c5 and d5 pawns had no bearing pawns on b-file or e-file since 15...bxc5, so neither could advance without giving White a square."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "**The bishop pair is the reason to fix them**: 19.Nxe6 fxe6 20.e4 gave White two bishops against knight and bishop, and the pair needs fixed pawns to work against.",
+      "With a bishop pair against bishop and knight, fix his pawns first and only then open the position.",
+      "**The pawn goes first and the break comes second**: the f-pawn break only worked because the knight on f8 had no square on f6.",
+      "Sequence given: 22.e5 Rb8 23.Bc4 Kh8 24.Qh3 Nf8 25.b3 a5 26.f5 exf5 27.Rxf5."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "**His pieces end up on the first two ranks**: after 28.Rcf1 Qd8 29.Qg3 Re7 30.h4 Rbb7 31.e6 Rbc7 both rooks are on the seventh and eighth, the queen goes between d8 and e8, the knight is on h7 and the bishop on c8.",
+      "When his pieces sit on the first two ranks, look for the pawn push that takes the last square they need, not the one that wins a pawn.",
+      "Final count: after 37.Qe4 Nf6 38.Rxf6 gxf6 39.Rxf6 and 41.Qf4, White's bishop on c4 and queen on f4 covered f7 and h6 while Black's two rooks, queen and bishop on c8 did nothing.",
+      "Limit: the push is wrong when his pieces can use the square it leaves behind."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "If his knight can reach d6 or f6 after the pawn moves, the advance gives him an outpost and your bishop pair has less to work with.",
+      "Count the pieces that gain a square, not only the ones that lose one."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...g5 in front of the king: a game",
+   "pts": [
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "At move 23, after 22...Nf7, Black chose 23...g5, pushing the g-pawn in front of the king, instead of 23...Nd8, keeping pawns at home; the criterion is king safety.",
+      "Do not play...g5 when your king is on g8 and White's knight can reach h5; it weakens h6 and g7 and gives the knight a target.",
+      "Play...g5 only when your queen and rook can attack first.",
+      "**g5 weakens h6 and g7**: the pawn leaves g7, so h6 and g7 have no pawn cover; a knight on h5 attacks g7 and f6.",
+      "**The knight reaches h5**: 24.Nh5 attacks g7 and f6 and cannot be kicked by a pawn."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "**The pawns cannot go back**:...g5 cannot be undone; holes on h6 and g7 stay for the rest of the game.",
+      "**The e-file decides**: 32.Re8+ puts the rook on e8, 33.Qg6+ brings the queen to g6.",
+      "**The rook trade opens g7**: 34.Rxf8+ Rxf8 35.Qg7# leaves the king no square and the rook on f8 unable to cover g7.",
+      "If Black waits, the pawns hold:...Nd8 and...Nf8 cover h7 and g6; pawns on g7 and h7 stay.",
+      "Keep pawns on g7 and h7 when you have no attack; if White plays Nh5, cover h7 with...Nf8."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Limit:...g5 is right when White's knight cannot reach h5 and your queen and rook can attack the king first; then it gains space without weakening the king."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn move in front of the king: bishops and a quiet queen move",
+   "pts": [
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "A pawn move in front of your castled king is permanent, and the opponent builds his plan on the square the pawn leaves.",
+      "Find the pawn move he made in front of his king; when he pushes a pawn beside his king, put a bishop on the line it opened.",
+      "The bishop pair aims at the king's wing, so the plan is the squares beside the weakened pawn; aim the knight at the dark squares beside that pawn.",
+      "The bishop on e4 looks along the h7 diagonal, and h7 is the square next to the king on g8."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "**An isolated queen's pawn is a weakness only when it can be blockaded**: when your bishops work, the pawn is the price of activity.",
+      "A quiet queen move to d6 offers an exchange and takes the c7 square from his rook, so his plan is stopped before it starts.",
+      "When your queen can reach d6, look at the exchange offer; offer the exchange only when three pieces attack his king.",
+      "**Keep the tension**: taking first does the opponent a favour; do not take, keep tension and let him choose."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "When he offers a trade, keep the tension and calculate the capture.",
+      "A knight on the sixth rank takes the escape squares, and the queen's mate threats do the rest.",
+      "The knight goes to g6 and then h4, where it attacks g2; when your knight reaches g6, look for h4 next move.",
+      "A pawn on g4 stays a target for the whole game; a queen on e2 keeping the knight on f3 defended is not enough.",
+      "Limit: the exchange offer fails when his rook can take your queen or when the weakened pawn can be defended by a piece."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Limit: then the isolated pawn is simply weak, and his extra rook decides the endgame."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn move that weakens two squares: a temporary pawn sacrifice for the light squares",
+   "pts": [
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "7...d6 is the mistake: Black should play...Bb7 at once, because d6 weakens e6 and c6.",
+      "Note the pawn move that weakens two squares; use it when his pawn move has weakened two squares.",
+      "10.d5 and 11.e4 give White space and a light-square grip; take space with your pawns on the other wing.",
+      "E4 is called a **temporary pawn sac** for the light squares; sacrifice a pawn to open the file.",
+      "12.Ng5 and 13.Ncxe4 use the squares the pawns left; put the knight on the square the pawns left."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "The bishop on b7 is a bad piece; use it when your bishop is better than his.",
+      "14.Ne6 and 15.Bxe4 win the pawn back with a strong position.",
+      "19.Na7 and 20.Nc6 use the c6 square; this is called the **x-ray grip**.",
+      "22.Qf5 trades queens, and 30.c7 makes the passed pawn that wins.",
+      "Trade queens when your passed pawn is the better piece; use it when you can make a passed pawn on the c-file."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Limit: a pawn sac for squares is good only while the squares stay yours.",
+      "If his bishop reaches b7 and covers c6, the pawn is gone for nothing, and the plan must wait for another weakness."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A direct attack from a Dutch structure",
+   "pts": [
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "7...Ne4 8...Nxc3 9...f5 give Black the Dutch plan from a Queen's Indian move order; 9...f5 controls e4 and prepares Qh5.",
+      "Find the structure that gives you a direct attack; put your pawns on the light squares and keep the dark bishop.",
+      "...Bf6...Qe8...Rc8 and...d6 prepare the attack on the h-file; open the file where his king stands.",
+      "Use it when his h-pawn has moved and the h-file is open.",
+      "18.h3 was an inaccuracy; 18.h4 was stronger."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "...Nb4 and...Be4 give the knight a way back and cover c2; use it when your bishop on e4 covers the mating square.",
+      "23.g4 was the big mistake; 23.h4 held, 23.g4 lost on the spot.",
+      "Finish given:...fxg4 Qxe4 gxh3 Bh1 h2+ Kg2 Qh3#; Bh1 does not stop...h2+...Qh3#.",
+      "Cover the escape square before you take the pawn; take the pawn that opens his king.",
+      "Use it when his king is on g2 and your queen can reach h3."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Limit: a direct attack needs a target.",
+      "If he can play h4 and keep the h-file closed, the queen on h5 runs out of squares, and the pawn on f5 is a weakness in the endgame."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Ranking the checks: the pawn that blocks becomes the mate square",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Four checks were there: queen capture on g7 and queen checks on g8, e8 and f8; most were worth nothing.",
+      "List the checks; drop ones with no follow-up and no piece to use the new line.",
+      "When many checks exist, rank them by what they gain.",
+      "The check on e8 had no follow-up.",
+      "The check on g8 restricted the king, but no piece could use it; a check that locks the king is only good if a piece can use it."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "",
+     "sub": [
+      "The capture on g7 opened a line, but no piece could use that either; a check that opens a line is only good if a piece can use it.",
+      "When no piece can use the new line, drop the check.",
+      "**The check on f8 was the move**: it removed a defender and made back-rank squares weak, including g8.",
+      "Keep the check that removes a defender; find the check that makes the enemy give up material or block.",
+      "If the king goes to h7, the bishop check on f5 is crushing; the queen then must give herself up, or a pawn must block on g6."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "The pawn on g6 does not save Black: g6 becomes a killer square and the bishop takes there.",
+      "**Pawns near the enemy king are attacking resources.**",
+      "Look at the square the blocking pawn lands on; take there with your bishop.",
+      "The square a pawn blocks on can be the mate square; when the enemy must block with a pawn, look at that square.",
+      "When your bishop can take the blocking pawn: mate; so the check on f8 was crushing and the mate came from the bishop on g6."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "Limit: the mate works only when Black moves the king to h7.",
+      "Black can also take the queen on f8 with the rook, and then the attack stops.",
+      "The queen check needs the f8 square empty of that rook first."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "the lecture says 23.h4 held (23.h4 held",
+   38
+  ],
+  [
+   "The transcript does not give that answer, and it is not checked here.",
+   "ref"
+  ]
+ ]
+}

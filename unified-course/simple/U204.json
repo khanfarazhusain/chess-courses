@@ -1,0 +1,141 @@
+{
+ "id": "U204",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Two against one on a wing",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two pawns against one on a wing produce a passed pawn when the opponent has no pawn on the file the second pawn uses, as b4 against a6 does.",
+      "Count the **majorities** on both wings before trading queens; the side with two against one usually wants the queens off.",
+      "The pawn that queens is the one furthest from his king, so the pawn on b4 runs while the black king sits on f8 and cannot cross in time."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Put the rook **behind** the passed pawn, not in front, on the file of the passed pawn before pushing, since every push then gains a tempo against whatever blocks the file.",
+      "The pawn on the other file is spent, and it buys the move that puts the rook on the seventh rank: a4 and Ra7 are the price of the b pawn.",
+      "Spend the other pawn first if it gains a rank or a tempo for the rook.",
+      "The promotion is covered by the rook on the eighth, and the check on a8 makes the pawn cost a rook rather than win one."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "When he gives the rook for the pawn, the rest is technique: rook and two pawns against a bare king wins in every line.",
+      "When defending, put the rook in front of the pawn and the king on the promotion square, and keep the king there.",
+      "Limit: the majority wins nothing when the defender's king is already on the promotion square and his rook is in front of the pawn; then two against one only draws, and the winning plan must be found on the other wing or not at all."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The open king: no pawn on f7",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A king on g8 with no pawn on f7 has one fewer defender, so every piece reaching the seventh rank is a threat, not just a nuisance.",
+      "Look at his f-pawn before anything else; if it has moved, the seventh rank and the e6 square are open.",
+      "The pawn that covers f7 is the first target, and taking it with a bishop for two pawns is sound when the queen check follows at once.",
+      "Give a bishop for two pawns only when the next move is a check with the queen and the third move takes something."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The bishop on b7 is a **cargo piece** once the queen reaches b3, since it has only one defender and cannot move to a better diagonal.",
+      "Put the queen on the file of his bishop before attacking the king; the bishop is worth more than the tempo.",
+      "Count the defenders of the seventh rank before the queen goes there: one rook and one knight, and the knight is the one that has to move.",
+      "The knight on d6 is the whole plan, because from d6 it attacks the rook and covers f7 in the same move."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The mate comes from his own pieces, since his knight takes the queen on the eighth rank and blocks the only square his king could use.",
+      "When he is a pawn up but his king is open, count his king's defenders, not his pawns; his own pieces will block the mate.",
+      "Limit: the plan fails when his f-pawn is still on f7 and a rook covers the seventh rank; then the bishop on e6 is taken by the pawn that has not moved, the check is answered by a piece, and the extra pawn buys nothing."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Choosing between captures by what he can occupy",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "When two moves compete on the same pawn, choose by **what he can occupy afterwards**, not by which one keeps the pawn count level.",
+      "With two recaptures, take with the pawn whose removal costs you the fewest squares, not the one nearest the centre.",
+      "Test each option by naming his next three moves; if one leaves a knight on a square you cannot cover, that option has lost already.",
+      "Before choosing, write down his three best replies to each capture; the choice with no good reply is the move."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A pawn that can be blockaded is not a threat, while a square you open for his knight can never be closed again.",
+      "Keep and centralise the bishop without a counterpart, which is why the bishop goes to b3 and then to a4 rather than being traded: walk it towards the long diagonal instead of trading it for a knight.",
+      "The rook on the seventh is the payment, since it takes the piece defending the square the knight is using.",
+      "When a piece up in a queenless position, put a rook on the seventh before collecting pawns."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The mate arrives on the back rank while his king is still walled in by his own pieces, and no move of his covers the square in time.",
+      "Limit: the quiet capture is wrong when his knight has no route to the hole anyway; then taking towards the centre gains space for nothing and the cautious capture only hands him a free file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The exchange sacrifice and the exposed king",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A rook for a knight is worth only the attack it buys; here the white king on e1 gives the black queen checks that material cannot buy.",
+      "Before taking an exchange, count the checks he gets afterwards; if the queen reaches your king in one move, the exchange is a loan.",
+      "Make the sacrifice on a square that does not matter, since the knight on a8 is far from both kings and the rook it takes was doing nothing.",
+      "Take on the side where your king is not, and only when the resulting rook can join the attack in two or three moves."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The check comes at once: 19...Qa5+ is available the moment the knight lands on a8, which is exactly what an exchange should not allow.",
+      "The black king is already safe on f7, so the extra rook has no target and the bishops get the squares in front of the white king instead.",
+      "With a king on the back rank, put a bishop on the diagonal and a queen on the file before bringing the last rook across.",
+      "The white king has to walk, from e1 to d1 to c1, and every square on that walk is a square the queen can use."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The ending is won by the queen alone, since the last moves are checks and captures with nothing to defend.",
+      "Against an exchange down, keep the queen on and look for the perpetual, and never trade queens to \"simplify\".",
+      "Limit: the exchange is good when it removes the defender of the squares in front of his king; a rook taken on f8 or h8 with his king still on g8 is worth more than a rook taken on a8 with his king on f7."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

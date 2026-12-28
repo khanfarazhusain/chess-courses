@@ -1,0 +1,74 @@
+{
+ "id": "U133",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The agenda rejects moves",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Positional calculation** means the **agenda rejects moves**, not the engine.",
+      "Count the agenda first: which squares and files do I need?",
+      "Keep the **majority** (e.g. b5 keeps three pawns against two); a four-to-three majority makes a passer, so push it with pieces behind.",
+      "A **self-pin** can be correct when the bishop has no better square.",
+      "One move can do two jobs (e.g. Qd6 defends and prepares Rd8)."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Write the agenda down before calculating (**majority, structure, king safety, piece activity**) and then reject every line that breaks it, however tempting.",
+      "Accept a self-pin when the alternative is a dead piece (calculate the pin, do not admire it).",
+      "Prefer the move that clears an obstacle and attacks something (e.g. Ng6 hit e6 and unpinned the h-file).",
+      "Count pawns last when the opponent has no king; count squares first."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Limit: the agenda can be wrong.",
+      "In one game 21...Bxd5 was good only because the follow-up ...Qd6 and ...Rad8 was seen to the end.",
+      "In another game 13...Nd5 was already an inaccuracy, and 15.e5 punished it.",
+      "An agenda without calculation is a slogan, and calculation without an agenda is a computer's guess."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Calculation serves the plan",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**Calculation serves the plan**: its job is to keep the plan safe, not to replace it.",
+      "While you improve the position, check the opponent's threats and parry them; a defensive move can improve a piece (the knight that stops a threat can attack later).",
+      "**Prevention** may delay the plan, and a delayed plan is better than a lost position; a quiet **prophylactic move** can be the strongest move on the board.",
+      "Do not create a new weakness to stop an old threat."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Procedure: name the plan (the **pawn break**, the file, the piece), name the opponent's threats to it one by one, find the move that stops the threat and helps the plan; if none exists delay the plan and defend; check that the defensive move creates no new weakness; when the threats are gone play the plan.",
+      "Tips: a threat you have not counted can end the plan; a defensive move that improves a piece costs nothing; do not stop a threat with a pawn move unless you must; a plan that waits is still a plan."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Use it when ready to push the pawn break (check the checks first), the opponent repeats one threat (stop it for good), your piece is passive (defend with it), or the position is quiet (improve a piece, do not force).",
+      "Limit: defence can become the whole game; a player who answers every threat drifts into passivity and never plays the plan; prevention is a step, not a destination (the plan should go forward as soon as threats are handled)."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

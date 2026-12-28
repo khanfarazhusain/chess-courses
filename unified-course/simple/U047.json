@@ -1,0 +1,70 @@
+{
+  "id": "U047",
+  "secs": [
+    {"h": "Answer an attack with a bigger attack", "pts": [
+      {"n": 1, "x": "A counter-threat answers an attack with a bigger one, instead of moving the attacked piece.", "sub": [
+        "Before you run, ask what you can take.",
+        "Look at his king and his undefended pieces, not at your attacked piece.",
+        "His move may look strong and hit your queen. Still ask if you can do more: laugh at it or parry it."
+      ]},
+      {"n": 2, "x": "How to find it:", "steps": [
+        "List what he threatens. Count his threats first.",
+        "List your checks and your attacks on undefended pieces.",
+        "Compare the lists and choose the bigger threat.",
+        "Play the counter-threat, let him answer it, then take your material."
+      ]},
+      {"n": 3, "x": "What makes a counter-threat bigger:", "sub": [
+        "A check is the strongest, because he must answer it.",
+        "It must really be bigger: taking your rook means nothing if you mate first.",
+        "A back-rank mate beats any material threat. When your queen is attacked and his back rank is weak, use it.",
+        "If his queen is busy taking your piece, it is not defending."
+      ]},
+      {"n": 4, "x": "Special cases:", "sub": [
+        "The lifeline: two of your pieces hang but protect each other, so both are saved (when two of yours hang and he has a loose piece).",
+        "A pinned piece can still give check (the counter-pin). So a pin can be broken by a check.",
+        "It also saves drawn games: one sacrifice can lock the position into a draw."
+      ]},
+      {"n": 5, "x": "His king in the centre is the bigger issue: use it.", "sub": [
+        "Look for a check before you save your queen. In one game Qd7+ started the punishment.",
+        "His king is the real target, and your queen can be given.",
+        "Count his king's squares and calculate the forcing line to the end before you decide.",
+        "If the checks work, ignore his threat: you mate or win more than you lose.",
+        "When his threat is slow, you can check at once. You have more attackers than he has defenders."
+      ]},
+      {"n": 6, "x": "When a rook attacks your queen, look for a piece move that attacks his queen.", "sub": [
+        "A queen move loses a tempo; a piece move can gain one.",
+        "Before you move the queen, list every reply with a piece that checks or captures.",
+        "Prefer one with a threat of your own, above all with check, so he must answer twice."
+      ]},
+      {"n": 7, "x": "In one game the point was the check after.", "sub": [
+        "23...Bg4 24.Nxg4 Nxg4+ took back on g4 with check and forced his queen to take. So the queen on b3 was safe.",
+        "Two queens were attacked, and only one side could answer with a check. That was the whole difference.",
+        "The knight fell on the same move: 25...Qxc2 won a piece, because the c2 knight was defended only by the queen that had to leave e2.",
+        "The same pattern won the exchange: 26...Nxf2 27.Rxf2 Qxf2, a rook for a knight, with White's king on h2.",
+        "Rule: take the pawn in front of the castled king with a knight when the king is on h2 and no rook can reach the f-file.",
+        "Then the rooks came to the file with ...Rh6, ...Rg6 and ...Rd8, and the material became a won ending."
+      ]},
+      {"n": 8, "x": "When you park your queen near his pieces, keep it defended by a pawn, so his counter-attack does not win it."},
+      {"n": 9, "x": "Limits:", "sub": [
+        "A counter-threat loses when his threat is faster. If he mates or wins your queen next move, attacking a rook is too slow.",
+        "If the checks run out, you lost your queen for nothing. Prove the mate before you ignore his threat.",
+        "When his threat wins material outright and no check follows, your bigger threat is only a bluff and costs the game."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U047.p1": [
+      ["counter-threat answers with larger attack instead of moving piece", 1], ["before running ask what you can take", 1], ["look at king and undefended pieces not attacked piece", 1],
+      ["list his threats, your checks/attacks, compare, choose bigger; play, let him answer, take", 2],
+      ["check strongest, must answer", 3], ["must be bigger: rook means nothing if you mate first", 3], ["back-rank mate beats material; queen attacked + weak back rank use it", 3], ["his queen busy taking not defending", 3],
+      ["lifeline: two hanging pieces protect each other, both saved; two hang + he has loose piece", 4], ["pinned piece can give check, counter-pin; pin broken by check", 4], ["saves drawn games: sacrifice locks into draw", 4],
+      ["his move looks strong threatens queen; ask if you can do more; laugh or parry", 1],
+      ["king in centre bigger issue; check before saving queen; Qd7+ starts punishment", 5], ["king real target, queen can be given", 5], ["count king squares, calculate to end", 5], ["checks work: ignore threat, mate or win more", 5], ["slow threat: check at once; more attackers than defenders", 5],
+      ["rook attacks queen: piece attacking his queen; queen move loses tempo, piece move gains", 6], ["list checking/capturing piece replies before moving queen", 6], ["prefer one with own threat, esp check, answer twice", 6],
+      ["23...Bg4 24.Nxg4 Nxg4+ recapture with check forces queen to take; Qb3 safe", 7], ["two queens attacked, only one side answers with check", 7], ["25...Qxc2 wins piece, c2 knight defended only by queen leaving e2", 7], ["26...Nxf2 27.Rxf2 Qxf2 rook for knight, king h2", 7], ["knight takes pawn in front of castled king when king h2 and no rook reaches f-file", 7], ["...Rh6 ...Rg6 ...Rd8, won ending", 7],
+      ["queen near his pieces defended by pawn", 8],
+      ["loses when his threat faster; mate/queen next move, attacking rook too slow; count his threats first", [9, 2]], ["checks run out queen lost; prove mate", 9], ["his threat wins material outright no check: bluff costs game", 9],
+      ["the lecture's (source wording)", "ref"]
+    ]
+  }
+}

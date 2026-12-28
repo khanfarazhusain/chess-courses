@@ -1,0 +1,201 @@
+=== M77|The Master Method: Seven Steps|middlegame
+L 1 STOP: what did their last move do? Am I in check or attacked?
+L 2 SIGNS: what is weak: loose piece, half-guarded piece, stuck piece, open king?
+L 3 LIST: all my checks, then captures, then threats.
+L 4 PICK: which move on the list hits the most signs?
+L 5 PLAY: in my head, what is their best reply to each move, until it is quiet?
+L 6 SAFETY: after my line, what can they do to me?
+L 7 JUDGE: who has more material, the safer king, the better pieces and pawns?
+C The whole method: learn this card|LOOK: 1 Stop, 2 Signs (no move yet);THINK: 3 List, 4 Pick (choose a move);PROVE: 5 Play, 6 Safety, 7 Judge (check it before you touch it);Remember it as: Stop, Signs, List, Pick, Play, Safety, Judge|any
+C Step 1: STOP|Ask: what did their last move do?;Am I in check, or is something of mine attacked?;Keep your hand off the pieces|calm
+C Step 2: SIGNS|Ask: what is weak on their side?;Loose piece: no defender;Half-guarded: one defender, one attacker;Stuck piece: no safe square;King: how many free squares?|loose
+C Step 3: LIST|Ask: what forcing moves do I have?;Say them in this order: checks, captures, threats;List all first, do not analyse yet|manycaptures
+C Step 4: PICK|Ask: which listed move uses the most signs?;Spice means the extra job a move does: opens a line, shares a square, locks the king;More jobs, calculate it first|common
+C Step 5: PLAY|Ask: what is their best reply?;Go move by move: my move, their reply;Do not stop while a check or capture is left|long
+C Step 6: SAFETY|Ask: what can they do to me now?;Look for their checks, then captures;If it hurts, go back to step 3 and take the next move|material
+C Step 7: JUDGE|Count material;Then king safety, active pieces, pawns;Better than before: play it. If not, take another move|positional
+Q What is the order of the seven steps?|Stop, Signs, List, Pick, Play, Safety, Judge|List, Stop, Play, Judge, Signs, Pick, Safety|Signs, Judge, List, Stop, Safety, Play, Pick|Play, Safety, Stop, List, Pick, Signs, Judge
+Q Which steps come before you choose a move?|Stop, Signs, List|Play and Judge|Safety and Judge|None
+Q In step 3 the order is?|Checks, captures, threats|Threats, captures, checks|Captures, threats, checks|Any order
+Q Which steps prove the move?|Play, Safety, Judge|Stop and Signs|Only List|Only Pick
+Q Step 6 finds a problem. What now?|Go back to the list and take another move|Play it anyway|Resign|Skip judging
+
+=== M78|Read the Signs|hangingPiece
+L Which enemy piece has no defender?
+L Which piece has one attacker and one defender?
+L Is their king short of squares, is any piece trapped?
+L Is one of your own pieces blocking your attack?
+C The undefended piece|A piece with no defender is a target;Attack it with tempo or take it|loose
+C The semi-protected piece|One attacker, one defender;Add an attacker or remove the defender|semi
+C The trapped or restricted piece|It cannot run;Attack it|trapped
+C The weak back rank|The king has no escape square;Sacrifice or block to open the rank|backrank
+C Your own piece in the way|Moving it opens a line;Move it with tempo|liberation
+T Signs add up|One sign alone rarely wins;The best move uses two or more|loose
+T Check your own side too|Ask the same questions about your pieces;Do not be the one who gets hit|ownloose
+F A sign that cannot be reached|A loose piece you cannot attack is only a fact;Do not plan around it|notgreedy
+Q Semi-protected means?|One attacker and one defender|No defender|Three defenders|A pawn
+Q A weak back rank means?|The king has no escape square|The rooks are doubled|No pawns left|The king is castled long
+Q Where do signs come first?|Before looking for moves|After moving|Only in endgames|Never
+
+=== M79|The Weakness of the Last Move|capturingDefender
+L Which square did their last move stop guarding?
+L Which square will their forced reply leave behind?
+L Can you reach that square at once?
+C Every move gives up squares|A moved piece no longer guards what it guarded;Say which square it left|lastmove
+C It appears inside your line too|After your check, look at what their reply stopped guarding;The next check often lands there|lastmove
+T name it before you calculate|Say the move as a sentence: it covers this and leaves that|lastmove
+T the recapture leaves a hole|A piece that takes back has left its post|sacrifice
+T your own move too|Ask which square your move leaves;Your blunder comes from there|calm
+F a weakness with no follow-up|If no piece can use it, it is worth nothing;Take the next candidate|notgreedy
+Q The weakness of the last move is?|A square the moved piece no longer guards|A lost pawn|A bad clock|An open file always
+Q When is it useful?|When you can use it at once|Always|Never|Only in the endgame
+Q How long does it last?|Until they repair it|The whole game|Two moves always|Forever
+
+=== M80|Checks: the First List|mateIn3
+L Write every check, even the silly ones.
+L Count their legal replies to each.
+L Which check takes a square from the king?
+C A check is the most forcing move|They must answer it;Fewer replies mean an easier line|check
+C The only check|Never reject it just because it looks bad;Follow it one move|onecheck
+C Many checks|List them all;Test and drop quickly|manychecks
+T fewest replies first|A check with one reply is the cheapest to calculate|fewest
+T the check with a sacrifice|A forced capture chooses their move for you|sacrifice
+T check again after the reply|The board changed, a new check may have appeared|long
+F the obvious check is not always best|Compare what each reply gives them;A check that helps them is bad|manychecks
+F a check is not a plan|If nothing follows, look at captures and threats|quiet
+Q Which check first?|The one with fewest replies|The flashiest|The longest|The one nearest your king
+Q An only check that loses a piece?|Still calculate it|Ignore it|Resign|Offer a draw
+Q After a check you must?|Look for new checks|Stop calculating|Trade|Castle
+
+=== M81|Captures: the Second List|sacrifice
+L List every capture and the recapture.
+L Which squares and lines does the capture open?
+L What does the recapturing piece leave behind?
+C Captures come second|They do not force a reply as much as a check;Look at the biggest gain first|capture
+C The capture that opens a line|The opened square can matter more than the piece|liberation
+C The capture that removes a defender|Take the guard, then use the square|lastmove
+T many captures on the board|Write the likely recapture for each;Calculate only the promising ones|manycaptures
+T the capture that is a sacrifice|Count what the line buys, not what you give|sacrifice
+F do not recapture on reflex|The recapture is the move they prepared;Look for a check first|calm
+F the free piece can be bait|Check what taking it allows|notgreedy
+Q Captures come?|After checks|Before checks|Only last|Never
+Q Before capturing, ask?|What the recapture frees|Who is older|The clock only|Nothing
+Q A sacrifice is judged by?|What the line buys|The value given|How it looks|The opening
+
+=== M82|Threats and Quiet Moves|quietMove
+L If they could not move, how would you mate?
+L Which quiet move threatens that?
+L Do they have a check that comes first?
+C The mate threat|It limits their replies almost like a check;Use it when checks and captures give nothing|threat
+C The quiet move|No check, no capture;It takes squares or adds the last piece|quiet
+C Two threats|They can answer only one|quiet
+T solve the mate as if they had no reply|Then check their best defence|threat
+T a quiet move in the middle of a line|Forcing moves first, then one quiet move finishes|quietmiddle
+F a threat gives them a free move|Count their checks before you play it|threat
+F when you want a quiet move|Check the square it leaves loose first|quiet
+Q A threat is weaker than a check because?|They have more replies|It is illegal|It wins less|It is slower always
+Q Before a quiet move?|Count their checks|Offer a draw|Trade queens|Nothing
+Q Two threats at once?|Usually decide the game|Are a mistake|Change nothing|Lose tempo
+
+=== M83|The Five Spices: Weakness and Common Squares|mateIn2
+L Does the candidate leave them a new weakness?
+L Which square do two of your pieces share near the king?
+L Pick the move with more than one spice.
+C Spice is what a move does besides forcing|Weakness, common square, liberation, interference, lock;Two spices are better than one|common
+C The common square|Two pieces on one square near the king;One lands, the other guards|common
+C The battery|Two pieces on one line already share squares|backrank
+T find the shared square first|Then bring the piece that lands on it|common
+T combine with the last-move weakness|The reply often frees your shared square|lastmove
+F a shared square they defend|Count defenders before you build on it|notgreedy
+Q A common square is?|A square two of your pieces cover|The centre|A square of the king only|A dark square
+Q How many spices are there?|Five|Two|Ten|One
+Q Two spices in one move?|Calculate it first|Ignore it|It is illegal|Play without looking
+
+=== M84|Liberation, Interference and Locking the King|clearance
+L Which of your pieces is boxed in?
+L Can you put a piece between their defender and its job?
+L How many free squares will their king have?
+C Liberation|Free your piece or line with a forcing move;Clearing a square counts too|liberation
+C Interference|Put a piece in the way of their defender|interference
+C Locking the king|Take the escape squares first;Then one check is mate|lock
+T count the squares before and after|A move that lowers the count has spice|lock
+T open the line with tempo|A check or threat while you clear the way|liberation
+F a lock without a mate|Holding the king in can cost material;There must be a finish|quiet
+F opening works for both sides|See what their pieces get too|notgreedy
+Q Liberation means?|Freeing your own piece or line|Trading queens|Castling|Promoting
+Q Interference means?|A piece cuts their defender|A double check|A pin of your own|A draw
+Q Lock means?|Their king has no free square|Your king is castled|The centre is closed|Pawns are blocked
+
+=== M85|See the Whole Line|long
+L Say each move and square in your head.
+L What is their most forcing reply at each turn?
+L Play one more move after your line ends.
+C Calculate before you touch a piece|See the line to the end;Say each move: piece, square, capture|long
+C One more move|After your last move, play their best reply too|long
+T mark the quiet moves|They vanish first from the picture|quietmiddle
+T follow the checks to the end|A material win may only be a step to mate|mate
+T in a long line go back one move|Not to the start|long
+F a line you cannot see is a guess|Then take the safe move|quietmiddle
+Q One more move means?|Check their reply after your line|Play twice|Skip their turn|Stop early
+Q Which moves are forgotten most?|Quiet ones|Checks|The first|Captures of the queen
+Q Visualising means?|Holding the board in your head|Moving pieces while thinking|Guessing|Using an engine
+
+=== M86|Do Not Panic: Their Best Reply|defensiveMove
+L Say their threat in one sentence.
+L Do you have a check before defending?
+L Test their quiet defence, not the polite one.
+C A threat is a reason to calculate|Not a reason to retreat or resign|calm
+C Check the checks even when behind|One check can change everything|behind
+C Find their best defence|A retreat or block is what people miss|long
+T under attack, list your checks first|Then captures, then a bigger threat|calm
+T material down|Look for the sacrifice that turns defence into attack|behind
+F not every position has a saving check|Then defend and keep the game going|positional
+F their line may have a sting at the end|Look past their last move|quietmiddle
+Q Your queen is attacked. First?|Look for checks and bigger threats|Move it at once|Resign|Trade
+Q When is a position lost?|When every line loses|When attacked|When behind a pawn|When short of time
+Q Whose defence do you test?|The best one|The weakest|The one you like|None
+
+=== M87|Evaluate at the End of the Line|crushing
+L Is anything forcing still left?
+L Count material, then king safety.
+L Then active pieces and pawns.
+C Judge only a quiet position|No check, capture or mate threat left;Then count and compare|material
+C The order of judgement|Material, king safety, piece activity, pawns|material
+C A winning position does not need mate|Win material, then stop and judge|material
+T compare two endings|Write each judgement in one sentence;Take the healthier one|positional
+T look at your own king at the end|A pawn is not worth an open king|sacrifice
+F the horizon|A capture can look good now and lose later;Look one move further|notgreedy
+F count after, not during|Material in the middle of a line means nothing|sacrifice
+Q When do you evaluate?|When the line is quiet|After the first capture|Before looking|Only at move 40
+Q What comes first in judging?|Material and king safety|The opening name|Pawn colour|The clock
+Q Is a mate needed to win?|No|Yes|Only for White|Only in blitz
+
+=== M88|Critical Moments, Time and the Safe Move|advantage
+L Is this a critical moment: tension, alignment, surprise, sacrifice?
+L Is the move reversible?
+L What is your safe move if the line fails?
+C The key moment|Several captures, aligned pieces, a surprise, a sacrifice;Spend your time here|manycaptures
+C The safe move|Calculate the forcing line, keep one safe move ready|positional
+C A move you cannot take back|Demand a forced line, not a hope|sacrifice
+T intuition first, then verify|Name the move you like and test it|any
+T short of time|Choose the short forcing line|onecheck
+F long think in a quiet position|Play the plan and save the clock|positional
+F the simple tactic is missed most|Look at plain captures and forks before the brilliant idea|loose
+Q A safe move is?|Playable if the line fails|A sacrifice|Always the best|A draw offer
+Q When to think long?|At critical moments|On every move|Never|Only when winning
+Q Before an irreversible move?|Check the line|Play fast|Close your eyes|Offer draw
+
+=== M89|Think Backwards and Fix the Near Miss|sacrifice
+L Picture the mate you want.
+L Which piece or square is missing?
+L Which forcing move supplies it?
+C Start from the end|Picture the final position;Then find the moves that reach it|mate
+C The missing ingredient|A line that fails tells you what it lacked|long
+C Downsides meet strength|Their loose or cramped pieces plus your active ones|loose
+T remove the guard of the dream square|The clearing move is often a sacrifice|sacrifice
+T change the move order|The check that failed can work later|long
+T build first, then calculate|Tactics come from better pieces|quiet
+F a dream that needs cooperation|It must work against their best defence|notgreedy
+Q Working backwards means?|From the mate picture to the moves|Undoing your move|Reading the score|Playing slowly
+Q A failed line is?|Information|Waste|A blunder|Proof of a draw
+Q A downside is?|A fault in their position|Your extra pawn|A file|A clock problem

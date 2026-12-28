@@ -1,0 +1,282 @@
+=== M90|The Well-Placed Piece
+L Which of my pieces does the least?
+L Is it defended, can it move, does it hit something?
+L Which enemy pieces cannot join the game?
+C What well placed means|Defended, so it cannot be simply won;Real squares to move to;It hits something;It does not block its friends|good
+C Spectators|A piece that cannot reach the fight does not count;Count them on both sides before you attack|spectator
+C Do not block your own pieces|A piece in front of another cuts its line;Move it and the back piece comes alive|blocked
+T Improve the worst piece|Count the squares each piece controls;Move the poorest one to a square with more|good
+T Attack where they are absent|Two defenders that cannot reach the king mean attack|spectator
+F Safe is not the same as useful|A piece on the edge may be safe and still do nothing;Do not waste moves fetching an idle enemy piece|rim
+Q A piece is worth what it?|Controls|Cost at the start|Looks like|Has captured
+Q A spectator is?|A piece that cannot join the game|A pawn|The king|A traded piece
+Q First piece to improve?|The worst one|The best one|The queen always|None
+
+=== M91|Knights: Rim, Centre and Rerouting
+L Is any knight on the edge?
+L Can my knight reach the centre in two moves?
+C Knights off the rim|Centre: 8 squares;Edge: 4 or fewer;Corner: 2|rim
+C The central knight|From the centre it hits both wings|centre
+C A knight near the action|A knight must be close: it is slow to cross the board|centre
+T count before you move|Name the squares it will control|good
+T a supported knight is stronger|Put a pawn behind the square|outpost
+F a pretty square with nothing to hit|A central knight with no targets is decoration;Choose by what it attacks|centre
+Q Squares of a knight in the centre?|Eight|Four|Two|Twelve
+Q A knight in the corner controls?|Two|Eight|Six|None
+Q Why is a knight slow?|It crosses the board in many moves|It cannot jump|It moves one square|It cannot retreat
+
+=== M92|Outposts and Blockades
+L Is there a square no enemy pawn can ever attack?
+L Does my pawn support it?
+L Which pawn of theirs can I block?
+C The outpost|Deep square, usually rank 5 or 6;Supported by your pawn;No enemy pawn can ever attack it|outpost
+C Why a knight|It cannot be kicked;It hits their camp in every direction|outpost
+C The blockade|Put a knight on the square in front of a weak or passed pawn;The pawn is frozen|blockade
+T count pawns that can ever come|Not the ones attacking now|outpost
+T trade the piece that fights your square|Remove their guard first|guard
+T use it only with targets|The knight must attack something from there|outpost
+F the post has a price|The supporting pawn leaves squares behind it|apawn
+Q An outpost cannot be attacked by?|Enemy pawns|Enemy pieces|The king|Anything
+Q Best piece on an outpost?|Knight|King|Rook|Pawn
+Q A blockade stands?|In front of the pawn|Behind it|Beside it|On the back rank
+
+=== M93|Bishop or Knight
+L Are the pawns locked or mobile?
+L Are there targets on both wings?
+L Who can use an outpost?
+C The bishop likes open boards|Long diagonals;Attack and defence from far|bvn
+C The knight likes fixed pawns|Closed positions;Squares of both colours|nvb
+C The position decides|Count pawns, wings and outposts, not the names|bvn
+T give a bishop only for something|An outpost, damaged pawns, or the initiative|tradeb
+F do not trade by habit|Name what you get before you exchange|even
+Q The bishop grows when?|The board empties|Pawns are locked|Never|At the start
+Q The knight prefers?|Fixed pawns|Open diagonals|Empty board|No pawns
+Q Give a bishop for a knight when?|You gain something concrete|Always|Never|You are bored
+
+=== M94|The Bishop Pair
+L Do I own both bishops?
+L Can the position be opened?
+L If they have the pair, can I close it or take one?
+C Two bishops cover both colours|One cannot, two can;You choose which one to trade|pair
+C Play with the pair|Open lines;Play on both wings|pair
+C Facing the pair|Close the position;Or take one of the bishops|vspair
+T knights need posts against bishops|A knight that cannot be kicked holds its own|outpost
+T pawns open diagonals|Exchange pawns to give the bishops air|semi
+F the pair is not a law|Without targets or lines it may be worth nothing|bad
+Q The pair covers?|Both colours|One colour|Only the centre|Only the rim
+Q With the pair you should?|Open the position|Lock the pawns|Trade all pawns for nothing|Keep bishops home
+Q Against the pair?|Close it or trade one|Open everything|Give a knight away|Resign
+
+=== M95|Good and Bad Bishops
+L On which colour are my pawns?
+L How many squares does each bishop really reach?
+L Whose bishop has no opponent?
+C The bad bishop|Its own fixed pawns sit on its colour;It reaches very few squares|bad
+C Trade the bad one for their good one|Your worst piece for their best|tradeb
+C The bishop with no counterpart|Nothing can challenge it;Its targets are on its colour|unopposed
+T pawns on the other colour|Keep your pawns off your own bishop's squares|bad
+T before trading the fianchetto bishop|It guards a whole set of squares near the king|fianchetto
+F do not call every shut bishop bad|Count the squares it can actually reach;Pawns that can still move are not a prison|good
+Q A bad bishop is blocked by?|Its own pawns|Enemy knights|The king|The board edge
+Q A bishop without a counterpart is?|Unopposed on its colour|Always bad|Pinned|Trapped
+Q To fix a bad bishop?|Trade it or move pawns off its colour|Add pawns on its colour|Hide it|Ignore it
+
+=== M96|Colour Complexes
+L Which squares can their pawns never guard?
+L Do they still have the bishop of that colour?
+L Can my pieces get there?
+C A weak colour|Several holes of the same colour;Their bishop of that colour is missing|holes
+C Holes near the king|Those are mating squares|holes
+C The guard is the key|Exchange the piece that covers the colour|tradeb
+T after a pawn moves, note what it left|The hole is behind it|provoke
+T the fianchetto without its bishop|h6, g7, f6 or their mirrors become soft|fianchetto
+F holes with no attacker mean nothing|Your pieces must be able to reach them|holes
+Q A complex is?|Weak squares of one colour|A pawn chain|A castled king|A rook battery
+Q The piece that matters most?|Bishop of that colour|The other bishop|A rook on a1|The king
+Q One hole is?|A target|A full complex|Nothing ever|A draw
+
+=== M97|Opposite-Coloured Bishops
+L Are the bishops on different colours?
+L Are queens or rooks still on?
+L Am I attacking or defending?
+C In the middlegame: attack|Your bishop's colour cannot be defended by theirs|oppmid
+C In the pure ending: drawish|The defender can hold on its own colour|oppend
+C The phase decides|The same bishops mean opposite things with and without heavy pieces|oppmid
+T aim at their king on your colour|Bring queen or rook to the same squares|oppmid
+T in the ending count passed pawns|One extra pawn is often not enough|oppend
+F a draw is easier, not certain|Passed pawns far apart still win|oppend
+Q Opposite bishops with queens favour?|The attacker|The defender|Nobody ever|The one with fewer pieces
+Q Bishops and pawns only?|Often a draw|Always a win|A forced mate|Illegal
+Q In attack use?|Your bishop's colour|Their bishop's colour|Both bishops of theirs|No bishop
+
+=== M98|Rooks on Files and Batteries
+L Which files have no pawns?
+L Which files have only their pawn?
+L Can I double there?
+C Open file|No pawns at all;A road to the seventh|open
+C Semi-open file|Only their pawn;That pawn is the target|semi
+C Battery and doubling|Two heavy pieces on one line;Two rooks beat one|battery
+T take the file before they do|The first to double usually owns it|open
+T name the entry square|A file matters only if you can enter|seventh
+F a file with no entry is empty|Check the squares on it are free for you|open
+Q An open file has?|No pawns|One pawn of yours|Two pawns|A king
+Q Semi-open means?|Only the enemy pawn is on it|Half a rook|Closed by two pawns|No squares
+Q To take a file?|Bring both rooks|Leave it|Trade one for a pawn|Move the king
+
+=== M99|The Seventh Rank
+L Can a rook reach the seventh rank?
+L What pawns and which king are there?
+C The rook's destination|Attacks pawns on their home rank;Cuts the king off|seventh
+C Two heavy pieces there|Together they are often decisive|two7
+T use an open file to get in|The file is the road, the seventh is the goal|open
+T checks can carry you there|Gain a tempo on the way|seventh
+F no targets, no point|Ask what the rook attacks from there|seventh
+Q The seventh for Black is?|The second rank|The sixth rank|The eighth|The fifth
+Q A rook on the seventh?|Hits pawns and boxes the king|Only defends|Cannot move|Is trapped
+Q Road to the seventh?|An open file|The long diagonal|The corner|A closed file
+
+=== M100|Rook Lifts and Pivots
+L Is my third rank clear?
+L Where is their king?
+L How many moves to get the rook over?
+C The rook lift|Back rank to the third;Then across to the king|lift
+C The pivot|A rook already lifted slides to the attacking file|pivot
+T count moves and guards|Choose the route that arrives first|lift
+T lift when the files are closed|The rank is the other road|pivot
+F do not leave your back rank bare|Check what the rook was guarding|qdefend
+Q A rook lift goes to?|The third or fourth rank, then sideways|The corner|The enemy back rank|The centre file only
+Q Lift when?|Files are closed and the rank is clear|Always|Never|In pure pawn endings
+Q Before lifting check?|Your back rank|The clock only|Your knights|Nothing
+
+=== M101|Where the Queen Belongs
+L Which square covers the most?
+L Who can chase my queen?
+L Is my own king still defended?
+C The queen that hits many things|Count the targets from the square|qmany
+C The queen in front|Deep squares press on the king|qforward
+C The queen as defender|Near the king when it is under fire|qdefend
+T add up attackers on one pawn|Three attackers against one defender wins|qmany
+F an exposed queen loses tempo|If their pieces can chase it, you gave them moves|qforward
+Q A good queen square?|Covers the most and cannot be chased|Is in the corner|Blocks your bishop|Is next to their pawns only
+Q Before moving the queen deep?|Count who can attack it|Trade rooks|Castle long|Nothing
+Q Queen near own king means?|Defence|Resignation|A mistake always|A draw offer
+
+=== M102|Space
+L How many squares do I control in their half?
+L Who is cramped?
+L Should I trade or keep pieces?
+C Space is mobility|More squares, faster switches from wing to wing|more
+C Count it|Squares your army controls in their half|more
+C Advanced pawns buy it|A pawn on the fifth takes squares from them|apawn
+T with more space, keep pieces|Let them queue behind each other|more
+T cramped? trade|Every trade gives your pieces air|less
+F overextended pawns are targets|Space needs support behind it|apawn
+Q Cramped side should?|Trade pieces|Keep all pieces|Push every pawn|Move the king out
+Q Side with more space should?|Avoid trades|Trade everything|Stand still|Give the space back
+Q Space is measured by?|Controlled squares in their half|Pawns captured|Time on clock|Pieces left
+
+=== M103|Restriction
+L Which enemy piece has few squares?
+L Can I cover the last ones?
+C Take squares, not pieces|A piece with no square is out of the game|restrict
+C Restriction buys time|While it watches, you act elsewhere|restrict
+T use pawns to restrict|A defended pawn does it for free|apawn
+T count their playable moves|Not legal moves: moves that do not lose|restrict
+F restriction must stop something|Squeezing while they attack your king is too slow|iniquiet
+Q Restriction means?|Taking squares away|Trading all pieces|Castling|Giving checks only
+Q A piece with no good square is?|Nearly out of the game|Very strong|Safe for ever|Promoted
+Q Best tool to restrict?|A supported pawn|The king first|A lone queen|Nothing
+
+=== M104|Prophylaxis: Stop Their Plan First
+L If they could move now, what would they play?
+L Can I stop it and improve at the same time?
+C Ask their question|What would they do with a free move?;Answer that before your own idea|prophy
+C The quiet safety move|A king step off the line can end the danger|kingstep
+C Stop it while improving|The best preventive move also does something|prophy
+T list their checks|Find the one move that kills most|prophy
+T safety first, then attack|Spend one move, then nothing can be pinned or checked|kingstep
+F prophylaxis without a threat wastes time|If their idea is slow, go ahead with yours|keep
+Q Prophylaxis means?|Preventing their idea|Attacking first|Trading queens|Castling late
+Q The first question?|What would they play?|What do I want?|How long is left?|Can I check?
+Q Spend a move on safety when?|The threat is real|Always|Never|Only when winning
+
+=== M105|Weaknesses: Find Them and Make Them
+L Which pawn or square can I actually reach?
+L Can a threat force a pawn to move?
+L What does that pawn leave behind?
+C Only a reachable weakness counts|A fault you cannot attack is only a fact|iso
+C Isolated pawn|No neighbour can defend it|iso
+C Doubled pawns|Fix them first, then collect|dbl
+C Provoke a weakness|A threat forces a pawn move;The square behind becomes yours|provoke
+T the hole in front of the king|A missing pawn is a road|hole
+T remove the protector|Attack the guard, not only the pawn|guard
+F never pay with your king|A small fault is not worth your shelter|qdefend
+Q A weakness counts when?|You can reach it|It exists|It is on a1|You have no pieces
+Q Pawn moves in front of the king leave?|Holes|More space always|A passed pawn|Nothing
+Q Isolated pawn means?|No friendly pawn on either side file|No piece near|Advanced pawn|A pawn on the rim
+
+=== M106|The Two Weaknesses
+L What is their first weakness?
+L Where is a second one, on the other wing?
+L Who switches sides faster?
+C One weakness can be held|Two on two wings cannot|twoweak
+C Two fronts|One move that looks at both wings|twowings
+T fix the first, then switch|Tie their pieces, then strike elsewhere|twoweak
+T use pieces that cross fast|Rooks and queens switch wings in one move|twowings
+F a second front needs open lines|In a locked board there may be none|bad
+Q The principle says?|Make a second weakness|Attack one forever|Trade everything|Stop attacking
+Q Who wins the race between wings?|The side with more space|The side with less|The side with one rook|Nobody
+Q The first weakness should be?|Fixed|Moving|Defended by pawns|Ignored
+
+=== M107|Exchanges With a Purpose
+L What does this trade buy?
+L Am I ahead or behind?
+L Which of their pieces holds everything together?
+C Name the benefit|Ahead, cramped, under attack, or removing a key piece|even
+C Ahead: trade pieces|Fewer pieces, fewer chances for them|ahead
+C Queen trades|Judge the board left behind|queens
+C Remove the defender|A trade that opens a square|guard
+T picture the board without them|If you like it, trade|even
+T behind: trade pawns, keep pieces|The reverse of being ahead|keep
+F no trade without a reason|Exchanging for its own sake helps them|less
+Q Ahead in material you trade?|Pieces|Pawns|Nothing|Your king
+Q Behind in material you trade?|Pawns|All pieces|Queens always|Nothing matters
+Q A good trade?|Buys something you can name|Is automatic|Is the first capture|Is any check
+
+=== M108|The Exchange Sacrifice
+L What do I get for the two points?
+L Do their rooks have an open file?
+C Rook for a minor piece|Sound when the minor piece or the squares matter more|exsac
+C Remove the key defender|The rook takes the piece holding the king together|exsac
+T count what comes back|Pawns, squares, open king: name them|exsac
+T follow up at once|A sacrifice without a threat fades|keep
+F for nothing it is just a loss|No target and their rooks active: do not do it|open
+Q The exchange is?|A rook for a minor piece|A queen for a rook|A pawn for a pawn|A bishop for a knight
+Q How many points do you give?|Two|Five|Nine|None
+Q It needs?|Something concrete in return|Luck|A closed king|Nothing
+
+=== M109|Positional Sacrifices
+L What squares or lines does the gift buy?
+L Can they give it back and be fine?
+C A pawn for position|It opens lines or takes squares;The pawn is spent, not lost|psac
+C A piece for position|No mate yet: the return comes later|piecesac
+C The initiative pays|Their pieces cannot act while you force|inisac
+T name the squares before you give|If you cannot, keep the material|psac
+T a tactic that serves the position|Use it to reach the structure you want|guard
+F no follow-up, no sacrifice|Without counterplay control it is only material down|piecesac
+Q A positional sacrifice is paid back in?|Squares, lines and activity|Money|A new pawn at once|Time on the clock
+Q Before giving a pawn?|Name what it buys|Close your eyes|Ask for a draw|Trade queens
+Q Without a plan it is?|Just less material|Always winning|A draw|Illegal
+
+=== M110|The Initiative
+L Who has to answer whom?
+L Does my quiet move threaten anything?
+C It is a count of replies|You hold it while they must answer|keep
+C It can be bought|A pawn or material for moves that force|inisac
+C It does not keep|One empty move hands it over|keep
+T each move asks a question|Check, capture or threat|keep
+T a quiet move only when safe|Count their threats first|iniquiet
+F the initiative does not cancel the count|If the threats run out, material decides|inisac
+Q You have the initiative while?|They must respond|You are ahead in pawns|It is your turn|You castled
+Q A move that threatens nothing?|Hands it over|Wins at once|Is illegal|Keeps it
+Q It is worth material only while?|Threats keep coming|The game is long|Queens are off|You have bishops

@@ -1,0 +1,175 @@
+=== M151|You Are in the Middlegame: Now What
+L Are most pieces developed and both kings safe?
+L What is the material?
+L Which structure and centre did the opening leave?
+C The signs that it has started|Minor pieces are out;Kings are castled or their place is decided;Rooks can see each other or a file|countwing
+C Stop playing by memory|The opening moves are done;Read this position|chain
+C The first look, once|Material, king safety, centre, pawn weaknesses, worst piece|isl
+T name the centre|Open, closed or tense: it decides the pace|opencentre
+T closed centre, look to the wings|There is time to prepare|closedcentre
+F do not launch an attack on arrival|First finish development and secure your king|worst
+Q The middlegame starts when?|Pieces are developed and kings are safe|Move one|Queens are traded|A pawn promotes
+Q First thing to do there?|Read the position and make a plan|Attack at once|Trade everything|Push a rook pawn
+Q A closed centre means?|Time to manoeuvre on the wings|Attack in the centre|The game is over|Nothing
+
+=== M152|The Routine for Every Move
+L 1 Guard: what can they do to me?
+L 2 Strike: checks, captures, loose pieces?
+L 3 Read: material, kings, centre, weak pawns?
+L 4 Aim: which one target?
+L 5 Improve: which is my worst piece?
+L 6 Move and check: is my move safe?
+C Remember it as G-S-R-A-I-M|Guard, Strike, Read, Aim, Improve, Move;Always in this order;Start again after every reply|loose
+C Why Guard comes first|A plan is worth nothing if a piece or mate drops|hold
+C Why Strike comes second|A forcing move beats any slow plan|focal
+C Read, Aim and Improve are for quiet positions|Pick one target;Each move serves it|smalledge
+T quiet position, use steps 3 to 5|Nothing forcing means plan time|worst
+T sharp position, stay on steps 1 and 2|Calculate to the end before moving|addatk
+F the routine does not calculate for you|It tells you where to look;Then use Stop, Signs, List, Pick, Play, Safety, Judge|obstacle
+Q The first step is?|Guard|Aim|Improve|Move
+Q If a forcing move wins?|Calculate and play it|Improve a piece instead|Offer a draw|Push a pawn
+Q After their reply?|Run the routine again|Keep the old plan blindly|Stop looking|Castle
+
+=== M153|Step 1 - Guard: What Can They Do?
+L What did their last move attack or open?
+L Is anything of mine attacked or loose?
+L Can they mate or reach my back rank?
+L Is an enemy piece in my half?
+C Read their last move|What it attacks, what it stopped defending|guardmate
+C Stop the mate threat first|Nothing else matters until it is met|hold
+C Back rank and luft|Make one square before a rook or queen arrives|makeluft
+C Stop their wing attack in the centre|Do not copy the pawns|countercentre
+T defend with a threat of your own|The best defence also attacks|active
+T quiet guarding move|It takes their idea away|prophy
+F do not defend what is not attacked|Then you lose a move;Go to step 2|loose
+Q Guard means?|Find their threat before your plan|Protect every pawn twice|Never trade|Move the king
+Q An attacked piece: you can?|Move it, take the attacker, or defend it|Only move it|Ignore it|Resign
+Q Luft is for?|The back rank|The centre|A passed pawn|The bishop pair
+
+=== M154|Step 2 - Strike: Forcing Moves First
+L Which checks do I have?
+L Which captures and threats?
+L Which of their pieces are loose?
+L Is there a focal square at their king?
+C Take what is free|A loose piece is the easiest point|loose
+C Find the focal square|Two or more attackers on one square|focal
+C Bring one more piece|Three attackers usually beat two defenders|focal3
+C Break the shield or remove the blocker|Material can be given for the king|shield
+T checks before captures before threats|The reply is most forced after a check|hunt
+T the obstacle decides|Ask which piece stops your mate and remove it|obstacle
+F no forcing move works|Do not force it: go to step 3|smalledge
+Q Order of looking?|Checks, captures, threats|Pawn moves first|King moves first|Random
+Q A loose piece is?|A piece with no defender|A pawn on the seventh|A pinned king|A rook on a file
+Q A key moment is when?|A forcing move can change the game|The clock starts|You castle|Pawns are locked
+
+=== M155|Step 3 - Read: Kings, Centre and Pawns
+L Who is ahead in material?
+L Where are the kings?
+L Is the centre open, closed or tense?
+L Which pawns are weak?
+C The centre sets the pace|Open: pieces and speed;Closed: wings and manoeuvre|closedcentre
+C Weak pawns are targets|Isolated, doubled and backward pawns|isolated
+C The IQP asks for activity|Its owner attacks, the other side blockades|iqp
+C Opposite castling is a race|Count moves, not pawns|oppcastle
+T the chain shows your wing|Play where your pawns point|chain
+T count pieces on each wing|Play where you have more|countwing
+F a weakness you cannot reach is not one|Then look elsewhere|backward
+Q Read means?|Material, kings, centre, pawns|Only material|Only the clock|The opening name
+Q Open centre favours?|Active pieces and king safety care|Slow manoeuvres|Locked pawns|Nothing
+Q Opposite castling?|Is a race of pawn storms|Is a draw|Stops attacks|Needs no plan
+
+=== M156|Step 4 - Aim: Choose One Target
+L Are three pieces already near their king?
+L Do I have a passed pawn?
+L Do they have a weak pawn?
+L Which wing do I own?
+C Aim at the king|Only with enough pieces and lines|storm
+C Aim with a pawn break|It opens the file or diagonal you need|cbreak
+C Aim with a wing break|On the side where you are stronger|wbreak
+C Aim to make a passer|Push the majority|majority
+C Aim with the open file|Rooks first, then the entry square|open
+T one target at a time|Add a second only when the first holds them|h7
+T support the passer and push|It forces their pieces to stand still|passpush
+F change the aim when the position changes|A trade or pawn move can remove the target|diag
+Q How many targets to start?|One|Five|None ever|All pawns
+Q King attack needs?|Several pieces and open lines|One piece|A passed a-pawn|A draw offer
+Q A pawn break is for?|Opening lines|Losing a pawn|Hiding the king|Trading kings
+
+=== M157|Step 5 - Improve and Trade Wisely
+L Which piece does the least?
+L Which square would it like?
+L Does this trade help me or them?
+C Improve the worst piece|One better piece improves the whole position|worst
+C Outposts and the seventh rank|The best homes for knights and rooks|outpost
+C Ahead in material, trade pieces|Keep pawns|even
+C Trade queens into a good ending|Only when the ending favours you|queenoff
+T rook to the seventh|It attacks pawns and traps the king|seventh
+T blockade before you attack the pawn|The knight is the best blockader|blockade
+F do not trade your attackers|While attacking, keep the pieces|keepall
+Q No tactic and no threat?|Improve the worst piece|Push any pawn|Trade everything|Wait
+Q Ahead in material?|Trade pieces, keep pawns|Trade pawns, keep pieces|Avoid all trades|Attack with the king
+Q Under heavy attack, trade?|Their attackers|Your defenders|Nothing ever|Pawns by your king
+
+=== M158|Step 6 - Move, Check and Judge
+L Is the square safe?
+L What did my piece stop defending?
+L Which forcing reply do they have?
+C Check the square|Count attackers and defenders after the move|piecesac
+C Imagine their best reply|Checks and captures first|guardmate
+C Judge after the line|Material with the take-back, king safety, activity|cash
+T when you see a good move, look for a better one|Run step 2 once more|hunt
+T calculate key moments to the end|Do not stop at the first move|qsac
+F never move on hope|If one reply refutes it, choose again|psac
+Q Before touching the piece?|Check it is safe|Offer a draw|Move fast|Close your eyes
+Q Judge a line?|After the last capture is taken back|After the first move|Before calculating|Never
+Q One reply refutes your move?|Choose another|Play it anyway|Hope they miss it|Resign
+
+=== M159|Ahead, Equal or Behind
+L What is the material count?
+L Who wants trades?
+L Where is my counterplay?
+C Ahead: simplify and stay safe|Trade pieces, remove counterplay|even
+C Equal: collect small edges|Improve, fix a target, add a second one|smalledge
+C Behind: stay active|Keep pieces that can create threats|active
+C With the better ending, head for it|Count the pawns first|queenoff
+T ahead, stop their idea first|Then continue converting|prophy
+T behind, make them solve problems|A passed pawn or a king attack|passpush
+F behind does not mean resigning|Many worse positions are saved|hold
+Q When ahead?|Simplify and remove counterplay|Complicate|Trade all pawns|Attack with the king only
+Q When behind?|Seek activity|Trade everything|Stop thinking|Move only the king
+Q When equal?|Make small improvements|Force a sacrifice|Offer mate|Do nothing
+
+=== M160|Key Takeaways from the Advanced Parts
+L Tactics and mates: is there a forcing win?
+L Calculation: have I checked their reply?
+L Position and pawns: what is weak, what is mine?
+L Attack and plan: where do I play?
+C Tactics|Look at every loose piece first: a piece with no defender is the easiest target;Then forks (one piece, two targets) and pins (a piece that must not move);Look for a defender that is overloaded: it guards two things and cannot keep both;On every move read checks, then captures, then threats, for both sides;Before your own idea, find their last move's threat|loose
+C Checkmates|A king boxed in by its own pawns is in danger on the back rank;Make one free square (h3 or a3) before a rook or queen arrives;Count the squares around their king: which can it use and who covers them;Name the mating square, then count attackers and defenders on it;Look for mate in one for both sides before every move|noluft
+C Calculation and evaluation|Stop: do not move on the first idea;Signs: loose pieces, trapped pieces, exposed king, pieces in line;List: every check, capture and mate threat, then pick two or three;Play them out to the last capture, including the take-back;Safety: find their best reply before you touch the piece;Judge: material, king safety, activity, pawns|obstacle
+C Positional chess|Improve the piece that does the least;A knight wants an outpost: a square no enemy pawn can attack;Rooks want open files and the seventh rank;A bishop is good when your pawns are not on its colour;Take away their squares and stop their idea before it starts|outpost
+C Pawn structure|A pawn never goes back: count the squares it stops guarding;Weak pawns (isolated, doubled, backward) are your targets;A square no enemy pawn can attack is a home for your piece;Play on the side where your pawn chain points;Break with a pawn only after your pieces are ready|isolated
+C Attacking the king|Attack only with more attackers than they have defenders;Each move should add an attacker or open a line;Do not trade your attacking pieces;Secure the centre first: answer their wing attack in the middle;Sacrifice only when the checks and follow-up are counted|focal
+C Planning|A plan is one target plus the pieces that can reach it;Choose by counting: which wing has more of your pieces and space;Fix the target, restrain its escape, remove its guard, collect it;Keep plans short, two or three moves, and recheck after each reply;No target: improve your worst piece|blockade
+T order them on the board|First: is there a mate or a tactic, for them and then for you;Second: calculate any forcing line to its end;Third: read position and pawns (weak pawns, outposts, open files);Fourth: decide where to play, the king or a wing;Last: make the plan and improve pieces;After every reply start again from the top|hunt
+F no rule replaces calculation|A takeaway tells you where to look, not what to play;When a move is check, capture or threat, calculate it through;A general rule loses to one concrete tactic;If unsure, find their best reply before you move|qsac
+Q Which comes first on any move?|Tactics and threats|Long plans|Pawn structure|The clock
+Q Pawn moves are?|Permanent|Reversible|Free|Unimportant
+Q An attack needs?|More attackers than defenders|One piece|A trade of queens|A passed a-pawn
+
+=== M161|Takeaway: the Middlegame Checklist
+L GUARD: mate threat, attacked pieces, intruders, back rank
+L STRIKE: checks, captures, loose pieces, focal square
+L READ: material, kings, centre, weak pawns
+L AIM: king, passed pawn, weak pawn or stronger wing
+L IMPROVE: worst piece, good trades
+L MOVE: safe square, their reply, judge
+C On arrival, read once|You have arrived when pieces are out and both kings are safe;Note the material, both kings, the centre (open, closed or tense);Mark weak pawns and weak squares for both sides;Choose the wing where you have more pieces or space;Name your worst piece: it is your first job in a quiet position|countwing
+C Every move, G-S-R-A-I-M|Guard: mate threat, attacked pieces, intruders, back rank;Strike: your checks, captures, loose pieces, focal square near their king;Read: material, kings, centre, weak pawns, passed pawns;Aim: their king, your passed pawn, their weak pawn, or your stronger wing;Improve: the least active piece, or a trade that helps you;Move: check the square, their best reply, then judge|focal
+C If nothing fits|Ahead in material: trade pieces, keep pawns;Behind: keep pieces active and make them solve problems;Equal: improve the worst piece or protect a loose one;Do not push a pawn just to make a move;Do not trade your active piece for their passive one|worst
+T short of time, never skip Guard and Strike|These two stop the biggest losses;Ten seconds: is anything of mine hanging, is there a mate;Then play a safe improving move;Do not start a long calculation without time to finish it|loose
+T between moves, use their clock for Read and Aim|On their turn think about plans and weak points;On your turn begin with their last move and Guard;Keep your own time for forcing lines|chain
+F the list is a guide, not a script|Real positions can break any general rule;A forcing move always comes before a rule;When two rules disagree, calculate and trust the line;After a lost game, find which of the six steps you skipped|obstacle
+Q The routine in order?|Guard Strike Read Aim Improve Move|Aim Move Guard|Move first|Read Move Strike
+Q Short of time keep?|Guard and Strike|Only Aim|Only Improve|Nothing
+Q If nothing fits and you are ahead?|Trade pieces, not pawns|Sacrifice|Push your king forward|Trade pawns

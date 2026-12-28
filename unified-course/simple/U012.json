@@ -1,0 +1,29 @@
+{
+  "id": "U012",
+  "secs": [
+    {"h": "Stalemate", "pts": [
+      {"n": 1, "x": "Stalemate = the player to move has no legal move at all (king, piece or pawn) and is not in check. It is a draw.", "sub": [
+        "A single pawn that can still step means no stalemate. Example: the same position with no pawn is a draw; with a pawn on a2, mate follows.",
+        "A pawn that cannot move does not help: a pawn on a3 with a4 covered by the enemy king still gives zero moves."
+      ]},
+      {"n": 2, "x": "Mate and stalemate are two halves of one test:", "sub": [
+        "In check with no defence = checkmate, a win.",
+        "Not in check with no legal move = stalemate, a draw.",
+        "Anything else is just a check or a normal position."
+      ]},
+      {"n": 3, "x": "The winning side's job: always leave the enemy king one square.", "sub": [
+        "King and queen against a bare king is a sure win. The only way to throw it away is to take the last square without giving check.",
+        "Before the final squeeze, count both the king's squares and his other legal moves.",
+        "Keep a spare tempo (a pawn not yet pushed, or a queen move that takes no square) to turn \"almost mate\" into mate.",
+        "Watch the mirror trap: a promotion that looks like mate but is not. Example: Qb7?? is captured, and the \"won\" position becomes a long queen-against-king lesson."
+      ]},
+      {"n": 4, "x": "The losing side's job: play on.", "sub": [
+        "A lone king can still draw by stalemate. Resigning with only a king throws away a result; even good players do this when short of time.",
+        "With the lone king: stay in the corner, take every square you are given, and never resign before mate is on the board. Stalemate is a real defence, not luck."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U012.p1": [["stalemate: player to move has no legal move by king, piece or pawn, not in check: draw", 1], ["single pawn that can step ends it: no pawn draw, pawn on a2 mate follows", 1], ["pawn that cannot move does not help: a3 with a4 covered by enemy king zero moves", 1], ["two halves of one test: in check no defence mate win; not in check no move stalemate draw; else check or position", 2], ["strong side leave one square; KQ vs K formality; only lose by taking last square without check", 3], ["before final squeeze count king squares and other legal moves; spare tempo (unpushed pawn, queen move taking no square) to turn almost mate into mate", 3], ["mirror trap: promotion looks like mate but not; Qb7?? captured, long queen vs king lesson", 3], ["weak side play on; lone king can draw by stalemate; resigning throws away result; common among good players short of time", 4], ["lone king: stay in corner, take every square given, never resign before mate; legitimate defence not luck", 4], ["reference L9 defines mate; the lecture shows", "ref"]]
+  }
+}

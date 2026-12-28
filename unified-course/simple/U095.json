@@ -1,0 +1,49 @@
+{
+ "id": "U095",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The support mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two pieces make the mate: one gives the check and the other guards the piece that gives it, two pieces on the same square being enough.",
+      "The queen is usually the one (the best scorer): she mates, and the bishop, knight or a pawn next to her guards.",
+      "A queen next to his king with one guard is the most common mate in the middlegame, and most fast games end with this pattern, not a rare one."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Look at the squares around his king, every one a possible mating square: name the **common square** and put two pieces on it, his own pieces possibly being the guard (take his squares and add yours).",
+      "The first move is a check, driving the king and bringing the guard closer.",
+      "Keep the queens on: a queen trade takes your best attacking piece away.",
+      "It is simple, so do not ignore it: look for it in every attack, and do not chase names, the squares matter more than the label."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Procedure: name and find the mating square next to his king, find the second piece that can guard it (check which of your pieces can).",
+      "Use a check to gain the tempo, bring the queen there with check, guard her with the other piece, mate (or win the material) and count his replies.",
+      "Do not trade queens while you attack."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use it when his king has few squares, your queen is already near it, a pawn can guard the mating square, your bishop or knight is near his king, you can check first, queens are still on the board, and the mate is one move away.",
+      "Limits: a support mate fails when his king can take the checking piece; count the guards before you go in.",
+      "The queen is lost if the guarding piece is pinned or taken, so check the guard before the sacrifice."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

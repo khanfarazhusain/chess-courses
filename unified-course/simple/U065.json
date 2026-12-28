@@ -1,0 +1,29 @@
+{
+ "id": "U065",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Queen and bishop",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The **queen** controls every escape except one, and the **bishop** takes the last one, mating on it with check; his own pieces do not help him, the mate often needs no help from them and sometimes they block.",
+      "The king is driven to the edge first by a check or a sacrifice; the pattern is simple (queen and bishop are enough) and concise (two or three moves); add it to the toolkit, one of the dreams you can reverse-engineer."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Procedure: find the bishop's mating square (ask which square it can mate from), see which squares the queen must cover and put her there, drive the king to the edge with check, mate with the bishop.",
+      "Use it when his king is on the edge, your bishop can reach g7 or f7, your queen is near his king, and you need a short forced mate.",
+      "Limit: if his king can take the bishop or step to a square the queen does not cover, the pattern fails; count both before the sacrifice."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

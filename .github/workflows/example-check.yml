@@ -1,0 +1,60 @@
+name: Course example check
+# Plays every example of the unified course on a board (python-chess) and checks it with Stockfish 17.1
+# and the Lichess tablebase (positions of up to 7 pieces). Runs in 12 parallel shards, then commits the
+# merged report to unified-course/data/example_check.json on the same branch.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['unified-course/tools/check_examples.py', '.github/workflows/example-check.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install chess==1.11.1
+      - name: Stockfish 17.1
+        run: |
+          curl -sSL --retry 4 -o sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_17.1/stockfish-ubuntu-x86-64-avx2.tar
+          tar xf sf.tar
+      - name: Check shard ${{ matrix.shard }} of 12
+        run: |
+          python unified-course/tools/check_examples.py --engine stockfish/stockfish-ubuntu-x86-64-avx2 \
+            --nodes 1500000 --tb --shard ${{ matrix.shard }}/12 --out shard-${{ matrix.shard }}.json 2> log.txt
+          tail -3 log.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard-${{ matrix.shard }}.json
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: shards, merge-multiple: true }
+      - name: Merge and commit the report
+        run: |
+          python - <<'EOF'
+          import glob, json
+          res = []
+          for f in sorted(glob.glob('shards/shard-*.json')):
+              res += json.load(open(f))
+          res.sort(key=lambda r: (r['id'].split('.')[0], int(''.join(c for c in r['id'].split('.e')[1] if c.isdigit()) or 0), r['id']))
+          open('unified-course/data/example_check.json', 'w').write(json.dumps(res, indent=0))
+          print(len(res), 'examples')
+          EOF
+          git config user.name "example-check-bot"
+          git config user.email "example-check-bot@users.noreply.github.com"
+          git add unified-course/data/example_check.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Example check: engine and tablebase report for every course example"
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done

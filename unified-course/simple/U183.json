@@ -1,0 +1,86 @@
+{
+ "id": "U183",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Declining trades while attacking",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**An attack is a count of attackers against defenders.**",
+      "Every trade takes one of your attackers off board and one of his defenders.",
+      "Yours are the ones you cannot replace.",
+      "**Decline trades while attacking** — especially queen trades.",
+      "Queen trades usually end attack outright: without her, mating net has no backbone."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "When he offers trade during attack, ask what position looks like after it.",
+      "If your attack has one fewer piece and no new line, decline, even at cost of a tempo.",
+      "Keep attacker you need for mating net, usually queen and one more piece.",
+      "Offer the other trades yourself as way of gaining time.",
+      "**Exceptions are only two:** trade that removes his key defender."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Trade that wins material while keeping attack alive."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "After the attack",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**After an attack, expect disorder:** pieces scattered, pawns advanced, squares they left weak.",
+      "That disorder is normal price of having tried.",
+      "**Spend next few moves regrouping:** bring pieces back into contact with each other.",
+      "Cover holes you made, and only then look for next plan.",
+      "Make short list: which piece of mine doing nothing? which square of mine weak? which of his pieces now better?"
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Fix first two on list.",
+      "Check your own king before second wave; attack leaving king open is not failed attack, it is lost game.",
+      "Failed attack is not lost game: material usually level.",
+      "Side that regroups first wins next phase.",
+      "**Dynamic advantage lasts three to five moves.**"
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "If you have not forced a concession by then, it is gone.",
+      "When attack stalls, **cash it**: force doubled pawns or weak colour complex instead of drifting into endgame.",
+      "Limit: sometimes **trade is the attack**.",
+      "Exchanging into winning endgame after attack achieved structural aim is normal way to convert.",
+      "Refusing every trade can leave two pieces obstructing each other."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Then exchange is repair, not surrender."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

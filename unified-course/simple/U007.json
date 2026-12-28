@@ -1,0 +1,39 @@
+{
+  "id": "U007",
+  "secs": [
+    {"h": "The king: how he moves and captures", "pts": [
+      {"n": 1, "x": "The king stands for you.", "sub": [
+        "He is the only man that can never be captured, so he stays on the board from the first move to the last, even when checkmated.",
+        "He is the most important man, not the most powerful. Trap his king and you win; get yours trapped and you lose. The queen is still the strongest."
+      ]},
+      {"n": 2, "x": "How the king moves and captures:", "sub": [
+        "One square in any direction. He is the slowest piece. The one exception is castling (its timing comes later).",
+        "In the starting position he cannot move at all: his own pawns and the two pieces beside him box him in.",
+        "He may never move into check: a square attacked by an enemy man is not available. A check he stands in must be answered.",
+        "He captures the way he moves. He may take anything undefended, never a defended man (that square is attacked, so the move does not exist), and never the enemy king.",
+        "Two kings alone is a draw: one king cannot force mate on another."
+      ]},
+      {"n": 3, "x": "How to list the king's moves:", "steps": [
+        "Cross out the squares his own men stand on.",
+        "Cross out the squares an enemy man attacks.",
+        "Cross out defended enemy men.",
+        "What is left is his move list."
+      ]}
+    ]},
+    {"h": "Safe first, active later", "pts": [
+      {"n": 4, "x": "The king gets weaker near the edge: eight squares in the middle, five on an edge, three in a corner.", "sub": [
+        "A king on the edge has half the moves of a central king. In an ending that is a real material difference.",
+        "That is why you walk him to the centre once the pieces are gone."
+      ]},
+      {"n": 5, "x": "Where the king belongs:", "sub": [
+        "Opening and middlegame: on his first rank, behind pawns and pieces. Every step forward is a square his pawns no longer cover.",
+        "Endgame (once the queens are off): where the action is. He works as a piece that attacks, defends, blockades and escorts.",
+        "When you are winning, cut the enemy king off instead of checking him: checks push him where he wants to go."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U007.p1": [["stands for the player; never captured; on board first to last even when mated", 1], ["most important not most powerful; trap his king win, yours trapped lose; queen strongest", 1], ["one square any direction, slowest; castling exception (timing rule)", 2], ["starting position cannot move, boxed by pawns and two pieces", 2], ["never into check; attacked square not available; check must be answered", 2], ["captures as he moves; undefended only; never defended man (move does not exist); never enemy king", 2], ["two kings alone draw; one king cannot force mate", 2], ["count moves in fixed order: own men, attacked squares, defended enemy men; rest is move list", 3], ["notes K29; lecture exercises", "ref"]],
+    "U007.p2": [["eight middle, five edge, three corner; edge half the moves; material difference in ending", 4], ["walk him central once pieces gone", 4], ["opening/middlegame: first rank behind pawns and pieces; every step forward is a square pawns no longer cover", 5], ["endgame, queens off: where the action is; attacks, defends, blockades, escorts", 5], ["winning: cut off rather than check; checks push him where he wants", 5], ["limit: K29, K30 are the principles", "ref"]]
+  }
+}

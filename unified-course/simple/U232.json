@@ -1,0 +1,276 @@
+{
+ "id": "U232",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "A game: the exchange sacrifice for two connected passed pawns",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Black has a protected passed pawn on d3; this already gives him the better game.",
+      "Plan: Rc3. The rook attacks d3 and makes the passed pawn stronger.",
+      "Be4 is White's best defence, so 26...f5 takes that square away before the rook goes to c3.",
+      "After 27.h4 the plan runs: 27...Rc3 28.Bxc3 dxc3. The **exchange sacrifice** leaves a pawn on c3.",
+      "That pawn ties White's pieces down, and Black is technically winning.",
+      "29...Bxd3 and 30...Qd4 win the pawn back."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "34...Rc4 is called **iconic**: it makes two connected passed pawns and is stronger than 34...Bc5; then 35...Bc5 trades a rook for the two connected pawns.",
+      "Procedure: find the defensive move against your plan; take that move away with a pawn.",
+      "Play the exchange sacrifice; push the pawn the sacrifice made; turn one passed pawn into **two connected pawns**.",
+      "Use when: one defensive move holds your plan, a pawn can take that move away, and the exchange leaves two connected passed pawns."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Limit:** the exchange sacrifice fails if the pawns do not run.",
+      "If his bishop reaches the square in front of the pawns and your rooks cannot support them, you gave a rook for a pawn that never moves."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Fixed style is a target; the opposite position",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "**Fixed style is a predictable target:** preparation makes a one-track player cheapest to beat.",
+      "A named dislike is a prepared line: hate endgames and he picks the simplifying opening.",
+      "Resentment costs accuracy: a disliked position is calculated carelessly; the two failures are one.",
+      "Play what the position and score ask, not what your label asks.",
+      "Buy the **opposite position** with your first three moves, before tactics can decide anything."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Keep four counters ready: solid set-ups, long squeezes, quiet prophylaxis, offbeat lines.",
+      "Use: name the one position type you least want; play it on purpose once this week — the dislike is the leak.",
+      "Against a known specialist, choose the type of game he avoids, not the sharpest line you know.",
+      "Keep two openings of opposite character, so choice of game is yours at move one.",
+      "In a long event, spend energy where the field is weakest; last rounds are part of the calculation."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Limit:** a range you have not drilled is not a shield.",
+      "At club level, two well-learned systems beat six half-learned ones; accuracy cannot be skipped.",
+      "No style saves a lost position; no mood recovers a piece left en prise."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The hat: a micro style inside a universal framework",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**Style exists only where several moves are reasonable:** with one best move there is nothing to choose.",
+      "A **hat** is a micro style: a temporary identity inside a universal framework, never a permanent label.",
+      "Accuracy is in the follow-up: a move inside a plan keeps the next five moves right.",
+      "Choose hats by **cost-benefit**, not taste: keeping queens helps against the weaker player and hurts against the stronger.",
+      "A hat commits you to the next three moves, so pick one you can carry."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Change the hat when the position changes, never in the middle of a forcing line.",
+      "Use: before the game, decide the hat from three facts — his strengths, his patience, what the score needs.",
+      "Take the hat off at a quiet moment, not in the middle of a forcing sequence.",
+      "When two candidates are equal, let the hat decide, not the clock.",
+      "Keep a short list of hats you actually own; a hat you cannot play is a word, not a tool."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "**Limit:** a hat is not a plan; wearing \"attacker\" does not make a premature attack sound.",
+      "Misreading the opponent fails the cost-benefit test and doubles the cost instead of cancelling it.",
+      "Where one move is clearly best, style has no vote.",
+      "**Metaphor transfers properties**, it does not describe them: \"clear the blockages\" makes you look for blockages.",
+      "Advice without content is an outcome, not a path: \"calculate better\" says nothing to do."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A role narrows search: it turns a hundred candidates into five.",
+      "Each image carries habits: the squeezer improves his worst piece; the firestorm hunts forcing moves.",
+      "Choose images you can feel, not slogans you cannot picture at the board.",
+      "Name the hat, then check it with a line: mood sets the candidate, calculation decides.",
+      "Use: write the hat at the top of the scoresheet before move one; a named mood survives the first surprise."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Keep three felt images, one per unpleasant job: defending, grinding, attacking.",
+      "When motivation drops mid-game, ask which hat the position wants; change hats at a quiet moment.",
+      "Make the image concrete: a piece, a square, a rhythm; an adjective is not a hat.",
+      "**Limit:** a metaphor can stand in for calculation, then it is a slogan with better acting.",
+      "In one game at San Remo 1930, a great player's images did not save him: the concrete line decided the game.",
+      "Borrowed hats collapse at the first surprise."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Range, quiet openings and the fifth choice",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Range is paid for by accuracy:** every phase must be sound or the range costs material.",
+      "Take preparation away with **quiet openings**: early simplifications leave both players thinking.",
+      "Play the **fifth choice** when it is uncomfortable: a tenth of a pawn for his discomfort.",
+      "Choose the position, not the line: which position can you play for four hours?",
+      "Press equal positions with small questions: extra space, the better king, the only open file."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "The hat comes from opponent and score, not from taste.",
+      "Use: choose one minimalist opening as White and one as Black; learn each to move ten; leave the book early with a playable game.",
+      "Accept a tenth or two of a pawn for a position you understand better, only when the structure is closed enough that no tactic punishes it.",
+      "In an equal position, stop looking for the winning move; look for the question he must answer next move."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Against a prepared opponent, trade one pair of pieces early and keep the rest: the book ends and the game starts.",
+      "**Limit:** copying the fifth-choice move without the judgement behind it loses to a tactic in a position you thought you understood.",
+      "Range is not free: it was built on years in quiet positions most players avoid — the model is the work, not the pose."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The fighter hat and the sacrifice hat",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Fighter hat is a decision:** choose the position where your pieces are worth more than his.",
+      "A rook lift can make the threat before the attack.",
+      "One defensive move can extinguish a whole plan.",
+      "**Count strengths, not material:** know what each piece is holding.",
+      "One piece on a square is defence; three is mate."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Use (fighter): when worse, pick the one square or diagonal where you have more pieces; add to it; do not open a second front.",
+      "Move the piece doing two jobs for him: attack the queen holding two pawns and both jobs fail at once.",
+      "Before a committal pawn move, ask what you do if he simply ignores it. In one game the rook sacrifices were only justified by precise follow-up.",
+      "On defence, look at the square your last move emptied — his resource usually starts there.",
+      "**Limit (fighter):** the fighter hat has a cost. In that game the ambitious f5 was incautious; the sounder plan was Qf2 plus small positional moves."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "In another game the b4 mistake let White back in before the game was won.",
+      "Count strengths correctly: three pieces on g2 is a mate, two pieces is a target; a pawn-down attack with no second attacker is just a pawn down.",
+      "**Sacrifice hat trades material for questions:** count what the sacrifice buys, not what it costs.",
+      "Locking escape squares beats checking.",
+      "Dance one square per move with the queen, never two."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Bring the passive piece into the attack.",
+      "On the receiving side, know the drawing moves.",
+      "Use (sacrifice hat): before sacrificing, decide what question it asks — which piece must find a move it has not made all game?",
+      "If the answer is none, the sacrifice is just material.",
+      "Take escape squares before pawns: a king with three squares is a king; with one square, a target."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Keep one piece in reserve to join on the last move; mate usually comes from the piece that did nothing.",
+      "Against an unsound sacrifice, find the drawing resource first: perpetual check is a result and often the only resolute answer.",
+      "**Limit (sacrifice hat):** be careful with such claims. One game is a problem-setting game rather than a good one, a second is possibly not objectively winning, and a third is a blitz game where time changes the arithmetic.",
+      "Against a defender who calculates well, setting problems simply gives away a piece: in the first game the defender had ...Qd5 and ...Kg8, and in the second White's attack was a forced mate only because ...Nc6 was played."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The hat is for positions where accurate defence is hard, not where you have stopped counting."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Universal style",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Universal style is freedom, not complexity:** the more hats you wear, the fewer positions you fear.",
+      "Your first responsibility is to the position, not to your habits.",
+      "Hats are **alignment tools**: pick the one the position and score need.",
+      "Chess is a narrative: name the story early — squeeze, attack, race, bind.",
+      "Growth comes from hats you avoid; keep one training slot for them."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Goal is practical truth, not engine perfection.",
+      "Use: before every game, name the expected story and the hat you will need.",
+      "After every game, name the hat you avoided.",
+      "Keep one training slot per week for your least favourite position type.",
+      "Judge decisions by practical truth, not engine perfection."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "**Limit:** freedom of style is not licence; every hat has rules.",
+      "A hat is an alignment tool, not a costume to hide in.",
+      "Switching without understanding simply changes weaknesses."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

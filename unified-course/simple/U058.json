@@ -1,0 +1,353 @@
+{
+ "id": "U058",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a combination is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **combination** is a forced sequence that uses a peculiarity of the position to reach a goal: mate, a won piece or a won pawn; a small gain is enough (one square, one tempo or one improved piece).",
+      "**Win by force** means every move is forced, with one legal or one good reply at each step; its ingredients are forcing moves (checks, captures and threats, including a threat against the queen even if not a check), so you never give him a free move to reorganise."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Force is better than hope: a line you can calculate to the end beats a line you only like.",
+      "The material count matters at the end, not the start: you can be a piece down (two pawns or a whole rook) and still win by force, since material is only a number when the mate arrives first.",
+      "A real combination is a chain of two to four **motifs**, not one: one queen move can hold three (a sacrifice, a distraction, an attraction) with a knight fork as the fourth."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Each motif prepares the next: deflection makes the pin work, the pin makes the fork work, the fork opens the file; the first move removes one defender, the next removes another, and the mate comes at the end.",
+      "The typical chain: remove the defender, check, attract a piece onto a bad square, fork it; the same chain appears at every size, a mate in three and a won pawn coming from the same forcing sequence."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Most chains start with a piece that guards two squares or blocks a file; use every piece, since the last one is often the one you did not count (the bishop on h6, the pawn on f6).",
+      "The end of the chain must be forced: a final check or mate is sound, a final quiet move must be checked twice."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The names are labels, not the skill: nobody needs to memorise the list, what matters is seeing the geometry and the order; a good calculator finds these without knowing the terms, and forcing moves often hide in plain sight as plain tactics with no special name.",
+      "Still, name the motifs as you calculate: naming keeps you from stopping too early, because a named motif shows what comes next.",
+      "Practice method: name the motif you see, play the forcing move, and after his forced reply name the motif again."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The peculiarity and the hidden resource",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Name the **peculiarity** first: a relative pin, an undefended piece or a king with no square.",
+      "A **relative pin** (pointing at the queen; an absolute pin points at the king) invites the sacrifice on the pinned piece, which looks like a defender but cannot recapture.",
+      "The loose piece is the start: an undefended queen, rook or bishop is a target he cannot protect in time, and a king in the centre multiplies it, two liabilities at once giving the forcing sequence enough to work on."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A pawn on the seventh can be the winning unit, tying his pieces to defence; a king cut off from the middle is weak, each check driving it to a worse square.",
+      "**Removal test:** ask \"if this enemy piece were not there, what would work?\" and find the move that removes it."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Two questions (king safety and the health of his pieces) may say no; the hidden resource lives in the details: an undefended piece (look at every enemy piece and ask who defends it; one with no defender is a target, not a detail), a defender with two jobs (take one of the things it guards), or a blocked line (a bishop on d8 between two rooks, a knight in front of a pawn: remove it and the line works)."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The removal move often sacrifices: a capture with check, a quiet attack, or a piece given away, as long as the obstruction goes.",
+      "Hidden tactics are not found by speed but by naming the small facts before looking for moves.",
+      "A **battery** is two pieces on one line, usually the queen behind a bishop or rook; the arrangement is not the point, the common square the two can use is, and the battery often needs a preparing move so the pieces can meet there."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Interference** cuts the connection between his pieces so the guard cannot reach the square it defended, and it usually comes with a mating threat, which is why it cannot be answered.",
+      "\"Combine and win\" builds confidence: look for the team move, not the single move; pins, batteries and loose pieces, the meat and potatoes, cover most tactics you will meet."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sacrifice",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The sacrifice is meat and potatoes: it appears in most combinations and is not a tactic of its own; you must be willing to give material for the position.",
+      "It is optional: a forced sequence that wins without a gift (taking an advantage from a loose piece) is still a combination; C.J.S. Purdy wrote in Chess World in 1955 that combinations are marked by violent moves, not gifts of material, and he was right."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "A sacrifice adds risk because it cannot be taken back, so ask for it only when it pays: the same win without a gift is the better practical choice, and a sacrifice for show wins nothing if the position can be won quietly; but sometimes it is the only way, since some positions have no quiet win."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Give it a job: open a line, remove a guard, take an escape square, or buy the file, square or tempo for the rest; a sacrifice is the usual price in a chain, and one piece for one square is enough when the square gives the mate.",
+      "A good sacrifice makes the target weaker (the king or the pawn in front of it loses its protection); it is often forcing, leaving him one legal reply, the line you want, and a queen sacrifice is often the first move, pulling a defender or king to a square you can use."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The value of the piece does not matter: if the move forces, look at it even when it gives a rook (awareness first, you must see the move before deciding not to play it).",
+      "The material debt is paid in checks: the follow-up is a check, the remaining pieces keep checking, or he consolidates; the mate squares are counted, not guessed, and the rook on the back rank is the usual finish, one rook enough when the king has no square."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Calculated sacrifices are safe: if you see the line to the end the risk is very small; longer ones like the exchange sacrifice are a judgement of the position, not a calculation.",
+      "Do not give material by accident: an unsound sacrifice is only a loss. The same idea works for the defender: do not let him sacrifice on your king for free.",
+      "**Double rook sacrifice on the king:** the mate needs the pawns gone; with f7 and h7 removed the queen on g6 or h5 mates, and the sacrifices are only the road to that picture."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Two rooks are not too much for one mate: give the first on h7, then the second on f7, and the king stands in the open; the order decides: take on h7 first, because if the rook on f7 goes first the king takes it and runs through e8.",
+      "Always count the acceptance first: after every sacrifice ask what happens when he takes; if the mate is there, it is sound.",
+      "The last piece does the work: a bishop on b2 or d1 joins once the pawn in front of it is gone, and queen and bishop mate together."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "A king in the centre has one more weakness, the open file: open the e- or d-file and the rooks come in with checks."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Procedure",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Name the goal before the first move; name the pawns covering his king and the square or line you want; find the piece that holds his position together: look at each enemy piece, say who defends it and what it defends, find the one doing two jobs or defended by nobody (write the two lists; the tactic appears in the overlap); ask \"if\" (if this pawn were not here, the knight would come to b5): if that piece were gone, what would be a mate or a win?"
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Try the quiet moves first and see if one wins; if none does, name the square that must be opened.",
+      "List your forcing moves (the captures that also check or threaten mate) and take the one with the fewest replies."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Find the move that removes the key piece or opens the line, even at a high price: the piece that can take each covering pawn, cheapest first, the pawn that opens the file the queen needs, with check if possible; count the mate before you give the first piece (if the removal costs a piece, count the mate before playing it)."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Calculate his best answer, not the weakest; for each move name his forced reply and write it down at every point, then your next move; continue with a forcing move each step, looking for the follow-up motif (pin, fork, deflection or clearance), and continue with checks while counting the king's squares.",
+      "Bring the last piece with a check, never with a quiet move; check his king has no square in the centre; calculate the checks to the mate and his best defence."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Stop only when the mate is forced or the material is safe (take it back, or mate); check the mate once more, and when the win is clear, play the line."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Tips and when to use it",
+   "pts": [
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "When you find one motif do not stop: ask what his forced answer creates; motifs come in pairs far more often than alone.",
+      "Build from the end: imagine the final fork or mate and work backwards through the lures and removals.",
+      "Keep six words in your head, not twelve: check, capture, remove, attract, fork, discover.",
+      "When combined against, find the forcing move he has, not the one you would like to play."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Before looking for a sacrifice, list the loose pieces: the free win is usually there; when his queen stands undefended, count the moves that attack it with tempo; when a queen trade wins a piece take it.",
+      "When the same idea works without a gift, play that version, and if a quiet move wins do not sacrifice (when you are winning, do not sacrifice by habit).",
+      "Say what the sacrifice opens or removes, what it buys (a square, a file or a tempo); give the piece that opens the file first, not the one that wins a pawn."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "If you can see the end of the line give the piece (a forced line makes it safe), never sacrifice what you cannot calculate, and when it fails keep the material; the checks must start at once.",
+      "Count the defenders around his king before the first sacrifice and check his king's escape squares first."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "A queen sacrifice is often the cheapest way to clear a square, and on h7 it opens the h-file for the rook behind; with the king in the centre the e- and d-files are the roads; keep one piece back for the final check; when one rook is left look for the back rank.",
+      "A promotion can be the first move of a combination, not the last; the king that must recapture cannot run; if he declines the sacrifice, the pawn is gone and the attack goes on. The last move is often quiet."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "A rook that cannot be defended because its own bishop blocks the file is a target; a defender that must also stop a mate has no time for its other job; the removal move is often a check, so he has no free move."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Use the removal test when the position looks quiet and the first two questions say no, when one enemy piece seems to hold the whole position together, and when your pieces aim at a square one enemy piece covers; a chain fits when one piece guards two key squares, when queen, rook and a minor piece all aim at his king, and when a pawn on the seventh can be a weapon."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "**Sacrifice triggers:** two or more of your pieces can take the pawns near his king; his king has no defender that can reach the h-file; queen and bishop or rook can mate on the open file; one defender stops the mate (give a piece for it); the diagonal to his king is blocked (give a piece to open it); the h-file is shut (sacrifice on h6 or h7); the quiet move is slow (calculate the sacrifice); a piece is pinned to the queen (calculate the capture and the sacrifice on it); when one reply refutes your line, look for another first move."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "A sacrifice needing two moves to work usually fails.",
+      "Look at every capture, even a rook for a pawn; with his king on g8 look at the rook on the eighth; when his queen guards nothing give material to pull it away; when the checks run out use the pawn or bishop; when the sacrifice clears the back rank the mate is near."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Check whether each of his replies is forced and count material only at the end; a pawn on the seventh is a piece and a target; drive a king in the open with checks; when the queen can be given for two rooks, calculate it; when the defence has one move, look for the second forcing move."
+     ]
+    },
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "**Batteries:** put two pieces on one line before you attack; find the square where two of your pieces could meet and the preparing move that lets them; ask which of his pieces guard the key square and cut its line; make the mate threat he cannot answer (a quiet move threatening mate is strong).",
+      "When queen and bishop aim at one square look for the mate; when his knight guards the mate square deflect or block it; two pieces guarding each other can be cut apart; when the position is quiet, build the battery first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Counting replies",
+   "pts": [
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Not every check is cheap to calculate: Be4+ had three replies and Qe4+ more, while Rxh6+ had one; it was clearer, opened the h-file, and the mate came on h8 in a short line.",
+      "Count the replies: a check with one reply is a better candidate than one with three, which costs three times the work; a check that takes a pawn gains twice, the pawn and the opened line.",
+      "Procedure: list the checks, count legal replies to each, put one-reply checks at the top and calculate them first, drop the rest if they gain nothing or mate."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "The clearest check is usually best: with many checks count the replies, calculate one-reply checks now, keep many-reply ones last, and stop looking when the clear check mates.",
+      "Limit: a one-reply check can still be wrong and a three-reply check can be the only win; the e4 checks were dropped because they gave no follow-up; counting replies saves time but does not replace calculation."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "A chain of motifs that is not forced is a plan, not a combination: he plays a quiet move and the line evaporates; one bad link spoils the rest, a single non-forcing move in the middle ends it.",
+      "A long chain is a long chance to be wrong: one defensive resource in the middle (a quiet block, a counter-check) kills it, so check his forcing replies at every step, not only the first; force can fail at the last move, so check the final position before you start."
+     ]
+    },
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "A line one reply refutes, or that needs him to choose the wrong reply, is not a combination: check every answer and count his best defence; a combination is not a guess but a counted line, a calculation first and a work of art second.",
+      "The word does not make the move safe: a sacrifice with no clear goal is a gift, and one missed reply is enough to lose."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "",
+     "sub": [
+      "The rule is not a ban on sacrifices: a sacrifice is correct when the forcing line is calculated to the end and returns more than it costs; the warning is against the uncalculated gift.",
+      "A big sacrifice in a quiet position is usually wrong, and one that leaves you no attack loses: count the checks before giving the piece."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "Two sacrifices cost about ten points, so the mate must be certain, not likely: count his defensive moves first, since one piece that can come back to the h-file or g7 can turn it into a lost game; if the count is not clear, give one piece only and keep the attack going with checks."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "The removal test gives ideas quickly and falsely: many pieces look overloaded and are not, many look undefended and are defended by a pawn you did not see; every candidate needs full calculation, a removal costing a rook needs a mate at the end, and do not sacrifice because a piece \"looks overloaded\".",
+      "A battery that never fires costs a tempo: build it only when the common square is one you can really use."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

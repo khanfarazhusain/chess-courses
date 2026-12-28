@@ -1,0 +1,415 @@
+{
+ "id": "U234",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "How to train: active, deep, one topic",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Training has two unequal parts: general understanding gives 80–90% of strength, concrete knowledge 10–20%; spend time in that ratio.",
+      "Use **active learning:** choose the move yourself first, then compare with the strong player's move; passive reading keeps less than 10%.",
+      "When your move differs, find why and write **one conclusion**; the conclusion is the training, the game is only material.",
+      "Guess the move before looking; the miss is the lesson.",
+      "Write the conclusion in one line, because a page is never reread."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Deep analysis of one game takes days; thirty minutes on a game gives no improvement.",
+      "Hold **one topic for about 23 days** until automatic; do not study openings, middlegame and endgame at the same time.",
+      "An opening must follow your thinking system from move one: 1.g3 and 2.Nc3 break the least-active-piece, center and attack principles, so do not play them.",
+      "Analyze your own games: split wins and losses, mark mistakes, check where you spend most time.",
+      "Blitz leaves no time to test a thinking system."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Turn the engine on only after you have chosen your move.",
+      "Procedure: take one game, hide its moves.",
+      "Guess each move with your own system before looking; compare; for each miss ask why and write one conclusion.",
+      "Repeat the game until every move is clear to you.",
+      "Play long-time-control training games and try the new idea in them."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Analyze those games with the engine; repair one step of your system.",
+      "Use: opening a book — cover the moves and guess them first.",
+      "Finishing a game — analyze it, then change one step of your system.",
+      "Wanting a new opening — test its first two moves against the three principles.",
+      "Weakness unknown — read the clock times of your games."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Limit:** active learning fails when basic knowledge is missing; guessing without thinking steps only repeats your habits.",
+      "Basic lessons come first, guessing second; base ideas first, practice after."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 1: five games with notes on the key moves",
+   "pts": [
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Work plan:** read five games with notes on key moves; the short notes give the reason for key moves.",
+      "Do not read a move first: read the reason, then the move, then say the reason in your own words.",
+      "Day one, game one: put the board on the table and open the file; cover the notes with a sheet of paper; play ten moves and write your own reason for each; then read the notes and compare.",
+      "Second pass from move one, notes still covered: say the reason aloud; stop at the first move where the reason is missing.",
+      "Write that reason on a card, keep the card, then go to the next game.",
+      "One game a day for five days; on day six replay all five without notes and count moves you cannot explain."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "**Task resource:** five complete games, all won by White, with full moves below (no other file needed):",
+     "sub": [
+      "Game 1: Smirnov–Demidiukov, Geller Memorial 2008 round 3, 1-0.",
+      "Game 2: Capablanca–Chajes, Havana 1913, 1-0.",
+      "Game 3: Capablanca–Marshall, match 1909 round 12, 1-0.",
+      "Game 4: Smirnov–Sharapov, GM round robin 2008, 1-0.",
+      "Game 5: Capablanca–Marshall, match 1909, 1-0.",
+      "Read each game's last move and what it wins only after your own work on the game."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "Game 1 (Smirnov–Demidiukov, 2008) moves:",
+     "sub": [
+      "1.e4 Nc6 2.Nf3 d6 3.d4 Nf6 4.Nc3 Bg4 5.Be3 e6 6.h3 Bh5 7.d5 exd5 8.exd5 Ne5 9.g4 Nxf3+ 10.Qxf3 Bg6",
+      "11.O-O-O Be7 12.h4 h5 13.g5 Nd7 14.Bh3 Ne5 15.Qe2 a6 16.Bd4 f6 17.gxf6 gxf6 18.Rhg1 (1-0)"
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Game 1 notes:",
+     "sub": [
+      "1...Nc6 develops a knight before a bishop (least active piece).",
+      "4.Nc3 protects e4 by developing a piece (material).",
+      "5.Be3 supports d4, but 5.d5 was better: the attack comes first.",
+      "6.h3 attacks the bishop and forces it back; 9.g4 attacks again and takes more space.",
+      "14.Bh3 ends the opening tasks; 15.Qe2 keeps the f-pawn free.",
+      "16.Bd4 prefers a piece move to a pawn move; 16.f4 gives little.",
+      "18.Rhg1 brings the last piece: the black minor pieces are attacked and the king has no safe square, so Black resigned."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "Game 2 (Capablanca–Chajes, 1913) moves:",
+     "sub": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O d6 5.Bxc6+ bxc6 6.d4 Be7 7.Nc3 exd4 8.Nxd4 Bd7 9.Qd3 c5 10.Nf3 O-O",
+      "11.e5 dxe5 12.Nxe5 Be8 13.Be3 Bd6 14.Rad1 Qc8 15.Nc4 Be7 16.Rfe1 Bc6 17.Ne5 Bb7 18.Bg5 Bd6 19.Bxf6 gxf6 20.Nc4 Qg4",
+      "21.f3 Qg7 22.Nxd6 cxd6 23.Re7 Bc6 24.Rc7 c4 25.Qf5 Be8 26.Rxc4 Qh6 27.Nd5 Kh8 28.Qxf6+ Qxf6 29.Nxf6 Kg7 30.Rxd6 Rh8",
+      "31.a4 a5 32.b3 h5 33.h4 Kf8 34.Re4 Kg7 35.Re5 Rc8 36.Nxh5+ Kf8 37.Nf6 Rxh4 38.Rxe8+ Rxe8 39.Nxe8 Kxe8 (1-0)"
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Game 2 notes:",
+     "sub": [
+      "3.Bb5 attacks the e5 pawn.",
+      "4.O-O castles first, then the queenside pieces follow (flexibility).",
+      "5.Bxc6+ loses the bishop pair but breaks the black pawns.",
+      "9.Qd3 brings the queen out before the minor pieces, so it is not the best.",
+      "11.e5 attacks before the opening tasks are finished.",
+      "19.Bxf6 creates weaknesses around the black king.",
+      "23.Re7 puts the rook on the seventh rank (maximum activity).",
+      "Last move 38.Rxe8+: Black must take, and 39.Nxe8 leaves White a rook up in the endgame."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "Game 3 (Capablanca–Marshall, 1909, round 12) moves:",
+     "sub": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bb5 f5 4.Nc3 Nf6 5.exf5 e4 6.Nh4 d5 7.d3 Be7 8.dxe4 dxe4 9.Qxd8+ Bxd8 10.Bg5 O-O",
+      "11.O-O-O Ne5 12.h3 a6 13.Ba4 c5 14.Bf4 Nfd7 15.Bxd7 Nxd7 16.Bg3 Bxh4 17.Bxh4 Rxf5 18.Rhe1 Nf8 19.Nxe4 Be6 20.Be7 Rd5",
+      "21.Nxc5 Rxd1+ 22.Rxd1 Bf5 23.Bxf8 Rxf8 24.Rd2 Bc8 25.f3 h6 26.b3 Kh7 27.Kb2 Rf7 28.a4 Rc7 29.Ne4 Bf5 30.Nd6 Bg6",
+      "31.a5 h5 32.c4 Re7 33.Kc3 Kh6 34.h4 Bh7 35.Rd5 Re3+ 36.Kb4 Re2 37.Nf7+ Kg6 38.Ng5 Bg8 39.Rd6+ Kf5 40.Rd8 Bxc4",
+      "41.Kxc4 Rxg2 42.Rf8+ Ke5 43.f4+ Kd6 44.Rd8+ Kc6 45.Nf3 Rc2+ 46.Kb4 Rf2 47.Ne5+ Kc7 48.Rd7+ Kc8 49.Rf7 Rh2 50.Ng6 Re2",
+      "51.Rxg7 b6 52.axb6 a5+ 53.Kb5 a4 54.Ne5 axb3 55.b7+ (1-0)"
+     ]
+    },
+    {
+     "n": 13,
+     "x": "Game 3 notes:",
+     "sub": [
+      "5.exf5 takes the material.",
+      "7.d3 stops the e4 pawn on the white half.",
+      "11.O-O-O brings the rook into the game at once.",
+      "12.h3 breaks the least active piece rule; Rhe1 was better.",
+      "23.Bxf8 trades a piece to simplify a won position.",
+      "24.Rd2 starts the endgame plan: passed pawn and weak pawns.",
+      "Last move 55.b7+: the passed pawn costs Black a rook, and the game is over."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "Game 4 (Smirnov–Sharapov, 2008) moves:",
+     "sub": [
+      "1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 Nc6 5.Nf3 e6 6.a3 Bxc5 7.b4 Bb6 8.Bb2 Nge7 9.Bd3 Ng6 10.O-O Nf4",
+      "11.c4 Nxd3 12.Qxd3 dxc4 13.Qxc4 O-O 14.Nc3 Nd4 15.Nxd4 Qxd4 16.Qe2 Qh4 17.Rad1 Rd8 18.Rxd8+ Bxd8 19.Rd1 h6 20.Ne4 b6",
+      "21.g3 Qe7 22.Nf6+ Kh8 23.Qe4 (1-0)"
+     ]
+    },
+    {
+     "n": 15,
+     "x": "Game 4 notes:",
+     "sub": [
+      "3.e5 does not take; it keeps the pressure.",
+      "6.a3 is a pawn move that prepares nothing, so it is a mistake.",
+      "7.b4 attacks the bishop and forces it back.",
+      "11.c4 starts the attack and opens the position.",
+      "14.Nc3 finishes the opening tasks.",
+      "22.Nf6+ is a forcing move on the black half and opens the position.",
+      "Last move 23.Qe4 attacks the rook on a8 and the mate square h7 at the same time."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "Game 5 (Capablanca–Marshall, 1909) moves:",
+     "sub": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bb5 d6 4.O-O a6 5.Bxc6+ bxc6 6.d4 exd4 7.Nxd4 Bd7 8.Re1 c5 9.Nf3 Be7 10.Nc3 c6",
+      "11.Bf4 Be6 12.Qd3 Nf6 13.Rad1 d5 14.Ng5 d4 15.Nxe6 fxe6 16.Na4 Qa5 17.b3 Rd8 18.Nb2 Nh5 19.Be5 O-O 20.Nc4 Qb4",
+      "21.Qh3 g6 22.Qxe6+ Rf7 23.g4 Bh4 24.gxh5 Bxf2+ 25.Kh1 Qc3 26.Re3 Qxc2 27.Red3 Qe2 28.Nd6 Rxd6 29.Bxd6 Be1 30.Qe8+ Kg7",
+      "31.h6+ (1-0)"
+     ]
+    },
+    {
+     "n": 17,
+     "x": "Game 5 notes:",
+     "sub": [
+      "4.O-O is a developing move.",
+      "5.Bxc6+ is a forcing move that breaks the pawns.",
+      "10.Nc3 improves the least active piece.",
+      "12.Qd3 finishes the opening tasks.",
+      "15.Nxe6 takes the bishop, which is stronger than the knight.",
+      "26.Re3 is the forcing move in a tactical position.",
+      "30.Qe8+ is a check, so it comes first.",
+      "Last move 31.h6+: the pawn opens the h-file for the rook, and the attack wins."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "How to use the notes:",
+     "sub": [
+      "At each note, name the principle; the notes use five: least active piece, maximum activity, attack, material, flexibility of plan.",
+      "Say which move the principle rejects (5.Be3 against 5.d5 in game 1, 15.Qe2 against 15.Qf4 in game 4); write both moves and the one line deciding the choice.",
+      "Find where the opening tasks end: in game 1, 14.Bh3, then 16.Bd4 starts the plan; in games 2 and 5, castling plus the last developing move.",
+      "Find every forcing move in the notes (check, capture, attack): game 2 has 28.Qxf6+, game 4 has 22.Nf6+, game 5 has 27.Red3; say what each wins.",
+      "Take one game a day: replay on the board, cover notes, say reasons for ten moves from memory."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "**What you learn:** a rule is useful only when you can name it at the board in one short sentence before you move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 3: attack or stop the opponent",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Five games carry a marked position: decide first whether you **must attack** or **must stop the opponent**; then find move and line.",
+      "Check yourself in the solutions printed in the source file; play the game to the marked position and do not read the solution first.",
+      "Write one sentence: does the opponent attack, and with which piece?",
+      "Decide attack or defend; write the move and line for your choice.",
+      "Read the solution; if your choice was wrong, write the attacking move and the threat it makes."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Keep a list of positions where you defended without need; read it before your next game.",
+      "**Task resource:** five games with full moves, answers and lines below: Capablanca–Znosko-Borovsky 1922, 1-0; Smirnov–Gladyshev 2007, 1-0; Capablanca–Beynon 1913, 1-0; Yarmysty–Smirnov 2007, 0-1; Capablanca–Marshall 1909, 1-0."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "Game 1 (Capablanca–Znosko-Borovsky, 1922):",
+     "sub": [
+      "1.d4 d5 2.Nf3 Nf6 3.c4 e6 4.Bg5 Be7 5.e3 Nbd7 6.Nc3 O-O 7.Rc1 c6 8.Qc2 b6 9.cxd5 exd5 10.Bd3 Bb7",
+      "11.O-O h6 12.Bh4 Nh5 13.Bxe7 Qxe7 14.Rfe1 Qd8 15.Qa4 a6 16.Bf5 g6 17.Bxd7 Qxd7 18.Qb3 b5 19.Ne5 Qd6 20.Na4 Rae8",
+      "21.Nc5 Bc8 22.Ncd3 Bb7 23.Nc5 Bc8 24.Nxa6 Bb7 25.Nc5 Bc8 26.Ncd3 Bb7 27.Rc2 Rc8 28.Rec1 Rfe8 29.a4 f6 30.Nxg6 Kf7",
+      "31.Ngf4 Nxf4 32.Nxf4 Ba6 33.axb5 Bxb5 34.Nxd5 Qe6 35.Rc3 cxd5 36.Qxb5 Rb8 37.Rc7+ Kg8 38.Qd3 (1-0)"
+     ]
+    },
+    {
+     "n": 23,
+     "x": "Game 2 (Smirnov–Gladyshev, 2007):",
+     "sub": [
+      "1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Bg5 Bd7 7.Bxf6 gxf6 8.Be2 Rg8 9.O-O Nxd4 10.Qxd4 Qa5",
+      "11.Nd5 Bg7 12.b4 Qd8 13.Rad1 Kf8 14.Qe3 e6 15.Nf4 Qc7 16.Rd2 Ke8 17.Nh5 Bh8 18.Rfd1 Ba4 19.Rxd6 Qxc2 20.Qd4 Qc7",
+      "21.Nxf6+ Bxf6 22.Qxf6 Qe7 23.Qxe7+ Kxe7 24.R1d2 Rgc8 25.f3 Rc1+ 26.Kf2 Rb1 27.R6d4 Rc8 28.Bd3 Ra1 29.b5 Bd1 30.e5 Rac1",
+      "31.Be4 Bc2 32.Rd7+ Kf8 33.Rd8+ Rxd8 34.Rxd8+ Ke7 35.Rc8 Bxe4 36.Rxc1 Bd5 37.Rc7+ Ke8 38.a3 (1-0)"
+     ]
+    },
+    {
+     "n": 24,
+     "x": "Game 3 (Capablanca–Beynon, 1913):",
+     "sub": [
+      "1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Be2 g6 7.O-O Bd7 8.Be3 Bg7 9.h3 O-O 10.Qd2 a6",
+      "11.Rad1 Qc7 12.Nb3 Rad8 13.Bh6 Bc8 14.Bxg7 Kxg7 15.Qe3 e5 16.f4 Be6 17.Nd5 Bxd5 18.exd5 Ne7 19.c4 Nf5 20.Qf3 e4",
+      "21.Qc3 Qb6+ 22.Nd4 Rc8 23.Kh1 Nxd4 24.Rxd4 Kg8 25.f5 Rce8 26.b4 Qc7 27.Qg3 Qe7 28.fxg6 fxg6 29.c5 dxc5 30.d6 Qe5",
+      "31.Qxe5 Rxe5 32.bxc5 Nd7 33.Bxa6 bxa6 34.Rxf8+ Kxf8 35.c6 Ke8 36.c7 Rc5 37.Rxe4+ Kf8 38.Re7 Nf6 39.d7 Nxd7 40.Rxd7 (1-0)"
+     ]
+    },
+    {
+     "n": 25,
+     "x": "Game 4 (Yarmysty–Smirnov, 2007):",
+     "sub": [
+      "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd6 4.d4 Nf6 5.Bd3 Nc6 6.Nge2 Bg4 7.f3 Bh5 8.Bf4 Qd7 9.Qd2 e6 10.a3 O-O-O",
+      "11.O-O-O Be7 12.Bg3 a6 13.Bc4 Bg6 14.Rhe1 Nd5 15.Bxd5 exd5 16.Nf4 Bg5 17.h4 Bh6 18.Kb1 Rhe8 19.Nce2 f6 20.Qc3 Bf7",
+      "21.Nd3 b6 22.Nef4 g6 23.Bf2 Bf8 24.g4 h6 25.b4 Kb7 26.Ne2 Na7 27.Qb3 Nb5 28.Bg3 Rxe2 29.Rxe2 Nxd4 (0-1)"
+     ]
+    },
+    {
+     "n": 26,
+     "x": "Game 5 (Capablanca–Marshall, 1909):",
+     "sub": [
+      "1.e4 e5 2.Nf3 Nc6 3.Bb5 d6 4.c3 Bg4 5.d3 Be7 6.Nbd2 Nf6 7.O-O O-O 8.Re1 h6 9.Nf1 Nh7 10.Ne3 Bh5",
+      "11.g4 Bg6 12.Nf5 h5 13.h3 hxg4 14.hxg4 Bg5 15.Nxg5 Nxg5 16.Kg2 d5 17.Qe2 Re8 18.Rh1 Re6 19.Qe3 f6 20.Ba4 Ne7",
+      "21.Bb3 c6 22.Qg3 a5 23.a4 Nf7 24.Be3 b6 25.Rh4 Kf8 26.Rah1 Ng8 27.Qf3 Bxf5 28.gxf5 Rd6 29.Qh5 Ra7 30.Qg6 Nfh6",
+      "31.Rxh6 gxh6 32.Bxh6+ Ke7 33.Qh7+ Ke8 34.Qxg8+ Kd7 35.Qh7+ Qe7 36.Bf8 Qxh7 37.Rxh7+ Kc8 38.Rxa7 (1-0)"
+     ]
+    },
+    {
+     "n": 27,
+     "x": "Last moves, checked by replay:",
+     "sub": [
+      "Game 1: 38.Qd3 threatens Qg6, and the game is decided.",
+      "Game 2: 35.Rc8 wins material, and 38.a3 ends the game.",
+      "Game 3: 39.d7; the passed pawn costs Black a piece, and 40.Rxd7 ends the game.",
+      "Game 4: 28...Rxe2 29.Rxe2 Nxd4; the exchange wins the center and the game.",
+      "Game 5: 31.Rxh6; the sacrifice breaks the king, and 38.Rxa7 wins the rook."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Use: say the opponent's plan in one sentence — which piece comes to your half, what does it attack?",
+      "Answer with the rule: an enemy attack does not force defence; look for a move attacking something bigger.",
+      "If you defend, defend with a piece that also develops or attacks; a pawn move only stopping a threat gives opponent a free move.",
+      "Calculate forcing lines first; keep the quiet move for the end of thinking, when no forcing move works.",
+      "Compare your move with the answer; name the skipped step.",
+      "**Defending is a choice, not a duty;** the best defence is often a threat."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 10: analyze your own ten games",
+   "pts": [
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "**Task 10:** resource is your own games; **no engine until the end**.",
+      "Choose your ten latest games; at least five must be losses; analyze deeply.",
+      "Find the wrong move, but main work: find what was wrong in your thinking then, and which move your principles point to.",
+      "First pass without engine: for every game mark the first move where the plan was lost; write the idea you had then.",
+      "For that move write three things: system step skipped, principle broken, move the principle gives."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Use principle names: least active piece, maximum activity, attack, scan of every piece.",
+      "Group mistakes: ten games usually show two or three repeated errors (e.g. slow development, missed forcing move).",
+      "Only now open the engine and compare its move with yours.",
+      "When engine finds a move your principles also find, the system works; when it finds one your system misses, write the reason in one line.",
+      "Keep the repeated-errors list: it is your training plan for the next month."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "A mistake is a step, not a move; when you see the step, the move changes by itself."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Task 11: the plan for months",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "**Task 11** is a plan for months, not one sitting; it has three parts: strategy, tactics, your own games — do all three every week.",
+      "Strategy: source file holds 20 complete games in the first practical tasks, with notes on five; start there.",
+      "When finished, take one game a day of a strong player from your own database.",
+      "Tactics: 20 positions are the tactics set, each with its answer in the file; use now, reuse after a month, then take new simple puzzles from any book or site.",
+      "Tactics limit: 20 minutes per position."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "",
+     "sub": [
+      "Your games: your own new games, analyzed first without an engine.",
+      "Use — one strategy game a day: read moves without notes, write your candidate at every tenth move, then compare; this trains plan and opening tasks.",
+      "Five simple tactical positions a day: simple, because simple tactics happen most often in real games; no pieces, no engine, at most 20 minutes each.",
+      "Over 20 minutes: read the solution and write which system step was missing — fault is in the system, not the position."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "Analyze every new game twice: alone, then with engine; keep the repeated-errors list.",
+      "Once a week play one long game applying the whole thinking card.",
+      "Once a month read your list and change one habit only.",
+      "Speed comes from automatic steps, not from fast moves.",
+      "Train the steps daily and the results follow."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "Capablanca Jose Raul CUB - Chajes Oscar GER, 1913: 1-0. 1.e4 e5 2.Nf3 Nc6",
+   10
+  ],
+  [
+   "Capablanca Jose Raul CUB - Marshall Frank J USA, 1909: 1-0. 1.e4 e5 2.Nf3 Nc6 3.Bb5 f5",
+   12
+  ],
+  [
+   "Capablanca Jose Raul CUB - Marshall Frank J USA, 1909: 1-0. 1.e4 e5 2.Nf3 Nc6 3.Bb5 d6 4.O-O",
+   16
+  ],
+  [
+   "Capablanca Jose Raul (CUB) - Marshall Frank J (USA), 1909: 1-0. 1.e4 e5 2.Nf3 Nc6",
+   26
+  ],
+  [
+   "The notes are the course in action.",
+   "ref"
+  ]
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "U218",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Active rook against passive rook, and the rook trade",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "An **active rook** is worth more than a passive one, often more than a pawn.",
+      "Activity means threats, an open file, the seventh rank, and his king cut off along a rank.",
+      "A **passive rook** defends: it sits in front of its own pawns, attacks nothing, and loses slowly while the other rook does as it likes.",
+      "**Activity first, material second**: a rook ending a pawn down with the active rook is a draw far more often than a rook ending a pawn up with the passive one."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Before every rook move in an endgame, count the threats it makes; zero threats means the move is probably wrong.",
+      "Cut his king off on a file or rank before you push anything: the king is the piece that stops pawns, and a cut king cannot.",
+      "**WHEN YOU ARE A ROOK UP, OFFER THE ROOK TRADE.**",
+      "Exchange his **LAST rook** and the position becomes rook against a lone minor piece.",
+      "That minor cannot hold pawns, cannot cut the king off, and cannot win anything back."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "So the defender does the opposite: **KEEP BOTH ROOKS ON**.",
+      "Every rook trade he offers is the game; every rook kept is a chance.",
+      "A rook up: offer the trade yourself and simplify into rook versus minor or rook versus pawns, not into a position with counterplay.",
+      "**THE ROOK BELONGS BEHIND THE PASSED PAWN**, yours or his.",
+      "Behind your own, it pushes the pawn forward; behind his, it stops it and attacks it."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Put the rook behind the passer even if it costs a tempo: it is the one square where the rook cannot be attacked by the pawn it watches.",
+      "Limit: activity is not a licence to abandon your own pawns.",
+      "An active rook that lets a passer run is just a spectator with a nice file.",
+      "The \"trade the last rook\" rule is about being a rook up; when you are a rook **DOWN**, trading is the last thing you want."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook behind the passed pawn (principle R25)",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "When there is a passed pawn on the board, the best square for a rook is behind it, your own or the opponent's — it does not matter.",
+      "**BEHIND YOUR OWN PASSER**: the rook pushes the pawn.",
+      "It supports the advance from behind and it stays free; the further the pawn goes, the more the rook can do.",
+      "It can swing sideways to the file where the enemy king is, or go all the way with the pawn."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Botvinnik's 1941 game is the model: everything had been exchanged and the only winning move, the strange-looking one, was Rb1, the rook behind the b-pawn.",
+      "**IN FRONT OF YOUR OWN PASSER**: the rook becomes the pawn's own jailer.",
+      "It blocks nothing but its own pawn, it can barely move, and the pawn cannot promote past it.",
+      "The verdict on that setup is a draw at best: the opponent answers by putting **HIS** rook behind the pawn.",
+      "Then your rook is the piece that cannot move while his attacks the pawn and cuts off the king."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "**BEHIND THE OPPONENT'S PASSER**: the rook attacks the pawn from behind and simultaneously cuts the enemy king off from it, so the rook works in two directions at once.",
+      "If the king stays to help, it is the pawn that dies; if the pawn runs, the rook takes it.",
+      "This is why a rook that reaches the square behind a passer is so strong.",
+      "Giving it away with a tempo-losing check, instead of taking that square first, can turn a win into a draw."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use: your own passer — rook behind, and walk the king up to escort it; do not defend the pawn from the front.",
+      "The opponent's passer — rook behind, and use it to cut the king off.",
+      "This is the exception to the usual rook rule: the rook leaves whatever it was doing and goes behind the pawn, because the pawn is the fastest way to win the game.",
+      "Limit: if the pawn is firmly blockaded and cannot move, \"behind it\" can be a passive square, and the rook may be better employed elsewhere."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "In a few positions the pawn simply has to be defended from the front to avoid losing it; that is not the same as a plan, and it usually only draws.",
+      "If you can win the pawn outright with the king, that beats both."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A pawn on the seventh that ties a rook",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A passed pawn one square from queening **ties a whole rook**, so the pawn is worth more as a prisoner than as a queen.",
+      "**THE ROOK ON b1 CANNOT LEAVE**, and neither can the white king without losing the rook, so Black has two free hands against one.",
+      "**THE KING IS THE FREE PIECE**, and from move thirty eight it goes to f6, e5, e4 and f3 while the b pawn holds the rook on the first rank."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**THE CHECKS ARE THE WAY IN**, and Rb3+ is played on the square the white king has to leave, which is what lets the black king step to e4.",
+      "**THE PAWN IS NOT PUSHED TO THE EIGHTH**, because b2 already does the work and the move is spent on the king instead.",
+      "**THE KINGSIDE PAWNS FALL LAST**, and once the black king is on f3 the f, g and h pawns are taken or fixed and the game is over.",
+      "Use: when your passed pawn is on the seventh, stop looking for the promotion and count how many of his pieces are frozen by it."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Free the king first, since a king that can walk is worth more than a pawn that can queen.",
+      "Use checks with the rook to push his king onto the square you want to occupy, and keep the pawn one square short.",
+      "Against such a pawn, take the pawn with the piece that can afford it, even a rook for a pawn, if the alternative is a frozen rook.",
+      "Limit: the tie only works when the pawn is protected or the queening square is covered.",
+      "An unprotected pawn on the seventh is a gift, because the rook takes it and is free again."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

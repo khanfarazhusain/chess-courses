@@ -1,0 +1,58 @@
+{
+  "id": "U071",
+  "secs": [
+    {"h": "Queen with the pawn on the sixth", "pts": [
+      {"n": 1, "x": "The formula has three parts:", "sub": [
+        "Your queen checks on an open or semi-open file next to his king.",
+        "Your pawn on the sixth rank covers two escape squares.",
+        "The square a knight's move from the mating square holds his own piece: rook, bishop, even queen. Never a knight: it would take your queen.",
+        "His own pieces and pawns do half the work; his rook on the first rank takes one escape."
+      ]},
+      {"n": 2, "x": "The queen chases along the file: check, he steps, check again. Mate comes on the same file two or three moves later.", "sub": [
+        "The pawn is the cheapest helper: it never moves again and covers two squares. So this mate is 500 years old and still wins.",
+        "A pawn can guard the queen (a pawn on g6 supports her on h7).",
+        "A pawn near his king is an attacking piece: pushing pawns at his king wins many fast games.",
+        "Open the file with a rook sacrifice on the back rank: it drags his king onto the file or clears the queen's square. Give one rook, or even two.",
+        "Prefer mate to material: a queen for a rook is nothing if mate follows. When you see a strong move, look for a stronger one."
+      ]},
+      {"n": 3, "x": "Use it when your pawns are near his king, he castled short, and a rook can cut the first rank. Learn it by heart: it is the standard finish of a kingside attack with a pawn on the sixth.", "steps": [
+        "Find the file: on which open file does your queen reach the seventh?",
+        "Find the square beside his king and the pawn that guards it. Count the squares his rook and pawns take.",
+        "Check the knight-square. Empty? The pattern is not there yet: lure or force a piece onto it.",
+        "Clear the other squares with a sacrifice and mate with the queen."
+      ]},
+      {"n": 4, "x": "Limits:", "sub": [
+        "Without the pawn on the sixth, the queen only checks until she runs out of checks.",
+        "If his king can step off the file to a square your pawn does not cover, the chase restarts and the advantage is gone.",
+        "A pawn that guards the queen is useless if his king can take it first. Check the move order."
+      ]}
+    ]},
+    {"h": "Queen and bishop on a diagonal", "pts": [
+      {"n": 5, "x": "Only two pieces: the queen hunts and guards, the bishop helps from the same-colour diagonal.", "sub": [
+        "His king is on the edge. The queen takes the square next to him along the edge and blocks his escape herself.",
+        "Joined on a diagonal, they cover every square around him.",
+        "The bishop must be on the colour of the mating square; on different colours they cannot split the squares."
+      ]},
+      {"n": 6, "x": "He often guards the mating square. Remove the guard:", "sub": [
+        "Capture: take the knight that defends the pawn; the queen then takes on the edge.",
+        "Interference: put a bishop or rook between his queen and the mating square. It cuts the defence without a capture.",
+        "Overload: his queen guards the mate square and the back rank. Give her a second job with a rook on the eighth.",
+        "Pin: the pawn that guards the mating square is pinned, so the queen takes it.",
+        "A \"sacrifice\" that removes no real defender just loses material."
+      ]},
+      {"n": 7, "x": "How to find it:", "steps": [
+        "Find a square next to his king your queen can take, with your bishop already on that diagonal.",
+        "List its defenders and pick the cheapest removal for each: capture, interfere, overload, pin.",
+        "Against a queen defender prefer interference: it costs a tempo, not a piece, and wins the file.",
+        "Look for the double purpose: the cutting move often gives check, and that makes it work."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U071.p1": [["queen checks on open/semi-open file next to king", 1], ["pawn on sixth covers two escapes", 1], ["knight-square from mating square holds his own piece: rook, bishop, queen, never knight (takes queen)", 1], ["chase along file: check, step, check; mate same file two or three moves later", 2], ["pawn cheapest helper, never moves, covers two; 500 years old still winning", 2], ["pawn on g6 supports queen on h7", 2], ["pawn near king is attacking piece; pushing pawns wins fast games", 2], ["rook sac on back rank drags king onto file or clears queen's square", 2], ["net is his: own piece on knight-square and own pawns half the work", 1], ["his rook on first rank takes one escape", 1], ["do not stop at material: queen for rook nothing if mate", 2], ["strong move look for stronger one", 2], ["Damiano quote attribution", "ref"], ["mate short two or three moves", 2], ["source tags in brackets", "ref"]],
+    "U071.p2": [["pawn on sixth: look for file first, queen reaches seventh", 3], ["square beside king, pawn guards it, count rook and pawn squares", 3], ["check knight-square; empty: lure or force piece onto it", 3], ["clear others with sacrifice, mate with queen", 3], ["spend rooks freely, one or two, drag king onto file", 2], ["prefer mate to material", 2], ["learn ending by heart, standard finish of kingside attack with sixth-rank pawn", 3], ["use when pawns near king, castled short, rook cuts first rank", 3]],
+    "U071.p3": [["without sixth pawn queen checks until she runs out", 4], ["king steps off file to uncovered square: chase restarts, advantage gone", 4], ["guarding pawn useless if king takes it first; check order", 4]],
+    "U071.p4": [["only two pieces: queen hunter and guard, bishop helper same-colour diagonal", 5], ["king always on edge, edge mate", 5], ["queen takes square next to him along edge", 5], ["connect on diagonal, cover every square around", 5], ["queen blocks escape herself", 5], ["mating square guarded: removal; take knight defending pawn, queen takes on edge", 6], ["interference: bishop or rook between his queen and mating square, no capture", 6], ["overload: queen defends mate square and back rank; rook on eighth", 6], ["pin: guarding pawn pinned, queen takes it", 6]],
+    "U071.p5": [["find diagonal first: square next to king queen can take with bishop on that diagonal", 7], ["list defenders, cheapest removal: capture, interfere, overload, pin", 7], ["prefer interference vs queen defender: tempo not piece, wins file", 7], ["double purpose: cutting move often gives check", 7], ["bishop same colour as mating square; different colours cannot split", 5], ["sacrifice not removing real defender is material lost", 6]]
+  }
+}

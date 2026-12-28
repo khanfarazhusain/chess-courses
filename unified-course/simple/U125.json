@@ -1,0 +1,284 @@
+{
+ "id": "U125",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The idea",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Every move leaves a weakness: the piece that moved is no longer on the square it guarded, and every move takes new squares and gives up the squares it covered before.",
+      "That gap is the **weakness of the last move**: a fact about square control, not a feeling, so say which square the move stopped covering.",
+      "It is a form of deflection: he deflected his own guard away and you hit the square he left.",
+      "It is a tool for variations, used while you calculate, one half-move at a time."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "It matters only when it can be exploited: a weakness with no follow-up is worth nothing and the next check is the better candidate.",
+      "It expires: he repairs it with his next move, so the follow-up must be ready; a forcing move that uses it is best because the opponent has no time to repair it.",
+      "Two kinds exist: a neglected square and a loosened pawn; the killer square usually appears one move later and the second weakness arrives for free."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "The same idea explains everyday losses (a rook lifts to attack and leaves the back rank, and mate follows), so ask the same question about your own last move before you play it.",
+      "Procedure: say what the last move stopped covering, look for a forcing move onto the weak square or line, check the follow-up two moves deep, if it cannot be exploited try the other checks, look at your own last move with the same question, choose the line with the shortest proof."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Also list his loose squares and the pieces that guard them, list your checks and note which guard each pulls away, take the check that removes the guard you need, and if his defence holds keep the strong piece and collect material.",
+      "Tips: a knight leaving f3 no longer covers h4; a rook that lifts leaves the back rank; ask \"what is left behind\" after every move, yours first; a weakness is a candidate, not a win."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "After his move name the squares it stopped guarding; compare two checks by the guard each removes; the first check is not always best, look for the check that drags his piece off the mating square.",
+      "Keep the strong piece on the board: a queen that stays wins more games than a queen going for one mate that fails; if the mate fails, keep the queen and take material.",
+      "The \"hat\" is observation, not planning: ask what his last move stopped covering, and check your own last move for the square it emptied."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Limit: a deflection that costs a tempo can lose the attack, so take it only when the new square is usable at once.",
+      "Limit: square control is not the whole game (a move can give up a square and still be best because the opponent cannot reach it in time; calculation decides, not the rule).",
+      "Limit: observation without calculation loses games too. In one game the natural 25.Nxe4? would have let Black back in with ...Bxe4 and ...fxe4; the move that worked was 25.Nxd6!, which made the f2 knight the loose piece.",
+      "Limit: a weakness that changes nothing is not a weakness (in another game, after 10.Nc3 the same position held comfortably, so the observation has to be able to say no); the spice points the search in a direction and does not prove the move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "In the middlegame plan",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A pawn on b5 that leaves c5 weak gives the plan at once: take on d5, trade the dark bishop, put the knight on c5; trade the bishop that defends the square you want.",
+      "A rook that leaves the back rank for an attack leaves two weaknesses: the back rank and the rook itself; when his rook goes to h4, hit it.",
+      "One move can answer both of his weaknesses: a queen that hits d8 and h4 at the same time.",
+      "Check the checks: Qe7+ beats Qd8+ because it takes e8 from the king."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Procedure: look at his last pawn move and the square it leaves, trade the bishop that covers that square, put the knight on the square behind one of your pawns, when his rook leaves the first rank count the back-rank mate, choose the check that takes a square and not the one that only gives check.",
+      "Tips: 11.Bxd5 exd5 12.Bg5 trades the bishop guarding the dark squares near the king; the knight goes d2-b3-c5 (three moves, one plan); a rook on h4 has no retreat and no defender; a queen on g5 looks at d8 and h4 at once."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: the c5 outpost is worth nothing when his knight covers c5 or when your knight has no pawn support; then it is a place to stand, not a plan, and the attack waits for his next pawn move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Worked positions",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Position 61: one check exists, so it goes first on the list; do not skip it because it looks weak on the surface.",
+      "The first check forced a block, and the block gave the king less space; the next check gave up a bishop on purpose: the queen had to leave e8, a piece leaving a square is a weakness of the last move, and the last check mated on that square.",
+      "Step through the line move by move when you cannot see it in your head."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Procedure: play the one check and the reply, name the square each piece left, look for the next check on that square, give material only if the square is worth more, confirm the mate, visualise first if you can.",
+      "Tips: a check that looks weak can still be the entry; a piece offer is cheap to calculate (one reply); go move by move when the line is long.",
+      "Limit: a long forcing line can be wrong at the last move and the squares the defender leaves are not always worth a piece; without a forced finish keep the material."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Position 94: two checks existed, the bishop capture on f6 and the rook capture on f8; Bxf6 was dropped (it gave the opponent time and then the knight could block on g8), while Rxf8 forced the bishop to take and made f6 weak.",
+      "The weakness arrived one move late, which made it easy to miss: the bishop could still reach f6 and the mate followed; a weakness can appear after the recapture, so calculate the recapture before judging a capture."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Procedure: list checks, play each with its forced recapture, name the weak square after the recapture, check on it, mate, drop checks that give the opponent a free move.",
+      "Tips: a weakness can come one move late; a quiet check gives the opponent time; a block can be the defender's only resource.",
+      "Limit: a delayed weakness can be repaired and the recapture may improve the defender; when the defender has time, the late weakness is no weakness."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Position 178: the enemy check on g7 looked dangerous and the knight on e6 covered it; White had the move and an advantage.",
+      "Many checks were listed; the king was in a cage, so the checks were attractive but most led nowhere.",
+      "The bishop check on h3 forced the queen move, creating a downside of the last move: the queen was unprotected; a loose piece tends to be lost, so the checks were filtered by that one downside."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The rook check on a1 went for the loose queen and the material came; name the downside and let it order your checks.",
+      "Procedure: note that you have the move and stay calm, list the checks and the spice of each, look for a downside such as a loose piece, keep only checks hitting it, check then take the loose piece, count the material.",
+      "Tips: a forced reply can make a piece loose; order checks by the downside they hit; a king in a cage is not always the target."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Limit: the loose piece can be defended in time and the forcing check can cost a tempo; confirm the piece is still loose after the forced reply.",
+      "Position 211: the checks were listed first (queen g8, h8, g7 and f5), and none did anything: one gave away the line, one lost the queen, one restricted the king with no piece to use it; the captures were just as bad.",
+      "The major threats were next: no mate in one, but an attack on the queen, since the rook move to d8 attacked the black queen on e8."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Black does not want to lose the queen, so the queen takes the rook on d8, the answer the move forces; that capture created a new weakness because the queen was now unprotected (the rook on e7 had protected it).",
+      "The checks were read again and the queen check on h8 became great: it hits the unprotected queen on d8, the king must go to f7, and the queen takes."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Procedure: list and drop pointless checks and hopeless captures, look for a major threat (mate in one or attack on the queen), play the threat that forces the answer you want, after the forced change read the checks again, take the piece that lost its defender.",
+      "Tips: a new move can create a weakness, not only use an old one; a dropped check can be best one move later; an unprotected queen is the target of a check; force the change first, then look again."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "Limit: Black may move the king instead of taking the rook; then the rook stays on d8 and the win looks different, so count the enemy answers before calling the position winning.",
+      "Position 277: a move that safeguards a piece can still create a weakness: Bf5 locks the rook out of the f-file, but the bishop on f5 cannot defend f6, so Qf6+ is a check; the king steps to g8 and Rh8# is mate because the queen covers h8.",
+      "A weakness of the last move can turn a slow win into a swift one."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Procedure: notice the opponent's last move and what it locks or leaves, check all checks with that weakness in mind, find the check the last move cannot meet (Qf6+), follow the king to g8, look for the mating square the queen now covers (h8), play the rook there.",
+      "Tips: a move saving a piece can still weaken a square; the bishop on f5 is in the way of the rook on f3; Rh8# is mate, not just a check."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Limit: the weakness is only real if you can exploit it now; if the defender can move in time the check only spends a tempo and the opponent untangles. The second example shows a weakness that looked real but the defender could still cover.",
+      "Position 288: Qxe1+ creates a weakness of the last move and forces the king to take or move; after Nxe1 Rxe1+ the king on f2 loses to Rf1+ and Ng3+ (Rf1+ Kxf1 Ng3+ wins a piece), so the weakness on g3 becomes the mating square; if the king hides on h2, Bxf4+ wins.",
+      "Qxe1+ is crushing because it creates the weakness and wins the rook; the final position is a piece up."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Tips: the king has no safe square; Rf1+ and Ng3+ exploit the weakness on g3.",
+      "Limit: a check creating a weakness works only if it is exploitable; if the opponent can cover the square or check first, the check only spends time. The second example shows a check that looked like it created a weakness but the opponent escaped.",
+      "Position 298: the queen is the only defender of g7, so g7 is vulnerable; Re8+ creates a weakness (Qxe8 loses to Qg7#), and after Kf7, Qg7+ Kxe8 Qf8# mates."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "A check forcing the opponent to take a defender is very strong; Bh6 cuts across and provides the killer square f8; the king is in a cage and the checks are forced.",
+      "Procedure: play Re8+ Kf7, then Qg7+ Kxe8 Qf8#, and verify the mate.",
+      "Limit: it works only if the mating square is really covered; if the opponent can block or move the king the check only spends time.",
+      "Position 300: Na2+ creates a weakness on e4: after Kd1 Nxc3+ bxc3 Qxd2+ Kxd2 Rxe4 wins the exchange."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "The king is a bad protector; e4 and d2 are subtle downsides; the opponent's pieces are protected by only one piece; check all checks when subtle downsides exist and verify the opponent cannot save the rook.",
+      "Tips: Nxc3+ is the follow-up; Qxd2+ wins the exchange.",
+      "Limit: a check weakening a square works only if that square is really exploitable; if the opponent can cover it or check first, the check only spends time. The second example shows a weakness that looked real but the opponent covered it."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Position 301: Re1+ creates a weakness: Re1+ Rxe1 Qxe1+ Rxe1 Rxe1+ drives the king; Bf1 Bxf2+ Kh1 Rxf1# mates.",
+      "The weakness (f2) becomes the mating square, the killer common square; the king has no escape; the queen is unprotected and hitting it is a major threat; check that every reply is forced.",
+      "Position 310: Nxf7 wins at least the exchange; after Kxf7, Bg6+ loses the queen."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "The weakness (d8) is an unprotected piece; a forcing capture winning material in all variations is very strong; check all checks when the queen is vulnerable, follow other replies (win at least the exchange), and verify the opponent cannot save the queen.",
+      "Limit: a capture winning material works only if the opponent cannot save the piece; if the king can escape or cover the square the capture loses material. The second example shows a capture that looked winning but the opponent saved the piece."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Position 324: Rxe6+ Kxe6 Qf7+ mates (or Qf7+ Bxf7 Ne8); Rxe6+ creates the weakness (f7 undefended) and Qf7+ is the follow-up; the king is in a cage and two winning lines exist.",
+      "Position 334: Nxb7+ Bxb7 Qxd7+ mates; Nxb7+ creates the weakness and Qxd7+ is the final blow; the opponent resigned.",
+      "Position 341: Rb8+ exploits a downside (the queen on a8 is unprotected); Qh8+ then wins the queen; a check exploiting a downside is very strong."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Limit: it works only if the downside is real; if the opponent can defend or move the king the check only spends time. The second example shows a case that failed.",
+      "Position 344: Ne5 exploits a weakness (g6) and threatens mate in one; Rg6 is the follow-up; a knight move can be stronger than a check, and with the king in a cage the threat is forced.",
+      "Limit: a knight move works only if the threat is real; if the opponent can block or move the king the move only spends time. The second example shows a failing knight move."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Position 363: Bxe3 fxe3 Nc2 Rf1 Nxe3+ wins material (Black to play); Bxe3 creates the weakness and Nxe3+ is the final blow; a capture creating a weakness is very strong.",
+      "Limit: it works only if the weakness is exploitable; if the opponent can cover the square or check first the capture only spends time.",
+      "Position 375: Rc8 wins (1...Rxc8 Rxc8 or 1...Bxc8 Qxd8++) (White to play); Rc8 is a major threat, not a check, and Qxd8++ is the final blow; a major threat can be stronger than a check."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "Limit: a major threat works only if the opponent cannot defend; if the opponent can block or move the king the threat only spends time. The second example shows a failing threat."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

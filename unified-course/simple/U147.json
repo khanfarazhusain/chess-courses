@@ -1,0 +1,334 @@
+{
+ "id": "U147",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Opposite bishops: a phase decision",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Two bishops on **different colours** cannot touch each other's squares.",
+      "Each bishop controls only its own colour.",
+      "Neither bishop can attack what the other bishop defends.",
+      "In the **middlegame**, this favours the attacker.",
+      "You attack on your colour; his bishop can never defend those squares."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "He is effectively a piece short where the game is decided.",
+      "In the **endgame**, this favours the defender; it is the same fact in reverse.",
+      "Your bishop also cannot attack his squares.",
+      "A pawn or two down, he can often hold by blocking on the other colour.",
+      "So opposite bishops are a **phase decision**."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Attack with them while pieces and targets are still on the board.",
+      "Avoid trading into them when you are the side that must win.",
+      "Exceptions that still win: **connected passers** far apart.",
+      "Exceptions that still win: a fixed weakness his bishop cannot reach.",
+      "Exceptions that still win: a king that can walk to the pawns."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Defender's plan: keep the bishops on the board.",
+      "Defender's plan: block on your own colour.",
+      "Defender's plan: give him nothing to attack on his colour.",
+      "With **rooks on**, the drawing method gets stronger, not weaker.",
+      "Rooks give the defender checks while bishops cover different colours."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Blockade on your colour, check from the side, keep one rook active.",
+      "Then the extra pawn rarely converts.",
+      "Attacking: put your pawns on the colour of **your** bishop.",
+      "This keeps the attacking diagonal clear.",
+      "Aim your bishop at squares his bishop cannot defend."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Material edge in the endgame: do not trade pieces.",
+      "Material edge in the endgame: do not let him block.",
+      "Your passers must be far apart.",
+      "Defending: trade the other pieces, keep the bishops.",
+      "Defending: put pawns where your bishop can defend them."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Before a rookless opposite-bishop endgame, count real winning chances, not material.",
+      "Limit: opposite bishops are not a guaranteed draw.",
+      "Two connected passers on opposite wings can win.",
+      "A bishop attacking a fixed pawn, while his bishop does nothing, can win.",
+      "In the middlegame, the \"extra piece\" idea cuts both ways: whoever has the attack has it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The fortress in the pure bishop ending",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Opposite bishops with only bishops and pawns left is usually a draw.",
+      "This is true whatever the pawn count.",
+      "The **fortress**: defender puts king and every pawn on his own bishop's colour.",
+      "Then the attacking bishop has nothing to attack.",
+      "Every pawn it could attack is on the other colour."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The bishops can never be exchanged, because they never meet.",
+      "The attacking bishop can only shuttle along one diagonal and back forever.",
+      "The defending bishop, on its pawns' colour, covers everything.",
+      "Extra pawns do not break the fortress: one, two, or more can be defended this way. The extra material simply does not matter.",
+      "As defender: go straight for this ending."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "As defender: trade the other pieces, never the bishops.",
+      "Every other piece trade makes the draw more certain.",
+      "As defender: put pawns and king on your bishop's colour.",
+      "As defender: keep the bishop on the squares those pawns need.",
+      "As attacker: with only bishops left, there is nothing to do; do not trade into it."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Limit: some opposite-bishop endings are winning.",
+      "Winning cases: connected passers far apart.",
+      "Winning cases: defender's pawns on the wrong colour.",
+      "Winning cases: bad king position for the defender.",
+      "Winning cases: defender cannot cover everything on one colour."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The fortress needs all defender pawns on one colour, still defended.",
+      "The draw also needs the defending king to reach the right squares.",
+      "A passive king can lose this ending despite the bishops.",
+      "Several extra pawns can still be a draw, but not infinitely many.",
+      "At some point the defender runs out of squares of the right colour."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opposite bishops with other pieces on the board",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "With opposite bishops **and any other piece on**, the attacking side has a big advantage.",
+      "Take the **initiative** and attack on your own bishop's colour.",
+      "The fortress collapses: the attack is on the attacker's bishop colour.",
+      "The defender's bishop is on the other colour.",
+      "It can neither help defend nor threaten anything."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Net effect: attacker has an extra attacking piece; defender defends a piece short.",
+      "All else equal, that is a piece up in the only part of the board that matters.",
+      "Model case, Carlsen aged about 14, 2005: material level, opposite bishops, only queens added.",
+      "White is losing positionally;...Qd4 hits f2.",
+      "F2 can be defended only by king and queen; the bishop on f3 is decoration."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The king is walked up the board and pawns are picked off one by one.",
+      "An engine may call it a draw; a human cannot hold it.",
+      "You may sit for three or four hours with nothing to do but wait.",
+      "**Queen and bishop on the same colour** are the working pair.",
+      "The bishop covers squares the queen does not."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "The defender has no bishop to answer on that colour.",
+      "Seize the initiative first, before the defender consolidates.",
+      "Once reduced to defending, his bishop is worth far less than yours.",
+      "Attack where your bishop's colour is.",
+      "Pawn weaknesses you create there are the ones you can actually reach."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "As defender: trade the other pieces to reach the pure bishop ending.",
+      "As defender: get your pawns onto a single colour.",
+      "Exchanging queens does not rescue a defender already losing pawns.",
+      "Two passers created on the attacker's bishop colour are still unstoppable.",
+      "Limit: this is a strategic tendency, not a forced win."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The defender still draws many such positions with precise play.",
+      "With many pawns on both wings, the drawing tendency rises for everyone, including the attacker.",
+      "This rule is about an otherwise equal, simplified position with one extra piece or pair.",
+      "With bishops and pawns only, it is the pure bishop ending again; there is no attack to make.",
+      "Exception to the advice \"when you are down material, trade pawns, not pieces\": the pawn-down defender trades the other pieces here."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The pure bishop ending is the draw he is buying."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Opposite bishops in the ending: pawns decide",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Opposite bishops make a draw easier, not certain.",
+      "Each side has a bishop the other cannot oppose; this cuts both ways.",
+      "First check: **pawn count that can become passed**, not raw pawn count.",
+      "One extra pawn on a wing is usually nothing.",
+      "A pawn that can become passed is the whole game."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "The stronger side wins by making a passed pawn, not by exchanging bishops.",
+      "The bishops are only tools for making the passed pawn.",
+      "Your bishop belongs on the colour your pawns do not use.",
+      "There it can stop the enemy pawn and cover squares your pawns must cross.",
+      "The rook must be active: on the **seventh rank** or behind the passed pawn."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "A passive rook turns the same position into a draw at once.",
+      "The king is a full piece here: with one bishop each, fear no mate.",
+      "The king walks to the pawns and joins the winning plan.",
+      "Count pawns that can become passed before counting anything else.",
+      "Put your bishop on the diagonal that stops the enemy majority, even if it looks passive."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "With the extra pawn: keep the rooks on.",
+      "Without the extra pawn: trade the rooks.",
+      "Defending: put pawns on your own bishop's colour.",
+      "Then your bishop guards them and the enemy bishop has nothing to attack.",
+      "Limit: most such positions with four pawns a side are drawn with correct play."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "What decides it is the pawns, not the bishops.",
+      "Forgotten exception: a pawn becomes passed on the fifth rank while the extra pawn does nothing on the queenside."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: a pawn up with opposite bishops",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Count the pawns before you choose the plan.",
+      "A pawn up can win here despite opposite bishops.",
+      "Your bishop may already look at the **queening square**.",
+      "Start the plan by pushing the pawn your bishop already supports.",
+      "The plan is straightforward, but also count the opponent's tactics and counterplay."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "Take the pawn he offers if it removes his counterplay and keeps your extra pawn.",
+      "The passed pawn is worth more than a passing attack.",
+      "Trade queens when your pawn is faster.",
+      "Put the rook behind the pawn on the seventh rank.",
+      "Opposite bishops do not matter when your pawn is on the seventh rank."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Use this when: you are a pawn up with opposite bishops.",
+      "Use this when: your bishop covers the queening square.",
+      "Use this when: his counterplay is only one pawn.",
+      "Limit: opposite bishops help the defender when pawns are on both wings.",
+      "Limit: if his bishop can give itself for your pawn and his king reaches the corner, the extra pawn may not win."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "In one game, White was a pawn up with opposite bishops, and they did not save Black:",
+     "steps": [
+      "The white bishop on b7 already looks at the queening square.",
+      "26.c5 starts the plan: push the pawn the bishop supports.",
+      "27...e5 and 28...e4 are Black's counterplay; 28...e4 is the tactic.",
+      "29.Qxe4 is the answer: it removes the pawn and keeps the extra pawn.",
+      "30.Qg2 trades queens after ...Qxg3+.",
+      "After the queens come off, 34.Rd7 and 35.c7 win a piece: the rook stands behind the pawn on the seventh."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

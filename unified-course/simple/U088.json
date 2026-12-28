@@ -1,0 +1,65 @@
+{
+ "id": "U088",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The triangle mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "The triangle has three vertices: your queen, your rook and his king; queen and rook always share a file or rank, so the shape is a right triangle.",
+      "The fourth element is escape square **F**, always a knight's move from the queen or rook; it must be occupied by one of his pieces (pawn, bishop, rook or even his queen, never a knight, which could take your queen), and if his piece is not there your piece must guard it, so either way F is closed before the queen lands."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Roles: the rook sits at vertex T as the queen's helper, guarding two squares; his king is vertex R; the queen mates from the third vertex D and guards as she mates.",
+      "The order matters: F first, then the rook to T forcing the king onto R, and the queen to D last.",
+      "The queen's square is read from the rook's, exactly one square covering the rest.",
+      "The sacrifices are all the same kind: a rook given on f8 to pull the king to g7, a knight given on c5 to open b6, a queen on e8; each only moves a piece onto a vertex."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Seen another way: three squares form a triangle with the king inside, the queen checks on one corner and mates on the square his pieces leave, his own pawn takes a square (the third side), the railroad builds it by driving him into the shape, and the **kill box** uses the same idea (two corners and a wall).",
+      "Do not collect names: use the squares, not the label; train it off the clock."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Procedure: count the four elements; if F is closed and your rook and queen are one move from their vertices, the mate is two moves away.",
+      "Choose the order that costs him the most, with the rook check first because it decides which vertex his king takes.",
+      "Use his own pieces for F whenever you can; his bishop or queen sitting there is a free net, and only his knight is disqualified.",
+      "Keep it for the endgame: queen and rook against a bare king is this mate, the fastest finish."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Draw the three squares round his king, find which piece holds each, bring the queen to the free one (mate on the square that is left), and confirm his replies.",
+      "Use it when his king is in the corner, his pawn blocks a square, a check drives him in, and the queen is near him.",
+      "Limits: a free F square and the king walks out through the one square nobody covers.",
+      "If queen and rook end on different lines the triangle is not a triangle and one square stays uncovered."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A triangle with one open side is not a triangle, so count the squares before the last check."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

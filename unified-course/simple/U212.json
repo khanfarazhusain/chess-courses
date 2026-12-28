@@ -1,0 +1,349 @@
+{
+ "id": "U212",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The king walk with all pawns on one wing",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A king and pawn ending with all the pawns on one wing is won by the king that can walk away, because nothing can queen while he is walking.",
+      "Count the **tempi**: the moves your king needs to reach his pawns against the moves his king needs to reach yours.",
+      "The smaller number wins the race.",
+      "The pawns that matter are the ones he cannot defend in time.",
+      "The walk goes towards the pawn his king has already left behind."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "When defending, head for the pawn your opponent must protect, and do not chase the one he can abandon.",
+      "A pawn on the fifth is worth two tempi, since it holds his king back for two moves while your own king crosses the board.",
+      "Push the pawn that is furthest from his king, not the one nearest yours.",
+      "Use your own pawn moves as waiting moves when his king has none.",
+      "The king walks only on squares his own pawns cover."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "One step outside them and his passed pawn runs while your king is out of play.",
+      "The ending is decided before the queens come off, so the squares both kings reach after the trade are counted while the queens are still on.",
+      "Before trading queens, count both kings' routes to the far pawns.",
+      "If his is shorter, keep the queens on.",
+      "Limit: the race only decides the game when the pawns are on one wing."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "With pawns on both wings the defending king can often stop one and return for the other, and then the extra pawn is worth nothing at all."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Cashing out into a won king and pawn ending",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "21.Nd5 puts pressure on the position, and 21...Nxd5 opens the queen's line to d5.",
+      "23.f6 is the first mini plan.",
+      "23.f6 cuts the e5 pawn off from the rest of the chain and disconnects the e5 pawn.",
+      "Cut the pawn you want off from its neighbours.",
+      "24.Bxe5 wins the pawn for nothing, and Black's pawns can no longer help."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Take it with the piece that supports the next move.",
+      "26.Qe7+ and 27.fxe7+ force the king to d7.",
+      "28.d6 wins the bishop.",
+      "Force the king to a square where your pawn wins a piece.",
+      "The king marches on the light squares: Kg2, Kg3, Kg4, Kh5 and Kxh6."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "34.Kh5 and 35.Kxh6 take the pawns.",
+      "Walk the king up the light squares.",
+      "Use it when your king can walk to his pawns and when his pieces are tied to a pawn you can take.",
+      "41.d7 cashes the pawns into a king and pawn ending that White wins easily.",
+      "41.d7 wins the rook and the ending."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Trade the last pieces into a won king and pawn ending.",
+      "Use it when the ending is a king and pawn win.",
+      "Limit: the cash out fails if his king reaches the queening square first.",
+      "If your passer can be stopped by the king alone and your own king is far away, the extra pawn is only a draw."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When checks and captures fail, push the pawn",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The checks led nowhere: the king took and was stronger than before.",
+      "The captures led nowhere either: the position was simply not good.",
+      "List the checks; if they do nothing, list the captures.",
+      "If both fail, find the pawn that can queen.",
+      "Checks and captures fail: push the pawn."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "The list went to the major threats, and the pawn move to d2 made a big one.",
+      "The pawn was one move from queening; a pawn one move from queening is a major threat.",
+      "Play the pawn move and read the reply.",
+      "The pawn can queen with check: count it.",
+      "The opponent had to queen as well, and then the checks appeared."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The new queen gives checks.",
+      "If the opponent queens first, count the tempi.",
+      "The rook check on f1 forced the king to take.",
+      "The new queen checked and mated: queen with check, mate with the new queen.",
+      "The king must take: look at the new queen."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The pawn was the threat, and the checks came after it.",
+      "Your own king must be safe.",
+      "Check that the opponent has no check first, and check the opponent's checks before the pawn move.",
+      "Limit: a pawn race can be lost by one tempo, and the opponent may queen with check."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Count both promotions."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The breakthrough",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "A **breakthrough** is a pawn move that forces a passed pawn against a wall of pawns, with the kings far away.",
+      "Three pawns face three pawns and the kings are far: look for the break.",
+      "The wall has a hole on one side: break toward the hole.",
+      "The first move is the one that offers a pawn and splits the wall.",
+      "Here it is g6."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Find the pawn move that offers a capture on the side you want.",
+      "The breakthrough move is a sacrifice, not a trade.",
+      "Moves that do not break the wall, such as f6 or h6, only trade pawns and leave the position level.",
+      "A pawn move that only trades is not a breakthrough.",
+      "The second move lures the stopper away."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "After the capture, one more pawn move takes the square that the guard held.",
+      "When the wall takes, play the luring move that removes the stopper.",
+      "Two pawn moves in a row is the usual shape: offer, then lure.",
+      "Either capture works, but the reply is different.",
+      "The pawn that becomes passed is the one left after the luring move."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Breakthroughs work when the enemy king cannot reach the pawn.",
+      "Count his moves before you start: count the enemy king's moves to the queening square.",
+      "If your opponent's king is two moves away, count before you offer.",
+      "Push the new passed pawn and count again.",
+      "If the king arrives in time, the breakthrough was wrong, so look for another first move."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "The pawn that runs is the one furthest from the enemy king.",
+      "Check the pawn that stays behind: it must not be able to stop the runner.",
+      "Limit: a breakthrough is a loss when the enemy king is near.",
+      "Here the black king on b7 is five moves from the queening square and can only watch.",
+      "Put the same pawns with the king on f6 and the offered pawns fall for nothing."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The rule is the count, not the shape."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Freezing pawns",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "A **frozen pawn** is a pawn that cannot move without being lost or without letting another pawn through.",
+      "One pawn can freeze two.",
+      "A pawn on h5 attacks g6 and blocks h6 at the same time, so both black pawns are fixed by one white pawn.",
+      "A pawn that attacks a pawn and blocks the next one does two jobs.",
+      "If his two pawns are side by side on one wing, look for the pawn move that fixes both."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "A fixed wing frees the other wing.",
+      "With his pawns frozen, your extra pawn on the other side wins alone.",
+      "Walk your king to the other wing and support the free pawn.",
+      "If your extra pawn is far away, freeze his wing first, then run.",
+      "Freezing also stops counterplay: a frozen pawn cannot make a passed pawn."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Find the enemy pawns that could become passed, and the pawn move that takes their squares and blocks them at once.",
+      "Count the enemy pawn moves that remain after your move: aim for zero.",
+      "If he can answer with a pawn break, take the freezing move now.",
+      "If you are defending, keep one pawn move in reserve.",
+      "Order matters."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Play the freezing move first; the same moves in the other order give the opponent a passed pawn.",
+      "Freeze first, push second.",
+      "Play the freezing move before you push your own pawn.",
+      "Look for freezing moves on both wings; a frozen wing is worth a pawn.",
+      "A frozen pawn still defends squares; it is not a dead piece."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Watch for an en passant capture, and take it if it comes.",
+      "Limit: a frozen pawn can still be sacrificed to make a passed pawn elsewhere.",
+      "If his king is nearer your pawn than your king is, the freeze wins nothing.",
+      "Freezing wins when the frozen wing is also the wing his king must defend, and your pawn is on the other side."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A rook trade into a lost pawn ending",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "A trade is a decision about the next phase.",
+      "Trading rooks here gives a pawn ending that is lost, so the trade is the losing move.",
+      "Before the trade, look at the pawn ending it will give.",
+      "If you are offered a rook trade in a worse structure, refuse it.",
+      "If the pawn ending is worse, keep the rook and improve it instead."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "The rook guards the **entry squares** indirectly.",
+      "With the rook on, a king march to h3 costs the attacker a check and a pawn.",
+      "A rook on the board can save a bad pawn structure.",
+      "If your pawns are doubled, keep a rook on the board.",
+      "In the pawn ending, the white king must defend the fixed pawns, and the black king is free to march."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "That difference decides the game: compare the two kings' freedom, not the material.",
+      "If your opponent's king is marching, count his entry squares.",
+      "Count the entry squares of your own position before you simplify.",
+      "One pawn can fix two.",
+      "The move h5 fixes the white g2 pawn and the h2 pawn at the same time, and gives Black a spare move."
+     ]
+    },
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "One pawn on the fifth rank can fix two pawns.",
+      "Ask which pawn the attacker can fix, and which spare moves he keeps.",
+      "A spare move is worth a pawn in zugzwang endings, more than a pawn in zugzwang.",
+      "It lets the attacker wait instead of committing.",
+      "If you have a spare pawn move, keep it for the zugzwang."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "",
+     "sub": [
+      "Doubled pawns make the entry square weak.",
+      "H3 is an entry point because the white pawn is not on g2.",
+      "Doubled pawns are an entry point for the enemy king.",
+      "Limit: refusing the trade is not always right.",
+      "Here the pawn ending was lost, but in other positions the rook ending is the lost one, and the trade is the saving move."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "The rule is to look at the ending first.",
+      "The material count says nothing about which side of the trade is better."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

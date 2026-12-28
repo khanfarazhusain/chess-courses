@@ -1,0 +1,249 @@
+{
+ "id": "U023",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The scan and inventory",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "After every opponent move ask in order: (1) can I take the piece that just moved? (2) what did that move stop defending?",
+      "A piece leaving a square takes its defence with it (the knight goes to d5 and the pawn behind it is loose); a pawn stepping forward stops guarding neighbour; a knight leaving e5 makes bishop hang.",
+      "A moving piece may also have been blocking: knight leaving long diagonal hands your bishop/queen that line (in one example Bxf7 and Qxe6 are this, not loose pieces).",
+      "Look at what a piece was doing before it moved, not only where it went: defence, blocking and protection all leave with it."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "His last move is usual suspect.",
+      "Inventory after every move, yours first: name every undefended piece of yours, then his, then look at lines/diagonals between them — before you play, not after. Take your time over the whole board.",
+      "Costs 5 seconds, finds more material than any memorised opening line.",
+      "Loose = undefended = free: no recapture, so capture is material, not exchange.",
+      "LPDO: loose piece is magnet — his are your tactics, yours are his; fork, skewer, discovered attack and pin need unguarded target."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Count only real defenders: piece guarded by pinned piece is not guarded; piece defended once safe only if attacker is not cheaper.",
+      "Type 1 targets: no defender, free material. Type 2: attackers at least equal defenders — solve this move; one more attacker or one less defender cashes them.",
+      "Take whole move, not just piece: rook can take loose bishop and also defend your own bishop.",
+      "Before taking confirm square really undefended and your capture leaves nothing of yours hanging."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Count values first: free pawn = 1; knight that ends trapped = -3.",
+      "Recount after trade: piece that defended him may hang next.",
+      "Leaving your piece hanging to counter-attack works only when threat bigger and no check intervenes.",
+      "Undefended queen on same line as enemy rook/bishop/knight is tactic waiting: never put her on line pointing at enemy long-range piece."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Colour rule: knight hits only pieces on colour of landing square; bishop only own colour — when knight lands anywhere, every enemy piece on that colour is fork list.",
+      "Bishop two squares from knight controls it: knight cannot jump on it and is watched all game.",
+      "Need not defend every loose piece, only know which are loose: knowledge costs no move, defence costs moves.",
+      "Defend one not yet attacked with move that also improves something; one you cannot defend, move or trade."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "With two loose pieces on one line, trade one before he finds skewer.",
+      "Weak pawn and loose piece on one square are same target.",
+      "When nothing loose, do not force it — that is information; improve something.",
+      "Limits: this is the practical form of the rule \"she can only win loose things\", with the piece values behind it; defending every loose piece makes game passive and loses initiative; loose pawn can be bait costing attacker a piece; inventory is candidates, not orders."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Loose, hanging, free: take free, guard yours",
+   "pts": [
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Loose piece guards nothing and nothing guards it: always target and liability; tends to fall unexpectedly even when safe-looking.",
+      "Hanging piece = stronger case: takeable at once for free and safe to take; loose piece is taken after one move.",
+      "Most blunders give hanging piece; fast games (rapid/blitz) give more at every level.",
+      "In fast game look for free material first; ask what is free before planning; take safe capture instead of prettier move."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Piece need not fall at once: threat against it wins by costing him time; simple hit enough (pawn attacks loose knight, piece attacks loose rook with another threat).",
+      "Loose pieces lose games fast; opponent may resign at once.",
+      "Double attack is usual tool: two loose pieces perfect targets.",
+      "List pieces he does not guard, count ones he must defend before attacking, find move hitting two (fork or check+attack), check he cannot save both, take the one that stays.",
+      "With two loose pieces take one costing him most to defend."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "King that must guard a piece is bad king staying central for your attack: when king guards rook, attack king.",
+      "Bishop without counterpart is downside: with one bishop each, missing bishop's colour is yours — play on that colour, look near his king.",
+      "Count guards on back rank; weakened first rank is loose point.",
+      "Use both ways: protect all your pieces (prophylaxis removing his chances); check yours before his attack and guard/move loose one now.",
+      "If he defends, look at what defence leaves unguarded."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Before taking check his reply: discovery after capture may not work; calculate follow-up when capture opens a line.",
+      "Limits: loose piece far from action matters little — take one on line into his king; loose piece guarding key square is not free (capture may open defence/mate); free piece can be bait for mate — count his checks first; piece defended by tactic is not loose."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Change the status: remove the guard",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Protected piece is only nuisance; becomes target when guard goes.",
+      "Change status, not piece: one move turns defended piece into hanging one.",
+      "Find guard, not piece: identify wanted piece, its guards, then move removing/hitting a guard — ideally with check.",
+      "Guarded piece still weak: one defender often not enough; undermining is standard method.",
+      "Forcing moves first (checks, captures, threats) show the way; a check can loosen guard; overloading helps."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "His last move helps when guard arrives and leaves old square.",
+      "Do not recapture by habit: look for capture hitting something else; when trade equal look for piece behind it.",
+      "When piece looks safe count guards again after each move.",
+      "Defender of loose piece can become loose itself: look at defender and its line.",
+      "When he must defend loose piece, attack defender and target at once, or the square it guards, with check or mate threat."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Mate threat against loose queen wins queen, often without mate; keep your queen while attack exists.",
+      "Pinned piece often loose too: one move attacks it and square behind; attack pinned piece (guard carries load).",
+      "Declined sacrifice often worse than taking: when he declines, take other piece.",
+      "If no loose piece yet, make one with forcing move, add second threat, let double attack pick it up.",
+      "Mate threat comes first, then loose piece falls; weigh mate threat with gain."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Keep list of unprotected pieces, weak squares, king without air — unprotected piece first.",
+      "Bishop is not weakness; square behind it is.",
+      "Write 3 downsides at start of middlegame and play move adding a fourth rather than attacking first; chain of small moves beats one big one.",
+      "Force trades removing defenders even at pawn cost.",
+      "Last move often creates skewer; order of operations: pawn first, then piece."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Prefer forcing move that also vacates square for your piece.",
+      "Never take loose pawn first when back-rank check wins rook guarding it.",
+      "Check every forcing move, even one that only blocks; highest-clarity move best; prefer calculable line; most sacrifices here calculated, not risky.",
+      "Before winning capture verify his checks/captures and your back rank; if loose piece bait verify recapture does not win bigger.",
+      "When all checks fail keep position quiet."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Practical: count material and name loose pieces before first endgame move; do not take pawn while his loose piece on board.",
+      "If attack has no plan, improve one piece and look again: the focal square appears, since quiet improvement brings the attack by itself.",
+      "Near a goal slow down: the rating came in 2 hours 41 minutes and the losses came from speed. Stop a few minutes before the game closest to your goal, play the objective list, not the rating, and plan the time: the last hundred points take as long as the first.",
+      "The game that crossed 2200 was won by a queen that had to defend an undefended bishop. The last point is the first, loose pieces: the method is the same at 2200 as at 100; only accuracy and opponent speed change."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Limits: piece with two real guards safe — change status of both or take another piece; undermining fails when second guard takes over; double attack on two guarded pieces gains nothing; loose piece can be bait/tactic/slower than counter-threat; chain can run out: one win needed twenty forcing moves after 21...e4, and any inaccuracy left Black a pawn down with no attack; in another game 11...h6! kept the position playable; downside fatal only when defender cannot improve."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Loose pieces as goal of calculation",
+   "pts": [
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Unprotected piece is a \"spice\" and goal for calculation.",
+      "List downsides before checks (loose pieces, pins, pieces on a line), then list checks and aim them at loose pieces.",
+      "Drop checks enemy answers by taking, protecting piece or winning your rook; follow up on loose piece reply leaves.",
+      "Enemy checks come last, not first."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "In one example:",
+     "sub": [
+      "The checks on c6 and c7 did little.",
+      "The check on b8 put the king in front of the unprotected rook (a skewer).",
+      "The knight took, the rook took back with check, then took the unprotected piece on h8."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "In a second example:",
+     "sub": [
+      "The queen capture on e7 had no follow-up, so it was dropped.",
+      "The enemy queen was unprotected. The queen check on f6 let her be protected, so it was low priority.",
+      "The rook capture on e8 was the check: after the king took, the check hitting the queen won it. A check hitting a loose queen can win without mate.",
+      "The knight move to c7 also made a mate in one with the king in a cage. Two moves won: the simpler one, the check taking the loose piece, was chosen, and the cage was kept as a second plan.",
+      "A piece up, stop and count."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "In a third example:",
+     "sub": [
+      "Black had an unprotected bishop on d2 and an unprotected knight.",
+      "The queen check on b8 failed: Black brought the rook back and took the rook.",
+      "The queen check on e8 kept the attack. If the rook came to g8, White took on h5 and won material (the queen guarded f3, so the rook could take back). If the king moved, the next check took the d2 bishop.",
+      "The enemy checks, looked at last, were not dangerous, so White was better."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Two loose pieces are hard to defend, and a forcing move can make a piece loose.",
+      "When material down, find a loose piece.",
+      "Limits: loose piece can be defended in one move, skewer blocked, or be bait; check going for it can lose tempo. The lines shown win by force, but when the defender has a move to spare, a loose piece is only a small edge: confirm it is still loose after your move and his reply."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

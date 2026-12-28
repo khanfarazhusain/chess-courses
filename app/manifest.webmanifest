@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "fhk chess trainer",
+  "short_name": "fhk chess trainer",
+  "description": "Learn and practise chess. Progress (streak, ELO, XP, badges) is saved on this phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4FD",
+  "theme_color": "#2A2358",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

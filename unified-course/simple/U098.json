@@ -1,0 +1,136 @@
+{
+  "id": "U098",
+  "secs": [
+    {"h": "The order of the opening", "pts": [
+      {"n": 1, "x": "The moves on the board and the decisions in your head come in opposite orders.", "sub": [
+        "On the board: develop, take the centre, castle.",
+        "The three opening tasks on the board: develop the pieces, castle, then connect the rooks by moving the queen off the back rank.",
+        "In your head: king safety first, the centre second, development third.",
+        "A move that serves two of these priorities is worth two moves."
+      ]},
+      {"n": 2, "x": "Before each move, ask three questions in this order:", "steps": [
+        "Is my king or his king the less safe one? Answer this first; it may cancel a move.",
+        "Who owns the central squares? Take the central square second.",
+        "Which piece is still asleep? Move it third."
+      ]},
+      {"n": 3, "x": "King safety comes first, because checkmate ends the game.", "sub": [
+        "It comes ahead of the centre and of development.",
+        "If a developing move and a king move are both good, play the king move.",
+        "Development is third: a developing move that weakens your own king or gives away the centre is not a good move."
+      ]},
+      {"n": 4, "x": "Piece activity is the main idea of chess. Every other rule is a more concrete form of it, so judge a move by the activity it gives.", "sub": [
+        "Maximum activity: put each piece as far forward as it can safely go. Name its most forward safe square.",
+        "Among moves that defend or improve something, take the one that improves your least active piece. Name that piece, then improve it.",
+        "If two developing moves look equal, develop the piece that does less now.",
+        "That is why knights go before bishops: it is a form of the least active piece rule."
+      ]},
+      {"n": 5, "x": "Pawn moves and early attacks in the opening:", "sub": [
+        "A pawn move is good only if it prepares a piece's development. If it does not, it loses a tempo.",
+        "Attacking before the three tasks are done is the typical mistake.",
+        "If you feel the urge to attack early, count the three tasks first and finish them."
+      ]}
+    ]},
+    {"h": "King safety: what it means and how long it lasts", "pts": [
+      {"n": 6, "x": "Castling is one way to make the king safe, not the aim itself.", "sub": [
+        "Ask \"is my king safe\", not \"have I castled\". Read \"castle early\" as \"make the king safe early\".",
+        "A king in the centre stands on two open diagonals. Castling closes one of them, not both.",
+        "So king safety lasts past castling: the diagonal that ends at h7 or h2 stays open all game.",
+        "In most castled positions only the king defends h7. Count its defenders: one is often not enough.",
+        "After castling, check the two diagonals that end at your king every move. Check any bishop or queen move that hits h7 or h2 before quiet moves.",
+        "Do not castle onto a line he is about to open. If you can castle to either side, castle away from the open file."
+      ]},
+      {"n": 7, "x": "Relative king safety decides who attacks: the side with the safer king attacks, the other side defends.", "sub": [
+        "Find both kings and name every open line to each. Count the defenders of the pawn in front of each castled king.",
+        "If your king is the less safe one, play a defensive move before anything else.",
+        "If his king is less safe, open a line to it before you finish your own plan or development. If he delays castling, open the centre at once.",
+        "A safe king frees your pieces to go forward instead of staying home as guards. A king move can be an attacking move when it frees a rook.",
+        "Before you connect the rooks, check the pawns in front of your king."
+      ]},
+      {"n": 8, "x": "Material does not pay for a weak king.", "sub": [
+        "If you are up material but behind in king safety, you can lose in a few moves.",
+        "A pawn up with an open king: defend before you count the pawn.",
+        "Up material: trade pieces, never king safety.",
+        "Defence costs moves, so a weak king hurts most in a fast time control.",
+        "A bishop on the long diagonal aiming at your king must be blocked or traded."
+      ]},
+      {"n": 9, "x": "How long the order lasts:", "sub": [
+        "It goes on into the middlegame and ends only when checkmate is no longer possible. It matters most in the opening.",
+        "In the endgame the king is a fighting piece, so safety stops being the first question. Replace it with king activity: walk the king to the centre (a move that hides it loses).",
+        "When the queens are off, go back to the normal order.",
+        "The order is a ranking of dangers, so use it only while a danger exists.",
+        "It fails when no line can reach either king. With the centre locked and the pawns fixed, the king is in no danger: a slow flank move costs nothing, and the central squares matter more than a king move."
+      ]}
+    ]},
+    {"h": "Every move needs an idea", "pts": [
+      {"n": 10, "x": "A move is strong when it carries an idea: a target, a plan or a threat. Without one it is only a legal move.", "sub": [
+        "The idea that gives a move its weight is damage to his king safety. An ordinary-looking move can be the turning point if it opens a line to his king or keeps his king in the centre.",
+        "A pawn move that opens a file to his king is an attacking move. When your attack has stopped, find the pawn move that opens a new file.",
+        "If two developing moves look equal, take the one that aims at his king.",
+        "An idea also tells you what to refuse. A capture that wins a pawn but takes the pieces off is wrong when a mate is on. So ask what a capture does to the target, and what it removes from the board, not what it wins.",
+        "A developing move with a target is worth two moves: it develops and forces an answer. A move that only defends gives him a free move, so ask what every quiet move threatens.",
+        "Intent without a count loses. In Example 1 White had an idea, holding the extra pawns with 11.c4, that ignored the open e-file, and he lost. An idea you cannot carry out is a wish."
+      ]},
+      {"n": 11, "x": "You must be able to state the idea in one sentence before you play. If you cannot say the target, you have no move.", "steps": [
+        "State the target. When your pieces are placed and nothing happens, name the target first.",
+        "List the moves that touch it, and check that the moves to reach it are safe.",
+        "Take the one that also develops or improves a piece.",
+        "Play it and keep the sentence as your plan.",
+        "After his reply, state the target again."
+      ]}
+    ]},
+    {"h": "Security before operations, and greed", "pts": [
+      {"n": 12, "x": "Secure your own position before any active operation.", "sub": [
+        "In the opening that means king safety first, material only after it.",
+        "An active operation is not only a king attack: winning material, a wing pawn push and a plan of your own count too.",
+        "Greed in the opening is an operation that comes too early: a plan to win material while your king is not yet safe.",
+        "Material taken with your king in the centre is the price you pay: a pawn taken on the wing often costs a king in the centre. So if you can win a pawn with your king still in the centre, leave it.",
+        "List what your position lacks (king safety, centre, development) and fix the largest lack before you take anything. When a capture is there, check the lines it opens."
+      ]},
+      {"n": 13, "x": "A flaw in his position is a downside. Use his downsides.", "sub": [
+        "One downside gives a tactic; two give a short winning sequence.",
+        "Write down his downsides before you make a plan. Choose the move that uses most of them at once: with a weak square and an unprotected piece, use both in one move.",
+        "Tactics backfire on the side with the downsides, not on the solid side. So a player who attacks from a flawed position loses first.",
+        "Read his last move for greed before your own plan. When he grabs a wing pawn, look for the pawn move that opens a line to his king."
+      ]},
+      {"n": 14, "x": "Prefer the solid move.", "sub": [
+        "There is usually a solid move that keeps a small edge. Take it and leave the greedy move to him.",
+        "When two moves are close, or you must choose between a gamble and a small edge, play the solid one.",
+        "Security is a ranking, not a ban. When he has no way to punish you, taking material is correct, and refusing it loses a pawn for nothing.",
+        "The rule fails only while he has a counter-thrust. In Example 2 he had one, on the e-file, and the extra pawns were worth nothing."
+      ]}
+    ]},
+    {"h": "Keep the tension, then plan", "pts": [
+      {"n": 15, "x": "Keep the tension: pieces that face each other stay where they are.", "sub": [
+        "Do not capture when it opens a file or frees a square for him and gains you nothing.",
+        "When pieces face each other, ask what the capture does for his activity and which file or square it opens.",
+        "Capture anyway when it wins material at once, or when the piece you take defends the square you plan to attack.",
+        "In Example 1 the capture 11.axb3 was right: it opened the a-file for White's own rook, which reached the middlegame better. The same exchange helps the side whose rook arrives first."
+      ]},
+      {"n": 16, "x": "In the middlegame the plan has two parts: the object of the attack, and how your pieces will attack it.", "steps": [
+        "When the opening tasks are done, stop and make the plan.",
+        "Name the object: the weakest central square or pawn first (a central object before a wing object). Count a weak square from the 5th rank up; below that, pawns can still protect it.",
+        "Name the piece that will attack it.",
+        "Take 5 to 20 minutes for the plan, then play the plan moves quickly."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U098.p1": [["board order: develop, centre, castle; head order reversed", 1], ["three tasks: develop, castle, connect rooks by queen off back rank", 1], ["head order: king safety, centre, development", 1], ["three questions in order: less safe king, central squares, sleeping piece", 2], ["king question first may cancel a move; centre second; sleeping piece third", 2], ["move serving two priorities worth two moves", 1], ["course 9 lists the tasks", "ref"]],
+    "U098.p2": [["checkmate ends game so king safety first, ahead of centre and development", 3], ["developing move and king move both good: king move", 3], ["developing move weakening king or giving centre is not good", 3]],
+    "U098.p3": [["activity is the main idea; other rules concrete forms; judge by activity", 4], ["maximum activity: piece as far forward as safe; name the square", 4], ["among defend/improve moves improve least active piece; name it", 4], ["two equal developing moves: develop the piece doing less", 4], ["knights before bishops is a form of least active piece", 4], ["rule named after Lasker", "ref"]],
+    "U098.p4": [["opening pawn move good only if it prepares development, else loses tempo", 5], ["attack before three tasks done is typical mistake", 5], ["check the tasks and finish before attack; urge to attack: count them first", 5]],
+    "U098.p5": [["castling is a way, not the aim; is my king safe not have I castled; castle early = make king safe early", 6], ["king in centre on two open diagonals; castling closes one", 6], ["safety lasts past castling; h7/h2 diagonal stays open", 6], ["h7 defended by king alone; count defenders, one often not enough", 6], ["after castling look at two diagonals every move; bishop/queen move hitting h7/h2 before quiet moves", 6], ["do not castle onto line about to open; castle away from open file", 6]],
+    "U098.p6": [["safer king attacks, other defends", 7], ["find both kings, name open lines, count defenders of pawn in front", 7], ["your king less safe: defensive move first", 7], ["his king less safe: open a line before own plan; delays castling: open centre at once", 7], ["safe king frees pieces to go forward; king move attacking when it frees a rook", 7], ["before connecting rooks check pawns in front of king", 7]],
+    "U098.p7": [["material does not pay for weak king; can lose in a few moves", 8], ["pawn up with open king: defend before counting pawn", 8], ["up material trade pieces never king safety", 8], ["defence costs moves; weak king hurts most in fast time control", 8], ["bishop on long diagonal at your king: block or trade", 8]],
+    "U098.p8": [["priority passes into middlegame, ends when mate no longer possible; matters most in opening", 9], ["endgame: king fights; king activity replaces safety; walk to centre, hiding move loses", 9], ["queens off: return to normal order", 9]],
+    "U098.p9": [["order is a ranking of dangers, use only while danger exists", 9], ["fails when no line reaches either king; locked centre, fixed pawns: slow flank move costs nothing, centre squares matter more than king move", 9]],
+    "U098.p10": [["strong move carries idea: target, plan, threat; else only legal", 10], ["weight from damaging his king safety; ordinary move turning point if it opens line or keeps king in centre", 10], ["pawn move opening file to king is attacking", 10], ["equal developing moves: the one aiming at his king", 10], ["attack stopped: pawn move opening new file", 10]],
+    "U098.p11": [["idea tells what to refuse: capture winning pawn but taking pieces off wrong when mate is on", 10], ["ask what capture does to the target / removes, not what it wins", 10], ["developing move with target worth two: develops and forces answer", 10], ["only-defending move gives free move; ask what quiet move threatens", 10]],
+    "U098.p12": [["state idea in one sentence; no target, no move", 11], ["procedure: target, moves touching it, one that also develops, play, keep sentence, restate after reply", 11], ["pieces placed and nothing happens: name target first", 11], ["intent without count loses: Example 1, 11.c4 ignored open e-file, lost", 10], ["idea you cannot carry out is a wish; check moves to reach it are safe", [10, 11]]],
+    "U098.p13": [["secure own position before active operation; opening: king first, material after", 12], ["operation includes material win, wing pawn push, own plan", 12], ["greed = premature operation with king not safe", 12], ["material taken with king in centre is the price; wing pawn costs king in centre; leave it", 12], ["list lacks, fix largest before taking; capture: check lines it opens", 12]],
+    "U098.p14": [["flaw = downside; one gives tactic, two a short winning sequence", 13], ["write downsides before plan; move using most at once; weak square + unprotected piece in one move", 13], ["tactics backfire on side with downsides; attacker from flawed position loses first", 13], ["read his last move for greed; wing pawn grab: pawn move opening line to king", 13]],
+    "U098.p15": [["solid move keeps small edge; leave greedy move to him", 14], ["two close moves or gamble vs edge: solid one", 14], ["security a ranking not a ban; no punishment: take material, refusing loses pawn for nothing", 14], ["fails only while counter-thrust exists; Example 2 e-file, extra pawns worth nothing", 14]],
+    "U098.p16": [["facing pieces stay; no capture that opens file/frees square for him and gains nothing; keep tension", 15], ["ask what capture does for his activity, which file/square it opens", 15], ["fails when capture wins material at once or taken piece defends target square", 15], ["Example 1: 11.axb3 right, opened a-file for own rook; exchange helps side whose rook arrives first", 15]],
+    "U098.p17": [["middlegame plan: object, then way pieces attack it", 16], ["opening tasks done: stop and compose plan", 16], ["weakest central square or pawn first; central before wing; then the attacking piece", 16], ["5 to 20 minutes for plan, then play quickly", 16], ["weak square counted from 5th rank up; below, pawns can protect", 16]]
+  }
+}

@@ -1,0 +1,298 @@
+{
+ "id": "U099",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What development is and why it comes first",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Development** is moving a piece from its starting square to an active square.",
+      "The first goal of the opening is speed: get the whole army out quickly and put each piece where it belongs; the pieces are a team that only works when everybody is on the board.",
+      "A piece on its starting square contributes nothing; as long as pieces sit at home you are effectively playing with a smaller army.",
+      "In the opening every move should put another piece into the game or make the king safe."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Development is the base of the opening plan, not the plan itself.",
+      "A developing move is judged by **king safety** and **central control**, which come before it; check that the square serves the king or the centre.",
+      "Development for its own sake is wasted.",
+      "The opening is judged on two measures: relative king safety and relative central control, not on material.",
+      "Development is counted in pieces out, not in material: two pieces out beat one pawn and often two."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Who develops first sets the pace. First out means you choose the plans and he answers yours (the **initiative**, \"the driver's seat\").",
+      "The side that finishes development first has more force in the centre, can open the position first, and opens it in the direction of the opponent's still-undeveloped side.",
+      "**Efficiency** is the whole idea: every move with a clear purpose, a step ahead, no move made \"because it looks normal\"; every move must develop a piece or open a line."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The development race",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The race is a count. After every move, count the pieces you have taken off their starting squares and compare with your opponent's.",
+      "Count, do not feel. Three questions every move: undeveloped pieces, is the king safe, are the rooks connected?",
+      "Say the count out loud in the first ten moves; it keeps the race honest.",
+      "When your opening ends, count pieces out first, then look at both kings.",
+      "Attack is authorised only when your count is ahead and your king is safe; before that the only job is to bring out a new piece."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "When your count is higher and your king is safe, look for a way to open the centre or attack the uncastled king.",
+      "When you are two or three pieces ahead and uncastled yourself, castle first, then open lines.",
+      "A pawn is good payment for a lead in development when the enemy king sits in the centre: open lines, even at the cost of a pawn.",
+      "The **king in the centre** is the target of room one: pressure it and keep it from castling while your lead lasts."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "If you are behind in development, do not open the position; keep the centre closed.",
+      "When he has made four pawn moves and one piece move, open the centre.",
+      "When your opponent plays a slow pawn move, look for the chance to open the centre before his king is safe.",
+      "Notice what makes his development slow (an early queen, a kicked bishop, too many pawns) and play the move that keeps it slow.",
+      "When he plays a move that develops nothing, count your active pieces; count his active pieces, not his pawns."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The count alone does not win: a player who brings out every piece but never castles gives the game away to one check.",
+      "Against an opponent who matches your count the race says nothing (equal counts mean room two decides).",
+      "A lead in development is worth nothing in a closed position: when pawn chains lock the centre, the side with the extra pawns is better and the pieces that are out have no squares; the lead pays only while the position can be opened."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The sequence and the rules of thumb",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Order of business: put one pawn in the centre on move one (central pawns, \"mine the centre\" — control it with pawns or with pieces from a distance; occupation is not required), then knights, then bishops, then castle, bringing out a new piece on each move.",
+      "Castle early: as soon as the path is clear, or as soon as your opponent does. Castling does two jobs in one move: protecting the king and activating a rook."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The opening is finished when the **rooks are connected**: nothing left between them, the queen off the back rank, and the two rooks covering each other along it.",
+      "That is the practical finish line, not \"move ten\": stop developing only when every piece is out and the rooks are connected (model: 10.0-0 and 11.Rae1 finished development).",
+      "When your rooks are connected, open the centre; when your last piece is asleep, open a file for it."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "Every pawn move is a piece you did not develop. Pawns open paths and the pieces do the controlling, so move only the pawns you need: one or two for the centre and whatever frees the bishops.",
+      "Move a pawn only to free a bishop or to mine the centre; count every other one as a lost move in the race.",
+      "Pawn moves are not free: an opening pawn move cannot be taken back and weakens the squares it leaves behind.",
+      "Count your pawn moves against your development and name the squares they left weak."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Pawn moves with a specific job (stopping a threat, preparing a break the position demands) are not wasted; pointless ones are.",
+      "**Development quota**: no pawn on a, b, g, or h until both knights, both bishops, and castling are done.",
+      "Wing pawns are the moves that wait; only the central pawns and those that release a bishop are paid for before the quota is met.",
+      "Wasteful-looking moves are exactly as bad as they look: in one model game Black played ...h6, ...b6 and ...a6 while White played d4, Nf3, Nc3, Bc4 and castled; three pawn moves against six developing moves is already the game."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "\"I feel like playing a3 and h3\" is not a reason.",
+      "A move like 3...c6 developed nothing and closed nothing, while 3...d6 at least opens the c8 bishop.",
+      "Do not move the same piece twice: choose its square the first time, because a piece that has to move again has cost you two moves.",
+      "Never move the same piece twice without a **tempo**, meaning the second move must force the opponent to answer (a move that forces an answer costs him a move).",
+      "Develop with a threat when the position allows it."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "When you do not know what to play in the opening, develop something; almost any developing move beats a random pawn push.",
+      "Checking question before every opening move: does this develop a piece or secure the king? If not, it needs a concrete justification.",
+      "Squares: knights belong on f3, c3, f6, and c6, where they cover central squares and must reach the centre to matter (a knight on the rim covers fewer).",
+      "A knight on c3 blocks the c-pawn, so weigh that cost."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "In d4 openings do not block the c-pawn: no Nc3 before c4, since the knight takes the square the pawn needs for its break, and the break is what the structure is for.",
+      "Bishops are long-range pieces: free them early.",
+      "Name the piece still at home and the square it wants."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Knights before bishops: certain moves first",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "**Knights before bishops**: play the moves you already know you want and postpone decisions that can still change. It is not about the men but about how certain their destination is.",
+      "Bishops already see a long way from home while knights see almost nothing until they move, so knights out first let the bishops follow without obstruction.",
+      "A knight has very few good squares (from g1 only e2, f3, and h3), and in most games the answer is f3 and c3 (c6 and f6 for Black), a move you are going to make anyway."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "A bishop has many reasonable squares and the best depends on what the opponent does next (from f1 it may belong on e2 safe/avoids pins, d3 defends e4 again, c4 attacks f7, or b5 pins).",
+      "After...Nf6 the c4 bishop may hit f7; after...e6 the long diagonal is solid and d3/e2 may be right.",
+      "Play the move that cannot be improved by waiting and keep the flexible choice open; the opponent's next move may decide the bishop for you.",
+      "When a knight move and a bishop move look equal, take the knight (it has fewer good squares)."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "When you cannot decide between two moves, play the one you are more certain about.",
+      "**Flexible development**: when two squares are equally good for a knight, or the castling side is not yet decided, leave that decision for one or two moves; the commitment can wait, the developing move cannot.",
+      "Ne2 is usually poor where Nf3 is available because it blocks your own f1 bishop (\"the bishop is crying - I want to play\")."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Exceptions: when the bishop's square is already forced (the knight is pinned or has no good square, or there is an immediate tactical reason), develop the bishop first.",
+      "Black often must develop the bishop first because White can make c6/f6 uncomfortable for the knights.",
+      "The knight's destination is sometimes unclear too (e2 can be good where a pin is annoying). The rule is about the normal case, not a law."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "The same logic decides when to trade a bishop: in the Ruy Lopez (1.e4 e5 2.Nf3 Nc6 3.Bb5) White develops the bishop, waits for 3...a6, and only then plays 4.Bxc6, so the exchange came with a free developing move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When development gives way",
+   "pts": [
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "The ordering applies to developing moves only and is not a licence to autopilot.",
+      "A justified attack outranks development: when a concrete attack exists, the king is exposed, and the preconditions are there, the queen can be the correct move with pieces still home and the king uncastled.",
+      "**Forced moves** come first (a threat must be met, however badly it fits the plan).",
+      "A move that wins material outright is a reason in itself."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "**Queen delay**: no queen move before move 6 unless it takes something undefended. Early she is a target, and every kick she takes is a tempo he develops with.",
+      "One pawn is worth about three tempos: never take a side pawn that costs three developing moves.",
+      "Do not chase a pawn with your pieces; it is worth less than the two moves you spend on it.",
+      "Punish greed with the centre: a queen or pawn grabbing wing pawns loses to d4/e5 opened at once."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Captures in the opening",
+   "pts": [
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Take, take: below master level an even capture is good.",
+      "An equal capture that does not develop the opponent is a good move.",
+      "A player who takes well wins more games than one who calculates well, so train the simple capture before the deep combination.",
+      "But a capture that develops the opponent is a loss of a move: when it would bring an undeveloped enemy piece into play, choose a developing move instead."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Do not trade a developed piece for an undeveloped one (a bishop that has worked for six moves is not worth a knight that has never moved) unless it is your queen that is under attack and the undeveloped piece you can trade for is his queen.",
+      "Do not trade your only active piece (in one game 5...Bxc3 gave away Black's only active piece and opened White's game, and the bishop on f4 and the queen on d6 became strong)."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Model game: Black never developed",
+   "pts": [
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "7.Qd6 **blockaded** Black: the queen on d6 stopped the f8 bishop and paralysed development, so blockade the pieces that cannot move.",
+      "12.e5 opened the centre when White's pieces were ready.",
+      "17.Rxg6 tore away the pawn cover; look for the sacrifice on g6 when the cover is thin and his king has no defenders.",
+      "23.Bxg6+ and 25.Rxb8 ended the game with Black's pieces never having left home.",
+      "White missed a forced mate in eight with Rf3 and chose Qxg6: the plan was right, but even a good plan has a strongest move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Plans, traps and a repertoire",
+   "pts": [
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "Plans, not move orders: know the middlegame break of your opening before move ten.",
+      "Two three-move traps have names and cost real games: **Scholar's Mate** against f7 or f2 (Qh5 and Bc4, mate on f7) and **Fool's Mate** (1.f3 e5 2.g4 Qh4 mate).",
+      "One habit stops both: cover f7/f2 before move four, and do not push the pawns in front of an uncastled king.",
+      "One low-theory repertoire, six moves deep.",
+      "As White: **London** (d4, Nf3, Bf4, e3, Bd3, Nbd2) or **Italian** (e4, Nf3, Bc4, d3, c3, 0-0)."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "As Black: **Caro-Kann** against e4, **Queen's Gambit Declined** against d4.",
+      "Learn the three named refutations you will actually meet: the **Fried Liver** against the Italian two-knight line, **Legal's Mate** against an early...Bg4 pin, and the **Englund Gambit** 1.d4 e5.",
+      "The four basic cards in plain words: develop every piece, do not move the same piece twice, knights before bishops, castle and connect the rooks."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

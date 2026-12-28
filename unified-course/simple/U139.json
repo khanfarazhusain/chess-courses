@@ -1,0 +1,143 @@
+{
+ "id": "U139",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Worked positions",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Position 309: a queen check that threatens mate beats a plain check.",
+     "sub": [
+      "Qb8+ forces Kxb8 or Kd8. Kxb8 loses to c7#; Kd8 loses to Qxd6+ (more material).",
+      "A major threat can be stronger than a check. The king is in a cage; the opponent resigned.",
+      "Judge the final position, not just the material.",
+      "How to play it: list checks and note that Qb8+ is a major threat; play Qb8+; follow Kxb8 c7# or Kd8 Qxd6+; prefer the threat that mates fastest; verify every reply loses; check the killer square (c7).",
+      "Tips: Qb8+ works because it threatens c7#.",
+      "Use it: the opponent's king is in a cage; a queen can threaten mate in one; a pawn on c6 supports c7#; the opponent has no good reply.",
+      "Limit: a major threat only works if the king has no escape. If the king can find air, the threat loses force and a check or capture is better.",
+      "The second example shows a mate-in-one threat that looked strong, but the opponent had air."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "Position 311: a knight attacks the queen and threatens mate.",
+     "sub": [
+      "Nd5 is a major threat: exd5 Bxf6 threatens Bxe7 and Qh7 mate.",
+      "The queen is a vulnerable piece; attacking it is a major threat.",
+      "A check that wins material in all variations is very strong. A knight can attack the queen and threaten mate.",
+      "How to play it: list checks and note none is convincing; look for a major threat (Nd5); prefer the threat that uses the vulnerable queen.",
+      "Tips: exd5 loses to Bxf6 (Bxe7 or Qh7#).",
+      "Limit: a major threat only works if the vulnerable piece is really exposed. If the opponent can cover it or move the king, the threat loses force.",
+      "The second example shows a threat that looked strong, but the opponent covered the piece."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "Position 315: a check that clears the h-file.",
+     "sub": [
+      "Rh6+ gxh6 Qxh6+ Kf5 Qg5+ (or Rh5+ Kg4 Rg5+ Qxg5 Qxg5#) wins.",
+      "Rh6+ clears the h-file (clearance spice). A check that clears a line is very strong.",
+      "The king is in a cage; the checks are forced. Qg5+ is the final blow.",
+      "Clearance can turn a slow win into a swift one.",
+      "Tips: Qxh6+ drives the king to f5.",
+      "Use it: a check can clear a line (h-file); a queen is ready on the line.",
+      "Limit: a clearance only works if the cleared line really reaches the king. If the opponent can block or move the king, the check only spends time.",
+      "The second example shows a clearance that looked winning, but the opponent escaped."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "Position 320: a check that vacates a square.",
+     "sub": [
+      "Rh8+ Kxh8 Qd8+ Kh7 Qxh4+ mates.",
+      "Rh8+ vacates the h8 square (square vacation spice); Qd8+ uses the vacated square.",
+      "Your own pieces can get in the way of key squares.",
+      "Use it: a check can vacate a key square."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "Position 358: a quiet queen move on a semi-open file.",
+     "sub": [
+      "Qf2 f6 (f5 Qh4 Kf7 Rxf5+ exf5 Re7+ Kg6 Qg5++) Re3 wins.",
+      "Qf2 uses a semi-open file; Re3 is the follow up.",
+      "How to play it: list captures (none are convincing); verify the gain.",
+      "Use it: a rook is ready for the final square."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "Positions 360 to 374: quiet moves, pawn moves and castling.",
+     "sub": [
+      "Position 360: Qe2 Nf6 Nc6+ wins the queen. Qe2 is a quiet move (not a check). List the major threats: Qe2 sets up Nc6+.",
+      "Position 361: b6 axb6 c6 bxc6 a6 creates a passed pawn. The king is too slow to catch the pawn. A pawn can create a passed pawn.",
+      "Position 364 (Black to play): g5 Be3 g4 wins a piece. The move g5 is a pawn move that attacks the bishop.",
+      "Position 372: Qxd8+ Kxd8 O-O-O+ wins material. Qxd8+ is a check that creates a weakness; O-O-O+ (castling) is the follow up. Castling can be aggressive.",
+      "Limit: a check that creates a weakness only works if you can use the weakness. If the opponent can cover the square or give a check first, the check only spends time.",
+      "The second example shows a check that looked like it created a weakness, but the opponent escaped.",
+      "Position 374 (Black to play): Nc3 saves the knight, and Rb1++ is the follow up: follow Rxe3 Rb1++. A knight can save a piece."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "Positions 393 to 403: checks and pawn moves that win.",
+     "sub": [
+      "Position 393 (Black to play): Rd1+ Kh2 Qh3+ Kxh3 Rh1+ mates. A check can create a weakness of the last move (d1).",
+      "Position 399: f5 traps the bishop (2.Rg3). The bishop is trapped; Rg3 follows. A pawn can trap a piece.",
+      "Position 401: Re8 Qxe8 Qxf6+ Kg8 Bh6 wins.",
+      "Position 403: Rc7 Qxc7 Qxe6+ Ke8 Qf7+ Kd7 Be6+ Kc6 Rc1+ Kb7 Rxc7+ Kxc7 Qxe7+ wins."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "Positions 419 to 438: short winning lines.",
+     "sub": [
+      "Position 419: Bh6 Nxe5 Bxg7+ Kg8 Bxe5+ Bg5 Rxg5++ mates.",
+      "Position 424 (White to play): d6 Bxd6 Nf5 wins.",
+      "Position 427 (White to play): Qf6 Qxf6 Re8++ mates.",
+      "Position 429 (Black to play): Be7 Qxh8 Bh4++ mates.",
+      "Position 433 (Black to play): Be4 Qxb3 cxb3 e3 b2 wins material.",
+      "Position 438 (White to play): Qa8+ Kh7 Rxg7+ Rxg7 Nf6 mates."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Positions 440 to 448: more short winning lines.",
+     "sub": [
+      "Position 440 (Black to play): Nf4 Rxg6 Bg2+ Rxg2 fxg2+ Kg1 Ne2+ Kxg2 Nxd4 wins material.",
+      "Position 442 (White to play): Rd8+ wins (1...Rxd8 Qxa1 or 1...Nxd8 Qf8+ Rg8 Qxg8 mate).",
+      "Position 443 (Black to play): Qd2 Qxd2 Rxf1+ wins (3.Kg2 Rg1 mate).",
+      "Position 445 (White to play): Qg7+ Nxg7 Nh6++ mates.",
+      "Position 446 (White to play): Ng5 Bxh2 Rxh7+ Qxh7 Nxf7++ mates. Ng5 is a major threat (mate in two).",
+      "Position 447 (White to play): Rd8 Rxd8 Rxc7 wins a piece.",
+      "Position 448 (Black to play): Qf6 Bg3 e4 wins a piece."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "Positions 449 to 455: lines that win material or mate.",
+     "sub": [
+      "Position 449 (Black to play): Be1 wins more material.",
+      "Position 450 (White to play): Qe8+ Rxe8 Bd5+ wins (a pawn queens).",
+      "Position 451 (White to play): Bd5 wins the queen or mates (1...Rxf2 2.Qg8++).",
+      "Position 453 (White to play): Nf5+ gxf5 Qg8+ wins (2...Kf6 3.Rh6 mate).",
+      "Position 455 (White to play): Bg8 wins (threatening Qh7 mate and Rxd8)."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Positions 459 to 470: lines that mate or win.",
+     "sub": [
+      "Position 459 (White to play): Re8+ Nf8 Nh6+ Qxh6 Rxf8+ Kxf8 Qd8 mates.",
+      "Position 461 (White to play): e6 Qxb2 exf7+ Kxf7 Qg6+ Kf8 Qxe8# mates.",
+      "Position 462 (White to play): Rd7+ Kxf6 Qh4+ g5 Qh6+ Ke5 Qg7++ mates.",
+      "Position 467: Qf6 wins (threatening Qf8 mate).",
+      "Position 470 (White to play): Ra8 Rxa8 2.Qxf7+ Kh8 3.Ne8 (threatening Qxg7#) wins."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

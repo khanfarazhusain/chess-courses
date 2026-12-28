@@ -1,0 +1,30 @@
+{
+  "id": "U008",
+  "secs": [
+    {"h": "The queen", "pts": [
+      {"n": 1, "x": "The queen is the most mobile man and the strongest piece.", "sub": [
+        "She moves any number of squares along ranks, files and diagonals: the king's eight directions without the one-square limit.",
+        "She cannot jump over men, hers or his. Her line stops at the first man; nothing beyond it is attacked. A blocker must be taken legally, one move at a time."
+      ]},
+      {"n": 2, "x": "How many squares she covers depends on where she stands:", "sub": [
+        "27 from a small-centre square; 25 from the large centre; 23 on b3; 21 on a3.",
+        "21 in a corner with free lines; 17 in the a1 corner with a man on e1 cutting two lines.",
+        "4 in a crowded pawn position; 0 from her starting square, like the king."
+      ]},
+      {"n": 3, "x": "Where to put her:", "sub": [
+        "Centralise her. The middle is worth more to her than to any other man: about three times a corner's squares, a tempo on every move. Count her squares before you place her. The corner is her worst square.",
+        "In the opening she waits at home anyway, because pieces can still chase her. She centralises once they are gone.",
+        "A blocked queen is passive. When her own pawns cut her lines, move the pawn or admit she is not working.",
+        "She needs open lines and a way out: place her where she can both attack and retreat."
+      ]},
+      {"n": 4, "x": "How she captures: the way she moves, but never a defended man.", "sub": [
+        "A queen given for a pawn loses on the spot: \"any exchange involving the queen is bad for her owner\".",
+        "Hunt what is loose, never what is defended: a defended pawn is bait.",
+        "Before every queen capture ask \"is it defended?\". If it is, add an attacker first or leave it."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U008.p1": [["most mobile, strongest; any number along ranks, files, diagonals; king's eight directions without limit", 1], ["cannot jump; line stops at first man; nothing beyond attacked; blocker taken legally one move at a time", 1], ["squares: 27 small centre, 25 large centre, 23 b3, 21 a3, 17 a1 with man on e1 cutting two lines, 21 corner free, 4 crowded, 0 start like king", 2], ["centralise: middle worth more to her than any man, about three times corner, tempo every move, count squares before placing; corner worst", 3], ["opening waits at home, pieces chase her; centralises once gone", 3], ["blocked queen passive; move the pawn or admit not working; needs open lines and way out; attack and retreat", 3], ["captures as she moves, never defended man; queen for pawn loses; any exchange involving the queen is bad for her owner", 4], ["hunt loose never defended; defended pawn is bait; ask is it defended before every capture; add attacker or leave", 4], ["Q27, Q28 decide when she enters; no contradiction", "ref"]]
+  }
+}

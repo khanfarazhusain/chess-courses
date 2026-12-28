@@ -1,0 +1,249 @@
+{
+ "id": "U026",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "What a tactic is",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A **tactic** is a move or sequence that cuts the opponent's replies; if he keeps many good answers, the move is a plan, not a tactic, so keep looking.",
+      "**Strategy** is the long game, leaving him many options over many moves; a tactic is the short one, taking most of them away at once.",
+      "A sound tactic returns a gain: material, a safer king, or mate; a sequence that gains nothing has failed."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The common blocks are few: the pin, the fork (a double attack by a knight or pawn), the plain double attack, the deflection, the decoy, and the discovered check.",
+      "Two or more blocks in one forced sequence make a **combination**.",
+      "When a block looks new to you, find one game where it wins material before you trust it."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A **sacrifice** is a tactic only when every reply is calculated: list every reply first, and if one holds, do not play it; played on hope the same queen sacrifice is a lost queen (the moves are the same, the result is not).",
+      "When a check takes squares from his king, calculate it before the quiet move.",
+      "**Limit:** a forcing move is not the same as a winning one: limit his replies, then check that each reply loses."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Finish the game: mate before material, and the killer square",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "A finish removes every later risk: a mate or resignation ends the game, a won pawn does not, so with an advantage press it now, because the longer the game lasts the more chances he has to escape.",
+      "The clock is part of the position, and a forcing line that ends the game saves time and is worth more than a slow win.",
+      "When winning and short of time, choose the line that ends it; a piece up with his king central, calculate the forcing finish before taking another pawn."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A lead in development makes the quick finish possible: count your developed pieces against his before you attack, and when ahead in development keep the pieces on.",
+      "Two pieces meeting on a square next to his king make a **killer common square**, f7 the commonest, and a **battery** on one line makes it (queen and bishop on the b1-h7 diagonal both hitting f7 cannot be met by one piece).",
+      "When two of your pieces aim at f7 or h7, look at the sacrifice there."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Mate ends the game and material does not: when both are on the board (a rook or mate), calculate the mate first.",
+      "A pawn is the smallest gain and the most dangerous to take: a grab can open lines for his pieces (the **poisoned pawn**), so a material win must survive his counterplay.",
+      "Before taking, list his next checks and captures (his next two checks before you release a pawn capture) and see what a \"free\" capture opens toward your king."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Mate is made by control of the escape squares: with his king on the edge count its flight squares and cover every one before you pick a check, since a check that takes the last square finishes.",
+      "At the top level a mate is usually a resignation, so aim at the position he must resign in, not the final move.",
+      "**Limits:** a quick finish not on the board cannot be forced; attacking with half your pieces developed gives him the counter and the win (Morphy finished in a few moves because every piece already worked)."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "A mate hunt without a forced line loses time and the initiative, so if every line meets a defence take the material and keep the safer king."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The search order: checks, captures, threats",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Look at forcing moves in a fixed order: **checks, then captures, then threats**; this finds the moves with the fewest replies.",
+      "A threat is last but still limits him: with no check and no good capture, a move threatening to win a piece is the next candidate, and it can beat a free capture that only restores equality, because the threat wins more.",
+      "A pin makes a capture safe, since a pinned piece cannot recapture: count the captures the pin allows."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A capture he answers with mate is not a capture: check his mating reply first and keep the piece still if so.",
+      "A material win is enough when the position stays safe: a stable extra piece with no counterplay wins without a mate.",
+      "**Limit:** the order is a search order, not a proof: a quiet move can win more than any check, and in one example the win is found only after the checks are rejected, so stop when the line is clear, not at the first forcing move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Puzzles and real games: work out the whole line",
+   "pts": [
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "A puzzle tells you a combination exists; a game does not, so you must detect the downsides yourself (the real skill): do not wait for a sign, look for one.",
+      "Method: list his weak and loose points, find a forcing move against them, calculate his forced replies and compare your strength with his weakness, then trap the piece or mate.",
+      "Example thinking: a bishop comes to b5, hitting the knight and starting a trap; his queen must take or lose the piece, then has one square, and the rook closes it."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Ask what your last move attacks, count his queen's squares after you attack her; use it when his queen has few squares, your bishop can attack her and a rook can cut the last escape.",
+      "Train with and without clues: puzzles help, real games teach detection.",
+      "Not every puzzle ends in mate; some win a piece or the queen (a queen check can win the queen, and a pawn can queen with check, the same idea)."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "When his queen is loose, a pawn is one step from promotion or you have a check that attacks: list the checks and captures, pick the biggest forcing move, not the prettiest, the one winning most, calculate his best reply and count the material at the end, rechecking the count."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "When the puzzle says mate, find it, do not guess: start with the checks, take the one leaving one answer (a rook check first, the second move forced), say his reply out loud and only then look for the next move, following the forced line and mating with the piece left.",
+      "Use this when his king is on the edge, your checks are few and two attackers are near him.",
+      "The mate need not be long, two or three moves teach, and this trains visualization, seeing ahead."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Work out the whole thing: do not take the first good-looking move, do not guess, and have the whole line clear before you move.",
+      "**Limits:** many positions have no combination, so spend little time when the downsides are small.",
+      "A big material gain can hide a counter-check, so check his reply before taking.",
+      "A check that lets the king run is worse than a quiet move that mates, so count his replies each time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "How to study a tactics course",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Pause on every position and name a candidate before you continue, writing it down and playing the answer only after your move is on paper, then comparing: an answer you did not choose teaches almost nothing, and a written move is harder to talk yourself out of.",
+      "Study fresh, at the rested time of day kept for the course, because a tired reader lists fewer candidates."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Take one section a day and stop even when the next looks interesting, since the brain needs time between sessions to store a pattern; a missed day is not a debt: never take two or three sections next day, just one, and let it go.",
+      "Remove distractions first: phone and devices out of reach or in another room, the people around told the session is starting; thirty quiet minutes, enough for one section, beat a longer session a phone keeps breaking."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Learn the motifs before hunting them: you cannot find a shape you cannot name.",
+      "**Step one is awareness:** meet every motif once, in order, one section per session, until each name brings its picture; after each section say its name in one phrase from memory and tick it on your one list.",
+      "**Step two, only after all motifs are known, is the sharp eye:** the method for noticing a chance: in a new position run the noticing method first, then calculate."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "One position can need two motifs: name both before calculating them together; when a shape looks familiar name the motif, then calculate, out loud before giving the move.",
+      "Random puzzles come late: a puzzle solved without a name leaves no hook, and one lost with its name is worth more than one won without it.",
+      "The puzzles get harder, so if the first section feels easy stay in order.",
+      "Write the motif you missed next to any tactic you missed and review that list."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Ask what each puzzle represents, not just its moves: solve it slowly, write five key points (overloaded pieces, forcing moves, a broken pawn cover: which piece was overloaded, which pawn move opened the king) and the motif in one sentence, link it to positions you know and use it in your next games.",
+      "The abstract point travels; rushing to the next puzzle loses the lesson, and writing as well as reading makes it stick."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Do it after every puzzle, every loss (treat a loss as a case study, since pain hides the lesson), when reviewing your games and when teaching; be persistent, because the key points come back.",
+      "Training is sweeping: one pass does not keep tactics sharp, so do a fast second pass stopping only on videos whose solution you do not remember (do not rewatch what you remember), repeat three or four times, return after months straight to the weak sections, and repeat the whole cycle every few weeks."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Solve sets of puzzles per motif, not single ones: fast sets build recognition better than one hard puzzle a day, and a quiz set shows which motif you really know.",
+      "List the motifs that cost you points in your own games, solve a set for each in turn and write the one line you missed after each.",
+      "A flipped board is a new puzzle testing pattern, not memory."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Learn the mating patterns, about 37 according to the course, one at a time with its typical sacrifice: with them you only check rather than search, a pattern is faster than a calculation, the same mate appears with queen, rook or bishop as the last piece, and a pattern you cannot draw from memory you do not know.",
+      "Name the mating pattern when you see it, naming being the skill you train."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Before each game look at one pattern set for ten minutes; use the cycle when your rating stalls and games feel slow, to prepare in a short time before a tournament, and to check which motifs are still weak.",
+      "**Limits:** these rules serve a reader learning new patterns; a player drilling speed on a motif he owns can pause less, but if you cannot name the move before it appears the pause is still owed.",
+      "Random solving is not useless for a strong player who owns the motifs, since only the search is new for him."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "",
+     "sub": [
+      "A list of names without the reason is useless, the point must explain why the move worked.",
+      "Pattern knowledge can make you lazy, playing the first pattern seen without checking the reply: a pattern gives the candidate, not the proof, so calculate the line, count the defenders and confirm the mate, because a known pattern with a wrong first move still loses."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

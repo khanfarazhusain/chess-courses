@@ -1,0 +1,67 @@
+{
+ "id": "U209",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Key squares in king and pawn endings",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "For a pawn on the fifth rank or lower the **key squares** are three: two ranks ahead, on its file and on both neighbours.",
+      "The king that reaches one of them wins whoever moves.",
+      "Name the three key squares before you move anything.",
+      "If you cannot name them, you are guessing in a position that has an exact answer.",
+      "On the fifth rank the targets double: three squares on the sixth and three on the seventh."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The nearer set is enough.",
+      "Lead with the king, never the pawn.",
+      "The pawn moves only after the key square has been taken.",
+      "Count his king's route as carefully as your own: the key square is only a win if you get there first.",
+      "**Rook pawns** have no key squares."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Only b7/b8, g7/g8 for Black, wins, boxing his king out of the corner.",
+      "If his king reaches the corner in front of the pawn it is a draw.",
+      "With a rook pawn, aim for the b-file, g-file for Black, with the king and forget the key squares entirely.",
+      "Never push from the fourth to the fifth with your king behind the pawn.",
+      "That single move turns a win into a draw more often than any other."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "One spare tempo decides these endings.",
+      "Keep a pawn move in reserve if the structure allows it.",
+      "Watch the **stalemate** on the sixth: pushing the pawn to the seventh can leave him with no legal move at all.",
+      "Do not abandon the pawn to chase a key square he can take from behind.",
+      "The pawn is the win, the square is only the route."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**Opposition** is the tool, the key square is the goal.",
+      "Take the opposition in order to reach b6, not because the opposition is pretty.",
+      "Limit: key squares are a rule for a bare king and pawn.",
+      "Add a second pawn, a rook or a knight and the geometry changes completely.",
+      "The entry squares, not the key squares, decide the game, and the same king route can be a loss."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

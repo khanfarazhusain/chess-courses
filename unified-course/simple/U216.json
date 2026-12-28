@@ -1,0 +1,200 @@
+{
+ "id": "U216",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The Philidor defence as a shape",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Philidor defence**: defending rook and pawn against rook with your king in front of the pawn.",
+      "The one thing you must never allow is his king reaching the sixth rank.",
+      "**THE SET-UP**: your rook on your third rank (his sixth), waiting, with your king on the queening square.",
+      "**THE MOMENT THE PAWN HITS THE SIXTH, DROP THE ROOK TO THE FIRST** and check from behind for as long as it takes.",
+      "**DROPPING TOO EARLY LOSES AT ONCE**: he uses the sixth rank as shelter for his king and the checks arrive too late."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "**IF HIS KING RETREATS TO THE FOURTH, STOP CHECKING** and attack the pawn from behind with the rook.",
+      "**KEEP YOUR KING ON THE QUEENING SQUARE**: wandering to the side hands him a **Lucena** position and the game.",
+      "It works for b- to g-pawns; with an a- or h-pawn the corner is already a draw without any technique.",
+      "The defence has a shape: third rank, then first rank, then checks, and it is the same shape every time.",
+      "Use: learn the three-step shape once and it saves half a point every time a rook ending goes wrong."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Count his king's distance to the sixth rank; while he is on the fifth the third rank is enough.",
+      "If your rook is already on the first rank when the pawn reaches the sixth, the defence is lost, so check the rank before you shuffle.",
+      "Against a rook pawn, head for the corner and forget the technique.",
+      "Limit: Philidor needs your king in front of the pawn.",
+      "If his king has already reached the sixth, or your king is cut off on the side, the defence does not exist and the position is Lucena for him."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "It also fails when the pawn is on the fifth and your rook cannot reach the third rank in time."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "One pawn down: keep the checks available",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "One pawn down, the draw comes from checks, so keep the checks available.",
+      "Let his pawn commit first: the pawn on the fourth rank and his king on the fifth is the shape you want.",
+      "The pawn must commit before the king, not after it.",
+      "Then put your rook on the seventh or eighth rank (the checking ranks) and check without end; his king cannot make progress.",
+      "The good move is a check that also keeps his king back: rook b4 check."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "From b4 the rook stops the king and keeps the rank for checks later; the fourth rank is the square that stops his king, and the rook stays there until the pawn moves.",
+      "Wait for his pawn to commit, then take the seventh or eighth rank, check from behind and keep checking.",
+      "Waiting moves are correct here; there is nothing else to do.",
+      "A **pinning** move is a trap: the pin looks strong and loses, because his king steps forward first."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A pin on a pawn is not a defence when his king is free; rook b1 loses for the same reason, his king coming to the sixth rank so that the checks then run out.",
+      "Every move that stops his king stepping forward draws; the pin does not stop it.",
+      "A check from the seventh rank looks strong and is the losing move: it brings your rook to a square where his king can attack it.",
+      "His king then gets a square on the fifth rank and your checks run out."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "One square for his king is enough to lose the draw, so count them before every rook move.",
+      "A checking move is not good just because it is a check.",
+      "Procedure: note his pawn and his king and wait for the pawn to move.",
+      "Keep your rook on a square that stops his king going forward.",
+      "When the pawn commits, take the seventh or eighth rank."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Check from behind and return to the same squares.",
+      "Repeat until the fifty-move rule or the draw is agreed.",
+      "Procedure: find the square that keeps his king off the fifth rank.",
+      "Check him from there, or wait there.",
+      "Leave your rook on the fourth rank until the pawn moves."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "When the pawn moves go to the seventh or eighth rank; check from behind and keep checking.",
+      "A rook on the seventh rank can be attacked by his king, and one free square for his king turns the draw into a loss.",
+      "Use: you are a pawn down with rook against rook — take the Philidor squares.",
+      "His pawn is on the fourth rank — wait for it to move.",
+      "You can pin the pawn — do not, if his king can step up."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "You have checks — keep them available at all times.",
+      "Use: you have rook against rook and pawn — check from the fourth rank.",
+      "You want to check him — ask what his king gains from it.",
+      "His king is on the fourth rank — keep it there.",
+      "His pawn is on the fourth — wait, do not push him."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Limit: the defence fails when his pawn is already on the sixth rank with the king in front; then the checks come too late and the pawn queens.",
+      "The Philidor position needs the pawn on the fourth or fifth rank when your rook takes its post.",
+      "Limit: the seventh-rank check is not always wrong.",
+      "When his king is already on the fifth rank and the pawn is on the sixth, the checks must come at once and the rank does not matter.",
+      "The rank matters here because his king could still choose a better square."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The frontal defence: check from behind the pawn",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "With the pawn on the fourth rank, the drawing method is a check from behind the pawn, on the a- or h-file.",
+      "The pawn on the fourth rank is a liability for the attacker: it gives your rook a target and it keeps his own king back.",
+      "Rook b7 is the losing move: his pawn steps to b5 and his king becomes strong.",
+      "When he puts his rook on the fifth rank, only King d6 draws.",
+      "King d4 lets his rook go to h5 and his king get in."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Then the waiting move rook b7 draws, because he cannot avoid the checks or the trade.",
+      "The **frontal defence** is a waiting game: no progress for either side.",
+      "Procedure: check with your rook from behind his pawn.",
+      "Return to the same file each time he goes back.",
+      "When his rook leaves the pawn, take the pawn's file with your king."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Take the fifth rank with your king when he offers it.",
+      "Offer the trade of rooks when it gives a drawn king and pawn ending.",
+      "The frontal check works while the pawn is on the fourth rank; a pawn on the fifth rank gives the attacker a shield.",
+      "King d6, not king d4, when you want to hold the pawn.",
+      "A drawn king and pawn ending is a good result; take it."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Use: his pawn is on the fourth rank — check from behind.",
+      "He plays his rook to the fifth — take the fifth rank.",
+      "You can trade rooks into a drawn pawn ending — do it.",
+      "You are winning — get the pawn to the fifth rank first.",
+      "Limit: the frontal defence fails when the pawn is already on the fifth or sixth rank."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Then his king has a shield and your checks come from too far.",
+      "Use the Philidor position instead, and start it before the pawn moves."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

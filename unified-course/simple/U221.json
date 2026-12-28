@@ -1,0 +1,234 @@
+{
+ "id": "U221",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Rook against a lone knight: the move decides",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Rook vs lone knight** is won when the rook side moves first.",
+      "The winning move **Ra8** puts the defender in **zugzwang**: he must move the knight from a safe square, then the rook takes it.",
+      "**Zugzwang** = he must spoil his own position.",
+      "Rook on the **eighth rank** takes the whole back rank from his king.",
+      "The knight has no safe square on the back rank once the rook holds it."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Every check then runs out of moves; the knight alone cannot guard a back-rank king.",
+      "Aim for this position from an earlier ending; know the result so you know whether to steer for it or avoid it.",
+      "**Procedure:** check whose move it is — the win needs the rook side to move.",
+      "**Procedure:** cut the back rank with the rook; let him move first if he must; take the knight when it leaves its square.",
+      "A rook on the eighth rank is worth more than a knight on any square; **cut the rank first, then take the knight**."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**Use:** you have rook and move — cut the eighth rank; you can reach this ending from a pawn race — do it.",
+      "**Use (defence):** keep the knight close to the king.",
+      "**Limit:** the win needs the move on your side.",
+      "If the defender moves first and the knight has a safe square, it is a draw.",
+      "Same pieces, two results — **count the moves first**."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The knight draws by checking",
+   "pts": [
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "From this position the defender **draws**; no need to resign.",
+      "The tool is the **check**: knight checks, king steps back, knight checks again.",
+      "His king makes no progress; it is walked to d5 and c5 and back.",
+      "The knight must stay **far from the rook**; a knight next to the rook is lost.",
+      "It checks from a square the rook cannot reach, then returns to the same square."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "A check from a **covered square** is safe and annoying; a knight on the edge is safe if the rook cannot reach it.",
+      "A drawn position you know is a resource; steer an earlier position into it.",
+      "The defender needs no pawns here, only safe checks.",
+      "**Procedure:** check his king as soon as he comes near.",
+      "**Procedure:** keep the knight on squares the rook does not attack."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "**Procedure:** repeat the check when the king returns; aim for this position from a worse one.",
+      "**Use:** you defend rook vs knight — look for the check.",
+      "**Use:** your king is pushed back — hold the knight near the middle.",
+      "**Use:** you know the position draws — steer for it early.",
+      "**Limit:** the draw is not automatic; watch for a bad slip later."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The previous lesson shows the same pieces losing when the rook side has the move and the eighth rank.",
+      "**Position matters more than material.**"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Hunting a knight that is apart from its king",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "When king and knight are **apart**, the ending is won; no mistake from the defender is needed.",
+      "**Rf2** starts the hunt: the knight has very few squares.",
+      "**Rc2** is the Karpov move; it takes squares the knight needs.",
+      "A rook on the second rank covers a whole line of squares.",
+      "The knight is driven to the edge; there the king arrives and it is trapped."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "The rook alone does not win this; the king must come and take a square from the knight.",
+      "A **restricted knight cannot fork**, so your king can come close.",
+      "Do not agree a draw too early in this ending; look for the win first.",
+      "A knight away from its king is a target, not a piece; **restriction first, capture later**.",
+      "**Procedure:** put the rook where the knight has few squares."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "**Procedure:** cut the file the knight wants; drive the knight towards the edge.",
+      "**Procedure:** bring the king up and take the knight.",
+      "**Use:** you have the rook and his knight is far from his king — hunt it.",
+      "**Use:** a draw is offered in this ending — check the position first.",
+      "**Use:** the knight has an outpost — take it with the rook."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "**Limit:** a knight next to its king is safe and the ending is a draw.",
+      "This win depends on the split; bring the king back and the hunt fails."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook against bishop: the corner of the bishop's colour mates",
+   "pts": [
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "The **corner decides** this ending.",
+      "If the bishop is the colour of the corner next to his king, it cannot help him.",
+      "A bishop on the same colour as the corner helps the attacker.",
+      "The threat is **Rd8 mate**, because the king covers f7, g7 and h7.",
+      "His bishop cannot block the eighth rank from a diagonal, and it cannot take the rook."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "The king on g6 takes the seventh rank; the rook takes the eighth.",
+      "Nothing is left for the bishop, so **take the seventh rank with the king before the eighth with the rook**.",
+      "Know the result before you head for this ending.",
+      "**Procedure:** look at the colour of his bishop and of the corner.",
+      "**Procedure:** put your king on the sixth rank; take the seventh rank with the king."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "**Procedure:** mate with the rook on the eighth rank.",
+      "**Use:** you have the rook — aim for the corner of the bishop's colour.",
+      "**Use:** his king is on the back rank — walk your king to the sixth rank.",
+      "**Use (defence):** keep the bishop on the other colour.",
+      "**Limit:** the mate works only when his bishop cannot reach the eighth rank in one move."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "The next lesson shows the other corner, where the same rook and king make no progress.",
+      "**Colour decides the result.**"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rook against bishop: the opposite-coloured corner draws",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "This corner position is a **draw**.",
+      "His king has reached the ideal square, opposite colour to his bishop: bishop on a light square, king on a dark one.",
+      "A dark corner with a light bishop is safe.",
+      "**Bg8** is the move; if White plays Rd8 it is **stalemate**, and stalemate is a draw.",
+      "A trapped king can be a resource."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "**Ra7** does not help: the bishop stays on its diagonal.",
+      "Trying to kick the king out of the corner does not work; he goes back in at once.",
+      "Coming out of the corner loses the draw.",
+      "Know this result so you can steer for it when you defend.",
+      "**Procedure:** check the colour of the corner against his bishop."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "**Procedure:** keep the bishop on the long diagonal.",
+      "**Procedure:** stay in the corner and do not come out; go back into the corner when he pushes you out.",
+      "**Use (defence):** head for the corner of his bishop's opposite colour.",
+      "**Use:** he pushes your king out — return to the corner.",
+      "**Use (attack):** mate him before he reaches the corner."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "**Limit:** colour decides it; with the bishop on the other colour, the previous lesson shows the same pieces mating.",
+      "Two corners, two results."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "the lecture walks it to d5 and c5 and back.",
+   4
+  ]
+ ]
+}

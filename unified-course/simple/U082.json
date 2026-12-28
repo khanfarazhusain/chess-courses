@@ -1,0 +1,72 @@
+{
+ "id": "U082",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Morphy's mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Picture: his king in the corner, one square beside it occupied by his own pawn (h7 for a king on h8), your **guard** piece on the file, and your bishop mating on the diagonal.",
+      "The bishop gives the check (the mark of the pattern; the checking piece is the key); the rook takes the squares and controls the escapes beside the king; his own pawn contains him by blocking a square."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The guard is usually a rook; your queen can be the **hunter** instead of the bishop, but the guard's job never changes: take the square the bishop does not cover.",
+      "It is old and famous, from Morphy's games.",
+      "The **opera mate** is different: there the rook checks and the bishop guards; the names are often confused, so know the difference and you will see both.",
+      "Method (two moves): the guard checks on the file or g-file, forcing the king into the corner; the hunter takes the square on the diagonal."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "It survives without his pawn: a knight or rook of yours on that square does the same job, and his own rook blocking it works too.",
+      "Variant out of the corner: he can be trapped between two of his own pieces, e.g. a king on h7 mated between his pawn and his rook.",
+      "The real work is the line: a pawn or piece on your bishop's diagonal must go first, by sacrifice or **interference**.",
+      "The queen's defence of the mate square is the other problem: cut it with a piece, not by trading queens."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Procedure: when his king has castled short, look at g7/h7 and the diagonal into the corner; the Morphy shape is one guard and one bishop away.",
+      "Ask which piece can check on the file to force him into the corner, usually the rook, often as a sacrifice.",
+      "Count the square his own pawn occupies; if the pawn is gone you need a piece there, and a knight is cheapest."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Put the rook on the escape line, find the bishop's checking square, clear the diagonal early (the blocking pawn is the first target and can be taken with check), then mate with the bishop.",
+      "Count the squares his pawns block.",
+      "Use it when your bishop can reach his corner, your rook controls his escapes, his pawns block his own king, and bishop and rook are near him.",
+      "Limits: a Morphy mate with the corner square free is not a mate; one flight square is enough for him to walk out and your sacrifices are lost."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A hunter that can be captured on the mating square ends the attack.",
+      "The mate fails when the rook's square is not covered; check the rook's guard before the sacrifice."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "the two names are often confused and the lecture tells them apart",
+   2
+  ]
+ ]
+}

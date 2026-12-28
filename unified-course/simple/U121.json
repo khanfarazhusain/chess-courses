@@ -1,0 +1,223 @@
+{
+ "id": "U121",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Evaluate at the end of the line",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "1. Evaluate at the end of the line and only when the forcing moves are finished: play the line until no check, capture or mate threat is left, check the position again (is it really quiet?), and judge material, king safety, piece activity and pawn structure (keep the judgement simple so you can judge more positions).",
+      "Do not stop at the gain: count what the line did to your pawns, your king and the opponent's activity, and ask what it did to your own position."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "This is the horizon effect: a capture looks good now and loses a few moves later.",
+      "Over-forcing releases the opponent's pieces: a forcing line can be anti-positional even when it wins material; if your forcing moves improve his pieces, stop forcing.",
+      "Compare lines by their final judgement, not the material inside them: write the judgement in one sentence and compare it with the other line, preferring the line that keeps your position healthy if close."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "A free pawn is not a judgement; the last check in the line decides; ask who is better after ten more moves, not after the capture.",
+      "A judgement is only as good as the moment it is made: one check can change everything.",
+      "2. Use it when you have won a pawn and he has play (judge the whole position), a forcing line looks strong (check what it leaves behind), you choose between two captures (compare the positions after both), and you are about to pin a piece (check the checks first)."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Limit: timeless evaluation is not possible in a sharp position: a line judged winning can be refuted by a move you did not count, so the judgement is only as good as the calculation under it; in a fast game the evaluation is short and rough, the right moment mattering more than the depth."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The horizon",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "3. The horizon is the end of your calculation: you cannot see past it, and an engine sees further; it lies to you when a line looks won at its edge and is lost a few moves later.",
+      "Some things cannot be taken back: a pawn move weakens a square for the rest of the game (a promise you cannot break), and counterplay is hard to stop once it starts."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Calculate until the position is quiet: a position with a check or mate threat left is not a place to judge, and a spice (a caged king, a live mate threat) is a signal to go deeper; do not stop the line while a check is on the board, a king in a cage is a reason to look further, and being a queen down is not a reason to stop if mate is near."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Time control sets the depth: in blitz you stop at \"good enough\", in a long game you go on to the quiet position, and in a fast game you stop earlier and accept a rougher judgement.",
+      "4. Procedure: play the line to where you want to stop, ask what forcing move is left for either side, continue if a check, capture or mate threat remains, name what cannot be taken back (a pawn move, an open line, new counterplay), judge only a quiet position."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use it when your line ends quietly (judge it there), when you are a piece down in a line (look for the mate before you reject it), when you want to play a pawn move (look past it), and when the opponent gets counterplay (go back and prevent it)."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Limit: the horizon is a fact, so the advice is not \"calculate further\": a player who tries to see everything runs out of time and plays badly; the depth depends on the clock and your energy and \"good enough\" is a fair target in a fast game; the method lowers the risk, it does not remove it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Judging your own move: forced replies and prophylaxis",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "5. The judgement of your move must include the positions he can force: a strongly related position is one you reach by force, and if it is bad the move is bad, however good it looks on general principles; a natural move with a bad forced reply is a bad move, and is not judged until you have seen his checks.",
+      "In one game Rf1 looked natural, but the forcing replies...Nb4 and...Qf5 changed the judgement of the whole position."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "Prophylaxis is the answer: stop his forcing move before it exists; the move is strengthening when the weakness it leaves cannot be exploited (a pawn move that stops one piece can open a square for another; it strengthens the position when its own weakness is safe).",
+      "Time control decides the depth: in blitz you accept the risk, with more time you calculate his forcing replies (the longer the control, the more this work pays)."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "6. Procedure: choose your candidate, list his forcing replies to it, play each one or two moves and judge the new position; if one reply is dangerous look for the move that prevents it, check that the preventing move creates no worse weakness, compare the two judgements and choose."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Use it when you like a natural developing move (check the forcing reply first), one of his pieces has an active jump (take the square away), you are short of time (accept the risk on purpose, not by accident), and you have a long game (calculate his forcing replies before you commit)."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Limit: prophylaxis can go too far: a move that stops one threat can weaken a square, slow your development, or answer a threat he never intended; the cure must not be worse than the problem; in a fast game checking every forcing reply costs more time than it saves; it is a risk control, not a duty on every move."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Common sense",
+   "pts": [
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "7. Calculation has a cost: a line that wins a pawn but opens your king is not good, and a pawn is not worth an open king.",
+      "Common sense checks the calculation: the centre, king safety, the pawn structure.",
+      "If your line looks like a greedy computer from the 1980s, stop (if it feels like greed, it is greed).",
+      "A quiet positional move can be stronger than the deepest line."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Find the moment to cash out: take the small safe advantage and stop calculating when the position is better and safe; time is part of the decision, and a long line that leaves no clock is a loss, so keep time for the rest of the game.",
+      "8. Procedure: play the line and look at your own position at the end; ask what it did to your king, centre and pawns; if the answer is damage for a pawn, drop the line; look for the quiet move that improves the position; take the safe advantage."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Use it when your line grabs a pawn far from the kings (check your own king first), you have a small edge (take it and stop), the clock is low (play the positional move), and the line is unclear (improve a piece instead)."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "Limit: stopping too early is also a mistake: a player who refuses to calculate can miss a forced win one move away and \"common sense\" can become an excuse for laziness; the point is the direction of the search, not its length, and in a sharp position the calculation has to be done."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Worked examples",
+   "pts": [
+    {
+     "n": 19,
+     "x": "In one example only one check existed, Rxf7+, and it was calculated to the end:",
+     "sub": [
+      "The capture left d6 weak: the knight check on d6 won the queen whatever the king did.",
+      "Ke6 was worse: the knight check on g5 was mate because the bishop covered d5.",
+      "The best defence was Kd8, and the knight still took on d6 for a lot of material.",
+      "There was no mate and the position was simply winning: evaluate it and stop looking.",
+      "Calculate the material, then evaluate: a win does not have to be a mate. A winning position is a result: stop when it is clearly winning."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Procedure: play the one check and the reply, name the square the check makes weak, win the material on it, compare the replies by the material they lose, count the material at the end, evaluate and stop.",
+      "Use it when one check follows to the material, the king has three replies (count each), no mate exists (take the material), and you are a piece up (evaluate and play).",
+      "Limit: a material win can be only a small edge in a blocked position, and the evaluation can be wrong; this position is clearly winning, but without a clear edge look for more."
+     ]
+    },
+    {
+     "n": 21,
+     "x": "In another example three checks were on the board: Bh6+, Qf8+ and Qxf6+.",
+     "sub": [
+      "Qxf6 was dropped: the piece was well protected and there was no follow-up.",
+      "Bh6+ was tested and dropped: no exploitable weakness, every line a dead end.",
+      "Qf8+ was kept: it drove the king to g8 and took e8 away from it.",
+      "Bh6+ then came with the king on g8, and e8 was a killer square because the king had left it: super cute, the same bishop check winning only after the queen check."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "Procedure: list the checks and test the quiet ones first, drop a check when every line reaches a dead end, play the check that moves the king, look at the square the king left, mate there.",
+      "Tips: a check that only develops is not a plan; a dead end in every line is a real answer, so move to the next check; the square the king left is often the mating square; the order of two checks can decide the game.",
+      "Use it when one check looks natural (test the less natural one), every line stops (the check is not the win), and the king moves (look at the square behind it)."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "Limit: the bank position for puzzle id 686 was checked with python-chess:",
+   "ref"
+  ],
+  [
+   "White has no queen in it so Qf8+ is not legal",
+   "ref"
+  ],
+  [
+   "the lecture's position is not that puzzle, so no example comes from it.",
+   "ref"
+  ]
+ ]
+}

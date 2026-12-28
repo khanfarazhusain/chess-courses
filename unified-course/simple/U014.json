@@ -1,0 +1,96 @@
+{
+  "id": "U014",
+  "secs": [
+    {"h": "The mating position and the waiting move", "pts": [
+      {"n": 1, "x": "The rook is a major piece for the same reason as the queen: with its king's help it forces mate on a lone king.", "sub": [
+        "Alone it only checks and never drives: without the king the box never closes, and the rook needs protection.",
+        "As with king and queen, his king must be on the edge. In the middle the mate does not exist."
+      ]},
+      {"n": 2, "x": "The mate needs three things at once:", "sub": [
+        "His king on the edge.",
+        "Your king two ranks away in opposition: one square between the kings, your king on the sixth rank opposite his. Opposition is a must (not in the corner): it is the whole difference between mate and one move short.",
+        "The rook on the edge line: the mating square is on the edge rank, one rank from his king. Your king guards three squares; the rook checks along the edge and covers the two left (hunter and guard at once)."
+      ]},
+      {"n": 3, "x": "The corner exception: with his king in a corner, your king need not be in opposition. Only the two escape squares must be covered (the rook does the work). In the corner the bare king draws only if your king is far away, and here it never is."},
+      {"n": 4, "x": "The waiting move:", "sub": [
+        "Kings face to face and he is to move: he must step aside, and that is the win.",
+        "Kings face to face and you are to move: do not move your king (he just steps away again). Play a rook move that changes nothing, on the file or rank that keeps the box shut. Never a king move that gives back the opposition.",
+        "A rook on the seventh cuts the king off: a wait and a cut at once. A rook on the eighth mates. The same rook does both in two moves."
+      ]},
+      {"n": 5, "x": "When to check:", "sub": [
+        "When the kings face each other, every check on the edge is mate. That is the one moment to look for a check: play the rook to the edge rank, see that his king has no square, and mate.",
+        "Otherwise do not move the rook off the mating line to check elsewhere. A check that does not mate costs a move, often the opposition too: wait instead.",
+        "If your rook is on the eighth and there is no mate, it is one rank too high."
+      ]},
+      {"n": 6, "x": "The order never changes: cut the box, bring the king, give the check. The queen mates faster with the same three steps, so learn the steps, not the piece."},
+      {"n": 7, "x": "The edge is full of draws.", "sub": [
+        "King to f1 with his king on h1 is stalemate; so is rook to g2.",
+        "Give his king one square of air until the mating move exists.",
+        "Before the mating move, count his squares one by one: any square left = not mate yet; zero squares and no check = draw.",
+        "If your king is on the sixth but not opposite his, the rook check only pushes him along the edge and the win takes longer. The rule is the opposition, not the check."
+      ]}
+    ]},
+    {"h": "Box method, king method and pushing", "pts": [
+      {"n": 8, "x": "The box method: the rook draws a wall behind his king that he cannot cross; your king takes squares; the box is what is left. Every move does one of these two jobs.", "steps": [
+        "Draw the rectangle his king can still reach, and find the rook move that shrinks it.",
+        "If no rook move does (the rook would be captured or would make the box bigger), keep the rook where it is (moving it loosens the box), improve your king, and take the opposition.",
+        "If neither works, play a waiting rook move on the same wall.",
+        "Cut the next side when his king has moved.",
+        "Repeat until he is on the edge and your king is near; then mate with your king in opposition and the rook on the edge line."
+      ]},
+      {"n": 9, "x": "Shrink from the side; never chase.", "sub": [
+        "A rook on the fifth rank cuts half the board in one move.",
+        "A chase moves his king without taking squares: the king runs but the box does not shrink.",
+        "A check is progress only when it also takes a square. Before you check, ask which square it takes.",
+        "Keep the check for the mate, and the mate for the edge."
+      ]},
+      {"n": 10, "x": "The king method (the slow, pushing method) is purely mechanical:", "steps": [
+        "Kings face to face.",
+        "Rook check; his king goes back.",
+        "Follow with your king and repeat until the edge, where the same check is mate.",
+        "In the face-off with you to move, play the rook, not the king."
+      ]},
+      {"n": 11, "x": "Box or king method?", "sub": [
+        "The king method pushes his king to one rank with your king climbing after it. He chooses the direction and every detour adds moves. A push that needs your king to climb is the slow method in disguise.",
+        "The box cuts first and drives second, and does not care which edge he reaches. A method with a bias costs moves; one without costs nothing.",
+        "Counts: in one position, 21 moves by the box against 32 by the king method. Usually pushing takes about 20 to 25 moves, the box about 15, about 12 if his king starts central.",
+        "Neither is best in the abstract. The box is faster but needs thought each move; the king method is slower but needs none. Play the one you can do under pressure; with little time, shrink the box, do not push or chase.",
+        "Both fit inside the fifty-move count, but his only hope is to make you waste it, and 32 moves leave less room than you think.",
+        "The box is not always faster: with his king already on a corner square and your king near, the direct push takes two moves and the box five. Choose by the geometry: the counts are averages, not promises."
+      ]},
+      {"n": 12, "x": "Keep the rook protected or out of reach all the time.", "sub": [
+        "Keep it far from his king: on the second rank while the kings fight on the third, on the far file while they fight in the middle, usually one rank from his king.",
+        "If it is attacked it must move and may reopen the box: you cut too close. Pull it back one rank.",
+        "A rook cannot cut two lines at once like a queen, which is why your king must work harder."
+      ]},
+      {"n": 13, "x": "At the edge, stop driving and start counting escape squares: count his squares, not the moves you have made."},
+      {"n": 14, "x": "Shrinking is not always possible. With his king next to your rook's line and your king far away, a cut only invites him to run toward your king and slip past. Then the right move is a king move. After a cut, count his squares before you trust it."}
+    ]},
+    {"h": "Bring the king first", "pts": [
+      {"n": 15, "x": "Centralise your king before you build the box.", "sub": [
+        "A king still on the back rank (on b2 or e1) is a piece you are not using. The mate needs it near, and a central king shortens every mate.",
+        "The longest part of the work (in a mate that takes a fixed number of moves from any start) is the king's road.",
+        "Count the moves your king needs to reach his. Start the king before the rook. Cut with the rook when your king is close enough to help."
+      ]},
+      {"n": 16, "x": "Rook holds, king walks.", "sub": [
+        "The rook alone can hold a box: a rook on a file or rank stops his king crossing it. That is the whole idea of the box.",
+        "The king's job is the last three squares, taken one at a time. It walks while the rook holds.",
+        "When his king is already boxed, use the time for your king. Two quiet moves are often worth more than one check, because they also shorten the king's road.",
+        "You see a mate chance but your king is far? Improve the king first."
+      ]},
+      {"n": 17, "x": "Quick guide:", "sub": [
+        "His king cannot be restricted: move the piece furthest from its job and try again.",
+        "His king chooses the side, so keep both sides small.",
+        "His king in the centre: cut it with the rook, not the king.",
+        "His king near the edge: bring your king to the sixth rank.",
+        "Kings face to face: look for the mate, not a check."
+      ]},
+      {"n": 18, "x": "Limit: you cannot always centralise first. If his king is close to yours, the rook must cut at once or he escapes into a long chase. Read the distance between the kings before you walk: the rook's cut protects the king's road."}
+    ]}
+  ],
+  "cover": {
+    "U014.p1": [["rook major for queen's reason: with king forces mate; alone only checks never drives; box never closes; rook must be protected", 1], ["enemy king on edge; middle no mate", 1], ["three things: king on edge, your king two ranks away in opposition (sixth rank opposite), rook on edge line, mating square on edge rank one from king", 2], ["not in corner opposition mandatory, difference between mate and one short; king guards three squares, rook hunter+guard checks along edge covers two", 2], ["corner exception: no opposition needed, two escape squares covered; bare-king defence draws only if your king far, never here", 3], ["waiting move: kings face off, he to move, steps aside, win", 4], ["your move: not king; rook move that changes nothing on file/rank keeping box shut; never king move handing back opposition", 4], ["rook seventh cuts: wait and cut at once; eighth mates; same rook both in two moves", 4], ["kings face: every check on edge is mate, one moment to look for check; rook to edge rank, no square, mate", 5], ["otherwise do not move rook off mating line to check elsewhere; non-mating check costs move and often opposition; wait", 5], ["rook on eighth no mate: one rank too high", 5], ["order: cut box, bring king, give check; queen same three steps faster; learn steps not piece", 6], ["edge full of draws: king to f1 with his on h1 stalemate, rook to g2 also; give one square of air", 7], ["count squares one by one; any left not mate; zero and no check draw", 7], ["limit: king on sixth not opposite: check only pushes along edge, longer; rule is opposition not check", 7], ["references L13, L12, L11", "ref"]],
+    "U014.p2": [["box method: rook draws wall he cannot cross, king takes squares, box remains; every move one of two jobs", 8], ["draw rectangle, find rook move that shrinks; none -> improve king, keep rook (moving loosens), take opposition; cut next side when he moved; repeat to edge; mate with opposition and rook on edge", 8], ["per move ask: rook close box; king take opposition; else waiting rook move on same wall", 8], ["rook on fifth cuts half the board", 9], ["shrink from side, never chase; chase moves king without taking squares; check progress only when it takes a square; ask which square; check for mate, mate for edge", 9], ["king method mechanical: face to face, rook check, back, follow, repeat to edge; same check mate; face-off you to move play rook not king", 10], ["king method pushes to one chosen rank with king climbing; defender chooses direction, detours add moves; climbing push = slow method in disguise", 11], ["box cuts first drives second, does not care which edge; bias costs moves", 11], ["counts: lecture position 21 box vs 32 king method; pushing 20-25, box about 15, about 12 when central", 11], ["neither best in abstract; box faster needs thought, king method slower needs none; play what you can under pressure; little time shrink box not push/chase", 11], ["both fit fifty-move count; defender hopes you waste it; 32 leave less room", 11], ["keep rook defended or out of reach; far from his king, second rank while kings fight on third, far file while middle, usually one rank from king", 12], ["attacked rook must move, may reopen box: cut too close, pull back one rank", 12], ["at edge stop driving, count escape squares; count his squares not your moves", 13], ["limit: rook cannot cut two lines like queen; king works harder", 12], ["limit: box not always faster: king on corner square and your king near, push two moves, box five; choose by geometry; averages not promises", 11], ["limit: shrinking not always possible: king next to rook line, your king far; cut invites run past; right move is king's; count after cut", 14], ["references L14, L13; lecture's driving sequence never offers it", "ref"]],
+    "U014.p3": [["centralise king before box; back rank king (b2, e1) unused; mate needs it near; central king shortens every mate", 15], ["longest part is king's road in fixed-length mate", 15], ["count king moves to his; start king before rook; cut when king close enough", 15], ["rook alone holds box: file/rank stops crossing, idea of box; king's job last three squares one at a time, walks while rook holds", 16], ["his king boxed: use time for king; two quiet moves often worth more than check, shorten road", 16], ["mate chance but king far: improve king first", 16], ["cannot restrict: move piece furthest from job, try again", 17], ["his king chooses side: keep both sides small", 17], ["centre: cut with rook not king; near edge: king to sixth; face each other: mate not check", 17], ["limit: not always possible; his king close, rook cuts at once or long chase; read distance; rook cut protects king's road", 18]]
+  }
+}

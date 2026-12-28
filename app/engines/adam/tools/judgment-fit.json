@@ -1,0 +1,333 @@
+{
+ "date": "2026-12-14",
+ "positions": 2839,
+ "ms": 400,
+ "weights": {
+  "start": {
+   "J1": 60,
+   "J2": 10,
+   "J3": 6,
+   "J4": 3,
+   "J5": 12,
+   "J6": 5,
+   "J7": 11,
+   "J8": 5,
+   "J9": 15,
+   "J10": 23,
+   "J11": 15,
+   "J12": 0,
+   "J13": 15,
+   "J14": 38,
+   "J15": 50,
+   "J16": 60
+  },
+  "fitted": {
+   "J1": 60,
+   "J2": 10,
+   "J3": 6,
+   "J4": 3,
+   "J5": 12,
+   "J6": 5,
+   "J7": 11,
+   "J8": 5,
+   "J9": 15,
+   "J10": 23,
+   "J11": 15,
+   "J12": 0,
+   "J13": 15,
+   "J14": 38,
+   "J15": 50,
+   "J16": 60
+  }
+ },
+ "groups": {
+  "all": {
+   "withoutJudgement": {
+    "solved": 1990,
+    "of": 2839,
+    "pct": 70.1
+   },
+   "startWeights": {
+    "solved": 2016,
+    "of": 2839,
+    "pct": 71
+   },
+   "fitted": {
+    "solved": 2016,
+    "of": 2839,
+    "pct": 71
+   }
+  },
+  "train": {
+   "withoutJudgement": {
+    "solved": 932,
+    "of": 1329,
+    "pct": 70.1
+   },
+   "startWeights": {
+    "solved": 957,
+    "of": 1329,
+    "pct": 72
+   },
+   "fitted": {
+    "solved": 957,
+    "of": 1329,
+    "pct": 72
+   }
+  },
+  "test": {
+   "withoutJudgement": {
+    "solved": 1058,
+    "of": 1510,
+    "pct": 70.1
+   },
+   "startWeights": {
+    "solved": 1059,
+    "of": 1510,
+    "pct": 70.1
+   },
+   "fitted": {
+    "solved": 1059,
+    "of": 1510,
+    "pct": 70.1
+   }
+  },
+  "judgedLessons": {
+   "withoutJudgement": {
+    "solved": 185,
+    "of": 267,
+    "pct": 69.3
+   },
+   "startWeights": {
+    "solved": 188,
+    "of": 267,
+    "pct": 70.4
+   },
+   "fitted": {
+    "solved": 188,
+    "of": 267,
+    "pct": 70.4
+   }
+  },
+  "partialLessons": {
+   "withoutJudgement": {
+    "solved": 977,
+    "of": 1344,
+    "pct": 72.7
+   },
+   "startWeights": {
+    "solved": 983,
+    "of": 1344,
+    "pct": 73.1
+   },
+   "fitted": {
+    "solved": 983,
+    "of": 1344,
+    "pct": 73.1
+   }
+  }
+ },
+ "terms": {
+  "J1": {
+   "title": "The positional exchange sacrifice: a rook for a minor piece is right when he gets no file and I get a post, his pawns or his king",
+   "lessons": [
+    "U158"
+   ],
+   "firesIn": 28,
+   "weight": 60
+  },
+  "J2": {
+   "title": "The positional pawn sacrifice: a pawn for squares, lines and development",
+   "lessons": [
+    "U159",
+    "U110"
+   ],
+   "firesIn": 246,
+   "weight": 10
+  },
+  "J3": {
+   "title": "A pawn in front of the king is a wall: take it, and the wall is gone",
+   "lessons": [
+    "U137"
+   ],
+   "firesIn": 247,
+   "weight": 6
+  },
+  "J4": {
+   "title": "Judge a check by what it leaves: keep the check that locks his king, drop the one that lets him regroup",
+   "lessons": [
+    "U137",
+    "U138"
+   ],
+   "firesIn": 799,
+   "weight": 3
+  },
+  "J5": {
+   "title": "The quiet move: no check, no capture, but a threat he must answer",
+   "lessons": [
+    "U139",
+    "U054"
+   ],
+   "firesIn": 791,
+   "weight": 12
+  },
+  "J6": {
+   "title": "Rook endings: the active rook, the multi-purpose square that hits two pawns",
+   "lessons": [
+    "U224",
+    "U218"
+   ],
+   "firesIn": 253,
+   "weight": 5
+  },
+  "J7": {
+   "title": "In the ending the king goes first: activate it before you take pawns",
+   "lessons": [
+    "U227",
+    "U224",
+    "U206"
+   ],
+   "firesIn": 188,
+   "weight": 11
+  },
+  "J8": {
+   "title": "Trade pieces when ahead, keep them when behind",
+   "lessons": [
+    "U207",
+    "U223",
+    "U227"
+   ],
+   "firesIn": 21,
+   "weight": 5
+  },
+  "J9": {
+   "title": "Take toward the pawn that fragments his structure",
+   "lessons": [
+    "U224",
+    "U227",
+    "U165"
+   ],
+   "firesIn": 352,
+   "weight": 15
+  },
+  "J10": {
+   "title": "Bishop or knight: trade the bad bishop, keep the good one, take the bishop that guards his colour",
+   "lessons": [
+    "U225",
+    "U143",
+    "U145"
+   ],
+   "firesIn": 100,
+   "weight": 23
+  },
+  "J11": {
+   "title": "Opposite-coloured bishops: pawns on squares his bishop does not control; head for them when behind",
+   "lessons": [
+    "U226",
+    "U147"
+   ],
+   "firesIn": 2,
+   "weight": 15
+  },
+  "J12": {
+   "title": "Make the passed pawn, and connect two of them",
+   "lessons": [
+    "U227",
+    "U168",
+    "U169"
+   ],
+   "firesIn": 208,
+   "weight": 0
+  },
+  "J13": {
+   "title": "Take his counterplay away: the move that leaves him fewest active moves",
+   "lessons": [
+    "U159",
+    "U196"
+   ],
+   "firesIn": 1577,
+   "weight": 15
+  },
+  "J14": {
+   "title": "His king safety is the target: bring pieces to his king",
+   "lessons": [
+    "U159",
+    "U181",
+    "U184"
+   ],
+   "firesIn": 1199,
+   "weight": 38
+  },
+  "J15": {
+   "title": "Trade the defender, not just a piece: take the piece that guards his king or his weak squares",
+   "lessons": [
+    "U225",
+    "U039"
+   ],
+   "firesIn": 228,
+   "weight": 50
+  },
+  "J16": {
+   "title": "Before trading into a pawn ending, look at the pawn ending first",
+   "lessons": [
+    "U224",
+    "U207",
+    "U209"
+   ],
+   "firesIn": 2,
+   "weight": 60
+  }
+ },
+ "byLesson": {
+  "U111": {
+   "without": 12,
+   "fitted": 12,
+   "of": 18
+  },
+  "U137": {
+   "without": 57,
+   "fitted": 57,
+   "of": 70
+  },
+  "U138": {
+   "without": 15,
+   "fitted": 15,
+   "of": 17
+  },
+  "U139": {
+   "without": 33,
+   "fitted": 33,
+   "of": 37
+  },
+  "U158": {
+   "without": 5,
+   "fitted": 7,
+   "of": 16
+  },
+  "U159": {
+   "without": 3,
+   "fitted": 3,
+   "of": 10
+  },
+  "U224": {
+   "without": 29,
+   "fitted": 31,
+   "of": 47
+  },
+  "U225": {
+   "without": 19,
+   "fitted": 16,
+   "of": 24
+  },
+  "U226": {
+   "without": 4,
+   "fitted": 6,
+   "of": 6
+  },
+  "U227": {
+   "without": 8,
+   "fitted": 8,
+   "of": 22
+  }
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "id": "U057",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Saving a lost game",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "A lost position is not a lost game: stalemate, perpetual check and the fortress are real resources, and finding one is a skill like any other.",
+      "A combination can save a lost game; the aim is the draw, not the win.",
+      "The draw is a result: half a point is better than none, so take it when it is there and do not look for a win that is not on the board.",
+      "When you are losing, list the resources in this order: perpetual check, stalemate trick, fortress, then counterplay with a passer."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "List the checks first, and look for them before resigning, especially a piece down."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Perpetual check",
+   "pts": [
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Endless checks are a draw: if he cannot stop them, the game is drawn whatever the material (threefold repetition ends it).",
+      "His extra pieces cannot block a check on the king. It is part of the rules and you use it.",
+      "It is a repeating check he cannot escape, usually by a queen or knight near his king. The squares are few, and a queen and a bishop can cover the whole escape area."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The setup: his king exposed with no shelter (an open king, even your own weak king, gives drawing chances), your checking piece safe, and two squares to alternate between. You need no material at all.",
+      "The first move is often a sacrifice, then the checks begin. Each must be safe (if he can take the checker with check, the line ends) and they must repeat, the same squares coming back.",
+      "The defender must not take, because a capture that ends the checks loses."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "Procedure:",
+     "sub": [
+      "Set the perpetual up before you need it, keeping the checking piece where it cannot be taken and two checking squares available.",
+      "Find the checks that hit the king from a safe square, chosen where his pieces cannot reach, and check that he cannot interpose or take (count his captures before each check).",
+      "Note the squares the king must use.",
+      "Repeat the checks until he accepts the draw (when they repeat, offer it).",
+      "If a capture breaks the chain, find another check.",
+      "If a check wins (material), take the win."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Count the squares you can cover round his king. When his king has no defender or is open, the queen is enough. When the checks stop, look at the material."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "**The seesaw (windmill) is the winning cousin:** a run of checks coming back to the same file wins material.",
+     "sub": [
+      "The discovered check is its engine (one piece moves, another checks), and the defender cannot answer two lines at once, which is why the same two moves repeat.",
+      "Every check must come with a capture or threat (a check that gains nothing only repeats), so count the material as it turns (take, check, take the next piece).",
+      "End it with mate or a safe position, never running out of checks with your own king open.",
+      "Use it when a discovered check is available (find the capture that keeps it), count what each repeated check wins, check the discovered line stays open when the king steps back, and finish with the mate once the material is enough."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Stalemate",
+   "pts": [
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Stalemate is a draw: he (or you) has no legal move and is not in check. It needs no check, and a check is not stalemate, only a check.",
+      "The **stalemate trap (\"draw by drowning\")**: give a piece so his king takes it and is left with no legal move (e.g., Rd3+ Kxd3), a rook for half a point.",
+      "Giving the big piece, rook or queen, is a good trade.",
+      "It requires the last movable piece: no legal move at all, so the trap works when his other pieces and pawns are frozen or gone."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "For yourself, the art is running out of moves: lose every piece that can move, your pawns being the problem (one pawn move and the draw is gone). The queen usually goes last because she has the moves.",
+      "The sacrifice must be on a square where he must take it, and your king must have no square and not be in check after your move."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "It happens in endings, where few pieces are left and your king can be trapped. It is your best chance when a piece down and lost, and it is common in compositions, so the pattern is worth knowing."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "Procedure:",
+     "sub": [
+      "Count your legal moves first and see how many you still have.",
+      "Give a piece to remove one move (giving it where he must take), then the last piece that can move, counting your moves after each sacrifice.",
+      "Leave your king with no square.",
+      "Confirm you are not in check.",
+      "Look for the sacrifice that removes his last free piece: his king must be forced to take, and the piece you give must be the only thing he can capture."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Use it when: lost (three pawns down) and only one piece (perhaps the queen) can move; your king has no square or is boxed in; his king must take your piece; his extra piece cannot guard everything; and when the game is nearly over.",
+      "The same idea saves the winner from blunders: before promoting check stalemate, before taking the last piece check he still has a move.",
+      "If you are winning, make luft and keep one piece able to move, the two things that make these draws impossible."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "**Worked example:** a natural pawn move (f6) looked winning but had to be calculated against the strongest reply, the stalemate trick.",
+     "sub": [
+      "Kg8 drew, since f7+, Kf8 and the king on g7 with no legal move was stalemate.",
+      "The fix: move the king first (Kd7) to limit replies and keep the win. After f6, f7+ won; the king had to take, then the king took the pawn and the g7 pawn queened, an exact win.",
+      "In an ending count the opponent's legal moves, not only your own.",
+      "Procedure: calculate the natural pawn move and his best reply; count his legal moves in the final position; if zero look for the stalemate; find the king move that takes a square and keeps the win; push the pawn one square at a time; queen with the king out of the way.",
+      "Tips: zero legal moves is a draw, not a win; a king move can force the win; push one square and check; in endings the exact move matters, not the plan; with a pawn close to queening count the defender's moves; when the defender has one piece look for stalemate; when the pawn check wins play it; when the natural move draws find another.",
+      "Limit: a king move that limits replies can also take the opposition from you, and the pawn may be lost. The win here is exact, but outside a short ending the count is harder and a plan beats counting."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Limits",
+   "pts": [
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "Perpetual check needs a king that cannot hide: with pawns around him and a defender free to interpose, the checks run out.",
+      "It is only a draw, so if a real win exists keep looking for it.",
+      "A drawing combination that needs a blunder is not a draw: check his best capture before you start.",
+      "A stalemate trap needs his pieces frozen: against a king with a free pawn it is a piece given away."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Stalemate needs every one of your moves gone, and one pawn that can move saves him from the draw and loses the game, so clear your pawns first or choose another plan.",
+      "Without a capture on each turn the seesaw is a repetition draw; it needs material on the board to be worth playing."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

@@ -1,0 +1,66 @@
+{
+ "id": "U085",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The railroad mate",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Picture: your queen on one file and your rook on the next are the two tracks; his king stands on the file between them, the train car, and can only move along it.",
+      "It is a process, not a shape: two parallel tracks cut the board like rails, the king is dragged up the board, each check takes one rank, and he cannot cross the tracks because the second piece covers the file."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The march is forced: the rook checks from its track, he steps one square along his file, the queen checks from hers, he steps again, alternating to the last square.",
+      "Force him with every check, he has no time to defend; it is fast and safe, good when the clock is short; learn the order of the checks, since the sequence is the pattern.",
+      "The mate square is on the edge: the last move is the queen arriving beside the king while the rook guards her (the rook is her guard, not her partner)."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Off the edge it needs a third piece to cover the square outside the track, the same rule as the **coffin mate**.",
+      "It also runs along a rank: the tracks are two ranks, the king walks sideways, and he is mated on the file instead.",
+      "If the king hides behind a pawn or piece on his track, the queen simply takes it and the capture is the mate.",
+      "The first move is often a sacrifice to get him onto the track at all: a bishop given on b7 or a rook given to remove the pawn on g7."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Procedure: look for two adjacent files your queen and rook already control; if his king is between them, the march is a counting exercise.",
+      "Start with a check on the side of his king he cannot cross, keep the two heavy pieces on neighbouring lines, follow with the second piece, repeat up the board, push him to the edge step by step, and mate on the edge.",
+      "Drive him with the piece that covers more; each check leaves him one square and the pattern repeats."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Take the blocker without hesitation; a pawn on his track is a gift because the capture comes with mate.",
+      "Learn it as the endgame finisher: queen and rook against a bare king is this mate, and such exercises all have the same rhythm.",
+      "Use it when his king has no defender near or is in the open, you have a rook and queen, and the clock is short.",
+      "Limits: if he can step off the track sideways the march stops and the checks run out; the third piece (or the edge) is the whole condition."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "A queen arriving without the rook guarding her is a queen given away.",
+      "The railroad stops when his piece can block a track, so count his blocks and his checks first."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

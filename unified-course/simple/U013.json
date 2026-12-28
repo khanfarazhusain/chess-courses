@@ -1,0 +1,59 @@
+{
+  "id": "U013",
+  "secs": [
+    {"h": "The two mating shapes", "pts": [
+      {"n": 1, "x": "With her king's help, the queen can force mate alone: she is the only piece that can. But first drive the enemy king to the edge; mate in the middle happens only if the defender blunders.", "sub": [
+        "Three jobs: the hunter gives the mating check, a guard takes escape squares, a helper protects the hunter."
+      ]},
+      {"n": 2, "x": "The two mating shapes. Learn them as pictures, not as move orders:", "sub": [
+        "Shape A, the king as guard: your king stands in opposition and takes three escape squares. The queen covers the other edge squares and mates from the side (hunter and guard at once). If the queen already guards, your king only needs the opposition: cheaper than walking further.",
+        "Shape B, the king as helper: your king protects the queen (no opposition needed). The queen covers every escape square and mates right beside the enemy king: legal only because she is protected.",
+        "A missed guard square is not mate: the king walks out. An unprotected queen is just taken, and it is a draw (not enough material).",
+        "Every exercise: find the mating queen move with one shape or the other (often both are there)."
+      ]},
+      {"n": 3, "x": "Before the mating move, check:", "steps": [
+        "Is his king on the edge or in the corner?",
+        "Is every other square covered?",
+        "Is my queen protected? (Missing this turns a win into a draw.)",
+        "No mating move yet? Then you are not in the mating phase: go back to shrinking the box."
+      ]}
+    ]},
+    {"h": "Shrinking the box", "pts": [
+      {"n": 4, "x": "The box: the squares your king and queen control make a shrinking box (a \"prison\") around his king: a rectangle he may still use. Make it smaller again and again until he stands on the edge.", "sub": [
+        "Centralise your king first and bring it one square a move toward his: the queen cannot mate alone, and the king is the slow piece.",
+        "Count the box in lines, not squares: which rank or file can the queen take this move?",
+        "His best defence is to stay central, so every sideways step you force is progress. The box shrinks by a wall, never by a chase."
+      ]},
+      {"n": 5, "x": "Each move, choose one of two moves:", "steps": [
+        "If the queen can cut the box by a wall without being captured, play the queen.",
+        "If not, bring your king one square closer while the box holds."
+      ]},
+      {"n": 6, "x": "Where to keep the queen: a knight's move from his king when you can.", "sub": [
+        "There she takes the most squares, his king cannot attack her, and she never blocks your king's road.",
+        "Move her one wall inward only when she is safe."
+      ]},
+      {"n": 7, "x": "Save the checks for the end.", "sub": [
+        "A check in the middle sends his king where you did not choose and costs a move. If you keep checking and the king keeps running, stop.",
+        "In correct play the queen gives exactly one check, the mate. Every earlier move is quiet."
+      ]},
+      {"n": 8, "x": "The mate comes when his king is on the edge and your king takes the squares beside it.", "sub": [
+        "With his king on the edge, bring your king to the sixth rank in opposition and switch to the two mating shapes.",
+        "When he has one square left, check: do not wait."
+      ]},
+      {"n": 9, "x": "Beware stalemate: count his squares after every move.", "sub": [
+        "At the edge, once the box is one square thick, no legal move and no check is stalemate. Example: black Kh1 against Qg3 is a draw; Qg4 leaves h2 free and wins. Do not shrink the box to zero.",
+        "Too tight: with his king on h8 and yours on f6, a quiet Kf7 leaves him no move and no check: a draw from a won position. The box is for the middle of the ending; the end needs a check.",
+        "Losing the queen is a draw (not enough material), the same as two bare kings."
+      ]},
+      {"n": 10, "x": "The fifty-move rule: after fifty moves by each side with no pawn move and no capture, either player can claim a draw. A pawn move or a capture restarts the count.", "sub": [
+        "In bare king and queen against king nothing resets it, so pace yourself.",
+        "From any start, king and queen mate in about ten moves. Hurrying turns those ten into a draw.",
+        "With seconds on the clock, use the box, not the chase."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U013.p1": [["queen with king's help forces mate alone, only piece that can", 1], ["drive to edge first; mate in middle only defender's blunder", 1], ["three jobs: hunter, guard, helper", 1], ["Pattern A king as guard: opposition, three escape squares; queen guards edge, mates from side, hunter+guard; queen already guarding -> king only needs opposition, cheaper than walking", 2], ["Pattern B king as helper: protects queen, no opposition; queen guards every square, mates beside king, legal only because defended", 2], ["missing guard square not mate, king walks out; unprotected queen taken, insufficient material draw", 2], ["every exercise find mating queen move by one shape or other, often both; pictures not sequences", 2], ["check before mate: edge or corner, every other square covered, queen defended (win->draw)", 3], ["no mating move: not in mating phase, back to shrinking box", 3], ["references L6, L13, L11, K30", "ref"]],
+    "U013.p2": [["box/prison: squares controlled form rectangle; make smaller until edge", 4], ["centralise king first, one square a move; queen cannot mate alone; king slow piece", 4], ["alternate: queen cuts a wall if not capturable; else king a square closer while box holds", 5], ["count in lines not squares", 4], ["queen a knight's move away: most squares, not attacked, never blocks king; inward only when safe", 6], ["defender stays central; forced sideways step progress; box shrinks by wall, never chase", 4], ["save checks for end; middle check sends king where not chosen, costs move; checking and running -> stop", 7], ["correct play queen gives exactly one check, the mate; earlier moves quiet", 7], ["mate when king on edge and your king takes squares beside; king to sixth in opposition, two mating shapes", 8], ["one square left: check, do not wait", 8], ["count squares every move; box one square thick, no move no check stalemate; Kh1 vs Qg3 draw, Qg4 leaves h2 wins; not to zero", 9], ["losing queen draw, insufficient material, like two bare kings", 9], ["fifty-move rule: fifty each, no pawn move or capture, claim draw; pawn move or capture restarts", 10], ["K+Q v K nothing resets; pace; mate in about ten moves; haste turns into draw; seconds on clock use box not chase", 10], ["limit: box closed too far: Kh8, yours f6, quiet Kf7 no move no check, draw from won; box serves middle, end needs check", 9], ["references L12, L11, L5; lecture", "ref"]]
+  }
+}

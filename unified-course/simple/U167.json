@@ -1,0 +1,145 @@
+{
+ "id": "U167",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Avoid backward pawns",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Avoid a pawn that has advanced further than its neighbours and can no longer be supported by a friendly pawn — one \"left behind\" on a half-open file.",
+      "Definition step by step: a pawn is **backward** when pawns on adjacent files are ahead of it (or gone), so no pawn can ever come back to defend it.",
+      "The file in front of it is controlled by the opponent, so it cannot advance either — it is frozen and permanently weak, and defending it ties down pieces."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Pawns left on their original square with forward neighbours are **not** backward: they can still advance and be supported.",
+      "Use: when a pawn is attacked and you must move it or defend it, ask whether the move creates a backward pawn; retreating a piece is usually cheaper than creating a permanent weakness.",
+      "Before accepting a pawn break that will leave one of your pawns stuck behind (e.g....c5 leaving d6 backward once the e-pawn is gone), check whether it can ever be defended again."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Against a backward pawn, put a piece on the square in front of it — \"You shall not pass\": the pawn cannot advance, so it stays a target for the whole game.",
+      "Limit: a backward pawn the opponent cannot actually reach (closed file, no attacking pieces nearby) is harmless; the rule is about exploitable weaknesses, not aesthetics.",
+      "If the pawn can still move forward and be supported by a pawn in future (e.g. d6 with a pawn on c6), it is not backward — it has a future."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "\"Put a piece in front of it\" is normally a **knight**, and that is not the passive piece-defends-pawn situation this principle warns against: the blockading knight keeps all eight moves, and once your own pawn supports it, no pawn can ever kick it out."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Backward pawns, holes and the plans they dictate",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "**A backward pawn** is behind its neighbours on an open or half-open file: it cannot advance safely and no pawn can protect it.",
+      "Only a piece can protect it, and that piece is now a **nursemaid**.",
+      "**Every backward pawn creates a hole** in front of it — the advanced post, a square no pawn of his can ever cover again.",
+      "The two weaknesses come as a pair.",
+      "So **the structure tells you the plan**: count both ways before you choose a target — e.g. four backward pawns give four holes; three give six."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "Plan one — **attack the backward pawn**: he must tie pieces to its defence, and the moment they are tied switch to the other wing, where nothing is defending.",
+      "Plan two — **park a piece in the hole**: a knight on an advanced post cannot be driven out by pawns, and everything behind it becomes a target.",
+      "In a closed position the **knight beats the bishop**: a bishop inside its own pawn chain ends up guarding backward pawns, while the knight jumps over the wall to the hole."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "Prevention: do not create backward pawns in the opening or middlegame; a hole is permanent and the piece that lands there never leaves.",
+      "Two more weaknesses in the same family: an **isolated pawn** has no pawn on either neighbouring file, so no pawn can ever defend it; attack it by blockading it and piling pieces on it.",
+      "A **doubled pair** has one pawn behind the other: they cannot support each other, and the one in front is the attackable one."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "The drill is always the same: read the structure, name every backward, isolated and doubled pawn and every hole — that list of weaknesses **is** the list of plans.",
+      "Use: at the end of the opening, read both pawn structures and write down backward pawns and holes; that list is your middlegame plan.",
+      "Prefer the hole to the pawn: a knight on the advanced post attacks more than the backward pawn is worth, and it stays."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "When you own the hole, bring the king up behind the knight in the endgame: walk the king while the knight holds everything.",
+      "Defending: cover the hole with a piece before he occupies it; if it is already occupied, trade the piece off — it will not leave by itself.",
+      "Limit: a backward pawn on a closed file is nearly harmless — it cannot be attacked by pieces and its hole is covered by pawns.",
+      "Limit: a knight parked in a hole with no follow-up is only a well-placed piece; the plan needs the second target behind it."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the backward pawn on e3",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "9...e5 and 10...e4 give Black space; 10.Be2 was an inaccuracy (taking on e5 kept the balance).",
+      "12...Bb4 was the key move: it damages White's e4 break before it starts (it anticipates his e4 break).",
+      "13.a3...Bxc3 14.Bxc3...Re8 15.f3...Nf8 and 16...Qd7 keep the grip on e4.",
+      "17...exf3 keeps the backward pawn on e3 as the target.",
+      "21.Be1 was the key mistake (the losing move), and 21...dxc4 makes the d-pawn a pinned pawn (wins at once)."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "...Rxe3 wins the pawn and opens the attack (22...Rxe3 23.Rxe3...Rxe3 24.Bf2...Nd5).",
+      "26...Rc3, 27...Ne2+, 28...Rxh3+ 29.gxh3 29...Ndf4 and 30...Qh3# end the game.",
+      "Procedure: look at his pawn break and stop it before it comes.",
+      "Give him the file only if the backward pawn is the better target.",
+      "Trade the piece that could open his position."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Take the pawn that makes his king unsafe.",
+      "Bring the knights to the squares near his king.",
+      "Use: when his pawn break can be stopped with one bishop move.",
+      "Use: when a backward pawn sits on the same file as your rooks.",
+      "Use: when his knight cannot reach the defence of that pawn."
+     ]
+    },
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Limit: stopping the break with a bishop costs you the bishop pair.",
+      "If he can trade that bishop and open the position, the backward pawn on e3 is the only weakness left, and it is not enough to win."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

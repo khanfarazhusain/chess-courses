@@ -1,0 +1,692 @@
+{
+ "id": "U172",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "g4 to open the g-file at his king",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "Decision: g4, forcing f4 and opening the file in front of his king, or taking material.",
+      "Criterion: push the pawn whose advance opens a file at his king **and** takes a square from his defenders; the pawn you can win is not the point.",
+      "Count the file, not the pawn: g4 attacks f5 and forces it forward, opening the g-file where your rooks stand and his king has only h7 and h8.",
+      "The pawn that moves should take a square from his defenders: after...f4 his pawn cannot be defended by the e-pawn, and g6 becomes possible."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "In one game, at move 32:",
+     "sub": [
+      "White chose 32.g4 over taking material with 32.Bd5 or 32.Bxg7.",
+      "32.g4 attacked the f5 pawn and forced 32...f4. White's rooks stood on f1 and f2, and the king on g8 had only h7 and h8.",
+      "After ...f4 the e-pawn could not defend the f4 pawn, and 34.Bxd6 cxd6 35.Bg6 removed the f7 rook's hold on g7.",
+      "33.Re1 Qc8 34.Bxd6 cxd6 35.Bg6 Rf8: the bishop went for a knight, but what mattered was that the g6 bishop covered h7 and h5.",
+      "36.Ne4 f3 37.g5: the knight reached e4, where it covered d6, f6, g5 and c5, and the g-pawn still reached g5 with a tempo.",
+      "37...Rf4 38.Rg1 Bf5 39.gxh6 Bxe4 40.Bxe4 Rxe4 41.hxg7: the rook came to g1, the h6 pawn went, and the g7 pawn covered h8, the square his king needed.",
+      "41...Re2 42.Rxf3 Qc2 43.Qh8#: White was a queen and rook up on the mating square; Black had only the rook on e2 and the queen on c2 near his king."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Count the squares a bishop on g6 covers before pricing it as a piece for a knight.",
+      "The knight reaching the 4th rank, covering five squares, is a payoff; the g-pawn still goes to g5 with a tempo.",
+      "The rook arrives on the opened file, takes the pawn that opened it, and a pawn on g7 covers the escape square his king needed.",
+      "Use: when his king is on g8 and your rooks are on the f-file, push the pawn that forces his f-pawn forward and opens the g-file."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Before the push, count the squares his f-pawn covers and which of them your pieces want: f4 and g5 matter most.",
+      "When he pushes forward to avoid capture, use the square it leaves behind: the f5 pawn became an f4 pawn, and e4 opened for the knight.",
+      "Limit: the push is wrong when his f-pawn can take on g4 or his rook stands on the g-file.",
+      "If he can answer...f4 with...Rf6 and...Rg6, the file belongs to him and the pawn on g4 is a target.",
+      "Count his rooks that can reach the file before you push."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...d4: the push that clears the diagonal",
+   "pts": [
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Decision:...d4, pushing past the c-pawn, or keeping both pawns on the 4th rank.",
+      "Criterion: count the squares your own pawns take from your queen and bishops, before the squares they attack.",
+      "Before the push, queen and bishop share the long diagonal with your own pawn in the way: the bishop has one square there (c6), the queen none.",
+      "The push clears the file and the diagonal at once, and opens the file behind the pawn for both rooks.",
+      "The recapture can make the pawn passed, with no enemy pawn left to stop it."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "In one game, at move 23:",
+     "sub": [
+      "Black chose 23...d4 over 23...Ne4 or 23...Bd6, which keep both pawns on the 4th rank.",
+      "Before 23...d4 the queen on a8 and the bishop on b7 looked down the a8-h1 diagonal at their own pawn on d5.",
+      "After 23...d4 the d5 square was empty: the b7 bishop looked through c6, d5, e4 and f3 at g2, and the d-file was open for both rooks.",
+      "24.exd4 cxd4 made the d4 pawn passed, with no white pawn on c3 or e3 to stop it, and White's e-pawn was gone: 36 points each.",
+      "25...Nf4 26.Nc5 Bxc5 27.Bxf6 d3: the pawn hit the bishop on e2 and the pawn on c2 at once, so 28.Bxd3 had to take it.",
+      "28...Bxf3 29.gxf3 doubled White's f-pawns in front of his king.",
+      "29.gxf3 Rd5 30.Bh4 Bb4 31.Rc3 Bxc3 32.bxc3 32...Red8: the b4 bishop went for the c3 rook, and both rooks took the d-file. The exchange paid for the file.",
+      "33.Bxd8 Qxd8 34.Bh7+ Kxh7 35.Rxd5 Qxd5 36.Qxd5 Nxd5 left Black a knight and four pawns against five pawns, 7 points against 5, and White resigned."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "The passed pawn attacks pieces, not squares: count what it hits. A pawn on d3 hitting a bishop and a pawn pays for itself.",
+      "When his recapture doubles his pawns, count the file that opens towards his king before counting material.",
+      "Use: before keeping a pair, count squares your own pawns deny your queen and bishops; a pawn on d5 in front of a queen on a8 and a bishop on b7 is a wall you can pull down.",
+      "Push the pawn of the pair that steps past the other: it clears the diagonal and leaves a passed pawn after the recapture.",
+      "Limit: the push is wrong when his pawn can take and stay."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "If his e-pawn can recapture on d4 and your c-pawn is gone or pinned, the push hands him a passed pawn on the square you wanted and opens the file for his rooks.",
+      "Count the recapture on d4 before counting the diagonal."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "f5 against the f6 pawn and the knight on e7",
+   "pts": [
+    {
+     "n": 9,
+     "x": "",
+     "sub": [
+      "Decision: f5 into his f6 pawn, or develop and leave both f-pawns free.",
+      "Criterion: count the squares his knight needs: on e7 it wants e6 and g6, and a pawn on f5 covers both.",
+      "One move, f5, takes the knight's two squares and blocks the f6 pawn for the rest of the game.",
+      "The pawn on f5 supports e5: the other break comes through the square f5 covered.",
+      "Trade the dark-squared bishops, leaving his light bishop behind its own pawns with no squares."
+     ]
+    },
+    {
+     "n": 10,
+     "x": "In one game, at move 12:",
+     "sub": [
+      "White chose 12.f5 over 12.Nd4 or 12.Be3, which develop and leave both f-pawns free.",
+      "From e7 the knight could go to g6 and f5, or to d5 and c8. 12.f5 covered g6 and stopped the f6 pawn, leaving the knight only c8 and d5.",
+      "13.Bf4 Bb7 14.Bxd6 cxd6 traded White's dark bishop for Black's and left the b7 bishop behind its own pawns on c6 and c7.",
+      "22.Kf2 27.Kf3 28.Kf4 33.Kg3 walked the king to g3 while Black's f6, c6 and c7 pawns stood still: no Black pawn moved between move 21 and move 28.",
+      "29.Rg3 g5+ 30.Kf3 Nb6 31.hxg5 hxg5 32.Rh3 opened the h-file for the rooks, and 34.Rdh1 put both of them on it.",
+      "35.e5 dxe5 36.Ne4: the break came on the other square the f5 pawn covered, and the knight reached e4 through it.",
+      "39.Rh7 40.Ra1 41.Ra8+ 42.Nc5 left White a rook on a8, a rook on h7 and a knight against a knight and a bishop, a pawn up: 17 points against 16."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "His only break opens your file: meet...g5 by taking with the h-pawn and putting a rook on h3.",
+      "With his pawns fixed and unable to move, the king is a piece: count squares it can reach without meeting a pawn, and walk it.",
+      "Use: when his pawn has gone to f6, count squares your f5 pawn covers and take them; e6 and g6 are the knight's, and f6 is frozen.",
+      "Trade the bishop that guards his dark squares, then count squares his remaining bishop has behind its own pawns.",
+      "Wait for his only break before opening a file."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "Limit: the push is wrong when his f-pawn has not moved.",
+      "If he can answer f5 with...f5 himself, or take on f5 with a piece, you have given him the file and the e6 square.",
+      "Count his answers to f5 before pushing into a square he controls."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Offering the bishop on h4 and g3",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "Offer the bishop and keep it on h4 and g3: every answer costs him a king's pawn move.",
+      "Both moves he needs for counterplay,...f5 and...h5, fix a pawn you can attack, and...h5 also hands over the h-file.",
+      "The bishop steps back one square, not off the board, and from g3 it looks at the squares his defence stands on.",
+      "He can spend three moves chasing it while...f5 is not one of them.",
+      "Wait for...f5 with a rook on the f-file and the e4 pawn ready to recapture; the f5 pawn falls."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "In two games:",
+     "sub": [
+      "8.Bg5 h6 9.Bh4 came in both games, and in the first 9...g5 10.Bg3; from g3 the bishop looked at d6 and c7, the squares his defence stood on.",
+      "In the first game he spent 8...h6 9...g5 10...Nh5 on the bishop, and the ...f5 break did not come until move twenty-six.",
+      "The f5 pawn fell in both games: 26...f5 27.Rxf5 Rxf5 28.exf5 in the first, and 28...f5 33.gxf5 gxf5 34.exf5 in the second.",
+      "...h5 came as 16...h5 in the first game and 32...h5 in the second; 43.Rxh5+ Kg8 44.Rh8# walked the rook up the file his own pawn move had opened.",
+      "17.Bxc8 Rxc8 in the first left his rook guarding c8; 27.Bxb5 Rxb5 in the second left it on b5, from where it only went to b4 and b7.",
+      "At the finish, 32.Nxc8 left White 29 points against 21 in the first game, and 44.Rh8# in the second came with both Black rooks still on the board."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "...h5 hands over the h-file: open it at once, a rook on h5 or h8 is worth more than the pawn it took to get there.",
+      "Trade his light-squared bishop early and keep your dark one: his rook then sits still guarding the trade square. Aim at the wing he has walked his pawns onto.",
+      "Keep your dark bishop on g3 or e3: it looks at d6, c7 and later f6, and is worth more than his light one.",
+      "Use: play Bg5 while his knight is still on f6 and your d5 pawn has pushed it; hitting the bishop then costs him...h6 and...g5."
+     ]
+    },
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "Limit: do not offer the bishop when...g5 comes with a piece behind it and...Nh5,...Nf4 wins it for nothing.",
+      "Do not offer it when your own king is still on the kingside and...g4 comes with a pawn hitting your f3 cover.",
+      "An h-pawn push is only a gift when you own a rook that can reach the file; without one it just gains him space.",
+      "...f5 is not a target when he can answer on f5 with a piece, because then the pawn on e4, not the pawn on f5, falls."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...f5 and the bishop on h6",
+   "pts": [
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "Keep the light-squared bishop and get it to h6, then push the f-pawn again (f4 or f3) to open the g-file: the break clears g2 or f3, and the queen and knight finish on g5.",
+      "...f5 comes before the bishop moves: play it while the bishop is still at home, so the bishop only goes to h6 once the f-pawn has fixed the centre.",
+      "The bishop on h6 watches g5 and e4 for the whole attack; do not trade it for a knight or a pawn until the attack has landed.",
+      "The f-pawn is the battering ram: advance it a second time only when the queen can reach g7 or h6 and the knight can reach h4 or f3 within two moves."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "In two games, both won by Black:",
+     "sub": [
+      "12...f5 in the first game and 10...f5 in the second came with the bishop still on g7 and c8; it only went to h6 on move fifteen and move twenty-three, after the pawn had committed.",
+      "15...Bh6 and 23...Bh6: the light bishop reached h6 in both games and was never traded, so it watched g5 and e4 for the rest of the attack.",
+      "24...f4 29...f3 30...fxg2+ in the first game and 25...f3 in the second: the f-pawn advanced a second time and cleared g2 or f3 to open the g-file.",
+      "27...Nh4 in the first game and 32...Nh4+ in the second put the knight on h4.",
+      "First game: 26...Qg7, then 30...fxg2+ 32...Nf3+ 33...Nd2 34...Nxb1 won a rook; Black took the rook on b1 on move thirty-four.",
+      "Second game: 32...Qh6 35...Nxg5+ 37...Nhf3 38.Qh4+ 40...Qg5# mated on move forty.",
+      "In neither game did White get a second chance."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "",
+     "sub": [
+      "A knight on h4 hits f3 and g2 and cannot be taken without losing the queen.",
+      "Aim the queen at g5 and the knight at f3 or d2; the attack lands when he cannot take the knight without losing the queen.",
+      "Limit: do not put the bishop on h6 when White can take it on h6 with gain of tempo, because the open h-file then belongs to White.",
+      "Do not push...f4 or...f3 before...f5 has been played and e4 is fixed, or...exf5 recaptures and the bishop on h6 is stranded with no pawn break."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "Do not play...Qg7 until the f-pawn has advanced, because without the f-break the queen on g7 is just a target on the open g-file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...g5: when to break the kingside",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "Decision (in two games, at move 24 and at move 16): Black chose between...g5, breaking the kingside, and...g6 or...h6, which keep the position closed.",
+      "Criterion: count pieces that can use the g-file and the h4 square.",
+      "The break opens the g-file:...g5 removes the g-pawn for a rook or queen.",
+      "Play...g5 only when king, queen or rook can reach g4 or h4 in one move.",
+      "If White's h-pawn is on h3 or h4,...g5 attacks it and forces a concession."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "",
+     "sub": [
+      "If White's king is on g1,...g5 is dangerous for White; if on c1, safer for Black.",
+      "White's counter is h4: if White can play h4,...g5 loses a pawn and opens his king; count White's pawn moves.",
+      "If the attack fails,...g5 leaves a weak pawn on g5; count the resulting pawn structure.",
+      "Use: play...g5 when a queen or rook is ready to enter the g-file or White's h-pawn is advanced; after...g5 play...h4 or...g4 to keep the file open; if White can play h4, do not break on g5."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Limit: the break fails when White has a knight on f3 and a pawn on h3; then...g5 loses a pawn and the knight takes it.",
+      "Count White's defenders on f3 before you break."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...e5 for the bishop on c7",
+   "pts": [
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "Decision:...e5 opening the centre and giving the c7 bishop the e5 square, or keeping the centre closed.",
+      "Criterion: play...e5 when the c7 bishop has no other route and d4 is the base of White's chain.",
+      "...b6 and...c6 close the queenside; e5 is the only square that opens the a7-g1 diagonal.",
+      "Taking on e5 removes the d4 base pawn and opens the e-file for the rook.",
+      "Recapture with the bishop on e5, where it attacks c3 and g3 and cannot be kicked by a pawn."
+     ]
+    },
+    {
+     "n": 25,
+     "x": "In one game, after 19.Be1:",
+     "sub": [
+      "Black chose 19...e5 over 19...Nf6 or 19...Qe7, which keep the centre closed.",
+      "20.dxe5 removed the d4 pawn and opened the e-file for the rook on f8; 20...Bxe5 put the bishop on e5.",
+      "21.Rd1 Qe6 put the queen on e6 with the f8 rook behind it on the e-file.",
+      "22.f3 kicked the knight from e4; 22...Nf6 saved it and covered h5, and 23...g6 stopped Bh3."
+     ]
+    },
+    {
+     "n": 26,
+     "x": "",
+     "sub": [
+      "The e-file opens for queen and rook behind it.",
+      "Keep the knight: a pawn kick drives it, and it retreats covering the kingside while...g6 stops the other bishop.",
+      "Use: play...e5 when the c7 bishop has no other diagonal and d4 is the base of White's chain, and when the f8 rook can use the e-file after the exchange.",
+      "After...e5, recapture with the bishop and keep the knight on e4.",
+      "Do not play...e5 if White can blockade e5 with a knight."
+     ]
+    },
+    {
+     "n": 27,
+     "x": "",
+     "sub": [
+      "Limit: the break fails when White can hold e5 with a knight and keep the d4 pawn; then Black's d5 pawn is weak and the bishop on e5 has no target.",
+      "If White can meet...e5 with dxe5 and Nf3-d4, the break gives Black a weak d5 pawn: improve the rooks first and wait."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "...b3 before...f5",
+   "pts": [
+    {
+     "n": 28,
+     "x": "",
+     "sub": [
+      "Decision:...b3 moving past the c3 pawn, or...f5, the other break.",
+      "Criterion: count White pawns that can recapture, and check a bishop or queen covers b3 before pushing.",
+      "...b3 leaves the c3 pawn behind: only the a2 pawn can capture, so White must open the a-file.",
+      "The c4 pawn recaptures on b3, leaving White's b2 pawn fixed behind it.",
+      "A bishop on d5 covers b3 through c4, so the b3 pawn cannot be won by queen or rook."
+     ]
+    },
+    {
+     "n": 29,
+     "x": "In one game, after 20.Rg1:",
+     "sub": [
+      "Black chose 20...b3 over 20...f5: the b4 pawn moved to b3, where the c3 pawn could not take it.",
+      "21.axb3 cxb3 put a Black pawn back on b3 and left White's b2 pawn fixed behind it; the bishop on d5 guarded b3 through c4.",
+      "The b3 pawn hit the bishop on c2 and forced 22.Bb1, so White's king on c1 lost a defender.",
+      "After 22.Bb1, 22...f5 was safe because the queenside was fixed.",
+      "20...f5 first would allow 21.gxf6, opening the g-file for the rook on g1 while the b4 pawn still stood on b4 and the b3 break was unused."
+     ]
+    },
+    {
+     "n": 30,
+     "x": "",
+     "sub": [
+      "The b3 pawn hits c2 and attacks the bishop there, forcing it back and taking a defender from the king.",
+      "...f5 comes after...b3: once the queenside is fixed,...f5 is safe; the order...b3 then...f5 keeps the b3 pawn.",
+      "If...f5 comes first, count g5: White can take and open the g-file for his rook while the b3 break is unused.",
+      "Use: play...b3 when only the a2 pawn can recapture and c4 can take back; break on the side where the enemy king castled.",
+      "Do not play...f5 while White's g5 pawn can take and open the g-file."
+     ]
+    },
+    {
+     "n": 31,
+     "x": "",
+     "sub": [
+      "Limit:...b3 is wrong when the c4 pawn is gone or pinned and no piece covers b3; then axb3 leaves White a clean b-file and Black a weak pawn on b3."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The...d5 break: a tug of war",
+   "pts": [
+    {
+     "n": 32,
+     "x": "",
+     "sub": [
+      "The centre is a tug of war: pieces that look at a square cannot always stop a pawn moving there; play the break when they cannot.",
+      "Judge a break by the lines it opens, not by the pawn or the weak pawn it may leave.",
+      "A rook behind the pawn supports the break without taking the square: put a rook on the file behind the pawn before it moves.",
+      "Play the quiet pawn move first when the break needs it, to make the main break possible.",
+      "A pawn deep in his camp is a weapon: it takes escape squares from his king."
+     ]
+    },
+    {
+     "n": 33,
+     "x": "In one game:",
+     "sub": [
+      "13...Rfd8 put a rook behind the d6 pawn before it moved, ready for d5.",
+      "15...e5 made 16...d5 possible; 16...d5 came when White had three pieces near d5.",
+      "17...e4 took d3 from the bishop and f3 from the knight.",
+      "21...f2+ put a pawn on f2 in his camp: it took e1 and g1 from his king."
+     ]
+    },
+    {
+     "n": 34,
+     "x": "",
+     "sub": [
+      "A queen that gains a tempo on a rook reaches the mating wing one move sooner.",
+      "Procedure: pick the centre square both sides want; count pieces covering it on each side; ask what he can answer with — capture, block or check.",
+      "If he has no good answer, put a rook behind the pawn, play the break, take back with the pawn that gains most, and use the passed pawn to take squares from his king.",
+      "Use when three of his pieces stand near one square but cannot stop the pawn, and when your rook already looks down the file."
+     ]
+    },
+    {
+     "n": 35,
+     "x": "",
+     "sub": [
+      "Limit: the break fails when he can meet it with a capture that improves his pieces, or with a check.",
+      "Then the pawn pushed is a target on an open file, and the hole behind it is a weakness for the rest of the game."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The...d5 break in the closed Ruy Lopez",
+   "pts": [
+    {
+     "n": 36,
+     "x": "",
+     "sub": [
+      "Fixed plan: cover d4, play...Be6, then...d5.",
+      "...d5 frees the dark-square bishop: judge the move by the bishop it opens, not by the pawn it offers.",
+      "When his pawn stays on d4, it becomes a target for a dark-square campaign:...b4,...Nc3,...Nd4.",
+      "Two knights on c3 and d4 share e2; a pawn move to e4 uses that shared square to win material.",
+      "Trade his best knight, such as one on f5, first."
+     ]
+    },
+    {
+     "n": 37,
+     "x": "In one game:",
+     "sub": [
+      "13...Be6 and 14...d5 opened the road from e7 to d6 for the bishop.",
+      "18...dxc3 19.bxc3 fixed a pawn on c3 that can never move.",
+      "21...Nc3 and 22...Nd4 put both knights on the dark squares, sharing e2.",
+      "23...e4 cleared e5 for the bishop, and 25...Bf4 hit the queen.",
+      "The plan ended with the passed pawn on c2."
+     ]
+    },
+    {
+     "n": 38,
+     "x": "",
+     "sub": [
+      "A pawn on c3 is a weakness only when you can attack it: count pieces that can reach it, not pawns.",
+      "The end of the plan is a passed pawn: play for the pawn, then for the queen.",
+      "Procedure: cover d4 with a knight before pushing d5;...Be6 to take the bishop's diagonal; trade the knight on f5, then bishop to d6;...b4 and...Nc3 to fix his pawns on dark squares; find the square your two knights share and play to it; finish with the passed pawn."
+     ]
+    },
+    {
+     "n": 39,
+     "x": "",
+     "sub": [
+      "Use when his pawn stands on d4 and cannot advance, when your bishop has no diagonal and one pawn move can open it, and when his c-pawn is fixed in front of your pieces.",
+      "Limit:...d5 is wrong when his pieces can use the lines it opens, or when your e5 pawn becomes weak after the trade.",
+      "Then the break only helps him, and the dark squares stay closed."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Waiting for his break: e4 against...e5",
+   "pts": [
+    {
+     "n": 40,
+     "x": "",
+     "sub": [
+      "Both sides can play the same break: the side that plays it first takes the weaknesses, the side that waits gives them away — unless the break opens the game for him.",
+      "E4 here would open the game and weaken your dark squares: keep the tension, improve a rook, and let him play...e5.",
+      "...e5 carries weaknesses: h7 and f5 become targets, and light squares near his king get weak.",
+      "Trade the piece that guards those squares; a bishop then looks at h7."
+     ]
+    },
+    {
+     "n": 41,
+     "x": "In one game:",
+     "sub": [
+      "8.b3 kept the tension instead of e4, and 12.bxc4 recaptured with the b-pawn.",
+      "13.Rfe1 waited behind the closed e-file, and the queen could follow to c3.",
+      "14.Ne4 Nxe4 15.Bxe4 traded his knight, and the bishop on e4 looked at h7.",
+      "17.Bc2 put the bishop on the b1-h7 diagonal, and 19.Bb3+ Kf8 dragged his king onto a dark square."
+     ]
+    },
+    {
+     "n": 42,
+     "x": "",
+     "sub": [
+      "Ask for concessions, not weaknesses: pawn moves in front of his king, such as g6, f5 and e4, each take a square from his king.",
+      "A rook behind a blocked pawn is not passive: it waits on the closed file, and the queen can follow.",
+      "A bishop on the b1-h7 diagonal, and a check that drags his king onto a dark square, are the payoff."
+     ]
+    },
+    {
+     "n": 43,
+     "x": "",
+     "sub": [
+      "Procedure: ask if your break opens the game for him; if so keep tension and improve a rook; wait for his break and name the squares it weakens; trade the piece guarding those squares; ask for pawn moves in front of his king; break with c5 and d5 when his pieces must guard the weak squares.",
+      "Use when his break and your break are the same move, when his king has a pawn on g7 and a knight guarding h7, and when his pieces are tied to defending one pawn."
+     ]
+    },
+    {
+     "n": 44,
+     "x": "",
+     "sub": [
+      "Limit: waiting is wrong when his break makes his centre strong and costs him nothing.",
+      "If...e5 comes with support and no pawn moves follow, his centre is a weapon, and your own break is the right plan."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the closed centre and the b4 break",
+   "pts": [
+    {
+     "n": 45,
+     "x": "The game:",
+     "sub": [
+      "13.d5 and 14...c4 fixed the pawns: the c3 pawn was locked, so the b4 break became a plan.",
+      "15...Nb7, 17...Nd7 and 18...Ne5 put the knights on c5 and e5, where they support each other.",
+      "27...Qc5 pinned the rook on e3 and prepared b4: this was the preparation move.",
+      "28...b4 and 32...Bxc3 won the pawn and opened the position on Black's terms.",
+      "37...Bf4 cut the queen's defence of e3, 40...Qe1 threatened Rh1 mate, and the rooks drove the king to h4."
+     ]
+    },
+    {
+     "n": 46,
+     "x": "",
+     "sub": [
+      "A closed centre gives time for long plans; static positions are worth studying.",
+      "Fix the pawns first: locked pawns make the later break a plan instead of a wish.",
+      "Put knights on the dark squares in front of the pawns, where they support each other.",
+      "Prepare the break with a move that also gains a tempo, such as a queen pin.",
+      "Play the break when the pawn cannot be defended; it wins the pawn and opens the position on your terms."
+     ]
+    },
+    {
+     "n": 47,
+     "x": "",
+     "sub": [
+      "The finish is a mating net: interfere with his queen's defence, threaten mate on the back rank, and drive the king with rooks.",
+      "Procedure: fix the pawns and name the break; knights on dark squares in front of the pawns; prepare with a tempo-gaining move; break when the pawn cannot be defended; finish with rooks and queen on the mating square.",
+      "Use when the centre is closed and both sides have time, when his pawn is fixed and your break hits it, and when your knights have squares his pawns cannot cover."
+     ]
+    },
+    {
+     "n": 48,
+     "x": "",
+     "sub": [
+      "Limit: a fixed pawn is a target only when the break can be supported.",
+      "If his rook leaves the file and his bishop covers the break square, the break only opens the position for the side with the better pieces."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: the f4 break and a centre break against a wing push",
+   "pts": [
+    {
+     "n": 49,
+     "x": "The game:",
+     "sub": [
+      "3...Nbd7 kept the game passive; 3...g6 with a King's Indian was the better try.",
+      "7...c6 and 8...Qc7 left Black with no active plan; 9...Re8 was wanted.",
+      "13...g5 weakened the kingside and was overambitious, the losing move; 13...c5 was better.",
+      "14.b4 first, to keep Black bottled up, then f4, was also possible. But 14.f4 hits the centre, not only the king, so White played it at once.",
+      "14...gxf4 15.gxf4 Kg7 made Black's kingside worse.",
+      "16.fxe5 dxe5 left a backward pawn on d6, and 17.c5 hit d6 and threatened 18.cxd5.",
+      "22.Rxf6 won material on the pin, and 22...Kxf6 23.Qh5 kept the attack going."
+     ]
+    },
+    {
+     "n": 50,
+     "x": "",
+     "sub": [
+      "Look at what his last pawn move took away from his own king before answering.",
+      "Answer a wing push with a break in the centre.",
+      "A wing push such as...g5 can weaken the kingside;...c5 was the better try.",
+      "Open the file before your pieces arrive on it.",
+      "Fix the weak pawn the break creates, then attack it with a pawn."
+     ]
+    },
+    {
+     "n": 51,
+     "x": "",
+     "sub": [
+      "Find the pin before winning material the slow way.",
+      "Procedure: look at what his last pawn move took from his king; answer a wing push with a centre break; open the file before your pieces arrive; fix the weak pawn, then attack it with a pawn; find the pin before winning material slowly.",
+      "Use when his last pawn move weakened squares near his king, when you can open a second front in the centre, and when his queen and knight share the file with your rook.",
+      "Limit: a centre break is bad if it opens lines for his pieces."
+     ]
+    },
+    {
+     "n": 52,
+     "x": "",
+     "sub": [
+      "If his rooks already stand on the e-file and your king has no pawn cover, f4 hands him the file."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A game: pressing the pawn centre before f4 and e5",
+   "pts": [
+    {
+     "n": 53,
+     "x": "The game:",
+     "sub": [
+      "15.b3 safeguarded c4 before White touched the centre.",
+      "15...c6 16.Bh3: the bishop covered e6 and d7 for the tactics and kept pressure on the centre.",
+      "17.Nh4 threatened Nf5, and 17...g6 was a concession that weakened the dark squares.",
+      "18.f4 was an inaccuracy (engines do not like it); 18.Qd2 kept the tension. Then 18...exf4 was a positional mistake, while 18...exd4 kept the game even.",
+      "19.gxf4 left the bishop on h3 in charge of e6, and 19...Nh5 20.Qf2 20...Qf6 21.Ng2 21...Nf8 kept Black passive.",
+      "22.e5 won space, and 23.dxe5 26.Bxe6 opened the position.",
+      "27.Qxb6 28.Qxa5 and 31.Qxa6 collected the pawns; 29.Nc5 and 30.Rd7 helped win the last one on a6."
+     ]
+    },
+    {
+     "n": 54,
+     "x": "",
+     "sub": [
+      "Make the pawn safe before starting the plan: safeguard the pawn your plan needs.",
+      "Move the bishop to the diagonal that hits his knight; it covers the tactics' key squares.",
+      "Threaten the knight jump he must stop with a pawn move; that pawn move is a concession on dark squares.",
+      "Keep the central tension while your pieces are not ready; breaking early, such as f4 too soon, is an inaccuracy.",
+      "Take on the right square: the central take that keeps the game even, not the take that opens lines for him."
+     ]
+    },
+    {
+     "n": 55,
+     "x": "",
+     "sub": [
+      "Push e5 to win space only when his pieces stand passive on the back rank.",
+      "Collect pawns with queen and supporting knight and rook once the centre opens.",
+      "Procedure: make the pawn safe first; bishop to the diagonal hitting his knight; threaten the knight jump he must stop with a pawn; keep central tension while not ready; push e5 when his pieces are on the back rank."
+     ]
+    },
+    {
+     "n": 56,
+     "x": "",
+     "sub": [
+      "Use when he has a pawn centre you can press before breaking it, when your bishop can reach the square in front of his knight, and when his pieces are passive and your rooks have the d-file.",
+      "Limit: this plan needs the tension.",
+      "If his centre can move at the wrong moment and his pieces are active, f4 and e5 open lines for him, and the bishop has no retreat."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The thorn pawn on h5",
+   "pts": [
+    {
+     "n": 57,
+     "x": "",
+     "sub": [
+      "A **thorn pawn** is h5 against h6 or g6; it fixes the wing.",
+      "The thorn takes squares, not pawns.",
+      "H6 attacks nothing and stops everything.",
+      "The rook comes to g7 through the hole the thorn makes.",
+      "The king walk to e4 is part of the pawn plan."
+     ]
+    },
+    {
+     "n": 58,
+     "x": "",
+     "sub": [
+      "The mate can arrive one tempo before the queening.",
+      "Use: push h4-h5 only when g6 and h6 are both fixed, so it cannot be met by...h6.",
+      "Use the g7 square with a rook, never with the queen alone.",
+      "Keep your king free and his king on the h-file.",
+      "Add a second passer on the other wing: one passer draws, two win."
+     ]
+    },
+    {
+     "n": 59,
+     "x": "",
+     "sub": [
+      "Limit: a thorn pawn with no rook behind it is just a loose pawn.",
+      "Put the piece on f5 first, then the rook on g7, and only then take on h7.",
+      "In one game, 25.Rac1 was already a slight inaccuracy because it delayed Nf5: the engines wanted the knight first."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "22...Nf6 saves it and covers h5, and 23...g6 stops Bh3.",
+   25
+  ],
+  [
+   "The lecture itself notes that engines do not like 18.f4.",
+   53
+  ]
+ ]
+}

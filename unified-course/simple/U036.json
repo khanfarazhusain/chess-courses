@@ -1,0 +1,86 @@
+{
+  "id": "U036",
+  "secs": [
+    {"h": "What a discovered attack is", "pts": [
+      {"n": 1, "x": "A discovered attack: you move one piece out of the way, and the line of the piece behind opens onto a target.", "sub": [
+        "The back piece aims at the target; the front piece is the curtain.",
+        "It is the \"in effect\" rule: pieces block pieces, and a move frees them.",
+        "Often the front piece just steps back."
+      ]},
+      {"n": 2, "x": "Names:", "sub": [
+        "Discovered attack: the target is not the king, or the moving piece gives the check.",
+        "Discovered check: the opened piece gives the check (its own lesson). Many books mix the names; keep them apart.",
+        "Absolute = with check. Relative = without check."
+      ]},
+      {"n": 3, "x": "One move makes two attacks: the moving piece hits one thing, the piece behind another. He has one move and cannot answer both.", "sub": [
+        "The piece behind does the damage; the moving piece may be worth nothing.",
+        "Aim it at a loose piece on the line. When nothing is loose, the discovery is weak."
+      ]}
+    ]},
+    {"h": "The moving piece must do a job", "pts": [
+      {"n": 4, "x": "The moving piece must also do a job: attack, take or check, so he gets no free move.", "sub": [
+        "So it wins even when the target runs: the front piece takes something on its way out.",
+        "Its square decides the gain: a pawn, a rook or the queen.",
+        "Ask: does my moving piece gain something on its way out? If not, it is a check for no reason."
+      ]},
+      {"n": 5, "x": "The version with check (absolute) is the strongest. Look for it first.", "sub": [
+        "He must answer the check, so he cannot save the rook or queen you attack: in most positions the uncovered piece takes it for nothing.",
+        "Pick a square for the front piece that also gives check. When his king is open, check."
+      ]},
+      {"n": 6, "x": "Know which kind of tempo you have.", "sub": [
+        "A check is an absolute tempo: he has no choice.",
+        "A threat is a relative tempo: he has options, so list all his replies. Fewer options = a stronger move.",
+        "The tempo buys the free move you need to finish the plan. Need one move? Look for a discovery with a threat."
+      ]},
+      {"n": 7, "x": "A relative discovered attack needs care. Count his replies and check his best one before you unblock.", "sub": [
+        "It may give him a free move and a check of his own, or the attacked piece may take your rook.",
+        "It fails against a good reply, and loses if it gives him a stronger threat.",
+        "If the target can just move away, it is only a tempo. It wins when the moving piece takes or checks.",
+        "A perpetual check is a draw, not a win: count the result first. In an equal position it saves the game."
+      ]}
+    ]},
+    {"h": "Finding and setting it up", "pts": [
+      {"n": 8, "x": "Look for it every move: the winning move is often not the one you wanted.", "sub": [
+        "Before a quiet move, look along your lines: a piece of yours in front of a bishop, rook or queen with a target behind? Moving it with tempo is free material.",
+        "Ask what your piece uncovers when it moves.",
+        "Usually the front piece is a bishop or knight and the back piece a rook.",
+        "A check or sacrifice (a lure) can bring his king or queen to the square you need.",
+        "If the front piece has no good square, the plan is not ready yet."
+      ]},
+      {"n": 9, "x": "How to find and play it:", "steps": [
+        "Note the lines between your pieces and his.",
+        "Find your piece that blocks your own line piece. What does the line hit when it leaves?",
+        "Move it with a check or threat. List his replies.",
+        "Take the piece left loose (the dearest first, not the nearest), or use the free move for your plan."
+      ]},
+      {"n": 10, "x": "Use it when:", "sub": [
+        "A knight blocks your queen: move it with check.",
+        "A bishop stands in front of your rook on a file.",
+        "His queen is on an open line (look behind it), or loose (attack it with the discovery).",
+        "His king is on the same side as the loose piece.",
+        "The front piece has a square that checks and attacks.",
+        "It hits two pieces: take the more valuable."
+      ]}
+    ]},
+    {"h": "Defending against it", "pts": [
+      {"n": 11, "x": "Defence: block the line, move the target, or trade the back piece.", "sub": [
+        "When your piece is the curtain, it does not really defend anything: moving it may lose the piece behind."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U036.p1": [["discovered attack unblocks; move one piece, line behind opens onto target", 1], ["two pieces on a line: back piece aims, front is curtain", 1], ["\"in effect\" clause: pieces block pieces, a move frees them", 1], ["often a retreat: steps back and line opens", 1]],
+    "U036.p2": [["discovered attack: target not king or check from moving piece", 2], ["discovered check: check from opened piece; own lesson", 2], ["names kept apart, many books do not", 2], ["course 12 keeps the names apart", "ref"], ["absolute = with check, relative = without", 2]],
+    "U036.p3": [["one move two attacks: moving piece one square, piece behind another", 3], ["two threats beat one defence; one move cannot answer both", 3], ["piece behind does damage; moving piece may be worth nothing; uncovered wins game", 3], ["target usually loose piece behind line; aim at loose piece", 3], ["nothing loose: discovery weak", 3]],
+    "U036.p4": [["moving piece free to do something else and must", 4], ["square where it attacks, takes or checks; no free move", 4], ["wins even when target moves away: front piece takes on its way out", 4], ["choice of square decides gain: pawn, rook, queen", 4], ["one question: does moving piece gain on its way out", 4], ["curtain to useless square = check for no reason", 4]],
+    "U036.p5": [["with-check version strongest: he must answer, uncovered piece takes for nothing, cannot save rook/queen", 5], ["prefer it; cannot be answered by saving target; other half costs material", 5], ["absolute form look for first", 5], ["choose front-piece square that also checks", 5], ["king open: use a check", 5]],
+    "U036.p6": [["absolute tempo = check, no choice", 6], ["relative tempo = threat; options; list other replies; say which kind", 6], ["fewer options stronger move", 6], ["tempo buys square; need free move to finish plan", 6], ["need one move: discovery with a threat", 6]],
+    "U036.p7": [["relative needs care: gives free move and his own check, or attacked piece takes your rook", 7], ["relative tempo fails with good reply; stronger threat of his own loses", 7], ["count replies, check best reply before unblocking", 7], ["target can move away: often just tempo", 7], ["wins when moving piece takes or checks", 7]],
+    "U036.p8": [["perpetual is a draw, not win; count result", 7], ["equal position: perpetual saves the game", 7]],
+    "U036.p9": [["look every move; winning move often not the wanted one", 8], ["before quiet move look along own lines: piece in front of B/R/Q with target; move with tempo = free material", 8], ["ask what piece uncovers", 8], ["front piece often bishop or knight, back piece rook", 8]],
+    "U036.p10": [["check or sacrifice (lure) puts king/queen on needed square, no other preparation", 8], ["front piece without good square: plan cannot execute yet", 8]],
+    "U036.p11": [["note lines between pieces", 9], ["find own piece blocking a line piece", 9], ["look along line behind: what it hits", 9], ["move it with check or threat, list his replies", 9], ["take loose piece, dearest first not nearest, or use free move", 9]],
+    "U036.p12": [["knight blocks queen: move knight with check", 10], ["bishop in front of rook on file", 10], ["his queen on open line (look behind) or loose (attack with discovery)", 10], ["king same side as loose piece", 10], ["front piece has checking square that also attacks", 10], ["hits two pieces: take more valuable", 10]],
+    "U036.p13": [["defence: block, move target, trade back piece", 11], ["your curtain is not defending; moving it may lose piece behind", 11]]
+  }
+}

@@ -1,0 +1,344 @@
+{
+ "id": "U104",
+ "secs": [
+  {
+   "h": "Do not move the same piece twice",
+   "pts": [
+    {
+     "n": 1,
+     "x": "In the opening, move each piece once. Do not move a piece again without a concrete reason.",
+     "sub": [
+      "Every second move of one piece is a move another piece did not get. It is the development rule from the other side: \"as much active force as possible, as quickly as possible\".",
+      "A piece moving twice may be \"doing something\", but the army is still on the back rank: he developed two pieces to your one, twice over.",
+      "Every move must develop or open a line. Count development, not material."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "Keep a count of each piece's moves. A second move must be explained in one sentence:",
+     "sub": [
+      "It was attacked. Then moving again is not a lost tempo, it is the only tempo (\"if I play Bc4 you have to do what you have to do\").",
+      "It wins something.",
+      "It is part of a concrete plan, like ...Bd7-c6 to trade off a bishop in the Rubinstein French.",
+      "\"I feel like moving it\" is what the rule stops. Attacking with the piece is not the same reason as being attacked.",
+      "Model: 1.e4 Nf6 2.e5 Nd5 3.d4 Nb6 4.Nf3. The knight went g8-f6-d5-b6, never attacked. ...d6 opens the bishop and fights for the centre."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "A pawn move must slow him, not you. A pawn move near your king is permanent."
+    }
+   ]
+  },
+  {
+   "h": "Model games: wasted moves punished",
+   "pts": [
+    {
+     "n": 4,
+     "x": "In one Petrov, 6...Na5 before castling cost the game.",
+     "sub": [
+      "The Petrov is solid until 6...Na5, which left the b7 pawn and the queen to White: against ...Na5, attack b7. 6...0-0 was better: b7 is a fair price for castling and play against e4.",
+      "8.c4 and 9.Qb3 hit d5 and b7; 10.Qa4+ forced 10...c6. 11...f5 without a fixed centre is a weakness; 12.cxd5 opened it. Castle before ...f5.",
+      "16.Rxe7+ and 17.Re1+ dragged the king to f7, unable to castle. With his king on e8, look for a rook on e7: it is worth a pawn.",
+      "18.Bxf5 gave the bishop to open the g-file; 21.Qg4+ and 22.Re3 took the king's squares; 24.Rh3+ 25.Rxh4# ended it with the queen on h4. The h-file is the shortest mate: king on h6, take h4 / play Rh3.",
+      "Count the king's squares before material. ...Na5 is normal in many lines: the order was the mistake, and the king never found a home."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "In one Two Knights, 6.d3 was slow but Black went wrong.",
+     "sub": [
+      "4.Ng5 and 5.exd5 are the main line; 6.d3 is old, 6.Bb5+ modern: play 6.Bb5+ when the knight goes to a5. 5...Na5 (a pawn for development, hitting the g5 knight) is the right way to play it.",
+      "6.d3 leaves the c4 bishop unprotected; 6...h6 hits the knight and guards c4: 7.Nf3 Nxc4. Against 6.d3 play h6; with 6.d3 watch c4.",
+      "6...e4 was the mistake: 7.Qe2 Qe7 8.Nxe4 Nxe4 9.dxe4 Qb4+ won the piece back, two pawns for it.",
+      "The simple 7.0-0 was missed: 7.Qe2, castling only on move 12. Castle when the centre is yours, before taking more material.",
+      "Two pawns and a mobile centre beat a knight on a5 (the rim): count your pawns for the piece. Keep the centre mobile, push it when your king is safe, open the e-file against a king on e8 (play e6). 30.e6+ and 35.Qe6# finished.",
+      "6.d3 is not losing by itself; the error was Black's."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "In one game, 7...f6 against Bg5 decided everything.",
+     "sub": [
+      "1.e4 e5 2.Nf3 d6 3.d4 exd4 4.Qxd4 Nc6 5.Bb5 Bd7 6.Bxc6 Bxc6 is fine for Black (queen takes on d4, bishop for knight): the bishop without a counterpart is hard to use.",
+      "7.Bg5 f6, a panic move, wounds e6 for the whole game and clears the diagonal to the king. Be7 was calm: never answer Bg5 with f6.",
+      "8.Bh4 Nh6 9.Nc3 Be7 10.0-0 0-0: White freer. 11.Qc4+, 12.Nd4, 14.f4 and 15.f5 aimed a knight at e6 and supported the outpost before 16.Ne6 Rg8. Support an outpost before you use it.",
+      "19.Bg3 and 20.Bxe5 removed the last defender (the e5 knight). 21.Rf3 22.Rh3 lifted the rook toward h7: king on g8, lift to h3. A rook lift beats a passive defence.",
+      "26.Rxh6+ Kxh6 27.Rd3 and 29.Qh5#: the bishop on d6 blocked its own king (then take on h6). f6 had opened the diagonal, so the light bishop did not help: one pawn move decided."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "In one Italian, 3...h6 started a chain of slow moves.",
+     "sub": [
+      "3...h6 is wasted; the Two Knights or 3...Bc5 were normal. A bishop on c4 invites d4: when he plays h6 early, open the centre with d4.",
+      "4.d4 exd4 5.c3 Nge7 6.Qb3 d5 7.exd5 Nb8 helped White develop; 8.d6 broke the chain and centre open. 8...Qxd6 9.Bxf7+ Kd8: take on f7 with check to pull the king out.",
+      "12...Kc8 and 13...Bd7 kept the king on the queenside (open the d-file against a king on c8); 16...Kxd6 walked into the fire.",
+      "22.Nxg6+, 23.Nxe7, 26.Nd3+ Kd7 27.Rxe6 Nxe6 28.Bg4 Qxg4 29.Ne5+ won the queen back. Drive the king with knight checks (Nd3+ won the bishop; knight on e5, check on d3); take the e6 bishop with the rook.",
+      "Attack the king while you develop, as White never stopped doing. h6 did not lose by itself."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "In one Philidor, ...h6 and ...c6 gave White the freer game.",
+     "sub": [
+      "3...d6 with 4...h6 is slow: 4.Bc4 h6 5.c3 c6 6.0-0 dxc3 7.Qb3 Qc7 8.Nxc3 g5 9.Be3 Bg7 is pawn moves, not development. Do not play h6 and c6 in the Philidor; when he does, take the centre.",
+      "d3 was the move instead of c6: c6 helps White, d3 keeps the knight out of c3. Both are slow, but d3 is better. Stop an outpost on c3 with d3.",
+      "10.Rac1 Bxc3 11.Qxc3 Rh7 12.e5 Nd7 13.Bd3 Nf8 14.exd6 kept the pressure. Push e5 when the centre is yours and his king is on e8: e5 opens the lines, and the d6 pawn is a target.",
+      "15.Rfe1 Be6 16.Ne5 Nf6 17.Bxh7 N8xh7 18.Bc5 kept the attack going: take the loose bishop on h7, trade his bishop on e6.",
+      "22.Nxh6 cxd4 23.Qxf7#: the queen mates on f7 with the bishop. The pawn moves never helped the black king."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "In one quiet Italian, 14.Ng1 moved a piece twice and lost.",
+     "sub": [
+      "4.d3, 6.Ne2 and 7.c3 is fine; White could castle at once. 8.Ng3 kept long castling open but left the king on e1. Play Ng3 only after castling; uncastled, castle now and keep the right to castle.",
+      "Black's f5, then after exf5, d5 and e4 hit the queen on c2: f5 and e4 come as a pair. The calm path, Bxf5 first with Bd2 and 0-0-0 (O-O-O), kept the game even.",
+      "14.Ng1 moved the knight twice, blocked the c1 bishop and stopped castling. Calculate a capture before a retreat (here 14.Qxe4, playable, not winning), above all with your knight attacked on g3.",
+      "Ne5, Nd3+ and Qh4 finished, ending 21...Qxh1. King stays on e1: open the centre, then bring the queen to h4 once the e-file is open.",
+      "The direct fault was king safety (king on e1, knight on g1 blocking the bishop), not the principle alone. Delay castling only for a real asset."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U104.p1": [
+   [
+    "second move on one piece is a move another did not get; move each once without concrete reason",
+    1
+   ],
+   [
+    "development principle other side, quote active force",
+    1
+   ],
+   [
+    "piece moving twice doing something, army on back rank, he developed two vs one twice over",
+    1
+   ],
+   [
+    "every move develop or open line; count development not material",
+    1
+   ]
+  ],
+  "U104.p2": [
+   [
+    "count each piece's moves; second move explainable in one sentence",
+    2
+   ],
+   [
+    "attacked / wins something / plan like ...Bd7-c6",
+    2
+   ],
+   [
+    "model 1.e4 Nf6 ... 4.Nf3 knight g8-f6-d5-b6 never attacked",
+    2
+   ],
+   [
+    "...d6 opens bishop, fights for centre",
+    2
+   ],
+   [
+    "the lecture's model",
+    "ref"
+   ]
+  ],
+  "U104.p3": [
+   [
+    "forced: attacked piece moving again is only tempo; Bc4 quote",
+    2
+   ],
+   [
+    "second move with concrete plan: ...Bd7-c6 trade, Rubinstein French",
+    2
+   ],
+   [
+    "I feel like moving it is what the rule stops; attacking not same as being attacked",
+    2
+   ]
+  ],
+  "U104.p4": [
+   [
+    "pawn move must slow opponent not yourself; near king permanent",
+    3
+   ]
+  ],
+  "U104.p5": [
+   [
+    "Petrov sound until 6...Na5, left b7 and queen; vs ...Na5 attack b7",
+    4
+   ],
+   [
+    "6...0-0 better, b7 for play vs e4; fair price, castle first",
+    4
+   ],
+   [
+    "8.c4 9.Qb3 hit d5 b7; 10.Qa4+ 10...c6",
+    4
+   ],
+   [
+    "11...f5 premature without fixed centre; 12.cxd5; castle before f5",
+    4
+   ],
+   [
+    "16.Rxe7+ 17.Re1+ king f7 cannot castle; king e8 look for rook e7, worth a pawn",
+    4
+   ],
+   [
+    "18.Bxf5 opens g-file; 21.Qg4+ 22.Re3 squares; 24.Rh3+ 25.Rxh4# queen h4; h-file shortest mate; king h6 take h4/Rh3",
+    4
+   ],
+   [
+    "count king squares before material; Na5 normal, order mistake; king never found home",
+    4
+   ],
+   [
+    "course 10 tag",
+    "ref"
+   ]
+  ],
+  "U104.p6": [
+   [
+    "4.Ng5 5.exd5 main; 6.d3 old, 6.Bb5+ modern; play 6.Bb5+ vs Na5",
+    5
+   ],
+   [
+    "5...Na5 pawn for development hits g5 knight, right way",
+    5
+   ],
+   [
+    "6.d3 slow, c4 bishop unprotected; 6...h6 hits knight and guards c4; 7.Nf3 Nxc4; vs d3 play h6; watch c4",
+    5
+   ],
+   [
+    "6...e4 mistake: 7.Qe2 ... 9.dxe4 Qb4+ piece back with two pawns",
+    5
+   ],
+   [
+    "7.0-0 simple move missed; 7.Qe2, castled move 12; castle when centre yours before more material",
+    5
+   ],
+   [
+    "count pawns for piece; two pawns and mobile centre beat Na5 rim; keep centre mobile; push when king safe; open e-file vs Ke8 (e6); 30.e6+ 35.Qe6#",
+    5
+   ],
+   [
+    "6.d3 not losing; error Black's",
+    5
+   ],
+   [
+    "Morphy name",
+    "ref"
+   ]
+  ],
+  "U104.p7": [
+   [
+    "moves to 6...Bxc6 fine for Black; take d4 with queen, trade bishop for knight; bishop without counterpart hard to use",
+    6
+   ],
+   [
+    "7.Bg5 f6 panic, wounds e6, clears diagonal; Be7 calm; no f6 vs Bg5",
+    6
+   ],
+   [
+    "8.Bh4 ... 10.0-0 0-0 freer; 11.Qc4+ 12.Nd4 knight to e6; 14.f4 15.f5 support outpost; 16.Ne6 Rg8",
+    6
+   ],
+   [
+    "19.Bg3 20.Bxe5 last defender; 21.Rf3 22.Rh3 lift at h7; king g8 lift to h3; lift beats passive defence",
+    6
+   ],
+   [
+    "26.Rxh6+ Kxh6 27.Rd3 29.Qh5#; Bd6 blocked own king, take h6",
+    6
+   ],
+   [
+    "light bishop did not help, f6 opened diagonal; one pawn move decided",
+    6
+   ]
+  ],
+  "U104.p8": [
+   [
+    "3...h6 unnecessary, wasted; Two Knights or 3...Bc5; no h6 in Italian",
+    7
+   ],
+   [
+    "Bc4 invites d4; early h6 -> open centre with d4",
+    7
+   ],
+   [
+    "4.d4 ... 7.exd5 Nb8 amplified development; 8.d6 broke chain and centre",
+    7
+   ],
+   [
+    "8...Qxd6 9.Bxf7+ Kd8 pawns back with attack; take f7 with check",
+    7
+   ],
+   [
+    "12...Kc8 13...Bd7; open d-file vs Kc8; 16...Kxd6 into fire",
+    7
+   ],
+   [
+    "22.Nxg6+ 23.Nxe7 26.Nd3+ ... 29.Ne5+ queen back; knight check; Nd3+ won bishop; knight e5 check d3; take e6 bishop with rook",
+    7
+   ],
+   [
+    "never stopped developing; attack while developing; h6 not losing alone, chain of slow moves",
+    7
+   ]
+  ],
+  "U104.p9": [
+   [
+    "3...d6 4...h6 slow, freer game; moves to 9.Be3 Bg7 pawn moves not development; no h6 c6 in Philidor; take centre",
+    8
+   ],
+   [
+    "d3 instead of c6; c6 helps, d3 hinders, keeps knight out of c3; both slow, d3 better; stop c3 outpost with d3",
+    8
+   ],
+   [
+    "10.Rac1 ... 14.exd6 pressure; push e5 when centre yours and king e8; opens lines; d6 target",
+    8
+   ],
+   [
+    "15.Rfe1 ... 18.Bc5 attack; take loose bishop h7; trade e6 bishop",
+    8
+   ],
+   [
+    "22.Nxh6 cxd4 23.Qxf7# queen with bishop; pawn moves never helped king",
+    8
+   ]
+  ],
+  "U104.p10": [
+   [
+    "4.d3 6.Ne2 7.c3 fine; could castle at once; 8.Ng3 kept long castling, king e1; Ng3 only after castling; castle now; keep able to castle",
+    9
+   ],
+   [
+    "f5 then exf5, d5, e4 hit Qc2; f5 and e4 pair; Bxf5 Bd2 0-0-0 even, calm path",
+    9
+   ],
+   [
+    "14.Ng1 violation: knight twice, blocked c1 bishop, stopped castling",
+    9
+   ],
+   [
+    "calculate 14.Qxe4 playable not winning; capture before retreat, knight attacked on g3",
+    9
+   ],
+   [
+    "Ne5, Nd3+, Qh4 finished, 21...Qxh1; open centre vs king e1; queen h4 once e-file open",
+    9
+   ],
+   [
+    "principle alone did not win; king safety, Ke1 and Ng1 blocking bishop; delay castling only for real asset",
+    9
+   ],
+   [
+    "Morphy name",
+    "ref"
+   ]
+  ]
+ }
+}

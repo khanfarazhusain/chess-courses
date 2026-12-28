@@ -1,0 +1,70 @@
+{
+ "id": "U186",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "The Greek gift: bishop, knight and queen",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Greek gift:** bishop takes on h7.",
+      "Bishop gives himself up and king must take him.",
+      "**Knight then checks:** knight goes to g5 with check, king driven out.",
+      "**Queen joins:** queen comes to h-file or g-file, attack on king.",
+      "**Three pieces work together:** bishop, knight and queen make attack."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "One pawn move is enough to start it.",
+      "**King hunt needs checks:** every move must be check, or he escapes.",
+      "Speed matters in fast games.",
+      "This attack is easy to play and hard to defend."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "When it is sound, and the procedure",
+   "pts": [
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "**It is not always sound:** check his defences first; a good defender holds.",
+      "Limit: Greek gift fails when his queen and bishop cover attack.",
+      "Calculate his best defence before you give bishop.",
+      "Use when his knight far from f6 and h7.",
+      "Use when your queen and rook can join fast."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Use when his king has pawns in front of him.",
+      "Use when defence short of pieces.",
+      "**Procedure:** check h7 square and its guards.",
+      "Give bishop and open king.",
+      "Give knight check and bring queen."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Keep checking until mate.",
+      "Tip: look at h7 before you play a quiet move.",
+      "Tip: count his defenders around king.",
+      "Tip: keep every move a check in hunt."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": []
+}

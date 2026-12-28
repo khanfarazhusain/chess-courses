@@ -1,0 +1,103 @@
+{
+ "id": "U135",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Look for the stronger move",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "When you find a strong move, **pause and search for a stronger one** before you play it; if none exists, play the good one. A good move ends the search, which is exactly its danger.",
+      "The goal is to win the **king** (checkmate is the rule that stops you from doing it by force); a move that wins the queen is a means, and if something wins the king it is better.",
+      "A move that looks brilliant can be the reason you stop looking."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "Practical solving procedure: count material first, then look at **checks, captures and threats** (counting keeps you honest about who is actually winning).",
+      "\"Look for a better one\" means not a marginally better move but a **categorically better** one.",
+      "The model: a knight fork on f7+ wins the queen with a discovered check, and it feels compulsory (you are a whole queen up, how can you not?). Look further: a mating net wins the king instead, and after it the queen never mattered.",
+      "Limit (time pressure): in blitz the good move now beats the perfect move later, so the rule needs a clock you can afford to spend."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "When the strong move is also forcing (a check, a capture, a threat that cannot be met) the opponent has no counterplay and the search is cheap, but still do it.",
+      "In a completely won position play the simplest continuation; looking for the prettiest win is how won positions get thrown away."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "Known later-chapter principles mentioned but not expanded there: advanced rook-endgame technique (escorting a passer with the king, cutting the king off, giving checks from behind), opening repertoire choices/specific lines, tactical motifs (f7/g7 attack patterns, back-rank mates, pin/skewer/fork recognition)."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "Now covered properly instead of deferred: castle early and king safety, king as a strong endgame piece, \"do not develop the queen early\", quick development and doing no pointless pawn moves in the opening."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "A capture, then look again for mate",
+   "pts": [
+    {
+     "n": 6,
+     "x": "Position 97, from one game:",
+     "sub": [
+      "The checks showed little, so the captures came next; most gained nothing.",
+      "The knight capture on e6 was different: it took a pawn, opened a diagonal and made a shared square on f8; the bishop mate on g6 followed.",
+      "Then the rule applied again: look for a stronger move. The knight capture on g7 was mate at once.",
+      "The strong capture was not the best move; only a second look found the mate."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "",
+     "sub": [
+      "A capture that wins a queen is good, a mate is better, and the checks tell you which is which.",
+      "Procedure: list the checks, then the captures; take the capture that opens a line; look at the mate it prepares; look again (is there a mate in one?); calculate that first; take the material only if the mate fails.",
+      "Tips: a queen won is not the game won; a capture can open a diagonal and make a shared square; look for the mate in one before the big capture; one more look costs nothing."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "",
+     "sub": [
+      "Use it when a capture wins the queen (look for mate first), a pawn is in front of the king (take it), the king is caged (check every square), or the game can end now (end it).",
+      "Limit: looking for the stronger move on every turn costs time and the mate may not exist; when the king has a square, the queen capture is the result.",
+      "The line in this game is a forced mate."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "Course index notes carried in the source file.",
+   "ref"
+  ],
+  [
+   "Chapter index (to extend as the course continues):",
+   "ref"
+  ],
+  [
+   "Chapter 1 - Pawns, in this file",
+   "ref"
+  ],
+  [
+   "Running total: 37 principles written up",
+   "ref"
+  ]
+ ]
+}

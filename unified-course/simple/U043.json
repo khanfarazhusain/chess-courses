@@ -1,0 +1,289 @@
+{
+ "id": "U043",
+ "mode": "summary",
+ "secs": [
+  {
+   "h": "Interference: cut the line between guard and square",
+   "pts": [
+    {
+     "n": 1,
+     "x": "",
+     "sub": [
+      "**Interference** (also called disconnection; use the word that helps you see it) puts one of your pieces on the line between his guard and the square or piece it defends.",
+      "The guard loses contact and cannot reach it.",
+      "It is the opposite of liberation.",
+      "Name the connection first: which piece guards which square along which line, then find the square between them.",
+      "The blocking square must be on a line, not merely next to the pieces (a knight on a file or diagonal stops a rook or bishop)."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "",
+     "sub": [
+      "The line must be long enough to cut, with open squares between guard and square.",
+      "A defender guarding two things is half a defender: attack both jobs and it must fail one.",
+      "One defender cannot meet two mates, so create the second threat and the first works.",
+      "The best target is a queen defending along a line: the interposer costs a tempo, not a piece, and the defended square is suddenly naked."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "",
+     "sub": [
+      "Other good targets: a rook guarding a blockading square (cut the rank), a bishop guarding a queening or promotion square (block the diagonal), two rooks defending each other, or a queen defended by a rook along a file (look for it when queen and rook stand on one line).",
+      "Interference works best where two of his defensive lines cross on one square: a piece dropped there cuts both at once.",
+      "Scan for crossing lines whenever one of his pieces defends two squares on different geometry."
+     ]
+    },
+    {
+     "n": 4,
+     "x": "",
+     "sub": [
+      "The problem books call one square cutting two lines a **Novotny** (example 4 shows one).",
+      "When two of his pieces guard one square, find a square on both lines and cut both.",
+      "When his king is boxed in one cut is enough.",
+      "The cut also makes a common square where two of your pieces meet in the guard's place.",
+      "The interference can be the whole one-move combination, and his best reply is often a waiting move."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "",
+     "sub": [
+      "The knight is the natural interposer and best blocker, landing between the lines and forking what is behind them.",
+      "A pawn can interfere too, especially against the bishop or rook stopping your passed pawn; the block is worth more than the pawn.",
+      "A pawn walk, a gain of tempo, is a kind of interference that covers a square.",
+      "Play the interference before the tactic it enables.",
+      "The body is often a sacrifice, worth it when the second move wins the queen, mates, or clears a passed pawn."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "",
+     "sub": [
+      "The interposed piece must be protected or the sacrifice must pay, or he takes it and the line reopens.",
+      "Take the piece between you and the target and the road is open.",
+      "In the ending, cut the line of the enemy rook from the promotion square; even a lost piece can be the wall.",
+      "**Limit:** interference fails when the guard can step around the block on another line, when the blocking square is covered by a pawn, or when you give a piece for a cut that wins nothing."
+     ]
+    },
+    {
+     "n": 7,
+     "x": "What the cut costs and how to make it stick:",
+     "sub": [
+      "The blocking piece usually sacrifices itself. It is worth less than what it wins (often the exchange, not a whole piece), or it costs a pawn or a tempo, small beside the mate.",
+      "The blocker is often immune: taking it reopens your line or gives up something bigger.",
+      "An undefended interposer still works when taking it allows mate or promotion (the piece is a threat, not a defender).",
+      "The move must come with a threat or a check, or he takes the blocker and the defence is back.",
+      "With check he has one answer, not two: the check takes away his choice of which defender takes.",
+      "Put the interposer on a square defended only by the piece you cut off, and one he cannot attack with tempo.",
+      "The attack must stay forcing after the cut, or he repairs the connection (build a second threat)."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "Interference or deflection? And check before you play:",
+     "sub": [
+      "Against a lone guard of a mating square, interference is often cheaper than deflection: a piece instead of a queen.",
+      "If the square is guarded by a pawn, look for deflection instead: the pawn cannot be lured, but the piece behind it can.",
+      "In the endgame, interference against a rook stopping two passers is usually the fastest win.",
+      "Check both captures before you play it: whichever defender takes, the other's line must be broken.",
+      "Count his recapture, his checks after the cut, and the material after the sacrifice. Do not block a line your own piece needs.",
+      "Method: find the target and its guard, note the line, land on it with a sacrifice or check, then take the piece or square that lost its defender."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "Limits of interference:",
+     "sub": [
+      "Interference needs a real intersection. Most positions have none, and it is rare because both conditions must hold.",
+      "A piece on a random line is a piece offered for free.",
+      "It fails when he can take with the piece that is not defending (always check the second capture), when the blocked piece is worth less than what you gave, when he can take the blocker with tempo, when he can reopen the line, and when the cut allows a check on your own king."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Interference against the blockader of a passed pawn",
+   "pts": [
+    {
+     "n": 10,
+     "x": "",
+     "sub": [
+      "A passed pawn can win the game and a blockading piece is the only thing stopping it, tying that piece out of the game.",
+      "Interference removes the blockader: find the piece blocking the pawn and the line keeping it in place, cut that line with a threat or check.",
+      "When a bishop blockades, place a piece on its diagonal.",
+      "Then the pawn runs.",
+      "A pawn on the seventh covers many faults, so the position can look lost and still win."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "",
+     "sub": [
+      "The first move often lifts the blockade by taking the piece in front of the pawn.",
+      "The tactic can be a check, the king answering while the pawn moves.",
+      "When the king must check, count the pawn race.",
+      "The whole point is that his piece must not reach the queening square.",
+      "When the pawn is safe, the win is near."
+     ]
+    },
+    {
+     "n": 12,
+     "x": "",
+     "sub": [
+      "**Limit:** a cut that lets his rook reach the queening square is wasted, so check the whole line."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Annihilation: destroy the piece that stops your idea",
+   "pts": [
+    {
+     "n": 13,
+     "x": "",
+     "sub": [
+      "**Annihilation** means destruction, the crushing of an enemy piece.",
+      "It is bigger than one thing: it removes the piece stopping mate, guarding another piece or a square, or the enemy attacker.",
+      "Name your idea (a mate on a square, a fork, the win of a piece).",
+      "Find the one enemy piece that stops it (the guard of the forking square first).",
+      "Then make your cheapest move that destroys it; a trade is enough (an exchange does the same work as a sacrifice)."
+     ]
+    },
+    {
+     "n": 14,
+     "x": "",
+     "sub": [
+      "The destroyed piece is usually worth less than what you win.",
+      "The destruction comes first: take the guard away, then play the tactic it allowed, not the reverse in hope.",
+      "Count the recaptures on both sides and the material after.",
+      "See who stands where.",
+      "Check he cannot use his reply to spoil the tactic or has no check of his own."
+     ]
+    },
+    {
+     "n": 15,
+     "x": "",
+     "sub": [
+      "Use it when one piece alone stops your mate or fork and can be taken or traded in one move.",
+      "It is best when the same move also checks or wins a pawn.",
+      "**Limits:** it fails when the destroyed piece is not the real guard (a second defender or a pawn takes over the square) or when he can ignore the offer and use the free move for a check; look for both first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Discovered attack and obstruction",
+   "pts": [
+    {
+     "n": 16,
+     "x": "",
+     "sub": [
+      "A discovered attack is two pieces in one move: one steps aside and the line of the other opens onto something.",
+      "Name three things before moving: the piece that opens the line, the piece behind it, and the target at the far end.",
+      "Before moving any piece off a line look down the line it uncovers before the square it goes to.",
+      "The moving piece must also gain, or the opening was a tempo handed back.",
+      "A check is the best moving piece because it must be answered first and the opened line collects next move."
+     ]
+    },
+    {
+     "n": 17,
+     "x": "",
+     "sub": [
+      "When a check also opens a line count the move it buys.",
+      "Removing a defender uses the same mechanism with roles swapped: take the guard (with tempo, when a target has one guard) and the guarded piece is loose, the line being only the excuse for the capture.",
+      "The line is fragile: one piece put back on it ends the attack, so the first move is usually a check or capture, not a quiet manoeuvre.",
+      "When your own line is covered by a single piece, that piece is not free to move."
+     ]
+    },
+    {
+     "n": 18,
+     "x": "",
+     "sub": [
+      "An obstruction is a piece in the way, not only a pawn: take it and the line opens.",
+      "A check that lets the opponent mate first is not a candidate: when he has a mate, check your checks twice.",
+      "A stepping-aside piece can open a line too.",
+      "Method: find the piece between your heavy piece and the king, take it with check, name the squares now open, check the king's escape squares and count them before the last check, and mate on the opened line."
+     ]
+    },
+    {
+     "n": 19,
+     "x": "In one game (taking the blocker opens the line):",
+     "steps": [
+      "The queen check on f8 lost at once: Black took on a1 and mated.",
+      "The queen capture on f7 was the other check. It took a piece that blocked the heavy pieces from g8.",
+      "The moved bishop had also blocked a line, so g8 was open.",
+      "The king was already locked by the knights, and the last check used the square the removed piece had held."
+     ]
+    },
+    {
+     "n": 20,
+     "x": "",
+     "sub": [
+      "**Limits:** the mechanism needs a target worth the pieces spent. In one game the bishop given on h7 is paid for by the knight taken on g4, and the check makes the payment possible. With nothing to take, the same sacrifice is a bishop for a pawn: the discovered attack is a way of collecting, not attacking.",
+      "Taking the blocker can open the line for the defender or be a piece for nothing, so when he has the first mate every check must be safe.",
+      "A capture that also uncovers mate for the other side is not a check to play.",
+      "The exchange sacrifice is only sound when the line it opens leads to a real attack.",
+      "A single blocking piece kills the whole idea.",
+      "The rook arriving after the line opens is only dangerous if the back rank is weak; with air, the check is a move and nothing more."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Checks that cut a defender off",
+   "pts": [
+    {
+     "n": 21,
+     "x": "",
+     "sub": [
+      "A check can cut a defender off, a spice of its own: a cut-off defender loses all the squares on its line.",
+      "Method: list the checks, drop those with no follow-up or answered by a gaining capture.",
+      "Find the killer square first and the piece guarding it.",
+      "Name for each check the squares the defender loses.",
+      "Cut the defender off by taking the piece in between or the defender."
+     ]
+    },
+    {
+     "n": 22,
+     "x": "Two games:",
+     "sub": [
+      "First game: of four checks, three were dropped fast (nothing followed, or a capture removed the piece).",
+      "The rook check on g8 interfered with the queen's control of f8 and g8: a weakness of the last move that cut her from squares she had to guard. Then both the queen capture on f6 and the queen check on g8 mated.",
+      "Second game: of five checks, the bishop check on g2 was dropped, because the rook took it and could come back.",
+      "The queen capture on f3 created a weakness on a guarded square, and the queen checks on g1 and g2 led nowhere.",
+      "With the king caged, the winning check was the bishop capture on e1, an interruption cutting the enemy queen off from g1.",
+      "The enemy had to take back, costing a move. g1 lost its defender, and the queen check on g1 was mate."
+     ]
+    },
+    {
+     "n": 23,
+     "x": "",
+     "sub": [
+      "Follow the forced reply (when he must take back, mate next) and mate on a square the defender cannot reach.",
+      "Check the second way too and count every kind of spice a move has.",
+      "One interference can create two mating squares: take either.",
+      "A check that only trades is not spice.",
+      "A capture can create a weakness on a guarded square and lead to a killer square."
+     ]
+    },
+    {
+     "n": 24,
+     "x": "",
+     "sub": [
+      "A move can have multi spice: it can take a piece, interrupt a defender, and make the killer square work.",
+      "**Limits:** an interfering piece that can be taken at once makes the check a loss.",
+      "Interference can cut your own piece too."
+     ]
+    }
+   ]
+  }
+ ],
+ "confirm": [
+  [
+   "and in the second lecture the board image could not be matched to the spoken line",
+   "ref"
+  ]
+ ]
+}

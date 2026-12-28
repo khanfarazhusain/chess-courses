@@ -1,0 +1,39 @@
+{
+  "id": "U006",
+  "secs": [
+    {"h": "The en passant rule", "pts": [
+      {"n": 1, "x": "En passant (\"in passing\") is a pawn-only capture.", "sub": [
+        "When: your pawn is on your fifth rank (counted from your side: White's fifth is Black's fourth; each player has his own fifth), and an enemy pawn on its starting square moves two squares to land right beside it, trying to slip past.",
+        "How: capture it as if it had moved one square. Your pawn goes to the square it passed over (that square must be empty: it almost always is, but check), and his pawn is taken off, though it never stood there.",
+        "With two of your pawns on the fifth beside the double-stepping pawn, either may take."
+      ]},
+      {"n": 2, "x": "It is optional, and it expires.", "sub": [
+        "You may take only on the very next move after the double step. Any other move, even a king move, loses the right for the rest of the game.",
+        "So watch for it the moment the pawn double-steps: most players miss it while thinking of something else."
+      ]},
+      {"n": 3, "x": "Not allowed when:", "sub": [
+        "his pawn moved only one square;",
+        "his pawn did not come from its starting square;",
+        "your pawn is not on the fifth (a pawn on the sixth can never take en passant)."
+      ]},
+      {"n": 4, "x": "It is the one exception to \"a pawn moves one way and captures another\". In openings it is routine: 1.e4 e6 2.e5 d5 3.exd6 in the French Advance is a normal developing move."}
+    ]},
+    {"h": "When to take en passant: a model game", "pts": [
+      {"n": 5, "x": "The choice at move 23 (after 22...a5): 23.bxa6 en passant, or 23.Bf1? It depends on the a-file and the rook on a8.", "sub": [
+        "Take when the a6 pawn can reach a7 before a bishop blocks on c6, a rook on a4 supports it, and White can meet ...Bc6 with Ng5 and Bxc6.",
+        "Decline when the bishop reaches c6 and wins the b5 pawn."
+      ]},
+      {"n": 6, "x": "What happened after 23.bxa6:", "sub": [
+        "En passant removes the a5 pawn; White's pawn lands on a6. The rook on a4 covers a6 and escorts it.",
+        "27.a7 forces the a8 rook to stay home and gives White a pawn on the seventh; 28.Ra6 ties the rook to defence.",
+        "Count the defenders of a8: the c6 bishop and the e4 knight cover the entry squares. So 23...Bc6 24.Ng5 (deflecting the knight that guards c5 and b6) Nxg5 25.hxg5 and 26.Bxc6 trade them off.",
+        "Declining with 23.Bf1 Bc6 attacks b5, which has no defender: White loses time and the a5 pawn stays."
+      ]},
+      {"n": 7, "x": "Limit: the capture is wrong when a bishop or knight can blockade a6 and no rook supports the pawn. Then keep the b5 pawn as a cramping pawn."}
+    ]}
+  ],
+  "cover": {
+    "U006.p1": [["in passing; only between pawns", 1], ["your pawn on your fifth (own side: White fifth = Black fourth; each has own fifth); enemy pawn from start square moves two to land beside it, slip past", 1], ["capture as if one square; to square passed over (must be empty, check); enemy pawn lifted though never stood there", 1], ["optional and expires: only immediately after; any other move even king move loses right forever", 2], ["watch at moment of double step; most players miss it", 2], ["not when one square, not from starting square, or your pawn not on fifth; sixth never", 3], ["two pawns on fifth: either may capture", 1], ["exception to pawn moves one way captures another; routine in openings: 1.e4 e6 2.e5 d5 3.exd6 French Advance normal developing move", 4], ["references L2, P5, N14; limit: no contradiction of notes id", "ref"]],
+    "U006.p2": [["move 23 after 22...a5: 23.bxa6 en passant over 23.Bf1", 5], ["criterion: a-file and a8 rook", 5], ["take when a6 pawn reaches a7 before bishop blocks c6, rook a4 supports, ...Bc6 met by Ng5 and Bxc6", 5], ["decline when bishop reaches c6 and wins b5", 5], ["en passant removes a5, pawn lands a6; Ra4 covers and escorts", 6], ["27.a7 forces Ra8 home, pawn on seventh; 28.Ra6 ties rook", 6], ["defenders of a8: Bc6, Ne4 cover entry; 23...Bc6 24.Ng5 (deflect knight guarding c5 and b6) Nxg5 25.hxg5 26.Bxc6 trade", 6], ["23.Bf1 Bc6 attacks undefended b5: loses time, a5 stays", 6], ["limit: wrong when B/N blockades a6 and no rook supports; keep b5 as cramping pawn", 7], ["player names Karpov-Kolosowski, course 4 lecture 77", "ref"]]
+  }
+}

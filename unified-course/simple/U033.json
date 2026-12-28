@@ -1,0 +1,339 @@
+{
+ "id": "U033",
+ "secs": [
+  {
+   "h": "Double pin",
+   "pts": [
+    {
+     "n": 1,
+     "x": "Double pin = two enemy pieces pinned at once, each on its own line. It usually means a fork is there.",
+     "sub": [
+      "The winning move attacks two pinned pieces at once. Example: one knight hits the queen and the knight held by the other pin.",
+      "A pinned pawn cannot take a piece landing on its square while the piece behind is worth more. So a pawn guarding your landing square is safe only while pinned: check that pin first."
+     ]
+    },
+    {
+     "n": 2,
+     "x": "The queen must move, and her defence of the other piece is trapped.",
+     "sub": [
+      "If she takes back on the pinned square, she lands on a square a white piece holds.",
+      "Check where the defender would land: it decides if the fork wins a piece or only trades.",
+      "Without the second pin (Example 2) the same fork is an even trade. It also wins nothing if the defender can take back safely, or the second pin is only a look with nothing behind."
+     ]
+    },
+    {
+     "n": 3,
+     "x": "How to use a double pin:",
+     "steps": [
+      "Name every pinned enemy piece and the piece behind each.",
+      "Find one move that attacks two of them.",
+      "Check that no pinned pawn can take your piece there.",
+      "Find where the defender must land if it takes back.",
+      "Take the piece with no safe defender."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Cross pin",
+   "pts": [
+    {
+     "n": 4,
+     "x": "Cross pin = the same piece pinned on two lines, one to the king and one to the queen.",
+     "sub": [
+      "It cannot move at all: every square it could reach breaks one line.",
+      "You make it by adding a line, not by taking: with the first pin in place, your queen lands where it opens the second line, often with a threat, so it costs nothing.",
+      "When a piece is pinned on a rank, look for a file to it. Check for a cross pin before you take."
+     ]
+    },
+    {
+     "n": 5,
+     "x": "Two attackers against one defender win the pinned piece: it cannot run.",
+     "sub": [
+      "Several squares may give the pin. Both d6 and d3 close the file and win the rook: pick the one he cannot attack, and your queen must reach it safely.",
+      "If he takes your pinner, it usually opens a line to the piece behind. Then take that piece; the trade loses for him."
+     ]
+    },
+    {
+     "n": 6,
+     "x": "How to make a cross pin:",
+     "steps": [
+      "Find an enemy piece already pinned on a rank, file or diagonal.",
+      "Find a square on a second line to it, with a more valuable piece behind.",
+      "Put your queen, rook or bishop there.",
+      "Check that the pinned piece has no legal move.",
+      "Count attackers and defenders; take with the cheapest attacker.",
+      "Remember the cost: a move and a tied-down heavy piece. It gains nothing if the piece is defended twice and he can attack your square, so check both first."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Situational pin",
+   "pts": [
+    {
+     "n": 7,
+     "x": "Situational pin: the piece may legally move, but leaving opens a check or mate. It shields a line, not a queen.",
+     "sub": [
+      "Because it rests on mate, not material, even a piece of equal value can be held.",
+      "Look for it on the open file of his rook.",
+      "When a piece has one safe square, first check what its leaving opens."
+     ]
+    },
+    {
+     "n": 8,
+     "x": "When it works:",
+     "sub": [
+      "The threat must be worth more than the piece. Count the follow-up first.",
+      "The whole check line must be open. One pawn in the way empties the idea: then do not attack the piece.",
+      "His defence must answer both parts; covering only the piece still loses to the check.",
+      "When you attack an undefended piece, look for the follow-up check."
+     ]
+    },
+    {
+     "n": 9,
+     "x": "How to use a situational pin:",
+     "steps": [
+      "Attack a piece that is free to move.",
+      "Look at the line that opens when it leaves.",
+      "Find the check or mate on that line.",
+      "Check that no piece of either colour blocks it.",
+      "Take what the follow-up wins, or the held piece.",
+      "It fails if he can block the check or make a bigger threat. In Example 3 one black pawn on the b-file stops the check, and the knight leaves for free."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Solving a pin position",
+   "pts": [
+    {
+     "n": 10,
+     "x": "First name the piece that may not move and the line it may not leave. Then look for a capture.",
+     "sub": [
+      "The pin is worth what the piece no longer does: take or guard.",
+      "A pinned pawn no longer guards its two squares. Take the piece it stopped defending (usually the one beside it), not the pawn, when that bigger piece is free.",
+      "So when an enemy pawn is pinned, look for what it used to defend."
+     ]
+    },
+    {
+     "n": 11,
+     "x": "When the pinned piece is defended, count.",
+     "sub": [
+      "Attackers equal defenders? Bring the rooks to its file, one at a time, until you have one more.",
+      "Since the held piece cannot move, plan the fork it cannot stop.",
+      "If it guards nothing of value, the only gain is taking it; if it is defended, the pin just holds it until a second attacker comes."
+     ]
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "U033.p1": [
+   [
+    "double pin = two pieces pinned at once, each own line",
+    1
+   ],
+   [
+    "two pins usually mean a fork",
+    1
+   ],
+   [
+    "move using both attacks two pinned pieces; knight hits queen and pinned knight",
+    1
+   ],
+   [
+    "course 12 tag",
+    "ref"
+   ],
+   [
+    "pinned pawn cannot take piece landing on its square while piece behind worth more",
+    1
+   ],
+   [
+    "pawn guarding landing square safe only while pinned; check pin on that pawn first",
+    1
+   ]
+  ],
+  "U033.p2": [
+   [
+    "queen must move, defence of other piece trapped",
+    2
+   ],
+   [
+    "recapture lands on square white holds",
+    2
+   ],
+   [
+    "check defender's landing square: decides win or trade",
+    2
+   ],
+   [
+    "one pin instead of two: fork is even trade (Example 2)",
+    2
+   ],
+   [
+    "fork wins nothing when defender recaptures safely or second pin only a look",
+    2
+   ]
+  ],
+  "U033.p3": [
+   [
+    "name pinned pieces and pieces behind",
+    3
+   ],
+   [
+    "one move attacks two",
+    3
+   ],
+   [
+    "no pinned pawn can take you",
+    3
+   ],
+   [
+    "defender's landing square",
+    3
+   ],
+   [
+    "take piece with no safe defender",
+    3
+   ]
+  ],
+  "U033.p4": [
+   [
+    "cross pin: same piece on two lines, king and queen",
+    4
+   ],
+   [
+    "pinned both ways cannot move at all",
+    4
+   ],
+   [
+    "made by adding a line, queen opens second line with first pin present",
+    4
+   ],
+   [
+    "second pin often free, queen lands with threat",
+    4
+   ],
+   [
+    "look for file after rank; second line, check cross pin before taking",
+    4
+   ]
+  ],
+  "U033.p5": [
+   [
+    "two attackers vs one defender win; count decides",
+    5
+   ],
+   [
+    "several squares give same pin: d6 and d3 both win rook; pick one he cannot attack",
+    5
+   ],
+   [
+    "play when queen reaches line safely",
+    5
+   ],
+   [
+    "his capture of pinner opens line to piece behind; take the piece behind",
+    5
+   ]
+  ],
+  "U033.p6": [
+   [
+    "process steps",
+    6
+   ],
+   [
+    "cost: move and heavy piece; fails if defended twice and square attackable; count and check square",
+    6
+   ]
+  ],
+  "U033.p7": [
+   [
+    "situational pin not by rules; legal move loses more elsewhere",
+    7
+   ],
+   [
+    "check or mate opens; shields a line not a queen",
+    7
+   ],
+   [
+    "rests on mate; equal-value piece held",
+    7
+   ],
+   [
+    "look on open file of enemy rook",
+    7
+   ],
+   [
+    "one safe square: check what departure opens",
+    7
+   ]
+  ],
+  "U033.p8": [
+   [
+    "threat worth more than piece; count follow-up",
+    8
+   ],
+   [
+    "line must be open, whole check line; one pawn blocks -> do not attack",
+    8
+   ],
+   [
+    "defence must answer both parts",
+    8
+   ],
+   [
+    "undefended piece attacked: look for follow-up check",
+    8
+   ]
+  ],
+  "U033.p9": [
+   [
+    "process steps",
+    9
+   ],
+   [
+    "dissolves when he blocks or bigger threat; Example 3 b-file pawn, knight leaves free",
+    9
+   ]
+  ],
+  "U033.p10": [
+   [
+    "find closed line first, name piece and line before capture",
+    10
+   ],
+   [
+    "pin worth what piece no longer does: take or guard",
+    10
+   ],
+   [
+    "pinned pawn no longer guards two squares; take piece it stopped defending",
+    10
+   ],
+   [
+    "do not take pinned pawn when bigger piece behind free",
+    10
+   ],
+   [
+    "enemy pawn pinned: look what it defended",
+    10
+   ]
+  ],
+  "U033.p11": [
+   [
+    "attackers equal defenders: add one; rooks to file one at a time",
+    11
+   ],
+   [
+    "held piece cannot move: plan fork it cannot stop",
+    11
+   ],
+   [
+    "pin pays nothing when piece guards nothing; only capture; defended = hold until second attacker",
+    11
+   ]
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "U068",
+  "secs": [
+    {"h": "Two bishops cross", "pts": [
+      {"n": 1, "x": "Two bishops cross: one cuts the escape squares, the other mates. The queen (rook and bishop in one) can do either job.", "sub": [
+        "A bishop that cuts escapes is an early alarm.",
+        "The first move is often quiet: a small threat, or a sacrifice that drags a pawn away and opens the second bishop's diagonal.",
+        "Bishops are valuable: keep them. Learn the shape: two diagonals and a trapped king.",
+        "Limit: it fails if his king has a square of the other colour. Count his squares before the sacrifice."
+      ]},
+      {"n": 2, "x": "Use it when his king is in the corner, you have the bishop pair, his pawns block his escapes, and a sacrifice opens a diagonal.", "steps": [
+        "Find a bishop that already cuts escapes, or put one on the escape line.",
+        "Find the diagonal the other bishop needs, and sacrifice to drag the pawn off it.",
+        "Mate with the second bishop."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U068.p1": [["one cuts escapes, other mates", 1], ["queen same job, rook and bishop in one", 1], ["alarm early: bishop cutting escapes is signal", 1], ["first move quiet, small threat or sacrifice before checks", 1], ["pawn dragged away opens diagonal for second bishop", 1], ["bishops valuable, keep the bishop", 1], ["Steinitz cited by lecture", "ref"], ["learn the shape: two diagonals and trapped king", 1]],
+    "U068.p2": [["bishop already cutting / place on escape line", 2], ["find diagonal other bishop needs, clear, drag pawn, sacrifice", 2], ["mate with second bishop", 2], ["use when corner king, bishop pair, pawns block escapes, sac opens diagonal", 2]],
+    "U068.p3": [["not enough if king has square on other colour", 1], ["count squares before sacrifice", 1]]
+  }
+}

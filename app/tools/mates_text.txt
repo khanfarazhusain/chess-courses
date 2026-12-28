@@ -1,0 +1,627 @@
+=== M38|U058|Combinations|combo|combo
+L Which of his pieces is loose, pinned or doing two jobs?
+L List every check and count his replies: one reply first.
+L After his forced answer, name the next motif.
+C What a combination is|A forced line that uses a weakness to reach a goal;Every move is a check, capture or threat;Count material at the end, not the start|any
+C A chain of motifs|One motif prepares the next;Remove a guard, lure, then strike;Do not stop at the first motif|long
+C The sacrifice does a job|It opens a line, removes a guard or takes a square;If the same win works without a gift, keep the piece;Never give what you cannot calculate|sac
+T name the peculiarity first|A king with no square, an undefended piece or a pin;Write it down before looking for moves|check
+T ask what if that piece were gone|Find the one defender holding everything;Then find the move that removes it|cap
+T count replies to every check|A check with one reply is cheapest to calculate;Start there|check
+T build from the end|Picture the final mate;Work backwards through lures and removals|sac
+T look for the quiet move too|A silent mate threat he cannot meet;Check his counter checks|quiet
+F the chain must be forced|One quiet reply for him and it is only a plan;Check every answer, not the weakest|long
+F see it from his side|The same chain can hit your king;Find the forcing move he has|black
+Q What makes a combination?|A forced line to a goal|Any sacrifice|A long think|A pretty move
+Q Best candidate check?|The one with fewest replies|The longest|The quietest|The one that takes most
+Q A sacrifice with no clear gain is?|A gift|A combination|A trap for him|Always good
+
+=== M39|U059|Building the Mating Net|net|net
+L Name every square his king can use.
+L Which check takes a square without giving one?
+L Cover the last square before the last check.
+C Checkmate is taking squares|Count squares, not material;One free square means no mate;His own pieces and the board edge are walls|any
+C Drive him with checks|Each check leaves one or two answers;Push him to the edge or your pieces;A quiet move can let him out|long
+C The last square|Cover it first, then check;When no square is left any safe check mates|mid
+T count before every move|List the squares he has now;Say which of your pieces covers each|one
+T use his own pieces|A rook on f8 or a pawn on h7 blocks him;Do not chase such pieces away|one
+T drag him out with a sacrifice|A check he must answer brings him to your pieces;Then close the net|sac
+T pawns take squares|A pawn check or cover is cheap and strong|pawn
+T look for the quiet net move|Sometimes a silent move takes the last square;Only when he has no useful check|quiet
+F a check can open a door|Before checking ask whether he gains a square;Choose the move that leaves none|long
+F watch your own king|The same net can be built around you;Make luft in time|black
+Q A mating net means?|Taking all his squares|Winning material|Many checks|Trading queens
+Q Before the last check?|Every flight square is covered|Take a pawn|Offer a draw|Trade a rook
+Q The edge of the board is?|A wall that cannot be taken|A weakness for you|No use|A flight square
+
+=== M40|U060|Reading Mate Patterns|any|any
+L Which known mate picture does his king resemble?
+L Which piece or square is missing from the picture?
+L Prove it by calculating every reply.
+C A pattern is a stored mate|Seeing the shape gives the target position;Recognition is faster than calculation;The pattern proposes, calculation proves|one
+C The common shapes|Back rank, h7 sacrifice, knight mates, crossing bishops;Each has a square that must be covered|mid
+T find the missing piece|Picture the mate, then ask what is not there yet;Look for the forcing move that supplies it|sac
+T knight squares first|f7, f2, g3 and h6 are where quiet knight mates happen|knight
+T queen on h7 as a door|Give the queen, bring the rook;Only when he has no square|h7
+T bishops pointing at his king|Two crossing diagonals often mate already|bishop
+F a pattern can mislead|One uncounted square spoils it;Name every square before giving a piece|long
+F practise both sides|Every picture has a mirror;Club players miss the queenside one|black
+Q What does a pattern give?|A candidate to calculate|A sure win|A draw|Extra material
+Q Why learn patterns?|Recognition is faster|To skip calculating|For opening names|No reason
+Q Before the sacrifice?|Count his squares|Count your pawns|Offer draw|Move fast
+
+=== M41|U061|Smothered Mate|smotheredMate|smothered
+L Is his king walled in by its own pieces?
+L Which square would your knight check from?
+L Can any of his pieces take the knight, or is it pinned?
+C The king suffocates|His own pieces fill every square;Only a knight can reach through the wall;It usually happens in a corner|one
+C The queen sacrifice closes the last gap|Queen checks next to the king;He must take with a piece, not the king;That piece blocks the last square and the knight mates|queensac
+C Double check starts it|Knight and queen or bishop check together;The king is forced into the corner|dcheck
+T find the mating square first|f7 for a king on h8, c7 for a king on a8;Then count who guards it|one
+T count the wall|Which single square is still empty?;Put one of his pieces there|mid
+T check the pins|A pinned bishop or queen cannot take the knight;That is often the whole difference|pinned
+T look at both corners|The queenside twin is missed more often|black
+F one free square is enough|Then the queen sacrifice just loses a queen;Count before you give it|long
+F the knight must be safe|If an unpinned piece takes it there is no mate|one
+T the knight and bishop cousin|Here the bishop cuts the flight squares and the knight gives mate;A sacrifice often pulls away the guard of the knight square;Use it when his king is on the edge with few squares|knightbishop
+Q Which piece gives smothered mate?|A knight|A rook|A bishop|A pawn
+Q Why a queen sacrifice?|To make his piece block the last square|To win a rook|To trade|For fun
+Q What must you check first?|Nobody can take the knight|Material|Your pawns|The clock
+
+=== M42|U062|Arabian Mate|arabianMate|arabian
+L Is his king in the corner?
+L Can your knight stand two diagonal steps from it?
+L Can your rook reach the square next to the king?
+C Rook and knight in the corner|The rook mates beside the king;The knight guards the rook and takes a square;One of the oldest patterns|one
+C Clear the file or rank|A sacrifice opens the road for the rook;Keep the mating square free of his pieces|sac
+T knight first|Place it two diagonal steps from the king;It guards the corner squares|mid
+T look when the rook reaches the edge|A king on h8 or h1 and a rook on the seventh or eighth is the signal|rook
+T force with check|Each check leaves one reply|check
+T find it for both colours|The corner can be h1 too|black
+F the knight must be safe|If he can take it the rook hangs|one
+F count the block|If he can block the line with check it fails|long
+Q The knight does what?|Guards the rook and takes a square|Only checks|Nothing|Blocks your rook
+Q Where is the king?|In the corner|In the centre|On e4|Anywhere safe
+Q Who gives mate?|The rook|The knight|A pawn|The bishop
+
+=== M43|U063|Anastasia's Mate|anastasiaMate|anastasia
+L Is his king on the h- or a-file behind the g-pawn?
+L Can your knight reach e7 or the matching square?
+L Can your rook or queen reach that file with check?
+C Knight takes the side squares|From e7 it covers g8 and g6;His g-pawn blocks him;The rook mates along the h-file|one
+C The queen sacrifice on h7|It drags the king onto the file;Then the rook comes across|h7
+T check the two squares|Knight must cover both escape squares on the g-file|one
+T bring the rook with check|A quiet rook move gives him time|mid
+T prepare quietly if needed|A rook lift can set up the file|long
+T mirror it|The same shape works on the a-file and for Black|black
+F count the rook route|If it cannot reach the file in one move the queen is lost|sac
+F drop checks that free him|A check that gives a square is worse than useless|long
+Q The knight usually stands on?|e7 or its mirror|a1|d4|h1
+Q Who mates?|A rook or queen on the file|The knight|A pawn|A bishop
+Q What blocks the king?|His own g-pawn|Your knight|Nothing|His rook only
+
+=== M44|U064|Long Diagonal Support Mate (Anson)|cc_anson|corner support
+L Do your bishop's diagonals reach his corner?
+L Which square next to his king does it guard?
+L How does the queen or rook get there?
+C The bishop supports from far away|A queen or rook mates next to the corner king;The long diagonal bishop guards that square;Pinned pawns cannot help him|one
+C Open the diagonal|A sacrifice clears the line;Then the support is real|sac
+T keep the bishop on the long diagonal|It works from the other side of the board|one
+T look for the side entry|The queen comes along the h-file or the rank|queen
+T note his pinned pawns|A pinned pawn neither blocks nor takes|mid
+T quiet first move|A threat sets the trap before the checks|long
+F no support, no mate|The mating piece is taken at once;Count the guards first|one
+F check the diagonal|A pawn or knight in the way ends the idea|black
+Q What supports the mate?|A distant bishop|The king only|A pawn on a2|Nothing
+Q Where is his king?|In the corner|On e4|On d5|In your half
+Q Without support?|The piece is just taken|Still mate|A draw|A promotion
+
+=== M45|U065|Queen and Bishop (Bannister)|cc_bannister|bishop queen
+L Which square can your bishop check from?
+L Does your queen cover all the other squares?
+L Can his king take the bishop?
+C The bishop gives mate|The queen covers the escape squares;The bishop takes the last one with check;Two pieces are enough|one
+C Drive him to the edge|A check or sacrifice moves the king first|sac
+T queen first as the fence|Place her so only one square is left|mid
+T find the bishop square|Ask from where the bishop attacks the king|bishop
+T count his squares|Every escape must be covered|one
+F the bishop must be safe|If the king can take it there is no mate|one
+F watch the other colour|A square off the diagonals can save him|long
+Q Who gives the check here?|The bishop|The queen|A rook|A knight
+Q The queen's job?|Cover the escapes|Trade|Block her own bishop|Wait
+Q How many pieces needed?|Two|Five|One|Four
+
+=== M46|U066|Bishop Pair and Knight (Blackburne)|cc_blackburne|bishops knight
+L Do your bishops point at his castled king?
+L Can your knight cover the squares next to it?
+L Which sacrifice opens the last line?
+C Bishops mate, knight covers|One bishop gives mate;The other bishop or the knight takes the squares;His own pawns wall him in|one
+C The queen is often given|Her sacrifice opens a diagonal or file|sac
+T fix a bishop on the dark squares|It guards the squares round the king|mid
+T bring the knight to g5 or its mirror|It attacks the squares the bishops need|knight
+T look at h2 and h7|A sacrifice there forces his pawn or king|check
+F he can push a pawn|That blocks your diagonal;Look for it first|long
+F trading a bishop ends it|Keep the pair while attacking|black
+Q The pattern uses?|Bishops with a knight|Two rooks|Queen alone|Pawns only
+Q His own pawns?|Act as walls|Save him|Do nothing|Give mate
+Q Before giving the queen?|Count his flight squares|Count your pawns|Trade|Retreat
+
+=== M47|U067|Two Rooks on the Seventh (Blind Swine)|blindSwineMate|rooks
+L Can one rook reach the seventh rank?
+L Can the second rook join it?
+L Can the checks force him to the corner?
+C Pigs on the seventh|Two rooks on the seventh mate a castled king;His pawns block his own escape;One rook there is already strong|one
+C Eat with check|The rooks take pawns while checking;Mate comes at the end of the march|long
+T first rook, then second|Get one in, then double|mid
+T check toward the corner|Each check should reduce his squares|check
+T look for Black too|The second rank is Black's seventh|black
+F do not grab before checking|Make sure the mate is there before taking pawns|cap
+F his rook can defend the rank|Count his defenders|long
+Q Where do the rooks belong?|The seventh rank|The first rank|The a-file|The centre
+Q What helps the mate?|His own pawns|Your king in front|His open king|Nothing
+Q The pawns are?|Food on the way|The goal|Useless|Your guards
+
+=== M48|U068|Boden's Mate|bodenMate|bishops
+L Does one bishop already cut his escape?
+L Where would the second bishop check from?
+L Which pawn or piece must be dragged away?
+C Two bishops cross|One cuts the escape squares, the other mates;His own pieces take the rest|one
+C The sacrifice opens the second diagonal|A queen given on the pawn square drags it away|sac
+T watch for a bishop cutting escapes|That is the early alarm|mid
+T draw both diagonals to his king|Find the one you can still open|bishop
+T castled queenside is typical|His rook and knight box him in|any
+T see it for Black|The same cross works downward|black
+F another colour can save him|Count his squares before the sacrifice|long
+F keep the bishop pair|Without it the pattern is gone|cap
+Q Which pieces mate?|Two bishops|Two knights|Rook and pawn|King
+Q One bishop does what?|Cuts the escape squares|Waits|Trades|Blocks
+Q A sacrifice is used to?|Open a diagonal|Win a pawn|Draw|Develop
+
+=== M49|U069|Knight Corner Mate|cornerMate|corner knight
+L Is his king in or beside the corner?
+L Which square can your knight check from?
+L Do your rook or queen take the other squares?
+C The knight is the killer|A heavy piece takes the escapes;The knight gives the final check|one
+C Remove the guard of the knight square|A sacrifice clears the way|sac
+T knight square first|Ask where it mates, then who guards it|knight
+T rook on the neighbouring file|It takes the escape without checking|mid
+T ignore his threat if you mate|Do not answer by reflex|quiet
+T a pin may be fake|A pinned pawn still guards squares for the king's side|black
+F count guards on the knight|If it can be taken there is no mate|one
+F count the other file|One free step and he walks|long
+T corner mate with rook, pawn and minor piece|The rook takes one side of the corner;A pawn closes one more square;A knight or bishop gives the final check;Do not answer his threat if you can mate|rookpawn
+Q Who gives the check?|The knight|The rook|The queen|A bishop
+Q Who takes the squares?|The rook or queen|Nobody|A pawn only|His king
+Q Where is the king?|Near the corner|In the centre|Castled long only|Anywhere
+
+=== M50|U070|Dovetail (Cozio) Mate|dovetailMate|queen
+L Which two squares behind his king hold his own pieces?
+L Can your queen land diagonally next to him?
+L Is the queen protected?
+C The queen mates alone|She stands diagonally next to the king;His own pieces take the two squares she cannot see;She covers all the others|one
+C Force the limiting check first|A check with one reply sets the shape|long
+T find the two blockers|Look at the squares facing away from your queen|one
+T guard the queen|A pawn, rook or far bishop is enough|queen
+T lure a piece to the blocker square|A sacrifice can build the wall|sac
+T mirror it|Both flanks and both colours|black
+F a blocker that moves ends it|Check whether it can step away with a reply|mid
+F the queen must not hang|Count every attacker on her square|one
+Q The queen stands?|Diagonally next to the king|Two files away|On a1|Behind her pawn
+Q The two other squares?|Are filled by his own pieces|Are free|Hold your king|Do not matter
+Q What protects the queen?|Any piece of yours|Nothing needed|His pawn|Her speed
+
+=== M51|U071|Damiano's Mate|cc_damiano|queen pawn
+L Do you have a pawn or bishop supporting the square next to his king?
+L Which file or diagonal brings your queen there?
+L Does his own piece fill the knight's-move square?
+C Queen supported by a sixth-rank pawn|The pawn covers two squares and guards the queen;The queen mates beside the king|one
+C Queen and bishop on a diagonal|The bishop guards the queen from far;The queen takes the edge square|mid
+C Rooks are given to open the file|A rook sacrifice drags the king onto the line|sac
+T find the file first|Which open file takes your queen to the seventh?|queen
+T check and follow|Check, he steps, check again, then mate|long
+T remove the guard|Capture, deflect or block the defender of the square|cap
+F without the helper it is only checks|The queen alone runs out|one
+F if he can leave the file|The chase restarts;Count that square|black
+Q The pawn stands on?|The sixth rank|The second rank|The a-file only|The first rank
+Q Who guards the queen?|The pawn or bishop|Nobody|His rook|Your knight only
+Q Material for this mate?|May be given freely|Must be kept|Matters most|Is impossible
+
+=== M52|U072|Pawn Mates (David)|cc_pawn|pawn
+L Can any pawn give check to his king now or next move?
+L Is that pawn protected?
+L Which squares do his own pieces fill?
+C The smallest piece can mate|One pawn check with no escape;Pawns near his king are attackers|one
+C Clear the square for the pawn|Sacrifice on the square so he must move away|sac
+T look at pawn checks first|They are easy to forget|one
+T support the mating pawn|A second pawn is the best guard|mid
+T count pawn moves in the attack|A quiet push can prepare mate|long
+T vacate squares for each other|One piece leaves so another can use the square|check
+F an unguarded pawn is eaten|Check the guard before you push|one
+F count knight squares|He may still have one hidden square|black
+Q Can a pawn give mate?|Yes|Never|Only by promoting|Only in the opening
+Q The mating pawn needs?|To be safe from the king|A knight beside it|To be passed|Nothing
+Q Near his king a pawn is?|An attacker|Useless|A weakness|A blocker only
+
+=== M53|U073|Epaulette Mate|epauletteMate|queen
+L Are his pieces standing on both sides of his king?
+L Which square between them can your queen use?
+L Can a check pull his defender away?
+C Epaulettes on the shoulders|His own rooks or pieces sit beside the king;They take the squares he needs;The queen checks straight between them|one
+C Deflect the defender|A check first drags his queen or rook off the line|long
+T look for a king between two pieces|That is the whole signal|one
+T aim at the square in front|The queen checks from a distance the pieces cannot cover|queen
+T build the shape|Force his rook back beside the king|sac
+T see both directions|The shoulders can be above and below too|black
+F a shoulder that can block|Check whether either piece covers the line|mid
+F the queen must be out of reach|Count what attacks her square|one
+Q What are the epaulettes?|His own pieces beside the king|Your rooks|Two pawns of yours|The bishops
+Q Who usually mates?|The queen|A pawn|The king|A knight
+Q Why does it work?|The shoulders take the squares|He is in check twice|The board is open|You have more pawns
+
+=== M54|U074|Queen on the Diagonal (Fool's and Scholar's)|cc_diag|queen diagonal
+L Is a diagonal to his king open or one pawn move away?
+L Do his own pieces block his squares?
+L Who guards f7 or f2 besides the king?
+C Queen and a boxed king|His own pieces take the escapes;The queen needs one diagonal|one
+C The f7 square|Only the king guards it at the start;Queen plus bishop can mate there|mid
+T watch pawn moves near his king|Each one can open a diagonal|one
+T count the f7 guards|Two attackers against the king alone win|queen
+T open the diagonal with a sacrifice|Remove the pawn that shuts it|sac
+T check your own f2|The same mate hits you|black
+F do not play it as an opening|A good reply leaves your queen a target|long
+F one free square breaks it|Count before the sacrifice|check
+Q Weakest square at the start?|f7 and f2|a1|d4|h3
+Q What helps the queen?|His own blocking pieces|His open board|Your own king|Nothing
+Q Against a strong player?|Do not rely on it|Always play it|It never fails|Push more pawns
+
+=== M55|U075|Sacrifice on h7 (Greco)|cc_greco|h-file
+L Who guards h7 or h2?
+L Can your queen or rook reach the h-file?
+L Does your bishop cover the square next to the corner?
+C Bishop holds the diagonal, heavy piece mates on the h-file|The bishop takes g8;His g-pawn stays as a wall;Queen or rook checks along the h-file|one
+C The sacrifice on h7|A bishop or rook takes there to open the king;Then the queen follows|h7
+T look at h7 first|Find its guard and remove it|check
+T find your bishop diagonal|It must see the escape square|bishop
+T bring the second piece fast|A rook lift or queen swing|long
+T mirror on h2|Black has the same attack|black
+F a second guard kills it|Count every defender before the gift|mid
+F he can step out|If g7 or f8 is free the attack fails|quiet
+Q The bishop's job?|Take the escape square|Give mate|Block your queen|Guard your king
+Q The mate comes on?|The h-file|The a1 square|The centre|d5
+Q Before sacrificing?|Count the defenders|Count pawns|Offer a draw|Trade queens
+
+=== M56|U076|Hook Mate|hookMate|hook
+L Can your rook check right beside his king?
+L Does your knight guard the rook?
+L Does a pawn or piece guard your knight?
+C A chain of three|The pawn guards the knight;The knight guards the rook;The rook checks beside the king|one
+C His piece makes the wall|His own pawn or rook blocks a square for you|mid
+T count the links|If three of the pieces are in place mate is near|one
+T find the knight square|It must cover a flight square and be defended|knight
+T pull him onto the hook square|A sacrifice or discovered check drags him|sac
+T use your king as guard in endings|It can hold the knight|black
+F a broken link ends it|An undefended knight is just lost|long
+F his bishop or queen at the tip|It takes your rook|check
+Q Who gives mate?|The rook|The knight|The pawn|The bishop
+Q Who guards the rook?|The knight|Nobody|His pawn|The queen only
+Q Who guards the knight?|A pawn or piece|Nothing needed|His king|The rook
+
+=== M57|U077|Kill Box Mate|killBoxMate|box
+L Draw the small box round his king.
+L Where does the rook check?
+L Can the queen guard the rook from the corner of the box?
+C Queen guards, rook mates|The rook checks beside the king;The queen protects it and covers the other squares|one
+C Build the box|Drive him into it with checks|long
+T queen a diagonal step away from the rook|That covers the most squares|queen
+T rook to the edge of the box|One check is enough|one
+T force him to the edge|Fewer squares means an easier box|check
+T look for it as Black|The same box appears on the first rank|black
+F the rook must be guarded|Otherwise the king takes it|one
+F count the far square|One open corner lets him out|mid
+Q Who gives mate?|The rook|The queen|A knight|A pawn
+Q The queen's role?|Guard the rook and squares|Block|Trade|Stay home
+Q The shape is?|A small box round the king|A long diagonal|A pawn chain|A fork
+
+=== M58|U078|Legal's Mate|cc_legal|minor pieces
+L Is your knight pinned to your queen by his bishop?
+L Does the knight move create a mate if he takes the queen?
+L Can your bishop check on f7?
+C Three minor pieces mate|A bishop checks on f7;A knight mates on d5;The queen was the bait|mid
+C The pin is only relative|The pinned knight may still move;Calculate what happens if he takes the queen|sac
+T look at e5 and f7|These two squares make the trap|mid
+T count every square round e7|Each of your pieces must cover one|mid
+T if he declines|You usually keep an extra pawn|long
+T watch for it against you|Do not grab a queen without looking|black
+F one flight square refutes it|Then the queen is simply gone|check
+F can his queen take with check|Then the trap fails|cap
+Q The knight's pin is?|Relative|Absolute|Not a pin|A skewer
+Q Which pieces mate?|Two knights and a bishop|Queen and rook|Pawns|Rooks
+Q Before moving the knight?|Count his squares|Just move it|Castle|Offer draw
+
+=== M59|U079|Lolli's Mate|cc_lolli|queen pawn
+L Is your pawn on f6 or the matching square?
+L Can your queen reach g7?
+L Are his own pieces filling the other squares?
+C Queen on g7 with a pawn behind|The pawn guards the queen;She checks right beside the king|one
+C Keep the pawn lurking|Do not push it too early;It mates later|quiet
+T find the square beside the king|Then ask which pawn can guard it|one
+T get the queen to h6 first|From there she drops onto g7|queen
+T clear the square by sacrifice|Remove the piece guarding g7|sac
+T mirror it on g2|Black's f3 pawn does the same|black
+F the pawn must be safe|If he can take it first there is no mate|long
+F guard count on g7|A second defender stops it|check
+Q The queen mates on?|g7|a7|d4|h5 only
+Q Her guard is?|A pawn on f6|Her king|A rook on a1|Nothing
+Q The f-pawn should be?|Kept until it helps|Traded early|Ignored|Given away
+
+=== M60|U080|Max Lange Mate (Queen and Bishop)|cc_maxlange|queen bishop
+L Can your bishop guard a square beside his king?
+L Can your queen land there with check?
+L Which of his pieces still defends it?
+C Queen mates, bishop supports|The bishop guards the queen and takes a square;The queen mates on the edge|one
+C Deflect his queen first|A check pulls the defender away|long
+T bishop on the long diagonal|It reaches the corner from far|bishop
+T find the queen's safe square|Nothing of his may take her|one
+T open with a sacrifice|Remove the pawn in front|sac
+T count checks in order|Each check must keep the king close|check
+F his queen guarding the square|She takes yours;Deflect first|cap
+F see it as Black|The same pair attacks your king|black
+Q The queen is supported by?|The bishop|Nothing|A far rook only|His pawn
+Q First step?|Deflect the defender|Trade queens|Retreat|Push a2
+Q Where is the mate?|Beside the king near the edge|Centre only|Your half|On a4
+
+=== M61|U081|Mayet's Mate (Rook and Bishop)|cc_mayet|rook bishop
+L Can your rook reach the h-file or the back rank?
+L Does your bishop guard the rook's square?
+L Which queen sacrifice pulls his defender away?
+C The supported rook|The rook checks beside the king;A distant bishop guards it;His pawns wall him in|one
+C The bishop breaks the pawns|It hits the pawn or queen and opens the file|sac
+T name the square beside the king|That is where the rook lands|one
+T bring the rook to the file|Look for the lift|rook
+T double the rooks if defended|Two beat one defender|long
+T mirror it|The same on the a-file|black
+F the guard must really be gone|Count defenders of the square|mid
+F he may make luft with a pawn|Check that move first|check
+Q Who checks?|The rook|The bishop|The queen|A pawn
+Q Who guards the rook?|The bishop|The rook itself|Nobody|His king
+Q His pawns?|Wall him in|Save him|Attack|Promote
+
+=== M62|U082|Morphy's Mate|morphysMate|rook bishop
+L Is a rook holding the file beside his king?
+L Can your bishop check on the diagonal into the corner?
+L Is the corner-side square filled by his pawn?
+C The bishop mates, the rook guards|The rook takes the squares beside the king;His h-pawn blocks him;The bishop checks on the long diagonal|one
+C The rook forces him into the corner|A rook check or sacrifice comes first|sac
+T find the guard file|Which file must the rook hold?|mid
+T clear the diagonal early|The blocking pawn is the first target|cap
+T count the blocked square|Without his pawn you need a piece there|one
+T do not mix it with the opera mate|Here the bishop checks, there the rook checks|black
+F a free corner square|Then he walks out and the sacrifice is wasted|long
+F the bishop must be safe|If it can be taken it fails|check
+Q Who gives the final check?|The bishop|The rook|The queen|A pawn
+Q The rook's job?|Take the escape squares|Check|Block the bishop|Stay home
+Q What blocks the king?|His own pawn|Your king|A knight of yours only|Nothing
+
+=== M63|U083|Opera Mate|operaMate|rook bishop
+L Is his king stuck on the back rank?
+L Can your bishop guard the square next to it?
+L Which sacrifice opens the rank for your rook?
+C The rook checks, the bishop guards|The rook lands on the eighth rank;The bishop protects it and takes a square;His pieces block the rest|one
+C The sacrifice clears the line|A queen or piece removes the last defender|sac
+T find the rook square|Then put the bishop on its line|mid
+T bishop from g5 is typical|It reaches d8 from far|bishop
+T count his back-rank escapes|Each must be covered or filled|one
+T see it for Black|The first rank is just as weak|black
+F an unguarded rook is lost|Check the diagonal first|check
+F one pawn move gives luft|Strike before he gets it|long
+Q Who checks?|The rook|The bishop|A knight|A pawn
+Q The bishop's job?|Guard the rook|Give the check|Trade|Block
+Q Where is the king?|On the back rank|In the centre of the board|On h4|On b5
+
+=== M64|U084|Pillsbury's Mate|pillsburysMate|rook bishop
+L Is his g-pawn gone and the file open?
+L Can your bishop guard the two corner squares?
+L Can your rook reach the open file with check?
+C Two pieces, two jobs|The bishop guards the escape squares;The rook checks on the open file|one
+C Open the file by sacrifice|Remove the pawn or the guard on g7|sac
+T the bishop square is the pattern|From f6 or its mirror it holds g7 and h8|bishop
+T rook to the first rank|It swings to the open file|rook
+T take every blocker|He can only throw pieces in the way|long
+T check checks on his queen too|Pull her away with a threat|mid
+F a free flight square|Then the checks run out|check
+F do not move the rook before the file is open|It gets taken|black
+Q The rook does what?|Checks on the open file|Guards the bishop only|Waits|Trades
+Q The bishop does what?|Guards the escape squares|Leaves|Takes pawns|Nothing
+Q Needed first?|The g-pawn gone|Queens off|Opposite castling|A passed pawn
+
+=== M65|U085|Railroad (Ladder) Mate|cc_ladder|heavy pieces
+L Are your queen and rook on two neighbouring lines?
+L Is his king between them with no defender near?
+L Which check starts from the side he cannot cross?
+C Two tracks|One heavy piece cuts a line, the other checks on the next;He is pushed to the edge and mated|one
+C The march|Checks alternate, each taking one rank|long
+T find the line he cannot cross|Start checking from the other side|rook
+T keep the guard on the second track|The mating piece must not be takeable|queen
+T take a blocker with mate|A pawn on the track is often a gift|cap
+T works sideways too|Files and ranks are both tracks|black
+F off the edge needs a third piece|Otherwise he steps out|mid
+F count his blocks|A block with check stops the march|check
+Q How many heavy pieces?|Two|One|Three|None
+Q Where does it end?|On the edge|In the centre|On d4|Anywhere
+Q The other line piece?|Cuts off the king's retreat|Rests|Blocks yours|Trades
+
+=== M66|U086|Reti's Mate|cc_reti|double check
+L Can a queen sacrifice pull his king onto a line?
+L Is your rook behind your bishop?
+L Does the bishop move give double check?
+C Double check with bishop and rook|The bishop moves and both pieces check;Only the king may move and it cannot|dcheck
+C The queen sacrifice first|It draws the king to the mating square|sac
+T keep the rook behind the bishop|That is the loaded line|mid
+T look for double check|It cannot be blocked or captured away|dcheck
+T count the squares after the lure|All must be covered|any
+T watch for it as Black|The same line works downward|black
+F if he can refuse the lure|The queen is just given|cap
+F one square left and he lives|Count before the sacrifice|quiet
+Q A double check can be met by?|Only a king move|A block|A capture|Castling
+Q Which pieces check?|Bishop and rook|Two knights|Two pawns|Kings
+Q The first move is often?|A queen sacrifice|A pawn push on a2|Castling|A trade
+
+=== M67|U087|Swallow's Tail (Gridiron) Mate|swallowstailMate|queen
+L Do his pieces fill the two diagonal squares behind the king?
+L Can your queen check straight in front of him?
+L Is the queen protected?
+C Two walls and one check|His own pieces make the two tail squares;The queen stands next to him and covers the rest|one
+C The queen needs a guard|A pawn, rook or bishop behind her|mid
+T look behind the king|The two diagonal squares away from your queen|one
+T build a wall|Force a piece onto a tail square|sac
+T push him to the edge of his own pieces|Checks bring the king there|long
+T mirror it|Sideways and for Black|black
+F one tail square free|He escapes through it|check
+F the queen must not be takeable|Count attackers|one
+Q The queen stands?|Straight next to the king|A knight's move away|Far on the rim|Behind it
+Q The tail squares?|Hold his own pieces|Are empty|Hold your rooks|Do not matter
+Q What guards the queen?|Any piece of yours|Nothing|His rook|Her own power
+
+=== M68|U088|Triangle Mate|triangleMate|queen rook
+L Are your queen and rook on one line with a gap?
+L Which square is a knight's move from them and filled by his piece?
+L Which check puts him on the third corner?
+C Queen and rook make a triangle|Rook and queen share a file or rank;His king is the third point;One square must be closed by his own piece|one
+C The order|Close the square, bring the rook, queen last|long
+T find the closed square first|If it is free your pieces must cover it|mid
+T rook check drives him|It decides which corner he takes|rook
+T queen last|She mates and guards at once|queen
+T use it in endings|Queen and rook against a king is this shape|black
+F one uncovered square|He walks through it|check
+F different lines, no triangle|Check the shape before the last move|quiet
+Q The two helpers are?|Queen and rook|Two bishops|Two knights|Pawns
+Q The fourth element?|A square his own piece fills|A passed pawn|Castling|A pin of yours
+Q Which piece arrives last?|The queen|The king|A pawn|The bishop
+
+=== M69|U089|Vukovic Mate|vukovicMate|rook knight
+L Can his king, your rook and your knight stand on one line?
+L Is there a guard for the rook?
+L Does the knight cover the side squares?
+C Rook and knight in a line|The rook checks next to the king;The knight takes the squares the rook cannot;A third unit guards the rook|one
+C Drive him first, rook last|King to the edge, knight in place, then the rook|long
+T find the knight square|One square beyond the rook along the line|knight
+T name the helper early|King, pawn or bishop must guard the rook|mid
+T sacrifice to pull him|A queen or knight given drags the king|sac
+T works on any edge|Also for Black on the first rank|black
+F no helper, no mate|The king takes the rook|check
+F do not play the rook early|He steps off the line|quiet
+Q The mating piece?|The rook|The knight|The pawn|The queen
+Q The knight's job?|Take the side squares|Check|Block the rook|Nothing
+Q The rook needs?|A guard|Nothing|His pawn|To be alone
+
+=== M70|U090|The Tricycle (Fitted) Mate|cc_fitted|queen
+L Are both side squares of his king filled by his pieces?
+L Which diagonal square faces him for your queen?
+L Which piece supports her there?
+C Seat and three wheels|Two squares are his own pieces;Your queen takes the third on a diagonal;A helper makes her safe|one
+C Force him onto the seat|A check or capture he cannot refuse|long
+T check the side squares first|If both are blocked look for this mate|one
+T queen on the front wheel|Imagine her there, then ask how to force it|queen
+T lure with a sacrifice|Material does not matter once the shape is there|sac
+T mirror it|Both flanks and both colours|black
+F his knight as a wheel|It can capture your queen|cap
+F no helper means only a check|The king takes her|mid
+Q The queen stands on?|A diagonal next to the king|The same rank far away|a1|Behind her rook
+Q The two wheels are?|His own pieces|Your pawns|Empty squares|Your rooks
+Q The helper does?|Protects the queen|Leaves|Trades|Nothing
+
+=== M71|U091|Staircase Mate|cc_stair|queen bishop
+L Are queen and bishop working the same colour complex?
+L Which squares a knight's move from the queen are open?
+L Which check drives him along the diagonal?
+C Walk him down the stairs|The queen checks beside a diagonal ladder;He steps rung by rung until no rung is left|long
+C The bishop is the escort|It holds what the queen cannot|one
+T check and follow|Stay close and check again|mid
+T clear the diagonal|A sacrifice lets queen and bishop connect|sac
+T fill the knight squares|His pieces there make the cage|one
+T see long diagonals|The mate may arrive from far|bishop
+F an open knight square|He steps off the stairs|check
+F the queen must be safe on every rung|Check each square|black
+Q The escort is usually?|A bishop|A pawn on a2|Your king only|A rook
+Q The method is?|A chase with checks|One quiet move|A trade|Castling
+Q The weak spot of the queen?|Squares a knight's move away|Straight lines|Diagonals|Adjacent squares
+
+=== M72|U092|Crossbow Mate|cc_crossbow|queen bishop
+L Can your queen stand a knight's move from his king?
+L Which square does she then miss?
+L Can your bishop close it?
+C Queen at a knight's distance|She controls four squares;The bishop takes the fifth with check|one
+C Herd him to the tip|A check forces him to the right square|long
+T count five escapes|Four by the queen, one for the bishop|one
+T use his pieces as net|A pawn or rook of his closes squares too|bishop
+T clear the base|A sacrifice lets the bishop arrive|sac
+T see it in the middle game|The same count appears in attacks|black
+F a free fifth square|No mate|check
+F the queen must not be takeable|Count captures first|mid
+Q The queen stands?|A knight's move from the king|Next to him|On his first rank only|Far behind your pawns
+Q The last square is closed by?|The bishop|A pawn on a2|Nobody|His king
+Q Before the first check?|Decide where he will run|Trade pieces|Castle|Offer draw
+
+=== M73|U093|Box and Coffin Mate|cc_coffin|queen rook
+L Are queen and rook linked by a diagonal inside a small box?
+L Where is the queen a knight's move from the mating square?
+L What closes the square outside the box?
+C Queen and rook in a box|They stand diagonally to each other;The rook mates, the queen covers three squares|one
+C The coffin in open board|Off the edge one outer square must be closed|mid
+T draw the three by three box|King, queen and rook inside it|queen
+T summon him with the queen|One check leaves only the mating square|long
+T push his rook onto the outer square|His piece closes the lid|sac
+T use it in races|It can be faster than his attack|black
+F same line leaves a hole|They must be on a diagonal|check
+F his bishop or queen on the outer square|It takes your rook|cap
+Q Which piece mates?|The rook|The queen|A knight|The king
+Q Queen and rook stand?|Diagonally connected|On one file|In opposite corners|Behind pawns
+Q Off the edge you need?|The outer square closed|Nothing more|Two more queens|A pawn move
+
+=== M74|U094|King and Rook Box Mate|cc_kingrook|king rook
+L Which line does your rook cut?
+L Can your king take the opposition?
+L Is he on the edge yet?
+C The king is a fighting piece|Your king takes squares, the rook checks;The mate is on the edge|one
+C Shrink the box|The rook cuts, the king approaches, repeat|long
+T opposition|Kings facing each other: then the rook check pushes him|one
+T keep the rook far|Out of the king's reach on its line|rook
+T waiting move|A silent rook step passes the turn|quiet
+T practise both colours|The technique is the same|black
+F do not stalemate him|Leave a move until the last check|mid
+F keep your king safe|Do not walk into checks|check
+Q Who helps the rook?|Your king|A bishop always|Nobody|His pawns
+Q Where is mate given?|On the edge|In the centre|On e4|Anywhere
+Q Kings facing each other is?|Opposition|A fork|A pin|A skewer
+
+=== M75|U095|Support Mate|cc_support|support
+L Name the empty square next to his king.
+L Which two of your pieces can use it?
+L Can a check bring the second one with tempo?
+C Two pieces on one square|One checks, the other guards it;The queen is the usual mating piece|one
+C The most common mate|Keep the queens on while attacking|mid
+T test every square beside the king|Each is a possible mating square|one
+T knight or bishop as guard|Minor pieces support from a distance|queen
+T pawn as guard|A pawn near the king is enough|one
+T check first|The check brings the guard closer|long
+F a pinned or takeable guard|Then the queen is lost|check
+F his king can take|Count the guards before going in|black
+Q A support mate needs?|Two pieces on one square|Three rooks|Only a king|A pawn ending
+Q Should you trade queens while attacking?|No|Yes|Always|It helps
+Q The queen's guard can be?|Any piece or pawn|Nothing|His piece|Only a rook
+
+=== M76|U096|X-ray Mate|cc_xray|x-ray
+L Which bishop looks at his corner from far?
+L Where would queen or rook mate with that support?
+L Which move opens the file?
+C Support from across the board|A distant bishop guards the mating square;The heavy piece mates there|one
+C Dream first|Imagine the piece on the square, then bring it|long
+T look along the diagonal behind pieces|A hidden line becomes real when a piece leaves|bishop
+T open the file with a sacrifice|The h-file is the usual road|sac
+T gain tempo with small threats|Each one brings a piece closer|check
+T mirror it|Both corners, both colours|black
+F a free step sideways|The x-ray gives nothing then|mid
+F the blocker must really leave|Check the line is clear|quiet
+Q What supports the mate?|A far bishop through the diagonal|A pawn on a2|Nothing|His king
+Q Plan first step?|Picture the mate and its square|Trade queens|Push a pawn|Retreat
+Q The x-ray becomes real when?|The line opens|You castle|He resigns|Never

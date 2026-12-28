@@ -1,0 +1,81 @@
+{
+  "id": "U151",
+  "secs": [
+    {"h": "Queen on the fifth: count the squares it covers", "pts": [
+      {"n": 1, "x": "In one game at move 20, White chose 20.Qf5 (queen on the fifth rank, in front of his pawn pair) over 20.Nxd5 or 20.e4 (taking material or space at once).", "sub": [
+        "Criterion: count what the queen covers from the fifth rank.",
+        "From f5 it saw f7 behind his king, d5 along the rank in front of his pawn, and h7 through the g6 knight, on the file where his g-pawn had moved. Before the move it covered neither f7 nor h7.",
+        "None of his pieces could drive it away without making a square.",
+        "When his king has castled short and his f-pawn is on f7, count the squares your queen reaches from f5 before you think of a capture."
+      ]},
+      {"n": 2, "x": "The pawn that must defend is the pawn that moves.", "sub": [
+        "20...h6 answered the threat to g6, but took g6 away from Black's own knight, his only piece covering f8 and e7.",
+        "Look for the pawn move his defence forces. When he must play h6 or g6 against a queen on the fifth, count the squares that pawn gives up."
+      ]},
+      {"n": 3, "x": "The x-ray is a count, not a threat.", "sub": [
+        "The queen on f5, the bishop on f3 and the knight on g5 all looked at f7. One defender on f7 cannot hold three pieces.",
+        "Add up the attackers on the pawn in front of his king: three on f7 against one defender is a sacrifice you can price.",
+        "With a bishop on f3 and a knight on g5, the pawn on d5 had two more attackers than defenders. Count both pawns of the pair, not one."
+      ]},
+      {"n": 4, "x": "A piece for two pawns is right when the defender goes.", "sub": [
+        "21.Nxf7 Kxf7 22.Nxd5 took the d5 pawn, and the queen on f5 covered the squares the king had left: 37 points against 36 before the second capture, 34 against 35 after it.",
+        "The bishop pair is the reason: 23.Nxf6 g6 24.Qf4 Ne6 25.Bxc6 Qxc6 26.Qe4 put White's queen on the fourth rank, with the bishop on f6 defending nothing.",
+        "The count at the end: 26...Bxf6 27.Qxc6 took the queen, and Black resigned. White had a queen on c6 and a rook on d1; Black had nothing to take on c6 or block the d-file."
+      ]},
+      {"n": 5, "x": "Limit: the queen on the fifth is a target if his pieces can attack it.", "sub": [
+        "If he has a bishop that reaches f5, or a knight that reaches d6 and e7, the queen must move again and you wasted a tempo.",
+        "Count the pieces that can attack the square before you go there."
+      ]}
+    ]},
+    {"h": "Qh3 against ...f5, or castle", "pts": [
+      {"n": 6, "x": "In one game at move 9, after 8...Nfd7, White chose between 9.Qh3 (aiming at h7 and the h-file) and 9.O-O (routine castling).", "sub": [
+        "Criterion: how safe is Black's kingside?",
+        "Play 9.Qh3 when ...f5 has weakened g6 and ...g6 has not been played. It eyes h7 and prepares Rg1.",
+        "...f5 (at move 9 or earlier) leaves g6 and h5 soft, and the h-file becomes a target.",
+        "Castle with 9.O-O when Black's king is solid or ...g6 is already on the board. Castling spends a tempo on king safety and lets Black consolidate."
+      ]},
+      {"n": 7, "x": "How the attack went:", "sub": [
+        "The king stays central: 14.Ke2. The Stonewall pawns d4, e3, f4 and the c3-d3 chain cover e2, so castling is not needed.",
+        "g4 opens the file: 18.g4, then 19.Nxe5 and 20.Nxg4, opens the h-file. Black's ...fxg4 and ...g6 only widen the breach.",
+        "The rook lift decides: 12.Rg1 and 21.Rxg4, with the queen on h4 and h6, turn the open file into a mating attack."
+      ]},
+      {"n": 8, "x": "Use it, and the limit:", "sub": [
+        "Play 9.Qh3 when Black has castled and played ...Bd6 but not ...g6, and you intend 18.g4 and 21.Rxg4.",
+        "After 12.Rg1, aim for 14.Ke2, 15.Qh4 and 18.g4.",
+        "If Black has played ...g6 before move 9, decline: h7 has cover, the h-file stays closed, and Qh3 wastes a tempo. Castle first and build the centre.",
+        "Castle with 9.O-O when Black keeps ...g6 in reserve."
+      ]}
+    ]},
+    {"h": "Keep the queen on the kingside to defend f7", "pts": [
+      {"n": 9, "x": "In one game at move 19, after 18...Bxb4, Black played 19...Qd8, centralizing the queen but taking it off the kingside.", "sub": [
+        "Criterion: the defence of f7. With White's knight on e5 and f7 weak, keep the queen on the kingside (19...Qe8 or 19...Qc8).",
+        "19...Qd8 takes the queen off the e-file. White's 20.Ng5 and 21.Ng4 hit f7 and h7 at once.",
+        "With the knight on e5, 19...Qd8 gives White time for Ng5 without losing the e5 outpost.",
+        "The attack is forced: 19...Qd8 20.Ng5 Ba8 21.Ng4 Ng6 22.Bxf6 gxf6 23.Nh6+ Kg7, and 24.Nxf7 rips open the kingside.",
+        "Black's counterplay (...b4 and ...Bxb4) is too slow; the queen must stay to defend f7."
+      ]},
+      {"n": 10, "x": "The right choice:", "sub": [
+        "19...Qe8 keeps the defence: the queen can meet 22.Bxf6 and 23.Nh6+. 19...Qc8 also keeps the queenside link.",
+        "Play 19...Qd8 only if Black can meet 20.Ng5 with ...Ba8 and ...Ng6 and still hold f7.",
+        "After 19...Qe8, White should improve with 20.Nc4 (or 20.f5), not launch 20.Ng5.",
+        "If Black has ...g6 in reserve, 19...Qd8 is safer. It is playable when Black has already played ...g6 and ...Qe8 is not needed: then the queen can centralize without exposing f7."
+      ]}
+    ]}
+  ],
+  "cover": {
+    "U151.p1": [["move 20: 20.Qf5 vs 20.Nxd5 / 20.e4", 1], ["criterion: count queen squares from fifth: f7, d5, h7; none can drive it without making a square", 1], ["from f5 sees f7, d5, h7 through Ng6; before neither f7 nor h7", 1], ["use: king castled short, f-pawn f7, count squares from f5 before capture", 1]],
+    "U151.p2": [["pawn that must defend moves: 20...h6 took g6 from own knight covering f8 e7", 2], ["use: look for forced pawn move, h6/g6, count squares given up", 2]],
+    "U151.p3": [["x-ray is a count: Qf5 Bf3 Ng5 on f7; one defender cannot hold three", 3], ["total attackers; three vs one sac priced", 3], ["d5 two more attackers; count both pawns of the pair", 3]],
+    "U151.p4": [["piece for two pawns when defender goes: 21.Nxf7 Kxf7 22.Nxd5; 37 v 36, 34 v 35", 4], ["bishop pair reason: 23.Nxf6 g6 24.Qf4 Ne6 25.Bxc6 Qxc6 26.Qe4, Bf6 defends nothing; 27.Qxc6 took queen", 4], ["end count: 26...Bxf6 27.Qxc6 resigned; queen c6, rook d1, nothing takes c6 or blocks d-file", 4]],
+    "U151.p5": [["queen on fifth target if attackable", 5], ["bishop reaching f5 or knight d6/e7: move again, tempo wasted", 5], ["count attackers of square before occupying", 5]],
+    "U151.p6": [["move 9 after 8...Nfd7: 9.Qh3 vs 9.O-O", 6], ["criterion kingside safety: Qh3 when ...f5 weakened g6 and no ...g6; castle when solid or ...g6 played", 6], ["Qh3 targets h7, prepares Rg1; O-O tempo, lets Black consolidate", 6], ["...f5 weakens g6 and h5; h-file target", 6], ["Sultan Khan-Mattison source name", "ref"]],
+    "U151.p7": [["king central 14.Ke2; Stonewall d4 e3 f4 and c3-d3 cover e2", 7], ["18.g4 19.Nxe5 20.Nxg4 opens h-file; ...fxg4 ...g6 widen", 7], ["12.Rg1 21.Rxg4 queen h4 h6 mating attack", 7]],
+    "U151.p8": [["...g6 played: decline, h7 covered, Qh3 wastes tempo; castle, build centre", 8], ["castle 9.O-O when ...g6 in reserve", 8]],
+    "U151.p9": [["9.Qh3 when castled, ...Bd6, no ...g6, intend 18.g4 21.Rxg4", 8], ["after 12.Rg1 aim 14.Ke2 15.Qh4 18.g4", 8]],
+    "U151.p10": [["limit: ...g6 before move 9: h7 covered, h-file closed, Qh3 tempo; castle first", 8]],
+    "U151.p11": [["move 19 after 18...Bxb4: 19...Qd8 centralizing, off kingside", 9], ["criterion f7: keep queen (19...Qe8/19...Qc8) with Ne5 and f7 weak", 9], ["19...Qd8 only if 20.Ng5 met by ...Ba8 ...Ng6 holding f7", 10], ["Qd8 leaves e-file; 20.Ng5 21.Ng4 hit f7 h7", 9], ["knight e5 ready: Ng5 without losing outpost", 9], ["Capablanca-Illa source name", "ref"]],
+    "U151.p12": [["19...Qe8 meets 22.Bxf6 and 23.Nh6+; 19...Qc8 queenside link", 10], ["forced attack line to 24.Nxf7", 9], ["...b4 ...Bxb4 too slow; queen must defend f7", 9]],
+    "U151.p13": [["after 19...Qe8 White improves 20.Nc4 or 20.f5, not Ng5", 10], ["use: 19...Qe8/Qc8 with Ne5 and weak f7; Qd8 only if Ng5 met by ...Ba8 ...Ng6", [9, 10]]],
+    "U151.p14": [["...g6 in reserve: 19...Qd8 safer", 10], ["limit: Qd8 playable after ...g6 when ...Qe8 not needed; centralize without exposing f7", 10]]
+  }
+}
