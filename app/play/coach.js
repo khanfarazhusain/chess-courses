@@ -214,7 +214,24 @@
     if (!t || t.lost < 80) return '';
     const text = t.lost > 5000 ? 'allows or misses mate' : `loses about ${(t.lost / 100).toFixed(1)}`;
     const back = ctx.source === 'engine' ? '<button class="btn ghost" data-pa="undo">↶ Take back</button>' : '';
-    return `<div class="cverdict bad"><span>⚠ ${esc(sanAt(verdict.p, ctx.moves[verdict.p]))} ${text}. Better: ${esc(t.adam.san)}</span>${back}</div>`;
+    return `<div class="cverdict bad"><span>⚠ ${esc(sanAt(verdict.p, ctx.moves[verdict.p]))} ${text}. Better: ${esc(t.adam.san)}</span>${back}</div>${missedHTML(ctx.fens[verdict.p], t.adam.san)}`;
+  }
+  /* Burger Technique (burger/scan.js): the same three steps for every coach. Count, targets of both sides, what the coach's move does to them */
+  const FIVE = ['👍 Loose', '☝️ Lines', '🛡️ Guards', '💍 King', '🤙 Squares'];
+  function burgerHTML() {
+    const B = window.BurgerScan, fen = ctx.fens[ply]; if (!B || !fen) return '';
+    const s = B.scan(fen), d = s.mat.diff, rows = L => L.filter(x => (!x.pawn || x.k === 'free' || x.k === 'short' || x.k === 'queen')).slice(0, 7).map(x => `<div class="crow"><i>•</i><span><b>${FIVE[x.f]}.</b> ${esc(x.t)}</span></div>`).join('') || '<p class="muted">Nothing to mark.</p>';
+    const u = data && data.r && data.r.bestmove, does = u ? B.does(fen, u).filter(x => x.k !== 'push' || (s.me === 'w' ? +u[3] >= 6 : +u[3] <= 3)).slice(0, 4) : [];
+    const early = fen.split(' ')[0].replace(/[^a-z]/gi, '').length >= 30, real = x => !early || (x.f !== 3 && !(x.k === 'loose' && /^[ah][18]$/.test(x.sq)));      // corner rooks and an uncastled king are no news in the opening
+    return `<h4 class="ch4">1 Count</h4><p>${d ? `You are ${Math.abs(d)} ${d > 0 ? 'ahead' : 'behind'}.` : 'Material is level.'} ${d <= -2 ? 'You need a real gain, mate or a draw by checks.' : d >= 2 ? 'Take the safe way. Fair trades help you.' : ''}</p>
+      <h4 class="ch4">2 His targets</h4>${rows(s.his.filter(real))}<h4 class="ch4">2 Turned round: your weak points</h4>${rows(s.own.filter(x => real(x) && (x.f === 0 || x.f === 3 || x.k === 'pin')))}
+      <h4 class="ch4">Threat score ${s.score[0]}–${s.score[1]}</h4><p class="small">You could win ${s.score[0]}, he could win ${s.score[1]}, counted by attackers and defenders.</p>
+      ${does.length ? `<h4 class="ch4">3 What ${esc(data.r.san)} does</h4>${does.map(x => `<div class="crow"><i>•</i><span>${esc(x.t)}</span></div>`).join('')}` : ''}<p class="small"><a href="#learn/burger">Learn the Burger Technique</a></p>`;
+  }
+  /* the target behind the better move, after a mistake */
+  function missedHTML(fen, san) {
+    const B = window.BurgerScan; if (!B) return ''; const m = new Chess(fen).move(san); if (!m) return '';
+    const x = B.does(fen, m.from + m.to + (m.promotion || '')).find(y => !['quiet', 'cage', 'push'].includes(y.k)); return x ? `<p class="small">🍔 <b>The target you missed:</b> ${esc(x.t)}</p>` : '';
   }
   const TAB = { 1: 'His move', 2: 'Threats', 3: 'Ideas', 4: 'Reply', 5: 'Best' };
   function body() {
@@ -241,7 +258,7 @@
     return `<label class="pval-open copen"><span><b>Coach's opening</b></span><select class="popen" data-copen><option value="">Coach decides</option>${group('O', 'Openings')}${group('S', 'Systems')}${group('G', 'Gambits')}</select></label>`;
   }
   /* the card, smallest first: the coach's move on top, then the explanation and the settings as closed drop downs */
-  const open = { why: false, set: false, you: false };
+  const open = { why: false, set: false, you: false, burger: false };
   const myMove = () => ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
   function moveHTML() {
     if (!myMove()) return '';
@@ -269,9 +286,10 @@
       ${window.Coach.controls ? window.Coach.controls() : ''}
       ${you ? drop('you', '🆚 Your move and FHK’s move', you) : ''}
       ${why || broke.length ? drop('why', '📖 Explanation', (broke.length ? `<h4 class="ch4 no">Your move broke</h4>${broke.map(ruleHTML).join('')}` : '') + why) : ''}
+      ${can && myMove() && window.BurgerScan ? drop('burger', '🍔 Burger: count, targets, move', open.burger ? burgerHTML() : '') : ''}
       ${drop('set', '⚙ Coach settings', settings)}`;
   }
-  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.cdrop; if (k) open[k] = e.target.open; }, true);
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.cdrop; if (k) { const was = open[k]; open[k] = e.target.open; if (k === 'burger' && open[k] && !was) render(); } }, true);
   const html = () => (on() && ctx ? `<section class="card coach" id="coach">${inner()}</section>` : '');
 
   /* ---------- marks on the game board (one board only) ---------- */
