@@ -11,7 +11,7 @@ opposite 8/5k2/8/3bP3/5K2/2B5/8/8 w - - 0 1
 opposite2 8/8/4k3/3b4/3PP3/3K4/1B6/8 b - - 0 1
 opposite3 8/3k4/3P4/4P3/3K4/2b5/8/5B2 w - - 0 1
 wrongbishop 7k/8/8/6KP/8/3B4/8/8 w - - 0 1
-rightbishop 7k/8/8/6KP/8/2B5/8/8 w - - 0 1
+rightbishop 7k/8/8/6KP/8/8/3B4/8 w - - 0 1
 lucena 3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 0 1
 philidor 4k3/7R/r7/3KP3/8/8/8/8 w - - 0 1
 keysquare 4k3/8/4K3/4P3/8/8/8/8 w - - 0 1
@@ -21,7 +21,7 @@ opposition3 8/4k3/8/4K3/4P3/8/8/8 w - - 0 1
 square 8/8/8/P6k/8/8/8/K7 w - - 0 1
 square2 8/8/8/P6k/8/8/8/K7 b - - 0 1
 square3 8/8/8/P4k2/8/8/8/K7 b - - 0 1
-queenpawn 6K1/8/8/8/3Q4/8/2pk4/8 w - - 0 1
+queenpawn 6K1/8/8/4Q3/8/8/2pk4/8 w - - 0 1
 queenpawn2 K7/8/8/8/1Q6/8/3pk3/8 w - - 0 1
 twopassed 6k1/8/2PP4/8/8/8/5K2/2r5 w - - 0 1
 rookbehind r7/5pkp/P5p1/8/8/6P1/5P1P/R5K1 w - - 0 1
