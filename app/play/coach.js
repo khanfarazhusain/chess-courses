@@ -6,12 +6,13 @@
  * allowed() below; think() and explain() are the only calls to the engine and both check it. */
 (function () {
   const KEY = 'chesscourse.coach.v1';
-  const COACHES = { adam2: 'Adam 2.0', adam4: 'Adam 4.0' };
+  const COACHES = { adam2: 'Adam 2.0', adam4: 'Adam 4.0', fhk: 'FHK' };
+  const isF = () => S.eng === 'fhk';                          // FHK has its own card (fhk-view.js)
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
-  const syncLevel = () => { S.level = Engines[S.eng === 'adam4' ? 'adam4' : 'adam2'].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
+  const syncLevel = () => { S.level = Engines[S.eng].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
   if (!METHODS[S.method]) S.method = 'course';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full */ } };
@@ -38,7 +39,7 @@
   const memo = new Map();                                      // finished answers, so a position is never calculated twice
   function reset() {
     token++; step = 0; data = null; picks = []; marking = false; from = null;
-    if (busy) { busy = false; Engines.stop('adam2coach'); }     // the position has changed: drop the old calculation at once
+    if (busy) { busy = false; Engines.stop('adam2coach'); Engines.stop('fhkcoach'); }     // the position has changed: drop the old calculation at once
   }
 
   /* ---------- the engine, always behind allowed() ---------- */
@@ -50,7 +51,7 @@
     let t;
     try {
       return await Promise.race([Engines.bestMove(S.eng, fen, o), new Promise((_, no) => { t = setTimeout(() => no(new Error('no answer in time')), ms); })]);
-    } catch (e) { if (my === token) Engines.stop('adam2coach'); throw e; }
+    } catch (e) { if (my === token) Engines.stop(isF() ? 'fhkcoach' : 'adam2coach'); throw e; }
     finally { clearTimeout(t); }
   }
   /* The coach's move must always arrive (yellow and green arrows): the chosen setting first, then simpler and simpler ones. */
@@ -85,7 +86,8 @@
       data = { r, reply: undefined, changed, first }; render();          // show the move at once; his best reply follows
       let reply = null;
       const c = new Chess(fen), u = r.bestmove;
-      if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
+      if (r.coach) reply = r.reply;                            // FHK's answer already has it
+      else if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
         try {
           const q = await ask(my, c.fen(), { lane: 'coach', level: S.level, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) }, 60000);
           reply = { uci: q.bestmove, san: q.san };
@@ -204,6 +206,7 @@
     if (verdict.wait) return `<span class="cchip">${san} …</span>`;
     const t = judged();
     if (!t || t.lost >= 80) return '';
+    if (isF()) return t.lost >= 15 ? `<span class="cchip warn" title="FHK plays ${esc(t.adam.san)}">${san} −${(t.lost / 100).toFixed(2)}</span>` : `<span class="cchip ok">${san} ✓ good</span>`;
     return brokeRules().length ? `<span class="cchip warn" title="Playable, but a course rule was broken">${san} ⚠ rule</span>` : `<span class="cchip ok" title="Good move">${san} ✓ good</span>`;
   }
   function verdictHTML() {
@@ -216,6 +219,7 @@
   const TAB = { 1: 'His move', 2: 'Threats', 3: 'Ideas', 4: 'Reply', 5: 'Best' };
   function body() {
     const list = steps(); if (step >= list.length) step = list.length - 1;
+    if (isF()) return !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `${FHKView.card(data.r)}${canShowCalc() ? '<button class="btn ghost" data-coach="calc">▶ Show the calculation</button><p class="small" id="calcout"></p>' : ''}`;
     const quick = speed() === 'quick';                        // quick: no questions to step through, the move is shown at once
     const s = quick ? list[list.length - 1] : list[step];
     const ans = !data || data.wait ? '<p class="muted">The coach is thinking…</p>' : data.error ? `<p class="perr">The coach could not think: ${esc(data.error)}</p>` : `<div class="cans">${data.quick ? `<p class="muted">⚡ Quick answer (yellow arrow). Checking deeper…</p>` : data.changed ? `<p class="perr">Deeper look: <b>${esc(data.r.san)}</b> is better than ${esc(data.changed)}.</p>` : ''}${quick ? answer(5) + answer(2) + courseHTML(5) : answer(s.id) + courseHTML(s.id)}</div>`;
@@ -230,14 +234,14 @@
   }
   const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => isF() ? '<p class="muted small">FHK always coaches at its highest level (3 seconds for the main search).</p>' : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
     return `<label class="pval-open copen"><span><b>Coach's opening</b></span><select class="popen" data-copen><option value="">Coach decides</option>${group('O', 'Openings')}${group('S', 'Systems')}${group('G', 'Gambits')}</select></label>`;
   }
   /* the card, smallest first: the coach's move on top, then the explanation and the settings as closed drop downs */
-  const open = { why: false, set: false };
+  const open = { why: false, set: false, you: false };
   const myMove = () => ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
   function moveHTML() {
     if (!myMove()) return '';
@@ -257,12 +261,13 @@
   function inner() {
     const sp = speed(), can = allowed(ctx);
     const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}${ctx.force ? '' : '<button data-coach="off" aria-label="Turn the coach off">Coach off</button>'}</div>
-      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam4' ? '' : methodSeg()}${levelSeg()}</div>` + openingHTML() : ''}`;
-    const broke = can ? brokeRules() : [];
+      ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>` + (isF() ? '' : openingHTML()) : ''}`;
+    const broke = can && !isF() ? brokeRules() : [], you = can && isF() && judged() ? FHKView.verdict(sanAt(verdict.p, ctx.moves[verdict.p]), judged()) : '';
     const why = can && myMove() ? body() : '';
     return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
       ${can ? verdictHTML() : ''}
       ${window.Coach.controls ? window.Coach.controls() : ''}
+      ${you ? drop('you', '🆚 Your move and FHK’s move', you) : ''}
       ${why || broke.length ? drop('why', '📖 Explanation', (broke.length ? `<h4 class="ch4 no">Your move broke</h4>${broke.map(ruleHTML).join('')}` : '') + why) : ''}
       ${drop('set', '⚙ Coach settings', settings)}`;
   }
@@ -323,6 +328,7 @@
       if (s.id === 4 && data.reply) add(data.reply.uci, 'his');
     }
     } catch (e) { console.warn('coach marks', e); }
+    if (shown && data.r.coach && data.r.coach.threat && data.r.coach.threat.real) add(data.r.coach.threat.uci, 'warn');   // what he does if I do nothing
     picks.forEach(u => add(u, 'pick'));
     let g = '';
     sq.forEach(([q, k]) => { const [x, y] = xy(q); g += `<rect class="cs-${esc(k)}" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; });
@@ -396,7 +402,7 @@
   for (const t of ['pointerdown', 'pointerup', 'click']) window.addEventListener(t, intercept, true);
 
   const redraw = () => { if (ctx && ctx.redraw) return ctx.redraw(); if (window.Lichess && Lichess.active) Lichess.draw(); else if (window.Play) Play.redraw(); };
-  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<div class="cml">${methodSeg()}${levelSeg()}</div>${openingHTML()}` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl plt"><span><b>🧑‍🏫 Play with coach</b><small>On your move the coach goes through five questions and their answers. Against a person or a bot on Lichess it only explains after the game.</small></span><input type="checkbox" data-coachsw ${S.on ? 'checked' : ''}><i aria-hidden="true"></i></label>${S.on ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>${isF() ? '' : openingHTML()}` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-copen]')) {
       S.opening = e.target.value; save(); reset(); verdict = null;

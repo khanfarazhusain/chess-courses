@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v395';
+const C = 'chess-course-v401';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -8,7 +8,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'practice/practice.js', 'practice/rush.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json', 'practice/tactics.json', 'practice/examples/M78.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
   'study/study.js', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
-  'play/play.js', 'play/play.css', 'play/coach.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
+  'play/play.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
   'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire/index.json', 'learn/repertoire/O01.json',
   // Learn like Adam: the course, its positions, the 100 rules with their boards and the model games
@@ -16,6 +16,8 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',
   // Adam, the built-in rule-based engine and coach (no download)
   'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam4/adam-worker.js', 'engines/adam4/adam-method.js', 'engines/adam4/adam-method-wasm.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-search-wasm.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',
+  // FHK, the app's own engine with its neural network (no download; about 0.95 MB)
+  ...['fhk-engine.js', 'me-worker.js', 'me-engine.js', 'me-explain.js', 'me-rules.js', 'fhk-wasm.js', 'fhk-analyze.js', 'fhk-coach.js', 'fhk-ideas.js', 'fhk-more.js', 'fhk-openings.js', 'fhk-verified.js', 'fhk.wasm', 'fhk-net.bin'].map(f => 'engines/fhk/' + f),
   'board/board.js', 'board/board.css',
   // Puzzle Lab: its page, puzzles and saved results
   'puzzle-lab/', ...['tune', 'hidden', 'quiet', 'runs', 'before.tune', 'before.hidden', 'before.quiet', 'after.tune', 'after.hidden', 'after2.tune', 'after2.hidden', 'after2.quiet', 'after3.tune', 'after3.hidden', 'after3.quiet'].map(f => `puzzle-lab/${f}.json`),

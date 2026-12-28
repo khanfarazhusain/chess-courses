@@ -334,7 +334,7 @@ function labCard(phase) {
   labLoad();
   const ph = LABPH[phase];
   if (!ph) return `<section class="card"><div class="chead"><h2>🧪 Lichess puzzles</h2></div>
-    <p class="muted">900 puzzles for practice: open the Opening, Middlegame or Endgame tab above. Puzzle Lab shows Adam 2.0 solving them.</p>
+    <p class="muted">900 puzzles for practice: open the Opening, Middlegame or Endgame tab above. Puzzle Lab shows Adam 2.0 or FHK solving them.</p>
     <a class="btn main" href="puzzle-lab/">Open Puzzle Lab</a></section>`;
   if (!LAB) return '';
   const all = ownPuzzles().concat(LAB).filter(p => p.phase === ph), own = all.filter(p => p.own).length, done = all.filter(p => (PR.lab || {})[p.id]).length;
@@ -487,7 +487,7 @@ function labLink(cur) {
   if (!fen) return '';
   const sol = cur.t === 'pz' ? p.sol : e.mv ? [e.mv[0]] : e.kind === 'move' && e.ans && e.ans[0] ? [e.ans[0]] : [];
   const q = new URLSearchParams({ fen, sol: sol.join(' '), id: cur.t === 'pz' ? p.id : e.id });
-  return `<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="puzzle-lab/#${esc(q.toString())}">🧮 Solve with Adam 2.0</a><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
+  return `<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:10px" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=adam2">🧮 Solve with Adam 2.0</a><a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:6px" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=fhk">🚀 Solve with FHK</a><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
 }
 
 /* course example */

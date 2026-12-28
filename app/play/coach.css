@@ -78,3 +78,17 @@ details.crow{display:block}.crow summary{display:flex;gap:7px;align-items:flex-s
 .cml .cspeed:last-child{margin-left:auto}
 .cml .cspeed button{height:28px;min-width:28px;padding:0 8px;font-size:12.5px}
 .cml .small{margin-right:2px}
+
+/* FHK coach (fhk-view.js) */
+.flead{font-weight:700;margin:4px 0;font-size:14px}.fquiet{margin:4px 0;font-size:13px}
+.fcard .ch4{margin:8px 0 2px;font-size:12.5px}
+.fles{display:block;font-size:11.5px;margin-top:1px}
+.crow em.frule::after,.crow em.fpat::after{content:""}
+.crow em.frule{color:color-mix(in srgb,#1E7A45 var(--dk),#fff)}
+.crow.fpawn i{width:24px;font-size:11px}
+.fmore{margin-top:6px}.fmore>summary{cursor:pointer;font-weight:800;font-size:13px;line-height:28px}
+.fline{font-size:13px;margin:4px 0;overflow-wrap:anywhere}
+.fyou{margin:6px 0 0;font-size:13px}.fyou p{margin:0}.fyou.ok{color:color-mix(in srgb,#1E7A45 var(--dk),#fff);font-weight:700}
+.cpick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin:0 0 8px}
+.cpick select{flex:1;max-width:220px;min-height:32px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,var(--base));color:inherit;font:inherit;padding:2px 8px}
+.stripeng{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
