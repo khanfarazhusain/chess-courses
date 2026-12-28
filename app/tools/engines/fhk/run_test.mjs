@@ -18,12 +18,12 @@ if (part === 'play') {                                     // the real Play tab:
   try { await page.locator('[data-fold="why"]').waitFor({ timeout: 30000 }); } catch (e) {
     await page.screenshot({ path: out.replace('.json', '-failed.png') });
     console.log(await page.evaluate(() => ({ stats: Play.stats, saved: JSON.parse(localStorage.getItem('chesscourse.play.v1') || '{}').game, text: document.body.innerText.slice(0, 600) })), errors); throw e; }
-  await page.locator('[data-fold="why"] summary').click();
+  await page.locator('[data-fold="why"] summary').first().click();
   await page.locator('[data-fold="why"]').scrollIntoViewIfNeeded(); await page.screenshot({ path: out.replace('.json', '-game.png'), fullPage: true });
   r = { why: await page.locator('[data-fold="why"]').innerText(), controlled: await page.evaluate(() => !!navigator.serviceWorker.controller) };
   await page.context().setOffline(true); await page.reload(); // and without the internet
-  r.offline = await page.evaluate(async () => { const a = await Engines.fhk.analyze('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', { time: 300 }); return { core: await Engines.fhk.core(), move: a.san, eval: a.evalText }; });
-  r.ok = r.controlled && r.offline.core === 'wasm-net' && r.offline.move === 'Rd8#' && /Why FHK played/.test(r.why);
+  r.offline = await page.evaluate(async () => { const a = await Engines.fhk.analyze('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', { time: 300 }); return { core: await Engines.fhk.core(), move: a.san, eval: a.evalText, coach: (await Engines.fhk.coach('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', { level: 5 })).coach.lead }; });
+  r.ok = r.controlled && r.offline.core === 'wasm-net' && r.offline.move === 'Rd8#' && r.offline.coach === 'It is checkmate.' && /Why FHK played/.test(r.why);
 } else if (part === 'coach') {                             // the coach set to FHK: its card, and its answer to a weak move
   await page.addInitScript(() => localStorage.setItem('chesscourse.coach.v1', JSON.stringify({ on: true, speed: 'full', eng: 'fhk', method: 'course', opening: '' })));
   await page.goto(new URL('#play', base).href); await page.locator('[data-pmodesel="human"]').first().click(); await page.locator('[data-peng="fhk"]').first().click(); await page.locator('[data-pa="start"]').first().click();
