@@ -144,13 +144,25 @@ var FHKCoach = (function () {
     const kept = mine.rules.filter(r => r.v > 0).map(r => ({ ...r, ...verified(r.id) })), broke = mine.rules.filter(r => r.v < 0);
     const lost = second ? mine.calc - second.calc : 0;
     const ideas = best.list.sort((p, q) => q.rule - p.rule || (q.pct || 0) - (p.pct || 0));
+    // no threat, plan or tactic: say what the move does on the board, and never only "a waiting move"
+    if (quiet && quiet.label === 'waiting move') {
+      const good = best.changes.filter(c => c.good).slice(0, 2).map(c => c.text), rule = kept[0], safe = L.filter(q => q !== mine && q.loss < 30).slice(0, 2).map(q => q.san);
+      quiet.text = good.length ? good.join(' ') : rule ? `${rule.why[0].toUpperCase() + rule.why.slice(1)}.` : safe.length ? `${best.m.san} changes little on purpose: nothing of mine becomes loose, and he has to show his plan.`
+        : `${best.m.san} keeps everything protected. ${second ? `Other moves give something away, for example ${second.san}.` : ''}`.trim();
+    }
     // the main reason in one sentence
     const w = best.m, T = i => ideas.find(z => z.id === 'T:' + i);
     const lead = T('checkmate') ? 'It is checkmate.' : mine.calc > MATE / 2 ? `It leads to mate in ${Math.ceil((MATE - mine.calc) / 2)}.` : L.length === 1 ? 'It is the only legal move.'
       : quiet && ['prophylaxis', 'threat'].includes(quiet.label) ? quiet.text : T('wins-material') ? `It wins material: ${T('wins-material').why}.` : ideas.find(z => z.id.startsWith('T:')) ? (z => `${z.title}: ${z.why}.`)(ideas.find(z => z.id.startsWith('T:')))
       : ideas.find(z => z.id === 'R:only-safe') ? (z => `It is the only move that loses nothing: ${z.why}.`)(ideas.find(z => z.id === 'R:only-safe'))
-      : line.find(z => z.i % 2 === 0 && z.i) ? (z => `It prepares ${z.san} (${z.name}).`)(line.find(z => z.i % 2 === 0 && z.i)) : quiet ? quiet.text : kept[0] ? kept[0].why[0].toUpperCase() + kept[0].why.slice(1) + '.' : ideas[0] ? ideas[0].why : 'The calculation finds nothing better.';
-    const reasons = [lead]; if (lost >= 100 && L.length > 1) reasons.push(`The next best move, ${second.san}, is ${lost > MATE / 2 ? 'much worse' : `about ${(lost / 100).toFixed(1)} worse`}.`);
+      : line.find(z => z.i % 2 === 0 && z.i) ? (z => `It prepares ${z.san} (${z.name}): ${z.why}.`)(line.find(z => z.i % 2 === 0 && z.i)) : quiet ? quiet.text : kept[0] ? kept[0].why[0].toUpperCase() + kept[0].why.slice(1) + '.' : ideas[0] ? ideas[0].why : 'The calculation finds nothing better.';
+    const reasons = [lead], ends = q => (q.pv && q.pv[1] ? `he answers ${sanLine(d.fen, q.pv)[1]}` : '');
+    // and why not another move
+    if (second && !T('checkmate')) {
+      const r = lost >= 30 ? second : L.slice(1).find(q => q.loss >= 50 && q.kind !== 'safe') || null, near = L.slice(1).filter(q => q.loss < 30).slice(0, 2).map(q => q.san);
+      if (r) { const a = ends(r); reasons.push(`Why not ${r.san}? ${r.calc < -MATE / 2 ? `${a ? a[0].toUpperCase() + a.slice(1) + ' and' : 'Then he'} mates me.` : r.loss > MATE / 2 ? 'It misses the mate.' : `${a ? a[0].toUpperCase() + a.slice(1) + ', and it' : 'It'} is about ${(r.loss / 100).toFixed(1)} worse.`}`); }
+      if (lost < 30 && near.length) reasons.push(`${near.join(' and ')} ${near.length > 1 ? 'are' : 'is'} about as good.`);
+    }
     const opening = FHKOpenings.find([...(d.fens || []), d.fen]), next = FHKOpenings.find([best.after]), endings = I.isEnd(x.a) ? N.ending(x.a, x.me, mine.calc) : [];
     const signs = I.board(x.a, x.me).map(q => q.name), end = mine.calc > MATE / 2 ? 'It ends in checkmate.' : mine.calc < -MATE / 2 ? 'I get mated, so this only holds out longest.' : `After the last capture I am ${Math.abs(mine.calc) < 50 ? 'about equal' : `${mine.calc > 0 ? 'better' : 'worse'} by about ${(Math.abs(mine.calc) / 100).toFixed(1)}`}.`;
     const lazy = plans.find(p => p.id === 'improve');
