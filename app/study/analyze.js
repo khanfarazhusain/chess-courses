@@ -1,4 +1,4 @@
-/* Analyze a game with a coach: Adam 2.0, Adam 4.0 or FHK (route study/analyze/<game id | now | new>).
+/* Analyze a game with a coach: Adam 2.0, Adam 4.0, FHK or Horizon (route study/analyze/<game id | now | new>).
    Step through the moves, see Adam's move for every position (green arrow), how good the played move was, try your
    own moves on the board, and get a report of the whole game. */
 (() => {
@@ -6,7 +6,7 @@
   const h = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let main = null, G = null, key = '', token = 0, level = 3, msg = '';
   let ver = CoachPick.get();                                // which coach analyses
-  const who = () => CoachPick.name(ver), F = () => ver === 'fhk', lev = () => (F() ? 5 : level);   // FHK always at its highest level
+  const who = () => CoachPick.name(ver), F = () => CoachPick.deep(ver), lev = () => (F() ? 5 : level);   // FHK and Horizon always at their highest level
   const uciOf = m => m.from + m.to + (m.promotion || '');
   const mk = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
   const on = () => /^#?study\/analyze/.test(location.hash.replace(/^#\/?/, '#'));
@@ -53,15 +53,15 @@
   async function look() {
     const g = G, p = g.ply, my = ++token;
     try {
-      if (F()) { Engines.fhk.drop('Analyze'); await new Promise(f => setTimeout(f, 200)); if (my !== token || g !== G) return; }   // quick steps through the game: only the last position is calculated
-      const j = judge(g, p, 'Analyze').then(() => { if (my === token && g === G) paint(); }); if (!F()) await j; if (my !== token || g !== G) return;   // FHK does both at once
+      if (F()) { Engines[ver].drop('Analyze'); await new Promise(f => setTimeout(f, 200)); if (my !== token || g !== G) return; }   // quick steps through the game: only the last position is calculated
+      const j = judge(g, p, 'Analyze').then(() => { if (my === token && g === G) paint(); }); if (!F()) await j; if (my !== token || g !== G) return;   // FHK and Horizon do both at once
       await think(g, p); if (my !== token || g !== G) return; paint(); await j;
     } catch (e) { if (my === token && g === G) { msg = who() + ' could not analyse: ' + ((e && e.message) || e); paint(); } }
   }
   async function report() {
     const g = G, run = ++g.running;
     let next = 1, done = 0, stop = false;
-    await Promise.all(Array.from({ length: F() ? Engines.fhk.LANES : 1 }, async (_, lane) => {
+    await Promise.all(Array.from({ length: F() ? Engines[ver].LANES : 1 }, async (_, lane) => {
       while (!stop && next <= g.moves.length) {
         const p = next++;
         try { await judge(g, p, lane); } catch (e) { stop = true; break; }
@@ -69,7 +69,7 @@
         g.report = { done: ++done }; paint();
       }
     }));
-    if (F()) Engines.fhk.freeLanes();
+    if (F()) Engines[ver].freeLanes();
     if (g !== G || run !== g.running || !on()) return;
     g.report = { done: g.moves.length, full: true }; paint();
   }

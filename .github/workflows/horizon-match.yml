@@ -1,0 +1,29 @@
+name: Horizon match
+# How strong is Horizon? Many games on 20 machines (app/engines/adam2/tools/match_adam.js): every opening twice, colours swapped.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['lab-horizon*']
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        opponent: ['fhk:700', 'app/engines/adam2', 'stockfish:1500', 'stockfish:1800', 'stockfish:2100']
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Games (30)
+        run: |
+          O="${{ matrix.opponent }}"; N=$(basename "$O" | tr ':' '-')
+          SHARD=${{ matrix.shard }} OUT=$N-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js horizon "$O" 30 3 3 2>/dev/null
+          echo "NAME=$N" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'horizon-${{ env.NAME }}-${{ matrix.shard }}', path: '*-${{ matrix.shard }}.json' }

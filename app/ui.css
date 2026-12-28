@@ -168,6 +168,8 @@ details.card.fold[open]>summary{margin-bottom:8px}
 
 /* ---------- minimum heights: every control is one low line ---------- */
 main .btn,.pbar .lback,.play .lbtns button,.pbtns .btn{min-height:28px!important;padding:3px 10px!important;font-size:13px;border-radius:8px;line-height:1.2}
+/* button rows under a board: equal height, and the words fit on a phone */
+.pbtns{align-items:stretch}.pbtns .btn{padding:3px 4px!important;margin:0!important;white-space:nowrap}@media (max-width:400px){.pbtns .btn{font-size:12.5px!important;letter-spacing:-.01em}}
 main .btn:not(.ghost){box-shadow:0 2px 0 rgba(0,0,0,.2)}
 main select,main input:not([type=checkbox]):not([type=range]):not([type=file]),.nav input,.nav select,.popen{min-height:28px!important;height:28px;padding:2px 8px!important;font-size:13px!important;border-radius:8px!important;margin-bottom:0}
 main .seg,.play .seg,.lich .lseg,.prac .ptabs{padding:2px;border-radius:9px;gap:2px;margin-bottom:6px}

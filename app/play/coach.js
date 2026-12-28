@@ -6,8 +6,9 @@
  * allowed() below; think() and explain() are the only calls to the engine and both check it. */
 (function () {
   const KEY = 'chesscourse.coach.v1';
-  const COACHES = { adam2: 'Adam 2.0', adam4: 'Adam 4.0', fhk: 'FHK' };
-  const isF = () => S.eng === 'fhk';                          // FHK has its own card (fhk-view.js)
+  const COACHES = CoachPick.NAMES;
+  const isF = () => CoachPick.deep(S.eng);                    // FHK and Horizon have their own card (fhk-view.js)
+  const lane = () => (isF() ? S.eng : 'adam2') + 'coach';       // the worker the coach calculates in
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
   let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
@@ -39,7 +40,7 @@
   const memo = new Map();                                      // finished answers, so a position is never calculated twice
   function reset() {
     token++; step = 0; data = null; picks = []; marking = false; from = null;
-    if (busy) { busy = false; Engines.stop('adam2coach'); Engines.stop('fhkcoach'); }     // the position has changed: drop the old calculation at once
+    if (busy) { busy = false; ['adam2', 'fhk', 'horizon'].forEach(id => Engines.stop(id + 'coach')); }     // the position has changed: drop the old calculation at once
   }
 
   /* ---------- the engine, always behind allowed() ---------- */
@@ -51,7 +52,7 @@
     let t;
     try {
       return await Promise.race([Engines.bestMove(S.eng, fen, o), new Promise((_, no) => { t = setTimeout(() => no(new Error('no answer in time')), ms); })]);
-    } catch (e) { if (my === token) Engines.stop(isF() ? 'fhkcoach' : 'adam2coach'); throw e; }
+    } catch (e) { if (my === token) Engines.stop(lane()); throw e; }
     finally { clearTimeout(t); }
   }
   /* The coach's move must always arrive (yellow and green arrows): the chosen setting first, then simpler and simpler ones. */
@@ -86,7 +87,7 @@
       data = { r, reply: undefined, changed, first }; render();          // show the move at once; his best reply follows
       let reply = null;
       const c = new Chess(fen), u = r.bestmove;
-      if (r.coach) reply = r.reply;                            // FHK's answer already has it
+      if (r.coach) reply = r.reply;                            // the answer of FHK or Horizon already has it
       else if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
         try {
           const q = await ask(my, c.fen(), { lane: 'coach', level: S.level, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) }, 60000);
@@ -206,7 +207,7 @@
     if (verdict.wait) return `<span class="cchip">${san} …</span>`;
     const t = judged();
     if (!t || t.lost >= 80) return '';
-    if (isF()) return t.lost >= 15 ? `<span class="cchip warn" title="FHK plays ${esc(t.adam.san)}">${san} −${(t.lost / 100).toFixed(2)}</span>` : `<span class="cchip ok">${san} ✓ good</span>`;
+    if (isF()) return t.lost >= 15 ? `<span class="cchip warn" title="${COACHES[S.eng]} plays ${esc(t.adam.san)}">${san} −${(t.lost / 100).toFixed(2)}</span>` : `<span class="cchip ok">${san} ✓ good</span>`;
     return brokeRules().length ? `<span class="cchip warn" title="Playable, but a course rule was broken">${san} ⚠ rule</span>` : `<span class="cchip ok" title="Good move">${san} ✓ good</span>`;
   }
   function verdictHTML() {
@@ -232,9 +233,9 @@
       <div class="cbtns">${mark}
         ${step >= list.length - 1 ? '' : '<button class="btn main" data-coach="step">Next ▶</button>'}</div>${calcBtn}`;
   }
-  const engSeg = () => `<div class="cspeed ceng">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
+  const engSeg = () => `<div class="cspeed ceng cengs">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => isF() ? '<p class="muted small">FHK always coaches at its highest level (3 seconds for the main search).</p>' : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => isF() ? `<p class="muted small">${COACHES[S.eng]} always coaches at its highest level (3 seconds for the main search).${S.eng === 'horizon' ? ' FHK calculates deeper and plays better.' : ''}</p>` : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;
@@ -267,7 +268,7 @@
     return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
       ${can ? verdictHTML() : ''}
       ${window.Coach.controls ? window.Coach.controls() : ''}
-      ${you ? drop('you', '🆚 Your move and FHK’s move', you) : ''}
+      ${you ? drop('you', `🆚 Your move and ${COACHES[S.eng]}’s move`, you) : ''}
       ${why || broke.length ? drop('why', '📖 Explanation', (broke.length ? `<h4 class="ch4 no">Your move broke</h4>${broke.map(ruleHTML).join('')}` : '') + why) : ''}
       ${drop('set', '⚙ Coach settings', settings)}`;
   }

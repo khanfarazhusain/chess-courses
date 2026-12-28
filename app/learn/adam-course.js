@@ -632,6 +632,7 @@
     { id: 'adam2', ic: '🧑‍🏫', name: 'Adam 2.0', tag: 'Your teacher as opponent', unit: 'Level', v: [1, 2, 3, 4, 5], d: 1, o: (v, g) => ({ level: v, method: 'engine', moves: g.moves.slice(), fens: g.fens.slice(0, -1) }) },
     { id: 'adam4', ic: '🎓', name: 'Adam 4.0', tag: 'Course method only', unit: 'Level', v: [1, 2, 3, 4, 5], d: 1, o: (v, g) => ({ level: v, moves: g.moves.slice(), fens: g.fens.slice(0, -1) }) },
     { id: 'fhk', ic: '🚀', name: 'FHK', tag: 'Our own engine, strong', unit: 'Level', v: [1, 2, 3, 4, 5], d: 5, o: (v, g) => ({ level: v, fens: g.fens.slice(0, -1), moveOnly: true }) },
+    { id: 'horizon', ic: '🌅', name: 'Horizon', tag: 'Our own engine, light', unit: 'Level', v: [1, 2, 3, 4, 5], d: 2, o: (v, g) => ({ level: v, fens: g.fens.slice(0, -1), moveOnly: true }) },
     { id: 'lc0', ic: '🧠', name: 'Leela Chess Zero', tag: 'Neural engine, strong', unit: 'Nodes', v: [1, 10, 50, 150, 400], d: 1, o: v => ({ nodes: v }) },
     { id: 'dsc', ic: '🎓', name: 'DSC (ChessDS)', tag: 'Like strong masters', unit: 'Copies rating', v: range(2200, 2800, 100), d: 2200, o: (v, g) => ({ whiteElo: v, blackElo: v, timeControl: 'classical', history: g.fens.slice(0, -1), temperature: 1 }) },
     { id: 'ac91', ic: '✍️', name: 'chess-autocomplete 91M', tag: 'Like a human, reads the whole game', unit: 'Copies rating', v: range(1000, 2500, 100), d: 1200, o: (v, g) => ({ moves: g.moves.slice(), whiteElo: v, blackElo: v, timeControl: 'rapid', temperature: 1 }) },

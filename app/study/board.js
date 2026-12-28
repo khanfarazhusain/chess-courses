@@ -1,5 +1,5 @@
 /* Free board (route study/board): you move both sides, from the start, a random position or a FEN.
-   Adam 2.0, Adam 4.0 or FHK can coach White, Black or both, with the same card and arrows as Play with coach. */
+   Adam 2.0, Adam 4.0, FHK or Horizon can coach White, Black or both, with the same card and arrows as Play with coach. */
 (() => {
   const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', KEY = 'free_board';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
