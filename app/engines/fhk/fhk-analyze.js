@@ -1,0 +1,47 @@
+/* FHK in this app: one command for the worker (me-worker.js, cmd 'think') that gives the move, the evaluation and the reasons.
+ *   {fen, fens:[the positions before, for repetition], time, depth, reasons:true}
+ *     -> {bestmove, san, eval, score:{cp|mate}, evalText, depth, nodes, pv, line, core, ms, reasons:[...]}
+ * eval is in centipawns for the side to move. The reasons come from me-explain.js (rule texts in Hinglish), but every
+ * search they need is done by the strong core (fhk.wasm + FHK-Net), so they are about the move that is really played. */
+var FHKAnalyze = (function () {
+  const E = MEEngine, X = MEExplain;
+  let last = null;                                         // the last search, so the reasons asked for next need no second one
+  const before = fens => (fens || []).map(f => { const p = new E.Position(f); return { b: p.b, side: p.side, castle: p.castle, ep: p.ep, half: p.half }; });
+  const go = (pos, S, o) => FHKW.go(pos, o) || S.go(pos, { time: o.time, depth: o.depth, moves: o.moves });
+  const scoreOf = s => (Math.abs(s) > E.MATE_BOUND ? { mate: s > 0 ? Math.ceil((E.MATE - s) / 2) : -Math.ceil((E.MATE + s) / 2) } : { cp: s });
+
+  function reasonsFor(pos, S, main, prev) {
+    const root = pos.fen(); let first = true;
+    const core = { go(p, o) {                              // stands in for the JavaScript searcher inside explain()
+      if (first && !o.moves && p.fen() === root) { first = false; return main; }
+      return go(p, S, { time: o.time, depth: o.depth, moves: o.moves, prev });
+    } };
+    const step = {}; X.explain(pos, core, { time: 1000, altTime: 120, multi: 2 }).steps.forEach(s => { step[s.id] = s.data; });
+    const best = step.best, { cands, alts } = step.candidates, out = [best.reason];
+    if (step.threat.kind) out.push(step.threat.text);
+    if (cands[0].rule) out.push(cands[0].ruleText);
+    if (best.tags.length) out.push('Ye chaal: ' + best.tags.join(', '));
+    if (best.line.length > 1) out.push('Line: ' + best.line.join(' '));
+    alts.filter(a => a.loss >= 50).slice(0, 2).forEach(a => out.push(a.text));
+    return [...new Set(out)];
+  }
+
+  function think(d, S) {
+    const t0 = Date.now(), pos = new E.Position(d.fen), prev = before(d.fens);
+    const core = FHKW.ok() ? 'wasm-net' : 'js';
+    if (!pos.legalMoves().length) {
+      const mated = pos.inCheck();
+      return { bestmove: null, san: null, eval: mated ? -E.MATE : 0, score: mated ? { mate: 0 } : { cp: 0 }, evalText: mated ? 'checkmate' : 'stalemate',
+        depth: 0, nodes: 0, pv: [], line: [], core, ms: 0, reasons: [mated ? 'Checkmate: koi chaal nahi bachi.' : 'Stalemate: koi chaal nahi bachi, game draw hai.'] };
+    }
+    const key = JSON.stringify([d.fen, d.fens || [], d.time || 0, d.depth || 0]);
+    const main = last && last.key === key ? last.main : go(pos, S, { time: d.time || 1000, depth: d.depth || 0, prev });
+    last = { key, main };
+    const r = { bestmove: pos.uci(main.move), san: pos.san(main.move), eval: main.score, score: scoreOf(main.score), evalText: X.scoreText(main.score),
+      depth: main.depth, nodes: main.nodes, pv: main.pv.map(m => pos.uci(m)), line: X.sanLine(pos, main.pv.slice(0, 8)), core };
+    if (d.reasons) r.reasons = reasonsFor(pos, S, main, prev);
+    r.ms = Date.now() - t0;
+    return r;
+  }
+  return { think };
+})();

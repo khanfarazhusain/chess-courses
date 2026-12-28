@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FHK test · Chess Course</title>
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<link rel="stylesheet" href="../../style.css?v=3">
+<style>pre{white-space:pre-wrap;word-break:break-word;font-size:13px;margin:8px 0 0}body{padding-bottom:30px}</style>
+</head>
+<body>
+<main class="wrap" style="padding-top:16px"><div class="stack">
+  <section class="card"><h2>FHK test</h2><p class="muted small">Files, move generator, 20 fixed positions (judged by Stockfish 19) and a whole game against Adam 4.0. <a href="../../#settings">Back to app</a></p>
+    <button class="btn main wide" data-t="files">Files and server</button>
+    <button class="btn main wide" data-t="perft">Perft</button>
+    <button class="btn main wide" data-t="positions">20 positions</button>
+    <button class="btn main wide" data-t="game">Game: FHK v Adam 4.0</button>
+    <pre id="out" aria-live="polite">Pick a test.</pre></section>
+</div></main>
+<script src="../../practice/chess.js"></script>
+<script src="me-engine.js"></script>
+<script src="../engines.js"></script>
+<script src="../adam2/adam-engine.js"></script>
+<script src="fhk-engine.js"></script>
+<script src="test.js"></script>
+<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const out = document.getElementById('out'), bs = document.querySelectorAll('[data-t]'); bs.forEach(x => { x.disabled = true; });
+  out.textContent = 'Running…';
+  try {
+    const t = b.dataset.t, r = await (t === 'game' ? FHKTest.game({ onMove: c => { out.textContent = c.pgn(); } }) : t === 'positions' ? FHKTest.positions(x => { out.textContent += `\n${x.n}. ${x.san}`; }) : FHKTest[t]());
+    out.textContent = (r.ok ? 'PASS\n' : 'FAIL\n') + JSON.stringify(r, null, 1);
+  } catch (x) { out.textContent = 'FAIL\n' + (x.message || x); }
+  bs.forEach(x => { x.disabled = false; });
+});
+</script>
+</body>
+</html>

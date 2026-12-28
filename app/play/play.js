@@ -30,6 +30,7 @@
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
   const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep'], [5, 'Max']];
   const ADAM3_LV = [[1, 'Sharp reply'], [2, 'All replies'], [3, 'Until quiet'], [4, 'Second look'], [5, 'Three moves ahead']];
+  const FHK_LV = [[1, '2 moves deep'], [2, '4 moves deep'], [3, '0.3 seconds'], [4, '1 second'], [5, '3 seconds']];
   const ENG = [
     { id: 'adam2', name: 'Adam 2.0', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
       note: 'Adam 2.0 plays by the course\'s own rules and explains every move. Level = how far it calculates. It has no measured Elo, so games do not change your rating.',
@@ -40,6 +41,10 @@
       note: 'Adam 4.0 calculates only the way the course teaches: checks, captures, threats and one safe move, their every reply, checks and captures until quiet, then a second look. It is weaker than Adam 2.0. Each level adds one step of the method. Games do not change your rating.',
       def: { level: 5 }, opts: (s, G) => ({ level: s.level || 5, opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level || 5} · ${ADAM3_LV[(s.level || 5) - 1][1]}`, eloOf: () => null },
+    { id: 'fhk', name: 'FHK', ic: '🚀', tag: 'Own engine · built in · strong, and says why',
+      note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons (in Hinglish). It has no measured Elo here, so games do not change your rating.',
+      def: { level: 2 }, opts: (s, G) => ({ level: s.level, fens: G.fens.slice(0, -1) }),
+      level: s => `Level ${s.level} · ${FHK_LV[s.level - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
       def: { mode: 'elo', elo: 1500, skill: 5 },
@@ -83,6 +88,7 @@
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
   const isAdam = id => id === 'adam2' || id === 'adam4';
+  const explains = id => isAdam(id) || id === 'fhk';      // engines that give reasons for their moves
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
 
@@ -258,7 +264,7 @@
     think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
   }
 
-  // Adam 4.0: the reasons for the move just played, worked out once it is on the board
+  // Adam 4.0 and FHK: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
     Engines.bestMove(eng, fen, o).then(r => {
       if (G !== g || g.moves.length !== ply + 1 || !r.reasons) return;
@@ -276,9 +282,10 @@
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
-      if (pl.eng === 'adam4') o.moveOnly = true;                                 // the move first, the reasons after it
+      const later = pl.eng === 'adam4' || (pl.eng === 'fhk' && !cvc());
+      if (later || pl.eng === 'fhk') o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
-      if (pl.eng === 'adam4' && !r.reasons) explainAfter(pl.eng, ch.fen(), Object.assign({}, o, { moveOnly: false }), G, ply);
+      if (later && !r.reasons) explainAfter(pl.eng, ch.fen(), Object.assign({}, o, { moveOnly: false }), G, ply);
     } catch (e) {
       if (my !== tok) return;
       thinking = false; clockStop();
@@ -511,8 +518,9 @@
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.fold; if (k) folds[k] = e.target.open; }, true);
   function whyHTML() { return ref(whyCard()); }
   function whyCard() {
-    const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : isAdam(G.eng))) return '';
+    const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : explains(G.eng))) return '';
     const who = escp(w.who || 'Adam');
+    if (!w.phase) return fold('why', `${E(G.eng).ic} Why ${who} played ${escp(w.san)}`, `<ul class="pwl">${w.reasons.map(r => `<li>${escp(r)}</li>`).join('')}</ul>`, 'pwhy');
     return fold('why', `🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`} <small>${escp(w.phase.name)}</small>`, `
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>
       ${courseHTML(w)}
@@ -541,6 +549,7 @@
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
     if (id === 'adam4') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM3_LV.map(([n, t]) => `<button class="${(s.level || 5) === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
+    else if (id === 'fhk') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${FHK_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
     else if (id === 'adam2') {
       h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>
