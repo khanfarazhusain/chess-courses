@@ -2,11 +2,11 @@
 /* The white/black strip above the board (play/strip.js): who is winning, as in the "64 Squares" app.
  * White's share grows from the left: half and half is equal, all white = White wins. The orange tick is the middle.
  * It sits in the gap between the player's bar and the board, so it takes no room. On / off: the switch on the Play page.
- * The value comes from Adam 2.0's search or from FHK (the player chooses; both built in, both work offline) in its own worker, so the opponent and the coach never wait for it.
+ * The value comes from Adam 2.0's search, from FHK or from Horizon (the player chooses; all built in, all work offline) in its own worker, so the opponent and the coach never wait for it.
  * FAIR PLAY: lichess.js shows it only against the Lichess computer or after the game, never during a game against a person. */
 (function () {
-  const KEY = 'chesscourse.strip.v1', EKEY = 'chesscourse.strip.eng', LANES = { adam2: 'adam2strip', fhk: 'fhkstrip' }, MS = 250;
-  let eng = 'adam2'; try { if (localStorage.getItem(EKEY) === 'fhk') eng = 'fhk'; } catch (e) { /* no storage */ }
+  const KEY = 'chesscourse.strip.v1', EKEY = 'chesscourse.strip.eng', LANES = { adam2: 'adam2strip', fhk: 'fhkstrip', horizon: 'horizonstrip' }, MS = 250;
+  let eng = 'adam2'; try { if (LANES[localStorage.getItem(EKEY)]) eng = localStorage.getItem(EKEY); } catch (e) { /* no storage */ }
   let on = true, want = null, busy = false, cur = '', doing = '', shown = { fen: '', pc: 50, cp: 0 };
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* no storage */ }
   const memo = new Map();                                      // fen -> centipawns for White
@@ -51,7 +51,7 @@
     else if (doing !== fen) { want = fen; run(); } else want = null;
     return `<div id="evstrip" class="evstrip" role="img" title="${label(shown.cp)}" aria-label="Who is winning: ${label(shown.cp)}"><i style="width:${shown.pc}%"></i></div>`;
   }
-  const switchHTML = () => `<label class="tgl ptgl"><span><b>◧ Winning strip</b><small>The thin white and black strip above the board shows who is winning: more white means White is better, more black means Black is better. The orange mark is the middle. In a Lichess game against a person it only shows after the game.</small></span><input type="checkbox" data-stripsw ${on ? 'checked' : ''}><i aria-hidden="true"></i></label>${on ? `<label class="cpick"><span>Valued by</span><select data-stripeng aria-label="Which engine values the position"><option value="adam2" ${eng === 'adam2' ? 'selected' : ''}>Adam 2.0</option><option value="fhk" ${eng === 'fhk' ? 'selected' : ''}>FHK</option></select></label>` : ''}`;
+  const switchHTML = () => `<label class="tgl ptgl"><span><b>◧ Winning strip</b><small>The thin white and black strip above the board shows who is winning: more white means White is better, more black means Black is better. The orange mark is the middle. In a Lichess game against a person it only shows after the game.</small></span><input type="checkbox" data-stripsw ${on ? 'checked' : ''}><i aria-hidden="true"></i></label>${on ? `<label class="cpick"><span>Valued by</span><select data-stripeng aria-label="Which engine values the position">${Object.keys(LANES).map(k => `<option value="${k}" ${eng === k ? 'selected' : ''}>${CoachPick.name(k)}</option>`).join('')}</select></label>` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-stripeng]')) { eng = e.target.value; try { localStorage.setItem(EKEY, eng); } catch (x) { /* storage full */ } memo.clear(); if (window.Play) Play.redraw(); return; }
     if (!e.target.matches || !e.target.matches('[data-stripsw]')) return;
