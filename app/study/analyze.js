@@ -115,7 +115,7 @@
       const [x1, y1] = xy(b.bestmove.slice(0, 2)), [x2, y2] = xy(b.bestmove.slice(2, 4)), d = Math.hypot(x2 - x1, y2 - y1) || 1;
       arrow = `<svg class="anarrow" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="anh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2 - (x2 - x1) / d * .34}" y2="${y2 - (y2 - y1) / d * .34}" marker-end="url(#anh)"/></svg>`;
     }
-    return `<div class="anboard">${boardHTML(g.fens[g.ply], { flip: g.flip, noswitch: true, tap: true, sel: g.sel, from: m && m.from, to: m && m.to })}${arrow}</div>`;
+    return `<div class="anboard">${boardHTML(g.fens[g.ply], { flip: g.flip, noswitch: true, nocm: true, tap: true, sel: g.sel, from: m && m.from, to: m && m.to })}${arrow}</div>`;
   }
   const movesHTML = () => G.sans.map((s, k) => { const t = tag(G.verdict[k + 1]); return `<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${k % 2 ? '' : `<i>${num(k + 1)}</i> `}${h(s)}${t ? t[0] : ''}</button>`; }).join('') || '<span class="muted">Move the pieces, or load a game below.</span>';
   function html() {
@@ -124,7 +124,7 @@
     return `<div class="stack an">
       <div class="phead"><button class="btn ghost" data-an="back" aria-label="Back">←</button><h2>${g.moves.length ? `${h(g.white.replace(/ \(.*/, ''))} – ${h(g.black.replace(/ \(.*/, ''))}` : 'Analyze'}</h2></div>
       <div class="anleft">${boardPart()}
-      <div class="annav">${nb(0, '⏮', 'First', !p)}${nb(p - 1, '◀', 'Previous', !p)}${nb(p + 1, '▶', 'Next', p >= end)}${nb(end, '⏭', 'Last', p >= end)}<button class="btn ghost" data-an="flip" aria-label="Flip the board">⇅</button></div></div>
+      <div class="annav">${nb(0, '⏮', 'First', !p)}${nb(p - 1, '◀', 'Previous', !p)}${nb(p + 1, '▶', 'Next', p >= end)}${nb(end, '⏭', 'Last', p >= end)}<button class="btn ghost" data-an="flip" aria-label="Flip the board">⇅</button>${window.Calc ? Calc.btn(g.fens[p], g.flip, 'btn ghost cmin') : ''}</div></div>
       <div class="anright">
       <section class="card">${CoachPick.select()}${msg ? `<p class="perr">${h(msg)}</p>` : ''}${verdictHTML()}</section>
       <section class="card">${reportHTML()}<div class="anlist anmoves">${movesHTML()}</div></section>

@@ -322,7 +322,7 @@
       ${msg ? `<p class="perr">${esc(msg)}</p>` : ''}
       ${nav}
       ${rematchHTML()}
-      <div class="pbtns">${over()
+      <div class="pbtns">${window.Calc && (over() || vsComputer()) ? Calc.btn(game.pos.c.fen(), mc === 'b', 'btn ghost cmin') : ''}${over()
         ? `<button class="btn main" data-l="analyze">🔍 Analyze</button><a class="btn ghost" href="${LICHESS}/${esc(game.id)}" target="_blank" rel="noopener">Open on Lichess</a><button class="btn ghost" data-l="lobby">New game</button>`
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
       ${over() && !coachOn() && window.Coach ? Coach.switchHTML() : ''}

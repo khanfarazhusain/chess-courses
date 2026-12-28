@@ -130,7 +130,7 @@
   const row = (label, right) => `<div class="srow"><span>${label}</span>${right}</div>`;
   const tg = (k, t, sub) => `<label class="srow stog"><span>${t}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-bopt="${k}" ${S[k] ? 'checked' : ''}><i aria-hidden="true"></i></label>`;
   function settingsHTML() {
-    const prev = window.boardHTML ? boardHTML('r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', { label: 'Preview', from: 'f1', to: 'c4', sel: 'g8', dots: ['f6', 'h6', 'e7'], noswitch: true }) : '';
+    const prev = window.boardHTML ? boardHTML('r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', { label: 'Preview', from: 'f1', to: 'c4', sel: 'g8', dots: ['f6', 'h6', 'e7'], noswitch: true, nocm: true }) : '';
     return `<section class="sgrp sg-blue">${head('🎨', 'Look and board', '2D/3D board, pieces and themes', 'sg-look', '#E07A5F')}
       ${row('♟ Board style', seg('mode', [['2d', '2D'], ['3d', '3D']]))}
       <p class="small muted">The 3D board is used in Play only. Lessons, courses and the walkthrough animations always use the flat 2D board.</p>

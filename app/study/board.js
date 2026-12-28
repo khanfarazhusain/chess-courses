@@ -37,7 +37,7 @@
     here().innerHTML = `<div class="pgame">
         <div class="fsides">${[['w', '♔ White coach'], ['b', '♚ Black coach']].map(([k, t]) => `<button class="${B.coach[k] ? 'on' : ''}" aria-pressed="${B.coach[k]}" data-fb="coach" data-v="${k}">${t}</button>`).join('')}</div>
         <div class="pbwrap"><div class="board tap pboard live" role="grid" aria-label="Chess board">${squares(c)}</div>${promo ? `<div class="ppromo" role="dialog" aria-label="Promote to">${['q', 'r', 'b', 'n'].map(x => `<button class="pc ${turn} p-${x.toUpperCase()}" data-fb="promo" data-v="${x}" aria-label="${x}"></button>`).join('')}</div>` : ''}</div>
-        <p class="pst">${esc(over || `${turn === 'w' ? 'White' : 'Black'} to move${c.in_check() ? ' · check!' : ''}`)}</p>
+        <p class="pst">${esc(over || `${turn === 'w' ? 'White' : 'Black'} to move${c.in_check() ? ' · check!' : ''}`)} ${window.Calc ? Calc.btn(c.fen(), B.flip) : ''}</p>
         <div class="pbtns"><button class="btn ghost" data-fb="undo" ${B.moves.length ? '' : 'disabled'}>↶ Undo</button><button class="btn ghost" data-fb="flip">⇅ Flip</button><button class="btn ghost" data-fb="start">♟ Start</button><button class="btn main" data-fb="random">🎲 Random</button></div>
         ${any && window.Coach ? Coach.html() : ''}
         <details class="card pfold" data-fbfen><summary>Load a position (FEN)</summary><div class="pfbody"><input data-fb-fen aria-label="FEN" value="${esc(c.fen())}"><button class="btn main" data-fb="fen">Load</button>${msg ? `<p class="perr">${esc(msg)}</p>` : ''}</div></details>

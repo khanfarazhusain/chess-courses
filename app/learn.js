@@ -160,6 +160,13 @@ function playUci(B, uci) {
   delete B[a]; B[b] = uci[4] ? (p === p.toUpperCase() ? uci[4].toUpperCase() : uci[4]) : p;
   return B;
 }
+function afterUci(fen, u) {
+  const c = window.Chess && new Chess(), f = String(fen).trim().split(/\s+/), d = ['', 'w', '-', '-', '0', '1'].map((x, i) => f[i] || x);
+  if (c && c.load(d.join(' ')) && c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) return c.fen();
+  const B = playUci(fenBoard(fen), u), rows = [];
+  for (let r = 8; r; r--) rows.push([...'abcdefgh'].map(x => B[x + r] || '1').join('').replace(/1+/g, m => m.length));
+  return `${rows.join('/')} ${d[1] === 'b' ? 'w' : 'b'} - - 0 1`;
+}
 function boardHTML(fen, o = {}) {
   const B = o.play ? playUci(fenBoard(fen), o.play) : fenBoard(fen), flip = !!o.flip, files = 'abcdefgh'; let h = '';
   // legal-move dots for the chosen piece (only when the FEN is a real position)
@@ -179,7 +186,9 @@ function boardHTML(fen, o = {}) {
   const sw = window.Board && !o.noswitch ? Board.switchHTML() : '';
   const opCls = o.opening ? ' opboard' + (boardTextOpacity <= 0 ? ' wkcap-off' : '') : '';
   const capBtn = o.opening ? capBtnHTML() : '';
-  return `<div class="bwrap${opCls}"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}${capBtn}</div></div>`;
+  // calculation mode (board/calc.js) gets the position that is shown: after o.play it is the other side's turn
+  const cm = window.Calc && !o.nocm ? Calc.btn(o.play ? afterUci(fen, o.play) : fen, flip) : '';
+  return `<div class="bwrap${opCls}"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}${capBtn}${cm}</div></div>`;
 }
 
 const BOARD_NOTE = {
@@ -478,7 +487,7 @@ function walkBoard(st, forceFlip, opening) {
   const capBtn = opening ? capBtnHTML() : '';
   return `<div class="bwrap wkwrap${opCls}"><div class="board wkboard${full ? ' wklabfull' : ''}" role="img" aria-label="${esc(st.h)}"${st.anim ? ' data-wkanim="1"' : ''}>${h}${st.anim ? '<span class="wkanim"></span>' : st.cap ? `<span class="wkanim">${esc(st.cap)}</span>` : ''}${arrows ? `<svg class="lparrows" viewBox="0 0 8 8" aria-hidden="true">${arrows}</svg>` : ''}</div>` +
     (st.anim && st.anim.manual ? `<div class="wkmanual"><button class="btn ghost" data-wkstep="-1" disabled>‹ Back</button><span class="wkcount"></span><button class="btn main" data-wkstep="1">Next step ›</button></div>` : '') +
-    `<div class="bturn"><i class="${flip ? 'tb' : 'tw'}"></i>${flip ? 'Black' : 'White'} side at the bottom${sw}${capBtn}</div></div>`;
+    `<div class="bturn"><i class="${flip ? 'tb' : 'tw'}"></i>${flip ? 'Black' : 'White'} side at the bottom${sw}${capBtn}${window.Calc ? Calc.btn(st.fen, flip) : ''}</div></div>`;
 }
 function placeCaps() {
   document.querySelectorAll('.wkboard').forEach(b => {
