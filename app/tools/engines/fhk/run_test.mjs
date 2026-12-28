@@ -1,5 +1,5 @@
 // Runs app/engines/fhk/test.html in Chromium and saves the result.
-//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play> <out.json>
+//   node run_test.mjs <app address, e.g. http://127.0.0.1:8000/> <files|perft|positions|game|play|coach|lab> <out.json>
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 const [base, part, out] = process.argv.slice(2);
@@ -24,6 +24,22 @@ if (part === 'play') {                                     // the real Play tab:
   await page.context().setOffline(true); await page.reload(); // and without the internet
   r.offline = await page.evaluate(async () => { const a = await Engines.fhk.analyze('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', { time: 300 }); return { core: await Engines.fhk.core(), move: a.san, eval: a.evalText }; });
   r.ok = r.controlled && r.offline.core === 'wasm-net' && r.offline.move === 'Rd8#' && /Why FHK played/.test(r.why);
+} else if (part === 'coach') {                             // the coach set to FHK: its card, and its answer to a weak move
+  await page.addInitScript(() => localStorage.setItem('chesscourse.coach.v1', JSON.stringify({ on: true, speed: 'full', eng: 'fhk', method: 'course', opening: '' })));
+  await page.goto(new URL('#play', base).href); await page.locator('[data-pmodesel="human"]').first().click(); await page.locator('[data-peng="fhk"]').first().click(); await page.locator('[data-pa="start"]').first().click();
+  const ready = () => page.waitForFunction(() => { const t = (document.getElementById('coach') || {}).innerText || ''; return /Coach:/.test(t) && !/checking deeper|thinking/.test(t); }, null, { timeout: 90000 });
+  await ready(); await page.locator('[data-sq="g2"]').first().click(); await page.waitForTimeout(400); await page.locator('[data-sq="g4"]').first().click();
+  await page.locator('[data-cdrop="you"]').waitFor({ timeout: 90000 }); await ready();
+  for (const k of ['you', 'why']) await page.locator(`[data-cdrop="${k}"] > summary`).click();
+  await page.screenshot({ path: out.replace('.json', '-game.png'), fullPage: true });
+  r = { card: await page.evaluate(() => document.getElementById('coach').innerText) }; r.ok = /costs [0-9.]+ pawns/.test(r.card) && /PLAN/i.test(r.card) && /HIS THREAT/i.test(r.card);
+} else if (part === 'lab') {                               // Puzzle Lab with FHK: every step of its calculation, and the first 12 puzzles
+  await page.addInitScript(() => localStorage.setItem('chesscourse.adamver', 'fhk'));
+  await page.goto(new URL('puzzle-lab/', base).href); await page.waitForSelector('#board img'); await page.click('#start');
+  await page.waitForFunction(() => /step 1 of/.test(document.getElementById('ccount').textContent), null, { timeout: 90000 });
+  const steps = []; for (;;) { steps.push(await page.locator('#cbody .now').innerText()); if (await page.locator('#cnext').isDisabled()) break; await page.click('#cnext'); if (/^Depth 6/.test(steps[steps.length - 1])) await page.screenshot({ path: out.replace('.json', '-depth.png'), fullPage: true }); }
+  await page.click('#test'); await page.waitForFunction(() => /\/12 solved/.test(document.getElementById('testout').textContent), null, { timeout: 400000 });
+  r = { steps, solved: await page.locator('#testout').innerText() }; r.ok = steps.some(s => /What does he want/.test(s)) && steps.some(s => /^Depth 8/.test(s)) && steps.some(s => /main line/.test(s)) && /^Final choice/.test(steps[steps.length - 1]);
 } else {
   await page.goto(new URL('engines/fhk/test.html', base).href);
   r = await page.evaluate(p => FHKTest[p](), part);

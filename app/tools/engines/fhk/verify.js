@@ -2,7 +2,7 @@
  * Positions come from the games of match_adam.js; in every second one the last move is replaced by a random one, so that
  * there are also mistakes to punish, as in a student's game. Stockfish 19 lite (the app's own) values every legal move.
  * A move is "good" when it is at most half a pawn worse than Stockfish's best move (values are cut at 10 pawns).
- *   ideas:  for every legal move that shows an idea and does not leave a piece hanging: how often is it good? how often the best?
+ *   ideas:  for every legal move that shows an idea and after which he can take nothing and has no mate in one: how often is it good? how often the best?
  *   pairs:  the same for two ideas in one move
  *   coach:  FHK's own move, the threat it names, and its "prophylaxis" label, on every fourth position */
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -33,10 +33,11 @@ async function values(fen, only) {                         // every legal move -
     const me = c.turn(), a = AdamCore.fromChess(c), pc = new Chess(fens[fens.length - 1]), lu = moves[moves.length - 1], lm = pc.move({ from: lu.slice(0, 2), to: lu.slice(2, 4), promotion: lu[4] });
     const last = { f: AdamCore.sqIdx(lm.from), t: AdamCore.sqIdx(lm.to), captured: lm.captured }, adam = {};
     Adam.think(fen, { level: 1, method: 'engine', all: true, moves, fens }).candidates.forEach(q => { adam[q.uci] = q.rules.filter(r => r.v > 0).map(r => r.id); });
-    for (const m of c.moves({ verbose: true })) {
+    const legal = c.moves({ verbose: true }), nets = FHKIdeas.nets(legal.map(q => { const z = FHKCoach.boardMove(q, me); return [AdamCore.make(a, z), z]; }), me);
+    for (const [at, m] of legal.entries()) {
       const u = m.from + m.to + (m.promotion || ''); if (v[u] == null) continue;
       const mv = FHKCoach.boardMove(m, me), k = new Chess(fen); k.move(m);
-      const r = FHKIdeas.ideas(a, AdamCore.make(a, mv), mv, me, { last, mate: k.in_checkmate() }), good = +(top - v[u] <= 50), best = +(top === v[u]);
+      const r = FHKIdeas.ideas(a, AdamCore.make(a, mv), mv, me, { last, mate: k.in_checkmate(), nets: { v: nets.v[at], max: nets.max, second: nets.second } }), good = +(top - v[u] <= 50), best = +(top === v[u]);
       hit(R.all, good, best);
       if (r.safe || k.in_checkmate()) {
         const ids = [...new Set(r.list.map(i => i.id).concat(adam[u] || []))].sort();

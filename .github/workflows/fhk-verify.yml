@@ -28,7 +28,7 @@ jobs:
       - name: Check
         run: |
           F=$(find games -name '*.json' | sort | awk 'NR % 5 == ${{ matrix.shard }} % 5' | paste -sd,)
-          for i in 0 1 2 3; do timeout 1500 node app/tools/engines/fhk/verify.js "$F" 110 $((${{ matrix.shard }} * 4 + i + 1)) v-$((${{ matrix.shard }} * 4 + i)).json & done; wait; ls -l v-*.json
+          for i in 0 1 2 3; do timeout 1500 node app/tools/engines/fhk/verify.js "$F" 90 $((${{ matrix.shard }} * 4 + i + 1)) v-$((${{ matrix.shard }} * 4 + i)).json & done; wait; ls -l v-*.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'verify-${{ matrix.shard }}', path: 'v-*.json' }

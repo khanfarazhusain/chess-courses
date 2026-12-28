@@ -161,8 +161,22 @@
     return out;
   }
 
+  /* ---------- the count before every move ---------- */
+  // the most he can win with one capture (my best recapture counted), or 20000 when he mates in one
+  function loss(b, me) {
+    const o = opp(me); let n = 0;
+    if (M.mateInOne(b, o)) return 20000;
+    for (const m of C.legal(b, o, true)) n = Math.max(n, (m.cap ? VAL[m.cap] : 0) + (m.promo ? 800 : 0) - Math.max(0, see(make(b, m), m.t, me)));
+    return n;
+  }
+  // what a move wins at once minus what he can take back anywhere on the board
+  const net = (b, mv, me) => (mv.cap ? VAL[mv.cap] : 0) + (mv.promo ? VAL[mv.promo] - 100 : 0) - loss(b, me);
+  /* all moves together: which one wins most, and is one of them the only one that loses nothing? moves = [[b, mv], ...] */
+  function nets(moves, me) { const v = moves.map(([b, mv]) => net(b, mv, me)), s = v.slice().sort((p, q) => q - p); return { v, max: s[0], second: s.length > 1 ? s[1] : -20000 }; }
+
   /* ---------- all ideas of one move, by name ---------- */
   const TITLE = {
+    'R:best-win': 'Win the most, after counting what he can take', 'R:big-win': 'Win a piece or more, after counting what he can take', 'R:only-safe': 'Play the only move that loses nothing', 'R:win-check': 'Win material with check',
     'T:checkmate': 'Checkmate ends the game', 'T:wins-material': 'Take a piece that costs nothing', 'T:recapture': 'Take back at once',
     'C:castle': 'Castle', 'C:piece-up': 'Give a piece more squares', 'C:lines-open': 'Open lines for my pieces', 'C:restrict': 'Take squares away from his pieces', 'C:king-hits-up': 'Point one more piece at his king', 'C:king-safer': 'Take attackers away from my king',
     'C:saves': 'Save the piece that hangs', 'C:attacks-loose': 'Attack a piece that is not protected', 'C:new-passer': 'Make a passed pawn', 'C:his-pawns-worse': 'Spoil his pawns', 'C:centre-up': 'Control the centre more', 'C:rook-file': 'Rook to an open file', 'C:seventh': 'Rook or queen to the seventh rank',
@@ -174,12 +188,19 @@
     const win = mv.cap ? VAL[mv.cap] - Math.max(0, see(b, mv.t, o)) : 0;
     if (mv.cap && win >= 100) add('T:wins-material', null, `it takes the ${NAME[mv.cap]} on ${S(mv.t)} and he cannot win it all back`, ['U022']);
     if (mv.cap && extra.last && extra.last.captured && extra.last.t === mv.t && win >= 0) add('T:recapture', null, `he took on ${S(mv.t)} and I take back`, ['U021']);
+    if (extra.nets) {                                        // the count over all my moves (nets above)
+      const { v, max, second } = extra.nets, gain = v > 0 ? `it wins about ${Math.round(v / 100)} and he can take nothing better anywhere` : '';
+      if (v >= 100 && v === max) add('R:best-win', null, gain, ['U022', 'U024']);
+      if (v >= 300 && v === max) add('R:big-win', null, gain, ['U022', 'U024']);
+      if (v >= 100 && v === max && inCheck(b, o)) add('R:win-check', null, 'the capture gives check, so he has no time to take back elsewhere', ['U122', 'U022']);
+      if (v > -100 && v === max && second <= v - 200) add('R:only-safe', null, `every other move loses at least ${Math.round((v - second) / 100)} more by simple counting`, ['U023', 'U024']);
+    }
     M.tactics(a, b, mv, me, extra).forEach(x => add('T:' + x.id, x.name[0].toUpperCase() + x.name.slice(1), x.why, x.lessons));
     const ch = changes(a, b, mv, me);
     ch.filter(c => c.good).forEach(c => add('C:' + c.id, null, c.text, c.lessons));
     plans(a, me).slice(0, 3).forEach(p => { if (p.fits(mv, b)) add('P:' + p.id, 'Plan: ' + p.name, p.text, p.lessons); });
-    return { list: out, safe: safe && !ch.some(c => c.id === 'leaves-loose'), changes: ch };
+    return { list: out, safe: extra.nets ? extra.nets.v > -100 : safe && !ch.some(c => c.id === 'leaves-loose'), changes: ch };
   }
-  const API = { pawns, plans, changes, board, ideas, flaws, holes, material, squares, kingHits, isEnd, TITLE };
+  const API = { nets, loss, pawns, plans, changes, board, ideas, flaws, holes, material, squares, kingHits, isEnd, TITLE };
   if (node) module.exports = API; else root.FHKIdeas = API;
 })(typeof self !== 'undefined' ? self : this);

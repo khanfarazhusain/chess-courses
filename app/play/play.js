@@ -43,7 +43,7 @@
       level: s => `Level ${s.level || 5} · ${ADAM3_LV[(s.level || 5) - 1][1]}`, eloOf: () => null },
     { id: 'fhk', name: 'FHK', ic: '🚀', tag: 'Own engine · built in · strong, and says why',
       note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons (in Hinglish). It has no measured Elo here, so games do not change your rating.',
-      def: { level: 2 }, opts: (s, G) => ({ level: s.level, fens: G.fens.slice(0, -1) }),
+      def: { level: 2 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${FHK_LV[s.level - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
@@ -266,9 +266,9 @@
 
   // Adam 4.0 and FHK: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
-    Engines.bestMove(eng, fen, o).then(r => {
+    (eng === 'fhk' ? Engines.fhk.coach(fen, o) : Engines.bestMove(eng, fen, o)).then(r => {
       if (G !== g || g.moves.length !== ply + 1 || !r.reasons) return;
-      g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine };
+      g.why2 = { who: E(eng).name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine, coach: r.coach, line: r.line, depth: r.depth };
       saveP(); draw();
     }).catch(() => { /* the game goes on without the reasons */ });
   }
@@ -315,7 +315,12 @@
     stats.engineMoves++;
     G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
-    if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
+    if (cvc() && G.speed === 'next' && pl.eng === 'fhk') {      // FHK explains its own move
+      const o = Object.assign(eng.opts(pl.s, G), { moves: G.moves.slice() }); thinking = true; draw();
+      try { const q = await Engines.fhk.coach(ch.fen(), o); G.why2 = q.bestmove === uci ? { who: 'FHK', by: 'FHK', own: true, san: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
+      if (my !== tok) return;
+      thinking = false;
+    } else if (cvc() && G.speed === 'next' && !isAdam(pl.eng)) {
       const coach = D.set.eng === 'adam4' ? 'adam4' : 'adam2';
       const before = ch.fen(), san = (ch.moves({ verbose: true }).find(m => m.from + m.to + (m.promotion || '') === uci) || {}).san;
       thinking = true; draw();
@@ -522,6 +527,7 @@
   function whyCard() {
     const w = G.why2; if (!w || !(cvc() ? w.by || [G.sides.w.eng, G.sides.b.eng].some(isAdam) : explains(G.eng))) return '';
     const who = escp(w.who || 'Adam');
+    if (w.coach && window.FHKView) return fold('why', `🧑‍🏫 Why FHK played ${escp(w.san)}`, '<p class="muted small">FHK speaks here: “I” is FHK, “he” is the other side.</p>' + FHKView.card(w), 'pwhy');
     if (!w.phase) return fold('why', `${E(G.eng).ic} Why ${who} played ${escp(w.san)}`, `<ul class="pwl">${w.reasons.map(r => `<li>${escp(r)}</li>`).join('')}</ul>`, 'pwhy');
     return fold('why', `🧑‍🏫 ${w.by ? `${escp(w.by)} played ${escp(w.san)} · ${who} would play ${escp(w.adam)}` : `Why ${who} played ${escp(w.san)}`} <small>${escp(w.phase.name)}</small>`, `
       <ul class="pwl">${w.reasons.map(r => `<li>${lk(escp(r))}</li>`).join('')}</ul>

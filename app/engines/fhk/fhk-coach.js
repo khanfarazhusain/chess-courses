@@ -44,8 +44,10 @@ var FHKCoach = (function () {
   // the ideas of one move, with its board before and after
   function look(x, uci, extra) {
     const c = new Chess(x.d.fen), m = c.move(split(uci)), mv = boardMove(m, x.me), b = C.make(x.a, mv);
-    const r = I.ideas(x.a, b, mv, x.me, Object.assign({ last: x.last, mate: c.in_checkmate() }, extra));
-    return { m, mv, b, after: c.fen(), over: c.game_over(), check: c.in_check(), list: r.list.map(i => Object.assign(i, verified(i.id))), changes: r.changes };
+    if (!x.nets) { const l = x.ch.moves({ verbose: true }), n = I.nets(l.map(q => { const z = boardMove(q, x.me); return [C.make(x.a, z), z]; }), x.me); x.nets = { ...n, by: new Map(l.map((q, i) => [q.from + q.to + (q.promotion || ''), n.v[i]])) }; }
+    const r = I.ideas(x.a, b, mv, x.me, Object.assign({ last: x.last, mate: c.in_checkmate(), nets: { v: x.nets.by.get(uci), max: x.nets.max, second: x.nets.second } }, extra));
+    return { m, mv, b, after: c.fen(), over: c.game_over(), check: c.in_check(), list: r.list.map(i => Object.assign(i, verified(i.id), r.safe || c.in_checkmate() ? {} : { rule: false })),   // the check against Stockfish was made with safe moves only
+      changes: c.in_check() ? r.changes.filter(q => q.id !== 'leaves-loose') : r.changes };      // after a check he has no time to take
   }
   // patterns in the line, named move by move
   function inLine(fen, pv) {
@@ -131,6 +133,7 @@ var FHKCoach = (function () {
     const w = best.m, T = i => ideas.find(z => z.id === 'T:' + i);
     const lead = T('checkmate') ? 'It is checkmate.' : mine.calc > MATE / 2 ? `It leads to mate in ${Math.ceil((MATE - mine.calc) / 2)}.` : L.length === 1 ? 'It is the only legal move.'
       : quiet && ['prophylaxis', 'threat'].includes(quiet.label) ? quiet.text : T('wins-material') ? `It wins material: ${T('wins-material').why}.` : ideas.find(z => z.id.startsWith('T:')) ? (z => `${z.title}: ${z.why}.`)(ideas.find(z => z.id.startsWith('T:')))
+      : ideas.find(z => z.id === 'R:only-safe') ? (z => `It is the only move that loses nothing: ${z.why}.`)(ideas.find(z => z.id === 'R:only-safe'))
       : line.find(z => z.i % 2 === 0 && z.i) ? (z => `It prepares ${z.san} (${z.name}).`)(line.find(z => z.i % 2 === 0 && z.i)) : quiet ? quiet.text : kept[0] ? kept[0].why[0].toUpperCase() + kept[0].why.slice(1) + '.' : ideas[0] ? ideas[0].why : 'The calculation finds nothing better.';
     const reasons = [lead]; if (lost >= 100 && L.length > 1) reasons.push(`The next best move, ${second.san}, is ${lost > MATE / 2 ? 'much worse' : `about ${(lost / 100).toFixed(1)} worse`}.`);
     const reply = pv[1] ? { uci: pv[1], san: sanLine(d.fen, pv)[1] } : null;

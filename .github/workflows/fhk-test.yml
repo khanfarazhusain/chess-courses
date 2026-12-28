@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [files, perft, positions, game, play]
+        part: [files, perft, positions, game, play, coach, lab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
