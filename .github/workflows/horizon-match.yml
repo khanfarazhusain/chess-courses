@@ -3,7 +3,7 @@ name: Horizon match
 on:
   workflow_dispatch:
   push:
-    branches: ['lab-horizon*']
+    branches: ['lab-horizon-match*']
 permissions:
   contents: read
 jobs:

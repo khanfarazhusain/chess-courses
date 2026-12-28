@@ -582,7 +582,7 @@
   function reviewCard() {
     if (!G.result) return '';
     const v = G.review, id = G.reviewer || CoachPick.get(), who = CoachPick.name(id), pick = cvc() || G.moves.length < 6 ? '' : CoachPick.select(undefined, id);
-    if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `${pick}<p class="muted small">${G.reviewing ? who + ' is reading your game…' + (deep(id) ? ' It looks at every move at its highest level, so a long game takes a minute or two.' : '') : 'Too short to review.'}</p>`, 'pwhy');
+    if (!v) return fold('rev', `🧑‍🏫 ${who}'s review`, `${pick}<p class="muted small">${G.reviewing ? who + ' is reading your game…' + (id === 'fhk' ? ' It looks at every move at its highest level, so a long game takes a minute or two.' : '') : 'Too short to review.'}</p>`, 'pwhy');
     return fold('rev', `🧑‍🏫 ${who}'s review <small>${v.moments.length} moment${v.moments.length === 1 ? '' : 's'}</small>`, `${pick}<p><b>${escp(v.conclusion)}</b></p>
       ${v.moments.slice(0, 6).map(m => `<p class="small"><b>${Math.floor(m.ply / 2) + 1}${m.ply % 2 ? '…' : '.'} ${escp(m.move)}</b> (${who}: ${escp(m.best)}): ${escp(m.note)}</p>`).join('')}`, 'pwhy');
   }

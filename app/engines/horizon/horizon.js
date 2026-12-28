@@ -3,7 +3,7 @@
 (function () {
   const E = window.Engines;
   // 2 to 4 are Horizon's own Bullet, Blitz and Rapid
-  const horizon = E.own('horizon', { name: 'Horizon', file: 'horizon/horizon-worker.js', start: { book: true },
+  const horizon = E.own('horizon', { name: 'Horizon', file: 'horizon/horizon-worker.js', start: { book: true }, coach: { time: 300, quick: 15 },
     levels: [{ depth: 2, time: 5000 }, { depth: 4, time: 150 }, { depth: 6, time: 400 }, { depth: 7, time: 1000 }, { time: 3000 }] });
   E.register('horizon', {
     label: 'Horizon (own engine)', builtin: true, files: [],
