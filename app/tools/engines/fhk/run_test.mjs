@@ -14,8 +14,11 @@ if (part === 'play') {                                     // the real Play tab:
   await page.locator('[data-peng="fhk"]').first().click();
   await page.screenshot({ path: out.replace('.json', '-picker.png') });
   await page.locator('[data-pa="start"]').first().click();
-  await page.locator('[data-sq="e2"]').first().click(); await page.locator('[data-sq="e4"]').first().click();
-  await page.locator('[data-fold="why"]').waitFor({ timeout: 60000 }); await page.locator('[data-fold="why"] summary').click();
+  await page.waitForTimeout(1000); await page.locator('[data-sq="e2"]').first().click(); await page.waitForTimeout(400); await page.locator('[data-sq="e4"]').first().click();
+  try { await page.locator('[data-fold="why"]').waitFor({ timeout: 30000 }); } catch (e) {
+    await page.screenshot({ path: out.replace('.json', '-failed.png') });
+    console.log(await page.evaluate(() => ({ stats: Play.stats, saved: JSON.parse(localStorage.getItem('chesscourse.play.v1') || '{}').game, text: document.body.innerText.slice(0, 600) })), errors); throw e; }
+  await page.locator('[data-fold="why"] summary').click();
   await page.locator('[data-fold="why"]').scrollIntoViewIfNeeded(); await page.screenshot({ path: out.replace('.json', '-game.png'), fullPage: true });
   r = { why: await page.locator('[data-fold="why"]').innerText(), controlled: await page.evaluate(() => !!navigator.serviceWorker.controller) };
   await page.context().setOffline(true); await page.reload(); // and without the internet
