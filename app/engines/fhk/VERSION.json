@@ -1,0 +1,59 @@
+{
+ "engine": "FHK",
+ "source": "https://github.com/khanfarazhusain/minds-eye-chess/tree/edee4dd13dbe48ba03d1c4d4aaaede1802abaa7d/engine",
+ "commit": "edee4dd13dbe48ba03d1c4d4aaaede1802abaa7d",
+ "commit_date": "2026-12-14",
+ "engine_core": "v147 (fhk.wasm and fhk-net.bin, last changed in ca9def8, 2026-11-15)",
+ "copied": "2026-12-28",
+ "own_files": [
+  "fhk-analyze.js",
+  "fhk-coach.js",
+  "fhk-engine.js",
+  "fhk-ideas.js",
+  "fhk-verified.js",
+  "test.html",
+  "test.js",
+  "VERSION.json"
+ ],
+ "files": {
+  "me-engine.js": {
+   "upstream_sha256": "f8169e459b37566470f341e38278dbb4b3c211288fc121d3876dbab68c4ab8a6"
+  },
+  "me-rules.js": {
+   "upstream_sha256": "96a178d62c9388896931ca15b2f3a2f9c2001daed723279ad5413d4f0fd96b67"
+  },
+  "me-explain.js": {
+   "upstream_sha256": "37c3fe1bf8be38c31e8c3b705894064b0f06f7a19edb950ee7e5141a856dbb19"
+  },
+  "me-uci.js": {
+   "upstream_sha256": "c02c16cd89d9f62da9aa9487841a1477eed182e03ebfc2843425a5462f038405"
+  },
+  "me-worker.js": {
+   "upstream_sha256": "a6716a3521736fa0c0916d51a3c8a797d57d8c604229a64245504ea56f2d58d4",
+   "here_sha256": "4228052942114671dbf04d7e243584f9b5d00630405b4b436ee4b32f81004707",
+   "changed": "loads fhk-analyze.js and, for the coach, fhk-ideas.js and fhk-coach.js; three more commands ('think', 'coach', 'explain')"
+  },
+  "fhk.wasm": {
+   "upstream_sha256": "47bc78b1f6c9a078d958e6b6a00dad8412676e784144c97f8528252eb4b5471b"
+  },
+  "fhk-wasm.js": {
+   "upstream_sha256": "357976ccc51efffa8fa88e60ff9841a7bbff9923d10c0d2ef086beb203543b64",
+   "here_sha256": "7d04f235460f20cd04aefa1229aceb993d236fafb11b7ce7750616f47d622f8a",
+   "changed": "go() takes onIter, which is called after every finished depth, so the calculation can be shown"
+  },
+  "fhk-net.bin": {
+   "upstream_sha256": "c8aa7869757f31ecfe9d0ca604b47c3d1d56e424e93ad14fa2be86f841efdf09"
+  },
+  "sf-worker.js": {
+   "upstream_sha256": "74c98e5e8c334eb37f82ebc27b170985f599f31fca7e0b2a0850d4314331a101",
+   "here_sha256": "7012b367f01a194e33c3190e6ec8970b2dd54af45ebd2ef82921e8b431f8327d",
+   "changed": "Stockfish itself is taken from ../stockfish/, which the app already has"
+  },
+  "positions.json": {
+   "upstream_sha256": "4d7ac54add34df8c63f6fb04f1d5f1a605ec3e9708a15104d51e8535b915309d"
+  },
+  "examples.json": {
+   "upstream_sha256": "c93b02bd32bd77c9638128d40a40077dec2f09b10aee0e1e3b25ef05a3ff54fa"
+  }
+ }
+}

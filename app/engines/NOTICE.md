@@ -16,6 +16,7 @@ because it ships and runs the engines below. Its complete source code is at
 | ONNX Runtime Web | 1.31.1 | MIT | `engines/ort/` (unmodified) | <https://github.com/microsoft/onnxruntime> |
 | Patricia (Adam Kulju), compiled to WebAssembly with SIMD for this app; NNUE nets fingolfin, finarfin, feanor embedded | 5.1, commit `7b5efc365306221c3e21754b91f326c63b0b5e2a` | MIT | `engines/patricia/` | <https://github.com/Adam-Kulju/Patricia> (build: `tools/engines/patricia/`) |
 | Leela Chess Zero network T1-256x10-distilled-swa-2432500 (LCZero project), converted to ONNX with `lc0 leela2onnx` (lc0 commit `33195d5`), weights stored as fp16 | from `t1-256x10-distilled-swa-2432500.pb.gz`, SHA-256 `bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406`; ONNX file SHA-256 `7e0b1de7f3f6cf1c4becc8b9151cddf0ccec0ca9799999e40ac45b80d5dc9e7a` | GPL-3.0 (lc0 is GPL-3.0-or-later; the networks are distributed with it on the same terms) | `engines/lc0/` | <https://github.com/LeelaChessZero/lc0>, <https://lczero.org/play/networks/bestnets/> |
+| FHK engine and FHK-Net, by the owner of this app | minds-eye-chess commit `edee4dd` | own code, part of this app | `engines/fhk/` (`VERSION.json` lists the changes) | <https://github.com/khanfarazhusain/minds-eye-chess/tree/main/engine> |
 | chess.js | 0.13.4 | BSD-2-Clause | `practice/chess.js` | <https://github.com/jhlywa/chess.js> |
 
 Licence texts: GPL v3 in `engines/stockfish/COPYING.txt`, AGPL v3 in `engines/LICENSE-AGPL-3.0.txt`,

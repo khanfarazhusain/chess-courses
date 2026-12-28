@@ -1,11 +1,12 @@
-/* Analyze a game with Adam 2.0 (route study/analyze/<game id | now | new>).
+/* Analyze a game with a coach: Adam 2.0, Adam 4.0 or FHK (route study/analyze/<game id | now | new>).
    Step through the moves, see Adam's move for every position (green arrow), how good the played move was, try your
    own moves on the board, and get a report of the whole game. */
 (() => {
   const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', NOW = 'analyze_now';
   const h = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let main = null, G = null, key = '', token = 0, level = 3, msg = '';
-  let ver = localStorage.getItem('chesscourse.adamver') === 'adam4' ? 'adam4' : 'adam2';    // which Adam analyses
+  let ver = CoachPick.get();                                // which coach analyses
+  const who = () => CoachPick.name(ver), F = () => ver === 'fhk', lev = () => (F() ? 5 : level);   // FHK always at its highest level
   const uciOf = m => m.from + m.to + (m.promotion || '');
   const mk = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
   const on = () => /^#?study\/analyze/.test(location.hash.replace(/^#\/?/, '#'));
@@ -43,26 +44,33 @@
   async function think(g, p) {
     if (g.best[p]) return g.best[p];
     const c = new Chess(g.fens[p]); if (c.game_over()) return (g.best[p] = { over: c.in_checkmate() ? 'Checkmate' : 'Draw' });
-    return (g.best[p] = await Engines.bestMove(ver, g.fens[p], Object.assign({ lane: 'coach', level, method: 'engine', all: true }, history(g, p))));
+    return (g.best[p] = await Engines.bestMove(ver, g.fens[p], Object.assign({ lane: 'coach', level: lev(), method: 'engine', all: true, own: 'Analyze' }, history(g, p))));
   }
-  async function judge(g, p) {                              // the move that led to position p
+  async function judge(g, p, lane) {                              // the move that led to position p
     if (p < 1) return null;
-    return g.verdict[p] || (g.verdict[p] = await Engines[ver].explain(g.fens[p - 1], g.moves[p - 1], Object.assign({ level, method: 'engine' }, history(g, p - 1))));
+    return g.verdict[p] || (g.verdict[p] = await Engines[ver].explain(g.fens[p - 1], g.moves[p - 1], Object.assign({ level: lev(), method: 'engine', lane }, history(g, p - 1))));
   }
   async function look() {
     const g = G, p = g.ply, my = ++token;
     try {
-      await judge(g, p); if (my !== token || g !== G) return; paint();
-      await think(g, p); if (my !== token || g !== G) return; paint();
-    } catch (e) { if (my === token && g === G) { msg = 'Adam could not analyse: ' + ((e && e.message) || e); paint(); } }
+      if (F()) { Engines.fhk.drop('Analyze'); await new Promise(f => setTimeout(f, 200)); if (my !== token || g !== G) return; }   // quick steps through the game: only the last position is calculated
+      const j = judge(g, p, 'Analyze').then(() => { if (my === token && g === G) paint(); }); if (!F()) await j; if (my !== token || g !== G) return;   // FHK does both at once
+      await think(g, p); if (my !== token || g !== G) return; paint(); await j;
+    } catch (e) { if (my === token && g === G) { msg = who() + ' could not analyse: ' + ((e && e.message) || e); paint(); } }
   }
   async function report() {
     const g = G, run = ++g.running;
-    for (let p = 1; p <= g.moves.length; p++) {
-      try { await judge(g, p); } catch (e) { break; }
-      if (g !== G || run !== g.running || !on()) return;
-      g.report = { done: p }; paint();
-    }
+    let next = 1, done = 0, stop = false;
+    await Promise.all(Array.from({ length: F() ? Engines.fhk.LANES : 1 }, async (_, lane) => {
+      while (!stop && next <= g.moves.length) {
+        const p = next++;
+        try { await judge(g, p, lane); } catch (e) { stop = true; break; }
+        if (g !== G || run !== g.running || !on()) { stop = true; return; }
+        g.report = { done: ++done }; paint();
+      }
+    }));
+    if (F()) Engines.fhk.freeLanes();
+    if (g !== G || run !== g.running || !on()) return;
     g.report = { done: g.moves.length, full: true }; paint();
   }
 
@@ -74,11 +82,12 @@
     let out = '';
     if (p) {
       const t = tag(v);
-      out += `<p class="anv"><b>${num(p)} ${h(g.sans[p - 1])}</b> ${!v ? '<span class="muted">checking…</span>' : t ? `<span class="sttag ${t[2]}">${t[1]}</span>` : ''}${t && v.lost >= 50 ? ` <span class="muted">−${(Math.min(v.lost, 2000) / 100).toFixed(1)} · Adam: <b>${h(v.adam.san)}</b></span>` : ''}</p>`;
+      out += `<p class="anv"><b>${num(p)} ${h(g.sans[p - 1])}</b> ${!v ? '<span class="muted">checking…</span>' : t ? `<span class="sttag ${t[2]}">${t[1]}</span>` : ''}${t && v.lost >= 50 ? ` <span class="muted">−${(Math.min(v.lost, 2000) / 100).toFixed(1)} · ${who()}: <b>${h(v.adam.san)}</b></span>` : ''}</p>`;
     }
-    out += `<p class="anb">🧑‍🏫 ${!b ? '<span class="muted">Adam is thinking…</span>' : b.over ? `<b>${b.over}</b>` : `Adam plays <b>${h(b.san)}</b>`}</p>`;
+    out += `<p class="anb">🧑‍🏫 ${!b ? `<span class="muted">${who()} is thinking…</span>` : b.over ? `<b>${b.over}</b>` : `${who()} plays <b>${h(b.san)}</b>`}</p>`;
     const why = (b && b.reasons ? b.reasons.slice(0, 4) : []).map(x => `<li>${h(x)}</li>`).join('');
     const broke = (v && v.broke ? v.broke.filter(x => x.v <= -20) : []).map(x => `<li>${h(g.sans[p - 1])}: ${h(x.why)} (${h(x.id)})</li>`).join('');
+    if (F() && b && b.coach) return out + (v && p && v.lost >= 50 ? FHKView.verdict(g.sans[p - 1], v) : '') + `<details class="androp" data-androp="why" ${g.openWhy ? 'open' : ''}><summary>Why ${h(b.san)}</summary>${FHKView.card(b)}</details>`;
     if (why || broke) out += `<details class="androp" data-androp="why" ${g.openWhy ? 'open' : ''}><summary>Why</summary><ul>${why}${broke}</ul></details>`;
     return out;
   }
@@ -86,7 +95,7 @@
     const g = G, r = g.report;
     if (!g.moves.length) return '';
     if (!r) return '<button class="btn main wide" data-an="report">📊 Report of the whole game</button>';
-    if (!r.full) return `<p class="muted">Adam is reading the game… ${r.done}/${g.moves.length}</p><div class="bar anbar"><i style="width:${Math.round(100 * r.done / g.moves.length)}%"></i></div>`;
+    if (!r.full) return `<p class="muted">${who()} is reading the game… ${r.done}/${g.moves.length}</p><div class="bar anbar"><i style="width:${Math.round(100 * r.done / g.moves.length)}%"></i></div>`;
     const white = g.start.split(' ')[1] === 'w', side = p => ((p % 2 === 1) === white ? 'w' : 'b');
     const S = { w: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] }, list = [];   // inaccuracy, mistake, blunder, moves, loss
     for (let p = 1; p <= g.moves.length; p++) {
@@ -117,11 +126,11 @@
       <div class="anleft">${boardPart()}
       <div class="annav">${nb(0, '⏮', 'First', !p)}${nb(p - 1, '◀', 'Previous', !p)}${nb(p + 1, '▶', 'Next', p >= end)}${nb(end, '⏭', 'Last', p >= end)}<button class="btn ghost" data-an="flip" aria-label="Flip the board">⇅</button></div></div>
       <div class="anright">
-      <section class="card">${msg ? `<p class="perr">${h(msg)}</p>` : ''}${verdictHTML()}</section>
+      <section class="card">${CoachPick.select()}${msg ? `<p class="perr">${h(msg)}</p>` : ''}${verdictHTML()}</section>
       <section class="card">${reportHTML()}<div class="anlist anmoves">${movesHTML()}</div></section>
-      <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${ver === 'adam4' ? 'Adam 4.0, level ' + level : 'Adam 2.0, level ' + level}</summary>
+      <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${who()}, level ${lev()}</summary>
         <textarea data-an-text rows="3" placeholder="Paste a PGN, moves (e4 e5 Nf3) or a FEN" aria-label="PGN or FEN"></textarea>
-        <div class="anrow"><select data-an-ver aria-label="Which Adam"><option value="adam2" ${ver === 'adam2' ? 'selected' : ''}>Adam 2.0</option><option value="adam4" ${ver === 'adam4' ? 'selected' : ''}>Adam 4.0</option></select><select data-an-level aria-label="Adam level">${(ver === 'adam4' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]).map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select><button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
+        <div class="anrow">${F() ? '' : `<select data-an-level aria-label="Level">${(ver === 'adam4' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]).map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select>`}<button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
     </div>`;
   }
   function paint() {
@@ -147,6 +156,7 @@
   }
   function view(el, r) {
     main = el;
+    if (ver !== CoachPick.get()) { ver = CoachPick.get(); if (G) { G.best = {}; G.verdict = {}; G.report = null; G.running++; } }   // chosen on another page
     const id = r[0] || 'new';
     if (!G || key !== id) { G = load(id); key = id; msg = ''; }
     main.innerHTML = html(); look();
@@ -172,10 +182,10 @@
   }
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.androp; if (k && G) G[k === 'why' ? 'openWhy' : 'openLoad'] = e.target.open; }, true);
   document.addEventListener('change', e => {
-    if (e.target.matches && e.target.matches('[data-an-ver]') && G) { ver = e.target.value; localStorage.setItem('chesscourse.adamver', ver); G.best = {}; G.verdict = {}; G.report = null; G.running++; paint(); look(); return; }
     if (!e.target.matches || !e.target.matches('[data-an-level]') || !G) return;
     level = +e.target.value; G.best = {}; G.verdict = {}; G.report = null; G.running++; paint(); look();
   });
+  CoachPick.onChange(v => { ver = v; if (!G) return; G.best = {}; G.verdict = {}; G.report = null; G.running++; msg = ''; if (on()) { paint(); look(); } });
   document.addEventListener('keydown', e => {
     if (!on() || !G || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === 'ArrowRight') step(G.ply + 1); else if (e.key === 'ArrowLeft') step(G.ply - 1);
