@@ -1,0 +1,43 @@
+name: fhk-strength
+on:
+  push:
+    branches: ['lab-fhk-strength*']
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y -q clang lld >/dev/null
+          cd lab-fhk
+          F="-DNNH=512 -DPARTIAL -DHLMR=5000 -DSE=8 -DIMPR1 -DHNEG=5000 -DCMOVE -DBBATT -DSEEBB -DGENBB -DIIR=4 -DTTEV -DRAZOR=250 -DQTTS"
+          clang --target=wasm32 -O3 -msimd128 -nostdlib -fno-builtin $F -Wl,--no-entry -Wl,--export-all -Wl,--allow-undefined -Wl,-z,stack-size=1048576 eng.c -o new.wasm
+          ls -l new.wasm
+      - uses: actions/upload-artifact@v4
+        with: { name: build, path: lab-fhk/new.wasm }
+  play:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: lab-fhk }
+      - run: |
+          (cd lab-fhk && gcc -O3 -march=native -DNATIVE -pthread -DNNH=512 -DPARTIAL -DHLMR=5000 -DSE=8 -DIMPR1 -DHNEG=5000 -DCMOVE -DBBATT -DSEEBB -DGENBB -DIIR=4 -DTTEV -DRAZOR=250 -DQTTS uci.c -o bot -lm)
+          O=app/engines/fhk/fhk.wasm N=app/engines/fhk/fhk-net.bin; mkdir -p out
+          run() { for p in 0 1 2 3; do node lab-fhk/match.js "$2" "$3" $4 $(( ${{ matrix.shard }} * 4 + p )) 80 out/$1-$p.json > out/$1-$p.txt 2>&1 & done; wait; }
+          # names: A is the first player
+          run new "wasm|lab-fhk/new.wasm|lab-fhk/new-net.bin|200|0" "wasm|$O|$N|200|0" 960
+          run search "wasm|lab-fhk/new.wasm|$N|200|0" "wasm|$O|$N|200|0" 480
+          run bot "uci|./lab-fhk/bot|lab-fhk/iter_1.bin|200|1" "wasm|$O|$N|200|0" 320
+          run level "wasm|$O|$N|1000|0" "wasm|$O|$N|5000|4" 80
+          tail -n 2 out/*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'res-${{ matrix.shard }}', path: out }
