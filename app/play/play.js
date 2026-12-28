@@ -493,13 +493,14 @@
     return h || '<span class="muted">No moves yet.</span>';
   }
 
+  const cmBtn = () => (window.Calc ? Calc.btn(shownPos().fen(), flipped(), 'btn ghost cmin') : '');
   function humanBtns(over) {
     return `${over ? `<button class="btn main" data-pa="analyze">🔍 Analyze</button><button class="btn ghost" data-pa="again">↻ Again</button><button class="btn ghost" data-pa="setup">⚙ Change</button>`
       : `<button class="btn ghost" data-pa="undo" ${G.moves.length ? '' : 'disabled'}>↶ Undo</button>
-         <button class="btn ghost" data-pa="flip">⇅ Flip</button>
+         <button class="btn ghost" data-pa="flip">⇅ Flip</button>${cmBtn()}
          <button class="btn ${sure === 'resign' ? 'danger' : 'ghost'}" data-pa="resign" ${G.moves.length < 1 ? 'disabled' : ''}>${sure === 'resign' ? 'Sure?' : '🏳 Resign'}</button>
          <button class="btn ${sure === 'new' ? 'danger' : 'ghost'}" data-pa="new">${sure === 'new' ? 'Sure?' : '＋ New'}</button>`}
-      ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>` : ''}`;
+      ${over ? `<button class="btn ghost" data-pa="flip">⇅ Flip</button>${cmBtn()}` : ''}`;
   }
 
   function gameHTML() {
@@ -535,7 +536,7 @@
         : sp === 'next' ? `<button class="btn main" data-pa="step1" ${thinking ? 'disabled' : ''}>${thinking ? 'Thinking…' : 'Next move ▶'}</button>`
         : `<button class="btn ${G.paused ? 'main' : 'ghost'}" data-pa="pause">${G.paused ? '▶ Play' : '⏸ Pause'}</button>
            <button class="btn ghost" data-pa="step1" ${G.paused && !thinking ? '' : 'disabled'}>⏭ One move</button>`}
-      <button class="btn ghost" data-pa="flip">⇅ Flip</button>
+      <button class="btn ghost" data-pa="flip">⇅ Flip</button>${cmBtn()}
       ${over ? '' : `<button class="btn ghost" data-pa="new">＋ New</button>`}
     </div>
     <div class="seg pspeed" role="group" aria-label="Speed">${[['next', '👆 Next'], ['slow', '🐢 Slow'], ['normal', 'Normal'], ['fast', '⚡ Fast']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-pspeed="${k}">${t}</button>`).join('')}</div>`;
