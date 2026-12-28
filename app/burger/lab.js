@@ -10,12 +10,24 @@
   const opt = (v, t, on) => `<option value="${v}" ${on ? 'selected' : ''}>${esc(t)}</option>`;
   function top() {
     const L = set(), R = Bu.run, weak = Object.keys(L.weak).length, right = L.right || 0, n = L.n || 0;
-    return `<div class="labtop"><div class="buctl"><label>Steps<select data-lab="mode">${MODES.map(m => opt(m[0], m[1], L.mode === m[0])).join('')}</select></label>
+    return `<details class="labtop" ${setOpen ? 'open' : ''}><summary><b>⚙ Settings</b><span>${esc(MODES.find(m => m[0] === L.mode)[1].split(':')[0])} · ${esc(L.pat === 'all' || L.pat === 'mixed' ? 'All mixed' : L.pat === 'weak' ? 'Missed patterns' : byId[L.pat] ? byId[L.pat].name : L.pat)} · ${LEVELS[L.lv][0]}</span></summary><div class="buctl"><label>Steps<select data-lab="mode">${MODES.map(m => opt(m[0], m[1], L.mode === m[0])).join('')}</select></label>
       <label>Pattern<select data-lab="pat">${opt('all', 'All mixed, no name', L.pat === 'all')}${opt('weak', `My missed patterns (${weak})`, L.pat === 'weak')}${FINGERS.map((f, i) => `<optgroup label="${f[0]}">${PATTERNS.filter(q => q.f === i).map(q => opt(q.id, q.name, L.pat === q.id)).join('')}</optgroup>`).join('')}${opt('mixed', 'No label at all', L.pat === 'mixed')}</select></label>
       <label>Level<select data-lab="lv">${opt('auto', `Follows me (now: ${LEVELS[L.lv][0]})`, L.auto)}${LEVELS.map((l, i) => opt(i, `${l[0]}, ${l[1]}`, !L.auto && L.lv === i)).join('')}</select></label></div>
-      <div class="labstat"><span>${n} puzzles</span><span>${n ? Math.round(100 * right / n) : 0}% right at once</span><span>${L.run || 0} in a row</span>${R && R.items.length && R.items[R.i] && R.items[R.i].again ? '<span>🔁 The same pattern again</span>' : ''}</div></div>`;
+      <div class="labstat"><span>${n} puzzles</span><span>${n ? Math.round(100 * right / n) : 0}% right at once</span><span>${L.run || 0} in a row</span>${R && R.items.length && R.items[R.i] && R.items[R.i].again ? '<span>🔁 The same pattern again</span>' : ''}</div></details>`;
   }
-  const draw = () => { main.innerHTML = `<div class="stack trn acr acrun" style="display:block">${top()}${Bu.html()}</div>`; };
+  /* The board, its buttons right under it, then the words. All of it fits the window: only the words scroll, and only when they are long (burger.css, .burgerlab). */
+  let setOpen = false, seenHead = '';
+  function draw() {
+    const was = main.querySelector('.acpanel'), y = was ? was.scrollTop : 0;
+    main.innerHTML = `<div class="stack trn acr acrun">${Bu.html()}${top()}</div>`;
+    const left = main.querySelector('.acleft'), panel = main.querySelector('.acpanel'); if (!left || !panel) return;
+    const box = document.createElement('div'); box.className = 'labbtn';
+    const ask = panel.querySelector('.bustep, .topts'), h = panel.querySelector('h3'); if (ask && h) box.append(h);      // the question stays with its answers
+    panel.querySelectorAll('.bustep, .topts, .tnav, .acsee').forEach(x => box.append(x)); if (box.querySelectorAll('.bustep').length === 1) box.classList.add('one');      // plus, minus and Check in one row
+    left.append(box);
+    const head = panel.textContent.slice(0, 80); if (head === seenHead) panel.scrollTop = y; seenHead = head;
+  }
+  document.addEventListener('click', e => { const d = main.querySelector('.labtop'); if (!d) return; if (e.target.closest('.labtop summary')) setOpen = !d.open; else if (!e.target.closest('.labtop')) setOpen = d.open = false; }, true);
   Bu.host = { root: () => main, draw, xp() {} };
   function choose(L) {
     if (L.pat === 'weak') { const w = Object.keys(L.weak); return w.length ? Bu.pick(w) : Bu.pick(PATTERNS).id; }
