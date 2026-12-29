@@ -20,9 +20,15 @@ ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--scale', type=float, default=1)
 a = ap.parse_args()
 k, n = map(int, a.shard.split('/'))
-rows = [l.split('\t') for l in gzip.open(pathlib.Path(__file__).with_name('puzzles.tsv.gz'), 'rt').read().split('\n')][k::n]
+here = pathlib.Path(__file__).parent
+read = lambda name: [l.split('\t') for l in gzip.open(here / name, 'rt').read().split('\n')]
+done = set()                                        # puzzles the app already has a report for are not checked again
+for f in (here / '../../burger/data').glob('*-[0-4].json'):
+    done.update(r[0] for r in json.load(open(f)))
+rows = [r for r in read('puzzles.tsv.gz') if r[0] not in done][k::n]
+quiet = read('quiet.tsv.gz')[k::n]                  # middlegame and endgame positions: id, kind, lesson, type, fen, the file's move
 if a.limit:
-    rows = rows[:a.limit]
+    rows, quiet = rows[:a.limit], quiet[:a.limit]
 
 
 def val(info, side):
@@ -71,5 +77,9 @@ with chess.engine.SimpleEngine.popen_uci(a.engine) as eng:
                 pos.append(look(eng, b, side, 5e5, 4, 1))
             b.push(m)
         out.append({'id': pid, 'ok': ok, 'pos': pos})
+    for pid, kind, lesson, typ, fen, move in quiet:    # every legal move; the answer is this Stockfish's move, not the file's
+        b = chess.Board(fen)
+        every = look(eng, b, b.turn, 3e6, b.legal_moves.count(), 3)
+        out.append({'id': pid, 'ok': True, 'pos': [every], 'best': max(every, key=lambda x: x[1])[0]})
 json.dump(out, open(a.out, 'w'), separators=(',', ':'))
 print(len(out), 'checked,', sum(not x['ok'] for x in out), 'not the best move')

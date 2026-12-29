@@ -4,7 +4,7 @@ name: Burger puzzles check
 on:
   workflow_dispatch:
   push:
-    paths: ['app/tools/burger/engine.py', 'app/tools/burger/puzzles.tsv.gz', '.github/workflows/burger-check.yml']
+    paths: ['app/tools/burger/engine.py', 'app/tools/burger/puzzles.tsv.gz', 'app/tools/burger/quiet.tsv.gz', '.github/workflows/burger-check.yml']
 permissions:
   contents: read
 jobs:
