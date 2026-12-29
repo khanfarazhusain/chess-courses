@@ -29,6 +29,20 @@
     } catch (e) { /* without them the playbook's own order still decides */ }
     return out;
   }
+  const OPENINGS = isNode ? require('./adam5-openings.js') : root.Adam5Openings;
+  /* which opening of 8D this game is: the latest document position the game has passed through */
+  function opening(fens) {
+    for (let i = fens.length - 1; i >= 0; i--) { const k = fens[i].split(' ').slice(0, 2).join(' '), o = OPENINGS.find(x => x.moves === k); if (o) return o; }
+    return null;
+  }
+  /* is this move one the document names for this side? Black's are written ...c5, White's Bd3 or f4-f5 */
+  function named(o, me, san, phase) {
+    if (!o) return false;
+    const text = phase === 'endgame' ? o.end : phase === 'opening' ? o.open : o.mid, s = san.replace(/[+#x]/g, '');
+    const list = me === 'b' ? (text.match(/\.\.\.[KQRBN]?[a-h][1-8](-[a-h][1-8])*/g) || []).map(t => t.slice(3))
+      : (text.match(/(?<![.\w])([KQRBN][a-h]?x?[a-h][1-8]|[a-h][1-8](?=-[a-h][1-8]))(-[a-h][1-8])*/g) || []).map(t => t.replace('x', ''));
+    return list.some(t => t === s || (/^[a-h]/.test(t) && t.split('-').includes(s)));
+  }
   const burger = (fen, uci) => { try { return scan().does(fen, uci); } catch (e) { return []; } };
   /* candidates: every check, capture and threat (CCT) and every move the Burger scan finds a job for */
   function candidates(fen) {
@@ -43,6 +57,8 @@
     }
     return out;
   }
+
+  const phaseOf = fen => { const b = fen.split(' ')[0]; let n = 0; for (const c of b.toLowerCase()) n += { n: 3, b: 3, r: 5, q: 9 }[c] || 0; return n <= 26 ? 'endgame' : +fen.split(' ')[5] <= 10 ? 'opening' : 'middlegame'; };
 
   function think(fen, opts = {}) {
     const t0 = Date.now(), C = root.Chess, ch = new C(fen);
@@ -61,9 +77,9 @@
       if (b) { pick = b.uci; source = 'course book'; }
     }
     if (!pick && Math.abs(best) < 90000) {                 // never trade a mate for a prettier move
-      const taught = lessons(fen, opts), list = [...cand].filter(([u]) => safe(u, SAME));
+      const op = opening([...(opts.fens || []), fen]), stage = phaseOf(fen), taught = lessons(fen, opts), list = [...cand].filter(([u]) => safe(u, SAME));
       for (const m of R.moves) if (safe(m.uci, SAME) && !cand.has(m.uci) && (taught.get(m.uci) || {}).pts > 0) list.push([m.uci, { rank: 9, jobs: 0, plan: 0, why: [] }]);
-      for (const [u, x] of list) { const t = taught.get(u); x.taught = t ? t.pts : 0; if (t) x.why = x.why.concat(t.why); }
+      for (const [u, x] of list) { const t = taught.get(u); x.taught = t ? t.pts : 0; if (named(op, me, new C(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san, stage)) { x.plan += 4; x.why.push(`${op.name}: the playbook's plan names this move.`); } if (t) x.why = x.why.concat(t.why); }
       for (const [u, x] of list) {
         if (ROUTINE.stops(fen, u, their)) x.rank = Math.min(x.rank, 7);                         // M104, M153: stop their idea
         if (scanned.mat.diff > 0) { const m = new C(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (m.captured && m.captured !== 'p') x.plan += 3; }   // M107, M159
@@ -80,7 +96,7 @@
     const info = { count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), san, reasons, their, stopped: ROUTINE.stops(fen, pick, their), strike: [...cand.values()].some(x => x.rank <= 4) };
     const line = [pick], walk = new C(ch.fen());                               // the expected line, for the four questions
     while (opts.explain && line.length < 5 && walk.moves().length) { const n = SEARCH.analyse(walk.fen(), { timeMs: Math.max(40, ms >> 3), gate: 1, judge: opts.judge || 'tuned' }).best; if (!n) break; walk.move({ from: n.slice(0, 2), to: n.slice(2, 4), promotion: n[4] }); line.push(n); }
-    return { bestmove: pick, san, source, count: info.count, targets: info.targets, own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons, routine: ROUTINE.routine(fen, pick, info), patterns: ROUTINE.patterns(fen, pick), verdict: opts.explain ? ROUTINE.verdict(fen, line, me) : null, depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
+    return { bestmove: pick, san, source, count: info.count, targets: info.targets, own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons, plan: (o => o && { name: o.name, text: phaseOf(fen) === 'endgame' ? o.end : phaseOf(fen) === 'opening' ? o.open : o.mid })(opening([...(opts.fens || []), fen])), routine: ROUTINE.routine(fen, pick, info), patterns: ROUTINE.patterns(fen, pick), verdict: opts.explain ? ROUTINE.verdict(fen, line, me) : null, depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
   }
   const Adam = { think, version: '5.0' };
   if (isNode) module.exports = Adam; else root.Adam5 = Adam;
