@@ -32,7 +32,7 @@ jobs:
           ( while sleep 60; do [ -f r.json ] && post; done ) &
           # below 0.9 it is a quick screening: both engines get the same smaller share of their time
           if awk "BEGIN{exit !($SCALE < 0.9)}"; then export TSCALE=$SCALE; fi
-          ADAM5_JUDGE=course ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/adam5 $O $GAMES $LEVEL 4 2>/dev/null
+          ADAM5_JUDGE=course ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/adam5 $O $GAMES $LEVEL 2 2>/dev/null
           post
       - uses: actions/upload-artifact@v4
         if: always()
