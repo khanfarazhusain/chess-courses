@@ -217,11 +217,21 @@
     return board(c, flip, { last: T.last, slide: T.slide, n: serial, sel: T.sel, on: x.k === 'tap' ? T.tap : [], sq: x.k === 'count' ? [[x.sq, 'line']] : [], ar: T.ar || (x.k === 'safe' ? [[x.u.slice(0, 2), x.u.slice(2, 4), 'move']] : []), dim: T.off, live: x.k === 'move', promo: T.promo }) + turnHTML(T.fen, me);
   }
   const turnHTML = (fen, me) => `<p class="acturn"><span>You are ${side(me)}</span><span>${side(fen.split(' ')[1])} to move</span></p>`;
+  /* auto play: the walkthrough turns its own pages, slower where there is more to read */
+  let timer = 0;
+  const PACE = [['Slow', 1.6], ['Normal', 1], ['Fast', .55]];
+  function autoNext(f) {
+    clearTimeout(timer); if (!st().play) return; const me = T, w = T.w, chars = [f.h, ...(f.t || [])].join(' ').replace(/<[^>]+>/g, '').length;
+    const go = () => { if (T !== me || T.w !== w || !st().play) return; const b = document.querySelector('[data-bu="auto"]'); if (!b) return; if (document.querySelector('.cmov') || document.hidden) return void (timer = setTimeout(go, 1000)); const n = document.querySelector(`[data-bu="${w === T.walk.length - 1 ? 'next' : 'fwd'}"]`); if (n) n.click(); };
+    timer = setTimeout(go, Math.min(16000, Math.max(3000, 1500 + chars * 55)) * PACE[st().pace ?? 1][1]);
+  }
+  const autoBar = () => `<div class="tnav buauto">${btn('auto', st().play ? '⏸ Stop' : '▶ Auto play', 'ghost')}${st().play ? btn('pace', `Speed: ${PACE[st().pace ?? 1][0]}`, 'ghost') : ''}</div>`;
   function framePanel() {
     const f = T.walk[T.w], n = T.walk.length, last = T.w === n - 1;
+    autoNext(f);
     return `<div class="actop"><span>${T.x.title || (T.over ? 'On the board, step by step' : '')}</span><span>${T.w + 1} / ${n}</span></div><h3>${f.h}</h3>${(f.t || []).map(t => `<p>${t}</p>`).join('')}
       ${f.items && f.items.length ? `<div class="buitems">${f.items.map((x, i) => `<button class="${T.item === i ? 'on' : ''}" data-bu="item" data-v="${i}">${x.t}${x.key ? ' <b>⭐ This one decides.</b>' : ''}</button>`).join('')}</div>` : ''}
-      <div class="tnav">${btn('back', '‹ Back', 'ghost', T.w ? '' : 'disabled')}${last ? btn('next', 'Continue ›') : btn('fwd', 'Next ›')}</div>${!last && T.over ? '<button class="acsee" data-bu="next">Skip to the next question</button>' : ''}`;
+      <div class="tnav">${btn('back', '‹ Back', 'ghost', T.w ? '' : 'disabled')}${last ? btn('next', 'Continue ›') : btn('fwd', 'Next ›')}</div>${!last && T.over ? '<button class="acsee" data-bu="next">Skip to the next question</button>' : ''}${autoBar()}`;
   }
   const verdict = () => `<div class="tmsg ${T.ok ? 'good' : 'bad'}" role="status"><b>${T.ok ? 'Right.' : 'Not quite.'}</b> ${T.note || ''}</div>`;
   function panel(x, me) {
@@ -306,6 +316,7 @@
     const el = ev.target.closest('[data-bu]'); if (!el) { const s = ev.target.closest('.board [data-sq]'); if (!s || !R || !T) return false; if (drag && drag.done) { drag = null; return true; } squareTap(s.dataset.sq); return true; }
     const a = el.dataset.bu, v = el.dataset.v; if (!R) return false;
     if (a === 'next') next(); else if (a === 'fwd' || a === 'back') { T.go = a === 'fwd' ? 1 : -1; T.w += T.go; T.item = undefined; serial++; Burger.host.draw(); toTop(); }
+    else if (a === 'auto') { st().play = !st().play; keep(); Burger.host.draw(); } else if (a === 'pace') { st().pace = ((st().pace ?? 1) + 1) % PACE.length; keep(); Burger.host.draw(); }
     else if (a === 'item') { T.item = T.item === +v ? undefined : +v; T.go = 0; Burger.host.draw(); } else if (a === 'plus' || a === 'less') { T[v] += a === 'plus' ? 1 : -1; if (v !== 'n') T[v] = Math.max(0, T[v]); Burger.host.draw(); }
     else if (a === 'mat') judgeMat(); else if (a === 'tap') judgeTap(); else if (a === 'opt') answerOpt(+v);
     else if (a === 'count') { const w = countOf(T.fen, T.x.sq), ok = T.a === w.a && T.d === w.d; mark(ok, `Attackers ${w.a}, defenders ${w.d}.`, [{ h: w.h, fen: T.fen, sq: [[T.x.sq, 'line']], ar: w.ar, t: w.t }], 'Loose'); }
