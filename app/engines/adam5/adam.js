@@ -33,15 +33,45 @@
   /* which opening of 8D this game is: the latest document position the game has passed through */
   function opening(fens) {
     for (let i = fens.length - 1; i >= 0; i--) { const k = fens[i].split(' ').slice(0, 2).join(' '), o = OPENINGS.find(x => x.moves === k); if (o) return o; }
+    const last = fens[fens.length - 1];                          // a system is known by where its men stand (9B)
+    if (last && +last.split(' ')[5] <= 20) { const c = new root.Chess(last); return OPENINGS.find(x => x.setup && x.setup[1].every(s => { const p = c.get(s); return p && p.color === x.setup[0]; })) || null; }
     return null;
   }
   /* is this move one the document names for this side? Black's are written ...c5, White's Bd3 or f4-f5 */
   function named(o, me, san, phase) {
     if (!o) return false;
-    const text = phase === 'endgame' ? o.end : phase === 'opening' ? o.open : o.mid, s = san.replace(/[+#x]/g, '');
+    let text = phase === 'endgame' ? o.end : phase === 'opening' ? o.open : o.mid;
+    if (o.ifthen) text = text.slice(text.indexOf('THEN') + 4).replace(/\b\d+\.(?!\.)/g, ' ');      // only what comes after THEN is advice
+    const s = san.replace(/[+#x]/g, '');
     const list = me === 'b' ? (text.match(/\.\.\.[KQRBN]?[a-h][1-8](-[a-h][1-8])*/g) || []).map(t => t.slice(3))
       : (text.match(/(?<![.\w])([KQRBN][a-h]?x?[a-h][1-8]|[a-h][1-8](?=-[a-h][1-8]))(-[a-h][1-8])*/g) || []).map(t => t.replace('x', ''));
     return list.some(t => t === s || (/^[a-h]/.test(t) && t.split('-').includes(s)));
+  }
+  /* Part IX 9A: when two rules disagree, the lower number wins. 1 mate, 2 save my K/Q/R, 3 two targets or a trapped piece,
+   * 4 ahead trade / behind keep, 5 stop their threat, 6 opening safety, 7 the chain's base, 8 Dream State, 9 quiet improvement. */
+  function ladder(fen, uci, keys, o) {
+    const ch = new root.Chess(fen), me = ch.turn(), m = ch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+    if (keys.includes('mate')) return 1;
+    if (keys.includes('save') && o.ownBig.includes(m.from)) return 2;
+    if (keys.some(k => k === 'fork' || k === 'double' || k === 'trap')) return 3;
+    if (o.count >= 2 && (m.captured === 'q' || m.captured === 'r')) return 4;
+    if (o.count <= -1 && !m.captured && /\+$/.test(m.san)) return 4;
+    if (o.stops) return 5;
+    const home = me === 'w' ? '1' : '8';
+    if (+fen.split(' ')[5] <= 12 && o.undeveloped >= 2 && (/^O-O/.test(m.san) || ('nb'.includes(m.piece) && m.from[1] === home))) return 6;
+    if (o.lockedBase.includes(m.to)) return 7;
+    if (o.dream) return 8;
+    return 9;
+  }
+  /* 9A 7, M119: with the centre locked, the squares from which a pawn hits the base of his chain */
+  function lockedBase(c, me) {
+    const up = me === 'w' ? 1 : -1, he = me === 'w' ? 'b' : 'w', F = 'abcdefgh', out = [];
+    const pawn = (f, r, col) => { const p = f >= 0 && f < 8 && r >= 1 && r <= 8 && c.get(F[f] + r); return !!p && p.type === 'p' && p.color === col; };
+    let locked = 0; for (const f of [3, 4]) for (let r = 2; r <= 7; r++) if (pawn(f, r, 'w') && pawn(f, r + 1, 'b')) locked++;
+    if (!locked) return out;
+    for (let f = 0; f < 8; f++) for (let r = 1; r <= 8; r++) if (pawn(f, r, he) && !pawn(f - 1, r + up, he) && !pawn(f + 1, r + up, he) && (pawn(f - 1, r - up, he) || pawn(f + 1, r - up, he)))
+      for (const d of [-1, 1]) if (f + d >= 0 && f + d < 8) out.push(F[f + d] + (r - up));
+    return out;
   }
   const burger = (fen, uci) => { try { return scan().does(fen, uci); } catch (e) { return []; } };
   /* candidates: every check, capture and threat (CCT) and every move the Burger scan finds a job for */
@@ -86,7 +116,11 @@
         const after = new C(fen); after.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
         const dr = ROUTINE.dream(after.fen(), me); if (dr) { x.plan += 6; x.why.push('Dream State: ' + dr.t); }        // M89, M181
       }
-      list.sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || (b[1].plan + b[1].taught / 4) - (a[1].plan + a[1].taught / 4) || val.get(b[0]).v - val.get(a[0]).v);
+      const board = new C(fen), home = me === 'w' ? '1' : '8';
+      const facts = { count: scanned.mat.diff, ownBig: scanned.own.map(t => t.sq).filter(s => 'kqr'.includes((board.get(s) || {}).type)), lockedBase: lockedBase(board, me),
+        undeveloped: ['b', 'c', 'f', 'g'].filter(f => { const q = board.get(f + home); return q && q.color === me && 'nb'.includes(q.type); }).length };
+      for (const [u, x] of list) x.step = ladder(fen, u, burger(fen, u).map(d => d.k), { ...facts, stops: ROUTINE.stops(fen, u, their), dream: x.why.some(t => String(t).startsWith('Dream State')) });
+      list.sort((a, b) => a[1].step - b[1].step || a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || (b[1].plan + b[1].taught / 4) - (a[1].plan + a[1].taught / 4) || val.get(b[0]).v - val.get(a[0]).v);
       if (list.length) { pick = list[0][0]; source = 'Burger candidate'; if (list[0][1].why.length) extra = list[0][1].why.slice(-3); }
     }
     if (!pick) pick = R.best;
