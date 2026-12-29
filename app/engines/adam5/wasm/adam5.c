@@ -211,7 +211,7 @@ EXPORT(think5) int *think5(double timeMs, int gate, int useTuned) {
   for (int i = 0; i < nr; i++) next5(roots, sc, i, nr);
   int depthDone = 0;
   for (int d = 1; d <= 60 && !stop_ && nr; d++) {
-    int top = -INF;
+    int top = -INF, done = 0;
     noStop = d == 1;
     for (int i = 0; i < nr; i++) {
       make(roots[i]);
@@ -219,17 +219,19 @@ EXPORT(think5) int *think5(double timeMs, int gate, int useTuned) {
       int v = half_ >= 100 || isRep() ? 0 : -look5(d - 1, -INF, -floor_, 1);
       unmake();
       if (stop_) break;
-      cv[i] = v; cx[i] = v > floor_; if (v > top) top = v;
+      cv[i] = v; cx[i] = v > floor_; if (v > top) top = v; done = i + 1;
     }
-    if (stop_) break;
-    for (int i = 0; i < nr; i++) { val[i] = cv[i]; ex[i] = cx[i]; }
+    if (stop_ && !done) break;
+    /* time ran out half way: keep what was finished (the old best is searched first, so a better move found now is really better) */
+    for (int i = 0; i < nr; i++) if (i < done || !stop_) { val[i] = cv[i]; ex[i] = cx[i]; } else { ex[i] = 0; if (val[i] > top - gate) val[i] = top - gate; }
     for (int i = 1; i < nr; i++) {                                 /* best first for the next round */
       int m = roots[i], v = val[i], x = ex[i], j = i - 1;
       while (j >= 0 && val[j] < v) { roots[j + 1] = roots[j]; val[j + 1] = val[j]; ex[j + 1] = ex[j]; j--; }
       roots[j + 1] = m; val[j + 1] = v; ex[j + 1] = x;
     }
+    if (stop_) break;
     depthDone = d;
-    if (top > MATE - 100 || now() - t0 > timeMs * 0.5) break;
+    if (top > MATE - 100 || now() - t0 > timeMs * 0.6) break;
   }
   out[0] = depthDone; out[1] = (int)nodes; out[2] = nr;
   for (int i = 0; i < nr; i++) { out[3 + 3 * i] = roots[i]; out[4 + 3 * i] = val[i]; out[5 + 3 * i] = ex[i]; }
