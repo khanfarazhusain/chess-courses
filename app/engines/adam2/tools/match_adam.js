@@ -20,7 +20,7 @@ if (!isMainThread && OPP.is(workerData.dir)) {                      // another e
   global.window = global; require(CHESS);
   const Adam = require(path.join(workerData.dir, 'adam.js'));
   const S = require(path.join(workerData.dir, 'adam-search.js')), scale = +process.env.TSCALE || 1;
-  if (scale !== 1) for (const k of ['analyse', 'analyseCourse']) { const f = S[k]; S[k] = (fen, o = {}) => f(fen, { ...o, timeMs: Math.max(10, (o.timeMs || 400) * scale) }); }
+  if (scale !== 1 && S.analyse) for (const k of ['analyse', 'analyseCourse']) { const f = S[k]; S[k] = (fen, o = {}) => f(fen, { ...o, timeMs: Math.max(10, (o.timeMs || 400) * scale) }); }
   parentPort.on('message', ({ fen, opts }) => { const t = Date.now(), r = Adam.think(fen, opts); parentPort.postMessage({ u: r.bestmove, ms: Date.now() - t, calc: r.candidates && r.candidates[0] && r.candidates[0].calc }); });
 } else {
   global.window = global; require(CHESS);
