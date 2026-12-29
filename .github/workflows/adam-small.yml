@@ -1,0 +1,27 @@
+name: Adam small test
+# 80 games against Adam 2.0 on 20 machines. Runs when .github/adam-small.txt changes: "<engine folder> <level> <games per machine> <time scale>".
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-jtst6m']
+    paths: ['.github/adam-small.txt']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          read ENGINE LEVEL GAMES SCALE < .github/adam-small.txt
+          ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=r.json node app/engines/adam2/tools/match_adam.js $ENGINE app/engines/adam2 $GAMES $LEVEL 2 2>/dev/null
+          gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="small ${{ matrix.shard }}" -f description="$(node -p "const r=require('./r.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
