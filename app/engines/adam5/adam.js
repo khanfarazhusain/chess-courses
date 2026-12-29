@@ -3,7 +3,7 @@
  *   2 Calculate every move, every reply, until the position is quiet.
  *   3 Among moves that are as good as each other, take the one with a reason a student can see (the Burger
  *     method: it hits, forks, checks, takes, defends ...).
- *   Adam.think(fen, {moves, fens, level:1-5, opening, judge:'course'|'tuned'}) -> {bestmove, san, reasons, source, depth, value, ms} */
+ *   Adam.think(fen, {moves, fens, level:1-5, opening, judge:'course'|'tuned', explain}) -> {bestmove, san, reasons, source, depth, value, ms} */
 (function (root) {
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
@@ -18,6 +18,7 @@
   /* The playbook's order of move selection (Part I, step 3): mate, two targets at once, trap one target,
    * save yours and hit his (1-1 to 2-0), then a quiet threat that makes a target. */
   const ORDER = { mate: 0, double: 1, fork: 1, trap: 2, save: 3, take: 4, guard: 5, pin: 5, queen: 5, hit: 6, open: 6, opencheck: 6, threat: 7, check: 8 };
+  const ROUTINE = isNode ? require('./adam5-routine.js') : root.Adam5Routine;
   const burger = (fen, uci) => { try { return scan().does(fen, uci); } catch (e) { return []; } };
   /* candidates: every check, capture and threat (CCT) and every move the Burger scan finds a job for */
   function candidates(fen) {
@@ -38,6 +39,7 @@
     if (!ch.moves().length) return { bestmove: null, san: null };
     const ms = Math.round((MS[opts.level] || MS[5]) * (+opts.scale || (isNode && +process.env.ADAM5_SCALE) || 1));
     const scanned = scan().scan(fen), cand = candidates(fen);                  // step 1 count, step 2 targets
+    const their = ROUTINE.theirPlan(fen), me = fen.split(' ')[1];               // M104: their idea before mine
     const R = SEARCH.analyse(fen, { timeMs: ms, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'tuned' });   // step 4: verify
     const best = R.value, val = new Map(R.moves.map(m => [m.uci, m]));
     const safe = (u, slack = BOOK_SLACK) => { const m = val.get(u); return !!m && m.exact && m.v >= best - slack; };
@@ -49,12 +51,24 @@
       if (b) { pick = b.uci; source = 'course book'; }
     }
     if (!pick && Math.abs(best) < 90000) {                 // never trade a mate for a prettier move
-      const list = [...cand].filter(([u]) => safe(u, SAME)).sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || b[1].plan - a[1].plan || val.get(b[0]).v - val.get(a[0]).v);
+      const list = [...cand].filter(([u]) => safe(u, SAME));
+      for (const [u, x] of list) {
+        if (ROUTINE.stops(fen, u, their)) x.rank = Math.min(x.rank, 7);                         // M104, M153: stop their idea
+        if (scanned.mat.diff > 0) { const m = new C(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (m.captured && m.captured !== 'p') x.plan += 3; }   // M107, M159
+        const after = new C(fen); after.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+        const dr = ROUTINE.dream(after.fen(), me); if (dr) { x.plan += 6; x.why.push('Dream State: ' + dr.t); }        // M89, M181
+      }
+      list.sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || b[1].plan - a[1].plan || val.get(b[0]).v - val.get(a[0]).v);
       if (list.length) { pick = list[0][0]; source = 'Burger candidate'; }
     }
     if (!pick) pick = R.best;
     const san = ch.move({ from: pick.slice(0, 2), to: pick.slice(2, 4), promotion: pick[4] }).san;
-    return { bestmove: pick, san, source, count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons: burger(fen, pick).concat(plan(fen, pick)).map(d => d.t), depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
+    const reasons = burger(fen, pick).concat(plan(fen, pick)).map(d => d.t);
+    const aim = ROUTINE.dream(ch.fen(), me); if (aim) reasons.push('Dream State: ' + aim.t);
+    const info = { count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), san, reasons, their, stopped: ROUTINE.stops(fen, pick, their), strike: [...cand.values()].some(x => x.rank <= 4) };
+    const line = [pick], walk = new C(ch.fen());                               // the expected line, for the four questions
+    while (opts.explain && line.length < 5 && walk.moves().length) { const n = SEARCH.analyse(walk.fen(), { timeMs: Math.max(40, ms >> 3), gate: 1, judge: opts.judge || 'tuned' }).best; if (!n) break; walk.move({ from: n.slice(0, 2), to: n.slice(2, 4), promotion: n[4] }); line.push(n); }
+    return { bestmove: pick, san, source, count: info.count, targets: info.targets, own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons, routine: ROUTINE.routine(fen, pick, info), patterns: ROUTINE.patterns(fen, pick), verdict: opts.explain ? ROUTINE.verdict(fen, line, me) : null, depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
   }
   const Adam = { think, version: '5.0' };
   if (isNode) module.exports = Adam; else root.Adam5 = Adam;
