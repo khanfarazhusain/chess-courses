@@ -19,6 +19,16 @@
    * save yours and hit his (1-1 to 2-0), then a quiet threat that makes a target. */
   const ORDER = { mate: 0, double: 1, fork: 1, trap: 2, save: 3, take: 4, guard: 5, pin: 5, queen: 5, hit: 6, open: 6, opencheck: 6, threat: 7, check: 8 };
   const ROUTINE = isNode ? require('./adam5-routine.js') : root.Adam5Routine;
+  const LESSONS = () => (isNode ? require('../adam2/adam.js') : root.Adam);
+  /* every lesson of the three rooms (Adam 2.0 carries them as rules), asked about each move: uci -> {pts, why} */
+  function lessons(fen, opts) {
+    const out = new Map();
+    try {
+      const r = LESSONS().think(fen, { level: 1, ms: 60, rulesOnly: true, all: true, exactGate: 60, moves: opts.moves, fens: opts.fens });
+      for (const c of r.candidates || []) out.set(c.uci, { pts: (c.rules || []).reduce((n, q) => n + q.v, 0), why: (c.rules || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).map(q => q.why) });
+    } catch (e) { /* without them the playbook's own order still decides */ }
+    return out;
+  }
   const burger = (fen, uci) => { try { return scan().does(fen, uci); } catch (e) { return []; } };
   /* candidates: every check, capture and threat (CCT) and every move the Burger scan finds a job for */
   function candidates(fen) {
@@ -43,7 +53,7 @@
     const R = SEARCH.analyse(fen, { timeMs: ms, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'tuned' });   // step 4: verify
     const best = R.value, val = new Map(R.moves.map(m => [m.uci, m]));
     const safe = (u, slack = BOOK_SLACK) => { const m = val.get(u); return !!m && m.exact && m.v >= best - slack; };
-    let pick = null, source = 'calculation';
+    let pick = null, source = 'calculation', extra = [];
     const rep = opts.opening ? MOT.repMove(opts.opening, fen) : null;
     if (rep && safe(rep.uci)) { pick = rep.uci; source = rep.name; }
     if (!pick) {
@@ -51,19 +61,21 @@
       if (b) { pick = b.uci; source = 'course book'; }
     }
     if (!pick && Math.abs(best) < 90000) {                 // never trade a mate for a prettier move
-      const list = [...cand].filter(([u]) => safe(u, SAME));
+      const taught = lessons(fen, opts), list = [...cand].filter(([u]) => safe(u, SAME));
+      for (const m of R.moves) if (safe(m.uci, SAME) && !cand.has(m.uci) && (taught.get(m.uci) || {}).pts > 0) list.push([m.uci, { rank: 9, jobs: 0, plan: 0, why: [] }]);
+      for (const [u, x] of list) { const t = taught.get(u); x.taught = t ? t.pts : 0; if (t) x.why = x.why.concat(t.why); }
       for (const [u, x] of list) {
         if (ROUTINE.stops(fen, u, their)) x.rank = Math.min(x.rank, 7);                         // M104, M153: stop their idea
         if (scanned.mat.diff > 0) { const m = new C(fen).move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); if (m.captured && m.captured !== 'p') x.plan += 3; }   // M107, M159
         const after = new C(fen); after.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
         const dr = ROUTINE.dream(after.fen(), me); if (dr) { x.plan += 6; x.why.push('Dream State: ' + dr.t); }        // M89, M181
       }
-      list.sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || b[1].plan - a[1].plan || val.get(b[0]).v - val.get(a[0]).v);
-      if (list.length) { pick = list[0][0]; source = 'Burger candidate'; }
+      list.sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || (b[1].plan + b[1].taught / 4) - (a[1].plan + a[1].taught / 4) || val.get(b[0]).v - val.get(a[0]).v);
+      if (list.length) { pick = list[0][0]; source = 'Burger candidate'; if (list[0][1].why.length) extra = list[0][1].why.slice(-3); }
     }
     if (!pick) pick = R.best;
     const san = ch.move({ from: pick.slice(0, 2), to: pick.slice(2, 4), promotion: pick[4] }).san;
-    const reasons = burger(fen, pick).concat(plan(fen, pick)).map(d => d.t);
+    const reasons = burger(fen, pick).concat(plan(fen, pick)).map(d => d.t).concat(extra).filter((t, i, L) => typeof t === 'string' && L.indexOf(t) === i);
     const aim = ROUTINE.dream(ch.fen(), me); if (aim) reasons.push('Dream State: ' + aim.t);
     const info = { count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), san, reasons, their, stopped: ROUTINE.stops(fen, pick, their), strike: [...cand.values()].some(x => x.rank <= 4) };
     const line = [pick], walk = new C(ch.fen());                               // the expected line, for the four questions
