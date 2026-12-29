@@ -2,10 +2,10 @@
 /* The white/black strip above the board (play/strip.js): who is winning, as in the "64 Squares" app.
  * White's share grows from the left: half and half is equal, all white = White wins. The orange tick is the middle.
  * It sits in the gap between the player's bar and the board, so it takes no room. On / off: the switch on the Play page.
- * The value comes from Adam 2.0's search, from FHK or from Horizon (the player chooses; all built in, all work offline) in its own worker, so the opponent and the coach never wait for it.
+ * The value comes from Adam 2.0's search or from FHK (the player chooses; all built in, all work offline) in its own worker, so the opponent and the coach never wait for it.
  * FAIR PLAY: lichess.js shows it only against the Lichess computer or after the game, never during a game against a person. */
 (function () {
-  const KEY = 'chesscourse.strip.v1', EKEY = 'chesscourse.strip.eng', LANES = { adam2: 'adam2strip', fhk: 'fhkstrip', horizon: 'horizonstrip' }, MS = 250;
+  const KEY = 'chesscourse.strip.v1', EKEY = 'chesscourse.strip.eng', LANES = { adam2: 'adam2strip', fhk: 'fhkstrip' }, MS = 250;
   let eng = 'adam2'; try { if (LANES[localStorage.getItem(EKEY)]) eng = localStorage.getItem(EKEY); } catch (e) { /* no storage */ }
   let on = true, want = null, busy = false, cur = '', doing = '', shown = { fen: '', pc: 50, cp: 0 };
   try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* no storage */ }

@@ -24,7 +24,6 @@ const R = []; for (let i = 0; i < +count; i++) {
     await ask('first', { lane: 'coach', level: 2, method: 'course', all: true, opening: '' }); await ask('coach', { lane: 'coach', level: lv, method: 'course', all: true, opening: '' });
     if (eng === 'adam2') await ask('strong', { lane: 'coach', level: lv, method: 'engine', all: true, opening: '' });
     await ask('own', dp ? { level: 5, moveOnly: true } : { level: 5, method: eng === 'adam2' ? 'engine' : 'course' });
-    if (eng === 'horizon') for (const time of [300, 600, 1000, 1500, 2000, 3000]) { await Engines.horizon.newGame(); const t = performance.now(); const x = await Engines.horizon.analyze(fen, { ...h, time }); out.m['t' + time] = { uci: x.bestmove, san: x.san, ms: Math.round(performance.now() - t) }; }   // how much time it needs
     const cp = s => (s.mate != null ? Math.sign(s.mate || -1) * 1000 : Math.max(-1000, Math.min(1000, s.cp)));
     const top = await Engines.bestMove(J, fen, { movetime: 1500 }), val = {}; out.best = top.san;
     for (const u of new Set([top.bestmove, ...Object.values(out.m).map(x => x.uci).filter(Boolean)])) { const d = new Chess(fen); d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); val[u] = d.in_checkmate() ? 1000 : d.game_over() ? 0 : -cp((await Engines.bestMove(J, d.fen(), { movetime: 800 })).score); }

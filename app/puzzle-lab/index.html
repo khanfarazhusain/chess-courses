@@ -57,7 +57,7 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 <select id="run"></select>
 <select id="phase"><option value="">All phases</option><option>opening</option><option>middlegame</option><option>endgame</option></select>
 <select id="filter"></select>
-<select id="adamver" title="Which engine calculates"><option value="adam2">Adam 2.0</option><option value="fhk">FHK (own engine, deep calculation)</option><option value="horizon">Horizon (own light engine)</option></select>
+<select id="adamver" title="Which engine calculates"><option value="adam2">Adam 2.0</option><option value="fhk">FHK (own engine, deep calculation)</option></select>
 <select id="level" title="Level"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option></select>
 <button id="test">▶ Test these puzzles</button> <b id="testout"></b>
 </div>
@@ -204,29 +204,28 @@ function info(){
 }
 let testing=0,frames=[],fi=0,cur_m=null,asked=0;
 const LKEY='chesscourse.adam2.level';   // shared with the app's coach
-const OWN={fhk:['FHK','../engines/fhk/me-worker.js'],horizon:['Horizon','../engines/horizon/horizon-worker.js']};   // our own engines, with the coach of engines/fhk/fhk-coach.js
+const OWN={fhk:['FHK','../engines/fhk/me-worker.js']};   // our own engines, with the coach of engines/fhk/fhk-coach.js
 const isF=()=>!!OWN[$('adamver').value];
 const lkey=()=>LKEY;
 const syncLv=()=>{$('level').hidden=isF();$('level').value=String(Math.min(5,Math.max(1,+localStorage.getItem(lkey())||5)))};
 $('level').onchange=()=>localStorage.setItem(lkey(),$('level').value);
 const VKEY='chesscourse.adamver';
-$('adamver').value=['fhk','horizon'].includes(localStorage.getItem(VKEY))?localStorage.getItem(VKEY):'adam2';
+$('adamver').value=['fhk'].includes(localStorage.getItem(VKEY))?localStorage.getItem(VKEY):'adam2';
 const adamName=()=>isF()?OWN[$('adamver').value][0]:'Adam 2.0';
 $('adamver').onchange=()=>{localStorage.setItem(VKEY,$('adamver').value);syncLv();clearCalc();$('cbody').innerHTML=`<p>${adamName()} selected. Press “Show calculation” again.</p>`};
 syncLv();
-// FHK works at its highest level here, Horizon with the short times of ../engines/horizon/horizon.js; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
-const FLV={time:3000},HLV={time:1500,quick:15};
+// FHK works at its highest level here; the worker answers with the move and its coach report (engines/fhk/fhk-coach.js)
+const FLV={time:3000};
 const fw={};let fn=0;
 const thinkF=(fen,h)=>new Promise(res=>{
   const by=$('adamver').value;if(!fw[by])fw[by]=new Worker(OWN[by][1]);
   const id=++fn,w=fw[by];w.addEventListener('message',function on(m){if(m.data.id!==id)return;w.removeEventListener('message',on);res(m.data.ok?m.data.result:null)});
   w.onerror=()=>{delete fw[by];res(null)};
-  w.postMessage(Object.assign({id,cmd:'coach',fen},h,by==='horizon'?HLV:FLV))});
+  w.postMessage(Object.assign({id,cmd:'coach',fen},h,FLV))});
 const think=(fen,method,history)=>isF()?thinkF(fen,history):new Promise(res=>{const w=new Worker('../engines/'+$('adamver').value+'/adam-worker.js');w.onmessage=m=>{w.terminate();res(m.data.ok?m.data.r:null)};w.onerror=()=>{w.terminate();res(null)};w.postMessage({id:1,type:'think',fen,opts:Object.assign({level:+$('level').value,method,all:true},history)})});
 const hist=n=>{if(cur.review){const g=cur.review;return {moves:g.moves.slice(0,g.i).map(m=>m.from+m.to+(m.promotion||'')),fens:g.fens.slice(0,g.i)}}const c=new Chess(cur.fen),moves=[],fens=[c.fen()];for(let i=0;i<=n;i++){mv(c,cur.moves[i]);moves.push(cur.moves[i]);fens.push(c.fen())}fens.pop();return {moves,fens}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const METHOD={
- 'Horizon':[['Book','Is this position in the course’s opening book? Then start with its moves.'],['Threat','What does he want? Pretend I pass: what would he play?'],['Tactics','Hanging pieces, pins, back rank: what is already there?'],['Pawns','Weak pawns, passed pawns, weak squares.'],['Plan','What does the pawn structure ask for?'],['Order','Captures first: the biggest piece, taken by my smallest. Then promotions, then quiet moves.'],['Calculate','One half-move deep, then 2, then 3 … At the end of a line go on with captures until it is quiet.'],['Count','Count the pieces. Equal? Then compare the squares: knights to the centre, rooks to the 7th rank, king safe behind pawns.'],['Move','Say the reason in one sentence, then move.']],
  'FHK':[['Threat','What does he want? Pretend I pass: what would he play?'],['Tactics','Hanging pieces, pins, back rank: what is already there?'],['Pawns','Weak pawns, passed pawns, weak squares.'],['Plan','What does the pawn structure ask for?'],['Calculate','Every candidate gets his best answer. Then deeper, one half-move at a time.'],['Move','Say the reason in one sentence, then move.']],
  'G-S-R-A-I-M':[['Guard','What did their move attack or stop guarding? Any mate threat?'],['Strike','Find the targets first, then my checks, captures and threats.'],['Read','Material, kings, centre, weak pawns.'],['Aim','Choose one target.'],['Improve','No real attack? Wake up my least active piece.'],['Move','Check the square and their best reply.']],
  'T-C-P-K-P-M':[['Tactics','Targets first, then checks, promotions and forks.'],['Count','Count pieces: king forward or pieces first?'],['Passers','List every passed pawn.'],['King','Where should both kings go?'],['Pieces','No real attack? Wake up my least active piece.'],['Move','Calculate to the end, then move.']]};
@@ -623,7 +622,7 @@ async function useAdam(){
 }
 // opened from the Practice page: puzzle-lab/#fen=...&sol=...
 load().then(()=>{
-  const q=new URLSearchParams(location.hash.slice(1));if(['adam2','fhk','horizon'].includes(q.get('eng'))){$('adamver').value=q.get('eng');syncLv()}if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
+  const q=new URLSearchParams(location.hash.slice(1));if(['adam2','fhk'].includes(q.get('eng'))){$('adamver').value=q.get('eng');syncLv()}if(q.get('game'))return openGame(q.get('game'));if(!q.get('fen'))return;
   if(q.get('save')){history.replaceState(null,'',location.pathname);$('gamebox').open=true;
     try{const r=savePosition(q.get('fen'),q.get('name'));$('gmsg').textContent=r.text;$('gmsg').className=r.ok?'g':'r'}catch(e){$('gmsg').textContent=String(e);$('gmsg').className='r'}return}
   try{const {fen,sol}=parsePuzzle(q.get('fen'),q.get('sol')||''),p=own(q.get('id')||'practice',fen,sol,'From Practice');

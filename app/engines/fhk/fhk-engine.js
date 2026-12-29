@@ -2,8 +2,7 @@
  * It runs in its own Web Worker (me-worker.js), so the screen never waits for it. Load after engines.js.
  *   Engines.fhk.analyze(fen, {time, depth, fens}) -> {bestMove, eval, reasons:[...], score:{cp|mate}, evalText, depth, line, ms, ...}
  *   Engines.bestMove('fhk', fen, {level:1-5, fens, clock, moveOnly:true}) -> the app's usual answer
- * eval: centipawns for the side to move.
- * Horizon (../horizon/horizon.js) is built by the same own(): one worker per lane, the same commands and the same answers. */
+ * eval: centipawns for the side to move. */
 (function () {
   const E = window.Engines, { abs, W } = E.internals;
   E.own = function (ID, { name, file, levels: LEVELS, start: extra = {}, coach: fast = null }) {

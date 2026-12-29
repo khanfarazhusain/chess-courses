@@ -29,7 +29,6 @@
            'nodes' = search size (Lc0), not an Elo
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
   const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep'], [5, 'Max']];
-  const HOR_LV = [[1, 'depth 2'], [2, 'Bullet'], [3, 'Blitz'], [4, 'Rapid'], [5, '3 s']];
   const FHK_LV = [[1, 'depth 2'], [2, 'depth 4'], [3, '0.3 s'], [4, '1 s'], [5, '3 s']];
   const ENG = [
     { id: 'adam2', name: 'Adam 2.0', ic: '🧑‍🏫', tag: 'Rule-based coach · built in · explains every move',
@@ -41,10 +40,6 @@
       note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons. It has no measured Elo here, so games do not change your rating.',
       def: { level: 5 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${FHK_LV[s.level - 1][1]}`, eloOf: () => null },
-    { id: 'horizon', name: 'Horizon', ic: '🌅', tag: 'Own engine · built in · light, and says why',
-      note: 'Horizon is our own light engine from the Lightning Chess app. It starts with the course\'s opening book, then calculates by itself. Level 1 looks 2 half-moves ahead; Bullet, Blitz and Rapid are its own settings (4, 6 and 7 half-moves); level 5 always thinks 3 seconds. After each move it gives its reasons. It is much weaker than FHK and Adam 2.0: in our test it lost 118 of 120 games to Adam 2.0 (level 3), but won 111 of 120 against Stockfish set to 1500. It has no measured Elo here, so games do not change your rating.',
-      def: { level: 3 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
-      level: s => `Level ${s.level} · ${HOR_LV[s.level - 1][1]}`, eloOf: () => null },
     { id: 'stockfish', name: 'Stockfish 19', ic: '🐟', tag: 'Engine · very strong',
       note: 'The strongest engine here. Its Elo setting is Stockfish\'s own (UCI_Elo, 1320-3190). Below 1320 use Skill level 0-20 instead. It plays like an engine, not like a human.',
       def: { mode: 'elo', elo: 1500, skill: 5 },
@@ -88,7 +83,7 @@
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
   const isAdam = id => id === 'adam2';
-  const deep = CoachPick.deep;                             // FHK and Horizon: the move first, then the reasons from their own coach
+  const deep = CoachPick.deep;                             // FHK: the move first, then the reasons from their own coach
   const explains = id => isAdam(id) || deep(id);      // engines that give reasons for their moves
   const E = id => ENG.find(e => e.id === id) || ENG[0];
   const LC0_NODES = [[1, 'instant'], [10, 'about 0.5 s'], [50, 'about 3 s'], [150, 'about 8 s'], [400, 'about 20 s']];
@@ -101,8 +96,8 @@
   let D = loadP();
   D.set = Object.assign({ eng: 'adam2', color: 'w', s: {}, mode: 'human', speed: 'normal' }, D.set);
   D.set.cvc = Object.assign({ w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } }, D.set.cvc || {});
-  // the first Adam and Adam 4.0 are no longer in the app: saved settings and a saved game move to Adam 2.0
-  const toAdam2 = o => { if (o && (o.eng === 'adam' || o.eng === 'adam4')) o.eng = 'adam2'; };
+  // the first Adam, Adam 4.0 and Horizon are no longer in the app: saved settings and a saved game move to Adam 2.0
+  const toAdam2 = o => { if (o && (o.eng === 'adam' || o.eng === 'adam4' || o.eng === 'horizon')) o.eng = 'adam2'; };
   [D.set, D.set.cvc.w, D.set.cvc.b, D.game, D.game && D.game.sides && D.game.sides.w, D.game && D.game.sides && D.game.sides.b].concat(D.hist).forEach(toAdam2);
   // FHK used to start at level 2 (only 4 half-moves deep). A saved level 2 goes to full strength once; a level chosen after that stays.
   if (!D.set.fhkFull) { D.set.fhkFull = 1; [D.set.s, D.set.cvc.w.ss, D.set.cvc.b.ss].forEach(s => { if (s && s.fhk && s.fhk.level === 2) s.fhk.level = 5; }); }
@@ -267,7 +262,7 @@
     think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
   }
 
-  // FHK and Horizon: the reasons for the move just played, worked out once it is on the board
+  // FHK: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
     const uci = g.moves[ply];
     (deep(eng) ? Engines[eng].coach(fen, Object.assign({}, o, { uci, level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
@@ -280,7 +275,7 @@
     }).catch(() => { /* the game goes on without the reasons */ });
   }
 
-  // moves of FHK and Horizon without a reason yet (engine games run faster than the reasons, or the page was closed): one after another, newest first
+  // moves of FHK without a reason yet (engine games run faster than the reasons, or the page was closed): one after another, newest first
   let filling = false;
   async function fillWhys() {
     if (filling || !G) return; filling = true;
@@ -341,7 +336,7 @@
     stats.engineMoves++;
     G.why2 = r.reasons ? { who: eng.name, san: r.san, phase: r.phase, verdict: r.verdict, mode: r.mode, reasons: r.reasons, loop: r.loop, routine: r.routine } : null;
     // Next mode: another engine's move is explained too, through what Adam would do in the same position
-    if (cvc() && G.speed === 'next' && deep(pl.eng)) {          // FHK and Horizon explain their own move
+    if (cvc() && G.speed === 'next' && deep(pl.eng)) {          // FHK explain their own move
       const o = Object.assign(eng.opts(pl.s, G), { moves: G.moves.slice(), level: 5 }); thinking = true; draw();
       try { const q = await Engines[pl.eng].coach(ch.fen(), Object.assign(o, { uci })); G.why2 = q.coach ? { who: eng.name, by: eng.name, own: true, san: q.san, reasons: q.reasons, coach: q.coach, line: q.line, depth: q.depth } : null; } catch (e) { G.why2 = null; }
       if (my !== tok) return;
@@ -554,7 +549,7 @@
   const fold = (k, title, body, cls = '') => `<details class="card pfold ${cls}" data-fold="${k}" ${folds[k] ? 'open' : ''}><summary>${title}</summary><div class="pfbody">${body}</div></details>`;
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.fold; if (k) folds[k] = e.target.open; }, true);
   function whyHTML() { return ref(whyCard()); }
-  // every move FHK or Horizon played in this game, each with its reasons
+  // every move FHK played in this game, each with its reasons
   function whysHTML() {
     const L = Object.entries(G.whys || {}).filter(([p, w]) => G.moves[p] === w.uci).sort((a, b) => b[0] - a[0]); if (!L.length) return '';
     const names = [...new Set(L.map(([, w]) => E(w.eng || 'fhk').name))], two = names.length > 1;
@@ -596,7 +591,7 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (deep(id)) h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${(id === 'fhk' ? FHK_LV : HOR_LV).map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
+    if (deep(id)) h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${FHK_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
     else if (id === 'adam2') {
       h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>

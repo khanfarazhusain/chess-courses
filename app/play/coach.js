@@ -7,7 +7,7 @@
 (function () {
   const KEY = 'chesscourse.coach.v1';
   const COACHES = CoachPick.NAMES;
-  const isF = () => CoachPick.deep(S.eng);                    // FHK and Horizon have their own card (fhk-view.js)
+  const isF = () => CoachPick.deep(S.eng);                    // FHK have their own card (fhk-view.js)
   const lane = () => (isF() ? S.eng : 'adam2') + 'coach';       // the worker the coach calculates in
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
@@ -40,7 +40,7 @@
   const memo = new Map();                                      // finished answers, so a position is never calculated twice
   function reset() {
     token++; step = 0; data = null; picks = []; marking = false; from = null;
-    if (busy) { busy = false; ['adam2', 'fhk', 'horizon'].forEach(id => Engines.stop(id + 'coach')); }     // the position has changed: drop the old calculation at once
+    if (busy) { busy = false; ['adam2', 'fhk'].forEach(id => Engines.stop(id + 'coach')); }     // the position has changed: drop the old calculation at once
   }
 
   /* ---------- the engine, always behind allowed() ---------- */
@@ -87,7 +87,7 @@
       data = { r, reply: undefined, changed, first }; render();          // show the move at once; his best reply follows
       let reply = null;
       const c = new Chess(fen), u = r.bestmove;
-      if (r.coach) reply = r.reply;                            // the answer of FHK or Horizon already has it
+      if (r.coach) reply = r.reply;                            // the answer of FHK already has it
       else if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
         try {
           const q = await ask(my, c.fen(), { lane: 'coach', level: S.level, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) }, 60000);
@@ -252,7 +252,7 @@
   }
   const engSeg = () => `<div class="cspeed ceng cengs">${Object.entries(COACHES).map(([k, t]) => `<button class="${S.eng === k ? 'on' : ''}" data-coach="eng" data-v="${k}">${t}</button>`).join('')}</div>`;
   const methodSeg = () => `<div class="cspeed ceng">${Object.entries(METHODS).map(([k, t]) => `<button class="${S.method === k ? 'on' : ''}" data-coach="method" data-v="${k}">${t}</button>`).join('')}</div>`;
-  const levelSeg = () => isF() ? `<p class="muted small">${S.eng === 'horizon' ? 'Horizon is the fast coach: a first look at once, its move after about 2 seconds. FHK calculates deeper and plays better.' : `${COACHES[S.eng]} always coaches at its highest level (3 seconds for the main search).`}</p>` : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
+  const levelSeg = () => isF() ? `<p class="muted small">${`${COACHES[S.eng]} always coaches at its highest level (3 seconds for the main search).`}</p>` : `<div class="cspeed ceng"><span class="small">Level</span>${[1, 2, 3, 4, 5].map(n => `<button class="${Engines[S.eng].level() === n ? 'on' : ''}" data-coach="level" data-v="${n}">${n}</button>`).join('')}</div>`;
   function openingHTML() {                                    // the opening the coach follows while the game stays in its lines
     const reps = window.AdamBook && AdamBook.reps; if (!reps) return '';
     const group = (l, t) => `<optgroup label="${t}">${Object.entries(reps).filter(([k]) => k[0] === l).map(([k, r]) => `<option value="${k}" ${S.opening === k ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</optgroup>`;

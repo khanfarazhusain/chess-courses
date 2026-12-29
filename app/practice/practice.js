@@ -334,7 +334,7 @@ function labCard(phase) {
   labLoad();
   const ph = LABPH[phase];
   if (!ph) return `<section class="card"><div class="chead"><h2>🧪 Lichess puzzles</h2></div>
-    <p class="muted">900 puzzles for practice: open the Opening, Middlegame or Endgame tab above. Puzzle Lab shows Adam 2.0, FHK or Horizon solving them.</p>
+    <p class="muted">900 puzzles for practice: open the Opening, Middlegame or Endgame tab above. Puzzle Lab shows Adam 2.0 or FHK solving them.</p>
     <a class="btn main" href="puzzle-lab/">Open Puzzle Lab</a></section>`;
   if (!LAB) return '';
   const all = ownPuzzles().concat(LAB).filter(p => p.phase === ph), own = all.filter(p => p.own).length, done = all.filter(p => (PR.lab || {})[p.id]).length;
@@ -487,7 +487,7 @@ function labLink(cur) {
   if (!fen) return '';
   const sol = cur.t === 'pz' ? p.sol : e.mv ? [e.mv[0]] : e.kind === 'move' && e.ans && e.ans[0] ? [e.ans[0]] : [];
   const q = new URLSearchParams({ fen, sol: sol.join(' '), id: cur.t === 'pz' ? p.id : e.id });
-  return `<div class="solvewith"><span>🧮 Solve with</span>${[['adam2', 'Adam 2.0'], ['fhk', 'FHK'], ['horizon', 'Horizon']].map(([id, t]) => `<a class="btn ghost" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=${id}">${t}</a>`).join('')}</div><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
+  return `<div class="solvewith"><span>🧮 Solve with</span>${[['adam2', 'Adam 2.0'], ['fhk', 'FHK']].map(([id, t]) => `<a class="btn ghost" target="_blank" href="puzzle-lab/#${esc(q.toString())}&amp;eng=${id}">${t}</a>`).join('')}</div><p class="muted small center">Solve it yourself first. Found a good move? Take a second look for a better one (<a href="#learn/M158">M158</a>).</p>`;
 }
 
 /* course example */

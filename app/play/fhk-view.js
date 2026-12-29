@@ -1,6 +1,6 @@
 'use strict';
-/* The card of our own engines as coach (FHK and Horizon): his threat, the engine's move and why, what it changed, plan, tactics, pawns, the calculation.
- * Used by the coach (coach.js), by "Why FHK played" (play.js) and, for the texts, by Puzzle Lab.  FHKView.card(r), r = answer of Engines.fhk.coach or Engines.horizon.coach */
+/* The card of our own engines as coach (FHK): his threat, the engine's move and why, what it changed, plan, tactics, pawns, the calculation.
+ * Used by the coach (coach.js), by "Why FHK played" (play.js) and, for the texts, by Puzzle Lab.  FHKView.card(r), r = answer of Engines.fhk.coach */
 (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // a code is one of Adam's (U022) or a lesson with its title (M23|Interference)
