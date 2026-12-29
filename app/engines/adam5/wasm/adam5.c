@@ -116,6 +116,7 @@ static u32 line_[200];
 static int worth5(int m, int ply, int known) {
   if (m == known) return 10000000;
   int cap = bd[mvTo(m)] & 7;
+  if (cap && VALS[cap] < VALS[bd[mvFrom(m)] & 7] && seeMove(m) < 0) return -1000000 + VALS[cap];   /* a capture that loses is looked at last */
   if (cap || mvFlag(m) == 2) return 1000000 + (cap ? VALS[cap] : 100) * 10 - VALS[bd[mvFrom(m)] & 7];
   if (mvPromo(m) == Q) return 900000;
   if (ply < 200 && kill5[ply] == m) return 800000;
@@ -163,7 +164,7 @@ static int look5(int depth, int alpha, int beta, int ply) {
       if (v >= beta && v < MATE - 1000) return beta;
     }
   }
-  int a0 = alpha, best = -INF, bestM = 0, legal = 0, quiets = 0, ms[256], sc[256], n = gen(ms, 0, 0);
+  int a0 = alpha, best = -INF, bestM = 0, legal = 0, quiets = 0, tried[64], ntried = 0, ms[256], sc[256], n = gen(ms, 0, 0);
   for (int i = 0; i < n; i++) sc[i] = worth5(ms[i], ply, known);
   for (int i = 0; i < n; i++) {
     next5(ms, sc, i, n); int m = ms[i], quietM = !bd[mvTo(m)] && mvFlag(m) != 2 && !mvPromo(m);
@@ -175,11 +176,12 @@ static int look5(int depth, int alpha, int beta, int ply) {
       if (!pv_ && ((depth <= 3 && quiets > 3 + depth * depth) || (depth <= 3 && stand + 150 * depth <= alpha))) { unmake(); continue; }
     }
     line_[ply] = 0;
+    if (quietM && ntried < 64) tried[ntried++] = m;
     int v;
     if (legal == 1) v = -look5(depth - 1, -beta, -alpha, ply + 1);
     else {
       int less = 0;                                                       /* the unlikely moves get a shorter look first */
-      if (depth >= 3 && quietM && !inC && !check && legal > 3 && m != kill5[ply]) less = legal > 15 && depth > 5 ? 3 : legal > 6 ? 2 : 1;
+      if (depth >= 3 && quietM && !inC && !check && legal > 3 && m != kill5[ply]) { less = 1 + (31 - __builtin_clz(depth)) * (31 - __builtin_clz(legal)) / 4; if (pv_ && less > 1) less--; if (hist5[m & 4095] > 2000 && less > 1) less--; if (less > depth - 2) less = depth - 2; }
       v = -look5(depth - 1 - less, -alpha - 1, -alpha, ply + 1);          /* "is it better than my best?" */
       if (!stop_ && v > alpha && less) v = -look5(depth - 1, -alpha - 1, -alpha, ply + 1);
       if (!stop_ && v > alpha && v < beta) v = -look5(depth - 1, -beta, -alpha, ply + 1);
@@ -188,7 +190,7 @@ static int look5(int depth, int alpha, int beta, int ply) {
     if (stop_) return 0;
     if (v > best) {
       best = v; bestM = m; if (v > alpha) alpha = v;
-      if (v >= beta) { if (quietM) { kill5[ply] = m; hist5[m & 4095] += depth * depth; if (hist5[m & 4095] > 700000) for (int k = 0; k < 4096; k++) hist5[k] /= 2; } break; }
+      if (v >= beta) { if (quietM) { kill5[ply] = m; hist5[m & 4095] += depth * depth; for (int k = 0; k < ntried - 1; k++) hist5[tried[k] & 4095] -= depth * depth; if (hist5[m & 4095] > 700000) for (int k = 0; k < 4096; k++) hist5[k] /= 2; } break; }
     }
   }
   if (!legal) return inC ? -MATE + ply : 0;
