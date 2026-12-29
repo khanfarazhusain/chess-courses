@@ -184,7 +184,7 @@ One way of looking at every position: **1 Count** the material, **2 Targets** wi
 - `data/`: puzzles from the Lichess database, each checked with Stockfish 17.1; endings checked with Syzygy tablebases. Rebuild with the tools in `tools/burger/` (`merge.py`, `engine.py`, `dreams.py`, then `build.js`).
 - GitHub workflows: "Burger course test" plays through every lesson and trainer in a browser (`tools/burger/test.mjs`); "Coaches on the burger puzzles" measures how often each coach finds the first move (`tools/burger/bench.js`).
 
-Upgrade (lessons and lab): eight micro-geometry lessons on 10,000 more puzzles (`data/geo.json`), ten quiet middlegame targets found in Stockfish-checked positions (`data/quiet.json`, `upgrade.js`), targets in the app's own openings, middlegames and endings, ten pawn structures, sixty picture drills (`drills.json`), nine theory endings checked with the Syzygy tablebase (`endgames.json`, workflow `burger-endgames`), and `burger-mine/`: paste a game and every big mistake becomes a lesson.
+Upgrade (lessons and lab): eight micro-geometry lessons on 10,000 more puzzles (`data/geo.json`), ten quiet middlegame targets found in Stockfish-checked positions (`data/quiet.json`, `upgrade.js`), targets in the app's own openings, middlegames and endings, ten pawn structures, sixty picture drills (`drills.json`), nine theory endings checked with the Syzygy tablebase (`endgames.json`, workflow `burger-endgames`), 12,372 puzzles in the 64 course themes (`data/themes.json`), 3,820 positions of the app's own exercises (`coursex.json`), and `burger-mine/`: paste a game and every big mistake becomes a lesson.
 
 ## Practice tab
 

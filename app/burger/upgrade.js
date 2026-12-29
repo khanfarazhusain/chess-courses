@@ -106,8 +106,8 @@
     ['Intermezzo_And_Loose_Target', 'In between first', 'Before you take back, look for a check or a bigger threat that wins the loose piece.', 'loose'],
     ['Knight_L_Jump_Geometry', 'The knight jump shape', 'Two targets on the same colour, two jumps apart: there is a square that hits both.', 'square'],
   ];
-  async function geoOne(name, lv, not = []) {
-    const L = (await Bu.load('geo'))[name], order = [0, 1, -1, 2, -2, 3, -3, 4, -4].map(d => lv + d).filter(l => L[l] && L[l].length), l = order[0];
+  async function geoOne(name, lv, not = [], file = 'geo') {
+    const L = (await Bu.load(file))[name], order = [0, 1, -1, 2, -2, 3, -3, 4, -4].map(d => lv + d).filter(l => L[l] && L[l].length), l = order[0];
     let p; for (let i = 0; i < 12; i++) { const [k, n] = pick(L[l]), r = (await Bu.load(`${k}-${l}`))[n]; p = Bu.puzzle(r); if (!not.includes(p.id) && !Bu.st().seen.includes(p.id)) break; } return p;
   }
   const gLesson = g => async () => { const got = []; for (let i = 0; i < 8; i++) got.push(await geoOne(g[0], Math.floor(i / 3), got.map(p => p.id))); const [a, b, ...rest] = got;
@@ -139,6 +139,16 @@
   const eLesson = x => async () => { const L = await plain(p => p.kind === 'eg' && x[2](p.type), 7); return [walk(x[1], [say(x[1], ['These endings grow out of your own openings. Count, find the passed pawns and the loose pawns, then bring the king.'], L[0], { sq: L[0].quiet.sq })]), explain(L[0]), ...L.slice(1).map(quietTask)]; };
   const mLesson = f => async () => { const L = await plain(p => p.kind === 'mg' && p.lesson[0] === f, 7); return [walk(`After your ${FAM[f].toLowerCase()}`, [say('The middlegame after your opening', ['Nothing is loose yet? Then look for the quiet targets: weak pawns, outposts, open files, his worst piece.', L[0].quiet.t], L[0], { sq: L[0].quiet.sq })]), explain(L[0]), ...L.slice(1).map(quietTask)]; };
 
+  /* ---------- the 64 themes of the course, and the positions of the app's own exercises ---------- */
+  const THEMES = 'advancedPawn advantage anastasiaMate arabianMate attackingF2F7 attraction backRankMate bishopEndgame blindSwineMate bodenMate capturingDefender castling clearance cornerMate crushing defensiveMove deflection discoveredAttack discoveredCheck doubleBishopMate doubleCheck dovetailMate enPassant endgame epauletteMate equality exposedKing fork hangingPiece hookMate interference intermezzo killBoxMate kingsideAttack knightEndgame long mate mateIn1 mateIn2 mateIn3 middlegame morphysMate opening operaMate pawnEndgame pillsburysMate pin promotion queenEndgame queensideAttack quietMove rookEndgame sacrifice short skewer smotheredMate swallowstailMate trappedPiece triangleMate underPromotion veryLong vukovicMate xRayAttack zugzwang'.split(' ');
+  const words = t => t.replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/^./, c => c.toUpperCase());
+  async function courseOne(lab) {
+    const L = (await Bu.load('../coursex')).filter(r => r[1].startsWith('PuzzleLab') === lab), seen = Bu.st().seen; let r; for (let i = 0; i < 12; i++) { r = pick(L); if (!seen.includes('cx ' + r[0])) break; }
+    const [id, title, fen, u] = r, t = loose(fen)[0], name = lab ? 'Puzzle-Lab position' : title;
+    return { id: 'cx ' + id, rating: 0, fen, me: fen.split(' ')[1], line: [u], book: [u], pats: [], raw: [''], lesson: lab ? 'Puzzle-Lab' : id.split('.')[0], no: 'is not the answer of this exercise',
+      quiet: { name, t: t ? t.t : 'Nothing of his is loose: look at lines, guards, the king and squares.', sq: t ? [[t.sq, 'hit']] : [], ar: [], plan: 'This is the answer of the app’s own exercise. Say which target it works on.' } };
+  }
+
   /* ---------- the course parts and the lab ---------- */
   const PARTS = [
     ['🔬 Micro-geometry', 'Eight exact shapes on 10,000 new puzzles', G.map((g, i) => [`mg${i + 1}`, g[1], g[2], gLesson(g)])],
@@ -147,12 +157,14 @@
     ['⚔ Your middlegames', 'The positions that come after your openings', Object.keys(FAM).map(f => [`mm-${f}`, `After your ${FAM[f].toLowerCase()}`, 'Quiet plans checked by Stockfish', mLesson(f)])],
     ['♔ Your endings', 'Targets become squares and pawns', EG.map(x => [`eg-${x[0]}`, x[1], 'Endings from your own openings', eLesson(x)])],
   ];
-  const LAB = [['Micro-geometry', G.map(g => [`geo:${g[0]}`, g[1]])], ['Quiet targets', Q.map(q => [`q:${q[0]}`, q[1]])], ['Your app lines', [['book', 'Opening targets'], ['mg', 'Middlegames after your openings'], ...EG.map(x => [`eg:${x[0]}`, x[1]])]]];
+  const LAB = [['Micro-geometry', G.map(g => [`geo:${g[0]}`, g[1]])], ['Quiet targets', Q.map(q => [`q:${q[0]}`, q[1]])], ['Your app lines', [['book', 'Opening targets'], ['course', 'Course exercises with targets'], ['plab', 'Puzzle-Lab positions with targets'], ['mg', 'Middlegames after your openings'], ...EG.map(x => [`eg:${x[0]}`, x[1]])]], ['Course themes (Lichess)', THEMES.map(t => [`th:${t}`, words(t)])]];
   const label = v => { for (const g of LAB) for (const o of g[1]) if (o[0] === v) return o[1]; return ''; };
   /* one lab puzzle of an upgrade choice */
   async function labOne(v, lv) {
     if (v.startsWith('geo:')) return geoOne(v.slice(4), lv);
     if (v === 'book') return bookOne('');
+    if (v === 'course' || v === 'plab') return courseOne(v === 'plab');
+    if (v.startsWith('th:')) return geoOne(v.slice(3), lv, [], 'themes');
     const seen = Bu.st().seen, fresh = L => { const n = L.filter(p => !seen.includes(p.id)); return Object.assign({}, pick(n.length ? n : L)); };
     if (v.startsWith('q:')) return fresh(await quietOf(v.slice(2)));
     const x = EG.find(y => `eg:${y[0]}` === v), p = fresh((await positions()).filter(q => (x ? q.kind === 'eg' && x[2](q.type) : q.kind === 'mg'))); p.quiet = named(p); return p;

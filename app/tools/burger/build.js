@@ -20,15 +20,16 @@ const oldDreams = old('dreams'), oldQuiet = old('quiet') || [];
 let bad = 0; const P = [], total = {};
 for (const [id, rating, th, fen, line] of rows) {
   const c = ck[id], h = had[id]; if (!c && !(h && h[2] === fen && h[3] === line)) throw new Error('no report for ' + id); if (c && !c.ok) { bad++; continue; }
-  const geo = th.split(',').filter(t => t.startsWith('geo_')).map(t => t.slice(4));
+  const geo = th.split(',').filter(t => t.startsWith('geo_')).map(t => t.slice(4)), themes = th.split(',').filter(t => t.startsWith('t_')).map(t => t.slice(2));
   const pats = patternsOf(th.split(',')); pats.forEach(p => { total[p] = (total[p] || 0) + 1; });
-  P.push({ id, rating: +rating, fen, line, pats, pos: c ? c.pos.map((x, i) => pack(x, i ? 1 : 2)) : h[5], geo });
+  P.push({ id, rating: +rating, fen, line, pats, pos: c ? c.pos.map((x, i) => pack(x, i ? 1 : 2)) : h[5], geo, themes });
 }
 // a puzzle goes to its rarest pattern, so that every pattern has enough of its own
 const packs = {}, index = {};
 for (const p of P) { p.main = p.pats.slice().sort((a, b) => total[a] - total[b])[0] || 'mixed'; const l = levelOf(p.rating); ((packs[p.main] = packs[p.main] || [[], [], [], [], []])[l]).push(p); }
 const row = p => [p.id, p.rating, p.fen, p.line, p.pats.slice().sort((a, b) => (b === p.main) - (a === p.main)), p.pos];
 // geo.json: the micro-geometry of the upgrade puzzles: { geometry: [five levels of [pattern pack, place in it]] }
+const themes = {}; for (const [k, L] of Object.entries(packs)) L.forEach((x, l) => x.forEach((p, i) => p.themes.forEach(t => (themes[t] = themes[t] || [[], [], [], [], []])[l].push([k, i]))));
 const geo = {}; for (const [k, L] of Object.entries(packs)) L.forEach((x, l) => x.forEach((p, i) => p.geo.forEach(g => (geo[g] = geo[g] || [[], [], [], [], []])[l].push([k, i]))));
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true }); let bytes = 0;
 const write = (n, x) => { const t = JSON.stringify(x); bytes += t.length; fs.writeFileSync(path.join(out, n + '.json'), t); };
@@ -40,7 +41,7 @@ for (const q of PATTERNS) {
   const L = P.filter(p => p.main === q.id).sort((a, b) => cheap(a) - cheap(b)).slice(0, 45).map(p => { const does = S.does(p.fen, p.line.split(' ')[0], p.line.split(' ')[1]).map(x => x.k), scan = S.scan(p.fen).his;
     const sign = (q.sign || []).some(k => does.includes(k) || scan.some(t => t.k === k)); return { p, s: cheap(p) + (sign ? 0 : 700) + (does.length ? 0 : 300) }; });
   ex[q.id] = L.sort((a, b) => a.s - b.s).slice(0, 14).map(x => row(x.p)); }
-write('examples', ex); write('index', index); write('geo', geo);
+write('examples', ex); write('index', index); write('geo', geo); write('themes', themes);
 // quiet.json: [[id, kind (mg/eg), lesson of the app, type, fen, Stockfish's move, [report]]]
 const was = {}; for (const r of oldQuiet) was[r[0]] = r;
 write('quiet', zlib.gunzipSync(fs.readFileSync(path.join(__dirname, 'quiet.tsv.gz'))).toString().split('\n').map(l => l.split('\t')).map(([id, kind, les, typ, fen]) => {
