@@ -1,0 +1,29 @@
+name: Adam GM test
+# The measure for Adam 5.0: rapid-length games against Stockfish set to a fixed Elo, on 20 machines.
+# Runs when .github/adam-gm.txt changes: "<engine folder> <level> <games per machine>".
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/project-thread-jtst6m']
+    paths: ['.github/adam-gm.txt']
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        elo: [2200, 2500]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          read ENGINE LEVEL GAMES < .github/adam-gm.txt
+          SHARD=${{ matrix.shard }} OUT=sf${{ matrix.elo }}-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js $ENGINE stockfish:${{ matrix.elo }} $GAMES $LEVEL 2 2>/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'sf${{ matrix.elo }}-${{ matrix.shard }}', path: 'sf*.json' }
