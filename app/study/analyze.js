@@ -1,4 +1,4 @@
-/* Analyze a game with a coach: Adam 2.0, Adam 4.0, FHK or Horizon (route study/analyze/<game id | now | new>).
+/* Analyze a game with a coach: Adam 2.0, FHK or Horizon (route study/analyze/<game id | now | new>).
    Step through the moves, see Adam's move for every position (green arrow), how good the played move was, try your
    own moves on the board, and get a report of the whole game. */
 (() => {
@@ -130,7 +130,7 @@
       <section class="card">${reportHTML()}<div class="anlist anmoves">${movesHTML()}</div></section>
       <details class="card androp" data-androp="load" ${g.openLoad ? 'open' : ''}><summary>Load a game or position · ${who()}, level ${lev()}</summary>
         <textarea data-an-text rows="3" placeholder="Paste a PGN, moves (e4 e5 Nf3) or a FEN" aria-label="PGN or FEN"></textarea>
-        <div class="anrow">${F() ? '' : `<select data-an-level aria-label="Level">${(ver === 'adam4' ? [1, 2, 3, 4, 5] : [1, 2, 3, 4]).map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select>`}<button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
+        <div class="anrow">${F() ? '' : `<select data-an-level aria-label="Level">${[1, 2, 3, 4].map(n => `<option value="${n}" ${n === level ? 'selected' : ''}>Level ${n}</option>`).join('')}</select>`}<button class="btn main" data-an="load">Load</button><button class="btn ghost" data-an="copy">Copy FEN</button></div></details></div>
     </div>`;
   }
   /* The coach's answers redraw the page at any moment. That must not swallow a button that is being pressed, close a box

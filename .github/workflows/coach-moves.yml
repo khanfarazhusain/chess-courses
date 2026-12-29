@@ -9,7 +9,7 @@ jobs:
   moves:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { engine: [adam2, adam4, fhk, horizon], shard: [0, 1, 2, 3, 4] } }
+    strategy: { fail-fast: false, matrix: { engine: [adam2, fhk, horizon], shard: [0, 1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
