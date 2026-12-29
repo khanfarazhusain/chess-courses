@@ -198,7 +198,14 @@
       ${way(ready() ? `#${START}/exam` : `#${START}/wall`, '🏆', 'Final exam', T.exam ? `Best ${T.exam.s} percent${T.ex && T.ex.left.length ? '. One is open: go on.' : ''}` : ready() ? '24 puzzles without names. 80 percent to pass.' : 'Opens when all 24 patterns have come back twice in the revision.')}
       <p class="acnote">The three steps follow the Burger Technique of CM Azel Chua. The five fingers and the revision plan are made for this app. Puzzles: Lichess.</p>`, 'achome');
   }
-  const run = () => { const R = Bu.run; main.innerHTML = page(esc(R.title), ['depth', 'covered', 'slow', 'dreams'].includes(key) ? START + '/ahead' : START, Bu.html(), 'acrun'); };
+  /* every lesson from every lesson: the one before, the list of all of them, the next one */
+  function lessonBar() {
+    const i = ALL.findIndex(l => 'l/' + l[0] === key); if (i < 0) return '';
+    const T = st(), no = l => ALL.indexOf(l) + 1, arrow = (l, t, label) => l ? `<a class="btn ghost" href="#${START}/l/${l[0]}" aria-label="${label}">${t}</a>` : `<span class="btn ghost disabled">${t}</span>`;
+    return `<nav class="bunav">${arrow(ALL[i - 1], '‹', 'Previous lesson')}<select data-bules aria-label="All lessons">${PARTS.map(p => `<optgroup label="${p[0]}">${p[2].map(l => `<option value="${l[0]}" ${ALL[i] === l ? 'selected' : ''}>${no(l)}. ${l[1]}${T.les[l[0]] ? ' ✓' : ''}</option>`).join('')}</optgroup>`).join('')}</select>${arrow(ALL[i + 1], '›', 'Next lesson')}</nav>`;
+  }
+  document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('[data-bules]'); if (s) location.hash = `#${START}/l/${s.value}`; });
+  const run = () => { const R = Bu.run; main.innerHTML = page(esc(R.title), ['depth', 'covered', 'slow', 'dreams'].includes(key) ? START + '/ahead' : START, lessonBar() + Bu.html(), 'acrun bufit'); Bu.fit(main); };
   function view(r) {
     Bu.base = 'burger/'; Bu.host = { root: () => main, draw: () => { if (tab === 'learn' && learnRoute[0] === 'burger' && Bu.run) run(); }, xp: n => Progress.addXP(n) };
     const k = r.join('/'), kind = r[0]; if (!kind || kind === 'wall' || kind === 'ahead' || !RUNS[kind] || (kind === 'l' && !lesson(r[1])) || (kind === 'p' && !byId[r[1]]) || (kind === 'exam' && !ready())) { key = ''; Bu.stop(); main.innerHTML = kind === 'ahead' ? ahead() : kind === 'wall' || kind === 'exam' ? wall() : home(); return; }
