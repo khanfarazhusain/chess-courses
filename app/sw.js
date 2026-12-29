@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v417';
+const C = 'chess-course-v418';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -18,8 +18,6 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'engines/adam2/adam-engine.js', 'engines/adam2/adam-worker.js', 'engines/adam2/adam-core.js', 'engines/adam2/adam-rules.js', 'engines/adam2/adam-book.js', 'engines/adam2/adam-motifs.js', 'engines/adam2/adam-search.js', 'engines/adam2/adam-search-wasm.js', 'engines/adam2/adam-weights.js', 'engines/adam2/adam-judgment.js', 'engines/adam2/adam.js',
   // FHK, the app's own engine with its neural network (no download; about 0.95 MB)
   ...['fhk-engine.js', 'me-worker.js', 'me-engine.js', 'me-explain.js', 'me-rules.js', 'fhk-wasm.js', 'fhk-analyze.js', 'fhk-coach.js', 'fhk-ideas.js', 'fhk-more.js', 'fhk-openings.js', 'fhk-verified.js', 'fhk.wasm', 'fhk-net.bin'].map(f => 'engines/fhk/' + f),
-  // Horizon, the app's own light engine (it uses the coach files of FHK too)
-  ...['horizon.js', 'horizon-worker.js', 'horizon-engine.js', 'horizon-core.js', 'horizon-book.js'].map(f => 'engines/horizon/' + f),
   'board/board.js', 'board/board.css', 'board/calc.js', 'board/calc.css',
   // Burger Technique: the course, its lab page and what the lessons need; the big puzzle files are saved when they are used
   'burger-lab/', 'burger-mine/', 'burger/drills.json', 'burger/coursex.json', 'burger/endgames.json', ...['scan', 'patterns', 'burger', 'depth', 'cards', 'course', 'lab', 'upgrade', 'v4', 'mine'].map(f => 'burger/' + f + '.js'), 'burger/burger.css', ...['index', 'examples', 'positions', 'depth', 'games', 'dreams', 'geo', 'quiet', 'themes'].map(f => 'burger/data/' + f + '.json'),

@@ -136,7 +136,7 @@
     return steps;
   }
   function short0(f) { return f.split(' ').slice(0, 2).join(' '); }
-  /* The calculation of FHK or Horizon: the board first, then its three best moves, then how the choice grew with the depth */
+  /* The calculation of FHK: the board first, then its three best moves, then how the choice grew with the depth */
   function deepStepsF(fen0, r, courseUci) {
     const who = r.by || 'FHK';
     const hero = fen0.split(' ')[1] === 'b' ? 'Black' : 'White', black = hero === 'Black', st0 = short0(fen0), c = r.coach, steps = [];
@@ -165,7 +165,7 @@
     return steps;
   }
   if (window.CoachPick) CoachPick.onChange((v, el) => { if (ov && ov.contains(el) && mode === 'deep') loadDeep(); });
-  const picked = () => CoachPick.get(['adam2', 'fhk', 'horizon']);
+  const picked = () => CoachPick.get(['adam2', 'fhk']);
   function loadDeep() {
     if (!Wc) return;
     const by = picked(), at = id, lvl = CoachPick.deep(by) ? 5 : Engines.adam2 ? Engines.adam2.level() : 5, key = at + '|' + by + lvl, fen0 = Wc.steps[0].fen, mv0 = (Wc.steps.find(s => s.mv) || {}).mv || '';
@@ -203,7 +203,7 @@
     const chips = groups.map(([k, i]) => `<button class="cwchip ${st.g === k ? 'on' : ''}" data-cwgo="${i}">${(GROUPS[k] || ['•'])[0]} ${(GROUPS[k] || ['', k])[1]}</button>`).join('');
     return `<div class="cwsheet" role="dialog" aria-modal="true" aria-label="Calculate it step by step">
       <div class="cwhead"><div><span class="eyebrow green">${mode === 'deep' ? 'Deep calculation' : 'Calculate it the course way'}</span><b>${esc(title)}</b></div><button class="cwx" data-cwx aria-label="Close">✕</button></div>
-      <div class="cwmode" role="tablist"><button class="${mode === 'course' ? 'on' : ''}" data-cwmode="course" role="tab">🧮 Course way</button><button class="${mode === 'deep' ? 'on' : ''}" data-cwmode="deep" role="tab">🔭 Deep calculation</button></div>${mode === 'deep' && window.CoachPick ? CoachPick.select(['adam2', 'fhk', 'horizon']) : ''}
+      <div class="cwmode" role="tablist"><button class="${mode === 'course' ? 'on' : ''}" data-cwmode="course" role="tab">🧮 Course way</button><button class="${mode === 'deep' ? 'on' : ''}" data-cwmode="deep" role="tab">🔭 Deep calculation</button></div>${mode === 'deep' && window.CoachPick ? CoachPick.select(['adam2', 'fhk']) : ''}
       <div class="cwchips">${chips}</div>
       ${boardHTML(st)}
       ${legend(st)}

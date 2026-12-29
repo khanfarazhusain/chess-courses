@@ -4,12 +4,11 @@
 //   lc0        Leela, 50 nodes a move                   dsc       DSC-23M, copying players of 2800
 //   ac91       chess-autocomplete 91M, copying 2500 (AC91_MODEL = path of its .onnx file)
 //   fhk        FHK, 0.7 s a move; fhk:5000 = 5 s
-//   horizon    Horizon with its opening book, 0.7 s a move; horizon:3000 = 3 s
 // A number after a colon weakens it: stockfish:2500 and patricia:2500 (Elo), lc0:10 (nodes), dsc:2400, ac91:1500.
 // The three networks need the package onnxruntime-node (same moves as the app's ONNX Runtime Web, faster).
 const path = require('path'), fs = require('fs'), vm = require('vm');
 const ENG = path.join(__dirname, '../..');
-const NAMES = ['stockfish', 'patricia', 'lc0', 'dsc', 'ac91', 'fhk', 'horizon'];
+const NAMES = ['stockfish', 'patricia', 'lc0', 'dsc', 'ac91', 'fhk'];
 
 function uci(send, onLine, setup, go) {                              // a UCI engine: one search at a time
   let test = null, done = null;
@@ -72,7 +71,6 @@ function open(spec) {
   if (name === 'lc0') return network('lc0-worker.js', path.join(ENG, 'lc0/t1-256x10-distilled-swa-2432500.onnx'), q => ({ fen: q.fen, history: q.opts.fens, nodes: +v || 50 }));
   if (name === 'dsc') return network('dsc-worker.js', path.join(ENG, 'dsc/dsc-23m-fen.fp16.onnx'), q => ({ fen: q.fen, history: q.opts.fens, whiteElo: +v || 2800, timeControl: 'classical' }));
   if (name === 'fhk') return own('fhk', 'me-worker.js', 'wasm-net', +v || 700);
-  if (name === 'horizon') return own('horizon', 'horizon-worker.js', 'horizon', +v || 700);
   if (name === 'ac91') return network('autocomplete-worker.js', process.env.AC91_MODEL, q => ({ moves: q.opts.moves, whiteElo: +v || 2500, timeControl: 'rapid' }));
   throw new Error('Unknown engine ' + spec);
 }

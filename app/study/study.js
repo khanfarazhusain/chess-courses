@@ -35,8 +35,8 @@
   function vHome() {
     const due = dueCards().length;
     return `<div class="stack"><h2>Study &amp; Analyze</h2>
-      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with a coach</b><small>Adam, FHK or Horizon: a game, a PGN or a position</small></span><em>›</em></button>
-      <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam, FHK or Horizon as coach</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with a coach</b><small>Adam or FHK: a game, a PGN or a position</small></span><em>›</em></button>
+      <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam or FHK as coach</small></span><em>›</em></button>
       <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>${meta.games.length.toLocaleString()} grandmaster games by opening</small></span><em>›</em></button>
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
