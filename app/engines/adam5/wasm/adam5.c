@@ -152,7 +152,7 @@ static void next5(int *ms, int *sc, int i, int n) {
   int b = i; for (int j = i + 1; j < n; j++) if (sc[j] > sc[b]) b = j;
   int m = ms[i], s = sc[i]; ms[i] = ms[b]; sc[i] = sc[b]; ms[b] = m; sc[b] = s;
 }
-static int quiet5(int alpha, int beta, int ply, int checks) {
+static int quiet5(int alpha, int beta, int ply) {
   nodes++; checkTime(); if (stop_) return 0;
   int c = stm, inC = inCheck(c), best = -INF, hit, known = 0, a0 = alpha, bm = 0; TT *e = probe(&hit);
   if (hit) {                                                   /* a position already judged is remembered */
@@ -165,10 +165,9 @@ static int quiet5(int alpha, int beta, int ply, int checks) {
   for (int i = 0; i < n; i++) sc[i] = worth5(ms[i], ply, known);
   for (int i = 0; i < n; i++) {
     next5(ms, sc, i, n); int m = ms[i];
-    int calm = 0;
-    if (!inC) { int cap = bd[mvTo(m)] & 7; if (!cap && mvFlag(m) != 2 && mvPromo(m) != Q) { if (!checks) continue; calm = 1; } if (cap && VALS[cap] < VALS[bd[mvFrom(m)] & 7] && seeMove(m) < 0) continue; if (calm && seeMove(m) < 0) continue; }
-    make(m); if (inCheck(c) || (calm && !inCheck(stm))) { unmake(); continue; }   /* CCT: at the end of a line, checks are still looked at once */
-    legal++; int v = -quiet5(-beta, -alpha, ply + 1, 0); unmake();
+    if (!inC) { int cap = bd[mvTo(m)] & 7; if (!cap && mvFlag(m) != 2 && mvPromo(m) != Q) continue; if (cap && VALS[cap] < VALS[bd[mvFrom(m)] & 7] && seeMove(m) < 0) continue; }
+    make(m); if (inCheck(c)) { unmake(); continue; }
+    legal++; int v = -quiet5(-beta, -alpha, ply + 1); unmake();
     if (stop_) return 0;
     if (v > best) { best = v; if (v > alpha) { alpha = v; bm = m; } if (v >= beta) break; }
   }
@@ -181,7 +180,7 @@ static int look5(int depth, int alpha, int beta, int ply) {
   if (half_ >= 100 || isRep()) return 0;
   int c = stm, inC = inCheck(c);
   if (inC && ply < 30) depth++;                                 /* a check is followed one move further */
-  if (depth <= 0 || ply >= 90) return quiet5(alpha, beta, ply, 1);
+  if (depth <= 0 || ply >= 90) return quiet5(alpha, beta, ply);
   int hit, known = 0; TT *e = probe(&hit);
   if (hit) {
     known = e->move; int v = fromTT(e->val, ply), f = e->fl & 3;
