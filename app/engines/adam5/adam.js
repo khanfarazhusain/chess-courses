@@ -13,6 +13,8 @@
   const MS = { 1: 150, 2: 400, 3: 1000, 4: 2000, 5: 4000 };
   const BOOK_SLACK = 45, SAME = 12;                    // centipawns: a book move may cost this much; "as good as each other"
   const scan = () => SCAN || root.BurgerScan;
+  const PLAN = isNode ? require('./adam5-plan.js') : root.Adam5Plan;
+  const plan = (fen, uci) => { try { return PLAN.why(fen, uci); } catch (e) { return []; } };
   /* The playbook's order of move selection (Part I, step 3): mate, two targets at once, trap one target,
    * save yours and hit his (1-1 to 2-0), then a quiet threat that makes a target. */
   const ORDER = { mate: 0, double: 1, fork: 1, trap: 2, save: 3, take: 4, guard: 5, pin: 5, queen: 5, hit: 6, open: 6, opencheck: 6, threat: 7, check: 8 };
@@ -23,9 +25,10 @@
     for (const m of c.moves({ verbose: true })) {
       const uci = m.from + m.to + (m.promotion || ''), does = burger(fen, uci), jobs = does.filter(d => d.k in ORDER);
       const cct = !!m.captured || /[+#]/.test(m.san) || !!m.promotion;
-      if (!cct && !jobs.length) continue;
+      const quiet = plan(fen, uci), worth = quiet.reduce((n, q) => n + q.w, 0);
+      if (!cct && !jobs.length && worth <= 0) continue;                        // no tactic and no plan: not a candidate
       const keys = jobs.map(d => d.k), two = keys.includes('save') && keys.some(k => k === 'hit' || k === 'fork' || k === 'threat');
-      out.set(uci, { rank: two ? 3 : Math.min(9, ...jobs.map(d => ORDER[d.k])), jobs: jobs.length, why: does.map(d => d.t) });
+      out.set(uci, { rank: two ? 3 : Math.min(9, ...jobs.map(d => ORDER[d.k])), jobs: jobs.length, plan: worth, why: does.concat(quiet).map(d => d.t) });
     }
     return out;
   }
@@ -46,12 +49,12 @@
       if (b) { pick = b.uci; source = 'course book'; }
     }
     if (!pick && Math.abs(best) < 90000) {                 // never trade a mate for a prettier move
-      const list = [...cand].filter(([u]) => safe(u, SAME)).sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || val.get(b[0]).v - val.get(a[0]).v);
+      const list = [...cand].filter(([u]) => safe(u, SAME)).sort((a, b) => a[1].rank - b[1].rank || b[1].jobs - a[1].jobs || b[1].plan - a[1].plan || val.get(b[0]).v - val.get(a[0]).v);
       if (list.length) { pick = list[0][0]; source = 'Burger candidate'; }
     }
     if (!pick) pick = R.best;
     const san = ch.move({ from: pick.slice(0, 2), to: pick.slice(2, 4), promotion: pick[4] }).san;
-    return { bestmove: pick, san, source, count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons: burger(fen, pick).map(d => d.t), depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
+    return { bestmove: pick, san, source, count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons: burger(fen, pick).concat(plan(fen, pick)).map(d => d.t), depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
   }
   const Adam = { think, version: '5.0' };
   if (isNode) module.exports = Adam; else root.Adam5 = Adam;
