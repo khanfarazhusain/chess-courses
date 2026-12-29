@@ -632,7 +632,6 @@
     { id: 'stockfish', ic: '🐟', name: 'Stockfish 19', tag: 'The strongest engine', unit: 'Elo', v: range(1320, 3190, 110), d: 1430, o: v => ({ elo: v, movetime: 700 }) },
     { id: 'patricia', ic: '⚔️', name: 'Patricia 5.1', tag: 'Attacks a lot', unit: 'Elo', v: [500, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500, 2800, 3000], d: 1000, o: v => ({ elo: v, movetime: 800 }) },
     { id: 'adam2', ic: '🧑‍🏫', name: 'Adam 2.0', tag: 'Your teacher as opponent', unit: 'Level', v: [1, 2, 3, 4, 5], d: 1, o: (v, g) => ({ level: v, method: 'engine', moves: g.moves.slice(), fens: g.fens.slice(0, -1) }) },
-    { id: 'adam4', ic: '🎓', name: 'Adam 4.0', tag: 'Course method only', unit: 'Level', v: [1, 2, 3, 4, 5], d: 1, o: (v, g) => ({ level: v, moves: g.moves.slice(), fens: g.fens.slice(0, -1) }) },
     { id: 'fhk', ic: '🚀', name: 'FHK', tag: 'Our own engine, strong', unit: 'Level', v: [1, 2, 3, 4, 5], d: 5, o: (v, g) => ({ level: v, fens: g.fens.slice(0, -1), moveOnly: true }) },
     { id: 'horizon', ic: '🌅', name: 'Horizon', tag: 'Our own engine, light', unit: 'Level', v: [1, 2, 3, 4, 5], d: 2, o: (v, g) => ({ level: v, fens: g.fens.slice(0, -1), moveOnly: true }) },
     { id: 'lc0', ic: '🧠', name: 'Leela Chess Zero', tag: 'Neural engine, strong', unit: 'Nodes', v: [1, 10, 50, 150, 400], d: 1, o: v => ({ nodes: v }) },

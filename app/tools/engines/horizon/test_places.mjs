@@ -29,7 +29,7 @@ await part('coach', coachOn, async ({ page, open, fits, tap, move, ready, shot }
   await open('#play'); await tap(START); await ready(); await move('g2', 'g4'); await page.locator('[data-cdrop="you"]').waitFor(); await ready();
   for (const k of ['you', 'why', 'set']) await page.locator(`[data-cdrop="${k}"] > summary`).click(); const t = await page.locator('#coach').innerText();
   ok('coach: my move against Horizon’s', /Your move and Horizon/.test(t)); ok('coach: threat, plan and what changed', /HIS THREAT/i.test(t) && /PLAN/i.test(t)); ok('coach: no FHK or raw text in the card', !/\$\{/.test(t) && !/FHK (plays|always|speaks)/.test(t));
-  ok('coach: four coaches', (await page.locator('[data-coach="eng"]').allInnerTexts()).join() === 'Adam 2.0,Adam 4.0,FHK,Horizon'); await fits(); await shot(); await tap([['v', 'adam2']]); await page.waitForTimeout(500); await fits();
+  ok('coach: three coaches', (await page.locator('[data-coach="eng"]').allInnerTexts()).join() === 'Adam 2.0,FHK,Horizon'); await fits(); await shot(); await tap([['v', 'adam2']]); await page.waitForTimeout(500); await fits();
 });
 await part('cvc', set({ 'chesscourse.play.v1': JSON.stringify({ v: 1, set: { cvc: { w: { eng: 'horizon', ss: { horizon: { level: 2 } } }, b: { eng: 'fhk', ss: { fhk: { level: 1 } } } } } }) }), async ({ page, open, fits, tap, shot }) => {
   await open('#play'); await tap([['pmodesel', 'cvc']]); await page.locator('[data-pa="start"]').filter({ visible: true }).first().click();

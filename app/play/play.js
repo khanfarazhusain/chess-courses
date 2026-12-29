@@ -29,7 +29,6 @@
            'nodes' = search size (Lc0), not an Elo
            'imit'  = the rating of the players the model copies (a model input), not a measured Elo   */
   const ADAM_LV = [[1, 'Verify only'], [2, 'Short lines'], [3, 'Full loop'], [4, 'Deep'], [5, 'Max']];
-  const ADAM3_LV = [[1, 'Sharp reply'], [2, 'All replies'], [3, 'Until quiet'], [4, 'Second look'], [5, 'Three moves ahead']];
   const HOR_LV = [[1, 'depth 2'], [2, 'Bullet'], [3, 'Blitz'], [4, 'Rapid'], [5, '3 s']];
   const FHK_LV = [[1, 'depth 2'], [2, 'depth 4'], [3, '0.3 s'], [4, '1 s'], [5, '3 s']];
   const ENG = [
@@ -38,10 +37,6 @@
       def: { level: 3, method: 'engine' },
       opts: (s, G) => ({ level: s.level, method: s.method || 'engine', opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
       level: s => `Level ${s.level} · ${(ADAM_LV.find(x => x[0] === s.level) || ADAM_LV[2])[1]}${s.method === 'course' ? ' · course method' : ''}`, eloOf: () => null },
-    { id: 'adam4', name: 'Adam 4.0', ic: '🎓', tag: 'Course method only · you can repeat every step',
-      note: 'Adam 4.0 calculates only the way the course teaches: checks, captures, threats and one safe move, their every reply, checks and captures until quiet, then a second look. It is weaker than Adam 2.0. Each level adds one step of the method. Games do not change your rating.',
-      def: { level: 5 }, opts: (s, G) => ({ level: s.level || 5, opening: s.opening || '', moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
-      level: s => `Level ${s.level || 5} · ${ADAM3_LV[(s.level || 5) - 1][1]}`, eloOf: () => null },
     { id: 'fhk', name: 'FHK', ic: '🚀', tag: 'Own engine · built in · strong, and says why',
       note: 'FHK is our own engine with its own neural network. Levels 1 and 2 look only a few half-moves ahead; levels 3 to 5 think for a fixed time and are very strong. After each move it gives its reasons. It has no measured Elo here, so games do not change your rating.',
       def: { level: 5 }, opts: (s, G) => ({ level: s.level, moves: G.moves.slice(), fens: G.fens.slice(0, -1) }),
@@ -92,7 +87,7 @@
     const me = clamp(myElo(), 1000, 2500), eng = s.elo;
     return { moves: G.moves.slice(), whiteElo: G.color === 'w' ? me : eng, blackElo: G.color === 'w' ? eng : me, timeControl: 'rapid', temperature: temp(s) };
   }
-  const isAdam = id => id === 'adam2' || id === 'adam4';
+  const isAdam = id => id === 'adam2';
   const deep = CoachPick.deep;                             // FHK and Horizon: the move first, then the reasons from their own coach
   const explains = id => isAdam(id) || deep(id);      // engines that give reasons for their moves
   const E = id => ENG.find(e => e.id === id) || ENG[0];
@@ -106,8 +101,8 @@
   let D = loadP();
   D.set = Object.assign({ eng: 'adam2', color: 'w', s: {}, mode: 'human', speed: 'normal' }, D.set);
   D.set.cvc = Object.assign({ w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } }, D.set.cvc || {});
-  // the first Adam is no longer in the app: saved settings and a saved game move to Adam 2.0
-  const toAdam2 = o => { if (o && o.eng === 'adam') o.eng = 'adam2'; };
+  // the first Adam and Adam 4.0 are no longer in the app: saved settings and a saved game move to Adam 2.0
+  const toAdam2 = o => { if (o && (o.eng === 'adam' || o.eng === 'adam4')) o.eng = 'adam2'; };
   [D.set, D.set.cvc.w, D.set.cvc.b, D.game, D.game && D.game.sides && D.game.sides.w, D.game && D.game.sides && D.game.sides.b].concat(D.hist).forEach(toAdam2);
   // FHK used to start at level 2 (only 4 half-moves deep). A saved level 2 goes to full strength once; a level chosen after that stays.
   if (!D.set.fhkFull) { D.set.fhkFull = 1; [D.set.s, D.set.cvc.w.ss, D.set.cvc.b.ss].forEach(s => { if (s && s.fhk && s.fhk.level === 2) s.fhk.level = 5; }); }
@@ -272,7 +267,7 @@
     think().finally(() => { g.paused = true; saveP(); if (G === g) draw(); });
   }
 
-  // Adam 4.0, FHK and Horizon: the reasons for the move just played, worked out once it is on the board
+  // FHK and Horizon: the reasons for the move just played, worked out once it is on the board
   function explainAfter(eng, fen, o, g, ply) {
     const uci = g.moves[ply];
     (deep(eng) ? Engines[eng].coach(fen, Object.assign({}, o, { uci, level: 5 })) : Engines.bestMove(eng, fen, o)).then(r => {
@@ -314,11 +309,10 @@
     try {
       const o = eng.opts(pl.s, G);
       if (G.clock) { const c = ch.turn(); o.clock = { me: left(c), him: left(c === 'w' ? 'b' : 'w'), inc: G.clock.inc }; }   // Adam shortens its thinking in time trouble
-      const later = pl.eng === 'adam4' || (deep(pl.eng) && !cvc());
+      const later = deep(pl.eng) && !cvc();
       if (later || deep(pl.eng)) o.moveOnly = true;                                 // the move first, the reasons after it
       r = await Engines.bestMove(pl.eng, ch.fen(), o);
       if (later && !r.reasons) { const g = G, fen = ch.fen(); why = () => explainAfter(pl.eng, fen, Object.assign({}, o, { moveOnly: false }), g, ply); }
-      if (why && pl.eng === 'adam4') { why(); why = null; }                    // he needs long: he starts at once
     } catch (e) {
       if (my !== tok) return;
       thinking = false; clockStop();
@@ -602,8 +596,7 @@
     const slider = (key, min, max, step, val, label) => `<label class="pslider"><span>${label} <b class="pval">${val}</b></span>
       <input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-ps="${key}" aria-label="${label}"></label>`;
     let h = '';
-    if (id === 'adam4') h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM3_LV.map(([n, t]) => `<button class="${(s.level || 5) === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
-    else if (deep(id)) h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${(id === 'fhk' ? FHK_LV : HOR_LV).map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
+    if (deep(id)) h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${(id === 'fhk' ? FHK_LV : HOR_LV).map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div><p class="muted small">${e.note}</p>`;
     else if (id === 'adam2') {
       h += `<div class="seg four" style="grid-template-columns:repeat(5,1fr)">${ADAM_LV.map(([n, t]) => `<button class="${s.level === n ? 'on' : ''}" data-plevel="${n}">${n}<small>${t}</small></button>`).join('')}</div>
         <p class="muted small"><b>How ${e.name} calculates</b></p>
@@ -880,7 +873,7 @@
   bind();
 
   /* a new game against Adam 2.0 that starts with one opening (Opening Trainer) */
-  function startOpening(id, color) { if (D.set.eng !== 'adam4') D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength(D.set.eng).opening = id; section = null; newGame(); }
+  function startOpening(id, color) { D.set.eng = 'adam2'; D.set.mode = 'human'; D.set.color = color; strength(D.set.eng).opening = id; section = null; newGame(); }
 
   window.Play = { nextMove, menu, startOpening, view: vPlayTab, redraw: () => draw(), onResult: null, stats, state: () => ({ G, view, thinking, sel, promo, engErr, fen: ch.fen() }),
     history: () => D.hist.slice(), reset() { D = { v: 1, set: { eng: 'maia', color: 'w', s: {}, mode: 'human', speed: 'normal', cvc: { w: { eng: 'adam2', ss: {} }, b: { eng: 'stockfish', ss: { stockfish: { mode: 'skill', skill: 3 } } } } }, game: null, hist: [] }; G = null; view = 'setup'; saveP(); draw(); } };

@@ -1,6 +1,6 @@
 /* FHK checks (test.html): the same page runs in the PC app, on GitHub Pages and on GitHub Actions
  * (app/tools/engines/fhk/run_test.mjs). Every engine runs through the app's own Engines, in its worker.
- *   FHKTest.files() | perft() | positions() | game({adam:'adam2'|'adam4', white:'fhk'|'adam2'|'adam4', fhkLevel, adamLevel, maxPlies, onMove}) */
+ *   FHKTest.files() | perft() | positions() | game({adam:'adam2', white:'fhk'|'adam2', fhkLevel, adamLevel, maxPlies, onMove}) */
 window.FHKTest = (function () {
   const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
