@@ -170,7 +170,7 @@
     input[68] = n;
     const first = new Set(opts.first || []), fm = pos.legalMoves(true).filter(m => first.has(S.uciOf(m)));
     input[1100] = fm.length; fm.forEach((m, i) => { input[1101 + i] = m & 32767; });
-    const at = X.think5(opts.timeMs || 2000, opts.gate == null ? 45 : opts.gate) >> 2, o = new Int32Array(X.memory.buffer), count = o[at + 2], moves = [];
+    const at = X.think5(opts.timeMs || 2000, opts.gate == null ? 45 : opts.gate, opts.judge === 'course' ? 0 : 1) >> 2, o = new Int32Array(X.memory.buffer), count = o[at + 2], moves = [];
     for (let k = 0; k < count; k++) moves.push({ uci: S.uciOf(o[at + 3 + 3 * k]), v: o[at + 4 + 3 * k], exact: !!o[at + 5 + 3 * k] });
     return { best: count ? moves[0].uci : null, value: count ? moves[0].v : 0, depth: o[at], nodes: o[at + 1], ms: Date.now() - t0, moves };
   }

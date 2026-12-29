@@ -2,9 +2,68 @@
  * The board and the rules of chess come from Adam 2.0's file; its search, its tuned weights and its tricks are not used. */
 #include "../../adam2/wasm/adam-search.c"
 
-/* The judgement: a player's feel for a quiet position, as numbers. They are Adam 2.0's, fitted by computer on game results. */
+/* The judgement, two choices: the course's round numbers, which a player can remember, or Adam 2.0's fitted ones. */
+static const int DF[16][2] = {{1,2},{2,1},{2,-1},{1,-2},{-1,-2},{-2,-1},{-2,1},{-1,2},{1,1},{1,-1},{-1,1},{-1,-1},{1,0},{-1,0},{0,1},{0,-1}};
+static int reach(int s, int t, int c) {
+  int lo = t == N ? 0 : t == R ? 12 : 8, hi = t == N ? 8 : t == B ? 12 : 16, n = 0;
+  for (int d = lo; d < hi; d++) {
+    int f = (s & 7) + DF[d][0], r = (s >> 3) + DF[d][1];
+    while (f >= 0 && f < 8 && r >= 0 && r < 8) { int q = bd[r * 8 + f]; if (q && colourOf(q) == c) break; n++; if (q || t == N) break; f += DF[d][0]; r += DF[d][1]; }
+  }
+  return n;
+}
+static int judgeCourse(void) {
+  static const int PASS[8] = {0, 10, 20, 35, 60, 100, 160, 0};
+  int v[2] = {0, 0}, big[2] = {0, 0}, bish[2] = {0, 0}, mat[2] = {0, 0}, pcs[32], np = 0;
+  int cnt[2][10] = {{0}}, mx[2][10], mn[2][10];                 /* files shifted by one, so the edges have neighbours */
+  for (int c = 0; c < 2; c++) for (int f = 0; f < 10; f++) { mx[c][f] = -1; mn[c][f] = 9; }
+  for (int s = 0; s < 64; s++) {
+    int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p);
+    mat[c] += VALS[t];
+    if (t == P) { int r = c ? 7 - (s >> 3) : s >> 3, f = (s & 7) + 1; cnt[c][f]++; if (r > mx[c][f]) mx[c][f] = r; if (r < mn[c][f]) mn[c][f] = r; }
+    else if (t != K) { big[c] += VALS[t]; if (t == B) bish[c]++; if (np < 32) pcs[np++] = s; }
+  }
+  int ending = big[0] + big[1] <= 2600;
+  for (int i = 0; i < np; i++) {
+    int s = pcs[i], t = bd[s] & 7, c = colourOf(bd[s]), rank = c ? 7 - (s >> 3) : s >> 3, f = (s & 7) + 1;
+    if (t != Q) v[c] += 4 * reach(s, t, c);
+    if ((t == N || t == B) && rank == 0) v[c] -= 20;
+    if (t == R && !cnt[c][f]) v[c] += cnt[!c][f] ? 15 : 30;
+    if (t == R && rank == 6) v[c] += 30;
+  }
+  for (int s = 0; s < 64; s++) {                                /* pawns, one by one: the centre and the passed pawn */
+    int p = bd[s]; if (!p || (p & 7) != P) continue;
+    int c = colourOf(p), r = c ? 7 - (s >> 3) : s >> 3, f = s & 7;
+    if (r >= 2 && r <= 4 && f >= 2 && f <= 5) v[c] += f == 3 || f == 4 ? 20 : 10;
+    int stopped = 0; for (int g = f; g <= f + 2; g++) if (cnt[!c][g] && 7 - mn[!c][g] > r) stopped = 1;
+    if (!stopped) v[c] += ending ? PASS[r] * 3 / 2 : PASS[r];
+  }
+  for (int c = 0; c < 2; c++) {
+    int them = !c;
+    v[c] += mat[c];
+    if (bish[c] >= 2) v[c] += 40;
+    for (int f = 1; f <= 8; f++) {
+      if (!cnt[c][f]) continue;
+      if (cnt[c][f] > 1) v[c] -= 20 * (cnt[c][f] - 1);
+      if (!cnt[c][f - 1] && !cnt[c][f + 1]) v[c] -= 20;
+    }
+    int k = ksq[c], kf = k & 7, kr = c ? 7 - (k >> 3) : k >> 3;
+    int df = iabs(2 * kf - 7), dr = iabs(2 * kr - 7);             /* twice the distance to the middle */
+    if (ending) v[c] += 5 * (6 - imax(df, dr));
+    else {
+      if (kr > 1) v[c] -= 40 * (kr - 1); else if (kf >= 2 && kf <= 5) v[c] -= 30;
+      for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) if (!(cnt[c][f + 1] && mn[c][f + 1] <= kr + 2)) v[c] -= cnt[them][f + 1] ? 20 : 35;
+    }
+    if (mat[them] == 0 && mat[c] >= 500) { int e = ksq[them]; v[c] += 15 * imax(iabs(2 * (e & 7) - 7), iabs(2 * (e >> 3) - 7)) + 12 * (7 - DIST(e, k)); }
+  }
+  for (int c = 0; c < 2; c++) { int pawns = 0; for (int f = 1; f <= 8; f++) pawns += cnt[c][f]; if (!pawns && big[c] <= 300 && v[c] > v[!c]) v[c] = v[!c]; }
+  int d = v[0] - v[1];
+  return (stm ? -d : d) + 5;
+}
+
+static int tuned;
 static int judge5(void) {
-  return evaluate();
+  return tuned ? evaluate() : judgeCourse();
 }
 
 static int hist5[4096], kill5[200], line5[200], nline;
@@ -93,8 +152,8 @@ static int look5(int depth, int alpha, int beta, int ply) {
 }
 /* in: the position as for analyse; in[1100] = how many moves to look at first, in[1101..] those moves (from | to<<6 | promo<<12).
  * out: depth, nodes, count, then for every move: move, value, exact. */
-EXPORT(think5) int *think5(double timeMs, int gate) {
-  init(); initEval();
+EXPORT(think5) int *think5(double timeMs, int gate, int useTuned) {
+  init(); initEval(); tuned = useTuned;
   double t0 = now();
   setup();
   nrep = in[68] > 1000 ? 1000 : in[68];

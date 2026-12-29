@@ -3,7 +3,7 @@
  *   2 Calculate every move, every reply, until the position is quiet.
  *   3 Among moves that are as good as each other, take the one with a reason a student can see (the Burger
  *     method: it hits, forks, checks, takes, defends ...).
- *   Adam.think(fen, {moves, fens, level:1-5, opening}) -> {bestmove, san, reasons, source, depth, value, ms} */
+ *   Adam.think(fen, {moves, fens, level:1-5, opening, judge:'course'|'tuned'}) -> {bestmove, san, reasons, source, depth, value, ms} */
 (function (root) {
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;
@@ -35,7 +35,7 @@
     if (!ch.moves().length) return { bestmove: null, san: null };
     const ms = Math.round((MS[opts.level] || MS[5]) * (+opts.scale || (isNode && +process.env.ADAM5_SCALE) || 1));
     const scanned = scan().scan(fen), cand = candidates(fen);                  // step 1 count, step 2 targets
-    const R = SEARCH.analyse(fen, { timeMs: ms, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()] });   // step 4: verify
+    const R = SEARCH.analyse(fen, { timeMs: ms, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'tuned' });   // step 4: verify
     const best = R.value, val = new Map(R.moves.map(m => [m.uci, m]));
     const safe = (u, slack = BOOK_SLACK) => { const m = val.get(u); return !!m && m.exact && m.v >= best - slack; };
     let pick = null, source = 'calculation';
