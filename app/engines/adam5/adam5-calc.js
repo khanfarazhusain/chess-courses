@@ -4,7 +4,8 @@
  *   - stop only in a quiet position (finish the captures);
  *   - stop looking at a move once one answer shows it is worse than a move already found;
  *   - remember positions already worked out.
- * The position is judged by the course's rules with round numbers anyone can add up. No tuned weights. */
+ * In C (wasm/adam5.c) the same order is followed with a player's shortcuts, and the position is judged with numbers fitted
+ * by computer; the judge() below, with round course numbers, is only the fallback without WebAssembly. */
 (function (root) {
   'use strict';
   const isNode = typeof module !== 'undefined' && module.exports;

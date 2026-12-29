@@ -1,1 +1,1 @@
-app/engines/adam5 5 10 0.7 
+app/engines/adam5 5 4 0.7
