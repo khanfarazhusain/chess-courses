@@ -49,6 +49,10 @@
     const k = of(me, 'k')[0], ek = of(he, 'k')[0], mine = passers(men, me), pieces = men.filter(p => !'pk'.includes(p.type));
     const rel = r => (me === 'w' ? r : 7 - r);
     if (!pieces.length) {
+      const all = men.filter(p => p.type === 'p'), extra = of(me, 'p').length - (all.length - of(me, 'p').length);
+      const run = mine.find(p => Math.max(Math.abs(ek.f - p.f), Math.abs(ek.r - (me === 'w' ? 7 : 0))) > 7 - rel(p.r));
+      if (run) return { id: 'square', t: 'The square of the pawn: his king cannot catch it.' };
+      if (extra === 1 && all.length === 1) return { id: 'majority', t: 'One healthy extra pawn: king first.' };
       if (mine.some(p => Math.abs(k.f - p.f) <= 1 && (k.r - p.r) * up >= 2)) return { id: 'keysquare', t: 'King on the key square in front of the pawn.' };
       if (k.f === ek.f && Math.abs(k.r - ek.r) === 2) return { id: 'opposition', t: 'The opposition: whoever has to move gives way.' };
       if (mine.length && men.some(p => p.type === 'p' && p.color === me && mine.some(q => q !== p && Math.abs(q.f - p.f) === 1))) return { id: 'protected', t: 'A protected passed pawn: it never needs the king.' };
@@ -62,7 +66,14 @@
     if (r && er && !mine.length && passers(men, he).some(p => Math.abs(k.f - p.f) <= 1) && rel(er.r) <= 4 && rel(r.r) === 2) return { id: 'philidor', t: 'Philidor: hold the third rank.' };
     const bs = men.filter(p => p.type === 'b'), colour = b => (b.f + b.r) % 2;
     if (bs.length === 2 && bs[0].color !== bs[1].color && colour(bs[0]) !== colour(bs[1]) && pieces.length === 2) return { id: 'opposite', t: 'Opposite bishops: the defender holds the other colour.' };
-    const b = of(me, 'b')[0];
+    const b = of(me, 'b')[0], his = men.filter(p => p.type === 'p' && p.color === he);
+    if (!pieces.length || pieces.every(p => p.type === 'q')) {
+      const pawn = passers(men, he)[0];
+      if (of(me, 'q').length && pieces.length === 1 && pawn && (me === 'w' ? pawn.r : 7 - pawn.r) <= 1) return { id: 'queenpawn', t: [2, 5, 0, 7].includes(pawn.f) ? 'Queen against a bishop or rook pawn: stalemate draws it.' : 'Queen against a centre or knight pawn: check, block, bring the king.' };
+    }
+    const n = of(me, 'n')[0], hb = of(he, 'b')[0];
+    if (n && hb && pieces.length === 2 && his.filter(p => (p.f + p.r) % 2 === colour(hb)).length >= 3) return { id: 'badbishop', t: 'Strong knight against his bad bishop.' };
+    if (pieces.length === 0) return null;
     if (b && pieces.length === 1 && of(me, 'p').every(p => p.f === 0 || p.f === 7) && of(me, 'p').some(p => colour(b) !== (p.f + (me === 'w' ? 7 : 0)) % 2)) return { id: 'wrongbishop', t: 'Wrong bishop with a rook pawn: the corner holds.' };
     return null;
   }
