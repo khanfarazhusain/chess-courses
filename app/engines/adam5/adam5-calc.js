@@ -149,6 +149,30 @@
     }
     return { best: done[0].uci, value: done[0].v, depth, nodes, ms: Date.now() - t0, moves: done };
   }
-  const API = { analyse, judge };
+  /* the same calculation in C (wasm/adam5.c), far faster; the JavaScript above is the fallback and the readable form */
+  let W;
+  function wasm() {
+    if (W !== undefined) return W;
+    W = null;
+    try {
+      const b64 = root.ADAM5_WASM || (isNode ? require('./adam5-wasm.js').ADAM5_WASM : null);
+      if (b64) { const text = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary'); W = new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(text, ch => ch.charCodeAt(0))), { env: { now: () => Date.now() } }).exports; }
+    } catch (e) { W = null; }
+    return W;
+  }
+  function think(fen, opts = {}) {
+    const X = opts.js ? null : wasm();
+    if (!X) return analyse(fen, opts);
+    const t0 = Date.now(), pos = new S.Pos(fen), input = new Int32Array(X.memory.buffer, X.input(), 1400);
+    input.set(pos.b); input[64] = pos.stm; input[65] = pos.castle; input[66] = pos.ep; input[67] = pos.half;
+    let n = 0; for (const f of opts.history || []) { try { const h = new S.Pos(f).h1; if (n < 1000) input[69 + n++] = h | 0; } catch (e) { /* ignore */ } }
+    input[68] = n;
+    const first = new Set(opts.first || []), fm = pos.legalMoves(true).filter(m => first.has(S.uciOf(m)));
+    input[1100] = fm.length; fm.forEach((m, i) => { input[1101 + i] = m & 32767; });
+    const at = X.think5(opts.timeMs || 2000, opts.gate == null ? 45 : opts.gate) >> 2, o = new Int32Array(X.memory.buffer), count = o[at + 2], moves = [];
+    for (let k = 0; k < count; k++) moves.push({ uci: S.uciOf(o[at + 3 + 3 * k]), v: o[at + 4 + 3 * k], exact: !!o[at + 5 + 3 * k] });
+    return { best: count ? moves[0].uci : null, value: count ? moves[0].v : 0, depth: o[at], nodes: o[at + 1], ms: Date.now() - t0, moves };
+  }
+  const API = { analyse: think, judge, analyseJS: analyse };
   if (isNode) module.exports = API; else root.Adam5Calc = API;
 })(typeof self !== 'undefined' ? self : this);
