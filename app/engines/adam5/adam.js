@@ -97,7 +97,7 @@
     const scanned = scan().scan(fen), cand = candidates(fen);                  // step 1 count, step 2 targets
     const budget = Math.round(ms * (scanned.his.length + scanned.own.length >= 2 ? 1.25 : 0.75));   // Part X 10.6: more targets, more time
     const their = ROUTINE.theirPlan(fen), me = fen.split(' ')[1];               // M104: their idea before mine
-    const R = SEARCH.analyse(fen, { timeMs: budget, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'tuned' });   // step 4: verify
+    const R = SEARCH.analyse(fen, { timeMs: budget, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'course' });   // step 4: verify
     const best = R.value, val = new Map(R.moves.map(m => [m.uci, m]));
     const safe = (u, slack = BOOK_SLACK) => { const m = val.get(u); return !!m && m.exact && m.v >= best - slack; };
     let pick = null, source = 'calculation', extra = [];
@@ -130,7 +130,7 @@
     const aim = ROUTINE.dream(ch.fen(), me); if (aim) reasons.push('Dream State: ' + aim.t);
     const info = { count: scanned.mat.diff, targets: scanned.his.map(t => t.sq), san, reasons, their, stopped: ROUTINE.stops(fen, pick, their), strike: [...cand.values()].some(x => x.rank <= 4) };
     const line = [pick], walk = new C(ch.fen());                               // the expected line, for the four questions
-    while (opts.explain && line.length < 5 && walk.moves().length) { const n = SEARCH.analyse(walk.fen(), { timeMs: Math.max(40, ms >> 3), gate: 1, judge: opts.judge || 'tuned' }).best; if (!n) break; walk.move({ from: n.slice(0, 2), to: n.slice(2, 4), promotion: n[4] }); line.push(n); }
+    while (opts.explain && line.length < 5 && walk.moves().length) { const n = SEARCH.analyse(walk.fen(), { timeMs: Math.max(40, ms >> 3), gate: 1, judge: opts.judge || 'course' }).best; if (!n) break; walk.move({ from: n.slice(0, 2), to: n.slice(2, 4), promotion: n[4] }); line.push(n); }
     return { bestmove: pick, san, source, count: info.count, targets: info.targets, own: scanned.own.map(t => t.sq), candidates: [...cand.keys()], reasons, plan: (o => o && { name: o.name, text: phaseOf(fen) === 'endgame' ? o.end : phaseOf(fen) === 'opening' ? o.open : o.mid })(opening([...(opts.fens || []), fen])), routine: ROUTINE.routine(fen, pick, info), patterns: ROUTINE.patterns(fen, pick), verdict: opts.explain ? ROUTINE.verdict(fen, line, me) : null, depth: R.depth, value: (val.get(pick) || R).v ?? best, ms: Date.now() - t0 };
   }
   const Adam = { think, version: '5.0' };
