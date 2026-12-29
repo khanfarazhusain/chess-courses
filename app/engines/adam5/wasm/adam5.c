@@ -15,7 +15,7 @@ static int reach(int s, int t, int c) {
 /* The judgement in course mode: things a player counts, each worth a round number (adam5-numbers.h: one column for the
  * middlegame, one for the ending). The computer only helped to choose how big each number is. */
 #include "adam5-numbers.h"
-#define NF 50
+#define NF 122
 static int FT[NF];
 static int collect(void) {
   static const int CEN[4] = {27, 28, 35, 36};
@@ -26,6 +26,7 @@ static int collect(void) {
   for (int s = 0; s < 64; s++) {
     int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
     int r = c ? 7 - (s >> 3) : s >> 3, f = s & 7;
+    { int k = t == P ? 0 : t == N ? 1 : t == B ? 2 : t == R ? 3 : t == Q ? 4 : 5; FT[50 + 12 * k + r] += sg; FT[50 + 12 * k + 8 + (f < 4 ? f : 7 - f)] += sg; }
     u64 a = 0;
     if (t == P) {
       cnt[c][f + 1]++; if (r > mx[c][f + 1]) mx[c][f + 1] = r; if (r < mn[c][f + 1]) mn[c][f + 1] = r;
