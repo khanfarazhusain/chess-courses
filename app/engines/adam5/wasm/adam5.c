@@ -12,100 +12,126 @@ static int reach(int s, int t, int c) {
   }
   return n;
 }
-static int judgeCourse(void) {
-  static const int PASS[8] = {0, 10, 20, 35, 60, 100, 160, 0};
-  int v[2] = {0, 0}, big[2] = {0, 0}, bish[2] = {0, 0}, mat[2] = {0, 0}, pcs[32], np = 0;
-  int cnt[2][10] = {{0}}, mx[2][10], mn[2][10];                 /* files shifted by one, so the edges have neighbours */
+/* The judgement in course mode: things a player counts, each worth a round number (adam5-numbers.h: one column for the
+ * middlegame, one for the ending). The computer only helped to choose how big each number is. */
+#include "adam5-numbers.h"
+#define NF 50
+static int FT[NF];
+static int collect(void) {
+  static const int CEN[4] = {27, 28, 35, 36};
+  int big[2] = {0, 0}, bish[2] = {0, 0}, cnt[2][10] = {{0}}, mx[2][10], mn[2][10], att[2] = {0, 0}, queen[2] = {0, 0};
+  u64 all = occ[0] | occ[1], by[2] = {0, 0}, pawnBy[2] = {0, 0}, minorBy[2] = {0, 0};
+  for (int i = 0; i < NF; i++) FT[i] = 0;
   for (int c = 0; c < 2; c++) for (int f = 0; f < 10; f++) { mx[c][f] = -1; mn[c][f] = 9; }
   for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p);
-    mat[c] += VALS[t];
-    if (t == P) { int r = c ? 7 - (s >> 3) : s >> 3, f = (s & 7) + 1; cnt[c][f]++; if (r > mx[c][f]) mx[c][f] = r; if (r < mn[c][f]) mn[c][f] = r; }
-    else if (t != K) { big[c] += VALS[t]; if (t == B) bish[c]++; if (np < 32) pcs[np++] = s; }
+    int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
+    int r = c ? 7 - (s >> 3) : s >> 3, f = s & 7;
+    u64 a = 0;
+    if (t == P) {
+      cnt[c][f + 1]++; if (r > mx[c][f + 1]) mx[c][f + 1] = r; if (r < mn[c][f + 1]) mn[c][f + 1] = r;
+      int rr = (s >> 3) + (c ? -1 : 1); if (rr >= 0 && rr < 8) { if (f) a |= BIT(rr * 8 + f - 1); if (f < 7) a |= BIT(rr * 8 + f + 1); }
+      pawnBy[c] |= a;
+    } else if (t == N) a = KNm[s];
+    else if (t == B) a = bishopAtt(s, all);
+    else if (t == R) a = rookAtt(s, all);
+    else if (t == Q) { a = bishopAtt(s, all) | rookAtt(s, all); queen[c] = 1; }
+    else a = KGm[s];
+    if (t == N || t == B) minorBy[c] |= a;
+    by[c] |= a;
+    if (t != K) FT[t == P ? 0 : t == N ? 1 : t == B ? 2 : t == R ? 3 : 4] += sg;
+    if (t != P && t != K) {
+      big[c] += VALS[t]; if (t == B) bish[c]++;
+      FT[t == N ? 19 : t == B ? 20 : t == R ? 21 : 22] += sg * reach(s, t, c);
+      if (a & (KGm[ksq[!c]] | BIT(ksq[!c]))) att[c]++;
+      if (t != R && f >= 2 && f <= 5 && r >= 2 && r <= 5) FT[49] += sg;                   /* a piece in the middle */
+      if (r >= 4) FT[48] += sg;                                                          /* a piece in his half */
+    }
   }
   int ending = big[0] + big[1] <= 2600;
-  for (int i = 0; i < np; i++) {
-    int s = pcs[i], t = bd[s] & 7, c = colourOf(bd[s]), rank = c ? 7 - (s >> 3) : s >> 3, f = (s & 7) + 1;
-    if (t != Q) v[c] += 4 * reach(s, t, c);
-    if ((t == N || t == B) && rank == 0) v[c] -= 20;
-    if (t == R && !cnt[c][f]) v[c] += cnt[!c][f] ? 15 : 30;
-    if (t == R && rank == 6) v[c] += 30;
-  }
-  for (int s = 0; s < 64; s++) {                                /* pawns, one by one: the centre and the passed pawn */
-    int p = bd[s]; if (!p || (p & 7) != P) continue;
-    int c = colourOf(p), r = c ? 7 - (s >> 3) : s >> 3, f = s & 7;
-    if (r >= 2 && r <= 4 && f >= 2 && f <= 5) v[c] += f == 3 || f == 4 ? 20 : 10;
-    int stopped = 0; for (int g = f; g <= f + 2; g++) if (cnt[!c][g] && 7 - mn[!c][g] > r) stopped = 1;
-    if (!stopped) v[c] += ending ? PASS[r] * 3 / 2 : PASS[r];
-  }
-  for (int c = 0; c < 2; c++) {
-    int them = !c;
-    v[c] += mat[c];
-    if (bish[c] >= 2) v[c] += 40;
-    for (int f = 1; f <= 8; f++) {
-      if (!cnt[c][f]) continue;
-      if (cnt[c][f] > 1) v[c] -= 20 * (cnt[c][f] - 1);
-      if (!cnt[c][f - 1] && !cnt[c][f + 1]) v[c] -= 20;
-    }
-    int k = ksq[c], kf = k & 7, kr = c ? 7 - (k >> 3) : k >> 3;
-    int df = iabs(2 * kf - 7), dr = iabs(2 * kr - 7);             /* twice the distance to the middle */
-    if (ending) v[c] += 5 * (6 - imax(df, dr));
-    else {
-      if (kr > 1) v[c] -= 40 * (kr - 1); else if (kf >= 2 && kf <= 5) v[c] -= 30;
-      for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) if (!(cnt[c][f + 1] && mn[c][f + 1] <= kr + 2)) v[c] -= cnt[them][f + 1] ? 20 : 35;
-    }
-    if (mat[them] == 0 && mat[c] >= 500) { int e = ksq[them]; v[c] += 15 * imax(iabs(2 * (e & 7) - 7), iabs(2 * (e >> 3) - 7)) + 12 * (7 - DIST(e, k)); }
-  }
-  /* the playbook's targets, each a round number a player can hold: the lesson is named beside it */
-  int total = big[0] + big[1], king2[2] = {0, 0};
   for (int s = 0; s < 64; s++) {
     int p = bd[s]; if (!p) continue;
-    int t = p & 7, c = colourOf(p), up = c ? -8 : 8, f = (s & 7) + 1, r = c ? 7 - (s >> 3) : s >> 3;
+    int t = p & 7, c = colourOf(p), sg = c ? -1 : 1, up = c ? -8 : 8, f = (s & 7) + 1, r = c ? 7 - (s >> 3) : s >> 3;
+    u64 b = BIT(s);
     if (t == P) {
+      if ((f == 4 || f == 5) && (r == 3 || r == 4)) FT[5] += sg;
+      else if ((f >= 3 && f <= 6) && (r == 2 || r == 3 || r == 4)) FT[6] += sg;
+      if (r >= 4) FT[45] += sg;
       int beside = (f > 1 && cnt[c][f - 1]) || (f < 8 && cnt[c][f + 1]);
-      if (beside && !(cnt[c][f - 1] && mn[c][f - 1] <= r) && !(cnt[c][f + 1] && mn[c][f + 1] <= r) && !cnt[!c][f] && r < 4) v[c] -= 15;   /* M115 backward pawn */
+      if (!beside) FT[14] += sg;
+      else if (!(cnt[c][f - 1] && mn[c][f - 1] <= r) && !(cnt[c][f + 1] && mn[c][f + 1] <= r) && !cnt[!c][f] && r < 4) FT[15] += sg;
       int stopped = 0; for (int g = f - 1; g <= f + 1; g++) if (cnt[!c][g] && 7 - mn[!c][g] > r) stopped = 1;
-      if (!stopped) {
+      if (!stopped && r >= 1 && r <= 6) {
+        FT[6 + r] += sg;                                                                 /* 7..12: passed pawn by rank */
         int front = s + up;
-        if (front >= 0 && front < 64 && bd[front] && colourOf(bd[front]) != c) v[c] -= ending ? PASS[r] / 2 : PASS[r] / 3;           /* M117 a blockade */
-        if (r >= 3 && ((cnt[c][f - 1] && mx[c][f - 1] >= r - 1) || (cnt[c][f + 1] && mx[c][f + 1] >= r - 1))) v[c] += 25;               /* M117 connected passers */
-        for (int q = s - up; q >= 0 && q < 64; q -= up) if (bd[q]) { if ((bd[q] & 7) == R) v[colourOf(bd[q])] += 30; break; }          /* M169 rook behind the passer */
-        int q = (c ? 0 : 56) + (s & 7), e = ksq[!c], steps = 7 - r - (r == 1);
-        if (!big[!c] && DIST(e, q) - (stm != c) > steps) v[c] += 500;                                                                /* M163 the square of the pawn */
-        if (ending && DIST(ksq[c], front >= 0 && front < 64 ? front : s) <= 1) v[c] += 20;                                             /* M164 key squares */
+        if (front >= 0 && front < 64 && bd[front] && colourOf(bd[front]) != c) FT[17] += sg;
+        if (r >= 3 && ((cnt[c][f - 1] && mx[c][f - 1] >= r - 1) || (cnt[c][f + 1] && mx[c][f + 1] >= r - 1))) FT[16] += sg;
+        for (int q = s - up; q >= 0 && q < 64; q -= up) if (bd[q]) { if ((bd[q] & 7) == R) FT[18] += colourOf(bd[q]) == c ? sg : -sg; break; }
+        if (front >= 0 && front < 64) { FT[46] += sg * DIST(ksq[c], front); FT[47] += sg * DIST(ksq[!c], front); }
       }
     } else if (t != K) {
-      if (t == N && ((s & 7) == 0 || (s & 7) == 7)) v[c] -= 15;                                                                       /* M91 knight on the rim */
-      if (t == N && r >= 3 && r <= 5) {                                                                                               /* M92 outpost */
+      if (t == N && (f == 1 || f == 8)) FT[23] += sg;
+      if (t == N && r >= 3 && r <= 5) {
         int held = 0, chased = 0;
         for (int d = -1; d <= 1; d += 2) {
           if ((s & 7) + d < 0 || (s & 7) + d > 7) continue;
-          int b = s - up + d; if (b >= 0 && b < 64 && bd[b] && (bd[b] & 7) == P && colourOf(bd[b]) == c) held = 1;
+          int q = s - up + d; if (q >= 0 && q < 64 && bd[q] && (bd[q] & 7) == P && colourOf(bd[q]) == c) held = 1;
           if (cnt[!c][f + d] && 7 - mn[!c][f + d] > r) chased = 1;
         }
-        if (held && !chased) v[c] += 30;
+        if (held && !chased) FT[24] += sg;
       }
-      if (t == B) {                                                                                                                   /* M95 bad bishop */
-        int same = 0; for (int q = 0; q < 64; q++) if (bd[q] && (bd[q] & 7) == P && colourOf(bd[q]) == c && (((q & 7) + (q >> 3)) & 1) == (((s & 7) + (s >> 3)) & 1)) same++;
-        if (same > 3) v[c] -= 8 * (same - 3);
-      }
-      if (!ending && iabs((s & 7) - (ksq[!c] & 7)) <= 2 && iabs((s >> 3) - (ksq[!c] >> 3)) <= 3) king2[c]++;                          /* B14F count the attackers */
-      if (!ending && t == Q && r > 1) { int home = 0; for (int q = 0; q < 8; q++) { int x = bd[(c ? 56 : 0) + q]; if (x && ((x & 7) == N || (x & 7) == B) && colourOf(x) == c) home++; } if (home >= 3) v[c] -= 30; }   /* B13 queen out early */
+      if (t == B) for (int q = 0; q < 64; q++) if (bd[q] && (bd[q] & 7) == P && colourOf(bd[q]) == c && (((q & 7) + (q >> 3)) & 1) == (((s & 7) + (s >> 3)) & 1)) FT[25] += sg;
+      if (t == R && !cnt[c][f]) FT[cnt[!c][f] ? 28 : 27] += sg;
+      if (t == R && r == 6) FT[29] += sg;
+      if (t == R && (by[c] & b)) FT[30] += sg;                                           /* a defended rook (rooks connected) */
+      if ((t == N || t == B) && r == 0) FT[31] += sg;
+      if (t == Q && r > 1) { int home = 0; for (int q = 0; q < 8; q++) { int x = bd[(c ? 56 : 0) + q]; if (x && ((x & 7) == N || (x & 7) == B) && colourOf(x) == c) home++; } if (home >= 3) FT[32] += sg; }
+      if (pawnBy[!c] & b) FT[40] += sg;                                                  /* a pawn attacks a piece */
+      else if ((t == R || t == Q) && (minorBy[!c] & b)) FT[41] += sg;
+      else if ((by[!c] & b) && !(by[c] & b)) FT[42] += sg;
+      else if (!(by[c] & b)) FT[35] += sg;                                               /* a loose piece */
     }
   }
   for (int c = 0; c < 2; c++) {
-    if (king2[c] >= 2) v[c] += 20 * (king2[c] - 1);                                                                                   /* M130, B14D */
-    if (mat[c] - mat[!c] >= 200) v[c] += (6200 - total) / 100;                                                                        /* M159 ahead: trade pieces */
+    int sg = c ? -1 : 1;
+    if (bish[c] >= 2) FT[26] += sg;
+    for (int f = 1; f <= 8; f++) if (cnt[c][f] > 1) FT[13] += sg * (cnt[c][f] - 1);
+    int k = ksq[c], kf = k & 7, kr = c ? 7 - (k >> 3) : k >> 3;
+    FT[33] += sg * imax(0, kr - 1);
+    FT[34] += sg * (kr <= 1 && kf >= 3 && kf <= 4);
+    for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) if (!(cnt[c][f + 1] && mn[c][f + 1] <= kr + 2)) { FT[36] += sg; if (!cnt[!c][f + 1]) FT[39] += sg; }
+    if (att[c] >= 2) { if (queen[c]) FT[37] += sg * att[c] * (att[c] - 1) / 2; else FT[38] += sg * att[c]; }
+    int df = iabs(2 * kf - 7), dr = iabs(2 * kr - 7); FT[43] += sg * (6 - imax(df, dr));
+    for (int i = 0; i < 4; i++) if (by[c] & BIT(CEN[i])) FT[44] += sg;
   }
-  if (bish[0] == 1 && bish[1] == 1 && big[0] == big[1] && big[0] <= 340) {                                                            /* M97 opposite bishops draw */
-    int col[2] = {0, 0}; for (int i = 0; i < np; i++) if ((bd[pcs[i]] & 7) == B) col[colourOf(bd[pcs[i]])] = ((pcs[i] & 7) + (pcs[i] >> 3)) & 1;
-    if (col[0] != col[1]) { v[0] /= 2; v[1] /= 2; }
-  }
-  for (int c = 0; c < 2; c++) { int pawns = 0; for (int f = 1; f <= 8; f++) pawns += cnt[c][f]; if (!pawns && big[c] <= 300 && v[c] > v[!c]) v[c] = v[!c]; }
-  int d = v[0] - v[1];
-  return (stm ? -d : d) + 5;
+  FT[47 + 0] += 0;
+  return ending;
 }
-
+static int judgeCourse(void) {
+  int ending = collect(), d = 0, v[2] = {0, 0}, big[2] = {0, 0}, mat[2] = {0, 0}, pawns[2] = {0, 0}, bsq[2] = {0, 0}, bish[2] = {0, 0};
+  for (int i = 0; i < NF; i++) d += FT[i] * NUM[ending][i];
+  for (int s = 0; s < 64; s++) {
+    int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p);
+    mat[c] += VALS[t];
+    if (t == P) pawns[c]++; else if (t != K) big[c] += VALS[t];
+    if (t == B) { bish[c]++; bsq[c] = ((s & 7) + (s >> 3)) & 1; }
+  }
+  for (int c = 0; c < 2; c++) {
+    int up = c ? -8 : 8;
+    if (mat[!c] == 0 && mat[c] >= 500) { int k = ksq[c], e = ksq[!c]; v[c] += 15 * imax(iabs(2 * (e & 7) - 7), iabs(2 * (e >> 3) - 7)) + 12 * (7 - DIST(e, k)); }
+    if (!big[!c]) for (int s = 0; s < 64; s++) {                                        /* M163 the square of the pawn */
+      if (!bd[s] || (bd[s] & 7) != P || colourOf(bd[s]) != c) continue;
+      int r = c ? 7 - (s >> 3) : s >> 3, stopped = 0, q = (c ? 0 : 56) + (s & 7), steps = 7 - r - (r == 1);
+      for (int w = s + up; w >= 0 && w < 64; w += up) if (bd[w]) stopped = 1;
+      if (!stopped && DIST(ksq[!c], q) - (stm != c) > steps) v[c] += 500;
+    }
+    if (mat[c] - mat[!c] >= 200) v[c] += (6200 - big[0] - big[1]) / 100;                  /* M159 ahead: trade pieces */
+  }
+  d += v[0] - v[1];
+  if (bish[0] == 1 && bish[1] == 1 && big[0] == big[1] && big[0] <= 340 && bsq[0] != bsq[1]) d /= 2;   /* M97 */
+  for (int c = 0; c < 2; c++) if (!pawns[c] && big[c] <= 340 && (c ? d < 0 : d > 0)) d /= 4;
+  return (stm ? -d : d) + NUM[ending][NF];
+}
+EXPORT(feats) int *feats(void) { static int out[NF + 1]; init(); setup(); out[NF] = collect(); for (int i = 0; i < NF; i++) out[i] = FT[i]; return out; }
 static int tuned;
 static int judge5(void) {
   return tuned ? evaluate() : judgeCourse();
