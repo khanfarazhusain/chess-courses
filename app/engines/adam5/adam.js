@@ -18,7 +18,7 @@
   function think(fen, opts = {}) {
     const t0 = Date.now(), C = root.Chess, ch = new C(fen);
     if (!ch.moves().length) return { bestmove: null, san: null };
-    const ms = Math.round((MS[opts.level] || MS[5]) * (+opts.scale || 1));
+    const ms = Math.round((MS[opts.level] || MS[5]) * (+opts.scale || (isNode && +process.env.ADAM5_SCALE) || 1));
     const R = SEARCH.analyse(fen, { timeMs: ms, speed: 1, gate: BOOK_SLACK + 1, minDepth: 4, history: opts.fens || [] });
     const best = R.value, val = new Map(R.moves.map(m => [m.uci, m]));
     const safe = u => { const m = val.get(u); return !!m && m.exact && m.v >= best - BOOK_SLACK; };

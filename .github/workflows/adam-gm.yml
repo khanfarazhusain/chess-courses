@@ -1,6 +1,6 @@
 name: Adam GM test
 # The measure for Adam 5.0: rapid-length games against Stockfish set to a fixed Elo, on 20 machines.
-# Runs when .github/adam-gm.txt changes: "<engine folder> <level> <games per machine>".
+# Runs when .github/adam-gm.txt changes: "<engine folder> <level> <games per machine> <time scale>". Small: 40 games per opponent..
 on:
   workflow_dispatch:
   push:
@@ -15,15 +15,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        elo: [2200, 2500]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        opp: [app/engines/adam2, "stockfish:3000"]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          read ENGINE LEVEL GAMES < .github/adam-gm.txt
-          SHARD=${{ matrix.shard }} OUT=sf${{ matrix.elo }}-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js $ENGINE stockfish:${{ matrix.elo }} $GAMES $LEVEL 2 2>/dev/null
+          read ENGINE LEVEL GAMES SCALE < .github/adam-gm.txt
+          N=$(basename "${{ matrix.opp }}" | tr ':' '-')
+          echo "N=$N" >> $GITHUB_ENV
+          ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=$N-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js $ENGINE ${{ matrix.opp }} $GAMES $LEVEL 2 2>/dev/null
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'sf${{ matrix.elo }}-${{ matrix.shard }}', path: 'sf*.json' }
+        with: { name: '${{ env.N }}-${{ matrix.shard }}', path: '*-${{ matrix.shard }}.json' }
