@@ -31,7 +31,8 @@ async function run([name, hash, clicks], width) {
   if (dir) await p.screenshot({ path: `${dir}/${name}-${width}.png` });
   let copy = null;
   if (s.btns) {
-    await p.locator('[data-cm]').filter({ visible: true }).first().click();
+    // one click event: a page that redraws itself (Analyze) can otherwise make Playwright click again, onto the open window
+    await p.locator('[data-cm]').filter({ visible: true }).first().dispatchEvent('click');
     copy = await p.evaluate(() => [...document.querySelectorAll('.cmov .sq')].filter(x => x.querySelector('.pc')).map(x => { const m = x.querySelector('.pc').className.match(/pc (w|b) p-(\w)/); return x.dataset.cmq + m[1] + m[2]; }).sort().join(' '));
     if (dir) await p.screenshot({ path: `${dir}/${name}-${width}-cm.png` });
   }
