@@ -81,7 +81,7 @@
     const L = order(S.scan(fen).own.filter(x => (x.f === 0 && (!x.pawn || x.k !== 'equal')) || x.f === 3 || x.k === 'pin' || x.k === 'shield')).slice(0, 6), items = L.map(x => ({ t: x.t, sq: [[x.sq, 'own']], ar: x.ar }));
     return { h: 'Turn the board round: what are his targets?', fen, flip: true, items, sq: items.map(x => x.sq[0]), t: [items.length ? 'You sit in his chair now. These are your weak points.' : 'You have no weak point. You can look for your own chance without worry.'] };
   }
-  const keyText = (p, k) => { const x = S.scan(p.fen).his.filter(y => y.sq === k.sq || (y.more || []).includes(k.sq)); return k.k === 'mate' ? 'The target is his king.' : k.k === 'queen' ? `The target is the queening square ${k.sq}.` : k.k === 'square' ? `The target is the square ${k.sq}.` : `The line wins the ${NAME[k.piece]}${k.sq === k.now ? ` on ${k.sq}` : `. It stands on ${k.sq} now and falls on ${k.now}`}.${x.length ? '' : ' It does not look weak yet: the moves make it a target.'}`; };
+  const keyText = (p, k) => { if (p.quiet) return p.quiet.t; const x = S.scan(p.fen).his.filter(y => y.sq === k.sq || (y.more || []).includes(k.sq)); return k.k === 'mate' ? 'The target is his king.' : k.k === 'queen' ? `The target is the queening square ${k.sq}.` : k.k === 'square' ? `The target is the square ${k.sq}.` : `The line wins the ${NAME[k.piece]}${k.sq === k.now ? ` on ${k.sq}` : `. It stands on ${k.sq} now and falls on ${k.now}`}.${x.length ? '' : ' It does not look weak yet: the moves make it a target.'}`; };
   /* what each move of the line does, one frame per move */
   function lineFrames(p, from = 0) {
     const F = [], me = p.me;
@@ -94,12 +94,14 @@
   }
   const hisWords = t => t.replace(/\byour\b/g, '§').replace(/\bhis king\b/g, 'your king').replace(/\bso he must\b/g, 'so you must').replace(/§/g, 'his').replace(/it is his move. He must/, 'it is your move. You must').replace(/helps him/, 'helps you').replace(/what he has/, 'what you have');
   function scoreFrame(p) {
+    if (p.quiet) return null;
     const a = S.score(p.fen), c = after(p.fen, p.line), k = S.key(p); if (k.k === 'mate') return null;
     const swap = c.fen().replace(/ [wb] /, ` ${p.me} `), z = S.score(swap);
     return { h: 'The threat score', fen: c.fen(), t: [`Before: you could win ${a[0]}, he could win ${a[1]}. That is ${a[0]}–${a[1]}.`, `After the line: ${z[0]}–${z[1]}.${k.gain ? ` Material changed by ${sgn(k.gain)}.` : ''}`, 'A good move does not only add to your side of the score. The best one lowers his side too.'] };
   }
   /* tempting moves that fail, each with his answer */
   function wrongFrames(p, n = 2) {
+    if (p.book) return [];
     const all = at(p, 0), best = Math.max(...all.map(x => x.v)), F = [];
     const L = all.filter(x => !good(best, x.v) && x.r[0]).map(x => { const D = S.does(p.fen, x.u), y = D.map(d => d.k); return { x, D, w: (y.includes('take') ? 3 : 0) + (y.includes('fork') ? 4 : 0) + (y.some(k => /check/.test(k)) ? 3 : 0) + (y.includes('hit') ? 2 : 0) + (y.includes('threat') ? 3 : 0) }; }).filter(o => o.w > 1).sort((a, b) => b.w - a.w || b.x.v - a.x.v).slice(0, n);
     for (const { x, D } of L) { const c = after(p.fen, [x.u]), f1 = c.fen(), name = san(p.fen, x.u), s2 = san(f1, x.r[0]), R = S.does(f1, x.r[0], x.r[1]); play(c, x.r[0]);
@@ -108,7 +110,7 @@
     return F;
   }
   function ruleFrame(p) { const q = byId[p.pats[0]]; if (!q) return null; return { h: `📒 Remember: ${q.name}`, fen: p.fen, last: '', ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [`<b>Sign:</b> ${q.see}`, `<b>Rule:</b> ${q.rule}`, `<b>Ask yourself:</b> ${q.ask}`, `<b>Common mistake:</b> ${q.trap}`], card: 1 }; }
-  function keyFrame(p) { const k = S.key(p), q = byId[p.pats[0]], D = S.does(p.fen, p.line[0], p.line[1]); return { h: 'Step 3: the move that hits the target', fen: p.fen, sq: [[k.sq, 'hit']], ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [keyText(p, k), ...(q ? [`Finger: ${FINGERS[q.f][1]} ${FINGERS[q.f][0]}. Pattern: <b>${q.name}</b>. ${q.rule}`] : []), `So the move is <b>${e(san(p.fen, p.line[0]))}</b>. ${D[0] ? D[0].t : ''}`] }; }
+  function keyFrame(p) { if (p.quiet) return { h: p.quiet.name, fen: p.fen, sq: p.quiet.sq, ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [p.quiet.t, p.quiet.plan, `The move is <b>${e(san(p.fen, p.line[0]))}</b>.`] }; const k = S.key(p), q = byId[p.pats[0]], D = S.does(p.fen, p.line[0], p.line[1]); return { h: 'Step 3: the move that hits the target', fen: p.fen, sq: [[k.sq, 'hit']], ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [keyText(p, k), ...(q ? [`Finger: ${FINGERS[q.f][1]} ${FINGERS[q.f][0]}. Pattern: <b>${q.name}</b>. ${q.rule}`] : []), `So the move is <b>${e(san(p.fen, p.line[0]))}</b>. ${D[0] ? D[0].t : ''}`] }; }
   /* the whole burger on one position */
   const fullFrames = p => [...matFrames(p.fen), ...targetFrames(p.fen, S.key(p).sq), ownFrame(p.fen), keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
   const reviewFrames = p => [keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
@@ -258,7 +260,7 @@
     mark(!miss.length && !extra.length, note, own ? [ownFrame(T.fen)] : x.loose ? [fingerFrame(T.fen, 0)] : targetFrames(T.fen, k && k.sq), own ? 'Own weak pieces' : 'Loose');
   }
   function judgeMove(u) {
-    const p = T.x.p, L = at(p, T.ply), best = Math.max(...L.map(y => y.v)), y = L.find(z => z.u === u) || L.find(z => z.u.slice(0, 4) === u.slice(0, 4)), f0 = T.c.fen(), name = san(f0, u), right = p.line[T.ply]; T.sel = '';
+    const p = T.x.p; if (p.book) return judgeBook(u); const L = at(p, T.ply), best = Math.max(...L.map(y => y.v)), y = L.find(z => z.u === u) || L.find(z => z.u.slice(0, 4) === u.slice(0, 4)), f0 = T.c.fen(), name = san(f0, u), right = p.line[T.ply]; T.sel = '';
     if (u === right || (y && good(best, y.v))) {
       const other = u !== right; play(T.c, u); T.last = u.slice(0, 4); T.slide = !drag; serial++; T.ar = null; if (window.Board && Board.sound) try { Board.moveSound(T.c.history({ verbose: true }).pop(), T.c.in_check()); } catch (z) { /* no sound */ }
       if (other || T.ply + 1 >= p.line.length) return solved(other ? `${e(name)} is just as good. The main line is ${e(san(f0, right))}.` : `${e(name)}.`);
@@ -272,11 +274,17 @@
     if (T.tries > 1 || !q) t += ` <b>The target you missed:</b> ${keyText(p, k)}`; else t += ` Look again with your ${FINGERS[q.f][2].toLowerCase()} ${FINGERS[q.f][1]}: ${FINGERS[q.f][3]}`;
     T.c = c; T.msg = t; T.bad = true; Burger.host.draw();
   }
+  /* a position of the app's own book: the course moves are right */
+  function judgeBook(u) {
+    const p = T.x.p, f0 = T.c.fen(), name = san(f0, u); T.sel = '';
+    if (p.book.includes(u)) { play(T.c, u); T.last = u.slice(0, 4); T.slide = !drag; serial++; return solved(u === p.line[0] ? `${e(name)}.` : `${e(name)} ${p.also || 'is also in your lessons'}. The first choice is ${e(san(f0, p.line[0]))}.`); }
+    T.tries++; T.wrong = true; T.back = { fen: f0, last: T.last }; play(T.c, u); T.last = u.slice(0, 4); T.slide = true; serial++; T.msg = `<b>${e(name)}</b> ${p.no || 'is not the move of your lesson'}.${T.tries > 1 ? ` Look at ${p.line[0].slice(0, 2)}.` : ''}`; T.bad = true; Burger.host.draw();
+  }
   function unwrong() { if (!T.bad) return; T.c = new Chess(T.back.fen); T.last = T.back.last; T.ar = null; T.bad = false; T.msg = ''; T.slide = false; }
   function solved(t) {
     const p = T.x.p, ok = !T.wrong && !T.gave, q = byId[p.pats[0]]; seen(p.id); T.c = after(p.fen, p.line);
-    const ks = S.key(p), note = `${t} ${ok ? '' : `<b>The missed target:</b> ${keyText(p, ks)} Add it to your repertoire: ${q ? q.name : 'the first loose piece'}.`}`;
-    mark(ok, note, reviewFrames(p), q ? FINGERS[q.f][0] : 'Loose');
+    const ks = S.key(p), note = `${t} ${ok ? '' : `<b>The missed target:</b> ${keyText(p, ks)} Add it to your repertoire: ${q ? q.name : p.quiet ? p.quiet.name : 'the first loose piece'}.`}`;
+    mark(ok, note, reviewFrames(p), q ? FINGERS[q.f][0] : p.quiet ? p.quiet.name : 'Loose');
     if (!ok && R.again && q && !T.x.again) R.again(p, R);
   }
   function answerOpt(v) { const c = choice(T.x), o = c.opts[v]; mark(!!o[1], o[1] ? c.note || '' : `The answer: <b>${c.opts.filter(y => y[1]).map(y => y[0]).join(' or ')}</b>. ${c.note || ''}`, c.frames ? c.frames() : null, c.kind); }

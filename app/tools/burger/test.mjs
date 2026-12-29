@@ -44,6 +44,7 @@ const p0 = await browser.newPage(); await p0.goto(new URL('#learn/burger', base)
 const learned = `localStorage.setItem('chesscourse.progress.v1', JSON.stringify({ v: 1, xp: 0, unlockAll: true, elo: 800, badges: {}, learn: {}, streak: { count: 0, best: 0, last: null, days: [] }, burger: { pat: ${JSON.stringify(Object.fromEntries(all.map(i => [i, [3, 0, 1, 0]])))} } }))`;
 const jobs = [...ids.map((id, i) => [id, '#learn/burger/l/' + id, i % 2 ? 400 : 1280, 2000]),
   ...['count', 'depth', 'covered', 'dreams'].flatMap(x => [[x, '#learn/burger/' + x, 400, 160], [x, '#learn/burger/' + x, 1280, 160]]), ['slow', '#learn/burger/slow', 400, 2000], ['today', '#learn/burger/today', 400, 2000, learned], ['p-fork', '#learn/burger/p/fork', 1280, 2000, learned], ['say', '#learn/burger/say', 400, 2000, learned], ['exam', '#learn/burger/exam', 1280, 4000, learned],
-  ...all.map((x, i) => ['lab-' + x, 'burger-lab/#p=' + x, i % 2 ? 400 : 1280, 70]), ['lab-mixed', 'burger-lab/#p=mixed', 1280, 90]].filter((x, i) => i % n === k);
+  ...all.map((x, i) => ['lab-' + x, 'burger-lab/#p=' + x, i % 2 ? 400 : 1280, 70]), ['lab-mixed', 'burger-lab/#p=mixed', 1280, 90],
+  ...['geo:Quiet_Target_Creation_Or_Trap', 'geo:Knight_L_Jump_Geometry', 'q:openfile', 'q:prophylaxis', 'book', 'mg', 'eg:rook', 'eg:queen'].map((x, i) => ['lab-' + x.replace(':', '-'), 'burger-lab/#p=' + x, i % 2 ? 400 : 1280, 70])].filter((x, i) => i % n === k);
 await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await run(...j); }));
 await browser.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);
