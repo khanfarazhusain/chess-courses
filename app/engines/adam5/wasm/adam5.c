@@ -56,6 +56,51 @@ static int judgeCourse(void) {
     }
     if (mat[them] == 0 && mat[c] >= 500) { int e = ksq[them]; v[c] += 15 * imax(iabs(2 * (e & 7) - 7), iabs(2 * (e >> 3) - 7)) + 12 * (7 - DIST(e, k)); }
   }
+  /* the playbook's targets, each a round number a player can hold: the lesson is named beside it */
+  int total = big[0] + big[1], king2[2] = {0, 0};
+  for (int s = 0; s < 64; s++) {
+    int p = bd[s]; if (!p) continue;
+    int t = p & 7, c = colourOf(p), up = c ? -8 : 8, f = (s & 7) + 1, r = c ? 7 - (s >> 3) : s >> 3;
+    if (t == P) {
+      int beside = (f > 1 && cnt[c][f - 1]) || (f < 8 && cnt[c][f + 1]);
+      if (beside && !(cnt[c][f - 1] && mn[c][f - 1] <= r) && !(cnt[c][f + 1] && mn[c][f + 1] <= r) && !cnt[!c][f] && r < 4) v[c] -= 15;   /* M115 backward pawn */
+      int stopped = 0; for (int g = f - 1; g <= f + 1; g++) if (cnt[!c][g] && 7 - mn[!c][g] > r) stopped = 1;
+      if (!stopped) {
+        int front = s + up;
+        if (front >= 0 && front < 64 && bd[front] && colourOf(bd[front]) != c) v[c] -= ending ? PASS[r] / 2 : PASS[r] / 3;           /* M117 a blockade */
+        if (r >= 3 && ((cnt[c][f - 1] && mx[c][f - 1] >= r - 1) || (cnt[c][f + 1] && mx[c][f + 1] >= r - 1))) v[c] += 25;               /* M117 connected passers */
+        for (int q = s - up; q >= 0 && q < 64; q -= up) if (bd[q]) { if ((bd[q] & 7) == R) v[colourOf(bd[q])] += 30; break; }          /* M169 rook behind the passer */
+        int q = (c ? 0 : 56) + (s & 7), e = ksq[!c], steps = 7 - r - (r == 1);
+        if (!big[!c] && DIST(e, q) - (stm != c) > steps) v[c] += 500;                                                                /* M163 the square of the pawn */
+        if (ending && DIST(ksq[c], front >= 0 && front < 64 ? front : s) <= 1) v[c] += 20;                                             /* M164 key squares */
+      }
+    } else if (t != K) {
+      if (t == N && ((s & 7) == 0 || (s & 7) == 7)) v[c] -= 15;                                                                       /* M91 knight on the rim */
+      if (t == N && r >= 3 && r <= 5) {                                                                                               /* M92 outpost */
+        int held = 0, chased = 0;
+        for (int d = -1; d <= 1; d += 2) {
+          if ((s & 7) + d < 0 || (s & 7) + d > 7) continue;
+          int b = s - up + d; if (b >= 0 && b < 64 && bd[b] && (bd[b] & 7) == P && colourOf(bd[b]) == c) held = 1;
+          if (cnt[!c][f + d] && 7 - mn[!c][f + d] > r) chased = 1;
+        }
+        if (held && !chased) v[c] += 30;
+      }
+      if (t == B) {                                                                                                                   /* M95 bad bishop */
+        int same = 0; for (int q = 0; q < 64; q++) if (bd[q] && (bd[q] & 7) == P && colourOf(bd[q]) == c && (((q & 7) + (q >> 3)) & 1) == (((s & 7) + (s >> 3)) & 1)) same++;
+        if (same > 3) v[c] -= 8 * (same - 3);
+      }
+      if (!ending && iabs((s & 7) - (ksq[!c] & 7)) <= 2 && iabs((s >> 3) - (ksq[!c] >> 3)) <= 3) king2[c]++;                          /* B14F count the attackers */
+      if (!ending && t == Q && r > 1) { int home = 0; for (int q = 0; q < 8; q++) { int x = bd[(c ? 56 : 0) + q]; if (x && ((x & 7) == N || (x & 7) == B) && colourOf(x) == c) home++; } if (home >= 3) v[c] -= 30; }   /* B13 queen out early */
+    }
+  }
+  for (int c = 0; c < 2; c++) {
+    if (king2[c] >= 2) v[c] += 20 * (king2[c] - 1);                                                                                   /* M130, B14D */
+    if (mat[c] - mat[!c] >= 200) v[c] += (6200 - total) / 100;                                                                        /* M159 ahead: trade pieces */
+  }
+  if (bish[0] == 1 && bish[1] == 1 && big[0] == big[1] && big[0] <= 340) {                                                            /* M97 opposite bishops draw */
+    int col[2] = {0, 0}; for (int i = 0; i < np; i++) if ((bd[pcs[i]] & 7) == B) col[colourOf(bd[pcs[i]])] = ((pcs[i] & 7) + (pcs[i] >> 3)) & 1;
+    if (col[0] != col[1]) { v[0] /= 2; v[1] /= 2; }
+  }
   for (int c = 0; c < 2; c++) { int pawns = 0; for (int f = 1; f <= 8; f++) pawns += cnt[c][f]; if (!pawns && big[c] <= 300 && v[c] > v[!c]) v[c] = v[!c]; }
   int d = v[0] - v[1];
   return (stm ? -d : d) + 5;
