@@ -6,6 +6,9 @@ on:
   push:
     branches: ['claude/project-thread-jtst6m']
     paths: ['.github/adam-loop.txt']
+concurrency:                       # a new loop stops the one still running, so a change that is clearly worse is dropped at once
+  group: adam-loop
+  cancel-in-progress: true
 permissions:
   contents: read
   statuses: write
@@ -27,6 +30,8 @@ jobs:
           if [ "$OPP" = adam2 ]; then O=app/engines/adam2; else O=$OPP; fi
           post() { gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="loop $LOOP ${{ matrix.shard }}" -f description="$(node -p "const r=require('./r.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null || true; }
           ( while sleep 60; do [ -f r.json ] && post; done ) &
+          # below 0.9 it is a quick screening: both engines get the same smaller share of their time
+          if awk "BEGIN{exit !($SCALE < 0.9)}"; then export TSCALE=$SCALE; fi
           ADAM5_JUDGE=course ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/adam5 $O $GAMES $LEVEL 4 2>/dev/null
           post
       - uses: actions/upload-artifact@v4
