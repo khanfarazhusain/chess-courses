@@ -39,7 +39,7 @@ out = {}
 for line in pathlib.Path(__file__).with_name('endgames.txt').read_text().split('\n'):
     if not line.strip():
         continue
-    id_, fen, book = line.split('|')
+    id_, fen, book, piece = line.split('|')
     b, book, steps, result = chess.Board(fen), book.split(), [], sign(tb.probe_wdl(chess.Board(fen)) // 2 * 2)
     for i in range(6):
         if b.is_game_over():
@@ -47,7 +47,7 @@ for line in pathlib.Path(__file__).with_name('endgames.txt').read_text().split('
         v = {m: value(b, m) for m in b.legal_moves}
         top = max(r for r, _ in v.values())
         keep = [m for m, x in v.items() if x[0] == top]
-        best = max(keep, key=lambda m: (len(book) > i and m.uci() == book[i], v[m][1], centre(m)))
+        best = max(keep, key=lambda m: (len(book) > i and m.uci() == book[i], b.piece_at(m.from_square).symbol().upper() == piece, v[m][1], centre(m)))
         steps.append([b.fen(), [m.uci() for m in keep], best.uci()])
         b.push(best)
         if b.is_game_over():
