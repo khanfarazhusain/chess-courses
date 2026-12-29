@@ -113,6 +113,33 @@
   const fullFrames = p => [...matFrames(p.fen), ...targetFrames(p.fen, S.key(p).sq), ownFrame(p.fen), keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
   const reviewFrames = p => [keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
 
+  /* ---------- the layout ---------- */
+  /* Board, its buttons right under it, then the words. All of it fits the window: only the words scroll, and only when they are long (burger.css, .bufit). */
+  let seenHead = '', seenY = 0;
+  document.addEventListener('scroll', e => { if (e.target.matches && e.target.matches('.bufit .acpanel')) seenY = e.target.scrollTop; }, true);
+  function fit(root) {
+    const left = root.querySelector('.acleft'), panel = root.querySelector('.acpanel'), box = root.querySelector('.bufit'); if (!left || !panel || !box) return;
+    if (!left.querySelector('.bwrap')) return size(box);                  // no board (the five fingers): long answers stay with their question
+    const bar = document.createElement('div'); bar.className = 'labbtn';
+    const ask = panel.querySelector('.bustep, .topts'), h = panel.querySelector('h3'); if (ask && h) bar.append(h);      // the question stays with its answers
+    panel.querySelectorAll('.bustep, .topts, .tnav, .acsee').forEach(x => bar.append(x)); if (bar.querySelectorAll('.bustep').length === 1) bar.classList.add('one');      // plus, minus and Check in one row
+    left.append(bar);
+    size(box); const head = panel.textContent.slice(0, 80); if (head === seenHead) panel.scrollTop = seenY; else seenY = 0; seenHead = head;
+  }
+  /* inside the app, the room left between its header and its menu is measured (the lab page does this in CSS) */
+  function size(box) {
+    if (document.documentElement.classList.contains('burgerlab')) return;
+    box.style.removeProperty('--bw');
+    let h = Math.round(innerHeight - box.getBoundingClientRect().top - scrollY - 8); box.style.setProperty('--h', h + 'px');
+    const left = box.querySelector('.acleft'), grid = box.querySelector('.acgrid');      // long answers under the board: the board gives up the room
+    if (innerHeight >= 560 && left.querySelector('.bwrap')) {
+      const extra = left.offsetHeight + (innerWidth >= 760 ? 0 : 100) - grid.clientHeight;
+      if (extra > 0) box.style.setProperty('--bw', Math.max(230, left.offsetWidth - extra) + 'px');
+    }
+    const over = document.scrollingElement.scrollHeight - innerHeight; if (over > 0) box.style.setProperty('--h', Math.max(420, h - over) + 'px');
+  }
+  addEventListener('resize', () => { const b = document.querySelector('.bufit'); if (b) size(b); });
+
   /* ---------- the run ---------- */
   let R = null, T = null, drag = null, serial = 0;
   function start(o) { R = Object.assign({ i: -1, log: [], misses: {} }, o); next(); }
@@ -319,7 +346,7 @@
     },
   };
 
-  window.Burger = { hisWords, words, at, good, after, san, play, e, pl, base: 'burger/', host: null, st, keep, load, puzzle, fetchOne, start, html, click, make, learnPat, grade, pat, due, mastered, day, pick, shuffle, sgn, TOP, seen, leftOver,
+  window.Burger = { fit, hisWords, words, at, good, after, san, play, e, pl, base: 'burger/', host: null, st, keep, load, puzzle, fetchOne, start, html, click, make, learnPat, grade, pat, due, mastered, day, pick, shuffle, sgn, TOP, seen, leftOver,
     frames: { mat: matFrames, finger: fingerFrame, targets: targetFrames, own: ownFrame, key: keyFrame, line: lineFrames, score: scoreFrame, wrong: wrongFrames, rule: ruleFrame, full: fullFrames, review: reviewFrames }, get run() { return R; }, get task() { return T; }, stop() { R = null; T = null; } };
   // coming back from the other page: what was saved there must not be written over
   window.addEventListener('pageshow', ev => { if (ev.persisted) location.reload(); });

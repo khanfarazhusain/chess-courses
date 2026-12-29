@@ -34,36 +34,57 @@
 .budecay u{align-self:end;background:var(--p);border-radius:6px 6px 0 0;min-height:3px;text-decoration:none}
 .budecay .no u{background:var(--line)}.budecay small{color:var(--muted);font-weight:600}
 
-/* Burger Lab: everything in one window. Board, buttons under it, then the words; on a wide window the words stand beside the board */
+/* Lessons and Burger Lab: everything in one window. Board, buttons under it, then the words; on a wide window the words stand beside the board */
 .burgerlab .labtop{position:absolute;top:0;right:0;z-index:30;margin:0;display:block}
 .burgerlab .labtop summary{cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:flex-end;height:41px;padding:0 16px;font-size:14px;color:#fff;list-style:none}.burgerlab .labtop summary::-webkit-details-marker{display:none}.burgerlab .labtop summary span{opacity:.8}
 .burgerlab .labtop .buctl,.burgerlab .labtop .labstat{background:var(--surface);padding:12px 14px;width:min(430px,100vw);margin:0 0 0 auto;box-sizing:border-box}.burgerlab .labtop .buctl{flex-direction:column;align-items:stretch}.burgerlab .labtop .buctl label{flex:none}.burgerlab .labtop .labstat{padding-top:0;border-radius:0 0 0 14px;box-shadow:0 14px 24px rgba(0,0,0,.25)}
 @media (max-width:599px){.burgerlab .labtop summary span{display:none}}
-.burgerlab .labbtn{display:grid;gap:7px;width:100%}
-.burgerlab .labbtn.one{grid-template-columns:1fr auto;align-items:center}.burgerlab .labbtn.one h3{grid-column:1/-1}.burgerlab .labbtn.one .bustep{grid-template-columns:auto 44px 42px 44px;gap:5px;justify-content:start}.burgerlab .labbtn.one .btn{padding-inline:16px}.burgerlab .labbtn.one .bustep .btn{padding:4px 0}
-.burgerlab .labbtn h3{margin:0;font-size:16.5px;line-height:1.25}
-.burgerlab .labbtn .topts{grid-template-columns:1fr 1fr;margin:0}.burgerlab .labbtn .topts .opt{margin:0;padding:8px 10px;min-height:42px;font-size:14px;line-height:1.25}
-.burgerlab .labbtn .tnav{margin:0}.burgerlab .labbtn .btn{min-height:42px;padding-block:8px}.burgerlab .labbtn .acsee{padding:0;justify-self:center;font-size:13.5px}
-.burgerlab .acleft{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;position:static;margin:0 auto;max-width:none;width:var(--bw)}
-.burgerlab .acleft>*{width:100%}
-.burgerlab .acleft .labbtn{order:1}.burgerlab .acleft .acturn{order:2;flex:1;width:auto;margin:0;font-size:13px}.burgerlab .acleft .cmrow,.burgerlab .acleft>.cmin{order:3;width:auto;margin:0}.burgerlab .acleft .acnote{order:4;font-size:13px}
-.burgerlab .acrail.burail{margin:0}.burgerlab .acrail span{padding:5px 2px 7px;white-space:nowrap;font-size:12px}
-.burgerlab .acpanel{padding:12px 14px;gap:8px;min-height:0;overflow:auto;overscroll-behavior:contain}
-.burgerlab .acpanel .actop{font-size:13px}
+.bufit .labbtn{display:grid;gap:7px;width:100%}
+.bufit .labbtn.one{grid-template-columns:1fr auto;align-items:center}.bufit .labbtn.one h3{grid-column:1/-1}.bufit .labbtn.one .bustep{grid-template-columns:auto 44px 42px 44px;gap:5px;justify-content:start}.bufit .labbtn.one .btn{padding-inline:16px}.bufit .labbtn.one .bustep .btn{padding:4px 0}
+.bufit .labbtn h3{margin:0;font-size:16.5px;line-height:1.25}
+.bufit .labbtn .topts{grid-template-columns:1fr 1fr;margin:0}.bufit .labbtn .topts .opt{margin:0;padding:8px 10px;min-height:42px;font-size:14px;line-height:1.25}
+.bufit .labbtn .tnav{margin:0}.bufit .labbtn .btn{min-height:42px;padding-block:8px}.bufit .labbtn .acsee{padding:0;justify-self:center;font-size:13.5px}
+.bufit .acleft{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;position:static;margin:0 auto;max-width:none;width:var(--bw)}
+.bufit .acleft>*{width:100%}
+.bufit .acleft .labbtn{order:1}.bufit .acleft .acturn{order:2;flex:1;width:auto;margin:0;font-size:13px}.bufit .acleft .cmrow,.bufit .acleft>.cmin{order:3;width:auto;margin:0}.bufit .acleft .acnote{order:4;font-size:13px}
+.bufit .acrail.burail{margin:0}.bufit .acrail span{padding:5px 2px 7px;white-space:nowrap;font-size:12px}
+.bufit .acpanel{padding:12px 14px;gap:8px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.bufit .acpanel .actop{font-size:13px}
 @media (min-height:560px){
   .burgerlab body{height:100dvh;min-height:0;overflow:hidden;display:flex!important;flex-direction:column}
   .burgerlab #main{flex:1;min-height:0;width:100%;padding:8px 14px!important;overflow:auto}
   .burgerlab #main>.stack.acr.acrun{display:flex!important;flex-direction:column;gap:7px;height:100%;min-height:0}
   .burgerlab #main .acgrid{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
-  .burgerlab .acrail{flex-shrink:0}
-  .burgerlab .acpanel{flex:1}
+  .bufit .acrail{flex-shrink:0}
+  .bufit .acpanel{flex:1}
 }
 .burgerlab{--bw:min(100%,calc(100dvh - 350px))}
 @media (min-width:760px){
   .burgerlab{--bw:min(56vw,calc(100dvh - 262px))}
   .burgerlab #main .acgrid{display:grid;grid-template-columns:var(--bw) minmax(0,1fr);gap:18px;align-items:start}
-  .burgerlab .acleft{width:100%;margin:0}
-  .burgerlab .acpanel{max-height:100%}
+  .bufit .acleft{width:100%;margin:0}
+  .bufit .acpanel{max-height:100%}
 }
-.burgerlab .burail:has(span:only-child){display:none}
-.burgerlab .labbtn .topts:has(.opt:nth-child(5)){grid-template-columns:repeat(3,1fr)}.burgerlab .labbtn .topts:has(.opt:nth-child(5)) .opt{padding-inline:6px;white-space:nowrap}
+.bufit .burail:has(span:only-child){display:none}
+.bufit .labbtn .topts:has(.opt:nth-child(5)){grid-template-columns:repeat(3,1fr)}.bufit .labbtn .topts:has(.opt:nth-child(5)) .opt{padding-inline:6px;white-space:nowrap}
+
+/* the same inside the app: --h is the room between its header and its menu (burger.js, size) */
+html:not(.burgerlab) main:has(>.bufit){padding-bottom:0}
+.bunav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;flex-shrink:0}
+.bunav .btn{margin:0;width:auto;min-height:38px;padding:0;display:flex;align-items:center;justify-content:center;font-size:22px}.bunav .btn.disabled{opacity:.35;pointer-events:none}
+.bunav select{font:inherit;font-weight:700;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:0 10px;min-height:38px;min-width:0;width:100%}
+@media (min-height:560px){
+  html:not(.burgerlab) main>.stack.acr.acrun.bufit{display:flex!important;flex-direction:column;gap:7px;height:var(--h);min-height:0;width:100%}
+  html:not(.burgerlab) .bufit .acgrid{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+  html:not(.burgerlab) .bufit .acpanel{flex:1}
+  html:not(.burgerlab) .bufit>.tbar{flex-shrink:0}
+}
+html:not(.burgerlab) .bufit{--bw:min(100%,max(230px,calc(var(--h,100dvh) - 290px)))}
+@media (min-width:760px){
+  html:not(.burgerlab) .bufit{--bw:min(58%,calc(var(--h,100dvh) - 168px))}
+  html:not(.burgerlab) main>.stack.acr.acrun.bufit .acgrid{display:grid;grid-template-columns:var(--bw) minmax(0,1fr);gap:18px;align-items:start}
+  html:not(.burgerlab) .bufit .acleft{width:100%;margin:0}
+}
+main .bufit .labbtn .btn{min-height:40px}
+.bufit .buhand{gap:5px}.bufit .buhand div{padding:6px 12px;grid-template-columns:30px 1fr auto}.bufit .buhand i{font-size:19px}.bufit .buhand b{font-size:15px}.bufit .buhand small{font-size:12.5px}
+html:not(.burgerlab) main>.stack.acr.acrun.bufit>.acgrid,html:not(.burgerlab) main>.stack.acr.acrun.bufit>.tbar{width:100%;margin-inline:0;box-sizing:border-box}

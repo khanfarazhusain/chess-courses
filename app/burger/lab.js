@@ -15,18 +15,8 @@
       <label>Level<select data-lab="lv">${opt('auto', `Follows me (now: ${LEVELS[L.lv][0]})`, L.auto)}${LEVELS.map((l, i) => opt(i, `${l[0]}, ${l[1]}`, !L.auto && L.lv === i)).join('')}</select></label></div>
       <div class="labstat"><span>${n} puzzles</span><span>${n ? Math.round(100 * right / n) : 0}% right at once</span><span>${L.run || 0} in a row</span>${R && R.items.length && R.items[R.i] && R.items[R.i].again ? '<span>🔁 The same pattern again</span>' : ''}</div></details>`;
   }
-  /* The board, its buttons right under it, then the words. All of it fits the window: only the words scroll, and only when they are long (burger.css, .burgerlab). */
-  let setOpen = false, seenHead = '';
-  function draw() {
-    const was = main.querySelector('.acpanel'), y = was ? was.scrollTop : 0;
-    main.innerHTML = `<div class="stack trn acr acrun">${Bu.html()}${top()}</div>`;
-    const left = main.querySelector('.acleft'), panel = main.querySelector('.acpanel'); if (!left || !panel) return;
-    const box = document.createElement('div'); box.className = 'labbtn';
-    const ask = panel.querySelector('.bustep, .topts'), h = panel.querySelector('h3'); if (ask && h) box.append(h);      // the question stays with its answers
-    panel.querySelectorAll('.bustep, .topts, .tnav, .acsee').forEach(x => box.append(x)); if (box.querySelectorAll('.bustep').length === 1) box.classList.add('one');      // plus, minus and Check in one row
-    left.append(box);
-    const head = panel.textContent.slice(0, 80); if (head === seenHead) panel.scrollTop = y; seenHead = head;
-  }
+  let setOpen = false;
+  function draw() { main.innerHTML = `<div class="stack trn acr acrun bufit">${Bu.html()}${top()}</div>`; Bu.fit(main); }
   document.addEventListener('click', e => { const d = main.querySelector('.labtop'); if (!d) return; if (e.target.closest('.labtop summary')) setOpen = !d.open; else if (!e.target.closest('.labtop')) setOpen = d.open = false; }, true);
   Bu.host = { root: () => main, draw, xp() {} };
   function choose(L) {
