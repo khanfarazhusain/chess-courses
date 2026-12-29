@@ -30,6 +30,7 @@ jobs:
           F=$N-${{ matrix.shard }}.json
           ( while sleep 90; do [ -f $F ] && gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="score $N ${{ matrix.shard }}" -f description="$(node -p "const r=require('./$F').res;[r.games,r.wins,r.draws,r.losses].join(' ')")" >/dev/null || true; done ) &
           ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=$N-${{ matrix.shard }}.json node app/engines/adam2/tools/match_adam.js $ENGINE ${{ matrix.opp }} $GAMES $LEVEL 2 2>/dev/null
+          gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="score $N ${{ matrix.shard }}" -f description="$(node -p "const r=require('./$F').res;[r.games,r.wins,r.draws,r.losses].join(' ')")" >/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: '${{ env.N }}-${{ matrix.shard }}', path: '*-${{ matrix.shard }}.json' }
