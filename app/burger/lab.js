@@ -40,6 +40,6 @@
   const start = () => { queue = []; Bu.start({ title: 'Burger Lab', items: [], lab: 1, more }); };
   document.addEventListener('click', e => { if (!e.target.closest('#main')) return; Bu.click(e); });
   main.addEventListener('change', e => { const s = e.target.closest('[data-lab]'); if (!s) return; const L = set(), k = s.dataset.lab; if (k === 'lv') { L.auto = s.value === 'auto'; if (!L.auto) L.lv = +s.value; L.up = 0; } else L[k] = s.value; Bu.keep(); start(); });
-  const h = new URLSearchParams(location.hash.slice(1)).get('p'); if (h && (byId[h] || h === 'mixed')) { set().pat = h; Bu.keep(); }
+  const h = new URLSearchParams(location.hash.slice(1)).get('p'); if (h && (byId[h] || h === 'mixed' || U.label(h))) { set().pat = h; Bu.keep(); }
   document.documentElement.classList.add('burgerlab'); if (window.Board) Board.apply(); start();
 })();
