@@ -128,20 +128,26 @@ static void next5(int *ms, int *sc, int i, int n) {
 }
 static int quiet5(int alpha, int beta, int ply) {
   nodes++; checkTime(); if (stop_) return 0;
-  int c = stm, inC = inCheck(c), best = -INF;
+  int c = stm, inC = inCheck(c), best = -INF, hit, known = 0, a0 = alpha, bm = 0; TT *e = probe(&hit);
+  if (hit) {                                                   /* a position already judged is remembered */
+    known = e->move; int v = fromTT(e->val, ply), f = e->fl & 3;
+    if (iabs(v) < MATE - 1000 && (f == EXACT || (f == LOWER && v >= beta) || (f == UPPER && v <= alpha))) return v;
+  }
   if (!inC) { best = judge5(); if (best >= beta || ply > 40) return best; if (best > alpha) alpha = best; }
   else if (ply > 60) return judge5();
   int ms[256], sc[256], legal = 0, n = gen(ms, !inC, 0);
-  for (int i = 0; i < n; i++) sc[i] = worth5(ms[i], ply, 0);
+  for (int i = 0; i < n; i++) sc[i] = worth5(ms[i], ply, known);
   for (int i = 0; i < n; i++) {
     next5(ms, sc, i, n); int m = ms[i];
     if (!inC) { int cap = bd[mvTo(m)] & 7; if (!cap && mvFlag(m) != 2 && mvPromo(m) != Q) continue; if (cap && VALS[cap] < VALS[bd[mvFrom(m)] & 7] && seeMove(m) < 0) continue; }
     make(m); if (inCheck(c)) { unmake(); continue; }
     legal++; int v = -quiet5(-beta, -alpha, ply + 1); unmake();
     if (stop_) return 0;
-    if (v > best) { best = v; if (v > alpha) alpha = v; if (v >= beta) break; }
+    if (v > best) { best = v; if (v > alpha) { alpha = v; bm = m; } if (v >= beta) break; }
   }
-  return inC && !legal ? -MATE + ply : best;
+  if (inC && !legal) return -MATE + ply;
+  store(bm, best, 0, 0, best >= beta ? LOWER : best <= a0 ? UPPER : EXACT, ply);
+  return best;
 }
 static int look5(int depth, int alpha, int beta, int ply) {
   nodes++; checkTime(); if (stop_) return 0;
