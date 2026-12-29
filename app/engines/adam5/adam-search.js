@@ -1,2 +1,2 @@
-/* Adam 5.0 calculates with the same verified board and search as Adam 2.0; its own choices are in adam.js. */
-if (typeof module !== 'undefined' && module.exports) module.exports = require('../adam2/adam-search.js');
+/* The match tool loads this name; Adam 5.0's own calculation is in adam5-calc.js. */
+if (typeof module !== 'undefined' && module.exports) module.exports = { analyse: require('./adam5-calc.js').analyse };

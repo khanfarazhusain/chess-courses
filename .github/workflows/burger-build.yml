@@ -1,0 +1,24 @@
+name: Burger data build
+# Builds app/burger/data from the reports of a finished "Burger puzzles check" run (its number in .github/burger-build.txt) and commits it.
+on:
+  push:
+    branches: ['claude/project-thread-jtst6m']
+    paths: ['.github/burger-build.txt', '.github/workflows/burger-build.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: echo "RUN=$(tr -cd '0-9' < .github/burger-build.txt)" >> $GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with: { run-id: '${{ env.RUN }}', github-token: '${{ github.token }}', pattern: 'burger-*', merge-multiple: true, path: /tmp/parts }
+      - run: |
+          node app/tools/burger/build.js /tmp/parts
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/burger/data && git commit -m 'Burger upgrade v6: data built from the Stockfish check' && git pull --rebase && git push

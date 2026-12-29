@@ -612,7 +612,7 @@
      * (a pin, a trap, a fork next move). A move that is clearly worse than the best one (0.8 pawn or more: a piece left
      * to be taken, a free piece not taken) is not played, whatever the rules of the room say. */
     let sound = null;
-    if (!pick.mate) {
+    if (!pick.mate && !opts.rulesOnly) {                  // rulesOnly: Adam 5.0 asks only for the lessons of each move
       const V = SEARCH.analyse(fen, { timeMs: timeLow ? 200 : split ? split.check : Math.max(600, lv.ms * 2), maxDepth: 64, minDepth: timeLow ? 2 : 4, gate: 80, history: histFens });
       const best = Math.max(...V.moves.filter(q => q.exact).map(q => q.v));
       sound = new Set(V.moves.filter(q => q.exact && q.v >= best - 80).map(q => q.uci));

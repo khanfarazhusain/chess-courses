@@ -158,6 +158,8 @@
     ['♔ Your endings', 'Targets become squares and pawns', EG.map(x => [`eg-${x[0]}`, x[1], 'Endings from your own openings', eLesson(x)])],
   ];
   const LAB = [['Micro-geometry', G.map(g => [`geo:${g[0]}`, g[1]])], ['Quiet targets', Q.map(q => [`q:${q[0]}`, q[1]])], ['Your app lines', [['book', 'Opening targets'], ['course', 'Course exercises with targets'], ['plab', 'Puzzle-Lab positions with targets'], ['mg', 'Middlegames after your openings'], ...EG.map(x => [`eg:${x[0]}`, x[1]])]], ['Course themes (Lichess)', THEMES.map(t => [`th:${t}`, words(t)])]];
+  /* upgrade v6: puzzles by the opening they came from */
+  LAB.push(['Openings, gambits and systems', 'Alekhine_Defense Benko_Gambit Benoni_Defense Bishops_Opening Blackmar-Diemer_Gambit Caro-Kann_Defense Catalan_Opening Center_Game Colle_System Danish_Gambit Dutch_Defense English_Opening Englund_Gambit Four_Knights_Game French_Defense Grunfeld_Defense Italian_Game Kings_Gambit Kings_Indian_Defense London_System Modern_Defense Nimzo-Indian_Defense Petrovs_Defense Philidor_Defense Pirc_Defense Ponziani_Opening Queens_Gambit_Accepted Queens_Gambit_Declined Queens_Indian_Defense Reti_Opening Ruy_Lopez Scandinavian_Defense Scotch_Game Semi-Slav_Defense Sicilian_Defense Slav_Defense Torre_Attack Trompowsky_Attack Vienna_Game'.split(' ').map(o => [`th:op_${o}`, o.replace(/_/g, ' ').replace(/ (Defense|Defence)$/, ' Defence')])]);
   const label = v => { for (const g of LAB) for (const o of g[1]) if (o[0] === v) return o[1]; return ''; };
   /* one lab puzzle of an upgrade choice */
   async function labOne(v, lv) {
