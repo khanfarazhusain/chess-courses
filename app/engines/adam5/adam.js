@@ -95,8 +95,9 @@
     if (!ch.moves().length) return { bestmove: null, san: null };
     const ms = Math.round((MS[opts.level] || MS[5]) * (+opts.scale || (isNode && +process.env.ADAM5_SCALE) || 1));
     const scanned = scan().scan(fen), cand = candidates(fen);                  // step 1 count, step 2 targets
+    const budget = Math.round(ms * (scanned.his.length + scanned.own.length >= 2 ? 1.25 : 0.75));   // Part X 10.6: more targets, more time
     const their = ROUTINE.theirPlan(fen), me = fen.split(' ')[1];               // M104: their idea before mine
-    const R = SEARCH.analyse(fen, { timeMs: ms, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'tuned' });   // step 4: verify
+    const R = SEARCH.analyse(fen, { timeMs: budget, gate: BOOK_SLACK + 1, history: opts.fens || [], first: [...cand.keys()], judge: opts.judge || (isNode && process.env.ADAM5_JUDGE) || 'tuned' });   // step 4: verify
     const best = R.value, val = new Map(R.moves.map(m => [m.uci, m]));
     const safe = (u, slack = BOOK_SLACK) => { const m = val.get(u); return !!m && m.exact && m.v >= best - slack; };
     let pick = null, source = 'calculation', extra = [];
