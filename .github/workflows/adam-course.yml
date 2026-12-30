@@ -1,0 +1,34 @@
+name: Adam vs course mode
+# Adam 5.0 (GM judgement, level 5) against Adam 2.0 course method levels 4 and 5: 40 games each on 20 machines.
+on:
+  push:
+    branches: ['claude/project-thread-jtst6m']
+    paths: ['.github/adam-course.txt']
+concurrency:
+  group: adam-course
+  cancel-in-progress: true
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          export ADAM5_JUDGE=course SHARD=${{ matrix.shard }}
+          for L in 4 5; do
+            METHOD=course LEVEL_A=5 OUT=course$L.json node app/engines/adam2/tools/match_adam.js app/engines/adam5 app/engines/adam2 2 $L 2 2>/dev/null
+            gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="course$L ${{ matrix.shard }}" -f description="$(node -p "const r=require('./course$L.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'course-${{ matrix.shard }}', path: 'course*.json' }
