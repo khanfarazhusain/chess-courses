@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         v: [combo]
-        level: [4, 5]
+        level: [5]
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
@@ -28,5 +28,5 @@ jobs:
         run: |
           python3 .github/adam-variant.py ${{ matrix.v }}
           export SHARD=${{ matrix.shard }} TSCALE=0.2
-          METHOD=course OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/var app/engines/adam2 8 ${{ matrix.level }} 2 2>/dev/null
+          METHOD=course OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/var app/engines/adam2 16 ${{ matrix.level }} 2 2>/dev/null
           gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="${{ matrix.v }}${{ matrix.level }} ${{ matrix.shard }}" -f description="$(node -p "const r=require('./r.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
