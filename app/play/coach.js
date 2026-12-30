@@ -51,7 +51,7 @@
   const choosing = () => !!(S.choose && hidden() && myMove());
   function hideRow() {
     if (ctx.over || !myMove()) return '';
-    if (hidden()) return `<div class="cbtns chide"><button class="btn ${S.choose ? '' : 'ghost'}" data-coach="try" aria-pressed="${!!S.choose}">✋ Choose my move${S.choose ? ': ON' : ''}</button><button class="btn" data-coach="reveal">👁 Show coach's move</button></div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : S.choose ? '<p class="cmine">Tap your move on the board (it is not played yet).</p>' : ''}<button class="btn ghost chidebtn" data-coach="hide">Always show arrows</button>`;
+    if (hidden()) return `<div class="cbtns chide"><button class="btn ${S.choose ? '' : 'ghost'}" data-coach="try" aria-pressed="${!!S.choose}">✋ Choose my move${S.choose ? ': ON' : ''}</button>${S.choose ? '' : `<button class="btn" data-coach="reveal">👁 Show coach's move</button>`}</div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : S.choose ? '<p class="cmine">Tap your move on the board (it is not played yet). The coach\'s move then shows.</p>' : ''}<button class="btn ghost chidebtn" data-coach="hide">Always show arrows</button>`;
     return `${S.hide ? verifyHTML() : ''}${S.hide && S.choose ? '<p class="cmine">Now play your move on the board.</p><button class="btn chidebtn" data-coach="try" aria-pressed="true">✋ Choose my move: ON</button>' : ''}<button class="btn ghost chidebtn" data-coach="hide">${S.hide ? 'Always show arrows' : '🙈 Hide arrows (choose my move first)'}</button>`;
   }
   /* after "Show coach's move": the player's own choice against the coach's */
@@ -439,7 +439,7 @@
     if (own && own.color === ctx.me) from = q;
     else if (from) {
       const m = c.move({ from, to: q, promotion: 'q' });
-      if (m) { const u = m.from + m.to + (m.promotion || ''); if (hidden()) picks = [u]; else if (!picks.includes(u) && picks.length < 3) picks.push(u); }
+      if (m) { const u = m.from + m.to + (m.promotion || ''); if (hidden()) { picks = [u]; shownAt = here(); } else if (!picks.includes(u) && picks.length < 3) picks.push(u); }
       from = null;
     }
     render();
