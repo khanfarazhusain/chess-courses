@@ -133,9 +133,14 @@
      time of the one before (up to 32 times, then on at that length) until a move is played. Every new best move gets its
      own arrow and explanation; the earlier ones stay. */
   let deepRun = 0;                                            // the round now running; 0 = the helper is idle
-  function stopDeep() { if (deepRun) { deepRun = 0; Engines.stop('adam2deep'); } }
-  const canDeep = () => S.deep && S.eng === 'adam2' && S.method === 'course' && S.level >= 2 && on() && ctx && !ctx.over && allowed(ctx) && !!document.querySelector('.play .pbwrap');
+  function stopDeep() { if (deepRun) { deepRun = 0; Engines.stop('adam2deep'); Engines.stop('fhkcoachdeep'); } }
+  const helps = () => isF() || (S.eng === 'adam2' && S.method === 'course' && S.level >= 2);   // coaches the helper works for
+  const canDeep = () => S.deep && helps() && on() && ctx && !ctx.over && allowed(ctx) && !!document.querySelector('.play .pbwrap');
   const altOf = (r, sec) => ({ uci: r.bestmove, san: r.san, sec, cp: r.score && r.score.cp, why: (r.reasons || []).slice(0, 3) });
+  /* FHK takes its thinking time directly (3 s for the first answer); Adam's course method takes a multiple of its own. */
+  const helperCall = (fen, lane, more) => (isF()
+    ? Engines.bestMove(S.eng, fen, Object.assign({ lane: 'coach', own: lane, level: S.level }, more))
+    : Engines.bestMove('adam2', fen, Object.assign({ lane, level: S.level, method: S.method, opening: S.opening, all: true }, more)));
   async function deeper(my, p, fen) {
     const d = data;
     if (deepRun || !d || !d.r || d.quick || !canDeep()) return;
@@ -146,13 +151,13 @@
     while (run === deepRun && my === token && data === d && canDeep()) {
       const k = d.k = d.k < 1 ? 1 : Math.min(32, (d.k || 1) * 2), t = Date.now();
       let r = null;
-      try { r = await Engines.bestMove('adam2', fen, Object.assign({ lane: 'deep', level: S.level, method: S.method, opening: S.opening, all: true, deep: k }, history(p))); }
+      try { r = await helperCall(fen, 'deep', Object.assign(isF() ? { time: 3000 * Math.max(2, k) } : { deep: k }, history(p))); }
       catch (e) { break; }
       if (run !== deepRun || my !== token || data !== d || !r || !r.bestmove) break;
       d.spent += (Date.now() - t) / 1000; d.rounds = (d.rounds || 0) + 1;
       if (!d.alts.some(a => a.uci === r.bestmove)) d.alts.push(altOf(r, Math.round(d.spent)));
       const moved = d.r.bestmove !== r.bestmove;
-      if (moved) { d.reply = null; d.changed = null; }
+      if (moved) { d.reply = r.coach ? r.reply : null; d.changed = null; }
       d.r = r; d.now = r.bestmove; render();      // the card shows the latest, deepest answer
       if (moved) prepareAhead(p, fen, r.bestmove);
       if (Date.now() - t < 300) break;                        // nothing left to search (book move, only move, mate)
@@ -162,12 +167,12 @@
   setInterval(() => { if (deepRun && !canDeep()) { stopDeep(); render(); } if (prep.root !== null && !canDeep()) stopPrep(); }, 2000);   // left the board or turned off
   /* With the helper on, the first answer uses a quarter of the time (about 2 s at level 5); the helper improves it. */
   const FIRST = 0.25;
-  const quickFirst = () => (canDeep() && S.level >= 3 ? { deep: FIRST } : {});
+  const quickFirst = () => (canDeep() && !isF() && S.level >= 3 ? { deep: FIRST } : {});
   /* ---------- prepared in advance ---------- */
   /* The helper works out my coach's next answer before it is needed: already on my turn (taking it that I play the coach's
      move), and again while he thinks if I played something else. It looks at his three likeliest replies. */
   const prep = { run: 0, id: null, job: null, root: null };
-  function stopPrep() { prep.run++; if (prep.id !== null) Engines.stop('adam2prep'); prep.id = prep.job = prep.root = null; }
+  function stopPrep() { prep.run++; if (prep.id !== null) { Engines.stop('adam2prep'); Engines.stop('fhkcoachprep'); } prep.id = prep.job = prep.root = null; }
   /* fen: a position with him to move; moves and before: the moves played and the positions before it */
   async function prepare(fen, moves, before) {
     if (prep.root === fen) return;                             // already on it
@@ -184,9 +189,9 @@
       if (memo.has(id)) continue;
       const quick = quickFirst();
       prep.id = id;
-      prep.job = Engines.bestMove('adam2', g.fen(), Object.assign({ lane: 'prep', level: S.level, method: S.method, opening: S.opening, all: true, moves: moves.concat(u), fens: seen }, quick));
+      prep.job = helperCall(g.fen(), 'prep', Object.assign({ moves: moves.concat(u), fens: seen }, quick));
       const r = await prep.job.catch(() => null);
-      if (r && r.bestmove) memo.set(id, { r, reply: null, changed: null, first: r.bestmove, k: quick.deep });
+      if (r && r.bestmove) memo.set(id, { r, reply: r.coach ? r.reply : null, changed: null, first: r.bestmove, k: quick.deep });
       if (run !== prep.run) return;
       prep.job = null;
     }
@@ -198,7 +203,7 @@
     if (g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) prepare(g.fen(), ctx.moves.slice(0, p).concat(u), ctx.fens.slice(0, p + 1));
   }
   function altsHTML() {
-    if (ctx.over || !myMove() || hidden() || S.eng !== 'adam2' || S.method !== 'course' || !data || !data.r || data.quick) return '';
+    if (ctx.over || !myMove() || hidden() || !helps() || !data || !data.r || data.quick) return '';
     const l = data.alts || [], many = l.length > 1, now = l.findIndex(a => a.uci === data.now) + 1;
     const word = cp => (cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing');
     const status = !S.deep ? '' : deepRun ? `🔁 Still thinking… ${data.rounds ? `${data.rounds} deeper look${data.rounds > 1 ? 's' : ''}, ${Math.round(data.spent)} s` : ''}` : '';
