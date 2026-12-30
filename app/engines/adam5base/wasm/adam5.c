@@ -189,7 +189,7 @@ static int judge5(void) {
   return tuned ? evaluate() : judgeCourse();
 }
 
-static int hist5[4096], kill5[200], line5[200], nline;
+static int hist5[2][4096], kill5[200], killb5[200], counter5[4096];
 static u32 line_[200];
 static int worth5(int m, int ply, int known) {
   if (m == known) return 10000000;
@@ -198,7 +198,9 @@ static int worth5(int m, int ply, int known) {
   if (cap || mvFlag(m) == 2) return 1000000 + (cap ? VALS[cap] : 100) * 10 - VALS[bd[mvFrom(m)] & 7];
   if (mvPromo(m) == Q) return 900000;
   if (ply < 200 && kill5[ply] == m) return 800000;
-  return hist5[m & 4095];
+  if (ply < 200 && killb5[ply] == m) return 790000;
+  if (ply && ply < 200 && line_[ply - 1] > 1 && counter5[line_[ply - 1] & 4095] == m) return 780000;
+  return hist5[stm][m & 4095];
 }
 static void next5(int *ms, int *sc, int i, int n) {
   int b = i; for (int j = i + 1; j < n; j++) if (sc[j] > sc[b]) b = j;
@@ -211,20 +213,22 @@ static int quiet5(int alpha, int beta, int ply) {
     known = e->move; int v = fromTT(e->val, ply), f = e->fl & 3;
     if (iabs(v) < MATE - 1000 && (f == EXACT || (f == LOWER && v >= beta) || (f == UPPER && v <= alpha))) return v;
   }
-  if (!inC) { best = judge5(); if (best >= beta || ply > 40) return best; if (best > alpha) alpha = best; }
+  int ev = !inC ? (hit && e->ev != NOEV ? e->ev : judge5()) : NOEV;
+  if (!inC) { best = ev; if (best >= beta || ply > 40) return best; if (best > alpha) alpha = best; }
   else if (ply > 60) return judge5();
   int ms[256], sc[256], legal = 0, n = gen(ms, !inC, 0);
   for (int i = 0; i < n; i++) sc[i] = worth5(ms[i], ply, known);
   for (int i = 0; i < n; i++) {
     next5(ms, sc, i, n); int m = ms[i];
     if (!inC) { int cap = bd[mvTo(m)] & 7; if (!cap && mvFlag(m) != 2 && mvPromo(m) != Q) continue; if (cap && VALS[cap] < VALS[bd[mvFrom(m)] & 7] && seeMove(m) < 0) continue; }
+    if (!inC && mvPromo(m) != Q && ev + (bd[mvTo(m)] & 7 ? VALS[bd[mvTo(m)] & 7] : 100) + 200 <= alpha) continue;   /* even winning it is not enough */
     make(m); if (inCheck(c)) { unmake(); continue; }
-    legal++; int v = -quiet5(-beta, -alpha, ply + 1); unmake();
+    line_[ply] = m; legal++; int v = -quiet5(-beta, -alpha, ply + 1); unmake();
     if (stop_) return 0;
     if (v > best) { best = v; if (v > alpha) { alpha = v; bm = m; } if (v >= beta) break; }
   }
   if (inC && !legal) return -MATE + ply;
-  store(bm, best, 0, 0, best >= beta ? LOWER : best <= a0 ? UPPER : EXACT, ply);
+  store(bm, best, ev, 0, best >= beta ? LOWER : best <= a0 ? UPPER : EXACT, ply);
   return best;
 }
 static int look5(int depth, int alpha, int beta, int ply) {
@@ -239,11 +243,11 @@ static int look5(int depth, int alpha, int beta, int ply) {
     if (e->depth >= depth && iabs(v) < MATE - 1000 && (f == EXACT || (f == LOWER && v >= beta) || (f == UPPER && v <= alpha))) return v;
   }
   /* GM habits, each one something a player does at the board, here only done faster */
-  int pv_ = beta - alpha > 1, stand = inC ? -INF : judge5(), pieces = occ[c] & ~(pawnBB[c] | kingBB[c]) ? 1 : 0;
+  int pv_ = beta - alpha > 1, stand = inC ? -INF : (hit && e->ev != NOEV ? e->ev : judge5()), pieces = occ[c] & ~(pawnBB[c] | kingBB[c]) ? 1 : 0;
   if (!pv_ && !inC && iabs(beta) < MATE - 1000) {
     if (depth <= 4 && stand - 120 * depth >= beta) return stand;          /* so far ahead that he cannot make it up */
-    if (depth >= 3 && pieces && stand >= beta && ply && line_[ply - 1] == 0) {   /* "what if I do nothing?" still good: stop */
-      line_[ply] = 1; makeNull(); int v = -look5(depth - 3 - depth / 4, -beta, -beta + 1, ply + 1); unmakeNull();
+    if (depth >= 3 && pieces && stand >= beta && ply && line_[ply - 1] != 1) {   /* "what if I do nothing?" still good: stop */
+      line_[ply] = 1; makeNull(); int v = -look5(depth - 3 - depth / 4 - imin(3, (stand - beta) / 180), -beta, -beta + 1, ply + 1); unmakeNull();
       if (stop_) return 0;
       if (v >= beta && v < MATE - 1000) return beta;
     }
@@ -259,13 +263,13 @@ static int look5(int depth, int alpha, int beta, int ply) {
       quiets++;
       if (!pv_ && ((depth <= 3 && quiets > 3 + depth * depth) || (depth <= 3 && stand + 150 * depth <= alpha))) { unmake(); continue; }
     }
-    line_[ply] = 0;
+    line_[ply] = m;
     if (quietM && ntried < 64) tried[ntried++] = m;
     int v;
     if (legal == 1) v = -look5(depth - 1, -beta, -alpha, ply + 1);
     else {
       int less = 0;                                                       /* the unlikely moves get a shorter look first */
-      if (depth >= 3 && quietM && !inC && !check && legal > 3 && m != kill5[ply]) { less = 1 + (31 - __builtin_clz(depth)) * (31 - __builtin_clz(legal)) / 4; if (pv_ && less > 1) less--; if (hist5[m & 4095] > 2000 && less > 1) less--; if (less > depth - 2) less = depth - 2; }
+      if (depth >= 3 && quietM && !inC && !check && legal > 3 && m != kill5[ply]) { less = 1 + (31 - __builtin_clz(depth)) * (31 - __builtin_clz(legal)) / 4; if (pv_ && less > 1) less--; if (m == kill5[ply] || m == killb5[ply]) less--; less -= hist5[c][m & 4095] / 9000; if (less < 0) less = 0; if (less > depth - 2) less = depth - 2; }
       v = -look5(depth - 1 - less, -alpha - 1, -alpha, ply + 1);          /* "is it better than my best?" */
       if (!stop_ && v > alpha && less) v = -look5(depth - 1, -alpha - 1, -alpha, ply + 1);
       if (!stop_ && v > alpha && v < beta) v = -look5(depth - 1, -beta, -alpha, ply + 1);
@@ -274,11 +278,20 @@ static int look5(int depth, int alpha, int beta, int ply) {
     if (stop_) return 0;
     if (v > best) {
       best = v; bestM = m; if (v > alpha) alpha = v;
-      if (v >= beta) { if (quietM) { kill5[ply] = m; hist5[m & 4095] += depth * depth; for (int k = 0; k < ntried - 1; k++) hist5[tried[k] & 4095] -= depth * depth; if (hist5[m & 4095] > 700000) for (int k = 0; k < 4096; k++) hist5[k] /= 2; } break; }
+      if (v >= beta) {
+        if (quietM) {
+          if (kill5[ply] != m) { killb5[ply] = kill5[ply]; kill5[ply] = m; }
+          if (ply && line_[ply - 1] > 1) counter5[line_[ply - 1] & 4095] = m;
+          int b = imin(depth * depth * 16, 1600);
+          hist5[c][m & 4095] += b - hist5[c][m & 4095] * b / 16384;
+          for (int k = 0; k < ntried - 1; k++) hist5[c][tried[k] & 4095] -= b + hist5[c][tried[k] & 4095] * b / 16384;
+        }
+        break;
+      }
     }
   }
   if (!legal) return inC ? -MATE + ply : 0;
-  store(bestM, best, 0, imin(depth, 120), best >= beta ? LOWER : best <= a0 ? UPPER : EXACT, ply);
+  store(bestM, best, inC ? NOEV : stand, imin(depth, 120), best >= beta ? LOWER : best <= a0 ? UPPER : EXACT, ply);
   return best;
 }
 /* in: the position as for analyse; in[1100] = how many moves to look at first, in[1101..] those moves (from | to<<6 | promo<<12).
@@ -290,7 +303,7 @@ EXPORT(think5) int *think5(double timeMs, int gate, int useTuned) {
   nrep = in[68] > 1000 ? 1000 : in[68];
   for (int i = 0; i < nrep; i++) reps[i] = (u32)in[69 + i];
   nodes = 0; maxNodes = 1e15; stop_ = 0; noStop = 0; deadline = t0 + timeMs; age_ = (age_ + 1) & 63;
-  __builtin_memset(kill5, 0, sizeof kill5); __builtin_memset(hist5, 0, sizeof hist5); __builtin_memset(line_, 0, sizeof line_);
+  __builtin_memset(kill5, 0, sizeof kill5); __builtin_memset(killb5, 0, sizeof killb5); for (int c = 0; c < 2; c++) for (int i = 0; i < 4096; i++) hist5[c][i] /= 4; __builtin_memset(line_, 0, sizeof line_);
   static int roots[256], val[256], ex[256], cv[256], cx[256], sc[256];
   int nr = legalMoves(roots, 1);
   for (int i = 0; i < nr; i++) { sc[i] = worth5(roots[i], 0, 0); for (int j = 0; j < in[1100]; j++) if ((roots[i] & 32767) == in[1101 + j]) sc[i] += 2000000; val[i] = -INF; ex[i] = 0; }
@@ -300,7 +313,7 @@ EXPORT(think5) int *think5(double timeMs, int gate, int useTuned) {
     int top = -INF, done = 0;
     noStop = d == 1;
     for (int i = 0; i < nr; i++) {
-      make(roots[i]);
+      line_[0] = roots[i]; make(roots[i]);
       int floor_ = top == -INF ? -INF : top - gate;
       int v = half_ >= 100 || isRep() ? 0 : -look5(d - 1, -INF, -floor_, 1);
       unmake();
