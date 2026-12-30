@@ -39,8 +39,7 @@ jobs:
             kill $W; post $1 $1.json
           }
           match loop $GAMES $LEVEL engine
-          # 20 games each against Adam 2.0's course method, one per machine
-          if [ "$OPP" = adam2 ]; then match course4 1 4 course; match course5 1 5 course; fi
+          # the course-method matches are off for now (FARAZ: keep to the main target); add them back with: match course5 1 5 course
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'loop-${{ matrix.shard }}', path: '*.json' }
