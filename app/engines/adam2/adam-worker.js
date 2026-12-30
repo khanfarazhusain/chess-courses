@@ -18,6 +18,7 @@ self.onmessage = e => {
   try {
     const r = d.type === 'review' ? Adam.review(d.moves, d.opts || {})
       : d.type === 'explain' ? Adam.explainMove(d.fen, d.uci, d.opts || {})
+      : d.type === 'replies' ? AdamSearch.analyse(d.fen, { timeMs: 2000, minDepth: 4, gate: 150, history: d.history || [] }).moves.slice(0, 3).map(m => m.uci)
       : d.type === 'value' ? AdamSearch.analyse(d.fen, { timeMs: d.ms || 250 }).value
       : Adam.think(d.fen, d.opts || {});
     self.postMessage({ id: d.id, ok: true, r });

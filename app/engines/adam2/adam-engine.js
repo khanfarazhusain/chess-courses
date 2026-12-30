@@ -27,6 +27,7 @@
   E.adam2 = {
     level: () => { let n = 5; try { n = +localStorage.getItem(LKEY) || 5; } catch (e) { /* no storage */ } return Math.min(5, Math.max(1, n)); },
     setLevel: n => { try { localStorage.setItem(LKEY, String(n)); } catch (e) { /* storage full */ } },
+    replies: (fen, history) => call({ type: 'replies', fen, history }, 'adam2prep'),   // the three likeliest moves, for the coach's helper
     value: (fen, ms) => call({ type: 'value', fen, ms }, 'adam2strip'),     // centipawns for the side to move (play/strip.js)
     review: (moves, opts) => call({ type: 'review', moves, opts }, 'adam2check'),
     explain: (fen, uci, opts) => call({ type: 'explain', fen, uci, opts }, 'adam2check'),

@@ -92,7 +92,9 @@
     if (new Chess(fen).game_over()) return;
     const id = [S.eng, S.level, S.method, S.opening, ...ctx.fens.slice(0, p + 1)].join('|');
     stopDeep();
-    if (memo.has(id)) { data = memo.get(id); render(); return deeper(my, p, fen); }
+    if (prep.id !== id) stopPrep();
+    else if (prep.job) { data = { wait: true }; busy = true; render(); await prep.job.catch(() => null); if (my !== token) return; busy = false; }   // the helper is on this very position
+    if (memo.has(id) && !(memo.get(id).k < 1 && !canDeep())) { data = memo.get(id); render(); return deeper(my, p, fen); }
     data = { wait: true };
     busy = true;
     const base = (level, method) => Object.assign({ lane: 'coach', level, method, opening: S.opening, all: true }, history(p));
@@ -103,7 +105,8 @@
       if (my !== token || !allowed(ctx)) return;
       data = { r: quick, reply: speed() === 'quick' ? undefined : null, quick: true, first: quick.bestmove }; render();
       // then black: if the chosen setting fails, a simpler one answers
-      const r = await sure(my, fen, [[base(S.level, S.method), 90000], [base(Math.min(3, S.level), 'engine'), 45000], [base(1, 'engine'), 20000]]).catch(() => quick);
+      const first1 = quickFirst();
+      const r = await sure(my, fen, [[Object.assign(base(S.level, S.method), first1), 90000], [base(Math.min(3, S.level), 'engine'), 45000], [base(1, 'engine'), 20000]]).catch(() => quick);
       if (my !== token || !allowed(ctx)) return;
       const changed = quick.bestmove !== r.bestmove ? quick.san : null, first = quick.bestmove;
       data = { r, reply: undefined, changed, first }; render();          // show the move at once; his best reply follows
@@ -112,12 +115,12 @@
       if (r.coach) reply = r.reply;                            // the answer of FHK already has it
       else if (c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) && !c.game_over()) {
         try {
-          const q = await ask(my, c.fen(), { lane: 'coach', level: S.level, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) }, 60000);
+          const q = await ask(my, c.fen(), Object.assign({ lane: 'coach', level: S.level, method: S.method, moves: ctx.moves.slice(0, p).concat(u), fens: ctx.fens.slice(0, p + 1) }, first1), 60000);
           reply = { uci: q.bestmove, san: q.san };
         } catch (e) { /* the move and its arrows stay */ }
         if (my !== token || !allowed(ctx)) return;
       }
-      data = { r, reply, changed, first };
+      data = { r, reply, changed, first, k: first1.deep };
       busy = false;
       memo.set(id, data);
       if (memo.size > 200) memo.delete(memo.keys().next().value);
@@ -139,29 +142,70 @@
     if (!d.alts) { d.alts = [altOf(d.r, 0)]; d.now = d.r.bestmove; d.spent = 0; }
     const run = deepRun = my;
     render();
+    prepareAhead(p, fen, d.now);
     while (run === deepRun && my === token && data === d && canDeep()) {
-      const k = d.k = Math.min(32, (d.k || 1) * 2), t = Date.now();
+      const k = d.k = d.k < 1 ? 1 : Math.min(32, (d.k || 1) * 2), t = Date.now();
       let r = null;
       try { r = await Engines.bestMove('adam2', fen, Object.assign({ lane: 'deep', level: S.level, method: S.method, opening: S.opening, all: true, deep: k }, history(p))); }
       catch (e) { break; }
       if (run !== deepRun || my !== token || data !== d || !r || !r.bestmove) break;
       d.spent += (Date.now() - t) / 1000; d.rounds = (d.rounds || 0) + 1;
       if (!d.alts.some(a => a.uci === r.bestmove)) d.alts.push(altOf(r, Math.round(d.spent)));
-      d.now = r.bestmove; render();
+      const moved = d.r.bestmove !== r.bestmove;
+      if (moved) { d.reply = null; d.changed = null; }
+      d.r = r; d.now = r.bestmove; render();      // the card shows the latest, deepest answer
+      if (moved) prepareAhead(p, fen, r.bestmove);
       if (Date.now() - t < 300) break;                        // nothing left to search (book move, only move, mate)
     }
     if (run === deepRun) { deepRun = 0; render(); }
   }
-  setInterval(() => { if (deepRun && !canDeep()) { stopDeep(); render(); } }, 2000);   // left the board or turned off
+  setInterval(() => { if (deepRun && !canDeep()) { stopDeep(); render(); } if (prep.root !== null && !canDeep()) stopPrep(); }, 2000);   // left the board or turned off
+  /* With the helper on, the first answer uses a quarter of the time (about 2 s at level 5); the helper improves it. */
+  const FIRST = 0.25;
+  const quickFirst = () => (canDeep() && S.level >= 3 ? { deep: FIRST } : {});
+  /* ---------- prepared in advance ---------- */
+  /* The helper works out my coach's next answer before it is needed: already on my turn (taking it that I play the coach's
+     move), and again while he thinks if I played something else. It looks at his three likeliest replies. */
+  const prep = { run: 0, id: null, job: null, root: null };
+  function stopPrep() { prep.run++; if (prep.id !== null) Engines.stop('adam2prep'); prep.id = prep.job = prep.root = null; }
+  /* fen: a position with him to move; moves and before: the moves played and the positions before it */
+  async function prepare(fen, moves, before) {
+    if (prep.root === fen) return;                             // already on it
+    stopPrep();
+    const run = prep.run;
+    if (!canDeep() || !Engines.adam2.replies || new Chess(fen).game_over()) return;
+    prep.root = fen; prep.id = '';                             // busy: finding his likely moves
+    const list = await Engines.adam2.replies(fen, before).catch(() => []), seen = before.concat(fen);
+    for (const u of list) {
+      if (run !== prep.run) return;
+      const g = new Chess(fen);
+      if (!g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) || g.game_over()) continue;
+      const id = [S.eng, S.level, S.method, S.opening, ...seen, g.fen()].join('|');
+      if (memo.has(id)) continue;
+      const quick = quickFirst();
+      prep.id = id;
+      prep.job = Engines.bestMove('adam2', g.fen(), Object.assign({ lane: 'prep', level: S.level, method: S.method, opening: S.opening, all: true, moves: moves.concat(u), fens: seen }, quick));
+      const r = await prep.job.catch(() => null);
+      if (r && r.bestmove) memo.set(id, { r, reply: null, changed: null, first: r.bestmove, k: quick.deep });
+      if (run !== prep.run) return;
+      prep.job = null;
+    }
+    prep.id = null;
+  }
+  function prepareAhead(p, fen, u) {                          // on my turn: as if I play u
+    if (!canDeep() || turnAt(p) !== ctx.me) return;
+    const g = new Chess(fen);
+    if (g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })) prepare(g.fen(), ctx.moves.slice(0, p).concat(u), ctx.fens.slice(0, p + 1));
+  }
   function altsHTML() {
     if (ctx.over || !myMove() || hidden() || S.eng !== 'adam2' || S.method !== 'course' || !data || !data.r || data.quick) return '';
     const l = data.alts || [], many = l.length > 1, now = l.findIndex(a => a.uci === data.now) + 1;
     const word = cp => (cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing');
     const status = !S.deep ? '' : deepRun ? `🔁 Still thinking… ${data.rounds ? `${data.rounds} deeper look${data.rounds > 1 ? 's' : ''}, ${Math.round(data.spent)} s` : ''}` : '';
-    return `${status ? `<p class="cmine">${status}</p>` : ''}${many ? `<p class="cmine">Now it prefers <b>${now}. ${esc(l[now - 1].san)}</b>. All its moves:</p>${l.map((a, i) => `<details class="ccourse" data-calt="${i}" ${openAlt.has(data.r.bestmove + i) ? 'open' : ''}><summary>${i + 1}. ${esc(a.san)} <small>${i ? `after ${a.sec} s more` : 'first answer'} · ${word(a.cp)}</small></summary><ul>${a.why.map(x => `<li>${text(x)}</li>`).join('')}</ul></details>`).join('')}` : ''}<button class="btn ghost chidebtn" data-coach="deep" aria-pressed="${!!S.deep}">🔁 Keep thinking: ${S.deep ? 'ON' : 'OFF'}</button>`;
+    return `${status ? `<p class="cmine">${status}</p>` : ''}${many ? `<p class="cmine">Now it prefers <b>${now}. ${esc(l[now - 1].san)}</b>. All its moves:</p>${l.map((a, i) => `<details class="ccourse" data-calt="${i}" ${openAlt.has(ply + ':' + i) ? 'open' : ''}><summary>${i + 1}. ${esc(a.san)} <small>${i ? `after ${a.sec} s more` : 'first answer'} · ${word(a.cp)}</small></summary><ul>${a.why.map(x => `<li>${text(x)}</li>`).join('')}</ul></details>`).join('')}` : ''}<button class="btn ghost chidebtn" data-coach="deep" aria-pressed="${!!S.deep}">🔁 Keep thinking: ${S.deep ? 'ON' : 'OFF'}</button>`;
   }
   const openAlt = new Set();
-  document.addEventListener('toggle', e => { const i = e.target.dataset && e.target.dataset.calt; if (i != null && data && data.r) openAlt[e.target.open ? 'add' : 'delete'](data.r.bestmove + i); }, true);
+  document.addEventListener('toggle', e => { const i = e.target.dataset && e.target.dataset.calt; if (i != null && data && data.r) openAlt[e.target.open ? 'add' : 'delete'](ply + ':' + i); }, true);
   /* Safety net: on your move the arrows must be on the board. If anything removed or lost them, put them back. */
   let tries = 0, triedAt = '';
   setInterval(() => {
@@ -204,6 +248,10 @@
       else if (mineJustPlayed) for (let p = last; p >= before.moves.length; p--) if (turnAt(p) === ctx.me) { explain(p); break; }
     }
     if (on() && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
+    else if (!ctx.over) setTimeout(() => {                   // after the board is drawn
+      const p = ctx && !ctx.over ? ctx.moves.length : 0;
+      if (ctx && ctx.fens[p] && turnAt(p) !== ctx.me) prepare(ctx.fens[p], ctx.moves.slice(0, p), ctx.fens.slice(0, p));
+    }, 400);
   }
   const myPlies = () => ctx.moves.map((m, i) => i).filter(i => turnAt(i) === ctx.me);
   const firstMine = () => { const l = myPlies(); return l.length ? l[0] : -1; };
