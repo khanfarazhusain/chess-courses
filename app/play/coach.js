@@ -49,8 +49,8 @@
   const hidden = () => !!(S.hide && ctx && !ctx.over && shownAt !== here());
   function hideRow() {
     if (ctx.over || !myMove()) return '';
-    if (hidden()) return `<div class="cbtns chide"><button class="btn ghost" data-coach="try">${marking ? 'Tap your move on the board…' : '✋ Choose my move'}</button><button class="btn" data-coach="reveal">👁 Show coach's move</button></div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : ''}<button class="clink" data-coach="hide">Always show arrows</button>`;
-    return `${S.hide ? verifyHTML() : ''}<button class="clink" data-coach="hide">${S.hide ? 'Always show arrows' : '🙈 Hide arrows (choose my move first)'}</button>`;
+    if (hidden()) return `<div class="cbtns chide"><button class="btn ghost" data-coach="try">${marking ? 'Tap your move on the board…' : '✋ Choose my move'}</button><button class="btn" data-coach="reveal">👁 Show coach's move</button></div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : ''}<button class="btn ghost chidebtn" data-coach="hide">Always show arrows</button>`;
+    return `${S.hide ? verifyHTML() : ''}<button class="btn ghost chidebtn" data-coach="hide">${S.hide ? 'Always show arrows' : '🙈 Hide arrows (choose my move first)'}</button>`;
   }
   /* after "Show coach's move": the player's own choice against the coach's */
   function verifyHTML() {
