@@ -813,6 +813,11 @@ EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxD
     if (iabs(best) >= MATE - 1000 && depth >= 4) break;
     if (stop_) break;
     if (now() - t0 > timeMs * 0.55 && depth >= minDepth) break;
+    /* course mode's second look (gate 40): the same best move five depths running is settled, no need to use all the time */
+    { static int last_, same_; int b_ = roots[doneBest];
+      if (depth <= 1 || b_ != last_) same_ = 0; else same_++;
+      last_ = b_;
+      if (gate == 40 && depth >= 12 && same_ >= 5 && now() - t0 > timeMs * 0.15) break; }
   }
   int o = 5;
   for (int i = 0; i < nr; i++) {
