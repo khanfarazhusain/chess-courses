@@ -18,22 +18,11 @@ static int reach(int s, int t, int c) {
 #define NF 66
 static int FT[NF];
 /* more of what a strong player looks at: safe squares, threats, the attack on the king, free passers */
+static u64 ATT[64], PA[2], BY[2];
 static void more(void) {
-  u64 all = occ[0] | occ[1], att[64], pa[2] = {0, 0}, by[2] = {0, 0};
+  u64 all = occ[0] | occ[1], *att = ATT, *pa = PA, *by = BY;
   int units[2] = {0, 0}, hitters[2] = {0, 0};
-  for (int s = 0; s < 64; s++) {
-    att[s] = 0; int p = bd[s]; if (!p) continue;
-    int t = p & 7, c = colourOf(p);
-    if (t == P) { int f = s & 7, r = (s >> 3) + (c ? -1 : 1); if (r >= 0 && r < 8) { if (f) att[s] |= BIT(r * 8 + f - 1); if (f < 7) att[s] |= BIT(r * 8 + f + 1); } pa[c] |= att[s]; }
-    else if (t == N) att[s] = KNm[s];
-    else if (t == B) att[s] = bishopAtt(s, all);
-    else if (t == R) att[s] = rookAtt(s, all);
-    else if (t == Q) att[s] = bishopAtt(s, all) | rookAtt(s, all);
-    else att[s] = KGm[s];
-    by[c] |= att[s];
-  }
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue;
+  for (u64 o_ = all; o_; o_ &= o_ - 1) { int s = __builtin_ctzll(o_), p = bd[s];
     int t = p & 7, c = colourOf(p), sg = c ? -1 : 1, r = c ? 7 - (s >> 3) : s >> 3, up = c ? -8 : 8;
     u64 b = BIT(s);
     if (t >= 1 && t != P && t != K) {
@@ -48,8 +37,7 @@ static void more(void) {
       if (q >= 0 && q < 64 && !bd[q] && !(by[!c] & BIT(q) & ~by[c])) {
         int f = q & 7, rr = (q >> 3) + (c ? -1 : 1);
         if (rr >= 0 && rr < 8) for (int d = -1; d <= 1; d += 2) if (f + d >= 0 && f + d < 8) { int x = bd[rr * 8 + f + d]; if (x && colourOf(x) != c && (x & 7) != P && (x & 7) != K) FT[54] += sg; }
-        int ahead = 0, mine = c; for (int g = (s & 7) - 1; g <= (s & 7) + 1; g++) if (g >= 0 && g < 8) for (int w = (s >> 3) + (c ? -1 : 1); w > 0 && w < 7; w += c ? -1 : 1) { int x = bd[w * 8 + g]; if (x && (x & 7) == P && colourOf(x) != mine) ahead = 1; }
-        if (!ahead) FT[59] += sg * r;
+        if (!(spanM[c][s] & pawnBB[!c])) FT[59] += sg * r;
       }
     } else if (t != K) {
       u64 foe = 0; for (u64 o = occ[!c]; o; o &= o - 1) { int q = __builtin_ctzll(o); if (att[q] & b) { foe |= 1; if (VALS[bd[q] & 7] < VALS[t]) foe |= 2; } }
@@ -62,7 +50,7 @@ static void more(void) {
     FT[62] += sg * __builtin_popcountll(KGm[ksq[!c]] & by[c] & ~by[!c]);
     FT[61] += sg * __builtin_popcountll(by[c] & (c ? 0x00000000ffffffffULL : 0xffffffff00000000ULL));
     int k = ksq[!c]; u64 kn = KNm[k], bi = bishopAtt(k, all), ro = rookAtt(k, all), chk = 0, free_ = ~occ[c] & ~by[!c];
-    for (int s = 0; s < 64; s++) { int p = bd[s]; if (!p || colourOf(p) != c) continue; int t = p & 7;
+    for (u64 o_ = occ[c]; o_; o_ &= o_ - 1) { int s = __builtin_ctzll(o_), t = bd[s] & 7;
       if (t == N) chk |= att[s] & kn; else if (t == B) chk |= att[s] & bi; else if (t == R) chk |= att[s] & ro; else if (t == Q) chk |= att[s] & (bi | ro); }
     FT[58] += sg * __builtin_popcountll(chk & free_);
   }
@@ -75,33 +63,32 @@ static int collect(void) {
   u64 all = occ[0] | occ[1], by[2] = {0, 0}, pawnBy[2] = {0, 0}, minorBy[2] = {0, 0};
   for (int i = 0; i < NF; i++) FT[i] = 0;
   for (int c = 0; c < 2; c++) for (int f = 0; f < 10; f++) { mx[c][f] = -1; mn[c][f] = 9; }
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
+  PA[0] = PA[1] = BY[0] = BY[1] = 0;
+  for (u64 o_ = all; o_; o_ &= o_ - 1) { int s = __builtin_ctzll(o_), p = bd[s]; int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
     int r = c ? 7 - (s >> 3) : s >> 3, f = s & 7;
     u64 a = 0;
     if (t == P) {
       cnt[c][f + 1]++; if (r > mx[c][f + 1]) mx[c][f + 1] = r; if (r < mn[c][f + 1]) mn[c][f + 1] = r;
       int rr = (s >> 3) + (c ? -1 : 1); if (rr >= 0 && rr < 8) { if (f) a |= BIT(rr * 8 + f - 1); if (f < 7) a |= BIT(rr * 8 + f + 1); }
-      pawnBy[c] |= a;
+      pawnBy[c] |= a; PA[c] |= a;
     } else if (t == N) a = KNm[s];
     else if (t == B) a = bishopAtt(s, all);
     else if (t == R) a = rookAtt(s, all);
     else if (t == Q) { a = bishopAtt(s, all) | rookAtt(s, all); queen[c] = 1; }
     else a = KGm[s];
     if (t == N || t == B) minorBy[c] |= a;
-    by[c] |= a;
+    by[c] |= a; BY[c] |= a; ATT[s] = a;
     if (t != K) FT[t == P ? 0 : t == N ? 1 : t == B ? 2 : t == R ? 3 : 4] += sg;
     if (t != P && t != K) {
       big[c] += VALS[t]; if (t == B) bish[c]++;
-      FT[t == N ? 19 : t == B ? 20 : t == R ? 21 : 22] += sg * reach(s, t, c);
+      FT[t == N ? 19 : t == B ? 20 : t == R ? 21 : 22] += sg * __builtin_popcountll(a & ~occ[c]);
       if (a & (KGm[ksq[!c]] | BIT(ksq[!c]))) att[c]++;
       if (t != R && f >= 2 && f <= 5 && r >= 2 && r <= 5) FT[49] += sg;                   /* a piece in the middle */
       if (r >= 4) FT[48] += sg;                                                          /* a piece in his half */
     }
   }
   int ending = big[0] + big[1] <= 2600;
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue;
+  for (u64 o_ = all; o_; o_ &= o_ - 1) { int s = __builtin_ctzll(o_), p = bd[s];
     int t = p & 7, c = colourOf(p), sg = c ? -1 : 1, up = c ? -8 : 8, f = (s & 7) + 1, r = c ? 7 - (s >> 3) : s >> 3;
     u64 b = BIT(s);
     if (t == P) {
@@ -131,7 +118,7 @@ static int collect(void) {
         }
         if (held && !chased) FT[24] += sg;
       }
-      if (t == B) for (int q = 0; q < 64; q++) if (bd[q] && (bd[q] & 7) == P && colourOf(bd[q]) == c && (((q & 7) + (q >> 3)) & 1) == (((s & 7) + (s >> 3)) & 1)) FT[25] += sg;
+      if (t == B) FT[25] += sg * __builtin_popcountll(pawnBB[c] & ((((s & 7) + (s >> 3)) & 1) ? 0x55aa55aa55aa55aaULL : 0xaa55aa55aa55aa55ULL));
       if (t == R && !cnt[c][f]) FT[cnt[!c][f] ? 28 : 27] += sg;
       if (t == R && r == 6) FT[29] += sg;
       if (t == R && (by[c] & b)) FT[30] += sg;                                           /* a defended rook (rooks connected) */
@@ -183,7 +170,7 @@ static int judgeCourse(void) {
   for (int c = 0; c < 2; c++) if (!pawns[c] && big[c] <= 340 && (c ? d < 0 : d > 0)) d /= 4;
   return (stm ? -d : d) + NUM[ending][NF];
 }
-EXPORT(feats) int *feats(void) { static int out[NF + 1]; init(); setup(); out[NF] = collect(); for (int i = 0; i < NF; i++) out[i] = FT[i]; return out; }
+EXPORT(feats) int *feats(void) { static int out[NF + 1]; init(); initEval(); setup(); out[NF] = collect(); for (int i = 0; i < NF; i++) out[i] = FT[i]; return out; }
 static int tuned;
 static int judge5(void) {
   return tuned ? evaluate() : judgeCourse();
