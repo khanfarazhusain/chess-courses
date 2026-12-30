@@ -15,8 +15,60 @@ static int reach(int s, int t, int c) {
 /* The judgement in course mode: things a player counts, each worth a round number (adam5-numbers.h: one column for the
  * middlegame, one for the ending). The computer only helped to choose how big each number is. */
 #include "adam5-numbers.h"
-#define NF 50
+#define NF 66
 static int FT[NF];
+/* more of what a strong player looks at: safe squares, threats, the attack on the king, free passers */
+static void more(void) {
+  u64 all = occ[0] | occ[1], att[64], pa[2] = {0, 0}, by[2] = {0, 0};
+  int units[2] = {0, 0}, hitters[2] = {0, 0};
+  for (int s = 0; s < 64; s++) {
+    att[s] = 0; int p = bd[s]; if (!p) continue;
+    int t = p & 7, c = colourOf(p);
+    if (t == P) { int f = s & 7, r = (s >> 3) + (c ? -1 : 1); if (r >= 0 && r < 8) { if (f) att[s] |= BIT(r * 8 + f - 1); if (f < 7) att[s] |= BIT(r * 8 + f + 1); } pa[c] |= att[s]; }
+    else if (t == N) att[s] = KNm[s];
+    else if (t == B) att[s] = bishopAtt(s, all);
+    else if (t == R) att[s] = rookAtt(s, all);
+    else if (t == Q) att[s] = bishopAtt(s, all) | rookAtt(s, all);
+    else att[s] = KGm[s];
+    by[c] |= att[s];
+  }
+  for (int s = 0; s < 64; s++) {
+    int p = bd[s]; if (!p) continue;
+    int t = p & 7, c = colourOf(p), sg = c ? -1 : 1, r = c ? 7 - (s >> 3) : s >> 3, up = c ? -8 : 8;
+    u64 b = BIT(s);
+    if (t >= 1 && t != P && t != K) {
+      u64 safe = att[s] & ~occ[c] & ~pa[!c];
+      FT[t == N ? 50 : t == B ? 51 : t == R ? 52 : 53] += sg * __builtin_popcountll(safe);
+      u64 ring = att[s] & (KGm[ksq[!c]] | BIT(ksq[!c]));
+      if (ring) { hitters[c]++; units[c] += (t == R ? 3 : t == Q ? 5 : 2) * __builtin_popcountll(ring); }
+      if ((t == N || t == B) && (pa[c] & b)) FT[60] += sg;
+    }
+    if (t == P) {
+      int q = s + up;
+      if (q >= 0 && q < 64 && !bd[q] && !(by[!c] & BIT(q) & ~by[c])) {
+        int f = q & 7, rr = (q >> 3) + (c ? -1 : 1);
+        if (rr >= 0 && rr < 8) for (int d = -1; d <= 1; d += 2) if (f + d >= 0 && f + d < 8) { int x = bd[rr * 8 + f + d]; if (x && colourOf(x) != c && (x & 7) != P && (x & 7) != K) FT[54] += sg; }
+        int ahead = 0, mine = c; for (int g = (s & 7) - 1; g <= (s & 7) + 1; g++) if (g >= 0 && g < 8) for (int w = (s >> 3) + (c ? -1 : 1); w > 0 && w < 7; w += c ? -1 : 1) { int x = bd[w * 8 + g]; if (x && (x & 7) == P && colourOf(x) != mine) ahead = 1; }
+        if (!ahead) FT[59] += sg * r;
+      }
+    } else if (t != K) {
+      u64 foe = 0; for (u64 o = occ[!c]; o; o &= o - 1) { int q = __builtin_ctzll(o); if (att[q] & b) { foe |= 1; if (VALS[bd[q] & 7] < VALS[t]) foe |= 2; } }
+      if ((foe & 2) || (foe && !(by[c] & b))) FT[c == stm ? 63 : 64] += sg;
+    }
+  }
+  for (int c = 0; c < 2; c++) {
+    int sg = c ? -1 : 1;
+    if (hitters[c] >= 2) { FT[56] += sg * units[c]; FT[57] += sg * units[c] * units[c] / 16; }
+    FT[62] += sg * __builtin_popcountll(KGm[ksq[!c]] & by[c] & ~by[!c]);
+    FT[61] += sg * __builtin_popcountll(by[c] & (c ? 0x00000000ffffffffULL : 0xffffffff00000000ULL));
+    int k = ksq[!c]; u64 kn = KNm[k], bi = bishopAtt(k, all), ro = rookAtt(k, all), chk = 0, free_ = ~occ[c] & ~by[!c];
+    for (int s = 0; s < 64; s++) { int p = bd[s]; if (!p || colourOf(p) != c) continue; int t = p & 7;
+      if (t == N) chk |= att[s] & kn; else if (t == B) chk |= att[s] & bi; else if (t == R) chk |= att[s] & ro; else if (t == Q) chk |= att[s] & (bi | ro); }
+    FT[58] += sg * __builtin_popcountll(chk & free_);
+  }
+  if (FT[63] * (stm ? -1 : 1) > 1) FT[65] += stm ? -1 : 1;
+  if (FT[64] * (stm ? 1 : -1) > 1) FT[55] += stm ? 1 : -1;
+}
 static int collect(void) {
   static const int CEN[4] = {27, 28, 35, 36};
   int big[2] = {0, 0}, bish[2] = {0, 0}, cnt[2][10] = {{0}}, mx[2][10], mn[2][10], att[2] = {0, 0}, queen[2] = {0, 0};
@@ -103,7 +155,7 @@ static int collect(void) {
     int df = iabs(2 * kf - 7), dr = iabs(2 * kr - 7); FT[43] += sg * (6 - imax(df, dr));
     for (int i = 0; i < 4; i++) if (by[c] & BIT(CEN[i])) FT[44] += sg;
   }
-  FT[47 + 0] += 0;
+  more();
   return ending;
 }
 static int judgeCourse(void) {
