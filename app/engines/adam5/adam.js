@@ -11,7 +11,7 @@
   const SEARCH = isNode ? require('./adam5-calc.js') : root.Adam5Calc;
   const MOT = isNode ? require('../adam2/adam-motifs.js') : root.AdamMotifs;
   const MS = { 1: 150, 2: 400, 3: 1000, 4: 2000, 5: 4000 };
-  const BOOK_SLACK = 8, SAME = 5;                    // centipawns: a book move may cost this much; "as good as each other"
+  const BOOK_SLACK = 15, SAME = 12;                    // centipawns: a book move may cost this much; "as good as each other"
   const scan = () => SCAN || root.BurgerScan;
   const PLAN = isNode ? require('./adam5-plan.js') : root.Adam5Plan;
   const plan = (fen, uci) => { try { return PLAN.why(fen, uci); } catch (e) { return []; } };
