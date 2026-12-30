@@ -97,3 +97,7 @@ details.crow{display:block}.crow summary{display:flex;gap:7px;align-items:flex-s
 .cpick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin:0 0 8px}
 .cpick select{flex:1;max-width:220px;min-height:32px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,var(--base));color:inherit;font:inherit;padding:2px 8px}
 .stripeng{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+
+.chide .btn{flex:1;width:auto}
+.cmine{margin:6px 0 0;font-size:13.5px}
+.clink{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12.5px;padding:6px 0 0;cursor:pointer}

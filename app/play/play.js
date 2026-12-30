@@ -513,7 +513,7 @@
         <div class="pstrow"><div id="pstatus">${statusText()}</div>${window.Board ? Board.switchHTML() : ''}</div>
         ${coachOn() ? '' : cvc() ? cvcBtns(over) : `<div class="pbtns">${humanBtns(over)}</div>`}
       </div>
-      ${coachOn() ? Coach.html() : ''}
+      ${coachOn() ? Coach.html() : window.Coach && !cvc() ? Coach.onButton() : ''}
       <section class="card">${window.Coach && !cvc() && !coachOn() ? Coach.switchHTML() : ''}${window.EvalStrip ? EvalStrip.switchHTML() : ''}</section>
       ${whyHTML()}${whysHTML()}
       ${cvc() ? '' : reviewHTML()}
