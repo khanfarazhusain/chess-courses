@@ -34,7 +34,9 @@
   const GATE = 50;
   // M158/M189: how much better (centipawns) another move must be in the second look before it is played instead
   /* Level 5 takes any better second look, without the hint bonus or the lazy-piece rule, and spends more of its time
-     there: 54.6% against the earlier settings in 480 fast games. Levels 2 to 4 gained nothing and keep the old ones. */
+     there: 54.6% against the earlier settings in 480 fast games. Levels 2 to 4 gained nothing and keep the old ones.
+     Its check and second look then got twice the time (the last number, for games with a clock, stays): with all of
+     its search time doubled it scored 71.6% in 320 games. */
   const LOOK = 5;
   const LOOK_GATE = 40;                  // moves this close to the best get an exact value in the second look
   const TIE = 15;                        // M34: quiet moves this close to the played one are shown as about equal
@@ -43,7 +45,7 @@
    * of it for the second look: key moment, calm position, game with a clock. Against the older split (most time before
    * the rules) this scored about 75% at level 3, at the same time per move. Level 2 (the coach's first arrow) has a short
    * second look too: without it, it showed moves that the longer look then refused (195 games, 16 of 20 shown mistakes). */
-  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 200, check: 333, look: [21066, 16066, 14066] } };
+  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 200, check: 666, look: [42132, 32132, 14066] } };
   /* M34, the quiet move when two calculate about equal (tools/quiet_study.js, 71,798 games of Adam against itself):
    * toward the centre, a piece nearer to his king; both castled kingside: a piece nearer to my king; castled on
    * opposite sides: a protected square. Each hint is worth this many centipawns, so it only ever breaks a tie. */
