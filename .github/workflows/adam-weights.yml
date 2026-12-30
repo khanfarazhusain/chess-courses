@@ -1,0 +1,28 @@
+name: Adam double speed match
+# What a twice as fast search would be worth: Adam 2.0 with twice the search time, against Adam 2.0 as it is: course level 5, 320 games.
+on:
+  push:
+    branches: ['claude/project-thread-jtst6m']
+    paths: ['.github/adam-weights.txt']
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp -r app/engines/adam2 app/engines/var
+          sed -i 's/const SPEED = 4;/const SPEED = 2;/' app/engines/var/adam-search.js
+          grep -q 'const SPEED = 2;' app/engines/var/adam-search.js
+          METHOD=course TSCALE=0.2 SHARD=${{ matrix.shard }} OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/var app/engines/adam2 16 5 2 2>/dev/null
+          gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="speed2 ${{ matrix.shard }}" -f description="$(node -p "const r=require('./r.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
