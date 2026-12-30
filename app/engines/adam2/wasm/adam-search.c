@@ -393,9 +393,19 @@ static int evalWhite(void) {
   return v;
 }
 static int evaluate(void) {
+#ifdef TRACE
   initEval();
   int v = evalWhite();
   return stm ? -v : v;
+#else
+  static u64 seen_[1 << 16];                       /* a position counted before is not counted again */
+  u32 slot = h1_ & 0xffff; u64 e = seen_[slot];
+  if ((u32)(e >> 32) == h2_ && e) return (int)(u32)e - 100000;
+  initEval();
+  int v = evalWhite(); v = stm ? -v : v;
+  seen_[slot] = ((u64)h2_ << 32) | (u32)(v + 100000);
+  return v;
+#endif
 }
 /* nearer to the fifty-move draw, an advantage is worth less */
 static int fade(int v) { return v * (220 - imin(half_, 100)) / 220; }
@@ -820,6 +830,24 @@ EXPORT(analyse) int *analyse(double timeMs, double nodeLimit, int gate, int maxD
 /* ---------- one line of the course's own method (analyseCourse in ../adam-search.js) ----------
  * The position in the input comes after my candidate move and one of his answers. I go on only with checks and captures
  * (or stop), he always gets every answer, and the line ends at a quiet position. mine < 0: only the captures. */
+/* my quiet follow-up that a player would look at (Burger: two targets, or a bigger piece hit): the piece just moved
+ * to s now hits two pieces or a more valuable one, and no pawn of his hits it */
+static int makesThreat(int s) {
+  int c = stm ^ 1, pt = bd[s] & 7;                  /* stm is his side after my move */
+  u64 all = occ[0] | occ[1], a = 0;
+  if (pt == P) a = 0; else if (pt == N) a = KNm[s]; else if (pt == B) a = bishopAtt(s, all); else if (pt == R) a = rookAtt(s, all);
+  else if (pt == Q) a = bishopAtt(s, all) | rookAtt(s, all);
+  if (pt == P) a = pawnAtt(c, BIT(s));
+  if (PAWNm[c ^ 1][s] & pawnBB[c ^ 1]) return 0;
+  int n = 0;
+  for (u64 x = a & occ[c ^ 1]; x; x &= x - 1) {
+    int v = bd[LSB(x)] & 7;
+    if (v == K || v == P) continue;
+    if (VALS[v] > VALS[pt]) return 1;
+    n++;
+  }
+  return n >= 2;
+}
 static int courseNode(int mine, int alpha, int beta, int ply, int me) {
   int c = stm, best = -INF, check;
   if (ply < 159) pvn[ply] = 0;
@@ -832,14 +860,17 @@ static int courseNode(int mine, int alpha, int beta, int ply, int me) {
     if (stand >= beta) return stand;
     best = stand; if (stand > alpha) alpha = stand;
   }
-  int ms[256], sc[256], n = gen(ms, 0, 0), legal = 0;
+  int ms[256], sc[256], n = gen(ms, 0, 0), legal = 0, quiets = 0;
   score(ms, sc, n, 0, ply);
   for (int i = 0; i < n; i++) {
     int m = pickNext(ms, sc, i, n), forcing = bd[mvTo(m)] || mvPromo(m) || mvFlag(m) == 2, from = bd[mvFrom(m)] * 64 + mvTo(m);
     make(m);
     if (inCheck(c)) { unmake(); continue; }
     legal++;
-    if (c == me && !check && !forcing && !inCheck(stm)) { unmake(); continue; }
+    if (c == me && !check && !forcing && !inCheck(stm)) {
+      if (mine < 2 || quiets >= 2 || !makesThreat(mvTo(m))) { unmake(); continue; }
+      quiets++;
+    }
     cur_[ply] = from;
     int v = -courseNode(c == me ? mine - 1 : mine, -beta, -alpha, ply + 1, me);
     unmake();
