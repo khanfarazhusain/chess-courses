@@ -15,7 +15,7 @@ static int reach(int s, int t, int c) {
 /* The judgement in course mode: things a player counts, each worth a round number (adam5-numbers.h: one column for the
  * middlegame, one for the ending). The computer only helped to choose how big each number is. */
 #include "adam5-numbers.h"
-#define NF 80
+#define NF 66
 static int FT[NF];
 /* more of what a strong player looks at: safe squares, threats, the attack on the king, free passers */
 static void more(void) {
@@ -69,61 +69,6 @@ static void more(void) {
   if (FT[63] * (stm ? -1 : 1) > 1) FT[65] += stm ? -1 : 1;
   if (FT[64] * (stm ? 1 : -1) > 1) FT[55] += stm ? 1 : -1;
 }
-/* the conditional rules of the course: a cramped piece, an attack with the queen, the boxed king, pins, the right minor
- * piece for the centre, and what to trade when ahead */
-static void rules5(void) {
-  u64 all = occ[0] | occ[1], pa[2] = {0, 0}, by[2] = {0, 0}, att[64];
-  int units[2] = {0, 0}, hit[2] = {0, 0}, queen[2] = {0, 0}, pawns[2] = {0, 0}, centre = 0, mat[2] = {0, 0}, men[2] = {0, 0};
-  for (int s = 0; s < 64; s++) {
-    att[s] = 0; int p = bd[s]; if (!p) continue;
-    int t = p & 7, c = colourOf(p), f = s & 7;
-    mat[c] += VALS[t];
-    if (t == P) { int r = (s >> 3) + (c ? -1 : 1); if (r >= 0 && r < 8) { if (f) att[s] |= BIT(r * 8 + f - 1); if (f < 7) att[s] |= BIT(r * 8 + f + 1); } pa[c] |= att[s]; pawns[c]++; if (f >= 2 && f <= 5) centre++; }
-    else if (t == N) att[s] = KNm[s];
-    else if (t == B) att[s] = bishopAtt(s, all);
-    else if (t == R) att[s] = rookAtt(s, all);
-    else if (t == Q) { att[s] = bishopAtt(s, all) | rookAtt(s, all); queen[c] = 1; }
-    else att[s] = KGm[s];
-    if (t != P && t != K) men[c]++;
-    by[c] |= att[s];
-  }
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue;
-    int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
-    if (t == P || t == K) continue;
-    int n = __builtin_popcountll(att[s] & ~occ[c] & ~pa[!c]);
-    if (n <= 1) FT[66] += sg; else if (n <= 3) FT[67] += sg; else if (n >= 6) FT[68] += sg;
-    if ((t == R || t == Q) && n >= 9) FT[69] += sg;
-    u64 ring = att[s] & (KGm[ksq[!c]] | BIT(ksq[!c]));
-    if (ring) { hit[c]++; units[c] += (t == R ? 3 : t == Q ? 5 : 2) * __builtin_popcountll(ring); }
-    if (t == B && centre <= 2) FT[74] += sg;
-    if (t == N && centre >= 4) FT[75] += sg;
-    if (t == B || t == R || t == Q)                                        /* a pin: what stands behind the first piece he has on my line */
-      for (int kind = 0; kind < 2; kind++) {
-        if ((kind == 0 && t == R) || (kind == 1 && t == B)) continue;
-        u64 near_ = (kind ? rookAtt(s, all) : bishopAtt(s, all)) & occ[!c];
-        for (u64 o = near_; o; o &= o - 1) {
-          int x = __builtin_ctzll(o), v = bd[x] & 7; if (v == K || v == P) continue;
-          u64 more_ = (kind ? rookAtt(s, all ^ BIT(x)) : bishopAtt(s, all ^ BIT(x))) & ~(kind ? rookAtt(s, all) : bishopAtt(s, all)) & occ[!c];
-          if (!more_) continue;
-          int y = bd[__builtin_ctzll(more_)] & 7;
-          if (y == K) FT[76] += sg; else if ((y == Q || y == R) && VALS[y] > VALS[v]) FT[77] += sg;
-        }
-      }
-  }
-  for (int c = 0; c < 2; c++) {
-    int sg = c ? -1 : 1, k = ksq[c], kf = k & 7, kr = k >> 3;
-    if (queen[c] && hit[c] >= 2) FT[70] += sg * imin(300, units[c] * units[c] / 8) / 10;
-    if (queen[!c]) for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) {
-      int near_ = 0, any = 0;
-      for (int r = 0; r < 8; r++) { int q = bd[r * 8 + f]; if (q && (q & 7) == P && colourOf(q) == c) { any = 1; int d = c ? kr - r : r - kr; if (d >= 1 && d <= 2) near_ = 1; } }
-      if (!near_) FT[71] += sg;
-      if (!any) FT[72] += sg;
-    }
-    if (mat[c] - VALS[P] * pawns[c] >= 500 && __builtin_popcountll(KGm[ksq[!c]] & ~occ[!c] & ~by[c]) <= 1) FT[73] += sg;
-    if (mat[c] - mat[!c] >= 200) { FT[78] += sg * (7 - men[!c]); FT[79] += sg * pawns[c]; }
-  }
-}
 static int collect(void) {
   static const int CEN[4] = {27, 28, 35, 36};
   int big[2] = {0, 0}, bish[2] = {0, 0}, cnt[2][10] = {{0}}, mx[2][10], mn[2][10], att[2] = {0, 0}, queen[2] = {0, 0};
@@ -154,8 +99,7 @@ static int collect(void) {
       if (r >= 4) FT[48] += sg;                                                          /* a piece in his half */
     }
   }
-  int ph = 0;                                                           /* how much of the middlegame is left, 0..24 */
-  for (int s = 0; s < 64; s++) { int t = bd[s] & 7; ph += t == N || t == B ? 1 : t == R ? 2 : t == Q ? 4 : 0; }
+  int ending = big[0] + big[1] <= 2600;
   for (int s = 0; s < 64; s++) {
     int p = bd[s]; if (!p) continue;
     int t = p & 7, c = colourOf(p), sg = c ? -1 : 1, up = c ? -8 : 8, f = (s & 7) + 1, r = c ? 7 - (s >> 3) : s >> 3;
@@ -212,13 +156,11 @@ static int collect(void) {
     for (int i = 0; i < 4; i++) if (by[c] & BIT(CEN[i])) FT[44] += sg;
   }
   more();
-  rules5();
-  return imin(ph, 24);
+  return ending;
 }
 static int judgeCourse(void) {
-  int ph = collect(), d = 0, v[2] = {0, 0}, big[2] = {0, 0}, mat[2] = {0, 0}, pawns[2] = {0, 0}, bsq[2] = {0, 0}, bish[2] = {0, 0};
-  for (int i = 0; i < NF; i++) d += FT[i] * (NUM[0][i] * ph + NUM[1][i] * (24 - ph));
-  d /= 24;
+  int ending = collect(), d = 0, v[2] = {0, 0}, big[2] = {0, 0}, mat[2] = {0, 0}, pawns[2] = {0, 0}, bsq[2] = {0, 0}, bish[2] = {0, 0};
+  for (int i = 0; i < NF; i++) d += FT[i] * NUM[ending][i];
   for (int s = 0; s < 64; s++) {
     int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p);
     mat[c] += VALS[t];
@@ -239,7 +181,7 @@ static int judgeCourse(void) {
   d += v[0] - v[1];
   if (bish[0] == 1 && bish[1] == 1 && big[0] == big[1] && big[0] <= 340 && bsq[0] != bsq[1]) d /= 2;   /* M97 */
   for (int c = 0; c < 2; c++) if (!pawns[c] && big[c] <= 340 && (c ? d < 0 : d > 0)) d /= 4;
-  return (stm ? -d : d) + (NUM[0][NF] * ph + NUM[1][NF] * (24 - ph)) / 24;
+  return (stm ? -d : d) + NUM[ending][NF];
 }
 EXPORT(feats) int *feats(void) { static int out[NF + 1]; init(); setup(); out[NF] = collect(); for (int i = 0; i < NF; i++) out[i] = FT[i]; return out; }
 static int tuned;
