@@ -18,7 +18,7 @@ static int reach(int s, int t, int c) {
 #define NF 98
 static int FT[NF];
 /* more of what a strong player looks at: safe squares, threats, the attack on the king, free passers */
-static u64 ATT[64], PA[2], BY[2];
+static u64 ATT[64], PA[2], BY[2], UNI[2][8];
 static void more(void) {
   u64 all = occ[0] | occ[1], *att = ATT, *pa = PA, *by = BY;
   int units[2] = {0, 0}, hitters[2] = {0, 0};
@@ -40,7 +40,8 @@ static void more(void) {
         if (!(spanM[c][s] & pawnBB[!c])) FT[59] += sg * r;
       }
     } else if (t != K) {
-      u64 foe = 0; for (u64 o = occ[!c]; o; o &= o - 1) { int q = __builtin_ctzll(o); if (att[q] & b) { foe |= 1; if (VALS[bd[q] & 7] < VALS[t]) foe |= 2; } }
+      int foe = (by[!c] & b) ? 1 : 0;                        /* is it attacked, and by something worth less? */
+      if (foe) for (int u = 1; u <= 6; u++) if (VALS[u] < VALS[t] && (UNI[!c][u] & b)) { foe |= 2; break; }
       if ((foe & 2) || (foe && !(by[c] & b))) FT[c == stm ? 63 : 64] += sg;
     }
   }
@@ -60,24 +61,14 @@ static void more(void) {
 /* the conditional rules of the course: a cramped piece, an attack with the queen, the boxed king, pins, the right minor
  * piece for the centre, and what to trade when ahead */
 static void rules5(void) {
-  u64 all = occ[0] | occ[1], pa[2] = {0, 0}, by[2] = {0, 0}, att[64];
-  int units[2] = {0, 0}, hit[2] = {0, 0}, queen[2] = {0, 0}, pawns[2] = {0, 0}, centre = 0, mat[2] = {0, 0}, men[2] = {0, 0};
-  for (int s = 0; s < 64; s++) {
-    att[s] = 0; int p = bd[s]; if (!p) continue;
-    int t = p & 7, c = colourOf(p), f = s & 7;
-    mat[c] += VALS[t];
-    if (t == P) { int r = (s >> 3) + (c ? -1 : 1); if (r >= 0 && r < 8) { if (f) att[s] |= BIT(r * 8 + f - 1); if (f < 7) att[s] |= BIT(r * 8 + f + 1); } pa[c] |= att[s]; pawns[c]++; if (f >= 2 && f <= 5) centre++; }
-    else if (t == N) att[s] = KNm[s];
-    else if (t == B) att[s] = bishopAtt(s, all);
-    else if (t == R) att[s] = rookAtt(s, all);
-    else if (t == Q) { att[s] = bishopAtt(s, all) | rookAtt(s, all); queen[c] = 1; }
-    else att[s] = KGm[s];
-    if (t != P && t != K) men[c]++;
-    by[c] |= att[s];
-  }
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue;
+  u64 all = occ[0] | occ[1], *att = ATT, *pa = PA, *by = BY;              /* the attack squares collect() has worked out */
+  int units[2] = {0, 0}, hit[2] = {0, 0}, queen[2], pawns[2], mat[2] = {0, 0}, men[2];
+  int centre = __builtin_popcountll((pawnBB[0] | pawnBB[1]) & 0x3c3c3c3c3c3c3c3cULL);
+  for (int c = 0; c < 2; c++) { queen[c] = (rqBB[c] & bqBB[c]) != 0; pawns[c] = __builtin_popcountll(pawnBB[c]); men[c] = __builtin_popcountll(occ[c] & ~(pawnBB[c] | kingBB[c])); }
+  for (u64 o_ = all; o_; o_ &= o_ - 1) {
+    int s = __builtin_ctzll(o_), p = bd[s];
     int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
+    mat[c] += VALS[t];
     if (t == P || t == K) continue;
     int n = __builtin_popcountll(att[s] & ~occ[c] & ~pa[!c]);
     if (n <= 1) FT[66] += sg; else if (n <= 3) FT[67] += sg; else if (n >= 6) FT[68] += sg;
@@ -103,8 +94,8 @@ static void rules5(void) {
     int sg = c ? -1 : 1, k = ksq[c], kf = k & 7, kr = k >> 3;
     if (queen[c] && hit[c] >= 2) FT[70] += sg * imin(300, units[c] * units[c] / 8) / 10;
     if (queen[!c]) for (int f = imax(0, kf - 1); f <= imin(7, kf + 1); f++) {
-      int near_ = 0, any = 0;
-      for (int r = 0; r < 8; r++) { int q = bd[r * 8 + f]; if (q && (q & 7) == P && colourOf(q) == c) { any = 1; int d = c ? kr - r : r - kr; if (d >= 1 && d <= 2) near_ = 1; } }
+      u64 mine = pawnBB[c] & fileM[f]; int any = mine != 0, near_ = 0;
+      for (int d = 1; d <= 2; d++) { int r = c ? kr - d : kr + d; if (r >= 0 && r < 8 && (mine & (0xffULL << (8 * r)))) near_ = 1; }
       if (!near_) FT[71] += sg;
       if (!any) FT[72] += sg;
     }
@@ -129,7 +120,7 @@ static int collect(void) {
   u64 all = occ[0] | occ[1], by[2] = {0, 0}, pawnBy[2] = {0, 0}, minorBy[2] = {0, 0};
   for (int i = 0; i < NF; i++) FT[i] = 0;
   for (int c = 0; c < 2; c++) for (int f = 0; f < 10; f++) { mx[c][f] = -1; mn[c][f] = 9; }
-  PA[0] = PA[1] = BY[0] = BY[1] = 0;
+  PA[0] = PA[1] = BY[0] = BY[1] = 0; __builtin_memset(UNI, 0, sizeof UNI);
   for (u64 o_ = all; o_; o_ &= o_ - 1) { int s = __builtin_ctzll(o_), p = bd[s]; int t = p & 7, c = colourOf(p), sg = c ? -1 : 1;
     int r = c ? 7 - (s >> 3) : s >> 3, f = s & 7;
     u64 a = 0;
@@ -143,7 +134,7 @@ static int collect(void) {
     else if (t == Q) { a = bishopAtt(s, all) | rookAtt(s, all); queen[c] = 1; }
     else a = KGm[s];
     if (t == N || t == B) minorBy[c] |= a;
-    by[c] |= a; BY[c] |= a; ATT[s] = a;
+    by[c] |= a; BY[c] |= a; ATT[s] = a; UNI[c][t] |= a;
     if (t != K) FT[t == P ? 0 : t == N ? 1 : t == B ? 2 : t == R ? 3 : 4] += sg;
     if (t != P && t != K) {
       big[c] += VALS[t]; if (t == B) bish[c]++;
@@ -154,7 +145,7 @@ static int collect(void) {
     }
   }
   int ph = 0;                                                           /* how much of the middlegame is left, 0..24 */
-  for (int s = 0; s < 64; s++) { int t = bd[s] & 7; ph += t == N || t == B ? 1 : t == R ? 2 : t == Q ? 4 : 0; }
+  for (u64 o_ = all; o_; o_ &= o_ - 1) { int t = bd[__builtin_ctzll(o_)] & 7; ph += t == N || t == B ? 1 : t == R ? 2 : t == Q ? 4 : 0; }
   for (u64 o_ = all; o_; o_ &= o_ - 1) { int s = __builtin_ctzll(o_), p = bd[s];
     int t = p & 7, c = colourOf(p), sg = c ? -1 : 1, up = c ? -8 : 8, f = (s & 7) + 1, r = c ? 7 - (s >> 3) : s >> 3;
     u64 b = BIT(s);
@@ -218,8 +209,8 @@ static int judgeCourse(void) {
   int ph = collect(), d = 0, v[2] = {0, 0}, big[2] = {0, 0}, mat[2] = {0, 0}, pawns[2] = {0, 0}, bsq[2] = {0, 0}, bish[2] = {0, 0};
   for (int i = 0; i < NF; i++) d += FT[i] * (NUM[0][i] * ph + NUM[1][i] * (24 - ph));
   d /= 24;
-  for (int s = 0; s < 64; s++) {
-    int p = bd[s]; if (!p) continue; int t = p & 7, c = colourOf(p);
+  for (u64 o_ = occ[0] | occ[1]; o_; o_ &= o_ - 1) {
+    int s = __builtin_ctzll(o_), p = bd[s], t = p & 7, c = colourOf(p);
     mat[c] += VALS[t];
     if (t == P) pawns[c]++; else if (t != K) big[c] += VALS[t];
     if (t == B) { bish[c]++; bsq[c] = ((s & 7) + (s >> 3)) & 1; }
@@ -242,8 +233,15 @@ static int judgeCourse(void) {
 }
 EXPORT(feats) int *feats(void) { static int out[NF + 1]; init(); initEval(); setup(); out[NF] = collect(); for (int i = 0; i < NF; i++) out[i] = FT[i]; return out; }
 static int tuned;
+/* a position reached a second time is not counted again */
+static u64 seen5[1 << 16];
 static int judge5(void) {
-  return tuned ? evaluate() : judgeCourse();
+  if (tuned) return evaluate();
+  u32 i = h1_ & 0xffff; u64 e = seen5[i];
+  if ((u32)(e >> 32) == h2_ && e) return (int)(u32)e - 100000;
+  int v = judgeCourse();
+  seen5[i] = ((u64)h2_ << 32) | (u32)(v + 100000);
+  return v;
 }
 
 static int hist5[2][4096], kill5[200], killb5[200], counter5[4096];
