@@ -300,7 +300,7 @@
     const LS = G.candList(p), whyOn = u => { const x = LS.all.find(y => y.u === u); return x ? x.why : ''; }, out = LS.group('out');
     const me = p.f.split(' ')[1], F = [], arr = (c, k, fade) => [c.u.slice(0, 2), c.u.slice(2, 4), k, 0, fade], list = p.cands.filter(c => c.c != null && G.isOn(c));
     const why = { mated: 'He can checkmate me.', unsafe: 'I give material away and get nothing for it.', gate: `It is clearly weaker than ${p.s}.` };
-    F.push({ g: 'list', t: 'My list of moves', items: [`${LS.all.length} moves are legal. ${LS.on.length} go on my list.`, ...G.GROUPS.slice(0, 5).map(([k, n]) => `${n}: ${LS.group(k).map(x => x.s).join(', ') || 'none'}.`), out.length ? `Left out: ${out.length} quiet moves, for example ${out[0].s}: ${out[0].why}.` : 'Nothing is left out.'], line: [], ar: listArrows(LS.on) });
+    F.push({ g: 'list', t: 'My list of moves', items: [`${LS.all.length} moves are legal. ${LS.on.length} go on my list.`, ...G.GROUPS.slice(0, 6).map(([k, n]) => `${n}: ${LS.group(k).map(x => x.s).join(', ') || 'none'}.`), out.length ? `Left out: ${out.length} quiet moves, for example ${out[0].s}: ${out[0].why}.` : 'Nothing is left out.'], line: [], ar: listArrows(LS.on) });
     [['check', 'Checks', 'can I give a check?'], ['capture', 'Captures', 'what can I take?'], ['threat', 'Threats', 'which quiet move makes a threat?'], ['safe', 'Safe quiet moves', 'which safe move improves my position?']].forEach(([k, name, ask], n) => {
       const l = list.filter(c => c.k === k).sort((x, y) => (y.u === p.b) - (x.u === p.b) || !!x.o - !!y.o || y.c - x.c), t = `${n + 1}. ${name}: ${ask}`;
       if (!l.length) { F.push({ g: k, t, items: ['Nothing here. I go to the next group.'], line: [], ar: [] }); return; }
@@ -527,7 +527,7 @@
     return [{ p, sc: sc.concat([card('The whole board, read by Adam', lookHTML(l), o)]) }];
   }
   /* the list of candidate moves: one board group by group, or the questions about it */
-  const listArrows = l => l.map(x => [x.from, x.to, x.k === 'key' || x.k === 'out' ? 'safe' : x.k]);
+  const listArrows = l => l.map(x => [x.from, x.to, x.k === 'key' || x.k === 'burger' || x.k === 'out' ? 'safe' : x.k]);
   const listRow = (x, on) => `<li>${on ? `<button class="acsee" data-ac="walk" data-v="${x.u}">${esc(x.s)}</button>` : `<b>${esc(x.s)}</b>`}: ${esc(x.why)}</li>`;
   function listHTML(p, tap) {                                 // all groups of one board
     const L = G.candList(p); return `<p class="acnote">${plural(L.all.length, 'legal move')}. ${L.on.length} on the list.</p>${G.GROUPS.map(([k, n]) => { const l = L.group(k), few = l.slice(0, k === 'out' ? 4 : 12); return `<div class="aclist ${k}"><b>${n}: ${l.length || 'none'}</b>${l.length ? `<ul>${few.map(x => listRow(x, tap && x.c)).join('')}</ul>${l.length > few.length ? `<p class="acnote">And ${l.length - few.length} more.</p>` : ''}` : ''}</div>`; }).join('')}`;

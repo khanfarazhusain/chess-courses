@@ -23,6 +23,7 @@
   const SEARCH = root.AdamSearch || (isNode ? require('./adam-search.js') : null);
   const JUDG = root.AdamJudgment || (isNode ? require('./adam-judgment.js') : null);
   const ChessLib = () => root.Chess || (isNode ? global.Chess : null);
+  const BURGER = root.BurgerScan || (isNode ? require('../../burger/scan.js') : null);
   const { VAL, MATE, NAME, opp, sqName, sqIdx, fileOf, rankOf, relRank, dist, centreDist, lightSq, fromChess, kingSq, attacksFrom,
     attackers, inCheck, pinned, see, loosePieces, bestCapture, make, legal, gen, pieceSum, pawnFiles, isPassed, undeveloped,
     castledLike, kingZone, context, judge, word, drawish } = C;
@@ -355,6 +356,17 @@
       else if (box < box0 && box <= 1) c.quietKey = `quiet move that shrinks his king box from ${box0} to ${box}`;
     }
     const quietKeys = cands.filter(c => c.quietKey).slice(0, 3);
+    // Burger Technique: a quiet move that hits, pins, takes a guard away, opens a line or saves my piece is a candidate too
+    if (BURGER) {
+      const RANK = { fork: 0, double: 0, trap: 1, threat: 2, save: 3, guard: 4, pin: 5, open: 6, hit: 7 }, found = [];
+      for (const c of cands) if (c.kind === 'safe' && !c.quietKey) {
+        if (see(c.b, c.x.t, o) > 0) continue;                        // the moved piece must stand safe
+        const d = BURGER.does(fen, c.m.from + c.m.to + (c.m.promotion || '')).filter(q => q.k in RANK).sort((p, q) => RANK[p.k] - RANK[q.k])[0];
+        if (d) { c.burger = d; c.burgerRank = RANK[d.k]; found.push(c); }
+      }
+      found.sort((p, q) => p.burgerRank - q.burgerRank);
+      for (const c of found.slice(0, 4)) { c.quietKey = `Burger: ${c.burger.t}`; quietKeys.push(c); }
+    }
     loop.push({ step: 4, name: 'Candidates: checks, then captures, then threats, then safe moves', lessons: ['U122', 'U123', 'U025'],
       marks: { sq: [], ar: cands.filter(c => c.kind !== 'safe').map(c => [c.m.from, c.m.to, c.kind]) },
       found: ['check', 'capture', 'threat', 'safe'].map(k => { const l = cands.filter(c => c.kind === k); return `${l.length} ${k}${l.length === 1 ? '' : k === 'safe' ? ' moves' : k === 'capture' ? 's' : k === 'check' ? 's' : 's'}${l.length && k !== 'safe' ? ': ' + l.slice(0, 8).map(c => c.m.san).join(' ') : ''}`; })
@@ -607,7 +619,7 @@
     const kept = cands.filter(c => !c.out);
     // tactics end the discussion: a mate is played at once (U230 order 1)
     let pick = kept.find(c => c.calc >= MATE - 1000) || null;
-    if (!pick) pick = kept.slice().sort((p, q) => q.total - p.total)[0] || cands.slice().sort((p, q) => q.calc - p.calc)[0];
+    if (!pick) pick = kept.slice().sort((p, q) => q.total - p.total || (p.burgerRank ?? 9) - (q.burgerRank ?? 9))[0] || cands.slice().sort((p, q) => q.calc - p.calc)[0];
     /* step 7, proved (U024, U230): before the move is played, every reply of his is calculated in full, quiet ones too
      * (a pin, a trap, a fork next move). A move that is clearly worse than the best one (0.8 pawn or more: a piece left
      * to be taken, a free piece not taken) is not played, whatever the rules of the room say. */
@@ -879,6 +891,7 @@
     if (pick.mate) reasons.push(pick.mateName ? `checkmate: ${pick.mateName.name} (${pick.mateName.lessons[0]})` : 'checkmate');
     if (pick.motifs && pick.motifs.length) reasons.push(pick.motifs.map(q => `${q.name} (${q.lessons[0]})`).join(', '));
     if (pick.kind !== 'safe') reasons.push(`${pick.kind}${pick.spices.length ? ' with spice: ' + pick.spices.join(', ') : ''}`);
+    if (course && BURGER && !pick.mate) { const d = BURGER.does(fen, pick.m.from + pick.m.to + (pick.m.promotion || '')).find(q => q.k !== 'quiet' && q.k !== 'push'); if (d) reasons.push(`Burger: ${d.t}`); }
     if (pick.gainRaw >= 100) reasons.push(`the calculation wins about ${(pick.gainRaw / 100).toFixed(1)}`);
     for (const r of pick.rules.filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 4)) reasons.push(`${r.why} (${r.id})`);
     for (const q of (pick.judg || []).filter(q => q.v > 0).sort((p, q) => q.v - p.v).slice(0, 2)) reasons.push(`judgement: ${q.why} (${q.id}, ${q.v > 0 ? '+' : ''}${q.v})`);
