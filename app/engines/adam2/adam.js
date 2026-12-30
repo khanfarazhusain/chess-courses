@@ -33,6 +33,8 @@
   // and the judgement terms, so no rule or judgement can pay for lost material.
   const GATE = 50;
   // M158/M189: how much better (centipawns) another move must be in the second look before it is played instead
+  /* Level 5 takes any better second look, without the hint bonus or the lazy-piece rule, and spends more of its time
+     there: 54.6% against the earlier settings in 480 fast games. Levels 2 to 4 gained nothing and keep the old ones. */
   const LOOK = 5;
   const LOOK_GATE = 40;                  // moves this close to the best get an exact value in the second look
   const TIE = 15;                        // M34: quiet moves this close to the played one are shown as about equal
@@ -41,7 +43,7 @@
    * of it for the second look: key moment, calm position, game with a clock. Against the older split (most time before
    * the rules) this scored about 75% at level 3, at the same time per move. Level 2 (the coach's first arrow) has a short
    * second look too: without it, it showed moves that the longer look then refused (195 games, 16 of 20 shown mistakes). */
-  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 600, check: 1000, look: [20000, 15000, 13000] } };
+  const COURSE_MS = { 2: { calc: 200, check: 400, look: [900, 900, 700] }, 3: { calc: 150, check: 400, look: [9000, 6500, 4000] }, 4: { calc: 300, check: 600, look: [12000, 8000, 6500] }, 5: { calc: 200, check: 333, look: [21066, 16066, 14066] } };
   /* M34, the quiet move when two calculate about equal (tools/quiet_study.js, 71,798 games of Adam against itself):
    * toward the centre, a piece nearer to his king; both castled kingside: a piece nearer to my king; castled on
    * opposite sides: a protected square. Each hint is worth this many centipawns, so it only ever breaks a tie. */
@@ -764,7 +766,7 @@
         const c = q.exact && cands.find(z => id(z) === q.uci);
         if (!c || c.check || c.m.captured || c.m.promotion || Math.abs(q.v) > 1000 || (a[c.x.f].t === 'k' && Math.abs(c.x.f - c.x.t) === 2)) continue;
         const hints = hintsOf(c); quiets.push({ uci: q.uci, san: c.m.san, v: q.v, hints: hints.filter(h => h[0] > 0).map(h => h[1]) });
-        q.v += HINT * hints.reduce((n, h) => n + h[0], 0);
+        q.v += (level >= 5 ? 0 : HINT) * hints.reduce((n, h) => n + h[0], 0);
       }
       const exact = W.moves.filter(q => q.exact), top = exact.slice().sort((p, q) => q.v - p.v)[0];
       const mine = exact.find(q => q.uci === id(pick));
@@ -775,7 +777,7 @@
       const sanOf = u => { const z = cands.find(y => id(y) === u); return z ? z.m.san : u; }, tell = q => ({ uci: q.uci, san: sanOf(q.uci), v: q.v });
       look = { first: { uci: id(pick), san: pick.m.san, v: mine ? mine.v : null }, moves: exact.slice().sort((p, q) => q.v - p.v).slice(0, 4).map(tell) };   // for the student
       const proved = W.depth == null || W.depth >= 6;
-      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + (pick === freeTaken ? 40 : LOOK))) {
+      if (c && c !== pick && (c.out !== 'unsafe' || proved) && (!mine || top.v >= mine.v + (pick === freeTaken ? 40 : level >= 5 ? 0 : LOOK))) {
         second = `second look (M158): ${c.m.san} is better than ${pick.m.san}`;
         pick = c; pick.rules = pick.rules || []; pick.judg = pick.judg || []; pick.out = null; pick.calc = top.v; pick.pv = top.pv;
       }
@@ -823,7 +825,7 @@
         lazy.moves = wake.map(c => c.m.from + c.m.to);
       }
     }
-    if (course && lazy && lookV && !pick.mate && !between && !(repC && pick === repC) && (pick.kind === 'safe' || pick.kind === 'threat')) {
+    if (course && level < 5 && lazy && lookV && !pick.mate && !between && !(repC && pick === repC) && (pick.kind === 'safe' || pick.kind === 'threat')) {
       const id = c => c.m.from + c.m.to + (c.m.promotion || '');
       if (wake.includes(pick)) lazyWhy = `it wakes up my least active piece, the ${lazy.piece} on ${lazy.square} (M189)`;
       else {
