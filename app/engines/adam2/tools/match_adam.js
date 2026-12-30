@@ -44,7 +44,7 @@ if (!isMainThread && OPP.is(workerData.dir)) {                      // another e
       let bad = false;
       while (!ch.game_over() && moves.length < 300) {
         const isA = (ch.turn() === 'w') === aWhite;
-        const r = await ask(eng[isA ? 0 : 1], { fen: ch.fen(), opts: { moves, fens: fens.slice(0, -1), level: lvl, method: process.env.METHOD || 'engine' } });
+        const r = await ask(eng[isA ? 0 : 1], { fen: ch.fen(), opts: { moves, fens: fens.slice(0, -1), level: isA && +process.env.LEVEL_A || lvl, method: process.env.METHOD || 'engine' } });
         if (isA) { tot.msA += r.ms; tot.nA++; } else { tot.msB += r.ms; tot.nB++; }
         const m = r.u && ch.move({ from: r.u.slice(0, 2), to: r.u.slice(2, 4), promotion: r.u[4] });
         if (!m) { bad = true; tot.illegal++; break; }
