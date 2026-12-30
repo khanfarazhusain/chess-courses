@@ -11,7 +11,7 @@
   const lane = () => (isF() ? S.eng : 'adam2') + 'coach';       // the worker the coach calculates in
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
-  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', hide: false };
+  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', hide: false, choose: false };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const syncLevel = () => { S.level = Engines[S.eng].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
@@ -47,10 +47,12 @@
   let shownAt = '';
   const here = () => (ctx ? ctx.key + '|' + ply + '|' + ctx.moves.length : '');
   const hidden = () => !!(S.hide && ctx && !ctx.over && shownAt !== here());
+  /* "Choose my move" stays on for the whole game: on each of my moves a tap only marks, until the coach's move is shown. */
+  const choosing = () => !!(S.choose && hidden() && myMove());
   function hideRow() {
     if (ctx.over || !myMove()) return '';
-    if (hidden()) return `<div class="cbtns chide"><button class="btn ghost" data-coach="try">${marking ? 'Tap your move on the board…' : '✋ Choose my move'}</button><button class="btn" data-coach="reveal">👁 Show coach's move</button></div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : ''}<button class="btn ghost chidebtn" data-coach="hide">Always show arrows</button>`;
-    return `${S.hide ? verifyHTML() : ''}<button class="btn ghost chidebtn" data-coach="hide">${S.hide ? 'Always show arrows' : '🙈 Hide arrows (choose my move first)'}</button>`;
+    if (hidden()) return `<div class="cbtns chide"><button class="btn ${S.choose ? '' : 'ghost'}" data-coach="try" aria-pressed="${!!S.choose}">✋ Choose my move${S.choose ? ': ON' : ''}</button><button class="btn" data-coach="reveal">👁 Show coach's move</button></div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : S.choose ? '<p class="cmine">Tap your move on the board (it is not played yet).</p>' : ''}<button class="btn ghost chidebtn" data-coach="hide">Always show arrows</button>`;
+    return `${S.hide ? verifyHTML() : ''}${S.hide && S.choose ? '<p class="cmine">Now play your move on the board.</p><button class="btn chidebtn" data-coach="try" aria-pressed="true">✋ Choose my move: ON</button>' : ''}<button class="btn ghost chidebtn" data-coach="hide">${S.hide ? 'Always show arrows' : '🙈 Hide arrows (choose my move first)'}</button>`;
   }
   /* after "Show coach's move": the player's own choice against the coach's */
   function verifyHTML() {
@@ -414,9 +416,9 @@
     }
     if (!ctx) return;
     if (a === 'calc') return showCalc();
-    if (a === 'hide') { S.hide = !S.hide; save(); shownAt = ''; marking = false; from = null; return render(); }
+    if (a === 'hide') { S.hide = !S.hide; if (!S.hide) S.choose = false; save(); shownAt = ''; marking = false; from = null; return render(); }
     if (a === 'reveal') { shownAt = here(); marking = false; from = null; return render(); }
-    if (a === 'try') { marking = !marking; from = null; picks = []; return render(); }
+    if (a === 'try') { S.choose = !S.choose; save(); marking = false; from = null; if (hidden()) picks = []; return render(); }
     if (a === 'off') { S.on = false; save(); reset(); redraw(); return; }
     if (a === 'speed') { S.speed = b.dataset.v; save(); step = 0; marking = false; }
     else if (a === 'step') { step++; marking = false; from = null; }
@@ -429,7 +431,7 @@
   /* while marking candidates, a tap on the board marks a move and never plays it */
   const boardSquare = e => { const s = e.target.closest && e.target.closest('.play .pboard [data-sq], .play .pboard [data-lsq]'); return s ? s.dataset.sq || s.dataset.lsq : null; };
   function intercept(e) {
-    if (!marking || !on()) return;
+    if (!(marking || choosing()) || !on()) return;
     const q = boardSquare(e); if (!q) return;
     e.stopPropagation(); e.preventDefault();
     if (e.type !== 'click') return;
@@ -437,7 +439,7 @@
     if (own && own.color === ctx.me) from = q;
     else if (from) {
       const m = c.move({ from, to: q, promotion: 'q' });
-      if (m) { const u = m.from + m.to + (m.promotion || ''); if (hidden()) { picks = [u]; marking = false; } else if (!picks.includes(u) && picks.length < 3) picks.push(u); }
+      if (m) { const u = m.from + m.to + (m.promotion || ''); if (hidden()) picks = [u]; else if (!picks.includes(u) && picks.length < 3) picks.push(u); }
       from = null;
     }
     render();
