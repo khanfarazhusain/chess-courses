@@ -62,7 +62,7 @@ module.exports = [
     ['Step 2: his best reply', ['For each candidate I find his best answer: check, capture, threat first. Then my move, his answer, and again.']],
     ['Step 3: until it is quiet', ['I follow checks and captures until nothing more can be taken. I finish one line before the next.', 'After each move I say it: this square is empty now, this piece stands there now.']],
     ['Step 4: one word', ['Winning, better, equal, worse or losing.']],
-    ['Step 5: the second look', ['Is there a better move, a quiet one too? Most of my time goes here. A rule only chooses between moves that calculate about equal.']],
+    ['Step 5: the second look', ['Found a good move? Do not play it yet: look for a better one. Is there a better move, a quiet one too? Most of my time goes here. A rule only chooses between moves that calculate about equal.']],
     ['Step 6: two quiet moves about equal?', ['Toward the centre, or a piece nearer to his king.']]],
     fit: p => isDeep(p, 3, 3) },
   { id: 'k6', part: 'calc', t: 'Four moves deep', want: 5, kind: 'calc', depth: 4, rank: 1, intro: [

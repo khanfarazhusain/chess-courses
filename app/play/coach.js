@@ -11,7 +11,7 @@
   const lane = () => (isF() ? S.eng : 'adam2') + 'coach';       // the worker the coach calculates in
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
-  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', hide: false, choose: false };
+  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', hide: false, choose: false, deep: true };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const syncLevel = () => { S.level = Engines[S.eng].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
@@ -39,7 +39,7 @@
   let busy = false;                                            // the coach's worker is calculating
   const memo = new Map();                                      // finished answers, so a position is never calculated twice
   function reset() {
-    token++; step = 0; data = null; picks = []; marking = false; from = null;
+    stopDeep(); token++; step = 0; data = null; picks = []; marking = false; from = null;
     if (busy) { busy = false; ['adam2', 'fhk'].forEach(id => Engines.stop(id + 'coach')); }     // the position has changed: drop the old calculation at once
   }
 
@@ -91,7 +91,8 @@
     const my = ++token, p = ply, fen = ctx.fens[p];
     if (new Chess(fen).game_over()) return;
     const id = [S.eng, S.level, S.method, S.opening, ...ctx.fens.slice(0, p + 1)].join('|');
-    if (memo.has(id)) { data = memo.get(id); return render(); }
+    stopDeep();
+    if (memo.has(id)) { data = memo.get(id); render(); return deeper(my, p, fen); }
     data = { wait: true };
     busy = true;
     const base = (level, method) => Object.assign({ lane: 'coach', level, method, opening: S.opening, all: true }, history(p));
@@ -122,7 +123,45 @@
       if (memo.size > 200) memo.delete(memo.keys().next().value);
     } catch (e) { if (my !== token) return; busy = false; data = { error: String((e && e.message) || e) }; }
     render();
+    deeper(my, p, fen);
   }
+  /* ---------- keep thinking ---------- */
+  /* After the answer a second worker (the helper) looks at the same position again and again, each round with twice the
+     time of the one before (up to 32 times, then on at that length) until a move is played. Every new best move gets its
+     own arrow and explanation; the earlier ones stay. */
+  let deepRun = 0;                                            // the round now running; 0 = the helper is idle
+  function stopDeep() { if (deepRun) { deepRun = 0; Engines.stop('adam2deep'); } }
+  const canDeep = () => S.deep && S.eng === 'adam2' && S.method === 'course' && S.level >= 2 && on() && ctx && !ctx.over && allowed(ctx) && !!document.querySelector('.play .pbwrap');
+  const altOf = (r, sec) => ({ uci: r.bestmove, san: r.san, sec, cp: r.score && r.score.cp, why: (r.reasons || []).slice(0, 3) });
+  async function deeper(my, p, fen) {
+    const d = data;
+    if (deepRun || !d || !d.r || d.quick || !canDeep()) return;
+    if (!d.alts) { d.alts = [altOf(d.r, 0)]; d.now = d.r.bestmove; d.spent = 0; }
+    const run = deepRun = my;
+    render();
+    while (run === deepRun && my === token && data === d && canDeep()) {
+      const k = d.k = Math.min(32, (d.k || 1) * 2), t = Date.now();
+      let r = null;
+      try { r = await Engines.bestMove('adam2', fen, Object.assign({ lane: 'deep', level: S.level, method: S.method, opening: S.opening, all: true, deep: k }, history(p))); }
+      catch (e) { break; }
+      if (run !== deepRun || my !== token || data !== d || !r || !r.bestmove) break;
+      d.spent += (Date.now() - t) / 1000; d.rounds = (d.rounds || 0) + 1;
+      if (!d.alts.some(a => a.uci === r.bestmove)) d.alts.push(altOf(r, Math.round(d.spent)));
+      d.now = r.bestmove; render();
+      if (Date.now() - t < 300) break;                        // nothing left to search (book move, only move, mate)
+    }
+    if (run === deepRun) { deepRun = 0; render(); }
+  }
+  setInterval(() => { if (deepRun && !canDeep()) { stopDeep(); render(); } }, 2000);   // left the board or turned off
+  function altsHTML() {
+    if (ctx.over || !myMove() || hidden() || S.eng !== 'adam2' || S.method !== 'course' || !data || !data.r || data.quick) return '';
+    const l = data.alts || [], many = l.length > 1, now = l.findIndex(a => a.uci === data.now) + 1;
+    const word = cp => (cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing');
+    const status = !S.deep ? '' : deepRun ? `🔁 Still thinking… ${data.rounds ? `${data.rounds} deeper look${data.rounds > 1 ? 's' : ''}, ${Math.round(data.spent)} s` : ''}` : '';
+    return `${status ? `<p class="cmine">${status}</p>` : ''}${many ? `<p class="cmine">Now it prefers <b>${now}. ${esc(l[now - 1].san)}</b>. All its moves:</p>${l.map((a, i) => `<details class="ccourse" data-calt="${i}" ${openAlt.has(data.r.bestmove + i) ? 'open' : ''}><summary>${i + 1}. ${esc(a.san)} <small>${i ? `after ${a.sec} s more` : 'first answer'} · ${word(a.cp)}</small></summary><ul>${a.why.map(x => `<li>${text(x)}</li>`).join('')}</ul></details>`).join('')}` : ''}<button class="btn ghost chidebtn" data-coach="deep" aria-pressed="${!!S.deep}">🔁 Keep thinking: ${S.deep ? 'ON' : 'OFF'}</button>`;
+  }
+  const openAlt = new Set();
+  document.addEventListener('toggle', e => { const i = e.target.dataset && e.target.dataset.calt; if (i != null && data && data.r) openAlt[e.target.open ? 'add' : 'delete'](data.r.bestmove + i); }, true);
   /* Safety net: on your move the arrows must be on the board. If anything removed or lost them, put them back. */
   let tries = 0, triedAt = '';
   setInterval(() => {
@@ -304,7 +343,7 @@
       ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>` + (isF() ? '' : openingHTML()) : ''}`;
     const broke = can && !isF() ? brokeRules() : [], you = can && isF() && judged() ? FHKView.verdict(sanAt(verdict.p, ctx.moves[verdict.p]), judged()) : '';
     const why = can && myMove() && !hidden() ? body() : '';
-    return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>${hideRow()}` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
+    return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>${hideRow()}${altsHTML()}` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
       ${can ? verdictHTML() : ''}
       ${window.Coach.controls ? window.Coach.controls() : ''}
       ${you ? drop('you', `🆚 Your move and ${COACHES[S.eng]}’s move`, you) : ''}
@@ -351,13 +390,14 @@
     const fl = !!ctx.flip, past = ctx.over && ply >= 0;
     const xy = q => { const f = q.charCodeAt(0) - 97, rk = +q[1] - 1; return fl ? [7 - f, rk] : [f, 7 - rk]; };
     const ar = [], sq = [];
-    const add = (u, k) => ar.push([u.slice(0, 2), u.slice(2, 4), k]);
+    const add = (u, k, n) => ar.push([u.slice(0, 2), u.slice(2, 4), k, n]);
     const shown = !hidden() && data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
     picks.forEach(u => add(u, 'pick'));   // first, so the coach's arrow is drawn on top of mine
     // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, only until the final move (black) is there
     if (shown && (ctx.source !== 'lichess-other' || ctx.over)) {   // never against a person while the game runs
       if (data.quick && data.first) add(data.first, 'quick');
-      if (!data.quick && data.r.bestmove) add(data.r.bestmove, 'final');
+      if (!data.quick && data.alts && data.alts.length > 1 && !ctx.over) data.alts.forEach((a, i) => add(a.uci, 'final', i + 1));
+      else if (!data.quick && data.r.bestmove) add(data.r.bestmove, 'final');
     }
     try {
     if (shown && speed() === 'quick') {
@@ -374,10 +414,10 @@
     let g = '';
     sq.forEach(([q, k]) => { const [x, y] = xy(q); g += `<rect class="cs-${esc(k)}" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; });
     if (from) { const [x, y] = xy(from); g += `<rect class="cs-from" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; }
-    ar.forEach(([a, b, k]) => {
+    ar.forEach(([a, b, k, n]) => {
       const [x1, y1] = xy(a).map(v => v + 0.5), [x2, y2] = xy(b).map(v => v + 0.5), d = Math.hypot(x2 - x1, y2 - y1) || 1;
       const ex = x2 - (x2 - x1) / d * 0.34, ey = y2 - (y2 - y1) / d * 0.34;
-      g += `<g class="ca-${k}"><line x1="${x1}" y1="${y1}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" marker-end="url(#cah-${k})"/></g>`;
+      g += `<g class="ca-${k}"><line x1="${x1}" y1="${y1}" x2="${ex.toFixed(2)}" y2="${ey.toFixed(2)}" marker-end="url(#cah-${k})"/>${n ? `<circle cx="${x2}" cy="${y2}" r=".2" fill="#000" stroke="#fff" stroke-width=".04"/><text x="${x2}" y="${y2}" fill="#fff" font-size=".28" font-weight="800" text-anchor="middle" dominant-baseline="central">${n}</text>` : ''}</g>`;
     });
     const defs = `<defs>${['his', 'warn', 'mine', 'pick', 'quick', 'final'].map(k => `<marker id="cah-${k}" class="ca-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>`;
     let pieces = '';
@@ -416,6 +456,7 @@
     }
     if (!ctx) return;
     if (a === 'calc') return showCalc();
+    if (a === 'deep') { S.deep = !S.deep; save(); if (!S.deep) stopDeep(); else if (data && data.r && ply >= 0) deeper(token, ply, ctx.fens[ply]); return render(); }
     if (a === 'hide') { S.hide = !S.hide; if (!S.hide) S.choose = false; save(); shownAt = ''; marking = false; from = null; return render(); }
     if (a === 'reveal') { shownAt = here(); marking = false; from = null; return render(); }
     if (a === 'try') { S.choose = !S.choose; save(); marking = false; from = null; if (hidden()) picks = []; return render(); }

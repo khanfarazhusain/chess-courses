@@ -383,7 +383,10 @@
     // two methods: the engine's deep search (default), or the course's own method exactly as the guide teaches it
     // (checks, captures, threats and one safe move; all his answers; my forcing moves only; to a quiet position)
     const course = opts.method === 'course';
-    const split = course ? COURSE_MS[level] || (level > 5 ? COURSE_MS[5] : null) : null, calcMs = split ? split.calc : lv.ms;
+    let split = course ? COURSE_MS[level] || (level > 5 ? COURSE_MS[5] : null) : null;
+    // opts.deep: the coach goes on thinking after its answer, with 2, 4, 8 ... times the check and second look
+    if (split && opts.deep > 1) split = { calc: split.calc, check: split.check * opts.deep, look: split.look.map(x => x * opts.deep) };
+    const calcMs = split ? split.calc : lv.ms;
     const SA = course
       ? SEARCH.analyseCourse(fen, { timeMs: Math.round(calcMs * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci), quiet: quietKeys.map(c => c.m.from + c.m.to + (c.m.promotion || '')) })
       : SEARCH.analyse(fen, { timeMs: Math.round(lv.ms * (extra ? 1.4 : 1)), maxDepth: lv.maxDepth, minDepth: lv.minDepth, gate: opts.exactGate || GATE, history: histFens });

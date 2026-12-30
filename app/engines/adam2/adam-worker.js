@@ -21,6 +21,6 @@ self.onmessage = e => {
       : d.type === 'value' ? AdamSearch.analyse(d.fen, { timeMs: d.ms || 250 }).value
       : Adam.think(d.fen, d.opts || {});
     self.postMessage({ id: d.id, ok: true, r });
-    if (d.type === 'think' && d.opts && d.opts.method === 'course' && r.bestmove) ponder(d.fen, r.bestmove);
+    if (d.type === 'think' && d.opts && d.opts.method === 'course' && !d.opts.deep && r.bestmove) ponder(d.fen, r.bestmove);
   } catch (err) { self.postMessage({ id: d.id, ok: false, error: String((err && err.message) || err) }); }
 };
