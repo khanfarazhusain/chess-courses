@@ -18,10 +18,11 @@
 #cmarks svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #cmarks .cpast{position:absolute;inset:0;margin:0}
 #cmarks line{stroke:currentColor;stroke-width:.14;opacity:.85}
-#cmarks .ca-quick line{stroke-width:.26}      /* yellow is wider, so it stays visible under a green arrow for the same move */
+#cmarks .ca-quick line{stroke-width:.26}      /* yellow is wider, so it stays visible under a black arrow for the same move */
 #cmarks .ca-mine line{stroke-dasharray:.16 .14}
 #cmarks marker path{fill:currentColor}
-.ca-his{color:#2D6CDF}.ca-warn{color:#E5483A}.ca-mine{color:#5B8F78}.ca-pick{color:#E0A800}.ca-quick{color:#F2C200}.ca-final{color:color-mix(in srgb,#1E9E5A var(--dk),#fff)}
+.ca-his{color:#2D6CDF}.ca-warn{color:#E5483A}.ca-mine{color:#5B8F78}.ca-pick{color:#E0A800}.ca-quick{color:#F2C200}.ca-final{color:#000}
+#cmarks .ca-pick line{stroke-width:.3}      /* my move is wider and drawn first: the same move shows as a black arrow with a yellow edge */
 #cmarks rect{fill:rgba(229,72,58,.25);stroke:#E5483A;stroke-width:.06}
 #cmarks rect.cs-target{fill:rgba(42,157,92,.2);stroke:#2A9D5C}
 #cmarks rect.cs-from{fill:rgba(240,190,0,.3);stroke:#E0A800}
@@ -97,3 +98,8 @@ details.crow{display:block}.crow summary{display:flex;gap:7px;align-items:flex-s
 .cpick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin:0 0 8px}
 .cpick select{flex:1;max-width:220px;min-height:32px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,var(--base));color:inherit;font:inherit;padding:2px 8px}
 .stripeng{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+
+.chide .btn{flex:1;width:auto}
+.cmine{margin:6px 0 0;font-size:13.5px}
+.clink{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12.5px;padding:6px 0 0;cursor:pointer}
+.coach .chidebtn{width:100%;margin-top:8px}

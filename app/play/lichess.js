@@ -327,7 +327,7 @@
         : `${offer ? '<button class="btn main" data-l="drawyes">Accept draw</button><button class="btn ghost" data-l="drawno">Decline</button>' : ''}<button class="btn ghost" data-l="${game.pos.moves.length < 2 ? 'abort">Abort' : 'resign">🏳 Resign'}</button>${offer || game.pos.moves.length < 2 ? '' : '<button class="btn ghost" data-l="drawyes">Offer draw</button>'}`}</div>
       ${over() && !coachOn() && window.Coach ? Coach.switchHTML() : ''}
       </div>
-      ${coachOn() ? Coach.html() : ''}
+      ${coachOn() ? Coach.html() : window.Coach && !over() ? Coach.onButton() : ''}
       ${stripOn() ? `<section class="card">${EvalStrip.switchHTML()}</section>` : ''}
       <details class="card pfold" data-lfold ${movesOpen ? 'open' : ''}><summary>📝 Moves</summary><div class="pfbody"><div class="pmoves">${game.pos.sans.map((x, i) => (i % 2 ? '' : `<span class="mn">${i / 2 + 1}.</span>`) + `<span class="mv">${esc(x)}</span>`).join('') || '<span class="muted">No moves yet.</span>'}</div></div></details>
     </div>`;

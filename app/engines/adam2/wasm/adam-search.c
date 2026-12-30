@@ -393,9 +393,19 @@ static int evalWhite(void) {
   return v;
 }
 static int evaluate(void) {
+#ifdef TRACE
   initEval();
   int v = evalWhite();
   return stm ? -v : v;
+#else
+  static u64 seen_[1 << 16];                       /* a position counted before is not counted again */
+  u32 slot = h1_ & 0xffff; u64 e = seen_[slot];
+  if ((u32)(e >> 32) == h2_ && e) return (int)(u32)e - 100000;
+  initEval();
+  int v = evalWhite(); v = stm ? -v : v;
+  seen_[slot] = ((u64)h2_ << 32) | (u32)(v + 100000);
+  return v;
+#endif
 }
 /* nearer to the fifty-move draw, an advantage is worth less */
 static int fade(int v) { return v * (220 - imin(half_, 100)) / 220; }

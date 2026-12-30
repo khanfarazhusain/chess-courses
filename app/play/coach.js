@@ -11,7 +11,7 @@
   const lane = () => (isF() ? S.eng : 'adam2') + 'coach';       // the worker the coach calculates in
   const METHODS = { course: 'Course', engine: 'Strong' };      // how the coach calculates its own suggestion
   const LIVE_SOURCES = ['engine', 'lichess-ai', 'free', 'lichess-other'];
-  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '' };
+  let S = { on: false, speed: null, level: 3, eng: 'adam2', method: 'course', opening: '', hide: false, choose: false };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* first run */ }
   const syncLevel = () => { S.level = Engines[S.eng].level(); };  // chosen in the coach box or in Puzzle Lab, 5 unless changed
   if (!COACHES[S.eng]) S.eng = 'adam2';
@@ -43,6 +43,27 @@
     if (busy) { busy = false; ['adam2', 'fhk'].forEach(id => Engines.stop(id + 'coach')); }     // the position has changed: drop the old calculation at once
   }
 
+  /* Hide arrows: the coach's move stays secret until "Show coach's move", so the player can choose his own move first. */
+  let shownAt = '';
+  const here = () => (ctx ? ctx.key + '|' + ply + '|' + ctx.moves.length : '');
+  const hidden = () => !!(S.hide && ctx && !ctx.over && shownAt !== here());
+  /* "Choose my move" stays on for the whole game: on each of my moves a tap only marks, until the coach's move is shown. */
+  const choosing = () => !!(S.choose && hidden() && myMove());
+  function hideRow() {
+    if (ctx.over || !myMove()) return '';
+    if (hidden()) return `<div class="cbtns chide"><button class="btn ${S.choose ? '' : 'ghost'}" data-coach="try" aria-pressed="${!!S.choose}">✋ Choose my move${S.choose ? ': ON' : ''}</button>${S.choose ? '' : `<button class="btn" data-coach="reveal">👁 Show coach's move</button>`}</div>${picks.length ? `<p class="cmine">Your choice: <b>${picks.map(u => esc(sanAt(ply, u))).join(', ')}</b> (not played yet)</p>` : S.choose ? '<p class="cmine">Tap your move on the board (it is not played yet). The coach\'s move then shows.</p>' : ''}<button class="btn ghost chidebtn" data-coach="hide">Always show arrows</button>`;
+    return `${S.hide ? verifyHTML() : ''}${S.hide && S.choose ? '<p class="cmine">Now play your move on the board.</p><button class="btn chidebtn" data-coach="try" aria-pressed="true">✋ Choose my move: ON</button>' : ''}<button class="btn ghost chidebtn" data-coach="hide">${S.hide ? 'Always show arrows' : '🙈 Hide arrows (choose my move first)'}</button>`;
+  }
+  /* after "Show coach's move": the player's own choice against the coach's */
+  function verifyHTML() {
+    if (!picks.length || !data || !data.r || data.quick) return '';
+    const best = data.r.bestmove, list = data.r.candidates || [], top = list.find(c => c.uci === best);
+    return picks.map(u => {
+      const c = list.find(q => q.uci === u), d = c && top && c.calc > -90000 ? (top.calc - c.calc) / 100 : null;
+      return `<p class="cmine">Your <b>${esc(sanAt(ply, u))}</b>: ${u === best ? '✅ the same as the coach' : d == null ? 'the coach did not calculate this move' : d <= 0.3 ? 'about as good as the coach' : `about ${d.toFixed(1)} pawns weaker than ${esc(data.r.san)}`}</p>`;
+    }).join('');
+  }
+
   /* ---------- the engine, always behind allowed() ---------- */
   const history = p => ({ moves: ctx.moves.slice(0, p), fens: ctx.fens.slice(0, p) });
   /* Fast answer: a quick look is shown first, the full calculation replaces it. (Only where allowed() gives help.) */
@@ -55,7 +76,7 @@
     } catch (e) { if (my === token) Engines.stop(lane()); throw e; }
     finally { clearTimeout(t); }
   }
-  /* The coach's move must always arrive (yellow and green arrows): the chosen setting first, then simpler and simpler ones. */
+  /* The coach's move must always arrive (yellow and black arrows): the chosen setting first, then simpler and simpler ones. */
   async function sure(my, fen, tries) {
     let err;
     for (const [o, ms] of tries) {
@@ -80,7 +101,7 @@
       quick = await sure(my, fen, [[base(Math.min(isF() ? 3 : 2, S.level), S.method), 20000], [base(1, 'engine'), 20000], [{ lane: 'coach', level: 1, method: 'engine', all: true }, 20000]]);
       if (my !== token || !allowed(ctx)) return;
       data = { r: quick, reply: speed() === 'quick' ? undefined : null, quick: true, first: quick.bestmove }; render();
-      // then green: if the chosen setting fails, a simpler one answers
+      // then black: if the chosen setting fails, a simpler one answers
       const r = await sure(my, fen, [[base(S.level, S.method), 90000], [base(Math.min(3, S.level), 'engine'), 45000], [base(1, 'engine'), 20000]]).catch(() => quick);
       if (my !== token || !allowed(ctx)) return;
       const changed = quick.bestmove !== r.bestmove ? quick.san : null, first = quick.bestmove;
@@ -264,6 +285,7 @@
   function moveHTML() {
     if (!myMove()) return '';
     if (!data || data.wait) return '<p class="cmove muted">🧑‍🏫 Coach is thinking…</p>';
+    if (hidden() && !data.error) return '<p class="cmove">🧑‍🏫 Choose your move, then check it.</p>';
     if (data.error) return `<p class="perr">The coach could not think: ${esc(data.error)}</p>`;
     const r = data.r, cp = r.score.cp;
     const word = r.reasons.some(x => /^your chosen opening/.test(x)) ? 'opening move' : cp >= 250 ? 'winning' : cp >= 60 ? 'better' : cp > -60 ? 'equal' : cp > -250 ? 'worse' : 'losing';
@@ -281,13 +303,13 @@
     const settings = `<div class="cspeed">${[['full', 'Full'], ['quick', 'Quick']].map(([k, t]) => `<button class="${sp === k ? 'on' : ''}" data-coach="speed" data-v="${k}">${t}</button>`).join('')}${ctx.force ? '' : '<button data-coach="off" aria-label="Turn the coach off">Coach off</button>'}</div>
       ${can ? `<div class="cml">${engSeg()}${S.eng === 'adam2' ? methodSeg() : ''}${levelSeg()}</div>` + (isF() ? '' : openingHTML()) : ''}`;
     const broke = can && !isF() ? brokeRules() : [], you = can && isF() && judged() ? FHKView.verdict(sanAt(verdict.p, ctx.moves[verdict.p]), judged()) : '';
-    const why = can && myMove() ? body() : '';
-    return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
+    const why = can && myMove() && !hidden() ? body() : '';
+    return `${can ? navRow() + `<div class="chd">${moveHTML()}${verdictChip()}</div>${hideRow()}` : '<p class="coff">Coach is off while you play a person or a bot (fair play). It explains every move after the game.</p>'}
       ${can ? verdictHTML() : ''}
       ${window.Coach.controls ? window.Coach.controls() : ''}
       ${you ? drop('you', `🆚 Your move and ${COACHES[S.eng]}’s move`, you) : ''}
       ${why || broke.length ? drop('why', '📖 Explanation', (broke.length ? `<h4 class="ch4 no">Your move broke</h4>${broke.map(ruleHTML).join('')}` : '') + why) : ''}
-      ${can && myMove() && window.BurgerScan ? drop('burger', '🍔 Burger: count, targets, move', open.burger ? burgerHTML() : '') : ''}
+      ${can && myMove() && !hidden() && window.BurgerScan ? drop('burger', '🍔 Burger: count, targets, move', open.burger ? burgerHTML() : '') : ''}
       ${drop('set', '⚙ Coach settings', settings)}`;
   }
   document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.cdrop; if (k) { const was = open[k]; open[k] = e.target.open; if (k === 'burger' && open[k] && !was) render(); } }, true);
@@ -330,8 +352,9 @@
     const xy = q => { const f = q.charCodeAt(0) - 97, rk = +q[1] - 1; return fl ? [7 - f, rk] : [f, 7 - rk]; };
     const ar = [], sq = [];
     const add = (u, k) => ar.push([u.slice(0, 2), u.slice(2, 4), k]);
-    const shown = data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
-    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, only until the final move (green) is there
+    const shown = !hidden() && data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
+    picks.forEach(u => add(u, 'pick'));   // first, so the coach's arrow is drawn on top of mine
+    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, only until the final move (black) is there
     if (shown && (ctx.source !== 'lichess-other' || ctx.over)) {   // never against a person while the game runs
       if (data.quick && data.first) add(data.first, 'quick');
       if (!data.quick && data.r.bestmove) add(data.r.bestmove, 'final');
@@ -348,7 +371,6 @@
     }
     } catch (e) { console.warn('coach marks', e); }
     if (shown && data.r.coach && data.r.coach.threat && data.r.coach.threat.real) add(data.r.coach.threat.uci, 'warn');   // what he does if I do nothing
-    picks.forEach(u => add(u, 'pick'));
     let g = '';
     sq.forEach(([q, k]) => { const [x, y] = xy(q); g += `<rect class="cs-${esc(k)}" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; });
     if (from) { const [x, y] = xy(from); g += `<rect class="cs-from" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; }
@@ -385,6 +407,7 @@
       if (on() && allowed(ctx) && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me)) think();
       return render();
     }
+    if (a === 'on') { S.on = true; save(); reset(); ctx = null; redraw(); return; }
     if (a === 'level') {                                       // how deep the coach analyses
       Engines[S.eng].setLevel(+b.dataset.v); reset();
       if (!ctx) return redraw();
@@ -393,6 +416,9 @@
     }
     if (!ctx) return;
     if (a === 'calc') return showCalc();
+    if (a === 'hide') { S.hide = !S.hide; if (!S.hide) S.choose = false; save(); shownAt = ''; marking = false; from = null; return render(); }
+    if (a === 'reveal') { shownAt = here(); marking = false; from = null; return render(); }
+    if (a === 'try') { S.choose = !S.choose; save(); marking = false; from = null; if (hidden()) picks = []; return render(); }
     if (a === 'off') { S.on = false; save(); reset(); redraw(); return; }
     if (a === 'speed') { S.speed = b.dataset.v; save(); step = 0; marking = false; }
     else if (a === 'step') { step++; marking = false; from = null; }
@@ -405,7 +431,7 @@
   /* while marking candidates, a tap on the board marks a move and never plays it */
   const boardSquare = e => { const s = e.target.closest && e.target.closest('.play .pboard [data-sq], .play .pboard [data-lsq]'); return s ? s.dataset.sq || s.dataset.lsq : null; };
   function intercept(e) {
-    if (!marking || !on()) return;
+    if (!(marking || choosing()) || !on()) return;
     const q = boardSquare(e); if (!q) return;
     e.stopPropagation(); e.preventDefault();
     if (e.type !== 'click') return;
@@ -413,7 +439,7 @@
     if (own && own.color === ctx.me) from = q;
     else if (from) {
       const m = c.move({ from, to: q, promotion: 'q' });
-      if (m) { const u = m.from + m.to + (m.promotion || ''); if (!picks.includes(u) && picks.length < 3) picks.push(u); }
+      if (m) { const u = m.from + m.to + (m.promotion || ''); if (hidden()) { picks = [u]; shownAt = here(); } else if (!picks.includes(u) && picks.length < 3) picks.push(u); }
       from = null;
     }
     render();
@@ -434,6 +460,7 @@
 
   window.Coach = {
     update, html, paint, switchHTML, controls: null, allowed,
+    onButton: () => '<button class="btn ghost conbtn" data-coach="on">🧑‍🏫 Turn coach on</button>',
     release(prefix) { if (ctx && ctx.key.startsWith(prefix)) update(null); },
     get on() { return S.on; }, set on(v) { S.on = !!v; save(); reset(); ctx = null; },
     state: () => ({ ply, step, source: ctx && ctx.source, thought: !!(data && data.r), verdict: !!(verdict && verdict.t), picks: picks.slice() }),
