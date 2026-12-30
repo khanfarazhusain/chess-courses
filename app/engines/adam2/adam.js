@@ -384,8 +384,8 @@
     // (checks, captures, threats and one safe move; all his answers; my forcing moves only; to a quiet position)
     const course = opts.method === 'course';
     let split = course ? COURSE_MS[level] || (level > 5 ? COURSE_MS[5] : null) : null;
-    // opts.deep: the coach goes on thinking after its answer, with 2, 4, 8 ... times the check and second look
-    if (split && opts.deep > 1) split = { calc: split.calc, check: split.check * opts.deep, look: split.look.map(x => x * opts.deep) };
+    // opts.deep: times the check and second look: below 1 for the coach's quick first answer, above 1 while it goes on thinking
+    if (split && opts.deep && opts.deep !== 1) split = { calc: split.calc, check: split.check * opts.deep, look: split.look.map(x => x * opts.deep) };
     const calcMs = split ? split.calc : lv.ms;
     const SA = course
       ? SEARCH.analyseCourse(fen, { timeMs: Math.round(calcMs * (extra ? 1.4 : 1)), maxMine: lv.mine, history: histFens, prefer: MOT.bookMoves(fen).map(q => q.uci), quiet: quietKeys.map(c => c.m.from + c.m.to + (c.m.promotion || '')) })
