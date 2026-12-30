@@ -24,7 +24,7 @@ jobs:
         with: { node-version: 22 }
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          export SHARD=${{ matrix.shard }}
+          export SHARD=${{ matrix.shard }} TSCALE=0.5   # both sides half time: a quick, fair comparison
           for L in 4 5; do
             METHOD=course OUT=course$L.json node app/engines/adam2/tools/match_adam.js app/engines/adam2 app/engines/adam2base 2 $L 2 2>/dev/null
             gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="course$L ${{ matrix.shard }}" -f description="$(node -p "const r=require('./course$L.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
