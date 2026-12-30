@@ -152,6 +152,7 @@
      and one safe move, the best after all his answers. The rest is not calculated (out). */
   const GROUPS = [['check', 'Checks', 'Can I give a check?', 'All of them go on the list. He must answer a check, so I must know what happens.'], ['capture', 'Captures', 'What can I take?', 'All of them go on the list, also the ones that look bad. A sacrifice looks bad at first.'],
     ['threat', 'Threats', 'If I could move twice, what would I win?', 'A quiet move that lets me win something or give mate next. It counts only if my threat is bigger than what he threatens now.'], ['key', 'Strong quiet moves', 'Does a safe quiet move hit two targets, or leave his king one square or none?', 'At most three of them go on the list.'],
+    ['burger', 'Burger moves', 'Does a safe quiet move hit a target, pin, take a guard away, open a line or save my piece?', 'Burger Technique: at most four of them go on the list.'],
     ['safe', 'One safe move', 'Nothing by force? Which quiet move leaves me best after all his answers?', 'Only the best one goes on the list. It is there if the forcing moves fail.'], ['out', 'Not on the list', 'What do I leave out?', 'All other quiet moves. I do not spend time on them.']];
   const isOn = c => !(c.c != null && c.c <= -97000 && c.pv.length < 2);   // Adam marks a move that he never calculated this way
   const listed = new WeakMap();
@@ -171,6 +172,9 @@
       const hits = safe ? K.attacksFrom(b, t).filter(z => b[z] && b[z].c === him && b[z].t !== 'k' && target(b, z)).map(sq) : [], b1 = box(b);
       const key = hits.length > 1 ? 'two' : safe && b1 < box0 && b1 <= 1 ? 'box' : '';
       if (key && c) return Object.assign(x, { k: 'key', key, hits, sq: hits.map(z => [z, 'target']), why: key === 'two' ? `it hits two targets: ${list(hits.map(z => `${NAME[b[K.sqIdx(z)].t]} ${z}`))}` : `his king had ${box0} free square${box0 === 1 ? '' : 's'}, now ${b1 || 'none'}` });
+      // Burger Technique (burger/scan.js): the same quiet moves Adam puts on the list in course mode
+      const bg = c && safe && window.BurgerScan && window.BurgerScan.does(p.f, u).find(q => ['fork', 'double', 'trap', 'threat', 'save', 'guard', 'pin', 'open', 'hit'].includes(q.k));
+      if (bg) return Object.assign(x, { k: 'burger', sq: bg.sq.map(z => [z, 'target']), why: bg.t.replace(/\.$/, '') });
       if (c) return Object.assign(x, u === p.b && p.look && p.look.changed ? { k: 'safe', why: 'Adam found it in his second look at all moves' } : { k: 'safe', one: 1, why: 'the best quiet move after all his answers' });
       return Object.assign(x, { k: 'out', lose: lose.gain >= loss0 + 100 ? sq(lose.sq) : '', small: win.gain > cap0 + 50 && loss0, why: lose.gain >= loss0 + 100 ? `he can win the ${NAME[b[lose.sq].t]} on ${sq(lose.sq)}` : win.gain > cap0 + 50 ? `it attacks the ${NAME[b[win.sq].t]} on ${sq(win.sq)}, but ${loss0 >= win.gain - 50 ? 'his own threat is as big or bigger' : 'it is slower than the moves on my list'}` : 'no check, no capture, no threat, and another quiet move is better' });
     });
@@ -180,7 +184,7 @@
   const GROUP = { check: 'A check', capture: 'A capture', threat: 'A threat', safe: 'Only a quiet move' };
   /* the questions of the lessons about the list; ask: group | threat | key | safe | cut */
   function listScenes(p, ask) {
-    const L = candList(p), side = p.f.split(' ')[1], base = { s: 0, step: '', top: 'My list of moves', fen: p.f, side }, ar = (x, k) => [x.from, x.to, k || (x.k === 'key' || x.k === 'out' ? 'safe' : x.k)], mk = o => Object.assign(o, base);
+    const L = candList(p), side = p.f.split(' ')[1], base = { s: 0, step: '', top: 'My list of moves', fen: p.f, side }, ar = (x, k) => [x.from, x.to, k || (x.k === 'key' || x.k === 'burger' || x.k === 'out' ? 'safe' : x.k)], mk = o => Object.assign(o, base);
     const pickOne = (id, t, right, wrong, w, x) => { const o = shuffle([right, ...wrong], p.f + id); return mk(Object.assign({ id, k: 'pick', t, o, a: o.indexOf(right), w }, x)); };
     if (ask === 'group') {                                      // one move from each group, the arrow has no colour of the group yet
       return shuffle(['threat', 'capture', 'check', 'out'].map(k => shuffle(L.group(k).filter(x => k !== 'out' || !/attacks/.test(x.why)), p.f)[0]).filter(Boolean), p.f + 'g').slice(0, 3).map(x => pickOne('grp-' + x.u, `What kind of move is ${x.s}? The first group that fits counts.`.replace(/[+#]/g, ''), x.k === 'out' ? GROUP.safe : GROUP[x.k], Object.keys(GROUP).filter(k => k !== (x.k === 'out' ? 'safe' : x.k)).map(k => GROUP[k]),
@@ -439,7 +443,7 @@
   function stepQs(p) {
     const K = C(), g = game(p.f), me = g.turn(), him = other(me), a = K.fromChess(g), end = p.ph === 'endgame', L = candList(p), read = reading(p), row = id => read.find(x => x.id === id);
     const is = (q, c) => g.get(q) && g.get(q).color === c, on = q => `${NAME[g.get(q).type]} ${q}`, nm = l => list(l.map(on)), hits = (q, c) => K.attackers(a, K.sqIdx(q), c).map(K.sqName), kq = c => K.sqName(K.kingSq(a, c));
-    const mark = (l, k) => l.map(q => [q, k]), arrows = k => L.group(k).map(x => [x.from, x.to, k === 'key' ? 'safe' : k]), names = k => list(L.group(k).slice(0, 6).map(x => x.s)) + (L.group(k).length > 6 ? ` and ${L.group(k).length - 6} more` : ''), Q = (q, a, ids, sq = [], ar = []) => ({ q, a, ids, sq, ar });
+    const mark = (l, k) => l.map(q => [q, k]), arrows = k => L.group(k).map(x => [x.from, x.to, k === 'key' || k === 'burger' ? 'safe' : k]), names = k => list(L.group(k).slice(0, 6).map(x => x.s)) + (L.group(k).length > 6 ? ` and ${L.group(k).length - 6} more` : ''), Q = (q, a, ids, sq = [], ar = []) => ({ q, a, ids, sq, ar });
     const G1 = [], S1 = [], A1 = [], I1 = [], M1 = [], l = p.last, back = l ? [[l[0], l[1], 'his']] : [];
     /* what he can do */
     if (g.in_check()) G1.push(Q('Am I in check?', `Yes. I have ${g.moves().length} legal move${g.moves().length === 1 ? '' : 's'}: take the checking piece, block the line, or move the king.`, ['check'], [[kq(me), 'danger']], hits(kq(me), him).map(q => [q, kq(me), 'his'])));
@@ -464,6 +468,7 @@
     S1.push(Q('Which captures do I have?', L.group('capture').length ? `${names('capture')}.` : 'None.', ['find-capture', 'nocapture', 'noforce'], [], arrows('capture')));
     S1.push(Q('Which quiet moves make a threat?', L.group('threat').length ? L.group('threat').slice(0, 4).map(x => `${x.s}: ${x.why}.`).join('\n') : 'None that is bigger than his own threat.', ['find-threat'], [], arrows('threat')));
     S1.push(Q('Does a quiet move hit two targets or shut in his king?', L.group('key').length ? L.group('key').slice(0, 3).map(x => `${x.s}: ${x.why}.`).join('\n') : 'No.', [], L.group('key').flatMap(x => x.sq), arrows('key')));
+    S1.push(Q('Which quiet moves pass the Burger test?', L.group('burger').length ? L.group('burger').slice(0, 4).map(x => `${x.s}: ${x.why}.`).join('\n') : 'None.', [], L.group('burger').flatMap(x => x.sq), arrows('burger')));
     { const x = L.group('safe').find(y => y.one); S1.push(Q('Which one safe move goes on my list?', x ? `${x.s}: ${x.why}.` : 'None is needed: the other moves are enough.', ['safe-one'], [], x ? [[x.from, x.to, 'safe']] : [])); }
     /* the kind of position */
     const RQ = { pieces: ['Who has more, and which pieces are left?', ['count']], phase: ['Which phase is it?', ['phase']], kings: [end ? 'Which king is nearer to the centre?' : 'Which king is safer?', ['kings']], centre: ['Is the centre open or closed?', ['centre', 'centre-plan']], pawns: ['Which pawns are weak, which are passed?', ['weak', 'passers', 'nopass']], files: ['Which files are open for a rook?', ['files']], active: ['Which of my pieces works, which does not?', []], sum: ['What does the position ask of me?', []] };
