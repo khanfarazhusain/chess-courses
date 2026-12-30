@@ -1,0 +1,29 @@
+name: adam-tune
+on:
+  push:
+    paths: ['.github/adam-tune.txt']
+permissions:
+  contents: write
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: nproc; free -g; df -h /tmp
+      - run: MAX_POS=15000000 EPOCHS=40 bash adam5-tuning/output/run_tuning.sh
+      - if: always()
+        run: cat /tmp/adam_tune_work/train.log || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tuned-weights
+          path: |
+            adam5-tuning/output/eval-weights.h
+            adam5-tuning/output/REPORT.md
+      - name: keep the result on the branch
+        run: |
+          test -s adam5-tuning/output/eval-weights.h
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add adam5-tuning/output/eval-weights.h adam5-tuning/output/REPORT.md
+          git commit -m "Adam 5.0 tuning: new weights and report"
+          for i in 1 2 3 4 5; do git pull --no-rebase --no-edit && git push && break; sleep 10; done
