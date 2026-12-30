@@ -15,7 +15,7 @@ permissions:
 jobs:
   match:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -28,12 +28,36 @@ jobs:
         run: |
           read LOOP LEVEL GAMES SCALE OPP < .github/adam-loop.txt
           if [ "$OPP" = adam2 ]; then O=app/engines/adam2; else O=$OPP; fi
-          post() { gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="loop $LOOP ${{ matrix.shard }}" -f description="$(node -p "const r=require('./r.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null || true; }
-          ( while sleep 60; do [ -f r.json ] && post; done ) &
           # below 0.9 it is a quick screening: both engines get the same smaller share of their time
           if awk "BEGIN{exit !($SCALE < 0.9)}"; then export TSCALE=$SCALE; fi
-          ADAM5_JUDGE=course ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }} OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/adam5 $O $GAMES $LEVEL 2 2>/dev/null
-          post
+          export ADAM5_JUDGE=course ADAM5_SCALE=$SCALE SHARD=${{ matrix.shard }}
+          post() { gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="$1 $LOOP ${{ matrix.shard }}" -f description="$(node -p "const r=require('./$2').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null || true; }
+          # match <name> <games on this machine> <opponent's level> <opponent's method>; Adam 5.0 always plays at its level $LEVEL
+          match() {
+            ( while sleep 60; do [ -f $1.json ] && post $1 $1.json; done ) & W=$!
+            METHOD=$4 LEVEL_A=$LEVEL OUT=$1.json node app/engines/adam2/tools/match_adam.js app/engines/adam5 $O $2 $3 2 2>/dev/null
+            kill $W; post $1 $1.json
+          }
+          match loop $GAMES $LEVEL engine
+          # 20 games each against Adam 2.0's course method, one per machine
+          if [ "$OPP" = adam2 ]; then match course4 1 4 course; match course5 1 5 course; fi
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'loop-${{ matrix.shard }}', path: r.json }
+        with: { name: 'loop-${{ matrix.shard }}', path: '*.json' }
+  # the games themselves go into the branch, so that the lost ones can be studied move by move
+  keep:
+    needs: match
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'loop-*', path: /tmp/logs }
+      - run: |
+          read LOOP REST < .github/adam-loop.txt
+          mkdir -p adam-logs
+          node -e 'const fs=require("fs"),out={};for(const d of fs.readdirSync("/tmp/logs"))for(const f of fs.readdirSync("/tmp/logs/"+d)){const k=f.replace(".json",""),j=JSON.parse(fs.readFileSync("/tmp/logs/"+d+"/"+f));(out[k]=out[k]||[]).push(...j.log.map(({calc,...g})=>g))}fs.writeFileSync(process.argv[1],JSON.stringify(out))' adam-logs/loop-$LOOP.json
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add adam-logs && git commit -m "Adam loop $LOOP: the games" && git pull --rebase && git push
