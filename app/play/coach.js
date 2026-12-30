@@ -76,7 +76,7 @@
     } catch (e) { if (my === token) Engines.stop(lane()); throw e; }
     finally { clearTimeout(t); }
   }
-  /* The coach's move must always arrive (yellow and green arrows): the chosen setting first, then simpler and simpler ones. */
+  /* The coach's move must always arrive (yellow and black arrows): the chosen setting first, then simpler and simpler ones. */
   async function sure(my, fen, tries) {
     let err;
     for (const [o, ms] of tries) {
@@ -101,7 +101,7 @@
       quick = await sure(my, fen, [[base(Math.min(isF() ? 3 : 2, S.level), S.method), 20000], [base(1, 'engine'), 20000], [{ lane: 'coach', level: 1, method: 'engine', all: true }, 20000]]);
       if (my !== token || !allowed(ctx)) return;
       data = { r: quick, reply: speed() === 'quick' ? undefined : null, quick: true, first: quick.bestmove }; render();
-      // then green: if the chosen setting fails, a simpler one answers
+      // then black: if the chosen setting fails, a simpler one answers
       const r = await sure(my, fen, [[base(S.level, S.method), 90000], [base(Math.min(3, S.level), 'engine'), 45000], [base(1, 'engine'), 20000]]).catch(() => quick);
       if (my !== token || !allowed(ctx)) return;
       const changed = quick.bestmove !== r.bestmove ? quick.san : null, first = quick.bestmove;
@@ -353,7 +353,8 @@
     const ar = [], sq = [];
     const add = (u, k) => ar.push([u.slice(0, 2), u.slice(2, 4), k]);
     const shown = !hidden() && data && data.r && ply >= 0 && (ctx.over || turnAt(ply) === ctx.me);
-    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, only until the final move (green) is there
+    picks.forEach(u => add(u, 'pick'));   // first, so the coach's arrow is drawn on top of mine
+    // the coach's move is always on the board, in Full and in Quick and at every level: yellow = quick look, only until the final move (black) is there
     if (shown && (ctx.source !== 'lichess-other' || ctx.over)) {   // never against a person while the game runs
       if (data.quick && data.first) add(data.first, 'quick');
       if (!data.quick && data.r.bestmove) add(data.r.bestmove, 'final');
@@ -370,7 +371,6 @@
     }
     } catch (e) { console.warn('coach marks', e); }
     if (shown && data.r.coach && data.r.coach.threat && data.r.coach.threat.real) add(data.r.coach.threat.uci, 'warn');   // what he does if I do nothing
-    picks.forEach(u => add(u, 'pick'));
     let g = '';
     sq.forEach(([q, k]) => { const [x, y] = xy(q); g += `<rect class="cs-${esc(k)}" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; });
     if (from) { const [x, y] = xy(from); g += `<rect class="cs-from" x="${x + 0.05}" y="${y + 0.05}" width=".9" height=".9"/>`; }
