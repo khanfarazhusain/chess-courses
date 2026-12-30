@@ -1,1 +1,1 @@
-15 5 4 0.95 adam2
+16 5 12 0.08 app/engines/adam5base
