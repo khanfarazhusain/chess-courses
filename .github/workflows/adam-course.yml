@@ -1,5 +1,5 @@
-name: Adam course new vs old
-# Adam 2.0 course method, new against old (app/engines/adam2base), levels 4 and 5, 40 games each on 20 machines.
+name: Adam course parts
+# Each change alone against the old Adam 2.0 course method, level 5, 40 games per change, fast screening.
 on:
   push:
     branches: ['claude/project-thread-jtst6m']
@@ -13,22 +13,18 @@ permissions:
 jobs:
   match:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        v: [time, burger, cache, follow, stop]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          export SHARD=${{ matrix.shard }} TSCALE=0.2   # screening: both sides a fifth of the time, for a result in minutes
-          for L in 4 5; do
-            METHOD=course OUT=course$L.json node app/engines/adam2/tools/match_adam.js app/engines/adam2 app/engines/adam2base 2 $L 2 2>/dev/null
-            gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="course$L ${{ matrix.shard }}" -f description="$(node -p "const r=require('./course$L.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
-          done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'course-${{ matrix.shard }}', path: 'course*.json' }
+          export SHARD=${{ matrix.shard }} TSCALE=0.2
+          METHOD=course OUT=r.json node app/engines/adam2/tools/match_adam.js app/engines/var_${{ matrix.v }} app/engines/adam2base 10 5 2 2>/dev/null
+          gh api repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA -f state=success -f context="${{ matrix.v }} ${{ matrix.shard }}" -f description="$(node -p "const r=require('./r.json').res;[r.games,r.wins,r.draws,r.losses,r.msA,r.msB,r.illegal].join(' ')")" >/dev/null
