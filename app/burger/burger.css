@@ -104,3 +104,7 @@ html:not(.burgerlab) main>.stack.acr.acrun.bufit>.acgrid,html:not(.burgerlab) ma
 .dturn i.w { background: #fff; }
 .dturn i.b { background: #111; border-color: #111; }
 .dside { margin: 0 0 6px; }
+/* in the lab the help opens as its own window on top of the board; tap its title to close */
+.burgerlab details.bwords[open] { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 20px)); max-height: calc(100vh - 68px); overflow-y: auto; z-index: 1000; background: #fff; color: #111; margin: 0; box-shadow: 0 12px 48px rgba(0, 0, 0, .45); }
+.burgerlab details.bwords[open] > summary { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; }
+.burgerlab details.bwords[open] > summary::after { content: '✕ Close'; margin-left: auto; font-weight: 700; }
