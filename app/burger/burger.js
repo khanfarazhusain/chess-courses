@@ -76,7 +76,29 @@
     const L = order(S.scan(fen).his.filter(x => x.f === f && (strong(x) || x.k !== 'equal'))), items = L.slice(0, 6).map(x => ({ t: x.t, sq: [[x.sq, 'hit'], ...(x.more || []).filter(q => q !== x.sq).map(q => [q, 'line'])], ar: x.ar, key: key && (x.sq === key || (x.more || []).includes(key)) }));
     return { h: `${FINGERS[f][1]} ${FINGERS[f][0]}: ${FINGERS[f][3]}`, fen, items, sq: items.map(x => x.sq[0]), ar: f === 0 ? [] : items.flatMap(x => x.ar), t: [items.length ? 'Tap a line to see only that one on the board.' : 'Nothing here. Go to the next finger.'] };
   }
-  const targetFrames = (fen, key) => FINGERS.map((x, f) => fingerFrame(fen, f, key));
+  /* every target on the board, once each: how many were found and which one is fixed for the move */
+  function foundList(fen) {
+    const seen = {};
+    for (const x of order(S.scan(fen).his.filter(y => strong(y) || y.k !== 'equal'))) if (!seen[x.sq]) seen[x.sq] = x;
+    return Object.values(seen);
+  }
+  function fixedName(p) {
+    if (p.quiet) return p.quiet.name;
+    const k = S.key(p), b = S.read(p.fen), o = b[ix(k.sq)];
+    if (k.k === 'mate') return `his king on ${k.sq}`;
+    if (k.k === 'queen') return `the square ${k.sq}, where a pawn becomes a queen`;
+    if (k.k === 'square' || !o) return `the square ${k.sq}`;
+    return `the ${NAME[o.t]} on ${k.sq}`;
+  }
+  function foundFrame(fen, p) {
+    const L = foundList(fen), k = p && !p.quiet ? S.key(p) : null, isKey = x => !!k && (x.sq === k.sq || (x.more || []).includes(k.sq));
+    const items = L.map(x => ({ t: `${FINGERS[x.f][1]} ${x.t}`, sq: [[x.sq, 'hit']], ar: x.ar, key: isKey(x) }));
+    const sq = items.map(x => x.sq[0]); if (k && !L.some(isKey)) sq.push([k.sq, 'line']);
+    const t = [L.length ? `<b>Total targets found: ${L.length}.</b> Tap a line to see only that one.` : '<b>Total targets found: 0.</b> Nothing is weak yet.'];
+    if (p) t.push(`<b>🎯 Target fixed: ${fixedName(p)}.</b>${k && !L.some(isKey) ? ' It does not look weak yet: the moves make it a target.' : ''}`);
+    return { h: `Targets found: ${L.length}`, fen, items, sq, t };
+  }
+  const targetFrames = (fen, key, p) => [...FINGERS.map((x, f) => fingerFrame(fen, f, key)), foundFrame(fen, p)];
   function ownFrame(fen) {
     const L = order(S.scan(fen).own.filter(x => (x.f === 0 && (!x.pawn || x.k !== 'equal')) || x.f === 3 || x.k === 'pin' || x.k === 'shield')).slice(0, 6), items = L.map(x => ({ t: x.t, sq: [[x.sq, 'own']], ar: x.ar }));
     return { h: 'Now look from his side: which of your pieces are targets for him?', fen, flip: true, items, sq: items.map(x => x.sq[0]), t: [items.length ? 'Imagine you are in his chair. These are your weak points.' : 'You have no weak point. You can look for your own chance without worry.'] };
@@ -112,8 +134,8 @@
   function ruleFrame(p) { const q = byId[p.pats[0]]; if (!q) return null; return { h: `📒 Remember: ${q.name}`, fen: p.fen, last: '', ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [`<b>Sign:</b> ${q.see}`, `<b>Rule:</b> ${q.rule}`, `<b>Ask yourself:</b> ${q.ask}`, `<b>Common mistake:</b> ${q.trap}`], card: 1 }; }
   function keyFrame(p) { if (p.quiet) return { h: p.quiet.name, fen: p.fen, sq: p.quiet.sq, ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [p.quiet.t, p.quiet.plan, `The move is <b>${e(san(p.fen, p.line[0]))}</b>.`] }; const k = S.key(p), q = byId[p.pats[0]], D = S.does(p.fen, p.line[0], p.line[1]); return { h: 'Step 3: the move that attacks the target', fen: p.fen, sq: [[k.sq, 'hit']], ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [keyText(p, k), ...(q ? [`Finger: ${FINGERS[q.f][1]} ${FINGERS[q.f][0]}. Pattern: <b>${q.name}</b>. ${q.rule}`] : []), `So the move is <b>${e(san(p.fen, p.line[0]))}</b>. ${D[0] ? D[0].t : ''}`] }; }
   /* the whole burger on one position */
-  const fullFrames = p => [...matFrames(p.fen), ...targetFrames(p.fen, S.key(p).sq), ownFrame(p.fen), keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
-  const reviewFrames = p => [keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
+  const fullFrames = p => [...matFrames(p.fen), ...targetFrames(p.fen, S.key(p).sq, p), ownFrame(p.fen), keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
+  const reviewFrames = p => [foundFrame(p.fen, p), keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
 
   /* ---------- the layout ---------- */
   /* Board, its buttons right under it, then the words. All of it fits the window: only the words scroll, and only when they are long (burger.css, .bufit). */
@@ -267,7 +289,7 @@
     const fine = new Set([...L.flatMap(t => [t.sq]), ...(k ? [k.sq] : []), b.findIndex(p => p && p.t === 'k' && p.c === (own ? scan.me : scan.he))].map(q => (typeof q === 'number' ? SQ(q) : q)));
     const miss = must.filter(q => !T.tap.includes(q)), extra = T.tap.filter(q => !fine.has(q)), nm = q => `${NAME[(b[ix(q)] || { t: 'p' }).t]} ${q}`;
     const note = `${must.length ? `${must.length - miss.length} of ${pl(must.length, 'target')} found.` : 'There was no unprotected piece.'}${miss.length ? ` You missed: <b>${list(miss.map(nm))}</b>.` : ''}${extra.length ? ` Not a target: ${list(extra.map(nm))}, well guarded.` : ''}`;
-    mark(!miss.length && !extra.length, note, own ? [ownFrame(T.fen)] : x.loose ? [fingerFrame(T.fen, 0)] : targetFrames(T.fen, k && k.sq), own ? 'Own weak pieces' : 'Loose');
+    mark(!miss.length && !extra.length, note, own ? [ownFrame(T.fen)] : x.loose ? [fingerFrame(T.fen, 0)] : targetFrames(T.fen, k && k.sq, x.p), own ? 'Own weak pieces' : 'Loose');
   }
   function judgeMove(u) {
     const p = T.x.p; if (p.book) return judgeBook(u); const L = at(p, T.ply), best = Math.max(...L.map(y => y.v)), y = L.find(z => z.u === u) || L.find(z => z.u.slice(0, 4) === u.slice(0, 4)), f0 = T.c.fen(), name = san(f0, u), right = p.line[T.ply]; T.sel = '';
@@ -294,7 +316,7 @@
   function solved(t) {
     const p = T.x.p, ok = !T.wrong && !T.gave, q = byId[p.pats[0]]; seen(p.id); T.c = after(p.fen, p.line);
     const ks = S.key(p), note = `${t} ${ok ? '' : `<b>The missed target:</b> ${keyText(p, ks)} Add it to your repertoire: ${q ? q.name : p.quiet ? p.quiet.name : 'the first unprotected piece'}.`}`;
-    mark(ok, note, reviewFrames(p), q ? FINGERS[q.f][0] : p.quiet ? p.quiet.name : 'Loose');
+    mark(ok, `${note} <br><b>Targets found: ${foundList(p.fen).length}. 🎯 Target fixed: ${fixedName(p)}.</b>`, reviewFrames(p), q ? FINGERS[q.f][0] : p.quiet ? p.quiet.name : 'Loose');
     if (!ok && R.again && q && !T.x.again) R.again(p, R);
   }
   function answerOpt(v) { const c = choice(T.x), o = c.opts[v]; mark(!!o[1], o[1] ? c.note || '' : `The answer: <b>${c.opts.filter(y => y[1]).map(y => y[0]).join(' or ')}</b>. ${c.note || ''}`, c.frames ? c.frames() : null, c.kind); }
