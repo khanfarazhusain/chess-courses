@@ -103,7 +103,7 @@
     return { m: best, v, n: L.length };
   }
   /* quiet moves that set up a new win: a mate next move, or taking something bigger or undefended */
-  function threats(fen) {
+  function threats(fen, max) {
     const c = at(fen), now = new Set(c.moves({ verbose: true }).filter(m => m.captured).map(m => m.to)), out = [];
     for (const m of c.moves({ verbose: true })) {
       if (m.captured || /[+#]/.test(m.san)) continue;
@@ -113,10 +113,10 @@
       const e = at(after_), safe = !e.moves({ verbose: true }).some(y => y.to === m.to && (VAL[y.piece] < VAL[m.piece] || !(() => { e.move(y); const r = e.moves({ verbose: true }).some(z => z.to === m.to); e.undo(); return r; })()));
       if (safe && (mate || wins.length)) out.push({ m, w: mate ? 100 : VAL[wins[0].captured], say: mate ? `It threatens mate with ${mate.san}.` : `It threatens to take the ${NAME[wins[0].captured]} on ${wins[0].to}.` });
     }
-    return out.sort((a, b) => b.w - a.w).slice(0, 6);
+    return out.sort((a, b) => b.w - a.w).slice(0, max || 6);
   }
-  function lineFrame(p, m, label, note) {
-    return { line: 1, h: `${label}: ${esc(m.san)}`, make() {
+  function lineFrame(p, m, label, note, kind) {
+    return { line: kind, h: `${label}: ${esc(m.san)}`, make() {
       const me = p.me, c = at(p.fen), start = VALUE(c, me), u = m.from + m.to; mv(c, u + (m.promotion || ''));
       const sol = p.line[0] === u + (p.line[0][4] ? m.promotion || '' : ''), seq = [{ fen: p.fen, ar: [[m.from, m.to, 'move']] }], t = [`<b>1. You try ${esc(m.san)}.</b>${note ? ' ' + note : ''}`];
       if (c.in_checkmate()) { seq.push({ fen: c.fen(), last: u }); t.push('✅ It is <b>mate</b>.'); return { t, seq }; }
@@ -131,9 +131,16 @@
       return { t, seq };
     } };
   }
+  const INK = { check: '#d62828', capture: '#1a8f3c', threat: '#f08c00' };
+  /* all of one kind first, on one picture, then each of them played out */
   function lines(p) {
-    const F = forcing(p.fen), T = threats(p.fen), big = (a, b) => (VAL[b.captured] || 0) - (VAL[a.captured] || 0), checks = F.checks.slice(0, 8), caps = F.caps.filter(x => !/[+#]/.test(x.san)).sort(big).slice(0, 8);
-    return [...checks.map((m, i) => lineFrame(p, m, `Check ${i + 1} of ${checks.length}`)), ...caps.map((m, i) => lineFrame(p, m, `Capture ${i + 1} of ${caps.length}`)), ...T.map((x, i) => lineFrame(p, x.m, `Threat ${i + 1} of ${T.length}`, x.say))];
+    const F = forcing(p.fen), big = (a, b) => (VAL[b.captured] || 0) - (VAL[a.captured] || 0), T = threats(p.fen);
+    const group = (kind, many, colour, L, note) => {
+      const shown = L.slice(0, 8);
+      return [{ h: `${many}: ${L.length}`, fen: p.fen, sq: [], ar: L.map(x => [x.from, x.to, INK[kind]]), t: [L.length ? `<b>${L.map(x => esc(x.san)).join(', ')}</b> (${colour} arrows).` : `There is no ${kind} in this position.`, kind === 'check' ? 'A check moves first: he must answer it.' : kind === 'capture' ? 'For each capture ask: can he take back?' : 'A threat is a quiet move that wants mate or wins a piece next move.'] },
+        ...shown.map((x, i) => lineFrame(p, x, `${kind[0].toUpperCase() + kind.slice(1)} ${i + 1} of ${shown.length}`, note && note[i], kind))];
+    };
+    return [...group('check', 'Checks', 'red', F.checks), ...group('capture', 'Captures', 'green', F.caps.slice().sort(big)), ...group('threat', 'Threats', 'orange', T.map(x => x.m), T.map(x => x.say))];
   }
 
   /* the steps of the method before the calculation */
@@ -144,7 +151,7 @@
       const [tw, tsq] = targetWords(p), d = mat(f, me);
       return [
         frame(`Guard: what did ${esc(p.lastSan)} do?`, [`His last move was <b>${esc(p.lastSan)}</b>.`, ...(at(f).in_check() ? ['<b>You are in check.</b> Answer it first.'] : []), ...lastSays.slice(0, 2).map(Bu.hisWords), mine.length ? `Your pieces to watch: ${mine.map(x => x.sq).join(', ')}.` : 'None of your pieces is loose now.'], { ar: lastAr, sq: mine.map(x => [x.sq, 'own']) }),
-        frame('Strike: targets, checks, captures', [his.length ? `His weak spots: ${his.slice(0, 4).map(x => x.sq).join(', ')} (red).` : 'None of his pieces is loose.', `Your checks: <b>${short(F.checks)}</b>.`, `Your captures: <b>${short(F.caps)}</b>.`], { sq: his.slice(0, 6).map(x => [x.sq, 'hit']), ar: arrows(F.checks, 'move') }),
+        frame('Strike: his weak pieces', [his.length ? `His weak spots: ${his.slice(0, 4).map(x => x.sq).join(', ')} (red).` : 'None of his pieces is loose.', 'Next, one kind at a time: your <b>checks</b>, then your <b>captures</b>, then your <b>threats</b>.'], { sq: his.slice(0, 6).map(x => [x.sq, 'hit']) }),
         frame('Read: the position', [`Material: ${matWords(d)}.`, d < 0 ? 'You are behind, so you need something strong: mate, a big gain or a draw.' : d > 0 ? 'You are ahead: the safe winning line is good enough.' : 'Equal material: one target decides.']),
         ...aim(p),
       ].reduce((L, x, i) => L.concat(x, i === 1 ? lines(p) : []), []);
@@ -176,6 +183,93 @@
     return { h: 'Move: the whole line', fen, ar: [], sq: [], t: [`<b>${line.map(esc).join(' &nbsp;')}</b>`, c.in_checkmate() ? 'It ends in <b>mate</b>.' : d1 > d0 ? `You win material: ${d1 - d0} point${d1 - d0 > 1 ? 's' : ''}.` : 'The position at the end is good for you.', LEVELS[p.lv].reply ? 'The second move is his best reply.' : `Say it before you move: “${esc(line[0])}, because of ${esc(targetWords(p)[0])}.”`, `🧠 ${LEVELS[p.lv].mem}`] };
   }
   const walk = (p, m) => [...before(p, m), ...p.line.map((u, i) => ply(p, i)), end(p, m)];
+
+  /* ---------- make me solve it: the player does every step ---------- */
+  const uniq = L => L.filter((m, i) => L.findIndex(x => x.from === m.from && x.to === m.to) === i);
+  function quiz(p, m) {
+    const M = METHODS[m], F = forcing(p.fen), sc = S.scan(p.fen), me = p.me, out = [];
+    const checks = uniq(F.checks), caps = uniq(F.caps), thr = uniq(threats(p.fen, 40).map(x => x.m)), [tw] = targetWords(p), d = mat(p.fen, me);
+    const step = i => out.push({ type: 'mcq', step: i, q: 'Which step comes now, and what do you do in it?', opts: shuffle([i, ...shuffle(M.about.map((x, j) => j).filter(j => j !== i)).slice(0, 2)]).map(j => [M.about[j], j === i]), why: M.about[i] });
+    const tap = (i, q, sq, why) => out.push({ type: 'tap', step: i, q, sq: [...new Set(sq)], why });
+    const moves = (i, kind, L) => out.push({ type: 'moves', step: i, kind, L, q: `Play every <b>${kind}</b> you have on the board, one by one.` });
+    const three = i => { moves(i, 'check', checks); moves(i, 'capture', caps); moves(i, 'threat', thr); };
+    const target = i => {
+      const other = ['his king', ...sc.his.map(x => `the ${NAME[at(p.fen).get(x.sq).type]} on ${x.sq}`), ...shuffle(S.read(p.fen).map((x, j) => (x && x.c !== me && x.t !== 'k' ? `the ${NAME[x.t]} on ${S.sq(j)}` : '')).filter(Boolean))].filter((x, j, L) => x !== tw && L.indexOf(x) === j).slice(0, 2);
+      out.push({ type: 'mcq', step: i, q: 'Which target do you fix?', opts: shuffle([[tw, 1], ...other.map(x => [x, 0])]).map(([t, ok]) => [esc(t), !!ok]), why: `The target is <b>${esc(tw)}</b>. Go down the four rungs: his king, his weak pieces, your far pawn, a square.` });
+    };
+    const own = sc.own.filter(x => x.f === 0 && !x.pawn).map(x => x.sq), his = sc.his.filter(x => !x.pawn).map(x => x.sq);
+    if (m === 'adam') {
+      step(0); tap(0, `His last move was <b>${esc(p.lastSan)}</b>. Tap every piece of <b>yours</b> (not a pawn) that is loose. If none, just press Check.`, own, 'A piece is loose when he can win it.');
+      step(1); tap(1, 'Tap every weak piece of <b>his</b> (not a pawn). If none, just press Check.', his, 'Weak: no defender, more attackers than defenders, or worth more than your attacker.'); three(1);
+      step(2); out.push({ type: 'mcq', step: 2, q: 'Read the material. What is true?', opts: [['You are ahead', d > 0], ['It is equal', d === 0], ['You are behind', d < 0]], why: `Here ${matWords(d)}.` });
+      step(3); target(3);
+      step(4);
+    } else {
+      step(0); tap(0, `His last move was <b>${esc(p.lastSan)}</b>. What does he want? Tap every piece of <b>yours</b> (not a pawn) that is in danger. If none, just press Check.`, own, 'Pretend you pass and ask what he would take.');
+      step(1); tap(1, 'Tactics: tap every weak piece of <b>his</b> (not a pawn). If none, just press Check.', his, 'Weak: no defender, more attackers than defenders, or worth more than your attacker.'); three(1);
+      step(2); tap(2, 'Tap every <b>passed pawn</b> on the board, yours and his. If none, just press Check.', [...passed(p.fen, me), ...passed(p.fen, opp(me))], 'Passed: no enemy pawn can stop it on its file or the files beside it.');
+      step(3); target(3);
+      step(4);
+    }
+    out.push({ type: 'list', step: 4, checks, caps, thr });
+    out.push({ type: 'calc', step: 4 });
+    step(5);
+    out.push({ type: 'final', step: 5 });
+    return out;
+  }
+  function quizView(s, p, M) {
+    const q = s.stages[s.q], flip = p.me === 'b', again = () => G('qnext', '', 'Continue ›', 'main');
+    let o = { n: serial, ar: [], sq: [] }, fen = p.fen, body = '', h = '';
+    if (q.type === 'mcq') { h = q.q; body = `<div class="cqopts">${q.opts.map((x, i) => G('qpick', i, x[0], s.picked === undefined ? 'ghost' : x[1] ? 'main' : 'ghost', s.picked !== undefined)).join('')}</div>${s.picked !== undefined ? `<div class="tnav">${again()}</div>` : ''}`; o.last = p.last; }
+    else if (q.type === 'tap') { h = q.q; o.live = !s.over; o.sq = s.over ? q.sq.map(x => [x, 'ok']) : s.marks.map(x => [x, 'line']); o.last = p.last; body = `<div class="tnav">${s.over ? again() : G('qcheck', '', 'Check', 'main')}</div>`; }
+    else if (q.type === 'moves') {
+      h = q.q; const found = q.L.filter((x, i) => s.found.includes(i)), left = q.L.length - found.length;
+      o.live = !s.over && !s.flash; o.sel = s.sel; o.ar = found.map(x => [x.from, x.to, INK[q.kind]]);
+      if (s.flash) { const c = at(p.fen); c.move({ from: s.flash.from, to: s.flash.to, promotion: 'q' }); fen = c.fen(); o.last = s.flash.from + s.flash.to; o.slide = true; o.ar = []; }
+      body = `<p><b>Found: ${found.length} of ${s.over ? q.L.length : '?'}</b>${found.length ? ` · ${found.map(x => esc(x.san)).join(', ')}` : ''}</p>${s.over && left ? `<p>Missed: <b>${q.L.filter((x, i) => !s.found.includes(i)).map(x => esc(x.san)).join(', ')}</b></p>` : ''}<div class="tnav">${s.over ? again() : `${G('qnone', '', found.length ? 'That is all' : 'There is none', 'main')}${G('qshow', '', 'Show the rest')}`}</div>`;
+      if (s.over) o.ar = q.L.map(x => [x.from, x.to, INK[q.kind]]);
+    } else if (q.type === 'list') {
+      h = 'Your candidate list'; const row = (n, L) => `<p><b>${n} (${L.length}):</b> ${L.length ? L.map(x => esc(x.san)).join(', ') : 'none'}</p>`;
+      o.ar = [...q.checks.map(x => [x.from, x.to, INK.check]), ...q.caps.map(x => [x.from, x.to, INK.capture]), ...q.thr.map(x => [x.from, x.to, INK.threat])];
+      const quietMove = !uniq([...q.checks, ...q.caps, ...q.thr]).some(x => p.line[0].startsWith(x.from + x.to));
+      body = `${row('Checks', q.checks)}${row('Captures', q.caps)}${row('Threats', q.thr)}${quietMove ? '<p><b>Careful:</b> here the best move is not in these three lists. Add the quiet moves that work against your target.</p>' : ''}<p>Calculate them in this order: checks first, then captures, then threats.</p><div class="tnav">${again()}</div>`;
+    } else if (q.type === 'calc') {
+      h = 'Calculate on the calculation board'; body = `<p>Play <b>every half-move yourself</b>: your move, then <b>his best reply</b>, then yours, until the end. A weak move for either side is not accepted.</p><p>${p.line.length} half-move${p.line.length > 1 ? 's' : ''} to find.</p><div class="tnav">${s.over ? again() : G('qcm', '', '🧮 Open the calculation board', 'main')}</div>${s.over ? `<p>Your line: <b>${sans(p.fen, p.line).map(esc).join(' ')}</b></p>` : ''}`;
+    } else {
+      o.sel = s.sel; o.live = !s.over;
+      if (s.over) { const c = at(p.fen); mv(c, p.line[0]); fen = c.fen(); o.last = p.line[0].slice(0, 4); o.slide = true; } else o.last = p.last;
+      h = s.over ? 'Task complete.' : 'Your final answer: play your move on the board.';
+      body = s.over ? `<p>The line: <b>${sans(p.fen, p.line).map(esc).join(' ')}</b></p><p>${s.wrong ? `${s.wrong} mistake${s.wrong > 1 ? 's' : ''} on the way.` : 'No mistake. Very good.'}</p><div class="tnav">${G('watch', '', '🎬 Watch step by step')}${G('more', '', 'Next puzzle ›', 'main')}</div>` : '';
+    }
+    return { board: Bu.board(at(fen), flip, o), panel: `${turnLine(p, fen)}<section class="card acpanel"><div class="actop"><span>${M.steps[q.step]} · step ${q.step + 1} of ${M.steps.length}</span><span>${s.q + 1} / ${s.stages.length}</span></div><h3>${h}</h3>${s.msg ? `<div class="tmsg ${s.good ? 'good' : 'bad'}" role="status">${s.msg}</div>` : ''}${body}</section>` };
+  }
+  const say = (good, msg) => { const s = R.s; s.good = good; s.msg = msg; if (!good) s.wrong++; };
+  function qnext() { const s = R.s; if (s.q < s.stages.length - 1) s.q++; Object.assign(s, { msg: '', sel: '', marks: [], found: [], over: false, picked: undefined, flash: null }); serial++; draw(); }
+  function openCalc() {
+    const s = R.s, p = s.p;
+    if (window.Calc) Calc.train(p.fen, p.me === 'b', p.line, () => { if (R.s !== s || s.stages[s.q].type !== 'calc') return; s.over = true; say(true, 'The whole line is right.'); serial++; draw(); });
+  }
+  function quizClick(q, sq) {
+    const s = R.s, p = s.p;
+    if (s.over || s.flash) return;
+    if (q.type === 'tap') { s.marks = s.marks.includes(sq) ? s.marks.filter(x => x !== sq) : [...s.marks, sq]; return draw(); }
+    if (q.type !== 'moves' && q.type !== 'final') return;
+    const c = at(p.fen), pc = c.get(sq);
+    if (pc && pc.color === c.turn()) { s.sel = s.sel === sq ? '' : sq; return draw(); }
+    const m = s.sel && c.moves({ verbose: true }).find(x => x.from === s.sel && x.to === sq); if (!m) return;
+    s.sel = '';
+    if (q.type === 'final') {
+      mv(c, m.from + m.to + (m.promotion ? p.line[0][4] || 'q' : ''));
+      if (p.line[0].startsWith(m.from + m.to) || (p.line.length === 1 && c.in_checkmate())) { s.over = true; say(true, `<b>${esc(m.san)}</b> is right.`); s.tries = s.wrong; solved(true); }
+      else say(false, `<b>${esc(m.san)}</b> is not it. Look at your line again.`);
+      serial++; return draw();
+    }
+    const i = q.L.findIndex(x => x.from === m.from && x.to === m.to);
+    if (i < 0) say(false, `<b>${esc(m.san)}</b> is not a ${q.kind}.`);
+    else if (s.found.includes(i)) { s.good = true; s.msg = `You already found <b>${esc(m.san)}</b>.`; }
+    else { s.found.push(i); say(true, `<b>${esc(m.san)}</b>: yes, a ${q.kind}.`); s.flash = m; serial++; const k = s.q; clearTimeout(timer); timer = setTimeout(() => { if (R.s !== s || s.q !== k) return; s.flash = null; if (s.found.length === q.L.length) { s.over = true; s.msg = `All ${q.L.length} found.`; } serial++; draw(); }, 1100); }
+    draw();
+  }
 
   /* ---------- the screen ---------- */
   let main = null, R = null, key = '', timer = 0, serial = 0;
@@ -217,6 +311,7 @@
     R.s = Object.assign({ ply: 0, w: 0, k: 0, sel: '', msg: '', tries: 0, hint: 0 }, step);
     if (p) { const s = store(); s.seen = [p.id, ...s.seen.filter(x => x !== p.id)].slice(0, 1500); }
     if (step.kind === 'watch') R.s.frames = walk(p, R.m);
+    if (step.kind === 'quiz') Object.assign(R.s, { stages: quiz(p, R.m), q: 0, wrong: 0, marks: [], found: [] });
     if (step.kind === 'solve') { R.s.fen = p.fen; R.s.last = p.last; if (LEVELS[p.lv].reply) { R.s.fen = after(p.fen, p.line.slice(0, 1)); R.s.last = p.line[0]; R.s.ply = 1; } }
     serial++; draw();
     const l = main.querySelector('.calc'); if (l && l.getBoundingClientRect().top < 0) l.scrollIntoView();
@@ -232,7 +327,7 @@
     const c = store().lab, opt = (v, t, on) => `<option value="${v}" ${on ? 'selected' : ''}>${t}</option>`;
     return `<div class="card buctl calcctl"><label>Method<select data-calcset="method">${Object.keys(METHODS).map(m => opt(m, METHODS[m].name, c.method === m)).join('')}</select></label>
       <label>Depth<select data-calcset="level">${LEVELS.map((l, i) => opt(i, `${i + 1}: ${l.ply === 15 ? '15 to 17' : l.ply === 11 ? '11 to 13' : l.ply} half-move${l.ply > 1 ? 's' : ''}`, c.level === i)).join('')}</select></label>
-      <label>I want to<select data-calcset="view">${opt('solve', 'Solve it myself', c.view === 'solve')}${opt('watch', 'Watch step by step', c.view === 'watch')}</select></label></div>
+      <label>I want to<select data-calcset="view">${opt('solve', 'Solve it myself', c.view === 'solve')}${opt('quiz', 'Make me solve it', c.view === 'quiz')}${opt('watch', 'Watch step by step', c.view === 'watch')}</select></label></div>
       <p class="acnote">Solved ${c.ok} of ${c.n} at the first try · in a row ${c.run} · best ${c.best}</p>`;
   }
   const turnLine = (p, fen) => `<p class="dturn"><span><i class="${p.me}"></i>You are <b>${side(p.me)}</b></span><span><i class="${fen.split(' ')[1]}"></i><b>${side(fen.split(' ')[1])}</b> to move</span></p>${window.Calc ? `<div class="cmline0">${Calc.btn(fen, p.me === 'b')}</div>` : ''}`;
@@ -241,7 +336,8 @@
     if (s.kind === 'over') return;
     if (s.kind === 'intro') return page(title, R.back, `<section class="card acpanel"><h3>${l.name}</h3><p><b>The method:</b> ${M.steps.join(' → ')}</p><ul>${l.tips.map(x => `<li>${x}</li>`).join('')}</ul><p><b>How to fix the target:</b></p><ul>${HOW.map(x => `<li>${x}</li>`).join('')}</ul><p>🧠 <b>Remember: ${l.mem}</b></p><div class="tnav">${G('next', '', 'Show me an example ›', 'main')}</div></section>`);
     let board, panel;
-    if (s.kind === 'watch') {
+    if (s.kind === 'quiz') ({ board, panel } = quizView(s, p, M));
+    else if (s.kind === 'watch') {
       const f = s.frames[s.w], n = s.frames.length;
       if (f.make) { Object.assign(f, f.make()); delete f.make; }
       const q = f.seq ? f.seq[Math.min(s.k, f.seq.length - 1)] : f;
@@ -296,18 +392,29 @@
     if (!R || !main || !main.querySelector('.calc')) return false;
     const el = e.target.closest('[data-calc]'), s = R.s;
     if (!el) {
-      const cell = e.target.closest('.calc .board [data-sq]'); if (!cell || s.kind !== 'solve' || s.done !== undefined || s.wait) return false;
+      const cell = e.target.closest('.calc .board [data-sq]');
+      if (cell && s.kind === 'quiz') { quizClick(s.stages[s.q], cell.dataset.sq); return true; }
+      if (!cell || s.kind !== 'solve' || s.done !== undefined || s.wait) return false;
       const q = cell.dataset.sq, c = at(s.fen), pc = c.get(q);
       if (pc && pc.color === c.turn()) { s.sel = s.sel === q ? '' : q; s.slide = false; draw(); return true; }
       if (s.sel) { const m = c.moves({ verbose: true }).find(x => x.from === s.sel && x.to === q); if (m) play(s.sel + q + (m.promotion ? (s.p.line[s.ply][4] || 'q') : '')); }
       return true;
     }
     e.preventDefault(); const a = el.dataset.calc;
-    if (a === 'next') next(); else if (a === 'more') nextLab(); else if (a === 'again') startLevel(R.m, R.lv);
+    if (a[0] === 'q') {
+      const q = s.stages[s.q];
+      if (a === 'qnext') qnext();
+      else if (a === 'qcm') openCalc();
+      else if (a === 'qpick' && s.picked === undefined) { s.picked = +el.dataset.v; const ok = q.opts[s.picked][1]; say(ok, ok ? 'Right.' : `Not this. ${q.why}`); draw(); }
+      else if (a === 'qcheck') { const miss = q.sq.filter(x => !s.marks.includes(x)), extra = s.marks.filter(x => !q.sq.includes(x)); s.over = true; say(!miss.length && !extra.length, !miss.length && !extra.length ? 'Right.' : `${miss.length ? `Missed: ${miss.join(', ')}. ` : ''}${extra.length ? `Not needed: ${extra.join(', ')}. ` : ''}${q.why}`); draw(); }
+      else if (a === 'qnone') { if (s.found.length === q.L.length) { s.over = true; say(true, q.L.length ? 'All found.' : `Right, there is no ${q.kind}.`); } else say(false, 'There is still at least one. Look at every piece of yours again.'); draw(); }
+      else if (a === 'qshow') { s.over = true; say(false, 'Here they all are.'); draw(); }
+    }
+    else if (a === 'next') next(); else if (a === 'more') nextLab(); else if (a === 'again') startLevel(R.m, R.lv);
     else if (a === 'fwd' || a === 'back') { s.auto = false; s.go = a === 'fwd' ? 1 : -1; s.w += s.go; s.k = 0; serial++; draw(); }
     else if (a === 'auto') { s.auto = !s.auto; draw(); }
     else if (a === 'replay') { s.k = 0; s.auto = false; serial++; draw(); }
-    else if (a === 'skip') { while (s.w < s.frames.length - 1 && s.frames[s.w].line) s.w++; s.k = 0; s.go = 1; serial++; draw(); }
+    else if (a === 'skip') { const g = s.frames[s.w].line; while (s.w < s.frames.length - 1 && s.frames[s.w].line === g) s.w++; s.k = 0; s.go = 1; serial++; draw(); }
     else if (a === 'try') { if (s.score && s.watched) return true; set({ kind: 'solve', p: s.p, title: s.title, help: s.help }); }
     else if (a === 'watch') { const t = s.title; s.kind = 'watch'; s.frames = walk(s.p, R.m); s.w = 0; s.k = 0; s.go = 0; s.title = t; draw(); }
     else if (a === 'hint') { s.hint++; s.slide = false; draw(); }

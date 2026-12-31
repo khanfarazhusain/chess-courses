@@ -73,19 +73,33 @@
 
   /* ---------- moves ---------- */
   function targets(sq) { const c = load(T.at.fen); return c.moves({ square: sq, verbose: true }); }
+  /* training (the Calculation Lab): the same board, but only the moves of a checked line are taken, both sides played by hand */
+  function train(fen, flip, line, done) {
+    kept.delete(full(fen)); open({ dataset: { cm: fen, cmflip: flip ? '1' : '' } }); if (!T) return;
+    T.hook = { line, done, wrong: 0, msg: '' }; draw();
+  }
   function play(from, to, p) {
     const c = load(T.at.fen), all = c.moves({ square: from, verbose: true }).filter(m => m.to === to);
     sel = promo = null;
     if (!all.length) return draw();
     if (all.some(m => m.promotion) && !p) { promo = { from, to }; return draw(); }
     const m = c.move({ from, to, promotion: p }); if (!m) return draw();
-    const u = from + to + (m.promotion || '');
+    const u = from + to + (m.promotion || ''), H = T.hook;
+    if (H) {
+      const d = depth(T.at), want = H.line[d], mine = d % 2 === 0;
+      if (!want) return draw();
+      if (u !== want && !(d === H.line.length - 1 && c.in_checkmate())) {
+        H.wrong++; H.msg = mine ? `❌ ${m.san} is not your best. Look at your checks, captures and threats again.` : `❌ ${m.san} is not his best reply. He can do better: think as him.`; return draw();
+      }
+      H.msg = d === H.line.length - 1 ? '✅ The line is complete.' : mine ? `✅ ${m.san}. Now play his best reply.` : `✅ ${m.san}. Now your move.`; H.wrong = 0;
+    }
     let n = T.at.kids.find(k => k.u === u);
     if (!n) { n = node(T.at, m, c.fen()); n.u = u; n.san = m.san; T.at.kids.push(n); }
     if (!T.line || !inLine(n, T.line)) T.line = leaves(n)[0] || n;
     T.at = n;
     if (window.Board) Board.moveSound(m, c.in_check());
     draw(m);
+    if (H && depth(n) === H.line.length) { const t = T; setTimeout(() => { if (T !== t) return; close(); H.done(); }, 1400); }
   }
   function go(n) { T.at = n; sel = promo = null; if (!T.line || !inLine(n, T.line)) T.line = leaves(n)[0] || null; draw(); }
   const next = () => T.at.kids.find(k => T.line && inLine(k, T.line)) || T.at.kids[0];
@@ -134,6 +148,7 @@
       <div class="cmside">
         ${moved ? `<div class="cmnew"><span>The real board has moved on.</span>${b('sync', 'Use the new position')}</div>` : ''}
         <div class="cmbtns">${b('reset', '↺ Reset', !n, 'Reset: back to the starting position')}${b('prev', '◀', !n, 'One move back')}${b('next', '▶', !T.at.kids.length, 'One move forward')}${b('flip', '⇅ Flip')}</div>
+        ${T.hook ? `<div class="cmnew"><span role="status">${esc(T.hook.msg || 'Play your best move. Then play his best reply yourself.')}</span>${T.hook.wrong > 1 ? b('hint', '💡 Show the move') : ''}</div>` : ''}
         <p class="cmst"><b>${end ? end[0].toUpperCase() + end.slice(1) : `${SIDE[c.turn()]} to move${kings && c.in_check() ? ' · check!' : ''}`}</b><span>Material: <b>${matText(v)}</b>${v !== was ? ` <small>(at the start: ${matText(was)})</small>` : ''}</span></p>
         <div class="cmlines">${linesHTML()}</div>
         ${T.root.kids.length ? b('clear', '🗑 Clear all lines') : ''}
@@ -159,6 +174,7 @@
     if (d.cmdo) act(d.cmdo);
   }
   function act(a) {
+    if (a === 'hint' && T.hook) { const u = T.hook.line[depth(T.at)]; if (u) { const c = load(T.at.fen), m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }); T.hook.msg = `💡 The move is ${m.san}. Play it.`; draw(); } return; }
     if (a === 'close') close();
     else if (a === 'reset') go(T.root);
     else if (a === 'prev') { if (T.at.parent) go(T.at.parent); }
@@ -196,5 +212,5 @@
     else if (e.key === 'Tab') { const l = [...box.querySelectorAll('button:not(:disabled)')], i = l.indexOf(document.activeElement); if (i < 0 || (e.shiftKey ? i === 0 : i === l.length - 1)) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } }
   }, true);
   addEventListener('hashchange', close); addEventListener('popstate', close);
-  window.Calc = { btn, close, get open() { return !!T; } };
+  window.Calc = { btn, train, close, get open() { return !!T; } };
 })();
