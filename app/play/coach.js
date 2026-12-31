@@ -134,7 +134,7 @@
      own arrow and explanation; the earlier ones stay. */
   let deepRun = 0;                                            // the round now running; 0 = the helper is idle
   function stopDeep() { if (deepRun) { deepRun = 0; Engines.stop('adam2deep'); Engines.stop('fhkcoachdeep'); } }
-  const helps = () => isF() || (S.eng === 'adam2' && S.method === 'course' && S.level >= 2);   // coaches the helper works for
+  const helps = () => isF() || (S.eng === 'adam2' && (S.method === 'engine' || S.level >= 2));   // coaches the helper works for
   const canDeep = () => S.deep && helps() && on() && ctx && !ctx.over && allowed(ctx) && !!document.querySelector('.play .pbwrap');
   const altOf = (r, sec) => ({ uci: r.bestmove, san: r.san, sec, cp: r.score && r.score.cp, why: (r.reasons || []).slice(0, 3) });
   /* FHK takes its thinking time directly (3 s for the first answer); Adam's course method takes a multiple of its own. */
@@ -151,7 +151,7 @@
     while (run === deepRun && my === token && data === d && canDeep()) {
       const k = d.k = d.k < 1 ? 1 : Math.min(32, (d.k || 1) * 2), t = Date.now();
       let r = null;
-      try { r = await helperCall(fen, 'deep', Object.assign(isF() ? { time: 3000 * Math.max(2, k) } : { deep: k }, history(p))); }
+      try { r = await helperCall(fen, 'deep', Object.assign(isF() ? { time: 3000 * Math.max(2, k) } : { deep: S.method === 'engine' ? Math.min(8, Math.max(2, k)) : k }, history(p))); }
       catch (e) { break; }
       if (run !== deepRun || my !== token || data !== d || !r || !r.bestmove) break;
       d.spent += (Date.now() - t) / 1000; d.rounds = (d.rounds || 0) + 1;
@@ -167,7 +167,7 @@
   setInterval(() => { if (deepRun && !canDeep()) { stopDeep(); render(); } if (prep.root !== null && !canDeep()) stopPrep(); }, 2000);   // left the board or turned off
   /* With the helper on, the first answer uses a quarter of the time (about 2 s at level 5); the helper improves it. */
   const FIRST = 0.25;
-  const quickFirst = () => (canDeep() && !isF() && S.level >= 3 ? { deep: FIRST } : {});
+  const quickFirst = () => (canDeep() && !isF() && S.method === 'course' && S.level >= 3 ? { deep: FIRST } : {});
   /* ---------- prepared in advance ---------- */
   /* The helper works out my coach's next answer before it is needed: already on my turn (taking it that I play the coach's
      move), and again while he thinks if I played something else. It looks at his three likeliest replies. */
