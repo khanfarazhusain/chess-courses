@@ -188,7 +188,7 @@ function boardHTML(fen, o = {}) {
   const capBtn = o.opening ? capBtnHTML() : '';
   // calculation mode (board/calc.js) gets the position that is shown: after o.play it is the other side's turn
   const cm = window.Calc && !o.nocm ? Calc.btn(o.play ? afterUci(fen, o.play) : fen, flip) : '';
-  return `<div class="bwrap${opCls}"><div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}${capBtn}${cm}</div></div>`;
+  return `<div class="bwrap${opCls}">${o.above || ''}<div class="board ${o.tap ? 'tap' : ''}" role="grid" aria-label="Chess board"${anim}>${h}</div><div class="bturn"><i class="${turn === 'White' ? 'tw' : 'tb'}"></i>${o.label ? esc(o.label) : turn + ' to move'}${sw}${capBtn}${cm}</div></div>`;
 }
 
 const BOARD_NOTE = {

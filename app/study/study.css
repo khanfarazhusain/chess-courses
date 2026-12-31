@@ -7,6 +7,7 @@
 .stchips,.stnav{display:flex;flex-wrap:wrap;gap:6px}
 .stchips button,.stnav button,.stbtn,.stlesson{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700}
 .stchips button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#stboard .bwrap{position:relative}
 .stnav{margin:8px 0;justify-content:center}
 .stnav button:disabled{opacity:.4;cursor:default}
 .stsel{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit}

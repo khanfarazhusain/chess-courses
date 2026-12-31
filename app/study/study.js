@@ -8,7 +8,7 @@
   const RES = ['1-0', '½-½', '0-1'];
   let main = null, route = [], meta = null, loading = null, lessons = [];
   const F = { res: -1, color: -1, variation: -1, shown: PAGE, q: '' };
-  const chunks = {}, evals = new Map();
+  const chunks = {}, evals = new Map(), asked = new Map();
   let G = null;                                   // the open game: {i, moves, fens, ply, flip, line, lineAt, info}
   let quiz = null;
 
@@ -91,9 +91,13 @@
   const uciOf = m => m.from + m.to + (m.promotion || '');
   const posKey = fen => fen.split(' ').slice(0, 4).join(' ');
 
-  async function engine(fen) {
+  function engine(fen) {                          // one search per position, however often it is asked for
     const k = posKey(fen);
-    if (evals.has(k)) return evals.get(k);
+    if (evals.has(k)) return Promise.resolve(evals.get(k));
+    if (!asked.has(k)) asked.set(k, search(fen, k).finally(() => asked.delete(k)));
+    return asked.get(k);
+  }
+  async function search(fen, k) {
     const c = new Chess(fen);
     let r;
     if (c.game_over()) r = { bestmove: null, score: c.in_checkmate() ? { mate: 0 } : { cp: 0 }, pv: [] };
@@ -102,10 +106,21 @@
       r = await Engines.bestMove('stockfish', fen, { movetime: 700 });
     }
     evals.set(k, r);
+    if (G && window.EvalStrip && posKey(shownFen()) === k) EvalStrip.put(G.i, whiteCp(fen, r));   // the strip need not wait for the verdict
     return r;
   }
   // centipawns for the side to move; a forced mate counts as a very large number
   const cp = s => !s ? 0 : s.mate != null ? (s.mate > 0 ? 10000 - s.mate : -10000 - s.mate) : s.cp;
+
+  /* the winning strip above the board, with Stockfish's value of the position that is shown (also inside a line) */
+  const shownFen = () => (!G.line ? G.fens[G.ply] : G.lineAt ? G.line.steps[G.lineAt - 1].fen : G.line.fen);
+  const whiteCp = (fen, r) => (r.score && r.score.mate === 0 ? -1e6 : cp(r.score)) * (fen.split(' ')[1] === 'w' ? 1 : -1);
+  function strip() {
+    if (!window.EvalStrip || !EvalStrip.on || G.info && G.info.error) return '';
+    const fen = shownFen(), r = evals.get(posKey(fen));
+    if (!r && G.line) engine(fen).catch(() => {});   // a position of the game itself is searched by analyse()
+    return EvalStrip.bar(G.i, r ? whiteCp(fen, r) : null);
+  }
 
   /* ---------- reading the position: Adam's names, pawns, plans ---------- */
   function arr(fen) {
@@ -224,12 +239,12 @@
   function boardPart() {
     if (G.line) {
       const step = G.line.steps[G.lineAt - 1], fen = step ? step.fen : G.line.fen;
-      return boardHTML(fen, { flip: G.flip, noswitch: true, from: step && step.m.from, to: step && step.m.to, label: step ? `${G.line.title}: ${step.m.san}` : G.line.title }) +
+      return boardHTML(fen, { above: strip(), flip: G.flip, noswitch: true, from: step && step.m.from, to: step && step.m.to, label: step ? `${G.line.title}: ${step.m.san}` : G.line.title }) +
         `<div class="stnav"><button data-lstep="-1" ${G.lineAt ? '' : 'disabled'}>◀</button><button data-lstep="1" ${G.lineAt < G.line.steps.length ? '' : 'disabled'}>Next in line ▶</button><button data-lclose>Back to game</button></div>
          <p class="stline">${G.line.steps.map((s, k) => `<b class="${k === G.lineAt - 1 ? 'on' : ''}">${h(s.m.san)}</b>`).join(' ')}</p>`;
     }
     const m = G.moves[G.ply - 1];
-    return boardHTML(G.fens[G.ply], { flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
+    return boardHTML(G.fens[G.ply], { above: strip(), flip: G.flip, noswitch: true, from: m && m.from, to: m && m.to }) +
       `<div class="stnav"><button data-ply="0" aria-label="First move">⏮</button><button data-ply="${G.ply - 1}" ${G.ply ? '' : 'disabled'}>◀ Previous</button><button data-ply="${G.ply + 1}" ${G.ply < G.moves.length ? '' : 'disabled'}>Next ▶</button><button data-ply="${G.moves.length}" aria-label="Last move">⏭</button><button data-flip aria-label="Flip the board">⇅</button></div>
        <div class="stchips"><button data-adam>🔍 Analyze with a coach</button><button data-addpz>➕ Add to puzzles</button></div>
        <div class="stmoves">${G.moves.map((x, k) => `${k % 2 ? '' : `<i>${k / 2 + 1}.</i>`}<button data-ply="${k + 1}" class="${G.ply === k + 1 ? 'on' : ''}">${h(x.san)}</button>`).join('')}</div>`;

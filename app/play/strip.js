@@ -51,6 +51,21 @@
     else if (doing !== fen) { want = fen; run(); } else want = null;
     return `<div id="evstrip" class="evstrip" role="img" title="${label(shown.cp)}" aria-label="Who is winning: ${label(shown.cp)}"><i style="width:${shown.pc}%"></i></div>`;
   }
+  /* the same strip for a page that has its own values (the game library: Stockfish). cp = centipawns for White, null while it is
+   * being calculated; key = what is shown (a game), so that a new one starts at equal and not at the value of the last one */
+  let own = { key: null, cp: 0, pc: 50 };
+  function put(key, cp) {
+    if (own.key !== key) return;
+    own = { key, cp, pc: width(cp) };
+    const el = document.getElementById('ownstrip'); if (!el) return;
+    el.firstElementChild.style.width = own.pc + '%'; el.title = label(cp); el.setAttribute('aria-label', 'Who is winning: ' + label(cp));
+  }
+  function bar(key, cp) {
+    if (!on) return '';
+    if (own.key !== key) own = { key, cp: 0, pc: 50 };
+    if (cp != null) requestAnimationFrame(() => put(key, cp));
+    return `<div id="ownstrip" class="evstrip" role="img" title="${label(own.cp)}" aria-label="Who is winning: ${label(own.cp)}"><i style="width:${own.pc}%"></i></div>`;
+  }
   const switchHTML = () => `<label class="tgl ptgl"><span><b>◧ Winning strip</b><small>The thin white and black strip above the board shows who is winning: more white means White is better, more black means Black is better. The orange mark is the middle. In a Lichess game against a person it only shows after the game.</small></span><input type="checkbox" data-stripsw ${on ? 'checked' : ''}><i aria-hidden="true"></i></label>${on ? `<label class="cpick"><span>Valued by</span><select data-stripeng aria-label="Which engine values the position">${Object.keys(LANES).map(k => `<option value="${k}" ${eng === k ? 'selected' : ''}>${CoachPick.name(k)}</option>`).join('')}</select></label>` : ''}`;
   document.addEventListener('change', e => {
     if (e.target.matches && e.target.matches('[data-stripeng]')) { eng = e.target.value; try { localStorage.setItem(EKEY, eng); } catch (x) { /* storage full */ } memo.clear(); if (window.Play) Play.redraw(); return; }
@@ -59,5 +74,5 @@
     if (!on) { want = null; Object.values(LANES).forEach(l => Engines.stop(l)); busy = false; doing = ''; }
     if (window.Play) Play.redraw();
   });
-  window.EvalStrip = { html, switchHTML, get on() { return on; }, state: () => ({ ...shown, busy }) };
+  window.EvalStrip = { html, bar, put, switchHTML, get on() { return on; }, state: () => ({ ...shown, busy }) };
 })();
