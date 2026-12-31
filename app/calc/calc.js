@@ -436,5 +436,7 @@
     else startLab(METHODS[r[1]] ? r[1] : '', Math.max(0, Math.min(LEVELS.length - 1, +r[2] || 0))).catch(fail);
   }
   const card = () => `<a class="card trow tcard" href="#learn/calc"><span class="tpc">🧮</span><span class="tn"><b>How to Calculate</b><small>Like Adam and like FHK, from 1 to 17 half-moves. With the Calculation Lab.</small></span><span class="tst">›</span></a>`;
-  window.CalcCourse = { view, click, card, LEVELS, get run() { return R; } };
+  /* the three lists of forcing moves, for the other labs */
+  const sets = fen => { const F = forcing(fen); return { check: uniq(F.checks), capture: uniq(F.caps), threat: uniq(threats(fen, 40).map(x => x.m)) }; };
+  window.CalcCourse = { view, click, card, sets, LEVELS, get run() { return R; } };
 })();

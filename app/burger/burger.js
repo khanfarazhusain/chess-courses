@@ -236,7 +236,7 @@
     const c = T.c || new Chess(x.show || T.fen), flip = (me === 'b') !== (x.k === 'tap' && x.side === 'own');
     if (x.cover) { const z = new Chess(x.show || T.fen); z.clear(); return `<div class="bucover">${board(z, flip, { on: T.tap, cover: 1 })}</div><p class="acnote">The board is hidden. Keep the picture in your head.</p>`; }
     if (x.k === 'blind') return board(c, flip, { on: T.tap }) + turnHTML(T.fen, me);
-    return board(c, flip, { last: T.last, slide: T.slide, n: serial, sel: T.sel, on: x.k === 'tap' ? T.tap : [], sq: x.k === 'count' ? [[x.sq, 'line']] : [], ar: T.ar || (x.k === 'safe' ? [[x.u.slice(0, 2), x.u.slice(2, 4), 'move']] : []), dim: T.off, live: x.k === 'move', promo: T.promo }) + turnHTML(T.fen, me);
+    return board(c, flip, { last: T.last, slide: T.slide, n: serial, sel: T.sel, on: x.k === 'tap' ? T.tap : [], sq: x.k === 'count' ? [[x.sq, 'line']] : [], ar: T.ar || (x.k === 'safe' ? [[x.u.slice(0, 2), x.u.slice(2, 4), 'move']] : []), dim: T.off, live: x.k === 'move' || x.k === 'hunt', promo: T.promo }) + turnHTML(T.fen, me);
   }
   const turnHTML = (fen, me) => `<p class="acturn"><span>You are ${side(me)}</span><span>${side(fen.split(' ')[1])} to move</span></p>`;
   /* auto play: the walkthrough turns its own pages, slower where there is more to read */
@@ -270,6 +270,11 @@
     if (x.k === 'sweep') return `${top}<h3>The five fingers of step 2</h3><p>Tap them in order, from the thumb to the little finger.</p><div class="topts">${(T.opts = T.opts || shuffle([0, 1, 2, 3, 4])).filter(i => !T.tap.includes(i)).map(i => `<button class="opt" data-bu="sweep" data-v="${i}">${FINGERS[i][0]}</button>`).join('')}</div>`;
     if (x.k === 'recall') { const q = byId[x.id]; return `${top}<h3>${q.name}</h3><p>Say it aloud: what is the sign, and what is the rule? Then look.</p>${T.show ? `<div class="tmsg"><p><b>Sign:</b> ${q.see}</p><p><b>Rule:</b> ${q.rule}</p><p><b>Ask yourself:</b> ${q.ask}</p></div><div class="tnav">${btn('knew', 'Not yet', 'ghost', 'data-v="0"')}${btn('knew', 'I knew it', 'main', 'data-v="1"')}</div>` : `<div class="tnav">${btn('show', 'Show the rule')}</div>`}`; }
     if (x.k === 'move') return movePanel(x, me, top);
+    if (x.k === 'hunt') { const found = x.L.filter((y, i) => (T.found || []).includes(i)), left = x.L.length - found.length;
+      return `${top}<h3>Play every ${x.kind} you have, one by one</h3><p>Make each ${x.kind} on the board: tap your piece, then the square.</p>${T.msg ? `<div class="tmsg ${T.bad ? 'bad' : 'good'}" role="status">${T.msg}</div>` : ''}<p><b>Found: ${found.length}</b>${found.length ? ` · ${found.map(y => e(y.san)).join(', ')}` : ''}${left ? '' : ' (all of them)'}</p><div class="tnav">${btn('huntdone', found.length ? 'That is all' : 'There is none')}${btn('huntshow', 'Show the rest', 'ghost')}</div>`; }
+    if (x.k === 'cands') { const row = (n, L) => `<p><b>${n} (${L.length}):</b> ${L.length ? L.map(y => e(y.san)).join(', ') : 'none'}</p>`;
+      return `${top}<h3>Your candidate list</h3>${row('Checks', x.sets.check)}${row('Captures', x.sets.capture)}${row('Threats', x.sets.threat)}${[...x.sets.check, ...x.sets.capture, ...x.sets.threat].some(y => x.p.line[0].startsWith(y.from + y.to)) ? '' : '<p><b>Careful:</b> the best move here is not in these lists. Add the quiet moves that work against your target.</p>'}<p>Calculate checks first, then captures, then threats.</p><div class="tnav">${btn('next', 'Continue ›')}</div>`; }
+    if (x.k === 'cm') return `${top}<h3>Calculate on the calculation board</h3><p>Play <b>every half-move yourself</b>: your move, then <b>his best reply</b>, until the end of the line. A weak move for either side is not accepted.</p><p>${x.p.line.length} half-move${x.p.line.length > 1 ? 's' : ''} to find.</p><div class="tnav">${btn('cm', '🧮 Open the calculation board')}${btn('cmskip', 'Skip', 'ghost')}</div>`;
     const ch = choice(x); return `${top}<h3>${ch.q}</h3>${ch.t ? `<p>${ch.t}</p>` : ''}<div class="topts">${ch.opts.map((o, i) => `<button class="opt" data-bu="opt" data-v="${i}">${o[0]}</button>`).join('')}</div>`;
   }
   const matAsk = () => `${stepper('n', T.n, 'Points')}<div class="tnav">${btn('mat', 'Check')}</div>`;
@@ -329,6 +334,12 @@
     if (x.k === 'tap' || x.k === 'blind') { if (x.k === 'tap') { const p = S.read(T.fen)[ix(q)]; if (!p || (p.c === me) !== (x.side === 'own')) return; } T.tap = T.tap.includes(q) ? T.tap.filter(y => y !== q) : [...T.tap, q]; return Burger.host.draw(); }
     if (x.k === 'pairs') { const b = S.read(T.fen), p = b[ix(q)]; if (!p || p.t === 'k' || T.off.includes(q)) return; T.msg = ''; if (!T.sel) { T.sel = q; return Burger.host.draw(); } const o = b[ix(T.sel)];
       if (o.c === p.c) T.sel = q === T.sel ? '' : q; else { if (VAL[o.t] === VAL[p.t]) T.off.push(q, T.sel); else T.msg = `A ${NAME[o.t]} is ${VAL[o.t]}, a ${NAME[p.t]} is ${VAL[p.t]}. They are not equal.`; T.sel = ''; } return Burger.host.draw(); }
+    if (x.k === 'hunt') { const c = new Chess(T.fen), p = c.get(q);
+      if (p && p.color === c.turn()) { T.sel = T.sel === q ? '' : q; return Burger.host.draw(); }
+      const m = T.sel && c.moves({ verbose: true }).find(y => y.from === T.sel && y.to === q); if (!m) return; T.sel = '';
+      const i = x.L.findIndex(y => y.from === m.from && y.to === m.to); T.found = T.found || [];
+      T.bad = i < 0; if (i < 0) { T.wrong = true; T.msg = `<b>${e(m.san)}</b> is not a ${x.kind}.`; } else { T.msg = `<b>${e(m.san)}</b>: ${T.found.includes(i) ? 'you already have it' : `yes, a ${x.kind}`}.`; if (!T.found.includes(i)) T.found.push(i); }
+      T.ar = T.found.map(j => [x.L[j].from, x.L[j].to, INK[x.kind]]); return Burger.host.draw(); }
     if (x.k === 'move') { if (T.bad) return; const p = T.c.get(q);
       if (T.sel && T.sel !== q) { const L = T.c.moves({ verbose: true }).filter(m => m.from === T.sel && m.to === q); if (L.length > 1) { T.promo = T.sel + q; return Burger.host.draw(); } if (L.length) return judgeMove(L[0].from + L[0].to + (L[0].promotion || '')); }
       T.sel = p && p.color === T.c.turn() && T.sel !== q ? q : ''; Burger.host.draw(); }
@@ -337,7 +348,12 @@
   function click(ev) {
     const el = ev.target.closest('[data-bu]'); if (!el) { const s = ev.target.closest('.board [data-sq]'); if (!s || !R || !T) return false; if (drag && drag.done) { drag = null; return true; } squareTap(s.dataset.sq); return true; }
     const a = el.dataset.bu, v = el.dataset.v; if (!R) return false;
-    if (a === 'next') next(); else if (a === 'fwd' || a === 'back') { T.go = a === 'fwd' ? 1 : -1; T.w += T.go; T.item = undefined; serial++; Burger.host.draw(); toTop(); }
+    if (a === 'huntdone' || a === 'huntshow') { const x = T.x, left = x.L.length - (T.found || []).length;
+      if (a === 'huntdone' && left) { T.wrong = true; T.bad = true; T.msg = 'There is still at least one. Look at every piece of yours again.'; Burger.host.draw(); }
+      else { T.ar = x.L.map(y => [y.from, y.to, INK[x.kind]]); mark(!T.wrong && a === 'huntdone', x.L.length ? `All the ${x.kind}s: <b>${x.L.map(y => e(y.san)).join(', ')}</b>.` : `There is no ${x.kind}.`); } }
+    else if (a === 'cm') { const me = T, p = T.x.p; if (window.Calc) Calc.train(p.fen, p.me === 'b', p.line, () => { if (T === me && !T.over) mark(true, `The whole line is right: <b>${lineSans(p)}</b>.`); }); }
+    else if (a === 'cmskip') { const p = T.x.p; mark(false, `The line was <b>${lineSans(p)}</b>.`); }
+    else if (a === 'next') next(); else if (a === 'fwd' || a === 'back') { T.go = a === 'fwd' ? 1 : -1; T.w += T.go; T.item = undefined; serial++; Burger.host.draw(); toTop(); }
     else if (a === 'auto') { st().play = !st().play; keep(); Burger.host.draw(); } else if (a === 'pace') { st().pace = ((st().pace ?? 1) + 1) % PACE.length; keep(); Burger.host.draw(); }
     else if (a === 'item') { T.item = T.item === +v ? undefined : +v; T.go = 0; Burger.host.draw(); } else if (a === 'plus' || a === 'less') { T[v] += a === 'plus' ? 1 : -1; if (v !== 'n') T[v] = Math.max(0, T[v]); Burger.host.draw(); }
     else if (a === 'mat') judgeMat(); else if (a === 'tap') judgeTap(); else if (a === 'opt') answerOpt(+v);
@@ -352,6 +368,9 @@
     else if (a === 'retry') { R.fail = false; next(); } else if (a === 'restart') { if (R.restart) R.restart(); else start(Object.assign({}, R, { end: false })); } else return false;
     return true;
   }
+  const INK = { check: '#d62828', capture: '#1a8f3c', threat: '#f08c00' };
+  const lineSans = p => { const c = new Chess(p.fen); return p.line.map(u => e(play(c, u).san)).join(' '); };
+
   /* pieces can be dragged too */
   function pointer(ev) {
     if (ev.type === 'pointerdown') { drag = null; const s = ev.target.closest('.acboard [data-sq]'); if (!s || !T || T.k !== 'move' || T.over || T.bad || T.wait) return; const p = T.c.get(s.dataset.sq); if (!p || p.color !== T.c.turn()) return; drag = { from: s.dataset.sq, x: ev.clientX, y: ev.clientY, pc: s.querySelector('.pc') }; return; }
@@ -368,7 +387,16 @@
   }
 
   /* ---------- making questions ---------- */
+  /* make me solve it: asked at every step, and every check, capture and threat is played by hand */
+  const STEPS = ['Count the material: cross out equal pairs and see who is ahead.', 'Find his targets: pieces with no defender or too few, and his king.', 'Turn round: find your own pieces that are his targets.', 'Look at every forcing move: checks, then captures, then threats.', 'Calculate the line to the end, with his best reply every time.', 'Play the move that works against the target.'];
+  function quiz(p) {
+    const s = { p, set: 1 }, sets = window.CalcCourse.sets(p.fen);
+    const step = i => ({ k: 'ask', ...s, title: `Step ${i + 1} of ${STEPS.length}`, q: 'Which step comes now?', opts: shuffle([i, ...shuffle(STEPS.map((y, j) => j).filter(j => j !== i)).slice(0, 2)]).map(j => [STEPS[j], j === i]) });
+    const hunt = kind => ({ k: 'hunt', kind, L: sets[kind], ...s });
+    return [step(0), { k: 'pairs', ...s }, step(1), { k: 'tap', side: 'his', ...s }, ...(p.pats.length ? [{ k: 'finger', ...s }] : []), step(2), { k: 'tap', side: 'own', ...s }, step(3), hunt('check'), hunt('capture'), hunt('threat'), { k: 'cands', sets, ...s }, step(4), { k: 'cm', ...s }, step(5), { k: 'move', ...s }];
+  }
   const make = {
+    quiz,
     mat: (fen, x) => Object.assign({ k: 'mat', fen }, x),
     count(p) { const b = S.read(p.fen), he = opp(p.me), L = b.map((x, i) => i).filter(i => b[i] && b[i].c === he && b[i].t !== 'k'), good = L.filter(i => S.hitters(b, i, p.me).length + S.hitters(b, i, he).length > 1); return { k: 'count', p, sq: SQ(pick(good.length ? good : L)) }; },
     /* the whole method on one puzzle. mode: full, short (targets and move), move */

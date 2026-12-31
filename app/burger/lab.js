@@ -3,7 +3,7 @@
    After a mistake the missed target is named and a puzzle with the same pattern comes next. #p=<pattern> opens one pattern. */
 (() => {
   const Bu = window.Burger, U = window.BurgerUpgrade, { PATTERNS, FINGERS, LEVELS, byId, levelOf } = window.BurgerPatterns, { frames: F, make, st } = Bu, main = document.getElementById('main');
-  const MODES = [['full', 'Full burger: every step'], ['short', 'Targets, then the move'], ['move', 'Only the move'], ['watch', 'Watch: everything explained'], ['auto', 'Auto play: just watch']];
+  const MODES = [['full', 'Full burger: every step'], ['quiz', 'Make me solve it'], ['short', 'Targets, then the move'], ['move', 'Only the move'], ['watch', 'Watch: everything explained'], ['auto', 'Auto play: just watch']];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let queue = [];
   const lab = () => st().lab, set = () => { const L = lab(); L.auto = L.auto === undefined ? true : L.auto; L.weak = L.weak || {}; return L; };
@@ -26,7 +26,7 @@
   /* one puzzle as tasks; what is right at once counts for the level and for the missed list */
   function tasks(p, mode, again) {
     const q = byId[p.pats[0]]; if (mode === 'watch' || mode === 'auto') return [{ k: 'walk', p, title: `${q ? q.name : 'Puzzle'} · ${p.rating}`, frames: F.full(p) }];
-    const T = p.book ? [...(mode === 'move' ? [] : [{ k: 'tap', side: 'his', p, set: 1 }]), { k: 'move', p, set: 1, title: p.lesson === 'Puzzle-Lab' ? p.lesson : `Lesson ${p.lesson}` }] : make.burger(p, mode); T.forEach(x => { x.again = again; if (p.quiet) x.title = x.title || p.quiet.name; }); const last = T[T.length - 1]; if (lab().pat !== 'all' && q) last.hint = q.ask;
+    const T = mode === 'quiz' ? make.quiz(p) : p.book ? [...(mode === 'move' ? [] : [{ k: 'tap', side: 'his', p, set: 1 }]), { k: 'move', p, set: 1, title: p.lesson === 'Puzzle-Lab' ? p.lesson : `Lesson ${p.lesson}` }] : make.burger(p, mode); T.forEach(x => { x.again = again; if (p.quiet) x.title = x.title || p.quiet.name; }); const last = T[T.length - 1]; if (lab().pat !== 'all' && q) last.hint = q.ask;
     last.on = ok => { const L = set(); L.n = (L.n || 0) + 1; if (ok) { L.right = (L.right || 0) + 1; L.run = (L.run || 0) + 1; } else L.run = 0;
       if (q) { if (ok && again) delete L.weak[q.id]; else if (!ok) L.weak[q.id] = 1; if (Bu.pat(q.id)) Bu.grade(q.id, ok); }
       if (L.auto) { L.up = ok ? Math.max(0, L.up || 0) + 1 : Math.min(0, L.up || 0) - 1; if (L.up >= 4 && L.lv < 4) { L.lv++; L.up = 0; } else if (L.up <= -3 && L.lv > 0) { L.lv--; L.up = 0; } }
