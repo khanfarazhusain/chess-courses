@@ -77,7 +77,8 @@
     for (const i of foes) {
       const p = b[i], a = hits[i].length, d = guards[i].length, ar = [...hits[i].map(j => [sq(j), sq(i), 'hit']), ...guards[i].map(j => [sq(j), sq(i), 'guard'])], x = { a, d, ar }; if (p.t === 'k') continue;
       const win = wins(b, i, me) > 0;
-      if (!d && a) add(0, 'free', i, `The ${N(i)} is attacked ${a === 1 ? 'once' : a + ' times'} and nobody protects it.`, x);
+      if (!d && a && hits[i].every(j => stuck(b, j, i))) add(0, 'loose', i, `The ${N(i)} has no defender, but your attacker is pinned to your own king, so you cannot take it yet.`, x);
+      else if (!d && a) add(0, 'free', i, `The ${N(i)} is attacked ${a === 1 ? 'once' : a + ' times'} and nobody protects it.`, x);
       else if (!d && p.t !== 'p') add(0, 'loose', i, `The ${N(i)} has 0 attackers and 0 defenders. It is unprotected: any new attack on it is a threat.`, x);
       else if (win) add(0, 'short', i, a > d ? `The ${N(i)} has ${a} attackers and only ${d} defender${d > 1 ? 's' : ''}.` : hits[i].some(j => VAL[b[j].t] < VAL[p.t]) ? `The ${N(i)} is protected, but a cheaper piece is attacking it.` : `The ${N(i)} looks safe, but a second attacker stands behind the first one.`, x);
       else if (a && a === d) add(0, 'equal', i, `The ${N(i)} has ${a} attacker${a > 1 ? 's' : ''} and ${d} defender${d > 1 ? 's' : ''}. Equal is only just safe: one more attacker, or one defender less, and it falls.`, x);
@@ -229,6 +230,11 @@
     return { k: 'square', piece: '', sq: moves[0].slice(2, 4), now: moves[0].slice(2, 4), gain };
   }
 
-  const api = { scan, does, key, read, hitters, wins, winnable, sq, ix, NAME, VAL, list, score: fen => { const b = read(fen); return score(b, fen.split(' ')[1]); }, kingOf };
+  /* a piece that may not leave its line because its king stands behind it (on the square `at` the pinner itself can be taken) */
+  const stuck = (b, j, at) => { const p = b[j]; if (p.t === 'k') return false; const k = kingOf(b, p.c); if (k < 0) return false; const o = p.c === 'w' ? 'b' : 'w', before = hitters(b, k, o), x = b.slice(); x[j] = null; x[at] = p; return hitters(x, k, o).some(i => i !== at && !before.includes(i)); };
+  /* really free: a legal capture of a piece (not a pawn) that cannot legally be taken back and does not walk into mate */
+  const freeSquares = fen => { const c = new Chess(fen), out = new Set(); for (const m of c.moves({ verbose: true })) { if (!m.captured || m.captured === 'p') continue; c.move(m); const re = c.moves({ verbose: true }); if (!re.some(x => (x.to === m.to && x.captured) || /#/.test(x.san))) out.add(m.to); c.undo(); } return [...out]; };
+
+  const api = { stuck, freeSquares, scan, does, key, read, hitters, wins, winnable, sq, ix, NAME, VAL, list, score: fen => { const b = read(fen); return score(b, fen.split(' ')[1]); }, kingOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.BurgerScan = api;
 })(typeof window !== 'undefined' ? window : globalThis);
