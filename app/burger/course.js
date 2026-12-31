@@ -162,6 +162,7 @@
     const L = shuffle(Object.values(await Bu.load('examples')).flat()).map(Bu.puzzle), p = L.find(q => q.line.length > 2 && F.mat && Math.abs(S.key(q).gain) > 0) || L[0], c = new Chess(p.fen), sans = p.line.map(u => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' }).san);
     return [{ k: 'mat', fen: c.fen().replace(/ [wb] /, ` ${p.me} `).replace(/ \S+ (\d+) (\d+)$/, ' - $1 $2'), show: p.fen, sans, title, on }];
   }
+  RUNS.ladder = id => window.BurgerLadder.run(+id);
   RUNS.depth = async () => ({ title: 'Depth trainer', items: [], lab: 1, more: () => D.depthItems(false) });
   RUNS.covered = async () => ({ title: 'Depth trainer, board covered', items: [], lab: 1, more: () => D.depthItems(true) });
   RUNS.slow = async () => ({ title: 'Slow drill', items: await D.slowItems(Math.max(2, Math.min(8, st().depth.lv + 1))), over: R => { const g = Math.round(100 * R.log.filter(x => x.ok).length / R.log.length); return over('👁', `You said ${R.clear} percent, the answers say ${g}`, `<p>${R.clear - g > 25 ? 'You saw less than you thought. That is normal, and worth knowing: go slower, notice more after each move.' : g - R.clear > 25 ? 'You saw more than you thought. Trust the picture.' : 'You judge your own picture well.'}</p>`, `<a class="btn ghost" href="#${START}/ahead">Depth page</a><button class="btn main" data-bu="restart">Another line</button>`)(); } });
@@ -191,6 +192,7 @@
     return page('🍔 Burger Technique', 'learn', `<section class="card acpanel"><p><b>1 Count. 2 Find the targets. 3 Find the move.</b> A calm way to find winning moves in your own games. A target is anything weak that you can attack. At the end you will know 24 patterns by heart.</p>${`<div class="tbar"><i style="width:${Math.round(100 * n / ALL.length)}%"></i></div>`}<p class="acnote">${n} of ${ALL.length} lessons</p>${nx ? `<a class="btn main" href="#${START}/l/${nx[0]}">${n ? 'Next' : 'Start'}: ${nx[1]}</a>` : ''}</section>
       ${way(`#${START}/today`, '🧠', 'Today\'s revision', d ? `${d} pattern${d > 1 ? 's' : ''} due, without their names` : 'Nothing due. You can still practise.')}
       ${way(`#${START}/count`, '⚖️', 'Counting trainer', M.n ? `${M.ok} of ${M.n} right, best run ${M.best}${M.fast ? `, fastest ${M.fast} s` : ''}. New boards without end.` : 'Practise step 1 until it takes three seconds. New boards never run out.')}
+      ${way(`#${START}/ladder`, '🪜', 'Burger Ladder: beginner to master', `Six levels. Solve every puzzle yourself. ${st().ladder || 0} of 6 passed.`)}
       ${way(`#${START}/ahead`, '👁', 'See ahead and judge', `Depth trainer and dream states. ${T.depth.by[1] ? `You are at ${T.depth.lv} half-move${T.depth.lv > 1 ? 's' : ''}.` : 'How many moves can you hold in your head?'}`)}
       ${way(`#${START}/wall`, '📒', 'My Target Repertoire', `${Object.keys(T.pat).length} of 24 patterns on your wall`)}
       ${way('burger-lab/', '🔬', 'Burger Lab', 'Thousands of puzzles, every step explained')}
@@ -210,7 +212,7 @@
   const run = () => { const R = Bu.run; main.innerHTML = page(esc(R.title), ['depth', 'covered', 'slow', 'dreams'].includes(key) ? START + '/ahead' : START, lessonBar() + Bu.html(), 'acrun bufit'); Bu.fit(main); };
   function view(r) {
     Bu.base = 'burger/'; Bu.host = { root: () => main, draw: () => { if (tab === 'learn' && learnRoute[0] === 'burger' && Bu.run) run(); }, xp: n => Progress.addXP(n) };
-    const k = r.join('/'), kind = r[0]; if (!kind || kind === 'wall' || kind === 'ahead' || !RUNS[kind] || (kind === 'l' && !lesson(r[1])) || (kind === 'p' && !byId[r[1]]) || (kind === 'exam' && !ready())) { key = ''; Bu.stop(); main.innerHTML = kind === 'ahead' ? ahead() : kind === 'wall' || kind === 'exam' ? wall() : home(); return; }
+    const k = r.join('/'), kind = r[0]; if (kind === 'drill') { key = ''; Bu.stop(); window.BurgerDrills.show(main, r[1]); return; } if (!kind || kind === 'wall' || kind === 'ahead' || (kind === 'ladder' && !r[1]) || !RUNS[kind] || (kind === 'l' && !lesson(r[1])) || (kind === 'p' && !byId[r[1]]) || (kind === 'exam' && !ready())) { key = ''; Bu.stop(); main.innerHTML = kind === 'ladder' ? page('Burger Ladder', START, window.BurgerLadder.list(), 'achome') : kind === 'ahead' ? ahead() : kind === 'wall' || kind === 'exam' ? wall() : home(); return; }
     if (key === k && Bu.run) return run();
     const wait = t => { main.innerHTML = page('Burger Technique', START, t); };
     if (failed === k) { failed = ''; return wait(emptyCard('📡', 'Not loaded', 'Open it once with internet so it can be saved on this device.')); }
@@ -222,7 +224,7 @@
   function click(e) {
     const a = e.target.closest('[data-bucourse]');
     if (a) { e.preventDefault(); if (a.dataset.bucourse === 'retry') { const E = st().exam, res = {}; PATTERNS.forEach(q => { res[q.id] = !E.miss.includes(q.id); }); st().ex = { left: E.miss.slice(), res }; Bu.keep(); } again(); return true; }
-    return Bu.click(e);
+    return window.BurgerDrills.click(e) || Bu.click(e);
   }
   const card = () => { const n = ALL.filter(l => st().les[l[0]]).length, d = Bu.due().length; return `<a class="card trow tcard" href="#${START}"><span class="tpc">🍔</span><span class="tn"><b>Burger Technique</b><small>Find tactics in three steps: count, targets, move. ${n ? `${n} of ${ALL.length} lessons${d ? `, ${d} due today` : ''}.` : '24 patterns to know by heart.'}</small></span><span class="tst">›</span></a>`; };
   window.BurgerCourse = { view, click, card, lessons: ALL.map(l => l[0]) };
