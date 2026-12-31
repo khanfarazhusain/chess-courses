@@ -1,0 +1,22 @@
+name: Calculation puzzles check
+# Stockfish checks every puzzle of the calculation course and lab.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['app/calc/data/**', 'app/tools/calc/verify.mjs', '.github/workflows/calc-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node app/tools/calc/verify.mjs ${{ matrix.part }}/20 bad-${{ matrix.part }}.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bad-${{ matrix.part }}', path: 'bad-${{ matrix.part }}.json' }

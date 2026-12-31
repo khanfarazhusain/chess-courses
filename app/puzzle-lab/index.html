@@ -72,7 +72,7 @@ html[data-mode=dark] a{color:#9FC4FF}html[data-mode=dark] header a{color:#fff}
 <div class="row">
 <div id="list"></div>
 <div><div id="boardwrap"><div id="board"></div><svg id="arrows" viewBox="0 0 8 8"></svg></div>
-<div class="nav"><button id="prev">◀ Back</button><button id="next">Solution move ▶</button><span id="cmhere"></span><span id="step" class="muted"></span></div></div>
+<div class="nav"><button id="prev">◀ Back</button><button id="next">Solution move ▶</button><label id="hidebox"><input type="checkbox" id="hideans"> 🙈 Hide answer</label><span id="cmhere"></span><span id="step" class="muted"></span></div></div>
 <div>
 <div class="card" id="calc">
 <div class="nav" style="margin-top:0"><button class="main" id="start">🧮 Show calculation</button><button id="method">📋 Method</button><button id="loose">🔍 Loose pieces</button></div>
@@ -178,13 +178,19 @@ function show(){
   const xy=s=>{const f=F.indexOf(s[0]),r=+s[1];return flip?[7-f+.5,r-.5]:[f+.5,8-r+.5]};
   const arrow=(u,col,w)=>{const [a,b]=xy(u.slice(0,2)),[d,e]=xy(u.slice(2,4));return `<g stroke="${col}" fill="${col}" opacity=".8"><line x1="${a}" y1="${b}" x2="${d}" y2="${e}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${d}" cy="${e}" r="${w*1.6}"/></g>`};
   let svg='';const solver=!!cur.moves[ply+1]&&ply%2===0,want=cur.moves[ply+1];
-  if(solver){svg+=arrow(want,'#1a8f3c',.18);for(const [k] of CFG){const o=res(cur,k);if(o&&!o.solved&&o.at===ply/2&&o.got[o.at])svg+=arrow(o.got[o.at].u,COL[k],.09)}}
+  const hidden=$('hideans').checked&&revealed!==cur;
+  if(solver&&!hidden){svg+=arrow(want,'#1a8f3c',.18);for(const [k] of CFG){const o=res(cur,k);if(o&&!o.solved&&o.at===ply/2&&o.got[o.at])svg+=arrow(o.got[o.at].u,COL[k],.09)}}
   $('arrows').innerHTML=svg;
   looseShow();
   clearCalc();
   $('step').textContent=`${c.turn()==='w'?'White':'Black'} to move · step ${ply+1} of ${Math.max(1,cur.moves.length)}`;
-  info(c);
+  if(hidden){$('info').innerHTML='<p><b>Answer hidden.</b> Solve the position first.</p><button id="reveal" class="main">👁 Show answer</button>';$('reveal').onclick=()=>{revealed=cur;show()}}
+  else info(c);
 }
+/* the answer of a puzzle stays hidden until asked for, when the box is ticked */
+let revealed=null;
+$('hideans').checked=localStorage.getItem('lab_hide')==='1';
+$('hideans').onchange=()=>{try{localStorage.setItem('lab_hide',$('hideans').checked?'1':'0')}catch(e){}revealed=null;if(cur)show()};
 const sanOf=(n,u)=>{const m=mv(position(n),u);return m?m.san:u};
 function info(){
   if(cur.review){const i=cur.review.i,m=cur.review.moves[i];

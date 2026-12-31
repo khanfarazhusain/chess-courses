@@ -1,10 +1,10 @@
 /* The app frame: one top bar (back + page name), a phone bar with five places, a PC side menu with groups. */
 (function () {
   const main = document.getElementById('main'), top = document.querySelector('.top .wrap'), chips = document.getElementById('chips');
-  const I = { home: '🏠', learn: '🎓', practice: '🎯', play: '♞', more: '☰', analyze: '🔍', games: '📚', gm: '📖', board: '♟', lab: '🧪', burger: '🔬', settings: '⚙' };
+  const I = { home: '🏠', learn: '🎓', practice: '🎯', play: '♞', more: '☰', analyze: '🔍', games: '📚', gm: '📖', board: '♟', lab: '🧪', burger: '🔬', calc: '🧮', settings: '⚙' };
   /* id, name, where it goes, shown on the phone bar */
   const GROUPS = [
-    ['Train', [['home', 'Home', 'home', 1], ['learn', 'Learn', 'learn', 1], ['practice', 'Practice', 'practice', 1], ['lab', 'Puzzle Lab', 'puzzle-lab/'], ['burger', 'Burger Lab', 'burger-lab/']]],
+    ['Train', [['home', 'Home', 'home', 1], ['learn', 'Learn', 'learn', 1], ['practice', 'Practice', 'practice', 1], ['lab', 'Puzzle Lab', 'puzzle-lab/'], ['burger', 'Burger Lab', 'burger-lab/'], ['calc', 'Calc Lab', 'learn/calc/lab']]],
     ['Play', [['play', 'Play', 'play', 1], ['games', 'My games', 'games']]],
     ['Study', [['analyze', 'Analyze', 'study/analyze/now'], ['board', 'Free board', 'study/board'], ['gm', 'Library', 'study']]],
     ['', [['settings', 'Settings', 'settings']]],
@@ -25,6 +25,7 @@
     if (to === 'games' || to === 'play') { if (window.Lichess) Lichess.leave(); Play.menu(); }
     if (to === 'games') { go('play'); if (!click('[data-pmodesel=games]')) { click('.pmodes'); click('[data-pmodesel=games]'); } return; }
     if (to === 'play') { go('play'); click('.pmodes'); return; }
+    if (to === 'learn/calc/lab') { location.hash = '#' + to; return; }
     go(to);
   }
   const more = on => { nav.classList.toggle('open', on); nav.querySelector('.more').setAttribute('aria-expanded', on); };

@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v441';
+const C = 'chess-course-v442';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -20,7 +20,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   ...['fhk-engine.js', 'me-worker.js', 'me-engine.js', 'me-explain.js', 'me-rules.js', 'fhk-wasm.js', 'fhk-analyze.js', 'fhk-coach.js', 'fhk-ideas.js', 'fhk-more.js', 'fhk-openings.js', 'fhk-verified.js', 'fhk.wasm', 'fhk-net.bin'].map(f => 'engines/fhk/' + f),
   'board/board.js', 'board/board.css', 'board/calc.js', 'board/calc.css',
   // Burger Technique: the course, its lab page and what the lessons need; the big puzzle files are saved when they are used
-  'burger-lab/', 'burger-mine/', 'burger/drills.json', 'burger/coursex.json', 'burger/endgames.json', ...['scan', 'patterns', 'burger', 'depth', 'cards', 'course', 'lab', 'upgrade', 'v4', 'mine', 'ladder', 'drills'].map(f => 'burger/' + f + '.js'), 'burger/burger.css', ...['index', 'examples', 'positions', 'depth', 'games', 'dreams', 'geo', 'quiet', 'themes', 'ladder'].map(f => 'burger/data/' + f + '.json'),
+  'calc/calc.js', 'calc/calc.css', ...[1, 3, 5, 7, 9, 11, 13, 15].map(p => `calc/data/p${p}.json`), 'burger-lab/', 'burger-mine/', 'burger/drills.json', 'burger/coursex.json', 'burger/endgames.json', ...['scan', 'patterns', 'burger', 'depth', 'cards', 'course', 'lab', 'upgrade', 'v4', 'mine', 'ladder', 'drills'].map(f => 'burger/' + f + '.js'), 'burger/burger.css', ...['index', 'examples', 'positions', 'depth', 'games', 'dreams', 'geo', 'quiet', 'themes', 'ladder'].map(f => 'burger/data/' + f + '.json'),
   // Puzzle Lab: its page, puzzles and saved results
   'puzzle-lab/', ...['tune', 'hidden', 'quiet', 'runs', 'before.tune', 'before.hidden', 'before.quiet', 'after.tune', 'after.hidden', 'after2.tune', 'after2.hidden', 'after2.quiet', 'after3.tune', 'after3.hidden', 'after3.quiet'].map(f => `puzzle-lab/${f}.json`),
   // board pieces: every 2D style and the 3D pieces
