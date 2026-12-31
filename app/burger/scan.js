@@ -77,10 +77,10 @@
     for (const i of foes) {
       const p = b[i], a = hits[i].length, d = guards[i].length, ar = [...hits[i].map(j => [sq(j), sq(i), 'hit']), ...guards[i].map(j => [sq(j), sq(i), 'guard'])], x = { a, d, ar }; if (p.t === 'k') continue;
       const win = wins(b, i, me) > 0;
-      if (!d && a) add(0, 'free', i, `The ${N(i)} is attacked ${a === 1 ? 'once' : a + ' times'} and nobody defends it.`, x);
-      else if (!d && p.t !== 'p') add(0, 'loose', i, `The ${N(i)} has 0 attackers and 0 defenders. It is loose: any new attack on it is a threat.`, x);
-      else if (win) add(0, 'short', i, a > d ? `The ${N(i)} has ${a} attackers and only ${d} defender${d > 1 ? 's' : ''}.` : hits[i].some(j => VAL[b[j].t] < VAL[p.t]) ? `The ${N(i)} is defended, but a cheaper piece attacks it.` : `The ${N(i)} looks guarded, but a second attacker stands behind the first one.`, x);
-      else if (a && a === d) add(0, 'equal', i, `The ${N(i)} has ${a} attacker${a > 1 ? 's' : ''} and ${d} defender${d > 1 ? 's' : ''}. Equal is only just enough: one more attacker, or one defender less, and it falls.`, x);
+      if (!d && a) add(0, 'free', i, `The ${N(i)} is attacked ${a === 1 ? 'once' : a + ' times'} and nobody protects it.`, x);
+      else if (!d && p.t !== 'p') add(0, 'loose', i, `The ${N(i)} has 0 attackers and 0 defenders. It is unprotected: any new attack on it is a threat.`, x);
+      else if (win) add(0, 'short', i, a > d ? `The ${N(i)} has ${a} attackers and only ${d} defender${d > 1 ? 's' : ''}.` : hits[i].some(j => VAL[b[j].t] < VAL[p.t]) ? `The ${N(i)} is protected, but a cheaper piece is attacking it.` : `The ${N(i)} looks safe, but a second attacker stands behind the first one.`, x);
+      else if (a && a === d) add(0, 'equal', i, `The ${N(i)} has ${a} attacker${a > 1 ? 's' : ''} and ${d} defender${d > 1 ? 's' : ''}. Equal is only just safe: one more attacker, or one defender less, and it falls.`, x);
     }
     const loose = i => !guards[i].length;
     // 2 Lines: pins, pieces in one line, a piece in front of my own line piece
@@ -92,7 +92,7 @@
         let k = step(j, d); while (k >= 0 && !b[k]) k = step(k, d); if (k < 0 || b[k].c !== he) continue;
         const good = b[k].t === 'k' || VAL[b[k].t] > VAL[t] || (loose(k) && b[k].t !== 'p'), ar = [[sq(i), sq(k), 'line']];
         if (!good) continue;
-        if (b[j].c === he && b[j].t !== 'k') { if (b[k].t === 'k' || VAL[b[k].t] > VAL[b[j].t]) add(1, 'pin', j, `The ${N(j)} is pinned to the ${NAME[b[k].t]}. It is a poor defender now, and it cannot run away.`, { ar, more: [sq(k)] }); }
+        if (b[j].c === he && b[j].t !== 'k') { if (b[k].t === 'k' || VAL[b[k].t] > VAL[b[j].t]) add(1, 'pin', j, `The ${N(j)} is pinned to the ${NAME[b[k].t]}. It is now a weak defender, and it cannot run away.`, { ar, more: [sq(k)] }); }
         else if (b[j].c === me && b[j].t !== 'k' && !(b[j].t === 'p' && (d === 8 || d === -8))) add(1, 'shield', k, `${own ? 'His' : 'Your'} ${N(j)} stands between ${own ? 'his' : 'your'} ${NAME[t]} and ${whose} ${N(k)}. When it moves away with a threat, the line opens.`, { ar, more: [sq(j)] });
       }
     }
@@ -106,7 +106,7 @@
         if (b[i].t === 'r' && b[j].t === 'r' && STR.includes(d)) continue;                    // two rooks guard each other
         const ends = [[i, -s], [j, s]].flatMap(([e, w]) => { const o = []; let y = step(e, w); while (y >= 0) { o.push(y); if (b[y]) break; y = step(y, w); } return o; });
         if (!mineGo.some(([t, to]) => slides(t, d) && ends.includes(to))) continue;           // no line piece of mine can get there in one move
-        add(1, 'aligned', b[i].t === 'k' ? j : i, `${own ? 'Your' : 'His'} ${N(i)} and ${N(j)} stand on one ${d === 8 ? 'file' : d === 1 ? 'rank' : 'diagonal'} with nothing between them. A line piece can hit both.`, { ar: [[sq(i), sq(j), 'line']], more: [sq(i), sq(j)] });
+        add(1, 'aligned', b[i].t === 'k' ? j : i, `${own ? 'Your' : 'His'} ${N(i)} and ${N(j)} stand in one ${d === 8 ? 'column' : d === 1 ? 'row' : 'diagonal'} with nothing between them. One rook, bishop or queen could attack both.`, { ar: [[sq(i), sq(j), 'line']], more: [sq(i), sq(j)] });
       }
     }
     // 3 Guards: a piece with a job it cannot leave
@@ -125,7 +125,7 @@
       const holes = ring.filter(j => !(b[j] && b[j].c === me) && hitters(b, j, me).length && hitters(b, j, he).length === 1), rank = king >> 3, back = rank === (he === 'w' ? 0 : 7), K = own ? 'Your' : 'His';
       const front = [-1, 0, 1].map(x => on((king & 7) + x, rank + (he === 'w' ? 1 : -1))).filter(j => j >= 0), shield = front.filter(j => b[j] && b[j].c === he && b[j].t === 'p').length, heavy = all(b, me).some(i => 'qr'.includes(b[i].t));
       const say = [];
-      if (back && heavy && !flee.some(j => j >> 3 !== rank)) say.push(['backrank', `${K} king has no way off the back rank. Every empty square there is a target.`]);
+      if (back && heavy && !flee.some(j => j >> 3 !== rank)) say.push(['backrank', `${K} king cannot get off the back rank (the last row). Every empty square there is a target.`]);
       if (holes.length) say.push(['hole', `${list(holes.map(sq))}: you hit ${holes.length > 1 ? 'these squares' : 'this square'} next to ${own ? 'your' : 'the'} king and only the king guards ${holes.length > 1 ? 'them' : 'it'}.`.replace('you hit', own ? 'he hits' : 'you hit')]);
       if (heavy && shield < 2 && !say.length) say.push(['open', `${K} king has ${shield ? 'one pawn' : 'no pawn'} in front of him. Lines to him are targets.`]);
       if (say.length) add(3, say[0][0], king, `${say.map(x => x[1]).join(' ')} He can go to ${flee.length ? list(flee.map(sq)) : 'no square at all'}.`.replace('He can go', own ? 'Your king can go' : 'He can go'), { more: holes.map(sq), flee: flee.map(sq) });
@@ -170,11 +170,11 @@
     const b = read(c.fen()), out = [], T = uci.slice(2, 4), N = (x, i) => `${NAME[x[i].t]} on ${sq(i)}`, add = (k, t, s, ar) => out.push({ k, t, sq: s || [T], ar: ar || [] }), k = kingOf(b, he);
     if (c.in_checkmate()) { add('mate', `${m.san} is mate.`, [sq(k)], hitters(b, k, me).map(j => [sq(j), sq(k), 'hit'])); return out; }
     if (m.captured) { const i = m.flags.includes('e') ? on(to & 7, from >> 3) : to, d = hitters(b0, i, he).length, a = hitters(b0, i, me).length;
-      add('take', d ? `It takes the ${NAME[m.captured]} (${a} attacker${a === 1 ? '' : 's'}, ${d} defender${d === 1 ? '' : 's'}).` : `It takes the loose ${NAME[m.captured]}: nobody defends it.`); }
+      add('take', d ? `It takes the ${NAME[m.captured]} (${a} attacker${a === 1 ? '' : 's'}, ${d} defender${d === 1 ? '' : 's'}).` : `It takes the unprotected ${NAME[m.captured]}: nobody protects it.`); }
     if (m.flags.includes('p')) add('queen', `The pawn becomes a ${NAME[m.promotion]}.`);
     const checks = c.in_check() ? hitters(b, k, me) : [];
-    if (checks.length > 1) add('double', 'Double check: two pieces check at once, so only a king move helps him.', [sq(k)], checks.map(j => [sq(j), sq(k), 'hit']));
-    else if (checks.length) add(checks[0] === to ? 'check' : 'opencheck', checks[0] === to ? 'It is check, so he must answer it first.' : `It opens the line of the ${N(b, checks[0])}: a discovered check.`, [sq(k)], [[sq(checks[0]), sq(k), 'hit']]);
+    if (checks.length > 1) add('double', 'Double check: two pieces give check at once, so he can only move his king.', [sq(k)], checks.map(j => [sq(j), sq(k), 'hit']));
+    else if (checks.length) add(checks[0] === to ? 'check' : 'opencheck', checks[0] === to ? 'It is check, so he must answer it first.' : `It opens the line of the ${N(b, checks[0])}: this is a discovered check (the check comes from the piece behind).`, [sq(k)], [[sq(checks[0]), sq(k), 'hit']]);
     // new hits on his pieces
     const hurts = i => b[i].t !== 'k' && wins(b, i, me) > 0, mine = [], line = [];
     for (const i of all(b, he)) { const now = hitters(b, i, me); if (b[i].t === 'p' && !hurts(i)) continue;
@@ -184,7 +184,7 @@
     if (line.length) add('open', `It opens a line: ${list(line.map(([i, j]) => `the ${N(b, j)} now hits the ${N(b, i)}`))}.`, line.map(x => sq(x[0])), line.map(([i, j]) => [sq(j), sq(i), 'hit']));
     // pins made by this move
     const pins = all(b, he).filter(i => b[i].t !== 'k' && b[i].t !== 'p' && pinned(b, i) && !(i !== to && b0[i] && pinned(b0, i)));
-    if (pins.length) add('pin', `It pins the ${N(b, pins[0])} to the king.`, [sq(pins[0])], [[sq(pinned(b, pins[0]).by), sq(k), 'line']]);
+    if (pins.length) add('pin', `It pins the ${N(b, pins[0])} to the king, so it cannot move.`, [sq(pins[0])], [[sq(pinned(b, pins[0]).by), sq(k), 'line']]);
     // a defender is cut off or gone
     const cut = all(b, he).filter(i => b[i].t !== 'k' && b0[i] && hitters(b, i, me).length && hitters(b0, i, he).length && !hitters(b, i, he).length);
     if (cut.length) add('guard', `The ${N(b, cut[0])} has lost its defender.`, [sq(cut[0])]);
@@ -198,13 +198,13 @@
     if (!checks.length) for (const i of mine.filter(i => !'p'.includes(b[i].t))) { if (!goes(b, i).some(j => { const x = b[j], p = b[i]; b[j] = p; b[i] = null; const bad = wins(b, j, me) > (x ? VAL[x.t] : 0); b[j] = x; b[i] = p; return !bad; })) { add('trap', `The ${N(b, i)} has no safe square left. It is trapped.`, [sq(i)]); break; } }
     if (!out.length) {
       const f = new Chess(c.fen().replace(/ [wb] /, ` ${me} `).replace(/ \S+ (\d+) (\d+)$/, ' - $1 $2')), mt = c.in_check() ? null : f.moves({ verbose: true }).find(x => x.san.includes('#'));
-      if (mt) add('threat', `A quiet move with a big threat: ${mt.san} next.`, [mt.to], [[mt.from, mt.to, 'hit']]);
+      if (mt) add('threat', `A quiet move with a big threat: ${mt.san} comes next.`, [mt.to], [[mt.from, mt.to, 'hit']]);
       const ok = b[ix(T)], f0 = room(b0, he), f1 = room(b, he), k1 = kingOf(b, me), dk = Math.abs((k & 7) - (k1 & 7)), dr = Math.abs((k >> 3) - (k1 >> 3)), ends = b.every(x => !x || 'kp'.includes(x.t));
       const lost = f0.filter(j => !f1.includes(j));
-      if (!mt && ok.t === 'k' && ends && ((dk === 2 && !dr) || (dr === 2 && !dk))) add('opposition', 'The kings face each other with one square between them, and it is his move. He must step aside: that is the opposition.', [T, sq(k)]);
-      else if (!mt && ok.t === 'p') add('push', `The pawn is one step closer to queening. Count the squares in front of it.`, [T]);
+      if (!mt && ok.t === 'k' && ends && ((dk === 2 && !dr) || (dr === 2 && !dk))) add('opposition', 'The kings face each other with one square between them, and it is his turn. He must step aside: this is called the opposition.', [T, sq(k)]);
+      else if (!mt && ok.t === 'p') add('push', `The pawn is one step closer to becoming a queen. Count the squares in front of it.`, [T]);
       else if (!mt && lost.length) add('cage', `It takes ${list(lost.map(sq))} away from his king.`, lost.map(sq));
-      else if (!mt) add('quiet', 'No check, no capture and no new attack: a waiting or improving move. Watch what he has to give up now.', [T]);
+      else if (!mt) add('quiet', 'No check, no capture and no new attack: a waiting move or a move that improves a piece. Watch what he is forced to give up now.', [T]);
     }
     return out;
   }

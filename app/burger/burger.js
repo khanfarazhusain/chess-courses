@@ -62,26 +62,26 @@
     }
     return { dim, keepSq, steps };
   }
-  const GOAL = d => (d <= -2 ? 'You are behind. A small plus is not enough: look for a real win of material, mate, or a draw by checks.' : d >= 2 ? 'You are ahead. Pick the safe way: win more if it is clean, and every fair trade helps you.' : 'It is about level. One clean target is enough to decide the game.');
+  const GOAL = d => (d <= -2 ? 'You have less material. Winning a little is not enough: look to win a lot, to give mate, or to draw by repeated checks.' : d >= 2 ? 'You have more material. Choose the safe way: win more only if it is risk free. Every fair exchange helps you.' : 'Material is about equal. One clear target is enough to decide the game.');
   function matFrames(fen) {
-    const me = fen.split(' ')[1], L = leftOver(fen), d = S.scan(fen).mat.diff, F = [{ h: 'Step 1: count the material', fen, t: ['Do not add up all the pieces. Take away equal pairs, and count only what is left.', 'Queen 9, rook 5, bishop 3, knight 3, pawn 1.'] }];
+    const me = fen.split(' ')[1], L = leftOver(fen), d = S.scan(fen).mat.diff, F = [{ h: 'Step 1: count the material', fen, t: ['Do not add up all the pieces. Cross out equal pairs (his knight with your knight), and count only what is left.', 'Points: queen 9, rook 5, bishop 3, knight 3, pawn 1.'] }];
     for (const s of L.steps) if (s.w || s.b) F.push({ h: s.n, fen, dim: s.dim, sq: s.rest.map(q => [q, 'own']), t: [`White ${s.w}, Black ${s.b}. ${s.m ? `Take away ${pl(s.m, 'pair')}.` : 'No pair to take away.'} ${s.w === s.b ? 'Nothing is left.' : `${s.w > s.b ? 'White' : 'Black'} keeps ${Math.abs(s.w - s.b)} extra: ${Math.abs(s.w - s.b) * s.v} point${Math.abs(s.w - s.b) * s.v === 1 ? '' : 's'}.`}`] });
     const sum = c => L.keepSq.filter(x => x[1] === c).map(x => x[2]), T = c => (sum(c).length ? `${sum(c).join(' + ')}${sum(c).length > 1 ? ' = ' + sum(c).reduce((a, x) => a + x, 0) : ''}` : '0');
-    F.push({ h: `The count: ${sgn(d)} for ${side(me)}`, fen, dim: L.dim, sq: L.keepSq.map(x => [x[0], x[1] === me ? 'ok' : 'hit']), t: [`Left over for you: ${T(me)}. Left over for him: ${T(opp(me))}. So ${d ? `you are ${d > 0 ? 'ahead' : 'behind'} by ${Math.abs(d)}` : 'it is level'}.`, `<b>Your goal:</b> ${GOAL(d)}`] });
+    F.push({ h: `The count: ${sgn(d)} for ${side(me)}`, fen, dim: L.dim, sq: L.keepSq.map(x => [x[0], x[1] === me ? 'ok' : 'hit']), t: [`What is left for you: ${T(me)}. What is left for him: ${T(opp(me))}. So ${d ? `you are ${d > 0 ? 'ahead' : 'behind'} by ${Math.abs(d)}` : 'it is level'}.`, `<b>Your goal:</b> ${GOAL(d)}`] });
     return F;
   }
   const strong = x => !x.pawn || x.f > 0;
   const order = L => L.slice().sort((a, b) => (strong(b) - strong(a)) || (['free', 'short', 'equal', 'loose'].indexOf(a.k) - ['free', 'short', 'equal', 'loose'].indexOf(b.k)));
   function fingerFrame(fen, f, key) {
     const L = order(S.scan(fen).his.filter(x => x.f === f && (strong(x) || x.k !== 'equal'))), items = L.slice(0, 6).map(x => ({ t: x.t, sq: [[x.sq, 'hit'], ...(x.more || []).filter(q => q !== x.sq).map(q => [q, 'line'])], ar: x.ar, key: key && (x.sq === key || (x.more || []).includes(key)) }));
-    return { h: `${FINGERS[f][1]} ${FINGERS[f][0]}: ${FINGERS[f][3]}`, fen, items, sq: items.map(x => x.sq[0]), ar: f === 0 ? [] : items.flatMap(x => x.ar), t: [items.length ? 'Tap a line to see it alone on the board.' : 'Nothing here. Go to the next finger.'] };
+    return { h: `${FINGERS[f][1]} ${FINGERS[f][0]}: ${FINGERS[f][3]}`, fen, items, sq: items.map(x => x.sq[0]), ar: f === 0 ? [] : items.flatMap(x => x.ar), t: [items.length ? 'Tap a line to see only that one on the board.' : 'Nothing here. Go to the next finger.'] };
   }
   const targetFrames = (fen, key) => FINGERS.map((x, f) => fingerFrame(fen, f, key));
   function ownFrame(fen) {
     const L = order(S.scan(fen).own.filter(x => (x.f === 0 && (!x.pawn || x.k !== 'equal')) || x.f === 3 || x.k === 'pin' || x.k === 'shield')).slice(0, 6), items = L.map(x => ({ t: x.t, sq: [[x.sq, 'own']], ar: x.ar }));
-    return { h: 'Turn the board round: what are his targets?', fen, flip: true, items, sq: items.map(x => x.sq[0]), t: [items.length ? 'You sit in his chair now. These are your weak points.' : 'You have no weak point. You can look for your own chance without worry.'] };
+    return { h: 'Now look from his side: which of your pieces are targets for him?', fen, flip: true, items, sq: items.map(x => x.sq[0]), t: [items.length ? 'Imagine you are in his chair. These are your weak points.' : 'You have no weak point. You can look for your own chance without worry.'] };
   }
-  const keyText = (p, k) => { if (p.quiet) return p.quiet.t; const x = S.scan(p.fen).his.filter(y => y.sq === k.sq || (y.more || []).includes(k.sq)); return k.k === 'mate' ? 'The target is his king.' : k.k === 'queen' ? `The target is the queening square ${k.sq}.` : k.k === 'square' ? `The target is the square ${k.sq}.` : `The line wins the ${NAME[k.piece]}${k.sq === k.now ? ` on ${k.sq}` : `. It stands on ${k.sq} now and falls on ${k.now}`}.${x.length ? '' : ' It does not look weak yet: the moves make it a target.'}`; };
+  const keyText = (p, k) => { if (p.quiet) return p.quiet.t; const x = S.scan(p.fen).his.filter(y => y.sq === k.sq || (y.more || []).includes(k.sq)); return k.k === 'mate' ? 'The target is his king.' : k.k === 'queen' ? `The target is the square ${k.sq}, where a pawn can become a queen.` : k.k === 'square' ? `The target is the square ${k.sq}.` : `The line wins the ${NAME[k.piece]}${k.sq === k.now ? ` on ${k.sq}` : `. It stands on ${k.sq} now and falls on ${k.now}`}.${x.length ? '' : ' It does not look weak yet: the moves make it a target.'}`; };
   /* what each move of the line does, one frame per move */
   function lineFrames(p, from = 0) {
     const F = [], me = p.me;
@@ -97,7 +97,7 @@
     if (p.quiet) return null;
     const a = S.score(p.fen), c = after(p.fen, p.line), k = S.key(p); if (k.k === 'mate') return null;
     const swap = c.fen().replace(/ [wb] /, ` ${p.me} `), z = S.score(swap);
-    return { h: 'The threat score', fen: c.fen(), t: [`Before: you could win ${a[0]}, he could win ${a[1]}. That is ${a[0]}–${a[1]}.`, `After the line: ${z[0]}–${z[1]}.${k.gain ? ` Material changed by ${sgn(k.gain)}.` : ''}`, 'A good move does not only add to your side of the score. The best one lowers his side too.'] };
+    return { h: 'The threat score', fen: c.fen(), t: [`Before: you could win ${a[0]}, he could win ${a[1]}. That is ${a[0]}–${a[1]}.`, `After the line: ${z[0]}–${z[1]}.${k.gain ? ` Material changed by ${sgn(k.gain)}.` : ''}`, 'A good move does not only raise your score. The best move also lowers his.'] };
   }
   /* tempting moves that fail, each with his answer */
   function wrongFrames(p, n = 2) {
@@ -110,7 +110,7 @@
     return F;
   }
   function ruleFrame(p) { const q = byId[p.pats[0]]; if (!q) return null; return { h: `📒 Remember: ${q.name}`, fen: p.fen, last: '', ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [`<b>Sign:</b> ${q.see}`, `<b>Rule:</b> ${q.rule}`, `<b>Ask yourself:</b> ${q.ask}`, `<b>Common mistake:</b> ${q.trap}`], card: 1 }; }
-  function keyFrame(p) { if (p.quiet) return { h: p.quiet.name, fen: p.fen, sq: p.quiet.sq, ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [p.quiet.t, p.quiet.plan, `The move is <b>${e(san(p.fen, p.line[0]))}</b>.`] }; const k = S.key(p), q = byId[p.pats[0]], D = S.does(p.fen, p.line[0], p.line[1]); return { h: 'Step 3: the move that hits the target', fen: p.fen, sq: [[k.sq, 'hit']], ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [keyText(p, k), ...(q ? [`Finger: ${FINGERS[q.f][1]} ${FINGERS[q.f][0]}. Pattern: <b>${q.name}</b>. ${q.rule}`] : []), `So the move is <b>${e(san(p.fen, p.line[0]))}</b>. ${D[0] ? D[0].t : ''}`] }; }
+  function keyFrame(p) { if (p.quiet) return { h: p.quiet.name, fen: p.fen, sq: p.quiet.sq, ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [p.quiet.t, p.quiet.plan, `The move is <b>${e(san(p.fen, p.line[0]))}</b>.`] }; const k = S.key(p), q = byId[p.pats[0]], D = S.does(p.fen, p.line[0], p.line[1]); return { h: 'Step 3: the move that attacks the target', fen: p.fen, sq: [[k.sq, 'hit']], ar: [[p.line[0].slice(0, 2), p.line[0].slice(2, 4), 'move', 1]], t: [keyText(p, k), ...(q ? [`Finger: ${FINGERS[q.f][1]} ${FINGERS[q.f][0]}. Pattern: <b>${q.name}</b>. ${q.rule}`] : []), `So the move is <b>${e(san(p.fen, p.line[0]))}</b>. ${D[0] ? D[0].t : ''}`] }; }
   /* the whole burger on one position */
   const fullFrames = p => [...matFrames(p.fen), ...targetFrames(p.fen, S.key(p).sq), ownFrame(p.fen), keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
   const reviewFrames = p => [keyFrame(p), ...lineFrames(p), scoreFrame(p), ...wrongFrames(p), ruleFrame(p)].filter(Boolean);
@@ -169,10 +169,10 @@
   function choice(x) {
     if (T.ch) return T.ch;
     if (x.k === 'ask') return (T.ch = x);
-    if (x.k === 'finger') { const f = [...new Set(x.p.pats.map(id => byId[id].f))]; T.ch = { q: 'Which finger decides here?', opts: FINGERS.map((y, i) => [`${y[1]} ${y[0]}`, f.includes(i)]), frames: () => f.map(i => fingerFrame(x.p.fen, i, S.key(x.p).sq)).concat(keyFrame(x.p)), kind: FINGERS[f[0]][0] }; }
+    if (x.k === 'finger') { const f = [...new Set(x.p.pats.map(id => byId[id].f))]; T.ch = { q: 'Which finger is used here?', opts: FINGERS.map((y, i) => [`${y[1]} ${y[0]}`, f.includes(i)]), frames: () => f.map(i => fingerFrame(x.p.fen, i, S.key(x.p).sq)).concat(keyFrame(x.p)), kind: FINGERS[f[0]][0] }; }
     if (x.k === 'name') { const q = byId[x.p.pats[0]], no = PATTERNS.filter(y => !x.p.pats.includes(y.id)), same = shuffle(no.filter(y => y.f === q.f)).slice(0, 1); T.ch = { q: 'Which pattern is on the board?', opts: shuffle([q, ...same, ...shuffle(no.filter(y => !same.includes(y))).slice(0, 3 - same.length)]).map(y => [y.name, y.id === q.id]), frames: () => [keyFrame(x.p), ruleFrame(x.p)], kind: FINGERS[q.f][0] }; }
-    if (x.k === 'sign') { const q = byId[x.id], no = shuffle(PATTERNS.filter(y => y.id !== q.id && y.id !== 'sacrifice')).slice(0, 3); const how = Math.floor(Math.random() * 2); T.ch = how ? { q: 'You see this sign. Which pattern is it?', t: q.see, opts: shuffle([q, ...no]).map(y => [y.name, y === q]) } : { q: `${q.name}: what is the rule?`, opts: shuffle([q, ...no]).map(y => [y.rule, y === q]) }; T.ch.note = `<b>${q.name}.</b> ${q.rule}`; }
-    if (x.k === 'safe') { T.ch = { q: `Is ${e(san(x.p.fen, x.u))} a good move here?`, t: 'Find his best answer before you say yes. Look at his checks and captures, then at your loose pieces.', opts: [['Yes, it is good', x.good], ['No, he has an answer', !x.good]], kind: 'Safety', frames: () => {
+    if (x.k === 'sign') { const q = byId[x.id], no = shuffle(PATTERNS.filter(y => y.id !== q.id && y.id !== 'sacrifice')).slice(0, 3); const how = Math.floor(Math.random() * 2); T.ch = how ? { q: 'You see this sign on the board. Which pattern is it?', t: q.see, opts: shuffle([q, ...no]).map(y => [y.name, y === q]) } : { q: `${q.name}: what is the rule?`, opts: shuffle([q, ...no]).map(y => [y.rule, y === q]) }; T.ch.note = `<b>${q.name}.</b> ${q.rule}`; }
+    if (x.k === 'safe') { T.ch = { q: `Is ${e(san(x.p.fen, x.u))} a good move here?`, t: 'Before you say yes, think of his best reply. Look at his checks and captures, then at your unprotected pieces.', opts: [['Yes, it is good', x.good], ['No, he has a good reply', !x.good]], kind: 'Safety', frames: () => {
       const y = at(x.p, 0).find(m => m.u === x.u), best = Math.max(...at(x.p, 0).map(m => m.v)), c = after(x.p.fen, [x.u]), f1 = c.fen(), F = [{ h: `After ${e(san(x.p.fen, x.u))}`, fen: f1, last: x.u.slice(0, 4), slide: true, t: S.does(x.p.fen, x.u, y.r[0]).slice(0, 3).map(d => d.t), ar: y.r[0] ? [[y.r[0].slice(0, 2), y.r[0].slice(2, 4), 'his']] : [] }];
       if (y.r[0]) { const D = S.does(f1, y.r[0], y.r[1]), s = san(f1, y.r[0]); play(c, y.r[0]); F.push({ h: `His best answer: ${e(s)}`, fen: c.fen(), last: y.r[0].slice(0, 4), slide: true, ar: D.flatMap(d => d.ar).slice(0, 4), t: [...D.slice(0, 3).map(d => hisWords(d.t)), `<b>Now ${words(y.v)}.</b>${x.good ? '' : ` The right move was ${e(san(x.p.fen, x.p.line[0]))}: ${words(best)}.`}`] }); }
       return x.good ? F : F.concat(reviewFrames(x.p)); } }; }
@@ -212,7 +212,7 @@
       return board(c, flip, { last: f.last, slide: f.slide && T.go > 0, n: serial, sq: it ? it.sq : f.sq || [], ar, dim: f.dim }) + turnHTML(f.fen, me) + (keys.length ? `<p class="acnote">${keys.map(k => KEYNAME[k]).filter(Boolean).join(', ')}</p>` : ''); }
     if (x.k === 'recall' || x.k === 'sign' || x.k === 'sweep') return `<div class="buhand">${FINGERS.map((y, i) => `<div class="${x.id && byId[x.id].f === i && (T.over || T.show) ? 'on' : ''}"><i>${y[1]}</i><b>${x.k === 'sweep' && !T.over ? (T.tap.length > i ? FINGERS[T.tap[i]][0] : '?') : y[0]}</b><small>${y[2]}</small></div>`).join('')}</div>`;
     const c = T.c || new Chess(x.show || T.fen), flip = (me === 'b') !== (x.k === 'tap' && x.side === 'own');
-    if (x.cover) { const z = new Chess(x.show || T.fen); z.clear(); return `<div class="bucover">${board(z, flip, { on: T.tap, cover: 1 })}</div><p class="acnote">The board is covered. The picture is in your head.</p>`; }
+    if (x.cover) { const z = new Chess(x.show || T.fen); z.clear(); return `<div class="bucover">${board(z, flip, { on: T.tap, cover: 1 })}</div><p class="acnote">The board is hidden. Keep the picture in your head.</p>`; }
     if (x.k === 'blind') return board(c, flip, { on: T.tap }) + turnHTML(T.fen, me);
     return board(c, flip, { last: T.last, slide: T.slide, n: serial, sel: T.sel, on: x.k === 'tap' ? T.tap : [], sq: x.k === 'count' ? [[x.sq, 'line']] : [], ar: T.ar || (x.k === 'safe' ? [[x.u.slice(0, 2), x.u.slice(2, 4), 'move']] : []), dim: T.off, live: x.k === 'move', promo: T.promo }) + turnHTML(T.fen, me);
   }
@@ -238,22 +238,22 @@
     if (x.k === 'walk') return framePanel();
     if (T.over) return verdict() + (T.walk ? framePanel() : `<div class="tnav">${btn('next', 'Continue ›')}</div>`);
     const top = `<div class="actop"><span>${x.title || (x.p && R.lab ? `${LEVELS[levelOf(x.p.rating)][0]} · ${x.p.rating}` : '')}</span><span>${R.more ? '' : `${R.i + 1} / ${R.items.length}`}</span></div>`;
-    if (x.k === 'pairs') { const L = leftOver(T.fen), left = L.dim.length - T.off.length; return `${top}<h3>Take away the equal pairs</h3><p>Tap one of your pieces, then a piece of his with the same value. Both leave the count. Bishop and knight are equal.</p>${T.msg ? `<div class="tmsg bad">${T.msg}</div>` : ''}<p class="acnote">${left ? `${pl(left / 2, 'pair')} still on the board.` : 'No pair is left. Now count what you see.'}</p>${left ? '' : matAsk()}${left ? `<div class="tnav">${btn('give', 'Show me', 'ghost')}</div>` : ''}`; }
-    if (x.k === 'mat') return `${top}<h3>How many points are you ahead or behind?</h3><p>Take away equal pairs in your head. Count only what is left: queen 9, rook 5, bishop and knight 3, pawn 1.</p>${x.sans ? `<p>Play these moves in your head first, then count:</p><p class="bumoves">${x.sans.map(e).join(' &nbsp; ')}</p>` : ''}${matAsk()}`;
-    if (x.k === 'count') { const p = S.read(T.fen)[ix(x.sq)], w = p.c === me ? 'his' : 'your'; return `${top}<h3>Count the ${NAME[p.t]} on ${x.sq}</h3><p>How many of ${w} pieces attack it, and how many of ${w === 'his' ? 'your' : 'his'} own pieces defend it? The king counts too.</p>${stepper('a', T.a, 'Attackers')}${stepper('d', T.d, 'Defenders')}<div class="tnav">${btn('count', 'Check')}</div>`; }
-    if (x.k === 'tap') return `${top}<h3>${x.side === 'own' ? 'Turned round: tap your own weak pieces' : 'Tap his targets'}</h3><p>${x.side === 'own' ? 'Tap your pieces (not pawns) that have no defender, or as many attackers as defenders, or more.' : 'Tap every piece of his (not pawns) that has no defender, or as many attackers as defenders, or more. Also tap the king if he is in danger.'}</p><p class="acnote">${T.tap.length ? `Tapped: ${T.tap.join(', ')}` : 'Tap again to take one back.'}</p><div class="tnav">${btn('tap', T.tap.length ? 'Check my targets' : 'There is none')}</div>`;
-    if (x.k === 'blind') return `${top}<h3>See it in your head</h3><p>The board does not move. Play these moves in your mind:</p><p class="bumoves">${x.sans.map(e).join(' &nbsp; ')}</p><p>${x.q}</p><p class="acnote">${T.tap.length ? `Tapped: ${T.tap.join(', ')}` : 'Tap the square where it stands after the moves.'}</p>${x.sub ? `<p class="acnote">${x.sub}</p>` : ''}<div class="tnav">${btn('blind', 'Check', 'main', T.tap.length ? '' : 'disabled')}</div>`;
-    if (x.k === 'slow') { const n = x.sans.length, i = T.n; return i < n ? `${top}<h3>Move ${i + 1} of ${n}: ${e(x.sans[i])}</h3><p>Do not touch the board. Make this move in your head, slowly. Then notice:</p><ul class="acul">${x.notes[i].map(t => `<li>${t}</li>`).join('')}</ul><p class="acnote">So far: ${x.sans.slice(0, i + 1).map(e).join(' ')}</p><div class="tnav">${btn('slow', i === n - 1 ? 'I see it' : 'I see it, next move')}</div>`
-      : `${top}<h3>How clear is the picture?</h3><p>Be honest. Then the questions will show it.</p><div class="topts acw">${[100, 80, 60, 40, 20].map(v => `<button class="opt" data-bu="clear" data-v="${v}">${v}%</button>`).join('')}</div>`; }
+    if (x.k === 'pairs') { const L = leftOver(T.fen), left = L.dim.length - T.off.length; return `${top}<h3>Cross out the equal pieces</h3><p>Tap one of your pieces, then a piece of his with the same value. Both are removed from the count. Bishop and knight count as equal.</p>${T.msg ? `<div class="tmsg bad">${T.msg}</div>` : ''}<p class="acnote">${left ? `${pl(left / 2, 'pair')} still on the board.` : 'No equal pair is left. Now count what you see.'}</p>${left ? '' : matAsk()}${left ? `<div class="tnav">${btn('give', 'Show me', 'ghost')}</div>` : ''}`; }
+    if (x.k === 'mat') return `${top}<h3>How many points are you ahead or behind?</h3><p>Cross out equal pairs in your head. Count only what is left: queen 9, rook 5, bishop and knight 3, pawn 1.</p>${x.sans ? `<p>Play these moves in your head first, then count:</p><p class="bumoves">${x.sans.map(e).join(' &nbsp; ')}</p>` : ''}${matAsk()}`;
+    if (x.k === 'count') { const p = S.read(T.fen)[ix(x.sq)], w = p.c === me ? 'his' : 'your'; return `${top}<h3>Count the ${NAME[p.t]} on ${x.sq}</h3><p>How many of ${w} pieces attack it, and how many of ${w === 'his' ? 'your' : 'his'} own pieces protect it? Count the king too.</p>${stepper('a', T.a, 'Attackers')}${stepper('d', T.d, 'Defenders')}<div class="tnav">${btn('count', 'Check')}</div>`; }
+    if (x.k === 'tap') return `${top}<h3>${x.side === 'own' ? 'Turned round: tap your own weak pieces' : 'Tap his targets'}</h3><p>${x.side === 'own' ? 'Tap your pieces (not pawns) that have no defender, or as many attackers as defenders, or more.' : 'Tap every piece of his (not pawns) that has no defender, or as many attackers as defenders, or more. Also tap the king if he is in danger.'}</p><p class="acnote">${T.tap.length ? `Tapped: ${T.tap.join(', ')}` : 'Tap again to remove one.'}</p><div class="tnav">${btn('tap', T.tap.length ? 'Check my targets' : 'There is none')}</div>`;
+    if (x.k === 'blind') return `${top}<h3>See it in your head</h3><p>The board will not move. Play these moves only in your mind:</p><p class="bumoves">${x.sans.map(e).join(' &nbsp; ')}</p><p>${x.q}</p><p class="acnote">${T.tap.length ? `Tapped: ${T.tap.join(', ')}` : 'Tap the square where it will be after these moves.'}</p>${x.sub ? `<p class="acnote">${x.sub}</p>` : ''}<div class="tnav">${btn('blind', 'Check', 'main', T.tap.length ? '' : 'disabled')}</div>`;
+    if (x.k === 'slow') { const n = x.sans.length, i = T.n; return i < n ? `${top}<h3>Move ${i + 1} of ${n}: ${e(x.sans[i])}</h3><p>Do not touch the board. Make this move slowly in your head. Then notice:</p><ul class="acul">${x.notes[i].map(t => `<li>${t}</li>`).join('')}</ul><p class="acnote">So far: ${x.sans.slice(0, i + 1).map(e).join(' ')}</p><div class="tnav">${btn('slow', i === n - 1 ? 'I see it' : 'I see it, next move')}</div>`
+      : `${top}<h3>How clear is the picture in your head?</h3><p>Be honest. The questions after this will check it.</p><div class="topts acw">${[100, 80, 60, 40, 20].map(v => `<button class="opt" data-bu="clear" data-v="${v}">${v}%</button>`).join('')}</div>`; }
     if (x.k === 'sweep') return `${top}<h3>The five fingers of step 2</h3><p>Tap them in order, from the thumb to the little finger.</p><div class="topts">${(T.opts = T.opts || shuffle([0, 1, 2, 3, 4])).filter(i => !T.tap.includes(i)).map(i => `<button class="opt" data-bu="sweep" data-v="${i}">${FINGERS[i][0]}</button>`).join('')}</div>`;
-    if (x.k === 'recall') { const q = byId[x.id]; return `${top}<h3>${q.name}</h3><p>Say aloud: what is the sign, and what is the rule? Then look.</p>${T.show ? `<div class="tmsg"><p><b>Sign:</b> ${q.see}</p><p><b>Rule:</b> ${q.rule}</p><p><b>Ask yourself:</b> ${q.ask}</p></div><div class="tnav">${btn('knew', 'Not yet', 'ghost', 'data-v="0"')}${btn('knew', 'I knew it', 'main', 'data-v="1"')}</div>` : `<div class="tnav">${btn('show', 'Show the rule')}</div>`}`; }
+    if (x.k === 'recall') { const q = byId[x.id]; return `${top}<h3>${q.name}</h3><p>Say it aloud: what is the sign, and what is the rule? Then look.</p>${T.show ? `<div class="tmsg"><p><b>Sign:</b> ${q.see}</p><p><b>Rule:</b> ${q.rule}</p><p><b>Ask yourself:</b> ${q.ask}</p></div><div class="tnav">${btn('knew', 'Not yet', 'ghost', 'data-v="0"')}${btn('knew', 'I knew it', 'main', 'data-v="1"')}</div>` : `<div class="tnav">${btn('show', 'Show the rule')}</div>`}`; }
     if (x.k === 'move') return movePanel(x, me, top);
     const ch = choice(x); return `${top}<h3>${ch.q}</h3>${ch.t ? `<p>${ch.t}</p>` : ''}<div class="topts">${ch.opts.map((o, i) => `<button class="opt" data-bu="opt" data-v="${i}">${o[0]}</button>`).join('')}</div>`;
   }
   const matAsk = () => `${stepper('n', T.n, 'Points')}<div class="tnav">${btn('mat', 'Check')}</div>`;
   function movePanel(x, me, top) {
     const q = byId[x.p.pats[0]];
-    return `${top}<h3>${T.ply ? 'Go on. Find the next move' : 'Find the move'}</h3>${T.msg ? `<div class="tmsg ${T.bad ? 'bad' : 'good'}" role="status">${T.msg}</div>` : `<p>${x.hint ? `${x.hint}` : 'Name the target first. Then hit two targets at once, or trap one, or save yours with a threat.'}</p>`}
+    return `${top}<h3>${T.ply ? 'Go on. Find the next move' : 'Find the move'}</h3>${T.msg ? `<div class="tmsg ${T.bad ? 'bad' : 'good'}" role="status">${T.msg}</div>` : `<p>${x.hint ? `${x.hint}` : 'First say what the target is. Then attack two targets at once, or trap one, or save your piece while making a threat.'}</p>`}
       ${T.bad ? `<div class="tnav">${btn('again', 'Try again')}</div>` : ''}<div class="tnav">${q && !T.h ? btn('hint', 'Hint', 'ghost') : ''}${btn('give', 'Show me', 'ghost')}</div>${T.h ? `<p class="acnote">${T.h}</p>` : ''}`;
   }
   function overHTML() {
@@ -266,7 +266,7 @@
     const x = T.x, own = x.side === 'own', scan = S.scan(T.fen), L = own ? scan.own : scan.his, b = S.read(T.fen), must = [...new Set(L.filter(t => t.f === 0 && !t.pawn).map(t => t.sq))], k = x.p && !own ? S.key(x.p) : null;
     const fine = new Set([...L.flatMap(t => [t.sq]), ...(k ? [k.sq] : []), b.findIndex(p => p && p.t === 'k' && p.c === (own ? scan.me : scan.he))].map(q => (typeof q === 'number' ? SQ(q) : q)));
     const miss = must.filter(q => !T.tap.includes(q)), extra = T.tap.filter(q => !fine.has(q)), nm = q => `${NAME[(b[ix(q)] || { t: 'p' }).t]} ${q}`;
-    const note = `${must.length ? `${must.length - miss.length} of ${pl(must.length, 'target')} found.` : 'There was no loose piece.'}${miss.length ? ` You missed: <b>${list(miss.map(nm))}</b>.` : ''}${extra.length ? ` Not a target: ${list(extra.map(nm))}, well guarded.` : ''}`;
+    const note = `${must.length ? `${must.length - miss.length} of ${pl(must.length, 'target')} found.` : 'There was no unprotected piece.'}${miss.length ? ` You missed: <b>${list(miss.map(nm))}</b>.` : ''}${extra.length ? ` Not a target: ${list(extra.map(nm))}, well guarded.` : ''}`;
     mark(!miss.length && !extra.length, note, own ? [ownFrame(T.fen)] : x.loose ? [fingerFrame(T.fen, 0)] : targetFrames(T.fen, k && k.sq), own ? 'Own weak pieces' : 'Loose');
   }
   function judgeMove(u) {
@@ -281,7 +281,7 @@
     T.tries++; T.wrong = true; const k = S.key(p), q = byId[p.pats[0]], c = after(f0, [u]), r = y && y.r[0]; let t = `<b>${e(name)}</b> does not work.`;
     T.back = { fen: f0, last: T.last }; T.last = u.slice(0, 4); T.slide = true; serial++;
     if (r) { const rs = san(c.fen(), r), D = S.does(c.fen(), r, y.r[1]); T.ar = [[r.slice(0, 2), r.slice(2, 4), 'his']]; t += ` He plays ${e(rs)}. ${D[0] ? hisWords(D[0].t) : ''} Then ${words(y.v)}; with the right move ${words(best)}.`; } else if (c.in_stalemate()) t += ' It is stalemate: a draw.';
-    if (T.tries > 1 || !q) t += ` <b>The target you missed:</b> ${keyText(p, k)}`; else t += ` Look again with your ${FINGERS[q.f][2].toLowerCase()} ${FINGERS[q.f][1]}: ${FINGERS[q.f][3]}`;
+    if (T.tries > 1 || !q) t += `<b>The target you missed:</b> ${keyText(p, k)}`; else t += ` Look again with your ${FINGERS[q.f][2].toLowerCase()} ${FINGERS[q.f][1]}: ${FINGERS[q.f][3]}`;
     T.c = c; T.msg = t; T.bad = true; Burger.host.draw();
   }
   /* a position of the app's own book: the course moves are right */
@@ -293,7 +293,7 @@
   function unwrong() { if (!T.bad) return; T.c = new Chess(T.back.fen); T.last = T.back.last; T.ar = null; T.bad = false; T.msg = ''; T.slide = false; }
   function solved(t) {
     const p = T.x.p, ok = !T.wrong && !T.gave, q = byId[p.pats[0]]; seen(p.id); T.c = after(p.fen, p.line);
-    const ks = S.key(p), note = `${t} ${ok ? '' : `<b>The missed target:</b> ${keyText(p, ks)} Add it to your repertoire: ${q ? q.name : p.quiet ? p.quiet.name : 'the first loose piece'}.`}`;
+    const ks = S.key(p), note = `${t} ${ok ? '' : `<b>The missed target:</b> ${keyText(p, ks)} Add it to your repertoire: ${q ? q.name : p.quiet ? p.quiet.name : 'the first unprotected piece'}.`}`;
     mark(ok, note, reviewFrames(p), q ? FINGERS[q.f][0] : p.quiet ? p.quiet.name : 'Loose');
     if (!ok && R.again && q && !T.x.again) R.again(p, R);
   }
@@ -323,7 +323,7 @@
     else if (a === 'blind') { const ok = T.tap.slice().sort().join() === T.x.want.slice().sort().join(); mark(ok, `The answer: <b>${T.x.want.join(', ')}</b>.`, [{ h: 'The start', fen: T.fen, t: ['Now let us play the moves on the board.'] }, ...T.x.frames], 'Seeing ahead'); }
     else if (a === 'slow') { T.n++; Burger.host.draw(); } else if (a === 'clear') { R.clear = +v; next(); }
     else if (a === 'sweep') { T.tap.push(+v); if (T.tap.length < 5) Burger.host.draw(); else { const ok = T.tap.join() === '0,1,2,3,4'; mark(ok, FINGERS.map(f => `${f[1]} ${f[0]}`).join(', ') + '.'); } }
-    else if (a === 'show') { T.show = true; Burger.host.draw(); } else if (a === 'knew') mark(v === '1', v === '1' ? '' : 'It comes back soon. Say the rule once more now.');
+    else if (a === 'show') { T.show = true; Burger.host.draw(); } else if (a === 'knew') mark(v === '1', v === '1' ? '' : 'It will come again soon. Say the rule once more now.');
     else if (a === 'hint') { const q = byId[T.x.p.pats[0]], k = S.key(T.x.p); T.h = T.ply ? `Look at ${T.x.p.line[T.ply].slice(0, 2)}.` : `${FINGERS[q.f][1]} ${FINGERS[q.f][3]} ${keyText(T.x.p, k)}`; T.hinted = true; Burger.host.draw(); }
     else if (a === 'give') { if (T.k === 'pairs') { T.gave = true; T.off = leftOver(T.fen).dim; Burger.host.draw(); } else { unwrong(); T.gave = true; solved(`The move was ${e(san(T.x.p.fen, T.x.p.line[0]))}.`); } }
     else if (a === 'again') { unwrong(); Burger.host.draw(); } else if (a === 'promo') { const u = T.promo + v; T.promo = ''; judgeMove(u); }
@@ -342,7 +342,7 @@
 
   function countOf(fen, q) {
     const b = S.read(fen), i = ix(q), p = b[i], A = S.hitters(b, i, opp(p.c)), D = S.hitters(b, i, p.c), a = A.length, d = D.length, nm = j => `${NAME[b[j].t]} ${SQ(j)}`;
-    return { a, d, h: `${a} against ${d}`, ar: [...A.map(j => [SQ(j), q, 'hit']), ...D.map(j => [SQ(j), q, 'guard'])], t: [`Attackers: ${A.length ? list(A.map(nm)) : 'none'}.`, `Defenders: ${D.length ? list(D.map(nm)) : 'none'}.`, !d ? (a ? 'Attacked and not defended: it is free.' : 'Nobody attacks it and nobody defends it. It is <b>loose</b>: hit it and it must run.') : a === d ? '<b>Equal</b>: just enough. Add an attacker or remove a defender and it falls.' : a > d ? 'More attackers than defenders: count the exchange, it can probably be taken.' : 'More defenders than attackers: not a target now.'] };
+    return { a, d, h: `${a} against ${d}`, ar: [...A.map(j => [SQ(j), q, 'hit']), ...D.map(j => [SQ(j), q, 'guard'])], t: [`Attackers: ${A.length ? list(A.map(nm)) : 'none'}.`, `Defenders: ${D.length ? list(D.map(nm)) : 'none'}.`, !d ? (a ? 'It is attacked and nobody protects it: you can take it for free.' : 'Nobody attacks it and nobody protects it. It is <b>unprotected</b>: attack it and it has to move.') : a === d ? '<b>Equal</b>: only just safe. Add one attacker or remove one defender and it falls.' : a > d ? 'There are more attackers than defenders: count the exchange. It can probably be taken.' : 'There are more defenders than attackers: it is not a target now.'] };
   }
 
   /* ---------- making questions ---------- */
@@ -355,8 +355,8 @@
     /* n half-moves in the head, then: where does a piece stand, or what is loose */
     blind(p, n) {
       const L = p.line.slice(0, Math.min(n, p.line.length)), c = new Chess(p.fen), sans = L.map(u => play(c, u).san), f = c.fen(), b = S.read(f), he = opp(p.me), loose = b.map((x, i) => i).filter(i => b[i] && b[i].c === he && !'kp'.includes(b[i].t) && !S.hitters(b, i, he).length).map(SQ), k = SQ(S.kingOf(b, he));
-      const pc = b.map((x, i) => i).filter(i => b[i] && b[i].c === he && !'kp'.includes(b[i].t)); const q = loose.length ? ['Now tap every piece of his (not pawns) that nobody defends.', loose] : pc.length ? ['Which piece of his is best to hit? First find his king: tap the square where he stands now.', [k]] : ['Tap the square where his king stands now.', [k]];
-      return { k: 'blind', p, sans, q: q[0], want: q[1], frames: L.map((u, i) => { const z = after(p.fen, L.slice(0, i + 1)); return { h: e(sans[i]), fen: z.fen(), last: u.slice(0, 4), slide: true, sq: i === L.length - 1 ? q[1].map(y => [y, 'hit']) : [], t: [i === L.length - 1 ? 'Compare this picture with the one in your head.' : 'Hold this picture.'] }; }) };
+      const pc = b.map((x, i) => i).filter(i => b[i] && b[i].c === he && !'kp'.includes(b[i].t)); const q = loose.length ? ['Now tap every one of his pieces (not pawns) that nobody protects.', loose] : pc.length ? ['Which of his pieces is best to attack? First find his king: tap the square where it stands now.', [k]] : ['Tap the square where his king stands now.', [k]];
+      return { k: 'blind', p, sans, q: q[0], want: q[1], frames: L.map((u, i) => { const z = after(p.fen, L.slice(0, i + 1)); return { h: e(sans[i]), fen: z.fen(), last: u.slice(0, 4), slide: true, sq: i === L.length - 1 ? q[1].map(y => [y, 'hit']) : [], t: [i === L.length - 1 ? 'Compare this board with the picture in your head.' : 'Hold this picture.'] }; }) };
     },
     /* a board for the counting trainer: a real position, some pieces taken off by chance, so it never ends */
     async position(hard = 1) {
@@ -370,3 +370,5 @@
   // coming back from the other page: what was saved there must not be written over
   window.addEventListener('pageshow', ev => { if (ev.persisted) location.reload(); });
 })();
+/* plain-language help, shown on the course page and in the lab */
+window.Burger.help = "<details class=\"card acpart bwords\"><summary><span><b>📖 How it works, in simple words</b><small>Read this if something is not clear</small></span></summary><p><b>Do this before every move:</b></p><ol><li><b>Count.</b> Who has more material? Queen 9, rook 5, bishop 3, knight 3, pawn 1.</li><li><b>Find the targets.</b> Which of his pieces or squares is weak? Then check which of yours is weak.</li><li><b>Find the move.</b> Which move attacks two targets, traps a piece, or saves yours with a threat? Think of his best reply, then play.</li></ol><p><b>Words used here:</b></p><ul><li><b>Target:</b> Something weak that you can attack: a piece, a square or the king.</li><li><b>Attacker / defender:</b> An attacker can take a piece. A defender can take back.</li><li><b>Unprotected:</b> A piece with no defender.</li><li><b>Threat:</b> Something you can win on your next move.</li><li><b>Quiet move:</b> A move that is not a check and does not take anything.</li><li><b>Fork:</b> One piece attacks two things at once.</li><li><b>Pin:</b> A piece cannot move, because something more important is behind it.</li><li><b>Skewer:</b> You attack a big piece. It moves, and you take the piece behind it.</li><li><b>Back rank:</b> The first row of a king: row 8 for Black, row 1 for White.</li><li><b>Passed pawn:</b> No enemy pawn can stop it on the way to becoming a queen.</li><li><b>Exchange:</b> You take a piece and he takes back.</li><li><b>Half-move:</b> One move by one side only.</li><li><b>Dream state:</b> A position whose result you already know, for example “this is won”.</li></ul></details>";

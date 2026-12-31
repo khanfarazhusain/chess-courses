@@ -88,3 +88,7 @@ html:not(.burgerlab) .bufit{--bw:min(100%,max(230px,calc(var(--h,100dvh) - 290px
 main .bufit .labbtn .btn{min-height:40px}
 .bufit .buhand{gap:5px}.bufit .buhand div{padding:6px 12px;grid-template-columns:30px 1fr auto}.bufit .buhand i{font-size:19px}.bufit .buhand b{font-size:15px}.bufit .buhand small{font-size:12.5px}
 html:not(.burgerlab) main>.stack.acr.acrun.bufit>.acgrid,html:not(.burgerlab) main>.stack.acr.acrun.bufit>.tbar{width:100%;margin-inline:0;box-sizing:border-box}
+
+.bwords ol, .bwords ul { margin: 0 14px 12px; padding-left: 18px; line-height: 1.55; }
+.bwords p { margin: 8px 14px; }
+.bwords li { margin-bottom: 6px; }
