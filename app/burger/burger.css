@@ -108,3 +108,12 @@ html:not(.burgerlab) main>.stack.acr.acrun.bufit>.acgrid,html:not(.burgerlab) ma
 .burgerlab details.bwords[open] { position: fixed; top: 56px; left: 50%; transform: translateX(-50%); width: min(720px, calc(100vw - 20px)); max-height: calc(100vh - 68px); overflow-y: auto; z-index: 1000; background: #fff; color: #111; margin: 0; box-shadow: 0 12px 48px rgba(0, 0, 0, .45); }
 .burgerlab details.bwords[open] > summary { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; }
 .burgerlab details.bwords[open] > summary::after { content: '✕ Close'; margin-left: auto; font-weight: 700; }
+/* closed, the help is a button in the lab's top bar, so it never covers the controls under the board */
+.burgerlab details.bwords:not([open]) { position: fixed; top: 6px; left: 225px; z-index: 31; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.burgerlab details.bwords:not([open]) > summary { display: flex; align-items: center; height: 30px; padding: 0 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; color: #fff; font-size: 14px; white-space: nowrap; list-style: none; cursor: pointer; }
+.burgerlab details.bwords:not([open]) > summary::-webkit-details-marker { display: none; }
+.burgerlab details.bwords:not([open]) > summary::after { content: none; }
+.burgerlab details.bwords:not([open]) > summary b { color: #fff; }
+.burgerlab details.bwords:not([open]) > summary small { display: none; }
+@media (max-width: 599px) { .burgerlab details.bwords:not([open]) { left: auto; right: 98px; } .burgerlab details.bwords:not([open]) > summary b { font-size: 0; } .burgerlab details.bwords:not([open]) > summary b::before { content: '📖 Help'; font-size: 13px; } }
+@media (max-width: 379px) { .burgerlab details.bwords:not([open]) > summary { padding: 0 6px; } .burgerlab details.bwords:not([open]) > summary b::before { content: '📖'; } }

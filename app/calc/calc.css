@@ -7,3 +7,8 @@
 .calcctl label { flex: 1 1 140px; display: flex; flex-direction: column; font-size: .85rem; gap: 3px; }
 .calcctl select { font: inherit; padding: 6px; }
 @media (min-width: 900px) { .calcgrid { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); } }
+/* one column of its own: the app's two-column rules for wide screens must not squeeze the board's side panel */
+main > .stack.calc { display: flex !important; flex-direction: column; max-width: 1000px; }
+/* the board follows the window's height, so what is under and beside it stays on the screen */
+.calcgrid .bwrap { width: 100%; max-width: min(480px, max(260px, calc(100vh - 330px))); }
+@media (min-width: 900px) { .calcgrid { grid-template-columns: min(480px, max(260px, calc(100vh - 330px))) minmax(260px, 1fr); align-items: start; } }
