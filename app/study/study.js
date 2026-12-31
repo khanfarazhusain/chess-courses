@@ -50,6 +50,7 @@
       <button class="strow big" data-go="study/analyze"><span><b>🔍 Analyze with a coach</b><small>Adam or FHK: a game, a PGN or a position</small></span><em>›</em></button>
       <button class="strow big" data-go="study/board"><span><b>♟ Free board</b><small>Play both sides, with Adam or FHK as coach</small></span><em>›</em></button>
       ${window.Recent ? `<button class="strow big" data-go="study/recent"><span><b>🆕 Recent big tournaments</b><small>${Recent.summary()}</small></span><em>›</em></button>` : ''}
+      ${window.GameLab ? GameLab.row() : ''}
       <button class="strow big" data-go="study/openings"><span><b>Opening based games</b><small>${meta.games.length.toLocaleString()} grandmaster games by opening</small></span><em>›</em></button>
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
@@ -274,6 +275,7 @@
     const g = head(i) || head(0);
     return `<div class="stack">${back(...g.back)}
       <div><b>${h(g.white)}</b> ${G.elo[0] ? `<small class="muted">${h(G.elo[0])}</small>` : ''} – <b>${h(g.black)}</b> ${G.elo[1] ? `<small class="muted">${h(G.elo[1])}</small>` : ''} · <b>${RES[g.res]}</b><br><small class="muted">${h(G.event)} ${h(g.date)}</small></div>
+      ${window.GameLab && GameLab.has(i) ? `<button class="stbtn" data-go="study/lab/${i}">🧪 Game Lab: play this game move by move</button>` : ''}
       <div id="stboard">${boardPart()}</div><div id="stinfo" class="stack">${infoHTML()}</div></div>`;
   }
   // redraw the board and notes in place (keeps the page from jumping)
@@ -332,6 +334,7 @@
   function view(el, r) {
     main = el;
     if (r[0] === 'analyze') { route = r.slice(); return Analyze.view(el, r.slice(1)); }
+    if (r[0] === 'lab') { route = r.slice(); return GameLab.view(el, r.slice(1)); }
     if (r[0] === 'board') { route = r.slice(); return FreeBoard.view(el); }
     if (r.join('/') !== route.join('/')) { F.shown = PAGE; if (r[0] !== 'game') { F.res = -1; F.color = -1; F.variation = -1; } if (r[0] !== 'revise') quiz = null; if (G) G.line = null; }
     route = r.slice();
@@ -343,6 +346,7 @@
   }
   function click(e) {
     if (route[0] === 'analyze') return Analyze.click(e);
+    if (route[0] === 'lab') return GameLab.click(e);
     if (route[0] === 'board') { if (FreeBoard.click(e)) return true; const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return true; } return false; }
     const t = e.target.closest('button'); if (!t) return;
     const d = t.dataset;
@@ -380,5 +384,6 @@
   });
 
   if (window.Recent) Recent.onChange(() => { if (on() && meta && (!route[0] || route[0] === 'recent')) redraw(); });
-  window.Study = { view, click };
+  if (window.GameLab) GameLab.onReady(() => { if (on() && meta && (!route[0] || route[0] === 'game' && G)) redraw(); });
+  window.Study = { view, click, value: async fen => whiteCp(fen, await engine(fen)) };
 })();
