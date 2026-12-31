@@ -189,7 +189,7 @@ function show(){
 }
 /* the answer of a puzzle stays hidden until asked for, when the box is ticked */
 let revealed=null;
-$('hideans').checked=localStorage.getItem('lab_hide')==='1';
+$('hideans').checked=localStorage.getItem('lab_hide')!=='0';
 $('hideans').onchange=()=>{try{localStorage.setItem('lab_hide',$('hideans').checked?'1':'0')}catch(e){}revealed=null;if(cur)show()};
 const sanOf=(n,u)=>{const m=mv(position(n),u);return m?m.san:u};
 function info(){
