@@ -12,3 +12,4 @@ main > .stack.calc { display: flex !important; flex-direction: column; max-width
 /* the board follows the window's height, so what is under and beside it stays on the screen */
 .calcgrid .bwrap { width: 100%; max-width: min(480px, max(260px, calc(100vh - 330px))); }
 @media (min-width: 900px) { .calcgrid { grid-template-columns: min(480px, max(260px, calc(100vh - 330px))) minmax(260px, 1fr); align-items: start; } }
+.calc .cmline0 { display: flex; justify-content: flex-end; margin: 0 0 6px; }
