@@ -64,7 +64,77 @@
     const files = {}; S.read(fen).forEach((p, i) => { if (p && p.t === 'p' && p.c === c) { const f = S.sq(i).charCodeAt(0); files[f] = (files[f] || []).concat(S.sq(i)); } });
     return Object.keys(files).filter(f => !files[+f - 1] && !files[+f + 1]).flatMap(f => files[f]).concat(Object.values(files).filter(L => L.length > 1).flat());
   }
-  const targetWords = p => { const k = S.key({ fen: p.fen, line: p.line }); return k.k === 'mate' ? ['his king', k.sq] : k.k === 'queen' ? [`the queening square ${k.sq}`, k.sq] : k.k === 'square' ? [`the square ${k.sq}`, k.sq] : [`the ${NAME[k.piece]} on ${k.sq}`, k.sq]; };
+  const targetWords = p => { const k = S.key({ fen: p.fen, line: p.line }); const there = at(p.fen).get(k.sq); if (k.k === 'piece' && there) return [`the ${NAME[there.type]} on ${k.sq}${there.type === k.piece ? '' : `, before it becomes a ${NAME[k.piece]}`}`, k.sq];
+    return k.k === 'mate' ? ['his king', k.sq] : k.k === 'queen' ? [`the queening square ${k.sq}`, k.sq] : k.k === 'square' ? [`the square ${k.sq}`, k.sq] : [`the ${NAME[k.piece]} on ${k.sq}`, k.sq]; };
+
+  /* ---------- how the target is fixed ---------- */
+  const HOW = ['<b>1. His king.</b> Is there a mate, or a check he cannot answer well? Then the king is the target.', '<b>2. His weak pieces.</b> A piece with no defender, or with more attackers than defenders, or worth more than your attacker. Take the biggest one first.', '<b>3. Your far pawn.</b> Can a pawn of yours become a queen? Then the queening square is the target.', '<b>4. A square.</b> Nothing above? Look for one square where a piece of yours attacks two things (a fork) or pins one.'];
+  function aim(p) {
+    const f = p.fen, me = p.me, F = forcing(f), mate = F.checks.find(x => /#/.test(x.san)), weak = S.scan(f).his.filter(x => !x.pawn).slice(0, 4), far = passed(f, me).filter(q => (me === 'w' ? +q[1] >= 5 : +q[1] <= 4));
+    const k = S.key({ fen: f, line: p.line }), [tw, tsq] = targetWords(p), rung = { mate: 0, piece: 1, queen: 2, square: 3 }[k.k], frame = (h, t, sq, ar) => ({ h, t, fen: f, sq: sq || [], ar: ar || [] });
+    const kingSq = S.sq(S.kingOf(S.read(f), opp(me)));
+    const look = [
+      frame('Target step 1: his king', [HOW[0], mate ? `Here: <b>${esc(mate.san)}</b> is mate at once.` : F.checks.length ? `Here you have ${F.checks.length} check${F.checks.length === 1 ? '' : 's'}: <b>${short(F.checks)}</b>.` : 'Here you have no check.'], [[kingSq, 'hit']], arrows(F.checks, 'move')),
+      frame('Target step 2: his weak pieces', [HOW[1], weak.length ? `Here: ${weak.map(x => x.t).join('; ')}.` : 'Here none of his pieces is weak right now.'], weak.map(x => [x.sq, 'hit'])),
+      frame('Target step 3: your far pawn', [HOW[2], far.length ? `Here: your passed pawn on ${far.join(', ')}.` : 'Here you have no far passed pawn.'], far.map(q => [q, 'ok'])),
+    ];
+    const why = k.k === 'mate' ? 'The calculation shows the moves end in mate, so his king is the target.' : k.k === 'queen' ? 'The calculation shows your pawn gets through, so the queening square is the target.' : k.k === 'piece' ? `The calculation shows you can win ${esc(tw)}, so that is the target.` : 'No mate and no piece falls at once, so one square is the target: your moves gather around it.';
+    return [...look, frame(`Target fixed: ${esc(tw)}`, [`<b>Why:</b> ${why}`, `This is rung ${rung + 1} of the four. At the board, start at rung 1. A rung is only a guess until you calculate the moves against it. If they fail, go to the next rung.`, rung === 3 ? HOW[3] : ''].filter(Boolean), [[tsq, 'hit']])];
+  }
+
+  /* ---------- every check, capture and threat, one short line each ---------- */
+  const VALUE = (c, me) => { let v = 0; for (const x of c.fen().split(' ')[0]) { const t = x.toLowerCase(); if (t !== 'k' && VAL[t]) v += (x === t ? 'b' : 'w') === me ? VAL[t] : -VAL[t]; } return v; };
+  /* captures only, until nothing more is worth taking; a and b cut what cannot matter */
+  function quiet(c, me, a, b, d) {
+    const mine = c.turn() === me, stand = VALUE(c, me); if (d <= 0) return stand;
+    let best = stand; if (mine) a = Math.max(a, best); else b = Math.min(b, best);
+    if (a >= b) return best;
+    for (const m of c.moves({ verbose: true }).filter(x => x.captured || x.promotion).sort((x, y) => (VAL[y.captured] || 0) - (VAL[x.captured] || 0))) {
+      c.move(m); const v = quiet(c, me, a, b, d - 1); c.undo();
+      if (mine) { best = Math.max(best, v); a = Math.max(a, v); } else { best = Math.min(best, v); b = Math.min(b, v); }
+      if (a >= b) break;
+    }
+    return best;
+  }
+  function bestReply(fen, me) {
+    const c = at(fen); let best = null, v = 1e9;
+    const L = c.moves({ verbose: true }).sort((x, y) => (/#/.test(y.san) - /#/.test(x.san)) || ((VAL[y.captured] || 0) - (VAL[x.captured] || 0)) || (/\+/.test(y.san) - /\+/.test(x.san)));
+    for (const m of L) { c.move(m); const s = c.in_checkmate() ? -999 : quiet(c, me, -1e9, v, 4); c.undo(); if (s < v) { v = s; best = m; } if (v <= -999) break; }
+    return { m: best, v, n: L.length };
+  }
+  /* quiet moves that set up a new win: a mate next move, or taking something bigger or undefended */
+  function threats(fen) {
+    const c = at(fen), now = new Set(c.moves({ verbose: true }).filter(m => m.captured).map(m => m.to)), out = [];
+    for (const m of c.moves({ verbose: true })) {
+      if (m.captured || /[+#]/.test(m.san)) continue;
+      c.move(m); const after_ = c.fen(); c.undo(); const d = at(turned(after_)), M = d.moves({ verbose: true });
+      const mate = M.find(x => /#/.test(x.san)), wins = M.filter(x => x.captured && x.captured !== 'p' && !now.has(x.to) && (() => { if (VAL[x.captured] > VAL[x.piece]) return true; d.move(x); const back = d.moves({ verbose: true }).some(y => y.to === x.to); d.undo(); return !back; })()).sort((a, b) => VAL[b.captured] - VAL[a.captured]);
+      /* a threat from a square where the piece is simply lost is no threat */
+      const e = at(after_), safe = !e.moves({ verbose: true }).some(y => y.to === m.to && (VAL[y.piece] < VAL[m.piece] || !(() => { e.move(y); const r = e.moves({ verbose: true }).some(z => z.to === m.to); e.undo(); return r; })()));
+      if (safe && (mate || wins.length)) out.push({ m, w: mate ? 100 : VAL[wins[0].captured], say: mate ? `It threatens mate with ${mate.san}.` : `It threatens to take the ${NAME[wins[0].captured]} on ${wins[0].to}.` });
+    }
+    return out.sort((a, b) => b.w - a.w).slice(0, 6);
+  }
+  function lineFrame(p, m, label, note) {
+    return { line: 1, h: `${label}: ${esc(m.san)}`, make() {
+      const me = p.me, c = at(p.fen), start = VALUE(c, me), u = m.from + m.to; mv(c, u + (m.promotion || ''));
+      const sol = p.line[0] === u + (p.line[0][4] ? m.promotion || '' : ''), seq = [{ fen: p.fen, ar: [[m.from, m.to, 'move']] }], t = [`<b>1. You try ${esc(m.san)}.</b>${note ? ' ' + note : ''}`];
+      if (c.in_checkmate()) { seq.push({ fen: c.fen(), last: u }); t.push('✅ It is <b>mate</b>.'); return { t, seq }; }
+      let reply, v;
+      if (sol && p.line[1]) { const d = at(c.fen()), y = mv(d, p.line[1]); reply = y; } else { const r = bestReply(c.fen(), me); reply = r.m; v = r.v; }
+      if (!reply) { seq.push({ fen: c.fen(), last: u }); t.push('He has no move: <b>stalemate</b>. ❌ Not what you want.'); return { t, seq }; }
+      const d = at(c.fen()); d.move({ from: reply.from, to: reply.to, promotion: reply.promotion || 'q' });
+      seq.push({ fen: c.fen(), last: u, ar: [[reply.from, reply.to, 'his']] }, { fen: d.fen(), last: reply.from + reply.to });
+      t.push(`<b>2. His best reply: ${esc(reply.san)}.</b>`);
+      const net = sol ? 0 : v - start;
+      t.push(sol ? '✅ <b>This is the right first move.</b> The full line comes below.' : v <= -999 ? '❌ Then he gives <b>mate</b>. Throw this move away.' : net > 0 ? `By counting captures you gain ${net} point${net > 1 ? 's' : ''}. Keep it in mind, but the line below is stronger.` : net < 0 ? `❌ You lose ${-net} point${net < -1 ? 's' : ''}. Throw this move away.` : '❌ Nothing is won. Go to the next move.');
+      return { t, seq };
+    } };
+  }
+  function lines(p) {
+    const F = forcing(p.fen), T = threats(p.fen), big = (a, b) => (VAL[b.captured] || 0) - (VAL[a.captured] || 0), checks = F.checks.slice(0, 8), caps = F.caps.filter(x => !/[+#]/.test(x.san)).sort(big).slice(0, 8);
+    return [...checks.map((m, i) => lineFrame(p, m, `Check ${i + 1} of ${checks.length}`)), ...caps.map((m, i) => lineFrame(p, m, `Capture ${i + 1} of ${caps.length}`)), ...T.map((x, i) => lineFrame(p, x.m, `Threat ${i + 1} of ${T.length}`, x.say))];
+  }
 
   /* the steps of the method before the calculation */
   function before(p, m) {
@@ -76,8 +146,8 @@
         frame(`Guard: what did ${esc(p.lastSan)} do?`, [`His last move was <b>${esc(p.lastSan)}</b>.`, ...(at(f).in_check() ? ['<b>You are in check.</b> Answer it first.'] : []), ...lastSays.slice(0, 2).map(Bu.hisWords), mine.length ? `Your pieces to watch: ${mine.map(x => x.sq).join(', ')}.` : 'None of your pieces is loose now.'], { ar: lastAr, sq: mine.map(x => [x.sq, 'own']) }),
         frame('Strike: targets, checks, captures', [his.length ? `His weak spots: ${his.slice(0, 4).map(x => x.sq).join(', ')} (red).` : 'None of his pieces is loose.', `Your checks: <b>${short(F.checks)}</b>.`, `Your captures: <b>${short(F.caps)}</b>.`], { sq: his.slice(0, 6).map(x => [x.sq, 'hit']), ar: arrows(F.checks, 'move') }),
         frame('Read: the position', [`Material: ${matWords(d)}.`, d < 0 ? 'You are behind, so you need something strong: mate, a big gain or a draw.' : d > 0 ? 'You are ahead: the safe winning line is good enough.' : 'Equal material: one target decides.']),
-        frame(`Aim: ${esc(tw)}`, [`In this position the target is <b>${esc(tw)}</b>. Calculate the moves that work against it first.`], { sq: [[tsq, 'hit']] }),
-      ];
+        ...aim(p),
+      ].reduce((L, x, i) => L.concat(x, i === 1 ? lines(p) : []), []);
     }
     let threat = ['You are in check, so his threat is already on the board: answer the check.'], tar = lastAr;
     if (!at(f).in_check()) { const h = forcing(turned(f)), mate = h.all.find(x => /#/.test(x.san)), caps = h.caps.filter(x => x.captured !== 'p').sort((a, b) => VAL[b.captured] - VAL[a.captured]);
@@ -87,6 +157,8 @@
       frame(`Threat: what does he want after ${esc(p.lastSan)}?`, [`His last move was <b>${esc(p.lastSan)}</b>.`, ...threat], { ar: tar }),
       frame('Tactics: what is already there?', [...sc.his.filter(x => !x.pawn).slice(0, 3).map(x => `His side: ${x.t}`), ...sc.own.filter(x => !x.pawn).slice(0, 2).map(x => `Your side: ${x.t}`), ...(sc.his.some(x => !x.pawn) || sc.own.some(x => !x.pawn) ? [] : ['No loose piece and no pin for either side.'])], { sq: [...sc.his.map(x => [x.sq, 'hit']), ...sc.own.map(x => [x.sq, 'own'])].slice(0, 8) }),
       frame('Pawns', [`Passed pawns: yours ${list(pm)}, his ${list(ph)}.`, `Lonely or doubled pawns: yours ${list(wm)}, his ${list(wh)}.`], { sq: [...pm.map(q => [q, 'ok']), ...wh.map(q => [q, 'hit'])] }),
+      ...lines(p),
+      ...aim(p),
       frame('Plan', [`Material: ${matWords(d)}. The point to work against is <b>${esc(tw)}</b>.`, pm.length ? 'You have a passed pawn: can it run?' : d > 0 ? 'You are ahead: take the safe way.' : 'Make your pieces work together against that point.'], { sq: [[tsq, 'hit']] }),
     ];
   }
@@ -96,7 +168,8 @@
     const why = [];
     if (mine) why.push(i === 0 ? `Candidates: ${F.checks.length} check${F.checks.length === 1 ? '' : 's'}, ${F.caps.length} capture${F.caps.length === 1 ? '' : 's'}, out of ${F.all.length} moves.` : `Look again: ${F.checks.length} check${F.checks.length === 1 ? '' : 's'}, ${F.caps.length} capture${F.caps.length === 1 ? '' : 's'} now.`);
     else why.push(F.all.length === 1 ? '<b>His only move.</b>' : `<b>His best reply.</b> He has ${F.all.length} moves. ${at(fen).in_check() ? 'He is in check: run, take or block.' : `His checks: ${short(F.checks)}. His captures: ${short(F.caps)}.`}`);
-    return { h: `${i + 1}. ${mine ? 'You play' : 'He replies'} ${esc(m.san)}`, t: [...why, ...says], fen: c.fen(), last: u.slice(0, 4), ar: [[u.slice(0, 2), u.slice(2, 4), mine ? 'move' : 'his']], sq: [] };
+    const ar = [[u.slice(0, 2), u.slice(2, 4), mine ? 'move' : 'his']];
+    return { h: `${i + 1}. ${mine ? 'You play' : 'He replies'} ${esc(m.san)}`, t: [...why, ...says], sq: [], seq: [{ fen, ar }, { fen: c.fen(), last: u.slice(0, 4), ar }] };
   }
   function end(p, m) {
     const fen = after(p.fen, p.line), c = at(fen), d0 = mat(p.fen, p.me), d1 = mat(fen, p.me), line = sans(p.fen, p.line);
@@ -119,7 +192,7 @@
   }
   function section(m) {
     const M = METHODS[m];
-    page(M.long, 'learn/calc', `<section class="card acpanel"><p><b>The method:</b></p><ol>${M.about.map(x => `<li>${x}</li>`).join('')}</ol><p class="acnote">From: ${M.from} Each level: the rule, one solved example, 2 with help, 10 alone. 8 right opens the next level.</p></section>` +
+    page(M.long, 'learn/calc', `<section class="card acpanel"><p><b>The method:</b></p><ol>${M.about.map(x => `<li>${x}</li>`).join('')}</ol><p><b>How to fix the target:</b></p><ul>${HOW.map(x => `<li>${x}</li>`).join('')}</ul><p class="acnote">From: ${M.from} Each level: the rule, one solved example, 2 with help, 10 alone. 8 right opens the next level.</p></section>` +
       LEVELS.map((l, i) => { const ok = i < open(m), done = i < (store().done[m] || 0); return row(`learn/calc/level/${m}/${i}`, done ? '✅' : ok ? '▶️' : '🔒', `Level ${i + 1}: ${l.name}`, `${l.who}. ${l.ply === 15 ? '15 to 17' : l.ply === 11 ? '11 to 13' : l.ply} half-move${l.ply > 1 ? 's' : ''}.${ok ? '' : ` Pass level ${i} first.`}`, !ok) + `<div class="dlinks"><a class="btn ghost" href="#learn/calc/lab/${m}/${i}">♾ Practise level ${i + 1} without end</a></div>`; }).join(''));
   }
 
@@ -141,7 +214,7 @@
   }
   function set(step) {
     clearTimeout(timer); const p = step.p;
-    R.s = Object.assign({ ply: 0, w: 0, sel: '', msg: '', tries: 0, hint: 0 }, step);
+    R.s = Object.assign({ ply: 0, w: 0, k: 0, sel: '', msg: '', tries: 0, hint: 0 }, step);
     if (p) { const s = store(); s.seen = [p.id, ...s.seen.filter(x => x !== p.id)].slice(0, 1500); }
     if (step.kind === 'watch') R.s.frames = walk(p, R.m);
     if (step.kind === 'solve') { R.s.fen = p.fen; R.s.last = p.last; if (LEVELS[p.lv].reply) { R.s.fen = after(p.fen, p.line.slice(0, 1)); R.s.last = p.line[0]; R.s.ply = 1; } }
@@ -162,17 +235,20 @@
       <label>I want to<select data-calcset="view">${opt('solve', 'Solve it myself', c.view === 'solve')}${opt('watch', 'Watch step by step', c.view === 'watch')}</select></label></div>
       <p class="acnote">Solved ${c.ok} of ${c.n} at the first try · in a row ${c.run} · best ${c.best}</p>`;
   }
-  const turnLine = (p, fen) => `<p class="dturn"><span><i class="${p.me}"></i>You are <b>${side(p.me)}</b></span><span><i class="${fen.split(' ')[1]}"></i><b>${side(fen.split(' ')[1])}</b> to move</span></p>`;
+  const turnLine = (p, fen) => `<p class="dturn"><span><i class="${p.me}"></i>You are <b>${side(p.me)}</b></span><span><i class="${fen.split(' ')[1]}"></i><b>${side(fen.split(' ')[1])}</b> to move</span></p>${window.Calc ? `<div class="cmline0">${Calc.btn(fen, p.me === 'b')}</div>` : ''}`;
   function draw() {
     const s = R.s, p = s.p, M = METHODS[R.m], l = LEVELS[R.lv], title = R.lab ? 'Calculation Lab' : `${M.name} · Level ${R.lv + 1}`;
     if (s.kind === 'over') return;
-    if (s.kind === 'intro') return page(title, R.back, `<section class="card acpanel"><h3>${l.name}</h3><p><b>The method:</b> ${M.steps.join(' → ')}</p><ul>${l.tips.map(x => `<li>${x}</li>`).join('')}</ul><p>🧠 <b>Remember: ${l.mem}</b></p><div class="tnav">${G('next', '', 'Show me an example ›', 'main')}</div></section>`);
+    if (s.kind === 'intro') return page(title, R.back, `<section class="card acpanel"><h3>${l.name}</h3><p><b>The method:</b> ${M.steps.join(' → ')}</p><ul>${l.tips.map(x => `<li>${x}</li>`).join('')}</ul><p><b>How to fix the target:</b></p><ul>${HOW.map(x => `<li>${x}</li>`).join('')}</ul><p>🧠 <b>Remember: ${l.mem}</b></p><div class="tnav">${G('next', '', 'Show me an example ›', 'main')}</div></section>`);
     let board, panel;
     if (s.kind === 'watch') {
       const f = s.frames[s.w], n = s.frames.length;
-      board = Bu.board(at(f.fen), p.me === 'b', { last: f.last, slide: f.last && s.go > 0, n: serial, ar: f.ar, sq: f.sq });
-      panel = `${turnLine(p, f.fen)}<div class="tnav">${G('back', '', '‹ Back', 'ghost', !s.w)}${s.w < n - 1 ? G('fwd', '', 'Next ›', 'main') : G(R.lab ? 'more' : 'next', '', R.lab ? 'Next puzzle ›' : 'Continue ›', 'main')}</div>
+      if (f.make) { Object.assign(f, f.make()); delete f.make; }
+      const q = f.seq ? f.seq[Math.min(s.k, f.seq.length - 1)] : f;
+      board = Bu.board(at(q.fen), p.me === 'b', { last: q.last, slide: !!q.last && (f.seq ? s.k > 0 : s.go > 0), n: serial, ar: q.ar || [], sq: f.sq || [] });
+      panel = `${turnLine(p, q.fen)}<div class="tnav">${G('back', '', '‹ Back', 'ghost', !s.w)}${s.w < n - 1 ? G('fwd', '', 'Next ›', 'main') : G(R.lab ? 'more' : 'next', '', R.lab ? 'Next puzzle ›' : 'Continue ›', 'main')}</div>
         <div class="tnav">${G('auto', '', s.auto ? '⏸ Stop' : '▶ Auto play')}${G('try', '', '✋ Solve it myself')}</div>
+        ${f.seq ? `<div class="tnav">${G('replay', '', '↻ Play this line again')}${f.line ? G('skip', '', '⏭ Skip these lines') : ''}</div>` : ''}
         <section class="card acpanel"><div class="actop"><span>${s.title || ''}</span><span>${s.w + 1} / ${n}</span></div><h3>${f.h}</h3>${f.t.map(t => `<p>${t}</p>`).join('')}</section>`;
     } else {
       const c = at(s.fen), over = s.done !== undefined, left = p.line.length - s.ply;
@@ -185,6 +261,7 @@
         <div class="tnav">${over ? `${G('watch', '', '🎬 Watch step by step')}${G(R.lab ? 'more' : 'next', '', R.lab ? 'Next puzzle ›' : 'Continue ›', 'main')}` : `${G('hint', '', 'Hint')}${G('give', '', 'Show me')}`}</div></section>`;
     }
     page(title, R.back, `${labBar()}<div class="calcgrid"><div>${board}</div><div>${panel}${tipsHTML(R.lv, false)}</div></div>`);
+    if (s.kind === 'watch') tick();
   }
 
   /* ---------- solving ---------- */
@@ -204,9 +281,16 @@
     s.msg = `<b>${esc(m.san)}</b>: correct. Now his reply…`; s.wait = true; draw();
     const mine = s; timer = setTimeout(() => { if (R.s !== mine) return; const d = at(s.fen), y = mv(d, p.line[s.ply]); s.fen = d.fen(); s.last = p.line[s.ply].slice(0, 4); s.slide = true; s.ply++; s.wait = false; serial++; s.msg = `He replies <b>${esc(y.san)}</b>. Your move.`; draw(); }, 800);
   }
-  function auto() {
-    const s = R.s; clearTimeout(timer); if (!s.auto) return;
-    timer = setTimeout(() => { if (R.s !== s || !s.auto || !main.querySelector('.calc')) return; if (s.w >= s.frames.length - 1) { s.auto = false; return draw(); } s.w++; s.go = 1; serial++; draw(); auto(); }, 3200);
+  /* the pieces of a line move one after the other; with Auto play on, the next page follows */
+  function tick() {
+    const s = R.s; clearTimeout(timer); if (s.kind !== 'watch') return;
+    const f = s.frames[s.w], more = f.seq && s.k < f.seq.length - 1; if (!more && !s.auto) return;
+    timer = setTimeout(() => {
+      if (R.s !== s || s.kind !== 'watch' || !main.querySelector('.calc')) return;
+      if (document.querySelector('.cmov') || document.hidden) return tick();
+      if (more) s.k++; else if (s.w < s.frames.length - 1) { s.w++; s.k = 0; s.go = 1; } else s.auto = false;
+      serial++; draw();
+    }, more ? 1100 : f.seq ? 2200 : 3200);
   }
   function click(e) {
     if (!R || !main || !main.querySelector('.calc')) return false;
@@ -220,12 +304,14 @@
     }
     e.preventDefault(); const a = el.dataset.calc;
     if (a === 'next') next(); else if (a === 'more') nextLab(); else if (a === 'again') startLevel(R.m, R.lv);
-    else if (a === 'fwd' || a === 'back') { s.auto = false; clearTimeout(timer); s.go = a === 'fwd' ? 1 : -1; s.w += s.go; serial++; draw(); }
-    else if (a === 'auto') { s.auto = !s.auto; draw(); auto(); }
+    else if (a === 'fwd' || a === 'back') { s.auto = false; s.go = a === 'fwd' ? 1 : -1; s.w += s.go; s.k = 0; serial++; draw(); }
+    else if (a === 'auto') { s.auto = !s.auto; draw(); }
+    else if (a === 'replay') { s.k = 0; s.auto = false; serial++; draw(); }
+    else if (a === 'skip') { while (s.w < s.frames.length - 1 && s.frames[s.w].line) s.w++; s.k = 0; s.go = 1; serial++; draw(); }
     else if (a === 'try') { if (s.score && s.watched) return true; set({ kind: 'solve', p: s.p, title: s.title, help: s.help }); }
-    else if (a === 'watch') { const t = s.title; s.kind = 'watch'; s.frames = walk(s.p, R.m); s.w = 0; s.go = 0; s.title = t; draw(); }
+    else if (a === 'watch') { const t = s.title; s.kind = 'watch'; s.frames = walk(s.p, R.m); s.w = 0; s.k = 0; s.go = 0; s.title = t; draw(); }
     else if (a === 'hint') { s.hint++; s.slide = false; draw(); }
-    else if (a === 'give') { solved(false); s.msg = ''; s.kind = 'watch'; s.frames = walk(s.p, R.m); s.w = 0; s.go = 0; draw(); }
+    else if (a === 'give') { solved(false); s.msg = ''; s.kind = 'watch'; s.frames = walk(s.p, R.m); s.w = 0; s.k = 0; s.go = 0; draw(); }
     return true;
   }
   document.addEventListener('change', e => { const x = e.target.closest && e.target.closest('[data-calcset]'); if (!x || !R || !R.lab) return; const c = store().lab; c[x.dataset.calcset] = x.dataset.calcset === 'level' ? +x.value : x.value; save(); R.m = c.method; R.lv = c.level;
