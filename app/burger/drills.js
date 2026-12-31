@@ -95,9 +95,10 @@
     const ar = Q.done !== undefined && isMove() ? [[Q.want.slice(0, 2), Q.want.slice(2, 4), 'move']] : [];
     main.innerHTML = `<div class="stack trn acr bdrill"><div class="phead"><a class="btn back ghost" href="#learn/burger/ladder">‹ Back</a><h2>${d.name}</h2></div>
       <p class="acnote">${s.stage >= 3 ? '⭐ Master' : `Stage ${s.stage + 1} of 3: ${ROW} in a row, each under ${goal} seconds`} · In a row: <b>${s.run}</b>${s.stage >= 3 ? ` · best ${s.best}` : `/${ROW}`}</p>
+      <p class="dturn"><span><i class="${Q.me}"></i>You are <b>${side(Q.me)}</b></span><span><i class="${Q.fen.split(' ')[1]}"></i><b>${side(Q.fen.split(' ')[1])}</b> to move</span></p>
+      <p class="acnote dside">${Q.flip === (Q.me === 'b') ? 'Your pieces are at the bottom.' : 'The board is turned: his pieces are at the bottom.'}</p>
       ${Bu.board(c, Q.flip, { sel: Q.sel, on: Q.tap, sq, ar, live: isMove() })}
-      <p class="acturn"><span>You are ${side(Q.me)}</span></p>
-      <section class="card acpanel"><p><b>${ask()}</b></p>${Q.msg ? `<div class="tmsg ${Q.good ? 'good' : 'bad'}" role="status">${Q.msg}</div>` : ''}${answers()}</section>
+            <section class="card acpanel"><p><b>${ask()}</b></p>${Q.msg ? `<div class="tmsg ${Q.good ? 'good' : 'bad'}" role="status">${Q.msg}</div>` : ''}${answers()}</section>
       <details class="card acpart bwords" ${s.n < 3 ? 'open' : ''}><summary><span><b>💡 ${d.how.t}</b><small>Tips, tricks and patterns</small></span></summary><p>🧠 <b>Remember: ${MEM[id][0]}</b></p><ul>${d.how.l.map(x => `<li>${x}</li>`).join('')}</ul><p><b>Patterns that come again and again:</b></p><ul>${MEM[id][1].map(x => `<li>${x}</li>`).join('')}</ul></details></div>`;
   }
   async function next() {
