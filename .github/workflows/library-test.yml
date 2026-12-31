@@ -1,0 +1,26 @@
+name: Library test
+# The strip above grandmaster games and the recent games, against a pretend Lichess. By hand: "live" reads the real lichess.org once.
+on:
+  pull_request:
+    paths: ['app/study/**', 'app/play/strip.js', 'app/tools/study/test_library.mjs', '.github/workflows/library-test.yml']
+  workflow_dispatch:
+    inputs:
+      base: { description: 'Address of the app (empty: this branch)', required: false }
+      live: { description: 'Any text: use the real lichess.org', required: false }
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - env:
+          BASE: ${{ inputs.base }}
+          LIVE: ${{ inputs.live }}
+        run: |
+          if [ -z "$BASE" ]; then python3 -m http.server 8000 -d app >/dev/null 2>&1 & BASE=http://127.0.0.1:8000/; sleep 2; fi
+          node app/tools/study/test_library.mjs "$BASE"
