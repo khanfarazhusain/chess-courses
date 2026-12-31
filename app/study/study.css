@@ -7,6 +7,7 @@
 .stchips,.stnav{display:flex;flex-wrap:wrap;gap:6px}
 .stchips button,.stnav button,.stbtn,.stlesson{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700}
 .stchips button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#stboard .bwrap{position:relative}
 .stnav{margin:8px 0;justify-content:center}
 .stnav button:disabled{opacity:.4;cursor:default}
 .stsel{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit}
@@ -24,3 +25,23 @@
 .sttag.best{background:color-mix(in srgb,var(--p) 24%,var(--base));color:color-mix(in srgb,color-mix(in srgb,var(--p) 52%,#000) var(--dk),#fff)}
 .sttag.soft{background:color-mix(in srgb,#FBE6AE var(--lt),var(--base));color:color-mix(in srgb,#5C4400 var(--dk),#fff)}
 .sttag.bad{background:color-mix(in srgb,#F6C4BC var(--lt),var(--base));color:color-mix(in srgb,#6E1608 var(--dk),#fff)}
+.strnd{font-size:15px;margin:10px 0 0}
+.stnew{font-style:normal;font-size:11px;font-weight:800;color:var(--accent-fg);background:var(--accent);border-radius:999px;padding:1px 7px;vertical-align:1px}
+/* Game Lab (study/lab.js) */
+.lbov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.anleft .bwrap{position:relative}
+.lbnav{grid-template-columns:1fr 1fr 2.2fr 1fr}.lbnav .btn{white-space:nowrap;padding-inline:6px}
+.lbk{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.lbh{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;font-weight:700}
+.lbp p{margin:8px 0;line-height:1.5}
+.lbp h3{margin:4px 0 6px;font-size:18px}
+.lbl{display:grid;gap:7px;margin:8px 0}
+.lbl button,.lbl div{text-align:left;border:0;border-left:4px solid var(--line);border-radius:4px 10px 10px 4px;background:var(--surface2);color:inherit;font:inherit;padding:8px 11px;line-height:1.4}
+.lbl button{cursor:pointer}
+.lbl small{display:block;color:var(--muted)}
+.lbl .on{border-color:var(--p);background:color-mix(in srgb,var(--p) 20%,var(--base))}
+.lbln{font-size:17px;font-weight:700;line-height:1.7}
+.lbln b{padding:2px 6px;border-radius:6px;color:var(--muted)}
+.lbln b.on{background:var(--hl);color:color-mix(in srgb,var(--p) 23%,#000)}
+.lbrule{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--p) 16%,var(--base))}
+.lbkey{font-size:12.5px;color:var(--muted)}
