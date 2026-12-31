@@ -341,7 +341,7 @@
     else if (a === 'auto') { st().play = !st().play; keep(); Burger.host.draw(); } else if (a === 'pace') { st().pace = ((st().pace ?? 1) + 1) % PACE.length; keep(); Burger.host.draw(); }
     else if (a === 'item') { T.item = T.item === +v ? undefined : +v; T.go = 0; Burger.host.draw(); } else if (a === 'plus' || a === 'less') { T[v] += a === 'plus' ? 1 : -1; if (v !== 'n') T[v] = Math.max(0, T[v]); Burger.host.draw(); }
     else if (a === 'mat') judgeMat(); else if (a === 'tap') judgeTap(); else if (a === 'opt') answerOpt(+v);
-    else if (a === 'count') { const w = countOf(T.fen, T.x.sq), ok = T.a === w.a && T.d === w.d; mark(ok, `Attackers ${w.a}, defenders ${w.d}.`, [{ h: w.h, fen: T.fen, sq: [[T.x.sq, 'line']], ar: w.ar, t: w.t }], 'Loose'); }
+    else if (a === 'count') { const w = countOf(T.fen, T.x.sq), ok = (T.a === w.a || T.a === w.a - w.pa) && (T.d === w.d || T.d === w.d - w.pd); mark(ok, `Attackers ${w.a}, defenders ${w.d}.${w.pa + w.pd ? ` ${w.pa + w.pd} of them ${w.pa + w.pd === 1 ? 'is' : 'are'} pinned to the king and cannot really take.` : ''}`, [{ h: w.h, fen: T.fen, sq: [[T.x.sq, 'line']], ar: w.ar, t: w.t }], 'Loose'); }
     else if (a === 'blind') { const ok = T.tap.slice().sort().join() === T.x.want.slice().sort().join(); mark(ok, `The answer: <b>${T.x.want.join(', ')}</b>.`, [{ h: 'The start', fen: T.fen, t: ['Now let us play the moves on the board.'] }, ...T.x.frames], 'Seeing ahead'); }
     else if (a === 'slow') { T.n++; Burger.host.draw(); } else if (a === 'clear') { R.clear = +v; next(); }
     else if (a === 'sweep') { T.tap.push(+v); if (T.tap.length < 5) Burger.host.draw(); else { const ok = T.tap.join() === '0,1,2,3,4'; mark(ok, FINGERS.map(f => `${f[1]} ${f[0]}`).join(', ') + '.'); } }
@@ -364,7 +364,7 @@
 
   function countOf(fen, q) {
     const b = S.read(fen), i = ix(q), p = b[i], A = S.hitters(b, i, opp(p.c)), D = S.hitters(b, i, p.c), a = A.length, d = D.length, nm = j => `${NAME[b[j].t]} ${SQ(j)}`;
-    return { a, d, h: `${a} against ${d}`, ar: [...A.map(j => [SQ(j), q, 'hit']), ...D.map(j => [SQ(j), q, 'guard'])], t: [`Attackers: ${A.length ? list(A.map(nm)) : 'none'}.`, `Defenders: ${D.length ? list(D.map(nm)) : 'none'}.`, !d ? (a ? 'It is attacked and nobody protects it: you can take it for free.' : 'Nobody attacks it and nobody protects it. It is <b>unprotected</b>: attack it and it has to move.') : a === d ? '<b>Equal</b>: only just safe. Add one attacker or remove one defender and it falls.' : a > d ? 'There are more attackers than defenders: count the exchange. It can probably be taken.' : 'There are more defenders than attackers: it is not a target now.'] };
+    return { pa: A.filter(j => S.stuck(b, j, i)).length, pd: D.filter(j => S.stuck(b, j, i)).length, a, d, h: `${a} against ${d}`, ar: [...A.map(j => [SQ(j), q, 'hit']), ...D.map(j => [SQ(j), q, 'guard'])], t: [`Attackers: ${A.length ? list(A.map(nm)) : 'none'}.`, `Defenders: ${D.length ? list(D.map(nm)) : 'none'}.`, !d ? (a ? 'It is attacked and nobody protects it: you can take it for free.' : 'Nobody attacks it and nobody protects it. It is <b>unprotected</b>: attack it and it has to move.') : a === d ? '<b>Equal</b>: only just safe. Add one attacker or remove one defender and it falls.' : a > d ? 'There are more attackers than defenders: count the exchange. It can probably be taken.' : 'There are more defenders than attackers: it is not a target now.'] };
   }
 
   /* ---------- making questions ---------- */

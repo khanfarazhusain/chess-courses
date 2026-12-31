@@ -15,6 +15,7 @@
       'A free piece is one <b>you can take</b> and <b>he cannot take back</b>.',
       'First look at his pieces on the edge of the board and far from his other pieces.',
       'Then look at the piece he just moved. It often left its friends.',
+      'Before you take, check your taker: <b>is it pinned to your own king?</b> Then it cannot take.',
       'If there is none, press <b>None</b>.']) },
     pairs: { level: 1, name: 'Attackers and defenders', goals: [15, 7, 3], how: tip('Look out from the piece, like a star', [
       'Put your eyes on the piece and look <b>out from it</b>. Do not search the whole board.',
@@ -59,7 +60,12 @@
   const stat = k => { const T = Bu.st(); T.drill = T.drill || {}; return T.drill[k] = T.drill[k] || { n: 0, ok: 0, run: 0, best: 0, stage: 0 }; };
   const pickRows = async re => { const index = await Bu.load('index'), ids = Object.keys(index).filter(k => re.test(k)); for (;;) { const k = Bu.pick(ids), lv = Bu.pick([0, 1, 2].filter(l => index[k][l])); if (lv !== undefined) return Bu.load(`${k}-${lv}`); } };
   const mvs = (c, u) => c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
-  const targets = (fen, f) => [...new Set(S.scan(fen).his.filter(x => x.f === f && (!x.pawn || x.f > 0 || x.k !== 'equal')).map(x => x.sq))];
+  const found = (fen, f) => S.scan(fen).his.filter(x => x.f === f && (!x.pawn || x.f > 0 || x.k !== 'equal'));
+  const targets = (fen, f) => [...new Set(found(fen, f).map(x => x.sq))];
+  /* each target needs one of its own squares tapped, and nothing may be tapped outside the targets */
+  const tapped = q => { if (!q.groups) return q.tap.slice().sort().join() === q.want.slice().sort().join(); const all = q.groups.flat(); return q.tap.every(t => all.includes(t)) && q.groups.every(g => g.some(t => q.tap.includes(t))); };
+
+  const asGood = r => { const L = Bu.at(Bu.puzzle(r), 0); if (!L.length) return []; const best = Math.max(...L.map(y => y.v)); return L.filter(y => Bu.good(best, y.v)).map(y => y.u.slice(0, 4)); };
 
   /* one new question, never the same position twice in a row */
   async function make(kind) {
@@ -67,13 +73,13 @@
       const re = kind === 'two' ? /^(fork|pin|skewer)$/ : kind === 'quiet' ? /^quiet$/ : /./, rows = await pickRows(re), r = Bu.pick(rows), fen = r[2], me = fen.split(' ')[1], line = r[3].split(' ');
       const b = S.read(fen), q = { fen, me, flip: me === 'b', tap: [] };
       if (kind === 'count') { q.want = Math.max(-9, Math.min(9, S.scan(fen).mat.diff)); if (q.want === 0 && Math.random() < .6) continue; return q; }
-      if (kind === 'pairs') { const L = b.map((p, i) => i).filter(i => b[i] && b[i].t !== 'k').map(i => ({ i, a: S.hitters(b, i, opp(b[i].c)).length, d: S.hitters(b, i, b[i].c).length })).filter(x => x.a && x.a < 5 && x.d < 5); if (!L.length) continue; const x = Bu.pick(L); return Object.assign(q, { sq: S.sq(x.i), a: x.a, d: x.d, picked: {} }); }
-      if (kind === 'free') { q.want = b.map((p, i) => i).filter(i => b[i] && b[i].c !== me && !'kp'.includes(b[i].t) && S.hitters(b, i, me).length && !S.hitters(b, i, b[i].c).length).map(S.sq); if (!q.want.length && Math.random() < .85) continue; return q; }
-      if (/^f\d$/.test(kind)) { q.want = targets(fen, D[kind].finger); if (!q.want.length && Math.random() < .9) continue; return q; }
+      if (kind === 'pairs') { const L = b.map((p, i) => i).filter(i => b[i] && b[i].t !== 'k').filter(i => { const w = S.hitters(b, i, 'w'), k = S.hitters(b, i, 'b'); return ![...w, ...k].some(j => S.stuck(b, j, i)) && !(w.some(j => b[j].t === 'k') && k.length) && !(k.some(j => b[j].t === 'k') && w.length); }).map(i => ({ i, a: S.hitters(b, i, opp(b[i].c)).length, d: S.hitters(b, i, b[i].c).length })).filter(x => x.a && x.a < 5 && x.d < 5); if (!L.length) continue; const x = Bu.pick(L); return Object.assign(q, { sq: S.sq(x.i), a: x.a, d: x.d, picked: {} }); }
+      if (kind === 'free') { q.want = S.freeSquares(fen); if (!q.want.length && Math.random() < .85) continue; return q; }
+      if (/^f\d$/.test(kind)) { q.want = targets(fen, D[kind].finger); q.groups = q.want.map(s => [...new Set(found(fen, D[kind].finger).filter(x => x.sq === s).flatMap(x => [s, ...(x.more || [])]))]); if (!q.want.length && Math.random() < .9) continue; return q; }
       if (kind === 'own') { q.want = [...new Set(S.scan(fen).own.filter(x => (x.f === 0 && !x.pawn) || x.k === 'pin').map(x => x.sq))]; if (!q.want.length && Math.random() < .8) continue; q.flip = !q.flip; return q; }
       if (kind === 'mate') { const c = new Chess(fen), n = line.length - 1; line.slice(0, n).forEach(u => mvs(c, u)); const at = c.fen(); if (!mvs(c, line[n]) || !c.in_checkmate()) continue; const t = at.split(' ')[1]; return { fen: at, me: t, flip: t === 'b', want: line[n], tap: [] }; }
-      if (kind === 'two') { if (line.length > 3 || !S.does(fen, line[0], line[1]).some(d => /fork|pin|skewer/.test(d.k))) continue; return Object.assign(q, { want: line[0], line }); }
-      if (kind === 'quiet') { const c = new Chess(fen), m = mvs(c, line[0]); if (!m || m.captured || c.in_check()) continue; return Object.assign(q, { want: line[0], line }); }
+      if (kind === 'two') { if (line.length > 3 || !S.does(fen, line[0], line[1]).some(d => /fork|pin|skewer/.test(d.k))) continue; return Object.assign(q, { want: line[0], line, also: asGood(r) }); }
+      if (kind === 'quiet') { const c = new Chess(fen), m = mvs(c, line[0]); if (!m || m.captured || c.in_check()) continue; return Object.assign(q, { want: line[0], line, also: asGood(r) }); }
     }
     throw new Error('no position for ' + kind);
   }
@@ -122,7 +128,7 @@
       const a = el.dataset.drill, v = +el.dataset.v;
       if (a === 'num') judge(v === Q.want, `It is <b>${Bu.sgn(Q.want)}</b>. Cross out the twins and count what is left.`);
       else if (a === 'a' || a === 'd') { Q.picked[a] = v; if (Q.picked.a !== undefined && Q.picked.d !== undefined) judge(Q.picked.a === Q.a && Q.picked.d === Q.d, `It is <b>${Q.a} attacker${Q.a === 1 ? '' : 's'}, ${Q.d} defender${Q.d === 1 ? '' : 's'}</b>.`); else draw(); }
-      else if (a === 'check') judge(Q.tap.slice().sort().join() === Q.want.slice().sort().join(), `The answer: <b>${names(Q.want)}</b> (red).`);
+      else if (a === 'check') judge(tapped(Q), `The answer: <b>${names(Q.want)}</b> (red).`);
       else if (a === 'show') judge(false, `The move is <b>${san()}</b> (green arrow).`);
       return true;
     }
@@ -135,7 +141,7 @@
     if (!isMove()) return true;
     if (p && p.color === Q.me) { Q.sel = q; draw(); return true; }
     if (!Q.sel) return true; const m = c.move({ from: Q.sel, to: q, promotion: Q.want[4] || 'q' }); if (!m) return true; Q.sel = '';
-    judge(id === 'mate' ? c.in_checkmate() : m.from + m.to === Q.want.slice(0, 4), `The move is <b>${san()}</b> (green arrow).`); return true;
+    judge(id === 'mate' ? c.in_checkmate() : m.from + m.to === Q.want.slice(0, 4) || (Q.also || []).includes(m.from + m.to), `The move is <b>${san()}</b> (green arrow).`); return true;
   }
   const show = (root, k) => { main = root; if (!D[k]) k = 'count'; if (k === id && Q && main.querySelector('.bdrill')) return; id = k; Q = null; main.innerHTML = '<p class="muted center">Loading…</p>'; next(); };
   const links = level => `<div class="dlinks">${Object.keys(D).filter(k => D[k].level === level).map(k => { const s = (Bu.st().drill || {})[k]; return `<a class="btn ghost" href="#learn/burger/drill/${k}">♾ ${D[k].name}${s && s.stage ? ' ' + '⭐'.repeat(s.stage) : ''}</a>`; }).join('')}</div>`;
