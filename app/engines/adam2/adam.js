@@ -210,6 +210,8 @@
       else if (timeLow) timeNote = `${Math.round(ms / 1000)} s left: time trouble, play safe`;
     }
     const lv = Object.assign({}, LEVELS[level] || LEVELS[3], opts.ms ? { ms: opts.ms } : {});
+    // the Strong method while the coach goes on thinking: more time, and no depth limit
+    if (opts.method !== 'course' && opts.deep > 1) Object.assign(lv, { ms: lv.ms * opts.deep, maxDepth: 64 });
     const roots = ch.moves({ verbose: true });
     if (!roots.length) return { bestmove: null, san: null, why: ch.in_checkmate() ? 'checkmate' : 'stalemate' };
     const a = fromChess(ch), castling = fen.split(' ')[2] || '-', fullmove = +(fen.split(' ')[5] || 1);
