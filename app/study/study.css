@@ -25,3 +25,5 @@
 .sttag.best{background:color-mix(in srgb,var(--p) 24%,var(--base));color:color-mix(in srgb,color-mix(in srgb,var(--p) 52%,#000) var(--dk),#fff)}
 .sttag.soft{background:color-mix(in srgb,#FBE6AE var(--lt),var(--base));color:color-mix(in srgb,#5C4400 var(--dk),#fff)}
 .sttag.bad{background:color-mix(in srgb,#F6C4BC var(--lt),var(--base));color:color-mix(in srgb,#6E1608 var(--dk),#fff)}
+.strnd{font-size:15px;margin:10px 0 0}
+.stnew{font-style:normal;font-size:11px;font-weight:800;color:var(--accent-fg);background:var(--accent);border-radius:999px;padding:1px 7px;vertical-align:1px}

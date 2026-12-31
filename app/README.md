@@ -369,3 +369,9 @@ AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
 - **Settings** is laid out like 64 Squares: profile card with your name and rank, quick-jump chips, colour-coded groups (Look and board, Sound and voice, Learning, Offline, Backup, Engines, Danger zone). Piece size (Small/Medium/Large) and a "System" piece style (the phone's chess font) are also there.
 - **Sound:** move sounds per piece, capture, castle, promotion, check and game end (`board/sounds/`), vibration on each move, volume, and "Read moves aloud" for the computer's moves in Play.
 - Piece art (`board/pieces/`) and sounds (`board/sounds/`) come from the 64 Squares app (minds-eye-chess).
+
+## Library: strip and recent games
+
+- **Winning strip** (`EvalStrip.bar` in `play/strip.js`): the same strip as in the player's own games, above every grandmaster game and inside a better line. The value is Stockfish's. The strip switch on the Play page turns it on and off.
+- **Recent big tournaments** (`study/recent.js`, route `#study/recent`): new games come by themselves from the public broadcasts of lichess.org. Only the highest tier, classical or rapid, finished games, both players a GM (title or 2500+), the 20 highest rated games of a round. Checked at most every 20 minutes while the app is open; the newest 300 games are kept on the device (`chesscourse.recent.v1`).
+- Test: `node app/tools/study/test_library.mjs <address>` (pretend Lichess; `LIVE=1` uses the real one).
