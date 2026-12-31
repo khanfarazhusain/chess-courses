@@ -212,7 +212,7 @@
   const run = () => { const R = Bu.run; main.innerHTML = page(esc(R.title), ['depth', 'covered', 'slow', 'dreams'].includes(key) ? START + '/ahead' : START, lessonBar() + Bu.html(), 'acrun bufit'); Bu.fit(main); };
   function view(r) {
     Bu.base = 'burger/'; Bu.host = { root: () => main, draw: () => { if (tab === 'learn' && learnRoute[0] === 'burger' && Bu.run) run(); }, xp: n => Progress.addXP(n) };
-    const k = r.join('/'), kind = r[0]; if (!kind || kind === 'wall' || kind === 'ahead' || (kind === 'ladder' && !r[1]) || !RUNS[kind] || (kind === 'l' && !lesson(r[1])) || (kind === 'p' && !byId[r[1]]) || (kind === 'exam' && !ready())) { key = ''; Bu.stop(); main.innerHTML = kind === 'ladder' ? page('Burger Ladder', START, window.BurgerLadder.list(), 'achome') : kind === 'ahead' ? ahead() : kind === 'wall' || kind === 'exam' ? wall() : home(); return; }
+    const k = r.join('/'), kind = r[0]; if (kind === 'drill') { key = ''; Bu.stop(); window.BurgerDrills.show(main, r[1]); return; } if (!kind || kind === 'wall' || kind === 'ahead' || (kind === 'ladder' && !r[1]) || !RUNS[kind] || (kind === 'l' && !lesson(r[1])) || (kind === 'p' && !byId[r[1]]) || (kind === 'exam' && !ready())) { key = ''; Bu.stop(); main.innerHTML = kind === 'ladder' ? page('Burger Ladder', START, window.BurgerLadder.list(), 'achome') : kind === 'ahead' ? ahead() : kind === 'wall' || kind === 'exam' ? wall() : home(); return; }
     if (key === k && Bu.run) return run();
     const wait = t => { main.innerHTML = page('Burger Technique', START, t); };
     if (failed === k) { failed = ''; return wait(emptyCard('📡', 'Not loaded', 'Open it once with internet so it can be saved on this device.')); }
@@ -224,7 +224,7 @@
   function click(e) {
     const a = e.target.closest('[data-bucourse]');
     if (a) { e.preventDefault(); if (a.dataset.bucourse === 'retry') { const E = st().exam, res = {}; PATTERNS.forEach(q => { res[q.id] = !E.miss.includes(q.id); }); st().ex = { left: E.miss.slice(), res }; Bu.keep(); } again(); return true; }
-    return Bu.click(e);
+    return window.BurgerDrills.click(e) || Bu.click(e);
   }
   const card = () => { const n = ALL.filter(l => st().les[l[0]]).length, d = Bu.due().length; return `<a class="card trow tcard" href="#${START}"><span class="tpc">🍔</span><span class="tn"><b>Burger Technique</b><small>Find tactics in three steps: count, targets, move. ${n ? `${n} of ${ALL.length} lessons${d ? `, ${d} due today` : ''}.` : '24 patterns to know by heart.'}</small></span><span class="tst">›</span></a>`; };
   window.BurgerCourse = { view, click, card, lessons: ALL.map(l => l[0]) };

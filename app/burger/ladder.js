@@ -29,6 +29,7 @@
     const lv = L[n], all = (await Bu.load('ladder'))[n].map(Bu.puzzle), seen = Bu.st().seen;
     const fresh = Bu.shuffle(all.slice(1).filter(p => !seen.includes(p.id))), L2 = [...fresh, ...Bu.shuffle(all.slice(1))].filter((p, i, a) => a.findIndex(q => q.id === p.id) === i);
     const ex = all[0], out = [{ k: 'walk', title: `Level ${n + 1}: the rule`, frames: [{ h: lv.name, fen: ex.fen, me: ex.me, t: lv.learn }] },
+      { k: 'walk', title: `Level ${n + 1}: tricks`, frames: [{ h: 'Remember these', fen: ex.fen, me: ex.me, t: window.BurgerDrills.remember(n) }] },
       { k: 'walk', title: 'A solved example', p: ex, frames: Bu.frames.review(ex) }];
     const before = p => lv.steps.map(s => s === 'mat' ? { k: 'mat', fen: p.fen } : s === 'count' ? { k: 'count', fen: p.fen, sq: p.line[0].slice(2, 4) } : { k: 'tap', side: s === 'own' ? 'own' : 'his', p });
     L2.slice(0, 2).forEach((p, i) => out.push(...before(p).map(x => Object.assign(x, { title: `With help ${i + 1} of 2` })), { k: 'move', p, title: `With help ${i + 1} of 2`, hint: `${lv.ask} ${lv.learn[lv.learn.length - 1]}` }));
@@ -44,7 +45,7 @@
       over: () => { const pass = score.ok >= NEED, next = pass && n + 1 < L.length;
         return `<section class="card tend"><span class="tbig">${pass ? '🏆' : '🔁'}</span><h3>${score.ok} of ${SIZE} alone</h3><p>${pass ? (next ? 'Level passed. The next level is open.' : 'You finished the last level. The burger is yours.') : `You need ${NEED} of ${SIZE}. Read the rule again, then try new positions.`}</p><div class="tnav"><a class="btn ghost" href="#learn/burger/ladder">All levels</a>${next ? `<a class="btn main" href="#learn/burger/ladder/${n + 1}">Level ${n + 2}</a>` : `<a class="btn main" href="#learn/burger/ladder/${n}" data-bucourse="again">Again</a>`}</div></section>`; } };
   }
-  const list = () => `<section class="card acpanel"><p><b>From beginner to master.</b> Learn one skill, then solve ${SIZE} positions alone. ${NEED} right opens the next level. After each answer the app shows the targets and why.</p></section>` +
-    L.map((l, i) => { const ok = i < open(), done = i < (Bu.st().ladder || 0); return `<a class="card trow ${ok ? '' : 'disabled'}" ${ok ? `href="#learn/burger/ladder/${i}"` : ''}><span class="tpc">${done ? '✅' : ok ? '▶️' : '🔒'}</span><span class="tn"><b>Level ${i + 1}: ${l.name}</b><small>${l.who}${ok ? '' : `. Pass level ${i} first.`}</small></span><span class="tst">›</span></a>`; }).join('');
+  const list = () => `<section class="card acpanel"><p><b>From beginner to master.</b> Learn one skill, then solve ${SIZE} positions alone. ${NEED} right opens the next level. After each answer the app shows the targets and why.</p><p><b>♾ Practice without end:</b> under every level. New positions every time, with a clock. Do it until you are a ⭐⭐⭐ master.</p></section>` +
+    L.map((l, i) => { const ok = i < open(), done = i < (Bu.st().ladder || 0); return `<a class="card trow ${ok ? '' : 'disabled'}" ${ok ? `href="#learn/burger/ladder/${i}"` : ''}><span class="tpc">${done ? '✅' : ok ? '▶️' : '🔒'}</span><span class="tn"><b>Level ${i + 1}: ${l.name}</b><small>${l.who}${ok ? '' : `. Pass level ${i} first.`}</small></span><span class="tst">›</span></a>` + window.BurgerDrills.links(i); }).join('');
   window.BurgerLadder = { run, list, levels: L };
 })();

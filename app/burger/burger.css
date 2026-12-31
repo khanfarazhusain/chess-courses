@@ -92,3 +92,10 @@ html:not(.burgerlab) main>.stack.acr.acrun.bufit>.acgrid,html:not(.burgerlab) ma
 .bwords ol, .bwords ul { margin: 0 14px 12px; padding-left: 18px; line-height: 1.55; }
 .bwords p { margin: 8px 14px; }
 .bwords li { margin-bottom: 6px; }
+.dnums { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 12px 12px; }
+.dnums .opt { min-width: 48px; min-height: 44px; flex: 0 0 auto; width: auto; text-align: center; }
+.dnums .opt.on { outline: 3px solid #1a8f3c; }
+.bdrill .bwrap { max-width: 440px; margin: 0 auto; }
+.dlinks { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 8px; }
+.dlinks .btn { font-size: .85rem; }
+.bdrill .cmrow { display: none; }

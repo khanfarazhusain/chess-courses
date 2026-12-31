@@ -387,7 +387,7 @@
     },
   };
 
-  window.Burger = { fit, hisWords, words, at, good, after, san, play, e, pl, base: 'burger/', host: null, st, keep, load, puzzle, fetchOne, start, html, click, make, learnPat, grade, pat, due, mastered, day, pick, shuffle, sgn, TOP, seen, leftOver,
+  window.Burger = { fit, hisWords, words, at, good, after, san, play, e, pl, base: 'burger/', host: null, st, keep, load, puzzle, fetchOne, start, html, click, make, learnPat, grade, pat, due, mastered, day, pick, shuffle, sgn, TOP, seen, board, leftOver,
     frames: { mat: matFrames, finger: fingerFrame, targets: targetFrames, own: ownFrame, key: keyFrame, line: lineFrames, score: scoreFrame, wrong: wrongFrames, rule: ruleFrame, full: fullFrames, review: reviewFrames }, get run() { return R; }, get task() { return T; }, stop() { R = null; T = null; } };
   // coming back from the other page: what was saved there must not be written over
   window.addEventListener('pageshow', ev => { if (ev.persisted) location.reload(); });
