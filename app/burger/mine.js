@@ -32,15 +32,15 @@
   /* a mistake as two or three tasks */
   function tasks(x) {
     const me = x.fen.split(' ')[1], loose = S.scan(x.fen).his.filter(t => t.f === 0)[0], san = Bu.san(x.fen, x.best), played = Bu.san(x.fen, x.u), name = 'My game';
-    const text = `In the game you played <b>${e(played)}</b>. It gave away about ${(x.loss / 100).toFixed(1)} pawns. ${loose ? loose.t : 'No piece of his was loose: look at your own pieces and at quiet moves.'}`;
-    const p = { id: 'mine ' + x.fen, rating: 0, fen: x.fen, me, line: [x.best], book: [x.best], pats: [], raw: [''], no: 'is not the best move here', quiet: { name, t: text, sq: loose ? [[loose.sq, 'hit']] : [], ar: [], plan: `The engine plays ${e(san)}. Which target did you not name?` } };
+    const text = `In the game you played <b>${e(played)}</b>. It lost about ${(x.loss / 100).toFixed(1)} pawns of advantage. ${loose ? loose.t : 'None of his pieces was unprotected: look at your own pieces and at quiet moves.'}`;
+    const p = { id: 'mine ' + x.fen, rating: 0, fen: x.fen, me, line: [x.best], book: [x.best], pats: [], raw: [''], no: 'is not the best move here', quiet: { name, t: text, sq: loose ? [[loose.sq, 'hit']] : [], ar: [], plan: `The computer plays ${e(san)}. Which target did you not notice?` } };
     return [{ k: 'tap', side: 'his', p, set: 1 }, { k: 'tap', side: 'own', p, set: 1 }, { k: 'move', p, set: 1, title: e(x.game), hint: `You played ${e(played)} here. Find the better move.` }];
   }
   const practise = L => Bu.start({ title: 'My mistakes', items: L.flatMap(tasks), back: 'burger-mine/', restart: home });
   function status() { const s = document.getElementById('mstat'); if (s) s.textContent = msg; }
   function home() {
     Bu.stop(); const T = mine();
-    main.innerHTML = `<div class="stack trn acr"><section class="card acpanel"><p>Paste one game or many (PGN from Lichess or Chess.com). Write your user name so that only your moves are looked at.</p>
+    main.innerHTML = `<div class="stack trn acr"><section class="card acpanel"><p>Paste one game or many games (PGN, the game text from Lichess or Chess.com). Write your user name so that only your moves are checked.</p>
       <p><textarea id="mpgn" rows="8" style="width:100%" aria-label="PGN" placeholder="[Event ...] 1. e4 e5 ..."></textarea></p><p><input id="mname" style="width:100%" aria-label="Your user name" placeholder="Your user name (empty: both sides)" value="${e(localStorage.getItem('burger.name') || '')}"></p>
       <p id="mstat" class="acnote">${e(msg)}</p><div class="tnav">${busy ? '<button class="btn ghost" data-m="stop">Stop</button>' : '<button class="btn main" data-m="go">Find my mistakes</button>'}${T.length ? `<button class="btn ghost" data-m="again">Practise (${T.length})</button><button class="btn ghost" data-m="clear">Forget them</button>` : ''}</div></section></div>`;
   }
