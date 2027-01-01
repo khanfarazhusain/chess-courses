@@ -2,12 +2,19 @@ name: Opening replies, all openings
 # The student's best answer to every legal opponent move along every opening's main line (app/tools/opening_replies/engine_all.py).
 on:
   workflow_dispatch:
+    inputs:
+      set:
+        description: main (main lines) or variations (the course's other lines)
+        default: main
+      nodes:
+        description: Stockfish nodes for each position
+        default: '8000000'
 permissions:
   contents: read
 jobs:
   replies:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -22,7 +29,7 @@ jobs:
         run: |
           curl -sSL --retry 4 -o sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
           tar xf sf.tar
-      - run: python app/tools/opening_replies/engine_all.py --engine stockfish/stockfish-ubuntu-x86-64-avx2 --shard ${{ matrix.shard }}/20 --out all-${{ matrix.shard }}.json
+      - run: python app/tools/opening_replies/engine_all.py --set ${{ inputs.set }} --nodes ${{ inputs.nodes }} --engine stockfish/stockfish-ubuntu-x86-64-avx2 --shard ${{ matrix.shard }}/20 --out all-${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: all-${{ matrix.shard }}
