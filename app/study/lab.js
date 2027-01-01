@@ -79,8 +79,8 @@
   const safe = (fen) => { const he = other(L.hero), c = checks(fen, he), t = takes(fen, he), w = targets(fen, he).win; return `${c.length ? `Checks: ${cut(c)}.` : 'No check.'} ${t.length ? `Captures: ${cut(t)}.` : 'No capture.'} ${w.length ? `Look twice at the ${cut(w.map(x => thing(fen, x.sq)), 3)}.` : 'None of them wins anything by simple counting.'}`; };
   function line(o) {                                          // a calculation: one picture for each half-move
     const c = new Chess(o.fen), sans = [], out = []; o.u.forEach(u => sans.push(c.move(mk(u)).san)); c.load(o.fen);
-    o.u.forEach((u, k) => { const mine = c.turn() === L.hero, w = does(c.fen(), u, o.u[k + 1], mine), say = `${o.quiet || o.kind[0] !== '6' ? '' : `${again(c.fen(), mine, !k)} `}<b>${mine ? 'You play' : 'He plays'} ${h(sans[k])}.</b> ${w.t}`; c.move(mk(u)); const last = k === o.u.length - 1;
-      out.push({ ply: o.ply, step: o.step, kind: o.kind, both: o.both, head: o.head, fen: c.fen(), last: u, ar: [arrow(u, mine ? 'move' : 'his'), ...w.ar], calc: { sans, k, start: o.ply + (o.after ? 1 : 0) }, cp: last ? o.e : null, t: [!k && o.t && `<b>The idea:</b> ${o.t}`, say, last && o.end, last && !o.quiet && gain(o.fen, c.fen())].filter(Boolean) }); });
+    o.u.forEach((u, k) => { const mine = c.turn() === L.hero, w = does(c.fen(), u, o.u[k + 1], mine), from = c.fen(), say = `${o.quiet || o.kind[0] !== '6' ? '' : `${again(c.fen(), mine, !k)} `}<b>${mine ? 'You play' : 'He plays'} ${h(sans[k])}.</b> ${w.t}`; c.move(mk(u)); const last = k === o.u.length - 1;
+      out.push({ ply: o.ply, step: o.step, from, kind: o.kind, both: o.both, head: o.head, fen: c.fen(), last: u, ar: [arrow(u, mine ? 'move' : 'his'), ...w.ar], calc: { sans, k, start: o.ply + (o.after ? 1 : 0) }, cp: last ? o.e : null, t: [!k && o.t && `<b>The idea:</b> ${o.t}`, say, last && o.end, last && !o.quiet && gain(o.fen, c.fen())].filter(Boolean) }); });
     return out;
   }
   /* which tool now: 1 a move that hits a target (Burger, comes first), 0 checks and captures (CCT), 2 a plan, 3 take back. The answer comes from the lines of the lab, the steps on the board from study/walk.js */
@@ -141,7 +141,17 @@
       const l = lesson(f); if (l && (l[0] !== was || f.ply !== ply)) f.learn = l; if (l) was = l[0]; ply = f.ply;
     });
   }
-  function build() { build0(); if (fhk()) asFHK(); once(); }
+  /* one click, one move: when a new line starts on another position than the one on the board, first show that position */
+  function back() {
+    const same = (a, b) => a.split(' ')[0] === b.split(' ')[0], out = [];
+    F.forEach((f, n) => { const w = F[n - 1];
+      if (w && f.from && !same(w.fen, f.from)) { const c = f.calc, s = c ? c.sans[c.k] : f.head.split(' ').pop();
+        out.push({ ply: f.ply, step: f.played ? 0 : f.step, kind: f.played ? 'Back to the game' : f.kind, head: f.played ? 'The position of the game again' : f.head, fen: f.from, ar: c ? [[f.last.slice(0, 2), f.last.slice(2, 4), 'line']] : [], m: [], cp: null,
+          t: [f.played ? 'The calculation is over. Everything goes back.' : c.k ? `<b>Go on from here.</b> These moves are already in your head: ${c.sans.slice(0, c.k).map(h).join(' ')}. The next move is ${h(s)}.` : `<b>Everything goes back.</b> This is the position before the line. Now look at <b>${h(s)}</b>.`] }); }
+      out.push(f); });
+    F = out;
+  }
+  function build() { build0(); if (fhk()) asFHK(); once(); back(); }
   function build0() {
     const mem = {};                                          // Read and Aim stay fixed from move to move (Walk.routine)
     const c = L.fen ? new Chess(L.fen) : new Chess(); F = []; L.fens = [c.fen()]; L.sans = [];
@@ -173,7 +183,7 @@
       }
       const mv = c.move(L.names[p]), u = mv.from + mv.to + (mv.promotion || ''); L.ucis.push(u); L.fens.push(c.fen());
       const fell = cost(L.ev[p], L.ev[p + 1], !(p % 2));
-      F.push({ ply: p, step: mine ? 6 : 0, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
+      F.push({ ply: p, step: mine ? 6 : 0, from: fen, played: true, kind: mine ? 'Played' : 'His move', head: `${num(p)} ${mv.san}`, fen: c.fen(), last: u, m: m.m, ar: m.ar, cp: L.ev[p + 1],
         t: [], rows: [['Purpose', m.p], m.a && [mine ? 'Attacks and guards' : 'What it does', m.a], m.g && [mine ? 'Your plan' : 'His plan', m.g], mine && !c.game_over() && ['Safety check: his answers', safe(c.fen())], m.x && [mine ? 'What was missed' : 'His mistake', m.x],
           ['Stockfish', `${sign(L.ev[p])} before, ${sign(L.ev[p + 1])} after${fell ? `: ${fell}` : ''}`]].filter(Boolean), rule: m.r });
       (m.b || []).forEach((x, k) => F.push(...line({ ply: p, step: 7, after: true, kind: x.gift ? 'His mistake' : 'He plays something else', head: `What if he plays ${x.s}?`, fen: c.fen(), u: x.u, t: `${x.pc ? `${x.pc}% of club players choose this. ` : ''}${x.gift ? `It is a mistake, and ${h(x.a)} uses it.` : `Your answer is ${h(x.a)}.`}`, e: x.e, end: `<b>Why ${h(x.a)}:</b> ${h(x.v)}` })));
