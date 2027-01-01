@@ -72,3 +72,4 @@
 .an .annav.midnav{grid-template-columns:1fr 2fr}.an .annav.midnav .btn{min-height:42px}
 .lbst.eight{gap:2px;flex-wrap:wrap}.lbst.eight button{flex:1 0 18%;font-size:11px}@media(min-width:1100px){.lbst.eight{flex-wrap:nowrap}.lbst.eight button{flex:1 1 auto;font-size:10.5px;letter-spacing:-.02em}}
 .midwhy{color:var(--p)}.midol p{margin:.15em 0 .5em}
+.allg #aglist,.allg .anleft{display:flex;flex-direction:column;gap:10px}.allg .anright{display:flex;flex-direction:column;gap:10px}.allg .strow.on{outline:2px solid var(--accent)}
