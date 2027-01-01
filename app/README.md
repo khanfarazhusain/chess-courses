@@ -144,6 +144,10 @@ move: `learn/repertoire/<ID>-<line>.json`. The page of an opening groups them: t
 **Where I left my repertoire** (`/mine/games`): every saved game of the player (Play page, Lichess) is compared with these openings; the page shows the first own move that was not the
 repertoire's, and drills these positions. A new slip counts as a missed answer, so it also comes first in the other drills (`P.repSeen`).
 
+**Go deeper** (`/<ID>/deep`, `/play`, `/punish`, `learn/repertoire-deep.js`): the repertoire 10 to 15 moves on, along the moves that 4% or more of the players choose, with a link when
+another order of moves gives the same position; a whole line played against the app; and the other side's mistakes to punish. Data `learn/repertoire/tree/`, made from `opening-tree.yml`
+(`tree.py`) by `tree_build.py DIR`. Without this data the app does not show these pages. The sentences about single moves come from `reasons.py`.
+
 **Understand it** (`/<ID>/coach`, `/<ID>/game`): plans of both sides, pawn breaks, where the pieces belong, the problem piece, trades, usual mistakes, the endgame, and a model game with
 questions. The texts are written by hand in `tools/opening_replies/coach/<ID>.json`; `plans.py` gives the facts from the game library (what masters play from there),
 `coach.py --engine SF` checks lines and questions with Stockfish and writes `learn/repertoire/coach/`.

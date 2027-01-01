@@ -25,7 +25,7 @@
   let drag = null;
 
   const loadList = () => fetch('learn/repertoire/index.json').then(r => { if (!r.ok) throw new Error('index'); return r.json(); }).then(j => { LIST = j; })
-    .then(() => fetch('learn/repertoire/coach/index.json')).then(r => (r.ok ? r.json() : [])).then(j => { PAGES = j; });
+    .then(() => fetch('learn/repertoire/coach/index.json')).then(r => (r.ok ? r.json() : [])).then(j => { PAGES = j; }).then(() => Deep.loadIndex());
   const sideName = s => (s === 'w' ? 'White' : 'Black');
   const other = s => (s === 'w' ? 'Black' : 'White');
   const top = id => id.split('-')[0];                          // the opening a variation belongs to
@@ -62,6 +62,9 @@
   const words = ev => (ev == null ? '' : ev >= 300 ? 'You are winning.' : ev >= 150 ? 'You are much better.' : ev >= 70 ? 'You are better.' : ev >= 30 ? 'You are a little better.' : ev > -60 ? 'About equal.' : ev > -150 ? 'You are a little worse.' : 'You are worse. Be careful.');
   const board = (c, d, o) => Trainer.boardHTML(c, d.side, Object.assign({ cls: 'rpboard' }, o));
 
+  /* the deep part is in repertoire-deep.js */
+  const Deep = window.RepDeep({ START, page, board, no, other, words, sideName, state, saved, save: () => save(), redraw: () => redraw(), next: () => ++serial, data: id => DATA[id] });
+
   /* how the game can go on after the answer: X is the lesson or the drill, X.at counts the moves shown after the answer */
   const OTHER = 'If something else comes, ask the questions again. Nothing special? Bring out a new piece, castle, keep your centre pawns.';
   function lineHTML(X, d, s, q) {
@@ -81,7 +84,7 @@
 
   /* ---------- pages ---------- */
   function view(r) {
-    const [id, what, k] = r;
+    const [id, what, k] = r; if (!['deep', 'play', 'punish'].includes(what)) Deep.leave();
     if (failed) { failed = false; main.innerHTML = page('Opening Repertoire', 'learn', emptyCard('📡', 'Not loaded', 'Open it once with internet so it can be saved on this device.')); return; }
     if (id === 'mine') { myView(what, k); return; }
     const all = (what === 'drill' && k === 'all') || what === 'find', need = !LIST ? ['index'] : !id || !entry(id) ? [] : [...new Set([top(id), id])].filter(x => !DATA[x]);
@@ -91,6 +94,10 @@
     if ((what === 'coach' || what === 'game') && PAGES.includes(id)) {
       if (!COACH[id]) { fetchAll([id], loadCoach); return; }
       L = D = F = null; if (what === 'coach') coach(id); else game(id); return;
+    }
+    if (['deep', 'play', 'punish'].includes(what) && Deep.has(id)) {
+      if (!Deep.TREE[id]) { fetchAll([id], Deep.load); return; }
+      L = D = F = M = null; Deep.view(id, what); return;
     }
     const step = /^\d+$/.test(k || '') && DATA[id].steps[+k] ? +k : -1;
     if (what === 'read' && step >= 0) lesson(id, step);
@@ -283,6 +290,7 @@
       ${d.vars && d.vars.length ? `<a class="btn ghost wide" href="#${START}/${id}/drill/all">🎲 Drill main line and variations together</a>` : ''}
       ${d.vars ? `<div class="tnav"><a class="btn ghost" href="#${START}/${id}/find">🔎 Find my answer</a><button class="btn ghost" data-rp="take" data-v="${id}">${mine().includes(id) ? '★ In my repertoire' : '☆ Add to my repertoire'}</button></div>` : ''}
       ${PAGES.includes(id) ? `<a class="card trow" href="#${START}/${id}/coach"><span class="tpc">🧠</span><span class="tn"><b>Understand it</b><small>Plans, pawn breaks, where the pieces belong, usual mistakes, a model game</small></span><span class="tst">›</span></a>` : ''}
+      ${d.vars ? Deep.links(id) : ''}
       <h3 class="tgh">${d.vars ? 'The steps of the main line' : 'The steps that are new here'}</h3>
       <section class="tsteps">${d.steps.map((s, i) => { const m = movesOf(s).length, kn = known(id, i);
       return `<div class="tstep ${kn === m ? 'done' : i === next ? 'now' : ''}"><span class="tic">${kn === m ? '✓' : i + 1}</span><a class="tn" href="#${START}/${id}/read/${i}"><b>${esc(after(d, s))}</b><small>${esc(s.lead)}</small><small>${kn} / ${m} answers known</small></a><a class="tgo" href="#${START}/${id}/drill/${i}">Drill</a></div>`; }).join('')}</section>${d.vars ? varsHTML(d) : ''}${planHTML(d)}`, 'topen');
@@ -368,7 +376,7 @@
 
   /* ---------- clicks and dragging ---------- */
   function act(a) {
-    const what = a.dataset.rp;
+    const what = a.dataset.rp; if (what[0] === 'x') { Deep.act(what, a.dataset.v); return true; }
     if (what === 'show') show(...a.dataset.v.split(':').map(Number));
     else if (what === 'read') { state(L.id).r[L.k] = 1; save(); return false; }                 // the link itself moves on
     else if (what === 'go') { const X = L || D, q = L ? L.pick : D.q; goLine(X, q, DATA[L ? L.id : q.id].steps[L ? L.k : q.k], +a.dataset.v); }
@@ -387,6 +395,7 @@
     return true;
   }
   function tap(q) {
+    if (Deep.on()) { Deep.tap(q); return; }
     if (M) { gameTap(q); return; }
     if (F) {
       const p = F.c.get(q), m = F.sel && F.c.moves({ square: F.sel, verbose: true }).find(x => x.to === q);
@@ -403,15 +412,16 @@
     const q = e.target.closest('.rpboard [data-sq]'); if (q) { if (!drag || !drag.used) tap(q.dataset.sq); drag = null; return true; }
     return !!e.target.closest('.rep');
   }
+  const free = () => (Deep.on() ? Deep.canMove() : canMove()), hold = q => { if (Deep.on()) Deep.pick(q); else { D.sel = q; D.bad = null; } };
   document.addEventListener('pointerdown', e => {
-    drag = null; const s = e.target.closest('.rpboard [data-sq]'); if (!s || e.button || !canMove()) return;
-    const p = D.c.get(s.dataset.sq); if (p && p.color === DATA[D.q.id].side) drag = { q: s.dataset.sq, x: e.clientX, y: e.clientY, id: e.pointerId, p, ghost: null, used: false };
+    drag = null; const s = e.target.closest('.rpboard [data-sq]'); if (!s || e.button || !free()) return;
+    const p = (Deep.on() ? Deep.board() : D.c).get(s.dataset.sq); if (p && p.color === (Deep.on() ? Deep.side() : DATA[D.q.id].side)) drag = { q: s.dataset.sq, x: e.clientX, y: e.clientY, id: e.pointerId, p, ghost: null, used: false };
   });
   addEventListener('pointermove', e => {
     if (!drag || drag.used || e.pointerId !== drag.id) return;
     if (!drag.ghost) {
-      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8 || !canMove()) return;
-      D.sel = drag.q; D.bad = null; redraw();
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8 || !free()) return;
+      hold(drag.q); redraw();
       const g = document.createElement('div'); drag.size = main.querySelector('.rpboard').getBoundingClientRect().width / 8 * 1.15;
       g.className = `pghost pc ${drag.p.color} p-${drag.p.type.toUpperCase()}`; g.style.width = g.style.height = drag.size + 'px'; document.body.appendChild(g); drag.ghost = g;
       const pc = main.querySelector(`.rpboard [data-sq="${drag.q}"] .pc`); if (pc) pc.style.opacity = '.25';
@@ -421,10 +431,10 @@
   const drop = (e, cancel) => {
     if (!drag || e.pointerId !== drag.id || !drag.ghost) return;
     const g = drag; g.ghost.remove(); g.used = true; setTimeout(() => { if (drag === g) drag = null; }, 0);
-    if (!canMove()) { redraw(); return; }
+    if (!free()) { redraw(); return; }
     const el = cancel ? null : document.elementFromPoint(e.clientX, e.clientY), s = el && el.closest('.rpboard [data-sq]'), to = s ? s.dataset.sq : '';
     Board.skipAnim(true);
-    if (!to || to === g.q || !answer(g.q, to)) { Board.skipAnim(false); D.sel = null; redraw(); }
+    if (!to || to === g.q || !(Deep.on() ? Deep.answer : answer)(g.q, to)) { Board.skipAnim(false); hold(null); redraw(); }
   };
   addEventListener('pointerup', e => drop(e, false));
   addEventListener('pointercancel', e => drop(e, true));
@@ -432,7 +442,7 @@
   window.Repertoire = {
     view, click,
     card: () => `<a class="card trow tcard" href="#${START}"><span class="tpc">📒</span><span class="tn"><b>Opening Repertoire</b><small>An answer to every move, in 87 openings with their variations</small></span><span class="tst">›</span></a>`,
-    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`), 'learn/repertoire/coach/index.json', ...PAGES.map(x => `learn/repertoire/coach/${x}.json`)]),
-    state: () => ({ D, L, F, M, DATA, COACH }),                            // read by the tests
+    files: () => (LIST ? Promise.resolve() : loadList()).then(() => ['learn/repertoire/index.json', ...LIST.flatMap(x => [x[0], ...x[4].map(v => `${x[0]}-${v}`)]).map(x => `learn/repertoire/${x}.json`), 'learn/repertoire/coach/index.json', ...PAGES.map(x => `learn/repertoire/coach/${x}.json`), ...Deep.files()]),
+    state: () => ({ D, L, F, M, W: Deep.state(), DATA, COACH, TREE: Deep.TREE }),                            // read by the tests
   };
 })();
