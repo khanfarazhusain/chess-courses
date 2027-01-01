@@ -127,7 +127,8 @@
     const all = at(p, 0), best = Math.max(...all.map(x => x.v)), F = [];
     const L = all.filter(x => !good(best, x.v) && x.r[0]).map(x => { const D = S.does(p.fen, x.u), y = D.map(d => d.k); return { x, D, w: (y.includes('take') ? 3 : 0) + (y.includes('fork') ? 4 : 0) + (y.some(k => /check/.test(k)) ? 3 : 0) + (y.includes('hit') ? 2 : 0) + (y.includes('threat') ? 3 : 0) }; }).filter(o => o.w > 1).sort((a, b) => b.w - a.w || b.x.v - a.x.v).slice(0, n);
     for (const { x, D } of L) { const c = after(p.fen, [x.u]), f1 = c.fen(), name = san(p.fen, x.u), s2 = san(f1, x.r[0]), R = S.does(f1, x.r[0], x.r[1]); play(c, x.r[0]);
-      F.push({ h: `Why not ${e(name)}?`, fen: f1, last: x.u.slice(0, 4), slide: true, ar: [[x.r[0].slice(0, 2), x.r[0].slice(2, 4), 'his']], t: [`It looks good. ${D[0].t}`, `But he plays ${e(s2)} (grey arrow).`] },
+      F.push({ h: `Why not ${e(name)}?`, fen: p.fen, ar: [[x.u.slice(0, 2), x.u.slice(2, 4), 'line']], t: ['<b>Everything goes back.</b> This is the position before your move.', `Now look at the tempting move <b>${e(name)}</b>.`] },
+        { h: `You play ${e(name)}`, fen: f1, last: x.u.slice(0, 4), slide: true, ar: [[x.r[0].slice(0, 2), x.r[0].slice(2, 4), 'his']], t: [`It looks good. ${D[0].t}`, `But he plays ${e(s2)} (grey arrow).`] },
         { h: `${e(name)} fails to ${e(s2)}`, fen: c.fen(), last: x.r[0].slice(0, 4), slide: true, ar: R.flatMap(d => d.ar).slice(0, 4), t: [...R.slice(0, 3).map(d => hisWords(d.t)), `<b>Now ${words(x.v)}.</b> The right move: ${words(best)}.`] }); }
     return F;
   }
