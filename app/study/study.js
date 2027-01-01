@@ -55,6 +55,22 @@
       <button class="strow big" data-go="study/players"><span><b>Grandmasters</b><small>Pick a player, see their games</small></span><em>›</em></button>
       <button class="strow big" data-go="study/revise"><span><b>Revision</b><small>${due} position${due === 1 ? '' : 's'} due · ${cards().length} saved</small></span><em>›</em></button></div>`;
   }
+  /* Game Lab: choose a grandmaster game, its lab opens at once */
+  const labRow = i => { const x = head(i); return x ? `<button class="strow" data-go="study/lab/${i}"><span><b>${h(x.white)}</b> – <b>${h(x.black)}</b><small>${h(x.opening)}${x.variation ? ': ' + h(x.variation) : ''} · ${x.year || '?'}</small></span><em>${RES[x.res] || ''}</em></button>` : ''; };
+  function labRows() {
+    const q = (F.lab || '').toLowerCase().split(/[\s,]+/).filter(Boolean); if (!q.length) return '<p class="muted">Write a name, an opening or a year. For example: Carlsen Sicilian 2013.</p>';
+    const pl = meta.players.map(x => x.toLowerCase()), op = meta.openings.map(x => x.toLowerCase()), va = meta.variations.map(x => String(x || '').toLowerCase()), ids = [];
+    meta.games.forEach((g, i) => { const t = `${pl[g[2]]} ${pl[g[3]]} ${op[g[0]]} ${va[g[1]]} ${g[5] || ''}`; if (q.every(w => t.includes(w))) ids.push(i); }); ids.sort((a, b) => meta.games[b][5] - meta.games[a][5]);
+    return `<small class="muted">${ids.length.toLocaleString()} games</small><div class="stlist">${ids.slice(0, F.shown).map(labRow).join('') || '<p class="muted">No game fits. Try fewer words.</p>'}</div>${ids.length > F.shown ? '<button class="stbtn" data-more>Show more</button>' : ''}`;
+  }
+  function vLab() {
+    let was = null; try { was = localStorage.getItem('chess.gamelab.last'); } catch (e) { /* first visit */ } const go1 = was && labRow(was), any = Math.floor(Math.random() * meta.games.length);
+    return `<div class="stack">${back('study', 'Study')}<h2 class="sh-gone">Game Lab</h2><section class="card labpick"><p>Sit in the grandmaster's chair. On every move the same six steps: Guard, Strike with Burger and CCT, Read, Aim, Improve, Move.</p>
+      ${go1 ? `<h3>Go on with your last game</h3>${go1}` : ''}<h3>Find a game</h3><input class="stsel" data-labq type="search" placeholder="Player, opening or year" aria-label="Find a game" value="${h(F.lab || '')}"><div id="stlab">${labRows()}</div></section>
+      <section class="card labpick"><h3>Or choose another way</h3><button class="strow" data-go="study/lab/${any}"><span><b>🎲 A random game</b><small>${meta.games.length.toLocaleString()} grandmaster games</small></span><em>›</em></button>
+      ${window.Recent ? '<button class="strow" data-go="study/recent"><span><b>🆕 Recent big tournaments</b><small>Open a game, then tap Game Lab</small></span><em>›</em></button>' : ''}
+      <button class="strow" data-go="study/openings"><span><b>By opening</b><small>Open a game, then tap Game Lab</small></span><em>›</em></button><button class="strow" data-go="study/players"><span><b>By grandmaster</b><small>Open a game, then tap Game Lab</small></span><em>›</em></button></section></div>`;
+  }
   function vOpenings() {
     const c = counts(meta.games.map(g => g[0]));
     return `<div class="stack">${back('study', 'Study')}<h2>Openings</h2><div class="stlist">${[...c].sort((a, b) => b[1] - a[1])
@@ -341,7 +357,7 @@
     if (!meta) { el.innerHTML = '<p class="muted">Loading the game library…</p>'; load(); return; }
     const [page, n] = r;
     if (window.Recent && (!page || page === 'recent')) Recent.refresh();
-    el.innerHTML = page === 'openings' ? vOpenings() : page === 'opening' ? vOpening(+n) : page === 'players' ? vPlayers()
+    el.innerHTML = page === 'games' ? vLab() : page === 'openings' ? vOpenings() : page === 'opening' ? vOpening(+n) : page === 'players' ? vPlayers()
       : page === 'player' ? vPlayer(+n) : page === 'game' ? vGame(/^r/.test(n) ? n : +n) : page === 'recent' && window.Recent ? `<div class="stack">${back('study', 'Study')}${Recent.html()}</div>` : page === 'revise' ? vRevise() : vHome();
   }
   function click(e) {
@@ -351,7 +367,7 @@
     const t = e.target.closest('button'); if (!t) return;
     const d = t.dataset;
     if (route[0] === 'recent' && window.Recent && Recent.click(d)) return;
-    if (d.go) go(d.go);
+    if (d.go) { if (route[0] === 'games') window.labFrom = d.go; go(d.go); }      /* Back in the lab leads to the page where the game was chosen */
     else if (d.f) { F[d.f] = +d.v; F.shown = PAGE; redraw(); }
     else if ('more' in d) { F.shown += PAGE; redraw(); }
     else if ('addpz' in d && G) {                        // the position on the board is saved in the Puzzle Lab
@@ -376,6 +392,7 @@
   }
   document.addEventListener('input', e => {
     if (e.target.matches && e.target.matches('[data-q]')) { F.q = e.target.value; document.getElementById('stplayers').innerHTML = playerRows(); }
+    if (e.target.matches && e.target.matches('[data-labq]')) { F.lab = e.target.value; F.shown = PAGE; document.getElementById('stlab').innerHTML = labRows(); }
   });
   document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-var]')) { F.variation = +e.target.value; F.shown = PAGE; redraw(); } });
   document.addEventListener('keydown', e => {
