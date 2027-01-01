@@ -11,7 +11,7 @@ permissions:
 jobs:
   labs:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -25,6 +25,7 @@ jobs:
           curl -sSL --retry 4 -o /tmp/sf.tar https://github.com/official-stockfish/Stockfish/releases/download/sf_18/stockfish-ubuntu-x86-64-avx2.tar
           tar xf /tmp/sf.tar -C /tmp; rm -rf app/learn/lab; mkdir -p app/learn/lab
           python app/tools/study/gamelab/openlab.py --engine /tmp/stockfish/stockfish-ubuntu-x86-64-avx2 --part ${{ matrix.part }}/18 | tee app/learn/lab/log-${{ matrix.part }}.txt
+          python app/tools/study/gamelab/openlab.py --engine /tmp/stockfish/stockfish-ubuntu-x86-64-avx2 --tree --part ${{ matrix.part }}/18 | tee app/learn/lab/treelog-${{ matrix.part }}.txt
           rm app/learn/lab/index.json
       - uses: actions/upload-artifact@v4
         with: { name: 'open-${{ matrix.part }}', path: app/learn/lab, compression-level: 0 }
@@ -40,6 +41,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: 'open-*', path: lab, merge-multiple: true }
       - run: |
-          G=app/tools/study/gamelab; rm -rf app/learn/lab; mkdir -p app/learn/lab; cat lab/log-*.txt > $G/openlab-report.txt; cp lab/*.gz app/learn/lab/; python $G/openlab.py --index
+          G=app/tools/study/gamelab; rm -rf app/learn/lab; mkdir -p app/learn/lab; cat lab/log-*.txt lab/treelog-*.txt > $G/openlab-report.txt; cp lab/*.gz app/learn/lab/; cp -r lab/tree app/learn/lab/; python $G/openlab.py --index
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A app/learn/lab $G/openlab-report.txt; git commit -qm 'Opening Lab: all lines [skip ci]'; git pull -q --rebase; git push

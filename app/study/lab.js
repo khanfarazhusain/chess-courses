@@ -109,6 +109,12 @@
       if (m.t) F.push(...line({ ply: p, quiet: true, after: !m.t.back, kind: 'Calculation', head: m.t.h, fen: m.t.fen, u: m.t.u, e: m.t.e, end: m.t.n }));
     });
     chapter(L.moves.length);
+    if (L.pp && L.pp[1].length) {
+      const x = new Chess(c.fen()); let was = ''; if (L.pp[0]) { const m = x.move(mk(L.go.u[0])); was = m ? m.san : ''; }
+      const rows = L.pp[1].map(([l, e, t, bad], k) => { const u = ucis(l), good = !bad.length; return { u: u[0], s: new Chess(x.fen()).move(mk(u[0])).san, e, good, t: `${all(t, k)}${good ? '' : ` <b>Not now:</b> ${all(bad, k)}`}` }; });
+      F.push({ ply: L.moves.length, kind: 'Pawn moves', head: `${was ? `After ${was}: which` : 'Which'} pawn may go forward now?`, fen: x.fen(), last: was ? L.go.u[0] : L.ucis[L.ucis.length - 1], ar: rows.map((q, k) => arrow(q.u, q.good ? 'move' : 'hit', k + 1)), list: rows.map(q => [q.s, q.t, `${q.good ? '✓' : '✗'} ${sign(q.e)}`]),
+        t: ['A pawn cannot go back, so check every pawn move twice. Green: good now. Red: not now.'], cp: L.ev[L.moves.length] });
+    }
     if (L.go && L.go.u.length) { const n = L.moves.length; F.push(...line({ ply: n, kind: 'How it goes on', head: 'Both sides play on with good moves', fen: c.fen(), u: L.go.u, e: L.go.e, t: 'Look for the plans you have just read.', end: 'This is one good way, not the only one. Now you have a middlegame that you understand.' })); }
     if (L.gm && L.gm.length) F.push({ ply: L.moves.length, kind: 'Take home', head: 'See it in a real game', fen: c.fen(), last: L.ucis[L.ucis.length - 1], t: ['Grandmasters have played this position. Open a game in the Game Lab and look how the plan works.'], gm: L.gm, cp: L.ev[L.moves.length] });
   }
@@ -136,7 +142,7 @@
   function html() {
     const f = F[i], flip = L.hero === 'b', live = asks(f), done = S.ok[id] || [], miss = S.no[id] || [], n = new Set(done.concat(miss)).size;
     const b = (v, t, x = '') => `<button class="btn ghost" data-lab="${v}" ${x}>${t}</button>`;
-    return `<div class="stack an"><div class="phead"><button class="btn ghost" data-go="${L.op ? `study/lab/open/${L.op}` : `study/game/${id}`}" aria-label="Back">←</button><h2>🧪 ${h(L.title)}</h2></div>
+    return `<div class="stack an"><div class="phead"><button class="btn ghost" data-go="${L.deep ? `learn/repertoire/${L.op}/deep` : L.op ? `study/lab/open/${L.op}` : `study/game/${id}`}" aria-label="Back">←</button><h2>🧪 ${h(L.title)}</h2></div>
       <div class="anleft"><div>${boardHTML(f.fen, { above: window.EvalStrip ? EvalStrip.bar('lab' + id, f.cp) : '', inside: overlay(f.ar, f.m, flip), flip, noswitch: true, tap: live, sel: live ? sel : null, from: f.last && f.last.slice(0, 2), to: f.last && f.last.slice(2, 4), label: f.calc ? 'Calculation, not played' : '' })}</div>
         <div class="annav lbnav">${b('pm', '⏮', `aria-label="Previous move" ${i ? '' : 'disabled'}`)}${b('back', '◀', `aria-label="Back" ${i ? '' : 'disabled'}`)}<button class="btn main" data-lab="next" ${i < F.length - 1 ? '' : 'disabled'}>${live ? 'Show me ▶' : 'Next ▶'}</button>${b('nm', '⏭', `aria-label="Next move" ${i < F.length - 1 ? '' : 'disabled'}`)}</div></div>
       <div class="anright"><section class="card lbp" aria-live="polite">${panel(f)}</section>
@@ -168,7 +174,7 @@
   }
   /* ---------- the games explained by tools/study/gamelab: numbers of sentences become text ---------- */
   const PC = { P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen', K: 'king' }, S64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', KIND = { h: 'hit', g: 'guard', l: 'line', m: 'move', x: 'his', o: 'own', k: 'ok' };
-  let T = null; const packs = {};
+  let T = null, say2 = () => ''; const packs = {}, all = (v, k) => say2(v, k);
   const and = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]);
   const one = s => (/^[PNBRQK]@/.test(s) ? `${PC[s[0]]} on ${s.slice(2)}` : PC[s] || h(s));
   const sqs = s => { const i = S64.indexOf(s); return 'abcdefgh'[i & 7] + ((i >> 3) + 1); };
@@ -184,7 +190,7 @@
     };
     const say = (s, i) => { let t = T.t[s[0]]; if (Array.isArray(t)) t = t[i % t.length]; return t.replace(/\{(\d)\}/g, (x, k) => word(s[+k + 1] == null ? '' : s[+k + 1], i)).replace(/\{O\}/g, other); };
     const all = (v, i) => (v ? v.map((x, k) => say(x, i + k)).join(' ') : ''), marks = s => n3(s).map(x => [x.slice(0, 2), KIND[x[2]]]), ars = s => n5(s).map(x => [x.slice(0, 2), x.slice(2, 4), KIND[x[4]]]);
-    const c = new Chess(), moves = g.sans.map((san, p) => {
+    const line = s => s.replace('as the game shows it', 'as the line shows it').replace('In the game this comes next', 'These moves come next'); say2 = (v, k) => all(v, k); const c = new Chess(), moves = g.sans.map((san, p) => {
       const i = p >> 1, fen = c.fen(), m = { p: all(j.p[p], i), a: all(j.a[p], i), g: all(j.g[p], i), x: all(j.x[p], i), m: marks(j.m[p]), ar: ars(j.ar[p]) };
       if (j.r[p]) m.r = say([j.r[p]], i);
       if (j.cl[p]) { m.see = say(j.see[p], i); m.d = all(j.d[p], i); m.c = j.cl[p].split(' ').map((l, k) => { const u = ucis(l), x = new Chess(fen).move(mk(u[0])); return { s: x.san, t: all(j.ci[p][k], i + k), u, v: all(j.cv[p][k], i), e: j.ce[p][k] }; }); }
@@ -196,14 +202,37 @@
     });
     const nm = s => (/,/.test(s) ? s.split(',')[0] : s);
     return { hero, title: `${nm(g.white)} – ${nm(g.black)}${g.year ? ', ' + g.year : ''}`, names: g.sans, ev: j.ev, moves, note: 'Nobody can read a grandmaster\'s head. A program worked out these plans and reasons from the board, and every line comes from Stockfish.',
-      chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => (typeof x === 'string' ? x : say(x, k))), m: marks(m), ar: ars(a) })), ...(j.go ? { go: { u: ucis(j.go[0]), e: j.go[1] }, gm: j.gm } : {}) };
+      chapters: j.ch.map(([at, f, hd, t, m, a]) => ({ at, f: ['Opening', 'Middlegame', 'Endgame'][f], h: hd, t: t.map((x, k) => (typeof x === 'string' ? x : (j.go || j.op ? line(say(x, k)) : say(x, k)))), m: marks(m), ar: ars(a) })), ...(j.go ? { go: { u: ucis(j.go[0]), e: j.go[1] }, gm: j.gm, pp: j.pp } : {}) };
   }
-  const OPEN = /^o([OSG]\d\d)-(\w+)$/; let OL = null;
+  const OPEN = /^o([OSG]\d\d)([-~])(\w+)$/; let OL = null;
   const openList = () => OL || fetch('learn/lab/index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { OL = j; return j; });
   async function openLab(want) {
-    const [, op, l] = OPEN.exec(want), url = `learn/lab/${op}.gz`; packs[url] = packs[url] || pack(url).catch(e => { delete packs[url]; throw e; });
+    const [, op, tree, l] = OPEN.exec(want); if (tree === '~') return treeLab(op, +l);
+    const url = `learn/lab/${op}.gz`; packs[url] = packs[url] || pack(url).catch(e => { delete packs[url]; throw e; });
     const [d] = await Promise.all([packs[url], T || fetch('study/labs/phrases.json').then(x => x.json()).then(x => { T = x; })]), x = d.lines.find(y => y[0] === l); if (!x) throw new Error('no line');
     return { ...unpack(d.labs[l], { sans: x[3].split(' '), white: '', black: '' }), op, title: `${d.t}: ${x[1]}`, note: 'The moves are those of the course. A program worked out the reasons from the board, the lines come from Stockfish, and the answers are the same as in your Opening Repertoire.' };
+  }
+  /* the deep repertoire: nodes in the order of the tree, those that only repeat a position left out */
+  function nodes(d) { const out = []; (function walk(kids, ms) { for (const k of kids) if (k.length > 3) { const me = [...ms, k[0], k[2]]; out.push({ k, ms: me, up: kids }); walk(k[5], me); } })(d.kids, d.root); return out; }
+  const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  async function treeLab(op, at) {
+    const url = `learn/lab/tree/${op}.gz`; packs[url] = packs[url] || pack(url).catch(e => { delete packs[url]; throw e; });
+    const [z, d, o] = await Promise.all([packs[url], json(`learn/repertoire/tree/${op}.json`), json(`learn/repertoire/${op}.json`), T || json('study/labs/phrases.json').then(x => { T = x; })]);
+    const N = nodes(d), key = ms => ms.join(' '), by = new Map(N.map((n, k) => [key(n.ms), k])), n0 = N[at]; if (!n0) throw new Error('no line');
+    let k = at; for (let on = true; on;) { const next = N[k].k[5].find(x => x.length > 3); on = !!next; if (next) k = by.get(key([...N[k].ms, next[0], next[2]])); }
+    const sans = N[k].ms, n = sans.length, half = sans.map((s, p) => { if (p < d.root.length) return z.root[p]; const own = (p - d.root.length) % 2, x = z.n[by.get(key(sans.slice(0, p + 2 - own)))]; return x && x[own]; }); if (half.some(x => !x)) throw new Error('no lab');
+    const real = x => (x.length > 3 ? x : (N[by.get(key(x[2]))] || {}).k || (() => { let q = { 5: d.kids }; for (let p = d.root.length; q && p < x[2].length; p += 2) { q = q[5].find(y => y[0] === x[2][p]); if (q && q.length === 3) q = null; } return q; })());
+    const col = f => half.map(x => x[f] || (f === 'm' || f === 'ar' || f === 'cl' ? '' : 0)), L0 = z.leaf[k], j = { op: 1, h: o.side, ev: [z.ev0, ...half.map(x => x.e)], ch: [[0, 0, `${o.t}: your repertoire`, [`You have ${o.side === 'w' ? 'White' : 'Black'}. This is the line you chose, played on with the moves people choose most.`, `<b>Your plan:</b> ${h(o.plan)}`, `<b>The plan of the other side:</b> ${h(o.their)}`], '', '']] };
+    if (L0 && L0[0]) j.ch.push(L0[0]); for (const f of ['p', 'a', 'g', 'x', 'd', 'see', 'r', 'm', 'ar', 't', 'cl', 'ce', 'ci', 'cv', 'w']) j[f] = col(f);
+    const sides = (kids, real1) => kids.filter(x => x[0] !== real1).map(x => [x, real(x)]).filter(x => x[1]).sort((a, b) => (b[0][1] || 0) - (a[0][1] || 0)).slice(0, 3);
+    const white = o.side === 'w' ? 1 : -1, c = new Chess(), go1 = []; sans.forEach(s => c.move(s)); const fen = c.fen(); for (const [s] of N[k].k[6] || []) { const m = c.move(s); if (!m) break; go1.push(m.from + m.to + (m.promotion || '')); }
+    if (!go1.length && L0 && L0[2]) go1.push(...L0[2].split(' '));
+    const R = unpack(j, { sans, white: '', black: '' }), b = new Chess();
+    sans.forEach((s, p) => { b.move(s); if (p < d.root.length - 1 || (p - d.root.length + 1) % 2) return; const kids = p < d.root.length ? d.kids : N[by.get(key(sans.slice(0, p + 1)))].k[5], m = sides(kids, sans[p + 1]).map(([x, y]) => {
+      const q = new Chess(b.fen()), u = []; for (const t of [x[0], y[2], ...(y[6].length ? y[6].slice(0, 2).map(w => w[0]) : y[5][0] && y[5][0].length > 3 ? [y[5][0][0], y[5][0][2]] : [])]) { const v = q.move(t); if (!v) break; u.push(v.from + v.to + (v.promotion || '')); }
+      return u.length > 1 && { s: x[0], a: y[2], u, e: y[4] * white, pc: Math.round(x[1] || 0), v: d.why[y[3]], gift: y[8] ? 1 : 0 }; }).filter(Boolean); if (m.length) R.moves[p].b = m; });
+    return { ...R, op, deep: true, start: n0.ms.length - 1, go: { u: go1, e: N[k].k[4] * white }, gm: [], pp: L0 && L0[1] && (!L0[1][0] || go1.length) ? L0[1] : null, title: `${o.t}: ${num(n0.ms.length - 2)}${n0.ms[n0.ms.length - 2]} ${n0.ms[n0.ms.length - 1]}`,
+      note: 'The moves are those of your Opening Repertoire. A program worked out the reasons from the board, and the lines come from Stockfish.' };
   }
   const KINDS = [['main', 'The main line'], ['var', 'Variations'], ['reply', 'If somebody leaves the line']], GROUPS = [['O', 'Openings'], ['S', 'Systems'], ['G', 'Gambits']];
   async function listView(el, op) {
@@ -234,7 +263,7 @@
     if (want === 'open') { L = null; id = ''; auto = false; return listView(el, r[1]); }
     if (L && id === want) return paint();
     L = null; id = want; auto = false; el.innerHTML = '<p class="muted">Opening the lab…</p>';
-    index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] || 0, F.length - 1); paint(); })
+    index.then(() => fetchLab(want)).then(j => { if (id !== want) return; L = j; build(); i = Math.min(S.at[id] == null && L.start ? Math.max(0, F.findIndex(f => f.ply === L.start)) : S.at[id] || 0, F.length - 1); paint(); })
       .catch(() => { if (on()) el.innerHTML = '<div class="stack"><button class="stback" data-go="study">‹ Study</button><p class="muted">The Game Lab of this game is not ready yet, or there is no internet. Try again later.</p></div>'; });
   }
   function click(e) {
@@ -249,5 +278,5 @@
   }
   document.addEventListener('keydown', e => { if (!on() || !L || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') go2(i + 1); else if (e.key === 'ArrowLeft') go2(i - 1); });
   window.addEventListener('hashchange', () => { if (!on()) { auto = false; clearTimeout(timer); } });
-  window.GameLab = { view, click, openings: () => openList().catch(() => {}), hasOpening: x => { const [o, l] = x.split('-'), e = OL && OL.find(y => y[0] === o); return !!e && (!l || e[3].some(y => y[0] === l)); }, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button><button class="strow big" data-go="study/lab/open"><span><b>🧪 Opening Lab</b><small>Openings, systems and gambits, every move explained</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
+  window.GameLab = { view, click, treeLink: (op, d, n) => { const e = OL && OL.find(y => y[0] === op), k = e && e[4] ? nodes(d).findIndex(x => x.k === n) : -1; return k < 0 ? '' : `study/lab/o${op}~${k}`; }, openings: () => openList().catch(() => {}), hasOpening: x => { const [o, l] = x.split('-'), e = OL && OL.find(y => y[0] === o); return !!e && (!l || e[3].some(y => y[0] === l)); }, has: x => /^\d+$/.test(x) || !!(window.Recent && Recent.lab(x)), row: () => (ids.length ? `<button class="strow big" data-go="study/lab/${ids[0]}"><span><b>🧪 Game Lab</b><small>Sit in the grandmaster\'s chair. Start with this sample, or open any library game and tap Game Lab</small></span><em>›</em></button><button class="strow big" data-go="study/lab/open"><span><b>🧪 Opening Lab</b><small>Openings, systems and gambits, every move explained</small></span><em>›</em></button>` : ''), onReady: f => { ready = f; if (ids.length) f(); } };
 })();
