@@ -24,7 +24,7 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           run=$(head -1 app/tools/study/gamelab/run.txt)
-          for j in $(seq ${{ matrix.part }} 10 59); do gh run download $run -n raw-$j -D raw || echo "raw-$j is missing"; done
+          for j in $(seq ${{ matrix.part }} 10 59); do for t in $(seq 25); do gh run download $run -n raw-$j -D raw && break; echo "raw-$j is not ready"; sleep 60; done; done  # the last parts of the engine run may still be at work
           mkdir -p lab; ls raw | xargs -P 4 -I{} sh -c 'python app/tools/study/gamelab/explain.py raw/{} --out lab 2>> lab/log-{}.txt || echo "CRASH {}" >> lab/log-{}.txt'
           ls raw | wc -l; ls lab | wc -l
           ls raw | head -1 | xargs -I{} python app/tools/study/gamelab/explain.py raw/{} --show --few 2 > lab/show-${{ matrix.part }}.txt
