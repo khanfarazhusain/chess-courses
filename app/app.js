@@ -140,7 +140,7 @@ function pathHTML(groups, stars, curIdx, allOpen) {
 function homeLearnCard() {
   if (!IDX) { loadIndex().then(() => { if (tab === 'home') render(); }).catch(() => {}); return ''; }
   const due = dueIds().length, cur = curLesson(), cs = courseStats();
-  return `<section class="card hlearn"><div class="chead"><h2>📘 Your course</h2><span>${cs.pass}/${cs.total} lessons</span></div>
+  return `<section class="card hlearn"><div class="chead"><h2>📘 Your course</h2><span>${cs.pass}/${cs.total} lessons${cs.open ? ` · ${cs.open} opening${cs.open === 1 ? '' : 's'}` : ''}</span></div>
     <div class="hl-row"><div><b>${due}</b><small>cards to revise today</small></div><div><b>${fmt(cs.solid)}</b><small>cards solid</small></div><div><b>${S.n.rev ? Math.round(100 * S.n.ok / S.n.rev) : 0}%</b><small>recall rate</small></div></div>
     ${due ? `<button class="btn main wide" data-review="due">🔁 Start today's revision</button>` : ''}
     ${cur ? `<button class="btn ${due ? 'ghost' : 'main'} wide" data-study="${cur}">▶ ${passed(cur) ? '' : (P.learn[cur] || {}).pos ? 'Continue' : 'Next'}: ${esc(META[cur].title)}</button>` : ''}${cur && !passed(cur) && (P.learn[cur] || {}).pos ? `<button class="btn ghost wide" data-restart="${cur}">Restart lesson</button>` : ''}</section>`;
