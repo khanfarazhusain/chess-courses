@@ -53,6 +53,8 @@ await page.locator('[data-ppos] [data-pfat]').nth(1).click(); ok('one move back'
 await page.locator('[data-pfen]').fill('8/8/8'); ok('a bad FEN shows the reason', await page.locator('[data-ppos] .perr').count() === 1);
 await page.locator('[data-pa="start"]').click(); ok('and no game starts', (await st()).view === 'setup');
 await page.locator('[data-pfen]').fill(MID); ok('a good FEN shows its board', await page.locator('.pprev .pc').count() === 32); await shot('human');
+await page.locator('.pfcm [data-cm]').click(); ok('the CM button opens that position', await page.evaluate(f => document.querySelectorAll('.cmov .sq .pc').length === 32 && document.querySelector('.pfcm [data-cm]').dataset.cm === f, MID)); await shot('human-cm');
+await page.evaluate(() => Calc.close()); ok('and closes back to the setup', await page.locator('.cmov').count() === 0 && (await st()).view === 'setup');
 await page.locator('[data-peng="ac91"]').click(); await page.locator('[data-pa="start"]').click();
 ok('a bot that needs the normal start says so', (await st()).view === 'setup' && /normal start/.test(await page.locator('[data-ppos] .perr').innerText()));
 await page.locator('[data-peng="adam2"]').click(); await page.locator('[data-pcol="w"]').click(); await page.locator('[data-plevel="1"]').click(); await page.locator('[data-pa="start"]').click();
