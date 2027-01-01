@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Staunton: you won the pawn back",
+  "line": "d4 f5 e4 fxe4 Nc3 d5 Qh5+ g6 Qxd5",
+  "marks": [
+   "b3",
+   "f3",
+   "e4",
+   "f4",
+   "d8"
+  ],
+  "p": [
+   "After the check on h5 your queen took d5. You have a healthy pawn more or a better structure.",
+   "His king's side is open.",
+   "You are clearly better."
+  ]
+ },
+ "you": [
+  [
+   "Qb3",
+   "Keep the queen. At b7 and g8."
+  ],
+  [
+   "Qxd8+",
+   "Simple: his king cannot castle and e4 is weak."
+  ],
+  [
+   "Bf4 or Be3",
+   "Develop, d4 is guarded."
+  ],
+  [
+   "f3",
+   "Opens the files while you are ahead."
+  ],
+  [
+   "Nh3",
+   "To f4 or g5."
+  ],
+  [
+   "O-O-O",
+   "The fastest castling."
+  ]
+ ],
+ "them": [
+  [
+   "...Nf6",
+   "At your queen. Choose b3."
+  ],
+  [
+   "...Nc6",
+   "At d4. Be3 or d5."
+  ],
+  [
+   "...Bg7 and ...Qb6",
+   "He hits d4 and b2. Trade queens with a better game."
+  ]
+ ],
+ "breaks": [
+  [
+   "f3",
+   "After development of one or two pieces.",
+   "Not when his rook on f8 uses the file first."
+  ],
+  [
+   "d5",
+   "When it takes c6 away."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on b3",
+   "No castling for him."
+  ],
+  [
+   "Knight on h3 or e2",
+   "To f4."
+  ],
+  [
+   "Rook on d1",
+   "After castling long."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "c4 is its best place."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens when he has e4 and a king on d8",
+   "Easy play."
+  ],
+  [
+   "bad",
+   "Your knight on c3",
+   "It attacks e4."
+  ]
+ ],
+ "slips": [
+  [
+   "Greedy checks on b5",
+   "Development counts more now."
+  ],
+  [
+   "Leaving d4 alone",
+   "Count it after each of his moves."
+  ]
+ ],
+ "end": "Good for you: his pawn on e4 is weak."
+}

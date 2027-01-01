@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "Mikenas: queens leave the board",
+  "line": "c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3 bxc3 Qxf6 d4 e5 Qe2 Be7 Qxe5",
+  "marks": [
+   "e5",
+   "c6",
+   "f4",
+   "g4",
+   "c4"
+  ],
+  "p": [
+   "Fast moves led to a trade of queens. You will have a pawn on e5 and doubled c-pawns, he has faster pieces.",
+   "You are a pawn up for the moment. He gets it back or gets strong play.",
+   "He stands a little better if you sleep. Develop with care."
+  ]
+ },
+ "you": [
+  [
+   "Nf3",
+   "After the queens come off this guards e5 and develops."
+  ],
+  [
+   "Be2 and O-O",
+   "The king has to leave the open centre files."
+  ],
+  [
+   "Rb1",
+   "The b-file is your open line and it hits b7."
+  ],
+  [
+   "Be3 or Bf4",
+   "Cover c5 or guard e5."
+  ],
+  [
+   "Give the pawn back",
+   "If he spends three moves for e5, you get a healthy game."
+  ]
+ ],
+ "them": [
+  [
+   "...Nc6 and ...Bg4",
+   "Both hit e5. Answer with Nf3, Be2 and Rb1."
+  ],
+  [
+   "...O-O-O and ...Rhe8",
+   "All his rooks look at you. Castle before this."
+  ],
+  [
+   "...Bxf3",
+   "He breaks your pawns. Take with the bishop if it keeps the structure."
+  ]
+ ],
+ "breaks": [
+  [
+   "c5",
+   "When it takes d6 from his pieces.",
+   "Not when the c-pawns then fall."
+  ],
+  [
+   "f4",
+   "If the king is safe and e5 needs help."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f3",
+   "The guard of e5."
+  ],
+  [
+   "Rook on b1",
+   "Open file, target b7."
+  ],
+  [
+   "Bishop on e3",
+   "It closes the e-file."
+  ]
+ ],
+ "bad": [
+  "The pawns on c3 and c4",
+  "Weak, but they cover d4 and d5."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on c6",
+   "The main attacker of e5."
+  ],
+  [
+   "bad",
+   "Both your bishops for knights",
+   "They are your long term plus."
+  ]
+ ],
+ "slips": [
+  [
+   "Anything but the queen trade",
+   "After ...Qxe5+ you must take back at once. Other moves lose the queen."
+  ],
+  [
+   "Walking with the king",
+   "The d-file and e-file are open."
+  ]
+ ],
+ "end": "Even if you reached development. Your bishops like open boards."
+}

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Albin with a quick ...Bg4",
+  "line": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Bg4",
+  "marks": [
+   "f3",
+   "e7",
+   "g6",
+   "d3",
+   "d7"
+  ],
+  "p": [
+   "You attack the knight that hits d4. White will ask with h3 and a3.",
+   "Win e5 back by ...Nge7-g6.",
+   "He has a plus, but you have lively pieces."
+  ]
+ },
+ "you": [
+  [
+   "...Nge7",
+   "On the way to g6."
+  ],
+  [
+   "...Ng6",
+   "At e5."
+  ],
+  [
+   "...Qd7 or ...Qe7",
+   "Then castle long."
+  ],
+  [
+   "...O-O-O",
+   "The rook behind d4."
+  ],
+  [
+   "...Bxf3",
+   "When e5 falls after it."
+  ],
+  [
+   "...d3",
+   "A push that closes his bishop."
+  ]
+ ],
+ "them": [
+  [
+   "a3 and b4",
+   "He takes space and attacks c6 and d4. Be quick with e5."
+  ],
+  [
+   "h3",
+   "Decide: take on f3 or go to e6 at c4."
+  ],
+  [
+   "g3 and Bg2",
+   "The long diagonal at c6. Castle with care."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "For open lines when his king is late.",
+   "Not when e6 or the e-file turns against you."
+  ],
+  [
+   "...d3",
+   "With support."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g6",
+   "At e5."
+  ],
+  [
+   "Rook on d8",
+   "The spear's helper."
+  ],
+  [
+   "Queen on d7",
+   "For ...Bh3."
+  ]
+ ],
+ "bad": [
+  "The bishop on g4",
+  "It has to decide soon."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop",
+   "d4 lives."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The spear becomes weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting a3 and b4",
+   "The pawns come fast."
+  ],
+  [
+   "...f6 with an open king",
+   "Know the line first."
+  ]
+ ],
+ "end": "A little worse for you. d4 needs rooks."
+}

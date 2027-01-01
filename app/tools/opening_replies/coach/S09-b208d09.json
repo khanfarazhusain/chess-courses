@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Jobava: he attacks with ...c5",
+  "line": "d4 Nf6 Nc3 d5 Bf4 a6 e3 e6 Nf3 c5 Ne5 Nc6",
+  "marks": [
+   "c6",
+   "c5",
+   "a4",
+   "d4",
+   "d6"
+  ],
+  "p": [
+   "He hits your centre with ...c5 and your knight on e5. Here you have to be exact.",
+   "The trade on c6 gives him a big centre, but c5 and the dark squares will be yours.",
+   "Equal if you take on c6 now."
+  ]
+ },
+ "you": [
+  [
+   "Nxc6",
+   "Before he takes on e5."
+  ],
+  [
+   "Na4",
+   "Hits c5 and stays there as a thorn."
+  ],
+  [
+   "exd4",
+   "Take back with the e-pawn after ...cxd4: the e-file is open."
+  ],
+  [
+   "Bxd6",
+   "Trade the dark bishops, then c5 is weak for ever."
+  ],
+  [
+   "Be2 and O-O",
+   "Simple."
+  ],
+  [
+   "c4 or b3",
+   "Later, against d5 and c6."
+  ]
+ ],
+ "them": [
+  [
+   "...cxd4 and ...Bd6",
+   "He trades too. You keep c5."
+  ],
+  [
+   "...e5",
+   "He wants the full centre. Take it at once or press it with Re1."
+  ],
+  [
+   "...Qa5",
+   "A check. c3 is a normal answer."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "After castling, against d5.",
+   "Not when your knight on a4 then hangs."
+  ],
+  [
+   "dxc5",
+   "When his bishop has already moved once."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on a4 or c5",
+   "The blockade of the c-pawn."
+  ],
+  [
+   "Rook on e1",
+   "Against e6."
+  ],
+  [
+   "Queen on d4 or d2",
+   "Dark squares."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "d3 is the best place, at h7."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "c5 and e5 get weaker for him."
+  ],
+  [
+   "bad",
+   "The knight that sits on c5",
+   "Your best piece."
+  ]
+ ],
+ "slips": [
+  [
+   "Be2 or a3 now",
+   "...Nxe5 takes your good knight and your bishop loses time."
+  ],
+  [
+   "Letting ...c5 come again",
+   "Keep two pieces on that square."
+  ]
+ ],
+ "end": "A little good for you: the pawn on c6 is weak."
+}

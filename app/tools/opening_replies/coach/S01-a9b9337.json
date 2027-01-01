@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Queens are traded on b6",
+  "line": "d4 d5 Nf3 Nf6 Bf4 e6 e3 c5 c3 Qb6 Qb3 c4 Qxb6 axb6",
+  "marks": [
+   "c4",
+   "e4",
+   "b6",
+   "b8",
+   "e5"
+  ],
+  "p": [
+   "The queens left early. He has a pawn on c4 and doubled b-pawns with an open a-file.",
+   "Your plan is one pawn move: e4. His plan is the push of the b-pawns.",
+   "Level. Without queens the better plan wins, not the attack."
+  ]
+ },
+ "you": [
+  [
+   "Nbd2",
+   "Prepares e4."
+  ],
+  [
+   "a3",
+   "Stops ...Rxa2 tricks and ...b4 from coming with ease."
+  ],
+  [
+   "e4",
+   "The break against d5. Everything before it only prepares."
+  ],
+  [
+   "Be2 and O-O",
+   "Quick and safe."
+  ],
+  [
+   "Ne5",
+   "Hits c4 and f7, and after trades your pawn cramps him."
+  ],
+  [
+   "b3",
+   "Another way to break the chain at c4."
+  ]
+ ],
+ "them": [
+  [
+   "...b5 and ...b4",
+   "His whole plan. Your pawn on a3 and the knight on d2 slow it."
+  ],
+  [
+   "...Nc6 and ...Bd6",
+   "He offers bishops. Trade when it helps e4."
+  ],
+  [
+   "...Nh5",
+   "He hunts your bishop. Play h3 or go to g5 in time."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With knight on d2 and bishop on e2.",
+   "Not when it leaves you a weak d-pawn and no open file."
+  ],
+  [
+   "b3",
+   "When c4 cannot be held twice."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d2",
+   "For e4 and b3."
+  ],
+  [
+   "Bishop on f4",
+   "Watches b8 and d6."
+  ],
+  [
+   "Rooks on a1 and e1",
+   "One holds the a-file, one helps e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "The pawn on c4 stops it. Put it on e2."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "Then e4 is easy."
+  ],
+  [
+   "bad",
+   "Your bishop on f4 for the knight on h5",
+   "It is your good bishop."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting",
+   "He gets ...b5-b4 for free."
+  ],
+  [
+   "Forgetting a2",
+   "The rook on a8 looks at it."
+  ]
+ ],
+ "end": "Even. His b-pawns are doubled, so a majority in the centre helps you."
+}

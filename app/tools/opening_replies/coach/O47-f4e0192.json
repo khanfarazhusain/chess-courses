@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "The knight on d5 holds the game",
+  "line": "e4 a6 d4 b5 Nf3 Bb7 Bd3 e6 O-O Nf6 e5 Nd5 a4 b4",
+  "marks": [
+   "d5",
+   "c5",
+   "b4",
+   "d6",
+   "e5"
+  ],
+  "p": [
+   "He has space with d4 and e5. You have a wonderful knight on d5 that no pawn can chase while b4 stands.",
+   "You must break his centre. If not, his pieces come to your king.",
+   "He is better by a clear margin. Your plan is easy to remember."
+  ]
+ },
+ "you": [
+  [
+   "...c5",
+   "The main break."
+  ],
+  [
+   "...d6",
+   "The other break against e5."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "With a look at h7 before castling."
+  ],
+  [
+   "...Nc6",
+   "Attacks d4 and e5."
+  ],
+  [
+   "...Nf4",
+   "Hits the bishop on d3 and g2. Good when he forgot it."
+  ]
+ ],
+ "them": [
+  [
+   "Nbd2 and Ne4",
+   "He goes to d6 and g5. ...d6 or ...Be7 in time."
+  ],
+  [
+   "c4",
+   "He chases the knight. ...bxc3 in passing opens the b-file for you."
+  ],
+  [
+   "Ng5 and Qh5",
+   "The attack. A bishop on e7 is the answer."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Now or next move.",
+   "Not when dxc5 and Ne4 bring him to d6."
+  ],
+  [
+   "...d6",
+   "When he has moved a guard of e5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "Do not move it without profit."
+  ],
+  [
+   "Bishop on b7",
+   "Towards f3 and g2."
+  ],
+  [
+   "Bishop on e7",
+   "It covers g5."
+  ]
+ ],
+ "bad": [
+  "The pawn on b4",
+  "It holds c3, but a5 may be needed to guard it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on d3",
+   "The attacker of h7."
+  ],
+  [
+   "bad",
+   "The knight on d5",
+   "It closes his centre pieces."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling before you look at Bxh7+",
+   "Check g5 and h5."
+  ],
+  [
+   "...Nc6 with no break ready",
+   "Ne4 and he plays alone."
+  ]
+ ],
+ "end": "Playable: your pieces are good if e5 fell."
+}

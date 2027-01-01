@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Scotch Gambit: you have the big centre",
+  "line": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 c3 Nf6 cxd4 Bb6 O-O d6 d5 Ne7 Bd3 O-O h3 Ng6 Nc3",
+  "marks": [
+   "d5",
+   "e4",
+   "a4",
+   "g5",
+   "e1"
+  ],
+  "p": [
+   "You hold d5 and e4 and he sits a little tight. His bishop on b6 is the one free piece.",
+   "No pawn was lost. You play for space.",
+   "You are a little better."
+  ]
+ },
+ "you": [
+  [
+   "Re1",
+   "Behind e4."
+  ],
+  [
+   "a4",
+   "Attacks the bishop with a5."
+  ],
+  [
+   "Bg5",
+   "A pin on f6."
+  ],
+  [
+   "Bc2",
+   "Keeps the bishop out of ...Ne5 and ...Nf4 tricks."
+  ],
+  [
+   "Nd4",
+   "When c6 or f5 gets weak."
+  ],
+  [
+   "Kh1 and f4",
+   "A long term storm."
+  ]
+ ],
+ "them": [
+  [
+   "...c6",
+   "He breaks. dxc6 and d6 is a target, or hold d5."
+  ],
+  [
+   "...Re8 and ...Ne5",
+   "Trade it, and f4 may follow."
+  ],
+  [
+   "...Nf4",
+   "Bxf4 or Bf1."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When d6 is pinned down.",
+   "Not when d5 falls after it."
+  ],
+  [
+   "f4",
+   "With the king on h1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c2 or f1",
+   "Safe behind the pawns."
+  ],
+  [
+   "Rook on e1",
+   "The pillar."
+  ],
+  [
+   "Knight on d4 or f3",
+   "d4 blocks his bishop."
+  ]
+ ],
+ "bad": [
+  "The bishop on d3",
+  "Its diagonal opens only after e5."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on b6",
+   "Then f2 is no longer a worry and f4 is possible."
+  ],
+  [
+   "bad",
+   "Many pieces early",
+   "He is cramped. Keep them."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting f2",
+   "The bishop on b6 always looks there."
+  ],
+  [
+   "Waiting until ...c6 breaks the centre",
+   "Be ready with Bg5 and Re1."
+  ]
+ ],
+ "end": "Better for you: space and d6."
+}

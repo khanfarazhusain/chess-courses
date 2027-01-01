@@ -111,5 +111,66 @@
    "exf6 gives him a firm king."
   ]
  ],
- "end": "If dark bishops are gone and e5 is yours, it is playable even a pawn down."
+ "end": "If dark bishops are gone and e5 is yours, it is playable even a pawn down.",
+ "game": {
+  "t": "The endgame from a gambit",
+  "intro": "Two of the best blitz players in the world. White wins the pawn back, sees through Black's attack and wins with two passed pawns.",
+  "who": [
+   "Hikaru",
+   "GM Vladimir Fedoseev",
+   "2020",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/the-2020-speed-chess-championship-nakamura-vs-fedoseev/-/78iGCEqh/UZUia9d7",
+  "ev": "The 2020 Speed Chess Championship - Nakamura vs. Fedoseev",
+  "m": "d4 f5 Nc3 Nf6 e4 fxe4 Bg5 d5 Bxf6 exf6 Qh5+ g6 Qxd5 Bb4 Qxe4+ Kf7 O-O-O Bxc3 bxc3 Re8 Bc4+ Kg7 Qd5 Qe7 Nf3 Be6 Qb5 c6 Qb3 Bxc4 Qxc4 Nd7 Rhe1 Qa3+ Kb1 Nb6 Qb3 Qa5 Ka1 Nd5 c4 Nc3 Rxe8 Rxe8 Rd3 Na4 Qxb7+ Kg8 Qb3 c5 Qb5 Qxb5 cxb5 c4 Ra3 Nb6 Rxa7 Re2 Kb2 Rxf2 a4 Nd5 a5 Ne3 Ne1 Re2 b6",
+  "stops": [
+   [
+    6,
+    "His pawn is on e4. Win it back at once or press first?",
+    "Bg5. Press. The bishop wants to take the knight that guards e4 and d5."
+   ],
+   [
+    8,
+    "He played ...d5 to hold the pawn.",
+    "Bxf6. Take the guard. After ...exf6 his king's side is open."
+   ],
+   [
+    10,
+    "What does the open diagonal allow?",
+    "Qh5+. The check wins the pawn on d5."
+   ],
+   [
+    12,
+    "Take it.",
+    "Qxd5. You have your pawn back, and his king has no good place."
+   ],
+   [
+    40,
+    "He attacks with ...Nd5. Attack his knight.",
+    "c4. The pawn drives it away, and your queen looks at b7."
+   ],
+   [
+    46,
+    "Your king stands in the corner. Is there time to take?",
+    "Qxb7+. Yes, with check. Checks do not cost time."
+   ],
+   [
+    54,
+    "Queens are gone. Where does your rook attack most?",
+    "Ra3. It attacks the knight on a4 and then the pawn on a7."
+   ],
+   [
+    64,
+    "He attacks c2 and g2. One move guards both.",
+    "Ne1. A small defensive move while the pawns on a5 and b5 are ready to run."
+   ],
+   [
+    66,
+    "Now run.",
+    "b6. The rook on a7 guards the pawn from behind and next comes b7."
+   ]
+  ],
+  "last": "The Staunton is often won in the endgame. Black's king's side is broken from move five and that stays."
+ }
 }

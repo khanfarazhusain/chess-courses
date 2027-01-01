@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The Sämisch: he wants e4, you want c4",
+  "line": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 O-O f3 d5 cxd5 exd5 e3 c5 Bd3 Nc6",
+  "marks": [
+   "c4",
+   "c5",
+   "e4",
+   "a3",
+   "d4"
+  ],
+  "p": [
+   "White gave two moves and a broken pawn group for the two bishops and a big centre. His whole plan is e4.",
+   "You have pressure on d4 and healthy pawns. You need to hit d4 and control e4 before he is ready.",
+   "He has a small plus, but his plan is slow and yours is clear."
+  ]
+ },
+ "you": [
+  [
+   "...Re8",
+   "The rook looks at e3 and e4."
+  ],
+  [
+   "...Na5",
+   "The knight goes to c4 and b3: holes that his a3 and c3 pawns left."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "Trade his bishop on d3, the guard of e4 and c4."
+  ],
+  [
+   "...cxd4",
+   "When he must take with the c-pawn, the c-file is yours."
+  ],
+  [
+   "...c4",
+   "Chase the bishop, but only when e4 is stopped."
+  ]
+ ],
+ "them": [
+  [
+   "Ne2, O-O and e4",
+   "The main plan. With the rook on e8 take on e4 and attack d4."
+  ],
+  [
+   "g4 and Ng3",
+   "He attacks the king's side. Hit the centre then, not before."
+  ],
+  [
+   "Nf4",
+   "He looks at d5. Put the bishop on e6 or the knight on a5-c4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c4",
+   "When your pieces hold e4.",
+   "Not when it takes the pressure off d4 and e4 comes easily."
+  ],
+  [
+   "...cxd4",
+   "Before he has castled and doubled.",
+   "Not when it opens his bishop on c1 to your king."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on a5",
+   "Towards c4 and b3."
+  ],
+  [
+   "Rook on e8",
+   "Against e3."
+  ],
+  [
+   "Bishop on a6",
+   "To trade his best bishop."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b6 and ...Ba6 makes it the piece that wins the strategic fight."
+ ],
+ "trades": [
+  [
+   "good",
+   "Light bishops",
+   "c4 and e4 are then yours."
+  ],
+  [
+   "bad",
+   "Your knight on f6",
+   "It is the main guard of e4."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting until e4 comes for free",
+   "Then his bishops wake up."
+  ],
+  [
+   "...Nc6 blocking the c-pawn with no plan",
+   "Move it on to a5."
+  ]
+ ],
+ "end": "Good for you: c3, a3 and sometimes e3 are weak pawns."
+}

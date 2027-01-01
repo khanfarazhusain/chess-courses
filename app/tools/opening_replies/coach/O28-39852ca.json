@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Four pawns: open the e-file",
+  "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5",
+  "marks": [
+   "e6",
+   "d5",
+   "e4",
+   "f4",
+   "c5"
+  ],
+  "p": [
+   "White has pushed everything: c4, d5, e4, f4. It is a big centre with holes behind it.",
+   "Your bishop on g7 sees as far as b2. Your next move ...e6 opens the e-file against his king.",
+   "The engine gives you a good game: nearly equal."
+  ]
+ },
+ "you": [
+  [
+   "...e6",
+   "At once. It asks his centre the big question."
+  ],
+  [
+   "...exd5",
+   "After cxd5 the e-file is yours."
+  ],
+  [
+   "...Re8",
+   "Attacks e4."
+  ],
+  [
+   "...Bg4",
+   "Pins or trades the knight that holds e5."
+  ],
+  [
+   "...b5",
+   "A strong push when e4 is pinned or c4 has moved."
+  ]
+ ],
+ "them": [
+  [
+   "e5",
+   "He rushes. Trade on e5 and use ...Ng4 to hit e3 and e5."
+  ],
+  [
+   "Be2 and O-O",
+   "Normal. Then ...Re8 and ...Bg4."
+  ],
+  [
+   "dxe6",
+   "...fxe6 or ...Bxe6. Your pieces get free lines, d4 is a hole."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When cxb5 loses him e4 or d5.",
+   "Not when it only loses a pawn."
+  ],
+  [
+   "...e6",
+   "Now.",
+   "Not after he has castled and put a rook on e1, then it is slower but still right."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "Against e4."
+  ],
+  [
+   "Bishop on g7",
+   "Against c3 and b2."
+  ],
+  [
+   "Knight on d7 or a6",
+   "Towards c5, e5, b4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "g4 is its job: trade it for the knight on f3."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop for the knight on f3",
+   "e5 and d4 are yours."
+  ],
+  [
+   "bad",
+   "The bishop on g7",
+   "Without it his pawns are just strong."
+  ]
+ ],
+ "slips": [
+  [
+   "Passive play",
+   "Each quiet move makes his centre a steamroller."
+  ],
+  [
+   "...e5",
+   "It closes your bishop and he plays f5."
+  ]
+ ],
+ "end": "His centre pawns become weak when pieces leave. Good for you if nothing has reached e6."
+}

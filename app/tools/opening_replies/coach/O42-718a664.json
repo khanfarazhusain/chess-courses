@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Philidor in reverse",
+  "line": "d3 e5 Nf3 Nc6 c3 Nf6 Bg5 Be7 Nbd2 d5",
+  "marks": [
+   "e4",
+   "b4",
+   "c2",
+   "h4",
+   "d4"
+  ],
+  "p": [
+   "You play small: d3, c3, Nbd2. He took the whole centre. You have a healthy set-up and a move more than Black normally has.",
+   "His pawns on d5 and e5 need guards. That is your game.",
+   "He has a little more space, no more."
+  ]
+ },
+ "you": [
+  [
+   "e4",
+   "Ask d5 at once."
+  ],
+  [
+   "Be2 and O-O",
+   "Bring the king to safety."
+  ],
+  [
+   "Qc2",
+   "Guards e4 and frees d1 for a rook."
+  ],
+  [
+   "b4",
+   "Space on the queen's side, and the c6 knight gets a problem."
+  ],
+  [
+   "Bh4 and Bg3",
+   "After ...h6 the bishop attacks e5."
+  ],
+  [
+   "Re1 and Nf1",
+   "The Spanish way of the knight to g3 or e3."
+  ]
+ ],
+ "them": [
+  [
+   "...d4",
+   "He closes. Trade on d4 and use the c-file."
+  ],
+  [
+   "...dxe4",
+   "After dxe4 all is equal and your knight goes to c4."
+  ],
+  [
+   "...Be6 and ...Nd7",
+   "He holds the centre. Go on with b4."
+  ]
+ ],
+ "breaks": [
+  [
+   "b4",
+   "After castling.",
+   "Not when a knight on a5 or the c3 pawn becomes weak."
+  ],
+  [
+   "d4",
+   "When e5 is attacked three times."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4 or f1",
+   "Against e5."
+  ],
+  [
+   "Queen on c2",
+   "Keeps e4."
+  ],
+  [
+   "Bishop on g3",
+   "At e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on e2",
+  "Quiet. After d4 or a trade on e4 it gets its diagonals."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop",
+   "e5 loses a guard."
+  ],
+  [
+   "bad",
+   "Your knight on f3",
+   "It is the attacker of e5."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting for ever",
+   "Small moves are good only if b4, d4 or e4 comes."
+  ],
+  [
+   "Taking on d5 too early",
+   "His piece lands there with a good game."
+  ]
+ ],
+ "end": "Even. Solid pawns on both sides."
+}

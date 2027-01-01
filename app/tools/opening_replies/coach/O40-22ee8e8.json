@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Grob: he has the big centre",
+  "line": "g4 d5 Bg2 c6 h3 e5 d4 e4 c4 Bd6 Nc3 Ne7",
+  "marks": [
+   "c4",
+   "e4",
+   "g5",
+   "d5",
+   "b3"
+  ],
+  "p": [
+   "He has pawns on d5 and e4 and his pieces come out easily. You have pressure on d5 and some space on the king's side.",
+   "Honest word: this is worse for you. Play for the break in the centre, not for g4.",
+   "The bishop on g2 is your one good piece. Free its diagonal."
+  ]
+ },
+ "you": [
+  [
+   "cxd5",
+   "Open the line to d5."
+  ],
+  [
+   "Qb3",
+   "Attacks d5 and b7."
+  ],
+  [
+   "g5",
+   "Takes f6 from his pieces. h4 follows."
+  ],
+  [
+   "Bd2 and O-O-O",
+   "The king is safer on the queen's side."
+  ],
+  [
+   "f3",
+   "Break the pawn on e4 when your pieces help."
+  ],
+  [
+   "Nh3 and Nf4",
+   "The knight hits d5."
+  ]
+ ],
+ "them": [
+  [
+   "...O-O and ...f5",
+   "He opens lines at your king's side. g5 keeps them closed."
+  ],
+  [
+   "...Be6",
+   "He holds d5. Then b7 is free for Qb3."
+  ],
+  [
+   "...Ng6 and ...Nh4",
+   "He attacks the bishop on g2."
+  ]
+ ],
+ "breaks": [
+  [
+   "f3",
+   "After Qb3 and Bd2.",
+   "Not when ...exf3 opens your king with the h4 check."
+  ],
+  [
+   "cxd5",
+   "Before he has guarded d5 twice."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on b3",
+   "Two targets."
+  ],
+  [
+   "Knight on f4",
+   "Against d5 and e6."
+  ],
+  [
+   "King on c1",
+   "Away from your loose pawns."
+  ]
+ ],
+ "bad": [
+  "The bishop on g2",
+  "Blocked by e4. All your breaks are for this piece."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on d6",
+   "f4 is then yours."
+  ],
+  [
+   "bad",
+   "Queens when you are down in space",
+   "Only trade her if it wins a pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short",
+   "g4 and h3 do not guard a king."
+  ],
+  [
+   "Waiting",
+   "His centre only grows."
+  ]
+ ],
+ "end": "Difficult: your king's side pawns are loose. Look for activity."
+}

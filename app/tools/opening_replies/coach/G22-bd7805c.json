@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Elephant: a pawn for free lines",
+  "line": "e4 e5 Nf3 d5 exd5 Bd6 d4 exd4 Qxd4 Nf6 Nc3 O-O",
+  "marks": [
+   "e8",
+   "d7",
+   "a6",
+   "b5",
+   "c5"
+  ],
+  "p": [
+   "You castled first. He has a pawn more on d5, and his queen and king stand in the centre.",
+   "He will castle long. Your pawns can run there.",
+   "He is better in theory. You have a clear attack."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd7",
+   "To c5, b6 or e5."
+  ],
+  [
+   "...Re8",
+   "The open file."
+  ],
+  [
+   "...a6 and ...b5",
+   "At the king on c1."
+  ],
+  [
+   "...Bc5",
+   "At the queen on d4."
+  ],
+  [
+   "...Ne5",
+   "Trade the knight on f3."
+  ],
+  [
+   "...Bg4",
+   "At f3 and d1."
+  ]
+ ],
+ "them": [
+  [
+   "Be3 and O-O-O",
+   "His best. Start ...a6 and ...b5."
+  ],
+  [
+   "Qh4 and Bd3",
+   "At h7. ...Nf8 or ...Ne5 in time."
+  ],
+  [
+   "Bg5",
+   "The pin. ...h6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "With ...a6.",
+   "Not when b5 falls with no open file for you."
+  ],
+  [
+   "...c6",
+   "Give a second pawn for the c-file."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "The file."
+  ],
+  [
+   "Knight on c5 or e5",
+   "At d3."
+  ],
+  [
+   "Bishop on d6",
+   "At f4 and h2."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It waits for the d7 knight to move. Plan it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on d3",
+   "Your king is safe."
+  ],
+  [
+   "bad",
+   "Queens",
+   "A pawn down with no attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Trying to win d5 back with all pieces",
+   "Play for the king."
+  ],
+  [
+   "...h6 that gives Bxh6",
+   "Look at the queen on h4."
+  ]
+ ],
+ "end": "A pawn down. Rather not."
+}

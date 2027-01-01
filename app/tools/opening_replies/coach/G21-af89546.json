@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Latvian: his knight hits your queen",
+  "line": "e4 e5 Nf3 f5 Nxe5 Qf6 Nc4 fxe4 Nc3 Qf7 Ne5",
+  "marks": [
+   "f5",
+   "e4",
+   "g4",
+   "c6",
+   "d5"
+  ],
+  "p": [
+   "The knight is back on e5 and attacks your queen. He also sees the check on h5.",
+   "Choose the square that does not lose to Qh5+.",
+   "Honest word: he is clearly better. Keep the centre pawn and develop fast."
+  ]
+ },
+ "you": [
+  [
+   "...Qf5",
+   "The best square. It guards e4 and h5 and attacks e5."
+  ],
+  [
+   "...Qf6",
+   "The other safe one."
+  ],
+  [
+   "...d6",
+   "Chase the knight."
+  ],
+  [
+   "...Nf6",
+   "Develop and cover h5."
+  ],
+  [
+   "...c6 and ...d5",
+   "A centre behind e4."
+  ],
+  [
+   "...Bb4",
+   "At c3, the attacker of e4."
+  ]
+ ],
+ "them": [
+  [
+   "Ng4",
+   "At e3 and f6. ...Qg6 and ...d5 with time."
+  ],
+  [
+   "d4",
+   "He builds. ...exd3 in passing opens the diagonal, or hold e4."
+  ],
+  [
+   "Nxe4",
+   "Look: does ...Qxe5 pin it? Count."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "After ...Nf6 or ...c6.",
+   "Not when Qh5+ wins a pawn with check."
+  ],
+  [
+   "...exd3",
+   "When e4 cannot be held."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on g6",
+   "At g2 and behind e4."
+  ],
+  [
+   "Knight on f6",
+   "h5, e4 and d5."
+  ],
+  [
+   "Bishop on b4",
+   "Against c3."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "The line h5-e8 is open. Every move: is Qh5+ good?"
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on e5",
+   "Half of his threats."
+  ],
+  [
+   "bad",
+   "Your e4 pawn for nothing",
+   "It cramps him."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qe7 or ...Qe6",
+   "Qh5+ and Nxg6 wins."
+  ],
+  [
+   "Many queen moves",
+   "One good one, then pieces."
+  ]
+ ],
+ "end": "Worse. Only with the pawn on e4 alive."
+}

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Urusov becomes a Two Knights game",
+  "line": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nc6 O-O",
+  "marks": [
+   "e1",
+   "e4",
+   "d5",
+   "c3",
+   "g5"
+  ],
+  "p": [
+   "With ...Nc6 you reach a well known line of the Two Knights. If he takes e4, the rook pins the knight.",
+   "Two small shots win everything back: Bxd5 and Nc3.",
+   "Equal and very lively."
+  ]
+ },
+ "you": [
+  [
+   "Re1",
+   "After ...Nxe4."
+  ],
+  [
+   "Bxd5",
+   "After ...d5: the queen takes."
+  ],
+  [
+   "Nc3",
+   "The point. The d-pawn is pinned by the queens and the knight hits her."
+  ],
+  [
+   "Nxe4",
+   "Your piece is back."
+  ],
+  [
+   "Bg5",
+   "Stops castling long and hits d8."
+  ],
+  [
+   "e5",
+   "If he does not take on e4."
+  ]
+ ],
+ "them": [
+  [
+   "...Be6",
+   "He blocks the file. Neg5 or Bg5."
+  ],
+  [
+   "...Be7",
+   "He wants to castle. Nxd4 or e5."
+  ],
+  [
+   "...Bc5",
+   "At f2. e5 then, at the knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "c3",
+   "When d4 still stands.",
+   "Not when it costs the time you need for Re1."
+  ],
+  [
+   "e5",
+   "Against the knight on f6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "The pin."
+  ],
+  [
+   "Knight on e4",
+   "At c5, d6 and f6."
+  ],
+  [
+   "Bishop on g5",
+   "The dark squares."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "His. Do not hurry to take it: pieces first."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e6",
+   "The file opens."
+  ],
+  [
+   "bad",
+   "Your active knights",
+   "They make the threats."
+  ]
+ ],
+ "slips": [
+  [
+   "Bb3 or Bd5 after ...Nxe4",
+   "He keeps the pawn."
+  ],
+  [
+   "Nc3 before Bxd5",
+   "Order matters. Learn the three moves as one."
+  ]
+ ],
+ "end": "Even. Win d4 back and use the open files."
+}

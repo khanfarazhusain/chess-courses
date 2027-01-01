@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Russian: chase the queen",
+  "line": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O",
+  "marks": [
+   "c4",
+   "e4",
+   "a6",
+   "b5",
+   "c5"
+  ],
+  "p": [
+   "His queen came to c4 to win the centre. Now each time you attack her, you win a move.",
+   "He will have e4 and d4. You have castled and can choose how to attack: ...a6 and ...b5, or ...Be6, or ...Na6.",
+   "The engine says almost equal."
+  ]
+ },
+ "you": [
+  [
+   "...a6",
+   "The Hungarian plan: ...b5 chases the queen, then ...Bb7 and ...c5."
+  ],
+  [
+   "...b5",
+   "With time."
+  ],
+  [
+   "...c5",
+   "Breaks d4 when his queen is away."
+  ],
+  [
+   "...Bb7",
+   "Against e4."
+  ],
+  [
+   "...Nbd7 or ...Nfd7",
+   "Support for ...c5."
+  ]
+ ],
+ "them": [
+  [
+   "e5",
+   "He pushes your knight. Go to d5 or d7: his d5 square is then yours."
+  ],
+  [
+   "Qb3",
+   "Keeps an eye on b7 and d5. ...c5 as a pawn sacrifice is known."
+  ],
+  [
+   "a4",
+   "He breaks ...b5. ...b4 or ...Bb7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After ...a6 and ...b5.",
+   "Not when d5 goes forward with support."
+  ],
+  [
+   "...b5",
+   "After ...a6.",
+   "Not when c6 and c5 become holes you cannot fill."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Against e4."
+  ],
+  [
+   "Bishop on g7",
+   "Against d4."
+  ],
+  [
+   "Knight on d7 then b6 or c5",
+   "Against c4 and d3."
+  ]
+ ],
+ "bad": [
+  "The knight on b8",
+  "It goes to d7 or c6. Choose the one that helps ...c5."
+ ],
+ "trades": [
+  [
+   "good",
+   "His light bishop",
+   "e4 and c4 are then weak."
+  ],
+  [
+   "bad",
+   "Queens early when he has the full centre",
+   "His pawns are then strong."
+  ]
+ ],
+ "slips": [
+  [
+   "Quiet development",
+   "He gets e4, d4, Be2, O-O and is better."
+  ],
+  [
+   "...Nc6 in front of the c-pawn without a plan",
+   "...c5 is not possible."
+  ]
+ ],
+ "end": "Good: you have two or three pawns against one or two on the queen's side."
+}

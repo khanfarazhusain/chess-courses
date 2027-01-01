@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "White closes your long diagonal",
+  "line": "d4 e6 c4 b6 a3 Bb7 Nc3 f5 d5 Nf6 g3 Na6",
+  "marks": [
+   "c5",
+   "e4",
+   "d5",
+   "e5",
+   "b4"
+  ],
+  "p": [
+   "With d5 he shut your bishop on b7. In return you get the square c5 for a knight.",
+   "His pawn on d5 is far ahead and has to be fed.",
+   "He has a small plus in space. You have easy squares."
+  ]
+ },
+ "you": [
+  [
+   "...Nc5",
+   "The best post. It looks at e4, b3 and d3."
+  ],
+  [
+   "...Nce4",
+   "Jump in and trade a guard of d5."
+  ],
+  [
+   "...Bd6",
+   "To e5 or for short castling."
+  ],
+  [
+   "...O-O and ...Qe7",
+   "Finish and hit e6 and e5."
+  ],
+  [
+   "...a5",
+   "Stops b4, so the knight on c5 is safe."
+  ],
+  [
+   "...exd5",
+   "When he must take with a piece or leave a weak pawn."
+  ]
+ ],
+ "them": [
+  [
+   "b4",
+   "He wants to chase the knight. ...a5 in time."
+  ],
+  [
+   "Nf3 and Nd4",
+   "Against e6 and f5. ...exd5 or ...Ne4."
+  ],
+  [
+   "Nh3 and Nf4",
+   "The same aim. Count e6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...exd5",
+   "When your pieces hit d5.",
+   "Not when his knight gets a free d4."
+  ],
+  [
+   "...c6",
+   "Later, to open the diagonal of the b7 bishop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5",
+   "The centre of your play."
+  ],
+  [
+   "Bishop on d6",
+   "At e5 and the king's side."
+  ],
+  [
+   "Rooks on e8 and f8",
+   "On the lines that open."
+  ]
+ ],
+ "bad": [
+  "The bishop on b7",
+  "It waits. ...c6 or ...exd5 gives it life."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g2",
+   "Then d5 falls."
+  ],
+  [
+   "bad",
+   "The knight on c5 for nothing",
+   "It holds your game together."
+  ]
+ ],
+ "slips": [
+  [
+   "Leaving the knight on a6",
+   "It has to go to c5 at once."
+  ],
+  [
+   "...Be7 with no plan",
+   "b4 then takes your only good square."
+  ]
+ ],
+ "end": "Even. d5 is strong or weak: it depends on your c6 break."
+}

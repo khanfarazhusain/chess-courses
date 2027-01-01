@@ -116,5 +116,56 @@
    "Count: bishop, knight on g5, queen on h5, and where does his king go?"
   ]
  ],
- "end": "Level. Your knight on c3 can be a target for ...b4. If the centre is open, the better developed side wins."
+ "end": "Level. Your knight on c3 can be a target for ...b4. If the centre is open, the better developed side wins.",
+ "game": {
+  "t": "A quiet start, a passed h-pawn",
+  "intro": "White begins with knights and small pawns and opens the centre only when he is ready. A grandmaster wins in 25 moves.",
+  "who": [
+   "Haug, Havard",
+   "Hina, Ariza",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/nm-for-klubblag-dgt/round-1/lKlQRz5Y/0ACr705J",
+  "ev": "NM for klubblag - DGT",
+  "m": "e3 d5 Nc3 Nf6 Nf3 e6 d4 Be7 Bd3 Nbd7 e4 dxe4 Nxe4 c5 Nxf6+ Bxf6 c3 Qc7 Qe2 Nb6 Ne5 Bxe5 Qxe5 Qxe5+ dxe5 c4 Be2 Bd7 Be3 Rc8 O-O-O Bc6 f3 Bd5 h4 Ke7 h5 Rhg8 Rh4 Rc6 h6 f6 hxg7 Rxg7 exf6+ Kxf6 Bd4+ e5 Bxb6",
+  "stops": [
+   [
+    10,
+    "All your pieces look at e4. What now?",
+    "e4. In this opening you develop first and then play e4 in one go."
+   ],
+   [
+    12,
+    "Take back with what?",
+    "Nxe4. The knight comes to the centre and the bishop keeps its diagonal to h7."
+   ],
+   [
+    16,
+    "His pawn attacks d4.",
+    "c3. Guard it with a pawn. Then your pieces stay free."
+   ],
+   [
+    22,
+    "Your knight was taken on e5. Queen or pawn?",
+    "Qxe5. The queens meet on e5 and you get an endgame with more space: a pawn on e5 and the two bishops."
+   ],
+   [
+    40,
+    "His rook on g8 guards g7. Push on?",
+    "h6. The h-pawn attacks g7. Your rook on h4 stands behind it."
+   ],
+   [
+    44,
+    "He took your pawn on g7. Look for a fork.",
+    "exf6+. The pawn attacks the king on e7 and the rook on g7."
+   ],
+   [
+    46,
+    "The king took. Is there something behind it?",
+    "Bd4+. The king must step away or block, and the bishop wins the knight on b6 or the rook on g7."
+   ]
+  ],
+  "last": "Van Geet is not a trick opening. Develop, play e4 once, and use the better bishops in the endgame."
+ }
 }

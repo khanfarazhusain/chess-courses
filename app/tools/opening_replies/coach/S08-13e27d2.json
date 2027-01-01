@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Barry: he fights for e5 first",
+  "line": "d4 Nf6 Nf3 g6 Nc3 d5 Bf4 Bg7 e3 O-O Be2 Nbd7 O-O",
+  "marks": [
+   "b5",
+   "c7",
+   "e5",
+   "a4",
+   "h3"
+  ],
+  "p": [
+   "His knight on d7 stops Ne5. So you need another idea.",
+   "The jump Nb5 hits c7 and is a real threat. Use it when he has no ...c6.",
+   "Level, with the easier moves for you."
+  ]
+ },
+ "you": [
+  [
+   "Nb5",
+   "Attacks c7. Makes him choose a slow move."
+  ],
+  [
+   "h3",
+   "Keeps the bishop on f4."
+  ],
+  [
+   "a4",
+   "Space and a good square for the rook."
+  ],
+  [
+   "Ne5",
+   "When he has moved the d7 knight or when a trade helps you."
+  ],
+  [
+   "Re1 and Bd3",
+   "For e4."
+  ],
+  [
+   "b4",
+   "If he plays ...b6, stop ...c5."
+  ]
+ ],
+ "them": [
+  [
+   "...c5",
+   "The normal break. dxc5 or a4 and then d5 is a target."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "Ne5 hits c6 and d7."
+  ],
+  [
+   "...Ne4",
+   "Trade it. Your knight gets to e5 or d2."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "After Re1 and Bd3.",
+   "Not when your d-pawn stays alone without play."
+  ],
+  [
+   "dxc5",
+   "When his recapture puts a piece on a bad square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f4",
+   "At c7."
+  ],
+  [
+   "Knight on b5, back to c3",
+   "A trip that gains a move."
+  ],
+  [
+   "Rook on e1",
+   "For e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on e2",
+  "Move it to d3 when ...c4 is not a threat."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d7",
+   "e5 is yours."
+  ],
+  [
+   "bad",
+   "Your bishop on f4",
+   "It holds c7 and e5."
+  ]
+ ],
+ "slips": [
+  [
+   "Leaving the knight on b5 with no retreat",
+   "After ...a6 it must have a square."
+  ],
+  [
+   "Attacking with h4 too soon",
+   "The centre is open for ...c5."
+  ]
+ ],
+ "end": "Even to a little better for you."
+}

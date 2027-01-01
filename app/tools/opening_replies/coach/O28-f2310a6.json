@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Pressure on e4 and c4",
+  "line": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Re8 Re1 exd4 Nxd4 Nc5",
+  "marks": [
+   "c5",
+   "e4",
+   "c4",
+   "d6",
+   "a5"
+  ],
+  "p": [
+   "You gave the centre with ...exd4 and got active pieces: the knight on c5 and the rook on e8 both look at e4.",
+   "His weak points are e4, c4 and d3. Your weak point is d6.",
+   "He is a bit better because of space. But his pieces are tied to e4."
+  ]
+ },
+ "you": [
+  [
+   "...a5",
+   "Your knight on c5 is safe now: b4 is not possible."
+  ],
+  [
+   "...a4",
+   "Later: it takes b3 from his pawn."
+  ],
+  [
+   "...Nfd7 and ...Ne5",
+   "The knights hit c4 and d3, and the bishop on g7 opens."
+  ],
+  [
+   "...Qb6",
+   "Against d4 and b2."
+  ],
+  [
+   "...Be6",
+   "Attack c4, when Nxe6 is not a problem."
+  ]
+ ],
+ "them": [
+  [
+   "Bf4",
+   "He attacks d6. ...Nh5 or ...Nfd7 with ...Be5 later."
+  ],
+  [
+   "Qc2 and Rad1",
+   "He holds everything and presses d6. ...Qb6 or ...Qa5."
+  ],
+  [
+   "b3 and f4",
+   "He stops e5. Then e4 is weaker: play ...a4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "The freeing move, when e4 is attacked three times.",
+   "Not when exd5 opens your weak d-file."
+  ],
+  [
+   "...a4",
+   "With the rook behind.",
+   "Not when b4 then wins time on c5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5",
+   "Against e4, d3, b3."
+  ],
+  [
+   "Knight on d7 then e5",
+   "Against c4, f3."
+  ],
+  [
+   "Queen on b6 or a5",
+   "Dark squares."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "d7 and e6 are its places. Keep h3 in view."
+ ],
+ "trades": [
+  [
+   "good",
+   "A knight for his on d4",
+   "d6 is less weak."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "Without it d6 falls."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nxe4 tricks without counting",
+   "Look at Bxe4 and the pin on the e-file."
+  ],
+  [
+   "...Ne6",
+   "It gives him d6."
+  ]
+ ],
+ "end": "Slightly worse if d6 is weak, good if you have c5 and a4."
+}

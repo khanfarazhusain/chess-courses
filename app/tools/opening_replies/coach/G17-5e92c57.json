@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Benko with ...g6 first",
+  "line": "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6",
+  "marks": [
+   "a7",
+   "a6",
+   "g7",
+   "a5",
+   "b2"
+  ],
+  "p": [
+   "You did not hurry to take on a6. White may push a7 to spoil the picture.",
+   "Take it with the rook, then the bishop comes to a6 as usual.",
+   "Normal Benko: a pawn for the files."
+  ]
+ },
+ "you": [
+  [
+   "...Rxa7",
+   "After a7."
+  ],
+  [
+   "...Ba6",
+   "Against e4 and his castling."
+  ],
+  [
+   "...Bg7 and ...O-O",
+   "Quickly."
+  ],
+  [
+   "...d6 and ...Nbd7",
+   "The set-up."
+  ],
+  [
+   "...Qa5",
+   "At a2 and c3."
+  ],
+  [
+   "...Rb8 or ...Rfb8",
+   "Fill the b-file."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "...Bxf1 and the king walks."
+  ],
+  [
+   "g3 and Bg2",
+   "He castles. Then ...Nb6-c4 or ...Nb6 at d5."
+  ],
+  [
+   "a4",
+   "He makes b5 a fort. Keep b4 in mind."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c4",
+   "To open c5 for a knight.",
+   "Not when d4 gives his knight a perfect square."
+  ],
+  [
+   "...e6",
+   "Against d5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on a7 or a8",
+   "The file. Double later."
+  ],
+  [
+   "Bishop on g7",
+   "At b2."
+  ],
+  [
+   "Queen on a5 or a8",
+   "At d5 and a2."
+  ]
+ ],
+ "bad": [
+  "The knight on b8",
+  "d7 is the place. a6 only when your bishop does not need it."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "Your pressure lasts."
+  ],
+  [
+   "bad",
+   "The bishop on g7",
+   "Never for the knight on c3 without a reason."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bg7 while a7 attacks b8",
+   "axb8 and you lose a rook."
+  ],
+  [
+   "Playing fast",
+   "It is a slow, long pressure."
+  ]
+ ],
+ "end": "Good for you in practice."
+}

@@ -111,5 +111,66 @@
    "Calculate e4, Bd3 and O-O."
   ]
  ],
- "end": "Equal if you won back the pawn: your pieces are quicker. If not, he is better."
+ "end": "Equal if you won back the pawn: your pieces are quicker. If not, he is better.",
+ "game": {
+  "t": "The bishop goes to g3",
+  "intro": "White takes three pawns and forgets his king. Black's bishops hit the weak line e1–h4.",
+  "who": [
+   "Coca Cubillos, Jesús Alberto",
+   "Antipov, Mikhail Al.",
+   "2025",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/5th-kasparov-chess-foundation-university-cup/round-2/iPtOat3C/BM5dOmcg",
+  "ev": "5th Kasparov Chess Foundation University Cup",
+  "m": "f4 d6 Nf3 e5 fxe5 dxe5 Nxe5 Bd6 Nf3 Nf6 Nc3 Nc6 d4 Bg4 Bg5 h6 Bh4 O-O e3 Re8 Qd2 Bxf3 gxf3 Nxd4 Qxd4 Bg3+ Kd1 Bxh4 Bd3 Qxd4 exd4 Rad8 Ne2 Nd5 c3 c5 Be4 cxd4 Nxd4 Bf6 Kc2 Bxd4 cxd4 Re7 Rhe1 Rc7+ Kb3 Nf4 Rac1 Rcd7 Red1 Ne2 Rc5 Nxd4+ Kc4 b5+ Kb4 Nc6+ Bxc6 Rxd1 Bxb5 R1d2 Ka3 Rxh2 Bc4 Rf2 Bd5 h5 Be4 g6 b4 h4",
+  "stops": [
+   [
+    9,
+    "You are a pawn down. How do you go on?",
+    "...Nf6. Development. Each piece comes to a square near his king."
+   ],
+   [
+    13,
+    "His knight on f3 guards h2 and g1.",
+    "...Bg4. Pin it or trade it. In the From it is his most important defender."
+   ],
+   [
+    19,
+    "He played e3. What is weak now?",
+    "...Re8. The rook attacks e3, and behind it stands his king."
+   ],
+   [
+    21,
+    "Which piece guards d4?",
+    "...Bxf3. Remove it. Then the pawn on d4 hangs."
+   ],
+   [
+    23,
+    "Take.",
+    "...Nxd4. If the queen takes, look at the d-file: your bishop is the only thing between the queens."
+   ],
+   [
+    25,
+    "Move the bishop with the biggest threat.",
+    "...Bg3+. Check, and your queen attacks his queen. You get the piece back and keep the better pawns."
+   ],
+   [
+    51,
+    "Look for a fork.",
+    "...Ne2. It attacks the rook on c1 and the pawn on d4."
+   ],
+   [
+    55,
+    "His king walks up the board.",
+    "...b5+. Drive it on. Your rooks stand on the d-file behind a knight that wants to move."
+   ],
+   [
+    57,
+    "Now move the knight with check.",
+    "...Nc6+. A double blow: check, and the rook on d7 attacks d1."
+   ]
+  ],
+  "last": "The From gives you two free bishops for one pawn. Trade the knight on f3 and look at the squares g3 and e3."
+ }
 }

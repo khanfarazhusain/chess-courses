@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Danish declined: a single pawn on d4",
+  "line": "e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6",
+  "marks": [
+   "d4",
+   "e3",
+   "c3",
+   "e5",
+   "b4"
+  ],
+  "p": [
+   "He took nothing and hit back with ...d5. Now you have a single pawn on d4 and free pieces.",
+   "His queen stands in the centre and will lose a move.",
+   "Level."
+  ]
+ },
+ "you": [
+  [
+   "Nf3",
+   "Guards d4. First of all."
+  ],
+  [
+   "Nc3",
+   "With a hit on the queen, but only when d4 is safe."
+  ],
+  [
+   "Be3",
+   "Also holds d4."
+  ],
+  [
+   "Be2 and O-O",
+   "Fast and safe."
+  ],
+  [
+   "Nb5",
+   "At c7 when his queen has left."
+  ],
+  [
+   "Rc1 and Re1",
+   "Open files."
+  ]
+ ],
+ "them": [
+  [
+   "...Bg4",
+   "He attacks d4 by the pin. Be2 and Nc3."
+  ],
+  [
+   "...Bb4+",
+   "Nc3 and he pins it. Bd2 or castle quickly."
+  ],
+  [
+   "...Qc4",
+   "He stops castling. Trade or chase with b3 and Nd2."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When your pieces support it and his king is in the centre.",
+   "Not when it just gets lost."
+  ],
+  [
+   "h3",
+   "To ask the bishop on g4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f3",
+   "For e5."
+  ],
+  [
+   "Rook on e1",
+   "Against his king."
+  ],
+  [
+   "Bishop on e3",
+   "The guard."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Strong with pieces, weak without."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g4",
+   "He loses pressure."
+  ],
+  [
+   "bad",
+   "All the small pieces",
+   "Only the weak pawn stays."
+  ]
+ ],
+ "slips": [
+  [
+   "Nc3 before d4 is guarded",
+   "...Qxd4 wins a pawn."
+  ],
+  [
+   "Slow play",
+   "A single pawn needs activity."
+  ]
+ ],
+ "end": "His, a little. Keep pieces on."
+}

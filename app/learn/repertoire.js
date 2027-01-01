@@ -256,7 +256,7 @@
       ${sec('Trades', c.trades.map(([k, b, t]) => `<p class="rept"><b>${k === 'good' ? '✓' : '✗'} ${esc(b)}</b></p><p class="repl">${esc(t)}</p>`).join(''))}
       ${sec('Usual mistakes', list(c.slips))}
       ${sec('The endgame', `<p class="repl">${esc(c.end)}</p>`)}
-      ${c.game ? sec('A model game', `<p class="rept"><b>${esc(c.game.t)}</b></p><p class="repr">${esc(c.game.who[0])} – ${esc(c.game.who[1])}, ${c.game.who[2]}, ${c.game.who[3]}</p><p class="repl">${esc(c.game.intro)}</p><a class="btn main wide" href="#${START}/${id}/game">Play it with ${c.game.stops.length} questions</a>`) : ''}`, 'trun');
+      ${c.game ? sec('A model game', `<p class="rept"><b>${esc(c.game.t)}</b></p><p class="repr">${esc(c.game.who[0])} – ${esc(c.game.who[1])}, ${c.game.who[2] ? `${c.game.who[2]}, ` : ''}${c.game.who[3]}</p>${c.game.src ? `<p class="repr">${esc(c.game.ev)} · <a href="${esc(c.game.src)}" target="_blank" rel="noopener">the game on Lichess</a></p>` : ''}<p class="repl">${esc(c.game.intro)}</p><a class="btn main wide" href="#${START}/${id}/game">Play it with ${c.game.stops.length} questions</a>`) : ''}`, 'trun');
     c.pos.marks.forEach(q => { const e = main.querySelector(`.rpboard [data-sq=${q}]`); if (e) e.classList.add('repk'); });
   }
   /* the model game: it runs to the next question, you find the move */

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Blumenfeld declined: your bishop took b2",
+  "line": "d4 Nf6 c4 e6 Nf3 c5 d5 b5 Bg5 exd5 cxd5 d6 e4 a6 a4 Be7 Bxf6 Bxf6 axb5 Bxb2",
+  "marks": [
+   "b2",
+   "f6",
+   "b7",
+   "b5",
+   "a2"
+  ],
+  "p": [
+   "You have the two bishops and he has space and a passed-looking pawn on b5.",
+   "Your bishop on b2 is asked by Ra2. Bring it home to f6.",
+   "He is a bit better."
+  ]
+ },
+ "you": [
+  [
+   "...Bf6",
+   "The right square. It holds the king's side and the long line."
+  ],
+  [
+   "...O-O",
+   "At once."
+  ],
+  [
+   "...axb5",
+   "Win the pawn back and open the a-file."
+  ],
+  [
+   "...Bb7",
+   "At d5 and e4."
+  ],
+  [
+   "...Nd7 and ...Ne5",
+   "The centre post."
+  ],
+  [
+   "...g6 and ...Bg7",
+   "A safe king."
+  ]
+ ],
+ "them": [
+  [
+   "Ra2",
+   "...Bf6, nothing else."
+  ],
+  [
+   "Bd3 and e5",
+   "At h7. ...g6 in time."
+  ],
+  [
+   "Nbd2 and Nc4",
+   "At d6. Trade it with ...Nd7-b6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c4",
+   "Gives the d7 knight c5.",
+   "Not when d4 becomes his square."
+  ],
+  [
+   "...f5",
+   "Against e4, after castling."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f6 or g7",
+   "The long diagonal."
+  ],
+  [
+   "Knight on d7",
+   "To e5 or b6."
+  ],
+  [
+   "Rook on e8",
+   "At e4."
+  ]
+ ],
+ "bad": [
+  "The pawn on d6",
+  "Backward, but safe behind your bishop on f6 or e7."
+ ],
+ "trades": [
+  [
+   "good",
+   "His light bishop",
+   "b5 and c4 get weak."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "All dark squares are yours."
+  ]
+ ],
+ "slips": [
+  [
+   "...Be5 or ...Bd4",
+   "He trades your good bishop and gets the centre."
+  ],
+  [
+   "Grabbing more",
+   "Castle first."
+  ]
+ ],
+ "end": "Good for you: two bishops and the c-pawn."
+}

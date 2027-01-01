@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "London against the King's Indian",
+  "line": "d4 Nf6 Nf3 g6 Bf4 Bg7 e3 d6 Be2 O-O O-O",
+  "marks": [
+   "f4",
+   "h3",
+   "e5",
+   "c4",
+   "h2"
+  ],
+  "p": [
+   "He put the bishop on g7 and will play ...e5 or ...c5. Your bishop on f4 is the target of ...Nh5.",
+   "You have a solid centre and free development.",
+   "About equal, easy to play."
+  ]
+ },
+ "you": [
+  [
+   "h3",
+   "A home for the bishop on h2."
+  ],
+  [
+   "Bg5 and Bh4",
+   "The answer if ...Nh5 comes first."
+  ],
+  [
+   "c4",
+   "Space. This turns into a good queen's pawn game."
+  ],
+  [
+   "Nbd2 or Nc3",
+   "nbd2 holds e4, Nc3 presses d5."
+  ],
+  [
+   "c3 and a4",
+   "The calm way against ...c5 and ...b5."
+  ],
+  [
+   "dxe5",
+   "When he breaks and his pawn on e5 blocks his own bishop."
+  ]
+ ],
+ "them": [
+  [
+   "...Nh5",
+   "He takes the bishop pair. Bg5, or give f4 for a strong square e5."
+  ],
+  [
+   "...Nbd7 and ...e5",
+   "The bishop goes to h2 and looks at e5 from there."
+  ],
+  [
+   "...c5 and ...Qb6",
+   "He attacks b2. Qb3 or Nbd2 answers it."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With a knight on d2.",
+   "Not when his bishop on g7 gets a free line to d4."
+  ],
+  [
+   "c5",
+   "After c4, against d6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on h2",
+   "It works against e5 from a safe place."
+  ],
+  [
+   "Knight on d2 or c3",
+   "Around e4 and c4."
+  ],
+  [
+   "Rook on c1 or e1",
+   "Behind the break you choose."
+  ]
+ ],
+ "bad": [
+  "The bishop on e2",
+  "Modest. It is there for the king and for ...Nh5."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7",
+   "The guard of king and centre."
+  ],
+  [
+   "bad",
+   "Your bishop on f4 for free",
+   "Ask for something, such as an open h-file."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting ...Nh5",
+   "Have the answer ready each move."
+  ],
+  [
+   "Bd3 when ...e5-e4 is possible",
+   "A fork of bishop and knight."
+  ]
+ ],
+ "end": "Even. You have no weak pawn, so you can play for long."
+}

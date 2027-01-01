@@ -1,0 +1,112 @@
+{
+ "pos": {
+  "t": "Averbakh: a pin and a symmetrical centre",
+  "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 c5 d5 e6 Qd2 exd5 exd5 Re8 Nf3 Bg4 O-O Nbd7",
+  "marks": [
+   "d5",
+   "g5",
+   "g4",
+   "e8",
+   "h6"
+  ],
+  "p": [
+   "The centre was traded into a pawn on d5 against yours on c5 and d6. He has more space and a pin on f6.",
+   "You have the e-file and a healthy structure. Your light bishop will leave for the knight on f3.",
+   "He is slightly better. Your task is to trade a piece or two."
+  ]
+ },
+ "you": [
+  [
+   "...Bxf3 after h3",
+   "Trade. Other moves cost a piece or a pawn."
+  ],
+  [
+   "...a6",
+   "Prepares ...b5 and keeps his knight from b5."
+  ],
+  [
+   "...Qb6 or ...Qc7",
+   "Leaves the pin."
+  ],
+  [
+   "...h5 or ...h6",
+   "Ask the bishop or stop g4."
+  ],
+  [
+   "...Ne5",
+   "Against f3 and c4."
+  ]
+ ],
+ "them": [
+  [
+   "h3",
+   "Take on f3 at once."
+  ],
+  [
+   "Rae1 or Rfe1",
+   "He wants the e-file. Trade rooks there."
+  ],
+  [
+   "Bf4",
+   "He attacks d6. ...Qb6 or ...Ne5 blocks."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "After ...a6. Good when c4 must take.",
+   "Not when a4 and cxb5 opens the a-file for him."
+  ],
+  [
+   "...h5",
+   "To keep the knight on f6 safe from g4.",
+   "Not when g5 becomes his for a knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "Open file."
+  ],
+  [
+   "Knight on e5",
+   "The blocker with a view."
+  ],
+  [
+   "Bishop on g7",
+   "Against c3, b2."
+  ]
+ ],
+ "bad": [
+  "The knight on d7",
+  "e5 is the place. Bring it there fast."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "No more problem bishop."
+  ],
+  [
+   "good",
+   "One or two rooks",
+   "Less pressure on d6."
+  ],
+  [
+   "bad",
+   "The dark bishop for the knight on c3",
+   "h6 and f6 are then holes."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bh5 or ...Bf5",
+   "Both lose time or a piece to g4."
+  ],
+  [
+   "Forgetting the pin",
+   "...Ne4 tricks do not work while your queen on d8 is behind f6."
+  ]
+ ],
+ "end": "Fine: your bishop on g7 is good against pawns on b2 and a pawn on c4."
+}

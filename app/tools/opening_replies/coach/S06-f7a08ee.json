@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Hedgehog from the English",
+  "line": "c4 c5 Nf3 Nf6 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 d6",
+  "marks": [
+   "c6",
+   "c8",
+   "a6",
+   "c4",
+   "d7"
+  ],
+  "p": [
+   "He can jump to c6 and his queen comes to f3 or d3. You must set up in the right order.",
+   "First guard c6, then build the wall.",
+   "He has a small plus in space."
+  ]
+ },
+ "you": [
+  [
+   "...Qc8",
+   "Guards b7 and c6 on the spot and looks at c4."
+  ],
+  [
+   "...a6",
+   "Takes b5 from his knights."
+  ],
+  [
+   "...Nbd7",
+   "Only after a6 and when Nc6 is no danger."
+  ],
+  [
+   "...O-O",
+   "Then ...Rd8."
+  ],
+  [
+   "...Qc7 or ...Qb7",
+   "On the light diagonal where his bishop was."
+  ],
+  [
+   "...b5 or ...d5",
+   "The break at the end of the plan."
+  ]
+ ],
+ "them": [
+  [
+   "Qd3, f4 and Qf3",
+   "He wants the long diagonal. ...Ra7 or ...Qb7 answers."
+  ],
+  [
+   "g4",
+   "The storm. ...d5 in the centre."
+  ],
+  [
+   "b3 and Bb2",
+   "Slow. Put your rooks behind the breaks."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "With ...a6 and a rook on c8.",
+   "Not when your a-pawn or c6 falls."
+  ],
+  [
+   "...d5",
+   "When e4 or c4 is not guarded twice."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on c8 or b7",
+   "Light squares."
+  ],
+  [
+   "Knight on d7",
+   "To c5."
+  ],
+  [
+   "Rooks on c8 and d8",
+   "Behind it all."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "It may look passive, but d6 needs it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d4",
+   "c6 is safe then."
+  ],
+  [
+   "bad",
+   "Your knights when he has all the space and you have no break",
+   "Trade one, not two."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nbd7 at once",
+   "Nc6 wins the bishop or your castling."
+  ],
+  [
+   "...Na6",
+   "The same jump hits you."
+  ]
+ ],
+ "end": "Even. His pawns are far up and need guards."
+}

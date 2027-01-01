@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Colle: now or never e4",
+  "line": "d4 d5 Nf3 Nf6 e3 c5 Bd3 Nc6 Nbd2 e6 c3 b6 O-O Bb7",
+  "marks": [
+   "e4",
+   "c5",
+   "e5",
+   "d3",
+   "h7"
+  ],
+  "p": [
+   "All your pieces look at e4 and h7. He has the full ...c5 set-up with a bishop on b7.",
+   "The Colle has one plan: e4. Prepare it with a trade on c5.",
+   "Level with good attacking chances."
+  ]
+ },
+ "you": [
+  [
+   "dxc5",
+   "Take first, so that e4 and e5 do not leave d4 weak."
+  ],
+  [
+   "e4",
+   "The break. Everything opens for the bishop on d3."
+  ],
+  [
+   "Re1",
+   "Behind the e-pawn."
+  ],
+  [
+   "Qe2",
+   "Helps e4 and looks at the king's side."
+  ],
+  [
+   "e5",
+   "Chases the knight from f6, then h7 is without a guard."
+  ],
+  [
+   "Nc4",
+   "After ...exd5 trades it jumps to e5 or d6."
+  ]
+ ],
+ "them": [
+  [
+   "...Bd6 and ...O-O",
+   "Now count Bxh7+ after e4-e5."
+  ],
+  [
+   "...cxd4",
+   "Take with the e-pawn or c-pawn: the e-file is good for Ne5."
+  ],
+  [
+   "...Qc7 and ...Rd8",
+   "He fights e5. Trade on d5 and use c4."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "After dxc5 or with the rook on e1.",
+   "Not when he can push ...e5-e4 or ...c4 with time."
+  ],
+  [
+   "e5",
+   "When the knight on f6 has no good square."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "The whole attack depends on it."
+  ],
+  [
+   "Knight on f3",
+   "For g5 or e5."
+  ],
+  [
+   "Rook on e1",
+   "Supports both pushes."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It sleeps until e4 opens its road."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "h7 falls more easily."
+  ],
+  [
+   "bad",
+   "The bishop on d3",
+   "Move it away from ...c4 or ...Nb4 in time."
+  ]
+ ],
+ "slips": [
+  [
+   "Never playing e4",
+   "Then he simply has more space."
+  ],
+  [
+   "Letting ...c4 chase the bishop without an answer",
+   "Go to c2 and play e4."
+  ]
+ ],
+ "end": "Even. With the pawn on e5 you have the king's side."
+}

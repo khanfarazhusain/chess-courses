@@ -112,5 +112,66 @@
    "Then look at h7."
   ]
  ],
- "end": "He wants it. Avoid it unless you won the pawn back."
+ "end": "He wants it. Avoid it unless you won the pawn back.",
+ "game": {
+  "t": "Every piece on an open line",
+  "intro": "A short lesson in development. White gets the pawn back later. First come long castling and two rooks.",
+  "who": [
+   "Guid, Matej",
+   "Zupe, Miran",
+   "2024",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/slovenian-team-championship-2024/round-8/m6oecw0O/KykWIsQU",
+  "ev": "Slovenian Team Championship 2024",
+  "m": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Nc3 Be7 Bg5 d6 O-O-O Nc6 Qh4 Be6 Rhe1 Bxc4 Qxc4 O-O Bxf6 Bxf6 Nd5 Rc8 Kb1 g6 h4 Bg7 h5 Re8 hxg6 hxg6 Qg4 Rxe1 Rxe1 Rb8 Ng5 Ne5 Qf4 Qd7 f3 c6 Nf6+ Bxf6 Qxf6 Qd8 Qf4 f6 Ne4 Kg7 Rh1 Nf7 Nxf6",
+  "stops": [
+   [
+    14,
+    "Three pieces are out. What comes next?",
+    "O-O-O. The rook arrives on d1 at once. In the Urusov you castle long."
+   ],
+   [
+    18,
+    "Which rook, and where?",
+    "Rhe1. Both open files are yours. His king is still on e8."
+   ],
+   [
+    24,
+    "You gave the bishop on f6. What did you get?",
+    "Nd5. A knight that nobody can chase. It attacks c7 and the bishop on f6."
+   ],
+   [
+    30,
+    "Your king is safe on b1. How do you open his?",
+    "h5. He played ...g6, so your pawn has something to hit."
+   ],
+   [
+    38,
+    "Which move attacks f7?",
+    "Ng5. Queen on g4, knight on g5 and knight on d5. All of them are near his king."
+   ],
+   [
+    44,
+    "He attacks your knight on d5. Retreat?",
+    "Nf6+. Forward. The fork forces him to give the bishop that guards his king."
+   ],
+   [
+    50,
+    "Your knight is attacked. Where does it do the most?",
+    "Ne4. It attacks f6 and d6 at once."
+   ],
+   [
+    52,
+    "The h-file is open.",
+    "Rh1. Now the queen threatens to come to h6 or h4."
+   ],
+   [
+    54,
+    "Finish.",
+    "Nxf6. The pawn was pinned to the danger on h7. His king has no cover."
+   ]
+  ],
+  "last": "Development, both rooks on open files, then the h-pawn. This order works in every open gambit."
+ }
 }

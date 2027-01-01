@@ -1,0 +1,111 @@
+{
+ "pos": {
+  "t": "Barry: the bishop on f5 can be chased",
+  "line": "d4 Nf6 Nf3 g6 Nc3 d5 Bf4 Bg7 e3 O-O Be2 Bf5 O-O Nbd7",
+  "marks": [
+   "h3",
+   "g4",
+   "f5",
+   "a4",
+   "e5"
+  ],
+  "p": [
+   "He put the bishop on f5 outside. That makes him solid, but the piece can lose time.",
+   "You have a knight jump to e5 and space on both sides.",
+   "You are a little better."
+  ]
+ },
+ "you": [
+  [
+   "h3",
+   "A home for your bishop and the threat g4."
+  ],
+  [
+   "Nh4",
+   "Win the bishop pair or make him go back."
+  ],
+  [
+   "a4",
+   "Space, and a5 takes b6 from his knight."
+  ],
+  [
+   "Ne5",
+   "The Barry square."
+  ],
+  [
+   "Re1 and Bd3",
+   "Trade his good bishop or prepare e4."
+  ],
+  [
+   "g4",
+   "When your king is safe and his bishop has to go."
+  ]
+ ],
+ "them": [
+  [
+   "...c5",
+   "His break. a4 or dxc5 and then play against d5."
+  ],
+  [
+   "...Ne4",
+   "Trade on e4 and his pawn there gets weak."
+  ],
+  [
+   "...c6 and ...Re8",
+   "Passive. Go on with Ne5."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With a rook on e1.",
+   "Not when d4 is then loose to the bishop on g7."
+  ],
+  [
+   "g4",
+   "After h3.",
+   "Not when ...Ne4 hits back."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "The heart."
+  ],
+  [
+   "Bishop on f4 or h2",
+   "Behind it."
+  ],
+  [
+   "Rook on a3 or e1",
+   "The a-rook can come along the third row."
+  ]
+ ],
+ "bad": [
+  "The bishop on e2",
+  "It works after g4 or Bd3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on f5",
+   "Light squares in his camp."
+  ],
+  [
+   "bad",
+   "The bishop on f4 for the knight on h5",
+   "Keep h3 in mind."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing h4 by habit",
+   "He castled but the bishop on f5 covers h7."
+  ],
+  [
+   "Leaving c2 alone",
+   "The bishop on f5 looks there."
+  ]
+ ],
+ "end": "A little better for you: space and e5."
+}

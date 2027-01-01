@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "From's: the queen on e7 presses e2",
+  "line": "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Qe7 d4 Nf6",
+  "marks": [
+   "e2",
+   "g4",
+   "b4",
+   "h6",
+   "e3"
+  ],
+  "p": [
+   "You have a pawn less and both bishops free. His king is not safe yet and the e-file is half open.",
+   "Your queen and bishops work on e3, g3 and h2.",
+   "He is a little better with exact play."
+  ]
+ },
+ "you": [
+  [
+   "...h6",
+   "Stops Bg5."
+  ],
+  [
+   "...Bb4",
+   "After Nb5 or Nc3."
+  ],
+  [
+   "...O-O and ...Re8",
+   "At e3."
+  ],
+  [
+   "...Bg4",
+   "Trade the knight on f3, the king's guard."
+  ],
+  [
+   "...Nc6 and ...O-O-O",
+   "Another way, with the rook at d4."
+  ],
+  [
+   "...Ne4",
+   "To c3, g3 and f2."
+  ]
+ ],
+ "them": [
+  [
+   "Nc3 and Nb5",
+   "He hunts d6. ...Bb4+ or ...a6."
+  ],
+  [
+   "Bg5",
+   "The pin. ...h6 before."
+  ],
+  [
+   "e3 and Be2",
+   "He hides. Press e3."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Against d4.",
+   "Not when d5 then shuts your bishop."
+  ],
+  [
+   "...g5",
+   "With a castled king on c8 only."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d6",
+   "At g3 and h2."
+  ],
+  [
+   "Rook on e8",
+   "The file."
+  ],
+  [
+   "Knight on e4",
+   "The centre."
+  ]
+ ],
+ "bad": [
+  "The queen on e7",
+  "She may be in the rook's way: ...Re8 and then move her."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on f3",
+   "h2 and g1 fall weak."
+  ],
+  [
+   "bad",
+   "Queens",
+   "You are a pawn down."
+  ]
+ ],
+ "slips": [
+  [
+   "Losing the bishop on d6 to Nb5",
+   "It is your best piece."
+  ],
+  [
+   "Waiting",
+   "The gambit needs threats."
+  ]
+ ],
+ "end": "A pawn down. Avoid it."
+}

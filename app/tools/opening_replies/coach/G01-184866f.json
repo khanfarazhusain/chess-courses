@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Cunningham: free pieces for both",
+  "line": "e4 e5 f4 exf4 Nf3 Be7 Bc4 Nf6 e5 Ng4 O-O d5 exd6 Qxd6 d4 O-O Nc3 Be6",
+  "marks": [
+   "e4",
+   "f4",
+   "e3",
+   "d3",
+   "d6"
+  ],
+  "p": [
+   "The f4 pawn is his, his queen is on d6 and your knights have good squares.",
+   "Watch e3: his knight wants to jump in and fork queen and rook.",
+   "Almost level."
+  ]
+ },
+ "you": [
+  [
+   "Ne4",
+   "Attacks the queen."
+  ],
+  [
+   "Bxf4",
+   "Take the pawn back when e3 is covered."
+  ],
+  [
+   "Qd3",
+   "Guards e3 and looks at h7."
+  ],
+  [
+   "Bd3",
+   "Keeps the bishop, at h7."
+  ],
+  [
+   "Bxe6",
+   "Trade when ...fxe6 leaves a weak pawn."
+  ],
+  [
+   "Ne5 or Neg5",
+   "At f7 and e6."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne3",
+   "Bxe3 fxe3 and his pawn on e3 is weak. Go after it."
+  ],
+  [
+   "...Nc6",
+   "At d4. Support it with c3 or Be3."
+  ],
+  [
+   "...Qb6",
+   "At d4 and b2. Bxf4 or Nc5."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When the knight on c6 or the bishop on e6 must move.",
+   "Not when it opens a line to your king."
+  ],
+  [
+   "c4",
+   "Later, when d4 is safe."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "At d6, c5 and g5."
+  ],
+  [
+   "Queen on d3",
+   "Attack and defence."
+  ],
+  [
+   "Rook on e1",
+   "On the open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It waits for f4. Play for that pawn."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on g4",
+   "e3 and h2 are safe."
+  ],
+  [
+   "bad",
+   "Your bishop on c4 when it has a better square",
+   "On d3 it makes threats."
+  ]
+ ],
+ "slips": [
+  [
+   "Allowing the fork on e3 without an answer",
+   "Check it on each move."
+  ],
+  [
+   "Playing for mate with f4 still his",
+   "Win the pawn first."
+  ]
+ ],
+ "end": "Even. Equal pawns when f4 is back."
+}

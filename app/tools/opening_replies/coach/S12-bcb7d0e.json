@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Nimzo-English: a quiet Queen's Gambit",
+  "line": "c4 Nf6 Nc3 e6 Nf3 d5 e3 Be7",
+  "marks": [
+   "d4",
+   "b3",
+   "c4",
+   "b2",
+   "e4"
+  ],
+  "p": [
+   "He chose ...d5. You may play d4 for a normal Queen's Gambit, or b3 for a slow Réti.",
+   "Your c-pawn and knight press d5. All pieces have easy squares.",
+   "Equal, with a tiny plus."
+  ]
+ },
+ "you": [
+  [
+   "b3 and Bb2",
+   "Keep the centre flexible."
+  ],
+  [
+   "d4",
+   "The full centre."
+  ],
+  [
+   "Bxc4",
+   "After ...dxc4 the bishop comes out with time."
+  ],
+  [
+   "cxd5",
+   "Fix his pawn on d5 and play on the c-file."
+  ],
+  [
+   "Qc2 and Rd1",
+   "For e4."
+  ],
+  [
+   "a4",
+   "Against ...b5 once he took c4."
+  ]
+ ],
+ "them": [
+  [
+   "...c5",
+   "He takes his share. cxd5 and d4 gives him a single pawn."
+  ],
+  [
+   "...dxc4 and ...b5",
+   "He wins time on the bishop. a4 in time."
+  ],
+  [
+   "...d4",
+   "He pushes. exd4 and the open e-file is yours."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With d3 or d4 and the queen on c2.",
+   "Not when d4 becomes a hole."
+  ],
+  [
+   "d4",
+   "Any time after development starts."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "At e5 and g7."
+  ],
+  [
+   "Knight on c3",
+   "At d5 and e4."
+  ],
+  [
+   "Rook on c1 or d1",
+   "On the line that opens."
+  ]
+ ],
+ "bad": [
+  "The bishop on b2 when d4 is played",
+  "It is closed: that is why you choose one of the two plans."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "d5 and e4 get easier."
+  ],
+  [
+   "bad",
+   "The c-pawn for the b-pawn",
+   "Keep your centre majority."
+  ]
+ ],
+ "slips": [
+  [
+   "Mixing both plans",
+   "b3 and a quick d4 and e4 leave c3 weak."
+  ],
+  [
+   "Waiting with d5 tension too long",
+   "...d4 comes when you are not ready."
+  ]
+ ],
+ "end": "Even. A single pawn on d5 or d4 is the main target."
+}

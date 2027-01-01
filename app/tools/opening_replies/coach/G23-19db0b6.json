@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Englund: the jump to d5 hits c7",
+  "line": "d4 e5 dxe5 Nc6 Nf3 Qe7 Nc3 Nxe5 Nxe5 Qxe5 Be3 d6",
+  "marks": [
+   "d5",
+   "c7",
+   "d8",
+   "b2",
+   "e5"
+  ],
+  "p": [
+   "You took e5 back. His knights are gone by one, and the other goes to d5 at c7.",
+   "Your king has to guard c7. It is ugly, but there is no piece missing.",
+   "He is better. Know this one move."
+  ]
+ },
+ "you": [
+  [
+   "...Kd8",
+   "Guards c7."
+  ],
+  [
+   "...c6",
+   "Later, chases the knight."
+  ],
+  [
+   "...Nf6",
+   "Trade it."
+  ],
+  [
+   "...Be6",
+   "Another trade offer on d5."
+  ],
+  [
+   "...Qxb2",
+   "Only when the way back is open."
+  ],
+  [
+   "...Ne7",
+   "At d5 when f6 is not good."
+  ]
+ ],
+ "them": [
+  [
+   "Nd5",
+   "The threat is Nc7+. ...Kd8 at once."
+  ],
+  [
+   "Bd4",
+   "At your queen. f5 or e6."
+  ],
+  [
+   "c4 and Qd2",
+   "He supports d5. ...c6 and trade."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c6",
+   "When your king covers c7.",
+   "Not now: Nc7+ wins the rook."
+  ],
+  [
+   "...f5",
+   "Takes e4."
+  ]
+ ],
+ "pieces": [
+  [
+   "King on d8 or c7",
+   "After ...c6 it can hide on c7."
+  ],
+  [
+   "Queen on f5 or e6",
+   "Out of the attacks."
+  ],
+  [
+   "Bishop on e6",
+   "At d5."
+  ]
+ ],
+ "bad": [
+  "The king",
+  "It cannot castle. Keep the centre files closed."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d5",
+   "The whole problem."
+  ],
+  [
+   "bad",
+   "Your queen's time for a pawn on b2",
+   "Count her way back."
+  ]
+ ],
+ "slips": [
+  [
+   "...c5 or ...c6 at once",
+   "Nc7+ and the rook on a8 falls."
+  ],
+  [
+   "Opening the centre",
+   "Your king is there."
+  ]
+ ],
+ "end": "Even: equal pawns. Trade queens, your king is fine then."
+}

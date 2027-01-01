@@ -116,5 +116,51 @@
    "Take the Budapest or the Albin if you want a gambit against d4."
   ]
  ],
- "end": "With queens off you are still worse, but your king is no longer in danger. Attack e5."
+ "end": "With queens off you are still worse, but your king is no longer in danger. Attack e5.",
+ "game": {
+  "t": "The trap with Bb4",
+  "intro": "The Englund in real life. White knows some moves, not all of them. Black gets a good game and then wins a piece.",
+  "who": [
+   "AustinShenZeng",
+   "Mastereddie14",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/8LpfHJ8E",
+  "ev": "Lichess, Rated Rapid game 600+0",
+  "m": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bg5 Qb4+ Nc3 Qxb2 Bd2 Bb4 Rb1 Qa3 Rb3 Qa5 e4 Nge7 Nb5 Bxd2+ Qxd2 Qxd2+ Kxd2 Kd8 Bc4 Rf8 Ng5 Nxe5 Rc3 h6 f4 Nxc4+ Rxc4 hxg5 Nxc7 Rb8",
+  "stops": [
+   [
+    13,
+    "The rook attacks your queen on b2. Only one square is good.",
+    "...Qa3. She stays active and keeps the pressure on c3."
+   ],
+   [
+    15,
+    "Chased again.",
+    "...Qa5. Three of your pieces attack c3, and now the queen looks at d2 as well."
+   ],
+   [
+    23,
+    "The queens are gone. His knight on b5 attacks c7.",
+    "...Kd8. Guard it with the king. Without queens the king can work."
+   ],
+   [
+    27,
+    "Is the pawn on e5 free?",
+    "...Nxe5. Yes. The knight also attacks the bishop on c4 and d3."
+   ],
+   [
+    31,
+    "He attacked your knight with f4.",
+    "...Nxc4+. Take the bishop with check. Then there is time for the next piece."
+   ],
+   [
+    33,
+    "His knight on g5 hangs.",
+    "...hxg5. You are a piece up. If he takes on c7, trap the knight there."
+   ]
+  ],
+  "last": "The gambit is not sound. But if White does not know the main line, your queen and bishop hit b2, c3 and d2 at once."
+ }
 }

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Anti-Marshall: he does not want your attack",
+  "line": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 Bb7",
+  "marks": [
+   "b7",
+   "d6",
+   "a5",
+   "b4",
+   "e4"
+  ],
+  "p": [
+   "With a4 he attacks b5 and keeps you from the Marshall sacrifice. The bishop on b7 is the calm answer.",
+   "You play a normal Spanish with a good bishop against e4.",
+   "He has a tiny plus."
+  ]
+ },
+ "you": [
+  [
+   "...d6",
+   "Guards e5."
+  ],
+  [
+   "...Na5",
+   "At the bishop on b3."
+  ],
+  [
+   "...c5",
+   "Space in the centre."
+  ],
+  [
+   "...b4",
+   "Closes the queen's side and takes c3."
+  ],
+  [
+   "...Re8 and ...Bf8",
+   "Pressure on e4."
+  ],
+  [
+   "...d5",
+   "The break: with the bishop on b7 it has real force."
+  ]
+ ],
+ "them": [
+  [
+   "d3 and Nc3",
+   "At b5 and d5. ...Na5 or ...b4."
+  ],
+  [
+   "axb5",
+   "...axb5 and rooks may be traded."
+  ],
+  [
+   "Nd2-f1-g3",
+   "The Spanish trip. ...d5 in time."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When e4 is pinned or he is slow.",
+   "Not when e5 then falls."
+  ],
+  [
+   "...c4",
+   "With the knight on a5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "At e4."
+  ],
+  [
+   "Knight on a5",
+   "At b3 and c4."
+  ],
+  [
+   "Rook on e8",
+   "At e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on b7 when the centre is closed",
+  "Move it back to c8."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on b3",
+   "f7 is safe."
+  ],
+  [
+   "bad",
+   "The b-pawn for nothing",
+   "Count a4xb5 each move."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting f7",
+   "The bishop on a2 or b3 looks there."
+  ],
+  [
+   "...d5 as a habit without the count",
+   "Here it costs a pawn and the attack is smaller."
+  ]
+ ],
+ "end": "Even."
+}

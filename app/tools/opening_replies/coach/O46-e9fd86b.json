@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "The queen in the middle, and it works",
+  "line": "d4 d5 c4 Bf5 cxd5 Bxb1 Qa4+ c6 Rxb1 Qxd5 Nf3 Nf6",
+  "marks": [
+   "e4",
+   "e5",
+   "b1",
+   "d5",
+   "c6"
+  ],
+  "p": [
+   "You gave the bishop on b1 and got the centre square d5 for the queen. He has the two bishops and the c-file.",
+   "You are solid: no weak pawn, no bad bishop.",
+   "He has a small plus because of the bishops."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd7",
+   "Prepares ...e5."
+  ],
+  [
+   "...e5",
+   "Your break. The centre opens before he is castled."
+  ],
+  [
+   "...Qe4",
+   "Hits the rook on b1 and looks at e2."
+  ],
+  [
+   "...e6 and ...Bd6",
+   "The solid way."
+  ],
+  [
+   "...O-O",
+   "When the bishop is out."
+  ]
+ ],
+ "them": [
+  [
+   "g3 and Bg2",
+   "He attacks the queen. Know the square: h5, e6 or e4."
+  ],
+  [
+   "a3 and b4",
+   "He takes space and hunts your bishop on c5."
+  ],
+  [
+   "e3 and Bc4",
+   "He chases the queen. Go to d6 or e4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "After ...Nbd7.",
+   "Not when your king stands on the open file and he is ready."
+  ],
+  [
+   "...c5",
+   "Later, with the rooks in play."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d7",
+   "Behind e5 and c5."
+  ],
+  [
+   "Bishop on c5 or d6",
+   "Active after ...e5."
+  ],
+  [
+   "Rooks on d8 and e8",
+   "On d4 and e2."
+  ]
+ ],
+ "bad": [
+  "The queen on d5",
+  "She is strong, but each developing move of his can hit her."
+ ],
+ "trades": [
+  [
+   "good",
+   "One of his bishops",
+   "Then you are fully equal."
+  ],
+  [
+   "bad",
+   "Your knights for nothing",
+   "They have good squares in this structure."
+  ]
+ ],
+ "slips": [
+  [
+   "Slow moves like ...h6 or ...g6",
+   "He castles and the bishops rule."
+  ],
+  [
+   "Forgetting the light squares",
+   "You have no light bishop: keep c6 and b7 covered."
+  ]
+ ],
+ "end": "Even. Your knight is fine if the pawns are on one side."
+}

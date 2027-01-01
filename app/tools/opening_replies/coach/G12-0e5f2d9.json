@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Tennison: his queen is out early",
+  "line": "e4 d5 Nf3 dxe4 Ng5 Qd5 d3 exd3 Bxd3 Nf6",
+  "marks": [
+   "g2",
+   "f3",
+   "c3",
+   "h5",
+   "e1"
+  ],
+  "p": [
+   "He has one pawn more, and his queen stands on d5 where everything attacks her.",
+   "Be careful: she looks at g2 and g5.",
+   "He is a bit better. You have two open files."
+  ]
+ },
+ "you": [
+  [
+   "O-O",
+   "Guards g2 and gets the rook to e1."
+  ],
+  [
+   "Nc3",
+   "Attack the queen with time."
+  ],
+  [
+   "Nf3",
+   "Bring the knight home from danger."
+  ],
+  [
+   "Be2",
+   "Against the pin from g4."
+  ],
+  [
+   "Re1",
+   "At e7."
+  ],
+  [
+   "Bf4 or Bg5",
+   "The last piece."
+  ]
+ ],
+ "them": [
+  [
+   "...Bg4",
+   "At your queen. f3 or Nf3, and after Nc3 his queen has to go."
+  ],
+  [
+   "...Nc6",
+   "Towards d4 and b4. c3 or Nb5."
+  ],
+  [
+   "...Qxg2",
+   "Only possible when you forget to castle."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "To chase the queen.",
+   "Not when d4 becomes his post."
+  ],
+  [
+   "f4",
+   "Rare: only when his king is open."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "The king on e8."
+  ],
+  [
+   "Knight on c3",
+   "At d5 and b5."
+  ],
+  [
+   "Bishop on d3 or c4",
+   "At h7 and f7."
+  ]
+ ],
+ "bad": [
+  "The knight on g5",
+  "A target. Bring it back or use it at f7."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g4",
+   "Your queen is free."
+  ],
+  [
+   "bad",
+   "Queens with Qf3",
+   "You are simply a pawn down."
+  ]
+ ],
+ "slips": [
+  [
+   "f3 that opens your king",
+   "Look at checks on c5."
+  ],
+  [
+   "Playing without threats",
+   "The pawn then decides."
+  ]
+ ],
+ "end": "A pawn down. Keep the pieces."
+}

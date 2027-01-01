@@ -1,0 +1,111 @@
+{
+ "pos": {
+  "t": "Botvinnik: you own d5",
+  "line": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 Nge7 O-O O-O d3 Be6 Nd5 Qd7 Be3 f5",
+  "marks": [
+   "d5",
+   "b4",
+   "c4",
+   "e4",
+   "f4"
+  ],
+  "p": [
+   "Pawns on c4, d3 and e4 hold d5 for ever. You gave away d4, he may put a knight there.",
+   "You play on the queen's side with b4, he plays on the king's side with ...f5.",
+   "Your knight on d5 is the best piece on the board. Your side is easier to play."
+  ]
+ },
+ "you": [
+  [
+   "b4",
+   "Space at once. Next b5 chases the knight from c6."
+  ],
+  [
+   "Rc1 or Rb1",
+   "A rook behind the pawns that will run."
+  ],
+  [
+   "Qd2",
+   "Joins the rooks and looks at h6."
+  ],
+  [
+   "f4",
+   "Stops his attack by meeting it. Only when your pieces are ready."
+  ],
+  [
+   "exf5",
+   "When you can then use e4 for a knight."
+  ],
+  [
+   "c5",
+   "Opens the c-file against d6."
+  ]
+ ],
+ "them": [
+  [
+   "...Nd4",
+   "His mirror of your knight. Take it with the bishop or knight when the pawn that lands on d4 is weak."
+  ],
+  [
+   "...f4",
+   "He closes and runs at your king. Then the queen's side must be fast."
+  ],
+  [
+   "...c6",
+   "He chases the knight. You trade on e7 or go back and press on d6."
+  ]
+ ],
+ "breaks": [
+  [
+   "b4 and b5",
+   "The main plan.",
+   "Not if a fork or ...e4 opens his bishop on g7 to your rook."
+  ],
+  [
+   "f4",
+   "When ...f4 would hurt you.",
+   "Not when it opens e4 for his pieces."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "The heart of the system."
+  ],
+  [
+   "Bishop on e3",
+   "Against a7 and c5, and d4 is watched."
+  ],
+  [
+   "Rooks on b1 and c1",
+   "Behind the running pawns."
+  ]
+ ],
+ "bad": [
+  "The bishop on g2",
+  "Your own e4 pawn blocks it. It wakes after exf5."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your bishop on e3 for the knight on d4",
+   "If his pawn then stands on d4, it is blocked."
+  ],
+  [
+   "bad",
+   "The knight on d5 without need",
+   "Trade only when a pawn gets there with gain."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting d4",
+   "Keep one piece that can take there."
+  ],
+  [
+   "Answering ...f5 with panic",
+   "Count first. Often simple Qd2 is enough."
+  ]
+ ],
+ "end": "Yours: the c-file and the weak d6 pawn."
+}

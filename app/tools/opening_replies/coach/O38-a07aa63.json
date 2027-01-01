@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "Larsen: a calm wall with Ne5",
+  "line": "b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7",
+  "marks": [
+   "e5",
+   "d4",
+   "f4",
+   "d3",
+   "c4"
+  ],
+  "p": [
+   "Both sides build slowly. You can turn the game into a London or a queen's pawn game with a good bishop on b2.",
+   "He will play ...c5 and ...b6.",
+   "Equal, easy to play if you have one clear plan."
+  ]
+ },
+ "you": [
+  [
+   "d4",
+   "Holds e5 for the knight."
+  ],
+  [
+   "Bd3",
+   "Looks at h7."
+  ],
+  [
+   "O-O and Nbd2",
+   "All pieces are ready."
+  ],
+  [
+   "Ne5 and f4",
+   "The attack plan. The knight on e5 cannot be chased easily."
+  ],
+  [
+   "c4",
+   "The other plan: play in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "...c5 and ...cxd4",
+   "After exd4 you have the e-file and e5."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "He wants to trade your good bishop. Be2 or c4 answers it."
+  ],
+  [
+   "...Ne4",
+   "He takes the post first. Trade it or play f3 later."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "After castling.",
+   "Not when it gives him the square b4 or an open b-file for free."
+  ],
+  [
+   "e4",
+   "With the knight on d2 and a rook on e1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "The best place."
+  ],
+  [
+   "Bishop on d3",
+   "Against h7."
+  ],
+  [
+   "Rook on f3 or e1",
+   "To help the attack."
+  ]
+ ],
+ "bad": [
+  "The bishop on b2",
+  "d4 closes it. It comes alive after dxc5 or when e5 opens."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "The guard of h7."
+  ],
+  [
+   "bad",
+   "The bishop on d3",
+   "Without it no attack."
+  ]
+ ],
+ "slips": [
+  [
+   "f4 before Ne5",
+   "Then e4 and e3 are weak with nothing in return."
+  ],
+  [
+   "Letting ...Ba6 trade the bishop for nothing",
+   "Ask whether you can meet it with c4."
+  ]
+ ],
+ "end": "Even. With the pawn on e5 or f4 you have more space."
+}

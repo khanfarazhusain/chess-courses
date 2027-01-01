@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Sokolsky: b4 meets ...c6",
+  "line": "b4 c6 Bb2 d5 e3 Nf6 Nf3 Bg4 Be2 e6",
+  "marks": [
+   "b4",
+   "c4",
+   "c5",
+   "a3",
+   "e5"
+  ],
+  "p": [
+   "Your b-pawn gives space. He built a solid triangle with his bishop already outside, on g4.",
+   "He will hit b4 with ...a5. You want c4 before that hurts.",
+   "He has a tiny plus. It is a slow fight."
+  ]
+ },
+ "you": [
+  [
+   "a3",
+   "Guard b4 once and for all."
+  ],
+  [
+   "c4",
+   "Hit d5. The c-file will open."
+  ],
+  [
+   "b5",
+   "After ...a5, go past and break c6."
+  ],
+  [
+   "O-O",
+   "The pinned knight is not a problem with the bishop on e2."
+  ],
+  [
+   "d3 or d4",
+   "d4 for the square e5 and c5, d3 to keep the bishop open."
+  ],
+  [
+   "Nbd2",
+   "Guards f3 and helps c4."
+  ]
+ ],
+ "them": [
+  [
+   "...a5",
+   "The normal question. b5 or a3 is your answer."
+  ],
+  [
+   "...Bxf3",
+   "He gives the bishop. Take with the bishop, and you have the pair."
+  ],
+  [
+   "...Bd6 and ...e5",
+   "He wants the centre. Your bishop on b2 and c4 fight it."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "As soon as b4 is safe.",
+   "Not when ...dxc4 and ...a5 win the b-pawn."
+  ],
+  [
+   "b5",
+   "When c6 is needed for d5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "At e5 and g7."
+  ],
+  [
+   "Rook on c1",
+   "Behind c4."
+  ],
+  [
+   "Knight on d2",
+   "For c4 and b3."
+  ]
+ ],
+ "bad": [
+  "The pawn on b4",
+  "It is the target. One guard too many is better than one too few."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g4",
+   "Then your light bishop has no rival."
+  ],
+  [
+   "bad",
+   "Your bishop on b2",
+   "It holds the dark squares."
+  ]
+ ],
+ "slips": [
+  [
+   "Letting ...a5 come when b4 hangs",
+   "Look at this on every move."
+  ],
+  [
+   "Playing on all sides",
+   "Your game is on the queen's side."
+  ]
+ ],
+ "end": "Even. Your pawns are further up the board: make a passed one."
+}

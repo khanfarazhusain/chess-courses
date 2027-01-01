@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Modern Defence: chase the queen",
+  "line": "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 d4 O-O Bxd5 Qxd5 Bxf4 c5",
+  "marks": [
+   "c3",
+   "d5",
+   "f4",
+   "e5",
+   "c7"
+  ],
+  "p": [
+   "He gave the pawn back and his queen stands on d5. Your knight comes to c3 with time.",
+   "He has two bishops, you have faster pieces and the f-file.",
+   "You are a touch better."
+  ]
+ },
+ "you": [
+  [
+   "Nc3",
+   "Attacks the queen and develops."
+  ],
+  [
+   "d5",
+   "Space. His queen's side is asleep."
+  ],
+  [
+   "Be3",
+   "Guards d4 and keeps the bishop."
+  ],
+  [
+   "Qf3 and Rae1",
+   "All pieces in the centre."
+  ],
+  [
+   "Ne5",
+   "At f7."
+  ],
+  [
+   "Bxb8",
+   "Sometimes: take the knight and win a pawn."
+  ]
+ ],
+ "them": [
+  [
+   "...cxd4",
+   "He opens the centre. Nc3 first, then Qxd4."
+  ],
+  [
+   "...Qf5 or ...Qc4",
+   "Look for the next attack on her."
+  ],
+  [
+   "...Bf6",
+   "At d4. Be3 and Ne4."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "After Nc3 when she left.",
+   "Not when the pawn is alone and his bishops free."
+  ],
+  [
+   "dxc5",
+   "When you win time with a rook to d1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c3",
+   "Then d5 or e4."
+  ],
+  [
+   "Rook on e1",
+   "Against e7."
+  ],
+  [
+   "Knight on e5",
+   "With the rook on f1."
+  ]
+ ],
+ "bad": [
+  "The bishop on f4",
+  "Good, but ...Qxd4+ tricks: see that d4 stands."
+ ],
+ "trades": [
+  [
+   "good",
+   "One of his bishops",
+   "The pair is his only plus."
+  ],
+  [
+   "bad",
+   "Your knight on c3 for nothing",
+   "It makes the threats."
+  ]
+ ],
+ "slips": [
+  [
+   "Kh1 or Qe2 slowly",
+   "He takes on d4 and is better."
+  ],
+  [
+   "Forgetting the line from c5 to g1",
+   "After ...cxd4 a check may come."
+  ]
+ ],
+ "end": "Even. Active rooks on e- and f-file help you."
+}

@@ -1,0 +1,112 @@
+{
+ "pos": {
+  "t": "Stonewall: the wall has one crack",
+  "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 O-O Bg5 Qe8 Ne5 Bxe5 dxe5",
+  "marks": [
+   "e5",
+   "d5",
+   "e4",
+   "f5",
+   "c8"
+  ],
+  "p": [
+   "You have the wall d5, e6, f5, c6. White traded on e5 and his pawn now stands there and hits your knight.",
+   "Your dark bishop is gone, so the dark squares d6 and f6 are weak. Your pawns still hold e4.",
+   "He is better. Your next move decides."
+  ]
+ },
+ "you": [
+  [
+   "...Ne4",
+   "Into the strong square with a trade."
+  ],
+  [
+   "...fxe4",
+   "After Nxe4 your pawn cramps his bishop on g2."
+  ],
+  [
+   "...Nd7",
+   "Against e5, and it lets the queen's side breathe."
+  ],
+  [
+   "...b6 and ...Bb7 or ...Ba6",
+   "The problem bishop comes out."
+  ],
+  [
+   "...Qe7 or ...Qf7",
+   "Guards dark squares."
+  ]
+ ],
+ "them": [
+  [
+   "f3",
+   "He opens the f-file. Take on f3 and then hit e5."
+  ],
+  [
+   "cxd5",
+   "Take back with the e- or c-pawn so that your bishop gets air."
+  ],
+  [
+   "Bf4 and Qd4",
+   "He holds e5 and eyes the dark squares. ...Nb6 and ...Qe7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "To trade d- and c-pawns and free the bishop on b7.",
+   "Not when d5 falls."
+  ],
+  [
+   "...h6 and ...g5",
+   "To chase f4.",
+   "Not when your king has no other guards."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "The reason for the Stonewall."
+  ],
+  [
+   "Knight on d7",
+   "Against e5."
+  ],
+  [
+   "Bishop on b7 or a6",
+   "Out of the wall."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "The oldest problem of this opening. Plan its way at move 10, not at move 20."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on c8 for anything",
+   "Good trade always."
+  ],
+  [
+   "good",
+   "His dark bishop for your knight",
+   "The dark squares hurt less."
+  ],
+  [
+   "bad",
+   "Queens when e5 is strong",
+   "His space stays."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6 here",
+   "exf6 and your king is open."
+  ],
+  [
+   "Only defending",
+   "Attack e5 three times instead."
+  ]
+ ],
+ "end": "With e5 blocked and your bishop out, equal. With the bishop on c8, bad."
+}

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Larsen against a closed centre",
+  "line": "b3 e6 Bb2 Nf6 e3 Be7 Nf3 O-O c4 d5",
+  "marks": [
+   "d4",
+   "c4",
+   "c3",
+   "e5",
+   "b2"
+  ],
+  "p": [
+   "Your bishop on b2 looks at e5 and g7. He has the centre pawn on d5 and a solid wall on e6.",
+   "You may still choose: d4 for a normal queen's pawn game, or wait with d3.",
+   "Equal and flexible."
+  ]
+ },
+ "you": [
+  [
+   "Nc3",
+   "Press d5."
+  ],
+  [
+   "d4",
+   "Takes the centre and holds e5."
+  ],
+  [
+   "Be2 and O-O",
+   "Simple development."
+  ],
+  [
+   "cxd5",
+   "Opens the c-file when he has taken space there."
+  ],
+  [
+   "Ne5",
+   "With d4 behind it. The bishop on b2 then gets more diagonal later."
+  ],
+  [
+   "Rc1 and Qc2",
+   "The pieces belong near the c-file."
+  ]
+ ],
+ "them": [
+  [
+   "...c5",
+   "He wants an equal centre. Trade and attack the pawn that stays alone."
+  ],
+  [
+   "...dxc4",
+   "You take with the b-pawn and get more centre, with the b-file for the rook."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "The bishops face each other. Ne5 or cxd5 decides."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "Any time in the next moves.",
+   "Not when your own bishop on b2 then looks at a wall for long."
+  ],
+  [
+   "cxd5",
+   "After ...c5, to give him a weak pawn."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "Towards the king."
+  ],
+  [
+   "Knight on c3 or d2",
+   "c3 for d5, d2 when you plan e4."
+  ],
+  [
+   "Rook on c1",
+   "The file that opens."
+  ]
+ ],
+ "bad": [
+  "The bishop on b2 after d4",
+  "It is shut in. Free it with dxc5 or Ne5 at the right time."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "The guard of the dark squares near his king."
+  ],
+  [
+   "bad",
+   "Your bishop on b2 for a knight early",
+   "It is the reason for your first move."
+  ]
+ ],
+ "slips": [
+  [
+   "Moving around behind your pawns",
+   "Without d4 or d3 and e4 you have no plan."
+  ],
+  [
+   "Forgetting castling",
+   "The centre opens quickly after ...c5."
+  ]
+ ],
+ "end": "Even. Better is the side whose centre pawns do not stand alone."
+}

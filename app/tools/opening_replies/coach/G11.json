@@ -107,5 +107,61 @@
    "His bishop on c5 and the queen on f6 look at it."
   ]
  ],
- "end": "Lost in most cases. Attack or look for a third pawn."
+ "end": "Lost in most cases. Attack or look for a third pawn.",
+ "game": {
+  "t": "He does not believe the pawns",
+  "intro": "White gives a knight on e5 for the centre. Black forgets one knight on f6 and the game turns. (Here Black's knight was already on f6, as in most Halloween games.)",
+  "who": [
+   "Vogel, Johannes",
+   "Gypser, Andreas, Dr.",
+   "2024",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/rlp-blitz-championship-landau-2024--open/round-14/y9G2LLef/uT83GPrI",
+  "ev": "RLP Blitz Championship Landau 2024 | Open",
+  "m": "e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Ng6 e5 d5 exf6 c6 fxg7 Bxg7 Be3 Qb6 Na4 Qa5+ c3 Bf5 Nc5 Qc7 Bd3 Bxd3 Nxd3 O-O-O h4 Rhe8 h5 Rxe3+ fxe3 Qg3+ Kd2 Ne7 Qf3 Qg5 h6 Bf6 Raf1 Rd6 g4 Ng6 Rh5",
+  "stops": [
+   [
+    8,
+    "You gave a knight. What do you get for it?",
+    "d4. The pawn attacks the knight on e5. Your centre pawns now chase his pieces."
+   ],
+   [
+    10,
+    "Go on.",
+    "e5. The second knight is attacked. This is the whole idea of the gambit."
+   ],
+   [
+    12,
+    "He answered with ...d5 and left the knight.",
+    "exf6. Take it. The sacrifice is paid back and his king's side is broken."
+   ],
+   [
+    22,
+    "Your knight can go to a strong square.",
+    "Nc5. It attacks b7 and cannot be chased by a pawn with profit."
+   ],
+   [
+    28,
+    "His king went long. Where do you have more space?",
+    "h4. The pawn chases the knight on g6, the guard of his king's side."
+   ],
+   [
+    32,
+    "He gave a rook on e3 for an attack. Calm or afraid?",
+    "fxe3. Take it. After the check on g3 the king goes to d2 and is safe there."
+   ],
+   [
+    36,
+    "You are ahead. What does a good player offer?",
+    "Qf3. Trade queens or chase her. His attack needs her."
+   ],
+   [
+    44,
+    "His queen stands on g5.",
+    "Rh5. The rook attacks her, and the pawn on g4 guards it. She has almost no squares left."
+   ]
+  ],
+  "last": "The gambit is not correct, but each pawn move wins time. If he makes one slow move, you are better."
+ }
 }

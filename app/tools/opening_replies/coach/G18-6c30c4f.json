@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Budapest: he attacks the bishop on b4",
+  "line": "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bb4+ Nc3 Nc6 Bf4 Qe7",
+  "marks": [
+   "a5",
+   "e5",
+   "f6",
+   "c3",
+   "b4"
+  ],
+  "p": [
+   "His queen came to b3. He holds e5 with the bishop on f4 and asks your bishop.",
+   "Keep the bishop with ...Ba5 and take e5 back.",
+   "He has a small plus."
+  ]
+ },
+ "you": [
+  [
+   "...Ba5",
+   "Keeps the pin and looks at c3."
+  ],
+  [
+   "...Ngxe5",
+   "The pawn comes back."
+  ],
+  [
+   "...Bxc3+",
+   "When it breaks his pawns or wins time for ...f6."
+  ],
+  [
+   "...f6",
+   "A real gambit: lines against f2."
+  ],
+  [
+   "...a5-a4",
+   "Hit the queen on b3."
+  ],
+  [
+   "...d6 and ...O-O",
+   "The calm finish."
+  ]
+ ],
+ "them": [
+  [
+   "g3 and Bg2",
+   "He holds the long diagonal. Trade knights on e5."
+  ],
+  [
+   "a3",
+   "At b4. Know: ...Ba5 or ...Bxc3+."
+  ],
+  [
+   "O-O-O",
+   "His king goes there. ...d6, ...a6 and ...b5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "If e5 cannot be won back.",
+   "Not when your king stays in the centre without threats."
+  ],
+  [
+   "...b5",
+   "Against a king on c1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "At c4 and f3."
+  ],
+  [
+   "Bishop on a5 or b6",
+   "At c3, or later f2."
+  ],
+  [
+   "Rook on e8",
+   "Behind e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...d6 and ...b6 give it two roads."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on f4",
+   "e5 falls and the dark squares are yours."
+  ],
+  [
+   "bad",
+   "Your dark bishop for nothing",
+   "Get doubled pawns for it."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bxc3+ by habit",
+   "Then e5 is guarded by the queen."
+  ],
+  [
+   "Hanging on to b4",
+   "a3 wins time."
+  ]
+ ],
+ "end": "Good for you with his doubled c-pawns."
+}

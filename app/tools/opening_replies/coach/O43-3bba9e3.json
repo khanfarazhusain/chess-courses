@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "The pin and the blow on e4",
+  "line": "e4 b6 d4 Bb7 Nc3 e6 Nf3 Bb4 Bd3 Nf6 Qe2 d5",
+  "marks": [
+   "e4",
+   "d5",
+   "c3",
+   "b7",
+   "b4"
+  ],
+  "p": [
+   "You pinned the knight on c3 and hit e4 with three pieces. White has to decide now.",
+   "He has more centre, you have the lively pieces.",
+   "He is a bit better, but each of his moves must be exact."
+  ]
+ },
+ "you": [
+  [
+   "...Nxd5",
+   "After exd5. Then c3 is attacked twice."
+  ],
+  [
+   "...Qxd5",
+   "The safer way: keep the bishop open to g2 and play ...c5."
+  ],
+  [
+   "...Ne4",
+   "If he pushes e5: the knight hits c3."
+  ],
+  [
+   "...Bxc3+",
+   "Break his pawns when it wins time or e4."
+  ],
+  [
+   "...O-O and ...c5",
+   "The normal follow-up. Attack d4."
+  ]
+ ],
+ "them": [
+  [
+   "exd5 and O-O",
+   "He gives c3 for an attack. Take it only if your king gets to g8 in time."
+  ],
+  [
+   "e5",
+   "He closes your bishop on b7. ...Ne4 and ...c5 answer."
+  ],
+  [
+   "Bg5",
+   "A pin of his own. ...dxe4 clears things up."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After castling.",
+   "Not when your king is still on e8 and the e-file is open."
+  ],
+  [
+   "...dxe4",
+   "When it gives your bishop on b7 the diagonal."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Towards e4 and g2."
+  ],
+  [
+   "Knight on e4 or d5",
+   "In the middle."
+  ],
+  [
+   "Queen on d5 or e7",
+   "Not too early in the open."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "It must go soon. The pin costs time."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your bishop on b4 for the knight on c3",
+   "With his pawns broken."
+  ],
+  [
+   "bad",
+   "The bishop on b7",
+   "It carries your opening."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking a pawn on c3 and staying on e8",
+   "Count his open lines first."
+  ],
+  [
+   "...Bxd5",
+   "The bishop gets chased by c4 and his centre rolls."
+  ]
+ ],
+ "end": "Good for you if his pawns are on c2 and c3."
+}

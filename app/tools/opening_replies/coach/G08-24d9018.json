@@ -1,0 +1,114 @@
+{
+ "pos": {
+  "t": "Vienna: his knight went home",
+  "line": "e4 e5 Nc3 Nf6 f4 exf4 e5 Ng8 Nf3 d5 d4",
+  "marks": [
+   "f4",
+   "c1",
+   "d2",
+   "e5",
+   "b5"
+  ],
+  "p": [
+   "He took on f4 and had to bring the knight back to g8. You have a big centre and two moves more.",
+   "The pawn on f4 falls next.",
+   "You are clearly better."
+  ]
+ },
+ "you": [
+  [
+   "Bxf4",
+   "Take it back, now all pieces are free."
+  ],
+  [
+   "Qd2",
+   "Connects and prepares to castle long."
+  ],
+  [
+   "O-O-O",
+   "The fastest way for the rook to d1."
+  ],
+  [
+   "Bb5",
+   "A pin on c6."
+  ],
+  [
+   "h3",
+   "Ask the bishop on g4."
+  ],
+  [
+   "Nb5",
+   "At c7 when it is not guarded."
+  ]
+ ],
+ "them": [
+  [
+   "...g5",
+   "He holds f4. Then h4 at once, before his pawns are connected."
+  ],
+  [
+   "...Bg4",
+   "At f3 and d4. Be2 or Qd2 and go on."
+  ],
+  [
+   "...Nge7 and ...Ng6",
+   "He asks the bishop on f4. Bg5 or Bg3."
+  ],
+  [
+   "...f6",
+   "He breaks. exf6 and use the e-file."
+  ]
+ ],
+ "breaks": [
+  [
+   "e6",
+   "A pawn to spoil ...fxe6 and the bishop on c8.",
+   "Not when d4 and e5 are then weak."
+  ],
+  [
+   "g4",
+   "With the king on c1, to win space."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f4",
+   "Guards e5."
+  ],
+  [
+   "Rook on d1",
+   "Behind d4."
+  ],
+  [
+   "Knight on f3",
+   "d4, e5 and g5."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "It looks at a strong pawn on d5. Move it to e2 and f4 later."
+ ],
+ "trades": [
+  [
+   "good",
+   "His good bishop on g4",
+   "Light squares and d5."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "It holds the centre."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short with no plan",
+   "Long castling makes the attack natural."
+  ],
+  [
+   "Letting him castle in peace",
+   "Act while his knights are in each other's way."
+  ]
+ ],
+ "end": "Good for you: space and a strong e5."
+}

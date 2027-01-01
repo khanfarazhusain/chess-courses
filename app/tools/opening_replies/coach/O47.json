@@ -111,5 +111,56 @@
    "When your rook on a8 has no guard, axb5 wins something."
   ]
  ],
- "end": "Your queenside majority after ...cxd4 is not bigger, so the endgame is about equal. A knight on d5 and the c-file are your assets."
+ "end": "Your queenside majority after ...cxd4 is not bigger, so the endgame is about equal. A knight on d5 and the c-file are your assets.",
+ "game": {
+  "t": "Two knights near the king",
+  "intro": "White opens the centre for himself and forgets who uses it. Black's bishops on b7 and d6 see the king, then the knights jump.",
+  "who": [
+   "BilalovRuslan",
+   "Sharifullin-Rinat",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/7kGS2cOF",
+  "ev": "Lichess, Rated Blitz tournament",
+  "m": "d4 e6 Nf3 a6 e4 b5 Bd3 c5 c3 Bb7 O-O Nf6 Qe2 Qc7 e5 Nd5 a3 h5 c4 bxc4 Bxc4 cxd4 Nxd4 d6 Nf3 Nd7 exd6 Bxd6 Nbd2 N7f6 Ba2 Nf4 Qe3 Ng4 Qd4 Ne2+",
+  "stops": [
+   [
+    15,
+    "His pawn chases your knight. Where to?",
+    "...Nd5. Into the centre. No white pawn can chase it without opening the b-file for you."
+   ],
+   [
+    19,
+    "He attacks b5 and d5 with c4.",
+    "...bxc4. Take. His bishop comes to c4 and your bishop on b7 stays free."
+   ],
+   [
+    21,
+    "His centre is loose. Open it.",
+    "...cxd4. His queen's side is not developed. Open lines help the side with more pieces out."
+   ],
+   [
+    27,
+    "He took on d6. Queen or bishop?",
+    "...Bxd6. The bishop looks at h2, and together with the queen on c7 this is a threat already."
+   ],
+   [
+    31,
+    "Every piece looks at his king. Which one jumps first?",
+    "...Nf4. It attacks the queen on e2 and the pawn on g2."
+   ],
+   [
+    33,
+    "She went to e3. Keep her busy.",
+    "...Ng4. Again the queen is attacked, and h2 and f2 too."
+   ],
+   [
+    35,
+    "Look for a fork.",
+    "...Ne2+. King on g1 and queen on d4. White gave up."
+   ]
+  ],
+  "last": "The St George looks strange, but the two long diagonals from b7 and d6 are real. Keep the h-pawn and the knights ready."
+ }
 }

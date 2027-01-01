@@ -1,0 +1,114 @@
+{
+ "pos": {
+  "t": "Morra declined: queens are off",
+  "line": "e4 c5 d4 cxd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3 Bg4 Nc3 Bxf3 gxf3 Qxd4 Qxd4 Nxd4 Nb5",
+  "marks": [
+   "d4",
+   "e3",
+   "a7",
+   "c1",
+   "b5"
+  ],
+  "p": [
+   "He broke your f-pawns and took d4, but your knight on b5 hits d4, c7 and a7.",
+   "You win the pawn back and have two bishops and open files.",
+   "You are a little better."
+  ]
+ },
+ "you": [
+  [
+   "Nxd4",
+   "After ...O-O-O. Take the knight."
+  ],
+  [
+   "Be3",
+   "Hits the rook and a7 at once."
+  ],
+  [
+   "Bxa7 or Bb5",
+   "Take the pawn or keep the pressure."
+  ],
+  [
+   "Rc1+",
+   "The open file to his king."
+  ],
+  [
+   "f4",
+   "Uses the doubled pawn to take e5."
+  ],
+  [
+   "Ke2",
+   "Without queens the king is fine in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "...Rd6",
+   "The rook is attacked and must stay near."
+  ],
+  [
+   "...a6 and ...e5",
+   "He builds. f4 breaks it."
+  ],
+  [
+   "...Nc2+",
+   "The fork. Kd1, not Ke2: you then hit c7, and his knight does not come out of the corner."
+  ],
+  [
+   "...Nf6 and ...Nd5",
+   "At e3. Keep the bishop safe."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4",
+   "Against ...e5.",
+   "Not when it opens lines for his rook to e2."
+  ],
+  [
+   "b4",
+   "With a rook on c1, the pawns run."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e3",
+   "At a7."
+  ],
+  [
+   "Rook on c1",
+   "With check."
+  ],
+  [
+   "Bishop on b5 or h3",
+   "Light squares around his king."
+  ]
+ ],
+ "bad": [
+  "The pawns on f2 and f3",
+  "Ugly, but they cover e4 and g4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Rooks when you have won a7",
+   "Your a- and b-pawns run."
+  ],
+  [
+   "bad",
+   "A bishop for his knight",
+   "The pair is your plus."
+  ]
+ ],
+ "slips": [
+  [
+   "Nc7+ ideas that lose the knight",
+   "Look at the d-file and ...O-O-O."
+  ],
+  [
+   "Checks that help him",
+   "Bh3+ only makes ...e6."
+  ]
+ ],
+ "end": "Good for you: two bishops and a far passed pawn."
+}

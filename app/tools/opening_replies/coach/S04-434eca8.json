@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Stonewall against ...g6",
+  "line": "d4 d5 e3 Nf6 Bd3 g6 c3 Bg7 f4 O-O Nf3 c5",
+  "marks": [
+   "e5",
+   "d4",
+   "c5",
+   "h7",
+   "f4"
+  ],
+  "p": [
+   "With ...g6 he closed the diagonal to h7. The quick mate is not there.",
+   "You still have e5. Now you need a second plan: the c- and b-file or h4.",
+   "He is a little better."
+  ]
+ },
+ "you": [
+  [
+   "O-O",
+   "First the king."
+  ],
+  [
+   "Nbd2",
+   "Covers e4."
+  ],
+  [
+   "Ne5",
+   "The post."
+  ],
+  [
+   "Qe2 and dxc5",
+   "Take on c5 and play for e4."
+  ],
+  [
+   "b3 and Bb2",
+   "Against the long diagonal of his bishop."
+  ],
+  [
+   "h4",
+   "If he has moved his knight from f6, break g6."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne4",
+   "The strong answer. Trade with Nbd2."
+  ],
+  [
+   "...Bf5",
+   "He wants to trade the bishop on d3. Without it e4 is his."
+  ],
+  [
+   "...Qc7 and ...Nc6",
+   "Pressure at e5. Support with Nd2-f3."
+  ]
+ ],
+ "breaks": [
+  [
+   "dxc5",
+   "When he must lose time to take back.",
+   "Not when e5 is then his."
+  ],
+  [
+   "e4",
+   "Rare, but strong if the pieces hold it."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "It shuts the bishop on g7."
+  ],
+  [
+   "Knight on d2",
+   "Against ...Ne4."
+  ],
+  [
+   "Queen on e2",
+   "For e4 and h5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Use b3 and Bb2."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7",
+   "Then h4-h5 is an attack."
+  ],
+  [
+   "bad",
+   "Your bishop on d3 for the one on f5",
+   "Ask for a file or a pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for h7 by habit",
+   "The pawn on g6 stops it."
+  ],
+  [
+   "Leaving e4 to him",
+   "A knight there wins games."
+  ]
+ ],
+ "end": "Slightly his. Keep the knight on e5 and play on the c-file."
+}

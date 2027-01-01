@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Vienna declined: open f-file, quiet play",
+  "line": "e4 e5 Nc3 Nf6 f4 d6 Nf3 Nc6 Bb5 Bd7 d3 exf4 Bxf4 Be7 O-O O-O Qd2 a6",
+  "marks": [
+   "c6",
+   "e1",
+   "d5",
+   "f3",
+   "h3"
+  ],
+  "p": [
+   "He kept a solid wall. You have the half-open f-file and easy development.",
+   "Your bishop on b5 is asked by ...a6.",
+   "You are slightly better."
+  ]
+ },
+ "you": [
+  [
+   "Bxc6",
+   "Simple: after that d5 and e5 are easier for you."
+  ],
+  [
+   "Ba4 or Bc4",
+   "If you want to keep the bishop."
+  ],
+  [
+   "Rae1",
+   "All pieces are in play."
+  ],
+  [
+   "h3",
+   "Takes g4 from his pieces."
+  ],
+  [
+   "Nd5",
+   "At e7 and c7."
+  ],
+  [
+   "Ng5",
+   "At f7 and h7, with the rook behind."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne5",
+   "Trade on e5 when his d-pawn then blocks his bishop."
+  ],
+  [
+   "...b5",
+   "The bishop goes to b3. Then a4."
+  ],
+  [
+   "...Be6",
+   "Nd4 or Ng5 hits it."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When the rooks stand on e1 and f1.",
+   "Not now: ...axb5 comes first."
+  ],
+  [
+   "d4",
+   "To take the full centre."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rooks on e1 and f1",
+   "Both pressing."
+  ],
+  [
+   "Queen on d2 or e1-g3",
+   "Towards the king."
+  ],
+  [
+   "Bishop on f4 or g5",
+   "At d6, or at f6."
+  ]
+ ],
+ "bad": [
+  "The bishop on b5",
+  "It has little to do there. Trade it or use b3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "h7 and d5."
+  ],
+  [
+   "bad",
+   "Knights that can come to d5",
+   "They are your attack."
+  ]
+ ],
+ "slips": [
+  [
+   "e5 with the bishop on b5 hanging",
+   "You lose a piece."
+  ],
+  [
+   "Waiting",
+   "A small plus runs away."
+  ]
+ ],
+ "end": "Even to a little good for you because of the f-file."
+}

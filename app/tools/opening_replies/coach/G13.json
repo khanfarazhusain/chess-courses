@@ -116,5 +116,61 @@
    "Look at the position first, not at the recipe."
   ]
  ],
- "end": "Worse for you with a pawn less. Keep queens on."
+ "end": "Worse for you with a pawn less. Keep queens on.",
+ "game": {
+  "t": "Mate in nineteen moves",
+  "intro": "Queen to h4, bishop to g5, and everything happens on h7 and f6. The Blackmar-Diemer as it should be.",
+  "who": [
+   "babel56",
+   "Dataxyz",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/zCu6r1gy",
+  "ev": "Lichess, Rated Blitz game 180+0",
+  "m": "d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 Be7 O-O O-O Qe1 c6 Qh4 g6 Bg5 Nd5 Nxd5 Bxg5 Nxg5 h5 Nf6+ Qxf6 Rxf6 Kg7 Raf1 Nd7 Rxf7+ Rxf7 Rxf7+ Kh6 Nxe6 Nb6 Qg5#",
+  "stops": [
+   [
+    12,
+    "You gave a pawn. First attack or first castle?",
+    "O-O. The rook lands on the open f-file. That is the best square it can have."
+   ],
+   [
+    16,
+    "Your queen is on e1. Where is she going?",
+    "Qh4. She attacks h7 together with the bishop on d3."
+   ],
+   [
+    18,
+    "He played ...g6. Which squares are weak now?",
+    "Bg5. The dark ones. f6 is attacked by the bishop and by the rook."
+   ],
+   [
+    20,
+    "His knight moved to d5.",
+    "Nxd5. Take it. After ...Bxg5 your second knight takes back with a threat on h7."
+   ],
+   [
+    24,
+    "Look at the squares f6 and g7.",
+    "Nf6+. Check. If the queen takes, the rook on the f-file takes her."
+   ],
+   [
+    26,
+    "He took.",
+    "Rxf6. Queen for a knight. And your attack goes on."
+   ],
+   [
+    32,
+    "Bring the king out.",
+    "Rxf7+. The knight on g5 guards the rook. The king has one square."
+   ],
+   [
+    36,
+    "Finish it.",
+    "Qg5#. Mate. Queen, knight and rook took all the squares."
+   ]
+  ],
+  "last": "Remember the order: castle, Qe1-h4, Bg5, and the f-file does the rest."
+ }
 }

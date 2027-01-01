@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The pin against the centre",
+  "line": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5 cxd5 exd5 Bg5 h6 Bh4 c5",
+  "marks": [
+   "c3",
+   "d4",
+   "c5",
+   "h4",
+   "e4"
+  ],
+  "p": [
+   "White pinned your knight, you pinned his. With ...c5 you attack d4 before his king has castled.",
+   "His queen guards c3 and e4. His king's side is not developed: that is your time.",
+   "The engine calls it almost equal."
+  ]
+ },
+ "you": [
+  [
+   "...g5 after dxc5",
+   "Break the pin and jump with the knight to e4."
+  ],
+  [
+   "...Ne4",
+   "Attacks c3, g3 and c5."
+  ],
+  [
+   "...Qa5",
+   "A third attacker on c3."
+  ],
+  [
+   "...Nc6",
+   "Against d4 when he plays e3."
+  ],
+  [
+   "...O-O",
+   "When the centre is clear."
+  ]
+ ],
+ "them": [
+  [
+   "e3 and Bd3",
+   "He develops. Take on d4 or keep the tension with ...Nc6."
+  ],
+  [
+   "Nf3",
+   "d4 is guarded. ...g5 and ...Ne4 again."
+  ],
+  [
+   "Bxf6",
+   "He gives the bishop. Take with the queen: she looks at d4 and f2."
+  ]
+ ],
+ "breaks": [
+  [
+   "...cxd4",
+   "When he takes with the e-pawn or loses time with the queen.",
+   "Not when Qxd4 or exd4 opens e5 for him."
+  ],
+  [
+   "...g5",
+   "With the knight ready for e4.",
+   "Not when h4 opens your king and you have no threat."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "The key."
+  ],
+  [
+   "Queen on a5",
+   "Against c3."
+  ],
+  [
+   "Bishop on f5",
+   "Behind the knight, against his queen."
+  ]
+ ],
+ "bad": [
+  "The king",
+  "After ...g5 it is not safe on g8. Castle long or trade queens."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on b4 for the knight on c3",
+   "Right after ...Ne4, when c5 or c3 falls."
+  ],
+  [
+   "bad",
+   "The knight on e4 without a gain",
+   "All your threats came from it."
+  ]
+ ],
+ "slips": [
+  [
+   "...O-O at once with no follow-up",
+   "e3 and he is a bit better for free."
+  ],
+  [
+   "Fear of ...g5",
+   "Here it is the normal move."
+  ]
+ ],
+ "end": "Good if you have c-file and the knight on e4. d5 is isolated, so keep active pieces."
+}

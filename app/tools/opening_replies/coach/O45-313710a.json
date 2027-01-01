@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Catalan against the Tango",
+  "line": "d4 Nf6 c4 Nc6 Nf3 e6 g3 d5 Bg2 dxc4 O-O Rb8",
+  "marks": [
+   "c4",
+   "b5",
+   "a6",
+   "e5",
+   "b4"
+  ],
+  "p": [
+   "You took c4 and the rook on b8 helps ...b5. White has the centre and the long diagonal.",
+   "Hold the pawn for some moves or give it back for free pieces.",
+   "He has easy play for the pawn. It is about equal."
+  ]
+ },
+ "you": [
+  [
+   "...b5",
+   "The reason for ...Rb8."
+  ],
+  [
+   "...a6",
+   "Help b5 first."
+  ],
+  [
+   "...Bb4",
+   "Stops e4 for one more move and trades the knight on c3."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "Get the king out of the centre."
+  ],
+  [
+   "...Nb4",
+   "After d5 or a4 the square is good."
+  ],
+  [
+   "...exd5 and ...Bf5",
+   "When he opens the centre, develop with a gain."
+  ]
+ ],
+ "them": [
+  [
+   "Nc3 and e4",
+   "The big centre. ...Be7 and then hit it with ...b5 or ...Nb4."
+  ],
+  [
+   "Qa4",
+   "He wants c4. ...Bd7 or ...Bb4 and give it back."
+  ],
+  [
+   "Ne5",
+   "He opens the bishop on g2 to c6. Trade on e5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "Now or after ...a6.",
+   "Not when a4 breaks it at once with your rook loose."
+  ],
+  [
+   "...e5",
+   "When he is slow, your whole game gets free."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on b8",
+   "Out of the long diagonal and behind b5."
+  ],
+  [
+   "Bishop on b4 or e7",
+   "b4 against c3, e7 for castling."
+  ],
+  [
+   "Knight on d5 or b4",
+   "The strong squares."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b5 and ...Bb7, or d7."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g2",
+   "Your queen's side breathes."
+  ],
+  [
+   "bad",
+   "Your knights for his when you have no space",
+   "Only the one on e5."
+  ]
+ ],
+ "slips": [
+  [
+   "...Bd6",
+   "e4 and e5 is then a fork."
+  ],
+  [
+   "Holding c4 at the cost of castling",
+   "The pawn is not worth your king."
+  ]
+ ],
+ "end": "Good for you if the c4 pawn lives: three pawns against two on that side."
+}

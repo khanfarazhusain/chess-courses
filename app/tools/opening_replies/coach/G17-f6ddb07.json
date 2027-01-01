@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Benko half accepted",
+  "line": "d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6 b6 d6 Nc3 Nbd7 e4 Bg7 a4",
+  "marks": [
+   "a5",
+   "b6",
+   "d7",
+   "g7",
+   "e6"
+  ],
+  "p": [
+   "He gave the pawn back on b6 to keep your a-file closed. Then he wants a5.",
+   "You get the pawn back and a normal Benoni game.",
+   "He has a little more space."
+  ]
+ },
+ "you": [
+  [
+   "...a5",
+   "Stops a5 and wins time. The pawn on b6 does not run away."
+  ],
+  [
+   "...Nxb6",
+   "Take the pawn."
+  ],
+  [
+   "...O-O",
+   "After the b6 question."
+  ],
+  [
+   "...Bd7 and ...Na8-c7",
+   "To b5."
+  ],
+  [
+   "...Bb7 and ...e6",
+   "Attack d5."
+  ],
+  [
+   "...Ba6",
+   "Trade the bishop that guards b5."
+  ]
+ ],
+ "them": [
+  [
+   "Bb5",
+   "He sits on b5. ...Nxb6 and ...Bd7 trade it."
+  ],
+  [
+   "Nd2 and Nc4",
+   "At b6, d6 and a5. Trade that knight."
+  ],
+  [
+   "a5",
+   "If you let it, b6 is a strong pawn."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e6",
+   "After castling.",
+   "Not when d6 gets too weak."
+  ],
+  [
+   "...c4",
+   "To get c5 for the knight."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on b6 or d7",
+   "At d5 and c4."
+  ],
+  [
+   "Bishop on g7",
+   "The long line."
+  ],
+  [
+   "Rook on b8",
+   "The open file against b2 and b4."
+  ]
+ ],
+ "bad": [
+  "The pawn on a5 or a6",
+  "A bit weak. Your b-file pays for it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on b5",
+   "d7 and c6 are free."
+  ],
+  [
+   "bad",
+   "The g7 bishop",
+   "As always."
+  ]
+ ],
+ "slips": [
+  [
+   "...O-O at once",
+   "a5 and b6 becomes his jewel."
+  ],
+  [
+   "Passive waiting",
+   "The centre with e5 rolls."
+  ]
+ ],
+ "end": "Even. b2 against your a-pawn."
+}

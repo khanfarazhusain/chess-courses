@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "Sokolsky: he waits, you take space",
+  "line": "b4 Nf6 Bb2 e6 a3 Be7 e3 O-O Nf3",
+  "marks": [
+   "b4",
+   "b5",
+   "c4",
+   "e2",
+   "d3"
+  ],
+  "p": [
+   "You have the pawns on a3 and b4 and a good bishop on b2. He has castled and not shown his centre.",
+   "His usual plan is ...b6, ...Bb7 and ...c5.",
+   "Close to equal. You have space, he has easy moves."
+  ]
+ },
+ "you": [
+  [
+   "Be2 and O-O",
+   "Finish the king's side first."
+  ],
+  [
+   "c4",
+   "Two pawns next to each other make space."
+  ],
+  [
+   "b5",
+   "After ...c5, go past. Then a4 holds the pawn."
+  ],
+  [
+   "d3 and Nbd2",
+   "The small centre. The bishop on b2 stays open."
+  ],
+  [
+   "Ne5",
+   "When ...d6 is not possible."
+  ]
+ ],
+ "them": [
+  [
+   "...a5",
+   "He asks b4. Push b5 and keep the knight from c6."
+  ],
+  [
+   "...c5",
+   "He attacks from the front. b5 is again the clean answer."
+  ],
+  [
+   "...d5",
+   "Then c4 hits it at once."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "After castling.",
+   "Not when it loses b4."
+  ],
+  [
+   "d4",
+   "When you want e5 and his c-pawn is gone."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "Not blocked as long as the d-pawn stays on d3."
+  ],
+  [
+   "Knight on d2",
+   "To b3 or c4."
+  ],
+  [
+   "Rook on a1",
+   "After a4 and axb5 the file is open."
+  ]
+ ],
+ "bad": [
+  "The bishop on e2",
+  "Modest, but it frees the king."
+ ],
+ "trades": [
+  [
+   "good",
+   "Rooks on the a-file",
+   "If b5 stays strong."
+  ],
+  [
+   "bad",
+   "The bishop on b2",
+   "The main piece."
+  ]
+ ],
+ "slips": [
+  [
+   "Trading pawns on c5 with no need",
+   "Your space is gone."
+  ],
+  [
+   "Leaving b5 without a4",
+   "The pawn falls."
+  ]
+ ],
+ "end": "Even with a small space plus for you."
+}

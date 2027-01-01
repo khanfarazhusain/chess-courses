@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Two pawns against your time",
+  "line": "d4 d5 c4 Bf5 Qb3 e5 Qxb7 Nd7 Nc3 exd4 Nxd5 Bd6",
+  "marks": [
+   "d4",
+   "b2",
+   "c7",
+   "f6",
+   "b8"
+  ],
+  "p": [
+   "White took b7 and d5 with the queen and a knight. You have open lines and every move of yours comes with a threat.",
+   "His king is on e1 and nothing on that side is developed.",
+   "The engine calls it level. Practically it is good for you."
+  ]
+ },
+ "you": [
+  [
+   "...Ngf6",
+   "Trade the knight on d5, his only active piece."
+  ],
+  [
+   "...Rb8",
+   "Hit the queen. Look at a7 first."
+  ],
+  [
+   "...O-O",
+   "One move and all rooks play."
+  ],
+  [
+   "...Nc5",
+   "Later, against d3 and e4, when your queen is not loose."
+  ],
+  [
+   "...Qe7",
+   "Only after the knight on d5 is gone: on the line to his king."
+  ],
+  [
+   "...c6",
+   "Chases the knight, after ...Rb8 has moved the queen."
+  ]
+ ],
+ "them": [
+  [
+   "Nf3",
+   "He wants d4 and castling. Do not save d4, save time."
+  ],
+  [
+   "Qc6",
+   "He holds on. ...Nxd5 and ...Bb4+ or ...Rb6."
+  ],
+  [
+   "g3 and Bg2",
+   "The natural home. Strike before this."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "When he must take with the e-pawn and his king is open.",
+   "Not when it just falls."
+  ],
+  [
+   "...c6",
+   "After ...Rb8."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on b8",
+   "Against b2 and the queen."
+  ],
+  [
+   "Bishop on d6",
+   "Checks on b4 and looks at h2."
+  ],
+  [
+   "Knight on c5 or f6",
+   "Both with threats."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Use it as a spear. You need not keep it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d5",
+   "Then c7 is safe."
+  ],
+  [
+   "bad",
+   "Queens",
+   "You are a pawn down. Your plus is time."
+  ]
+ ],
+ "slips": [
+  [
+   "...c5 to hold d4",
+   "Qc6 and your pieces hang."
+  ],
+  [
+   "Chasing the queen with no goal",
+   "She goes home and he is up a pawn."
+  ]
+ ],
+ "end": "Not your wish: a pawn down. Decide the game before."
+}

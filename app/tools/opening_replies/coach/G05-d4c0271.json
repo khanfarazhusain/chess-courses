@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Göring accepted, he castled already",
+  "line": "e4 e5 Nf3 Nc6 d4 exd4 c3 dxc3 Nxc3 Nf6 Bc4 Bb4 O-O O-O",
+  "marks": [
+   "e5",
+   "d5",
+   "f6",
+   "g7",
+   "b3"
+  ],
+  "p": [
+   "He has an extra pawn and his king is safe. You need energy now.",
+   "The push e5 forces things. The jump Nd5 is the quiet alternative.",
+   "He is a little better. Your pieces are freer."
+  ]
+ },
+ "you": [
+  [
+   "e5",
+   "Attacks the knight. After ...Bxc3 bxc3 ...d5 comes exf6 with a mess on g7."
+  ],
+  [
+   "Nd5",
+   "At b4 and f6."
+  ],
+  [
+   "Bg5",
+   "A pin on f6."
+  ],
+  [
+   "Qb3 or Qc2",
+   "At b4, f7 and h7."
+  ],
+  [
+   "Rd1",
+   "On the open file."
+  ],
+  [
+   "bxc3",
+   "After the trade you get a centre and the a3 diagonal."
+  ]
+ ],
+ "them": [
+  [
+   "...Bxc3",
+   "bxc3 and then Ba3."
+  ],
+  [
+   "...d6",
+   "He builds a wall. Ng5 or Bg5."
+  ],
+  [
+   "...d5",
+   "His freeing move. exf6 or Bb5: do not go back."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "Now or after Bg5.",
+   "Not when ...Ng4 or ...d5 wins the pawn."
+  ],
+  [
+   "f4",
+   "After the knight leaves f3."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c4 or b3",
+   "At f7."
+  ],
+  [
+   "Knight on d5",
+   "If he does not trade it."
+  ],
+  [
+   "Rook on e1",
+   "Behind e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "g5 or a3. Use it soon."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "The king's guard."
+  ],
+  [
+   "bad",
+   "Queens early",
+   "You are a pawn down."
+  ]
+ ],
+ "slips": [
+  [
+   "Bd3 and slow play",
+   "He finishes and is just a pawn up."
+  ],
+  [
+   "Forgetting ...Nxe4",
+   "After Nxe4 d5 he wins back the piece."
+  ]
+ ],
+ "end": "His pawn more. You need active rooks to hold it."
+}

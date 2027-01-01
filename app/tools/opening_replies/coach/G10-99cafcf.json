@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Bishop's Gambit: his queen takes with check",
+  "line": "e4 e5 f4 exf4 Bc4 Qe7 Nf3 d6 d4",
+  "marks": [
+   "f2",
+   "e1",
+   "f5",
+   "d3",
+   "d5"
+  ],
+  "p": [
+   "The queen took on e4 with check and now you chase her with every move.",
+   "Your king goes to f2. It looks strange, but the rook comes to e1 with check.",
+   "Equal for a pawn or two."
+  ]
+ },
+ "you": [
+  [
+   "Kf2",
+   "The rook on h1 gets the e-file."
+  ],
+  [
+   "Re1+",
+   "With time."
+  ],
+  [
+   "Bd3",
+   "Hits the queen on f5."
+  ],
+  [
+   "Be2",
+   "The quiet way, then O-O."
+  ],
+  [
+   "Bxf4",
+   "The pawn."
+  ],
+  [
+   "d5 and c4",
+   "Take c6 and e6 from his pieces."
+  ]
+ ],
+ "them": [
+  [
+   "...Be7 and ...Nf6",
+   "He wants to castle. Keep chasing the queen."
+  ],
+  [
+   "...g5",
+   "He holds f4. Then h4 opens the king's side."
+  ],
+  [
+   "...d5",
+   "He gives a pawn for time. Bxd5."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When his knight wants c6.",
+   "Not when it opens a line to f2."
+  ],
+  [
+   "c4",
+   "Space, when the bishop left c4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "The file to his king."
+  ],
+  [
+   "Bishop on d3",
+   "At the queen."
+  ],
+  [
+   "Knight on c3",
+   "Then d5 or b5."
+  ]
+ ],
+ "bad": [
+  "The king on f2",
+  "Safe as long as his queen has no checks on b6 or c5. See d4."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "The king has no shelter."
+  ],
+  [
+   "bad",
+   "Queens by Qe2",
+   "The attack is gone and he has the pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Kf1",
+   "Your rook on h1 stays asleep."
+  ],
+  [
+   "Forgetting f4",
+   "Take the pawn when nothing better is there."
+  ]
+ ],
+ "end": "A pawn down. Chase first."
+}

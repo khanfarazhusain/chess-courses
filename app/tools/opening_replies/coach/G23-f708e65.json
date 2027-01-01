@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Englund: queens off, a pawn down",
+  "line": "d4 e5 dxe5 Nc6 Nf3 Qe7 Bg5 Qc5 Be3 Qa5+ Qd2 Nge7 Qxa5 Nxa5",
+  "marks": [
+   "c4",
+   "b7",
+   "b5",
+   "c6",
+   "e5"
+  ],
+  "p": [
+   "He found the good answers and traded queens. He keeps the pawn on e5.",
+   "Honest word: you are a pawn down with some play on the queen's side.",
+   "Play for e5, one piece after the other."
+  ]
+ },
+ "you": [
+  [
+   "...Nc4",
+   "At e3 and b2."
+  ],
+  [
+   "...Nec6 or ...Ng6",
+   "At e5."
+  ],
+  [
+   "...b5 and ...Bb7",
+   "The long diagonal. ...a6 first."
+  ],
+  [
+   "...d6",
+   "Trade e5 and open your pieces."
+  ],
+  [
+   "...h6",
+   "Takes g5."
+  ],
+  [
+   "...Nxe3",
+   "Break his pawns."
+  ]
+ ],
+ "them": [
+  [
+   "O-O-O",
+   "The rook on d1. ...d6 gets harder, play ...b5."
+  ],
+  [
+   "h4 and h5",
+   "Space. Do not let your knight get stuck."
+  ],
+  [
+   "Nc3 and Nd5",
+   "At c7. ...Nxd5 or ...a6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d6",
+   "When it opens the bishop on c8.",
+   "Not when his rook on d1 wins d6."
+  ],
+  [
+   "...f6",
+   "Trade e5 and use the e-file."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "At e3, b2 and e5."
+  ],
+  [
+   "Bishop on b7",
+   "The diagonal."
+  ],
+  [
+   "Knight on c6 or g6",
+   "At e5."
+  ]
+ ],
+ "bad": [
+  "The knight on a5",
+  "On the edge. c4 or c6, soon."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e3",
+   "Dark squares and e5."
+  ],
+  [
+   "bad",
+   "All pieces",
+   "The pawn wins then."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting",
+   "He develops and the pawn stays."
+  ],
+  [
+   "Pushing everything",
+   "Weak squares on c5 and d4 help him."
+  ]
+ ],
+ "end": "His pawn more. Double rooks on the e-file and press."
+}

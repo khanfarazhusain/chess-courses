@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "KIA against a mirror king's side",
+  "line": "Nf3 d5 g3 Nf6 Bg2 g6 O-O Bg7 d3 O-O Nbd2 c5 e4 Nc6",
+  "marks": [
+   "e4",
+   "c4",
+   "c3",
+   "a4",
+   "d5"
+  ],
+  "p": [
+   "He took the centre with ...d5 and ...c5. Your e-pawn asks the question.",
+   "You want to hold his centre and then press it from the side.",
+   "Nearly equal. Patience is needed."
+  ]
+ },
+ "you": [
+  [
+   "exd5",
+   "Opens the e-file and the bishop on g2."
+  ],
+  [
+   "Re1",
+   "On the file at once."
+  ],
+  [
+   "Nc4",
+   "After the trade on d5: the best square of the knight, at e5, e3 and a5."
+  ],
+  [
+   "c3",
+   "Takes d4."
+  ],
+  [
+   "a4",
+   "Keeps the knight on c4 safe from ...b5."
+  ],
+  [
+   "h4",
+   "Later, space at his king."
+  ]
+ ],
+ "them": [
+  [
+   "...dxe4",
+   "After dxe4 the pawns are equal and e5 or Nc4 gives you a plan."
+  ],
+  [
+   "...d4",
+   "He closes. Then a4, Nc4 and f4."
+  ],
+  [
+   "...e5",
+   "He builds a full centre. Press it with Re1 and c3."
+  ]
+ ],
+ "breaks": [
+  [
+   "exd5",
+   "Before he has overprotected it.",
+   "Not when he takes back with a piece that then stands perfect."
+  ],
+  [
+   "f4",
+   "After ...d4 and a move of the knight on f3."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "Against e5 and d6."
+  ],
+  [
+   "Rook on e1",
+   "On the open or half-open file."
+  ],
+  [
+   "Bishop on g2",
+   "Towards d5 and b7."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It waits for Nc4, then f4 or g5."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7",
+   "Dark squares near his king."
+  ],
+  [
+   "bad",
+   "The knight on c4",
+   "It is your best piece."
+  ]
+ ],
+ "slips": [
+  [
+   "e5 without support",
+   "It falls. Here he has a bishop on g7."
+  ],
+  [
+   "Moving only on the king's side",
+   "He breaks through with ...c4 and ...b5."
+  ]
+ ],
+ "end": "Even. Good knight on c4 against his bishop on g7."
+}

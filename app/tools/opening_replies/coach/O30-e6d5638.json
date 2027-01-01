@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The Grünfeld centre under fire",
+  "line": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 O-O Be2 c5 O-O Bg4",
+  "marks": [
+   "d4",
+   "c5",
+   "g4",
+   "g7",
+   "e4"
+  ],
+  "p": [
+   "White has e4, d4 and c3. Everything you have looks at d4: bishop g7, pawn c5 and soon the knight on c6.",
+   "Your last move ...Bg4 attacks the knight that guards d4.",
+   "He has a good centre and a small plus. If d4 falls or is fixed you are fine."
+  ]
+ },
+ "you": [
+  [
+   "...cxd4",
+   "Trade when Be3 is played, then d4 needs guards."
+  ],
+  [
+   "...Nc6",
+   "The fourth attacker."
+  ],
+  [
+   "...Qa5",
+   "Hits c3."
+  ],
+  [
+   "...Bxf3",
+   "When it wins d4 or breaks his king's side."
+  ],
+  [
+   "...Rfd8",
+   "Behind everything against d4."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He pushes. ...Ne5 or ...Na5, and your bishop sees a1."
+  ],
+  [
+   "Rb1",
+   "He hits b7. ...Qa5 or ...b6, and a2 may hang."
+  ],
+  [
+   "h3",
+   "Take the knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e6",
+   "After d5, to break it.",
+   "Not when d6 becomes a strong passed pawn."
+  ],
+  [
+   "...b6",
+   "To hold c5.",
+   "Not when the long light diagonal hurts you."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c6 or a5",
+   "Against d4 or c4."
+  ],
+  [
+   "Rook on d8 or c8",
+   "Open files."
+  ],
+  [
+   "Queen on a5",
+   "Against c3 and a2."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8, now g4",
+  "It solved its problem. Trade it for f3."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on g4 for the knight on f3",
+   "d4 has one guard less."
+  ],
+  [
+   "bad",
+   "The bishop on g7 for a rook without counting",
+   "Your king's dark squares stay open."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting",
+   "A centre that is not attacked wins games."
+  ],
+  [
+   "Taking a2 too early",
+   "The queen may get locked out."
+  ]
+ ],
+ "end": "Good: two pawns against one on the queen's side. Trade pieces and run with them."
+}

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Cochrane: he blocks with ...Be6",
+  "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4 Qe7 Nc3 c5 Bc4",
+  "marks": [
+   "d5",
+   "f4",
+   "e5",
+   "f7",
+   "e1"
+  ],
+  "p": [
+   "Two pawns for the knight, and his king on f7. You have a wall of pawns that can move.",
+   "The push d5 wins time on the bishop.",
+   "About level: that is good for a sacrifice."
+  ]
+ },
+ "you": [
+  [
+   "d5",
+   "The bishop on e6 must go."
+  ],
+  [
+   "O-O",
+   "Rook to f1 or e1."
+  ],
+  [
+   "f4",
+   "The third pawn."
+  ],
+  [
+   "Re1",
+   "Behind e5."
+  ],
+  [
+   "e5",
+   "When the knight on f6 has no square."
+  ],
+  [
+   "Be2 or Bf1",
+   "Keep the bishop when ...b5 comes."
+  ]
+ ],
+ "them": [
+  [
+   "...cxd4",
+   "Qxd4 or d5 first. Do not lose the centre for nothing."
+  ],
+  [
+   "...Bg4",
+   "f3 and it loses another move."
+  ],
+  [
+   "...b5",
+   "At c4. Be2 or Bf1 and then a4."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "With f4 and Re1.",
+   "Not when his pieces get d5."
+  ],
+  [
+   "f5",
+   "To cramp him and take e6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Pawns on d5, e4 and f4",
+   "Your extra piece."
+  ],
+  [
+   "Rook on e1 or f1",
+   "Behind them."
+  ],
+  [
+   "Queen on e2 or d3",
+   "Supports e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4 after d5",
+  "It looks at your own pawn. Use e2."
+ ],
+ "trades": [
+  [
+   "good",
+   "His pieces that block e5",
+   "Then the pawns go."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The king is then safe."
+  ]
+ ],
+ "slips": [
+  [
+   "Bxe6+",
+   "You open his game and lose the time."
+  ],
+  [
+   "Checks without a follow-up",
+   "Push first."
+  ]
+ ],
+ "end": "Two pawns for a piece is a little less than enough. But far pawns help."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Long diagonals face each other",
+  "line": "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O Nc3 d5 cxd5 exd5 Bf4 Nbd7",
+  "marks": [
+   "d5",
+   "g2",
+   "b7",
+   "e4",
+   "c5"
+  ],
+  "p": [
+   "The pawns are traded on d5. Your bishop on b7 looks at your own pawn, his on g2 at the same pawn from the other side.",
+   "You hold the square e4. White holds e5 and c6.",
+   "He has a small plus. You are solid and your plan is easy to understand."
+  ]
+ },
+ "you": [
+  [
+   "...c5",
+   "The main break. It makes your pieces active even if the pawns become loose."
+  ],
+  [
+   "...Nh5",
+   "Ask the bishop on f4, but only when d5 has another guard."
+  ],
+  [
+   "...Re8",
+   "Against e2 and e4."
+  ],
+  [
+   "...Ne4",
+   "The post in the centre."
+  ],
+  [
+   "...c6",
+   "If you prefer a calm wall."
+  ]
+ ],
+ "them": [
+  [
+   "Ne5",
+   "He takes the post. Trade it: ...Nxe5 dxe5 and your knight jumps to e4."
+  ],
+  [
+   "Rad1 and dxc5",
+   "He makes your d- and c-pawn loose. Keep pieces active."
+  ],
+  [
+   "Nb5",
+   "He goes for c7. ...c6 or ...a6 in time."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "With the rook on c8 or e8.",
+   "Not when d5 cannot be guarded after dxc5."
+  ],
+  [
+   "...f5",
+   "To hold e4.",
+   "Not when e5 and e6 then are holes."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "Your best square."
+  ],
+  [
+   "Rook on e8",
+   "Half-open file."
+  ],
+  [
+   "Bishop on e7 or d6",
+   "d6 trades his f4 bishop."
+  ]
+ ],
+ "bad": [
+  "The bishop on b7",
+  "Closed by d5. It guards, and waits for ...c5 and ...d4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "His pressure on c7 and d6 ends."
+  ],
+  [
+   "bad",
+   "The bishop on b7 for the one on g2 when d5 is then weak",
+   "Count guards first."
+  ]
+ ],
+ "slips": [
+  [
+   "Passive defence",
+   "White slowly plays on the c-file."
+  ],
+  [
+   "...Nxc3 after ...Ne4 by habit",
+   "bxc3 gives him c4."
+  ]
+ ],
+ "end": "Equal with c5 and d5 together. If one is isolated, keep rooks active."
+}

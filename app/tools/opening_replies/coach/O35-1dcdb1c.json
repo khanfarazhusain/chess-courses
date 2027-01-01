@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "Mirror image, and you move first",
+  "line": "c4 c5 Nf3 Nf6 Nc3 Nc6 g3 g6 Bg2 Bg7 O-O O-O",
+  "marks": [
+   "d4",
+   "d5",
+   "c4",
+   "b4",
+   "g2"
+  ],
+  "p": [
+   "Both sides have the same position. You are the one to move, so you choose when the centre opens.",
+   "The moment you play d4 the mirror breaks. Until then nothing happens.",
+   "The first move is worth a small plus, no more."
+  ]
+ },
+ "you": [
+  [
+   "d4",
+   "The main move. After ...cxd4 Nxd4 you have more space."
+  ],
+  [
+   "Nc2 or e3",
+   "After ...cxd4 Nxd4 keep the knight when he has to solve c5 and d5 himself."
+  ],
+  [
+   "a3, Rb1 and b4",
+   "The slow way: space on the queen's side."
+  ],
+  [
+   "Be3 or Bf4",
+   "Against c5 and the diagonal to b8."
+  ],
+  [
+   "Nd5",
+   "When e7 or c7 has no good guard."
+  ]
+ ],
+ "them": [
+  [
+   "...d5",
+   "He breaks the mirror first. Take it and use the c- and d-files."
+  ],
+  [
+   "...a6 and ...Rb8",
+   "The same slow plan for him. You are one move ahead."
+  ],
+  [
+   "...Nxd4 and ...d6",
+   "He trades to free himself. Your queen on d4 or d3 is fine."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "Now, or after one quiet move.",
+   "Not when he can answer ...Nxd4 and hit your queen with a threat."
+  ],
+  [
+   "b4",
+   "With the rook on b1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g2",
+   "Towards c6 and b7."
+  ],
+  [
+   "Queen on d2 or d3",
+   "Behind the knight and the d-file."
+  ],
+  [
+   "Rooks on c1 and d1",
+   "On the lines that open."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Decide early: f4, e3 or b2."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7",
+   "Your space then weighs more."
+  ],
+  [
+   "bad",
+   "Two pairs of knights early",
+   "Then he has enough room."
+  ]
+ ],
+ "slips": [
+  [
+   "Copying him",
+   "The side that waits gives away the first move."
+  ],
+  [
+   "Leaving c4 without a guard after d4",
+   "...d5 or ...Qa5 can hit it."
+  ]
+ ],
+ "end": "Very even. The more active rook decides."
+}

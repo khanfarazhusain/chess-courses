@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "White trades the dark bishops",
+  "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Nbd7 Qc2 O-O",
+  "marks": [
+   "a3",
+   "e4",
+   "b7",
+   "e5",
+   "c5"
+  ],
+  "p": [
+   "With Ba3 he takes your good bishop away. Your wall on d5 and f5 stands, but e5 gets weak.",
+   "You keep the strong square e4 and a clear way for the other bishop.",
+   "He is a bit better."
+  ]
+ },
+ "you": [
+  [
+   "...Bxa3",
+   "After Ba3. His knight lands on the edge."
+  ],
+  [
+   "...Qe7",
+   "Hits a3 and keeps e5 in view."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "The bad bishop gets a diagonal for later."
+  ],
+  [
+   "...Ne4",
+   "The post."
+  ],
+  [
+   "...Rac8 and ...c5",
+   "The break that brings the bishop on b7 to life."
+  ],
+  [
+   "...a5",
+   "Stops b4."
+  ]
+ ],
+ "them": [
+  [
+   "Ne5 and Nd3",
+   "He wants e5 for ever. Trade one knight there."
+  ],
+  [
+   "Nc2, Rfd1 and Rac1",
+   "He prepares for your ...c5. Count the c-file."
+  ],
+  [
+   "cxd5",
+   "Take with the c-pawn if the c-file is equal, or with the e-pawn for e4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "With the rook on c8.",
+   "Not when d5 is then weak without compensation."
+  ],
+  [
+   "...f4",
+   "When your knight is on e4 and his king's side is thin."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e4",
+   "Supported by two pawns."
+  ],
+  [
+   "Queen on e7",
+   "Centre and a3."
+  ],
+  [
+   "Bishop on b7",
+   "Behind the break."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "Every Stonewall player's problem. Solve it with ...b6."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f3 or d3",
+   "The attacker of e5."
+  ],
+  [
+   "bad",
+   "Your dark bishop for nothing",
+   "Here he forces it. Take the knight to a3 as your price."
+  ]
+ ],
+ "slips": [
+  [
+   "Leaving e5 alone",
+   "A knight there and you are only defending."
+  ],
+  [
+   "Hurrying ...g5",
+   "The dark squares behind are already weak."
+  ]
+ ],
+ "end": "A little his: e5 and your light pawns. Keep rooks active on the c-file."
+}

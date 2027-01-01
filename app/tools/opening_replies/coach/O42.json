@@ -116,5 +116,56 @@
    "After d4 by him, hold it or use c4."
   ]
  ],
- "end": "Good squares for your knights on c4 and e4 and a strong bishop: comfortable. Target: e5 and c5."
+ "end": "Good squares for your knights on c4 and e4 and a strong bishop: comfortable. Target: e5 and c5.",
+ "game": {
+  "t": "The wall on d4 and the attack behind it",
+  "intro": "White plays d3, closes the centre with e5 and then moves everything to the king's side. Black's play on the other side is too slow.",
+  "who": [
+   "Juarez Flores, Gustavo E.",
+   "Hidalgo Avila, Yefry",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/guatemala-torneo-nacional-2026--absoluto/ronda-11/BoMEhwTF/42A27bcV",
+  "ev": "Guatemala Torneo Nacional 2026 | Absoluto",
+  "m": "e4 c5 Nf3 Nc6 d3 Nf6 g3 d5 Nbd2 e6 Bg2 Be7 O-O O-O e5 Nd7 Re1 Qc7 Qe2 b5 Nf1 a5 Bf4 Bb7 h4 Rfc8 N1h2 Ra6 c3 c4 d4 b4 Ng5 Nd8 Qh5 Nf8 Ng4 Qd7 Bf3 Kh8 Bd1 f5 exf6 gxf6 Bc2",
+  "stops": [
+   [
+    12,
+    "Your bishop is on g2. Next?",
+    "O-O. King first. The centre can still open."
+   ],
+   [
+    16,
+    "Your pawn on e5 takes f6 from his knight. How do you hold it?",
+    "Re1. The rook stands behind the pawn. Then comes Qe2 and Bf4."
+   ],
+   [
+    30,
+    "His pawn attacks d3. Take it or go past?",
+    "d4. Close the centre completely. Now his pawns on the other side need a long time and your attack is free."
+   ],
+   [
+    32,
+    "Everything of yours points at the king. Begin.",
+    "Ng5. The knight attacks h7, f7 and e6. His knights are far away on c6 and d7."
+   ],
+   [
+    34,
+    "Which piece joins?",
+    "Qh5. The second attacker on h7 and f7. He has to go back with everything."
+   ],
+   [
+    40,
+    "Your bishop on f3 has nothing to do. Find it a better diagonal.",
+    "Bd1. It goes to c2 and looks at h7. One quiet move, and the whole army attacks."
+   ],
+   [
+    42,
+    "He tried ...f5 to close the line.",
+    "exf6. Take in passing. The king's side is open and h7 falls."
+   ]
+  ],
+  "last": "When the centre is closed, count pieces near the king. White had five, Black had two."
+ }
 }

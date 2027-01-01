@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A pin with h6 and a bishop on g4",
+  "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O Bg5 h6 Bh4 Bg4",
+  "marks": [
+   "d5",
+   "h4",
+   "g4",
+   "e2",
+   "d6"
+  ],
+  "p": [
+   "You have a normal Benoni: pawns on c5 and d6, his on d5 and e4. You want to trade the light bishop because you have little space.",
+   "He has pinned your knight. His plan is Nd2-c4 against d6, and f4 with e5.",
+   "He is better on space. You need active play with ...b5 and the e-file."
+  ]
+ },
+ "you": [
+  [
+   "...Bxe2 after Nd2",
+   "Trade. It is the right moment."
+  ],
+  [
+   "...Nbd7",
+   "Breaks the pin and looks at e5."
+  ],
+  [
+   "...a6",
+   "Prepares ...b5, he answers a4."
+  ],
+  [
+   "...Re8",
+   "Against e4."
+  ],
+  [
+   "...c4 and ...Nc5",
+   "When he played a4: the knight wants d3."
+  ]
+ ],
+ "them": [
+  [
+   "f4 and e5",
+   "The dangerous plan. Put enough pieces on e5."
+  ],
+  [
+   "Nc4",
+   "He hits d6. ...Nb6 or ...b5."
+  ],
+  [
+   "a4",
+   "He stops ...b5. Then b4 is a hole."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "With ...a6 and ...Rb8.",
+   "Not when a4xb5 wins the a-file."
+  ],
+  [
+   "...c4",
+   "To give your knight c5.",
+   "Not when d4 becomes his square for nothing."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e8",
+   "Against e4."
+  ],
+  [
+   "Knight on d7",
+   "Towards e5 and c5."
+  ],
+  [
+   "Queen on c7",
+   "Behind c4 and out of the pin."
+  ]
+ ],
+ "bad": [
+  "The knight on f6",
+  "Pinned. ...Nbd7, ...Qc7 and it breathes."
+ ],
+ "trades": [
+  [
+   "good",
+   "Light bishops",
+   "Space hurts less."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "It is the soul of the Benoni."
+  ]
+ ],
+ "slips": [
+  [
+   "...g5 too early",
+   "Bg3 and then h4. Your king becomes weak."
+  ],
+  [
+   "Passive defence of d6",
+   "It falls in the end. Attack e4 instead."
+  ]
+ ],
+ "end": "A majority on the queen's side: run with it. His is in the centre, so speed counts."
+}

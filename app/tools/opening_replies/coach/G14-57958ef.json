@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Queen's Gambit: he breaks with ...c5",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5",
+  "marks": [
+   "c5",
+   "d5",
+   "f4",
+   "c4",
+   "a3"
+  ],
+  "p": [
+   "Your bishop is outside the pawns on f4. He tries to equal at once with ...c5.",
+   "Take on c5. Then d5 is under pressure from three sides.",
+   "You are a little better."
+  ]
+ },
+ "you": [
+  [
+   "dxc5",
+   "The main move."
+  ],
+  [
+   "a3",
+   "Takes b4 and prepares b4."
+  ],
+  [
+   "Qc2",
+   "The d-file for the rook."
+  ],
+  [
+   "Rd1",
+   "At d5."
+  ],
+  [
+   "Bxc4",
+   "If he takes c4."
+  ],
+  [
+   "cxd5",
+   "Gives him a single pawn on d5."
+  ]
+ ],
+ "them": [
+  [
+   "...Bxc5",
+   "a3 and Qc2, normal."
+  ],
+  [
+   "...Nc6 and ...Qa5",
+   "At c3. Nd2-b3 or a3."
+  ],
+  [
+   "...Ne4 or ...Nh5",
+   "He hunts your bishop. Trade on good terms."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When d5 is already gone or pinned.",
+   "Not when d4 gets a hole."
+  ],
+  [
+   "b4",
+   "After a3, with time on c5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f4",
+   "At b8 and c7."
+  ],
+  [
+   "Rook on d1",
+   "At d5 and d8."
+  ],
+  [
+   "Queen on c2",
+   "At h7 and c5."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "It waits for ...dxc4."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights that guard d5",
+   "The pawn gets weak."
+  ],
+  [
+   "bad",
+   "Your bishop on f4",
+   "The plus of this line."
+  ]
+ ],
+ "slips": [
+  [
+   "Bd3 before he takes c4",
+   "You lose a move."
+  ],
+  [
+   "Leaving c5 alone",
+   "He takes on d4 and is equal."
+  ]
+ ],
+ "end": "Better for you with his single pawn on d5."
+}

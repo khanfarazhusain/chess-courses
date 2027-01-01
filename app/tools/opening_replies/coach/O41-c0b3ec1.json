@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "The Veresov set-up",
+  "line": "Nc3 d5 d4 Nf6 Bg5 Nbd7 e3 e6 Nf3 Be7 Bd3 O-O",
+  "marks": [
+   "e4",
+   "e5",
+   "d3",
+   "f4",
+   "h7"
+  ],
+  "p": [
+   "The knight on c3 blocks your c-pawn, so your break is e4. Your pieces stand well and his bishop on c8 is shut in.",
+   "He will break with ...c5.",
+   "Equal, with active play for you."
+  ]
+ },
+ "you": [
+  [
+   "O-O",
+   "The king first."
+  ],
+  [
+   "e4",
+   "Your break. After ...dxe4 Nxe4 you have free pieces."
+  ],
+  [
+   "Ne5 and f4",
+   "The knight post and an attack."
+  ],
+  [
+   "Ne2 and c3",
+   "A calm way: hold d4 and trade on f4 with good squares."
+  ],
+  [
+   "Bf4",
+   "When ...h6 comes, keep the bishop."
+  ]
+ ],
+ "them": [
+  [
+   "...c5",
+   "He hits d4. c3 after Ne2, or dxc5 and e4."
+  ],
+  [
+   "...h6",
+   "Bf4 or Bh4. Take on f6 only to win the square e4."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "He watches e4. Trade there when your pieces are ready."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "After castling.",
+   "Not when a single pawn on d4 is the only result."
+  ],
+  [
+   "dxc5",
+   "To win d4 for a piece."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "To h7."
+  ],
+  [
+   "Knight on e5",
+   "Strong when f4 stands behind it."
+  ],
+  [
+   "Rook on e1",
+   "Behind e4."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "It stops c4. Ne2 or the push e4 makes it useful."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "The guard of the dark squares."
+  ],
+  [
+   "bad",
+   "Your bishop on d3",
+   "The attacker."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting for him to play ...c5 and ...c4",
+   "Your bishop is then chased and the game is closed."
+  ],
+  [
+   "Castling long with no plan",
+   "...c5 comes fast."
+  ]
+ ],
+ "end": "Even. His bishop on c8 is often the worse piece."
+}

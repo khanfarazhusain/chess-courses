@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Morra with ...e6 and ...Nf6",
+  "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 e6 Nf3 Nf6 Bc4 d6 O-O Be7",
+  "marks": [
+   "e2",
+   "d1",
+   "e5",
+   "f4",
+   "d6"
+  ],
+  "p": [
+   "He has a solid wall. You have the c- and d-file and a pawn less.",
+   "The plan never changes: queen to e2, rook to d1, then e5.",
+   "He is slightly better with best play."
+  ]
+ },
+ "you": [
+  [
+   "Qe2",
+   "Opens d1 for the rook."
+  ],
+  [
+   "Rd1",
+   "At d6 and his queen."
+  ],
+  [
+   "Bf4 or Be3",
+   "At d6, or at b6."
+  ],
+  [
+   "e5",
+   "When he is not ready. It opens the d-file."
+  ],
+  [
+   "Rac1",
+   "The second file."
+  ],
+  [
+   "Nb5",
+   "At d6 and c7."
+  ]
+ ],
+ "them": [
+  [
+   "...a6 and ...b5",
+   "He chases the bishop: b3, then look for Nd5 and e5."
+  ],
+  [
+   "...Nc6 and ...e5",
+   "He stops e5. Then d5 is a hole for your knight."
+  ],
+  [
+   "...Nbd7",
+   "Ng5 or Bxe6 ideas."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "With Rd1 and Qe2.",
+   "Not when his pieces take it with gain."
+  ],
+  [
+   "b4",
+   "To push the knight from c6 or c5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e2",
+   "Behind e4 and e5."
+  ],
+  [
+   "Rooks on d1 and c1",
+   "Both files."
+  ],
+  [
+   "Bishop on b3",
+   "At e6."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "It waits for d5 or b5."
+ ],
+ "trades": [
+  [
+   "good",
+   "Pieces that guard d6",
+   "The pawn falls."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The pawn counts then."
+  ]
+ ],
+ "slips": [
+  [
+   "Attacking without the rooks",
+   "Two more moves and the attack is real."
+  ],
+  [
+   "Ng5 with no follow-up",
+   "It loses time."
+  ]
+ ],
+ "end": "A pawn down. Only with active rooks."
+}

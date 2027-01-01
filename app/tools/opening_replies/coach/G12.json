@@ -111,5 +111,56 @@
    "The king takes and you have nothing."
   ]
  ],
- "end": "Equal when you have e4 back. He has more space in the centre with a c-pawn, you have a free development."
+ "end": "Equal when you have e4 back. He has more space in the centre with a c-pawn, you have a free development.",
+ "game": {
+  "t": "One small pawn is enough",
+  "intro": "White gets his gambit pawn back in a calm way and then wins an ending with good trades.",
+  "who": [
+   "L-akyn",
+   "premolar2",
+   "2025",
+   "1-0"
+  ],
+  "src": "https://lichess.org/Z1mWB3eT",
+  "ev": "Lichess, Rated Blitz game 180+0",
+  "m": "e4 d5 Nf3 dxe4 Ng5 Nf6 Nc3 Bf5 Qe2 c6 Ngxe4 Nxe4 Nxe4 Bxe4 Qxe4 Nd7 Bc4 Nf6 Qe2 e6 O-O Bd6 d4 Qc7 h3 b5 Bd3 h6 a4 b4 c4 bxc3 bxc3 O-O a5 c5 Qf3 Nd5 Bd2 cxd4 cxd4 Qe7 Rfe1 Qf6 Qe4 Qf5 Qxf5 exf5 Bxf5 Rfe8 Be4",
+  "stops": [
+   [
+    10,
+    "His bishop guards e4, your queen attacks it. Win the pawn back.",
+    "Ngxe4. Two pieces attack e4. The material is equal and your development is easy."
+   ],
+   [
+    16,
+    "The queen is in the centre. Which piece comes next?",
+    "Bc4. At f7 and e6. Castle next."
+   ],
+   [
+    22,
+    "You have no pawn in the centre yet.",
+    "d4. Now you have the pawn on d4 against his on e6: more space for you."
+   ],
+   [
+    28,
+    "He pushed ...b5.",
+    "a4. Attack the pawn at once, before it is supported. His queen's side gets weak."
+   ],
+   [
+    46,
+    "He offers queens on f5.",
+    "Qxf5. Yes. His pawn comes to f5, and there you win it."
+   ],
+   [
+    48,
+    "Take it.",
+    "Bxf5. A pawn up with a bishop that sees both sides."
+   ],
+   [
+    50,
+    "How do you use the pin idea on the e-file?",
+    "Be4. The bishop attacks the knight on d5 and, behind it, the rook on a8. He cannot hold both."
+   ]
+  ],
+  "last": "The Tennison is most of all a way to get a normal game with open lines. If the pawn comes back, play for small advantages."
+ }
 }

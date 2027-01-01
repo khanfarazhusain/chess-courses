@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Blumenfeld with ...a6: like a Benko",
+  "line": "d4 Nf6 c4 e6 Nf3 c5 d5 b5 cxb5 a6",
+  "marks": [
+   "d5",
+   "b7",
+   "a6",
+   "e7",
+   "c4"
+  ],
+  "p": [
+   "You offer the pawn on a6 as in the Benko. White first plays Nc3 and keeps d5.",
+   "Break d5 now, before e4 comes.",
+   "He is a little better."
+  ]
+ },
+ "you": [
+  [
+   "...exd5",
+   "Trade in the centre."
+  ],
+  [
+   "...axb5",
+   "The a-file opens."
+  ],
+  [
+   "...Bb7",
+   "At d5."
+  ],
+  [
+   "...Nxd5",
+   "Trade a knight."
+  ],
+  [
+   "...Ba6",
+   "At b5 and f1."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "Get home."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "The big centre. ...Nxe4 tricks or ...Nxd5."
+  ],
+  [
+   "dxe6",
+   "...fxe6 and then ...d5 with a full centre."
+  ],
+  [
+   "Bg5",
+   "The pin. ...Be7 or ...Qa5+."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "After dxe6 fxe6.",
+   "Not when b5-b6 or a check on a4 hits first."
+  ],
+  [
+   "...c4",
+   "To gain space and c5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "At d5 and e4."
+  ],
+  [
+   "Rook on a8",
+   "The open file."
+  ],
+  [
+   "Bishop on e7",
+   "Castling first."
+  ]
+ ],
+ "bad": [
+  "The d7 pawn",
+  "It may be backward on an open file. ...d5 solves it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d5",
+   "The square is his best."
+  ],
+  [
+   "bad",
+   "Your b7 bishop",
+   "It fights for d5."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qb6 or ...Qa5 first",
+   "The queen gets chased by pawns."
+  ],
+  [
+   "Waiting until e4 stands",
+   "Then you are only a pawn down."
+  ]
+ ],
+ "end": "Fair for you with the a-file and active bishops."
+}

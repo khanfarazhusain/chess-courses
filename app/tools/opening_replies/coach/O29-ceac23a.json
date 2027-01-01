@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Petrosian: he spent a move on a3",
+  "line": "d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5 Nxd5",
+  "marks": [
+   "d5",
+   "a3",
+   "e4",
+   "b7",
+   "c5"
+  ],
+  "p": [
+   "You took back with the knight. Your bishop on b7 has an open diagonal. He spent a move on a3.",
+   "He wants e4 with a strong centre. You want ...c5 to break it.",
+   "The engine says equal."
+  ]
+ },
+ "you": [
+  [
+   "...Qxd5 after Nxd5",
+   "The queen stands well. No knight on c3 can hit her."
+  ],
+  [
+   "...Nxc3 after e4 or Qc2",
+   "Trade, then ...c5 against the centre."
+  ],
+  [
+   "...c5",
+   "Your main break."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "Simple safety."
+  ],
+  [
+   "...Nd7 or ...Nc6",
+   "Support for ...c5 and against d4."
+  ]
+ ],
+ "them": [
+  [
+   "Qc2 and e4",
+   "Trade on c3 before he wins time. Then attack d4."
+  ],
+  [
+   "Bb5+",
+   "After e3 he wants to trade light bishops. ...Nd7 or ...Bc6."
+  ],
+  [
+   "e3, Bd3 and O-O",
+   "Calm. Then ...c5 and ...Nc6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After ...Nxc3 or after the knights are traded.",
+   "Not at once: e4 chases your knight."
+  ],
+  [
+   "...f5",
+   "To stop e4.",
+   "Not when e5 becomes a hole without need."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b7",
+   "Against e4 and g2."
+  ],
+  [
+   "Queen on d5 or c7",
+   "After the trade on d5."
+  ],
+  [
+   "Knight on d7 or c6",
+   "Behind ...c5."
+  ]
+ ],
+ "bad": [
+  "The bishop on f8",
+  "e7 or d6. Develop it before ...c5."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights",
+   "His space has no point."
+  ],
+  [
+   "bad",
+   "The bishop on b7 for a knight on f3 without profit",
+   "e4 is then his."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking back with the bishop on d5",
+   "Qc2 and e4 win time."
+  ],
+  [
+   "Early ...c5",
+   "The knight on d5 is hit by e4."
+  ]
+ ],
+ "end": "Equal. The c-file will be open: be there first."
+}

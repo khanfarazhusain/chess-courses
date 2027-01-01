@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Scotch Gambit: e5 and the answer ...d5",
+  "line": "e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5",
+  "marks": [
+   "b5",
+   "d4",
+   "c6",
+   "e5",
+   "f4"
+  ],
+  "p": [
+   "His knight is attacked, he attacks your bishop. Everybody knows one move here: Bb5.",
+   "You will take back d4 and keep the pawn on e5.",
+   "Level, with clear plans."
+  ]
+ },
+ "you": [
+  [
+   "Bb5",
+   "Pins the knight, and the knight on f6 must move."
+  ],
+  [
+   "Nxd4",
+   "After ...Ne4 or ...Nd7. At c6."
+  ],
+  [
+   "Bxc6",
+   "Break his pawns, then play on the c-file and c5."
+  ],
+  [
+   "O-O",
+   "Quick castling, also as a gambit."
+  ],
+  [
+   "Be3 and f4",
+   "Hold d4 and push on."
+  ],
+  [
+   "c3",
+   "Break up d4 if he keeps it."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne4",
+   "Nxd4, O-O, and then f3 asks the knight."
+  ],
+  [
+   "...Nd7",
+   "O-O and c3, or Bxc6 and Nxd4."
+  ],
+  [
+   "...Bc5",
+   "At d4 and f2. Be3."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4 and f5",
+   "With Be3 in place.",
+   "Not when his knight on e4 has no fear."
+  ],
+  [
+   "c3",
+   "When he holds d4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d4",
+   "At c6 and f5."
+  ],
+  [
+   "Bishop on e3",
+   "Dark squares: c5 is the key."
+  ],
+  [
+   "Rook on e1 or f1",
+   "e1 against e4, f1 for the f-pawn."
+  ]
+ ],
+ "bad": [
+  "The pawn on e5",
+  "Strong, but it needs a guard."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop",
+   "c5 and d4 are yours."
+  ],
+  [
+   "bad",
+   "Your dark bishop",
+   "It is the good one against c5."
+  ]
+ ],
+ "slips": [
+  [
+   "Moving the bishop back to b3 or e2",
+   "He jumps to e4 and is better."
+  ],
+  [
+   "Forgetting to take d4",
+   "You are a pawn down till then."
+  ]
+ ],
+ "end": "Good for you: his doubled c-pawns."
+}

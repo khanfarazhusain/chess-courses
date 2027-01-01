@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "From's with a quick knight",
+  "line": "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 Nf6",
+  "marks": [
+   "g4",
+   "h2",
+   "d6",
+   "e8",
+   "f3"
+  ],
+  "p": [
+   "You develop first. The jump to g4 attacks h2 at once.",
+   "His king's side lacks the f-pawn, so g3 and h2 are weak.",
+   "He is a bit better in theory."
+  ]
+ },
+ "you": [
+  [
+   "...Ng4",
+   "At h2. He must weaken himself with g3."
+  ],
+  [
+   "...Nc6",
+   "The next piece."
+  ],
+  [
+   "...O-O and ...Re8",
+   "Fast to the e-file."
+  ],
+  [
+   "...Bg4",
+   "At f3."
+  ],
+  [
+   "...h5-h4",
+   "After g3: open the h-file."
+  ],
+  [
+   "...Qe7",
+   "At e2."
+  ]
+ ],
+ "them": [
+  [
+   "g3 and Bg2",
+   "His best set-up. ...h5 or ...Re8 against e2."
+  ],
+  [
+   "d4 and Bg5",
+   "He wants to trade. ...h6."
+  ],
+  [
+   "Ne4 or Nb5",
+   "At d6. Keep the bishop with ...Be7 or ...Bc5."
+  ]
+ ],
+ "breaks": [
+  [
+   "...h4",
+   "When your rook is still on h8.",
+   "Not when your king stands there."
+  ],
+  [
+   "...c5",
+   "Against d4, when you are developed."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g4",
+   "At h2, e3 and f2."
+  ],
+  [
+   "Bishop on d6",
+   "At g3."
+  ],
+  [
+   "Rook on e8",
+   "At e2."
+  ]
+ ],
+ "bad": [
+  "The knight on b8",
+  "Get it out before you attack."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f3",
+   "The guard of h2."
+  ],
+  [
+   "bad",
+   "The bishop on d6",
+   "Your attack."
+  ]
+ ],
+ "slips": [
+  [
+   "One piece attacks",
+   "h2 alone does not win."
+  ],
+  [
+   "Castling and then ...h5",
+   "Choose: h-file or safe king."
+  ]
+ ],
+ "end": "A pawn down. Only with the better pieces."
+}

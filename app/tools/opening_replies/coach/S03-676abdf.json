@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "KIA against the French: the classic attack",
+  "line": "Nf3 e6 g3 d5 Bg2 Nf6 O-O Be7 d3 O-O Nbd2 c5 e4",
+  "marks": [
+   "e5",
+   "h4",
+   "f4",
+   "g5",
+   "h2"
+  ],
+  "p": [
+   "This is the most famous KIA. You close the centre with e5 and bring all pieces to his king. He storms on the other side.",
+   "It is a race. Your target is a king, his is a pawn.",
+   "Level, but easier to play for you."
+  ]
+ },
+ "you": [
+  [
+   "Re1",
+   "Supports e5."
+  ],
+  [
+   "e5",
+   "Takes f6 from his knight."
+  ],
+  [
+   "Nf1",
+   "The long way to h2 or e3 and then g4."
+  ],
+  [
+   "h4 and h5",
+   "Makes holes at h6 and f6."
+  ],
+  [
+   "Bf4",
+   "Guards e5."
+  ],
+  [
+   "Ng5 and Qh5",
+   "When he is busy on the other side."
+  ]
+ ],
+ "them": [
+  [
+   "...b5, ...a5 and ...a4",
+   "His storm. Answer one of his pushes with a3 and then ignore the rest."
+  ],
+  [
+   "...c4",
+   "He wants to open d3. Take or play d4 if your attack is not ready."
+  ],
+  [
+   "...dxe4",
+   "He avoids it. dxe4 and e5 with Nc4 is fine."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "With the rook on e1.",
+   "Not when the pawn on e5 has only one guard."
+  ],
+  [
+   "h5-h6",
+   "To break the dark squares."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on e1",
+   "The pillar."
+  ],
+  [
+   "Knight on h2, g4 and f6",
+   "The dream trip."
+  ],
+  [
+   "Bishop on f4",
+   "e5 stands."
+  ]
+ ],
+ "bad": [
+  "The bishop on g2",
+  "It only waits. Bxd5 may be a late sacrifice."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "f6 and h6 are then empty."
+  ],
+  [
+   "bad",
+   "Queens",
+   "The attack is over and his queen's side is ahead."
+  ]
+ ],
+ "slips": [
+  [
+   "Answering every pawn move on the queen's side",
+   "You lose the race."
+  ],
+  [
+   "Starting h4 before e5",
+   "He hits in the centre."
+  ]
+ ],
+ "end": "His: he has more on the queen's side. Attack while queens are on."
+}

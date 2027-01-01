@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Small centre against a big one",
+  "line": "d3 e5 Nf3 Nc6 Nbd2 d5",
+  "marks": [
+   "e4",
+   "c3",
+   "c4",
+   "e5",
+   "d5"
+  ],
+  "p": [
+   "He has pawns on d5 and e5, you have a move more and no weaknesses.",
+   "With e4 you reach a well known set-up where you hit his centre with pieces.",
+   "Close to equal."
+  ]
+ },
+ "you": [
+  [
+   "e4",
+   "The main move."
+  ],
+  [
+   "Be2 and O-O",
+   "Two quick moves."
+  ],
+  [
+   "exd5",
+   "When his queen must take, she is chased later with Nc4 or Bf3."
+  ],
+  [
+   "c3",
+   "Takes d4 from his knight and bishop."
+  ],
+  [
+   "Nc4",
+   "Against e5, after the trade on d5."
+  ],
+  [
+   "Re1",
+   "Behind the e-file, against e5."
+  ]
+ ],
+ "them": [
+  [
+   "...Nf6 and ...Bc5",
+   "Normal. Keep f2 safe, castle."
+  ],
+  [
+   "...d4",
+   "He closes: then c3 breaks, and a4 and Nc4 get a good square."
+  ],
+  [
+   "...a5",
+   "He stops b4. Your knight is happy on c4."
+  ]
+ ],
+ "breaks": [
+  [
+   "c3 and d4",
+   "When e5 is under attack.",
+   "Not when your d-pawn then stands alone and weak."
+  ],
+  [
+   "exd5",
+   "Before ...d4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "The best place."
+  ],
+  [
+   "Rook on e1",
+   "Against e5."
+  ],
+  [
+   "Bishop on f3 or g2",
+   "To d5 and b7."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It waits for the knight to leave d2."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on c6",
+   "Both d4 and e5 lose a guard."
+  ],
+  [
+   "bad",
+   "Your knight on c4",
+   "Only for a big gain."
+  ]
+ ],
+ "slips": [
+  [
+   "e3 and a closed wall",
+   "Then his space is free."
+  ],
+  [
+   "Opening the centre before castling",
+   "He has the faster pieces."
+  ]
+ ],
+ "end": "Even."
+}

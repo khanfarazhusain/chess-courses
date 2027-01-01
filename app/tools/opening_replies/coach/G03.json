@@ -112,5 +112,56 @@
    "Your own king is open too: no c- and d-pawn."
   ]
  ],
- "end": "Equal at best if the d-pawn is strong. Aim for rooks behind it."
+ "end": "Equal at best if the d-pawn is strong. Aim for rooks behind it.",
+ "game": {
+  "t": "Development against two pawns",
+  "intro": "Black keeps both pawns. White simply brings all pieces out, and after 13 moves Black's king has no friends.",
+  "who": [
+   "Gimeno Oteo, Marco Antonio",
+   "Muro Guerrero, Miguel",
+   "2026",
+   "1-0"
+  ],
+  "src": "https://lichess.org/broadcast/campeonato-de-aragon-individual-absoluto-2026/round-8/k4tIRB6D/c7GrLXMc",
+  "ev": "Campeonato de Aragón Individual Absoluto 2026",
+  "m": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Bb4+ Nc3 Nf6 Qb3 Qe7 Ne2 O-O O-O Nc6 Nd5 Nxd5 Bxd5 Kh8 Ng3 f6 Nf5 Qc5 Rac1 Qb6 Qg3 g6 Qh4 Ne5 Bd4 Qa6 f4 Nd3 Rc6 Qxc6 Bxc6 Bc5 Bxc5 Nxc5 Qh6 Ne6 Bd5 gxf5 Bxe6",
+  "stops": [
+   [
+    12,
+    "Your bishops look at the king's side. Which square do you attack?",
+    "Qb3. It hits f7 and the bishop on b4. Gambit moves should do two things."
+   ],
+   [
+    16,
+    "The king first or the attack first?",
+    "O-O. First the king. Your threats do not run away, because he is not developed."
+   ],
+   [
+    18,
+    "His queen stands on e7 and his bishop on b4. Jump.",
+    "Nd5. The knight attacks the queen, the bishop on b4, c7 and the knight on f6."
+   ],
+   [
+    22,
+    "Your attack needs one more piece.",
+    "Ng3. The knight goes to f5 or h5, next to his king."
+   ],
+   [
+    24,
+    "Continue.",
+    "Nf5. It attacks the queen and g7. Each move comes with time."
+   ],
+   [
+    36,
+    "His queen on a6 guards f6 along the row. Cut the line.",
+    "Rc6. The rook stands in her way. If she takes it, you win her for a rook."
+   ],
+   [
+    42,
+    "What is the threat you can make now?",
+    "Qh6. Mate on g7. He has only ugly moves left."
+   ]
+  ],
+  "last": "In the Danish you do not win the pawns back. You win time. Count developed pieces: if you have three more than he has, attack."
+ }
 }

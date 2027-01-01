@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Elephant: he wins e5",
+  "line": "e4 e5 Nf3 d5 exd5 Nf6 Nc3 Nxd5 Nxe5",
+  "marks": [
+   "c3",
+   "d1",
+   "e6",
+   "d6",
+   "f7"
+  ],
+  "p": [
+   "He took on e5 and hits f7. Your knight on d5 is attacked too.",
+   "The trade on c3 leads to a queen trade and quick development.",
+   "Honest word: he has a clean pawn more. Your pieces are free."
+  ]
+ },
+ "you": [
+  [
+   "...Nxc3",
+   "Take first."
+  ],
+  [
+   "...Qxd1+",
+   "After dxc3: his king takes and cannot castle."
+  ],
+  [
+   "...Be6",
+   "Covers f7 and develops."
+  ],
+  [
+   "...Bd6",
+   "At e5."
+  ],
+  [
+   "...Nc6",
+   "Trade his good knight."
+  ],
+  [
+   "...O-O-O",
+   "With check if the king stands on d1."
+  ]
+ ],
+ "them": [
+  [
+   "bxc3",
+   "He keeps queens. ...Bd6 and ...O-O, press c3."
+  ],
+  [
+   "Qf3 or Qh5",
+   "At f7. ...Be6 covers."
+  ],
+  [
+   "Bc4",
+   "The same point. Trade it with ...Be6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f6",
+   "Chase the knight when no check on h5 hurts.",
+   "Not before you looked at Qh5+."
+  ],
+  [
+   "...c5",
+   "With a bishop pair."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e6",
+   "f7 and c4."
+  ],
+  [
+   "Rook on d8 or e8",
+   "At his king."
+  ],
+  [
+   "Knight on c6",
+   "At e5."
+  ]
+ ],
+ "bad": [
+  "The f7 pawn",
+  "The knight on e5 sits on it. Cover it first."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on e5",
+   "The only active piece."
+  ],
+  [
+   "bad",
+   "Your light bishop",
+   "f7 then needs help."
+  ]
+ ],
+ "slips": [
+  [
+   "...c6 and slow moves",
+   "He is a pawn up and safe."
+  ],
+  [
+   "Letting him castle",
+   "Keep the king in the centre."
+  ]
+ ],
+ "end": "A pawn down, but with two bishops and a king on d1 it can be held."
+}

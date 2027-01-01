@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Trompowsky: his doubled f-pawns",
+  "line": "d4 Nf6 Bg5 c5 d5 Qb6 Bxf6 gxf6",
+  "marks": [
+   "f5",
+   "h4",
+   "b2",
+   "g2",
+   "d5"
+  ],
+  "p": [
+   "You gave the bishop for the knight and broke his king's side. He has the bishop pair and looks at b2.",
+   "Your knights like the squares f5, h4, h5 and c4.",
+   "You are a little better."
+  ]
+ },
+ "you": [
+  [
+   "Nd2",
+   "Guards nothing on b2, but goes to c4 with a hit on the queen."
+  ],
+  [
+   "Ngf3 and Nh4",
+   "Against f5."
+  ],
+  [
+   "Rb1 or Qc1",
+   "If you want to keep b2."
+  ],
+  [
+   "g3 and Bg2",
+   "The bishop behind d5 and safe for the king."
+  ],
+  [
+   "e3 and Bd3",
+   "The other way, against f5."
+  ],
+  [
+   "c4",
+   "A strong chain when the knights have other squares."
+  ]
+ ],
+ "them": [
+  [
+   "...Qxb2",
+   "He takes. Then Ngf3, Rb1 and e4 give you a fast attack. Count the traps for his queen."
+  ],
+  [
+   "...f5 and ...Bg7",
+   "His bishop gets a diagonal. Block with c3 or trade on that line."
+  ],
+  [
+   "...e6",
+   "He hits d5. Hold it with c4 or take and use the weak pawns."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When ...fxe4 opens lines for your pieces.",
+   "Not when his bishops get the long lines for free."
+  ],
+  [
+   "c4",
+   "To hold d5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "At b6 and d6."
+  ],
+  [
+   "Knight on h4 or f4",
+   "At f5 and h5."
+  ],
+  [
+   "Bishop on g2",
+   "Behind d5."
+  ]
+ ],
+ "bad": [
+  "The pawn on b2",
+  "Decide once: give it or guard it."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7",
+   "The guard of the king's side."
+  ],
+  [
+   "bad",
+   "Knights for his bad pieces",
+   "They are better than bishops as long as it is closed."
+  ]
+ ],
+ "slips": [
+  [
+   "Guarding b2 with every piece",
+   "You lose the time you won."
+  ],
+  [
+   "Opening the centre for two bishops",
+   "Keep d5 and c4."
+  ]
+ ],
+ "end": "Good for you: doubled pawns on f6 and f7. Trade one of his bishops."
+}

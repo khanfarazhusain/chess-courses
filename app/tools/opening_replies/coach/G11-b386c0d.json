@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Halloween: he runs back to e7",
+  "line": "e4 e5 Nf3 Nc6 Nxe5 Nxe5 d4 Nc6 d5 Nce7",
+  "marks": [
+   "d6",
+   "f4",
+   "c4",
+   "h4",
+   "d2"
+  ],
+  "p": [
+   "You have two pawns in the centre, he has an extra piece and no room at all.",
+   "Honest word: he is clearly better if he plays calmly. Your hope is the space.",
+   "Push and develop with threats."
+  ]
+ },
+ "you": [
+  [
+   "Nc3",
+   "Develop."
+  ],
+  [
+   "h4 and Bg5",
+   "Against the knight that goes to g6."
+  ],
+  [
+   "f4",
+   "The third pawn."
+  ],
+  [
+   "d6",
+   "When it breaks the knight on e7 from its guard: a pawn for lines."
+  ],
+  [
+   "Bc4",
+   "At f7."
+  ],
+  [
+   "Qd2 and O-O-O",
+   "The quick home for king and rook."
+  ]
+ ],
+ "them": [
+  [
+   "...Ng6",
+   "h4-h5 chases it again."
+  ],
+  [
+   "...d6 and ...Nf6",
+   "The solid set-up. Bb5+ and Bg5."
+  ],
+  [
+   "...c6",
+   "dxc6 and the files open."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "With f4 behind it.",
+   "Not when d5 is then lost."
+  ],
+  [
+   "h5",
+   "Against g6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g5",
+   "A pin and dark squares."
+  ],
+  [
+   "Rook on e1 or d1",
+   "Behind the centre."
+  ],
+  [
+   "Bishop on c4 or b5",
+   "At the king."
+  ]
+ ],
+ "bad": [
+  "The pawns on d5 and e4",
+  "Your whole compensation. Keep them side by side."
+ ],
+ "trades": [
+  [
+   "good",
+   "His pieces that came out",
+   "Keep him undeveloped."
+  ],
+  [
+   "bad",
+   "Queens",
+   "A piece less is then decisive."
+  ]
+ ],
+ "slips": [
+  [
+   "Giving more without counting",
+   "One piece is enough."
+  ],
+  [
+   "Quiet moves",
+   "Each one gives him a square."
+  ]
+ ],
+ "end": "Lost normally. Play for the middlegame."
+}

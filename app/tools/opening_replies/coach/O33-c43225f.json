@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A simple centre, no bishops on dark squares",
+  "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Bxd2+ Qxd2 O-O Nc3 d5 e3 c5",
+  "marks": [
+   "c5",
+   "d5",
+   "c4",
+   "d2",
+   "e7"
+  ],
+  "p": [
+   "The dark bishops are gone. Your pawns on e6 and d5 stand on light squares, your bishop on c8 is a bit passive.",
+   "You hit the centre with ...c5. White can win a pawn for a moment with dxc5.",
+   "He keeps a small plus. You are solid."
+  ]
+ },
+ "you": [
+  [
+   "...dxc4 after dxc5",
+   "Take, the queens meet on the d-file."
+  ],
+  [
+   "...Qe7 or ...Qa5",
+   "Wins back c5."
+  ],
+  [
+   "...Rxd8",
+   "After queens leave, your rook has the d-file."
+  ],
+  [
+   "...Nc6 or ...Nbd7",
+   "Development with a look at c5 and d4."
+  ],
+  [
+   "...b6 and ...Bb7",
+   "The bishop gets the long diagonal."
+  ]
+ ],
+ "them": [
+  [
+   "Qxd8 and Bxc4",
+   "A quiet endgame with a small plus for him. ...Bd7 and ...Rc8 win the pawn on c5."
+  ],
+  [
+   "cxd5",
+   "Take with the e-pawn or the knight. An isolated pawn on d5 gives you free pieces."
+  ],
+  [
+   "Rd1",
+   "He presses d5. Trade on d4 or c4 in time."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "Done. Keep the tension while d5 is guarded.",
+   "Not followed by passive moves: then c5 falls."
+  ],
+  [
+   "...e5",
+   "When you can take the centre.",
+   "Not with d5 hanging."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on d8",
+   "On the open file."
+  ],
+  [
+   "Bishop on b7 or d7",
+   "Out of the last row."
+  ],
+  [
+   "Queen on e7",
+   "Against c5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b6 or ...Bd7. Do it before move 12."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens when you get c5 back",
+   "Equal at once."
+  ],
+  [
+   "bad",
+   "Your knight on f6 when d5 then falls",
+   "It is its best guard."
+  ]
+ ],
+ "slips": [
+  [
+   "Losing c5 for good",
+   "After dxc5 you need an active plan right now."
+  ],
+  [
+   "...Nbd7 here",
+   "cxd5 wins a pawn."
+  ]
+ ],
+ "end": "Equal, slightly passive. Bring the king to e7."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Sämisch: both sides run",
+  "line": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 a6",
+  "marks": [
+   "c5",
+   "b5",
+   "g4",
+   "h5",
+   "f5"
+  ],
+  "p": [
+   "You opened the c-file with ...c6 and ...cxd5. White castles long and attacks with g4 and h4. You attack with ...b5 on the same side where his king goes.",
+   "White has a strong centre on e4 and d5 and a clear plan. The engine likes him.",
+   "So speed is everything: each of your moves must help ...b5-b4 or the c-file."
+  ]
+ },
+ "you": [
+  [
+   "...h5",
+   "Stops g4 from rolling. After g5 your knight goes to h7 and looks at g5."
+  ],
+  [
+   "...Nbd7",
+   "Towards c5 and b6."
+  ],
+  [
+   "...b5 and ...b4",
+   "Chase the knight from c3."
+  ],
+  [
+   "...Rb8 or ...Rc8",
+   "Rooks on the lines to his king."
+  ],
+  [
+   "...Nb6 and ...Nc4",
+   "A knight on c4 attacks queen and bishop."
+  ]
+ ],
+ "them": [
+  [
+   "g4, h4, h5",
+   "Answer ...h5 to block. If he takes, your f5 comes stronger."
+  ],
+  [
+   "Bh6",
+   "He trades your guard. If your rook is on e8, you may keep the bishop with ...Bh8."
+  ],
+  [
+   "Nge2-g3",
+   "He watches f5 and h5. Then your queen's side is free."
+  ]
+ ],
+ "breaks": [
+  [
+   "...f5",
+   "When g4 or the knight has left control.",
+   "Not when g4xf5 opens the g-file to your king."
+  ],
+  [
+   "...b5",
+   "At once after ...Nbd7.",
+   "Not when a knight on a4 or b4 blocks it."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5 or b6",
+   "Against b3, d3, c4."
+  ],
+  [
+   "Rook on c8",
+   "Open file to his king."
+  ],
+  [
+   "Queen on a5",
+   "Against a2 and c3."
+  ]
+ ],
+ "bad": [
+  "The bishop on g7",
+  "Your pawn on e5 blocks it. It is a guard for now."
+ ],
+ "trades": [
+  [
+   "good",
+   "The dark bishops if he has no h-file yet",
+   "Your bad bishop disappears."
+  ],
+  [
+   "bad",
+   "Queens when his king is open",
+   "Your attack is gone and his space stays."
+  ]
+ ],
+ "slips": [
+  [
+   "...h6",
+   "It gives him a hook for g5."
+  ],
+  [
+   "Waiting moves like ...Bd7 and ...Qe7 in a row",
+   "He mates first."
+  ]
+ ],
+ "end": "A pawn on e5 and a bad bishop: not your dream. Trade the bishop on time."
+}

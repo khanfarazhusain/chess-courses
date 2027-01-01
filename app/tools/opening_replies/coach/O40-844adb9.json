@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Grob with a pawn given on c4",
+  "line": "g4 e5 Bg2 d5 c4 dxc4 Nc3 Nf6 Nf3",
+  "marks": [
+   "e4",
+   "g5",
+   "c4",
+   "a4",
+   "h3"
+  ],
+  "p": [
+   "You let him have c4 and hit e5 and the long diagonal. He answers with ...e4 and your knight has to move.",
+   "Honest word: he is clearly better. You get some piece play in return.",
+   "Your hope is the check on a4 and the pawn on e4."
+  ]
+ },
+ "you": [
+  [
+   "Ng5",
+   "After ...e4 the knight attacks the pawn."
+  ],
+  [
+   "Qa4+",
+   "Wins c4 back or makes him block with ...c6."
+  ],
+  [
+   "Ncxe4",
+   "Take the pawn when g4 has fallen."
+  ],
+  [
+   "h3",
+   "Ask the knight on g4."
+  ],
+  [
+   "b3",
+   "Opens the b-file if he holds on to c4."
+  ],
+  [
+   "d3",
+   "Opens the bishop on c1 and breaks e4."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxg4",
+   "He takes a pawn. You take e4."
+  ],
+  [
+   "...Bxg4",
+   "The same with the bishop. Nxe4 comes back."
+  ],
+  [
+   "...Nc6 and ...Be7",
+   "He hits g5 and develops. Trade when you can."
+  ]
+ ],
+ "breaks": [
+  [
+   "d3",
+   "When two pawns of his stand on c4 and e4.",
+   "Not when your king is then open on the e-file."
+  ],
+  [
+   "f4",
+   "Only if the knight on e5 has no check on h4 to use."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on a4 or c4",
+   "She gets a pawn back and looks at f7."
+  ],
+  [
+   "Bishop on g2",
+   "Against e4, c6 and b7."
+  ],
+  [
+   "Knight on e4",
+   "A strong place once the pawn is gone."
+  ]
+ ],
+ "bad": [
+  "The king on e1",
+  "It has no perfect home. Keep the centre closed until you know where it goes."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens, when you have your pawns back",
+   "Your king is then safe."
+  ],
+  [
+   "bad",
+   "The bishop on g2",
+   "Without it the light squares fall."
+  ]
+ ],
+ "slips": [
+  [
+   "Ng1",
+   "You lose all your time."
+  ],
+  [
+   "d4 at once",
+   "...exf3 wins material."
+  ]
+ ],
+ "end": "Worse, but with equal pawns it can be held."
+}

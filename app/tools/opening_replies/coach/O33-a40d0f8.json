@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "A Catalan with the bishop on b4",
+  "line": "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 a5 g3 d5",
+  "marks": [
+   "b4",
+   "a5",
+   "d2",
+   "g2",
+   "c6"
+  ],
+  "p": [
+   "You supported the bishop with ...a5. His bishop on d2 stands a bit awkwardly, it takes the square of the knight.",
+   "The structure is a Closed Catalan. You are very solid.",
+   "The game is almost equal. Your plan is ...c6, ...b6 and ...Ba6 or ...c5."
+  ]
+ },
+ "you": [
+  [
+   "...O-O",
+   "First castle."
+  ],
+  [
+   "...Be7",
+   "The bishop goes back and his on d2 is misplaced. That was the point of b4."
+  ],
+  [
+   "...c6",
+   "Guards d5 against the bishop on g2."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "Attacks c4."
+  ],
+  [
+   "...Nbd7 and ...Ne4",
+   "Trade his active pieces."
+  ]
+ ],
+ "them": [
+  [
+   "Qc2 and Nc3",
+   "He prepares e4. ...dxc4 or ...b6 and ...Ba6 in time."
+  ],
+  [
+   "a3",
+   "He asks the bishop. Trade on d2 or step back to e7."
+  ],
+  [
+   "cxd5",
+   "Take with the e-pawn: then your bishop on c8 is free."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When your pieces are out.",
+   "Not when d5 is then weak against the bishop on g2."
+  ],
+  [
+   "...dxc4",
+   "When he cannot take back at once.",
+   "Not when e4 comes for free."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e7",
+   "Out of trouble."
+  ],
+  [
+   "Bishop on a6",
+   "Against c4."
+  ],
+  [
+   "Knight on e4",
+   "After ...c6."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b6 is its way out."
+ ],
+ "trades": [
+  [
+   "good",
+   "The bishop on b4 for the one on d2",
+   "No dark-squared problems."
+  ],
+  [
+   "bad",
+   "Light bishop for a knight",
+   "Against g2 you need it."
+  ]
+ ],
+ "slips": [
+  [
+   "Mixing ...c5 and ...c6",
+   "Decide and keep it."
+  ],
+  [
+   "Forgetting b5",
+   "After ...a5 the square b5 cannot be guarded by the a-pawn."
+  ]
+ ],
+ "end": "Equal and safe. The a5-pawn can be a small target."
+}

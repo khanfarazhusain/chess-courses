@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "From's Gambit: your extra pawn on e5",
+  "line": "f4 e5 fxe5 d6 exd6 Bxd6 Nf3 g5 d4 g4 Ne5 Bxe5 dxe5 Qxd1+ Kxd1 Nc6",
+  "marks": [
+   "e5",
+   "f4",
+   "e1",
+   "b5",
+   "f6"
+  ],
+  "p": [
+   "The queens are gone and you have a pawn more. Your king stands on d1 in the open, but without queens that is not a danger.",
+   "You also have the two bishops. He has fast development and wants e5 back.",
+   "You are better."
+  ]
+ },
+ "you": [
+  [
+   "Bf4",
+   "Guards e5 and develops."
+  ],
+  [
+   "Nc3",
+   "To b5, e4 or d5."
+  ],
+  [
+   "Ke1",
+   "A quiet step from the d-file."
+  ],
+  [
+   "e3 or e4 and Be2",
+   "Attack the pawn on g4."
+  ],
+  [
+   "h3",
+   "Open the h-file when your rook can use it."
+  ],
+  [
+   "Bg5",
+   "Against the dark squares he cannot cover any more."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxe5",
+   "He takes back. Then your bishops and his weak king's side are still a plus."
+  ],
+  [
+   "...Be6 and ...O-O-O+",
+   "Check on the d-file. Step to c1 or e1."
+  ],
+  [
+   "...Nge7 and ...Ng6",
+   "He goes round to e5. Trade or guard once more."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "When your king is on e1 and the bishop wants c4 or b5.",
+   "Not when it leaves e5 without the f4 bishop."
+  ],
+  [
+   "h3",
+   "Against g4, when the files help you."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on f4",
+   "It holds the pawn."
+  ],
+  [
+   "Knight on c3 or b5",
+   "Against c7."
+  ],
+  [
+   "King on e1",
+   "Not on the open file."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "It waits for e3 or e4. g2 is also a good home after g3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on c6",
+   "The attacker of e5."
+  ],
+  [
+   "bad",
+   "Your bishop pair for two knights",
+   "It is the second half of your plus."
+  ]
+ ],
+ "slips": [
+  [
+   "Holding e5 at any price",
+   "The bishops are worth more than the pawn."
+  ],
+  [
+   "Forgetting the d-file check",
+   "Count ...O-O-O+ before you move."
+  ]
+ ],
+ "end": "Winning chances for you: a pawn more and two bishops."
+}

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Rousseau: a closed wall with holes",
+  "line": "e4 e5 Nf3 Nc6 Bc4 f5 d3 d6 Nc3 Be7 a4 a6 h3 Bf6 a5 Bd7 Nd5",
+  "marks": [
+   "d5",
+   "e7",
+   "f4",
+   "c4",
+   "g8"
+  ],
+  "p": [
+   "His knight sits on d5 and his bishop on c4 stops your castling. He is clearly better.",
+   "Trade these two pieces. Then your f-pawn becomes useful.",
+   "Honest word: this set-up with ...d6 is passive."
+  ]
+ },
+ "you": [
+  [
+   "...Nce7",
+   "Ask the knight on d5."
+  ],
+  [
+   "...Nge7",
+   "The same, and you get ready to castle."
+  ],
+  [
+   "...h6",
+   "Takes g5."
+  ],
+  [
+   "...f4",
+   "Close the king's side and take the c1 bishop's line."
+  ],
+  [
+   "...c6",
+   "Later, to push the knight away."
+  ],
+  [
+   "...Na7 or ...Be6",
+   "Trade on the light squares."
+  ]
+ ],
+ "them": [
+  [
+   "Nxf6+",
+   "He takes the bishop. ...gxf6 gives you a strong centre, ...Nxf6 gives time."
+  ],
+  [
+   "d4",
+   "He opens the centre when your king is on e8. Trade at once."
+  ],
+  [
+   "c3 and b4",
+   "Space. Use the time to castle."
+  ]
+ ],
+ "breaks": [
+  [
+   "...fxe4",
+   "When you have castled.",
+   "Not when his d- and f-lines open at your king."
+  ],
+  [
+   "...c6",
+   "When d6 is covered."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e7",
+   "At d5 and g6."
+  ],
+  [
+   "Bishop on e6",
+   "Against c4."
+  ],
+  [
+   "Rook on f8",
+   "After castling."
+  ]
+ ],
+ "bad": [
+  "The king on e8",
+  "The line c4-g8 is his. Close it with ...Be6."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on d5 and the bishop on c4",
+   "All his plus."
+  ],
+  [
+   "bad",
+   "Your dark bishop for the d5 knight",
+   "Only if your pawns get better."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with ...h5 or ...a6 moves",
+   "Each move makes the hole d5 bigger."
+  ],
+  [
+   "Castling by force when g8 is covered",
+   "First ...Be6."
+  ]
+ ],
+ "end": "Worse: d5 is a hole. Trade light pieces."
+}

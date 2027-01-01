@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Jobava against the wall with ...Bf5",
+  "line": "d4 Nf6 Nc3 d5 Bf4 c6 e3 Bf5 Nf3 e6 Ne5 Nbd7",
+  "marks": [
+   "e5",
+   "g4",
+   "f5",
+   "h4",
+   "e2"
+  ],
+  "p": [
+   "He has the solid ...c6, ...e6 set-up with the bishop outside. Your knight is on e5.",
+   "You gain time with the pawns against his bishop, or you trade and castle.",
+   "Level."
+  ]
+ },
+ "you": [
+  [
+   "g4 and h4",
+   "Chase the bishop: ...Bg6 h4 and he must make room."
+  ],
+  [
+   "Bd3",
+   "Offer the bishops, calm and good."
+  ],
+  [
+   "Be2 and O-O",
+   "The quiet way."
+  ],
+  [
+   "Nxd7",
+   "Take the knight before he takes on e5."
+  ],
+  [
+   "Ne2 and c4",
+   "Free the c-pawn and hit d5."
+  ],
+  [
+   "Qf3",
+   "Behind g4 and looking at f7."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxe5",
+   "After Bxe5 your bishop is strong, but watch ...Nd7."
+  ],
+  [
+   "...Bb4",
+   "He pins c3. Nxd7 or Be2 and O-O."
+  ],
+  [
+   "...h5",
+   "He stops g4. Then g5 is a good square for your pieces."
+  ]
+ ],
+ "breaks": [
+  [
+   "g4",
+   "When his bishop cannot go to e4 with gain.",
+   "Not when your king has no home later."
+  ],
+  [
+   "c4",
+   "After the knight leaves c3."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "Until he asks it."
+  ],
+  [
+   "Bishop on d3",
+   "Against f5 and h7."
+  ],
+  [
+   "King on c1 or g1",
+   "Decide before you push the g-pawn."
+  ]
+ ],
+ "bad": [
+  "The knight on c3",
+  "It blocks the c-pawn. e2 is a good new place."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on f5",
+   "Light squares get weak."
+  ],
+  [
+   "bad",
+   "Your bishop on f4",
+   "It belongs to e5."
+  ]
+ ],
+ "slips": [
+  [
+   "Pushing g4 and then castling short",
+   "Your king is open."
+  ],
+  [
+   "Leaving f2 and e4 without a guard",
+   "...Ne4 or ...Qf6 tricks."
+  ]
+ ],
+ "end": "Even."
+}

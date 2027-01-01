@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "Giuoco Piano: open centre, one single pawn",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+",
+  "marks": [
+   "d4",
+   "e4",
+   "c4",
+   "f7",
+   "d5"
+  ],
+  "p": [
+   "You have pawns on d4 and e4, he gives check before you can use them. He then breaks with ...d5 and one pawn on d4 stays alone.",
+   "You have the open lines and the faster pieces. He has a good square on d5 in front of your pawn.",
+   "It is equal, but it is a game with many chances for an active player."
+  ]
+ },
+ "you": [
+  [
+   "Bd2",
+   "Answer the check and keep e4. After the trade the other knight comes to d2 and guards it."
+  ],
+  [
+   "exd5",
+   "When he plays ...d5, trade, or your pawn on e4 falls."
+  ],
+  [
+   "Qb3",
+   "Attacks d5 and f7 together with the bishop on c4."
+  ],
+  [
+   "O-O and Re1",
+   "The e-file is open and his king may still be on e8."
+  ],
+  [
+   "Ne5",
+   "The best post for the knight, guarded by d4."
+  ],
+  [
+   "Ne4 and Nc5",
+   "The other knight finds the hole behind his pawns."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxe4",
+   "He takes when you leave the pawn. With Bd2 he gets it back to you, with Nc3 it is a real gambit."
+  ],
+  [
+   "...d5",
+   "His freeing move. It always comes. Be ready with exd5 and Qb3."
+  ],
+  [
+   "...Nce7 and ...c6",
+   "He holds d5 and wants to trade pieces."
+  ]
+ ],
+ "breaks": [
+  [
+   "d5",
+   "When he leaves the square for one move.",
+   "Not when it only gives him e5 and c5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c4 or b3",
+   "Against d5 and f7."
+  ],
+  [
+   "Queen on b3",
+   "Two targets at once."
+  ],
+  [
+   "Rooks on e1 and c1",
+   "Both files are open."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "It gives you e5 and c5, but in an endgame it is a target."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on d5",
+   "The guard of his whole position."
+  ],
+  [
+   "bad",
+   "All the small pieces",
+   "Then only the weak d-pawn is left."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing slowly because the centre looks nice",
+   "The centre lasts two moves. Use the time."
+  ],
+  [
+   "Forgetting ...Nxe4",
+   "Count e4 before each developing move."
+  ]
+ ],
+ "end": "His, a little: the pawn on d4 needs help. Keep rooks on and play on the c-file."
+}

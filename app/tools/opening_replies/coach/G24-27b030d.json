@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Falkbeer: your knight is on g3",
+  "line": "e4 e5 f4 d5 exd5 e4 d3 Nf6 dxe4 Nxe4 Qd3 Bf5 Nc3 Qe7 Be3 Ng3 Qd2",
+  "marks": [
+   "h1",
+   "g3",
+   "b4",
+   "e4",
+   "d7"
+  ],
+  "p": [
+   "Your knight jumped to g3 with a discovered line from e7 to e3. His queen blocked with d2.",
+   "You can take the rook on h1 or the bishop on f1.",
+   "About equal, very sharp."
+  ]
+ },
+ "you": [
+  [
+   "...Nxh1",
+   "Take the rook."
+  ],
+  [
+   "...Nxf1",
+   "The safe way: a bishop for the knight, then his king is stuck."
+  ],
+  [
+   "...Nd7 and ...Nf6",
+   "Develop at once, he is ahead."
+  ],
+  [
+   "...O-O-O",
+   "Your king leaves the e-file."
+  ],
+  [
+   "...Qb4",
+   "At b2 and trade queens."
+  ],
+  [
+   "...Be4",
+   "Covers g2 and helps the knight on h1."
+  ]
+ ],
+ "them": [
+  [
+   "O-O-O",
+   "He gives the rook for time. Re1 is next: be careful on the e-file."
+  ],
+  [
+   "Nb5 or d6",
+   "At c7. ...Kd8 or ...cxd6."
+  ],
+  [
+   "hxg3",
+   "Only if you forget to move the knight."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c6",
+   "Opens the centre only when your king is safe.",
+   "Not with your king on e8."
+  ],
+  [
+   "...h5-h4",
+   "To help the knight on h1 get out."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e4 or f5",
+   "At c2 and g2."
+  ],
+  [
+   "Queen on e7 or b4",
+   "The file or the trade."
+  ],
+  [
+   "Knight on f6",
+   "d5 and e4."
+  ]
+ ],
+ "bad": [
+  "The knight on h1",
+  "It may be lost. The rook was worth it."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "You have more material."
+  ],
+  [
+   "bad",
+   "Time for more pawns",
+   "Develop."
+  ]
+ ],
+ "slips": [
+  [
+   "...Qh4 or ...Ne4",
+   "The rook was hanging. Take something."
+  ],
+  [
+   "Staying on e8",
+   "Re1 pins all."
+  ]
+ ],
+ "end": "Good for you: an exchange more."
+}

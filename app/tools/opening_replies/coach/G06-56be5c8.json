@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Morra with ...a6: he wants ...b5",
+  "line": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 a6 Bc4 e6 O-O",
+  "marks": [
+   "b3",
+   "d5",
+   "e2",
+   "a4",
+   "f4"
+  ],
+  "p": [
+   "He goes for the bishop on c4 with ...b5. That costs him time in development.",
+   "You have all pieces out soon. Sacrifices on d5, e6 and b5 are always there.",
+   "Close to equal in practice."
+  ]
+ },
+ "you": [
+  [
+   "Bb3 or Bd3",
+   "b3 at e6, d3 behind e4."
+  ],
+  [
+   "Bf4",
+   "Takes d6 and c7."
+  ],
+  [
+   "Qe2 and Rfd1",
+   "The Morra set-up."
+  ],
+  [
+   "Nd5",
+   "A sacrifice: ...exd5 exd5 and the e-file is open to his king."
+  ],
+  [
+   "a4",
+   "Breaks b5."
+  ],
+  [
+   "Rac1",
+   "At c6."
+  ]
+ ],
+ "them": [
+  [
+   "...b5",
+   "Step back and then hit with a4 or Nd5."
+  ],
+  [
+   "...Nge7 and ...Ng6",
+   "He guards e5 and castles. e5 or h4."
+  ],
+  [
+   "...Bb7 and ...Na5",
+   "He hunts b3. Bd3 or let it be taken."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When his king is on e8.",
+   "Not when b7 gets an open line for free."
+  ],
+  [
+   "a4",
+   "Right after ...b5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b3 or d3",
+   "Know which plan."
+  ],
+  [
+   "Rook on d1",
+   "At d7."
+  ],
+  [
+   "Bishop on f4",
+   "Dark squares."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4",
+  "It gets hit at once. Know its next square."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on c6",
+   "d5 and e5 are free."
+  ],
+  [
+   "bad",
+   "Queens",
+   "No attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting until he castles",
+   "Your plus is his king on e8."
+  ],
+  [
+   "A sacrifice on d5 with no rook on e1 or d1",
+   "Count pieces first."
+  ]
+ ],
+ "end": "A pawn down. Active pieces needed."
+}

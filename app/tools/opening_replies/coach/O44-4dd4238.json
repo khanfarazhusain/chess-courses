@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "A pawn for the attack",
+  "line": "d4 e6 c4 b6 Nc3 Bb7 e4 Bb4 f3 f5 exf5 Nh6",
+  "marks": [
+   "h4",
+   "f5",
+   "g2",
+   "c3",
+   "e6"
+  ],
+  "p": [
+   "You gave a pawn and your pieces come out with threats. The check on h4 is always there.",
+   "His king has no quick home. Your bishop on b7 looks at f3 and g2.",
+   "The engine prefers him a little. Over the board you have the easy moves."
+  ]
+ },
+ "you": [
+  [
+   "...Nf5",
+   "After fxe6 it jumps in and looks at d4, e3 and g3."
+  ],
+  [
+   "...Qh4+",
+   "Makes him lose castling or break his pawns."
+  ],
+  [
+   "...O-O",
+   "The rook comes on the f-file."
+  ],
+  [
+   "...dxe6",
+   "Open the d-file for the queen."
+  ],
+  [
+   "...Bd6",
+   "Later, towards h2 and g3."
+  ],
+  [
+   "...Nc6 and ...O-O-O",
+   "Another way for the king."
+  ]
+ ],
+ "them": [
+  [
+   "Nge2 and Nf4",
+   "He stops ...Qh4+ and hits e6. ...O-O and press f4."
+  ],
+  [
+   "Bxh6",
+   "He trades. ...Qh4+ first, or take back and use the g-file."
+  ],
+  [
+   "Bd3 and Kf1",
+   "He hides by hand. Keep the files open."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When his king is in the centre and d4 is pinned down.",
+   "Not when he can answer d5 with more space."
+  ],
+  [
+   "...dxe6",
+   "When development matters more than a check."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f5",
+   "All roads start there."
+  ],
+  [
+   "Queen on h4",
+   "With g3 weak."
+  ],
+  [
+   "Rook on f8",
+   "Against f3."
+  ]
+ ],
+ "bad": [
+  "The bishop on b4",
+  "Good while c3 is pinned. Then d6."
+ ],
+ "trades": [
+  [
+   "good",
+   "His defender on g1-e2-g3",
+   "Each one counts."
+  ],
+  [
+   "bad",
+   "Queens",
+   "Then he has just a pawn more."
+  ]
+ ],
+ "slips": [
+  [
+   "...c5 at once",
+   "d5 closes your best bishop."
+  ],
+  [
+   "Giving checks without development",
+   "The king gets safe and your queen gets chased."
+  ]
+ ],
+ "end": "Not yours: you are a pawn down. Play in the middlegame."
+}

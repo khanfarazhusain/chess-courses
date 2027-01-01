@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Exchange with the knight on e2",
+  "line": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Nge2 Re8",
+  "marks": [
+   "f3",
+   "e4",
+   "b4",
+   "c2",
+   "g3"
+  ],
+  "p": [
+   "The pawns are fixed: d4 against d5, and you have the half-open c-file.",
+   "With the knight on e2 your big plan is f3 and e4. The small plan is b4-b5.",
+   "You have a small, long plus."
+  ]
+ },
+ "you": [
+  [
+   "O-O",
+   "First."
+  ],
+  [
+   "Qc2",
+   "At h7 and behind the c-file."
+  ],
+  [
+   "f3",
+   "Prepares e4 and covers g4."
+  ],
+  [
+   "Rae1 or Rad1",
+   "Behind the centre."
+  ],
+  [
+   "e4",
+   "The dream break."
+  ],
+  [
+   "Rb1, b4 and b5",
+   "The other plan: a weak pawn on c6."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne4",
+   "He trades. Bxe7 and Bxe4."
+  ],
+  [
+   "...c6 and ...Nf8",
+   "Solid. Choose your plan now."
+  ],
+  [
+   "...c5",
+   "He breaks. dxc5 and d5 is weak."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With f3, Qc2 and rooks ready.",
+   "Not when d4 and e4 get blocked and weak."
+  ],
+  [
+   "b5",
+   "With the rook on b1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g3 or f4",
+   "At f5, d5 and h5."
+  ],
+  [
+   "Bishop on d3",
+   "At h7."
+  ],
+  [
+   "Rook on e1",
+   "Behind e4."
+  ]
+ ],
+ "bad": [
+  "The knight on e2",
+  "It serves f3 and e4. Without that plan it is in the way."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "The square e5 and your centre."
+  ],
+  [
+   "bad",
+   "Your bishop on d3",
+   "Light squares around his king."
+  ]
+ ],
+ "slips": [
+  [
+   "Mixing f3 and b4",
+   "One plan needs all pieces."
+  ],
+  [
+   "Forgetting e3 after f3",
+   "The pawn is weak on the open e-file."
+  ]
+ ],
+ "end": "A little better for you: pressure on c6."
+}

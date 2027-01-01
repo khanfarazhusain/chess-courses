@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Wing Gambit: trade on f8, then c4",
+  "line": "e4 c5 b4 cxb4 a3 bxa3 Bxa3 Nc6 d4 d5 exd5 Qxd5 Nf3 e6",
+  "marks": [
+   "f8",
+   "c4",
+   "d4",
+   "a1",
+   "d5"
+  ],
+  "p": [
+   "Your bishop on a3 meets his bishop on f8. If you take, his king loses castling.",
+   "Then c4 hits the queen and your centre rolls.",
+   "You are a little better, a pawn down."
+  ]
+ },
+ "you": [
+  [
+   "Bxf8",
+   "First. The king takes."
+  ],
+  [
+   "c4",
+   "Chase the queen."
+  ],
+  [
+   "Nc3",
+   "Before or after c4, with time."
+  ],
+  [
+   "Be2 and O-O",
+   "Your king is quickly safe, his is not."
+  ],
+  [
+   "Ra5 or Rb1",
+   "The open files."
+  ],
+  [
+   "d5",
+   "When all pieces are ready."
+  ]
+ ],
+ "them": [
+  [
+   "...Qa5+",
+   "Nc3 or Nbd2. Count the c3 knight."
+  ],
+  [
+   "...Nf6 and ...g6, ...Kg7",
+   "He walks home by hand. Be faster: d5."
+  ],
+  [
+   "...Bd7 and ...Rc8",
+   "At c4. Qb3."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "As soon as the bishops are gone.",
+   "Not when d4 falls because of it."
+  ],
+  [
+   "d5",
+   "With the rook on e1 or d1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on b3",
+   "At b7 and d5."
+  ],
+  [
+   "Rooks on a1 and b1",
+   "The gift of the gambit."
+  ],
+  [
+   "Knight on c3",
+   "For d5."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "e2 is enough, d3 better when c4 is safe."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops",
+   "His king stays open."
+  ],
+  [
+   "bad",
+   "Queens early",
+   "You need threats."
+  ]
+ ],
+ "slips": [
+  [
+   "Bd3 or Bb2",
+   "He keeps castling and has a clean extra pawn."
+  ],
+  [
+   "Taking back pawns",
+   "Play for the king first."
+  ]
+ ],
+ "end": "A pawn down, but a- and b-file give you counterplay."
+}

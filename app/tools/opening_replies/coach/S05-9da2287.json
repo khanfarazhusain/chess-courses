@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "White takes on e4 at once",
+  "line": "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 Nc3 Ne4",
+  "marks": [
+   "e4",
+   "e5",
+   "g5",
+   "d4",
+   "c5"
+  ],
+  "p": [
+   "Your knight went to e4 and was taken. You take back with the d-pawn or f-pawn. That pawn takes f3 from his knight.",
+   "He then trades your dark bishop with Bg5. You need quick development.",
+   "He is better by a small, real margin."
+  ]
+ },
+ "you": [
+  [
+   "...dxe4",
+   "Opens the d-file against d4."
+  ],
+  [
+   "...fxe4",
+   "Opens the f-file for your rook."
+  ],
+  [
+   "...Be7",
+   "After Bg5. Trade and put the queen on e7."
+  ],
+  [
+   "...O-O",
+   "At once."
+  ],
+  [
+   "...Nd7",
+   "Ask his knight on e5."
+  ],
+  [
+   "...c5",
+   "Against d4, the only weak pawn he has."
+  ]
+ ],
+ "them": [
+  [
+   "Bg5",
+   "He wants the dark squares. ...Be7, not ...Nf6 games."
+  ],
+  [
+   "Ne5 or Nd2",
+   "e5 as a post, d2 against e4. ...Nd7 and a guard of e4."
+  ],
+  [
+   "f3",
+   "He breaks your pawn. Trade and use the file."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After castling.",
+   "Not when d6 becomes a hole for his knight."
+  ],
+  [
+   "...e5",
+   "When his knight has left e5: you are free."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e7",
+   "After the bishop trade."
+  ],
+  [
+   "Rook on d8 or f8",
+   "On the file you opened."
+  ],
+  [
+   "Knight on d7",
+   "Against e5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "...b6 and ...Bb7 supports e4."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on e5",
+   "The only piece that sits in your camp."
+  ],
+  [
+   "bad",
+   "Queens when e4 is weak",
+   "The pawn needs her help."
+  ]
+ ],
+ "slips": [
+  [
+   "Moving the bishop on d6 and not taking back",
+   "You are a piece down."
+  ],
+  [
+   "Jumping to e4 before castling",
+   "Next time first ...O-O."
+  ]
+ ],
+ "end": "His, a little: e4 may be weak. Counter with the d-file."
+}

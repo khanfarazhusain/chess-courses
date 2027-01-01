@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Danish classical: one pawn for two bishops",
+  "line": "e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 Nf6 Nc3 d5 exd5 Bd6 Nf3 O-O O-O a6 Re1 Nbd7 Ne4",
+  "marks": [
+   "e4",
+   "h4",
+   "d4",
+   "b2",
+   "d5"
+  ],
+  "p": [
+   "He gave back part of the material and has a healthy game. You have a far pawn on d5 and active pieces.",
+   "The rook lands on e4 and goes to the king's side.",
+   "Honest word: he is better. Your chance is the king."
+  ]
+ },
+ "you": [
+  [
+   "Rxe4",
+   "After ...Nxe4. The rook is on its way."
+  ],
+  [
+   "Rh4",
+   "At h7."
+  ],
+  [
+   "Qd4 or Qd3",
+   "A threat on g7 or h7."
+  ],
+  [
+   "Bd3",
+   "Out of ...b5 and at h7."
+  ],
+  [
+   "Re1",
+   "The other rook on the open file."
+  ],
+  [
+   "Ng5",
+   "When h7 is already under fire."
+  ]
+ ],
+ "them": [
+  [
+   "...b5 and ...Nc5",
+   "He chases the bishop and rook. Keep the threats going."
+  ],
+  [
+   "...Nxd3",
+   "He takes an attacker. Qxd3 looks at h7 right away."
+  ],
+  [
+   "...h6",
+   "It makes a target for the rook on h4 and the queen."
+  ]
+ ],
+ "breaks": [
+  [
+   "d6",
+   "When it cuts his queen from the king.",
+   "Not when the pawn just falls."
+  ],
+  [
+   "f4",
+   "If your king is safe and e5 is needed."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on b2",
+   "At g7, all game."
+  ],
+  [
+   "Rook on h4",
+   "The third row road to the king."
+  ],
+  [
+   "Queen on d4",
+   "Together with the b2 bishop."
+  ]
+ ],
+ "bad": [
+  "The pawn on d5",
+  "It blocks your c4 bishop. Move the bishop to d3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6 or d7",
+   "The guards of h7 and f6."
+  ],
+  [
+   "bad",
+   "The bishop on b2",
+   "Your compensation."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on e4 with anything else",
+   "It costs a piece."
+  ],
+  [
+   "Playing for the d5 pawn",
+   "Play for the king."
+  ]
+ ],
+ "end": "A pawn down with no attack: avoid it."
+}

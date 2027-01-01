@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Old Indian: give the centre or wait",
+  "line": "d4 Nf6 c4 d6 Nc3 e5 Nf3 Nbd7 a3 Be7 e4 O-O Be2 c6",
+  "marks": [
+   "e5",
+   "d4",
+   "c5",
+   "e4",
+   "a3"
+  ],
+  "p": [
+   "You have a King's Indian without the long bishop. It is solid and a bit passive.",
+   "White played a3 for b4. That costs time: use it with ...a5 and ...exd4.",
+   "He has more space and a clear small plus."
+  ]
+ },
+ "you": [
+  [
+   "...exd4",
+   "Opens the e-file, and your knight gets c5."
+  ],
+  [
+   "...Nc5",
+   "Attacks e4. After ...a5 nobody chases it."
+  ],
+  [
+   "...Re8 and ...Bf8",
+   "The rook looks at e4."
+  ],
+  [
+   "...a5",
+   "Against b4."
+  ],
+  [
+   "...Qc7 or ...Qb6",
+   "Connects the rooks."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He closes. Then ...a5 and ...Nc5 are easy."
+  ],
+  [
+   "f3 and Be3",
+   "He holds e4. Then ...d5 comes into question."
+  ],
+  [
+   "b4",
+   "He takes c5. ...a5 breaks it."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When your rook on e8 and the c-pawn help.",
+   "Not when e4-e5 comes with time."
+  ],
+  [
+   "...a5",
+   "Before b4.",
+   "Not after it with b6 weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c5",
+   "Against e4, b3, d3."
+  ],
+  [
+   "Rook on e8",
+   "Behind it."
+  ],
+  [
+   "Bishop on f8",
+   "Then ...g6 and ...Bg7 is possible."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "Modest. f8-g7 is the better diagonal."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on d4",
+   "More room for you."
+  ],
+  [
+   "bad",
+   "The light bishop for a knight when e6 and f5 are weak",
+   "Keep it."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with everything",
+   "He plays b4, c5 and breaks through."
+  ],
+  [
+   "...Ng4 with no plan",
+   "Just moves back."
+  ]
+ ],
+ "end": "Slightly worse for space, but there is no weakness except d6."
+}

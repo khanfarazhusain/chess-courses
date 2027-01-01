@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Stonewall: first the knight to e5",
+  "line": "d4 d5 e3 Nf6 Bd3 e6 f4 c5 c3 Nc6 Nf3 Qc7 O-O Bd6",
+  "marks": [
+   "e5",
+   "f4",
+   "d4",
+   "h3",
+   "b2"
+  ],
+  "p": [
+   "He looks at f4 and e5 with queen and bishop. The Stonewall still stands.",
+   "Go to e5 now. Then you have an easy attack with the rook on f3.",
+   "Close to equal."
+  ]
+ },
+ "you": [
+  [
+   "Ne5",
+   "The main post."
+  ],
+  [
+   "Nd2 and Ndf3",
+   "A second knight behind the first."
+  ],
+  [
+   "b3 and Bb2",
+   "The sleeping bishop comes to work behind the centre."
+  ],
+  [
+   "Rf3 and Rh3",
+   "The heavy attack."
+  ],
+  [
+   "Qh5 or Qf3",
+   "With Bd3 at h7."
+  ],
+  [
+   "c4",
+   "In the centre when the b2 bishop is ready."
+  ]
+ ],
+ "them": [
+  [
+   "...Ne4",
+   "He takes the mirror post. Trade it or chase it with Nd2."
+  ],
+  [
+   "...Ne7 and ...f6",
+   "He kicks the knight. Have a second knight or an exchange ready."
+  ],
+  [
+   "...b6 and ...Ba6",
+   "He trades your attacker. Decide early whether you want that."
+  ]
+ ],
+ "breaks": [
+  [
+   "g4",
+   "When the knight on e5 stands.",
+   "Not when his rook gets the g-file first."
+  ],
+  [
+   "c4",
+   "With the bishop on b2."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "It blocks his bishop on d6."
+  ],
+  [
+   "Rook on h3",
+   "At h7."
+  ],
+  [
+   "Bishop on b2",
+   "It waits for dxe5 or c4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "Your problem piece. b3 and Bb2 or Bd2-e1-h4."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on d6",
+   "The dark squares and e5."
+  ],
+  [
+   "bad",
+   "The bishop on d3",
+   "Without it h7 is safe."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting with Ne5",
+   "He plays ...Ne4 or ...cxd4 first."
+  ],
+  [
+   "Forgetting e4",
+   "Once he has a knight there, he has the better Stonewall."
+  ]
+ ],
+ "end": "Even. The pawns on dark squares make the bishop on c1 bad: keep a knight."
+}

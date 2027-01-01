@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "The Tango against the big centre",
+  "line": "d4 Nf6 c4 Nc6 d5 Ne5 e4 e6 f4 Ng6 Bd3 exd5 cxd5 Bc5",
+  "marks": [
+   "e7",
+   "e5",
+   "c5",
+   "g4",
+   "f2"
+  ],
+  "p": [
+   "White has four pawns in front and not one piece that guards his king. Your bishop on c5 stops him from castling.",
+   "The push e5 is his next move. You must know the answer.",
+   "About level in practice, very sharp."
+  ]
+ },
+ "you": [
+  [
+   "...Qe7",
+   "After e5. The pawn is pinned to his king."
+  ],
+  [
+   "...d6",
+   "Break the centre at once."
+  ],
+  [
+   "...Ng4",
+   "Towards e3 and f2."
+  ],
+  [
+   "...O-O",
+   "Gets the rook to e8 quickly."
+  ],
+  [
+   "...Nh4 or ...Nh5",
+   "Against g2 and f4."
+  ]
+ ],
+ "them": [
+  [
+   "e5",
+   "The main question. ...Qe7, not ...Ng8 and not a pawn grab on d5."
+  ],
+  [
+   "Nf3 and Qe2",
+   "He guards and wants to castle by hand. Open the e-file now."
+  ],
+  [
+   "Nc3 and Na4",
+   "He hunts the bishop on c5. Go to b4 or b6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d6",
+   "As soon as e5 is pinned.",
+   "Not when e6 locks your bishop on c8."
+  ],
+  [
+   "...c6",
+   "To hit d5 when the king is still on e1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on e7",
+   "On the line with his king."
+  ],
+  [
+   "Bishop on c5",
+   "Against g1 and f2."
+  ],
+  [
+   "Rook on e8",
+   "After castling."
+  ]
+ ],
+ "bad": [
+  "The knight on g6",
+  "f5 can chase it. Have h4 or e5 ready."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on d3",
+   "e4 and f5 get weak."
+  ],
+  [
+   "bad",
+   "Queens while his king is open",
+   "Keep the attack."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nxd5 after e5",
+   "Bxg6 and Qxd5 win a piece."
+  ],
+  [
+   "Going back with everything",
+   "The Tango works only forward."
+  ]
+ ],
+ "end": "Good for you: his pawns are too far up."
+}

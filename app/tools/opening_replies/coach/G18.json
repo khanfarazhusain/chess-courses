@@ -116,5 +116,61 @@
    "Good players see it. You need the normal plan."
   ]
  ],
- "end": "Equal. Your pawns are healthy, his c-pawn can become a target. He has a little more space."
+ "end": "Equal. Your pawns are healthy, his c-pawn can become a target. He has a little more space.",
+ "game": {
+  "t": "The pawn on b3 beats two rooks",
+  "intro": "The Budapest gives Black an easy game with equal pawns. Later one rook move decides a balanced ending.",
+  "who": [
+   "Sharafiyev, Aliriza",
+   "Abdilkhair, Abilmansur",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/broadcast/kazakhstan-championship-semifinal-2026--open/round-1/LOYegBYN/vbFjbDwj",
+  "ev": "Kazakhstan Championship Semifinal 2026 | Open",
+  "m": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 a3 Bxd2+ Qxd2 d6 Be2 O-O O-O b6 Rac1 Bb7 Rfd1 a5 b4 Nd7 Bd3 Bc6 Bb1 Rfe8 Re1 Qf6 e4 axb4 axb4 Ra3 f3 Ne5 c5 dxc5 bxc5 b5 Bxe5 Rxe5 Ba2 b4 Bd5 Bxd5 exd5 b3 Rxe5 Qxe5 Re1 Ra1 Rxa1 Qxa1+ Kf2 Qa2 Ke3 b2 d6 b1=Q d7 Qg1+",
+  "stops": [
+   [
+    11,
+    "White holds on to e5. Attack it again.",
+    "...Qe7. Three pieces attack the pawn. He cannot keep it."
+   ],
+   [
+    17,
+    "He attacks your bishop with a3. Go back?",
+    "...Bxd2+. Trade. Your knight on e5 stays and the pawns are equal."
+   ],
+   [
+    21,
+    "Nothing is urgent.",
+    "...O-O. Safe king, sound pawns. This is why the Budapest is easy to play."
+   ],
+   [
+    41,
+    "He guarded e4 with f3. Where is your knight best?",
+    "...Ne5. The old Budapest square. It attacks c4 and f3."
+   ],
+   [
+    51,
+    "He offers the bishops.",
+    "...Bxd5. Take. Your b-pawn becomes a runner."
+   ],
+   [
+    57,
+    "He attacks your queen with the rook. She can go away. Is there something better?",
+    "...Ra1. The rook attacks his rook from the last row. If he takes your queen, you take on e1 with check and the b-pawn becomes a queen."
+   ],
+   [
+    63,
+    "Push.",
+    "...b2. Nobody can stop it."
+   ],
+   [
+    67,
+    "You have two queens. Use the new one.",
+    "...Qg1+. Check, and his king is caught in the middle of the board."
+   ]
+  ],
+  "last": "Equal pawns, no weaknesses, a knight on e5. Then wait for your chance, and know where your passed pawn is."
+ }
 }

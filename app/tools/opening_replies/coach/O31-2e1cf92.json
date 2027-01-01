@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "The quiet Benoni with g3",
+  "line": "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O",
+  "marks": [
+   "d5",
+   "d6",
+   "e5",
+   "b5",
+   "g7"
+  ],
+  "p": [
+   "White plays without e4 for now. His bishop on g2 guards d5. So there is no fast attack against you.",
+   "But your target e4 is also missing. You need ...b5 and the e5 square.",
+   "He has a little more, you have a clear plan."
+  ]
+ },
+ "you": [
+  [
+   "...Re8",
+   "The open file."
+  ],
+  [
+   "...a6 and ...Nbd7",
+   "The usual set-up."
+  ],
+  [
+   "...Rb8 and ...b5",
+   "Your break."
+  ],
+  [
+   "...Ne5",
+   "Trade the knight on f3 or look at c4."
+  ],
+  [
+   "...Ne4",
+   "With e4 not guarded by a pawn, a trade is good for you."
+  ]
+ ],
+ "them": [
+  [
+   "Nd2-c4",
+   "Against d6. ...Ne5 or ...Nb6 trades it."
+  ],
+  [
+   "a4 and a5",
+   "He fixes b6. ...b5 axb6 and you get the b-file."
+  ],
+  [
+   "Bf4",
+   "Again d6. ...Ne4 or ...Qe7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "With the rook on b8.",
+   "Not before the knight on c3 is chased or traded."
+  ],
+  [
+   "...g5",
+   "Sometimes, to take f4 and give e5 to the knight.",
+   "Not when your king is open to h4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "Against c4, f3."
+  ],
+  [
+   "Rook on e8 and b8",
+   "Both your files."
+  ],
+  [
+   "Bishop on g7",
+   "The long diagonal."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "f5 is good here because e4 has not been played."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights",
+   "Space hurts less."
+  ],
+  [
+   "bad",
+   "The bishop on g7",
+   "Never for a knight on c3 unless you win something."
+  ]
+ ],
+ "slips": [
+  [
+   "Doing nothing with ...b5",
+   "Then a5 and Nc4 tie you."
+  ],
+  [
+   "Letting Nc4 and Bf4 come together",
+   "d6 falls."
+  ]
+ ],
+ "end": "Your majority on the queen's side counts. Good if d6 is safe."
+}

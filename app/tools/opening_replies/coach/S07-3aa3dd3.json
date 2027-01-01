@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Hippo: he wants your bishop on g7",
+  "line": "e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Be2 b6 O-O Bb7 Be3 Nd7 Qd2 e6 Rad1 Ne7",
+  "marks": [
+   "h6",
+   "g7",
+   "e5",
+   "b5",
+   "c5"
+  ],
+  "p": [
+   "Your pieces stand behind a wall on the third row. He plays Bh6 to trade the king's guard.",
+   "You may castle now and then open the centre.",
+   "He has more space and is better. The wall must bite at some point."
+  ]
+ },
+ "you": [
+  [
+   "...O-O",
+   "The normal answer to Bh6."
+  ],
+  [
+   "...h6",
+   "If you want to stop Bh6, and then the king waits in the centre."
+  ],
+  [
+   "...b5",
+   "Space on the queen's side and the c5 square later."
+  ],
+  [
+   "...e5",
+   "The break after castling."
+  ],
+  [
+   "...c5",
+   "The other break, against d4."
+  ],
+  [
+   "...Nf6",
+   "A guard of h7 if he comes with h4."
+  ]
+ ],
+ "them": [
+  [
+   "Bh6, h4 and h5",
+   "The attack. Open the centre with ...e5 or ...c5 right then."
+  ],
+  [
+   "e5",
+   "He closes your bishop. ...d5 or trade and ...Nd5."
+  ],
+  [
+   "d5",
+   "He hits e6. Trade or ...e5 and the centre is closed."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When d4 is attacked three times.",
+   "Not when d6 falls after dxc5."
+  ],
+  [
+   "...e5",
+   "When his bishop on h6 stands far from the centre."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishops on b7 and g7",
+   "Both against the centre."
+  ],
+  [
+   "Knight on e7",
+   "To c6 or f5."
+  ],
+  [
+   "Rook on e8",
+   "Behind e5."
+  ]
+ ],
+ "bad": [
+  "The knight on e7",
+  "It blocks the queen. Move it when you break."
+ ],
+ "trades": [
+  [
+   "good",
+   "Dark bishops, if your king has the knight on f6",
+   "The attack is slower."
+  ],
+  [
+   "bad",
+   "Your bishop on b7",
+   "The pressure on e4 is the counterplay."
+  ]
+ ],
+ "slips": [
+  [
+   "Waiting too long",
+   "The Hippo needs one break, not ten small moves."
+  ],
+  [
+   "...Kf8",
+   "Your rook is out of the game."
+  ]
+ ],
+ "end": "Slightly his because of space. Aim at e4."
+}

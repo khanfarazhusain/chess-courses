@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Declined: his queen and king on one file",
+  "line": "e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 Qe7 Bd3 Nd5",
+  "marks": [
+   "g3",
+   "f4",
+   "d5",
+   "e4",
+   "b3"
+  ],
+  "p": [
+   "He did not take f4 and lost time. His knight on d5 attacks f4, and your e-pawn is pinned by the queen on e7.",
+   "Guard f4 quietly, castle, and then the knight on d5 is in danger.",
+   "You are clearly better."
+  ]
+ },
+ "you": [
+  [
+   "g3",
+   "Guards f4. Now castling threatens to win the knight."
+  ],
+  [
+   "O-O",
+   "After that the pin is gone."
+  ],
+  [
+   "Qe2 and Rae1",
+   "Everything behind e4."
+  ],
+  [
+   "Nc4",
+   "Towards e5 and e3."
+  ],
+  [
+   "f5",
+   "When his bishop wants to come out."
+  ],
+  [
+   "e5",
+   "After castling, when d6 is pinned down."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxf4",
+   "Look whether the e-file or d5 wins it back. With g3 he cannot."
+  ],
+  [
+   "...Nb6",
+   "He goes home. You have a free centre."
+  ],
+  [
+   "...Bg4",
+   "A pin on f3. Qb3 or h3."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "With rooks on e1 and f1.",
+   "Not when d5 becomes his post."
+  ],
+  [
+   "d5",
+   "To shut his bishop and take c6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3 or b1",
+   "At h7."
+  ],
+  [
+   "Rooks on e1 and f1",
+   "Behind the big pawns."
+  ],
+  [
+   "Knight on f3",
+   "For g5."
+  ]
+ ],
+ "bad": [
+  "The knight on d2",
+  "It waits for c4 or b3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight when it comes back to f6",
+   "Your pawns roll."
+  ],
+  [
+   "bad",
+   "Queens without a reason",
+   "Your centre is an attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on d5 while your king is on e1",
+   "Your pawn on e4 is pinned."
+  ],
+  [
+   "Castling before f4 is safe",
+   "...Ne3 or ...Nxf4."
+  ]
+ ],
+ "end": "Good for you: pawns on d4 and e4."
+}

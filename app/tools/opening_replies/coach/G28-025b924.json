@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Cochrane with ...Nc6",
+  "line": "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4 Nc6 Nc3",
+  "marks": [
+   "c4",
+   "h3",
+   "e3",
+   "f4",
+   "g7"
+  ],
+  "p": [
+   "His knight on c6 presses d4. He will put the king on g7 after ...g6.",
+   "You have the centre and time. No need to hurry.",
+   "He is a little better, with a hard defence to play."
+  ]
+ },
+ "you": [
+  [
+   "Bc4+",
+   "With check. He needs ...Be6 or ...d5 or a king move."
+  ],
+  [
+   "Be3",
+   "Holds d4."
+  ],
+  [
+   "h3",
+   "Takes g4 from his pieces."
+  ],
+  [
+   "f4",
+   "Space and e5."
+  ],
+  [
+   "Be2 and O-O",
+   "The calm way."
+  ],
+  [
+   "Qd2 and O-O-O",
+   "With a run of the g- and h-pawns."
+  ]
+ ],
+ "them": [
+  [
+   "...g6 and ...Kg7",
+   "His normal home. Then f4-f5 or h4."
+  ],
+  [
+   "...d5",
+   "He gives a pawn for air. e5 and go on."
+  ],
+  [
+   "...Bb4 or ...Bg4",
+   "At d4. h3 or f3."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When d4 is firm.",
+   "Not when ...d5 and ...Bf5 make a wall."
+  ],
+  [
+   "f5",
+   "Against g6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on e3",
+   "d4 and h6."
+  ],
+  [
+   "Bishop on c4 or e2",
+   "At the king, or out of ...d5."
+  ],
+  [
+   "Rook on f1",
+   "At f6."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Two guards needed: it holds the centre."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop",
+   "h6 and f6 get weak."
+  ],
+  [
+   "bad",
+   "Queens",
+   "No attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Losing d4",
+   "The centre is the compensation."
+  ],
+  [
+   "Forcing a mate that is not there",
+   "Three moves of development first."
+  ]
+ ],
+ "end": "A little worse. Three pawns would be enough, two are not."
+}

@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Fianchetto: a pawn on d5 to attack",
+  "line": "d4 Nf6 c4 g6 g3 d5 cxd5 Nxd5 Bg2 Bg7 Nf3 O-O O-O Nb6 Nc3 Nc6 e3 e5 d5 Na5",
+  "marks": [
+   "d5",
+   "e5",
+   "a5",
+   "c4",
+   "c6"
+  ],
+  "p": [
+   "White pushed d5 and your knight went to a5. His pawn is far forward and alone. Your knights look at c4.",
+   "You want ...c6 to trade that pawn and free your pieces.",
+   "He is a little better. Your structure is sound."
+  ]
+ },
+ "you": [
+  [
+   "...c6",
+   "Attack d5 at once."
+  ],
+  [
+   "...Nac4",
+   "After b4 the knight jumps in."
+  ],
+  [
+   "...bxc6 after dxc6",
+   "The c-pawn guards d5 and the b-file opens."
+  ],
+  [
+   "...Bf5 or ...Be6",
+   "Develop with a hit."
+  ],
+  [
+   "...Qe7 and ...Rd8",
+   "Against d5."
+  ]
+ ],
+ "them": [
+  [
+   "e4",
+   "He guards d5. ...c6 and ...f5 are both good answers."
+  ],
+  [
+   "b4",
+   "He chases the knight. ...Nac4."
+  ],
+  [
+   "Ne4 and Nc5",
+   "He goes for the hole c5. Trade it or chase with ...Qe7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c6",
+   "Now.",
+   "Not when d6 gives him a strong passed pawn with guard."
+  ],
+  [
+   "...f5",
+   "To take e4 from his pieces.",
+   "Not when e5 is then weak."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "Against b2, d2, e3."
+  ],
+  [
+   "Queen on e7",
+   "Centre and b4."
+  ],
+  [
+   "Bishop on e6 or f5",
+   "Open lines."
+  ]
+ ],
+ "bad": [
+  "The bishop on g7",
+  "e5 blocks it. ...e4 opens it at the right time."
+ ],
+ "trades": [
+  [
+   "good",
+   "His d5 pawn for your c-pawn",
+   "All your pieces come alive."
+  ],
+  [
+   "bad",
+   "Your knight on a5 for his bishop on g2 is good, but for a knight is not",
+   "Count what stays."
+  ]
+ ],
+ "slips": [
+  [
+   "Leaving the knight on a5",
+   "b4 or b3 wins it or puts it aside."
+  ],
+  [
+   "...e4 too early",
+   "e4 falls."
+  ]
+ ],
+ "end": "Equal after ...c6. The knights need c4 and d5."
+}

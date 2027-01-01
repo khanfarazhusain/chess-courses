@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Latvian: queens are off, pawns equal",
+  "line": "e4 e5 Nf3 f5 Nxe5 Nf6 exf5 Qe7 Qe2 d6 Nf3 Bxf5 Qxe7 Bxe7 Nd4 Bd7 Nc3",
+  "marks": [
+   "c5",
+   "d5",
+   "c6",
+   "d4",
+   "f8"
+  ],
+  "p": [
+   "You won the pawn back and the queens left. You have fast development and open files.",
+   "His knight on d4 can be chased with time.",
+   "He has a small plus, you have an easy game."
+  ]
+ },
+ "you": [
+  [
+   "...c5",
+   "Chase the knight."
+  ],
+  [
+   "...d5",
+   "The centre."
+  ],
+  [
+   "...Nc6",
+   "Develop at d4."
+  ],
+  [
+   "...O-O and ...Rae8",
+   "The e- and f-file."
+  ],
+  [
+   "...a6",
+   "Takes b5 away."
+  ],
+  [
+   "...d4",
+   "Chase c3 and take space."
+  ]
+ ],
+ "them": [
+  [
+   "Nf5 or Nf3",
+   "...Bxf5 or go on with ...Nc6."
+  ],
+  [
+   "Be2 and O-O",
+   "Normal. Press f2."
+  ],
+  [
+   "Nd5",
+   "A trade: Nxd5, and your c7 is safe."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d4",
+   "After ...c5 and ...d5.",
+   "Not when e4 and c4 get good squares for him."
+  ],
+  [
+   "...c4",
+   "To hold his d-pawn back."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on f8",
+   "At f2."
+  ],
+  [
+   "Rook on e8",
+   "At e1."
+  ],
+  [
+   "Knight on c6",
+   "d4 and b4."
+  ]
+ ],
+ "bad": [
+  "The bishop on d7",
+  "c6 or f5 is better later."
+ ],
+ "trades": [
+  [
+   "good",
+   "His better knight on d4",
+   "No more weak squares."
+  ],
+  [
+   "bad",
+   "Your active rooks",
+   "They are the play."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nc6 that lets him trade and break your pawns without gain",
+   "...c5 first."
+  ],
+  [
+   "Waiting",
+   "Your time plus is short."
+  ]
+ ],
+ "end": "Even. The king goes to the centre."
+}

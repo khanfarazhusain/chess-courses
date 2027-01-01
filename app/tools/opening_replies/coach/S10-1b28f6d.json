@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Torre: the knight to e5",
+  "line": "d4 Nf6 Nf3 e6 Bg5 h6 Bh4 d5 e3 Be7 Nbd2 O-O Bd3 b6",
+  "marks": [
+   "e5",
+   "f4",
+   "c5",
+   "d3",
+   "h7"
+  ],
+  "p": [
+   "He has a Queen's Gambit wall with ...b6. Your pieces stand as you want.",
+   "Ne5 is the key. After ...c5 and ...Nc6 you trade there.",
+   "A small plus for you."
+  ]
+ },
+ "you": [
+  [
+   "c3",
+   "Holds d4 when ...c5 comes."
+  ],
+  [
+   "Qe2",
+   "Stops ...Ba6 and helps e4."
+  ],
+  [
+   "Ne5 and f4",
+   "The attack."
+  ],
+  [
+   "O-O",
+   "Any moment."
+  ],
+  [
+   "Bxf6",
+   "When the bishop must take back and e4 follows with time."
+  ],
+  [
+   "e4",
+   "The central way to open his king."
+  ]
+ ],
+ "them": [
+  [
+   "...c5 and ...c4",
+   "He chases the bishop from d3. Go to c2, it still looks at h7. Then e4 or b3."
+  ],
+  [
+   "...Ba6",
+   "He trades your attacker. Qe2 first."
+  ],
+  [
+   "...Ne4",
+   "Bxe7, then trade on e4 and his pawn needs care."
+  ]
+ ],
+ "breaks": [
+  [
+   "e4",
+   "With Nd2 and Qe2.",
+   "Not when he gets a good square d5 and your d-pawn is alone."
+  ],
+  [
+   "f4",
+   "After Ne5."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e5",
+   "With f4 behind it."
+  ],
+  [
+   "Bishop on d3 or c2",
+   "At h7."
+  ],
+  [
+   "Queen on e2",
+   "Two jobs."
+  ]
+ ],
+ "bad": [
+  "The bishop on h4",
+  "Good while it pins. When the pin ends, g3."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "Dark squares around the king."
+  ],
+  [
+   "bad",
+   "Your bishop on d3",
+   "The attacker."
+  ]
+ ],
+ "slips": [
+  [
+   "Pushing g4 for a quick mate",
+   "He takes it. Look first."
+  ],
+  [
+   "Allowing ...Ba6",
+   "The attack is over."
+  ]
+ ],
+ "end": "Even to a little better: e5 is a strong post."
+}

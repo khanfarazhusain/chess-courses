@@ -1,0 +1,111 @@
+{
+ "pos": {
+  "t": "The Blackburne trick is over",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O d6 d3 Nf6 Bg5",
+  "marks": [
+   "d4",
+   "c3",
+   "f4",
+   "f7",
+   "g5"
+  ],
+  "p": [
+   "He hoped you would take on e5. You traded knights instead, and now he has a pawn on d4 that stands alone in your half.",
+   "You are ahead in development and have the f-pawn free to move.",
+   "This is clearly better for you. No trick is left for him."
+  ]
+ },
+ "you": [
+  [
+   "Nd2",
+   "Guards e4 and goes to f3 or b3, where it attacks d4."
+  ],
+  [
+   "a4",
+   "Gives the bishop on c4 room and takes space."
+  ],
+  [
+   "f4",
+   "Opens the file for the rook on f1."
+  ],
+  [
+   "Qf3",
+   "After Nd2 or f4 the queen joins against f7."
+  ],
+  [
+   "c3",
+   "Attack the pawn on d4 and open the centre when he is not castled."
+  ],
+  [
+   "Bxf6",
+   "When the queen must take, or when your f4 follows with tempo."
+  ]
+ ],
+ "them": [
+  [
+   "...Be7 and ...O-O",
+   "Normal development. Keep going with Nd2 and f4."
+  ],
+  [
+   "...Be6",
+   "He trades your best bishop. After Bxe6 fxe6 his pawns are fixed."
+  ],
+  [
+   "...c6 and ...d5",
+   "He takes the centre. Trade on d5 and use the e-file."
+  ]
+ ],
+ "breaks": [
+  [
+   "f4",
+   "As soon as the knight on d2 guards e4.",
+   "Not when ...d5 hits e4 at once."
+  ],
+  [
+   "c3",
+   "Before he has castled.",
+   "Not when he can just push past."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d2 and f3",
+   "Against d4."
+  ],
+  [
+   "Rook on f1",
+   "Behind the f-pawn."
+  ],
+  [
+   "Bishop on c4",
+   "At f7."
+  ]
+ ],
+ "bad": [
+  "The knight on b1",
+  "Its best square c3 is taken by his pawn. Use d2."
+ ],
+ "trades": [
+  [
+   "good",
+   "Pieces that guard d4",
+   "The pawn becomes weak."
+  ],
+  [
+   "bad",
+   "Your bishop on c4 for nothing",
+   "It is the attacker of f7."
+  ]
+ ],
+ "slips": [
+  [
+   "Looking for a fast mate",
+   "Develop: he has no threat."
+  ],
+  [
+   "Forgetting d4 in your plan",
+   "It is a long term target."
+  ]
+ ],
+ "end": "Good for you: the d4 pawn and his cramped side."
+}

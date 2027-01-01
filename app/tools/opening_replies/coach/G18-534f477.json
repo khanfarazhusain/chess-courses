@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Budapest: f4 chases your knight",
+  "line": "d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Bc5 e3 Nc6 Be2 Ngxe5 Nxe5 Nxe5 O-O O-O",
+  "marks": [
+   "c6",
+   "e5",
+   "e6",
+   "f5",
+   "b6"
+  ],
+  "p": [
+   "You won the pawn back. He gains time with f4, but that leaves holes on e3 and e4.",
+   "Go back calmly and then use the e-file.",
+   "He has more space, you have a clear target."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "At d4 and ready for e5 again."
+  ],
+  [
+   "...Ng6",
+   "The other square. It looks at f4."
+  ],
+  [
+   "...Re8",
+   "At e3."
+  ],
+  [
+   "...d6",
+   "Opens the bishop on c8."
+  ],
+  [
+   "...a5",
+   "Keeps the bishop on c5 safe and a7 for it."
+  ],
+  [
+   "...Bf5 or ...b6 and ...Bb7",
+   "At e4."
+  ]
+ ],
+ "them": [
+  [
+   "f5",
+   "He goes for your king. Then e5 is your perfect square."
+  ],
+  [
+   "a3 and b4",
+   "He chases the bishop: a7 is its home."
+  ],
+  [
+   "Nc3 and Nd5",
+   "Trade it with ...Be6 or ...Ne7."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d5",
+   "When he has not developed.",
+   "Not when c4 takes it for free."
+  ],
+  [
+   "...f5",
+   "Stops f5 and holds e4."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on c5 or a7",
+   "At e3 and g1."
+  ],
+  [
+   "Rook on e8",
+   "At e3."
+  ],
+  [
+   "Knight on e5 after f5",
+   "No pawn can chase it."
+  ]
+ ],
+ "bad": [
+  "The knight after f4",
+  "It must move now. Everything else loses a piece."
+ ],
+ "trades": [
+  [
+   "good",
+   "His dark bishop",
+   "e3 and d4 fall weak."
+  ],
+  [
+   "bad",
+   "Your bishop on c5",
+   "The best piece."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nxc4 or ...a5 now",
+   "f4xe5 wins a piece."
+  ],
+  [
+   "Passive pieces",
+   "e3 is weak only if you attack it."
+  ]
+ ],
+ "end": "Good for you: e3 and e4."
+}

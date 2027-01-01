@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Trompowsky: you get the big centre",
+  "line": "d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6",
+  "marks": [
+   "d5",
+   "e4",
+   "c4",
+   "f3",
+   "e5"
+  ],
+  "p": [
+   "His knight went to e4 and back to f6. You won time and will have d5 and e4.",
+   "The queen on a5 and your pawn on c3 look at each other. It is like a Benoni with an extra move for you.",
+   "You are clearly a bit better."
+  ]
+ },
+ "you": [
+  [
+   "d5",
+   "Space now."
+  ],
+  [
+   "e4",
+   "The full centre."
+  ],
+  [
+   "Nd2 and Nc4",
+   "Chase the queen from a5."
+  ],
+  [
+   "Ne2 and Ng3",
+   "The other knight, since f3 is taken by a pawn."
+  ],
+  [
+   "a4",
+   "Stops ...b5."
+  ],
+  [
+   "Qd2",
+   "Breaks the line from a5 to e1."
+  ]
+ ],
+ "them": [
+  [
+   "...e6 and ...exd5",
+   "Take back with the e-pawn: d5 stands and the e-file is calm."
+  ],
+  [
+   "...d6 and ...g6",
+   "A Benoni. Play a4 and Nc4."
+  ],
+  [
+   "...cxd4",
+   "After d4xc5 or Qxd4 ideas you have free pieces. Watch the line a5-e1."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When d6 falls after it.",
+   "Not when your centre gets holes at d5 and e5."
+  ],
+  [
+   "c4",
+   "Only when the check on e1 is covered."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c4",
+   "At a5, d6 and e5."
+  ],
+  [
+   "Bishop on f4",
+   "At d6."
+  ],
+  [
+   "Knight on g3",
+   "For f5 and behind e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "After Ne2-g3 it gets free."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on g7 when it comes there",
+   "Dark squares and your space."
+  ],
+  [
+   "bad",
+   "Everything quickly",
+   "He is cramped. Make him stay so."
+  ]
+ ],
+ "slips": [
+  [
+   "Forgetting the pin on c3",
+   "The queen on a5 looks at your king."
+  ],
+  [
+   "dxc5 or passive moves",
+   "Your plus is space. Keep it."
+  ]
+ ],
+ "end": "Better for you: a free hand in the centre and d6 as a target."
+}

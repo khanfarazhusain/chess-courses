@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Urusov: your whole army on his bishop",
+  "line": "e4 e5 Bc4 Nf6 d4 exd4 Nf3 Nxe4 Qxd4 Nf6 Nc3 Nc6 Qh4 Be7 Bg5 d5 O-O-O",
+  "marks": [
+   "d5",
+   "h4",
+   "e1",
+   "g5",
+   "f6"
+  ],
+  "p": [
+   "You castled long and every piece looks at d5 and f6. He will answer ...Be6.",
+   "You win the pawn back and keep the better pieces.",
+   "You are a little better."
+  ]
+ },
+ "you": [
+  [
+   "Bxd5",
+   "After ...Be6: count, and the pawn is back."
+  ],
+  [
+   "Nxd5",
+   "The other way. Know which trade leaves his king weak."
+  ],
+  [
+   "Rhe1",
+   "On the e-file first."
+  ],
+  [
+   "Qa4",
+   "After trades, at c6 and d5."
+  ],
+  [
+   "Bxf6",
+   "Take a guard of d5."
+  ],
+  [
+   "c4",
+   "Attack what stands on d5."
+  ]
+ ],
+ "them": [
+  [
+   "...Be6",
+   "He holds d5. Take there."
+  ],
+  [
+   "...h6",
+   "He asks the bishop. Bxf6 or Qa4, do not waste time."
+  ],
+  [
+   "...Ne4",
+   "A trick on your queen's line: see what hangs on g5."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "After the trades on d5.",
+   "Not when your king gets open on the c-file."
+  ],
+  [
+   "h3 and g4",
+   "When he castles short."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rooks on d1 and e1",
+   "Both open files."
+  ],
+  [
+   "Queen on h4",
+   "The pin on f6 and e7."
+  ],
+  [
+   "Knight on c3",
+   "At d5."
+  ]
+ ],
+ "bad": [
+  "The bishop on c4",
+  "It looks at a guarded pawn. Trade it there."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "Then d5 and h7 fall."
+  ],
+  [
+   "bad",
+   "Queens when he is not castled",
+   "Keep her, unless you win the pawn clean."
+  ]
+ ],
+ "slips": [
+  [
+   "Going for h7 before d5 is solved",
+   "First win the pawn back."
+  ],
+  [
+   "Waiting until he castles",
+   "Now is the moment."
+  ]
+ ],
+ "end": "Even. Pawns equal and active rooks."
+}

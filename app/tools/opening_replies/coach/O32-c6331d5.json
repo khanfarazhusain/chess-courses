@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "Leningrad: ...e5 is the dream",
+  "line": "d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6",
+  "marks": [
+   "e5",
+   "f5",
+   "g7",
+   "c6",
+   "d6"
+  ],
+  "p": [
+   "You have a King's Indian with the pawn already on f5. Your bishop on g7 works. The hole is e6.",
+   "Your plan is ...e5. White wants d5 and then uses e6 or opens the game with e4.",
+   "He is better by a small plus."
+  ]
+ },
+ "you": [
+  [
+   "...c6",
+   "Takes d5 and gives the queen and knight squares."
+  ],
+  [
+   "...e5",
+   "After d5 or when it is guarded."
+  ],
+  [
+   "...Qe8",
+   "Supports ...e5, and she can go to f7 or h5."
+  ],
+  [
+   "...Na6 and ...Nc7",
+   "Guard d5, e6 and help ...b5."
+  ],
+  [
+   "...a5",
+   "Before the knight goes to c5."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He stops ...e5? No: play ...e5 anyway. If he takes en passant, take with the bishop."
+  ],
+  [
+   "e4",
+   "He opens lines against your king. ...fxe4 and use the f-file."
+  ],
+  [
+   "b4",
+   "He takes space. ...a5 and your knight finds c5 or b4."
+  ]
+ ],
+ "breaks": [
+  [
+   "...e5",
+   "With ...c6 or ...Qe8 done.",
+   "Not when dxe5 dxe5 and his rook on d1 enters."
+  ],
+  [
+   "...f4",
+   "After ...e5 and ...g5, for an attack.",
+   "Not when e4 is then his for ever."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "The long diagonal."
+  ],
+  [
+   "Queen on e8 or e7",
+   "Behind the e-pawn."
+  ],
+  [
+   "Knight on c7 or c5",
+   "Against e6 or d3."
+  ]
+ ],
+ "bad": [
+  "The bishop on c8",
+  "It must guard e6. After ...e5 it gets d7 or e6."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on e4",
+   "Your king is safer."
+  ],
+  [
+   "bad",
+   "The dark bishop",
+   "Then your king and e5 are weak."
+  ]
+ ],
+ "slips": [
+  [
+   "Ignoring e6",
+   "Ng5 and Ne6 is his main trick."
+  ],
+  [
+   "Opening the e-file when he is ahead",
+   "e6 and e7 suffer."
+  ]
+ ],
+ "end": "Equal when ...e5 was played. A weak e7 or e6 pawn makes it bad."
+}

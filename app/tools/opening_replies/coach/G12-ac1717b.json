@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "He said no: a French with more space",
+  "line": "e4 d5 Nf3 e6 d4 Nf6 e5 Nfd7 c3 c5 Bd3 Nc6 O-O Be7 Re1 cxd4 cxd4 Nb6",
+  "marks": [
+   "h4",
+   "e5",
+   "g5",
+   "c3",
+   "a3"
+  ],
+  "p": [
+   "Your pawns on d4 and e5 hold him. His knight went to b6 and his king's side is empty.",
+   "You may attack on the king's side with all pieces.",
+   "You are clearly better."
+  ]
+ },
+ "you": [
+  [
+   "h4",
+   "Space, and Ng5 or h5 follows."
+  ],
+  [
+   "Nc3",
+   "The natural square is free now."
+  ],
+  [
+   "a3",
+   "Takes b4 from his knight."
+  ],
+  [
+   "Ng5",
+   "At h7 and e6."
+  ],
+  [
+   "Qg4",
+   "At g7."
+  ],
+  [
+   "Re3",
+   "The rook swings over the third row."
+  ]
+ ],
+ "them": [
+  [
+   "...Nb4",
+   "At d3. Bf1 keeps the bishop, or a3 first."
+  ],
+  [
+   "...Bd7 and ...Rc8",
+   "He plays on the c-file. Be faster."
+  ],
+  [
+   "...O-O",
+   "Now look at Bxh7+ with Ng5 and Qh5."
+  ]
+ ],
+ "breaks": [
+  [
+   "h5-h6",
+   "Opens the dark squares.",
+   "Not when your own king is then open."
+  ],
+  [
+   "b3",
+   "Takes c4 from the knight on b6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on d3",
+   "At h7. Do not lose it to ...Nb4."
+  ],
+  [
+   "Rook on e1 or e3",
+   "Behind e5."
+  ],
+  [
+   "Knight on f3",
+   "d4, g5 and h4."
+  ]
+ ],
+ "bad": [
+  "The bishop on c1",
+  "It has its diagonal to h6."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on e7",
+   "Dark squares."
+  ],
+  [
+   "bad",
+   "The bishop on d3 for a knight",
+   "It is the attack."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing on the queen's side",
+   "He is stronger there."
+  ],
+  [
+   "Forgetting d4",
+   "Count the guards before the knight leaves f3."
+  ]
+ ],
+ "end": "Good for you: space. But the king's side attack is better."
+}

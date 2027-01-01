@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Allgaier: a knight for the king's walk",
+  "line": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ng5 h6 Nxf7 Kxf7 Bc4+ d5 Bxd5+ Kg7 d4 Nf6 Nc3 Bb4",
+  "marks": [
+   "f4",
+   "d5",
+   "e5",
+   "f6",
+   "g4"
+  ],
+  "p": [
+   "You took on f7 and his king is on g7. You have pawns for the knight and a big centre.",
+   "Honest word: with best moves he is better. He must find them with an open king.",
+   "Every quiet move helps him."
+  ]
+ },
+ "you": [
+  [
+   "Bxf4",
+   "Take the pawn and open the f-file for the rook."
+  ],
+  [
+   "O-O",
+   "The rook on f1 joins at once."
+  ],
+  [
+   "e5",
+   "Hit the knight on f6."
+  ],
+  [
+   "Qd3 or Qd2",
+   "With a look at h6."
+  ],
+  [
+   "Bb3",
+   "Keep the bishop if he attacks it."
+  ],
+  [
+   "h5",
+   "Takes g6 from his pieces."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxd5",
+   "He takes your bishop. exd5 keeps the knight from c6 and opens the e-file."
+  ],
+  [
+   "...f3",
+   "He closes the file. gxf3 and it is open again."
+  ],
+  [
+   "...Bxc3+",
+   "bxc3 and your centre is firm."
+  ]
+ ],
+ "breaks": [
+  [
+   "e5",
+   "When his knight must leave f6.",
+   "Not when d4 or e5 falls with check."
+  ],
+  [
+   "d5",
+   "To keep his knight from c6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on f1",
+   "The file to his king."
+  ],
+  [
+   "Bishop on f4",
+   "At e5 and h6."
+  ],
+  [
+   "Queen on d2 or d3",
+   "Two roads: h6 and g6."
+  ]
+ ],
+ "bad": [
+  "The king on e1",
+  "Castle as soon as f4 is clear."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f6",
+   "The guard of everything."
+  ],
+  [
+   "bad",
+   "Queens",
+   "You are a piece down."
+  ]
+ ],
+ "slips": [
+  [
+   "Retreating",
+   "He needs one or two moves to be safe."
+  ],
+  [
+   "Forgetting c3",
+   "The pin can cost a piece more."
+  ]
+ ],
+ "end": "Lost in most cases. Keep the pieces on."
+}

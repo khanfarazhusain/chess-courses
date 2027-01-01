@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Albin: he has the bishop pair and a pawn",
+  "line": "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 Nbd2 Bb4 a3 Bxd2+ Qxd2",
+  "marks": [
+   "e6",
+   "g4",
+   "d4",
+   "c4",
+   "e7"
+  ],
+  "p": [
+   "Your d-pawn cramps him. You gave the bishop for his knight, so you need quick play.",
+   "Hit c4 and castle long.",
+   "Honest word: he is better. Your time and the pawn d4 are what you have."
+  ]
+ },
+ "you": [
+  [
+   "...Be6",
+   "At c4."
+  ],
+  [
+   "...Bg4",
+   "At f3, the guard of d4 and the attacker of it."
+  ],
+  [
+   "...Nge7 and ...Ng6",
+   "At e5."
+  ],
+  [
+   "...Qd7 and ...O-O-O",
+   "Behind the d-pawn."
+  ],
+  [
+   "...a5",
+   "Stops b4."
+  ],
+  [
+   "...d3",
+   "Break his position when his king is in the centre."
+  ]
+ ],
+ "them": [
+  [
+   "b4 and Bb2",
+   "At d4. ...Nge7-g6 and ...Bg4."
+  ],
+  [
+   "e3",
+   "He breaks the spear. ...dxe3 and trade into an endgame, or ...Bg4."
+  ],
+  [
+   "Qg5",
+   "He attacks g7. Trade queens or ...h6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...d3",
+   "With your rook on d8.",
+   "Not when the pawn is just lost."
+  ],
+  [
+   "...f6",
+   "Open the e-file when his king is on e1."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on g6",
+   "At e5 and f4."
+  ],
+  [
+   "Rook on d8",
+   "Behind the spear."
+  ],
+  [
+   "Bishop on g4",
+   "At f3."
+  ]
+ ],
+ "bad": [
+  "The pawn on d4",
+  "Strong in the middlegame. In the endgame it falls."
+ ],
+ "trades": [
+  [
+   "good",
+   "His knight on f3",
+   "d4 and e5."
+  ],
+  [
+   "bad",
+   "Queens",
+   "He has the bishops and the pawn."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling short",
+   "e5 and the bishops look there."
+  ],
+  [
+   "Slow play",
+   "He needs three moves to be safe."
+  ]
+ ],
+ "end": "Difficult. Avoid it."
+}

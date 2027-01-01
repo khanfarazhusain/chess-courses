@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Vienna: the knight on e4 must be asked",
+  "line": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Bc5 d4 Bb4 Qd3",
+  "marks": [
+   "d2",
+   "e5",
+   "a3",
+   "e2",
+   "c5"
+  ],
+  "p": [
+   "He has a knight on e4 and a pin on c3. Your queen on d3 attacks it.",
+   "You have the strong pawn on e5 and the f-file.",
+   "He is a shade better. Castle quickly."
+  ]
+ },
+ "you": [
+  [
+   "Bd2",
+   "Breaks the pin and asks the knight."
+  ],
+  [
+   "a3",
+   "Ask the bishop at once."
+  ],
+  [
+   "Be2 and O-O",
+   "The f-file works for you."
+  ],
+  [
+   "bxc3 and c4",
+   "After the trade, hit d5."
+  ],
+  [
+   "Nxe4",
+   "When ...dxe4 can be answered by Qxe4."
+  ],
+  [
+   "Ng5",
+   "With the rook on f1."
+  ]
+ ],
+ "them": [
+  [
+   "...Bf5",
+   "Your queen is on that diagonal. Qe3 in time."
+  ],
+  [
+   "...c5",
+   "At d4. Take it or a3 first."
+  ],
+  [
+   "...O-O and ...f6",
+   "He opens the file. exf6 is good when you are castled."
+  ]
+ ],
+ "breaks": [
+  [
+   "c4",
+   "After bxc3, against d5.",
+   "Not when your king is still in the centre."
+  ],
+  [
+   "e6",
+   "A pawn to break his king's side."
+  ]
+ ],
+ "pieces": [
+  [
+   "Rook on f1",
+   "At f7."
+  ],
+  [
+   "Bishop on d2",
+   "Ends the pin."
+  ],
+  [
+   "Queen on e3",
+   "Out of ...Bf5."
+  ]
+ ],
+ "bad": [
+  "The bishop on f1",
+  "Place it on e2 quickly, the king needs the room."
+ ],
+ "trades": [
+  [
+   "good",
+   "The knight on e4",
+   "Your king can breathe."
+  ],
+  [
+   "bad",
+   "Your e-pawn for the d-pawn",
+   "e5 gives you the king's side."
+  ]
+ ],
+ "slips": [
+  [
+   "g3 and slow moves",
+   "...Bf5 and ...c5 come with power."
+  ],
+  [
+   "Forgetting discovered attacks from e4",
+   "Always look where that knight can go."
+  ]
+ ],
+ "end": "Even. Two bishops and the c-file are fair for your doubled pawns."
+}

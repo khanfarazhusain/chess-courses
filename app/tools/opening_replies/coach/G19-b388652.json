@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Albin declined: you have d5",
+  "line": "d4 d5 c4 e5 e3 exd4 exd4 Nf6 Nc3 Be7 Nf3 O-O Be2 dxc4 Bxc4 Nbd7 O-O Nb6 Bb3",
+  "marks": [
+   "d5",
+   "b6",
+   "c6",
+   "g4",
+   "d4"
+  ],
+  "p": [
+   "He avoided it and has a single pawn on d4. You have the best square in front of it.",
+   "Blockade first, attack later.",
+   "Equal."
+  ]
+ },
+ "you": [
+  [
+   "...Nbd5",
+   "The blockade."
+  ],
+  [
+   "...c6",
+   "Support for it."
+  ],
+  [
+   "...Be6 or ...Bg4",
+   "e6 for d5, g4 at f3."
+  ],
+  [
+   "...Re8",
+   "The file."
+  ],
+  [
+   "...a5",
+   "Space, and a4 may chase the bishop on b3."
+  ],
+  [
+   "...Nxc3",
+   "When his c-pawn then hangs on the open file."
+  ]
+ ],
+ "them": [
+  [
+   "Re1 and Bg5",
+   "Active play. ...h6 and trades."
+  ],
+  [
+   "Ne5",
+   "The post. ...Nd7 or ...Be6."
+  ],
+  [
+   "Qd3 and Bc2",
+   "A battery at h7. ...g6."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When his pieces are not ready.",
+   "Not when your knight on d5 loses its base."
+  ],
+  [
+   "...a4",
+   "Chase the bishop."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "The cork."
+  ],
+  [
+   "Bishop on e6",
+   "Behind it."
+  ],
+  [
+   "Rook on e8",
+   "At e1 and e5."
+  ]
+ ],
+ "bad": [
+  "The knight on b6",
+  "Its job is d5. There is only one seat: trade the other knight."
+ ],
+ "trades": [
+  [
+   "good",
+   "Small pieces",
+   "d4 gets weak."
+  ],
+  [
+   "bad",
+   "The knight on d5",
+   "Hold it."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for a quick attack",
+   "Your plus is long term."
+  ],
+  [
+   "Forgetting h7 and f7",
+   "His active pieces look there."
+  ]
+ ],
+ "end": "Good for you: d4."
+}

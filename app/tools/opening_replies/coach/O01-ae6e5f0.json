@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "Two pawns up, he has the time",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 Be7 Bxc6+ Nxc6 Qxc6+ Bd7 Qf3 Rc8 O-O",
+  "marks": [
+   "h3",
+   "c2",
+   "d4",
+   "g5",
+   "c6"
+  ],
+  "p": [
+   "You won two pawns and the queen stands on f3. He has two bishops, open files and a knight that is ready to jump.",
+   "His rook attacks c2 and your knight on g5 may be chased. You are behind in development.",
+   "The engine likes his time. Over the board the extra pawns are real if you get your pieces out."
+  ]
+ },
+ "you": [
+  [
+   "d3",
+   "Opens the bishop and guards e4."
+  ],
+  [
+   "Nc3",
+   "Covers d5 and lets the rook on a1 breathe."
+  ],
+  [
+   "Nh3 or Ne4",
+   "Move the knight before he wins time on it."
+  ],
+  [
+   "Be3 and Rad1",
+   "Complete the development first, then think of the pawns."
+  ],
+  [
+   "Return one pawn",
+   "If it finishes your development, this is a good deal."
+  ]
+ ],
+ "them": [
+  [
+   "...Rxc2",
+   "He takes back a pawn. Let him, if you win a move for it."
+  ],
+  [
+   "...Ng4 and ...Bd6",
+   "He goes for h2. Keep the queen near and play h3 or Nh3."
+  ],
+  [
+   "...f5",
+   "He takes the centre with his king's side pawns. Look for checks on d5."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "When your pieces are out and his king is still in the centre.",
+   "Not while c2 and g5 hang."
+  ],
+  [
+   "b3 and c4",
+   "Later, to make the extra pawns walk."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on c3",
+   "It sees d5 and e4."
+  ],
+  [
+   "Queen on f3 or e2",
+   "She guards the king and c2."
+  ],
+  [
+   "Bishop on e3",
+   "It closes the e-file and looks at a7."
+  ]
+ ],
+ "bad": [
+  "The knight on g5",
+  "It has done its work. Bring it home in time."
+ ],
+ "trades": [
+  [
+   "good",
+   "Queens",
+   "Without queens his attack ends and two pawns are two pawns."
+  ],
+  [
+   "bad",
+   "Your active pieces for his sleeping ones",
+   "Trade only what attacks you."
+  ]
+ ],
+ "slips": [
+  [
+   "Taking on a7",
+   "The queen goes away from the king, and that is what he needs."
+  ],
+  [
+   "Leaving the queen's side at home",
+   "Every piece that stays on its first square is his compensation."
+  ]
+ ],
+ "end": "Winning for you. Each trade brings it nearer."
+}

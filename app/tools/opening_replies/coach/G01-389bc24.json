@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Fischer: he keeps the pawn on f4",
+  "line": "e4 e5 f4 exf4 Nf3 d6 d4 g5 h4 g4 Ng1 Bh6 Nc3 c6",
+  "marks": [
+   "g3",
+   "f4",
+   "e2",
+   "d3",
+   "c1"
+  ],
+  "p": [
+   "Your knight went back to g1. He has pawns on f4 and g4, but his king's side is full of holes.",
+   "You have the centre. Open his pawns with g3 and castle long.",
+   "He is somewhat better if he plays well."
+  ]
+ },
+ "you": [
+  [
+   "Be2",
+   "Attacks g4."
+  ],
+  [
+   "g3",
+   "Breaks the chain at f4."
+  ],
+  [
+   "Nge2",
+   "A third attacker of f4."
+  ],
+  [
+   "Qd3 and Bd2",
+   "Then castle long."
+  ],
+  [
+   "O-O-O",
+   "Your king is safe there."
+  ],
+  [
+   "a4",
+   "Against ...b5 when he wants to chase c3."
+  ]
+ ],
+ "them": [
+  [
+   "...Qf6",
+   "Guards f4 and hits d4. Nge2 answers both."
+  ],
+  [
+   "...f3",
+   "He gives it back. gxf3 opens the g-file for you."
+  ],
+  [
+   "...Nf6 and ...Nh5",
+   "He holds g3. Bxg4 may be possible."
+  ]
+ ],
+ "breaks": [
+  [
+   "g3",
+   "When f4 is attacked twice.",
+   "Not when ...f3 locks your king's side."
+  ],
+  [
+   "e5",
+   "When his king is still on e8."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on e2",
+   "At f4."
+  ],
+  [
+   "King on c1",
+   "Away from the storm."
+  ],
+  [
+   "Rook on d1",
+   "Behind the centre."
+  ]
+ ],
+ "bad": [
+  "The rook on h1",
+  "It gets the file after g3 and gxf4."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on h6",
+   "f4 falls."
+  ],
+  [
+   "bad",
+   "Your centre pawns for f4",
+   "They are your compensation."
+  ]
+ ],
+ "slips": [
+  [
+   "Chasing g4 with one piece only",
+   "Make threats with two."
+  ],
+  [
+   "Leaving the king on e1",
+   "...f3 and checks come."
+  ]
+ ],
+ "end": "Even if f4 falls: his h- and f-pawns are weak."
+}

@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Budapest declined: a single pawn on d4",
+  "line": "d4 Nf6 c4 e5 e3 exd4 exd4 d5 Nc3 Be7 Nf3 O-O Bd3 dxc4 Bxc4",
+  "marks": [
+   "d4",
+   "b6",
+   "g4",
+   "d5",
+   "c5"
+  ],
+  "p": [
+   "He said no and now has a single pawn on d4. You have normal development and the square d5.",
+   "Play against that pawn with pieces first.",
+   "Equal."
+  ]
+ },
+ "you": [
+  [
+   "...Bg4",
+   "At f3, the guard of d4."
+  ],
+  [
+   "...Nbd7 and ...Nb6",
+   "Win time on c4 and take d5."
+  ],
+  [
+   "...a6 and ...b5",
+   "Chase the bishop and get ...Bb7."
+  ],
+  [
+   "...c6 and ...Nbd5",
+   "The blockade."
+  ],
+  [
+   "...Nc6",
+   "Straight at d4."
+  ],
+  [
+   "...Re8",
+   "The open file."
+  ]
+ ],
+ "them": [
+  [
+   "O-O and Ne5",
+   "The active plan of the single pawn. Trade on e5."
+  ],
+  [
+   "h3",
+   "Against ...Bg4. Then ...Nbd7-b6."
+  ],
+  [
+   "d5",
+   "He gets rid of it. Trade all and you are equal."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "When d4xc5 gives you free pieces.",
+   "Not when d5 then runs."
+  ],
+  [
+   "...b5",
+   "After ...a6."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "The blockade."
+  ],
+  [
+   "Bishop on g4 or e6",
+   "At f3, or behind d5."
+  ],
+  [
+   "Rook on e8 or d8",
+   "The open lines."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "Quiet. d6 or f6 makes it active."
+ ],
+ "trades": [
+  [
+   "good",
+   "Small pieces",
+   "Each trade makes d4 weaker."
+  ],
+  [
+   "bad",
+   "Your knight on d5",
+   "The cork in the bottle."
+  ]
+ ],
+ "slips": [
+  [
+   "Attacking d4 and forgetting f7",
+   "Ne5 and Qb3 look there."
+  ],
+  [
+   "Letting d5 come with time",
+   "Keep two pieces on it."
+  ]
+ ],
+ "end": "Good for you: d4 is a target."
+}

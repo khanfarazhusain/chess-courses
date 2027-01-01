@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Hedgehog without the long bishops",
+  "line": "c4 c5 Nf3 Nf6 g3 b6 Bg2 Bb7 O-O e6 Nc3 Be7 d4 cxd4 Nxd4 Bxg2 Kxg2 a6",
+  "marks": [
+   "d5",
+   "b5",
+   "c4",
+   "c7",
+   "d6"
+  ],
+  "p": [
+   "The light bishops are gone. He has the big space, you have no weak pawn.",
+   "Without your bishop on b7 you need the knight and the queen to watch e4 and c4.",
+   "He has more space. You have a wall that bites at the right moment."
+  ]
+ },
+ "you": [
+  [
+   "...Nc6",
+   "After e4: trade a knight, space problems get smaller."
+  ],
+  [
+   "...d6",
+   "The wall. Then nothing enters on e5 and c5."
+  ],
+  [
+   "...O-O",
+   "First of all."
+  ],
+  [
+   "...Qc7 or ...Qb8",
+   "Behind c4 and b5."
+  ],
+  [
+   "...Rc8 and ...Rd8",
+   "Rooks wait behind the breaks."
+  ],
+  [
+   "...b5 or ...d5",
+   "The sting: one of them must come."
+  ]
+ ],
+ "them": [
+  [
+   "e4 and f4",
+   "The big centre. Trade knights, then hit c4."
+  ],
+  [
+   "g4 and g5",
+   "He runs at you. Answer in the centre with ...d5."
+  ],
+  [
+   "b3, Rc1 and Bb2",
+   "He guards everything. Wait with ...Qb7 and ...Rfd8."
+  ]
+ ],
+ "breaks": [
+  [
+   "...b5",
+   "When c4 has one guard less.",
+   "Not when a knight jumps to c6."
+  ],
+  [
+   "...d5",
+   "When e4 is pinned to a loose piece."
+  ]
+ ],
+ "pieces": [
+  [
+   "Queen on c7 or b7",
+   "At c4 and e4."
+  ],
+  [
+   "Knight on d7",
+   "To c5 or e5."
+  ],
+  [
+   "Rooks on c8 and d8",
+   "Behind the pawns."
+  ]
+ ],
+ "bad": [
+  "The bishop on e7",
+  "Quiet, but it guards d6. f6 is a good later post."
+ ],
+ "trades": [
+  [
+   "good",
+   "One pair of knights",
+   "You get room."
+  ],
+  [
+   "bad",
+   "Your bishop on e7",
+   "d6 then needs a piece all game."
+  ]
+ ],
+ "slips": [
+  [
+   "Staying passive for ever",
+   "The Hedgehog must sting."
+  ],
+  [
+   "...h5 or an early pawn storm",
+   "You open your own king."
+  ]
+ ],
+ "end": "Even: no weak pawns. His c4 and e4 pawns may be weak."
+}

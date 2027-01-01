@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "Evans declined: space without a price",
+  "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bb6 a4 a6 Nc3",
+  "marks": [
+   "d5",
+   "b6",
+   "a5",
+   "c3",
+   "d3"
+  ],
+  "p": [
+   "He did not take the pawn. So you have a4 and b4 and more space for free.",
+   "The jump Nd5 attacks his bishop on b6.",
+   "You are slightly better."
+  ]
+ },
+ "you": [
+  [
+   "Nd5",
+   "Takes the bishop on b6 or makes him move."
+  ],
+  [
+   "O-O",
+   "Simple and good."
+  ],
+  [
+   "d3",
+   "Guards e4 and opens the bishop."
+  ],
+  [
+   "c3",
+   "Holds b4 and prepares d4."
+  ],
+  [
+   "Nxb6",
+   "Win the bishop pair and give him doubled pawns."
+  ],
+  [
+   "a5",
+   "When the bishop should go to a7."
+  ]
+ ],
+ "them": [
+  [
+   "...Nxb4",
+   "Look: Nxb6 or Nxe5 wins back with gain."
+  ],
+  [
+   "...Nf6 and ...d6",
+   "Normal. Trade on b6 and play d3, c3."
+  ],
+  [
+   "...Bg4",
+   "The pin. h3 or c3 and go on."
+  ]
+ ],
+ "breaks": [
+  [
+   "d4",
+   "With c3 behind it.",
+   "Not when b4 then hangs."
+  ],
+  [
+   "a5",
+   "To shut the bishop on a7."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on d5",
+   "At b6, c7 and f6."
+  ],
+  [
+   "Bishop on c4",
+   "At f7."
+  ],
+  [
+   "Rook on a1",
+   "It works after axb6 or b5."
+  ]
+ ],
+ "bad": [
+  "The pawn on b4",
+  "Guard it with c3."
+ ],
+ "trades": [
+  [
+   "good",
+   "Your knight for the bishop on b6",
+   "Then f2 and d4 are free of pressure."
+  ],
+  [
+   "bad",
+   "Your bishop on c4",
+   "It has the best diagonal."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling and forgetting b4",
+   "He takes and the bishop has c5."
+  ],
+  [
+   "b5 too soon",
+   "Your pawns get weak."
+  ]
+ ],
+ "end": "A bit better for you: space on the queen's side and his doubled b-pawns."
+}

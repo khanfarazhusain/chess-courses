@@ -1,0 +1,110 @@
+{
+ "pos": {
+  "t": "A French with the bishop on b7",
+  "line": "e4 b6 d4 Bb7 Bd3 e6 Nf3 d5 e5 c5 c3 Ne7",
+  "marks": [
+   "a6",
+   "f5",
+   "c5",
+   "d4",
+   "f6"
+  ],
+  "p": [
+   "The centre is closed: d5 against e5, e6 against d4. It is like a French Defence.",
+   "Your bishop on b7 looks at your own pawn. Trade it on a6.",
+   "He has more space on the king's side. You play on the other side."
+  ]
+ },
+ "you": [
+  [
+   "...Nf5",
+   "Attacks d4 and stops his knight from g5 and h4 ideas."
+  ],
+  [
+   "...Nbc6 or ...Nd7",
+   "Pressure on d4 or quiet development."
+  ],
+  [
+   "...Ba6",
+   "Trade his good bishop on d3, once the fight on c5 is over."
+  ],
+  [
+   "...cxd4",
+   "Opens the c-file when it suits your rooks."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "Or keep the king in the middle for some moves. It is closed."
+  ],
+  [
+   "...f6",
+   "Later, to break e5."
+  ]
+ ],
+ "them": [
+  [
+   "b4",
+   "He takes space at c5. Trade there, and the b-file opens for both."
+  ],
+  [
+   "g4",
+   "He chases the knight from f5. ...Nh4 trades pieces."
+  ],
+  [
+   "O-O and Ng5",
+   "Look at h7 before you castle."
+  ]
+ ],
+ "breaks": [
+  [
+   "...cxd4",
+   "When the c-file is yours.",
+   "Not when it frees c3 for his knight."
+  ],
+  [
+   "...f6",
+   "With the king safe and d7 covered."
+  ]
+ ],
+ "pieces": [
+  [
+   "Knight on f5",
+   "The best square in this structure."
+  ],
+  [
+   "Bishop on a6",
+   "To trade."
+  ],
+  [
+   "Rook on c8",
+   "On the file that opens."
+  ]
+ ],
+ "bad": [
+  "The bishop on b7",
+  "Bad now. That is why ...Ba6 is a real plan."
+ ],
+ "trades": [
+  [
+   "good",
+   "Light bishops",
+   "His attack loses its leader."
+  ],
+  [
+   "bad",
+   "The knight on f5 for his knight on h4",
+   "Without need it only helps him."
+  ]
+ ],
+ "slips": [
+  [
+   "Castling into Bxh7+",
+   "Check h7, g5 and h5 first."
+  ],
+  [
+   "Closing with ...c4 too soon",
+   "He has a free hand at your king."
+  ]
+ ],
+ "end": "Good for you: d4 is a target and your king is near."
+}

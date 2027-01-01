@@ -1,0 +1,107 @@
+{
+ "pos": {
+  "t": "You spent two moves on a bishop",
+  "line": "d4 Nf6 c4 d6 Nc3 Bg4 h3 Bd7 e4 e5 Nf3",
+  "marks": [
+   "d7",
+   "e5",
+   "d4",
+   "c6",
+   "g7"
+  ],
+  "p": [
+   "Your bishop went to g4 and back to d7. White got h3 and e4. He has more centre and more time.",
+   "But h3 is not so useful for him and your position has no weak pawn.",
+   "He is better. Free yourself by trading in the centre."
+  ]
+ },
+ "you": [
+  [
+   "...exd4",
+   "Now: then your knight comes to c6."
+  ],
+  [
+   "...Nc6",
+   "Trade on d4."
+  ],
+  [
+   "...g6 and ...Bg7",
+   "A King's Indian bishop on an open diagonal."
+  ],
+  [
+   "...Be7 and ...O-O",
+   "The quiet way."
+  ],
+  [
+   "...Re8",
+   "Against e4."
+  ]
+ ],
+ "them": [
+  [
+   "d5",
+   "He closes. Then ...Be7, ...O-O and ...a5 with a knight on c5."
+  ],
+  [
+   "Be3, Qd2 and O-O-O",
+   "He attacks. Trade on d4 and play ...c5 or ...b5."
+  ],
+  [
+   "g4",
+   "He uses h3. Hit the centre at that moment."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After trades on d4, to chase the bishop.",
+   "Not when d6 and d5 become weak without play."
+  ],
+  [
+   "...d5",
+   "When e4 cannot be held.",
+   "Not when he is ahead in development."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on g7",
+   "Long diagonal."
+  ],
+  [
+   "Knight on c6",
+   "Against d4."
+  ],
+  [
+   "Rook on e8",
+   "Against e4."
+  ]
+ ],
+ "bad": [
+  "The bishop on d7",
+  "It is out of the way at least. Later ...Bc6."
+ ],
+ "trades": [
+  [
+   "good",
+   "Knights on d4",
+   "Less space problems."
+  ],
+  [
+   "bad",
+   "The dark bishop when it is on g7",
+   "Your king needs it."
+  ]
+ ],
+ "slips": [
+  [
+   "...Nc6 first",
+   "d5 wins time again."
+  ],
+  [
+   "Moving the same bishop a third time",
+   "You are already two moves behind."
+  ]
+ ],
+ "end": "Holdable. Trade pieces and keep d6 guarded."
+}

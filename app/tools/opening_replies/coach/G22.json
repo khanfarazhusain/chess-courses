@@ -111,5 +111,51 @@
    "His bishop on d3 and queen on e4 or h4 look there."
   ]
  ],
- "end": "A pawn less. Your chance is d5: win it and it is level."
+ "end": "A pawn less. Your chance is d5: win it and it is level.",
+ "game": {
+  "t": "The pin on the e-file",
+  "intro": "Black plays ...e4 at once and gets his pieces to the open files before White castles.",
+  "who": [
+   "Freerunning",
+   "MrHani",
+   "2026",
+   "0-1"
+  ],
+  "src": "https://lichess.org/vguRG6gM",
+  "ev": "Lichess, Rated Blitz game 180+0",
+  "m": "e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3 Qxd5 Nbd2 Nc6 Nxe4 Be6 Bd2 O-O-O g3 Bg4 Bc3 Bb4 Bxb4 Nd4 Nxd4 Bxe2 Nxe2 Nxe4 Nf4 Qb5 Bh3+ Kb8 a3 Ng5 Bg2 Rhe8+ Kf1 Ne6 Bc3 Nxf4 gxf4 f6 Bf3 a6 Rg1 Re7 Rg3 Rd6 Kg2 g6 h4 Qf5 Bd2 Qb5 Bb4 c5 Bc3 Qa4 Bxf6 Rxf6",
+  "stops": [
+   [
+    7,
+    "White pinned your e-pawn to the king.",
+    "...Nf6. Guard it with development. The pawn on d5 will come back."
+   ],
+   [
+    11,
+    "Your queen stands in the centre. He has a pin on e4.",
+    "...Nc6. Develop. He wins a pawn on e4, you win two moves."
+   ],
+   [
+    29,
+    "He gave a check on h3. Block or step aside?",
+    "...Kb8. Step aside. Your pieces stay on their good squares."
+   ],
+   [
+    33,
+    "Which rook comes, and with what?",
+    "...Rhe8+. With check. He can no longer castle."
+   ],
+   [
+    37,
+    "Trade his good knight.",
+    "...Nxf4. His g-pawn has to take and the king's cover is broken."
+   ],
+   [
+    57,
+    "He took on f6. Count.",
+    "...Rxf6. You win the bishop, and your queen on a4 also looks at f4."
+   ]
+  ],
+  "last": "In the Elephant you need open files against the king on e1. Long castling brings the second rook in one move."
+ }
 }

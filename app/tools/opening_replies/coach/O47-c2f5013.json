@@ -1,0 +1,106 @@
+{
+ "pos": {
+  "t": "A pawn given for e4",
+  "line": "e4 a6 d4 b5 a4 Bb7 axb5 axb5 Rxa8 Bxa8 Nd2 e6 Bxb5 Nf6",
+  "marks": [
+   "e4",
+   "c5",
+   "a8",
+   "b5",
+   "d4"
+  ],
+  "p": [
+   "He won the b-pawn. You have the long diagonal and two pieces on e4.",
+   "Honest word: the pawn is a real pawn. You need active play at once.",
+   "His bishop on b5 and the knight on d2 stand in each other's way a little."
+  ]
+ },
+ "you": [
+  [
+   "...Be7 and ...O-O",
+   "Quick castling. Then the centre can open."
+  ],
+  [
+   "...c5",
+   "Hit d4. That is your main break."
+  ],
+  [
+   "...c6",
+   "Chases the bishop and supports ...d5."
+  ],
+  [
+   "...Nc6 and ...Ne7-g6",
+   "The knight goes to the king's side."
+  ],
+  [
+   "...Qa5 or ...Qb6",
+   "Against b2 and the bishop on b5."
+  ]
+ ],
+ "them": [
+  [
+   "Qe2 and Ngf3",
+   "He holds e4 and develops. ...c5 next."
+  ],
+  [
+   "e5",
+   "He opens your diagonal: ...Nd5 and the bishop on a8 smiles at g2."
+  ],
+  [
+   "b4",
+   "He stops ...c5. ...c6 and ...d5 then."
+  ]
+ ],
+ "breaks": [
+  [
+   "...c5",
+   "After castling.",
+   "Not when dxc5 leaves him two free pawns on the b- and c-file."
+  ],
+  [
+   "...d5",
+   "When he must take or push."
+  ]
+ ],
+ "pieces": [
+  [
+   "Bishop on a8",
+   "The pressure on e4 and g2."
+  ],
+  [
+   "Queen on a8 or b6",
+   "Behind the bishop or against b2."
+  ],
+  [
+   "Rook on e8 or c8",
+   "For the breaks."
+  ]
+ ],
+ "bad": [
+  "The bishop on a8",
+  "Without a break it looks at a wall on e4."
+ ],
+ "trades": [
+  [
+   "good",
+   "His bishop on b5",
+   "The guard of his extra pawn."
+  ],
+  [
+   "bad",
+   "Your bishop on a8",
+   "All your play goes with it."
+  ]
+ ],
+ "slips": [
+  [
+   "Playing for a long quiet game",
+   "The b-pawn will become a queen."
+  ],
+  [
+   "...Nxe4 without counting",
+   "Nxe4 and Bxe4, then Ne2 and f3 may win the bishop."
+  ]
+ ],
+ "end": "His: he has a passed b-pawn. Keep queens on."
+}
