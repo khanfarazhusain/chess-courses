@@ -58,7 +58,7 @@ let IDX = null, ORDER = [], MAIN = [], OPEN = [], META = {}, IDX_ERR = false;
 const LES = {}, ITEM = {};
 function loadIndex() {
   if (IDX) return Promise.resolve(IDX);
-  return fetch('course/index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+  return Promise.all([fetch('course/index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), window.LearnOrder ? LearnOrder.load() : null]).then(([j]) => {
     IDX = j; ORDER = [];
     j.parts.forEach(p => p.lessons.forEach(l => { ORDER.push(l.id); META[l.id] = Object.assign({ part: p.n, partTitle: p.title, i: ORDER.length - 1 }, l); }));
     OPEN = ORDER.filter(openPart); MAIN = ORDER.filter(U => !openPart(U));
@@ -726,6 +726,7 @@ function startStudy(U) {
     renderLearn();
   });
 }
+const openInfo = () => (openPart(ST.U) && window.LearnOrder ? LearnOrder.info(ST.U, U => esc(LearnOrder.name(META[U].title))) : '');
 function studyStepHTML() {
   const { d, steps, i } = ST, s = steps[i];
   const pct = Math.round(100 * i / (steps.length - 1));
@@ -738,17 +739,17 @@ function studyStepHTML() {
     const step = `<span class="eyebrow green">${esc(d.title)}</span><p class="muted wkcnt">Step ${s.i + 1} of ${n}${d.ex.length || d.quiz ? ` · then ${d.ex.length} example${d.ex.length === 1 ? '' : 's'}${d.quiz && d.quiz.length ? ` and a ${d.quiz.length}-question quiz` : ''}` : ''}</p>`;
     const nav = `<div class="snav"><button class="btn ghost" data-act="back" ${s.i === 0 ? 'disabled' : ''}>Back</button><button class="btn main" data-act="fwd">Next</button></div>`;
     if (w.notes) {
-      h += `${step}<h2 class="stitle">${esc(w.h)}</h2><div class="wknotes">${mdPoint(w.notes)}</div>${nav}`;
+      h += `${step}<h2 class="stitle">${esc(w.h)}</h2><div class="wknotes">${mdPoint(w.notes)}</div>${nav}${i ? '' : openInfo()}`;
       return h + '</section>';
     }
     h += `${step}${walkBoard(w, openFlip(ST.U), boardOptPart(ST.U))}
       <div class="wktext"><h2 class="stitle">${esc(w.h)}</h2>${w.anim && w.anim.manual ? '<p class="plead"><b class="pstep"></b></p>' : ''}</div>
-      ${nav}`;
+      ${nav}${i ? '' : openInfo()}`;
     return h + '</section>';
   } else if (s.t === 'intro') {
     const m = META[ST.U];
     h += `<span class="eyebrow green">Part ${m.part}</span><h2 class="stitle">${esc(d.title)}</h2>
-      <p class="muted">${m.pts} point${m.pts === 1 ? '' : 's'} to remember${m.ex ? `, ${m.ex} example${m.ex === 1 ? '' : 's'} on the board. Read each small step, then study the example${m.ex === 1 ? '' : 's'}.` : '. Read each small step.'} Everything goes into your revision.</p>
+      <p class="muted">${m.pts} point${m.pts === 1 ? '' : 's'} to remember${m.ex ? `, ${m.ex} example${m.ex === 1 ? '' : 's'} on the board. Read each small step, then study the example${m.ex === 1 ? '' : 's'}.` : '. Read each small step.'} Everything goes into your revision.</p>${i ? '' : openInfo()}
 `;
   } else if (s.t === 'sec') {
     const sec = d.secs[s.si];
@@ -1045,7 +1046,8 @@ function learnHome() {
       const ls = p.lessons, d = passedIn(p);
       return `<button role="tab" class="${p.n === part ? 'on' : ''}" aria-selected="${p.n === part}" data-part="${p.n}"><b>${esc(p.title)}</b><small>${d}/${ls.length}</small></button>`; }).join('')}</div>`;
     if (section === 'opening') {
-      h += '<div class="opnote small">Openings are optional. Learn the ones you want, in any order. They do not hold up the main course.</div>';
+      h += '<div class="opnote small">Openings are optional. They do not hold up the main course.</div>';
+      if (window.LearnOrder) h += LearnOrder.card(U => esc(LearnOrder.name(META[U].title)), passed) + ((IDX.parts.find(p => p.n === part) || { lessons: [] }).lessons.some(l => LearnOrder.row(l.id)) ? LearnOrder.toggle() : '');
       if (window.Trainer) h += Trainer.card(true);
       if (window.Repertoire) h += Repertoire.card();
       h += openingBar();
@@ -1059,13 +1061,13 @@ function learnHome() {
   const rel = openPart(P0.lessons[0].id) ? -1 : curI - first;
   const always = part >= 2 && part <= 5;
   if (always) {
-    learnPartList = P0.lessons;
-    const rows = P0.lessons.map(l => { const st = starsOf(l.id); return `<button class="lrow" type="button" data-level="${esc(l.id)}"><span class="lid">${esc(l.id)}</span><span class="lt">${esc(l.title)}</span><span class="lst">${[1, 2, 3].map(j => `<i class="${j <= st ? 'on' : ''}">★</i>`).join('')}</span></button>`; }).join('');
+    learnPartList = window.LearnOrder ? LearnOrder.sort(P0.lessons) : P0.lessons;
+    const rows = learnPartList.map(l => { const st = starsOf(l.id); return `<button class="lrow" type="button" data-level="${esc(l.id)}"><span class="lid">${esc(l.id)}</span><span class="lt">${esc(l.title)}${window.LearnOrder && !/V/.test(l.id) ? LearnOrder.tag(l.id) : ''}</span><span class="lst">${[1, 2, 3].map(j => `<i class="${j <= st ? 'on' : ''}">★</i>`).join('')}</span></button>`; }).join('');
     h += `<div class="ltools"><div class="lsearchwrap"><input class="linput" id="lsearch" type="search" placeholder="Search lessons in ${esc(P0.title)}…" aria-label="Search lessons in ${esc(P0.title)}" autocomplete="off" spellcheck="false"><div class="lsug" id="lsug" hidden></div></div><button class="btn ghost llistbtn" id="llistbtn" type="button" aria-expanded="${learnListOpen ? 'true' : 'false'}">${learnListOpen ? 'Hide list' : `List all (${P0.lessons.length})`}</button></div>` +
       (learnListOpen ? `<div class="llist" id="llist">${rows}</div>` : '');
   }
   const g = { ic: ['', '♟', '♚', '⚖️', '⚔️', '💥', '🚀', '🧮', '♞', '🧱', '🛡', '🗺', '🏁', '🧠', '♔', '♜', '♝', '🔁', '✅'][part] || '📘', title: `Part ${part}: ${P0.title}`, sub: `Lessons ${first + 1}-${first + P0.lessons.length}`, cls: ['', '', 'c2', 'c3', 'c4', 'c5', 'c6'][part % 7], levels: P0.lessons.map(l => ({ id: l.id, title: l.title })) };
-  h += `<p class="muted lhint">${always ? '🔓 All lessons in this part are open. Search or open List all to jump to any lesson.' : '👇 Tap a lesson to open it'}</p>` + pathHTML([g], starsOf, rel < 0 ? -1 : rel, !!P.unlockAll || always || midPart(P0.lessons[0].id));
+  h += `<p class="muted lhint">${always ? '🔓 All lessons in this part are open. Search or open List all to jump to any lesson.' : '👇 Tap a lesson to open it'}</p>` + pathHTML(always && window.LearnOrder && LearnOrder.row(P0.lessons[0].id) ? LearnOrder.groups(learnPartList, P0.title) : [g], starsOf, rel < 0 ? -1 : rel, !!P.unlockAll || always || midPart(P0.lessons[0].id));
   return h;
 }
 /* Glossary: every term of the course in one readable list (not a lesson: no study steps, quiz or cards). */
@@ -1386,6 +1388,7 @@ function learnClick(e) {
     renderLearn(); return true;
   }
   const p = t.closest('[data-part]'); if (p) { learnPart = p.dataset.part === 'glossary' ? 'glossary' : +p.dataset.part; learnSection = (typeof learnPart === 'number' && learnPart >= 15) ? 'endgame' : (typeof learnPart === 'number' && learnPart >= 6) ? 'middlegame' : ((typeof learnPart === 'number' && learnPart >= 2 && learnPart <= 5) ? 'opening' : 'basics'); renderLearn(); return true; }
+  const lo = t.closest('[data-lorder]'); if (lo) { LearnOrder.set(lo.dataset.lorder); renderLearn(); return true; }
   const l = t.closest('[data-level]');
   if (l) { const U = l.dataset.level; if (unlocked(U)) location.hash = '#learn/' + U; else toast(`🔒 Pass ${curLesson()} first`); return true; }
   return false;
