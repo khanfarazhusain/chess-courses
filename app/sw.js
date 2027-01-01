@@ -1,6 +1,6 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v453';
+const C = 'chess-course-v454';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/index.json', 'manifest.webmanifest',
@@ -10,7 +10,7 @@ const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'course/ind
   'study/study.js', 'study/recent.js', 'study/lab.js', 'study/labs/index.json', 'study/labs/18215.json', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
   'play/play.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
-  'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire/index.json', 'learn/repertoire/O01.json',
+  'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire-deep.js', 'learn/repertoire/index.json', 'learn/repertoire/O01.json',
   // Learn like Adam: the course, its positions, the 100 rules with their boards and the model games
   'learn/adam-gen.js', 'learn/adam-basics.js', 'learn/adam-more.js', 'learn/adam-deep.js', 'learn/adam-plans.js', 'learn/adam-extra.js', 'learn/adam-round.js', 'learn/adam-skill.js', 'learn/adam-words.js', 'learn/adam-games.js', 'learn/adam-tips.js', 'learn/adam-live.js', 'learn/adam-course.js', 'learn/adam-course.css', 'learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json', 'learn/adam/quiet.json', 'learn/adam/more.json', 'learn/adam/spots.json',
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',

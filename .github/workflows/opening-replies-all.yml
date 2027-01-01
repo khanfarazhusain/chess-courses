@@ -1,9 +1,6 @@
 name: Opening replies, all openings
 # The student's best answer to every legal opponent move along every opening's main line (app/tools/opening_replies/engine_all.py).
 on:
-  push:                          # a change of this file on the work branch starts a run for the variations; main never does
-    branches: [claude/project-thread-2tgisn]
-    paths: [.github/workflows/opening-replies-all.yml]
   workflow_dispatch:
     inputs:
       set:

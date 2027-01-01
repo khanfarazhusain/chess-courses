@@ -1,9 +1,6 @@
 name: Opening counts
 # How often people play each opening move (app/tools/opening_replies/count.py): the first games of 20 Lichess months in parallel.
 on:
-  push:                          # a change of this file on the work branch starts a run; main never does
-    branches: [claude/project-thread-2tgisn]
-    paths: [.github/workflows/opening-counts.yml]
   workflow_dispatch:
 permissions:
   contents: read

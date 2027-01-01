@@ -26,7 +26,7 @@ import chess
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
-from build_trainer import why  # noqa: E402
+from reasons import why  # noqa: E402
 from engine_all import TRAIN, key, openings, variations  # noqa: E402
 
 OUT = TRAIN.parent / 'repertoire'
