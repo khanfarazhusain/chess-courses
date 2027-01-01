@@ -222,7 +222,7 @@
   document.addEventListener('toggle', e => { if (!e.target.matches || !e.target.matches('.lbmore') || e.target.open === more) return; more = e.target.open; try { localStorage.setItem(MORE, more ? '1' : ''); } catch (x) { /* this visit only */ } }, true);
   /* the board stays under the bar of the app (study.css), and a new step starts at its first line */
   function pin() { const t = document.querySelector('.top'), b = t && t.getBoundingClientRect(); document.documentElement.style.setProperty('--labtop', `${b && b.width > innerWidth / 2 ? Math.round(b.height) : 0}px`); }
-  window.addEventListener('resize', () => { if (/^#\/?study\/lab\//.test(location.hash)) pin(); });
+  window.addEventListener('resize', pin); window.addEventListener('scroll', pin, { passive: true });
   const up = () => { if (scrollY > 0) scrollTo(0, 0); };
   const asks = f => f.ask && S.me && !auto && !said;
   function panel(f) {
