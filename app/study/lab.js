@@ -123,7 +123,7 @@
     F = F.filter(f => { if (f.rule1 && said.has(f.rule1)) return false; if (f.rule1) said.add(f.rule1); if (f.calc) { const l = `${f.ply} ${f.calc.k} ${f.calc.sans.join(' ')}`; if (said.has(l)) return false; said.add(l); } return true; });
     F.forEach(f => {
       const keep = x => { const k = key(x); if ((f.facts || []).includes(x) || k.length < 45 || /^(You play|He plays|His best|Look again|The idea|End of the line|The point|On this board)/.test(k)) return true; if (/\b[a-h][1-8]\b/.test(k) && !/“/.test(k)) return true; if (said.has(k)) return false; said.add(k); return true; };
-      f.t = (f.t || []).filter(keep); if (f.rows) f.rows = f.rows.filter(r => !r[2] || keep(r[1])); if (f.both) { if (said.has(`both ${f.both}`)) f.both = ''; else said.add(`both ${f.both}`); }
+      const t0 = f.t || [], r0 = f.rows; f.t = t0.filter(keep); if (f.rows) f.rows = f.rows.filter(r => !r[2] || keep(r[1])); if (!f.t.length && !(f.rows || []).length && !(f.list || []).length) { f.t = t0; f.rows = r0; }   /* a picture never stays without words */ if (f.both) { if (said.has(`both ${f.both}`)) f.both = ''; else said.add(`both ${f.both}`); }
       const l = lesson(f); if (l && (l[0] !== was || f.ply !== ply)) f.learn = l; if (l) was = l[0]; ply = f.ply;
     });
   }

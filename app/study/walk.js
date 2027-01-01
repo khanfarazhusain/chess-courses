@@ -149,7 +149,7 @@
       if (keep.k === 'pass') { const i = pass.filter(j => f(j) === f(z)).sort((x, y) => row(y) - row(x))[0]; if (i != null) return { ...base, run: i, sq: i }; }
     }
     const k = !late && S.att.length >= 2 && S.att.length > S.gd.length ? 'king' : run != null && (late || row(run) >= 4) ? 'pass' : weak != null ? 'weak' : good ? 'break' : 'worst';
-    return { k, diff, late, good, run, weak, sq: k === 'king' ? S.K : k === 'pass' ? run : k === 'weak' ? weak : k === 'break' ? ix(good.to) : S.W ? S.W.i : S.K };
+    return { k, diff, late, good, run, weak, sq: k === 'king' ? S.K : k === 'pass' ? run : k === 'weak' ? weak : k === 'break' ? ix(good.to) : S.W ? S.W.i : b.findIndex(p => p && p.t === 'k' && p.c === me) };
   }
   const aimKey = A => { const t = { king: 'his king, your aim', pass: 'your passed pawn, your aim', weak: 'his weak pawn, your aim', break: 'the square of your pawn break', worst: 'the piece that needs a better square' }[A.k]; return { 'm.hit': t, 'm.own': t, 'm.ok': t, 'a.move': 'your plan' }; };
   const WING = ['the queenside', 'the centre', 'the kingside'], wing = x => (x < 3 ? 0 : x < 5 ? 1 : 2);
@@ -227,7 +227,7 @@
   const WHEN = { n: ['when no enemy pawn can chase it from there and you guard the square', 'when a pawn can hit it at once, or it stood guard over something'], b: ['when its diagonal is open, or a pawn move has just opened it', 'when his pawns can close the diagonal or hit it with tempo'], r: ['when the file opens, usually right after a pawn trade, and your back rank is safe', 'when the file is still closed, or a knight or bishop can hit it'], q: ['after the knights and bishops are out, when no cheap piece can attack it', 'when he can hit it with a knight, a bishop or a pawn and win time'], k: ['to safety before the centre opens, and to the centre when the queens are gone', 'when queens and rooks are still on the board and lines to it are open'] };
   function timing(fen, me, from, to) {
     const b = read(fen), he = opp(me), i = ix(from), now = trade(b, ix(to), he), n = after(b, from + to), left = b.map((p, k) => k).filter(k => b[k] && b[k].c === me && k !== i && b[k].t !== 'k' && trade(n, k, he) > trade(b, k, he)), lose = trade(n, ix(to), he) - (b[ix(to)] && b[ix(to)].c === he ? VAL[b[ix(to)].t] : 0);
-    return lose > 0 ? `Not yet: on ${to} he can win it. First trade or chase the piece that hits this square.` : left.length ? `Not yet: it guards your ${list(left.slice(0, 2).map(k => say(b, k)))}. Guard ${left.length > 1 ? 'them' : 'it'} another way first.` : 'The way is free now: nothing of yours falls by counting. Go if you have nothing more urgent, such as a threat.';
+    return lose > 0 ? `Not yet: on ${to} he can win it. First trade or chase the piece that hits this square.` : left.length ? `Not yet: it guards your ${list(left.slice(0, 2).map(k => say(b, k)))}. Guard ${left.length > 1 ? 'them' : 'it'} another way first.` : 'Now, if nothing is more urgent. Nothing of yours falls by counting.';
   }
   const WAY = { 'a.move': 'the way of one piece', 'a.line': 'the way of another piece', 'a.guard': 'the way of another piece' };
   const walkTo = (x, c) => x.p.slice(1).map((z, k) => [sq(x.p[k]), sq(z), c]), CAP = s => s[0].toUpperCase() + s.slice(1);
