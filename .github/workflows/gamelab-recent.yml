@@ -4,14 +4,10 @@ name: New big tournament games with Game Lab
 # GitHub runs a schedule only from the default branch of the repository.
 on:
   workflow_dispatch:
-  push: # also right away when this file changes
-    branches: [main, claude/project-thread-2kbh76]
-    paths: ['.github/workflows/gamelab-recent.yml']
   schedule:
     - cron: '17 */3 * * *'
 permissions:
   contents: write
-  pages: write
 concurrency: gamelab-recent
 jobs:
   games:
@@ -32,15 +28,9 @@ jobs:
       - run: node app/tools/study/gamelab/find.mjs app/study/recent/games.json
       - run: python app/tools/study/gamelab/recent.py --engine /tmp/stockfish/stockfish-ubuntu-x86-64-avx2 --minutes 60 --max 400
       - name: Save in main
-        id: save
         run: |
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A app/study/recent
           if git diff --cached --quiet; then echo 'nothing new'; exit 0; fi
           git commit -qm "New tournament games with Game Lab"
-          for i in 1 2 3 4; do git push origin HEAD:main && echo saved=1 >> $GITHUB_OUTPUT && exit 0; git pull --rebase origin main; done; exit 1
-      # a commit made by a workflow does not start the site's own build, so ask for one
-      - name: Update the site
-        if: steps.save.outputs.saved == '1'
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+          for i in 1 2 3 4; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done; exit 1
