@@ -27,7 +27,7 @@
       box.innerHTML = `<div>${boardHTML(c.fen(), { flip: r.black, noswitch: true, from: last && last.from, to: last && last.to })}</div><div class="annav midnav"><button class="btn ghost" data-mid="ag-back" ${A.at ? '' : 'disabled'}>◀ Back</button><button class="btn ghost" data-mid="ag-any">Random</button><button class="btn main" data-mid="ag-fwd" ${A.at < A.list.length - 1 ? '' : 'disabled'}>Next ▶</button></div>
         <p><b>${n0(A.at + 1)} of ${n0(A.list.length)}:</b> ${h(names(g))}, ${g[5] || '?'}, ${RES[g[4]]}. ${h(meta.openings[g[0]])}.</p><p>Move ${moveNo(r.p)}, ${white ? 'White' : 'Black'} to move. You have ${r.black ? 'Black' : 'White'}${A.two ? `, and ${r.away ? 'you play against it' : 'you have it'}` : ''}.</p>
         <button class="btn main" data-go="study/lab/${r.g}/${r.p}/${A.t.id}">Play this position in the Game Lab</button><button class="btn ghost" data-go="study/game/${r.g}">The whole game</button>`;
-    } catch (e) { if (me === job && on()) box.innerHTML = '<p class="muted">This position could not be loaded. Check the connection and try again.</p>'; }
+    } catch (e) { if (me === job && on()) box.innerHTML = `<p class="muted">This position could not be loaded. ${Net.text}</p><button class="btn main" type="button" data-netretry>Try again</button>`; }
   }
   const redo = () => { const l = document.getElementById('aglist'); if (l) l.innerHTML = listHTML(); };
   function paint() {

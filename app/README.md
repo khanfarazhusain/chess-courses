@@ -411,3 +411,6 @@ AGPL-3.0 (`app/LICENSE`) because it ships GPL/AGPL engines.
 
 ## Labs: the board stays in view
 In the three labs the board and its buttons stay on the screen (`study/study.css`, the last block) and the text moves under them. A long step shows its first paragraphs; the rest is under "Details" (`words2` in `study/lab.js`), which stays open or closed for every step.
+
+## When a file does not arrive
+`net.js` (first script of the page) asks again for a file of the app before a page gives up. On the PC the files come from `run-app.bat`, not from the internet: when that window is closed a bar says so and the page loads by itself when it is open again. `sw.js` never answers a missing file with the start page, and keeps saved lessons when the app is updated. Only these need the internet on the PC: Game Labs of library games (if `study/labs/all/` is not copied), new tournament games and their labs, Lichess (your games, online play, new puzzles), and the one-time download of some engines. After new library games run `tools/study/gamelab/heroes.py`.

@@ -224,7 +224,7 @@
   const RAIL = [['mat', '1 Count'], ['tap', '2 Targets'], ['own', '2 Turn round'], ['move', '3 Move']];
   const railOf = x => (['mat', 'pairs'].includes(x.k) ? 'mat' : x.k === 'tap' && x.side === 'own' ? 'own' : ['tap', 'count', 'finger', 'name'].includes(x.k) ? 'tap' : ['move', 'safe'].includes(x.k) ? 'move' : '');
   function html() {
-    if (!R) return ''; if (R.fail) return `<div class="card"><p>This part is not saved on this device yet. Open it once with internet.</p>${btn('retry', 'Try again')}</div>`;
+    if (!R) return ''; if (R.fail) return `<div class="card"><p>This part could not be loaded. ${Net.text}</p>${btn('retry', 'Try again')}</div>`;
     if (R.wait || (!T && !R.end)) return '<p class="muted center">Loading…</p>'; if (R.end) return R.over ? R.over(R) : overHTML();
     const x = T.x, me = x.flipW || (T.walk && T.walk[T.w] && T.walk[T.w].me) || T.fen.split(' ')[1] || (T.walk ? T.walk[T.w].fen.split(' ')[1] : 'w'), on = railOf(x), rail = x.p && x.set ? `<div class="acrail burail">${RAIL.filter(r => R.items.some(y => y.p === x.p && railOf(y) === r[0])).map(r => `<span class="${r[0] === on ? 'on' : ''}">${r[1]}</span>`).join('')}</div>` : '';
     return `${rail}<div class="tbar" role="progressbar" aria-label="Progress"><i style="width:${Math.round(100 * (R.more ? (R.log.length % 10) / 10 : R.i / R.items.length))}%"></i></div><div class="acgrid"><div class="acleft">${boardHTML(x, me)}</div><section class="card acpanel" aria-live="polite">${panel(x, me)}</section></div>`;

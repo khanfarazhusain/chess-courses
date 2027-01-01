@@ -433,7 +433,7 @@
     if (METHODS[r[0]]) { key = ''; R = null; return section(r[0]); }
     if (k === key && R && R.s) return R.s.kind === 'over' ? undefined : draw();
     key = k; R = null; page('How to Calculate', 'learn/calc', '<p class="muted center">Loading…</p>');
-    const fail = e => { console.error(e); key = ''; page('How to Calculate', 'learn/calc', '<div class="card"><p>Open this once with internet so the positions can be saved on this device.</p></div>'); };
+    const fail = e => { console.error(e); key = ''; page('How to Calculate', 'learn/calc', `<div class="card"><p>${Net.text}</p><button class="btn main" type="button" data-netretry>Try again</button></div>`); };
     if (r[0] === 'level') { const m = r[1], lv = Math.max(0, Math.min(LEVELS.length - 1, +r[2] || 0, open(m) - 1)); startLevel(m, lv).catch(fail); }
     else startLab(METHODS[r[1]] ? r[1] : '', Math.max(0, Math.min(LEVELS.length - 1, +r[2] || 0))).catch(fail);
   }

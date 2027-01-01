@@ -1,16 +1,16 @@
 // Offline support: try the network first so updates show up, fall back to the saved copy.
 // Bump the version below when you change any file listed in CORE.
-const C = 'chess-course-v474';
+const C = 'chess-course-v475';
 // Engine files (Stockfish, Maia-3, Patricia, Lc0, DSC, chess-autocomplete) are saved only when the player asks, in their own cache, kept across updates.
 const ENG = 'chess-engines-v1';
-const CORE = ['./', 'index.html', 'style.css', 'app.js', 'arrows.js', 'learn/order.js', 'learn/order.json', 'learn.js', 'course/index.json', 'manifest.webmanifest',
+const CORE = ['./', 'index.html', 'style.css', 'net.js', 'app.js', 'arrows.js', 'learn/order.js', 'learn/order.json', 'learn.js', 'course/index.json', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'practice/practice.js', 'practice/rush.js', 'practice/practice.css', 'practice/chess.js', 'practice/course-ex.json', 'practice/themes.json', 'practice/tactics.json', 'practice/examples/M78.json',
   'practice/lichess/index.json', 'engines/engines.js', 'engines/more-engines.js', 'engines/engine-ui.js',
-  'study/study.js', 'study/recent.js', 'study/lab.js', 'study/walk.js', 'study/mid.js', 'study/allgames.js', 'study/mid/index.json', 'study/mid/quiz.json', 'study/end/index.json', 'study/end/theory.gz', 'study/labs/index.json', 'study/labs/18215.json', 'study/labs/phrases.json', 'learn/lab/index.json', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
+  'study/study.js', 'study/recent.js', 'study/lab.js', 'study/walk.js', 'study/mid.js', 'study/allgames.js', 'study/mid/index.json', 'study/mid/quiz.json', 'study/end/index.json', 'study/end/theory.gz', 'study/labs/index.json', 'study/labs/18215.json', 'study/labs/phrases.json', 'study/labs/heroes.txt', 'learn/lab/index.json', 'study/analyze.js', 'study/board.js', 'ui.css', 'info.js', 'shell.js', 'shell.css', 'theme.css', 'pc.css', 'palette.js', 'study/study.css', 'study/data/meta.json', 'play/games.js', 'engines/adam2/adam-lessons.js',
   'play/play.js', 'play/position.js', 'play/play.css', 'play/coach.js', 'play/fhk-view.js', 'play/coach-pick.js', 'play/strip.js', 'play/coach-rules.js', 'play/coach.css', 'play/lichess.js', 'play/course-explain.js',
   // Calculate it step by step (the walkthroughs themselves, course/calc/U###.json, are saved with "Save the whole course offline")
-  'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire-deep.js', 'learn/repertoire/index.json', 'learn/repertoire/O01.json',
+  'learn/trainer.js', 'learn/trainer.css', 'learn/train/index.json', 'learn/repertoire.js', 'learn/repertoire-deep.js', 'learn/repertoire/index.json', 'learn/repertoire/coach/index.json', 'learn/repertoire/tree/index.json', 'learn/repertoire/O01.json',
   // Learn like Adam: the course, its positions, the 100 rules with their boards and the model games
   'learn/adam-gen.js', 'learn/adam-basics.js', 'learn/adam-more.js', 'learn/adam-deep.js', 'learn/adam-plans.js', 'learn/adam-extra.js', 'learn/adam-round.js', 'learn/adam-skill.js', 'learn/adam-words.js', 'learn/adam-games.js', 'learn/adam-tips.js', 'learn/adam-live.js', 'learn/adam-course.js', 'learn/adam-course.css', 'learn/adam/course.json', 'learn/adam/rules.json', 'learn/adam/games.json', 'learn/adam/quiet.json', 'learn/adam/more.json', 'learn/adam/spots.json',
   'learn/calc-walk.js', 'learn/calc-walk.css', 'learn/walk.css', 'course/calc/index.json',
@@ -33,18 +33,21 @@ const packFiles = () => fetch('practice/lichess/index.json').then(r => r.json())
   .then(j => Object.keys(j.themes).map(t => 'practice/lichess/' + t + '.json'));
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {}));
+  e.waitUntil(caches.open(C).then(c => Promise.all(CORE.map(f => c.add(f).catch(() => {})))).catch(() => {}));
   caches.open(C).then(c => packFiles().then(f => c.addAll(f))).catch(() => {});
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
+  // lessons, positions and games saved by the version before stay readable offline (a newer copy from the network always wins)
+  const keep = async old => { const a = await caches.open(old), b = await caches.open(C); for (const r of await a.keys()) if (/\.(json|gz|txt)$/.test(new URL(r.url).pathname) && !await b.match(r, { ignoreSearch: true })) { const m = await a.match(r); if (m && !/text\/html/.test(m.headers.get('content-type') || '')) await b.put(r, m); } };
   e.waitUntil(caches.keys()
-    .then(k => Promise.all(k.filter(x => x !== C && x !== ENG).map(x => caches.delete(x))))
+    .then(k => Promise.all(k.filter(x => x !== C && x !== ENG).map(x => keep(x).catch(() => {}).then(() => caches.delete(x)))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (r.url.includes('?alive=')) return;            // net.js asks if the server answers: never from the saved copy
   const path = new URL(r.url).pathname;
   if (/\/engines\/(stockfish|ort|patricia|lc0|dsc)\/|\/engines\/(maia|lc0|patricia|dsc|autocomplete)-worker\.js$/.test(path)) {
     // big engine files: from the engine cache when downloaded, else straight from the network (never into the app cache)
@@ -55,5 +58,5 @@ self.addEventListener('fetch', e => {
   }
   e.respondWith(fetch(r, { cache: 'no-cache' })
     .then(res => { if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)).catch(() => {}); } return res; })
-    .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('index.html'))));
+    .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
 });
