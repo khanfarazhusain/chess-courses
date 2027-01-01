@@ -22,6 +22,8 @@
   let D = null;                                               // drill: { route, id, queue, q, c, last, sel, bad, say, over, fix, right, missed }
   let F = null;                                               // finder: { id, c, moves, last, sel, n }
   let M = null;                                               // model game: { id, ply, sel, bad, say, fix, done: {ply: 1}, n }
+  const TAKES = {};                                           // learn/repertoire/take/<ID>.json (tools/opening_replies/take.py): what to play when the other side takes the piece you just moved
+  let K = null;                                               // such a capture on the board: { key, i, n: moves shown }
   let C = null;                                               // coach page: { id, at, open }
   let drag = null;
 
@@ -34,7 +36,7 @@
   const titleOf = id => { const x = entry(id); return !x ? '' : x[0] === id ? x[1] : DATA[x[0]].vars.find(v => v[0] === id)[1]; };
   const MASTERS = {};                                         // learn/repertoire/masters/<ID>.json, made by tools/opening_replies/plans.py: what grandmasters do from the end of each line
   const load = id => Promise.all([fetch(`learn/repertoire/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }),
-    id === top(id) ? fetch(`learn/repertoire/masters/${id}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})) : null]).then(([d, m]) => { DATA[id] = d; if (m) MASTERS[id] = m; });
+    ...(id === top(id) ? ['masters', 'take'].map(f => fetch(`learn/repertoire/${f}/${id}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))) : [])]).then(([d, m, t]) => { DATA[id] = d; if (m) { MASTERS[id] = m; TAKES[id] = t; } });
   const loadCoach = id => fetch(`learn/repertoire/coach/${id}.json`).then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(d => { COACH[id] = d; });
   const saved = id => (P.rep && P.rep[id]) || { r: {}, m: {} };
   const state = id => { P.rep = P.rep || {}; return (P.rep[id] = P.rep[id] || { r: {}, m: {} }); };
@@ -66,7 +68,7 @@
   const board = (c, d, o) => Trainer.boardHTML(c, d.side, Object.assign({ cls: 'rpboard' }, o));
 
   /* the deep part is in repertoire-deep.js */
-  const Deep = window.RepDeep({ START, page, board, no, other, words, sideName, state, saved, save: () => save(), redraw: () => redraw(), next: () => ++serial, data: id => DATA[id] });
+  const Deep = window.RepDeep({ START, page, board, no, other, words, sideName, state, saved, save: () => save(), takes: (id, c, ms) => takes(id, c, ms), redraw: () => redraw(), next: () => ++serial, data: id => DATA[id] });
 
   /* how the game can go on after the answer: X is the lesson or the drill, X.at counts the moves shown after the answer */
   const OTHER = 'If something else comes, ask the questions again. Nothing special? Bring out a new piece, castle, keep your centre pawns.';
@@ -248,6 +250,26 @@
   const fold = (key, t, n, inner) => `<details class="card repf" data-key="${key}" ${OPEN.has(key) ? 'open' : ''}><summary><b>${t}</b>${n ? `<em class="ttag">${n}</em>` : ''}</summary>${inner}</details>`;
   main.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.key; if (k) OPEN[e.target.open ? 'add' : 'delete'](k); }, true);
 
+  /* "What if he takes?": under your answer, each capture of the piece that just moved, with the reply; tap one to see it on the board. c: the position, ply: half-moves played */
+  function takes(id, c, ply) {
+    const T = TAKES[top(id)], key = c.fen().split(' ')[0], rows = T && T.at && T.at[key]; if (!rows) return;
+    const d = DATA[top(id)]; if (K && !K.key) K.key = key; else if (K && K.key !== key) K = null;
+    const say = main.querySelector('.tsay'); if (!say) return;
+    const seq = r => [[r[0], null], [r[1], r[2]], ...r[4]];
+    say.insertAdjacentHTML('afterend', `<section class="card repg reptk"><p class="rept"><b>What if ${other(d.side)} takes your piece?</b></p>${rows.map((r, i) => { const on = K && K.i === i, l = seq(r);
+      return `<button class="repp ${on ? 'on' : ''}" data-rp="ktake" data-v="${i}" aria-expanded="${!!on}"><b>${esc(no(ply, r[0]))} → ${esc(no(ply + 1, r[1]))}</b><span>${esc(T.why[r[2]])} ${words(r[3])}${r[5] ? ' Only this move works.' : ''}</span></button>${!on ? '' : `<p class="repr">${l.map(([m], j) => `<span class="${j < K.n ? 'repnow' : ''}">${esc((ply + j) % 2 && j ? m : no(ply + j, m))}</span>`).join(' ')}</p>${K.n > 2 ? `<p class="repl"><b>${esc(no(ply + K.n - 1, l[K.n - 1][0]))}</b> ${esc(T.why[l[K.n - 1][1]])}</p>` : ''}<div class="tnav"><button class="btn ghost" data-rp="kstep" data-v="-1">‹ Back</button><button class="btn ghost" data-rp="kstep" data-v="1" ${K.n < l.length ? '' : 'disabled'}>Next move ›</button></div>`}`; }).join('')}</section>`);
+    if (!K) return;
+    const x = new Chess(c.fen()); let m = null; for (const [san] of seq(rows[K.i]).slice(0, K.n)) m = x.move(san);
+    const old = main.querySelector('.rpboard').closest('.bwrap'), t = document.createElement('template'); t.innerHTML = board(x, d, { last: m.from + m.to, slide: K.slide, n: 'k' + K.m }); old.replaceWith(t.content.querySelector('.bwrap'));
+    K.slide = false;
+  }
+  function takeStep(i, by) {
+    if (by === 0 && K && K.i === i) K = null;                  // tapped again: back to your answer
+    else if (by === 0) { const me = K = { i, n: 1, slide: true, m: ++serial }; setTimeout(() => { if (K === me && me.n === 1) { me.n = 2; me.slide = true; me.m = ++serial; redraw(); } }, 1000); }
+    else { K.n += by; K.slide = by > 0; K.m = ++serial; if (!K.n) K = null; }
+    redraw(); const b = main.querySelector('.rpboard'); if (b && b.getBoundingClientRect().top < 40) b.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
   /* ---------- the coach's page: what the position is about ----------
      Every point is shown on the board with the arrows and squares of COACH[id].v (made by tools/opening_replies/coach_board.py). C: { id, at: point shown, open: section } */
   const KINDS = { me: 'your move', his: 'his move', bad: 'not this', look: 'looks at', sq: 'square in the text' };
@@ -351,6 +373,7 @@
       ${s.groups.map((g, gi) => `<section class="card repg"><p class="rept"><b>${esc(g.h)}</b>${g.a ? `<em class="ttag">${esc(g.a)}</em>` : ''}</p><p class="repr">${esc(g.r)}</p><div class="repm">${g.m.map((m, mi) => `<button class="${p && p.b === m[0] ? 'on' : m[8] >= 5 ? 'often' : ''}" data-rp="show" data-v="${gi}:${mi}">${esc(m[0])}${g.a ? '' : ` <i>→ ${esc(m[1])}</i>`}</button>`).join('')}</div></section>`).join('')}
       <a class="btn main wide" data-rp="read" href="#${START}/${id}/drill/${k}">🎯 Drill this step</a>
       ${k + 1 < d.steps.length ? `<a class="btn ghost wide" data-rp="read" href="#${START}/${id}/read/${k + 1}">Next step: ${esc(after(d, d.steps[k + 1]))} ›</a>` : planHTML(d)}`, 'trun');
+    if (p && L.shown && !L.at) takes(id, L.c, s.ply + 2);
   }
   function show(gi, mi) {
     const d = DATA[L.id], s = d.steps[L.k], g = s.groups[gi], b = g.m[mi][0];
@@ -415,6 +438,7 @@
       ${bar(D.right, D.right + left)}<p class="muted small center">${D.right} right · ${left} left</p>
       <section class="card tsay" aria-live="polite">${D.say ? `<p class="tmsg ${D.say.k}">${esc(D.say.t)}</p>` : ''}${D.over ? `<p class="repr">${words(q.ev)}</p>` : `<b>${D.ready ? `${other(d.side)} played ${esc(q.b)}. Your move.` : `${other(d.side)} is moving…`}</b>`}</section>
       ${D.over ? '<button class="btn main wide" data-rp="next">Next question →</button>' + lineHTML(D, d, s, q) : `<div class="tnav"><button class="btn ghost" data-rp="tell" ${D.ready && !D.fix ? '' : 'disabled'}>💡 Show me</button></div>`}`, 'trun');
+    if (D.over && !D.at) takes(q.id, D.c, s.ply + 2);
     if (D.over && !D.at && !matchMedia('(pointer:coarse)').matches) main.querySelector('[data-rp=next]').focus({ preventScroll: true });
   }
 
@@ -431,6 +455,8 @@
     else if (what === 'fplay') put(a.dataset.v);
     else if (what === 'fback') { F.moves.pop(); F.sel = null; F.slide = false; F.n = ++serial; redraw(); }
     else if (what === 'fnew') { F.moves = []; F.sel = null; F.slide = false; F.n = ++serial; redraw(); }
+    else if (what === 'ktake') takeStep(+a.dataset.v, 0);
+    else if (what === 'kstep') takeStep(K.i, +a.dataset.v);
     else if (what === 'cpoint') point(+a.dataset.v);
     else if (what === 'cstep') point(C.at + +a.dataset.v);
     else if (what === 'copen') { C.open = C.open === +a.dataset.v ? -1 : +a.dataset.v; redraw(); }

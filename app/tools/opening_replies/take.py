@@ -35,7 +35,7 @@ def answers(op, only=''):
         for x in ns:
             if len(x) == 3:
                 continue
-            q = b.copy()
+            q = b.copy(stack=1)
             q.push_san(x[0])
             q.push_san(x[2])
             if x[8] or not only:
@@ -58,7 +58,7 @@ def answers(op, only=''):
         for ply, san in enumerate(d['line']):
             for g in (g for s in d['steps'] if s['ply'] == ply for g in s['groups']):
                 for r in g['m']:
-                    q = b.copy()
+                    q = b.copy(stack=1)
                     q.push_san(r[0])
                     q.push_san(r[1])
                     out.append((q, (r[6] or '').split(' ')[0]))
@@ -80,7 +80,7 @@ def search(A):
     for op in ids():
         for b, shown in answers(op, A.only):
             for san in takes(b, shown):
-                q = b.copy()
+                q = b.copy(stack=1)
                 q.push_san(san)
                 want.setdefault(key(q), q.fen())
     k, n = map(int, A.shard.split('/'))
@@ -122,7 +122,7 @@ def build(folder):
             rows = at.setdefault(k, {})
             to = b.peek().to_square
             for san in takes(b, shown):
-                q = b.copy()
+                q = b.copy(stack=1)
                 q.push_san(san)
                 r = raw.get(key(q))
                 if not r or san in rows:

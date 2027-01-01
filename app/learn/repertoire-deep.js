@@ -44,6 +44,7 @@ window.RepDeep = (K => {
       ${W.moves.length ? history(W.moves) : ''}
       <div class="tnav"><button class="btn ghost" data-rp="xback" ${W.steps.length ? '' : 'disabled'}>‹ Back</button><button class="btn ghost" data-rp="xnew" ${W.steps.length ? '' : 'disabled'}>From the start</button></div>
       ${W.steps.length ? '' : `<a class="btn main wide" href="#${START}/${W.id}/play">▶ Play a whole line</a>${d.slips ? `<a class="btn ghost wide" href="#${START}/${W.id}/punish">⚡ Punish their mistakes (${d.slips})</a>` : ''}`}`, 'trun');
+    if (W.ready && n) K.takes(W.id, W.c, W.moves.length);
   }
   function go(i) {
     const k = W.at[5][i]; W.steps.push([W.moves.length, W.at, W.node, W.swap]); W.swap = k.length === 3; W.node = W.at = real(W.id, k); W.moves.push(k[0]); W.ready = false; W.slide = true; put(W.moves);
@@ -65,6 +66,7 @@ window.RepDeep = (K => {
       <section class="card tsay" aria-live="polite">${W.end ? `<b>${W.missed ? 'The line is done' : '🏆 The whole line without a mistake'}</b><p>${W.right} right at once · ${W.missed} missed</p>${say(d, n)}` : W.say ? `<p class="tmsg ${W.say.k}">${esc(W.say.t)}</p>${W.ready || !n || !n[8] ? '' : `<p class="repl"><b>${esc(n[0])} was a mistake.</b> ${esc(n[8])}</p>`}` : `<b>${W.ready ? `${other(o.side)} played ${esc(n[0])}. Your move.` : `${other(o.side)} is moving…`}</b>`}</section>
       ${W.end ? `<button class="btn main wide" data-rp="xagain">Another line</button><a class="btn ghost wide" href="#${START}/${W.id}">Back to the opening</a>${tail(d, n, W.moves.length)}` : `<div class="tnav"><button class="btn ghost" data-rp="xtell" ${W.ready && !W.fix ? '' : 'disabled'}>💡 Show me</button></div>`}
       ${history(W.moves)}`, 'trun');
+    if (W.end && n) K.takes(W.id, W.c, W.moves.length);
   }
 
   /* ---------- their mistakes ---------- */
@@ -93,6 +95,7 @@ window.RepDeep = (K => {
       <section class="card tsay" aria-live="polite">${W.say ? `<p class="tmsg ${W.say.k}">${esc(W.say.t)}</p>` : ''}${W.over ? `<p class="repl"><b>Why ${esc(n[0])} was wrong.</b> ${esc(n[8])}</p><p class="repr">${words(n[4])}</p>` : W.say ? '' : W.ready ? `<b>${esc(n[0])} is a mistake. Punish it.</b><p>What is not guarded now? Which check or capture is there?</p>` : `<b>${other(o.side)} is moving…</b>`}</section>
       ${W.over ? `<button class="btn main wide" data-rp="xnext">Next mistake →</button>${more.length ? `<section class="card repg"><p class="rept"><b>How it goes on</b></p>${more.map(([m, y], i) => `<p class="repl"><b>${esc(no(W.moves.length + i, m))}</b> ${y === null ? '' : esc(d.why[y])}</p>`).join('')}</section>` : ''}` : `<div class="tnav"><button class="btn ghost" data-rp="xtell" ${W.ready && !W.fix ? '' : 'disabled'}>💡 Show me</button></div>`}
       ${history(W.moves)}`, 'trun');
+    if (W.over) K.takes(W.id, W.c, W.moves.length);
   }
 
   /* ---------- your move ---------- */
