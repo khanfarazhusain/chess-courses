@@ -85,4 +85,21 @@
 .rep .repl{margin:0;font-size:14.5px}
 .repm button.often{box-shadow:inset 0 0 0 2px var(--p)}
 .repc{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14.5px}
-.rpboard .repk{box-shadow:inset 0 0 0 3px var(--p)}
+.ra-me,.rk-me{--k:#1B8A4B}.ra-his,.rk-his{--k:#D03B3B}.ra-bad,.rk-bad{--k:#E0731A}.ra-look,.rk-look{--k:#2D6FD2}.ra-sq,.rk-sq{--k:#E0A100}
+.rpboard .repk{box-shadow:inset 0 0 0 3px var(--k,#E0A100)}
+.repar .la,.repar marker{color:var(--k)}
+.repar .ra-look line{stroke-width:.1;stroke-dasharray:.2 .15}
+.repkey{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:12.5px;color:var(--muted)}
+.repkey span{display:inline-flex;align-items:center;gap:5px}.repkey i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.repsay{display:flex;flex-direction:column;gap:6px}.repsay p{margin:0}.repsay small{color:var(--muted);font-weight:700}
+.repacc{display:flex;flex-direction:column;gap:8px}
+.rep .card.repf{padding:0;display:block}.repf>summary,.rephead{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px 14px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;list-style:none}
+.repf>summary::-webkit-details-marker{display:none}.repf>summary b,.rephead b{flex:1}
+.repf>summary::after,.rephead::after{content:'›';color:var(--muted);font-size:20px;line-height:1;transition:transform .15s}
+.repf[open]>summary::after,.repf.open .rephead::after{transform:rotate(90deg)}
+.repf>:not(summary):not(button){margin:0 14px 14px}.repf .card.repg{padding:0;border:0;box-shadow:none;background:none}.repf .repask ol{margin-top:0}
+.repf .repr+.tsteps{margin-top:0}
+.repp{display:flex;flex-direction:column;gap:2px;width:100%;box-sizing:border-box;padding:9px 14px;border:0;border-top:1px solid var(--line,rgba(128,128,128,.2));background:none;color:inherit;font:inherit;font-size:14.5px;text-align:left;cursor:pointer}
+.repp span{color:var(--muted)}.repp.on{background:var(--surface2);box-shadow:inset 3px 0 0 var(--p)}
+.repf.open{overflow:hidden}
+.reptk{padding-left:0;padding-right:0}.reptk>.rept,.reptk>.repr,.reptk>.repl,.reptk>.tnav{margin:0 14px}.reptk .repnow{font-weight:800;color:var(--p)}
